@@ -25,10 +25,12 @@
 #include "battle.h"
 #include "battle_setup.h"
 #include "load_save.h"
+#include "daycare.h"
 #include "event_data.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
+#include "egg_hatch.h"
 #include "field_message_box.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
@@ -44,15 +46,18 @@
 #include "constants/rtc.h"
 #include "strings.h"
 #include "platform/web3d.h"
+#include "pokeball.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "pokerus.h"
 #include "pokedex.h"
 #include "map_name_popup.h"
 #include "list_menu.h"
+#include "move_relearner.h"
 #include "party_menu.h"
 #include "malloc.h"
 #include "fieldmap.h"
+#include "follower_npc.h"
 #include "money.h"
 #include "pokemon_world.h"
 #include "shop.h"
@@ -60,6 +65,7 @@
 #include "random.h"
 #include "rtc.h"
 #include "regions.h"
+#include "save.h"
 #include "script.h"
 #include "script_menu.h"
 #include "script_movement.h"
@@ -92,6 +98,22 @@ extern void emscripten_log(int flags, const char *format, ...);   // <emscripten
 #define BW_TRACE(...)
 #endif
 
+// The harness's reference comparison: with gBwRefTrace set (Web_BwRefTrace), every command is logged
+// as "[ref] <frame> <op> <next 10 script bytes>", the same form as the trace of real Pokémon Black.
+bool8 gBwRefTrace = FALSE;   // not EWRAM_DATA: it must survive battles (which reuse EWRAM)
+#ifdef PLATFORM_WEB
+extern void emscripten_log(int flags, const char *format, ...);
+static void RefTrace(u16 op, const u8 *p, u32 left)
+{
+    u8 b[10] = {0};
+    u32 i;
+    for (i = 0; i < 10 && i < left; i++)
+        b[i] = p[i];
+    emscripten_log(1, "[ref] %u %03x %02x%02x%02x%02x%02x%02x%02x%02x%02x%02x", gMain.vblankCounter1, op,
+        b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9]);
+}
+#endif
+
 struct BwScriptFile { const u8 *data; u32 size; };
 struct BwTextFile { const u8 *const *strings; const u32 *count; };
 struct BwGlobalRange { u16 first, last, file, text; };
@@ -115,8 +137,10 @@ enum BwWait
     BW_WAIT_FRAMES,
     BW_WAIT_MESSAGE,     // the message is printing
     BW_WAIT_INPUT,       // A or B
+    BW_WAIT_INPUT_ANY,   // A, B or the D-pad (InputWaitLast, Black 0x02159984)
     BW_WAIT_MOVEMENT,
     BW_WAIT_YESNO,
+    BW_WAIT_YESNO_DELAY, // YesNoWin's 8 ticks before the menu opens (Black 0x021b0084)
     BW_WAIT_FADE,
     BW_WAIT_FANFARE,
     BW_WAIT_CRY,
@@ -170,6 +194,7 @@ static struct
     u8 callId, callLine;
     u32 demoWaited;
     struct ListMenuItem *menuItems;
+    const u8 *destList, *destListEnd;   // 0x1CB: the running script's destination table (in its script file)
 } sVm;
 
 // Our movement actions, one list per moving actor: BW often starts several actors' movements
@@ -241,7 +266,7 @@ static u16 BwFlex(u16 v)
 static u16 BwFlagId(u16 flag)
 {
     flag = BwFlex(flag);
-    if (flag >= UNOVA_FLAGS_COUNT)
+    if (flag == 0 || flag >= UNOVA_FLAGS_COUNT)   // Black 0x02014388: flag 0 has no storage
         return 0;
     return FLAG_UNOVA_START + flag;
 }
@@ -500,11 +525,20 @@ static u32 AddDelay(u8 *moves, u32 n, u32 frames)
     return n;
 }
 
+static u8 OurDir(u16 bwDir);
+static struct ObjectEvent *ActorObject(u16 actor);
+
+// A movement list (bw/movement.py's table): each code takes Black's time - where we have no action
+// as slow or as long as Black's, ours is padded with a delay (kinds 4 and 5).
 static void StartMovement(u16 actor, const u8 *list, u32 limit)
 {
     u32 n = 0, i;
     u8 localId = LocalIdOf(actor);
     u8 *moves = localId ? MoveListFor(localId) : sMoveLists[BW_MOVE_SLOTS - 1];
+    u8 facing = DIR_SOUTH;               // tracked through the list: 0x65 hops the way the actor faces then
+    struct ObjectEvent *obj = ActorObject(actor);
+    if (obj && obj->facingDirection >= DIR_SOUTH && obj->facingDirection <= DIR_EAST)
+        facing = obj->facingDirection;
     while (limit >= 4 && n < 63)
     {
         u16 code = list[0] | (list[1] << 8);
@@ -517,6 +551,8 @@ static void StartMovement(u16 actor, const u8 *list, u32 limit)
         if (code > 0xFF)
             continue;
         c = &sBwMoveCodes[code];
+        if (c->dir != 0xFF)
+            facing = OurDir(c->dir);
         switch (c->kind)
         {
         case 1: // a step, turn or jump: count times
@@ -528,6 +564,20 @@ static void StartMovement(u16 actor, const u8 *list, u32 limit)
             break;
         case 3: // wait: frames x count
             n = AddDelay(moves, n, c->frames * (count ? count : 1));
+            break;
+        case 4: // action padded to Black's length: count times
+            for (i = 0; i < (count ? count : 1) && n < 63; i++)
+            {
+                moves[n++] = c->action;
+                n = AddDelay(moves, n, c->frames);
+            }
+            break;
+        case 5: // action in the actor's current facing (our actions go down, up, left, right)
+            for (i = 0; i < (count ? count : 1) && n < 63; i++)
+            {
+                moves[n++] = c->action + (facing - DIR_SOUTH);
+                n = AddDelay(moves, n, c->frames);
+            }
             break;
         }
     }
@@ -553,14 +603,14 @@ static void StartMovement(u16 actor, const u8 *list, u32 limit)
 
 static void SetActorVisible(u16 actor, bool32 visible)
 {
-    u8 localId = LocalIdOf(actor), mapNum, mapGroup;
+    u8 localId = LocalIdOf(actor), mapNum, mapGroup, id;
     if (!localId || localId == LOCALID_PLAYER)
         return;
     ActorMap(localId, &mapNum, &mapGroup);
     if (visible)
         TrySpawnObjectEvent(localId, mapNum, mapGroup);
-    else
-        RemoveObjectEventByLocalIdAndMap(localId, mapNum, mapGroup);
+    else if (!TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &id))
+        RemoveObjectEvent(&gObjectEvents[id]);   // Black 0x0216cf2c: removes it, leaves its flag alone
 }
 
 // --- positions: BW matrix tiles <-> this map's tiles
@@ -740,7 +790,7 @@ static bool32 MenuShow(void)
 
 // --- warps: a BW zone and tile -> our map and its local tile
 
-static void WarpTo(u16 zone, u16 x, u16 z)
+static bool32 BwSetZoneWarp(u16 zone, u16 x, u16 z)
 {
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sBwZoneMaps); i++)
@@ -749,8 +799,7 @@ static void WarpTo(u16 zone, u16 x, u16 z)
         if (m->zone == zone && x >= m->x && x < m->x + m->w && z >= m->y && z < m->y + m->h)
         {
             SetWarpDestination(m->map >> 8, m->map & 0xFF, WARP_ID_NONE, x - m->x, z - m->y);
-            DoWarp();
-            return;
+            return TRUE;
         }
     }
     for (i = 0; i < ARRAY_COUNT(sBwZoneMaps); i++)
@@ -758,30 +807,59 @@ static void WarpTo(u16 zone, u16 x, u16 z)
         if (sBwZoneMaps[i].zone == zone)
         {
             SetWarpDestination(sBwZoneMaps[i].map >> 8, sBwZoneMaps[i].map & 0xFF, WARP_ID_NONE, x % 32, z % 32);
-            DoWarp();
-            return;
+            return TRUE;
         }
     }
+    return FALSE;
+}
+
+// Black's MapChange* commands push a map-change event (0x02012374) and return 1: the script is
+// suspended, not ended, and carries on on the new map. Our warp reloads the field, which resets the
+// script context (CB2_LoadMap -> ScriptContext_Init); sVm keeps the script's frames, and the warp's
+// field callback starts the interpreter again in the global context once the new map is up (the new
+// map's on-load BW scripts leave the suspended VM alone: Script_BwScriptInit).
+extern ScrCmdFunc gScriptCmdTable[], gScriptCmdTableEnd[];
+static bool8 BwScript_Native(void);
+
+static void FieldCB_BwWarpExit(void)
+{
+    struct ScriptContext ctx;
+    InitScriptContext(&ctx, gScriptCmdTable, gScriptCmdTableEnd);
+    SetupNativeScript(&ctx, BwScript_Native);
+    ScriptContext_ContinueScript(&ctx);
+    ScriptContext_Stop();                   // until the fade-in is over: the task below enables it
+    FollowerNPC_WarpSetEnd();
+    FieldCB_ContinueScriptHandleMusic();    // the map's music, fade in, then ScriptContext_Enable
+}
+
+// FALSE (nothing done: the script goes on here) for a zone we have no map of, or in an on-load script
+static bool32 BwMapChange(u16 zone, u16 x, u16 z)
+{
+    if (sVm.immediate || !BwSetZoneWarp(zone, x, z))
+        return FALSE;
+    if (sVm.messageOpen)
+    {
+        HideFieldMessageBox();
+        sVm.messageOpen = FALSE;
+    }
+    if (sVm.locked)                         // the old map's objects go; the new map's start unfrozen
+    {
+        ScriptMovement_UnfreezeObjectEvents();
+        UnfreezeObjectEvents();
+        sVm.locked = FALSE;
+    }
+    sVm.zone = zone;                        // FieldGetZoneID, RTCallGlobal and RTReserveScript see the new zone
+    DoWarp();
+    gFieldCallback = FieldCB_BwWarpExit;    // DoWarp's own callback would leave the script stopped
+    ResetInitialPlayerAvatarState();
+    ScriptContext_Stop();
+    return TRUE;
 }
 
 // --- comparisons
 
-static bool32 CondTrue(u8 cond)
-{
-    switch (cond)
-    {
-    case 0: return sVm.cmp == 0;
-    case 1: return sVm.cmp == 1;
-    case 2: return sVm.cmp == 2;
-    case 3: return sVm.cmp != 2;
-    case 4: return sVm.cmp != 0;
-    case 5: return sVm.cmp != 1;
-    default: // 0xFF: the stack's result (BW's compiler pushes the negated condition and jumps on it)
-        return sVm.sp ? sVm.stack[--sVm.sp] != 0 : FALSE;
-    }
-}
-
-static void Compare(s32 a, s32 b)
+// Black 0x0215932c: unsigned; 0 a < b, 1 equal, 2 a > b
+static void Compare(u32 a, u32 b)
 {
     sVm.cmp = (a < b) ? 0 : (a == b) ? 1 : 2;
 }
@@ -797,18 +875,33 @@ static s32 Pop(void)
     return sVm.sp ? sVm.stack[--sVm.sp] : 0;
 }
 
-static s32 StackCompare(u16 op, s32 a, s32 b)
+// VMJumpIf / VMCallIf's condition (Black 0x02159670). Pairs with StackCompare: both are Black's own
+// sense (1 = true), so they must change together.
+static bool32 CondTrue(u8 cond)
+{
+    static const u8 sCondTable[6][3] = {   // Black 0x021705dc: result for less, equal, greater
+        {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 0}, {0, 1, 1}, {1, 0, 1},
+    };
+    if (cond == 0xFF)                      // 0x02159682: pop, jump unless it is 1
+        return Pop() != 1;
+    if (cond < ARRAY_COUNT(sCondTable) && sVm.cmp < 3)
+        return sCondTable[cond][sVm.cmp] == 1;
+    return FALSE;                          // Black would read past the table; never used
+}
+
+// Black's StackCmp (0x021594e0): unsigned, 1 = true; 6 is OR and 7 is AND of "== 1"
+static s32 StackCompare(u16 op, u32 a, u32 b)
 {
     switch (op)
     {
-    case 0: return a >= b;
-    case 1: return a != b;
-    case 2: return a <= b;
-    case 3: return a > b;
-    case 4: return a < b;
-    case 5: return a == b;
-    case 6: return a && b;
-    case 7: return a || b;
+    case 0: return a < b;
+    case 1: return a == b;
+    case 2: return a > b;
+    case 3: return a <= b;
+    case 4: return a >= b;
+    case 5: return a != b;
+    case 6: return a == 1 || b == 1;
+    case 7: return a == 1 && b == 1;
     }
     return 0;
 }
@@ -884,6 +977,192 @@ static bool32 PlayerWon(void)
 {
     return gBattleOutcome != B_OUTCOME_LOST && gBattleOutcome != B_OUTCOME_DREW && gBattleOutcome != B_OUTCOME_FORFEITED;
 }
+
+// Black's last battle result code (0x02012a44(fieldsys), 0..6) and what the wild-battle commands make of
+// it: WildBattleIsVictory = column 0 of the table at 0x021725d8 (5 bytes per code) == 0 ? 1 : 0 (via
+// 0x0216efa8), WildBattleGetResult = the byte table at 0x021725b8 (0xFF -> 1, via 0x0216efcc).
+static const u8 sBwBattleVictory[7] = {0, 1, 0, 1, 1, 1, 0};
+static const u8 sBwBattleResult[7]  = {1, 2, 1, 1, 1, 0, 0};
+
+// unverified: which of Black's codes our outcomes are - Black's battle engine sets the code and was not
+// traced. This mapping only follows the two tables' shape (code 1 the one 2-result win, 5 the one
+// 0-result one, 0 and 2 the not-won ones); it keeps 0x17B as our PlayerWon().
+static u8 BwBattleCode(void)
+{
+    switch (gBattleOutcome & ~B_OUTCOME_LINK_BATTLE_RAN)
+    {
+    case B_OUTCOME_WON:             return 1;
+    case B_OUTCOME_CAUGHT:          return 5;
+    case B_OUTCOME_DREW:            return 2;
+    case B_OUTCOME_LOST:
+    case B_OUTCOME_FORFEITED:       return 0;
+    case B_OUTCOME_MON_FLED:
+    case B_OUTCOME_MON_TELEPORTED:  return 4;
+    default:                        return 3;   // ran, teleported, out of Safari Balls
+    }
+}
+
+// --- Black's Pokédex state (0x1CE-0x1D2): its save keeps a National Dex bit ([dex+4] bit 0, 0x0200ca28 /
+// 0x0200ca38) and a field at bits 1..10 (0x0200ca40). Ours: BW flags past Black's own (2765-2778 unused).
+#define BW_NATIONAL_DEX_FLAG  2777
+#define BW_DEX_MODE1_FLAG     2776
+
+enum { BW_DEX_NATIONAL_CAUGHT, BW_DEX_UNOVA_SEEN, BW_DEX_UNOVA_CAUGHT };
+
+// species Black leaves out of its completion counts (0x0209de2c national, 0x0209de20 Unova)
+static const u16 sBwDexSkipNational[] = {151, 251, 385, 386, 489, 490, 491, 492, 493, 645, 646, 647, 648, 649, 494};
+static const u16 sBwDexSkipUnova[] = {645, 646, 647, 648, 649, 494};
+
+static bool32 BwDexSkips(u16 dex, const u16 *list, u32 n)
+{
+    u32 i;
+    for (i = 0; i < n; i++)
+        if (list[i] == dex)
+            return TRUE;
+    return FALSE;
+}
+
+// Black's counts (Unova 0x0200cf54 caught / 0x0200d0f8 seen: the species with a Unova number, 494..649;
+// national caught 0x0200cf28); `complete` applies the skip lists (0x0200d298 / 0x0200d310 / 0x0200d368).
+// unverified: whether 0x0200cf28 skips any species (not read). Our Pokédex is shared with the other
+// regions, so "caught" includes Pokémon caught before Unova.
+static u16 BwDexCountEx(u32 kind, bool32 complete)
+{
+    u16 dex, n = 0, first = kind == BW_DEX_NATIONAL_CAUGHT ? 1 : NATIONAL_DEX_VICTINI;
+    for (dex = first; dex <= NATIONAL_DEX_GENESECT; dex++)
+    {
+        if (!GetSetPokedexFlag(dex, kind == BW_DEX_UNOVA_SEEN ? FLAG_GET_SEEN : FLAG_GET_CAUGHT))
+            continue;
+        if (complete && (kind == BW_DEX_NATIONAL_CAUGHT
+                         ? BwDexSkips(dex, sBwDexSkipNational, ARRAY_COUNT(sBwDexSkipNational))
+                         : BwDexSkips(dex, sBwDexSkipUnova, ARRAY_COUNT(sBwDexSkipUnova))))
+            continue;
+        n++;
+    }
+    return n;
+}
+
+// 0x1CE's modes: 1 national caught >= 634 (0x0200d298), 2 Unova seen >= 150 (0x0200d2c4), 3 Unova caught >= 150 (0x0200d2b0)
+static bool32 BwDexComplete(u16 mode)
+{
+    switch (mode)
+    {
+    case 1: return BwDexCountEx(BW_DEX_NATIONAL_CAUGHT, TRUE) >= 634;
+    case 2: return BwDexCountEx(BW_DEX_UNOVA_SEEN, TRUE) >= 150;
+    case 3: return BwDexCountEx(BW_DEX_UNOVA_CAUGHT, TRUE) >= 150;
+    }
+    return FALSE;
+}
+
+// --- 0x1CB's destination table (an elevator-style menu): inline script data, entries {msg, zone, x, y, z},
+// ended by msg 0xFFFF or after 8 (0x021b6ab0); NULL past the end
+static const u8 *BwDestEntry(u32 i)
+{
+    const u8 *e = sVm.destList ? sVm.destList + 10 * i : NULL;
+    if (!e || i >= 8 || e + 10 > sVm.destListEnd || (e[0] | (e[1] << 8)) == 0xFFFF)
+        return NULL;
+    return e;
+}
+
+static u16 BwDestField(u32 i, u32 field)
+{
+    const u8 *e = BwDestEntry(i);
+    return e ? e[2 * field] | (e[2 * field + 1] << 8) : 0;
+}
+
+// --- the move tutors (0x1E4, 0x1E5, 0x1E7): 0x021b5f24, the move mode `mode` teaches this mon (MOVE_NONE:
+// it can't learn it). unverified: Black's compatibility is its own per-species tutor bits (0x0201891c);
+// ours is our learnsets' (CanLearnTeachableMove)
+static u16 BwTutorMove(struct Pokemon *mon, u16 mode)
+{
+    static const u16 sModes[3][3] = {
+        {MOVE_DRACO_METEOR},
+        {MOVE_FRENZY_PLANT, MOVE_BLAST_BURN, MOVE_HYDRO_CANNON},   // bits 3, 4, 5
+        {MOVE_GRASS_PLEDGE, MOVE_FIRE_PLEDGE, MOVE_WATER_PLEDGE},  // bits 0, 1, 2
+    };
+    u16 species = GetMonData(mon, MON_DATA_SPECIES), i;
+    if (mode > 2)
+        return MOVE_NONE;
+    for (i = 0; i < 3 && sModes[mode][i]; i++)
+        if (CanLearnTeachableMove(species, sModes[mode][i]))
+            return sModes[mode][i];
+    return MOVE_NONE;
+}
+
+// 0x021b6048: 1 nobody can learn it, 2 nobody friendly enough (if needed: friendship 255), 0 someone can
+static u16 BwTutorScan(u16 mode, bool32 needFriendship)
+{
+    u32 i;
+    bool32 any = FALSE, ok = FALSE;
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_IS_EGG) || BwTutorMove(mon, mode) == MOVE_NONE)
+            continue;
+        any = TRUE;
+        if (needFriendship && GetMonData(mon, MON_DATA_FRIENDSHIP) < 255)
+            continue;
+        ok = TRUE;
+    }
+    return !any ? 1 : !ok ? 2 : 0;
+}
+
+// --- event Pokémon (0x220, 0x228): Black 0x0216BD54's species switch -> the event kind (-1: not an event
+// species) and the move its test looks at
+static s32 BwEventKind(u16 dex, u16 *move)
+{
+    *move = MOVE_NONE;
+    switch (dex)
+    {
+    case 243: case 244: case 245: return 2;
+    case 251: return 0;
+    case 492: return 7;
+    case 647: *move = MOVE_SECRET_SWORD; return 4;   // Black move 548
+    case 648: *move = MOVE_RELIC_SONG; return 5;     // Black move 547
+    case 649: return 6;
+    }
+    return -1;
+}
+
+// Black 0x0202F498: is mon the event Pokémon of this kind? Black needs mon data 109 == 1 (the fateful-
+// encounter bit, ours MODERN_FATEFUL_ENCOUNTER) and data 143, 144, 145, 149 all 0 (unverified what they are:
+// not checked here); kinds 0-3 also need a met location 30010-30013 (data 150), which no Pokémon of ours
+// can have: those never match (Black's answer for a game without Black's event Pokémon). Species: Black
+// compares the national number, any form.
+static bool32 BwEventMonKind(struct Pokemon *mon, s32 kind)
+{
+    u16 dex = SpeciesToNationalPokedexNum(GetMonData(mon, MON_DATA_SPECIES));
+    if (!GetMonData(mon, MON_DATA_MODERN_FATEFUL_ENCOUNTER))
+        return FALSE;
+    switch (kind)
+    {
+    case 0: case 1: case 2: return FALSE;           // met 30010-30012
+    case 3:                                         // met 30013, else Black falls into kind 4's test
+    case 4: return dex == 647;
+    case 5: return dex == 648;
+    case 6: return dex == 649;
+    case 7: return dex == 492;
+    }
+    return FALSE;
+}
+
+// --- 0x236: the Hidden Power type as Black's 0x02018790 works it out (bit 0 of each IV, weights 1, 2, 4,
+// 8, 16, 32 in Black's field order HP, Atk, Def, Speed, SpAtk, SpDef, then x 15 / 63): a Black type id,
+// 1 Fighting .. 16 Dark. unverified: the dump of 0x02018790 stops after field 74 (the SpDef weight)
+static u16 BwHiddenPowerType(struct Pokemon *mon)
+{
+    u32 bits = (GetMonData(mon, MON_DATA_HP_IV) & 1)
+             | ((GetMonData(mon, MON_DATA_ATK_IV) & 1) << 1)
+             | ((GetMonData(mon, MON_DATA_DEF_IV) & 1) << 2)
+             | ((GetMonData(mon, MON_DATA_SPEED_IV) & 1) << 3)
+             | ((GetMonData(mon, MON_DATA_SPATK_IV) & 1) << 4)
+             | ((GetMonData(mon, MON_DATA_SPDEF_IV) & 1) << 5);
+    return 1 + (bits * 15) / 63;
+}
+
+// --- 0x25D / 0x25E: a game-data value (gamedata+28: 0x02012bb1 get, 0x02012bc9 set). unverified: what
+// sets it non-zero in Black; nothing does here, so it stays 0
+static EWRAM_DATA u16 sBwGameData28 = 0;
 
 extern const u8 *const gBwTrainerDefeatTexts[];   // data/unova_trainer_text.s (bw/trainers.py)
 extern const u32 gBwTrainerDefeatTextCount;
@@ -1001,6 +1280,23 @@ static bool32 Waiting(void)
         if (!JOY_NEW(A_BUTTON | B_BUTTON))
             return TRUE;
         break;
+    case BW_WAIT_INPUT_ANY:
+        if (!JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
+            return TRUE;
+        break;
+    case BW_WAIT_YESNO_DELAY:
+        if (sVm.waitFrames)
+        {
+            sVm.waitFrames--;
+            return TRUE;
+        }
+        if (ScriptMenu_YesNo(20, 8))
+        {
+            ScriptContext_Stop();
+            sVm.wait = BW_WAIT_YESNO;
+            return TRUE;
+        }
+        break;
     case BW_WAIT_MOVEMENT:
         if (!ScriptMovement_IsAllObjectMovementFinished())
             return TRUE;
@@ -1113,6 +1409,7 @@ static void EndScript(void)
     sVm.messageOpen = FALSE;
     sVm.locked = FALSE;
     sVm.depth = 0;
+    sVm.destList = NULL;
 }
 
 // Executes instructions until the script waits or ends. Returns FALSE when it has ended.
@@ -1155,12 +1452,22 @@ again:
             continue;
         }
         op = Read16();
+#ifdef PLATFORM_WEB
+        if (gBwRefTrace)
+            RefTrace(op, f->code + f->pc, f->size - f->pc);
+#endif
         switch (op)
         {
-        case 0x02: // VMHalt
-            sVm.depth = 0;
+        case 0x00: case 0x01: break;                             // VMNop, VMNop2 (Black 0x02159240/44: return 0)
+        case 0x02: // VMHalt: ends the VM it runs in (Black 0x02159248); a global script's own VM is
+        case 0x1D: // RTEndGlobal (0x02159644): the same call. The caller of a global script carries on.
+            while (sVm.depth && !Top()->global)
+                sVm.depth--;
+            if (sVm.depth)
+                sVm.depth--;
             break;
-        case 0x03: // VMSleep
+        case 0x03: // VMSleep (Black 0x02159260: n ticks)
+            // unverified: 2 of our frames per Black tick (Black's field tick rate not read)
             sVm.waitFrames = Read16() * 2;   // BW's field runs at 30 fps
             sVm.wait = BW_WAIT_FRAMES;
             break;
@@ -1196,12 +1503,6 @@ again:
         case 0x1B: // RTCallGlobalAsync
         case 0x1C: // RTCallGlobal
             PushScript(Read16(), sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, TRUE);
-            break;
-        case 0x1D: // RTEndGlobal
-            while (sVm.depth && !Top()->global)
-                sVm.depth--;
-            if (sVm.depth)
-                sVm.depth--;
             break;
         case 0x1E: // VMJump
         {
@@ -1254,59 +1555,97 @@ again:
             UnfreezeObjectEvents();
             sVm.locked = FALSE;
             break;
-        case 0x31: // InputWaitAB
-        case 0x32: // InputWaitLast
+        case 0x31: // InputWaitAB (Black 0x02159960: A or B)
             sVm.wait = BW_WAIT_INPUT;
             break;
-        case 0x34: case 0x35: // MsgSystem(Async)
+        case 0x32: // InputWaitLast (Black 0x02159984: A, B or the D-pad)
+            sVm.wait = BW_WAIT_INPUT_ANY;
+            break;
+        case 0x33: Read16(); break;   // MsgSetAutoscrolls (Black 0x021b15c8); unverified: what 0x021904dc does to the printer
+        case 0x34: case 0x35: // MsgSystem (Black 0x021b04d8) / MsgSystemAsync (0x021b0530)
         {
             u16 msg = Read16();
             Read16();
             ShowMessage(Message(BW_ZONE_TEXT, msg));
+            if (op == 0x35)
+                sVm.wait = BW_WAIT_NONE;   // Black 0x021b0530 returns 0: the script runs on while it prints
             break;
         }
         case 0x38: { u16 msg = Read16(); Read8(); ShowMessage(Message(BW_ZONE_TEXT, msg)); break; }   // MsgInfo
-        case 0x3C: // MsgActorEx
+        case 0x3C: // MsgActorEx(file, msg, actor, pos, ?): Black 0x021b0bac shows nothing for an absent actor
         {
-            u16 file = Read16(), msg = Read16();
-            Read16(); Read16(); Read16();
-            ShowMessage(Message(file, msg));
+            u16 file = BwFlex(Read16()), msg = Read16(), actor = BwFlex(Read16());
+            Read16(); Read16();
+            if (actor == BW_PLAYER_ACTOR || ActorObject(actor))
+                ShowMessage(Message(file, msg));
             break;
         }
-        case 0x3D: // MsgActor
+        case 0x3D: // MsgActor(file, msg, pos, ?): Black 0x021b0d74, all VALUEs (the file too)
         {
-            u16 file = Read16(), msg = Read16();
+            // unverified here: Black shows nothing with no talked-to actor; ours keeps no talked-to actor
+            u16 file = BwFlex(Read16()), msg = Read16();
             Read16(); Read16();
             ShowMessage(Message(file, msg));
             break;
         }
         case 0x43: { u16 msg = Read16(); Read16(); ShowMessage(Message(BW_ZONE_TEXT, msg)); break; }  // MsgPlaceSign
-        case 0x48: // MsgActorGendered
-        case 0x49: // MsgActorVersioned (Black: the second)
+        case 0x48: // MsgActorGendered (Black 0x021b0df0): file, male, female, actor, pos, ?
+        case 0x49: // MsgActorVersioned (0x021b0e74): Black's is the second; then as 0x3C
         {
-            u16 file = Read16(), a = Read16(), b = Read16();
-            Read16(); Read16(); Read16();
-            ShowMessage(Message(file, op == 0x49 ? b : (gSaveBlock2Ptr->playerGender == MALE ? a : b)));
+            u16 file = BwFlex(Read16()), a = Read16(), b = Read16(), actor = BwFlex(Read16());
+            Read16(); Read16();
+            if (actor == BW_PLAYER_ACTOR || ActorObject(actor))
+                ShowMessage(Message(file, op == 0x49 ? b : (gSaveBlock2Ptr->playerGender == MALE ? a : b)));
             break;
         }
         case 0x4A: { u16 msg = Read16(); Read8(); ShowMessage(Message(BW_ZONE_TEXT, msg)); break; }   // MsgScream
-        case 0x36: case 0x39: case 0x3E: case 0x3F: case 0x44: case 0x4B: // the message closes
+        case 0x36: case 0x39: case 0x3E: case 0x3F: case 0x44: // the message closes
             HideFieldMessageBox();
             sVm.messageOpen = FALSE;
             break;
-        case 0x47: // YesNoWin
+        case 0x4B: // MsgWaitAdvance (Black 0x021b1550): wait for A/B, the box stays open
+            if (sVm.messageOpen)
+                sVm.wait = BW_WAIT_INPUT;
+            break;
+        case 0x47: // YesNoWin (Black 0x021b0084: 8 ticks, then the menu; 0 yes, 1 no)
             sVm.yesNoDest = Read16();
-            if (!sVm.immediate && ScriptMenu_YesNo(20, 8))
+            if (!sVm.immediate)
             {
-                ScriptContext_Stop();
-                sVm.wait = BW_WAIT_YESNO;
+                sVm.waitFrames = 8 * 2;    // unverified: 2 frames per tick, as VMSleep
+                sVm.wait = BW_WAIT_YESNO_DELAY;
             }
             break;
         case 0x4C: StringCopy(Buffer(Read8()), gSaveBlock2Ptr->playerName); break;     // WordSetPlayerName
-        case 0x4D: case 0x4F: case 0x50: case 0x52: // item names
+        case 0x4D: case 0x4F: // item names (Black 0x021af7c4 / 0x021af7d4); unverified: 0x4F's article form
         {
             u8 b = Read8();
             CopyItemName(Item(Read16()), Buffer(b));
+            break;
+        }
+        case 0x50: // WordSetTMMoveName (Black 0x021af844): the move the TM teaches
+        {
+            u8 b = Read8();
+            u16 it = Item(Read16());
+            StringCopy(Buffer(b), GetMoveName(ItemIdToBattleMoveId(it)));
+            break;
+        }
+        case 0x52: // WordSetItemPocketName (Black 0x021af928): the pocket's name
+        {
+            // unverified: Black's pocket order inside 0x0201f14c (taken from 0xBB's); ours has no
+            // Medicine pocket: BW's 1 (Medicine) shows our Items pocket's name
+            static const u8 sPockets[] = {POCKET_ITEMS, POCKET_ITEMS, POCKET_TM_HM, POCKET_BERRIES, POCKET_KEY_ITEMS};
+            u8 b = Read8();
+            u16 p = BwFlex(Read16());
+            if (p < ARRAY_COUNT(sPockets))
+                StringCopy(Buffer(b), gPocketNamesStringsTable[sPockets[p]]);
+            break;
+        }
+        case 0x5B: // WordSetDaycarePokeName (Black 0x021afa38); unverified: Black's slot numbering = ours
+        {
+            u8 b = Read8();
+            u16 slot = BwFlex(Read16());
+            if (slot < DAYCARE_MON_COUNT)
+                GetBoxMonNickname(&gSaveBlock1Ptr->daycare.mons[slot].mon, Buffer(b));
             break;
         }
         case 0x4E: { u8 b = Read8(); CopyItemName(Item(Read16()), Buffer(b)); Read16(); Read8(); break; }
@@ -1316,7 +1655,7 @@ again:
             StringCopy(Buffer(b), GetSpeciesName(Species(Read16())));
             break;
         }
-        case 0x5C: // WordSetNumber
+        case 0x5C: // WordSetNumber (Black 0x021afa80); unverified: 0x0201efa4's last two arguments (0, 1)
         {
             u8 b = Read8();
             u16 v = BwFlex(Read16());
@@ -1324,9 +1663,9 @@ again:
             ConvertIntToDecimalStringN(Buffer(b), v, STR_CONV_MODE_LEFT_ALIGN, digits ? digits : 5);
             break;
         }
-        case 0x64: // ActorCmdExec
+        case 0x64: // ActorCmdExec (Black 0x021b1698: VALUE actor, s32 offset to the list)
         {
-            u16 actor = Read16();
+            u16 actor = BwFlex(Read16());
             s32 rel = Read32();
             u32 at = f->pc + rel;
             if (at < f->size)
@@ -1355,7 +1694,59 @@ again:
         }
         case 0x6B: SetActorVisible(Read16(), TRUE); break;      // ActorAdd
         case 0x6C: { u16 a = BwFlex(Read16()); SetActorVisible(a, FALSE); DropCompanion(a); break; }  // ActorDelete
-        case 0x241: AddCompanion(BwFlex(Read16())); break;     // the friends walk with you (see AddCompanion)
+        // unverified: Black's 0x241 (0x021b1a20) only sets status bit 0x20 on the actor (0x0216db80 ->
+        // 0x0216d548); what that bit does was not traced. Ours: the friends walk with you (AddCompanion)
+        case 0x241: AddCompanion(BwFlex(Read16())); break;
+        case 0x66: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }   // ActorGetMoveCode (Black 0x021b1700): BW move codes not kept; 0 is Black's first store
+        case 0x6A: // ActorGetSpawnFlag (Black 0x021b19b0)
+        {
+            u16 actor = BwFlex(Read16()), dest = Read16();
+            u8 localId = LocalIdOf(actor), mapNum, mapGroup;
+            if (localId && localId != LOCALID_PLAYER && ActorObject(actor))
+            {
+                u16 flag;
+                ActorMap(localId, &mapNum, &mapGroup);
+                flag = GetObjectEventFlagIdByLocalIdAndMap(localId, mapNum, mapGroup);
+                if (flag >= FLAG_UNOVA_START && flag < FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)
+                    BwVarSet(dest, flag - FLAG_UNOVA_START);
+            }
+            break;
+        }
+        case 0x6F: // PlayerGetActorInFront (Black 0x021b1cb0): -> id, -> found
+        case 0x70: // ActorFindByGPos (Black 0x021b1c2c): -> id, -> found, x, y, z
+        {
+            u16 vid = Read16(), vfound = Read16();
+            s16 x, y;
+            u8 obj;
+            u32 i;
+            if (op == 0x6F)
+            {
+                GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+            }
+            else
+            {
+                u16 gx = BwFlex(Read16()), gz;
+                Read16();
+                gz = BwFlex(Read16());
+                ToLocal(gx, gz, &x, &y);
+                x += MAP_OFFSET;
+                y += MAP_OFFSET;
+            }
+            obj = GetObjectEventIdByXY(x, y);
+            BwVarSet(vfound, 0);
+            if (obj < OBJECT_EVENTS_COUNT && !gObjectEvents[obj].isPlayer)
+            {
+                u8 lid = gObjectEvents[obj].localId;
+                for (i = 0; i < 256; i++)        // our local id -> BW actor id
+                    if (i != BW_PLAYER_ACTOR && LocalIdOf(i) == lid)
+                    {
+                        BwVarSet(vfound, 1);
+                        BwVarSet(vid, i);
+                        break;
+                    }
+            }
+            break;
+        }
         case 0x6E: // PlayerGetDir: BW 0 up, 1 down, 2 left, 3 right
         {
             static const u8 sToBw[] = {[DIR_NORTH] = 0, [DIR_SOUTH] = 1, [DIR_WEST] = 2, [DIR_EAST] = 3};
@@ -1391,9 +1782,23 @@ again:
                 PlayNewMapMusic(GetUnovaTrainerEyeMusic(UNOVA_TRAINERS_START + t));
             break;
         }
-        case 0x8C: // CallTrainerLose: our battle end already whited out when that was due
+        case 0x8C: // CallTrainerLose (Black 0x0215b3ac): white out and end the script
+            sVm.depth = 0;                 // (our battle end performs the white-out itself)
             break;
-        case 0x8D: { u16 dest = Read16(); BwVarSet(dest, PlayerWon()); break; }   // TrainerBattleIsVictory
+        case 0x8D: { u16 dest = Read16(); BwVarSet(dest, PlayerWon()); break; }   // TrainerBattleIsVictory (Black 0x0215b3dc); unverified: Black's result numbering (draw?)
+        case 0x94: // CallTradedPokemonBattle (Black 0x021aed24): run as a normal trainer battle
+        {
+            u16 tr1 = BwFlex(Read16()), tr2 = BwFlex(Read16()), flags;
+            Read16();                      // unverified: what the 3rd parameter selects
+            flags = BwFlex(Read16());
+            if (StartTrainerBattle(tr1, tr2, flags & 1))
+            {
+                sVm.battleDest = 0;
+                sVm.wait = BW_WAIT_BATTLE;
+                return TRUE;
+            }
+            break;
+        }
         case 0x95: { u16 t = BwFlex(Read16()); if (t && t < UNOVA_TRAINERS_COUNT) FlagSet(GetTrainerFlagId(UNOVA_TRAINERS_START + t)); break; }
         case 0x96: { u16 t = BwFlex(Read16()); if (t && t < UNOVA_TRAINERS_COUNT) FlagClear(GetTrainerFlagId(UNOVA_TRAINERS_START + t)); break; }
         case 0x97: // TrainerFlagGet
@@ -1437,7 +1842,7 @@ again:
         case 0xAB: { u16 sp = Species(Read16()); Read16(); if (sp) PlayCry_Normal(sp, 0); break; }
         case 0xAC: sVm.wait = BW_WAIT_CRY; break;              // PVWait
         case 0xB3: // FadeEx: mode (1/2 black, 4/8 white), start, end, slowness
-        {
+        {   // unverified: Black 0x021b2830 passes all four to ARM code 0x0204e720 (not disassembled); the mapping is ours
             u16 mode = Read16(), from = Read16(), to = Read16();
             Read16();
             BeginNormalPaletteFade(PALETTES_ALL, 0, from ? 16 : 0, to ? 16 : 0, (mode & 0xC) ? RGB_WHITE : RGB_BLACK);
@@ -1454,17 +1859,6 @@ again:
         case 0xB7: { u16 it = Item(Read16()), n = BwFlex(Read16()), dest = Read16(); BwVarSet(dest, it && CheckBagHasSpace(it, n)); break; }
         case 0xB8: { u16 it = Item(Read16()), n = BwFlex(Read16()), dest = Read16(); BwVarSet(dest, it && CheckBagHasItem(it, n)); break; }
         case 0xB9: { u16 it = Item(Read16()), dest = Read16(); BwVarSet(dest, it ? CountTotalItemQuantityInBag(it) : 0); break; }
-        case 0xC2: // MapChangeWarp
-        {
-            u16 zone = Read16(), x = Read16(), z = Read16();
-            Read16();
-            EndScript();
-            // like warp + waitstate: the new map starts a fresh script context
-            WarpTo(zone, x, z);
-            ResetInitialPlayerAvatarState();
-            ScriptContext_Stop();
-            return TRUE;
-        }
         case 0xCB: { u16 v = Read16(); u16 b = BwFlex(Read16()); BwVarSet(v, b ? Random() % b : 0); break; }
         case 0xD5: { u16 dest = Read16(), b = BwFlex(Read16()); BwVarSet(dest, b < 8 && PW_HasBadge(REGION_UNOVA, b)); break; } // TrainerCardHasBadge
         case 0xD6: { u16 b = BwFlex(Read16()); if (b < 8) FlagSet(FLAG_UNOVA_BADGE01_GET + b); break; }     // TrainerCardAddBadge
@@ -1481,13 +1875,14 @@ again:
             ScriptContext_Stop();
             sVm.wait = BW_WAIT_STARTER;
             return TRUE;
-        case 0x98: case 0x9F: // BGMPlay, BGMPlayPush: BW song id -> ours, if it was converted
+        case 0x98: // BGMPlay (Black 0x021aede0, a constant): BW song id -> ours, if it was converted
         {
             u16 song = BwSong(Read16());
             if (song)
                 PlayNewMapMusic(song);
             break;
         }
+        case 0x9F: { u16 song = BwSong(BwFlex(Read16())); if (song) PlayNewMapMusic(song); break; }   // BGMPlayPush (Black 0x021af0bc: VALUE)
         case 0x9E: // BGMChangeMap: back to the map's music
             PlayNewMapMusic(GetCurrLocationDefaultMusic());
             break;
@@ -1499,40 +1894,55 @@ again:
                 return TRUE;
             break;
         }
-        case 0xE0: BwVarSet(Read16(), 1); break;               // GameGetVersion: Black
+        case 0xE0: BwVarSet(Read16(), 21); break;              // GameGetVersion (Black 0x0215aa50 writes 21; White is 20)
         case 0xE1: BwVarSet(Read16(), gSaveBlock2Ptr->playerGender); break;
         case 0x104: HealPlayerParty(); break;
-        case 0x10C: // PokePartyAdd
+        case 0x10C: // PokePartyAdd(-> given, species, form, level) (Black 0x0215bb50 -> 0x0215c510): nothing if the party is full
         {
-            u16 dest = Read16(), sp = Species(Read16());
-            u16 form, level;
-            form = Read16();
+            u16 dest = Read16(), sp = Species(Read16()), level;
+            BwFlex(Read16());               // unverified: Black's form numbers vs our form species (not applied)
             level = BwFlex(Read16());
-            (void)form;
-            BwVarSet(dest, sp && ScriptGiveMon(sp, level, ITEM_NONE) != MON_CANT_GIVE);
+            BwVarSet(dest, sp && gPlayerPartyCount < PARTY_SIZE && ScriptGiveMon(sp, level, ITEM_NONE) != MON_CANT_GIVE);
             if (gPlayerPartyCount)
                 FlagSet(FLAG_SYS_POKEMON_GET);
             break;
         }
-        case 0x10E: // PokePartyAddEx
+        case 0x10E: // PokePartyAddEx(-> given, species, form, level, 3 options, item, ball) (Black 0x0215bbd0)
         {
-            u16 dest = Read16(), sp = Species(Read16()), level;
-            Read16();
+            u16 dest = Read16(), sp = Species(Read16()), level, item, ball;
+            BwFlex(Read16());               // unverified: form, as 0x10C
             level = BwFlex(Read16());
-            Read16(); Read16(); Read16();
+            BwFlex(Read16()); BwFlex(Read16()); BwFlex(Read16());   // unverified: the personality options (0x020186c8 not read)
+            item = Item(Read16());
+            ball = Item(Read16());
+            if (sp && gPlayerPartyCount < PARTY_SIZE && ScriptGiveMon(sp, level, item) != MON_CANT_GIVE)
             {
-                u16 item = Item(Read16());
-                Read16();
-                BwVarSet(dest, sp && ScriptGiveMon(sp, level, item) != MON_CANT_GIVE);
-                if (gPlayerPartyCount)
-                    FlagSet(FLAG_SYS_POKEMON_GET);
+                if (ball && GetItemPocket(ball) == POCKET_POKE_BALLS)   // Black: when the ball item's class (field 15) is 4
+                {
+                    u32 b = ItemIdToBallId(ball);
+                    SetMonData(&gPlayerParty[gPlayerPartyCount - 1], MON_DATA_POKEBALL, &b);
+                }
+                BwVarSet(dest, 1);
             }
+            else
+            {
+                BwVarSet(dest, 0);
+            }
+            if (gPlayerPartyCount)
+                FlagSet(FLAG_SYS_POKEMON_GET);
+            break;
+        }
+        case 0x10F: // PokePartyAddEgg(-> given, species, form) (Black 0x0215c2d0): nothing if the party is full
+        {
+            u16 dest = Read16(), sp = Species(Read16());
+            BwFlex(Read16());               // unverified: form, as 0x10C; and Black's met value 60003
+            BwVarSet(dest, sp && gPlayerPartyCount < PARTY_SIZE && ScriptGiveEgg(sp) != MON_CANT_GIVE);
             break;
         }
         case 0x178: // CallWildBattle
         {
             u16 sp = Species(Read16()), level = BwFlex(Read16());
-            Read16();
+            BwFlex(Read16());   // unverified: Black's flags (0x021aa0a0: 9 bits into the battle setup) not traced; ignored
             if (sp)
             {
                 // like dowildbattle: the field goes away; the script carries on when it's back
@@ -1555,27 +1965,33 @@ again:
             sVm.wait = BW_WAIT_BATTLE;
             ScriptContext_Stop();
             return TRUE;
-        case 0x17B: { u16 dest = Read16(); BwVarSet(dest, PlayerWon()); break; }
-        case 0x17C: { u16 dest = Read16(); BwVarSet(dest, gBattleOutcome); break; }      // WildBattleGetResult
+        case 0x17B: { u16 dest = Read16(); BwVarSet(dest, sBwBattleVictory[BwBattleCode()]); break; }   // WildBattleIsVictory (Black 0x0215b438)
+        case 0x17C: { u16 dest = Read16(); BwVarSet(dest, sBwBattleResult[BwBattleCode()]); break; }    // WildBattleGetResult (Black 0x021b50d0)
 
         // --- cutscenes: BW's event camera (the 3D view eases to it; src/platform/web3d.c)
+        // EVCameraUnbind / Rebind (Black 0x021b538c / 0x021b53a4: the camera's target pointer cleared /
+        // restored, its position left alone): unverified here - ours can't do it exactly, as our field
+        // camera is the player's map position (gSaveBlock1Ptr->pos, which the scripts' positions use too);
+        // so the camera keeps following the player
         case 0x13F: case 0x141: case 0x142: break;             // EVCameraInit, Unbind, Rebind
         case 0x140: // EVCameraEnd: back to the field camera at once
             Web3D_EventCamera(2, 0, 0, 0, 0, 0, 0, 1);
             sVm.cameraFrames = 0;
             break;
-        case 0x143: // EVCameraMoveTo: pitch, yaw (fx16 angles), distance, target x, y, z (fx32), frames
+        case 0x143: // EVCameraMoveTo (Black 0x021b53bc): pitch, yaw (fx16 angles), distance, target x, y, z (fx32), frames (a constant)
         {
             u16 pitch = Read16(), yaw = Read16();
             s32 dist = Read32(), x = Read32(), y = Read32(), z = Read32();
-            u16 frames = BwFlex(Read16());
+            u16 frames = Read16();
             Web3D_EventCamera(1, pitch, yaw, dist, x, y, z, frames);
             sVm.cameraFrames = frames;
             break;
         }
-        case 0x144: case 0x147: // EVCameraReturn, EVCameraMoveToDefault: back to the field camera
+        // EVCameraReturn (Black 0x021b5498) / EVCameraMoveToDefault (0x021b54d4): back to the field camera
+        // over frames (a constant); unverified: whether their end points differ (0x0218f9c4 / 0x0218fa40 not read)
+        case 0x144: case 0x147:
         {
-            u16 frames = BwFlex(Read16());
+            u16 frames = Read16();
             Web3D_EventCamera(2, 0, 0, 0, 0, 0, 0, frames);
             sVm.cameraFrames = frames;
             break;
@@ -1647,7 +2063,14 @@ again:
             break;
 
         // --- more messages and words
-        case 0x3A: { u16 msg = Read16(); Read16(); Read16(); Read16(); ShowMessage(Message(BW_ZONE_TEXT, msg)); break; }  // MsgMulti
+        case 0x3A: // MsgMulti (Black 0x021b1100): an extra window, printed whole, no wait (ours: the one box)
+        {
+            u16 msg = Read16();
+            Read16(); Read16(); Read16();
+            ShowMessage(Message(BW_ZONE_TEXT, msg));
+            sVm.wait = BW_WAIT_NONE;
+            break;
+        }
         case 0x3B: Read16(); if (sVm.messageOpen) { HideFieldMessageBox(); sVm.messageOpen = FALSE; } break;          // MsgWinCloseNo
         case 0x51: { u8 b = Read8(); u16 m = BwFlex(Read16()); if (m < MOVES_COUNT) StringCopy(Buffer(b), GetMoveName(m)); break; }
         case 0x53: case 0x54: // WordSetPartyPokeSpecies / Name
@@ -1669,49 +2092,70 @@ again:
         case 0x56: { u8 b = Read8(); u16 t = BwFlex(Read16()); if (t + 1 < NUMBER_OF_MON_TYPES) StringCopy(Buffer(b), gTypesInfo[t + 1].name); break; }
 
         // --- the party
-        case 0x103: // PokePartyGetCount: dest, mode (0: all, else: not eggs)
-        {
+        case 0x103: // PokePartyGetCount(-> n, mode) (Black 0x0215b888, jump table 0x0215b8ba):
+        {           // 0 all, 1 not eggs, 2 able to battle, 3 eggs (not bad), 4 bad eggs, 5 free slots, else 0
             u16 dest = Read16(), mode = BwFlex(Read16()), n = 0, i;
-            for (i = 0; i < PARTY_SIZE; i++)
+            for (i = 0; i < gPlayerPartyCount; i++)
             {
-                u16 sp = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
-                if (sp != SPECIES_NONE && (mode == 0 || !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)))
+                struct Pokemon *mon = &gPlayerParty[i];
+                bool32 egg = GetMonData(mon, MON_DATA_IS_EGG), bad = GetMonData(mon, MON_DATA_SANITY_IS_BAD_EGG);
+                if (mode == 0 || (mode == 1 && !egg) || (mode == 2 && !egg && GetMonData(mon, MON_DATA_HP))
+                 || (mode == 3 && egg && !bad) || (mode == 4 && bad))
                     n++;
             }
-            BwVarSet(dest, n);
+            if (mode == 5)
+                n = PARTY_SIZE - gPlayerPartyCount;
+            BwVarSet(dest, mode <= 5 ? n : 0);
             break;
         }
-        case 0xFE: // PokePartyGetSpecies: dest, slot (as the National Dex number)
+        case 0xFE: // PokePartyGetSpecies(-> species, slot) (Black 0x0215b7e8): national dex number, 650 for an egg
         {
-            u16 dest = Read16(), idx = BwFlex(Read16());
-            BwVarSet(dest, idx < PARTY_SIZE ? SpeciesToNationalPokedexNum(GetMonData(&gPlayerParty[idx], MON_DATA_SPECIES)) : 0);
+            u16 dest = Read16(), idx = BwFlex(Read16()), v = 0;
+            if (idx < gPlayerPartyCount)
+                v = GetMonData(&gPlayerParty[idx], MON_DATA_IS_EGG) ? 650
+                  : SpeciesToNationalPokedexNum(GetMonData(&gPlayerParty[idx], MON_DATA_SPECIES));
+            BwVarSet(dest, v);
             break;
         }
-        case 0x220: // PokePartyFindEx: species, form, -> slot, -> found
-        {
-            u16 sp = Species(BwFlex(Read16())), i, slot = 0, found = 0;
-            u16 vs, vf;
-            Read16();
-            vs = Read16();
-            vf = Read16();
-            for (i = 0; i < PARTY_SIZE; i++)
-                if (sp && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == sp && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
-                {
-                    slot = i;
-                    found = 1;
-                    break;
-                }
-            BwVarSet(vs, slot);
+        case 0x220: // PokePartyFindEx(species, need move, -> slot, -> found) (Black 0x0216BD54): an *event* Pokémon
+        {           // of that species (BwEventMonKind); with the move check, one that doesn't know the move yet
+            u16 dex = BwFlex(Read16()), needMove = BwFlex(Read16()), vs = Read16(), vf = Read16(), move, i, found = 0;
+            s32 kind = BwEventKind(dex, &move);
+            if (kind < 0)
+            {
+                BwVarSet(vf, 0);           // not an event species: Black leaves the slot var alone
+                break;
+            }
+            if (!needMove)
+                move = MOVE_NONE;
+            BwVarSet(vs, 0);
+            for (i = 0; i < gPlayerPartyCount; i++)
+            {
+                struct Pokemon *mon = &gPlayerParty[i];
+                if (!BwEventMonKind(mon, kind) || SpeciesToNationalPokedexNum(GetMonData(mon, MON_DATA_SPECIES)) != dex)
+                    continue;
+                if (move != MOVE_NONE && MonKnowsMove(mon, move))
+                    continue;
+                BwVarSet(vs, i);
+                found = 1;
+                break;
+            }
             BwVarSet(vf, found);
             break;
         }
-        case 0x116: // PokePartyHasMoveAny: dest, move
+        case 0x228: // (species, slot) (Black 0x0216BEC0): marks an event Celebi (kind 0) / beast (kind 2) used
+            // (its met location 30010 -> 30011, 30012 -> 30013) if BwEventMonKind says it is one - which no
+            // Pokémon of ours can be for kinds 0 and 2, so Black's handler does nothing here
+            BwFlex(Read16());
+            BwFlex(Read16());
+            break;
+        case 0x116: // PokePartyHasMoveAny(-> slot, move) (Black 0x0215baf4): the first non-egg that knows it, 6 = none
         {
-            u16 dest = Read16(), mv = BwFlex(Read16()), i, has = 0;
-            for (i = 0; i < PARTY_SIZE; i++)
-                if (MonKnowsMove(&gPlayerParty[i], mv))
-                    has = 1;
-            BwVarSet(dest, has);
+            u16 dest = Read16(), mv = BwFlex(Read16()), i;
+            for (i = 0; i < gPlayerPartyCount; i++)
+                if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && MonKnowsMove(&gPlayerParty[i], mv))
+                    break;
+            BwVarSet(dest, i < gPlayerPartyCount ? i : 6);
             break;
         }
         case 0x107: // CallPokeSelect(-> chose one, -> slot, eggs allowed): the order of Black's handler's reads
@@ -1732,26 +2176,63 @@ again:
         case 0xF9: AddMoney(&gSaveBlock1Ptr->money, BwFlex(Read16())); break;
         case 0xFA: RemoveMoney(&gSaveBlock1Ptr->money, BwFlex(Read16())); break;
         case 0xFB: { u16 dest = Read16(); BwVarSet(dest, IsEnoughMoney(&gSaveBlock1Ptr->money, BwFlex(Read16()))); break; }
-        case 0x40: Read16(); Read16(); break;                 // MoneyWinDisp / Close / Update: no box yet
-        case 0x41: case 0x42: break;
+        case 0x40: Read16(); Read16(); DrawMoneyBox(GetMoney(&gSaveBlock1Ptr->money), 0, 0); break;   // MoneyWinDisp (Black 0x021b063c; its x/y placement not kept)
+        case 0x41: HideMoneyBox(); break;                                                          // MoneyWinClose (0x021b07e0)
+        case 0x42: ChangeAmountInMoneyBox(GetMoney(&gSaveBlock1Ptr->money)); break;                // MoneyWinUpdate (0x021b0730)
 
-        // --- clock (BW: day parts 0 morning, 1 day, 2 evening, 3 night)
+        // --- clock (BW: day parts 0 morning, 1 day, 2 evening, 3 night, 4 late night)
         case 0xCF: BwVarSet(Read16(), GetDayOfWeek()); break;
         case 0xD2: BwVarSet(Read16(), (GetMonth() - MONTH_JAN) % 4); break;
-        case 0xCD:
+        case 0xCD: // RTCGetDayPart (Black 0x0215ab18 -> 0x021690b4): the byte table 0x0209df24 [season][hour]
         {
-            static const u8 sParts[] = {[TIME_MORNING] = 0, [TIME_DAY] = 1, [TIME_EVENING] = 2, [TIME_NIGHT] = 3};
-            u32 t = GetTimeOfDay();
-            BwVarSet(Read16(), t < ARRAY_COUNT(sParts) ? sParts[t] : 1);
+            static const u8 sBwDayParts[4][24] = {
+                {4,4,4,4,4,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,3,3,3},
+                {4,4,4,4,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,2,2,3,3,3},
+                {4,4,4,4,4,4,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,3,3,3},
+                {4,4,4,4,4,4,4,0,0,0,0,1,1,1,1,1,1,2,2,3,3,3,3,3},
+            };
+            RtcCalcLocalTime();
+            BwVarSet(Read16(), sBwDayParts[(GetMonth() - MONTH_JAN) % 4][gLocalTime.hours % 24]);
             break;
         }
-        case 0x1C4: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }     // PokeDexIsComplete
+        case 0xCE: // CMD_CE (Black 0x0215aaf4 -> 0x0216f830): a count of 5 tests, +1 if flag 0x960 is set
+            // unverified: the other 4 tests (0x0200d298, records 7/8, 0x0200a73c, two counters >= 30) not read
+            BwVarSet(Read16(), BwFlagGet(0x960) ? 1 : 0);
+            break;
+        case 0xD4: // TrainerCardGetBirthDate (Black 0x0215abec): the DS owner's birthday; ours has none
+        {
+            u16 m = Read16(), d = Read16();
+            BwVarSet(m, 0);
+            BwVarSet(d, 0);
+            break;
+        }
+        case 0xEA: // HOFCheckIntegrity (Black 0x0215b190): 1 = flag 0x97B set and the Hall of Fame data valid
+            // unverified: Black's 2 (save block 8 unreadable) can't happen here
+            BwVarSet(Read16(), BwFlagGet(0x97B) ? 1 : 0);
+            break;
+        case 0x137: // SaveDataGetStatus (Black 0x02159a64): saves the game; its wait callback 0x021599a8 writes 1 saved / 0 failed
+        {
+            u16 dest = Read16();
+            BwVarSet(dest, sVm.immediate ? 0 : TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
+            break;
+        }
+        case 0x1C4: // BlackCity.GetValue(mode, -> value) (Black 0x02186d48): Black City's residents/areas
+            // unverified: the value per mode (Black City's population data; ours has none): 0 as before
+            BwFlex(Read16());
+            BwVarSet(Read16(), 0);
+            break;
 
         // --- scripts
         case 0x21: sVm.reserved = Read16(); break;              // RTReserveScript: next, once this one ends
 
-        // --- other warps: like MapChangeWarp
-        case 0xBE: case 0xBF: case 0xC1: case 0xC4:
+        // --- map changes: the script waits through the warp and carries on on the new map (BwMapChange).
+        // All read raw u16s. unverified: each one's own transition (events 0x02185534, 0x02185050,
+        // 0x02184e40, 0x02184d38, 0x021854b0 not read; ours is the warp's fade), and what Black does with dir
+        case 0xBE: // MapChangeFake (Black 0x021afd44): zone, x, z, dir
+        case 0xBF: // MapChangeWarpPad (Black 0x021afe64): zone, x, z, dir
+        case 0xC1: // MapChangeQuicksand (Black 0x021afdac): zone, x, z (unverified: the sinking effect 0x021bb578)
+        case 0xC2: // MapChangeWarp (Black 0x021afcd8): zone, x, z, dir
+        case 0xC4: // MapChangeCore (Black 0x021afefc): zone, x, y, z, dir
         {
             u16 zone = Read16(), x = Read16(), z;
             if (op == 0xC4)
@@ -1759,11 +2240,9 @@ again:
             z = Read16();
             if (op != 0xC1)
                 Read16();                                       // dir
-            EndScript();
-            WarpTo(zone, x, z);
-            ResetInitialPlayerAvatarState();
-            ScriptContext_Stop();
-            return TRUE;
+            if (BwMapChange(zone, x, z))
+                return TRUE;
+            break;
         }
 
         // ---- Commands BW's list leaves unnamed or undocumented. What each does was checked in Pokémon
@@ -1780,10 +2259,39 @@ again:
         case 0xA5: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }   // ISSSwitchQuery(-> on, switch)
         case 0x23A: Read16(); Read16(); break;                    // Records.Add
         case 0x25F: break;                                        // BGMAmbienceResume
-        case 0x13B: BwVarSet(Read16(), 0); break;                 // GameComm.CheckDSiWiFi(-> on): no
+        case 0x13B: BwVarSet(Read16(), 0); break;                 // CMD_13b (Black 0x0215f214): 0x02087dc4 (ARM; unverified: likely the DSi-mode check): 0
         case 0x13C: case 0x13D: case 0x13E: break;                // a sound state on / off (Black's handlers), comm housekeeping
         case 0x8E: case 0x179: break;                             // EndTrainerBattle, EndWildBattle (ours end themselves)
-        case 0x17A: break;                                        // CallWildLose (our battles white out)
+        case 0x17A: // CallWildLose (Black 0x0215b408): its white-out event replaces the script, which ends here
+            sVm.depth = 0;                                        // (our battle end performs the white-out itself)
+            break;
+        case 0x156: // CallGameClear(v) (Black 0x021b4ee0): the game-clear event replaces the script, which ends here
+            // unverified: the game-clear sequence itself (event 0x0215f735) and what v selects: not played here
+            BwFlex(Read16());
+            sVm.depth = 0;
+            break;
+        case 0x167: // CMD_167(a, byte b) (Black 0x0215d34c): b <= 1 hands over to event 0x02155a98 and ends the script
+        {
+            // unverified: which feature; b > 1 runs app process 0x70 (not done here: the script goes on)
+            BwFlex(Read16());
+            if (Read8() <= 1)
+                sVm.depth = 0;
+            break;
+        }
+        case 0x139: BwVarSet(Read16(), 0); break;                 // GameCommGetStatus (Black 0x0215f1c8): 0 first; idle comms end the wait at once
+        case 0x160: BwVarSet(Read16(), 0); break;                 // NetConnectWiFiBattle (Black 0x021b4c34): used slots of 32 (0x02009a34): none here
+        case 0x175: case 0x176: BwVarSet(Read16(), 0); break;     // CMD_175 / 176 (Black 0x0217f8a0 / 0x0217f8d0): no link work -> 0
+        case 0x169: // CMD_169(byte kind, arg, -> result) (Black 0x0215d504)
+        {
+            u8 kind = Read8();
+            u16 dest;
+            BwFlex(Read16());
+            dest = Read16();
+            if (kind >= 30 && kind <= 39)
+                BwVarSet(dest, 0);   // no partner work (0x02012f80) in ours: Black writes 0
+            // unverified: kinds 0..29 (jump table at 0x0215d56c not traced): result left as it was
+            break;
+        }
         case 0x37: Read16(); break;                               // MsgSetLoadingSpinner
         case 0xA0: break;                                         // BGMWait
 
@@ -1802,6 +2310,9 @@ again:
         case 0x1B1: sVm.wait = BW_WAIT_FADE; break;               // Fade.Wait
 
         // --- music
+        // unverified: Black's BGMPlayEx (0x021aee28) / PlayMapBGMEx (0x021af044) wait for their song-change task
+        // (0x02029a04 / 0x020298a0, not read: its length) and pause / resume the ambient channels; ours change
+        // the song at once and don't wait
         case 0x248: // BGMPlayEx: a song, faded in over `interval` frames
         {
             u16 song = BwSong(Read16());
@@ -1826,9 +2337,16 @@ again:
 
         // --- the field
         case 0x252: ShowMapNamePopup(); break;                    // Field.CallPlaceNameDisp
-        case 0xE3: FlagSet(FLAG_SYS_B_DASH); break;               // PlayerEnableRunningShoes
+        case 0xE3: // PlayerEnableRunningShoes (Black 0x0215b068 sets flag 0x963); ours reads FLAG_SYS_B_DASH
+        {
+            u16 id = BwFlagId(0x963);
+            FlagSet(FLAG_SYS_B_DASH);
+            if (id)
+                FlagSet(id);
+            break;
+        }
         case 0xD3: BwVarSet(Read16(), sVm.zone); break;           // FieldGetZoneID
-        case 0x22: BwVarSet(Read16(), 0); break;                  // FieldGetContinueFlag: not continuing a link session
+        case 0x22: BwVarSet(Read16(), 0); break;                  // FieldGetContinueFlag (Black 0x02159708); unverified: what sets Black's byte
         case 0xD8: // MapReplaceIsEventSet(id, -> set)
         {
             u16 id = BwFlex(Read16()), dest = Read16();
@@ -1875,35 +2393,127 @@ again:
 
         // --- the party
         case 0x102: { u16 dest = Read16(), i = BwFlex(Read16()); BwVarSet(dest, i < PARTY_SIZE && GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)); break; }  // IsEgg
-        case 0xFC: { u16 dest = Read16(), i = BwFlex(Read16()); BwVarSet(dest, i < PARTY_SIZE ? GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP) : 0); break; }  // GetHappiness
-        case 0xFD: // AdjustHappiness(slot, mode 0 add / 1 subtract, amount)
+        case 0xFC: // PokePartyGetHappiness(-> friendship, slot) (Black 0x0215b704): 0 for an egg or an empty slot
         {
-            u16 i = BwFlex(Read16()), mode = BwFlex(Read16()), n = BwFlex(Read16());
-            if (i < PARTY_SIZE)
+            u16 dest = Read16(), i = BwFlex(Read16());
+            BwVarSet(dest, i < gPlayerPartyCount && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)
+                         ? GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP) : 0);
+            break;
+        }
+        case 0xFD: // PokePartyAdjustHappiness(slot, amount, mode: 0 set / 1 add / 2 subtract, a raw u16) (Black 0x0215b74c)
+        {
+            u16 i = BwFlex(Read16()), n = BwFlex(Read16()), mode = Read16();
+            if (i < gPlayerPartyCount && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
             {
-                s32 f = GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
-                f = mode ? f - n : f + n;
-                f = f < 0 ? 0 : f > 255 ? 255 : f;
-                SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &f);
+                u32 f = GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
+                if (mode == 0)
+                    f = min(n, 255);
+                else if (mode == 1)
+                    f = min(f + n, 255);
+                else if (mode == 2)
+                    f = f < n ? 0 : f - n;
+                SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &f);   // other modes: written back unchanged
             }
             break;
         }
-        case 0xFF: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }   // GetForme (no forms in BW1's story)
+        // unverified: Black's 0x0215b824 writes param 111 (the form); whether our form order matches
+        // Black's form numbers per species was not checked, so 0 as before
+        case 0xFF: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }   // GetForme
         case 0x10A: // GetMove(-> move, slot, move slot)
         {
             u16 dest = Read16(), i = BwFlex(Read16()), m = BwFlex(Read16());
             BwVarSet(dest, i < PARTY_SIZE && m < MAX_MON_MOVES ? GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + m) : 0);
             break;
         }
-        case 0x115: // HasMove(-> knows it, move, slot)
+        case 0x115: // PokePartyHasMove(-> knows it, move, slot) (Black 0x0215bab0 -> 0x0215b500): never for an egg
         {
             u16 dest = Read16(), mv = BwFlex(Read16()), i = BwFlex(Read16()), k;
             bool32 has = FALSE;
-            for (k = 0; i < PARTY_SIZE && k < MAX_MON_MOVES; k++)
+            for (k = 0; i < gPlayerPartyCount && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && k < MAX_MON_MOVES; k++)
                 if (GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + k) == mv)
                     has = TRUE;
             BwVarSet(dest, has);
             break;
+        }
+        case 0x10B: // PokePartyLearnMove(slot, move slot, move) (Black 0x0215bd2c): move 0 = forget that move
+        {
+            u16 i = BwFlex(Read16()), m = BwFlex(Read16()), move = BwFlex(Read16()), k;
+            struct Pokemon *mon = &gPlayerParty[i];
+            if (i >= gPlayerPartyCount)
+                break;
+            if (m > MAX_MON_MOVES)
+            {
+                GiveMoveToMon(mon, move);   // 0x020180f4; unverified: what it does with four moves already
+            }
+            else if (move == MOVE_NONE)
+            {
+                // the later moves, their PP and PP-ups move up one slot; the last slot is cleared
+                u8 bonuses = GetMonData(mon, MON_DATA_PP_BONUSES), newBonuses = 0;
+                u16 moves[MAX_MON_MOVES];
+                u8 pp[MAX_MON_MOVES];
+                if (m >= MAX_MON_MOVES)
+                    break;                  // unverified: Black's move slot 4 (no use)
+                for (k = 0; k < MAX_MON_MOVES; k++)
+                {
+                    u32 from = k < m ? k : k + 1;
+                    moves[k] = from < MAX_MON_MOVES ? GetMonData(mon, MON_DATA_MOVE1 + from) : MOVE_NONE;
+                    pp[k] = from < MAX_MON_MOVES ? GetMonData(mon, MON_DATA_PP1 + from) : 0;
+                    if (from < MAX_MON_MOVES)
+                        newBonuses |= ((bonuses >> (2 * from)) & 3) << (2 * k);
+                }
+                for (k = 0; k < MAX_MON_MOVES; k++)
+                {
+                    SetMonData(mon, MON_DATA_MOVE1 + k, &moves[k]);
+                    SetMonData(mon, MON_DATA_PP1 + k, &pp[k]);
+                }
+                SetMonData(mon, MON_DATA_PP_BONUSES, &newBonuses);
+            }
+            else if (m < MAX_MON_MOVES)
+            {
+                RemoveMonPPBonus(mon, m);   // 0x020181f4(mon, move, slot); unverified: its PP / PP-up handling
+                SetMonMoveSlot(mon, move, m);
+            }
+            break;
+        }
+        case 0x111: // PokePartySetIV(slot, param 70-75 = HP, Atk, Def, Speed, SpAtk, SpDef, value <= 31) (Black 0x0215c0d0)
+        {
+            u16 i = BwFlex(Read16()), id = BwFlex(Read16()), v = BwFlex(Read16());
+            if (id >= 70 && id <= 75 && v <= MAX_PER_STAT_IVS && i < gPlayerPartyCount)
+            {
+                u32 iv = v;
+                SetMonData(&gPlayerParty[i], MON_DATA_HP_IV + (id - 70), &iv);
+                CalculateMonStats(&gPlayerParty[i]);
+            }
+            break;
+        }
+        case 0x11A: // PokePartyGetMetDate(-> a, -> b, -> c, slot) (Black 0x0215c064: params 146-148); ours keep no met date
+        {
+            u16 a = Read16(), b = Read16(), c = Read16();
+            BwFlex(Read16());
+            BwVarSet(a, 0);
+            BwVarSet(b, 0);
+            BwVarSet(c, 0);
+            break;
+        }
+        case 0x106: // CallEggHatch(-> slot) (Black 0x021b63d4): the first egg (not bad) with its counter at 0
+        {
+            u16 dest = Read16(), k;
+            for (k = 0; k < gPlayerPartyCount; k++)
+                if (GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG) && !GetMonData(&gPlayerParty[k], MON_DATA_SANITY_IS_BAD_EGG)
+                 && GetMonData(&gPlayerParty[k], MON_DATA_FRIENDSHIP) == 0)
+                    break;
+            if (k == gPlayerPartyCount || sVm.immediate)
+                break;                      // Black: no egg ready -> returns 0, dest untouched
+            BwVarSet(dest, k);
+            if (sVm.messageOpen)
+            {
+                HideFieldMessageBox();
+                sVm.messageOpen = FALSE;
+            }
+            gSpecialVar_0x8004 = k;
+            EggHatch();                     // our hatching scene; its return re-enables the script
+            ScriptContext_Stop();
+            return TRUE;
         }
         case 0x108: // GetLearnedMoveCount
         {
@@ -1914,14 +2524,32 @@ again:
             BwVarSet(dest, n);
             break;
         }
-        case 0x101: // IsFullHP
+        case 0x101: // PokePartyIsFullHP(-> full, slot) (Black 0x0215b660): an egg counts as full
         {
             u16 dest = Read16(), i = BwFlex(Read16());
-            BwVarSet(dest, i < PARTY_SIZE && GetMonData(&gPlayerParty[i], MON_DATA_HP) == GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP));
+            BwVarSet(dest, i < gPlayerPartyCount && (GetMonData(&gPlayerParty[i], MON_DATA_HP) == GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP)
+                                                    || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)));
             break;
         }
         case 0x100: BwVarSet(Read16(), PartyHasPokerus()); break;            // IsPokerusAny
-        case 0x113: { u16 dest = Read16(); Read16(); BwVarSet(dest, 1); break; }               // IsOriginGame
+        case 0x113: // PokePartyIsOriginGame(-> yes, slot) (Black 0x0215be24): OT id, OT name, OT sex and game are the player's
+        {
+            u16 dest = Read16(), i = BwFlex(Read16());
+            bool32 yes = FALSE;
+            if (i < gPlayerPartyCount)
+            {
+                struct Pokemon *mon = &gPlayerParty[i];
+                u8 name[PLAYER_NAME_LENGTH + 1];
+                const u8 *id = gSaveBlock2Ptr->playerTrainerId;
+                GetMonData(mon, MON_DATA_OT_NAME, name);
+                yes = GetMonData(mon, MON_DATA_OT_ID) == (id[0] | (id[1] << 8) | (id[2] << 16) | ((u32)id[3] << 24))
+                   && StringCompare(name, gSaveBlock2Ptr->playerName) == 0
+                   && GetMonData(mon, MON_DATA_OT_GENDER) == gSaveBlock2Ptr->playerGender
+                   && GetMonData(mon, MON_DATA_MET_GAME) == GAME_VERSION;
+            }
+            BwVarSet(dest, yes);
+            break;
+        }
         case 0x112: // GetEVTotal
         {
             u16 dest = Read16(), i = BwFlex(Read16()), k, n = 0;
@@ -1930,22 +2558,22 @@ again:
             BwVarSet(dest, n);
             break;
         }
-        case 0x114: // GetPkmCountBySpecies(species, -> count)
+        case 0x114: // PokePartyGetCountBySpecies(species, -> count) (Black 0x0215b904): its dex number, any form, not eggs
         {
-            u16 sp = Species(BwFlex(Read16())), dest = Read16(), k, n = 0;
-            for (k = 0; k < gPlayerPartyCount; k++)
-                if (!GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG) && GetMonData(&gPlayerParty[k], MON_DATA_SPECIES) == sp)
+            u16 dex = BwFlex(Read16()), dest = Read16(), k, n = 0;
+            for (k = 0; dex && dex <= NATIONAL_DEX_GENESECT && k < gPlayerPartyCount; k++)
+                if (!GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG) && SpeciesToNationalPokedexNum(GetMonData(&gPlayerParty[k], MON_DATA_SPECIES)) == dex)
                     n++;
             BwVarSet(dest, n);
             break;
         }
-        case 0x118: // FindPkm(species, -> found, -> slot)
+        case 0x118: // PokePartyFind(species, -> found, -> slot) (Black 0x0215ba18): as 0x114, the first one
         {
-            u16 sp = Species(BwFlex(Read16())), ok = Read16(), slot = Read16(), k;
+            u16 dex = BwFlex(Read16()), ok = Read16(), slot = Read16(), k;
             BwVarSet(ok, 0);
-            for (k = 0; k < gPlayerPartyCount; k++)
+            for (k = 0; dex && dex <= NATIONAL_DEX_GENESECT && k < gPlayerPartyCount; k++)
             {
-                if (!GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG) && GetMonData(&gPlayerParty[k], MON_DATA_SPECIES) == sp)
+                if (!GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG) && SpeciesToNationalPokedexNum(GetMonData(&gPlayerParty[k], MON_DATA_SPECIES)) == dex)
                 {
                     BwVarSet(ok, 1);
                     BwVarSet(slot, k);
@@ -1954,19 +2582,14 @@ again:
             }
             break;
         }
-        case 0x10D: // GetMemberByType(-> slot, 1 an egg / 2 fainted)
-        {
-            u16 dest = Read16(), cond = BwFlex(Read16()), k;
-            BwVarSet(dest, 0xFF);
-            for (k = 0; k < gPlayerPartyCount; k++)
-            {
-                bool32 egg = GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG);
-                if ((cond == 1 && egg) || (cond == 2 && !egg && GetMonData(&gPlayerParty[k], MON_DATA_HP) == 0))
-                {
-                    BwVarSet(dest, k);
-                    break;
-                }
-            }
+        case 0x10D: // PokePartyGetMemberByType(-> slot, mode) (Black 0x0215b848): 1 the first non-egg, 2 the first
+        {           // able to battle; none: the party count; other modes 0
+            u16 dest = Read16(), mode = BwFlex(Read16()), k = 0;
+            if (mode == 1 || mode == 2)
+                for (k = 0; k < gPlayerPartyCount; k++)
+                    if (!GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG) && (mode == 1 || GetMonData(&gPlayerParty[k], MON_DATA_HP)))
+                        break;
+            BwVarSet(dest, k);
             break;
         }
         case 0x11B: // GetTypes(-> type 1, -> type 2, slot): BW's type numbers are the games' usual order
@@ -1979,15 +2602,26 @@ again:
         }
         case 0x11D: Read16(); break;                              // TrainerCard.SetFavePokemon
         case 0x11E: Read16(); break;                              // TrainerCard.SaveGymVictoryParty
-        case 0x121: // Box.GetPkmCount(-> count, mode): 4 = free slots, else Pokémon stored
-        {
+        case 0x121: // BoxGetCount(-> n, mode) (Black 0x0215b994, jump table 0x0215b9ce):
+        {           // 0 stored, 1/2 stored non-eggs, 3 eggs, 4 none, 5 free slots (Black 720 - stored; ours our PC's size)
             u16 dest = Read16(), mode = BwFlex(Read16());
-            u32 b, s, used = 0;
+            u32 b, s, used = 0, eggs = 0;
             for (b = 0; b < TOTAL_BOXES_COUNT; b++)
                 for (s = 0; s < IN_BOX_COUNT; s++)
                     if (GetBoxMonDataAt(b, s, MON_DATA_SPECIES))
+                    {
                         used++;
-            BwVarSet(dest, mode == 4 ? TOTAL_BOXES_COUNT * IN_BOX_COUNT - used : used);
+                        if (GetBoxMonDataAt(b, s, MON_DATA_IS_EGG))
+                            eggs++;
+                    }
+            switch (mode)
+            {
+            case 0:  BwVarSet(dest, used); break;
+            case 1: case 2: BwVarSet(dest, used - eggs); break;
+            case 3:  BwVarSet(dest, eggs); break;
+            case 5:  BwVarSet(dest, TOTAL_BOXES_COUNT * IN_BOX_COUNT - used); break;
+            default: BwVarSet(dest, 0); break;
+            }
             break;
         }
 
@@ -1998,31 +2632,32 @@ again:
             BwVarSet(dest, bwItem < ARRAY_COUNT(sBwItemPocket) ? sBwItemPocket[bwItem] : 0);
             break;
         }
-        case 0xBA: { u16 it = Item(BwFlex(Read16())), dest = Read16(); BwVarSet(dest, it && GetItemPocket(it) == POCKET_TM_HM); break; }   // IsTMHM
+        case 0xBA: { u16 it = Item(Read16()), dest = Read16(); BwVarSet(dest, it && GetItemPocket(it) == POCKET_TM_HM); break; }   // IsTMHM (Black 0x021af6c4)
+        // unverified: Black's 0x021af71c writes item data field 15 (4 = Poké Ball, see 0x0215c40c); which
+        // byte of a/0/2/4 that is (0x02020fe4's switch) was not read, so no table yet: 0 as before
         case 0xBD: { Read16(); BwVarSet(Read16(), 0); break; }    // GetClass
 
-        // --- the Pokédex (BW's counts are the Unova dex: Victini to Genesect)
-        case 0xDD: // GetDexCount(caught only, -> count)
+        // --- the Pokédex (Black counts national 1..649: 0x0200c720 only rejects 0 and > 649)
+        case 0xDD: // PokeDexGetCount(mode 0 seen / 1 caught, -> count) (Black 0x0215af98); other modes 0
         {
-            u16 caught = BwFlex(Read16()), dest = Read16(), sp, n = 0;
-            for (sp = NATIONAL_DEX_VICTINI; sp <= NATIONAL_DEX_GENESECT; sp++)
-                if (GetSetPokedexFlag(sp, caught ? FLAG_GET_CAUGHT : FLAG_GET_SEEN))
-                    n++;
+            u16 mode = BwFlex(Read16()), dest = Read16(), sp, n = 0;
+            if (mode <= 1)
+                for (sp = 1; sp <= NATIONAL_DEX_GENESECT; sp++)
+                    if (GetSetPokedexFlag(sp, mode ? FLAG_GET_CAUGHT : FLAG_GET_SEEN))
+                        n++;
             BwVarSet(dest, n);
             break;
         }
-        case 0xDF: // IsSpeciesRegistered(caught only, species, -> registered)
+        case 0xDF: // PokeDexIsRegist(mode 0 seen / 1 caught, species, -> registered) (Black 0x0215af40); other modes 0
         {
-            u16 caught = BwFlex(Read16()), dex = BwFlex(Read16()), dest = Read16();
-            BwVarSet(dest, dex && dex < NATIONAL_DEX_COUNT && GetSetPokedexFlag(dex, caught ? FLAG_GET_CAUGHT : FLAG_GET_SEEN));
+            u16 mode = BwFlex(Read16()), dex = BwFlex(Read16()), dest = Read16();
+            BwVarSet(dest, mode <= 1 && dex && dex <= NATIONAL_DEX_GENESECT && GetSetPokedexFlag(dex, mode ? FLAG_GET_CAUGHT : FLAG_GET_SEEN));
             break;
         }
-        case 0xDE: // RegisterSpecies(mode, species): seen and caught
+        case 0xDE: // PokeDexRegist(mode, species) (Black 0x0215aee8): mode 0 = seen and caught; other modes do nothing
         {
-            u16 dex;
-            Read16();
-            dex = BwFlex(Read16());
-            if (dex && dex < NATIONAL_DEX_COUNT)
+            u16 mode = BwFlex(Read16()), dex = BwFlex(Read16());
+            if (mode == 0 && dex && dex <= NATIONAL_DEX_GENESECT)
             {
                 GetSetPokedexFlag(dex, FLAG_SET_SEEN);
                 GetSetPokedexFlag(dex, FLAG_SET_CAUGHT);
@@ -2064,12 +2699,15 @@ again:
         case 0x125: break;                                                               // PlayHOFMachineSeq
 
         case 0xCC: BwVarSet(Read16(), Top()->text); break;      // RTGetTextFile: the running script's text file
-        case 0x1EC: // ObjInit.SetNPCGPos(npc, dir, x, y, z): where an NPC stands when the map loads
-        {
-            u16 npc = BwFlex(Read16()), dir = BwFlex(Read16()), x = BwFlex(Read16()), z;
+        case 0x1EC: // ObjInit.SetNPCGPos(index, dir, x, y, z) (Black 0x0215b2c4 -> 0x02162748): entry `index` of
+        {           // the zone's NPC list stands here, unless it's on a rail; y (height): ours are flat
+            // The first parameter is an index into the zone's NPC list, not an actor id. For every use in
+            // Black's scripts (zones 16, 136, 191, 205, 321, 326) the NPC at that index has uid == index and
+            // is not on a rail (checked in the ROM's zone entities, a/1/2/5), so the index is used as the uid.
+            u16 index = BwFlex(Read16()), dir = BwFlex(Read16()), x = BwFlex(Read16()), z;
             Read16();
             z = BwFlex(Read16());
-            SetActorPos(npc, x, z, dir, TRUE);
+            SetActorPos(index, x, z, dir, TRUE);
             break;
         }
         case 0x1EB: case 0x1EA: Read16(); Read16(); Read16(); Read16(); break;   // ObjInit warp / sign positions (not yet)
@@ -2121,6 +2759,252 @@ again:
                 PlayFanfare(MUS_HEAL);
             sVm.wait = BW_WAIT_FANFARE;
             break;
+
+        // --- audit batches 4-6 (ops 0x1AD-0x260), checked against Black's handlers (2026-11-27)
+
+        // the elevator-style destination menus (global 10405-10424)
+        case 0x1CB: // DestList.Set(offset) (Black 0x021b6ae0): the table is inline script data at pc + offset
+        {
+            s32 off = Read32();
+            sVm.destList = f->code + f->pc + off;
+            sVm.destListEnd = f->code + f->size;
+            break;
+        }
+        case 0x1CC: // DestList.AddMenu (Black 0x021b6afc): a list item per destination outside this zone, value = its index
+        {
+            u32 i;
+            for (i = 0; i < 8 && BwDestEntry(i); i++)
+                if (BwDestField(i, 1) != sVm.zone)
+                    MenuAdd(BwDestField(i, 0), i);
+            break;
+        }
+        case 0x1CD: // DestList.Warp(index) (Black 0x021b6b6c): to that entry's zone and tile; yields either way
+        {
+            u16 index = BwFlex(Read16());
+            if (BwDestEntry(index) && BwMapChange(BwDestField(index, 1), BwDestField(index, 2), BwDestField(index, 4)))
+                return TRUE;
+            return TRUE;                   // Black returns 1 without an event too: on next frame
+        }
+
+        // the Pokédex (Black's own counts, see BwDexCountEx)
+        case 0x1CE: // PokeDex.IsComplete(-> result, mode) (Black 0x021b5eb8): 1 national, 2 Unova seen, 3 Unova caught
+        {
+            u16 dest = Read16(), mode = BwFlex(Read16());
+            if (mode >= 1 && mode <= 3)    // other modes: dest untouched
+                BwVarSet(dest, BwDexComplete(mode));
+            break;
+        }
+        case 0x1CF: // PokeDex.GetEvaluation(mode, -> message, -> count) (Black 0x021b5df8): Juniper's rating
+        {           // tables 0x021d992c / 0x021d9904 / 0x021d98dc: {max count, message}, a 0 max ends the list
+            static const u16 sNational[][2] = {{39, 34}, {79, 35}, {119, 36}, {159, 37}, {199, 38}, {249, 39}, {299, 40},
+                {349, 41}, {399, 42}, {449, 43}, {499, 44}, {549, 45}, {599, 46}, {614, 47}, {629, 48}, {633, 49}, {0, 49}};
+            static const u16 sUnovaSeen[][2] = {{14, 4}, {24, 5}, {39, 6}, {59, 7}, {89, 8}, {114, 9}, {134, 10}, {144, 11}, {149, 12}, {0, 12}};
+            static const u16 sUnovaCaught[][2] = {{29, 21}, {49, 22}, {69, 23}, {89, 24}, {104, 25}, {119, 26}, {134, 27}, {144, 28}, {149, 29}, {0, 29}};
+            u16 mode = BwFlex(Read16()), msgDest = Read16(), countDest = Read16(), count, msg;
+            const u16 (*t)[2];
+            BwVarSet(msgDest, 5);
+            BwVarSet(countDest, 0);
+            if (mode == 1)
+            {
+                count = BwDexCountEx(FlagGet(FLAG_UNOVA_START + BW_NATIONAL_DEX_FLAG) ? BW_DEX_NATIONAL_CAUGHT : BW_DEX_UNOVA_CAUGHT, FALSE);
+                t = sNational;
+                msg = BwDexComplete(1) ? 50 : 0xFFFF;
+            }
+            else if (mode == 2)
+            {
+                count = BwDexCountEx(BW_DEX_UNOVA_SEEN, FALSE);
+                t = sUnovaSeen;
+                msg = BwDexComplete(2) ? 13 : 0xFFFF;
+            }
+            else if (mode == 3)
+            {
+                count = BwDexCountEx(BW_DEX_UNOVA_CAUGHT, FALSE);
+                t = sUnovaCaught;
+                msg = BwDexComplete(3) ? 30 : 0xFFFF;
+            }
+            else
+            {
+                break;
+            }
+            if (msg == 0xFFFF)
+                for (;; t++)
+                    if ((*t)[0] == 0 || count <= (*t)[0])
+                    {
+                        msg = (*t)[1];
+                        break;
+                    }
+            BwVarSet(msgDest, msg);
+            BwVarSet(countDest, count);
+            break;
+        }
+        case 0x1D0: FlagSet(FLAG_UNOVA_START + BW_NATIONAL_DEX_FLAG); break;     // PokeDex.GiveNational (Black 0x0215afe0)
+        case 0x1D1: BwVarSet(Read16(), FlagGet(FLAG_UNOVA_START + BW_NATIONAL_DEX_FLAG)); break;   // PokeDex.HasNational (0x0215aff4)
+        // PokeDex.SetMode (Black 0x0215b014): Black's dex bits 1..10 := 1; unverified: what they switch in its Pokédex app
+        case 0x1D2: FlagSet(FLAG_UNOVA_START + BW_DEX_MODE1_FLAG); break;
+        case 0x1DA: // Block29.SlotHas(slot, -> result) (Black 0x021cff78): 0 first, 1 only for a slot record ours never has
+            BwFlex(Read16());
+            BwVarSet(Read16(), 0);
+            break;
+
+        // the move tutors (global 2280-2299) and the Move Relearner
+        case 0x1E4: { u16 mode = BwFlex(Read16()); BwVarSet(Read16(), BwTutorScan(mode, TRUE)); break; }   // MoveTutor.CheckParty (Black 0x021b60f4)
+        case 0x1E5: // MoveTutor.CheckMon(mode, slot, -> result) (Black 0x021b6164): 0 ok, 1 can't learn, 2 not friendly, 3 knows it
+        {
+            u16 mode = BwFlex(Read16()), slot = BwFlex(Read16()), dest = Read16(), r = 1, move;
+            if (slot < gPlayerPartyCount && (move = BwTutorMove(&gPlayerParty[slot], mode)) != MOVE_NONE)
+            {
+                struct Pokemon *mon = &gPlayerParty[slot];
+                if (!GetMonData(mon, MON_DATA_IS_EGG) && MonKnowsMove(mon, move))
+                    r = 3;
+                else if (GetMonData(mon, MON_DATA_FRIENDSHIP) < 255)
+                    r = 2;
+                else
+                    r = 0;
+            }
+            BwVarSet(dest, r);
+            break;
+        }
+        case 0x1E7: // MoveTutor.Teach(mode, -> result, -> slot) (Black 0x021b61e8)
+        {
+            u16 mode = BwFlex(Read16()), result = Read16();
+            Read16();
+            if (BwTutorScan(mode, FALSE) != 0)
+            {
+                BwVarSet(result, 0);       // nobody can learn it: result 0, on next frame (Black returns 1, no event)
+                return TRUE;
+            }
+            // unverified: Black's party-select-and-teach app (0x0215a0e8) and what it writes: not done here,
+            // result and slot are left as they were
+            break;
+        }
+        case 0x1E8: // MoveRelearner.HasMoves(-> result, slot) (Black 0x0215bfd4); invalid slot: result untouched
+        {           // unverified: that Black's list 0x0216f948 is the level-up moves (not dumped)
+            u16 dest = Read16(), slot = BwFlex(Read16());
+            if (slot < gPlayerPartyCount)
+                BwVarSet(dest, CanBoxMonRelearnMoves(&gPlayerParty[slot].box, MOVE_RELEARNER_LEVEL_UP_MOVES) != 0);
+            break;
+        }
+
+        // the party
+        case 0x236: // (-> type, slot) (Black 0x021b62c8): the Hidden Power type, 0xFFFF if it can't learn TM10
+        {
+            u16 dest = Read16(), slot = BwFlex(Read16()), type = 0xFFFF;
+            if (slot < gPlayerPartyCount && CanLearnTeachableMove(GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES), MOVE_HIDDEN_POWER))
+                type = BwHiddenPowerType(&gPlayerParty[slot]);
+            BwVarSet(dest, type);
+            break;
+        }
+        case 0x237: // (slot, mode, -> result) (Black 0x021b5ce8): the IV judge; mode 0 the total, no such slot 0
+        {
+            u16 slot = BwFlex(Read16()), mode = BwFlex(Read16()), dest = Read16();
+            u32 i, sum = 0;
+            if (slot >= gPlayerPartyCount)
+            {
+                BwVarSet(dest, 0);
+                break;
+            }
+            for (i = 0; i < NUM_STATS; i++)
+                sum += GetMonData(&gPlayerParty[slot], MON_DATA_HP_IV + i);
+            if (mode == 0)
+                BwVarSet(dest, sum);
+            // unverified: modes 1-7 (jump table 0x021b5d98, not dumped; Black's scripts use mode 0 only): not written
+            break;
+        }
+        case 0x238: // (-> move) (Black 0x021b6590): the move of a random TM/HM in the bag, 0 if there's none
+        {           // (Black picks among its pocket's slots in its order; ours are in our pocket's order)
+            u16 dest = Read16(), n = 0, i, k, move = 0;
+            for (i = 0; i < gBagPockets[POCKET_TM_HM].capacity; i++)
+                if (GetBagItemId(POCKET_TM_HM, i) != ITEM_NONE)
+                    n++;
+            if (n)
+            {
+                k = ((u32)Random() * n) >> 16;
+                for (i = 0; i < gBagPockets[POCKET_TM_HM].capacity; i++)
+                    if (GetBagItemId(POCKET_TM_HM, i) != ITEM_NONE && k-- == 0)
+                    {
+                        move = ItemIdToBattleMoveId(GetBagItemId(POCKET_TM_HM, i));
+                        break;
+                    }
+            }
+            BwVarSet(dest, move);
+            break;
+        }
+
+        // tables in Black's code
+        case 0x232: case 0x233: // (index, -> value) (Black 0x0215b464 / 0x0215b488): u16 tables 0x02171160 / 0x02171170
+        {
+            static const u16 sTable232[] = {0xF, 0x37, 0x40, 0x1E, 0x35, 0x2B, 0x9A, 0xD};
+            static const u16 sTable233[] = {0x11D, 0x219, 0x217, 0x119, 0x60, 0x21A, 0x218, 0x11C};
+            u16 i = BwFlex(Read16()), dest = Read16();
+            if (i < 8)                     // unverified: past the 8 entries dumped (Black has no bounds check): left as it was
+                BwVarSet(dest, op == 0x232 ? sTable232[i] : sTable233[i]);
+            break;
+        }
+        case 0x234: // (index, -> value) (Black 0x021b7364): table 0x021d99e8, index >= 11 reads entry 0
+        {
+            static const u16 sTable[] = {0x75, 0x75, 0x76, 0x85, 0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD, 0xFE};
+            u16 i = BwFlex(Read16());
+            BwVarSet(Read16(), sTable[i < ARRAY_COUNT(sTable) ? i : 0]);
+            break;
+        }
+        case 0x20D: // (wide, -> a, -> b, -> c) (Black 0x021d2468): a random pick n < 22 (30 if wide): n + 22, n + 53, table[n]
+        {
+            // unverified: Black's special date (save block 37 bytes 14/15 against today's date: n = 30, a = 52,
+            // b = 83) - ours keeps no such date, so it's always the random pick
+            static const u16 sTable[] = {0x06A1, 0x05D6, 0x0699, 0x05FE, 0x0687, 0x05A3, 0x0624, 0x06A3, 0x061A, 0x06B5,
+                0x060B, 0x0602, 0x06A0, 0x057D, 0x0249, 0x020A, 0x0257, 0x024B, 0x0253, 0x0208, 0x01FF, 0x0213, 0x0233,
+                0x0210, 0x022B, 0x0252, 0x0206, 0x0245, 0x026A, 0x02C5, 0x062B};   // 0x021DD6D0
+            u16 wide = BwFlex(Read16()), a = Read16(), b = Read16(), c = Read16();
+            u16 n = ((u32)Random() * (wide ? 30 : 22)) >> 16;   // Black 0x020056EC: rand * n >> 32
+            BwVarSet(a, n + 22);
+            BwVarSet(b, n + 53);
+            BwVarSet(c, sTable[n]);
+            break;
+        }
+        case 0x25C: // six -> vars (Black 0x0215f52c): six different random numbers 0..51, each + 55
+        {
+            u16 dest[6], got[6];
+            u32 i, j, k;
+            for (i = 0; i < 6; i++)
+                dest[i] = Read16();
+            for (i = 0; i < 6; i++)
+            {
+                u32 r = ((u32)Random() * (52 - i)) >> 16;   // Black 0x020056ec: random below 52 - i
+                for (k = 0; k < 52; k++)                     // the r-th number not drawn yet
+                {
+                    for (j = 0; j < i && got[j] != k; j++)
+                        ;
+                    if (j == i && r-- == 0)
+                        break;
+                }
+                got[i] = k;
+            }
+            for (i = 0; i < 6; i++)
+                BwVarSet(dest[i], got[i] + 55);
+            break;
+        }
+        case 0x25D: BwVarSet(Read16(), sBwGameData28); break;   // (-> value) (Black 0x0215f2b8): gamedata+28 (see sBwGameData28)
+        case 0x25E: sBwGameData28 = 0; break;                   // (Black 0x0215f2dc): gamedata+28 := 0
+
+        // messages and actors
+        case 0x243: // (msg, arg) (Black 0x021b1334): a message from the zone's own text, shown with font 4 of
+        {           // Black's font archive (a/0/2/3, archive id 23 - the plaques of zones 245-248)
+            // unverified: the window 0x02191a10 makes with `arg` and its wait 0x021b1241 (not read): ours is the
+            // ordinary message box in our font, waiting like MsgSystem
+            u16 msg = Read16();
+            Read16();
+            ShowMessage(Message(BW_ZONE_TEXT, msg));
+            break;
+        }
+        case 0x247: // (actor, x, z, dir) (Black 0x021b229c): the actor stands on that cell, facing dir
+        {           // unverified: the effect Black then adds to it (0x021c7684(map, actor, 40, 250)): not done
+            u16 actor = BwFlex(Read16()), x = BwFlex(Read16()), z = BwFlex(Read16()), dir = BwFlex(Read16());
+            SetActorPos(actor, x, z, dir, TRUE);
+            break;
+        }
+
+        // sound: Black starts ambient sound 0x68A (Black 0x021b23e0 -> 0x021f3d74); ours has no ambient channels
+        case 0x260: break;
 
         default:
             BW_TRACE("[bw] skip %x at %u", op, f->pc - 2);
@@ -2203,13 +3087,38 @@ void Script_BwScript(struct ScriptContext *ctx)
     ctx->waitAfterCallNative = TRUE;
 }
 
+// A script suspended while its map change loads the new map (BwMapChange): the new map's on-load
+// scripts run with a VM of their own and the suspended one is put back afterwards (Black runs them
+// in their own script work; its temporary variables 0x8000+ are the suspended script's too).
+static EWRAM_DATA typeof(sVm) sBwSuspendedVm = {0};
+
 // bwscript_init: the same, run to its end right away (a map's on-load scripts).
 void Script_BwScriptInit(struct ScriptContext *ctx)
 {
-    if (!Start(ctx, TRUE))
-        return;
-    while (Run())
-        ;
+    u32 rounds = 0;
+    bool32 suspended = sVm.depth != 0;
+    if (suspended)
+        memcpy(&sBwSuspendedVm, &sVm, sizeof(sVm));
+    // Black's on-load scripts always finish in their frame. One that keeps going here (waiting on
+    // something that can't change while no frame passes) would hang the game: report and stop it.
+    if (Start(ctx, TRUE))
+    {
+        while (Run())
+        {
+            if (++rounds > 1000)
+            {
+#ifdef PLATFORM_WEB
+                emscripten_log(1, "[bw] on-load script runaway: zone %d depth %d pc %u wait %d", sVm.zone, sVm.depth,
+                    sVm.depth ? Top()->pc : 0, sVm.wait);
+#endif
+                sVm.depth = 0;
+                EndScript();
+                break;
+            }
+        }
+    }
+    if (suspended)
+        memcpy(&sVm, &sBwSuspendedVm, sizeof(sVm));
 }
 
 #include "data/bw_start_flags.h"

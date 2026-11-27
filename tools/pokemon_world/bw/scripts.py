@@ -20,7 +20,8 @@ SIZES = {'byte': 1, 'ushort': 2, 'const ushort': 2, 'ref ushort': 2, 'fx16': 2, 
 MSG_ZONE_FILE = 1024      # textFile argument meaning "this zone's text file"
 # message commands: opcode -> (index of the text file param or None, index of the message id param)
 MESSAGES = {0x3D: (0, 1), 0x3C: (0, 1), 0x48: (0, 1), 0x49: (0, 1), 0x34: (None, 0), 0x35: (None, 0),
-            0x38: (None, 0), 0x43: (None, 0), 0x4A: (None, 0)}
+            0x38: (None, 0), 0x43: (None, 0), 0x4A: (None, 0),
+            0x243: (None, 0)}   # 0x243 (Black 0x021b1334): the zone's own text, in a special font
 YESNO = 0x47
 
 

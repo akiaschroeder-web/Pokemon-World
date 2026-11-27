@@ -40,13 +40,21 @@ fs.mkdirSync(out, { recursive: true });
     console.log(`[console] ${t}`);
   });
   // Keep a flood of messages (e.g. a failing assert in a loop) from taking the page down:
-  // pass on the first 300, then count the rest.
-  await page.addInitScript((MAXLOG) => {
+  // pass on the first 300, then count the rest (and say once that lines are being dropped).
+  // The harness's own debug lines ([ref] script trace, [player] and other Web_Debug* output) have a
+  // separate, much larger limit (MAXREF), so a long reference run isn't cut off after 300 lines.
+  await page.addInitScript(([MAXLOG, MAXREF]) => {
     const log = console.log.bind(console), err = console.error.bind(console);
-    let n = 0;
-    const wrap = (f) => (...a) => { if (++n <= MAXLOG) f(...a); else if (n % 100000 === 0) f(`[drive] ${n} messages`); };
+    let n = 0, r = 0;
+    const isDebug = (a) => typeof a[0] === 'string' && /^\[(ref|player)\] /.test(a[0]);
+    const wrap = (f) => (...a) => {
+      if (isDebug(a)) { if (++r <= MAXREF) f(...a); else if (r === MAXREF + 1) f(`[drive] over ${MAXREF} debug lines: dropping the rest`); return; }
+      if (++n <= MAXLOG) f(...a);
+      else if (n === MAXLOG + 1) f(`[drive] over ${MAXLOG} messages: dropping the rest`);
+      else if (n % 100000 === 0) f(`[drive] ${n} messages`);
+    };
     console.log = wrap(log); console.error = wrap(err); console.warn = wrap(err);
-  }, +(process.env.MAXLOG || 300));
+  }, [+(process.env.MAXLOG || 300), +(process.env.MAXREF || 1000000)]);
   // If the game stops handing frames back (a loop waiting on something that only the
   // V-blank interrupt would change), pause it in the debugger and print where it is.
   const cdp = await page.context().newCDPSession(page);

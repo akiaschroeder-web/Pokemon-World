@@ -1,101 +1,81 @@
 """Pokémon World: the real parameter sizes of Pokémon Black's script commands.
 
-bw_script_commands.json (PokeScriptSDK5's list, via CTRMapV) guesses the parameters of many commands
-it has no documentation for, and some guesses are wrong: CMD_24F has no parameters, not six, so
-reading Nuvema Town's "leaving the house" script with the list's sizes runs into garbage and
-the game hangs. The sizes below were checked two ways (2026-11-26):
-  - the command's handler in Black's code (the table at 0x0217062C in overlay 10): the calls
-    to the script readers (u16 0x02011330, u32 0x0201134C, variable 0x02159AE8 / 0x02159B10)
-    and inline byte reads;
-  - Black's own scripts: decoding every use of the command with each candidate size, the size
-    after which the next instructions read as ordinary commands wins (ties: the handler's).
-FIXES: opcode -> total bytes of parameters (2-byte parameters, a trailing byte if odd).
+The sizes come from Black's own code: derive_param_sizes.py walks every path of each command's
+handler (Black's table at 0x0217062C in overlay 10, 0x261 entries) and of the functions and wait
+callbacks it passes the VM to, and records each read of the script in order - READ16 0x02011330,
+READ32 0x0201134C, VALUE 0x02159B10, VARREF 0x02159AE8 (2, 4, 2, 2 bytes) and inline byte reads of
+vm->pc. Its result is bw_param_reads.json (regenerate it with derive_param_sizes.py after changing
+the walker). Where the derived reads have the same sizes as bw_script_commands.json (PokeScriptSDK5's
+list, via CTRMapV) the list's parameter types are kept; otherwise the types follow the reads.
+
+FIXES are only for commands whose reads the walk can't decide (different paths read different
+amounts): opcode -> total bytes of parameters, each with the reason and Black's address.
 
 Writes src/data/bw_param_sizes.h (how the interpreter skips commands it doesn't do);
-scripts.commands() applies FIXES for the converter. Run: python3 tools/pokemon_world/bw/param_sizes.py
+scripts.commands() uses param_types() for the converter. Run: python3 tools/pokemon_world/bw/param_sizes.py
 """
 
 import json
 import os
 
 FIXES = {
-    0x107: 6,    # CallPokeSelect (list: 8)
-    0x135: 0,    # FieldSetWeather (list: 4)
-    0x136: 4,    # SaveDataWrite (list: 2)
-    0x138: 6,    # GameCommDisconnect (list: 2)
-    0x155: 2,    # CallXTransceiver (list: 4)
-    0x15D: 2,    # NetConnectWiFiClub (list: 0)
-    0x15F: 2,    # CMD_15F (list: 0)
-    0x161: 0,    # NetConnectBattleVideo (list: 2)
-    0x164: 4,    # CMD_164 (list: 2)
-    0x165: 2,    # CMD_165 (list: 5)
-    0x166: 0,    # CMD_166 (list: 5)
-    0x172: 0,    # CMD_172 (list: 2)
-    0x174: 2,    # CMD_174 (list: 6)
-    0x17D: 0,    # CMD_17d (list: 2)
-    0x18C: 2,    # CMD_18c (list: 4)
-    0x197: 4,    # CMD_197 (list: 2)
-    0x1A8: 4,    # CMD_1a8 (list: 0)
-    0x1B2: 0,    # CMD_1b2 (list: 2)
-    0x1B4: 0,    # CMD_1b4 (list: 4)
-    0x1C3: 0,    # ElevatorChangeMap (list: 2)
-    0x1C6: 6,    # PokeDexGiveNational (list: 0)
-    0x1D0: 0,    # CMD_1d0 (list: 8)
-    0x1D2: 0,    # CMD_1d2 (list: 6)
-    0x1D7: 2,    # ObjInitProxyGPos (list: 8)
-    0x1D9: 2,    # ObjInitNPCGPos (list: 10)
-    0x1DA: 4,    # CallPhraseSelect (list: 8)
-    0x1E2: 2,    # CMD_1e2 (list: 0)
-    0x1E4: 4,    # CMD_1e4 (list: 12)
-    0x1E7: 6,    # CMD_1e7 (list: 0)
-    0x1F3: 8,    # CMD_1f3 (list: 2)
-    0x1FB: 2,    # CMD_1fb (list: 4)
-    0x200: 2,    # CMD_200 (list: 6)
-    0x20B: 4,    # CMD_20b (list: 2)
-    0x20E: 4,    # CMD_20e (list: 12)
-    0x210: 8,    # CMD_210 (list: 2)
-    0x212: 2,    # CMD_212 (list: 6)
-    0x218: 2,    # CMD_218 (list: 4)
-    0x219: 2,    # CMD_219 (list: 4)
-    0x21D: 0,    # CMD_21d (list: 2)
-    0x22D: 4,    # CMD_22d (list: 2)
-    0x22E: 0,    # CMD_22e (list: 2)
-    0x230: 2,    # CMD_230 (list: 4)
-    0x235: 2,    # CMD_235 (list: 4)
-    0x247: 8,    # CMD_247 (list: 10)
-    0x24D: 4,    # CMD_24d (list: 0)
-    0x24E: 0,    # CMD_24e (list: 4)
-    0x24F: 0,    # CMD_24f (list: 12)
-    0x250: 0,    # CMD_250 (list: 10)
-    0x25A: 10,   # CMD_25a (list: 2)
-    0x25B: 8,    # CMD_25b (list: 0)
+    # SaveDataGetStatus, handler 0x02159A64: reads nothing itself; its wait callback 0x021599A8
+    # reads one VARREF when the save finishes (switch cases 0x02159A14 / 0x02159A22), but the path
+    # through 0x021599DC (save not running, 0x02012E40 == 0) finishes without reading. Every one of
+    # Black's 9 uses decodes cleanly with 2 (audit batch 2; zone 75 @0xF1B).
+    0x137: 2,
 }
 
 SIZES = {'byte': 1, 'ushort': 2, 'const ushort': 2, 'ref ushort': 2, 'fx16': 2, 'int': 4, 'fx32': 4}
+READ_TYPES = {'READ16': 'ushort', 'VALUE': 'ushort', 'VARREF': 'ref ushort', 'READ32': 'int', 'BYTE': 'byte'}
 HERE = os.path.dirname(os.path.abspath(__file__))
+READS = os.path.join(HERE, 'bw_param_reads.json')
 
 
 def fixed_types(nbytes):
     return ['ushort'] * (nbytes // 2) + (['byte'] if nbytes % 2 else [])
 
 
-def param_types():
-    """{opcode: [parameter type]} with FIXES applied."""
+def read_types(seq):
+    out = []
+    for r in seq:
+        if r.startswith('INLINE'):          # an inline read of n bytes at once
+            out += fixed_types(int(r[6:]))
+        else:
+            out.append(READ_TYPES[r])
+    return out
+
+
+def param_types(fixes=True, derived=True):
+    """{opcode: [parameter type]}: derived from Black's handlers, with FIXES for the undecidable."""
     meta = json.load(open(os.path.join(HERE, 'bw_script_commands.json')))
     out = {int(k): [p['Type'] for p in v['params']] for k, v in meta.items()}
-    for op, n in FIXES.items():
-        out[op] = fixed_types(n)
+    if derived:
+        reads = json.load(open(READS))
+        for k, ent in reads.items():
+            op = int(k, 16)
+            if len(ent['reads']) != 1:
+                continue                     # no handler, or paths disagree: FIXES / the list
+            types = read_types(ent['reads'][0])
+            listed = out.get(op)
+            if listed is not None and [SIZES[t] for t in listed] == [SIZES[t] for t in types]:
+                continue                     # same sizes: keep the list's names for the types
+            out[op] = types
+    if fixes:
+        for op, n in FIXES.items():
+            out[op] = fixed_types(n)
     return out
 
 
 def write_header(path='src/data/bw_param_sizes.h'):
     types = param_types()
     with open(path, 'w') as f:
-        f.write('// Generated by tools/pokemon_world/bw/param_sizes.py from bw_script_commands.json (PokeScriptSDK5\'s BW\n'
-                '// command list) with its corrections: the sizes of each BW script command\'s parameters, so\n'
-                '// commands the interpreter doesn\'t do can be skipped.\n')
+        f.write('// Generated by tools/pokemon_world/bw/param_sizes.py from Black\'s own command handlers\n'
+                '// (derive_param_sizes.py -> bw_param_reads.json): the sizes of each BW script command\'s\n'
+                '// parameters, in order, so commands the interpreter doesn\'t do can be skipped.\n')
         f.write('static const u8 sBwParamSizes[][12] =\n{\n')
         for op in sorted(types):
+            assert len(types[op]) < 12, op
             f.write('    [0x%X] = {%s},\n' % (op, ', '.join([str(SIZES[t]) for t in types[op]] + ['0'])))
         f.write('};\n')
 
