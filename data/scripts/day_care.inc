@@ -265,6 +265,12 @@ EventScript_EggHatch::
 	releaseall
 	end
 
+@ Pokémon World: in Unova, Black's own hatching - its field runs global script 2250 when an Egg is
+@ ready (src/bw_daycare.c, src/field_control_avatar.c)
+EventScript_BwEggHatch::
+	bwscript_field 2250
+	end
+
 Route117_Text_SeeWifeIfYoudLikeMeToRaiseMon:
 	.string "I'm the DAY-CARE MAN.\p"
 	.string "I help take care of the precious\n"

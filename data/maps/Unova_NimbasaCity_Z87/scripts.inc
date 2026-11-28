@@ -134,12 +134,38 @@ Unova_NimbasaCity_Z87_EventScript_Npc9::
 	end
 
 Unova_NimbasaCity_Z87_EventScript_Npc10::
-	bwscript 87, 5344
+	trainerbattle_double TRAINER_BW_MASA_YAS_344, Unova_NimbasaCity_Z87_EventScript_Npc10_Intro, Unova_NimbasaCity_Z87_EventScript_Npc10_Defeat, Unova_NimbasaCity_Z87_EventScript_Npc10_NotEnough
+	msgbox Unova_NimbasaCity_Z87_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova_NimbasaCity_Z87_EventScript_Npc10_Intro:
+	.string "Look at this buff body!\nAnd the Pokémon that support it!\pLet's have a Pokémon battle\nto show off my greatness!$"
+
+Unova_NimbasaCity_Z87_EventScript_Npc10_Defeat:
+	.string "Masa: The greatness of basketball...\nI think you got it.\pYas: Shall we curl up \nlike balls?$"
+
+Unova_NimbasaCity_Z87_EventScript_Npc10_Post:
+	.string "The important thing in basketball\nis outstanding teamwork!$"
+
+Unova_NimbasaCity_Z87_EventScript_Npc10_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova_NimbasaCity_Z87_EventScript_Npc11::
-	bwscript 87, 5353
+	trainerbattle_double TRAINER_BW_KAT_PHAE_353, Unova_NimbasaCity_Z87_EventScript_Npc11_Intro, Unova_NimbasaCity_Z87_EventScript_Npc11_Defeat, Unova_NimbasaCity_Z87_EventScript_Npc11_NotEnough
+	msgbox Unova_NimbasaCity_Z87_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_NimbasaCity_Z87_EventScript_Npc11_Intro:
+	.string "If you win, I will tell you\nwhy I like basketball!$"
+
+Unova_NimbasaCity_Z87_EventScript_Npc11_Defeat:
+	.string "Kat: Come on!\pPhae: Look! Even though we lost, \nthe ball is still spinning!$"
+
+Unova_NimbasaCity_Z87_EventScript_Npc11_Post:
+	.string "When you are watching basketball,\nit reminds you of fruit in a basket,\land it looks delicious. Right?$"
+
+Unova_NimbasaCity_Z87_EventScript_Npc11_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z87_OnLoad_1:
 	bwscript_init 87, 1

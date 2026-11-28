@@ -97,7 +97,7 @@ Unova_Route18_EventScript_Npc10::
 	end
 
 Unova_Route18_EventScript_Npc11::
-	finditem ITEM_HM05, 1
+	finditem ITEM_HM07, 1
 	end
 
 Unova_Route18_EventScript_Npc12::

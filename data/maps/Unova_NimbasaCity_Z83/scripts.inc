@@ -182,12 +182,38 @@ Unova_NimbasaCity_Z83_EventScript_Npc21::
 	end
 
 Unova_NimbasaCity_Z83_EventScript_Npc22::
-	bwscript 83, 5348
+	trainerbattle_double TRAINER_BW_KAY_ALI_348, Unova_NimbasaCity_Z83_EventScript_Npc22_Intro, Unova_NimbasaCity_Z83_EventScript_Npc22_Defeat, Unova_NimbasaCity_Z83_EventScript_Npc22_NotEnough
+	msgbox Unova_NimbasaCity_Z83_EventScript_Npc22_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova_NimbasaCity_Z83_EventScript_Npc22_Intro:
+	.string "Hey, you!\nDo you know what offside means?$"
+
+Unova_NimbasaCity_Z83_EventScript_Npc22_Defeat:
+	.string "Kay: What we just saw is offside!\nI bet it's offside!\pAli: B... Baaaaah!\nI won't tell you anymore!$"
+
+Unova_NimbasaCity_Z83_EventScript_Npc22_Post:
+	.string "What? What is offside?\nEr... The girl next to me knows!$"
+
+Unova_NimbasaCity_Z83_EventScript_Npc22_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova_NimbasaCity_Z83_EventScript_Npc23::
-	bwscript 83, 5345
+	trainerbattle_double TRAINER_BW_LES_WEB_345, Unova_NimbasaCity_Z83_EventScript_Npc23_Intro, Unova_NimbasaCity_Z83_EventScript_Npc23_Defeat, Unova_NimbasaCity_Z83_EventScript_Npc23_NotEnough
+	msgbox Unova_NimbasaCity_Z83_EventScript_Npc23_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_NimbasaCity_Z83_EventScript_Npc23_Intro:
+	.string "Boom-boom-badum! Ha!\nBoom-boom-badum! Listen to the fans'\ldrumbeat!$"
+
+Unova_NimbasaCity_Z83_EventScript_Npc23_Defeat:
+	.string "Les: Thank you for listening to the\nbeat of our spirit!\pWeb: Thank you for listening to the yell\nof our spirit!$"
+
+Unova_NimbasaCity_Z83_EventScript_Npc23_Post:
+	.string "Ha, pan-pan-papan, hey-hoo!!\nNext, we will use this rhythm!$"
+
+Unova_NimbasaCity_Z83_EventScript_Npc23_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z83_OnLoad_1:
 	bwscript_init 83, 1

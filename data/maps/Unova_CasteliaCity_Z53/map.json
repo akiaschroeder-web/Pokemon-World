@@ -19,9 +19,9 @@
       "x": 5,
       "y": 4,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova_CasteliaCity_Z53_EventScript_Npc0",
@@ -73,21 +73,21 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z35",
-      "dest_warp_id": "3"
+      "dest_warp_id": "0"
     },
     {
       "x": 5,
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z35",
-      "dest_warp_id": "3"
+      "dest_warp_id": "0"
     },
     {
       "x": 6,
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z35",
-      "dest_warp_id": "3"
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

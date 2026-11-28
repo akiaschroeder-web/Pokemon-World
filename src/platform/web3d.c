@@ -53,15 +53,14 @@ static struct
     u32 matrix;        // BW map matrix the map is part of
     u32 chunkX;        // where the map's top-left chunk is in that matrix
     u32 chunkY;
-    // BW's event camera (scripts' EVCamera commands, src/bw_script.c): mode 0 = the field camera
-    // following the player, 1 = go to the event camera below, 2 = go back to the field camera;
-    // over evFrames frames, starting when evSeq changes
-    u32 evMode;
-    s32 evPitch, evYaw;            // BW angles: 0x10000 = 360 degrees
-    s32 evDistance;                // fx32 (4096 = 1 world unit; 16 units per tile)
-    s32 evTargetX, evTargetY, evTargetZ;   // fx32, in BW's map matrix
-    u32 evFrames;
-    u32 evSeq;
+    // BW's camera this frame (the model of Black's field camera below, which the scripts' EVCamera
+    // commands drive): camOn = 1 when set; eye and look-at point in fx32 (4096 = 1 world unit,
+    // 16 units per tile) in BW's map matrix; half the vertical field of view (BW angle, 0x10000 = 360)
+    u32 camOn;
+    s32 camEye[3];
+    s32 camAt[3];
+    u32 camHalfFov;
+    u32 camSpare;
     // BW's 3D cutscenes (Call3DDemo): demo id + 1 (0 = none), its frame x 16 (BW's 30 fps frames),
     // and set by the page once the cutscene's files have loaded
     u32 demo;
@@ -71,7 +70,7 @@ static struct
     // their replacement models (unova3d.js)
     u32 mapReplace;
     // BW's animated buildings (bw/buildings.py, unova3d.js): a request from the scripts - seq (changes
-    // per request), op (1 play, 2 play backwards, 3 pause), BW building type (0xFFFF any, 0xFFFE a
+    // per request), op (1 play, 2 play backwards, 3 pause, 4 loop), BW building type (0xFFFF any, 0xFFFE a
     // door), the matrix tile it stands on, the clip - and, set by the page, how many are playing
     u32 propSeq, propOp, propType;
     s32 propX, propZ;
@@ -93,10 +92,13 @@ static s32 sBuildCameraX, sBuildCameraY, sCameraX, sCameraY;
 static s32 sCameraBaseX, sCameraBaseY;
 extern u16 gTotalCameraPixelOffsetX, gTotalCameraPixelOffsetY;
 
+static void BwCamReset(void);
+
 void Web3D_ResetCamera(void)
 {
     sCameraBaseX = gSaveBlock1Ptr->pos.x * 16;
     sCameraBaseY = gSaveBlock1Ptr->pos.y * 16;
+    BwCamReset();    // a map set up anew: Black makes its field camera anew too
 }
 
 static s32 CurrentZoneIndex(void)
@@ -195,6 +197,632 @@ static void CopyOamSprite(const struct OamData *oam, u32 w, u32 h, u32 *out)
     }
 }
 
+// ---- Black's field camera and its event camera (piece: "Black's event camera") ----------------
+// A model of Black's FIELD_CAMERA (0x0218e000-0x0218fe80), which the scripts' EVCamera commands
+// (src/bw_script.c) drive. Black's camera keeps (offsets in its struct):
+//   +72 the point it is placed from - while it follows (+28, the target pointer, set) the player's
+//       position, copied every field tick (0x0218e284); +96 an offset added to that for the look-at
+//       point; +48 one added to the eye (EVCameraShake); pitch +120, yaw +122 (BW angles), distance
+//       +124 (fx32), half the field of view +128.
+//   eye = point + distance * normalize(sin yaw * c, sin pitch, cos yaw * c) + (+48), with c = |cos
+//   pitch| but at least 0x200/0x1000 (0x0218e2b4); look-at = point + (+96) (0x0218e540).
+//   A height lag ("trace", 0x0218eefc: 7 entries, 6 ticks, only y) on the eye and look-at while it
+//   follows (0x0218f004 / 0x0218ed9c).
+// Moves (0x0218f89c, per-tick callback 0x0218fb1c) go linearly from the camera's values at the
+// start to the goal: tick n of N gives from + (to - from) * n / N (angles the short way round,
+// 0x0218fdf0; distances and points 0x0218fdd4), the first tick in the same field tick as the
+// command (measured on Route 1: count 1 at the command's frame, +1 every 2 frames). Black's field
+// tick is 2 of our frames, so a move of N ticks takes 2N frames.
+// The 3D camera's point is kept here, separate from our 2D camera (gSaveBlock1Ptr->pos, which the
+// scripts' positions and the sprites use): unbinding leaves the 3D view where it is while the 2D
+// camera, the player and the sprites go on as before; the sprites still stand at their own map
+// positions in the 3D scene.
+
+#include <math.h>
+#include "../data/bw_camera.h"   // tools/pokemon_world/bw/camera.py
+
+#define BWCAM_TRACE_SIZE  13      // Black: 7 entries, 6 ticks of lag; per frame here: 13, 12 frames
+#define BWCAM_TRACE_DELAY 12
+
+struct BwCamState
+{
+    s32 point[3];       // +72
+    s32 offset[3];      // +96
+    s32 distance;       // +124
+    u16 pitch, yaw;     // +120, +122
+    u16 halfFov;        // +128
+};
+
+static struct
+{
+    bool8 ready;            // set up for this map
+    bool8 follows;          // +28 != NULL: the camera follows the player
+    bool8 canFollow;        // +24 != NULL: what EVCameraRebind restores (the zone camera follows)
+    bool8 evActive;         // +392: EVCameraInit saved the camera
+    bool8 initPending;      // EVCameraInit waiting for the height lag to drain (event 0x021b55c9)
+    u16 zone;
+    s32 player[3];          // the player's position (what +28 points to)
+    s32 eyeOffset[3];       // +48
+    struct BwCamState cur;
+    struct BwCamState saved;            // +244: EVCameraInit's copy (EVCameraReturn goes back to it)
+    // a move (camera +240: from +292, to +340, frames +388, count +390, moving +396, which +400)
+    struct BwCamState from, to;
+    u8 moves[6];            // offset, pitch, yaw, distance, fov, point
+    u16 frames, count;
+    bool8 moving;
+    u8 moveSub;             // frames to the move's next tick
+    // the height lag (Black 0x0218eefc's work at camera +236)
+    bool8 traceOn, traceStop, traceFilled;
+    u8 traceRead, traceWrite;
+    s32 traceEye[BWCAM_TRACE_SIZE], traceAt[BWCAM_TRACE_SIZE];
+    // EVCameraShake (event 0x021d2d7c, work 0x021d2d50)
+    u8 shakeState, shakeSub;
+    bool8 shakeFollowed;    // what the target pointer was (restored at the end)
+    s16 shakeAmp[2];        // x, y amplitude (whole units)
+    s16 shakeDec[2];
+    u16 shakeDecayAfter, shakeDecayEvery, shakeDecayCount, shakePeriod, shakeT;
+    u8 shakeCycles, shakeLeft;
+    s32 shakeBase[3];
+    // the gates' binoculars (command 0x17E, event 0x021f4c20; camera animations 0x021c6f30,
+    // 0x021c71a4, 0x021c7b1c)
+    u8 gateState, gateSub;  // 0 idle; 1.. ticks of setup; then steps
+    u16 gateFrames, gateN;
+    u16 gateFromPitch, gateFromYaw, gateToPitch, gateToYaw, gateSavedPitch, gateSavedYaw;
+    s32 gateFromDist, gateToDist, gateSavedDist;
+    s32 gateFromOff[3], gateToOff[3], gateSavedOff[3];
+} sBwCam;
+
+// testing aid (tools/web/drive.js: ["call", "Web_BwCameraTrace", 1]): log the camera when it changes
+static bool8 sBwCamTrace, sBwCamTraceFollow;
+static u8 sBwCamTraceLast[1];
+static u16 sBwCamTraceCount;
+
+EMSCRIPTEN_KEEPALIVE void Web_BwCameraTrace(int on)
+{
+    sBwCamTrace = on;
+}
+
+static const struct BwZoneCamera *BwCamZone(void)
+{
+    u32 c = sBwCam.zone < ARRAY_COUNT(sBwZoneCameraId) ? sBwZoneCameraId[sBwCam.zone] : 0;
+    return &sBwZoneCameras[c < ARRAY_COUNT(sBwZoneCameras) ? c : 0];
+}
+
+static void BwCamTraceReset(void)   // 0x0218f05c (and the camera's creation, 0x0218eefc)
+{
+    memset(sBwCam.traceEye, 0, sizeof(sBwCam.traceEye));
+    memset(sBwCam.traceAt, 0, sizeof(sBwCam.traceAt));
+    sBwCam.traceRead = 0;
+    sBwCam.traceWrite = BWCAM_TRACE_DELAY;
+    sBwCam.traceFilled = FALSE;
+    sBwCam.traceOn = TRUE;
+    sBwCam.traceStop = FALSE;
+}
+
+static void BwCamTraceStop(void)    // 0x0218f0a8: drain it (or off at once if it never ran)
+{
+    if (!sBwCam.traceFilled && sBwCam.traceWrite == BWCAM_TRACE_DELAY && sBwCam.traceRead == 0)
+    {
+        sBwCam.traceStop = sBwCam.traceOn = sBwCam.traceFilled = FALSE;   // 0x0218f050
+        return;
+    }
+    sBwCam.traceStop = TRUE;
+}
+
+// the zone's camera (0x0218e18c, from a/0/6/0)
+static void BwCamZoneDefaults(void)
+{
+    const struct BwZoneCamera *zc = BwCamZone();
+    sBwCam.cur.distance = zc->distance;
+    sBwCam.cur.pitch = zc->pitch;
+    sBwCam.cur.yaw = zc->yaw;
+    sBwCam.cur.halfFov = zc->halfFov;
+    sBwCam.follows = sBwCam.canFollow = zc->follows;
+    if (zc->follows)
+    {
+        memcpy(sBwCam.cur.point, sBwCam.player, sizeof(sBwCam.cur.point));
+        memcpy(sBwCam.cur.offset, zc->offset, sizeof(sBwCam.cur.offset));
+    }
+    else
+    {
+        memcpy(sBwCam.cur.point, zc->offset, sizeof(sBwCam.cur.point));
+        memset(sBwCam.cur.offset, 0, sizeof(sBwCam.cur.offset));
+    }
+}
+
+static u16 BwCamAngleStep(u16 from, u16 to, u16 frames, u16 count)   // 0x0218fdf0
+{
+    u16 d, o;
+    if (frames == 0)
+        return to;
+    d = to - from;
+    o = 0x10000 - d;
+    if (d <= o)
+        return from + (u16)((u32)d * count / frames);
+    return from - (u16)((u32)o * count / frames);
+}
+
+static s32 BwCamStep(s32 from, s32 to, u16 frames, u16 count)        // 0x0218fdd4
+{
+    if (frames == count || frames == 0)
+        return to;
+    return from + (s32)((u32)(to - from) * count) / (s32)frames;
+}
+
+static void BwCamMoveTick(void)     // 0x0218fb1c
+{
+    u32 i;
+    u16 n = ++sBwCam.count, f = sBwCam.frames;
+    if (sBwCam.moves[1])
+        sBwCam.cur.pitch = BwCamAngleStep(sBwCam.from.pitch, sBwCam.to.pitch, f, n);
+    if (sBwCam.moves[2])
+        sBwCam.cur.yaw = BwCamAngleStep(sBwCam.from.yaw, sBwCam.to.yaw, f, n);
+    if (sBwCam.moves[5])
+        for (i = 0; i < 3; i++)
+            sBwCam.cur.point[i] = BwCamStep(sBwCam.from.point[i], sBwCam.to.point[i], f, n);
+    if (sBwCam.moves[4])
+        sBwCam.cur.halfFov = BwCamAngleStep(sBwCam.from.halfFov, sBwCam.to.halfFov, f, n);
+    if (sBwCam.moves[3])
+        sBwCam.cur.distance = BwCamStep(sBwCam.from.distance, sBwCam.to.distance, f, n);
+    if (sBwCam.moves[0])
+        for (i = 0; i < 3; i++)
+            sBwCam.cur.offset[i] = BwCamStep(sBwCam.from.offset[i], sBwCam.to.offset[i], f, n);
+    if (n >= f)
+        sBwCam.moving = FALSE;
+}
+
+// 0x0218f89c + 0x0218f780: from the camera as it is now to `to` (the parts `moves` names)
+static void BwCamStartMove(const struct BwCamState *to, const u8 *moves, u16 frames)
+{
+    sBwCam.from = sBwCam.cur;
+    sBwCam.to = *to;
+    memcpy(sBwCam.moves, moves, sizeof(sBwCam.moves));
+    sBwCam.frames = frames;
+    sBwCam.count = 0;
+    sBwCam.moving = TRUE;
+    sBwCam.moveSub = 0;          // its first tick is this frame's (see Web3D_EndFrame)
+}
+
+#define BW_TAU 6.283185307179586
+
+static s32 BwSin(u16 a)          // Black's table at 0x020a1b38: 4096 steps, fx (4096 = 1)
+{
+    return (s32)lround(sin((a >> 4) * (BW_TAU / 4096)) * 4096);
+}
+
+static s32 BwCos(u16 a)
+{
+    return (s32)lround(cos((a >> 4) * (BW_TAU / 4096)) * 4096);
+}
+
+static void BwCamShakeTick(void)   // event 0x021d2d7c, one field tick
+{
+    u32 i;
+    switch (sBwCam.shakeState)
+    {
+    case 1:                        // 0x0218f0a8: drain the height lag
+        BwCamTraceStop();
+        sBwCam.shakeState = 2;
+        break;
+    case 2:                        // once it's off: the camera stops following (0x0218ec54)
+        if (sBwCam.traceOn)
+            break;
+        sBwCam.shakeFollowed = sBwCam.follows;
+        memcpy(sBwCam.shakeBase, sBwCam.cur.point, sizeof(sBwCam.shakeBase));
+        sBwCam.follows = FALSE;
+        sBwCam.shakeState = 3;
+        break;
+    case 3:
+    {
+        bool32 done = FALSE;
+        u16 angle;
+        s32 s;
+        sBwCam.shakeT++;
+        angle = (u16)(((u32)sBwCam.shakeT << 16) / (sBwCam.shakePeriod ? sBwCam.shakePeriod : 1));
+        if (sBwCam.shakeDecayAfter && sBwCam.shakeCycles - sBwCam.shakeLeft >= sBwCam.shakeDecayAfter
+         && ++sBwCam.shakeDecayCount >= sBwCam.shakeDecayEvery)
+        {
+            sBwCam.shakeDecayCount = 0;
+            sBwCam.shakeAmp[1] -= sBwCam.shakeDec[1];
+            sBwCam.shakeAmp[0] -= sBwCam.shakeDec[0];
+            if (sBwCam.shakeAmp[1] <= 0)
+                sBwCam.shakeAmp[1] = 1;
+            if (sBwCam.shakeAmp[0] <= 0)
+                sBwCam.shakeAmp[0] = 1;
+        }
+        if (sBwCam.shakeT >= sBwCam.shakePeriod)
+        {
+            sBwCam.shakeLeft--;
+            sBwCam.shakeT = 0;
+        }
+        if (sBwCam.shakeLeft == 0)
+        {
+            sBwCam.shakeT = 0;
+            done = TRUE;
+        }
+        if (done)                  // back where it was, following again, the lag restarted
+        {
+            memset(sBwCam.eyeOffset, 0, sizeof(sBwCam.eyeOffset));
+            sBwCam.follows = sBwCam.shakeFollowed;
+            memcpy(sBwCam.cur.point, sBwCam.follows ? sBwCam.player : sBwCam.shakeBase, sizeof(sBwCam.cur.point));
+            BwCamTraceReset();
+            sBwCam.shakeState = 4;
+            break;
+        }
+        // the point (and so the look-at point) and the eye move together, by amplitude * sin
+        s = BwSin(angle);
+        sBwCam.eyeOffset[0] = sBwCam.shakeAmp[0] * s;
+        sBwCam.eyeOffset[1] = sBwCam.shakeAmp[1] * s;
+        sBwCam.eyeOffset[2] = 0;
+        for (i = 0; i < 3; i++)
+            sBwCam.cur.point[i] = (sBwCam.shakeFollowed ? sBwCam.player[i] : sBwCam.shakeBase[i]) + sBwCam.eyeOffset[i];
+        break;
+    }
+    case 4:                        // the event ends (returns 1)
+        sBwCam.shakeState = 0;
+        break;
+    }
+}
+
+// the binoculars' camera animations: angles ease in and out (0x021c70dc), distance and offset
+// linearly (0x021c6f30, 0x021c7b1c); step n of N
+static u16 BwCamGateAngle(u16 from, u16 to, u16 n, u16 total)
+{
+    u32 a = from, b = to;
+    float t = (float)n / total, s = t * t * (3.0f - 2.0f * t);
+    if (a < b && b - a > 0x8000)        // 0x021c7094: the short way round
+        a += 0x10000;
+    else if (b < a && a - b > 0x8000)
+        b += 0x10000;
+    return (u16)(u32)((float)a * (1.0f - s) + (float)b * s);
+}
+
+static s32 BwRound(float v)
+{
+    return (s32)(v > 0 ? v + 0.5f : v - 0.5f);
+}
+
+static void BwCamGateTick(void)
+{
+    u32 i;
+    u16 n;
+    s32 w;
+    if (sBwCam.gateState < 3)     // the event's step that starts them, and their first update
+    {                              // (which only notes where they start from)
+        sBwCam.gateState++;
+        return;
+    }
+    n = ++sBwCam.gateN;
+    sBwCam.cur.pitch = BwCamGateAngle(sBwCam.gateFromPitch, sBwCam.gateToPitch, n, sBwCam.gateFrames);
+    sBwCam.cur.yaw = BwCamGateAngle(sBwCam.gateFromYaw, sBwCam.gateToYaw, n, sBwCam.gateFrames);
+    {
+        float t = (float)n / sBwCam.gateFrames;
+        sBwCam.cur.distance = BwRound(4096.0f * ((1.0f - t) * (sBwCam.gateFromDist / 4096.0f) + t * (sBwCam.gateToDist / 4096.0f)));
+        w = BwRound(4096.0f * t);
+    }
+    for (i = 0; i < 3; i++)
+        sBwCam.cur.offset[i] = (s32)(((s64)sBwCam.gateFromOff[i] * (4096 - w) + 0x800) >> 12)
+                             + (s32)(((s64)sBwCam.gateToOff[i] * w + 0x800) >> 12);
+    if (n >= sBwCam.gateFrames)
+        sBwCam.gateState = 0;
+}
+
+// the player's position in BW's map matrix (fx32): the centre of the 2D screen, as the sprites are
+// placed (platform/web/pokeworld.js), at the height of the ground there
+static void BwCamPlayerPos(void)
+{
+    s32 x = sScene.cameraX - 7 * 16 + (s32)sScene.chunkX * 512 + 120;
+    s32 z = sScene.cameraY - 7 * 16 + (s32)sScene.chunkY * 512 + 96;
+    double h = EM_ASM_DOUBLE({
+        return (typeof PW3D !== 'undefined' && PW3D.groundHeight) ? PW3D.groundHeight($0, $1) : 0;
+    }, x, z);
+    sBwCam.player[0] = x << 12;
+    sBwCam.player[1] = (s32)lround(h * 4096);
+    sBwCam.player[2] = z << 12;
+}
+
+// one frame of the camera (after the scripts ran this frame), and what the page draws
+static void BwCamUpdate(void)
+{
+    s32 eye[3], at[3];
+    double v[3], len, c;
+    u32 i;
+
+    BwCamPlayerPos();
+    if (!sBwCam.ready || sBwCam.zone != sScene.zone)
+    {
+        // a new map (Web3D_ResetCamera): Black makes its camera anew, from the zone's; walking into
+        // the next zone: the zone's camera, unless a scene has the camera (unverified: whether
+        // Black re-applies the zone camera then)
+        bool32 fresh = !sBwCam.ready;
+        sBwCam.zone = sScene.zone;
+        if (fresh || (!sBwCam.evActive && !sBwCam.moving && !sBwCam.shakeState && !sBwCam.gateState))
+            BwCamZoneDefaults();
+        if (fresh)
+        {
+            memset(sBwCam.eyeOffset, 0, sizeof(sBwCam.eyeOffset));
+            BwCamTraceReset();
+        }
+        sBwCam.ready = TRUE;
+    }
+    // the field tick's camera update (0x0218e104): the move first, then the follow
+    if (sBwCam.moving)
+    {
+        if (sBwCam.moveSub == 0)
+            BwCamMoveTick();
+        sBwCam.moveSub ^= 1;
+    }
+    if (sBwCam.shakeState)
+    {
+        if (sBwCam.shakeSub == 0)
+            BwCamShakeTick();
+        sBwCam.shakeSub ^= 1;
+    }
+    if (sBwCam.gateState)
+    {
+        if (sBwCam.gateSub == 0)
+            BwCamGateTick();
+        sBwCam.gateSub ^= 1;
+    }
+    if (sBwCam.follows)
+        memcpy(sBwCam.cur.point, sBwCam.player, sizeof(sBwCam.cur.point));
+
+    // eye and look-at point (0x0218e2b4, 0x0218e540)
+    c = fabs(BwCos(sBwCam.cur.pitch) / 4096.0);
+    if (c < 0x200 / 4096.0)
+        c = 0x200 / 4096.0;
+    v[0] = BwSin(sBwCam.cur.yaw) / 4096.0 * c;
+    v[1] = BwSin(sBwCam.cur.pitch) / 4096.0;
+    v[2] = BwCos(sBwCam.cur.yaw) / 4096.0 * c;
+    len = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    for (i = 0; i < 3; i++)
+    {
+        eye[i] = sBwCam.cur.point[i] + (s32)lround(sBwCam.cur.distance * v[i] / len) + sBwCam.eyeOffset[i];
+        at[i] = sBwCam.cur.point[i] + sBwCam.cur.offset[i];
+    }
+    // the height lag, while it follows (0x0218ed9c: only y is delayed)
+    if (sBwCam.follows && sBwCam.traceOn)
+    {
+        s32 oEye, oAt;
+        if (!sBwCam.traceStop)
+        {
+            sBwCam.traceEye[sBwCam.traceWrite] = eye[1];
+            sBwCam.traceAt[sBwCam.traceWrite] = at[1];
+            sBwCam.traceWrite = (sBwCam.traceWrite + 1) % BWCAM_TRACE_SIZE;
+        }
+        if (sBwCam.traceFilled)
+        {
+            oEye = sBwCam.traceEye[sBwCam.traceRead];
+            oAt = sBwCam.traceAt[sBwCam.traceRead];
+        }
+        else
+        {
+            oEye = sBwCam.traceEye[BWCAM_TRACE_DELAY];
+            oAt = sBwCam.traceAt[BWCAM_TRACE_DELAY];
+            if (sBwCam.traceRead == BWCAM_TRACE_DELAY)
+                sBwCam.traceFilled = TRUE;
+        }
+        if (sBwCam.traceStop)
+        {
+            if (sBwCam.traceRead != sBwCam.traceWrite)
+            {
+                sBwCam.traceRead = (sBwCam.traceRead + 1) % BWCAM_TRACE_SIZE;
+                if (sBwCam.traceRead == sBwCam.traceWrite)
+                    sBwCam.traceStop = sBwCam.traceOn = sBwCam.traceFilled = FALSE;
+            }
+        }
+        else
+        {
+            sBwCam.traceRead = (sBwCam.traceRead + 1) % BWCAM_TRACE_SIZE;
+        }
+        eye[1] = oEye;
+        at[1] = oAt;
+    }
+    // EVCameraInit: once the height lag is off (event 0x021b55c9), save the camera (0x0218f818)
+    if (sBwCam.initPending && (!sBwCam.traceOn || !sBwCam.follows))
+    {
+        sBwCam.initPending = FALSE;
+        if (!sBwCam.evActive)
+        {
+            sBwCam.saved = sBwCam.cur;
+            sBwCam.evActive = TRUE;
+        }
+    }
+    if (sBwCamTrace && (sBwCam.moving || sBwCam.count != sBwCamTraceCount || sBwCam.shakeState || sBwCam.gateState || sBwCam.initPending
+     || sBwCamTraceFollow != sBwCam.follows || sBwCamTraceLast[0] != sBwCam.evActive))
+    {
+        emscripten_log(1, "[cam] f%u follow %d ev %d move %d/%d pitch %u yaw %u dist %d point %d %d %d off %d %d %d eye %d %d %d",
+            gMain.vblankCounter1, sBwCam.follows, sBwCam.evActive, sBwCam.moving ? sBwCam.count : 0, sBwCam.frames,
+            sBwCam.cur.pitch, sBwCam.cur.yaw, sBwCam.cur.distance, sBwCam.cur.point[0], sBwCam.cur.point[1],
+            sBwCam.cur.point[2], sBwCam.cur.offset[0], sBwCam.cur.offset[1], sBwCam.cur.offset[2], eye[0], eye[1], eye[2]);
+        sBwCamTraceLast[0] = sBwCam.evActive;
+        sBwCamTraceCount = sBwCam.count;
+        sBwCamTraceFollow = sBwCam.follows;
+    }
+    sScene.camOn = 1;
+    memcpy(sScene.camEye, eye, sizeof(eye));
+    memcpy(sScene.camAt, at, sizeof(at));
+    sScene.camHalfFov = sBwCam.cur.halfFov;
+}
+
+static void BwCamReset(void)
+{
+    memset(&sBwCam, 0, sizeof(sBwCam));
+}
+
+// EVCameraInit (Black 0x021b52fc): while the camera follows, drain its height lag first (the
+// script waits, event 0x021b55c9), then keep a copy of the camera (0x0218f818)
+void Web3D_CameraInit(void)
+{
+    if (sBwCam.follows && sBwCam.traceOn)
+    {
+        BwCamTraceStop();
+        if (sBwCam.traceOn)
+        {
+            sBwCam.initPending = TRUE;     // BwCamUpdate saves it once the lag has drained
+            return;
+        }
+    }
+    if (!sBwCam.evActive)
+    {
+        sBwCam.saved = sBwCam.cur;
+        sBwCam.evActive = TRUE;
+    }
+}
+
+// EVCameraEnd (0x021b536c -> 0x021b52a4): the scene lets go of the camera (0x0218f878) - it stays
+// as it is (no move back) - and, while it follows, the height lag starts again (0x0218f05c)
+void Web3D_CameraEnd(void)
+{
+    sBwCam.evActive = FALSE;
+    sBwCam.initPending = FALSE;
+    if (sBwCam.follows)
+        BwCamTraceReset();
+}
+
+// EVCameraUnbind / Rebind (0x021b538c / 0x021b53a4): the target pointer cleared (0x0218ec54) /
+// restored (0x0218ec60); the camera itself doesn't move
+void Web3D_CameraBind(bool32 follow)
+{
+    sBwCam.follows = follow ? sBwCam.canFollow : FALSE;
+}
+
+// EVCameraMoveTo (0x021b53bc -> 0x0218f900): pitch, yaw, distance and point move; offset, fov don't
+void Web3D_CameraMoveTo(u16 pitch, u16 yaw, s32 distance, s32 x, s32 y, s32 z, u16 frames)
+{
+    static const u8 sMoves[6] = {0, 1, 1, 1, 0, 1};
+    struct BwCamState to = sBwCam.cur;
+    to.pitch = pitch;
+    to.yaw = yaw;
+    to.distance = distance;
+    to.point[0] = x;
+    to.point[1] = y;
+    to.point[2] = z;
+    BwCamStartMove(&to, sMoves, frames);
+}
+
+// EVCameraMoveToCommon (0x021b542c): the same with one of archive 163's presets (its own flags)
+void Web3D_CameraMovePreset(u16 id, u16 frames)
+{
+    const struct BwCameraPreset *p;
+    struct BwCamState to = sBwCam.cur;
+    if (id >= ARRAY_COUNT(sBwCameraPresets))
+        return;
+    p = &sBwCameraPresets[id];
+    to.pitch = p->pitch;
+    to.yaw = p->yaw;
+    to.distance = p->distance;
+    memcpy(to.point, p->target, sizeof(to.point));
+    BwCamStartMove(&to, p->moves, frames);
+}
+
+// EVCameraReturn (0x021b5498 -> 0x0218f9c4): back to the camera EVCameraInit saved, everything
+// moving; nothing if there is no saved camera or frames is 0
+void Web3D_CameraReturn(u16 frames)
+{
+    static const u8 sMoves[6] = {1, 1, 1, 1, 1, 1};
+    if (!sBwCam.evActive || frames == 0)
+        return;
+    BwCamStartMove(&sBwCam.saved, sMoves, frames);
+}
+
+// EVCameraMoveToDefault (0x021b54d4 -> 0x0218fa40): to the zone's camera (0x0218e260), looking at
+// where the player is now if the zone camera follows (0x0218fab0: *camera+24)
+void Web3D_CameraMoveToDefault(u16 frames)
+{
+    static const u8 sMoves[6] = {1, 1, 1, 1, 1, 1};
+    const struct BwZoneCamera *zc = BwCamZone();
+    struct BwCamState to;
+    if (!sBwCam.evActive || frames == 0)
+        return;
+    to.pitch = zc->pitch;
+    to.yaw = zc->yaw;
+    to.distance = zc->distance;
+    to.halfFov = zc->halfFov;
+    if (zc->follows)
+    {
+        memcpy(to.offset, zc->offset, sizeof(to.offset));
+        memcpy(to.point, sBwCam.player, sizeof(to.point));
+    }
+    else
+    {
+        memset(to.offset, 0, sizeof(to.offset));
+        memcpy(to.point, zc->offset, sizeof(to.point));
+    }
+    BwCamStartMove(&to, sMoves, frames);
+}
+
+// EVCameraShake (0x021b5528): the 8 values as Black's handler stores them (work 0x021d2d50):
+// v1 x amplitude, v2 y amplitude (whole units), v3 ticks per swing, v4 swings, v5/v6 what the
+// x/y amplitude loses, v7 after how many swings it starts losing, v8 every how many ticks
+void Web3D_CameraShake(const u16 *v)
+{
+    sBwCam.shakeAmp[0] = v[0];
+    sBwCam.shakeAmp[1] = v[1];
+    sBwCam.shakePeriod = v[2];
+    sBwCam.shakeCycles = sBwCam.shakeLeft = v[3];
+    sBwCam.shakeDec[0] = v[4];
+    sBwCam.shakeDec[1] = v[5];
+    sBwCam.shakeDecayAfter = v[6];
+    sBwCam.shakeDecayEvery = v[7];
+    sBwCam.shakeDecayCount = 0;
+    sBwCam.shakeT = 0;
+    sBwCam.shakeState = 1;
+    sBwCam.shakeSub = 0;
+}
+
+// command 0x17E (Black 0x021f4650): the gates' binoculars. out: from the camera as it is (saved)
+// to the view out of the window - pitch 0x0EE5, distance 134, the look-at point 27 up and 108 out,
+// north or west by the gate's direction (a/1/7/4) - over `frames` ticks; else back to the saved camera
+static void BwCamGateStart(u16 pitch, u16 yaw, s32 dist, const s32 *off, u16 frames)
+{
+    sBwCam.gateFromPitch = sBwCam.cur.pitch;
+    sBwCam.gateFromYaw = sBwCam.cur.yaw;
+    sBwCam.gateFromDist = sBwCam.cur.distance;
+    memcpy(sBwCam.gateFromOff, sBwCam.cur.offset, sizeof(sBwCam.gateFromOff));
+    sBwCam.gateToPitch = pitch;
+    sBwCam.gateToYaw = yaw;
+    sBwCam.gateToDist = dist;
+    memcpy(sBwCam.gateToOff, off, sizeof(sBwCam.gateToOff));
+    sBwCam.gateFrames = frames ? frames : 1;
+    sBwCam.gateN = 0;
+    sBwCam.gateState = 1;
+    sBwCam.gateSub = 0;
+}
+
+void Web3D_CameraGateView(bool32 out, u16 frames)
+{
+    if (out)
+    {
+        u32 i, dir = 1;
+        s32 off[3];
+        for (i = 0; i < ARRAY_COUNT(sBwGateDirs); i++)
+            if (sBwGateDirs[i][0] == sBwCam.zone)
+                dir = sBwGateDirs[i][1];
+        sBwCam.gateSavedPitch = sBwCam.cur.pitch;       // the event's step 0 (0x021f4c5c)
+        sBwCam.gateSavedYaw = sBwCam.cur.yaw;
+        sBwCam.gateSavedDist = sBwCam.cur.distance;
+        memcpy(sBwCam.gateSavedOff, sBwCam.cur.offset, sizeof(sBwCam.gateSavedOff));
+        off[0] = dir == 3 ? -0x6C000 : 0;
+        off[1] = 27 << 12;
+        off[2] = dir == 3 ? 0 : -0x6C000;
+        BwCamGateStart(0x0EE5, dir == 3 ? 0x3FFF : 0, 134 << 12, off, frames);
+    }
+    else
+    {
+        BwCamGateStart(sBwCam.gateSavedPitch, sBwCam.gateSavedYaw, sBwCam.gateSavedDist, sBwCam.gateSavedOff, frames);
+        sBwCam.gateState = 2;      // the event's step 4 builds them at once
+    }
+}
+
+bool32 Web3D_CameraBusy(u32 what)
+{
+    return ((what & WEB3D_CAM_MOVE) && sBwCam.moving)
+        || ((what & WEB3D_CAM_INIT) && sBwCam.initPending)
+        || ((what & WEB3D_CAM_SHAKE) && sBwCam.shakeState)
+        || ((what & WEB3D_CAM_GATE) && sBwCam.gateState);
+}
+
 void Web3D_EndFrame(void)
 {
     u32 i, n = 0, used = 0;
@@ -222,6 +850,7 @@ void Web3D_EndFrame(void)
     sScene.cameraY = sCameraY;
     sScene.fadeY = (gPaletteFade.multipurpose1 & 1) ? gPaletteFade.y : 0;
     sScene.fadeColor = gPaletteFade.blendColor;
+    BwCamUpdate();   // Black's camera (event camera piece)
 
     for (i = 0; i < 128 && n < MAX_3D_SPRITES; i++)
     {
@@ -254,22 +883,6 @@ void Web3D_EndFrame(void)
         n++;
     }
     sScene.count = n;
-}
-
-void Web3D_EventCamera(u32 mode, s32 pitch, s32 yaw, s32 distance, s32 x, s32 y, s32 z, u32 frames)
-{
-    sScene.evMode = mode;
-    if (mode == 1)
-    {
-        sScene.evPitch = pitch;
-        sScene.evYaw = yaw;
-        sScene.evDistance = distance;
-        sScene.evTargetX = x;
-        sScene.evTargetY = y;
-        sScene.evTargetZ = z;
-    }
-    sScene.evFrames = frames;
-    sScene.evSeq++;
 }
 
 void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim)

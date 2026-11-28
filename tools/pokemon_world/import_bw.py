@@ -49,6 +49,8 @@ import buildings as bw_props  # noqa: E402
 import intro as bw_intro  # noqa: E402
 import mapreplace as bw_mapreplace  # noqa: E402
 import param_sizes as bw_param_sizes  # noqa: E402
+import tables as bw_tables  # noqa: E402
+import movecodes as bw_movecodes  # noqa: E402
 import export3d    # noqa: E402
 import nitro       # noqa: E402
 
@@ -488,6 +490,8 @@ class GameMap:
         self.triggers = []
         self.on_load = []        # scripts run when the map loads
         self.on_frame = []       # (var, value, script)
+        self.bw_warps = {}       # Black's warp index -> (its origin tile here, [indices into self.warps])
+        self.bw_bgs = {}         # Black's BG (sign) index -> index into self.signs
 
     def contains(self, tx, ty):
         x, y, w, h = self.rect
@@ -537,7 +541,8 @@ def main():
             json.dump(m, f, separators=(',', ':'))
     with open(OUT + '/zones.json', 'w') as f:
         json.dump(zone_info, f, separators=(',', ':'), ensure_ascii=False)
-    bw_mapreplace.write(rom, conv, zones, OUT, u16, u32)       # the story's map swaps (Nuvema's room...)
+    replace_table = bw_mapreplace.write(rom, conv, zones, OUT, u16, u32)   # the story's map swaps (Nuvema's room...)
+    bw_mapreplace.write_seasons(rom, conv, zones, OUT, replace_table)     # the seasons' (Route 1, Icirrus in winter...)
 
     # GBA maps: rectangles of each zone, named after BW's place names
     maps = []
@@ -578,11 +583,15 @@ def main():
     # warps: BW warp (zone, index) -> (map, our warp event index)
     warp_event = {}
     for z in zones:
+        z.warp_count = 0
         for wi, (tiles, tz, tw, face, trans) in enumerate(zone_warps(rom, z)):
+            z.warp_count = wi + 1
             for (tx, ty) in tiles:
                 for gm in by_zone[z.id]:
                     if gm.contains(tx, ty):
                         lx, ly = gm.local(tx, ty)
+                        # Black's warp `wi` -> our warp events (0x1EB moves them): its origin tile, our events
+                        gm.bw_warps.setdefault(wi, (gm.local(*tiles[0]), []))[1].append(len(gm.warps))
                         stairs = stair_warp(gm, lx, ly, face, trans, tz, z.id)
                         if stairs:
                             # BW's stairs are a blocked square you walk into: the warp goes on the
@@ -617,6 +626,7 @@ def main():
                 a.connections.append({'map': b.const, 'offset': (bx - ax) * 32, 'direction': 'up'})
 
     # Black's own key items first (so items.h knows them), then trainers, then the people on the maps
+    vmdata.load_tm_remap(rom)                         # Black's TMs by the move they teach (bw/vmdata.py)
     bw_items.write(rom, decode_text, text_plain)
     bw_items.write_pockets(rom)                       # ItemGetPocket's answers
     item_names = [vmdata.scripts_plain(s) for s in decode_text(rom.narc('a/0/0/2')[54])]
@@ -624,6 +634,7 @@ def main():
 
     def item_of(bw):
         return vmdata.item_const(item_names[bw], known_items) if 0 < bw < len(item_names) and item_names[bw] else None
+    bw_items.write_prices(rom, item_of)               # Black's prices, for Unova (src/item.c GetItemPrice)
     dex = encounters.species_names()
 
     def species_of(n, form):
@@ -635,6 +646,8 @@ def main():
     people = People(rom, tr_consts, btypes, trainers.texts(rom, decode_text), item_of)
     trainers.write_defeat_texts(people.texts)
     add_people(rom, zones, by_zone, people)
+    write_table_trainers(rom, people)                # 0x1F3 / 0x1F6 / 0x1F7's trainers
+    bw_tables.write(rom, decode_text, text_plain, item_of, species_of)   # tables Black's commands read
     bw_movement.write_c()
     check_scenes(rom, zones, by_zone, places)
     # Black's music: every zone's songs (four seasons each) and the ones our code plays in Unova
@@ -652,7 +665,9 @@ def main():
         except Exception:
             continue
         for op, args in scripts.every_instruction(d, es[:3000]):
-            if op in (0xA6, 0xA9) and args[0] < len(seq_names) and seq_names[args[0]]:
+            # SEPlay, MEPlay, and the songs scenes play: BGMPlay 0x98, BGMPlayPush 0x9F, BGMPlayEx 0x248
+            # (coverage.py found the event themes - rival, Plasma, N... - missing without these)
+            if op in (0xA6, 0xA9, 0x98, 0x9F, 0x248) and args[0] < len(seq_names) and seq_names[args[0]]:
                 want.append(seq_names[args[0]])
     want = list(dict.fromkeys(want + bw_music.ENGINE_SONGS))
     songs = bw_music.write(rom.rom, want, 0)
@@ -758,6 +773,36 @@ def trainer_script(gm, label, tid, people):
         gm.script_text.append('%s_NotEnough:\n\t.string "You need two Pokémon to battle us!$"\n\n' % label)
 
 
+def trainer_of_script(scrid):
+    """Black's trainer scripts: 3000 + id, and 5000 + id for the second NPC of a pair (0x0215a460)."""
+    return scrid - 3000 if scrid < 5000 else scrid - 5000
+
+
+class ScriptSink:
+    def __init__(self):
+        self.script_text = []
+
+
+TABLE_TRAINERS_INC = 'data/scripts/unova_bw_table_trainers.inc'
+
+
+def write_table_trainers(rom, people):
+    """Our trainer scripts for every trainer of Black's trainer table (archive 209 file 0): 0x1F3,
+    0x1F6 and 0x1F7 give NPCs these trainers' scripts (3000 + id / 5000 + id: the same battle) at
+    run time; src/bw_script.c finds them in gBwTableTrainerScripts by Black's trainer id."""
+    sink = ScriptSink()
+    ids = sorted({row[3] for row in bw_tables.trainer_table(rom)} & set(people.trainers))
+    for tid in ids:
+        trainer_script(sink, 'UnovaBwTableTrainer_%d' % tid, tid, people)
+    out = ['@ Generated by tools/pokemon_world/import_bw.py: the trainers of Black\'s trainer table (archive 209).\n',
+           ''.join(sink.script_text),
+           '\t.align 2\ngBwTableTrainerScripts::\n']
+    out += ['\t.2byte %d, 0\n\t.4byte UnovaBwTableTrainer_%d\n' % (tid, tid) for tid in ids]
+    out.append('gBwTableTrainerScriptCount::\n\t.4byte %d\n' % len(ids))
+    with open(TABLE_TRAINERS_INC, 'w', encoding='utf-8') as f:
+        f.write(''.join(out))
+
+
 def item_ball(gm, label, scrid, people):
     """BW's item balls (scripts 7000+: var 0x800C = item, 0x800D = how many) -> finditem."""
     k = scrid - 7000
@@ -797,7 +842,11 @@ def add_people(rom, zones, by_zone, people):
         per_zone[z.id] = (furn, npcs)
         for r in npcs:
             objs.add(u16(r, 2))
+        # Black's NPC list in file order (0x1EC / 0x1F3 / 0x1F6 / 0x1F7 index it): uid, rail NPCs marked
+        z.npc_uids = [u16(r, 0) | (0x8000 if u32(r, 0x18) else 0) for r in npcs]
+        z.bg_count = nf
     objs |= scripts.actor_new_objs(rom)      # characters cutscenes bring in
+    objs |= {row[2] for row in bw_tables.trainer_table(rom)}   # the looks 0x1F7 gives the trainer table's NPCs
     gfx = sprites.write(rom, objs)
     with open('src/data/bw_obj_gfx.h', 'w') as f:  # for ActorNew (src/bw_script.c)
         f.write('// Generated by tools/pokemon_world/import_bw.py: BW objCode -> our object graphics.\n'
@@ -847,18 +896,18 @@ def add_people(rom, zones, by_zone, people):
             lx, ly = gm.local(gx, gz)
             label = '%s_EventScript_Npc%d' % (gm.name, uid)
             sight = 0
-            if 3000 <= scrid < 7000 and scrid - 3000 in people.trainers:
-                trainer_script(gm, label, scrid - 3000, people)    # BW's trainer scripts: ours
+            if 3000 <= scrid < 7000 and trainer_of_script(scrid) in people.trainers:
+                trainer_script(gm, label, trainer_of_script(scrid), people)    # BW's trainer scripts: ours
                 sight = max(1, u16(r, 0x0E))
                 stats['trainers'] += 1
             elif 7000 <= scrid < 8000 and item_ball(gm, label, scrid, people):
                 stats['items'] += 1
             else:
                 run(gm, label, scrid)
-            wander = move in (2, 3)
+            # Black's move code and area (bw/movecodes.py, read from Black's move-code table 0x021d5e04)
+            mtype, rx, ry, _ = bw_movecodes.convert(move, face, s16(r, 0x14), s16(r, 0x16))
             gm.npcs.append({'graphics_id': gfx.get(obj, 'OBJ_EVENT_GFX_BOY_1'), 'x': lx, 'y': ly, 'elevation': 3,
-                            'movement_type': 'MOVEMENT_TYPE_WANDER_AROUND' if wander else FACE.get(face, 'MOVEMENT_TYPE_FACE_DOWN'),
-                            'movement_range_x': 1 if wander else 0, 'movement_range_y': 1 if wander else 0,
+                            'movement_type': mtype, 'movement_range_x': rx, 'movement_range_y': ry,
                             'trainer_type': 'TRAINER_TYPE_NORMAL' if sight else 'TRAINER_TYPE_NONE',
                             'trainer_sight_or_berry_tree_id': str(sight),
                             'script': label, 'flag': '0x%X' % (FLAG_UNOVA_START + flag) if flag else '0'})
@@ -879,6 +928,7 @@ def add_people(rom, zones, by_zone, people):
                     gm.signs.append({'type': 'hidden_item', 'x': lx, 'y': ly, 'elevation': 0, 'item': item,
                                      'flag': '(FLAG_HIDDEN_ITEMS_START+UNOVA_HIDDEN_ITEM_ID_BASE+%d)' % (bwflag - BW_HIDDEN_FLAG_BASE),
                                      'quantity': qty, 'underfoot': False})
+                    gm.bw_bgs[i] = len(gm.signs) - 1     # Black's BG `i` (0x1EA moves it)
                     stats['hidden_items'] += 1
                 continue
             label = '%s_EventScript_Sign%d' % (gm.name, i)
@@ -886,6 +936,7 @@ def add_people(rom, zones, by_zone, people):
             stats['signs'] += 1
             gm.signs.append({'type': 'sign', 'x': lx, 'y': ly, 'elevation': 0,
                              'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY', 'script': label})
+            gm.bw_bgs[i] = len(gm.signs) - 1
         # step-on triggers: run their script when the BW work variable has the value
         e = rom.narc('a/1/2/5')[z.entities]
         nf, nn, nw, nt = e[4], e[5], e[6], e[7]
@@ -983,6 +1034,31 @@ def map_scripts(gm):
     return out
 
 
+def warp_indices(maps, warp_event):
+    """{id(map): [its warp event index per gm.warps entry, None if left out]}. A warp is left out when
+    its destination isn't on our maps (a rail warp, Black's 0xFFFF target) or is itself left out, so
+    every dest_warp_id names the event that is really written (coverage.py found 37 off by the gaps)."""
+    keep = {(id(gm), k): (tz, tw) in warp_event for gm in maps for k, (_, _, tz, tw) in enumerate(gm.warps)}
+    changed = True
+    while changed:
+        changed = False
+        for gm in maps:
+            for k, (_, _, tz, tw) in enumerate(gm.warps):
+                if keep[(id(gm), k)]:
+                    dm, dk = warp_event[(tz, tw)]
+                    if not keep[(id(dm), dk)]:
+                        keep[(id(gm), k)] = False
+                        changed = True
+    out = {}
+    for gm in maps:
+        n, idx = 0, []
+        for k in range(len(gm.warps)):
+            idx.append(n if keep[(id(gm), k)] else None)
+            n += keep[(id(gm), k)]
+        out[id(gm)] = idx
+    return out
+
+
 def write_game_maps(maps, warp_event, places):
     zones_by_id = {gm.zone.id: gm.zone for gm in maps}
     layouts = json.load(open('data/layouts/layouts.json'))
@@ -1003,6 +1079,7 @@ def write_game_maps(maps, warp_event, places):
                 shutil.rmtree(os.path.join(d, n))
     mapsecs = [('MAPSEC_UNOVA_NUVEMA_TOWN', 'Nuvema Town')]   # first: regions.h's UNOVA_MAPSEC_START
     zone_table = []
+    final_index = warp_indices(maps, warp_event)
     for gm in maps:
         z = gm.zone
         w, h = gm.rect[2] * 32, gm.rect[3] * 32
@@ -1020,11 +1097,14 @@ def write_game_maps(maps, warp_event, places):
                     out.append(tile_block(*t))
             grid.append(out)
         events = []
-        for lx, ly, tz, tw in gm.warps:
-            dest = warp_event.get((tz, tw))
-            if dest is None:
+        gm.warp_final = list(final_index[id(gm)])   # gm.warps[k] -> its index among the map's warp events (None: left out)
+        for k, (lx, ly, tz, tw) in enumerate(gm.warps):
+            if gm.warp_final[k] is None:
                 continue
-            events.append({'x': lx, 'y': ly, 'elevation': 0, 'dest_map': dest[0].const, 'dest_warp_id': str(dest[1])})
+            dest = warp_event[(tz, tw)]
+            # the destination's index among its map's warp events as written (left-out ones don't count)
+            events.append({'x': lx, 'y': ly, 'elevation': 0, 'dest_map': dest[0].const,
+                           'dest_warp_id': str(final_index[id(dest[0])][dest[1]])})
         os.makedirs('data/layouts/' + gm.name, exist_ok=True)
         with open('data/layouts/%s/map.bin' % gm.name, 'wb') as f:
             f.write(b''.join(struct.pack('<H', v) for row in grid for v in row))
@@ -1078,15 +1158,69 @@ def write_game_maps(maps, warp_event, places):
             f.write('    { %s, %d, %d, %d, %d },\n' % (mc, zid, mx, cx, cy))
         f.write('};\n')
         f.write('#define UNOVA_MAPSEC_FIRST %s\n' % mapsecs[0][0])
+    write_zone_events(maps)
 
     es = open('data/event_scripts.s').read()
-    inc = ''.join('\t.include "data/maps/%s/scripts.inc"\n' % gm.name for gm in maps)
+    inc = '\t.include "%s"\n' % TABLE_TRAINERS_INC
+    inc += ''.join('\t.include "data/maps/%s/scripts.inc"\n' % gm.name for gm in maps)
     marker = '@ Pokémon World: Unova (tools/pokemon_world/import_bw.py)\n'
     start = es.index(marker)
     end = es.index('@ end of Unova\n', start) + len('@ end of Unova\n')
     es = es[:start] + marker + inc + '@ end of Unova\n' + es[end:]
     with open('data/event_scripts.s', 'w') as f:
         f.write(es)
+
+
+def write_zone_events(maps):
+    """src/data/bw_zone_events.h: Black's NPC / warp / BG lists in Black's own file order, for the
+    commands that name an entry by its index (0x1EA, 0x1EB, 0x1EC, 0x1F3, 0x1F6, 0x1F7)."""
+    c = ['// Generated by tools/pokemon_world/import_bw.py - edit that script, not this file.\n',
+         '// Black\'s zone event lists in Black\'s file order (a/1/2/5), for the commands that name an entry by\n'
+         '// its index: NPCs (0x1EC, 0x1F3, 0x1F6, 0x1F7), warps (0x1EB), BGs / signs (0x1EA).\n\n',
+         '#define BW_NPC_ON_RAIL 0x8000   // a rail NPC (0x1EC leaves those alone)\n',
+         'struct BwZoneNpcs { u16 zone; u8 count; const u16 *uid; };   // index -> uid (| BW_NPC_ON_RAIL)\n',
+         '// per map: Black\'s warp index -> {our first warp event, how many (one per tile), x and y (s8) of\n'
+         '// the first one from the warp\'s origin tile}, 0xFF = none here; BG index -> our bg event, 0xFF = none\n',
+         'struct BwMapEvents { u16 map; u8 warpCount, bgCount; const u8 (*warp)[4]; const u8 *bg; };\n\n']
+    zones = []
+    for gm in maps:
+        if gm.zone not in zones:
+            zones.append(gm.zone)
+    for z in zones:
+        if z.npc_uids:
+            c.append('static const u16 sBwZoneNpcs_%d[] = {%s};\n' % (z.id, ', '.join('0x%X' % u for u in z.npc_uids)))
+    c.append('\nstatic const struct BwZoneNpcs sBwZoneNpcs[] =\n{\n')
+    for z in zones:
+        if z.npc_uids:
+            c.append('    { %d, %d, sBwZoneNpcs_%d },\n' % (z.id, len(z.npc_uids), z.id))
+    c.append('};\n\n')
+    rows = []
+    for gm in maps:
+        z = gm.zone
+        warps = []
+        for wi in range(z.warp_count):
+            (ox, oy), ks = gm.bw_warps.get(wi, ((0, 0), []))
+            fin = [gm.warp_final[k] for k in ks if gm.warp_final[k] is not None]
+            if not fin:
+                warps.append((0xFF, 0, 0, 0))
+                continue
+            if fin != list(range(fin[0], fin[0] + len(fin))):
+                sys.exit('%s: Black warp %d is not consecutive warp events: %s' % (gm.name, wi, fin))
+            fx, fy = gm.warps[ks[[gm.warp_final[k] for k in ks].index(fin[0])]][:2]
+            warps.append((fin[0], len(fin), (fx - ox) & 0xFF, (fy - oy) & 0xFF))
+        bgs = [gm.bw_bgs.get(i, 0xFF) for i in range(z.bg_count)]
+        if any(w[0] != 0xFF for w in warps):
+            c.append('static const u8 sBwWarps_%s[][4] = {%s};\n' % (gm.name, ', '.join('{%d, %d, %d, %d}' % w for w in warps)))
+        if any(b != 0xFF for b in bgs):
+            c.append('static const u8 sBwBgs_%s[] = {%s};\n' % (gm.name, ', '.join(str(b) for b in bgs)))
+        if any(w[0] != 0xFF for w in warps) or any(b != 0xFF for b in bgs):
+            rows.append('    { %s, %d, %d, %s, %s },\n' % (
+                gm.const, len(warps), len(bgs),
+                'sBwWarps_' + gm.name if any(w[0] != 0xFF for w in warps) else 'NULL',
+                'sBwBgs_' + gm.name if any(b != 0xFF for b in bgs) else 'NULL'))
+    c.append('\nstatic const struct BwMapEvents sBwMapEvents[] =\n{\n' + ''.join(rows) + '};\n')
+    with open('src/data/bw_zone_events.h', 'w', encoding='utf-8') as f:
+        f.write(''.join(c))
 
 
 if __name__ == '__main__':

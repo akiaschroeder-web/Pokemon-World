@@ -1662,9 +1662,33 @@ static void CreateMainMenu(u8 whichMenu, s16 *windowIdPtr)
     *windowIdPtr = windowId;
 }
 
+// Pokémon World: Black's PC (src/bw_script.c, CallPC 0x14F) opens the boxes straight in one mode
+// from its own script's menu; leaving them goes to exitCallback (back to that script), not our PC menu
+static EWRAM_DATA MainCallback sScriptExitCallback = NULL;
+
+void OpenPokeStorageFromScript(u32 mode, void (*exitCallback)(void))
+{
+    static const u8 sModes[] = {
+        [PSS_SCRIPT_DEPOSIT] = OPTION_DEPOSIT,
+        [PSS_SCRIPT_WITHDRAW] = OPTION_WITHDRAW,
+        [PSS_SCRIPT_MOVE_MONS] = OPTION_MOVE_MONS,
+        [PSS_SCRIPT_MOVE_ITEMS] = OPTION_MOVE_ITEMS,
+    };
+    sScriptExitCallback = exitCallback;
+    CleanupOverworldWindowsAndTilemaps();
+    EnterPokeStorage(sModes[mode < ARRAY_COUNT(sModes) ? mode : PSS_SCRIPT_MOVE_MONS]);
+}
+
 static void CB2_ExitPokeStorage(void)
 {
     sPreviousBoxOption = GetCurrentBoxOption();
+    if (sScriptExitCallback != NULL)
+    {
+        MainCallback cb = sScriptExitCallback;
+        sScriptExitCallback = NULL;
+        SetMainCallback2(cb);
+        return;
+    }
     gFieldCallback = FieldTask_ReturnToPcMenu;
     SetMainCallback2(CB2_ReturnToField);
 }

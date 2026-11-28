@@ -1858,6 +1858,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SandgemTown_Mart/scripts.inc"
 	.include "data/maps/SandgemTown_PokemonLab/scripts.inc"
 @ Pokémon World: Unova (tools/pokemon_world/import_bw.py)
+	.include "data/scripts/unova_bw_table_trainers.inc"
 	.include "data/maps/Unova_BlackCity_Z0/scripts.inc"
 	.include "data/maps/Unova_BlackCity_Z1/scripts.inc"
 	.include "data/maps/Unova_BlackCity_Z2/scripts.inc"

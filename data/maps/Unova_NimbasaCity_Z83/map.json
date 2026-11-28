@@ -201,9 +201,9 @@
       "x": 7,
       "y": 22,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Unova_NimbasaCity_Z83_EventScript_Npc14",
@@ -214,9 +214,9 @@
       "x": 12,
       "y": 26,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Unova_NimbasaCity_Z83_EventScript_Npc15",
@@ -227,7 +227,7 @@
       "x": 5,
       "y": 25,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -308,8 +308,8 @@
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
       "script": "Unova_NimbasaCity_Z83_EventScript_Npc22",
       "flag": "0x22D2"
     },
@@ -321,21 +321,13 @@
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
       "script": "Unova_NimbasaCity_Z83_EventScript_Npc23",
       "flag": "0x22D3"
     }
   ],
-  "warp_events": [
-    {
-      "x": 10,
-      "y": 29,
-      "elevation": 0,
-      "dest_map": "MAP_UNOVA_NIMBASA_CITY_Z79",
-      "dest_warp_id": "3"
-    }
-  ],
+  "warp_events": [],
   "coord_events": [],
   "bg_events": []
 }

@@ -166,13 +166,6 @@
       "elevation": 0,
       "dest_map": "MAP_UNOVA_OPELUCID_CITY",
       "dest_warp_id": "4"
-    },
-    {
-      "x": 27,
-      "y": 0,
-      "elevation": 0,
-      "dest_map": "MAP_UNOVA_OPELUCID_CITY_Z121",
-      "dest_warp_id": "4"
     }
   ],
   "coord_events": [

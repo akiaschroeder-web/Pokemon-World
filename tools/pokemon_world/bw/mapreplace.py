@@ -87,3 +87,93 @@ def write(rom, conv, zones, out_dir, u16, u32):
             f.write('    { %d, %d, %d },\n' % t)
         f.write('};\n')
     return table
+
+
+# --- the seasons' swaps (condition 0) ---
+#
+# Black's own choice (0x02159e8c builds the state, 0x02159e00 picks the value): condition 0 takes
+# values[season] (0 spring .. 3 winter), condition 1 (version) and 2 (Driftveil's market) take
+# values[0] in Black - the version flag at state+1 is 0 when the version is 21 (Black) - and
+# values[0] is the original, so those never change anything in Black. When the picked value equals
+# values[0] nothing is swapped (0x02159e40).
+#
+# Each matrix with season swaps gets "seasonCells": {season: [chunk file per cell]} in its
+# unova/matrices/m<id>.json (unova3d.js draws those cells in that season), and so does every
+# replacement matrix built from it (the story's chunk swaps keep the season's cells they don't touch).
+# Only the 3D model changes: our map grid stays the spring one (coverage.py lists the chunks whose
+# collision differs - Icirrus City's and Route 8's winter ponds, Twist Mountain, Moor of Icirrus).
+
+def season_entries(rom):
+    d = rom.narc('a/0/1/0')[0]
+    out = []
+    for i in range(0, len(d) - 15, 16):
+        mtx, kind, cond = struct.unpack_from('<HBB', d, i)
+        vals = struct.unpack_from('<5H', d, i + 4)
+        if cond == 0:
+            out.append((i // 16, mtx, kind, vals))
+    return out
+
+
+def write_seasons(rom, conv, zones, out_dir, table):
+    """table: write()'s [(event, matrix, replacement)]."""
+    per = {}
+    for idx, mtx, kind, vals in season_entries(rom):
+        per.setdefault(mtx, []).append((kind, vals))
+    done = []
+    for mtx, swaps in per.items():
+        path = '%s/matrices/m%d.json' % (out_dir, mtx)
+        if not os.path.exists(path):
+            continue
+        m = json.load(open(path))
+        w = m['width']
+        raw = rom.narc('a/0/0/9')[mtx]
+        orig = struct.unpack_from('<%di' % (u16_(raw, 4) * u16_(raw, 6)), raw, 8)
+        zone = next((z for z in zones if z.matrix == mtx), None)
+        seasons = {}
+        for season in range(1, 4):
+            cells = list(m['cells'])
+            changed = False
+            for kind, vals in swaps:
+                if vals[season] == vals[0]:
+                    continue
+                if kind == 1:            # the whole matrix: the season's matrix, this zone's area
+                    rep = rom.narc('a/0/0/9')[vals[season]]
+                    rw, rh = u16_(rep, 4), u16_(rep, 6)
+                    rc = struct.unpack_from('<%di' % (rw * rh), rep, 8)
+                    if (rw, rh) != (m['width'], m['height']) or zone is None:
+                        continue
+                    cells = [conv.chunk(c, zone)[0] if c >= 0 else None for c in rc]
+                    changed = True
+                    continue
+                for i, c in enumerate(orig):
+                    if c == vals[0] and cells[i] is not None:
+                        owner = next((z for z in zones for cx, cy, cid in z.chunks
+                                      if z.matrix == mtx and cy * w + cx == i), zone)
+                        if owner is not None:
+                            cells[i], _ = conv.chunk(vals[season], owner)
+                            changed = True
+            if changed:
+                seasons[str(season)] = cells
+        if not seasons:
+            continue
+        m['seasonCells'] = seasons
+        with open(path, 'w') as f:
+            json.dump(m, f, separators=(',', ':'))
+        done.append(mtx)
+        # replacement matrices built from this one (chunk swaps, ids from CHUNK_SWAP_BASE)
+        for event, base, new_id in table:
+            if base != mtx or new_id < CHUNK_SWAP_BASE:
+                continue
+            rp = '%s/matrices/m%d.json' % (out_dir, new_id)
+            r = json.load(open(rp))
+            r['seasonCells'] = {s: [r['cells'][i] if r['cells'][i] != m['cells'][i] else c for i, c in enumerate(cells)]
+                                for s, cells in seasons.items()}
+            with open(rp, 'w') as f:
+                json.dump(r, f, separators=(',', ':'))
+            done.append(new_id)
+    print('map replace: season swaps in matrices %s' % done)
+    return done
+
+
+def u16_(b, o):
+    return struct.unpack_from('<H', b, o)[0]

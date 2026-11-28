@@ -6,7 +6,9 @@ struct ScriptContext;
 
 void Script_BwScript(struct ScriptContext *ctx);   // bwscript <zone>, <script id>
 void Script_BwScriptInit(struct ScriptContext *ctx);
+void Script_BwFieldScript(struct ScriptContext *ctx);   // bwscript_field <script id>: in the zone you are in
 void BwScript_OnEnterMap(void);
+void BwScript_OnLoadMap(void);                     // the map grid is loaded: moved warps (0x1EB) take their tiles
 extern bool8 gBwCameraTransition;  // walking over a map connection (the objects stay), not a warp
 extern bool8 gBwIntroDemoPending;   // a new Unova game: fly over Nuvema Town first
 extern bool8 gBwRefTrace;           // the harness: log every command for comparison with real Black

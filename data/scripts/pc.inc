@@ -7,6 +7,11 @@ EventScript_PC::
 	goto EventScript_PCMainMenu
 	end
 
+@ Pokémon World: in Unova, Black's own PC (its field runs global script 10090 for the PC tile)
+EventScript_BwPC::
+	bwscript_field 10090
+	end
+
 EventScript_PCMainMenu::
 	message gText_WhichPCShouldBeAccessed
 	waitmessage

@@ -65,7 +65,55 @@ def item_const(name, known):
     s = re.sub(r'[^A-Z0-9]+', '_', s).strip('_')
     s = ITEM_FIXES.get(s, s)
     c = 'ITEM_' + s
+    c = TM_REMAP.get(c, c)
     return c if c in known else None
+
+
+# Black's TMs and HMs by the move they teach. Black's TM -> move table is in its ARM9 (101 u16:
+# TM01-92, HM01-06, TM93-95; found by its first four, Hone Claws, Dragon Claw, Psyshock, Calm Mind).
+# Our TM/HM numbering is the game's own (include/constants/tms_hms.h), so a Black TM whose number
+# teaches another move here becomes our TM/HM that teaches Black's move, where we have one
+# (Black HM05 Waterfall -> our HM07...). Those we don't have stay by number: coverage.py lists them.
+TM_REMAP = {}
+TM_FIRST_MOVES = (468, 337, 473, 347)
+TM_LABELS = ['ITEM_TM%02d' % (i + 1) for i in range(92)] + ['ITEM_HM%02d' % (i + 1) for i in range(6)] +             ['ITEM_TM%02d' % i for i in (93, 94, 95)]
+
+
+def our_tms():
+    """ITEM_TMnn / ITEM_HMnn -> MOVE_ it teaches (include/constants/tms_hms.h order)."""
+    src = open('include/constants/tms_hms.h').read()
+    tm = re.findall(r'F\((\w+)\)', src.split('FOREACH_TM(F)')[1].split('#define')[0])
+    hm = re.findall(r'F\((\w+)\)', src.split('FOREACH_HM(F)')[1].split('#define')[0])
+    out = {'ITEM_TM%02d' % (i + 1): 'MOVE_' + m for i, m in enumerate(tm)}
+    out.update({'ITEM_HM%02d' % (i + 1): 'MOVE_' + m for i, m in enumerate(hm)})
+    return out
+
+
+def black_tm_moves(rom):
+    """[MOVE_ per TM_LABELS entry] from Black's ARM9."""
+    import ndspy.codeCompression
+    a9 = bytes(rom.rom.arm9)
+    try:
+        a9 = ndspy.codeCompression.decompress(a9)
+    except Exception:
+        pass
+    off = a9.find(struct.pack('<4H', *TM_FIRST_MOVES))
+    if off < 0:
+        raise SystemExit('Black TM table not found')
+    moves = {int(n): m for m, n in re.findall(r'^\s*(MOVE_\w+)\s*=\s*(\d+)\s*,', open('include/constants/moves.h').read(), re.M)}
+    return [moves.get(v) for v in struct.unpack_from('<%dH' % len(TM_LABELS), a9, off)]
+
+
+def load_tm_remap(rom):
+    ours = our_tms()
+    by_move = {}
+    for c, m in ours.items():
+        by_move.setdefault(m, c)
+    TM_REMAP.clear()
+    for label, move in zip(TM_LABELS, black_tm_moves(rom)):
+        if ours.get(label) != move and move in by_move:
+            TM_REMAP[label] = by_move[move]
+    return TM_REMAP
 
 
 XT_CALL_BASE = 191                      # CallXTransceiver n: a/0/0/2 file 191 + n

@@ -8,6 +8,11 @@
 
 extern struct Mail gTradeMail[PARTY_SIZE];
 extern u8 gSelectedTradeMonPositions[2];
+// Pokémon World: Unova's in-game trades (src/bw_script.c, 0x1BE) put the partner's Pokémon in
+// gEnemyParty[0] themselves and set this: the scene takes the names from that Pokémon, and the one
+// received doesn't evolve (Black's in-game trade event 0x021cc390 has no evolution step).
+extern bool8 gInGameTradeFromPartnerMon;
+void DoInGameTradeScene(void);
 
 extern const u16 gTradePlatform_Tilemap[];
 extern const struct WindowTemplate gTradeEvolutionSceneYesNoWindowTemplate;

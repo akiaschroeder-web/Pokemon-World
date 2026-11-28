@@ -1,4 +1,4 @@
-BW scene check (tools/pokemon_world/bw/scenes.py): 255 scenes with movement, 4422 steps, 254 onto blocked tiles, 112 outside the zone
+BW scene check (tools/pokemon_world/bw/scenes.py): 255 scenes with movement, 4453 steps, 261 onto blocked tiles, 112 outside the zone
 
 zone 6 Striaton City, script 14: actor 9 at (790, 594) (blocked tile)
 zone 7 Striaton City, script 3: actor 3 at (14, 4) (blocked tile)
@@ -34,6 +34,7 @@ zone 165 Relic Castle, script 1: actor 2 at (26, 6) (blocked tile); actor 2 at (
 zone 200 Twist Mountain, script 1: actor 255 at (2, 50) (blocked tile); actor 255 at (2, 49) (blocked tile)
 zone 208 Dragonspiral Tower, script 1: actor 251 at (-1, 14) (outside the zone)
 zone 212 Dragonspiral Tower, script 1: actor 2 at (14, 14) (blocked tile)
+zone 213 Dragonspiral Tower, script 1: actor 251 at (27, 8) (blocked tile); actor 251 at (26, 8) (blocked tile); actor 251 at (12, 8) (blocked tile); actor 251 at (11, 8) (blocked tile); actor 251 at (10, 8) (blocked tile); actor 251 at (5, 8) (blocked tile)
 zone 214 Victory Road, script 1: actor 255 at (60, -1) (outside the zone); actor 255 at (60, -2) (outside the zone); actor 255 at (60, -3) (outside the zone); actor 255 at (60, -4) (outside the zone); actor 255 at (60, -5) (outside the zone); actor 255 at (60, -6) (outside the zone)
 zone 228 Victory Road, script 1: actor 251 at (9, 11) (blocked tile)
 zone 235 Liberty Garden, script 15: actor 15 at (315, 763) (blocked tile); actor 16 at (315, 763) (blocked tile); actor 16 at (316, 763) (blocked tile)

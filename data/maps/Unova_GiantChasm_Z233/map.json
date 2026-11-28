@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA_GIANT_CHASM_Z233",
   "name": "Unova_GiantChasm_Z233",
   "layout": "LAYOUT_UNOVA_GIANT_CHASM_Z233",
-  "music": "MUS_NONE",
+  "music": "MUS_BW_SILENCE_FIELD",
   "region_map_section": "MAPSEC_UNOVA_GIANT_CHASM",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

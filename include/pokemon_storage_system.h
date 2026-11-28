@@ -17,6 +17,28 @@ ROWS        0   1   2   3   4   5
             24  25  26  27  28  29
 */
 
+// Pokémon World: what Pokémon Black keeps about the player outside its flags and variables, for
+// Unova (src/bw_script.c, src/bw_daycare.c). Here because SaveBlock1 has no room left; at the end of
+// the struct, so older saves load it as zeros. Cleared when Unova starts (BwScript_OnEnterMap).
+#define UNOVA_GYM_COUNT      8
+#define UNOVA_TRADE_RECORDS  2
+struct UnovaTradeRecord         // Black's save block 67, 32 bytes a record (written by 0x0200e7bc)
+{
+    u32 personality;            // +0: the Pokémon you gave
+    u32 otId;                   // +28
+    u8 level;                   // +26 bits 1-7
+    u8 abilityNum;              // +27: Black keeps the ability if param 113 is set, else 255 (here 0xFF)
+    bool8 saved;                // +26 bit 0
+    u8 nickname[POKEMON_NAME_LENGTH + 1];   // +4: its nickname, or its species name
+};
+struct UnovaPlayerExtra
+{
+    u16 gymVictoryParty[UNOVA_GYM_COUNT][PARTY_SIZE];   // trainer info +88 (0x11E / 0x11F): national dex numbers
+    struct UnovaTradeRecord trades[UNOVA_TRADE_RECORDS]; // 0x120 (read back by 0x094's battle, 0x242)
+    u32 eggStepAcc;                                     // save block 28 +120: the egg-cycle accumulator (0x0218aad0)
+    u8 trainerStates;                                   // trainer info +69: four 2-bit states (0xE6-0xE8)
+};
+
 struct PokemonStorage
 {
     /*0x0000*/ u8 currentBox;
@@ -24,6 +46,7 @@ struct PokemonStorage
     /*0x8344*/ u8 boxNames[TOTAL_BOXES_COUNT][BOX_NAME_LENGTH + 1];
     /*0x83C2*/ u8 boxWallpapers[TOTAL_BOXES_COUNT];
     /*0x8432*/ struct Pokemon fusions[MAX_FUSION_STORAGE];
+    struct UnovaPlayerExtra unova;  // Pokémon World (see above)
 };
 
 extern struct PokemonStorage *gPokemonStoragePtr;
@@ -36,6 +59,9 @@ u16 CountPartyAliveNonEggMons_IgnoreVar0x8004Slot(void);
 u8 CountPartyMons(void);
 u8 *StringCopyAndFillWithSpaces(u8 *dst, const u8 *src, u16 n);
 void ShowPokemonStorageSystemPC(void);
+// Pokémon World: the boxes opened straight in one mode from a script (Black's CallPC, src/bw_script.c)
+enum { PSS_SCRIPT_DEPOSIT, PSS_SCRIPT_WITHDRAW, PSS_SCRIPT_MOVE_MONS, PSS_SCRIPT_MOVE_ITEMS };
+void OpenPokeStorageFromScript(u32 mode, void (*exitCallback)(void));
 void ResetPokemonStorageSystem(void);
 s16 CompactPartySlots(void);
 u8 StorageGetCurrentBox(void);

@@ -20,8 +20,21 @@ Unova_Route12_EventScript_Npc0_NotEnough:
 	.string "You need two Pokémon to battle us!$"
 
 Unova_Route12_EventScript_Npc1::
-	bwscript 368, 5448
+	trainerbattle_double TRAINER_BW_FEY_SUE_448, Unova_Route12_EventScript_Npc1_Intro, Unova_Route12_EventScript_Npc1_Defeat, Unova_Route12_EventScript_Npc1_NotEnough
+	msgbox Unova_Route12_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_Route12_EventScript_Npc1_Intro:
+	.string "It's OK to have a battle\nduring a picnic. Right?$"
+
+Unova_Route12_EventScript_Npc1_Defeat:
+	.string "Fey: Your Pokémon are\ngreat friends, aren't they?\pSue: It was over while I was\nconsidering what my partner would do.$"
+
+Unova_Route12_EventScript_Npc1_Post:
+	.string "I think the Pokémon in the Poké Balls\ntotally understand how you feel!$"
+
+Unova_Route12_EventScript_Npc1_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_Route12_EventScript_Npc2::
 	trainerbattle_single TRAINER_BW_JEM_427, Unova_Route12_EventScript_Npc2_Intro, Unova_Route12_EventScript_Npc2_Defeat

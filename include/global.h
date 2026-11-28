@@ -291,6 +291,11 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+    // Pokémon World: Pokémon Black's Musical fans (its save block 42 +0x1E0: 10 x {byte kind, 4 =
+    // none; byte action; u16 a Prop}) and C-Gear (src/bw_script.c, the Musical / C-Gear section)
+    u8 unovaMusicalFans[10][4];
+    u8 unovaCGear;                     // Black's save block 32, byte +39: the C-Gear obtained (0x19B)
+    u8 unovaCGearPower;                // the C-Gear's power (Black's game data 0x02012158; 0x19B)
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -604,6 +609,27 @@ struct RankingHall2P
     //u8 padding;
 };
 
+// Pokémon World: what Pokémon Black's Musical keeps in its save (Black's save block 42, 0x2A4 bytes;
+// the offsets are Black's, from its accessors at 0x0200a544-0x0200a838). Only what its script commands
+// read or write is kept (src/bw_script.c, the Musical / C-Gear section). In SaveBlock2; its fans
+// (+0x1E0) are SaveBlock3's unovaMusicalFans (no single block had room).
+struct UnovaMusical
+{
+    u8 props[13];        // +0x258: the Props owned, bit n = Prop n (100 Props; 0x0200a644)
+    u8 propsNew[13];     // +0x278: Props not looked at yet (set with the first, 0x0200a6bc)
+    u8 equip[8][6];      // +0x1B0: the Dress Up's Props, 8 slots of 6 bytes (byte 0 = 10: empty)
+    u16 count;           // +0x252 (CMD_169 kind 0)
+    u16 shows;           // +0x254 (kind 1)
+    u16 points;          // +0x256
+    u8 scores[4];        // +0x298: the four Prop images' points (cool, cute, elegant, quirky)
+    u8 b29C;             // +0x29C (kind 2)
+    u8 show;             // +0x29D: the show picked (kinds 4 and 5)
+    u8 b29E;             // +0x29E (kind 14)
+    u8 b29F;             // +0x29F
+    u8 photo;            // +0x000 bits 16-20: a Musical Photo is saved (kind 7)
+    u8 initialised;      // ours: Black sets the block up with a new game (0x0200a544)
+};
+
 struct SaveBlock2
 {
     /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
@@ -642,6 +668,7 @@ struct SaveBlock2
 #endif //FREE_RECORD_MIXING_HALL_RECORDS
     /*0x624*/ u16 contestLinkResults[CONTEST_CATEGORIES_COUNT][CONTESTANT_COUNT];
     /*0x64C*/ struct BattleFrontier frontier;
+    struct UnovaMusical unovaMusical;  // Pokémon World: Pokémon Black's save block 42 (the Musical)
 }; // sizeof=0xF2C
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;

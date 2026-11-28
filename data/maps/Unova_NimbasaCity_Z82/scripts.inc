@@ -128,8 +128,21 @@ Unova_NimbasaCity_Z82_EventScript_Npc10::
 	end
 
 Unova_NimbasaCity_Z82_EventScript_Npc11::
-	bwscript 82, 5350
+	trainerbattle_double TRAINER_BW_AMI_EIRA_350, Unova_NimbasaCity_Z82_EventScript_Npc11_Intro, Unova_NimbasaCity_Z82_EventScript_Npc11_Defeat, Unova_NimbasaCity_Z82_EventScript_Npc11_NotEnough
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_NimbasaCity_Z82_EventScript_Npc11_Intro:
+	.string "Hey, you!\pDon't smile at my favorite player.$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc11_Defeat:
+	.string "Ami: Argh! We lost,\nand it's your fault.\pEira: You should try harder.\nDon't drag me down.$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc11_Post:
+	.string "The only thing we have in common\nis that we like the same team.\pBut really, isn't that the most\nimportant thing for a fan?$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc11_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z82_EventScript_Npc12::
 	bwscript 82, 3
@@ -140,8 +153,21 @@ Unova_NimbasaCity_Z82_EventScript_Npc13::
 	end
 
 Unova_NimbasaCity_Z82_EventScript_Npc14::
-	bwscript 82, 5346
+	trainerbattle_double TRAINER_BW_ALF_FRED_346, Unova_NimbasaCity_Z82_EventScript_Npc14_Intro, Unova_NimbasaCity_Z82_EventScript_Npc14_Defeat, Unova_NimbasaCity_Z82_EventScript_Npc14_NotEnough
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc14_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_NimbasaCity_Z82_EventScript_Npc14_Intro:
+	.string "The bases loaded with two outs\nin the bottom of the ninth inning...\lAfter that... Isn't that obvious?$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc14_Defeat:
+	.string "Alf: Strike!\nGame over! Yes, the end!\pFred: Ah, my Poké Ball!$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc14_Post:
+	.string "A game-winning homer...\nWe always hope for that clutch play!$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc14_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z82_EventScript_Npc15::
 	trainerbattle_single TRAINER_BW_ALEX_322, Unova_NimbasaCity_Z82_EventScript_Npc15_Intro, Unova_NimbasaCity_Z82_EventScript_Npc15_Defeat

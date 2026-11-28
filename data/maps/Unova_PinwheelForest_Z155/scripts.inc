@@ -32,8 +32,21 @@ Unova_PinwheelForest_Z155_EventScript_Npc5::
 	end
 
 Unova_PinwheelForest_Z155_EventScript_Npc6::
-	bwscript 155, 5032
+	trainerbattle_double TRAINER_BW_MAYO_MAY_32, Unova_PinwheelForest_Z155_EventScript_Npc6_Intro, Unova_PinwheelForest_Z155_EventScript_Npc6_Defeat, Unova_PinwheelForest_Z155_EventScript_Npc6_NotEnough
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_PinwheelForest_Z155_EventScript_Npc6_Intro:
+	.string "One-two, one-two! Keep time with\neach other, and one-two punch!$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc6_Defeat:
+	.string "Mayo: Two of us keeping time together...\nAhhhhhhhhhhhhhhhhh!!\pMay: Two of us keeping time together...\nAhhhhhhhhhhhhhhhhh!!$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc6_Post:
+	.string "It would be even greater if we knew\nwhat two Pokémon will do.$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc6_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_PinwheelForest_Z155_EventScript_Npc7::
 	trainerbattle_double TRAINER_BW_MAYO_MAY_32, Unova_PinwheelForest_Z155_EventScript_Npc7_Intro, Unova_PinwheelForest_Z155_EventScript_Npc7_Defeat, Unova_PinwheelForest_Z155_EventScript_Npc7_NotEnough

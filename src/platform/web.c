@@ -162,6 +162,26 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugSetFlag(int flag, int on)
         FlagClear(flag);
 }
 
+// The harness's "call" passes one number: set a flag
+EMSCRIPTEN_KEEPALIVE void Web_DebugFlagOn(int flag)
+{
+    FlagSet(flag);
+}
+
+// The harness: warp to a map's tile, (group << 24) | (num << 16) | (x << 8) | y, done between frames
+// on the map like the save
+#include "field_screen_effect.h"
+static bool8 sWarpRequested;
+static s8 sWarpRequest[4];
+EMSCRIPTEN_KEEPALIVE void Web_DebugWarp(int packed)
+{
+    sWarpRequest[0] = (packed >> 24) & 0xFF;
+    sWarpRequest[1] = (packed >> 16) & 0xFF;
+    sWarpRequest[2] = (packed >> 8) & 0xFF;
+    sWarpRequest[3] = packed & 0xFF;
+    sWarpRequested = TRUE;
+}
+
 // The harness: 1 while a script or message has the player (it presses A until this is 0).
 EMSCRIPTEN_KEEPALIVE int Web_PlayerBusy(void)
 {
@@ -283,6 +303,12 @@ void VBlankIntrWait(void)
     {
         sSaveRequested = FALSE;
         TrySavingData(SAVE_NORMAL);
+    }
+    if (sWarpRequested && gMain.callback2 == CB2_Overworld && !ScriptContext_IsEnabled())
+    {
+        sWarpRequested = FALSE;
+        SetWarpDestination(sWarpRequest[0], sWarpRequest[1], WARP_ID_NONE, sWarpRequest[2], sWarpRequest[3]);
+        DoWarp();
     }
 
     // Timers: the game reads them to seed its random numbers (e.g. the trainer ID),

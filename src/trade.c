@@ -174,6 +174,7 @@ static EWRAM_DATA u8 *sMenuTextTileBuffer = NULL;
 static EWRAM_DATA u8 *sMenuTextTileBuffers[NUM_MENU_TEXT_SPRITES] = {NULL};
 
 EWRAM_DATA struct Mail gTradeMail[PARTY_SIZE] = {0};
+EWRAM_DATA bool8 gInGameTradeFromPartnerMon = FALSE;   // Pokémon World: see trade.h
 EWRAM_DATA u8 gSelectedTradeMonPositions[2] = {0};
 static EWRAM_DATA struct {
     u8 bg2hofs;
@@ -3338,6 +3339,15 @@ static void BufferTradeSceneStrings(void)
         GetMonData(&gParties[B_TRAINER_PLAYER][gSelectedTradeMonPositions[TRADE_PLAYER]], MON_DATA_NICKNAME, name);
         StringCopy_Nickname(gStringVar2, name);
     }
+    else if (gInGameTradeFromPartnerMon)
+    {
+        // Pokémon World: Unova's trade built the partner's Pokémon itself: its OT and nickname
+        GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_OT_NAME, gStringVar1);
+        GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_NICKNAME, name);
+        StringCopy_Nickname(gStringVar3, name);
+        GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_NICKNAME, name);
+        StringCopy_Nickname(gStringVar2, name);
+    }
     else
     {
         ingameTrade = &sIngameTrades[gSpecialVar_0x8005];
@@ -4377,7 +4387,8 @@ static bool8 DoTradeAnim_Wireless(void)
             canEvolveMon = &gParties[B_TRAINER_OPPONENT_A][TRADEMON_FROM_PC];
         else
             canEvolveMon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
-        evoTarget = GetEvolutionTargetSpecies(canEvolveMon, EVO_MODE_TRADE, ITEM_NONE, &gParties[B_TRAINER_OPPONENT_A][0], NULL, CHECK_EVO);
+        evoTarget = gInGameTradeFromPartnerMon ? SPECIES_NONE   // Pokémon World: Black's in-game trade has no evolution step
+                  : GetEvolutionTargetSpecies(canEvolveMon, EVO_MODE_TRADE, ITEM_NONE, &gParties[B_TRAINER_OPPONENT_A][0], NULL, CHECK_EVO);
         if (evoTarget != SPECIES_NONE)
         {
             GetEvolutionTargetSpecies(canEvolveMon, EVO_MODE_TRADE, ITEM_NONE, &gParties[B_TRAINER_OPPONENT_A][0], NULL, DO_EVO);
@@ -4403,7 +4414,10 @@ static bool8 DoTradeAnim_Wireless(void)
                 FREE_AND_SET_NULL(sTradeAnim);
             }
             SetMainCallback2(CB2_ReturnToField);
-            BufferInGameTradeMonName();
+            if (gInGameTradeFromPartnerMon)       // Pokémon World: Unova's trade (no sIngameTrades entry)
+                gInGameTradeFromPartnerMon = FALSE;
+            else
+                BufferInGameTradeMonName();
         }
         break;
     }

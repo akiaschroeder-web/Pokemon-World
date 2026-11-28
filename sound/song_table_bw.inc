@@ -76,19 +76,29 @@
 	song mus_bw_me_keyitem, MUSIC_PLAYER_SE2, 2
 	song mus_bw_se_decide3, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_kaidan, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_n, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_tsureteke2, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_143, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_36, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_trouble, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_58, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_56, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_55, MUSIC_PLAYER_SE2, 0
 	song mus_bw_me_call, MUSIC_PLAYER_SE2, 2
+	song mus_bw_e_plasma, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_sys_82, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_sys_80, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_87, MUSIC_PLAYER_SE2, 0
 	song mus_bw_me_pokeget, MUSIC_PLAYER_SE2, 2
 	song mus_bw_se_fld_158, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_sound_designer, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_support, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_78, MUSIC_PLAYER_SE2, 0
+	song mus_bw_silence_field, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_inishie, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_145, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_sage, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_emotion, MUSIC_PLAYER_BGM, 0
 	song mus_bw_me_asa, MUSIC_PLAYER_SE2, 2
 	song mus_bw_me_bpget, MUSIC_PLAYER_SE2, 2
 	song mus_bw_me_hyouka6, MUSIC_PLAYER_SE2, 2
@@ -96,7 +106,9 @@
 	song mus_bw_se_bdemo_01, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_bdemo_04, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_bdemo_02, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_doctor, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_61, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_doctor2, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_64, MUSIC_PLAYER_SE2, 0
 	song mus_bw_me_quiz, MUSIC_PLAYER_SE2, 2
 	song mus_bw_se_fld_10, MUSIC_PLAYER_SE2, 0
@@ -106,20 +118,28 @@
 	song mus_bw_se_fld_104, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_107, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_109, MUSIC_PLAYER_SE2, 0
+	song mus_bw_silence_dungeon, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_vdemo_02, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_124, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_23, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_handsome, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_04, MUSIC_PLAYER_SE2, 0
+	song mus_bw_eye_plasma, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_ardemo_01, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_17, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_kouka_h, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_rival, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_champion, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_144, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_170, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_126, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_gl_union, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_end_01, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_g_cis, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_fld_176, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_recovery, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_end_02, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_tsureteke1, MUSIC_PLAYER_BGM, 0
 	song mus_bw_se_sys_71, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_sys_72, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_159, MUSIC_PLAYER_SE2, 0
@@ -130,6 +150,8 @@
 	song mus_bw_se_fld_160, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_161, MUSIC_PLAYER_SE2, 0
 	song mus_bw_me_tamago_get, MUSIC_PLAYER_SE2, 2
+	song mus_bw_e_friend, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_shirona, MUSIC_PLAYER_BGM, 0
 	song mus_bw_me_item, MUSIC_PLAYER_SE2, 2
 	song mus_bw_se_save, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_22, MUSIC_PLAYER_SE2, 0
@@ -153,6 +175,7 @@
 	song mus_bw_se_fld_154, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_153, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_68, MUSIC_PLAYER_SE2, 0
+	song mus_bw_e_kanransya, MUSIC_PLAYER_BGM, 0
 	song mus_bw_vs_norapoke, MUSIC_PLAYER_BGM, 0
 	song mus_bw_vs_tsuyopoke, MUSIC_PLAYER_BGM, 0
 	song mus_bw_vs_trainer, MUSIC_PLAYER_BGM, 0
@@ -183,6 +206,5 @@
 	song mus_bw_eye_11, MUSIC_PLAYER_BGM, 0
 	song mus_bw_eye_12, MUSIC_PLAYER_BGM, 0
 	song mus_bw_eye_13, MUSIC_PLAYER_BGM, 0
-	song mus_bw_eye_plasma, MUSIC_PLAYER_BGM, 0
 	song mus_bw_me_shinkaome, MUSIC_PLAYER_SE2, 2
 	song mus_bw_me_kinomi, MUSIC_PLAYER_SE2, 2

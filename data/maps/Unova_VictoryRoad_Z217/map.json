@@ -19,7 +19,7 @@
       "x": 5,
       "y": 9,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_LEFT_AND_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -34,7 +34,7 @@
       "y": 9,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z216",
-      "dest_warp_id": "2"
+      "dest_warp_id": "1"
     },
     {
       "x": 5,

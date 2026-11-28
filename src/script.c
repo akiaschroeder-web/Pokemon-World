@@ -430,6 +430,7 @@ const u8 *MapHeaderCheckScriptTable(u8 tag)
 
 void RunOnLoadMapScript(void)
 {
+    BwScript_OnLoadMap(); // Pokémon World: warps Black's scripts moved (0x1EB) take their tiles along
     MapHeaderRunScriptType(MAP_SCRIPT_ON_LOAD);
 }
 

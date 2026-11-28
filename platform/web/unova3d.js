@@ -112,7 +112,8 @@
     scene.matrix = matrix; scene.season = season; scene.cells = null;
     fetch(PW3D.base + 'matrices/m' + matrix + '.json').then(function (r) { return r.json(); }).then(function (m) {
       if (scene.matrix !== matrix) return;
-      scene.cells = m.cells; scene.width = m.width; scene.height = m.height;
+      // the season's chunk swaps (Black's map-replace condition 0, bw/mapreplace.py write_seasons)
+      scene.cells = (m.seasonCells && m.seasonCells[season]) || m.cells; scene.width = m.width; scene.height = m.height;
     });
   };
 
@@ -193,41 +194,20 @@
 
   PW3D.camera = null;     // the last camera: {eye, at, mvp}
 
-  // BW's event camera. The field camera follows the player with the zone's pitch/yaw/distance; a
-  // cutscene can move it to a fixed view (pitch, yaw, distance, target) and back, easing over n frames.
-  var ev = { seq: -1, mode: 0, from: null, to: null, t: 0, n: 1, last: null };
-  PW3D.eventCamera = function (mode, pitch, yaw, dist, x, y, z, frames, seq) {
-    if (seq === ev.seq) return;
-    ev.seq = seq;
-    ev.mode = mode;
-    ev.from = ev.last;
-    ev.to = mode === 1 ? { pitch: pitch * 360 / 65536, yaw: yaw * 360 / 65536, distance: dist / 4096,
-                           at: [x / 4096, y / 4096, z / 4096] } : null;
-    ev.t = 0;
-    ev.n = Math.max(1, frames);
-  };
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function angLerp(a, b, t) { var d = ((b - a + 540) % 360) - 180; return a + d * t; }
+  // The camera comes from the game (cam3: eye, at in world units, halfFov a BW angle), which models
+  // Black's field camera and the scripts' event camera (src/platform/web3d.c); without it, the
+  // zone's field camera looking at `target`.
+  // PW3D.blackFov: Black's own field of view (twice the camera's half angle, a/0/6/0 +0x12);
+  // false = the converter's older reading of that value (radians), which shows more of the map.
+  PW3D.blackFov = true;
   function viewOf(cam, target) {
-    return { pitch: cam.pitch, yaw: cam.yaw, distance: cam.distance,
-             at: [target[0] + cam.target[0], target[1] + cam.target[1], target[2] + cam.target[2]] };
-  }
-  // the view to draw this frame: the field camera, the event camera, or on the way between them
-  function currentView(cam, target) {
-    var field = viewOf(cam, target);
-    if (ev.mode === 0 || (ev.mode === 2 && ev.t >= ev.n)) { ev.mode = 0; ev.last = field; return field; }
-    var goal = ev.mode === 1 ? ev.to : field, from = ev.from || field;
-    var t = Math.min(1, ev.t / ev.n);
-    t = t * t * (3 - 2 * t);
-    ev.t++;
-    var v = { pitch: lerp(from.pitch, goal.pitch, t), yaw: angLerp(from.yaw, goal.yaw, t), distance: lerp(from.distance, goal.distance, t),
-              at: [lerp(from.at[0], goal.at[0], t), lerp(from.at[1], goal.at[1], t), lerp(from.at[2], goal.at[2], t)] };
-    ev.last = v;
-    return v;
+    var at = [target[0] + cam.target[0], target[1] + cam.target[1], target[2] + cam.target[2]];
+    var pitch = cam.pitch * Math.PI / 180, yaw = cam.yaw * Math.PI / 180, d = cam.distance;
+    return { at: at, eye: [at[0] + d * Math.cos(pitch) * Math.sin(yaw), at[1] + d * Math.sin(pitch), at[2] + d * Math.cos(pitch) * Math.cos(yaw)] };
   }
 
   // fadeY 0..16 and fadeColor (RGB555): the game's palette fade, applied to the 3D picture too.
-  PW3D.draw = function (target, sprites, fadeY, fadeColor) {
+  PW3D.draw = function (target, sprites, fadeY, fadeColor, cam3) {
     if (!gl) return;
     var w = canvas.clientWidth * (window.devicePixelRatio || 1), h = canvas.clientHeight * (window.devicePixelRatio || 1);
     if (canvas.width !== Math.round(w) || canvas.height !== Math.round(h)) { canvas.width = Math.round(w); canvas.height = Math.round(h); }
@@ -236,11 +216,10 @@
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     var cam = zones && zones[scene.zone] && zones[scene.zone].camera;
     if (!cam) return;
-    var view = currentView(cam, target);
-    var at = view.at;
-    var pitch = view.pitch * Math.PI / 180, yaw = view.yaw * Math.PI / 180, d = view.distance;
-    var eye = [at[0] + d * Math.cos(pitch) * Math.sin(yaw), at[1] + d * Math.sin(pitch), at[2] + d * Math.cos(pitch) * Math.cos(yaw)];
-    var proj = perspective(cam.fov * Math.PI / 180, canvas.width / canvas.height, Math.max(cam.near, 1), cam.far);
+    var view = cam3 || viewOf(cam, target);
+    var at = view.at, eye = view.eye;
+    var fovy = cam3 && PW3D.blackFov ? cam3.halfFov * 2 * 360 / 65536 : cam.fov;
+    var proj = perspective(fovy * Math.PI / 180, canvas.width / canvas.height, Math.max(cam.near, 1), cam.far);
     var mvp = mul(proj, lookAt(eye, at, [0, 1, 0]));
     PW3D.camera = { eye: eye, at: at, mvp: mvp };
 
@@ -252,7 +231,7 @@
     gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aUV); gl.enableVertexAttribArray(aCol);
     gl.enable(gl.DEPTH_TEST);
     gl.frontFace(gl.CCW);
-    var near = nearChunks(target[0], target[2], 1, 2);
+    var near = nearChunks(at[0], at[2], 1, 2);    // around where the camera looks (an event camera may look away from the player)
     // opaque and alpha-tested first, translucent after (without writing depth)
     [false, true].forEach(function (pass) {
       near.forEach(function (n) {
@@ -470,8 +449,9 @@
         } else if (st) {
           clip = Math.min(st.clip, p.clips.length - 1);
           var len2 = Math.max(1, p.frames[clip]), t = Math.min(len2 - 1, now - st.start);
-          if (st.playing && now - st.start >= len2 - 1) st.playing = false;
-          if (st.playing) propBusy++;
+          if (st.loop) t = Math.floor(now - st.start) % len2;   // op 4: looping (the PC's screen, Black 0x021c97b8)
+          else if (st.playing && now - st.start >= len2 - 1) st.playing = false;
+          if (st.playing && !st.loop) propBusy++;
           f = st.inverse ? len2 - 1 - t : t;
         }
         list.push({ model: p.clips[clip], frame: f, vp: mul(mvp, propWorld(pr.m, n.ox, n.oz)) });
@@ -481,7 +461,7 @@
     propFrame++;
   }
   // the game asks for a prop's animation (src/bw_script.c): op 1 play clip `anim`, 2 the same backwards,
-  // 3 pause; the prop of BW type `type` (0xFFFF: any) standing on matrix tile (x, z)
+  // 3 pause, 4 play it looping; the prop of BW type `type` (0xFFFF: any) standing on matrix tile (x, z)
   var propSeq = -1, nearNow = [];
   PW3D.propCommand = function (seq, op, type, x, z, anim) {
     if (seq === propSeq) return propBusy;
@@ -498,8 +478,8 @@
     });
     if (!best) return propBusy;
     if (op === 3) { if (propState[best]) propState[best].playing = false; return propBusy; }
-    propState[best] = { clip: anim, start: propFrame / 2, inverse: op === 2, playing: true };
-    return propBusy + 1;
+    propState[best] = { clip: anim, start: propFrame / 2, inverse: op === 2, playing: true, loop: op === 4 };
+    return op === 4 ? propBusy : propBusy + 1;
   };
   PW3D.propBusy = function () { return propBusy; };
 

@@ -15,7 +15,22 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam);
 void Web3D_LatchOam(void);
 void Web3D_EndFrame(void);
 bool32 Web3D_IsActive(void);
-void Web3D_EventCamera(u32 mode, s32 pitch, s32 yaw, s32 distance, s32 x, s32 y, s32 z, u32 frames);
+// Black's event camera (the scripts' EVCamera commands, src/bw_script.c): a model of Black's field
+// camera (0x0218e000-0x0218fe80) in src/platform/web3d.c
+#define WEB3D_CAM_MOVE   1   // a move (EVCameraMoveTo...) is under way (what EVCameraWait waits for)
+#define WEB3D_CAM_INIT   2   // EVCameraInit is waiting for the camera's height lag to catch up
+#define WEB3D_CAM_SHAKE  4   // EVCameraShake
+#define WEB3D_CAM_GATE   8   // the gates' binocular view (command 0x17E) is moving
+void Web3D_CameraInit(void);
+void Web3D_CameraEnd(void);
+void Web3D_CameraBind(bool32 follow);
+void Web3D_CameraMoveTo(u16 pitch, u16 yaw, s32 distance, s32 x, s32 y, s32 z, u16 frames);
+void Web3D_CameraMovePreset(u16 id, u16 frames);
+void Web3D_CameraReturn(u16 frames);
+void Web3D_CameraMoveToDefault(u16 frames);
+void Web3D_CameraShake(const u16 *values);
+void Web3D_CameraGateView(bool32 out, u16 frames);
+bool32 Web3D_CameraBusy(u32 what);
 void Web3D_PlayDemo(u32 id);
 void Web3D_MapReplace(u32 id, bool32 on);
 void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim);
@@ -30,6 +45,19 @@ static inline void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim) {
 static inline bool32 Web3D_PropBusy(void) { return FALSE; }
 static inline void Web3D_OpenDoorAt(s16 mapX, s16 mapY) {}
 static inline bool32 Web3D_StepDemo(u32 frames, u32 *waited) { return FALSE; }
-static inline void Web3D_EventCamera(u32 mode, s32 pitch, s32 yaw, s32 distance, s32 x, s32 y, s32 z, u32 frames) {}
+#define WEB3D_CAM_MOVE   1
+#define WEB3D_CAM_INIT   2
+#define WEB3D_CAM_SHAKE  4
+#define WEB3D_CAM_GATE   8
+static inline void Web3D_CameraInit(void) {}
+static inline void Web3D_CameraEnd(void) {}
+static inline void Web3D_CameraBind(bool32 follow) {}
+static inline void Web3D_CameraMoveTo(u16 pitch, u16 yaw, s32 distance, s32 x, s32 y, s32 z, u16 frames) {}
+static inline void Web3D_CameraMovePreset(u16 id, u16 frames) {}
+static inline void Web3D_CameraReturn(u16 frames) {}
+static inline void Web3D_CameraMoveToDefault(u16 frames) {}
+static inline void Web3D_CameraShake(const u16 *values) {}
+static inline void Web3D_CameraGateView(bool32 out, u16 frames) {}
+static inline bool32 Web3D_CameraBusy(u32 what) { return FALSE; }
 #endif // PLATFORM_WEB
 #endif // GUARD_PLATFORM_WEB3D_H

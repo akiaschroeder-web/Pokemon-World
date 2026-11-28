@@ -280,6 +280,13 @@
 	.endm
 
 	@ The same for a map's on-load scripts (run straight through: they can't wait for anything).
+	@ Pokémon World: a BW global script the field starts by itself (the PC tile's), in the zone you're in
+	.macro bwscript_field scrid:req
+	.byte SCR_OP_CALLNATIVE
+	.4byte Script_BwFieldScript
+	.2byte \scrid
+	.endm
+
 	.macro bwscript_init zone:req, scrid:req
 	.byte SCR_OP_CALLNATIVE
 	.4byte Script_BwScriptInit

@@ -42,6 +42,9 @@ EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 #include "data/pokemon/item_effects.h"
 #include "items_unova_icons.h"
 #include "data/items.h"
+#include "overworld.h"
+#include "regions.h"
+#include "data/bw_item_prices.h"   // Pokémon World: BwItemPrice, Pokémon Black's prices (bw/items.py)
 
 #define UNPACK_TM_ITEM_ID(_tm) [CAT(ENUM_TM_HM_, _tm) + 1] = { CAT(ITEM_TM_, _tm), CAT(MOVE_, _tm) },
 #define UNPACK_HM_ITEM_ID(_hm) [CAT(ENUM_TM_HM_, _hm) + 1] = { CAT(ITEM_HM_, _hm), CAT(MOVE_, _hm) },
@@ -820,7 +823,11 @@ const u8 *GetItemName(enum Item itemId)
 
 u32 GetItemPrice(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].price;
+    u32 price = gItemsInfo[SanitizeItemId(itemId)].price;
+    // Pokémon World: in Unova, items cost what they cost in Pokémon Black
+    if (GetCurrentRegion() == REGION_UNOVA)
+        return BwItemPrice(itemId, price);
+    return price;
 }
 
 static bool32 DoesItemHavePluralName(enum Item itemId)

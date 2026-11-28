@@ -40,6 +40,8 @@
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
 #include "bug_contest_hns.h" // Pokémon World: Bug-Catching Contest (Heart & Soul)
+#include "regions.h" // Pokémon World: Black's PC in Unova
+#include "bw_daycare.h" // Pokémon World: Black's Day Care and Egg steps in Unova
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
@@ -301,7 +303,8 @@ static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatil
      && script != SecretBase_EventScript_RecordMixingPC
      && script != SecretBase_EventScript_DollInteract
      && script != SecretBase_EventScript_CushionInteract
-     && script != EventScript_PC)
+     && script != EventScript_PC
+     && script != EventScript_BwPC)
         PlaySE(SE_SELECT);
 
     ScriptContext_SetupScript(script);
@@ -490,7 +493,7 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
             return EventScript_TV;
     }
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
-        return EventScript_PC;
+        return GetCurrentRegion() == REGION_UNOVA ? EventScript_BwPC : EventScript_PC;   // Pokémon World: Black's PC in Unova
     if (MetatileBehavior_IsHeadbuttTree(metatileBehavior) == TRUE) // Pokémon World: Johto (Heart & Soul)
         return EventScript_Headbutt_Hns;
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
@@ -757,7 +760,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     IncrementRematchStepCounter();
-    IncrementDaycareSteps();
+    if (GetCurrentRegion() != REGION_UNOVA)   // Pokémon World: Unova's Day Care steps below (Black's)
+        IncrementDaycareSteps();
     UpdateFriendshipStepCounter();
     SinnohRadar_OnStep();
     UpdateFarawayIslandStepCounter();
@@ -772,7 +776,19 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             return TRUE;
         }
     #endif
-        if (ShouldEggHatch())
+        if (GetCurrentRegion() == REGION_UNOVA)
+        {
+            // Pokémon World: Black's step (0x0218ab50): the Day Care's steps and Egg chance, the
+            // egg cycle, and global script 2250 when an Egg is ready (src/bw_daycare.c)
+            BwDaycare_OnStep();
+            if (BwDaycare_EggCycleStep())
+            {
+                IncrementGameStat(GAME_STAT_HATCHED_EGGS);
+                ScriptContext_SetupScript(EventScript_BwEggHatch);
+                return TRUE;
+            }
+        }
+        else if (ShouldEggHatch())
         {
             IncrementGameStat(GAME_STAT_HATCHED_EGGS);
             ScriptContext_SetupScript(EventScript_EggHatch);

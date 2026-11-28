@@ -36,6 +36,7 @@
 #include "field_screen_effect.h"
 #include "field_weather.h"
 #include "item.h"
+#include "item_menu.h"
 #include "main.h"
 #include "m4a.h"
 #include "menu.h"
@@ -154,6 +155,9 @@ enum BwWait
     BW_WAIT_PROP,        // a building's animation (StaticProp.HndWaitAnm)
     BW_WAIT_CALL,        // an Xtransceiver call, line by line (CallXTransceiver)
     BW_WAIT_FIELD,       // an app (the naming screen...) until we're back on the map
+    BW_WAIT_CAMERA,      // event camera piece: EVCameraInit / Wait / Shake (Web3D_CameraBusy(cameraWhat))
+    BW_WAIT_GATE_VIEW,   // event camera piece: the gates' binoculars (0x17E), cameraPhase 0..2
+    BW_WAIT_MUSICAL_PARTY, // the Musical's party screen (0x16E)
 };
 
 struct BwFrame
@@ -185,7 +189,9 @@ static struct
     u8 movementActor;    // our local id (the last one moved)
     u16 reserved;        // RTReserveScript: run after this one ends
     bool8 captureDemo;   // CallCaptureDemo's battle: put the player's party back after it
-    u16 cameraFrames;    // frames left of the event camera's move (EVCameraWait)
+    u16 cameraFrames;    // 0x17E: how many ticks its camera moves take
+    u8 cameraWhat;       // BW_WAIT_CAMERA: WEB3D_CAM_* it waits for
+    u8 cameraPhase;      // BW_WAIT_GATE_VIEW: 0 looking out, 1 until a key, 2 coming back
     u16 menuDest, menuDefault;
     u8 menuX, menuY, menuCount;
     bool8 menuCancel;
@@ -1256,6 +1262,554 @@ static bool32 StartTrainerBattle(u16 tr1, u16 tr2, bool32 canLose)
     return TRUE;
 }
 
+// ==== Black's data tables and zone event lists (the converter-data piece: 0x1BF, 0x1EA-0x1EC,
+// 0x1F3-0x1F8, 0x20C, 0x20E, 0x20F, 0x249, 0x24A). Data: src/data/bw_zone_events.h (import_bw.py),
+// bw_data_tables.h and bw_trades.h (bw/tables.py), data/scripts/unova_bw_table_trainers.inc.
+#include "data/bw_zone_events.h"
+#include "data/bw_data_tables.h"
+#include "data/bw_trades.h"
+
+struct BwTableTrainerScript { u16 trainer, pad; const u8 *script; };
+extern const struct BwTableTrainerScript gBwTableTrainerScripts[];   // our trainerbattle script per table trainer
+extern const u32 gBwTableTrainerScriptCount;
+
+static u16 BwCurrentMap(void)
+{
+    return ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+}
+
+// entry `index` of this zone's NPC list (Black's file order): its uid | BW_NPC_ON_RAIL, 0xFFFF past
+// the end (Black's 0x02162748 / 0x02162774 / 0x02162788 check index < the list's count)
+static u16 BwNpcAt(u16 index)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sBwZoneNpcs); i++)
+        if (sBwZoneNpcs[i].zone == sVm.zone)
+            return index < sBwZoneNpcs[i].count ? sBwZoneNpcs[i].uid[index] : 0xFFFF;
+    return 0xFFFF;
+}
+
+// Black edits the zone's NPC records (fieldsys+0x158) before the NPCs are made; ours are this map's
+// object templates (gSaveBlock1Ptr->objectEventTemplates: what spawning and talking read)
+static struct ObjectEventTemplate *BwNpcTemplate(u16 index)
+{
+    u16 uid = BwNpcAt(index);
+    u8 localId;
+    u32 i;
+    if (uid == 0xFFFF)
+        return NULL;
+    localId = LocalIdOf(uid & ~BW_NPC_ON_RAIL);
+    if (!localId || localId == LOCALID_PLAYER)
+        return NULL;
+    for (i = 0; i < gMapHeader.events->objectEventCount && i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        if (gSaveBlock1Ptr->objectEventTemplates[i].localId == localId)
+            return &gSaveBlock1Ptr->objectEventTemplates[i];
+    return NULL;
+}
+
+// Black 0x02162788: NPC `index`'s script id. Black's commands only give trainer scripts this way
+// (3000 + id, or 5000 + id for a pair's second NPC: the same battle, 0x0215a460); ours are the
+// trainerbattle scripts the converter made for the trainer table's trainers.
+static void BwSetNpcScript(u16 index, u16 script)
+{
+    struct ObjectEventTemplate *t = BwNpcTemplate(index);
+    u16 tr;
+    u32 i;
+    if (!t || script < 3000 || script >= 7000)
+        return;
+    tr = script < 5000 ? script - 3000 : script - 5000;
+    for (i = 0; i < gBwTableTrainerScriptCount; i++)
+    {
+        if (gBwTableTrainerScripts[i].trainer == tr)
+        {
+            t->script = gBwTableTrainerScripts[i].script;
+            return;
+        }
+    }
+}
+
+// Black 0x02162774: NPC `index`'s object code (its look when it's made)
+static void BwSetNpcGfx(u16 index, u16 objCode)
+{
+    struct ObjectEventTemplate *t = BwNpcTemplate(index);
+    u32 i;
+    if (!t)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
+    {
+        if (sBwObjGfx[i][0] == objCode)
+        {
+            t->graphicsId = sBwObjGfx[i][1];
+            return;
+        }
+    }
+}
+
+// Black 0x0215F608: the first trainer table row with keys (a, c), else row 0
+static u32 BwTrainerRow(u16 a, u16 c)
+{
+    u32 i;
+    for (i = 0; i < BW_TRAINER_TABLE_COUNT; i++)
+        if (sBwTrainerTable[i][0] == a && sBwTrainerTable[i][1] == c)
+            return i;
+    return 0;
+}
+
+// Moved warps and BGs (0x1EB 0x02162708, 0x1EA 0x02162a74): Black edits the loaded map's warp / BG
+// records. Ours are const map data, so gMapHeader.events points at a RAM copy that has the moves;
+// a map header load (a new map, or the field coming back after a battle) puts the const ones back,
+// so the moves are kept here (not in EWRAM) per map and applied again on every load of that map,
+// until a warp to another map (Black reloads the zone's records then).
+#define BW_MOVED_EVENTS 16
+#define BW_EVENT_COPY_MAX 96
+static struct { u16 map; bool8 bg; u8 index; s16 x, y; } sBwMoved[BW_MOVED_EVENTS];
+static u8 sBwMovedCount;
+static EWRAM_DATA struct WarpEvent sBwWarpCopy[BW_EVENT_COPY_MAX] = {0};
+static EWRAM_DATA struct BgEvent sBwBgCopy[BW_EVENT_COPY_MAX] = {0};
+static EWRAM_DATA struct MapEvents sBwEventCopy = {0};
+
+static const struct BwMapEvents *BwMapEventsHere(void)
+{
+    u32 i;
+    u16 map = BwCurrentMap();
+    for (i = 0; i < ARRAY_COUNT(sBwMapEvents); i++)
+        if (sBwMapEvents[i].map == map)
+            return &sBwMapEvents[i];
+    return NULL;
+}
+
+static bool32 BwEventCopy(void)
+{
+    const struct MapEvents *ev = gMapHeader.events;
+    if (ev == &sBwEventCopy)
+        return TRUE;
+    if (!ev || ev->warpCount > BW_EVENT_COPY_MAX || ev->bgEventCount > BW_EVENT_COPY_MAX)
+        return FALSE;
+    sBwEventCopy = *ev;
+    memcpy(sBwWarpCopy, ev->warps, sizeof(*sBwWarpCopy) * ev->warpCount);
+    memcpy(sBwBgCopy, ev->bgEvents, sizeof(*sBwBgCopy) * ev->bgEventCount);
+    sBwEventCopy.warps = sBwWarpCopy;
+    sBwEventCopy.bgEvents = sBwBgCopy;
+    gMapHeader.events = &sBwEventCopy;
+    return TRUE;
+}
+
+// Our warps also need a warp behaviour on their tile (field_control_avatar.c); Black's fire on the
+// position. A moved warp takes its own tile's metatile along (in Unova's tileset the metatile is the
+// behaviour), keeping the new tile's collision and elevation. From the layout: doing it again is harmless.
+static void BwCarryWarpTile(s16 fromX, s16 fromY, s16 toX, s16 toY)
+{
+    const struct MapLayout *l = gMapHeader.mapLayout;
+    s32 x = toX + MAP_OFFSET, y = toY + MAP_OFFSET;
+    if (!l || fromX < 0 || fromY < 0 || fromX >= l->width || fromY >= l->height
+     || toX < 0 || toY < 0 || toX >= l->width || toY >= l->height)
+        return;
+    MapGridSetMetatileEntryAt(x, y, (l->map[fromX + fromY * l->width] & MAPGRID_METATILE_ID_MASK)
+                                    | (MapGridGetCollisionAt(x, y) << MAPGRID_COLLISION_SHIFT)
+                                    | (MapGridGetElevationAt(x, y) << MAPGRID_ELEVATION_SHIFT));
+}
+
+// tiles: the map grid is loaded (not during a map's on-transition scripts)
+static void BwApplyMovedEvents(bool32 tiles)
+{
+    const struct MapEvents *orig;
+    u16 map = BwCurrentMap();
+    u32 i;
+    for (i = 0; i < sBwMovedCount; i++)
+    {
+        if (sBwMoved[i].map != map || !BwEventCopy())
+            continue;
+        orig = Overworld_GetMapHeaderByGroupAndId(map >> 8, map & 0xFF)->events;
+        if (sBwMoved[i].bg && sBwMoved[i].index < sBwEventCopy.bgEventCount)
+        {
+            sBwBgCopy[sBwMoved[i].index].x = sBwMoved[i].x;
+            sBwBgCopy[sBwMoved[i].index].y = sBwMoved[i].y;
+        }
+        else if (!sBwMoved[i].bg && sBwMoved[i].index < sBwEventCopy.warpCount)
+        {
+            sBwWarpCopy[sBwMoved[i].index].x = sBwMoved[i].x;
+            sBwWarpCopy[sBwMoved[i].index].y = sBwMoved[i].y;
+            if (tiles)
+                BwCarryWarpTile(orig->warps[sBwMoved[i].index].x, orig->warps[sBwMoved[i].index].y,
+                                sBwMoved[i].x, sBwMoved[i].y);
+        }
+    }
+}
+
+static void BwRecordMove(bool8 bg, u8 index, s16 x, s16 y)
+{
+    u16 map = BwCurrentMap();
+    u32 i;
+    for (i = 0; i < sBwMovedCount; i++)
+        if (sBwMoved[i].map == map && sBwMoved[i].bg == bg && sBwMoved[i].index == index)
+            break;
+    if (i == sBwMovedCount)
+    {
+        if (i == BW_MOVED_EVENTS)
+            return;
+        sBwMovedCount++;
+    }
+    sBwMoved[i].map = map;
+    sBwMoved[i].bg = bg;
+    sBwMoved[i].index = index;
+    sBwMoved[i].x = x;
+    sBwMoved[i].y = y;
+}
+
+// Black's warp `index` of this map stands at (x, z) (its first tile; ours has an event per tile).
+// Black also lets index == count through (writing past its list); ours ignores that.
+static void BwMoveWarp(u16 index, u16 x, u16 z)
+{
+    const struct BwMapEvents *m = BwMapEventsHere();
+    s16 lx, ly, dx, dy;
+    u32 k, first, n;
+    if (!m || !m->warp || index >= m->warpCount || m->warp[index][0] == 0xFF || !BwEventCopy())
+        return;
+    first = m->warp[index][0];
+    n = m->warp[index][1];
+    if (first + n > sBwEventCopy.warpCount)
+        return;
+    ToLocal(x, z, &lx, &ly);
+    dx = lx + (s8)m->warp[index][2] - sBwWarpCopy[first].x;
+    dy = ly + (s8)m->warp[index][3] - sBwWarpCopy[first].y;
+    for (k = first; k < first + n; k++)
+        BwRecordMove(FALSE, k, sBwWarpCopy[k].x + dx, sBwWarpCopy[k].y + dy);
+    BwApplyMovedEvents(!sVm.immediate);
+}
+
+static void BwMoveBg(u16 index, u16 x, u16 z)
+{
+    const struct BwMapEvents *m = BwMapEventsHere();
+    s16 lx, ly;
+    if (!m || !m->bg || index >= m->bgCount || m->bg[index] == 0xFF)
+        return;
+    ToLocal(x, z, &lx, &ly);
+    BwRecordMove(TRUE, m->bg[index], lx, ly);
+    BwApplyMovedEvents(FALSE);
+}
+
+// The map's grid is loaded (RunOnLoadMapScript): moved warps take their tiles along.
+void BwScript_OnLoadMap(void)
+{
+    BwApplyMovedEvents(TRUE);
+}
+
+// Black's archive 208 (an item -> price list per table; table t is file 0x021D99D0[t]): the first
+// row for `item`. Black has no bound on t (its scripts use 0..3).
+static bool32 BwArc208Lookup(u16 table, u16 item, u32 *value)
+{
+    u32 i, f;
+    if (table >= ARRAY_COUNT(sBwArc208File))
+        return FALSE;
+    f = sBwArc208File[table];
+    for (i = 0; i < sBwArc208[f][1]; i++)
+    {
+        if (sBwArc208Rows[sBwArc208[f][0] + i][0] == item)
+        {
+            *value = sBwArc208Rows[sBwArc208[f][0] + i][1];
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// Black 0x020249B0: two easy-chat words are the same, or listed in the same group (0x0209F7C8);
+// Black stops at the first group that lists a
+static bool32 BwSameWord(u16 a, u16 b)
+{
+    u32 g, i, j;
+    if (a == b)
+        return TRUE;
+    for (g = 0; g < ARRAY_COUNT(sBwWordGroups); g++)
+    {
+        for (i = 0; i < sBwWordGroups[g].count; i++)
+        {
+            if (sBwWordGroups[g].words[i] != a)
+                continue;
+            for (j = 0; j < sBwWordGroups[g].count; j++)
+                if (sBwWordGroups[g].words[j] == b)
+                    return TRUE;
+            return FALSE;
+        }
+    }
+    return FALSE;
+}
+
+// Black's gender numbers (0 male, 1 female, 2 none) -> ours
+static u8 BwGender(u8 g)
+{
+    return g == 0 ? MON_MALE : g == 1 ? MON_FEMALE : MON_GENDERLESS;
+}
+// ==== end of the converter-data piece's helpers
+
+// ==== piece: the Pokémon Musical and the C-Gear
+// Black keeps the Musical in save block 42 (gSaveBlock2Ptr->unovaMusical, its fans in SaveBlock3; its
+// accessors are ARM9 0x0200a544-0x0200a838) and the C-Gear in save block 32 byte +39 (0x020090d8 / 0x020090e0). The
+// Musical's own screens (Dress Up: proc 0x02172724, overlay 133; the show: event 0x02155a98) and the
+// C-Gear's bottom screen are not drawn here (see 0x167, 0x168, 0x19B).
+#include "data/bw_musical.h"
+
+#define BW_MUSICAL_NO_PROP 10      // an empty Dress Up slot (0x0200a604)
+#define BW_FAN_NONE 4              // a fan slot with nobody (0x0200a560)
+
+static EWRAM_DATA u8 sBwCGearWindow = 0;           // 0x19E's warning window + 1 (0: none)
+static EWRAM_DATA u16 sBwMusicalPickDest[2] = {0};  // 0x16E's two results
+
+static bool32 BwPropHas(u16 prop)       // 0x0200a644
+{
+    if (prop >= BW_PROP_COUNT)
+        return FALSE;
+    return (gSaveBlock2Ptr->unovaMusical.props[prop / 8] >> (prop % 8)) & 1;
+}
+
+static void BwPropGive(u16 prop)        // 0x0200a6bc: owned and not looked at yet
+{
+    if (prop >= BW_PROP_COUNT)
+        return;
+    gSaveBlock2Ptr->unovaMusical.props[prop / 8] |= 1 << (prop % 8);
+    gSaveBlock2Ptr->unovaMusical.propsNew[prop / 8] |= 1 << (prop % 8);
+}
+
+// Black's new-game set-up of the block (0x0200a544): all clear, the Dress Up slots empty, no fans,
+// then these 15 Props in this order
+static void BwMusicalInit(void)
+{
+    static const u8 sFirstProps[] = {48, 70, 83, 75, 0, 1, 10, 28, 8, 59, 63, 66, 16, 89, 76};
+    struct UnovaMusical *m = &gSaveBlock2Ptr->unovaMusical;
+    u32 i;
+    if (m->initialised)
+        return;
+    memset(m, 0, sizeof(*m));
+    for (i = 0; i < ARRAY_COUNT(m->equip); i++)
+        m->equip[i][0] = BW_MUSICAL_NO_PROP;
+    memset(gSaveBlock3Ptr->unovaMusicalFans, 0, sizeof(gSaveBlock3Ptr->unovaMusicalFans));
+    for (i = 0; i < ARRAY_COUNT(gSaveBlock3Ptr->unovaMusicalFans); i++)
+        gSaveBlock3Ptr->unovaMusicalFans[i][0] = BW_FAN_NONE;
+    for (i = 0; i < ARRAY_COUNT(sFirstProps); i++)
+        BwPropGive(sFirstProps[i]);
+    m->initialised = TRUE;
+}
+
+// A party Pokémon that can play Dress Up (0x021f6744: its parameter 170 isn't 1). unverified: that
+// parameter 170 is the egg flag; every Pokémon but an egg can, as far as Black's data shows.
+static bool32 BwMusicalCanDressUp(u8 slot)
+{
+    return slot < gPlayerPartyCount && !GetMonData(&gPlayerParty[slot], MON_DATA_IS_EGG);
+}
+
+// CMD_169's kinds 0-15 (Black 0x0215d504, jump table 0x0215d56c): the save block's values. Returns
+// FALSE where Black leaves the result as it was.
+static bool32 BwMusicalQuery(u8 kind, u16 arg, u16 *result)
+{
+    struct UnovaMusical *m = &gSaveBlock2Ptr->unovaMusical;
+    u32 i, best, idx, prev, prevIdx;
+    switch (kind)
+    {
+    case 0: *result = m->count; return TRUE;                    // 0x0200a75c: +0x252
+    case 1: *result = m->shows; return TRUE;                    // 0x0200a780: +0x254
+    case 2: *result = m->b29C; return TRUE;                     // 0x0200a7b8
+    case 3: // 0x0215d5d4: the image with the most points; 4 when two share it (or all are 0)
+        best = 0, idx = 4;
+        for (i = 0; i < 4; i++)
+        {
+            if (m->scores[i] > best)
+                best = m->scores[i], idx = i;
+            else if (m->scores[i] == best)
+                idx = 4;
+        }
+        *result = idx;
+        return TRUE;
+    case 4: *result = m->show; return TRUE;                     // 0x0200a7c8: +0x29D
+    case 5: m->show = arg; return FALSE;                        // 0x0200a7d4 (no result written)
+    case 6: // 0x0215d618: 1 if any image has points
+        *result = 0;
+        for (i = 0; i < 4; i++)
+            if (m->scores[i])
+                *result = 1;
+        return TRUE;
+    case 7: *result = m->photo != 0; return TRUE;               // 0x0215d638: word +0 bits 16-20
+    case 8: // 0x0215d64a: the image with the fewest points (the last of equals)
+        best = 255, idx = 4;
+        for (i = 0; i < 4; i++)
+            if (m->scores[i] <= best)
+                best = m->scores[i], idx = i;
+        *result = idx;
+        return TRUE;
+    case 9: // 0x0215d670: the first image with the most points; 4 if all are 0
+        best = 0, idx = 4;
+        for (i = 0; i < 4; i++)
+            if (m->scores[i] > best)
+                best = m->scores[i], idx = i;
+        *result = idx;
+        return TRUE;
+    case 10: // 0x0215d696, as Black's loop: at each new best, the result is the previous best's
+             // image, or 4 when the previous best tied with the one before it
+        best = 0, prev = 0, idx = 4, prevIdx = 4;
+        for (i = 0; i < 4; i++)
+        {
+            if (m->scores[i] <= best)
+                continue;
+            if (prev == best)
+                prevIdx = 4;
+            else
+                prev = best, prevIdx = idx;
+            best = m->scores[i];
+            idx = i;
+        }
+        *result = prevIdx;
+        return TRUE;
+    case 11: // 0x0215d6d4: how many party Pokémon can play Dress Up
+        *result = 0;
+        for (i = 0; i < gPlayerPartyCount; i++)
+            if (BwMusicalCanDressUp(i))
+                (*result)++;
+        return TRUE;
+    case 12: *result = BwMusicalCanDressUp(arg); return TRUE;  // 0x0215d710
+    case 13: // 0x0215d728: 1 if the Dress Up put on any Prop
+        *result = 0;
+        for (i = 0; i < ARRAY_COUNT(m->equip); i++)
+            if (m->equip[i][0] != BW_MUSICAL_NO_PROP)
+                *result = 1;
+        return TRUE;
+    case 14: *result = m->b29E == 1; return TRUE;               // 0x0200a7e0
+    case 15: *result = BwPropHas(arg); return TRUE;             // 0x0200a644
+    }
+    return FALSE;                                               // 16-29: nothing (0x0215d7ce)
+}
+
+// The words kind 7 of WordSetMusicalInfo buffers (0x0215d9dc): the images sorted by points (Black's
+// bubble sort, highest first, equals keep their order), then three words of a/0/0/2 file 75
+static void BwMusicalImageWords(void)
+{
+    struct UnovaMusical *m = &gSaveBlock2Ptr->unovaMusical;
+    u8 v[4], ix[4], t;
+    u16 w[3];
+    u32 i, j;
+    for (i = 0; i < 4; i++)
+        v[i] = m->scores[i], ix[i] = i;
+    for (i = 1; i < 4; i++)
+        for (j = 0; j < 4 - i; j++)
+            if (v[j] < v[j + 1])
+            {
+                t = v[j], v[j] = v[j + 1], v[j + 1] = t;
+                t = ix[j], ix[j] = ix[j + 1], ix[j + 1] = t;
+            }
+    if (v[0] == v[1] && v[0] == v[2])
+        w[0] = 9, w[1] = 8;                         // "balanced"
+    else
+    {
+        w[0] = ix[0] + 4;
+        w[1] = (v[1] == v[2]) ? 8 : ix[1] + 4;
+    }
+    if (v[1] == v[3])
+        w[2] = ix[1] + 4;
+    else if (v[2] == v[3])
+        w[2] = ix[2] + 4;
+    else
+        w[2] = ix[3] + 4;
+    for (i = 0; i < 3; i++)
+        StringCopy(Buffer(i), w[i] < ARRAY_COUNT(sBwMusicalWords) ? sBwMusicalWords[w[i]] : gText_EmptyString2);
+}
+
+// 0x19E (Black 0x021d29f0): Black's top-screen warning window, 30x10 tiles at (1, 1) on BG 2, a/0/0/2
+// file 22 message 3. Ours is one screen 30 tiles wide: the window is at (1, 1), 28x10 inside its frame.
+static void BwCGearWarning(bool32 on)
+{
+    if (sBwCGearWindow)
+    {
+        ClearStdWindowAndFrameToTransparent(sBwCGearWindow - 1, TRUE);
+        RemoveWindow(sBwCGearWindow - 1);
+        sBwCGearWindow = 0;
+    }
+    if (on)
+    {
+        struct WindowTemplate t;
+        u8 id;
+        SetWindowTemplateFields(&t, 0, 1, 1, 28, 10, 15, 0x220);   // clear of the message box and menus
+        id = AddWindow(&t);
+        if (id == WINDOW_NONE)
+            return;
+        sBwCGearWindow = id + 1;
+        FillWindowPixelBuffer(id, PIXEL_FILL(1));
+        PutWindowTilemap(id);
+        DrawStdWindowFrame(id, FALSE);
+        AddTextPrinterParameterized(id, FONT_NORMAL, sBwCGearWarning, 0, 1, TEXT_SKIP_DRAW, NULL);
+        CopyWindowToVram(id, COPYWIN_FULL);
+    }
+}
+// ==== end of the Musical / C-Gear piece's helpers
+
+// ==== piece: the Day Care, in-game trades and Black's trainer-info extras (0x5B, 0xEB-0xF8, 0x24D,
+// 0x251; 0x120, 0x1BE; 0xE6-0xE8, 0x11E, 0x11F). The Day Care's rules are in src/bw_daycare.c; what
+// Black keeps outside its flags is gPokemonStoragePtr->unova (include/pokemon_storage_system.h).
+#include "bw_daycare.h"
+#include "trade.h"
+
+// Black's trainer info byte +69: a 2-bit state per id (0x0200c308 reads, 0x0200c2f0 sets bits)
+static u8 BwTrainerState(u16 id)
+{
+    return id < 4 ? (gPokemonStoragePtr->unova.trainerStates >> (2 * id)) & 3 : 0;
+}
+
+// Black's trainer info +88: 12 bytes a gym (0x0200c2b0 / 0x0200c2d0 don't check the gym)
+static u16 *BwGymParty(u16 gym)
+{
+    return gym < UNOVA_GYM_COUNT ? gPokemonStoragePtr->unova.gymVictoryParty[gym] : NULL;
+}
+
+// Black's save block 67, a record per id (0x0200e7bc writes, 0x0200e740.. read). Also for 0x094's
+// third parameter (0x0216eab0 battles you with the Pokémon you traded) and 0x242 (its nickname).
+static struct UnovaTradeRecord *BwTradeRecord(u16 id)
+{
+    return id < UNOVA_TRADE_RECORDS ? &gPokemonStoragePtr->unova.trades[id] : NULL;
+}
+
+// The Pokémon an in-game trade gives, as Black's 0x021cc098 builds it from the trade's record
+static void BwMakeTradeMon(const struct BwTrade *t, struct Pokemon *mon)
+{
+    u32 pid, ratio = gSpeciesInfo[t->species].genderRatio, v;
+    u8 b;
+    // 0x0201862c (its last argument 0): the high half 0xFF00 ^ (the trainer id's halves xored, top
+    // byte) - never shiny; the low byte the gender ratio for a male, one below it for a female
+    pid = (u32)(0xFF00 ^ (((t->otId >> 16) ^ t->otId) & 0xFF00)) << 16;
+    if (ratio != MON_MALE && ratio != MON_FEMALE && ratio != MON_GENDERLESS)   // 0x0201af6c
+    {
+        pid |= ratio;
+        if (t->personalityArg == 1)
+            pid -= 1;
+    }
+    CreateMon(mon, t->species, t->level, pid, OTID_STRUCT_PRESET(t->otId));   // 0x02017588: its level-up moves
+    GiveMonInitialMoveset(mon);
+    SetMonData(mon, MON_DATA_NICKNAME, t->nickname);                         // param 115
+    v = t->ivs[0]; SetMonData(mon, MON_DATA_HP_IV, &v);                       // params 70-75
+    v = t->ivs[1]; SetMonData(mon, MON_DATA_ATK_IV, &v);
+    v = t->ivs[2]; SetMonData(mon, MON_DATA_DEF_IV, &v);
+    v = t->ivs[3]; SetMonData(mon, MON_DATA_SPEED_IV, &v);
+    v = t->ivs[4]; SetMonData(mon, MON_DATA_SPATK_IV, &v);
+    v = t->ivs[5]; SetMonData(mon, MON_DATA_SPDEF_IV, &v);
+    b = t->abilitySlot <= 2 ? t->abilitySlot : 0;                            // +40 -> personal 26/27/28 (else 26)
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &b);
+    b = t->nature;                                                           // param 112
+    SetMonData(mon, MON_DATA_HIDDEN_NATURE, &b);
+    SetMonData(mon, MON_DATA_COOL, &t->contest[0]);                          // params 19-23
+    SetMonData(mon, MON_DATA_BEAUTY, &t->contest[1]);
+    SetMonData(mon, MON_DATA_CUTE, &t->contest[2]);
+    SetMonData(mon, MON_DATA_SMART, &t->contest[3]);
+    SetMonData(mon, MON_DATA_TOUGH, &t->contest[4]);
+    v = t->heldItem;                                                         // param 6
+    SetMonData(mon, MON_DATA_HELD_ITEM, &v);
+    SetMonData(mon, MON_DATA_OT_NAME, t->otName);                            // param 141
+    SetMonData(mon, MON_DATA_OT_GENDER, &t->otGender);                       // param 154
+    b = t->language == 8 ? LANGUAGE_KOREAN : t->language;                    // param 12 (Black's 8 = Korean)
+    SetMonData(mon, MON_DATA_LANGUAGE, &b);
+    v = METLOC_IN_GAME_TRADE;                                                // 0x0202f190: Black's 30002
+    SetMonData(mon, MON_DATA_MET_LOCATION, &v);
+    b = FALSE;
+    SetMonData(mon, MON_DATA_IS_SHINY, &b);                                  // Black's personality is never shiny
+    CalculateMonStats(mon);                                                  // 0x020185c4
+}
+// ==== end of the Day Care / trade piece's helpers
+
 static bool32 Waiting(void)
 {
     if (sVm.immediate)
@@ -1368,6 +1922,39 @@ static bool32 Waiting(void)
             return TRUE;
         BwVarSet(sVm.partyDest, 1);
         break;
+    case BW_WAIT_CAMERA:     // event camera piece: Black's waiting events look once per field tick (2 frames)
+        if (sVm.waitFrames)
+        {
+            sVm.waitFrames--;
+            return TRUE;
+        }
+        if (Web3D_CameraBusy(sVm.cameraWhat))
+        {
+            sVm.waitFrames = (sVm.cameraWhat & WEB3D_CAM_INIT) ? 0 : 1;
+            return TRUE;
+        }
+        break;
+    case BW_WAIT_GATE_VIEW:  // event camera piece: 0x17E (Black 0x021f4c20's steps 2-5)
+        if (sVm.cameraPhase != 1)
+        {
+            if (Web3D_CameraBusy(WEB3D_CAM_GATE))
+                return TRUE;
+            if (sVm.cameraPhase == 2)
+                break;
+            sVm.cameraPhase = 1;
+            return TRUE;
+        }
+        if (!JOY_NEW(DPAD_LEFT | DPAD_RIGHT | DPAD_DOWN | B_BUTTON))   // 0x021f4d20: Left, Right, Down or B
+            return TRUE;
+        Web3D_CameraGateView(FALSE, sVm.cameraFrames);
+        sVm.cameraPhase = 2;
+        return TRUE;
+    case BW_WAIT_MUSICAL_PARTY:    // 0x16E: Black's 0x0215a2ac - a slot (<= 5): (1, slot); else (0, 0)
+        if (gMain.callback2 != CB2_Overworld)
+            return TRUE;
+        BwVarSet(sBwMusicalPickDest[0], gSpecialVar_0x8004 < PARTY_SIZE);
+        BwVarSet(sBwMusicalPickDest[1], gSpecialVar_0x8004 < PARTY_SIZE ? gSpecialVar_0x8004 : 0);
+        break;
     case BW_WAIT_PROP:
         if (sVm.waitFrames)
         {
@@ -1431,6 +2018,158 @@ static void StartCaptureDemo(void)
     SetDemoMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_PATRAT, 2, MOVE_TACKLE, MOVE_LEER);
     sVm.captureDemo = TRUE;
     StartCatchTutorialWithParties();
+}
+
+// ---- App screens and communication (the "app screens / link" piece): Black's Pokémon Center PC
+// (global script 10090, which Black's field starts for the PC tile: table 0x021d3ce0 pairs the tile test
+// 0x021ab1a0, attribute 0xD6, with script 0x276A), its box app, the bag, and the link commands.
+
+// Black's sounds that bw/music.py hasn't converted fall back on ours: it converts only what the scripts
+// play with SEPlay, and SEQ_SE_PC_ON (1371) / SEQ_SE_PC_LOGOFF (1373) are played by the PC's sub-events
+static void PlayBwSE(u16 id, u16 fallback)
+{
+    u16 song = BwSong(id);
+    PlaySE(song ? song : fallback);
+}
+
+// The PC's screen: Black's sub-events find the building of resource type 7 (0x0218bcb0 maps it to the
+// PC kind 4 they ask 0x0218c638 for) within a tile of the player, and play one of its clips
+#define BW_BUILDING_PC 7
+static void PokecenPCAnim(u32 op, u32 clip)
+{
+    s16 x = gSaveBlock1Ptr->pos.x, z = gSaveBlock1Ptr->pos.y;
+    const struct BwZoneMap *m = CurrentZoneMap();
+    if (m)
+    {
+        x += m->x;
+        z += m->y;
+    }
+    Web3D_PropCommand(op, BW_BUILDING_PC, x, z, clip);
+}
+static EWRAM_DATA u8 sBwPcStage = 0;   // PokecenPCOpen: 1 while its first sound plays
+
+// An app screen run from a script: what its callback writes back when it closes
+enum { BW_APP_NONE, BW_APP_PC, BW_APP_BAG_SELL, BW_APP_BAG_CHOOSE };
+static EWRAM_DATA u8 sBwApp = BW_APP_NONE;
+static EWRAM_DATA u16 sBwAppDest[2] = {0};
+
+static u16 BwItemId(u16 ours)
+{
+    u32 i;
+    for (i = 1; i < ARRAY_COUNT(sBwItems); i++)
+        if (sBwItems[i] == ours)
+            return i;
+    return 0;
+}
+
+static void BwAppResults(void)
+{
+    switch (sBwApp)
+    {
+    case BW_APP_PC:
+        // 0x021b4d15: 1 if the box app was left with its close button (SEQ_SE_CLOSE1, 0x021e2866),
+        // 0 with its return (SEQ_SE_CANCEL1, 0x021e2882) - ours has only the return
+        BwVarSet(sBwAppDest[0], 0);
+        break;
+    case BW_APP_BAG_SELL:
+    case BW_APP_BAG_CHOOSE:
+        // 0x0215c701: a = the bag's work +52 != 0 (left with its close button), b = +56 (the item chosen)
+        BwVarSet(sBwAppDest[0], 0);
+        BwVarSet(sBwAppDest[1], sBwApp == BW_APP_BAG_CHOOSE && gSpecialVar_Result ? BwItemId(gSpecialVar_ItemId) : 0);
+        break;
+    }
+    sBwApp = BW_APP_NONE;
+}
+
+// Black's scripts fade out and close the field before an app (0x1AE, 0x14B) and open it and fade in
+// after (0x14A, 0x1AD): the field comes back still black, for the script's own fade-in
+static void FieldCB_BwAppReturn(void)
+{
+    LockPlayerFieldControls();
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 16, RGB_BLACK);
+    BwAppResults();
+    ScriptContext_Enable();
+}
+
+static void CB2_BwAppReturn(void)
+{
+    gFieldCallback = FieldCB_BwAppReturn;
+    CB2_ReturnToField();
+}
+
+// The script waits (BW_WAIT_FIELD, writing no variable) until the app has handed back to the field
+static void WaitForBwApp(u8 app)
+{
+    sBwApp = app;
+    if (sVm.messageOpen)
+    {
+        HideFieldMessageBox();
+        sVm.messageOpen = FALSE;
+    }
+    ScriptContext_Stop();
+    sVm.partyDest = 0xFFFF;
+    sVm.wait = BW_WAIT_FIELD;
+}
+
+// The Mystery Gift deliveryman's object code: 0x021b6e24 looks for an actor of it on the field
+// (0x0216d598 = 70), 0x021b6e68 for an entry of it in the zone's NPC list (+2 = 70; its uid at +0)
+#define BW_OBJ_DELIVERYMAN 70
+static bool32 BwFindObjCode(u16 objCode, bool32 onField, u16 *uid)
+{
+    u32 i, j, k;
+    u16 gfx = 0xFFFF, map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
+        if (sBwObjGfx[i][0] == objCode)
+            gfx = sBwObjGfx[i][1];
+    for (i = 0; i < ARRAY_COUNT(sBwMapActors) && gfx != 0xFFFF; i++)
+    {
+        if (sBwMapActors[i].map != map)
+            continue;
+        for (j = 0; j < sBwMapActors[i].count; j++)
+        {
+            u8 localId = sBwMapActors[i].ids[j][1];
+            if (onField)
+            {
+                for (k = 0; k < OBJECT_EVENTS_COUNT; k++)
+                    if (gObjectEvents[k].active && gObjectEvents[k].localId == localId
+                     && gObjectEvents[k].mapNum == gSaveBlock1Ptr->location.mapNum
+                     && gObjectEvents[k].mapGroup == gSaveBlock1Ptr->location.mapGroup
+                     && gObjectEvents[k].graphicsId == gfx)
+                        break;
+                if (k == OBJECT_EVENTS_COUNT)
+                    continue;
+            }
+            else
+            {
+                for (k = 0; k < gMapHeader.events->objectEventCount; k++)
+                    if (gMapHeader.events->objectEvents[k].localId == localId && gMapHeader.events->objectEvents[k].graphicsId == gfx)
+                        break;
+                if (k == gMapHeader.events->objectEventCount)
+                    continue;
+            }
+            *uid = sBwMapActors[i].ids[j][0];
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// bwscript_field <script id>: a script the field starts by itself (the PC tile's 10090), run in the
+// zone the player is in
+void Script_BwFieldScript(struct ScriptContext *ctx)
+{
+    u16 scrid = ScriptReadHalfword(ctx);
+    const struct BwZoneMap *m = CurrentZoneMap();
+    if (!m || m->zone >= ARRAY_COUNT(sBwZones))
+        return;
+    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    sVm.zone = m->zone;
+    BW_TRACE("[bw] start zone %d script %d (field)", sVm.zone, scrid);
+    SpawnCompanionsHere();
+    if (!PushScript(scrid, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE))
+        return;
+    SetupNativeScript(ctx, BwScript_Native);
+    ctx->waitAfterCallNative = TRUE;
 }
 
 static bool32 Run(void)
@@ -1640,12 +2379,11 @@ again:
                 StringCopy(Buffer(b), gPocketNamesStringsTable[sPockets[p]]);
             break;
         }
-        case 0x5B: // WordSetDaycarePokeName (Black 0x021afa38); unverified: Black's slot numbering = ours
-        {
+        case 0x5B: // WordSetDaycarePokeName(byte buffer, slot) (Black 0x021afa38): the nickname (0x0201eef4) of
+        {          // the Day Care's Pokémon there (0x021c34f8: slot 0's for an empty or bad slot; Day Care piece)
             u8 b = Read8();
             u16 slot = BwFlex(Read16());
-            if (slot < DAYCARE_MON_COUNT)
-                GetBoxMonNickname(&gSaveBlock1Ptr->daycare.mons[slot].mon, Buffer(b));
+            GetBoxMonNickname(BwDaycare_Mon(slot), Buffer(b));
             break;
         }
         case 0x4E: { u8 b = Read8(); CopyItemName(Item(Read16()), Buffer(b)); Read16(); Read8(); break; }
@@ -1968,42 +2706,56 @@ again:
         case 0x17B: { u16 dest = Read16(); BwVarSet(dest, sBwBattleVictory[BwBattleCode()]); break; }   // WildBattleIsVictory (Black 0x0215b438)
         case 0x17C: { u16 dest = Read16(); BwVarSet(dest, sBwBattleResult[BwBattleCode()]); break; }    // WildBattleGetResult (Black 0x021b50d0)
 
-        // --- cutscenes: BW's event camera (the 3D view eases to it; src/platform/web3d.c)
-        // EVCameraUnbind / Rebind (Black 0x021b538c / 0x021b53a4: the camera's target pointer cleared /
-        // restored, its position left alone): unverified here - ours can't do it exactly, as our field
-        // camera is the player's map position (gSaveBlock1Ptr->pos, which the scripts' positions use too);
-        // so the camera keeps following the player
-        case 0x13F: case 0x141: case 0x142: break;             // EVCameraInit, Unbind, Rebind
-        case 0x140: // EVCameraEnd: back to the field camera at once
-            Web3D_EventCamera(2, 0, 0, 0, 0, 0, 0, 1);
-            sVm.cameraFrames = 0;
+        // --- cutscenes: BW's event camera (event camera piece). A model of Black's field camera in
+        // src/platform/web3d.c moves the 3D view; frames are Black's field ticks (2 of our frames).
+        case 0x13F: // EVCameraInit (Black 0x021b52fc): the scene takes the camera; waits while its height lag drains
+            Web3D_CameraInit();
+            sVm.cameraWhat = WEB3D_CAM_INIT;
+            sVm.waitFrames = 1;              // the handler yields (returns 1)
+            sVm.wait = BW_WAIT_CAMERA;
             break;
-        case 0x143: // EVCameraMoveTo (Black 0x021b53bc): pitch, yaw (fx16 angles), distance, target x, y, z (fx32), frames (a constant)
+        case 0x140: Web3D_CameraEnd(); break;                  // EVCameraEnd (0x021b536c): the camera stays where it is
+        case 0x141: Web3D_CameraBind(FALSE); break;            // EVCameraUnbind (0x021b538c): stops following the player
+        case 0x142: Web3D_CameraBind(TRUE); break;             // EVCameraRebind (0x021b53a4): follows the player again
+        case 0x143: // EVCameraMoveTo (Black 0x021b53bc): pitch, yaw (BW angles), distance, point x, y, z (fx32), ticks (a constant)
         {
             u16 pitch = Read16(), yaw = Read16();
             s32 dist = Read32(), x = Read32(), y = Read32(), z = Read32();
             u16 frames = Read16();
-            Web3D_EventCamera(1, pitch, yaw, dist, x, y, z, frames);
-            sVm.cameraFrames = frames;
+            Web3D_CameraMoveTo(pitch, yaw, dist, x, y, z, frames);
             break;
         }
-        // EVCameraReturn (Black 0x021b5498) / EVCameraMoveToDefault (0x021b54d4): back to the field camera
-        // over frames (a constant); unverified: whether their end points differ (0x0218f9c4 / 0x0218fa40 not read)
-        case 0x144: case 0x147:
+        case 0x144: Web3D_CameraReturn(Read16()); break;       // EVCameraReturn (0x021b5498): back to EVCameraInit's camera
+        case 0x147: Web3D_CameraMoveToDefault(Read16()); break; // EVCameraMoveToDefault (0x021b54d4): to the zone's camera
+        case 0x146: // EVCameraMoveToCommon (0x021b542c): preset, ticks - archive 163's camera
         {
-            u16 frames = Read16();
-            Web3D_EventCamera(2, 0, 0, 0, 0, 0, 0, frames);
-            sVm.cameraFrames = frames;
+            u16 id = Read16(), frames = Read16();
+            Web3D_CameraMovePreset(id, frames);
             break;
         }
-        case 0x146: Read16(); Read16(); break;                 // EVCameraMoveToCommon: preset views (not known)
-        case 0x145: // EVCameraWait
-            if (sVm.cameraFrames)
-            {
-                sVm.waitFrames = sVm.cameraFrames;
-                sVm.cameraFrames = 0;
-                sVm.wait = BW_WAIT_FRAMES;
-            }
+        case 0x145: // EVCameraWait (0x021b54fc): until the move is done; its event looks first a tick later
+            sVm.cameraWhat = WEB3D_CAM_MOVE;
+            sVm.waitFrames = 2;
+            sVm.wait = BW_WAIT_CAMERA;
+            break;
+        case 0x148: // EVCameraShake (0x021b5528): 8 values; the script waits until it's over
+        {
+            u16 v[8], i;
+            for (i = 0; i < 8; i++)
+                v[i] = BwFlex(Read16());
+            Web3D_CameraShake(v);
+            sVm.cameraWhat = WEB3D_CAM_SHAKE;
+            sVm.waitFrames = 1;
+            sVm.wait = BW_WAIT_CAMERA;
+            break;
+        }
+        case 0x17E: // the gates' binoculars (Black 0x021f4650): ticks; looks out until Left, Right, Down or B, then back
+            sVm.cameraFrames = BwFlex(Read16());
+            if (BwSong(1351))
+                PlaySE(BwSong(1351));           // 0x020061e4(0x547)
+            Web3D_CameraGateView(TRUE, sVm.cameraFrames);
+            sVm.cameraPhase = 0;
+            sVm.wait = BW_WAIT_GATE_VIEW;
             break;
 
         // --- actors
@@ -2259,7 +3011,7 @@ again:
         case 0xA5: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }   // ISSSwitchQuery(-> on, switch)
         case 0x23A: Read16(); Read16(); break;                    // Records.Add
         case 0x25F: break;                                        // BGMAmbienceResume
-        case 0x13B: BwVarSet(Read16(), 0); break;                 // CMD_13b (Black 0x0215f214): 0x02087dc4 (ARM; unverified: likely the DSi-mode check): 0
+        case 0x13B: BwVarSet(Read16(), 1); break;                 // CMD_13b (Black 0x0215f214 -> ARM 0x02087dc4): not in DSi mode (0x02085d3c: SCFG_ROM & 3 != 1) -> 1, wireless usable
         case 0x13C: case 0x13D: case 0x13E: break;                // a sound state on / off (Black's handlers), comm housekeeping
         case 0x8E: case 0x179: break;                             // EndTrainerBattle, EndWildBattle (ours end themselves)
         case 0x17A: // CallWildLose (Black 0x0215b408): its white-out event replaces the script, which ends here
@@ -2270,28 +3022,245 @@ again:
             BwFlex(Read16());
             sVm.depth = 0;
             break;
-        case 0x167: // CMD_167(a, byte b) (Black 0x0215d34c): b <= 1 hands over to event 0x02155a98 and ends the script
+        case 0x167: // CMD_167(slot, byte b) (Black 0x0215d34c): b <= 1 hands over to event 0x02155a98 and ends the script
         {
-            // unverified: which feature; b > 1 runs app process 0x70 (not done here: the script goes on)
+            // the Musical: b 0 the show (global 10440: "Great! Please walk this way!"), 1 the show with
+            // friends over the link (10441), 2 the Musical Photo viewer (zone 77 script 12: app process
+            // 0x70, 0x021f8360; not here, the script goes on). The show isn't here: the script ends as
+            // in Black, and since no show takes over, the screen (faded out just before) fades back in
             BwFlex(Read16());
             if (Read8() <= 1)
+            {
                 sVm.depth = 0;
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+            }
             break;
         }
         case 0x139: BwVarSet(Read16(), 0); break;                 // GameCommGetStatus (Black 0x0215f1c8): 0 first; idle comms end the wait at once
         case 0x160: BwVarSet(Read16(), 0); break;                 // NetConnectWiFiBattle (Black 0x021b4c34): used slots of 32 (0x02009a34): none here
         case 0x175: case 0x176: BwVarSet(Read16(), 0); break;     // CMD_175 / 176 (Black 0x0217f8a0 / 0x0217f8d0): no link work -> 0
-        case 0x169: // CMD_169(byte kind, arg, -> result) (Black 0x0215d504)
+        case 0x169: // CMD_169(byte kind, arg, -> result): the Musical's values (Black 0x0215d504)
         {
             u8 kind = Read8();
-            u16 dest;
-            BwFlex(Read16());
-            dest = Read16();
-            if (kind >= 30 && kind <= 39)
-                BwVarSet(dest, 0);   // no partner work (0x02012f80) in ours: Black writes 0
-            // unverified: kinds 0..29 (jump table at 0x0215d56c not traced): result left as it was
+            u16 arg = BwFlex(Read16()), dest = Read16(), v = BwVarGet(dest);
+            if (kind >= 30)
+                BwVarSet(dest, 0);   // 30-39 read a show's work (0x02012f80): there is none (no show runs here) -> 0
+            else if (BwMusicalQuery(kind, arg, &v))
+                BwVarSet(dest, v);
             break;
         }
+        // --- the Day Care (piece: the Day Care and in-game trades; global 2200-2224, the Route 3 Day
+        // Care). Black's Day Care object is fieldmap+0x128 (0x02188d50); the rules: src/bw_daycare.c.
+        case 0xEB: BwVarSet(Read16(), BwDaycare_EggWaiting()); break;          // DayCareCheckSpawnFlag (0x0215ce98 -> 0x021c3400)
+        case 0xEC: BwDaycare_GiveEgg(); break;                                  // DayCareBreed (0x0215cebc -> 0x021c32f4)
+        case 0xED: BwDaycare_RejectEgg(); break;                                // DayCareResetSeed (0x0215cee8 -> 0x021c335c)
+        case 0xEE: BwVarSet(Read16(), BwDaycare_Count()); break;               // DayCareGetPkmCount (0x0215cfb4 -> 0x021c340c)
+        case 0xEF: BwVarSet(Read16(), BwDaycare_Compatibility()); break;       // DayCareCalcEggSpawnChance (0x0215cfd8 -> 0x021c34c4)
+        case 0xF0: BwDaycare_Deposit(BwFlex(Read16())); break;                  // DayCareDeposit(party slot) (0x0215cf54 -> 0x021c3204)
+        case 0xF1: BwDaycare_Withdraw(BwFlex(Read16())); break;                 // DayCareWithdraw(slot) (0x0215cf84 -> 0x021c3270)
+        case 0xF2: case 0xF3: case 0xF8: case 0xF4: case 0xF5: case 0xF6:
+        {   // (-> value, slot): 0xF2 species (0x0215cffc, param 5), 0xF3 form (0x0215d034, 111), 0xF8 gender
+            // 0/1/2 (0x0215d06c, 110) of 0x021c34f8's Pokémon; 0xF4 its level after its steps (0x0215d0a4),
+            // 0xF5 the levels gained (0x0215d0d4), 0xF6 the fee, 100 x (levels + 1) (0x0215d110)
+            u16 dest = Read16(), slot = BwFlex(Read16()), v;
+            struct BoxPokemon *m = BwDaycare_Mon(slot);
+            u16 sp = GetBoxMonData(m, MON_DATA_SPECIES);
+            u8 g;
+            switch (op)
+            {
+            case 0xF2: v = SpeciesToNationalPokedexNum(sp); break;
+            case 0xF3: v = GetFormIdFromFormSpeciesId(sp); break;
+            case 0xF8: g = GetBoxMonGender(m); v = g == MON_MALE ? 0 : g == MON_FEMALE ? 1 : 2; break;
+            case 0xF4: v = BwDaycare_NewLevel(slot); break;
+            case 0xF5: v = BwDaycare_LevelGain(slot); break;
+            default:   v = BwDaycare_Cost(slot); break;
+            }
+            BwVarSet(dest, v);
+            break;
+        }
+        case 0xF7: // DayCareCallPokeSelect(-> party slot) (0x0215cf00): the party app (0x0215d2a4, mode 18) as
+                   // a sub-event; the script takes a result >= the party count as cancelled (ours 0xFF)
+            sVm.partyDest = Read16();
+            sVm.battleDest = 0;
+            if (sVm.immediate)
+                break;
+            if (sVm.messageOpen)
+            {
+                HideFieldMessageBox();
+                sVm.messageOpen = FALSE;
+            }
+            ChoosePartyMon();
+            ScriptContext_Stop();
+            sVm.wait = BW_WAIT_PARTY;
+            return TRUE;
+        case 0x24D: // (species, form) (0x021af3d8, task 0x021af4e9): the Pokémon's cry once no cry is
+        {           // playing (0x02006984); the script doesn't wait for the cry itself
+            u16 sp = Species(Read16()), form = BwFlex(Read16());
+            if (sp && !sVm.immediate)
+                PlayCry_Normal(GetFormSpeciesId(sp, form), 0);
+            break;
+        }
+        case 0x251: // (-> label, mode, slot) (0x0215d14c): the withdraw list's gender sign (BwDaycare_GenderClass)
+        {
+            u16 dest = Read16(), mode = BwFlex(Read16()), slot = BwFlex(Read16());
+            BwVarSet(dest, BwDaycare_GenderClass(mode, slot));
+            break;
+        }
+
+        // --- in-game trades (piece: the Day Care and in-game trades). Black's trade table: sBwTrades.
+        case 0x120: // FieldTradeSavePokemon(slot, record) (0x021b65d8 -> 0x0200e7bc, save block 67): the Pokémon you give
+        {
+            u16 slot = BwFlex(Read16()), id = BwFlex(Read16());
+            struct UnovaTradeRecord *r = BwTradeRecord(id);
+            struct Pokemon *mon = &gPlayerParty[slot < PARTY_SIZE ? slot : 0];   // Black: no bound (0x0201ab28)
+            if (!r)
+                break;
+            r->level = GetMonData(mon, MON_DATA_LEVEL);
+            // unverified: Black keeps the ability only when param 113 is set (by its use, the hidden-ability flag)
+            r->abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM) == 2 ? 2 : 0xFF;
+            r->personality = GetMonData(mon, MON_DATA_PERSONALITY);
+            r->otId = GetMonData(mon, MON_DATA_OT_ID);
+            GetMonData(mon, MON_DATA_NICKNAME, r->nickname);   // Black: the nickname, or the species name
+            r->saved = TRUE;
+            break;
+        }
+        case 0x1BE: // FieldTrade.Start(trade, slot) (0x021b654c -> event 0x021cc390): builds the trade's Pokémon
+        {           // (0x021cc098), runs the trade app (overlay 119; ours: our in-game trade scene), puts it in
+                    // the slot (0x0201ab48) and registers it (0x0200cfa0 / 0x0200cde0). No evolution step.
+            u16 trade = BwFlex(Read16()) & 0xFF, slot = BwFlex(Read16()) & 0xFF;
+            if (sVm.immediate || trade >= ARRAY_COUNT(sBwTrades) || slot >= gPlayerPartyCount)
+                break;
+            BwMakeTradeMon(&sBwTrades[trade], &gEnemyParty[0]);
+            gSpecialVar_0x8004 = slot;
+            gInGameTradeFromPartnerMon = TRUE;
+            if (sVm.messageOpen)
+            {
+                HideFieldMessageBox();
+                sVm.messageOpen = FALSE;
+            }
+            DoInGameTradeScene();
+            ScriptContext_Stop();      // FieldCB_ContinueScriptHandleMusic starts it again
+            sVm.partyDest = 0xFFFF;
+            sVm.wait = BW_WAIT_FIELD;
+            return TRUE;
+        }
+
+        // --- Black's trainer info extras (piece: the Day Care and in-game trades)
+        case 0xE6: { u16 id = BwFlex(Read16()), dest = Read16(); BwVarSet(dest, BwTrainerState(id) & 1); break; }   // (0x0215b104)
+        case 0xE7: // ActivateRelocator(id) (0x0215b138 -> 0x0200c2f0): state bit 0 (bit 1 is never set by Black's scripts)
+        {
+            u16 id = BwFlex(Read16());
+            if (id < 4)
+                gPokemonStoragePtr->unova.trainerStates |= 1 << (2 * id);
+            break;
+        }
+        case 0xE8: { u16 id = BwFlex(Read16()), dest = Read16(); BwVarSet(dest, BwTrainerState(id) == 3); break; }  // (0x0215b158)
+        case 0x11E: // TrainerCardSaveGymVictoryParty(gym) (0x021b5bfc -> 0x0200c2b0): the non-Egg party's species
+        {
+            u16 gym = BwFlex(Read16()), k, n = 0;
+            u16 *list = BwGymParty(gym);
+            if (!list)
+                break;
+            for (k = 0; k < PARTY_SIZE; k++)
+                list[k] = 0;
+            for (k = 0; k < gPlayerPartyCount; k++)
+                if (!GetMonData(&gPlayerParty[k], MON_DATA_IS_EGG))
+                    list[n++] = SpeciesToNationalPokedexNum(GetMonData(&gPlayerParty[k], MON_DATA_SPECIES));
+            break;
+        }
+        case 0x11F: // WordSetGymVictoryParty(gym, -> count) (0x021b5c80): buffers 0.. = that gym's winning party
+        {
+            u16 gym = BwFlex(Read16()), dest = Read16(), k, n = 0;
+            u16 *list = BwGymParty(gym);
+            for (k = 0; list && k < PARTY_SIZE; k++)
+                if (list[k])
+                    StringCopy(Buffer(n++), GetSpeciesName(Species(list[k])));
+            BwVarSet(dest, n);
+            break;
+        }
+
+        // --- the Musical (piece: the Pokémon Musical and the C-Gear; Black's save block 42)
+        case 0x5D: // WordSetMusicalInfo(byte kind, byte buffer, value) (Black 0x0215d884, kinds 0-8)
+        {
+            u8 kind = Read8(), b = Read8();
+            u16 v = BwFlex(Read16());
+            switch (kind)
+            {
+            case 0: StringCopy(Buffer(b), gText_EmptyString2); break;   // the downloaded show's name (+0x208, 38 chars): none here
+            case 1: if (v < BW_PROP_COUNT) StringCopy(Buffer(b), sBwPropNames[v]); break;          // a/0/0/2 file 79, v + 3
+            case 8: if (v < BW_PROP_COUNT) StringCopy(Buffer(b), sBwPropNamesArticle[v]); break;   // file 282, v + 3
+            case 3: if (v < ARRAY_COUNT(sBwMusicalWords)) StringCopy(Buffer(b), sBwMusicalWords[v]); break;          // file 75, v
+            case 4: if (v + 4 < ARRAY_COUNT(sBwMusicalWords)) StringCopy(Buffer(b), sBwMusicalWords[v + 4]); break;  // file 75, v + 4
+            case 7: BwMusicalImageWords(); break;                       // buffers 0-2 (b unused)
+            default: break;   // 2, 5, 6: names from a show's work (0x02156914, 0x02156a3c, 0x02156ad4): no show runs here
+            }
+            break;
+        }
+        case 0x16A: // CMD_16A(fan, byte kind, -> result): a fan's record (Black 0x0215d7d4; entries 0x0200a750)
+        {
+            static const u8 sFanObj[] = {24, 15, 45, 12, 0};   // kind 0: the fan's object code by its byte 0
+            u16 fan = BwFlex(Read16()) & 0xFF;
+            u8 kind = Read8();
+            u16 dest = Read16();
+            u8 *e = gSaveBlock3Ptr->unovaMusicalFans[fan < 10 ? fan : 9];   // unverified: Black doesn't bound it
+            switch (kind)
+            {
+            case 0: if (e[0] <= 4) BwVarSet(dest, sFanObj[e[0]]); break;
+            case 1: BwVarSet(dest, fan + 5); break;            // the fan's message
+            case 2: BwVarSet(dest, fan + 15); break;
+            case 3: BwVarSet(dest, e[1]); break;               // what the fan does: 1 gives a Prop
+            case 4: BwVarSet(dest, e[2] | (e[3] << 8)); break;   // that Prop
+            }
+            break;
+        }
+        case 0x16B: // CMD_16B(kind, a, b, -> result) (Black 0x0215db38): the show's work and its link
+        {
+            u16 kind = BwFlex(Read16()), dest;
+            BwFlex(Read16());
+            BwFlex(Read16());
+            dest = Read16();
+            // 0 / 1 make and free the Musical's work (0x0215ddc8 / 0x0215de0c: overlays 132 and 112):
+            // nothing to keep here. 10-18 set up or wait on a show's work and its wireless link (Black's
+            // show, and the link, aren't here: 14, 15, 17 find no work and do nothing; 11's wait ends at
+            // once; unverified: 10, 12, 13, 16, 18 - the link's set-up, only on the wireless paths).
+            // 19 / 20: is there a show's work (with a link)? 21: 0x0200fb24 (a net state, idle) is 0.
+            if (kind == 19 || kind == 20 || kind == 21)
+                BwVarSet(dest, 0);
+            break;
+        }
+        case 0x16C: BwPropGive(BwFlex(Read16())); break;           // CMD_16C(prop) (Black 0x0215d864 -> 0x0200a6bc): give a Prop
+        case 0x16D: // CMD_16D(fan) (Black 0x0215dadc): the fan's byte 1 := 0 (its gift is given)
+        {
+            u16 fan = BwFlex(Read16()) & 0xFF;
+            if (fan < 10)
+                gSaveBlock3Ptr->unovaMusicalFans[fan][1] = 0;
+            break;
+        }
+        case 0x16E: // CMD_16E(-> picked, -> slot) (Black 0x0215db00): the party screen in its Musical mode (25, 0x0215a168)
+            // unverified: what mode 25 shows for an egg (ours lets it be picked; Black's scripts then
+            // ask 0x169 kind 12 / 11 only before opening it)
+            sBwMusicalPickDest[0] = Read16();
+            sBwMusicalPickDest[1] = Read16();
+            if (sVm.messageOpen)
+            {
+                HideFieldMessageBox();
+                sVm.messageOpen = FALSE;
+            }
+            ChoosePartyMon();
+            ScriptContext_Stop();
+            sVm.wait = BW_WAIT_MUSICAL_PARTY;
+            return TRUE;
+        case 0x168: // CMD_168(slot) (Black 0x0215d468): Dress Up (event 0x0215def1 -> proc 0x02172724, overlay 133)
+            // not here: Black's Dress Up screen (a/0/4/6, its Props on the slot's Pokémon). It ends as
+            // when the player touches OK at once: the save's Dress Up slots stay as they are.
+            BwFlex(Read16());
+            break;
+        // --- the C-Gear (Black's save block 32 byte +39; its bottom screen isn't drawn here)
+        case 0x19B: // CMD_19B(on) (Black 0x021b4f1c): the C-Gear is obtained, its power on / off (event 0x02168bbc)
+            gSaveBlock3Ptr->unovaCGear = 1;                       // 0x020090d8(save block 32, 1)
+            gSaveBlock3Ptr->unovaCGearPower = BwFlex(Read16()) != 0;   // 0x02012158; no wireless to stop or start here
+            break;
+        case 0x19E: BwCGearWarning(Read16()); break;               // CMD_19E(on): the warning window (Black 0x021d29f0; READ16, not a variable)
         case 0x37: Read16(); break;                               // MsgSetLoadingSpinner
         case 0xA0: break;                                         // BGMWait
 
@@ -2601,7 +3570,6 @@ again:
             break;
         }
         case 0x11D: Read16(); break;                              // TrainerCard.SetFavePokemon
-        case 0x11E: Read16(); break;                              // TrainerCard.SaveGymVictoryParty
         case 0x121: // BoxGetCount(-> n, mode) (Black 0x0215b994, jump table 0x0215b9ce):
         {           // 0 stored, 1/2 stored non-eggs, 3 eggs, 4 none, 5 free slots (Black 720 - stored; ours our PC's size)
             u16 dest = Read16(), mode = BwFlex(Read16());
@@ -2701,16 +3669,162 @@ again:
         case 0xCC: BwVarSet(Read16(), Top()->text); break;      // RTGetTextFile: the running script's text file
         case 0x1EC: // ObjInit.SetNPCGPos(index, dir, x, y, z) (Black 0x0215b2c4 -> 0x02162748): entry `index` of
         {           // the zone's NPC list stands here, unless it's on a rail; y (height): ours are flat
-            // The first parameter is an index into the zone's NPC list, not an actor id. For every use in
-            // Black's scripts (zones 16, 136, 191, 205, 321, 326) the NPC at that index has uid == index and
-            // is not on a rail (checked in the ROM's zone entities, a/1/2/5), so the index is used as the uid.
-            u16 index = BwFlex(Read16()), dir = BwFlex(Read16()), x = BwFlex(Read16()), z;
+            // (the index -> uid list is Black's own, src/data/bw_zone_events.h; ours moves the object,
+            // Black edits the record before the NPCs are made - these run from map-init scripts)
+            u16 index = BwFlex(Read16()), dir = BwFlex(Read16()), x = BwFlex(Read16()), z, uid;
             Read16();
             z = BwFlex(Read16());
-            SetActorPos(index, x, z, dir, TRUE);
+            uid = BwNpcAt(index);
+            if (uid != 0xFFFF && !(uid & BW_NPC_ON_RAIL))
+                SetActorPos(uid, x, z, dir, TRUE);
             break;
         }
-        case 0x1EB: case 0x1EA: Read16(); Read16(); Read16(); Read16(); break;   // ObjInit warp / sign positions (not yet)
+        case 0x1EB: // ObjInit.SetWarpGPos(index, x, y, z) (Black 0x0215b26c -> 0x02162708): this map's warp `index` moves
+        case 0x1EA: // ObjInit.SetBGGPos(index, x, y, z) (Black 0x0215b214 -> 0x02162a74): BG / sign `index` moves
+        {           // y (height): ours are flat
+            u16 index = BwFlex(Read16()), x = BwFlex(Read16()), z;
+            Read16();
+            z = BwFlex(Read16());
+            if (op == 0x1EB)
+                BwMoveWarp(index, x, z);
+            else
+                BwMoveBg(index, x, z);
+            break;
+        }
+
+        // --- Black's trainer table (archive 209 file 0): Big Stadium / Small Court trainers by day
+        case 0x1F4: break;   // (Black 0x0215F2F0) loads the table: ours is always there
+        case 0x1F5: break;   // (Black 0x0215F318) frees it
+        case 0x1F3: // (a, npc1, npc2, c) (Black 0x0215F3A4): NPCs npc1 / npc2 get the (a, c) row's trainer, 3000 / 5000 + id
+        {
+            u16 a = BwFlex(Read16()), npc1 = BwFlex(Read16()), npc2 = BwFlex(Read16()), c = BwFlex(Read16());
+            u16 tr = sBwTrainerTable[BwTrainerRow(a, c)][3];
+            BwSetNpcScript(npc1, tr + 3000);
+            BwSetNpcScript(npc2, tr + 5000);
+            break;
+        }
+        case 0x1F6: // (a, npc, c) (Black 0x0215F33C): NPC npc gets the (a, c) row's trainer (script 3000 + id)
+        {
+            u16 a = BwFlex(Read16()), npc = BwFlex(Read16()), c = BwFlex(Read16());
+            BwSetNpcScript(npc, sBwTrainerTable[BwTrainerRow(a, c)][3] + 3000);
+            break;
+        }
+        case 0x1F7: // (n1, n2, n3, row1, row2, row3) (Black 0x0215F424): three NPCs take those rows' look and trainer
+        {
+            u16 npc[3], row[3], k;
+            for (k = 0; k < 3; k++)
+                npc[k] = BwFlex(Read16());
+            for (k = 0; k < 3; k++)
+                row[k] = BwFlex(Read16());
+            for (k = 0; k < 3; k++)            // Black: no bound on the rows
+                if (row[k] < BW_TRAINER_TABLE_COUNT)
+                    BwSetNpcGfx(npc[k], sBwTrainerTable[row[k]][2]);
+            for (k = 0; k < 3; k++)
+                if (row[k] < BW_TRAINER_TABLE_COUNT)
+                    BwSetNpcScript(npc[k], sBwTrainerTable[row[k]][3] + 3000);
+            break;
+        }
+        case 0x1F8: // (Black 0x0215F4F4): every table trainer can be battled again (clears flag 0x58C + id)
+        {
+            u32 k;
+            for (k = 0; k < BW_TRAINER_TABLE_COUNT; k++)
+            {
+                u16 id = sBwTrainerTable[k][3], f = BwFlagId(0x58C + id);
+                if (f)
+                    FlagClear(f);
+                if (id < UNOVA_TRAINERS_COUNT)          // ours: the trainerbattle scripts' own flag
+                    ClearTrainerFlag(UNOVA_TRAINERS_START + id);
+            }
+            break;
+        }
+
+        // --- FieldTrade.Check(-> result, trade, slot) (Black 0x021b647c): 0 can trade, 1 an egg,
+        // 2 not the species asked for (Black compares species numbers: forms count as the species),
+        // 3 not the gender asked for. Trade data: sBwTrades (archive 165).
+        case 0x1BF:
+        {
+            u16 dest = Read16(), trade = BwFlex(Read16()) & 0xFF, slot = BwFlex(Read16()) & 0xFF, r = 0;
+            struct Pokemon *mon = &gPlayerParty[slot < PARTY_SIZE ? slot : 0];   // Black: no bound
+            if (trade < ARRAY_COUNT(sBwTrades))
+            {
+                const struct BwTrade *t = &sBwTrades[trade];
+                if (GetMonData(mon, MON_DATA_IS_EGG))
+                    r = 1;
+                else if (SpeciesToNationalPokedexNum(GetMonData(mon, MON_DATA_SPECIES)) != t->requestedSpecies)
+                    r = 2;
+                else if (t->requestedGender != 2 && GetMonGender(mon) != BwGender(t->requestedGender))
+                    r = 3;
+            }
+            BwVarSet(dest, r);
+            break;
+        }
+
+        // --- Black's archive 208: per table, items and the price paid for them (global 10470-10479)
+        case 0x20E: // (table, -> any) (Black 0x021B716C): 1 if the bag has one of the table's items
+        {
+            u16 table = BwFlex(Read16()), dest = Read16(), r = 0;
+            u32 i, f;
+            if (table < ARRAY_COUNT(sBwArc208File))
+            {
+                f = sBwArc208File[table];
+                for (i = 0; i < sBwArc208[f][1] && !r; i++)
+                {
+                    u16 it = Item(sBwArc208Rows[sBwArc208[f][0] + i][0] & 0xFFFF);
+                    r = it && CheckBagHasItem(it, 1);   // Black 0x02007F68(bag, item, 1)
+                }
+            }
+            BwVarSet(dest, r);
+            break;
+        }
+        case 0x20F: // (item, table, -> price) (Black 0x021B70D8): the item's price, 0 if not listed
+        {
+            u16 item = BwFlex(Read16()), table = BwFlex(Read16()), dest = Read16();
+            u32 v = 0;
+            BwArc208Lookup(table, item, &v);
+            BwVarSet(dest, v);
+            break;
+        }
+        case 0x249: // (item, table, buffer, digits) (Black 0x021b721c): the item's price -> word buffer
+        {
+            u16 item = BwFlex(Read16()), table = BwFlex(Read16()), buf = BwFlex(Read16()), digits = BwFlex(Read16());
+            u32 v;
+            if (BwArc208Lookup(table, item, &v))   // Black 0x0201efa4(.., 0, 1): left-aligned, like WordSetNumber
+                ConvertIntToDecimalStringN(Buffer(buf), v, STR_CONV_MODE_LEFT_ALIGN, digits);
+            break;
+        }
+        case 0x24A: // (item, table) (Black 0x021b72cc): you're paid the item's price (Black caps at 9,999,999, ours at MAX_MONEY)
+        {
+            u16 item = BwFlex(Read16()), table = BwFlex(Read16());
+            u32 v;
+            if (BwArc208Lookup(table, item, &v))
+                AddMoney(&gSaveBlock1Ptr->money, v);
+            break;
+        }
+
+        // --- (mode, word1, word2, -> same) (Black 0x021D213C): did the player say the set two-word phrase
+        // (easy-chat word ids, synonyms allowed: 0x020249B0). Mode 1: 1472 + 1659, mode 2: 1636 + 1719.
+        case 0x20C:
+        {
+            u16 mode = BwFlex(Read16()), w1 = BwFlex(Read16()) & 0x7FF, w2 = BwFlex(Read16()) & 0x7FF;
+            u16 dest = Read16();
+            if (mode == 1)
+                BwVarSet(dest, BwSameWord(1472, w1) && BwSameWord(1659, w2));
+            else if (mode == 2)
+                BwVarSet(dest, BwSameWord(1636, w1) && BwSameWord(1719, w2));
+            else
+                BwVarSet(dest, 0);
+            break;
+        }
+
+        // --- (-> species) (Black 0x021b51bc): one of the species that bite this season in the fishing
+        // slots of six zones (sBwFishingPicks, a/1/2/6), picked like Black's 0x02005728 (rand * n >> 32)
+        case 0x231:
+        {
+            u16 dest = Read16();
+            u32 s = (GetMonth() - MONTH_JAN) % 4, n = sBwFishingPicks[s].count;   // Black's season: fieldsys+0x1C4
+            BwVarSet(dest, n ? sBwFishingPicks[s].species[(u32)(((u64)Random32() * n) >> 32)] : 0);
+            break;
+        }
 
         // --- CallPokeNameInput(-> done, party slot, transition): the nickname screen for that Pokémon
         // (Black's handler reads them in that order)
@@ -3006,6 +4120,138 @@ again:
         // sound: Black starts ambient sound 0x68A (Black 0x021b23e0 -> 0x021f3d74); ours has no ambient channels
         case 0x260: break;
 
+        // ---- App screens and communication (the "app screens / link" piece; helpers above Run)
+        // --- the Pokémon Center PC (global script 10090)
+        case 0x130: // PokecenPCOpen (Black 0x021b2b24 -> sub-event 0x021c96cc): SEQ_SE_PC_ON and the PC's clip 0;
+            // once that sound has ended, SEQ_SE_PC_LOGIN and clip 1 (0x0218c69c mode 2: unverified that it loops)
+            if (sVm.immediate)
+                break;
+            if (!sBwPcStage)
+            {
+                PlayBwSE(1371, SE_PC_ON);
+                PokecenPCAnim(1, 0);
+                sBwPcStage = 1;
+                f->pc -= 2;                   // this command again when the sound has ended
+                sVm.wait = BW_WAIT_SE;
+            }
+            else
+            {
+                sBwPcStage = 0;
+                PlayBwSE(1372, SE_PC_LOGIN);
+                PokecenPCAnim(4, 1);
+            }
+            break;
+        case 0x131: // PokecenPCIdle (Black 0x021b2b5c -> 0x021c97b8): the PC's clip 1 again, as Open leaves it
+            if (!sVm.immediate)
+                PokecenPCAnim(4, 1);
+            break;
+        case 0x132: // PokecenPCClose(mode) (Black 0x021b2b94 -> 0x021c9854): clip 2; mode 0 also plays
+        {           // SEQ_SE_PC_LOGOFF and waits for it (mode 1: the player left an app with its close button)
+            u16 mode = BwFlex(Read16());
+            if (sVm.immediate)
+                break;
+            if (mode == 0)
+            {
+                PlayBwSE(1373, SE_PC_OFF);
+                sVm.wait = BW_WAIT_SE;
+            }
+            PokecenPCAnim(1, 2);
+            break;
+        }
+        case 0x14F: // CallPC(-> result, mode) (Black 0x021b4d60): the box app (overlay 0xAA, 0x021ef78c) in mode
+        {           // 0 deposit, 1 withdraw, 2 move Pokémon, 3 move items, 4 Battle Box; ours: our boxes in that mode
+            u16 dest = Read16(), mode = BwFlex(Read16());
+            BwVarSet(dest, 0);
+            if (mode > 3 || sVm.immediate)    // the Battle Box (save block of its own): ours has none, no screen
+                break;
+            sBwAppDest[0] = dest;
+            WaitForBwApp(BW_APP_PC);
+            OpenPokeStorageFromScript(mode, CB2_BwAppReturn);
+            return TRUE;
+        }
+        case 0x150: // CallMailbox(-> result) (Black 0x0215c7e0): the mailbox app (overlay 0x88); 0x0215c7c5 writes 1
+            // if it was left for good, 0 if back. Ours has no mailbox screen of its own (our mailbox is the
+            // player's PC's field menu): not shown, and 0 - the app's back path - so the PC's menu comes back
+            BwVarSet(Read16(), 0);
+            break;
+        case 0x14D: // CallRecordSystem(mode, -> result) (Black 0x021b4fb0 -> event 0x021c5c09): the Hall of Fame
+        {           // records app (overlay 0xAB), mode 0 first clear, 1 Hall of Fame; 1 if left for good (SEQ_SE_CLOSE1,
+            // 0x021dd080), 0 back (0x021dd09a). Ours keeps no Unova records (0x156 isn't played): not shown, 0
+            u16 dest;
+            BwFlex(Read16());
+            dest = Read16();
+            BwVarSet(dest, 0);
+            break;
+        }
+        case 0x244: // (-> result) (Black 0x021b5008 -> task 0x021d310d): the Help app (overlay 0xE1); result = its exit
+            // value != 0, which it sets to 1 (back to the PC's menu) when it opens (0x021b95d0). Ours has no
+            // Help screen: not shown, and that 1
+            BwVarSet(Read16(), 1);
+            break;
+
+        // --- the bag
+        case 0x14E: // CallBag(mode, -> a, -> b) (Black 0x0215c72c): mode 0 the bag to sell (bag mode 4, the shop's
+        {           // Sell), 1 to choose an item to hand over (bag mode 5); 0x0215c701 writes a (left for good) and b
+            // (the item). Ours: our bag selling, or choosing an item (the Favor Lady's "give"), then a = 0
+            u16 mode = BwFlex(Read16()), a = Read16(), b = Read16();
+            if (mode > 1 || sVm.immediate)    // unverified: bag mode 0 (Black's other modes): no script uses it
+                break;
+            sBwAppDest[0] = a;
+            sBwAppDest[1] = b;
+            gSpecialVar_Result = FALSE;
+            gSpecialVar_ItemId = ITEM_NONE;
+            WaitForBwApp(mode == 0 ? BW_APP_BAG_SELL : BW_APP_BAG_CHOOSE);
+            CleanupOverworldWindowsAndTilemaps();
+            GoToBagMenu(mode == 0 ? ITEMMENULOCATION_SHOP : ITEMMENULOCATION_FAVOR_LADY, POCKETS_COUNT, CB2_BwAppReturn);
+            return TRUE;
+        }
+
+        // --- passwords (distribution events)
+        case 0x1ED: // (mode, -> a, -> b, -> c) (Black 0x02166d30, event 0x02166e51): the word-entry app for a secret
+        {           // password (Castelia, the Gear Station, Icirrus); c = 0 before it opens. Ours has no such app:
+            // not shown, so c stays 0 - Black's "didn't enter one" (the scripts then say you don't remember it)
+            u16 c;
+            BwFlex(Read16());
+            Read16();
+            Read16();
+            c = Read16();
+            BwVarSet(c, 0);
+            break;
+        }
+
+        // --- distributions: the Mystery Gift deliveryman (global 10395-10399) and the Dream Remnants of the
+        // Pokémon Global Link (10390-10394). This game receives neither, so their records are empty.
+        case 0x1EE: // (mode, -> out) (Black 0x021b6bdc): the deliveryman's 12 gift records (0x0200a300); with none,
+        {           // the first gift's kind is 0 (0x021b7864), equal to entry 0 of 0x021d9970 (0), so the handler goes on
+            u16 mode = BwFlex(Read16()), dest = Read16(), uid = 0;
+            if (mode == 0)
+                BwVarSet(dest, 0);                                   // a gift waiting: kind != 0
+            else if (mode == 5)
+                BwVarSet(dest, BwFindObjCode(BW_OBJ_DELIVERYMAN, FALSE, &uid) ? uid : 0);   // 0x021b6de4
+            else if (mode == 6)
+                BwVarSet(dest, BwFindObjCode(BW_OBJ_DELIVERYMAN, TRUE, &uid));           // 0x021b6e0c: he's on the field
+            // modes 1-4 and 7 hand over the gift found: the scripts only reach them when mode 0 said there is one
+            break;
+        }
+        case 0x1EF: // (mode, -> out) (Black 0x0215e1c0): the Dream Remnants, save block 35's 20 slots, n = those in use;
+        {           // ours has none (n = 0)
+            u16 mode = BwFlex(Read16()), dest = Read16();
+            if (mode == 0 || mode == 1)
+                BwVarSet(dest, 0);   // 0: n > 0; 1: 0x021b76f8(...) < n (unverified: that it can't be negative)
+            // modes 2-5 give the remnants out: only reached when mode 0 said there are some
+            break;
+        }
+
+        // --- Nintendo Wi-Fi Connection and the wireless: this game has no connection, so these behave as
+        // Black does with its comms idle and no Wi-Fi data. Black's online apps (they connect inside the app
+        // and fail there with its own error screens) are not run; the scripts carry on as when they close.
+        case 0x13A: BwVarSet(Read16(), 0); break;       // (Black 0x021b4bec -> 0x021896f4): the comm state; idle, no network (0x0200fb24 = 0) -> 0
+        case 0x15F: BwVarSet(Read16(), 0); break;       // (Black 0x021b4c14 -> 0x02009ce4): Wi-Fi connection data present: none -> 0
+        case 0x161: case 0x162: case 0x166: break;      // Wi-Fi Club / GTS / GTS Negotiations apps (Black 0x021b4c54, 0x021b4c98, 0x021b4cdc -> 0x020124ac)
+        case 0x164: BwFlex(Read16()); BwFlex(Read16()); break;   // Random Matchup app (Black 0x0215cc4c)
+        case 0x165: BwFlex(Read16()); break;                     // Battle Videos / Musical Photos app (Black 0x0215cce8)
+        case 0xC3: break;                               // MapChangeUnionRoom (Black 0x021afecc -> event 0x021850a8): no Union Room here
+
         default:
             BW_TRACE("[bw] skip %x at %u", op, f->pc - 2);
             SkipParams(op);
@@ -3108,7 +4354,7 @@ void Script_BwScriptInit(struct ScriptContext *ctx)
             if (++rounds > 1000)
             {
 #ifdef PLATFORM_WEB
-                emscripten_log(1, "[bw] on-load script runaway: zone %d depth %d pc %u wait %d", sVm.zone, sVm.depth,
+                emscripten_log(1, "[ref] runaway on-load script: zone %d depth %d pc %u wait %d", sVm.zone, sVm.depth,
                     sVm.depth ? Top()->pc : 0, sVm.wait);
 #endif
                 sVm.depth = 0;
@@ -3154,12 +4400,13 @@ void BwScript_OnEnterMap(void)
         memset(sDynActors, 0, sizeof(sDynActors));
         memset(sMoveOwner, 0, sizeof(sMoveOwner));
         sCompanionsSpawned = FALSE;
+        sBwMovedCount = 0;          // 0x1EA / 0x1EB's moves: Black reloads the zone's records
     }
     if (GetRegionForSectionId(gMapHeader.regionMapSectionId) != REGION_UNOVA)
         memset(sCompanions, 0, sizeof(sCompanions));   // ActorNew's actors belong to the map they were added on
-    Web3D_EventCamera(0, 0, 0, 0, 0, 0, 0, 1);
     if (GetRegionForSectionId(gMapHeader.regionMapSectionId) != REGION_UNOVA)
         return;
+    BwMusicalInit();   // Black sets up its Musical save block with a new game (0x0200a544); older saves here
     // saves from before the start flags came from Black's new-game script hid characters Black shows
     // (Cheren and Bianca at the lab - which stopped the story there - Juniper in her lab...): once,
     // if the story hasn't reached the lab yet, put the flags the way Black's new game has them
@@ -3186,5 +4433,6 @@ void BwScript_OnEnterMap(void)
         FlagSet(FLAG_UNOVA_START + sBwStartFlags[i]);
     for (i = 0; i < ARRAY_COUNT(sBwStartVars); i++)
         BwVarSet(sBwStartVars[i][0], sBwStartVars[i][1]);
+    memset(&gPokemonStoragePtr->unova, 0, sizeof(gPokemonStoragePtr->unova));   // Day Care / trade piece: a new game's
     FlagSet(FLAG_UNOVA_INITIALIZED);
 }

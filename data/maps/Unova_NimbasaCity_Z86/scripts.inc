@@ -142,12 +142,38 @@ Unova_NimbasaCity_Z86_EventScript_Npc11::
 	end
 
 Unova_NimbasaCity_Z86_EventScript_Npc12::
-	bwscript 86, 5342
+	trainerbattle_double TRAINER_BW_JOE_ROSS_342, Unova_NimbasaCity_Z86_EventScript_Npc12_Intro, Unova_NimbasaCity_Z86_EventScript_Npc12_Defeat, Unova_NimbasaCity_Z86_EventScript_Npc12_NotEnough
+	msgbox Unova_NimbasaCity_Z86_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova_NimbasaCity_Z86_EventScript_Npc12_Intro:
+	.string "Whoosh! Whoosh!\nI can fight like that!$"
+
+Unova_NimbasaCity_Z86_EventScript_Npc12_Defeat:
+	.string "Joe: Fffffft...\nFffffft, fffffft... The ball needs air.\pRoss: Faaaault!\nI missed a serve!$"
+
+Unova_NimbasaCity_Z86_EventScript_Npc12_Post:
+	.string "They can keep moving\nfor such a long time.\pSmashers are really great!$"
+
+Unova_NimbasaCity_Z86_EventScript_Npc12_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova_NimbasaCity_Z86_EventScript_Npc13::
-	bwscript 86, 5352
+	trainerbattle_double TRAINER_BW_AI_CIEL_352, Unova_NimbasaCity_Z86_EventScript_Npc13_Intro, Unova_NimbasaCity_Z86_EventScript_Npc13_Defeat, Unova_NimbasaCity_Z86_EventScript_Npc13_NotEnough
+	msgbox Unova_NimbasaCity_Z86_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_NimbasaCity_Z86_EventScript_Npc13_Intro:
+	.string "I love to watch professionals play!\nYaaaay! I won't lose, either!$"
+
+Unova_NimbasaCity_Z86_EventScript_Npc13_Defeat:
+	.string "Ai: What?\nDid we lose...?\pCiel: Ouch... I knew watching a game and\nplaying it are different!$"
+
+Unova_NimbasaCity_Z86_EventScript_Npc13_Post:
+	.string "Watching a professional game\nmakes me strangely confident!$"
+
+Unova_NimbasaCity_Z86_EventScript_Npc13_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z86_OnLoad_1:
 	bwscript_init 86, 1

@@ -98,7 +98,7 @@
       "y": 19,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 1,
+      "movement_range_x": 6,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
@@ -125,21 +125,21 @@
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_NIMBASA_CITY_Z79",
-      "dest_warp_id": "4"
+      "dest_warp_id": "3"
     },
     {
       "x": 16,
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_NIMBASA_CITY_Z79",
-      "dest_warp_id": "4"
+      "dest_warp_id": "3"
     },
     {
       "x": 17,
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_NIMBASA_CITY_Z79",
-      "dest_warp_id": "4"
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],

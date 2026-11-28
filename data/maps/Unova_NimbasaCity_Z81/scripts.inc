@@ -67,8 +67,21 @@ Unova_NimbasaCity_Z81_EventScript_Npc3_NotEnough:
 	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z81_EventScript_Npc4::
-	bwscript 81, 5351
+	trainerbattle_double TRAINER_BW_CAM_ABBY_351, Unova_NimbasaCity_Z81_EventScript_Npc4_Intro, Unova_NimbasaCity_Z81_EventScript_Npc4_Defeat, Unova_NimbasaCity_Z81_EventScript_Npc4_NotEnough
+	msgbox Unova_NimbasaCity_Z81_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_NimbasaCity_Z81_EventScript_Npc4_Intro:
+	.string "I mainly play on offense.\nMy friend is mainly defense.\pI will show you the teamwork\nof football fans!$"
+
+Unova_NimbasaCity_Z81_EventScript_Npc4_Defeat:
+	.string "Cam: The teamwork of your Pokémon\nis outstanding!\pAbby: I'm super impressed!$"
+
+Unova_NimbasaCity_Z81_EventScript_Npc4_Post:
+	.string "If what you want to do is different\nfrom what your partner wants to do,\lit's hard to win a Double Battle!$"
+
+Unova_NimbasaCity_Z81_EventScript_Npc4_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z81_EventScript_Npc5::
 	trainerbattle_single TRAINER_BW_DAN_332, Unova_NimbasaCity_Z81_EventScript_Npc5_Intro, Unova_NimbasaCity_Z81_EventScript_Npc5_Defeat
@@ -173,8 +186,21 @@ Unova_NimbasaCity_Z81_EventScript_Npc22::
 	end
 
 Unova_NimbasaCity_Z81_EventScript_Npc23::
-	bwscript 81, 5340
+	trainerbattle_double TRAINER_BW_HAWK_DAR_340, Unova_NimbasaCity_Z81_EventScript_Npc23_Intro, Unova_NimbasaCity_Z81_EventScript_Npc23_Defeat, Unova_NimbasaCity_Z81_EventScript_Npc23_NotEnough
+	msgbox Unova_NimbasaCity_Z81_EventScript_Npc23_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_NimbasaCity_Z81_EventScript_Npc23_Intro:
+	.string "The bond of football fans\nis stronger than any tackle!$"
+
+Unova_NimbasaCity_Z81_EventScript_Npc23_Defeat:
+	.string "Hawk: The bond between you and\nyour Pokémon is strong, too!\pDar: This feeling will go well past\nthe goal line...$"
+
+Unova_NimbasaCity_Z81_EventScript_Npc23_Post:
+	.string "Football is knockdown amazing, because\nyou can feel the excitement, the bond\lbetween players and the crowd!$"
+
+Unova_NimbasaCity_Z81_EventScript_Npc23_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z81_EventScript_Npc24::
 	trainerbattle_double TRAINER_BW_CAM_ABBY_351, Unova_NimbasaCity_Z81_EventScript_Npc24_Intro, Unova_NimbasaCity_Z81_EventScript_Npc24_Defeat, Unova_NimbasaCity_Z81_EventScript_Npc24_NotEnough

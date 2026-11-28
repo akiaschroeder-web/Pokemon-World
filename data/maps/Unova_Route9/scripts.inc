@@ -86,8 +86,21 @@ Unova_Route9_EventScript_Npc4_Post:
 	.string "Bah! I haven't fallen so low\nthat I would steal somebody's Pokémon\llike Team Plasma!$"
 
 Unova_Route9_EventScript_Npc5::
-	bwscript 348, 5157
+	trainerbattle_double TRAINER_BW_JIM_CAS_157, Unova_Route9_EventScript_Npc5_Intro, Unova_Route9_EventScript_Npc5_Defeat, Unova_Route9_EventScript_Npc5_NotEnough
+	msgbox Unova_Route9_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_Route9_EventScript_Npc5_Intro:
+	.string "Hey, hey, what have we here, boys?\pYou have good Pokémon.\nLet me see!$"
+
+Unova_Route9_EventScript_Npc5_Defeat:
+	.string "Jim: G-good Pokémon.\nTo be honest, they are dazzling!\pCas: WHAT?\nHow could bad men like us lose...?$"
+
+Unova_Route9_EventScript_Npc5_Post:
+	.string "There are good Pokémon,\nbut there are no bad Pokémon.\pEverything is up to the Trainer.\nThat's what I think!$"
+
+Unova_Route9_EventScript_Npc5_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_Route9_EventScript_Npc6::
 	finditem ITEM_HP_UP, 1

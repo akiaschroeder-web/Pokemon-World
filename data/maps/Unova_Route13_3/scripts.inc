@@ -20,8 +20,21 @@ Unova_Route13_3_EventScript_Npc8_NotEnough:
 	.string "You need two Pokémon to battle us!$"
 
 Unova_Route13_3_EventScript_Npc9::
-	bwscript 370, 5449
+	trainerbattle_double TRAINER_BW_EMY_LIN_449, Unova_Route13_3_EventScript_Npc9_Intro, Unova_Route13_3_EventScript_Npc9_Defeat, Unova_Route13_3_EventScript_Npc9_NotEnough
+	msgbox Unova_Route13_3_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova_Route13_3_EventScript_Npc9_Intro:
+	.string "Our Pokémon make a nice matchup!$"
+
+Unova_Route13_3_EventScript_Npc9_Defeat:
+	.string "Emy: No, I can't believe it!\nHow come you're so strong?\pLin: Our team is the best in the whole\nworld ever! How did you beat us?$"
+
+Unova_Route13_3_EventScript_Npc9_Post:
+	.string "If Pokémon are good friends,\nthey will be filled with power!$"
+
+Unova_Route13_3_EventScript_Npc9_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova_Route13_3_EventScript_Npc10::
 	trainerbattle_single TRAINER_BW_YAN_425, Unova_Route13_3_EventScript_Npc10_Intro, Unova_Route13_3_EventScript_Npc10_Defeat
