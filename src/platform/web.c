@@ -422,3 +422,28 @@ bool8 SiiRtcSetTime(struct SiiRtcInfo *rtc) { return TRUE; }
 bool8 SiiRtcSetAlarm(struct SiiRtcInfo *rtc) { return TRUE; }
 
 #endif // PLATFORM_WEB
+
+// assertf / fatal_assertf in the browser (include/assertf.h): the message goes to the console
+#include <stdarg.h>
+#include <stdio.h>
+
+void Web_AssertLog(const char *fmt, ...)
+{
+    char buf[256];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    emscripten_log(EM_LOG_CONSOLE | EM_LOG_ERROR, "[assert] %s", buf);
+}
+
+_Noreturn void Web_FatalLog(const char *fmt, ...)
+{
+    char buf[256];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    emscripten_log(EM_LOG_CONSOLE | EM_LOG_ERROR, "[fatal] %s", buf);
+    __builtin_trap();
+}

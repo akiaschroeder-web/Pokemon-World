@@ -22,6 +22,7 @@
 
 #include "global.h"
 #include "bw_script.h"
+#include "bw_rail.h"   // piece "Black's rail system"
 #include "battle.h"
 #include "battle_setup.h"
 #include "load_save.h"
@@ -543,6 +544,8 @@ static void StartMovement(u16 actor, const u8 *list, u32 limit)
     u8 *moves = localId ? MoveListFor(localId) : sMoveLists[BW_MOVE_SLOTS - 1];
     u8 facing = DIR_SOUTH;               // tracked through the list: 0x65 hops the way the actor faces then
     struct ObjectEvent *obj = ActorObject(actor);
+    if (obj && BwRail_StartMoveList(obj, list, limit))   // on a rail: Black's rail code table (src/bw_rail.c)
+        return;
     if (obj && obj->facingDirection >= DIR_SOUTH && obj->facingDirection <= DIR_EAST)
         facing = obj->facingDirection;
     while (limit >= 4 && n < 63)
@@ -1852,7 +1855,7 @@ static bool32 Waiting(void)
         }
         break;
     case BW_WAIT_MOVEMENT:
-        if (!ScriptMovement_IsAllObjectMovementFinished())
+        if (!ScriptMovement_IsAllObjectMovementFinished() || BwRail_MovesBusy())   // rail actors: src/bw_rail.c
             return TRUE;
         break;
     case BW_WAIT_YESNO:
@@ -2776,6 +2779,38 @@ again:
                 dir = BwFlex(Read16());
                 SetActorPos(actor, x, z, dir, TRUE);
             }
+            break;
+        }
+        case 0x71: // PlayerGetRailPos (Black 0x021b2070 -> 0x021b83fc): -> line, -> front, -> side from the left edge
+        case 0x72: // ActorGetRailPos (Black 0x021b20b0): actor, the same
+        {
+            struct ObjectEvent *o = (op == 0x72) ? ActorObject(Read16()) : &gObjectEvents[gPlayerAvatar.objectEventId];
+            u16 vl = Read16(), vf = Read16(), vx = Read16(), l, fr, x;
+            if (o && BwRail_GetObjectRailPos(o, &l, &fr, &x))
+            {
+                BwVarSet(vl, l);
+                BwVarSet(vf, fr);
+                BwVarSet(vx, x);
+            }
+            break;
+        }
+        case 0x7A: // ActorPlayRailSlipdown (Black 0x021b2104 -> 0x021c474c, overlay 63 0x021f36c0): actor; waits
+        {
+            struct ObjectEvent *o = ActorObject(BwFlex(Read16()));
+            if (o)
+            {
+                BwRail_StartSlipdown(o);
+                sVm.wait = BW_WAIT_MOVEMENT;
+            }
+            break;
+        }
+        case 0x7C: // PlayerSetRailPos (Black 0x021b2154 -> 0x021b8484): line, front, side from the left edge
+        case 0x7D: // ActorSetRailPos (Black 0x021b21ac): actor, the same
+        {
+            struct ObjectEvent *o = (op == 0x7D) ? ActorObject(Read16()) : &gObjectEvents[gPlayerAvatar.objectEventId];
+            u16 l = BwFlex(Read16()), fr = BwFlex(Read16()), x = BwFlex(Read16());
+            if (o)
+                BwRail_SetObjectRailPos(o, l, fr, x);
             break;
         }
         case 0x7B: // ActorJumpToGPos: actor, x, y, z
@@ -4435,4 +4470,54 @@ void BwScript_OnEnterMap(void)
         BwVarSet(sBwStartVars[i][0], sBwStartVars[i][1]);
     memset(&gPokemonStoragePtr->unova, 0, sizeof(gPokemonStoragePtr->unova));   // Day Care / trade piece: a new game's
     FlagSet(FLAG_UNOVA_INITIALIZED);
+}
+
+// ---- piece "Black's rail system": what src/bw_rail.c needs from the interpreter ----------------
+
+u16 BwScript_CurrentZone(void)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    return m ? m->zone : 0xFFFF;
+}
+
+void BwScript_ZoneOrigin(s16 *x, s16 *y)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    *x = m ? m->x : 0;
+    *y = m ? m->y : 0;
+}
+
+u8 BwScript_LocalIdOfActor(u16 actor)
+{
+    return LocalIdOf(actor);
+}
+
+s32 BwScript_WarpEventOf(u16 bwWarp)
+{
+    const struct BwMapEvents *ev = BwMapEventsHere();
+    if (!ev || !ev->warp || bwWarp >= ev->warpCount || ev->warp[bwWarp][0] == 0xFF)
+        return -1;
+    return ev->warp[bwWarp][0];
+}
+
+s32 BwScript_BwWarpOfEvent(s32 warpEvent)
+{
+    const struct BwMapEvents *ev = BwMapEventsHere();
+    u32 i;
+    if (!ev || !ev->warp || warpEvent < 0)
+        return -1;
+    for (i = 0; i < ev->warpCount; i++)
+        if (ev->warp[i][0] != 0xFF && warpEvent >= ev->warp[i][0] && warpEvent < ev->warp[i][0] + ev->warp[i][1])
+            return i;
+    return -1;
+}
+
+u16 BwScript_Song(u16 bwSound)
+{
+    return BwSong(bwSound);
+}
+
+u16 BwScript_VarGet(u16 id)
+{
+    return BwVarGet(id);
 }

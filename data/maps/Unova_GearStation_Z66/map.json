@@ -80,7 +80,71 @@
       "flag": "0x22CE"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 25,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z67",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z68",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z69",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z70",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z71",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z72",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z73",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z74",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_GEAR_STATION_Z66",
+      "dest_warp_id": "8"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

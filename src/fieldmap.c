@@ -198,6 +198,9 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     const struct MapConnection *connection;
     const struct MapHeader *cMap;
 
+    // Pokémon World: a map without connections has none (the last map's flags stayed set: the camera
+    // can leave such a map on Black's rails, src/bw_rail.c, and CameraMove then found no connection)
+    sMapConnectionFlags = sDummyConnectionFlags;
     if (!mapHeader->connections)
         return;
 

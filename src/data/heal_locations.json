@@ -823,6 +823,16 @@
       "respawn_y": 12
     },
     {
+      "id": "HEAL_LOCATION_UNOVA_CASTELIA_CITY",
+      "map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "x": 63,
+      "y": 64,
+      "respawn_map": "MAP_UNOVA_CASTELIA_CITY_Z41",
+      "respawn_npc": "6",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
       "id": "HEAL_LOCATION_UNOVA_NIMBASA_CITY",
       "map": "MAP_UNOVA_NIMBASA_CITY",
       "x": 22,

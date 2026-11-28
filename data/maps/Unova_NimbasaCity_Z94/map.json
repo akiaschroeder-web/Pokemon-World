@@ -67,21 +67,21 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_NIMBASA_CITY",
-      "dest_warp_id": "19"
+      "dest_warp_id": "20"
     },
     {
       "x": 7,
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_NIMBASA_CITY",
-      "dest_warp_id": "19"
+      "dest_warp_id": "20"
     },
     {
       "x": 8,
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_NIMBASA_CITY",
-      "dest_warp_id": "19"
+      "dest_warp_id": "20"
     }
   ],
   "coord_events": [],

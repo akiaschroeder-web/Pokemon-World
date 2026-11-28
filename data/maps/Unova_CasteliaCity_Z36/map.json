@@ -54,7 +54,15 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 31,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "8"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

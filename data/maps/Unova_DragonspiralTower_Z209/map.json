@@ -28,7 +28,22 @@
       "flag": "0x24FD"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 30,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_DRAGONSPIRAL_TOWER_Z208",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 1,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_DRAGONSPIRAL_TOWER_Z210",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

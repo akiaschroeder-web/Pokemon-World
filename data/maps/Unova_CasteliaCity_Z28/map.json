@@ -29,6 +29,32 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ52",
+      "x": 60,
+      "y": 75,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_CasteliaCity_Z28_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ52",
+      "x": 72,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_CasteliaCity_Z28_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ52",
       "x": 18,
       "y": 41,
       "elevation": 3,
@@ -38,6 +64,71 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova_CasteliaCity_Z28_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ52",
+      "x": 69,
+      "y": 68,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_CasteliaCity_Z28_EventScript_Npc4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ53",
+      "x": 77,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_CasteliaCity_Z28_EventScript_Npc5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ53",
+      "x": 57,
+      "y": 71,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_CasteliaCity_Z28_EventScript_Npc6",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ53",
+      "x": 32,
+      "y": 67,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_CasteliaCity_Z28_EventScript_Npc7",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ53",
+      "x": 32,
+      "y": 73,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_CasteliaCity_Z28_EventScript_Npc8",
       "flag": "0"
     },
     {
@@ -67,7 +158,148 @@
       "flag": "0x2281"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 63,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z34",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z40",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 50,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z33",
+      "dest_warp_id": "13"
+    },
+    {
+      "x": 63,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z39",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 52,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z38",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 31,
+      "y": 60,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z35",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 25,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z37",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z31",
+      "dest_warp_id": "14"
+    },
+    {
+      "x": 14,
+      "y": 34,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z36",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_BRIDGE_GATE_Z252",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 63,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z41",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z44",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z42",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 55,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z34",
+      "dest_warp_id": "26"
+    },
+    {
+      "x": 63,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z40",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 47,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z33",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z39",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 47,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z38",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z35",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z37",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

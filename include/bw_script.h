@@ -14,6 +14,14 @@ extern bool8 gBwIntroDemoPending;   // a new Unova game: fly over Nuvema Town fi
 extern bool8 gBwRefTrace;           // the harness: log every command for comparison with real Black
 u16 BwSeasonMusic(u16 song);                       // a Unova song -> this season's version                    // before a map's transition scripts
 bool32 BwFlagGet(u16 flag);
+// for Black's rails (src/bw_rail.c)
+u16 BwScript_CurrentZone(void);                    // 0xFFFF: not a Unova map
+void BwScript_ZoneOrigin(s16 *x, s16 *y);          // the map's tile (0, 0) in Black's matrix tiles
+u8 BwScript_LocalIdOfActor(u16 actor);             // our local id of Black's actor (0: none)
+s32 BwScript_WarpEventOf(u16 bwWarp);              // our first warp event for Black's warp (-1: none)
+s32 BwScript_BwWarpOfEvent(s32 warpEvent);         // Black's warp an event of ours belongs to (-1)
+u16 BwScript_Song(u16 bwSound);                    // our song for Black's sound id (0: none)
+u16 BwScript_VarGet(u16 id);
 u32 BwMapReplaceBits(void);                        // MapReplace ids that are on (bit n = id n)
 
 #endif // GUARD_BW_SCRIPT_H

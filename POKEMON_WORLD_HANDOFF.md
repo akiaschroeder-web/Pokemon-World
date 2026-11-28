@@ -135,9 +135,19 @@ sprite chosen at setup.
   Now: 5.7% of 4394 steps land on blocked tiles (mostly by design: exits, counters); wrong direction
   orders give 18-43%, so the rules are right. BW's 0x241 makes Cheren (actor 250) and Bianca (240)
   companions that walk with you out of Nuvema into Route 1's first scene (`AddCompanion`).
-- **Rails:** NPCs on BW's rails are placed from the rail geometry (`bw/rails.py`: a/0/7/9 files, BW's
-  zone -> rail table in ARM9, a/1/0/9 rail headers; format from CTRMapV). Rails span a whole city, so a
-  rail NPC goes on whichever map of the matrix holds its tile. The player still walks the grid.
+- **Rails** (`src/bw_rail.c`, data `src/data/bw_rails.h` from `bw/rails.py`): Black's free-movement paths
+  (Castelia, Skyarrow/Village Bridge, Victory Road, Dragonspiral/Celestial Tower, Gear Station, Abyssal
+  Ruins, League, Icirrus, Opelucid) ported from Black's own code: location -> world in Black's fixed point
+  (curves, side offsets, the rail's own height), tile-by-tile steps along lines and across points, the
+  rail tilemaps' collision, ledges, forced tiles and encounters, the player's rail controller (walk 8
+  ticks, run 4, turn 2, bump 16), the rail movement-code table for script moves, rail NPC move types,
+  rail warps (doors, step warps, Black's entry offsets across wide warps, the step out on arrival),
+  rail BG events and triggers, the grid <-> rail switch on behaviour 0xA3 tiles, the slip-down (0x7A),
+  0x71/0x72/0x7C/0x7D, the rail camera's 20 types and Castelia's camera area (`web3d.c` has the camera's
+  mode 2, an absolute eye). The 2D camera follows the player pixel by pixel there
+  (`MoveFieldCameraByPixels`); sprites on a rail stand at the rail's height (Web3DSprite.worldY). Rail
+  warps are ordinary warp events at the rail spot's tile (no warp behaviour); the rail position is the
+  table's. Where the player stands on a rail is saved in SaveBlock3 (`unovaRail`).
 - **Sounds:** BW's sound effects and fanfares that its scripts play are converted with the music
   (`SEQ_SE_*` on the SE2 player); SEPlay/SEWait/SEStop/MEPlay use them.
 - **3D cutscenes** (Call3DDemo, `bw/demos.py`): BW's demo models and animations from a/1/6/0 - joints

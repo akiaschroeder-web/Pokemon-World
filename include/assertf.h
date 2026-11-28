@@ -91,7 +91,14 @@
 
 #define _FATALASSERTF_FMT(cond, fmt, ...) do { if (!(cond)) _FATALASSERTF_HANDLE("%s:%d: " fmt, __FILE__, __LINE__ __VA_OPT__(,) __VA_ARGS__); } while (0)
 
-#if RELEASE
+#if defined(PLATFORM_WEB)
+// Pokémon World (web build): __builtin_return_address aborts in the browser - log the message to
+// the console instead (src/platform/web.c); a fatal one stops the game after logging
+void Web_AssertLog(const char *fmt, ...);
+_Noreturn void Web_FatalLog(const char *fmt, ...);
+#define _ASSERTF_HANDLE(fmt, ...) Web_AssertLog(fmt, __VA_ARGS__)
+#define _FATALASSERTF_HANDLE(fmt, ...) Web_FatalLog(fmt, __VA_ARGS__)
+#elif RELEASE
 #define _ASSERTF_HANDLE(...) (void)0
 #define _FATALASSERTF_HANDLE(fmt, ...) FatalfCrashScreen(__builtin_return_address(0), fmt, __VA_ARGS__)
 #elif TESTING

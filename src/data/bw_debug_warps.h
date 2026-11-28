@@ -5,6 +5,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpUnova[] =
     { COMPOUND_STRING("Accumula Town"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_ACCUMULA_TOWN) },
     { COMPOUND_STRING("Striaton City"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_STRIATON_CITY) },
     { COMPOUND_STRING("Nacrene City"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_NACRENE_CITY) },
+    { COMPOUND_STRING("Castelia City"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_CASTELIA_CITY) },
     { COMPOUND_STRING("Nimbasa City"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_NIMBASA_CITY) },
     { COMPOUND_STRING("Driftveil City"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_DRIFTVEIL_CITY) },
     { COMPOUND_STRING("Mistralton City"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_MISTRALTON_CITY) },

@@ -23,6 +23,7 @@ void ResetFieldCamera(void);
 void ResetCameraUpdateInfo(void);
 u32 InitCameraUpdateCallback(u8 trackedSpriteId);
 void CameraUpdate(void);
+void MoveFieldCameraByPixels(s32 dx, s32 dy);   // Pokémon World: Black's rails (src/bw_rail.c)
 void CameraUpdateNoObjectRefresh(void);
 void SetCameraPanningCallback(void (*callback)(void));
 void SetCameraPanning(s16 horizontal, s16 vertical);

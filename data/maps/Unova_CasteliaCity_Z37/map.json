@@ -54,7 +54,64 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 14,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "19"
+    },
+    {
+      "x": 15,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 16,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 17,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 18,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 19,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 20,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 21,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z28",
+      "dest_warp_id": "6"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

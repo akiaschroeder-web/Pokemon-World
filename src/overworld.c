@@ -1,5 +1,6 @@
 #include "global.h"
 #include "bw_script.h"
+#include "bw_rail.h"   // Pokémon World: Black's rails
 #include "platform/web3d.h"
 #include "overworld.h"
 #include "regions.h"
@@ -1689,7 +1690,18 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     CancelSignPostMessageBox(&inputStruct);
     if (!ArePlayerFieldControlsLocked())
     {
-        if (ProcessPlayerFieldInput(&inputStruct) == 1)
+        if (BwRail_PlayerOnRail())    // Pokémon World: on one of Black's rails (src/bw_rail.c)
+        {
+            if (BwRail_PlayerInput(&inputStruct, newKeys, heldKeys))
+            {
+                LockPlayerFieldControls();
+                HideMapNamePopUpWindow();
+            }
+        }
+        else if (BwRail_GridInput(&inputStruct))
+        {
+        }
+        else if (ProcessPlayerFieldInput(&inputStruct) == 1)
         {
             LockPlayerFieldControls();
             HideMapNamePopUpWindow();
@@ -1699,6 +1711,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
             PlayerStep(inputStruct.dpadDirection, newKeys, heldKeys);
         }
     }
+    BwRail_Frame();
     // If stop running but keep holding B -> fix follower frame.
     if (PlayerHasFollowerNPC() && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT) && IsPlayerStandingStill())
         ObjectEventSetHeldMovement(&gObjectEvents[GetFollowerNPCObjectId()], GetFaceDirectionAnimNum(gObjectEvents[GetFollowerNPCObjectId()].facingDirection));
@@ -2376,6 +2389,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
     case 3:
         InitObjectEventsLocal();
         SetCameraToTrackPlayer();
+        BwRail_OnFieldReady(TRUE);   // Pokémon World: arriving on one of Black's rails
         (*state)++;
         break;
     case 4:
@@ -2440,12 +2454,14 @@ static bool32 ReturnToFieldLocal(u8 *state)
         ResetMirageTowerAndSaveBlockPtrs();
         ResetScreenForMapLoad();
         ResumeMap(FALSE);
+        BwRail_RestoreCamera();      // Pokémon World: Black's rails (the camera between tiles)
         InitObjectEventsReturnToField();
         if (gFieldCallback == FieldCallback_UseFly)
             RemoveFollowingPokemon();
         else
             UpdateFollowingPokemon();
         SetCameraToTrackPlayer();
+        BwRail_OnFieldReady(FALSE);
         (*state)++;
         break;
     case 1:

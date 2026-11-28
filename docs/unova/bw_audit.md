@@ -107,9 +107,9 @@ Script files scanned: 472 (zone and global); instructions on every branch: 76801
 | 077 | PlayerTurnByTrigger | 8 | 1 | 021B1E81 | written |  |
 | 078 | PlayerGetExState | 17 | 13 | 021B1F61 | written |  |
 | 079 | ActorGetUserParam | 2 | 1 | 021B19E1 | missing |  |
-| 07A | ActorPlayRailSlipdown | 1 | 1 | 021B2105 | missing |  |
+| 07A | ActorPlayRailSlipdown | 1 | 1 | 021B2105 | written | src/bw_rail.c (rail piece): overlay 63 0x021f36c0 ported; its line-vs-rail search 0x021b7a84 approximated |
 | 07B | ActorJumpToGPos | 1 | 1 | 021B1FB9 | written |  |
-| 07C | PlayerSetRailPos | 2 | 1 | 021B2155 | missing |  |
+| 07C | PlayerSetRailPos | 2 | 1 | 021B2155 | checked | src/bw_rail.c (rail piece): 0x021b8484 + 0x0219e2c0 |
 | 07E | ActorPlayTeleportSeq | 1 | 1 | 021B2219 | missing |  |
 | 07F | TrainerEyeGetTrainerID | 6 | 1 | 021AE9F1 | missing |  |
 | 080 | TrainerEyeEventInit | 5 | 1 | 021AE949 | missing |  |

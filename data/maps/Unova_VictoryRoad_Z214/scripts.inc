@@ -18,6 +18,10 @@ Unova_VictoryRoad_Z214_EventScript_Npc3::
 	finditem ITEM_NUGGET, 1
 	end
 
+Unova_VictoryRoad_Z214_EventScript_Npc4::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
 Unova_VictoryRoad_Z214_EventScript_Npc5::
 	bwscript 214, 2
 	end
@@ -28,6 +32,10 @@ Unova_VictoryRoad_Z214_EventScript_Npc6::
 
 Unova_VictoryRoad_Z214_EventScript_Npc7::
 	bwscript 214, 5
+	end
+
+Unova_VictoryRoad_Z214_EventScript_Npc8::
+	finditem ITEM_TM12, 1
 	end
 
 Unova_VictoryRoad_Z214_EventScript_Npc9::

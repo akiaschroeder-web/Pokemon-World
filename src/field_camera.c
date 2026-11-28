@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bw_rail.h"
 #include "berry.h"
 #include "bike.h"
 #include "field_camera.h"
@@ -420,6 +421,40 @@ void CameraUpdateNoObjectRefresh(void)
     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
 }
 
+// Pokémon World: Black's rails (src/bw_rail.c). On a rail the player moves off the tile grid, so the
+// camera follows it pixel by pixel. Its pixel position is kept the way the tile moves below keep it:
+// pos * 16 + x, less a tile while x > 0 (the move onto pos already made), plus one while x < 0.
+void MoveFieldCameraByPixels(s32 dx, s32 dy)
+{
+    s32 ax = gSaveBlock1Ptr->pos.x * 16 + gFieldCamera.x - (gFieldCamera.x > 0 ? 16 : 0) + (gFieldCamera.x < 0 ? 16 : 0) + dx;
+    s32 ay = gSaveBlock1Ptr->pos.y * 16 + gFieldCamera.y - (gFieldCamera.y > 0 ? 16 : 0) + (gFieldCamera.y < 0 ? 16 : 0) + dy;
+    s32 tx = (ax >> 4) + ((ax & 15) ? 1 : 0), ty = (ay >> 4) + ((ay & 15) ? 1 : 0);
+    s32 mx = tx - gSaveBlock1Ptr->pos.x, my = ty - gSaveBlock1Ptr->pos.y;
+    if (mx > 2 || mx < -2 || my > 2 || my < -2)
+    {
+        // a jump (the field set up anew somewhere else): move there and draw the whole view
+        CameraMove(mx, my);
+        UpdateObjectEventsForCameraUpdate(mx, my);
+        DrawWholeMapView();
+        mx = my = 0;
+    }
+    while (mx || my)
+    {
+        s32 sx = mx > 0 ? 1 : mx < 0 ? -1 : 0, sy = my > 0 ? 1 : my < 0 ? -1 : 0;
+        CameraMove(sx, sy);
+        UpdateObjectEventsForCameraUpdate(sx, sy);
+        AddCameraTileOffset(&sFieldCameraOffset, sx * 2, sy * 2);
+        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, sx * 2, sy * 2);
+        mx -= sx;
+        my -= sy;
+    }
+    gFieldCamera.x = ax & 15;
+    gFieldCamera.y = ay & 15;
+    AddCameraPixelOffset(&sFieldCameraOffset, dx, dy);
+    gTotalCameraPixelOffsetX -= dx;
+    gTotalCameraPixelOffsetY -= dy;
+}
+
 void CameraUpdate(void)
 {
     int deltaX;
@@ -431,6 +466,11 @@ void CameraUpdate(void)
 
     if (gFieldCamera.callback != NULL)
         gFieldCamera.callback(&gFieldCamera);
+    if (BwRail_CameraFree())    // Pokémon World: on one of Black's rails
+    {
+        MoveFieldCameraByPixels(gFieldCamera.movementSpeedX, gFieldCamera.movementSpeedY);
+        return;
+    }
     movementSpeedX = gFieldCamera.movementSpeedX;
     movementSpeedY = gFieldCamera.movementSpeedY;
     deltaX = 0;

@@ -296,6 +296,15 @@ struct SaveBlock3
     u8 unovaMusicalFans[10][4];
     u8 unovaCGear;                     // Black's save block 32, byte +39: the C-Gear obtained (0x19B)
     u8 unovaCGearPower;                // the C-Gear's power (Black's game data 0x02012158; 0x19B)
+    // Pokémon World: where the player stands on one of Black's rails (src/bw_rail.c; Black keeps
+    // it in its player state +16 with the rail mode byte at +27, 0x021857c0)
+    struct UnovaRailSave
+    {
+        u8 active, kind, key, facing;
+        u16 map, index;
+        s16 side;
+        u16 front;
+    } unovaRail;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

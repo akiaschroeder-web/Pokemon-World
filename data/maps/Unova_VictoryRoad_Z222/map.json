@@ -16,11 +16,18 @@
   "object_events": [],
   "warp_events": [
     {
+      "x": 18,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "12"
+    },
+    {
       "x": 10,
       "y": 3,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z223",
-      "dest_warp_id": "1"
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

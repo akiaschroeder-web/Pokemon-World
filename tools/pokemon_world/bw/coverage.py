@@ -223,6 +223,35 @@ class Ctx:
                 return m, tx - x, ty - y
         return None
 
+    def rail_entry(self, kind, zid, index):
+        """Is Black's rail entity in src/data/bw_rails.h (kind Warps / Bgs / Triggers / Npcs)?"""
+        if not hasattr(self, '_rail_tab'):
+            import re
+            self._rail_tab = set()
+            try:
+                src = open('src/data/bw_rails.h', encoding='utf-8').read()
+            except OSError:
+                src = ''
+            for k, z, body in re.findall(r'sBwRail(Warps|Bgs|Triggers|Npcs)_Z(\d+)\[\] = \{(.*)\};', src):
+                for m in re.finditer(r'\{(\d+),', body):
+                    if body.strip() != '{0}':
+                        self._rail_tab.add((k, int(z), int(m.group(1))))
+        return (kind, zid, index) in self._rail_tab
+
+    def rail_warp_square(self, zid, r):
+        """Where the importer puts a rail warp's event (import_bw.py: the rail spot's tile, clamped
+        onto the zone's map): (map, x, y), or None."""
+        if zid not in self.rail_of or not self.maps_of.get(zid):
+            return None
+        t = bw_rails.tile_of(self.rail_of[zid], u16(r, 8), u16(r, 10), s16(r, 12))
+        if t is None:
+            return None
+        w = self.find_map(zid, *t)
+        if w:
+            return w
+        m, x, y, mw, mh = self.maps_of[zid][0]
+        return m, max(0, min(mw - 1, t[0] - x)), max(0, min(mh - 1, t[1] - y))
+
     def place(self, z):
         return self.places[z.place] if z.place < len(self.places) else ''
 
@@ -321,7 +350,11 @@ def check_zone(ctx, z):
         it = '%s npc %d (obj %d, script %d)' % (name, uid, obj, scrid)
         if u32(r, 0x18):
             t = bw_rails.tile_of(ctx.rail_of[z.id], u16(r, 0x1C), u16(r, 0x1E), s16(r, 0x20)) if z.id in ctx.rail_of else None
-            where = ctx.find_map(z.id, *t, matrix_wide=True) if t else None
+            where = ctx.find_map(z.id, *t) if t else None
+            if t and where is None and ctx.maps_of.get(z.id):
+                # past our tiles: on the zone's map all the same (import_bw.py), src/bw_rail.c places it
+                m0, x0, y0, _, _ = ctx.maps_of[z.id][0]
+                where = (m0, t[0] - x0, t[1] - y0)
         else:
             where = ctx.find_map(z.id, u16(r, 0x1C), u16(r, 0x1E))
         if where is None:
@@ -356,6 +389,12 @@ def check_zone(ctx, z):
         else:
             c.add(item=it)
         mt, rx, ry, note = movecodes.convert(move, face, area_w, area_h)
+        if u32(r, 0x18):
+            # on a rail: our grid movement stays off (a facing); src/bw_rail.c runs Black's rail move
+            # type 0x45-0x54 from src/data/bw_rails.h
+            mt, rx, ry = ('MOVEMENT_TYPE_FACE_UP', 'MOVEMENT_TYPE_FACE_DOWN', 'MOVEMENT_TYPE_FACE_LEFT',
+                          'MOVEMENT_TYPE_FACE_RIGHT')[face & 3], 0, 0
+            note = None if 0x45 <= move <= 0x54 else 'rail NPC with a non-rail move code %d: stands' % move
         c = cat('npcs: movement type and range')
         got = (o['movement_type'], o.get('movement_range_x', 0), o.get('movement_range_y', 0))
         if got != (mt, rx, ry):
@@ -390,10 +429,15 @@ def check_zone(ctx, z):
         it = '%s warp %d -> zone %d warp %d' % (name, wi, tz, tw)
         tiles = warp_tiles(r)
         c = cat('warps: present')
-        if tiles is None:
-            c.add(miss='on a rail (BW free-movement path): not placed', item=it)
-            continue
         ours = []
+        if tiles is None:
+            # on a rail: one event at the rail spot's tile; src/bw_rail.c takes it from the rail
+            # (src/data/bw_rails.h holds the rail position)
+            sq = ctx.rail_warp_square(z.id, r)
+            if sq and sq[0] in repo.maps:
+                mc, lx, ly = sq
+                ours = [(mc, k, e) for k, e in enumerate(repo.maps[mc]['warp_events']) if (e['x'], e['y']) == (lx, ly)]
+            tiles = []
         for tx, ty in tiles:
             w = ctx.find_map(z.id, tx, ty)
             if not w:
@@ -422,15 +466,17 @@ def check_zone(ctx, z):
             continue
         c.add(item=it)
         c = cat('warps: destination')
+        if tz == 0xFFFF and tiles == []:
+            # a rail warp with no way out (0x021626ec): only arrived at; its event leads to itself
+            c.add(item=it)
+            continue
         tzone = ctx.zones[tz] if tz < len(ctx.zones) else None
         tr = entities(rom, tzone)[2] if tzone and tzone.chunks else []
         if tw >= len(tr):
             c.add(miss='its target warp does not exist in Black either', item=it)
             continue
         ttiles = warp_tiles(tr[tw])
-        if ttiles is None:
-            c.add(miss='target warp is on a rail (not placed)', item=it)
-            continue
+        tsq = [ctx.rail_warp_square(tz, tr[tw])] if ttiles is None else None
         good = False
         for mc, k, e in ours:
             dm = repo.maps.get(e['dest_map'])
@@ -440,6 +486,11 @@ def check_zone(ctx, z):
             if di >= len(dm['warp_events']):
                 continue
             d = dm['warp_events'][di]
+            if tsq is not None:
+                # into a rail warp: its event (the rail position is src/data/bw_rails.h's)
+                if tsq[0] and tsq[0][0] == e['dest_map'] and (tsq[0][1], tsq[0][2]) == (d['x'], d['y']):
+                    good = True
+                continue
             for tx, ty in ttiles:
                 w = ctx.find_map(tz, tx, ty)
                 if w and w[0] == e['dest_map'] and abs(w[1] - d['x']) + abs(w[2] - d['y']) <= 1:
@@ -455,7 +506,12 @@ def check_zone(ctx, z):
         it = '%s bg %d (script %d)' % (name, i, scrid)
         c = cat('bg events: signs and hidden items')
         if rail:
-            c.add(miss='on a rail: not placed', item=it)
+            # on a rail: src/data/bw_rails.h, checked by src/bw_rail.c at the spot in front (0x02162e9c)
+            if ctx.rail_entry('Bgs', z.id, i):
+                c.add(item=it)
+                cat('bg events: condition / interaction fields').add(item=it)   # Black's facing table
+            else:
+                c.add(miss='on a rail: not in src/data/bw_rails.h', item=it)
             continue
         w = ctx.find_map(z.id, s32(r, 8), s32(r, 12))
         if not w:
@@ -485,7 +541,11 @@ def check_zone(ctx, z):
         it = '%s trigger %d (script %d, work 0x%X == %d, type %d)' % (name, i, scrid, work, ref, typ)
         c = cat('coord events (triggers)')
         if rail:
-            c.add(miss='on a rail: not placed', item=it)
+            # on a rail: src/data/bw_rails.h, checked by src/bw_rail.c when a step ends (0x021628e4)
+            if ctx.rail_entry('Triggers', z.id, i):
+                c.add(item=it)
+            else:
+                c.add(miss='on a rail: not in src/data/bw_rails.h', item=it)
             continue
         if work < 0x4000:
             c.add(miss='its work field is %d, not a work variable (trigger type %d: how Black runs those not read '

@@ -190,21 +190,21 @@
       "y": 48,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z31",
-      "dest_warp_id": "0"
+      "dest_warp_id": "28"
     },
     {
       "x": 32,
       "y": 48,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z31",
-      "dest_warp_id": "0"
+      "dest_warp_id": "28"
     },
     {
       "x": 33,
       "y": 48,
       "elevation": 0,
       "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z31",
-      "dest_warp_id": "0"
+      "dest_warp_id": "28"
     }
   ],
   "coord_events": [

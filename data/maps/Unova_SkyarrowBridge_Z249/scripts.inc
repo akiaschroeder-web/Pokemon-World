@@ -2,3 +2,15 @@
 Unova_SkyarrowBridge_Z249_MapScripts::
 	.byte 0
 
+Unova_SkyarrowBridge_Z249_EventScript_Npc0::
+	bwscript 249, 1
+	end
+
+Unova_SkyarrowBridge_Z249_EventScript_Npc1::
+	bwscript 249, 2
+	end
+
+Unova_SkyarrowBridge_Z249_EventScript_Npc2::
+	bwscript 249, 3
+	end
+

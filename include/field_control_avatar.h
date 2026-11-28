@@ -38,6 +38,10 @@ void CancelSignPostMessageBox(struct FieldInput *input);
 void HandleBoulderFallThroughHole(struct ObjectEvent *object);
 void HandleBoulderActivateVictoryRoadSwitch(u16 x, u16 y);
 bool8 TryStartStepBasedScript(struct MapPosition *, u16, enum Direction);
+// Pokémon World: Black's rails (src/bw_rail.c)
+bool8 BwRail_CheckWildEncounter(u16 metatileBehavior);
+bool8 BwRail_StepCounters(void);
+void BwRail_SetupWarp(s8 warpEventId, s16 x, s16 y);
 
 #define NOT_SIGNPOST 0
 #define WALK_AWAY_SIGNPOST_FRAMES 6

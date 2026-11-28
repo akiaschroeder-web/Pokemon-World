@@ -122,6 +122,34 @@
       "elevation": 0,
       "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z32",
       "dest_warp_id": "9"
+    },
+    {
+      "x": 4,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z31",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z35",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 24,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z33",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 31,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_CASTELIA_CITY_Z34",
+      "dest_warp_id": "12"
     }
   ],
   "coord_events": [],

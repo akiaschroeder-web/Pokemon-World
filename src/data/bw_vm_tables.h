@@ -5541,7 +5541,7 @@ static const u8 sBwActors_Unova_NacreneCity_Z24[][2] = {{0, 1}, {1, 2}, {2, 3}, 
 static const u8 sBwActors_Unova_NacreneCity_Z25[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_NacreneCity_Z26[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}};
 static const u8 sBwActors_Unova_NacreneGate_Z27[][2] = {{0, 1}, {1, 2}, {2, 3}};
-static const u8 sBwActors_Unova_CasteliaCity_Z28[][2] = {{0, 1}, {3, 2}, {9, 3}, {10, 4}};
+static const u8 sBwActors_Unova_CasteliaCity_Z28[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}};
 static const u8 sBwActors_Unova_CasteliaCity_Z29[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}, {11, 12}, {12, 13}};
 static const u8 sBwActors_Unova_CasteliaCity_Z30[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}};
 static const u8 sBwActors_Unova_CasteliaCity_Z31[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}};
@@ -5703,7 +5703,7 @@ static const u8 sBwActors_Unova_DragonspiralTower_Z210[][2] = {{0, 1}, {1, 2}, {
 static const u8 sBwActors_Unova_DragonspiralTower_Z211[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_DragonspiralTower_Z212[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}};
 static const u8 sBwActors_Unova_DragonspiralTower_Z213[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}};
-static const u8 sBwActors_Unova_VictoryRoad_Z214[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {5, 5}, {6, 6}, {7, 7}, {9, 8}};
+static const u8 sBwActors_Unova_VictoryRoad_Z214[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}};
 static const u8 sBwActors_Unova_VictoryRoad_Z215[][2] = {{0, 1}};
 static const u8 sBwActors_Unova_VictoryRoad_Z216[][2] = {{0, 1}, {1, 2}};
 static const u8 sBwActors_Unova_VictoryRoad_Z217[][2] = {{0, 1}};
@@ -5729,6 +5729,7 @@ static const u8 sBwActors_Unova_AbyssalRuins_Z245[][2] = {{0, 1}, {1, 2}, {2, 3}
 static const u8 sBwActors_Unova_AbyssalRuins_Z246[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}, {11, 12}, {12, 13}};
 static const u8 sBwActors_Unova_AbyssalRuins_Z247[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}};
 static const u8 sBwActors_Unova_AbyssalRuins_Z248[][2] = {{0, 1}};
+static const u8 sBwActors_Unova_SkyarrowBridge_Z249[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_BridgeGate_Z251[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_BridgeGate_Z252[][2] = {{0, 1}, {1, 2}};
 static const u8 sBwActors_Unova_DriftveilDrawbridge_Z253[][2] = {{0, 1}, {1, 2}, {2, 3}};
@@ -5924,7 +5925,7 @@ static const struct BwMapActors sBwMapActors[] =
     { MAP_UNOVA_NACRENE_CITY_Z25, sBwActors_Unova_NacreneCity_Z25, 3 },
     { MAP_UNOVA_NACRENE_CITY_Z26, sBwActors_Unova_NacreneCity_Z26, 7 },
     { MAP_UNOVA_NACRENE_GATE_Z27, sBwActors_Unova_NacreneGate_Z27, 3 },
-    { MAP_UNOVA_CASTELIA_CITY_Z28, sBwActors_Unova_CasteliaCity_Z28, 4 },
+    { MAP_UNOVA_CASTELIA_CITY_Z28, sBwActors_Unova_CasteliaCity_Z28, 11 },
     { MAP_UNOVA_CASTELIA_CITY_Z29, sBwActors_Unova_CasteliaCity_Z29, 13 },
     { MAP_UNOVA_CASTELIA_CITY_Z30, sBwActors_Unova_CasteliaCity_Z30, 5 },
     { MAP_UNOVA_CASTELIA_CITY_Z31, sBwActors_Unova_CasteliaCity_Z31, 11 },
@@ -6086,7 +6087,7 @@ static const struct BwMapActors sBwMapActors[] =
     { MAP_UNOVA_DRAGONSPIRAL_TOWER_Z211, sBwActors_Unova_DragonspiralTower_Z211, 3 },
     { MAP_UNOVA_DRAGONSPIRAL_TOWER_Z212, sBwActors_Unova_DragonspiralTower_Z212, 6 },
     { MAP_UNOVA_DRAGONSPIRAL_TOWER_Z213, sBwActors_Unova_DragonspiralTower_Z213, 4 },
-    { MAP_UNOVA_VICTORY_ROAD_Z214, sBwActors_Unova_VictoryRoad_Z214, 8 },
+    { MAP_UNOVA_VICTORY_ROAD_Z214, sBwActors_Unova_VictoryRoad_Z214, 10 },
     { MAP_UNOVA_VICTORY_ROAD_Z215, sBwActors_Unova_VictoryRoad_Z215, 1 },
     { MAP_UNOVA_VICTORY_ROAD_Z216, sBwActors_Unova_VictoryRoad_Z216, 2 },
     { MAP_UNOVA_VICTORY_ROAD_Z217, sBwActors_Unova_VictoryRoad_Z217, 1 },
@@ -6112,6 +6113,7 @@ static const struct BwMapActors sBwMapActors[] =
     { MAP_UNOVA_ABYSSAL_RUINS_Z246, sBwActors_Unova_AbyssalRuins_Z246, 13 },
     { MAP_UNOVA_ABYSSAL_RUINS_Z247, sBwActors_Unova_AbyssalRuins_Z247, 10 },
     { MAP_UNOVA_ABYSSAL_RUINS_Z248, sBwActors_Unova_AbyssalRuins_Z248, 1 },
+    { MAP_UNOVA_SKYARROW_BRIDGE_Z249, sBwActors_Unova_SkyarrowBridge_Z249, 3 },
     { MAP_UNOVA_BRIDGE_GATE_Z251, sBwActors_Unova_BridgeGate_Z251, 3 },
     { MAP_UNOVA_BRIDGE_GATE_Z252, sBwActors_Unova_BridgeGate_Z252, 2 },
     { MAP_UNOVA_DRIFTVEIL_DRAWBRIDGE_Z253, sBwActors_Unova_DriftveilDrawbridge_Z253, 3 },

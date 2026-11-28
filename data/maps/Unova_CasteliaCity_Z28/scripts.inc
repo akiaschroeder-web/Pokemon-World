@@ -6,8 +6,36 @@ Unova_CasteliaCity_Z28_EventScript_Npc0::
 	bwscript 28, 9
 	end
 
+Unova_CasteliaCity_Z28_EventScript_Npc1::
+	bwscript 28, 10
+	end
+
+Unova_CasteliaCity_Z28_EventScript_Npc2::
+	bwscript 28, 8
+	end
+
 Unova_CasteliaCity_Z28_EventScript_Npc3::
 	bwscript 28, 6
+	end
+
+Unova_CasteliaCity_Z28_EventScript_Npc4::
+	bwscript 28, 7
+	end
+
+Unova_CasteliaCity_Z28_EventScript_Npc5::
+	bwscript 28, 1
+	end
+
+Unova_CasteliaCity_Z28_EventScript_Npc6::
+	bwscript 28, 2
+	end
+
+Unova_CasteliaCity_Z28_EventScript_Npc7::
+	bwscript 28, 4
+	end
+
+Unova_CasteliaCity_Z28_EventScript_Npc8::
+	bwscript 28, 3
 	end
 
 Unova_CasteliaCity_Z28_EventScript_Npc9::

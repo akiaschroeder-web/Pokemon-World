@@ -42,6 +42,7 @@
 #include "bug_contest_hns.h" // Pokémon World: Bug-Catching Contest (Heart & Soul)
 #include "regions.h" // Pokémon World: Black's PC in Unova
 #include "bw_daycare.h" // Pokémon World: Black's Day Care and Egg steps in Unova
+#include "bw_rail.h" // Pokémon World: Black's rails (the warp entry code)
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
@@ -1096,6 +1097,8 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
 
     u8 trainerHillMapId = GetCurrentTrainerHillMapId();
 
+    BwRail_NoteWarp(warpEventId, position->x, position->y);   // Pokémon World: a warp into one of Black's rails
+
     if (trainerHillMapId)
     {
         if (trainerHillMapId == GetNumFloorsInTrainerHillChallenge())
@@ -1462,4 +1465,28 @@ void HandleBoulderActivateVictoryRoadSwitch(u16 x, u16 y)
             }
         }
     }
+}
+
+// Pokémon World: piece "Black's rail system" (src/bw_rail.c): a rail step's wild encounter
+// check, step counters (eggs, poison, friendship, repel) and taking a warp event
+bool8 BwRail_CheckWildEncounter(u16 metatileBehavior)
+{
+    return CheckStandardWildEncounter(metatileBehavior);
+}
+
+bool8 BwRail_StepCounters(void)
+{
+    if (TryStartStepCountScript(MB_NORMAL) == TRUE)
+        return TRUE;
+    return UpdateRepelCounter() == TRUE;
+}
+
+void BwRail_SetupWarp(s8 warpEventId, s16 x, s16 y)
+{
+    struct MapPosition position;
+    position.x = x;
+    position.y = y;
+    position.elevation = PlayerGetElevation();
+    StoreInitialPlayerAvatarState();
+    SetupWarp(&gMapHeader, warpEventId, &position);
 }

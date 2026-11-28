@@ -319,6 +319,48 @@
       "dest_warp_id": "0"
     },
     {
+      "x": 13,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VILLAGE_BRIDGE_Z256",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 68,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VILLAGE_BRIDGE_Z258",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VILLAGE_BRIDGE_Z259",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 82,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VILLAGE_BRIDGE_Z261",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 75,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VILLAGE_BRIDGE_Z260",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VILLAGE_BRIDGE_Z257",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 77,
       "y": 46,
       "elevation": 0,

@@ -117,13 +117,15 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     var count = u[p + 5], sp = u[p + 6], px = u[p + 7];
     var sprites = [];
     for (var i = 0; i < count; i++) {
-      var o = sp + 16 * i;
+      var o = sp + 20 * i;      // struct Web3DSprite (src/platform/web3d.c)
       var x = HEAP16[o >> 1], y = HEAP16[(o >> 1) + 1], w = HEAPU16[(o >> 1) + 2], h = HEAPU16[(o >> 1) + 3];
       var off = u[(o >> 2) + 2], order = HEAPU16[(o >> 1) + 6], flags = HEAPU16[(o >> 1) + 7];
       var wx = camX + x + w / 2, wz = camY + y + h - SPRITE_FOOT;
       // the player's GBA sprite is drawn a bit bigger in Unova, to stand as tall as BW's people
       var scale = (flags & 1) ? PLAYER_SCALE : 1;
-      sprites.push({ x: wx, z: wz, y: PW3D.groundHeight(wx, wz), w: w, h: h, scale: scale, order: order,
+      // on one of Black's rails (flag 2) a sprite stands at the rail's own height (src/bw_rail.c)
+      var wy = (flags & 2) ? s[(o >> 2) + 4] / 4096 : PW3D.groundHeight(wx, wz);
+      sprites.push({ x: wx, z: wz, y: wy, w: w, h: h, scale: scale, order: order,
                      image: HEAPU8.subarray(px + 4 * off, px + 4 * (off + w * h)) });
     }
     var tx = camX + 120, tz = camY + 80 + 16;      // the player: centre of the screen

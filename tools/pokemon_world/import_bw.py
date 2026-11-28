@@ -423,6 +423,9 @@ def rectangles(chunks):
     return out
 
 
+RAIL_OF = None      # {zone: rail} (bw/rails.py), read once
+
+
 def zone_warps(rom, zone):
     """BW warps of a zone: [(tiles [(x, y)] in matrix tiles, target zone, target warp, facing, transition)]."""
     e = rom.narc('a/1/2/5')[zone.entities]
@@ -434,7 +437,13 @@ def zone_warps(rom, zone):
         tz, tw = u16(r, 0), u16(r, 2)
         face, trans, rail = r[4], r[5], u16(r, 6)
         if rail:
-            out.append(([], tz, tw, face, trans))
+            # on a rail (bw/rails.py): one warp event at the tile of the rail spot, for the warp graph
+            # and to arrive at (src/bw_rail.c puts the player on the rail); transition 'rail' marks it
+            global RAIL_OF
+            if RAIL_OF is None:
+                RAIL_OF = bw_rails.zone_rails(rom)
+            t = bw_rails.tile_of(RAIL_OF[zone.id], u16(r, 8), u16(r, 10), s16(r, 12)) if zone.id in RAIL_OF else None
+            out.append(([t] if t else [], tz, tw, face, 'rail'))
             continue
         x, z, w, h = s16(r, 8), s16(r, 12), s16(r, 14), s16(r, 16)
         tx, ty = x // 16, z // 16
@@ -586,6 +595,27 @@ def main():
         z.warp_count = 0
         for wi, (tiles, tz, tw, face, trans) in enumerate(zone_warps(rom, z)):
             z.warp_count = wi + 1
+            if trans == 'rail':
+                # a rail warp: an event on the map holding its rail spot's tile (the zone's first map
+                # if the rail runs past our tiles, clamped onto it); no warp behaviour on the tile -
+                # src/bw_rail.c takes it from the rail
+                if not tiles or not by_zone.get(z.id):
+                    continue
+                tx, ty = tiles[0]
+                gm = next((m for m in by_zone[z.id] if m.contains(tx, ty)), by_zone[z.id][0])
+                lx, ly = gm.local(tx, ty)
+                lx = max(0, min(gm.rect[2] * 32 - 1, lx))
+                ly = max(0, min(gm.rect[3] * 32 - 1, ly))
+                gm.bw_warps.setdefault(wi, ((lx, ly), []))[1].append(len(gm.warps))
+                warp_event.setdefault((z.id, wi), (gm, len(gm.warps)))
+                if tz == 0xFFFF:
+                    # no way out (0x021626ec), but a place to arrive (Gear Station from Nimbasa, Victory
+                    # Road from the League): an event leading to itself, which nothing takes
+                    if not hasattr(gm, 'self_warps'):
+                        gm.self_warps = set()
+                    gm.self_warps.add(len(gm.warps))
+                gm.warps.append((lx, ly, tz, tw))
+                continue
             for (tx, ty) in tiles:
                 for gm in by_zone[z.id]:
                     if gm.contains(tx, ty):
@@ -669,6 +699,9 @@ def main():
             # (coverage.py found the event themes - rival, Plasma, N... - missing without these)
             if op in (0xA6, 0xA9, 0x98, 0x9F, 0x248) and args[0] < len(seq_names) and seq_names[args[0]]:
                 want.append(seq_names[args[0]])
+    # (Black's rail code also plays the bump 0x55A, the jump 0x55E and the slide 0x6ED itself;
+    # src/bw_rail.c uses them when they are converted, else ours - not added here yet: adding songs
+    # renumbers the song table under everyone else's work)
     want = list(dict.fromkeys(want + bw_music.ENGINE_SONGS))
     songs = bw_music.write(rom.rom, want, 0)
     bw_music.write_seasons(songs, seasonal)
@@ -685,6 +718,7 @@ def main():
     write_tileset()
     write_game_maps(maps, warp_event, places)
     bw_param_sizes.write_header()                    # the interpreter's parameter sizes (corrected list)
+    bw_rails.write_c(rom)                            # Black's rails, for src/bw_rail.c
     bw_heal.main()                                   # heal locations + debug warp list, from the maps just written
     label = {gm.const: 'g' + gm.name for gm in maps}
     n = encounters.write(rom, [(gm.const, gm.zone) for gm in maps], label.get)
@@ -880,8 +914,9 @@ def add_people(rom, zones, by_zone, people):
                 if t is None:
                     continue
                 gx, gz = t
-                gm = find(gx, gz) or next((m for zz in matrix_zones[z.matrix] for m in by_zone.get(zz, [])
-                                           if m.contains(gx, gz)), None)   # rails span the whole city
+                # its zone's map even when the rail spot is past our tiles: src/bw_rail.c places it on
+                # the rail (the template tile only decides when it comes into view)
+                gm = find(gx, gz) or (maps[0] if maps else None)
                 stats['rail'] += 1
             else:
                 gx, gz = u16(r, 0x1C), u16(r, 0x1E)
@@ -906,6 +941,12 @@ def add_people(rom, zones, by_zone, people):
                 run(gm, label, scrid)
             # Black's move code and area (bw/movecodes.py, read from Black's move-code table 0x021d5e04)
             mtype, rx, ry, _ = bw_movecodes.convert(move, face, s16(r, 0x14), s16(r, 0x16))
+            if u32(r, 0x18):
+                # on a rail: src/bw_rail.c moves it (Black's rail move types 0x45-0x54); our grid
+                # movement and trainer sight leave it alone
+                mtype = ('MOVEMENT_TYPE_FACE_UP', 'MOVEMENT_TYPE_FACE_DOWN', 'MOVEMENT_TYPE_FACE_LEFT',
+                         'MOVEMENT_TYPE_FACE_RIGHT')[face & 3]
+                rx = ry = sight = 0
             gm.npcs.append({'graphics_id': gfx.get(obj, 'OBJ_EVENT_GFX_BOY_1'), 'x': lx, 'y': ly, 'elevation': 3,
                             'movement_type': mtype, 'movement_range_x': rx, 'movement_range_y': ry,
                             'trainer_type': 'TRAINER_TYPE_NORMAL' if sight else 'TRAINER_TYPE_NONE',
@@ -1038,13 +1079,14 @@ def warp_indices(maps, warp_event):
     """{id(map): [its warp event index per gm.warps entry, None if left out]}. A warp is left out when
     its destination isn't on our maps (a rail warp, Black's 0xFFFF target) or is itself left out, so
     every dest_warp_id names the event that is really written (coverage.py found 37 off by the gaps)."""
-    keep = {(id(gm), k): (tz, tw) in warp_event for gm in maps for k, (_, _, tz, tw) in enumerate(gm.warps)}
+    keep = {(id(gm), k): (tz, tw) in warp_event or k in getattr(gm, 'self_warps', ())
+            for gm in maps for k, (_, _, tz, tw) in enumerate(gm.warps)}
     changed = True
     while changed:
         changed = False
         for gm in maps:
             for k, (_, _, tz, tw) in enumerate(gm.warps):
-                if keep[(id(gm), k)]:
+                if keep[(id(gm), k)] and k not in getattr(gm, 'self_warps', ()):
                     dm, dk = warp_event[(tz, tw)]
                     if not keep[(id(dm), dk)]:
                         keep[(id(gm), k)] = False
@@ -1101,7 +1143,7 @@ def write_game_maps(maps, warp_event, places):
         for k, (lx, ly, tz, tw) in enumerate(gm.warps):
             if gm.warp_final[k] is None:
                 continue
-            dest = warp_event[(tz, tw)]
+            dest = (gm, k) if k in getattr(gm, 'self_warps', ()) else warp_event[(tz, tw)]
             # the destination's index among its map's warp events as written (left-out ones don't count)
             events.append({'x': lx, 'y': ly, 'elevation': 0, 'dest_map': dest[0].const,
                            'dest_warp_id': str(final_index[id(dest[0])][dest[1]])})

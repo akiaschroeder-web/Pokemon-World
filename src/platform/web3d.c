@@ -13,6 +13,7 @@
 #include <emscripten.h>
 #include "global.h"
 #include "bw_script.h"
+#include "bw_rail.h"
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
@@ -34,9 +35,11 @@ struct Web3DSprite
     u32 pixels;        // offset (in RGBA pixels) into sScenePixels
     u16 order;         // OAM index: lower = drawn in front
     u16 flags;         // WEB3D_SPRITE_*
+    s32 worldY;        // WEB3D_SPRITE_HEIGHT: the height it stands at (fx32)
 };
 
 #define WEB3D_SPRITE_PLAYER 1   // the player's own sprite (drawn a little bigger, to match BW's people)
+#define WEB3D_SPRITE_HEIGHT 2   // on one of Black's rails: stands at the rail's own height (src/bw_rail.c)
 
 #include "../data/bw_map_replace.h"   // sBwMapReplace (bw/mapreplace.py)
 
@@ -85,6 +88,7 @@ static u32 sScenePixels[MAX_3D_SPRITES * MAX_SPRITE_PIXELS];
 // into OAM (the frame drawn next uses that OAM).
 static u8 sBuildWorld[128];   // 0 = not a map sprite, else 1 + WEB3D_SPRITE_* flags
 static u8 sWorld[128];
+static s32 sBuildWorldY[128], sWorldY[128];   // WEB3D_SPRITE_HEIGHT's height
 bool8 gWeb3DWorldOam[128];
 static s32 sBuildCameraX, sBuildCameraY, sCameraX, sCameraY;
 
@@ -139,15 +143,22 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
     u8 mark = 1;
     if (!sprite->coordOffsetEnabled)
         return;
+    s32 y = 0;
     if (sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
         mark |= WEB3D_SPRITE_PLAYER << 1;
+    if (BwRail_SpriteWorldY(sprite, &y))
+        mark |= WEB3D_SPRITE_HEIGHT << 1;
     for (i = firstOam; i < endOam && i < 128; i++)
+    {
         sBuildWorld[i] = mark;
+        sBuildWorldY[i] = y;
+    }
 }
 
 void Web3D_LatchOam(void)
 {
     memcpy(sWorld, sBuildWorld, sizeof(sWorld));
+    memcpy(sWorldY, sBuildWorldY, sizeof(sWorldY));
     sCameraX = sBuildCameraX;
     sCameraY = sBuildCameraY;
 }
@@ -270,6 +281,12 @@ static struct
     u16 gateFromPitch, gateFromYaw, gateToPitch, gateToYaw, gateSavedPitch, gateSavedYaw;
     s32 gateFromDist, gateToDist, gateSavedDist;
     s32 gateFromOff[3], gateToOff[3], gateSavedOff[3];
+    // Black's rails (src/bw_rail.c): the camera's mode (+20: 0 from the angles, 2 an absolute
+    // eye at +36), the mode EVCameraInit saved (+240), and the player's rail position
+    u8 mode, savedMode;
+    s32 eye[3];
+    bool8 railOn;
+    s32 railPos[3];
 } sBwCam;
 
 // testing aid (tools/web/drive.js: ["call", "Web_BwCameraTrace", 1]): log the camera when it changes
@@ -513,12 +530,99 @@ static void BwCamPlayerPos(void)
 {
     s32 x = sScene.cameraX - 7 * 16 + (s32)sScene.chunkX * 512 + 120;
     s32 z = sScene.cameraY - 7 * 16 + (s32)sScene.chunkY * 512 + 96;
-    double h = EM_ASM_DOUBLE({
+    double h;
+    sBwCam.railOn = BwRail_PlayerWorldPos(sBwCam.railPos);
+    if (sBwCam.railOn)
+    {
+        // on a rail: where the rail puts the player, at the rail's height (0x0216d89c)
+        memcpy(sBwCam.player, sBwCam.railPos, sizeof(sBwCam.player));
+        return;
+    }
+    h = EM_ASM_DOUBLE({
         return (typeof PW3D !== 'undefined' && PW3D.groundHeight) ? PW3D.groundHeight($0, $1) : 0;
     }, x, z);
     sBwCam.player[0] = x << 12;
     sBwCam.player[1] = (s32)lround(h * 4096);
     sBwCam.player[2] = z << 12;
+}
+
+// ---- piece "Black's rail system": the field camera's modes and the rail camera's setters ------
+// (the rail camera's 20 functions themselves are in src/bw_rail.c)
+
+static u16 BwAngleOf(double y, double x)
+{
+    s32 v = (s32)lround(atan2(y, x) * (65536.0 / BW_TAU));
+    return (u16)v;
+}
+
+// mode 2 -> 0 keeping the view (0x0218e6a4 -> 0x0218e610): distance, yaw and pitch from eye - point
+// (unverified: the disambiguation step 0x0218e7dc)
+static void BwCamToAngles(void)
+{
+    double v[3], h;
+    u32 i;
+    sBwCam.savedMode = sBwCam.mode;
+    if (sBwCam.mode != 2)
+        return;
+    for (i = 0; i < 3; i++)
+        v[i] = (sBwCam.eye[i] - sBwCam.cur.point[i]) / 4096.0;
+    h = sqrt(v[0] * v[0] + v[2] * v[2]);
+    sBwCam.cur.distance = (s32)lround(sqrt(h * h + v[1] * v[1]) * 4096);
+    sBwCam.cur.yaw = BwAngleOf(v[0], v[2]);
+    sBwCam.cur.pitch = BwAngleOf(v[1], h);
+    sBwCam.mode = 0;
+}
+
+void Web3D_RailCamMode(u8 mode)                 // 0x0218e124 (with the mode's init, 0x021dda0c)
+{
+    sBwCam.mode = mode;
+    if (mode == 2)
+    {
+        sBwCam.cur.pitch = sBwCam.cur.yaw = 0;
+        sBwCam.cur.distance = 0;
+    }
+}
+
+void Web3D_RailCamSetEye(const s32 *eye)        // 0x0218ecf4
+{
+    memcpy(sBwCam.eye, eye, sizeof(sBwCam.eye));
+}
+
+void Web3D_RailCamSetPoint(const s32 *p)        // 0x0218ec90
+{
+    memcpy(sBwCam.cur.point, p, sizeof(sBwCam.cur.point));
+}
+
+void Web3D_RailCamSetAngles(u16 pitch, u16 yaw, s32 distance)   // 0x0218ed34 / 0x0218ed48 / 0x0218ed58
+{
+    sBwCam.cur.pitch = pitch;
+    sBwCam.cur.yaw = yaw;
+    sBwCam.cur.distance = distance;
+}
+
+void Web3D_RailCamSetOffset(const s32 *off)     // 0x0218ecd4
+{
+    memcpy(sBwCam.cur.offset, off, sizeof(sBwCam.cur.offset));
+}
+
+void Web3D_RailCameraTraceReset(void)           // 0x0218f05c
+{
+    BwCamTraceReset();
+}
+
+// leaving the rail (0x021a7258 mode 0): back to mode 0 and the zone's camera (0x0218e160)
+void Web3D_RailCameraLeave(void)
+{
+    sBwCam.mode = 0;
+    BwCamZoneDefaults();
+}
+
+// the camera's yaw (what a rail actor's drawn direction is judged against, 0x0219d738)
+u16 Web3D_CameraYaw(void)
+{
+    if (sBwCam.mode == 2)
+        return BwAngleOf((sBwCam.eye[0] - sBwCam.cur.point[0]) / 4096.0, (sBwCam.eye[2] - sBwCam.cur.point[2]) / 4096.0);
+    return sBwCam.cur.yaw;
 }
 
 // one frame of the camera (after the scripts ran this frame), and what the page draws
@@ -545,6 +649,7 @@ static void BwCamUpdate(void)
         }
         sBwCam.ready = TRUE;
     }
+    BwRail_UpdateCamera();   // on a rail: the rail camera of this tick (0x021bb36c) and the camera areas
     // the field tick's camera update (0x0218e104): the move first, then the follow
     if (sBwCam.moving)
     {
@@ -577,7 +682,8 @@ static void BwCamUpdate(void)
     len = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
     for (i = 0; i < 3; i++)
     {
-        eye[i] = sBwCam.cur.point[i] + (s32)lround(sBwCam.cur.distance * v[i] / len) + sBwCam.eyeOffset[i];
+        eye[i] = (sBwCam.mode == 2 ? sBwCam.eye[i] : sBwCam.cur.point[i] + (s32)lround(sBwCam.cur.distance * v[i] / len))
+               + sBwCam.eyeOffset[i];   // mode 2 (0x0218e5d0): the absolute eye
         at[i] = sBwCam.cur.point[i] + sBwCam.cur.offset[i];
     }
     // the height lag, while it follows (0x0218ed9c: only y is delayed)
@@ -624,6 +730,7 @@ static void BwCamUpdate(void)
         sBwCam.initPending = FALSE;
         if (!sBwCam.evActive)
         {
+            BwCamToAngles();      // 0x0218f818: the mode kept, angles from the view
             sBwCam.saved = sBwCam.cur;
             sBwCam.evActive = TRUE;
         }
@@ -657,6 +764,8 @@ void Web3D_CameraInit(void)
     if (sBwCam.follows && sBwCam.traceOn)
     {
         BwCamTraceStop();
+        if (BwRail_CameraAttached())
+            BwRail_SuspendCamera(TRUE);    // on a rail map: the rail camera and camera areas wait (0x021bb260)
         if (sBwCam.traceOn)
         {
             sBwCam.initPending = TRUE;     // BwCamUpdate saves it once the lag has drained
@@ -665,6 +774,7 @@ void Web3D_CameraInit(void)
     }
     if (!sBwCam.evActive)
     {
+        BwCamToAngles();
         sBwCam.saved = sBwCam.cur;
         sBwCam.evActive = TRUE;
     }
@@ -676,8 +786,26 @@ void Web3D_CameraEnd(void)
 {
     sBwCam.evActive = FALSE;
     sBwCam.initPending = FALSE;
+    if (sBwCam.savedMode == 2 && sBwCam.mode == 0)
+    {
+        // back to an absolute eye (0x0218f878): the one the angles give now
+        double c = fabs(BwCos(sBwCam.cur.pitch) / 4096.0), v[3], len;
+        u32 i;
+        if (c < 0x200 / 4096.0)
+            c = 0x200 / 4096.0;
+        v[0] = BwSin(sBwCam.cur.yaw) / 4096.0 * c;
+        v[1] = BwSin(sBwCam.cur.pitch) / 4096.0;
+        v[2] = BwCos(sBwCam.cur.yaw) / 4096.0 * c;
+        len = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+        for (i = 0; i < 3; i++)
+            sBwCam.eye[i] = sBwCam.cur.point[i] + (s32)lround(sBwCam.cur.distance * v[i] / len);
+        Web3D_RailCamMode(2);
+    }
+    sBwCam.savedMode = 0;
     if (sBwCam.follows)
         BwCamTraceReset();
+    if (BwRail_CameraAttached())
+        BwRail_SuspendCamera(FALSE);       // 0x021bb260(mgr, 1)
 }
 
 // EVCameraUnbind / Rebind (0x021b538c / 0x021b53a4): the target pointer cleared (0x0218ec54) /
@@ -879,6 +1007,7 @@ void Web3D_EndFrame(void)
         sSceneSprites[n].pixels = used;
         sSceneSprites[n].order = i;
         sSceneSprites[n].flags = sWorld[i] >> 1;
+        sSceneSprites[n].worldY = sWorldY[i];
         used += w * h;
         n++;
     }

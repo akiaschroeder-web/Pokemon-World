@@ -37,6 +37,15 @@ void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim);
 bool32 Web3D_PropBusy(void);
 void Web3D_OpenDoorAt(s16 mapX, s16 mapY);
 bool32 Web3D_StepDemo(u32 frames, u32 *waited);
+// Black's rails (src/bw_rail.c): the field camera's modes and setters its rail camera uses
+void Web3D_RailCamMode(u8 mode);
+void Web3D_RailCamSetEye(const s32 *eye);
+void Web3D_RailCamSetPoint(const s32 *point);
+void Web3D_RailCamSetAngles(u16 pitch, u16 yaw, s32 distance);
+void Web3D_RailCamSetOffset(const s32 *offset);
+void Web3D_RailCameraTraceReset(void);
+void Web3D_RailCameraLeave(void);
+u16 Web3D_CameraYaw(void);
 
 #else
 static inline void Web3D_PlayDemo(u32 id) {}
