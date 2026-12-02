@@ -43,6 +43,7 @@
 #include "regions.h" // Pokémon World: Black's PC in Unova
 #include "bw_daycare.h" // Pokémon World: Black's Day Care and Egg steps in Unova
 #include "bw_rail.h" // Pokémon World: Black's rails (the warp entry code)
+#include "bw_script.h" // Pokémon World: Unova's trainers run Black's trainer scripts
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
@@ -423,6 +424,7 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
         script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
 
     script = GetRamScript(gSpecialVar_LastTalked, script);
+    script = BwScript_TrainerTalkScript(objectEventId, script);   // Pokémon World: a Unova trainer runs Black's script
     return script;
 }
 

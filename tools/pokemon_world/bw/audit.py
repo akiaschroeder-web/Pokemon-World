@@ -10,6 +10,7 @@ python3 tools/pokemon_world/bw/audit.py [ROM]
 """
 
 import collections
+import glob
 import json
 import os
 import re
@@ -40,7 +41,7 @@ def global_files():
 
 
 def handled_ops():
-    src = open(os.path.join(REPO, 'src/bw_script.c'), encoding='utf-8').read()
+    src = ''.join(open(p, encoding='utf-8').read() for p in [os.path.join(REPO, 'src/bw_script.c')] + sorted(glob.glob(os.path.join(REPO, 'src/bw_cmds_*.inc'))))
     return set(int(h, 16) for h in re.findall(r'case 0x([0-9A-Fa-f]+)\s*:', src))
 
 

@@ -59,6 +59,7 @@
 #include "constants/trainer_types.h"
 #include "constants/union_room.h"
 #include "bw_npc.h"   // Pokémon World: Pokémon Black's NPC move codes
+#include "bw_script.h"   // Pokémon World: BwScript_MovementHook
 #include "constants/weather.h"
 
 #define SPECIAL_LOCALIDS_START (min(LOCALID_CAMERA, \
@@ -8852,6 +8853,14 @@ bool8 MovementAction_DisableAnimation_Step0(struct ObjectEvent *objectEvent, str
 bool8 MovementAction_RestoreAnimation_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     objectEvent->inanimate = GetObjectEventGraphicsInfo(objectEvent->graphicsId)->inanimate;
+    sprite->sActionFuncId = 1;
+    return TRUE;
+}
+
+// Pokémon World: a Pokémon Black movement list's hook (a pose, a sound: src/bw_script.c)
+bool8 MovementAction_BwHook_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    BwScript_MovementHook(objectEvent, sprite);
     sprite->sActionFuncId = 1;
     return TRUE;
 }

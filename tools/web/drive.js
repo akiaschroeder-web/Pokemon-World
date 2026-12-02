@@ -11,6 +11,7 @@
 //   ["wait", frames]
 //   ["shot", "name"]                       screenshot of the game screen
 //   ["call", "Web_SetTrace", 1]            call an exported debugging function (one number argument)
+//   ["call2", "Web_DebugSetVar", v, x]     the same with two
 //   ["trace"]                              log callbacks and tasks every frame
 //   ["state"]                              print the running tasks and callbacks
 //   ["audio", "name", frames, "KeyZ"]      record the game's sound for a while: name.wav, plus its loudness
@@ -108,6 +109,7 @@ fs.mkdirSync(out, { recursive: true });
       const [op, a, b, c] = st;
       if (op === 'wait') await waitFrames(a);
       else if (op === 'call') await page.evaluate(([f, x]) => Module['_' + f](x), [a, b]); // e.g. Web_DebugWindows (prints)
+      else if (op === 'call2') await page.evaluate(([f, x, y]) => Module['_' + f](x, y), [a, b, c]); // e.g. Web_DebugSetVar, var, value
       else if (op === 'trace') await page.evaluate((tbl) => { // log callbacks and tasks every frame from now on
         const w = Module.pwWaitForNextFrame;
         Module.pwWaitForNextFrame = function () {

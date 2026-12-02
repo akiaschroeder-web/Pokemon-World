@@ -19,6 +19,7 @@ extern bool8 gTrainerApproachedPlayer;
 extern u8 gApproachingTrainerId;
 
 bool8 CheckForTrainersWantingBattle(void);
+u8 TrainerSee_ApproachDistance(struct ObjectEvent *trainerObj);   // Pokémon World: for Unova's sight (src/bw_cmds_a.inc)
 void SetBuriedTrainerMovement(struct ObjectEvent *objEvent);
 void DoTrainerApproach(void);
 void TryPrepareSecondApproachingTrainer(void);

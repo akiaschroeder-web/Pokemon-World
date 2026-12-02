@@ -16,6 +16,7 @@ void BwRail_RestoreCamera(void);                    // back to the field: before
 void BwRail_OnFieldReady(bool32 newMap);            // the map's objects and the player are set up
 bool32 BwRail_PlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys);  // TRUE: a script started
 bool32 BwRail_GridInput(struct FieldInput *input);  // mixed zones: a grid -> rail switch (0xA3 tiles)
+bool32 BwRail_SwitchGridRail(void);                 // script 0x195: onto the rail here, or off it
 void BwRail_Frame(void);                            // every overworld frame: rail actors, sprites
 void BwRail_NoteWarp(s8 warpEventId, s16 x, s16 y); // a grid warp is taken (Black's entry code)
 bool32 BwRail_IsRailObject(const struct ObjectEvent *obj);

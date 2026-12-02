@@ -308,9 +308,14 @@ EMSCRIPTEN_KEEPALIVE void Web_BwCameraTrace(int on)
     sBwCamTrace = on;
 }
 
+// a script's other zone camera for this zone (0x0218e17c; script commands 0x1A2 / 0x1A3): id + 1, 0 none
+static u16 sBwCamZoneOverride, sBwCamZoneOverrideZone;
+
 static const struct BwZoneCamera *BwCamZone(void)
 {
     u32 c = sBwCam.zone < ARRAY_COUNT(sBwZoneCameraId) ? sBwZoneCameraId[sBwCam.zone] : 0;
+    if (sBwCamZoneOverride && sBwCamZoneOverrideZone == sBwCam.zone)
+        c = sBwCamZoneOverride - 1;
     return &sBwZoneCameras[c < ARRAY_COUNT(sBwZoneCameras) ? c : 0];
 }
 
@@ -354,6 +359,15 @@ static void BwCamZoneDefaults(void)
         memcpy(sBwCam.cur.point, zc->offset, sizeof(sBwCam.cur.point));
         memset(sBwCam.cur.offset, 0, sizeof(sBwCam.cur.offset));
     }
+}
+
+// 0x0218e17c: the field camera takes zone camera `id` (a/0/6/0) for the rest of this zone's visit
+void Web3D_CameraSetZoneCamera(u32 id)
+{
+    sBwCamZoneOverride = id + 1;
+    sBwCamZoneOverrideZone = sScene.zone;
+    if (sBwCam.ready && sBwCam.zone == sScene.zone)
+        BwCamZoneDefaults();
 }
 
 static u16 BwCamAngleStep(u16 from, u16 to, u16 frames, u16 count)   // 0x0218fdf0
@@ -662,6 +676,8 @@ static void BwCamUpdate(void)
         // Black re-applies the zone camera then)
         bool32 fresh = !sBwCam.ready;
         sBwCam.zone = sScene.zone;
+        if (sBwCamZoneOverrideZone != sScene.zone)
+            sBwCamZoneOverride = 0;
         if (fresh || (!sBwCam.evActive && !sBwCam.moving && !sBwCam.shakeState && !sBwCam.gateState))
             BwCamZoneDefaults();
         if (fresh)
@@ -1176,6 +1192,29 @@ bool32 Web3D_StepDemo(u32 frames, u32 *waited)
 EMSCRIPTEN_KEEPALIVE const void *Web_Get3DScene(void)
 {
     return &sScene;
+}
+
+// Black's zone gimmick models: their state is kept by the scripts' side (src/bw_cmds_b.inc, BwG3d), the
+// page draws them from it (platform/web/pokeworld.js reads it through Web_GetGimmicks)
+static const void *sGimmickScene;
+
+void Web3D_SetGimmicks(const void *scene)
+{
+    sGimmickScene = scene;
+}
+
+EMSCRIPTEN_KEEPALIVE const void *Web_GetGimmicks(void)
+{
+    return sScene.zone ? sGimmickScene : NULL;
+}
+
+// the height of the 3D map's ground at world (x, z) (fx32; the converter's samples, unova3d.js)
+s32 Web3D_GroundHeight(s32 x, s32 z)
+{
+    double h = EM_ASM_DOUBLE({
+        return (typeof PW3D !== 'undefined' && PW3D.groundHeight) ? PW3D.groundHeight($0, $1) : 0;
+    }, x >> 12, z >> 12);
+    return (s32)lround(h * 4096);
 }
 
 #endif // PLATFORM_WEB

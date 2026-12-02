@@ -724,6 +724,31 @@ void MovementType_BwNpc(struct Sprite *sprite)
     UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, BwNpc_Callback);
 }
 
+// for Black's trainer scripts (src/bw_cmds_a.inc): an actor's move code (Black 0x0216d5a0, +14;
+// 0: not one of the codes run here) and ActorSetMoveCode's other codes (0x0216e0e8)
+u8 BwNpc_MoveCode(struct ObjectEvent *obj)
+{
+    struct BwNpcState *st = &sBwNpc[obj - gObjectEvents];
+    const struct BwNpcMove *m;
+    if (obj->movementType != MOVEMENT_TYPE_BW_NPC)
+        return 0;
+    if (gSprites[obj->spriteId].sTypeFuncId != 0 && st->localId == obj->localId && st->mapNum == obj->mapNum
+     && st->mapGroup == obj->mapGroup)
+        return st->code;
+    m = FindMove(obj);
+    return m ? m->code : 0;
+}
+
+void BwNpc_SetMoveCode(struct ObjectEvent *obj, u8 code)
+{
+    struct BwNpcState *st = &sBwNpc[obj - gObjectEvents];
+    SetTrainerMovementType(obj, MOVEMENT_TYPE_BW_NPC);
+    Init(obj, st);
+    gSprites[obj->spriteId].sTypeFuncId = 1;
+    st->code = code;
+    st->kind = KindOf(code);
+}
+
 #ifdef PLATFORM_WEB
 // (<emscripten.h> clashes with our headers' abs(): declared here, as bw_script.c does)
 extern void emscripten_log(int flags, const char *format, ...);

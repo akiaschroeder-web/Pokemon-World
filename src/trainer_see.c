@@ -21,6 +21,7 @@
 #include "constants/field_effects.h"
 #include "constants/script_commands.h"
 #include "constants/trainer_types.h"
+#include "bw_script.h"
 
 // this file's functions
 static u8 CheckTrainer(u8 objectEventId);
@@ -442,6 +443,14 @@ bool8 CheckForTrainersWantingBattle(void)
     if (FlagGet(OW_FLAG_NO_TRAINER_SEE))
         return FALSE;
 
+    // Pokémon World: Unova's trainers see you as Pokémon Black's do and run Black's own trainer
+    // script (src/bw_cmds_a.inc); -1 there: not a Unova map
+    {
+        s32 bw = BwScript_TrainerEye();
+        if (bw >= 0)
+            return bw;
+    }
+
     gNoOfApproachingTrainers = 0;
     gApproachingTrainerId = 0;
 
@@ -596,6 +605,11 @@ static u8 CheckTrainer(u8 objectEventId)
     gNoOfApproachingTrainers++;
 
     return numTrainers;
+}
+
+u8 TrainerSee_ApproachDistance(struct ObjectEvent *trainerObj)
+{
+    return GetTrainerApproachDistance(trainerObj);
 }
 
 static u8 GetTrainerApproachDistance(struct ObjectEvent *trainerObj)

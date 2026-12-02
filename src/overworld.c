@@ -1717,6 +1717,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
         }
     }
     BwRail_Frame();
+    BwScript_GimmickFrame();   // Pokémon World: Unova's zone gimmick models (src/bw_cmds_b.inc)
     // If stop running but keep holding B -> fix follower frame.
     if (PlayerHasFollowerNPC() && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT) && IsPlayerStandingStill())
         ObjectEventSetHeldMovement(&gObjectEvents[GetFollowerNPCObjectId()], GetFaceDirectionAnimNum(gObjectEvents[GetFollowerNPCObjectId()].facingDirection));

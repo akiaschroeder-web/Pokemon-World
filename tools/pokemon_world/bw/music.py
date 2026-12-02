@@ -58,7 +58,30 @@ ENGINE_SONGS = ['SEQ_BGM_VS_NORAPOKE', 'SEQ_BGM_VS_TSUYOPOKE', 'SEQ_BGM_VS_TRAIN
                 'SEQ_BGM_VS_RIVAL', 'SEQ_BGM_VS_PLASMA', 'SEQ_BGM_VS_SHITENNO', 'SEQ_BGM_VS_CHAMP', 'SEQ_BGM_VS_N',
                 'SEQ_BGM_STARTING', 'SEQ_BGM_STARTING2',   # the new game's introduction (juniper_intro.c)
                 'SEQ_BGM_VS_G_CIS', 'SEQ_BGM_VS_SHIN', 'SEQ_BGM_WIN1', 'SEQ_BGM_WIN2', 'SEQ_BGM_WIN3', 'SEQ_BGM_WIN4'] + ['SEQ_BGM_EYE_%02d' % i for i in range(1, 14)] + ['SEQ_BGM_EYE_PLASMA'] +                [s for _, s in FANFARES]
-DUMMY_VOICE = '\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0\n'
+# Sound effects Black's own code plays (0x020061e4 / 0x02006148 with a constant id, not a script's SEPlay)
+# in what we converted: script command handlers, movement codes, rails and zone gimmicks. Found by
+# following the handlers' calls (Thumb) and scanning the gimmick overlays for "ldr r0,=id; bl SE".
+# Keep new ids at the end: import_bw.py adds these last, so the songs before them keep their numbers.
+FIELD_SES = [
+    0x55A, 0x55E, 0x6ED,                 # rails (src/bw_rail.c): bump, jump, slide (ov21 0x021a4ecc..)
+    0x55B, 0x55D,                        # the PC: on / off (ov21 0x021c96ee, 0x021c9872)
+    0x676,                               # 0x7E ActorPlayTeleportSeq (0x021b2250)
+    0x678,                               # 0xC1 MapChangeQuicksand: 0x021bb578 -> 0x021bb778(0)
+    0x72C,                               # 0x3C/0x3D/0x48/0x49's last param 1: the balloon opening (0x0219128e)
+    0x7A1,                               # 0x1BB the League's lift (0x0216c15a, 0x0216c3a2)
+    0x7B7,                               # movement 0xB8 / 0xB9, the Shadow Triad (0x02198e9c, 0x02198eb4)
+    0x7E5, 0x7E6,                        # movement 0xBC, object 221's frames 0 / 3 (0x02199fea / ee)
+    0x7E7,                               # movement 0xAE, object 211 (0x02199db4)
+    0x689,                               # Nimbasa Gym, ov39 0x021f3fe0
+    0x6C8, 0x6DC,                        # Castelia Gym's walls, ov38 0x021f441e / 0x021f449c
+    0x6CA, 0x6CD, 0x6DA,                 # Driftveil Gym's lifts (ov43)
+    0x6D0, 0x6F0,                        # Icirrus Gym's bridges (ov45)
+    0x6D4, 0x6D9, 0x6FC, 0x6FD,          # gimmick levers / stances / flips (src/bw_cmds_b.inc)
+    0x566, 0x567, 0x793,                 # ov59 0x021f39e2 / 0x021f3ac2 / 0x021f3ac6
+    0x7CC, 0x7D0, 0x7F2,                 # ov64 0x021f38d6 / .. / 0x021f38f4
+    0x7CB,                               # ov64 0x021f38b8 (needs our SSEQ reader: read_events)
+]
+DUMMY_VOICE ='\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0\n'
 
 
 def amp(v):
@@ -193,6 +216,76 @@ class Walker:
         except Exception:
             pass
         return None
+
+
+# ---------------------------------------------------------------- our own SSEQ reader
+# ndspy reads 0xE0 (modulation delay) with a 1-byte argument; the Nitro sequence player's is 2 bytes
+# (SSEQPlayer / VGMTrans), so a sequence using it desyncs (SEQ_SE_FLD_162: "Event 0x90 unrecognized").
+# This reader decodes the event bytes linearly with the player's sizes and builds ndspy's event objects
+# for Walker. Used where ndspy fails, for FIELD_SES only (write: other sequences keep ndspy's result so
+# the song table doesn't change under the maps).
+def _varlen(d, o):
+    v = 0
+    while True:
+        b = d[o]
+        o += 1
+        v = (v << 7) | (b & 0x7F)
+        if not b & 0x80:
+            return v, o
+
+
+class OwnSequence:
+    def __init__(self, sseq):
+        self.bankID = sseq.bankID
+        self.events = read_events(sseq.eventsData)
+
+
+def read_events(d):
+    at, fix, o = {}, [], 0
+    while o < len(d):
+        t, start = d[o], o
+        o += 1
+        if t < 0x80:                                   # note: velocity, varlen length
+            vel = d[o]
+            dur, o = _varlen(d, o + 1)
+            e = sq.NoteSequenceEvent(t, vel, dur)
+        elif t == 0x80:
+            dur, o = _varlen(d, o)
+            e = sq.RestSequenceEvent(dur)
+        elif t == 0x81:
+            v, o = _varlen(d, o)
+            e = sq.InstrumentSwitchSequenceEvent(v >> 7, v & 0x7F)
+        elif t == 0x93:                                # open track: number, 3-byte offset
+            e = sq.BeginTrackSequenceEvent(d[o], None)
+            fix.append((e, 'firstEvent', int.from_bytes(d[o + 1:o + 4], 'little')))
+            o += 4
+        elif t in (0x94, 0x95):                        # jump / call: 3-byte offset
+            e = (sq.JumpSequenceEvent if t == 0x94 else sq.CallSequenceEvent)(None)
+            fix.append((e, 'destination', int.from_bytes(d[o:o + 3], 'little')))
+            o += 3
+        elif t in (0xE0, 0xE1, 0xE3):                  # 2-byte arguments
+            v = struct.unpack_from('<h' if t != 0xE1 else '<H', d, o)[0]
+            o += 2
+            e = sq.TempoSequenceEvent(v) if t == 0xE1 else sq._EVENT_TYPES[t](v)
+        elif 0xB0 <= t <= 0xBD:                        # variable ops: var, s16
+            o += 3
+            continue
+        elif t in (0xA0, 0xA1):                        # random / from-variable prefixes: not supported here
+            raise ValueError('own SSEQ reader: event %#x' % t)
+        elif t == 0xFE:
+            o += 2
+            continue
+        elif t in sq._EVENT_TYPES:                     # the rest: 0 (0xA2, 0xFC-0xFF) or 1-byte args
+            e = sq._EVENT_TYPES[t].fromData(t, d, start)
+            o = start + (1 if t in (0xA2, 0xFC, 0xFD, 0xFF) else 2)
+        else:
+            raise ValueError('own SSEQ reader: event %#x' % t)
+        at[start] = e
+    for e, field, off in fix:
+        if off not in at:
+            raise ValueError('own SSEQ reader: target %#x' % off)
+        setattr(e, field, at[off])
+    return [at[k] for k in sorted(at)]
 
 
 def vlq(n):
@@ -485,8 +578,14 @@ def write(rom, seq_names, first_id):
         try:
             sseq.parse()
         except Exception as ex:          # ndspy can't read every command (0x82...): leave the song out
-            print('music: %s skipped (%s)' % (name, ex))
-            continue
+            try:                         # our reader, for the field SEs (see read_events)
+                if sid not in FIELD_SES:
+                    raise
+                sseq = OwnSequence(sseq)
+                print('music: %s read with our SSEQ reader (ndspy: %s)' % (name, ex))
+            except Exception:
+                print('music: %s skipped (%s)' % (name, ex))
+                continue
         if sseq.bankID >= len(sdat.banks) or sdat.banks[sseq.bankID][1] is None:
             continue
         bank = sdat.banks[sseq.bankID][1]

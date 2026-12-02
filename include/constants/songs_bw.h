@@ -214,7 +214,39 @@
 #define MUS_BW_EYE_13                    (BW_SONGS_START + 205)
 #define MUS_BW_ME_SHINKAOME              (BW_SONGS_START + 206)
 #define MUS_BW_ME_KINOMI                 (BW_SONGS_START + 207)
-#define BW_SONGS_END (BW_SONGS_START + 207)
+#define MUS_BW_SE_WALL_HIT               (BW_SONGS_START + 208)
+#define MUS_BW_SE_DANSA                  (BW_SONGS_START + 209)
+#define MUS_BW_SE_FLD_92                 (BW_SONGS_START + 210)
+#define MUS_BW_SE_PC_ON                  (BW_SONGS_START + 211)
+#define MUS_BW_SE_PC_LOGOFF              (BW_SONGS_START + 212)
+#define MUS_BW_SE_FLD_05                 (BW_SONGS_START + 213)
+#define MUS_BW_SE_FLD_07                 (BW_SONGS_START + 214)
+#define MUS_BW_SE_SYS_58                 (BW_SONGS_START + 215)
+#define MUS_BW_SE_FLD_148                (BW_SONGS_START + 216)
+#define MUS_BW_SE_FLD_152                (BW_SONGS_START + 217)
+#define MUS_BW_SE_FLD_167                (BW_SONGS_START + 218)
+#define MUS_BW_SE_FLD_168                (BW_SONGS_START + 219)
+#define MUS_BW_SE_FLD_169                (BW_SONGS_START + 220)
+#define MUS_BW_SE_FLD_24                 (BW_SONGS_START + 221)
+#define MUS_BW_SE_FLD_57                 (BW_SONGS_START + 222)
+#define MUS_BW_SE_FLD_77                 (BW_SONGS_START + 223)
+#define MUS_BW_SE_FLD_59                 (BW_SONGS_START + 224)
+#define MUS_BW_SE_FLD_62                 (BW_SONGS_START + 225)
+#define MUS_BW_SE_FLD_75                 (BW_SONGS_START + 226)
+#define MUS_BW_SE_FLD_65                 (BW_SONGS_START + 227)
+#define MUS_BW_SE_FLD_95                 (BW_SONGS_START + 228)
+#define MUS_BW_SE_FLD_69                 (BW_SONGS_START + 229)
+#define MUS_BW_SE_FLD_74                 (BW_SONGS_START + 230)
+#define MUS_BW_SE_FLD_96                 (BW_SONGS_START + 231)
+#define MUS_BW_SE_FLD_97                 (BW_SONGS_START + 232)
+#define MUS_BW_SE_NAGERU                 (BW_SONGS_START + 233)
+#define MUS_BW_SE_BOWA2                  (BW_SONGS_START + 234)
+#define MUS_BW_SE_FLD_146                (BW_SONGS_START + 235)
+#define MUS_BW_SE_FLD_163                (BW_SONGS_START + 236)
+#define MUS_BW_SE_FLD_165                (BW_SONGS_START + 237)
+#define MUS_BW_SE_FLD_175                (BW_SONGS_START + 238)
+#define MUS_BW_SE_FLD_162                (BW_SONGS_START + 239)
+#define BW_SONGS_END (BW_SONGS_START + 239)
 
 // For the debug menu's sound test
 #define BW_SOUND_LIST_BGM \
@@ -426,6 +458,38 @@
     X(MUS_BW_EYE_13) \
     X(MUS_BW_ME_SHINKAOME) \
     X(MUS_BW_ME_KINOMI) \
+    X(MUS_BW_SE_WALL_HIT) \
+    X(MUS_BW_SE_DANSA) \
+    X(MUS_BW_SE_FLD_92) \
+    X(MUS_BW_SE_PC_ON) \
+    X(MUS_BW_SE_PC_LOGOFF) \
+    X(MUS_BW_SE_FLD_05) \
+    X(MUS_BW_SE_FLD_07) \
+    X(MUS_BW_SE_SYS_58) \
+    X(MUS_BW_SE_FLD_148) \
+    X(MUS_BW_SE_FLD_152) \
+    X(MUS_BW_SE_FLD_167) \
+    X(MUS_BW_SE_FLD_168) \
+    X(MUS_BW_SE_FLD_169) \
+    X(MUS_BW_SE_FLD_24) \
+    X(MUS_BW_SE_FLD_57) \
+    X(MUS_BW_SE_FLD_77) \
+    X(MUS_BW_SE_FLD_59) \
+    X(MUS_BW_SE_FLD_62) \
+    X(MUS_BW_SE_FLD_75) \
+    X(MUS_BW_SE_FLD_65) \
+    X(MUS_BW_SE_FLD_95) \
+    X(MUS_BW_SE_FLD_69) \
+    X(MUS_BW_SE_FLD_74) \
+    X(MUS_BW_SE_FLD_96) \
+    X(MUS_BW_SE_FLD_97) \
+    X(MUS_BW_SE_NAGERU) \
+    X(MUS_BW_SE_BOWA2) \
+    X(MUS_BW_SE_FLD_146) \
+    X(MUS_BW_SE_FLD_163) \
+    X(MUS_BW_SE_FLD_165) \
+    X(MUS_BW_SE_FLD_175) \
+    X(MUS_BW_SE_FLD_162) \
 
 
 #endif

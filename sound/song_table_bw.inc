@@ -208,3 +208,35 @@
 	song mus_bw_eye_13, MUSIC_PLAYER_BGM, 0
 	song mus_bw_me_shinkaome, MUSIC_PLAYER_SE2, 2
 	song mus_bw_me_kinomi, MUSIC_PLAYER_SE2, 2
+	song mus_bw_se_wall_hit, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_dansa, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_92, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_pc_on, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_pc_logoff, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_05, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_07, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_sys_58, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_148, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_152, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_167, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_168, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_169, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_24, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_57, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_77, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_59, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_62, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_75, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_65, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_95, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_69, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_74, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_96, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_97, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_nageru, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_bowa2, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_146, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_163, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_165, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_175, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_162, MUSIC_PLAYER_SE2, 0

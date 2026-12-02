@@ -20,6 +20,48 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj1 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj7_Bw10[] =
+{
+    ANIMCMD_FRAME(9, 32),
+    ANIMCMD_FRAME(10, 16),
+    ANIMCMD_END,
+};
+static const union AnimCmd sAnim_UnovaObj7_Bw11[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj7_Bw12[] =
+{
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj7[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj7_Bw10,
+    [21] = sAnim_UnovaObj7_Bw11,
+    [22] = sAnim_UnovaObj7_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj7 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ7,
@@ -34,7 +76,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj7 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj7,
     .images = sPicTable_UnovaObj7,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -1369,6 +1411,51 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj77 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj78_Bw10[] =
+{
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_FRAME(7, 8),
+    ANIMCMD_FRAME(8, 12),
+    ANIMCMD_FRAME(7, 8),
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj78_Bw11[] =
+{
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj78_Bw12[] =
+{
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj78[] = {
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    [20] = sAnim_UnovaObj78_Bw10,
+    [21] = sAnim_UnovaObj78_Bw11,
+    [22] = sAnim_UnovaObj78_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj78 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ78,
@@ -1383,7 +1470,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj78 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Inanimate,
+    .anims = sAnimTable_UnovaObj78,
     .images = sPicTable_UnovaObj78,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -1502,6 +1589,51 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj84 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj85_Bw10[] =
+{
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_FRAME(7, 8),
+    ANIMCMD_FRAME(8, 12),
+    ANIMCMD_FRAME(7, 8),
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj85_Bw11[] =
+{
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj85_Bw12[] =
+{
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj85[] = {
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    sAnim_StayStill,
+    [20] = sAnim_UnovaObj85_Bw10,
+    [21] = sAnim_UnovaObj85_Bw11,
+    [22] = sAnim_UnovaObj85_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj85 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ85,
@@ -1516,7 +1648,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj85 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Inanimate,
+    .anims = sAnimTable_UnovaObj85,
     .images = sPicTable_UnovaObj85,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -1654,6 +1786,47 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj92 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj93_Bw10[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj93_Bw11[] =
+{
+    ANIMCMD_FRAME(6, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj93_Bw12[] =
+{
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj93[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj93_Bw10,
+    [21] = sAnim_UnovaObj93_Bw11,
+    [22] = sAnim_UnovaObj93_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj93 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ93,
@@ -1668,9 +1841,50 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj93 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj93,
     .images = sPicTable_UnovaObj93,
     .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const union AnimCmd sAnim_UnovaObj94_Bw10[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj94_Bw11[] =
+{
+    ANIMCMD_FRAME(6, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj94_Bw12[] =
+{
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj94[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj94_Bw10,
+    [21] = sAnim_UnovaObj94_Bw11,
+    [22] = sAnim_UnovaObj94_Bw12,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj94 = {
@@ -1687,9 +1901,50 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj94 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj94,
     .images = sPicTable_UnovaObj94,
     .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const union AnimCmd sAnim_UnovaObj95_Bw10[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj95_Bw11[] =
+{
+    ANIMCMD_FRAME(6, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj95_Bw12[] =
+{
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj95[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj95_Bw10,
+    [21] = sAnim_UnovaObj95_Bw11,
+    [22] = sAnim_UnovaObj95_Bw12,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj95 = {
@@ -1706,9 +1961,50 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj95 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj95,
     .images = sPicTable_UnovaObj95,
     .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const union AnimCmd sAnim_UnovaObj96_Bw10[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj96_Bw11[] =
+{
+    ANIMCMD_FRAME(6, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj96_Bw12[] =
+{
+    ANIMCMD_FRAME(3, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj96[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj96_Bw10,
+    [21] = sAnim_UnovaObj96_Bw11,
+    [22] = sAnim_UnovaObj96_Bw12,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj96 = {
@@ -1725,9 +2021,56 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj96 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj96,
     .images = sPicTable_UnovaObj96,
     .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const union AnimCmd sAnim_UnovaObj97_Bw10[] =
+{
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(9, 8),
+    ANIMCMD_FRAME(10, 8),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(10, 8),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj97_Bw11[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj97_Bw12[] =
+{
+    ANIMCMD_FRAME(6, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj97[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj97_Bw10,
+    [21] = sAnim_UnovaObj97_Bw11,
+    [22] = sAnim_UnovaObj97_Bw12,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj97 = {
@@ -1744,7 +2087,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj97 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj97,
     .images = sPicTable_UnovaObj97,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -1787,6 +2130,53 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj99 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj100_Bw10[] =
+{
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_FRAME(9, 10),
+    ANIMCMD_FRAME(10, 4),
+    ANIMCMD_FRAME(12, 20),
+    ANIMCMD_FRAME(11, 10),
+    ANIMCMD_FRAME(10, 4),
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj100_Bw11[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj100_Bw12[] =
+{
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj100[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj100_Bw10,
+    [21] = sAnim_UnovaObj100_Bw11,
+    [22] = sAnim_UnovaObj100_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj100 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ100,
@@ -1801,7 +2191,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj100 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj100,
     .images = sPicTable_UnovaObj100,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -1844,6 +2234,64 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj102 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj103_Bw10[] =
+{
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_FRAME(9, 10),
+    ANIMCMD_FRAME(10, 4),
+    ANIMCMD_FRAME(12, 20),
+    ANIMCMD_FRAME(11, 20),
+    ANIMCMD_FRAME(10, 2),
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj103_Bw11[] =
+{
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(13, 8),
+    ANIMCMD_FRAME(14, 8),
+    ANIMCMD_FRAME(13, 8),
+    ANIMCMD_FRAME(15, 8),
+    ANIMCMD_FRAME(13, 8),
+    ANIMCMD_FRAME(14, 8),
+    ANIMCMD_FRAME(13, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj103_Bw12[] =
+{
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_FRAME(18, 10),
+    ANIMCMD_FRAME(16, 4),
+    ANIMCMD_FRAME(17, 20),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj103[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj103_Bw10,
+    [21] = sAnim_UnovaObj103_Bw11,
+    [22] = sAnim_UnovaObj103_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj103 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ103,
@@ -1858,7 +2306,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj103 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj103,
     .images = sPicTable_UnovaObj103,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -2110,6 +2558,64 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj122 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj123_Bw10[] =
+{
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_FRAME(5, 10),
+    ANIMCMD_FRAME(6, 10),
+    ANIMCMD_FRAME(0, 10),
+    ANIMCMD_FRAME(3, 10),
+    ANIMCMD_FRAME(4, 10),
+    ANIMCMD_FRAME(2, 10),
+    ANIMCMD_FRAME(7, 10),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj123_Bw11[] =
+{
+    ANIMCMD_FRAME(8, 10),
+    ANIMCMD_FRAME(9, 10),
+    ANIMCMD_FRAME(10, 10),
+    ANIMCMD_FRAME(11, 10),
+    ANIMCMD_FRAME(12, 10),
+    ANIMCMD_FRAME(13, 10),
+    ANIMCMD_FRAME(14, 10),
+    ANIMCMD_FRAME(15, 10),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj123_Bw12[] =
+{
+    ANIMCMD_FRAME(16, 16),
+    ANIMCMD_FRAME(17, 16),
+    ANIMCMD_FRAME(18, 16),
+    ANIMCMD_FRAME(19, 16),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj123[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj123_Bw10,
+    [21] = sAnim_UnovaObj123_Bw11,
+    [22] = sAnim_UnovaObj123_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj123 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ123,
@@ -2124,7 +2630,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj123 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj123,
     .images = sPicTable_UnovaObj123,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -2300,6 +2806,51 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj133 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj134_Bw10[] =
+{
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_FRAME(9, 16),
+    ANIMCMD_FRAME(10, 50),
+    ANIMCMD_FRAME(11, 6),
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj134_Bw11[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj134_Bw12[] =
+{
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj134[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj134_Bw10,
+    [21] = sAnim_UnovaObj134_Bw11,
+    [22] = sAnim_UnovaObj134_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj134 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ134,
@@ -2314,7 +2865,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj134 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj134,
     .images = sPicTable_UnovaObj134,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -2547,6 +3098,51 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj181 = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const union AnimCmd sAnim_UnovaObj182_Bw10[] =
+{
+    ANIMCMD_FRAME(11, 4),
+    ANIMCMD_FRAME(10, 4),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj182_Bw11[] =
+{
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_FRAME(10, 4),
+    ANIMCMD_FRAME(11, 4),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_UnovaObj182_Bw12[] =
+{
+    ANIMCMD_FRAME(1, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_UnovaObj182[] = {
+    sAnim_FaceSouth,
+    sAnim_FaceNorth,
+    sAnim_FaceWest,
+    sAnim_FaceEast,
+    sAnim_GoSouth,
+    sAnim_GoNorth,
+    sAnim_GoWest,
+    sAnim_GoEast,
+    sAnim_GoFastSouth,
+    sAnim_GoFastNorth,
+    sAnim_GoFastWest,
+    sAnim_GoFastEast,
+    sAnim_GoFasterSouth,
+    sAnim_GoFasterNorth,
+    sAnim_GoFasterWest,
+    sAnim_GoFasterEast,
+    sAnim_GoFastestSouth,
+    sAnim_GoFastestNorth,
+    sAnim_GoFastestWest,
+    sAnim_GoFastestEast,
+    [20] = sAnim_UnovaObj182_Bw10,
+    [21] = sAnim_UnovaObj182_Bw11,
+    [22] = sAnim_UnovaObj182_Bw12,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj182 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_UNOVA_OBJ182,
@@ -2561,7 +3157,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj182 = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_UnovaObj182,
     .images = sPicTable_UnovaObj182,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

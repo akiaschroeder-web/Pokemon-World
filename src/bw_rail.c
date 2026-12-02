@@ -2157,6 +2157,49 @@ bool32 BwRail_GridInput(struct FieldInput *input)
     return TRUE;
 }
 
+// 0x021a6dc4 (script command 0x195, Icirrus Gym's bridge ends): the player off the rail onto the
+// grid, or from the grid onto the rail where it stands, facing as it faces
+bool32 BwRail_SwitchGridRail(void)
+{
+    struct ObjectEvent *obj = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct RailLoc loc;
+    s16 ox, oy;
+    s32 pos[3];
+    u32 li;
+    s32 best = 0x7FFFFFFF;
+    u8 dir;
+    if (!sRail || !sRailZone || !sRailZone->nSwitch)
+        return FALSE;
+    if (sPlayerOnRail)
+    {
+        struct RailActor *a = Player();
+        if (!a)
+            return FALSE;
+        TakePlayerOffRail();
+        ObjectEventTurn(obj, sOurDir[a->facing & 3]);
+        return TRUE;
+    }
+    dir = BwDirOf(obj->facingDirection);
+    BwScript_ZoneOrigin(&ox, &oy);
+    pos[0] = ((obj->currentCoords.x - MAP_OFFSET + ox) * 16 + 8) << 12;
+    pos[2] = ((obj->currentCoords.y - MAP_OFFSET + oy) * 16 + 8) << 12;
+    pos[1] = 0;
+    for (li = 0; li < sRail->nPoints; li++)   // as BwRail_GridInput: the nearest rail point's height
+    {
+        const s32 *p = sRail->points[li].pos;
+        s32 dx = (p[0] - pos[0]) >> 12, dz = (p[2] - pos[2]) >> 12;
+        if (dx * dx + dz * dz < best)
+        {
+            best = dx * dx + dz * dz;
+            pos[1] = p[1];
+        }
+    }
+    if (!FindRailLocAt(pos, dir, &loc))
+        return FALSE;
+    PutPlayerOnRail(&loc, dir);
+    return TRUE;
+}
+
 // ---- the camera (0x021b79f0; the camera functions 0x021dddb8; camera areas 0x021ab660) --------
 
 bool32 BwRail_CameraAttached(void)

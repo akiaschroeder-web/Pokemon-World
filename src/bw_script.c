@@ -159,6 +159,9 @@ enum BwWait
     BW_WAIT_CAMERA,      // event camera piece: EVCameraInit / Wait / Shake (Web3D_CameraBusy(cameraWhat))
     BW_WAIT_GATE_VIEW,   // event camera piece: the gates' binoculars (0x17E), cameraPhase 0..2
     BW_WAIT_MUSICAL_PARTY, // the Musical's party screen (0x16E)
+#define BW_CMDS_ENUM
+#include "bw_cmds_parts.inc"
+#undef BW_CMDS_ENUM
 };
 
 struct BwFrame
@@ -534,6 +537,149 @@ static u32 AddDelay(u8 *moves, u32 n, u32 frames)
 
 static u8 OurDir(u16 bwDir);
 static struct ObjectEvent *ActorObject(u16 actor);
+static void PlayBwSE(u16 id, u16 fallback);
+
+#include "data/bw_obj_poses.h"   // sBwPoseObjs: objects whose anim tables carry the poses (bw/sprites.py)
+
+// Black's object code of one of our object events (our graphics id back through sBwObjGfx); 0xFFFF: none
+static u16 BwObjCodeOf(const struct ObjectEvent *obj)
+{
+    u32 i;
+    if (obj)
+        for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
+            if (sBwObjGfx[i][1] == obj->graphicsId)
+                return sBwObjGfx[i][0];
+    return 0xFFFF;
+}
+
+static bool32 BwHasPoses(u16 objCode)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sBwPoseObjs); i++)
+        if (sBwPoseObjs[i] == objCode)
+            return TRUE;
+    return FALSE;
+}
+
+// MOVEMENT_ACTION_BW_HOOK: what a movement list does between its movements, in list order per object
+#define BW_POSE_ANIM 20   // bw/sprites.py POSE_ANIM: anims 20-22 = special animations 10-12
+enum { BW_HOOK_SE, BW_HOOK_POSE, BW_HOOK_STAND };
+#define BW_HOOKS 48
+static EWRAM_DATA struct { u8 localId, kind; u16 arg; } sBwHooks[BW_HOOKS] = {0};
+static EWRAM_DATA u8 sBwHookCount = 0;
+
+static void ClearHooks(u8 localId)
+{
+    u32 i, k = 0;
+    for (i = 0; i < sBwHookCount; i++)
+        if (sBwHooks[i].localId != localId)
+            sBwHooks[k++] = sBwHooks[i];
+    sBwHookCount = k;
+}
+
+// appends a hook step (it takes one frame, like any movement action)
+static u32 AddHook(u8 *moves, u32 n, u8 localId, u8 kind, u16 arg)
+{
+    if (!localId || n >= 63 || sBwHookCount >= BW_HOOKS)
+        return n;
+    sBwHooks[sBwHookCount].localId = localId;
+    sBwHooks[sBwHookCount].kind = kind;
+    sBwHooks[sBwHookCount].arg = arg;
+    sBwHookCount++;
+    moves[n++] = MOVEMENT_ACTION_BW_HOOK;
+    return n;
+}
+
+void BwScript_MovementHook(struct ObjectEvent *obj, struct Sprite *sprite)
+{
+    u32 i;
+    for (i = 0; i < sBwHookCount; i++)
+    {
+        if (sBwHooks[i].localId != obj->localId)
+            continue;
+#ifdef PLATFORM_WEB
+        if (gBwRefTrace)     // the harness: when each pose / sound starts
+            emscripten_log(1, "[ref] hook %u obj %d kind %d arg %d", gMain.vblankCounter1, obj->localId,
+                           sBwHooks[i].kind, sBwHooks[i].arg);
+#endif
+        switch (sBwHooks[i].kind)
+        {
+        case BW_HOOK_SE:
+            PlayBwSE(sBwHooks[i].arg, 0);
+            break;
+        case BW_HOOK_POSE:    // Black's draw proc switches to the animation (0x0205082c) and plays it
+            StartSpriteAnim(sprite, BW_POSE_ANIM + sBwHooks[i].arg);
+            sprite->animPaused = FALSE;
+            break;
+        case BW_HOOK_STAND:   // the code set +42 back to 0: the standing frame for its facing
+            StartSpriteAnim(sprite, GetFaceDirectionAnimNum(obj->facingDirection));
+            sprite->animPaused = TRUE;
+            break;
+        }
+        for (; i + 1 < sBwHookCount; i++)
+            sBwHooks[i] = sBwHooks[i + 1];
+        sBwHookCount--;
+        return;
+    }
+}
+
+// Movement kind 6 (codes 0x64, 0xAE, 0xB1-0xB3, 0xB5, 0xB6, 0xB8, 0xB9, 0xBB): how long the actor's
+// special animation takes in Black for the actor's object (bw/movement.py SPECIAL_*)
+static u32 BwSpecialAnimFrames(u16 code, u16 objCode)
+{
+    u32 i;
+    u16 frames = 0;
+    for (i = 0; i < ARRAY_COUNT(sBwSpecialAnims); i++)
+    {
+        if (sBwSpecialAnims[i][0] != code)
+            continue;
+        if (sBwSpecialAnims[i][1] == objCode)
+            return sBwSpecialAnims[i][2];
+        if (sBwSpecialAnims[i][1] == 0xFFFF)
+            frames = sBwSpecialAnims[i][2];
+    }
+    return frames;
+}
+
+// One run of a kind-6 code: its pose (if the object's sheet has it), the sounds its steps play on
+// their ticks (sBwMoveSEs: the object's own rows, else the 0xFFFF ones), Black's length, and back to
+// standing for the codes that set +42 to 0 at the end. Hook steps count as one frame each.
+static u32 AddSpecialCode(u8 *moves, u32 n, u8 localId, u16 code, const struct ObjectEvent *obj)
+{
+    u16 objCode = BwObjCodeOf(obj);
+    u32 total = BwSpecialAnimFrames(code, objCode), t = 0, i;
+    bool32 own = FALSE, pose = FALSE, back = FALSE;
+    for (i = 0; i < ARRAY_COUNT(sBwSpecialPoses); i++)
+        if (sBwSpecialPoses[i][0] == code && obj && !obj->isPlayer && BwHasPoses(objCode))
+        {
+            pose = TRUE;
+            back = sBwSpecialPoses[i][2];
+            n = AddHook(moves, n, localId, BW_HOOK_POSE, sBwSpecialPoses[i][1]);
+            t++;
+        }
+    for (i = 0; i < ARRAY_COUNT(sBwMoveSEs); i++)
+        if (sBwMoveSEs[i][0] == code && sBwMoveSEs[i][1] == objCode)
+            own = TRUE;
+    for (i = 0; i < ARRAY_COUNT(sBwMoveSEs); i++)
+    {
+        if (sBwMoveSEs[i][0] != code || sBwMoveSEs[i][1] != (own ? objCode : 0xFFFF))
+            continue;
+        if (sBwMoveSEs[i][2] > t)
+        {
+            n = AddDelay(moves, n, sBwMoveSEs[i][2] - t);
+            t = sBwMoveSEs[i][2];
+        }
+        n = AddHook(moves, n, localId, BW_HOOK_SE, sBwMoveSEs[i][3]);
+        t++;
+    }
+    if (pose && back && total > 0)
+        total--;
+    if (total > t)
+        n = AddDelay(moves, n, total - t);
+    if (pose && back)
+        n = AddHook(moves, n, localId, BW_HOOK_STAND, 0);
+    return n;
+}
 
 // A movement list (bw/movement.py's table): each code takes Black's time - where we have no action
 // as slow or as long as Black's, ours is padded with a delay (kinds 4 and 5).
@@ -546,6 +692,7 @@ static void StartMovement(u16 actor, const u8 *list, u32 limit)
     struct ObjectEvent *obj = ActorObject(actor);
     if (obj && BwRail_StartMoveList(obj, list, limit))   // on a rail: Black's rail code table (src/bw_rail.c)
         return;
+    ClearHooks(localId);                 // a new list replaces the old one's steps
     if (obj && obj->facingDirection >= DIR_SOUTH && obj->facingDirection <= DIR_EAST)
         facing = obj->facingDirection;
     while (limit >= 4 && n < 63)
@@ -587,6 +734,10 @@ static void StartMovement(u16 actor, const u8 *list, u32 limit)
                 moves[n++] = c->action + (facing - DIR_SOUTH);
                 n = AddDelay(moves, n, c->frames);
             }
+            break;
+        case 6: // the actor's special animation (pose, sounds, Black's length for its object), count times
+            for (i = 0; i < (count ? count : 1) && n < 63; i++)
+                n = AddSpecialCode(moves, n, localId, code, obj);
             break;
         }
     }
@@ -1251,7 +1402,9 @@ static bool32 StartTrainerBattle(u16 tr1, u16 tr2, bool32 canLose)
 {
     if (!tr1 || tr1 >= UNOVA_TRAINERS_COUNT)
         return FALSE;
-    if (tr2 >= UNOVA_TRAINERS_COUNT)
+    // Black's CallTrainerBattle (0x021aeabd) passes a double trainer as its own second trainer (the
+    // sight script's pair does too): ours is one trainer with a double battle
+    if (tr2 >= UNOVA_TRAINERS_COUNT || tr2 == tr1)
         tr2 = 0;
     InitTrainerBattleParameter();
     TRAINER_BATTLE_PARAM.opponentA = UNOVA_TRAINERS_START + tr1;
@@ -1329,6 +1482,11 @@ static struct ObjectEventTemplate *BwNpcTemplate(u16 index)
 // Black 0x02162788: NPC `index`'s script id. Black's commands only give trainer scripts this way
 // (3000 + id, or 5000 + id for a pair's second NPC: the same battle, 0x0215a460); ours are the
 // trainerbattle scripts the converter made for the trainer table's trainers.
+// NPCs given a pair's second trainer script (5000 + id) at run time (0x1F3): (zone, NPC id), so
+// talking to them / their sight runs 5000 + id as Black's does (bw_cmds_a.inc BwTrainerScriptOfObject)
+static EWRAM_DATA u16 sBwSecondNpcsSet[8][2] = {0};
+static EWRAM_DATA u8 sBwSecondNpcsSetNext = 0;
+
 static void BwSetNpcScript(u16 index, u16 script)
 {
     struct ObjectEventTemplate *t = BwNpcTemplate(index);
@@ -1337,6 +1495,19 @@ static void BwSetNpcScript(u16 index, u16 script)
     if (!t || script < 3000 || script >= 7000)
         return;
     tr = script < 5000 ? script - 3000 : script - 5000;
+    if (CurrentZoneMap())
+    {
+        u16 zone = CurrentZoneMap()->zone;
+        for (i = 0; i < ARRAY_COUNT(sBwSecondNpcsSet); i++)
+            if (sBwSecondNpcsSet[i][0] == zone + 1 && sBwSecondNpcsSet[i][1] == index)
+                sBwSecondNpcsSet[i][0] = 0;   // its old entry: replaced below if it's a second NPC again
+        if (script >= 5000)
+        {
+            sBwSecondNpcsSet[sBwSecondNpcsSetNext][0] = zone + 1;   // 0 = empty
+            sBwSecondNpcsSet[sBwSecondNpcsSetNext][1] = index;
+            sBwSecondNpcsSetNext = (sBwSecondNpcsSetNext + 1) % ARRAY_COUNT(sBwSecondNpcsSet);
+        }
+    }
     for (i = 0; i < gBwTableTrainerScriptCount; i++)
     {
         if (gBwTableTrainerScripts[i].trainer == tr)
@@ -1830,6 +2001,10 @@ static void BwMakeTradeMon(const struct BwTrade *t, struct Pokemon *mon)
 }
 // ==== end of the Day Care / trade piece's helpers
 
+#define BW_CMDS_HELPERS
+#include "bw_cmds_parts.inc"
+#undef BW_CMDS_HELPERS
+
 static bool32 Waiting(void)
 {
     if (sVm.immediate)
@@ -1990,6 +2165,9 @@ static bool32 Waiting(void)
         BwVarSet(sVm.battleDest, gSpecialVar_Result);
         FlagSet(FLAG_SYS_POKEMON_GET);   // BW gives the menu its POKéMON entry with the starter
         break;
+#define BW_CMDS_WAITS
+#include "bw_cmds_parts.inc"
+#undef BW_CMDS_WAITS
     }
     sVm.wait = BW_WAIT_NONE;
     return FALSE;
@@ -2044,12 +2222,26 @@ static void StartCaptureDemo(void)
 // (global script 10090, which Black's field starts for the PC tile: table 0x021d3ce0 pairs the tile test
 // 0x021ab1a0, attribute 0xD6, with script 0x276A), its box app, the bag, and the link commands.
 
-// Black's sounds that bw/music.py hasn't converted fall back on ours: it converts only what the scripts
-// play with SEPlay, and SEQ_SE_PC_ON (1371) / SEQ_SE_PC_LOGOFF (1373) are played by the PC's sub-events
+// Black's sound effect `id`. bw/music.py converts what the scripts play with SEPlay and what Black's own
+// code plays in what we converted (music.py FIELD_SES); one it couldn't convert falls back on ours
+// (`fallback`, 0: silent)
 static void PlayBwSE(u16 id, u16 fallback)
 {
     u16 song = BwSong(id);
-    PlaySE(song ? song : fallback);
+    if (!song)
+        song = fallback;
+    if (song)
+        PlaySE(song);
+}
+
+// MsgActorEx / MsgActor / MsgActorGendered / MsgActorVersioned's last param (Black 0x021b0bac ->
+// 0x021b0adc -> 0x0219129c -> 0x021911b8): 1 plays SE 0x72C when the balloon opens (0x0219128e). Black
+// skips the opening while its balloon is up (0x02159190(2)); ours: while a message is open (unverified
+// for other kinds of window)
+static void BalloonOpenSE(u16 kind)
+{
+    if (kind == 1 && !sVm.messageOpen)
+        PlayBwSE(0x72C, 0);
 }
 
 // The PC's screen: Black's sub-events find the building of resource type 7 (0x0218bcb0 maps it to the
@@ -2341,17 +2533,23 @@ again:
         case 0x38: { u16 msg = Read16(); Read8(); ShowMessage(Message(BW_ZONE_TEXT, msg)); break; }   // MsgInfo
         case 0x3C: // MsgActorEx(file, msg, actor, pos, ?): Black 0x021b0bac shows nothing for an absent actor
         {
-            u16 file = BwFlex(Read16()), msg = Read16(), actor = BwFlex(Read16());
-            Read16(); Read16();
+            u16 file = BwFlex(Read16()), msg = Read16(), actor = BwFlex(Read16()), kind;
+            Read16();
+            kind = BwFlex(Read16());
             if (actor == BW_PLAYER_ACTOR || ActorObject(actor))
+            {
+                BalloonOpenSE(kind);
                 ShowMessage(Message(file, msg));
+            }
             break;
         }
         case 0x3D: // MsgActor(file, msg, pos, ?): Black 0x021b0d74, all VALUEs (the file too)
         {
             // unverified here: Black shows nothing with no talked-to actor; ours keeps no talked-to actor
-            u16 file = BwFlex(Read16()), msg = Read16();
-            Read16(); Read16();
+            u16 file = BwFlex(Read16()), msg = Read16(), kind;
+            Read16();
+            kind = BwFlex(Read16());
+            BalloonOpenSE(kind);
             ShowMessage(Message(file, msg));
             break;
         }
@@ -2359,10 +2557,14 @@ again:
         case 0x48: // MsgActorGendered (Black 0x021b0df0): file, male, female, actor, pos, ?
         case 0x49: // MsgActorVersioned (0x021b0e74): Black's is the second; then as 0x3C
         {
-            u16 file = BwFlex(Read16()), a = Read16(), b = Read16(), actor = BwFlex(Read16());
-            Read16(); Read16();
+            u16 file = BwFlex(Read16()), a = Read16(), b = Read16(), actor = BwFlex(Read16()), kind;
+            Read16();
+            kind = BwFlex(Read16());
             if (actor == BW_PLAYER_ACTOR || ActorObject(actor))
+            {
+                BalloonOpenSE(kind);
                 ShowMessage(Message(file, op == 0x49 ? b : (gSaveBlock2Ptr->playerGender == MALE ? a : b)));
+            }
             break;
         }
         case 0x4A: { u16 msg = Read16(); Read8(); ShowMessage(Message(BW_ZONE_TEXT, msg)); break; }   // MsgScream
@@ -2463,7 +2665,13 @@ again:
         // unverified: Black's 0x241 (0x021b1a20) only sets status bit 0x20 on the actor (0x0216db80 ->
         // 0x0216d548); what that bit does was not traced. Ours: the friends walk with you (AddCompanion)
         case 0x241: AddCompanion(BwFlex(Read16())); break;
-        case 0x66: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }   // ActorGetMoveCode (Black 0x021b1700): BW move codes not kept; 0 is Black's first store
+        case 0x66: // ActorGetMoveCode(-> dest, actor) (Black 0x021b1700): the actor's move code (0x0216de94 -> 0x0216d5a0)
+        {
+            u16 dest = Read16();
+            struct ObjectEvent *obj = ActorObject(BwFlex(Read16()));
+            BwVarSet(dest, obj ? BwNpc_MoveCode(obj) : 0);
+            break;
+        }
         case 0x6A: // ActorGetSpawnFlag (Black 0x021b19b0)
         {
             u16 actor = BwFlex(Read16()), dest = Read16();
@@ -3057,6 +3265,8 @@ again:
             z = Read16();
             if (op != 0xC1)
                 Read16();                                       // dir
+            if (op == 0xC1)                // its effect 0x021bb578(.., 0, 1) -> 0x021bb778(0): SE 0x678
+                PlayBwSE(0x678, 0);
             if (BwMapChange(zone, x, z))
                 return TRUE;
             break;
@@ -4197,7 +4407,7 @@ again:
                 break;
             if (!sBwPcStage)
             {
-                PlayBwSE(1371, SE_PC_ON);
+                PlayBwSE(1371, 0);
                 PokecenPCAnim(1, 0);
                 sBwPcStage = 1;
                 f->pc -= 2;                   // this command again when the sound has ended
@@ -4206,7 +4416,7 @@ again:
             else
             {
                 sBwPcStage = 0;
-                PlayBwSE(1372, SE_PC_LOGIN);
+                PlayBwSE(1372, 0);
                 PokecenPCAnim(4, 1);
             }
             break;
@@ -4221,7 +4431,7 @@ again:
                 break;
             if (mode == 0)
             {
-                PlayBwSE(1373, SE_PC_OFF);
+                PlayBwSE(1373, 0);
                 sVm.wait = BW_WAIT_SE;
             }
             PokecenPCAnim(1, 2);
@@ -4319,6 +4529,10 @@ again:
         case 0x164: BwFlex(Read16()); BwFlex(Read16()); break;   // Random Matchup app (Black 0x0215cc4c)
         case 0x165: BwFlex(Read16()); break;                     // Battle Videos / Musical Photos app (Black 0x0215cce8)
         case 0xC3: break;                               // MapChangeUnionRoom (Black 0x021afecc -> event 0x021850a8): no Union Room here
+
+#define BW_CMDS_CASES
+#include "bw_cmds_parts.inc"
+#undef BW_CMDS_CASES
 
         default:
             BW_TRACE("[bw] skip %x at %u", op, f->pc - 2);

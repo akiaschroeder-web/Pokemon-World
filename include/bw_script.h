@@ -25,5 +25,14 @@ u16 BwScript_VarGet(u16 id);
 u32 BwMapReplaceBits(void);                        // MapReplace ids that are on (bit n = id n)
 s32 BwScript_ZoneAllowsFly(void);                  // Black's fly-from flag here (Fly, Teleport); -1: not Unova
 s32 BwScript_ZoneWeather(void);                    // Black's weather here today (WEATHER_*); -1: the map's own
+struct ObjectEvent;
+struct Sprite;
+void BwScript_MovementHook(struct ObjectEvent *obj, struct Sprite *sprite);   // MOVEMENT_ACTION_BW_HOOK
+void BwScript_GimmickFrame(void);                  // every overworld frame: the zone gimmicks' 3D models (src/bw_cmds_b.inc)
+// Black's global trainer scripts (src/bw_cmds_a.inc)
+const u8 *BwScript_TrainerTalkScript(u8 objectEventId, const u8 *script);   // talking to a Unova trainer
+s32 BwScript_TrainerEye(void);                     // Black's trainer sight; -1: not Unova
+void Script_BwTrainerTalk(struct ScriptContext *ctx);
+void Script_BwTrainerEye(struct ScriptContext *ctx);
 
 #endif // GUARD_BW_SCRIPT_H

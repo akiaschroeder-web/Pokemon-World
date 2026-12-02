@@ -154,6 +154,19 @@ var Module = typeof Module !== 'undefined' ? Module : {};
                              at: [s[p + 15] / 4096, s[p + 16] / 4096, s[p + 17] / 4096], halfFov: u[p + 18] } : null;
     // BW's animated buildings: words 24-29 a request from the scripts, word 30 back: how many play
     u[p + 30] = PW3D.propCommand(u[p + 24], u[p + 25], u[p + 26], s[p + 27], s[p + 28], u[p + 29]);
+    // Black's zone gimmick models (src/bw_cmds_b.inc's BwG3d state: set, count, anims per object, then per
+    // object hidden, x, y, z, yaw and per animation valid, frame)
+    PW3D.gimmicks = null;
+    var gp = Module._Web_GetGimmicks ? Module._Web_GetGimmicks() >> 2 : 0;
+    if (gp && u[gp]) {
+      var gn = u[gp + 1], ga = u[gp + 2], objs = [];
+      for (var k = 0; k < gn; k++) {
+        var q = gp + 3 + k * (5 + 2 * ga), an = [];
+        for (var j = 0; j < ga; j++) an.push([s[q + 5 + 2 * j], s[q + 6 + 2 * j]]);
+        objs.push({ hidden: s[q], pos: [s[q + 1], s[q + 2], s[q + 3]], yaw: s[q + 4] & 0xFFFF, anims: an });
+      }
+      PW3D.gimmicks = { set: u[gp], objs: objs };
+    }
     PW3D.draw([tx, PW3D.groundHeight(tx, tz), tz], sprites, u[p + 3], u[p + 4], cam3);
   }
 

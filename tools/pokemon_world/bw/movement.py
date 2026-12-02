@@ -90,11 +90,83 @@ FALLBACK = {'MOVEMENT_ACTION_BW_WALK_SLOWER_DOWN': ('MOVEMENT_ACTION_WALK_SLOW_D
 FIXED_FRAMES = {'MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_DOWN': 31}   # emerald's own length where not 2^n
 SINGLE = {0x45: 'MOVEMENT_ACTION_SET_INVISIBLE', 0x46: 'MOVEMENT_ACTION_SET_VISIBLE',    # bit 0x04
           0x47: 'MOVEMENT_ACTION_LOCK_FACING_DIRECTION',                                 # bit 0x08
-          0x48: 'MOVEMENT_ACTION_UNLOCK_FACING_DIRECTION'}
-# codes with no equivalent yet (sprite-specific animations etc.; see the audit); 49's meaning is unverified
-UNMAPPED = {0x49, 0x64, 0xAC, 0xAE, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB8, 0xB9, 0xBB, 0xBC}
+          0x48: 'MOVEMENT_ACTION_UNLOCK_FACING_DIRECTION',
+          # 0x49 / 0x4A (02198b25 / 02198b39) set / clear actor flag 0x10, which stops the actor's model
+          # animation (021a000c passes "animate" = 0 to 020507f0 while it is set): our inanimate
+          0x49: 'MOVEMENT_ACTION_DISABLE_ANIMATION', 0x4A: 'MOVEMENT_ACTION_RESTORE_ANIMATION'}
+# done at once, nothing of ours to show: 0xB4 (02199f31) zeroes the actor's draw offset (+80; ours draws
+# none); 0xAC (02199d01) switches the actor to its model's special animation 10 (+42) and goes on - our
+# sprites have only the walking frames (bw/sprites.py), so the pose isn't drawn
+INSTANT = {0xAC, 0xB4}
+WAITS[0xBC] = 95   # 02199f51/02199f95: animation 10 for 95 counts of 0219fcc0 (one a tick, assumed);
+                   # for object 221 also SE 0x7E5 / 0x7E6 on its frames 0 / 3 - neither drawn nor played
+# --- the actor's special animations 10/11/12 (actor +42, 0x0216d674) ----------------------------------
+# Codes that set one, wait until the sprite says it has finished, then (some) go back to 0:
+#   0x64 = 10 then 0 (02198e45, 02198ec9); 0xB5 = 10, kept (02198e45, 02198f21); 0xB6 = 11 then 0
+#   (02198e61); 0xB8 / 0xB9 = SE 0x7B7 and 10 / 11 then 0 (02198e99 / 02198eb1, the Shadow Triad);
+#   0xBB = 12, kept (02198e7d, 02198f21). The wait (02198ec9 / 02198f21) asks the sprite's billboard
+#   animation (ARM 0x020508ec, tools: scratchpad arm.py) whether its current command (entry +28) is a
+#   control code (0x3FFC end, 0x3FFD goto, 0x3FFE loop, 0x3FFF jump).
+# Which animation: the people's draw procs (0x021d770c[registry byte 3]: procs 9 and 19, updates
+# 0x0219f355 / 0x0219f3f1) play animation 30 + code (40 / 41 / 42) of the object's set (registry byte
+# 9 -> 0x021d7f68[set] = {table, count}, 0x0219d3e4); proc 18 (object 123, 0x0219fd95) plays 1 / 2 / 3.
+# An animation is (u16 code, u16 arg) pairs: a frame (code & 0x3FFF) for max(arg, 1) updates
+# (0x02050550, one a tick: 0x02189004 after the actors in 0x021885e8), then a control code. So the code
+# is done on tick U = the frames' updates + 1 (the update that runs the control code is tick U - 1;
+# the wait sees it on tick U). U for every object whose animations 40-42 aren't the default (f0 for one
+# update, then jump: U = 2), read from the ROM with scratchpad bbdanim.py / bbdall.py:
+SPECIAL_ANIM_TICKS = {     # object -> U for codes 10, 11, 12
+    7: (25, 2, 2),         # f12/16 f13/8 end
+    78: (19, 2, 2), 85: (19, 2, 2),                   # f2/2 f7/4 f8/6 f7/4 f2/2 jump
+    97: (21, 2, 2),        # f3/2 f12/4 f13/4 f12/2 f3/2 f13/4 f3/2
+    100: (45, 2, 2),       # f3/10 f12/5 f13/2 f15/10 f14/5 f13/2 f3/10
+    103: (49, 37, 28),     # 40: f3/10 f12/5 f13/2 f15/10 f14/10 f13/1 f3/10; 41: f3/4 f16-18/4 x8; 42: f3/10 f21/5 f19/2 f20/10
+    123: (41, 41, 33),     # proc 18: its animations 1 / 2 / 3
+    134: (57, 2, 2),       # f3/10 f12/8 f13/25 f14/3 f3/10
+    182: (7, 7, 2),        # the Shadow Triad: 40 = f14 f13 f12, 41 = f12 f13 f14, 2 updates each
+}
+SPECIAL_DEFAULT_TICKS = 2
+SPECIAL = {0x64: 10, 0xB5: 10, 0xB6: 11, 0xB8: 10, 0xB9: 11, 0xBB: 12}   # code -> animation
+# 0xB1 = 10 then 0, 0xB2 = 11 kept, 0xB3 = 12 kept (0219a015/029/03d, then 0219a059 / 0219a07d): their
+# wait (0219fe20) only waits for object 123's animation; any other object is done on tick 1
+SPECIAL_123 = {0xB1: 10, 0xB2: 11, 0xB3: 12}
+# 0xAE (02199d8d, 02199db5): animation 11, then a count of one a tick (0219fc68 returns 1 every tick) to
+# 95, then the actor rises 0x2000 a tick until 16 << 15 (64 ticks; on the tick the count reaches 95 it
+# already rises): done on tick 94 + 63 = 157. SEs on the way (not played here): 0x7E7 at 95 for any
+# object but 211; object 211's animation frames 7/12/17 -> 0x7E5, 10/15/20 -> 0x7E6
+AE_DONE_TICK = 157
+# The poses: bw/sprites.py puts the three animations in each such object's anim table (anims 20-22) with
+# Black's frames and per-frame lengths; src/bw_script.c starts one when the code starts and, for the
+# codes that go back to 0, the standing frame when it's over. Code -> (animation slot 0-2, back to 0):
+SPECIAL_POSE = {0x64: (0, 1), 0xB5: (0, 0), 0xB6: (1, 1), 0xB8: (0, 1), 0xB9: (1, 1), 0xBB: (2, 0),
+                0xB1: (0, 1), 0xB2: (1, 0), 0xB3: (2, 0), 0xAE: (1, 1)}
+# Sound effects a code's own steps play on a tick of the code: code -> {object or None: [(tick, SE)]}
+#   0xB8 / 0xB9: SE 0x7B7 in their first step (02198e99 / 02198eb1), tick 0
+#   0xAE (02199db5): object 211 plays 0x7E5 when its animation 2 (proc 16, 0x0219fb5d: code 11 -> 2)
+#   reaches command 7 / 12 / 17 and 0x7E6 at 10 / 15 / 20 (the step sees the index the previous tick's
+#   update set, 0x0219fc68 -> 0x02050880 - 1); its animation 2 = f0-f3,f1 x7 ticks, f0 f13 x5, then
+#   f8 f9 f10 f11 f7 x5 (a/0/4/8 set 18): command i starts on update 45, 60, 70, 85, 95, 110 -> ticks + 1.
+#   Any other object: 0x7E7 on the tick the count reaches 95 (tick 94).
+#   0xBC (02199f95): objects 221 / 222 only (0x0219fcc0); its one use (zone 278) is object 162: none.
+MOVE_SES = {0xB8: {None: [(0, 0x7B7)]}, 0xB9: {None: [(0, 0x7B7)]},
+            0xAE: {211: [(46, 0x7E5), (61, 0x7E6), (71, 0x7E5), (86, 0x7E6), (96, 0x7E5), (111, 0x7E6)],
+                   None: [(94, 0x7E7)]}}
 
-K_NONE, K_REPEAT, K_ONCE, K_DELAY, K_ACT_DELAY, K_FACING = 0, 1, 2, 3, 4, 5
+K_NONE, K_REPEAT, K_ONCE, K_DELAY, K_ACT_DELAY, K_FACING, K_SPECIAL = 0, 1, 2, 3, 4, 5, 6
+
+
+def special_frames(code):
+    """{object or None (any other): our frames} for a special-animation code."""
+    if code in SPECIAL:
+        k = SPECIAL[code] - 10
+        out = {o: wait_frames(t[k]) for o, t in SPECIAL_ANIM_TICKS.items()}
+        out[None] = wait_frames(SPECIAL_DEFAULT_TICKS)
+        return out
+    if code in SPECIAL_123:
+        return {123: wait_frames(SPECIAL_ANIM_TICKS[123][SPECIAL_123[code] - 10]), None: wait_frames(1)}
+    if code == 0xAE:
+        return {None: wait_frames(AE_DONE_TICK)}
+    return None
 
 
 def _pick(action, want_frames):
@@ -124,6 +196,11 @@ def describe(code):
                         else 'MOVEMENT_ACTION_WALK_FASTER_LEFT'), 2, 1, 0
     if code == 0x65:   # 02198f68: high hop in place, done on tick 8, keeps facing
         return 'facing', 'MOVEMENT_ACTION_JUMP_IN_PLACE_DOWN', None, 0, wait_frames(8) - 16
+    if code in INSTANT:
+        return 'delay', None, None, 0, 0
+    sp = special_frames(code)
+    if sp:             # Black's time for the actor's object (write_c's sBwSpecialAnims), no pose
+        return 'special', None, None, 0, min(255, sp[None])
     if code in DELAYS:
         return 'delay', None, None, 0, wait_frames(DELAYS[code])
     if code in WAITS:  # exact length; the in-place animation itself needs a new action
@@ -158,7 +235,7 @@ def write_c(path='src/data/bw_movement.h'):
     rows = []
     for code in range(0x100):
         kind, action, d, _, fr = describe(code)
-        k = {'none': K_NONE, 'single': K_ONCE, 'delay': K_DELAY, 'facing': K_FACING,
+        k = {'none': K_NONE, 'single': K_ONCE, 'delay': K_DELAY, 'facing': K_FACING, 'special': K_SPECIAL,
              'move': K_ACT_DELAY if fr else K_REPEAT}[kind]
         dirv = 0xFF if d is None or code == 0xAD else d
         rows.append('    [0x%02X] = { %d, %s, %d, 0x%02X },\n' % (code, k, action or '0', fr, dirv))
@@ -166,6 +243,26 @@ def write_c(path='src/data/bw_movement.h'):
         f.write('// Generated by tools/pokemon_world/bw/movement.py - edit that script, not this file.\n'
                 '// Black movement code -> kind (0 none, 1 action count times, 2 action once, 3 delay of\n'
                 '// frames x count, 4 action then delay of frames, count times, 5 action + current facing\n'
-                '// then delay of frames), our action, frames, Black direction it faces (0xFF none).\n'
+                '// then delay of frames, 6 the actor\'s special animation: a delay of sBwSpecialAnims\' frames\n'
+                '// for its object), our action, frames, Black direction it faces (0xFF none).\n'
                 'struct BwMoveCode { u8 kind; u8 action; u8 frames; u8 dir; };\n'
                 'static const struct BwMoveCode sBwMoveCodes[0x100] =\n{\n' + ''.join(rows) + '};\n')
+        # kind 6: code, BW object (0xFFFF: any other), frames - Black's time for that object's animation
+        sp = []
+        for code in range(0x100):
+            fr = special_frames(code)
+            if fr:
+                sp += ['    {0x%02X, %d, %d},\n' % (code, o, n) for o, n in sorted(fr.items(), key=lambda kv: -1 if kv[0] is None else kv[0]) if o is not None and n != fr[None]]
+                sp.append('    {0x%02X, 0xFFFF, %d},\n' % (code, fr[None]))
+        f.write('\n// Movement codes of kind 6: code, BW object code (0xFFFF: any other), frames (bw/movement.py SPECIAL_*)\n'
+                'static const u16 sBwSpecialAnims[][3] =\n{\n' + ''.join(sp) + '};\n')
+        f.write('\n// Kind 6 poses: code, animation slot (anims 20 + slot of a sBwPoseObjs sheet), back to standing after\n'
+                'static const u8 sBwSpecialPoses[][3] =\n{\n'
+                + ''.join('    {0x%02X, %d, %d},\n' % (c, s, b) for c, (s, b) in sorted(SPECIAL_POSE.items())) + '};\n')
+        rows = []
+        for c, per in sorted(MOVE_SES.items()):
+            for o, lst in sorted(per.items(), key=lambda kv: 0xFFFF if kv[0] is None else kv[0]):
+                rows += ['    {0x%02X, %s, %d, 0x%03X},\n' % (c, '0xFFFF' if o is None else o, frames(t), se) for t, se in lst]
+        f.write('\n// Sounds inside a movement code: code, BW object code (0xFFFF: any object without its own rows),\n'
+                '// frame of the code (tick x %d), Black SE (bw/movement.py MOVE_SES)\n'
+                'static const u16 sBwMoveSEs[][4] =\n{\n%s};\n' % (TICK_FRAMES, ''.join(rows)))

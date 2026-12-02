@@ -23,6 +23,8 @@ static const struct SpriteFrameImage sPicTable_UnovaObj7[] = {
     overworld_frame(gObjectEventPic_UnovaObj7, 4, 4, 6),
     overworld_frame(gObjectEventPic_UnovaObj7, 4, 4, 7),
     overworld_frame(gObjectEventPic_UnovaObj7, 4, 4, 8),
+    overworld_frame(gObjectEventPic_UnovaObj7, 4, 4, 9),
+    overworld_frame(gObjectEventPic_UnovaObj7, 4, 4, 10),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj8[] = {
@@ -867,6 +869,14 @@ static const struct SpriteFrameImage sPicTable_UnovaObj77[] = {
 
 static const struct SpriteFrameImage sPicTable_UnovaObj78[] = {
     overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 1),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 2),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 3),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 4),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 5),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 6),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 7),
+    overworld_frame(gObjectEventPic_UnovaObj78, 4, 4, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj79[] = {
@@ -943,6 +953,14 @@ static const struct SpriteFrameImage sPicTable_UnovaObj84[] = {
 
 static const struct SpriteFrameImage sPicTable_UnovaObj85[] = {
     overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 1),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 2),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 3),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 4),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 5),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 6),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 7),
+    overworld_frame(gObjectEventPic_UnovaObj85, 4, 4, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj86[] = {
@@ -1087,6 +1105,14 @@ static const struct SpriteFrameImage sPicTable_UnovaObj97[] = {
     overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 6),
     overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 7),
     overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 8),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 9),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 10),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 11),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 12),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 13),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 14),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 15),
+    overworld_frame(gObjectEventPic_UnovaObj97, 4, 4, 16),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj98[] = {
@@ -1123,6 +1149,14 @@ static const struct SpriteFrameImage sPicTable_UnovaObj100[] = {
     overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 6),
     overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 7),
     overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 8),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 9),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 10),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 11),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 12),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 13),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 14),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 15),
+    overworld_frame(gObjectEventPic_UnovaObj100, 4, 4, 16),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj101[] = {
@@ -1159,6 +1193,16 @@ static const struct SpriteFrameImage sPicTable_UnovaObj103[] = {
     overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 6),
     overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 7),
     overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 8),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 9),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 10),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 11),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 12),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 13),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 14),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 15),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 16),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 17),
+    overworld_frame(gObjectEventPic_UnovaObj103, 4, 4, 18),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj104[] = {
@@ -1311,6 +1355,17 @@ static const struct SpriteFrameImage sPicTable_UnovaObj123[] = {
     overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 6),
     overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 7),
     overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 8),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 9),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 10),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 11),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 12),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 13),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 14),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 15),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 16),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 17),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 18),
+    overworld_frame(gObjectEventPic_UnovaObj123, 4, 4, 19),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj124[] = {
@@ -1431,6 +1486,14 @@ static const struct SpriteFrameImage sPicTable_UnovaObj134[] = {
     overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 6),
     overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 7),
     overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 8),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 9),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 10),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 11),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 12),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 13),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 14),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 15),
+    overworld_frame(gObjectEventPic_UnovaObj134, 4, 4, 16),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj147[] = {
@@ -1571,6 +1634,14 @@ static const struct SpriteFrameImage sPicTable_UnovaObj182[] = {
     overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 6),
     overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 7),
     overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 8),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 9),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 10),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 11),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 12),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 13),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 14),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 15),
+    overworld_frame(gObjectEventPic_UnovaObj182, 4, 4, 16),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj183[] = {

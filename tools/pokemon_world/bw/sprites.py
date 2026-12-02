@@ -90,6 +90,100 @@ def emerald_frames(frames, w, h, layout):
     return [frames[0]]
 
 
+# --- special animations (movement codes 0x64, 0xB1-0xB3, 0xB5, 0xB6, 0xB8, 0xB9, 0xBB, 0xAE: actor +42 =
+# 10 / 11 / 12; bw/movement.py). The registry's draw proc (entry byte 3, 0x021d770c) plays animation
+# 30 + code of the object's set for procs 9 and 19 (0x0219f355 / 0x0219f3f1), 1 + code - 10 for proc 18
+# (0x0219fd95). Set = entry byte 9 -> 0x021d7f68[set] = {u32 table, u32 count} (0x0219d3e4); an
+# animation is (u16 code, u16 arg): frame code & 0x3FFF (bit 14 h-flip, 15 v-flip) for max(arg, 1)
+# ticks (0x02050550), 0x3FFC end, 0x3FFF jump to command arg (0x02050984). Black reads the table
+# without checking count (0x0205082c), so an animation past the end is the next word's.
+POSE_BASE = {9: 40, 19: 40, 18: 1}
+POSE_ANIM = 20               # our anim table: ANIM_STD_* 0-19, then the three poses (src/bw_script.c)
+ANIM_SET_TABLE = 0x021d7f68  # overlay 21
+_ov21 = {}
+
+
+def _mem(rom, addr, n):
+    if not _ov21:
+        ov = rom.rom.loadArm9Overlays()[21]
+        _ov21['a'], _ov21['d'] = ov.ramAddress, bytes(ov.data)
+    o = addr - _ov21['a']
+    return _ov21['d'][o:o + n] if 0 <= o and o + n <= len(_ov21['d']) else None
+
+
+def special_anims(rom, obj):
+    """The three animations codes 10 / 11 / 12 play for obj: [[(code, arg)...] x3], or None."""
+    reg = rom.narc('a/0/4/8')[0]
+    i = registry_index(obj)
+    if i >= struct.unpack_from('<I', reg, 0)[0]:
+        return None
+    e = reg[4 + 0x1C * i:4 + 0x1C * (i + 1)]
+    base = POSE_BASE.get(e[3])
+    t = _mem(rom, ANIM_SET_TABLE + 8 * e[9], 4)
+    if base is None or not t:
+        return None
+    tab = struct.unpack_from('<I', t)[0]
+    out = []
+    for k in range(3):
+        p = _mem(rom, tab + 4 * (base + k), 4)
+        cmds, a = [], struct.unpack_from('<I', p)[0] if p else 0
+        for _ in range(64):
+            b = _mem(rom, a, 4)
+            if not b:
+                break
+            c, arg = struct.unpack_from('<HH', b)
+            cmds.append((c, arg))
+            if (c & 0x3FFF) >= 0x3FFC:
+                break
+            a += 4
+        out.append(cmds)
+    return out, e[3]
+
+
+def frame_map(layout, n, own=False):
+    """Black texture frame -> (our sheet frame, h-flip), and the first Black frame that is an extra."""
+    if layout.endswith('flip') and not layout.endswith('nflip') and n >= 7:
+        return {2: (0, 0), 0: (1, 0), 4: (2, 0), 3: (3, 0), 1: (5, 0), 5: (7, 0), 6: (8, 0)}, 7, 9
+    if n >= 12 and own:      # proc 18 draws its own frames, not a walking set: 9-11 are its frames too
+        return {3: (0, 0), 0: (1, 0), 6: (2, 0), 4: (3, 0), 5: (4, 0), 1: (5, 0), 2: (6, 0), 7: (7, 0), 8: (8, 0)}, 9, 9
+    if n >= 12:
+        return {3: (0, 0), 0: (1, 0), 6: (2, 0), 4: (3, 0), 5: (4, 0), 1: (5, 0), 2: (6, 0), 7: (7, 0), 8: (8, 0),
+                9: (2, 1), 10: (7, 1), 11: (8, 1)}, 12, 9
+    return {0: (0, 0)}, 1, 1
+
+
+def pose_anims_c(camel, anims, layout, n, sheet_base, inanimate, own=False):
+    """C: the three pose animations and the object's anim table."""
+    fmap, first_extra, _ = frame_map(layout, n, own)
+    out = []
+    for k, cmds in enumerate(anims):
+        rows = []
+        for c, arg in cmds:
+            f = c & 0x3FFF
+            if f == 0x3FFC:
+                rows.append('    ANIMCMD_END,\n')
+            elif f == 0x3FFF:
+                rows.append('    ANIMCMD_JUMP(%d),\n' % arg)
+            elif f >= 0x3FFC:               # goto / loop: not in these animations
+                rows.append('    ANIMCMD_END,\n')
+            else:
+                idx, hf = fmap.get(f, (sheet_base + f - first_extra, 0) if first_extra <= f < n else (0, 0))
+                hf ^= 1 if c & 0x4000 else 0
+                rows.append('    ANIMCMD_FRAME(%d, %d%s%s),\n' % (idx, min(63, max(arg, 1) * 2),
+                            ', .hFlip = TRUE' if hf else '', ', .vFlip = TRUE' if c & 0x8000 else ''))
+        if not rows or not rows[-1].strip().startswith(('ANIMCMD_END', 'ANIMCMD_JUMP')):
+            rows.append('    ANIMCMD_END,\n')
+        out.append('static const union AnimCmd sAnim_%s_Bw%d[] =\n{\n%s};\n' % (camel, 10 + k, ''.join(rows)))
+    std = ['sAnim_StayStill'] * 20 if inanimate else [
+        'sAnim_FaceSouth', 'sAnim_FaceNorth', 'sAnim_FaceWest', 'sAnim_FaceEast', 'sAnim_GoSouth', 'sAnim_GoNorth',
+        'sAnim_GoWest', 'sAnim_GoEast', 'sAnim_GoFastSouth', 'sAnim_GoFastNorth', 'sAnim_GoFastWest', 'sAnim_GoFastEast',
+        'sAnim_GoFasterSouth', 'sAnim_GoFasterNorth', 'sAnim_GoFasterWest', 'sAnim_GoFasterEast', 'sAnim_GoFastestSouth',
+        'sAnim_GoFastestNorth', 'sAnim_GoFastestWest', 'sAnim_GoFastestEast']
+    out.append('static const union AnimCmd *const sAnimTable_%s[] = {\n%s};\n\n' % (camel, ''.join(
+        ['    %s,\n' % a for a in std] + ['    [%d] = sAnim_%s_Bw%d,\n' % (POSE_ANIM + k, camel, 10 + k) for k in range(3)])))
+    return ''.join(out)
+
+
 def png_indexed(path, w, h, frames, pal):
     import zlib
 
@@ -110,7 +204,7 @@ def write(rom, objs):
     """Converts the given objCodes; returns {objCode: OBJ_EVENT_GFX_ constant}."""
     os.makedirs(PIC_DIR, exist_ok=True)
     done = {}
-    gfx, pics, infos, pals, ptrs, externs, consts, tags = [], [], [], [], [], [], [], []
+    gfx, pics, infos, pals, ptrs, externs, consts, tags, poses = [], [], [], [], [], [], [], [], []
     for obj in sorted(objs):
         r = frames_of(rom, obj)
         if not r:
@@ -121,6 +215,15 @@ def write(rom, objs):
         camel = 'UnovaObj%d' % obj
         const = 'OBJ_EVENT_GFX_UNOVA_OBJ%d' % obj
         tag = 'OBJ_EVENT_PAL_TAG_UNOVA_OBJ%d' % obj
+        inanimate = len(em) == 1
+        anims, proc = special_anims(rom, obj) or (None, None)
+        anim_table = 'sAnimTable_Inanimate' if inanimate else 'sAnimTable_Standard'
+        if anims:     # the poses: Black's frames past the walking ones go after ours (same indexes kept)
+            first_extra = frame_map(layout, len(frames), proc == 18)[1]
+            infos.append(pose_anims_c(camel, anims, layout, len(frames), len(em), inanimate, proc == 18))
+            em = em + frames[first_extra:]
+            anim_table = 'sAnimTable_%s' % camel
+            poses.append(obj)
         png_indexed('%s/%s.png' % (PIC_DIR, name), w, h, em, pal)
         tw, th = w // 8, h // 8
         gfx.append('const u32 gObjectEventPic_%s[] = INCGFX_U32("%s/%s.png", ".4bpp", "-mwidth %d -mheight %d");\n'
@@ -148,8 +251,8 @@ def write(rom, objs):
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-''' % (camel, tag, w * h // 2, w, h, 'TRUE' if len(em) == 1 else 'FALSE', size, size,
-            'sAnimTable_Inanimate' if len(em) == 1 else 'sAnimTable_Standard', camel))
+''' % (camel, tag, w * h // 2, w, h, 'TRUE' if inanimate else 'FALSE', size, size,
+            anim_table, camel))
         pals.append('    {gObjectEventPal_%s, %s},\n' % (camel, tag))
         ptrs.append('    [%s] = &gObjectEventGraphicsInfo_%s,\n' % (const, camel))
         externs.append('extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_%s;\n' % camel)
@@ -179,4 +282,7 @@ def write(rom, objs):
     s = s.replace('#define OBJ_EVENT_PAL_TAG_HNS_BUGSY', '// BEGIN UNOVA_PAL_TAGS\n' + ''.join(tags)
                   + '// END UNOVA_PAL_TAGS\n#define OBJ_EVENT_PAL_TAG_HNS_BUGSY', 1)
     open(p, 'w').write(s)
+    with open('src/data/bw_obj_poses.h', 'w') as f:    # src/bw_script.c: whose anim table has the poses
+        f.write(head + '// Black objects whose sheets carry the special animations 10/11/12 (anims %d-%d).\n'
+                'static const u16 sBwPoseObjs[] = {%s};\n' % (POSE_ANIM, POSE_ANIM + 2, ', '.join(str(o) for o in poses)))
     return done

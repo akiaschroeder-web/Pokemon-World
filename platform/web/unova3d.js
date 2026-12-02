@@ -264,6 +264,7 @@
     gl.disable(gl.CULL_FACE);
     nearNow = near;
     drawProps(near, mvp);
+    drawGimmicks(mvp);
 
     if (sprites && sprites.length) drawSprites(sprites, eye, at, mvp);
     if (fadeY) {
@@ -378,7 +379,11 @@
       list.forEach(function (it) {
         var m = it.model, info = m.info, nb = info.bones, step = info.step || 2, f = it.frame;
         gl.uniformMatrix4fv(uVP, false, it.vp);
-        var nfr = m.anim.length / (12 * nb), fk = Math.min(nfr - 1, f / step), k0 = Math.floor(fk), k1 = Math.min(nfr - 1, k0 + 1), g = fk - k0;
+        // a zone gimmick's model (drawGimmicks): its joints from one of its animations (it.anim, its own
+        // step and frame) and its texture patterns / scrolling from others (it.pats / it.scrolls: [data, frame])
+        var A = it.anim || m.anim, fj = it.anim ? it.animFrame : f;
+        if (it.anim) step = it.animStep || 1;
+        var nfr = A.length / (12 * nb), fk = Math.max(0, Math.min(nfr - 1, fj / step)), k0 = Math.floor(fk), k1 = Math.min(nfr - 1, k0 + 1), g = fk - k0;
         gl.bindBuffer(gl.ARRAY_BUFFER, m.vbuf);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibuf);
         gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 28, 0);
@@ -391,13 +396,21 @@
           var bones = info.draws[gi] || [];
           for (var b = 0; b < bones.length && b < 60; b++) {
             var a0 = (k0 * nb + bones[b]) * 12, a1 = (k1 * nb + bones[b]) * 12;
-            for (var q = 0; q < 12; q++) palette[b * 12 + q] = m.anim[a0 + q] + (m.anim[a1 + q] - m.anim[a0 + q]) * g;
+            for (var q = 0; q < 12; q++) palette[b * 12 + q] = A[a0 + q] + (A[a1 + q] - A[a0 + q]) * g;
           }
           gl.uniform4fv(uBones, palette);
           var ti = grp.tex, pat = info.patterns[gi];
           if (pat) { for (var p = 0; p < pat.length; p++) if (pat[p][0] <= f) ti = pat[p][1]; }
+          (it.pats || []).forEach(function (pp) {
+            var pt = pp[0][gi];
+            if (pt) for (var p2 = 0; p2 < pt.length; p2++) if (pt[p2][0] <= pp[1]) ti = pt[p2][1];
+          });
           var sc = info.scroll[gi], uo = 0, vo = 0;
           if (sc) { if (sc[0].length) uo = sc[0][Math.floor(f) % sc[0].length]; if (sc[1].length) vo = sc[1][Math.floor(f) % sc[1].length]; }
+          (it.scrolls || []).forEach(function (ss) {
+            var s2 = ss[0][gi], sf = Math.floor(ss[1]);
+            if (s2) { if (s2[0].length) uo = s2[0][sf % s2[0].length]; if (s2[1].length) vo = s2[1][sf % s2[1].length]; }
+          });
           gl.uniform2f(uUVOff, uo, vo);
           var tex = ti !== 0xFFFF && m.tex[ti] ? texture(m.tex[ti], grp.ws, grp.wt) : null;
           if (tex && !(tex instanceof WebGLTexture)) return;     // still loading
@@ -488,6 +501,58 @@
     return op === 4 ? propBusy : propBusy + 1;
   };
   PW3D.propBusy = function () { return propBusy; };
+
+  // --- Black's zone gimmick models (bw/gimmicks.py): the gyms' curtains and switches, N's Castle's Light
+  // Stone, the Poke Balls of the scenes... The game keeps their state as Black's FLD_EXP_OBJ does
+  // (src/bw_cmds_b.inc, Web_GetGimmicks): per object hidden, position (fx32 world), yaw; per animation
+  // valid and its frame (fx32). An object draws its bind pose, its valid joint animation's pose at that
+  // frame, and its valid texture patterns / scrolling at theirs.
+  var gimSets = null, gimSet = {};
+  PW3D.gimmicks = null;     // {set, objs: [{hidden, pos, yaw, anims: [[valid, frame]]}]}, from the game
+  function loadGimSet(id) {
+    if (!gimSets) {
+      gimSets = 'loading';
+      fetch(PW3D.base + 'gimmicks/sets.json').then(function (r) { return r.json(); })
+        .then(function (j) { gimSets = j; }).catch(function (e) { console.log('[gimmick] ' + e); });
+    }
+    if (!(gimSets instanceof Array) || !gimSets[id]) return null;
+    var name = gimSets[id];
+    if (gimSet[name]) return gimSet[name];
+    var s = gimSet[name] = { state: 'loading' }, base = PW3D.base + 'gimmicks/';
+    fetch(base + name + '.json').then(function (r) { return r.json(); }).then(function (j) {
+      s.objs = j.objs;
+      return Promise.all(j.models.map(function (m) {
+        return Promise.all([loadModel(base, m)].concat(m.anims.map(function (a) {
+          return a.file ? fetch(base + a.file).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return new Float32Array(b); }) : null;
+        }))).then(function (r) { return { model: r[0], anims: m.anims, joints: r.slice(1) }; });
+      }));
+    }).then(function (models) { s.models = models; s.state = 'ready'; })
+      .catch(function (e) { s.state = 'failed'; console.log('[gimmick] ' + name + ' ' + e); });
+    return s;
+  }
+  function drawGimmicks(mvp) {
+    var g = PW3D.gimmicks;
+    if (!g || !g.set) return;
+    var s = loadGimSet(g.set);
+    if (!s || s.state !== 'ready') return;
+    var list = [];
+    g.objs.forEach(function (o, k) {
+      if (o.hidden || k >= s.objs.length) return;
+      var mk = s.models[s.objs[k]], it = { model: mk.model, frame: 0, pats: [], scrolls: [] };
+      mk.anims.forEach(function (a, j) {
+        var st = o.anims[j];
+        if (!st || !st[0]) return;
+        var f = st[1] / 4096;
+        if (a.kind === 'jnt' && mk.joints[j] && !it.anim) { it.anim = mk.joints[j]; it.animStep = a.step || 1; it.animFrame = f; }
+        else if (a.kind === 'pat' && a.patterns) it.pats.push([a.patterns, f]);
+        else if (a.kind === 'srt' && a.scroll) it.scrolls.push([a.scroll, f]);
+      });
+      var c = Math.cos(o.yaw * Math.PI / 32768), sn = Math.sin(o.yaw * Math.PI / 32768);
+      it.vp = mul(mvp, new Float32Array([c, 0, -sn, 0, 0, 1, 0, 0, sn, 0, c, 0, o.pos[0] / 4096, o.pos[1] / 4096, o.pos[2] / 4096, 1]));
+      list.push(it);
+    });
+    drawModels(list);
+  }
 
   PW3D.demoFov = 40;          // degrees
   PW3D.demoCamMode = 0;       // camera convention (see demoCamera)

@@ -1,0 +1,870 @@
+// Black's script commands, part a (see bw_cmds_parts.inc).
+//
+// Most of this part is Black's global trainer scripts (script file 863): 3000 + trainer id is the
+// script of a trainer NPC you talk to (5000 + id for a pair's second NPC, 0x0215a460), 3616 the one
+// the field starts when trainers see you (0x021ae930). Both run here: a Unova trainer NPC's talk
+// (BwScript_TrainerTalkScript, from field_control_avatar.c) and Black's sight check
+// (BwScript_TrainerEye, from trainer_see.c) start them on our VM. Their data (lines, battle type,
+// heal flag, prize item, pairs' second NPCs) is data/unova_trainer_eye.s (bw/trainers.py
+// write_eye_data).
+
+#ifdef BW_CMDS_ENUM
+    BW_WAIT_TRAINER_EYE,   // TrainerEyeEventStart: the trainers who saw you walk up (Black 0x021ae754)
+    BW_WAIT_MOVE_REPLACE,  // CallPokeMoveReplace: our summary screen's move choice, until we're back
+    BW_WAIT_HM,            // HMCallSurf / HMCallWaterfall: until the field effect is done
+#endif
+
+#ifdef BW_CMDS_HELPERS
+#include "constants/script_commands.h"
+#include "field_effect.h"
+#include "constants/field_effects.h"
+#include "constants/trainer_types.h"
+#include "pokemon_summary_screen.h"
+
+struct BwTrainerMsg { u16 tid, type; const u8 *text; };
+struct BwTrainerEyeInfo { u8 btype, heal; u16 prize; };
+extern const struct BwTrainerMsg gBwTrainerMsgs[];
+extern const u32 gBwTrainerMsgCount;
+extern const struct BwTrainerEyeInfo gBwTrainerEyeInfo[];
+extern const u32 gBwTrainerEyeInfoCount;
+extern const u16 gBwSecondTrainerNpcs[][2];   // (zone, NPC id): script 5000 + trainer
+extern const u32 gBwSecondTrainerNpcCount;
+
+u8 BwNpc_MoveCode(struct ObjectEvent *obj);              // src/bw_npc.c
+void BwNpc_SetMoveCode(struct ObjectEvent *obj, u8 code);
+
+#define BW_TRAINER_EYE_SCRIPT 3616   // 0x021ae930: 0xE2 << 4
+
+// Black's trainer data a/0/9/2 through 0x0202a230: field 2 (byte 2) the battle type (0 single,
+// 1 double, 2 triple, 3 rotation), field 9 (byte 16 bit 0) "heals you", field 11 (u16 at 18) the
+// item it gives
+static const struct BwTrainerEyeInfo *BwTrainerInfo(u16 tid)
+{
+    static const struct BwTrainerEyeInfo sNone = {0};
+    return tid < gBwTrainerEyeInfoCount ? &gBwTrainerEyeInfo[tid] : &sNone;
+}
+
+// TrainerGetFieldAction (0x021aecc1): 1 heals you, 2 gives an item, else 0
+static u16 BwTrainerFieldAction(u16 tid)
+{
+    if (BwTrainerInfo(tid)->heal)
+        return 1;
+    return BwTrainerInfo(tid)->prize ? 2 : 0;
+}
+
+// 0x0202a310: the first line of the index with this trainer and type; none: an empty buffer
+static const u8 *BwTrainerMsg(u16 tid, u16 type)
+{
+    static const u8 sEmpty[] = _("");
+    u32 i;
+    for (i = 0; i < gBwTrainerMsgCount; i++)
+        if (gBwTrainerMsgs[i].tid == tid && gBwTrainerMsgs[i].type == type)
+            return gBwTrainerMsgs[i].text;
+    return sEmpty;
+}
+
+// 0x0215a460: a trainer script's id -> its trainer
+static u16 BwTrainerOfScript(u16 scrid)
+{
+    return scrid < 5000 ? scrid - 3000 : scrid - 5000;
+}
+
+// Black's actor id (the NPC's id, actor +8) of one of our objects (the reverse of LocalIdOf)
+static u16 BwActorOfLocalId(u8 localId)
+{
+    u32 i, j;
+    u16 map = BwCurrentMap();
+    if (localId == LOCALID_PLAYER)
+        return BW_PLAYER_ACTOR;
+    if (localId >= BW_DYN_LOCALID_FIRST && localId < BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS)
+        return sDynActors[localId - BW_DYN_LOCALID_FIRST] ? sDynActors[localId - BW_DYN_LOCALID_FIRST] - 1 : 0;
+    for (i = 0; i < ARRAY_COUNT(sBwMapActors); i++)
+    {
+        if (sBwMapActors[i].map != map)
+            continue;
+        for (j = 0; j < sBwMapActors[i].count; j++)
+            if (sBwMapActors[i].ids[j][1] == localId)
+                return sBwMapActors[i].ids[j][0];
+    }
+    return 0;
+}
+
+// Black's trainer of an NPC: ours have the converter's trainerbattle script (import_bw.py
+// trainer_script) or a table trainer's (0x1F3 / 0x1F6 / 0x1F7); 0: not a Unova trainer
+static u16 BwTrainerOfScriptPtr(const u8 *script)
+{
+    u16 opp;
+    if (!script || script[0] != SCR_OP_TRAINERBATTLE)
+        return 0;
+    opp = ((const TrainerBattleParameter *)(script + TRAINERBATTLE_OPCODE_OFFSET))->params.opponentA;
+    if (opp <= UNOVA_TRAINERS_START || opp >= UNOVA_TRAINERS_START + UNOVA_TRAINERS_COUNT)
+        return 0;
+    return opp - UNOVA_TRAINERS_START;
+}
+
+static u16 BwTrainerOfObject(u8 objId)
+{
+    return BwTrainerOfScriptPtr(GetObjectEventScriptPointerByObjectEventId(objId));
+}
+
+// the NPC's Black script id: 5000 + trainer for a pair's second NPC, else 3000 + trainer.
+// A table trainer's second NPC (0x1F3 gives it 5000 + id) is in bw_script.c's sBwSecondNpcsSet.
+static u16 BwTrainerScriptOfObject(u8 objId, u16 tid, u16 zone)
+{
+    u16 actor = BwActorOfLocalId(gObjectEvents[objId].localId);
+    u32 i;
+    for (i = 0; i < gBwSecondTrainerNpcCount; i++)
+        if (gBwSecondTrainerNpcs[i][0] == zone && gBwSecondTrainerNpcs[i][1] == actor)
+            return 5000 + tid;
+    for (i = 0; i < ARRAY_COUNT(sBwSecondNpcsSet); i++)
+        if (sBwSecondNpcsSet[i][0] == zone + 1 && sBwSecondNpcsSet[i][1] == actor)
+            return 5000 + tid;
+    return 3000 + tid;
+}
+
+// --- the trainers who saw you (Black's script work +68: two 28-byte records, 0x02159124)
+enum
+{
+    BW_EYE_TURN, BW_EYE_TURN_WAIT, BW_EYE_MARK, BW_EYE_MARK_WAIT, BW_EYE_PAUSE, BW_EYE_WALK,
+    BW_EYE_WALK_WAIT, BW_EYE_SETTLE, BW_EYE_PLAYER, BW_EYE_PLAYER_WAIT, BW_EYE_END, BW_EYE_DONE,
+};
+
+struct BwEye
+{
+    u8 objId;       // +0 the actor (ours); 0xFF none
+    u8 dist;        // +4 tiles to the player (0x021ae348)
+    u8 dir;         // +8 the way it looks at the player (ours)
+    u16 scrid;      // +12 its script id
+    u16 tid;        // +16 its trainer
+    u16 btype;      // +20 0 one trainer, 1 a pair (one double trainer), 2 two trainers
+    bool8 task;     // +24 TrainerEyeEventInit made its walk
+    bool8 hop;      // a hidden trainer: it jumps out, no "!"
+    u8 state;
+    u8 timer;
+};
+// plain static like sVm: the sight script reads them again after the battle
+static struct BwEye sBwEye[2];
+static u16 sBwTrainerScrid;          // the running trainer script's own id (script +4, 0x02158f8c)
+static u8 sBwTalkObj;
+static u16 sBwTalkScrid;
+
+static struct BwEye *BwEyeAt(u16 index)
+{
+    return index < 2 ? &sBwEye[index] : NULL;
+}
+
+static struct ObjectEvent *BwEyeObject(const struct BwEye *e)
+{
+    if (e->objId >= OBJECT_EVENTS_COUNT || !gObjectEvents[e->objId].active)
+        return NULL;
+    return &gObjectEvents[e->objId];
+}
+
+static void BwEyeMove(struct ObjectEvent *obj, u8 action, u32 count)
+{
+    u8 *moves = MoveListFor(obj->localId);
+    u32 n;
+    for (n = 0; n < count && n < 63; n++)
+        moves[n] = action;
+    moves[n] = MOVEMENT_ACTION_STEP_END;
+    ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, moves);
+}
+
+static bool32 BwEyeMoveDone(struct ObjectEvent *obj)
+{
+    return ScriptMovement_IsObjectMovementFinished(obj->localId, obj->mapNum, obj->mapGroup);
+}
+
+// One trainer's walk (Black's task 0x021ae754 runs both; states 0x021d9348). Ticks are 2 frames.
+//  0-4: it turns the way it saw you (code 51-54, a hidden one: it jumps out instead, 7-8, no "!")
+//  5-6: the "!" balloon (0x021bb528); 9: 30 ticks; 10-12: walks until it is next to you;
+//  13: 8 ticks; 14-15: you turn to it (only for the first, or for each of two trainers);
+//  16: its move code becomes 0 (0x0216e0e8): it stands there
+static bool32 BwEyeStep(struct BwEye *e, u32 index)
+{
+    struct ObjectEvent *obj = BwEyeObject(e);
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    if (!e->task || e->state == BW_EYE_DONE)
+        return FALSE;
+    if (!obj)
+    {
+        e->state = BW_EYE_DONE;
+        return FALSE;
+    }
+    switch (e->state)
+    {
+    case BW_EYE_TURN:
+        if (BwNpc_MoveCode(obj) >= 51 && BwNpc_MoveCode(obj) <= 54)
+        {
+            // state 7: actor command 101 (0x65, a hop in place)
+            static const u8 sHop[] = {0x65, 0, 1, 0, 0xFE, 0, 0, 0};
+            SetObjectEventDirection(obj, e->dir);
+            StartMovement(BwActorOfLocalId(obj->localId), sHop, sizeof(sHop));
+            e->hop = TRUE;
+            e->state = BW_EYE_TURN_WAIT;
+            break;
+        }
+        BwEyeMove(obj, GetFaceDirectionMovementAction(e->dir), 1);
+        e->state = BW_EYE_TURN_WAIT;
+        break;
+    case BW_EYE_TURN_WAIT:
+        if (BwEyeMoveDone(obj))
+        {
+            e->timer = 0;
+            e->state = e->hop ? BW_EYE_PAUSE : BW_EYE_MARK;
+        }
+        break;
+    case BW_EYE_MARK:
+        ObjectEventGetLocalIdAndMap(obj, &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
+        FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON);
+        e->state = BW_EYE_MARK_WAIT;
+        break;
+    case BW_EYE_MARK_WAIT:
+        if (!FieldEffectActiveListContains(FLDEFF_EXCLAMATION_MARK_ICON))
+        {
+            e->timer = 0;
+            e->state = BW_EYE_PAUSE;
+        }
+        break;
+    case BW_EYE_PAUSE:      // state 9: 30 ticks
+        if (++e->timer >= 30 * 2)
+            e->state = BW_EYE_WALK;
+        break;
+    case BW_EYE_WALK:       // states 10-12: a step while it is more than one tile away
+        if (e->dist <= 1)
+        {
+            e->timer = 0;
+            e->state = BW_EYE_SETTLE;
+            break;
+        }
+        BwEyeMove(obj, GetWalkNormalMovementAction(e->dir), e->dist - 1);
+        e->state = BW_EYE_WALK_WAIT;
+        break;
+    case BW_EYE_WALK_WAIT:
+        if (BwEyeMoveDone(obj))
+        {
+            e->timer = 0;
+            e->state = BW_EYE_SETTLE;
+        }
+        break;
+    case BW_EYE_SETTLE:     // state 13: 8 ticks
+        if (++e->timer >= 8 * 2)
+            e->state = BW_EYE_PLAYER;
+        break;
+    case BW_EYE_PLAYER:     // state 14: the player turns to the trainer (+36 index 0, or two trainers)
+    {
+        u8 dir = GetDirectionToFace(player->currentCoords.x, player->currentCoords.y,
+                                    obj->currentCoords.x, obj->currentCoords.y);
+        if (dir != player->facingDirection && (index == 0 || e->btype == 2))
+        {
+            BwEyeMove(player, GetFaceDirectionMovementAction(dir), 1);
+            e->state = BW_EYE_PLAYER_WAIT;
+        }
+        else
+        {
+            e->state = BW_EYE_END;
+        }
+        break;
+    }
+    case BW_EYE_PLAYER_WAIT:
+        if (BwEyeMoveDone(player))
+            e->state = BW_EYE_END;
+        break;
+    case BW_EYE_END:        // state 16: move code 0, it stands (and keeps its place after the battle)
+        SetTrainerMovementType(obj, GetTrainerFacingDirectionMovementType(obj->facingDirection));
+        TryOverrideTemplateCoordsForObjectEvent(obj, GetTrainerFacingDirectionMovementType(obj->facingDirection));
+        OverrideTemplateCoordsForObjectEvent(obj);
+        e->state = BW_EYE_DONE;
+        break;
+    }
+    return e->state != BW_EYE_DONE;
+}
+
+// starts a trainer script on our VM in the zone you're in, as Black's 0x02158920: work 0x8011 is
+// the actor it starts with (0x02158f94)
+static bool32 BwStartTrainerScript(struct ScriptContext *ctx, u16 scrid, u8 objId)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    if (!m || m->zone >= ARRAY_COUNT(sBwZones))
+        return FALSE;
+    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    sVm.zone = m->zone;
+    BW_TRACE("[bw] start zone %d script %d (trainer)", sVm.zone, scrid);
+    SpawnCompanionsHere();
+    if (!PushScript(scrid, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE))
+        return FALSE;
+    sBwTrainerScrid = scrid;
+    if (objId < OBJECT_EVENTS_COUNT)
+        BwVarSet(0x8011, BwActorOfLocalId(gObjectEvents[objId].localId));
+    SetupNativeScript(ctx, BwScript_Native);
+    ctx->waitAfterCallNative = TRUE;
+    return TRUE;
+}
+
+void Script_BwTrainerTalk(struct ScriptContext *ctx)
+{
+    BwStartTrainerScript(ctx, sBwTalkScrid, sBwTalkObj);
+}
+
+void Script_BwTrainerEye(struct ScriptContext *ctx)
+{
+    BwStartTrainerScript(ctx, BW_TRAINER_EYE_SCRIPT, sBwEye[0].objId);
+}
+
+// one-command scripts (callnative, end) for the field to start
+struct PACKED BwNativeScript { u8 op; void (*func)(struct ScriptContext *); u8 end; };
+static const struct BwNativeScript sBwTrainerTalkScript = {SCR_OP_CALLNATIVE, Script_BwTrainerTalk, SCR_OP_END};
+static const struct BwNativeScript sBwTrainerEyeScript = {SCR_OP_CALLNATIVE, Script_BwTrainerEye, SCR_OP_END};
+
+// field_control_avatar.c: talking to a Unova trainer NPC runs Black's script 3000 / 5000 + trainer
+const u8 *BwScript_TrainerTalkScript(u8 objectEventId, const u8 *script)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    u16 tid = BwTrainerOfScriptPtr(script);
+    if (!m || !tid || objectEventId >= OBJECT_EVENTS_COUNT)
+        return script;
+    sBwTalkObj = objectEventId;
+    sBwTalkScrid = BwTrainerScriptOfObject(objectEventId, tid, m->zone);
+    return (const u8 *)&sBwTrainerTalkScript;
+}
+
+// Black 0x0218b6ac: party Pokémon that can battle (not an Egg, HP left)
+static u32 BwBattlersCount(void)
+{
+    u32 i, n = 0;
+    for (i = 0; i < gPlayerPartyCount; i++)
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && GetMonData(&gPlayerParty[i], MON_DATA_HP))
+            n++;
+    return n;
+}
+
+// 0x021ae1fc: the first trainer (other than `skip`) who sees you and hasn't been beaten
+// (0x021ae288 its sight, 0x021ae890 its flag) -> e (0x021ae8b4)
+static bool32 BwFindEye(u8 skip, struct BwEye *e, u16 zone)
+{
+    s16 px, py;
+    u32 i;
+    PlayerGetDestCoords(&px, &py);
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        u16 tid;
+        u8 dist;
+        if (!obj->active || obj->isPlayer || i == skip)
+            continue;
+        if (obj->trainerType != TRAINER_TYPE_NORMAL && obj->trainerType != TRAINER_TYPE_SEE_ALL_DIRECTIONS)
+            continue;
+        tid = BwTrainerOfObject(i);
+        if (!tid || FlagGet(GetTrainerFlagId(UNOVA_TRAINERS_START + tid)))
+            continue;
+        dist = TrainerSee_ApproachDistance(obj);
+        if (!dist)
+            continue;
+        memset(e, 0, sizeof(*e));
+        e->objId = i;
+        e->dist = dist;
+        e->dir = GetDirectionToFace(obj->currentCoords.x, obj->currentCoords.y, px, py);
+        e->tid = tid;
+        e->scrid = BwTrainerScriptOfObject(i, tid, zone);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// trainer_see.c: Black's sight check (0x021ae0cc). -1: not Unova (ours runs); 0: nobody;
+// 1: the sight script runs. A single trainer with two Pokémon able to battle: a second one who
+// sees you too makes it a battle with both (type 2); a double trainer needs two (and brings its
+// pair's other NPC, 0x021ae8d4, the same way and distance: type 1); triple / rotation need three.
+s32 BwScript_TrainerEye(void)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    struct BwEye e0, e1;
+    u32 count, btype;
+    if (!m || m->zone >= ARRAY_COUNT(sBwZones))
+        return -1;
+    if (!BwFindEye(0xFF, &e0, m->zone))
+        return 0;
+    memset(&e1, 0, sizeof(e1));
+    e1.objId = 0xFF;
+    btype = BwTrainerInfo(e0.tid)->btype;
+    count = BwBattlersCount();
+    if (btype == 0)
+    {
+        if (count >= 2 && BwFindEye(e0.objId, &e1, m->zone))
+            e0.btype = e1.btype = 2;
+    }
+    else if (btype == 1)
+    {
+        u32 i;
+        if (count < 2)
+            return 0;
+        // unverified: Black takes only an actor with a sight kind (event type); ours: any NPC with
+        // the same trainer (a pair's NPC with no sight range has no trainer type here)
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            if (i != e0.objId && gObjectEvents[i].active && !gObjectEvents[i].isPlayer && BwTrainerOfObject(i) == e0.tid)
+            {
+                e1.objId = i;
+                e1.dist = e0.dist;
+                e1.dir = e0.dir;
+                e1.tid = e0.tid;
+                e1.scrid = BwTrainerScriptOfObject(i, e0.tid, m->zone);
+                break;
+            }
+        }
+        e0.btype = e1.btype = 1;
+    }
+    else if (count < 3)
+    {
+        return 0;
+    }
+    sBwEye[0] = e0;
+    sBwEye[1] = e1;
+    gSelectedObjectEvent = e0.objId;
+    gSpecialVar_LastTalked = gObjectEvents[e0.objId].localId;
+    gTrainerApproachedPlayer = FALSE;
+    ScriptContext_SetupScript((const u8 *)&sBwTrainerEyeScript);
+    return 1;
+}
+
+// ==== the rest of part a
+
+// --- WordSet*: a/0/0/2 text files into a word buffer (Black 0x0201edd0: a line past the file's end
+// leaves the buffer empty, 0x0201ed64)
+extern const u8 *const gBwWordFile0[], *const gBwWordFile43[], *const gBwWordFile160[],
+    *const gBwWordFile191[], *const gBwWordFile231[];
+extern const u32 gBwWordFile0Count, gBwWordFile43Count, gBwWordFile160Count, gBwWordFile191Count,
+    gBwWordFile231Count;
+
+static void BwWordSet(u8 buf, const u8 *const *file, u32 count, u32 line)
+{
+    if (line < count)
+        StringCopy(Buffer(buf), file[line]);
+    else
+        Buffer(buf)[0] = EOS;
+}
+
+// --- ActorGetUserParam: an NPC's entity params (data/unova_trainer_eye.s)
+struct BwNpcUserParams { u16 zone, uid, param[3]; };
+extern const struct BwNpcUserParams gBwNpcUserParams[];
+extern const u32 gBwNpcUserParamCount;
+
+// --- FieldSetTeleportZone / FieldSetNextZone(Here): Black's game data +0x15C (+112: the teleport
+// point, 1..17) and +0x168 (a location: zone, dir, x, y, z), here for this session only
+static u16 sBwTeleportZone;
+static struct { bool8 set; u16 zone, dir, x, y, z; } sBwNextZone;
+static bool8 sBwE5Told;   // CMD_E5's flag (Black's save block 33 +0x602), this session only
+
+static u16 sBwMoveDest[2];
+
+// a move goes and the ones after it move up (as field_specials.c's move deleter)
+static void BwDeleteMove(struct Pokemon *mon, u32 slot)
+{
+    u32 i;
+    u16 none = MOVE_NONE;
+    u8 zero = 0;
+    RemoveMonPPBonus(mon, slot);
+    for (i = slot; i < MAX_MON_MOVES - 1; i++)
+    {
+        u16 mv = GetMonData(mon, MON_DATA_MOVE1 + i + 1);
+        u8 pp = GetMonData(mon, MON_DATA_PP1 + i + 1);
+        u8 bonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+        u8 b = (bonuses >> (2 * (i + 1))) & 3;
+        bonuses = (bonuses & ~(3 << (2 * i)) & ~(3 << (2 * (i + 1)))) | (b << (2 * i));
+        SetMonData(mon, MON_DATA_MOVE1 + i, &mv);
+        SetMonData(mon, MON_DATA_PP1 + i, &pp);
+        SetMonData(mon, MON_DATA_PP_BONUSES, &bonuses);
+    }
+    SetMonData(mon, MON_DATA_MOVE1 + MAX_MON_MOVES - 1, &none);
+    SetMonData(mon, MON_DATA_PP1 + MAX_MON_MOVES - 1, &zero);
+}
+#endif
+
+#ifdef BW_CMDS_WAITS
+    case BW_WAIT_TRAINER_EYE:   // 0x0215897c on 0x021ae430's task: until both walks are done
+    {
+        bool32 busy = BwEyeStep(&sBwEye[0], 0);
+        if (BwEyeStep(&sBwEye[1], 1))
+            busy = TRUE;
+        if (busy)
+            return TRUE;
+        break;
+    }
+    case BW_WAIT_MOVE_REPLACE:  // CallPokeMoveReplace: 1 and the move slot when one was picked, else 0
+    {
+        u8 slot;
+        if (gMain.callback2 != CB2_Overworld)
+            return TRUE;
+        slot = GetMoveSlotToReplace();
+        BwVarSet(sBwMoveDest[0], slot < MAX_MON_MOVES);
+        if (slot < MAX_MON_MOVES)
+            BwVarSet(sBwMoveDest[1], slot);
+        break;
+    }
+    case BW_WAIT_HM:
+        if (FieldEffectActiveListContains(FLDEFF_USE_SURF) || FieldEffectActiveListContains(FLDEFF_USE_WATERFALL))
+            return TRUE;
+        break;
+#endif
+
+#ifdef BW_CMDS_CASES
+        // --- Black's global trainer scripts (file 863)
+        case 0x7F: // TrainerEyeGetTrainerID(index, -> trainer) (Black 0x021ae9f1): index 0 / 1, else 0
+        {
+            struct BwEye *e = BwEyeAt(BwFlex(Read16()));
+            BwVarSet(Read16(), e ? e->tid : 0);
+            break;
+        }
+        case 0x80: // TrainerEyeEventInit(index) (Black 0x021ae949 -> 0x021ae454): that trainer's walk
+        {
+            struct BwEye *e = BwEyeAt(BwFlex(Read16()));
+            if (e && e->objId < OBJECT_EVENTS_COUNT)
+            {
+                e->task = TRUE;
+                e->state = BW_EYE_TURN;
+                e->timer = 0;
+            }
+            break;
+        }
+        case 0x81: // TrainerEyeEventStart (Black 0x021ae995): both walks at once, wait for them
+            if (!sVm.immediate)
+                sVm.wait = BW_WAIT_TRAINER_EYE;
+            break;
+        case 0x82: // TrainerEyeGetActorID(index, -> actor) (Black 0x021aea3d): its actor id (+8), else 0
+        {
+            struct BwEye *e = BwEyeAt(BwFlex(Read16()));
+            u16 dest = Read16();
+            BwVarSet(dest, e && BwEyeObject(e) ? BwActorOfLocalId(gObjectEvents[e->objId].localId) : 0);
+            break;
+        }
+        case 0x83: BwVarSet(Read16(), sBwEye[0].btype); break;    // TrainerEyeGetBattleType (Black 0x021ae9cd): record 0's +20
+        case 0x84: BwVarSet(Read16(), BwTrainerOfScript(sBwTrainerScrid)); break;   // ActorGetTrainerID (0x021aea8d): of the script's id
+        case 0x87: // TrainerEyeSayMessage(trainer, type, actor) (Black 0x021b0ef5): the trainer's line
+        {          // (a/0/0/2 file 189 by 0x0202a310) in the talk window at the actor; waits as MsgActor
+            u16 tid = BwFlex(Read16()), type = BwFlex(Read16());
+            BwFlex(Read16());   // the actor: only where Black's balloon points
+            ShowMessage(BwTrainerMsg(tid, type));
+            break;
+        }
+        case 0x88: // TrainerEyeGetMessageTypes(-> before, -> after, -> can't battle) (Black 0x021aebb1):
+        {          // a double trainer's (0x0215a4b4) first NPC 3, 5, 6, second (script >= 5000) 7, 9, 10; else 0, 2, 24
+            u16 a = Read16(), b = Read16(), c = Read16();
+            u16 tid = BwTrainerOfScript(sBwTrainerScrid);
+            static const u8 sTypes[3][3] = {{0, 2, 24}, {3, 5, 6}, {7, 9, 10}};
+            u32 k = BwTrainerInfo(tid)->btype != 1 ? 0 : sBwTrainerScrid < 5000 ? 1 : 2;
+            BwVarSet(a, sTypes[k][0]);
+            BwVarSet(b, sTypes[k][1]);
+            BwVarSet(c, sTypes[k][2]);
+            break;
+        }
+        case 0x8A: { u16 tid = BwFlex(Read16()); BwVarSet(Read16(), BwTrainerInfo(tid)->btype); break; }       // TrainerGetBattleType (0x021aec1d)
+        case 0x92: { u16 tid = BwFlex(Read16()); BwVarSet(Read16(), BwTrainerFieldAction(tid)); break; }       // TrainerGetFieldAction (0x021aecc1)
+        case 0x93: { u16 tid = BwFlex(Read16()); BwVarSet(Read16(), BwTrainerInfo(tid)->prize); break; }       // TrainerGetPrizeItem (0x021aed01): Black's item id
+        case 0x73: // ActorSetMoveCode(actor, code) (Black 0x021b1739 -> 0x0216e0e8)
+        {
+            u16 actor = BwFlex(Read16()), code = BwFlex(Read16());
+            struct ObjectEvent *obj = ActorObject(actor);
+            if (!obj || obj->isPlayer)
+                break;
+            if (code == 0 || code == 1)        // stands as it faces (bw/movecodes.py)
+                SetTrainerMovementType(obj, GetTrainerFacingDirectionMovementType(obj->facingDirection));
+            else if (code >= 14 && code <= 17) // turns up / down / left / right once (0x0219a528)
+            {
+                ObjectEventTurn(obj, OurDir(code - 14));
+                SetTrainerMovementType(obj, GetTrainerFacingDirectionMovementType(OurDir(code - 14)));
+            }
+            else
+                BwNpc_SetMoveCode(obj, code);
+            break;
+        }
+
+        // --- WordSet*(buffer u8, value): Black 0x021afafd .. 0x021afc19
+        case 0x5A: // WordSetTrendName (0x0201efc8 -> 0x02024838): an Easy Chat word; 0xFFFF: empty.
+        {          // unverified: Easy Chat's word files (table 0x0209f7ac) are not converted: empty too
+            u8 b = Read8();
+            BwFlex(Read16());
+            Buffer(b)[0] = EOS;
+            break;
+        }
+        case 0x5E: { u8 b = Read8(); BwWordSet(b, gBwWordFile231, gBwWordFile231Count, BwFlex(Read16())); break; }   // WordSetCountry (0x0201f048: file 231)
+        case 0x5F: // WordSetHobbyName (0x0201f198): file 43, lines 0-8; else empty
+        {
+            u8 b = Read8();
+            u8 v = BwFlex(Read16());
+            BwWordSet(b, gBwWordFile43, v <= 8 ? gBwWordFile43Count : 0, v);
+            break;
+        }
+        case 0x60: // WordSetPassPowerName (0x0201f184): file 160; 48 and up: line 0
+        {
+            u8 b = Read8();
+            u16 v = BwFlex(Read16());
+            BwWordSet(b, gBwWordFile160, gBwWordFile160Count, (s16)v < 48 ? v : 0);
+            break;
+        }
+        case 0x61: { u8 b = Read8(); BwWordSet(b, gBwWordFile191, gBwWordFile191Count, (u8)BwFlex(Read16())); break; }   // WordSetTrainerClassName (0x0201f0f8: file 191)
+        case 0x63: // WordSetSurveyAnswer (0x0201f1b0): file 0, lines 0-145; else empty
+        {
+            u8 b = Read8();
+            u8 v = BwFlex(Read16());
+            BwWordSet(b, gBwWordFile0, v <= 145 ? gBwWordFile0Count : 0, v);
+            break;
+        }
+
+        // --- actors
+        case 0x76: // PlayerMoveToYAsync(down, ticks, units, up) (Black 0x021b1d65 -> 0x021c78dc): starts
+        {          // the player's 3D height moving (lifts) and goes on. Ours has no height: nothing moves
+            BwFlex(Read16()); BwFlex(Read16()); BwFlex(Read16()); BwFlex(Read16());
+            break;
+        }
+        case 0x79: // ActorGetUserParam(actor, n, -> value) (Black 0x021b19e1 -> 0x0216d63c): the entity's
+        {          // param 0x0E / 0x10 / 0x12 (n 0-2); no actor or n > 2: the variable stays
+            u16 actor = BwFlex(Read16()), n = BwFlex(Read16()), dest = Read16();
+            u32 i;
+            if (n > 2 || !ActorObject(actor))
+                break;
+            BwVarSet(dest, 0);
+            for (i = 0; i < gBwNpcUserParamCount; i++)
+                if (gBwNpcUserParams[i].zone == sVm.zone && gBwNpcUserParams[i].uid == actor)
+                    BwVarSet(dest, gBwNpcUserParams[i].param[n]);
+            break;
+        }
+        case 0x7E: // ActorPlayTeleportSeq(actor) (Black 0x021b2219): SE 1654 (0x676) and the actor rises
+        {          // 150 units in 24 ticks, spinning (0x021c7878 / 0x021c7220), not waited for. Ours: it flies up
+            u16 actor = BwFlex(Read16());
+            struct ObjectEvent *obj = ActorObject(actor);
+            PlayBwSE(0x676, 0);
+            if (obj && !obj->isPlayer)
+            {
+                u8 *moves = MoveListFor(obj->localId);
+                moves[0] = MOVEMENT_ACTION_FLY_UP;
+                moves[1] = MOVEMENT_ACTION_SET_INVISIBLE;
+                moves[2] = MOVEMENT_ACTION_STEP_END;
+                ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, moves);
+            }
+            break;
+        }
+
+        // --- field moves (Black's global scripts 10000-10089; ours use pokeemerald's field effects,
+        // which show their own Pokémon cut-in after the scripts' PlayHMCutInEffect)
+        case 0xC5: // HMCallSurf (Black 0x021c459d -> 0x021c1024): onto the water, waits
+            if (!sVm.immediate)
+            {
+                gFieldEffectArguments[0] = 0;
+                FieldEffectStart(FLDEFF_USE_SURF);
+                sVm.wait = BW_WAIT_HM;
+            }
+            break;
+        case 0xC6: // HMCallWaterfall(party slot) (Black 0x021c4629 -> 0x021c1228): up the waterfall, waits.
+        {          // unverified: 0 from global script 10015 (Black's way down); ours only goes up
+            u16 slot = BwFlex(Read16());
+            if (!sVm.immediate)
+            {
+                gFieldEffectArguments[0] = slot < PARTY_SIZE ? slot : 0;
+                FieldEffectStart(FLDEFF_USE_WATERFALL);
+                sVm.wait = BW_WAIT_HM;
+            }
+            break;
+        }
+        case 0xC7: break;   // HMCallCut (Black 0x021c4679 -> 0x021c9550): the player's cut pose, not waited for; not drawn here
+        case 0xC8: // HMCallDiving(kind) (Black 0x021c46a5): 0 dives (0x021d2418), 1 / 2 surface (0x021d2440)
+        {          // at FieldSetNextZone's place. unverified: kind 0's place (Black's dive data) is not converted
+            u16 kind = BwFlex(Read16());
+            if (kind != 0 && sBwNextZone.set && BwMapChange(sBwNextZone.zone, sBwNextZone.x, sBwNextZone.z))
+                return TRUE;
+            break;
+        }
+
+        // --- Black's game data
+        case 0xD9: // FieldSetTeleportZone(id) (Black 0x0215ad51): ids 1-17 (0x02159f84) set the point
+        {          // Teleport and a whiteout take you to (gamedata +0x15C +112). unverified: Black's table of
+                   // those points is not converted, so our whiteout doesn't use it
+            u16 id = BwFlex(Read16());
+            if (id >= 1 && id <= 17)
+                sBwTeleportZone = id;
+            break;
+        }
+        case 0xDB: // FieldSetNextZoneHere (Black 0x0215ad7d): the place you're at (zone, x, z) -> +0x168
+        {
+            s16 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+            const struct BwZoneMap *m = CurrentZoneMap();
+            if (m)
+            {
+                sBwNextZone.set = TRUE;
+                sBwNextZone.zone = m->zone;
+                sBwNextZone.dir = 0xFFFF;
+                sBwNextZone.x = x + m->x;
+                sBwNextZone.y = 0;
+                sBwNextZone.z = y + m->y;
+            }
+            break;
+        }
+        case 0xDC: // FieldSetNextZone(zone, dir, x, y, z) (Black 0x0215adcd -> 0x02014184): -> +0x168
+            sBwNextZone.zone = BwFlex(Read16());
+            sBwNextZone.dir = BwFlex(Read16());
+            sBwNextZone.x = BwFlex(Read16());
+            sBwNextZone.y = BwFlex(Read16());
+            sBwNextZone.z = BwFlex(Read16());
+            sBwNextZone.set = TRUE;
+            break;
+        case 0xE2: // SaveDataCheckRequired(-> 0 / 1) (Black 0x0215b029): bit 9 of save block 27's first
+        {          // halfword (0x02008428). unverified: what sets that bit; nothing does here: 0
+            BwVarSet(Read16(), 0);
+            break;
+        }
+        case 0xE4: BwFlex(Read16()); break;   // CMD_E4(n) (Black 0x0215b085): n 1 / 2 or'd into a save byte (block 0 +988, 0x02007a68). unverified: its reader; not kept
+        case 0xE5: // CMD_E5(-> told before, -> class) (Black 0x0215b0b5): save block 33 +0x602 (then set),
+        {          // and the trainer class of your Union Room look (MyStatus +28 -> table 0x0209fb1b).
+                   // unverified: ours has no Union Room look: look 0 (class 2)
+            static const u8 sLookClass[16] = {0x02, 0x32, 0x18, 0x11, 0x34, 0x4a, 0x39, 0x0f,
+                                              0x03, 0x31, 0x19, 0x12, 0x2e, 0x41, 0x3e, 0x0e};
+            u16 told = Read16(), cls = Read16();
+            BwVarSet(cls, sLookClass[0]);
+            BwVarSet(told, sBwE5Told);
+            sBwE5Told = TRUE;
+            break;
+        }
+        case 0xE9: BwVarSet(Read16(), 0); break;   // CMD_E9(-> n) (Black 0x021cfa89): save block 28's u16 at +126. unverified: what counts it; nothing does here: 0
+
+        // --- party
+        case 0x109: // CallPokeMoveReplace(-> picked, -> move slot, slot, new move) (Black 0x021b636d ->
+        {           // 0x0215a2e4: the move app). Ours: the summary screen's move choice. 1 and the slot when
+                    // a move was picked, 0 when not (as Black's scripts read them: 2260 / 2280 / 10315)
+            u16 picked = Read16(), moveSlot = Read16(), slot = BwFlex(Read16()), move = BwFlex(Read16());
+            if (slot >= gPlayerPartyCount || sVm.immediate)
+            {
+                BwVarSet(picked, 0);
+                break;
+            }
+            if (sVm.messageOpen)
+            {
+                HideFieldMessageBox();
+                sVm.messageOpen = FALSE;
+            }
+            sBwMoveDest[0] = picked;
+            sBwMoveDest[1] = moveSlot;
+            ShowSelectMovePokemonSummaryScreen(gPlayerParty, slot, CB2_ReturnToFieldContinueScript, move);
+            ScriptContext_Stop();
+            sVm.wait = BW_WAIT_MOVE_REPLACE;
+            return TRUE;
+        }
+        case 0x110: // PokePartyGetParam(-> value, slot, param) (Black 0x0215c139): only the params of table
+        {           // 0x02171182; other params, or no Pokémon there: 0 (0x0215b4dc). Black's param ids:
+            u16 dest = Read16(), slot = BwFlex(Read16()), param = BwFlex(Read16());
+            struct Pokemon *mon = slot < gPlayerPartyCount ? &gPlayerParty[slot] : NULL;
+            u32 v = 0;
+            if (mon)
+            {
+                switch (param)
+                {
+                case 5:    v = SpeciesToNationalPokedexNum(GetMonData(mon, MON_DATA_SPECIES)); break;   // species (Black's dex)
+                case 6:                                                                               // held item (Black's id)
+                {
+                    u16 it = GetMonData(mon, MON_DATA_HELD_ITEM), k;
+                    for (k = 1; it && k < ARRAY_COUNT(sBwItems); k++)
+                        if (sBwItems[k] == it)
+                        {
+                            v = k;
+                            break;
+                        }
+                    break;
+                }
+                case 12:   v = GetMonData(mon, MON_DATA_LANGUAGE); break;                              // block A +15
+                case 109:  v = GetMonData(mon, MON_DATA_MODERN_FATEFUL_ENCOUNTER); break;              // block B +24 bit 0
+                case 110:  v = GetMonGender(mon) == MON_MALE ? 0 : GetMonGender(mon) == MON_FEMALE ? 1 : 2; break;
+                case 111:  v = GetFormIdFromFormSpeciesId(GetMonData(mon, MON_DATA_SPECIES)); break;   // +24 >> 3
+                case 112:  v = GetNature(mon); break;                                                 // +25
+                case 117:  v = 0; break;      // 0x02019146: shifts a pointer down by 31: always 0
+                case 119:  // block C +23: the game it comes from. Black is 21 (0x15): ours count as Black's
+                    v = GetMonData(mon, MON_DATA_MET_GAME) == GAME_VERSION ? 21 : GetMonData(mon, MON_DATA_MET_GAME);
+                    break;
+                case 153:  v = GetMonData(mon, MON_DATA_MET_LEVEL); break;                             // block D +28 & 0x7F
+                case 154:  v = GetMonData(mon, MON_DATA_OT_GENDER); break;                             // block D +28 bit 7
+                case 158:  v = GetMonData(mon, MON_DATA_LEVEL); break;                                 // party +140
+                }
+            }
+            BwVarSet(dest, v);
+            break;
+        }
+        case 0x117: // PokePartySetForme(slot, form) (Black 0x0215bf31 -> 0x02017988): the form, its stats,
+        {           // and the Pokédex sees it (0x0200cfa0)
+            u16 slot = BwFlex(Read16()), form = BwFlex(Read16());
+            if (slot < gPlayerPartyCount)
+            {
+                struct Pokemon *mon = &gPlayerParty[slot];
+                u16 species = GetFormSpeciesId(GetFormSpeciesId(GetMonData(mon, MON_DATA_SPECIES), 0), form);
+                SetMonData(mon, MON_DATA_SPECIES, &species);
+                CalculateMonStats(mon);
+                GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+            }
+            break;
+        }
+        case 0x11C: // PokePartyChangeRotomForme(slot, move slot, form) (Black 0x0215bf7d -> 0x02017a20):
+        {           // only Rotom (0x1DF). Its form's move (table 0x0209e298) takes the old form move's place,
+                    // or the first empty slot, or the given slot; a Rotom left with no move gets Thunder Shock
+            static const u16 sRotomMoves[6] = {MOVE_NONE, MOVE_OVERHEAT, MOVE_HYDRO_PUMP, MOVE_BLIZZARD,
+                                               MOVE_AIR_SLASH, MOVE_LEAF_STORM};
+            u16 slot = BwFlex(Read16()), moveSlot = BwFlex(Read16()), form = BwFlex(Read16());
+            struct Pokemon *mon;
+            u16 newMove, species;
+            s32 i, k;
+            if (slot >= gPlayerPartyCount || form >= ARRAY_COUNT(sRotomMoves))
+                break;
+            mon = &gPlayerParty[slot];
+            if (GetFormSpeciesId(GetMonData(mon, MON_DATA_SPECIES), 0) != SPECIES_ROTOM)
+                break;
+            newMove = sRotomMoves[form];
+            for (i = 0; i < MAX_MON_MOVES; i++)
+            {
+                u16 mv = GetMonData(mon, MON_DATA_MOVE1 + i);
+                if (!mv)
+                    continue;
+                for (k = 1; k < 6; k++)
+                {
+                    if (mv != sRotomMoves[k])
+                        continue;
+                    if (newMove)
+                    {
+                        SetMonMoveSlot(mon, newMove, i);   // 0x020181f4
+                        newMove = MOVE_NONE;
+                    }
+                    else
+                    {
+                        BwDeleteMove(mon, i);              // 0x02017bc8: the rest move up
+                        i--;
+                    }
+                    break;
+                }
+            }
+            if (newMove)
+            {
+                for (i = 0; i < MAX_MON_MOVES && GetMonData(mon, MON_DATA_MOVE1 + i); i++)
+                    ;
+                SetMonMoveSlot(mon, newMove, i < MAX_MON_MOVES ? i : (moveSlot < MAX_MON_MOVES ? moveSlot : 0));
+            }
+            if (!GetMonData(mon, MON_DATA_MOVE1))
+                SetMonMoveSlot(mon, MOVE_THUNDER_SHOCK, 0);   // move 84
+            species = GetFormSpeciesId(SPECIES_ROTOM, form);
+            SetMonData(mon, MON_DATA_SPECIES, &species);
+            CalculateMonStats(mon);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+            break;
+        }
+
+        // --- field effects and the rest
+        case 0x134: break;   // CasteliaRushInit (Black 0x021b69b1 -> 0x021bb990 kind 0x37): the rush-hour crowd effect object; not drawn here
+        case 0x135: break;   // FieldSetWeather (Black 0x021cfa59 -> 0x021bb990 kind 0x39): the sea floor's effect object; not drawn here
+        case 0x136: // SaveDataWrite(a, b) (Black 0x02166f1d): 0xFFFF -> 0x0202c794 of the zone; b picks
+        {           // 0x021a1be4 / 0x021a1bdc, then 0x020129a0. unverified: what these set; nothing here
+            BwFlex(Read16());
+            BwFlex(Read16());
+            break;
+        }
+        case 0x138: // GameCommDisconnect(-> a, -> b, -> c) (Black 0x0215acc9): two bytes of the save's
+        {           // system data (+1, +0) and 0 / 1 from 0x020319e4. unverified: what they hold; 0 here
+            u16 a = Read16(), b = Read16(), c = Read16();
+            BwVarSet(a, 0);
+            BwVarSet(b, 0);
+            BwVarSet(c, 0);
+            break;
+        }
+#endif

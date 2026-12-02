@@ -31,6 +31,7 @@ void Web3D_CameraMoveToDefault(u16 frames);
 void Web3D_CameraShake(const u16 *values);
 void Web3D_CameraGateView(bool32 out, u16 frames);
 bool32 Web3D_CameraBusy(u32 what);
+void Web3D_CameraSetZoneCamera(u32 id);   // the zone's other camera (a/0/6/0 id) until the zone changes
 void Web3D_PlayDemo(u32 id);
 void Web3D_MapReplace(u32 id, bool32 on);
 void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim);
@@ -48,8 +49,13 @@ void Web3D_RailCameraLeave(void);
 u16 Web3D_CameraYaw(void);
 // battles piece: a battle on a Unova map, whose background the 3D view draws (Black's, src/platform/web3d.c)
 bool32 Web3D_BattleBackground(void);
+// Black's zone gimmick models (src/bw_cmds_b.inc keeps their state, the page draws it)
+void Web3D_SetGimmicks(const void *scene);
+s32 Web3D_GroundHeight(s32 x, s32 z);   // fx32 world units
 
 #else
+static inline void Web3D_SetGimmicks(const void *scene) {}
+static inline s32 Web3D_GroundHeight(s32 x, s32 z) { return 0; }
 static inline void Web3D_PlayDemo(u32 id) {}
 static inline void Web3D_MapReplace(u32 id, bool32 on) {}
 static inline void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim) {}
@@ -71,5 +77,6 @@ static inline void Web3D_CameraMoveToDefault(u16 frames) {}
 static inline void Web3D_CameraShake(const u16 *values) {}
 static inline void Web3D_CameraGateView(bool32 out, u16 frames) {}
 static inline bool32 Web3D_CameraBusy(u32 what) { return FALSE; }
+static inline void Web3D_CameraSetZoneCamera(u32 id) {}
 #endif // PLATFORM_WEB
 #endif // GUARD_PLATFORM_WEB3D_H

@@ -37,6 +37,12 @@ struct UnovaPlayerExtra
     struct UnovaTradeRecord trades[UNOVA_TRADE_RECORDS]; // 0x120 (read back by 0x094's battle, 0x242)
     u32 eggStepAcc;                                     // save block 28 +120: the egg-cycle accumulator (0x0218aad0)
     u8 trainerStates;                                   // trainer info +69: four 2-bit states (0xE6-0xE8)
+    // Passerby Analytics (src/bw_cmds_d.inc, commands 0x210-0x21F)
+    u32 surveyStart;                                    // save block 52 +80: when the request was taken (RTC seconds)
+    u8 surveyRank;                                      // block 52 +68: requests done (0-5)
+    u8 surveyRequest;                                   // block 52 +70: the request taken (0: none)
+    u8 surveyParams[3];                                 // block 52 +71
+    u8 surveyAnswers[10];                               // block 63 +210: the player's own answers, bit-packed
 };
 
 struct PokemonStorage
