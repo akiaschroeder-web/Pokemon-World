@@ -3,41 +3,58 @@
 Read from Black's own code (USA/Europe ARM9 + overlays):
   0x0216e400  moveCode -> its handler record, table of pointers at 0x021d5e04 (85 codes); a record is
               {u32 kind, init, update, delete, ...}; 0x0216e0e8 (ActorSetMoveCode) swaps them.
+              0x0216cfc4 makes the actor from the entity: +8 uid, +14 code, +16 event type, +18 flag,
+              +20 script, +22/+26 faceDir, +32/+34/+36 the entity's params 0x0E/0x10/0x12,
+              +44/+46 areaW/areaH.
   codes 0, 1  init/update 0x0216e465/0x0216e469 do nothing: the NPC stands facing its entity's
               faceDir (0 up, 1 down, 2 left, 3 right).
-  look around (update 0x0219a151): init 0x0219a098(obj, set) with set 0 (code 2), 1..8 (codes 6..13),
-              9 (code 45), 10 (code 46). The sets are the direction lists at 0x021d50f8 (id, list ->
-              directions ending in 9): 0 {up,down,left,right}, 1 {up,left}, 2 {up,right}, 3 {down,left},
-              4 {down,right}, 5 {up,down,left}, 6 {up,down,right}, 7 {up,left,right},
-              8 {down,left,right}, 9 {up,down}, 10 {left,right}. Each turn waits 16/32/48/64 frames,
-              chosen at random (0x021d4fa4).
-  wander (update 0x0219a2b9): init 0x0219a290(obj, 12, set, mode): code 3 set 11 {all four},
-              code 4 set 12 {up,down}, code 5 set 13 {left,right}, code 67 set 13 mode 2 (walks
-              through everything but its range). Each step is checked by 0x021639c0 -> 0x02163c9c: the
-              NPC may not end more than areaW (x) / areaH (z) squares from where it started
-              (actor +44/+46, the entity's s16 areaW/areaH); -1 means no limit, 0 means it can't move
-              on that axis at all (it then only turns).
-  face (update 0x0219a54d): init 0x0219a528(obj, dir) with dir 0..3 for codes 14..17: it turns to
-              up/down/left/right once and stays.
-  spin (update 0x0219a5e1): init 0x0219a5a4(obj, 2 / 3) for codes 18 / 19; the turn order is
-              0x021d5024 {up, left, down, right} (code 18: counterclockwise) or 0x021d5038
-              {up, right, down, left} (code 19: clockwise).
-Codes 20 and up (route walks 0x0219a89d, 0x0219ab69, 0x0219adc9, and the special ones from 48 on)
-haven't been read yet: those NPCs stand facing their faceDir, and coverage.py lists them.
+  face        codes 14..17 (init 0x0219a528, update 0x0219a54d): turns up/down/left/right once.
+Every other code a non-rail Unova NPC uses runs in src/bw_npc.c (MOVEMENT_TYPE_BW_NPC), which says
+what each does and where it was read: look around (2, 6-13, 45, 46), wander (3, 4, 5, 67), spin
+(18, 19), back and forth (20), routes (21-36), routes that turn back (37-44), follow (50), along a
+wall (63-66), and the hidden ones (51-54: Black draws an effect over them and never moves them).
+Each tick-based wait there is Black's (field ticks, 2 of our frames each - bw/movement.py's
+TICK_FRAMES, the same unverified premise).
+Rail NPCs (codes 0x45-0x54) are src/bw_rail.c's; import_bw.py keeps them out of this.
 
-Our engine's range is the other way round: 0 means no limit. So a Black range N >= 1 is ours N;
-a Black range of 0 on both axes means the NPC never steps (only turns).
+src/data/bw_npc_moves.h (write_table) gives each such NPC its entity's fields; our template's
+own range is unused for them (src/bw_npc.c checks Black's area: -1 no limit, 0 none).
 """
 
 FACE = {0: 'MOVEMENT_TYPE_FACE_UP', 1: 'MOVEMENT_TYPE_FACE_DOWN', 2: 'MOVEMENT_TYPE_FACE_LEFT',
         3: 'MOVEMENT_TYPE_FACE_RIGHT'}
-LOOK = {2: 'MOVEMENT_TYPE_LOOK_AROUND', 6: 'MOVEMENT_TYPE_FACE_UP_AND_LEFT', 7: 'MOVEMENT_TYPE_FACE_UP_AND_RIGHT',
-        8: 'MOVEMENT_TYPE_FACE_DOWN_AND_LEFT', 9: 'MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT',
-        10: 'MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT', 11: 'MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT',
-        12: 'MOVEMENT_TYPE_FACE_UP_LEFT_AND_RIGHT', 13: 'MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT',
-        45: 'MOVEMENT_TYPE_FACE_DOWN_AND_UP', 46: 'MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT'}
 FIXED_FACE = {14: 0, 15: 1, 16: 2, 17: 3}
-SPIN = {18: 'MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE', 19: 'MOVEMENT_TYPE_ROTATE_CLOCKWISE'}
+BW_NPC = 'MOVEMENT_TYPE_BW_NPC'
+
+# the codes src/bw_npc.c runs as Black does (KindOf there)
+LOOK = {2, 6, 7, 8, 9, 10, 11, 12, 13, 45, 46}
+WANDER = {3, 4, 5, 67}
+SPIN = {18, 19}
+WALKS = {20} | set(range(21, 45))
+OTHER = {50} | set(range(63, 67))
+HIDDEN = set(range(51, 55))
+DRIVEN = LOOK | WANDER | SPIN | WALKS | OTHER | HIDDEN
+
+# Black's trainer sight by event type (0x0216e434 -> 0x021ae288): kind 1 looks the way it faces,
+# kind 2 all four ways; any other kind never starts a battle by sight (talk to it)
+SIGHT_FACING = {1, 4, 5, 6, 7, 8, 11, 12, 13}
+SIGHT_ALL = {2}
+# What else an event type does (the readers of actor +16, 0x0216d5a8; all in src/bw_npc.c):
+#   10 with codes 37-44: hops and walks its loop the other way on seeing the player (0x0219ae10)
+#   11 with look / spin codes: turns only when the player, near, presses B (0x0219a151, 0x0219a660)
+#   12 with walking codes: walks param1 steps after the player, near, presses B (0x0219b2e8)
+#   13, 15-19 with walking codes: runs while the player, near, holds B (0x0219b334)
+#   7, 8, 17, 18 with walking codes: turns each step (0x0219b390) - src/bw_npc.c leaves it out: no
+#   Unova NPC has one. Any other event type does nothing more than its sight kind.
+SPIN_WALK_EVENTS = {7, 8, 17, 18}
+
+
+def event_type_note(evtype, code):
+    """'' when src/bw_npc.c + trainer_type() do what Black does with this event type, else what not."""
+    walks = code in WALKS
+    if evtype in SPIN_WALK_EVENTS and walks:
+        return 'event type %d (turns each step, 0x0219b390) not done by src/bw_npc.c' % evtype
+    return ''
 
 
 def convert(code, face, area_w, area_h):
@@ -45,30 +62,35 @@ def convert(code, face, area_w, area_h):
     as our engine can show it, else what differs."""
     if code in (0, 1):
         return FACE.get(face, 'MOVEMENT_TYPE_FACE_DOWN'), 0, 0, ''
-    if code in LOOK:
-        return LOOK[code], 0, 0, 'turn delays: Black 16/32/48/64 frames, ours its own'
     if code in FIXED_FACE:
         return FACE[FIXED_FACE[code]], 0, 0, ''
-    if code in SPIN:
-        return SPIN[code], 0, 0, 'turn delays not compared'
-    if code in (3, 4, 5):
-        rx = None if area_w < 0 else area_w
-        ry = None if area_h < 0 else area_h
-        # an axis it can't move on (range 0): it only turns that way
-        can_x = rx != 0 and code in (3, 5)
-        can_y = ry != 0 and code in (3, 4)
-        ourx = 0 if rx is None else rx
-        oury = 0 if ry is None else ry
-        if can_x and can_y:
-            return 'MOVEMENT_TYPE_WANDER_AROUND', ourx, oury, ''
-        if can_x:
-            note = '' if code == 5 else 'Black also turns up/down (it may not step that way); ours only left/right'
-            return 'MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT', ourx, 0, note
-        if can_y:
-            note = '' if code == 4 else 'Black also turns left/right (it may not step that way); ours only up/down'
-            return 'MOVEMENT_TYPE_WANDER_UP_AND_DOWN', 0, oury, note
-        # range 0 both ways: it never steps, only turns through its directions
-        look = {3: 'MOVEMENT_TYPE_LOOK_AROUND', 4: 'MOVEMENT_TYPE_FACE_DOWN_AND_UP',
-                5: 'MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT'}[code]
-        return look, 0, 0, 'never steps (range 0): turn timing is Black\'s wander timing, ours look-around\'s'
-    return FACE.get(face, 'MOVEMENT_TYPE_FACE_DOWN'), 0, 0, 'Black move code %d not read yet: stands facing its direction' % code
+    if code in HIDDEN:
+        return (BW_NPC, 0, 0, 'hidden (code %d): stands as Black\'s does, but Black draws its effect object '
+                '0x021d046c over it (kind %d) and lowers it 2 units: not drawn' % (code, 1 if code in (52, 53) else 0))
+    if code in DRIVEN:
+        return BW_NPC, 0, 0, ''
+    return FACE.get(face, 'MOVEMENT_TYPE_FACE_DOWN'), 0, 0, 'Black move code %d not read: stands facing its direction' % code
+
+
+def trainer_type(evtype):
+    """Our trainer type for a trainer NPC of this event type (Black's sight kind)."""
+    if evtype in SIGHT_ALL:
+        return 'TRAINER_TYPE_SEE_ALL_DIRECTIONS'
+    if evtype in SIGHT_FACING:
+        return 'TRAINER_TYPE_NORMAL'
+    return 'TRAINER_TYPE_NONE'
+
+
+def write_table(rows, path='src/data/bw_npc_moves.h'):
+    """rows: (map const, local id, code, event type, faceDir, param0, param1, areaW, areaH, leader)."""
+    out = ['// Generated by tools/pokemon_world/import_bw.py (bw/movecodes.py): Black\'s entity fields for\n'
+           '// the Unova NPCs src/bw_npc.c moves - map, local id, move code, event type, faceDir, param0,\n'
+           '// param1, areaW, areaH, the local id of its leader (code 50).\n'
+           'static const struct BwNpcMove sBwNpcMoves[] =\n{\n']
+    for r in rows:
+        out.append('    {%s, %d, %d, %d, %d, %d, %d, %d, %d, %d},\n' % r)
+    if not rows:
+        out.append('    {0},\n')
+    out.append('};\n')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(''.join(out))

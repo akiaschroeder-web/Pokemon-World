@@ -23,5 +23,7 @@ s32 BwScript_BwWarpOfEvent(s32 warpEvent);         // Black's warp an event of o
 u16 BwScript_Song(u16 bwSound);                    // our song for Black's sound id (0: none)
 u16 BwScript_VarGet(u16 id);
 u32 BwMapReplaceBits(void);                        // MapReplace ids that are on (bit n = id n)
+s32 BwScript_ZoneAllowsFly(void);                  // Black's fly-from flag here (Fly, Teleport); -1: not Unova
+s32 BwScript_ZoneWeather(void);                    // Black's weather here today (WEATHER_*); -1: the map's own
 
 #endif // GUARD_BW_SCRIPT_H

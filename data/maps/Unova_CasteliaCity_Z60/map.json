@@ -45,9 +45,9 @@
       "x": 8,
       "y": 7,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 3,
-      "movement_range_y": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova_CasteliaCity_Z60_EventScript_Npc2",
@@ -107,7 +107,7 @@
       "x": 6,
       "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_CasteliaCity_Z60_EventScript_Sign0"
     },
     {
@@ -115,7 +115,7 @@
       "x": 7,
       "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_CasteliaCity_Z60_EventScript_Sign1"
     }
   ]

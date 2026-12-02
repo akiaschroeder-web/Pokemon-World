@@ -9,5 +9,8 @@
 
 #define BG_EVENT_HIDDEN_ITEM         7
 #define BG_EVENT_SECRET_BASE         8
+// Pokémon World: Pokémon Black's sign interactions 5 and 6 (ov10 0x02162970)
+#define BG_EVENT_PLAYER_FACING_EAST_OR_WEST   9
+#define BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH 10
 
 #endif // GUARD_CONSTANTS_EVENT_BG_H

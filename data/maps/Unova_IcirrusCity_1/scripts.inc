@@ -60,6 +60,10 @@ Unova_IcirrusCity_1_EventScript_Npc12::
 	bwscript 113, 2000
 	end
 
+Unova_IcirrusCity_1_EventScript_Npc13::
+	bwscript 113, 2000
+	end
+
 Unova_IcirrusCity_1_EventScript_Npc15::
 	finditem ITEM_RARE_CANDY, 1
 	end

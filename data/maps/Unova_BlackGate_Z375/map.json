@@ -92,7 +92,7 @@
       "x": 1,
       "y": 8,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
       "script": "Unova_BlackGate_Z375_EventScript_Sign0"
     }
   ]

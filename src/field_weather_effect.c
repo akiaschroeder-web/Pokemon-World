@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bw_script.h"
 #include "battle_anim.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -2525,7 +2526,8 @@ u8 GetSavedWeather(void)
 void SetSavedWeatherFromCurrMapHeader(void)
 {
     enum OverworldWeather oldWeather = gSaveBlock1Ptr->weather;
-    gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
+    s32 bwWeather = BwScript_ZoneWeather();     // Pokémon World: Unova's weather is Black's (src/bw_script.c)
+    gSaveBlock1Ptr->weather = TranslateWeatherNum(bwWeather >= 0 ? (u32)bwWeather : gMapHeader.weather);
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 

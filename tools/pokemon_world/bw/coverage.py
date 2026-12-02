@@ -39,6 +39,10 @@ TM_ITEMS = list(range(328, 420)) + list(range(420, 426)) + [618, 619, 620]   # T
 ENC_METHODS = ['grass', 'dark grass', 'shaking grass / dust / shadows', 'surfing', 'rippling water (surf)',
                'fishing', 'rippling water (fishing)']
 OUR_ENC = {0: 'land_mons', 3: 'water_mons', 5: 'fishing_mons'}
+ENC_SLOT0 = [0, 12, 24, 36, 41, 46, 51]        # each method's first slot in bw_wild.h's 56
+# what src/wild_encounter.c must have for each method (Black's step check, phenomena, its one rod)
+_STEP, _PHEN, _FISH = {'BwWild_StepEncounter', 'BwRateCheck'}, {'BwPhen_TrySpawn', 'BwPhen_StepOn'}, {'BwWild_FishingBite'}
+ENC_CODE = [_STEP, _STEP, _PHEN, _STEP, _PHEN, _FISH, _FISH | _PHEN]
 
 
 def u16(b, o): return struct.unpack_from('<H', b, o)[0]
@@ -91,6 +95,15 @@ class Repo:
             for m in re.finditer(r'^(\w+)::?\n((?:\t.*\n)+)', txt, re.M):
                 self.labels[m.group(1)] = m.group(2)
         self.map_text = {c: open('data/maps/%s/scripts.inc' % d, encoding='utf-8').read() for c, d in self.map_dir.items()}
+        # Black's battle backgrounds (bw/battlebg.py): each zone's background type, and the models
+        self.battle_bg = None
+        if os.path.exists('src/data/bw_battle_bg.h') and os.path.exists('graphics/unova/battle/battle.json'):
+            bh = open('src/data/bw_battle_bg.h', encoding='utf-8').read()
+            body = bh.split('sBwZoneBattleBg[')[1].split('{', 1)[1].split('};')[0]
+            self.battle_bg = [int(v) for v in re.findall(r'\d+', body)]
+            self.battle_field = [[int(v) for v in r.split(',')] for r in
+                                 re.findall(r'\{([\d, ]+)\}', bh.split('sBwBattleField[')[1].split('};')[0])]
+            self.battle_json = json.load(open('graphics/unova/battle/battle.json'))
         vm = open('src/data/bw_vm_tables.h', encoding='utf-8').read()
         self.vm = vm
         self.zones = {int(z): (int(s), int(t)) for z, s, t in re.findall(r'\[(\d+)\] = \{ (\d+), (\d+) \},', vm.split('sBwZones[]')[1].split('};')[0])}
@@ -110,11 +123,26 @@ class Repo:
         asm = open('data/unova_bw.s', encoding='utf-8').read()
         self.text_counts = {int(n): int(c) for n, c in re.findall(r'gBwTextCount_(\d+):\n\t\.4byte (\d+)', asm)}
         self.call_counts = {int(n): int(c) for n, c in re.findall(r'gBwCallCount_(\d+):\n\t\.4byte (\d+)', asm)}
+        # src/bw_npc.c's table (bw/movecodes.py): (map const, local id) -> Black's fields
+        self.npc_moves = {}
+        if os.path.exists('src/data/bw_npc_moves.h'):
+            for row in re.findall(r'\{(MAP_\w+), (\d+), ([-\d, ]+)\}', open('src/data/bw_npc_moves.h').read()):
+                self.npc_moves[(row[0], int(row[1]))] = tuple(int(v) for v in row[2].split(','))
         self.objgfx = {int(o): g for o, g in re.findall(r'\{(\d+), (OBJ_EVENT_GFX_\w+)\}', open('src/data/bw_obj_gfx.h').read())}
         self.songs = {int(i): s for i, s in re.findall(r'\{(\d+), (MUS_\w+)\}', open('src/data/bw_songs.h').read())}
         self.season_music = [tuple(r) for r in re.findall(r'\{(MUS_\w+), (MUS_\w+), (MUS_\w+), (MUS_\w+)\}',
                                                             open('src/data/bw_season_music.h').read())]
         self.map_replace = [tuple(map(int, r)) for r in re.findall(r'\{ (\d+), (\d+), (\d+) \}', open('src/data/bw_map_replace.h').read())]
+        # Black's own tables as src/wild_encounter.c runs them (bw/encounters.py)
+        self.bw_wild = {}
+        if os.path.exists(encounters.HEADER):
+            for mc, season, cls, rates, slots in re.findall(
+                    r'\{(MAP_\w+), 0x([0-9A-F]+), (\d+), \{([\d, ]+)\},\s*\{(.*?)\}\},\n', open(encounters.HEADER).read()):
+                self.bw_wild[(mc, int(season, 16))] = {
+                    'class': int(cls), 'rates': [int(v) for v in rates.split(',')],
+                    'slots': [(sp, int(lo), int(hi)) for sp, lo, hi in re.findall(r'\{(\w+), (\d+), (\d+)\}', slots)]}
+        wc = open('src/wild_encounter.c', encoding='utf-8').read()
+        self.wild_code = set(re.findall(r'\b(Bw\w+)\(', wc))
         wild = json.load(open('src/data/wild_encounters.json', encoding='utf-8'))
         g = next(g for g in wild['wild_encounter_groups'] if g['label'] == 'gWildMonHeaders')
         self.wild = collections.defaultdict(list)
@@ -357,12 +385,21 @@ def check_zone(ctx, z):
                 where = (m0, t[0] - x0, t[1] - y0)
         else:
             where = ctx.find_map(z.id, u16(r, 0x1C), u16(r, 0x1E))
+            if where is None:
+                # in a neighbour zone's cells: Black makes a zone's actors wherever they stand
+                # (0x0216ceac) and deletes them on walking into the next zone (0x0216df1c); ours
+                # stands off its own map's edge (up to 6 tiles: our grid's MAP_OFFSET border)
+                tx, ty = u16(r, 0x1C), u16(r, 0x1E)
+                for m, x, y, w, h in ctx.maps_of.get(z.id, []):
+                    if max(x - tx, 0, tx - (x + w - 1), y - ty, ty - (y + h - 1)) <= 6:
+                        where = (m, tx - x, ty - y)
+                        break
         if where is None:
             if u32(r, 0x18):
                 why = 'its rail position is outside our maps'
             elif ctx.find_map(z.id, u16(r, 0x1C), u16(r, 0x1E), matrix_wide=True):
-                why = ('it stands in a neighbouring zone\'s cells of the same matrix; ours places a zone\'s NPCs only '
-                       'on that zone\'s own maps (when Black shows or hides it at the zone border not read)')
+                why = ('it stands in a neighbouring zone\'s cells more than 6 tiles past its own map: our grid '
+                       '(the MAP_OFFSET border) can\'t hold it there')
             else:
                 why = 'its position is outside our maps'
             cat('npcs: present').add(miss=why, item=it)
@@ -402,6 +439,16 @@ def check_zone(ctx, z):
                   item=it)
         elif note:
             c.add(diff=note, item='%s (code %d)' % (it, move))
+        elif mt == movecodes.BW_NPC:
+            want = (move, evtype, face & 3, min(255, u16(r, 0x0E)), min(255, u16(r, 0x10)),
+                    max(-1, min(127, area_w)), max(-1, min(127, area_h)))
+            got = repo.npc_moves.get((mc, local))
+            if not got or got[:7] != want:
+                c.add(diff='src/data/bw_npc_moves.h has %s, want %s' % (got, want), item=it)
+            elif move == 50 and not got[7]:
+                c.add(diff='code 50 (follow) has no leader of its own trainer on its map', item=it)
+            else:
+                c.add(item=it)
         else:
             c.add(item=it)
         c = cat('npcs: script')
@@ -416,12 +463,18 @@ def check_zone(ctx, z):
         else:
             c.add(item=it)
         c = cat('npcs: event type (Black entity field +6)')
-        if evtype == 0:
-            c.add(item=it)
-        elif evtype == 1 and 3000 <= scrid < 7000:
-            c.add(item=it)              # trainers: our trainerbattle
+        # Black reads it as a sight kind (0x0216e434 -> 0x021ae288) and in the move codes (src/bw_npc.c)
+        enote = movecodes.event_type_note(evtype, move)
+        want_t = None
+        if 3000 <= scrid < 7000 and not u32(r, 0x18) and 'trainerbattle' in label_body(repo, o['script']):
+            want_t = movecodes.trainer_type(evtype) if u16(r, 0x0E) else 'TRAINER_TYPE_NONE'   # sight 0: never sees
+        if enote:
+            c.add(diff=enote, item=it)
+        elif want_t and o['trainer_type'] != want_t:
+            c.add(diff='trainer type %s, want %s (Black\'s sight kind for event type %d)' % (o['trainer_type'], want_t, evtype),
+                  item=it)
         else:
-            c.add(diff='event type %d not converted (its meaning not read from Black\'s code)' % evtype, item=it)
+            c.add(item=it)
 
     # warps
     for wi, r in enumerate(warps):
@@ -528,11 +581,19 @@ def check_zone(ctx, z):
         if not any(b['type'] == 'sign' and expect_script(ctx, z, scrid, label_body(repo, b.get('script', ''))) for b in bgs):
             c.add(miss='no sign running its script', item=it)
             continue
-        if cond or inter:
-            cat('bg events: condition / interaction fields').add(
-                diff='Black condition %d, interaction %d: not converted (ours: any facing, A button)' % (cond, inter), item=it)
+        # Black (ov10 0x02162970): interaction = which way the player must face; condition only matters
+        # as 2 (hidden items, flag-gated) - 0 and 1 run the same
+        sb = next(b for b in bgs if b['type'] == 'sign' and expect_script(ctx, z, scrid, label_body(repo, b.get('script', ''))))
+        want = I.SIGN_FACING.get(inter)
+        cc = cat('bg events: condition / interaction fields')
+        if cond == 2:
+            cc.add(diff='Black condition 2 (a hidden item check) on a sign script', item=it)
+        elif want is None:
+            cc.add(diff='Black interaction %d (never answers): ours %s' % (inter, sb['player_facing_dir']), item=it)
+        elif sb['player_facing_dir'] != want:
+            cc.add(diff='interaction %d wants %s, ours %s' % (inter, want, sb['player_facing_dir']), item=it)
         else:
-            cat('bg events: condition / interaction fields').add(item=it)
+            cc.add(item=it)
         c.add(item=it)
 
     # triggers
@@ -547,29 +608,52 @@ def check_zone(ctx, z):
             else:
                 c.add(miss='on a rail: not in src/data/bw_rails.h', item=it)
             continue
-        if work < 0x4000:
-            c.add(miss='its work field is %d, not a work variable (trigger type %d: how Black runs those not read '
-                       'from its code)' % (work, typ), item=it)
-            continue
-        if not 0x4000 <= work < 0x4000 + I.UNOVA_VARS_COUNT:
-            c.add(miss='its work variable 0x%X is outside our Unova block (0x4000..0x%X)' % (work, 0x4000 + I.UNOVA_VARS_COUNT - 1),
-                  item=it)
+        # Black (ov10 0x021627c8 / 0x02162890): work 0 = no condition, else work var == value; type 0 runs
+        # on stepping onto it, types 1-4 while on it moving/pressing up/down/left/right (0x0218a7f0,
+        # 0x0218a824), type 6 on A facing it only in zones 245-248 (0x0209dfb8); elsewhere type 6 never
+        # runs a script (only ov20's visitor placement, 0x021d28aa, reads it)
+        if typ == 6 and z.id not in I.TALK_TRIGGER_ZONES:
+            var = None
+        elif work == 0:
+            var = 'TRIGGER_ALWAYS'
+        elif 0x4000 <= work < 0x4000 + I.UNOVA_VARS_COUNT:
+            var = '0x%X' % (I.VAR_UNOVA_START + work - 0x4000)
+        else:
+            c.add(miss='its work field 0x%X is not a work variable of our Unova block' % work, item=it)
             continue
         gx, gz, w, h = struct.unpack_from('<hhHH', r, 10)
-        var = '0x%X' % (I.VAR_UNOVA_START + work - 0x4000)
+        talk = typ == 6
+        placed = []
         okk = True
-        for yy in range(gz, gz + max(h, 1)):
-            for xx in range(gx, gx + max(w, 1)):
+        for yy in range(gz, gz + h):
+            for xx in range(gx, gx + w):
                 f = ctx.find_map(z.id, xx, yy)
                 if not f:
                     continue
-                evs = [e for e in repo.maps[f[0]]['coord_events'] if (e['x'], e['y']) == (f[1], f[2])
-                       and e['var'] == var and e['var_value'] == str(ref) and expect_script(ctx, z, scrid, label_body(repo, e['script']))]
-                okk = okk and bool(evs)
-        if okk:
-            c.add(item=it)
+                m = repo.maps[f[0]]
+                cev = [e for e in m['coord_events'] if (e['x'], e['y']) == (f[1], f[2])
+                       and expect_script(ctx, z, scrid, label_body(repo, e['script']))]
+                sev = [b for b in m['bg_events'] if b['type'] == 'sign' and (b['x'], b['y']) == (f[1], f[2])
+                       and expect_script(ctx, z, scrid, label_body(repo, b['script']))]
+                placed += cev + sev
+                if talk and var:
+                    body = label_body(repo, sev[0]['script']) if sev else ''
+                    okk = okk and bool(sev) and not cev and (var == 'TRIGGER_ALWAYS' or
+                                                             ('goto_if_ne %s, %d,' % (var, ref)) in body)
+                elif not talk:
+                    okk = okk and any(e['var'] == var and e['var_value'] == str(ref) for e in cev)
+        if talk and var is None:
+            if placed:
+                c.add(diff='type 6 outside zones 245-248 (Black never runs it) but ours places it', item=it)
+            else:
+                c.add(item=it)
+        elif not okk:
+            c.add(miss='a square of it has no %s' % ('A-press sign checking its work' if talk else 'coord event'), item=it)
+        elif 1 <= typ <= 4:
+            c.add(diff='type %d (runs while on it moving or pressing %s): ours runs it on stepping onto it'
+                       % (typ, ('up', 'down', 'left', 'right')[typ - 1]), item=it)
         else:
-            c.add(miss='a square of it has no coord event', item=it)
+            c.add(item=it)
 
     # init scripts / per-frame table
     for gm in maps:
@@ -591,38 +675,53 @@ def check_zone(ctx, z):
             else:
                 c.add(miss='not in the frame table', item=it)
 
-    # wild encounters
+    # wild encounters: Unova runs Black's own tables (src/data/bw_wild.h) with Black's code
+    # (src/wild_encounter.c "Black's encounters"; addresses in bw/encounters.py); our engine's own
+    # tables (wild_encounters.json: grass, surf, fishing) must hold the same slots
     if z.encounters is not None:
-        blocks = encounters.parse(rom.narc('a/1/2/6')[z.encounters])
+        data = rom.narc('a/1/2/6')[z.encounters]
+        blocks = encounters.parse(data)
         for mc, *_ in maps:
             ours = repo.wild.get(mc, [])
             for s, (rates, groups) in enumerate(blocks):
+                bw = repo.bw_wild.get((mc, s if len(blocks) > 1 else 0xFF))
                 for k, rate in enumerate(rates):
                     if not rate or not any(sl[0] for sl in groups[k]):
                         continue
                     it = '%s %s season %d %s (rate %d)' % (name, mc, s, ENC_METHODS[k], rate)
                     c = cat('wild encounters (method x season x map)')
-                    if k not in OUR_ENC:
-                        c.add(miss='our engine has no %s encounters' % ENC_METHODS[k], item=it)
-                        continue
-                    e = ours[s] if s < len(ours) else None
-                    tab = e.get(OUR_ENC[k]) if e else None
-                    if not tab:
-                        c.add(miss='table not converted', item=it)
+                    if bw is None:
+                        c.add(miss='table not in src/data/bw_wild.h', item=it)
                         continue
                     want = [encounter_mon(sl) for sl in groups[k]]
-                    got = [(m['species'], m['min_level'], m['max_level']) for m in tab['mons']]
-                    if k == 5:
-                        got = got[5:]     # old/good rod slots first (ours), then Black's five super-rod slots
-                    if got != want:
-                        c.add(diff='slots differ', item=it)
-                    elif tab['encounter_rate'] != min(100, rate * 2):
-                        c.add(diff='rate %d, converter\'s rule gives %d' % (tab['encounter_rate'], min(100, rate * 2)), item=it)
-                    else:
-                        c.add(item=it)
-                    cat('wild encounter rates (how often per step)').add(
-                        diff='ours: Black\'s rate byte x 2 as our encounter_rate; Black\'s own per-step formula not read',
-                        item=it)
+                    raw = [(encounter_mon(sl)[0], sl[2], sl[3]) for sl in groups[k]]
+                    if bw['slots'][ENC_SLOT0[k]:ENC_SLOT0[k] + len(groups[k])] != raw:
+                        c.add(diff='bw_wild.h slots differ', item=it)
+                        continue
+                    if bw['class'] != encounters.phenomenon_class(data, s):
+                        c.add(diff='phenomenon class %d, Black %d' % (bw['class'], encounters.phenomenon_class(data, s)), item=it)
+                        continue
+                    if not ENC_CODE[k] <= repo.wild_code:
+                        c.add(diff='Black\'s code for it missing from src/wild_encounter.c', item=it)
+                        continue
+                    if k in OUR_ENC:
+                        e = ours[s] if s < len(ours) else None
+                        tab = e.get(OUR_ENC[k]) if e else None
+                        got = [(m['species'], m['min_level'], m['max_level']) for m in tab['mons']] if tab else None
+                        if got and k == 5:
+                            got = got[5:]     # our old/good rod slots first, then Black's five (our Super Rod's)
+                        if got != want:
+                            c.add(diff='wild_encounters.json (our engine\'s view) slots differ', item=it)
+                            continue
+                    c.add(item=it)
+                    if k in (0, 1, 3, 5):
+                        rc = cat('wild encounter rates (how often per step)')
+                        if bw['rates'][k] != rate:
+                            rc.add(diff='bw_wild.h rate %d, Black %d' % (bw['rates'][k], rate), item=it)
+                        elif not ENC_CODE[k] <= repo.wild_code:
+                            rc.add(diff='Black\'s rate check missing from src/wild_encounter.c', item=it)
+                        else:
+                            rc.add(item=it)
 
     # music
     if maps:
@@ -655,12 +754,21 @@ def check_zone(ctx, z):
             m = repo.maps[mc]
             it = '%s %s' % (name, mc)
             c = cat('weather (zone header)')
-            if z.weather == 0:
-                c.add(item=it) if m['weather'] == 'WEATHER_NONE' else c.add(diff='ours %s, Black none' % m['weather'], item=it)
-            else:
+            want = I.BW_WEATHER.get(z.weather)
+            if want is None:
                 c.add(miss='Black weather %d (header bits 0-5) not converted' % z.weather, item=it)
+            elif m['weather'] != want:
+                c.add(diff='ours %s, Black %d (%s)' % (m['weather'], z.weather, want), item=it)
+            else:
+                c.add(item=it)
             c = cat('map flags (cycling, running, escape rope, fly from)')
-            flyable = m['map_type'] in ('MAP_TYPE_ROUTE', 'MAP_TYPE_TOWN', 'MAP_TYPE_CITY', 'MAP_TYPE_OCEAN_ROUTE')
+            # ours: Overworld_MapTypeAllowsTeleportAndFly asks BwScript_ZoneAllowsFly (sBwZoneFlyFrom) in Unova
+            fm = re.search(r'sBwZoneFlyFrom\[\] = \{([^}]*)\}', repo.vm)
+            if fm:
+                fb = [int(v, 16) for v in fm.group(1).split(',')]
+                flyable = z.id // 8 < len(fb) and bool(fb[z.id // 8] >> (z.id % 8) & 1)
+            else:
+                flyable = m['map_type'] in ('MAP_TYPE_ROUTE', 'MAP_TYPE_TOWN', 'MAP_TYPE_CITY', 'MAP_TYPE_OCEAN_ROUTE')
             diffs = []
             if bool(fl & 0x400) != m['allow_cycling']:
                 diffs.append('cycling')
@@ -679,7 +787,27 @@ def check_zone(ctx, z):
             else:
                 c.add(item=it)
             c = cat('battle background (zone header bits 5-9)')
-            c.add(miss='Black background %d: our battles use our own scenes (MAP_BATTLE_SCENE_NORMAL)' % ((fl >> 5) & 31), item=it)
+            bt = (fl >> 5) & 31
+            rb = repo.battle_bg
+            if rb is None:
+                c.add(miss='Black background %d: not converted (bw/battlebg.py not run)' % bt, item=it)
+            elif z.id >= len(rb) or rb[z.id] != bt:
+                c.add(diff='background type %s, Black %d' % (rb[z.id] if z.id < len(rb) else None, bt), item=it)
+            elif bt >= len(repo.battle_field):
+                c.add(miss='Black background type %d has no row in a/1/5/2 file 0' % bt, item=it)
+            else:
+                row, bj = repo.battle_field[bt], repo.battle_json
+                # 0xFF: Black's table has no background for that attribute there (indoor types,
+                # attribute 7); ours draws none either
+                bad = [a for a in range(17) if row[2 + a] != 0xFF and not (row[2 + a] < len(bj['bgs']) and all(bj['bgs'][row[2 + a]])
+                                                    and row[19 + a] < len(bj['stages']) and all(bj['stages'][row[19 + a]]))]
+                if bad:
+                    c.add(miss='background type %d: attributes %s have no model' % (bt, bad), item=it)
+                elif row[0] and not bj.get('light'):
+                    c.add(diff='outdoor (type %d): Black lights it with the field\'s time-of-day light (0x0201493c); ours unlit' % bt,
+                          item=it)
+                else:
+                    c.add(item=it)
 
 
 def encounter_mon(sl):
@@ -795,7 +923,10 @@ def check_global(ctx):
         oi = [x.strip() for x in ours.get('Items', '').split('/') if x.strip()]
         c.add(item=it) if [b for b in bag if b] == oi and None not in bag else c.add(diff='items %s, Black %s' % (oi, bag), item=it)
         c = cat('trainers: AI flags')
-        c.add(diff='Black AI flags 0x%X, ours "%s" (Black\'s AI flag meanings not read)' % (u32(t, 0xC), ours.get('AI')), item=it)
+        # Black's trainer AI is a script VM (overlay 96: 0x02187f00 opens a/1/7/1; 0x021881a0 runs
+        # script n for each set bit n of these flags, lowest first); ours is expansion's own scoring
+        c.add(diff='Black AI flags 0x%X = a/1/7/1 scripts %s; ours expansion\'s "%s" (a different AI: no exact mapping)'
+              % (u32(t, 0xC), [b for b in range(32) if u32(t, 0xC) >> b & 1], ours.get('AI')), item=it)
         c = cat('trainers: prize money (Black multiplier at +0x11)')
         c.add(diff='ours: the class\'s average multiplier, Black %d per trainer' % t[0x11], item=it)
         c = cat('trainers: post-battle heal / prize item (+0x10, +0x12)')
@@ -901,9 +1032,51 @@ def check_global(ctx):
             c.add(diff='stock differs', item=it)
         else:
             c.add(item=it)
-    cat('shops: which list the Poké Mart counter shows per badge count').add(
-        diff='Black picks it in the shop app (jump table 0x021b3074 for shop ids 247-255, not read); '
-             'ours: 0 badges list 0, 1-2 list 16, 3-4 list 20, 5-6 list 23, 7 list 24, 8 list 25', item='Poké Mart counter')
+    # the shop app's own tables (0x021b38e0): list pointers 0x021de1a8 = vmdata.SHOPS's order, and the
+    # counter's (shop id 255) badge count -> list 0x021d946c; ours: OpenShop's sByBadges in bw_script.c
+    ovl = ovl21(rom)
+    c = cat('shops: which list the Poké Mart counter shows per badge count')
+    order = [u32(ovl, 0x562a8 + 4 * k) - 0x02187f00 for k in range(26)]
+    black = list(ovl[0x5156c:0x5156c + 9])
+    m = re.search(r'sByBadges\[\] = \{([^}]*)\}', vm)
+    ours = [int(x) for x in m.group(1).split(',')] if m else None
+    if order != [o for o, _ in vmdata.SHOPS]:
+        c.add(diff='our lists are not in Black\'s table order (0x021de1a8)', item='Poké Mart counter')
+    elif ours != black:
+        c.add(diff='Black %s, ours %s' % (black, ours), item='Poké Mart counter')
+    else:
+        c.add(item='Poké Mart counter')
+    c = cat('shops: special shop ids (Black City market 247-251, BP exchange 253-254)')
+    for sid in (247, 248, 249, 250, 251):
+        c.add(miss='Black City\'s market (overlay 20 0x02186670, stock from its residents): not converted', item='shop %d' % sid)
+    for sid in (253, 254):
+        c.add(miss='the Battle Subway\'s BP exchange (0x021de164 list %d, prices in BP): not converted' % (sid - 253),
+              item='shop %d' % sid)
+
+    # weather beyond the zone header (0x0202c794): Black's calendar a/0/9/7 (0x021647e8) and its special cases
+    c = cat('weather: Black\'s calendar (a/0/9/7) and special cases')
+    import ndspy.narc
+    wf = ndspy.narc.NARC(rom.rom.getFileByName('a/0/9/7')).files
+    zm = re.search(r'sBwWeatherZones\[\]\[2\] = \{(.*?)\};', repo.vm)
+    ours_z = [tuple(int(v) for v in t) for t in re.findall(r'\{(\d+), (\d+)\}', zm.group(1))] if zm else []
+    dm = re.search(r'sBwWeatherDays\[\] = \{([^}]*)\}', repo.vm)
+    ours_d = bytes(int(v) for v in dm.group(1).split(',')) if dm else b''
+    for k in range(struct.unpack_from('<H', wf[1], 0)[0]):
+        zz, row = struct.unpack_from('<HH', wf[1], 2 + 4 * k)
+        days = bytes(wf[0][row:row + 366])
+        it = 'calendar zone %d (weathers %s)' % (zz, sorted(set(days)))
+        if (zz, row) not in ours_z or ours_d[row:row + 366] != days:
+            c.add(miss='not in sBwWeatherZones / sBwWeatherDays', item=it)
+        elif any(w not in I.BW_WEATHER for w in days):
+            c.add(miss='a weather id with no conversion', item=it)
+        else:
+            c.add(item=it)
+    bw = open('src/bw_script.c', encoding='utf-8').read()
+    c.add(item='Route 7 (zone 337) with flag 0x96F: weather 7 (0x0202c934)') if 'zone == 337 && BwFlagGet(0x96F)' in bw \
+        else c.add(miss='not converted', item='Route 7 (zone 337) with flag 0x96F: weather 7 (0x0202c934)')
+    c.add(miss='the roamers\' storms are not converted (no roaming Tornadus)', item='roamer zone: weather 6 / 7 (0x0215e6a8)')
+    c.add(miss='the Entralink is not converted', item='Entralink towns, zones 289-316: weather 10 / 11 / 13 / 14 (0x0202c8b8)')
+    c.add(miss='the saved date it compares with (0x0202eb60) not read', item='Routes 14 / 15 (zones 374, 378) clear on one day (0x0202c970)')
 
     # sprites
     objs = set()

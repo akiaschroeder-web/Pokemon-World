@@ -32,6 +32,7 @@ fs.mkdirSync(out, { recursive: true });
   if (process.env.JSFLAGS) args.push('--js-flags=' + process.env.JSFLAGS);
   const browser = await chromium.launch({ dumpio: !!process.env.DUMPIO, args });
   const page = await browser.newPage({ viewport: { width: 800, height: 700 } });
+  page.on('crash', () => console.log('[drive] the page crashed (renderer process died)'));
   page.on('pageerror', (e) => console.log(`[pageerror] ${e.message}\n${e.stack}`));
   page.on('console', (m) => {
     let t = m.text();

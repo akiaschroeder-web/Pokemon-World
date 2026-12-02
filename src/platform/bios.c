@@ -42,6 +42,25 @@ static void CPUWriteByte(void *dest, uint8_t val)
     *(uint8_t *)dest = val;
 }
 
+#ifdef __EMSCRIPTEN__
+// (not the emscripten headers: their stdlib.h clashes with our abs macro)
+extern size_t emscripten_get_heap_size(void);
+extern void emscripten_log(int flags, const char *format, ...);
+#define EM_LOG_ERROR 4
+#define EM_LOG_JS_STACK 16
+// A copy that would leave wasm memory: on the GBA it reads or writes junk, here it crashes the
+// page. Log where it came from (the JS stack names the wasm functions) and skip it.
+bool32 PlatformCopyOutOfRange(const char *what, const void *src, const void *dst, u32 bytes, bool32 fill)
+{
+    uintptr_t top = emscripten_get_heap_size();
+    bool32 bad = (uintptr_t)dst >= top || bytes > top - (uintptr_t)dst
+              || (uintptr_t)src >= top || (!fill && bytes > top - (uintptr_t)src);
+    if (bad)
+        emscripten_log(EM_LOG_ERROR | EM_LOG_JS_STACK, "[copy] %s out of range: src %p dst %p bytes %u", what, src, dst, bytes);
+    return bad;
+}
+#endif
+
 void (CpuSet)(const void *src, void *dst, u32 cnt)
 {
     if(dst == NULL)
@@ -49,7 +68,11 @@ void (CpuSet)(const void *src, void *dst, u32 cnt)
         puts("Attempted to CpuSet to NULL\n");
         return;
     }
-    
+#ifdef __EMSCRIPTEN__
+    if (PlatformCopyOutOfRange("CpuSet", src, dst, (cnt & 0x1FFFFF) * (((cnt >> 26) & 1) ? 4 : 2), (cnt >> 24) & 1))
+        return;
+#endif
+
     int count = cnt & 0x1FFFFF;
 
     const u8 *source = src;
@@ -114,7 +137,11 @@ void (CpuFastSet)(const void *src, void *dst, u32 cnt)
         puts("Attempted to CpuFastSet to NULL\n");
         return;
     }
-    
+#ifdef __EMSCRIPTEN__
+    if (PlatformCopyOutOfRange("CpuFastSet", src, dst, ((cnt & 0x1FFFFF) + 7) / 8 * 32, (cnt >> 24) & 1))
+        return;
+#endif
+
     int count = cnt & 0x1FFFFF;
 
     const u8 *source = src;

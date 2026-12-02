@@ -77,6 +77,14 @@ u32 ChooseHiddenMonIndex(void);
 bool32 MapHasNoEncounterData(void);
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area);
 
+// Pokémon World: Pokémon Black's encounters in Unova (src/wild_encounter.c, "Black's encounters")
+bool32 BwWild_IsUnova(void);
+bool8 BwWild_StepEncounter(void);       // every step: phenomena, then Black's wild check
+void BwWild_FieldUpdate(void);          // every field frame: the phenomenon's effect
+bool8 BwWild_FishingBite(void);         // Black's one rod: a bite (the Pokémon is made)
+void BwWild_FishingEncounter(void);     // ... and its battle
+u16 BwWild_PhenomenonItem(void);        // Black's item id a dust cloud / shadow gave (command 0xBC)
+
 u8 GetLandEncounterSlotForMatchCall(void);
 u8 GetWaterEncounterSlotForMatchCall(void);
 

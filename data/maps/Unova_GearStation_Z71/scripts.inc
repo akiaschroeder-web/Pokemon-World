@@ -36,6 +36,18 @@ Unova_GearStation_Z71_EventScript_Sign0::
 	bwscript 71, 7
 	end
 
+Unova_GearStation_Z71_EventScript_Trigger0::
+	bwscript 71, 10332
+	end
+
+Unova_GearStation_Z71_EventScript_Trigger1::
+	bwscript 71, 10332
+	end
+
+Unova_GearStation_Z71_EventScript_Trigger2::
+	bwscript 71, 10332
+	end
+
 Unova_GearStation_Z71_OnLoad_10330:
 	bwscript_init 71, 10330
 	return

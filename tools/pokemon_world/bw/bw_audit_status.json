@@ -1,0 +1,4 @@
+{
+  "7a": {"status": "written", "note": "src/bw_rail.c (rail piece): overlay 63 0x021f36c0 ported; its line-vs-rail search 0x021b7a84 approximated"},
+  "7c": {"status": "checked", "note": "src/bw_rail.c (rail piece): 0x021b8484 + 0x0219e2c0"}
+}

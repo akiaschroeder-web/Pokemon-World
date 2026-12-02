@@ -334,6 +334,10 @@
 // cutscenes nor call a wait command. Used for weather effects in vanilla.
 #define TRIGGER_RUN_IMMEDIATELY   0
 
+// Pokémon World: a trigger with no variable to check (Pokémon Black's triggers whose work field is 0:
+// ov10 0x021627c8 runs them on every step onto them)
+#define TRIGGER_ALWAYS            0xFFFF
+
 // Temp var aliases
 #define VAR_TEMP_CHALLENGE_STATUS  VAR_TEMP_0
 

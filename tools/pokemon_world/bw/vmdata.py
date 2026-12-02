@@ -20,11 +20,14 @@ import ndspy.rom
 import scripts
 
 GLOBAL_TABLE_MAGIC = struct.pack('<5H', 3000, 4999, 863, 3, 158)
-# (overlay 21 offset, item count) of Black's 26 shop lists (UPR-ZX gen5_offsets.ini, ShopItemOffsets/Sizes)
-SHOPS = [(0x51538, 2), (0x5153C, 2), (0x51546, 3), (0x5154C, 4), (0x51564, 4), (0x51590, 6), (0x515E4, 7),
-         (0x515F2, 7), (0x51600, 8), (0x51610, 8), (0x51620, 8), (0x51630, 8), (0x51640, 8), (0x51650, 9),
-         (0x51662, 9), (0x51674, 9), (0x51686, 11), (0x5169C, 11), (0x516B2, 11), (0x516C8, 11), (0x516F8, 14),
-         (0x51714, 16), (0x51734, 16), (0x51774, 17), (0x51796, 18), (0x517BA, 19)]
+# (overlay 21 offset, item count) of Black's 26 shop lists, in Black's own order: the shop app's list
+# pointers 0x021de1a8 (overlay 21 + 0x562a8) and counts 0x021d95de (u8 each), read by 0x021b38e0.
+# Lists 0-5 are the Poke Mart counter's (shop id 255: 0x021d946c picks one by badge count), list
+# n + 6 is shop id n (0-19) (0x021b38e0: id != 255 -> list id + 6).
+SHOPS = [(0x51538, 2), (0x51686, 11), (0x516F8, 14), (0x51774, 17), (0x51796, 18), (0x517BA, 19),
+         (0x515E4, 7), (0x51600, 8), (0x51662, 9), (0x5169C, 11), (0x515F2, 7), (0x516B2, 11), (0x51564, 4),
+         (0x51546, 3), (0x516C8, 11), (0x51610, 8), (0x51620, 8), (0x51674, 9), (0x51630, 8), (0x51640, 8),
+         (0x5154C, 4), (0x51650, 9), (0x51714, 16), (0x5153C, 2), (0x51734, 16), (0x51590, 6)]
 
 
 def global_ranges(rom_path):
@@ -197,11 +200,29 @@ def write(rom, rom_path, zones, maps, places, text_decoder, species_by_dex):
     for gm in maps:
         x, y, w, h = gm.rect
         c.append('    { %d, %s, %d, %d, %d, %d },\n' % (gm.zone.id, gm.const, x * 32, y * 32, w * 32, h * 32))
+    # field-data piece: Black's zone header +0x1E bit 13 (read by 0x02013c40, only from 0x0215e908, which
+    # then sets field-move bits 4 and 6 - Fly and Teleport usable): one bit per zone id
+    nz = max(z.id for z in zones) + 1
+    fly = [0] * ((nz + 7) // 8)
+    for z in zones:
+        if z.fly:
+            fly[z.id // 8] |= 1 << (z.id % 8)
+    c.append('};\n\n// Black\'s fly-from flag (zone header +0x1E bit 13, 0x02013c40), one bit per zone id\n'
+             'static const u8 sBwZoneFlyFrom[] = {%s' % ', '.join('0x%02X' % b for b in fly))
+    # field-data piece: Black's weather calendar, a/0/9/7 (archive 97, opened by ov10 0x021647fc): file 1 is
+    # u16 count + 68 x (u16 zone, u16 offset into file 0), file 0 one weather byte per day of the year
+    # (0x021648cc: day = days of the months before (0x02171c20: 31, 29, 31, ...) + day - 1)
+    wf = rom.narc('a/0/9/7')
+    wcount = struct.unpack_from('<H', wf[1], 0)[0]
+    c.append('};\n\n// Black\'s weather calendar (a/0/9/7): zone, offset of its 366 days in sBwWeatherDays\n'
+             'static const u16 sBwWeatherZones[][2] = {%s};\n' % ', '.join(
+                 '{%d, %d}' % struct.unpack_from('<HH', wf[1], 2 + 4 * k) for k in range(wcount)))
+    c.append('static const u8 sBwWeatherDays[] = {%s' % ', '.join(str(b) for b in bytes(wf[0])))
     c.append('};\n\n// BW item id -> ours\nstatic const u16 sBwItems[] =\n{\n')
     for i, it in enumerate(items):
         if it:
             c.append('    [%d] = %s,\n' % (i, it))
-    # shop lists: u16 item arrays in overlay 21, no count or end (UPR-ZX's offsets/sizes for Black)
+    # shop lists: u16 item arrays in overlay 21, no count or end (SHOPS: Black's table order)
     ovl = bytes(ndspy.rom.NintendoDSRom.fromFile(rom_path).loadArm9Overlays()[21].data)
     flat, offs = [], [0]
     for off, n in SHOPS:

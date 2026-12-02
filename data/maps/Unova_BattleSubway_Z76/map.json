@@ -45,7 +45,7 @@
       "x": 20,
       "y": 15,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -62,7 +62,7 @@
       "x": 47,
       "y": 15,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH",
       "script": "Unova_BattleSubway_Z76_EventScript_Sign0"
     }
   ]

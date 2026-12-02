@@ -1665,6 +1665,14 @@ static void CreateMainMenu(u8 whichMenu, s16 *windowIdPtr)
 // Pokémon World: Black's PC (src/bw_script.c, CallPC 0x14F) opens the boxes straight in one mode
 // from its own script's menu; leaving them goes to exitCallback (back to that script), not our PC menu
 static EWRAM_DATA MainCallback sScriptExitCallback = NULL;
+static EWRAM_DATA u8 sScriptBoxOption = 0;
+
+// the next frame, as a main callback (like our PC's menu task): the field's frame is over by then
+static void CB2_EnterPokeStorageFromScript(void)
+{
+    CleanupOverworldWindowsAndTilemaps();
+    EnterPokeStorage(sScriptBoxOption);
+}
 
 void OpenPokeStorageFromScript(u32 mode, void (*exitCallback)(void))
 {
@@ -1675,8 +1683,8 @@ void OpenPokeStorageFromScript(u32 mode, void (*exitCallback)(void))
         [PSS_SCRIPT_MOVE_ITEMS] = OPTION_MOVE_ITEMS,
     };
     sScriptExitCallback = exitCallback;
-    CleanupOverworldWindowsAndTilemaps();
-    EnterPokeStorage(sModes[mode < ARRAY_COUNT(sModes) ? mode : PSS_SCRIPT_MOVE_MONS]);
+    sScriptBoxOption = sModes[mode < ARRAY_COUNT(sModes) ? mode : PSS_SCRIPT_MOVE_MONS];
+    SetMainCallback2(CB2_EnterPokeStorageFromScript);
 }
 
 static void CB2_ExitPokeStorage(void)
@@ -1988,6 +1996,12 @@ static void VBlankCB_PokeStorage(void)
 static void CB2_PokeStorage(void)
 {
     RunTasks();
+    // Pokémon World: Task_ChangeScreen frees sStorage (leaving the boxes, or opening the summary,
+    // naming screen or bag). The rest of this frame reads and writes through it (the scrolling
+    // background, the close-box flash, sprite callbacks): on the GBA a NULL pointer hits the BIOS
+    // and does nothing, in the browser it is low memory, which it corrupted until the page crashed.
+    if (sStorage == NULL)
+        return;
     DoScheduledBgTilemapCopiesToVram();
     ScrollBackground();
     UpdateCloseBoxButtonFlash();
@@ -1999,7 +2013,9 @@ static void EnterPokeStorage(u8 boxOption)
 {
     ResetTasks();
     sCurrentBoxOption = boxOption;
-    sStorage = Alloc(sizeof(*sStorage));
+    // Pokémon World: zeroed. Before a Pokémon is shown, the display sprite loads displayMonPalette
+    // (CreateDisplayMonSprite): uninitialised heap junk, harmless on the GBA, crashed the browser.
+    sStorage = AllocZeroed(sizeof(*sStorage));
     if (sStorage == NULL)
     {
         if (boxOption == OPTION_SELECT_MON)
@@ -2022,7 +2038,7 @@ static void EnterPokeStorage(u8 boxOption)
 static void CB2_ReturnToPokeStorage(void)
 {
     ResetTasks();
-    sStorage = Alloc(sizeof(*sStorage));
+    sStorage = AllocZeroed(sizeof(*sStorage));
     if (sStorage == NULL)
     {
         if (sStorage->boxOption == OPTION_SELECT_MON)

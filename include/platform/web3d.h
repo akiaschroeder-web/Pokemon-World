@@ -46,6 +46,8 @@ void Web3D_RailCamSetOffset(const s32 *offset);
 void Web3D_RailCameraTraceReset(void);
 void Web3D_RailCameraLeave(void);
 u16 Web3D_CameraYaw(void);
+// battles piece: a battle on a Unova map, whose background the 3D view draws (Black's, src/platform/web3d.c)
+bool32 Web3D_BattleBackground(void);
 
 #else
 static inline void Web3D_PlayDemo(u32 id) {}
@@ -54,6 +56,7 @@ static inline void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim) {
 static inline bool32 Web3D_PropBusy(void) { return FALSE; }
 static inline void Web3D_OpenDoorAt(s16 mapX, s16 mapY) {}
 static inline bool32 Web3D_StepDemo(u32 frames, u32 *waited) { return FALSE; }
+static inline bool32 Web3D_BattleBackground(void) { return FALSE; }
 #define WEB3D_CAM_MOVE   1
 #define WEB3D_CAM_INIT   2
 #define WEB3D_CAM_SHAKE  4

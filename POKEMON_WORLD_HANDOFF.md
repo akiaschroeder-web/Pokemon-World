@@ -122,6 +122,12 @@ sprite chosen at setup.
   (8-bit, exact pitch in an `agbp` chunk). Routes change with the season (`BwSeasonMusic`), battles use
   BW's themes in Unova (`MUSIC_STYLE_UNOVA`), BGM players have 16 tracks now. Two songs ndspy can't read
   (`SEQ_BGM_H_01`, `SEQ_BGM_D_06`, command 0x82) keep a placeholder.
+- **Battle backgrounds** (`bw/battlebg.py` -> `graphics/unova/battle/`, `src/data/bw_battle_bg.h`): Black's
+  3D battle background and platforms (a/0/1/1), chosen as Black does (zone header bits 5-9 x the battle
+  attribute of the player's square -> a/1/5/2 file 0; seasons; outdoor ones lit by the field's
+  time-of-day light), drawn by the page under the battle (`PW3D.drawBattle`) with Black's default battle
+  camera; `src/battle_bg.c` leaves BG3 (and BG1's intro picture) empty in Unova (`Web3D_BattleBackground`).
+  Not Black's: the camera's moves (intro, attacks), triple/rotation stages (expansion has no such battles).
 - **Start:** "UNOVA" at the new-game region choice: the player's room in Nuvema Town (the intro speech is still Birch's).
 - **Cutscenes:** BW's event camera (EVCamera*) moves the 3D view (scene block words 11-19, eased in
   `unova3d.js`); cutscene characters (ActorNew, `sBwObjGfx`), teleports (ActorSetGPos), list menus, reserved

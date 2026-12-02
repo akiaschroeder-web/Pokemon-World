@@ -102,6 +102,16 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     var p = Module._Web_Get3DScene() >> 2, u = HEAPU32, s = HEAP32;
     var zone = u[p];
     if (!stack3D) stack3D = document.getElementById('screen-stack');
+    // a battle in Unova: Black's battle background and platforms (words 31-35: background + 1,
+    // platform, flags (1 seasonal, 2 outdoor), frame, zone), behind the battle's picture (src/platform/web3d.c)
+    if (!zone && u[p + 31]) {
+      if (ok3D === null) ok3D = PW3D.init(document.getElementById('screen3d'));
+      if (!ok3D) return;
+      if (!on3D) { stack3D.classList.add('three-d'); on3D = true; }
+      stack3D.classList.remove('demo');
+      PW3D.drawBattle(u[p + 31] - 1, u[p + 32], u[p + 33], u[p + 34], u[p + 35], u[p + 3], u[p + 4]);
+      return;
+    }
     if (!zone) {
       if (on3D) { stack3D.classList.remove('three-d'); on3D = false; }
       return;

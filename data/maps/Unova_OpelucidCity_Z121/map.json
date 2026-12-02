@@ -230,7 +230,7 @@
       "x": 25,
       "y": 42,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_OpelucidCity_Z121_EventScript_Sign0"
     },
     {
@@ -238,7 +238,7 @@
       "x": 29,
       "y": 42,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_OpelucidCity_Z121_EventScript_Sign1"
     }
   ]

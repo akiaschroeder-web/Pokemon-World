@@ -145,7 +145,7 @@
       "x": 12,
       "y": 28,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign0"
     },
     {
@@ -153,7 +153,7 @@
       "x": 5,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign1"
     },
     {
@@ -161,7 +161,7 @@
       "x": 6,
       "y": 28,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign2"
     },
     {
@@ -169,7 +169,7 @@
       "x": 6,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign3"
     },
     {
@@ -177,7 +177,7 @@
       "x": 7,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign4"
     },
     {
@@ -185,7 +185,7 @@
       "x": 4,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign5"
     },
     {
@@ -193,7 +193,7 @@
       "x": 5,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign6"
     },
     {
@@ -201,7 +201,7 @@
       "x": 6,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign7"
     },
     {
@@ -209,7 +209,7 @@
       "x": 7,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign8"
     },
     {
@@ -217,7 +217,7 @@
       "x": 4,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign9"
     },
     {
@@ -225,7 +225,7 @@
       "x": 5,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign10"
     },
     {
@@ -233,7 +233,7 @@
       "x": 6,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign11"
     },
     {
@@ -241,7 +241,7 @@
       "x": 7,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign12"
     },
     {
@@ -249,7 +249,7 @@
       "x": 11,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign13"
     },
     {
@@ -257,7 +257,7 @@
       "x": 12,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign14"
     },
     {
@@ -265,7 +265,7 @@
       "x": 13,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign15"
     },
     {
@@ -273,7 +273,7 @@
       "x": 14,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign16"
     },
     {
@@ -281,7 +281,7 @@
       "x": 14,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign17"
     },
     {
@@ -289,7 +289,7 @@
       "x": 11,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign18"
     },
     {
@@ -297,7 +297,7 @@
       "x": 12,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign19"
     },
     {
@@ -305,7 +305,7 @@
       "x": 13,
       "y": 18,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign20"
     },
     {
@@ -313,7 +313,7 @@
       "x": 4,
       "y": 2,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign21"
     },
     {
@@ -321,7 +321,7 @@
       "x": 11,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign22"
     },
     {
@@ -329,7 +329,7 @@
       "x": 12,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign23"
     },
     {
@@ -337,7 +337,7 @@
       "x": 13,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign24"
     },
     {
@@ -345,7 +345,7 @@
       "x": 14,
       "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_NacreneCity_Z18_EventScript_Sign25"
     }
   ]

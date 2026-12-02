@@ -199,7 +199,7 @@
       "x": 18,
       "y": 45,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH",
       "script": "Unova_CasteliaCity_Z35_EventScript_Sign0"
     }
   ]

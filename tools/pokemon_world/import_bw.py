@@ -132,6 +132,21 @@ PLACE_NAMES = 89
 NEW_GAME_SCRIPT_FILE = 866   # a/0/5/7: global scripts; its first is the new game's setup     # a/0/0/2 file with the place names (index = zone header's locNameNo)
 
 
+# Black's weather ids -> ours (the reasons are with sBwWeatherToOurs in src/bw_script.c, which also
+# applies Black's weather calendar a/0/9/7 over this header weather)
+BW_WEATHER = {0: 'WEATHER_NONE', 1: 'WEATHER_SNOW', 2: 'WEATHER_RAIN', 3: 'WEATHER_SANDSTORM', 4: 'WEATHER_SNOW_HEAVY',
+              5: 'WEATHER_SNOW_LIGHT', 6: 'WEATHER_RAIN_THUNDERSTORM', 7: 'WEATHER_RAIN_THUNDERSTORM',
+              8: 'WEATHER_BLIZZARD', 9: 'WEATHER_FOG_HORIZONTAL', 12: 'WEATHER_SANDSTORM'}
+# zones where Black checks type-6 triggers when A is pressed (0x02013ffc: the zone list at 0x0209dfb8)
+TALK_TRIGGER_ZONES = (245, 246, 247, 248)
+# Black's sign interaction (furniture +4) -> our bg event facing: ov10 0x02162970's jump table
+# (0x021629e4) accepts the player facing 0 up, 1 right, 2 left, 3 down, 4 any way, 5 left or right,
+# 6 up or down (Black's directions 0 up, 1 down, 2 left, 3 right); any other value never.
+SIGN_FACING = {0: 'BG_EVENT_PLAYER_FACING_NORTH', 1: 'BG_EVENT_PLAYER_FACING_EAST', 2: 'BG_EVENT_PLAYER_FACING_WEST',
+               3: 'BG_EVENT_PLAYER_FACING_SOUTH', 4: 'BG_EVENT_PLAYER_FACING_ANY',
+               5: 'BG_EVENT_PLAYER_FACING_EAST_OR_WEST', 6: 'BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH'}
+
+
 class Zone:
     def __init__(self, rom, zid):
         r = rom.narc('a/0/1/2')[0][zid * 0x30:(zid + 1) * 0x30]
@@ -343,6 +358,9 @@ METATILES = ['MB_NORMAL', 'MB_TALL_GRASS', 'MB_DEEP_WATER', 'MB_JUMP_EAST', 'MB_
              'MB_SAND', 'MB_COUNTER', 'MB_PC', 'MB_TELEVISION', 'MB_BOOKSHELF', 'MB_TRASH_CAN', 'MB_SHOP_SHELF',
              'MB_UP_RIGHT_STAIR_WARP', 'MB_UP_LEFT_STAIR_WARP', 'MB_DOWN_RIGHT_STAIR_WARP', 'MB_DOWN_LEFT_STAIR_WARP']
 MT = {b: i for i, b in enumerate(METATILES)}
+# then Black's tile classes for encounters and phenomena (bw/encounters.py EXTRA_METATILES, src/data/bw_wild.h)
+BASE_METATILES = list(METATILES)
+METATILES = BASE_METATILES + [mb for (mb, _, _, _) in encounters.EXTRA_METATILES]
 ARROW = {1: 'MB_SOUTH_ARROW_WARP', 2: 'MB_NORTH_ARROW_WARP', 3: 'MB_EAST_ARROW_WARP', 4: 'MB_WEST_ARROW_WARP'}
 
 
@@ -386,11 +404,20 @@ def write_tileset():
 
 
 GRASS = {0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x21, 0x22}
-INTERACT = {0xD6: 'MB_PC', 0xD8: 'MB_TELEVISION', 0xE2: 'MB_SHOP_SHELF'}
+# 0xD4: Black's counters (every Pokémon Center / Mart / Day Care counter tile in front of its clerk):
+# you talk across them to the person behind
+INTERACT = {0xD4: 'MB_COUNTER', 0xD6: 'MB_PC', 0xD8: 'MB_TELEVISION', 0xE2: 'MB_SHOP_SHELF'}
 
 
 def tile_block(beh, flags):
-    """Map grid entry (metatile | collision << 10 | elevation << 12) for a BW tile (behaviour, flags)."""
+    """Map grid entry (metatile | collision << 10 | elevation << 12) for a BW tile (behaviour, flags).
+    The metatile id also carries Black's encounter class of the tile (bw/encounters.py tile_class)."""
+    v = tile_block_base(beh, flags)
+    i = v & 0x3FF
+    return (v & ~0x3FF) | encounters.metatile_for(i, BASE_METATILES[i], len(BASE_METATILES), beh, flags)
+
+
+def tile_block_base(beh, flags):
     blocked = beh == 0xFF or (flags & 1)
     if beh in (0x72, 0x73, 0x74, 0x75) and flags & 1:
         return MT[('MB_JUMP_EAST', 'MB_JUMP_WEST', 'MB_JUMP_NORTH', 'MB_JUMP_SOUTH')[beh - 0x72]] | 3 << 12
@@ -721,7 +748,7 @@ def main():
     bw_rails.write_c(rom)                            # Black's rails, for src/bw_rail.c
     bw_heal.main()                                   # heal locations + debug warp list, from the maps just written
     label = {gm.const: 'g' + gm.name for gm in maps}
-    n = encounters.write(rom, [(gm.const, gm.zone) for gm in maps], label.get)
+    n = encounters.write(rom, [(gm.const, gm.zone) for gm in maps], label.get, BASE_METATILES)
     print('%d wild encounter tables' % n)
     vmdata.write(rom, sys.argv[1], zones, maps, places, decode_text, encounters.species_names())
     print('%d zones, %d maps' % (len(zones), len(maps)))
@@ -894,6 +921,7 @@ def add_people(rom, zones, by_zone, people):
     for z in zones:
         matrix_zones.setdefault(z.matrix, []).append(z.id)
     later = set()
+    npc_moves = []           # src/data/bw_npc_moves.h (bw/movecodes.py): the NPCs src/bw_npc.c moves
     for z in zones:
         furn, npcs = per_zone[z.id]
         maps = by_zone[z.id]
@@ -903,6 +931,23 @@ def add_people(rom, zones, by_zone, people):
                 if gm.contains(tx, ty):
                     return gm
             return None
+
+        def near(tx, ty):
+            # Black makes all of a zone's actors when the zone loads, wherever they stand
+            # (0x0216ceac), and deletes them when you walk into the next zone (0x0216df1c): one in a
+            # neighbour zone's cells is seen only from its own zone - ours stands off its map's edge,
+            # where our map grid still has the neighbour's tiles (MAP_OFFSET, 7 rows)
+            best = None
+            for gm in maps:
+                x, y, w, h = gm.rect
+                lx, ly = tx - x * 32, ty - y * 32
+                d = max(-lx, 0, lx - (w * 32 - 1), -ly, ly - (h * 32 - 1))
+                if d <= 6 and (best is None or d < best[0]):
+                    best = (d, gm)
+            return best[1] if best else None
+
+        zone_npcs = {}       # uid -> (map, local id, trainer)
+        zone_moves = []
 
         def run(gm, label, scrid):
             gm.script_text.append('%s::\n\tbwscript %d, %d\n\tend\n\n' % (label, z.id, scrid))
@@ -920,7 +965,7 @@ def add_people(rom, zones, by_zone, people):
                 stats['rail'] += 1
             else:
                 gx, gz = u16(r, 0x1C), u16(r, 0x1E)
-                gm = find(gx, gz)
+                gm = find(gx, gz) or near(gx, gz)
             if gm is None or len(gm.npcs) >= NPC_LIMIT:
                 continue
             stats['npcs'] += 1
@@ -931,9 +976,13 @@ def add_people(rom, zones, by_zone, people):
             lx, ly = gm.local(gx, gz)
             label = '%s_EventScript_Npc%d' % (gm.name, uid)
             sight = 0
+            ttype = 'TRAINER_TYPE_NONE'
             if 3000 <= scrid < 7000 and trainer_of_script(scrid) in people.trainers:
                 trainer_script(gm, label, trainer_of_script(scrid), people)    # BW's trainer scripts: ours
-                sight = max(1, u16(r, 0x0E))
+                # Black's sight by event type (bw/movecodes.py): the way it faces, all four ways, or none
+                ttype = bw_movecodes.trainer_type(evtype)
+                # param0 = its sight range; 0: Black never sees anyone (0x021ae348), talk to it
+                sight = u16(r, 0x0E) if ttype != 'TRAINER_TYPE_NONE' else 0
                 stats['trainers'] += 1
             elif 7000 <= scrid < 8000 and item_ball(gm, label, scrid, people):
                 stats['items'] += 1
@@ -947,12 +996,26 @@ def add_people(rom, zones, by_zone, people):
                 mtype = ('MOVEMENT_TYPE_FACE_UP', 'MOVEMENT_TYPE_FACE_DOWN', 'MOVEMENT_TYPE_FACE_LEFT',
                          'MOVEMENT_TYPE_FACE_RIGHT')[face & 3]
                 rx = ry = sight = 0
+            elif mtype == bw_movecodes.BW_NPC:
+                # src/bw_npc.c runs Black's code with the entity's own fields
+                zone_moves.append([gm.const, len(gm.npcs) + 1, move, evtype, face & 3, min(255, u16(r, 0x0E)),
+                                   min(255, u16(r, 0x10)), max(-1, min(127, s16(r, 0x14))),
+                                   max(-1, min(127, s16(r, 0x16))), 0])
+            if not u32(r, 0x18):
+                zone_npcs[uid] = (gm.const, len(gm.npcs) + 1, trainer_of_script(scrid) if 3000 <= scrid < 7000 else None)
             gm.npcs.append({'graphics_id': gfx.get(obj, 'OBJ_EVENT_GFX_BOY_1'), 'x': lx, 'y': ly, 'elevation': 3,
                             'movement_type': mtype, 'movement_range_x': rx, 'movement_range_y': ry,
-                            'trainer_type': 'TRAINER_TYPE_NORMAL' if sight else 'TRAINER_TYPE_NONE',
+                            'trainer_type': ttype if sight else 'TRAINER_TYPE_NONE',
                             'trainer_sight_or_berry_tree_id': str(sight),
                             'script': label, 'flag': '0x%X' % (FLAG_UNOVA_START + flag) if flag else '0'})
             gm.actor_ids.append((uid, len(gm.npcs)))
+        for row in zone_moves:
+            if row[2] == 50:     # follow: the actor of its own trainer (0x0219bc48, 0x021ae884)
+                mine = next((v for v in zone_npcs.values() if v[:2] == (row[0], row[1])), None)
+                lead = next((v for v in zone_npcs.values() if mine and mine[2] is not None and v[2] == mine[2]
+                             and v[:2] != mine[:2] and v[0] == row[0]), None)
+                row[9] = lead[1] if lead else 0
+        npc_moves += [tuple(row) for row in zone_moves]
         for i, r in enumerate(furn):
             scrid = u16(r, 0)
             if u16(r, 6):
@@ -975,33 +1038,60 @@ def add_people(rom, zones, by_zone, people):
             label = '%s_EventScript_Sign%d' % (gm.name, i)
             run(gm, label, scrid)
             stats['signs'] += 1
+            # Black's interaction field (+4), checked against the player's facing by ov10 0x02162970;
+            # its condition (+2) only matters when it is 2 (hidden items), so signs ignore it
             gm.signs.append({'type': 'sign', 'x': lx, 'y': ly, 'elevation': 0,
-                             'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY', 'script': label})
+                             'player_facing_dir': SIGN_FACING.get(u16(r, 4), 'BG_EVENT_PLAYER_FACING_ANY'), 'script': label})
             gm.bw_bgs[i] = len(gm.signs) - 1
-        # step-on triggers: run their script when the BW work variable has the value
+        # triggers (ov10 0x021627c8 / 0x02162890): +0 script, +2 value, +4 work, +6 type. A work of 0 means
+        # no condition; otherwise the script runs when that work variable equals the value.
+        #   type 0: stepping onto it (0x0218a76c -> 0x0218a784 with direction 9 -> type 0).
+        #   types 1-4: while on it, moving or pressing up/down/left/right (0x0218a7f0, 0x0218a824):
+        #     converted as step triggers (not exact: coverage.py lists them).
+        #   type 6: A pressed facing it (0x02189f26), only in the zones of 0x0209dfb8 (245-248, the
+        #     Abyssal Ruins): signs here; elsewhere Black never runs them (only ov20's visitor placement
+        #     at 0x021d28aa reads them), so they aren't placed.
+        # A tile is in it when x0 <= x < x0 + w and z0 <= z < z0 + h (0x02162f0c): w or h 0 is no tile.
         e = rom.narc('a/1/2/5')[z.entities]
         nf, nn, nw, nt = e[4], e[5], e[6], e[7]
         o = 8 + 0x14 * nf + 0x24 * nn + 0x14 * nw
         for i in range(nt):
             r = e[o + 0x16 * i:o + 0x16 * (i + 1)]
-            scrid, ref, work, _, rail = struct.unpack_from('<4Hh', r, 0)
-            if rail or not (0x4000 <= work < 0x4000 + UNOVA_VARS_COUNT):
+            scrid, ref, work, typ, rail = struct.unpack_from('<4Hh', r, 0)
+            if rail:
+                continue
+            if work == 0:
+                var = 'TRIGGER_ALWAYS'
+            elif 0x4000 <= work < 0x4000 + UNOVA_VARS_COUNT:
+                var = '0x%X' % (VAR_UNOVA_START + work - 0x4000)
+            else:
+                continue
+            talk = typ == 6
+            if talk and z.id not in TALK_TRIGGER_ZONES:
                 continue
             gx, gz, w, h = struct.unpack_from('<hhHH', r, 10)
             label = None
-            for yy in range(gz, gz + max(h, 1)):
-                for xx in range(gx, gx + max(w, 1)):
+            for yy in range(gz, gz + h):
+                for xx in range(gx, gx + w):
                     gm = find(xx, yy)
                     if gm is None:
                         continue
                     if label is None or not label.startswith(gm.name + '_'):
                         label = '%s_EventScript_Trigger%d' % (gm.name, i)
                         if label + '::' not in ''.join(gm.script_text):
-                            run(gm, label, scrid)
+                            if talk:
+                                cond = '' if var == 'TRIGGER_ALWAYS' else '\tgoto_if_ne %s, %d, %s_No\n' % (var, ref, label)
+                                gm.script_text.append('%s::\n%s\tbwscript %d, %d\n%s_No:\n\tend\n\n' % (
+                                    label, cond, z.id, scrid, label))
+                            else:
+                                run(gm, label, scrid)
                     lx, ly = gm.local(xx, yy)
-                    gm.triggers.append({'type': 'trigger', 'x': lx, 'y': ly, 'elevation': 0,
-                                        'var': '0x%X' % (VAR_UNOVA_START + work - 0x4000), 'var_value': str(ref),
-                                        'script': label})
+                    if talk:
+                        gm.signs.append({'type': 'sign', 'x': lx, 'y': ly, 'elevation': 0,
+                                         'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY', 'script': label})
+                    else:
+                        gm.triggers.append({'type': 'trigger', 'x': lx, 'y': ly, 'elevation': 0,
+                                            'var': var, 'var_value': str(ref), 'script': label})
                     stats['triggers'] += 1
         # BW's zone init scripts (after the triggers): tag 1 = a per-frame table of (work, value, script),
         # other tags = scripts run when the zone loads
@@ -1031,6 +1121,7 @@ def add_people(rom, zones, by_zone, people):
                     gm.on_frame.append(('0x%X' % (VAR_UNOVA_START + work - 0x4000), value, label))
                     if label + '::' not in ''.join(gm.script_text):
                         run(gm, label, scrid)
+    bw_movecodes.write_table(npc_moves)
     # Black's own new-game setup: global script file 866, script 1 (it also adds the 3000 starting money
     # and makes Nuvema the place you return to) sets the story flags and variables a new game starts
     # with - Cheren and Bianca waiting at the lab start visible, the characters of later scenes hidden
@@ -1165,7 +1256,7 @@ def write_game_maps(maps, warp_event, places):
             if z.exterior else 'MAP_TYPE_INDOOR'
         music = ZONE_MUSIC.get(z.id) or ('MUS_LITTLEROOT' if maptype in ('MAP_TYPE_TOWN', 'MAP_TYPE_CITY') or not z.exterior else 'MUS_ROUTE101')
         m = {'id': gm.const, 'name': gm.name, 'layout': lid, 'music': music, 'region_map_section': sec,
-             'requires_flash': False, 'weather': 'WEATHER_NONE', 'map_type': maptype, 'allow_cycling': bool(z.cycling),
+             'requires_flash': False, 'weather': BW_WEATHER.get(z.weather, 'WEATHER_NONE'), 'map_type': maptype, 'allow_cycling': bool(z.cycling),
              'allow_escaping': bool(z.escape_rope), 'allow_running': True, 'show_map_name': z.exterior,
              'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': gm.connections or None,
              'object_events': gm.npcs, 'warp_events': events, 'coord_events': gm.triggers, 'bg_events': gm.signs}

@@ -12,6 +12,12 @@ EventScript_BwPC::
 	bwscript_field 10090
 	end
 
+@ Pokémon World: in Unova, a dust cloud's or bridge shadow's item: Black's field runs global script
+@ 10133 (src/wild_encounter.c, "Black's encounters"; its command 0xBC reads the item)
+EventScript_BwPhenomenonItem::
+	bwscript_field 10133
+	end
+
 EventScript_PCMainMenu::
 	message gText_WhichPCShouldBeAccessed
 	waitmessage

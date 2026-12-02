@@ -136,7 +136,7 @@
       "x": 13,
       "y": 35,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_MistraltonCity_Z108_EventScript_Sign0"
     },
     {
@@ -144,7 +144,7 @@
       "x": 17,
       "y": 35,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_MistraltonCity_Z108_EventScript_Sign1"
     }
   ]

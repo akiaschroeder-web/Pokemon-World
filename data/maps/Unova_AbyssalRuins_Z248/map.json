@@ -33,114 +33,6 @@
     {
       "type": "trigger",
       "x": 12,
-      "y": 3,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 3,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 14,
-      "y": 3,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 4,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 4,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 14,
-      "y": 4,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 5,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 5,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 14,
-      "y": 5,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 6,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 6,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 14,
-      "y": 6,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
       "y": 21,
       "elevation": 0,
       "var": "0x4A0A",
@@ -164,439 +56,488 @@
       "var": "0x4A0A",
       "var_value": "0",
       "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger1"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 9,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 9,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 9,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 10,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 10,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 10,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 11,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 11,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 11,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 12,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 12,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 12,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 15,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 15,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 15,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 16,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 16,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 16,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 17,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 17,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 17,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 3,
-      "y": 18,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 18,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 18,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 9,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 9,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 9,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 10,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 10,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 10,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 11,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 11,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 11,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 12,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 12,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 12,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 15,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 15,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 15,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 16,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 16,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 16,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 17,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 17,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 17,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 18,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 18,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 18,
-      "elevation": 0,
-      "var": "0x4A0A",
-      "var_value": "0",
-      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger0"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger2"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger3"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger4"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova_AbyssalRuins_Z248_EventScript_Trigger5"
+    }
+  ]
 }

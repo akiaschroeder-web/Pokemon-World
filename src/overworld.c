@@ -1592,6 +1592,11 @@ bool8 IsMapTypeOutdoors(enum MapType mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(enum MapType mapType)
 {
+    // Pokémon World: in Unova, Black's own fly-from flag decides (src/bw_script.c); callers pass the
+    // current map's type
+    s32 bwFly = mapType == gMapHeader.mapType ? BwScript_ZoneAllowsFly() : -1;
+    if (bwFly >= 0)
+        return bwFly;
     if (mapType == MAP_TYPE_ROUTE
      || mapType == MAP_TYPE_TOWN
      || mapType == MAP_TYPE_OCEAN_ROUTE

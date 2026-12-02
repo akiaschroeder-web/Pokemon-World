@@ -69,6 +69,10 @@ Unova_NacreneCity_EventScript_Npc13::
 	bwscript 16, 14
 	end
 
+Unova_NacreneCity_EventScript_Npc14::
+	bwscript 16, 2000
+	end
+
 Unova_NacreneCity_EventScript_Sign1::
 	bwscript 16, 6
 	end

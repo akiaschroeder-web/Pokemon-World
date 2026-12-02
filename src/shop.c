@@ -92,6 +92,7 @@ struct MartInfo
     u16 itemCount;
     u8 windowId;
     u8 martType;
+    bool8 buyOnly;   // Pokémon World: the buy screen alone (Black's 0x149, src/bw_script.c), no Buy/Sell menu
 };
 
 struct ShopData
@@ -479,7 +480,17 @@ static void MapPostLoadHook_ReturnToShopMenu(void)
 
 static void Task_ReturnToShopMenu(u8 taskId)
 {
-    if (IsWeatherNotFadingIn() == TRUE)
+    if (IsWeatherNotFadingIn() == TRUE && sMartInfo.buyOnly)
+    {
+        // back from the buy screen alone: straight back to whoever opened it
+        sMartInfo.buyOnly = FALSE;
+        TryPutSmartShopperOnAir();
+        UnlockPlayerFieldControls();
+        DestroyTask(taskId);
+        if (sMartInfo.callback)
+            sMartInfo.callback();
+    }
+    else if (IsWeatherNotFadingIn() == TRUE)
     {
         if (sMartInfo.martType == MART_TYPE_DECOR2)
             DisplayItemMessageOnField(taskId, gText_CanIHelpWithAnythingElse, ShowShopMenuAfterExitingBuyOrSellMenu);
@@ -1311,8 +1322,26 @@ static void RecordItemPurchase(u8 taskId)
 #undef tCallbackHi
 #undef tCallbackLo
 
+// Pokémon World: the buy screen alone, then callback (Black's CallFriendlyShopBuy 0x149: its clerk
+// script shows its own Buy / Sell / No thanks menu first)
+void CreatePokemartBuyMenu(const u16 *itemsForSale, void (*callback)(void))
+{
+    u8 taskId;
+    LockPlayerFieldControls();
+    sMartInfo.martType = MART_TYPE_NORMAL;
+    sMartInfo.buyOnly = TRUE;
+    SetShopItemsForSale(itemsForSale);
+    ClearItemPurchases();
+    SetShopMenuCallback(callback);
+    taskId = CreateTask(Task_GoToBuyOrSellMenu, 8);
+    gTasks[taskId].data[8] = (u32)CB2_InitBuyMenu >> 16;   // tCallbackHi / tCallbackLo
+    gTasks[taskId].data[9] = (u32)CB2_InitBuyMenu;
+    FadeScreen(FADE_TO_BLACK, 0);
+}
+
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
+    sMartInfo.buyOnly = FALSE;
     CreateShopMenu(MART_TYPE_NORMAL);
     SetShopItemsForSale(itemsForSale);
     ClearItemPurchases();

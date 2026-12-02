@@ -35,6 +35,9 @@
     '  if (c.a < uAlphaTest) discard;',
     '  gl_FragColor = c;',
     '}'].join('\n');
+  // FS with a light colour (Black's battle models, PW3D.drawBattle; 1 elsewhere)
+  var FSL = FS.replace('uniform float uAlphaTest;', 'uniform float uAlphaTest; uniform vec3 uLight;')
+    .replace('vec4(t.rgb * vCol.rgb,', 'vec4(min(t.rgb * vCol.rgb * uLight, 1.0),');
   var SVS = [
     'attribute vec2 aCorner; uniform mat4 uMVP; uniform vec3 uPos; uniform vec3 uRight; uniform vec3 uUp;',
     'uniform vec2 uSize; varying vec2 vUV;',
@@ -359,7 +362,7 @@
   var modelPalette = null;
   function drawModels(list) {
     if (!list.length) return;
-    if (!demoProg) demoProg = compile(DVS, FS);
+    if (!demoProg) demoProg = compile(DVS, FSL);
     if (!modelPalette) modelPalette = new Float32Array(180 * 4);
     var palette = modelPalette;
     gl.useProgram(demoProg);
@@ -368,7 +371,7 @@
       aUV = gl.getAttribLocation(demoProg, 'aUV'), aCol = gl.getAttribLocation(demoProg, 'aCol');
     var uBones = gl.getUniformLocation(demoProg, 'uBones'), uUVOff = gl.getUniformLocation(demoProg, 'uUVOff'),
       uTextured = gl.getUniformLocation(demoProg, 'uTextured'), uAlpha = gl.getUniformLocation(demoProg, 'uAlpha'),
-      uAlphaTest = gl.getUniformLocation(demoProg, 'uAlphaTest');
+      uAlphaTest = gl.getUniformLocation(demoProg, 'uAlphaTest'), uLight = gl.getUniformLocation(demoProg, 'uLight');
     [aPos, aBone, aUV, aCol].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
     gl.enable(gl.DEPTH_TEST);
     [false, true].forEach(function (pass) {
@@ -401,6 +404,9 @@
           gl.uniform1f(uTextured, tex ? 1 : 0);
           if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); }
           gl.uniform1f(uAlpha, grp.alpha / 31);
+          // Black's lit battle models (bw/battlebg.py): colours baked at half scale, times twice the light
+          var lc = it.light || [1, 1, 1];
+          gl.uniform3fv(uLight, info.lit && info.lit[gi] ? [2 * lc[0], 2 * lc[1], 2 * lc[2]] : [1, 1, 1]);
           gl.uniform1f(uAlphaTest, (grp.flags & 1) ? 0.5 : 0.0);
           if (grp.cull === 0) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(grp.cull === 1 ? gl.BACK : grp.cull === 2 ? gl.FRONT : gl.FRONT_AND_BACK); }
           if (translucent) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
@@ -530,5 +536,117 @@
     var season = new Date().getMonth() % 4;     // like BW: January is spring
     drawModels(d.models.filter(function (m) { return m.info.season === undefined || m.info.season === season; })
       .map(function (m) { return { model: m, frame: f, vp: vp }; }));
+  };
+
+  // --- Black's battle backgrounds and platforms (bw/battlebg.py; the game picks them as Black does,
+  // src/platform/web3d.c's Web3D battle piece). unova/battle/battle.json: bgs / stages [per season a
+  // model key], models {key: model}, camera: Black's default battle camera and the platforms' places.
+  var battle = { state: 'none', models: {} };
+  function loadBattle() {
+    if (battle.state !== 'none') return battle;
+    battle.state = 'loading';
+    fetch(PW3D.base + 'battle/battle.json').then(function (r) { return r.json(); })
+      .then(function (j) { battle.info = j; battle.state = 'ready'; })
+      .catch(function (e) { battle.state = 'failed'; console.log('[battle] ' + e); });
+    return battle;
+  }
+  function battleModel(key) {
+    var m = battle.models[key];
+    if (!m) {
+      m = battle.models[key] = { state: 'loading' };
+      loadModel(PW3D.base + 'battle/', battle.info.models[key]).then(function (mm) { m.model = mm; m.state = 'ready'; })
+        .catch(function (e) { m.state = 'failed'; console.log('[battle] ' + key + ' ' + e); });
+    }
+    return m.state === 'ready' ? m.model : null;
+  }
+  function translate(m, p) {     // m * T(p), column-major
+    var t = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, p[0], p[1], p[2], 1]);
+    return mul(m, t);
+  }
+  // Black's battle camera sees a 256x192 screen (aspect 1.35); ours is 240x160 (1.5) and its Pokémon
+  // stand where pokeemerald-expansion puts them. So Black's camera is kept (its vertical field of
+  // view over our 160 lines, square pixels) and only its picture is moved, so that the foe's
+  // platform centre comes under our foe (PW3D.battleFit.foe, GBA pixels). The player's platform then
+  // lands where Black has it too: at our player's x, its centre just below the screen (Black: below
+  // its 192 lines), the text box covering the rest.
+  PW3D.battleFit = { foe: [176, 72] };
+  function battleProjection(cam) {
+    var proj = perspective(2 * Math.atan2(cam.sin, cam.cos), cam.aspect, cam.near, cam.far);
+    var vp = mul(proj, lookAt(cam.eye, cam.at, [0, 1, 0]));
+    function ndc(p) {
+      var x = vp[0] * p[0] + vp[4] * p[1] + vp[8] * p[2] + vp[12], y = vp[1] * p[0] + vp[5] * p[1] + vp[9] * p[2] + vp[13],
+        w = vp[3] * p[0] + vp[7] * p[1] + vp[11] * p[2] + vp[15];
+      return [x / w, y / w];
+    }
+    var f = ndc(cam.foe), fit = PW3D.battleFit;
+    var tf = [fit.foe[0] / 120 - 1, 1 - fit.foe[1] / 80];
+    var sx = cam.aspect / 1.5, sy = 1;
+    var ox = tf[0] - sx * f[0], oy = tf[1] - sy * f[1];
+    var screen = new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    var shift = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ox, oy, 0, 1]);
+    PW3D.battleFitScale = [sx, sy];
+    return mul(shift, mul(screen, vp));
+  }
+  // Black's battle light for an outdoor background (bw/battlebg.py's notes, 0x0201493c): the zone's
+  // light table (or its weather's), the entry whose time is the first after now (0x02014a80)
+  PW3D.battleTime = null;     // testing: [hour, minute] instead of the clock
+  PW3D.battleSeason = null;   // testing: a season (0 spring .. 3 winter) instead of the month
+  function battleLight(L, zone, season) {
+    var w = L.zoneWeather[zone] || 0, name = w && L.weather[w] ? L.weather[w] : (L.zones[zone] || [])[season];
+    var t = L.files[name];
+    if (!t || !t.length) return null;
+    var d = new Date(), hm = PW3D.battleTime || [d.getHours(), d.getMinutes()];
+    var now = hm[0] * 3600 + hm[1] * 60, prev = 0, i;
+    for (i = 0; i < t.length; i++) {
+      var ti = L.hours[season][t[i][0]] * 3600 + t[i][1] * 60;
+      if (prev <= now && ti > now) break;
+      prev = ti;
+    }
+    var c = t[i % t.length][2];
+    return [(c & 31) / 31, ((c >> 5) & 31) / 31, ((c >> 10) & 31) / 31];
+  }
+
+  // bg / stage: Black's background and platform numbers; flags: 1 the background type is seasonal
+  // ([1] of a/1/5/2 file 0), 2 outdoor ([0]: lit by the field's light); frame: the game's frame
+  // counter (60 per second; Black's models run at 30); zone: Black's zone (its light)
+  PW3D.drawBattle = function (bg, stage, flags, frame, zone, fadeY, fadeColor) {
+    if (!gl) return;
+    var w = canvas.clientWidth * (window.devicePixelRatio || 1), h = canvas.clientHeight * (window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(w) || canvas.height !== Math.round(h)) { canvas.width = Math.round(w); canvas.height = Math.round(h); }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    var b = loadBattle();
+    if (b.state !== 'ready') return;
+    var info = b.info, cam = info.camera;
+    var realSeason = PW3D.battleSeason !== null ? PW3D.battleSeason : new Date().getMonth() % 4;   // like Black: January is spring
+    var season = (flags & 1) ? realSeason : 0;
+    var light = (flags & 2) && info.light ? battleLight(info.light, zone, realSeason) : null;
+    var vp = battleProjection(cam), list = [];
+    function add(key, pos) {
+      if (!key) return;
+      var m = battleModel(key);
+      if (!m) return;
+      var nf = m.info.frames || 0, f = frame / 2;
+      list.push({ model: m, frame: nf > 0 ? f % nf : 0, vp: pos ? translate(vp, pos) : vp, light: light });
+    }
+    var bgs = info.bgs[bg], st = info.stages[stage];
+    add(bgs && bgs[season], null);
+    add(st && st[season], cam.foe);
+    add(st && st[season], cam.player);
+    drawModels(list);
+    if (fadeY) {
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(fadeProg);
+      gl.uniform4fv(gl.getUniformLocation(fadeProg, 'uColor'),
+        [(fadeColor & 31) / 31, ((fadeColor >> 5) & 31) / 31, ((fadeColor >> 10) & 31) / 31, Math.min(fadeY, 16) / 16]);
+      var a = gl.getAttribLocation(fadeProg, 'aCorner');
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.disableVertexAttribArray(a);
+      gl.disable(gl.BLEND);
+    }
   };
 })();

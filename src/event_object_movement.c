@@ -58,6 +58,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/trainer_types.h"
 #include "constants/union_room.h"
+#include "bw_npc.h"   // Pokémon World: Pokémon Black's NPC move codes
 #include "constants/weather.h"
 
 #define SPECIAL_LOCALIDS_START (min(LOCALID_CAMERA, \
@@ -351,6 +352,7 @@ static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
     [MOVEMENT_TYPE_WATCH_PLAYER_OWE] = MovementType_OverworldWildEncounter_WatchPlayer,
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = MovementType_OverworldWildEncounter_ApproachPlayer,
     [MOVEMENT_TYPE_DESPAWN_OWE] = MovementType_OverworldWildEncounter_Despawn,
+    [MOVEMENT_TYPE_BW_NPC] = MovementType_BwNpc,   // Pokémon World: Unova's people (src/bw_npc.c)
 };
 
 static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
@@ -486,6 +488,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
     [MOVEMENT_TYPE_WATCH_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_DESPAWN_OWE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_BW_NPC] = DIR_SOUTH,   // its entity's faceDir: BwNpc_InitFacing
 };
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -1847,6 +1850,8 @@ static u8 InitObjectEventStateFromTemplate(const struct ObjectEventTemplate *tem
     objectEvent->trainerRange_berryTreeId = template->trainerRange_berryTreeId;
     objectEvent->previousMovementDirection = gInitialMovementTypeFacingDirections[template->movementType];
     SetObjectEventDirection(objectEvent, objectEvent->previousMovementDirection);
+    if (objectEvent->movementType == MOVEMENT_TYPE_BW_NPC)
+        BwNpc_InitFacing(objectEvent);   // Pokémon World: Black's NPCs start facing their faceDir
     if (sMovementTypeHasRange[objectEvent->movementType])
     {
         if (objectEvent->range.rangeX == 0)
@@ -7147,6 +7152,17 @@ static void ObjectEventSetSingleMovement(struct ObjectEvent *objectEvent, struct
 {
     objectEvent->movementActionId = TryUpdateMovementActionOnStairs(objectEvent, animId);
     sprite->sActionFuncId = 0;
+}
+
+// Pokémon World: Black's NPC move codes (src/bw_npc.c) run single movements as our movement types do
+void BwNpc_SetSingleMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 action)
+{
+    ObjectEventSetSingleMovement(objectEvent, sprite, action);
+}
+
+bool8 BwNpc_ExecSingleMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    return ObjectEventExecSingleMovementAction(objectEvent, sprite);
 }
 
 static void FaceDirection(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction direction)

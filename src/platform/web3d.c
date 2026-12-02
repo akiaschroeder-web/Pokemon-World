@@ -20,6 +20,8 @@
 #include "sprite.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
+#include "fieldmap.h"
+#include "battle_main.h"
 #include "constants/map_groups.h"
 #include "platform/web3d.h"
 
@@ -79,6 +81,13 @@ static struct
     s32 propX, propZ;
     u32 propAnim;
     u32 propBusy;
+    // a battle in Unova (battles piece, Web3D_BattleScene below): Black's background + 1 (0 = no
+    // battle), its platform, flags (1: the background type is seasonal), the battle's frame counter
+    u32 battleBg;
+    u32 battleStage;
+    u32 battleFlags;   // + 2: outdoor (lit by the field's time-of-day light)
+    u32 battleFrame;
+    u32 battleZone;    // the zone (the light the page picks: zone, season, hour, weather)
 } sScene;
 
 static struct Web3DSprite sSceneSprites[MAX_3D_SPRITES];
@@ -124,7 +133,7 @@ void Web3D_ShiftCamera(s32 dx, s32 dy)
 
 bool32 Web3D_IsActive(void)
 {
-    return sScene.zone != 0;
+    return sScene.zone != 0 || sScene.battleBg != 0;
 }
 
 void Web3D_BeginOamBuffer(void)
@@ -389,8 +398,11 @@ static void BwCamMoveTick(void)     // 0x0218fb1c
 }
 
 // 0x0218f89c + 0x0218f780: from the camera as it is now to `to` (the parts `moves` names)
+static void BwCamModeToAngles(void);
+
 static void BwCamStartMove(const struct BwCamState *to, const u8 *moves, u16 frames)
 {
+    BwCamModeToAngles();         // 0x0218e13c(camera, 0): moves work on the angles (a rail's absolute eye ends)
     sBwCam.from = sBwCam.cur;
     sBwCam.to = *to;
     memcpy(sBwCam.moves, moves, sizeof(sBwCam.moves));
@@ -529,7 +541,10 @@ static void BwCamGateTick(void)
 static void BwCamPlayerPos(void)
 {
     s32 x = sScene.cameraX - 7 * 16 + (s32)sScene.chunkX * 512 + 120;
-    s32 z = sScene.cameraY - 7 * 16 + (s32)sScene.chunkY * 512 + 96;
+    // + 80: the centre of the player's tile (checked on Route 1: player on BW tile (788, 726), camera
+    // point (788.5, 726.5) tiles as Black's camera+72 then; pokeworld.js's old field target, + 96, was
+    // a tile further south)
+    s32 z = sScene.cameraY - 7 * 16 + (s32)sScene.chunkY * 512 + 80;
     double h;
     sBwCam.railOn = BwRail_PlayerWorldPos(sBwCam.railPos);
     if (sBwCam.railOn)
@@ -557,11 +572,18 @@ static u16 BwAngleOf(double y, double x)
 
 // mode 2 -> 0 keeping the view (0x0218e6a4 -> 0x0218e610): distance, yaw and pitch from eye - point
 // (unverified: the disambiguation step 0x0218e7dc)
+static void BwCamModeToAngles(void);
+
 static void BwCamToAngles(void)
+{
+    sBwCam.savedMode = sBwCam.mode;
+    BwCamModeToAngles();
+}
+
+static void BwCamModeToAngles(void)
 {
     double v[3], h;
     u32 i;
-    sBwCam.savedMode = sBwCam.mode;
     if (sBwCam.mode != 2)
         return;
     for (i = 0; i < 3; i++)
@@ -738,8 +760,9 @@ static void BwCamUpdate(void)
     if (sBwCamTrace && (sBwCam.moving || sBwCam.count != sBwCamTraceCount || sBwCam.shakeState || sBwCam.gateState || sBwCam.initPending
      || sBwCamTraceFollow != sBwCam.follows || sBwCamTraceLast[0] != sBwCam.evActive))
     {
-        emscripten_log(1, "[cam] f%u follow %d ev %d move %d/%d pitch %u yaw %u dist %d point %d %d %d off %d %d %d eye %d %d %d",
-            gMain.vblankCounter1, sBwCam.follows, sBwCam.evActive, sBwCam.moving ? sBwCam.count : 0, sBwCam.frames,
+        const struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+        emscripten_log(1, "[cam] f%u tile %d,%d follow %d ev %d move %d/%d pitch %u yaw %u dist %d point %d %d %d off %d %d %d eye %d %d %d",
+            gMain.vblankCounter1, (s32)sScene.chunkX * 32 + pl->currentCoords.x - 7, (s32)sScene.chunkY * 32 + pl->currentCoords.y - 7, sBwCam.follows, sBwCam.evActive, sBwCam.moving ? sBwCam.count : 0, sBwCam.frames,
             sBwCam.cur.pitch, sBwCam.cur.yaw, sBwCam.cur.distance, sBwCam.cur.point[0], sBwCam.cur.point[1],
             sBwCam.cur.point[2], sBwCam.cur.offset[0], sBwCam.cur.offset[1], sBwCam.cur.offset[2], eye[0], eye[1], eye[2]);
         sBwCamTraceLast[0] = sBwCam.evActive;
@@ -951,6 +974,74 @@ bool32 Web3D_CameraBusy(u32 what)
         || ((what & WEB3D_CAM_GATE) && sBwCam.gateState);
 }
 
+// --- battles piece: Black's battle backgrounds and platforms ---
+// Black's field (overlay 21, 0x021aa304) gives the battle the zone header's background type
+// (0x02013ed8: header +0x1E bits 5-9) and the battle attribute of the square the player stands on
+// (0x021a30c8 -> 0x021ab580, the pairs at 0x021d8ea0); the battle view (overlay 94, 0x021f7668)
+// looks both up in a/1/5/2 file 0: [2 + attr] the background, [19 + attr] the platform, [1] seasonal.
+// tools/pokemon_world/bw/battlebg.py writes those tables; the page draws the models (unova3d.js).
+#include "../data/bw_battle_bg.h"
+
+static bool8 sBattleSceneSet;
+
+static u32 BwBattleAttrAt(u32 matrix, s32 tx, s32 ty)
+{
+    u32 i, k = 0, pos;
+    const u8 *rle = NULL;
+    if (tx < 0 || ty < 0)
+        return 0;
+    for (i = 0; i < ARRAY_COUNT(sBwBattleAttrCells); i++)
+        if (sBwBattleAttrCells[i].matrix == matrix && sBwBattleAttrCells[i].x == tx / 32 && sBwBattleAttrCells[i].y == ty / 32)
+            rle = sBwBattleAttrCells[i].attr;
+    if (rle == NULL)
+        return 0;
+    pos = (ty % 32) * 32 + tx % 32;
+    for (;;)
+    {
+        k += rle[0] + 1;
+        if (pos < k)
+            return rle[1];
+        rle += 2;
+    }
+}
+
+static void Web3D_BattleScene(void)
+{
+    s32 z;
+    if (gMain.callback2 != BattleMainCB2)
+    {
+        sScene.battleBg = 0;
+        sBattleSceneSet = FALSE;
+        return;
+    }
+    sScene.battleFrame++;
+    if (sBattleSceneSet)
+        return;
+    sBattleSceneSet = TRUE;
+    sScene.battleBg = 0;
+    z = CurrentZoneIndex();
+    if (z >= 0)
+    {
+        const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+        u32 type = sBwZoneBattleBg[sUnovaZones[z].zone];
+        u32 attr = BwBattleAttrAt(sUnovaZones[z].matrix, sUnovaZones[z].chunkX * 32 + player->currentCoords.x - MAP_OFFSET,
+                                  sUnovaZones[z].chunkY * 32 + player->currentCoords.y - MAP_OFFSET);
+        if (type >= ARRAY_COUNT(sBwBattleField) || attr >= 17)
+            type = 0, attr = 0;
+        sScene.battleBg = 1 + sBwBattleField[type][2 + attr];
+        sScene.battleStage = sBwBattleField[type][19 + attr];
+        sScene.battleFlags = (sBwBattleField[type][1] ? 1 : 0) | (sBwBattleField[type][0] ? 2 : 0);
+        sScene.battleZone = sUnovaZones[z].zone;
+        sScene.battleFrame = 0;
+    }
+}
+
+// a battle on a Unova map: the 3D view draws its background (src/battle_bg.c leaves BG3 empty then)
+bool32 Web3D_BattleBackground(void)
+{
+    return CurrentZoneIndex() >= 0;   // set up before BattleMainCB2 runs: any battle on a Unova map
+}
+
 void Web3D_EndFrame(void)
 {
     u32 i, n = 0, used = 0;
@@ -972,14 +1063,20 @@ void Web3D_EndFrame(void)
     sScene.sprites = (u32)(uintptr_t)sSceneSprites;
     sScene.pixels = (u32)(uintptr_t)sScenePixels;
     memset(gWeb3DWorldOam, 0, sizeof(gWeb3DWorldOam));
+    Web3D_BattleScene();
     if (!sScene.zone)
+    {
+        if (sScene.battleBg)
+        {
+            sScene.fadeY = (gPaletteFade.multipurpose1 & 1) ? gPaletteFade.y : 0;
+            sScene.fadeColor = gPaletteFade.blendColor;
+        }
         return;
+    }
     sScene.cameraX = sCameraX;
     sScene.cameraY = sCameraY;
     sScene.fadeY = (gPaletteFade.multipurpose1 & 1) ? gPaletteFade.y : 0;
     sScene.fadeColor = gPaletteFade.blendColor;
-    BwCamUpdate();   // Black's camera (event camera piece)
-
     for (i = 0; i < 128 && n < MAX_3D_SPRITES; i++)
     {
         const struct OamData *oam = &oams[i];
@@ -1012,6 +1109,7 @@ void Web3D_EndFrame(void)
         n++;
     }
     sScene.count = n;
+    BwCamUpdate();   // Black's camera (event camera piece), after the sprites (it looks for the player's)
 }
 
 void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim)

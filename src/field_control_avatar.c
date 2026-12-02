@@ -173,6 +173,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     gSpecialVar_LastTalked = LOCALID_NONE;
     gSelectedObjectEvent = 0;
     SinnohRadar_FieldUpdate();
+    BwWild_FieldUpdate();   // Pokémon World: a Black phenomenon's effect in Unova (src/wild_encounter.c)
 
     gMsgIsSignPost = FALSE;
     playerDirection = GetPlayerFacingDirection();
@@ -456,6 +457,14 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
         break;
     case BG_EVENT_PLAYER_FACING_WEST:
         if (direction != DIR_WEST)
+            return NULL;
+        break;
+    case BG_EVENT_PLAYER_FACING_EAST_OR_WEST:     // Pokémon World: Black's interaction 5 (Unova)
+        if (direction != DIR_EAST && direction != DIR_WEST)
+            return NULL;
+        break;
+    case BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH:   // Pokémon World: Black's interaction 6 (Unova)
+        if (direction != DIR_NORTH && direction != DIR_SOUTH)
             return NULL;
         break;
     case 5:
@@ -940,6 +949,11 @@ static bool8 CheckStandardWildEncounter(u16 metatileBehavior)
     if (ShouldDisableRandomEncounters())
         return FALSE;
 
+    // Pokémon World: Unova's steps are Black's own (no immunity steps; its counter, rate check and
+    // phenomena: src/wild_encounter.c, "Black's encounters")
+    if (BwWild_IsUnova())
+        return BwWild_StepEncounter();
+
     // Proyecto Sinnoh: las matas del Radar ignoran los pasos de inmunidad
     if (SinnohRadar_IsOnPatch() && StandardWildEncounter(metatileBehavior, sPrevMetatileBehavior) == TRUE)
     {
@@ -1184,6 +1198,8 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
 
 static bool32 ShouldTriggerScriptRun(const struct CoordEvent *coordEvent)
 {
+    if (coordEvent->trigger == TRIGGER_ALWAYS)   // Pokémon World: Black's triggers without a work variable
+        return TRUE;
     u16 *varPtr = GetVarPointer(coordEvent->trigger);
     // Treat non Vars as flags
     if (varPtr == NULL)

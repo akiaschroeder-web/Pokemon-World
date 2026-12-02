@@ -31,6 +31,7 @@
 #include "constants/battle_anim.h"
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
+#include "platform/web3d.h"
 
 // .rodata
 
@@ -926,11 +927,26 @@ static const void *GetBattleEnvironmentPalette(u32 environment)
     return gfx->palette;
 }
 
+// Pokémon World (web build, battles piece): on a Unova map the page draws Pokémon Black's own 3D
+// battle background and platforms behind the battle (src/platform/web3d.c, unova3d.js), so this BG
+// (BG3, or BG1's intro picture) is left empty: blank tile 0 and an all-zero tilemap (both are
+// 0x1000-byte screens in gBattleBgTemplates).
+static bool32 BlankBattleBgForUnova3D(u32 charBase, u32 screenBase)
+{
+    if (!Web3D_BattleBackground())
+        return FALSE;
+    CpuFill16(0, (void *)BG_CHAR_ADDR(charBase), 32);
+    CpuFill16(0, (void *)BG_SCREEN_ADDR(screenBase), 0x1000);
+    return TRUE;
+}
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
+    if (BlankBattleBgForUnova3D(2, 26))
+        return;
     // Copy to bg3
     DecompressDataWithHeaderVram(GetBattleEnvironmentBackgroundGfx(environment)->tileset, (void *)(BG_CHAR_ADDR(2)));
     DecompressDataWithHeaderVram(GetBattleEnvironmentBackgroundGfx(environment)->tilemap, (void *)(BG_SCREEN_ADDR(26)));
@@ -943,6 +959,8 @@ static void LoadBattleEnvironmentEntryGfx(u16 environment)
 {
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;
+    if (BlankBattleBgForUnova3D(1, 28))
+        return;
     // Copy to bg1
     DecompressDataWithHeaderVram(GetBattleEnvironmentEntryGfx(environment)->tileset, (void *)BG_CHAR_ADDR(1));
     DecompressDataWithHeaderVram(GetBattleEnvironmentEntryGfx(environment)->tilemap, (void *)BG_SCREEN_ADDR(28));
@@ -1394,10 +1412,12 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         break;
     case 3:
-        DecompressDataWithHeaderVram(GetBattleEnvironmentBackgroundGfx(GetBattleEnvironmentOverride())->tileset, (void *)(BG_CHAR_ADDR(2)));
+        if (!BlankBattleBgForUnova3D(2, 26))
+            DecompressDataWithHeaderVram(GetBattleEnvironmentBackgroundGfx(GetBattleEnvironmentOverride())->tileset, (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
-        DecompressDataWithHeaderVram(GetBattleEnvironmentBackgroundGfx(GetBattleEnvironmentOverride())->tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        if (!BlankBattleBgForUnova3D(2, 26))
+            DecompressDataWithHeaderVram(GetBattleEnvironmentBackgroundGfx(GetBattleEnvironmentOverride())->tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
         LoadPalette(GetBattleEnvironmentPalette(GetBattleEnvironmentOverride()), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);

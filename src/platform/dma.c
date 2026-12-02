@@ -32,7 +32,20 @@ void RunDMAs(u32 type)
         if ( (dma->control & DMA_ENABLE) &&
            (((dma->control & DMA_START_MASK) >> 12) == type))
         {
-            //printf("DMA%d src=%p, dest=%p, control=%d\n", dmaNum, dma->src, dma->dest, dma->control);
+#ifdef __EMSCRIPTEN__
+            {
+                extern bool32 PlatformCopyOutOfRange(const char *, const void *, const void *, u32, bool32);
+                u32 unit = (dma->control & DMA_32BIT) ? 4 : 2;
+                bool32 fixedSrc = (dma->control & DMA_SRC_MASK) == DMA_SRC_FIXED;
+                bool32 fixedDst = (dma->control & DMA_DEST_MASK) == DMA_DEST_FIXED;
+                if (!fixedDst && (dma->control & DMA_DEST_MASK) != DMA_DEST_DEC && !((dma->control & DMA_SRC_MASK) == DMA_SRC_DEC)
+                 && PlatformCopyOutOfRange("DMA", dma->src, dma->dst, dma->size * unit, fixedSrc))
+                {
+                    dma->control &= ~DMA_ENABLE;
+                    continue;
+                }
+            }
+#endif
             for (int i = 0; i < (dma->size); i++)
             {
                 if ((dma->control) & DMA_32BIT)

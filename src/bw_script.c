@@ -1191,10 +1191,24 @@ static u16 sBwShopItems[24];
 static bool32 OpenShop(u16 shop)
 {
     u32 i, n, start;
-    if (shop >= ARRAY_COUNT(sBwShopOffsets) - 1)
+    // field-data piece: Black's shop app 0x021b325c / 0x021b38e0 (ids from global script 10110's 0x8000).
+    // sBwShops is in Black's table order (0x021de1a8): lists 0-5 the Poke Mart counter's, n + 6 shop n.
+    if (shop == 255)
     {
-        static const u8 sByBadges[] = {0, 16, 16, 20, 20, 23, 23, 24, 25};   // badges -> BW's primary list
+        // 0x021d946c: badge count (0x0200c258, the badge bits counted) -> list 0..5
+        static const u8 sByBadges[] = {0, 1, 1, 2, 2, 3, 3, 4, 5};
         shop = sByBadges[min(PW_CountBadges(REGION_UNOVA), 8)];
+    }
+    else if (shop < ARRAY_COUNT(sBwShopOffsets) - 1 - 6)
+    {
+        shop += 6;
+    }
+    else
+    {
+        // 247-251: Black City's market (overlay 20 0x02186670: stock from its residents' save records);
+        // 253 / 254: the Battle Subway's BP exchange (0x021de164 lists, priced in BP). Not converted:
+        // no shop opens and the script goes on.
+        return FALSE;
     }
     start = sBwShopOffsets[shop];
     n = min(sBwShopOffsets[shop + 1] - start, ARRAY_COUNT(sBwShopItems) - 1);
@@ -1208,8 +1222,10 @@ static bool32 OpenShop(u16 shop)
         HideFieldMessageBox();
         sVm.messageOpen = FALSE;
     }
-    CreatePokemartMenu(sBwShopItems);
-    ScriptContext_Stop();               // the mart re-enables the script when it closes
+    // only the buy screen: Black's clerk script (global 10110) has already shown its own
+    // Buy / Sell / No thanks menu
+    CreatePokemartBuyMenu(sBwShopItems, ScriptContext_Enable);
+    ScriptContext_Stop();               // the buy screen re-enables the script when it closes
     return TRUE;
 }
 
@@ -1747,6 +1763,7 @@ static void BwCGearWarning(bool32 on)
 // Black keeps outside its flags is gPokemonStoragePtr->unova (include/pokemon_storage_system.h).
 #include "bw_daycare.h"
 #include "trade.h"
+#include "wild_encounter.h"   // piece "Black's encounters": BwWild_PhenomenonItem (0xBC)
 
 // Black's trainer info byte +69: a 2-bit state per id (0x0200c308 reads, 0x0200c2f0 sets bits)
 static u8 BwTrainerState(u16 id)
@@ -2089,7 +2106,8 @@ static void BwAppResults(void)
 static void FieldCB_BwAppReturn(void)
 {
     LockPlayerFieldControls();
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 16, RGB_BLACK);
+    CpuFastFill16(RGB_BLACK, gPlttBufferFaded, PLTT_SIZE);   // black, and the weather knows it (as FadeInFromBlack starts)
+    SetWeatherScreenFadeOut();
     BwAppResults();
     ScriptContext_Enable();
 }
@@ -2098,6 +2116,13 @@ static void CB2_BwAppReturn(void)
 {
     gFieldCallback = FieldCB_BwAppReturn;
     CB2_ReturnToField();
+}
+
+// The bag, opened the frame after (as our start menu's bag is): the field's frame is over by then
+static void CB2_BwOpenBag(void)
+{
+    CleanupOverworldWindowsAndTilemaps();
+    GoToBagMenu(sBwApp == BW_APP_BAG_SELL ? ITEMMENULOCATION_SHOP : ITEMMENULOCATION_FAVOR_LADY, POCKETS_COUNT, CB2_BwAppReturn);
 }
 
 // The script waits (BW_WAIT_FIELD, writing no variable) until the app has handed back to the field
@@ -2627,10 +2652,13 @@ again:
         case 0x9E: // BGMChangeMap: back to the map's music
             PlayNewMapMusic(GetCurrLocationDefaultMusic());
             break;
-        case 0x149: // CallFriendlyShopBuy: BW's shop list n (bw/vmdata.py), or the Poké Mart's for your badges
+        case 0x149: // CallFriendlyShopBuy(shop, -> result): BW's shop list n (bw/vmdata.py), or the Poké Mart's for your badges
         {
+            // result: global 10110 sets it to 1 before the call, then goes back to "Is there anything
+            // else?" unless it is 0 (0x8020 = 0xFF: "Please come again!"). unverified: Black's 0 is the
+            // shop left with its close button (as the PC's 0x14F); ours has only the return, so 1
             u16 shop = BwFlex(Read16());
-            Read16();
+            BwVarSet(Read16(), 1);
             if (OpenShop(shop))
                 return TRUE;
             break;
@@ -2836,8 +2864,10 @@ again:
 
         // --- list menus
         case 0xB2: // ListMenuInitTR: x, y, default, cancellable, -> result
-            sVm.menuX = min(Read8(), 20);
-            sVm.menuY = min(Read8(), 10);
+            sVm.menuX = Read8();               // (min() is a macro: Read8() must not go inside it)
+            sVm.menuY = Read8();
+            sVm.menuX = min(sVm.menuX, 20);
+            sVm.menuY = min(sVm.menuY, 10);
             sVm.menuDefault = BwFlex(Read16());
             sVm.menuCancel = Read8();
             sVm.menuDest = Read16();
@@ -3067,7 +3097,7 @@ again:
             if (Read8() <= 1)
             {
                 sVm.depth = 0;
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+                FadeScreen(FADE_FROM_BLACK, 0);
             }
             break;
         }
@@ -3301,16 +3331,17 @@ again:
 
         // --- fades: Black's handlers all call one fade with (mode, colour): modes 0/2 in, 1/3 out (0/1 at
         // speed -1, 2/3 at speed 4 - their exact timing is our estimate), colour 0 black, 1 white
-        case 0x1AD: case 0x1B2:                                   // InBlackQ
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-            break;
-        case 0x1AE: BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK); break;   // OutBlackQ
-        case 0x1AF: BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITE); break;   // InWhiteQ
-        case 0x1B0: BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITE); break;   // OutWhiteQ
-        case 0x1B5: BeginNormalPaletteFade(PALETTES_ALL, 2, 16, 0, RGB_BLACK); break;   // InBlack
-        case 0x1B6: BeginNormalPaletteFade(PALETTES_ALL, 2, 0, 16, RGB_BLACK); break;   // OutBlack
-        case 0x1B7: BeginNormalPaletteFade(PALETTES_ALL, 2, 16, 0, RGB_WHITE); break;   // InWhite
-        case 0x1B8: BeginNormalPaletteFade(PALETTES_ALL, 2, 0, 16, RGB_WHITE); break;   // OutWhite
+        // The field's own fade (FadeScreen, as our fadescreen command): it keeps the weather's palette
+        // state in step, so the weather starts after a fade-in and sprite palettes loaded while the
+        // screen is dark fade with it (a raw palette fade left the people black after the PC)
+        case 0x1AD: case 0x1B2: FadeScreen(FADE_FROM_BLACK, 0); break;  // InBlackQ
+        case 0x1AE: FadeScreen(FADE_TO_BLACK, 0); break;                // OutBlackQ
+        case 0x1AF: FadeScreen(FADE_FROM_WHITE, 0); break;              // InWhiteQ
+        case 0x1B0: FadeScreen(FADE_TO_WHITE, 0); break;                // OutWhiteQ
+        case 0x1B5: FadeScreen(FADE_FROM_BLACK, 2); break;              // InBlack
+        case 0x1B6: FadeScreen(FADE_TO_BLACK, 2); break;                // OutBlack
+        case 0x1B7: FadeScreen(FADE_FROM_WHITE, 2); break;              // InWhite
+        case 0x1B8: FadeScreen(FADE_TO_WHITE, 2); break;                // OutWhite
         case 0x1B1: sVm.wait = BW_WAIT_FADE; break;               // Fade.Wait
 
         // --- music
@@ -3639,6 +3670,9 @@ again:
         // unverified: Black's 0x021af71c writes item data field 15 (4 = Poké Ball, see 0x0215c40c); which
         // byte of a/0/2/4 that is (0x02020fe4's switch) was not read, so no table yet: 0 as before
         case 0xBD: { Read16(); BwVarSet(Read16(), 0); break; }    // GetClass
+        // piece "Black's encounters": PhenomenonGetItemID (Black 0x021b5128: VARREF <- 0x021aab48, the
+        // item a dust cloud / bridge shadow gave, Black's id; src/wild_encounter.c)
+        case 0xBC: BwVarSet(Read16(), BwWild_PhenomenonItem()); break;
 
         // --- the Pokédex (Black counts national 1..649: 0x0200c720 only rejects 0 and > 649)
         case 0xDD: // PokeDexGetCount(mode 0 seen / 1 caught, -> count) (Black 0x0215af98); other modes 0
@@ -4236,8 +4270,7 @@ again:
             gSpecialVar_Result = FALSE;
             gSpecialVar_ItemId = ITEM_NONE;
             WaitForBwApp(mode == 0 ? BW_APP_BAG_SELL : BW_APP_BAG_CHOOSE);
-            CleanupOverworldWindowsAndTilemaps();
-            GoToBagMenu(mode == 0 ? ITEMMENULOCATION_SHOP : ITEMMENULOCATION_FAVOR_LADY, POCKETS_COUNT, CB2_BwAppReturn);
+            SetMainCallback2(CB2_BwOpenBag);
             return TRUE;
         }
 
@@ -4478,6 +4511,75 @@ u16 BwScript_CurrentZone(void)
 {
     const struct BwZoneMap *m = CurrentZoneMap();
     return m ? m->zone : 0xFFFF;
+}
+
+// field-data piece: Black's fly-from flag (zone header +0x1E bit 13, accessor 0x02013c40). Its only
+// reader, 0x0215e908, sets the field-move context bits 4 (Fly) and 6 (Teleport); the field moves' checks
+// (table 0x021711fc, 0x0215f104) allow those moves only with their bit set. -1: not a Unova map.
+s32 BwScript_ZoneAllowsFly(void)
+{
+    u16 zone = BwScript_CurrentZone();
+    if (zone == 0xFFFF || zone / 8 >= ARRAY_COUNT(sBwZoneFlyFrom))
+        return -1;
+    return (sBwZoneFlyFrom[zone / 8] >> (zone % 8)) & 1;
+}
+
+// field-data piece: Black's weather ids -> ours. Black has 15 (0x021d8868: effect, overlay per id). Their
+// kinds follow from the overlay each shares and the calendar: 2 (overlay 26, the year's wet days) rain;
+// 6 / 7 (overlay 26) the roaming Tornadus/Thundurus storm; 1, 4, 5, 8 (overlay 25, only in winter months)
+// snow; 3, 12 (overlay 27, Route 4 and the Desert Resort all year) sandstorm; 9 (overlay 28, Giant Chasm,
+// Routes 14-15, P2 Laboratory) fog. Which snow / sand strength each is is not read from their overlays.
+static const u8 sBwWeatherToOurs[] =
+{
+    [0] = WEATHER_NONE,
+    [1] = WEATHER_SNOW,
+    [2] = WEATHER_RAIN,
+    [3] = WEATHER_SANDSTORM,
+    [4] = WEATHER_SNOW_HEAVY,
+    [5] = WEATHER_SNOW_LIGHT,
+    [6] = WEATHER_RAIN_THUNDERSTORM,
+    [7] = WEATHER_RAIN_THUNDERSTORM,
+    [8] = WEATHER_BLIZZARD,
+    [9] = WEATHER_FOG_HORIZONTAL,
+    [12] = WEATHER_SANDSTORM,
+    // 10, 11, 13, 14: the Entralink copies of the towns (0x0202c8b8), not converted
+};
+
+// Black's field weather for the zone you are in (0x0202c794), as far as it is converted:
+// 0x0202c934: Route 7 (zone 337) with flag 0x96F set: 7 in Black;
+// 0x021647e8: the zone's day in the calendar (a/0/9/7) when it has one (Black uses it while the saved
+// season, 0x02012984, is the current one, 0x0202e888 - ours is always the current one);
+// else the zone header's weather (the map's own, in map.json). -1: not a Unova map or no calendar.
+// Not converted: the roamers' storms (0x0215e6a8), the Entralink towns (0x0202c8b8) and the clear day
+// of Routes 14 / 15 (0x0202c970: zones 374 / 378 when today matches a saved date).
+s32 BwScript_ZoneWeather(void)
+{
+    static const u8 sMonthDays[] = {0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};   // 0x02171c20
+    u16 zone = BwScript_CurrentZone();
+    u32 i, day, month;
+    if (zone == 0xFFFF)
+        return -1;
+    if (zone == 337 && BwFlagGet(0x96F))
+        return sBwWeatherToOurs[7];
+    for (i = 0; i < ARRAY_COUNT(sBwWeatherZones); i++)
+    {
+        if (sBwWeatherZones[i][0] != zone)
+            continue;
+        month = GetMonth() - MONTH_JAN + 1;     // 1..12
+        day = GetDay();
+        if (month < 1 || month > 12 || day < 1)
+            return -1;
+        {
+            u32 k, index = day - 1, w;
+            for (k = 0; k < month; k++)
+                index += sMonthDays[k];
+            if (index >= 366 || sBwWeatherZones[i][1] + index >= ARRAY_COUNT(sBwWeatherDays))
+                return -1;
+            w = sBwWeatherDays[sBwWeatherZones[i][1] + index];
+            return w < ARRAY_COUNT(sBwWeatherToOurs) ? sBwWeatherToOurs[w] : WEATHER_NONE;
+        }
+    }
+    return -1;
 }
 
 void BwScript_ZoneOrigin(s16 *x, s16 *y)

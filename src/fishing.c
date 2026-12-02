@@ -268,10 +268,14 @@ static bool32 Fishing_CheckForBite(struct Task *task)
 
     firstMonHasSuctionOrSticky = Fishing_DoesFirstMonInPartyHaveSuctionCupsOrStickyHold();
 
-    if (firstMonHasSuctionOrSticky && I_FISHING_STICKY_BOOST < GEN_4)
+    // Pokémon World: in Unova, Black's one rod decides (its rate, Suction Cups / Sticky Hold, the
+    // rippling spots: src/wild_encounter.c BwWild_FishingBite), whatever rod is used
+    if (BwWild_IsUnova())
+        bite = BwWild_FishingBite();
+    else if (firstMonHasSuctionOrSticky && I_FISHING_STICKY_BOOST < GEN_4)
         bite = RandomPercentage(RNG_FISHING_GEN3_STICKY, FISHING_GEN3_STICKY_CHANCE);
 
-    if (!bite)
+    if (!bite && !BwWild_IsUnova())
         bite = Fishing_RollForBite(task->tFishingRod, firstMonHasSuctionOrSticky);
 
     if (!bite)
@@ -400,7 +404,10 @@ static bool32 Fishing_StartEncounter(struct Task *task)
     {
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
-        FishingWildEncounter(task->tFishingRod);
+        if (BwWild_IsUnova())
+            BwWild_FishingEncounter();   // Pokémon World: the Pokémon Black's bite made (src/wild_encounter.c)
+        else
+            FishingWildEncounter(task->tFishingRod);
         RecordFishingAttemptForTV(TRUE);
         DestroyTask(FindTaskIdByFunc(Task_Fishing));
     }

@@ -718,8 +718,8 @@ bool8 BwDaycare_EggCycleStep(void)
 }
 
 #ifdef PLATFORM_WEB
-// The test harness (["call", "Web_DebugBwDaycare", n]): 1 two Patrat (male, female) and money,
-// 2 log the Day Care and the party, 3 2000 Day Care steps, 4 the party's Eggs one cycle from hatching
+// The test harness (["call", "Web_DebugBwDaycare", n]): 1 three Patrat (male, female, male), money and flag 153,
+// 2 log the Day Care and the party, 3 6000 Day Care steps, 4 the party's Eggs one cycle from hatching
 #include "money.h"
 #include "script_pokemon_util.h"
 extern void emscripten_log(int flags, const char *format, ...);
@@ -729,19 +729,25 @@ __attribute__((used)) void Web_DebugBwDaycare(int what)
     switch (what)
     {
     case 1:
-        for (k = 0; k < 2; k++)
+        for (k = 0; k < 3; k++)   // a third, as global 2200 keeps two Pokémon able to battle with you
         {
-            u8 g = k ? MON_FEMALE : MON_MALE;
+            u8 g = k == 1 ? MON_FEMALE : MON_MALE;
             struct Pokemon *mon = &gPlayerParty[gPlayerPartyCount < PARTY_SIZE ? gPlayerPartyCount : PARTY_SIZE - 1];
             u32 pid;
             do
                 pid = Random32();
             while (GetGenderFromSpeciesAndPersonality(SPECIES_PATRAT, pid) != g);
-            CreateMon(mon, SPECIES_PATRAT, 10, pid, OTID_STRUCT_PLAYER_ID);
+            CreateMonWithIVs(mon, SPECIES_PATRAT, 10, pid, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
             GiveMonInitialMoveset(mon);
+            if (k == 0)
+            {
+                u16 it = ITEM_POWER_WEIGHT;   // the male passes his HP IV (0x021c3e64)
+                SetMonData(mon, MON_DATA_HELD_ITEM, &it);
+            }
             CalculatePlayerPartyCount();
         }
         AddMoney(&gSaveBlock1Ptr->money, 10000);
+        FlagSet(FLAG_UNOVA_START + 153);   // global 2200: Black's flag 153 (zone 62's story) lets the Day Care take two
         break;
     case 2:
         emscripten_log(1, "[dc] count %d compat %d egg %d var4139 %d acc %u", BwDaycare_Count(), BwDaycare_Compatibility(),
@@ -761,7 +767,7 @@ __attribute__((used)) void Web_DebugBwDaycare(int what)
         }
         break;
     case 3:
-        for (i = 0; i < 2000; i++)
+        for (i = 0; i < 6000; i++)
             BwDaycare_OnStep();
         break;
     case 4:
@@ -774,6 +780,9 @@ __attribute__((used)) void Web_DebugBwDaycare(int what)
             }
         }
         gPokemonStoragePtr->unova.eggStepAcc = 0x10000;
+        break;
+    case 6:   // what the Day-Care Man's DayCareBreed (0xEC) does
+        BwDaycare_GiveEgg();
         break;
     case 5:   // a Cottonee and a Petilil (what Nacrene's trades 0 and 1 ask for)
         ScriptGiveMon(SPECIES_COTTONEE, 12, ITEM_NONE);

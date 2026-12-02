@@ -1284,3 +1284,599 @@ bool32 MapHasNoEncounterData(void)
 {
     return (GetCurrentMapWildMonHeaderId() == HEADER_NONE);
 }
+
+// ---- Pokémon World: piece "Black's encounters" (Unova only) ------------------------------------
+// Pokémon Black's own wild encounters, read from its code (ov21; tools/pokemon_world/bw/encounters.py
+// lists every address): the per-step rate check and its counter, the slots and levels, dark grass's
+// double battles, its one fishing rod, and the phenomena (shaking grass, dust clouds, rippling water,
+// bridge shadows). Black's tables, as Black keeps them, are src/data/bw_wild.h; the tile classes
+// ride on the Unova tileset's metatile ids (tools/pokemon_world/import_bw.py tile_block).
+#include "bw_rail.h"
+#include "bw_script.h"
+#include "event_object_movement.h"
+#include "field_effect.h"
+#include "field_effect_helpers.h"
+#include "constants/field_effects.h"
+#include "pokemon_world.h"
+#include "data/bw_wild.h"
+
+extern const u8 EventScript_BwPhenomenonItem[];
+
+enum { BW_M_GRASS, BW_M_DARK, BW_M_SPECIAL, BW_M_SURF, BW_M_SPECIAL_SURF, BW_M_FISH, BW_M_SPECIAL_FISH };
+static const u8 sBwMethodSlot[7] = {0, 12, 24, 36, 41, 46, 51};     // 0x021a9a5c: +8, +56, +104, +152 ...
+static const u8 sBwMethodCount[7] = {12, 12, 12, 5, 5, 5, 5};
+
+// struct 0x021a9350 (44 bytes): the lead's data and these flags (+40)
+#define BWF_FISH      (1 << 1)    // method 5 / 6
+#define BWF_REPEL     (1 << 2)    // repel steps left (gamedata +49)
+#define BWF_NO_REPEL  (1 << 3)    // a phenomenon (mode 1) or mode 2: Repel and Intimidate don't apply
+#define BWF_DOUBLE    (1 << 5)
+#define BWF_RATE_X2   (1 << 6)
+#define BWF_RATE_HALF (1 << 7)
+#define BWF_FISH_X2   (1 << 8)
+#define BWF_MAGNET    (1 << 12)
+#define BWF_STATIC    (1 << 13)
+#define BWF_HUSTLE    (1 << 14)
+#define BWF_INTIM     (1 << 15)
+
+struct BwEncParam
+{
+    u32 flags;
+    u8 method;
+    u8 count;          // +21: 1, or 2 for a dark grass double
+    u16 heldItem;      // +24: the first party slot's (not an Egg)
+    u8 leadLevel;      // +30: the first Pokémon that can fight (0x0201ab08)
+};
+
+static struct
+{
+    s16 x, y;          // 0x021aa728: where the counter was restarted
+    u16 map;
+    bool8 moved;
+    u32 count;
+} sBwSteps;
+
+static struct
+{
+    bool8 active;
+    u8 kind;           // 0x021ab504: 0-3 shaking grass, 4 dust cloud, 5-6 rippling water, 7 bridge shadow
+    u8 spriteId;
+    u16 map;
+    s16 x, y;          // our map coords
+    u16 item;          // Black's item id (0x021ab0ac: +0x5bc), read by command 0xBC
+    u32 steps;         // stepdata +12 (0x021aabc4)
+} sBwPhen;
+
+static u32 BwRand(u32 n)               // 0x020056ec / 0x02005728: (high 32 bits x n) >> 32
+{
+    return ((u64)Random32() * n) >> 32;
+}
+
+static u32 BwRand100(void)             // 0x021a9dc8 / 0x021aa6e0
+{
+    return BwRand(0xFFFF) / 656;
+}
+
+static u16 BwCurrentMap(void)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+}
+
+static const struct BwWildTable *BwWildCurrentTable(void)
+{
+    u32 i, season = (GetMonth() - MONTH_JAN) % 4, map = BwCurrentMap();
+    for (i = 0; i < ARRAY_COUNT(sBwWildTables); i++)
+        if (sBwWildTables[i].map == map && (sBwWildTables[i].season == 0xFF || sBwWildTables[i].season == season))
+            return &sBwWildTables[i];
+    return NULL;
+}
+
+static u8 BwTileClassAt(s16 x, s16 y)
+{
+    u32 id = MapGridGetMetatileIdAt(x, y);
+    return id < ARRAY_COUNT(sBwMetatileClass) ? sBwMetatileClass[id] : (BW_TILE_NO_KIND << 4);
+}
+
+bool32 BwWild_IsUnova(void)
+{
+    return GetRegionForSectionId(gMapHeader.regionMapSectionId) == REGION_UNOVA;
+}
+
+static void BwSteps_Restart(void)      // 0x021aa6f8
+{
+    PlayerGetDestCoords(&sBwSteps.x, &sBwSteps.y);
+    sBwSteps.map = BwCurrentMap();
+    sBwSteps.moved = FALSE;
+    sBwSteps.count = 0;
+}
+
+static void BwSteps_Update(void)       // 0x021aa728
+{
+    s16 x, y;
+    if (sBwSteps.moved)
+    {
+        if (sBwSteps.count < (10 << 12))
+            sBwSteps.count++;
+        return;
+    }
+    PlayerGetDestCoords(&x, &y);
+    if (x != sBwSteps.x || y != sBwSteps.y || BwCurrentMap() != sBwSteps.map)
+    {
+        sBwSteps.moved = TRUE;
+        sBwSteps.count++;
+    }
+}
+
+static bool32 BwCanFight(struct Pokemon *mon)   // 0x0201ad18: not an Egg, HP left
+{
+    return GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG) && GetMonData(mon, MON_DATA_HP);
+}
+
+// 0x021a9350 + 0x021a9828: the lead's ability and item effects. mode: 0 a step, 1 a phenomenon
+static void BwEncParam_Init(struct BwEncParam *p, u32 method, u32 mode)
+{
+    struct Pokemon *lead = &gParties[B_TRAINER_PLAYER][0];
+    u32 weather = gSaveBlock1Ptr->weather, i, able = 0;
+
+    memset(p, 0, sizeof(*p));
+    p->method = method;
+    if (method == BW_M_FISH || method == BW_M_SPECIAL_FISH)
+        p->flags |= BWF_FISH;
+    if (GetMonData(lead, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(lead, MON_DATA_IS_EGG))
+    {
+        enum Ability ability = GetMonAbility(lead);
+        p->heldItem = GetMonData(lead, MON_DATA_HELD_ITEM);
+        switch (ability)
+        {
+        case ABILITY_ILLUMINATE: case ABILITY_ARENA_TRAP: case ABILITY_NO_GUARD:
+            p->flags |= BWF_RATE_X2;
+            break;
+        case ABILITY_STENCH: case ABILITY_WHITE_SMOKE: case ABILITY_QUICK_FEET:
+            p->flags |= BWF_RATE_HALF;
+            break;
+        case ABILITY_SAND_VEIL:       // Black's weather 3 or 12: its sandstorms
+            if (weather == WEATHER_SANDSTORM)
+                p->flags |= BWF_RATE_HALF;
+            break;
+        case ABILITY_SNOW_CLOAK:      // Black's weather 1, 4 or 5: snow
+            if (weather == WEATHER_SNOW || weather == WEATHER_SNOW_LIGHT || weather == WEATHER_SNOW_HEAVY)
+                p->flags |= BWF_RATE_HALF;
+            break;
+        case ABILITY_SUCTION_CUPS: case ABILITY_STICKY_HOLD:
+            if (p->flags & BWF_FISH)
+                p->flags |= BWF_FISH_X2;
+            break;
+        case ABILITY_COMPOUND_EYES:   // +40 bit 9: the wild Pokémon's held item (our battle setup's own)
+        case ABILITY_CUTE_CHARM:      // 67%: our CreateWildMon's own Cute Charm
+            break;
+        default:
+            if (BwRand100() >= 50)    // 0x021a98ee
+            {
+                if (ability == ABILITY_MAGNET_PULL)
+                    p->flags |= BWF_MAGNET;
+                else if (ability == ABILITY_STATIC)
+                    p->flags |= BWF_STATIC;
+                else if (ability == ABILITY_PRESSURE || ability == ABILITY_HUSTLE || ability == ABILITY_VITAL_SPIRIT)
+                    p->flags |= BWF_HUSTLE;
+                else if (ability == ABILITY_INTIMIDATE || ability == ABILITY_KEEN_EYE)
+                    p->flags |= BWF_INTIM;
+                // Synchronize: our CreateWildMon's own
+            }
+            break;
+        }
+    }
+    if (REPEL_STEP_COUNT != 0)
+        p->flags |= BWF_REPEL;
+    if (mode == 1 || mode == 2)
+        p->flags |= BWF_NO_REPEL;
+    for (i = 0; i < PARTY_SIZE; i++)          // 0x0201aa50
+        if (BwCanFight(&gParties[B_TRAINER_PLAYER][i]))
+            able++;
+    if (method == BW_M_DARK && able >= 2 && BwRand100() < 40)
+        p->flags |= BWF_DOUBLE;
+    if (p->flags & (BWF_INTIM | BWF_REPEL))
+    {
+        for (i = 0; i < PARTY_SIZE; i++)      // 0x0201ab08
+        {
+            if (BwCanFight(&gParties[B_TRAINER_PLAYER][i]))
+            {
+                p->leadLevel = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
+                break;
+            }
+        }
+    }
+    p->count = (p->flags & BWF_DOUBLE) ? 2 : 1;
+}
+
+static u32 BwModifyRate(const struct BwEncParam *p, u32 rate)     // 0x021a94b0
+{
+    u32 r = rate;
+    if (p->flags & BWF_FISH)
+    {
+        if (p->flags & BWF_FISH_X2)
+            r *= 2;
+        return min(r, 100);
+    }
+    if (p->flags & BWF_RATE_X2)
+        r *= 2;
+    else if (p->flags & BWF_RATE_HALF)
+        r /= 2;
+    if (p->heldItem == ITEM_CLEANSE_TAG || p->heldItem == ITEM_PURE_INCENSE)
+        r = rate * 2 / 3;
+    return min(r, 100);   // then 0x02010fb0: the Entralink's Encounter Power (none: unchanged)
+}
+
+static bool32 BwRateCheck(u32 rate)    // 0x021aa3fc
+{
+    rate = min(rate, 100);
+    if (sBwSteps.count == 0)
+        return FALSE;
+    if (sBwSteps.count == 1)
+        rate = 1;
+    return BwRand100() <= rate;
+}
+
+static u32 BwPickSlot(u32 method)      // 0x021a9de0 / 0x021a9e64 / 0x021a9e98
+{
+    static const u8 sLand[] = {20, 40, 50, 60, 70, 80, 85, 90, 94, 98, 99, 100};
+    static const u8 sSurf[] = {60, 90, 95, 99, 100};
+    static const u8 sFish[] = {40, 80, 95, 99, 100};
+    const u8 *t = method <= BW_M_SPECIAL ? sLand : (method <= BW_M_SPECIAL_SURF ? sSurf : sFish);
+    u32 r = BwRand100(), i;
+    for (i = 0; t[i] != 100 && r >= t[i]; i++)
+        ;
+    return i;
+}
+
+// 0x021a9c58: Magnet Pull / Static (0x021a9b68: a slot of that type), else the method's picker
+static u32 BwChooseSlot(const struct BwEncParam *p, const struct BwWildSlot *slots)
+{
+    u32 n = sBwMethodCount[p->method];
+    enum Type type = (p->flags & BWF_MAGNET) ? TYPE_STEEL : ((p->flags & BWF_STATIC) ? TYPE_ELECTRIC : TYPE_NONE);
+    if (type != TYPE_NONE)
+    {
+        u8 match[12];
+        u32 i, m = 0;
+        for (i = 0; i < n; i++)
+            if (slots[i].species != SPECIES_NONE
+             && (GetSpeciesType(slots[i].species, 0) == type || GetSpeciesType(slots[i].species, 1) == type))
+                match[m++] = i;
+        if (m != 0)
+            return match[BwRand100() % m];
+    }
+    return BwPickSlot(p->method);
+}
+
+static u8 BwSlotLevel(const struct BwEncParam *p, const struct BwWildSlot *slots, u32 slot)   // 0x021a9b00, 0x021a9be8
+{
+    s32 range = slots[slot].maxLevel - slots[slot].minLevel;
+    u32 level, i, best;
+    bool32 ranged = FALSE;
+    if (range < 0)
+        range = 0;
+    level = slots[slot].minLevel + BwRand100() % (range + 1);
+    if (!(p->flags & BWF_HUSTLE))
+        return level;
+    best = level;
+    for (i = 0; i < sBwMethodCount[p->method]; i++)
+    {
+        if (slots[i].minLevel != slots[i].maxLevel)
+            ranged = TRUE;
+        if (slots[i].species == slots[slot].species && slots[i].maxLevel > best)
+            best = slots[i].maxLevel;
+    }
+    if (level + 5 <= best && ranged)
+        return level + 5;
+    return best;
+}
+
+static bool32 BwLevelBlocked(const struct BwEncParam *p, u32 level)   // 0x021a996c
+{
+    if (p->flags & BWF_NO_REPEL)
+        return FALSE;
+    if ((p->flags & BWF_INTIM) && p->leadLevel >= level + 5)
+        return TRUE;
+    if (!(p->flags & BWF_FISH) && (p->flags & BWF_REPEL) && level < p->leadLevel)
+        return TRUE;
+    return FALSE;
+}
+
+// 0x021a954c / 0x021a9508: the battle's Pokémon into the enemy party; FALSE: none (all blocked)
+static bool32 BwGenerateMons(struct BwEncParam *p, const struct BwWildTable *t)
+{
+    static struct Pokemon sFirst;
+    const struct BwWildSlot *slots = &t->slots[sBwMethodSlot[p->method]];
+    u32 i, ok = 0;
+    for (i = 0; i < p->count; i++)
+    {
+        u32 slot = BwChooseSlot(p, slots);
+        u8 level = BwSlotLevel(p, slots, slot);
+        if (slots[slot].species == SPECIES_NONE)
+            continue;
+        if (!BwLevelBlocked(p, level))
+            ok++;
+        CreateWildMon(slots[slot].species, level);
+        if (i == 0 && p->count == 2)
+            sFirst = gParties[B_TRAINER_OPPONENT_A][0];
+    }
+    if (ok == 0)
+        return FALSE;
+    if (p->count == 2)
+    {
+        if (ok == 1)                    // 0x021aa056: one left: a single battle (the first one)
+        {
+            gParties[B_TRAINER_OPPONENT_A][0] = sFirst;
+            p->count = 1;
+        }
+        else
+        {
+            gParties[B_TRAINER_OPPONENT_A][1] = gParties[B_TRAINER_OPPONENT_A][0];
+            gParties[B_TRAINER_OPPONENT_A][0] = sFirst;
+        }
+    }
+    return TRUE;
+}
+
+// --- phenomena
+static void BwPhen_Clear(void)         // 0x021aafa0 (+ 0x021aaffc: its effect object)
+{
+    if (sBwPhen.spriteId != MAX_SPRITES && gSprites[sBwPhen.spriteId].inUse
+     && gSprites[sBwPhen.spriteId].callback == WaitFieldEffectSpriteAnim)
+        DestroySprite(&gSprites[sBwPhen.spriteId]);
+    sBwPhen.active = FALSE;
+    sBwPhen.spriteId = MAX_SPRITES;
+}
+
+// The phenomenon's effect: Black's own is a 3D effect object (0x021adaac) with its sound; ours are
+// our field effects, restarted while it lasts (src/field_control_avatar.c, every field frame).
+void BwWild_FieldUpdate(void)
+{
+    static const u8 sEffects[8] = {FLDEFF_SHAKING_GRASS, FLDEFF_SHAKING_LONG_GRASS, FLDEFF_SHAKING_GRASS, FLDEFF_SHAKING_GRASS,
+                                   FLDEFF_CAVE_DUST, FLDEFF_WATER_SURFACING, FLDEFF_WATER_SURFACING, FLDEFF_SAND_HOLE};
+    struct Sprite *s;
+    if (!sBwPhen.active)
+        return;
+    if (sBwPhen.map != BwCurrentMap())
+    {
+        sBwPhen.active = FALSE;         // 0x021aab74: another zone: it's gone
+        sBwPhen.spriteId = MAX_SPRITES;
+        return;
+    }
+    s = (sBwPhen.spriteId != MAX_SPRITES) ? &gSprites[sBwPhen.spriteId] : NULL;
+    if (s && s->inUse && s->callback == WaitFieldEffectSpriteAnim)
+        return;
+    gFieldEffectArguments[0] = sBwPhen.x;
+    gFieldEffectArguments[1] = sBwPhen.y;
+    gFieldEffectArguments[2] = 0xFF;
+    gFieldEffectArguments[3] = 2;
+    sBwPhen.spriteId = FieldEffectStart(sEffects[sBwPhen.kind & 7]);
+}
+
+u16 BwWild_PhenomenonItem(void)        // 0x021aab48, command 0xBC
+{
+    return sBwPhen.item;
+}
+
+static void BwPhen_TrySpawn(const struct BwWildTable *t)   // 0x021aa80c
+{
+    static const u8 sSteps[3] = {20, 20, 5}, sChance[3] = {10, 10, 15};      // 0x021d8e70
+    static const s8 sArea[5][4] = {{-5, 5, -5, 5}, {0, 5, -5, 5}, {-5, 0, -5, 5}, {-5, 5, -5, 0}, {-5, 5, 0, 5}};  // 0x021d8e76
+    s16 ox, oy, px, py, bx, by, lx, ly, x0, x1, y0, y1, x, y;
+    u8 cx[121], cy[121], ck[121];
+    u32 n = 0, cls = t->phenomenonClass <= 2 ? t->phenomenonClass : 0;
+    const s8 *a;
+
+    if (sBwPhen.active || !PW_HasBadge(REGION_UNOVA, 0) || BwRail_PlayerOnRail())
+        return;
+    if (sBwPhen.steps != 0xFFFFFFFF)
+        sBwPhen.steps++;
+    if (sBwPhen.steps < sSteps[cls])
+        return;
+    if (BwRand(1000) >= 10u * sChance[cls])
+    {
+        sBwPhen.steps = 0;          // 0x021aabec
+        return;
+    }
+    // 0x021aabf4: the player's 32 x 32 block of Black's matrix, and a part of the square around
+    BwScript_ZoneOrigin(&ox, &oy);
+    PlayerGetDestCoords(&px, &py);
+    px = px - MAP_OFFSET + ox;
+    py = py - MAP_OFFSET + oy;
+    bx = px & ~31, by = py & ~31, lx = px & 31, ly = py & 31;
+    a = sArea[cls == 2 ? 0 : 1 + BwRand(4)];
+    x0 = max(lx + a[0], 0), x1 = min(lx + a[1], 31), y0 = max(ly + a[2], 0), y1 = min(ly + a[3], 31);
+    for (y = y0; y <= y1; y++)                 // 0x021aacd4
+    {
+        for (x = x0; x <= x1; x++)
+        {
+            u8 k = BW_TILE_KIND(BwTileClassAt(bx + x - ox + MAP_OFFSET, by + y - oy + MAP_OFFSET));
+            if (k != BW_TILE_NO_KIND && n < ARRAY_COUNT(cx))
+            {
+                cx[n] = x, cy[n] = y, ck[n] = k;
+                n++;
+            }
+        }
+    }
+    if (n == 0)
+        return;
+    n = BwRand(n);                             // 0x021aae34
+    x = bx + cx[n] - ox + MAP_OFFSET;
+    y = by + cy[n] - oy + MAP_OFFSET;
+    PlayerGetDestCoords(&px, &py);
+    if (GetObjectEventIdByXY(x, y) != OBJECT_EVENTS_COUNT || (x == px && y == py))   // 0x021aaec0: no one there
+        return;
+    sBwPhen.active = TRUE;
+    sBwPhen.kind = ck[n];
+    sBwPhen.map = BwCurrentMap();
+    sBwPhen.x = x;
+    sBwPhen.y = y;
+    sBwPhen.steps = 0;
+    sBwPhen.spriteId = MAX_SPRITES;
+    BwWild_FieldUpdate();
+}
+
+static u16 BwPhen_Item(u32 kind)       // 0x021ab018 (dust cloud), 0x021ab070 (bridge shadow): Black's item ids
+{
+    static const u16 sStones[10] = {80, 81, 82, 83, 84, 85, 107, 108, 109, 110};   // 0x021d8e8a
+    u32 r = BwRand(1000);
+    if (kind == 7)
+        return r < 900 ? 565 + BwRand(600) / 100 : 571;     // the six wings, or a Pretty Wing
+    if (r < 100)
+        return sStones[BwRand(1000) / 100];
+    if (r < 950)
+        return 548 + BwRand(1700) / 100;                      // gems
+    return 229;                                               // Everstone
+}
+
+static bool32 BwStartBattle(struct BwEncParam *p, const struct BwWildTable *t, bool32 water)
+{
+    if (!BwGenerateMons(p, t))
+        return FALSE;
+    if (water)
+        gIsSurfingEncounter = TRUE;
+    BwSteps_Restart();                 // 0x021aa088
+    if (p->count == 2)
+        BattleSetup_StartDoubleWildBattle();
+    else
+        BattleSetup_StartWildBattle();
+    return TRUE;
+}
+
+static bool32 BwPhen_StepOn(const struct BwWildTable *t)    // 0x021aa944
+{
+    struct BwEncParam p;
+    s16 x, y;
+    u32 r, cls, method;
+
+    PlayerGetDestCoords(&x, &y);
+    if (!sBwPhen.active || sBwPhen.map != BwCurrentMap() || x != sBwPhen.x || y != sBwPhen.y)
+        return FALSE;
+    r = BwRand(1000);
+    if ((sBwPhen.kind == 7 && r >= 200) || (sBwPhen.kind == 4 && r >= 400))
+    {
+        sBwPhen.item = BwPhen_Item(sBwPhen.kind);
+        BwPhen_Clear();
+        ScriptContext_SetupScript(EventScript_BwPhenomenonItem);   // global script 10133
+        return TRUE;
+    }
+    // 0x021a9f40 mode 1 -> 0x021aa35c: on water the rippling-surf slots, else the special ones
+    cls = BW_TILE_CLASS(BwTileClassAt(x, y));
+    method = (cls == 3) ? BW_M_SPECIAL_SURF : BW_M_SPECIAL;
+    BwPhen_Clear();
+    if (t->rates[method] == 0)
+        return FALSE;
+    BwEncParam_Init(&p, method, 1);
+    return BwStartBattle(&p, t, cls == 3);
+}
+
+// Every step on Unova's grid (src/field_control_avatar.c CheckStandardWildEncounter; Black's
+// 0x0218a9b0 then 0x0218b208): a phenomenon there, a new one, then the wild check.
+bool8 BwWild_StepEncounter(void)
+{
+    const struct BwWildTable *t = BwWildCurrentTable();
+    struct BwEncParam p;
+    s16 x, y;
+    u32 method, rate;
+    u8 tile;
+
+    if (sWildEncountersDisabled == TRUE)
+        return FALSE;
+    if (t != NULL && !BwRail_PlayerOnRail())
+    {
+        if (BwPhen_StepOn(t))
+            return TRUE;
+        BwPhen_TrySpawn(t);
+    }
+    BwSteps_Update();                          // 0x021a9f68: before the table is looked at
+    if (t == NULL)
+        return FALSE;
+    PlayerGetDestCoords(&x, &y);
+    tile = BwRail_PlayerOnRail() ? 1 : BwTileClassAt(x, y);   // rails (src/bw_rail.c) ask on flag-4 tiles: grass
+    switch (BW_TILE_CLASS(tile))
+    {
+    case 1: method = BW_M_GRASS; break;
+    case 2: method = BW_M_DARK; break;
+    case 3: method = BW_M_SURF; break;
+    default: return FALSE;
+    }
+    rate = t->rates[method];                   // 0x021aa3e0
+    if (rate == 0)
+        return FALSE;
+    rate += BW_TILE_BONUS(tile);
+    BwEncParam_Init(&p, method, 0);
+    if (!BwRateCheck(BwModifyRate(&p, rate)))
+        return FALSE;
+    return BwStartBattle(&p, t, method == BW_M_SURF);
+}
+
+// Fishing (Black's one rod, 0x021aa180): on a rippling spot in front, always, from its slots; else a
+// bite if rand / 656 <= the fishing rate. The Pokémon is made now (Black's 0x021aa490); the bite's
+// battle starts with BwWild_FishingEncounter.
+bool8 BwWild_FishingBite(void)
+{
+    const struct BwWildTable *t = BwWildCurrentTable();
+    struct BwEncParam p;
+    s16 x, y;
+    bool32 ripple;
+    u32 method;
+
+    if (t == NULL)
+        return FALSE;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    ripple = sBwPhen.active && sBwPhen.map == BwCurrentMap() && x == sBwPhen.x && y == sBwPhen.y;   // 0x021aa900
+    method = ripple ? BW_M_SPECIAL_FISH : BW_M_FISH;
+    if (t->rates[method] == 0)
+        return FALSE;
+    BwEncParam_Init(&p, method, ripple ? 1 : 0);
+    if (!ripple && BwRand100() > BwModifyRate(&p, t->rates[method]))
+        return FALSE;
+    if (!BwGenerateMons(&p, t))
+        return FALSE;
+    if (ripple)
+        BwPhen_Clear();
+    return TRUE;
+}
+
+void BwWild_FishingEncounter(void)
+{
+    gIsFishingEncounter = TRUE;
+    IncrementGameStat(GAME_STAT_FISHING_ENCOUNTERS);
+    SetPokemonAnglerSpecies(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES));
+    BattleSetup_StartWildBattle();
+}
+
+#ifdef __EMSCRIPTEN__
+// The test harness (["call", "Web_DebugBwWild", n]): 1 log the table, the tile and the counters;
+// 2 the first badge and a phenomenon now (as a spawn would place it); 3 the step counter past 1
+extern void emscripten_log(int flags, const char *format, ...);
+__attribute__((used)) void Web_DebugBwWild(int what)
+{
+    const struct BwWildTable *t = BwWildCurrentTable();
+    s16 x, y;
+    u32 i;
+    PlayerGetDestCoords(&x, &y);
+    if (what == 2 && t != NULL)
+    {
+        FlagSet(FLAG_UNOVA_BADGE01_GET);
+        for (i = 0; i < 2000 && !sBwPhen.active; i++)
+        {
+            sBwPhen.steps = 100;
+            BwPhen_TrySpawn(t);
+        }
+    }
+    if (what == 3)
+        sBwSteps.moved = TRUE, sBwSteps.count = 5;
+    if (what == 4 && BW_TILE_KIND(BwTileClassAt(x, y - 1)) != BW_TILE_NO_KIND)   // one on the tile north
+    {
+        FlagSet(FLAG_UNOVA_BADGE01_GET);
+        sBwPhen.active = TRUE, sBwPhen.kind = BW_TILE_KIND(BwTileClassAt(x, y - 1));
+        sBwPhen.map = BwCurrentMap(), sBwPhen.x = x, sBwPhen.y = y - 1, sBwPhen.spriteId = MAX_SPRITES;
+    }
+    emscripten_log(1, "[bwwild] map %04X table %d class %d rates %d %d %d %d %d %d %d | at %d,%d tile %02X | steps %d moved %d | phen %d kind %d at %d,%d item %d",
+                   BwCurrentMap(), t ? (int)(t - sBwWildTables) : -1, t ? t->phenomenonClass : -1,
+                   t ? t->rates[0] : 0, t ? t->rates[1] : 0, t ? t->rates[2] : 0, t ? t->rates[3] : 0,
+                   t ? t->rates[4] : 0, t ? t->rates[5] : 0, t ? t->rates[6] : 0,
+                   x, y, BwTileClassAt(x, y), sBwSteps.count, sBwSteps.moved,
+                   sBwPhen.active, sBwPhen.kind, sBwPhen.x, sBwPhen.y, sBwPhen.item);
+}
+#endif

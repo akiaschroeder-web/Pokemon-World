@@ -105,7 +105,7 @@
       "x": 8,
       "y": 3,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_BridgeGate_Z369_EventScript_Sign0"
     }
   ]
