@@ -71,6 +71,74 @@
 typedef u16 (*SpecialFunc)(void);
 typedef void (*NativeFunc)(struct ScriptContext *ctx);
 
+// Pokémon World: natives that event scripts `callnative` but that take no arguments. The GBA
+// ignores the extra argument; WebAssembly traps on the mismatched call ("function signature
+// mismatch"), e.g. Mr. Pokémon's heal (Common_EventScript_OutOfCenterPartyHeal ->
+// UpdateFollowingPokemon). ScrCmd_callnative calls these through their own type. The list is every
+// event-script callnative target defined as (void) (found by grepping data/ against src/).
+void UpdateFollowingPokemon(void);
+void RemoveFollowingPokemon(void);
+void BattleSetup_StartMultiBattle(void);
+void ShowBattleFrontierCaughtBannedSpecies(void);
+void SetFollowerNPCSurfSpriteAfterDive(void);
+void Script_UpdateDowseState(void);
+void Script_ToggleFakeRtc(void);
+void Script_ResumeFakeRtc(void);
+void Script_PauseFakeRtc(void);
+void Script_IncreaseDifficulty(void);
+void Script_GetDifficulty(void);
+void Script_GetChosenMonOffensiveIVs(void);
+void Script_GetChosenMonOffensiveEVs(void);
+void Script_GetChosenMonDefensiveIVs(void);
+void Script_GetChosenMonDefensiveEVs(void);
+void Script_DecreaseDifficulty(void);
+void Script_ClearDowsingColor(void);
+void LoadPlayerParty(void);
+void HideNPCFollower(void);
+void HandleSprayMenuChoice(void);
+void GetItemBallIdAndAmountFromTemplate(void);
+void FollowerNPC_WarpSetEnd(void);
+void EndORASDowsing(void);
+void DrawSprayMenu(void);
+void DoBrailleDigEffect(void);
+void DebugNative_Party_SetPokerus(void);
+void DebugNative_Party_SetFriendship(void);
+void DebugNative_GetAbilityNames(void);
+void CreateTrainerPartyForPlayer(void);
+bool32 AreMultiPartiesFullTeams(void);
+
+static void (*const sVoidNatives[])(void) =
+{
+    UpdateFollowingPokemon, RemoveFollowingPokemon, BattleSetup_StartMultiBattle,
+    ShowBattleFrontierCaughtBannedSpecies, SetFollowerNPCSurfSpriteAfterDive, Script_UpdateDowseState,
+    Script_ToggleFakeRtc, Script_ResumeFakeRtc, Script_PauseFakeRtc, Script_IncreaseDifficulty,
+    Script_GetDifficulty, Script_GetChosenMonOffensiveIVs, Script_GetChosenMonOffensiveEVs,
+    Script_GetChosenMonDefensiveIVs, Script_GetChosenMonDefensiveEVs, Script_DecreaseDifficulty,
+    Script_ClearDowsingColor, LoadPlayerParty, HideNPCFollower, HandleSprayMenuChoice,
+    GetItemBallIdAndAmountFromTemplate, FollowerNPC_WarpSetEnd, EndORASDowsing, DrawSprayMenu,
+    DoBrailleDigEffect, DebugNative_Party_SetPokerus, DebugNative_Party_SetFriendship,
+    DebugNative_GetAbilityNames, CreateTrainerPartyForPlayer,
+};
+
+static bool32 CallVoidNative(NativeFunc func)
+{
+    u32 i;
+    if ((void *)func == (void *)AreMultiPartiesFullTeams)
+    {
+        AreMultiPartiesFullTeams();
+        return TRUE;
+    }
+    for (i = 0; i < ARRAY_COUNT(sVoidNatives); i++)
+    {
+        if ((void *)func == (void *)sVoidNatives[i])
+        {
+            sVoidNatives[i]();
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 EWRAM_DATA const u8 *gRamScriptRetAddr = NULL;
 static EWRAM_DATA u32 sAddressOffset = 0; // For relative addressing in vgoto etc., used by saved scripts (e.g. Mystery Event)
 static EWRAM_DATA u16 sPauseCounter = 0;
@@ -168,7 +236,8 @@ bool8 ScrCmd_callnative(struct ScriptContext *ctx)
     Script_CheckEffectInstrumentedCallNative(func);
 
     ctx->waitAfterCallNative = FALSE;
-    func(ctx);
+    if (!CallVoidNative(func))
+        func(ctx);
     return ctx->waitAfterCallNative;
 }
 

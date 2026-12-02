@@ -1288,4 +1288,9 @@ extern bool32 gCountAllocs;
 extern s32 gSpriteAllocs;
 #endif // TESTING
 
+// Pokémon World: TRUE in FireRed's Kanto (or in a FireRed build). FireRed's battle rules (Oak's
+// first battle, the old man's catching demonstration, the Safari Zone's rocks and bait) follow the
+// region at run time, as this build is Emerald's (src/sinnoh_specials.c).
+bool32 IsFrlgRegion(void);
+
 #endif // GUARD_GLOBAL_H

@@ -314,8 +314,15 @@ void SinnohCountAllMons(void)
 
 // Proyecto Sinnoh: demostración de captura de la Ruta 202 (Dawn o Lucas atrapan un Bidoof).
 // Se usa la batalla de Wally de Esmeralda con el sprite de espaldas del acompañante.
+bool32 IsFrlgRegion(void)
+{
+    return IS_FRLG || GetCurrentMusicStyle() == MUSIC_STYLE_FRLG;
+}
+
 enum TrainerPicID SinnohTutorialBackPic(void)
 {
+    if (IsFrlgRegion())
+        return TRAINER_PIC_OLD_MAN;   // FireRed's catching demonstration in Viridian City
     // Pokémon World: Sinnoh's catching tutorial uses Lucas/Dawn, Unova's Professor Juniper (Pokémon
     // Black's capture demonstration, BW script command 0x17D); Hoenn's keeps Wally.
     if (GetCurrentRegion() == REGION_UNOVA)
@@ -328,6 +335,8 @@ enum TrainerPicID SinnohTutorialBackPic(void)
 // Who the catching tutorial's messages name ("... used a Poké Ball!")
 const u8 *CatchTutorialTrainerName(void)
 {
+    if (IsFrlgRegion())
+        return COMPOUND_STRING("The old man");
     if (GetCurrentRegion() == REGION_UNOVA)
         return COMPOUND_STRING("Professor Juniper");    // Black's demonstration (a/0/0/2 file 20)
     if (GetCurrentRegion() == REGION_SINNOH)

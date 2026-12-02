@@ -27,7 +27,7 @@ static void ClearBattleBgCntBaseBlocks(void);
 static void CreateCaughtMonSprite(void);
 
 // Pokémon World: the region's tutorial trainer (Wally, Lucas/Dawn, Professor Juniper)
-#define CATCH_TUTORIAL_TRAINER_PIC (IS_FRLG ? TRAINER_PIC_OLD_MAN : SinnohTutorialBackPic())
+#define CATCH_TUTORIAL_TRAINER_PIC (IsFrlgRegion() ? TRAINER_PIC_OLD_MAN : SinnohTutorialBackPic())
 
 void ReshowBattleScreenDummy(void)
 {
