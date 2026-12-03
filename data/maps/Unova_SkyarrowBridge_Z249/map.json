@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA_SKYARROW_BRIDGE_Z249",
   "name": "Unova_SkyarrowBridge_Z249",
   "layout": "LAYOUT_UNOVA_SKYARROW_BRIDGE_Z249",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_H_01",
   "region_map_section": "MAPSEC_UNOVA_SKYARROW_BRIDGE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

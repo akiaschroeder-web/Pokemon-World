@@ -424,6 +424,9 @@ void CameraUpdateNoObjectRefresh(void)
 // Pokémon World: Black's rails (src/bw_rail.c). On a rail the player moves off the tile grid, so the
 // camera follows it pixel by pixel. Its pixel position is kept the way the tile moves below keep it:
 // pos * 16 + x, less a tile while x > 0 (the move onto pos already made), plus one while x < 0.
+void UpdateObjectEventCoordsForCameraUpdate(void);  // src/event_object_movement.c
+void RemoveObjectEventsOutsideView(void);
+
 void MoveFieldCameraByPixels(s32 dx, s32 dy)
 {
     s32 ax = gSaveBlock1Ptr->pos.x * 16 + gFieldCamera.x - (gFieldCamera.x > 0 ? 16 : 0) + (gFieldCamera.x < 0 ? 16 : 0) + dx;
@@ -434,7 +437,7 @@ void MoveFieldCameraByPixels(s32 dx, s32 dy)
     {
         // a jump (the field set up anew somewhere else): move there and draw the whole view
         CameraMove(mx, my);
-        UpdateObjectEventsForCameraUpdate(mx, my);
+        UpdateObjectEventCoordsForCameraUpdate();
         DrawWholeMapView();
         mx = my = 0;
     }
@@ -442,7 +445,7 @@ void MoveFieldCameraByPixels(s32 dx, s32 dy)
     {
         s32 sx = mx > 0 ? 1 : mx < 0 ? -1 : 0, sy = my > 0 ? 1 : my < 0 ? -1 : 0;
         CameraMove(sx, sy);
-        UpdateObjectEventsForCameraUpdate(sx, sy);
+        UpdateObjectEventCoordsForCameraUpdate();
         AddCameraTileOffset(&sFieldCameraOffset, sx * 2, sy * 2);
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, sx * 2, sy * 2);
         mx -= sx;
@@ -453,6 +456,10 @@ void MoveFieldCameraByPixels(s32 dx, s32 dy)
     AddCameraPixelOffset(&sFieldCameraOffset, dx, dy);
     gTotalCameraPixelOffsetX -= dx;
     gTotalCameraPixelOffsetY -= dy;
+    // the people coming into view, once the camera's tile, pixels and total offset agree: spawned in the
+    // middle (the new tile with the old total offset) they were put a tile off (SetSpritePosToMapCoords)
+    TrySpawnObjectEvents(0, 0);
+    RemoveObjectEventsOutsideView();
 }
 
 void CameraUpdate(void)

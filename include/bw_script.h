@@ -7,8 +7,10 @@ struct ScriptContext;
 void Script_BwScript(struct ScriptContext *ctx);   // bwscript <zone>, <script id>
 void Script_BwScriptInit(struct ScriptContext *ctx);
 void Script_BwFieldScript(struct ScriptContext *ctx);   // bwscript_field <script id>: in the zone you are in
+void Script_BwScriptReload(struct ScriptContext *ctx);   // bwscript_reload: a zone's init tag 3 (not on entering it)
 void BwScript_OnEnterMap(void);
-void BwScript_OnLoadMap(void);                     // the map grid is loaded: moved warps (0x1EB) take their tiles
+void BwScript_OnResumeMap(void);                   // after the map's on-resume script (Script_BwScriptReload)
+void BwScript_OnLoadMap(void);                    // the map grid is loaded: moved warps (0x1EB) take their tiles
 extern bool8 gBwCameraTransition;  // walking over a map connection (the objects stay), not a warp
 extern bool8 gBwIntroDemoPending;   // a new Unova game: fly over Nuvema Town first
 extern bool8 gBwRefTrace;           // the harness: log every command for comparison with real Black
@@ -29,9 +31,14 @@ struct ObjectEvent;
 struct Sprite;
 void BwScript_MovementHook(struct ObjectEvent *obj, struct Sprite *sprite);   // MOVEMENT_ACTION_BW_HOOK
 void BwScript_GimmickFrame(void);                  // every overworld frame: the zone gimmicks' 3D models (src/bw_cmds_b.inc)
+bool32 BwScript_GimmickTalk(void);                 // A on the field: a zone gimmick's event (Nimbasa's carts); TRUE: started
+bool32 BwScript_GimmickPlayerPos(s32 *pos);        // a gimmick carries the player (Nimbasa's ride): where (fx32 world)
+bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y);   // a gimmick lifts a sprite (Driftveil): its height
 // Black's global trainer scripts (src/bw_cmds_a.inc)
 const u8 *BwScript_TrainerTalkScript(u8 objectEventId, const u8 *script);   // talking to a Unova trainer
 s32 BwScript_TrainerEye(void);                     // Black's trainer sight; -1: not Unova
+bool32 BwScript_RuinsStep(void);                   // a step in Unova: the Abyssal Ruins' step scripts; TRUE: one started
+bool32 BwScript_PlayerLiftY(s32 *dy);              // PlayerMoveToYAsync / the dive: the player's height offset now (fx32; not drawn yet)
 void Script_BwTrainerTalk(struct ScriptContext *ctx);
 void Script_BwTrainerEye(struct ScriptContext *ctx);
 

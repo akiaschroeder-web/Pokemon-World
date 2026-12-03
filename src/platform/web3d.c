@@ -155,7 +155,7 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
     s32 y = 0;
     if (sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
         mark |= WEB3D_SPRITE_PLAYER << 1;
-    if (BwRail_SpriteWorldY(sprite, &y))
+    if (BwRail_SpriteWorldY(sprite, &y) || BwScript_GimmickSpriteWorldY(sprite, &y))
         mark |= WEB3D_SPRITE_HEIGHT << 1;
     for (i = firstOam; i < endOam && i < 128; i++)
     {
@@ -560,6 +560,8 @@ static void BwCamPlayerPos(void)
     // a tile further south)
     s32 z = sScene.cameraY - 7 * 16 + (s32)sScene.chunkY * 512 + 80;
     double h;
+    if (BwScript_GimmickPlayerPos(sBwCam.player))
+        return;    // a gimmick carries the player (Nimbasa's ride: Black puts the player there, 0x021a3044)
     sBwCam.railOn = BwRail_PlayerWorldPos(sBwCam.railPos);
     if (sBwCam.railOn)
     {
@@ -573,6 +575,12 @@ static void BwCamPlayerPos(void)
     sBwCam.player[0] = x << 12;
     sBwCam.player[1] = (s32)lround(h * 4096);
     sBwCam.player[2] = z << 12;
+    {
+        // on a gimmick that lifts the player (Driftveil's lifts and elevators): at its height
+        s32 y;
+        if (BwScript_GimmickSpriteWorldY(&gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId], &y))
+            sBwCam.player[1] = y;
+    }
 }
 
 // ---- piece "Black's rail system": the field camera's modes and the rail camera's setters ------
@@ -644,6 +652,28 @@ void Web3D_RailCamSetOffset(const s32 *off)     // 0x0218ecd4
 void Web3D_RailCameraTraceReset(void)           // 0x0218f05c
 {
     BwCamTraceReset();
+}
+
+// the zone gimmicks (src/bw_cmds_b.inc): the height lag drained (0x0218f0a8) and whether it still
+// runs (0x0218f0e8); the look-at offset's height (0x0218ecc4 / 0x0218ecd4, Driftveil's jolts)
+void Web3D_CameraTraceStop(void)
+{
+    BwCamTraceStop();
+}
+
+bool32 Web3D_CameraTraceOn(void)
+{
+    return sBwCam.traceOn;
+}
+
+void Web3D_CameraOffsetAddY(s32 dy)
+{
+    sBwCam.cur.offset[1] += dy;
+}
+
+bool32 Web3D_CameraFollows(void)
+{
+    return sBwCam.follows;
 }
 
 // leaving the rail (0x021a7258 mode 0): back to mode 0 and the zone's camera (0x0218e160)

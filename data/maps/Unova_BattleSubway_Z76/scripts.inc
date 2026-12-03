@@ -2,11 +2,15 @@
 Unova_BattleSubway_Z76_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Unova_BattleSubway_Z76_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Unova_BattleSubway_Z76_OnFrameTable
+	map_script MAP_SCRIPT_ON_RESUME, Unova_BattleSubway_Z76_OnResume
 	.byte 0
 
 Unova_BattleSubway_Z76_OnTransition:
 	call Unova_BattleSubway_Z76_OnLoad_1
-	call Unova_BattleSubway_Z76_OnLoad_2
+	end
+
+Unova_BattleSubway_Z76_OnResume:
+	call Unova_BattleSubway_Z76_OnReload_2
 	end
 
 Unova_BattleSubway_Z76_OnFrameTable:
@@ -33,8 +37,8 @@ Unova_BattleSubway_Z76_OnLoad_1:
 	bwscript_init 76, 1
 	return
 
-Unova_BattleSubway_Z76_OnLoad_2:
-	bwscript_init 76, 2
+Unova_BattleSubway_Z76_OnReload_2:
+	bwscript_reload 76, 2
 	return
 
 Unova_BattleSubway_Z76_OnFrame_6::

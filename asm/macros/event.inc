@@ -294,6 +294,14 @@
 	.2byte \scrid
 	.endm
 
+	@ The same for a zone's init scripts of tag 3: on resume, not right after entering the map
+	.macro bwscript_reload zone:req, scrid:req
+	.byte SCR_OP_CALLNATIVE
+	.4byte Script_BwScriptReload
+	.2byte \zone
+	.2byte \scrid
+	.endm
+
 	.macro callnative func:req, requests_effects=0, waitstate=0
 	.byte SCR_OP_CALLNATIVE
 	.if \requests_effects == 0

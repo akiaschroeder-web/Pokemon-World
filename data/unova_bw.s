@@ -3590,9 +3590,9 @@ gBwScript_898:
 	.incbin "data/unova/scripts/898.bin"
 	.align 2
 gBwText_0_0:
-	.string "Hi! I am a humble Maid!\pMy master has a big heart to match his\nbig belly. He's a gourmet!\pSo I am looking for ingredients that\nwill make his heart jump for joy!$"
+	.string "Hi! I am a humble Maid!\pMy master has a big heart to match his\nbig belly. He's a gourmet!\pSo I am looking for ingredients that\nwill make his heart jump for joy!\p$"
 gBwText_0_1:
-	.string "Sniff, sniff... Sniff, sniff...\pOh, that aroma! It smells so gourmet!\pDo you have a wonderful ingredient in\nyour Bag?\lWould you consider selling it to me?$"
+	.string "Sniff, sniff... Sniff, sniff...\pOh, that aroma! It smells so gourmet!\pDo you have a wonderful ingredient in\nyour Bag?\lWould you consider selling it to me?\p$"
 gBwText_0_2:
 	.string "Oh, it smells so good!\pThat {STR_VAR_1} of yours is a very\nrare ingredient indeed!\pWould you take ${STR_VAR_2} for it?$"
 gBwText_0_3:
@@ -3606,9 +3606,9 @@ gBwText_0_6:
 gBwText_0_7:
 	.string "Sniff, sniff... Sniff, sniff...\pWell, I don't smell anything interesting\nin your Bag.\pBut if you find a gourmet ingredient,\nplease let me know!$"
 gBwText_0_8:
-	.string "Ore, ore, ore...\nOres that I adore!\pAh, this is where you should laugh...\pAnyway... I will pay you well for\nrare ores.\pAnd not just ores! Stones, gems,\nshards...anything mineral! I love it all!$"
+	.string "Ore, ore, ore...\nOres that I adore!\pAh, this is where you should laugh...\pAnyway... I will pay you well for\nrare ores.\pAnd not just ores! Stones, gems,\nshards...anything mineral! I love it all!\p$"
 gBwText_0_9:
-	.string "Don't you have an adorable ore\nthat shakes my core?$"
+	.string "Don't you have an adorable ore\nthat shakes my core?\p$"
 gBwText_0_10:
 	.string "Oh, I do adore the ores!\pThat {STR_VAR_1}, it's shaking me!\nWill you sell it for ${STR_VAR_2}?$"
 gBwText_0_11:
@@ -3622,9 +3622,9 @@ gBwText_0_14:
 gBwText_0_15:
 	.string "Don't you have an adorable ore\nthat shakes my core?\pHmmmm. You don't seem to have it.\nCome back again.$"
 gBwText_0_16:
-	.string "As you can see,\nI am an ultrarich billionaire!\pAnd as you can see,\nmy hobby is to collect rare items!\pIn fact, this outfit is ultra expensive\nand rare.\lCan you see it? Can you?$"
+	.string "As you can see,\nI am an ultrarich billionaire!\pAnd as you can see,\nmy hobby is to collect rare items!\pIn fact, this outfit is ultra expensive\nand rare.\lCan you see it? Can you?\p$"
 gBwText_0_17:
-	.string "There's something that this billionaire\nwants to get his hands on, even if it\lmeans spending a lot of money.\pDo you have such a rare item?\nDo you?$"
+	.string "There's something that this billionaire\nwants to get his hands on, even if it\lmeans spending a lot of money.\pDo you have such a rare item?\nDo you?\p$"
 gBwText_0_18:
 	.string "That {STR_VAR_1}!! Will you sell it to me\nfor ${STR_VAR_2}? Will you?$"
 gBwText_0_19:
@@ -3640,9 +3640,9 @@ gBwText_0_23:
 gBwText_0_24:
 	.string "There's something that this billionaire\nwants to get his hands on, even if it\lmeans spending a lot of money.\pDo you have such a rare item?\nDo you?\pGrrr! You don't have a rare item,\ndo you?$"
 gBwText_0_25:
-	.string "Hey, check it out. I've got a sweet deal\nfor ya!\pYou know how Pokémon like to hide\nbehind stones or rocks, yeah?\pSometimes they hide cool stuff, too.\pIf you find something cool behind a\nrock, you should bring it to me.\pI'll make it worth your while.$"
+	.string "Hey, check it out. I've got a sweet deal\nfor ya!\pYou know how Pokémon like to hide\nbehind stones or rocks, yeah?\pSometimes they hide cool stuff, too.\pIf you find something cool behind a\nrock, you should bring it to me.\pI'll make it worth your while.\p$"
 gBwText_0_26:
-	.string "What's up?\nDid you find something cool for me?$"
+	.string "What's up?\nDid you find something cool for me?\p$"
 gBwText_0_27:
 	.string "Hey, nice! Let me check out\nthat {STR_VAR_1}...\pI'll give you ${STR_VAR_2} for it.\nWhaddaya say?$"
 gBwText_0_28:
@@ -3697,7 +3697,7 @@ gBwTextCount_0:
 gBwText_2_0:
 	.string "$"
 gBwText_2_1:
-	.string "Leo: Check me out! The excitement\nof the big city has made me stronger!$"
+	.string "Leo: Check me out! The excitement\nof the big city has made me stronger!\p$"
 gBwText_2_2:
 	.string "Looks like I wasn't wound up enough...\nI need a little more urban atmosphere.$"
 gBwText_2_3:
@@ -3705,7 +3705,7 @@ gBwText_2_3:
 gBwText_2_4:
 	.string "Living in a fast-paced environment\nhelps with a person's growth.\lThis city is a model for those words.$"
 gBwText_2_5:
-	.string "Silvia: My glasses have locked onto you!\nLet's have a Pokémon battle!$"
+	.string "Silvia: My glasses have locked onto you!\nLet's have a Pokémon battle!\p$"
 gBwText_2_6:
 	.string "Th-there's a crack in my glasses.\nThat was a smashing battle!$"
 gBwText_2_7:
@@ -3713,7 +3713,7 @@ gBwText_2_7:
 gBwText_2_8:
 	.string "All the buildings reflected in my\nglasses are dazzling enough to make me\ldizzy!$"
 gBwText_2_9:
-	.string "Dave: Hey! You've got it goin' on!\nLet's get a Pokémon battle goin'\lto see who's got it goin' on the most!$"
+	.string "Dave: Hey! You've got it goin' on!\nLet's get a Pokémon battle goin'\lto see who's got it goin' on the most!\p$"
 gBwText_2_10:
 	.string "No one's got it goin' on more than you!\nYou can hang out with all the tough\lguys!$"
 gBwText_2_11:
@@ -3721,7 +3721,7 @@ gBwText_2_11:
 gBwText_2_12:
 	.string "This city is big and tough, just like me!\nWhat do you think of me now? I've got\lit goin' on as much as it will go! Right?$"
 gBwText_2_13:
-	.string "Britney: Hey there! You over thataway!\nHave a Pokémon battle with me!\pBring heaps of cute Pokémon, OK?$"
+	.string "Britney: Hey there! You over thataway!\nHave a Pokémon battle with me!\pBring heaps of cute Pokémon, OK?\p$"
 gBwText_2_14:
 	.string "Whoa, what was that?!\pYou are way strong!\nThere's no chance I'm keepin' up!$"
 gBwText_2_15:
@@ -3729,7 +3729,7 @@ gBwText_2_15:
 gBwText_2_16:
 	.string "I have to try somethin' awful to keep\nup with city life! But I still enjoy it a\lbit.$"
 gBwText_2_17:
-	.string "Robbie: In Black City, my groove's\ngetting into a groove! And in battle,\lI'll never lose!$"
+	.string "Robbie: In Black City, my groove's\ngetting into a groove! And in battle,\lI'll never lose!\p$"
 gBwText_2_18:
 	.string "Ooh, now I'm grooveless.\nBut I'll get my groove back, so\llet's battle again sometime!$"
 gBwText_2_19:
@@ -3737,7 +3737,7 @@ gBwText_2_19:
 gBwText_2_20:
 	.string "Developing and developing.\nBlack City changes every day!\lI love that about this place!$"
 gBwText_2_21:
-	.string "Miki: Hello!\nI'm a fan of sudden beginnings!\pLet's get right to the Pokémon battle!$"
+	.string "Miki: Hello!\nI'm a fan of sudden beginnings!\pLet's get right to the Pokémon battle!\p$"
 gBwText_2_22:
 	.string "Oh, gosh. I already lost?\nSudden endings, I'm not such a fan of!$"
 gBwText_2_23:
@@ -3745,7 +3745,7 @@ gBwText_2_23:
 gBwText_2_24:
 	.string "I was worried, since I'm a little laid\nback and do things at my own speed,\lthat Black City and I aren't a good fit.\pBut it'll work out, and it's fun here!$"
 gBwText_2_25:
-	.string "Ryder: Hyah! Hello!\nI want to test my strength against you!\lThat's OK, right?$"
+	.string "Ryder: Hyah! Hello!\nI want to test my strength against you!\lThat's OK, right?\p$"
 gBwText_2_26:
 	.string "Huh... So that's how much I've improved.\pThanks! Battling with you\nhas given me a goal!$"
 gBwText_2_27:
@@ -3753,7 +3753,7 @@ gBwText_2_27:
 gBwText_2_28:
 	.string "Hyah! Hyah! Hyah!!\pSince strong people gather here, it's\nthe optimal place for a test of\lstrength!$"
 gBwText_2_29:
-	.string "Karenna: Faster! Faster! I'm ready\nto go! Please spar with me!$"
+	.string "Karenna: Faster! Faster! I'm ready\nto go! Please spar with me!\p$"
 gBwText_2_30:
 	.string "Thank you very much! I still haven't\ntrained enough. I need to be faster!$"
 gBwText_2_31:
@@ -3761,7 +3761,7 @@ gBwText_2_31:
 gBwText_2_32:
 	.string "There is a lot to learn from battles!\nI want to battle more and more!$"
 gBwText_2_33:
-	.string "Doug: Hello, hello! Nice to work with you!\pHow about a Pokémon battle to\ncelebrate our new acquaintance?$"
+	.string "Doug: Hello, hello! Nice to work with you!\pHow about a Pokémon battle to\ncelebrate our new acquaintance?\p$"
 gBwText_2_34:
 	.string "Hey! You must be Unova's best!$"
 gBwText_2_35:
@@ -3769,7 +3769,7 @@ gBwText_2_35:
 gBwText_2_36:
 	.string "Black City is full of hustle and bustle!\nI'm sure my work will progress here!$"
 gBwText_2_37:
-	.string "Vincent: You don't really think you can\nbeat me, Black City's Ace Trainer?$"
+	.string "Vincent: You don't really think you can\nbeat me, Black City's Ace Trainer?\p$"
 gBwText_2_38:
 	.string "An Ace Trainer like me, losing?!\nThis doesn't count! It just doesn't!$"
 gBwText_2_39:
@@ -3777,7 +3777,7 @@ gBwText_2_39:
 gBwText_2_40:
 	.string "The awesomeness of this city\nspices up my life!$"
 gBwText_2_41:
-	.string "Marie: Take deep, deep breaths before\nbattle. When your mind is clear,\lthe battle can begin!$"
+	.string "Marie: Take deep, deep breaths before\nbattle. When your mind is clear,\lthe battle can begin!\p$"
 gBwText_2_42:
 	.string "I overthought things, and I lost...\pSometimes just acting on instinct\nmight be better.$"
 gBwText_2_43:
@@ -3785,7 +3785,7 @@ gBwText_2_43:
 gBwText_2_44:
 	.string "Black City is really exciting, and\nthere's always so much going on. It\lgives me lots of ideas!$"
 gBwText_2_45:
-	.string "Lena: Since I started my journey as a\nPokémon Trainer, I haven't lost\lmany battles.\pCan you make me lose?$"
+	.string "Lena: Since I started my journey as a\nPokémon Trainer, I haven't lost\lmany battles.\pCan you make me lose?\p$"
 gBwText_2_46:
 	.string "Oh. I really lost, didn't I...?\nIt's strange. I'm usually calm, but now\lI'm a little frustrated.$"
 gBwText_2_47:
@@ -3793,7 +3793,7 @@ gBwText_2_47:
 gBwText_2_48:
 	.string "People build buildings because\nthey fear the power of nature.\lThat's why I feel so calm here...$"
 gBwText_2_49:
-	.string "Carlos: Oh! Hello!\pWe must've met here because of fate!\nLet's have a Pokémon battle!$"
+	.string "Carlos: Oh! Hello!\pWe must've met here because of fate!\nLet's have a Pokémon battle!\p$"
 gBwText_2_50:
 	.string "Black City battles really\nmake a person excited, huh?$"
 gBwText_2_51:
@@ -3801,7 +3801,7 @@ gBwText_2_51:
 gBwText_2_52:
 	.string "Black City has so much to see.\nI never get tired of it!$"
 gBwText_2_53:
-	.string "Molly: If you look at everything while\nwalking, you make eye contact with\lvarious Trainers.\pWhich Pokémon will you use, Trainer who\nmet my gaze?$"
+	.string "Molly: If you look at everything while\nwalking, you make eye contact with\lvarious Trainers.\pWhich Pokémon will you use, Trainer who\nmet my gaze?\p$"
 gBwText_2_54:
 	.string "When you don't feel confident,\nlower your eyes as you walk.\lThat is a bit of wisdom.$"
 gBwText_2_55:
@@ -3809,7 +3809,7 @@ gBwText_2_55:
 gBwText_2_56:
 	.string "Black City always feels like it is going\nforward. It's really cool, isn't it?$"
 gBwText_2_57:
-	.string "Frederic: Oh! Have a look at this!\pMy Pokémon is saying it wants to battle\nwith yours!$"
+	.string "Frederic: Oh! Have a look at this!\pMy Pokémon is saying it wants to battle\nwith yours!\p$"
 gBwText_2_58:
 	.string "My Pokémon is saying that was\na good battle.\pDon't you think my Pokémon\nis truly well mannered?$"
 gBwText_2_59:
@@ -3817,7 +3817,7 @@ gBwText_2_59:
 gBwText_2_60:
 	.string "This is definitely the best place for\nme.\pThe constant change and development\nreally put me in high spirits.$"
 gBwText_2_61:
-	.string "Lynette: How do you do?\pWould you please let me see\nif you are strong or not?$"
+	.string "Lynette: How do you do?\pWould you please let me see\nif you are strong or not?\p$"
 gBwText_2_62:
 	.string "Ah, you are a strong person!\nI can feel it in my heart.$"
 gBwText_2_63:
@@ -3825,7 +3825,7 @@ gBwText_2_63:
 gBwText_2_64:
 	.string "There are many strong people in this\ncity, so I never get bored!\pI want to meet more and more\nstrong people!$"
 gBwText_2_65:
-	.string "Pierce: Phew! What a thrilling lifestyle!\pWant to taste the thrill with\na Pokémon battle?$"
+	.string "Pierce: Phew! What a thrilling lifestyle!\pWant to taste the thrill with\na Pokémon battle?\p$"
 gBwText_2_66:
 	.string "That felt like being on the edge!\nIt was thrilling and fun!$"
 gBwText_2_67:
@@ -3833,7 +3833,7 @@ gBwText_2_67:
 gBwText_2_68:
 	.string "Black City is great. It has culture,\nand you can live comfortably.\pI think when you're picking a place\nto live, living comfortably is important!$"
 gBwText_2_69:
-	.string "Gene: I can't remember how many\nPokémon I've encountered...\pWhy don't you test your powers\nagainst someone like me?$"
+	.string "Gene: I can't remember how many\nPokémon I've encountered...\pWhy don't you test your powers\nagainst someone like me?\p$"
 gBwText_2_70:
 	.string "Hmmm... I still have a long way to\ngo as a Trainer.$"
 gBwText_2_71:
@@ -3841,7 +3841,7 @@ gBwText_2_71:
 gBwText_2_72:
 	.string "You can keep battling more and more\nand test your power here!\lBlack City is a great city!$"
 gBwText_2_73:
-	.string "Piper: Fight efficiently and without\nwaste! That is my policy!$"
+	.string "Piper: Fight efficiently and without\nwaste! That is my policy!\p$"
 gBwText_2_74:
 	.string "Your efficient fighting style\nis truly wonderful!$"
 gBwText_2_75:
@@ -3849,7 +3849,7 @@ gBwText_2_75:
 gBwText_2_76:
 	.string "Efficiency is everything in\nbattling and in business.\pBlack City is efficient.\nI like that in a place!$"
 gBwText_2_77:
-	.string "Miho: I'm adorable, and so is my\nPokémon! Do you think you can win\lagainst us?$"
+	.string "Miho: I'm adorable, and so is my\nPokémon! Do you think you can win\lagainst us?\p$"
 gBwText_2_78:
 	.string "How can we lose when we're so cute?$"
 gBwText_2_79:
@@ -3857,7 +3857,7 @@ gBwText_2_79:
 gBwText_2_80:
 	.string "You can get everything in Black City, so\nI'm sure I can find things that will\lhelp me become cuter and stronger!$"
 gBwText_2_81:
-	.string "Shane: You strong? I'm sure you are!\nI'll check by battling with you!$"
+	.string "Shane: You strong? I'm sure you are!\nI'll check by battling with you!\p$"
 gBwText_2_82:
 	.string "I see...\nI must be weak, then...$"
 gBwText_2_83:
@@ -3865,7 +3865,7 @@ gBwText_2_83:
 gBwText_2_84:
 	.string "In Black City, I can always confirm what\nkind of guy I am by battling others.\lIt's easy to understand.$"
 gBwText_2_85:
-	.string "Ralph: My feelings! I'll use a Pokémon\nbattle to get them through!$"
+	.string "Ralph: My feelings! I'll use a Pokémon\nbattle to get them through!\p$"
 gBwText_2_86:
 	.string "Did some of my excitement\nget through to you?$"
 gBwText_2_87:
@@ -3873,7 +3873,7 @@ gBwText_2_87:
 gBwText_2_88:
 	.string "In Black City, you can quickly let me\nknow how you feel!\pThis directness feels really great!$"
 gBwText_2_89:
-	.string "Eliza: I want this! I want that! But\nwhat I really want is to beat you in a\lPokémon battle!$"
+	.string "Eliza: I want this! I want that! But\nwhat I really want is to beat you in a\lPokémon battle!\p$"
 gBwText_2_90:
 	.string "My oh my...\nI lost!$"
 gBwText_2_91:
@@ -3881,7 +3881,7 @@ gBwText_2_91:
 gBwText_2_92:
 	.string "In Black City, you can get whatever\nyou want! You can live securely!$"
 gBwText_2_93:
-	.string "Collin: Pokémon battles are good\nfor business!\pI'll defeat you and take advantage of\nthe business opportunity!$"
+	.string "Collin: Pokémon battles are good\nfor business!\pI'll defeat you and take advantage of\nthe business opportunity!\p$"
 gBwText_2_94:
 	.string "My business opportunity!\nIt's going up in smoke!!$"
 gBwText_2_95:
@@ -3889,7 +3889,7 @@ gBwText_2_95:
 gBwText_2_96:
 	.string "Time is limited!\pI want to always give things my all\nso I don't regret anything!$"
 gBwText_2_97:
-	.string "Ken: I've dedicated my life to Pokémon\nbattling. I will win as a specialist!$"
+	.string "Ken: I've dedicated my life to Pokémon\nbattling. I will win as a specialist!\p$"
 gBwText_2_98:
 	.string "I apparently still haven't done enough\nresearch on Pokémon battling.$"
 gBwText_2_99:
@@ -3897,7 +3897,7 @@ gBwText_2_99:
 gBwText_2_100:
 	.string "If I'm in Black City, I can focus on\nPokémon battling and get really good!\pI'll try to master one thing!$"
 gBwText_2_101:
-	.string "Jacques: Win or lose!\nContests have a clear answer!\pI'm going to research\nyour battling style.$"
+	.string "Jacques: Win or lose!\nContests have a clear answer!\pI'm going to research\nyour battling style.\p$"
 gBwText_2_102:
 	.string "The result is a loss.\nIt's a beautiful, clear answer.$"
 gBwText_2_103:
@@ -3905,7 +3905,7 @@ gBwText_2_103:
 gBwText_2_104:
 	.string "In Black City, you can get a clear\nanswer if you battle... It's satisfying\lfor a researcher.$"
 gBwText_2_105:
-	.string "Rosa: Life is just killing time.\nDon't you think so?\lPlay with me for a bit!$"
+	.string "Rosa: Life is just killing time.\nDon't you think so?\lPlay with me for a bit!\p$"
 gBwText_2_106:
 	.string "I managed to kill some time!$"
 gBwText_2_107:
@@ -3913,7 +3913,7 @@ gBwText_2_107:
 gBwText_2_108:
 	.string "Black City has lots of ways to kill time,\nso I never get bored! It's great!!$"
 gBwText_2_109:
-	.string "Herman: I can't be tied down to a single\nplace... I wander around, and today's\lanother battle!$"
+	.string "Herman: I can't be tied down to a single\nplace... I wander around, and today's\lanother battle!\p$"
 gBwText_2_110:
 	.string "I lost! This city doesn't fit me well.$"
 gBwText_2_111:
@@ -3921,7 +3921,7 @@ gBwText_2_111:
 gBwText_2_112:
 	.string "Wandering and having Pokémon battles!\nI like living like this!$"
 gBwText_2_113:
-	.string "Emi: Pokémon battling...\nThat is the goal for my journey!$"
+	.string "Emi: Pokémon battling...\nThat is the goal for my journey!\p$"
 gBwText_2_114:
 	.string "I couldn't win! But this is one of the\nthrills of battling!$"
 gBwText_2_115:
@@ -3929,7 +3929,7 @@ gBwText_2_115:
 gBwText_2_116:
 	.string "In Black City, I can enjoy Pokémon\nbattles, and it fits my\ljourney perfectly!$"
 gBwText_2_117:
-	.string "Grace: I am about to show you the\nbeauty of artistic Pokémon battling!\lPlease be overwhelmed!$"
+	.string "Grace: I am about to show you the\nbeauty of artistic Pokémon battling!\lPlease be overwhelmed!\p$"
 gBwText_2_118:
 	.string "The combination of you and your\nPokémon was very beautiful!!$"
 gBwText_2_119:
@@ -4115,13 +4115,13 @@ gBwTextTable_6:
 gBwTextCount_6:
 	.4byte 2
 gBwText_7_0:
-	.string "Welcome to Black City.\pThis is the city of dreams, greed, and\nmore greed.\pAnd I am Black City's boss, so I'm\na whirlpool of greed!$"
+	.string "Welcome to Black City.\pThis is the city of dreams, greed, and\nmore greed.\pAnd I am Black City's boss, so I'm\na whirlpool of greed!\p$"
 gBwText_7_1:
-	.string "This city is filled with vibrant people\nwho are like big piles of greed.\pHmm. Try defeating {STR_VAR_1} of the\npeople outside.\pThen I'll respond to your greed.$"
+	.string "This city is filled with vibrant people\nwho are like big piles of greed.\pHmm. Try defeating {STR_VAR_1} of the\npeople outside.\pThen I'll respond to your greed.\p$"
 gBwText_7_2:
 	.string "I see you've defeated {STR_VAR_2} of\nthem. Hmph. Keep trying.$"
 gBwText_7_3:
-	.string "What? You've already beaten\n{STR_VAR_1} people?\pYou...\nYou're a greedier one than I expected.\lDeep down, you want a lot.\pI like you!\nI'll respond to your greed.$"
+	.string "What? You've already beaten\n{STR_VAR_1} people?\pYou...\nYou're a greedier one than I expected.\lDeep down, you want a lot.\pI like you!\nI'll respond to your greed.\p$"
 gBwText_7_4:
 	.string "{STR_VAR_3} received ${STR_VAR_3}!$"
 gBwText_7_5:
@@ -4237,45 +4237,45 @@ gBwTextCount_8:
 gBwText_9_0:
 	.string "$"
 gBwText_9_1:
-	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Single Train here.$"
+	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Single Train here.\p$"
 gBwText_9_2:
-	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Double Train here.$"
+	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Double Train here.\p$"
 gBwText_9_3:
-	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Multi Train here.$"
+	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Multi Train here.\p$"
 gBwText_9_4:
-	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Wi-Fi Train here.$"
+	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Wi-Fi Train here.\p$"
 gBwText_9_5:
-	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Super Single Train here.$"
+	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Super Single Train here.\p$"
 gBwText_9_6:
-	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Single Train\nis only for those who beat the Single\lTrain.$"
+	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Single Train\nis only for those who beat the Single\lTrain.\p$"
 gBwText_9_7:
-	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Super Double Train here.$"
+	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Super Double Train here.\p$"
 gBwText_9_8:
-	.string "Welcome to the Battle Subway!\pI am sorry, but this Super Double Train\nis only for those who beat\lthe Double Train.$"
+	.string "Welcome to the Battle Subway!\pI am sorry, but this Super Double Train\nis only for those who beat\lthe Double Train.\p$"
 gBwText_9_9:
-	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Super Multi Train here.$"
+	.string "Welcome to the Battle Subway!\pI will guide you to\nthe Super Multi Train here.\p$"
 gBwText_9_10:
-	.string "Welcome to the Battle Subway!\pI am sorry, but this Super Multi Train is\nonly for those who beat the Multi Train.$"
+	.string "Welcome to the Battle Subway!\pI am sorry, but this Super Multi Train is\nonly for those who beat the Multi Train.\p$"
 gBwText_9_11:
 	.string "$"
 gBwText_9_12:
-	.string "Currently, {STR_VAR_1} has\nwon {STR_VAR_2} battles in a row.$"
+	.string "Currently, {STR_VAR_1} has\nwon {STR_VAR_2} battles in a row.\p$"
 gBwText_9_13:
-	.string "In the Single Train, you will battle\nusing three Pokémon.\pYou may not have duplicate Pokémon\nor duplicate held items.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Single Train has seven cars, so you\nwill fight against seven Trainers.$"
+	.string "In the Single Train, you will battle\nusing three Pokémon.\pYou may not have duplicate Pokémon\nor duplicate held items.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Single Train has seven cars, so you\nwill fight against seven Trainers.\p$"
 gBwText_9_14:
-	.string "If you manage to defeat all seven,\nyou will arrive at a station and earn\lBattle Points (BP).\lGood luck!\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!$"
+	.string "If you manage to defeat all seven,\nyou will arrive at a station and earn\lBattle Points (BP).\lGood luck!\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!\p$"
 gBwText_9_15:
-	.string "In the Double Train, you will battle\nusing four Pokémon.\pYou may not have duplicate Pokémon\nor duplicate held items.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Double Train has seven cars, so you\nwill fight against seven Trainers.$"
+	.string "In the Double Train, you will battle\nusing four Pokémon.\pYou may not have duplicate Pokémon\nor duplicate held items.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Double Train has seven cars, so you\nwill fight against seven Trainers.\p$"
 gBwText_9_16:
-	.string "If you manage to defeat all seven,\nyou will arrive at a station and earn\lBattle Points (BP).\lGood luck!\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!$"
+	.string "If you manage to defeat all seven,\nyou will arrive at a station and earn\lBattle Points (BP).\lGood luck!\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!\p$"
 gBwText_9_17:
-	.string "In the Multi Train, you and a friend will\nteam up to battle another team of two\lTrainers. Everyone will use two Pokémon.\pA team cannot have duplicate Pokémon,\nand the two Pokémon of one Trainer\lcannot hold the same item.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Multi Train has seven cars, so you\nwill battle seven pairs of Trainers.$"
+	.string "In the Multi Train, you and a friend will\nteam up to battle another team of two\lTrainers. Everyone will use two Pokémon.\pA team cannot have duplicate Pokémon,\nand the two Pokémon of one Trainer\lcannot hold the same item.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Multi Train has seven cars, so you\nwill battle seven pairs of Trainers.\p$"
 gBwText_9_18:
-	.string "If you manage to defeat all seven\npairs, you will arrive at a station and\learn Battle Points (BP). Good luck!\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!$"
+	.string "If you manage to defeat all seven\npairs, you will arrive at a station and\learn Battle Points (BP). Good luck!\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!\p$"
 gBwText_9_19:
-	.string "In the Wi-Fi Train, you will battle\nusing three Pokémon.\pYou may not have duplicate Pokémon\nor held items.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Wi-Fi Train has seven cars, so you\nwill fight against seven Trainers.$"
+	.string "In the Wi-Fi Train, you will battle\nusing three Pokémon.\pYou may not have duplicate Pokémon\nor held items.\pAll Pokémon will be temporarily set to\nLv. 50 for the battles here.\pThe Wi-Fi Train has seven cars, so you\nwill fight against seven Trainers.\p$"
 gBwText_9_20:
-	.string "Your opponents will come from around\nthe world via Nintendo Wi-Fi\lConnection.\pIf you manage to defeat all seven,\nyou will arrive at a station and earn\lBattle Points (BP).\lGood luck!\pThe Wi-Fi Train has a ranking system.\pIf you keep winning, your rank will go\nup, and if you lose, it will go down.\pKeep winning and fight against\nstronger opponents.\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!$"
+	.string "Your opponents will come from around\nthe world via Nintendo Wi-Fi\lConnection.\pIf you manage to defeat all seven,\nyou will arrive at a station and earn\lBattle Points (BP).\lGood luck!\pThe Wi-Fi Train has a ranking system.\pIf you keep winning, your rank will go\nup, and if you lose, it will go down.\pKeep winning and fight against\nstronger opponents.\pIf you need a break from your\nchallenge, remember to save the game!\pIf you don't save, you'll have to start\nthe challenge all over again.\lPlease be aware of that!\p$"
 gBwText_9_21:
 	.string "Would you like to board\nthe Single Train?$"
 gBwText_9_22:
@@ -4297,21 +4297,21 @@ gBwText_9_29:
 gBwText_9_30:
 	.string "$"
 gBwText_9_31:
-	.string "Please select the Pokémon you wish\nto enter.$"
+	.string "Please select the Pokémon you wish\nto enter.\p$"
 gBwText_9_32:
-	.string "Now, please board\nthe Single Train!$"
+	.string "Now, please board\nthe Single Train!\p$"
 gBwText_9_33:
-	.string "Now, please board\nthe Double Train!$"
+	.string "Now, please board\nthe Double Train!\p$"
 gBwText_9_34:
-	.string "Now, please board\nthe Multi Train!$"
+	.string "Now, please board\nthe Multi Train!\p$"
 gBwText_9_35:
 	.string "Now, please board\nthe Wi-Fi Train!\pAre you ready?$"
 gBwText_9_36:
-	.string "Now, please board\nthe Super Single Train!$"
+	.string "Now, please board\nthe Super Single Train!\p$"
 gBwText_9_37:
-	.string "Now, please board\nthe Super Double Train!$"
+	.string "Now, please board\nthe Super Double Train!\p$"
 gBwText_9_38:
-	.string "Now, please board\nthe Super Multi Train!$"
+	.string "Now, please board\nthe Super Multi Train!\p$"
 gBwText_9_39:
 	.string "Would you like to save and interrupt\nyour challenge?$"
 gBwText_9_40:
@@ -4319,13 +4319,13 @@ gBwText_9_40:
 gBwText_9_41:
 	.string "Saving...\nDon't turn off the power.$"
 gBwText_9_42:
-	.string "Now, I will guide you to the place\nwhere you interrupted your challenge.$"
+	.string "Now, I will guide you to the place\nwhere you interrupted your challenge.\p$"
 gBwText_9_43:
-	.string "Thank you for playing!\pIf you want to resume your challenge,\nplease visit us again.$"
+	.string "Thank you for playing!\pIf you want to resume your challenge,\nplease visit us again.\p$"
 gBwText_9_44:
 	.string "Saving...\nDon't turn off the power.$"
 gBwText_9_45:
-	.string "Excuse me!\pYou didn't save before you quit your\nchallenge last time.\pI am sorry, but you'll have to start\nyour challenge over again.$"
+	.string "Excuse me!\pYou didn't save before you quit your\nchallenge last time.\pI am sorry, but you'll have to start\nyour challenge over again.\p$"
 gBwText_9_46:
 	.string "We hope to see you again!$"
 gBwText_9_47:
@@ -4349,29 +4349,29 @@ gBwText_9_55:
 gBwText_9_56:
 	.string "Would you like to communicate with a\nfriend and take this challenge\ltogether?$"
 gBwText_9_57:
-	.string "{STR_VAR_1}'s current rank is\n{STR_VAR_2}.$"
+	.string "{STR_VAR_1}'s current rank is\n{STR_VAR_2}.\p$"
 gBwText_9_58:
 	.string "It's good to see you back.\pYour previous results were not sent out\nusing Nintendo Wi-Fi Connection.\lWould you like to send them now?$"
 gBwText_9_59:
-	.string "Your results were sent out using\nNintendo Wi-Fi Connection!$"
+	.string "Your results were sent out using\nNintendo Wi-Fi Connection!\p$"
 gBwText_9_60:
-	.string "I've downloaded the Rank {STR_VAR_1}\nTrain No. {STR_VAR_2}'s successive\lrecords.\pPlease confirm on the Performance\nMonitor outside this platform.$"
+	.string "I've downloaded the Rank {STR_VAR_1}\nTrain No. {STR_VAR_2}'s successive\lrecords.\pPlease confirm on the Performance\nMonitor outside this platform.\p$"
 gBwText_9_61:
 	.string "Please decide which of you two will\nbecome the leader.\pThe other player must then choose\n“Join group.“$"
 gBwText_9_62:
-	.string "Both Trainers have chosen the\nPokémon {STR_VAR_1}.\pPlease confer with the other Trainer\nand choose different Pokémon.$"
+	.string "Both Trainers have chosen the\nPokémon {STR_VAR_1}.\pPlease confer with the other Trainer\nand choose different Pokémon.\p$"
 gBwText_9_63:
-	.string "Both Trainers have chosen the Pokémon\n{STR_VAR_1} and {STR_VAR_2}.\pPlease confer with the other Trainer\nand choose different Pokémon.$"
+	.string "Both Trainers have chosen the Pokémon\n{STR_VAR_1} and {STR_VAR_2}.\pPlease confer with the other Trainer\nand choose different Pokémon.\p$"
 gBwText_9_64:
-	.string "You and the other Trainer have chosen\ndifferent trains.\pPlease confer with the other Trainer\nand come back again.$"
+	.string "You and the other Trainer have chosen\ndifferent trains.\pPlease confer with the other Trainer\nand come back again.\p$"
 gBwText_9_65:
-	.string "Hi! I'm Hilbert!\pIt's your first time challenging the\nMulti Train, right?\pWell, you need a partner!$"
+	.string "Hi! I'm Hilbert!\pIt's your first time challenging the\nMulti Train, right?\pWell, you need a partner!\p$"
 gBwText_9_66:
-	.string "Hi! I'm Hilda!\pYou're challenging the Multi Train for\nthe first time, right?\pYou can't take this challenge alone.\nYou need a partner!$"
+	.string "Hi! I'm Hilda!\pYou're challenging the Multi Train for\nthe first time, right?\pYou can't take this challenge alone.\nYou need a partner!\p$"
 gBwText_9_67:
-	.string "Hi, {STR_VAR_1}!\nGood to see you again!$"
+	.string "Hi, {STR_VAR_1}!\nGood to see you again!\p$"
 gBwText_9_68:
-	.string "Hi, {STR_VAR_1}!\nNice to see you again!$"
+	.string "Hi, {STR_VAR_1}!\nNice to see you again!\p$"
 gBwText_9_69:
 	.string "Are you looking for a partner?\pThen why don't you team up\nwith me? Yeah! It'll be great!\pWhat sort of Pokémon should I use?$"
 gBwText_9_70:
@@ -4383,21 +4383,21 @@ gBwText_9_72:
 gBwText_9_73:
 	.string "FOCUSED ON BALANCE$"
 gBwText_9_74:
-	.string "OK. I'll focus on Attack!\nThen, let's begin!$"
+	.string "OK. I'll focus on Attack!\nThen, let's begin!\p$"
 gBwText_9_75:
-	.string "OK. I'll focus on Defense!\nThen, let's begin!$"
+	.string "OK. I'll focus on Defense!\nThen, let's begin!\p$"
 gBwText_9_76:
-	.string "OK. I'll focus on a balance between\nAttack and Defense! Let's begin!$"
+	.string "OK. I'll focus on a balance between\nAttack and Defense! Let's begin!\p$"
 gBwText_9_77:
-	.string "OK. I'll focus on Attack!\nThen, let's begin!$"
+	.string "OK. I'll focus on Attack!\nThen, let's begin!\p$"
 gBwText_9_78:
-	.string "OK. I'll focus on Defense!\nThen, let's begin!$"
+	.string "OK. I'll focus on Defense!\nThen, let's begin!\p$"
 gBwText_9_79:
-	.string "OK. I'll focus on a balance between\nAttack and Defense! Let's begin!$"
+	.string "OK. I'll focus on a balance between\nAttack and Defense! Let's begin!\p$"
 gBwText_9_80:
-	.string "You don't want to team up with me?\nOK then, bye!$"
+	.string "You don't want to team up with me?\nOK then, bye!\p$"
 gBwText_9_81:
-	.string "You don't want to team up with me?\nOK then, bye!$"
+	.string "You don't want to team up with me?\nOK then, bye!\p$"
 gBwText_9_82:
 	.string "Become leader$"
 gBwText_9_83:
@@ -4409,7 +4409,7 @@ gBwText_9_85:
 gBwText_9_86:
 	.string "Saving...\nDon't turn off the power.$"
 gBwText_9_87:
-	.string "Unfortunately, you have been\ndemoted to Rank {STR_VAR_1}...$"
+	.string "Unfortunately, you have been\ndemoted to Rank {STR_VAR_1}...\p$"
 gBwText_9_88:
 	.string "Would you like to use\nInfrared Communication or\lDS Wireless Communications?$"
 gBwText_9_89:
@@ -4419,23 +4419,23 @@ gBwText_9_90:
 gBwText_9_91:
 	.string "Would you like to launch\nInfrared Communication and\lDS Wireless Communications?$"
 gBwText_9_92:
-	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Single Train\nis only for those who beat the Single\lTrain.$"
+	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Single Train\nis only for those who beat the Single\lTrain.\p$"
 gBwText_9_93:
-	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Double Train\nis only for those who beat the Double\lTrain.$"
+	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Double Train\nis only for those who beat the Double\lTrain.\p$"
 gBwText_9_94:
-	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Multi Train is\nonly for those who beat the Multi Train.$"
+	.string "Welcome to the Battle Subway.\pI am sorry, but this Super Multi Train is\nonly for those who beat the Multi Train.\p$"
 gBwText_9_95:
-	.string "That was awesome!\nLet's battle together again!$"
+	.string "That was awesome!\nLet's battle together again!\p$"
 gBwText_9_96:
-	.string "That was really fun!\nLet's battle together again!$"
+	.string "That was really fun!\nLet's battle together again!\p$"
 gBwText_9_97:
-	.string "Welcome to the Battle Subway!\pI'm sorry, but this Super Single Train\nisn't ready yet.$"
+	.string "Welcome to the Battle Subway!\pI'm sorry, but this Super Single Train\nisn't ready yet.\p$"
 gBwText_9_98:
-	.string "Welcome to the Battle Subway!\pI'm sorry, but this Super Double Train\nisn't ready yet.$"
+	.string "Welcome to the Battle Subway!\pI'm sorry, but this Super Double Train\nisn't ready yet.\p$"
 gBwText_9_99:
-	.string "Welcome to the Battle Subway!\pI'm sorry, but this Super Multi Train\nisn't ready yet.$"
+	.string "Welcome to the Battle Subway!\pI'm sorry, but this Super Multi Train\nisn't ready yet.\p$"
 gBwText_9_100:
-	.string "Welcome to the Battle Subway!\pI'm sorry, but this Wi-Fi Train\nisn't ready yet.$"
+	.string "Welcome to the Battle Subway!\pI'm sorry, but this Wi-Fi Train\nisn't ready yet.\p$"
 gBwText_9_101:
 	.string "Would you like to send these\nresults using Nintendo WFC?$"
 gBwText_9_102:
@@ -4445,21 +4445,21 @@ gBwText_9_103:
 gBwText_9_104:
 	.string "What kinds of Pokémon\nshould I enter?$"
 gBwText_9_105:
-	.string "{STR_VAR_1} achieved a win streak of\n{STR_VAR_2} in the Multi Train challenge\lwith a Trainer.$"
+	.string "{STR_VAR_1} achieved a win streak of\n{STR_VAR_2} in the Multi Train challenge\lwith a Trainer.\p$"
 gBwText_9_106:
-	.string "{STR_VAR_1} achieved a win streak of\n{STR_VAR_2} in the Multi Train challenge\lwith a friend.$"
+	.string "{STR_VAR_1} achieved a win streak of\n{STR_VAR_2} in the Multi Train challenge\lwith a friend.\p$"
 gBwText_9_107:
-	.string "{STR_VAR_1} achieved a win streak of\n{STR_VAR_2} in the Multi Train challenge\lwith a Trainer and a win streak of\l{STR_VAR_3} in the Multi Train challenge\lwith a friend.$"
+	.string "{STR_VAR_1} achieved a win streak of\n{STR_VAR_2} in the Multi Train challenge\lwith a Trainer and a win streak of\l{STR_VAR_3} in the Multi Train challenge\lwith a friend.\p$"
 gBwText_9_108:
 	.string "$"
 gBwText_9_109:
 	.string "Would you like to board\nthe train to Anville Town?$"
 gBwText_9_110:
-	.string "The train is leaving the station\nshortly. All aboard!$"
+	.string "The train is leaving the station\nshortly. All aboard!\p$"
 gBwText_9_111:
 	.string "We hope to see you again!$"
 gBwText_9_112:
-	.string "We hope to see you again!$"
+	.string "We hope to see you again!\p$"
 	.align 2
 	.global gBwTextTable_9
 gBwTextTable_9:
@@ -4588,79 +4588,79 @@ gBwText_10_2:
 gBwText_10_3:
 	.string "$"
 gBwText_10_4:
-	.string "You don't have eligible Pokémon!$"
+	.string "You don't have eligible Pokémon!\p$"
 gBwText_10_5:
-	.string "You have not met the conditions\nto enter the battle!\pPlease prepare three to six different\nPokémon and make sure no two\lare holding the same item.$"
+	.string "You have not met the conditions\nto enter the battle!\pPlease prepare three to six different\nPokémon and make sure no two\lare holding the same item.\p$"
 gBwText_10_6:
-	.string "You have not met the conditions\nto enter the battle!\pPlease prepare four to six different\nPokémon and make sure no two\lare holding the same item.$"
+	.string "You have not met the conditions\nto enter the battle!\pPlease prepare four to six different\nPokémon and make sure no two\lare holding the same item.\p$"
 gBwText_10_7:
-	.string "You have not met the conditions\nto enter the battle!\pPlease prepare six different\nPokémon and make sure no two\lare holding the same item.$"
+	.string "You have not met the conditions\nto enter the battle!\pPlease prepare six different\nPokémon and make sure no two\lare holding the same item.\p$"
 gBwText_10_8:
-	.string "You have not met the conditions\nto enter the battle!\pPlease prepare four to six different\nPokémon and make sure no two\lare holding the same item.$"
+	.string "You have not met the conditions\nto enter the battle!\pPlease prepare four to six different\nPokémon and make sure no two\lare holding the same item.\p$"
 gBwText_10_9:
-	.string "You have not met the conditions\nto enter the battle!\pPlease prepare six different\nPokémon and make sure no two\lare holding the same item.$"
+	.string "You have not met the conditions\nto enter the battle!\pPlease prepare six different\nPokémon and make sure no two\lare holding the same item.\p$"
 gBwText_10_10:
-	.string "You don't have three\neligible Pokémon!\pPlease prepare three\ndifferent Pokémon\land have each of them hold\la different item to enter the battle.$"
+	.string "You don't have three\neligible Pokémon!\pPlease prepare three\ndifferent Pokémon\land have each of them hold\la different item to enter the battle.\p$"
 gBwText_10_11:
-	.string "You don't have four\neligible Pokémon!\pPlease prepare four\ndifferent Pokémon\land have each of them hold\la different item to enter the battle.$"
+	.string "You don't have four\neligible Pokémon!\pPlease prepare four\ndifferent Pokémon\land have each of them hold\la different item to enter the battle.\p$"
 gBwText_10_12:
-	.string "You don't have two\neligible Pokémon!\pPlease prepare two\ndifferent Pokémon\land have each of them hold\la different item to enter the battle.$"
+	.string "You don't have two\neligible Pokémon!\pPlease prepare two\ndifferent Pokémon\land have each of them hold\la different item to enter the battle.\p$"
 gBwText_10_13:
-	.string "Eggs are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_14:
-	.string "Eggs and {STR_VAR_1} are\nnot allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs and {STR_VAR_1} are\nnot allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_15:
-	.string "Eggs, {STR_VAR_1}, and {STR_VAR_2}\nare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, and {STR_VAR_2}\nare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_16:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2}, and\n{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2}, and\n{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_17:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_18:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_19:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3} are not allowed to\lenter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3} are not allowed to\lenter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_20:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_21:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_22:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_23:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_24:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_25:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_26:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_27:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3},{STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3},{STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_28:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_29:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_30:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_31:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_32:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_33:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_34:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_35:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_36:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_37:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_38:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_39:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3} are not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 gBwText_10_40:
-	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.$"
+	.string "Eggs, {STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, {STR_VAR_3}, {STR_VAR_3},\land {STR_VAR_3}\lare not allowed to enter!\pPokémon holding Soul Dew\nare also not allowed to enter.\p$"
 	.align 2
 	.global gBwTextTable_10
 gBwTextTable_10:
@@ -4709,21 +4709,21 @@ gBwTextTable_10:
 gBwTextCount_10:
 	.4byte 41
 gBwText_11_0:
-	.string "Hey there!\nI'm Fennel.\pProfessor Juniper asked me\nto give you something.\lPlease, follow me!$"
+	.string "Hey there!\nI'm Fennel.\pProfessor Juniper asked me\nto give you something.\lPlease, follow me!\p$"
 gBwText_11_1:
 	.string "Are you looking for the Gym Leader?\pHe is not here.\nHe could be in the Trainers' School.\pIf you want to challenge him,\nplease go find him.\pThe Trainers' School is not far from\nthis Gym.$"
 gBwText_11_2:
-	.string "Yes? Yes, I am a Gym Leader of this\ntown. You are...?\pRight. You want to challenge the Gym.\pIn that case...\nWhat was the first Pokémon you chose?\p{STR_VAR_1}... I see. It's weak against\n{STR_VAR_2}-type Pokémon.\pI think you need to prepare to face\nthat type.\pI'll be waiting for you inside.$"
+	.string "Yes? Yes, I am a Gym Leader of this\ntown. You are...?\pRight. You want to challenge the Gym.\pIn that case...\nWhat was the first Pokémon you chose?\p{STR_VAR_1}... I see. It's weak against\n{STR_VAR_2}-type Pokémon.\pI think you need to prepare to face\nthat type.\pI'll be waiting for you inside.\p$"
 gBwText_11_3:
-	.string "Yes? Yes, I am a Gym Leader\nof this town.\lYou are...?\pRight. You want to challenge the Gym.\pIn that case...\nWhat was the first Pokémon you chose?\p{STR_VAR_1}... I see. It's weak against\n{STR_VAR_2}-type Pokémon.\pI think you need to prepare to face\nthat type.\pFor example, try training your Pokémon\nin the Dreamyard.\pPlease excuse me now.$"
+	.string "Yes? Yes, I am a Gym Leader\nof this town.\lYou are...?\pRight. You want to challenge the Gym.\pIn that case...\nWhat was the first Pokémon you chose?\p{STR_VAR_1}... I see. It's weak against\n{STR_VAR_2}-type Pokémon.\pI think you need to prepare to face\nthat type.\pFor example, try training your Pokémon\nin the Dreamyard.\pPlease excuse me now.\p$"
 gBwText_11_4:
 	.string "You don't seem to have any Gym Badges,\nso I can't let you by.\pWith your lack of training, you'll have\na hard job making any progress.\pLet me give you some friendly advice.\pChallenge a Gym Leader in this town,\nand test your ability!$"
 gBwText_11_5:
-	.string "You don't seem to have\nany Gym Badges.\pWith your lack of experience,\nyou'll have a hard time in the future.\pHere's some friendly advice.\nChallenge a Gym Leader in this town,\land test your ability!$"
+	.string "You don't seem to have\nany Gym Badges.\pWith your lack of experience,\nyou'll have a hard time in the future.\pHere's some friendly advice.\nChallenge a Gym Leader in this town,\land test your ability!\p$"
 gBwText_11_6:
 	.string "The scientist Fennel was looking for\nyou a little while ago!$"
 gBwText_11_7:
-	.string "The scientist Fennel was looking for\nyou a little while ago!$"
+	.string "The scientist Fennel was looking for\nyou a little while ago!\p$"
 gBwText_11_8:
 	.string "Wow!\nIt's a shiny Gym Badge!\pGetting that Badge proved you have\nskill enough to handle whatever comes\lnext!$"
 gBwText_11_9:
@@ -4745,11 +4745,11 @@ gBwText_11_16:
 gBwText_11_17:
 	.string "Some Trainers train themselves and\ntheir Pokémon in the Dreamyard.\pYou might think about going there...\nCould be you'll find something...$"
 gBwText_11_18:
-	.string "I'm so glad you came.\nI'd like to give you this!$"
+	.string "I'm so glad you came.\nI'd like to give you this!\p$"
 gBwText_11_19:
 	.string "To live quietly and do a lot of fishing...\nI truly live my ideal existence!$"
 gBwText_11_20:
-	.string "Pokémon can be found in dark places,\ntoo. That's when a Dusk Ball can do the\ltrick! Here's one for you.$"
+	.string "Pokémon can be found in dark places,\ntoo. That's when a Dusk Ball can do the\ltrick! Here's one for you.\p$"
 gBwText_11_21:
 	.string "A Dusk Ball works well at night\nor in a cave.\pPlus, its name is excellent!\nThe Dusk Ball. Dusk!$"
 gBwText_11_22:
@@ -4793,33 +4793,33 @@ gBwTextTable_11:
 gBwTextCount_11:
 	.4byte 26
 gBwText_12_0:
-	.string "Welcome to the Striaton City\nPokémon Gym.$"
+	.string "Welcome to the Striaton City\nPokémon Gym.\p$"
 gBwText_12_1:
 	.string "$"
 gBwText_12_2:
-	.string "I'm Chili! I light things up with\nFire-type Pokémon!$"
+	.string "I'm Chili! I light things up with\nFire-type Pokémon!\p$"
 gBwText_12_3:
-	.string "I'm a Water-type specialist,\nand my name is Cress.\lPleased to make your acquaintance.$"
+	.string "I'm a Water-type specialist,\nand my name is Cress.\lPleased to make your acquaintance.\p$"
 gBwText_12_4:
-	.string "And my name is Cilan.\nI like Grass-type Pokémon.$"
+	.string "And my name is Cilan.\nI like Grass-type Pokémon.\p$"
 gBwText_12_5:
-	.string "Cilan: Um, you see...\pAs for why the three of us, um,\nare all here is, well, er...$"
+	.string "Cilan: Um, you see...\pAs for why the three of us, um,\nare all here is, well, er...\p$"
 gBwText_12_6:
-	.string "Chili: Oh, enough! Listen up!\pThe three of us will\ndecide whom you'll battle!\pIt'll be based on the type of\nthe first Pokémon you chose!$"
+	.string "Chili: Oh, enough! Listen up!\pThe three of us will\ndecide whom you'll battle!\pIt'll be based on the type of\nthe first Pokémon you chose!\p$"
 gBwText_12_7:
-	.string "Cress: That is indeed the case.\pAnd the partner you first chose was\n{STR_VAR_1} type, it seems.$"
+	.string "Cress: That is indeed the case.\pAnd the partner you first chose was\n{STR_VAR_1} type, it seems.\p$"
 gBwText_12_8:
-	.string "Ta-da! The Fire-type scorcher Chili--\nthat's me--will be your opponent!$"
+	.string "Ta-da! The Fire-type scorcher Chili--\nthat's me--will be your opponent!\p$"
 gBwText_12_9:
-	.string "That is correct!\pIt shall be I and my esteemed Water\ntypes that you must face in battle!$"
+	.string "That is correct!\pIt shall be I and my esteemed Water\ntypes that you must face in battle!\p$"
 gBwText_12_10:
-	.string "Nothing personal... No hard feelings...\nMe and my Grass-type Pokémon will...um...\lWe're gonna battle, come what may.$"
+	.string "Nothing personal... No hard feelings...\nMe and my Grass-type Pokémon will...um...\lWe're gonna battle, come what may.\p$"
 gBwText_12_11:
-	.string "Yeeeeooow!\pTime to play with FIRE!!\nI'm the strongest of us brothers!$"
+	.string "Yeeeeooow!\pTime to play with FIRE!!\nI'm the strongest of us brothers!\p$"
 gBwText_12_12:
-	.string "What incredible luck for you--you get\nto battle the best among the three of\lus.$"
+	.string "What incredible luck for you--you get\nto battle the best among the three of\lus.\p$"
 gBwText_12_13:
-	.string "So, um, if you're OK with me, I'll, um,\nput everything I've got into being, er,\lyou know, your opponent.$"
+	.string "So, um, if you're OK with me, I'll, um,\nput everything I've got into being, er,\lyou know, your opponent.\p$"
 gBwText_12_14:
 	.string "Aww, man!\nI was all fired up, too!$"
 gBwText_12_15:
@@ -4827,19 +4827,19 @@ gBwText_12_15:
 gBwText_12_16:
 	.string "...Uh hm. I always seem to lose\nthe timing of...of the dance. Like that.\pTrue enough, I did want to...\nwant to have a Pokémon battle with you.$"
 gBwText_12_17:
-	.string "Whoa ho! You're on fire!\pWell, it's the Pokémon League's rule.\nTake this Gym Badge!$"
+	.string "Whoa ho! You're on fire!\pWell, it's the Pokémon League's rule.\nTake this Gym Badge!\p$"
 gBwText_12_18:
-	.string "Why, you're quite remarkable.\pIt's the Pokémon League's rule, so--\nplease take this Badge.$"
+	.string "Why, you're quite remarkable.\pIt's the Pokémon League's rule, so--\nplease take this Badge.\p$"
 gBwText_12_19:
-	.string "...What a surprise.\nYou...are very strong.\pSeems like not even\nChili or Cress could beat you...$"
+	.string "...What a surprise.\nYou...are very strong.\pSeems like not even\nChili or Cress could beat you...\p$"
 gBwText_12_20:
-	.string "{STR_VAR_1} received\nthe Trio Badge from Chili!$"
+	.string "{STR_VAR_1} received\nthe Trio Badge from Chili!\p$"
 gBwText_12_21:
-	.string "{STR_VAR_1} received\nthe Trio Badge from Cress!$"
+	.string "{STR_VAR_1} received\nthe Trio Badge from Cress!\p$"
 gBwText_12_22:
-	.string "{STR_VAR_1} received\nthe Trio Badge from Cilan!$"
+	.string "{STR_VAR_1} received\nthe Trio Badge from Cilan!\p$"
 gBwText_12_23:
-	.string "Gym Badges are proof\nof a Trainer's abilities.\pIf you have one Badge, Pokémon,\nincluding traded Pokémon up to Lv. 20,\lwill obey you without question.\pWe also want you to have this.$"
+	.string "Gym Badges are proof\nof a Trainer's abilities.\pIf you have one Badge, Pokémon,\nincluding traded Pokémon up to Lv. 20,\lwill obey you without question.\pWe also want you to have this.\p$"
 gBwText_12_24:
 	.string "{STR_VAR_1} contains Work Up.\pIf you use Work Up, the Pokémon's\nAttack and Sp. Atk go up!\pBy the way, TMs can be used\nas many times as you want.$"
 gBwText_12_25:
@@ -4855,7 +4855,7 @@ gBwText_12_29:
 gBwText_12_30:
 	.string "Cress: ...We heard about\nthe incident with N's Castle.\pIf we had received the message in time,\nthe three of us could have helped.$"
 gBwText_12_31:
-	.string "Hello! I'm Clyde. I'm the guide for\nTrainers challenging a Pokémon Gym.\pWe appreciate your challenging the Gym.\nTake this to commemorate the occasion.$"
+	.string "Hello! I'm Clyde. I'm the guide for\nTrainers challenging a Pokémon Gym.\pWe appreciate your challenging the Gym.\nTake this to commemorate the occasion.\p$"
 gBwText_12_32:
 	.string "One basic element of Pokémon battles is\nthe relationship between types.\pIf you choose Pokémon with effective\ntypes and effective moves,\lvictory is just a step away!\pIn this Gym, you proceed by\nstepping on the switch with\lthe type that is effective against the\lPokémon type shown on the curtain.$"
 gBwText_12_33:
@@ -4925,9 +4925,9 @@ gBwTextTable_13:
 gBwTextCount_13:
 	.4byte 2
 gBwText_14_0:
-	.string "Fennel: You're going to meet all of the\nPokémon in the Unova region. Am I right?\pOh, the stairs are right here!$"
+	.string "Fennel: You're going to meet all of the\nPokémon in the Unova region. Am I right?\pOh, the stairs are right here!\p$"
 gBwText_14_1:
-	.string "Fennel: My room is upstairs here.\nCome on, go upstairs!$"
+	.string "Fennel: My room is upstairs here.\nCome on, go upstairs!\p$"
 gBwText_14_2:
 	.string "After a battle, to my surprise,\nmy Pokémon evolved and\lchanged its appearance!$"
 gBwText_14_3:
@@ -4949,9 +4949,9 @@ gBwTextTable_14:
 gBwTextCount_14:
 	.4byte 6
 gBwText_15_0:
-	.string "So like I said, I'm Fennel, and as you\ncan see, I'm a scientist.\pIn fact, the subject I'm researching\nis Trainers!\pProfessor Juniper is my friend\nfrom college.\pShe asked me to help you guys.$"
+	.string "So like I said, I'm Fennel, and as you\ncan see, I'm a scientist.\pIn fact, the subject I'm researching\nis Trainers!\pProfessor Juniper is my friend\nfrom college.\pShe asked me to help you guys.\p$"
 gBwText_15_1:
-	.string "So!\pI'll give you something to help you.\nThis is a Hidden Machine for you!$"
+	.string "So!\pI'll give you something to help you.\nThis is a Hidden Machine for you!\p$"
 gBwText_15_2:
 	.string "$"
 gBwText_15_3:
@@ -4959,13 +4959,13 @@ gBwText_15_3:
 gBwText_15_4:
 	.string "$"
 gBwText_15_5:
-	.string "There are some moves that a Pokémon\ncan use even when it is not fighting!\pWith this Hidden Machine, you can teach\nyour Pokémon a move called Cut.\lIt can cut down a small tree.\pAnd you can use the Hidden Machine as\nmany times as you want, like a TM.\lIsn't that great?\pBut it's difficult to make a Pokémon\nforget a hidden move once it learns it.$"
+	.string "There are some moves that a Pokémon\ncan use even when it is not fighting!\pWith this Hidden Machine, you can teach\nyour Pokémon a move called Cut.\lIt can cut down a small tree.\pAnd you can use the Hidden Machine as\nmany times as you want, like a TM.\lIsn't that great?\pBut it's difficult to make a Pokémon\nforget a hidden move once it learns it.\p$"
 gBwText_15_6:
 	.string "And I'd like to ask you a favor, too!\pThere is a place called the Dreamyard\non the outskirts of Striaton City.\pI'd like some of the Dream Mist that a\nPokémon there called Munna gives off.\pWith that, I'll be able to use\nGame Sync to collect save files of\lvarious Trainers!$"
 gBwText_15_7:
 	.string "Fennel: Did Juniper ask you to complete\nthe Pokédex?\pIt is a challenge to update the Pokédex\nregularly, isn't it?\pOops! I got distracted! Please bring me\nsome of the Dream Mist that Munna\lgives off in the Dreamyard!$"
 gBwText_15_8:
-	.string "Fennel: Ta-da!\pThanks to you, I got some Dream Mist,\nand now I can collect save files of\lvarious Trainers!\lThank you very much!\pAs a token of my appreciation,\nI will give you this C-Gear to use!\pThe C-Gear is a device related to\ncommunications, such as\lInfrared Connection or\lNintendo Wi-Fi Connection.$"
+	.string "Fennel: Ta-da!\pThanks to you, I got some Dream Mist,\nand now I can collect save files of\lvarious Trainers!\lThank you very much!\pAs a token of my appreciation,\nI will give you this C-Gear to use!\pThe C-Gear is a device related to\ncommunications, such as\lInfrared Connection or\lNintendo Wi-Fi Connection.\p$"
 gBwText_15_9:
 	.string "{STR_VAR_1} obtained the C-Gear!$"
 gBwText_15_10:
@@ -4977,19 +4977,19 @@ gBwText_15_12:
 gBwText_15_13:
 	.string "Some functions of the C-Gear\nwill be restricted. Is that OK?$"
 gBwText_15_14:
-	.string "Wireless communications\nare turned OFF.\pTurn wireless communications\nON in the System Settings.\lError code: 50699$"
+	.string "Wireless communications\nare turned OFF.\pTurn wireless communications\nON in the System Settings.\lError code: 50699\p$"
 gBwText_15_15:
-	.string "You see! The C-Gear was activated, and\nthat screen showed up!\pIf you touch the “?“ icon at the\nbottom-right of the screen, you can\lread about the C-Gear.$"
+	.string "You see! The C-Gear was activated, and\nthat screen showed up!\pIf you touch the “?“ icon at the\nbottom-right of the screen, you can\lread about the C-Gear.\p$"
 gBwText_15_16:
-	.string "If you want to turn on the C-Gear,\ntouch the Power symbol at the bottom\lright of the screen.\pThen, after turning on the power, if you\ntouch the “?“ icon at the bottom right\lof the screen, you can read about\lthe C-Gear.$"
+	.string "If you want to turn on the C-Gear,\ntouch the Power symbol at the bottom\lright of the screen.\pThen, after turning on the power, if you\ntouch the “?“ icon at the bottom right\lof the screen, you can read about\lthe C-Gear.\p$"
 gBwText_15_17:
 	.string "About Game Sync...\pI'd like to explain a little more about\nthe system to collect Trainers' save\lfiles.\pDo you have time to learn more?$"
 gBwText_15_18:
-	.string "I am sorry!\nI am so happy, so I will explain about it!\pBecause, thanks to you, we can do a\ngreat thing!$"
+	.string "I am sorry!\nI am so happy, so I will explain about it!\pBecause, thanks to you, we can do a\ngreat thing!\p$"
 gBwText_15_19:
-	.string "Now Game Sync can retrieve memories\nof sleeping Pokémon using Dream Mist!\pThat's right! We can collect save files\nof Trainers from all over the world!$"
+	.string "Now Game Sync can retrieve memories\nof sleeping Pokémon using Dream Mist!\pThat's right! We can collect save files\nof Trainers from all over the world!\p$"
 gBwText_15_20:
-	.string "What's more, we learned that if you use\nGame Sync to make a Pokémon sleep,\lit will have dreams.\pThen, when you wake up that Pokémon,\nits dream becomes the reality in a\lspace called Entralink in the middle of\lthe Unova region.\pIsn't Game Sync interesting?\nIf you like, please send your save file.\pI've summed up the details in the PC, so\nplease check it if you get a chance!$"
+	.string "What's more, we learned that if you use\nGame Sync to make a Pokémon sleep,\lit will have dreams.\pThen, when you wake up that Pokémon,\nits dream becomes the reality in a\lspace called Entralink in the middle of\lthe Unova region.\pIsn't Game Sync interesting?\nIf you like, please send your save file.\pI've summed up the details in the PC, so\nplease check it if you get a chance!\p$"
 gBwText_15_21:
 	.string "Fennel: Game Sync is fascinating, I\nthink. Do you think so, too?\pIf you get interested, please send your\nsave file.\pI've summed up the details in the PC\nat the back.\lSo, please check it, if you'd like!$"
 gBwText_15_22:
@@ -5007,9 +5007,9 @@ gBwText_15_27:
 gBwText_15_28:
 	.string "Amanita: Please do use the Battle Box.\pYou can register Pokémon in the PC\nover there, too!$"
 gBwText_15_29:
-	.string "Amanita: Oh, Trainer! Thank you very\nmuch for helping Fennel!\pThis is from me. Please take it.\nDon't be shy.$"
+	.string "Amanita: Oh, Trainer! Thank you very\nmuch for helping Fennel!\pThis is from me. Please take it.\nDon't be shy.\p$"
 gBwText_15_30:
-	.string "You can register your friends in your\nPal Pad.\pAfter you register, you can link with\nthose friends over Nintendo Wi-Fi\lConnection to do all kinds of fun\lthings!\pYou can trade Pokémon, challenge\nyour friends to a battle, and so on.\pLet me give you a quick how-to on\nregistering your friends.\pYou can either input your friend's code\ndirectly by using your Pal Pad...\pOr you can use the IR Connection\nfeature of the C-Gear.\pThen, you can register your friend!$"
+	.string "You can register your friends in your\nPal Pad.\pAfter you register, you can link with\nthose friends over Nintendo Wi-Fi\lConnection to do all kinds of fun\lthings!\pYou can trade Pokémon, challenge\nyour friends to a battle, and so on.\pLet me give you a quick how-to on\nregistering your friends.\pYou can either input your friend's code\ndirectly by using your Pal Pad...\pOr you can use the IR Connection\nfeature of the C-Gear.\pThen, you can register your friend!\p$"
 gBwText_15_31:
 	.string "Amanita: Is there something you'd like\nto ask me?$"
 gBwText_15_32:
@@ -5035,7 +5035,7 @@ gBwText_15_41:
 gBwText_15_42:
 	.string "The monitor of the PC does not\nshow anything...$"
 gBwText_15_43:
-	.string "Fennel's Memo$"
+	.string "Fennel's Memo\p$"
 gBwText_15_44:
 	.string "Read which topic?$"
 gBwText_15_45:
@@ -5045,9 +5045,9 @@ gBwText_15_46:
 gBwText_15_47:
 	.string "Cancel$"
 gBwText_15_48:
-	.string "Game Sync is a system to collect save\nfiles from Trainers all over the world\lthrough Nintendo Wi-Fi Connection\lby making Pokémon sleep and retrieving\ltheir dreams.\pTouch the Online button on the C-Gear\nscreen, and a button called\lGame Sync appears.\pChoose a Pokémon to send to sleep, then\nyou can send your save file through\lNintendo Wi-Fi Connection.\pYou should be able to make more Pokémon\nsleep as a result of the research.$"
+	.string "Game Sync is a system to collect save\nfiles from Trainers all over the world\lthrough Nintendo Wi-Fi Connection\lby making Pokémon sleep and retrieving\ltheir dreams.\pTouch the Online button on the C-Gear\nscreen, and a button called\lGame Sync appears.\pChoose a Pokémon to send to sleep, then\nyou can send your save file through\lNintendo Wi-Fi Connection.\pYou should be able to make more Pokémon\nsleep as a result of the research.\p$"
 gBwText_15_49:
-	.string "Pokémon Dreams...\pIf you use Game Sync to make a\nPokémon sleep, it will have dreams.\pWhen you wake up the Pokémon with\nGame Sync, its dream becomes\lthe reality in a space called Entralink\lin the middle of the Unova region...$"
+	.string "Pokémon Dreams...\pIf you use Game Sync to make a\nPokémon sleep, it will have dreams.\pWhen you wake up the Pokémon with\nGame Sync, its dream becomes\lthe reality in a space called Entralink\lin the middle of the Unova region...\p$"
 	.align 2
 	.global gBwTextTable_15
 gBwTextTable_15:
@@ -5105,7 +5105,7 @@ gBwTextTable_15:
 gBwTextCount_15:
 	.4byte 50
 gBwText_16_0:
-	.string "Oh! Trainer!\nDo you have enough Poké Balls?\pDon't be shy.\nTake this with you!$"
+	.string "Oh! Trainer!\nDo you have enough Poké Balls?\pDon't be shy.\nTake this with you!\p$"
 gBwText_16_1:
 	.string "You cannot have too many Poké Balls!\pMy advice is that when you use a better\nPoké Ball, it's easier to catch Pokémon!$"
 gBwText_16_2:
@@ -5174,13 +5174,13 @@ gBwTextTable_19:
 gBwTextCount_19:
 	.4byte 5
 gBwText_20_0:
-	.string "Cheren: When a Pokémon is poisoned,\nits HP decreases while it is battling.$"
+	.string "Cheren: When a Pokémon is poisoned,\nits HP decreases while it is battling.\p$"
 gBwText_20_1:
 	.string "Hey, {STR_VAR_1}.\pHave you come looking for the\nGym Leader?$"
 gBwText_20_2:
-	.string "He was here talking about Pokémon\ntypes until just a few moments ago...\pMaybe you walked right past him?$"
+	.string "He was here talking about Pokémon\ntypes until just a few moments ago...\pMaybe you walked right past him?\p$"
 gBwText_20_3:
-	.string "Nothing improves your skill as a Trainer\nlike real battles.\pThat's why challenging Gym Leaders is\ngreat practice.$"
+	.string "Nothing improves your skill as a Trainer\nlike real battles.\pThat's why challenging Gym Leaders is\ngreat practice.\p$"
 gBwText_20_4:
 	.string "By the way, {STR_VAR_1}, will you have a\nbattle with me?\pI want to test how important items are\nin battles.$"
 gBwText_20_5:
@@ -5188,11 +5188,11 @@ gBwText_20_5:
 gBwText_20_6:
 	.string "Really? I really want to try out my\nitems, so I'll just wait here until you\ldecide you're ready.$"
 gBwText_20_7:
-	.string "Cheren: Well, let's see how effective\nmy items are...\pOr maybe I should test how well I can\nbattle without items...?\pAnyway, this is an indoor match, so\nlet's battle without getting too rough!$"
+	.string "Cheren: Well, let's see how effective\nmy items are...\pOr maybe I should test how well I can\nbattle without items...?\pAnyway, this is an indoor match, so\nlet's battle without getting too rough!\p$"
 gBwText_20_8:
-	.string "Cheren: So learning to use items well is\ndefinitely important, then.\pOh, here. {STR_VAR_1}, I'll give you\nthese Berries.$"
+	.string "Cheren: So learning to use items well is\ndefinitely important, then.\pOh, here. {STR_VAR_1}, I'll give you\nthese Berries.\p$"
 gBwText_20_9:
-	.string "Cheren: If you give a Pokémon this kind\nof Berry to hold, it will eat it to heal\lup when its HP goes down in battle.\pBut if you give Pokémon man-made items\nlike Potions to hold, they can't\luse them.\pWell, good luck, then.$"
+	.string "Cheren: If you give a Pokémon this kind\nof Berry to hold, it will eat it to heal\lup when its HP goes down in battle.\pBut if you give Pokémon man-made items\nlike Potions to hold, they can't\luse them.\pWell, good luck, then.\p$"
 gBwText_20_10:
 	.string "This Trainers' School exists to meet\nthe demands of Trainers who want to\lknow more about Pokémon because they\llove them!$"
 gBwText_20_11:
@@ -5212,11 +5212,11 @@ gBwText_20_17:
 gBwText_20_18:
 	.string "Awakening$"
 gBwText_20_19:
-	.string "Ding ding ding!\pRight answer!\nNow for the next question.$"
+	.string "Ding ding ding!\pRight answer!\nNow for the next question.\p$"
 gBwText_20_20:
 	.string "The item that cures paralysis is\nParlyz Heal, but...\pWhich of the following items\nwakes up a sleeping Pokémon?$"
 gBwText_20_21:
-	.string "Ding ding ding! We have a winner!\nFantastic answer!\pSince you know so much about status\nconditions, I'll give you this!$"
+	.string "Ding ding ding! We have a winner!\nFantastic answer!\pSince you know so much about status\nconditions, I'll give you this!\p$"
 gBwText_20_22:
 	.string "Full Heal does exactly what the name\nsuggests--it heals all status\lconditions!$"
 gBwText_20_23:
@@ -5224,19 +5224,19 @@ gBwText_20_23:
 gBwText_20_24:
 	.string "Buzzzzz!\pToo bad... That's incorrect.\nPlease try again sometime!$"
 gBwText_20_25:
-	.string "The blackboard explains Pokémon\nstatus changes in battle.$"
+	.string "The blackboard explains Pokémon\nstatus changes in battle.\p$"
 gBwText_20_26:
 	.string "What do you want to read about?$"
 gBwText_20_27:
-	.string "If poisoned, a Pokémon steadily loses\nHP when battling.\pThe poison lingers after the battle.\nTo cure it, use an Antidote.$"
+	.string "If poisoned, a Pokémon steadily loses\nHP when battling.\pThe poison lingers after the battle.\nTo cure it, use an Antidote.\p$"
 gBwText_20_28:
-	.string "Paralysis reduces the Speed stat\nand may prevent movement.\pIt remains after battle, so use a\nParlyz Heal.$"
+	.string "Paralysis reduces the Speed stat\nand may prevent movement.\pIt remains after battle, so use a\nParlyz Heal.\p$"
 gBwText_20_29:
-	.string "If a Pokémon falls asleep, it will be\nunable to attack.\pThe Pokémon may wake up on its own,\nbut if a battle ends while it is\lsleeping, it will stay asleep.\pWake it up using an Awakening.$"
+	.string "If a Pokémon falls asleep, it will be\nunable to attack.\pThe Pokémon may wake up on its own,\nbut if a battle ends while it is\lsleeping, it will stay asleep.\pWake it up using an Awakening.\p$"
 gBwText_20_30:
-	.string "A burn reduces the Attack stat and\nsteadily reduces the victim's HP.\pA burn lingers after battle.\nCure a burn using a Burn Heal.$"
+	.string "A burn reduces the Attack stat and\nsteadily reduces the victim's HP.\pA burn lingers after battle.\nCure a burn using a Burn Heal.\p$"
 gBwText_20_31:
-	.string "If a Pokémon is frozen, it becomes\ncompletely helpless.\pThe Pokémon may thaw out on its own,\nbut if a battle ends while it is\lfrozen, it will stay frozen.\pThaw it out using an Ice Heal.$"
+	.string "If a Pokémon is frozen, it becomes\ncompletely helpless.\pThe Pokémon may thaw out on its own,\nbut if a battle ends while it is\lfrozen, it will stay frozen.\pThaw it out using an Ice Heal.\p$"
 gBwText_20_32:
 	.string "Poison$"
 gBwText_20_33:
@@ -5294,59 +5294,59 @@ gBwTextTable_20:
 gBwTextCount_20:
 	.4byte 38
 gBwText_21_0:
-	.string "Cheren: Come with me a sec.$"
+	.string "Cheren: Come with me a sec.\p$"
 gBwText_21_1:
-	.string "If you go straight from here,\nthere's a Pokémon Center.\pAnd...\nUse these if you want.$"
+	.string "If you go straight from here,\nthere's a Pokémon Center.\pAnd...\nUse these if you want.\p$"
 gBwText_21_2:
-	.string "Cheren: Give your Pokémon a\nChesto Berry to hold. Then, if it ever\lfalls asleep, it will wake up immediately.\pOh, and another piece of advice--\pNacrene City's Gym Leader uses\nNormal types.\pIf you have a Fighting-type Pokémon,\nit might give you a big advantage.$"
+	.string "Cheren: Give your Pokémon a\nChesto Berry to hold. Then, if it ever\lfalls asleep, it will wake up immediately.\pOh, and another piece of advice--\pNacrene City's Gym Leader uses\nNormal types.\pIf you have a Fighting-type Pokémon,\nit might give you a big advantage.\p$"
 gBwText_21_3:
 	.string "N: I...want to see things no one can see.\pThe ideals of Pokémon inside Poké Balls.\pThe truths of how Trainers should be.\pAnd a future where Pokémon\nhave become perfect...\pDo you feel the same?$"
 gBwText_21_4:
 	.string "N: I...want to see things no one can see.\pThe truths of Pokémon inside Poké\nBalls.\pThe ideals of how Trainers should be.\pAnd a future where Pokémon\nhave become perfect...\pDo you feel the same?$"
 gBwText_21_5:
-	.string "N: That so?\pI think my friends and I should test\nyou to see if you can see this future,\ltoo.$"
+	.string "N: That so?\pI think my friends and I should test\nyou to see if you can see this future,\ltoo.\p$"
 gBwText_21_6:
-	.string "N: Huh. I expected more from you.\nNow pay attention.\pMy friends and I will test you\nto see if you can see this future, too.$"
+	.string "N: Huh. I expected more from you.\nNow pay attention.\pMy friends and I will test you\nto see if you can see this future, too.\p$"
 gBwText_21_7:
-	.string "N: Right now, my friends aren't strong\nenough to save all Pokémon.\pMaybe I can't solve the equation\nthat will change the world.\pSo, I need power... Power enough\nto make anyone agree with me.$"
+	.string "N: Right now, my friends aren't strong\nenough to save all Pokémon.\pMaybe I can't solve the equation\nthat will change the world.\pSo, I need power... Power enough\nto make anyone agree with me.\p$"
 gBwText_21_8:
 	.string "$"
 gBwText_21_9:
-	.string "Now I know what power I need.\nReshiram!\pThe legendary Pokémon that, along with\nthe hero, created the Unova region.\pIt's my turn to become that hero--\nand you and I will be friends!$"
+	.string "Now I know what power I need.\nReshiram!\pThe legendary Pokémon that, along with\nthe hero, created the Unova region.\pIt's my turn to become that hero--\nand you and I will be friends!\p$"
 gBwText_21_10:
-	.string "Now I know what power I need.\nZekrom!\pThe legendary Pokémon that, along with\nthe hero, created the Unova region.\pIt's my turn to become that hero--\nand you and I will be friends!$"
+	.string "Now I know what power I need.\nZekrom!\pThe legendary Pokémon that, along with\nthe hero, created the Unova region.\pIt's my turn to become that hero--\nand you and I will be friends!\p$"
 gBwText_21_11:
-	.string "???: Good day, Lenora.\nFind any good Fossils lately?$"
+	.string "???: Good day, Lenora.\nFind any good Fossils lately?\p$"
 gBwText_21_12:
-	.string "Lenora: This is a surprise visit! Are you\nsuffering from artist's block again?$"
+	.string "Lenora: This is a surprise visit! Are you\nsuffering from artist's block again?\p$"
 gBwText_21_13:
-	.string "{STR_VAR_1}!\pThis is Burgh.\nHe may not look like it, but he's\lCastelia City's Gym Leader!$"
+	.string "{STR_VAR_1}!\pThis is Burgh.\nHe may not look like it, but he's\lCastelia City's Gym Leader!\p$"
 gBwText_21_14:
-	.string "Burgh: ...Eh?\nJust looking for a change of pace.\pSeems hectic or something around here.\nWhat's up?$"
+	.string "Burgh: ...Eh?\nJust looking for a change of pace.\pSeems hectic or something around here.\nWhat's up?\p$"
 gBwText_21_15:
-	.string "Lenora: What's up?!\pSomeone just walked away with an\nexhibit, that's what's up!$"
+	.string "Lenora: What's up?!\pSomeone just walked away with an\nexhibit, that's what's up!\p$"
 gBwText_21_16:
-	.string "Bianca: Oh, hi, {STR_VAR_1}!\nWhat's everybody doing here?$"
+	.string "Bianca: Oh, hi, {STR_VAR_1}!\nWhat's everybody doing here?\p$"
 gBwText_21_17:
-	.string "Cheren: {STR_VAR_1}, is there\nsome kind of problem?$"
+	.string "Cheren: {STR_VAR_1}, is there\nsome kind of problem?\p$"
 gBwText_21_18:
-	.string "Lenora: And these two are...?\pYour friends?\p...\n...\pBianca and Cheren...\nOh, I see. They're Trainers.\pOK, then. Let's split up and search.\nI'll head this way.$"
+	.string "Lenora: And these two are...?\pYour friends?\p...\n...\pBianca and Cheren...\nOh, I see. They're Trainers.\pOK, then. Let's split up and search.\nI'll head this way.\p$"
 gBwText_21_19:
-	.string "Everyone!\pCheren and Bianca,\nI want you to stay here at the museum.$"
+	.string "Everyone!\pCheren and Bianca,\nI want you to stay here at the museum.\p$"
 gBwText_21_20:
-	.string "Burgh and {STR_VAR_1},\nyou two search Pinwheel Forest!\pGot it?\nBurgh, you show the way!\pI'm counting on you, everyone!$"
+	.string "Burgh and {STR_VAR_1},\nyou two search Pinwheel Forest!\pGot it?\nBurgh, you show the way!\pI'm counting on you, everyone!\p$"
 gBwText_21_21:
-	.string "Burgh: Uh-huh.\nYou are...{STR_VAR_1}, is it?\pAre you raring to round up\nour robbers?$"
+	.string "Burgh: Uh-huh.\nYou are...{STR_VAR_1}, is it?\pAre you raring to round up\nour robbers?\p$"
 gBwText_21_22:
-	.string "Burgh: Uh-huh.\nYou are...{STR_VAR_1}, is it?\pAre you raring to round up\nour robbers?$"
+	.string "Burgh: Uh-huh.\nYou are...{STR_VAR_1}, is it?\pAre you raring to round up\nour robbers?\p$"
 gBwText_21_23:
-	.string "Bianca: Oh! Oh, {STR_VAR_1}!\nTake this with you!\pFennel gave me this Dowsing Machine\nto give you.$"
+	.string "Bianca: Oh! Oh, {STR_VAR_1}!\nTake this with you!\pFennel gave me this Dowsing Machine\nto give you.\p$"
 gBwText_21_24:
-	.string "Now, what did she tell me? Um...\pYou can use the Dowsing Machine to find\nplaces where items are hidden. So you\lcan find stuff you can't even see!$"
+	.string "Now, what did she tell me? Um...\pYou can use the Dowsing Machine to find\nplaces where items are hidden. So you\lcan find stuff you can't even see!\p$"
 gBwText_21_25:
-	.string "Cheren: For now, all we need to do is\nprotect the museum, right?$"
+	.string "Cheren: For now, all we need to do is\nprotect the museum, right?\p$"
 gBwText_21_26:
-	.string "Bianca: Hey, wait for me!$"
+	.string "Bianca: Hey, wait for me!\p$"
 gBwText_21_27:
 	.string "Lenora: It doesn't look like there are\nany members of Team Plasma over here...\lI think I'd better stay here, though.\pPlease head to Pinwheel Forest\nand search very carefully!$"
 gBwText_21_28:
@@ -5366,45 +5366,45 @@ gBwText_21_34:
 gBwText_21_35:
 	.string "Nacrene City Pokémon Gym\nLeader: Lenora\lAn Archeologist with Backbone$"
 gBwText_21_36:
-	.string "Professor Juniper: Alder told me what's\ngoing on.\p{STR_VAR_1}, you got caught up\nin something serious, it seems...$"
+	.string "Professor Juniper: Alder told me what's\ngoing on.\p{STR_VAR_1}, you got caught up\nin something serious, it seems...\p$"
 gBwText_21_37:
-	.string "Lenora: Is this it?$"
+	.string "Lenora: Is this it?\p$"
 gBwText_21_38:
-	.string "Bianca: Whoa. Isn't that the...stone...\nfound in the Desert Resort?$"
+	.string "Bianca: Whoa. Isn't that the...stone...\nfound in the Desert Resort?\p$"
 gBwText_21_39:
-	.string "Lenora: Yes, that's right, but is this\nreally a Dragon-type Pokémon?$"
+	.string "Lenora: Yes, that's right, but is this\nreally a Dragon-type Pokémon?\p$"
 gBwText_21_40:
-	.string "Cedric: Surely... When I investigated\nDragonspiral Tower, I found elements\lthat were dated to the same era as this\lDark Stone!$"
+	.string "Cedric: Surely... When I investigated\nDragonspiral Tower, I found elements\lthat were dated to the same era as this\lDark Stone!\p$"
 gBwText_21_41:
-	.string "Cedric: Surely... When I investigated\nDragonspiral Tower, I found elements\lthat were dated to the same era as this\lLight Stone!$"
+	.string "Cedric: Surely... When I investigated\nDragonspiral Tower, I found elements\lthat were dated to the same era as this\lLight Stone!\p$"
 gBwText_21_42:
-	.string "Professor Juniper: ...I looked into that.$"
+	.string "Professor Juniper: ...I looked into that.\p$"
 gBwText_21_43:
-	.string "Lenora: Impressive, as always.$"
+	.string "Lenora: Impressive, as always.\p$"
 gBwText_21_44:
-	.string "Bianca: But, you know, we're lucky...\n'Cause what if Team Plasma, like,\lnoticed that old stone that time...$"
+	.string "Bianca: But, you know, we're lucky...\n'Cause what if Team Plasma, like,\lnoticed that old stone that time...\p$"
 gBwText_21_45:
-	.string "Lenora: That's a good point.\pIt's clear to me that they were\ntrying to steal the Dragon Skull so\lthey could revive the legendary\lDragon-type Pokémon.$"
+	.string "Lenora: That's a good point.\pIt's clear to me that they were\ntrying to steal the Dragon Skull so\lthey could revive the legendary\lDragon-type Pokémon.\p$"
 gBwText_21_46:
-	.string "If you would, {STR_VAR_1}, take this...$"
+	.string "If you would, {STR_VAR_1}, take this...\p$"
 gBwText_21_47:
-	.string "Alder: Wait a moment, {STR_VAR_1}!$"
+	.string "Alder: Wait a moment, {STR_VAR_1}!\p$"
 gBwText_21_48:
 	.string "If you take this Dark Stone, that\nmeans you'll be the one to battle N\lif anything happens to me.\pAre you really OK with that?$"
 gBwText_21_49:
 	.string "If you take this Light Stone, that\nmeans you'll be the one to battle N\lif anything happens to me.\pAre you really OK with that?$"
 gBwText_21_50:
-	.string "Alder: I understand. You are determined\nto take on this duty.\pThen, here it is.\nPrepare yourself. Be strong.$"
+	.string "Alder: I understand. You are determined\nto take on this duty.\pThen, here it is.\nPrepare yourself. Be strong.\p$"
 gBwText_21_51:
 	.string "Alder: So, you're just going to allow\nN to fulfill his plans for a new world?\pA world where Pokémon and Trainers\nare separated?$"
 gBwText_21_52:
 	.string "Alder: Still, I must ask you...\nSincerely, I must ask you...\pTake this stone.\nJust in case it's needed!$"
 gBwText_21_53:
-	.string "Alder: I am deeply sorry.\nI wish I didn't have to burden you.\pThis world of ours, where Pokémon\nand people live together...\pPlease...\nIf anything happens to me, protect it!$"
+	.string "Alder: I am deeply sorry.\nI wish I didn't have to burden you.\pThis world of ours, where Pokémon\nand people live together...\pPlease...\nIf anything happens to me, protect it!\p$"
 gBwText_21_54:
-	.string "Lenora: ...I see.\pIf things don't go as planned,\nyou'll use this Dark Stone.\pYou'll protect the ideal future\nfor us and Pokémon.\p{STR_VAR_1}, we're counting on you.\nPlease take care of yourself.$"
+	.string "Lenora: ...I see.\pIf things don't go as planned,\nyou'll use this Dark Stone.\pYou'll protect the ideal future\nfor us and Pokémon.\p{STR_VAR_1}, we're counting on you.\nPlease take care of yourself.\p$"
 gBwText_21_55:
-	.string "Lenora: ...I see.\pIf things don't go as planned,\nyou'll use this Light Stone.\pYou'll protect the true future\nfor us and Pokémon.\p{STR_VAR_1}, we're counting on you.\nPlease take care of yourself.$"
+	.string "Lenora: ...I see.\pIf things don't go as planned,\nyou'll use this Light Stone.\pYou'll protect the true future\nfor us and Pokémon.\p{STR_VAR_1}, we're counting on you.\nPlease take care of yourself.\p$"
 gBwText_21_56:
 	.string "Cedric: ...\pSo, how do we wake the Dragon-type\nPokémon from the stone, then?$"
 gBwText_21_57:
@@ -5414,25 +5414,25 @@ gBwText_21_58:
 gBwText_21_59:
 	.string "Umm...$"
 gBwText_21_60:
-	.string "Lenora: That's it!\nWe've got them, don't we?$"
+	.string "Lenora: That's it!\nWe've got them, don't we?\p$"
 gBwText_21_61:
-	.string "Alder: Ah-hah. We've got those two.$"
+	.string "Alder: Ah-hah. We've got those two.\p$"
 gBwText_21_62:
-	.string "{STR_VAR_1}!\nGo to Opelucid City.\pThe Gym Leader of that city\nuses Dragon-type Pokémon.\pThe Gym Leader could know something.\nI'll go ahead and wait for you there!\pUntil then!$"
+	.string "{STR_VAR_1}!\nGo to Opelucid City.\pThe Gym Leader of that city\nuses Dragon-type Pokémon.\pThe Gym Leader could know something.\nI'll go ahead and wait for you there!\pUntil then!\p$"
 gBwText_21_63:
-	.string "Professor Juniper: That's right!\pOpelucid City's Iris might know\nsomething!$"
+	.string "Professor Juniper: That's right!\pOpelucid City's Iris might know\nsomething!\p$"
 gBwText_21_64:
-	.string "Professor Juniper: That's right!\pOpelucid City's Drayden might\nknow something!$"
+	.string "Professor Juniper: That's right!\pOpelucid City's Drayden might\nknow something!\p$"
 gBwText_21_65:
-	.string "Cedric: Hey, {STR_VAR_1}.\pNever forget that you always\nhave Pokémon right by your side.$"
+	.string "Cedric: Hey, {STR_VAR_1}.\pNever forget that you always\nhave Pokémon right by your side.\p$"
 gBwText_21_66:
-	.string "Professor Juniper: I'm going to head\nback to the lab and do some research...\pI'll see if I can uncover what kinds of\nbeings these legendary Dragon-type\lPokémon are and if there is any way\lto awaken them...$"
+	.string "Professor Juniper: I'm going to head\nback to the lab and do some research...\pI'll see if I can uncover what kinds of\nbeings these legendary Dragon-type\lPokémon are and if there is any way\lto awaken them...\p$"
 gBwText_21_67:
-	.string "Lenora: Don't worry!\pIf we have something for you,\nwe'll come running to find you!$"
+	.string "Lenora: Don't worry!\pIf we have something for you,\nwe'll come running to find you!\p$"
 gBwText_21_68:
 	.string "Lenora: Don't worry!\pIf we have something for you,\nwe'll come running to find you!$"
 gBwText_21_69:
-	.string "Bianca: Ooh. Sounds real serious...\nUm, that's about all I got out of it.\p{STR_VAR_1}, do you know Opelucid City?\pWhen you leave from Icirrus City\nand, like, cross the Tubeline Bridge,\lit's on the other side. Umm...\pI'm not that great with directions, so\nif you need more, check your Town Map,\lOK?$"
+	.string "Bianca: Ooh. Sounds real serious...\nUm, that's about all I got out of it.\p{STR_VAR_1}, do you know Opelucid City?\pWhen you leave from Icirrus City\nand, like, cross the Tubeline Bridge,\lit's on the other side. Umm...\pI'm not that great with directions, so\nif you need more, check your Town Map,\lOK?\p$"
 gBwText_21_70:
 	.string "Bianca: Ooh. Sounds real serious...\nUm, that's about all I got out of it.\p{STR_VAR_1}, do you know Opelucid City?\pWhen you leave from Icirrus City\nand, like, cross the Tubeline Bridge,\lit's on the other side. Umm...\pI'm not that great with directions, so\nif you need more, check your Town Map,\lOK?$"
 gBwText_21_71:
@@ -5581,37 +5581,37 @@ gBwText_22_2:
 gBwText_22_3:
 	.string "What do they plan to accomplish by\nstealing the Dragon Skull?$"
 gBwText_22_4:
-	.string "Wow! Whenever I look at this skeleton,\nI'm...fascinated.$"
+	.string "Wow! Whenever I look at this skeleton,\nI'm...fascinated.\p$"
 gBwText_22_5:
-	.string "Welcome! I'm Hawes, the\nassistant director.\pSince you were kind enough to visit,\nI'll give you a tour of the museum.$"
+	.string "Welcome! I'm Hawes, the\nassistant director.\pSince you were kind enough to visit,\nI'll give you a tour of the museum.\p$"
 gBwText_22_6:
-	.string "This skeleton is of a Dragon-type\nPokémon.\pThere's a theory that it had an\naccident while it was flying around the\lworld, and so it became a Fossil.$"
+	.string "This skeleton is of a Dragon-type\nPokémon.\pThere's a theory that it had an\naccident while it was flying around the\lworld, and so it became a Fossil.\p$"
 gBwText_22_7:
-	.string "This rock is amazing! It's a meteorite!\pIt contains some kind of energy\nfrom space.$"
+	.string "This rock is amazing! It's a meteorite!\pIt contains some kind of energy\nfrom space.\p$"
 gBwText_22_8:
-	.string "Oh, this? It's an ordinary old stone.\pIt was found near the desert, but other\nthan the fact that it's old, it doesn't\lseem to have any value...\pWe only display it because it's rather\npretty to look at.$"
+	.string "Oh, this? It's an ordinary old stone.\pIt was found near the desert, but other\nthan the fact that it's old, it doesn't\lseem to have any value...\pWe only display it because it's rather\npretty to look at.\p$"
 gBwText_22_9:
-	.string "The Pokémon Gym is just beyond here.$"
+	.string "The Pokémon Gym is just beyond here.\p$"
 gBwText_22_10:
-	.string "At the end of the Gym, a very strong\nand kind Gym Leader is waiting.\pBy the way, the Gym Leader Lenora\nhappens to be my wife!$"
+	.string "At the end of the Gym, a very strong\nand kind Gym Leader is waiting.\pBy the way, the Gym Leader Lenora\nhappens to be my wife!\p$"
 gBwText_22_11:
 	.string "At the end of the Gym, a very strong\nand kind Gym Leader is waiting.\pBy the way, the Gym Leader Lenora\nhappens to be my wife!$"
 gBwText_22_12:
-	.string "Lenora: Now, you wait!\nEnough fooling around!$"
+	.string "Lenora: Now, you wait!\nEnough fooling around!\p$"
 gBwText_22_13:
-	.string "Team Plasma: So you've come, Gym\nLeader.\pWe, Team Plasma, claim this museum's\nDragon Skull in the name of\lPokémon liberation!$"
+	.string "Team Plasma: So you've come, Gym\nLeader.\pWe, Team Plasma, claim this museum's\nDragon Skull in the name of\lPokémon liberation!\p$"
 gBwText_22_14:
-	.string "Team Plasma: To show you we're serious,\nwe'll steal it right before your eyes!$"
+	.string "Team Plasma: To show you we're serious,\nwe'll steal it right before your eyes!\p$"
 gBwText_22_15:
-	.string "Team Plasma: Well, then, here's\nour smoke screen!$"
+	.string "Team Plasma: Well, then, here's\nour smoke screen!\p$"
 gBwText_22_16:
 	.string "Plasmaaaa!$"
 gBwText_22_17:
 	.string "Plasmaaaa!$"
 gBwText_22_18:
-	.string "Lenora: What's going on?$"
+	.string "Lenora: What's going on?\p$"
 gBwText_22_19:
-	.string "Hawes: Oh! Oh! We have to go after them!$"
+	.string "Hawes: Oh! Oh! We have to go after them!\p$"
 gBwText_22_20:
 	.string "Hawes: Lenora loves that skull...$"
 gBwText_22_21:
@@ -5693,9 +5693,9 @@ gBwTextTable_22:
 gBwTextCount_22:
 	.4byte 38
 gBwText_23_0:
-	.string "A Pokémon Gym where a Leader waits for\na challenger at the back of a museum...\lIt has a great atmosphere, doesn't it?\pSo... I will give this to you!$"
+	.string "A Pokémon Gym where a Leader waits for\na challenger at the back of a museum...\lIt has a great atmosphere, doesn't it?\pSo... I will give this to you!\p$"
 gBwText_23_1:
-	.string "All Trainers in this Gym use\nNormal-type Pokémon.\pThis is just between you and me...\pNormal-type Pokémon are weak against\nFighting-type Pokémon.\pAround here, Fighting-type Pokémon\nshow up around Pinwheel Forest.\pNow, I will explain about the Gym itself!\pIn this Pokémon Gym, if you answer\nquestions hidden in books,\lyou can move forward.\pFor your information, the first book is\n“Nice to Meet You, Pokémon.“\pIf you don't know where the book is,\nplease ask anyone!$"
+	.string "All Trainers in this Gym use\nNormal-type Pokémon.\pThis is just between you and me...\pNormal-type Pokémon are weak against\nFighting-type Pokémon.\pAround here, Fighting-type Pokémon\nshow up around Pinwheel Forest.\pNow, I will explain about the Gym itself!\pIn this Pokémon Gym, if you answer\nquestions hidden in books,\lyou can move forward.\pFor your information, the first book is\n“Nice to Meet You, Pokémon.“\pIf you don't know where the book is,\nplease ask anyone!\p$"
 gBwText_23_2:
 	.string "All Trainers in this Gym use\nNormal-type Pokémon.\pThis is just between you and me...\pNormal-type Pokémon are weak against\nFighting-type Pokémon.\pAround here, Fighting-type Pokémon\nshow up around Pinwheel Forest.\pNow, I will explain about the Gym itself!\pIn this Pokémon Gym, if you answer\nquestions hidden in books,\lyou can move forward.\pFor your information, the first book is\n“Nice to Meet You, Pokémon.“\pIf you don't know where the book is,\nplease ask anyone!$"
 gBwText_23_3:
@@ -5709,61 +5709,61 @@ gBwText_23_6:
 gBwText_23_7:
 	.string "Nacrene Pokémon Gym\pGym Leader: Lenora\nCertified Trainers:\l{STR_VAR_1}\lCheren\lBianca$"
 gBwText_23_8:
-	.string "Oh?\nAre you looking for a book?\p...I think “Nice to Meet You, Pokémon“\nis on a shelf near the entrance.$"
+	.string "Oh?\nAre you looking for a book?\p...I think “Nice to Meet You, Pokémon“\nis on a shelf near the entrance.\p$"
 gBwText_23_9:
 	.string "Hello, Trainer!\pYou've found a memo already, and\nyou're looking for a book about\lPokémon?\pTee hee! In fact, I am also reading a\nbook about Pokémon. It's about Tepig.\pI wonder if the first Pokémon you met\nin this Gym was Tepig?$"
 gBwText_23_10:
-	.string "Tee hee! What a pity!\pThe first Pokémon you met in this Gym\nwas not Tepig!\pTry to remember the Pokémon you\nbattled at the entrance of the Gym.\pThere's a hint on the bookshelf\nto the left!$"
+	.string "Tee hee! What a pity!\pThe first Pokémon you met in this Gym\nwas not Tepig!\pTry to remember the Pokémon you\nbattled at the entrance of the Gym.\pThere's a hint on the bookshelf\nto the left!\p$"
 gBwText_23_11:
-	.string "Tee hee! OK!\pWhat was the Pokémon you battled\nat the entrance of the Gym?\pThere's a hint on the bookshelf\nto the left!$"
+	.string "Tee hee! OK!\pWhat was the Pokémon you battled\nat the entrance of the Gym?\pThere's a hint on the bookshelf\nto the left!\p$"
 gBwText_23_12:
-	.string "What was the first Pokémon you met\nin this Gym?\pThere's a hint on the bookshelf\nto the left!$"
+	.string "What was the first Pokémon you met\nin this Gym?\pThere's a hint on the bookshelf\nto the left!\p$"
 gBwText_23_13:
 	.string "You found the second memo, and you're\nlooking for a book?\p...What does the memo say?\p“Flame burns inside its body, and it\ngives off smoke from its head\lwhile it runs.“\pI'm reading a book about Tepig, but\nis this book the correct answer?$"
 gBwText_23_14:
-	.string "Tee hee! What a pity!\nThis book about Tepig says:\p“It gives off flame from its nostrils.\nWhen it's not well, it can give off\lonly smoke.“\pThat's slightly different from “it\ngives off smoke from its head while it\lruns.”\p...The answer to this memo may not be\na living thing. Tee hee!$"
+	.string "Tee hee! What a pity!\nThis book about Tepig says:\p“It gives off flame from its nostrils.\nWhen it's not well, it can give off\lonly smoke.“\pThat's slightly different from “it\ngives off smoke from its head while it\lruns.”\p...The answer to this memo may not be\na living thing. Tee hee!\p$"
 gBwText_23_15:
-	.string "Wow! Great! That's correct!\pThe book that I am reading says:\p“It gives off flame from its nostrils.\nWhen it's not well, it can give off\lonly smoke.“\pIt's slightly different from “it gives\noff smoke from its head while it runs.”\p...The answer to this memo may not be\na living thing. Tee hee!$"
+	.string "Wow! Great! That's correct!\pThe book that I am reading says:\p“It gives off flame from its nostrils.\nWhen it's not well, it can give off\lonly smoke.“\pIt's slightly different from “it gives\noff smoke from its head while it runs.”\p...The answer to this memo may not be\na living thing. Tee hee!\p$"
 gBwText_23_16:
-	.string "“Flame burns inside its body, and it\ngives off smoke from its head while\lit runs.“\pDid you figure it out?\p...The answer to this memo may not be\na living thing! Tee hee!$"
+	.string "“Flame burns inside its body, and it\ngives off smoke from its head while\lit runs.“\pDid you figure it out?\p...The answer to this memo may not be\na living thing! Tee hee!\p$"
 gBwText_23_17:
 	.string "Have you already found the third memo?\nPretty good!\p...So, what does the memo say?\p“If you heat it up in a pot,\nit'll be delicious. What is this?“\pThe book I am reading is about Tepig...\pBut you don't think this book\nabout Tepig is the answer, do you?!$"
 gBwText_23_18:
-	.string "Oh, I know you're just kidding!\p...It reminds me. In the past, I've seen\nsweets made by heating up Berries.\pNow, what were they called?$"
+	.string "Oh, I know you're just kidding!\p...It reminds me. In the past, I've seen\nsweets made by heating up Berries.\pNow, what were they called?\p$"
 gBwText_23_19:
-	.string "Of course you don't!\p...It reminds me. In the past, I've seen\nsweets made by heating up Berries.\pNow, what were they called?$"
+	.string "Of course you don't!\p...It reminds me. In the past, I've seen\nsweets made by heating up Berries.\pNow, what were they called?\p$"
 gBwText_23_20:
-	.string "In the past, I've seen sweets made by\nheating up Berries.\pNow, what were they called?$"
+	.string "In the past, I've seen sweets made by\nheating up Berries.\pNow, what were they called?\p$"
 gBwText_23_21:
 	.string "...I'm wondering, did you see the last\nmemo and come to me?\pOK. I'll give you the last question!\p“Can you challenge the Gym Leader\nif you win against me?“$"
 gBwText_23_22:
-	.string "Tee hee! That is correct!\nWell, here we go, Trainer!$"
+	.string "Tee hee! That is correct!\nWell, here we go, Trainer!\p$"
 gBwText_23_23:
-	.string "Hmmmmm...\nWhat a pity!\pI will tell you the answer\nif you win against me!$"
+	.string "Hmmmmm...\nWhat a pity!\pI will tell you the answer\nif you win against me!\p$"
 gBwText_23_24:
-	.string "You'll meet the Gym Leader soon.\nThis is the last book.\pNow! Read the last book!$"
+	.string "You'll meet the Gym Leader soon.\nThis is the last book.\pNow! Read the last book!\p$"
 gBwText_23_25:
 	.string "You'll meet the Gym Leader soon.\nThis is the last book!$"
 gBwText_23_26:
 	.string "Going through a maze in the\nlibrary and defeating the Gym Leader!\pYou...must be a very studious Trainer.$"
 gBwText_23_27:
-	.string "...Hmhm. I see.\pOh! The book I am reading now is called\n“The Structure of a Locomotive.“\pIf you'd like to read this book,\nplease let me know.$"
+	.string "...Hmhm. I see.\pOh! The book I am reading now is called\n“The Structure of a Locomotive.“\pIf you'd like to read this book,\nplease let me know.\p$"
 gBwText_23_28:
 	.string "...Hmhm. I see.\pOh! Did you find the memo and come here\nto look for this book?\pWhat does the memo say?\p“Flame burns inside its body, and it\ngives off smoke from its head while it\lruns.“\pI'm reading a book called\n“The Structure of a Locomotive.”\pIs this book the correct answer?$"
 gBwText_23_29:
-	.string "Oh!\nThat is correct!\p“Flame burns inside its body, and it\ngives off smoke from its head while it\lruns.“\pThat's exactly how a locomotive looks!\nWell, I'll let you read this book.\pBut, before that...\pIt would be great for my research\nif we had a Pokémon battle.$"
+	.string "Oh!\nThat is correct!\p“Flame burns inside its body, and it\ngives off smoke from its head while it\lruns.“\pThat's exactly how a locomotive looks!\nWell, I'll let you read this book.\pBut, before that...\pIt would be great for my research\nif we had a Pokémon battle.\p$"
 gBwText_23_30:
-	.string "Hmmm...\nWhat a pity!\p“Flame burns inside its body, and it\ngives off smoke from its head while it\lruns.“\pThat's exactly how a locomotive looks!\p...Well, as a special treat, I'll let you\nread this book.\pBut, before that...\pIt would be great for my research\nif we had a Pokémon battle.$"
+	.string "Hmmm...\nWhat a pity!\p“Flame burns inside its body, and it\ngives off smoke from its head while it\lruns.“\pThat's exactly how a locomotive looks!\p...Well, as a special treat, I'll let you\nread this book.\pBut, before that...\pIt would be great for my research\nif we had a Pokémon battle.\p$"
 gBwText_23_31:
-	.string "Return a book to a shelf after\nreading... This is a rule when you read a\lbook.$"
+	.string "Return a book to a shelf after\nreading... This is a rule when you read a\lbook.\p$"
 gBwText_23_32:
 	.string "Return a book to a shelf after\nreading... This is a rule when you read a\lbook.$"
 gBwText_23_33:
-	.string "This is the bookshelf\nfor “General Studies.“$"
+	.string "This is the bookshelf\nfor “General Studies.“\p$"
 gBwText_23_34:
-	.string "This is the bookshelf\nfor “Pokémon.“$"
+	.string "This is the bookshelf\nfor “Pokémon.“\p$"
 gBwText_23_35:
-	.string "This is the bookshelf\nfor “Children's Books.“$"
+	.string "This is the bookshelf\nfor “Children's Books.“\p$"
 gBwText_23_36:
 	.string "“Potions Are Great!“\nDo you want to read this book?$"
 gBwText_23_37:
@@ -5791,13 +5791,13 @@ gBwText_23_47:
 gBwText_23_48:
 	.string "It describes the structure and\ncorrect use of Potions.\pIt also offers tips for applying\nPotions to mischievous Pokémon.$"
 gBwText_23_49:
-	.string "This is a book about a locomotive.\pFlame burns inside its body, and it\ngives off smoke from its head while it\lruns by using steam power!$"
+	.string "This is a book about a locomotive.\pFlame burns inside its body, and it\ngives off smoke from its head while it\lruns by using steam power!\p$"
 gBwText_23_50:
 	.string "It describes the best timing\nto switch Pokémon in battle.\pYou should switch out your Pokémon\nbefore you think it's in danger!$"
 gBwText_23_51:
 	.string "It describes how a\nPokémon Center works.\pIt also describes a typical day of a\nwoman who works there.$"
 gBwText_23_52:
-	.string "It describes the biology of Patrat.\pThey communicate with each other by\nmovement of their tails. A Patrat raises\lits tail when it sees an enemy.$"
+	.string "It describes the biology of Patrat.\pThey communicate with each other by\nmovement of their tails. A Patrat raises\lits tail when it sees an enemy.\p$"
 gBwText_23_53:
 	.string "It describes the biology of Snivy.\pIf they expose their tails to the sun\nby basking in a sunny place, they are in\lthe middle of photosynthesis.$"
 gBwText_23_54:
@@ -5807,11 +5807,11 @@ gBwText_23_55:
 gBwText_23_56:
 	.string "It's a connect-the-dots book with\nlots of Pokémon pictures.$"
 gBwText_23_57:
-	.string "It's a fairy tale about a little boy\nwho met a Pokémon for\lthe first time in his life.\pHe is with a small brown Pokémon.$"
+	.string "It's a fairy tale about a little boy\nwho met a Pokémon for\lthe first time in his life.\pHe is with a small brown Pokémon.\p$"
 gBwText_23_58:
 	.string "It's a story about a boy with Pokémon\nembarking on a great adventure.\pTwo boys and a girl are having\nadventures together.$"
 gBwText_23_59:
-	.string "It describes delicious sweets made by\nheating Berries in a pot.\pThere are sweets called “Poffins“\nmade from Berries in the faraway\lSinnoh region, and Pokémon love them!$"
+	.string "It describes delicious sweets made by\nheating Berries in a pot.\pThere are sweets called “Poffins“\nmade from Berries in the faraway\lSinnoh region, and Pokémon love them!\p$"
 gBwText_23_60:
 	.string "There is a memo on the back cover...\p“It's impressive you found this place!\pThat's what I'd expect from a\nchallenger like you!\pWell, this is the third question!\pQ: If you heat it up in a pot, it'll be\ndelicious. What is this?\pThe hint is on a bookshelf closer to\nthe entrance than here!“$"
 gBwText_23_61:
@@ -5825,7 +5825,7 @@ gBwText_23_64:
 gBwText_23_65:
 	.string "...\pThis is not the book you're looking for.$"
 gBwText_23_66:
-	.string "Click!\pThere is a switch\nunder the book!$"
+	.string "Click!\pThere is a switch\nunder the book!\p$"
 gBwText_23_67:
 	.string "Wow!\nA hidden staircase!$"
 	.align 2
@@ -5903,23 +5903,23 @@ gBwTextTable_23:
 gBwTextCount_23:
 	.4byte 68
 gBwText_24_0:
-	.string "Welcome!\pThe director of the Nacrene Museum\nand the Nacrene Gym's Leader\lis me! Lenora!\pWell then, challenger,\nI'm going to research\lhow you battle with the\lPokémon you've so lovingly raised!$"
+	.string "Welcome!\pThe director of the Nacrene Museum\nand the Nacrene Gym's Leader\lis me! Lenora!\pWell then, challenger,\nI'm going to research\lhow you battle with the\lPokémon you've so lovingly raised!\p$"
 gBwText_24_1:
-	.string "Your fighting style is so enchanting.\nIt is charming.\pYou are a Pokémon Trainer\nworthy of receiving this Basic Badge!$"
+	.string "Your fighting style is so enchanting.\nIt is charming.\pYou are a Pokémon Trainer\nworthy of receiving this Basic Badge!\p$"
 gBwText_24_2:
-	.string "{STR_VAR_1} received\nthe Basic Badge from Lenora!$"
+	.string "{STR_VAR_1} received\nthe Basic Badge from Lenora!\p$"
 gBwText_24_3:
-	.string "If you have two Badges, traded\nPokémon up to Lv. 30 will obey you.\pHere, I also want you to have this TM.$"
+	.string "If you have two Badges, traded\nPokémon up to Lv. 30 will obey you.\pHere, I also want you to have this TM.\p$"
 gBwText_24_4:
-	.string "Retaliate does a lot more damage if an\nally fainted the turn before you use it!\pIf you master the timing, you can\ndefeat even strong opponents.$"
+	.string "Retaliate does a lot more damage if an\nally fainted the turn before you use it!\pIf you master the timing, you can\ndefeat even strong opponents.\p$"
 gBwText_24_5:
 	.string "Some problems you can't solve even if\nyou think about them your whole life.\pSome problems have different answers\ndepending on the person.\pStill, the reason I can't keep my\ncuriosity down is this:\lI want to figure out the truth, but I\lalso have a desire for adventure!$"
 gBwText_24_6:
-	.string "Deeear!$"
+	.string "Deeear!\p$"
 gBwText_24_7:
-	.string "Hawes: Dear! Come quickly!\pTeam Plasma is threatening to steal\nsome bones!$"
+	.string "Hawes: Dear! Come quickly!\pTeam Plasma is threatening to steal\nsome bones!\p$"
 gBwText_24_8:
-	.string "Lenora: What? What's going on?!\p{STR_VAR_1}!\nYou come, too!$"
+	.string "Lenora: What? What's going on?!\p{STR_VAR_1}!\nYou come, too!\p$"
 gBwText_24_9:
 	.string "Lenora: Oh, it's you!\pAs always, you're raising your Pokémon\nwith a lot of love!\pBy the way, ol' Clay contacted me\nrecently.\pHe said you can find Pokémon Fossils\nin Twist Mountain!\pGo check it out if you like!$"
 gBwText_24_10:
@@ -5989,7 +5989,7 @@ gBwTextCount_27:
 gBwText_28_0:
 	.string "Hi! Do you have a Pokémon called\n{STR_VAR_1}?\pWould you like to trade your {STR_VAR_1}\nfor my {STR_VAR_2}?$"
 gBwText_28_1:
-	.string "Wow. Thanks!\nThen, let's trade!$"
+	.string "Wow. Thanks!\nThen, let's trade!\p$"
 gBwText_28_2:
 	.string "Yay! Please take good care of\nmy {STR_VAR_2}!\pI will take good care of your\n{STR_VAR_1}!$"
 gBwText_28_3:
@@ -6001,13 +6001,13 @@ gBwText_28_5:
 gBwText_28_6:
 	.string "The {STR_VAR_1} that I got from you has\ngrown up and become very strong!\pLet's have a battle!$"
 gBwText_28_7:
-	.string "Yay! I'll show off how I trained\nthis Pokémon!$"
+	.string "Yay! I'll show off how I trained\nthis Pokémon!\p$"
 gBwText_28_8:
 	.string "I want to show you how {STR_VAR_1}\nhas grown up...$"
 gBwText_28_9:
 	.string "I had a great time!\pI traded my Pokémon with yours, and\non top of that, we had a great battle.\pI'm so happy to be with Pokémon!$"
 gBwText_28_10:
-	.string "Oh my, what a lovely Trainer!\nWhat kind of Pokémon do you have?\pOh, your {STR_VAR_1}...$"
+	.string "Oh my, what a lovely Trainer!\nWhat kind of Pokémon do you have?\pOh, your {STR_VAR_1}...\p$"
 gBwText_28_11:
 	.string "It's very friendly toward you!\nIt must be happy with you.$"
 gBwText_28_12:
@@ -6050,7 +6050,7 @@ gBwText_29_1:
 gBwText_29_2:
 	.string "Dire Hit? In Unova, it's called Dire Hit.\nHuh? No difference?\p...Anyway, in a battle, it's very\npowerful when a move is a critical hit!$"
 gBwText_29_3:
-	.string "I started a shop in this warehouse!$"
+	.string "I started a shop in this warehouse!\p$"
 	.align 2
 	.global gBwTextTable_29
 gBwTextTable_29:
@@ -6068,11 +6068,11 @@ gBwText_30_1:
 gBwText_30_2:
 	.string "That thing you have is a Pokédex,\nisn't it?\pWow! Coooooool! You collect Pokémon!\nOK! I'll help you.\pWhich Pokémon did you choose at the\nbeginning of your journey?$"
 gBwText_30_3:
-	.string "You have Snivy! Then I will give you\nthis!\pWhen you let your Pokémon hold it, it\ncan raise the power of Grass-type\lmoves!$"
+	.string "You have Snivy! Then I will give you\nthis!\pWhen you let your Pokémon hold it, it\ncan raise the power of Grass-type\lmoves!\p$"
 gBwText_30_4:
-	.string "You have Oshawott! Then I will give\nyou this!\pWhen you let your Pokémon hold it, it\ncan raise the power of Water-type\lmoves!$"
+	.string "You have Oshawott! Then I will give\nyou this!\pWhen you let your Pokémon hold it, it\ncan raise the power of Water-type\lmoves!\p$"
 gBwText_30_5:
-	.string "You have Tepig! Then I will give you\nthis!\pWhen you let your Pokémon hold it, it\ncan raise the power of Fire-type moves!$"
+	.string "You have Tepig! Then I will give you\nthis!\pWhen you let your Pokémon hold it, it\ncan raise the power of Fire-type moves!\p$"
 gBwText_30_6:
 	.string "A lot of items have effects when\nPokémon hold them, so try to find them!\pWell, work hard to fill up your Pokédex!\nGood luck!$"
 gBwText_30_7:
@@ -6118,7 +6118,7 @@ gBwTextCount_30:
 gBwText_31_0:
 	.string "Welcome to Café Warehouse,\na stylish café in a rural area!$"
 gBwText_31_1:
-	.string "Welcome to Café Warehouse,\na stylish café in a rural area!\pOur café has a special on Wednesdays!\nHere, have a Soda Pop!\pEnjoy the taste of our specialty!$"
+	.string "Welcome to Café Warehouse,\na stylish café in a rural area!\pOur café has a special on Wednesdays!\nHere, have a Soda Pop!\pEnjoy the taste of our specialty!\p$"
 gBwText_31_2:
 	.string "Enjoy the taste of our specialty!$"
 gBwText_31_3:
@@ -6157,7 +6157,7 @@ gBwText_32_2:
 gBwText_32_3:
 	.string "I see, I see!\pThen, which one are you interested in:\nthe thing everybody knows\lor the thing nobody knows?$"
 gBwText_32_4:
-	.string "Oh, really?$"
+	.string "Oh, really?\p$"
 gBwText_32_5:
 	.string "In my view, you are a person with\ncommon sense!$"
 gBwText_32_6:
@@ -6200,7 +6200,7 @@ gBwTextTable_32:
 gBwTextCount_32:
 	.4byte 15
 gBwText_33_0:
-	.string "Burgh: That way!\pM'hm. There, heading toward the Gym?!$"
+	.string "Burgh: That way!\pM'hm. There, heading toward the Gym?!\p$"
 gBwText_33_1:
 	.string "$"
 gBwText_33_2:
@@ -6269,13 +6269,13 @@ gBwTextTable_33:
 gBwTextCount_33:
 	.4byte 21
 gBwText_34_0:
-	.string "Thanks again for your help.\pMy bug Pokémon are scurrying with\nexcitement about getting to battle\lyou.\pLet's get straight to it!$"
+	.string "Thanks again for your help.\pMy bug Pokémon are scurrying with\nexcitement about getting to battle\lyou.\pLet's get straight to it!\p$"
 gBwText_34_1:
-	.string "Aww...\nI lost.\pWhatever! Losing to you doesn't bug me\nbecause you are a-MAZ-ingly strong!\pThis is the Gym Badge!\nYou beat me, so it's yours!$"
+	.string "Aww...\nI lost.\pWhatever! Losing to you doesn't bug me\nbecause you are a-MAZ-ingly strong!\pThis is the Gym Badge!\nYou beat me, so it's yours!\p$"
 gBwText_34_2:
-	.string "{STR_VAR_1} received the\nInsect Badge from Burgh.$"
+	.string "{STR_VAR_1} received the\nInsect Badge from Burgh.\p$"
 gBwText_34_3:
-	.string "It's the Insect Badge!\nIt's insectible--I mean, incredible!\pIf you have three Badges,\nPokémon up to Lv. 40 will obey you,\lincluding traded Pokémon.\pBecause I'm a generous guy,\nI'll also give you this.$"
+	.string "It's the Insect Badge!\nIt's insectible--I mean, incredible!\pIf you have three Badges,\nPokémon up to Lv. 40 will obey you,\lincluding traded Pokémon.\pBecause I'm a generous guy,\nI'll also give you this.\p$"
 gBwText_34_4:
 	.string "Struggle Bug also lowers the\nSp. Atk of the target that was damaged.\pI'm the best guy to tell you,\nit's the little things that count!$"
 gBwText_34_5:
@@ -6283,19 +6283,19 @@ gBwText_34_5:
 gBwText_34_6:
 	.string "Burgh: Heya!\nThis is what I do.\pI keep raising Pokémon and drawing\npictures inspired by the Pokémon I\lraise.\pIt's what I love to do. My life hums\nwith energy. What could be better?$"
 gBwText_34_7:
-	.string "When you step on the switch,\nthe one that pops out is--moi!\pOn that note, have a battle with moi!$"
+	.string "When you step on the switch,\nthe one that pops out is--moi!\pOn that note, have a battle with moi!\p$"
 gBwText_34_8:
 	.string "Hiding makes battle instincts dull,\nyou know.$"
 gBwText_34_9:
 	.string "Now. Come. On.\pStep on this switch, and what happens?\nMoi!$"
 gBwText_34_10:
-	.string "Yeeeeeeeeah! Thank you for going\nto the trouble of calling me out!\pI'll channel my gratitude into my\nPokémon's moves and...\lmake sure it gets to you!$"
+	.string "Yeeeeeeeeah! Thank you for going\nto the trouble of calling me out!\pI'll channel my gratitude into my\nPokémon's moves and...\lmake sure it gets to you!\p$"
 gBwText_34_11:
 	.string "If you hadn't stepped on that switch,\nI'd still be stuck hidden away.\pThat's right! Bug Gym Trainers like to\nbe bugged!$"
 gBwText_34_12:
 	.string "Hiding beneath the floor, I understand\nhow a Bug-type Pokémon feels.$"
 gBwText_34_13:
-	.string "What do you think of Castelia City?\pI bet, with all of the bustling people,\nyou started feeling worn down on your\lway to the Gym!\pNever mind! This will help. Take it!$"
+	.string "What do you think of Castelia City?\pI bet, with all of the bustling people,\nyou started feeling worn down on your\lway to the Gym!\pNever mind! This will help. Take it!\p$"
 gBwText_34_14:
 	.string "The theme of this Gym is\nwalking through walls.\pAt first glance, these funny honey\nwalls may look impassable or even\limpossible. If you try hard, it'll work\lout. So I say.\pBut...if it doesn't, here's a sweet tip:\nstep on the switches on the floor!$"
 gBwText_34_15:
@@ -6303,7 +6303,7 @@ gBwText_34_15:
 gBwText_34_16:
 	.string "The Gym Leader said he was going to\nPrime Pier and left for a little bit.\pYou're welcome to go track him down.$"
 gBwText_34_17:
-	.string "The Gym Leader said he was going to\nPrime Pier and left for a little bit.\lYou're welcome to go track him down.$"
+	.string "The Gym Leader said he was going to\nPrime Pier and left for a little bit.\lYou're welcome to go track him down.\p$"
 gBwText_34_18:
 	.string "Castelia Pokémon Gym\pGym Leader: Burgh\nCertified Trainers:\lCheren$"
 gBwText_34_19:
@@ -6338,27 +6338,27 @@ gBwTextTable_34:
 gBwTextCount_34:
 	.4byte 21
 gBwText_35_0:
-	.string "Burgh: That way!\pM'hm. Toward the Gym?!$"
+	.string "Burgh: That way!\pM'hm. Toward the Gym?!\p$"
 gBwText_35_1:
 	.string "Hey, Trainer!\pShow me your paces!\nGive me a whirl!$"
 gBwText_35_2:
-	.string "All riiight!\nA fight is like a dance!$"
+	.string "All riiight!\nA fight is like a dance!\p$"
 gBwText_35_3:
 	.string "Come on, man!\nYou gotta go with the flow!$"
 gBwText_35_4:
 	.string "Hey hey, Trainer!\pShow me what you can do!\nTake me on for a second!$"
 gBwText_35_5:
-	.string "All riiight!\nLet's get down!$"
+	.string "All riiight!\nLet's get down!\p$"
 gBwText_35_6:
-	.string "How 'bout that! Those were some smooth\nmoves, no doubt!\pBut it'd be even tighter if I had a\ngroup.$"
+	.string "How 'bout that! Those were some smooth\nmoves, no doubt!\pBut it'd be even tighter if I had a\ngroup.\p$"
 gBwText_35_7:
 	.string "Hey, you!\nWould you talk to the other Dancers?\pIf you invite both of them,\nthe three of us can groove as a team!$"
 gBwText_35_8:
-	.string "Same outfit as me!\nThat guy's a Dancer!$"
+	.string "Same outfit as me!\nThat guy's a Dancer!\p$"
 gBwText_35_9:
-	.string "The word on the street is...\pWho's that dancin' in a lonely street?\nWho's that dancin' in a port?\pWho can you meet? Word on the street!$"
+	.string "The word on the street is...\pWho's that dancin' in a lonely street?\nWho's that dancin' in a port?\pWho can you meet? Word on the street!\p$"
 gBwText_35_10:
-	.string "Thanks for talking to him!\nWe're checkin' out our moves!$"
+	.string "Thanks for talking to him!\nWe're checkin' out our moves!\p$"
 gBwText_35_11:
 	.string "Really? I'd sure show you some\nsweet moves if I had a team, though.$"
 gBwText_35_12:
@@ -6366,11 +6366,11 @@ gBwText_35_12:
 gBwText_35_13:
 	.string "Dancers dance!\nThe audience smiles!\lHearts beat with joy!\lEnough happiness to share!$"
 gBwText_35_14:
-	.string "Thanks, man! I've got the best team in\nthe world here! That's how I feel.$"
+	.string "Thanks, man! I've got the best team in\nthe world here! That's how I feel.\p$"
 gBwText_35_15:
-	.string "We communicate by dancing.\pIt's how we say happy things,\nsad things...\lHow we say the world shines brightly!$"
+	.string "We communicate by dancing.\pIt's how we say happy things,\nsad things...\lHow we say the world shines brightly!\p$"
 gBwText_35_16:
-	.string "All riiight!\nLet's dance!$"
+	.string "All riiight!\nLet's dance!\p$"
 gBwText_35_17:
 	.string "Landscapes with people...\nLandscapes with Pokémon...\pEach has power and beauty,\ncompelling me to draw them both.\pOh, my studio is down Mode Street a bit.$"
 gBwText_35_18:
@@ -6404,49 +6404,49 @@ gBwTextTable_35:
 gBwTextCount_35:
 	.4byte 20
 gBwText_36_0:
-	.string "Cheren: Hey, {STR_VAR_1}.\nI just challenged the Gym Leader Burgh.$"
+	.string "Cheren: Hey, {STR_VAR_1}.\nI just challenged the Gym Leader Burgh.\p$"
 gBwText_36_1:
-	.string "He's a seasoned Gym Leader.\nHe made me work for that Gym Badge!\pBut for me, Bug-type Pokémon\naren't much of a challenge.$"
+	.string "He's a seasoned Gym Leader.\nHe made me work for that Gym Badge!\pBut for me, Bug-type Pokémon\naren't much of a challenge.\p$"
 gBwText_36_2:
-	.string "I'm going to keep winning like this\nagainst all of the Unova region's Gym\lLeaders!\pThen, I'll head for the Pokémon League\nand outperform the Champion!\pIf I do that, everyone will admit\nwhat a strong Trainer I am...\pThat will make me feel truly alive...$"
+	.string "I'm going to keep winning like this\nagainst all of the Unova region's Gym\lLeaders!\pThen, I'll head for the Pokémon League\nand outperform the Champion!\pIf I do that, everyone will admit\nwhat a strong Trainer I am...\pThat will make me feel truly alive...\p$"
 gBwText_36_3:
-	.string "Burgh: Ah hah!\pYou're the one who fought\nTeam Plasma in Pinwheel Forest...\pIf I remember, your name is...\n{STR_VAR_1}!\pCome to challenge the Gym, I suppose?$"
+	.string "Burgh: Ah hah!\pYou're the one who fought\nTeam Plasma in Pinwheel Forest...\pIf I remember, your name is...\n{STR_VAR_1}!\pCome to challenge the Gym, I suppose?\p$"
 gBwText_36_4:
-	.string "Burgh: Ah hah!\pYou're the one who fought\nTeam Plasma in Pinwheel Forest...\pIf I remember, your name is...\p{STR_VAR_1}!\pCome to challenge the Gym, I suppose?$"
+	.string "Burgh: Ah hah!\pYou're the one who fought\nTeam Plasma in Pinwheel Forest...\pIf I remember, your name is...\p{STR_VAR_1}!\pCome to challenge the Gym, I suppose?\p$"
 gBwText_36_5:
-	.string "Aww. Sorry, but could you wait a bit?\pI was informed that Team Plasma\nhas shown up!\pIn fact... Come with me!\nI'm going to the dock at Prime Pier!$"
+	.string "Aww. Sorry, but could you wait a bit?\pI was informed that Team Plasma\nhas shown up!\pIn fact... Come with me!\nI'm going to the dock at Prime Pier!\p$"
 gBwText_36_6:
-	.string "Burgh: This is definitely the place.$"
+	.string "Burgh: This is definitely the place.\p$"
 gBwText_36_7:
 	.string "Team Plasma: No one's here! Not a soul!\pNo other Team Plasma members, nor any\nof the Seven Sages, are inside.\p...If you think I'm lying, why don't\nwe have a little battle and find out?$"
 gBwText_36_8:
-	.string "Team Plasma: Don't scare me like that.\nCome on!$"
+	.string "Team Plasma: Don't scare me like that.\nCome on!\p$"
 gBwText_36_9:
-	.string "Team Plasma: I...had a thought!\pI'll take care of this weak-looking\nrunt, so you can show off by handling\lthat tough-looking guy over there!$"
+	.string "Team Plasma: I...had a thought!\pI'll take care of this weak-looking\nrunt, so you can show off by handling\lthat tough-looking guy over there!\p$"
 gBwText_36_10:
 	.string "Think about how a Pokémon feels when\nit's being used by a pathetic Trainer!$"
 gBwText_36_11:
 	.string "What's your problem with\ntaking people's Pokémon?!$"
 gBwText_36_12:
-	.string "Burgh: Oh, please!\n{STR_VAR_1}, I'll leave that one to you!$"
+	.string "Burgh: Oh, please!\n{STR_VAR_1}, I'll leave that one to you!\p$"
 gBwText_36_13:
-	.string "Burgh: Oh, please!\n{STR_VAR_1}, I'll leave that one to you!$"
+	.string "Burgh: Oh, please!\n{STR_VAR_1}, I'll leave that one to you!\p$"
 gBwText_36_14:
 	.string "Burgh: Looks like our only\noption is to battle them and go on in.$"
 gBwText_36_15:
-	.string "Team Plasma: This is bad...\pBadbadbadbadbadbadbad!\pBad for Team Plasma!\nOr Plasbad, for short!\pIt's in my best interest to go\nreport to the Seven Sages right now!$"
+	.string "Team Plasma: This is bad...\pBadbadbadbadbadbadbad!\pBad for Team Plasma!\nOr Plasbad, for short!\pIt's in my best interest to go\nreport to the Seven Sages right now!\p$"
 gBwText_36_16:
-	.string "Iris: Phew, we got lost.\pEven with directions from the\nXtransceiver, I couldn't figure it out!$"
+	.string "Iris: Phew, we got lost.\pEven with directions from the\nXtransceiver, I couldn't figure it out!\p$"
 gBwText_36_17:
-	.string "Burgh: Team Plasma is inside.\pThe stolen Pokémon may be in\nthere as well.\lOK, I'm going in!$"
+	.string "Burgh: Team Plasma is inside.\pThe stolen Pokémon may be in\nthere as well.\lOK, I'm going in!\p$"
 gBwText_36_18:
-	.string "Iris: OK! This time, I'll join the fight!\pCome on, Bianca. You, too!$"
+	.string "Iris: OK! This time, I'll join the fight!\pCome on, Bianca. You, too!\p$"
 gBwText_36_19:
-	.string "Bianca: W-wait!\p{STR_VAR_1}! You come, too!$"
+	.string "Bianca: W-wait!\p{STR_VAR_1}! You come, too!\p$"
 gBwText_36_20:
 	.string "The Xtransceiver is ringing.$"
 gBwText_36_21:
-	.string "{STR_VAR_1} picked up the Xtransceiver.$"
+	.string "{STR_VAR_1} picked up the Xtransceiver.\p$"
 gBwText_36_22:
 	.string "What Gym Leaders test is the strength\nof the bond between the challenger\land his or her Pokémon!$"
 gBwText_36_23:
@@ -6509,35 +6509,35 @@ gBwTextTable_37:
 gBwTextCount_37:
 	.4byte 3
 gBwText_38_0:
-	.string "I finally get to eat it!\nIt was worth lining up!$"
+	.string "I finally get to eat it!\nIt was worth lining up!\p$"
 gBwText_38_1:
-	.string "I came all the way from Accumula Town\njust to have a taste!$"
+	.string "I came all the way from Accumula Town\njust to have a taste!\p$"
 gBwText_38_2:
-	.string "These sweets are mega popular!!$"
+	.string "These sweets are mega popular!!\p$"
 gBwText_38_3:
-	.string "That's a popular store for you!\nIt's amazingly crowded!$"
+	.string "That's a popular store for you!\nIt's amazingly crowded!\p$"
 gBwText_38_4:
 	.string "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City\lis talking about!\pAre you going to get in line?$"
 gBwText_38_5:
-	.string "I see!\nThe line gets really long!\pBut it's definitely delicious.\nIt's worth lining up!$"
+	.string "I see!\nThe line gets really long!\pBut it's definitely delicious.\nIt's worth lining up!\p$"
 gBwText_38_6:
-	.string "I see. Well, it is crowded.\pBut just between you and me,\nit's actually pretty empty today.\pUsually, it's sold out by now.$"
+	.string "I see. Well, it is crowded.\pBut just between you and me,\nit's actually pretty empty today.\pUsually, it's sold out by now.\p$"
 gBwText_38_7:
-	.string "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City\lis talking about!\pBut it looks like I got the last one.\nThey're sold out for today!$"
+	.string "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City\lis talking about!\pBut it looks like I got the last one.\nThey're sold out for today!\p$"
 gBwText_38_8:
-	.string "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City\lis talking about!\pBut it looks like I got the last one.\nThey're sold out for today!\pTry again on a different day!$"
+	.string "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City\lis talking about!\pBut it looks like I got the last one.\nThey're sold out for today!\pTry again on a different day!\p$"
 gBwText_38_9:
 	.string "How about Castelia City's famous\nCasteliacone!\pIt's $100.\nWould you like to buy one?$"
 gBwText_38_10:
 	.string "Oh, you really aren't going to buy one?\nThey'll sell out soon!$"
 gBwText_38_11:
-	.string "Thank you very much!\pWe hope you enjoy the cute appearance\nand the naive flavor!$"
+	.string "Thank you very much!\pWe hope you enjoy the cute appearance\nand the naive flavor!\p$"
 gBwText_38_12:
-	.string "Thank you very much!\p...Huh? Oh, dear!\nIt looks like you don't have enough\lmoney. Please come again sometime.$"
+	.string "Thank you very much!\p...Huh? Oh, dear!\nIt looks like you don't have enough\lmoney. Please come again sometime.\p$"
 gBwText_38_13:
-	.string "Thank you very much!\p...Huh? Oh, dear!\nIt looks like your Bag is full.\pPlease come again sometime.$"
+	.string "Thank you very much!\p...Huh? Oh, dear!\nIt looks like your Bag is full.\pPlease come again sometime.\p$"
 gBwText_38_14:
-	.string "Even though you waited in line...\nWell, please come again, OK?$"
+	.string "Even though you waited in line...\nWell, please come again, OK?\p$"
 gBwText_38_15:
 	.string "We sell Castelia City's famous\nCasteliacone here!\pBut the owner closes the\nshop for the winter!\pPlease come again when it gets warm!$"
 gBwText_38_16:
@@ -6644,13 +6644,13 @@ gBwTextTable_39:
 gBwTextCount_39:
 	.4byte 1
 gBwText_40_0:
-	.string "Where did I put those sunglasses?$"
+	.string "Where did I put those sunglasses?\p$"
 gBwText_40_1:
-	.string "Ah, I found them.\pAnd you've really got to have more\nlight to see your way by. \pTake this--it'll help you see in\ndark places.$"
+	.string "Ah, I found them.\pAnd you've really got to have more\nlight to see your way by. \pTake this--it'll help you see in\ndark places.\p$"
 gBwText_40_2:
-	.string "Meow!\nHow did you find me?!\pYou are something else! So, I'm going to\ngive you something. This!$"
+	.string "Meow!\nHow did you find me?!\pYou are something else! So, I'm going to\ngive you something. This!\p$"
 gBwText_40_3:
-	.string "If you use the move Flash, the accuracy\nof the opponent's moves goes down.\pWhen you use it twice, the rate to get\nhit by a move will be about half.\p'Cause it means more light!$"
+	.string "If you use the move Flash, the accuracy\nof the opponent's moves goes down.\pWhen you use it twice, the rate to get\nhit by a move will be about half.\p'Cause it means more light!\p$"
 gBwText_40_4:
 	.string "If you use the move Flash, the accuracy\nof the opponent's moves goes down.\pWhen you use it twice, the rate to get\nhit by a move will be about half.\p'Cause it means more light!$"
 gBwText_40_5:
@@ -6662,11 +6662,11 @@ gBwText_40_7:
 gBwText_40_8:
 	.string "Do you need something?\pWhat...?\nYou're looking for Dancers for a team?\pIt sounds very interesting, but I don't\nwant to do a favor for someone who\lisn't stronger than me.\pHey!\nLet's have a battle!$"
 gBwText_40_9:
-	.string "OK!\nLet's begin!$"
+	.string "OK!\nLet's begin!\p$"
 gBwText_40_10:
 	.string "Hmmmm...$"
 gBwText_40_11:
-	.string "You're going to create a dance team,\naren't you?\pIt sounds very interesting.\nI'd like to join up!$"
+	.string "You're going to create a dance team,\naren't you?\pIt sounds very interesting.\nI'd like to join up!\p$"
 gBwText_40_12:
 	.string "Café Sonata$"
 	.align 2
@@ -6693,13 +6693,13 @@ gBwText_41_0:
 gBwText_41_1:
 	.string "Hahaha!\nStrength is not in the size of a body.\pIt's in the size of the heart!$"
 gBwText_41_2:
-	.string "It is small compared to a luxury liner,\nbut the size of a ship doesn't change\lthe feeling of adventure when you're\lout on the open sea.$"
+	.string "It is small compared to a luxury liner,\nbut the size of a ship doesn't change\lthe feeling of adventure when you're\lout on the open sea.\p$"
 gBwText_41_3:
 	.string "Oh! You have a Liberty Pass.\pWould you like to go to Liberty Garden?$"
 gBwText_41_4:
-	.string "Your timing is perfect.\nThe ship is about to leave.\lPlease get aboard ship and wait.$"
+	.string "Your timing is perfect.\nThe ship is about to leave.\lPlease get aboard ship and wait.\p$"
 gBwText_41_5:
-	.string "If you'd like to go to Liberty Garden,\nplease let me know.$"
+	.string "If you'd like to go to Liberty Garden,\nplease let me know.\p$"
 gBwText_41_6:
 	.string "Would you like to go to Liberty Garden?$"
 gBwText_41_7:
@@ -6726,9 +6726,9 @@ gBwText_42_0:
 gBwText_42_1:
 	.string "People are quite different,\ndepending on where they live.\pIt's a bit surprising that rules and\nways of thinking are different just\lbecause the places we live are\ldifferent!$"
 gBwText_42_2:
-	.string "One person will be on board!\nPlease get on board!$"
+	.string "One person will be on board!\nPlease get on board!\p$"
 gBwText_42_3:
-	.string "Unity Tower is a place where Trainers\ngather from all over the world!\pIf you have friends who live far away,\nyou may be able to have a merry reunion!$"
+	.string "Unity Tower is a place where Trainers\ngather from all over the world!\pIf you have friends who live far away,\nyou may be able to have a merry reunion!\p$"
 gBwText_42_4:
 	.string "Please come again!$"
 gBwText_42_5:
@@ -6744,11 +6744,11 @@ gBwText_42_9:
 gBwText_42_10:
 	.string "What do you want?\pOh! The dance team! You're going to\nintroduce me to the team!\pOh! Then, before that, let's have a\nPokémon battle!$"
 gBwText_42_11:
-	.string "I was great in Pokémon lessons!$"
+	.string "I was great in Pokémon lessons!\p$"
 gBwText_42_12:
 	.string "If you want me to join your dance team,\nyou've got to be strong!$"
 gBwText_42_13:
-	.string "What was that?\pOh! The dance team!\nI will join the team!$"
+	.string "What was that?\pOh! The dance team!\nI will join the team!\p$"
 	.align 2
 	.global gBwTextTable_42
 gBwTextTable_42:
@@ -6770,39 +6770,39 @@ gBwTextTable_42:
 gBwTextCount_42:
 	.4byte 14
 gBwText_43_0:
-	.string "Burgh: Come on! This way!$"
+	.string "Burgh: Come on! This way!\p$"
 gBwText_43_1:
-	.string "Burgh: Team Plasma...\nThey took this young lady's Pokémon.$"
+	.string "Burgh: Team Plasma...\nThey took this young lady's Pokémon.\p$"
 gBwText_43_2:
-	.string "Bianca: {STR_VAR_1}, is there\nanything we can do? My Munna...\pTeam Plasma took it...$"
+	.string "Bianca: {STR_VAR_1}, is there\nanything we can do? My Munna...\pTeam Plasma took it...\p$"
 gBwText_43_3:
-	.string "???: I heard this lady's scream and\nran after the thief as fast as I could.\pBut this city is so big and so crowded...\nI'm afraid I lost them.$"
+	.string "???: I heard this lady's scream and\nran after the thief as fast as I could.\pBut this city is so big and so crowded...\nI'm afraid I lost them.\p$"
 gBwText_43_4:
-	.string "Burgh: Iris...\nYou did everything you could.$"
+	.string "Burgh: Iris...\nYou did everything you could.\p$"
 gBwText_43_5:
-	.string "Iris: But that's so bad!\pTaking people's Pokémon is really bad!\p'Cause it's really nice when\npeople and Pokémon are together!\pThey each have something the other\ndoesn't, and they help each other!$"
+	.string "Iris: But that's so bad!\pTaking people's Pokémon is really bad!\p'Cause it's really nice when\npeople and Pokémon are together!\pThey each have something the other\ndoesn't, and they help each other!\p$"
 gBwText_43_6:
-	.string "Bianca: Iris...$"
+	.string "Bianca: Iris...\p$"
 gBwText_43_7:
-	.string "Burgh: Agreed!\nNo fear--we will get that Pokémon back.$"
+	.string "Burgh: Agreed!\nNo fear--we will get that Pokémon back.\p$"
 gBwText_43_8:
-	.string "Right, {STR_VAR_1}?$"
+	.string "Right, {STR_VAR_1}?\p$"
 gBwText_43_9:
-	.string "Right, {STR_VAR_1}?$"
+	.string "Right, {STR_VAR_1}?\p$"
 gBwText_43_10:
-	.string "Having said that, finding a person or a\nPokémon here in Castelia City will be\llike finding a needle in a haystack.$"
+	.string "Having said that, finding a person or a\nPokémon here in Castelia City will be\llike finding a needle in a haystack.\p$"
 gBwText_43_11:
-	.string "Team Plasma: I spy a Gym Leader?!\pLast time went so well, I thought\nI'd grab another Pokémon...\lRethinking...\lI need to get out of here!$"
+	.string "Team Plasma: I spy a Gym Leader?!\pLast time went so well, I thought\nI'd grab another Pokémon...\lRethinking...\lI need to get out of here!\p$"
 gBwText_43_12:
-	.string "Burgh: {STR_VAR_1}, let's go!\pIris! You stay by that young lady's\nside.$"
+	.string "Burgh: {STR_VAR_1}, let's go!\pIris! You stay by that young lady's\nside.\p$"
 gBwText_43_13:
-	.string "Burgh: {STR_VAR_1}, let's go!\pIris! You stay by that young lady's\nside.$"
+	.string "Burgh: {STR_VAR_1}, let's go!\pIris! You stay by that young lady's\nside.\p$"
 gBwText_43_14:
-	.string "Iris: I'm gonna be Bianca's bodyguard.\pSo you go after those bad guys, OK?$"
+	.string "Iris: I'm gonna be Bianca's bodyguard.\pSo you go after those bad guys, OK?\p$"
 gBwText_43_15:
 	.string "Iris: I'm gonna be Bianca's bodyguard.\pSo you go after those bad guys, OK?$"
 gBwText_43_16:
-	.string "Iris: I'm gonna be Bianca's bodyguard.\pSo you go after those bad guys, OK?$"
+	.string "Iris: I'm gonna be Bianca's bodyguard.\pSo you go after those bad guys, OK?\p$"
 gBwText_43_17:
 	.string "Iris: I'm gonna be Bianca's bodyguard.\pSo you go after those bad guys, OK?$"
 gBwText_43_18:
@@ -6841,7 +6841,7 @@ gBwTextCount_43:
 gBwText_44_0:
 	.string "Welcome to the Royal Unova!\pThe scenery is exhilarating,\nthe battles are exciting.\pThe ticket is $1,000.\nWould you like to get on board?$"
 gBwText_44_1:
-	.string "The Royal Unova leaves once a day,\nonly in the evening.\lIt is a cruiser-type passenger ship.$"
+	.string "The Royal Unova leaves once a day,\nonly in the evening.\lIt is a cruiser-type passenger ship.\p$"
 gBwText_44_2:
 	.string "The Royal Unova operates only in\nthe evening.\lPlease come back again.$"
 gBwText_44_3:
@@ -6849,13 +6849,13 @@ gBwText_44_3:
 gBwText_44_4:
 	.string "The ticket is $1,000.\nWould you like to get on board?$"
 gBwText_44_5:
-	.string "The ship goes under a big bridge called\nSkyarrow Bridge in the Unova region,\lthen turns around at Marvelous Bridge\land returns to Castelia City.\pWe'll let you know when it's time\nto leave by blowing a whistle five times.$"
+	.string "The ship goes under a big bridge called\nSkyarrow Bridge in the Unova region,\lthen turns around at Marvelous Bridge\land returns to Castelia City.\pWe'll let you know when it's time\nto leave by blowing a whistle five times.\p$"
 gBwText_44_6:
-	.string "From the deck of the world-famous\nRoyal Unova, you can enjoy a\lspectacular view.\pAnd the passenger cabins are full of\nTrainers who love to battle.\pPlease enjoy both the view and\nthe battles!\pNote that as C-Gears may affect radio\nsignals or instruments in the ship, we\lask that you refrain from using them.\lThank you.$"
+	.string "From the deck of the world-famous\nRoyal Unova, you can enjoy a\lspectacular view.\pAnd the passenger cabins are full of\nTrainers who love to battle.\pPlease enjoy both the view and\nthe battles!\pNote that as C-Gears may affect radio\nsignals or instruments in the ship, we\lask that you refrain from using them.\lThank you.\p$"
 gBwText_44_7:
 	.string "The power of the C-Gear will be turned\noff. Is that OK?$"
 gBwText_44_8:
-	.string "We are leaving the port shortly.\nBon voyage!$"
+	.string "We are leaving the port shortly.\nBon voyage!\p$"
 gBwText_44_9:
 	.string "Certainly.\nPlease come back again.$"
 gBwText_44_10:
@@ -6863,7 +6863,7 @@ gBwText_44_10:
 gBwText_44_11:
 	.string "We are closed for the day.\nPlease come again tomorrow.$"
 gBwText_44_12:
-	.string "Congratulations!\pYou've defeated all the Trainers\non the ship!\pPlease accept this prize.$"
+	.string "Congratulations!\pYou've defeated all the Trainers\non the ship!\pPlease accept this prize.\p$"
 gBwText_44_13:
 	.string "The Royal Unova is now in preparation.\pWe are working very hard to ready the\nship for the best Pokémon Trainers.$"
 gBwText_44_14:
@@ -6898,11 +6898,11 @@ gBwTextCount_44:
 gBwText_45_0:
 	.string "Pansage, Pansear, and Panpour are\nPokémon that evolve with special\lstones!\pWhich Pokémon do you want to evolve?$"
 gBwText_45_1:
-	.string "Pansage...\nThen, it's a Leaf Stone you need.$"
+	.string "Pansage...\nThen, it's a Leaf Stone you need.\p$"
 gBwText_45_2:
-	.string "Pansear...\nThen, it's a Fire Stone you need.$"
+	.string "Pansear...\nThen, it's a Fire Stone you need.\p$"
 gBwText_45_3:
-	.string "Panpour...\nThen, it's a Water Stone you need.$"
+	.string "Panpour...\nThen, it's a Water Stone you need.\p$"
 gBwText_45_4:
 	.string "You might already know this, but I will\ngive you some advice!\pWhen a Pokémon evolves, it will be more\npowerful, but it will be slower to learn\la new move.\pThis is especially true for Pokémon\nthat evolve with stones.\pSo, it's up to you: you can have it learn\na good move and then evolve it with\la stone, or evolve it with a stone fast\land then have it learn a move with a TM!$"
 gBwText_45_5:
@@ -6961,7 +6961,7 @@ gBwText_46_5:
 gBwText_46_6:
 	.string "When you're tired, take a rest!\nIt's the same for people and Pokémon.$"
 gBwText_46_7:
-	.string "Wanna recover Pokémon?\nOh, soooooorry!$"
+	.string "Wanna recover Pokémon?\nOh, soooooorry!\p$"
 gBwText_46_8:
 	.string "Do you know Geonet?$"
 gBwText_46_9:
@@ -7001,13 +7001,13 @@ gBwText_47_4:
 gBwText_47_5:
 	.string "NO$"
 gBwText_47_6:
-	.string "What are people's favorite things?\nWhat is popular right now?\pHave you ever wondered about\nthese things?\pWelcome to Passerby Analytics HQ!\pThis is where you can find\nall the answers.\p...You have good eyes.\nEyes full of curiosity.\p...Good! I will specially appoint you\nas a statistician!$"
+	.string "What are people's favorite things?\nWhat is popular right now?\pHave you ever wondered about\nthese things?\pWelcome to Passerby Analytics HQ!\pThis is where you can find\nall the answers.\p...You have good eyes.\nEyes full of curiosity.\p...Good! I will specially appoint you\nas a statistician!\p$"
 gBwText_47_7:
-	.string "{STR_VAR_2} was appointed\nas a statistician!$"
+	.string "{STR_VAR_2} was appointed\nas a statistician!\p$"
 gBwText_47_8:
-	.string "Statisticians have only one task!\nThey conduct requested surveys.\pFirst, you'll receive survey requests\nfrom me.\pThen, with the Survey Radar, you'll\nchoose the survey you want to conduct.\pThen, if you pass by a lot of people,\nthe radar will collect the information.\pOf course, we've prepared compensation\nfor the survey.\pStatistician {STR_VAR_2}!\nI expect you to do a great job!$"
+	.string "Statisticians have only one task!\nThey conduct requested surveys.\pFirst, you'll receive survey requests\nfrom me.\pThen, with the Survey Radar, you'll\nchoose the survey you want to conduct.\pThen, if you pass by a lot of people,\nthe radar will collect the information.\pOf course, we've prepared compensation\nfor the survey.\pStatistician {STR_VAR_2}!\nI expect you to do a great job!\p$"
 gBwText_47_9:
-	.string "Statistician {STR_VAR_2},\ngood to see you!\pAre you surveying people vigorously?$"
+	.string "Statistician {STR_VAR_2},\ngood to see you!\pAre you surveying people vigorously?\p$"
 gBwText_47_10:
 	.string "You've finished all the requests.\pFrom now on, feel free to survey\nwhatever you want to know!$"
 gBwText_47_11:
@@ -7029,9 +7029,9 @@ gBwText_47_18:
 gBwText_47_19:
 	.string "Cancel$"
 gBwText_47_20:
-	.string "A timed survey, right?\pThis is a survey to collect data\nfor a specified time.$"
+	.string "A timed survey, right?\pThis is a survey to collect data\nfor a specified time.\p$"
 gBwText_47_21:
-	.string "A head-count survey, right?\pThis is a survey to collect data for\na specified number of people.$"
+	.string "A head-count survey, right?\pThis is a survey to collect data for\na specified number of people.\p$"
 gBwText_47_22:
 	.string "Please choose a request on which\nyou are going to conduct a survey.$"
 gBwText_47_23:
@@ -7093,157 +7093,157 @@ gBwText_47_50:
 gBwText_47_51:
 	.string "Cancel$"
 gBwText_47_52:
-	.string "This survey is...\na request from me.\pYou need to find out which is more\npopular, Pokémon Black Version\lor Pokémon White Version.\pThe survey must be conducted for\ntwo hours or more.\pI'm thinking of taking up Pokémon, too.\nI want to know which one is most\lpopular.$"
+	.string "This survey is...\na request from me.\pYou need to find out which is more\npopular, Pokémon Black Version\lor Pokémon White Version.\pThe survey must be conducted for\ntwo hours or more.\pI'm thinking of taking up Pokémon, too.\nI want to know which one is most\lpopular.\p$"
 gBwText_47_53:
-	.string "This survey is...\na request from a Pokémon Professor.\pYou need to find out the most popular\nstarter Pokémon.\pThe survey must be conducted for\ntwo hours or more.\pHe wants to use the results\nfor his research.$"
+	.string "This survey is...\na request from a Pokémon Professor.\pYou need to find out the most popular\nstarter Pokémon.\pThe survey must be conducted for\ntwo hours or more.\pHe wants to use the results\nfor his research.\p$"
 gBwText_47_54:
-	.string "This survey is...\na request from a mother.\pYou need to find out how long people\nhave been playing the game.\pThe survey must be conducted for\nfour hours or more.\pShe wants to compare her child's game\ntime and the result of the survey.$"
+	.string "This survey is...\na request from a mother.\pYou need to find out how long people\nhave been playing the game.\pThe survey must be conducted for\nfour hours or more.\pShe wants to compare her child's game\ntime and the result of the survey.\p$"
 gBwText_47_55:
-	.string "This survey is...\na request from a newspaper company.\pYou need to find out which are the\nmajority, men or women.\pThe survey must be conducted for\nfour hours or more.\pThey want to publish the result\nin tomorrow's morning paper.$"
+	.string "This survey is...\na request from a newspaper company.\pYou need to find out which are the\nmajority, men or women.\pThe survey must be conducted for\nfour hours or more.\pThey want to publish the result\nin tomorrow's morning paper.\p$"
 gBwText_47_56:
-	.string "This survey is...\na request from a magazine company.\pYou need to find out the most\ncommon job.\pThe survey must be conducted for\nfour hours or more.\pThey want to use the result for their\nfeature article.$"
+	.string "This survey is...\na request from a magazine company.\pYou need to find out the most\ncommon job.\pThe survey must be conducted for\nfour hours or more.\pThey want to use the result for their\nfeature article.\p$"
 gBwText_47_57:
-	.string "This survey is...\na request from a leisure company.\pYou need to find out the most\ncommon hobby.\pThe survey must be conducted for\nfour hours or more.\pThey want to use the result as a\nreference for their projects.$"
+	.string "This survey is...\na request from a leisure company.\pYou need to find out the most\ncommon hobby.\pThe survey must be conducted for\nfour hours or more.\pThey want to use the result as a\nreference for their projects.\p$"
 gBwText_47_58:
-	.string "This survey is...\na request from me.\pYou need to find out which one is more\npopular, battles or trades.\pThe survey must be conducted for\neight hours or more.\pLately, I've been addicted to Pokémon,\nso I want to know how other people play.$"
+	.string "This survey is...\na request from me.\pYou need to find out which one is more\npopular, battles or trades.\pThe survey must be conducted for\neight hours or more.\pLately, I've been addicted to Pokémon,\nso I want to know how other people play.\p$"
 gBwText_47_59:
-	.string "This survey is...\na request from a girl.\pYou need to find out the most popular\nkind of Pokémon.\pThe survey must be conducted for\neight hours or more.\pShe wants to submit the result as her\nhomework.$"
+	.string "This survey is...\na request from a girl.\pYou need to find out the most popular\nkind of Pokémon.\pThe survey must be conducted for\neight hours or more.\pShe wants to submit the result as her\nhomework.\p$"
 gBwText_47_60:
-	.string "This survey is...\na request from a Trainer.\pYou need to find out the most popular\nPokémon type.\pThe survey must be conducted for\neight hours or more.\pHe wants to use the result to plan\nhis battles.$"
+	.string "This survey is...\na request from a Trainer.\pYou need to find out the most popular\nPokémon type.\pThe survey must be conducted for\neight hours or more.\pHe wants to use the result to plan\nhis battles.\p$"
 gBwText_47_61:
-	.string "This survey is...\na request from a real-estate firm.\pYou need to find out where people want\nto live, in a city or in the countryside.\pThe survey must be conducted for\neight hours or more.\pThey want to use the result for\ntheir business.$"
+	.string "This survey is...\na request from a real-estate firm.\pYou need to find out where people want\nto live, in a city or in the countryside.\pThe survey must be conducted for\neight hours or more.\pThey want to use the result for\ntheir business.\p$"
 gBwText_47_62:
-	.string "This survey is...\na request from me.\pYou need to find out which one people\nwant more, time or money,\land what's most important to people.\pThe survey must be conducted for\n12 hours or more.\pI'd like to know...\nwhat people cherish the most...\pWhat? Why?\nI cannot tell you the reason.$"
+	.string "This survey is...\na request from me.\pYou need to find out which one people\nwant more, time or money,\land what's most important to people.\pThe survey must be conducted for\n12 hours or more.\pI'd like to know...\nwhat people cherish the most...\pWhat? Why?\nI cannot tell you the reason.\p$"
 gBwText_47_63:
-	.string "This survey is...\na request from me.\pYou need to find out which kind of\nperson is more popular, a smart person\lor an athletic person...\pand which one people desire more,\nappearance or substance.\pThe survey must be conducted for\n12 hours or more.\pIt's a survey about the most popular\ntype of person.\pWhat? Did something happen?\nNo, nothing... Never mind!$"
+	.string "This survey is...\na request from me.\pYou need to find out which kind of\nperson is more popular, a smart person\lor an athletic person...\pand which one people desire more,\nappearance or substance.\pThe survey must be conducted for\n12 hours or more.\pIt's a survey about the most popular\ntype of person.\pWhat? Did something happen?\nNo, nothing... Never mind!\p$"
 gBwText_47_64:
-	.string "This survey is...\na request from me.\pYou need to find out people's favorite\nseason and favorite food.\pThe survey must be conducted for\n12 hours or more.\pDon't you want to offer delicious food\ndepending on the season?\pTo whom? That's a secret!$"
+	.string "This survey is...\na request from me.\pYou need to find out people's favorite\nseason and favorite food.\pThe survey must be conducted for\n12 hours or more.\pDon't you want to offer delicious food\ndepending on the season?\pTo whom? That's a secret!\p$"
 gBwText_47_65:
-	.string "This survey is...\na request from an artist.\pYou need to find out people's favorite\ncolors and favorite music.\pThe survey must be conducted for\n12 hours or more.\pHe wants to use the result for his art.$"
+	.string "This survey is...\na request from an artist.\pYou need to find out people's favorite\ncolors and favorite music.\pThe survey must be conducted for\n12 hours or more.\pHe wants to use the result for his art.\p$"
 gBwText_47_66:
-	.string "This survey is...\na request from a popular singer.\pYou need to find out\npeople's favorite music.\pThe survey must be conducted for\n16 hours or more.\pShe wants to use the result\nfor her new song.$"
+	.string "This survey is...\na request from a popular singer.\pYou need to find out\npeople's favorite music.\pThe survey must be conducted for\n16 hours or more.\pShe wants to use the result\nfor her new song.\p$"
 gBwText_47_67:
-	.string "This survey is...\na request from me.\pYou need to find out people's favorite\nTV programs and movies.\pThe survey must be conducted for\n16 hours or more.\pI want to have a lot of things to talk\nabout. So I need to know the trends!$"
+	.string "This survey is...\na request from me.\pYou need to find out people's favorite\nTV programs and movies.\pThe survey must be conducted for\n16 hours or more.\pI want to have a lot of things to talk\nabout. So I need to know the trends!\p$"
 gBwText_47_68:
-	.string "This survey is...\na request from a student.\pYou need to find out\npeople's favorite time in school.\pThe survey must be conducted for\n16 hours or more.\pHe wants to use the result\nfor his school life.$"
+	.string "This survey is...\na request from a student.\pYou need to find out\npeople's favorite time in school.\pThe survey must be conducted for\n16 hours or more.\pHe wants to use the result\nfor his school life.\p$"
 gBwText_47_69:
-	.string "This survey is...\na request from a teacher.\pYou need to find out people's favorite\nsubjects and weakest subjects.\pThe survey must be conducted for\n16 hours or more.\pShe wants to use the result\nfor her classes.$"
+	.string "This survey is...\na request from a teacher.\pYou need to find out people's favorite\nsubjects and weakest subjects.\pThe survey must be conducted for\n16 hours or more.\pShe wants to use the result\nfor her classes.\p$"
 gBwText_47_70:
-	.string "This survey is...\na request from an athlete.\pYou need to find out\nthe most popular sport.\pThe survey must be conducted for\n20 hours or more.\pHe wants to use the result\nfor his games.$"
+	.string "This survey is...\na request from an athlete.\pYou need to find out\nthe most popular sport.\pThe survey must be conducted for\n20 hours or more.\pHe wants to use the result\nfor his games.\p$"
 gBwText_47_71:
-	.string "This survey is...\na request from me.\pYou need to find out the most popular\nway to spend a holiday, and the most\lpopular fun place.\pThe survey must be conducted for\n20 hours or more.\pWhy? Well, to tell you the truth,\nI have a date next weekend.\pSo, I want to check out some\ntrendy places.$"
+	.string "This survey is...\na request from me.\pYou need to find out the most popular\nway to spend a holiday, and the most\lpopular fun place.\pThe survey must be conducted for\n20 hours or more.\pWhy? Well, to tell you the truth,\nI have a date next weekend.\pSo, I want to check out some\ntrendy places.\p$"
 gBwText_47_72:
-	.string "This survey is...\na request from a Pokémon fan.\pYou need to find out what people most\nwant to become.\pThe survey must be conducted for\n20 hours or more.\pHe wants to use the result\nto promote Pokémon.$"
+	.string "This survey is...\na request from a Pokémon fan.\pYou need to find out what people most\nwant to become.\pThe survey must be conducted for\n20 hours or more.\pHe wants to use the result\nto promote Pokémon.\p$"
 gBwText_47_73:
-	.string "This survey is...\na request from a Gym Leader.\pYou need to find out who is the most\npopular Gym Leader.\pThe survey must be conducted for\n24 hours or more.\pHe wants to use the result\nfor his Gym operation.$"
+	.string "This survey is...\na request from a Gym Leader.\pYou need to find out who is the most\npopular Gym Leader.\pThe survey must be conducted for\n24 hours or more.\pHe wants to use the result\nfor his Gym operation.\p$"
 gBwText_47_74:
-	.string "This survey is...\na request from me.\pYou need to find out the most fun part\nof Pokémon.\pThe survey must be conducted\nfor 24 hours or more.\p...There is a lot going on for grown-ups.\pFrom now on, I will live a life dedicated\nto Pokémon.\pI will research the appeal of Pokémon!$"
+	.string "This survey is...\na request from me.\pYou need to find out the most fun part\nof Pokémon.\pThe survey must be conducted\nfor 24 hours or more.\p...There is a lot going on for grown-ups.\pFrom now on, I will live a life dedicated\nto Pokémon.\pI will research the appeal of Pokémon!\p$"
 gBwText_47_75:
-	.string "...Oh?\pYou've passed by so many people\nalready! I knew you could do it,\l{STR_VAR_2}.\pI think the current data is enough.\nPlease report the survey results to me!$"
+	.string "...Oh?\pYou've passed by so many people\nalready! I knew you could do it,\l{STR_VAR_2}.\pI think the current data is enough.\nPlease report the survey results to me!\p$"
 gBwText_47_76:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by\nfive or more people to find out which is\lmore popular, Pokémon Black Version\lor Pokémon White Version.\pI'm thinking of taking up Pokémon, too.\nI want to know which one is most\lpopular.$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by\nfive or more people to find out which is\lmore popular, Pokémon Black Version\lor Pokémon White Version.\pI'm thinking of taking up Pokémon, too.\nI want to know which one is most\lpopular.\p$"
 gBwText_47_77:
-	.string "This survey is...\na request from a Pokémon Professor.\pThis survey requires you to pass by\nfive or more people to find out\lthe most-picked starter Pokémon.\pHe wants to use the result of the\nsurvey for his research.$"
+	.string "This survey is...\na request from a Pokémon Professor.\pThis survey requires you to pass by\nfive or more people to find out\lthe most-picked starter Pokémon.\pHe wants to use the result of the\nsurvey for his research.\p$"
 gBwText_47_78:
-	.string "This survey is...\na request from a mother.\pThis survey requires you to pass by\nten or more people to find out\lhow long people have spent playing\lthe game.\pShe wants to compare her child's\ngame time with the result of the survey.$"
+	.string "This survey is...\na request from a mother.\pThis survey requires you to pass by\nten or more people to find out\lhow long people have spent playing\lthe game.\pShe wants to compare her child's\ngame time with the result of the survey.\p$"
 gBwText_47_79:
-	.string "This survey is...\na request from a newspaper company.\pThis survey requires you to pass by\nten or more people to find out\lwhich are the majority,\lmen or women.\pThey want to publish the result\nin tomorrow's morning paper.$"
+	.string "This survey is...\na request from a newspaper company.\pThis survey requires you to pass by\nten or more people to find out\lwhich are the majority,\lmen or women.\pThey want to publish the result\nin tomorrow's morning paper.\p$"
 gBwText_47_80:
-	.string "This survey is...\na request from a magazine company.\pThis survey requires you to pass by\nten or more people to find out\lthe most common job.\pThey want to use the result\nfor their feature article.$"
+	.string "This survey is...\na request from a magazine company.\pThis survey requires you to pass by\nten or more people to find out\lthe most common job.\pThey want to use the result\nfor their feature article.\p$"
 gBwText_47_81:
-	.string "This survey is...\na request from a leisure company.\pThis survey requires you to pass by\nten or more people to find out\lthe most common hobby.\pThey want to use the result\nas a reference for their projects.$"
+	.string "This survey is...\na request from a leisure company.\pThis survey requires you to pass by\nten or more people to find out\lthe most common hobby.\pThey want to use the result\nas a reference for their projects.\p$"
 gBwText_47_82:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n20 or more people to find out\lwhich one is more popular,\lbattles or trades.\pLately, I've been addicted to Pokémon,\nand I want to know how people play it.$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n20 or more people to find out\lwhich one is more popular,\lbattles or trades.\pLately, I've been addicted to Pokémon,\nand I want to know how people play it.\p$"
 gBwText_47_83:
-	.string "This survey is...\na request from a girl.\pThis survey requires you to pass by\n20 or more people to find out\lthe most popular kind of Pokémon.\pShe wants to submit the result\nas her homework.$"
+	.string "This survey is...\na request from a girl.\pThis survey requires you to pass by\n20 or more people to find out\lthe most popular kind of Pokémon.\pShe wants to submit the result\nas her homework.\p$"
 gBwText_47_84:
-	.string "This survey is...\na request from a Trainer.\pThis survey requires you to pass by\n20 or more people to find out\lthe most popular Pokémon type.\pHe wants to use the result\nfor his battles.$"
+	.string "This survey is...\na request from a Trainer.\pThis survey requires you to pass by\n20 or more people to find out\lthe most popular Pokémon type.\pHe wants to use the result\nfor his battles.\p$"
 gBwText_47_85:
-	.string "This survey is...\na request from a real-estate firm.\pThis survey requires you to pass by\n20 or more people to find out\lwhere people want to live,\lin a city or in the countryside.\pThey want to use the result\nfor their business.$"
+	.string "This survey is...\na request from a real-estate firm.\pThis survey requires you to pass by\n20 or more people to find out\lwhere people want to live,\lin a city or in the countryside.\pThey want to use the result\nfor their business.\p$"
 gBwText_47_86:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n30 or more people to find out\lwhich one people want, time or money,\land what's most important to people.\pI'd like to know... \nwhat people cherish the most...\pWhat? Why?\nI cannot tell you the reason.$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n30 or more people to find out\lwhich one people want, time or money,\land what's most important to people.\pI'd like to know... \nwhat people cherish the most...\pWhat? Why?\nI cannot tell you the reason.\p$"
 gBwText_47_87:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n30 or more people to find out\lwhich person is more popular, \la smart person or an athletic person...\pand which one people desire more,\nappearance or substance.\pIt's a survey about the most popular\nkind of person.\pWhat?\nDid something happen?\pNo, nothing...\nNever mind!$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n30 or more people to find out\lwhich person is more popular, \la smart person or an athletic person...\pand which one people desire more,\nappearance or substance.\pIt's a survey about the most popular\nkind of person.\pWhat?\nDid something happen?\pNo, nothing...\nNever mind!\p$"
 gBwText_47_88:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n30 or more people to find out\lpeople's favorite seasons and\lfavorite food.\pDon't you want to offer delicious food\ndepending on the season?\pTo whom?\nThat's a secret!$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n30 or more people to find out\lpeople's favorite seasons and\lfavorite food.\pDon't you want to offer delicious food\ndepending on the season?\pTo whom?\nThat's a secret!\p$"
 gBwText_47_89:
-	.string "This survey is...\na request from an artist.\pThis survey requires you to pass by\n30 or more people to find out\lpeople's favorite colors and music.\pHe wants to use the result\nfor his art.$"
+	.string "This survey is...\na request from an artist.\pThis survey requires you to pass by\n30 or more people to find out\lpeople's favorite colors and music.\pHe wants to use the result\nfor his art.\p$"
 gBwText_47_90:
-	.string "This survey is...\na request from a popular singer.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite music.\pShe wants to use the result\nfor her new song.$"
+	.string "This survey is...\na request from a popular singer.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite music.\pShe wants to use the result\nfor her new song.\p$"
 gBwText_47_91:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite TV programs\land movies.\pI want to have a lot of things to talk\nabout. So I need to know the trends!$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite TV programs\land movies.\pI want to have a lot of things to talk\nabout. So I need to know the trends!\p$"
 gBwText_47_92:
-	.string "This survey is...\na request from a student.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite time in school.\pHe wants to use the result\nfor his school life.$"
+	.string "This survey is...\na request from a student.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite time in school.\pHe wants to use the result\nfor his school life.\p$"
 gBwText_47_93:
-	.string "This survey is...\na request from a teacher.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite subjects\land weakest subjects.\pShe wants to use the result\nfor her classes.$"
+	.string "This survey is...\na request from a teacher.\pThis survey requires you to pass by\n40 or more people to find out\lpeople's favorite subjects\land weakest subjects.\pShe wants to use the result\nfor her classes.\p$"
 gBwText_47_94:
-	.string "This survey is...\na request from an athlete.\pThis survey requires you to pass by\n50 or more people to find out\lthe most popular sport.\pHe wants to use the result\nfor his games.$"
+	.string "This survey is...\na request from an athlete.\pThis survey requires you to pass by\n50 or more people to find out\lthe most popular sport.\pHe wants to use the result\nfor his games.\p$"
 gBwText_47_95:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by 50\nor more people to find out the most\lpopular way to spend a holiday, and the\lmost popular fun place.\pTo tell you the truth, \nI have a date next weekend.\pSo, I want to check out\ntrendy places.$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by 50\nor more people to find out the most\lpopular way to spend a holiday, and the\lmost popular fun place.\pTo tell you the truth, \nI have a date next weekend.\pSo, I want to check out\ntrendy places.\p$"
 gBwText_47_96:
-	.string "This survey is...\na request from a Pokémon fan.\pThis survey requires you to pass by\n50 or more people to find out\lwhat people want to become the most.\pHe wants to use the result\nto promote Pokémon.$"
+	.string "This survey is...\na request from a Pokémon fan.\pThis survey requires you to pass by\n50 or more people to find out\lwhat people want to become the most.\pHe wants to use the result\nto promote Pokémon.\p$"
 gBwText_47_97:
-	.string "This survey is...\na request from a Gym Leader.\pThis survey requires you to pass by\n100 or more people to find out\lthe most popular Gym Leader.\pHe wants to use the result\nfor his Gym operation.$"
+	.string "This survey is...\na request from a Gym Leader.\pThis survey requires you to pass by\n100 or more people to find out\lthe most popular Gym Leader.\pHe wants to use the result\nfor his Gym operation.\p$"
 gBwText_47_98:
-	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n100 or more people to find out\lthe most fun part of Pokémon.\p...There is a lot going on for grown-ups.\pFrom now on, I will live a life dedicated\nto Pokémon.\pI will research the appeal of Pokémon!$"
+	.string "This survey is...\na request from me.\pThis survey requires you to pass by\n100 or more people to find out\lthe most fun part of Pokémon.\p...There is a lot going on for grown-ups.\pFrom now on, I will live a life dedicated\nto Pokémon.\pI will research the appeal of Pokémon!\p$"
 gBwText_47_99:
-	.string "...Oh?\pYou've already got the data\nfor this survey!\pI knew you could do it, {STR_VAR_2}.\nPlease report the survey result to me!$"
+	.string "...Oh?\pYou've already got the data\nfor this survey!\pI knew you could do it, {STR_VAR_2}.\nPlease report the survey result to me!\p$"
 gBwText_47_100:
 	.string "Will you accept this survey request?$"
 gBwText_47_101:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Which version is more popular?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Which version is more popular?“\p$"
 gBwText_47_102:
-	.string "{STR_VAR_2}\naccepted the survey request\l“The first Pokémon\lyou picked?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“The first Pokémon\lyou picked?“\p$"
 gBwText_47_103:
-	.string "{STR_VAR_2}\naccepted the survey request\l“How long have you been playing?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“How long have you been playing?“\p$"
 gBwText_47_104:
-	.string "{STR_VAR_2}\naccepted the survey request\l“More men or more women?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“More men or more women?“\p$"
 gBwText_47_105:
-	.string "{STR_VAR_2}\naccepted the survey request\l“The most common job?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“The most common job?“\p$"
 gBwText_47_106:
-	.string "{STR_VAR_2}\naccepted the survey request\l“The most common hobby?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“The most common hobby?“\p$"
 gBwText_47_107:
-	.string "{STR_VAR_2}\naccepted the survey request\l“More popular,\lbattles or trades?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“More popular,\lbattles or trades?“\p$"
 gBwText_47_108:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite kind of Pokémon?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite kind of Pokémon?“\p$"
 gBwText_47_109:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite Pokémon type?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite Pokémon type?“\p$"
 gBwText_47_110:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Where do people prefer to live?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Where do people prefer to live?“\p$"
 gBwText_47_111:
-	.string "{STR_VAR_2}\naccepted the survey request\l“About what's most important.“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“About what's most important.“\p$"
 gBwText_47_112:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite kinds of people?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite kinds of people?“\p$"
 gBwText_47_113:
-	.string "{STR_VAR_2}\naccepted the survey request\l“About seasons.“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“About seasons.“\p$"
 gBwText_47_114:
-	.string "{STR_VAR_2}\naccepted the survey request\l“About art.“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“About art.“\p$"
 gBwText_47_115:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite music?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite music?“\p$"
 gBwText_47_116:
-	.string "{STR_VAR_2}\naccepted the survey request\l“About TV and movies.“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“About TV and movies.“\p$"
 gBwText_47_117:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite time in school?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Favorite time in school?“\p$"
 gBwText_47_118:
-	.string "{STR_VAR_2}\naccepted the survey request\l“About study.“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“About study.“\p$"
 gBwText_47_119:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Most popular sport?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Most popular sport?“\p$"
 gBwText_47_120:
-	.string "{STR_VAR_2}\naccepted the survey request\l“About a holiday.“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“About a holiday.“\p$"
 gBwText_47_121:
-	.string "{STR_VAR_2}\naccepted the survey request\l“What do you want to\lbecome the most?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“What do you want to\lbecome the most?“\p$"
 gBwText_47_122:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Most popular\lGym Leader?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Most popular\lGym Leader?“\p$"
 gBwText_47_123:
-	.string "{STR_VAR_2}\naccepted the survey request\l“Most fun part of Pokémon?“$"
+	.string "{STR_VAR_2}\naccepted the survey request\l“Most fun part of Pokémon?“\p$"
 gBwText_47_124:
 	.string "Then, when you finish the survey,\nplease come and report it to me.$"
 gBwText_47_125:
-	.string "Then, when you finish the survey,\nplease come and report it to me.$"
+	.string "Then, when you finish the survey,\nplease come and report it to me.\p$"
 gBwText_47_126:
 	.string "Accept another request?$"
 gBwText_47_127:
-	.string "You have finished the survey!\nPlease report the survey result.$"
+	.string "You have finished the survey!\nPlease report the survey result.\p$"
 gBwText_47_128:
 	.string "You haven't finished the survey,\n“Which version is more popular?“\pYou need to conduct the survey for\nthis many more hours: {STR_VAR_3}.\pKeep it up and complete the survey.\nOr do you want to cancel this survey?$"
 gBwText_47_129:
@@ -7385,127 +7385,127 @@ gBwText_47_196:
 gBwText_47_197:
 	.string "You don't seem to have accepted\na survey request.\pPlease come back if you want to\naccept a request.$"
 gBwText_47_198:
-	.string "Reported the result of the survey\n“Which version is more popular?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Which version is more popular?“\lto the leader!\p$"
 gBwText_47_199:
-	.string "Reported the result of the survey\n“The first Pokémon you picked?“\lto the leader!$"
+	.string "Reported the result of the survey\n“The first Pokémon you picked?“\lto the leader!\p$"
 gBwText_47_200:
-	.string "Reported the result of the survey\n“How long have you been playing?“\lto the leader!$"
+	.string "Reported the result of the survey\n“How long have you been playing?“\lto the leader!\p$"
 gBwText_47_201:
-	.string "Reported the result of the survey\n“More men or more women?“\lto the leader!$"
+	.string "Reported the result of the survey\n“More men or more women?“\lto the leader!\p$"
 gBwText_47_202:
-	.string "Reported the result of the survey\n“Most common job?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Most common job?“\lto the leader!\p$"
 gBwText_47_203:
-	.string "Reported the result of the survey\n“Most common hobby?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Most common hobby?“\lto the leader!\p$"
 gBwText_47_204:
-	.string "Reported the result of the survey\n“More popular, battles or trades?“\lto the leader!$"
+	.string "Reported the result of the survey\n“More popular, battles or trades?“\lto the leader!\p$"
 gBwText_47_205:
-	.string "Reported the result of the survey\n“Favorite kind of Pokémon“\lto the leader!$"
+	.string "Reported the result of the survey\n“Favorite kind of Pokémon“\lto the leader!\p$"
 gBwText_47_206:
-	.string "Reported the result of the survey\n“Favorite Pokémon type?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Favorite Pokémon type?“\lto the leader!\p$"
 gBwText_47_207:
-	.string "Reported the result of the survey\n“Where do people prefer to live?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Where do people prefer to live?“\lto the leader!\p$"
 gBwText_47_208:
-	.string "Reported the result of the survey\n“About what's most important“\lto the leader!$"
+	.string "Reported the result of the survey\n“About what's most important“\lto the leader!\p$"
 gBwText_47_209:
-	.string "Reported the result of the survey\n“Favorite kinds of people?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Favorite kinds of people?“\lto the leader!\p$"
 gBwText_47_210:
-	.string "Reported the result of the survey\n“About seasons“\lto the leader!$"
+	.string "Reported the result of the survey\n“About seasons“\lto the leader!\p$"
 gBwText_47_211:
-	.string "Reported the result of the survey\n“About art“\lto the leader!$"
+	.string "Reported the result of the survey\n“About art“\lto the leader!\p$"
 gBwText_47_212:
-	.string "Reported the result of the survey\n“Favorite music?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Favorite music?“\lto the leader!\p$"
 gBwText_47_213:
-	.string "Reported the result of the survey\n“About TV and movies“\lto the leader!$"
+	.string "Reported the result of the survey\n“About TV and movies“\lto the leader!\p$"
 gBwText_47_214:
-	.string "Reported the result of the survey\n“Favorite time in school?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Favorite time in school?“\lto the leader!\p$"
 gBwText_47_215:
-	.string "Reported the result of the survey\n“About study“\lto the leader!$"
+	.string "Reported the result of the survey\n“About study“\lto the leader!\p$"
 gBwText_47_216:
-	.string "Reported the result of the survey\n“Most popular sport?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Most popular sport?“\lto the leader!\p$"
 gBwText_47_217:
-	.string "Reported the result of the survey\n“About a holiday“\lto the leader!$"
+	.string "Reported the result of the survey\n“About a holiday“\lto the leader!\p$"
 gBwText_47_218:
-	.string "Reported the result of the survey\n“What do you want to become the most?“\lto the leader!$"
+	.string "Reported the result of the survey\n“What do you want to become the most?“\lto the leader!\p$"
 gBwText_47_219:
-	.string "Reported the result of the survey\n“Most popular Gym Leader?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Most popular Gym Leader?“\lto the leader!\p$"
 gBwText_47_220:
-	.string "Reported the result of the survey\n“Most fun part of Pokémon?“\lto the leader!$"
+	.string "Reported the result of the survey\n“Most fun part of Pokémon?“\lto the leader!\p$"
 gBwText_47_221:
-	.string "Hmm... I see...\pAs for Pokémon Black Version and\nPokémon White Version, more people have\lPokémon {STR_VAR_1} Version.\pThat is helpful.\pEither version seems to be fun to play.\nNow, it's more difficult to choose!$"
+	.string "Hmm... I see...\pAs for Pokémon Black Version and\nPokémon White Version, more people have\lPokémon {STR_VAR_1} Version.\pThat is helpful.\pEither version seems to be fun to play.\nNow, it's more difficult to choose!\p$"
 gBwText_47_222:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like the\nmost selected starter Pokémon.\pThat came as a surprise.\nThat's why the survey is interesting!$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like the\nmost selected starter Pokémon.\pThat came as a surprise.\nThat's why the survey is interesting!\p$"
 gBwText_47_223:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most common playing time.\pI am happy that people enjoy the game\nfor long hours!$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most common playing time.\pI am happy that people enjoy the game\nfor long hours!\p$"
 gBwText_47_224:
-	.string "Hmm... I see...\pAs for women and men,\nthe majority of people who play Pokémon\lare “{STR_VAR_1}.“\pAnyone can enjoy Pokémon!\nI want everyone to enjoy it.$"
+	.string "Hmm... I see...\pAs for women and men,\nthe majority of people who play Pokémon\lare “{STR_VAR_1}.“\pAnyone can enjoy Pokémon!\nI want everyone to enjoy it.\p$"
 gBwText_47_225:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most common job.\pMany different people\nare playing the game.\pWhat a wonderful thing!$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most common job.\pMany different people\nare playing the game.\pWhat a wonderful thing!\p$"
 gBwText_47_226:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most common hobby.\pIt's great to enjoy various things.\nBecause your world will be broadened.$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most common hobby.\pIt's great to enjoy various things.\nBecause your world will be broadened.\p$"
 gBwText_47_227:
-	.string "Hmm... I see...\pAs for battles and trades, more people\nseem to enjoy “{STR_VAR_1}.“\pThat is helpful.\pYou can enjoy various things.\nThat's the beauty of Pokémon.$"
+	.string "Hmm... I see...\pAs for battles and trades, more people\nseem to enjoy “{STR_VAR_1}.“\pThat is helpful.\pYou can enjoy various things.\nThat's the beauty of Pokémon.\p$"
 gBwText_47_228:
-	.string "Hmm... I see...\pIt looks like people prefer\n“{STR_VAR_1}“ Pokémon.\pThere are so many different Pokémon!\nI want to meet lots of them.$"
+	.string "Hmm... I see...\pIt looks like people prefer\n“{STR_VAR_1}“ Pokémon.\pThere are so many different Pokémon!\nI want to meet lots of them.\p$"
 gBwText_47_229:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most popular Pokémon type.\pThere are many different Pokémon\ntypes.\pThis will be useful information\nfor battles!$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most popular Pokémon type.\pThere are many different Pokémon\ntypes.\pThis will be useful information\nfor battles!\p$"
 gBwText_47_230:
-	.string "Hmm... I see...\pAs for a city or the countryside,\nmore people seem to want to live in\l“{STR_VAR_1}.“\pThere is a saying: Every bird finds its\nown nest charming. It's difficult to\lsay which one is better.$"
+	.string "Hmm... I see...\pAs for a city or the countryside,\nmore people seem to want to live in\l“{STR_VAR_1}.“\pThere is a saying: Every bird finds its\nown nest charming. It's difficult to\lsay which one is better.\p$"
 gBwText_47_231:
-	.string "Hmm... I see...\pAs for time or money, it looks like more\npeople chose “{STR_VAR_1}.“\pAnd what's most important to people\nseems to be “{STR_VAR_2}.”\pThat is helpful.\pI don't want to lose sight of\nwhat is important for myself.$"
+	.string "Hmm... I see...\pAs for time or money, it looks like more\npeople chose “{STR_VAR_1}.“\pAnd what's most important to people\nseems to be “{STR_VAR_2}.”\pThat is helpful.\pI don't want to lose sight of\nwhat is important for myself.\p$"
 gBwText_47_232:
-	.string "Hmm... I see...\pAs for a smart or an athletic person,\nmore people chose “{STR_VAR_1}.“\pAs for appearance or substance,\nmore people chose “{STR_VAR_2}.”\pThe most popular type of person is\n“{STR_VAR_3}.“\pThat is helpful.\pDifferent people are charmed by\ndifferent qualities.\pWhy don't people notice\nmy charms...?$"
+	.string "Hmm... I see...\pAs for a smart or an athletic person,\nmore people chose “{STR_VAR_1}.“\pAs for appearance or substance,\nmore people chose “{STR_VAR_2}.”\pThe most popular type of person is\n“{STR_VAR_3}.“\pThat is helpful.\pDifferent people are charmed by\ndifferent qualities.\pWhy don't people notice\nmy charms...?\p$"
 gBwText_47_233:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite season.\pThe people's favorite food seems to be\n“{STR_VAR_2}.”\pIt was helpful.\pDelicious food varies seasonally.\nTaste the difference!$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite season.\pThe people's favorite food seems to be\n“{STR_VAR_2}.”\pIt was helpful.\pDelicious food varies seasonally.\nTaste the difference!\p$"
 gBwText_47_234:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite color.\p“{STR_VAR_2}” looks like\nthe people's favorite music.\pPopular things are not necessarily\ngood. We should value what we love.$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite color.\p“{STR_VAR_2}” looks like\nthe people's favorite music.\pPopular things are not necessarily\ngood. We should value what we love.\p$"
 gBwText_47_235:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite music.\pIt may be a good idea\nto relax and listen to music.\pI will make use of the result\nfor my life.$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite music.\pIt may be a good idea\nto relax and listen to music.\pI will make use of the result\nfor my life.\p$"
 gBwText_47_236:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like the people's\nfavorite kind of TV program.\p“{STR_VAR_2}” looks like\nthe people's favorite kind of movie.\pThat is helpful.\pThat should prevent me from\nrunning out of conversation topics.\pI look forward to my next date.$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like the people's\nfavorite kind of TV program.\p“{STR_VAR_2}” looks like\nthe people's favorite kind of movie.\pThat is helpful.\pThat should prevent me from\nrunning out of conversation topics.\pI look forward to my next date.\p$"
 gBwText_47_237:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite time in school.\pSchool... It brings back memories.\pIn the old days,\njust being in school was fun.$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite time in school.\pSchool... It brings back memories.\pIn the old days,\njust being in school was fun.\p$"
 gBwText_47_238:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite subject.\pAnd, “{STR_VAR_2}” looks like\nthe people's weakest subject.\pTo have a balanced life, play hard and\nstudy hard.$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe people's favorite subject.\pAnd, “{STR_VAR_2}” looks like\nthe people's weakest subject.\pTo have a balanced life, play hard and\nstudy hard.\p$"
 gBwText_47_239:
-	.string "Hmm... I see...\pIt looks like the most popular sport is\n“{STR_VAR_1}.“\pExercise is also important.\pThere is nothing more valuable\nthan good health.$"
+	.string "Hmm... I see...\pIt looks like the most popular sport is\n“{STR_VAR_1}.“\pExercise is also important.\pThere is nothing more valuable\nthan good health.\p$"
 gBwText_47_240:
-	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most popular way of\lspending a holiday.\pAnd, “{STR_VAR_2}” looks like\nthe most popular fun place.\pThat is helpful.\nThis will make my date special.\pWith who? That's a secret!$"
+	.string "Hmm... I see...\p“{STR_VAR_1}“ looks like\nthe most popular way of\lspending a holiday.\pAnd, “{STR_VAR_2}” looks like\nthe most popular fun place.\pThat is helpful.\nThis will make my date special.\pWith who? That's a secret!\p$"
 gBwText_47_241:
-	.string "Hmm... I see...\pIt looks like people want to become a\n“{STR_VAR_1}“ the most.\pIt's not bad to long to be something,\nbut first we should have confidence\lin ourselves.$"
+	.string "Hmm... I see...\pIt looks like people want to become a\n“{STR_VAR_1}“ the most.\pIt's not bad to long to be something,\nbut first we should have confidence\lin ourselves.\p$"
 gBwText_47_242:
-	.string "Hmm... I see...\pIt looks like the most popular Gym\nLeader is “{STR_VAR_1}.“\pGym Leaders are icons for children.\nI think all Leaders are attractive.$"
+	.string "Hmm... I see...\pIt looks like the most popular Gym\nLeader is “{STR_VAR_1}.“\pGym Leaders are icons for children.\nI think all Leaders are attractive.\p$"
 gBwText_47_243:
-	.string "Hmm... I see...\pIt looks like the most fun part\nof Pokémon is “{STR_VAR_1}.“\pThat is helpful.\pThere are many ways to enjoy Pokémon.\nSo you can enjoy Pokémon indefinitely!$"
+	.string "Hmm... I see...\pIt looks like the most fun part\nof Pokémon is “{STR_VAR_1}.“\pThat is helpful.\pThere are many ways to enjoy Pokémon.\nSo you can enjoy Pokémon indefinitely!\p$"
 gBwText_47_244:
-	.string "It's an excellent survey!\p{STR_VAR_2}, you've come up to\nmy expectation.\pThis is the compensation for the\nsurvey. Please accept this.$"
+	.string "It's an excellent survey!\p{STR_VAR_2}, you've come up to\nmy expectation.\pThis is the compensation for the\nsurvey. Please accept this.\p$"
 gBwText_47_245:
-	.string "Your great work surprises me every\ntime.\pAll right! From today, you are a\n“B-rank statistician“!$"
+	.string "Your great work surprises me every\ntime.\pAll right! From today, you are a\n“B-rank statistician“!\p$"
 gBwText_47_246:
-	.string "Your great work surprises me every\ntime.\pAll right! From today, you are an\n“A-rank statistician“!$"
+	.string "Your great work surprises me every\ntime.\pAll right! From today, you are an\n“A-rank statistician“!\p$"
 gBwText_47_247:
-	.string "Your great work surprises me every\ntime.\pAll right! From today, you are an\n“S-rank statistician“!$"
+	.string "Your great work surprises me every\ntime.\pAll right! From today, you are an\n“S-rank statistician“!\p$"
 gBwText_47_248:
-	.string "Your great work surprises me every\ntime.\pAll right! From today, you are an\n“S+ rank statistician“!$"
+	.string "Your great work surprises me every\ntime.\pAll right! From today, you are an\n“S+ rank statistician“!\p$"
 gBwText_47_249:
-	.string "{STR_VAR_2}\nwas appointed as a\l“B-rank statistician“!$"
+	.string "{STR_VAR_2}\nwas appointed as a\l“B-rank statistician“!\p$"
 gBwText_47_250:
-	.string "{STR_VAR_2}\nwas appointed as an\l“A-rank statistician“!$"
+	.string "{STR_VAR_2}\nwas appointed as an\l“A-rank statistician“!\p$"
 gBwText_47_251:
-	.string "{STR_VAR_2}\nwas appointed as an\l“S-rank statistician“!$"
+	.string "{STR_VAR_2}\nwas appointed as an\l“S-rank statistician“!\p$"
 gBwText_47_252:
-	.string "{STR_VAR_2}\nwas appointed as an\l“S+ rank statistician“!$"
+	.string "{STR_VAR_2}\nwas appointed as an\l“S+ rank statistician“!\p$"
 gBwText_47_253:
-	.string "You'll become a “B-rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!$"
+	.string "You'll become a “B-rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!\p$"
 gBwText_47_254:
-	.string "You'll become an “A-rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!$"
+	.string "You'll become an “A-rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!\p$"
 gBwText_47_255:
-	.string "You'll become an “S-rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!$"
+	.string "You'll become an “S-rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!\p$"
 gBwText_47_256:
-	.string "You'll become an “S+ rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!$"
+	.string "You'll become an “S+ rank statistician“\nif you complete a requested survey\lthis many more times: {STR_VAR_2}.\lKeep it up!\p$"
 gBwText_47_257:
 	.string "I'm expecting great work\nfor the next survey, too!\l{STR_VAR_2}!$"
 gBwText_47_258:
-	.string "This completes all the survey requests.\n{STR_VAR_2}, well done!\lI'm incredibly moved!\pThis is a token of my appreciation.\nPlease accept this.$"
+	.string "This completes all the survey requests.\n{STR_VAR_2}, well done!\lI'm incredibly moved!\pThis is a token of my appreciation.\nPlease accept this.\p$"
 gBwText_47_259:
 	.string "From now on, feel free to survey\nwhatever you want to know.\pI have high hopes for\nyour future success!$"
 gBwText_47_260:
@@ -7513,11 +7513,11 @@ gBwText_47_260:
 gBwText_47_261:
 	.string "This is Passerby Analytics HQ.\pIf you want to join us,\nplease speak to the leader.$"
 gBwText_47_262:
-	.string "Hi, {STR_VAR_2}. Are you conducting a\nsurvey vigorously?$"
+	.string "Hi, {STR_VAR_2}. Are you conducting a\nsurvey vigorously?\p$"
 gBwText_47_263:
-	.string "Excuse me, new statistician!\nPlease wait!$"
+	.string "Excuse me, new statistician!\nPlease wait!\p$"
 gBwText_47_264:
-	.string "Actually, I have a favor to ask you.\pI'm asking statisticians to answer\na questionnaire.\pOK, here we go!$"
+	.string "Actually, I have a favor to ask you.\pI'm asking statisticians to answer\na questionnaire.\pOK, here we go!\p$"
 gBwText_47_265:
 	.string "I'd like to ask you to answer\na questionnaire again.\pWill you?$"
 gBwText_47_266:
@@ -7549,23 +7549,23 @@ gBwText_47_278:
 gBwText_47_279:
 	.string "You can answer the questionnaires\nas many times as you want.\pIf you want to change your answers,\nplease let me know.$"
 gBwText_47_280:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“Details about people.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“Details about people.“\p$"
 gBwText_47_281:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“Pokémon favorites.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“Pokémon favorites.“\p$"
 gBwText_47_282:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“Ideals and values.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“Ideals and values.“\p$"
 gBwText_47_283:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“Likable people.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“Likable people.“\p$"
 gBwText_47_284:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“Preferences.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“Preferences.“\p$"
 gBwText_47_285:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“Entertainment.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“Entertainment.“\p$"
 gBwText_47_286:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“School life.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“School life.“\p$"
 gBwText_47_287:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“Sports and pastimes.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“Sports and pastimes.“\p$"
 gBwText_47_288:
-	.string "Let's get started.\nThis questionnaire...\pis about\n“More about Pokémon.“$"
+	.string "Let's get started.\nThis questionnaire...\pis about\n“More about Pokémon.“\p$"
 gBwText_47_289:
 	.string "“What is your hobby?“$"
 gBwText_47_290:
@@ -7621,43 +7621,43 @@ gBwText_47_314:
 gBwText_47_315:
 	.string "“Who is your favorite Gym Leader?“$"
 gBwText_47_316:
-	.string "I see, I see...\nUh-huh.\pNext up...$"
+	.string "I see, I see...\nUh-huh.\pNext up...\p$"
 gBwText_47_317:
-	.string "I see, I see...\nUh-huh.\p...OK. That's it!\pThank you.\nI got a useful questionnaire.$"
+	.string "I see, I see...\nUh-huh.\p...OK. That's it!\pThank you.\nI got a useful questionnaire.\p$"
 gBwText_47_318:
-	.string "Oh, I will give this questionnaire sheet\nto you, too.$"
+	.string "Oh, I will give this questionnaire sheet\nto you, too.\p$"
 gBwText_47_319:
-	.string "The “Details About People“ survey\nwas added to the Survey Radar!$"
+	.string "The “Details About People“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_320:
-	.string "The “Pokémon Favorites“ survey\nwas added to the Survey Radar!$"
+	.string "The “Pokémon Favorites“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_321:
-	.string "The “Ideals and Values“ survey\nwas added to the Survey Radar!$"
+	.string "The “Ideals and Values“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_322:
-	.string "The “Likable People“ survey\nwas added to the Survey Radar!$"
+	.string "The “Likable People“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_323:
-	.string "The “Preferences“ survey\nwas added to the Survey Radar!$"
+	.string "The “Preferences“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_324:
-	.string "The “Entertainment“ survey\nwas added to the Survey Radar!$"
+	.string "The “Entertainment“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_325:
-	.string "The “School Life“ survey\nwas added to the Survey Radar!$"
+	.string "The “School Life“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_326:
-	.string "The “Sports and Pastimes“ survey\nwas added to the Survey Radar!$"
+	.string "The “Sports and Pastimes“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_327:
-	.string "The “More About Pokémon“ survey\nwas added to the Survey Radar!$"
+	.string "The “More About Pokémon“ survey\nwas added to the Survey Radar!\p$"
 gBwText_47_328:
-	.string "And... This is a thank-you gift\nfor answering the questionnaire.$"
+	.string "And... This is a thank-you gift\nfor answering the questionnaire.\p$"
 gBwText_47_329:
-	.string "This is the end of \nall the questionnaires.\pIt was fun to get to know you!$"
+	.string "This is the end of \nall the questionnaires.\pIt was fun to get to know you!\p$"
 gBwText_47_330:
 	.string "You can answer the questionnaires\nas many times as you want, so\lif you want to change your answers,\lplease let me know.$"
 gBwText_47_331:
-	.string "Now, you have... this many\nquestionnaires left: {STR_VAR_2}.$"
+	.string "Now, you have... this many\nquestionnaires left: {STR_VAR_2}.\p$"
 gBwText_47_332:
 	.string "If you want to answer other\nquestionnaires, too, speak to me.$"
 gBwText_47_333:
 	.string "Since you're here, why don't you\nanswer other questionnaires, too?$"
 gBwText_47_334:
-	.string "Hello!\nGreeting is important, isn't it?$"
+	.string "Hello!\nGreeting is important, isn't it?\p$"
 gBwText_47_335:
 	.string "If you don't mind, would you tell me\nyour favorite greeting?$"
 gBwText_47_336:
@@ -7669,11 +7669,11 @@ gBwText_47_338:
 gBwText_47_339:
 	.string "Yes, it's a good greeting!\nIt cheers me up!\pPlease feel free to come and say hi\nagain! I look forward to seeing you\lagain!$"
 gBwText_47_340:
-	.string "Hello! Do you always have a feeling\nof gratitude?$"
+	.string "Hello! Do you always have a feeling\nof gratitude?\p$"
 gBwText_47_341:
-	.string "Oh, you dropped your Poké Ball.\nHere you are.$"
+	.string "Oh, you dropped your Poké Ball.\nHere you are.\p$"
 gBwText_47_342:
-	.string "{STR_VAR_2} received a Poké Ball.$"
+	.string "{STR_VAR_2} received a Poké Ball.\p$"
 gBwText_47_343:
 	.string "Please remember to thank someone\nwho helps you!\pIt may sound trivial, but it's\nimportant.\pNow, will you tell me your\nfeeling of gratitude?$"
 gBwText_47_344:
@@ -8147,7 +8147,7 @@ gBwText_48_7:
 gBwText_48_8:
 	.string "I am not as good an artist as Burgh,\nbut I have a liking for paintings.\pLet me see. Today, I'd like to paint\n{STR_VAR_1}-type Pokémon!\pWill you show me what kinds of Pokémon\nyou have?$"
 gBwText_48_9:
-	.string "Please show me a Pokémon that's\n{STR_VAR_1} type!$"
+	.string "Please show me a Pokémon that's\n{STR_VAR_1} type!\p$"
 gBwText_48_10:
 	.string "Oh! You have that type!\nI'm inspired!\pThank you! As a token of my gratitude,\nwhich one would you like?$"
 gBwText_48_11:
@@ -8161,7 +8161,7 @@ gBwText_48_14:
 gBwText_48_15:
 	.string "Aspear Berry$"
 gBwText_48_16:
-	.string "One {STR_VAR_1}!\nIt's all yours now!$"
+	.string "One {STR_VAR_1}!\nIt's all yours now!\p$"
 gBwText_48_17:
 	.string "Aww. You are the best!\nPlease come back tomorrow, too!$"
 gBwText_48_18:
@@ -8201,7 +8201,7 @@ gBwTextTable_48:
 gBwTextCount_48:
 	.4byte 22
 gBwText_49_0:
-	.string "People who work in this building have\nPokémon battles, not opinion battles.\pYou appear to be strong, but if you go\nupstairs, please be extra careful.$"
+	.string "People who work in this building have\nPokémon battles, not opinion battles.\pYou appear to be strong, but if you go\nupstairs, please be extra careful.\p$"
 gBwText_49_1:
 	.string "$"
 gBwText_49_2:
@@ -8225,13 +8225,13 @@ gBwTextTable_49:
 gBwTextCount_49:
 	.4byte 6
 gBwText_50_0:
-	.string "I am in charge of development!\pI'm going to give you this, because you\ncame here for a company tour!$"
+	.string "I am in charge of development!\pI'm going to give you this, because you\ncame here for a company tour!\p$"
 gBwText_50_1:
 	.string "If a Pokémon holds a Scope Lens, it has\na better chance to make a critical hit!$"
 gBwText_50_2:
-	.string "Oh! A company tour?\nOr some Pokémon practice?\pEither way, I'm glad you came.\nI'm happy, so I'll give you these!$"
+	.string "Oh! A company tour?\nOr some Pokémon practice?\pEither way, I'm glad you came.\nI'm happy, so I'll give you these!\p$"
 gBwText_50_3:
-	.string "I'm very happy, so I will give you\nanother present!$"
+	.string "I'm very happy, so I will give you\nanother present!\p$"
 gBwText_50_4:
 	.string "A Quick Ball makes it easier to catch a\nPokémon if you use it at the very\lbeginning of a battle.\pAnd a Timer Ball makes it easier to\ncatch a Pokémon you've been battling\lfor a long time!$"
 	.align 2
@@ -8246,9 +8246,9 @@ gBwTextTable_50:
 gBwTextCount_50:
 	.4byte 5
 gBwText_51_0:
-	.string "Oh! You are the Pokémon Trainer\nI met at the entrance!\pYou've come this far. That means\nyou must be quite strong.\pAre you prepared to face the strongest\nperson in this building?\pAre you prepared to face the chairman?\pThen, the time has come. I am the one!\nI accept your challenge!$"
+	.string "Oh! You are the Pokémon Trainer\nI met at the entrance!\pYou've come this far. That means\nyou must be quite strong.\pAre you prepared to face the strongest\nperson in this building?\pAre you prepared to face the chairman?\pThen, the time has come. I am the one!\nI accept your challenge!\p$"
 gBwText_51_1:
-	.string "I disguise myself as a janitor because\nI like to know what kinds of Trainers\lcome here.\pI had a good time battling you.\pThis is a token of my esteem.\nPlease accept this!$"
+	.string "I disguise myself as a janitor because\nI like to know what kinds of Trainers\lcome here.\pI had a good time battling you.\pThis is a token of my esteem.\nPlease accept this!\p$"
 gBwText_51_2:
 	.string "A Pokémon holding an Exp. Share gets\nsome of the Exp. Points from every\lbattle, even if it's not involved.\pThat's right! It may be useful\nfor raising weak Pokémon.$"
 	.align 2
@@ -8263,13 +8263,13 @@ gBwTextCount_51:
 gBwText_52_0:
 	.string "...$"
 gBwText_52_1:
-	.string "'Cause he is alone and looks lonely,\nI was reading a book to him!\lI will read it to you, too!$"
+	.string "'Cause he is alone and looks lonely,\nI was reading a book to him!\lI will read it to you, too!\p$"
 gBwText_52_2:
-	.string "'Cause he is alone and looks lonely,\nI was reading a book to him!\lI will read it to you, too!$"
+	.string "'Cause he is alone and looks lonely,\nI was reading a book to him!\lI will read it to you, too!\p$"
 gBwText_52_3:
-	.string "Here, I'll keep reading!\p...\nZorua, who was left alone, wandered\laround looking for its mother...$"
+	.string "Here, I'll keep reading!\p...\nZorua, who was left alone, wandered\laround looking for its mother...\p$"
 gBwText_52_4:
-	.string "Have you seen Zorua? See, it's\nthe Pokémon that looks like this!$"
+	.string "Have you seen Zorua? See, it's\nthe Pokémon that looks like this!\p$"
 gBwText_52_5:
 	.string "They say Zorua has the power\nto bewitch people!\pIt would be scary if I were bewitched,\nbut I like Zorua!\l'Cause it's cute!\p...Huh?\nWhy are you blushing?$"
 gBwText_52_6:
@@ -8283,9 +8283,9 @@ gBwText_52_9:
 gBwText_52_10:
 	.string "Lululalala!$"
 gBwText_52_11:
-	.string "Oh, that little boy was really Zorua!\nSo cooooool!$"
+	.string "Oh, that little boy was really Zorua!\nSo cooooool!\p$"
 gBwText_52_12:
-	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!$"
+	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!\p$"
 gBwText_52_13:
 	.string "Will you add Zorua to your party?$"
 gBwText_52_14:
@@ -8293,33 +8293,33 @@ gBwText_52_14:
 gBwText_52_15:
 	.string "$"
 gBwText_52_16:
-	.string "...Yip?$"
+	.string "...Yip?\p$"
 gBwText_52_17:
 	.string "$"
 gBwText_52_18:
-	.string "Zorua had been waiting for Celebi here!\nNow, I am relieved!$"
+	.string "Zorua had been waiting for Celebi here!\nNow, I am relieved!\p$"
 gBwText_52_19:
 	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!\p...But do you have room for Zorua\nin your party?\pYou can't take more than six Pokémon\nwith you. Right?$"
 gBwText_52_20:
 	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!\p...But do you have room for Zorua\nin your party?\pYou can't take more than six Pokémon\nwith you. Right?$"
 gBwText_52_21:
-	.string "So you won't take Zorua with you...\nPoor thing. It looks lonely...$"
+	.string "So you won't take Zorua with you...\nPoor thing. It looks lonely...\p$"
 gBwText_52_22:
 	.string "So you won't take Zorua with you...\nPoor thing. It looks lonely...$"
 gBwText_52_23:
 	.string "Zorua is waiting for you!$"
 gBwText_52_24:
-	.string "Trainer, do you have a Poké Ball?$"
+	.string "Trainer, do you have a Poké Ball?\p$"
 gBwText_52_25:
-	.string "Trainer, do you have a Poké Ball?$"
+	.string "Trainer, do you have a Poké Ball?\p$"
 gBwText_52_26:
-	.string "...Can't you take Zorua with you?$"
+	.string "...Can't you take Zorua with you?\p$"
 gBwText_52_27:
 	.string "$"
 gBwText_52_28:
-	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!\p...But do you have room for Zorua\nin your party?\pYou can't take more than six Pokémon\nwith you. Right?$"
+	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!\p...But do you have room for Zorua\nin your party?\pYou can't take more than six Pokémon\nwith you. Right?\p$"
 gBwText_52_29:
-	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!\p...But do you have room for Zorua\nin your party?\pYou can't take more than six Pokémon\nwith you. Right?$"
+	.string "It looks like Zorua and Celebi are really\ngood friends!\pI'm sure Zorua wants to go with you\nand Celebi!\p...But do you have room for Zorua\nin your party?\pYou can't take more than six Pokémon\nwith you. Right?\p$"
 gBwText_52_30:
 	.string "Would you like to give a nickname\nto the Zorua who joined your party?$"
 	.align 2
@@ -8362,11 +8362,11 @@ gBwTextCount_52:
 gBwText_53_0:
 	.string "Hi there!\nI am the Game Director.\pOh! You are working on your Pokédex! If\nyou fill it up a lot, please let me see!$"
 gBwText_53_1:
-	.string "Hi there!\nI am the Game Director.\pOh! You've caught every kind of\nPokémon in Unova!\pWow! Excellent!\nWe'll give you an award!!$"
+	.string "Hi there!\nI am the Game Director.\pOh! You've caught every kind of\nPokémon in Unova!\pWow! Excellent!\nWe'll give you an award!!\p$"
 gBwText_53_2:
 	.string "I will send this award certificate\nto your house!$"
 gBwText_53_3:
-	.string "Hi there!\nI am the Game Director.\pOh! Excellent! You've finally collected\nall the Pokémon and completed\lyour Pokédex!\pTo honor the efforts you have made in\ncompleting this Pokédex...\pAllow me to present you with this award!$"
+	.string "Hi there!\nI am the Game Director.\pOh! Excellent! You've finally collected\nall the Pokémon and completed\lyour Pokédex!\pTo honor the efforts you have made in\ncompleting this Pokédex...\pAllow me to present you with this award!\p$"
 gBwText_53_4:
 	.string "How did you meet all the Pokémon\nto fill up your Pokédex?\pDid you work long and hard to catch\nand raise them?\pDid you receive them as gifts from\nfriends?\pMaybe you got some in trades from\naround the world?\pThough everyone's Pokédex may look\nthe same, the stories they contain are\lall unique!$"
 gBwText_53_5:
@@ -8380,7 +8380,7 @@ gBwText_53_8:
 gBwText_53_9:
 	.string "Oh! You've become strong! I can tell.\nDo you want to have a battle with me?$"
 gBwText_53_10:
-	.string "Well, let's begin!$"
+	.string "Well, let's begin!\p$"
 gBwText_53_11:
 	.string "You think about battles very\nthoroughly.\pI lost, but I learned a lot from you.\nBesides, it was fun!\pCome back again tomorrow.$"
 gBwText_53_12:
@@ -8390,7 +8390,7 @@ gBwText_53_13:
 gBwText_53_14:
 	.string "I am the Sound Designer!\pI put in a lot of wonderful mechanisms\nto change the game's music!\pHow many of them have you noticed?$"
 gBwText_53_15:
-	.string "I can tell you take the sound seriously,\nso here's a treat for you!\pWhat do you think about this\ndramatic sound?$"
+	.string "I can tell you take the sound seriously,\nso here's a treat for you!\pWhat do you think about this\ndramatic sound?\p$"
 gBwText_53_16:
 	.string "Were you surprised?\pWell, for a strong Trainer like you,\nwinning against Team Rocket\lwould be a piece of cake!$"
 	.align 2
@@ -8449,21 +8449,21 @@ gBwTextCount_54:
 gBwText_55_0:
 	.string "My name is Mr. Lock.\pI'm a magical clown who can\nopen anything.\pYour name is {STR_VAR_1}.\nI'll see you again, I'm sure.$"
 gBwText_55_1:
-	.string "You have a Lock Capsule in your Bag...\pI am the only one in the whole world\nwho can open the capsule.\pI can open it in the blink of an eye!$"
+	.string "You have a Lock Capsule in your Bag...\pI am the only one in the whole world\nwho can open the capsule.\pI can open it in the blink of an eye!\p$"
 gBwText_55_2:
-	.string "Look! As you can see, I opened it\nswiftly and with precision!\pInside the capsule...\nWhat your heart most desires...\la Technical Machine!$"
+	.string "Look! As you can see, I opened it\nswiftly and with precision!\pInside the capsule...\nWhat your heart most desires...\la Technical Machine!\p$"
 gBwText_55_3:
-	.string "Hm. There's a letter with the\nTechnical Machine...$"
+	.string "Hm. There's a letter with the\nTechnical Machine...\p$"
 gBwText_55_4:
-	.string "“I entrust the Technical Machine in the\nLock Capsule to a trustworthy Trainer\lin the Unova region.\pDon't allow it to fall into the hands of\nvillains like Team Rocket...“$"
+	.string "“I entrust the Technical Machine in the\nLock Capsule to a trustworthy Trainer\lin the Unova region.\pDon't allow it to fall into the hands of\nvillains like Team Rocket...“\p$"
 gBwText_55_5:
 	.string "More is written here...\p“TM95 is Snarl.\nIt's a Dark-type Special Attack, and\lit lowers the opponents' Sp. Atk stat.“\pSo that's what it is...a move that tests\nthe sense of the user!$"
 gBwText_55_6:
 	.string "Even though I opened the Lock Capsule,\nI can't unlock a closed heart.\pI am a sad clown, indeed...$"
 gBwText_55_7:
-	.string "I secretly invented a special machine.\pOnly people who know the secret\npassword can use it.$"
+	.string "I secretly invented a special machine.\pOnly people who know the secret\npassword can use it.\p$"
 gBwText_55_8:
-	.string "There's more!$"
+	.string "There's more!\p$"
 gBwText_55_9:
 	.string "This is the password that will enable\nyou to use the Relocator I invented!\pIt's a superb machine that will swiftly\nfetch a special Pokémon or item\lby connecting to a special network.$"
 gBwText_55_10:
@@ -8492,17 +8492,17 @@ gBwTextTable_55:
 gBwTextCount_55:
 	.4byte 13
 gBwText_56_0:
-	.string "Bianca: Heeey, {STR_VAR_1}!\pYou remember the promise you\nmade on the Xtransceiver, right?\pSo, let's get right to our\nPokémon battle!$"
+	.string "Bianca: Heeey, {STR_VAR_1}!\pYou remember the promise you\nmade on the Xtransceiver, right?\pSo, let's get right to our\nPokémon battle!\p$"
 gBwText_56_1:
-	.string "Bianca: Hello, {STR_VAR_1}!\pYou remember the promise you\nmade on the Xtransceiver, right?\pSo, let's get right to our\nPokémon battle!$"
+	.string "Bianca: Hello, {STR_VAR_1}!\pYou remember the promise you\nmade on the Xtransceiver, right?\pSo, let's get right to our\nPokémon battle!\p$"
 gBwText_56_2:
-	.string "But, before that...$"
+	.string "But, before that...\p$"
 gBwText_56_3:
-	.string "They said we can have a Pokémon battle\nin the gate as long as we're careful not\lto break the electric bulletin board.\pI'm the new-and-improved version of\nme! It's gonna go great this time!\pLet's start up our Pokémon battle\nagain!$"
+	.string "They said we can have a Pokémon battle\nin the gate as long as we're careful not\lto break the electric bulletin board.\pI'm the new-and-improved version of\nme! It's gonna go great this time!\pLet's start up our Pokémon battle\nagain!\p$"
 gBwText_56_4:
-	.string "Bianca: I'll never be a strong Trainer\nlike you or Cheren or Iris, but...\pYou know, since we left Nuvema Town,\nI've met a lot of people and I've been\lthinking about what I want to do in\llife!\pWhen you look at it that way, Pokémon\nhave given me a lot of new experiences.$"
+	.string "Bianca: I'll never be a strong Trainer\nlike you or Cheren or Iris, but...\pYou know, since we left Nuvema Town,\nI've met a lot of people and I've been\lthinking about what I want to do in\llife!\pWhen you look at it that way, Pokémon\nhave given me a lot of new experiences.\p$"
 gBwText_56_5:
-	.string "Having my Pokémon stolen was just\nreally hard, and I felt really unsure...\pStill, I gotta say I'm really glad I\nwent!\pI've learned so much on this journey.\nAnd I also learned that being with\lPokémon is really, really important!\pOK, well, I hope to see you again soon!\nBye-bye, {STR_VAR_1}!$"
+	.string "Having my Pokémon stolen was just\nreally hard, and I felt really unsure...\pStill, I gotta say I'm really glad I\nwent!\pI've learned so much on this journey.\nAnd I also learned that being with\lPokémon is really, really important!\pOK, well, I hope to see you again soon!\nBye-bye, {STR_VAR_1}!\p$"
 gBwText_56_6:
 	.string "Maybe I should try to find a\nPokémon on Route 4 to catch!$"
 gBwText_56_7:
@@ -8555,11 +8555,11 @@ gBwText_57_13:
 gBwText_57_14:
 	.string "I came here from Johto for business,\nbut everything is dynamic here.$"
 gBwText_57_15:
-	.string "Are you from Unova?\nI came here from Johto for business.\pAs I thought, a foreign region is\nso different! What's the difference?\p... ... ... ...\n... ... ... ... so,\l... ... ... ... ...\lWell, ... ... ... ...\l... ... ... ... ...\l... ... ... ... ... Don't you agree?$"
+	.string "Are you from Unova?\nI came here from Johto for business.\pAs I thought, a foreign region is\nso different! What's the difference?\p... ... ... ...\n... ... ... ... so,\l... ... ... ... ...\lWell, ... ... ... ...\l... ... ... ... ...\l... ... ... ... ... Don't you agree?\p$"
 gBwText_57_16:
 	.string "Oh! A whistle is blowing!\nSorry to keep you so long...\pBut it was fun to talk with you.\nThank you!$"
 gBwText_57_17:
-	.string "A battle break from work!\nIt is particularly fun.$"
+	.string "A battle break from work!\nIt is particularly fun.\p$"
 gBwText_57_18:
 	.string "I had a great battle on my break\nfrom work.$"
 gBwText_57_19:
@@ -8567,7 +8567,7 @@ gBwText_57_19:
 gBwText_57_20:
 	.string "I am having a relaxing time in this\nopulent cabin.$"
 gBwText_57_21:
-	.string "I heard that strong Trainers gather\nhere, so I came all the way from Sinnoh!\pLet me enjoy some Pokémon battles!$"
+	.string "I heard that strong Trainers gather\nhere, so I came all the way from Sinnoh!\pLet me enjoy some Pokémon battles!\p$"
 gBwText_57_22:
 	.string "I can have Pokémon battles while\nI'm being rocked in the ship.\pPlus, I can see Pokémon that are rarely\nseen. I am soooo happy!$"
 gBwText_57_23:
@@ -8575,7 +8575,7 @@ gBwText_57_23:
 gBwText_57_24:
 	.string "Did you go to the observation deck?\nYou can see an incredible view!$"
 gBwText_57_25:
-	.string "Having Pokémon battles while on the\nship, being rocked by the ocean waves...\lIsn't it exciting?$"
+	.string "Having Pokémon battles while on the\nship, being rocked by the ocean waves...\lIsn't it exciting?\p$"
 gBwText_57_26:
 	.string "I lost...\nMaybe I will go check out the view...$"
 gBwText_57_27:
@@ -8583,17 +8583,17 @@ gBwText_57_27:
 gBwText_57_28:
 	.string "A Pokémon battle!\pI thought about it, but...\nI don't have any Pokémon with me!$"
 gBwText_57_29:
-	.string "OK, Trainer! I will give you a practical\ndemonstration that I am not just some\lkid who wears shorts!$"
+	.string "OK, Trainer! I will give you a practical\ndemonstration that I am not just some\lkid who wears shorts!\p$"
 gBwText_57_30:
 	.string "Argh! I lost!\nI take off my socks to you!$"
 gBwText_57_31:
 	.string "Listen! Listen!\nI love this ship 'cause I can\lbring my Pokémon on board!$"
 gBwText_57_32:
-	.string "Hey! Will you listen to my story?\pThe other day, I went to Nimbasa City!\p... ... ... ... ...\n... ... ... ... I know, right?\lThen, ... ... ... ...\l... ... ... ... ...\l... ... ... ... ...\l... ... ... That's what I heard, anyway!$"
+	.string "Hey! Will you listen to my story?\pThe other day, I went to Nimbasa City!\p... ... ... ... ...\n... ... ... ... I know, right?\lThen, ... ... ... ...\l... ... ... ... ...\l... ... ... ... ...\l... ... ... That's what I heard, anyway!\p$"
 gBwText_57_33:
 	.string "Oh! A whistle!\pI apologize for making you listen\nto my long story...\lBut it was fun talking to you. Thanks!$"
 gBwText_57_34:
-	.string "I am a Trainer.\nI came from a faraway region.\lI will show you my rarely seen Pokémon!$"
+	.string "I am a Trainer.\nI came from a faraway region.\lI will show you my rarely seen Pokémon!\p$"
 gBwText_57_35:
 	.string "My Pokémon! Weren't they unusual?\nIn particular, Wormadam is my favorite!$"
 gBwText_57_36:
@@ -8601,7 +8601,7 @@ gBwText_57_36:
 gBwText_57_37:
 	.string "They blow a whistle five times! Even if I\npretend I don't hear it, when they blow\lfive times, it's the end...$"
 gBwText_57_38:
-	.string "I will show you a graceful battle\non this elegant ship!$"
+	.string "I will show you a graceful battle\non this elegant ship!\p$"
 gBwText_57_39:
 	.string "Even if I lose the battle, I will not lose\nmy grace.\lThat's how a Rich Boy behaves.$"
 gBwText_57_40:
@@ -8609,37 +8609,37 @@ gBwText_57_40:
 gBwText_57_41:
 	.string "The beautiful scenery outside the\nwindow is perfection, but I also like\lthe royal atmosphere inside the cabin.$"
 gBwText_57_42:
-	.string "With a few waltz steps, I will\nchoreograph a royal Pokémon battle!$"
+	.string "With a few waltz steps, I will\nchoreograph a royal Pokémon battle!\p$"
 gBwText_57_43:
 	.string "I am enraptured with the royal\nPokémon battle...$"
 gBwText_57_44:
 	.string "From your standpoint,\nI am a Trainer from beyond the sea,\land from my standpoint,\lyou are a Trainer from beyond the sea!$"
 gBwText_57_45:
-	.string "Oh, what a cute guest!\nWould you like a cup of tea?\lCome! Sit there and listen to my story!\p... ... ... ... ...\n... ... ... but\lit ... ... ...\l... ... ... ... ...\l... ... ... ... ...\l... ... ... ..., you see!$"
+	.string "Oh, what a cute guest!\nWould you like a cup of tea?\lCome! Sit there and listen to my story!\p... ... ... ... ...\n... ... ... but\lit ... ... ...\l... ... ... ... ...\l... ... ... ... ...\l... ... ... ..., you see!\p$"
 gBwText_57_46:
 	.string "Sorry, sorry.\nI talked too much.\lIt was fun, though. Thank you!$"
 gBwText_57_47:
-	.string "Heh heh. A Pokémon battle?\pI got tired of relaxing in my cabin.\nWell, let's dance, Trainer!$"
+	.string "Heh heh. A Pokémon battle?\pI got tired of relaxing in my cabin.\nWell, let's dance, Trainer!\p$"
 gBwText_57_48:
 	.string "You see two or three moves ahead.\nSure enough, I can't win against youth!$"
 gBwText_57_49:
 	.string "Are you looking for Pokémon Trainers?\nSorry, I don't know where to find them.\pBut the crew may know where they are.$"
 gBwText_57_50:
-	.string "Oh, look at you!\nWhat a cute guest!\pI could talk to you for ages.\n... ... ... ... ...\l... ... ... ... exactly.\lThen, ... ... ... ... \l... ... ... ... ...\l... ... ... ... ...\l... ... ... That's how it is!$"
+	.string "Oh, look at you!\nWhat a cute guest!\pI could talk to you for ages.\n... ... ... ... ...\l... ... ... ... exactly.\lThen, ... ... ... ... \l... ... ... ... ...\l... ... ... ... ...\l... ... ... That's how it is!\p$"
 gBwText_57_51:
 	.string "Oh, my! The sound of a whistle!\nI am so sorry.\lI rambled on too much!$"
 gBwText_57_52:
-	.string "Hi there! You are such a cute guest.\nMay I have a Pokémon battle with you?$"
+	.string "Hi there! You are such a cute guest.\nMay I have a Pokémon battle with you?\p$"
 gBwText_57_53:
 	.string "You're not only cute--you're also\nstrong in Pokémon battles!$"
 gBwText_57_54:
 	.string "Oh, I can feel the sound in my stomach!\nThe sound of that whistle is powerful!$"
 gBwText_57_55:
-	.string "You! Did you talk to me?\nYou came at the right time!\pI have a very funny story.\nI wanted to tell the story to someone.\p... ... ... ... ...\n... ... ... ... That's the thing!\pThen, ... ... ...\n... ... ... ... ...\l... ... ... ... ...\l... ... ... That's how it ends.$"
+	.string "You! Did you talk to me?\nYou came at the right time!\pI have a very funny story.\nI wanted to tell the story to someone.\p... ... ... ... ...\n... ... ... ... That's the thing!\pThen, ... ... ...\n... ... ... ... ...\l... ... ... ... ...\l... ... ... That's how it ends.\p$"
 gBwText_57_56:
 	.string "Oops. Did I talk your ear off? Sorry,\nsorry. But I had a great time. Thanks!$"
 gBwText_57_57:
-	.string "To look for someone stronger than me,\nI crossed over the mountains,\lcrossed over the sea, and came here.\pMy Pokémon are special because\nthey went through a lot of difficulties.\pNow, let's have a fair battle!$"
+	.string "To look for someone stronger than me,\nI crossed over the mountains,\lcrossed over the sea, and came here.\pMy Pokémon are special because\nthey went through a lot of difficulties.\pNow, let's have a fair battle!\p$"
 gBwText_57_58:
 	.string "I can't believe you're stronger than\nme. I have traveled around the world!\pNow I understand...\nthe world is ridiculously big!$"
 gBwText_57_59:
@@ -8657,17 +8657,17 @@ gBwText_57_64:
 gBwText_57_65:
 	.string "Do you want to know a hint\nabout looking for Trainers?$"
 gBwText_57_66:
-	.string "Certainly. Just a moment, please.$"
+	.string "Certainly. Just a moment, please.\p$"
 gBwText_57_67:
 	.string "Certainly.\nPlease continue to have a great time!$"
 gBwText_57_68:
 	.string "Won against every Trainer on the ship!$"
 gBwText_57_69:
-	.string "Thank you very much for sailing with us\non the Royal Unova.\pThe number of Trainers aboard the\nRoyal Unova today is {STR_VAR_3}.\lPlease enjoy the trip.$"
+	.string "Thank you very much for sailing with us\non the Royal Unova.\pThe number of Trainers aboard the\nRoyal Unova today is {STR_VAR_3}.\lPlease enjoy the trip.\p$"
 gBwText_57_70:
 	.string "The number of Trainers aboard the\nRoyal Unova today is {STR_VAR_3}.\lYou... Congratulations!\pYou've won against every Trainer\non the ship!\pThe ship is nearing the port.\nWould you like to get off the ship?$"
 gBwText_57_71:
-	.string "Thank you for sailing with us.\pThis cruise ship will arrive\nin Castelia City shortly.$"
+	.string "Thank you for sailing with us.\pThis cruise ship will arrive\nin Castelia City shortly.\p$"
 	.align 2
 	.global gBwTextTable_57
 gBwTextTable_57:
@@ -8749,21 +8749,21 @@ gBwTextCount_57:
 gBwText_58_0:
 	.string "A beautiful melody makes people happy.\nA sad melody makes people sorrowful...\lThat's the power of melodies...$"
 gBwText_58_1:
-	.string "The scent you brought me reminded me\nof a long-ago melody from the fringes\lof my sepia-toned memories.\pIt was a song my mother loved...\nIt makes me feel so nostalgic.\pWould you like to hear the melody?$"
+	.string "The scent you brought me reminded me\nof a long-ago melody from the fringes\lof my sepia-toned memories.\pIt was a song my mother loved...\nIt makes me feel so nostalgic.\pWould you like to hear the melody?\p$"
 gBwText_58_2:
-	.string "My mother once told me of a Pokémon\nthat played a melody and danced so\llightly that it filled people's hearts\lwith joy.\pThen sorrow darkened the entire world,\nand the Pokémon lost the melody...\pAlso, at that time, some red shoes\nwere lost somewhere...$"
+	.string "My mother once told me of a Pokémon\nthat played a melody and danced so\llightly that it filled people's hearts\lwith joy.\pThen sorrow darkened the entire world,\nand the Pokémon lost the melody...\pAlso, at that time, some red shoes\nwere lost somewhere...\p$"
 gBwText_58_3:
 	.string "When you came through the door,\nI remembered the melody!\pAnd the Pokémon that had forgotten\nhow to dance began to step lightly once\lmore!\pYou are the inspiration.\nYou are a mysterious child...$"
 gBwText_58_4:
 	.string "Let it sing the Relic Song.\pAria Forme will become Pirouette Forme,\nand vice versa.$"
 gBwText_58_5:
-	.string "{STR_VAR_1} remembered\nthe Relic Song it had forgotten!$"
+	.string "{STR_VAR_1} remembered\nthe Relic Song it had forgotten!\p$"
 gBwText_58_6:
 	.string "$"
 gBwText_58_7:
 	.string "$"
 gBwText_58_8:
-	.string "This is your first visit to this café.\nAm I correct?\pPlease...$"
+	.string "This is your first visit to this café.\nAm I correct?\pPlease...\p$"
 gBwText_58_9:
 	.string "Give this to your dear Pokémon.$"
 gBwText_58_10:
@@ -8796,7 +8796,7 @@ gBwText_59_0:
 gBwText_59_1:
 	.string "Oh, I see.\nPlease see me if you change your mind.$"
 gBwText_59_2:
-	.string "All right! Let me get started.$"
+	.string "All right! Let me get started.\p$"
 gBwText_59_3:
 	.string "Massage the Egg?\nIt may be a bit too early for that.$"
 gBwText_59_4:
@@ -8833,7 +8833,7 @@ gBwTextCount_59:
 gBwText_60_0:
 	.string "Check places you are curious about!\nYou may find some hidden items there.\pIf you use the Town Map item, you may\nfind a new place to explore!\pTalk to a person you are curious about!\nIt may be a wonderful encounter.$"
 gBwText_60_1:
-	.string "People in the past said wise things.\n“A child who sleeps well grows well.“\pYes, if a Pokémon uses the move Rest,\nthe Pokémon will fall asleep and\lrecover!\pI already taught the move to my\nPokémon, so I will give this to you!$"
+	.string "People in the past said wise things.\n“A child who sleeps well grows well.“\pYes, if a Pokémon uses the move Rest,\nthe Pokémon will fall asleep and\lrecover!\pI already taught the move to my\nPokémon, so I will give this to you!\p$"
 gBwText_60_2:
 	.string "Even if a Pokémon falls asleep, I heard\nthere is a Berry to wake it up instantly.\pIf a Pokémon holds that Berry and uses\nRest, the Pokémon will fall asleep\land recover, then wake up instantly!\pIt's a great combination!$"
 	.align 2
@@ -8846,23 +8846,23 @@ gBwTextTable_60:
 gBwTextCount_60:
 	.4byte 3
 gBwText_61_0:
-	.string "Ghetsis: My word, if it isn't\nthe Gym Leader, Burgh.$"
+	.string "Ghetsis: My word, if it isn't\nthe Gym Leader, Burgh.\p$"
 gBwText_61_1:
-	.string "Burgh: So, what would you say is the\nguiding principle of Team Plasma,\lanyway?\p“Take what you want from people“?$"
+	.string "Burgh: So, what would you say is the\nguiding principle of Team Plasma,\lanyway?\p“Take what you want from people“?\p$"
 gBwText_61_2:
-	.string "Bronius: I thought it would be amusing\nto prepare a hideout right in front of a\lPokémon Gym, but we were detected\lmore quickly than I imagined.$"
+	.string "Bronius: I thought it would be amusing\nto prepare a hideout right in front of a\lPokémon Gym, but we were detected\lmore quickly than I imagined.\p$"
 gBwText_61_3:
-	.string "Ghetsis: Indeed...\pNo matter. We already have an\nexceptional base of operations.\pIs everyone familiar with the legend\nof the founding of the Unova region?$"
+	.string "Ghetsis: Indeed...\pNo matter. We already have an\nexceptional base of operations.\pIs everyone familiar with the legend\nof the founding of the Unova region?\p$"
 gBwText_61_4:
-	.string "Iris: I am! It's the white\nDragon-type Pokémon, right?$"
+	.string "Iris: I am! It's the white\nDragon-type Pokémon, right?\p$"
 gBwText_61_5:
-	.string "Iris: I am! It's the black\nDragon-type Pokémon, right?$"
+	.string "Iris: I am! It's the black\nDragon-type Pokémon, right?\p$"
 gBwText_61_6:
-	.string "Ghetsis: The truth is this...\pThe white dragon appeared before a\nhero who sought the true way to knit\ltogether a world full of many warring\lpeople.\pThis white Dragon-type Pokémon shared\nits knowledge--and bared its fangs\lat those who stood against it.\pTogether, the power of this Pokémon\nand the hero brought unity to the\lhearts of everyone in the land, and\lthat is how Unova was created.$"
+	.string "Ghetsis: The truth is this...\pThe white dragon appeared before a\nhero who sought the true way to knit\ltogether a world full of many warring\lpeople.\pThis white Dragon-type Pokémon shared\nits knowledge--and bared its fangs\lat those who stood against it.\pTogether, the power of this Pokémon\nand the hero brought unity to the\lhearts of everyone in the land, and\lthat is how Unova was created.\p$"
 gBwText_61_7:
-	.string "Ghetsis: The truth is this...\pThe black dragon appeared before a\nhero who sought the ideal way to knit\ltogether a world full of warring people.\pThis black Dragon-type Pokémon shared\nits knowledge--and bared its fangs\lat those who stood against it.\pTogether, the power of this Pokémon\nand the hero brought unity to the\lhearts of everyone in the land, and\lthat is how Unova was created.$"
+	.string "Ghetsis: The truth is this...\pThe black dragon appeared before a\nhero who sought the ideal way to knit\ltogether a world full of warring people.\pThis black Dragon-type Pokémon shared\nits knowledge--and bared its fangs\lat those who stood against it.\pTogether, the power of this Pokémon\nand the hero brought unity to the\lhearts of everyone in the land, and\lthat is how Unova was created.\p$"
 gBwText_61_8:
-	.string "We shall bring back the hero and\nthat Pokémon to Unova once again!\pIf we can win people's hearts and\nminds, we can easily create the world\lthat I--I mean, Team Plasma--desires!$"
+	.string "We shall bring back the hero and\nthat Pokémon to Unova once again!\pIf we can win people's hearts and\nminds, we can easily create the world\lthat I--I mean, Team Plasma--desires!\p$"
 gBwText_61_9:
 	.string "Burgh: Here in Castelia, we have\na lot of different kinds of people.\pEveryone's ways of thinking and\nlifestyles are very different.\pHonestly, there's something about what\nyou're saying I don't quite\lunderstand.$"
 gBwText_61_10:
@@ -8870,53 +8870,53 @@ gBwText_61_10:
 gBwText_61_11:
 	.string "What is it?$"
 gBwText_61_12:
-	.string "Burgh: One thing we all have in\ncommon is that we all care a lot\labout Pokémon.\pEven people meeting for the first time\ncan talk about Pokémon.\lTalk or battle or trade...$"
+	.string "Burgh: One thing we all have in\ncommon is that we all care a lot\labout Pokémon.\pEven people meeting for the first time\ncan talk about Pokémon.\lTalk or battle or trade...\p$"
 gBwText_61_13:
-	.string "Remember your speech at Accumula\nTown?\pYou were responsible for leading me to\nrethink my relationship with Pokémon.\lFor that, I thank you.\pAt that time, I made a promise...\pI swore to myself that I would dedicate\nmyself to Pokémon even more strongly!\pWhat you guys are doing... Aren't you\ngoing to strengthen the bond between\lpeople and Pokémon even more?$"
+	.string "Remember your speech at Accumula\nTown?\pYou were responsible for leading me to\nrethink my relationship with Pokémon.\lFor that, I thank you.\pAt that time, I made a promise...\pI swore to myself that I would dedicate\nmyself to Pokémon even more strongly!\pWhat you guys are doing... Aren't you\ngoing to strengthen the bond between\lpeople and Pokémon even more?\p$"
 gBwText_61_14:
-	.string "Ghetsis: Myah-ha-ha-ha!\pYou are quite hard to figure out--a\nlittle more intelligent than I'd\lexpected.\pI am fond of intelligent people, you\nsee. You'll enjoy hearing about this...\pFrom every corner of the world,\nI have gathered knowledgeable people\lfor our king's benefit.\pYou could call them the Seven Sages.\pVery well! We will submit to your\nopinion and be on our way.$"
+	.string "Ghetsis: Myah-ha-ha-ha!\pYou are quite hard to figure out--a\nlittle more intelligent than I'd\lexpected.\pI am fond of intelligent people, you\nsee. You'll enjoy hearing about this...\pFrom every corner of the world,\nI have gathered knowledgeable people\lfor our king's benefit.\pYou could call them the Seven Sages.\pVery well! We will submit to your\nopinion and be on our way.\p$"
 gBwText_61_15:
-	.string "That girl over there...\nReturn her Pokémon!$"
+	.string "That girl over there...\nReturn her Pokémon!\p$"
 gBwText_61_16:
-	.string "Bianca: Th-thank you!\pMunny, I'm so glad to see you again!$"
+	.string "Bianca: Th-thank you!\pMunny, I'm so glad to see you again!\p$"
 gBwText_61_17:
-	.string "Iris: Bianca!\pWhy are you thanking them?\nThey take people's precious Pokémon!$"
+	.string "Iris: Bianca!\pWhy are you thanking them?\nThey take people's precious Pokémon!\p$"
 gBwText_61_18:
-	.string "Bianca: It's just... I'm...I'm so happy\nthat my Munna is safe.$"
+	.string "Bianca: It's just... I'm...I'm so happy\nthat my Munna is safe.\p$"
 gBwText_61_19:
-	.string "Ghetsis: The friendship between\nPokémon and people can be very\ltouching.\pBut, in order to liberate Pokémon from\nfoolish people, we will revive the legend\lof Unova--and win the hearts and minds\lof everyone. Farewell...$"
+	.string "Ghetsis: The friendship between\nPokémon and people can be very\ltouching.\pBut, in order to liberate Pokémon from\nfoolish people, we will revive the legend\lof Unova--and win the hearts and minds\lof everyone. Farewell...\p$"
 gBwText_61_20:
-	.string "Iris: What are you doing?\nWhy are you letting them get away?!$"
+	.string "Iris: What are you doing?\nWhy are you letting them get away?!\p$"
 gBwText_61_21:
-	.string "Burgh: Gah!\pWhat do we do if anything's happened\nto the other stolen Pokémon?$"
+	.string "Burgh: Gah!\pWhat do we do if anything's happened\nto the other stolen Pokémon?\p$"
 gBwText_61_22:
-	.string "Bianca: It's OK. Thank you, Iris!\pNo one was hurt. More than anything,\nI got my darling Pokémon back again!$"
+	.string "Bianca: It's OK. Thank you, Iris!\pNo one was hurt. More than anything,\nI got my darling Pokémon back again!\p$"
 gBwText_61_23:
-	.string "Iris: OK, if you're happy...$"
+	.string "Iris: OK, if you're happy...\p$"
 gBwText_61_24:
-	.string "Burgh: What is everyone\nplanning to do now?$"
+	.string "Burgh: What is everyone\nplanning to do now?\p$"
 gBwText_61_25:
-	.string "Bianca: Oh, it would be sensational to\nlook around Castelia City, but...$"
+	.string "Bianca: Oh, it would be sensational to\nlook around Castelia City, but...\p$"
 gBwText_61_26:
-	.string "Iris: Don't worry!\nI'll keep on being your bodyguard!$"
+	.string "Iris: Don't worry!\nI'll keep on being your bodyguard!\p$"
 gBwText_61_27:
-	.string "Bianca: Iris...$"
+	.string "Bianca: Iris...\p$"
 gBwText_61_28:
-	.string "Burgh: Uh-hm. That's great!\pIris is a dazzling Pokémon Trainer,\nbut maybe not at home in the\lbig city yet.\pSo, a little give-and-take, hm! People\nand Pokémon need to help each other\lout!$"
+	.string "Burgh: Uh-hm. That's great!\pIris is a dazzling Pokémon Trainer,\nbut maybe not at home in the\lbig city yet.\pSo, a little give-and-take, hm! People\nand Pokémon need to help each other\lout!\p$"
 gBwText_61_29:
-	.string "Iris: Also, thanks for looking\nfor the Pokémon!\pHere, this is for you!$"
+	.string "Iris: Also, thanks for looking\nfor the Pokémon!\pHere, this is for you!\p$"
 gBwText_61_30:
-	.string "Iris: Also, thanks for looking\nfor the Pokémon!\pHere, this is for you!$"
+	.string "Iris: Also, thanks for looking\nfor the Pokémon!\pHere, this is for you!\p$"
 gBwText_61_31:
-	.string "Iris: See you!$"
+	.string "Iris: See you!\p$"
 gBwText_61_32:
 	.string "Wha...$"
 gBwText_61_33:
 	.string "Waaait!$"
 gBwText_61_34:
-	.string "Burgh: Well, then, {STR_VAR_1}.\nI'll be waiting in the Gym.$"
+	.string "Burgh: Well, then, {STR_VAR_1}.\nI'll be waiting in the Gym.\p$"
 gBwText_61_35:
-	.string "Burgh: Well, then, {STR_VAR_1}.\nI'll be waiting in the Gym.$"
+	.string "Burgh: Well, then, {STR_VAR_1}.\nI'll be waiting in the Gym.\p$"
 gBwText_61_36:
 	.string "$"
 gBwText_61_37:
@@ -8980,7 +8980,7 @@ gBwTextCount_62:
 gBwText_63_0:
 	.string "I am a Pokémon fanatic.\nI am famous in Castelia, too!\pOh, look!\nYou have a Pokédex!\pHow many Pokémon\nhave you found so far?\p...\n{STR_VAR_1} Pokémon!\pIf you have 20 Pokémon or more,\nI'll give you something good!$"
 gBwText_63_1:
-	.string "I am a Pokémon fanatic.\nI am famous in Castelia, too!\pOh, look!\nYou have a Pokédex!\pWell, how many Pokémon\nhave you found so far?\p...\n{STR_VAR_1} Pokémon!\lThis is quite a Pokédex!\pI am quite impressed, so\nI will give this to you!$"
+	.string "I am a Pokémon fanatic.\nI am famous in Castelia, too!\pOh, look!\nYou have a Pokédex!\pWell, how many Pokémon\nhave you found so far?\p...\n{STR_VAR_1} Pokémon!\lThis is quite a Pokédex!\pI am quite impressed, so\nI will give this to you!\p$"
 gBwText_63_2:
 	.string "Eviolite is great!\pBoth Defense and Special Defense of\nthe Pokémon who holds it will increase!\pHowever, it's a peculiar stone because\nit's only effective on Pokémon that\lcan still evolve.$"
 gBwText_63_3:
@@ -9015,21 +9015,21 @@ gBwText_64_0:
 gBwText_64_1:
 	.string "Okey dokey. If you want to know\nabout them, please come back.$"
 gBwText_64_2:
-	.string "With the Trio Badge, Pokémon up to Lv.\n20 will obey you without question.$"
+	.string "With the Trio Badge, Pokémon up to Lv.\n20 will obey you without question.\p$"
 gBwText_64_3:
-	.string "With the Basic Badge, Pokémon up to\nLv. 30 will obey you without question.$"
+	.string "With the Basic Badge, Pokémon up to\nLv. 30 will obey you without question.\p$"
 gBwText_64_4:
-	.string "With the Insect Badge, Pokémon up to\nLv. 40 will obey you without question.$"
+	.string "With the Insect Badge, Pokémon up to\nLv. 40 will obey you without question.\p$"
 gBwText_64_5:
-	.string "With the Bolt Badge, Pokémon up to Lv.\n50 will obey you without question.$"
+	.string "With the Bolt Badge, Pokémon up to Lv.\n50 will obey you without question.\p$"
 gBwText_64_6:
-	.string "With the Quake Badge, Pokémon up to\nLv. 60 will obey you without question.$"
+	.string "With the Quake Badge, Pokémon up to\nLv. 60 will obey you without question.\p$"
 gBwText_64_7:
-	.string "With the Jet Badge, Pokémon up to Lv. 70\nwill obey you without question.$"
+	.string "With the Jet Badge, Pokémon up to Lv. 70\nwill obey you without question.\p$"
 gBwText_64_8:
-	.string "With the Freeze Badge, Pokémon up to\nLv. 80 will obey you without question.$"
+	.string "With the Freeze Badge, Pokémon up to\nLv. 80 will obey you without question.\p$"
 gBwText_64_9:
-	.string "With the Legend Badge, all Pokémon\nwill obey you without question.$"
+	.string "With the Legend Badge, all Pokémon\nwill obey you without question.\p$"
 gBwText_64_10:
 	.string "Which Badge do you want to know about?$"
 gBwText_64_11:
@@ -9085,15 +9085,15 @@ gBwTextCount_64:
 gBwText_65_0:
 	.string "Do you want to go up?$"
 gBwText_65_1:
-	.string "I need to check you.\pFrisk, frisk...\nFrisk, frisk... And one more frisk...$"
+	.string "I need to check you.\pFrisk, frisk...\nFrisk, frisk... And one more frisk...\p$"
 gBwText_65_2:
-	.string "You don't seem to have\nanything suspicious.\pOK! You can go.$"
+	.string "You don't seem to have\nanything suspicious.\pOK! You can go.\p$"
 gBwText_65_3:
 	.string "OK! You can go.$"
 gBwText_65_4:
 	.string "...OK. That's fine, then.$"
 gBwText_65_5:
-	.string "...OK. That's fine, then.$"
+	.string "...OK. That's fine, then.\p$"
 gBwText_65_6:
 	.string "I'm invited to a party, but the person\nin front of the elevator wants\lto pat me down.\pOr is it just my imagination?$"
 gBwText_65_7:
@@ -9124,11 +9124,11 @@ gBwText_66_2:
 gBwText_66_3:
 	.string "Hey, Trainer!\nCheck out my moves!\pHave you gone to the next city yet?\nI learned this move at the\lmusical over there.\lPretty cool, isn't it?$"
 gBwText_66_4:
-	.string "Ohhhh! Your Pokémon are so charming!\pI want cute Pokémon, too, so I can\nuse this!$"
+	.string "Ohhhh! Your Pokémon are so charming!\pI want cute Pokémon, too, so I can\nuse this!\p$"
 gBwText_66_5:
 	.string "This move makes your Pokémon\nunbearably charming!\pAll Pokémon of the opposite gender\nwill fall in love!$"
 gBwText_66_6:
-	.string "Did you see the dress that the\nsupermodel, Elesa, was wearing?$"
+	.string "Did you see the dress that the\nsupermodel, Elesa, was wearing?\p$"
 gBwText_66_7:
 	.string "Whatever Elesa wears is beautiful.\nA stunning ensemble!$"
 gBwText_66_8:
@@ -9161,83 +9161,83 @@ gBwTextTable_66:
 gBwTextCount_66:
 	.4byte 13
 gBwText_67_0:
-	.string "Team Plasma: Gramps! We know you run\nthe Day Care!\pHow do we know?\nBecause we're Team Plasma!$"
+	.string "Team Plasma: Gramps! We know you run\nthe Day Care!\pHow do we know?\nBecause we're Team Plasma!\p$"
 gBwText_67_1:
-	.string "Team Plasma: We are taking Pokémon away\nfrom people.\pSince you work at the Day Care, we\nfigure you must have a lot of Pokémon!\lHand 'em over!$"
+	.string "Team Plasma: We are taking Pokémon away\nfrom people.\pSince you work at the Day Care, we\nfigure you must have a lot of Pokémon!\lHand 'em over!\p$"
 gBwText_67_2:
-	.string "Day-Care Man: What kind of\nnonsense is this?!$"
+	.string "Day-Care Man: What kind of\nnonsense is this?!\p$"
 gBwText_67_3:
-	.string "Oh! A strong-looking Trainer!\nPlease help me!$"
+	.string "Oh! A strong-looking Trainer!\nPlease help me!\p$"
 gBwText_67_4:
-	.string "Team Plasma: If you're going to get in\nour way, we'll take your Pokémon, too!$"
+	.string "Team Plasma: If you're going to get in\nour way, we'll take your Pokémon, too!\p$"
 gBwText_67_5:
-	.string "Team Plasma: !!$"
+	.string "Team Plasma: !!\p$"
 gBwText_67_6:
-	.string "Team Plasma: This went downhill fast!\nSo I think... We'd better... Ruuuun!\pLet's hide out at the amusement park!$"
+	.string "Team Plasma: This went downhill fast!\nSo I think... We'd better... Ruuuun!\pLet's hide out at the amusement park!\p$"
 gBwText_67_7:
-	.string "Day-Care Man: Thank you so much!\pPlease take this as a token\nof my gratitude.\pIt's a brand-new Bike.\nI'd always planned on riding around\lNimbasa City...\lBut I never ended up riding it.$"
+	.string "Day-Care Man: Thank you so much!\pPlease take this as a token\nof my gratitude.\pIt's a brand-new Bike.\nI'd always planned on riding around\lNimbasa City...\lBut I never ended up riding it.\p$"
 gBwText_67_8:
-	.string "Day-Care Man: I have a Day Care\non Route 3!\pIf you have any Pokémon you want\nme to raise, please drop them off!\pI just came to sightsee, but\nI got in a lot of trouble!$"
+	.string "Day-Care Man: I have a Day Care\non Route 3!\pIf you have any Pokémon you want\nme to raise, please drop them off!\pI just came to sightsee, but\nI got in a lot of trouble!\p$"
 gBwText_67_9:
-	.string "Bianca: Hey, {STR_VAR_1}! Yoo-hoo!$"
+	.string "Bianca: Hey, {STR_VAR_1}! Yoo-hoo!\p$"
 gBwText_67_10:
-	.string "Bianca: {STR_VAR_1}! Know what?$"
+	.string "Bianca: {STR_VAR_1}! Know what?\p$"
 gBwText_67_11:
-	.string "The professor told me Nimbasa City\nhas a lot of things to see and do--\pthe amusement park, Big Stadium,\nSmall Court, and the Battle Subway!$"
+	.string "The professor told me Nimbasa City\nhas a lot of things to see and do--\pthe amusement park, Big Stadium,\nSmall Court, and the Battle Subway!\p$"
 gBwText_67_12:
-	.string "I'm going to go see the Pokémon\nMusical! See you later!$"
+	.string "I'm going to go see the Pokémon\nMusical! See you later!\p$"
 gBwText_67_13:
-	.string "Bianca: Yoo-hoo, {STR_VAR_1}!$"
+	.string "Bianca: Yoo-hoo, {STR_VAR_1}!\p$"
 gBwText_67_14:
-	.string "Bianca: {STR_VAR_1}! Know what?$"
+	.string "Bianca: {STR_VAR_1}! Know what?\p$"
 gBwText_67_15:
-	.string "I just had a look at the Musical\nTheater. It's sooo cool!\pSince you're here, come on, {STR_VAR_1}!\pCome with me!\nOver here, over here!$"
+	.string "I just had a look at the Musical\nTheater. It's sooo cool!\pSince you're here, come on, {STR_VAR_1}!\pCome with me!\nOver here, over here!\p$"
 gBwText_67_16:
-	.string "OK, we're here! Let's go in!$"
+	.string "OK, we're here! Let's go in!\p$"
 gBwText_67_17:
-	.string "Bianca: Ooh, {STR_VAR_1}!\pAre you interested in musicals?\nThen, let's go in together!$"
+	.string "Bianca: Ooh, {STR_VAR_1}!\pAre you interested in musicals?\nThen, let's go in together!\p$"
 gBwText_67_18:
-	.string "Bianca: Daddy?!\nWhat are you doing here?$"
+	.string "Bianca: Daddy?!\nWhat are you doing here?\p$"
 gBwText_67_19:
-	.string "Bianca's Dad: I've come to take you\nback home, of course!\pYour mother told me that you'd\nmade it all the way out here.\pHaven't you gone far enough?$"
+	.string "Bianca's Dad: I've come to take you\nback home, of course!\pYour mother told me that you'd\nmade it all the way out here.\pHaven't you gone far enough?\p$"
 gBwText_67_20:
-	.string "Bianca: No way!\pI'm going to keep traveling\nwith {STR_VAR_1} and my Pokémon!$"
+	.string "Bianca: No way!\pI'm going to keep traveling\nwith {STR_VAR_1} and my Pokémon!\p$"
 gBwText_67_21:
-	.string "Bianca's Dad: Absolutely not! Others do\nthings their way, and we do things ours!$"
+	.string "Bianca's Dad: Absolutely not! Others do\nthings their way, and we do things ours!\p$"
 gBwText_67_22:
-	.string "Bianca: Is that so?\pThen, how about you do things your way,\nand I'll do things mine!$"
+	.string "Bianca: Is that so?\pThen, how about you do things your way,\nand I'll do things mine!\p$"
 gBwText_67_23:
-	.string "Sweetie, you keep going on your travels.$"
+	.string "Sweetie, you keep going on your travels.\p$"
 gBwText_67_24:
-	.string "Bianca's Dad: Hey! Who do you think\nyou are? This is a family matter!$"
+	.string "Bianca's Dad: Hey! Who do you think\nyou are? This is a family matter!\p$"
 gBwText_67_25:
-	.string "My name is Elesa.\pI'm this town's Gym Leader.\nI also happen to be a model.$"
+	.string "My name is Elesa.\pI'm this town's Gym Leader.\nI also happen to be a model.\p$"
 gBwText_67_26:
-	.string "You know, there are many people\nin this world.\pThere are people whose way of thinking\nmay be completely different from yours.\lSometimes, this means you may get hurt.$"
+	.string "You know, there are many people\nin this world.\pThere are people whose way of thinking\nmay be completely different from yours.\lSometimes, this means you may get hurt.\p$"
 gBwText_67_27:
-	.string "Bianca's Dad: Of course!\pThat's exactly right!\nIt's because I'm worried about that...$"
+	.string "Bianca's Dad: Of course!\pThat's exactly right!\nIt's because I'm worried about that...\p$"
 gBwText_67_28:
-	.string "Elesa: But it's important to keep\ntrying, to learn about the differences\lbetween yourself and others...\pTo learn that being different is OK.\pAnd you shouldn't worry.\pTrainers always have Pokémon\nat their side.\pPokémon are wonderful. It's not only\nhow cute they can be, but also how much\lyou can depend on them...$"
+	.string "Elesa: But it's important to keep\ntrying, to learn about the differences\lbetween yourself and others...\pTo learn that being different is OK.\pAnd you shouldn't worry.\pTrainers always have Pokémon\nat their side.\pPokémon are wonderful. It's not only\nhow cute they can be, but also how much\lyou can depend on them...\p$"
 gBwText_67_29:
-	.string "Bianca: Please!\pI know there's gonna be painful stuff\nlike you're worrying about!\lI know! Really, I get it!\pBut, like, listen...\nThere'll be tons of nice people, too.\pKnow what else? Since I've been\ntraveling with Pokémon, I've already\lgotten tougher, I can totally tell.\pSo...please?$"
+	.string "Bianca: Please!\pI know there's gonna be painful stuff\nlike you're worrying about!\lI know! Really, I get it!\pBut, like, listen...\nThere'll be tons of nice people, too.\pKnow what else? Since I've been\ntraveling with Pokémon, I've already\lgotten tougher, I can totally tell.\pSo...please?\p$"
 gBwText_67_30:
-	.string "Bianca's Dad: Hmm...\nI guess.\pIf wanting to continue your journey\nis selfishness on your part,\lwanting to stop you is\lselfishness on mine.\pI'm surprised to find I'm the one\nbeing childish--at my age!$"
+	.string "Bianca's Dad: Hmm...\nI guess.\pIf wanting to continue your journey\nis selfishness on your part,\lwanting to stop you is\lselfishness on mine.\pI'm surprised to find I'm the one\nbeing childish--at my age!\p$"
 gBwText_67_31:
-	.string "This Gym Leader's comments helped me\nwake up.\pBianca, I'm sure it's better that you\ntake the path you want to take now.\pI hope that your journey will be fun.\nBon voyage!$"
+	.string "This Gym Leader's comments helped me\nwake up.\pBianca, I'm sure it's better that you\ntake the path you want to take now.\pI hope that your journey will be fun.\nBon voyage!\p$"
 gBwText_67_32:
-	.string "{STR_VAR_1}, please...\nTake care of my little girl, OK?$"
+	.string "{STR_VAR_1}, please...\nTake care of my little girl, OK?\p$"
 gBwText_67_33:
-	.string "Bianca: Papa, I'll come home after\nI find out what I really want to do!$"
+	.string "Bianca: Papa, I'll come home after\nI find out what I really want to do!\p$"
 gBwText_67_34:
-	.string "Elesa: I'm sure he traveled\nas a Trainer himself, in the past...\lBeing a parent must be hard.$"
+	.string "Elesa: I'm sure he traveled\nas a Trainer himself, in the past...\lBeing a parent must be hard.\p$"
 gBwText_67_35:
-	.string "Did I meddle unnecessarily?\pYou looked troubled, so\nI decided to chime in.$"
+	.string "Did I meddle unnecessarily?\pYou looked troubled, so\nI decided to chime in.\p$"
 gBwText_67_36:
-	.string "By the way, if you're Trainers, please\nstop by the Pokémon Gym.\pI'll teach you a little something about\nhow tough a journey can get.$"
+	.string "By the way, if you're Trainers, please\nstop by the Pokémon Gym.\pI'll teach you a little something about\nhow tough a journey can get.\p$"
 gBwText_67_37:
-	.string "I'm sorry, {STR_VAR_1}.\nI'll be waiting on Route 5.$"
+	.string "I'm sorry, {STR_VAR_1}.\nI'll be waiting on Route 5.\p$"
 gBwText_67_38:
-	.string "Bianca: She's so cool! Hah!\nI want to be a totally cool woman\llike Elesa!\pMm. I wonder how I'll get there.\pWell, before that, I guess I need to\ndiscover what I really want to do!\lSee you later, {STR_VAR_1}!$"
+	.string "Bianca: She's so cool! Hah!\nI want to be a totally cool woman\llike Elesa!\pMm. I wonder how I'll get there.\pWell, before that, I guess I need to\ndiscover what I really want to do!\lSee you later, {STR_VAR_1}!\p$"
 gBwText_67_39:
 	.string "We athletes and our Pokémon\nshow excellent teamwork!\pYou can see it at Big Stadium and\nSmall Court, so please stop by!$"
 gBwText_67_40:
@@ -9255,13 +9255,13 @@ gBwText_67_45:
 gBwText_67_46:
 	.string "Nimbasa's Pokémon Gym is\nin the amusement park!\pNo doubt it has a surprising gimmick!$"
 gBwText_67_47:
-	.string "I won!\nThen I lost...$"
+	.string "I won!\nThen I lost...\p$"
 gBwText_67_48:
-	.string "Gear Station has trains where\nyou can battle other Trainers.\lThe Battle Subway!$"
+	.string "Gear Station has trains where\nyou can battle other Trainers.\lThe Battle Subway!\p$"
 gBwText_67_49:
-	.string "You're a Trainer, aren't you?\nPlease just accept this without a word!$"
+	.string "You're a Trainer, aren't you?\nPlease just accept this without a word!\p$"
 gBwText_67_50:
-	.string "If you have a Vs. Recorder, you can\nrecord battles with friends or on the\lBattle Subway!\pAnyway, this woman of mystery will\ngo somewhere... That's right!\lShe'll go to the Battle Institute!$"
+	.string "If you have a Vs. Recorder, you can\nrecord battles with friends or on the\lBattle Subway!\pAnyway, this woman of mystery will\ngo somewhere... That's right!\lShe'll go to the Battle Institute!\p$"
 gBwText_67_51:
 	.string "Nimbasa City\nLit by the Flash of Lightning!$"
 gBwText_67_52:
@@ -9344,15 +9344,15 @@ gBwTextTable_67:
 gBwTextCount_67:
 	.4byte 59
 gBwText_68_0:
-	.string "Did the fantastic speed leave you\ndizzy?\pMy beloved Pokémon will be the next one\nto make your head spin!$"
+	.string "Did the fantastic speed leave you\ndizzy?\pMy beloved Pokémon will be the next one\nto make your head spin!\p$"
 gBwText_68_1:
-	.string "My, oh my...\nYou have a sweet fighting style.\pI mean, you're a great Trainer!\nExcuse me, I...uh... Oh, here!\lI want you to have this!$"
+	.string "My, oh my...\nYou have a sweet fighting style.\pI mean, you're a great Trainer!\nExcuse me, I...uh... Oh, here!\lI want you to have this!\p$"
 gBwText_68_2:
-	.string "{STR_VAR_1} received the\nBolt Badge from Elesa!$"
+	.string "{STR_VAR_1} received the\nBolt Badge from Elesa!\p$"
 gBwText_68_3:
-	.string "If you have four Badges, including this\nBolt Badge, Pokémon up to Lv. 50,\lincluding traded Pokémon, will obey you.\pAlso, here's this move I like.\nFeel free to use it, um, if you want to.$"
+	.string "If you have four Badges, including this\nBolt Badge, Pokémon up to Lv. 50,\lincluding traded Pokémon, will obey you.\pAlso, here's this move I like.\nFeel free to use it, um, if you want to.\p$"
 gBwText_68_4:
-	.string "Volt Switch lets the Pokémon switch\nwith a different Pokémon after\lattacking.\pOf course, if you don't have another\nPokémon in your party, you can't\lswitch.$"
+	.string "Volt Switch lets the Pokémon switch\nwith a different Pokémon after\lattacking.\pOf course, if you don't have another\nPokémon in your party, you can't\lswitch.\p$"
 gBwText_68_5:
 	.string "You're going to Driftveil City next?\pOf course. There is a Pokémon Gym there,\nafter all. Oh...\pI bet you won't be able to get there.\nYou know what?\pI'll fix it so you can cross.\nWait for me on Route 5.$"
 gBwText_68_6:
@@ -9360,25 +9360,25 @@ gBwText_68_6:
 gBwText_68_7:
 	.string "Elesa: I think the real me is the one who\nbattles with Pokémon as a Gym Leader.\pA model's job is to make someone else's\nvision look like a reality.\lIt's interesting, but it's not easy...$"
 gBwText_68_8:
-	.string "Are you cool riding a roller coaster?$"
+	.string "Are you cool riding a roller coaster?\p$"
 gBwText_68_9:
-	.string "When you ride a roller coaster, the\nspeed can make you dizzy.\pI'm going to make your head spin with a\nPokémon battle that's just as intense!$"
+	.string "When you ride a roller coaster, the\nspeed can make you dizzy.\pI'm going to make your head spin with a\nPokémon battle that's just as intense!\p$"
 gBwText_68_10:
-	.string "Your way of battling...\nIt's elegant! You've got style!\lEven compared to Ms. Elesa!$"
+	.string "Your way of battling...\nIt's elegant! You've got style!\lEven compared to Ms. Elesa!\p$"
 gBwText_68_11:
 	.string "If you press the switches, the\nroller coaster's path will change.$"
 gBwText_68_12:
-	.string "Your Nimbasa Gym challenge is finally\nnearing its finale.\pBut if you don't beat me,\nyou won't get to meet Ms. Elesa.$"
+	.string "Your Nimbasa Gym challenge is finally\nnearing its finale.\pBut if you don't beat me,\nyou won't get to meet Ms. Elesa.\p$"
 gBwText_68_13:
-	.string "I'm also a Pokémon Trainer who was\ntoughened up by Ms. Elesa.\pI'll show you power and style befitting\nthis Gym.$"
+	.string "I'm also a Pokémon Trainer who was\ntoughened up by Ms. Elesa.\pI'll show you power and style befitting\nthis Gym.\p$"
 gBwText_68_14:
-	.string "It pleases me to be the opponent of a\nstrong and honorable Trainer like you!$"
+	.string "It pleases me to be the opponent of a\nstrong and honorable Trainer like you!\p$"
 gBwText_68_15:
 	.string "If you maintain your calm and don't get\nflustered by this Gym's gimmicks,\lyou'll be able to defeat Ms. Elesa...\land any other Trainer, as well!$"
 gBwText_68_16:
 	.string "{STR_VAR_1} pressed the switch.\pThe roller coaster's path\nhas been changed!$"
 gBwText_68_17:
-	.string "How about it? I can see you're\nsurprised!\pWould you ever have guessed that\nthis Gym is a roller coaster?\pOK, let me fill you in...\nAnd take this, too!$"
+	.string "How about it? I can see you're\nsurprised!\pWould you ever have guessed that\nthis Gym is a roller coaster?\pOK, let me fill you in...\nAnd take this, too!\p$"
 gBwText_68_18:
 	.string "In this roller coaster Gym, the first\nstep is to get in the car.\pNext comes the platform!\nThere, you can change\lwhere the coaster is going!\pSometimes you continue by riding\nthe cars of opponents you defeat.\lThat's how you aim for the Gym Leader!\pBy the way, Electric-type Pokémon\ndon't do well against Ground-type\lmoves...$"
 gBwText_68_19:
@@ -9419,25 +9419,25 @@ gBwTextTable_68:
 gBwTextCount_68:
 	.4byte 23
 gBwText_69_0:
-	.string "N: You're looking for Team Plasma,\nright?\pThey ran into the amusement park.\nCome with me.$"
+	.string "N: You're looking for Team Plasma,\nright?\pThey ran into the amusement park.\nCome with me.\p$"
 gBwText_69_1:
-	.string "N: They're not here.\pLet's ride the Ferris wheel\nand see if we can spot them.\pI love Ferris wheels.\nThe circular motion... The mechanics...\pThey're like collections of\nelegant formulas.$"
+	.string "N: They're not here.\pLet's ride the Ferris wheel\nand see if we can spot them.\pI love Ferris wheels.\nThe circular motion... The mechanics...\pThey're like collections of\nelegant formulas.\p$"
 gBwText_69_2:
-	.string "Team Plasma: My lord N!$"
+	.string "Team Plasma: My lord N!\p$"
 gBwText_69_3:
-	.string "Team Plasma: You're safe, sire!$"
+	.string "Team Plasma: You're safe, sire!\p$"
 gBwText_69_4:
 	.string "N: There's no problem.\pYou're part of the people we brought in\nto help us save the Pokémon.\lSo, you're under my protection, as well.\pGo, quickly, and let my battle cover\nyour retreat.\p...Now then, {STR_VAR_1},\ndo you follow my logic?$"
 gBwText_69_5:
-	.string "If true, your words please me.\pAh. Then...\nThe future I envision...\pPerhaps I can't beat you here and now,\nbut I'll battle you to buy time for\lthese members of Team Plasma to get\laway!$"
+	.string "If true, your words please me.\pAh. Then...\nThe future I envision...\pPerhaps I can't beat you here and now,\nbut I'll battle you to buy time for\lthese members of Team Plasma to get\laway!\p$"
 gBwText_69_6:
-	.string "So that's how it is...\nThat's unfortunate.\pAh. Then...\nThe future I envision...\pPerhaps I can't beat you here and now,\nbut I'll battle you anyway to buy time\lfor these members of Team Plasma\lto flee.$"
+	.string "So that's how it is...\nThat's unfortunate.\pAh. Then...\nThe future I envision...\pPerhaps I can't beat you here and now,\nbut I'll battle you anyway to buy time\lfor these members of Team Plasma\lto flee.\p$"
 gBwText_69_7:
-	.string "N: You're quite strong.\pBut I have a future that I must change.\nAnd, for that future...$"
+	.string "N: You're quite strong.\pBut I have a future that I must change.\nAnd, for that future...\p$"
 gBwText_69_8:
-	.string "I'll defeat the Champion and become\nunbeatable, unlike any other!\pI'll make all Trainers free their\nPokémon! Just try and stop me!\pIf you want to be together with\nPokémon, your only hope is to collect\lthe Badges from each area and head for\lthe Pokémon League! Try and stop me\lthere, if you dare!$"
+	.string "I'll defeat the Champion and become\nunbeatable, unlike any other!\pI'll make all Trainers free their\nPokémon! Just try and stop me!\pIf you want to be together with\nPokémon, your only hope is to collect\lthe Badges from each area and head for\lthe Pokémon League! Try and stop me\lthere, if you dare!\p$"
 gBwText_69_9:
-	.string "If your conviction is not strong\nenough, you will never be able to defeat\lme.$"
+	.string "If your conviction is not strong\nenough, you will never be able to defeat\lme.\p$"
 gBwText_69_10:
 	.string "Whooshing, swooshing roller coaster!\nWhirltwirlwhirltwirl...whoa!$"
 gBwText_69_11:
@@ -9495,13 +9495,13 @@ gBwText_71_3:
 gBwText_71_4:
 	.string "Hi, hi!\pPlease tell me how you introduce\nyourself before a battle and how you\lfeel when you win or lose.$"
 gBwText_71_5:
-	.string "Please tell me how you introduce\nyourself before a battle.$"
+	.string "Please tell me how you introduce\nyourself before a battle.\p$"
 gBwText_71_6:
-	.string "Please tell me how you feel when you\nlose a battle.$"
+	.string "Please tell me how you feel when you\nlose a battle.\p$"
 gBwText_71_7:
-	.string "Please tell me how you feel when you\nwin a battle!$"
+	.string "Please tell me how you feel when you\nwin a battle!\p$"
 gBwText_71_8:
-	.string "Please tell me how you feel when you\nbecome No. 1!$"
+	.string "Please tell me how you feel when you\nbecome No. 1!\p$"
 gBwText_71_9:
 	.string "Got it! Thanks!\n{STR_VAR_1}, huh...$"
 gBwText_71_10:
@@ -9572,7 +9572,7 @@ gBwTextTable_71:
 gBwTextCount_71:
 	.4byte 27
 gBwText_72_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 	.align 2
 	.global gBwTextTable_72
 gBwTextTable_72:
@@ -9581,7 +9581,7 @@ gBwTextTable_72:
 gBwTextCount_72:
 	.4byte 1
 gBwText_73_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 	.align 2
 	.global gBwTextTable_73
 gBwTextTable_73:
@@ -9590,7 +9590,7 @@ gBwTextTable_73:
 gBwTextCount_73:
 	.4byte 1
 gBwText_74_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 	.align 2
 	.global gBwTextTable_74
 gBwTextTable_74:
@@ -9599,7 +9599,7 @@ gBwTextTable_74:
 gBwTextCount_74:
 	.4byte 1
 gBwText_75_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 	.align 2
 	.global gBwTextTable_75
 gBwTextTable_75:
@@ -9608,7 +9608,7 @@ gBwTextTable_75:
 gBwTextCount_75:
 	.4byte 1
 gBwText_76_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 	.align 2
 	.global gBwTextTable_76
 gBwTextTable_76:
@@ -9617,7 +9617,7 @@ gBwTextTable_76:
 gBwTextCount_76:
 	.4byte 1
 gBwText_77_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 	.align 2
 	.global gBwTextTable_77
 gBwTextTable_77:
@@ -9626,7 +9626,7 @@ gBwTextTable_77:
 gBwTextCount_77:
 	.4byte 1
 gBwText_78_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 	.align 2
 	.global gBwTextTable_78
 gBwTextTable_78:
@@ -9635,7 +9635,7 @@ gBwTextTable_78:
 gBwTextCount_78:
 	.4byte 1
 gBwText_79_0:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 gBwText_79_1:
 	.string "This is the platform for the train to\nAnville Town.$"
 	.align 2
@@ -9710,15 +9710,15 @@ gBwText_81_1:
 gBwText_81_2:
 	.string "Saving...\nDon't turn off the power.$"
 gBwText_81_3:
-	.string "Congratulations! You've successfully\nreached a seven-win streak!\pSince you've won seven in a row,\nI present you with these Battle Points!$"
+	.string "Congratulations! You've successfully\nreached a seven-win streak!\pSince you've won seven in a row,\nI present you with these Battle Points!\p$"
 gBwText_81_4:
-	.string "Congratulations!\pYou had a seven-win streak and\nbrilliantly beat the Subway Boss,\lso I present you with these\lBattle Points.$"
+	.string "Congratulations!\pYou had a seven-win streak and\nbrilliantly beat the Subway Boss,\lso I present you with these\lBattle Points.\p$"
 gBwText_81_5:
-	.string "And, {STR_VAR_1}, now you have earned\nthe right to challenge\lthe Super Single Train!$"
+	.string "And, {STR_VAR_1}, now you have earned\nthe right to challenge\lthe Super Single Train!\p$"
 gBwText_81_6:
-	.string "And, {STR_VAR_1}, now you have earned\nthe right to challenge\lthe Super Double Train!$"
+	.string "And, {STR_VAR_1}, now you have earned\nthe right to challenge\lthe Super Double Train!\p$"
 gBwText_81_7:
-	.string "And, {STR_VAR_1}, now you have earned\nthe right to challenge\lthe Super Multi Train!$"
+	.string "And, {STR_VAR_1}, now you have earned\nthe right to challenge\lthe Super Multi Train!\p$"
 gBwText_81_8:
 	.string "Also, to commemorate this, I give you\nthis trophy.\pPlease display it in your home!$"
 gBwText_81_9:
@@ -9732,7 +9732,7 @@ gBwText_81_12:
 gBwText_81_13:
 	.string "Do you want to return to Nimbasa City?$"
 gBwText_81_14:
-	.string "Well then, we'll return to Nimbasa City.$"
+	.string "Well then, we'll return to Nimbasa City.\p$"
 gBwText_81_15:
 	.string "What would you like to do?$"
 gBwText_81_16:
@@ -9746,7 +9746,7 @@ gBwText_81_19:
 gBwText_81_20:
 	.string "“Return to Nimbasa City” was chosen, so\nyour challenge\lwill end for now.$"
 gBwText_81_21:
-	.string "{STR_VAR_1}, you have been promoted\nto Rank {STR_VAR_2}!$"
+	.string "{STR_VAR_1}, you have been promoted\nto Rank {STR_VAR_2}!\p$"
 gBwText_81_22:
 	.string "Would you like to send these results\nusing Nintendo WFC?$"
 gBwText_81_23:
@@ -9818,7 +9818,7 @@ gBwText_81_55:
 gBwText_81_56:
 	.string "The Trainers sure have become\nstronger. I'm feeling a little uneasy...$"
 gBwText_81_57:
-	.string "It looks like my Pokémon skill has\nreached its peak power.\pI couldn't let go of my dreams...\nI'll hang them on you, stranger,\lyoung Trainer.\pAnd this is proof.\nPlease accept this, youngster...$"
+	.string "It looks like my Pokémon skill has\nreached its peak power.\pI couldn't let go of my dreams...\nI'll hang them on you, stranger,\lyoung Trainer.\pAnd this is proof.\nPlease accept this, youngster...\p$"
 gBwText_81_58:
 	.string "I'm going to return to my home and\nquietly cheer myself up with art!$"
 gBwText_81_59:
@@ -9864,7 +9864,7 @@ gBwText_81_78:
 gBwText_81_79:
 	.string "We've defeated over 300 Trainers...$"
 gBwText_81_80:
-	.string "My my, what a weak-looking Trainer...\pI think I would just get bored if I\nbattled you...\pI'll give you this, so just get a little\ntougher, OK?$"
+	.string "My my, what a weak-looking Trainer...\pI think I would just get bored if I\nbattled you...\pI'll give you this, so just get a little\ntougher, OK?\p$"
 gBwText_81_81:
 	.string "I'm only interested in strong\nopponents...\pIf you get tougher, I wouldn't\nmind battling you.$"
 gBwText_81_82:
@@ -9874,7 +9874,7 @@ gBwText_81_83:
 gBwText_81_84:
 	.string "91 straight victories is nothing more\nthan a natural result for me.\pMy glorious record will just keep\ngoing up!$"
 gBwText_81_85:
-	.string "You...\nYou have the same eyes as me.\pYou love battling so much...\nNo, it's not just that...\pBattling is your reason for living.\nYou and I are the same type, aren't we?\pSo...I'll give you this.$"
+	.string "You...\nYou have the same eyes as me.\pYou love battling so much...\nNo, it's not just that...\pBattling is your reason for living.\nYou and I are the same type, aren't we?\pSo...I'll give you this.\p$"
 gBwText_81_86:
 	.string "You're continuing your battle, right?\pThat's because we are that type of\nperson, aren't we...$"
 gBwText_81_87:
@@ -9884,7 +9884,7 @@ gBwText_81_88:
 gBwText_81_89:
 	.string "There's more to Pokémon than it seems.\pThe world of Pokémon battling really\ngets deeper and deeper.$"
 gBwText_81_90:
-	.string "I found this when I was cleaning.\nYou can have it if you'd like.$"
+	.string "I found this when I was cleaning.\nYou can have it if you'd like.\p$"
 gBwText_81_91:
 	.string "Oh, no need to thank me!\nAfter all, I just found it in the trash.\pI don't understand it. Recently, many\nfolks have just been throwing away\lperfectly good things.$"
 gBwText_81_92:
@@ -9934,11 +9934,11 @@ gBwText_81_113:
 gBwText_81_114:
 	.string "I finally have a 49-battle win streak.\pIf I can do this well at work, I wonder\nif I can get promoted...$"
 gBwText_81_115:
-	.string "Both you and I have won more than\n100 straight battles!\pI may have too much time on my hands,\nbut so do you.\pTake this to commemorate our meeting\nof two similar people!$"
+	.string "Both you and I have won more than\n100 straight battles!\pI may have too much time on my hands,\nbut so do you.\pTake this to commemorate our meeting\nof two similar people!\p$"
 gBwText_81_116:
 	.string "It's a really precious Berry, but I\ndon't know how to use it other than to\leat it as a snack...$"
 gBwText_81_117:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 gBwText_81_118:
 	.string "Communicating. Please stand by...$"
 	.align 2
@@ -10067,43 +10067,43 @@ gBwTextTable_81:
 gBwTextCount_81:
 	.4byte 119
 gBwText_82_0:
-	.string "Bianca: A. Mazing. Isn't it?$"
+	.string "Bianca: A. Mazing. Isn't it?\p$"
 gBwText_82_1:
-	.string "Hello, you two! How do you do?\pI'm the owner of this theater.\nPleasure to meet you!$"
+	.string "Hello, you two! How do you do?\pI'm the owner of this theater.\nPleasure to meet you!\p$"
 gBwText_82_2:
-	.string "Ooh! I must say that you two seem like\nphenomenal Trainers!\pWhat do we do here? We use Props to\nmake your Pokémon fashionable and\lglamorous!\pDo you want to join in and play Dress\nUp? To get you started, here's a Prop\lCase!$"
+	.string "Ooh! I must say that you two seem like\nphenomenal Trainers!\pWhat do we do here? We use Props to\nmake your Pokémon fashionable and\lglamorous!\pDo you want to join in and play Dress\nUp? To get you started, here's a Prop\lCase!\p$"
 gBwText_82_3:
-	.string "This Prop Case lets you store Props for\ndecorating your Pokémon!\pFirst off, you need to pick a Pokémon!$"
+	.string "This Prop Case lets you store Props for\ndecorating your Pokémon!\pFirst off, you need to pick a Pokémon!\p$"
 gBwText_82_4:
-	.string "Aw, I'm sorry, but that Pokémon can't\nplay Dress Up. Please choose a\ldifferent Pokémon next time.$"
+	.string "Aw, I'm sorry, but that Pokémon can't\nplay Dress Up. Please choose a\ldifferent Pokémon next time.\p$"
 gBwText_82_5:
-	.string "Hmm, I guess I get it! You are\nexpressing your Pokémon's innate\lcharm by choosing not to decorate it!\pHonestly, though, I think using Props\nwould be better received in this\lmusical.$"
+	.string "Hmm, I guess I get it! You are\nexpressing your Pokémon's innate\lcharm by choosing not to decorate it!\pHonestly, though, I think using Props\nwould be better received in this\lmusical.\p$"
 gBwText_82_6:
-	.string "Now, now. Don't be like that. Please\nreconsider and select a Pokémon!$"
+	.string "Now, now. Don't be like that. Please\nreconsider and select a Pokémon!\p$"
 gBwText_82_7:
-	.string "Then... It's time to play Dress Up!$"
+	.string "Then... It's time to play Dress Up!\p$"
 gBwText_82_8:
-	.string "Wow! The two of you did a fantastic job\ncoordinating everything!\lUtterly charming!$"
+	.string "Wow! The two of you did a fantastic job\ncoordinating everything!\lUtterly charming!\p$"
 gBwText_82_9:
-	.string "If you have a Pokémon who can play\nDress Up, you can participate in the\lPokémon Musical!\pWould you two please join us? The\nreceptionist can explain everything.\pLet us say a brief farewell! I eagerly\nanticipate seeing you on stage!$"
+	.string "If you have a Pokémon who can play\nDress Up, you can participate in the\lPokémon Musical!\pWould you two please join us? The\nreceptionist can explain everything.\pLet us say a brief farewell! I eagerly\nanticipate seeing you on stage!\p$"
 gBwText_82_10:
-	.string "Bianca: Oh, I don't know what to do!\pDoing the musical would be totally cool,\nbut there's other stuff I wanna do.\pOK, that's it! I made up my mind!\nI'm going to see the sights in Nimbasa!\pSee ya, {STR_VAR_1}!$"
+	.string "Bianca: Oh, I don't know what to do!\pDoing the musical would be totally cool,\nbut there's other stuff I wanna do.\pOK, that's it! I made up my mind!\nI'm going to see the sights in Nimbasa!\pSee ya, {STR_VAR_1}!\p$"
 gBwText_82_11:
 	.string "We really want you to participate in\nthe musical!\pI apologize in advance if any of our\nProps don't suit some kinds of Pokémon.\pPokémon are individuals, after all!$"
 gBwText_82_12:
-	.string "Wait! Please, wait!\pYou participated in a musical\nwith your friends, right?\pI felt like you opened up new\npossibilities for musicals!\pThat's why I feel impelled to give you\nthis present! Please accept it!$"
+	.string "Wait! Please, wait!\pYou participated in a musical\nwith your friends, right?\pI felt like you opened up new\npossibilities for musicals!\pThat's why I feel impelled to give you\nthis present! Please accept it!\p$"
 gBwText_82_13:
 	.string "I eagerly anticipate seeing you\non stage again!$"
 gBwText_82_14:
-	.string "Your continued participation makes me\na happy owner!\pYou're attracting a lot of attention as\nan up-and-coming stylist.\pOf course, I'm watching you closely,\nas well.\pPlease accept this as a token of\nmy appreciation.$"
+	.string "Your continued participation makes me\na happy owner!\pYou're attracting a lot of attention as\nan up-and-coming stylist.\pOf course, I'm watching you closely,\nas well.\pPlease accept this as a token of\nmy appreciation.\p$"
 gBwText_82_15:
 	.string "Ah, I eagerly anticipate seeing you\non stage again!\p...Actually, it feels like I've said this\nline before.\pWell, that's OK. Because I'm the owner!$"
 gBwText_82_16:
-	.string "Seeing your continued participation\nmakes me a happy owner.\pApparently, some audience members have\nbeen calling you a top stylist as of\llate!\pBest of all... How impressive am I for\nrecognizing your talent?\pPlease accept this as a token of\nmy gratitude!$"
+	.string "Seeing your continued participation\nmakes me a happy owner.\pApparently, some audience members have\nbeen calling you a top stylist as of\llate!\pBest of all... How impressive am I for\nrecognizing your talent?\pPlease accept this as a token of\nmy gratitude!\p$"
 gBwText_82_17:
 	.string "I hope you continue to enjoy the\nmusical!$"
 gBwText_82_18:
-	.string "Happy birthday!\nI've got this festive Prop to give you!\pIt's a cake from me, the owner!\pOf course, this is a Prop, so you should\nattach it to your Pokémon and not eat\lit.\pBy the way, even if today isn't your\nbirthday, I won't take it back!\pWhy?\nBecause I'm the owner!$"
+	.string "Happy birthday!\nI've got this festive Prop to give you!\pIt's a cake from me, the owner!\pOf course, this is a Prop, so you should\nattach it to your Pokémon and not eat\lit.\pBy the way, even if today isn't your\nbirthday, I won't take it back!\pWhy?\nBecause I'm the owner!\p$"
 gBwText_82_19:
 	.string "I want to make Pokémon more glamorous\nthan ever before, so I'm researching\lthe styles others use when playing\lDress Up.$"
 gBwText_82_20:
@@ -10123,7 +10123,7 @@ gBwText_82_26:
 gBwText_82_27:
 	.string "I always make sure to watch the\nshows you participate in!\pEven from the perspective of a rich man\nlike me, it's impressive!\pIt's unparalleled entertainment!$"
 gBwText_82_28:
-	.string "There is a Musical Photo saved from\nlast time!$"
+	.string "There is a Musical Photo saved from\nlast time!\p$"
 gBwText_82_29:
 	.string "You can hang Musical Photos from your\nprevious shows here.$"
 gBwText_82_30:
@@ -10131,7 +10131,7 @@ gBwText_82_30:
 gBwText_82_31:
 	.string "Originally, people performed in this\nMusical Theater.\pOne time, a Pokémon wandered up on\nstage and started imitating the actors.\pEverybody thought it was sensational!\nTa-daaa! The Pokémon Musical was born.$"
 gBwText_82_32:
-	.string "If you are active in the musical, people\nwill become your fans and give you\lProps.\pI don't have any Props, so I'll give you\nthis instead!$"
+	.string "If you are active in the musical, people\nwill become your fans and give you\lProps.\pI don't have any Props, so I'll give you\nthis instead!\p$"
 gBwText_82_33:
 	.string "With the move Echoed Voice, the power\nis boosted more and more if it's used\levery turn.\pHaving a group use it might work well!$"
 gBwText_82_34:
@@ -10186,39 +10186,39 @@ gBwTextCount_82:
 gBwText_83_0:
 	.string "$"
 gBwText_83_1:
-	.string "Welcome to the musical! I'm very\npleased with your participation!\pParticipants for this musical are:$"
+	.string "Welcome to the musical! I'm very\npleased with your participation!\pParticipants for this musical are:\p$"
 gBwText_83_2:
-	.string "{STR_VAR_3} will participate\nwith {STR_VAR_3}!$"
+	.string "{STR_VAR_3} will participate\nwith {STR_VAR_3}!\p$"
 gBwText_83_3:
-	.string "And the show you'll be performing\nis {STR_VAR_1}.\pThat is a popular show\namong {STR_VAR_2}.\pWell, without further ado...\nLet's play Dress Up!$"
+	.string "And the show you'll be performing\nis {STR_VAR_1}.\pThat is a popular show\namong {STR_VAR_2}.\pWell, without further ado...\nLet's play Dress Up!\p$"
 gBwText_83_4:
-	.string "I guess everyone is ready.\nLet's go up on stage!$"
+	.string "I guess everyone is ready.\nLet's go up on stage!\p$"
 gBwText_83_5:
-	.string "Good job!\nThe Pokémon were in total sync!\pIt was the best musical ever! I am the\nowner, but even I was greatly moved.\pSince it's the best musical ever seen,\nwe have received many comments from\lthe audience!\pThere are comments for everyone,\nso let me give them to you in order!$"
+	.string "Good job!\nThe Pokémon were in total sync!\pIt was the best musical ever! I am the\nowner, but even I was greatly moved.\pSince it's the best musical ever seen,\nwe have received many comments from\lthe audience!\pThere are comments for everyone,\nso let me give them to you in order!\p$"
 gBwText_83_6:
-	.string "Hmmm... Good job!\nIt was a great musical!\pIn fact, I've received comments for\nyou from the audience!\pI am really pleased.\nI will give them to you in order!$"
+	.string "Hmmm... Good job!\nIt was a great musical!\pIn fact, I've received comments for\nyou from the audience!\pI am really pleased.\nI will give them to you in order!\p$"
 gBwText_83_7:
-	.string "Good job!\nIt was quite an interesting musical!\pI've received comments for you\nfrom the audience!\pWell, I am so pleased.\nI will give them to you in order!$"
+	.string "Good job!\nIt was quite an interesting musical!\pI've received comments for you\nfrom the audience!\pWell, I am so pleased.\nI will give them to you in order!\p$"
 gBwText_83_8:
-	.string "Good job!\pIt was a musical with some very\nexciting moments!\pBy the way, I received comments for you\nfrom the audience.\pI am quite pleased.\nI will give them to you in order.$"
+	.string "Good job!\pIt was a musical with some very\nexciting moments!\pBy the way, I received comments for you\nfrom the audience.\pI am quite pleased.\nI will give them to you in order.\p$"
 gBwText_83_9:
-	.string "{STR_VAR_1}'s Dress Up performance\nwas very {STR_VAR_2}!$"
+	.string "{STR_VAR_1}'s Dress Up performance\nwas very {STR_VAR_2}!\p$"
 gBwText_83_10:
-	.string "{STR_VAR_1}'s Dress Up performance\nwas very distinctive!$"
+	.string "{STR_VAR_1}'s Dress Up performance\nwas very distinctive!\p$"
 gBwText_83_11:
-	.string "In this musical, it's not an\noverstatement to say that\l{STR_VAR_1}'s Pokémon was the lead\lrole.$"
+	.string "In this musical, it's not an\noverstatement to say that\l{STR_VAR_1}'s Pokémon was the lead\lrole.\p$"
 gBwText_83_12:
-	.string "The Pokémon used Props to convey such\nabundant expression, just as if they\lwere actors!$"
+	.string "The Pokémon used Props to convey such\nabundant expression, just as if they\lwere actors!\p$"
 gBwText_83_13:
-	.string "Watching your Pokémon's sharp moves,\nI also felt {STR_VAR_2}!$"
+	.string "Watching your Pokémon's sharp moves,\nI also felt {STR_VAR_2}!\p$"
 gBwText_83_14:
-	.string "Your Pokémon played its role very well.$"
+	.string "Your Pokémon played its role very well.\p$"
 gBwText_83_15:
-	.string "It looked like your Pokémon was making\nan effort to live up to your\lexpectations.\pI will support your Pokémon on the side!$"
+	.string "It looked like your Pokémon was making\nan effort to live up to your\lexpectations.\pI will support your Pokémon on the side!\p$"
 gBwText_83_16:
-	.string "It was not highly noticeable...\nBut I liked it! Keep it up!$"
+	.string "It was not highly noticeable...\nBut I liked it! Keep it up!\p$"
 gBwText_83_17:
-	.string "Thank you very much for participating\nin the musical today!\pPlease join another musical again!\nHave a great day!$"
+	.string "Thank you very much for participating\nin the musical today!\pPlease join another musical again!\nHave a great day!\p$"
 	.align 2
 	.global gBwTextTable_83
 gBwTextTable_83:
@@ -10556,7 +10556,7 @@ gBwTextTable_92:
 gBwTextCount_92:
 	.4byte 2
 gBwText_93_0:
-	.string "You! Experience feeling like a\npowerful man!$"
+	.string "You! Experience feeling like a\npowerful man!\p$"
 gBwText_93_1:
 	.string "A Pokémon that can use Strength can\npush a big rock even when it is\lnot fighting!\pIf you want to push some rocks around,\ngo to Route 16!\pThump! Thump!$"
 gBwText_93_2:
@@ -10578,7 +10578,7 @@ gBwText_94_0:
 gBwText_94_1:
 	.string "In the Small Court, you can find games\nof basketball and tennis.$"
 gBwText_94_2:
-	.string "Oh...?\pOh, my!\pYour {STR_VAR_1} seems to like you!\pThat's so nice to see. Makes me want\nto give you this!$"
+	.string "Oh...?\pOh, my!\pYour {STR_VAR_1} seems to like you!\pThat's so nice to see. Makes me want\nto give you this!\p$"
 gBwText_94_3:
 	.string "If a Pokémon holds a Soothe Bell, it will\nbecome more friendly to you.$"
 gBwText_94_4:
@@ -10595,25 +10595,25 @@ gBwTextTable_94:
 gBwTextCount_94:
 	.4byte 5
 gBwText_95_0:
-	.string "Professor Juniper: Hello, {STR_VAR_1}!$"
+	.string "Professor Juniper: Hello, {STR_VAR_1}!\p$"
 gBwText_95_1:
-	.string "Cheren: Come here.$"
+	.string "Cheren: Come here.\p$"
 gBwText_95_2:
-	.string "Professor Juniper: Elesa called and was\nasking me all about Electric-type\lPokémon, and I thought about you guys.\pThat's why I wanted to see you.\nTa-da! Freebies for you!$"
+	.string "Professor Juniper: Elesa called and was\nasking me all about Electric-type\lPokémon, and I thought about you guys.\pThat's why I wanted to see you.\nTa-da! Freebies for you!\p$"
 gBwText_95_3:
-	.string "Here, Cheren!$"
+	.string "Here, Cheren!\p$"
 gBwText_95_4:
-	.string "You, too, {STR_VAR_1}.$"
+	.string "You, too, {STR_VAR_1}.\p$"
 gBwText_95_5:
-	.string "If you see a Pokémon that\nyou want to have join you,\lbe sure to use a good type of Poké Ball.\pBecause this could be the first and\nlast time you see that Pokémon!$"
+	.string "If you see a Pokémon that\nyou want to have join you,\lbe sure to use a good type of Poké Ball.\pBecause this could be the first and\nlast time you see that Pokémon!\p$"
 gBwText_95_6:
-	.string "I know it might seem strange for me to\nsay this, since I'm the one who asked\lyou to complete the Pokédex, but\lplease, remember to enjoy your journey!$"
+	.string "I know it might seem strange for me to\nsay this, since I'm the one who asked\lyou to complete the Pokédex, but\lplease, remember to enjoy your journey!\p$"
 gBwText_95_7:
-	.string "Of course, I'm not saying you can just\nneglect the Pokédex. But you know\lthat!\pNow, if you'll please excuse me,\nI have to go meet Bianca.$"
+	.string "Of course, I'm not saying you can just\nneglect the Pokédex. But you know\lthat!\pNow, if you'll please excuse me,\nI have to go meet Bianca.\p$"
 gBwText_95_8:
-	.string "Cheren: It seems the Professor\ngave us the Pokédex as a reason\lto send us on a journey.\pAt least, that's what my mom told me.\pThey wanted us to go out and see the\nworld, so my mom, Bianca's mom, and your\lmom made a request to Professor\lJuniper.$"
+	.string "Cheren: It seems the Professor\ngave us the Pokédex as a reason\lto send us on a journey.\pAt least, that's what my mom told me.\pThey wanted us to go out and see the\nworld, so my mom, Bianca's mom, and your\lmom made a request to Professor\lJuniper.\p$"
 gBwText_95_9:
-	.string "{STR_VAR_1}, what should we do now?\pI think I'd like to show the professor\nmy thanks by going to Route 4 and\lcatching some Pokémon I haven't yet\lcaught.$"
+	.string "{STR_VAR_1}, what should we do now?\pI think I'd like to show the professor\nmy thanks by going to Route 4 and\lcatching some Pokémon I haven't yet\lcaught.\p$"
 gBwText_95_10:
 	.string "If you've come from Route 4,\nNimbasa City is ahead.\pNext! If you've come from Nimbasa City,\nRoute 4 is ahead!$"
 gBwText_95_11:
@@ -10655,7 +10655,7 @@ gBwText_97_1:
 gBwText_97_2:
 	.string "Zoroark bewitched everyone and was\nhiding itself and its habitat.$"
 gBwText_97_3:
-	.string "Let's train Pokémon vigorously!\pYou, who like training, and you, who\ndon't like training!\pLet's train our Pokémon by giving\nthem these!$"
+	.string "Let's train Pokémon vigorously!\pYou, who like training, and you, who\ndon't like training!\pLet's train our Pokémon by giving\nthem these!\p$"
 gBwText_97_4:
 	.string "A Pokémon's Speed decreases when it\nholds a Macho Brace, but it\lgrows stronger!\pIt's a tool that is a bit difficult to\nuse, but that's the way it goes!$"
 	.align 2
@@ -10694,7 +10694,7 @@ gBwTextTable_99:
 gBwTextCount_99:
 	.4byte 3
 gBwText_100_0:
-	.string "If I compared the glow of Nimbasa to\nsomething, it would be the sun!\pYes, the sun!\nIt inspires me to give you this!$"
+	.string "If I compared the glow of Nimbasa to\nsomething, it would be the sun!\pYes, the sun!\nIt inspires me to give you this!\p$"
 gBwText_100_1:
 	.string "Sun Stones are stones that make\ncertain Pokémon evolve!\pI gave it to Petilil as a present!$"
 gBwText_100_2:
@@ -10715,55 +10715,55 @@ gBwTextTable_100:
 gBwTextCount_100:
 	.4byte 5
 gBwText_101_0:
-	.string "Hrmph! So yer the Trainers Elesa was\ntalkin' about, huh.\pI'm Clay. I'm the Gym Leader 'round\nthese parts.\pDon't be expectin' no welcome, now.\p'Cause when we lowered that bridge,\nthe Team Plasma guys we'd caught\ldone escaped in all the ruckus!$"
+	.string "Hrmph! So yer the Trainers Elesa was\ntalkin' about, huh.\pI'm Clay. I'm the Gym Leader 'round\nthese parts.\pDon't be expectin' no welcome, now.\p'Cause when we lowered that bridge,\nthe Team Plasma guys we'd caught\ldone escaped in all the ruckus!\p$"
 gBwText_101_1:
-	.string "Cheren: What a bother.\pWe're grateful that you lowered the\nbridge, but how is it our fault that\lthey escaped?$"
+	.string "Cheren: What a bother.\pWe're grateful that you lowered the\nbridge, but how is it our fault that\lthey escaped?\p$"
 gBwText_101_2:
-	.string "Clay: Ya can say whatever ya want.\pBut what's important is y'all showed\nup, and then Team Plasma escaped.\pMaybe it's a little heavy-handed, but\nyou oughtta start lookin' for\lTeam Plasma, too.\pYer both talented Trainers, aren't ya?$"
+	.string "Clay: Ya can say whatever ya want.\pBut what's important is y'all showed\nup, and then Team Plasma escaped.\pMaybe it's a little heavy-handed, but\nyou oughtta start lookin' for\lTeam Plasma, too.\pYer both talented Trainers, aren't ya?\p$"
 gBwText_101_3:
-	.string "Tell ya what...\pIf ya find Team Plasma, I'll let ya\nchallenge my Gym!\pLife's all about give and take!$"
+	.string "Tell ya what...\pIf ya find Team Plasma, I'll let ya\nchallenge my Gym!\pLife's all about give and take!\p$"
 gBwText_101_4:
-	.string "Cheren: Well, I suppose that's fair.\pBut really, we would have looked for\nTeam Plasma even if he hadn't asked.\pI can get stronger while beating that\nbothersome bunch...$"
+	.string "Cheren: Well, I suppose that's fair.\pBut really, we would have looked for\nTeam Plasma even if he hadn't asked.\pI can get stronger while beating that\nbothersome bunch...\p$"
 gBwText_101_5:
-	.string "{STR_VAR_1}!\nI'll go on ahead.$"
+	.string "{STR_VAR_1}!\nI'll go on ahead.\p$"
 gBwText_101_6:
-	.string "Ghetsis: Clay.\nIt's a pleasure to meet you.\pI am Ghetsis, of Team Plasma.\pI've come to pick up my associates\nwho are in your care.$"
+	.string "Ghetsis: Clay.\nIt's a pleasure to meet you.\pI am Ghetsis, of Team Plasma.\pI've come to pick up my associates\nwho are in your care.\p$"
 gBwText_101_7:
-	.string "Clay: I don't need no thanks, now.\pYer buddies were tryin' to steal\nsome folks' Pokémon.$"
+	.string "Clay: I don't need no thanks, now.\pYer buddies were tryin' to steal\nsome folks' Pokémon.\p$"
 gBwText_101_8:
-	.string "Ghetsis: What's this? It seems as if\nthere has been some misunderstanding.\pWe only free Pokémon from wicked\npeople.$"
+	.string "Ghetsis: What's this? It seems as if\nthere has been some misunderstanding.\pWe only free Pokémon from wicked\npeople.\p$"
 gBwText_101_9:
-	.string "Clay: Well, that sounds real nice,\nif it's true.\pI may not talk purty, but at least\nI'm an honest man.\pYou talk real nice, but what yer sayin'\nkinda sounds like lyin'.\pSo tell me plain, what are ya tryin'\nto say?$"
+	.string "Clay: Well, that sounds real nice,\nif it's true.\pI may not talk purty, but at least\nI'm an honest man.\pYou talk real nice, but what yer sayin'\nkinda sounds like lyin'.\pSo tell me plain, what are ya tryin'\nto say?\p$"
 gBwText_101_10:
-	.string "Ghetsis: Team Plasma also has an\ninterest in Driftveil City.\pAnd we have many, many more members\nbesides those who are here...$"
+	.string "Ghetsis: Team Plasma also has an\ninterest in Driftveil City.\pAnd we have many, many more members\nbesides those who are here...\p$"
 gBwText_101_11:
-	.string "Clay: ...Well, I can't tell if yer lyin' or\nnot, but I reckon you've won this\lwithout a fight.\pHrrmph. Fine. Take 'em and git!$"
+	.string "Clay: ...Well, I can't tell if yer lyin' or\nnot, but I reckon you've won this\lwithout a fight.\pHrrmph. Fine. Take 'em and git!\p$"
 gBwText_101_12:
-	.string "Ghetsis: A decision worthy of a\nbusinessman called the Miner King.\pYour grasp of the situation\nis outstanding.\pWell then, we will be taking\nour colleagues off your hands...$"
+	.string "Ghetsis: A decision worthy of a\nbusinessman called the Miner King.\pYour grasp of the situation\nis outstanding.\pWell then, we will be taking\nour colleagues off your hands...\p$"
 gBwText_101_13:
-	.string "Zinzolin: Ghetsis...\nThank you very much...$"
+	.string "Zinzolin: Ghetsis...\nThank you very much...\p$"
 gBwText_101_14:
-	.string "Ghetsis: Don't worry, my fellow servant\nof the king...\pWe are two of the Seven Sages,\nare we not?\pWell then, everyone, I expect that we\nwill meet again somewhere.$"
+	.string "Ghetsis: Don't worry, my fellow servant\nof the king...\pWe are two of the Seven Sages,\nare we not?\pWell then, everyone, I expect that we\nwill meet again somewhere.\p$"
 gBwText_101_15:
-	.string "Clay: Sorry to let Team Plasma go after\nyou tracked 'em down, fellas.\pSay, why don't we cheer ourselves up\nwith a Pokémon battle?\pDon't keep me waitin'!$"
+	.string "Clay: Sorry to let Team Plasma go after\nyou tracked 'em down, fellas.\pSay, why don't we cheer ourselves up\nwith a Pokémon battle?\pDon't keep me waitin'!\p$"
 gBwText_101_16:
-	.string "Cheren: Well, we avoided a fight in\nthe middle of the city, anyway.\pStill, I can't help but think Ghetsis\nisn't just an ordinary person.\pI'm off to go make my Pokémon stronger.\pI really don't want to lose\nto that Clay guy.\pActually, I'm going to win my\nGym Badge in a flawless victory!$"
+	.string "Cheren: Well, we avoided a fight in\nthe middle of the city, anyway.\pStill, I can't help but think Ghetsis\nisn't just an ordinary person.\pI'm off to go make my Pokémon stronger.\pI really don't want to lose\nto that Clay guy.\pActually, I'm going to win my\nGym Badge in a flawless victory!\p$"
 gBwText_101_17:
 	.string "$"
 gBwText_101_18:
 	.string "Our Gym Leader, Clay, is in the\nmiddle of something right now.\lPlease come again later.$"
 gBwText_101_19:
-	.string "Bianca: Oh, hi, {STR_VAR_1}!$"
+	.string "Bianca: Oh, hi, {STR_VAR_1}!\p$"
 gBwText_101_20:
-	.string "Bianca: {STR_VAR_1}!!\nGuess what, guess what?$"
+	.string "Bianca: {STR_VAR_1}!!\nGuess what, guess what?\p$"
 gBwText_101_21:
-	.string "Hey, were you at the Gym just now?\pOh, hey! That's Driftveil's Gym Badge!\nOh, that's totally cool. That's amazing.$"
+	.string "Hey, were you at the Gym just now?\pOh, hey! That's Driftveil's Gym Badge!\nOh, that's totally cool. That's amazing.\p$"
 gBwText_101_22:
-	.string "No, no, no! I can't get distracted being\nall impressed with your shiny new Badge!\pI'm also a Trainer!\nAt times like this you battle, right?$"
+	.string "No, no, no! I can't get distracted being\nall impressed with your shiny new Badge!\pI'm also a Trainer!\nAt times like this you battle, right?\p$"
 gBwText_101_23:
-	.string "Bianca: I haven't had a Pokémon battle\nwith you in a while, {STR_VAR_1}.\pYou've become totally strong, huh?\pI'm not that strong, so I don't know\nhow to say it, but I think you're way\ltuned in to how your Pokémon feel!\pOh, you know what! I want to share this\nHM with you, {STR_VAR_1}!$"
+	.string "Bianca: I haven't had a Pokémon battle\nwith you in a while, {STR_VAR_1}.\pYou've become totally strong, huh?\pI'm not that strong, so I don't know\nhow to say it, but I think you're way\ltuned in to how your Pokémon feel!\pOh, you know what! I want to share this\nHM with you, {STR_VAR_1}!\p$"
 gBwText_101_24:
-	.string "Bianca: My papa gave it to me after\nhe tried to take me home that time.\pI'm sure it's so I can come home\nanytime he wants, though...\pOh, hey, I have to share this with\nCheren, too...\pSee you, {STR_VAR_1}! Buh-bye!$"
+	.string "Bianca: My papa gave it to me after\nhe tried to take me home that time.\pI'm sure it's so I can come home\nanytime he wants, though...\pOh, hey, I have to share this with\nCheren, too...\pSee you, {STR_VAR_1}! Buh-bye!\p$"
 gBwText_101_25:
 	.string "So how about this city's pride and joy,\nthe drawbridge?\pWe also call it the Charizard Bridge\ndue to its elegant form!$"
 gBwText_101_26:
@@ -10791,11 +10791,11 @@ gBwText_101_36:
 gBwText_101_37:
 	.string "Oh, man! Getting someone's attention is\nreally hard.$"
 gBwText_101_38:
-	.string "In Triple Battles, you send out three\nPokémon at a time and battle!\pThe rules are simple: just make all of\nyour opponent's Pokémon faint.\pAnd that's a rough explanation\nof Triple Battles.$"
+	.string "In Triple Battles, you send out three\nPokémon at a time and battle!\pThe rules are simple: just make all of\nyour opponent's Pokémon faint.\pAnd that's a rough explanation\nof Triple Battles.\p$"
 gBwText_101_39:
 	.string "I'm a heartbreaker...\nMy name... Charles.\pHey! If you're a Trainer, how about a\nTriple Battle?$"
 gBwText_101_40:
-	.string "You've got a good attitude, don't you!\pI'm a heartbreaker...\nMy name... Charles.\pI'm always at full throttle.$"
+	.string "You've got a good attitude, don't you!\pI'm a heartbreaker...\nMy name... Charles.\pI'm always at full throttle.\p$"
 gBwText_101_41:
 	.string "I hate to burst your bubble when you're\nall fired up, but...\pIn Triple Battles, you need three or\nmore Pokémon to battle.$"
 gBwText_101_42:
@@ -10809,11 +10809,11 @@ gBwText_101_45:
 gBwText_101_46:
 	.string "Oh, man! Getting someone's attention is\nreally hard.$"
 gBwText_101_47:
-	.string "In Rotation Battles, you send out three\nPokémon at a time and battle!\pOne Pokémon takes the lead position,\nand the other two stand on each side.\pThe trick is, each turn you can change\ntheir positions...\pAnd that's a rough explanation\nof Rotation Battles.$"
+	.string "In Rotation Battles, you send out three\nPokémon at a time and battle!\pOne Pokémon takes the lead position,\nand the other two stand on each side.\pThe trick is, each turn you can change\ntheir positions...\pAnd that's a rough explanation\nof Rotation Battles.\p$"
 gBwText_101_48:
 	.string "I'm a heartbreaker...\nMy name... Charles.\pHey! If you're a Trainer, how about a\nRotation Battle?$"
 gBwText_101_49:
-	.string "You've got a good attitude, don't you!\pI'm a heartbreaker...\nMy name... Charles.\pI'm always at full throttle.$"
+	.string "You've got a good attitude, don't you!\pI'm a heartbreaker...\nMy name... Charles.\pI'm always at full throttle.\p$"
 gBwText_101_50:
 	.string "I hate to burst your bubble when you're\nall fired up, but...\pIn Rotation Battles, you need three or\nmore Pokémon to battle.$"
 gBwText_101_51:
@@ -10898,11 +10898,11 @@ gBwTextTable_101:
 gBwTextCount_101:
 	.4byte 59
 gBwText_102_0:
-	.string "Well...\pThink it's about time to see fer myself\nwhat it is about yer skills that made a\lGym Leader like Elesa take such a\lshine to ya.$"
+	.string "Well...\pThink it's about time to see fer myself\nwhat it is about yer skills that made a\lGym Leader like Elesa take such a\lshine to ya.\p$"
 gBwText_102_1:
-	.string "Mrrrmph. I see. But I sure don't like it!\pFer such a young 'un, ya have an\nimposin' battle style.\pI know ya got people who can dig up\nyer potential.\pMrmph.\nHere! Take this!$"
+	.string "Mrrrmph. I see. But I sure don't like it!\pFer such a young 'un, ya have an\nimposin' battle style.\pI know ya got people who can dig up\nyer potential.\pMrmph.\nHere! Take this!\p$"
 gBwText_102_2:
-	.string "{STR_VAR_1} received the Quake Badge\nfrom Clay!$"
+	.string "{STR_VAR_1} received the Quake Badge\nfrom Clay!\p$"
 gBwText_102_3:
 	.string "So this is yer fifth Badge, huh?\pIf that's so, Pokémon up to Lv. 60\nwill obey ya.\pAlso, I'll give ya this TM.\p...Well, that was the plan, but I just\nremembered there's somethin' I want.\pWait in front of the cave at the end of\nRoute 6, wouldja?$"
 gBwText_102_4:
@@ -10931,7 +10931,7 @@ gBwTextTable_102:
 gBwTextCount_102:
 	.4byte 9
 gBwText_103_0:
-	.string "I'm sure it was tough dealing with all\nthat right after you arrived here.\pFor now, I'll just give you this!$"
+	.string "I'm sure it was tough dealing with all\nthat right after you arrived here.\pFor now, I'll just give you this!\p$"
 gBwText_103_1:
 	.string "The Gym Leader Clay uses\nGround-type Pokémon!\pWell, just between you and me,\nGround-type Pokémon aren't good\lagainst Water-type attacks.\pKinda makes me wonder why Clay is living\nnext to water.$"
 gBwText_103_2:
@@ -10963,7 +10963,7 @@ gBwTextCount_103:
 gBwText_104_0:
 	.string "Did you talk to Driftveil's famous\nheartbreaker?$"
 gBwText_104_1:
-	.string "Have you tried this kind of Poké Ball?$"
+	.string "Have you tried this kind of Poké Ball?\p$"
 gBwText_104_2:
 	.string "Repeat Balls make it easier to catch\nthe same kind of Pokémon you've\lalready caught before!$"
 	.align 2
@@ -10993,13 +10993,13 @@ gBwTextCount_105:
 gBwText_106_0:
 	.string "Hoo ha!\nYou have a Pokédex.\pHow many Pokémon have you found?\pIf you find 50 or more, I'll give you\nsomething sure to delight!$"
 gBwText_106_1:
-	.string "Ha hoo!\nYou have a Pokédex.\pHow many Pokémon have you found?\pHoo ha! You've found 50 or more!\nNow we're talking! This is for you!$"
+	.string "Ha hoo!\nYou have a Pokédex.\pHow many Pokémon have you found?\pHoo ha! You've found 50 or more!\nNow we're talking! This is for you!\p$"
 gBwText_106_2:
 	.string "A Pokémon holding a Shell Bell recovers\nits HP a little bit if it inflicts damage\lduring a battle.\pBut what's more important is this. Have\nyou shown the Pokédex to a professor?$"
 gBwText_106_3:
 	.string "Hey, hey! Let's jump on this! We'll\ntrade my {STR_VAR_2} with your\l{STR_VAR_1}!$"
 gBwText_106_4:
-	.string "Let's start the Pokémon trade!$"
+	.string "Let's start the Pokémon trade!\p$"
 gBwText_106_5:
 	.string "Please take good care of my\n{STR_VAR_2}!$"
 gBwText_106_6:
@@ -11011,7 +11011,7 @@ gBwText_106_8:
 gBwText_106_9:
 	.string "Hey, hey! Let's jump on this! \nMy {STR_VAR_1} and your Pokémon battle!$"
 gBwText_106_10:
-	.string "I trained and trained the {STR_VAR_1}\nthat you traded me! Don't be surprised\lif it's too strong for you to handle!$"
+	.string "I trained and trained the {STR_VAR_1}\nthat you traded me! Don't be surprised\lif it's too strong for you to handle!\p$"
 gBwText_106_11:
 	.string "Oh... You don't feel like having a\nbattle?\pWell, if you ever change your mind, come\nback and battle me!$"
 gBwText_106_12:
@@ -11096,13 +11096,13 @@ gBwTextTable_109:
 gBwTextCount_109:
 	.4byte 10
 gBwText_110_0:
-	.string "There are medicinal herbs that make\nPokémon healthy.$"
+	.string "There are medicinal herbs that make\nPokémon healthy.\p$"
 gBwText_110_1:
 	.string "The medicinal herbs imported from\nanother region work very well!\pBut Pokémon don't seem to like them,\nbecause they taste a little bitter.$"
 gBwText_110_2:
 	.string "Welcome! This is straight from the farm!\pMoomoo Milk--one bottle for $500.\nWould you like some for your trip?$"
 gBwText_110_3:
-	.string "Here it is! Your Moomoo Milk!$"
+	.string "Here it is! Your Moomoo Milk!\p$"
 gBwText_110_4:
 	.string "Oh, my!\nYour Bag is full!$"
 gBwText_110_5:
@@ -11110,7 +11110,7 @@ gBwText_110_5:
 gBwText_110_6:
 	.string "Please buy it next time!\pJust so you know, our Moomoo Milk\nis straight from the farm.\pIt's super fresh!$"
 gBwText_110_7:
-	.string "A dozen! That's 12 bottles.\nHere it is, your Moomoo Milk!$"
+	.string "A dozen! That's 12 bottles.\nHere it is, your Moomoo Milk!\p$"
 gBwText_110_8:
 	.string "One bottle$"
 gBwText_110_9:
@@ -11122,9 +11122,9 @@ gBwText_110_11:
 gBwText_110_12:
 	.string "You! Glad you came!\nYou want something good?$"
 gBwText_110_13:
-	.string "Then, show me a Pokémon Lv. 30 or more!$"
+	.string "Then, show me a Pokémon Lv. 30 or more!\p$"
 gBwText_110_14:
-	.string "Oh! Strong!\pYou, great!\nTake this!$"
+	.string "Oh! Strong!\pYou, great!\nTake this!\p$"
 gBwText_110_15:
 	.string "Oh! You--not so good yet!\pAfter training Pokémon,\ncome back here again!$"
 gBwText_110_16:
@@ -11144,7 +11144,7 @@ gBwText_110_22:
 gBwText_110_23:
 	.string "Goods carried away from a town\nsomewhere else arrive in Driftveil...\pYeah. The world is connected.$"
 gBwText_110_24:
-	.string "I used to be part of Team Plasma.\nI have various kinds of incense.$"
+	.string "I used to be part of Team Plasma.\nI have various kinds of incense.\p$"
 	.align 2
 	.global gBwTextTable_110
 gBwTextTable_110:
@@ -11183,13 +11183,13 @@ gBwText_111_1:
 gBwText_111_2:
 	.string "I would like to see a Pokémon that has\nlearned a move called {STR_VAR_1}.\pTo be clear, that's {STR_VAR_1}.\nPlease show it to me today.$"
 gBwText_111_3:
-	.string "I would like to see a Pokémon that\nlearned a move called {STR_VAR_1}.\pTo be clear, that's {STR_VAR_1}.\nPlease show it to me today.\pOh, my, my, my!\pYour {STR_VAR_2} can\nuse {STR_VAR_1}!\pDid you go to the trouble of teaching it\nto your Pokémon? Marvelous!\pThis is a small token of my\nappreciation. Please don't hesitate to\laccept this.$"
+	.string "I would like to see a Pokémon that\nlearned a move called {STR_VAR_1}.\pTo be clear, that's {STR_VAR_1}.\nPlease show it to me today.\pOh, my, my, my!\pYour {STR_VAR_2} can\nuse {STR_VAR_1}!\pDid you go to the trouble of teaching it\nto your Pokémon? Marvelous!\pThis is a small token of my\nappreciation. Please don't hesitate to\laccept this.\p$"
 gBwText_111_4:
 	.string "I'm touched that you came all the way\nhere, yet you are being so unkind.$"
 gBwText_111_5:
 	.string "$"
 gBwText_111_6:
-	.string "Oh, my goodness. Your {STR_VAR_2} can\nuse {STR_VAR_1}!\pYou went to all the trouble of teaching\nit to your Pokémon? That's so\ltouching!\pThis is a small token of my\nappreciation. Please don't hesitate to\laccept this.$"
+	.string "Oh, my goodness. Your {STR_VAR_2} can\nuse {STR_VAR_1}!\pYou went to all the trouble of teaching\nit to your Pokémon? That's so\ltouching!\pThis is a small token of my\nappreciation. Please don't hesitate to\laccept this.\p$"
 gBwText_111_7:
 	.string "I wonder what {STR_VAR_1} looks like\nwhen it is actually used.\pI am sure you can use it skillfully!$"
 gBwText_111_8:
@@ -11210,63 +11210,63 @@ gBwTextTable_111:
 gBwTextCount_111:
 	.4byte 9
 gBwText_112_0:
-	.string "Oh! Hey!\n{STR_VAR_1}, right?$"
+	.string "Oh! Hey!\n{STR_VAR_1}, right?\p$"
 gBwText_112_1:
-	.string "Let me see your Pokédex for a moment.\pWhat do we have here?\pSo, you've found {STR_VAR_1} Pokémon,\neh?$"
+	.string "Let me see your Pokédex for a moment.\pWhat do we have here?\pSo, you've found {STR_VAR_1} Pokémon,\neh?\p$"
 gBwText_112_2:
-	.string "Staggering! You've seen a Klink!\nYou're becoming quite the Trainer.$"
+	.string "Staggering! You've seen a Klink!\nYou're becoming quite the Trainer.\p$"
 gBwText_112_3:
-	.string "Hmmm...\nYou haven't seen a Klink yet, eh?\pStill, that's a great Pokédex!$"
+	.string "Hmmm...\nYou haven't seen a Klink yet, eh?\pStill, that's a great Pokédex!\p$"
 gBwText_112_4:
-	.string "Excuse me! I was a little excited\nand forgot my manners.\pMy name is Juniper, too! Cedric Juniper.\pHeh! The professor who gave you\nthe Pokédex is my daughter!\pThat girl has told me a lot about you.\pIt really makes my day to meet you!$"
+	.string "Excuse me! I was a little excited\nand forgot my manners.\pMy name is Juniper, too! Cedric Juniper.\pHeh! The professor who gave you\nthe Pokédex is my daughter!\pThat girl has told me a lot about you.\pIt really makes my day to meet you!\p$"
 gBwText_112_5:
-	.string "In honor of our meeting,\nI'm going to upgrade your Pokédex!$"
+	.string "In honor of our meeting,\nI'm going to upgrade your Pokédex!\p$"
 gBwText_112_6:
 	.string "{STR_VAR_1}'s Pokédex has\nbeen upgraded!$"
 gBwText_112_7:
-	.string "Cedric: Some Pokémon can change forms\neven when it's the same individual.\pIf you have already seen a form, you\ncan check it with this whenever you\lwant.\pI also added a function to make\nsearching easier.$"
+	.string "Cedric: Some Pokémon can change forms\neven when it's the same individual.\pIf you have already seen a form, you\ncan check it with this whenever you\lwant.\pI also added a function to make\nsearching easier.\p$"
 gBwText_112_8:
-	.string "???: Professor, who's that Trainer?$"
+	.string "???: Professor, who's that Trainer?\p$"
 gBwText_112_9:
-	.string "Cedric: Oh! I forgot my introductions!\nSkyla, this is a friend of my\ldaughter's.\p{STR_VAR_1} is traveling around\nUnova to complete the Pokédex.$"
+	.string "Cedric: Oh! I forgot my introductions!\nSkyla, this is a friend of my\ldaughter's.\p{STR_VAR_1} is traveling around\nUnova to complete the Pokédex.\p$"
 gBwText_112_10:
-	.string "Skyla: Oh, I see! So that means you'll\nbe challenging the Gym!\lOh boy! I'm really looking forward to it!$"
+	.string "Skyla: Oh, I see! So that means you'll\nbe challenging the Gym!\lOh boy! I'm really looking forward to it!\p$"
 gBwText_112_11:
-	.string "Cedric: That's right, {STR_VAR_1}.\nYou should challenge this Gym!\pIf nothing else, this Gym\nis really out there!$"
+	.string "Cedric: That's right, {STR_VAR_1}.\nYou should challenge this Gym!\pIf nothing else, this Gym\nis really out there!\p$"
 gBwText_112_12:
-	.string "See you, Skyla. If something comes\nup again, I'll let you know!$"
+	.string "See you, Skyla. If something comes\nup again, I'll let you know!\p$"
 gBwText_112_13:
-	.string "Skyla: Professor, my plane\nis a cargo plane!\pIt carries cargo, not people!\pAnd you're talking as if places like\nKanto and Sinnoh are right around the\lcorner!$"
+	.string "Skyla: Professor, my plane\nis a cargo plane!\pIt carries cargo, not people!\pAnd you're talking as if places like\nKanto and Sinnoh are right around the\lcorner!\p$"
 gBwText_112_14:
-	.string "Cedric: Aww, Skyla.\nIf you keep frowning, your face might\lfreeze like that, and that'd be a shame.\pPeople and Pokémon, we all have\nto help each other out!\pSee you later!$"
+	.string "Cedric: Aww, Skyla.\nIf you keep frowning, your face might\lfreeze like that, and that'd be a shame.\pPeople and Pokémon, we all have\nto help each other out!\pSee you later!\p$"
 gBwText_112_15:
-	.string "Skyla: Sheesh!\pIt's hard to believe a happy-go-lucky\nguy like that could be a world-renowned\lPokémon professor.$"
+	.string "Skyla: Sheesh!\pIt's hard to believe a happy-go-lucky\nguy like that could be a world-renowned\lPokémon professor.\p$"
 gBwText_112_16:
-	.string "Heads-up, {STR_VAR_1}.\pAs a Gym Leader, I'd be happy to have\nyou challenge the Gym, but there's\lsomething I need to take care of first.$"
+	.string "Heads-up, {STR_VAR_1}.\pAs a Gym Leader, I'd be happy to have\nyou challenge the Gym, but there's\lsomething I need to take care of first.\p$"
 gBwText_112_17:
-	.string "Heads-up, {STR_VAR_1}.\pAs a Gym Leader, I'd be happy to have\nyou challenge the Gym, but there's\lsomething I need to take care of first.$"
+	.string "Heads-up, {STR_VAR_1}.\pAs a Gym Leader, I'd be happy to have\nyou challenge the Gym, but there's\lsomething I need to take care of first.\p$"
 gBwText_112_18:
-	.string "Just now, as I was flying the\ncargo plane, I saw something\lon top of the Celestial Tower.$"
+	.string "Just now, as I was flying the\ncargo plane, I saw something\lon top of the Celestial Tower.\p$"
 gBwText_112_19:
-	.string "I'm sure that it is a sick Pokémon!\nIf it is, I can't just leave it there!\pI have to look into this right away.\pI'm leaving for Route 7's Celestial\nTower. You can come along if you want.$"
+	.string "I'm sure that it is a sick Pokémon!\nIf it is, I can't just leave it there!\pI have to look into this right away.\pI'm leaving for Route 7's Celestial\nTower. You can come along if you want.\p$"
 gBwText_112_20:
 	.string "Skyla completed her cargo-plane run.\nShe must have gone somewhere after.\pMaybe to the Celestial Tower on Route\n7?$"
 gBwText_112_21:
-	.string "N: They may say it is for understanding\none another better, but what Trainers\lreally use battles for is to compete...\lAnd they hurt each other's Pokémon!\pAm I the only one who finds this\nterribly painful?\pWhatever...\nI'm going to talk to your Pokémon.\pI've been living with Pokémon\nsince I was born, so it's easier for\lme to talk with them than with people.\p...Because Pokémon never tell lies.$"
+	.string "N: They may say it is for understanding\none another better, but what Trainers\lreally use battles for is to compete...\lAnd they hurt each other's Pokémon!\pAm I the only one who finds this\nterribly painful?\pWhatever...\nI'm going to talk to your Pokémon.\pI've been living with Pokémon\nsince I was born, so it's easier for\lme to talk with them than with people.\p...Because Pokémon never tell lies.\p$"
 gBwText_112_22:
-	.string "Hey, {STR_VAR_1}.\pWould you tell me what kind of Trainer\n{STR_VAR_2} is?$"
+	.string "Hey, {STR_VAR_1}.\pWould you tell me what kind of Trainer\n{STR_VAR_2} is?\p$"
 gBwText_112_23:
-	.string "OK, OK, got it.\pSo {STR_VAR_2} was born in Nuvema Town,\nlives with Mom, and was given the\lPokédex to start off a journey to see\lthe world.$"
+	.string "OK, OK, got it.\pSo {STR_VAR_2} was born in Nuvema Town,\nlives with Mom, and was given the\lPokédex to start off a journey to see\lthe world.\p$"
 gBwText_112_24:
-	.string "Still, this {STR_VAR_2} trusts you\nfor some reason. That's good!\pIf every person and Pokémon cared\nabout one another like you two do, I\lcould watch over the future of people\land Pokémon without having to liberate\lPokémon from people who just use them.$"
+	.string "Still, this {STR_VAR_2} trusts you\nfor some reason. That's good!\pIf every person and Pokémon cared\nabout one another like you two do, I\lcould watch over the future of people\land Pokémon without having to liberate\lPokémon from people who just use them.\p$"
 gBwText_112_25:
-	.string "Ghetsis is using Team Plasma\nto search for some special stones--\pthe Light Stone and the Dark Stone...$"
+	.string "Ghetsis is using Team Plasma\nto search for some special stones--\pthe Light Stone and the Dark Stone...\p$"
 gBwText_112_26:
-	.string "These stones hold the essence of two\nlegendary Pokémon. It is said that when\lthey lost their physical form, they fell\linto a slumber and were transformed.\pNow, they wait for the hero's arrival...\pI shall resurrect a legendary\nDragon-type Pokémon from one of\lthese stones, and become its friend.\pThat will show the world that\nI am the new hero.\lEveryone will follow what I say!$"
+	.string "These stones hold the essence of two\nlegendary Pokémon. It is said that when\lthey lost their physical form, they fell\linto a slumber and were transformed.\pNow, they wait for the hero's arrival...\pI shall resurrect a legendary\nDragon-type Pokémon from one of\lthese stones, and become its friend.\pThat will show the world that\nI am the new hero.\lEveryone will follow what I say!\p$"
 gBwText_112_27:
-	.string "My vision is to change the world\nwithout using force.\pTrying to change the world by force\nwill just make others resist.\pIf people resist, the ones that will be\nhurt are the innocent Pokémon\lused by foolish Trainers.\pYou understand.\pPokémon are not just tools\nfor people to use!$"
+	.string "My vision is to change the world\nwithout using force.\pTrying to change the world by force\nwill just make others resist.\pIf people resist, the ones that will be\nhurt are the innocent Pokémon\lused by foolish Trainers.\pYou understand.\pPokémon are not just tools\nfor people to use!\p$"
 gBwText_112_28:
-	.string "As a result...\pPokémon and Trainers who care about\none another, like you and your Pokémon,\lwill be separated.\lAnd that does break my heart a little. $"
+	.string "As a result...\pPokémon and Trainers who care about\none another, like you and your Pokémon,\lwill be separated.\lAnd that does break my heart a little. \p$"
 gBwText_112_29:
 	.string "Planes! Their shapes!\nThey are perfectly designed to fly!\pThere is no excess in the\nmechanics for flying!$"
 gBwText_112_30:
@@ -11284,17 +11284,17 @@ gBwText_112_35:
 gBwText_112_36:
 	.string "Vegetables grown in a greenhouse\nare the best.\pThe temperature and their nutrients\nare all managed systematically.\pVegetables grown in a completely\nefficient way taste extra delicious!$"
 gBwText_112_37:
-	.string "Oh! You found our treasure!$"
+	.string "Oh! You found our treasure!\p$"
 gBwText_112_38:
-	.string "Found it!$"
+	.string "Found it!\p$"
 gBwText_112_39:
-	.string "Just kidding.\pWe don't have a Pokémon, so we planned\nto hide this TM until we got one.\pBut that would be a waste, so--here!\nYou can use it!\pWe'll get another one from Skyla.$"
+	.string "Just kidding.\pWe don't have a Pokémon, so we planned\nto hide this TM until we got one.\pBut that would be a waste, so--here!\nYou can use it!\pWe'll get another one from Skyla.\p$"
 gBwText_112_40:
-	.string "Just kidding.\pWe don't have a Pokémon, so we planned\nto hide this TM until we got one.\pBut that would be a waste, so--here!\nYou can use it!\pWe'll get another one from Skyla.$"
+	.string "Just kidding.\pWe don't have a Pokémon, so we planned\nto hide this TM until we got one.\pBut that would be a waste, so--here!\nYou can use it!\pWe'll get another one from Skyla.\p$"
 gBwText_112_41:
-	.string "Yoooo-ooou can uuu-uuuuuse it!$"
+	.string "Yoooo-ooou can uuu-uuuuuse it!\p$"
 gBwText_112_42:
-	.string "See you! Bye-bye!$"
+	.string "See you! Bye-bye!\p$"
 gBwText_112_43:
 	.string "Mistralton City\nStrewn with Windblown Leaves$"
 gBwText_112_44:
@@ -11354,13 +11354,13 @@ gBwTextTable_112:
 gBwTextCount_112:
 	.4byte 46
 gBwText_113_0:
-	.string "Hee-hee!\nI've been waiting for you.\pDid you enjoy flying with the help of\nthe Mistralton Gym cannons?\pThey're my pride and joy!\pThis time, let's try something else!$"
+	.string "Hee-hee!\nI've been waiting for you.\pDid you enjoy flying with the help of\nthe Mistralton Gym cannons?\pThey're my pride and joy!\pThis time, let's try something else!\p$"
 gBwText_113_1:
-	.string "You're an amazing Pokémon Trainer.\pMy Pokémon and I are happy,\nbecause for the first time in a while,\lwe could fight with our full strength.\pThis is an official League Gym Badge.\nI think it will look good on you.$"
+	.string "You're an amazing Pokémon Trainer.\pMy Pokémon and I are happy,\nbecause for the first time in a while,\lwe could fight with our full strength.\pThis is an official League Gym Badge.\nI think it will look good on you.\p$"
 gBwText_113_2:
-	.string "{STR_VAR_1} received the\nJet Badge from Skyla.$"
+	.string "{STR_VAR_1} received the\nJet Badge from Skyla.\p$"
 gBwText_113_3:
-	.string "Wow, hot stuff!\pWith that many Gym Badges,\nPokémon up to Lv. 70 will obey you.\pAlso, as thanks for a Pokémon battle\nthat made me very happy,\lI want you to have this TM.$"
+	.string "Wow, hot stuff!\pWith that many Gym Badges,\nPokémon up to Lv. 70 will obey you.\pAlso, as thanks for a Pokémon battle\nthat made me very happy,\lI want you to have this TM.\p$"
 gBwText_113_4:
 	.string "My present to you is Acrobatics.\nIf the user doesn't have a held item,\lits power doubles.\lIt's a pretty technical move.\pBe sure to compensate for the\nlack of a held item!\pBy the way, when I flew over\nTwist Mountain on the way\lto Icirrus City...\pTeam Plasma--is that the name?\nAnyway, they were heading for the city.\pWhat kind of people are they?$"
 gBwText_113_5:
@@ -11368,7 +11368,7 @@ gBwText_113_5:
 gBwText_113_6:
 	.string "Skyla: Are you and your Pokémon well?\nOur battle together was so much fun.\pNow, my Pokémon and I have started\ntraining again.\pI don't usually let people travel in my\ncargo plane, but battling with you was\lsuch a blast that I'd make an\lexception.$"
 gBwText_113_7:
-	.string "Please take this Fresh Water!$"
+	.string "Please take this Fresh Water!\p$"
 gBwText_113_8:
 	.string "Just between you and me...\pRock, Electric, Ice... Flying types have\nmore weaknesses than people know\labout.\pIf you use Pokémon and moves of those\ntypes, victory is practically yours!\pBy the way, to proceed in this Gym, you\nclimb in the cannons to move forward.\pThe cannons go up, down, left, and right.\nYou can get in them from anywhere!$"
 gBwText_113_9:
@@ -11471,13 +11471,13 @@ gBwText_116_4:
 gBwText_116_5:
 	.string "My dream was to become a Pilot and\nfly away, far away...\lI still have that dream in my heart.$"
 gBwText_116_6:
-	.string "Welcome to the sky city, Mistralton!\nTake this as a keepsake!$"
+	.string "Welcome to the sky city, Mistralton!\nTake this as a keepsake!\p$"
 gBwText_116_7:
 	.string "If a Pokémon holds an item called\nSharp Beak, its Flying-type\lmoves will be powered up!$"
 gBwText_116_8:
 	.string "Hello!\pDeliver a lot of cargo quickly!\nThis is Mistralton Cargo Service.$"
 gBwText_116_9:
-	.string "Sweets, lovely Sweet Heart! ?\nCheck feelings between two people.\pIf you are a great match, you can\nget sweet on Sweet Heart! ?\lMeltingly sweet Sweet Heart! ?$"
+	.string "Sweets, lovely Sweet Heart! ?\nCheck feelings between two people.\pIf you are a great match, you can\nget sweet on Sweet Heart! ?\lMeltingly sweet Sweet Heart! ?\p$"
 gBwText_116_10:
 	.string "Oh, uh, you?\nYou have Sweet Heart!\pWill you trade ten pieces of your\nSweet Heart for my Heart Scale?$"
 gBwText_116_11:
@@ -11485,13 +11485,13 @@ gBwText_116_11:
 gBwText_116_12:
 	.string "If you bring a lot of Sweet Heart\npieces, I will trade you for something\lhappy!$"
 gBwText_116_13:
-	.string "Yaaaay!\nI have a lot of your heart!$"
+	.string "Yaaaay!\nI have a lot of your heart!\p$"
 gBwText_116_14:
 	.string "Oh... What a pity.\nWhat a great pity!\pYou must have a lot of\nHeart Scales already.$"
 gBwText_116_15:
 	.string "OK...\nAww...that's too bad.$"
 gBwText_116_16:
-	.string "Gave the Sweet Hearts and received\na {STR_VAR_1} in return.$"
+	.string "Gave the Sweet Hearts and received\na {STR_VAR_1} in return.\p$"
 	.align 2
 	.global gBwTextTable_116
 gBwTextTable_116:
@@ -11528,49 +11528,49 @@ gBwTextTable_117:
 gBwTextCount_117:
 	.4byte 2
 gBwText_118_0:
-	.string "Cedric: Hello, {STR_VAR_1}!\nHow is {STR_VAR_2}?$"
+	.string "Cedric: Hello, {STR_VAR_1}!\nHow is {STR_VAR_2}?\p$"
 gBwText_118_1:
-	.string "Ah! This {STR_VAR_2} has really taken\na shine to you.$"
+	.string "Ah! This {STR_VAR_2} has really taken\na shine to you.\p$"
 gBwText_118_2:
-	.string "I can tell you're paying a lot of\nattention to training {STR_VAR_2}.\lCareful not to be too strict!$"
+	.string "I can tell you're paying a lot of\nattention to training {STR_VAR_2}.\lCareful not to be too strict!\p$"
 gBwText_118_3:
 	.string "The Pokédex is important, but time\nspent having fun together is also\limportant.\pSay, I just had a thought--\nhave you heard of Dragonspiral Tower?$"
 gBwText_118_4:
-	.string "Really?\nQuite impressive.$"
+	.string "Really?\nQuite impressive.\p$"
 gBwText_118_5:
-	.string "Eh... I'm not surprised you haven't\nheard of it.$"
+	.string "Eh... I'm not surprised you haven't\nheard of it.\p$"
 gBwText_118_6:
-	.string "OK. Give this story a listen.\pDragonspiral Tower is said to be\nthe Unova region's oldest building.\pStories say it's the place where\nlegendary Pokémon came to life or\lwhere they remain in deep slumber.$"
+	.string "OK. Give this story a listen.\pDragonspiral Tower is said to be\nthe Unova region's oldest building.\pStories say it's the place where\nlegendary Pokémon came to life or\lwhere they remain in deep slumber.\p$"
 gBwText_118_7:
-	.string "OK. Give this story a listen.\pDragonspiral Tower is said to be\nthe Unova region's oldest building.\pStories say it's the place where\nlegendary Pokémon came to life or\lwhere they remain in deep slumber.$"
+	.string "OK. Give this story a listen.\pDragonspiral Tower is said to be\nthe Unova region's oldest building.\pStories say it's the place where\nlegendary Pokémon came to life or\lwhere they remain in deep slumber.\p$"
 gBwText_118_8:
-	.string "I know it's just past Icirrus City,\nbut that's all I know about it.\pThat's all anyone knows,\nbecause no one has ever been inside.$"
+	.string "I know it's just past Icirrus City,\nbut that's all I know about it.\pThat's all anyone knows,\nbecause no one has ever been inside.\p$"
 gBwText_118_9:
-	.string "My daughter has wanted to investigate\nthat tower for a long time.\p“What! There's something I don't\nknow?!“ That kind of feeling is pure\ladventure.\pAnd I'm not too old for some\nadventuring. Away I go to have a look at\lDragonspiral Tower! Catch you later!$"
+	.string "My daughter has wanted to investigate\nthat tower for a long time.\p“What! There's something I don't\nknow?!“ That kind of feeling is pure\ladventure.\pAnd I'm not too old for some\nadventuring. Away I go to have a look at\lDragonspiral Tower! Catch you later!\p$"
 gBwText_118_10:
-	.string "Cheren: {STR_VAR_1}, I've been talking\nwith Bianca, and I'm wondering...\pSince we left Nuvema Town, has\nsomething about me...changed?\pThinking about what I want to do...\nThinking about what I should do...\pIt felt like there was nothing...\pHave I really become stronger?\nOr is it just my Pokémon that have?\pI don't know anymore!$"
+	.string "Cheren: {STR_VAR_1}, I've been talking\nwith Bianca, and I'm wondering...\pSince we left Nuvema Town, has\nsomething about me...changed?\pThinking about what I want to do...\nThinking about what I should do...\pIt felt like there was nothing...\pHave I really become stronger?\nOr is it just my Pokémon that have?\pI don't know anymore!\p$"
 gBwText_118_11:
-	.string "Bianca: Hey, hey. Cheer up, Cheren...\nIsn't it nice to see everyone?!\p{STR_VAR_1}! Know what? This time,\nI'll go to the Pokémon Fan Club.\pI'm really searching...\nfor what I want to do and what I can do!$"
+	.string "Bianca: Hey, hey. Cheer up, Cheren...\nIsn't it nice to see everyone?!\p{STR_VAR_1}! Know what? This time,\nI'll go to the Pokémon Fan Club.\pI'm really searching...\nfor what I want to do and what I can do!\p$"
 gBwText_118_12:
-	.string "Brycen: Who are you?$"
+	.string "Brycen: Who are you?\p$"
 gBwText_118_13:
-	.string "Bianca: Who? Us?\pI'm Bianca, and this is Cheren...$"
+	.string "Bianca: Who? Us?\pI'm Bianca, and this is Cheren...\p$"
 gBwText_118_14:
-	.string "Brycen: I know you are there!\nWhy don't you show yourselves?$"
+	.string "Brycen: I know you are there!\nWhy don't you show yourselves?\p$"
 gBwText_118_15:
-	.string "... \pImpressive, Gym Leader of Icirrus City.\pWe, the Shadow Triad, are beings of the\nshadows...and not easily noticed.$"
+	.string "... \pImpressive, Gym Leader of Icirrus City.\pWe, the Shadow Triad, are beings of the\nshadows...and not easily noticed.\p$"
 gBwText_118_16:
-	.string "Our mission was to speak only\nwith {STR_VAR_1}, but so be it.\pGhetsis has a message for you:\ncome to Dragonspiral Tower.$"
+	.string "Our mission was to speak only\nwith {STR_VAR_1}, but so be it.\pGhetsis has a message for you:\ncome to Dragonspiral Tower.\p$"
 gBwText_118_17:
-	.string "It is there that our lord N\nwaits for you.\p...Now, our mission is complete.$"
+	.string "It is there that our lord N\nwaits for you.\p...Now, our mission is complete.\p$"
 gBwText_118_18:
-	.string "Brycen: Dragonspiral Tower?!\nWhat's going on?\pHey! Tell me...$"
+	.string "Brycen: Dragonspiral Tower?!\nWhat's going on?\pHey! Tell me...\p$"
 gBwText_118_19:
-	.string "Brycen: Now, hang on.\pYoung man, if you're here for\na Gym challenge, hang on for a bit.\pI've got to head to Dragonspiral Tower!$"
+	.string "Brycen: Now, hang on.\pYoung man, if you're here for\na Gym challenge, hang on for a bit.\pI've got to head to Dragonspiral Tower!\p$"
 gBwText_118_20:
-	.string "Cheren: I'm going, too.\pDragonspiral Tower is to the north\nof here, right?$"
+	.string "Cheren: I'm going, too.\pDragonspiral Tower is to the north\nof here, right?\p$"
 gBwText_118_21:
-	.string "Bianca: Whoooooa! Whoa.\nWh-what should I do?\pF-for now, I have to go to\nDragonspiral Tower...\lOK! I'm heading north!$"
+	.string "Bianca: Whoooooa! Whoa.\nWh-what should I do?\pF-for now, I have to go to\nDragonspiral Tower...\lOK! I'm heading north!\p$"
 gBwText_118_22:
 	.string "Bianca: Whoa, whoa, whoa!\nWh-what should I do?\pF-for now, I have to go to\nDragonspiral Tower...\lOK! I'm heading north!$"
 gBwText_118_23:
@@ -11654,13 +11654,13 @@ gBwTextTable_118:
 gBwTextCount_118:
 	.4byte 40
 gBwText_119_0:
-	.string "You appear ready to face a Gym Leader.\nThen...\pBring it!$"
+	.string "You appear ready to face a Gym Leader.\nThen...\pBring it!\p$"
 gBwText_119_1:
-	.string "In honor of your stout heart,\nI will give you this.$"
+	.string "In honor of your stout heart,\nI will give you this.\p$"
 gBwText_119_2:
-	.string "{STR_VAR_1} received\nthe Freeze Badge from Brycen!$"
+	.string "{STR_VAR_1} received\nthe Freeze Badge from Brycen!\p$"
 gBwText_119_3:
-	.string "You have seven Badges.\pThat means Pokémon up to Lv. 80\nwill obey you.\pThis TM will convey my regard\nfor your accomplishments.$"
+	.string "You have seven Badges.\pThat means Pokémon up to Lv. 80\nwill obey you.\pThis TM will convey my regard\nfor your accomplishments.\p$"
 gBwText_119_4:
 	.string "A move that always results in\na critical hit: Frost Breath.$"
 gBwText_119_5:
@@ -11670,7 +11670,7 @@ gBwText_119_6:
 gBwText_119_7:
 	.string "Brycen: In the past, when I was hurt and\ndepressed, Alder shared this with me...\pThere is strength in being with other\npeople and Pokémon. Receiving their\lsupport makes you stronger.\pThe young man named Cheren\nalso seems to understand this now.$"
 gBwText_119_8:
-	.string "Please take this Fresh Water!$"
+	.string "Please take this Fresh Water!\p$"
 gBwText_119_9:
 	.string "Ice can be melted with Fire\nor shattered with Fighting.\pOr you might want to smash it\ninto dust with Rock or Steel.$"
 gBwText_119_10:
@@ -11702,7 +11702,7 @@ gBwTextTable_119:
 gBwTextCount_119:
 	.4byte 14
 gBwText_120_0:
-	.string "Everybody has a different reason for\ntheir trips, and the same can be said\lfor gift giving. I'll give you this to\lcommemorate this encounter with you.$"
+	.string "Everybody has a different reason for\ntheir trips, and the same can be said\lfor gift giving. I'll give you this to\lcommemorate this encounter with you.\p$"
 gBwText_120_1:
 	.string "The move Brick Break can remove the\nprotective effects of Reflect and\lLight Screen.\pTee hee hee. Are you surprised?\pI may not look like it, but this old lady\nused to be a Battle Girl!$"
 	.align 2
@@ -11735,41 +11735,41 @@ gBwTextTable_121:
 gBwTextCount_121:
 	.4byte 5
 gBwText_122_0:
-	.string "Wye: Hi!\nThis way, pleeeeease!$"
+	.string "Wye: Hi!\nThis way, pleeeeease!\p$"
 gBwText_122_1:
-	.string "Wye: Exciting! Thrilling! Zippy! Chilling!\nIt's “Pep Quiz“!\pToday's challenger is--this person!$"
+	.string "Wye: Exciting! Thrilling! Zippy! Chilling!\nIt's “Pep Quiz“!\pToday's challenger is--this person!\p$"
 gBwText_122_2:
-	.string "Aha: Hiya, welcome!\p“Pep Quiz“ starts NOW!\pAnswer lots of quizzy questions,\nand watch your brain get brainier!\pLet's start...with...a question!$"
+	.string "Aha: Hiya, welcome!\p“Pep Quiz“ starts NOW!\pAnswer lots of quizzy questions,\nand watch your brain get brainier!\pLet's start...with...a question!\p$"
 gBwText_122_3:
-	.string "Ditoh: Good luck!$"
+	.string "Ditoh: Good luck!\p$"
 gBwText_122_4:
-	.string "Aha: A question!$"
+	.string "Aha: A question!\p$"
 gBwText_122_5:
-	.string "Wye: Oh, my! It's tremendously\ndifficult! Can the challenger answer\lthis?$"
+	.string "Wye: Oh, my! It's tremendously\ndifficult! Can the challenger answer\lthis?\p$"
 gBwText_122_6:
-	.string "Ditoh: H-i-n-t! H-i-n-t!$"
+	.string "Ditoh: H-i-n-t! H-i-n-t!\p$"
 gBwText_122_7:
-	.string "Aha: Oh-oh. The audience\nis asking for a hint!$"
+	.string "Aha: Oh-oh. The audience\nis asking for a hint!\p$"
 gBwText_122_8:
-	.string "Wye: OK.\nI'll give you a hint!$"
+	.string "Wye: OK.\nI'll give you a hint!\p$"
 gBwText_122_9:
-	.string "Aha: Ha ha, this is a good hint!\nChallenger, please answer!$"
+	.string "Aha: Ha ha, this is a good hint!\nChallenger, please answer!\p$"
 gBwText_122_10:
-	.string "Aha: Woo-hoo!\nThat is c-o-r-r-e-c-t!$"
+	.string "Aha: Woo-hoo!\nThat is c-o-r-r-e-c-t!\p$"
 gBwText_122_11:
-	.string "Wye: You go! Yeah, you do!$"
+	.string "Wye: You go! Yeah, you do!\p$"
 gBwText_122_12:
-	.string "Ditoh: Yeah! Yeah! Good hustle!$"
+	.string "Ditoh: Yeah! Yeah! Good hustle!\p$"
 gBwText_122_13:
-	.string "Aha: Congratulations!\pNow--THIS is a prize.\nIt's an Antidote!$"
+	.string "Aha: Congratulations!\pNow--THIS is a prize.\nIt's an Antidote!\p$"
 gBwText_122_14:
-	.string "Aha: Oh, no. Too bad!\nThat's not right, 'cause you are wrong!$"
+	.string "Aha: Oh, no. Too bad!\nThat's not right, 'cause you are wrong!\p$"
 gBwText_122_15:
-	.string "Wye: Aww... Sadness...$"
+	.string "Wye: Aww... Sadness...\p$"
 gBwText_122_16:
-	.string "Ditoh: Good hustle!\nGustle! Gustle!$"
+	.string "Ditoh: Good hustle!\nGustle! Gustle!\p$"
 gBwText_122_17:
-	.string "Aha: Yeah, you gustle!\pHere ya go... Take this memento.\nIt's a Parlyz Heal!$"
+	.string "Aha: Yeah, you gustle!\pHere ya go... Take this memento.\nIt's a Parlyz Heal!\p$"
 gBwText_122_18:
 	.string "Wye: Exciting! Thrilling! Zippy! Chilling!\nThat's “Pep Quiz“!\pSee ya tomorrow!$"
 gBwText_122_19:
@@ -11779,129 +11779,129 @@ gBwText_122_20:
 gBwText_122_21:
 	.string "Ditoh: Gussssssssstle!$"
 gBwText_122_22:
-	.string "What's the name of the mysterious\ncreatures that inhabit our world?$"
+	.string "What's the name of the mysterious\ncreatures that inhabit our world?\p$"
 gBwText_122_23:
-	.string "What do you say when someone does\na good job?$"
+	.string "What do you say when someone does\na good job?\p$"
 gBwText_122_24:
-	.string "What is the opposite of analog?$"
+	.string "What is the opposite of analog?\p$"
 gBwText_122_25:
-	.string "What do you pay with when you shop?$"
+	.string "What do you pay with when you shop?\p$"
 gBwText_122_26:
-	.string "How do you describe people who are\nmadly in love?$"
+	.string "How do you describe people who are\nmadly in love?\p$"
 gBwText_122_27:
-	.string "What do you call your father's brother?$"
+	.string "What do you call your father's brother?\p$"
 gBwText_122_28:
-	.string "Who helps you learn things at school?$"
+	.string "Who helps you learn things at school?\p$"
 gBwText_122_29:
-	.string "Which one can a Pokémon hold,\nMail or Marill?$"
+	.string "Which one can a Pokémon hold,\nMail or Marill?\p$"
 gBwText_122_30:
-	.string "What is a vehicle you pedal?$"
+	.string "What is a vehicle you pedal?\p$"
 gBwText_122_31:
-	.string "What is a two-on-two\nPokémon battle called?$"
+	.string "What is a two-on-two\nPokémon battle called?\p$"
 gBwText_122_32:
-	.string "What is a tool you use\nwhen you take pictures?$"
+	.string "What is a tool you use\nwhen you take pictures?\p$"
 gBwText_122_33:
-	.string "What do you take to get clean?$"
+	.string "What do you take to get clean?\p$"
 gBwText_122_34:
-	.string "Where do you go to heal your Pokémon?$"
+	.string "Where do you go to heal your Pokémon?\p$"
 gBwText_122_35:
-	.string "Which base stat goes up when Protein\nis used?$"
+	.string "Which base stat goes up when Protein\nis used?\p$"
 gBwText_122_36:
-	.string "What is the unevolved Pokémon that\nchanges its Form seasonally?$"
+	.string "What is the unevolved Pokémon that\nchanges its Form seasonally?\p$"
 gBwText_122_37:
-	.string "What is the Electrified Pokémon that\ndischarges electricity from its mane?$"
+	.string "What is the Electrified Pokémon that\ndischarges electricity from its mane?\p$"
 gBwText_122_38:
-	.string "What is the Pokémon that has two\ngears?$"
+	.string "What is the Pokémon that has two\ngears?\p$"
 gBwText_122_39:
-	.string "What is the Sky Squirrel Pokémon\nthat has huge ears?$"
+	.string "What is the Sky Squirrel Pokémon\nthat has huge ears?\p$"
 gBwText_122_40:
-	.string "What is the Attaching Pokémon?$"
+	.string "What is the Attaching Pokémon?\p$"
 gBwText_122_41:
-	.string "What is the Wild Pigeon Pokémon?$"
+	.string "What is the Wild Pigeon Pokémon?\p$"
 gBwText_122_42:
-	.string "What is the Grass Monkey Pokémon\nthat grows a leaf from its head?$"
+	.string "What is the Grass Monkey Pokémon\nthat grows a leaf from its head?\p$"
 gBwText_122_43:
-	.string "What is the Hearing Pokémon\nthat can hear very well?$"
+	.string "What is the Hearing Pokémon\nthat can hear very well?\p$"
 gBwText_122_44:
-	.string "What is the Coffin Pokémon?$"
+	.string "What is the Coffin Pokémon?\p$"
 gBwText_122_45:
-	.string "What will Woobat be when it evolves?$"
+	.string "What will Woobat be when it evolves?\p$"
 gBwText_122_46:
-	.string "What will Darumaka be when it evolves?$"
+	.string "What will Darumaka be when it evolves?\p$"
 gBwText_122_47:
-	.string "What is the Caring Pokémon that wraps\na weak Pokémon with its fins?$"
+	.string "What is the Caring Pokémon that wraps\na weak Pokémon with its fins?\p$"
 gBwText_122_48:
-	.string "What is the Drowsing Pokémon?$"
+	.string "What is the Drowsing Pokémon?\p$"
 gBwText_122_49:
-	.string "What is the White Bird Pokémon\nwith beautiful wings?$"
+	.string "What is the White Bird Pokémon\nwith beautiful wings?\p$"
 gBwText_122_50:
-	.string "What is the Trap Pokémon\nthat hides in the mud?$"
+	.string "What is the Trap Pokémon\nthat hides in the mud?\p$"
 gBwText_122_51:
-	.string "What is the move that lets you\ncross water on a Pokémon's back?$"
+	.string "What is the move that lets you\ncross water on a Pokémon's back?\p$"
 gBwText_122_52:
-	.string "What day is it today?$"
+	.string "What day is it today?\p$"
 gBwText_122_53:
-	.string "Hint!\nIt's not Kémons!$"
+	.string "Hint!\nIt's not Kémons!\p$"
 gBwText_122_54:
-	.string "Hint! \nThoroughly cooked meat!$"
+	.string "Hint! \nThoroughly cooked meat!\p$"
 gBwText_122_55:
-	.string "Hint! \nIt's not golana!$"
+	.string "Hint! \nIt's not golana!\p$"
 gBwText_122_56:
-	.string "Hint!\nIt's inside your wallet!$"
+	.string "Hint!\nIt's inside your wallet!\p$"
 gBwText_122_57:
-	.string "Hint!\nIt starts with L!$"
+	.string "Hint!\nIt starts with L!\p$"
 gBwText_122_58:
-	.string "Hint!\nIt's not big brother!$"
+	.string "Hint!\nIt's not big brother!\p$"
 gBwText_122_59:
-	.string "Hint!\nIt's a grown-up person!$"
+	.string "Hint!\nIt's a grown-up person!\p$"
 gBwText_122_60:
-	.string "Hint!\nIt's not Marill!$"
+	.string "Hint!\nIt's not Marill!\p$"
 gBwText_122_61:
-	.string "Hint!\nIt has two wheels!$"
+	.string "Hint!\nIt has two wheels!\p$"
 gBwText_122_62:
-	.string "Hint! If it's a one-on-one battle, it's\nSingle!$"
+	.string "Hint! If it's a one-on-one battle, it's\nSingle!\p$"
 gBwText_122_63:
-	.string "Hint!\nSay cheese!$"
+	.string "Hint!\nSay cheese!\p$"
 gBwText_122_64:
-	.string "Hint!\nIt's not a shower!$"
+	.string "Hint!\nIt's not a shower!\p$"
 gBwText_122_65:
-	.string "Hint!\nIt's not a convenience store!$"
+	.string "Hint!\nIt's not a convenience store!\p$"
 gBwText_122_66:
-	.string "Hint!\nIt's not Beauty!$"
+	.string "Hint!\nIt's not Beauty!\p$"
 gBwText_122_67:
-	.string "Hint!\nIt's not from space!$"
+	.string "Hint!\nIt's not from space!\p$"
 gBwText_122_68:
-	.string "Hint!\nIt's not a Thunderbolt Pokémon!$"
+	.string "Hint!\nIt's not a Thunderbolt Pokémon!\p$"
 gBwText_122_69:
-	.string "Hint!\nIt's in Chargestone Cave!$"
+	.string "Hint!\nIt's in Chargestone Cave!\p$"
 gBwText_122_70:
-	.string "Hint!\nIt's part Flying type!$"
+	.string "Hint!\nIt's part Flying type!\p$"
 gBwText_122_71:
-	.string "Hint!\nIt's a very small Pokémon!$"
+	.string "Hint!\nIt's a very small Pokémon!\p$"
 gBwText_122_72:
-	.string "Hint!\nIt weighs about 33 pounds!$"
+	.string "Hint!\nIt weighs about 33 pounds!\p$"
 gBwText_122_73:
-	.string "Hint!\nIt's not Bulbasaur or Turtwig!$"
+	.string "Hint!\nIt's not Bulbasaur or Turtwig!\p$"
 gBwText_122_74:
-	.string "Hint!\nThink of “Audio“...$"
+	.string "Hint!\nThink of “Audio“...\p$"
 gBwText_122_75:
-	.string "Hint!\nIt's a Ghost-type Pokémon!$"
+	.string "Hint!\nIt's a Ghost-type Pokémon!\p$"
 gBwText_122_76:
-	.string "Hint!\nHearts are charming features!$"
+	.string "Hint!\nHearts are charming features!\p$"
 gBwText_122_77:
-	.string "Hint!\nIt has a big toothy grin!$"
+	.string "Hint!\nIt has a big toothy grin!\p$"
 gBwText_122_78:
-	.string "Hint!\nIt's not a Fire-type Pokémon!$"
+	.string "Hint!\nIt's not a Fire-type Pokémon!\p$"
 gBwText_122_79:
-	.string "Hint!\nIt evolved from a Dream Eater Pokémon!$"
+	.string "Hint!\nIt evolved from a Dream Eater Pokémon!\p$"
 gBwText_122_80:
-	.string "Hint!\nI wanna, I wanna...$"
+	.string "Hint!\nI wanna, I wanna...\p$"
 gBwText_122_81:
-	.string "Hint!\nIt's an Electric and Ground type!$"
+	.string "Hint!\nIt's an Electric and Ground type!\p$"
 gBwText_122_82:
-	.string "Hint!\nIt sounds like catching a wave!$"
+	.string "Hint!\nIt sounds like catching a wave!\p$"
 gBwText_122_83:
-	.string "Hint!\nIt's related to {STR_VAR_1}!$"
+	.string "Hint!\nIt's related to {STR_VAR_1}!\p$"
 	.align 2
 	.global gBwTextTable_122
 gBwTextTable_122:
@@ -11997,7 +11997,7 @@ gBwText_123_0:
 gBwText_123_1:
 	.string "My dad used to have a cool job in a\nfaraway region!$"
 gBwText_123_2:
-	.string "Welcome!\pHey! I have a lot of souvenirs that my\nsweetie's old coworker gave me.\pI don't mind giving you one.$"
+	.string "Welcome!\pHey! I have a lot of souvenirs that my\nsweetie's old coworker gave me.\pI don't mind giving you one.\p$"
 gBwText_123_3:
 	.string "I heard that the RageCandyBar is the\nfavorite of my sweetie's old coworker.$"
 	.align 2
@@ -12011,13 +12011,13 @@ gBwTextTable_123:
 gBwTextCount_123:
 	.4byte 4
 gBwText_124_0:
-	.string "Ahem!\pI am the chairman who loves Pokémon the\nmost among Pokéfans in the entire\lworld!$"
+	.string "Ahem!\pI am the chairman who loves Pokémon the\nmost among Pokéfans in the entire\lworld!\p$"
 gBwText_124_1:
 	.string "If you are a Trainer, will you show me\nhow you are raising your Pokémon\lwith loving care?$"
 gBwText_124_2:
 	.string "Oh, I understand!\nYou are a shy Trainer!$"
 gBwText_124_3:
-	.string "Oh!\nWhich Pokémon will you show me?$"
+	.string "Oh!\nWhich Pokémon will you show me?\p$"
 gBwText_124_4:
 	.string "$"
 gBwText_124_5:
@@ -12025,15 +12025,15 @@ gBwText_124_5:
 gBwText_124_6:
 	.string "Well...it's a bit hard to tell how much\nthat Egg has grown.$"
 gBwText_124_7:
-	.string "Oh! This {STR_VAR_1} was level\n{STR_VAR_2} when you met, but now it's\llevel {STR_VAR_3}!$"
+	.string "Oh! This {STR_VAR_1} was level\n{STR_VAR_2} when you met, but now it's\llevel {STR_VAR_3}!\p$"
 gBwText_124_8:
-	.string "You've raised it very well.\nIt's received a lot of love from you.$"
+	.string "You've raised it very well.\nIt's received a lot of love from you.\p$"
 gBwText_124_9:
-	.string "You've raised it quite well.\nI feel your love for this Pokémon.$"
+	.string "You've raised it quite well.\nI feel your love for this Pokémon.\p$"
 gBwText_124_10:
-	.string "You've raised it well.\nYou must be affectionate.$"
+	.string "You've raised it well.\nYou must be affectionate.\p$"
 gBwText_124_11:
-	.string "I see! Although it's just a smidgen,\nI can feel your love for your Pokémon.$"
+	.string "I see! Although it's just a smidgen,\nI can feel your love for your Pokémon.\p$"
 gBwText_124_12:
 	.string "That is a token of gratitude for\nshowing me your great love for your\lPokémon!$"
 gBwText_124_13:
@@ -12047,7 +12047,7 @@ gBwText_124_16:
 gBwText_124_17:
 	.string "I can't tell whether or not you and\nthe Egg are close friends.$"
 gBwText_124_18:
-	.string "Oh, my. Your {STR_VAR_1}...$"
+	.string "Oh, my. Your {STR_VAR_1}...\p$"
 gBwText_124_19:
 	.string "It is super friendly to you!\nI'm a bit jealous!$"
 gBwText_124_20:
@@ -12104,9 +12104,9 @@ gBwTextTable_124:
 gBwTextCount_124:
 	.4byte 29
 gBwText_125_0:
-	.string "Alder: Hello, {STR_VAR_1}.\nThis way.$"
+	.string "Alder: Hello, {STR_VAR_1}.\nThis way.\p$"
 gBwText_125_1:
-	.string "Ghetsis... What a liar.\pDesperately trying to con\neveryone with his speech.$"
+	.string "Ghetsis... What a liar.\pDesperately trying to con\neveryone with his speech.\p$"
 gBwText_125_2:
 	.string "That's correct!\pOur lord N has combined his power with\nthe legendary Dragon-type Pokémon\land intends to create a new world.\pWe herald the return of the hero of\nUnova, founder of this region.$"
 gBwText_125_3:
@@ -12116,9 +12116,9 @@ gBwText_125_4:
 gBwText_125_5:
 	.string "Legend!$"
 gBwText_125_6:
-	.string "Pokémon are different from people.\pThey are living beings who contain\nunknown potential.$"
+	.string "Pokémon are different from people.\pThey are living beings who contain\nunknown potential.\p$"
 gBwText_125_7:
-	.string "They are living beings from whom we\nhumans have much to learn.$"
+	.string "They are living beings from whom we\nhumans have much to learn.\p$"
 gBwText_125_8:
 	.string "They are beings whose greatness we\nshould acknowledge!\pBeings who should be freed\nfrom our oppression!$"
 gBwText_125_9:
@@ -12126,65 +12126,65 @@ gBwText_125_9:
 gBwText_125_10:
 	.string "Pokémon?$"
 gBwText_125_11:
-	.string "We, Team Plasma, invite you to join us!\pWe all want to create a new world where\npeople and Pokémon are both free!\pLadies and gentlemen, I ask you now...\nPlease, release your Pokémon.\pAnd so I end my plea to you today.\pThank you one and all for your\nattention.$"
+	.string "We, Team Plasma, invite you to join us!\pWe all want to create a new world where\npeople and Pokémon are both free!\pLadies and gentlemen, I ask you now...\nPlease, release your Pokémon.\pAnd so I end my plea to you today.\pThank you one and all for your\nattention.\p$"
 gBwText_125_12:
-	.string "Is it true?\pHave we been making Pokémon suffer?$"
+	.string "Is it true?\pHave we been making Pokémon suffer?\p$"
 gBwText_125_13:
-	.string "Hmm...\pMaybe we should release our Pokémon\nlike Team Plasma says...$"
+	.string "Hmm...\pMaybe we should release our Pokémon\nlike Team Plasma says...\p$"
 gBwText_125_14:
-	.string "No way!\pWithout Pokémon, I'll be lonely and sad!$"
+	.string "No way!\pWithout Pokémon, I'll be lonely and sad!\p$"
 gBwText_125_15:
-	.string "What was that about? That speech was\noff-the-charts strange!$"
+	.string "What was that about? That speech was\noff-the-charts strange!\p$"
 gBwText_125_16:
-	.string "The cooperation of people and Pokémon\nis how Unova came to exist to begin\lwith.\pIf a Pokémon really didn't want\nanything to do with humans,\lit would simply leave...\pCapturing a Pokémon in a Poké Ball\ndoesn't mean you've captured its\lheart.$"
+	.string "The cooperation of people and Pokémon\nis how Unova came to exist to begin\lwith.\pIf a Pokémon really didn't want\nanything to do with humans,\lit would simply leave...\pCapturing a Pokémon in a Poké Ball\ndoesn't mean you've captured its\lheart.\p$"
 gBwText_125_17:
-	.string "Alder: Let's go, {STR_VAR_1}!$"
+	.string "Alder: Let's go, {STR_VAR_1}!\p$"
 gBwText_125_18:
-	.string "Alder: It's been a while, Iris\nand Drayden.$"
+	.string "Alder: It's been a while, Iris\nand Drayden.\p$"
 gBwText_125_19:
-	.string "Iris: Oh! Mr. Alder!\n...And the guy who helped out that time.$"
+	.string "Iris: Oh! Mr. Alder!\n...And the guy who helped out that time.\p$"
 gBwText_125_20:
-	.string "Iris: Oh! Mr. Alder!\n...And the girl who helped out that time.$"
+	.string "Iris: Oh! Mr. Alder!\n...And the girl who helped out that time.\p$"
 gBwText_125_21:
-	.string "Drayden: What's wrong?\pWhat does the wandering Champion who\nleft the Pokémon League need from us?$"
+	.string "Drayden: What's wrong?\pWhat does the wandering Champion who\nleft the Pokémon League need from us?\p$"
 gBwText_125_22:
-	.string "Alder: Briefly, my request is this.\pTell us about the legendary\nDragon-type Pokémon!$"
+	.string "Alder: Briefly, my request is this.\pTell us about the legendary\nDragon-type Pokémon!\p$"
 gBwText_125_23:
-	.string "Iris: Are you talking about Reshiram?\nOr Zekrom?\lWhat's the sudden interest?$"
+	.string "Iris: Are you talking about Reshiram?\nOr Zekrom?\lWhat's the sudden interest?\p$"
 gBwText_125_24:
-	.string "Iris: Are you talking about Zekrom?\nOr Reshiram?\lWhat's the sudden interest?$"
+	.string "Iris: Are you talking about Zekrom?\nOr Reshiram?\lWhat's the sudden interest?\p$"
 gBwText_125_25:
-	.string "Drayden: Moments ago, a troublemaker\nknown as Ghetsis was here.\pHe said a Trainer named N has\nreawakened Reshiram...$"
+	.string "Drayden: Moments ago, a troublemaker\nknown as Ghetsis was here.\pHe said a Trainer named N has\nreawakened Reshiram...\p$"
 gBwText_125_26:
-	.string "Drayden: Moments ago, a troublemaker\nknown as Ghetsis was here.\pHe said a Trainer named N has\nreawakened Zekrom...$"
+	.string "Drayden: Moments ago, a troublemaker\nknown as Ghetsis was here.\pHe said a Trainer named N has\nreawakened Zekrom...\p$"
 gBwText_125_27:
-	.string "Alder: Yes!\pThat Trainer called N apparently told\n{STR_VAR_1} here to search for the\lother Dragon-type Pokémon!$"
+	.string "Alder: Yes!\pThat Trainer called N apparently told\n{STR_VAR_1} here to search for the\lother Dragon-type Pokémon!\p$"
 gBwText_125_28:
-	.string "Drayden: Let me check that I have\nthis straight.\pThis N, or what have you, presumes\nto set the two Dragon-type Pokémon\lagainst each other in battle\lto test his convictions?$"
+	.string "Drayden: Let me check that I have\nthis straight.\pThis N, or what have you, presumes\nto set the two Dragon-type Pokémon\lagainst each other in battle\lto test his convictions?\p$"
 gBwText_125_29:
-	.string "Iris: Oh, no!\pThe Dragon-type Pokémon\nget along so well!$"
+	.string "Iris: Oh, no!\pThe Dragon-type Pokémon\nget along so well!\p$"
 gBwText_125_30:
-	.string "Alder: That's right, Iris.\pThe ones who make Pokémon battle\nare the Trainers...\pAnd it's so the Trainers and the\nPokémon can get to know each other\lbetter.$"
+	.string "Alder: That's right, Iris.\pThe ones who make Pokémon battle\nare the Trainers...\pAnd it's so the Trainers and the\nPokémon can get to know each other\lbetter.\p$"
 gBwText_125_31:
-	.string "I'm going to the Pokémon League.\pNo, I guess in this case I should say\nI'm “returning“ to the Pokémon League!\pOf course, I'll defeat N!\pI'll teach him about the beauty of this\nworld, where Pokémon and Trainers\llive together in harmony!\pAlso, {STR_VAR_1}, I'll await your\narrival.\pOnce you've obtained the Opelucid\nBadge, come to the League!\pThe Opelucid Gym Leader is tough.\nTake care!$"
+	.string "I'm going to the Pokémon League.\pNo, I guess in this case I should say\nI'm “returning“ to the Pokémon League!\pOf course, I'll defeat N!\pI'll teach him about the beauty of this\nworld, where Pokémon and Trainers\llive together in harmony!\pAlso, {STR_VAR_1}, I'll await your\narrival.\pOnce you've obtained the Opelucid\nBadge, come to the League!\pThe Opelucid Gym Leader is tough.\nTake care!\p$"
 gBwText_125_32:
-	.string "Farewell.\nI'm counting on you, Drayden and Iris!$"
+	.string "Farewell.\nI'm counting on you, Drayden and Iris!\p$"
 gBwText_125_33:
-	.string "Iris: Aww...\nHe's gone.\pIs he OK?\nHe looked kinda scary.$"
+	.string "Iris: Aww...\nHe's gone.\pIs he OK?\nHe looked kinda scary.\p$"
 gBwText_125_34:
-	.string "Drayden: Don't worry, Iris.\pHe is the strongest Trainer\nin all of Unova.$"
+	.string "Drayden: Don't worry, Iris.\pHe is the strongest Trainer\nin all of Unova.\p$"
 gBwText_125_35:
-	.string "Well, {STR_VAR_1}, is it?\nCome to my home.\pAs Alder asked, I'll tell you\neverything I can about the\llegendary Dragon-type Pokémon.\pIris, child, please show the way.$"
+	.string "Well, {STR_VAR_1}, is it?\nCome to my home.\pAs Alder asked, I'll tell you\neverything I can about the\llegendary Dragon-type Pokémon.\pIris, child, please show the way.\p$"
 gBwText_125_36:
-	.string "Iris: You bet! If it's Opelucid City,\nI can take you anywhere.\pAs for the story of Reshiram and\nZekrom, we'll tell you all we know about\lit!\pThis way!$"
+	.string "Iris: You bet! If it's Opelucid City,\nI can take you anywhere.\pAs for the story of Reshiram and\nZekrom, we'll tell you all we know about\lit!\pThis way!\p$"
 gBwText_125_37:
-	.string "Iris: You bet! If it's Opelucid City,\nI can take you anywhere.\pAs for the story of Zekrom and\nReshiram, we'll tell you all we know\labout it!\pThis way!$"
+	.string "Iris: You bet! If it's Opelucid City,\nI can take you anywhere.\pAs for the story of Zekrom and\nReshiram, we'll tell you all we know\labout it!\pThis way!\p$"
 gBwText_125_38:
-	.string "Iris: That way!$"
+	.string "Iris: That way!\p$"
 gBwText_125_39:
-	.string "Iris: Just a little farther!$"
+	.string "Iris: Just a little farther!\p$"
 gBwText_125_40:
-	.string "Iris: This is it!$"
+	.string "Iris: This is it!\p$"
 gBwText_125_41:
 	.string "A challenger?\pI'm sorry, but currently,\nour Gym Leader is at home.$"
 gBwText_125_42:
@@ -12228,27 +12228,27 @@ gBwText_125_60:
 gBwText_125_61:
 	.string "Our hopes are put into this melody...\nI will send them to the future.$"
 gBwText_125_62:
-	.string "Professor Juniper: ...Hello!\nHow was Iris doing?$"
+	.string "Professor Juniper: ...Hello!\nHow was Iris doing?\p$"
 gBwText_125_63:
-	.string "Professor Juniper: ...Hello!\nWas Drayden as tough as ever?$"
+	.string "Professor Juniper: ...Hello!\nWas Drayden as tough as ever?\p$"
 gBwText_125_64:
-	.string "Oh, I came to report on how to\nresurrect the legendary Zekrom.\pI thought it would be better to tell you\nin person than over the Xtransceiver.\pAnd as for the conclusion...\nWell, I haven't figured it out yet.\pI'm sure the Pokémon will wake up\nwhen it deems someone worthy.$"
+	.string "Oh, I came to report on how to\nresurrect the legendary Zekrom.\pI thought it would be better to tell you\nin person than over the Xtransceiver.\pAnd as for the conclusion...\nWell, I haven't figured it out yet.\pI'm sure the Pokémon will wake up\nwhen it deems someone worthy.\p$"
 gBwText_125_65:
-	.string "Oh, I came to report on how to\nresurrect the legendary Reshiram.\pI thought it would be better to tell you\nin person than over the Xtransceiver.\pAnd as for the conclusion...\nWell, I haven't figured it out yet.\pI'm sure the Pokémon will wake up\nwhen it deems someone worthy.$"
+	.string "Oh, I came to report on how to\nresurrect the legendary Reshiram.\pI thought it would be better to tell you\nin person than over the Xtransceiver.\pAnd as for the conclusion...\nWell, I haven't figured it out yet.\pI'm sure the Pokémon will wake up\nwhen it deems someone worthy.\p$"
 gBwText_125_66:
-	.string "More importantly, aren't you amazing!\pYou have all eight of Unova's Gym\nBadges now, right?\pYou've become so strong!\pYou probably don't even know it, but\nyou've changed a lot since you left\lNuvema Town.\pWell then, I'll show you where such a\nstrong Trainer should head next!$"
+	.string "More importantly, aren't you amazing!\pYou have all eight of Unova's Gym\nBadges now, right?\pYou've become so strong!\pYou probably don't even know it, but\nyou've changed a lot since you left\lNuvema Town.\pWell then, I'll show you where such a\nstrong Trainer should head next!\p$"
 gBwText_125_67:
-	.string "Professor Juniper: Pass through that\ngate, go down Route 10, and you'll\larrive at the Badge Check Gates!\pOnce you get through Victory Road,\nwhich is past the gates, you're finally\lat the Pokémon League!$"
+	.string "Professor Juniper: Pass through that\ngate, go down Route 10, and you'll\larrive at the Badge Check Gates!\pOnce you get through Victory Road,\nwhich is past the gates, you're finally\lat the Pokémon League!\p$"
 gBwText_125_68:
 	.string "Oh, that just made me think of when I\nwas showing you around the Pokémon\lCenter in Accumula Town.\p{STR_VAR_1}? Do you regret setting out\non your Pokémon journey?$"
 gBwText_125_69:
-	.string "Professor Juniper: Oh! That's OK,\ndon't worry! You don't have to tell\lme everything.\pBut I'm very happy that you three\nchose to train Pokémon!\pBecause they create chances to meet\nmore wonderful people and Pokémon!$"
+	.string "Professor Juniper: Oh! That's OK,\ndon't worry! You don't have to tell\lme everything.\pBut I'm very happy that you three\nchose to train Pokémon!\pBecause they create chances to meet\nmore wonderful people and Pokémon!\p$"
 gBwText_125_70:
-	.string "Professor Juniper: Thanks! That's the\ngreatest answer you could give!\pI was really happy to be able to give\nyou three those Pokémon as a present!\pBecause Pokémon create chances to\nmeet more wonderful people and\lPokémon!$"
+	.string "Professor Juniper: Thanks! That's the\ngreatest answer you could give!\pI was really happy to be able to give\nyou three those Pokémon as a present!\pBecause Pokémon create chances to\nmeet more wonderful people and\lPokémon!\p$"
 gBwText_125_71:
-	.string "{STR_VAR_1}, this is a present for you!$"
+	.string "{STR_VAR_1}, this is a present for you!\p$"
 gBwText_125_72:
-	.string "Professor Juniper: This Master Ball is\nthe most powerful kind of Poké Ball.\pIt can catch any Pokémon without fail.\pThis is the only way I can support you,\nexcept to say...\lBe true to yourself.\pNo matter what happens, stay strong\nand keep going with your Pokémon!\pSee you!$"
+	.string "Professor Juniper: This Master Ball is\nthe most powerful kind of Poké Ball.\pIt can catch any Pokémon without fail.\pThis is the only way I can support you,\nexcept to say...\lBe true to yourself.\pNo matter what happens, stay strong\nand keep going with your Pokémon!\pSee you!\p$"
 gBwText_125_73:
 	.string "Opelucid City\nTime's Dividing Line$"
 gBwText_125_74:
@@ -12350,15 +12350,15 @@ gBwTextTable_125:
 gBwTextCount_125:
 	.4byte 80
 gBwText_126_0:
-	.string "Hi! I'm Iris, the amazingly strong\nGym Leader!\pTell me... What Pokémon are you using?\nHow will you fight?\pOoh, I'm super curious, so let's just\nget started!$"
+	.string "Hi! I'm Iris, the amazingly strong\nGym Leader!\pTell me... What Pokémon are you using?\nHow will you fight?\pOoh, I'm super curious, so let's just\nget started!\p$"
 gBwText_126_1:
-	.string "Whoooa!\nThat was so cool!\pI'm sooo happy I could battle a Trainer\nas strong as you!$"
+	.string "Whoooa!\nThat was so cool!\pI'm sooo happy I could battle a Trainer\nas strong as you!\p$"
 gBwText_126_2:
-	.string "{STR_VAR_1} received the Legend Badge\nfrom Iris.$"
+	.string "{STR_VAR_1} received the Legend Badge\nfrom Iris.\p$"
 gBwText_126_3:
-	.string "Hey, that's your eighth Badge, right?\nThat's so cool!\pNow every Pokémon will do what you ask,\nno matter how big they are!\pKnow what? I'll give you this TM, too!$"
+	.string "Hey, that's your eighth Badge, right?\nThat's so cool!\pNow every Pokémon will do what you ask,\nno matter how big they are!\pKnow what? I'll give you this TM, too!\p$"
 gBwText_126_4:
-	.string "Dragon Tail doesn't just do damage.\pIt sends the other Pokémon back to its\nPoké Ball, too!$"
+	.string "Dragon Tail doesn't just do damage.\pIt sends the other Pokémon back to its\nPoké Ball, too!\p$"
 gBwText_126_5:
 	.string "Ooh, hey!\nI wonder how Mister Alder is doing?\pI wonder if he's battling that Trainer\ncalled N in the Pokémon League right\lnow?\pDo you know about the Pokémon League?\pIt's past Victory Road, at the end of\nRoute 10!$"
 gBwText_126_6:
@@ -12366,25 +12366,25 @@ gBwText_126_6:
 gBwText_126_7:
 	.string "You've been on a journey and seen a lot\nof the world.\pI'm like that, too! I'm from way out in\nthe country.\pI'm really happy that I've gotten to\nmeet lots of different people\land Pokémon!!$"
 gBwText_126_8:
-	.string "Welcome. Thank you for coming. I am\nOpelucid Pokémon Gym's Leader,\lDrayden.\pAs the mayor, I've given everything\nto developing the city.\pAs a Trainer, I've simply been pursuing\ngreater strength.\pBut what I'm searching for now is a\nyoung Trainer who can show me a bright\lfuture.\pPerhaps you can show me that future,\nthe way Iris has?$"
+	.string "Welcome. Thank you for coming. I am\nOpelucid Pokémon Gym's Leader,\lDrayden.\pAs the mayor, I've given everything\nto developing the city.\pAs a Trainer, I've simply been pursuing\ngreater strength.\pBut what I'm searching for now is a\nyoung Trainer who can show me a bright\lfuture.\pPerhaps you can show me that future,\nthe way Iris has?\p$"
 gBwText_126_9:
-	.string "Wonderful.\pI'm grateful we had a chance to meet\nand battle.$"
+	.string "Wonderful.\pI'm grateful we had a chance to meet\nand battle.\p$"
 gBwText_126_10:
-	.string "{STR_VAR_1} received the Legend Badge\nfrom Drayden!$"
+	.string "{STR_VAR_1} received the Legend Badge\nfrom Drayden!\p$"
 gBwText_126_11:
-	.string "Well, now. You've obtained all of the\nGym Badges in Unova.\pNow, all Pokémon will obediently follow\nyour commands.\pI also want you to have this.\nIt's a TM I'm particularly fond of.\pIt's called Dragon Tail.$"
+	.string "Well, now. You've obtained all of the\nGym Badges in Unova.\pNow, all Pokémon will obediently follow\nyour commands.\pI also want you to have this.\nIt's a TM I'm particularly fond of.\pIt's called Dragon Tail.\p$"
 gBwText_126_12:
-	.string "Dragon Tail is a move that returns the\ndamaged Pokémon to its Poké Ball.\pIn other words, it switches your\nopponent's Pokémon.$"
+	.string "Dragon Tail is a move that returns the\ndamaged Pokémon to its Poké Ball.\pIn other words, it switches your\nopponent's Pokémon.\p$"
 gBwText_126_13:
 	.string "Now, I have something to ask of you.\pHead for the Pokémon League and\ngo after Alder.\pThe Pokémon League is past Route 10,\nwhich runs from Opelucid City\lto Victory Road.\pI know Alder's strength, but I don't\nknow the depths of N's power...$"
 gBwText_126_14:
 	.string "Pokémon and people do not age because\nof the passage of time.\pThey get old when the energy flowing in\ntheir hearts dries up.\pThis energy in our hearts is powered by\ntruth, ideals, or maybe dreams...\pThat probably changes with what you\nmost hope for in your life.$"
 gBwText_126_15:
-	.string "Thanks for coming!\nI happily welcome you!\pBut...\nI may be a little rough on you!$"
+	.string "Thanks for coming!\nI happily welcome you!\pBut...\nI may be a little rough on you!\p$"
 gBwText_126_16:
 	.string "Advancing or retreating is up to you.\nBut if you proceed, prepare yourself!\pMoving forward halfheartedly is\ndisrespectful to your Pokémon!$"
 gBwText_126_17:
-	.string "Welcome to the Opelucid Gym, the Unova\nregion's strongest and biggest trial!\pFirst off, please take this Fresh Water.\nIt'll help you in the challenge ahead.$"
+	.string "Welcome to the Opelucid Gym, the Unova\nregion's strongest and biggest trial!\pFirst off, please take this Fresh Water.\nIt'll help you in the challenge ahead.\p$"
 gBwText_126_18:
 	.string "Let me give you a brief explanation of\nthe trick to the Opelucid Gym!\pThe path around this Gym is shaped like\ntwo dragons.\pThis path changes when you step on\nthe switches on the dragons' arms.\pPay attention to how the dragons'\nnecks move!$"
 gBwText_126_19:
@@ -12452,39 +12452,39 @@ gBwTextTable_127:
 gBwTextCount_127:
 	.4byte 4
 gBwText_128_0:
-	.string "Drayden: I'll explain.\pWhat you are holding is the Dark Stone.\pZekrom, who will likely awaken from the\nDark Stone, and Reshiram, who is already\lawake, were once the same Pokémon.$"
+	.string "Drayden: I'll explain.\pWhat you are holding is the Dark Stone.\pZekrom, who will likely awaken from the\nDark Stone, and Reshiram, who is already\lawake, were once the same Pokémon.\p$"
 gBwText_128_1:
-	.string "Drayden: I'll explain.\pWhat you are holding is the Light Stone.\pReshiram, who will likely awaken from\nthe Light Stone, and Zekrom, who is\lalready awake, were once the same\lPokémon.$"
+	.string "Drayden: I'll explain.\pWhat you are holding is the Light Stone.\pReshiram, who will likely awaken from\nthe Light Stone, and Zekrom, who is\lalready awake, were once the same\lPokémon.\p$"
 gBwText_128_2:
-	.string "Iris: That single Dragon Pokémon,\nalong with twin heroes,\lbrought a new region into being.\pAnd people and Pokémon had happy lives!$"
+	.string "Iris: That single Dragon Pokémon,\nalong with twin heroes,\lbrought a new region into being.\pAnd people and Pokémon had happy lives!\p$"
 gBwText_128_3:
-	.string "Drayden: One day, however...\pThe twin heroes, the older brother\nwho sought the truth, and the\lyounger brother who sought ideals,\lbegan to argue about how to decide\lwhich one of them was right...\pThe single Dragon-type Pokémon\nthat had been with them all that time\lsplit its body into two.\pOne sided with the older brother,\nand the other with the younger brother.$"
+	.string "Drayden: One day, however...\pThe twin heroes, the older brother\nwho sought the truth, and the\lyounger brother who sought ideals,\lbegan to argue about how to decide\lwhich one of them was right...\pThe single Dragon-type Pokémon\nthat had been with them all that time\lsplit its body into two.\pOne sided with the older brother,\nand the other with the younger brother.\p$"
 gBwText_128_4:
-	.string "Drayden: One day, however...\pThe twin heroes, the older brother\nwho sought the truth, and the\lyounger brother who sought ideals,\lbegan to argue about how to decide\lwhich one of them was right...\pThe single Dragon-type Pokémon\nthat had been with them all that time\lsplit its body into two.\pOne sided with the older brother,\nand the other with the younger brother.$"
+	.string "Drayden: One day, however...\pThe twin heroes, the older brother\nwho sought the truth, and the\lyounger brother who sought ideals,\lbegan to argue about how to decide\lwhich one of them was right...\pThe single Dragon-type Pokémon\nthat had been with them all that time\lsplit its body into two.\pOne sided with the older brother,\nand the other with the younger brother.\p$"
 gBwText_128_5:
-	.string "Iris: In its pursuit of truth, the white\nDragon-type Pokémon sought to usher\lin a new and better world...\pIts name was Reshiram.\pAnd the other, the black Dragon-type\nPokémon, sought ideals and to usher in\la new world--a world of hope.\pIts name was Zekrom.$"
+	.string "Iris: In its pursuit of truth, the white\nDragon-type Pokémon sought to usher\lin a new and better world...\pIts name was Reshiram.\pAnd the other, the black Dragon-type\nPokémon, sought ideals and to usher in\la new world--a world of hope.\pIts name was Zekrom.\p$"
 gBwText_128_6:
-	.string "Iris: In its pursuit of ideals, the black\nDragon-type Pokémon sought to usher\lin a new and better world...\pIts name was Zekrom.\pAnd the other, the white Dragon-type\nPokémon, sought truth, and to\lusher in a new world--a world of good...\pIts name was Reshiram.$"
+	.string "Iris: In its pursuit of ideals, the black\nDragon-type Pokémon sought to usher\lin a new and better world...\pIts name was Zekrom.\pAnd the other, the white Dragon-type\nPokémon, sought truth, and to\lusher in a new world--a world of good...\pIts name was Reshiram.\p$"
 gBwText_128_7:
-	.string "Drayden: Because the two of them\nwere once the same entity,\ltheir battle raged endlessly\land neither one could be\ldeclared the winner.\lThey simply exhausted themselves.\pThe twin heroes proclaimed that there\nwas no one side that was right\land ceased the conflict.$"
+	.string "Drayden: Because the two of them\nwere once the same entity,\ltheir battle raged endlessly\land neither one could be\ldeclared the winner.\lThey simply exhausted themselves.\pThe twin heroes proclaimed that there\nwas no one side that was right\land ceased the conflict.\p$"
 gBwText_128_8:
-	.string "Iris: But, but...\pThe two heroes' sons started the\nbattle again! And an instant later,\lReshiram and Zekrom destroyed\lUnova with fire and lightning!\pThen, they disappeared!\pBut, but... If people work with Pokémon\nin the right way, we don't have to worry\lanymore about the world being\ldestroyed.\pI mean, Reshiram and Zekrom\nworked hard for everyone\land made a new region!\pSo, it should be all right, I think.$"
+	.string "Iris: But, but...\pThe two heroes' sons started the\nbattle again! And an instant later,\lReshiram and Zekrom destroyed\lUnova with fire and lightning!\pThen, they disappeared!\pBut, but... If people work with Pokémon\nin the right way, we don't have to worry\lanymore about the world being\ldestroyed.\pI mean, Reshiram and Zekrom\nworked hard for everyone\land made a new region!\pSo, it should be all right, I think.\p$"
 gBwText_128_9:
-	.string "Iris: But, but...\pThe two heroes' sons started the \nbattle again! And an instant later,\lZekrom and Reshiram destroyed\lUnova with lightning and fire!\pThen, they disappeared!\pBut, but... If people work with Pokémon\nin the right way, we don't have to worry\lanymore about the world being\ldestroyed.\pI mean, Zekrom and Reshiram\nworked hard for everyone\land made a new region!\pSo, it should be all right, I think.$"
+	.string "Iris: But, but...\pThe two heroes' sons started the \nbattle again! And an instant later,\lZekrom and Reshiram destroyed\lUnova with lightning and fire!\pThen, they disappeared!\pBut, but... If people work with Pokémon\nin the right way, we don't have to worry\lanymore about the world being\ldestroyed.\pI mean, Zekrom and Reshiram\nworked hard for everyone\land made a new region!\pSo, it should be all right, I think.\p$"
 gBwText_128_10:
-	.string "Drayden: True.\nPokémon cannot speak.\pPeople may hurt Pokémon even more by\nimposing their selfish thoughts on\lthem.\pBut, no matter what, Pokémon and people\nbelieve in each other, need each other,\land will continue to live together...$"
+	.string "Drayden: True.\nPokémon cannot speak.\pPeople may hurt Pokémon even more by\nimposing their selfish thoughts on\lthem.\pBut, no matter what, Pokémon and people\nbelieve in each other, need each other,\land will continue to live together...\p$"
 gBwText_128_11:
-	.string "Iris: Yeah!\pSo I'm never gonna forgive Team Plasma\nfor trying to separate Pokémon and us!$"
+	.string "Iris: Yeah!\pSo I'm never gonna forgive Team Plasma\nfor trying to separate Pokémon and us!\p$"
 gBwText_128_12:
-	.string "Drayden: Sorry.\nWe got a little off topic at the end.\pThat is everything we know.\pUnfortunately, we don't know how\nto wake up the legendary Pokémon...$"
+	.string "Drayden: Sorry.\nWe got a little off topic at the end.\pThat is everything we know.\pUnfortunately, we don't know how\nto wake up the legendary Pokémon...\p$"
 gBwText_128_13:
-	.string "Drayden: I made a promise to Alder.\pYou must win the Gym Badge from\nthe Opelucid Pokémon Gym.$"
+	.string "Drayden: I made a promise to Alder.\pYou must win the Gym Badge from\nthe Opelucid Pokémon Gym.\p$"
 gBwText_128_14:
-	.string "Iris, you go and be {STR_VAR_1}'s\nopponent at the Pokémon Gym.$"
+	.string "Iris, you go and be {STR_VAR_1}'s\nopponent at the Pokémon Gym.\p$"
 gBwText_128_15:
-	.string "Iris: Yay!\pLook out! I'm really, really strong,\njust like Drayden!$"
+	.string "Iris: Yay!\pLook out! I'm really, really strong,\njust like Drayden!\p$"
 gBwText_128_16:
-	.string "{STR_VAR_1}, I'll be waiting for\nyour challenge at the Pokémon Gym!$"
+	.string "{STR_VAR_1}, I'll be waiting for\nyour challenge at the Pokémon Gym!\p$"
 gBwText_128_17:
 	.string "Drayden: What will it accomplish\nto separate the worlds of people\land Pokémon?\pThe way we live now, with different\nbeings understanding and forgiving\leach other, is much richer. That's my\lbelief.$"
 gBwText_128_18:
@@ -12530,7 +12530,7 @@ gBwText_129_1:
 gBwText_129_2:
 	.string "The move Draco Meteor that Iris\nteaches us is the strongest\lDragon-type move.\pHowever, it will sharply reduce\nSpecial Attack after use.$"
 gBwText_129_3:
-	.string "Concerned about your Pokémon's\nweight?\pYou don't need to put it on a diet!\nJust let it hold this.$"
+	.string "Concerned about your Pokémon's\nweight?\pYou don't need to put it on a diet!\nJust let it hold this.\p$"
 gBwText_129_4:
 	.string "The weight of a Pokémon holding a\nFloat Stone will be halved!\pThat way, you can reduce the damage\ncaused by weight-based moves such as\lLow Kick and Grass Knot.$"
 gBwText_129_5:
@@ -12538,7 +12538,7 @@ gBwText_129_5:
 gBwText_129_6:
 	.string "I know... You'll also have trouble\nfiguring it out.$"
 gBwText_129_7:
-	.string "You may be able to master it. Here it is!$"
+	.string "You may be able to master it. Here it is!\p$"
 gBwText_129_8:
 	.string "If a Pokémon holds a Ring Target, it can\nbe hit even by a move that would usually\lhave no effect.\pFor example, a Normal-type move would\nhit a Ghost-type Pokémon.\pMastering this item is a bit tough...\nActually, it's very tough, but think\lhow useful it could be!$"
 	.align 2
@@ -12598,7 +12598,7 @@ gBwTextCount_131:
 gBwText_132_0:
 	.string "Know what? I am a huge musical fan! ?\pOh, you have a Prop Case! You must be\na huge musical fan, too! ?\pWould you like a new Prop to use\nin the musical?$"
 gBwText_132_1:
-	.string "I am so glad! ? You are also a huge\nmusical fan! ?\pYou should try putting various Props\non your Pokémon! That would be fun. ?$"
+	.string "I am so glad! ? You are also a huge\nmusical fan! ?\pYou should try putting various Props\non your Pokémon! That would be fun. ?\p$"
 gBwText_132_2:
 	.string "$"
 gBwText_132_3:
@@ -12642,7 +12642,7 @@ gBwText_134_0:
 gBwText_134_1:
 	.string "If I had cherished old things, they\ncould have reminded me of old days...\pI totally forgot what I was like when I\nwas a child.\pI think I was hoping to grow\nup quickly...$"
 gBwText_134_2:
-	.string "Your {STR_VAR_1}...$"
+	.string "Your {STR_VAR_1}...\p$"
 gBwText_134_3:
 	.string "put in a great effort!$"
 gBwText_134_4:
@@ -12659,51 +12659,51 @@ gBwTextTable_134:
 gBwTextCount_134:
 	.4byte 5
 gBwText_135_0:
-	.string "I want to know the future!\nI am very worried...\pI wonder how my child, Thyme, will spend\nthe future.\pI'm making a machine that connects the\nfuture and the present, but electricity\lis desperately short.$"
+	.string "I want to know the future!\nI am very worried...\pI wonder how my child, Thyme, will spend\nthe future.\pI'm making a machine that connects the\nfuture and the present, but electricity\lis desperately short.\p$"
 gBwText_135_1:
 	.string "I've heard that in another world,\nthere's another Opelucid City that\llooks very futuristic.\pIf there is a Pokémon from that world\nthat knows the move Charge, the\lmachine may work.\pIf you're able, would you be willing to\nlend me a Pokémon like that?$"
 gBwText_135_2:
 	.string "I...I see. What a pity.\nIf you change your mind, please return.$"
 gBwText_135_3:
-	.string "Th-thank you!\nNow my machine will work!$"
+	.string "Th-thank you!\nNow my machine will work!\p$"
 gBwText_135_4:
 	.string "I appreciate the thought, but...you\ndon't have a Pokémon that meets the\lconditions I need.$"
 gBwText_135_5:
 	.string "I appreciate the thought, but although\nyour Pokémon knows Charge, it's not\lfrom that other world...$"
 gBwText_135_6:
-	.string "Now, please show me the future!$"
+	.string "Now, please show me the future!\p$"
 gBwText_135_7:
-	.string "Whirrr, whirrr, whirrr...$"
+	.string "Whirrr, whirrr, whirrr...\p$"
 gBwText_135_8:
-	.string "Oh! So that's what the future is like!\pMy precious Thyme is growing up as such\na good kid!$"
+	.string "Oh! So that's what the future is like!\pMy precious Thyme is growing up as such\na good kid!\p$"
 gBwText_135_9:
-	.string "Oh, it returned to normal...\pBut what an experience!\nI can't stop trembling!\pAnd even though I know the future,\nI guess my present time won't change.$"
+	.string "Oh, it returned to normal...\pBut what an experience!\nI can't stop trembling!\pAnd even though I know the future,\nI guess my present time won't change.\p$"
 gBwText_135_10:
-	.string "I will return your Pokémon to you.\nThis is my thank-you gift.$"
+	.string "I will return your Pokémon to you.\nThis is my thank-you gift.\p$"
 gBwText_135_11:
 	.string "Rather than worrying about the future,\nit is important to live in the present,\lwhich connects to the future, as best\lyou can.\pOK, Thyme! Let's go out later!\nToday, let's play as hard as we can!$"
 gBwText_135_12:
 	.string "Thyme: I, I...\nWhat will I be when I grow up?$"
 gBwText_135_13:
-	.string "I want to return to the past!\nI want to do many things over again!\pMy father, Bach, created a machine to\nsee the future.\pI am making a machine to connect with\nthe past.\p...But I don't have enough electricity.$"
+	.string "I want to return to the past!\nI want to do many things over again!\pMy father, Bach, created a machine to\nsee the future.\pI am making a machine to connect with\nthe past.\p...But I don't have enough electricity.\p$"
 gBwText_135_14:
 	.string "I've heard that in another world,\nthere's another Opelucid City that\llooks very old-timey.\pIf there is a Pokémon from that world\nthat knows the move Charge, the\lmachine may work.\pIf you're able, would you be willing to\nlend me a Pokémon like that?$"
 gBwText_135_15:
 	.string "Ah... What a pity.\nThere is no other way...$"
 gBwText_135_16:
-	.string "Yes!\nNow, the machine will work.$"
+	.string "Yes!\nNow, the machine will work.\p$"
 gBwText_135_17:
 	.string "You're nice to offer, but I'm afraid\nyou don't have a Pokémon that meets\lthe conditions I need.$"
 gBwText_135_18:
 	.string "That's nice of you, but although your\nPokémon knows Charge, it's not from\lthat other world...$"
 gBwText_135_19:
-	.string "Now, we can connect with the past!$"
+	.string "Now, we can connect with the past!\p$"
 gBwText_135_20:
-	.string "We connected with the past!\pFather! It's me, Thyme!\nI owe you an apology...$"
+	.string "We connected with the past!\pFather! It's me, Thyme!\nI owe you an apology...\p$"
 gBwText_135_21:
-	.string "It returned to normal...\nIt seems to have run out of electricity.\pI connected with the past...but I guess\nmy present time won't change.$"
+	.string "It returned to normal...\nIt seems to have run out of electricity.\pI connected with the past...but I guess\nmy present time won't change.\p$"
 gBwText_135_22:
-	.string "Oh!\nI will return your Pokémon to you.\pThank you.\nThis is my thank-you gift.$"
+	.string "Oh!\nI will return your Pokémon to you.\pThank you.\nThis is my thank-you gift.\p$"
 gBwText_135_23:
 	.string "Rather than regretting the past...\nit is important to live in the present,\lwhich connects from the past,\las best as you can.\pOK!\nI'll live positively!$"
 gBwText_135_24:
@@ -12760,7 +12760,7 @@ gBwTextCount_136:
 gBwText_137_0:
 	.string "This way leads to Victory Road.\pBut if you don't have eight Badges,\nyou cannot reach the end.$"
 gBwText_137_1:
-	.string "Hi, Trainer!\nDo you have a minute?$"
+	.string "Hi, Trainer!\nDo you have a minute?\p$"
 gBwText_137_2:
 	.string "I just heard this on the Xtransceiver.\nThere's a big storm on Route 7!\pAnd the storm seems to be different\nfrom a natural phenomenon!\pSo strange!$"
 gBwText_137_3:
@@ -12788,7 +12788,7 @@ gBwText_138_1:
 gBwText_138_2:
 	.string "There is something ahead, and\nthe road is closed now.$"
 gBwText_138_3:
-	.string "There is something ahead, and\nthe road is closed now.$"
+	.string "There is something ahead, and\nthe road is closed now.\p$"
 	.align 2
 	.global gBwTextTable_138
 gBwTextTable_138:
@@ -12804,7 +12804,7 @@ gBwText_139_0:
 gBwText_139_1:
 	.string "The Battle House, where you can have\na Rotation Battle, is next door.$"
 gBwText_139_2:
-	.string "Whether or not you are troubled by the\nPokémon move Attract, take this!$"
+	.string "Whether or not you are troubled by the\nPokémon move Attract, take this!\p$"
 gBwText_139_3:
 	.string "When a Pokémon holding the Destiny\nKnot is affected by the move Attract,\lthe opponent will also fall in love.\pIt's a bit difficult to use, but I hope\nit will be useful!$"
 	.align 2
@@ -12837,17 +12837,17 @@ gBwText_141_0:
 gBwText_141_1:
 	.string "Once you start your challenge, you\ncannot leave until you win against all\lor lose! Do you want to go in?$"
 gBwText_141_2:
-	.string "Then, proceed!$"
+	.string "Then, proceed!\p$"
 gBwText_141_3:
-	.string "Don't neglect preparation!\pGo through the entrance there, and\nprepare as much as possible. Make sure\lyour Pokémon are fully recovered!$"
+	.string "Don't neglect preparation!\pGo through the entrance there, and\nprepare as much as possible. Make sure\lyour Pokémon are fully recovered!\p$"
 gBwText_141_4:
 	.string "The Pokémon League is a place where you\nboth pursue strength and express it.\pThe way to express it is simple...\pYou just have to beat the Elite Four\nand the Champion!\pYou can start your challenge by\nbattling any of the Elite Four, and if\lyou defeat them all, you can challenge\lthe Champion!\pHowever! I warn you, once you start\nyour challenge, there's no turning\lback.\pIf you enter, you must keep battling\nuntil you defeat them all...\lor are defeated yourself.$"
 gBwText_141_5:
-	.string "The Pokémon League is every Trainer's\ngreatest challenge!$"
+	.string "The Pokémon League is every Trainer's\ngreatest challenge!\p$"
 gBwText_141_6:
-	.string "You might want to prepare here.\pBecause if you lose even once,\nyou have to start all over again!$"
+	.string "You might want to prepare here.\pBecause if you lose even once,\nyou have to start all over again!\p$"
 gBwText_141_7:
-	.string "My apologies, young Trainer.\pBut you may not enter the\nPokémon League at this time.$"
+	.string "My apologies, young Trainer.\pBut you may not enter the\nPokémon League at this time.\p$"
 	.align 2
 	.global gBwTextTable_141
 gBwTextTable_141:
@@ -12908,7 +12908,7 @@ gBwTextTable_144:
 gBwTextCount_144:
 	.4byte 1
 gBwText_145_0:
-	.string "“Eyes brimming with dark flame, this man\nrejected everything other than himself\lin order to bring about one singular\ljustice...“\pThat's part of a novel I'm writing. I\nwas inspired by the challenger who was\ljust here, and somehow I got a little\lsad...\pExcuse me.\nYou're a challenger, right?\pI'm the Elite Four's Ghost-type\nPokémon user, Shauntal, and I\lshall be your opponent.$"
+	.string "“Eyes brimming with dark flame, this man\nrejected everything other than himself\lin order to bring about one singular\ljustice...“\pThat's part of a novel I'm writing. I\nwas inspired by the challenger who was\ljust here, and somehow I got a little\lsad...\pExcuse me.\nYou're a challenger, right?\pI'm the Elite Four's Ghost-type\nPokémon user, Shauntal, and I\lshall be your opponent.\p$"
 gBwText_145_1:
 	.string "S-sorry!\nFirst, I must apologize to my Pokémon...\pI'm really sorry you had a bad\nexperience because of me!\pOh! It's not your fault!\nThis is how battles always are.\pEven in light of that, I'm still one of\nthe Elite Four!$"
 gBwText_145_2:
@@ -12916,15 +12916,15 @@ gBwText_145_2:
 gBwText_145_3:
 	.string "Challenger, if you defeat the entire\nElite Four of the Pokémon League, you\lcan go on to challenge the Champion.\pAnd you have earned that right.\pReturn to the plaza in the center\nand check the statue.$"
 gBwText_145_4:
-	.string "“The Trainer's thoughts joined with\nthe Pokémon's mind, and a lustrous Aqua\lRing unfurled...“\pThat's part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?$"
+	.string "“The Trainer's thoughts joined with\nthe Pokémon's mind, and a lustrous Aqua\lRing unfurled...“\pThat's part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?\p$"
 gBwText_145_5:
-	.string "“'Do you know Thunderbolt?' was\n  his first greeting to me.\p  It wasn't until after we battled that\n  I learned his name was Volkner.“\pThat's part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?$"
+	.string "“'Do you know Thunderbolt?' was\n  his first greeting to me.\p  It wasn't until after we battled that\n  I learned his name was Volkner.“\pThat's part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?\p$"
 gBwText_145_6:
-	.string "“The tiny but strong Pokémon looked up\n  at its Trainer and saw the seeds\l  of doubt taking root as together they\l  faced their toughest opponent yet.\p  The Pokémon sounded a soft cry of\n  reassurance, and the battle began...“\pThat was part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?$"
+	.string "“The tiny but strong Pokémon looked up\n  at its Trainer and saw the seeds\l  of doubt taking root as together they\l  faced their toughest opponent yet.\p  The Pokémon sounded a soft cry of\n  reassurance, and the battle began...“\pThat was part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?\p$"
 gBwText_145_7:
-	.string "“This world doesn't exist just for you.\n  And I'll tell you why...“\pThat was part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?$"
+	.string "“This world doesn't exist just for you.\n  And I'll tell you why...“\pThat was part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?\p$"
 gBwText_145_8:
-	.string "“I have no idea what day it\n  is today, but I will never forget it\l  for the rest of my life.“\pThat was part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?$"
+	.string "“I have no idea what day it\n  is today, but I will never forget it\l  for the rest of my life.“\pThat was part of a novel I wrote.\pI absolutely love writing about the\nclose bonds between the Trainers who\lcome here and the Pokémon they train.\pCould I use you and your Pokémon as\na subject?\p$"
 gBwText_145_9:
 	.string "S-sorry!\nFirst, I must apologize to my Pokémon...\pI'm really sorry you had a bad\nexperience because of me!\pOh! It's not your fault!\nThis is how battles always are.\pEven in light of that, I'm still one of\nthe Elite Four!$"
 gBwText_145_10:
@@ -12950,7 +12950,7 @@ gBwTextTable_145:
 gBwTextCount_145:
 	.4byte 12
 gBwText_146_0:
-	.string "Man oh man...\nWhat is going on today?\pChallengers coming one\nright after another.\pWell, no matter.\pI am Grimsley of the Elite Four, and I\nwill fulfill my duty to be your opponent.$"
+	.string "Man oh man...\nWhat is going on today?\pChallengers coming one\nright after another.\pWell, no matter.\pI am Grimsley of the Elite Four, and I\nwill fulfill my duty to be your opponent.\p$"
 gBwText_146_1:
 	.string "Whether or not you get to fight at full\nstrength, whether or not luck smiles\lon you--none of that matters.\pOnly results matter. And a loss is a\nloss.\pSee, victory shines like a bright light.\pAnd right now, you and your Pokémon\nare shining brilliantly.$"
 gBwText_146_2:
@@ -12958,7 +12958,7 @@ gBwText_146_2:
 gBwText_146_3:
 	.string "Astonishing!\pYou have defeated every member of\nthe Pokémon League's Elite Four.\pBut it isn't over yet.\pThere is one more opponent against\nwhom you must prove your strength.\pThe pinnacle of the Pokémon League,\nthe Champion, Alder...\pOr, perhaps, that man called N has\ndefeated him and taken his title.\pI don't know which one you will face,\nbut check the statue in the central\lplaza, and continue to the final room.$"
 gBwText_146_4:
-	.string "Life is a serious battle, and you have\nto use the tools you're given.\pIt's more important to master the\ncards you're holding than to complain\labout the ones your opponents were\ldealt.\pLet us begin.\nAnd may the best Trainer win!\pContests like this are proof\nthat you are really living...$"
+	.string "Life is a serious battle, and you have\nto use the tools you're given.\pIt's more important to master the\ncards you're holding than to complain\labout the ones your opponents were\ldealt.\pLet us begin.\nAnd may the best Trainer win!\pContests like this are proof\nthat you are really living...\p$"
 gBwText_146_5:
 	.string "There are bad ways to win--\nand good ways to lose.\pWhat's interesting and troubling is\nthat it's not always clear which is\lwhich.\pA flipped coin doesn't always land\nheads or tails.\pSometimes it may never land at all...$"
 gBwText_146_6:
@@ -12980,7 +12980,7 @@ gBwTextTable_146:
 gBwTextCount_146:
 	.4byte 8
 gBwText_147_0:
-	.string "Greetings, challenger.\nMy name is Marshal.\pIn order to master the art of fighting,\nI'm training under my mentor, Alder.\pMy mentor sees your potential as a\nTrainer and is taking an interest in\lyou.\pIt is my intention to test you--to take\nyou to the limits of your strength. Kiai!$"
+	.string "Greetings, challenger.\nMy name is Marshal.\pIn order to master the art of fighting,\nI'm training under my mentor, Alder.\pMy mentor sees your potential as a\nTrainer and is taking an interest in\lyou.\pIt is my intention to test you--to take\nyou to the limits of your strength. Kiai!\p$"
 gBwText_147_1:
 	.string "Whew! Well done!\pAs your battles continue,\naim for even greater heights!$"
 gBwText_147_2:
@@ -12988,7 +12988,7 @@ gBwText_147_2:
 gBwText_147_3:
 	.string "Now... You have become the strongest\nTrainer in this Pokémon League.\pThe statue in the central chamber will\ntake you to the Champion's room.\pWe, the Elite Four of Unova, are sworn\nto follow the Champion's order to be\lneutral.\pSo the rest is up to you!$"
 gBwText_147_4:
-	.string "I thank you deeply for the chance for\nanother round of combat against you.\pIn myself, I seek to develop\nthe strength of a fighter.\pAnd shatter any weakness in myself!\pPrevailing with the force of\nmy convictions!\pVictory, decisive victory, is my\nintention! Challenger, here I come!$"
+	.string "I thank you deeply for the chance for\nanother round of combat against you.\pIn myself, I seek to develop\nthe strength of a fighter.\pAnd shatter any weakness in myself!\pPrevailing with the force of\nmy convictions!\pVictory, decisive victory, is my\nintention! Challenger, here I come!\p$"
 gBwText_147_5:
 	.string "There are still many strong Trainers\nin this Pokémon League.\pYou should deepen your bonds with\nyour Pokémon by battling with them.$"
 gBwText_147_6:
@@ -13010,7 +13010,7 @@ gBwTextTable_147:
 gBwTextCount_147:
 	.4byte 8
 gBwText_148_0:
-	.string "Who are you? How impudent you are to\ndisturb my sleep.\pHmf...\pYou appear to possess a combination of\nstrength and kindness. Very well.\pMake your best effort not to bore me\nwith a yawn-inducing battle. Clear?$"
+	.string "Who are you? How impudent you are to\ndisturb my sleep.\pHmf...\pYou appear to possess a combination of\nstrength and kindness. Very well.\pMake your best effort not to bore me\nwith a yawn-inducing battle. Clear?\p$"
 gBwText_148_1:
 	.string "You haven't faced all of the members\nof the Elite Four yet, have you?\pDon't concern yourself about me.\nGo on ahead.$"
 gBwText_148_2:
@@ -13018,7 +13018,7 @@ gBwText_148_2:
 gBwText_148_3:
 	.string "Somehow, you managed to defeat the\nentire Elite Four of the Pokémon\lLeague.\pCheck the statue in the center of the\nplaza for the way to the Champion's\lroom.$"
 gBwText_148_4:
-	.string "Who's there? Who is so uncouth as to\ndisturb my sleep?\pHmf... It's you again.\pStill, you possess that combination of\nkindness and strength. Yet you seem\lstronger than before...\pDo be sure not to bore me with a\nsnooze-inducing battle, is that clear?$"
+	.string "Who's there? Who is so uncouth as to\ndisturb my sleep?\pHmf... It's you again.\pStill, you possess that combination of\nkindness and strength. Yet you seem\lstronger than before...\pDo be sure not to bore me with a\nsnooze-inducing battle, is that clear?\p$"
 gBwText_148_5:
 	.string "Alas! Even with the knowledge and skill\npassed down in my family of Trainers,\lI still can't win.\pThe reason I came here in the first\nplace was to encounter Trainers like\lyou...$"
 gBwText_148_6:
@@ -13040,55 +13040,55 @@ gBwTextTable_148:
 gBwTextCount_148:
 	.4byte 8
 gBwText_149_0:
-	.string "N: It's over!\pNever again will Pokémon be made to\nsuffer or be held captive by humans.\pIt's all thanks to my friend, Reshiram!$"
+	.string "N: It's over!\pNever again will Pokémon be made to\nsuffer or be held captive by humans.\pIt's all thanks to my friend, Reshiram!\p$"
 gBwText_149_1:
-	.string "N: It's over!\pNever again will Pokémon be made to\nsuffer or be held captive by humans.\pIt's all thanks to my friend, Zekrom!$"
+	.string "N: It's over!\pNever again will Pokémon be made to\nsuffer or be held captive by humans.\pIt's all thanks to my friend, Zekrom!\p$"
 gBwText_149_2:
-	.string "You may have the title of Champion...\nBut you can't stop me with just a title.\lYour soft heart has left you weak.\pYears ago, you lost your Pokémon,\nyour partner, to sickness.\pIn order to forget the pain in your\nheart, you wandered Unova...\pWho knows how long it's been since\nyou've had to fight with your full\lstrength?\pI actually kind of like that\nabout you, though.$"
+	.string "You may have the title of Champion...\nBut you can't stop me with just a title.\lYour soft heart has left you weak.\pYears ago, you lost your Pokémon,\nyour partner, to sickness.\pIn order to forget the pain in your\nheart, you wandered Unova...\pWho knows how long it's been since\nyou've had to fight with your full\lstrength?\pI actually kind of like that\nabout you, though.\p$"
 gBwText_149_3:
-	.string "As a Trainer who far outmatches\nthe Champion,\lI shall issue an order across Unova:\pTrainers of the world,\nfree your Pokémon!$"
+	.string "As a Trainer who far outmatches\nthe Champion,\lI shall issue an order across Unova:\pTrainers of the world,\nfree your Pokémon!\p$"
 gBwText_149_4:
-	.string "Alder: I beg you!\pSeparating people from Pokémon...\nDo anything but that!$"
+	.string "Alder: I beg you!\pSeparating people from Pokémon...\nDo anything but that!\p$"
 gBwText_149_5:
-	.string "N: You and I both put our beliefs on the\nline and fought with all our strength.\pAnd I won.\pDo not say another word.$"
+	.string "N: You and I both put our beliefs on the\nline and fought with all our strength.\pAnd I won.\pDo not say another word.\p$"
 gBwText_149_6:
-	.string "...I've been waiting.$"
+	.string "...I've been waiting.\p$"
 gBwText_149_7:
-	.string "In the future I envisioned, you\nobtained a stone. And, indeed, you have.\pThat Dark Stone...\nReshiram is responding to it.$"
+	.string "In the future I envisioned, you\nobtained a stone. And, indeed, you have.\pThat Dark Stone...\nReshiram is responding to it.\p$"
 gBwText_149_8:
-	.string "In the future I envisioned, you\nobtained a stone. And, indeed, you have.\pThat Light Stone...\nZekrom is responding to it.$"
+	.string "In the future I envisioned, you\nobtained a stone. And, indeed, you have.\pThat Light Stone...\nZekrom is responding to it.\p$"
 gBwText_149_9:
-	.string "Stop.\pThis is not a suitable place\nfor the legendary dragons!$"
+	.string "Stop.\pThis is not a suitable place\nfor the legendary dragons!\p$"
 gBwText_149_10:
-	.string "From the ground, rise up!\nThe castle of Team Plasma!\lSurround the Pokémon League!$"
+	.string "From the ground, rise up!\nThe castle of Team Plasma!\lSurround the Pokémon League!\p$"
 gBwText_149_11:
-	.string "N: What has just appeared is\nTeam Plasma's castle.\pThe king's words will resound\nfrom the heights to all below.$"
+	.string "N: What has just appeared is\nTeam Plasma's castle.\pThe king's words will resound\nfrom the heights to all below.\p$"
 gBwText_149_12:
-	.string "You must come to the castle, as well.\nEverything will be decided there.\pWhether Pokémon will be liberated\nfrom people,\lor whether Pokémon and people\lwill live together...\pWe will see whose belief is stronger...\nAnd our result will change the world.$"
+	.string "You must come to the castle, as well.\nEverything will be decided there.\pWhether Pokémon will be liberated\nfrom people,\lor whether Pokémon and people\lwill live together...\pWe will see whose belief is stronger...\nAnd our result will change the world.\p$"
 gBwText_149_13:
-	.string "Cheren: Mr. Alder, you're a wreck.\nIt's not fitting for the Champion.$"
+	.string "Cheren: Mr. Alder, you're a wreck.\nIt's not fitting for the Champion.\p$"
 gBwText_149_14:
-	.string "Alder: You did well to get this far.$"
+	.string "Alder: You did well to get this far.\p$"
 gBwText_149_15:
-	.string "Cheren: Somehow, I beat the\nPokémon League, but it wasn't easy.$"
+	.string "Cheren: Somehow, I beat the\nPokémon League, but it wasn't easy.\p$"
 gBwText_149_16:
-	.string "Alder: Er... I have to congratulate you.$"
+	.string "Alder: Er... I have to congratulate you.\p$"
 gBwText_149_17:
-	.string "Cheren: I became stronger because\nI understood what I want to do.$"
+	.string "Cheren: I became stronger because\nI understood what I want to do.\p$"
 gBwText_149_18:
-	.string "{STR_VAR_1}!\nTell N this...\pSome people grow stronger by being\nwith Pokémon.\pMy Pokémon and I are proof. Together,\nwe learned and became stronger.$"
+	.string "{STR_VAR_1}!\nTell N this...\pSome people grow stronger by being\nwith Pokémon.\pMy Pokémon and I are proof. Together,\nwe learned and became stronger.\p$"
 gBwText_149_19:
 	.string "Cheren: I'll look after Alder. You go on.$"
 gBwText_149_20:
-	.string "Alder: I... I lost.\pI should have been able to demonstrate\nthe bond between me and my Pokémon.\pThat would have shown that brat the\nworthlessness of his outrageous\ldreams.\pSo, his convictions were the real\nthing... Be careful.\pThe ones who change the world are\nalways the ones who pursued their\ldreams.\p{STR_VAR_1}, I ask this of you.\pEven if Pokémon and people are\nseparated, nothing good will come of it.\lPlease let him know that!$"
+	.string "Alder: I... I lost.\pI should have been able to demonstrate\nthe bond between me and my Pokémon.\pThat would have shown that brat the\nworthlessness of his outrageous\ldreams.\pSo, his convictions were the real\nthing... Be careful.\pThe ones who change the world are\nalways the ones who pursued their\ldreams.\p{STR_VAR_1}, I ask this of you.\pEven if Pokémon and people are\nseparated, nothing good will come of it.\lPlease let him know that!\p$"
 gBwText_149_21:
 	.string "Alder: I... I lost.\pI should have been able to demonstrate\nthe bond between me and my Pokémon.\pThat would have shown that brat the\nworthlessness of his outrageous\ldreams.\pSo, his convictions were the real\nthing... Be careful.\pThe ones who change the world are\nalways the ones who pursued their\ldreams.\p{STR_VAR_1}, I ask this of you.\pEven if Pokémon and people are\nseparated, nothing good will come of it.\lPlease let him know that!$"
 gBwText_149_22:
-	.string "Alder: I am grateful for\nwhat you did about N.\pI don't know what he's thinking now,\nbut I'm sure he realizes\lthat different people and Pokémon\lhave their own paths to follow.\pSay now, how about a match with the\nstrongest Trainer in the Unova region?$"
+	.string "Alder: I am grateful for\nwhat you did about N.\pI don't know what he's thinking now,\nbut I'm sure he realizes\lthat different people and Pokémon\lhave their own paths to follow.\pSay now, how about a match with the\nstrongest Trainer in the Unova region?\p$"
 gBwText_149_23:
-	.string "Alder: I've really been looking forward\nto deciding who's the strongest\lPokémon Trainer in the Unova region!\pKiai!$"
+	.string "Alder: I've really been looking forward\nto deciding who's the strongest\lPokémon Trainer in the Unova region!\pKiai!\p$"
 gBwText_149_24:
-	.string "Alder: Well done!\nYou certainly are an unmatched talent!\pCome with me!$"
+	.string "Alder: Well done!\nYou certainly are an unmatched talent!\pCome with me!\p$"
 	.align 2
 	.global gBwTextTable_149
 gBwTextTable_149:
@@ -13121,15 +13121,15 @@ gBwTextTable_149:
 gBwTextCount_149:
 	.4byte 25
 gBwText_150_0:
-	.string "Alder: This room is the Hall of Fame.\pIt exists to commemorate the Trainers\nand Pokémon who have demonstrated\ltheir stellar strength and kindness of\lheart.$"
+	.string "Alder: This room is the Hall of Fame.\pIt exists to commemorate the Trainers\nand Pokémon who have demonstrated\ltheir stellar strength and kindness of\lheart.\p$"
 gBwText_150_1:
-	.string "Alder: No matter how many times I visit,\nI always feel a little awed by the names\lengraved here.$"
+	.string "Alder: No matter how many times I visit,\nI always feel a little awed by the names\lengraved here.\p$"
 gBwText_150_2:
-	.string "Well, now, {STR_VAR_1}.$"
+	.string "Well, now, {STR_VAR_1}.\p$"
 gBwText_150_3:
-	.string "Well, now, {STR_VAR_1}.$"
+	.string "Well, now, {STR_VAR_1}.\p$"
 gBwText_150_4:
-	.string "With your skill and persistence, you\nhave earned your place in this Hall of\lFame.\pYour name, the account of your journey,\nand the history of your battles will all\lbe recorded here.\pI hope all of this becomes a support\nto you and helps you grow stronger.\pNow, Trainer, you and the Pokémon\nwho fought by your side will be recorded\lin this machine!$"
+	.string "With your skill and persistence, you\nhave earned your place in this Hall of\lFame.\pYour name, the account of your journey,\nand the history of your battles will all\lbe recorded here.\pI hope all of this becomes a support\nto you and helps you grow stronger.\pNow, Trainer, you and the Pokémon\nwho fought by your side will be recorded\lin this machine!\p$"
 	.align 2
 	.global gBwTextTable_150
 gBwTextTable_150:
@@ -13144,7 +13144,7 @@ gBwTextCount_150:
 gBwText_151_0:
 	.string "Do you want to go to\nTeam Plasma's castle?$"
 gBwText_151_1:
-	.string "Go!$"
+	.string "Go!\p$"
 gBwText_151_2:
 	.string "I see.$"
 	.align 2
@@ -13159,7 +13159,7 @@ gBwTextCount_151:
 gBwText_152_0:
 	.string "Return to Castelia City?$"
 gBwText_152_1:
-	.string "Well then, please board the ship!$"
+	.string "Well then, please board the ship!\p$"
 gBwText_152_2:
 	.string "Please board the ship\nat your convenience.$"
 	.align 2
@@ -13174,7 +13174,7 @@ gBwTextCount_152:
 gBwText_153_0:
 	.string "Hello, and welcome to Unity Tower!\nWould you like to go upstairs?$"
 gBwText_153_1:
-	.string "Indeed.\nPlease step inside the elevator.$"
+	.string "Indeed.\nPlease step inside the elevator.\p$"
 gBwText_153_2:
 	.string "Please come again.$"
 gBwText_153_3:
@@ -13188,43 +13188,43 @@ gBwText_153_6:
 gBwText_153_7:
 	.string "Coming to Unity Tower always\ngets me excited!\pBeing here always reminds me of how big\nthe world really is!$"
 gBwText_153_8:
-	.string "You're a new face.\nIs this your first time here?\pUnity Tower is the place where\nTrainers come from all over the world.\pThat's why I work hard every day doing\nsecurity checks to protect those\lyoung Trainers.\pDon't loiter around here\nand cause trouble.\l...'Kay, you can pass.$"
+	.string "You're a new face.\nIs this your first time here?\pUnity Tower is the place where\nTrainers come from all over the world.\pThat's why I work hard every day doing\nsecurity checks to protect those\lyoung Trainers.\pDon't loiter around here\nand cause trouble.\l...'Kay, you can pass.\p$"
 gBwText_153_9:
 	.string "$"
 gBwText_153_10:
-	.string "Seems like I've met you somewhere...\nAnyway, don't get too wound up and\lfall.\pWhen guests get hurt, it causes me\nno end of trouble.\p...'Kay, you can pass.$"
+	.string "Seems like I've met you somewhere...\nAnyway, don't get too wound up and\lfall.\pWhen guests get hurt, it causes me\nno end of trouble.\p...'Kay, you can pass.\p$"
 gBwText_153_11:
-	.string "Oh! So you're a Trainer, then!\pI see. You're far from family\nand traveling the world, huh?\pI suppose it's fine if you contact them\nonce in a while.\p'Kay, you can pass.$"
+	.string "Oh! So you're a Trainer, then!\pI see. You're far from family\nand traveling the world, huh?\pI suppose it's fine if you contact them\nonce in a while.\p'Kay, you can pass.\p$"
 gBwText_153_12:
-	.string "Oh, it's you.\pHmm... You like trading, do you now?\pWell, that's all right, isn't it. You're\nactive--just like a young person\lshould be.\p'Kay, you can pass.$"
+	.string "Oh, it's you.\pHmm... You like trading, do you now?\pWell, that's all right, isn't it. You're\nactive--just like a young person\lshould be.\p'Kay, you can pass.\p$"
 gBwText_153_13:
-	.string "Oh, it's you.\pSeems like you come here a lot.\nDo you have friends all over the world?\pI'd never have imagined a world like\nthis when I was young.\p'Kay, you can pass.$"
+	.string "Oh, it's you.\pSeems like you come here a lot.\nDo you have friends all over the world?\pI'd never have imagined a world like\nthis when I was young.\p'Kay, you can pass.\p$"
 gBwText_153_14:
-	.string "Oh, it's you, {STR_VAR_3}!\pLately, lots of Trainers have been\nlooking for you. You're just like a\lmovie star, aren't ya?\pWhen I was your age, the ladies\nused to get worked up over me. Ha ha.\p'Kay, you can pass.$"
+	.string "Oh, it's you, {STR_VAR_3}!\pLately, lots of Trainers have been\nlooking for you. You're just like a\lmovie star, aren't ya?\pWhen I was your age, the ladies\nused to get worked up over me. Ha ha.\p'Kay, you can pass.\p$"
 gBwText_153_15:
-	.string "Hey, it's you, {STR_VAR_3}!\pRecently, it looks like there have been\nlots of global Trainers like you.\pThat means--how do I put it--world\npeace can't be far off! Should I get my\lhopes up?\p'Kay, pass on through!$"
+	.string "Hey, it's you, {STR_VAR_3}!\pRecently, it looks like there have been\nlots of global Trainers like you.\pThat means--how do I put it--world\npeace can't be far off! Should I get my\lhopes up?\p'Kay, pass on through!\p$"
 gBwText_153_16:
-	.string "Oh, it's you, {STR_VAR_3}!\pIt feels like since you've started\ncoming, Unity Tower has gotten busier.\pThere's been a lot more work for this\nold guy, but that's a problem I'm\lhappy to have.\pKeep up the good work!$"
+	.string "Oh, it's you, {STR_VAR_3}!\pIt feels like since you've started\ncoming, Unity Tower has gotten busier.\pThere's been a lot more work for this\nold guy, but that's a problem I'm\lhappy to have.\pKeep up the good work!\p$"
 gBwText_153_17:
-	.string "Hey, {STR_VAR_3}.\pYou've managed to trade with folks in\neven more places, huh?\pThat's really something!\nI'd imagine your Pokédex is getting\lpretty full, then?\pWow, you're amazing!\n'Kay, pass on through.$"
+	.string "Hey, {STR_VAR_3}.\pYou've managed to trade with folks in\neven more places, huh?\pThat's really something!\nI'd imagine your Pokédex is getting\lpretty full, then?\pWow, you're amazing!\n'Kay, pass on through.\p$"
 gBwText_153_18:
-	.string "Hey, {STR_VAR_3}.\pUnity Tower is as lively as ever\nwith people who come here to see you.\pWell, enjoy yourself today!$"
+	.string "Hey, {STR_VAR_3}.\pUnity Tower is as lively as ever\nwith people who come here to see you.\pWell, enjoy yourself today!\p$"
 gBwText_153_19:
-	.string "Why, if it isn't {STR_VAR_3}!\nWhat? F-fifty countries?!\pI've never seen a Trainer who has\ntraded with folks in over 50 countries!\pHow in the world did you manage that?\p'Kay, please pass through--and feel\nfree to wander around!$"
+	.string "Why, if it isn't {STR_VAR_3}!\nWhat? F-fifty countries?!\pI've never seen a Trainer who has\ntraded with folks in over 50 countries!\pHow in the world did you manage that?\p'Kay, please pass through--and feel\nfree to wander around!\p$"
 gBwText_153_20:
-	.string "Hey, it's you, {STR_VAR_3}.\pAfter trading with this many people,\nyou must have friends all over the\lworld!\pHa ha. If you go on a trip, no worries\nabout not knowing anyone, huh?\p'Kay, please pass through!$"
+	.string "Hey, it's you, {STR_VAR_3}.\pAfter trading with this many people,\nyou must have friends all over the\lworld!\pHa ha. If you go on a trip, no worries\nabout not knowing anyone, huh?\p'Kay, please pass through!\p$"
 gBwText_153_21:
-	.string "Why, if it isn't {STR_VAR_3}!\pI almost feel like I don't need to\nbother with a security check for you\lanymore. You can go ahead and pass.\p...Gotcha! I've been a security guard\nfor 30 years!\pI know trouble just waits for you\nto let your guard down.\l...'Kay, you can pass.$"
+	.string "Why, if it isn't {STR_VAR_3}!\pI almost feel like I don't need to\nbother with a security check for you\lanymore. You can go ahead and pass.\p...Gotcha! I've been a security guard\nfor 30 years!\pI know trouble just waits for you\nto let your guard down.\l...'Kay, you can pass.\p$"
 gBwText_153_22:
-	.string "Why, if it isn't {STR_VAR_3}.\pI'll just do a brief security check.\p...W-what's this? Ooh, it's a kind of gum\nI've never seen! Is it a new brand?\lMaybe I'll buy some later.\p'Kay, you can pass.$"
+	.string "Why, if it isn't {STR_VAR_3}.\pI'll just do a brief security check.\p...W-what's this? Ooh, it's a kind of gum\nI've never seen! Is it a new brand?\lMaybe I'll buy some later.\p'Kay, you can pass.\p$"
 gBwText_153_23:
-	.string "Why, if it isn't {STR_VAR_3}.\pJust a little more, and you'll have\ntraded with every place here, huh?\pIt's really reassuring to me that kids\nlike you are going to be the ones\lrunning the world! Just a little more to\lgo. You can do it!\p'Kay, you can pass!$"
+	.string "Why, if it isn't {STR_VAR_3}.\pJust a little more, and you'll have\ntraded with every place here, huh?\pIt's really reassuring to me that kids\nlike you are going to be the ones\lrunning the world! Just a little more to\lgo. You can do it!\p'Kay, you can pass!\p$"
 gBwText_153_24:
-	.string "It's you, {STR_VAR_3}!\nI already heard!\pYou've finally managed to trade with\npeople from every location, right?\pIt might just be me, but Unity Tower\nfeels more exciting when you visit.\lI'm sure it's happy to see you.\pHey, {STR_VAR_3}, I'd like to give my\nthanks as the Unity Tower guard for\lmaking this building out in the middle\lof nowhere so lively.\p'Kay, you can pass. Think of this place\nas your own backyard and feel free to\lgo where you please.$"
+	.string "It's you, {STR_VAR_3}!\nI already heard!\pYou've finally managed to trade with\npeople from every location, right?\pIt might just be me, but Unity Tower\nfeels more exciting when you visit.\lI'm sure it's happy to see you.\pHey, {STR_VAR_3}, I'd like to give my\nthanks as the Unity Tower guard for\lmaking this building out in the middle\lof nowhere so lively.\p'Kay, you can pass. Think of this place\nas your own backyard and feel free to\lgo where you please.\p$"
 gBwText_153_25:
-	.string "Please select a floor.$"
+	.string "Please select a floor.\p$"
 gBwText_153_26:
-	.string "Hey, you over there!\nCome here for a second.$"
+	.string "Hey, you over there!\nCome here for a second.\p$"
 gBwText_153_27:
 	.string "Don't just loiter around\nand cause trouble.$"
 gBwText_153_28:
@@ -13738,11 +13738,11 @@ gBwText_158_5:
 gBwText_158_6:
 	.string "$"
 gBwText_158_7:
-	.string "Save error.$"
+	.string "Save error.\p$"
 gBwText_158_8:
 	.string "There is already a saved game file.\nIt is impossible to save.\pPlease refer to the Instruction\nBooklet for details.\pPress Up + SELECT + B Button on\nthe title screen if you want to erase\lthe current saved game file.$"
 gBwText_158_9:
-	.string "There is already a saved game file.\nIt is impossible to save.\pPlease refer to the Instruction\nBooklet for details.\pPress Up + SELECT + B Button on\nthe title screen if you want to erase\lthe current saved game file.$"
+	.string "There is already a saved game file.\nIt is impossible to save.\pPlease refer to the Instruction\nBooklet for details.\pPress Up + SELECT + B Button on\nthe title screen if you want to erase\lthe current saved game file.\p$"
 gBwText_158_10:
 	.string "Saving a lot of data...\nDon't turn off the power.$"
 gBwText_158_11:
@@ -13768,7 +13768,7 @@ gBwText_158_20:
 gBwText_158_21:
 	.string "There! All happy and healthy!\pGood luck and take care!$"
 gBwText_158_22:
-	.string "Wireless communications are turned OFF.\nTurn wireless communications ON\lin the System Settings.\lError code: 50699$"
+	.string "Wireless communications are turned OFF.\nTurn wireless communications ON\lin the System Settings.\lError code: 50699\p$"
 gBwText_158_23:
 	.string "$"
 gBwText_158_24:
@@ -13991,7 +13991,7 @@ gBwTextTable_159:
 gBwTextCount_159:
 	.4byte 58
 gBwText_160_0:
-	.string "Hey! Hey, you! What was the first\nPokémon you received?\p...\n...\p{STR_VAR_1}! Really?\nThen {STR_VAR_2} could be a big help!$"
+	.string "Hey! Hey, you! What was the first\nPokémon you received?\p...\n...\p{STR_VAR_1}! Really?\nThen {STR_VAR_2} could be a big help!\p$"
 gBwText_160_1:
 	.string "Your {STR_VAR_1} does not do well\nagainst {STR_VAR_3}-type Pokémon!\pSay, do you want this {STR_VAR_2} of\nmine?$"
 gBwText_160_2:
@@ -13999,11 +13999,11 @@ gBwText_160_2:
 gBwText_160_3:
 	.string "My, my. If you want it, come back and\ntalk to me again, OK?$"
 gBwText_160_4:
-	.string "OK. Here you go!\pIt can use Fire-type moves, so that\nmakes it hot against Grass types!$"
+	.string "OK. Here you go!\pIt can use Fire-type moves, so that\nmakes it hot against Grass types!\p$"
 gBwText_160_5:
-	.string "OK. Here you go!\pIt can use Water-type moves, so that\nmakes it cool against Fire types!$"
+	.string "OK. Here you go!\pIt can use Water-type moves, so that\nmakes it cool against Fire types!\p$"
 gBwText_160_6:
-	.string "OK. Here you go!\pIt can use Grass-type moves, so that\nmakes it great against Water types!$"
+	.string "OK. Here you go!\pIt can use Grass-type moves, so that\nmakes it great against Water types!\p$"
 gBwText_160_7:
 	.string "{STR_VAR_1} received {STR_VAR_2}!$"
 gBwText_160_8:
@@ -14011,7 +14011,7 @@ gBwText_160_8:
 gBwText_160_9:
 	.string "If you have many types of Pokémon,\nsomething will work out, no matter\lwhat kind of Pokémon you have to face.$"
 gBwText_160_10:
-	.string "Bianca: Hi, {STR_VAR_1}! Are you looking\nfor the mysterious Pokémon, too?$"
+	.string "Bianca: Hi, {STR_VAR_1}! Are you looking\nfor the mysterious Pokémon, too?\p$"
 gBwText_160_11:
 	.string "Bianca: I'm just really, really\nwondering how showing dreams works...$"
 gBwText_160_12:
@@ -14019,97 +14019,97 @@ gBwText_160_12:
 gBwText_160_13:
 	.string "Muuuun...$"
 gBwText_160_14:
-	.string "Bianca: Oh! Wait!$"
+	.string "Bianca: Oh! Wait!\p$"
 gBwText_160_15:
-	.string "???: We found you, Munna!$"
+	.string "???: We found you, Munna!\p$"
 gBwText_160_16:
-	.string "???: Come on! Come on!\nMake some Dream Mist!$"
+	.string "???: Come on! Come on!\nMake some Dream Mist!\p$"
 gBwText_160_17:
 	.string "Munna: ...Mu!$"
 gBwText_160_18:
-	.string "Bianca: Huh?\pWho are you?!\pWhat are you doing?$"
+	.string "Bianca: Huh?\pWho are you?!\pWhat are you doing?\p$"
 gBwText_160_19:
-	.string "???: Are you talking about us?\nWe're Team Plasma.\pWe battle day and night to liberate\nPokémon from foolish humans!$"
+	.string "???: Are you talking about us?\nWe're Team Plasma.\pWe battle day and night to liberate\nPokémon from foolish humans!\p$"
 gBwText_160_20:
-	.string "Team Plasma: What are we doing?\pThe Pokémon Munna and Musharna emit a\nmysterious vapor called Dream Mist,\lwhich shows people's dreams.\pWe're going to use that to make people\nwant to release their Pokémon...\pWe'll show them dreams\nto manipulate their hearts.$"
+	.string "Team Plasma: What are we doing?\pThe Pokémon Munna and Musharna emit a\nmysterious vapor called Dream Mist,\lwhich shows people's dreams.\pWe're going to use that to make people\nwant to release their Pokémon...\pWe'll show them dreams\nto manipulate their hearts.\p$"
 gBwText_160_21:
 	.string "Munna: Mu... Naa...$"
 gBwText_160_22:
-	.string "Team Plasma: Come on!\nSpit out that Dream Mist!$"
+	.string "Team Plasma: Come on!\nSpit out that Dream Mist!\p$"
 gBwText_160_23:
-	.string "Bianca: You're kicking a Pokémon\nto make it give off Dream Mist?\pThat's mean! Why?\nYou're Trainers too, right?$"
+	.string "Bianca: You're kicking a Pokémon\nto make it give off Dream Mist?\pThat's mean! Why?\nYou're Trainers too, right?\p$"
 gBwText_160_24:
-	.string "Team Plasma: That's right.\pWe're Pokémon Trainers too, but\nwe're fighting for a different reason.\pUnlike you two, we're fighting for\nthe freedom of Pokémon!$"
+	.string "Team Plasma: That's right.\pWe're Pokémon Trainers too, but\nwe're fighting for a different reason.\pUnlike you two, we're fighting for\nthe freedom of Pokémon!\p$"
 gBwText_160_25:
-	.string "Team Plasma: And setting Pokémon free\nmeans that we win Pokémon battles and\ltake Pokémon by force!\pSo, on that note, we are going to rescue\nyour Pokémon from you!$"
+	.string "Team Plasma: And setting Pokémon free\nmeans that we win Pokémon battles and\ltake Pokémon by force!\pSo, on that note, we are going to rescue\nyour Pokémon from you!\p$"
 gBwText_160_26:
-	.string "Bianca: Whaaat!\nDon't hurt {STR_VAR_1}!$"
+	.string "Bianca: Whaaat!\nDon't hurt {STR_VAR_1}!\p$"
 gBwText_160_27:
-	.string "Team Plasma: Were you not taking them\nseriously because they're kids?\pWell, whatever, I'm next!$"
+	.string "Team Plasma: Were you not taking them\nseriously because they're kids?\pWell, whatever, I'm next!\p$"
 gBwText_160_28:
-	.string "Team Plasma: ...I can't\nbelieve we lost!\pBut we have to \nobtain the Dream Mist!$"
+	.string "Team Plasma: ...I can't\nbelieve we lost!\pBut we have to \nobtain the Dream Mist!\p$"
 gBwText_160_29:
-	.string "Come on!\nMake with the Dream Mist!$"
+	.string "Come on!\nMake with the Dream Mist!\p$"
 gBwText_160_30:
-	.string "Bianca: Knock it off!$"
+	.string "Bianca: Knock it off!\p$"
 gBwText_160_31:
-	.string "Ghetsis: What are you two doing\ngoofing off?$"
+	.string "Ghetsis: What are you two doing\ngoofing off?\p$"
 gBwText_160_32:
-	.string "Ghetsis: We, Team Plasma,\nshall separate Pokémon\lfrom foolish people!$"
+	.string "Ghetsis: We, Team Plasma,\nshall separate Pokémon\lfrom foolish people!\p$"
 gBwText_160_33:
-	.string "Ghetsis: If you cannot\nfulfill your duties...$"
+	.string "Ghetsis: If you cannot\nfulfill your duties...\p$"
 gBwText_160_34:
-	.string "Team Plasma: T-this isn't...\pGhetsis when he is gathering\nfollowers... Or Ghetsis when he is trying\lto control people by tricking them with\lspeeches!$"
+	.string "Team Plasma: T-this isn't...\pGhetsis when he is gathering\nfollowers... Or Ghetsis when he is trying\lto control people by tricking them with\lspeeches!\p$"
 gBwText_160_35:
-	.string "Team Plasma: Yeah...\pThis is Ghetsis when a plan has failed,\nand he is about to issue punishment...$"
+	.string "Team Plasma: Yeah...\pThis is Ghetsis when a plan has failed,\nand he is about to issue punishment...\p$"
 gBwText_160_36:
-	.string "Team Plasma: At any rate, let's hurry\nand say we're sorry so he forgives us!$"
+	.string "Team Plasma: At any rate, let's hurry\nand say we're sorry so he forgives us!\p$"
 gBwText_160_37:
 	.string "???: Shaaar!$"
 gBwText_160_38:
-	.string "Bianca: ...What was that just now?\pThat person called Ghetsis\nappeared all over the place, and\lit wasn't real, right?!\p...Could it have been a dream?$"
+	.string "Bianca: ...What was that just now?\pThat person called Ghetsis\nappeared all over the place, and\lit wasn't real, right?!\p...Could it have been a dream?\p$"
 gBwText_160_39:
-	.string "And that Pokémon...$"
+	.string "And that Pokémon...\p$"
 gBwText_160_40:
-	.string "Oh!$"
+	.string "Oh!\p$"
 gBwText_160_41:
-	.string "Fennel: I couldn't wait, so I came over!\p...Is that Musharna?!$"
+	.string "Fennel: I couldn't wait, so I came over!\p...Is that Musharna?!\p$"
 gBwText_160_42:
 	.string "Musharna: Musha?$"
 gBwText_160_43:
 	.string "Munna: Munii!$"
 gBwText_160_44:
-	.string "Fennel: Did something happen?$"
+	.string "Fennel: Did something happen?\p$"
 gBwText_160_45:
-	.string "Bianca: Oh, Fennel.\pWell, you see, Munna was here...\nBut Team Plasma and Munna...\pAnd Musharna came... And it showed us\nsomething like a dream? And then, Team\lPlasma...$"
+	.string "Bianca: Oh, Fennel.\pWell, you see, Munna was here...\nBut Team Plasma and Munna...\pAnd Musharna came... And it showed us\nsomething like a dream? And then, Team\lPlasma...\p$"
 gBwText_160_46:
-	.string "Fennel: I think I followed that...\pSee, Musharna evolves from Munna.\nSo, seeing Munna in trouble, it\lused its power--making dreams\linto reality--to save Munna.\pWhich means...wait a second!$"
+	.string "Fennel: I think I followed that...\pSee, Musharna evolves from Munna.\nSo, seeing Munna in trouble, it\lused its power--making dreams\linto reality--to save Munna.\pWhich means...wait a second!\p$"
 gBwText_160_47:
-	.string "Is this Dream Mist?!$"
+	.string "Is this Dream Mist?!\p$"
 gBwText_160_48:
-	.string "With this, I can complete my research!\nYou two come to my house later, OK?$"
+	.string "With this, I can complete my research!\nYou two come to my house later, OK?\p$"
 gBwText_160_49:
-	.string "Bianca: Phew. How random was that?\p{STR_VAR_1}, why don't you go\nto Fennel's house?\pMe? Well, I'm going to go look\nfor the Pokémon we saw just now.$"
+	.string "Bianca: Phew. How random was that?\p{STR_VAR_1}, why don't you go\nto Fennel's house?\pMe? Well, I'm going to go look\nfor the Pokémon we saw just now.\p$"
 gBwText_160_50:
 	.string "Bianca: {STR_VAR_1}, why don't you go\nto Fennel's house?\pMe? Well, I'm going to go look\nfor the Pokémon we saw just now.$"
 gBwText_160_51:
-	.string "Gorm: Boo!$"
+	.string "Gorm: Boo!\p$"
 gBwText_160_52:
-	.string "Were you surprised?\pOh, Trainer-who-destroyed-our-castle,\nI was quite surprised by you!$"
+	.string "Were you surprised?\pOh, Trainer-who-destroyed-our-castle,\nI was quite surprised by you!\p$"
 gBwText_160_53:
-	.string "If you surprise them, both Pokémon\nand people leave themselves open.\pWhile they're in a state of surprise,\nthey can't use their powers\llike they normally would.\pOur intention was to surprise people\nby making our castle appear and\lshowing off the legendary Pokémon...\pAt that moment, we planned to deeply\nimpress people's hearts with the\lawesome power of Team Plasma\land the brilliance of our new world.$"
+	.string "If you surprise them, both Pokémon\nand people leave themselves open.\pWhile they're in a state of surprise,\nthey can't use their powers\llike they normally would.\pOur intention was to surprise people\nby making our castle appear and\lshowing off the legendary Pokémon...\pAt that moment, we planned to deeply\nimpress people's hearts with the\lawesome power of Team Plasma\land the brilliance of our new world.\p$"
 gBwText_160_54:
-	.string "Now that I've seen the strength of\nspirit in you and the Gym Leaders,\lI wonder how effective that strategy\lwould have been, after all.\pMaybe that strength of spirit\nis what's needed to take Pokémon\lto the next level?\pHm... I'm sorry to have wasted your time\nwith this silly conversation.\lTake this with you.$"
+	.string "Now that I've seen the strength of\nspirit in you and the Gym Leaders,\lI wonder how effective that strategy\lwould have been, after all.\pMaybe that strength of spirit\nis what's needed to take Pokémon\lto the next level?\pHm... I'm sorry to have wasted your time\nwith this silly conversation.\lTake this with you.\p$"
 gBwText_160_55:
-	.string "Gorm: My lord N's dream... You were the\none who put a stop to that. Please\ldon't ever forget that.$"
+	.string "Gorm: My lord N's dream... You were the\none who put a stop to that. Please\ldon't ever forget that.\p$"
 gBwText_160_56:
-	.string "Looker: Ah... And now,\nabout Team Plasma...\pI am an officer of the\nInternational Police, and there are so\lmany things you must tell me at once!$"
+	.string "Looker: Ah... And now,\nabout Team Plasma...\pI am an officer of the\nInternational Police, and there are so\lmany things you must tell me at once!\p$"
 gBwText_160_57:
-	.string "Gorm: Musharna is said to appear here.\pIts Dream Mist makes you see dreams,\nbut they are nothing but illusions.\pThe dreams you realize with your\nown abilities are the real dreams.$"
+	.string "Gorm: Musharna is said to appear here.\pIts Dream Mist makes you see dreams,\nbut they are nothing but illusions.\pThe dreams you realize with your\nown abilities are the real dreams.\p$"
 gBwText_160_58:
-	.string "Looker: Accept my thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pWhat it is they are thinking,\nwhat it may be they are hoping,\lthis is the information I pursue.\lUntil we meet again!$"
+	.string "Looker: Accept my thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pWhat it is they are thinking,\nwhat it may be they are hoping,\lthis is the information I pursue.\lUntil we meet again!\p$"
 gBwText_160_59:
-	.string "Looker: A thousand thanks!\pEh, {STR_VAR_1}...\nOn a topic I must speak to you.\pHaving received such a report, of\nsomeone far from here, who has seen\la person like N and...a dragon Pokémon.\pI am on my way to ascertain the\ncertainty of this information.\lWe will meet again one day!$"
+	.string "Looker: A thousand thanks!\pEh, {STR_VAR_1}...\nOn a topic I must speak to you.\pHaving received such a report, of\nsomeone far from here, who has seen\la person like N and...a dragon Pokémon.\pI am on my way to ascertain the\ncertainty of this information.\lWe will meet again one day!\p$"
 	.align 2
 	.global gBwTextTable_160
 gBwTextTable_160:
@@ -14191,15 +14191,15 @@ gBwTextCount_161:
 gBwText_162_0:
 	.string "If you go straight, it doesn't take\nlong. But if you go the wrong way, it's a\lmaze.\pIs Pinwheel Forest a\npath or a maze for you?$"
 gBwText_162_1:
-	.string "Burgh: This leads to Pinwheel Forest.\pIf they manage to scuttle off into the\nforest, we might have trouble.$"
+	.string "Burgh: This leads to Pinwheel Forest.\pIf they manage to scuttle off into the\nforest, we might have trouble.\p$"
 gBwText_162_2:
-	.string "Yo! Traveling Trainer!\nAre your Pokémon getting stronger?\lHere! This might come in handy!$"
+	.string "Yo! Traveling Trainer!\nAre your Pokémon getting stronger?\lHere! This might come in handy!\p$"
 gBwText_162_3:
 	.string "Rock Smash is a move that sometimes\nreduces your foe's Defense stat.\pIt is super effective against\nNormal-type Pokémon, which Gym Leader\lLenora likes!$"
 gBwText_162_4:
 	.string "It's a challenge rock.\pWould you like to have {STR_VAR_1}\nsmash the rock?$"
 gBwText_162_5:
-	.string "{STR_VAR_1} tried to smash the\nchallenge rock.\pA piece of the rock broke away!$"
+	.string "{STR_VAR_1} tried to smash the\nchallenge rock.\pA piece of the rock broke away!\p$"
 gBwText_162_6:
 	.string "It's a challenge rock.$"
 gBwText_162_7:
@@ -14231,67 +14231,67 @@ gBwText_163_4:
 gBwText_163_5:
 	.string "If you don't think the same way we\nthink, we'll use all our power to\leliminate you!$"
 gBwText_163_6:
-	.string "Burgh: Well, you see...\pThere are two ways out of\nPinwheel Forest--\pthe road that goes straight and the\npath that winds through the woods.$"
+	.string "Burgh: Well, you see...\pThere are two ways out of\nPinwheel Forest--\pthe road that goes straight and the\npath that winds through the woods.\p$"
 gBwText_163_7:
-	.string "I will take the straight road after\nthem!$"
+	.string "I will take the straight road after\nthem!\p$"
 gBwText_163_8:
-	.string "If they're not there,\nI'll block the exit.$"
+	.string "If they're not there,\nI'll block the exit.\p$"
 gBwText_163_9:
-	.string "Would you please take the other way\nand check whether Team Plasma\lis hiding in there somewhere?\pYou'll run into a lot of Trainers,\nbut it's basically a single path,\lso I'm sure you won't get lost.$"
+	.string "Would you please take the other way\nand check whether Team Plasma\lis hiding in there somewhere?\pYou'll run into a lot of Trainers,\nbut it's basically a single path,\lso I'm sure you won't get lost.\p$"
 gBwText_163_10:
-	.string "Come on!\nLet's do this for Lenora's sake!$"
+	.string "Come on!\nLet's do this for Lenora's sake!\p$"
 gBwText_163_11:
 	.string "Burgh: Mm-hmm?\pTeam Plasma hasn't come\nin this direction...\pThe forest's bug Pokémon are quiet,\ntoo.$"
 gBwText_163_12:
-	.string "Burgh: Mm-hmm?\pTeam Plasma hasn't come\nin this direction...\pThe forest's bug Pokémon are quiet,\ntoo.$"
+	.string "Burgh: Mm-hmm?\pTeam Plasma hasn't come\nin this direction...\pThe forest's bug Pokémon are quiet,\ntoo.\p$"
 gBwText_163_13:
-	.string "Team Plasma: You stubborn brat!\pWhen I'm through with you,\nyou won't be able to chase us anymore!$"
+	.string "Team Plasma: You stubborn brat!\pWhen I'm through with you,\nyou won't be able to chase us anymore!\p$"
 gBwText_163_14:
 	.string "Team Plasma: Too bad!\nI haven't got anything!\pIf you want to get it back,\nyou're just gonna have\lto look for my associates!$"
 gBwText_163_15:
-	.string "Team Plasma: My, my.\nCould you be looking for something?$"
+	.string "Team Plasma: My, my.\nCould you be looking for something?\p$"
 gBwText_163_16:
 	.string "Team Plasma: Sorry!\nI'm empty handed.\pDo I look like the kind of girl\nto carry a heavy load?\pBetter try somewhere else!$"
 gBwText_163_17:
-	.string "Team Plasma: So you made it this far!\pI'll hold you here so my friends\ncan get away!$"
+	.string "Team Plasma: So you made it this far!\pI'll hold you here so my friends\ncan get away!\p$"
 gBwText_163_18:
 	.string "Team Plasma: Yep! I'm here to buy time!\pAnd if you don't step lively,\nwe're going to get away!$"
 gBwText_163_19:
-	.string "Team Plasma: A pursuer?\pUh, ha ha. A kid like you--\nbeat some of us?!\pThat can't be helped, but...\nI'll take you on now!$"
+	.string "Team Plasma: A pursuer?\pUh, ha ha. A kid like you--\nbeat some of us?!\pThat can't be helped, but...\nI'll take you on now!\p$"
 gBwText_163_20:
-	.string "Team Plasma: Fine.\nTake your stupid skull!$"
+	.string "Team Plasma: Fine.\nTake your stupid skull!\p$"
 gBwText_163_21:
-	.string "Team Plasma: So the dream our king\nhad-- the dream we had--won't come\ltrue...$"
+	.string "Team Plasma: So the dream our king\nhad-- the dream we had--won't come\ltrue...\p$"
 gBwText_163_22:
-	.string "Gorm: How are you holding up,\nfellow subject of our king?$"
+	.string "Gorm: How are you holding up,\nfellow subject of our king?\p$"
 gBwText_163_23:
-	.string "Team Plasma: Gorm of the Seven Sages!\pI'm mortified that this skull, which we\nwent to so much trouble to obtain,\lwas stolen from us so easily.$"
+	.string "Team Plasma: Gorm of the Seven Sages!\pI'm mortified that this skull, which we\nwent to so much trouble to obtain,\lwas stolen from us so easily.\p$"
 gBwText_163_24:
-	.string "Gorm: It's not important.\pWe can afford to abandon\nthe Dragon Skull.\pAccording to the results of our\nresearch, this is not the legendary\lPokémon for which Team Plasma is\llooking. It is completely unrelated.$"
+	.string "Gorm: It's not important.\pWe can afford to abandon\nthe Dragon Skull.\pAccording to the results of our\nresearch, this is not the legendary\lPokémon for which Team Plasma is\llooking. It is completely unrelated.\p$"
 gBwText_163_25:
-	.string "But we will not allow anyone to disrupt\nour plans and get away with it.\pWe will fix it so you never interfere\nwith us again.$"
+	.string "But we will not allow anyone to disrupt\nour plans and get away with it.\pWe will fix it so you never interfere\nwith us again.\p$"
 gBwText_163_26:
-	.string "Burgh: Oh, sweet!\pThe bug Pokémon were getting\nall worked up, so here I come,\land what do I spy with my little eye?\pThis important-looking guy!\pAre you here to help your friends,\nwhom I defeated?$"
+	.string "Burgh: Oh, sweet!\pThe bug Pokémon were getting\nall worked up, so here I come,\land what do I spy with my little eye?\pThis important-looking guy!\pAre you here to help your friends,\nwhom I defeated?\p$"
 gBwText_163_27:
-	.string "Lenora: {STR_VAR_1}!\nBurgh!\pThe others didn't have anything...\pAnd who are you supposed to be?\pIs this guy the big boss?$"
+	.string "Lenora: {STR_VAR_1}!\nBurgh!\pThe others didn't have anything...\pAnd who are you supposed to be?\pIs this guy the big boss?\p$"
 gBwText_163_28:
-	.string "Gorm: I am one of the Seven Sages\nof Team Plasma.\pGhetsis, another of the Seven Sages,\nwill liberate Pokémon with words alone!\pThe remainder of the Seven Sages have\nordered their compatriots to take\lPokémon with full force!\pBut the odds are a little against us\nnow.\pTo you, the Bug Pokémon user Burgh and\nthe Normal Pokémon user Lenora, I say...\pKnow your enemies, know yourself,\nand you need not fear the result\lof a hundred battles...\lThis time, we shall retreat quietly.$"
+	.string "Gorm: I am one of the Seven Sages\nof Team Plasma.\pGhetsis, another of the Seven Sages,\nwill liberate Pokémon with words alone!\pThe remainder of the Seven Sages have\nordered their compatriots to take\lPokémon with full force!\pBut the odds are a little against us\nnow.\pTo you, the Bug Pokémon user Burgh and\nthe Normal Pokémon user Lenora, I say...\pKnow your enemies, know yourself,\nand you need not fear the result\lof a hundred battles...\lThis time, we shall retreat quietly.\p$"
 gBwText_163_29:
-	.string "To secure the liberation of Pokémon,\nwe will steal Pokémon from Trainers!\pEven though you are Gym Leaders,\nwe will not tolerate any further\lobstruction from you.\pIn any case, we will settle this\nsomeday.\pI hope you are looking forward\nto that time as much as I...$"
+	.string "To secure the liberation of Pokémon,\nwe will steal Pokémon from Trainers!\pEven though you are Gym Leaders,\nwe will not tolerate any further\lobstruction from you.\pIn any case, we will settle this\nsomeday.\pI hope you are looking forward\nto that time as much as I...\p$"
 gBwText_163_30:
-	.string "Lenora: They're a speedy bunch.\pWhat are you planning to do, Burgh?\nAre you going to chase them?$"
+	.string "Lenora: They're a speedy bunch.\pWhat are you planning to do, Burgh?\nAre you going to chase them?\p$"
 gBwText_163_31:
-	.string "Burgh: Hmmm...\pWe got back the stolen skull,\nand if we corner them, there's\lno telling what they might do.\pI think I'll be heading back, Lenora...$"
+	.string "Burgh: Hmmm...\pWe got back the stolen skull,\nand if we corner them, there's\lno telling what they might do.\pI think I'll be heading back, Lenora...\p$"
 gBwText_163_32:
-	.string "Well, now. Well...\nI'll be waiting for your challenge at\lCastelia City's Pokémon Gym.\pYes, indeed.\nI'm certainly looking forward to it!$"
+	.string "Well, now. Well...\nI'll be waiting for your challenge at\lCastelia City's Pokémon Gym.\pYes, indeed.\nI'm certainly looking forward to it!\p$"
 gBwText_163_33:
-	.string "Lenora: {STR_VAR_1}!\pYou're holding the Dragon Skull you\nworked so hard to get back, right?$"
+	.string "Lenora: {STR_VAR_1}!\pYou're holding the Dragon Skull you\nworked so hard to get back, right?\p$"
 gBwText_163_34:
-	.string "{STR_VAR_1} gave the\n{STR_VAR_2} to Lenora!$"
+	.string "{STR_VAR_1} gave the\n{STR_VAR_2} to Lenora!\p$"
 gBwText_163_35:
-	.string "Lenora: {STR_VAR_1}, thank you so much.\pWith a kind Trainer like you\ntaking care of them, the Pokémon\lwith you must be happy.\pHere is a token of my gratitude.\nPlease use it carefully!$"
+	.string "Lenora: {STR_VAR_1}, thank you so much.\pWith a kind Trainer like you\ntaking care of them, the Pokémon\lwith you must be happy.\pHere is a token of my gratitude.\nPlease use it carefully!\p$"
 gBwText_163_36:
-	.string "Lenora: This is a Moon Stone!\pSome Pokémon evolve when you\nuse this item on them.\pNow, I must take the Dragon Skull\nback to the museum!\pSee you! Take care of yourself!$"
+	.string "Lenora: This is a Moon Stone!\pSome Pokémon evolve when you\nuse this item on them.\pNow, I must take the Dragon Skull\nback to the museum!\pSee you! Take care of yourself!\p$"
 gBwText_163_37:
 	.string "I run every day!\nMy goal is to be the marathon champion\lof the Unova region!$"
 gBwText_163_38:
@@ -14381,49 +14381,49 @@ gBwTextTable_165:
 gBwTextCount_165:
 	.4byte 3
 gBwText_166_0:
-	.string "Professor Juniper: Hi there,\n{STR_VAR_1}!$"
+	.string "Professor Juniper: Hi there,\n{STR_VAR_1}!\p$"
 gBwText_166_1:
-	.string "I heard about these Pokémon statues,\nand I came to look into their origins!$"
+	.string "I heard about these Pokémon statues,\nand I came to look into their origins!\p$"
 gBwText_166_2:
-	.string "I've learned that each of these\nPokémon statues is actually a real\lPokémon!\pIt's called Darmanitan. It's sleeping,\nso it's become like a stone.$"
+	.string "I've learned that each of these\nPokémon statues is actually a real\lPokémon!\pIt's called Darmanitan. It's sleeping,\nso it's become like a stone.\p$"
 gBwText_166_3:
-	.string "When I quickly measured how long\nthey've existed...\pIt was amazing! Around 2,500 years!\nSeems like they went to sleep that\llong ago.\pThat means they've been here since\nbefore this place was in ruins, when\lthe Relic Castle was flourishing.\pPerhaps they were guarding the city.$"
+	.string "When I quickly measured how long\nthey've existed...\pIt was amazing! Around 2,500 years!\nSeems like they went to sleep that\llong ago.\pThat means they've been here since\nbefore this place was in ruins, when\lthe Relic Castle was flourishing.\pPerhaps they were guarding the city.\p$"
 gBwText_166_4:
-	.string "These Pokémon...\pThey are either in a state of\nhibernation or meditation, so if you\lwake them, they will become active once\lagain.\pAnd the item that wakes up Darmanitan\nis actually...this RageCandyBar!\pThat's why I will share one with you,\ntoo, {STR_VAR_1}!$"
+	.string "These Pokémon...\pThey are either in a state of\nhibernation or meditation, so if you\lwake them, they will become active once\lagain.\pAnd the item that wakes up Darmanitan\nis actually...this RageCandyBar!\pThat's why I will share one with you,\ntoo, {STR_VAR_1}!\p$"
 gBwText_166_5:
-	.string "Well, I'm headed back to the\nPokémon Research Lab.\lBe seeing you!$"
+	.string "Well, I'm headed back to the\nPokémon Research Lab.\lBe seeing you!\p$"
 gBwText_166_6:
 	.string "It appears to be a statue of a Pokémon.$"
 gBwText_166_7:
 	.string "Give the RageCandyBar to the\nPokémon statue?$"
 gBwText_166_8:
-	.string "The ancient Pokémon statue responded\nto the RageCandyBar.\pThe Pokémon was a sleeping Darmanitan!\pThe awakened Darmanitan attacked!$"
+	.string "The ancient Pokémon statue responded\nto the RageCandyBar.\pThe Pokémon was a sleeping Darmanitan!\pThe awakened Darmanitan attacked!\p$"
 gBwText_166_9:
-	.string "Cheren: Stop, {STR_VAR_1}!$"
+	.string "Cheren: Stop, {STR_VAR_1}!\p$"
 gBwText_166_10:
-	.string "Cheren: That's the entrance to the\nRelic Castle.\pYou're impressive, {STR_VAR_1},\nmaking it here before I did.$"
+	.string "Cheren: That's the entrance to the\nRelic Castle.\pYou're impressive, {STR_VAR_1},\nmaking it here before I did.\p$"
 gBwText_166_11:
-	.string "Dealing with the Desert Resort's\nPokémon took longer than I would've\lthought.\pI only made it all the way out here\nthanks to my Pokémon.$"
+	.string "Dealing with the Desert Resort's\nPokémon took longer than I would've\lthought.\pI only made it all the way out here\nthanks to my Pokémon.\p$"
 gBwText_166_12:
 	.string "Alder went on ahead. Let's hurry.$"
 gBwText_166_13:
-	.string "Cheren: It's hard to put into words...\nbut I'll never forgive them for this!$"
+	.string "Cheren: It's hard to put into words...\nbut I'll never forgive them for this!\p$"
 gBwText_166_14:
-	.string "Alder: What could that guy called\nN possibly want?\pCould he be trying to prove he is\nright by winning the battle of the\ltwo dragons?$"
+	.string "Alder: What could that guy called\nN possibly want?\pCould he be trying to prove he is\nright by winning the battle of the\ltwo dragons?\p$"
 gBwText_166_15:
 	.string "$"
 gBwText_166_16:
 	.string "The Xtransceiver is ringing.$"
 gBwText_166_17:
-	.string "{STR_VAR_1} picked up the Xtransceiver.$"
+	.string "{STR_VAR_1} picked up the Xtransceiver.\p$"
 gBwText_166_18:
-	.string "Alder: I could hear Professor Juniper's\nvoice from clear over here!\lSeems like something big is happening.\pI wonder what is waiting at the museum\nin Nacrene City.\lI'll go on ahead!$"
+	.string "Alder: I could hear Professor Juniper's\nvoice from clear over here!\lSeems like something big is happening.\pI wonder what is waiting at the museum\nin Nacrene City.\lI'll go on ahead!\p$"
 gBwText_166_19:
 	.string "Cheren: I'll look around here once more.\pI don't want to believe what\nthat Ghetsis says...\pYou should head for the\nNacrene City Museum.$"
 gBwText_166_20:
 	.string "I came clear out to the Desert Resort\nto train, but...\pThere are so many Ground-type Pokémon,\nand I'm already in tatters...$"
 gBwText_166_21:
-	.string "You're the first person to come\nclear out here to talk to me!\pI'm so moved!\nSo, I'll give you this!$"
+	.string "You're the first person to come\nclear out here to talk to me!\pI'm so moved!\nSo, I'll give you this!\p$"
 gBwText_166_22:
 	.string "If a Pokémon holds this Soft Sand, the\npower of its Ground-type moves goes\lup!$"
 gBwText_166_23:
@@ -14479,9 +14479,9 @@ gBwTextCount_167:
 gBwText_168_0:
 	.string "I've been carrying two Pokémon Fossils,\nbut they're just so heavy...\pWould you take one of them off my\nhands?$"
 gBwText_168_1:
-	.string "Oh, you like the Cover Fossil?\pI heard it is the Fossil of a Pokémon\nthat used to swim in the ancient sea!$"
+	.string "Oh, you like the Cover Fossil?\pI heard it is the Fossil of a Pokémon\nthat used to swim in the ancient sea!\p$"
 gBwText_168_2:
-	.string "Oh, you like the Plume Fossil?\pIt is the Fossil of a bird Pokémon\nthat lived in an ancient forest.\l...But they say it couldn't fly.$"
+	.string "Oh, you like the Plume Fossil?\pIt is the Fossil of a bird Pokémon\nthat lived in an ancient forest.\l...But they say it couldn't fly.\p$"
 gBwText_168_3:
 	.string "Oh, won't you please take one?\nThey're really weighing me down.$"
 gBwText_168_4:
@@ -14497,7 +14497,7 @@ gBwText_168_8:
 gBwText_168_9:
 	.string "Trainer! You still can't move ahead\n'cause there is so much sand!\pI will do my best to remove the sand.\nGive me a second!$"
 gBwText_168_10:
-	.string "Trainer! You still can't move ahead\n'cause there is so much sand!\pI will do my best to remove the sand.\nGive me a second!$"
+	.string "Trainer! You still can't move ahead\n'cause there is so much sand!\pI will do my best to remove the sand.\nGive me a second!\p$"
 gBwText_168_11:
 	.string "There! The sand is cleared away, so now\nyou can proceed.$"
 gBwText_168_12:
@@ -14573,41 +14573,41 @@ gBwTextTable_172:
 gBwTextCount_172:
 	.4byte 2
 gBwText_173_0:
-	.string "Cheren: Whew! I finally caught up.$"
+	.string "Cheren: Whew! I finally caught up.\p$"
 gBwText_173_1:
-	.string "Alder: You two. Come here...\nCome to my side.$"
+	.string "Alder: You two. Come here...\nCome to my side.\p$"
 gBwText_173_2:
-	.string "Ghetsis: It looks like everyone is here.\pIt seems you are working hard\nto resurrect Zekrom, the other\lDragon-type Pokémon, aren't you?\pBut it appears the Dark Stone you seek\nis not here.$"
+	.string "Ghetsis: It looks like everyone is here.\pIt seems you are working hard\nto resurrect Zekrom, the other\lDragon-type Pokémon, aren't you?\pBut it appears the Dark Stone you seek\nis not here.\p$"
 gBwText_173_3:
-	.string "Ghetsis: It looks like everyone is here.\pIt seems you are working hard\nto resurrect Reshiram, the other\lDragon-type Pokémon, aren't you?\pBut it appears the Light Stone you seek\nis not here.$"
+	.string "Ghetsis: It looks like everyone is here.\pIt seems you are working hard\nto resurrect Reshiram, the other\lDragon-type Pokémon, aren't you?\pBut it appears the Light Stone you seek\nis not here.\p$"
 gBwText_173_4:
-	.string "Well then, congratulations are in order!\n{STR_VAR_1}, you were chosen by our\lking.\pIf you truly desire to keep the world as\nit is, where Pokémon live alongside\lpeople, you must bring the other\lDragon-type Pokémon spoken of\lin legend and battle with our king.\pOtherwise, Team Plasma will steal every\nPokémon from every person in the world\land release them all!$"
+	.string "Well then, congratulations are in order!\n{STR_VAR_1}, you were chosen by our\lking.\pIf you truly desire to keep the world as\nit is, where Pokémon live alongside\lpeople, you must bring the other\lDragon-type Pokémon spoken of\lin legend and battle with our king.\pOtherwise, Team Plasma will steal every\nPokémon from every person in the world\land release them all!\p$"
 gBwText_173_5:
-	.string "Alder: Release them, you say?\pDo the Pokémon who live with their\nTrainers actually want that?\pIs the liberation you talk about really\njust stealing Pokémon from people?$"
+	.string "Alder: Release them, you say?\pDo the Pokémon who live with their\nTrainers actually want that?\pIs the liberation you talk about really\njust stealing Pokémon from people?\p$"
 gBwText_173_6:
-	.string "Ghetsis: What's this?\pChampion Alder, even though illness\ntook the Pokémon that had been your\lpartner for many years, and you\lhaven't had a serious battle in all that\ltime...\pEven you, who ordered the Elite Four to\nprotect the Pokémon League and left to\lwander the Unova region alone...\pEven a Champion like you now wants to\nprotect a world where Pokémon and\lpeople live together?$"
+	.string "Ghetsis: What's this?\pChampion Alder, even though illness\ntook the Pokémon that had been your\lpartner for many years, and you\lhaven't had a serious battle in all that\ltime...\pEven you, who ordered the Elite Four to\nprotect the Pokémon League and left to\lwander the Unova region alone...\pEven a Champion like you now wants to\nprotect a world where Pokémon and\lpeople live together?\p$"
 gBwText_173_7:
-	.string "Team Plasma's king will show the people\nof Unova that he is stronger than a\lChampion who keeps Pokémon bound!\pAnd just like the hero who founded\nUnova, he will be accompanied by the\llegendary Pokémon.\pHe will give this order!\n“Trainers, release your Pokémon!“\pFor this, we have prepared a suitable\ncastle for the legendary Reshiram and\lour king!$"
+	.string "Team Plasma's king will show the people\nof Unova that he is stronger than a\lChampion who keeps Pokémon bound!\pAnd just like the hero who founded\nUnova, he will be accompanied by the\llegendary Pokémon.\pHe will give this order!\n“Trainers, release your Pokémon!“\pFor this, we have prepared a suitable\ncastle for the legendary Reshiram and\lour king!\p$"
 gBwText_173_8:
-	.string "Team Plasma's king will show the people\nof Unova that he is stronger than a\lChampion who keeps Pokémon bound!\pAnd just like the hero who founded\nUnova, he will be accompanied by the\llegendary Pokémon.\pHe will give this order!\n“Trainers, release your Pokémon!“\pFor this, we have prepared a suitable\ncastle for the legendary Zekrom and\lour king!$"
+	.string "Team Plasma's king will show the people\nof Unova that he is stronger than a\lChampion who keeps Pokémon bound!\pAnd just like the hero who founded\nUnova, he will be accompanied by the\llegendary Pokémon.\pHe will give this order!\n“Trainers, release your Pokémon!“\pFor this, we have prepared a suitable\ncastle for the legendary Zekrom and\lour king!\p$"
 gBwText_173_9:
-	.string "Alder: I won't lose!\pI'll fight for all Trainers who love\ntheir Pokémon, and for all Pokémon who\lbelieve in their Trainers!$"
+	.string "Alder: I won't lose!\pI'll fight for all Trainers who love\ntheir Pokémon, and for all Pokémon who\lbelieve in their Trainers!\p$"
 gBwText_173_10:
-	.string "Ghetsis: Our king has no interest in\nyou.\pHe has already determined that victory\nagainst you is assured.$"
+	.string "Ghetsis: Our king has no interest in\nyou.\pHe has already determined that victory\nagainst you is assured.\p$"
 gBwText_173_11:
-	.string "Alder: So you stayed behind just to\ntell me that? Just to make a fool of me?$"
+	.string "Alder: So you stayed behind just to\ntell me that? Just to make a fool of me?\p$"
 gBwText_173_12:
-	.string "Ghetsis: Of course not.\pI'm doing this out of kindness.\nYes, kindness.\pI'm making sure the Champion doesn't\nget hurt for no reason.\pGranted, the moment when\nsomeone loses all hope...\pI really do love to watch\nthat moment.\pWell then, farewell.$"
+	.string "Ghetsis: Of course not.\pI'm doing this out of kindness.\nYes, kindness.\pI'm making sure the Champion doesn't\nget hurt for no reason.\pGranted, the moment when\nsomeone loses all hope...\pI really do love to watch\nthat moment.\pWell then, farewell.\p$"
 gBwText_173_13:
-	.string "Cheren: Alder...\nWhat are you going to do now?$"
+	.string "Cheren: Alder...\nWhat are you going to do now?\p$"
 gBwText_173_14:
-	.string "Alder: Hmmm...\pIt seems my only choice is to return to\nthe Pokémon League and battle N.\pBut it bothers me to do exactly what\nGhetsis wants...\pMore importantly, what should we do\nabout the Dark Stone?$"
+	.string "Alder: Hmmm...\pIt seems my only choice is to return to\nthe Pokémon League and battle N.\pBut it bothers me to do exactly what\nGhetsis wants...\pMore importantly, what should we do\nabout the Dark Stone?\p$"
 gBwText_173_15:
-	.string "Alder: Hmmm...\pIt seems my only choice is to return to\nthe Pokémon League and battle N.\pBut it bothers me to do exactly what\nGhetsis wants...\pMore importantly, what should we do\nabout the Light Stone?$"
+	.string "Alder: Hmmm...\pIt seems my only choice is to return to\nthe Pokémon League and battle N.\pBut it bothers me to do exactly what\nGhetsis wants...\pMore importantly, what should we do\nabout the Light Stone?\p$"
 gBwText_173_16:
-	.string "Cheren: Alder...\nWhy don't we go outside for now?$"
+	.string "Cheren: Alder...\nWhy don't we go outside for now?\p$"
 gBwText_173_17:
-	.string "Alder: Yes...that's a good idea.\nIt's hard to breathe in here!$"
+	.string "Alder: Yes...that's a good idea.\nIt's hard to breathe in here!\p$"
 	.align 2
 	.global gBwTextTable_173
 gBwTextTable_173:
@@ -14633,7 +14633,7 @@ gBwTextTable_173:
 gBwTextCount_173:
 	.4byte 18
 gBwText_174_0:
-	.string "Team Plasma: !!$"
+	.string "Team Plasma: !!\p$"
 	.align 2
 	.global gBwTextTable_174
 gBwTextTable_174:
@@ -14642,7 +14642,7 @@ gBwTextTable_174:
 gBwTextCount_174:
 	.4byte 1
 gBwText_175_0:
-	.string "Team Plasma: Arggghhhhh!$"
+	.string "Team Plasma: Arggghhhhh!\p$"
 gBwText_175_1:
 	.string "Team Plasma: Ryoku of the Seven Sages\nis looking for a Pokémon inside Relic\lCastle.\pI was his lookout so he\nwouldn't be interrupted...\pStupid, stupid, stupid me!\nPlus, weak... And did I mention stupid?\pIt all adds up to nincompoop!$"
 gBwText_175_2:
@@ -14789,21 +14789,21 @@ gBwTextTable_188:
 gBwTextCount_188:
 	.4byte 1
 gBwText_189_0:
-	.string "Ryoku: I was planning to catch the\nPokémon called Volcarona that lives\lin this Relic Castle and present it\lto Ghetsis.\pBut the Shadow Triad said that Ghetsis\nhas gone somewhere, right?$"
+	.string "Ryoku: I was planning to catch the\nPokémon called Volcarona that lives\lin this Relic Castle and present it\lto Ghetsis.\pBut the Shadow Triad said that Ghetsis\nhas gone somewhere, right?\p$"
 gBwText_189_1:
-	.string "The Seven Sages...\pWe always said we were complete when\nthe seven of us were together.\pNow I don't know the meaning of those\nwords anymore.\pI guess I don't mind, even if we were\nbeing used, but the dream is over.$"
+	.string "The Seven Sages...\pWe always said we were complete when\nthe seven of us were together.\pNow I don't know the meaning of those\nwords anymore.\pI guess I don't mind, even if we were\nbeing used, but the dream is over.\p$"
 gBwText_189_2:
-	.string "I no longer need this.\pGhetsis gave it to me, but I have no use\nfor it.$"
+	.string "I no longer need this.\pGhetsis gave it to me, but I have no use\nfor it.\p$"
 gBwText_189_3:
-	.string "Ryoku: This Relic Castle and our own\ncastle are both crumbling...\pBut what's different is that this Relic\nCastle is the remains of a civilization.\pAnd our castle left nothing behind...$"
+	.string "Ryoku: This Relic Castle and our own\ncastle are both crumbling...\pBut what's different is that this Relic\nCastle is the remains of a civilization.\pAnd our castle left nothing behind...\p$"
 gBwText_189_4:
-	.string "Looker: Regarding Team Plasma...\pI am an officer of the International\nPolice, and you must satisfy my request\lfor certain information!$"
+	.string "Looker: Regarding Team Plasma...\pI am an officer of the International\nPolice, and you must satisfy my request\lfor certain information!\p$"
 gBwText_189_5:
-	.string "Ryoku: Understood.\pBut we don't know much about Ghetsis\nor our lord N!\pWe haven't even figured out if they are\nfather and son...$"
+	.string "Ryoku: Understood.\pBut we don't know much about Ghetsis\nor our lord N!\pWe haven't even figured out if they are\nfather and son...\p$"
 gBwText_189_6:
-	.string "Looker: Accept my thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pThey are thinking--upon what topics?\nThey are hoping--upon what chances?\pThis is of the utmost urgency.\nAt once! On the way!$"
+	.string "Looker: Accept my thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pThey are thinking--upon what topics?\nThey are hoping--upon what chances?\pThis is of the utmost urgency.\nAt once! On the way!\p$"
 gBwText_189_7:
-	.string "Looker: I thank you profoundly!\pCuriously, {STR_VAR_1}...\nThere is a topic on which we must speak.\pA report has reached my ears of\nsomeone far from here. Indeed, this\lsomeone has spotted a person like N and\la... dragon Pokémon.\pI depart to validate the validity of\nthis information. We shall meet again,\lso until then, adieu.$"
+	.string "Looker: I thank you profoundly!\pCuriously, {STR_VAR_1}...\nThere is a topic on which we must speak.\pA report has reached my ears of\nsomeone far from here. Indeed, this\lsomeone has spotted a person like N and\la... dragon Pokémon.\pI depart to validate the validity of\nthis information. We shall meet again,\lso until then, adieu.\p$"
 	.align 2
 	.global gBwTextTable_189
 gBwTextTable_189:
@@ -14915,7 +14915,7 @@ gBwText_199_4:
 gBwText_199_5:
 	.string "For a few loads, send it by Pokémon.\nFor a lot of loads, send it by ship.\pUse the best method for your needs!$"
 gBwText_199_6:
-	.string "A helmet is an important tool for\nshock protection!\pIt's good to let your Pokémon\nhave one, too!$"
+	.string "A helmet is an important tool for\nshock protection!\pIt's good to let your Pokémon\nhave one, too!\p$"
 gBwText_199_7:
 	.string "If you let a Pokémon hold a Rocky\nHelmet, the foe will also be damaged if\lthat foe's move makes physical\lcontact.$"
 	.align 2
@@ -14933,7 +14933,7 @@ gBwTextTable_199:
 gBwTextCount_199:
 	.4byte 8
 gBwText_200_0:
-	.string "Cheren: Well... Still.\pIs there anything more important\nthan strength for Trainers,\llike the Champion said?$"
+	.string "Cheren: Well... Still.\pIs there anything more important\nthan strength for Trainers,\llike the Champion said?\p$"
 gBwText_200_1:
 	.string "Oh, I'll never understand just by\nthinking about it.\pWhat a bother.\nLet's hurry up and check the inside.$"
 gBwText_200_2:
@@ -14981,41 +14981,41 @@ gBwTextTable_200:
 gBwTextCount_200:
 	.4byte 14
 gBwText_201_0:
-	.string "Zinzolin: All of you--huddle around me!\nI can't take this cold...$"
+	.string "Zinzolin: All of you--huddle around me!\nI can't take this cold...\p$"
 gBwText_201_1:
-	.string "Cheren: Whatever.\nI can't believe you were really hiding.\pIt's a bother, but if you're cold,\nshall I show you outside?$"
+	.string "Cheren: Whatever.\nI can't believe you were really hiding.\pIt's a bother, but if you're cold,\nshall I show you outside?\p$"
 gBwText_201_2:
-	.string "Zinzolin: Pokémon are our king's\nfriends.\pWhile we're taking care of them, we\ncan't let any harm come to them here.\pEveryone, drive these intruders away!$"
+	.string "Zinzolin: Pokémon are our king's\nfriends.\pWhile we're taking care of them, we\ncan't let any harm come to them here.\pEveryone, drive these intruders away!\p$"
 gBwText_201_3:
-	.string "Team Plasma: Understood,\nZinzolin of the Seven Sages!\pPut 'em up, 'cause here we come!$"
+	.string "Team Plasma: Understood,\nZinzolin of the Seven Sages!\pPut 'em up, 'cause here we come!\p$"
 gBwText_201_4:
-	.string "Cheren: {STR_VAR_1}!\nLet's each take care of one side!$"
+	.string "Cheren: {STR_VAR_1}!\nLet's each take care of one side!\p$"
 gBwText_201_5:
 	.string "Cheren: {STR_VAR_1}, you take\ncare of those guys over there!$"
 gBwText_201_6:
-	.string "Team Plasma: I'm one of the tougher\nmembers of Team Plasma here!$"
+	.string "Team Plasma: I'm one of the tougher\nmembers of Team Plasma here!\p$"
 gBwText_201_7:
 	.string "Team Plasma: How am I supposed to win\nwhen I'm shaking 'cause of the cold?$"
 gBwText_201_8:
-	.string "Team Plasma: S-s-so cold... How can I win\nwhen I'm shivering so hard?$"
+	.string "Team Plasma: S-s-so cold... How can I win\nwhen I'm shivering so hard?\p$"
 gBwText_201_9:
-	.string "Team Plasma: For this group, I'm pretty\nstrong. I hope you know that!$"
+	.string "Team Plasma: For this group, I'm pretty\nstrong. I hope you know that!\p$"
 gBwText_201_10:
 	.string "Team Plasma: In the middle of the night,\nwe gathered all the Pokémon we stole\lin front of the container, so we could\ltransport them all at the same time.\pThen Clay, that old guy, found us.\nWe had been captured!$"
 gBwText_201_11:
-	.string "Team Plasma: In the middle of the night,\nwe gathered all the Pokémon we stole\lin front of the container, so we could\ltransport them all at the same time.\pThen Clay, that old guy, found us.\nWe had been captured!$"
+	.string "Team Plasma: In the middle of the night,\nwe gathered all the Pokémon we stole\lin front of the container, so we could\ltransport them all at the same time.\pThen Clay, that old guy, found us.\nWe had been captured!\p$"
 gBwText_201_12:
-	.string "Team Plasma: In this group,\nI'm fairly strong, and that's a fact!$"
+	.string "Team Plasma: In this group,\nI'm fairly strong, and that's a fact!\p$"
 gBwText_201_13:
 	.string "Team Plasma: The Pokémon that work with\npeople may look like they're having fun,\lbut the truth is they're suffering.\pThere's no doubt about it!$"
 gBwText_201_14:
-	.string "Team Plasma: The Pokémon that work with\npeople may look like they're having fun,\lbut the truth is they're suffering.\pThere's no doubt about it!$"
+	.string "Team Plasma: The Pokémon that work with\npeople may look like they're having fun,\lbut the truth is they're suffering.\pThere's no doubt about it!\p$"
 gBwText_201_15:
-	.string "Team Plasma: In my own way, I'm a strong\npart of this Team Plasma group!$"
+	.string "Team Plasma: In my own way, I'm a strong\npart of this Team Plasma group!\p$"
 gBwText_201_16:
 	.string "Team Plasma: Hmm-mmm... I wonder why...\nI'm getting sleepy for some reason.$"
 gBwText_201_17:
-	.string "Team Plasma: I wonder why...\nI'm getting sleepy for some reason.$"
+	.string "Team Plasma: I wonder why...\nI'm getting sleepy for some reason.\p$"
 gBwText_201_18:
 	.string "$"
 gBwText_201_19:
@@ -15025,11 +15025,11 @@ gBwText_201_20:
 gBwText_201_21:
 	.string "Team Plasma: Achoo! Why did I end up\nhere when I'm allergic to the cold!$"
 gBwText_201_22:
-	.string "Clay: Well, I'll be!\pHidin' in a chilly old place like this...$"
+	.string "Clay: Well, I'll be!\pHidin' in a chilly old place like this...\p$"
 gBwText_201_23:
-	.string "You guys take these\nPokémon robbers!$"
+	.string "You guys take these\nPokémon robbers!\p$"
 gBwText_201_24:
-	.string "Worker: Roger!$"
+	.string "Worker: Roger!\p$"
 gBwText_201_25:
 	.string "Come on!$"
 gBwText_201_26:
@@ -15037,29 +15037,29 @@ gBwText_201_26:
 gBwText_201_27:
 	.string "Ugh!$"
 gBwText_201_28:
-	.string "Clay: You guys ain't so bad!\pYup, a promise is a promise.\nCome on an' challenge my Gym!$"
+	.string "Clay: You guys ain't so bad!\pYup, a promise is a promise.\nCome on an' challenge my Gym!\p$"
 gBwText_201_29:
-	.string "Cheren: Whatever...\nTeam Plasma's ideal...\pSeparating people and Pokémon...\pIt's exactly the same as not having\nPokémon in this world at all.\lThat bunch is a waste of oxygen.\p{STR_VAR_1}...\nIt's cold, so I'm getting out of here.$"
+	.string "Cheren: Whatever...\nTeam Plasma's ideal...\pSeparating people and Pokémon...\pIt's exactly the same as not having\nPokémon in this world at all.\lThat bunch is a waste of oxygen.\p{STR_VAR_1}...\nIt's cold, so I'm getting out of here.\p$"
 gBwText_201_30:
-	.string "Zinzolin: So, you returned?\nYou're an odd Trainer.\pAll right. I've got time enough\nto satisfy your curiosity.$"
+	.string "Zinzolin: So, you returned?\nYou're an odd Trainer.\pAll right. I've got time enough\nto satisfy your curiosity.\p$"
 gBwText_201_31:
-	.string "...Breathing.\nHaving a heart that beats.\pThat is simple existence and\nnothing more for a living being.\pThat may be the definition of living,\nbut I don't think that defines life.$"
+	.string "...Breathing.\nHaving a heart that beats.\pThat is simple existence and\nnothing more for a living being.\pThat may be the definition of living,\nbut I don't think that defines life.\p$"
 gBwText_201_32:
-	.string "The experiences of joy and suffering\nare a vital part of being alive.\pGhetsis gave me the sensation\nof being truly alive...\pWhat did he mean to accomplish?\nThat isn't what's important.$"
+	.string "The experiences of joy and suffering\nare a vital part of being alive.\pGhetsis gave me the sensation\nof being truly alive...\pWhat did he mean to accomplish?\nThat isn't what's important.\p$"
 gBwText_201_33:
-	.string "Right now, I'm shivering.\nI'm suffering, but I'm alive.$"
+	.string "Right now, I'm shivering.\nI'm suffering, but I'm alive.\p$"
 gBwText_201_34:
-	.string "Pokémon and people live by being\ntogether and relying on one another.\lThat might be how you feel.\pIf that's so, is it necessary to\nseparate people and Pokémon?\pBy talking to you, I've discovered that\nthere's much I need to think about...\pI wish I had more to give you in\nthanks... Here, take this.$"
+	.string "Pokémon and people live by being\ntogether and relying on one another.\lThat might be how you feel.\pIf that's so, is it necessary to\nseparate people and Pokémon?\pBy talking to you, I've discovered that\nthere's much I need to think about...\pI wish I had more to give you in\nthanks... Here, take this.\p$"
 gBwText_201_35:
-	.string "Zinzolin: My lord N said that he wanted\nto make Pokémon perfect...\pBut, even if the relationship between\nPokémon and people stayed as it now is,\lPokémon can aspire to perfection...$"
+	.string "Zinzolin: My lord N said that he wanted\nto make Pokémon perfect...\pBut, even if the relationship between\nPokémon and people stayed as it now is,\lPokémon can aspire to perfection...\p$"
 gBwText_201_36:
-	.string "Looker: Indeed! I am an officer of the\nInternational Police, and I demand to\lhear all you know about Team Plasma!$"
+	.string "Looker: Indeed! I am an officer of the\nInternational Police, and I demand to\lhear all you know about Team Plasma!\p$"
 gBwText_201_37:
-	.string "Zinzolin: It's too cold and I'm already\ntired of shivering in here.\pIf you'll give me some time to think,\nI'll tell you what I know.\lSo...take me with you.$"
+	.string "Zinzolin: It's too cold and I'm already\ntired of shivering in here.\pIf you'll give me some time to think,\nI'll tell you what I know.\lSo...take me with you.\p$"
 gBwText_201_38:
-	.string "Looker: Thanks many times over!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pThe thoughts they are contemplating,\nthe hopes they are anticipating,\lthese--these are what I want to know!\lUntil our next meeting!$"
+	.string "Looker: Thanks many times over!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pThe thoughts they are contemplating,\nthe hopes they are anticipating,\lthese--these are what I want to know!\lUntil our next meeting!\p$"
 gBwText_201_39:
-	.string "Looker: Thank you!\p{STR_VAR_1}, of something we must\nspeak.\pA report has reached my ears of\nsomeone far from here. Indeed, this\lsomeone has spotted a person like N and\la... dragon Pokémon.\pI plan to examine the exactitude\nof this information. \lI hope to see you again!$"
+	.string "Looker: Thank you!\p{STR_VAR_1}, of something we must\nspeak.\pA report has reached my ears of\nsomeone far from here. Indeed, this\lsomeone has spotted a person like N and\la... dragon Pokémon.\pI plan to examine the exactitude\nof this information. \lI hope to see you again!\p$"
 	.align 2
 	.global gBwTextTable_201
 gBwTextTable_201:
@@ -15109,17 +15109,17 @@ gBwTextCount_201:
 gBwText_202_0:
 	.string "Something that looks like a Pokémon\nnest is blocking the entrance.$"
 gBwText_202_1:
-	.string "Clay: Thanks fer waitin'.$"
+	.string "Clay: Thanks fer waitin'.\p$"
 gBwText_202_2:
-	.string "Looks like th' nest of an Electric-type\nPokémon called Galvantula.\pDon't know why there's a nest here, but\nif there are folks havin' problems, th'\lGym Leader's th' one ta fix it.$"
+	.string "Looks like th' nest of an Electric-type\nPokémon called Galvantula.\pDon't know why there's a nest here, but\nif there are folks havin' problems, th'\lGym Leader's th' one ta fix it.\p$"
 gBwText_202_3:
-	.string "Krokorok! Take it out!$"
+	.string "Krokorok! Take it out!\p$"
 gBwText_202_4:
-	.string "And this here TM's yours. It's my\nfavorite TM, so ya can teach it ta all of\lyer Pokémon!$"
+	.string "And this here TM's yours. It's my\nfavorite TM, so ya can teach it ta all of\lyer Pokémon!\p$"
 gBwText_202_5:
-	.string "It's called Bulldoze. This move does\ndamage and lowers the Speed of any\lPokémon it hits.\pSome Ground-type Pokémon move a little\nslower than ya'd like.\pIf ya use Bulldoze right, ya can cover\nthat weakness!$"
+	.string "It's called Bulldoze. This move does\ndamage and lowers the Speed of any\lPokémon it hits.\pSome Ground-type Pokémon move a little\nslower than ya'd like.\pIf ya use Bulldoze right, ya can cover\nthat weakness!\p$"
 gBwText_202_6:
-	.string "I don't know how good you really are,\nbut if ya think ya can go, go wherever,\land if ya think ya can do somethin',\lkeep doin' it.\pDo things how ya want!\nDecide yer own limits.$"
+	.string "I don't know how good you really are,\nbut if ya think ya can go, go wherever,\land if ya think ya can do somethin',\lkeep doin' it.\pDo things how ya want!\nDecide yer own limits.\p$"
 gBwText_202_7:
 	.string "Chargestone Cave\nA shocking experience!$"
 	.align 2
@@ -15137,33 +15137,33 @@ gBwTextTable_202:
 gBwTextCount_202:
 	.4byte 8
 gBwText_203_0:
-	.string "...\p...Come.$"
+	.string "...\p...Come.\p$"
 gBwText_203_1:
-	.string "...\pMy lord N, we brought the one\nyou wanted.$"
+	.string "...\pMy lord N, we brought the one\nyou wanted.\p$"
 gBwText_203_2:
-	.string "N: Ah, yes.\pThat was the Shadow Triad, just now.\nGhetsis enlisted them in Team Plasma.\pApparently, they were the ones who\nprepared the Galvantula nest\lat the cave entrance.$"
+	.string "N: Ah, yes.\pThat was the Shadow Triad, just now.\nGhetsis enlisted them in Team Plasma.\pApparently, they were the ones who\nprepared the Galvantula nest\lat the cave entrance.\p$"
 gBwText_203_3:
 	.string "N: Chargestone Cave...\nI like this place.\pFormulas express electricity and\nits connection to Pokémon...\pIf people did not exist,\nthis would be an ideal place.\pYou have been chosen, you know.\nDoes it surprise you I said that?$"
 gBwText_203_4:
-	.string "Of course.\nSuch news should be a surprise.$"
+	.string "Of course.\nSuch news should be a surprise.\p$"
 gBwText_203_5:
-	.string "Hmph.\pIf you don't understand what that\nmeans, it's not likely to surprise you.$"
+	.string "Hmph.\pIf you don't understand what that\nmeans, it's not likely to surprise you.\p$"
 gBwText_203_6:
-	.string "I told Ghetsis about you\nand your friends.\pAfter I did, he apparently used the\nShadow Triad to find out about you.\pCheren is pursuing the ideal of\nstrength.\pPoor Bianca has faced the sad truth\nthat not everyone can become stronger.\pAnd you are not swayed either way--\nmore of a neutral presence.\lWhich is apparently a good thing.\pTeam Plasma will be waiting for you\nahead.\pGhetsis wants to see what kind of\nPokémon Trainer you really are.$"
+	.string "I told Ghetsis about you\nand your friends.\pAfter I did, he apparently used the\nShadow Triad to find out about you.\pCheren is pursuing the ideal of\nstrength.\pPoor Bianca has faced the sad truth\nthat not everyone can become stronger.\pAnd you are not swayed either way--\nmore of a neutral presence.\lWhich is apparently a good thing.\pTeam Plasma will be waiting for you\nahead.\pGhetsis wants to see what kind of\nPokémon Trainer you really are.\p$"
 gBwText_203_7:
-	.string "Heeey!$"
+	.string "Heeey!\p$"
 gBwText_203_8:
-	.string "Guess what!$"
+	.string "Guess what!\p$"
 gBwText_203_9:
-	.string "Bianca: {STR_VAR_1}, did you know this?\pThe floating stones move\nwhen you touch them!$"
+	.string "Bianca: {STR_VAR_1}, did you know this?\pThe floating stones move\nwhen you touch them!\p$"
 gBwText_203_10:
-	.string "Right, Professor?$"
+	.string "Right, Professor?\p$"
 gBwText_203_11:
-	.string "Professor Juniper: Hi there!\nHow are you, {STR_VAR_1}?$"
+	.string "Professor Juniper: Hi there!\nHow are you, {STR_VAR_1}?\p$"
 gBwText_203_12:
-	.string "This place is always charged with\nlots of electricity that Pokémon like!\pThe electric charges react from one\nstone to another, and that's why\lsome of the stones are floating!\pBut not all of the stones can be\npushed.$"
+	.string "This place is always charged with\nlots of electricity that Pokémon like!\pThe electric charges react from one\nstone to another, and that's why\lsome of the stones are floating!\pBut not all of the stones can be\npushed.\p$"
 gBwText_203_13:
-	.string "My father asked me to research Klink,\nwhich is a Pokémon that looks like a\lgear, because I'm researching the\lorigins of Pokémon and the era they\lappeared.\pHe knows how to get what he wants from\npeople, but I was already interested in\lthis anyway, so it's a lot of fun!\pOh, yeah! {STR_VAR_1}, this is for you!$"
+	.string "My father asked me to research Klink,\nwhich is a Pokémon that looks like a\lgear, because I'm researching the\lorigins of Pokémon and the era they\lappeared.\pHe knows how to get what he wants from\npeople, but I was already interested in\lthis anyway, so it's a lot of fun!\pOh, yeah! {STR_VAR_1}, this is for you!\p$"
 gBwText_203_14:
 	.string "Professor Juniper: Giving that Lucky\nEgg to a Pokémon to hold increases the\lamount of Exp. Points received in\lbattle by a lot!\pHaving strong Pokémon will make\nit easier to fill your Pokédex pages!$"
 gBwText_203_15:
@@ -15171,11 +15171,11 @@ gBwText_203_15:
 gBwText_203_16:
 	.string "Bianca: I'm the professor's bodyguard!\pWell, that's probably not necessary,\nbut you have to protect important\lthings!$"
 gBwText_203_17:
-	.string "Professor Juniper: Hi there!\nDid you find something?\pI think we're just about\ndone collecting data.$"
+	.string "Professor Juniper: Hi there!\nDid you find something?\pI think we're just about\ndone collecting data.\p$"
 gBwText_203_18:
-	.string "This cave has been around since the\ndistant past, but...\pData to prove that Klink existed more\nthan a hundred years ago can't be\lfound.\pSo that must mean...\pKlink suddenly appeared a hundred\nyears ago!$"
+	.string "This cave has been around since the\ndistant past, but...\pData to prove that Klink existed more\nthan a hundred years ago can't be\lfound.\pSo that must mean...\pKlink suddenly appeared a hundred\nyears ago!\p$"
 gBwText_203_19:
-	.string "Where Pokémon came from\nand where they are going...\pIf we can learn that, I believe\nwe can get along even better!$"
+	.string "Where Pokémon came from\nand where they are going...\pIf we can learn that, I believe\nwe can get along even better!\p$"
 gBwText_203_20:
 	.string "Bianca: Know what, {STR_VAR_1}?\nPokémon are mysterious!\pI wonder why these amazing\nlittle guys stay by our sides.$"
 gBwText_203_21:
@@ -15183,39 +15183,39 @@ gBwText_203_21:
 gBwText_203_22:
 	.string "Bianca: I plan on staying here and\ncatching Pokémon! Traveling is about\lencounters, you know!$"
 gBwText_203_23:
-	.string "...\p...Come.$"
+	.string "...\p...Come.\p$"
 gBwText_203_24:
-	.string "...\pThere are stairs going down ahead.\nTeam Plasma is waiting for you there.$"
+	.string "...\pThere are stairs going down ahead.\nTeam Plasma is waiting for you there.\p$"
 gBwText_203_25:
 	.string "N: Many different values mix together,\nand the world becomes gray...\lThat is unforgivable!\pI will separate Pokémon and people, and\nblack and white will be clearly distinct!\pOnly then will Pokémon become\nperfect beings!\pYes, that is my dream!\nThat is the dream I must fulfill!\p{STR_VAR_1}, do you have a dream\nof your own?$"
 gBwText_203_26:
-	.string "You have a dream...\nThat's wonderful.\pI'll learn just what kind of dream\nyou have--in battle!$"
+	.string "You have a dream...\nThat's wonderful.\pI'll learn just what kind of dream\nyou have--in battle!\p$"
 gBwText_203_27:
-	.string "As if a person without a dream\ncould ever understand me!\pEh... I guess...\nI have to crush your will here!$"
+	.string "As if a person without a dream\ncould ever understand me!\pEh... I guess...\nI have to crush your will here!\p$"
 gBwText_203_28:
 	.string "$"
 gBwText_203_29:
-	.string "N: Tsk! Why?\pIs it impossible for me to win while\nfeeling bad about being a Trainer?\pAs if I could pursue the truth with\nsomething as meaningless as a battle!\pAs if that could make me worthy to\nbecome friends with the legendary\lPokémon!$"
+	.string "N: Tsk! Why?\pIs it impossible for me to win while\nfeeling bad about being a Trainer?\pAs if I could pursue the truth with\nsomething as meaningless as a battle!\pAs if that could make me worthy to\nbecome friends with the legendary\lPokémon!\p$"
 gBwText_203_30:
-	.string "N: Tsk! Why?\pIs it impossible for me to win while\nfeeling bad about being a Trainer?\pAs if I could pursue my ideals with\nsomething as meaningless as a battle!\pAs if that could make me worthy to\nbecome friends with the legendary\lPokémon!$"
+	.string "N: Tsk! Why?\pIs it impossible for me to win while\nfeeling bad about being a Trainer?\pAs if I could pursue my ideals with\nsomething as meaningless as a battle!\pAs if that could make me worthy to\nbecome friends with the legendary\lPokémon!\p$"
 gBwText_203_31:
-	.string "Bianca: {STR_VAR_1}!$"
+	.string "Bianca: {STR_VAR_1}!\p$"
 gBwText_203_32:
-	.string "Just a little further to Mistralton\nCity!$"
+	.string "Just a little further to Mistralton\nCity!\p$"
 gBwText_203_33:
-	.string "Professor Juniper: Bianca,\nyou have good ears.\pI can't believe you heard\n{STR_VAR_1}'s voice from that far away.\p{STR_VAR_1}, who is this Trainer?$"
+	.string "Professor Juniper: Bianca,\nyou have good ears.\pI can't believe you heard\n{STR_VAR_1}'s voice from that far away.\p{STR_VAR_1}, who is this Trainer?\p$"
 gBwText_203_34:
-	.string "N: Professor Juniper,\nwhat are you thinking?\pYou appear to have no qualms about the\nrelationship between Pokémon and\lpeople.\pYou put Pokémon into categories using\narbitrary rules and think you can\lunderstand them like that...\lThe very idea of a Pokédex revolts me.\pWhat do you have to say for yourself?$"
+	.string "N: Professor Juniper,\nwhat are you thinking?\pYou appear to have no qualms about the\nrelationship between Pokémon and\lpeople.\pYou put Pokémon into categories using\narbitrary rules and think you can\lunderstand them like that...\lThe very idea of a Pokédex revolts me.\pWhat do you have to say for yourself?\p$"
 gBwText_203_35:
-	.string "Professor Juniper: Oh, my.\nLooks like you're not my biggest fan.\pYour opinion is understandable.\nIt happens to be different from mine,\lwhich is equally understandable.\pHow about if all people get to decide\nfor themselves how to relate to\lPokémon?$"
+	.string "Professor Juniper: Oh, my.\nLooks like you're not my biggest fan.\pYour opinion is understandable.\nIt happens to be different from mine,\lwhich is equally understandable.\pHow about if all people get to decide\nfor themselves how to relate to\lPokémon?\p$"
 gBwText_203_36:
-	.string "N: You're saying I should just allow\npeople to think whatever they want and\ltreat Pokémon however they want,\lno matter whether the Pokémon suffer?\pI refuse to tolerate the existence\nof a world like that!$"
+	.string "N: You're saying I should just allow\npeople to think whatever they want and\ltreat Pokémon however they want,\lno matter whether the Pokémon suffer?\pI refuse to tolerate the existence\nof a world like that!\p$"
 gBwText_203_37:
-	.string "Professor Juniper: Well, I didn't expect\nhim to change his mind right away.\pBut I hope he'll spend a little time\ntrying to understand how others feel.$"
+	.string "Professor Juniper: Well, I didn't expect\nhim to change his mind right away.\pBut I hope he'll spend a little time\ntrying to understand how others feel.\p$"
 gBwText_203_38:
-	.string "Now, then... I think I'll go collect a\nlittle more data.\pFor Pokémon and people to get\nalong better, we need to take steps\lto learn more about them!$"
+	.string "Now, then... I think I'll go collect a\nlittle more data.\pFor Pokémon and people to get\nalong better, we need to take steps\lto learn more about them!\p$"
 gBwText_203_39:
-	.string "Bianca: Umm, {STR_VAR_1}!\pI'm gonna go with Professor Juniper\nnow 'cause I'm her bodyguard!$"
+	.string "Bianca: Umm, {STR_VAR_1}!\pI'm gonna go with Professor Juniper\nnow 'cause I'm her bodyguard!\p$"
 	.align 2
 	.global gBwTextTable_203
 gBwTextTable_203:
@@ -15263,13 +15263,13 @@ gBwTextTable_203:
 gBwTextCount_203:
 	.4byte 40
 gBwText_204_0:
-	.string "Hi! We're the Nugget brothers.\nI am the big brother.$"
+	.string "Hi! We're the Nugget brothers.\nI am the big brother.\p$"
 gBwText_204_1:
-	.string "And I am the little brother\nof the Nugget brothers!$"
+	.string "And I am the little brother\nof the Nugget brothers!\p$"
 gBwText_204_2:
-	.string "Glad you showed up!\nI want to give you this.$"
+	.string "Glad you showed up!\nI want to give you this.\p$"
 gBwText_204_3:
-	.string "I want to give you this, too.$"
+	.string "I want to give you this, too.\p$"
 gBwText_204_4:
 	.string "That's a Nugget!\pHow'd it get so golden without\ndeep-frying? Trade secret!$"
 gBwText_204_5:
@@ -15287,27 +15287,27 @@ gBwTextTable_204:
 gBwTextCount_204:
 	.4byte 6
 gBwText_205_0:
-	.string "Bronius: When I saw you in Castelia,\nI did not care about your existence.\pHere in the Chargestone Cave,\nGhetsis tested your ability...\pOnce more, we will test you to learn\nwhat it is you are.\pTeam Plasma, come out!$"
+	.string "Bronius: When I saw you in Castelia,\nI did not care about your existence.\pHere in the Chargestone Cave,\nGhetsis tested your ability...\pOnce more, we will test you to learn\nwhat it is you are.\pTeam Plasma, come out!\p$"
 gBwText_205_1:
-	.string "Team Plasma: Bronius of the Seven\nSages, I will bring this kid down!$"
+	.string "Team Plasma: Bronius of the Seven\nSages, I will bring this kid down!\p$"
 gBwText_205_2:
-	.string "Team Plasma: This kid is the real thing!$"
+	.string "Team Plasma: This kid is the real thing!\p$"
 gBwText_205_3:
-	.string "Team Plasma: Because of you,\nI'm now ex-Team Plasma.\pBeing an ex doesn't sound cool, does\nit? How are you going to make it up to\lme?$"
+	.string "Team Plasma: Because of you,\nI'm now ex-Team Plasma.\pBeing an ex doesn't sound cool, does\nit? How are you going to make it up to\lme?\p$"
 gBwText_205_4:
-	.string "Team Plasma: An ex-Team Plasma member\nbecomes an ordinary Pokémon Trainer...\lThis was that moment.$"
+	.string "Team Plasma: An ex-Team Plasma member\nbecomes an ordinary Pokémon Trainer...\lThis was that moment.\p$"
 gBwText_205_5:
-	.string "Bronius: The Pokémon of our Team Plasma\nare also fighting for their Trainers.\pIt was so obvious that I overlooked\nit... Thank you for reminding me of that.\pHere, I'd like you to take this.$"
+	.string "Bronius: The Pokémon of our Team Plasma\nare also fighting for their Trainers.\pIt was so obvious that I overlooked\nit... Thank you for reminding me of that.\pHere, I'd like you to take this.\p$"
 gBwText_205_6:
-	.string "Bronius: Pokémon do their best for\ntheir Trainers even when they are\linjured.\pI wonder whether my lord N understands\nwhat that means?$"
+	.string "Bronius: Pokémon do their best for\ntheir Trainers even when they are\linjured.\pI wonder whether my lord N understands\nwhat that means?\p$"
 gBwText_205_7:
-	.string "Looker: On the topic of Team Plasma...\pI am an officer of the\nInternational Police,\lso you would be wise\lto share all you know.$"
+	.string "Looker: On the topic of Team Plasma...\pI am an officer of the\nInternational Police,\lso you would be wise\lto share all you know.\p$"
 gBwText_205_8:
-	.string "Bronius: Those who left Team Plasma and\nare behaving with respect and\lunderstanding toward Pokémon...\pThem, please forgive!\nHowever, those who won't interact with\lPokémon in a kind and honest way...\lEven I will never forgive them!$"
+	.string "Bronius: Those who left Team Plasma and\nare behaving with respect and\lunderstanding toward Pokémon...\pThem, please forgive!\nHowever, those who won't interact with\lPokémon in a kind and honest way...\lEven I will never forgive them!\p$"
 gBwText_205_9:
-	.string "Looker: Truly, I thank you!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pTheir innermost thoughts,\ntheir uttermost hopes...\lThese I must and shall discover!\lOnce more, a brief farewell!$"
+	.string "Looker: Truly, I thank you!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pTheir innermost thoughts,\ntheir uttermost hopes...\lThese I must and shall discover!\lOnce more, a brief farewell!\p$"
 gBwText_205_10:
-	.string "Looker: Thank you!\p{STR_VAR_1}, there is something\nof which we must speak.\pA report has been received. By me.\nFar from here, a sighting occurred of a\lperson like N and--a dragon Pokémon.\pI must instantly go to confirm the\ncomplete confirmation of this report.\lI will see you again, and soon!$"
+	.string "Looker: Thank you!\p{STR_VAR_1}, there is something\nof which we must speak.\pA report has been received. By me.\nFar from here, a sighting occurred of a\lperson like N and--a dragon Pokémon.\pI must instantly go to confirm the\ncomplete confirmation of this report.\lI will see you again, and soon!\p$"
 	.align 2
 	.global gBwTextTable_205
 gBwTextTable_205:
@@ -15326,25 +15326,25 @@ gBwTextTable_205:
 gBwTextCount_205:
 	.4byte 11
 gBwText_206_0:
-	.string "Cheren: {STR_VAR_1}!\pSince we both hold the Jet Badge now,\nlet's see which of us is stronger!$"
+	.string "Cheren: {STR_VAR_1}!\pSince we both hold the Jet Badge now,\nlet's see which of us is stronger!\p$"
 gBwText_206_1:
-	.string "Alder: That was a fine Pokémon battle!\pI'm happy to see you are both growing\nas Trainers!$"
+	.string "Alder: That was a fine Pokémon battle!\pI'm happy to see you are both growing\nas Trainers!\p$"
 gBwText_206_2:
-	.string "Cheren: If it isn't the Champion, Alder.\nI'm weak, so I lost!\p...And, honestly, it bothers me when you\ncall it a fine battle despite that.$"
+	.string "Cheren: If it isn't the Champion, Alder.\nI'm weak, so I lost!\p...And, honestly, it bothers me when you\ncall it a fine battle despite that.\p$"
 gBwText_206_3:
-	.string "Alder: Oh, honestly, Cheren.\pJust accept the compliment without the\nstinging remark.\pI've asked you this before, but what do\nyou plan to do after becoming strong?$"
+	.string "Alder: Oh, honestly, Cheren.\pJust accept the compliment without the\nstinging remark.\pI've asked you this before, but what do\nyou plan to do after becoming strong?\p$"
 gBwText_206_4:
-	.string "Cheren: If I get strong and become a\nChampion, that will be the reason for\lmy existence.\lI want to prove that I'm really living.$"
+	.string "Cheren: If I get strong and become a\nChampion, that will be the reason for\lmy existence.\lI want to prove that I'm really living.\p$"
 gBwText_206_5:
-	.string "Alder: Hmmm...\nYou remind me of Marshal.\pOf course, having something you want\nto become is important.\pBut what is even more important is\nwhat you do with your newfound power.\pAnyway, take this!$"
+	.string "Alder: Hmmm...\nYou remind me of Marshal.\pOf course, having something you want\nto become is important.\pBut what is even more important is\nwhat you do with your newfound power.\pAnyway, take this!\p$"
 gBwText_206_6:
-	.string "Here--you, too.$"
+	.string "Here--you, too.\p$"
 gBwText_206_7:
-	.string "Alder: If you use the move Surf, you can\ntravel over water.\pI shall see you again, young Trainers.\pDon't forget about the needs of the\nPokémon at your side!$"
+	.string "Alder: If you use the move Surf, you can\ntravel over water.\pI shall see you again, young Trainers.\pDon't forget about the needs of the\nPokémon at your side!\p$"
 gBwText_206_8:
-	.string "Cheren: What I do with my power...\pI don't know that answer yet. First, I\nwant to become a strong Trainer so\leveryone will acknowledge that power!$"
+	.string "Cheren: What I do with my power...\pI don't know that answer yet. First, I\nwant to become a strong Trainer so\leveryone will acknowledge that power!\p$"
 gBwText_206_9:
-	.string "{STR_VAR_1}...\nNext time, I will win!$"
+	.string "{STR_VAR_1}...\nNext time, I will win!\p$"
 gBwText_206_10:
 	.string "You are {STR_VAR_1}, aren't you?\pAre you surprised that I know?\nClay told me.\pUh-oh! To go inside Twist Mountain,\nyou need to have a Gym Badge from the\lMistralton Gym!\pThe wild Pokémon here are tougher, and\nwe want to be sure you're ready!$"
 gBwText_206_11:
@@ -15386,19 +15386,19 @@ gBwTextTable_207:
 gBwTextCount_207:
 	.4byte 4
 gBwText_208_0:
-	.string "Cheren: Oh... {STR_VAR_1}!$"
+	.string "Cheren: Oh... {STR_VAR_1}!\p$"
 gBwText_208_1:
-	.string "Clay: What a surprise. Seein' ya here\nwhile I was inspectin' Twist Mountain.\pTh' two of ya seem a bit more rugged\nthan the last time I saw ya.\pA li'l bit, anyway...$"
+	.string "Clay: What a surprise. Seein' ya here\nwhile I was inspectin' Twist Mountain.\pTh' two of ya seem a bit more rugged\nthan the last time I saw ya.\pA li'l bit, anyway...\p$"
 gBwText_208_2:
-	.string "Cheren: Is that so.$"
+	.string "Cheren: Is that so.\p$"
 gBwText_208_3:
-	.string "Clay: By th' by... You folks seen that\nTeam Plasma crowd lately?\pAfter all the trouble, we Gym Leaders\nmet up and had a chat.\pBut we've got no clue where they are.\nIt's like they're hidin' under a rock.\pWell, not much to do but wait for 'em\nto move.\pAnyhow, this's none o' yer concern.\pSquirts like the two of ya should just\nenjoy travelin' with yer Pokémon.$"
+	.string "Clay: By th' by... You folks seen that\nTeam Plasma crowd lately?\pAfter all the trouble, we Gym Leaders\nmet up and had a chat.\pBut we've got no clue where they are.\nIt's like they're hidin' under a rock.\pWell, not much to do but wait for 'em\nto move.\pAnyhow, this's none o' yer concern.\pSquirts like the two of ya should just\nenjoy travelin' with yer Pokémon.\p$"
 gBwText_208_4:
-	.string "Twist Mountain's a fine place\nto explore!\pYou'll have some fun if you just leave\nthis here path...\pWeeell... Better ya just see it yerself,\n'stead o' listenin' to me yammer.$"
+	.string "Twist Mountain's a fine place\nto explore!\pYou'll have some fun if you just leave\nthis here path...\pWeeell... Better ya just see it yerself,\n'stead o' listenin' to me yammer.\p$"
 gBwText_208_5:
-	.string "Be seein' ya, sprouts!\pFeel free to train yerselves on my\nmountain fer as long's ya like.$"
+	.string "Be seein' ya, sprouts!\pFeel free to train yerselves on my\nmountain fer as long's ya like.\p$"
 gBwText_208_6:
-	.string "Cheren: I thought he was going to get\nus involved in all that bother again, so\lI was bracing myself before I knew it.\pI'm going in first, but I'll be seeing\nyou.$"
+	.string "Cheren: I thought he was going to get\nus involved in all that bother again, so\lI was bracing myself before I knew it.\pI'm going in first, but I'll be seeing\nyou.\p$"
 	.align 2
 	.global gBwTextTable_208
 gBwTextTable_208:
@@ -15422,25 +15422,25 @@ gBwTextTable_209:
 gBwTextCount_209:
 	.4byte 1
 gBwText_210_0:
-	.string "Team Plasma: Huh. Pretty strong...\pBut you're only strong because you\nTrainers are controlling Pokémon!$"
+	.string "Team Plasma: Huh. Pretty strong...\pBut you're only strong because you\nTrainers are controlling Pokémon!\p$"
 gBwText_210_1:
-	.string "Cheren: So if you want to set\nPokémon free...\pIf that's what you want, you should\nstart with your own.\pBut taking people's Pokémon by force\nis not right.\pThat is not real strength!$"
+	.string "Cheren: So if you want to set\nPokémon free...\pIf that's what you want, you should\nstart with your own.\pBut taking people's Pokémon by force\nis not right.\pThat is not real strength!\p$"
 gBwText_210_2:
-	.string "Team Plasma: Hey, there you are!\pWe found that thing we were looking for.\nWe should head for the tower now!$"
+	.string "Team Plasma: Hey, there you are!\pWe found that thing we were looking for.\nWe should head for the tower now!\p$"
 gBwText_210_3:
-	.string "Get this! Team Plasma has obtained\nthe power to change this world\land end people's control over Pokémon.$"
+	.string "Get this! Team Plasma has obtained\nthe power to change this world\land end people's control over Pokémon.\p$"
 gBwText_210_4:
-	.string "Team Plasma: That's right!\pWe must use force in order to right\nthe wrongs of the world.\pNow, let's gather around our king.\nOur lord N!$"
+	.string "Team Plasma: That's right!\pWe must use force in order to right\nthe wrongs of the world.\pNow, let's gather around our king.\nOur lord N!\p$"
 gBwText_210_5:
-	.string "Cheren: Those guys... I don't know what\nthey've found, but they go the extra\lmile to gain power and cause trouble.\lWhat a bothersome bunch...$"
+	.string "Cheren: Those guys... I don't know what\nthey've found, but they go the extra\lmile to gain power and cause trouble.\lWhat a bothersome bunch...\p$"
 gBwText_210_6:
-	.string "{STR_VAR_1}... I'm going to stay here\nfor a while.\pI want to think a little bit about what\nthe Champion asked me...\pWhat do I want to do with my power\nafter I get strong?\pAnd why do I want to be strong in the\nfirst place?$"
+	.string "{STR_VAR_1}... I'm going to stay here\nfor a while.\pI want to think a little bit about what\nthe Champion asked me...\pWhat do I want to do with my power\nafter I get strong?\pAnd why do I want to be strong in the\nfirst place?\p$"
 gBwText_210_7:
 	.string "{STR_VAR_1}... I'm going to stay here\nfor a while.\pI want to think a little bit about what\nthe Champion asked me...\pWhat do I want to do with my power\nafter I get strong?\pAnd why do I want to be strong in the\nfirst place?$"
 gBwText_210_8:
 	.string "If you look for something in an empty\nplace like this, you can discover\lthings!$"
 gBwText_210_9:
-	.string "If you look for something in an empty\nplace like this, you can discover\lthings!\pLike this Fossil I just found! Take\nthis!$"
+	.string "If you look for something in an empty\nplace like this, you can discover\lthings!\pLike this Fossil I just found! Take\nthis!\p$"
 gBwText_210_10:
 	.string "If you come again tomorrow, you might\nbe able to find a Fossil of your own. So\lcome on out and play if ya want!$"
 	.align 2
@@ -15483,33 +15483,33 @@ gBwText_213_0:
 gBwText_213_1:
 	.string "Cedric: That building serenely towering\nover everything is Dragonspiral Tower.\pFrom far in the past, before Unova was\nfounded, it still stands tall today.\pOn the top floor, so it's been told,\nthe legendary Pokémon is waiting for\la person pursuing ideals to appear.$"
 gBwText_213_2:
-	.string "Bianca: Hey, {STR_VAR_1}!$"
+	.string "Bianca: Hey, {STR_VAR_1}!\p$"
 gBwText_213_3:
-	.string "Cedric: Oh, {STR_VAR_1}!\pAnd you must be Bianca.\pI'm the other Professor Juniper.\pThe Professor Juniper who gave you\nthe Pokédex is my daughter.$"
+	.string "Cedric: Oh, {STR_VAR_1}!\pAnd you must be Bianca.\pI'm the other Professor Juniper.\pThe Professor Juniper who gave you\nthe Pokédex is my daughter.\p$"
 gBwText_213_4:
-	.string "Bianca: Nice to meet you, professor!\pThanks to Professor Juniper,\nI got to go on a journey and start\lfiguring out possibilities for my life.\pI'm very, very grateful to her!$"
+	.string "Bianca: Nice to meet you, professor!\pThanks to Professor Juniper,\nI got to go on a journey and start\lfiguring out possibilities for my life.\pI'm very, very grateful to her!\p$"
 gBwText_213_5:
-	.string "Cedric: Is that right? Grand, grand.\nActually, we should chat later.\p{STR_VAR_1}, Bianca,\nhere's the situation.\pSome members of Team Plasma--quite\na large group--broke through the\ltower wall and went inside.\pBrycen and that young man--\nI believe his name is Cheren--\lthe two of them went after\lTeam Plasma, but...$"
+	.string "Cedric: Is that right? Grand, grand.\nActually, we should chat later.\p{STR_VAR_1}, Bianca,\nhere's the situation.\pSome members of Team Plasma--quite\na large group--broke through the\ltower wall and went inside.\pBrycen and that young man--\nI believe his name is Cheren--\lthe two of them went after\lTeam Plasma, but...\p$"
 gBwText_213_6:
-	.string "Bianca: Professor, what's the\nDragonspiral Tower?$"
+	.string "Bianca: Professor, what's the\nDragonspiral Tower?\p$"
 gBwText_213_7:
-	.string "Cedric: Ha! I guess you would be\ncurious. Well, I'll explain briefly.\pDragonspiral Tower has stood tall since\nlong before Unova was founded.\pOn the top floor, the legendary\nDragon-type Pokémon waits for\la person seeking truth to appear...\pThat's what is said.$"
+	.string "Cedric: Ha! I guess you would be\ncurious. Well, I'll explain briefly.\pDragonspiral Tower has stood tall since\nlong before Unova was founded.\pOn the top floor, the legendary\nDragon-type Pokémon waits for\la person seeking truth to appear...\pThat's what is said.\p$"
 gBwText_213_8:
-	.string "Cedric: Ha! I guess you would be\ncurious. Well, I'll explain briefly.\pDragonspiral Tower has stood tall since\nlong before Unova was founded.\pOn the top floor, the legendary\nDragon-type Pokémon waits for\la person pursuing ideals to appear...\pThat's what is said.$"
+	.string "Cedric: Ha! I guess you would be\ncurious. Well, I'll explain briefly.\pDragonspiral Tower has stood tall since\nlong before Unova was founded.\pOn the top floor, the legendary\nDragon-type Pokémon waits for\la person pursuing ideals to appear...\pThat's what is said.\p$"
 gBwText_213_9:
-	.string "Are you going to go after Team Plasma\nlike your friend did?\pIt's admirable of you to join the fight\nagainst Team Plasma, but it's risky,\ltoo.$"
+	.string "Are you going to go after Team Plasma\nlike your friend did?\pIt's admirable of you to join the fight\nagainst Team Plasma, but it's risky,\ltoo.\p$"
 gBwText_213_10:
-	.string "Bianca: Don't worry!\p{STR_VAR_1} and Cheren are both\nreally, really strong, and they've\lbeaten Team Plasma before.\pBut...I'm not all that strong, actually.\nI admit it. I'm not very strong, so\lI was thinking...\pIt would be nice if, maybe, I could...\nStay here and be your bodyguard?$"
+	.string "Bianca: Don't worry!\p{STR_VAR_1} and Cheren are both\nreally, really strong, and they've\lbeaten Team Plasma before.\pBut...I'm not all that strong, actually.\nI admit it. I'm not very strong, so\lI was thinking...\pIt would be nice if, maybe, I could...\nStay here and be your bodyguard?\p$"
 gBwText_213_11:
-	.string "Cedric: Why, thank you!\nThat makes me feel much safer!\pWell, {STR_VAR_1}!\nIt's up to you! Climb the tower!$"
+	.string "Cedric: Why, thank you!\nThat makes me feel much safer!\pWell, {STR_VAR_1}!\nIt's up to you! Climb the tower!\p$"
 gBwText_213_12:
 	.string "$"
 gBwText_213_13:
 	.string "$"
 gBwText_213_14:
-	.string "This is all I can give you,\nbut it might help you rest!$"
+	.string "This is all I can give you,\nbut it might help you rest!\p$"
 gBwText_213_15:
-	.string "Cedric: Still...\nWhat could Team Plasma be after?$"
+	.string "Cedric: Still...\nWhat could Team Plasma be after?\p$"
 gBwText_213_16:
 	.string "Cedric: Still...\nWhat could Team Plasma be after?$"
 gBwText_213_17:
@@ -15537,39 +15537,39 @@ gBwText_213_27:
 gBwText_213_28:
 	.string "$"
 gBwText_213_29:
-	.string "Cedric: Astounding...\pI never would have imagined the\nlegendary Dragon-type Pokémon would\lreturn now...$"
+	.string "Cedric: Astounding...\pI never would have imagined the\nlegendary Dragon-type Pokémon would\lreturn now...\p$"
 gBwText_213_30:
-	.string "Cheren: That guy called N...\pTeam Plasma's boss apparently\nreawakened the legendary Pokémon.\pHe told {STR_VAR_1} to look for the\nother legendary Pokémon, then flew\laway...$"
+	.string "Cheren: That guy called N...\pTeam Plasma's boss apparently\nreawakened the legendary Pokémon.\pHe told {STR_VAR_1} to look for the\nother legendary Pokémon, then flew\laway...\p$"
 gBwText_213_31:
-	.string "Bianca: Huh?\pThere are two legendary\nDragon-type Pokémon?$"
+	.string "Bianca: Huh?\pThere are two legendary\nDragon-type Pokémon?\p$"
 gBwText_213_32:
-	.string "???: Yes! Yes, there are!$"
+	.string "???: Yes! Yes, there are!\p$"
 gBwText_213_33:
-	.string "Cedric: Why, if it isn't Alder!\nIt's been a while! Have you been well?$"
+	.string "Cedric: Why, if it isn't Alder!\nIt's been a while! Have you been well?\p$"
 gBwText_213_34:
 	.string "$"
 gBwText_213_35:
-	.string "Alder: No time for chitchat!\pThat fearsome column of fire that\nshot from the tower...\pThat Pokémon has the power to\ndestroy the world!\pIf it's on Team Plasma's side, and\nTeam Plasma tells everyone\lto release their Pokémon...\pNo matter whether it comes from fear\nor admiration...\pThe world can't help but change.\pIt will become a world where we are\nseparated from Pokémon...$"
+	.string "Alder: No time for chitchat!\pThat fearsome column of fire that\nshot from the tower...\pThat Pokémon has the power to\ndestroy the world!\pIf it's on Team Plasma's side, and\nTeam Plasma tells everyone\lto release their Pokémon...\pNo matter whether it comes from fear\nor admiration...\pThe world can't help but change.\pIt will become a world where we are\nseparated from Pokémon...\p$"
 gBwText_213_36:
-	.string "Alder: No time for chitchat!\pThose violent flashes of lightning\nthat shot from the tower...\pThat Pokémon has the power to\ndestroy the world!\pIf it's on Team Plasma's side, and\nTeam Plasma tells everyone\lto release their Pokémon...\pNo matter whether it comes from fear\nor admiration...\pThe world can't help but change.\pIt will become a world where we are\nseparated from Pokémon...$"
+	.string "Alder: No time for chitchat!\pThose violent flashes of lightning\nthat shot from the tower...\pThat Pokémon has the power to\ndestroy the world!\pIf it's on Team Plasma's side, and\nTeam Plasma tells everyone\lto release their Pokémon...\pNo matter whether it comes from fear\nor admiration...\pThe world can't help but change.\pIt will become a world where we are\nseparated from Pokémon...\p$"
 gBwText_213_37:
-	.string "Cedric: Right...\pMoreover, the boss of Team Plasma,\nN, who reawakened Reshiram,\lapparently said to look for the\lother Pokémon, Zekrom.$"
+	.string "Cedric: Right...\pMoreover, the boss of Team Plasma,\nN, who reawakened Reshiram,\lapparently said to look for the\lother Pokémon, Zekrom.\p$"
 gBwText_213_38:
-	.string "Cedric: Right...\pMoreover, the boss of Team Plasma,\nN, who reawakened Zekrom,\lapparently said to look for the\lother Pokémon, Reshiram.$"
+	.string "Cedric: Right...\pMoreover, the boss of Team Plasma,\nN, who reawakened Zekrom,\lapparently said to look for the\lother Pokémon, Reshiram.\p$"
 gBwText_213_39:
-	.string "Alder: If I remember the myth,\nReshiram's fiery breath, along with the\lother Pokémon, devastated ancient\lUnova in an instant.\pEven knowing that, N is still\nwanting to awaken the other?!$"
+	.string "Alder: If I remember the myth,\nReshiram's fiery breath, along with the\lother Pokémon, devastated ancient\lUnova in an instant.\pEven knowing that, N is still\nwanting to awaken the other?!\p$"
 gBwText_213_40:
-	.string "Alder: If I remember the myth, Zekrom's\npowerful electricity, along with the\lother Pokémon, devastated ancient\lUnova in an instant.\pEven knowing that, N is still\nwanting to awaken the other?!$"
+	.string "Alder: If I remember the myth, Zekrom's\npowerful electricity, along with the\lother Pokémon, devastated ancient\lUnova in an instant.\pEven knowing that, N is still\nwanting to awaken the other?!\p$"
 gBwText_213_41:
-	.string "Bianca: H-huh?!\pIsn't it dangerous to bring back\na Pokémon that powerful?$"
+	.string "Bianca: H-huh?!\pIsn't it dangerous to bring back\na Pokémon that powerful?\p$"
 gBwText_213_42:
-	.string "Alder: Miss, you are a very kind person.\pStill, I don't know if other Pokémon\nwill be able to stand up to it.\pBecause, no matter what,\nit is a legendary being...\pI don't like the idea of taking orders\nfrom N, but searching for the dragon--\lthe stone--might not be a bad plan.\pWe certainly can't let Team Plasma\nreawaken both of them!\pSince I've traveled all over Unova,\nI have an idea of where it might be.\pLet's head to the Relic Castle.\n{STR_VAR_1}, everyone, I'm going!$"
+	.string "Alder: Miss, you are a very kind person.\pStill, I don't know if other Pokémon\nwill be able to stand up to it.\pBecause, no matter what,\nit is a legendary being...\pI don't like the idea of taking orders\nfrom N, but searching for the dragon--\lthe stone--might not be a bad plan.\pWe certainly can't let Team Plasma\nreawaken both of them!\pSince I've traveled all over Unova,\nI have an idea of where it might be.\pLet's head to the Relic Castle.\n{STR_VAR_1}, everyone, I'm going!\p$"
 gBwText_213_43:
-	.string "Cedric: I see. We'll leave that to you.\pI'm going to investigate inside the\ntower. Hopefully, I'll find something.$"
+	.string "Cedric: I see. We'll leave that to you.\pI'm going to investigate inside the\ntower. Hopefully, I'll find something.\p$"
 gBwText_213_44:
-	.string "Brycen: Then, I will go with you.$"
+	.string "Brycen: Then, I will go with you.\p$"
 gBwText_213_45:
-	.string "Cheren: I think I understand better\nnow.\pBeing able to do something for\nPokémon-- for somebody at a time like\lthis--is strength... I'm sure of it.\pAnd my strength is something that is\ngiven to me by Pokémon.\pOK, Champion, let's hurry!$"
+	.string "Cheren: I think I understand better\nnow.\pBeing able to do something for\nPokémon-- for somebody at a time like\lthis--is strength... I'm sure of it.\pAnd my strength is something that is\ngiven to me by Pokémon.\pOK, Champion, let's hurry!\p$"
 gBwText_213_46:
 	.string "Bianca: {STR_VAR_1},\nthis has turned into a big deal.\pSo confusing... I dunno what to do...\pAre you gonna go to the\nRelic Castle, {STR_VAR_1}?\pPast Route 4, in the Desert Resort... I\nhear that's where the Relic Castle is...$"
 gBwText_213_47:
@@ -15656,9 +15656,9 @@ gBwTextTable_215:
 gBwTextCount_215:
 	.4byte 4
 gBwText_216_0:
-	.string "Cheren: {STR_VAR_1}!$"
+	.string "Cheren: {STR_VAR_1}!\p$"
 gBwText_216_1:
-	.string "You can walk on the fallen columns, too.\pI'm going after Team Plasma!$"
+	.string "You can walk on the fallen columns, too.\pI'm going after Team Plasma!\p$"
 	.align 2
 	.global gBwTextTable_216
 gBwTextTable_216:
@@ -15677,11 +15677,11 @@ gBwTextTable_217:
 gBwTextCount_217:
 	.4byte 1
 gBwText_218_0:
-	.string "Brycen: {STR_VAR_1}!\nWe'll hold them here!\pYou go on ahead!$"
+	.string "Brycen: {STR_VAR_1}!\nWe'll hold them here!\pYou go on ahead!\p$"
 gBwText_218_1:
 	.string "Brycen: I'm fine, but there's no time!$"
 gBwText_218_2:
-	.string "Cheren: This is nothing! But there sure\nare a lot of them...\pOh, what a complete bother!$"
+	.string "Cheren: This is nothing! But there sure\nare a lot of them...\pOh, what a complete bother!\p$"
 gBwText_218_3:
 	.string "Cheren: Why do you make that\nextra push?\pWhat is the source of that strength?$"
 gBwText_218_4:
@@ -15734,35 +15734,35 @@ gBwText_220_1:
 gBwText_220_2:
 	.string "It sounds like something is on a\nrampage at the top of the tower!$"
 gBwText_220_3:
-	.string "Giallo: It's finally time.\nOur lord N will become the hero!$"
+	.string "Giallo: It's finally time.\nOur lord N will become the hero!\p$"
 gBwText_220_4:
-	.string "What?!\nSomeone made it clear up here?!\pNow! Stop that Trainer!\nFor our lord N!$"
+	.string "What?!\nSomeone made it clear up here?!\pNow! Stop that Trainer!\nFor our lord N!\p$"
 gBwText_220_5:
-	.string "Giallo: Everyone who isn't Team Plasma\nis an enemy!\lUse all your powers to take them out!$"
+	.string "Giallo: Everyone who isn't Team Plasma\nis an enemy!\lUse all your powers to take them out!\p$"
 gBwText_220_6:
 	.string "Giallo: The hero will open up the\nway to a new world!\pWhich means you Trainers can all\nprepare to lose your Pokémon!$"
 gBwText_220_7:
-	.string "Team Plasma: No one can interfere\nwith Unova's new dawn!$"
+	.string "Team Plasma: No one can interfere\nwith Unova's new dawn!\p$"
 gBwText_220_8:
-	.string "Team Plasma: Sheesh...\nLosing to a kid...\pBut Team Plasma is\nmore than one person!$"
+	.string "Team Plasma: Sheesh...\nLosing to a kid...\pBut Team Plasma is\nmore than one person!\p$"
 gBwText_220_9:
 	.string "Team Plasma: Sheesh...\nLosing to a kid...\pBut Team Plasma is\nmore than one person!$"
 gBwText_220_10:
-	.string "Team Plasma: Our dream is about\nto come true!\pNo one will be able to stop us!$"
+	.string "Team Plasma: Our dream is about\nto come true!\pNo one will be able to stop us!\p$"
 gBwText_220_11:
-	.string "Team Plasma: You may have stopped me,\nbut my teammate will stop you here!$"
+	.string "Team Plasma: You may have stopped me,\nbut my teammate will stop you here!\p$"
 gBwText_220_12:
 	.string "Team Plasma: So your Pokémon have\ngotten used to being your weapons...$"
 gBwText_220_13:
-	.string "Team Plasma: Here I come!\nPlasmaaaa!!$"
+	.string "Team Plasma: Here I come!\nPlasmaaaa!!\p$"
 gBwText_220_14:
-	.string "Team Plasma: Our king will create\na new world.$"
+	.string "Team Plasma: Our king will create\na new world.\p$"
 gBwText_220_15:
 	.string "Team Plasma: Our king will create\na new world.$"
 gBwText_220_16:
-	.string "Team Plasma: Bring it on!\nCan you take on four in a row?$"
+	.string "Team Plasma: Bring it on!\nCan you take on four in a row?\p$"
 gBwText_220_17:
-	.string "Team Plasma: I don't understand...\nWhy do you keep trying so hard?\pW-well, we'll let you through for now!$"
+	.string "Team Plasma: I don't understand...\nWhy do you keep trying so hard?\pW-well, we'll let you through for now!\p$"
 gBwText_220_18:
 	.string "Team Plasma: I don't understand...\nWhy do you keep trying so hard?$"
 	.align 2
@@ -15791,29 +15791,29 @@ gBwTextTable_220:
 gBwTextCount_220:
 	.4byte 19
 gBwText_221_0:
-	.string "N: What do you think, {STR_VAR_1}?\pHow do you like the beautiful form of\nthe Pokémon who appears before and\lfights beside the hero that will lead\lthe way to a new world?$"
+	.string "N: What do you think, {STR_VAR_1}?\pHow do you like the beautiful form of\nthe Pokémon who appears before and\lfights beside the hero that will lead\lthe way to a new world?\p$"
 gBwText_221_1:
-	.string "N: What do you think, {STR_VAR_1}?\pHow do you like the powerful form of the\nPokémon who appears before and fights\lbeside the hero that will lead the way\lto a new world?$"
+	.string "N: What do you think, {STR_VAR_1}?\pHow do you like the powerful form of the\nPokémon who appears before and fights\lbeside the hero that will lead the way\lto a new world?\p$"
 gBwText_221_2:
-	.string "Now, Reshiram and I will head to the\nPokémon League and defeat the\lChampion!\pThis will be the last of the Pokémon\nbattles that hurt Pokémon so.\pA world for Pokémon alone...\nIt's finally going to be a reality.$"
+	.string "Now, Reshiram and I will head to the\nPokémon League and defeat the\lChampion!\pThis will be the last of the Pokémon\nbattles that hurt Pokémon so.\pA world for Pokémon alone...\nIt's finally going to be a reality.\p$"
 gBwText_221_3:
-	.string "Now, Zekrom and I will head to the\nPokémon League and defeat the\lChampion!\pThis will be the last of the Pokémon\nbattles that hurt Pokémon so.\pA world for Pokémon alone...\nIt's finally going to be a reality.$"
+	.string "Now, Zekrom and I will head to the\nPokémon League and defeat the\lChampion!\pThis will be the last of the Pokémon\nbattles that hurt Pokémon so.\pA world for Pokémon alone...\nIt's finally going to be a reality.\p$"
 gBwText_221_4:
-	.string "If you want to stop me, you must become\na hero as well!\pThat's right! When Reshiram's\ncounterpart, Zekrom, recognizes you, we\lwill finally be even, and then you can\ltry to stop us!$"
+	.string "If you want to stop me, you must become\na hero as well!\pThat's right! When Reshiram's\ncounterpart, Zekrom, recognizes you, we\lwill finally be even, and then you can\ltry to stop us!\p$"
 gBwText_221_5:
-	.string "If you want to stop me, you must become\na hero as well!\pThat's right! When Zekrom's\ncounterpart, Reshiram, recognizes you,\lwe will finally be even, and then you can\ltry to stop us!$"
+	.string "If you want to stop me, you must become\na hero as well!\pThat's right! When Zekrom's\ncounterpart, Reshiram, recognizes you,\lwe will finally be even, and then you can\ltry to stop us!\p$"
 gBwText_221_6:
-	.string "Well, what will you do?\pMy prediction... If the future that I\nsee is true, you will meet Zekrom.\pThe Pokémon with you believe in you so\nstrongly... Will you be the one\lwho interferes with my formula\lfor changing the world?\pIf you want to protect the bonds\nbetween Pokémon and people, you must\lsearch for Zekrom!\pI'm sure it is waiting for you in the\nform of the Dark Stone.$"
+	.string "Well, what will you do?\pMy prediction... If the future that I\nsee is true, you will meet Zekrom.\pThe Pokémon with you believe in you so\nstrongly... Will you be the one\lwho interferes with my formula\lfor changing the world?\pIf you want to protect the bonds\nbetween Pokémon and people, you must\lsearch for Zekrom!\pI'm sure it is waiting for you in the\nform of the Dark Stone.\p$"
 gBwText_221_7:
-	.string "Well, what will you do?\pMy prediction... If the future that I\nsee is true, you will meet Reshiram.\pThe Pokémon with you believe in you so\nstrongly... Will you be the one\lwho interferes with my formula\lfor changing the world?\pIf you want to protect the bonds\nbetween Pokémon and people, you must\lsearch for Reshiram!\pI'm sure it is waiting for you in the\nform of the Light Stone.$"
+	.string "Well, what will you do?\pMy prediction... If the future that I\nsee is true, you will meet Reshiram.\pThe Pokémon with you believe in you so\nstrongly... Will you be the one\lwho interferes with my formula\lfor changing the world?\pIf you want to protect the bonds\nbetween Pokémon and people, you must\lsearch for Reshiram!\pI'm sure it is waiting for you in the\nform of the Light Stone.\p$"
 gBwText_221_8:
-	.string "Cheren: {STR_VAR_1}, did you see what\nflew off just now?$"
+	.string "Cheren: {STR_VAR_1}, did you see what\nflew off just now?\p$"
 gBwText_221_9:
-	.string "Brycen: How could this happen?$"
+	.string "Brycen: How could this happen?\p$"
 gBwText_221_10:
-	.string "Cheren: Why? That was that guy N,\nright? Why was he with the legendary\lPokémon?\pHe couldn't really be the hero,\ncould he?!\pAlso, did I hear him tell you to search\nfor the other legendary Pokémon?$"
+	.string "Cheren: Why? That was that guy N,\nright? Why was he with the legendary\lPokémon?\pHe couldn't really be the hero,\ncould he?!\pAlso, did I hear him tell you to search\nfor the other legendary Pokémon?\p$"
 gBwText_221_11:
-	.string "Brycen: Calm down! First, we go back!\pIt's more important to decide what to\ndo next than analyze what just\lhappened.$"
+	.string "Brycen: Calm down! First, we go back!\pIt's more important to decide what to\ndo next than analyze what just\lhappened.\p$"
 gBwText_221_12:
 	.string "Preeeeaah!$"
 gBwText_221_13:
@@ -15845,13 +15845,13 @@ gBwTextTable_221:
 gBwTextCount_221:
 	.4byte 16
 gBwText_222_0:
-	.string "Listen. You can slide down the cliffs\nhere! Watch me!$"
+	.string "Listen. You can slide down the cliffs\nhere! Watch me!\p$"
 gBwText_222_1:
-	.string "Now, you try it!$"
+	.string "Now, you try it!\p$"
 gBwText_222_2:
 	.string "You can slide down the cliffs here at\nVictory Road!\pIt takes some nerve the first time, but\nit's fun!$"
 gBwText_222_3:
-	.string "Aiiieee! That's a long way down!\nI can't do it!$"
+	.string "Aiiieee! That's a long way down!\nI can't do it!\p$"
 gBwText_222_4:
 	.string "Aiiieee! That's a long way down!\nI can't do it!$"
 gBwText_222_5:
@@ -15986,23 +15986,23 @@ gBwTextTable_235:
 gBwTextCount_235:
 	.4byte 1
 gBwText_236_0:
-	.string "Cheren: {STR_VAR_1}, it's difficult,\nisn't it?\pWhen you confront yourself, you have\nto notice things about yourself that\laren't too flattering...$"
+	.string "Cheren: {STR_VAR_1}, it's difficult,\nisn't it?\pWhen you confront yourself, you have\nto notice things about yourself that\laren't too flattering...\p$"
 gBwText_236_1:
-	.string "???: Of course! And no one can get away\nfrom themselves.$"
+	.string "???: Of course! And no one can get away\nfrom themselves.\p$"
 gBwText_236_2:
-	.string "Cheren: ...Marshal?$"
+	.string "Cheren: ...Marshal?\p$"
 gBwText_236_3:
-	.string "Marshal: My mentor told me you were\nhere, so I came to see.\pListen. Even if you lose in battle, if\nyou surpass what you've done before,\lyou have bested yourself.\pTake the opportunity of a battle to\nlook at your opponent,\llook at the Pokémon involved,\land look at yourself!$"
+	.string "Marshal: My mentor told me you were\nhere, so I came to see.\pListen. Even if you lose in battle, if\nyou surpass what you've done before,\lyou have bested yourself.\pTake the opportunity of a battle to\nlook at your opponent,\llook at the Pokémon involved,\land look at yourself!\p$"
 gBwText_236_4:
-	.string "Cheren: Are those Alder's words?$"
+	.string "Cheren: Are those Alder's words?\p$"
 gBwText_236_5:
-	.string "Marshal: Maybe. But I'm borrowing them.\pWhat I want are battles with Trainers\nwho believe in themselves like that...\pWhen I mix it up with a Trainer like\nthat, both my Pokémon and I\lget even stronger.\pWell then, I'll be waiting for your\nchallenge in the Pokémon League.$"
+	.string "Marshal: Maybe. But I'm borrowing them.\pWhat I want are battles with Trainers\nwho believe in themselves like that...\pWhen I mix it up with a Trainer like\nthat, both my Pokémon and I\lget even stronger.\pWell then, I'll be waiting for your\nchallenge in the Pokémon League.\p$"
 gBwText_236_6:
-	.string "Cheren: I guess that's that.\pOK, {STR_VAR_1}!\nAccept this Pokémon battle!$"
+	.string "Cheren: I guess that's that.\pOK, {STR_VAR_1}!\nAccept this Pokémon battle!\p$"
 gBwText_236_7:
 	.string "Cheren: I'll keep battling many\nTrainers and Pokémon like this, and if I\lcan learn what kind of person I am, it\lwill open up my path.\pI'm sure this path will lead me to\nbecome the person I'm meant to be.\pPokémon will always be with you and me\nas we go down our own paths.\pOur important friends, Pokémon...$"
 gBwText_236_8:
-	.string "Cheren: Oh, you showed up, {STR_VAR_1}.\pIn order to surpass myself up to this\npoint, and to beat a purely strong\lPokémon Trainer such as yourself, I'm\lchallenging you to a Pokémon battle!$"
+	.string "Cheren: Oh, you showed up, {STR_VAR_1}.\pIn order to surpass myself up to this\npoint, and to beat a purely strong\lPokémon Trainer such as yourself, I'm\lchallenging you to a Pokémon battle!\p$"
 gBwText_236_9:
 	.string "Cheren: I'll keep battling many\nTrainers and Pokémon like this, and if I\lcan learn what kind of person I am, it\lwill open up my path.\pI'm sure this path will lead me to\nbecome the person I'm meant to be.\pPokémon will always be with you and me\nas we go down our own paths.\pOur important friends, Pokémon...$"
 	.align 2
@@ -16084,7 +16084,7 @@ gBwTextCount_242:
 gBwText_243_0:
 	.string "Do you want to go back to Castelia\nCity?$"
 gBwText_243_1:
-	.string "We are just about to leave, so please\nget on board and wait a moment.$"
+	.string "We are just about to leave, so please\nget on board and wait a moment.\p$"
 gBwText_243_2:
 	.string "Just come talk to me when you want\nto return to Castelia City!$"
 gBwText_243_3:
@@ -16136,17 +16136,17 @@ gBwText_243_25:
 gBwText_243_26:
 	.string "Get moving!$"
 gBwText_243_27:
-	.string "Professor Juniper: Thanks to you,\n{STR_VAR_1}, this group that was\lup to no good has been captured!$"
+	.string "Professor Juniper: Thanks to you,\n{STR_VAR_1}, this group that was\lup to no good has been captured!\p$"
 gBwText_243_28:
-	.string "Victini is a mythical Pokémon that is\nsaid to radiate energy from its body...\pWhen Pokémon or people come into\ncontact with that energy, it fills up\ltheir bodies, and they exhibit more\lpower than usual.\pThat's why there was no end to the\npeople who wanted to use Victini for\ltheir own evil ends...\pI'm sure the rich person who built this\nunderground room for Victini was\lsincerely trying to help it.\pBut I think shutting the poor thing up\nin this room was a mistake.\pThanks to you, Victini has a new destiny\nthat does not involve being used in\lTeam Plasma's schemes.\pMaking sure no one misuses Victini's\npowers is now your duty!$"
+	.string "Victini is a mythical Pokémon that is\nsaid to radiate energy from its body...\pWhen Pokémon or people come into\ncontact with that energy, it fills up\ltheir bodies, and they exhibit more\lpower than usual.\pThat's why there was no end to the\npeople who wanted to use Victini for\ltheir own evil ends...\pI'm sure the rich person who built this\nunderground room for Victini was\lsincerely trying to help it.\pBut I think shutting the poor thing up\nin this room was a mistake.\pThanks to you, Victini has a new destiny\nthat does not involve being used in\lTeam Plasma's schemes.\pMaking sure no one misuses Victini's\npowers is now your duty!\p$"
 gBwText_243_29:
-	.string "Also...\pIn the Unova Pokédex, Victini was\nassigned a special number: zero.\pI've heard the special number was\nassigned in the hope that Victini's\lpower to bring victory would be shared\lwith the Trainer who travels with this\lPokédex...$"
+	.string "Also...\pIn the Unova Pokédex, Victini was\nassigned a special number: zero.\pI've heard the special number was\nassigned in the hope that Victini's\lpower to bring victory would be shared\lwith the Trainer who travels with this\lPokédex...\p$"
 gBwText_243_30:
-	.string "Professor Juniper!\pWe cornered the crooks with our\nhigh-speed police boat!\pWe will return to Castelia City!\nPlease come on board, too!$"
+	.string "Professor Juniper!\pWe cornered the crooks with our\nhigh-speed police boat!\pWe will return to Castelia City!\nPlease come on board, too!\p$"
 gBwText_243_31:
-	.string "Professor Juniper: Thank you!\nI'll be right there!$"
+	.string "Professor Juniper: Thank you!\nI'll be right there!\p$"
 gBwText_243_32:
-	.string "I can't believe it when people are led\nastray by Pokémon's astounding\labilities and try to misuse them...\pBut it's only when we face Pokémon with\na good heart that we can make a\lbrighter future!$"
+	.string "I can't believe it when people are led\nastray by Pokémon's astounding\labilities and try to misuse them...\pBut it's only when we face Pokémon with\na good heart that we can make a\lbrighter future!\p$"
 gBwText_243_33:
 	.string "$"
 	.align 2
@@ -16205,23 +16205,23 @@ gBwTextTable_244:
 gBwTextCount_244:
 	.4byte 3
 gBwText_245_0:
-	.string "The one who obtains this Pokémon is\nsaid to be victorious in any type of\lcompetition...\pWe can obtain a power that would make\nus invincible!\pThat is the value of this mythical\nPokémon, Victini!$"
+	.string "The one who obtains this Pokémon is\nsaid to be victorious in any type of\lcompetition...\pWe can obtain a power that would make\nus invincible!\pThat is the value of this mythical\nPokémon, Victini!\p$"
 gBwText_245_1:
-	.string "This is a secret room meant\nto hide Victini!\pTwo hundred years ago, a certain rich\nperson bought this entire island and\lhid Victini in this underground room.\pAfter that, no one saw Victini, and it\nbecame a mythical Pokémon...$"
+	.string "This is a secret room meant\nto hide Victini!\pTwo hundred years ago, a certain rich\nperson bought this entire island and\lhid Victini in this underground room.\pAfter that, no one saw Victini, and it\nbecame a mythical Pokémon...\p$"
 gBwText_245_2:
-	.string "We, Team Plasma, will liberate Victini\nfrom this room and use its powers to\lmake our goal a reality!\pWe won't let a brat like you get in\nour way!$"
+	.string "We, Team Plasma, will liberate Victini\nfrom this room and use its powers to\lmake our goal a reality!\pWe won't let a brat like you get in\nour way!\p$"
 gBwText_245_3:
-	.string "It looks like I underestimated\nyour strength.\pBut Victini won't be so simple!\nLook!$"
+	.string "It looks like I underestimated\nyour strength.\pBut Victini won't be so simple!\nLook!\p$"
 gBwText_245_4:
 	.string "Looks like it's waiting to test your\nstrength. You'd better get ready!$"
 gBwText_245_5:
-	.string "Living with Victini means accepting\nVictini's cruel destiny...\pSomeday we will test you to see if you\nare truly ready for that.$"
+	.string "Living with Victini means accepting\nVictini's cruel destiny...\pSomeday we will test you to see if you\nare truly ready for that.\p$"
 gBwText_245_6:
 	.string "Victini is still close by and watching\nyour movements...\pIf you exit this room and come back, it\nmight return...$"
 gBwText_245_7:
 	.string "Ta-ta-ta-tah!$"
 gBwText_245_8:
-	.string "Victini vanished from the\nunderground room...$"
+	.string "Victini vanished from the\nunderground room...\p$"
 	.align 2
 	.global gBwTextTable_245
 gBwTextTable_245:
@@ -16247,31 +16247,31 @@ gBwTextTable_246:
 gBwTextCount_246:
 	.4byte 1
 gBwText_247_0:
-	.string "Oh, it's just a kid...$"
+	.string "Oh, it's just a kid...\p$"
 gBwText_247_1:
-	.string "You... It couldn't be...\pThe fact that you are here means you\ncame to learn about the secret\lof Genesect!$"
+	.string "You... It couldn't be...\pThe fact that you are here means you\ncame to learn about the secret\lof Genesect!\p$"
 gBwText_247_2:
-	.string "We, Team Plasma, revived Genesect from\na Fossil.\pThen we enhanced the Pokémon with the\npower of science!$"
+	.string "We, Team Plasma, revived Genesect from\na Fossil.\pThen we enhanced the Pokémon with the\npower of science!\p$"
 gBwText_247_3:
-	.string "It is the strongest Pokémon in\nhistory!!$"
+	.string "It is the strongest Pokémon in\nhistory!!\p$"
 gBwText_247_4:
-	.string "But, our lord N was not interested in\nthis Genesect that was modified by the\lpower of science!$"
+	.string "But, our lord N was not interested in\nthis Genesect that was modified by the\lpower of science!\p$"
 gBwText_247_5:
-	.string "“Science damages the natural beauty\nof Pokémon! They're perfect beings!“$"
+	.string "“Science damages the natural beauty\nof Pokémon! They're perfect beings!“\p$"
 gBwText_247_6:
-	.string "That's what he said...\pSo our research was halted, and this\nfacility was closed...$"
+	.string "That's what he said...\pSo our research was halted, and this\nfacility was closed...\p$"
 gBwText_247_7:
-	.string "However!!\nThe Genesect research is all mine!\pSo if you want to know Genesect's\nsecret, you'll have to beat me in\lbattle!$"
+	.string "However!!\nThe Genesect research is all mine!\pSo if you want to know Genesect's\nsecret, you'll have to beat me in\lbattle!\p$"
 gBwText_247_8:
 	.string "Battle the Scientist?$"
 gBwText_247_9:
-	.string "I've lost everything...\pI forgot my duty as a Scientist is\nto make the world happy.\pSo, this must be what I get for trying\nto make a Pokémon into a tool for\lfighting...$"
+	.string "I've lost everything...\pI forgot my duty as a Scientist is\nto make the world happy.\pSo, this must be what I get for trying\nto make a Pokémon into a tool for\lfighting...\p$"
 gBwText_247_10:
-	.string "I'm going to wash my hands of this\nGenesect matter...\pI don't need this anymore...\nI'll give it to you.$"
+	.string "I'm going to wash my hands of this\nGenesect matter...\pI don't need this anymore...\nI'll give it to you.\p$"
 gBwText_247_11:
-	.string "There was another one in my\nother pocket...$"
+	.string "There was another one in my\nother pocket...\p$"
 gBwText_247_12:
-	.string "The item I just gave you was made\nfor Genesect.\pWhen it holds an item like this, it\nchanges the type of the move called\lTechno Blast, so it can always have\lan advantage.$"
+	.string "The item I just gave you was made\nfor Genesect.\pWhen it holds an item like this, it\nchanges the type of the move called\lTechno Blast, so it can always have\lan advantage.\p$"
 gBwText_247_13:
 	.string "There sure are some very cowardly\nTrainers, aren't there!$"
 gBwText_247_14:
@@ -16390,7 +16390,7 @@ gBwText_253_17:
 gBwText_253_18:
 	.string "UTPMTUFHHOJLPO$"
 gBwText_253_19:
-	.string "HOJLFWBSCOPPH$"
+	.string "HOJLFWBSCOPPH\p$"
 gBwText_253_20:
 	.string "The wall moved, and you can proceed\nnow!$"
 gBwText_253_21:
@@ -16513,7 +16513,7 @@ gBwTextCount_256:
 gBwText_257_0:
 	.string "Deoxys is reacting to the meteor...\pWould you like to bring the Deoxys\nin your party closer to the meteor?$"
 gBwText_257_1:
-	.string "Which Deoxys would you like to\nbring closer to the meteor?$"
+	.string "Which Deoxys would you like to\nbring closer to the meteor?\p$"
 gBwText_257_2:
 	.string "The Pokémon is not reacting\nto the meteor.$"
 gBwText_257_3:
@@ -16544,7 +16544,7 @@ gBwTextTable_257:
 gBwTextCount_257:
 	.4byte 9
 gBwText_260_0:
-	.string "Oh?$"
+	.string "Oh?\p$"
 gBwText_260_1:
 	.string "{STR_VAR_1} hatched from the Egg!$"
 gBwText_260_2:
@@ -16598,15 +16598,15 @@ gBwText_263_1:
 gBwText_263_2:
 	.string "The sweet scent faded for\nsome reason...$"
 gBwText_263_3:
-	.string "Landed a Pokémon!$"
+	.string "Landed a Pokémon!\p$"
 gBwText_263_4:
-	.string "Not even a nibble...$"
+	.string "Not even a nibble...\p$"
 gBwText_263_5:
-	.string "Reeled it in too quickly!$"
+	.string "Reeled it in too quickly!\p$"
 gBwText_263_6:
-	.string "Reeled it in too late!$"
+	.string "Reeled it in too late!\p$"
 gBwText_263_7:
-	.string "{STR_VAR_1} warped to the Entralink!$"
+	.string "{STR_VAR_1} warped to the Entralink!\p$"
 gBwText_263_8:
 	.string "You can't warp to the Entralink here!$"
 gBwText_263_9:
@@ -16614,7 +16614,7 @@ gBwText_263_9:
 gBwText_263_10:
 	.string "You can't warp to the Entralink\nbecause you are connecting with\lsomeone.$"
 gBwText_263_11:
-	.string "Participating in an ongoing mission\nat the Entralink!\lYou'll return here after the mission.\pYou will warp to another person's \nEntralink to participate in the mission!$"
+	.string "Participating in an ongoing mission\nat the Entralink!\lYou'll return here after the mission.\pYou will warp to another person's \nEntralink to participate in the mission!\p$"
 gBwText_263_12:
 	.string "The connection has been lost.$"
 	.align 2
@@ -16637,13 +16637,13 @@ gBwTextTable_263:
 gBwTextCount_263:
 	.4byte 13
 gBwText_264_0:
-	.string "{STR_VAR_1} used the Pass Power\n“{STR_VAR_3}!“$"
+	.string "{STR_VAR_1} used the Pass Power\n“{STR_VAR_3}!“\p$"
 gBwText_264_1:
 	.string "The effect of “{STR_VAR_3}“\nwore off!$"
 gBwText_264_2:
-	.string "The effect of “{STR_VAR_3}“\nwore off!$"
+	.string "The effect of “{STR_VAR_3}“\nwore off!\p$"
 gBwText_264_3:
-	.string "Checking the status of Pass Power.$"
+	.string "Checking the status of Pass Power.\p$"
 gBwText_264_4:
 	.string "Registered Pass Power$"
 gBwText_264_5:
@@ -16729,7 +16729,7 @@ gBwTextCount_266:
 gBwText_267_0:
 	.string "Hello! If you cross the Skyarrow Bridge\nfrom here, you'll reach Castelia City.$"
 gBwText_267_1:
-	.string "In battles, striking first is essential!\nSo, here!$"
+	.string "In battles, striking first is essential!\nSo, here!\p$"
 gBwText_267_2:
 	.string "If you give it to a Pokémon to hold,\nmaybe it will let that Pokémon use its\lmove before its opponent can.\pThat's what I gave you.\nIt's called Quick Claw!$"
 gBwText_267_3:
@@ -16793,25 +16793,25 @@ gBwTextTable_269:
 gBwTextCount_269:
 	.4byte 3
 gBwText_270_0:
-	.string "...\p...Come.$"
+	.string "...\p...Come.\p$"
 gBwText_270_1:
-	.string "...\pGhetsis. We brought the one you wanted.$"
+	.string "...\pGhetsis. We brought the one you wanted.\p$"
 gBwText_270_2:
-	.string "Ghetsis: Excellent. It seems that\nyou have obtained the Dark Stone.\pI congratulate you on a job well done.$"
+	.string "Ghetsis: Excellent. It seems that\nyou have obtained the Dark Stone.\pI congratulate you on a job well done.\p$"
 gBwText_270_3:
-	.string "Ghetsis: Excellent. It seems that\nyou have obtained the Light Stone.\pI congratulate you on a job well done.$"
+	.string "Ghetsis: Excellent. It seems that\nyou have obtained the Light Stone.\pI congratulate you on a job well done.\p$"
 gBwText_270_4:
-	.string "It is my lord N's thought that the two\nholders of the legendary Pokémon\lshould put their beliefs on the line and\lstrive to find which is the true hero.$"
+	.string "It is my lord N's thought that the two\nholders of the legendary Pokémon\lshould put their beliefs on the line and\lstrive to find which is the true hero.\p$"
 gBwText_270_5:
-	.string "This is not necessary, however.\pFrom his infancy, I provided him with\nthe education required to become the\lhero of legend. Indeed, he has been so\lacknowledged by the legendary Pokémon.\p...Such purity of purpose is his.$"
+	.string "This is not necessary, however.\pFrom his infancy, I provided him with\nthe education required to become the\lhero of legend. Indeed, he has been so\lacknowledged by the legendary Pokémon.\p...Such purity of purpose is his.\p$"
 gBwText_270_6:
-	.string "The liberation of Pokémon of which I...\nOf which Team Plasma speaks is the\lseparation of Pokémon from foolish\lpeople!\pThat's the truth! All Trainers will\nbecome helpless to resist us!\pWe alone will be able to use Pokémon!$"
+	.string "The liberation of Pokémon of which I...\nOf which Team Plasma speaks is the\lseparation of Pokémon from foolish\lpeople!\pThat's the truth! All Trainers will\nbecome helpless to resist us!\pWe alone will be able to use Pokémon!\p$"
 gBwText_270_7:
-	.string "The preparations are complete!\pWhen my perfect plan is set in motion,\nfirst a few gullible Pokémon Trainers\lwho are unable to resist Team Plasma\lwill release their Pokémon.\pThen that number will become a hundred,\nthen a thousand...\pIn no time, even the Gym Leaders and\nthe Champion will become unable to\lfight us.\pHaving a Pokémon will be considered\na bad thing!\pEven people like the sad little Bianca,\nwhose Pokémon was stolen in Castelia,\lwill be unable to face public opinion\land will release their Pokémon!\pThat's the kind of world we'll make!$"
+	.string "The preparations are complete!\pWhen my perfect plan is set in motion,\nfirst a few gullible Pokémon Trainers\lwho are unable to resist Team Plasma\lwill release their Pokémon.\pThen that number will become a hundred,\nthen a thousand...\pIn no time, even the Gym Leaders and\nthe Champion will become unable to\lfight us.\pHaving a Pokémon will be considered\na bad thing!\pEven people like the sad little Bianca,\nwhose Pokémon was stolen in Castelia,\lwill be unable to face public opinion\land will release their Pokémon!\pThat's the kind of world we'll make!\p$"
 gBwText_270_8:
-	.string "You may have the Stone, but there's no\nchance whatsoever that the legendary\lPokémon will accept you as the hero.\pSo, if you're not willing to hand over\nyour precious Pokémon, I suggest you\lsearch for some courage--\lbecause you're going to need it!$"
+	.string "You may have the Stone, but there's no\nchance whatsoever that the legendary\lPokémon will accept you as the hero.\pSo, if you're not willing to hand over\nyour precious Pokémon, I suggest you\lsearch for some courage--\lbecause you're going to need it!\p$"
 gBwText_270_9:
-	.string "When I was running around trying\nto outrun the trains,\lI got overheated. Phew!\pAnyway, please take this!$"
+	.string "When I was running around trying\nto outrun the trains,\lI got overheated. Phew!\pAnyway, please take this!\p$"
 gBwText_270_10:
 	.string "This TM contains Flame Charge!\nIf the move lands, the user's Speed\lgoes up! You'll blow by everyone!$"
 gBwText_270_11:
@@ -16819,21 +16819,21 @@ gBwText_270_11:
 gBwText_270_12:
 	.string "Hey! Who said ya can pass through here?\pWhen Friday night rolls around, this\nplace belongs to us, the Black\l{STR_VAR_1}! It's like our Gym, kid!\pSo scram! Toddle off home to your ma, ya\nperfect little goody-two-shoes punk!$"
 gBwText_270_13:
-	.string "What didja say, ya little creep?\pI'll teach ya to take the Black\n{STR_VAR_1} seriously!\pI'll pummel your pretty Pokémon\nright down to the ground! With relish!$"
+	.string "What didja say, ya little creep?\pI'll teach ya to take the Black\n{STR_VAR_1} seriously!\pI'll pummel your pretty Pokémon\nright down to the ground! With relish!\p$"
 gBwText_270_14:
 	.string "Ha! Fine!\nBrats like you with a future so bright...\pJust go on back home and be nice to\nyour parents. Don't forget your baby\lbottle!$"
 gBwText_270_15:
-	.string "Ha! Fine!\nBrats like you with a future so bright...\pJust go on back home and be nice to\nyour parents. Don't forget your baby\lbottle!$"
+	.string "Ha! Fine!\nBrats like you with a future so bright...\pJust go on back home and be nice to\nyour parents. Don't forget your baby\lbottle!\p$"
 gBwText_270_16:
 	.string "Don't get all high and mighty because\nyou beat me!\pIf you really want to pick a fight with\nthe Black {STR_VAR_1},\lgo duke it out with our leader!\lHe's somewhere on this bridge!$"
 gBwText_270_17:
-	.string "Don't get all feeling good because\nyou beat me!\pIf you really want to start a fight\nwith the Black {STR_VAR_1},\lgo duke it out with our leader!\lHe's somewhere on this bridge!$"
+	.string "Don't get all feeling good because\nyou beat me!\pIf you really want to start a fight\nwith the Black {STR_VAR_1},\lgo duke it out with our leader!\lHe's somewhere on this bridge!\p$"
 gBwText_270_18:
-	.string "Hey! Yeah, you, the little brat there!\nGet over here!$"
+	.string "Hey! Yeah, you, the little brat there!\nGet over here!\p$"
 gBwText_270_19:
 	.string "What do you think you're up to, brat?\pThis is the Black {STR_VAR_1}'s\nultimate paradise...\pA little pest like you has no\nbusiness here...\pIt couldn't be that you think you can\nstand up to me, the head of the\lBlack {STR_VAR_1}?$"
 gBwText_270_20:
-	.string "Gwa ha ha ha! Bring it!\nYou've got your share of guts, kid!\pI'll show you what the guy who holds\nthe Black {STR_VAR_1} together can\lreally do!$"
+	.string "Gwa ha ha ha! Bring it!\nYou've got your share of guts, kid!\pI'll show you what the guy who holds\nthe Black {STR_VAR_1} together can\lreally do!\p$"
 gBwText_270_21:
 	.string "That all you got?\nNah, you got one option left--get lost!\pThis is our place, the Black {STR_VAR_1}.\pWe got no place else to go, and we\ndon't want nobody gettin' in our way.$"
 gBwText_270_22:
@@ -16943,7 +16943,7 @@ gBwText_271_31:
 gBwText_271_32:
 	.string "Koontz: My song...\nDon't you like it?$"
 gBwText_271_33:
-	.string "Welcome!\pThank you for making a reservation\nfor a battle!$"
+	.string "Welcome!\pThank you for making a reservation\nfor a battle!\p$"
 gBwText_271_34:
 	.string "You are great!\nI want to hire you.\pWhat do you think?\nWill you work here as a Waitress?$"
 gBwText_271_35:
@@ -16955,27 +16955,27 @@ gBwText_271_37:
 gBwText_271_38:
 	.string "That's great! I'm so glad!\pThat said, do you already know\nwhat you'll be doing?$"
 gBwText_271_39:
-	.string "This shop is a special sandwich shop.\nYou'll take orders from customers.\pThen, I'll make sandwiches to fill\ntheir orders.$"
+	.string "This shop is a special sandwich shop.\nYou'll take orders from customers.\pThen, I'll make sandwiches to fill\ntheir orders.\p$"
 gBwText_271_40:
-	.string "You'll serve the sandwiches to the\ncustomers who ordered them.\pPlease be careful, and don't serve them\nto the wrong customers!$"
+	.string "You'll serve the sandwiches to the\ncustomers who ordered them.\pPlease be careful, and don't serve them\nto the wrong customers!\p$"
 gBwText_271_41:
-	.string "Thank you! I hope you'll do a great job!$"
+	.string "Thank you! I hope you'll do a great job!\p$"
 gBwText_271_42:
 	.string "Thank you! I hope you'll do a great job!$"
 gBwText_271_43:
 	.string "What kind of sandwich does customer\nnumber {STR_VAR_1} want?$"
 gBwText_271_44:
-	.string "Well done! Thank you! Give me a second\nto make the sandwiches.$"
+	.string "Well done! Thank you! Give me a second\nto make the sandwiches.\p$"
 gBwText_271_45:
 	.string "The sandwiches are ready! Please\nserve them to the correct customers.$"
 gBwText_271_46:
 	.string "I think you missed a couple of people.\nPlease take everyone's order!$"
 gBwText_271_47:
-	.string "Let me give you a review!\nYour work was...\pPerfect! The customers seem to\nbe satisfied, too.$"
+	.string "Let me give you a review!\nYour work was...\pPerfect! The customers seem to\nbe satisfied, too.\p$"
 gBwText_271_48:
-	.string "I have a review for you.\nYour work was...\pWell, you still need some practice.\nBut you'll get used to it soon!$"
+	.string "I have a review for you.\nYour work was...\pWell, you still need some practice.\nBut you'll get used to it soon!\p$"
 gBwText_271_49:
-	.string "This is a thank-you gift.\nYou've worked really hard!$"
+	.string "This is a thank-you gift.\nYou've worked really hard!\p$"
 gBwText_271_50:
 	.string "That's it for today. I would be happy if\nyou could come back again tomorrow!$"
 gBwText_271_51:
@@ -17162,15 +17162,15 @@ gBwText_274_1:
 gBwText_274_2:
 	.string "That's the way the tide turns, huh?\pBut, I won't give up. If you change your\nmind, come see me again!$"
 gBwText_274_3:
-	.string "Awesome! Now you are the second member\nof the Hip Waders!$"
+	.string "Awesome! Now you are the second member\nof the Hip Waders!\p$"
 gBwText_274_4:
 	.string "Here we go! I'll announce the\nOfficial Hip Waders Catch of the Day!\pThe Pokémon we're fishing for\ntoday is {STR_VAR_1}!\lIf you catch one, please show it to me!$"
 gBwText_274_5:
 	.string "The Official Hip Waders Catch of the\nDay is {STR_VAR_1}! Have you caught one\lalready?$"
 gBwText_274_6:
-	.string "That's great! Show it to me!$"
+	.string "That's great! Show it to me!\p$"
 gBwText_274_7:
-	.string "Oh! This is a great {STR_VAR_1}!\pThat's why you're the second member of\nthe Hip Waders!\pCool! Take these with you!$"
+	.string "Oh! This is a great {STR_VAR_1}!\pThat's why you're the second member of\nthe Hip Waders!\pCool! Take these with you!\p$"
 gBwText_274_8:
 	.string "Oh! This is a great {STR_VAR_1}!\p...But when it comes to the\nOfficial Hip Waders Catch of the Day,\la Pokémon you caught before today\ldoesn't count. Sorry!$"
 gBwText_274_9:
@@ -17180,7 +17180,7 @@ gBwText_274_10:
 gBwText_274_11:
 	.string "The appeal of fishing...\pThat's something you have to discover\nthrough experience, rather than\llistening to me explaining about it!\pRight, Member No. 2?$"
 gBwText_274_12:
-	.string "Yo! Member No. 2!\nTimes have changed...\pThat's right! Because today is a new\nday, we've got a new Official Hip Waders\lCatch of the Day! Isn't it exciting?$"
+	.string "Yo! Member No. 2!\nTimes have changed...\pThat's right! Because today is a new\nday, we've got a new Official Hip Waders\lCatch of the Day! Isn't it exciting?\p$"
 	.align 2
 	.global gBwTextTable_274
 gBwTextTable_274:
@@ -17216,7 +17216,7 @@ gBwTextTable_275:
 gBwTextCount_275:
 	.4byte 3
 gBwText_276_0:
-	.string "I will look for a new start!\nPatrat and I can do it together!\pThank you, Village Bridge, for making us\nwho we are...and farewell!$"
+	.string "I will look for a new start!\nPatrat and I can do it together!\pThank you, Village Bridge, for making us\nwho we are...and farewell!\p$"
 gBwText_276_1:
 	.string "Swonweeya!$"
 gBwText_276_2:
@@ -17248,7 +17248,7 @@ gBwTextCount_276:
 gBwText_277_0:
 	.string "Both you and your Pokémon are healthy\nand energetic!\pIf you get tired, please talk to me.\nI'll let you take a nice long rest.$"
 gBwText_277_1:
-	.string "Oh, your Pokémon look pretty tired.\nDon't be shy. Take a nice long rest!$"
+	.string "Oh, your Pokémon look pretty tired.\nDon't be shy. Take a nice long rest!\p$"
 	.align 2
 	.global gBwTextTable_277
 gBwTextTable_277:
@@ -17267,51 +17267,51 @@ gBwTextTable_278:
 gBwTextCount_278:
 	.4byte 1
 gBwText_279_0:
-	.string "...\n...You, huh.$"
+	.string "...\n...You, huh.\p$"
 gBwText_279_1:
-	.string "Ghetsis is gone.\pHe went off somewhere alone\nafter we rescued him from the castle.$"
+	.string "Ghetsis is gone.\pHe went off somewhere alone\nafter we rescued him from the castle.\p$"
 gBwText_279_2:
-	.string "From the day Ghetsis saved our lives,\nwe have sworn to be loyal to him.\pEven now, after he ordered\nus not to search for him.$"
+	.string "From the day Ghetsis saved our lives,\nwe have sworn to be loyal to him.\pEven now, after he ordered\nus not to search for him.\p$"
 gBwText_279_3:
-	.string "Also, Ghetsis said to give you this...$"
+	.string "Also, Ghetsis said to give you this...\p$"
 gBwText_279_4:
-	.string "As well as this...$"
+	.string "As well as this...\p$"
 gBwText_279_5:
-	.string "And this, also.$"
+	.string "And this, also.\p$"
 gBwText_279_6:
-	.string "Ghetsis...\nWhere did he find these?\lWhat was he planning to do with them?\lWhy did he give them to you?\lThere's no way to know now.\pIs he testing you?\nOr...using you?$"
+	.string "Ghetsis...\nWhere did he find these?\lWhat was he planning to do with them?\lWhy did he give them to you?\lThere's no way to know now.\pIs he testing you?\nOr...using you?\p$"
 gBwText_279_7:
-	.string "We, the Shadow Triad, have always\nbeen and will always be the\lloyal servants of Ghetsis.\pAnd Ghetsis's ambitions will never\ncease!$"
+	.string "We, the Shadow Triad, have always\nbeen and will always be the\lloyal servants of Ghetsis.\pAnd Ghetsis's ambitions will never\ncease!\p$"
 gBwText_279_8:
-	.string "Never shall we meet again.\pFarewell!$"
+	.string "Never shall we meet again.\pFarewell!\p$"
 gBwText_279_9:
 	.string "Will you come see the famous Patrat\nshow at Marvelous Bridge?$"
 gBwText_279_10:
-	.string "OK!\nI'm going to get all fired up!$"
+	.string "OK!\nI'm going to get all fired up!\p$"
 gBwText_279_11:
 	.string "Oh... I'm confident you will be greatly\nentertained, so come again sometime!$"
 gBwText_279_12:
-	.string "Ready all Patrat!\nEveryone gather up!$"
+	.string "Ready all Patrat!\nEveryone gather up!\p$"
 gBwText_279_13:
-	.string "The Patrat that I will have you\nfollow today is...$"
+	.string "The Patrat that I will have you\nfollow today is...\p$"
 gBwText_279_14:
-	.string "This--the li'l Patrat with\nthe brightest smile!\pIt's holding a {STR_VAR_1}!\nReady, set, go!$"
+	.string "This--the li'l Patrat with\nthe brightest smile!\pIt's holding a {STR_VAR_1}!\nReady, set, go!\p$"
 gBwText_279_15:
-	.string "This--the li'l Patrat with the\ncutest dimples!\pIt's holding a {STR_VAR_1}!\nReady, set, go!$"
+	.string "This--the li'l Patrat with the\ncutest dimples!\pIt's holding a {STR_VAR_1}!\nReady, set, go!\p$"
 gBwText_279_16:
-	.string "This--the li'l Patrat with the\ntrendiest eyebrows!\pIt's holding a {STR_VAR_1}!\nReady, set, go!$"
+	.string "This--the li'l Patrat with the\ntrendiest eyebrows!\pIt's holding a {STR_VAR_1}!\nReady, set, go!\p$"
 gBwText_279_17:
-	.string "This--the li'l Patrat with the\nbiggest belly!\pIt's holding a {STR_VAR_1}!\nReady, set, go!$"
+	.string "This--the li'l Patrat with the\nbiggest belly!\pIt's holding a {STR_VAR_1}!\nReady, set, go!\p$"
 gBwText_279_18:
 	.string "OK! Find the Patrat that\nI asked you to follow!$"
 gBwText_279_19:
 	.string "That Patrat is holding\na {STR_VAR_1}, right?$"
 gBwText_279_20:
-	.string "You are...\n...\l...\l...\ltotally correct!\pReceive your prize, a {STR_VAR_1},\nfrom that Patrat!$"
+	.string "You are...\n...\l...\l...\ltotally correct!\pReceive your prize, a {STR_VAR_1},\nfrom that Patrat!\p$"
 gBwText_279_21:
-	.string "You are...\n...\l...\l...\linconceivably incorrect! I'm sorry...$"
+	.string "You are...\n...\l...\l...\linconceivably incorrect! I'm sorry...\p$"
 gBwText_279_22:
-	.string "That marks the grand finale of\nour Patrat show!\lThank you, one and all!$"
+	.string "That marks the grand finale of\nour Patrat show!\lThank you, one and all!\p$"
 gBwText_279_23:
 	.string "You want to see the Patrat again?\pThere are a lot of preparations and\nsuch to make, so come back tomorrow!$"
 gBwText_279_24:
@@ -17380,7 +17380,7 @@ gBwTextCount_279:
 gBwText_280_0:
 	.string "This tree looks like it can be\ncut down! Would you like to cut it?$"
 gBwText_280_1:
-	.string "{STR_VAR_1} used Cut!$"
+	.string "{STR_VAR_1} used Cut!\p$"
 gBwText_280_2:
 	.string "This tree looks like it can be\ncut down!$"
 gBwText_280_3:
@@ -17398,7 +17398,7 @@ gBwText_280_8:
 gBwText_280_9:
 	.string "Strength made it possible to move\nboulders around.$"
 gBwText_280_10:
-	.string "{STR_VAR_1} used Strength!$"
+	.string "{STR_VAR_1} used Strength!\p$"
 gBwText_280_11:
 	.string "{STR_VAR_1}'s Strength made it\npossible to move boulders around!$"
 gBwText_280_12:
@@ -17406,7 +17406,7 @@ gBwText_280_12:
 gBwText_280_13:
 	.string "The water is a deep blue...\nWould you like to surf on it?$"
 gBwText_280_14:
-	.string "{STR_VAR_1} used Surf!$"
+	.string "{STR_VAR_1} used Surf!\p$"
 gBwText_280_15:
 	.string "Surf can't be used if you have\nsomeone with you.$"
 gBwText_280_16:
@@ -17426,23 +17426,23 @@ gBwText_280_22:
 gBwText_280_23:
 	.string "It's a large waterfall.\nWould you like to use Waterfall?$"
 gBwText_280_24:
-	.string "{STR_VAR_1} used Waterfall!$"
+	.string "{STR_VAR_1} used Waterfall!\p$"
 gBwText_280_25:
 	.string "A wall of water is crashing down with\na mighty roar.$"
 gBwText_280_26:
 	.string "$"
 gBwText_280_27:
-	.string "{STR_VAR_1} used Flash!$"
+	.string "{STR_VAR_1} used Flash!\p$"
 gBwText_280_28:
-	.string "{STR_VAR_1} used Teleport!$"
+	.string "{STR_VAR_1} used Teleport!\p$"
 gBwText_280_29:
-	.string "{STR_VAR_1} used Dig!$"
+	.string "{STR_VAR_1} used Dig!\p$"
 gBwText_280_30:
 	.string "It's a deep part of the sea, but a\nPokémon may be able to dive down.$"
 gBwText_280_31:
 	.string "It's a deep part of the sea.\nWould you like to use Dive?$"
 gBwText_280_32:
-	.string "{STR_VAR_1} used Dive!$"
+	.string "{STR_VAR_1} used Dive!\p$"
 	.align 2
 	.global gBwTextTable_280
 gBwTextTable_280:
@@ -17491,59 +17491,59 @@ gBwText_281_2:
 gBwText_281_3:
 	.string "This Pokédex is full of memories from\nyour journey. It's a treasure you can\lcherish for your entire life.$"
 gBwText_281_4:
-	.string "If you want to meet more Pokémon, you\nshould try walking through tall grass!$"
+	.string "If you want to meet more Pokémon, you\nshould try walking through tall grass!\p$"
 gBwText_281_5:
-	.string "It seems a little more like a Pokédex\nnow! You're getting off to a good\lstart!$"
+	.string "It seems a little more like a Pokédex\nnow! You're getting off to a good\lstart!\p$"
 gBwText_281_6:
-	.string "Some Pokémon are hard to find, but\ndon't give up! Keep checking the tall\lgrass.$"
+	.string "Some Pokémon are hard to find, but\ndon't give up! Keep checking the tall\lgrass.\p$"
 gBwText_281_7:
-	.string "Some Pokémon are only found in\ncertain caves!\pYou might want to go back and search\ncaves you've already passed through.$"
+	.string "Some Pokémon are only found in\ncertain caves!\pYou might want to go back and search\ncaves you've already passed through.\p$"
 gBwText_281_8:
-	.string "Trainers have a lot of different\nPokémon.\pSo battling them is a great way to fill\nup your Pokédex, too!$"
+	.string "Trainers have a lot of different\nPokémon.\pSo battling them is a great way to fill\nup your Pokédex, too!\p$"
 gBwText_281_9:
-	.string "Wow, it's getting really full!\pI'm sure looking over your Pokédex will\nbring back memories of your journey.$"
+	.string "Wow, it's getting really full!\pI'm sure looking over your Pokédex will\nbring back memories of your journey.\p$"
 gBwText_281_10:
-	.string "Over 100 Pokémon...\pIt's so much fun looking over all their\ndifferent characteristics!$"
+	.string "Over 100 Pokémon...\pIt's so much fun looking over all their\ndifferent characteristics!\p$"
 gBwText_281_11:
-	.string "That is an excellent Pokédex!\nJust a little more and it will be full!$"
+	.string "That is an excellent Pokédex!\nJust a little more and it will be full!\p$"
 gBwText_281_12:
-	.string "What a wonderful Pokédex! A little more\nwork, and it'll be complete!\pI'm really glad I asked you to do this!$"
+	.string "What a wonderful Pokédex! A little more\nwork, and it'll be complete!\pI'm really glad I asked you to do this!\p$"
 gBwText_281_13:
-	.string "Amazing! Truly amazing!\pYou've met all of the Pokémon in the\nUnova region!\pCongratulations!\pNow here's your next challenge: see how\nmany of those Pokémon you can catch!\lI'll keep evaluating for you!$"
+	.string "Amazing! Truly amazing!\pYou've met all of the Pokémon in the\nUnova region!\pCongratulations!\pNow here's your next challenge: see how\nmany of those Pokémon you can catch!\lI'll keep evaluating for you!\p$"
 gBwText_281_14:
 	.string "It seems like you are meeting Pokémon\nat a good clip!\pI have something I want to give you!\nPlease come to the lab when you can.$"
 gBwText_281_15:
-	.string "It seems like you are meeting Pokémon\nat a good clip!\pHere! This is a gift to thank you for all\nyour hard work!$"
+	.string "It seems like you are meeting Pokémon\nat a good clip!\pHere! This is a gift to thank you for all\nyour hard work!\p$"
 gBwText_281_16:
-	.string "False Swipe is a move that is very\nhelpful for catching Pokémon, because\lit keeps the target from fainting!$"
+	.string "False Swipe is a move that is very\nhelpful for catching Pokémon, because\lit keeps the target from fainting!\p$"
 gBwText_281_17:
-	.string "Protect is a move that completely\nprevents an attack from hitting!\pWell, there are a few exceptions. Some\nmoves, like Feint, can still hit even if\lProtect is used.$"
+	.string "Protect is a move that completely\nprevents an attack from hitting!\pWell, there are a few exceptions. Some\nmoves, like Feint, can still hit even if\lProtect is used.\p$"
 gBwText_281_18:
-	.string "Hidden Power is a mysterious move. Its\ntype and power change depending on the\lPokémon that learns it!$"
+	.string "Hidden Power is a mysterious move. Its\ntype and power change depending on the\lPokémon that learns it!\p$"
 gBwText_281_19:
-	.string "Try using this, too!$"
+	.string "Try using this, too!\p$"
 gBwText_281_20:
 	.string "Keep up the good work!$"
 gBwText_281_21:
-	.string "Little by little, more detailed\ninformation is being entered into the\lPokédex! Do your best!$"
+	.string "Little by little, more detailed\ninformation is being entered into the\lPokédex! Do your best!\p$"
 gBwText_281_22:
-	.string "Are you trying out different kinds of\nPoké Balls for your captures?\pThey come in lots of varieties, so be\nsure to use the right one at the right\ltime!$"
+	.string "Are you trying out different kinds of\nPoké Balls for your captures?\pThey come in lots of varieties, so be\nsure to use the right one at the right\ltime!\p$"
 gBwText_281_23:
-	.string "If you read the Pokédex descriptions,\nyou can learn a lot of unexpected facts\labout Pokémon! It's fun!$"
+	.string "If you read the Pokédex descriptions,\nyou can learn a lot of unexpected facts\labout Pokémon! It's fun!\p$"
 gBwText_281_24:
-	.string "Evolving Pokémon is another important\nway to fill up your Pokédex. It's not\ljust about catching them!$"
+	.string "Evolving Pokémon is another important\nway to fill up your Pokédex. It's not\ljust about catching them!\p$"
 gBwText_281_25:
-	.string "Trading Pokémon with friends also\ncounts as catching them!$"
+	.string "Trading Pokémon with friends also\ncounts as catching them!\p$"
 gBwText_281_26:
-	.string "When you've met this many Pokémon, do\nyou have trouble picking which ones to\ltravel with?$"
+	.string "When you've met this many Pokémon, do\nyou have trouble picking which ones to\ltravel with?\p$"
 gBwText_281_27:
-	.string "This is a very thorough Pokédex.\nIt will help my research, too!$"
+	.string "This is a very thorough Pokédex.\nIt will help my research, too!\p$"
 gBwText_281_28:
-	.string "You've caught so many Pokémon.\nYou might know more than me now!\pI'm rooting for you to complete\nyour Pokédex!$"
+	.string "You've caught so many Pokémon.\nYou might know more than me now!\pI'm rooting for you to complete\nyour Pokédex!\p$"
 gBwText_281_29:
-	.string "With just a little more effort, you will\ncomplete a perfect Pokédex!\lYou've come this far, so do your best!$"
+	.string "With just a little more effort, you will\ncomplete a perfect Pokédex!\lYou've come this far, so do your best!\p$"
 gBwText_281_30:
-	.string "Amazing! Absolutely amazing!\pYou've caught every Pokémon\nin the Unova region!\pCongratulations!!$"
+	.string "Amazing! Absolutely amazing!\pYou've caught every Pokémon\nin the Unova region!\pCongratulations!!\p$"
 gBwText_281_31:
 	.string "So you're here to show me how your\nPokédex is coming along, right?$"
 gBwText_281_32:
@@ -17646,9 +17646,9 @@ gBwText_282_0:
 gBwText_282_1:
 	.string "Hello, Trainer!\pHave you traded Pokémon with\nmany people?$"
 gBwText_282_2:
-	.string "Oh, wonderful.\pThen, let me check how many people you\nhave traded Pokémon with.$"
+	.string "Oh, wonderful.\pThen, let me check how many people you\nhave traded Pokémon with.\p$"
 gBwText_282_3:
-	.string "...$"
+	.string "...\p$"
 gBwText_282_4:
 	.string "Please trade Pokémon with many people!\pI will give you a present if you do.\nBesides, it's fun!$"
 gBwText_282_5:
@@ -17656,21 +17656,21 @@ gBwText_282_5:
 gBwText_282_6:
 	.string "Zero? You haven't traded with\nanybody?! But the world is so big!\pPlease trade with your friends or use\nthe Global Trade Station!$"
 gBwText_282_7:
-	.string "Wow! You have traded with {STR_VAR_1}\npeople!$"
+	.string "Wow! You have traded with {STR_VAR_1}\npeople!\p$"
 gBwText_282_8:
-	.string "Wow! Great! You have traded with\n{STR_VAR_1} people!$"
+	.string "Wow! Great! You have traded with\n{STR_VAR_1} people!\p$"
 gBwText_282_9:
-	.string "Wow! Impressive! You have traded with\n{STR_VAR_1} people!$"
+	.string "Wow! Impressive! You have traded with\n{STR_VAR_1} people!\p$"
 gBwText_282_10:
-	.string "Wow! Ecstatic! You have traded with\n{STR_VAR_1} people!$"
+	.string "Wow! Ecstatic! You have traded with\n{STR_VAR_1} people!\p$"
 gBwText_282_11:
-	.string "Wow! Surprising! You have traded with\n{STR_VAR_1} people!$"
+	.string "Wow! Surprising! You have traded with\n{STR_VAR_1} people!\p$"
 gBwText_282_12:
-	.string "Wow! Wonderful! You have traded with at\nleast {STR_VAR_1} people!$"
+	.string "Wow! Wonderful! You have traded with at\nleast {STR_VAR_1} people!\p$"
 gBwText_282_13:
-	.string "Great!\nI will give this to you!$"
+	.string "Great!\nI will give this to you!\p$"
 gBwText_282_14:
-	.string "You are really great! I'm happy, so I\nwill give this to you, too!$"
+	.string "You are really great! I'm happy, so I\nwill give this to you, too!\p$"
 gBwText_282_15:
 	.string "What are the Pokémon that I traded\ndoing now?\pWhat are the people who traded with me\nthinking about now?\pThinking about those things\nmakes me happy!$"
 	.align 2
@@ -17710,13 +17710,13 @@ gBwText_283_5:
 gBwText_283_6:
 	.string "{STR_VAR_1} found\n{STR_VAR_2} {STR_VAR_3}!$"
 gBwText_283_7:
-	.string "Too bad! There is no more room for\n{STR_VAR_1}!$"
+	.string "Too bad! There is no more room for\n{STR_VAR_1}!\p$"
 gBwText_283_8:
 	.string "Too bad! There is no more room for\n{STR_VAR_1}!$"
 gBwText_283_9:
 	.string "$"
 gBwText_283_10:
-	.string "{STR_VAR_1} put the {STR_VAR_2} in the\n{STR_VAR_3} Case.$"
+	.string "{STR_VAR_1} put the {STR_VAR_2} in the\n{STR_VAR_3} Case.\p$"
 gBwText_283_11:
 	.string "{STR_VAR_1} put the {STR_VAR_2} in the\n{STR_VAR_3} Case.$"
 gBwText_283_12:
@@ -17747,43 +17747,43 @@ gBwTextTable_283:
 gBwTextCount_283:
 	.4byte 15
 gBwText_284_0:
-	.string "You can call me the Judge.\pHeh heh, that's actually not my real\nname, but it's what everyone calls me.\pIt's because of this weird power I\nhave. It's a gift, really.\pI can discern--judge, you might\nsay--the overall potential of\lindividual Pokémon.\pIf you'd like, I could judge the\nintriguing potential of your Pokémon.$"
+	.string "You can call me the Judge.\pHeh heh, that's actually not my real\nname, but it's what everyone calls me.\pIt's because of this weird power I\nhave. It's a gift, really.\pI can discern--judge, you might\nsay--the overall potential of\lindividual Pokémon.\pIf you'd like, I could judge the\nintriguing potential of your Pokémon.\p$"
 gBwText_284_1:
-	.string "If you'd like, I could judge the\nintriguing potential of your Pokémon.$"
+	.string "If you'd like, I could judge the\nintriguing potential of your Pokémon.\p$"
 gBwText_284_2:
 	.string "...Oh?\nYou don't need me to judge. I get it.$"
 gBwText_284_3:
 	.string "Judge an Egg?!\nThat's a tall order even for me!$"
 gBwText_284_4:
-	.string "I see, I see...\pThis Pokémon's potential is\ndecent all around.\pThat's my determination, and it's final.$"
+	.string "I see, I see...\pThis Pokémon's potential is\ndecent all around.\pThat's my determination, and it's final.\p$"
 gBwText_284_5:
-	.string "I see, I see...\pThis Pokémon's potential is\nabove average overall.\pThat's my determination, and it's final.$"
+	.string "I see, I see...\pThis Pokémon's potential is\nabove average overall.\pThat's my determination, and it's final.\p$"
 gBwText_284_6:
-	.string "I see, I see...\pThis Pokémon has\nrelatively superior potential overall.\pThat's my determination, and it's final.$"
+	.string "I see, I see...\pThis Pokémon has\nrelatively superior potential overall.\pThat's my determination, and it's final.\p$"
 gBwText_284_7:
-	.string "I see, I see...\pThis Pokémon has\noutstanding potential overall.\pThat's my determination, and it's final.$"
+	.string "I see, I see...\pThis Pokémon has\noutstanding potential overall.\pThat's my determination, and it's final.\p$"
 gBwText_284_8:
-	.string "Incidentally, I would say the best\npotential lies in its HP.$"
+	.string "Incidentally, I would say the best\npotential lies in its HP.\p$"
 gBwText_284_9:
-	.string "Incidentally, I would say the best\npotential lies in its Attack stat.$"
+	.string "Incidentally, I would say the best\npotential lies in its Attack stat.\p$"
 gBwText_284_10:
-	.string "Incidentally, I would say the best\npotential lies in its Defense stat.$"
+	.string "Incidentally, I would say the best\npotential lies in its Defense stat.\p$"
 gBwText_284_11:
-	.string "Incidentally, I would say the best\npotential lies in its Sp. Atk stat.$"
+	.string "Incidentally, I would say the best\npotential lies in its Sp. Atk stat.\p$"
 gBwText_284_12:
-	.string "Incidentally, I would say the best\npotential lies in its Sp. Def stat.$"
+	.string "Incidentally, I would say the best\npotential lies in its Sp. Def stat.\p$"
 gBwText_284_13:
-	.string "Incidentally, I would say the best\npotential lies in its Speed stat.$"
+	.string "Incidentally, I would say the best\npotential lies in its Speed stat.\p$"
 gBwText_284_14:
-	.string "And its Attack stat\nis also good.$"
+	.string "And its Attack stat\nis also good.\p$"
 gBwText_284_15:
-	.string "I see. Its Defense stat\nis also good.$"
+	.string "I see. Its Defense stat\nis also good.\p$"
 gBwText_284_16:
-	.string "Its Sp. Atk stat\nis equally good.$"
+	.string "Its Sp. Atk stat\nis equally good.\p$"
 gBwText_284_17:
-	.string "Its Sp. Def stat\nis good as well.$"
+	.string "Its Sp. Def stat\nis good as well.\p$"
 gBwText_284_18:
-	.string "Well, its Speed stat\nis also good.$"
+	.string "Well, its Speed stat\nis also good.\p$"
 gBwText_284_19:
 	.string "It's rather decent in that regard.\nThat's how I judged it.$"
 gBwText_284_20:
@@ -17822,19 +17822,19 @@ gBwTextTable_284:
 gBwTextCount_284:
 	.4byte 23
 gBwText_285_0:
-	.string "I am researching Pokémon Fossils here.$"
+	.string "I am researching Pokémon Fossils here.\p$"
 gBwText_285_1:
 	.string "You have a Fossil, don't you?\nShall I turn it back into a Pokémon?$"
 gBwText_285_2:
 	.string "Which Fossil should I turn back\ninto a Pokémon?$"
 gBwText_285_3:
-	.string "All right!\pI will turn the {STR_VAR_1} back\ninto a Pokémon!$"
+	.string "All right!\pI will turn the {STR_VAR_1} back\ninto a Pokémon!\p$"
 gBwText_285_4:
 	.string "Oh, you'd like to keep it as a Fossil?\nOK!$"
 gBwText_285_5:
 	.string "$"
 gBwText_285_6:
-	.string "The Fossil you gave me turned back into\na Pokémon!\pThis is {STR_VAR_1}!\nPlease take good care of it.$"
+	.string "The Fossil you gave me turned back into\na Pokémon!\pThis is {STR_VAR_1}!\nPlease take good care of it.\p$"
 gBwText_285_7:
 	.string "{STR_VAR_1} received\n{STR_VAR_2}!$"
 gBwText_285_8:
@@ -17896,13 +17896,13 @@ gBwTextCount_285:
 gBwText_286_0:
 	.string "Welcome to the Pokémon Musical!\pHere you can participate in\na musical alone.\pWould you like to participate?$"
 gBwText_286_1:
-	.string "Great! Please walk this way!$"
+	.string "Great! Please walk this way!\p$"
 gBwText_286_2:
 	.string "Please visit us again.$"
 gBwText_286_3:
 	.string "Which show would you like\nto participate in?$"
 gBwText_286_4:
-	.string "Please choose the Pokémon that\nwill participate.$"
+	.string "Please choose the Pokémon that\nwill participate.\p$"
 gBwText_286_5:
 	.string "Oh, {STR_VAR_1}, {STR_VAR_1}...\pI'm so very moved, I'm at a loss\nfor words...$"
 gBwText_286_6:
@@ -17924,25 +17924,25 @@ gBwText_286_13:
 gBwText_286_14:
 	.string "Your performances are so very artistic!\pIf an artist like me tells you so,\nthere's no mistaking it!$"
 gBwText_286_15:
-	.string "Oh, {STR_VAR_1}, {STR_VAR_1}...\pI'm so very moved, I'm at a loss\nfor words...\pPlease take this Prop\nas a token of my feelings!$"
+	.string "Oh, {STR_VAR_1}, {STR_VAR_1}...\pI'm so very moved, I'm at a loss\nfor words...\pPlease take this Prop\nas a token of my feelings!\p$"
 gBwText_286_16:
-	.string "Your Pokémon gleamed like a superstar!\pI want to follow in your\nstylish footsteps!\pPerhaps this Prop can enhance\nyour brilliance!$"
+	.string "Your Pokémon gleamed like a superstar!\pI want to follow in your\nstylish footsteps!\pPerhaps this Prop can enhance\nyour brilliance!\p$"
 gBwText_286_17:
-	.string "I'll come watch again, {STR_VAR_1}.\pThat was so wonderful...\nIt may have changed my life.\pI hope you like this Prop...$"
+	.string "I'll come watch again, {STR_VAR_1}.\pThat was so wonderful...\nIt may have changed my life.\pI hope you like this Prop...\p$"
 gBwText_286_18:
-	.string "{STR_VAR_1}! That musical was the\nbest ever!\pIt made me feel so energetic! Please\ncome back and perform for us again!\pHey, maybe you can use this Prop\nnext time!$"
+	.string "{STR_VAR_1}! That musical was the\nbest ever!\pIt made me feel so energetic! Please\ncome back and perform for us again!\pHey, maybe you can use this Prop\nnext time!\p$"
 gBwText_286_19:
-	.string "Oh, that performance was so inspiring!\pIt was so full of hopes and dreams! It\nmade me feel like I could climb\lmountains!\pHere, this is for you. Thank you for\nthe inspiration!$"
+	.string "Oh, that performance was so inspiring!\pIt was so full of hopes and dreams! It\nmade me feel like I could climb\lmountains!\pHere, this is for you. Thank you for\nthe inspiration!\p$"
 gBwText_286_20:
-	.string "{STR_VAR_1}! Great show today!\pI'm moved no matter how many\ntimes I see your performance!\pI'd love to see you use this on stage!$"
+	.string "{STR_VAR_1}! Great show today!\pI'm moved no matter how many\ntimes I see your performance!\pI'd love to see you use this on stage!\p$"
 gBwText_286_21:
-	.string "Everyone's talking about the musical\nat work, and it's all thanks to you!\pWe all love your innovative Dress Up.\nYou're like our fashion muse!\pMaybe you could work this Prop into one\nof your fabulous Dress Up designs!$"
+	.string "Everyone's talking about the musical\nat work, and it's all thanks to you!\pWe all love your innovative Dress Up.\nYou're like our fashion muse!\pMaybe you could work this Prop into one\nof your fabulous Dress Up designs!\p$"
 gBwText_286_22:
-	.string "I'm so glad I got to see your Pokémon\non stage. I'm overwhelmed with emotion!\pI'm not exaggerating!\pHere, please take this small token of\nmy appreciation.$"
+	.string "I'm so glad I got to see your Pokémon\non stage. I'm overwhelmed with emotion!\pI'm not exaggerating!\pHere, please take this small token of\nmy appreciation.\p$"
 gBwText_286_23:
-	.string "Your performance... Before I knew what\nwas happening, I was drawn into it.\pIt's almost as if it had some\nstrange power...\pI charmed this so that it will be useful.$"
+	.string "Your performance... Before I knew what\nwas happening, I was drawn into it.\pIt's almost as if it had some\nstrange power...\pI charmed this so that it will be useful.\p$"
 gBwText_286_24:
-	.string "Your performances are so very artistic!\pIf an artist like me tells you so,\nthere's no mistaking it!\pHere's a new Prop to use in your art!$"
+	.string "Your performances are so very artistic!\pIf an artist like me tells you so,\nthere's no mistaking it!\pHere's a new Prop to use in your art!\p$"
 gBwText_286_25:
 	.string "In fact, this person does not exist...$"
 gBwText_286_26:
@@ -17950,7 +17950,7 @@ gBwText_286_26:
 gBwText_286_27:
 	.string "{STR_VAR_1} put the {STR_VAR_2}\nin the Prop Case!$"
 gBwText_286_28:
-	.string "{STR_VAR_1} put the {STR_VAR_2}\nin the Prop Case!$"
+	.string "{STR_VAR_1} put the {STR_VAR_2}\nin the Prop Case!\p$"
 gBwText_286_29:
 	.string "Stardom$"
 gBwText_286_30:
@@ -17982,7 +17982,7 @@ gBwText_286_42:
 gBwText_286_43:
 	.string "Welcome to the Pokémon Musical!\pHere you and your friends can\nperform together!\pWould you like to participate?$"
 gBwText_286_44:
-	.string "I'm sorry, but you don't have an\neligible Pokémon in your party.\pPlease come back again with\ndifferent Pokémon!$"
+	.string "I'm sorry, but you don't have an\neligible Pokémon in your party.\pPlease come back again with\ndifferent Pokémon!\p$"
 gBwText_286_45:
 	.string "$"
 gBwText_286_46:
@@ -18008,7 +18008,7 @@ gBwText_286_55:
 gBwText_286_56:
 	.string "Welcome to the Pokémon Musical!\pThis is a changing room for Dress Up\nonly. Would you like to Dress Up your\lPokémon?$"
 gBwText_286_57:
-	.string "This way, please!$"
+	.string "This way, please!\p$"
 gBwText_286_58:
 	.string "Would you like to Dress Up your\nPokémon?$"
 gBwText_286_59:
@@ -18016,23 +18016,23 @@ gBwText_286_59:
 gBwText_286_60:
 	.string "What's the Pokémon Musical?$"
 gBwText_286_61:
-	.string "The Pokémon Musical is a show where\nPokémon wearing Props perform on\lstage. Anyone can participate!\pWe encourage all Trainers to show the\nworld how charming their Pokémon are!\pThe audience is looking forward to\nseeing how you Dress Up your Pokémon,\land how your Pokémon perform!$"
+	.string "The Pokémon Musical is a show where\nPokémon wearing Props perform on\lstage. Anyone can participate!\pWe encourage all Trainers to show the\nworld how charming their Pokémon are!\pThe audience is looking forward to\nseeing how you Dress Up your Pokémon,\land how your Pokémon perform!\p$"
 gBwText_286_62:
 	.string "How to Participate$"
 gBwText_286_63:
-	.string "You can join the musical from any of the\nthree reception areas.\pThe reception area in the center is for\nparticipating alone.\pWhen you participate alone, you will\nbe joined by other Trainers from around\lthe Unova region.\pIf you want to put on a musical with\nyour friends, go to the left reception\larea.\pYou'll be asked to pick a Leader who\nwill choose which show to perform,\land the others will join the group.\pThe reception area to the right is\nwhere you go to Dress Up only.$"
+	.string "You can join the musical from any of the\nthree reception areas.\pThe reception area in the center is for\nparticipating alone.\pWhen you participate alone, you will\nbe joined by other Trainers from around\lthe Unova region.\pIf you want to put on a musical with\nyour friends, go to the left reception\larea.\pYou'll be asked to pick a Leader who\nwill choose which show to perform,\land the others will join the group.\pThe reception area to the right is\nwhere you go to Dress Up only.\p$"
 gBwText_286_64:
 	.string "Eligible Pokémon$"
 gBwText_286_65:
-	.string "The Pokémon that will participate in\nthe musical are chosen from your party\lat the reception area.\pBecause of their shape, some Pokémon\nhave a hard time wearing certain Props.\pYou might want to try Dress Up in the\nchanging room first if you're worried!$"
+	.string "The Pokémon that will participate in\nthe musical are chosen from your party\lat the reception area.\pBecause of their shape, some Pokémon\nhave a hard time wearing certain Props.\pYou might want to try Dress Up in the\nchanging room first if you're worried!\p$"
 gBwText_286_66:
 	.string "Dress Up$"
 gBwText_286_67:
-	.string "Oh, Dress Up is my favorite part! That's\nwhere you put the Props you've\lcollected on the Pokémon that will be\lperforming.\pDepending on the Pokémon, you can put\nthe Props in different places.\pWhen you use Props that fit the theme\nof the show you've chosen, the\laudience will notice your Pokémon more!\pSometimes a Prop that doesn't fit the\ntheme will also make your Pokémon\lstand out.\pIf you want to get an idea of how it's\ndone, you can watch how other people\lDress Up and then try it yourself!$"
+	.string "Oh, Dress Up is my favorite part! That's\nwhere you put the Props you've\lcollected on the Pokémon that will be\lperforming.\pDepending on the Pokémon, you can put\nthe Props in different places.\pWhen you use Props that fit the theme\nof the show you've chosen, the\laudience will notice your Pokémon more!\pSometimes a Prop that doesn't fit the\ntheme will also make your Pokémon\lstand out.\pIf you want to get an idea of how it's\ndone, you can watch how other people\lDress Up and then try it yourself!\p$"
 gBwText_286_68:
 	.string "Shows$"
 gBwText_286_69:
-	.string "You can choose which show to perform\nwhen you participate in the musical.\pThere is no need for Trainers to give\ncommands, but if your Pokémon is\lcarrying a Prop in its arms, it can use\lthat Prop to show off and appeal to the\laudience.\pDepending on how you Dress Up your\nPokémon, the reactions from the\laudience will change!$"
+	.string "You can choose which show to perform\nwhen you participate in the musical.\pThere is no need for Trainers to give\ncommands, but if your Pokémon is\lcarrying a Prop in its arms, it can use\lthat Prop to show off and appeal to the\laudience.\pDepending on how you Dress Up your\nPokémon, the reactions from the\laudience will change!\p$"
 	.align 2
 	.global gBwTextTable_286
 gBwTextTable_286:
@@ -18110,45 +18110,45 @@ gBwTextTable_286:
 gBwTextCount_286:
 	.4byte 70
 gBwText_287_0:
-	.string "Those in accord with Fate are\npreserved, and those who rebel against\lFate perish.$"
+	.string "Those in accord with Fate are\npreserved, and those who rebel against\lFate perish.\p$"
 gBwText_287_1:
-	.string "When the Way is forgotten,\nduty and justice appear.$"
+	.string "When the Way is forgotten,\nduty and justice appear.\p$"
 gBwText_287_2:
-	.string "One can lose the forest for the trees.$"
+	.string "One can lose the forest for the trees.\p$"
 gBwText_287_3:
-	.string "If you make a mistake and do not\ncorrect it, that is a second mistake.$"
+	.string "If you make a mistake and do not\ncorrect it, that is a second mistake.\p$"
 gBwText_287_4:
-	.string "Superior men understand what is right.\nInferior men understand what will sell.$"
+	.string "Superior men understand what is right.\nInferior men understand what will sell.\p$"
 gBwText_287_5:
-	.string "There are not two suns in the sky,\nnor two sovereigns over the people.$"
+	.string "There are not two suns in the sky,\nnor two sovereigns over the people.\p$"
 gBwText_287_6:
-	.string "Well...\pIf anything should happen to our king,\nit would be disastrous.\pIt would ruin Ghetsis's perfect plan!\pOur lord N will be disappointed, but\nthe six of us shall defeat you here!$"
+	.string "Well...\pIf anything should happen to our king,\nit would be disastrous.\pIt would ruin Ghetsis's perfect plan!\pOur lord N will be disappointed, but\nthe six of us shall defeat you here!\p$"
 gBwText_287_7:
-	.string "???: Can ya manage that?$"
+	.string "???: Can ya manage that?\p$"
 gBwText_287_8:
-	.string "Clay: Still standin', are ya,\n{STR_VAR_1}?$"
+	.string "Clay: Still standin', are ya,\n{STR_VAR_1}?\p$"
 gBwText_287_9:
-	.string "You...\nYou're Driftveil's...?!$"
+	.string "You...\nYou're Driftveil's...?!\p$"
 gBwText_287_10:
-	.string "Clay: Hrrmph! Ain't just me!$"
+	.string "Clay: Hrrmph! Ain't just me!\p$"
 gBwText_287_11:
-	.string "Lenora: So sorry...\pNot only are we stronger than you,\nbut there are a lot of us!$"
+	.string "Lenora: So sorry...\pNot only are we stronger than you,\nbut there are a lot of us!\p$"
 gBwText_287_12:
-	.string "Accursed Gym Leaders!$"
+	.string "Accursed Gym Leaders!\p$"
 gBwText_287_13:
-	.string "Elesa: Ignoring Team Plasma...\pThat would be a terrible thing\nfor us Gym Leaders to do.$"
+	.string "Elesa: Ignoring Team Plasma...\pThat would be a terrible thing\nfor us Gym Leaders to do.\p$"
 gBwText_287_14:
-	.string "Burgh: Bianca asked us to come, too.$"
+	.string "Burgh: Bianca asked us to come, too.\p$"
 gBwText_287_15:
-	.string "Brycen: ...$"
+	.string "Brycen: ...\p$"
 gBwText_287_16:
-	.string "Skyla: I'm fine! Don't worry!$"
+	.string "Skyla: I'm fine! Don't worry!\p$"
 gBwText_287_17:
-	.string "Iris: No need to worry!$"
+	.string "Iris: No need to worry!\p$"
 gBwText_287_18:
-	.string "Drayden: Holder of the Dark Stone,\nplease proceed!$"
+	.string "Drayden: Holder of the Dark Stone,\nplease proceed!\p$"
 gBwText_287_19:
-	.string "Drayden: Holder of the Light Stone,\nplease proceed!$"
+	.string "Drayden: Holder of the Light Stone,\nplease proceed!\p$"
 gBwText_287_20:
 	.string "Giallo: Ghetsis called us the chosen\nones.\pHe chose us and gathered us here\nso we can change the world!\lFor us, defeat is impossible!$"
 gBwText_287_21:
@@ -18218,11 +18218,11 @@ gBwTextTable_287:
 gBwTextCount_287:
 	.4byte 34
 gBwText_288_0:
-	.string "...\p...Come.$"
+	.string "...\p...Come.\p$"
 gBwText_288_1:
-	.string "In this castle, you may rest your\nPokémon and access your PC.\lFear not.$"
+	.string "In this castle, you may rest your\nPokémon and access your PC.\lFear not.\p$"
 gBwText_288_2:
-	.string "First, have your Pokémon rest in\nthat room.\pWhen they are healed, it is our lord N's\nwish that you be moved to the innermost\lpart of this castle.$"
+	.string "First, have your Pokémon rest in\nthat room.\pWhen they are healed, it is our lord N's\nwish that you be moved to the innermost\lpart of this castle.\p$"
 	.align 2
 	.global gBwTextTable_288
 gBwTextTable_288:
@@ -18245,7 +18245,7 @@ gBwTextTable_289:
 gBwTextCount_289:
 	.4byte 2
 gBwText_290_0:
-	.string "I am Anthea...\pTrainer. Before you go to confront my\nlord N, please take a moment to rest...$"
+	.string "I am Anthea...\pTrainer. Before you go to confront my\nlord N, please take a moment to rest...\p$"
 gBwText_290_1:
 	.string "Ah, good. Both you and your Pokémon\nregained energy...\pTrainers battle to practice their skills\nand to grow in experience, but never\lto hurt their Pokémon.\pMy lord N has realized this, deep down in\nhis heart...but he has spent too much\lpainful time here in this castle to\ladmit it...$"
 gBwText_290_2:
@@ -18278,9 +18278,9 @@ gBwTextTable_291:
 gBwTextCount_291:
 	.4byte 2
 gBwText_292_0:
-	.string "A battle between you and our lord N will\nreveal whether our lord N is a true hero.\pIt will also reveal how you feel about\nprotecting the current world,\lwhere people live with Pokémon.$"
+	.string "A battle between you and our lord N will\nreveal whether our lord N is a true hero.\pIt will also reveal how you feel about\nprotecting the current world,\lwhere people live with Pokémon.\p$"
 gBwText_292_1:
-	.string "A battle between you and our lord N\nwill reveal whether our lord N is\lan ideal hero.\pIt will also reveal how you feel about\nprotecting the current world,\lwhere people live with Pokémon.$"
+	.string "A battle between you and our lord N\nwill reveal whether our lord N is\lan ideal hero.\pIt will also reveal how you feel about\nprotecting the current world,\lwhere people live with Pokémon.\p$"
 	.align 2
 	.global gBwTextTable_292
 gBwTextTable_292:
@@ -18317,15 +18317,15 @@ gBwText_295_1:
 gBwText_295_2:
 	.string "Will you go to the Pokémon League?$"
 gBwText_295_3:
-	.string "Go!$"
+	.string "Go!\p$"
 gBwText_295_4:
 	.string "I see.$"
 gBwText_295_5:
-	.string "I don't need an item to catch\nPokémon anymore...$"
+	.string "I don't need an item to catch\nPokémon anymore...\p$"
 gBwText_295_6:
 	.string "Poké Balls...\pFrom my point of view, they are items\nthat keep Pokémon confined.\pBut for Trainers like you, they are a\nway to bond with Pokémon...\pIf you run out of Poké Balls,\ncome see me. I will give one to you.$"
 gBwText_295_7:
-	.string "You need a Poké Ball?\nOK. Take this.$"
+	.string "You need a Poké Ball?\nOK. Take this.\p$"
 	.align 2
 	.global gBwTextTable_295
 gBwTextTable_295:
@@ -18341,9 +18341,9 @@ gBwTextTable_295:
 gBwTextCount_295:
 	.4byte 8
 gBwText_296_0:
-	.string "That room was the world\nthat was provided to our lord N...$"
+	.string "That room was the world\nthat was provided to our lord N...\p$"
 gBwText_296_1:
-	.string "I don't feel anything, even when\nI go into the room...\lBut you may feel something.$"
+	.string "I don't feel anything, even when\nI go into the room...\lBut you may feel something.\p$"
 	.align 2
 	.global gBwTextTable_296
 gBwTextTable_296:
@@ -18407,21 +18407,21 @@ gBwTextTable_299:
 gBwTextCount_299:
 	.4byte 2
 gBwText_300_0:
-	.string "Ghetsis: Welcome,\nholder of the Dark Stone.$"
+	.string "Ghetsis: Welcome,\nholder of the Dark Stone.\p$"
 gBwText_300_1:
-	.string "Ghetsis: Welcome,\nholder of the Light Stone.$"
+	.string "Ghetsis: Welcome,\nholder of the Light Stone.\p$"
 gBwText_300_2:
-	.string "The castle that appeared as if it were\nenveloping the Pokémon League\lis a symbol.\lIt means Unova will change.$"
+	.string "The castle that appeared as if it were\nenveloping the Pokémon League\lis a symbol.\lIt means Unova will change.\p$"
 gBwText_300_3:
-	.string "The king of this castle is the\nstrongest Trainer in the world.\pHe is accompanied by the\nlegendary Pokémon.\pHe has defeated the Champion.\pAdded to all that, his heart burns\nwith the desire to improve the world.\pIf that's not what makes a hero,\nwhat more do you need?$"
+	.string "The king of this castle is the\nstrongest Trainer in the world.\pHe is accompanied by the\nlegendary Pokémon.\pHe has defeated the Champion.\pAdded to all that, his heart burns\nwith the desire to improve the world.\pIf that's not what makes a hero,\nwhat more do you need?\p$"
 gBwText_300_4:
-	.string "Now that the stage is set, we can\nseize people's minds and hearts.\pWe can bring into being the world\nthat I--no, that Team Plasma--desires\lmore easily than you can imagine!\pWe and only we will use Pokémon, and\nwe shall rule the powerless populace!$"
+	.string "Now that the stage is set, we can\nseize people's minds and hearts.\pWe can bring into being the world\nthat I--no, that Team Plasma--desires\lmore easily than you can imagine!\pWe and only we will use Pokémon, and\nwe shall rule the powerless populace!\p$"
 gBwText_300_5:
-	.string "I've been waiting so long for this!\pI've kept my silence so no one\ncould piece together what I planned.\lNow, those painful days are at an end!$"
+	.string "I've been waiting so long for this!\pI've kept my silence so no one\ncould piece together what I planned.\lNow, those painful days are at an end!\p$"
 gBwText_300_6:
-	.string "Go! Onward!$"
+	.string "Go! Onward!\p$"
 gBwText_300_7:
-	.string "Discover whether you have what\nit takes to be a hero!$"
+	.string "Discover whether you have what\nit takes to be a hero!\p$"
 gBwText_300_8:
 	.string "Ghetsis: Go!\nHolder of the Dark Stone!\pIn this room, you can learn whether\nyou, too, can be a hero!$"
 gBwText_300_9:
@@ -18443,53 +18443,53 @@ gBwTextTable_300:
 gBwTextCount_300:
 	.4byte 10
 gBwText_301_0:
-	.string "N: What I desire is a world for Pokémon,\nand Pokémon alone.\pI will separate Pokémon from people, so\nPokémon can regain their original power.$"
+	.string "N: What I desire is a world for Pokémon,\nand Pokémon alone.\pI will separate Pokémon from people, so\nPokémon can regain their original power.\p$"
 gBwText_301_1:
-	.string "It's time to settle this once and for\nall!\pMy determination is absolute!\pI will prove the value of my beliefs\neven if it means my Pokémon friends get\lhurt!\pSince you've come this far,\nI believe you are equally determined.\pIf that's so, prove it to me! Show me\nthe depth of your determination!$"
+	.string "It's time to settle this once and for\nall!\pMy determination is absolute!\pI will prove the value of my beliefs\neven if it means my Pokémon friends get\lhurt!\pSince you've come this far,\nI believe you are equally determined.\pIf that's so, prove it to me! Show me\nthe depth of your determination!\p$"
 gBwText_301_2:
-	.string "N: What I desire is a world for Pokémon,\nand Pokémon alone.\pI will separate Pokémon from people, so\nPokémon can regain their original power.$"
+	.string "N: What I desire is a world for Pokémon,\nand Pokémon alone.\pI will separate Pokémon from people, so\nPokémon can regain their original power.\p$"
 gBwText_301_3:
-	.string "It's time to settle this once and for\nall!\pMy determination is absolute!\pI will prove the value of my beliefs\neven if it means my Pokémon friends get\lhurt!\pSince you've come this far,\nI believe you are equally determined.\pIf that's so, prove it to me! Show me\nthe depth of your determination!$"
+	.string "It's time to settle this once and for\nall!\pMy determination is absolute!\pI will prove the value of my beliefs\neven if it means my Pokémon friends get\lhurt!\pSince you've come this far,\nI believe you are equally determined.\pIf that's so, prove it to me! Show me\nthe depth of your determination!\p$"
 gBwText_301_4:
 	.string "$"
 gBwText_301_5:
 	.string "$"
 gBwText_301_6:
-	.string "N: You came all this way to battle me...\nBut Zekrom is not responding.\pYou haven't yet been recognized\nas the hero, have you?\pHow disappointing.\pI actually kind of liked you a little.\pThrough our many battles, I got the\nfeeling that you might be a Trainer\lwho truly cares for Pokémon!$"
+	.string "N: You came all this way to battle me...\nBut Zekrom is not responding.\pYou haven't yet been recognized\nas the hero, have you?\pHow disappointing.\pI actually kind of liked you a little.\pThrough our many battles, I got the\nfeeling that you might be a Trainer\lwho truly cares for Pokémon!\p$"
 gBwText_301_7:
-	.string "N: You came all this way to battle me...\nBut Reshiram is not responding.\pYou haven't yet been recognized\nas the hero, have you?\pHow disappointing.\pI actually kind of liked you a little.\pThrough our many battles, I got the\nfeeling that you might be a Trainer\lwho truly cares for Pokémon!$"
+	.string "N: You came all this way to battle me...\nBut Reshiram is not responding.\pYou haven't yet been recognized\nas the hero, have you?\pHow disappointing.\pI actually kind of liked you a little.\pThrough our many battles, I got the\nfeeling that you might be a Trainer\lwho truly cares for Pokémon!\p$"
 gBwText_301_8:
-	.string "But I was kidding myself.\pThe idea of Trainers getting to know\neach other through battles is\lridiculous!$"
+	.string "But I was kidding myself.\pThe idea of Trainers getting to know\neach other through battles is\lridiculous!\p$"
 gBwText_301_9:
-	.string "You have two options.\pChallenge me to a fight you can't win,\nor leave this place and watch the birth\lof a new world where Pokémon\lare free of people!$"
+	.string "You have two options.\pChallenge me to a fight you can't win,\nor leave this place and watch the birth\lof a new world where Pokémon\lare free of people!\p$"
 gBwText_301_10:
-	.string "But I was kidding myself.\pThe idea of Trainers getting to know\neach other through battles is\lridiculous!$"
+	.string "But I was kidding myself.\pThe idea of Trainers getting to know\neach other through battles is\lridiculous!\p$"
 gBwText_301_11:
-	.string "You have two options.\pChallenge me to a fight you can't win,\nor leave this place and watch the birth\lof a new world where Pokémon\lare free of people!$"
+	.string "You have two options.\pChallenge me to a fight you can't win,\nor leave this place and watch the birth\lof a new world where Pokémon\lare free of people!\p$"
 gBwText_301_12:
-	.string "N: Reshiram! Come to me!$"
+	.string "N: Reshiram! Come to me!\p$"
 gBwText_301_13:
-	.string "N: Zekrom! Come to me!$"
+	.string "N: Zekrom! Come to me!\p$"
 gBwText_301_14:
 	.string "The Dark Stone...\nIt's trembling inside the Bag!$"
 gBwText_301_15:
 	.string "The Light Stone...\nIt's trembling inside the Bag!$"
 gBwText_301_16:
-	.string "N: Your Dark Stone is...\pI mean, Zekrom is...$"
+	.string "N: Your Dark Stone is...\pI mean, Zekrom is...\p$"
 gBwText_301_17:
-	.string "N: Your Light Stone is...\pI mean, Reshiram is...$"
+	.string "N: Your Light Stone is...\pI mean, Reshiram is...\p$"
 gBwText_301_18:
 	.string "The Dark Stone draws in the aura of\nthe surroundings and converts it into\la powerful force, which is...now...\pBeing released!$"
 gBwText_301_19:
 	.string "The Light Stone draws in the aura of\nthe surroundings and converts it into\la powerful force, which is...now...\pBeing released!$"
 gBwText_301_20:
-	.string "N: Reshiram and Zekrom...\pThey were once one life.\nOne Pokémon.\pComplete opposites, yet the same.\pReshiram and Zekrom are Pokémon that\nappear before the hero they recognize.\pAh... I see.\nYou really are a hero, too.$"
+	.string "N: Reshiram and Zekrom...\pThey were once one life.\nOne Pokémon.\pComplete opposites, yet the same.\pReshiram and Zekrom are Pokémon that\nappear before the hero they recognize.\pAh... I see.\nYou really are a hero, too.\p$"
 gBwText_301_21:
-	.string "N: Zekrom and Reshiram...\pThey were once one life.\nOne Pokémon.\pComplete opposites, yet the same.\pZekrom and Reshiram are Pokémon that\nappear before the hero they recognize.\pAh... I see.\nYou really are a hero, too.$"
+	.string "N: Zekrom and Reshiram...\pThey were once one life.\nOne Pokémon.\pComplete opposites, yet the same.\pZekrom and Reshiram are Pokémon that\nappear before the hero they recognize.\pAh... I see.\nYou really are a hero, too.\p$"
 gBwText_301_22:
-	.string "I'll tell you what that\nPokémon is saying to you.\p“I want to battle with you.\nTry to make me your friend and ally.“\pIt plans to test you to see if you are\nreally pursuing ideals.\pI, also, am curious to see\nhow powerful you are.\pNow, catch Zekrom and make it your ally!$"
+	.string "I'll tell you what that\nPokémon is saying to you.\p“I want to battle with you.\nTry to make me your friend and ally.“\pIt plans to test you to see if you are\nreally pursuing ideals.\pI, also, am curious to see\nhow powerful you are.\pNow, catch Zekrom and make it your ally!\p$"
 gBwText_301_23:
-	.string "I'll tell you what that\nPokémon is saying to you.\p“I want to battle with you.\nTry to make me your friend and ally.“\pIt plans to test you to see if you are\nreally pursuing truth.\pI, also, am curious to see\nhow powerful you are.\pNow, catch Reshiram\nand make it your ally!$"
+	.string "I'll tell you what that\nPokémon is saying to you.\p“I want to battle with you.\nTry to make me your friend and ally.“\pIt plans to test you to see if you are\nreally pursuing truth.\pI, also, am curious to see\nhow powerful you are.\pNow, catch Reshiram\nand make it your ally!\p$"
 gBwText_301_24:
 	.string "Bazzazzazzash!$"
 gBwText_301_25:
@@ -18499,53 +18499,53 @@ gBwText_301_26:
 gBwText_301_27:
 	.string "Reshiram is gazing at {STR_VAR_1} as if\nto say, “Try to catch me!“$"
 gBwText_301_28:
-	.string "N: Ah... I see.\pZekrom, who is said to lend its power\nto the hero who searches for ideals,\lhas recognized your power\land now agrees to stand by your side...$"
+	.string "N: Ah... I see.\pZekrom, who is said to lend its power\nto the hero who searches for ideals,\lhas recognized your power\land now agrees to stand by your side...\p$"
 gBwText_301_29:
-	.string "N: Ah... I see.\pReshiram, who is said to lend its power\nto the hero who searches for truth,\lhas recognized your power\land now agrees to stand by your side... $"
+	.string "N: Ah... I see.\pReshiram, who is said to lend its power\nto the hero who searches for truth,\lhas recognized your power\land now agrees to stand by your side... \p$"
 gBwText_301_30:
-	.string "N: Hold on. Your Pokémon are hurt.\pThere is no triumph to be gained in\nbattling a weakened opponent.$"
+	.string "N: Hold on. Your Pokémon are hurt.\pThere is no triumph to be gained in\nbattling a weakened opponent.\p$"
 gBwText_301_31:
 	.string "N fully restored {STR_VAR_1}'s Pokémon!$"
 gBwText_301_32:
-	.string "N: Now, I will create the future I\ndesire!\pI shall sweep you before me!$"
+	.string "N: Now, I will create the future I\ndesire!\pI shall sweep you before me!\p$"
 gBwText_301_33:
-	.string "N: ...\n...\pReshiram and I were beaten.\pYour ideals... Your feelings... They were\nstronger than mine, it seems...$"
+	.string "N: ...\n...\pReshiram and I were beaten.\pYour ideals... Your feelings... They were\nstronger than mine, it seems...\p$"
 gBwText_301_34:
-	.string "N: ...\n...\pZekrom and I were beaten.\pYour truth... Your feelings... They were\nstronger than mine, it seems...$"
+	.string "N: ...\n...\pZekrom and I were beaten.\pYour truth... Your feelings... They were\nstronger than mine, it seems...\p$"
 gBwText_301_35:
-	.string "N: Zekrom and Reshiram...\pEach of them choosing a different\nhero... Is that even possible?\pTwo heroes living at the same time--\none that pursues ideals and\lone that pursues truth.\lCould...could they both be right?$"
+	.string "N: Zekrom and Reshiram...\pEach of them choosing a different\nhero... Is that even possible?\pTwo heroes living at the same time--\none that pursues ideals and\lone that pursues truth.\lCould...could they both be right?\p$"
 gBwText_301_36:
-	.string "I don't know.\pIt's not by rejecting different ideas,\nbut by accepting different ideas that\lthe world creates a chemical reaction.\pThis is truly the formula\nfor changing the world.$"
+	.string "I don't know.\pIt's not by rejecting different ideas,\nbut by accepting different ideas that\lthe world creates a chemical reaction.\pThis is truly the formula\nfor changing the world.\p$"
 gBwText_301_37:
-	.string "N: Reshiram and Zekrom...\pEach of them choosing a different\nhero... Is that even possible?\pTwo heroes living at the same time--\none that pursues truth and\lone that pursues ideals.\lCould... Could they both be right?$"
+	.string "N: Reshiram and Zekrom...\pEach of them choosing a different\nhero... Is that even possible?\pTwo heroes living at the same time--\none that pursues truth and\lone that pursues ideals.\lCould... Could they both be right?\p$"
 gBwText_301_38:
-	.string "I don't know.\pIt's not by rejecting different ideas,\nbut by accepting different ideas that\lthe world creates a chemical reaction.\pThis is truly the formula\nfor changing the world.$"
+	.string "I don't know.\pIt's not by rejecting different ideas,\nbut by accepting different ideas that\lthe world creates a chemical reaction.\pThis is truly the formula\nfor changing the world.\p$"
 gBwText_301_39:
-	.string "Ghetsis: After all of that, do you think\nyou're still worthy of sharing the name\lHarmonia with me?\pYou good-for-nothing boy!$"
+	.string "Ghetsis: After all of that, do you think\nyou're still worthy of sharing the name\lHarmonia with me?\pYou good-for-nothing boy!\p$"
 gBwText_301_40:
-	.string "Ghetsis: To start with, I spurred N into\npursuing the truth. The reason we\lreawakened the legendary Pokémon now\lwas to give MY Team Plasma more power!\pPower to control the fearful masses!\nThat at least was well done.$"
+	.string "Ghetsis: To start with, I spurred N into\npursuing the truth. The reason we\lreawakened the legendary Pokémon now\lwas to give MY Team Plasma more power!\pPower to control the fearful masses!\nThat at least was well done.\p$"
 gBwText_301_41:
-	.string "Ghetsis: To start with, I spurred N into\npursuing ideals. The reason we\lreawakened the legendary Pokémon now\lwas to give MY Team Plasma more power!\pPower to control the fearful masses!\nThat at least was well done.$"
+	.string "Ghetsis: To start with, I spurred N into\npursuing ideals. The reason we\lreawakened the legendary Pokémon now\lwas to give MY Team Plasma more power!\pPower to control the fearful masses!\nThat at least was well done.\p$"
 gBwText_301_42:
-	.string "After saying you had to put your\nbeliefs on the line and battle to see\lwhich one chosen by the legendary\lPokémon was the true hero...\pYou lost to an ordinary Trainer! There\nis such a thing as being too stupid!\pAdd it up, and you are nothing more\nthan a warped, defective boy\lwho knows nothing but Pokémon...$"
+	.string "After saying you had to put your\nbeliefs on the line and battle to see\lwhich one chosen by the legendary\lPokémon was the true hero...\pYou lost to an ordinary Trainer! There\nis such a thing as being too stupid!\pAdd it up, and you are nothing more\nthan a warped, defective boy\lwho knows nothing but Pokémon...\p$"
 gBwText_301_43:
-	.string "{STR_VAR_1}! I never would have\nthought the legendary Pokémon\lwould choose a Trainer like you!\lIt caught me completely off guard.$"
+	.string "{STR_VAR_1}! I never would have\nthought the legendary Pokémon\lwould choose a Trainer like you!\lIt caught me completely off guard.\p$"
 gBwText_301_44:
-	.string "This doesn't change my goal.\nMy plans have not been disturbed!\pIn order to rule this world utterly,\nin order to manipulate the hearts\lof people who know nothing,\lI will have N be the king of Team Plasma.\pBut, for that to work, you--\nsince you know the truth--\lYou must be eliminated!$"
+	.string "This doesn't change my goal.\nMy plans have not been disturbed!\pIn order to rule this world utterly,\nin order to manipulate the hearts\lof people who know nothing,\lI will have N be the king of Team Plasma.\pBut, for that to work, you--\nsince you know the truth--\lYou must be eliminated!\p$"
 gBwText_301_45:
-	.string "Cheren: Rule the world??\pWasn't Team Plasma's goal to\nliberate Pokémon?$"
+	.string "Cheren: Rule the world??\pWasn't Team Plasma's goal to\nliberate Pokémon?\p$"
 gBwText_301_46:
-	.string "Ghetsis: That was just a convenient lie\nthat I needed to create Team Plasma.\pUse your head. What's to be gained from\nletting go of useful things like\lPokémon?\pCertainly, manipulating Pokémon\nhelps people expand their possibilities.\lThat much, I can agree with.\pSo it naturally follows that only I\nshould be able to use Pokémon!$"
+	.string "Ghetsis: That was just a convenient lie\nthat I needed to create Team Plasma.\pUse your head. What's to be gained from\nletting go of useful things like\lPokémon?\pCertainly, manipulating Pokémon\nhelps people expand their possibilities.\lThat much, I can agree with.\pSo it naturally follows that only I\nshould be able to use Pokémon!\p$"
 gBwText_301_47:
-	.string "Alder: You fool!\nThat's a ridiculous idea!$"
+	.string "Alder: You fool!\nThat's a ridiculous idea!\p$"
 gBwText_301_48:
-	.string "Ghetsis: You can say whatever you want.\pA Pokémon, even if it's revered as a\ndeity, is still just a Pokémon.\p{STR_VAR_1}, so what if it chose you!\nThat doesn't mean you're a threat.\pCome on! Now you'll face ME in battle!\pI can't wait to see the look on your\nface when you've lost all hope!$"
+	.string "Ghetsis: You can say whatever you want.\pA Pokémon, even if it's revered as a\ndeity, is still just a Pokémon.\p{STR_VAR_1}, so what if it chose you!\nThat doesn't mean you're a threat.\pCome on! Now you'll face ME in battle!\pI can't wait to see the look on your\nface when you've lost all hope!\p$"
 gBwText_301_49:
-	.string "N: {STR_VAR_1}!$"
+	.string "N: {STR_VAR_1}!\p$"
 gBwText_301_50:
-	.string "N: {STR_VAR_1}!$"
+	.string "N: {STR_VAR_1}!\p$"
 gBwText_301_51:
-	.string "Ghetsis: I won't allow anyone to stop\nme! No matter who does what!$"
+	.string "Ghetsis: I won't allow anyone to stop\nme! No matter who does what!\p$"
 gBwText_301_52:
 	.string "Cheren: I'll never forgive you.\pUsing power for your selfish purposes...\nYour selfish and evil purposes!$"
 gBwText_301_53:
@@ -18557,55 +18557,55 @@ gBwText_301_55:
 gBwText_301_56:
 	.string "Pweesh...$"
 gBwText_301_57:
-	.string "Ghetsis: What?!\pI created Team Plasma with my own\nhands. I'm absolutely perfect! I AM\lPERFECTION!\pI am the perfect ruler of\na perfect new world!$"
+	.string "Ghetsis: What?!\pI created Team Plasma with my own\nhands. I'm absolutely perfect! I AM\lPERFECTION!\pI am the perfect ruler of\na perfect new world!\p$"
 gBwText_301_58:
-	.string "Alder: Now, N...\pDo you still think Pokémon\nand people should be separated?$"
+	.string "Alder: Now, N...\pDo you still think Pokémon\nand people should be separated?\p$"
 gBwText_301_59:
-	.string "Ghetsis: Mwa ha ha!\pSince I couldn't become the hero and\nobtain the legendary Pokémon myself...\pI prepared someone for that\npurpose--N!\pHe's nothing more than a freak\nwithout a human heart.\pDo you think you're going to get\nthrough to a warped person like that?!$"
+	.string "Ghetsis: Mwa ha ha!\pSince I couldn't become the hero and\nobtain the legendary Pokémon myself...\pI prepared someone for that\npurpose--N!\pHe's nothing more than a freak\nwithout a human heart.\pDo you think you're going to get\nthrough to a warped person like that?!\p$"
 gBwText_301_60:
-	.string "Cheren: Alder, it's a waste of valuable\ntime listening to him ramble on.\pHe is the one without a human heart!$"
+	.string "Cheren: Alder, it's a waste of valuable\ntime listening to him ramble on.\pHe is the one without a human heart!\p$"
 gBwText_301_61:
-	.string "Alder: You're right.\nHe's truly pitiful.$"
+	.string "Alder: You're right.\nHe's truly pitiful.\p$"
 gBwText_301_62:
-	.string "N...\nI'm sure you have much to think about.\pI know you were not pursuing the truth\nbecause of Ghetsis's manipulation, but\lbecause your heart was truly inspired.\pThat is why you were able to meet the\nlegendary Pokémon!$"
+	.string "N...\nI'm sure you have much to think about.\pI know you were not pursuing the truth\nbecause of Ghetsis's manipulation, but\lbecause your heart was truly inspired.\pThat is why you were able to meet the\nlegendary Pokémon!\p$"
 gBwText_301_63:
-	.string "N...\nI'm sure you have much to think about.\pI know you were not pursuing ideals\nbecause of Ghetsis's manipulation, but\lbecause your heart was really inspired.\pThat is why you were able to meet the\nlegendary Pokémon!$"
+	.string "N...\nI'm sure you have much to think about.\pI know you were not pursuing ideals\nbecause of Ghetsis's manipulation, but\lbecause your heart was really inspired.\pThat is why you were able to meet the\nlegendary Pokémon!\p$"
 gBwText_301_64:
-	.string "N: But...I have no right to be the hero!$"
+	.string "N: But...I have no right to be the hero!\p$"
 gBwText_301_65:
-	.string "Alder: Is that so?\pWhat you and the legendary Pokémon\nare going to do from now on...\lThat's important, wouldn't you say?$"
+	.string "Alder: Is that so?\pWhat you and the legendary Pokémon\nare going to do from now on...\lThat's important, wouldn't you say?\p$"
 gBwText_301_66:
-	.string "N: Acting like you understand...\pUp till now, we've been fighting each\nother over our beliefs!\pYet, despite that... Why?!$"
+	.string "N: Acting like you understand...\pUp till now, we've been fighting each\nother over our beliefs!\pYet, despite that... Why?!\p$"
 gBwText_301_67:
-	.string "Alder: N, even if we don't understand\neach other, that's not a reason\lto reject each other.\pThere are two sides to any argument.\pIs there one point of view that has all\nthe answers? Give it some thought.$"
+	.string "Alder: N, even if we don't understand\neach other, that's not a reason\lto reject each other.\pThere are two sides to any argument.\pIs there one point of view that has all\nthe answers? Give it some thought.\p$"
 gBwText_301_68:
-	.string "N: I want to talk to you about\nsomething.$"
+	.string "N: I want to talk to you about\nsomething.\p$"
 gBwText_301_69:
-	.string "It's about when I first met\nyou in Accumula Town.\pI was shocked when I heard what\nyour Pokémon was saying.$"
+	.string "It's about when I first met\nyou in Accumula Town.\pI was shocked when I heard what\nyour Pokémon was saying.\p$"
 gBwText_301_70:
-	.string "I was shocked because that\nPokémon said it liked you.\pIt said it wanted to be with you.$"
+	.string "I was shocked because that\nPokémon said it liked you.\pIt said it wanted to be with you.\p$"
 gBwText_301_71:
-	.string "I couldn't understand it.\pI couldn't believe there were\nPokémon that liked people.\pBecause, up until that moment,\nI'd never known a Pokémon like that.$"
+	.string "I couldn't understand it.\pI couldn't believe there were\nPokémon that liked people.\pBecause, up until that moment,\nI'd never known a Pokémon like that.\p$"
 gBwText_301_72:
-	.string "The longer my journey continued,\nthe more unsure I became.\pAll I kept meeting were Pokémon and\npeople who communicated with one\lanother and helped one another.\pThat was why I needed to confirm my\nbeliefs by battling with you.\pI wanted to confront you hero-to-hero.\nI needed that more than anything.$"
+	.string "The longer my journey continued,\nthe more unsure I became.\pAll I kept meeting were Pokémon and\npeople who communicated with one\lanother and helped one another.\pThat was why I needed to confirm my\nbeliefs by battling with you.\pI wanted to confront you hero-to-hero.\nI needed that more than anything.\p$"
 gBwText_301_73:
-	.string "There's no way a person like me,\nsomeone who understands only\lPokémon--\pNo, actually...\nI didn't understand them, either.\pNo way could I measure up to you,\nwhen you had met so many Pokémon\land were surrounded by friends...$"
+	.string "There's no way a person like me,\nsomeone who understands only\lPokémon--\pNo, actually...\nI didn't understand them, either.\pNo way could I measure up to you,\nwhen you had met so many Pokémon\land were surrounded by friends...\p$"
 gBwText_301_74:
-	.string "N: The Champion has forgiven me, and...\pWhat I should do now is something\nI'll have to decide for myself.$"
+	.string "N: The Champion has forgiven me, and...\pWhat I should do now is something\nI'll have to decide for myself.\p$"
 gBwText_301_75:
-	.string "{STR_VAR_1}!$"
+	.string "{STR_VAR_1}!\p$"
 gBwText_301_76:
-	.string "You said you have a dream...\nThat dream... Make it come true!\pWonderful dreams and ideals give\nyou the power to change the world!\lIf anyone can, it's you! {STR_VAR_1}!$"
+	.string "You said you have a dream...\nThat dream... Make it come true!\pWonderful dreams and ideals give\nyou the power to change the world!\lIf anyone can, it's you! {STR_VAR_1}!\p$"
 gBwText_301_77:
-	.string "Dream your dream!\pThen, pursue the ideals to make that\ndream a reality, and someday you will\lachieve all that you dreamed of!$"
+	.string "Dream your dream!\pThen, pursue the ideals to make that\ndream a reality, and someday you will\lachieve all that you dreamed of!\p$"
 gBwText_301_78:
-	.string "You said you have a dream...\nThat dream... Make it come true!\pMake your wonderful dream a reality,\nand it will become your truth!\l{STR_VAR_1}! If anyone can, it's you!$"
+	.string "You said you have a dream...\nThat dream... Make it come true!\pMake your wonderful dream a reality,\nand it will become your truth!\l{STR_VAR_1}! If anyone can, it's you!\p$"
 gBwText_301_79:
-	.string "Dream your dream!\pFollow the path of truth to make that\ndream a reality, and someday you will\lachieve all that you dreamed of!$"
+	.string "Dream your dream!\pFollow the path of truth to make that\ndream a reality, and someday you will\lachieve all that you dreamed of!\p$"
 gBwText_301_80:
-	.string "Well, then...$"
+	.string "Well, then...\p$"
 gBwText_301_81:
-	.string "Farewell!$"
+	.string "Farewell!\p$"
 gBwText_301_82:
 	.string "$"
 gBwText_301_83:
@@ -18649,7 +18649,7 @@ gBwText_301_101:
 gBwText_301_102:
 	.string "Not adding {STR_VAR_2} to your party...\nIs that OK?$"
 gBwText_301_103:
-	.string "Send which Pokémon back to your Box?$"
+	.string "Send which Pokémon back to your Box?\p$"
 gBwText_301_104:
 	.string "Sending {STR_VAR_3} back to your Box...\nIs that OK?$"
 gBwText_301_105:
@@ -18769,11 +18769,11 @@ gBwTextCount_301:
 gBwText_302_0:
 	.string "Hello, hello!\nI am the official Name Rater!\pWant me to rate the nicknames\nof your Pokémon?$"
 gBwText_302_1:
-	.string "Which Pokémon's nickname\nshould I critique?$"
+	.string "Which Pokémon's nickname\nshould I critique?\p$"
 gBwText_302_2:
 	.string "Hmmm. {STR_VAR_1}, is it?\pThat sounds good! It's a very “you“\nsort of name.\pBut if you'd like to change it, I can\nhelp you do that. How about it?$"
 gBwText_302_3:
-	.string "Excellent! What would you like\nthe new nickname to be?$"
+	.string "Excellent! What would you like\nthe new nickname to be?\p$"
 gBwText_302_4:
 	.string "Done! From now on, this Pokémon\nshall be known as {STR_VAR_1}!\pYou're right, that does seem to fit it\nbetter. Nicely done!$"
 gBwText_302_5:
@@ -18812,9 +18812,9 @@ gBwText_303_4:
 gBwText_303_5:
 	.string "$"
 gBwText_303_6:
-	.string "The Entralink is a mysterious place to\nconnect with someone's world.\pIf you cross a bridge in the Entralink,\nyou will be able to go to someone's\lworld.\pThere, you should be able to help the\nadventurer in that world.$"
+	.string "The Entralink is a mysterious place to\nconnect with someone's world.\pIf you cross a bridge in the Entralink,\nyou will be able to go to someone's\lworld.\pThere, you should be able to help the\nadventurer in that world.\p$"
 gBwText_303_7:
-	.string "The power stored in this tree is called\nPass Power.\pYou can register only one Pass Power in\nyour C-Gear. You use it by aiming at\lpeople you pass by with the\lTag Log.\pBut you need a Pass Orb to use\nPass Power.\pCarry out a mission in someone else's\nworld and collect Pass Orbs.$"
+	.string "The power stored in this tree is called\nPass Power.\pYou can register only one Pass Power in\nyour C-Gear. You use it by aiming at\lpeople you pass by with the\lTag Log.\pBut you need a Pass Orb to use\nPass Power.\pCarry out a mission in someone else's\nworld and collect Pass Orbs.\p$"
 gBwText_303_8:
 	.string "Entralink$"
 gBwText_303_9:
@@ -18822,19 +18822,19 @@ gBwText_303_9:
 gBwText_303_10:
 	.string "Cancel$"
 gBwText_303_11:
-	.string "Oh, someone showed up...\nWelcome to the Entralink.\pHm?\pJudging by the look of you, you don't\nseem to know where you are.$"
+	.string "Oh, someone showed up...\nWelcome to the Entralink.\pHm?\pJudging by the look of you, you don't\nseem to know where you are.\p$"
 gBwText_303_12:
-	.string "This is an island called the Entralink.\nIt's located in the center of the\lUnova region.\pThe Entralink is a mysterious place\nwhere you can connect with someone's\lworld.\pIf you go to someone's world by passing\nthrough this island, you will be able to\lmeet an adventurer in the world.$"
+	.string "This is an island called the Entralink.\nIt's located in the center of the\lUnova region.\pThe Entralink is a mysterious place\nwhere you can connect with someone's\lworld.\pIf you go to someone's world by passing\nthrough this island, you will be able to\lmeet an adventurer in the world.\p$"
 gBwText_303_13:
 	.string "And you can help that adventurer.\pYes! If you want to help, cross a bridge\nin this island and go to someone's\lworld.\pThere must be someone who is waiting\nfor you there!$"
 gBwText_303_14:
-	.string "This bridge will connect to someone\nelse's world.$"
+	.string "This bridge will connect to someone\nelse's world.\p$"
 gBwText_303_15:
 	.string "Is there anything you'd like to know\nabout a connection at a bridge?$"
 gBwText_303_16:
-	.string "When you are on a bridge, a search will\nstart to find a person to connect with.\pIf the bridge connects, you will be able\nto cross into that person's world.$"
+	.string "When you are on a bridge, a search will\nstart to find a person to connect with.\pIf the bridge connects, you will be able\nto cross into that person's world.\p$"
 gBwText_303_17:
-	.string "This bridge will connect to the world of\na person who is having an adventurous\ljourney in a town or on a road around\lthe Entralink.\pIf you cross the bridge, you will be able\nto help with that person's adventure.$"
+	.string "This bridge will connect to the world of\na person who is having an adventurous\ljourney in a town or on a road around\lthe Entralink.\pIf you cross the bridge, you will be able\nto help with that person's adventure.\p$"
 gBwText_303_18:
 	.string "Now, please go to the bridge.\pIf it connects to someone else's world,\nyou'll be able to cross.$"
 gBwText_303_19:
@@ -18844,13 +18844,13 @@ gBwText_303_20:
 gBwText_303_21:
 	.string "Cancel$"
 gBwText_303_22:
-	.string "This bridge will connect to someone\nelse's world.$"
+	.string "This bridge will connect to someone\nelse's world.\p$"
 gBwText_303_23:
 	.string "Is there anything you'd like to know\nabout a connection at a bridge?$"
 gBwText_303_24:
-	.string "When you are on a bridge, a search will\nstart to find a person to connect with.\pIf the bridge connects, you will be able\nto cross into that person's world.$"
+	.string "When you are on a bridge, a search will\nstart to find a person to connect with.\pIf the bridge connects, you will be able\nto cross into that person's world.\p$"
 gBwText_303_25:
-	.string "This bridge will connect to the world of\na person who is having an adventurous\ljourney in a town or on a road around\lthe Entralink.\pIf you cross the bridge, you will be able\nto help with that person's adventure.$"
+	.string "This bridge will connect to the world of\na person who is having an adventurous\ljourney in a town or on a road around\lthe Entralink.\pIf you cross the bridge, you will be able\nto help with that person's adventure.\p$"
 gBwText_303_26:
 	.string "Now, please go to the bridge.\pIf it connects to someone else's world,\nyou'll be able to cross.$"
 gBwText_303_27:
@@ -18860,13 +18860,13 @@ gBwText_303_28:
 gBwText_303_29:
 	.string "Cancel$"
 gBwText_303_30:
-	.string "The Entree Forest connects dreams\nand reality.\pPeople say dreams come true here.$"
+	.string "The Entree Forest connects dreams\nand reality.\pPeople say dreams come true here.\p$"
 gBwText_303_31:
 	.string "Is there anything you'd like to know\nabout the Entree Forest?$"
 gBwText_303_32:
-	.string "The Entree Forest is a place where\ndreams come true.\pWhen a dreaming Pokémon wakes up in\nGame Sync, its dream will come true in\lthis forest.$"
+	.string "The Entree Forest is a place where\ndreams come true.\pWhen a dreaming Pokémon wakes up in\nGame Sync, its dream will come true in\lthis forest.\p$"
 gBwText_303_33:
-	.string "Pokémon that your Pokémon met in its\ndream will show up in the Entralink\lin a Forest Clearing.\pPokémon in a Forest Clearing will be\nyour friends for sure!\pIf you move the Pokémon to the Deepest\nClearing, they will wait for you there.$"
+	.string "Pokémon that your Pokémon met in its\ndream will show up in the Entralink\lin a Forest Clearing.\pPokémon in a Forest Clearing will be\nyour friends for sure!\pIf you move the Pokémon to the Deepest\nClearing, they will wait for you there.\p$"
 gBwText_303_34:
 	.string "When your Pokémon wakes up from a\ndream, please come to this forest.$"
 gBwText_303_35:
@@ -18878,17 +18878,17 @@ gBwText_303_37:
 gBwText_303_38:
 	.string "You can go back to the original world\nfrom this place.\pIf you want to go back to the original\nworld, please come back here.$"
 gBwText_303_39:
-	.string "Welcome to someone else's world.\pHere, you can help the adventurer in\nthis world.\pNow, touch this tree to receive\na mission.$"
+	.string "Welcome to someone else's world.\pHere, you can help the adventurer in\nthis world.\pNow, touch this tree to receive\na mission.\p$"
 gBwText_303_40:
 	.string "Is there anything you'd like to know?$"
 gBwText_303_41:
 	.string "Now, receive a mission and\nhelp the adventurer.$"
 gBwText_303_42:
-	.string "To help the adventurer traveling in\nthis world, touch this tree and receive\la mission.$"
+	.string "To help the adventurer traveling in\nthis world, touch this tree and receive\la mission.\p$"
 gBwText_303_43:
-	.string "A mission is a means to help the\nadventurer in this world.\pIf you check this tree, you can receive\na mission.\pNow, receive a mission and go find\nthe adventurer.$"
+	.string "A mission is a means to help the\nadventurer in this world.\pIf you check this tree, you can receive\na mission.\pNow, receive a mission and go find\nthe adventurer.\p$"
 gBwText_303_44:
-	.string "In this world, you can travel by warping\naround, because this world is made of\lyour dream.\pIf you imagine a place, you can\nwarp there.\pNow, receive a mission and go find\nthe adventurer.$"
+	.string "In this world, you can travel by warping\naround, because this world is made of\lyour dream.\pIf you imagine a place, you can\nwarp there.\pNow, receive a mission and go find\nthe adventurer.\p$"
 gBwText_303_45:
 	.string "Mission$"
 gBwText_303_46:
@@ -19058,61 +19058,61 @@ gBwText_313_4:
 gBwText_313_5:
 	.string "$"
 gBwText_313_6:
-	.string "OK, OK. Come here. Stand right there!$"
+	.string "OK, OK. Come here. Stand right there!\p$"
 gBwText_313_7:
-	.string "Well, let's begin! Allons-y!$"
+	.string "Well, let's begin! Allons-y!\p$"
 gBwText_313_8:
-	.string "Great! Molto bene!$"
+	.string "Great! Molto bene!\p$"
 gBwText_313_9:
-	.string "You're just as skillful as I expected!\nPoké Transfer is working!\pBut hey, {STR_VAR_1}, you can't fool me!\nI bet you can do even better than this.\pA Trainer of your caliber can make\nreally good use of Poké Transfer!$"
+	.string "You're just as skillful as I expected!\nPoké Transfer is working!\pBut hey, {STR_VAR_1}, you can't fool me!\nI bet you can do even better than this.\pA Trainer of your caliber can make\nreally good use of Poké Transfer!\p$"
 gBwText_313_10:
-	.string "Wunderbar! Magnifique! Brilliant!\nYour skill is impressive!\pThis is the very reason why we\nscientists are doing research!\pBut, {STR_VAR_1}! I think a Trainer with\nyour experience can make use of it\leven more elegantly.\pPlease master your genius handling of\nPoké Transfer, and show us how\lit's done!$"
+	.string "Wunderbar! Magnifique! Brilliant!\nYour skill is impressive!\pThis is the very reason why we\nscientists are doing research!\pBut, {STR_VAR_1}! I think a Trainer with\nyour experience can make use of it\leven more elegantly.\pPlease master your genius handling of\nPoké Transfer, and show us how\lit's done!\p$"
 gBwText_313_11:
-	.string "Great! Greeeeeeat!\pPoké Transfer is making\ntremendous progress!\pWell, it's unbelievable! ¡Es gigante!\nI owe everything to you!\pPlease assist our research in the\nfuture, too!\pPlease feel free to use Poké Transfer\nanytime you want!$"
+	.string "Great! Greeeeeeat!\pPoké Transfer is making\ntremendous progress!\pWell, it's unbelievable! ¡Es gigante!\nI owe everything to you!\pPlease assist our research in the\nfuture, too!\pPlease feel free to use Poké Transfer\nanytime you want!\p$"
 gBwText_313_12:
-	.string "...\nG...\pGreat!\nGreeeat!\pF--a--n--t--a--s--t--i--c!\pYour handling of Poké Transfer\nis reeeally exhilarating!\pOhhhh, our invention is\nnear completion!\pCome again very soon!\nCome again immediately!\pAnd please show us even more wonderful\nhandling of Poké Transfer!$"
+	.string "...\nG...\pGreat!\nGreeeat!\pF--a--n--t--a--s--t--i--c!\pYour handling of Poké Transfer\nis reeeally exhilarating!\pOhhhh, our invention is\nnear completion!\pCome again very soon!\nCome again immediately!\pAnd please show us even more wonderful\nhandling of Poké Transfer!\p$"
 gBwText_313_13:
-	.string "Ohhhhhhhh.\nAny moment! Any moment!\pPoké Transfer is only one step away\nfrom going down in history as a\lfantastic invention!$"
+	.string "Ohhhhhhhh.\nAny moment! Any moment!\pPoké Transfer is only one step away\nfrom going down in history as a\lfantastic invention!\p$"
 gBwText_313_14:
-	.string "{STR_VAR_1}!\pAs I thought, my instinct was right...\nYou are a prodigy! A genius!\pThere won't be anyone else who can\nhandle Poké Transfer in such a\lprofessional manner.\pPlease use Poké Transfer anytime you\nwant in the future!\pWe will be here any time to continue to\ndo further research!\pIf you want to use Poké Transfer,\nplease let us know!$"
+	.string "{STR_VAR_1}!\pAs I thought, my instinct was right...\nYou are a prodigy! A genius!\pThere won't be anyone else who can\nhandle Poké Transfer in such a\lprofessional manner.\pPlease use Poké Transfer anytime you\nwant in the future!\pWe will be here any time to continue to\ndo further research!\pIf you want to use Poké Transfer,\nplease let us know!\p$"
 gBwText_313_15:
-	.string "I put the Pokémon you caught\nin your PC Box.$"
+	.string "I put the Pokémon you caught\nin your PC Box.\p$"
 gBwText_313_16:
-	.string "But, it seems you could not\ncatch any Pokémon.$"
+	.string "But, it seems you could not\ncatch any Pokémon.\p$"
 gBwText_313_17:
-	.string "Ugh... There seems to be a communication\nerror.\pI'm afraid you have to try it again!$"
+	.string "Ugh... There seems to be a communication\nerror.\pI'm afraid you have to try it again!\p$"
 gBwText_313_18:
-	.string "Hi, hello!\pYou came here.\nThat means you are a visitor?\pHuh? No?\nYou came all the way here?\pAh, you are a Trainer?\nAre you in the middle of your journey?\pAh, this is your Trainer Card?$"
+	.string "Hi, hello!\pYou came here.\nThat means you are a visitor?\pHuh? No?\nYou came all the way here?\pAh, you are a Trainer?\nAre you in the middle of your journey?\pAh, this is your Trainer Card?\p$"
 gBwText_313_19:
-	.string "W-w-what? You!\nYou have all the Gym Badges?!$"
+	.string "W-w-what? You!\nYou have all the Gym Badges?!\p$"
 gBwText_313_20:
-	.string "Great!\nYou may be able to...$"
+	.string "Great!\nYou may be able to...\p$"
 gBwText_313_21:
-	.string "Professor Paaaaaark!$"
+	.string "Professor Paaaaaark!\p$"
 gBwText_313_22:
-	.string "Quick, quick!$"
+	.string "Quick, quick!\p$"
 gBwText_313_23:
-	.string "Oh, there you are!$"
+	.string "Oh, there you are!\p$"
 gBwText_313_24:
-	.string "Professor!\pDo you have a minute?\nI think you do. Listen!\pThis kid is a Trainer who has all the\nGym Badges. All of them!\pI am sure this Trainer can operate it!$"
+	.string "Professor!\pDo you have a minute?\nI think you do. Listen!\pThis kid is a Trainer who has all the\nGym Badges. All of them!\pI am sure this Trainer can operate it!\p$"
 gBwText_313_25:
-	.string "I have told you many times.\pThis invention is great indeed, but\nwithout a professional Trainer...$"
+	.string "I have told you many times.\pThis invention is great indeed, but\nwithout a professional Trainer...\p$"
 gBwText_313_26:
-	.string "What? You have the Gym Badges?\nALL of them?!$"
+	.string "What? You have the Gym Badges?\nALL of them?!\p$"
 gBwText_313_27:
-	.string "Fantastic!\pFantastico!$"
+	.string "Fantastic!\pFantastico!\p$"
 gBwText_313_28:
-	.string "Yahoooooooooooooooo!$"
+	.string "Yahoooooooooooooooo!\p$"
 gBwText_313_29:
-	.string "What a great day! Great! Unbelievable!\nHi, I am Professor Andrew Park!\pYou!\nEr...$"
+	.string "What a great day! Great! Unbelievable!\nHi, I am Professor Andrew Park!\pYou!\nEr...\p$"
 gBwText_313_30:
-	.string "{STR_VAR_1}!$"
+	.string "{STR_VAR_1}!\p$"
 gBwText_313_31:
-	.string "{STR_VAR_1}! Are you willing to\nparticipate in an ambitious experiment\lthat will make history?\pThis device is called Poké Transfer.\pIt connects...blah blah blah...\n...called DS system...meanwhile...\p...blah blah...of molecules...and then...\n...while evoking...blah blah...\p...ergo, energy particles will...\n...blah blah...and if the frequency...\p...as you see...with faraway Pokémon...\n...the Alpha waves...blah blah...\p...following which...reach convergence...\n...blah blah...spectacular results!$"
+	.string "{STR_VAR_1}! Are you willing to\nparticipate in an ambitious experiment\lthat will make history?\pThis device is called Poké Transfer.\pIt connects...blah blah blah...\n...called DS system...meanwhile...\p...blah blah...of molecules...and then...\n...while evoking...blah blah...\p...ergo, energy particles will...\n...blah blah...and if the frequency...\p...as you see...with faraway Pokémon...\n...the Alpha waves...blah blah...\p...following which...reach convergence...\n...blah blah...spectacular results!\p$"
 gBwText_313_32:
-	.string "To put it more simply, if you use this\ndevice, you may be able to bring\lPokémon here from other regions.\pBut just for safety's sake, the\nPokémon you're transferring shouldn't\lbe holding anything! So make sure to\ltake their items first.$"
+	.string "To put it more simply, if you use this\ndevice, you may be able to bring\lPokémon here from other regions.\pBut just for safety's sake, the\nPokémon you're transferring shouldn't\lbe holding anything! So make sure to\ltake their items first.\p$"
 gBwText_313_33:
-	.string "...So! You!$"
+	.string "...So! You!\p$"
 gBwText_313_34:
 	.string "You are a fantastic Pokémon Trainer!\pWill you participate in the great\nexperiment of the century?\pYou need two DS systems to use\nPoké Transfer!\pWe will conduct the experiment with\nanother DS. Is that OK?$"
 gBwText_313_35:
@@ -19166,7 +19166,7 @@ gBwTextTable_313:
 gBwTextCount_313:
 	.4byte 38
 gBwText_314_0:
-	.string "{STR_VAR_1} booted up the PC.$"
+	.string "{STR_VAR_1} booted up the PC.\p$"
 gBwText_314_1:
 	.string "Which PC should be accessed?$"
 gBwText_314_2:
@@ -19186,13 +19186,13 @@ gBwText_314_8:
 gBwText_314_9:
 	.string "$"
 gBwText_314_10:
-	.string "Your Hall of Fame data is corrupted.\pIt will be fixed if you enter the\nHall of Fame again.$"
+	.string "Your Hall of Fame data is corrupted.\pIt will be fixed if you enter the\nHall of Fame again.\p$"
 gBwText_314_11:
-	.string "Congratulations!\pMore wallpapers were added\nto commemorate your success.$"
+	.string "Congratulations!\pMore wallpapers were added\nto commemorate your success.\p$"
 gBwText_314_12:
-	.string "Congratulations!\pWallpapers were added to commemorate\nyour victory against the Champion.$"
+	.string "Congratulations!\pWallpapers were added to commemorate\nyour victory against the Champion.\p$"
 gBwText_314_13:
-	.string "The Pokémon Storage System\nwas accessed.$"
+	.string "The Pokémon Storage System\nwas accessed.\p$"
 gBwText_314_14:
 	.string "Deposit Pokémon$"
 gBwText_314_15:
@@ -19218,7 +19218,7 @@ gBwText_314_24:
 gBwText_314_25:
 	.string "You can register Pokémon you will use in\nbattles against other players.$"
 gBwText_314_26:
-	.string "Accessed {STR_VAR_1}'s PC.$"
+	.string "Accessed {STR_VAR_1}'s PC.\p$"
 gBwText_314_27:
 	.string "Mailbox$"
 gBwText_314_28:
@@ -19234,7 +19234,7 @@ gBwText_314_32:
 gBwText_314_33:
 	.string "Log out$"
 gBwText_314_34:
-	.string "Accessed the Record System!$"
+	.string "Accessed the Record System!\p$"
 gBwText_314_35:
 	.string "You can see the members at the time\nwhen you first finished the game.$"
 gBwText_314_36:
@@ -19242,9 +19242,9 @@ gBwText_314_36:
 gBwText_314_37:
 	.string "Log out of the Record System.$"
 gBwText_314_38:
-	.string "Accessed Professor Juniper's PC.$"
+	.string "Accessed Professor Juniper's PC.\p$"
 gBwText_314_39:
-	.string "Accessed the Help System.$"
+	.string "Accessed the Help System.\p$"
 gBwText_314_40:
 	.string "$"
 	.align 2
@@ -19295,7 +19295,7 @@ gBwTextTable_314:
 gBwTextCount_314:
 	.4byte 41
 gBwText_315_0:
-	.string "This is a remnant of your\nPokémon's dream.\lHere, take it.$"
+	.string "This is a remnant of your\nPokémon's dream.\lHere, take it.\p$"
 gBwText_315_1:
 	.string "I've given you all the Dream Remnants.\pNext time your Pokémon dreams, come\nback and see me again.$"
 gBwText_315_2:
@@ -19303,7 +19303,7 @@ gBwText_315_2:
 gBwText_315_3:
 	.string "{STR_VAR_1} received\nthe item(s)!$"
 gBwText_315_4:
-	.string "You have no more room in your Bag\nfor {STR_VAR_1}. If you remove some,\lI'll give you the rest.$"
+	.string "You have no more room in your Bag\nfor {STR_VAR_1}. If you remove some,\lI'll give you the rest.\p$"
 gBwText_315_5:
 	.string " x {STR_VAR_1}$"
 	.align 2
@@ -19337,7 +19337,7 @@ gBwText_316_7:
 gBwText_316_8:
 	.string "Everybody is talking about Décor\nthey dream about. Do you know it?$"
 gBwText_316_9:
-	.string "Hello! My name is Loblolly, and I'm\na Décor designer.\pI am trying to design Décor items that\neverybody loves and dreams about.\pTables and chairs so great you can't\nstop thinking about them, even in\lyour sleep...\pThat's the kind of Décor I'm\ntalking about.$"
+	.string "Hello! My name is Loblolly, and I'm\na Décor designer.\pI am trying to design Décor items that\neverybody loves and dreams about.\pTables and chairs so great you can't\nstop thinking about them, even in\lyour sleep...\pThat's the kind of Décor I'm\ntalking about.\p$"
 gBwText_316_10:
 	.string "{STR_VAR_1}$"
 gBwText_316_11:
@@ -22573,11 +22573,11 @@ gBwText_346_5:
 gBwText_346_6:
 	.string "OK, I'll take your Pokémon for\na few seconds.$"
 gBwText_346_7:
-	.string "Thank you for waiting.\pWe've restored your Pokémon\nto full health.$"
+	.string "Thank you for waiting.\pWe've restored your Pokémon\nto full health.\p$"
 gBwText_346_8:
 	.string "We hope to see you again!$"
 gBwText_346_9:
-	.string "Hello, and welcome to\nthe Pokémon Center.\pWe restore your tired Pokémon\nto full health.\pWould you like to...$"
+	.string "Hello, and welcome to\nthe Pokémon Center.\pWe restore your tired Pokémon\nto full health.\pWould you like to...\p$"
 gBwText_346_10:
 	.string "Th-that Trainer Card!\nThat wonderful shade! That sparkle!\pI've seen several Trainers with\nSilver Trainer Cards already...\pBut you're the first to top them all\nwith that impressive Trainer Card.\pOh, {STR_VAR_1}, may I please heal\nyour Pokémon?$"
 gBwText_346_11:
@@ -22591,7 +22591,7 @@ gBwText_346_14:
 gBwText_346_15:
 	.string "DS Wireless Communications\nwill be launched.$"
 gBwText_346_16:
-	.string "I hope you enjoy your time in\nthe Union Room.$"
+	.string "I hope you enjoy your time in\nthe Union Room.\p$"
 gBwText_346_17:
 	.string "Please do visit again.$"
 gBwText_346_18:
@@ -22601,11 +22601,11 @@ gBwText_346_19:
 gBwText_346_20:
 	.string "Info$"
 gBwText_346_21:
-	.string "I am sorry...\nYou can't enter the Union Room yet.$"
+	.string "I am sorry...\nYou can't enter the Union Room yet.\p$"
 gBwText_346_22:
-	.string "You have at least one Pokémon\nthat can't be taken in.$"
+	.string "You have at least one Pokémon\nthat can't be taken in.\p$"
 gBwText_346_23:
-	.string "Wait, Trainer!\pYour title on your Trainer Card is still\njust “Pokémon Trainer,“ isn't it?\pIf you change your title, you can easily\nproject your image to others when you\lgreet them in the Union Room.\pLet's see...\nHow about {STR_VAR_1}?\lWhat do you think?\pThat is the impression I got from you.\nFirst, let's change your title.\pIf you don't like the new one, you can\nchange it by selecting your Trainer\lCard.$"
+	.string "Wait, Trainer!\pYour title on your Trainer Card is still\njust “Pokémon Trainer,“ isn't it?\pIf you change your title, you can easily\nproject your image to others when you\lgreet them in the Union Room.\pLet's see...\nHow about {STR_VAR_1}?\lWhat do you think?\pThat is the impression I got from you.\nFirst, let's change your title.\pIf you don't like the new one, you can\nchange it by selecting your Trainer\lCard.\p$"
 gBwText_346_24:
 	.string "It seems you can't use it yet.$"
 	.align 2
@@ -22640,19 +22640,19 @@ gBwTextTable_346:
 gBwTextCount_346:
 	.4byte 25
 gBwText_347_0:
-	.string "Er...\nWho was I again?\p...\n...\p...Oh, that's right!\nI am the Move Deleter!$"
+	.string "Er...\nWho was I again?\p...\n...\p...Oh, that's right!\nI am the Move Deleter!\p$"
 gBwText_347_1:
 	.string "You've come to make me force your\nPokémon to forget some moves?$"
 gBwText_347_2:
-	.string "Which Pokémon should forget a move?$"
+	.string "Which Pokémon should forget a move?\p$"
 gBwText_347_3:
 	.string "Remember me if there are moves that\nneed to be forgotten.$"
 gBwText_347_4:
-	.string "That Pokémon knows only one move,\nso it can't be forgotten...$"
+	.string "That Pokémon knows only one move,\nso it can't be forgotten...\p$"
 gBwText_347_5:
-	.string "What? That's an Egg.\nNo Egg should know any moves.$"
+	.string "What? That's an Egg.\nNo Egg should know any moves.\p$"
 gBwText_347_6:
-	.string "OK, then.\nWhich move should be forgotten?$"
+	.string "OK, then.\nWhich move should be forgotten?\p$"
 gBwText_347_7:
 	.string "Hm! The move {STR_VAR_1}?\nShould that move be forgotten?$"
 gBwText_347_8:
@@ -22680,33 +22680,33 @@ gBwText_347_18:
 gBwText_347_19:
 	.string "$"
 gBwText_347_20:
-	.string "Which move should\n{STR_VAR_1} remember?$"
+	.string "Which move should\n{STR_VAR_1} remember?\p$"
 gBwText_347_21:
 	.string "Should the move {STR_VAR_2}\nbe remembered?$"
 gBwText_347_22:
 	.string "Give up trying to make \n{STR_VAR_1} remember a move?$"
 gBwText_347_23:
-	.string "{STR_VAR_1} remembered the move\n{STR_VAR_2} it had forgotten!$"
+	.string "{STR_VAR_1} remembered the move\n{STR_VAR_2} it had forgotten!\p$"
 gBwText_347_24:
 	.string "{STR_VAR_1} wants to remember\nthe move {STR_VAR_2}.\pBut {STR_VAR_1} can't learn more\nthan four moves.\pDelete an existing move to make \nroom for {STR_VAR_2}?$"
 gBwText_347_25:
-	.string "1, 2, and... ... ... Ta-da!\p\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd...$"
+	.string "1, 2, and... ... ... Ta-da!\p\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd...\p$"
 gBwText_347_26:
-	.string "{STR_VAR_1} remembered the move\n{STR_VAR_2} it had forgotten!$"
+	.string "{STR_VAR_1} remembered the move\n{STR_VAR_2} it had forgotten!\p$"
 gBwText_347_27:
 	.string "Give up on making the Pokémon\nremember {STR_VAR_2}?$"
 gBwText_347_28:
-	.string "{STR_VAR_1} did not remember the\nmove {STR_VAR_2}.$"
+	.string "{STR_VAR_1} did not remember the\nmove {STR_VAR_2}.\p$"
 gBwText_347_29:
 	.string "{STR_VAR_1} handed over one\nHeart Scale in exchange.$"
 gBwText_347_30:
 	.string "Is it OK to forget the\nmove {STR_VAR_1}?$"
 gBwText_347_31:
-	.string "Everybody calls me the reminder girl.\pI know every move that Pokémon learn\nwhile they're leveling up.\pAnd I can make Pokémon remember\nthose moves!\pIf you bring me a Heart Scale, I'll make\na Pokémon remember a move.$"
+	.string "Everybody calls me the reminder girl.\pI know every move that Pokémon learn\nwhile they're leveling up.\pAnd I can make Pokémon remember\nthose moves!\pIf you bring me a Heart Scale, I'll make\na Pokémon remember a move.\p$"
 gBwText_347_32:
 	.string "Should a move be remembered?$"
 gBwText_347_33:
-	.string "Which Pokémon should learn it?$"
+	.string "Which Pokémon should learn it?\p$"
 gBwText_347_34:
 	.string "If any of your Pokémon needs to\nremember a move, bring me a Heart Scale!$"
 gBwText_347_35:
@@ -22811,11 +22811,11 @@ gBwTextTable_347:
 gBwTextCount_347:
 	.4byte 55
 gBwText_348_0:
-	.string "Good morning. You must be {STR_VAR_1}.\pI've received a Mystery Gift for you.\nHere you go!$"
+	.string "Good morning. You must be {STR_VAR_1}.\pI've received a Mystery Gift for you.\nHere you go!\p$"
 gBwText_348_1:
-	.string "Good day. You must be {STR_VAR_1}.\pI've received a Mystery Gift for you.\nHere you go!$"
+	.string "Good day. You must be {STR_VAR_1}.\pI've received a Mystery Gift for you.\nHere you go!\p$"
 gBwText_348_2:
-	.string "Good evening. You must be {STR_VAR_1}.\pI've received a Mystery Gift for you.\nHere you go!$"
+	.string "Good evening. You must be {STR_VAR_1}.\pI've received a Mystery Gift for you.\nHere you go!\p$"
 gBwText_348_3:
 	.string "I haven't received any other gifts\nfor you.\pWe look forward to your next visit.$"
 gBwText_348_4:
@@ -22857,55 +22857,55 @@ gBwText_349_0:
 gBwText_349_1:
 	.string "$"
 gBwText_349_2:
-	.string "Cheren: Professor Juniper, I'm sorry\nto have kept you waiting.$"
+	.string "Cheren: Professor Juniper, I'm sorry\nto have kept you waiting.\p$"
 gBwText_349_3:
-	.string "Professor Juniper: Now that everyone's\nhere, I'll explain.\pThe Pokédex's pages update\nautomatically whenever you meet a\lPokémon!\pMoreover, it's set up so that\nyou obtain even more information\lwhen you catch a Pokémon!\pTo make this clear, I'm going to\ndemonstrate how to catch a Pokémon!$"
+	.string "Professor Juniper: Now that everyone's\nhere, I'll explain.\pThe Pokédex's pages update\nautomatically whenever you meet a\lPokémon!\pMoreover, it's set up so that\nyou obtain even more information\lwhen you catch a Pokémon!\pTo make this clear, I'm going to\ndemonstrate how to catch a Pokémon!\p$"
 gBwText_349_4:
-	.string "Professor Juniper: Did you see that,\njust now?\pHere's how it goes, step by step.\nFirst, reduce the Pokémon's HP!\pPokémon that still have all of\ntheir energy are difficult to catch.\pIf you can, use your Pokémon's moves\nto make the Pokémon you want to catch\lfall asleep. Or paralyze it!\pAnd to wrap this up in the best way,\nI have a gift for you--some Poké Balls!$"
+	.string "Professor Juniper: Did you see that,\njust now?\pHere's how it goes, step by step.\nFirst, reduce the Pokémon's HP!\pPokémon that still have all of\ntheir energy are difficult to catch.\pIf you can, use your Pokémon's moves\nto make the Pokémon you want to catch\lfall asleep. Or paralyze it!\pAnd to wrap this up in the best way,\nI have a gift for you--some Poké Balls!\p$"
 gBwText_349_5:
 	.string "$"
 gBwText_349_6:
-	.string "Professor Juniper: Poké Balls are used\nfor catching Pokémon and for carrying\lthe Pokémon you catch!\pI'm going on ahead. I'll be waiting for\nyou in Accumula Town!$"
+	.string "Professor Juniper: Poké Balls are used\nfor catching Pokémon and for carrying\lthe Pokémon you catch!\pI'm going on ahead. I'll be waiting for\nyou in Accumula Town!\p$"
 gBwText_349_7:
-	.string "Cheren: She forgot to say that Pokémon\njump out at you in the tall grass.$"
+	.string "Cheren: She forgot to say that Pokémon\njump out at you in the tall grass.\p$"
 gBwText_349_8:
-	.string "I'm heading to Accumula Town, too.$"
+	.string "I'm heading to Accumula Town, too.\p$"
 gBwText_349_9:
-	.string "Bianca: I think I'll go, too.\pI'm looking forward to the next town\nso I can go shopping for Poké Balls!$"
+	.string "Bianca: I think I'll go, too.\pI'm looking forward to the next town\nso I can go shopping for Poké Balls!\p$"
 gBwText_349_10:
-	.string "Bianca: Wait a minute!\pHey, listen!\n{STR_VAR_1}, Cheren,\lI thought of something fun!$"
+	.string "Bianca: Wait a minute!\pHey, listen!\n{STR_VAR_1}, Cheren,\lI thought of something fun!\p$"
 gBwText_349_11:
-	.string "Cheren: But we need to get going! I'd\nimagine the professor's waiting, too.$"
+	.string "Cheren: But we need to get going! I'd\nimagine the professor's waiting, too.\p$"
 gBwText_349_12:
-	.string "Bianca: Would you just listen a sec?\nSeriously!\pWhy don't we see who can catch\nthe most Pokémon?\pThe person carrying the most Pokémon,\nincluding the one received from\lProfessor Juniper, is the winner!$"
+	.string "Bianca: Would you just listen a sec?\nSeriously!\pWhy don't we see who can catch\nthe most Pokémon?\pThe person carrying the most Pokémon,\nincluding the one received from\lProfessor Juniper, is the winner!\p$"
 gBwText_349_13:
-	.string "Cheren: Huh.\nActually, that sounds interesting.\pIt will fill up Pokédex pages, so I'm\nsure it will please the professor, too.\pOK, then. Until we reach Accumula Town,\ntake care of healing your Pokémon\lat your own house.$"
+	.string "Cheren: Huh.\nActually, that sounds interesting.\pIt will fill up Pokédex pages, so I'm\nsure it will please the professor, too.\pOK, then. Until we reach Accumula Town,\ntake care of healing your Pokémon\lat your own house.\p$"
 gBwText_349_14:
-	.string "Bianca: Me and {STR_VAR_1}\nwill do the best for sure!$"
+	.string "Bianca: Me and {STR_VAR_1}\nwill do the best for sure!\p$"
 gBwText_349_15:
 	.string "Cheren: {STR_VAR_1}, are you going to\ncompare yourself with Bianca?\pBoth Bianca and I have two Pokémon\nwith us.$"
 gBwText_349_16:
 	.string "Bianca: How about it, {STR_VAR_1}?\pDo you want to compare which one\nof us has the most Pokémon with them?$"
 gBwText_349_17:
-	.string "Bianca: Hmm...\nGuess I'll be waiting here, then.$"
+	.string "Bianca: Hmm...\nGuess I'll be waiting here, then.\p$"
 gBwText_349_18:
-	.string "Bianca: Wow, {STR_VAR_1}?! That's\nawesome!\pAre you excited to have that many\nPokémon with you?$"
+	.string "Bianca: Wow, {STR_VAR_1}?! That's\nawesome!\pAre you excited to have that many\nPokémon with you?\p$"
 gBwText_349_19:
-	.string "Bianca: Seems the number of Pokémon\n{STR_VAR_1} has is...\pTwo!\nWe all have the same number, then!$"
+	.string "Bianca: Seems the number of Pokémon\n{STR_VAR_1} has is...\pTwo!\nWe all have the same number, then!\p$"
 gBwText_349_20:
-	.string "Bianca: What? What? What?\nYou only have {STR_VAR_1}?!\pIf you don't catch any Pokémon, won't\n{STR_VAR_1} get lonely?$"
+	.string "Bianca: What? What? What?\nYou only have {STR_VAR_1}?!\pIf you don't catch any Pokémon, won't\n{STR_VAR_1} get lonely?\p$"
 gBwText_349_21:
-	.string "Cheren: Incidentally, if you check your\nPokédex, you'll see how many Pokémon\lyou've found and how many\lyou've caught.\pI'm off to Accumula Town!\nThe professor is waiting.$"
+	.string "Cheren: Incidentally, if you check your\nPokédex, you'll see how many Pokémon\lyou've found and how many\lyou've caught.\pI'm off to Accumula Town!\nThe professor is waiting.\p$"
 gBwText_349_22:
 	.string "$"
 gBwText_349_23:
 	.string "The Xtransceiver is ringing.$"
 gBwText_349_24:
-	.string "{STR_VAR_1} picked up the Xtransceiver.$"
+	.string "{STR_VAR_1} picked up the Xtransceiver.\p$"
 gBwText_349_25:
-	.string "Cheren: Well, I'm going on ahead.$"
+	.string "Cheren: Well, I'm going on ahead.\p$"
 gBwText_349_26:
-	.string "Is your Pokémon's HP all right?\pWhen your Pokémon's HP decreases while\nyou're on the road, it can be\la big problem, so I'll give you this.\pPut it in your Bag's Medicine Case.$"
+	.string "Is your Pokémon's HP all right?\pWhen your Pokémon's HP decreases while\nyou're on the road, it can be\la big problem, so I'll give you this.\pPut it in your Bag's Medicine Case.\p$"
 gBwText_349_27:
 	.string "When your Pokémon's HP decreases, they\nno longer have the energy to fight.\pSo, don't push your Pokémon too hard,\nand let them rest often.$"
 gBwText_349_28:
@@ -22969,29 +22969,29 @@ gBwTextCount_350:
 gBwText_351_0:
 	.string "The Xtransceiver is ringing.$"
 gBwText_351_1:
-	.string "{STR_VAR_1} picked up the Xtransceiver.$"
+	.string "{STR_VAR_1} picked up the Xtransceiver.\p$"
 gBwText_351_2:
-	.string "Mom: {STR_VAR_1}?$"
+	.string "Mom: {STR_VAR_1}?\p$"
 gBwText_351_3:
-	.string "I finally caught up with you...\nAnd look how far you've come already!\pProfessor Juniper said that you were\nprobably headed for Striaton City by\lnow.\pI have another present for you.\n{STR_VAR_1}! Try these on!$"
+	.string "I finally caught up with you...\nAnd look how far you've come already!\pProfessor Juniper said that you were\nprobably headed for Striaton City by\lnow.\pI have another present for you.\n{STR_VAR_1}! Try these on!\p$"
 gBwText_351_4:
 	.string "{STR_VAR_1} received a pair of\nRunning Shoes!$"
 gBwText_351_5:
-	.string "When you're wearing the Running Shoes,\nyou can go anywhere in a flash!\pLet me read you the instructions...\p“Hold the B Button to run faster than\nnormal. Put on the Running Shoes and\ltear around to your heart's content!“\pThat's what it says.\pI bought these a long time ago\nand stashed them away somewhere.\pI found them when I was cleaning up.\nGuess it's good to clean occasionally!$"
+	.string "When you're wearing the Running Shoes,\nyou can go anywhere in a flash!\pLet me read you the instructions...\p“Hold the B Button to run faster than\nnormal. Put on the Running Shoes and\ltear around to your heart's content!“\pThat's what it says.\pI bought these a long time ago\nand stashed them away somewhere.\pI found them when I was cleaning up.\nGuess it's good to clean occasionally!\p$"
 gBwText_351_6:
-	.string "{STR_VAR_1}, you understand that\nyou're never really alone, right?\pYou're with Pokémon, you have friends,\nand you're always in my thoughts.\pThat's all right, then. Enjoy your trip!$"
+	.string "{STR_VAR_1}, you understand that\nyou're never really alone, right?\pYou're with Pokémon, you have friends,\nand you're always in my thoughts.\pThat's all right, then. Enjoy your trip!\p$"
 gBwText_351_7:
-	.string "Bianca: Ohhhhh! Hi, {STR_VAR_1}!$"
+	.string "Bianca: Ohhhhh! Hi, {STR_VAR_1}!\p$"
 gBwText_351_8:
-	.string "Bianca: {STR_VAR_1}! C'mon, {STR_VAR_1}!$"
+	.string "Bianca: {STR_VAR_1}! C'mon, {STR_VAR_1}!\p$"
 gBwText_351_9:
-	.string "Bianca: Hey, listen!\nLet's have a Pokémon battle!\pPleeeease? The Pokémon I caught\nhave become a little stronger!\pReady or not, here I come!$"
+	.string "Bianca: Hey, listen!\nLet's have a Pokémon battle!\pPleeeease? The Pokémon I caught\nhave become a little stronger!\pReady or not, here I come!\p$"
 gBwText_351_10:
-	.string "Bianca: Woo-hoo!\pYou are a tough cookie, {STR_VAR_1}.\pI'm gonna work hard on training my\nPokémon so we won't lose anymore!\lOK, bye-bye!$"
+	.string "Bianca: Woo-hoo!\pYou are a tough cookie, {STR_VAR_1}.\pI'm gonna work hard on training my\nPokémon so we won't lose anymore!\lOK, bye-bye!\p$"
 gBwText_351_11:
 	.string "Hey, you!\pI'm gonna do something amazing!\nWanna watch?$"
 gBwText_351_12:
-	.string "OK! Wait one second!$"
+	.string "OK! Wait one second!\p$"
 gBwText_351_13:
 	.string "Wooo!$"
 gBwText_351_14:
@@ -23050,79 +23050,79 @@ gBwTextCount_352:
 gBwText_353_0:
 	.string "$"
 gBwText_353_1:
-	.string "You only have one Pokémon?\nAnd you call yourself a Trainer?\pWell, it's too dangerous for\nyou to go any further!$"
+	.string "You only have one Pokémon?\nAnd you call yourself a Trainer?\pWell, it's too dangerous for\nyou to go any further!\p$"
 gBwText_353_2:
-	.string "We're going to combine our strength\nand do our best, so please watch!$"
+	.string "We're going to combine our strength\nand do our best, so please watch!\p$"
 gBwText_353_3:
-	.string "Ummm...\nOne plus one is two, right?$"
+	.string "Ummm...\nOne plus one is two, right?\p$"
 gBwText_353_4:
 	.string "Maybe I could have won if I had used\na Potion or something at some point?$"
 gBwText_353_5:
 	.string "It's hard to win in a Double Battle if\none Pokémon faints.$"
 gBwText_353_6:
-	.string "Cheren: {STR_VAR_1}, stop!\pWe both have a Trio Badge,\nso let's see which of us is stronger!$"
+	.string "Cheren: {STR_VAR_1}, stop!\pWe both have a Trio Badge,\nso let's see which of us is stronger!\p$"
 gBwText_353_7:
-	.string "Cheren: I see.\nSo that's how you battle.$"
+	.string "Cheren: I see.\nSo that's how you battle.\p$"
 gBwText_353_8:
-	.string "???: Out of the way!$"
+	.string "???: Out of the way!\p$"
 gBwText_353_9:
-	.string "Cheren: What was that about?$"
+	.string "Cheren: What was that about?\p$"
 gBwText_353_10:
-	.string "Bianca?\nWhy are you running?$"
+	.string "Bianca?\nWhy are you running?\p$"
 gBwText_353_11:
-	.string "Bianca: Hey!\nWhere were those people headed?$"
+	.string "Bianca: Hey!\nWhere were those people headed?\p$"
 gBwText_353_12:
-	.string "Cheren: That way, but...$"
+	.string "Cheren: That way, but...\p$"
 gBwText_353_13:
-	.string "Why are you running now?$"
+	.string "Why are you running now?\p$"
 gBwText_353_14:
-	.string "Bianca: Oh, seriously!\nThey run so fast!$"
+	.string "Bianca: Oh, seriously!\nThey run so fast!\p$"
 gBwText_353_15:
-	.string "Little Girl: Miss... Oh...\nMy Pokémon?$"
+	.string "Little Girl: Miss... Oh...\nMy Pokémon?\p$"
 gBwText_353_16:
-	.string "Bianca: It'll be OK.\nIt'll be OK. Don't cry.$"
+	.string "Bianca: It'll be OK.\nIt'll be OK. Don't cry.\p$"
 gBwText_353_17:
-	.string "Cheren: Bianca, really, why\nwere you running?$"
+	.string "Cheren: Bianca, really, why\nwere you running?\p$"
 gBwText_353_18:
-	.string "Bianca: You have to hear this!\pThose people stole this girl's Pokémon!$"
+	.string "Bianca: You have to hear this!\pThose people stole this girl's Pokémon!\p$"
 gBwText_353_19:
-	.string "Cheren: You should have\nspoken up sooner!$"
+	.string "Cheren: You should have\nspoken up sooner!\p$"
 gBwText_353_20:
-	.string "{STR_VAR_1}, we're going to get\nthat Pokémon back.\pBianca! Please stay by the girl's side.$"
+	.string "{STR_VAR_1}, we're going to get\nthat Pokémon back.\pBianca! Please stay by the girl's side.\p$"
 gBwText_353_21:
 	.string "Bianca: Please, {STR_VAR_1}.\pTeam Plasma took that Pokémon.\nGet it back!$"
 gBwText_353_22:
-	.string "Bianca: Please, {STR_VAR_1}.\pTeam Plasma took that Pokémon.\nGet it back!$"
+	.string "Bianca: Please, {STR_VAR_1}.\pTeam Plasma took that Pokémon.\nGet it back!\p$"
 gBwText_353_23:
 	.string "Little Girl: Oh, why do they\ntake people's Pokémon?$"
 gBwText_353_24:
 	.string "Cheren: They ran inside here!\p{STR_VAR_1}, your Pokémon's HP is fine,\nand you're ready to go, right?$"
 gBwText_353_25:
-	.string "Then let's go.$"
+	.string "Then let's go.\p$"
 gBwText_353_26:
 	.string "I could never forgive myself if we were\nto lose to the kinds of thugs who would\ltake people's Pokémon!\pI'll wait here. Hurry and get ready!$"
 gBwText_353_27:
-	.string "I could never forgive myself if we were\nto lose to the kinds of thugs who would\ltake people's Pokémon!\pI'll wait here. Hurry and get ready!$"
+	.string "I could never forgive myself if we were\nto lose to the kinds of thugs who would\ltake people's Pokémon!\pI'll wait here. Hurry and get ready!\p$"
 gBwText_353_28:
 	.string "Cheren: {STR_VAR_1}, your Pokémon's HP\nis fine, and you're ready to go, right?$"
 gBwText_353_29:
-	.string "Bianca: {STR_VAR_1}, thank you so much!\nThe two of you got her Pokémon back!\pI'm lucky to have friends like you two!$"
+	.string "Bianca: {STR_VAR_1}, thank you so much!\nThe two of you got her Pokémon back!\pI'm lucky to have friends like you two!\p$"
 gBwText_353_30:
-	.string "Little Girl: Thank you, mister! Please\ntake these as a thank-you present.$"
+	.string "Little Girl: Thank you, mister! Please\ntake these as a thank-you present.\p$"
 gBwText_353_31:
-	.string "Little Girl: Thank you, miss! Please\ntake these as a thank-you present.$"
+	.string "Little Girl: Thank you, miss! Please\ntake these as a thank-you present.\p$"
 gBwText_353_32:
-	.string "Bianca: Ooh! Those are Heal Balls!\pThey completely heal the captured\nPokémon on the spot! How sweet of you!\pI'm going to see this girl on her way,\nso see you later, {STR_VAR_1}. Bye-bye!$"
+	.string "Bianca: Ooh! Those are Heal Balls!\pThey completely heal the captured\nPokémon on the spot! How sweet of you!\pI'm going to see this girl on her way,\nso see you later, {STR_VAR_1}. Bye-bye!\p$"
 gBwText_353_33:
-	.string "Cheren: {STR_VAR_1}, stop!$"
+	.string "Cheren: {STR_VAR_1}, stop!\p$"
 gBwText_353_34:
-	.string "That dark tall grass over there...\pEvery now and again, two Pokémon\nwill pop out at the same time.$"
+	.string "That dark tall grass over there...\pEvery now and again, two Pokémon\nwill pop out at the same time.\p$"
 gBwText_353_35:
-	.string "In other words, you have to be\ncareful in the darker grass.\pI'm heading on to Nacrene City.$"
+	.string "In other words, you have to be\ncareful in the darker grass.\pI'm heading on to Nacrene City.\p$"
 gBwText_353_36:
-	.string "Heeey, {STR_VAR_1}!\nCome here!$"
+	.string "Heeey, {STR_VAR_1}!\nCome here!\p$"
 gBwText_353_37:
-	.string "Heeey, {STR_VAR_1}!\nCome here!$"
+	.string "Heeey, {STR_VAR_1}!\nCome here!\p$"
 gBwText_353_38:
 	.string "Pokémon battling is very popular\nat this Day Care.\pIf you go in the playground, you'll\nbe pestered into battling.$"
 gBwText_353_39:
@@ -23211,7 +23211,7 @@ gBwText_354_6:
 gBwText_354_7:
 	.string "Your Pokémon are really energetic!$"
 gBwText_354_8:
-	.string "Um-hmm.\nYour Pokémon...\pThey don't seem to be healthy.\nLet them rest here a little bit!$"
+	.string "Um-hmm.\nYour Pokémon...\pThey don't seem to be healthy.\nLet them rest here a little bit!\p$"
 	.align 2
 	.global gBwTextTable_354
 gBwTextTable_354:
@@ -23237,39 +23237,39 @@ gBwTextTable_355:
 gBwTextCount_355:
 	.4byte 1
 gBwText_356_0:
-	.string "Cheren: {STR_VAR_1}!\pThis bothersome bunch doesn't\nreally listen to reason.$"
+	.string "Cheren: {STR_VAR_1}!\pThis bothersome bunch doesn't\nreally listen to reason.\p$"
 gBwText_356_1:
-	.string "Team Plasma: That child cannot use\na Pokémon to its full potential.\pDoesn't that make the Pokémon sad?\pIt's the same thing for all your\nPokémon, so hand them over to us now!\pBetter yet...\nWe'll just take them!$"
+	.string "Team Plasma: That child cannot use\na Pokémon to its full potential.\pDoesn't that make the Pokémon sad?\pIt's the same thing for all your\nPokémon, so hand them over to us now!\pBetter yet...\nWe'll just take them!\p$"
 gBwText_356_2:
-	.string "Team Plasma: Wha...? How could we lose\nwhen we have right on our side?!$"
+	.string "Team Plasma: Wha...? How could we lose\nwhen we have right on our side?!\p$"
 gBwText_356_3:
-	.string "Cheren: Not bad, {STR_VAR_1}.\nOK, go return the Pokémon to that girl.$"
+	.string "Cheren: Not bad, {STR_VAR_1}.\nOK, go return the Pokémon to that girl.\p$"
 gBwText_356_4:
-	.string "You don't need to return it!$"
+	.string "You don't need to return it!\p$"
 gBwText_356_5:
-	.string "Team Plasma: How troublesome.\pNot only do you fail to understand, but\nyou actually got in our way, to boot.$"
+	.string "Team Plasma: How troublesome.\pNot only do you fail to understand, but\nyou actually got in our way, to boot.\p$"
 gBwText_356_6:
-	.string "Team Plasma: There's two of you\nand two of us.\pWe'll show you our combined power\nand teach you that we are right!$"
+	.string "Team Plasma: There's two of you\nand two of us.\pWe'll show you our combined power\nand teach you that we are right!\p$"
 gBwText_356_7:
-	.string "Cheren: So, there were more of them...\pStill, why are Pokémon robbers\nacting so self-righteous?$"
+	.string "Cheren: So, there were more of them...\pStill, why are Pokémon robbers\nacting so self-righteous?\p$"
 gBwText_356_8:
-	.string "{STR_VAR_1}!\pWe've been friends our whole lives.\nWe've got each other's back when it\lcounts. Let's show them how it's done!$"
+	.string "{STR_VAR_1}!\pWe've been friends our whole lives.\nWe've got each other's back when it\lcounts. Let's show them how it's done!\p$"
 gBwText_356_9:
-	.string "Team Plasma: In order to liberate\nPokémon from foolish people,\lwe will take their Pokémon!$"
+	.string "Team Plasma: In order to liberate\nPokémon from foolish people,\lwe will take their Pokémon!\p$"
 gBwText_356_10:
-	.string "Cheren: Whatever...\nWhat a waste of time.\pCome on, what reason could possibly\njustify stealing Pokémon from people?$"
+	.string "Cheren: Whatever...\nWhat a waste of time.\pCome on, what reason could possibly\njustify stealing Pokémon from people?\p$"
 gBwText_356_11:
-	.string "Team Plasma: Pokémon Trainers\nlike you are making Pokémon suffer...$"
+	.string "Team Plasma: Pokémon Trainers\nlike you are making Pokémon suffer...\p$"
 gBwText_356_12:
-	.string "Cheren: What do you mean, Trainers are\nmaking Pokémon suffer?\lI don't get that at all!$"
+	.string "Cheren: What do you mean, Trainers are\nmaking Pokémon suffer?\lI don't get that at all!\p$"
 gBwText_356_13:
-	.string "Team Plasma: We'll give you back\nthe Pokémon...\pBut be aware of how this Pokémon\nsuffers from being used by people.$"
+	.string "Team Plasma: We'll give you back\nthe Pokémon...\pBut be aware of how this Pokémon\nsuffers from being used by people.\p$"
 gBwText_356_14:
-	.string "Team Plasma: Someday, open your eyes\nto your own complicity.$"
+	.string "Team Plasma: Someday, open your eyes\nto your own complicity.\p$"
 gBwText_356_15:
-	.string "Cheren: Trainers bring out\ntheir Pokémon's strength.\pPokémon believe in their\nTrainers and respond to that.\pI don't understand what about\nthat makes Pokémon suffer!$"
+	.string "Cheren: Trainers bring out\ntheir Pokémon's strength.\pPokémon believe in their\nTrainers and respond to that.\pI don't understand what about\nthat makes Pokémon suffer!\p$"
 gBwText_356_16:
-	.string "OK, {STR_VAR_1},\nI'll return the Pokémon.$"
+	.string "OK, {STR_VAR_1},\nI'll return the Pokémon.\p$"
 	.align 2
 	.global gBwTextTable_356
 gBwTextTable_356:
@@ -23305,21 +23305,21 @@ gBwTextCount_357:
 gBwText_358_0:
 	.string "Hey! Trainer!\pThere is a bit of a problem up ahead.\nSorry, but you can't pass now.\pYou should go kill some time by\nchallenging the Castelia City Gym!$"
 gBwText_358_1:
-	.string "Hey! Trainer!\pThere is a bit of a problem up ahead.\nSorry, but you can't pass now.\pYou should go kill some time by\nchallenging the Castelia City Gym!$"
+	.string "Hey! Trainer!\pThere is a bit of a problem up ahead.\nSorry, but you can't pass now.\pYou should go kill some time by\nchallenging the Castelia City Gym!\p$"
 gBwText_358_2:
 	.string "Deep in the desert ahead of here,\nat the Desert Resort,\lthere are some ruins that have\lbecome a little tourist destination!$"
 gBwText_358_3:
 	.string "Cheren: I believe it would be wise for me\nto catch some Ground-type Pokémon.\pOr perhaps I should strengthen my\nPokémon. What's my best path forward?$"
 gBwText_358_4:
-	.string "Cheren: Hey, {STR_VAR_1}.\pI've been waiting for you to get\nthe Insect Badge.\pAnd now it's time to see which one of us\nis the stronger Trainer!$"
+	.string "Cheren: Hey, {STR_VAR_1}.\pI've been waiting for you to get\nthe Insect Badge.\pAnd now it's time to see which one of us\nis the stronger Trainer!\p$"
 gBwText_358_5:
-	.string "Cheren: It's now clear to me.\pThe reason you are so tough is the\ntrust between you and your Pokémon.\pBut...that shouldn't be a problem.\pI can get more out of {STR_VAR_1}\nand my other Pokémon, too.$"
+	.string "Cheren: It's now clear to me.\pThe reason you are so tough is the\ntrust between you and your Pokémon.\pBut...that shouldn't be a problem.\pI can get more out of {STR_VAR_1}\nand my other Pokémon, too.\p$"
 gBwText_358_6:
 	.string "The Xtransceiver is ringing.$"
 gBwText_358_7:
-	.string "{STR_VAR_1} picked up the Xtransceiver.$"
+	.string "{STR_VAR_1} picked up the Xtransceiver.\p$"
 gBwText_358_8:
-	.string "Cheren: Nimbasa City's gate is\nstraight down Route 4.$"
+	.string "Cheren: Nimbasa City's gate is\nstraight down Route 4.\p$"
 gBwText_358_9:
 	.string "When I look at the freeway,\nI feel exhilarated!$"
 gBwText_358_10:
@@ -23359,7 +23359,7 @@ gBwTextCount_358:
 gBwText_359_0:
 	.string "If you are that full of energy, you can\ngo anywhere, even in a sandstorm!$"
 gBwText_359_1:
-	.string "What? Are you worn out?\nOK! Then rest here for a minute!$"
+	.string "What? Are you worn out?\nOK! Then rest here for a minute!\p$"
 gBwText_359_2:
 	.string "Glugluglug!$"
 	.align 2
@@ -23374,7 +23374,7 @@ gBwTextCount_359:
 gBwText_360_0:
 	.string "Sandstorms are terrible!\pBut Rock-type, Ground-type, and\nSteel-type Pokémon can weather\la Sandstorm without damage.$"
 gBwText_360_1:
-	.string "I don't mean to brag, but I'm a Dig pro!\pI'll give you this TM so you can\nuse it, too!$"
+	.string "I don't mean to brag, but I'm a Dig pro!\pI'll give you this TM so you can\nuse it, too!\p$"
 gBwText_360_2:
 	.string "Using Dig in a cave takes you back to\nthe entrance instantly!\pWhat do you think of that? Amazing, eh?\nBe sure to Dig and Dig some more!$"
 	.align 2
@@ -23387,47 +23387,47 @@ gBwTextTable_360:
 gBwTextCount_360:
 	.4byte 3
 gBwText_361_0:
-	.string "Cheren: {STR_VAR_1}, stop!\pYou've got a Bolt Badge...\nI've got a Bolt Badge...\pLet's test who's stronger--you or me!\nThis time, I'm going to win!$"
+	.string "Cheren: {STR_VAR_1}, stop!\pYou've got a Bolt Badge...\nI've got a Bolt Badge...\pLet's test who's stronger--you or me!\nThis time, I'm going to win!\p$"
 gBwText_361_1:
-	.string "Cheren: Why?\nWhy can't I beat you?$"
+	.string "Cheren: Why?\nWhy can't I beat you?\p$"
 gBwText_361_2:
-	.string "Elesa: Oh, you two are friends...\pThat's nice, how you're helping each\nother get better by competing.$"
+	.string "Elesa: Oh, you two are friends...\pThat's nice, how you're helping each\nother get better by competing.\p$"
 gBwText_361_3:
-	.string "OK, let's go.$"
+	.string "OK, let's go.\p$"
 gBwText_361_4:
-	.string "???: Oh!\nWhy, if it isn't Elesa!$"
+	.string "???: Oh!\nWhy, if it isn't Elesa!\p$"
 gBwText_361_5:
-	.string "???: Aren't festivals grand?\nLife should be enjoyed!$"
+	.string "???: Aren't festivals grand?\nLife should be enjoyed!\p$"
 gBwText_361_6:
-	.string "Cheren: Who is this man?$"
+	.string "Cheren: Who is this man?\p$"
 gBwText_361_7:
-	.string "Elesa: This is Alder,\nthe Unova region's Champion.$"
+	.string "Elesa: This is Alder,\nthe Unova region's Champion.\p$"
 gBwText_361_8:
-	.string "Cheren: Champion?!\pWhy would the Champion be\ngoofing off in a place like this?$"
+	.string "Cheren: Champion?!\pWhy would the Champion be\ngoofing off in a place like this?\p$"
 gBwText_361_9:
-	.string "Alder: I heard that remark. You're quite\na judgmental young person, are you not?\pMy name is Alder. I'm the Unova\nPokémon League's Champion.\pPleased to make your acquaintance.\pFor your information, I'm not\ngoofing off. I'm on a voyage.\lI know every corner of Unova.$"
+	.string "Alder: I heard that remark. You're quite\na judgmental young person, are you not?\pMy name is Alder. I'm the Unova\nPokémon League's Champion.\pPleased to make your acquaintance.\pFor your information, I'm not\ngoofing off. I'm on a voyage.\lI know every corner of Unova.\p$"
 gBwText_361_10:
-	.string "Cheren: Um. I'm Cheren, from\nNuvema Town.\pMy goal as a Trainer is to\nbecome the Champion.$"
+	.string "Cheren: Um. I'm Cheren, from\nNuvema Town.\pMy goal as a Trainer is to\nbecome the Champion.\p$"
 gBwText_361_11:
-	.string "Alder: Hm. Traveling with a goal in mind\nis a commendable thing.\pAnd what do you plan to do\nafter becoming the Champion?$"
+	.string "Alder: Hm. Traveling with a goal in mind\nis a commendable thing.\pAnd what do you plan to do\nafter becoming the Champion?\p$"
 gBwText_361_12:
-	.string "Cheren: What else is there other than\nstriving to become stronger?\pThe strongest Trainer--\nthat's the Champion.$"
+	.string "Cheren: What else is there other than\nstriving to become stronger?\pThe strongest Trainer--\nthat's the Champion.\p$"
 gBwText_361_13:
-	.string "Alder: Hmm. Becoming stronger...\nBecoming stronger, you say...\lIs that alone enough of a goal? Hmmm.\pIt's not that I'm trying to say your\nway of thinking is wrong...$"
+	.string "Alder: Hmm. Becoming stronger...\nBecoming stronger, you say...\lIs that alone enough of a goal? Hmmm.\pIt's not that I'm trying to say your\nway of thinking is wrong...\p$"
 gBwText_361_14:
-	.string "In my travels, I've helped many people\nlearn to love Pokémon. I think that's\limportant, too.\pIf you play with those children, you\nmight gain more of an understanding.\pWill you two have a Pokémon battle\nwith those two?$"
+	.string "In my travels, I've helped many people\nlearn to love Pokémon. I think that's\limportant, too.\pIf you play with those children, you\nmight gain more of an understanding.\pWill you two have a Pokémon battle\nwith those two?\p$"
 gBwText_361_15:
-	.string "Hey, you two. Come\nhere for a moment.$"
+	.string "Hey, you two. Come\nhere for a moment.\p$"
 gBwText_361_16:
-	.string "Cheren: ...Understood.\pBut, before that...$"
+	.string "Cheren: ...Understood.\pBut, before that...\p$"
 gBwText_361_17:
 	.string "Cheren fully healed \n{STR_VAR_1}'s Pokémon!$"
 gBwText_361_18:
-	.string "Cheren: OK, let's battle.$"
+	.string "Cheren: OK, let's battle.\p$"
 gBwText_361_19:
-	.string "Alder: Nicely done! You didn't win, but\nthat was a good battle. Your Pokémon\llooked like they were having fun.$"
+	.string "Alder: Nicely done! You didn't win, but\nthat was a good battle. Your Pokémon\llooked like they were having fun.\p$"
 gBwText_361_20:
-	.string "Young man, if there are people\nlike you who pursue strength,\lthere are also people who are\lhappy just being with Pokémon.\pThere are many different people\nand many different answers.\pWhen it comes to what a Champion should\nbe, you and I may hold differing views,\lbut so be it! Give it some thought.$"
+	.string "Young man, if there are people\nlike you who pursue strength,\lthere are also people who are\lhappy just being with Pokémon.\pThere are many different people\nand many different answers.\pWhen it comes to what a Champion should\nbe, you and I may hold differing views,\lbut so be it! Give it some thought.\p$"
 gBwText_361_21:
 	.string "Alder: It's tremendous that people and\nPokémon, each so different, can\lacknowledge each other and be\ltogether!$"
 gBwText_361_22:
@@ -23435,33 +23435,33 @@ gBwText_361_22:
 gBwText_361_23:
 	.string "I was scared of Pokémon, but Alder\ntaught me that they're nice and\lfriendly.$"
 gBwText_361_24:
-	.string "Elesa: Let's roll.\nThe Driftveil Drawbridge is just ahead.$"
+	.string "Elesa: Let's roll.\nThe Driftveil Drawbridge is just ahead.\p$"
 gBwText_361_25:
-	.string "Cheren: The Champion is the strongest\nof the strong! That's all there is to it.$"
+	.string "Cheren: The Champion is the strongest\nof the strong! That's all there is to it.\p$"
 gBwText_361_26:
-	.string "Cheren: This way.$"
+	.string "Cheren: This way.\p$"
 gBwText_361_27:
-	.string "Elesa: Now to contact him...$"
+	.string "Elesa: Now to contact him...\p$"
 gBwText_361_28:
-	.string "It's me, Elesa.\nPlease lower the drawbridge.\pI have a couple of Trainers here\nwho want to challenge you.\pOK...\nThanks.$"
+	.string "It's me, Elesa.\nPlease lower the drawbridge.\pI have a couple of Trainers here\nwho want to challenge you.\pOK...\nThanks.\p$"
 gBwText_361_29:
-	.string "Now, watch this!$"
+	.string "Now, watch this!\p$"
 gBwText_361_30:
-	.string "Elesa: I have a TV gig, so I've got to\ngo.\pThe Gym Leader of the next town\nmay take some getting used to...\lDo your best, both of you.$"
+	.string "Elesa: I have a TV gig, so I've got to\ngo.\pThe Gym Leader of the next town\nmay take some getting used to...\lDo your best, both of you.\p$"
 gBwText_361_31:
-	.string "Cheren: What I am is a Trainer.\pI prove I'm right by getting stronger\nand winning in battle--\leven against the Champion.$"
+	.string "Cheren: What I am is a Trainer.\pI prove I'm right by getting stronger\nand winning in battle--\leven against the Champion.\p$"
 gBwText_361_32:
-	.string "Excuse me!\nPlease stop right there!$"
+	.string "Excuse me!\nPlease stop right there!\p$"
 gBwText_361_33:
 	.string "The drawbridge is raised right now\nso ships can pass. You can't cross.\pIf you make a request to Driftveil's\nGym Leader, Clay, he could... Well, I'm\lnot sure how you'd reach him over\lthere...\pIf you talk to Nimbasa City's Gym\nLeader, Elesa, she might be able to do\lsomething.$"
 gBwText_361_34:
-	.string "The drawbridge is raised right now\nso ships can pass. You can't cross.\pIf you make a request to Driftveil's\nGym Leader, Clay, he could... Well, I'm\lnot sure how you'd reach him over\lthere...\pIf you talk to Nimbasa City's Gym\nLeader, Elesa, she might be able to do\lsomething.$"
+	.string "The drawbridge is raised right now\nso ships can pass. You can't cross.\pIf you make a request to Driftveil's\nGym Leader, Clay, he could... Well, I'm\lnot sure how you'd reach him over\lthere...\pIf you talk to Nimbasa City's Gym\nLeader, Elesa, she might be able to do\lsomething.\p$"
 gBwText_361_35:
 	.string "A bridge would be meaningless\nif no one ever crossed it.\pBridges connect the world...\nThat's as solid as a symbol can get.$"
 gBwText_361_36:
-	.string "Hum fiercely! My battle song!\nBattle fiercely! My Pokémon!$"
+	.string "Hum fiercely! My battle song!\nBattle fiercely! My Pokémon!\p$"
 gBwText_361_37:
-	.string "In battling you, I came to understand...\pYou're the best!\nHere! This is for you!$"
+	.string "In battling you, I came to understand...\pYou're the best!\nHere! This is for you!\p$"
 gBwText_361_38:
 	.string "$"
 gBwText_361_39:
@@ -23469,15 +23469,15 @@ gBwText_361_39:
 gBwText_361_40:
 	.string "If you want your Pokémon to\nhold this Electric Guitar,\lgo to the Musical Theater!\lCooler than cool!$"
 gBwText_361_41:
-	.string "Cheren: Strength and strength alone\nis what matters in this world.\pSo I believed, until I met Alder here.$"
+	.string "Cheren: Strength and strength alone\nis what matters in this world.\pSo I believed, until I met Alder here.\p$"
 gBwText_361_42:
-	.string "But, winning in Pokémon battles\nisn't all there is to life.\pOnce I learned that lesson, my eyes\nwere opened to many different things.$"
+	.string "But, winning in Pokémon battles\nisn't all there is to life.\pOnce I learned that lesson, my eyes\nwere opened to many different things.\p$"
 gBwText_361_43:
-	.string "We all have our own brand of strength,\npeople and Pokémon both.\pThe strength to make our dreams\na reality, the strength to protect\lwhat we hold most dear...$"
+	.string "We all have our own brand of strength,\npeople and Pokémon both.\pThe strength to make our dreams\na reality, the strength to protect\lwhat we hold most dear...\p$"
 gBwText_361_44:
-	.string "Why do I think this way now?\nIt's thanks to you, {STR_VAR_1}...\pAnd Bianca...\nAnd Alder...\pIf only N could see this, too, someday.$"
+	.string "Why do I think this way now?\nIt's thanks to you, {STR_VAR_1}...\pAnd Bianca...\nAnd Alder...\pIf only N could see this, too, someday.\p$"
 gBwText_361_45:
-	.string "I'm going to take a long, hard look\nat myself on Victory Road.\pI'm going to think about what I can do\nand who I can become...\pVisit me sometime, if you want.\nWe'll have a battle like old times.$"
+	.string "I'm going to take a long, hard look\nat myself on Victory Road.\pI'm going to think about what I can do\nand who I can become...\pVisit me sometime, if you want.\nWe'll have a battle like old times.\p$"
 gBwText_361_46:
 	.string "The Pokémon and the performers\nall have amazing moves!$"
 gBwText_361_47:
@@ -23598,9 +23598,9 @@ gBwText_364_0:
 gBwText_364_1:
 	.string "Some Pokémon change their appearance\ndepending on the season.\pCould that also be considered\na type of evolution?$"
 gBwText_364_2:
-	.string "We research changes in nature that\noccur due to the seasons.\pConsider the Pokémon called\n{STR_VAR_1}, which lives in this forest.\pIts appearance is said to change\naccording to the season.\pThis characteristic is of great\ninterest to us.\pWe want to research this Pokémon and\nobserve its seasonal changes.\pThat's why we developed a marvelous\nclimate-control system that\ltranscends the seasons and allows us\lto freely adjust temperature and\lhumidity!$"
+	.string "We research changes in nature that\noccur due to the seasons.\pConsider the Pokémon called\n{STR_VAR_1}, which lives in this forest.\pIts appearance is said to change\naccording to the season.\pThis characteristic is of great\ninterest to us.\pWe want to research this Pokémon and\nobserve its seasonal changes.\pThat's why we developed a marvelous\nclimate-control system that\ltranscends the seasons and allows us\lto freely adjust temperature and\lhumidity!\p$"
 gBwText_364_3:
-	.string "Up to this point, everything has been\nfine...but we are very busy, and we\lhaven't really had a chance to catch\lmany {STR_VAR_1} to study.\pSo, this is what we would like to ask\nyou. First, please capture a\l{STR_VAR_1}.\pThen, when its appearance changes,\ncould you bring it back to the lab?\pThen, when we've confirmed the change\nto the {STR_VAR_1} you bring us, we will\lalso go search for that season's\l{STR_VAR_1}.$"
+	.string "Up to this point, everything has been\nfine...but we are very busy, and we\lhaven't really had a chance to catch\lmany {STR_VAR_1} to study.\pSo, this is what we would like to ask\nyou. First, please capture a\l{STR_VAR_1}.\pThen, when its appearance changes,\ncould you bring it back to the lab?\pThen, when we've confirmed the change\nto the {STR_VAR_1} you bring us, we will\lalso go search for that season's\l{STR_VAR_1}.\p$"
 gBwText_364_4:
 	.string "How about it?\pIf you don't mind, would you please\nshow us what {STR_VAR_1} looks like\lnow?$"
 gBwText_364_5:
@@ -23616,7 +23616,7 @@ gBwText_364_9:
 gBwText_364_10:
 	.string "Oh, I see.\pWe would be really grateful if you could\nassist us with our research, but if\lyou're too busy...$"
 gBwText_364_11:
-	.string "Oh! It's you!\pThanks to you, we've caught all of\nthe Forms of {STR_VAR_1}.\pNow we can thoroughly study the\nrelationship between Pokémon, seasons,\land climate.\pThank you very much.\nIt isn't much, but please accept this.$"
+	.string "Oh! It's you!\pThanks to you, we've caught all of\nthe Forms of {STR_VAR_1}.\pNow we can thoroughly study the\nrelationship between Pokémon, seasons,\land climate.\pThank you very much.\nIt isn't much, but please accept this.\p$"
 gBwText_364_12:
 	.string "This is the only place in the world where\nyou can see {STR_VAR_1}'s four\lseasonal Forms all at one time.\pThey've kind of become our mascots!$"
 gBwText_364_13:
@@ -23701,37 +23701,37 @@ gBwTextCount_366:
 gBwText_367_0:
 	.string "Kawbraa!$"
 gBwText_367_1:
-	.string "The Pokémon climbed up the rock wall\nand disappeared somewhere into the\lcave...$"
+	.string "The Pokémon climbed up the rock wall\nand disappeared somewhere into the\lcave...\p$"
 gBwText_367_2:
 	.string "The Pokémon climbed up the rock wall\nand disappeared somewhere into the\lcave...$"
 gBwText_367_3:
-	.string "The strength you exhibited\ncommunicating with your Pokémon also\lgot through to Cobalion.\pIf you and your Pokémon train together\nand get even stronger, it will probably\lreturn to this place.$"
+	.string "The strength you exhibited\ncommunicating with your Pokémon also\lgot through to Cobalion.\pIf you and your Pokémon train together\nand get even stronger, it will probably\lreturn to this place.\p$"
 gBwText_367_4:
-	.string "It seems that thanks to you, Cobalion\nhas sensed a change in the world.\pIt's a world where people and Pokémon\nhelp each other and live together.\pI believe Cobalion wants to remain\nwith you and travel by your side.$"
+	.string "It seems that thanks to you, Cobalion\nhas sensed a change in the world.\pIt's a world where people and Pokémon\nhelp each other and live together.\pI believe Cobalion wants to remain\nwith you and travel by your side.\p$"
 gBwText_367_5:
-	.string "The fact that you battled Cobalion and\nyou related to each other should be\leasily communicated to Terrakion and\lVirizion because of the close bond\lbetween the three.\pI'm sure they will also give you a\nchance to prove your worth.$"
+	.string "The fact that you battled Cobalion and\nyou related to each other should be\leasily communicated to Terrakion and\lVirizion because of the close bond\lbetween the three.\pI'm sure they will also give you a\nchance to prove your worth.\p$"
 gBwText_367_6:
-	.string "The obstacles that separated\nTerrakion and Virizion from people are\lprobably gone now.\pWhether you want to search for those\ntwo is up to you, but they are\ldefinitely waiting for you...$"
+	.string "The obstacles that separated\nTerrakion and Virizion from people are\lprobably gone now.\pWhether you want to search for those\ntwo is up to you, but they are\ldefinitely waiting for you...\p$"
 gBwText_367_7:
 	.string "I saw your skill. It's impressive for\none so young.\pMaybe you're the one...\nHmmm... It may be possible...\pHow about it? Will you listen to\nan old man's story?$"
 gBwText_367_8:
-	.string "In the distant past, when Pokémon and\npeople lived in different worlds,\la war between people started\lan intense fire in a forest where\lmany Pokémon lived.\pThe Pokémon were surrounded by smoke\nand flames. They were in big trouble.\pAnd then, the legends Cobalion,\nTerrakion, and Virizion appeared!\pTerrakion used its amazing strength to\ndestroy rocks blocking the\lescape route.\pVirizion used its quick movements\nto protect Pokémon from looming flames.\pAnd Cobalion led the frightened\nPokémon out of the burning woods.$"
+	.string "In the distant past, when Pokémon and\npeople lived in different worlds,\la war between people started\lan intense fire in a forest where\lmany Pokémon lived.\pThe Pokémon were surrounded by smoke\nand flames. They were in big trouble.\pAnd then, the legends Cobalion,\nTerrakion, and Virizion appeared!\pTerrakion used its amazing strength to\ndestroy rocks blocking the\lescape route.\pVirizion used its quick movements\nto protect Pokémon from looming flames.\pAnd Cobalion led the frightened\nPokémon out of the burning woods.\p$"
 gBwText_367_9:
-	.string "The people who started the war were\nrouted by the power of the legends.\pBecause of Cobalion, Terrakion, and\nVirizion, the war was ended.$"
+	.string "The people who started the war were\nrouted by the power of the legends.\pBecause of Cobalion, Terrakion, and\nVirizion, the war was ended.\p$"
 gBwText_367_10:
-	.string "When people fight, there's no peace for\nPokémon, either.\pThe three legends learned that\nthe deeds of humans could lead\lto dire consequences for their world.$"
+	.string "When people fight, there's no peace for\nPokémon, either.\pThe three legends learned that\nthe deeds of humans could lead\lto dire consequences for their world.\p$"
 gBwText_367_11:
-	.string "They cut themselves off from people\nand disappeared.\pNo one saw much of them after that, and\nthe three faded into myth...$"
+	.string "They cut themselves off from people\nand disappeared.\pNo one saw much of them after that, and\nthe three faded into myth...\p$"
 gBwText_367_12:
-	.string "I've been searching for them for\ndecades, and I finally figured out that\lone of them was deep in this cave.\pBut the legendary three do not\ntrust people.\pIf people approach, they bare their\nfangs and attack.$"
+	.string "I've been searching for them for\ndecades, and I finally figured out that\lone of them was deep in this cave.\pBut the legendary three do not\ntrust people.\pIf people approach, they bare their\nfangs and attack.\p$"
 gBwText_367_13:
-	.string "It can't be helped, because they only\nknow the old world...\pThey still don't know the world has\nbecome a place where people and\lPokémon try to understand and help\leach other.$"
+	.string "It can't be helped, because they only\nknow the old world...\pThey still don't know the world has\nbecome a place where people and\lPokémon try to understand and help\leach other.\p$"
 gBwText_367_14:
-	.string "You seem like you might be able to show\nthem that people and Pokémon can trust\leach other and live together.\pIf they take another look at people,\nI think they will stop hiding from us...$"
+	.string "You seem like you might be able to show\nthem that people and Pokémon can trust\leach other and live together.\pIf they take another look at people,\nI think they will stop hiding from us...\p$"
 gBwText_367_15:
 	.string "It's not just about bonds between\npeople and Pokémon.\pHaving all living things appreciate and\ntrust each other would be best.$"
 gBwText_367_16:
-	.string "If you don't listen to what your elders\nhave to say, I can't expect much\lfrom you!\pYou shouldn't have come to this place!\nLeave now!$"
+	.string "If you don't listen to what your elders\nhave to say, I can't expect much\lfrom you!\pYou shouldn't have come to this place!\nLeave now!\p$"
 	.align 2
 	.global gBwTextTable_367
 gBwTextTable_367:
@@ -23760,15 +23760,15 @@ gBwText_368_0:
 gBwText_368_1:
 	.string "It's about the season to go to the\nCelestial Tower on Route 7.\pI have to ring the bell for\nmy Cottonee...$"
 gBwText_368_2:
-	.string "Mister!\nHere, have this!$"
+	.string "Mister!\nHere, have this!\p$"
 gBwText_368_3:
-	.string "Miss!\nHere, have this!$"
+	.string "Miss!\nHere, have this!\p$"
 gBwText_368_4:
 	.string "Know what? When I gave my Minccino a\nShiny Stone, it evolved and became a\ldifferent Pokémon!$"
 gBwText_368_5:
 	.string "What's this? Your Pokémon seem to be\nfull of energy!$"
 gBwText_368_6:
-	.string "Oh, dear! Your Pokémon...\nSomehow, they don't seem well.\pYou should rest here for a little while.\nYou can't go anywhere when you're not\lfeeling well.$"
+	.string "Oh, dear! Your Pokémon...\nSomehow, they don't seem well.\pYou should rest here for a little while.\nYou can't go anywhere when you're not\lfeeling well.\p$"
 	.align 2
 	.global gBwTextTable_368
 gBwTextTable_368:
@@ -23785,25 +23785,25 @@ gBwTextCount_368:
 gBwText_369_0:
 	.string "The Xtransceiver is ringing.$"
 gBwText_369_1:
-	.string "{STR_VAR_1} picked up the Xtransceiver.$"
+	.string "{STR_VAR_1} picked up the Xtransceiver.\p$"
 gBwText_369_2:
 	.string "That raised walkway...\pIf you stand still, you'll fall off, so\nyou have to keep moving.$"
 gBwText_369_3:
-	.string "Oh! Bold enough to come talk to me,\nare you?\pYou're quite the Trainer. I like you!\nTake this TM!$"
+	.string "Oh! Bold enough to come talk to me,\nare you?\pYou're quite the Trainer. I like you!\nTake this TM!\p$"
 gBwText_369_4:
 	.string "When a Pokémon uses Charge Beam,\nsometimes its Sp. Atk goes up.\pIf you're lucky, the power will just\nkeep going up!$"
 gBwText_369_5:
-	.string "My, my...\nThat Pokémon has come again, too.$"
+	.string "My, my...\nThat Pokémon has come again, too.\p$"
 gBwText_369_6:
-	.string "Now, now, child, don't you go heading\ninto the tall grass. That Pokémon might\lbe too much for you.$"
+	.string "Now, now, child, don't you go heading\ninto the tall grass. That Pokémon might\lbe too much for you.\p$"
 gBwText_369_7:
-	.string "We'll catch cold standin' around\ntalkin' in this wind and rain.\pIt's not much, but come stay\nin my home a spell.$"
+	.string "We'll catch cold standin' around\ntalkin' in this wind and rain.\pIt's not much, but come stay\nin my home a spell.\p$"
 gBwText_369_8:
 	.string "Krrrkrrrkrrak!$"
 gBwText_369_9:
 	.string "Whhhwhhhwhhh!!$"
 gBwText_369_10:
-	.string "Whew, what a storm!\pApparently it's that Pokémon's doing!$"
+	.string "Whew, what a storm!\pApparently it's that Pokémon's doing!\p$"
 gBwText_369_11:
 	.string "Route 7$"
 gBwText_369_12:
@@ -23870,19 +23870,19 @@ gBwTextTable_373:
 gBwTextCount_373:
 	.4byte 1
 gBwText_374_0:
-	.string "Skyla: Oh, you came. Thank you!\pI was right.\nWhat I saw was a hurt Pokémon.\pDon't worry, though!\nIt's fine now!\pI gave it a Max Revive,\nthen it felt better and flew away!$"
+	.string "Skyla: Oh, you came. Thank you!\pI was right.\nWhat I saw was a hurt Pokémon.\pDon't worry, though!\nIt's fine now!\pI gave it a Max Revive,\nthen it felt better and flew away!\p$"
 gBwText_374_1:
-	.string "Hee hee!\nDon't I have great eyesight?\pNo matter how far away things are,\na Pilot's eyes can see them!$"
+	.string "Hee hee!\nDon't I have great eyesight?\pNo matter how far away things are,\na Pilot's eyes can see them!\p$"
 gBwText_374_2:
-	.string "Oh, that's right! Since you've come\nthis far, why don't you ring the bell?\pCelestial Tower's bell is for soothing\nthe spirits of Pokémon.\pAlso, the character of the person\nringing the bell is reflected in its\lsound.$"
+	.string "Oh, that's right! Since you've come\nthis far, why don't you ring the bell?\pCelestial Tower's bell is for soothing\nthe spirits of Pokémon.\pAlso, the character of the person\nringing the bell is reflected in its\lsound.\p$"
 gBwText_374_3:
 	.string "Skyla: Come on, don't be shy!$"
 gBwText_374_4:
-	.string "What a pretty sound.\p{STR_VAR_1}, you are\na kind and strong person.\lIt's that kind of sound.$"
+	.string "What a pretty sound.\p{STR_VAR_1}, you are\na kind and strong person.\lIt's that kind of sound.\p$"
 gBwText_374_5:
-	.string "What a pretty sound.\p{STR_VAR_1}, you are\na kind and strong person.\lIt's that kind of sound.$"
+	.string "What a pretty sound.\p{STR_VAR_1}, you are\na kind and strong person.\lIt's that kind of sound.\p$"
 gBwText_374_6:
-	.string "I'd like to introduce myself again!\pI'm Skyla, the Leader of\nMistralton's Pokémon Gym.\lI use Flying-type Pokémon.\pWhen you are ready, please\ncome to the Gym.\lI'll give you a big welcome!$"
+	.string "I'd like to introduce myself again!\pI'm Skyla, the Leader of\nMistralton's Pokémon Gym.\lI use Flying-type Pokémon.\pWhen you are ready, please\ncome to the Gym.\lI'll give you a big welcome!\p$"
 gBwText_374_7:
 	.string "It's the Celestial Tower bell...\nWill you ring the bell?$"
 gBwText_374_8:
@@ -23890,23 +23890,23 @@ gBwText_374_8:
 gBwText_374_9:
 	.string "The sound of the bell\nreverberates through the area...$"
 gBwText_374_10:
-	.string "The sound of the bell\nreverberates through the area...$"
+	.string "The sound of the bell\nreverberates through the area...\p$"
 gBwText_374_11:
 	.string "The bell was left untouched...$"
 gBwText_374_12:
-	.string "Alder: ...$"
+	.string "Alder: ...\p$"
 gBwText_374_13:
-	.string "My old partner is resting\nhere in the Celestial Tower.\pIt was the first Pokémon\nI received when I became a Trainer.\pI come here to ring the bell\nand comfort its spirit.$"
+	.string "My old partner is resting\nhere in the Celestial Tower.\pIt was the first Pokémon\nI received when I became a Trainer.\pI come here to ring the bell\nand comfort its spirit.\p$"
 gBwText_374_14:
-	.string "It was a strong Pokémon.\nIt was courageous, noble, and kind...\pTogether, we madly pursued strength...\nWithout even knowing the meaning\lof strength.$"
+	.string "It was a strong Pokémon.\nIt was courageous, noble, and kind...\pTogether, we madly pursued strength...\nWithout even knowing the meaning\lof strength.\p$"
 gBwText_374_15:
-	.string "But, in the same way that all stories\nhave a beginning and an end,\lall lives have an end, as well...\pIt was then that I understood that\nstrength isn't something that\lremains unchanged forever.$"
+	.string "But, in the same way that all stories\nhave a beginning and an end,\lall lives have an end, as well...\pIt was then that I understood that\nstrength isn't something that\lremains unchanged forever.\p$"
 gBwText_374_16:
-	.string "However, the joy one feels in being with\nPokémon--that is the real thing.\pIn order to spread the word, I left the\nPokémon League and kept traveling...\pThat's right! Traveling is wonderful.\pI've met many different Pokémon,\nmany different Trainers,\land now I've met all of you.$"
+	.string "However, the joy one feels in being with\nPokémon--that is the real thing.\pIn order to spread the word, I left the\nPokémon League and kept traveling...\pThat's right! Traveling is wonderful.\pI've met many different Pokémon,\nmany different Trainers,\land now I've met all of you.\p$"
 gBwText_374_17:
-	.string "There are many more Trainers and\nPokémon to encounter in the world!\p{STR_VAR_1}! Go out and meet\nas many of them as you can!$"
+	.string "There are many more Trainers and\nPokémon to encounter in the world!\p{STR_VAR_1}! Go out and meet\nas many of them as you can!\p$"
 gBwText_374_18:
-	.string "Well, {STR_VAR_1}, I'll be waiting\nfor you at the Pokémon League!$"
+	.string "Well, {STR_VAR_1}, I'll be waiting\nfor you at the Pokémon League!\p$"
 	.align 2
 	.global gBwTextTable_374
 gBwTextTable_374:
@@ -23935,7 +23935,7 @@ gBwTextCount_374:
 gBwText_375_0:
 	.string "Kid! Have you caught any {STR_VAR_1}?\pIf you have, would you trade your\n{STR_VAR_1} for my {STR_VAR_2}?$"
 gBwText_375_1:
-	.string "OK! Let's start our Pokémon trade!$"
+	.string "OK! Let's start our Pokémon trade!\p$"
 gBwText_375_2:
 	.string "Oh! Oh! What a cute Pokémon!\nPlease cherish {STR_VAR_2}, too.$"
 gBwText_375_3:
@@ -23972,21 +23972,21 @@ gBwText_376_1:
 gBwText_376_2:
 	.string "Even a young 'un like yourself will\ncatch cold if you get soaked by that\lcold rain.\pSit right down and have some soup,\nwhy don't you?$"
 gBwText_376_3:
-	.string "That's nice. A young 'un like you\nshouldn't be shy.$"
+	.string "That's nice. A young 'un like you\nshouldn't be shy.\p$"
 gBwText_376_4:
-	.string "Come now, just have a little.\nIt's good for you.\pWould you listen to an old lady's story\nfor a moment?$"
+	.string "Come now, just have a little.\nIt's good for you.\pWould you listen to an old lady's story\nfor a moment?\p$"
 gBwText_376_5:
-	.string "In the Unova region, you see, there is a\nPokémon called Thundurus\lthat creates thunderstorms.\pIt flies around the region and sets\nloose wild winds and crashing lightning.$"
+	.string "In the Unova region, you see, there is a\nPokémon called Thundurus\lthat creates thunderstorms.\pIt flies around the region and sets\nloose wild winds and crashing lightning.\p$"
 gBwText_376_6:
-	.string "In the Unova region, you see, there is a\nPokémon called Tornadus that\lcauses windstorms.\pIt flies around the region while letting\nloose wild winds and pounding rain.$"
+	.string "In the Unova region, you see, there is a\nPokémon called Tornadus that\lcauses windstorms.\pIt flies around the region while letting\nloose wild winds and pounding rain.\p$"
 gBwText_376_7:
-	.string "Have some soup now, dear.\nIt'll warm you up.$"
+	.string "Have some soup now, dear.\nIt'll warm you up.\p$"
 gBwText_376_8:
-	.string "A soup jam-packed with healthy\nvegetables. It's delicious!$"
+	.string "A soup jam-packed with healthy\nvegetables. It's delicious!\p$"
 gBwText_376_9:
-	.string "The heavy rain is ruining the crops\nI've worked so hard to raise!\pWhat a troublesome Pokémon!$"
+	.string "The heavy rain is ruining the crops\nI've worked so hard to raise!\pWhat a troublesome Pokémon!\p$"
 gBwText_376_10:
-	.string "I thought I would try to catch it, but\nit flies around so fast that even when\lI thought I'd found it, it just flew\laway.$"
+	.string "I thought I would try to catch it, but\nit flies around so fast that even when\lI thought I'd found it, it just flew\laway.\p$"
 gBwText_376_11:
 	.string "In one day, it can make a lap around the\nentire Unova region.\pIn the mornings, it's in the south,\nand in the evenings, it's in the north.\pIt shows up here in the evenings!$"
 gBwText_376_12:
@@ -24002,7 +24002,7 @@ gBwText_376_16:
 gBwText_376_17:
 	.string "There is a Pokémon that\nquieted Tornadus.\pI remember hearing that there is a\nshrine built to honor that Pokémon\lsomewhere on Route 14.$"
 gBwText_376_18:
-	.string "Oh my. Your Pokémon team...\pIt seems all worn out.\nRest for just a moment now!$"
+	.string "Oh my. Your Pokémon team...\pIt seems all worn out.\nRest for just a moment now!\p$"
 gBwText_376_19:
 	.string "Walking on the raised walkways\nis more tiring than you think, right?$"
 gBwText_376_20:
@@ -24041,15 +24041,15 @@ gBwTextTable_376:
 gBwTextCount_376:
 	.4byte 23
 gBwText_377_0:
-	.string "Bianca: {STR_VAR_1}!$"
+	.string "Bianca: {STR_VAR_1}!\p$"
 gBwText_377_1:
-	.string "As I've been traveling lately,\nI've been thinking about things.\pThings like what I can do with my life,\nand what I want to do, but...\pI'm thinking how cool it would be\nto be a model like Elesa.\pAnd then, how cool it would be to do\nresearch on Pokémon like\lProfessor Juniper...\pIf that's what I want to do, I'm gonna\nhave to know a lot about Pokémon.\lSooooo...would you please battle me?$"
+	.string "As I've been traveling lately,\nI've been thinking about things.\pThings like what I can do with my life,\nand what I want to do, but...\pI'm thinking how cool it would be\nto be a model like Elesa.\pAnd then, how cool it would be to do\nresearch on Pokémon like\lProfessor Juniper...\pIf that's what I want to do, I'm gonna\nhave to know a lot about Pokémon.\lSooooo...would you please battle me?\p$"
 gBwText_377_2:
-	.string "Bianca: Yep!\n{STR_VAR_1}, you're amazing!\pI'm really, really, really impressed, and\nthat makes me want to give this to you!$"
+	.string "Bianca: Yep!\n{STR_VAR_1}, you're amazing!\pI'm really, really, really impressed, and\nthat makes me want to give this to you!\p$"
 gBwText_377_3:
-	.string "Bianca: In Castelia City, my precious\nPokémon was stolen by Team Plasma.\pSo I really, really understand!\pIf Team Plasma forces everyone to\nliberate their Pokémon,\lthere will be nothing but sad people!\p{STR_VAR_1}!\nStop Team Plasma!\pDon't allow Pokémon to be stolen\nfrom Trainers who love them!\pI think that's the truth--or\nideal--that you've been pursuing,\l{STR_VAR_1}...$"
+	.string "Bianca: In Castelia City, my precious\nPokémon was stolen by Team Plasma.\pSo I really, really understand!\pIf Team Plasma forces everyone to\nliberate their Pokémon,\lthere will be nothing but sad people!\p{STR_VAR_1}!\nStop Team Plasma!\pDon't allow Pokémon to be stolen\nfrom Trainers who love them!\pI think that's the truth--or\nideal--that you've been pursuing,\l{STR_VAR_1}...\p$"
 gBwText_377_4:
-	.string "Bianca: Oh dear, here I've come all this\nway, and I'm afraid I'm bothering you\lwhen you're going through so much.\pAll I wanted was to help you relax,\n{STR_VAR_1}.\pKnowing you, you'll be fine!\nDefinitely! You'll totally be fine!\pI guarantee it!\pAnyway, you know what I mean...\nYeah... So, bye-bye!$"
+	.string "Bianca: Oh dear, here I've come all this\nway, and I'm afraid I'm bothering you\lwhen you're going through so much.\pAll I wanted was to help you relax,\n{STR_VAR_1}.\pKnowing you, you'll be fine!\nDefinitely! You'll totally be fine!\pI guarantee it!\pAnyway, you know what I mean...\nYeah... So, bye-bye!\p$"
 gBwText_377_5:
 	.string "Team Plasma: Apparently, some of us\nare working in Dragonspiral Tower,\lwhich is close to Icirrus City.$"
 gBwText_377_6:
@@ -24059,19 +24059,19 @@ gBwText_377_7:
 gBwText_377_8:
 	.string "Team Plasma: Apparently some of us\nare working in the Relic Castle\lin the Desert Resort!$"
 gBwText_377_9:
-	.string "My parasol is full of TMs.\nWould you like one?$"
+	.string "My parasol is full of TMs.\nWould you like one?\p$"
 gBwText_377_10:
 	.string "Facade! Facade!\nWhen the user's poisoned, paralyzed,\lor burned, its attack power doubles!$"
 gBwText_377_11:
-	.string "That's right.\pI find rocks, and then\nI give them to people...\lThat's my simple life.\lYou rock...$"
+	.string "That's right.\pI find rocks, and then\nI give them to people...\lThat's my simple life.\lYou rock...\p$"
 gBwText_377_12:
-	.string "Here, I'll give you the Damp Rock\nI found this morning.$"
+	.string "Here, I'll give you the Damp Rock\nI found this morning.\p$"
 gBwText_377_13:
-	.string "Here, I'll give you the Heat Rock\nI found this afternoon.$"
+	.string "Here, I'll give you the Heat Rock\nI found this afternoon.\p$"
 gBwText_377_14:
-	.string "Here, I'll give you the Smooth Rock\nI found this evening.$"
+	.string "Here, I'll give you the Smooth Rock\nI found this evening.\p$"
 gBwText_377_15:
-	.string "Here, I'll give you the Icy Rock\nI found tonight.$"
+	.string "Here, I'll give you the Icy Rock\nI found tonight.\p$"
 gBwText_377_16:
 	.string "Yeah, yeah...\pIf you like rocks, come back tomorrow...\nRoll in at a different time, if possible.\lI'll be here, I pumice.$"
 gBwText_377_17:
@@ -24114,17 +24114,17 @@ gBwText_378_0:
 gBwText_378_1:
 	.string "The Poké Ball has stopped moving...$"
 gBwText_378_2:
-	.string "{STR_VAR_1} came jumping out!$"
+	.string "{STR_VAR_1} came jumping out!\p$"
 gBwText_378_3:
-	.string "Ooh! That Pokémon! It couldn't be...\pA bright red mane...and a lush tail...and\na single, noble horn!\pIt's exactly like the old legend!$"
+	.string "Ooh! That Pokémon! It couldn't be...\pA bright red mane...and a lush tail...and\na single, noble horn!\pIt's exactly like the old legend!\p$"
 gBwText_378_4:
-	.string "Long ago, when a war between people\nstarted an intense fire in this forest,\la single young Pokémon was separated\lfrom its parents.\pCobalion, Terrakion, and Virizion\nteamed up to take care of this Pokémon.$"
+	.string "Long ago, when a war between people\nstarted an intense fire in this forest,\la single young Pokémon was separated\lfrom its parents.\pCobalion, Terrakion, and Virizion\nteamed up to take care of this Pokémon.\p$"
 gBwText_378_5:
-	.string "The three acted as its parents and\ntaught it the knowledge and the moves\lit needed to survive...$"
+	.string "The three acted as its parents and\ntaught it the knowledge and the moves\lit needed to survive...\p$"
 gBwText_378_6:
-	.string "The young Pokémon grew rapidly, and\ndeveloped a power that surpassed its\lthree caretakers.\pHowever... One day, that Pokémon\ndisappeared from the forest.\pNo one knows why. But when I think\nabout it... Young ones are always\lreckless and drawn to adventure...$"
+	.string "The young Pokémon grew rapidly, and\ndeveloped a power that surpassed its\lthree caretakers.\pHowever... One day, that Pokémon\ndisappeared from the forest.\pNo one knows why. But when I think\nabout it... Young ones are always\lreckless and drawn to adventure...\p$"
 gBwText_378_7:
-	.string "It looks like they are all happy to see\none another again!\pI wonder if those three are trying to\nteach Keldeo something?$"
+	.string "It looks like they are all happy to see\none another again!\pI wonder if those three are trying to\nteach Keldeo something?\p$"
 gBwText_378_8:
 	.string "Cobalion, Terrakion, and Virizion are\ntrying to teach {STR_VAR_1} the new\lmove Secret Sword!\pTeach Secret Sword to {STR_VAR_1}?$"
 gBwText_378_9:
@@ -24134,21 +24134,21 @@ gBwText_378_10:
 gBwText_378_11:
 	.string "$"
 gBwText_378_12:
-	.string "If it weren't for you, these Pokémon\nnever would have been able to meet\lagain here in this forest that holds so\lmany memories for them.\pI'm sure they are very happy that they\nwere able to meet a Trainer like you.$"
+	.string "If it weren't for you, these Pokémon\nnever would have been able to meet\lagain here in this forest that holds so\lmany memories for them.\pI'm sure they are very happy that they\nwere able to meet a Trainer like you.\p$"
 gBwText_378_13:
-	.string "It seems like it's looking for the three\nlegendary Pokémon that raised it:\lCobalion, Terrakion, and Virizion.\pMaybe something will happen if you\nbring them here, too...$"
+	.string "It seems like it's looking for the three\nlegendary Pokémon that raised it:\lCobalion, Terrakion, and Virizion.\pMaybe something will happen if you\nbring them here, too...\p$"
 gBwText_378_14:
-	.string "How you raise Keldeo is up to you...\pSometimes it's necessary to think\nabout things carefully rather than\lacting on the spur of the moment.$"
+	.string "How you raise Keldeo is up to you...\pSometimes it's necessary to think\nabout things carefully rather than\lacting on the spur of the moment.\p$"
 gBwText_378_15:
-	.string "For Keldeo and the three legendary\nPokémon of the Unova region--Cobalion,\lTerrakion, and Virizion--this forest\lhas a special meaning.\pIt seems like it would be best if you\nknew this story, as well.\pWould you mind listening to an old man's\nstory for a moment?$"
+	.string "For Keldeo and the three legendary\nPokémon of the Unova region--Cobalion,\lTerrakion, and Virizion--this forest\lhas a special meaning.\pIt seems like it would be best if you\nknew this story, as well.\pWould you mind listening to an old man's\nstory for a moment?\p$"
 gBwText_378_16:
-	.string "When you want to teach Keldeo this\nmove, you must bring Cobalion,\lTerrakion, and Virizion.$"
+	.string "When you want to teach Keldeo this\nmove, you must bring Cobalion,\lTerrakion, and Virizion.\p$"
 gBwText_378_17:
 	.string "A verdant forest and clear water... For\nPokémon, this forest is like a paradise.\pIt's also very important for people,\nso I want to take good care of it!$"
 gBwText_378_18:
 	.string "Would you like to teach Keldeo this\nmove again?$"
 gBwText_378_19:
-	.string "If you don't get to do something you\nwanted to do, it sure stays with you.$"
+	.string "If you don't get to do something you\nwanted to do, it sure stays with you.\p$"
 gBwText_378_20:
 	.string "$"
 	.align 2
@@ -24198,7 +24198,7 @@ gBwText_380_0:
 gBwText_380_1:
 	.string "Huh! You're quite the Trainer,\naren't you?\pEnter the cave, and strengthen both\nyourself and your Pokémon!$"
 gBwText_380_2:
-	.string "The pitcher throws his first pitch!$"
+	.string "The pitcher throws his first pitch!\p$"
 gBwText_380_3:
 	.string "What I just threw was TM56 Fling!\pYou throw an item to do damage to the\ntarget, and the damage changes\ldepending on what you throw!$"
 gBwText_380_4:
@@ -24272,11 +24272,11 @@ gBwText_382_16:
 gBwText_382_17:
 	.string "Hey! Pokémon Trainer!\pDo you know about an item called\nthe Thunderstone?$"
 gBwText_382_18:
-	.string "So you know Thunderstones make\ncertain Pokémon evolve, then? Niiice!$"
+	.string "So you know Thunderstones make\ncertain Pokémon evolve, then? Niiice!\p$"
 gBwText_382_19:
-	.string "Well then, I'll tell you!\pIf you use the Thunderstone, it makes\ncertain Pokémon evolve!$"
+	.string "Well then, I'll tell you!\pIf you use the Thunderstone, it makes\ncertain Pokémon evolve!\p$"
 gBwText_382_20:
-	.string "Meeting here must be fate!\nThis is for you!$"
+	.string "Meeting here must be fate!\nThis is for you!\p$"
 gBwText_382_21:
 	.string "I've heard a Pokémon called Eelektrik\nevolves with the Thunderstone.$"
 gBwText_382_22:
@@ -24347,39 +24347,39 @@ gBwTextTable_386:
 gBwTextCount_386:
 	.4byte 1
 gBwText_387_0:
-	.string "Cheren: Stop!\p{STR_VAR_1}!$"
+	.string "Cheren: Stop!\p{STR_VAR_1}!\p$"
 gBwText_387_1:
 	.string "Drayden and Professor Juniper told me.\nYou're heading for the\lPokémon League, right?$"
 gBwText_387_2:
-	.string "Cheren: Since it's Alder...\nSince it's the Champion,\lI think it will be all right.\pWorst-case scenario... you'll be\nbattling Team Plasma's boss, N.\pI need to know if you can handle it!$"
+	.string "Cheren: Since it's Alder...\nSince it's the Champion,\lI think it will be all right.\pWorst-case scenario... you'll be\nbattling Team Plasma's boss, N.\pI need to know if you can handle it!\p$"
 gBwText_387_3:
-	.string "Cheren: Now is not the time for modesty.\pWorst-case scenario, you'll be battling\nTeam Plasma's boss, N!\pI need proof you can handle it!$"
+	.string "Cheren: Now is not the time for modesty.\pWorst-case scenario, you'll be battling\nTeam Plasma's boss, N!\pI need proof you can handle it!\p$"
 gBwText_387_4:
-	.string "Cheren: Yep, you are something else.\nAnd I mean that sincerely.\pRight. Now, I have to make\nyour Pokémon healthy.$"
+	.string "Cheren: Yep, you are something else.\nAnd I mean that sincerely.\pRight. Now, I have to make\nyour Pokémon healthy.\p$"
 gBwText_387_5:
 	.string "Cheren fully healed\n{STR_VAR_1}'s Pokémon!$"
 gBwText_387_6:
-	.string "Cheren: Right now, there's no way\nI can compete with you, {STR_VAR_1}.\pIf there is anything I can do to help in\nthe battle with N, just say so...$"
+	.string "Cheren: Right now, there's no way\nI can compete with you, {STR_VAR_1}.\pIf there is anything I can do to help in\nthe battle with N, just say so...\p$"
 gBwText_387_7:
-	.string "Bianca: {STR_VAR_1}...\pThere's not much I can do to help you,\nbut I want you to have these!$"
+	.string "Bianca: {STR_VAR_1}...\pThere's not much I can do to help you,\nbut I want you to have these!\p$"
 gBwText_387_8:
-	.string "Bianca: Still, it's kind of funny.\nEveryone's so different.$"
+	.string "Bianca: Still, it's kind of funny.\nEveryone's so different.\p$"
 gBwText_387_9:
-	.string "Cheren: Funny?\nAt a time like this...$"
+	.string "Cheren: Funny?\nAt a time like this...\p$"
 gBwText_387_10:
-	.string "Bianca: Come on, Cheren.\nCould you smile just for once?\pTaking everything so seriously all the\ntime isn't going to change anything.\pYou know... Since we've met our Pokémon\nand walked the same roads together,\la lot has happened...\lWe've all changed a lot!\pWe found out that the things we want\nto do and the things we can do\lare different for each of us, right?\pThat's what's made our journey\nso worth it.\lSomehow, all this just makes me happy.$"
+	.string "Bianca: Come on, Cheren.\nCould you smile just for once?\pTaking everything so seriously all the\ntime isn't going to change anything.\pYou know... Since we've met our Pokémon\nand walked the same roads together,\la lot has happened...\lWe've all changed a lot!\pWe found out that the things we want\nto do and the things we can do\lare different for each of us, right?\pThat's what's made our journey\nso worth it.\lSomehow, all this just makes me happy.\p$"
 gBwText_387_11:
-	.string "Cheren: ...So that's what you mean.\p...You are right that we're all different\nand we should do the things\lthat we can do.$"
+	.string "Cheren: ...So that's what you mean.\p...You are right that we're all different\nand we should do the things\lthat we can do.\p$"
 gBwText_387_12:
 	.string "$"
 gBwText_387_13:
-	.string "Cheren: There are as many\ntruths and ideals as there\lare people and Pokémon.\pThe most important thing is\nthat we help one another out.\pThat's why people and Pokémon\nare always by each other's side.\lThat's what I've come to think lately...\p{STR_VAR_1}!\nIf anything happens to you or Alder,\lI will do everything I can to help you.\pThat's why I have to keep training and\ngetting stronger.\lJust...don't be reckless, OK?$"
+	.string "Cheren: There are as many\ntruths and ideals as there\lare people and Pokémon.\pThe most important thing is\nthat we help one another out.\pThat's why people and Pokémon\nare always by each other's side.\lThat's what I've come to think lately...\p{STR_VAR_1}!\nIf anything happens to you or Alder,\lI will do everything I can to help you.\pThat's why I have to keep training and\ngetting stronger.\lJust...don't be reckless, OK?\p$"
 gBwText_387_14:
-	.string "Bianca: He's gone.$"
+	.string "Bianca: He's gone.\p$"
 gBwText_387_15:
-	.string "{STR_VAR_1}!\pMe, too! I'll do my best to help if I can!\pSo...\nUmm...\pI wish I could say something, like,\ntotally inspiring, you know?\pUmm...\nOK... Best foot forward!$"
+	.string "{STR_VAR_1}!\pMe, too! I'll do my best to help if I can!\pSo...\nUmm...\pI wish I could say something, like,\ntotally inspiring, you know?\pUmm...\nOK... Best foot forward!\p$"
 gBwText_387_16:
-	.string "You made it this far. Well done.\nThat's an impressive accomplishment.\pTo show the respect I feel for you, I\nwould like to present you with this\lgift.$"
+	.string "You made it this far. Well done.\nThat's an impressive accomplishment.\pTo show the respect I feel for you, I\nwould like to present you with this\lgift.\p$"
 gBwText_387_17:
 	.string "It's a Dusk Stone.\nThis item makes certain Pokémon evolve.\pI used one to evolve a Lampent\nfrom the Celestial Tower.$"
 gBwText_387_18:
@@ -24413,7 +24413,7 @@ gBwTextTable_387:
 gBwTextCount_387:
 	.4byte 20
 gBwText_388_0:
-	.string "The key to open this closed gate is the\nTrio Badge!$"
+	.string "The key to open this closed gate is the\nTrio Badge!\p$"
 gBwText_388_1:
 	.string "$"
 gBwText_388_2:
@@ -24421,7 +24421,7 @@ gBwText_388_2:
 gBwText_388_3:
 	.string "First, obtain the Trio Badge from the\nStriaton Pokémon Gym!$"
 gBwText_388_4:
-	.string "Halt! Unqualified ones shall not pass!$"
+	.string "Halt! Unqualified ones shall not pass!\p$"
 	.align 2
 	.global gBwTextTable_388
 gBwTextTable_388:
@@ -24434,7 +24434,7 @@ gBwTextTable_388:
 gBwTextCount_388:
 	.4byte 5
 gBwText_389_0:
-	.string "Halt! The key to open this gate\nis the Basic Badge!$"
+	.string "Halt! The key to open this gate\nis the Basic Badge!\p$"
 gBwText_389_1:
 	.string "$"
 gBwText_389_2:
@@ -24455,7 +24455,7 @@ gBwTextTable_389:
 gBwTextCount_389:
 	.4byte 5
 gBwText_390_0:
-	.string "Halt! The key to open this gate\nis the Insect Badge!$"
+	.string "Halt! The key to open this gate\nis the Insect Badge!\p$"
 gBwText_390_1:
 	.string "$"
 gBwText_390_2:
@@ -24476,7 +24476,7 @@ gBwTextTable_390:
 gBwTextCount_390:
 	.4byte 5
 gBwText_391_0:
-	.string "Halt! The key to open this gate\nis the Bolt Badge!$"
+	.string "Halt! The key to open this gate\nis the Bolt Badge!\p$"
 gBwText_391_1:
 	.string "$"
 gBwText_391_2:
@@ -24497,7 +24497,7 @@ gBwTextTable_391:
 gBwTextCount_391:
 	.4byte 5
 gBwText_392_0:
-	.string "Halt! The key to open this gate\nis the Quake Badge!$"
+	.string "Halt! The key to open this gate\nis the Quake Badge!\p$"
 gBwText_392_1:
 	.string "$"
 gBwText_392_2:
@@ -24521,7 +24521,7 @@ gBwTextTable_392:
 gBwTextCount_392:
 	.4byte 6
 gBwText_393_0:
-	.string "Halt! The key to open this gate\nis the Jet Badge!$"
+	.string "Halt! The key to open this gate\nis the Jet Badge!\p$"
 gBwText_393_1:
 	.string "$"
 gBwText_393_2:
@@ -24542,7 +24542,7 @@ gBwTextTable_393:
 gBwTextCount_393:
 	.4byte 5
 gBwText_394_0:
-	.string "Halt! The key to open this gate\nis the Freeze Badge!$"
+	.string "Halt! The key to open this gate\nis the Freeze Badge!\p$"
 gBwText_394_1:
 	.string "$"
 gBwText_394_2:
@@ -24563,7 +24563,7 @@ gBwTextTable_394:
 gBwTextCount_394:
 	.4byte 5
 gBwText_395_0:
-	.string "Halt! The key to open this gate\nis the Legend Badge!$"
+	.string "Halt! The key to open this gate\nis the Legend Badge!\p$"
 gBwText_395_1:
 	.string "$"
 gBwText_395_2:
@@ -24656,9 +24656,9 @@ gBwTextTable_401:
 gBwTextCount_401:
 	.4byte 3
 gBwText_402_0:
-	.string "What am I doing?\nI'm hunting for TREASURE!\pTreasure hunting is fun. Sometimes\nthings are buried in the sand dunes.\pActually, I just found something!\pBut it's the same one as I found\nbefore, so I will give this to you.$"
+	.string "What am I doing?\nI'm hunting for TREASURE!\pTreasure hunting is fun. Sometimes\nthings are buried in the sand dunes.\pActually, I just found something!\pBut it's the same one as I found\nbefore, so I will give this to you.\p$"
 gBwText_402_1:
-	.string "I just found a treasure.\pBut it's the same one as I found\nbefore, so I'll give you this one.$"
+	.string "I just found a treasure.\pBut it's the same one as I found\nbefore, so I'll give you this one.\p$"
 gBwText_402_2:
 	.string "I'll be hunting for treasure here\ntomorrow, too.\pI may find something, so if you have\ntime, stop by.$"
 gBwText_402_3:
@@ -24674,31 +24674,31 @@ gBwText_402_7:
 gBwText_402_8:
 	.string "Wree wreek!$"
 gBwText_402_9:
-	.string "Wingull flew away looking happy!\n...Oh? Something is on the ground.$"
+	.string "Wingull flew away looking happy!\n...Oh? Something is on the ground.\p$"
 gBwText_402_10:
 	.string "This Wingull looks like it lost three\nGrams on Route 13. I wish I could help\lit...$"
 gBwText_402_11:
 	.string "$"
 gBwText_402_12:
-	.string "Oh, great! Could that be the Gram?\nLet's show it to Wingull!$"
+	.string "Oh, great! Could that be the Gram?\nLet's show it to Wingull!\p$"
 gBwText_402_13:
 	.string "Two more!\nWingull looks happy.$"
 gBwText_402_14:
 	.string "One more!\nWingull looks happy.$"
 gBwText_402_15:
-	.string "We've got them all!\nThis helps Wingull a lot!$"
+	.string "We've got them all!\nThis helps Wingull a lot!\p$"
 gBwText_402_16:
 	.string "Thank you, Trainer!\pWhen we see happy Pokémon faces,\nwe feel happy, don't we?$"
 gBwText_402_17:
 	.string "Eh? What's that?\nA letter fell from the sky?$"
 gBwText_402_18:
-	.string "Looking for a Gram, are you?\pWell, could this be it? It fell on my head\njust now.\pHere, give this to Wingull.$"
+	.string "Looking for a Gram, are you?\pWell, could this be it? It fell on my head\njust now.\pHere, give this to Wingull.\p$"
 gBwText_402_19:
 	.string "I see. That Wingull was working hard\nfor us, too!$"
 gBwText_402_20:
 	.string "Why did the letter I mailed\nfall from the sky...?$"
 gBwText_402_21:
-	.string "Why did the letter I mailed\nfall from the sky...?\p...I got it!\nWingull dropped it.\pHere it is! Please give this to Wingull!\nTell Wingull not to drop it this time!$"
+	.string "Why did the letter I mailed\nfall from the sky...?\p...I got it!\nWingull dropped it.\pHere it is! Please give this to Wingull!\nTell Wingull not to drop it this time!\p$"
 gBwText_402_22:
 	.string "I'm not so good at talking, so I write\nMail instead. I can write all about my\ltrip and how it made me feel.$"
 	.align 2
@@ -24731,9 +24731,9 @@ gBwTextTable_402:
 gBwTextCount_402:
 	.4byte 23
 gBwText_403_0:
-	.string "I found this plate when I used the move\nDive in the sea around Undella Town!\pBut I don't know how to use it.\nYou can have it if you like.$"
+	.string "I found this plate when I used the move\nDive in the sea around Undella Town!\pBut I don't know how to use it.\nYou can have it if you like.\p$"
 gBwText_403_1:
-	.string "I have another one.\nTake this, too!$"
+	.string "I have another one.\nTake this, too!\p$"
 gBwText_403_2:
 	.string "They say there's a sunken temple at\nthe bottom of the sea around Undella\lTown.\pThose plates were resting in the\ntemple. Maybe they're treasure...$"
 	.align 2
@@ -24767,27 +24767,27 @@ gBwTextTable_405:
 gBwTextCount_405:
 	.4byte 1
 gBwText_406_0:
-	.string "Giallo: Greetings to you, strong\nPokémon Trainer who came to\lDragonspiral Tower.$"
+	.string "Giallo: Greetings to you, strong\nPokémon Trainer who came to\lDragonspiral Tower.\p$"
 gBwText_406_1:
-	.string "Are you and Zekrom building\na mutual understanding?$"
+	.string "Are you and Zekrom building\na mutual understanding?\p$"
 gBwText_406_2:
-	.string "Are you not making friends\nwith Zekrom?$"
+	.string "Are you not making friends\nwith Zekrom?\p$"
 gBwText_406_3:
-	.string "Are you and Reshiram building\na mutual understanding?$"
+	.string "Are you and Reshiram building\na mutual understanding?\p$"
 gBwText_406_4:
-	.string "Are you not making friends with\nReshiram?$"
+	.string "Are you not making friends with\nReshiram?\p$"
 gBwText_406_5:
-	.string "There is a saying...\pIf somewhere in this world there is\nsomeone who understands you, it feels\llike that person is right beside you,\leven if you're as far apart as the end\lof the land and the top of the sky.\pAs my lord N and his Pokémon understand\none another, so, too, do you and your\lPokémon understand one another.\pWhich is my reason for giving you this...$"
+	.string "There is a saying...\pIf somewhere in this world there is\nsomeone who understands you, it feels\llike that person is right beside you,\leven if you're as far apart as the end\lof the land and the top of the sky.\pAs my lord N and his Pokémon understand\none another, so, too, do you and your\lPokémon understand one another.\pWhich is my reason for giving you this...\p$"
 gBwText_406_6:
-	.string "Giallo: The legend of Unova is about\nPokémon and people working together\lto build a new world!\pThe message is that simple\nand that strong.\pIf changing the world makes you a hero,\nanyone can become a hero.\pAs each of us changes what is\nin our power to change, so the world\litself changes.$"
+	.string "Giallo: The legend of Unova is about\nPokémon and people working together\lto build a new world!\pThe message is that simple\nand that strong.\pIf changing the world makes you a hero,\nanyone can become a hero.\pAs each of us changes what is\nin our power to change, so the world\litself changes.\p$"
 gBwText_406_7:
-	.string "Looker: Regarding Team Plasma...\pI am an officer of the International\nPolice, and you must supply the\linformation I request!$"
+	.string "Looker: Regarding Team Plasma...\pI am an officer of the International\nPolice, and you must supply the\linformation I request!\p$"
 gBwText_406_8:
-	.string "Giallo: Indeed, I shall.\pTeam Plasma changed me, but it could\nnot change the world. I'm looking\lforward to seeing how you lot will do.$"
+	.string "Giallo: Indeed, I shall.\pTeam Plasma changed me, but it could\nnot change the world. I'm looking\lforward to seeing how you lot will do.\p$"
 gBwText_406_9:
-	.string "Looker: I beg you will accept my thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pWhat do they think of?\nWhat do they hope for?\pI am intensely interested to know this.\nTo depart at once!$"
+	.string "Looker: I beg you will accept my thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pWhat do they think of?\nWhat do they hope for?\pI am intensely interested to know this.\nTo depart at once!\p$"
 gBwText_406_10:
-	.string "Looker: I thank you extremely!\pCuriously, {STR_VAR_1}...\nThere is a topic on which we must speak.\pA report has reached my ears of\nsomeone far from here. Indeed, this\lsomeone has spotted a person like N and\la... dragon Pokémon.\pI depart to substantiate the\nsubstance of this information. Until\lnext time, I say cheers to you!$"
+	.string "Looker: I thank you extremely!\pCuriously, {STR_VAR_1}...\nThere is a topic on which we must speak.\pA report has reached my ears of\nsomeone far from here. Indeed, this\lsomeone has spotted a person like N and\la... dragon Pokémon.\pI depart to substantiate the\nsubstance of this information. Until\lnext time, I say cheers to you!\p$"
 gBwText_406_11:
 	.string "Route 14$"
 gBwText_406_12:
@@ -24833,33 +24833,33 @@ gBwTextTable_407:
 gBwTextCount_407:
 	.4byte 4
 gBwText_408_0:
-	.string "If you wreck Great Landorus's little\nshrine, it'll cause a bad bad storm!$"
+	.string "If you wreck Great Landorus's little\nshrine, it'll cause a bad bad storm!\p$"
 gBwText_408_1:
-	.string "That's not true!\pThe Pokémon that brings bad\nthunderstorms is a different Pokémon!$"
+	.string "That's not true!\pThe Pokémon that brings bad\nthunderstorms is a different Pokémon!\p$"
 gBwText_408_2:
-	.string "That's not true!\pThe Pokémon that brings bad windstorms\nis a different Pokémon!$"
+	.string "That's not true!\pThe Pokémon that brings bad windstorms\nis a different Pokémon!\p$"
 gBwText_408_3:
-	.string "No, silly, you've got it wrong!$"
+	.string "No, silly, you've got it wrong!\p$"
 gBwText_408_4:
-	.string "This is a shrine for Great Landorus. It\npunished a Pokémon that did a bad\lthing!\pIf you wreck the shrine, it can't punish\nthat stormy Pokémon if it comes back!$"
+	.string "This is a shrine for Great Landorus. It\npunished a Pokémon that did a bad\lthing!\pIf you wreck the shrine, it can't punish\nthat stormy Pokémon if it comes back!\p$"
 gBwText_408_5:
-	.string "But that doesn't make any sense!\pIf a Pokémon does a bad thing,\nGreat Landorus will come to help us,\lwhether it has a shrine or not!\pYou're the silly one!$"
+	.string "But that doesn't make any sense!\pIf a Pokémon does a bad thing,\nGreat Landorus will come to help us,\lwhether it has a shrine or not!\pYou're the silly one!\p$"
 gBwText_408_6:
-	.string "No, YOU'RE silly! Hey, wait!$"
+	.string "No, YOU'RE silly! Hey, wait!\p$"
 gBwText_408_7:
-	.string "This little shrine is dedicated to a\nPokémon called Landorus.\pThey say that when Tornadus and\nThundurus were whipping up storms that\ldamaged houses and fields all over the\lUnova region, Landorus made them stop.$"
+	.string "This little shrine is dedicated to a\nPokémon called Landorus.\pThey say that when Tornadus and\nThundurus were whipping up storms that\ldamaged houses and fields all over the\lUnova region, Landorus made them stop.\p$"
 gBwText_408_8:
-	.string "That's a story from way long ago, when\nmy grandpa was a little boy.$"
+	.string "That's a story from way long ago, when\nmy grandpa was a little boy.\p$"
 gBwText_408_9:
-	.string "So if Tornadus and Thundurus come here\nagain, Great Landorus may come back.$"
+	.string "So if Tornadus and Thundurus come here\nagain, Great Landorus may come back.\p$"
 gBwText_408_10:
 	.string "That's what my grandpa told me!$"
 gBwText_408_11:
 	.string "It's a small, weathered shrine.$"
 gBwText_408_12:
-	.string "It's a small, weathered shrine.$"
+	.string "It's a small, weathered shrine.\p$"
 gBwText_408_13:
-	.string "Tornadus and Thundurus are struggling\ninside their Poké Balls!$"
+	.string "Tornadus and Thundurus are struggling\ninside their Poké Balls!\p$"
 gBwText_408_14:
 	.string "Karamukukuk!$"
 gBwText_408_15:
@@ -24997,7 +24997,7 @@ gBwTextCount_413:
 gBwText_414_0:
 	.string "By any chance, have you caught a\nPokémon called {STR_VAR_1}?\pI would be very happy if you would trade\nmy {STR_VAR_2} for your {STR_VAR_1}.$"
 gBwText_414_1:
-	.string "My heart is beating so fast!\nOK, let's trade!$"
+	.string "My heart is beating so fast!\nOK, let's trade!\p$"
 gBwText_414_2:
 	.string "Thank you very much! Please treat my\n{STR_VAR_2} with love!\pI will also take good care of the\n{STR_VAR_1} that you traded to me!$"
 gBwText_414_3:
@@ -25052,23 +25052,23 @@ gBwTextTable_416:
 gBwTextCount_416:
 	.4byte 3
 gBwText_417_0:
-	.string "You know, there are people in the world\nwith many different values.$"
+	.string "You know, there are people in the world\nwith many different values.\p$"
 gBwText_417_1:
-	.string "Some people enjoy things you might not\nthink are fun...\pHaving a lot of different values in the\nworld makes it a richer place.\lThat's what I think, anyway.$"
+	.string "Some people enjoy things you might not\nthink are fun...\pHaving a lot of different values in the\nworld makes it a richer place.\lThat's what I think, anyway.\p$"
 gBwText_417_2:
-	.string "I really enjoy traveling around the\nworld and talking with different people,\lbut the woman who lives here seems to\lthink living quietly by herself is\limportant.$"
+	.string "I really enjoy traveling around the\nworld and talking with different people,\lbut the woman who lives here seems to\lthink living quietly by herself is\limportant.\p$"
 gBwText_417_3:
 	.string "Growwwwf!$"
 gBwText_417_4:
-	.string "So this was Zoroark's home, then!$"
+	.string "So this was Zoroark's home, then!\p$"
 gBwText_417_5:
-	.string "Zoroark was using its illusion to trick\npeople and Pokémon. It wanted to keep\lpeople away from its lair.\pI heard this place was suspicious, so I\ncame to have a look, but it looks like I\lwas tricked as well.$"
+	.string "Zoroark was using its illusion to trick\npeople and Pokémon. It wanted to keep\lpeople away from its lair.\pI heard this place was suspicious, so I\ncame to have a look, but it looks like I\lwas tricked as well.\p$"
 gBwText_417_6:
-	.string "Zoroark really reacted strongly to the\nPokémon you have with you...\pThere must be some history there.\nA quarrel, or something.$"
+	.string "Zoroark really reacted strongly to the\nPokémon you have with you...\pThere must be some history there.\nA quarrel, or something.\p$"
 gBwText_417_7:
-	.string "Such a beautiful field, in a place\nlike this...\pIt's almost as if this lovely scenery is\nthe illusion!$"
+	.string "Such a beautiful field, in a place\nlike this...\pIt's almost as if this lovely scenery is\nthe illusion!\p$"
 gBwText_417_8:
-	.string "The suspicious woman attacked!$"
+	.string "The suspicious woman attacked!\p$"
 gBwText_417_9:
 	.string "The Pokémon vanished deep into\nthe forest...$"
 	.align 2
@@ -25097,23 +25097,23 @@ gBwTextTable_418:
 gBwTextCount_418:
 	.4byte 1
 gBwText_419_0:
-	.string "Rood: It smells of the sea here.\pThis place has the same ocean smell\nas where I was born...$"
+	.string "Rood: It smells of the sea here.\pThis place has the same ocean smell\nas where I was born...\p$"
 gBwText_419_1:
-	.string "Ghetsis wandered the lands of this\nworld all over, collecting knowledge of\lall kinds while searching for\llike-minded people.\pFrom the moment we met, he\nunderstood what I desired.$"
+	.string "Ghetsis wandered the lands of this\nworld all over, collecting knowledge of\lall kinds while searching for\llike-minded people.\pFrom the moment we met, he\nunderstood what I desired.\p$"
 gBwText_419_2:
-	.string "The ability to understand the minds and\nthe needs of others...\pThis is an ability that everyone needs\nto survive.\pMy lord N is a kind and excellent person\nwho understands the hearts of Pokémon.\pBut, conversely, perhaps his ability to\nunderstand the hearts and feelings\lof people is not developed enough.$"
+	.string "The ability to understand the minds and\nthe needs of others...\pThis is an ability that everyone needs\nto survive.\pMy lord N is a kind and excellent person\nwho understands the hearts of Pokémon.\pBut, conversely, perhaps his ability to\nunderstand the hearts and feelings\lof people is not developed enough.\p$"
 gBwText_419_3:
-	.string "But... Even that was part of the\nperfection of Ghetsis's plan.\pWhen it comes to Ghetsis, I cannot\nseparate the truths from the lies.\pSee this? I received it from Ghetsis,\nbut I no longer need it.\lI hope you can put it to good use.$"
+	.string "But... Even that was part of the\nperfection of Ghetsis's plan.\pWhen it comes to Ghetsis, I cannot\nseparate the truths from the lies.\pSee this? I received it from Ghetsis,\nbut I no longer need it.\lI hope you can put it to good use.\p$"
 gBwText_419_4:
-	.string "Rood: Someday, if my lord N develops the\nability to understand the feelings\lof people as well as Pokémon,\lI would like us to gather again.\pMore than anything, I want to see\nN confront Ghetsis.$"
+	.string "Rood: Someday, if my lord N develops the\nability to understand the feelings\lof people as well as Pokémon,\lI would like us to gather again.\pMore than anything, I want to see\nN confront Ghetsis.\p$"
 gBwText_419_5:
-	.string "Looker: Ah... And now,\nabout Team Plasma...\pI am an officer of the\nInternational Police, and there are so\lmany things you must tell me at once!$"
+	.string "Looker: Ah... And now,\nabout Team Plasma...\pI am an officer of the\nInternational Police, and there are so\lmany things you must tell me at once!\p$"
 gBwText_419_6:
-	.string "Rood: If that is what you desire...$"
+	.string "Rood: If that is what you desire...\p$"
 gBwText_419_7:
-	.string "Looker: Many thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pWhat it is they are thinking,\nwhat it may be they are hoping,\lthis is the information I have need of.\lQuick and soon, say I!$"
+	.string "Looker: Many thanks!\pNow, Ghetsis notwithstanding, there\nyet remains but {STR_VAR_1} of the\lSeven Sages still at large.\pWhat it is they are thinking,\nwhat it may be they are hoping,\lthis is the information I have need of.\lQuick and soon, say I!\p$"
 gBwText_419_8:
-	.string "Looker: Thank you a lot!\pEh, {STR_VAR_1}...\nOn a topic I must speak to you.\pHaving received such a report, of\nsomeone far from here, who has seen\la person like N and...a dragon Pokémon.\pI am on my way to verify the veracity\nof this information.\lWe will meet again one day!$"
+	.string "Looker: Thank you a lot!\pEh, {STR_VAR_1}...\nOn a topic I must speak to you.\pHaving received such a report, of\nsomeone far from here, who has seen\la person like N and...a dragon Pokémon.\pI am on my way to verify the veracity\nof this information.\lWe will meet again one day!\p$"
 gBwText_419_9:
 	.string "$"
 gBwText_419_10:
@@ -25147,7 +25147,7 @@ gBwText_420_2:
 gBwText_420_3:
 	.string "Well, that's certainly up to you.$"
 gBwText_420_4:
-	.string "Yes! I'm counting on you.$"
+	.string "Yes! I'm counting on you.\p$"
 gBwText_420_5:
 	.string "Pokémon Eggs hatch when you carry them\nwith you. Being around healthy Pokémon\lhelps them grow!$"
 gBwText_420_6:
@@ -25155,7 +25155,7 @@ gBwText_420_6:
 gBwText_420_7:
 	.string "$"
 gBwText_420_8:
-	.string "Wait! Wait!\pAren't your Pokémon a bit tired?\nHere, don't be shy! Let them rest!$"
+	.string "Wait! Wait!\pAren't your Pokémon a bit tired?\nHere, don't be shy! Let them rest!\p$"
 gBwText_420_9:
 	.string "Your Pokémon are so energetic!$"
 	.align 2
@@ -25181,7 +25181,7 @@ gBwText_421_1:
 gBwText_421_2:
 	.string "Rotom reluctantly gave up\non entering a motor...$"
 gBwText_421_3:
-	.string "Which Rotom will you allow\nto enter a motor?$"
+	.string "Which Rotom will you allow\nto enter a motor?\p$"
 gBwText_421_4:
 	.string "That Pokémon can't enter a motor.$"
 gBwText_421_5:
@@ -25213,17 +25213,17 @@ gBwText_421_17:
 gBwText_421_18:
 	.string "Is it OK to forget\nthe move {STR_VAR_2}?$"
 gBwText_421_19:
-	.string "1, 2, and... ... ... Ta-da!\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd...$"
+	.string "1, 2, and... ... ... Ta-da!\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd...\p$"
 gBwText_421_20:
 	.string "{STR_VAR_1} learned {STR_VAR_3}!$"
 gBwText_421_21:
-	.string "{STR_VAR_1} forgot {STR_VAR_3}...$"
+	.string "{STR_VAR_1} forgot {STR_VAR_3}...\p$"
 gBwText_421_22:
-	.string "{STR_VAR_1} has already entered\nthe appliance motor.$"
+	.string "{STR_VAR_1} has already entered\nthe appliance motor.\p$"
 gBwText_421_23:
 	.string "{STR_VAR_1} emerged from the motor.$"
 gBwText_421_24:
-	.string "{STR_VAR_1} hasn't entered a motor.$"
+	.string "{STR_VAR_1} hasn't entered a motor.\p$"
 gBwText_421_25:
 	.string "{STR_VAR_1} reluctantly gave up on\nentering a motor...$"
 	.align 2
@@ -25291,7 +25291,7 @@ gBwText_424_2:
 gBwText_424_3:
 	.string "Please come again!$"
 gBwText_424_4:
-	.string "Hello!$"
+	.string "Hello!\p$"
 gBwText_424_5:
 	.string "Buy$"
 gBwText_424_6:
@@ -25327,7 +25327,7 @@ gBwText_425_2:
 gBwText_425_3:
 	.string "OK, great!\nOh, but...\pYou don't seem to have a\nPokémon that can learn this move.$"
 gBwText_425_4:
-	.string "OK, great! Which Pokémon should\nlearn this move?$"
+	.string "OK, great! Which Pokémon should\nlearn this move?\p$"
 gBwText_425_5:
 	.string "Um... I'm sorry...\nThat Pokémon can't learn this move!$"
 gBwText_425_6:
@@ -25349,7 +25349,7 @@ gBwText_425_13:
 gBwText_425_14:
 	.string "Is it OK to forget the\nmove {STR_VAR_1}?$"
 gBwText_425_15:
-	.string "1, 2, and... ... ... Ta-da!\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd...$"
+	.string "1, 2, and... ... ... Ta-da!\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd...\p$"
 gBwText_425_16:
 	.string "{STR_VAR_1} learned {STR_VAR_3}!$"
 gBwText_425_17:
@@ -25361,7 +25361,7 @@ gBwText_425_19:
 gBwText_425_20:
 	.string "I see...\pBut there are no Pokémon with\nyou right now that can learn this move.$"
 gBwText_425_21:
-	.string "Which Pokémon should\nlearn this move?$"
+	.string "Which Pokémon should\nlearn this move?\p$"
 gBwText_425_22:
 	.string "I'm very sorry, but...\pThis Pokémon cannot learn this move.$"
 gBwText_425_23:
@@ -25379,7 +25379,7 @@ gBwText_425_28:
 gBwText_425_29:
 	.string "Hmm... Well, that is fine, as well.\nVisit if you have a change of heart.$"
 gBwText_425_30:
-	.string "Well, which Pokémon should I teach?$"
+	.string "Well, which Pokémon should I teach?\p$"
 gBwText_425_31:
 	.string "That Pokémon can't learn a move!\nGo talk to my wife! Keh!$"
 gBwText_425_32:
@@ -25401,7 +25401,7 @@ gBwText_425_39:
 gBwText_425_40:
 	.string "Is that so...\nWell, come on back now, y'hear?$"
 gBwText_425_41:
-	.string "Which Pokémon should learn the move?$"
+	.string "Which Pokémon should learn the move?\p$"
 gBwText_425_42:
 	.string "Now, that Pokémon can't learn this\nspecial move!\pI told ya, it's only for the Pokémon who\nstarted your journey with you.$"
 gBwText_425_43:
@@ -25503,11 +25503,11 @@ gBwText_426_15:
 gBwText_426_16:
 	.string "You can't leave your only Pokémon\nwith me! How would you battle?\pCome back another time.$"
 gBwText_426_17:
-	.string "Which Pokémon should we raise\nfor you?$"
+	.string "Which Pokémon should we raise\nfor you?\p$"
 gBwText_426_18:
 	.string "Now, now.\nThat is merely an Egg!$"
 gBwText_426_19:
-	.string "Fine, we'll raise your {STR_VAR_1}\nfor a while.$"
+	.string "Fine, we'll raise your {STR_VAR_1}\nfor a while.\p$"
 gBwText_426_20:
 	.string "Come back for it later.$"
 gBwText_426_21:
@@ -25515,13 +25515,13 @@ gBwText_426_21:
 gBwText_426_22:
 	.string "You have energetic Pokémon.\nDo you want your Pokémon back?$"
 gBwText_426_23:
-	.string "By level, your {STR_VAR_1} has\ngrown by about {STR_VAR_2}.$"
+	.string "By level, your {STR_VAR_1} has\ngrown by about {STR_VAR_2}.\p$"
 gBwText_426_24:
 	.string "If you want your {STR_VAR_1} back,\nit will cost ${STR_VAR_2}.\lDo you want it back?$"
 gBwText_426_25:
 	.string "You don't have enough money...$"
 gBwText_426_26:
-	.string "{STR_VAR_2} took {STR_VAR_1} back\nfrom the Day-Care Lady.$"
+	.string "{STR_VAR_2} took {STR_VAR_1} back\nfrom the Day-Care Lady.\p$"
 gBwText_426_27:
 	.string "Do you want to take back the other\none, too? $"
 gBwText_426_28:
@@ -25588,9 +25588,9 @@ gBwTextCount_426:
 gBwText_427_0:
 	.string "{STR_VAR_1} is\nmoving around energetically!$"
 gBwText_427_1:
-	.string "{STR_VAR_1} looks happy\nto meet {STR_VAR_2}!$"
+	.string "{STR_VAR_1} looks happy\nto meet {STR_VAR_2}!\p$"
 gBwText_427_2:
-	.string "{STR_VAR_1} seems to want\nto join {STR_VAR_2}'s party...$"
+	.string "{STR_VAR_1} seems to want\nto join {STR_VAR_2}'s party...\p$"
 gBwText_427_3:
 	.string "Would you like to add\nthe Pokémon to your party?$"
 gBwText_427_4:
@@ -25602,9 +25602,9 @@ gBwText_427_6:
 gBwText_427_7:
 	.string "There's no more room in the Forest\nClearing, so {STR_VAR_1} could not move!$"
 gBwText_427_8:
-	.string "{STR_VAR_1} moved to\nthe Deepest Clearing!$"
+	.string "{STR_VAR_1} moved to\nthe Deepest Clearing!\p$"
 gBwText_427_9:
-	.string "{STR_VAR_1} moved to\nthe Forest Clearing!$"
+	.string "{STR_VAR_1} moved to\nthe Forest Clearing!\p$"
 	.align 2
 	.global gBwTextTable_427
 gBwTextTable_427:
@@ -25622,53 +25622,53 @@ gBwTextTable_427:
 gBwTextCount_427:
 	.4byte 10
 gBwText_428_0:
-	.string "Cheren: {STR_VAR_1}! \pI understand the feeling.\nI want to go somewhere with\lmy Pokémon too, but first\lwe have to go thank Professor Juniper.\pCome on. The lab is this way!$"
+	.string "Cheren: {STR_VAR_1}! \pI understand the feeling.\nI want to go somewhere with\lmy Pokémon too, but first\lwe have to go thank Professor Juniper.\pCome on. The lab is this way!\p$"
 gBwText_428_1:
 	.string "Cheren: I'm sorry, but could you\ngo to Bianca's house?\pI'll bet she's spacing out\nlike she usually does.\lShe's totally flighty.$"
 gBwText_428_2:
 	.string "Bianca: ...That's a secret, OK?$"
 gBwText_428_3:
-	.string "Cheren: OK!\nLet's go meet the professor.$"
+	.string "Cheren: OK!\nLet's go meet the professor.\p$"
 gBwText_428_4:
-	.string "Bianca: Heeey!\n{STR_VAR_1}, wait up!$"
+	.string "Bianca: Heeey!\n{STR_VAR_1}, wait up!\p$"
 gBwText_428_5:
-	.string "Bianca: Come on!\n{STR_VAR_1}, wait up!$"
+	.string "Bianca: Come on!\n{STR_VAR_1}, wait up!\p$"
 gBwText_428_6:
-	.string "Mom: Oh, there you are! And...?\nWhat did the professor have to say?\pShe asked you to complete the\nPokédex?! I can't believe it!$"
+	.string "Mom: Oh, there you are! And...?\nWhat did the professor have to say?\pShe asked you to complete the\nPokédex?! I can't believe it!\p$"
 gBwText_428_7:
-	.string "Well, actually, I can.\nI already knew she was going to ask.$"
+	.string "Well, actually, I can.\nI already knew she was going to ask.\p$"
 gBwText_428_8:
-	.string "That's why I brought you three of\nthese Town Maps. Take them with you!$"
+	.string "That's why I brought you three of\nthese Town Maps. Take them with you!\p$"
 gBwText_428_9:
-	.string "Mom: Here you are, Cheren.$"
+	.string "Mom: Here you are, Cheren.\p$"
 gBwText_428_10:
-	.string "Cheren: I'll take good care of it.$"
+	.string "Cheren: I'll take good care of it.\p$"
 gBwText_428_11:
-	.string "Mom: And one for you, too, Bianca.$"
+	.string "Mom: And one for you, too, Bianca.\p$"
 gBwText_428_12:
-	.string "Bianca: Th-thank you so much!$"
+	.string "Bianca: Th-thank you so much!\p$"
 gBwText_428_13:
-	.string "Mom: As for your room, {STR_VAR_1}--\nor what's left of it...\pNo need for any of you to worry.\nI'll take care of tidying up.\pOK, {STR_VAR_1}?$"
+	.string "Mom: As for your room, {STR_VAR_1}--\nor what's left of it...\pNo need for any of you to worry.\nI'll take care of tidying up.\pOK, {STR_VAR_1}?\p$"
 gBwText_428_14:
-	.string "Mom: Ah, Pokémon. They are so cute,\nbut they have enough power to destroy\la bedroom! They are really something.\pWith Pokémon like that at your side,\nyou'll be safe wherever you go!$"
+	.string "Mom: Ah, Pokémon. They are so cute,\nbut they have enough power to destroy\la bedroom! They are really something.\pWith Pokémon like that at your side,\nyou'll be safe wherever you go!\p$"
 gBwText_428_15:
-	.string "I'll let your parents know!\pI hope that, in addition to Pokémon,\nyou'll find lots and lots of places\lyou like in the Unova region--\land become wonderful adults!\pHave a great trip!$"
+	.string "I'll let your parents know!\pI hope that, in addition to Pokémon,\nyou'll find lots and lots of places\lyou like in the Unova region--\land become wonderful adults!\pHave a great trip!\p$"
 gBwText_428_16:
-	.string "Cheren: If I use the Town Map,\nI'll always know where I am...\lThat's certainly helpful.\pShall we head to Route 1?\nThe professor's waiting.$"
+	.string "Cheren: If I use the Town Map,\nI'll always know where I am...\lThat's certainly helpful.\pShall we head to Route 1?\nThe professor's waiting.\p$"
 gBwText_428_17:
-	.string "Bianca: Let's go, let's go!\n{STR_VAR_1}, hurry and come too, OK?$"
+	.string "Bianca: Let's go, let's go!\n{STR_VAR_1}, hurry and come too, OK?\p$"
 gBwText_428_18:
-	.string "Bianca: {STR_VAR_1}...\nIt's this way!$"
+	.string "Bianca: {STR_VAR_1}...\nIt's this way!\p$"
 gBwText_428_19:
-	.string "Cheren: Bianca says if we're starting a\njourney together, she wants us all to\ltake our first step at the same time.$"
+	.string "Cheren: Bianca says if we're starting a\njourney together, she wants us all to\ltake our first step at the same time.\p$"
 gBwText_428_20:
-	.string "Bianca: Hey, {STR_VAR_1}!\pLet's all take our first step\non Route 1 together!$"
+	.string "Bianca: Hey, {STR_VAR_1}!\pLet's all take our first step\non Route 1 together!\p$"
 gBwText_428_21:
-	.string "Cheren: OK, here we go!$"
+	.string "Cheren: OK, here we go!\p$"
 gBwText_428_22:
 	.string "$"
 gBwText_428_23:
-	.string "One, two!$"
+	.string "One, two!\p$"
 gBwText_428_24:
 	.string "The power of science is amazing!\pNow you can use infrared to do all\nsorts of things in the blink of an eye!$"
 gBwText_428_25:
@@ -25680,9 +25680,9 @@ gBwText_428_27:
 gBwText_428_28:
 	.string "I've heard there are a lot of Pokémon\nand many different people in the world.\pWhen I hear stories about them,\nI get very excited!$"
 gBwText_428_29:
-	.string "Bianca: Oh! I wonder what will happen!\nIsn't this so exciting?!$"
+	.string "Bianca: Oh! I wonder what will happen!\nIsn't this so exciting?!\p$"
 gBwText_428_30:
-	.string "Cheren: It sure is!\nC'mon, the professor's waiting.$"
+	.string "Cheren: It sure is!\nC'mon, the professor's waiting.\p$"
 gBwText_428_31:
 	.string "Nuvema Town\nThe Start of Something Big!$"
 gBwText_428_32:
@@ -25694,41 +25694,41 @@ gBwText_428_34:
 gBwText_428_35:
 	.string "Juniper Pokémon Lab$"
 gBwText_428_36:
-	.string "Cheren: Hey, {STR_VAR_1}.\nIs Looker through talking to you?$"
+	.string "Cheren: Hey, {STR_VAR_1}.\nIs Looker through talking to you?\p$"
 gBwText_428_37:
-	.string "Bianca: ...I'm sorry.\pBy the time I went to get the\nStriaton City Gym Leaders,\leverything was over...$"
+	.string "Bianca: ...I'm sorry.\pBy the time I went to get the\nStriaton City Gym Leaders,\leverything was over...\p$"
 gBwText_428_38:
-	.string "Cheren: If that's the case...\pI let Ghetsis escape when the\nShadow Triad created an opening.$"
+	.string "Cheren: If that's the case...\pI let Ghetsis escape when the\nShadow Triad created an opening.\p$"
 gBwText_428_39:
-	.string "Bianca: ...Ghetsis?\nThe Shadow Triad?$"
+	.string "Bianca: ...Ghetsis?\nThe Shadow Triad?\p$"
 gBwText_428_40:
-	.string "Cheren: I'll tell you later about what\nhappened in the castle.\pIt's more important to ask what you\nplan to do now, Bianca.$"
+	.string "Cheren: I'll tell you later about what\nhappened in the castle.\pIt's more important to ask what you\nplan to do now, Bianca.\p$"
 gBwText_428_41:
-	.string "Bianca: You know what? You know what!\nI'm gonna go to White Forest!$"
+	.string "Bianca: You know what? You know what!\nI'm gonna go to White Forest!\p$"
 gBwText_428_42:
-	.string "Bianca: You know what? You know what!\nI'm gonna go to Black City!$"
+	.string "Bianca: You know what? You know what!\nI'm gonna go to Black City!\p$"
 gBwText_428_43:
-	.string "Cheren: That's the city on the other\nside of Route 16 when you leave from\lNimbasa City. Hmm.\pIf you go that way, you might be able to\nmeet all sorts of Pokémon\lyou've never seen before.$"
+	.string "Cheren: That's the city on the other\nside of Route 16 when you leave from\lNimbasa City. Hmm.\pIf you go that way, you might be able to\nmeet all sorts of Pokémon\lyou've never seen before.\p$"
 gBwText_428_44:
-	.string "Cedric: Oh!\nWell, this is nice timing!\lI see you're all here!$"
+	.string "Cedric: Oh!\nWell, this is nice timing!\lI see you're all here!\p$"
 gBwText_428_45:
-	.string "Just a moment ago, I got some National\nPokédex data from an acquaintance.\pSince you're here, let's upgrade your\nPokédex with the National Pokédex\ldata.\pI'm sure you'll be visiting a wider\nrange of places. Naturally, that means\lyou'll be encountering more Pokémon.\pLet me see your Pokédex for a sec!$"
+	.string "Just a moment ago, I got some National\nPokédex data from an acquaintance.\pSince you're here, let's upgrade your\nPokédex with the National Pokédex\ldata.\pI'm sure you'll be visiting a wider\nrange of places. Naturally, that means\lyou'll be encountering more Pokémon.\pLet me see your Pokédex for a sec!\p$"
 gBwText_428_46:
-	.string "There you go, Bianca!$"
+	.string "There you go, Bianca!\p$"
 gBwText_428_47:
-	.string "Next up is Cheren!$"
+	.string "Next up is Cheren!\p$"
 gBwText_428_48:
-	.string "And last, but not least...$"
+	.string "And last, but not least...\p$"
 gBwText_428_49:
 	.string "{STR_VAR_1}'s Pokédex was upgraded\nwith the National Mode!$"
 gBwText_428_50:
-	.string "Cedric: You can now switch your\nPokédexes to the National Mode\lPokédex.\pCompleting the National Pokédex will\nsurely be a big challenge.\pSo, take your time, enjoy yourselves,\nand meet lots of Pokémon.$"
+	.string "Cedric: You can now switch your\nPokédexes to the National Mode\lPokédex.\pCompleting the National Pokédex will\nsurely be a big challenge.\pSo, take your time, enjoy yourselves,\nand meet lots of Pokémon.\p$"
 gBwText_428_51:
-	.string "Bianca: Wow, the National Pokédex...\pIt looks like there are tons of Pokémon\nI don't know yet! \pOh! Ooh! I want to show Mom and Dad\nmy Pokédex! I gotta go!\pLet's meet again somewhere, OK?!$"
+	.string "Bianca: Wow, the National Pokédex...\pIt looks like there are tons of Pokémon\nI don't know yet! \pOh! Ooh! I want to show Mom and Dad\nmy Pokédex! I gotta go!\pLet's meet again somewhere, OK?!\p$"
 gBwText_428_52:
-	.string "Cheren: Huh. Bianca's as impetuous as\never, no matter what is going on.$"
+	.string "Cheren: Huh. Bianca's as impetuous as\never, no matter what is going on.\p$"
 gBwText_428_53:
-	.string "I think I'll travel all the way around\nUnova, starting at Route 1 again.\pI'm sure I'll discover lots of new\nthings.\pCould be I'll encounter the Seven\nSages along the way...\pAnd, {STR_VAR_1}, if we spy each other\nalong the way, let's battle again, OK?$"
+	.string "I think I'll travel all the way around\nUnova, starting at Route 1 again.\pI'm sure I'll discover lots of new\nthings.\pCould be I'll encounter the Seven\nSages along the way...\pAnd, {STR_VAR_1}, if we spy each other\nalong the way, let's battle again, OK?\p$"
 	.align 2
 	.global gBwTextTable_428
 gBwTextTable_428:
@@ -25790,37 +25790,37 @@ gBwTextTable_428:
 gBwTextCount_428:
 	.4byte 54
 gBwText_429_0:
-	.string "Cheren: I'm very sorry about\nall the trouble, ma'am.$"
+	.string "Cheren: I'm very sorry about\nall the trouble, ma'am.\p$"
 gBwText_429_1:
-	.string "Bianca: Well, um...\nWe can clean up...$"
+	.string "Bianca: Well, um...\nWe can clean up...\p$"
 gBwText_429_2:
-	.string "Mom: Cleaning up?\nNo worries. I'll take care of it later.\pShouldn't you be on your way to\nmeet Professor Juniper?$"
+	.string "Mom: Cleaning up?\nNo worries. I'll take care of it later.\pShouldn't you be on your way to\nmeet Professor Juniper?\p$"
 gBwText_429_3:
-	.string "Cheren: Yes, thank you!\nPlease excuse us.\pCome on.\nLet's go thank Professor Juniper.$"
+	.string "Cheren: Yes, thank you!\nPlease excuse us.\pCome on.\nLet's go thank Professor Juniper.\p$"
 gBwText_429_4:
-	.string "Cheren: I'll be waiting in front of\nthe Pokémon Research Lab.$"
+	.string "Cheren: I'll be waiting in front of\nthe Pokémon Research Lab.\p$"
 gBwText_429_5:
-	.string "Bianca: Oh! Wait!\nI've gotta go home first.$"
+	.string "Bianca: Oh! Wait!\nI've gotta go home first.\p$"
 gBwText_429_6:
-	.string "Thanks for having us over!$"
+	.string "Thanks for having us over!\p$"
 gBwText_429_7:
-	.string "Mom: My, my, {STR_VAR_1}.\pPokémon battles are so lively,\naren't they?\pI could hear the Pokémon's\ncries clear down here!$"
+	.string "Mom: My, my, {STR_VAR_1}.\pPokémon battles are so lively,\naren't they?\pI could hear the Pokémon's\ncries clear down here!\p$"
 gBwText_429_8:
-	.string "Hm. That sure reminded me of\nmy first Pokémon battle!$"
+	.string "Hm. That sure reminded me of\nmy first Pokémon battle!\p$"
 gBwText_429_9:
-	.string "Oh, and you know? After a battle,\nyou need to rest your Pokémon!$"
+	.string "Oh, and you know? After a battle,\nyou need to rest your Pokémon!\p$"
 gBwText_429_10:
-	.string "Your Pokémon is looking great!\pNow, if you're going out, don't forget\nyour “cross-transceiver“!$"
+	.string "Your Pokémon is looking great!\pNow, if you're going out, don't forget\nyour “cross-transceiver“!\p$"
 gBwText_429_11:
 	.string "You're going to thank the\nprofessor too, right?\lBetter get going, honey!$"
 gBwText_429_12:
-	.string "Mom: Phew! I'm taking a little break\nfrom cleaning up.\pYou and your Pokémon should take\na break, too.\pGood Trainers don't push their\nPokémon too hard.$"
+	.string "Mom: Phew! I'm taking a little break\nfrom cleaning up.\pYou and your Pokémon should take\na break, too.\pGood Trainers don't push their\nPokémon too hard.\p$"
 gBwText_429_13:
 	.string "Mom: You and your Pokémon should all be\nfilled with energy again!\lNow, you can go anywhere!$"
 gBwText_429_14:
 	.string "Mom: I wonder where you'll go next\nand what kind of Pokémon you'll meet.$"
 gBwText_429_15:
-	.string "Mom: {STR_VAR_1}!\nHow are your Pokémon?\pYou should rest a little!\pGood Trainers don't push\ntheir Pokémon too hard.$"
+	.string "Mom: {STR_VAR_1}!\nHow are your Pokémon?\pYou should rest a little!\pGood Trainers don't push\ntheir Pokémon too hard.\p$"
 gBwText_429_16:
 	.string "Mom: Great! You and your Pokémon\nlook raring to go, {STR_VAR_1}.\pBest get back to your journey!$"
 gBwText_429_17:
@@ -25832,47 +25832,47 @@ gBwText_429_19:
 gBwText_429_20:
 	.string "Mom: I wonder what Cheren and Bianca\nwill find during their travels.\pWhat they really want from life...\pIf they figure that out for themselves,\nI think their journeys will prove to be\lall they could hope for!$"
 gBwText_429_21:
-	.string "Mom: {STR_VAR_1}!\nWelcome home!\pSounds like you've been through a lot!\nYou should rest a little bit!$"
+	.string "Mom: {STR_VAR_1}!\nWelcome home!\pSounds like you've been through a lot!\nYou should rest a little bit!\p$"
 gBwText_429_22:
 	.string "Mom: Oh, my! You and your Pokémon look\nfull of bounce!\pThis is just a little advice from your\nmother, but...\pWhen a Pokémon's energy--um, I mean,\nHP--runs out, hurry to a Pokémon\lCenter and get it restored.\pIt's also a good idea to buy Potions\nat a Pokémon Mart for times when you're\ladventuring far from civilization.\pPlease be careful!\nHave a good trip!\lI'll always be cheering for you!$"
 gBwText_429_23:
-	.string "“Mom“: Welcome home, {STR_VAR_1}.\pSeems like you've been through\nmany amazing things, is it not so?$"
+	.string "“Mom“: Welcome home, {STR_VAR_1}.\pSeems like you've been through\nmany amazing things, is it not so?\p$"
 gBwText_429_24:
-	.string "“Mom“: Incredible, really.\pAmazing, absolutely, meeting these\ntwo Pokémon of legend!$"
+	.string "“Mom“: Incredible, really.\pAmazing, absolutely, meeting these\ntwo Pokémon of legend!\p$"
 gBwText_429_25:
-	.string "“Mom“: Ah, ah, this is...$"
+	.string "“Mom“: Ah, ah, this is...\p$"
 gBwText_429_26:
-	.string "“Mom“: Oh!\nI still wear my disguise! Pardon!\pOr, rather, let me introduce myself.$"
+	.string "“Mom“: Oh!\nI still wear my disguise! Pardon!\pOr, rather, let me introduce myself.\p$"
 gBwText_429_27:
-	.string "I am a globe-trotting elite of the\nInternational Police.\pMy name... Ah, no, I shall inform you\nof my code name only.\pMy code name, it is Looker.\nIt is how I am called!$"
+	.string "I am a globe-trotting elite of the\nInternational Police.\pMy name... Ah, no, I shall inform you\nof my code name only.\pMy code name, it is Looker.\nIt is how I am called!\p$"
 gBwText_429_28:
-	.string "Looker: Behind the scenes in this\nregion of Unova, an organization called\lTeam Plasma conspires...\pThis I have heard, and therefore,\nto this region I must come, but...$"
+	.string "Looker: Behind the scenes in this\nregion of Unova, an organization called\lTeam Plasma conspires...\pThis I have heard, and therefore,\nto this region I must come, but...\p$"
 gBwText_429_29:
-	.string "Thanks to the Gym Leaders and to you,\nyes, Team Plasma's castle has fallen.\pAnd the members, they have gone upon\ntheir separate ways!\lThis is what I hear, most certainly!$"
+	.string "Thanks to the Gym Leaders and to you,\nyes, Team Plasma's castle has fallen.\pAnd the members, they have gone upon\ntheir separate ways!\lThis is what I hear, most certainly!\p$"
 gBwText_429_30:
-	.string "But, however!\nHowever, but...\pThe ones known as the Seven\nSages--still, they hide themselves in\lthe Unova region.$"
+	.string "But, however!\nHowever, but...\pThe ones known as the Seven\nSages--still, they hide themselves in\lthe Unova region.\p$"
 gBwText_429_31:
 	.string "And so, in the end, it explains why I\nmust ask this of you, Trainer of amazing\lskill!\pTravel the Unova region and search it\nup and search it down for the Seven\lSages!\pAlder, the Champion of renown,\nrecommended you to my notice.\pAre you willing to help me?$"
 gBwText_429_32:
 	.string "Ah, ah!\pYet once more shall I ask!\pIf you please, travel the Unova region\nand search it low and high for these\lSeven Sages!$"
 gBwText_429_33:
-	.string "Looker: Excellent! I thank you!\pNow I feel as if I have perhaps \na million people on my side.\pPermit me to give this into your hands!$"
+	.string "Looker: Excellent! I thank you!\pNow I feel as if I have perhaps \na million people on my side.\pPermit me to give this into your hands!\p$"
 gBwText_429_34:
-	.string "Mom: ...That's a Super Rod, right?$"
+	.string "Mom: ...That's a Super Rod, right?\p$"
 gBwText_429_35:
-	.string "Looker: Yes, correct!\nIt is certainly a Super Rod!$"
+	.string "Looker: Yes, correct!\nIt is certainly a Super Rod!\p$"
 gBwText_429_36:
-	.string "Mom: Weren't we talking about\nTeam Plasma's Seven Sages?\pWhat does this have to do with\nlooking for those people?$"
+	.string "Mom: Weren't we talking about\nTeam Plasma's Seven Sages?\pWhat does this have to do with\nlooking for those people?\p$"
 gBwText_429_37:
-	.string "Looker: I see.\pIt is truly {STR_VAR_1}'s mama to ask\nso! What a magnificent question! I\ladmire it.\pIt is my pleasure to answer.\pAbsolutely nothing!$"
+	.string "Looker: I see.\pIt is truly {STR_VAR_1}'s mama to ask\nso! What a magnificent question! I\ladmire it.\pIt is my pleasure to answer.\pAbsolutely nothing!\p$"
 gBwText_429_38:
 	.string "...$"
 gBwText_429_39:
 	.string "...$"
 gBwText_429_40:
-	.string "Mom: I see...$"
+	.string "Mom: I see...\p$"
 gBwText_429_41:
-	.string "Looker: Yes, I shall provide the\nexplanation of this, the Super Rod!\pFirst!\nFace the water and employ the rod!\pSecond!\nConcentrate your focal point!\pWhen it occurs that these Pokémon bite,\n“!“ will indicate. Immediately, reel in!\pFor the rest, {STR_VAR_1},\nI depend upon you!$"
+	.string "Looker: Yes, I shall provide the\nexplanation of this, the Super Rod!\pFirst!\nFace the water and employ the rod!\pSecond!\nConcentrate your focal point!\pWhen it occurs that these Pokémon bite,\n“!“ will indicate. Immediately, reel in!\pFor the rest, {STR_VAR_1},\nI depend upon you!\p$"
 gBwText_429_42:
 	.string "Mom: People from the International\nPolice are kind of...unique, aren't\lthey?\pWell, no worries. I think you should just\ndo what you want to do.\pYou're practically a grown-up now!$"
 	.align 2
@@ -25925,29 +25925,29 @@ gBwTextTable_429:
 gBwTextCount_429:
 	.4byte 43
 gBwText_430_0:
-	.string "Cheren: {STR_VAR_1}!\pI heard from Professor Juniper.\nWe can have a Pokémon?$"
+	.string "Cheren: {STR_VAR_1}!\pI heard from Professor Juniper.\nWe can have a Pokémon?\p$"
 gBwText_430_1:
-	.string "...\n...\pWhat's keeping Bianca?$"
+	.string "...\n...\pWhat's keeping Bianca?\p$"
 gBwText_430_2:
-	.string "Bianca: Am I a little late again?\nSo-oooo-orry!$"
+	.string "Bianca: Am I a little late again?\nSo-oooo-orry!\p$"
 gBwText_430_3:
-	.string "Cheren: Bianca...\pI've known for ten years that you\nhave no sense of time, but...seriously...\pToday's the day we can get a\nPokémon from Professor Juniper!$"
+	.string "Cheren: Bianca...\pI've known for ten years that you\nhave no sense of time, but...seriously...\pToday's the day we can get a\nPokémon from Professor Juniper!\p$"
 gBwText_430_4:
-	.string "Bianca: I know. Sorry, {STR_VAR_1}.\nSorry, Cheren.$"
+	.string "Bianca: I know. Sorry, {STR_VAR_1}.\nSorry, Cheren.\p$"
 gBwText_430_5:
-	.string "Bianca: So, where are the Pokémon?\pThey were delivered to {STR_VAR_1}'s\nhouse, so {STR_VAR_1} gets first pick.$"
+	.string "Bianca: So, where are the Pokémon?\pThey were delivered to {STR_VAR_1}'s\nhouse, so {STR_VAR_1} gets first pick.\p$"
 gBwText_430_6:
-	.string "Cheren: Naturally.$"
+	.string "Cheren: Naturally.\p$"
 gBwText_430_7:
 	.string "The Pokémon are waiting for us\ninside that gift box.\pOK, {STR_VAR_1}, you go first and take\na peek at the gift box.\pI want to meet the Pokémon right now!$"
 gBwText_430_8:
-	.string "Cheren: Aren't you going to check\nout the gift box? Where are you going?$"
+	.string "Cheren: Aren't you going to check\nout the gift box? Where are you going?\p$"
 gBwText_430_9:
 	.string "Cheren: Would you get a move on\nand open the gift box already?\pI'm sure the Pokémon are just as\nexcited to meet us!$"
 gBwText_430_10:
 	.string "Bianca: Ooh!\nWhat kind of Pokémon could they be?$"
 gBwText_430_11:
-	.string "{STR_VAR_1} opened the gift box!$"
+	.string "{STR_VAR_1} opened the gift box!\p$"
 gBwText_430_12:
 	.string "I've brought three Pokémon,\none for you and one for each\lof your friends. Please settle\lyour choices politely.\lEnjoy your Pokémon!\l                --Professor Juniper$"
 gBwText_430_13:
@@ -25975,15 +25975,15 @@ gBwText_430_23:
 gBwText_430_24:
 	.string "{STR_VAR_1} chose\n{STR_VAR_2}!$"
 gBwText_430_25:
-	.string "Bianca: OK, I'll take this Pokémon!\nCheren, that one's yours!$"
+	.string "Bianca: OK, I'll take this Pokémon!\nCheren, that one's yours!\p$"
 gBwText_430_26:
-	.string "Cheren: Hey, how come you get to pick\nout my Pokémon?\pOh, never mind. I wanted {STR_VAR_2}\nfrom the start, anyway.$"
+	.string "Cheren: Hey, how come you get to pick\nout my Pokémon?\pOh, never mind. I wanted {STR_VAR_2}\nfrom the start, anyway.\p$"
 gBwText_430_27:
-	.string "Bianca: Everyone has chosen a Pokémon!\n...So that's that!\pHey, I know!\nLet's have a Pokémon battle!$"
+	.string "Bianca: Everyone has chosen a Pokémon!\n...So that's that!\pHey, I know!\nLet's have a Pokémon battle!\p$"
 gBwText_430_28:
-	.string "Cheren: Honestly, Bianca...\pEven though they're still weak\nPokémon, you shouldn't have Pokémon\lbattles inside a house.$"
+	.string "Cheren: Honestly, Bianca...\pEven though they're still weak\nPokémon, you shouldn't have Pokémon\lbattles inside a house.\p$"
 gBwText_430_29:
-	.string "Bianca: Don't be a worrywart! These\nlittle ones are weak, like you said.\pWe have to let them battle so they'll\nget stronger. It's settled,\l{STR_VAR_1}! Get ready for a Pokémon\lbattle!$"
+	.string "Bianca: Don't be a worrywart! These\nlittle ones are weak, like you said.\pWe have to let them battle so they'll\nget stronger. It's settled,\l{STR_VAR_1}! Get ready for a Pokémon\lbattle!\p$"
 gBwText_430_30:
 	.string "$"
 gBwText_430_31:
@@ -25999,29 +25999,29 @@ gBwText_430_35:
 gBwText_430_36:
 	.string "$"
 gBwText_430_37:
-	.string "Bianca: Wow...\p{STR_VAR_1}, you're gonna be\nan awesome Trainer someday, I can tell!\pNo doubt!$"
+	.string "Bianca: Wow...\p{STR_VAR_1}, you're gonna be\nan awesome Trainer someday, I can tell!\pNo doubt!\p$"
 gBwText_430_38:
-	.string "Bianca: Wha...?\pI got so absorbed in having my Pokémon\nuse moves, I won before even realizing...$"
+	.string "Bianca: Wha...?\pI got so absorbed in having my Pokémon\nuse moves, I won before even realizing...\p$"
 gBwText_430_39:
-	.string "Cheren: Uh...\n...\pBianca, would you take a look around?$"
+	.string "Cheren: Uh...\n...\pBianca, would you take a look around?\p$"
 gBwText_430_40:
-	.string "Bianca: Wh-whoa!\nWhat happened?!$"
+	.string "Bianca: Wh-whoa!\nWhat happened?!\p$"
 gBwText_430_41:
-	.string "Wow! Pokémon are amaaaaazing!!\nSo little, but so strong!\pI'm so glad that I get to have a\nPokémon!\p...Oh.\nUm, sorry about your room, {STR_VAR_1}.$"
+	.string "Wow! Pokémon are amaaaaazing!!\nSo little, but so strong!\pI'm so glad that I get to have a\nPokémon!\p...Oh.\nUm, sorry about your room, {STR_VAR_1}.\p$"
 gBwText_430_42:
-	.string "Cheren: You...are completely hopeless.\pHere!\nI'll restore your Pokémon for you.$"
+	.string "Cheren: You...are completely hopeless.\pHere!\nI'll restore your Pokémon for you.\p$"
 gBwText_430_43:
 	.string "Cheren healed Bianca's Pokémon!$"
 gBwText_430_44:
-	.string "{STR_VAR_1}'s Pokémon needs\nto be fixed up, too.$"
+	.string "{STR_VAR_1}'s Pokémon needs\nto be fixed up, too.\p$"
 gBwText_430_45:
 	.string "Cheren healed {STR_VAR_1}'s Pokémon!$"
 gBwText_430_46:
-	.string "Cheren: It's amazing that you won\nwithout your Pokémon's losing any\lenergy, which is called HP.\pBut you used some of the moves'\nPower Points, or PP, though.$"
+	.string "Cheren: It's amazing that you won\nwithout your Pokémon's losing any\lenergy, which is called HP.\pBut you used some of the moves'\nPower Points, or PP, though.\p$"
 gBwText_430_47:
-	.string "Bianca: Hey, Cheren!\nHow about you battle, too?\pWith all you know, I'm sure you can\nbattle without turning the room into\la disaster area like I did!$"
+	.string "Bianca: Hey, Cheren!\nHow about you battle, too?\pWith all you know, I'm sure you can\nbattle without turning the room into\la disaster area like I did!\p$"
 gBwText_430_48:
-	.string "Cheren: I believe you're right!\pIt'll be no problem for me to keep\nthe room from getting any messier.\pBesides, it's not fair if you two are\nthe only ones who get to have fun\lbattling!$"
+	.string "Cheren: I believe you're right!\pIt'll be no problem for me to keep\nthe room from getting any messier.\pBesides, it's not fair if you two are\nthe only ones who get to have fun\lbattling!\p$"
 gBwText_430_49:
 	.string "$"
 gBwText_430_50:
@@ -26031,15 +26031,15 @@ gBwText_430_51:
 gBwText_430_52:
 	.string "$"
 gBwText_430_53:
-	.string "It's decided. You'll be my opponent...\nin our first Pokémon battle!\pLet's see what you can do, {STR_VAR_2}!$"
+	.string "It's decided. You'll be my opponent...\nin our first Pokémon battle!\pLet's see what you can do, {STR_VAR_2}!\p$"
 gBwText_430_54:
 	.string "$"
 gBwText_430_55:
-	.string "Cheren: I made a strange blunder\nin my first battle, but\lthis feeling I have...\l...I'm finally a Trainer.\pBut first, we'd better go apologize to\nyour mother about this messed-up room.$"
+	.string "Cheren: I made a strange blunder\nin my first battle, but\lthis feeling I have...\l...I'm finally a Trainer.\pBut first, we'd better go apologize to\nyour mother about this messed-up room.\p$"
 gBwText_430_56:
-	.string "Cheren: This feeling...\nFinally, I'm a Trainer.\pOn top of that, we'd better go\napologize to your mother about this\lroom.$"
+	.string "Cheren: This feeling...\nFinally, I'm a Trainer.\pOn top of that, we'd better go\napologize to your mother about this\lroom.\p$"
 gBwText_430_57:
-	.string "Bianca: Oh!\nI'd better come, too!$"
+	.string "Bianca: Oh!\nI'd better come, too!\p$"
 gBwText_430_58:
 	.string "It's a Wii console!\nIt has a Wii Remote!$"
 gBwText_430_59:
@@ -26053,9 +26053,9 @@ gBwText_430_62:
 gBwText_430_63:
 	.string "{STR_VAR_1} checked the PC.\pPokémon Basics...\pPeople live alongside Pokémon in\nthis world.\pThe people who battle with Pokémon\nare called Pokémon Trainers.$"
 gBwText_430_64:
-	.string "It's an award for completing\nthe Unova Pokédex!$"
+	.string "It's an award for completing\nthe Unova Pokédex!\p$"
 gBwText_430_65:
-	.string "It's an award for completing\nthe National Mode Pokédex!$"
+	.string "It's an award for completing\nthe National Mode Pokédex!\p$"
 gBwText_430_66:
 	.string "It's a trophy proving you defeated\nthe Single Master in the Battle Subway!$"
 gBwText_430_67:
@@ -26138,11 +26138,11 @@ gBwTextTable_430:
 gBwTextCount_430:
 	.4byte 69
 gBwText_431_0:
-	.string "No, no, a thousand times no!$"
+	.string "No, no, a thousand times no!\p$"
 gBwText_431_1:
-	.string "Bianca: But, I'm...\pI'm a good Trainer who got\na Pokémon and everything!\lI can totally go on an adventure!$"
+	.string "Bianca: But, I'm...\pI'm a good Trainer who got\na Pokémon and everything!\lI can totally go on an adventure!\p$"
 gBwText_431_2:
-	.string "Bianca: Oh...\nIt's OK.\p...It's fine!\pI'll be waiting for you in front\nof the lab, OK?$"
+	.string "Bianca: Oh...\nIt's OK.\p...It's fine!\pI'll be waiting for you in front\nof the lab, OK?\p$"
 gBwText_431_3:
 	.string "Bianca's Dad: What nonsense is this?\pHow could my daughter, who knows\nnothing about the world,\lbe going on a journey with Pokémon?$"
 gBwText_431_4:
@@ -26211,45 +26211,45 @@ gBwText_435_0:
 gBwText_435_1:
 	.string "$"
 gBwText_435_2:
-	.string "Hi there!\nI've been waiting for you young people!\pLet me introduce myself again.\nMy name is...$"
+	.string "Hi there!\nI've been waiting for you young people!\pLet me introduce myself again.\nMy name is...\p$"
 gBwText_435_3:
-	.string "Cheren: Professor Juniper?\nWe know your name.$"
+	.string "Cheren: Professor Juniper?\nWe know your name.\p$"
 gBwText_435_4:
-	.string "Professor Juniper: Come, come, Cheren!\nThis is not a time to take things\llightly.\pToday is a day to remember always, so\nit's best to behave with some\lformality.\pThat being so, once again, my name is\nProfessor Juniper, and I am researching\lwhen and how the creatures called\lPokémon came into existence.$"
+	.string "Professor Juniper: Come, come, Cheren!\nThis is not a time to take things\llightly.\pToday is a day to remember always, so\nit's best to behave with some\lformality.\pThat being so, once again, my name is\nProfessor Juniper, and I am researching\lwhen and how the creatures called\lPokémon came into existence.\p$"
 gBwText_435_5:
 	.string "Oh, that's unusual!\nYou've already had a Pokémon battle!\pSo maybe that's why...\pIt feels as though your Pokémon have\nalready begun to trust you!\pBy the way, would you like to give your\nPokémon a nickname?$"
 gBwText_435_6:
 	.string "Professor Juniper: Uh-huh, I see. Are\nyou OK with the nickname {STR_VAR_1}?$"
 gBwText_435_7:
-	.string "Professor Juniper: {STR_VAR_1} is its\nname. That is such a great name!$"
+	.string "Professor Juniper: {STR_VAR_1} is its\nname. That is such a great name!\p$"
 gBwText_435_8:
-	.string "Professor Juniper: You aren't planning\nto use a nickname? Well, that's fine,\ltoo.$"
+	.string "Professor Juniper: You aren't planning\nto use a nickname? Well, that's fine,\ltoo.\p$"
 gBwText_435_9:
-	.string "Professor Juniper: As for why I gave all\nof you Pokémon...$"
+	.string "Professor Juniper: As for why I gave all\nof you Pokémon...\p$"
 gBwText_435_10:
-	.string "Cheren: It's for the Pokédex, right?$"
+	.string "Cheren: It's for the Pokédex, right?\p$"
 gBwText_435_11:
-	.string "Bianca: Pokédex?$"
+	.string "Bianca: Pokédex?\p$"
 gBwText_435_12:
-	.string "Professor Juniper: I am astonished.\nNice work, Cheren!\pYou have already studied Pokémon\nextensively, haven't you?\pStill, let me explain everything from\nthe beginning, for everyone's sake.$"
+	.string "Professor Juniper: I am astonished.\nNice work, Cheren!\pYou have already studied Pokémon\nextensively, haven't you?\pStill, let me explain everything from\nthe beginning, for everyone's sake.\p$"
 gBwText_435_13:
-	.string "The Pokédex is a high-tech device that\nautomatically records the Pokémon\lyou encounter!\pSo, I want you three to visit many\nplaces and meet all of the Pokémon\lin the Unova region!$"
+	.string "The Pokédex is a high-tech device that\nautomatically records the Pokémon\lyou encounter!\pSo, I want you three to visit many\nplaces and meet all of the Pokémon\lin the Unova region!\p$"
 gBwText_435_14:
 	.string "This is my request.\p{STR_VAR_1}!\nCheren! Bianca!\pYou'll go on an adventure to\ncomplete the Pokédex, will you not?$"
 gBwText_435_15:
 	.string "Professor Juniper: Here is what I need\nfrom you!\pWhat I want to hear are the courageous\nwords of people who will blaze new\lpaths around the world!\pI want you three to travel to many\ndistant places and meet all of the\lPokémon in the Unova region!$"
 gBwText_435_16:
-	.string "Bianca: OK!\pI mean... Yes, professor!$"
+	.string "Bianca: OK!\pI mean... Yes, professor!\p$"
 gBwText_435_17:
-	.string "Cheren: Thank you very much.\pBecause of you, I can become a Pokémon\nTrainer, exactly as I've always wished.$"
+	.string "Cheren: Thank you very much.\pBecause of you, I can become a Pokémon\nTrainer, exactly as I've always wished.\p$"
 gBwText_435_18:
-	.string "Professor Juniper: All of you, thanks!\pYou have given me the best\npossible answer!$"
+	.string "Professor Juniper: All of you, thanks!\pYou have given me the best\npossible answer!\p$"
 gBwText_435_19:
 	.string "{STR_VAR_1} obtained the Pokédex!$"
 gBwText_435_20:
-	.string "Professor Juniper: Next, I need to\nteach you how to meet Pokémon.\pPlease meet me at Route 1, OK?$"
+	.string "Professor Juniper: Next, I need to\nteach you how to meet Pokémon.\pPlease meet me at Route 1, OK?\p$"
 gBwText_435_21:
-	.string "Bianca: S-since the professor asked us,\nit's OK to go on an adventure, right?\pI can explore and maybe find out what I\nwant to do in life. I think I'd like that.$"
+	.string "Bianca: S-since the professor asked us,\nit's OK to go on an adventure, right?\pI can explore and maybe find out what I\nwant to do in life. I think I'd like that.\p$"
 gBwText_435_22:
 	.string "Cheren: Of course.\pWe can travel however we want\nwhile we complete the Pokédex.$"
 gBwText_435_23:
@@ -26257,7 +26257,7 @@ gBwText_435_23:
 gBwText_435_24:
 	.string "Cheren: Finally, I can become\na Pokémon Trainer.\pI'll have real battles with other\nTrainers and get stronger. Wait and\lsee!$"
 gBwText_435_25:
-	.string "Professor Juniper: Why, hello,\n{STR_VAR_1}! How have you been lately?$"
+	.string "Professor Juniper: Why, hello,\n{STR_VAR_1}! How have you been lately?\p$"
 gBwText_435_26:
 	.string "Cedric: Hey, {STR_VAR_1}!\nAre you meeting lots of Pokémon?\pThere really are lots of Pokémon\nin the Unova region and the\lrest of the world!$"
 gBwText_435_27:
@@ -26267,17 +26267,17 @@ gBwText_435_28:
 gBwText_435_29:
 	.string "$"
 gBwText_435_30:
-	.string "Cedric: Hey, {STR_VAR_1}!$"
+	.string "Cedric: Hey, {STR_VAR_1}!\p$"
 gBwText_435_31:
 	.string "Skreet! Skreet!$"
 gBwText_435_32:
-	.string "Bianca: Professor Juniper is\nletting me help out.\pWhen I was looking at my Pokédex,\nI realized something...\pI met so many Pokémon during my\njourney.\pI just want to learn more and more\nand more about the little darlings!$"
+	.string "Bianca: Professor Juniper is\nletting me help out.\pWhen I was looking at my Pokédex,\nI realized something...\pI met so many Pokémon during my\njourney.\pI just want to learn more and more\nand more about the little darlings!\p$"
 gBwText_435_33:
 	.string "Oh yeah! That's right.\p{STR_VAR_1}, do you know\nabout massive outbreaks of Pokémon?$"
 gBwText_435_34:
-	.string "Bianca: I knew you'd know, {STR_VAR_1}!\pI'm sure you also know that lots of a\ncertain Pokémon appear in the grass all\lover, and that if you look at the\lelectric signs in the Route gates, you\lcan see where the mass outbreaks are\lhappening in the Unova region!$"
+	.string "Bianca: I knew you'd know, {STR_VAR_1}!\pI'm sure you also know that lots of a\ncertain Pokémon appear in the grass all\lover, and that if you look at the\lelectric signs in the Route gates, you\lcan see where the mass outbreaks are\lhappening in the Unova region!\p$"
 gBwText_435_35:
-	.string "Bianca: Tee-hee!\nOK, then, I'll tell you about it.\pFirst of all, lots of a certain Pokémon\nappear in the grass all over.\pIf you look at the electric signs in the\nRoute gates, you can see where the\lmass outbreaks are happening in the\lUnova region! Isn't that amazing!$"
+	.string "Bianca: Tee-hee!\nOK, then, I'll tell you about it.\pFirst of all, lots of a certain Pokémon\nappear in the grass all over.\pIf you look at the electric signs in the\nRoute gates, you can see where the\lmass outbreaks are happening in the\lUnova region! Isn't that amazing!\p$"
 gBwText_435_36:
 	.string "I have to study lots of Pokémon\nresearch, but I don't mind. This is the\lanswer I found during my adventure!\lIt's actually a lot of fun!\pAnd I have an idea! Every now and then,\ncome have a Pokémon battle with me, OK?\p'Cause by doing that, I'll learn\na lot more about Pokémon!$"
 gBwText_435_37:
@@ -26293,7 +26293,7 @@ gBwText_435_41:
 gBwText_435_42:
 	.string "Bianca: Oh, {STR_VAR_1}!\pWould you have a Pokémon\nbattle with me today?$"
 gBwText_435_43:
-	.string "Bianca: Great! {STR_VAR_1}!\pWe're battling indoors, so\ndon't get too worked up!$"
+	.string "Bianca: Great! {STR_VAR_1}!\pWe're battling indoors, so\ndon't get too worked up!\p$"
 gBwText_435_44:
 	.string "Bianca: Whaaaaat!\pWait...\nNo, I'm pretty disappointed...$"
 gBwText_435_45:
@@ -26372,23 +26372,23 @@ gBwTextTable_435:
 gBwTextCount_435:
 	.4byte 53
 gBwText_436_0:
-	.string "Professor Juniper: Ah, {STR_VAR_1}!\nThere you are!\pTraveling with your Pokémon is truly\none of the joys of being a Trainer!\pPlease follow me.\pI'd like to show you the most important\nplace for a Trainer to know!$"
+	.string "Professor Juniper: Ah, {STR_VAR_1}!\nThere you are!\pTraveling with your Pokémon is truly\none of the joys of being a Trainer!\pPlease follow me.\pI'd like to show you the most important\nplace for a Trainer to know!\p$"
 gBwText_436_1:
 	.string "Please listen, everyone.\pWe have something important to talk\nto you about. Wait here for a moment.$"
 gBwText_436_2:
 	.string "Please excuse me...\nWe are still preparing.\pIf you could continue to be patient...$"
 gBwText_436_3:
-	.string "Please excuse me...\nWe are still preparing.\pIf you could continue to be patient...$"
+	.string "Please excuse me...\nWe are still preparing.\pIf you could continue to be patient...\p$"
 gBwText_436_4:
 	.string "$"
 gBwText_436_5:
 	.string "Cheren: Wasn't that the professor\nwaiting in front of the Pokémon Center?\pI know about the Pokémon Center\nalready. Anyway, I want to battle soon!\pReal battles are the best way to become\nstronger, you know!$"
 gBwText_436_6:
-	.string "Sounds like something's going\non in the plaza!$"
+	.string "Sounds like something's going\non in the plaza!\p$"
 gBwText_436_7:
-	.string "Well, let's have a little look-see.$"
+	.string "Well, let's have a little look-see.\p$"
 gBwText_436_8:
-	.string "Cheren: {STR_VAR_1}, come here a sec.$"
+	.string "Cheren: {STR_VAR_1}, come here a sec.\p$"
 gBwText_436_9:
 	.string "My name is Ghetsis.\pI am here representing Team Plasma.\pToday, ladies and gentlemen, I would\nlike to talk to you about Pokémon\lliberation.$"
 gBwText_436_10:
@@ -26396,7 +26396,7 @@ gBwText_436_10:
 gBwText_436_11:
 	.string "What?$"
 gBwText_436_12:
-	.string "Ghetsis: I'm sure most of you believe\nthat we humans and Pokémon are\lpartners that have come to live\ltogether because we want and need\leach other.\pHowever...\nIs that really the truth?\pHave you ever considered that perhaps\nwe humans...\lonly assume that this is the truth?$"
+	.string "Ghetsis: I'm sure most of you believe\nthat we humans and Pokémon are\lpartners that have come to live\ltogether because we want and need\leach other.\pHowever...\nIs that really the truth?\pHave you ever considered that perhaps\nwe humans...\lonly assume that this is the truth?\p$"
 gBwText_436_13:
 	.string "Pokémon are subject to the selfish\ncommands of Trainers...\pThey get pushed around when they are\nour “partners“ at work...\pCan anyone say with confidence that\nthere is no truth in what I'm saying?$"
 gBwText_436_14:
@@ -26412,27 +26412,27 @@ gBwText_436_18:
 gBwText_436_19:
 	.string "Liberation?$"
 gBwText_436_20:
-	.string "Ghetsis: That's right!\nWe must liberate the Pokémon!\pThen, and only then, will humans\nand Pokémon truly be equals.\pEveryone, I end my words here today by\nimploring you to consider the\lrelationship between people and\lPokémon... and the correct way to\lproceed.\pWe sincerely appreciate your attention.$"
+	.string "Ghetsis: That's right!\nWe must liberate the Pokémon!\pThen, and only then, will humans\nand Pokémon truly be equals.\pEveryone, I end my words here today by\nimploring you to consider the\lrelationship between people and\lPokémon... and the correct way to\lproceed.\pWe sincerely appreciate your attention.\p$"
 gBwText_436_21:
-	.string "Older Man: About that speech...\nWhat do you think we should do?$"
+	.string "Older Man: About that speech...\nWhat do you think we should do?\p$"
 gBwText_436_22:
-	.string "Younger Man: Liberate Pokémon?\nThat's not even possible!$"
+	.string "Younger Man: Liberate Pokémon?\nThat's not even possible!\p$"
 gBwText_436_23:
-	.string "???: Your Pokémon...\pJust now, it was saying...$"
+	.string "???: Your Pokémon...\pJust now, it was saying...\p$"
 gBwText_436_24:
-	.string "Cheren: Slow down. You talk too fast.\pAnd what's this about\nPokémon...talking? That's an odd thing\lto say.$"
+	.string "Cheren: Slow down. You talk too fast.\pAnd what's this about\nPokémon...talking? That's an odd thing\lto say.\p$"
 gBwText_436_25:
-	.string "???: Yes, they're talking.\pOh.\nThen, you two can't hear it, either...\lHow sad.\pMy name is N.$"
+	.string "???: Yes, they're talking.\pOh.\nThen, you two can't hear it, either...\lHow sad.\pMy name is N.\p$"
 gBwText_436_26:
-	.string "Cheren: My name is Cheren,\nand this is {STR_VAR_1}.\pWe were asked to complete the Pokédex,\nand we just left on our journey.\pMy main goal is to become the\nChampion, though.$"
+	.string "Cheren: My name is Cheren,\nand this is {STR_VAR_1}.\pWe were asked to complete the Pokédex,\nand we just left on our journey.\pMy main goal is to become the\nChampion, though.\p$"
 gBwText_436_27:
-	.string "N: The Pokédex, eh?\pSo... You're going to confine many, many\nPokémon in Poké Balls for that, then.\pI'm a Trainer, too,\nbut I can't help wondering...\pAre Pokémon really happy that way?$"
+	.string "N: The Pokédex, eh?\pSo... You're going to confine many, many\nPokémon in Poké Balls for that, then.\pI'm a Trainer, too,\nbut I can't help wondering...\pAre Pokémon really happy that way?\p$"
 gBwText_436_28:
-	.string "Well, {STR_VAR_1}, is it?\nLet me hear your Pokémon's voice again!$"
+	.string "Well, {STR_VAR_1}, is it?\nLet me hear your Pokémon's voice again!\p$"
 gBwText_436_29:
-	.string "N: As long as Pokémon are confined\nin Poké Balls...\pPokémon will never become\nperfect beings.\pI have to change the world for\nPokémon, because they're my friends.$"
+	.string "N: As long as Pokémon are confined\nin Poké Balls...\pPokémon will never become\nperfect beings.\pI have to change the world for\nPokémon, because they're my friends.\p$"
 gBwText_436_30:
-	.string "Cheren: Huh... Strange guy.\pBut I'm not going to worry about it.\pTrainers and Pokémon help\neach other out!\pListen, I'm going on ahead.\pI want to battle the Gym Leader\nin the next town--Striaton City.\pAim to battle Gym Leader after\nGym Leader. The best way for a Trainer\lto become stronger is to challenge\lthe Gym Leaders in each area.$"
+	.string "Cheren: Huh... Strange guy.\pBut I'm not going to worry about it.\pTrainers and Pokémon help\neach other out!\pListen, I'm going on ahead.\pI want to battle the Gym Leader\nin the next town--Striaton City.\pAim to battle Gym Leader after\nGym Leader. The best way for a Trainer\lto become stronger is to challenge\lthe Gym Leaders in each area.\p$"
 gBwText_436_31:
 	.string "What's this?\pYou and your Pokémon\nsomehow resemble each other!$"
 gBwText_436_32:
@@ -26492,31 +26492,31 @@ gBwTextTable_436:
 gBwTextCount_436:
 	.4byte 38
 gBwText_437_0:
-	.string "Professor Juniper: This is a\nPokémon Center!\pDon't you feel better as soon as you\nstep through the door?\pOK, let's start your tour!$"
+	.string "Professor Juniper: This is a\nPokémon Center!\pDon't you feel better as soon as you\nstep through the door?\pOK, let's start your tour!\p$"
 gBwText_437_1:
-	.string "Bianca: Ooh, wait for me!$"
+	.string "Bianca: Ooh, wait for me!\p$"
 gBwText_437_2:
 	.string "Professor Juniper: A Pokémon Center is\na truly incredible place!\pDo you know why?\nBecause your Pokémon can be healed!\lAnd, what's more, it's absolutely free!\pA Pokémon Center is a Trainer's\nbest friend!\pHere, {STR_VAR_1}, give it a try.$"
 gBwText_437_3:
-	.string "Professor Juniper: Hey, {STR_VAR_1}.\nWhere are you off to?\pHumor me and talk to the lady at the\ncounter. Let her take your Pokémon.$"
+	.string "Professor Juniper: Hey, {STR_VAR_1}.\nWhere are you off to?\pHumor me and talk to the lady at the\ncounter. Let her take your Pokémon.\p$"
 gBwText_437_4:
 	.string "Professor Juniper: You should be\ntalking to the lady at the counter, not\lto me...$"
 gBwText_437_5:
 	.string "Bianca: All you need to do is give her\nyour Pokémon, {STR_VAR_1}.$"
 gBwText_437_6:
-	.string "Professor Juniper: OK. Now that your\nPokémon have rested, I'll show you how\lto use the PC at a Pokémon Center.$"
+	.string "Professor Juniper: OK. Now that your\nPokémon have rested, I'll show you how\lto use the PC at a Pokémon Center.\p$"
 gBwText_437_7:
-	.string "Professor Juniper: This is the PC.\nIt's free for any Trainer to use.\pYou can store Pokémon in your PC Boxes\nor select Pokémon stored in your\lPC Boxes to take along with you.\pIn addition, if you catch a new Pokémon\nwhile you have six Pokémon traveling\lwith you, the Pokémon you just caught\lis sent automatically to the PC\lnetwork!\pSurprising, isn't it? Amazing, even.\nHere's something else that's cool.\pIf you select my PC, I'll evaluate the\nprogress you've made on your Pokédex!$"
+	.string "Professor Juniper: This is the PC.\nIt's free for any Trainer to use.\pYou can store Pokémon in your PC Boxes\nor select Pokémon stored in your\lPC Boxes to take along with you.\pIn addition, if you catch a new Pokémon\nwhile you have six Pokémon traveling\lwith you, the Pokémon you just caught\lis sent automatically to the PC\lnetwork!\pSurprising, isn't it? Amazing, even.\nHere's something else that's cool.\pIf you select my PC, I'll evaluate the\nprogress you've made on your Pokédex!\p$"
 gBwText_437_8:
-	.string "Bianca: Professor...\pIt says “Someone's PC“\non the screen. Who is Someone?$"
+	.string "Bianca: Professor...\pIt says “Someone's PC“\non the screen. Who is Someone?\p$"
 gBwText_437_9:
-	.string "Professor Juniper: Very good, Bianca.\nThat's a great observation!\pGood question, and I'd like to say more,\nbut for now, just ignore that and\lgo ahead and use the PC.\p“Someone“ is the person who made the\nPokémon Storage System.\p...Someone I'm sure you'll meet\nsomeday! OK, let's move on!$"
+	.string "Professor Juniper: Very good, Bianca.\nThat's a great observation!\pGood question, and I'd like to say more,\nbut for now, just ignore that and\lgo ahead and use the PC.\p“Someone“ is the person who made the\nPokémon Storage System.\p...Someone I'm sure you'll meet\nsomeday! OK, let's move on!\p$"
 gBwText_437_10:
-	.string "Professor Juniper: Now, this is the\nPoké Mart.\pThis is the place to buy useful items\nand sell the ones you don't need\lanymore!\pThat gentleman over there will\nhelp you with a smile!$"
+	.string "Professor Juniper: Now, this is the\nPoké Mart.\pThis is the place to buy useful items\nand sell the ones you don't need\lanymore!\pThat gentleman over there will\nhelp you with a smile!\p$"
 gBwText_437_11:
-	.string "Professor Juniper: So, let's\nwrap this up.\pI've given you the basics of being\na Trainer!\pI'm going to head back to Nuvema Town.\pOne final thing...\pWhen you get to Striaton City, go and\nmeet an inventor named Fennel.\pShe's a friend of mine from long ago,\nand I'm sure she'll help you on your\lway!\pBest of luck! I hope that your journeys\nprove to be the adventure of a\llifetime!$"
+	.string "Professor Juniper: So, let's\nwrap this up.\pI've given you the basics of being\na Trainer!\pI'm going to head back to Nuvema Town.\pOne final thing...\pWhen you get to Striaton City, go and\nmeet an inventor named Fennel.\pShe's a friend of mine from long ago,\nand I'm sure she'll help you on your\lway!\pBest of luck! I hope that your journeys\nprove to be the adventure of a\llifetime!\p$"
 gBwText_437_12:
-	.string "Bianca: Ooh! What should I buy?\pPotions and Poké Balls are definitely\nimportant. Ummm...thinking...$"
+	.string "Bianca: Ooh! What should I buy?\pPotions and Poké Balls are definitely\nimportant. Ummm...thinking...\p$"
 gBwText_437_13:
 	.string "Be sure to save what's happened up\nto this point before you forget.\lThen you can take a break.$"
 	.align 2
@@ -26606,7 +26606,7 @@ gBwTextTable_442:
 gBwTextCount_442:
 	.4byte 3
 gBwText_443_0:
-	.string "This is a Poké Ball I got in the past.\nI'm going to give it to you.$"
+	.string "This is a Poké Ball I got in the past.\nI'm going to give it to you.\p$"
 gBwText_443_1:
 	.string "You can't catch a Pokémon\nif you don't have a Poké Ball!\pThere are many types of Poké Balls,\nso use the best one for the job.$"
 gBwText_443_2:
@@ -26659,7 +26659,7 @@ gBwTextCount_443:
 gBwText_444_0:
 	.string "Shall I play my favorite tune?$"
 gBwText_444_1:
-	.string "Hee hee! Please listen to my music.$"
+	.string "Hee hee! Please listen to my music.\p$"
 gBwText_444_2:
 	.string "Oh, sadness. When you feel like it,\nplease let me know.$"
 gBwText_444_3:
@@ -26667,7 +26667,7 @@ gBwText_444_3:
 gBwText_444_4:
 	.string "Do you want to listen to my drum?$"
 gBwText_444_5:
-	.string "My! Heart!\nAs long as my heart beats!\lI will keep! On! Drumming!!$"
+	.string "My! Heart!\nAs long as my heart beats!\lI will keep! On! Drumming!!\p$"
 gBwText_444_6:
 	.string "...I thought so.$"
 gBwText_444_7:
@@ -26696,7 +26696,7 @@ gBwText_445_1:
 gBwText_445_2:
 	.string "Well, hello there, young traveler!\pWould you like to hear an old story\nof Lacunosa Town?\pBear with me, because I'm an old lady\nwho likes telling tales the\lold-fashioned way!$"
 gBwText_445_3:
-	.string "There's a great big hole at the back\nof this town.\pA long time ago, a huge meteor fell from\nthe sky and made the big hole.\pA very scary monster was hiding\ninside the meteor!\pPeople say the monster appeared in the\nvillage at night, bringing a cold wind,\land it stole away people and Pokémon...\pSo the villagers built big walls to keep\nthe monster out and made a rule that\lno one could go out after dark.$"
+	.string "There's a great big hole at the back\nof this town.\pA long time ago, a huge meteor fell from\nthe sky and made the big hole.\pA very scary monster was hiding\ninside the meteor!\pPeople say the monster appeared in the\nvillage at night, bringing a cold wind,\land it stole away people and Pokémon...\pSo the villagers built big walls to keep\nthe monster out and made a rule that\lno one could go out after dark.\p$"
 gBwText_445_4:
 	.string "...Of course, nowadays nobody believes\nin such things.\pBut you know...\pEven now, the people of this town\nstay inside after dark.\lIsn't that strange?\pI guess old stories and old traditions\nhave some influence on our current life.$"
 gBwText_445_5:
@@ -26735,7 +26735,7 @@ gBwTextTable_445:
 gBwTextCount_445:
 	.4byte 13
 gBwText_446_0:
-	.string "Oh, Shaymin!\pWhen it comes to Shaymin,\nGracidea flowers are important!\pI have a lot of Gracidea flowers,\nso let me share one with you.$"
+	.string "Oh, Shaymin!\pWhen it comes to Shaymin,\nGracidea flowers are important!\pI have a lot of Gracidea flowers,\nso let me share one with you.\p$"
 gBwText_446_1:
 	.string "Since early times in Sinnoh, people\nmade a bouquet of Gracidea flowers\lto give someone to show their\lfeelings of appreciation.\pIsn't that interesting?\pBy giving a Gracidea bouquet,\nyou don't have to say a word, and\lsomeone will know how grateful you are.\pQuite a delightful custom!$"
 gBwText_446_2:
@@ -26747,33 +26747,33 @@ gBwText_446_4:
 gBwText_446_5:
 	.string "Which Badge are you going to show me?$"
 gBwText_446_6:
-	.string "You got the Trio Badge with...$"
+	.string "You got the Trio Badge with...\p$"
 gBwText_446_7:
-	.string "You got the Basic Badge with...$"
+	.string "You got the Basic Badge with...\p$"
 gBwText_446_8:
-	.string "You got the Insect Badge with...$"
+	.string "You got the Insect Badge with...\p$"
 gBwText_446_9:
-	.string "You got the Bolt Badge with...$"
+	.string "You got the Bolt Badge with...\p$"
 gBwText_446_10:
-	.string "You got the Quake Badge with...$"
+	.string "You got the Quake Badge with...\p$"
 gBwText_446_11:
-	.string "You got the Jet Badge with...$"
+	.string "You got the Jet Badge with...\p$"
 gBwText_446_12:
-	.string "You got the Freeze Badge with...$"
+	.string "You got the Freeze Badge with...\p$"
 gBwText_446_13:
-	.string "You got the Legend Badge with...$"
+	.string "You got the Legend Badge with...\p$"
 gBwText_446_14:
-	.string "{STR_VAR_1}.$"
+	.string "{STR_VAR_1}.\p$"
 gBwText_446_15:
-	.string "{STR_VAR_1} and {STR_VAR_2}.$"
+	.string "{STR_VAR_1} and {STR_VAR_2}.\p$"
 gBwText_446_16:
-	.string "{STR_VAR_1}, {STR_VAR_2}, and\n{STR_VAR_3}.$"
+	.string "{STR_VAR_1}, {STR_VAR_2}, and\n{STR_VAR_3}.\p$"
 gBwText_446_17:
-	.string "{STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, and {STR_VAR_3}.$"
+	.string "{STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, and {STR_VAR_3}.\p$"
 gBwText_446_18:
-	.string "{STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3}.$"
+	.string "{STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3}, and\l{STR_VAR_3}.\p$"
 gBwText_446_19:
-	.string "{STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}.$"
+	.string "{STR_VAR_1}, {STR_VAR_2},\n{STR_VAR_3}, {STR_VAR_3},\l{STR_VAR_3}, and {STR_VAR_3}.\p$"
 gBwText_446_20:
 	.string "Want to show me another Gym Badge?$"
 gBwText_446_21:
@@ -27004,7 +27004,7 @@ gBwText_450_32:
 gBwText_450_33:
 	.string "Gahoon! Gahoon!$"
 gBwText_450_34:
-	.string "My work keeps me very busy, and I only\ngo home once a week or so.\pI'm sorry to leave my wife lonely, but\nthat's the life of a powerful\lexecutive.\pOh, this is a souvenir from a business\ntrip, but she does not seem to need it,\lso I will give it to you.$"
+	.string "My work keeps me very busy, and I only\ngo home once a week or so.\pI'm sorry to leave my wife lonely, but\nthat's the life of a powerful\lexecutive.\pOh, this is a souvenir from a business\ntrip, but she does not seem to need it,\lso I will give it to you.\p$"
 gBwText_450_35:
 	.string "I leave on a business trip\nagain tomorrow.\pI think of myself as a role model\nfor businesspeople.$"
 	.align 2
@@ -27056,9 +27056,9 @@ gBwText_451_1:
 gBwText_451_2:
 	.string "Well, if you insist, I'll let you have\nanother very exciting battle\lwith me tomorrow!$"
 gBwText_451_3:
-	.string "I like you!\pI will let you see a very special thing,\nso follow me!$"
+	.string "I like you!\pI will let you see a very special thing,\nso follow me!\p$"
 gBwText_451_4:
-	.string "The sea... ? It's a source of life... ?\nThe sea... ? It's a lot of water... ?\pSo, teach this move to your Pokémon,\nand you can dive into the sea!$"
+	.string "The sea... ? It's a source of life... ?\nThe sea... ? It's a lot of water... ?\pSo, teach this move to your Pokémon,\nand you can dive into the sea!\p$"
 gBwText_451_5:
 	.string "Inside this Hidden Machine is Dive!\pThe darkest parts of the sea are called\ndiving points, and if you use Dive there,\lyou can dive all the way to the bottom\lof the sea!$"
 gBwText_451_6:
@@ -27095,9 +27095,9 @@ gBwTextTable_451:
 gBwTextCount_451:
 	.4byte 13
 gBwText_452_0:
-	.string "Hello, boy!\pDo you have a villa in Undella?\nYou are rich!\pAs a token of our new acquaintance,\nplease accept this!$"
+	.string "Hello, boy!\pDo you have a villa in Undella?\nYou are rich!\pAs a token of our new acquaintance,\nplease accept this!\p$"
 gBwText_452_1:
-	.string "Hello, girl!\pDo you have a villa in Undella?\nYou are rich!\pAs a token of our new acquaintance,\nplease accept this!$"
+	.string "Hello, girl!\pDo you have a villa in Undella?\nYou are rich!\pAs a token of our new acquaintance,\nplease accept this!\p$"
 gBwText_452_2:
 	.string "Isn't the Prism Scale beautiful?\nIt may be good to let a Pokémon hold it.$"
 gBwText_452_3:
@@ -27125,9 +27125,9 @@ gBwTextTable_452:
 gBwTextCount_452:
 	.4byte 8
 gBwText_453_0:
-	.string "Isn't it great? Isn't it spacious?\pThis is my dad's villa, and\nI can use it freely!$"
+	.string "Isn't it great? Isn't it spacious?\pThis is my dad's villa, and\nI can use it freely!\p$"
 gBwText_453_1:
-	.string "But when I came here, surprisingly\nthere was nothing to do, so now I'm\lbored.\pAs you may know, my dad is totally\nobsessed with items at the ruins...$"
+	.string "But when I came here, surprisingly\nthere was nothing to do, so now I'm\lbored.\pAs you may know, my dad is totally\nobsessed with items at the ruins...\p$"
 gBwText_453_2:
 	.string "Hey, you're bored, aren't you?\pCome here tomorrow, too!\nI don't mind having a battle with you!$"
 gBwText_453_3:
@@ -27139,79 +27139,79 @@ gBwText_453_5:
 gBwText_453_6:
 	.string "Ah... You are not bored...$"
 gBwText_453_7:
-	.string "Argh!\nSo frustrating! Whywhywhy?$"
+	.string "Argh!\nSo frustrating! Whywhywhy?\p$"
 gBwText_453_8:
 	.string "You're awesome!\nI don't mind giving you a little credit!$"
 gBwText_453_9:
-	.string "Oh, you seem to be having fun.$"
+	.string "Oh, you seem to be having fun.\p$"
 gBwText_453_10:
-	.string "How are you, Trainer?\pI've been so dreadfully bored in my\nfather's villa! May I join you?$"
+	.string "How are you, Trainer?\pI've been so dreadfully bored in my\nfather's villa! May I join you?\p$"
 gBwText_453_11:
-	.string "How are you, Trainer?\nI won't lose today.$"
+	.string "How are you, Trainer?\nI won't lose today.\p$"
 gBwText_453_12:
-	.string "In my father's villa, I have too much\ntime on my hands.\pPlease come for a visit tomorrow, too.\nI will have a battle with you.$"
+	.string "In my father's villa, I have too much\ntime on my hands.\pPlease come for a visit tomorrow, too.\nI will have a battle with you.\p$"
 gBwText_453_13:
 	.string "In my father's villa, I have too much\ntime on my hands.\pPlease come for a visit tomorrow, too.\nI will have a battle with you.$"
 gBwText_453_14:
-	.string "You are as strong as usual.\nBut I wonder what will happen next time.$"
+	.string "You are as strong as usual.\nBut I wonder what will happen next time.\p$"
 gBwText_453_15:
 	.string "How are you?\nI am pleased you came here today, too.\pMay I trouble you for another battle?\nLet me see...\pFirst, please have a battle\nwith my little brother!$"
 gBwText_453_16:
 	.string "None of the Riches is a match for you...\pI admire your strength!$"
 gBwText_453_17:
-	.string "Oh, it's quite lively for some reason.$"
+	.string "Oh, it's quite lively for some reason.\p$"
 gBwText_453_18:
-	.string "I truly appreciate you for having\nbattles with my grandchildren.\pAnd now, I'd like to see in what ways\nyour skills exceed theirs.$"
+	.string "I truly appreciate you for having\nbattles with my grandchildren.\pAnd now, I'd like to see in what ways\nyour skills exceed theirs.\p$"
 gBwText_453_19:
-	.string "Hoho! Do you have confidence\nin winning against me?$"
+	.string "Hoho! Do you have confidence\nin winning against me?\p$"
 gBwText_453_20:
-	.string "Undella Town is a relaxing and\ncomfortable place.\pBut my grandchildren seem\nsomewhat bored.\pPlease come visit us tomorrow, too.\nMy grandchildren will be happy\lto see you again.$"
+	.string "Undella Town is a relaxing and\ncomfortable place.\pBut my grandchildren seem\nsomewhat bored.\pPlease come visit us tomorrow, too.\nMy grandchildren will be happy\lto see you again.\p$"
 gBwText_453_21:
 	.string "Undella Town is a relaxing and\ncomfortable place.\pBut my grandchildren seem\nsomewhat bored.\pPlease come visit us tomorrow, too.\nMy grandchildren will be happy\lto see you again.$"
 gBwText_453_22:
-	.string "Ho, ho. You are genuinely strong!\nYou look dependable!$"
+	.string "Ho, ho. You are genuinely strong!\nYou look dependable!\p$"
 gBwText_453_23:
 	.string "Welcome back, young Trainer.\pMy grandchildren are itching to have\nmore battles with you.$"
 gBwText_453_24:
 	.string "Children of today are very strong in\nPokémon battles.\pHoho! I wonder if my grandchildren\ncan become Trainers like you?$"
 gBwText_453_25:
-	.string "Hoho!\nPokémon battles bring back memories.$"
+	.string "Hoho!\nPokémon battles bring back memories.\p$"
 gBwText_453_26:
-	.string "I am so excited, my blood is boiling!\nMay I please trouble you for a battle?$"
+	.string "I am so excited, my blood is boiling!\nMay I please trouble you for a battle?\p$"
 gBwText_453_27:
-	.string "I am so excited, my blood is boiling!\nPlease have a battle with me today, too.$"
+	.string "I am so excited, my blood is boiling!\nPlease have a battle with me today, too.\p$"
 gBwText_453_28:
-	.string "Hoho! No matter how old I get,\nPokémon battles are fun!\pThis kind of excitement\nis not bad from time to time!\pPlease come back anytime.\nNext time, I will win!$"
+	.string "Hoho! No matter how old I get,\nPokémon battles are fun!\pThis kind of excitement\nis not bad from time to time!\pPlease come back anytime.\nNext time, I will win!\p$"
 gBwText_453_29:
 	.string "Hoho! No matter how old I get,\nPokémon battles are fun!\pThis kind of excitement\nis not bad from time to time!$"
 gBwText_453_30:
 	.string "Hoho! Welcome!\nYour visit is very exciting!$"
 gBwText_453_31:
-	.string "Hoho! Youth!\nHowever, next time won't be like this.$"
+	.string "Hoho! Youth!\nHowever, next time won't be like this.\p$"
 gBwText_453_32:
 	.string "Hoho!\nPokémon battles with the entire family!\pWe all had a good time!$"
 gBwText_453_33:
-	.string "What's happening?\nIt's pretty lively.$"
+	.string "What's happening?\nIt's pretty lively.\p$"
 gBwText_453_34:
-	.string "Trainer, are you strong?\nThen, try to defeat me!$"
+	.string "Trainer, are you strong?\nThen, try to defeat me!\p$"
 gBwText_453_35:
-	.string "Today, for sure, I am going to win!\nNow, try to defeat me!$"
+	.string "Today, for sure, I am going to win!\nNow, try to defeat me!\p$"
 gBwText_453_36:
-	.string "I may not look like it, but I am very\nfamiliar with Pokémon.\pI would like to have a battle with you\nsomeday again.$"
+	.string "I may not look like it, but I am very\nfamiliar with Pokémon.\pI would like to have a battle with you\nsomeday again.\p$"
 gBwText_453_37:
 	.string "I may not look like it, but I am very\nfamiliar with Pokémon.\pPlease have a battle with me again.$"
 gBwText_453_38:
 	.string "Welcome.\pToday for sure I'm going to show you\nthe real strength of the Riches!$"
 gBwText_453_39:
-	.string "I didn't expect you to be this strong...$"
+	.string "I didn't expect you to be this strong...\p$"
 gBwText_453_40:
 	.string "It's a complete defeat...\pThe Riches sincerely wish every\nsuccess to you in the future.$"
 gBwText_453_41:
-	.string "You! Do you still call yourself\none of the Riches?$"
+	.string "You! Do you still call yourself\none of the Riches?\p$"
 gBwText_453_42:
-	.string "I am Miles, the next head of the Riches!\nI will protect the honor of our family!$"
+	.string "I am Miles, the next head of the Riches!\nI will protect the honor of our family!\p$"
 gBwText_453_43:
-	.string "No matter how often you try, \nyou cannot defeat me!\pI will protect the honor\nof The Riches!$"
+	.string "No matter how often you try, \nyou cannot defeat me!\pI will protect the honor\nof The Riches!\p$"
 gBwText_453_44:
 	.string "You may come back again tomorrow.\pHowever, I have no intention of losing\nin the name of the Riches.$"
 gBwText_453_45:
@@ -27219,7 +27219,7 @@ gBwText_453_45:
 gBwText_453_46:
 	.string "Sigh.\pI guess...it's still too early to\nidentify myself as the head of the\lfamily.$"
 gBwText_453_47:
-	.string "Sigh.\pI guess...it's still too early to\nidentify myself as the head of the\lfamily.\pYou should be proud of yourself\nfor defeating the distinguished\lTrainer family, the Riches!$"
+	.string "Sigh.\pI guess...it's still too early to\nidentify myself as the head of the\lfamily.\pYou should be proud of yourself\nfor defeating the distinguished\lTrainer family, the Riches!\p$"
 	.align 2
 	.global gBwTextTable_453
 gBwTextTable_453:
@@ -27281,7 +27281,7 @@ gBwText_454_1:
 gBwText_454_2:
 	.string "Phew...\pI've been relaxing in Undella Town too\nlong, and I've gotten a little chubby.\pIf {STR_VAR_1} is by my side, I can get\nsome exercise by training it, and\lthat'll help me lose weight.\pWould you trade my {STR_VAR_2}\nwith {STR_VAR_1}?$"
 gBwText_454_3:
-	.string "Phew! All right, let's trade!$"
+	.string "Phew! All right, let's trade!\p$"
 gBwText_454_4:
 	.string "Phew... Thanks.\pPlease take good care of {STR_VAR_2}.\nIt spent a summer with me.\pI will work hard to train your\n{STR_VAR_1} and get some exercise!$"
 gBwText_454_5:
@@ -27317,15 +27317,15 @@ gBwTextTable_455:
 gBwTextCount_455:
 	.4byte 2
 gBwText_456_0:
-	.string "???: What's this?$"
+	.string "???: What's this?\p$"
 gBwText_456_1:
-	.string "What an uncanny resemblance...\pIt's surprising to meet another Trainer\nwho has intense eyes like that\lPokémon Trainer.\pWhat's your name?\p...\pOK. I'll remember that!\n{STR_VAR_1}, nice to meet you.\pI'm Cynthia.\nI'm a Pokémon Trainer, too, like you.\pI have an insatiable curiosity for\nresearching Pokémon myths.$"
+	.string "What an uncanny resemblance...\pIt's surprising to meet another Trainer\nwho has intense eyes like that\lPokémon Trainer.\pWhat's your name?\p...\pOK. I'll remember that!\n{STR_VAR_1}, nice to meet you.\pI'm Cynthia.\nI'm a Pokémon Trainer, too, like you.\pI have an insatiable curiosity for\nresearching Pokémon myths.\p$"
 gBwText_456_2:
-	.string "I'm sure you know about Undella Town's\nAbyssal Ruins, right?\pI'm staying here at my friend's villa\nso I can investigate them.$"
+	.string "I'm sure you know about Undella Town's\nAbyssal Ruins, right?\pI'm staying here at my friend's villa\nso I can investigate them.\p$"
 gBwText_456_3:
 	.string "In order to get to know each other\nbetter as Pokémon Trainers, I would like\lour Pokémon to have a match.\pWould you care to be my opponent?$"
 gBwText_456_4:
-	.string "Before I send out my Pokémon,\nmy heart always begins to race...\pInteresting...\nMy Pokémon in their Poké Balls are\lradiating a happy feeling.\pAre you the reason?\nWhat are you?$"
+	.string "Before I send out my Pokémon,\nmy heart always begins to race...\pInteresting...\nMy Pokémon in their Poké Balls are\lradiating a happy feeling.\pAre you the reason?\nWhat are you?\p$"
 gBwText_456_5:
 	.string "Ha ha. You prefer to take things slowly\nand rationally, am I right?\pWhen you're ready, come and talk to me.\nI'll be happy to see you.$"
 gBwText_456_6:
@@ -27337,7 +27337,7 @@ gBwText_456_8:
 gBwText_456_9:
 	.string "Cynthia: How terrific to see you again!\pI've got to tell you...\nMy Pokémon are excited to battle yours.\pWould you care to be my opponent?$"
 gBwText_456_10:
-	.string "Cynthia: This will be such fun!\nNo holds barred!$"
+	.string "Cynthia: This will be such fun!\nNo holds barred!\p$"
 gBwText_456_11:
 	.string "Cynthia: Oh, what a pity.\pSummers in Undella Town make me feel\nlike I'm on holiday. I forget about\lbattling!\pBut in spring, I feel like getting\nworked up with a good battle.$"
 gBwText_456_12:
@@ -27347,7 +27347,7 @@ gBwText_456_13:
 gBwText_456_14:
 	.string "Cynthia: To live their lives to the\nfullest, people and Pokémon need\lthe chance to throw themselves into\lbattle against the fiercest opposition.\pThat's why I want to battle you.\nHow about it?$"
 gBwText_456_15:
-	.string "Cynthia: As our Pokémon meet in battle,\nI'll learn more about you\land how you've taken care of them.$"
+	.string "Cynthia: As our Pokémon meet in battle,\nI'll learn more about you\land how you've taken care of them.\p$"
 gBwText_456_16:
 	.string "Cynthia: I'm a little disappointed.\pI know you can battle on bigger\nstages than you've done so far!\pIt's so plain to me that your light can\nshine brighter than this...$"
 gBwText_456_17:
@@ -27489,21 +27489,21 @@ gBwText_457_0:
 gBwText_457_1:
 	.string "Anville Town\nRolling Out the Steel Rails$"
 gBwText_457_2:
-	.string "It's a subway map of the Unova region.$"
+	.string "It's a subway map of the Unova region.\p$"
 gBwText_457_3:
 	.string "Oh, are you also curious about\nthat train?$"
 gBwText_457_4:
-	.string "Unfortunately, no train has\ncome here today.$"
+	.string "Unfortunately, no train has\ncome here today.\p$"
 gBwText_457_5:
 	.string "See the train there?$"
 gBwText_457_6:
-	.string "All righty!\nLet me explain!$"
+	.string "All righty!\nLet me explain!\p$"
 gBwText_457_7:
-	.string "All righty!\nAll aboard!$"
+	.string "All righty!\nAll aboard!\p$"
 gBwText_457_8:
-	.string "Oh, that's a shame.$"
+	.string "Oh, that's a shame.\p$"
 gBwText_457_9:
-	.string "Hahaha!\nYou're right.$"
+	.string "Hahaha!\nYou're right.\p$"
 gBwText_457_10:
 	.string "Today's train car is a Hyperspeed\nTrain! It runs faster than a rocket! It\lruns quieter than an air conditioner!$"
 gBwText_457_11:
@@ -27549,31 +27549,31 @@ gBwText_457_30:
 gBwText_457_31:
 	.string "Wooo! Cool! Super cool!\nThe latest motor breathes fire!$"
 gBwText_457_32:
-	.string "I can see it so clearly! But I cannot\ntouch the Hyperspeed Train!\pIt really is hyper technology!\pAs you can see, we engineers are\nalways seriously dreaming that someday\lthe dream will become a reality!$"
+	.string "I can see it so clearly! But I cannot\ntouch the Hyperspeed Train!\pIt really is hyper technology!\pAs you can see, we engineers are\nalways seriously dreaming that someday\lthe dream will become a reality!\p$"
 gBwText_457_33:
-	.string "Do you know Tubeline Bridge?\pThe train that runs on it is\nthis Single Train.$"
+	.string "Do you know Tubeline Bridge?\pThe train that runs on it is\nthis Single Train.\p$"
 gBwText_457_34:
-	.string "Newer trains have to be built\nin a way that's both functional\land environmentally friendly.\pCompared to the past, they've\nimproved significantly.$"
+	.string "Newer trains have to be built\nin a way that's both functional\land environmentally friendly.\pCompared to the past, they've\nimproved significantly.\p$"
 gBwText_457_35:
-	.string "The number of parts influences the\nbudget and construction time.\pThe streamlined and beautiful design of\nthe Double Train is still valued today.$"
+	.string "The number of parts influences the\nbudget and construction time.\pThe streamlined and beautiful design of\nthe Double Train is still valued today.\p$"
 gBwText_457_36:
-	.string "It uses the same train car\nas a Super Single Train.\pThe only difference is the appearance.\pIt is a superb train car that will go\ndown in the history of the Battle\lSubway!$"
+	.string "It uses the same train car\nas a Super Single Train.\pThe only difference is the appearance.\pIt is a superb train car that will go\ndown in the history of the Battle\lSubway!\p$"
 gBwText_457_37:
-	.string "The technology born during the\ncreation of this train car made the\lSuper Single Train and Super Double\lTrain possible!$"
+	.string "The technology born during the\ncreation of this train car made the\lSuper Single Train and Super Double\lTrain possible!\p$"
 gBwText_457_38:
-	.string "Also, a regeneration brake system,\na car-body tilting system,\la whatchamacallit system,\la thingamabob system...\pI don't remember all the details,\nbut it's just a big festival of all\lthe latest technology!$"
+	.string "Also, a regeneration brake system,\na car-body tilting system,\la whatchamacallit system,\la thingamabob system...\pI don't remember all the details,\nbut it's just a big festival of all\lthe latest technology!\p$"
 gBwText_457_39:
-	.string "Faster! Farther! Our engineers' spirits\nare infused in it!$"
+	.string "Faster! Farther! Our engineers' spirits\nare infused in it!\p$"
 gBwText_457_40:
-	.string "The train car is the same model as a\nSingle Train.\pBecause it is an old train car, I hear\nthe maintenance is hard, but it's the\lone I always ride, because I loved it as\la kid!$"
+	.string "The train car is the same model as a\nSingle Train.\pBecause it is an old train car, I hear\nthe maintenance is hard, but it's the\lone I always ride, because I loved it as\la kid!\p$"
 gBwText_457_41:
-	.string "The old train cars built with lots of\nsmall parts have their own unique\lbeauty and attract a lot of fans.\pThose cars no longer run in the\nBattle Subway, but I hear they're still\lused in a faraway region.\pAh... I'd love to be on that train!$"
+	.string "The old train cars built with lots of\nsmall parts have their own unique\lbeauty and attract a lot of fans.\pThose cars no longer run in the\nBattle Subway, but I hear they're still\lused in a faraway region.\pAh... I'd love to be on that train!\p$"
 gBwText_457_42:
-	.string "Uh-oh, if it really breathed fire, that\nwould be bad!\pBut it is full of the latest\ntechnologies! It's undergoing a lot of\ltesting.\pIt's called a gauge-convertible train.\pIt's a sweet car that can adjust its\nwheels to run on any rail!$"
+	.string "Uh-oh, if it really breathed fire, that\nwould be bad!\pBut it is full of the latest\ntechnologies! It's undergoing a lot of\ltesting.\pIt's called a gauge-convertible train.\pIt's a sweet car that can adjust its\nwheels to run on any rail!\p$"
 gBwText_457_43:
 	.string "A train to Nimbasa City is leaving\nthe station shortly.\pWould you like to board?$"
 gBwText_457_44:
-	.string "Then, please get on the train and wait.$"
+	.string "Then, please get on the train and wait.\p$"
 gBwText_457_45:
 	.string "This is a quiet town!\nRelax and stay for a while.$"
 gBwText_457_46:
@@ -27583,7 +27583,7 @@ gBwText_457_47:
 gBwText_457_48:
 	.string "Will you trade your {STR_VAR_2}\n{STR_VAR_1} for my {STR_VAR_3}\l{STR_VAR_3}?$"
 gBwText_457_49:
-	.string "Great, let's trade!$"
+	.string "Great, let's trade!\p$"
 gBwText_457_50:
 	.string "Oh, that's a shame.$"
 gBwText_457_51:
@@ -27597,7 +27597,7 @@ gBwText_457_54:
 gBwText_457_55:
 	.string "Will you trade your {STR_VAR_2}\n{STR_VAR_1} for my {STR_VAR_3}\l{STR_VAR_3}?$"
 gBwText_457_56:
-	.string "Excellent. Let's do business!$"
+	.string "Excellent. Let's do business!\p$"
 gBwText_457_57:
 	.string "Why? Do you think this is a bad deal?$"
 gBwText_457_58:
@@ -27611,7 +27611,7 @@ gBwText_457_61:
 gBwText_457_62:
 	.string "Will you trade your {STR_VAR_2}\n{STR_VAR_1} for my {STR_VAR_3}\l{STR_VAR_3}?$"
 gBwText_457_63:
-	.string "Yay!\nThen, let's trade!$"
+	.string "Yay!\nThen, let's trade!\p$"
 gBwText_457_64:
 	.string "Oh, it seems I was mistaken...$"
 gBwText_457_65:
@@ -27627,11 +27627,11 @@ gBwText_457_69:
 gBwText_457_70:
 	.string "What delicious air!$"
 gBwText_457_71:
-	.string "I wanted to get a picture from\nthis angle!$"
+	.string "I wanted to get a picture from\nthis angle!\p$"
 gBwText_457_72:
 	.string "Why do people love trains?\pMaybe it's the design, the way they can\nrun so fast and still be so comfortable.\pAll the essential parts work together...\nIt's simple but so beautiful!$"
 gBwText_457_73:
-	.string "Trains are so cooooool!\pMy mom brought me, but now she's\ntaking pictures somewhere.$"
+	.string "Trains are so cooooool!\pMy mom brought me, but now she's\ntaking pictures somewhere.\p$"
 gBwText_457_74:
 	.string "On weekends, a lot of people come here\nto watch the trains.$"
 gBwText_457_75:
@@ -27758,11 +27758,11 @@ gBwTextTable_459:
 gBwTextCount_459:
 	.4byte 2
 gBwText_460_0:
-	.string "Oh ho! With a face like that,\nI'll bet you're a Pokémon Trainer!\pI work as a Depot Agent on the\nBattle Subway!\pHave you tried challenging the\nBattle Subway yet?\pIt's a hot spot for those who want\nsome serious battling action!\pBut some people get too wrapped up\nin their battles, and there's no end\lto the lost-and-found items.\pThat's right. Nobody ever came to\npick this up, so I'll give it to you!$"
+	.string "Oh ho! With a face like that,\nI'll bet you're a Pokémon Trainer!\pI work as a Depot Agent on the\nBattle Subway!\pHave you tried challenging the\nBattle Subway yet?\pIt's a hot spot for those who want\nsome serious battling action!\pBut some people get too wrapped up\nin their battles, and there's no end\lto the lost-and-found items.\pThat's right. Nobody ever came to\npick this up, so I'll give it to you!\p$"
 gBwText_460_1:
-	.string "I have a lost-and-found item\nthat no one has claimed.\pIf you don't mind, could you take it\noff my hands?$"
+	.string "I have a lost-and-found item\nthat no one has claimed.\pIf you don't mind, could you take it\noff my hands?\p$"
 gBwText_460_2:
-	.string "Oh! I've been waiting for you!\pRecently, we've gotten more\npassengers, so there's more\llost-and-found items!\pNo one has claimed this, so if you don't\nmind, could you take it off my hands?$"
+	.string "Oh! I've been waiting for you!\pRecently, we've gotten more\npassengers, so there's more\llost-and-found items!\pNo one has claimed this, so if you don't\nmind, could you take it off my hands?\p$"
 gBwText_460_3:
 	.string "No worries. No worries.\nJust take it!\pIt's better for a Trainer to use it than\nfor me to hold on to it.\pI'm sure the item is happier, too!$"
 gBwText_460_4:
@@ -27792,13 +27792,13 @@ gBwText_461_3:
 gBwText_461_4:
 	.string "Which challenge would you like,\nSingle or Double?$"
 gBwText_461_5:
-	.string "Then, let's begin.\pPlease bear in mind that once you start\nthe challenge, you will face five\lbattles without a break.\pNow, please choose the Pokémon you\nwould like to battle with.$"
+	.string "Then, let's begin.\pPlease bear in mind that once you start\nthe challenge, you will face five\lbattles without a break.\pNow, please choose the Pokémon you\nwould like to battle with.\p$"
 gBwText_461_6:
 	.string "Saving...\nDon't turn off the power.$"
 gBwText_461_7:
-	.string "Now, the Battle Test begins!\nPlease go inside!$"
+	.string "Now, the Battle Test begins!\nPlease go inside!\p$"
 gBwText_461_8:
-	.string "All right.\pI will tell you the result of your\nBattle Test.\pThe test result is...$"
+	.string "All right.\pI will tell you the result of your\nBattle Test.\pThe test result is...\p$"
 gBwText_461_9:
 	.string "Master Rank! Wonderful!\nPlease let me be your apprentice.$"
 gBwText_461_10:
@@ -27820,9 +27820,9 @@ gBwText_461_17:
 gBwText_461_18:
 	.string "Hmm... I don't see anything\nto download...\pWhat would you like to do?$"
 gBwText_461_19:
-	.string "I downloaded a special\nSingle Battle Test!\pYou only have one chance to challenge,\nso please battle until the end\lwithout turning off the power.$"
+	.string "I downloaded a special\nSingle Battle Test!\pYou only have one chance to challenge,\nso please battle until the end\lwithout turning off the power.\p$"
 gBwText_461_20:
-	.string "I downloaded a special \nDouble Battle Test!\pYou only have one chance to challenge,\nso please battle until the end\lwithout turning off the power.$"
+	.string "I downloaded a special \nDouble Battle Test!\pYou only have one chance to challenge,\nso please battle until the end\lwithout turning off the power.\p$"
 gBwText_461_21:
 	.string "Would you like to challenge right away?$"
 gBwText_461_22:
@@ -27830,7 +27830,7 @@ gBwText_461_22:
 gBwText_461_23:
 	.string "You will take a Battle Test using\nthree Pokémon for Single Battles\land four Pokémon for Double Battles.\pYou may not use duplicate Pokémon or\nheld items.\pFor these battles, all Pokémon will be\nset to Lv. 50.\pYou will battle against five Trainers in\na row, and I will be your judge.\pWhat would you like to do?$"
 gBwText_461_24:
-	.string "You will be facing opponent No.\n{STR_VAR_1}. Good luck!$"
+	.string "You will be facing opponent No.\n{STR_VAR_1}. Good luck!\p$"
 gBwText_461_25:
 	.string "I've been waiting for you.\pWould you like to challenge\nthe downloaded Double Battle Test?$"
 gBwText_461_26:
@@ -28457,25 +28457,25 @@ gBwTextTable_462:
 gBwTextCount_462:
 	.4byte 170
 gBwText_463_0:
-	.string "Welcome to the Union Room.\pIf there is anything you need help\nwith, please let me know! $"
+	.string "Welcome to the Union Room.\pIf there is anything you need help\nwith, please let me know! \p$"
 gBwText_463_1:
 	.string "$"
 gBwText_463_2:
 	.string "Which topic would you\nlike me to explain?$"
 gBwText_463_3:
-	.string "There are five Battle Formats.\pSingle Battle is for two Trainers\nwith one or more Pokémon each.\pEach Trainer can have one Pokémon\nin battle at a time.\pDouble Battle is for two Trainers\nwith two or more Pokémon each.\pEach Trainer will send out two\nPokémon to battle at a time.\pTriple Battle is for two Trainers\nwith three or more Pokémon each.\pEach Trainer will send out three\nPokémon to battle at a time.$"
+	.string "There are five Battle Formats.\pSingle Battle is for two Trainers\nwith one or more Pokémon each.\pEach Trainer can have one Pokémon\nin battle at a time.\pDouble Battle is for two Trainers\nwith two or more Pokémon each.\pEach Trainer will send out two\nPokémon to battle at a time.\pTriple Battle is for two Trainers\nwith three or more Pokémon each.\pEach Trainer will send out three\nPokémon to battle at a time.\p$"
 gBwText_463_4:
-	.string "Rotation Battle is for two Trainers\nwith three or more Pokémon each.\pEach Trainer sends out three Pokémon\nat a time, one in front and two in the\lback.\pMulti Battle is for four Trainers\nwith one or more Pokémon each.\pEach Trainer can have one Pokémon\nin battle at a time.$"
+	.string "Rotation Battle is for two Trainers\nwith three or more Pokémon each.\pEach Trainer sends out three Pokémon\nat a time, one in front and two in the\lback.\pMulti Battle is for four Trainers\nwith one or more Pokémon each.\pEach Trainer can have one Pokémon\nin battle at a time.\p$"
 gBwText_463_5:
-	.string "You may trade your Pokémon with\nother players.\pMeeting new people could be a\nshortcut to meeting rare Pokémon!$"
+	.string "You may trade your Pokémon with\nother players.\pMeeting new people could be a\nshortcut to meeting rare Pokémon!\p$"
 gBwText_463_6:
 	.string "$"
 gBwText_463_7:
-	.string "In a Spin Trade, participants each bring\nan Egg for trading with others.\pWhich Egg will you end up with?\nWhat kind of Pokémon is in that Egg?\lIt's quite exciting and fun!\pUp to five players can take part, so\ntry it with your friends!$"
+	.string "In a Spin Trade, participants each bring\nan Egg for trading with others.\pWhich Egg will you end up with?\nWhat kind of Pokémon is in that Egg?\lIt's quite exciting and fun!\pUp to five players can take part, so\ntry it with your friends!\p$"
 gBwText_463_8:
-	.string "You may get together with others\nand draw a picture.\pYou all get to work on one sheet\nof paper at the same time.\pI'm sure a drawing made by friends\nwill be a memorable masterpiece!\pUp to five players can take part,\nso try it with your friends!$"
+	.string "You may get together with others\nand draw a picture.\pYou all get to work on one sheet\nof paper at the same time.\pI'm sure a drawing made by friends\nwill be a memorable masterpiece!\pUp to five players can take part,\nso try it with your friends!\p$"
 gBwText_463_9:
-	.string "If you touch an icon on the bar\non the Touch Screen below,\lyou can choose words for chatting\lor tell others what you want to do,\lsuch as battles or trades.\pAlso, players who have chosen the same\nicon as you will jump up and down\lso you can spot them easily.\pTouch any icon to find a person you\nwant to play with.$"
+	.string "If you touch an icon on the bar\non the Touch Screen below,\lyou can choose words for chatting\lor tell others what you want to do,\lsuch as battles or trades.\pAlso, players who have chosen the same\nicon as you will jump up and down\lso you can spot them easily.\pTouch any icon to find a person you\nwant to play with.\p$"
 gBwText_463_10:
 	.string "$"
 gBwText_463_11:
@@ -28594,9 +28594,9 @@ gBwTextCount_463:
 gBwText_464_0:
 	.string "It's a vending machine.\nWhich drink would you like?$"
 gBwText_464_1:
-	.string "A {STR_VAR_1} dropped down!$"
+	.string "A {STR_VAR_1} dropped down!\p$"
 gBwText_464_2:
-	.string "Bonus! Another {STR_VAR_1}\ndropped down.$"
+	.string "Bonus! Another {STR_VAR_1}\ndropped down.\p$"
 gBwText_464_3:
 	.string "Not enough money...$"
 gBwText_464_4:
@@ -28655,241 +28655,241 @@ gBwText_466_7:
 gBwText_466_8:
 	.string "The force of nature commands\nour respect.\pThe force of nature is what supports\nall life. Nature's bounty brings us\lso much goodness.\pNature's power surpasses imitation!$"
 gBwText_466_9:
-	.string "Leo: Hello there! Ah... Doesn't it feel\nterrific to enjoy the beauties of\lnature?\pI'm Leo. I come from the Black City\n{STR_VAR_1} visited.\pNice to meet you!$"
+	.string "Leo: Hello there! Ah... Doesn't it feel\nterrific to enjoy the beauties of\lnature?\pI'm Leo. I come from the Black City\n{STR_VAR_1} visited.\pNice to meet you!\p$"
 gBwText_466_10:
-	.string "Leo: Hello there!\pToday, I woke up to the pleasant\nrustling of leaves in the wind. This\lplace is so relaxing!$"
+	.string "Leo: Hello there!\pToday, I woke up to the pleasant\nrustling of leaves in the wind. This\lplace is so relaxing!\p$"
 gBwText_466_11:
 	.string "Recently, I've been feeling a certain...\nHm, I don't know...\l...Maybe I'm craving the city lights.$"
 gBwText_466_12:
 	.string "Guess what?\nCheck this out!\pA Pidgey was eating food\nin the grass right over there!$"
 gBwText_466_13:
-	.string "Silvia: Why, hello!\pIsn't this place sublime?\nThe air is so fresh. It's all so tranquil.\pI'm Silvia. I'm from the Black City\n{STR_VAR_1} visited.\lIt's a pleasure to meet you!$"
+	.string "Silvia: Why, hello!\pIsn't this place sublime?\nThe air is so fresh. It's all so tranquil.\pI'm Silvia. I'm from the Black City\n{STR_VAR_1} visited.\lIt's a pleasure to meet you!\p$"
 gBwText_466_14:
-	.string "Silvia: Even if I take off my glasses,\nI'll know exactly where I am.\pWhat tells me is the lush greenery\nall around.$"
+	.string "Silvia: Even if I take off my glasses,\nI'll know exactly where I am.\pWhat tells me is the lush greenery\nall around.\p$"
 gBwText_466_15:
 	.string "You know, the time I spend here is\nlovely, but something's missing...\pThat's how I feel.$"
 gBwText_466_16:
 	.string "If my triple-strength glasses don't\nlie, I met a little Wurmple-kins in a spot\ljust ahead of here!\pThis is a special place... So serene!$"
 gBwText_466_17:
-	.string "Dave: 'Sup! Call me Dave!\pI used to mix it up a lot with\n{STR_VAR_1} in Black City!\pNice meetin' ya!\pI feel like this place is bold enough to\ntake in a tough guy like me!$"
+	.string "Dave: 'Sup! Call me Dave!\pI used to mix it up a lot with\n{STR_VAR_1} in Black City!\pNice meetin' ya!\pI feel like this place is bold enough to\ntake in a tough guy like me!\p$"
 gBwText_466_18:
-	.string "Dave: 'Sup!\nI've got it goin' on today!\pListen up! I'm gonna spread the word\nabout all the awesome things about\lnature! With a fierceness!$"
+	.string "Dave: 'Sup!\nI've got it goin' on today!\pListen up! I'm gonna spread the word\nabout all the awesome things about\lnature! With a fierceness!\p$"
 gBwText_466_19:
 	.string "What can I say?\nWhite Forest is too dull.\pIt doesn't have enough hustle and\nbustle to keep a guy like me interested.$"
 gBwText_466_20:
 	.string "Aaaaaaaeeeeeeeek!\nIs that a Gastly over there?\pOh, whew. It's just your shadow.\nBut I have seen a Gastly recently.$"
 gBwText_466_21:
-	.string "Britney: I'm {STR_VAR_1}'s friend\nBritney.\pI'm used to living on the edge\nin Black City!$"
+	.string "Britney: I'm {STR_VAR_1}'s friend\nBritney.\pI'm used to living on the edge\nin Black City!\p$"
 gBwText_466_22:
-	.string "Britney: We're up to our ears in nature\nhere. It sure winds you down.\pCouldn't be more different from\nthe freewheelin' life in Black City!$"
+	.string "Britney: We're up to our ears in nature\nhere. It sure winds you down.\pCouldn't be more different from\nthe freewheelin' life in Black City!\p$"
 gBwText_466_23:
 	.string "Hmm.\pNow that I've started to think about\nit, I miss being wild and free in Black\lCity.$"
 gBwText_466_24:
 	.string "Are you searching for Hoppip? No\nproblem! I saw one! Run through the tall\lgrass and catch it!$"
 gBwText_466_25:
-	.string "Robbie: I'm Robbie from Black City,\nwhere {STR_VAR_1} passed through!\lNice to meet you!\pYou know what? I'd never imagined\na place like this really existed.\pIt's nothing but green as far as\nthe eye can see! I'm shocked!$"
+	.string "Robbie: I'm Robbie from Black City,\nwhere {STR_VAR_1} passed through!\lNice to meet you!\pYou know what? I'd never imagined\na place like this really existed.\pIt's nothing but green as far as\nthe eye can see! I'm shocked!\p$"
 gBwText_466_26:
-	.string "Robbie: I was in Black City because I'm\nfascinated by architecture, but being\lin a forest is pretty nice, too!$"
+	.string "Robbie: I was in Black City because I'm\nfascinated by architecture, but being\lin a forest is pretty nice, too!\p$"
 gBwText_466_27:
 	.string "Ohhhhhhh, am I bored! So bored!\nI want to go back to Black City!$"
 gBwText_466_28:
 	.string "Oh! You'll never guess!\pElekid! I saw an Elekid\nrunning off that way!\pMaybe I should chase it!$"
 gBwText_466_29:
-	.string "Miki: Hello!\nMy name's Miki! Nice to meet you!\pI battled {STR_VAR_1} in Black City!\nSuper tough!$"
+	.string "Miki: Hello!\nMy name's Miki! Nice to meet you!\pI battled {STR_VAR_1} in Black City!\nSuper tough!\p$"
 gBwText_466_30:
-	.string "Miki: Ahhh, mmm... This place is soothing.\nI read somewhere that the scent of\ltrees and grass makes you feel calm, in\lan aromatherapy kind of way. This place\lseems to have the same effect!$"
+	.string "Miki: Ahhh, mmm... This place is soothing.\nI read somewhere that the scent of\ltrees and grass makes you feel calm, in\lan aromatherapy kind of way. This place\lseems to have the same effect!\p$"
 gBwText_466_31:
 	.string "Gosh. Maybe I've become too calm...\n'Cause I'm bored now!\pBut that's worth feeling, too,\nfrom time to time.$"
 gBwText_466_32:
 	.string "Wait, what?\nA Togepi just ran behind you right now!$"
 gBwText_466_33:
-	.string "Ryder: Take a deep breath!\nThe air here is so pure and wonderful!\pI'm Ryder. I'm from the Black City,\nwhere {STR_VAR_1} visited. Good to meet\lyou.$"
+	.string "Ryder: Take a deep breath!\nThe air here is so pure and wonderful!\pI'm Ryder. I'm from the Black City,\nwhere {STR_VAR_1} visited. Good to meet\lyou.\p$"
 gBwText_466_34:
-	.string "Ryder: Hyah! Hyah! Hyah!\pWhen the air is this fresh,\nit gives you extra power for training!\pBut it is a bit of a problem not to have\na sparring partner!$"
+	.string "Ryder: Hyah! Hyah! Hyah!\pWhen the air is this fresh,\nit gives you extra power for training!\pBut it is a bit of a problem not to have\na sparring partner!\p$"
 gBwText_466_35:
 	.string "Hyah... Hyah? Hyah?\pI've been having trouble lately\ngetting into my training...\pMaybe Black City suits me better...$"
 gBwText_466_36:
 	.string "When I was practicing forehand strikes\nwith my Pokémon, a Machop was watching\lus in envy. Why don't you go look for\lit?$"
 gBwText_466_37:
-	.string "Karenna: I got here from Black City\nas fast as I could!\pI'm impressed by how {STR_VAR_1}\nfights, and I know I still have a long\lway to go!$"
+	.string "Karenna: I got here from Black City\nas fast as I could!\pI'm impressed by how {STR_VAR_1}\nfights, and I know I still have a long\lway to go!\p$"
 gBwText_466_38:
-	.string "Karenna: Keep going! Yeah!\nMy Pokémon and I are running!$"
+	.string "Karenna: Keep going! Yeah!\nMy Pokémon and I are running!\p$"
 gBwText_466_39:
 	.string "Phew... I'm tired of running!\pTime for another battle!\nFor that, back to Black City!$"
 gBwText_466_40:
 	.string "Oh. Are you going to run with me?\pI just saw a wild Slakoth.\nIf we go running, maybe you'll meet it.$"
 gBwText_466_41:
-	.string "Doug: Hello, hello! I'm Doug!!\nI came from Black City.\lI'm an acquaintance of {STR_VAR_1}.\pNow, there's someone who has furious\nPokémon battles!$"
+	.string "Doug: Hello, hello! I'm Doug!!\nI came from Black City.\lI'm an acquaintance of {STR_VAR_1}.\pNow, there's someone who has furious\nPokémon battles!\p$"
 gBwText_466_42:
-	.string "Doug: When I'm surrounded\nby nature, I work!\lIt's coming along pretty well!$"
+	.string "Doug: When I'm surrounded\nby nature, I work!\lIt's coming along pretty well!\p$"
 gBwText_466_43:
 	.string "So, I've had a lot of fresh air,\nand I think I'm well refreshed!\pI have a lot of other work to do,\nso I want to go to Black City.$"
 gBwText_466_44:
 	.string "Recently, I saw a Shinx in this area!\nYes, just being here refreshes me!$"
 gBwText_466_45:
-	.string "Vincent: Hey, how are you?\pIn Black City, I was {STR_VAR_1}'s\nsparring partner.\pNot too bad of a Trainer, I'd say,\nbut not as strong as I am.$"
+	.string "Vincent: Hey, how are you?\pIn Black City, I was {STR_VAR_1}'s\nsparring partner.\pNot too bad of a Trainer, I'd say,\nbut not as strong as I am.\p$"
 gBwText_466_46:
-	.string "Vincent: The vastness of nature\nspices up my life!\pYeah, I really have taken a liking to\nthis place.$"
+	.string "Vincent: The vastness of nature\nspices up my life!\pYeah, I really have taken a liking to\nthis place.\p$"
 gBwText_466_47:
 	.string "Well, you know, I was born and raised in\nthe city, so maybe I should go home\lsoon.$"
 gBwText_466_48:
 	.string "Recently a Magby was staring at me from\nover there!\pIt ran as soon as our gazes met.\nIf it likes me, it should let me know!$"
 gBwText_466_49:
-	.string "Marie: The oxygen is so rich!\nJust like {STR_VAR_1} said!\pIn a place like this, I'm sure I can\nfocus and write my paper!$"
+	.string "Marie: The oxygen is so rich!\nJust like {STR_VAR_1} said!\pIn a place like this, I'm sure I can\nfocus and write my paper!\p$"
 gBwText_466_50:
-	.string "Marie: Fresh air and a good paper...\nOnce I write it, I'll present it in\lBlack City!$"
+	.string "Marie: Fresh air and a good paper...\nOnce I write it, I'll present it in\lBlack City!\p$"
 gBwText_466_51:
 	.string "I'm good and refreshed, so I\nwant to go back to Black City.$"
 gBwText_466_52:
 	.string "A few seconds ago, when I was doing\nsome deep-breathing exercises, I saw a\lMagnemite imitating me! It made me\llaugh.$"
 gBwText_466_53:
-	.string "Lena: {STR_VAR_1}...?\nSorry. You look like someone I know...\pA person I met in Black City and had a\nPokémon battle with...$"
+	.string "Lena: {STR_VAR_1}...?\nSorry. You look like someone I know...\pA person I met in Black City and had a\nPokémon battle with...\p$"
 gBwText_466_54:
-	.string "Lena: The plants grow thick and green\nwith the blessing of the soil. I want to\lbe thankful for this as I walk.$"
+	.string "Lena: The plants grow thick and green\nwith the blessing of the soil. I want to\lbe thankful for this as I walk.\p$"
 gBwText_466_55:
 	.string "People are drawn to man-made things.\nI miss Black City...$"
 gBwText_466_56:
 	.string "It's so peaceful here. I love listening\nto the Grass-type Pokémon breathing\land the bird Pokémon chirping...\pDid you notice? A Ralts just ran past\nright behind you.$"
 gBwText_466_57:
-	.string "Carlos: Oh! Hello!\nThere is so much to see here!\pI just came from Black City, where I met\na Trainer named {STR_VAR_1}\lwho was very strong. It was fun!$"
+	.string "Carlos: Oh! Hello!\nThere is so much to see here!\pI just came from Black City, where I met\na Trainer named {STR_VAR_1}\lwho was very strong. It was fun!\p$"
 gBwText_466_58:
-	.string "Carlos: Oh! Hello!\pI've traveled in many places, but\nplaces this close to nature are very\lrare!$"
+	.string "Carlos: Oh! Hello!\pI've traveled in many places, but\nplaces this close to nature are very\lrare!\p$"
 gBwText_466_59:
 	.string "But, hmmm... I think it's about time\nto head somewhere else.$"
 gBwText_466_60:
 	.string "Starly!\pStarly was just there!\nWhy don't you go look for it?$"
 gBwText_466_61:
-	.string "Molly: So this is White Forest!\nIt's very different from Black City!\pHey, do you know a Trainer named\n{STR_VAR_1} who is really strong?$"
+	.string "Molly: So this is White Forest!\nIt's very different from Black City!\pHey, do you know a Trainer named\n{STR_VAR_1} who is really strong?\p$"
 gBwText_466_62:
-	.string "Molly: I've been traveling, and I've\nseen a lot of places, but I have never\lseen a place this pretty before!$"
+	.string "Molly: I've been traveling, and I've\nseen a lot of places, but I have never\lseen a place this pretty before!\p$"
 gBwText_466_63:
 	.string "This is a pretty place, but maybe\na little boring...$"
 gBwText_466_64:
 	.string "Oh, that's right! An Azurill was running\nhappily toward the grass!\pMaybe I should run with the Pokémon\nin the grass!$"
 gBwText_466_65:
-	.string "Frederic: {STR_VAR_1}?!\p...Oh! My mistake!\pI'm very frustrated at losing our\nPokémon battle, so I want a rematch\lthe next time I see that Trainer.$"
+	.string "Frederic: {STR_VAR_1}?!\p...Oh! My mistake!\pI'm very frustrated at losing our\nPokémon battle, so I want a rematch\lthe next time I see that Trainer.\p$"
 gBwText_466_66:
-	.string "Frederic: Oh... Have a look at this!\nMy Pokémon is so happy!\pPokémon love nature, but...\nI'm the complete opposite!$"
+	.string "Frederic: Oh... Have a look at this!\nMy Pokémon is so happy!\pPokémon love nature, but...\nI'm the complete opposite!\p$"
 gBwText_466_67:
 	.string "Well, my Pokémon is having fun, but\nI'm starving for some excitement.$"
 gBwText_466_68:
 	.string "Just a second ago, my Pokémon was\nplaying with a wild Budew.\pIt ran away when it saw me, but\nit really looked like it was having fun!$"
 gBwText_466_69:
-	.string "Lynette: How are you?\pI was in Black City, and I got to battle\n{STR_VAR_1}, who was really strong!\pIt was wonderful.$"
+	.string "Lynette: How are you?\pI was in Black City, and I got to battle\n{STR_VAR_1}, who was really strong!\pIt was wonderful.\p$"
 gBwText_466_70:
-	.string "Lynette: This environment with\nnothing but nature is nice, too.\lIt's soothing.$"
+	.string "Lynette: This environment with\nnothing but nature is nice, too.\lIt's soothing.\p$"
 gBwText_466_71:
 	.string "But I'm a little tired of being out in\nthe countryside.\pI want to spend time in a place where\nthere is more stuff.$"
 gBwText_466_72:
 	.string "I saw an Oddish today!\pI haven't really seen one before,\nso I was fascinated!$"
 gBwText_466_73:
-	.string "Pierce: Until recently, I was in\nBlack City. I also battled with\l{STR_VAR_1} there.\pI suspect {STR_VAR_1} likes White\nForest more than you might suspect.$"
+	.string "Pierce: Until recently, I was in\nBlack City. I also battled with\l{STR_VAR_1} there.\pI suspect {STR_VAR_1} likes White\nForest more than you might suspect.\p$"
 gBwText_466_74:
-	.string "Pierce: Living simply among\nnature and enjoying your own life...\pI think that is not a bad way to live.$"
+	.string "Pierce: Living simply among\nnature and enjoying your own life...\pI think that is not a bad way to live.\p$"
 gBwText_466_75:
 	.string "Hmmm...\pBut I might be getting tired of\nthe slow life...$"
 gBwText_466_76:
 	.string "Today, I saw a Mareep!\pThat's something you could\nonly see in White Forest!$"
 gBwText_466_77:
-	.string "Gene: Nature is great! But I remember\nBlack City sometimes.\pMy battle with {STR_VAR_1} is an\nimportant memory!$"
+	.string "Gene: Nature is great! But I remember\nBlack City sometimes.\pMy battle with {STR_VAR_1} is an\nimportant memory!\p$"
 gBwText_466_78:
-	.string "Gene: My hobby is meeting Pokémon\nin their natural habitat!$"
+	.string "Gene: My hobby is meeting Pokémon\nin their natural habitat!\p$"
 gBwText_466_79:
 	.string "But recently, I've been thinking I want\nto test the strength of the Pokémon\lI've met.$"
 gBwText_466_80:
 	.string "I met an Aron today! It was really\nlucky!\pWhite Forest definitely fits me\nlike a glove!$"
 gBwText_466_81:
-	.string "Piper: The natural surroundings here\nare very comfortable.\pUntil recently, I was in Black City, and\n{STR_VAR_1}'s battling style was\lfairly efficient.$"
+	.string "Piper: The natural surroundings here\nare very comfortable.\pUntil recently, I was in Black City, and\n{STR_VAR_1}'s battling style was\lfairly efficient.\p$"
 gBwText_466_82:
-	.string "Piper: Leisurely time passed together\nwith Pokémon...\lThings like that are important.$"
+	.string "Piper: Leisurely time passed together\nwith Pokémon...\lThings like that are important.\p$"
 gBwText_466_83:
 	.string "But recently, for some reason, leisurely\npassing time like this makes me feel\la little impatient.$"
 gBwText_466_84:
 	.string "I spent today with a Bellsprout!\nIt was a precious experience!$"
 gBwText_466_85:
-	.string "Miho: Pokémon in White Forest\nare so adorable!\pBut {STR_VAR_1}, who I met in\nBlack City, was pretty cute too!$"
+	.string "Miho: Pokémon in White Forest\nare so adorable!\pBut {STR_VAR_1}, who I met in\nBlack City, was pretty cute too!\p$"
 gBwText_466_86:
-	.string "Miho: Pokémon and this expansive\nnature!\pEveryone is in their natural state,\nand I think it's wonderful!$"
+	.string "Miho: Pokémon and this expansive\nnature!\pEveryone is in their natural state,\nand I think it's wonderful!\p$"
 gBwText_466_87:
 	.string "But I might need a little more\nthan just nature.\lI have to find more things I want to do!$"
 gBwText_466_88:
 	.string "In nature, Seedot and people can\nbecome friends... That sure is a\lwonderful thing, isn't it?$"
 gBwText_466_89:
-	.string "Shane: Everyone is very honest\nin White Forest.\pI wonder if {STR_VAR_1}, who I just met\nin Black City, will like White Forest more\lthan you might expect.$"
+	.string "Shane: Everyone is very honest\nin White Forest.\pI wonder if {STR_VAR_1}, who I just met\nin Black City, will like White Forest more\lthan you might expect.\p$"
 gBwText_466_90:
-	.string "Shane: Here both Pokémon and\npeople can just be themselves.$"
+	.string "Shane: Here both Pokémon and\npeople can just be themselves.\p$"
 gBwText_466_91:
 	.string "But I'm worried about how this\nmore honest me will be seen.$"
 gBwText_466_92:
 	.string "I just saw a Rhyhorn over there!\nA Rhyhorn in its natural state... Wow!$"
 gBwText_466_93:
-	.string "Ralph: In White Forest, it's fun how\npeople and Pokémon can deal with\lone another directly.\pBefore, in Black City, I battled\n{STR_VAR_1}, and we were able to show\leach other how we felt!\pThat was fun, too!$"
+	.string "Ralph: In White Forest, it's fun how\npeople and Pokémon can deal with\lone another directly.\pBefore, in Black City, I battled\n{STR_VAR_1}, and we were able to show\leach other how we felt!\pThat was fun, too!\p$"
 gBwText_466_94:
-	.string "Ralph: I want Pokémon and people to be\nable to face each other directly and\lunderstand one another.$"
+	.string "Ralph: I want Pokémon and people to be\nable to face each other directly and\lunderstand one another.\p$"
 gBwText_466_95:
 	.string "But I also think I want to promptly\nbe able to show people how I feel!$"
 gBwText_466_96:
 	.string "I met a Lotad over there today!\pWe communicated our feelings to each\nother, and I'm still awed by the memory.$"
 gBwText_466_97:
-	.string "Eliza: A lifestyle where you encounter\nnature is fulfilling.\pBut when I had a Pokémon battle with\n{STR_VAR_1} in Black City, something\labout that made me feel fulfilled, too.$"
+	.string "Eliza: A lifestyle where you encounter\nnature is fulfilling.\pBut when I had a Pokémon battle with\n{STR_VAR_1} in Black City, something\labout that made me feel fulfilled, too.\p$"
 gBwText_466_98:
-	.string "Eliza: When you encounter nature,\nyour heart becomes that much richer.$"
+	.string "Eliza: When you encounter nature,\nyour heart becomes that much richer.\p$"
 gBwText_466_99:
 	.string "But...\pJust looking at nature doesn't fulfill\nyour spirit.\pThat's what I've been thinking\nrecently.$"
 gBwText_466_100:
 	.string "I saw a Trapinch, and it made\nmy heart happy.$"
 gBwText_466_101:
-	.string "Collin: My success story begins here!\pIn Black City, I had a rival named\n{STR_VAR_1}, but I don't have one here!\pI'm going to make a fortune!$"
+	.string "Collin: My success story begins here!\pIn Black City, I had a rival named\n{STR_VAR_1}, but I don't have one here!\pI'm going to make a fortune!\p$"
 gBwText_466_102:
-	.string "Collin: I like how everyone here looks\nso happy!\pI want to make them even happier with\nmy business!$"
+	.string "Collin: I like how everyone here looks\nso happy!\pI want to make them even happier with\nmy business!\p$"
 gBwText_466_103:
 	.string "Business opportunities don't just come\nrolling at you so easily.\pAhh... I feel like Black City may be a\nbetter fit for me...$"
 gBwText_466_104:
 	.string "Successful people are always looking\nup!\pSo I was looking up while I was walking,\nand I accidentally walked into an Abra.\lSorry, Abra!$"
 gBwText_466_105:
-	.string "Ken: I feel that I've grown as a Trainer\nwho can look at Pokémon with a\lbroad mindset.\pI wonder how {STR_VAR_1}, who I met in\nBlack City, is doing these days.$"
+	.string "Ken: I feel that I've grown as a Trainer\nwho can look at Pokémon with a\lbroad mindset.\pI wonder how {STR_VAR_1}, who I met in\nBlack City, is doing these days.\p$"
 gBwText_466_106:
-	.string "Ken: Studying many different Pokémon\nand gaining a lot of far-reaching\lknowledge widens your world.$"
+	.string "Ken: Studying many different Pokémon\nand gaining a lot of far-reaching\lknowledge widens your world.\p$"
 gBwText_466_107:
 	.string "But now I'm thinking I'd rather think\nabout just one thing very deeply.$"
 gBwText_466_108:
 	.string "When you have a broad mindset, you\nnotice things about nature and\lyourself and about yourself and\lPokémon.\pI thought that when I saw a Nidoran?\nover there recently.$"
 gBwText_466_109:
-	.string "Jacques: When you see how many\ndifferent Pokémon there are in the\lworld, you understand there are lots of\ldifferent answers to problems, too.\pWhen I met {STR_VAR_1} in Black City, I\nfelt that Trainer's way of thinking was\lone of those answers.$"
+	.string "Jacques: When you see how many\ndifferent Pokémon there are in the\lworld, you understand there are lots of\ldifferent answers to problems, too.\pWhen I met {STR_VAR_1} in Black City, I\nfelt that Trainer's way of thinking was\lone of those answers.\p$"
 gBwText_466_110:
-	.string "Jacques: Several different answers\nexist for each problem.\pWatching different Pokémon makes me\nfeel that way.$"
+	.string "Jacques: Several different answers\nexist for each problem.\pWatching different Pokémon makes me\nfeel that way.\p$"
 gBwText_466_111:
 	.string "But I want to study something\nwith a more clear, definite answer...$"
 gBwText_466_112:
 	.string "A variety of Pokémon,\na variety of answers.\lAll of them equally valid.\pI thought that when I saw a\nNidoran? over there recently.$"
 gBwText_466_113:
-	.string "Rosa: Here, you can feel growth from\nday to day.\pBefore, in Black City, when I battled\n{STR_VAR_1}, I thought I hadn't grown\lat all.$"
+	.string "Rosa: Here, you can feel growth from\nday to day.\pBefore, in Black City, when I battled\n{STR_VAR_1}, I thought I hadn't grown\lat all.\p$"
 gBwText_466_114:
-	.string "Rosa: Watching the growth of nature\nlets you feel some kind of growth every\lday.$"
+	.string "Rosa: Watching the growth of nature\nlets you feel some kind of growth every\lday.\p$"
 gBwText_466_115:
 	.string "Well, that may be true, but just\nwatching nature gets boring sometimes.\pI don't have anything to do.$"
 gBwText_466_116:
 	.string "Every day of being alive means many\nsmall changes that give the day\lmeaning.\pI thought that when I saw\na Whismur recently.$"
 gBwText_466_117:
-	.string "Herman: I've settled in here now, but\nbefore, when I lived in Black City...\pPokémon battles with {STR_VAR_1}\nsure were fun!$"
+	.string "Herman: I've settled in here now, but\nbefore, when I lived in Black City...\pPokémon battles with {STR_VAR_1}\nsure were fun!\p$"
 gBwText_466_118:
-	.string "Herman: Living here, surrounded by\nnature, is very calming.$"
+	.string "Herman: Living here, surrounded by\nnature, is very calming.\p$"
 gBwText_466_119:
 	.string "But it's not like me to stay\nin one place forever.$"
 gBwText_466_120:
 	.string "Oh yeah... I just saw a Porygon!\pSo strange to see one here... It must\nhave taken a liking to the forest.\pI want to live the slow life here, too!$"
 gBwText_466_121:
-	.string "Emi: Right now, I'm on a leisurely\njourney, but before that, I had a goal:\lto win against {STR_VAR_1} in Black\lCity.$"
+	.string "Emi: Right now, I'm on a leisurely\njourney, but before that, I had a goal:\lto win against {STR_VAR_1} in Black\lCity.\p$"
 gBwText_466_122:
-	.string "Emi: It's fun to travel as you like, with\nno particular goal in mind.$"
+	.string "Emi: It's fun to travel as you like, with\nno particular goal in mind.\p$"
 gBwText_466_123:
 	.string "But maybe it's better to have at least\nsome idea of where you're going?$"
 gBwText_466_124:
 	.string "In my travels through this forest, I\nmet a Happiny! I was so happy!$"
 gBwText_466_125:
-	.string "Grace: The beauty of the Pokémon\nbattle I had with {STR_VAR_1} in Black\lCity can stand up to the beauty of\lnature!$"
+	.string "Grace: The beauty of the Pokémon\nbattle I had with {STR_VAR_1} in Black\lCity can stand up to the beauty of\lnature!\p$"
 gBwText_466_126:
-	.string "Grace: The beauty created by nature...\nIts grandness exceeds human\limagination.$"
+	.string "Grace: The beauty created by nature...\nIts grandness exceeds human\limagination.\p$"
 gBwText_466_127:
 	.string "The beauty I want to see right now is\nthe artistry of human hands. I can't\lsatisfy that craving here.$"
 gBwText_466_128:
@@ -29042,17 +29042,17 @@ gBwTextTable_467:
 gBwTextCount_467:
 	.4byte 1
 gBwText_468_0:
-	.string "Ho! Hoo!\nWelcome to White Forest!\pIn White Forest, people live in harmony\nwith nature and with Pokémon.\pPlease listen to the voice of the\nforest.\pIt's saying “Bienvenue!“\nHo! Hoo! Hoo!$"
+	.string "Ho! Hoo!\nWelcome to White Forest!\pIn White Forest, people live in harmony\nwith nature and with Pokémon.\pPlease listen to the voice of the\nforest.\pIt's saying “Bienvenue!“\nHo! Hoo! Hoo!\p$"
 gBwText_468_1:
-	.string "I do research into the Pokémon\nthat live in this forest.\pIn theory, you should find {STR_VAR_1}\nliving in this forest.$"
+	.string "I do research into the Pokémon\nthat live in this forest.\pIn theory, you should find {STR_VAR_1}\nliving in this forest.\p$"
 gBwText_468_2:
-	.string "Hoo!\nThat's {STR_VAR_1}!\pSo it lives in this forest, too!$"
+	.string "Hoo!\nThat's {STR_VAR_1}!\pSo it lives in this forest, too!\p$"
 gBwText_468_3:
-	.string "What's more, you caught it today!\nHo hoo!\pThis means there are {STR_VAR_1}\nin White Forest.\pFor you, my skilled Pokémon catcher--\nthis small trifle. Hoo!$"
+	.string "What's more, you caught it today!\nHo hoo!\pThis means there are {STR_VAR_1}\nin White Forest.\pFor you, my skilled Pokémon catcher--\nthis small trifle. Hoo!\p$"
 gBwText_468_4:
 	.string "If you return here tomorrow, I'm sure\nthe forest will say “Bienvenue“ again!$"
 gBwText_468_5:
-	.string "Thank you very much for today.\nSee you again tomorrow!\pThe forest is murmuring, “À très vite!“$"
+	.string "Thank you very much for today.\nSee you again tomorrow!\pThe forest is murmuring, “À très vite!“\p$"
 gBwText_468_6:
 	.string "I'm researching the Pokémon\nthat live in this forest. Hoo!\pBut there haven't been any Pokémon\nrecently, and the forest is forlorn.$"
 gBwText_468_7:
@@ -29117,163 +29117,163 @@ gBwTextTable_468:
 gBwTextCount_468:
 	.4byte 23
 gBwText_469_0:
-	.string "Have you noticed it's been getting\nwarmer out lately? It's really nice.\pHey, want to hang out for a while? If\nyou have time, we could have a battle.\pSound good?$"
+	.string "Have you noticed it's been getting\nwarmer out lately? It's really nice.\pHey, want to hang out for a while? If\nyou have time, we could have a battle.\pSound good?\p$"
 gBwText_469_1:
-	.string "All right! Lucky me, meeting\na cool dude like you here.\pLet's battle right now!$"
+	.string "All right! Lucky me, meeting\na cool dude like you here.\pLet's battle right now!\p$"
 gBwText_469_2:
 	.string "Eep, my bad.\nI shouldn't have sprung that on you.\pSorry! Forget I asked!$"
 gBwText_469_3:
-	.string "Wow! {STR_VAR_1},\nyou are so good at Pokémon battles!\pI want to ask you something else...\nWill you ride the Ferris wheel with me?\pI bet I get just as nervous asking a\nguy as a guy would asking a girl...\pYou're OK with that, right? Good!\nC'mon!$"
+	.string "Wow! {STR_VAR_1},\nyou are so good at Pokémon battles!\pI want to ask you something else...\nWill you ride the Ferris wheel with me?\pI bet I get just as nervous asking a\nguy as a guy would asking a girl...\pYou're OK with that, right? Good!\nC'mon!\p$"
 gBwText_469_4:
 	.string "Woo, that was fun! I've been wanting to\nride this Ferris wheel for a long time.\pBut you have to have two people,\nand I worried that if I went with my\lfriend, she'd see how scared I was.\lEmbarrassing!\pThen you came along!\nHow lucky is that?\pOK, I'm still scared of heights, but...\nWith you, it was a little bit easier.\pUm... Want to ride it again?$"
 gBwText_469_5:
 	.string "Hi, {STR_VAR_1}! How are you?\nWant to hang out for a little while?\pWe could have a Pokémon battle\nand ride the Ferris wheel together!\pThis time, I kinda think\nI won't get scared!$"
 gBwText_469_6:
-	.string "Hee hee hee. Awesome!\p{STR_VAR_1}, let's have a\nPokémon battle right now!$"
+	.string "Hee hee hee. Awesome!\p{STR_VAR_1}, let's have a\nPokémon battle right now!\p$"
 gBwText_469_7:
 	.string "Oh. Oh well, that's how it goes.\nYou do look kinda busy, {STR_VAR_1}.$"
 gBwText_469_8:
-	.string "Boy oh boy! {STR_VAR_1},\nyou are so good at Pokémon battles.\pNo matter what I tried, it was all you!\nI'm done with Pokémon battles.\pSo, shall we...ride the Ferris wheel? Eep,\ndon't give me that look! I'll be fine!\lI'm calm, cool, and collected. Going to\lbe absolutely fine this time!\pUh-huh...$"
+	.string "Boy oh boy! {STR_VAR_1},\nyou are so good at Pokémon battles.\pNo matter what I tried, it was all you!\nI'm done with Pokémon battles.\pSo, shall we...ride the Ferris wheel? Eep,\ndon't give me that look! I'll be fine!\lI'm calm, cool, and collected. Going to\lbe absolutely fine this time!\pUh-huh...\p$"
 gBwText_469_9:
 	.string "Aww... That was scary again.\pBut, you know, {STR_VAR_1}, when I'm\nwith you, I can almost enjoy being\lscared.\pIt's like you make it safe anyway.\nHa ha, maybe I'm weird.\pI like hanging out with you, {STR_VAR_1}.\nI'm looking forward to seeing you\lagain!$"
 gBwText_469_10:
 	.string "It sure is getting nice out.\nThe warmer it gets, the sleepier I feel!\pOh, hey, do you have a minute?\pI want to ride the Ferris wheel, but it's\ntwo at a time, so I can't go by myself.\pYou don't mind riding with me, do you?\pI don't have anything to give you in\nexchange, but I've got a great\lPokémon I've been raising, so we\lcould at least have an awesome battle.$"
 gBwText_469_11:
-	.string "You serious? Aww, thanks!\nYou're awesome!\pLet me introduce my Pokémon. It rocks!$"
+	.string "You serious? Aww, thanks!\nYou're awesome!\pLet me introduce my Pokémon. It rocks!\p$"
 gBwText_469_12:
 	.string "OK... Sorry to have bothered you.\nI'll find somebody who's not in a rush.\pHave a good one!$"
 gBwText_469_13:
-	.string "Er, {STR_VAR_1}? Did I get that right?\pYou rocked the house!\pI know I might not look it, but among\nmy crowd, I've never lost a battle!\pHere I was thinking you're just cute,\nand then, seriously, you ruled the\lbattle!\pThat's even cooler! Right! Let's go and\nride the Ferris wheel!$"
+	.string "Er, {STR_VAR_1}? Did I get that right?\pYou rocked the house!\pI know I might not look it, but among\nmy crowd, I've never lost a battle!\pHere I was thinking you're just cute,\nand then, seriously, you ruled the\lbattle!\pThat's even cooler! Right! Let's go and\nride the Ferris wheel!\p$"
 gBwText_469_14:
 	.string "Wh-what?\pWhy are you asking if something's\nwrong?\pI'm OK! I'm OK!\nIt's all...good.\pAnyway, thanks, {STR_VAR_1}. I figured\nthe Ferris wheel was kid stuff.\pThe view was great...\nGave me the shivers...\pI guess this ride is not too bad\nonce in a while.\pIn fact, let's ride it again sometime!\nSee ya, {STR_VAR_1}!$"
 gBwText_469_15:
 	.string "Oh, hi, {STR_VAR_1}!\nW-wanna hang out...maybe...\pFeel like...having a Pokémon battle...and\nriding the Ferris wheel?$"
 gBwText_469_16:
-	.string "Did you say y-yes? Seriously!\nCool!\pI knew you were awesome\nthe minute I saw you!\pReady to battle? Let's go!$"
+	.string "Did you say y-yes? Seriously!\nCool!\pI knew you were awesome\nthe minute I saw you!\pReady to battle? Let's go!\p$"
 gBwText_469_17:
 	.string "Oh...\nSorry.\pWell, when you're free,\ngive me a shout sometime.\lSee ya, {STR_VAR_1}!$"
 gBwText_469_18:
-	.string "Ugh, ugh, ugh. As usual,\nyou showed no mercy on me.\pHave you thought about trying\nto become the Champion?\p{STR_VAR_1}, I think that\ncould be more than a dream for you.\pAnd I'll cheer you all the way!\pYeah. Anyway...\nLet's go and ride the Ferris wheel!$"
+	.string "Ugh, ugh, ugh. As usual,\nyou showed no mercy on me.\pHave you thought about trying\nto become the Champion?\p{STR_VAR_1}, I think that\ncould be more than a dream for you.\pAnd I'll cheer you all the way!\pYeah. Anyway...\nLet's go and ride the Ferris wheel!\p$"
 gBwText_469_19:
 	.string "Hmm-mmmm... Hm, hm, hmm...\pAh, sorry, sorry...\nI was just thinking.\pI feel like... \nWhen I am hanging out with you,\ltime passes sooooo fast.\lI mean, I was thinking...\lHow cruel time can be.\pHa ha, forget I said anything! Thanks\nfor the fun! Let's hang out again!\pBye, {STR_VAR_1}!$"
 gBwText_469_20:
 	.string "Hi, Trainer. Enjoying the summer?\nIt's sure hot today.\pThat's summer for ya.\nWhat? You wanna ride the Ferris wheel?\lIt's for two at a time, so take a friend.\pWhat? You want me to ride it with you?\nSure, I guess. I'll ride with ya...\lBut you gotta win a Pokémon battle!$"
 gBwText_469_21:
-	.string "Sure enough.\pA little battle practice is a good way\nto spend a summer's day.$"
+	.string "Sure enough.\pA little battle practice is a good way\nto spend a summer's day.\p$"
 gBwText_469_22:
 	.string "Oh well. Didn't feel like wasting my time\nriding a Ferris wheel anyway.$"
 gBwText_469_23:
-	.string "Nice job. I'm impressed.\nYou and your Pokémon make a great team.\lThanks, that was fun. See ya!\pWhat?\nThat's not what I promised?\lYou still want to ride the Ferris wheel?\pOK, sure enough, I guess...$"
+	.string "Nice job. I'm impressed.\nYou and your Pokémon make a great team.\lThanks, that was fun. See ya!\pWhat?\nThat's not what I promised?\lYou still want to ride the Ferris wheel?\pOK, sure enough, I guess...\p$"
 gBwText_469_24:
 	.string "It...uh...it was fun...\nYeah, great view...\pWhat? I wasn't looking at the view?\nI was looking at my feet the whole time?\lWhat are you talking about?\pYou think I'm scared of heights?\nNah. That would be lame.\pI hike on mountains way higher than\na silly little Ferris wh-wheel.\pC-catch ya later, Trainer!$"
 gBwText_469_25:
 	.string "Oh. You again.\nSummer's about over, you know.\pTime to put the hiking boots away.\nWait... You want to ride the Ferris wheel\lagain...\pEr...\pI guess...$"
 gBwText_469_26:
-	.string "If you want me to ride the Ferris wheel,\nyou have to win a Pokémon battle first.\pWhat? Don't be ridiculous!\nIt's not an excuse. Why would I need an\lexcuse? No Hiker is scared of heights!$"
+	.string "If you want me to ride the Ferris wheel,\nyou have to win a Pokémon battle first.\pWhat? Don't be ridiculous!\nIt's not an excuse. Why would I need an\lexcuse? No Hiker is scared of heights!\p$"
 gBwText_469_27:
 	.string "Oh, you changed your mind? Ha ha ha.\nWell, don't feel bad if you're scared.\lLots of people are scared of heights.\pNo need to be embarrassed about that.\nMe? Scared? Ya think? Me, a Hiker?\lI'm all that and a slice of pie. Got it?\lGood. S-see ya!$"
 gBwText_469_28:
-	.string "Y'know, kid, I figured you'd have\nPokémon that were strong and tough!\lYou're gonna be a big success!\pYep, that was a fun battle. See ya!\pWha...?\nYou still wanna ride the Ferris wheel?\pEr...\nOK, let's go.\lSigh...$"
+	.string "Y'know, kid, I figured you'd have\nPokémon that were strong and tough!\lYou're gonna be a big success!\pYep, that was a fun battle. See ya!\pWha...?\nYou still wanna ride the Ferris wheel?\pEr...\nOK, let's go.\lSigh...\p$"
 gBwText_469_29:
 	.string "I-it was... It was fun, eh?\nWhat? I what? I fainted?!\lDon't be ridiculous!\pI'm a Hiker!\nI'm not scared of heights.\pThe only reason I was on the floor\nwas because there was gum on my shoe.\pThat's it, kid. I'm out! See ya!$"
 gBwText_469_30:
 	.string "I can't believe how hot it is! Can you?\pSay, are you interested in the Ferris\nwheel? I'm here for the same thing!\pThe Ferris wheel seats two people,\nso, unfortunately, you can't ride alone.\pLet me think. Say, why don't you have\na Pokémon battle with me?\pIf you win the battle,\nI wouldn't mind riding with you.\pWhat do you say? Battle on?$"
 gBwText_469_31:
-	.string "Sure, sure...\pI'm interested in you because you seem\nto be so drawn to the Ferris wheel.\pThat being said, I am an Ace Trainer.\nI won't compromise in battle.$"
+	.string "Sure, sure...\pI'm interested in you because you seem\nto be so drawn to the Ferris wheel.\pThat being said, I am an Ace Trainer.\nI won't compromise in battle.\p$"
 gBwText_469_32:
 	.string "All right. Just as well for you...$"
 gBwText_469_33:
-	.string "Gah. I hate to admit it...\pLosing to you is a complete surprise.\pSigh...\nLooks can be deceiving, so they say...\pFair enough. As I said earlier,\nI'll ride the Ferris wheel with you.\pActually, it's my first Ferris wheel\nride.$"
+	.string "Gah. I hate to admit it...\pLosing to you is a complete surprise.\pSigh...\nLooks can be deceiving, so they say...\pFair enough. As I said earlier,\nI'll ride the Ferris wheel with you.\pActually, it's my first Ferris wheel\nride.\p$"
 gBwText_469_34:
 	.string "I had no idea.\pCall me stupid, but I didn't know\nhow scary altitude could be.\pAnd...now I know.\nThanks to you.\lI mean, thank you.\lThank you for staying calm.\pLet me ask you something...\nLet's keep the whole altitude thing\lbetween you and me.\pAnd then, if you really want to ride the\nFerris wheel again, I'll ride with you.\pBeing an Ace Trainer means finding\na way to conquer my fear.$"
 gBwText_469_35:
 	.string "Ah. H-hi.\pYou're calling me out to ride\nthe Ferris wheel again?\pYou see how I'm acting like it's the\nsimplest thing for me to conquer my\lfear?\pYou can help me out. We'll battle.\pYou win, and I'll ride the Ferris wheel\nwith you again.\pDo you believe in me?$"
 gBwText_469_36:
-	.string "I knew it!\nI knew you would bet on me!\pIf I didn't try to conquer this fear,\nthen I really would be stupid.\lLet's get going!$"
+	.string "I knew it!\nI knew you would bet on me!\pIf I didn't try to conquer this fear,\nthen I really would be stupid.\lLet's get going!\p$"
 gBwText_469_37:
 	.string "I'm letting myself down here.\pThis was a chance for me\nto conquer my weakness...\lto change my attitude about altitude...$"
 gBwText_469_38:
-	.string "My sincerest thanks for calling me out.\nI'd be a fool to hang on to this fear.\pWhen you believe in me,\nI believe in myself and in my ability\lto become a truly fearless Ace Trainer.\pIt's all up to me... Watch it happen!$"
+	.string "My sincerest thanks for calling me out.\nI'd be a fool to hang on to this fear.\pWhen you believe in me,\nI believe in myself and in my ability\lto become a truly fearless Ace Trainer.\pIt's all up to me... Watch it happen!\p$"
 gBwText_469_39:
 	.string "What are you grinning for?\pAm I imagining it, or are you\nlaughing at me?\lNice. Nice... Well, thanks for nothing.\pI am absolutely sure I will probably\nconquer my fear when the time comes.\lBecause I am an Ace Trainer!\pBut for now, I'm out.\nBut if you keep thinking about riding\lthe Ferris wheel with me again, and you\ljust can't help yourself, come find me.$"
 gBwText_469_40:
 	.string "It's autumn already.\nSummer goes by so fast...\pDo you know what I mean?\nSee the Ferris wheel?\pI've ridden it so many times,\nbut now, summer's almost over\land everyone's gone away...\pGone to school, gone on journeys.\nAnd I'm still here, all alone.\pI'd like to ride one more time,\nbut I need a friend to ride with.\pDo me a favor and ride with me?\nIn return,\lI'll do my best in a Pokémon battle.$"
 gBwText_469_41:
-	.string "Aww. Ha ha. Thank you, young man.\nYou have a kind heart.\pWell, let's have a Pokémon battle!\nLook out! I'll show you how it's done!$"
+	.string "Aww. Ha ha. Thank you, young man.\nYou have a kind heart.\pWell, let's have a Pokémon battle!\nLook out! I'll show you how it's done!\p$"
 gBwText_469_42:
 	.string "I see. Pardon me for being so out there.\nI'm sorry for intruding on you,\la stranger...$"
 gBwText_469_43:
-	.string "Whoops... That seemed like an easy win!\nI did my best, though.\pHa ha. Thanks for the lesson!\nIt was fun.\pWell, now...\nReady to ride the Ferris wheel?$"
+	.string "Whoops... That seemed like an easy win!\nI did my best, though.\pHa ha. Thanks for the lesson!\nIt was fun.\pWell, now...\nReady to ride the Ferris wheel?\p$"
 gBwText_469_44:
 	.string "Boo-hoo...\nThis view reminds me of so many things...\pSniff... Oh... I'm fine, I'm fine...\pOh...\nI don't even know your name.\pWell, do you mind my asking...?\nYour name is {STR_VAR_1}... Nice name.\pI'll be around here for a while.\nIf you don't mind, I'd be happy if you\lrode the Ferris wheel with me again.$"
 gBwText_469_45:
 	.string "Oh, it's you. Hi.\nHow have you been?\pAre you here to ride the Ferris wheel?\nI'd love to go again...\pWe could have another Pokémon battle...$"
 gBwText_469_46:
-	.string "I'm so glad... Thank you...\nYour kindness really lifts my spirits.\pI know you're probably on your way\nsomewhere. Everyone's always busy.\p{STR_VAR_1}, ready for my best battle?\nLet's see how it goes this time!$"
+	.string "I'm so glad... Thank you...\nYour kindness really lifts my spirits.\pI know you're probably on your way\nsomewhere. Everyone's always busy.\p{STR_VAR_1}, ready for my best battle?\nLet's see how it goes this time!\p$"
 gBwText_469_47:
 	.string "Whoops, I thought you looked too busy.\pSorry to have stopped you.\nSee you...$"
 gBwText_469_48:
-	.string "Oh, my. {STR_VAR_1},\nyou are really good at Pokémon battles.\pA battle with me is not\nchallenging enough, is it?\pBut you've been kind enough to battle\nwith me anyway.\lI wish I had a...a little brother like you.\pSorry, I'm just thinking out loud.\pCome on, let's ride the Ferris wheel\nagain! I can't wait!$"
+	.string "Oh, my. {STR_VAR_1},\nyou are really good at Pokémon battles.\pA battle with me is not\nchallenging enough, is it?\pBut you've been kind enough to battle\nwith me anyway.\lI wish I had a...a little brother like you.\pSorry, I'm just thinking out loud.\pCome on, let's ride the Ferris wheel\nagain! I can't wait!\p$"
 gBwText_469_49:
 	.string "Boo-hoo... {STR_VAR_1},\nyour kindness has meant a lot to me.\pI don't know why I'm telling you this,\nbut I wish I had a little brother like\lyou.\p{STR_VAR_1}, I feel so alone these days.\nThanks for spending time with me.\pI don't know if I'll see you again...\nI hope so, {STR_VAR_1}! See you!$"
 gBwText_469_50:
 	.string "It's kinda getting cool...\nI betcha it's gonna get cold soon.\pAre you here to ride the Ferris wheel?\pMe, too.\nBut you've gotta have two people.\pWhat do you wanna do?\nHow about we have a Pokémon battle?\pWin, and I'll ride the wheel with you.$"
 gBwText_469_51:
-	.string "Just like that, you say yes?\nYou're kinda confident, hey?\pWhatever...\nOne battle will show what's what.\pLet's see what you got on your plate!$"
+	.string "Just like that, you say yes?\nYou're kinda confident, hey?\pWhatever...\nOne battle will show what's what.\pLet's see what you got on your plate!\p$"
 gBwText_469_52:
 	.string "Ack. Whatever.\pI'll be around a while if you\nchange your mind.$"
 gBwText_469_53:
-	.string "Whew... I was no match for you.\pGuess I was the one who was kinda more\nconfident than I should have been!\pI figured I knew my Pokémon battles,\nbut you showed me what is really what!\pOK, like I said, one ride on the\nFerris wheel--over easy.$"
+	.string "Whew... I was no match for you.\pGuess I was the one who was kinda more\nconfident than I should have been!\pI figured I knew my Pokémon battles,\nbut you showed me what is really what!\pOK, like I said, one ride on the\nFerris wheel--over easy.\p$"
 gBwText_469_54:
 	.string "Haah! It was so relaxing to talk with\nyou!\pIt felt great to really let my hair down\nand have some girl talk for a change.\pThat's what I think--sometimes you\nneed another girl to talk to, and that's\lthat.\pHey, I'm gonna hang out here for a bit!\pIf you feel like it, stop by and we'll\ntalk some more!$"
 gBwText_469_55:
 	.string "Hey! We met the other day!\nGlad to see you! How're you doing?\pIf you're not busy, let's hang out\nagain.\pWhy don't we have a Pokémon battle\nand chat while riding the Ferris wheel?$"
 gBwText_469_56:
-	.string "Yeah? You good? Yeah!\pFor whatever reason, hanging out\nwith you energized me like whoa!\pOoh, let's have a Pokémon battle first!$"
+	.string "Yeah? You good? Yeah!\pFor whatever reason, hanging out\nwith you energized me like whoa!\pOoh, let's have a Pokémon battle first!\p$"
 gBwText_469_57:
 	.string "Aww. Oh well, if you gotta motor...\nWe'll have another chance to catch up\lsometime. Say hi next time, OK?$"
 gBwText_469_58:
-	.string "Sigh... I lost...again!\pYou've got a knack for\nhandling Pokémon, too.\lI'm just not in your league.\pAnd you're smart and pretty and nice...\nI gotta say, I'm totally jealous of you!\pCome on, at least we can ride the\nFerris wheel together.$"
+	.string "Sigh... I lost...again!\pYou've got a knack for\nhandling Pokémon, too.\lI'm just not in your league.\pAnd you're smart and pretty and nice...\nI gotta say, I'm totally jealous of you!\pCome on, at least we can ride the\nFerris wheel together.\p$"
 gBwText_469_59:
 	.string "Aww... It's over already! I knew it.\pWhen I hang out with you,\ntime just seems to zip by!\pI probably shouldn't say this,\nbut I don't have a lot of friends...\pSo finding someone to do stuff with\nand, you know, just talk and stuff...\lWell, it's really important to me!\pUm, thanks for being someone\nI can talk to.\pAnytime you wanna hang out, let me\nknow!$"
 gBwText_469_60:
 	.string "It's already cold out.\nIt would be so fun if it snowed.\pWhat's the matter?\nDo you wanna go for a ride?\pOh, I get it.\pYou can't ride 'cause\nyou're all by yourself!\pThey don't let you ride this\nFerris wheel by yourself.\pHey! I know what!\nI thought of something!\pI don't have anything to do\nuntil my dad comes back...\pWe could play and have a\nPokémon battle, if you want?\pIf you play with me, then we\ncan both ride the Ferris wheel!$"
 gBwText_469_61:
-	.string "You do? You want to play with me?\nHee hee! I'm happy!\pFun! Fun! Let's battle!$"
+	.string "You do? You want to play with me?\nHee hee! I'm happy!\pFun! Fun! Let's battle!\p$"
 gBwText_469_62:
 	.string "You don't want to play?\nAww. I'm bored!$"
 gBwText_469_63:
-	.string "That was fun! Thank you!\pI knew you'd be strong\n'cause you're big!\pMy dad is very strong in\nPokémon battles, too!\pBut, he's been busy working,\nso he doesn't play with me.\pBut you're gonna play with me!\pNext, let's ride the Ferris wheel!$"
+	.string "That was fun! Thank you!\pI knew you'd be strong\n'cause you're big!\pMy dad is very strong in\nPokémon battles, too!\pBut, he's been busy working,\nso he doesn't play with me.\pBut you're gonna play with me!\pNext, let's ride the Ferris wheel!\p$"
 gBwText_469_64:
 	.string "Yay! That was cool!\nDid you have fun?\pIt's been a while since I had fun.\pMy dad doesn't take me anywhere lately.\nHe just comes home and sleeps.\pSo, I try to have fun here by myself\nuntil my dad comes back.\pLet's play some more!$"
 gBwText_469_65:
 	.string "{STR_VAR_1}!\pI have a lot of time!\nDo you have time to play, too?\pLet's play!\nAnd let's have a Pokémon battle!\lAnd let's ride the Ferris wheel!$"
 gBwText_469_66:
-	.string "Tee hee! Yay! Thank you!\n{STR_VAR_1}!\pUm, OK...\nFirst, let's have a Pokémon battle!$"
+	.string "Tee hee! Yay! Thank you!\n{STR_VAR_1}!\pUm, OK...\nFirst, let's have a Pokémon battle!\p$"
 gBwText_469_67:
 	.string "Booo!\nAre you busy?\pAll grown-ups are busy.\nI am soooooo bored...$"
 gBwText_469_68:
-	.string "Tee hee! That was so fun!\n{STR_VAR_1}, you're really strong!\pI bet you're stronger than my dad\nin Pokémon battles!\pUm, OK, next!\nThe Ferris wheel! The Ferris wheel!\pHurry up! Let's go!$"
+	.string "Tee hee! That was so fun!\n{STR_VAR_1}, you're really strong!\pI bet you're stronger than my dad\nin Pokémon battles!\pUm, OK, next!\nThe Ferris wheel! The Ferris wheel!\pHurry up! Let's go!\p$"
 gBwText_469_69:
 	.string "Hee hee! That was fun!\nYou had fun, too. Right? Right?\p{STR_VAR_1}, you know what?\nI like you 'cause you play with me!\pAnd! You know what else?\nUm, it's... I don't like my dad lately.\pMy dad and me, we're alone.\nI know he's working hard, but...\pI don't like my dad 'cause\nhe doesn't play with me or anything.\pI want him to play with me more.\nWait!\pYou'll play with me again, right?\pRight?\nOK. See ya! Bye-bye!$"
 gBwText_469_70:
 	.string "Hi...\nPretty chilly out, don't you think?\pEr... Well...\nI was wondering if you'd think about...\pActually, this is the first time I've\nbeen out of the house in a long time.\pSince I'm out anyway, I want to get\nsome exercise for my Pokémon.\pAnd I want to ride the Ferris wheel, too.\pSo... Want to keep me company?$"
 gBwText_469_71:
-	.string "Really? Yes? OK!\pThanks!\nYou seem like a nice person.\pLet's start by giving our Pokémon\na little warm-up battle for exercise.$"
+	.string "Really? Yes? OK!\pThanks!\nYou seem like a nice person.\pLet's start by giving our Pokémon\na little warm-up battle for exercise.\p$"
 gBwText_469_72:
 	.string "OK. Totally understand.\nDidn't mean to intrude on your time.$"
 gBwText_469_73:
-	.string "Pant, pant... I'm crushed! It's been way\ntoo long since I got enough exercise.\pBut...\nIt was fun!\pMy Pokémon also looks pretty happy,\nthanks to the exercise.\pThank you for having a battle with us.\nNow, shall we ride the Ferris wheel?\pI've been looking forward to this\nfor a long time.$"
+	.string "Pant, pant... I'm crushed! It's been way\ntoo long since I got enough exercise.\pBut...\nIt was fun!\pMy Pokémon also looks pretty happy,\nthanks to the exercise.\pThank you for having a battle with us.\nNow, shall we ride the Ferris wheel?\pI've been looking forward to this\nfor a long time.\p$"
 gBwText_469_74:
 	.string "{STR_VAR_1}, thank you.\pI'm sorry if I caused you any trouble.\pI don't get out much.\nMy health has never been strong.\pIt's been tremendous hanging out\nwith you today...\pSo, thanks again, {STR_VAR_1}.\nWhen I feel well enough, I'll be back.\pI'd love to hang out with you again.$"
 gBwText_469_75:
 	.string "Hello, {STR_VAR_1}. Good to see you!\nIt's cold, eh? How are you doing?\pI feel good today, so I'm out for a walk.\pIf you don't mind, {STR_VAR_1}, it would\nbe nice to have a Pokémon battle and\lride the Ferris wheel together...\pLet's hang out for a while,\nif that sounds good?$"
 gBwText_469_76:
-	.string "All right! I like that answer!\pShall we begin with a little\nPokémon exercise?$"
+	.string "All right! I like that answer!\pShall we begin with a little\nPokémon exercise?\p$"
 gBwText_469_77:
 	.string "I see, alas. You are a busy person.\pWhen you have time, it would be nice\nto talk with you again.$"
 gBwText_469_78:
-	.string "Pant, pant...\pStill...\pStill...don't have the physical strength\nto keep up with you...\pBut it's fun\nto have a battle...\pMy Pokémon's also\nglad to see you.\pThank you...\pShall we ride the Ferris wheel now?\nLet's be on our way, {STR_VAR_1}...$"
+	.string "Pant, pant...\pStill...\pStill...don't have the physical strength\nto keep up with you...\pBut it's fun\nto have a battle...\pMy Pokémon's also\nglad to see you.\pThank you...\pShall we ride the Ferris wheel now?\nLet's be on our way, {STR_VAR_1}...\p$"
 gBwText_469_79:
 	.string "Again, sorry if I've caused you trouble.\pBut, {STR_VAR_1}, since I started\nhanging out with you, I feel better...\pAnd, to be honest, {STR_VAR_1},\nI am very happy to hang out with you.\pAs long as you don't mind, I'd enjoy\nhaving you hang out with me another\ltime.\pAgain, thank you very much for today.\nSee you, {STR_VAR_1}...$"
 	.align 2
@@ -29369,11 +29369,11 @@ gBwText_470_1:
 gBwText_470_2:
 	.string "Would you like to launch\nNintendo WFC?$"
 gBwText_470_3:
-	.string "Right this way, please.$"
+	.string "Right this way, please.\p$"
 gBwText_470_4:
 	.string "...Oh?\pI'm sorry, but you don't have any\nfriends registered in your Pal Pad.\pThe Wi-Fi Club cannot be used if\nno friends are in your Pal Pad.\pWould you like to get your own\nFriend Code at least?{STR_VAR_1}$"
 gBwText_470_5:
-	.string "...Oh?\pI'm sorry, but you don't have any\nfriends registered in your Pal Pad.\pThe Wi-Fi Club cannot be used if\nno friends are in your Pal Pad.\pPlease register friends in your\nPal Pad, and then come back.$"
+	.string "...Oh?\pI'm sorry, but you don't have any\nfriends registered in your Pal Pad.\pThe Wi-Fi Club cannot be used if\nno friends are in your Pal Pad.\pPlease register friends in your\nPal Pad, and then come back.\p$"
 gBwText_470_6:
 	.string "At any Wi-Fi Club, you may play using\nNintendo Wi-Fi Connection.\pBy doing so, you may trade or battle\nwith friends you have registered in\lyour Pal Pad.\pCheck the monitor inside the room to\nfind other people to play with.\pOr you may play with your friends\nby talking to them directly.\pWould you like to use\nNintendo Wi-Fi Connection?$"
 gBwText_470_7:
@@ -29450,7 +29450,7 @@ gBwTextTable_470:
 gBwTextCount_470:
 	.4byte 27
 gBwText_471_0:
-	.string "Welcome to the Global Terminal!$"
+	.string "Welcome to the Global Terminal!\p$"
 gBwText_471_1:
 	.string "Would you like to use\nNintendo Wi-Fi Connection?$"
 gBwText_471_2:
@@ -29458,9 +29458,9 @@ gBwText_471_2:
 gBwText_471_3:
 	.string "$"
 gBwText_471_4:
-	.string "Right this way, please.$"
+	.string "Right this way, please.\p$"
 gBwText_471_5:
-	.string "In the Global Terminal, you can battle\nor trade Pokémon with Pokémon fans\lfrom around the world by connecting to\lNintendo Wi-Fi Connection.\pFor details, please listen to the\nexplanation at each facility.$"
+	.string "In the Global Terminal, you can battle\nor trade Pokémon with Pokémon fans\lfrom around the world by connecting to\lNintendo Wi-Fi Connection.\pFor details, please listen to the\nexplanation at each facility.\p$"
 gBwText_471_6:
 	.string "Sorry, we're getting things ready.\nPlease come back later.$"
 gBwText_471_7:
@@ -29482,7 +29482,7 @@ gBwText_471_14:
 gBwText_471_15:
 	.string "Would you like to make a Global Trade?$"
 gBwText_471_16:
-	.string "You may trade Pokémon with other\nPokémon fans from around the world\lwith Global Trade.\pGlobal Trade has two forms: GTS and\nGTS Negotiations.\pPlease be careful, because each has a\ndifferent way of trading.$"
+	.string "You may trade Pokémon with other\nPokémon fans from around the world\lwith Global Trade.\pGlobal Trade has two forms: GTS and\nGTS Negotiations.\pPlease be careful, because each has a\ndifferent way of trading.\p$"
 gBwText_471_17:
 	.string "GTS$"
 gBwText_471_18:
@@ -29500,13 +29500,13 @@ gBwText_471_23:
 gBwText_471_24:
 	.string "Back$"
 gBwText_471_25:
-	.string "You may trade Pokémon in two ways when\nusing GTS.\pYou may offer a Pokémon for trade\nor search among offered Pokémon.$"
+	.string "You may trade Pokémon in two ways when\nusing GTS.\pYou may offer a Pokémon for trade\nor search among offered Pokémon.\p$"
 gBwText_471_26:
 	.string "Should I describe things in\ngreater detail?$"
 gBwText_471_27:
-	.string "You will be asked to put up the\nPokémon you are offering to trade.\pAt that time, you will be asked what\nPokémon you would like in return.\pIf another player offers your desired\nPokémon in return for your offered\lPokémon, the trade will go through.$"
+	.string "You will be asked to put up the\nPokémon you are offering to trade.\pAt that time, you will be asked what\nPokémon you would like in return.\pIf another player offers your desired\nPokémon in return for your offered\lPokémon, the trade will go through.\p$"
 gBwText_471_28:
-	.string "You may search among the Pokémon\nthat are offered by other Trainers.\pThey will all identify what Pokémon\ntheir Trainers want back in return.\pIf you find one that you want, you\nmust provide us with the kind of\lPokémon wanted in return.$"
+	.string "You may search among the Pokémon\nthat are offered by other Trainers.\pThey will all identify what Pokémon\ntheir Trainers want back in return.\pIf you find one that you want, you\nmust provide us with the kind of\lPokémon wanted in return.\p$"
 gBwText_471_29:
 	.string "Offer Pokémon?$"
 gBwText_471_30:
@@ -29522,13 +29522,13 @@ gBwText_471_34:
 gBwText_471_35:
 	.string "Back$"
 gBwText_471_36:
-	.string "In GTS Negotiations, you set the\ntrading conditions based on what kinds\lof Pokémon you'd like to trade.\pIf you find a person with matching\nconditions, you may proceed to a\lNegotiation Trade with that person.\pIn order to trade, you need to have two\nor more Pokémon in your party.$"
+	.string "In GTS Negotiations, you set the\ntrading conditions based on what kinds\lof Pokémon you'd like to trade.\pIf you find a person with matching\nconditions, you may proceed to a\lNegotiation Trade with that person.\pIn order to trade, you need to have two\nor more Pokémon in your party.\p$"
 gBwText_471_37:
 	.string "Should I describe things in\ngreater detail?$"
 gBwText_471_38:
-	.string "In a Negotiation Trade, each person\noffers three Pokémon to trade.\pThen, each person will choose one of\nthe other person's three Pokémon.$"
+	.string "In a Negotiation Trade, each person\noffers three Pokémon to trade.\pThen, each person will choose one of\nthe other person's three Pokémon.\p$"
 gBwText_471_39:
-	.string "You can set three conditions in a\nNegotiation Trade: the level of Pokémon\lto trade, the Pokémon you want to\lreceive, and the Pokémon up for offer.\pYou may trade with a person whose\nconditions match yours, or choose\lTrade Rendezvous to try another trade\lwith a previous trading partner.$"
+	.string "You can set three conditions in a\nNegotiation Trade: the level of Pokémon\lto trade, the Pokémon you want to\lreceive, and the Pokémon up for offer.\pYou may trade with a person whose\nconditions match yours, or choose\lTrade Rendezvous to try another trade\lwith a previous trading partner.\p$"
 gBwText_471_40:
 	.string "Negotiation Trade?$"
 gBwText_471_41:
@@ -29538,7 +29538,7 @@ gBwText_471_42:
 gBwText_471_43:
 	.string "Would you like to view or upload\nBattle Videos?$"
 gBwText_471_44:
-	.string "With Battle Videos, you may post a\nBattle Video you took with your\lVs. Recorder or view Battle Videos from\lother Trainers.\pYou may search the Battle Videos by\nPokémon, battle facility, ranking, etc.\pThe Battle Video you post will be\nassigned a 12-digit code.\pYour friends may view your Battle Video\nby entering this 12-digit code here.$"
+	.string "With Battle Videos, you may post a\nBattle Video you took with your\lVs. Recorder or view Battle Videos from\lother Trainers.\pYou may search the Battle Videos by\nPokémon, battle facility, ranking, etc.\pThe Battle Video you post will be\nassigned a 12-digit code.\pYour friends may view your Battle Video\nby entering this 12-digit code here.\p$"
 gBwText_471_45:
 	.string "View or upload$"
 gBwText_471_46:
@@ -29548,7 +29548,7 @@ gBwText_471_47:
 gBwText_471_48:
 	.string "Would you like to view or upload\nMusical Photos?$"
 gBwText_471_49:
-	.string "With Musical Photos, you may post a\nphoto you took at the Pokémon Musical\lin Nimbasa City by using the Vs.\lRecorder.\pYou may also view photos taken by other\npeople, sorted by the Pokémon you like.$"
+	.string "With Musical Photos, you may post a\nphoto you took at the Pokémon Musical\lin Nimbasa City by using the Vs.\lRecorder.\pYou may also view photos taken by other\npeople, sorted by the Pokémon you like.\p$"
 gBwText_471_50:
 	.string "View or upload$"
 gBwText_471_51:
@@ -29564,7 +29564,7 @@ gBwText_471_55:
 gBwText_471_56:
 	.string "Back$"
 gBwText_471_57:
-	.string "A Random Matchup is a battle with other\nPokémon fans from around the world.\pThere are five kinds of Random\nMatchups: Single, Double, Triple,\lRotation, and Launcher.\pAlso, Random Matchups have two modes:\nFree mode and Rating mode.\pIn Free mode, everyone can participate\nin battles freely.\pIn Rating mode, you may participate in\nbattles after you set Game Sync,\laccess the Pokémon Global Link website\lwith your computer, and register your\lGame Sync ID.\phttp://www.pokemon-gl.com/\n(Pokémon Global Link)$"
+	.string "A Random Matchup is a battle with other\nPokémon fans from around the world.\pThere are five kinds of Random\nMatchups: Single, Double, Triple,\lRotation, and Launcher.\pAlso, Random Matchups have two modes:\nFree mode and Rating mode.\pIn Free mode, everyone can participate\nin battles freely.\pIn Rating mode, you may participate in\nbattles after you set Game Sync,\laccess the Pokémon Global Link website\lwith your computer, and register your\lGame Sync ID.\phttp://www.pokemon-gl.com/\n(Pokémon Global Link)\p$"
 gBwText_471_58:
 	.string "Would you like to know more details?$"
 gBwText_471_59:
@@ -29576,11 +29576,11 @@ gBwText_471_61:
 gBwText_471_62:
 	.string "Understood$"
 gBwText_471_63:
-	.string "Free mode is for casual battles against\nother Pokémon fans around the world.\pFeel free to challenge it!$"
+	.string "Free mode is for casual battles against\nother Pokémon fans around the world.\pFeel free to challenge it!\p$"
 gBwText_471_64:
-	.string "Rating mode is recommended for those\nwho want to master battles.\pWhen communication is established, you\nare likely to battle against a person\lwith a similar Rating.\pYour Rating starts at 1500. When you\nwin, it goes up. When you lose, it goes\ldown.\pSo the higher your Rating is, the\nstronger you are as a Trainer!\pThere's one thing you should be careful\nabout in Rating mode.\pYour record and Rating will be erased if\nyou connect to Nintendo Wi-Fi\lConnection with a different DS System.\pSo please be careful if you switch!$"
+	.string "Rating mode is recommended for those\nwho want to master battles.\pWhen communication is established, you\nare likely to battle against a person\lwith a similar Rating.\pYour Rating starts at 1500. When you\nwin, it goes up. When you lose, it goes\ldown.\pSo the higher your Rating is, the\nstronger you are as a Trainer!\pThere's one thing you should be careful\nabout in Rating mode.\pYour record and Rating will be erased if\nyou connect to Nintendo Wi-Fi\lConnection with a different DS System.\pSo please be careful if you switch!\p$"
 gBwText_471_65:
-	.string "There are several special rules\nfor Random Matchups.\pAny Pokémon higher than Lv. 50 will be\nset to that level for the battle.\pPokémon nicknames won't be used.\pYou have a limited time to choose\nPokémon for a battle and to give orders\lto your Pokémon during the battle.\pDon't exceed the time limit,\nor your Pokémon and its moves\lwill be chosen for you!\pThere's also a time limit on the battle.\pThe winner will be determined when time\nruns out, even if both sides still have\lPokémon standing.$"
+	.string "There are several special rules\nfor Random Matchups.\pAny Pokémon higher than Lv. 50 will be\nset to that level for the battle.\pPokémon nicknames won't be used.\pYou have a limited time to choose\nPokémon for a battle and to give orders\lto your Pokémon during the battle.\pDon't exceed the time limit,\nor your Pokémon and its moves\lwill be chosen for you!\pThere's also a time limit on the battle.\pThe winner will be determined when time\nruns out, even if both sides still have\lPokémon standing.\p$"
 gBwText_471_66:
 	.string "Which Battle would you like\nto choose?$"
 gBwText_471_67:
@@ -29612,15 +29612,15 @@ gBwText_471_79:
 gBwText_471_80:
 	.string "Back$"
 gBwText_471_81:
-	.string "For a Single Battle, you need to have\nthree to six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen choose three Pokémon and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.$"
+	.string "For a Single Battle, you need to have\nthree to six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen choose three Pokémon and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.\p$"
 gBwText_471_82:
-	.string "For a Double Battle, you need to have\nfour to six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen choose four Pokémon and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.$"
+	.string "For a Double Battle, you need to have\nfour to six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen choose four Pokémon and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.\p$"
 gBwText_471_83:
-	.string "For a Triple Battle, you need to have\nsix Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen decide their order and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.$"
+	.string "For a Triple Battle, you need to have\nsix Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen decide their order and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.\p$"
 gBwText_471_84:
-	.string "In a Rotation Battle, you need to have\nfour to six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen choose four Pokémon and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.$"
+	.string "In a Rotation Battle, you need to have\nfour to six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen choose four Pokémon and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.\p$"
 gBwText_471_85:
-	.string "In a Launcher Battle, you have a Triple\nBattle with your Wonder Launcher. You\lneed to have six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen decide their order and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.$"
+	.string "In a Launcher Battle, you have a Triple\nBattle with your Wonder Launcher. You\lneed to have six Pokémon.\pBefore a battle, you and your opponent\nshow your Pokémon to each other,\lthen decide their order and battle.\pYou may not have duplicate Pokémon\nor held items.\pAlso, you can't take special Pokémon\nor Eggs into battle.\p$"
 gBwText_471_86:
 	.string "$"
 gBwText_471_87:
@@ -29638,11 +29638,11 @@ gBwText_471_92:
 gBwText_471_93:
 	.string "$"
 gBwText_471_94:
-	.string "Uh-oh!\pI'm sorry, but your party and all your\nPC Boxes are full.\pTo use the GTS, you must have\nroom in your party or in a PC Box.$"
+	.string "Uh-oh!\pI'm sorry, but your party and all your\nPC Boxes are full.\pTo use the GTS, you must have\nroom in your party or in a PC Box.\p$"
 gBwText_471_95:
-	.string "Uh-oh!\pYou need at least two Pokémon in your\nparty to use the GTS.$"
+	.string "Uh-oh!\pYou need at least two Pokémon in your\nparty to use the GTS.\p$"
 gBwText_471_96:
-	.string "Uh-oh!\pYou need at least two Pokémon in your\nparty to use GTS Negotiations.$"
+	.string "Uh-oh!\pYou need at least two Pokémon in your\nparty to use GTS Negotiations.\p$"
 	.align 2
 	.global gBwTextTable_471
 gBwTextTable_471:
@@ -29747,15 +29747,15 @@ gBwTextTable_471:
 gBwTextCount_471:
 	.4byte 97
 gBwCallText_192_0:
-	.string "Hello!\nHow is everybody doing?\pYou and your Pokémon are getting\nalong great now, right?$"
+	.string "Hello!\nHow is everybody doing?\pYou and your Pokémon are getting\nalong great now, right?\p$"
 gBwCallText_192_1:
-	.string "Oh! Professor!$"
+	.string "Oh! Professor!\p$"
 gBwCallText_192_2:
-	.string "Right now, I'm in front of Accumula\nTown's Pokémon Center!\pI'd like to show you around, \nso hurry on over, everyone!$"
+	.string "Right now, I'm in front of Accumula\nTown's Pokémon Center!\pI'd like to show you around, \nso hurry on over, everyone!\p$"
 gBwCallText_192_3:
-	.string "OK!\nThe Pokémon Center, right!$"
+	.string "OK!\nThe Pokémon Center, right!\p$"
 gBwCallText_192_4:
-	.string "OK!\nSee you!$"
+	.string "OK!\nSee you!\p$"
 	.align 2
 	.global gBwCallTable_192
 gBwCallTable_192:
@@ -29768,7 +29768,7 @@ gBwCallTable_192:
 gBwCallCount_192:
 	.4byte 5
 gBwCallText_193_0:
-	.string "{STR_VAR_1}!\pIt's your mom!\nHow are things?\pAre you and your Pokémon getting along\nand enjoying your journey so far?\pI needed to talk to you, so I called,\nbut I'm going to hang up\lthe Xtransceiver now.$"
+	.string "{STR_VAR_1}!\pIt's your mom!\nHow are things?\pAre you and your Pokémon getting along\nand enjoying your journey so far?\pI needed to talk to you, so I called,\nbut I'm going to hang up\lthe Xtransceiver now.\p$"
 	.align 2
 	.global gBwCallTable_193
 gBwCallTable_193:
@@ -29777,7 +29777,7 @@ gBwCallTable_193:
 gBwCallCount_193:
 	.4byte 1
 gBwCallText_194_0:
-	.string "Hey there! Where are you now?\pCould you do me a favor?\nLet's have a Pokémon battle!\pIris has trained me, and I've become\na little stronger. I should be able\lto protect my own Pokémon now.\pLet's meet at the gate to Route 4!\pOK, see you later!$"
+	.string "Hey there! Where are you now?\pCould you do me a favor?\nLet's have a Pokémon battle!\pIris has trained me, and I've become\na little stronger. I should be able\lto protect my own Pokémon now.\pLet's meet at the gate to Route 4!\pOK, see you later!\p$"
 	.align 2
 	.global gBwCallTable_194
 gBwCallTable_194:
@@ -29786,13 +29786,13 @@ gBwCallTable_194:
 gBwCallCount_194:
 	.4byte 1
 gBwCallText_195_0:
-	.string "Hello there!\p{STR_VAR_1},\ndo you have a second?$"
+	.string "Hello there!\p{STR_VAR_1},\ndo you have a second?\p$"
 gBwCallText_195_1:
-	.string "Professor Juniper,\ndo you need something?$"
+	.string "Professor Juniper,\ndo you need something?\p$"
 gBwCallText_195_2:
-	.string "I called Bianca too, but I guess\nshe didn't hear the call.\pI wonder what she's caught up in.\nWell, I suppose I'll just have\lto call her again later.\pOK! I'll be waiting for you two\nin front of the gate to Nimbasa City!$"
+	.string "I called Bianca too, but I guess\nshe didn't hear the call.\pI wonder what she's caught up in.\nWell, I suppose I'll just have\lto call her again later.\pOK! I'll be waiting for you two\nin front of the gate to Nimbasa City!\p$"
 gBwCallText_195_3:
-	.string "...Um, hello?!$"
+	.string "...Um, hello?!\p$"
 	.align 2
 	.global gBwCallTable_195
 gBwCallTable_195:
@@ -29804,7 +29804,7 @@ gBwCallTable_195:
 gBwCallCount_195:
 	.4byte 4
 gBwCallText_196_0:
-	.string "{STR_VAR_1}!\p{STR_VAR_1}!!\pHello?\n{STR_VAR_1}!!\pOh! You picked up!\nHey, {STR_VAR_1}.\pCome to the museum in Nacrene City\nimmediately! Right away, got it?\pI mean right now!$"
+	.string "{STR_VAR_1}!\p{STR_VAR_1}!!\pHello?\n{STR_VAR_1}!!\pOh! You picked up!\nHey, {STR_VAR_1}.\pCome to the museum in Nacrene City\nimmediately! Right away, got it?\pI mean right now!\p$"
 	.align 2
 	.global gBwCallTable_196
 gBwCallTable_196:
@@ -29813,7 +29813,7 @@ gBwCallTable_196:
 gBwCallCount_196:
 	.4byte 1
 gBwCallText_197_0:
-	.string "{STR_VAR_1}!\pThis is your mom.\nHow are you doing?\pWow, you're already on Route 7?\nYou've gone quite far!\pSay, how are your Pokémon?\nYou can't get that far\lall by yourself, you know?\pIt's all thanks to your Pokémon.\nDon't forget to take care of them!\pAm I being too serious?\nWell, take care!\p“Senior Trainer Mom,“\nsigning off!$"
+	.string "{STR_VAR_1}!\pThis is your mom.\nHow are you doing?\pWow, you're already on Route 7?\nYou've gone quite far!\pSay, how are your Pokémon?\nYou can't get that far\lall by yourself, you know?\pIt's all thanks to your Pokémon.\nDon't forget to take care of them!\pAm I being too serious?\nWell, take care!\p“Senior Trainer Mom,“\nsigning off!\p$"
 	.align 2
 	.global gBwCallTable_197
 gBwCallTable_197:

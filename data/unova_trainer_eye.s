@@ -2,41 +2,41 @@
 @ lines, trainer data fields and pair NPCs for its global trainer scripts (src/bw_cmds_a.inc).
 	.section .rodata
 BwTrainerMsg_0:
-	.string "A Trainer catches another Trainer's\neye. That is the start of a Pokémon\lbattle!$"
+	.string "A Trainer catches another Trainer's\neye. That is the start of a Pokémon\lbattle!\p$"
 BwTrainerMsg_1:
 	.string "What?!\nYou are too strong!$"
 BwTrainerMsg_2:
 	.string "I'll go into the tall grass and\nhave battles with wild Pokémon!\pBut, before that, I have to visit\nthe Pokémon Center to heal up my team.$"
 BwTrainerMsg_3:
-	.string "I really love Pokémon battles!\p'Cause my cute Pokémon will do its best\nin a really cute way!$"
+	.string "I really love Pokémon battles!\p'Cause my cute Pokémon will do its best\nin a really cute way!\p$"
 BwTrainerMsg_4:
 	.string "Even though it lost,\nmy Pokémon is still cute!$"
 BwTrainerMsg_5:
 	.string "I'll make my cute Pokémon even\nstronger by having battles with lots of\lTrainers!$"
 BwTrainerMsg_6:
-	.string "Lillipup, Lillipup!\nMy Lillipup! Go!$"
+	.string "Lillipup, Lillipup!\nMy Lillipup! Go!\p$"
 BwTrainerMsg_7:
 	.string "Your Pokémon uses those kinds of\nmoves?!$"
 BwTrainerMsg_8:
 	.string "Different Trainers use\ndifferent kinds of Pokémon!\lThat's fun to see, isn't it?$"
 BwTrainerMsg_9:
-	.string "Check out how much my Pokémon\nhave grown up!$"
+	.string "Check out how much my Pokémon\nhave grown up!\p$"
 BwTrainerMsg_10:
 	.string "Oh. I guess they're still pretty green.$"
 BwTrainerMsg_11:
-	.string "You are great!\nThis is a present for you.$"
+	.string "You are great!\nThis is a present for you.\p$"
 BwTrainerMsg_12:
 	.string "Thank you very much.\pI learned a lot about how I should\ntrain my Pokémon from battling you.$"
 BwTrainerMsg_13:
-	.string "Your Pokémon look quite good!\pWould you show me how\nyou've been training them?$"
+	.string "Your Pokémon look quite good!\pWould you show me how\nyou've been training them?\p$"
 BwTrainerMsg_14:
 	.string "Oh, I see! You've trained them by\ntraveling together!$"
 BwTrainerMsg_15:
-	.string "Please, let your precious Pokémon\nhave this.$"
+	.string "Please, let your precious Pokémon\nhave this.\p$"
 BwTrainerMsg_16:
 	.string "I guess when Pokémon and Trainers\nspend that much time together,\lthey naturally understand each other!$"
 BwTrainerMsg_17:
-	.string "I feel invincible because I am\nsurrounded by the smiles of children\land Pokémon!$"
+	.string "I feel invincible because I am\nsurrounded by the smiles of children\land Pokémon!\p$"
 BwTrainerMsg_18:
 	.string "Wow! Great, great!\nYou are very strong!$"
 BwTrainerMsg_19:
@@ -58,139 +58,139 @@ BwTrainerMsg_26:
 BwTrainerMsg_27:
 	.string "You have only one Pokémon?\nAre you really a Trainer?$"
 BwTrainerMsg_28:
-	.string "Hey! Trainer!\nHave a battle with me!$"
+	.string "Hey! Trainer!\nHave a battle with me!\p$"
 BwTrainerMsg_29:
 	.string "Oops. I have no healthy Pokémon\nleft to fight...$"
 BwTrainerMsg_30:
 	.string "Argh! You went all out against a kid!\n...Actually, that's a good thing. Thanks!$"
 BwTrainerMsg_31:
-	.string "Take this!\nHyper Beam!$"
+	.string "Take this!\nHyper Beam!\p$"
 BwTrainerMsg_32:
 	.string "Whoops...$"
 BwTrainerMsg_33:
 	.string "Hyper Beam?\nOh, my Pokémon can't really use it yet.\pI don't know very much about Pokémon,\nso I just want to use really cool moves.$"
 BwTrainerMsg_34:
-	.string "Trainer! \nI wanna play with you.$"
+	.string "Trainer! \nI wanna play with you.\p$"
 BwTrainerMsg_35:
 	.string "Trainer!\nYou too strong!$"
 BwTrainerMsg_36:
 	.string "When I get big, I wanna be\na strong, cool Trainer, too!$"
 BwTrainerMsg_37:
-	.string "Now I get to show off everything\nI learned in the Trainers' School!$"
+	.string "Now I get to show off everything\nI learned in the Trainers' School!\p$"
 BwTrainerMsg_38:
 	.string "Argh...$"
 BwTrainerMsg_39:
 	.string "I was so overwhelmed by your greatness\nthat I forgot everything I learned!\lI need to keep my wits during a battle.$"
 BwTrainerMsg_40:
-	.string "I was just thinking\nabout a new battle strategy!$"
+	.string "I was just thinking\nabout a new battle strategy!\p$"
 BwTrainerMsg_41:
 	.string "A new battle strategy only works\nif you stick with it...$"
 BwTrainerMsg_42:
 	.string "I know all kinds of things! Like if you\nwalk through the swaying tall grass,\lyou might find a cool Pokémon!$"
 BwTrainerMsg_43:
-	.string "Even if Pokémon have not been fully\ntrained, they can show their potential\ldepending on their Trainer's style.$"
+	.string "Even if Pokémon have not been fully\ntrained, they can show their potential\ldepending on their Trainer's style.\p$"
 BwTrainerMsg_44:
 	.string "Oh, that's really frustrating!$"
 BwTrainerMsg_45:
 	.string "I feel sorry for Pokémon when they lose\nbecause their Trainer lacks skill...\lA Trainer has a huge responsibility.$"
 BwTrainerMsg_46:
-	.string "The fun of traveling around the world\nis having serious battles\lwith a lot of Pokémon I meet!$"
+	.string "The fun of traveling around the world\nis having serious battles\lwith a lot of Pokémon I meet!\p$"
 BwTrainerMsg_47:
 	.string "Wooo! You're a top-class Trainer,\nthe best in the world!\l...But what do I know?$"
 BwTrainerMsg_48:
 	.string "As long as my Pokémon are with me, I can\nbattle Trainers all over the world!\pThe world is so big! Woooooo!\nThat's really exciting!$"
 BwTrainerMsg_49:
-	.string "Where did you come from?\nMe? Well, if you can win, I'll tell you!$"
+	.string "Where did you come from?\nMe? Well, if you can win, I'll tell you!\p$"
 BwTrainerMsg_50:
 	.string "My first battle...\nAnd I lost...$"
 BwTrainerMsg_51:
 	.string "To tell you the truth, I just left\nCastelia City yesterday. I've just\lstarted Pokémon battling, too.$"
 BwTrainerMsg_52:
-	.string "I'm still a rookie, but someday\nI will be a great player!\pI'll improve by having a lot\nof Pokémon battles!$"
+	.string "I'm still a rookie, but someday\nI will be a great player!\pI'll improve by having a lot\nof Pokémon battles!\p$"
 BwTrainerMsg_53:
 	.string "Ugh!\nI missed the rebound!$"
 BwTrainerMsg_54:
 	.string "I won't make excuses for losing!\pWhy waste time dreaming up excuses?\nI'll spend that time getting stronger!$"
 BwTrainerMsg_55:
-	.string "A young Trainer! It's important for the\nyoung to get lots of exercise, isn't it?$"
+	.string "A young Trainer! It's important for the\nyoung to get lots of exercise, isn't it?\p$"
 BwTrainerMsg_56:
 	.string "A good sweat...\nBoy, I am glad that I am an athlete!$"
 BwTrainerMsg_57:
 	.string "I want a Poké Ball that's\nas big as a basketball!\pI think it would be more comfortable\nfor the Pokémon inside it.$"
 BwTrainerMsg_58:
-	.string "You've been caught by a powerful hook,\nwhich is me!\pI'll have a battle with you using\nmy freshly caught Pokémon!$"
+	.string "You've been caught by a powerful hook,\nwhich is me!\pI'll have a battle with you using\nmy freshly caught Pokémon!\p$"
 BwTrainerMsg_59:
 	.string "Oh, no! The one who was caught...\nwas me!$"
 BwTrainerMsg_60:
 	.string "I usually release the Pokémon I catch.\nThat's called catch and release!\lWhen I release them, I say these words:\pFarewell, Pokémon.\nIt was a nice fight.\pI'll say these words to you, too.\nIt was a nice fight!$"
 BwTrainerMsg_61:
-	.string "OK! Good catch! Good catch!\nMy next catch will be called victory!$"
+	.string "OK! Good catch! Good catch!\nMy next catch will be called victory!\p$"
 BwTrainerMsg_62:
 	.string "The victory that got away\nwas thiiiiiiiiiis big!$"
 BwTrainerMsg_63:
 	.string "Catch, caught, and catch again...\nLife is fishing!$"
 BwTrainerMsg_64:
-	.string "Ho there! Even in the middle of\nconstruction, a Trainer will battle.$"
+	.string "Ho there! Even in the middle of\nconstruction, a Trainer will battle.\p$"
 BwTrainerMsg_65:
 	.string "Gah! I'm digging myself into a big hole!$"
 BwTrainerMsg_66:
 	.string "If you use a Pokémon move called Dig,\nyou can get out of a cave instantly!$"
 BwTrainerMsg_67:
-	.string "I'm a mucho macho Worker!\nI'll bring you down with my muscles!$"
+	.string "I'm a mucho macho Worker!\nI'll bring you down with my muscles!\p$"
 BwTrainerMsg_68:
 	.string "Argh!\nThe impudence!$"
 BwTrainerMsg_69:
 	.string "I dismissed you as just a kid...\nNot at all... You're quite a Trainer!$"
 BwTrainerMsg_70:
-	.string "A battle is like a construction project.\nThey're both a piece of cake for me!$"
+	.string "A battle is like a construction project.\nThey're both a piece of cake for me!\p$"
 BwTrainerMsg_71:
 	.string "Ooh... That piece of cake was\nhard to swallow!$"
 BwTrainerMsg_72:
 	.string "I may have lost in the battle, but I bow\nto nobody when it comes to\lconstruction!\pYou must have something like that,\nright? Something you do better than\lanybody?$"
 BwTrainerMsg_73:
-	.string "We've trained by doing physical work!\nOur attacks are super powerful!$"
+	.string "We've trained by doing physical work!\nOur attacks are super powerful!\p$"
 BwTrainerMsg_74:
 	.string "We've trained by doing physical work.\nSo even when we lose, we're powerful!$"
 BwTrainerMsg_75:
 	.string "This Worker is happy to have a job that\nlets him be with his favorite Pokémon!$"
 BwTrainerMsg_76:
-	.string "Hi, Trainer!\nLet me turn you into a work of art!$"
+	.string "Hi, Trainer!\nLet me turn you into a work of art!\p$"
 BwTrainerMsg_77:
 	.string "Oh, I just got whitewashed!$"
 BwTrainerMsg_78:
 	.string "The reason why there are so many colors\nin this world...white, black, red, green,\lblue, yellow...is that they can be mixed\lto create an explosion of new color!\pBoom!$"
 BwTrainerMsg_79:
-	.string "As my mind roams, as the wind blows,\ndestiny has brought us to this battle.$"
+	.string "As my mind roams, as the wind blows,\ndestiny has brought us to this battle.\p$"
 BwTrainerMsg_80:
 	.string "Urgh... I didn't know\nI was flying against the wind...$"
 BwTrainerMsg_81:
 	.string "I want to fly around the Unova region,\nblown by the wind!$"
 BwTrainerMsg_82:
-	.string "This big bag...\nWhat do you think is inside?$"
+	.string "This big bag...\nWhat do you think is inside?\p$"
 BwTrainerMsg_83:
 	.string "I lost, but now I have more things\nto add to my bag.$"
 BwTrainerMsg_84:
 	.string "I'll tell you a secret. The things I put\nin the bag are memories of my journey!\pThe things you can't see are very\nheavy!$"
 BwTrainerMsg_85:
-	.string "These Pokémon usually help me bake.\nToday, they'll help me battle you!$"
+	.string "These Pokémon usually help me bake.\nToday, they'll help me battle you!\p$"
 BwTrainerMsg_86:
 	.string "Oh, my...\nIt was a tasty battle.$"
 BwTrainerMsg_87:
 	.string "I get on well with my Pokémon, and we\nbake bread together. It's so much fun!\lI don't mind getting up early every day.$"
 BwTrainerMsg_88:
-	.string "Turn around, and it's my turn. ?\nTurn around, and it's your turn.$"
+	.string "Turn around, and it's my turn. ?\nTurn around, and it's your turn.\p$"
 BwTrainerMsg_89:
 	.string "Turn around, turn around, turn around...$"
 BwTrainerMsg_90:
 	.string "It's difficult to have a battle while\ntapping my toes.\pBut I am a Dancer!\nIt is natural to dance!$"
 BwTrainerMsg_91:
-	.string "I will show you all the moves\nthat my Pokémon have mastered!$"
+	.string "I will show you all the moves\nthat my Pokémon have mastered!\p$"
 BwTrainerMsg_92:
 	.string "I am sorry that I underestimated\nyou and your Pokémon's moves!$"
 BwTrainerMsg_93:
 	.string "Sometimes a battle is so beautiful\nthat it takes your breath away.\pOurs was such a battle!$"
 BwTrainerMsg_94:
-	.string "It is best to try anything!\nYou think so, too, don't you?$"
+	.string "It is best to try anything!\nYou think so, too, don't you?\p$"
 BwTrainerMsg_95:
 	.string "There's a rhythm to attacking\nand defending...\lI think ours got thrown off.$"
 BwTrainerMsg_96:
@@ -242,13 +242,13 @@ BwTrainerMsg_118:
 BwTrainerMsg_119:
 	.string "I never expected to hear\nPokémon say such things...$"
 BwTrainerMsg_120:
-	.string "My Psychic-type Pokémon\njust started making noises.\pIs that because we're in the ruins...\nor is it because of you?$"
+	.string "My Psychic-type Pokémon\njust started making noises.\pIs that because we're in the ruins...\nor is it because of you?\p$"
 BwTrainerMsg_121:
 	.string "So...strong!\nWho are you?!$"
 BwTrainerMsg_122:
 	.string "It is said that long ago, these ruins\nwere the heart of civilization for\lpeople and Pokémon in the Unova region.$"
 BwTrainerMsg_123:
-	.string "Just being here fills me\nwith magical power...$"
+	.string "Just being here fills me\nwith magical power...\p$"
 BwTrainerMsg_124:
 	.string "You seem to be\nfull of magical power, too...$"
 BwTrainerMsg_125:
@@ -272,13 +272,13 @@ BwTrainerMsg_133:
 BwTrainerMsg_134:
 	.string "Er...\nIs it over now?$"
 BwTrainerMsg_135:
-	.string "Welcome to Striaton Gym!\pCare for a taste of battle?\nI'll serve up the first course!$"
+	.string "Welcome to Striaton Gym!\pCare for a taste of battle?\nI'll serve up the first course!\p$"
 BwTrainerMsg_136:
 	.string "Yow!\nYou're a Trainer with a lot of pepper!$"
 BwTrainerMsg_137:
 	.string "I think it is all right to move ahead\nwith Pokémon you've trained well, even\lwithout thinking about type matchups.$"
 BwTrainerMsg_138:
-	.string "The specialty of Striaton Gym--\nthe full-course “Trainer de luxe!“\lI'm your second course.$"
+	.string "The specialty of Striaton Gym--\nthe full-course “Trainer de luxe!“\lI'm your second course.\p$"
 BwTrainerMsg_139:
 	.string "That was one of our most popular\ndishes. Did you enjoy the battle?$"
 BwTrainerMsg_140:
@@ -290,7 +290,7 @@ BwTrainerMsg_142:
 BwTrainerMsg_143:
 	.string "My theory about you was correct.\pYou're more than just talented...\nYou're motivated! I salute you!$"
 BwTrainerMsg_144:
-	.string "I hang around Nacrene Gym all the time.\nPeople call me a bookworm.\pI'll warn you now... I am strong because\nI spend the entire day either\lreading books or training Pokémon.$"
+	.string "I hang around Nacrene Gym all the time.\nPeople call me a bookworm.\pI'll warn you now... I am strong because\nI spend the entire day either\lreading books or training Pokémon.\p$"
 BwTrainerMsg_145:
 	.string "I may be a bookworm,\nbut I am not a bug Pokémon.$"
 BwTrainerMsg_146:
@@ -314,7 +314,7 @@ BwTrainerMsg_154:
 BwTrainerMsg_155:
 	.string "Even though I lost,\nI'm an ocean of calm...$"
 BwTrainerMsg_156:
-	.string "Welcome, challenger!\pI will do you the greatest of honors\nand accept your challenge!$"
+	.string "Welcome, challenger!\pI will do you the greatest of honors\nand accept your challenge!\p$"
 BwTrainerMsg_157:
 	.string "Roll, roll, roll, roll, roll, roll, roll on!\nRoller coaster!$"
 BwTrainerMsg_158:
@@ -322,7 +322,7 @@ BwTrainerMsg_158:
 BwTrainerMsg_159:
 	.string "I lost, but I will think a lot harder,\nand that will make me a lot stronger!$"
 BwTrainerMsg_160:
-	.string "Your fashion sense...\nIt's kind of Nuvema Town-ish.$"
+	.string "Your fashion sense...\nIt's kind of Nuvema Town-ish.\p$"
 BwTrainerMsg_161:
 	.string "Oh, no!\nI thought I'd be the fashionista!$"
 BwTrainerMsg_162:
@@ -340,25 +340,25 @@ BwTrainerMsg_167:
 BwTrainerMsg_168:
 	.string "Being your opponent in battle is a new\nsource of strength to me. Thank you!$"
 BwTrainerMsg_169:
-	.string "I became a Pilot, which has been\nmy dream since I was a child.\lI am extremely strong! Bring it on!$"
+	.string "I became a Pilot, which has been\nmy dream since I was a child.\lI am extremely strong! Bring it on!\p$"
 BwTrainerMsg_170:
 	.string "Altitude is dropping slowly...\nI will prepare for landing.$"
 BwTrainerMsg_171:
 	.string "I became a Pilot, making the dream\nof my younger days a reality...\lThe weight is quite comfortable.$"
 BwTrainerMsg_172:
-	.string "Target lock acquired!\pI will shoot you down\nwith my flight technique!$"
+	.string "Target lock acquired!\pI will shoot you down\nwith my flight technique!\p$"
 BwTrainerMsg_173:
 	.string "What?!\nI missed the target.$"
 BwTrainerMsg_174:
 	.string "We can depend on a move that\nhits without fail when it counts.\pFor example, Aerial Ace and Swift\nare both surefire moves!$"
 BwTrainerMsg_175:
-	.string "The best Trainer of Ice-type Pokémon\nin the Cold Storage...\lThat's me!$"
+	.string "The best Trainer of Ice-type Pokémon\nin the Cold Storage...\lThat's me!\p$"
 BwTrainerMsg_176:
 	.string "Oh, no... I will train even harder\nat the Icirrus Gym.$"
 BwTrainerMsg_177:
 	.string "The Gym Leader in Icirrus City\nuses Ice-type Pokémon!\pIf you train your body and mind there,\nyou'll be fine with cold!$"
 BwTrainerMsg_178:
-	.string "The pure chill of the Cold Storage!\nTaste how cold it is!$"
+	.string "The pure chill of the Cold Storage!\nTaste how cold it is!\p$"
 BwTrainerMsg_179:
 	.string "Chilly?\nI feel the shiver pass along my spine.$"
 BwTrainerMsg_180:
@@ -370,37 +370,37 @@ BwTrainerMsg_182:
 BwTrainerMsg_183:
 	.string "$"
 BwTrainerMsg_184:
-	.string "We!\nWe are training here!\pNow let's train\nPokémon together!$"
+	.string "We!\nWe are training here!\pNow let's train\nPokémon together!\p$"
 BwTrainerMsg_185:
 	.string "Great!\nYou have a talent as a Trainer!$"
 BwTrainerMsg_186:
 	.string "I want to win against Gym Leaders,\nbut I want to win against you, too!$"
 BwTrainerMsg_187:
-	.string "My goal is to outperform Gym Leaders!\nCan you win against me?!$"
+	.string "My goal is to outperform Gym Leaders!\nCan you win against me?!\p$"
 BwTrainerMsg_188:
 	.string "My Pokémon fought well, didn't they?$"
 BwTrainerMsg_189:
 	.string "I have my goal!\nMy Pokémon are there for me!\lThat's why I can keep trying!$"
 BwTrainerMsg_190:
-	.string "POWER!\pPower is essential for both\nPokémon and football!$"
+	.string "POWER!\pPower is essential for both\nPokémon and football!\p$"
 BwTrainerMsg_191:
 	.string "Didn't I have enough power...?$"
 BwTrainerMsg_192:
 	.string "I am training to be the very best\nwith my Pokémon!$"
 BwTrainerMsg_193:
-	.string "An elegant Smasher\nhas an elegant battle!$"
+	.string "An elegant Smasher\nhas an elegant battle!\p$"
 BwTrainerMsg_194:
 	.string "E-e-even though I lost,\nI won't panic.$"
 BwTrainerMsg_195:
 	.string "Because I am a lady, I won't\nbe chagrined at losing the battle!$"
 BwTrainerMsg_196:
-	.string "The qualifying round is coming soon.\pI will practice smashes\nby using you as a wall!$"
+	.string "The qualifying round is coming soon.\pI will practice smashes\nby using you as a wall!\p$"
 BwTrainerMsg_197:
 	.string "Oh, whew! Must...catch...my breath.\nThat was some good training...$"
 BwTrainerMsg_198:
 	.string "You and I have just met! Let's start\nthis game from the beginning.$"
 BwTrainerMsg_199:
-	.string "One-two, one-two! Keep time with\neach other, and one-two punch!$"
+	.string "One-two, one-two! Keep time with\neach other, and one-two punch!\p$"
 BwTrainerMsg_200:
 	.string "Mayo: Two of us keeping time together...\nAhhhhhhhhhhhhhhhhh!!\pMay: Two of us keeping time together...\nAhhhhhhhhhhhhhhhhh!!$"
 BwTrainerMsg_201:
@@ -408,7 +408,7 @@ BwTrainerMsg_201:
 BwTrainerMsg_202:
 	.string "You've got only one Pokémon,\nso we cannot fight.$"
 BwTrainerMsg_203:
-	.string "We discuss what to do\nbefore a battle.$"
+	.string "We discuss what to do\nbefore a battle.\p$"
 BwTrainerMsg_204:
 	.string "$"
 BwTrainerMsg_205:
@@ -420,123 +420,123 @@ BwTrainerMsg_207:
 BwTrainerMsg_208:
 	.string "If you take something away,\nI will take it back... Remember that!$"
 BwTrainerMsg_209:
-	.string "Look, look! This is a Gym Badge\nfrom Striaton City!\pOh, you have it, too!\nThen let's have a Pokémon battle\lto see who is stronger!$"
+	.string "Look, look! This is a Gym Badge\nfrom Striaton City!\pOh, you have it, too!\nThen let's have a Pokémon battle\lto see who is stronger!\p$"
 BwTrainerMsg_210:
 	.string "Impressive! A battle with a\nGym Badge holder is different!$"
 BwTrainerMsg_211:
 	.string "You know, there's a pedestal at the\nentrance of each Pokémon Gym.\pIf you get that Gym's Badge,\nyour name will be carved there.$"
 BwTrainerMsg_212:
-	.string "I patrol Pinwheel Forest every day!\nA battle here is a piece of cake!$"
+	.string "I patrol Pinwheel Forest every day!\nA battle here is a piece of cake!\p$"
 BwTrainerMsg_213:
 	.string "What a huge mistake to lose\na battle in Pinwheel Forest!$"
 BwTrainerMsg_214:
-	.string "A Ranger always has one of these.\nI'll give it to you!$"
+	.string "A Ranger always has one of these.\nI'll give it to you!\p$"
 BwTrainerMsg_215:
 	.string "The forest is alive...\pSomething changes every day,\nso it's fun to patrol!$"
 BwTrainerMsg_216:
-	.string "Blend into the wilderness\nand talk to Pokémon with your heart.\lThat is a Ranger!$"
+	.string "Blend into the wilderness\nand talk to Pokémon with your heart.\lThat is a Ranger!\p$"
 BwTrainerMsg_217:
 	.string "Did you feel my wildness?$"
 BwTrainerMsg_218:
-	.string "I'm sure you can fully\nutilize this.$"
+	.string "I'm sure you can fully\nutilize this.\p$"
 BwTrainerMsg_219:
 	.string "If you blend into the wilderness too\nwell, you won't be noticed by Pokémon,\llet alone by people. That is a problem...$"
 BwTrainerMsg_220:
-	.string "Come on! Let's take\na deep breath.\pInhale, exhale.\nInhale, exhale.\pAll right! Next,\nlet our Pokémon fight!$"
+	.string "Come on! Let's take\na deep breath.\pInhale, exhale.\nInhale, exhale.\pAll right! Next,\nlet our Pokémon fight!\p$"
 BwTrainerMsg_221:
 	.string "In this situation...\nAll that comes out is a sigh...$"
 BwTrainerMsg_222:
-	.string "Well, a sigh and this lovely gift for you!$"
+	.string "Well, a sigh and this lovely gift for you!\p$"
 BwTrainerMsg_223:
 	.string "Different Pokémon can be found\nin different places.\pDoes that mean there is\na perfect place for everyone?$"
 BwTrainerMsg_224:
-	.string "Get great powers drawn from nature\nwithout opposing it.\lThat is the strength of Rangers!$"
+	.string "Get great powers drawn from nature\nwithout opposing it.\lThat is the strength of Rangers!\p$"
 BwTrainerMsg_225:
 	.string "You and your Pokémon make a great\nteam!$"
 BwTrainerMsg_226:
-	.string "This is one of the powers\nI got from nature.$"
+	.string "This is one of the powers\nI got from nature.\p$"
 BwTrainerMsg_227:
 	.string "Even the things you can't do alone,\nif you're with someone else...\pThat's right. We always\nhave Pokémon around us.\lIsn't that great?$"
 BwTrainerMsg_228:
-	.string "Why do Pokémon and people\nstay together...?\lThat's the theme of my research.$"
+	.string "Why do Pokémon and people\nstay together...?\lThat's the theme of my research.\p$"
 BwTrainerMsg_229:
 	.string "A ray of light shone in...\nI feel a little like that.$"
 BwTrainerMsg_230:
 	.string "Why do Pokémon and people\nstay together...?\pI think we stick together\nbecause we are different.$"
 BwTrainerMsg_231:
-	.string "If I apply what I just learned\nto the battle, I think I can win!$"
+	.string "If I apply what I just learned\nto the battle, I think I can win!\p$"
 BwTrainerMsg_232:
 	.string "I've even won against my teacher,\nthough...$"
 BwTrainerMsg_233:
 	.string "Knowing something and being\nable to do it seem pretty similar,\lbut they can be very different.$"
 BwTrainerMsg_234:
-	.string "My Pokémon's strong points!\nYou'll see them if you fight!$"
+	.string "My Pokémon's strong points!\nYou'll see them if you fight!\p$"
 BwTrainerMsg_235:
 	.string "Hey! Did you see\nmy Pokémon's strong points?!$"
 BwTrainerMsg_236:
 	.string "My Pokémon's strong points?\pHmmm...\pI don't know 'cause there are too\nmany!$"
 BwTrainerMsg_237:
-	.string "When it's cold, wear a lot of clothes!\pOnly humans could come up\nwith something so clever!$"
+	.string "When it's cold, wear a lot of clothes!\pOnly humans could come up\nwith something so clever!\p$"
 BwTrainerMsg_238:
 	.string "How we struggle in vain at the end\nalso shows how clever humans are!$"
 BwTrainerMsg_239:
 	.string "I'll tell you something clever.\pIf you use a Fire-type move on a\nPokémon that is frozen solid, the ice\lwill melt!$"
 BwTrainerMsg_240:
-	.string "Although I am in the Cold Storage,\nmy heart is burning!$"
+	.string "Although I am in the Cold Storage,\nmy heart is burning!\p$"
 BwTrainerMsg_241:
 	.string "Oh, no!$"
 BwTrainerMsg_242:
 	.string "Some Pokémon grow stronger\nwhen they get colder,\lwhile some Pokémon love hot places.\pThat's right! Everyone is different!\nEvery Pokémon is different!$"
 BwTrainerMsg_243:
-	.string "You're pretty energetic,\nconsidering the cold place we're in!\pLet's warm up with a Pokémon battle!$"
+	.string "You're pretty energetic,\nconsidering the cold place we're in!\pLet's warm up with a Pokémon battle!\p$"
 BwTrainerMsg_244:
 	.string "I warmed up, but I lost the battle,\nand my heart is freezing...$"
 BwTrainerMsg_245:
 	.string "I am storing thick fat\nto resist the cold.\p...I didn't just get fat.\nPlease don't get me wrong.$"
 BwTrainerMsg_246:
-	.string "...\p...R-ready to b-battle?$"
+	.string "...\p...R-ready to b-battle?\p$"
 BwTrainerMsg_247:
 	.string "...\p...I'm sh-shivering!$"
 BwTrainerMsg_248:
 	.string "...\p...Kn-know what?\n...Th-this place is cold.$"
 BwTrainerMsg_249:
-	.string "A traveling Backpacker\nmeets a traveling Trainer.$"
+	.string "A traveling Backpacker\nmeets a traveling Trainer.\p$"
 BwTrainerMsg_250:
 	.string "I may have been traveling\nto meet you... Just kidding!$"
 BwTrainerMsg_251:
 	.string "My journey taught me that a journey\nis not just going somewhere.\pMeeting people and learning from them\nare both part of my journey.$"
 BwTrainerMsg_252:
-	.string "I wanted to go to the Celestial Tower...\nbut I got lost and stranded.$"
+	.string "I wanted to go to the Celestial Tower...\nbut I got lost and stranded.\p$"
 BwTrainerMsg_253:
 	.string "Ah! I cannot go anywhere\nif I am stopping!$"
 BwTrainerMsg_254:
 	.string "To go to the Celestial Tower...\pWalk along the road! That's right!\pIf you keep walking, someday\nyou'll arrive at your destination.$"
 BwTrainerMsg_255:
-	.string "Oh! A Pokédex!\pI see. That is the reason\nfor your journey!$"
+	.string "Oh! A Pokédex!\pI see. That is the reason\nfor your journey!\p$"
 BwTrainerMsg_256:
 	.string "Impressive! That's what you'd expect\nfrom the owner of a Pokédex!$"
 BwTrainerMsg_257:
 	.string "I've heard that both Professor\nJunipers were Backpackers when they\lwere young.$"
 BwTrainerMsg_258:
-	.string "My travel partner is a Pokémon\nthat a popular guidebook recommended!$"
+	.string "My travel partner is a Pokémon\nthat a popular guidebook recommended!\p$"
 BwTrainerMsg_259:
 	.string "The guidebook does not tell me\nhow to win.$"
 BwTrainerMsg_260:
 	.string "According to the popular guidebook,\nNimbasa City is an entertainment city.\lIt must be full of fun!$"
 BwTrainerMsg_261:
-	.string "Do you want to pass through here?\pThen, you must greet me!$"
+	.string "Do you want to pass through here?\pThen, you must greet me!\p$"
 BwTrainerMsg_262:
 	.string "You!!\nWhat great strength you have!$"
 BwTrainerMsg_263:
 	.string "For a child like you, \na Bicycle is just right!\lIt is healthier, isn't it?$"
 BwTrainerMsg_264:
-	.string "Heheh!\nNobody can beat my speed and fury!$"
+	.string "Heheh!\nNobody can beat my speed and fury!\p$"
 BwTrainerMsg_265:
 	.string "I have lost!\nI am such a loser!$"
 BwTrainerMsg_266:
 	.string "Ah! I wish I could fly down\na much, much bigger road.\lThe Pokémon would be happy, too!$"
 BwTrainerMsg_267:
-	.string "Hey, hey, what have we here, boys?\pYou have good Pokémon.\nLet me see!$"
+	.string "Hey, hey, what have we here, boys?\pYou have good Pokémon.\nLet me see!\p$"
 BwTrainerMsg_268:
 	.string "Jim: G-good Pokémon.\nTo be honest, they are dazzling!\pCas: WHAT?\nHow could bad men like us lose...?$"
 BwTrainerMsg_269:
@@ -544,7 +544,7 @@ BwTrainerMsg_269:
 BwTrainerMsg_270:
 	.string "You've got only one Pokémon?\nA single battle is so boring!$"
 BwTrainerMsg_271:
-	.string "Hey, hey! A bad one teamed up\nwith another bad one!\pDo you know what it means?\pThat means we are very bad!$"
+	.string "Hey, hey! A bad one teamed up\nwith another bad one!\pDo you know what it means?\pThat means we are very bad!\p$"
 BwTrainerMsg_272:
 	.string "$"
 BwTrainerMsg_273:
@@ -552,61 +552,61 @@ BwTrainerMsg_273:
 BwTrainerMsg_274:
 	.string "What? You've only got one\nPokémon that can fight?\pI cannot take a cheap shot,\nfighting two against one!$"
 BwTrainerMsg_275:
-	.string "I'm a little bit strong.\nI will work out!$"
+	.string "I'm a little bit strong.\nI will work out!\p$"
 BwTrainerMsg_276:
 	.string "I got worked over...$"
 BwTrainerMsg_277:
 	.string "You're quite strong.\nYou have left the Little League!$"
 BwTrainerMsg_278:
-	.string "Hey!\nHey, let's practice together!\pI have to warn you--I will go all out\neven if we are just practicing!$"
+	.string "Hey!\nHey, let's practice together!\pI have to warn you--I will go all out\neven if we are just practicing!\p$"
 BwTrainerMsg_279:
 	.string "I was no match for you...\nThere is always someone better.$"
 BwTrainerMsg_280:
 	.string "I promise you!\pI will learn from this experience\nand become an even better player!$"
 BwTrainerMsg_281:
-	.string "There is no end\nto mastering Pokémon battles!$"
+	.string "There is no end\nto mastering Pokémon battles!\p$"
 BwTrainerMsg_282:
 	.string "There is an end\nfor this battle!$"
 BwTrainerMsg_283:
 	.string "It's hard to have no end,\nbut if you change your perspective,\lyou'll see we can enjoy them forever!$"
 BwTrainerMsg_284:
-	.string "I want to know how\nthe fighting Pokémon feel.\pThat's why I fight, too.\nThat's me, a Battle Girl!$"
+	.string "I want to know how\nthe fighting Pokémon feel.\pThat's why I fight, too.\nThat's me, a Battle Girl!\p$"
 BwTrainerMsg_285:
 	.string "When I lose, I cry with my Pokémon!\nThat's me, a Battle Girl!$"
 BwTrainerMsg_286:
 	.string "When you train every day,\nyour body moves as you like.\lIt feels really good!$"
 BwTrainerMsg_287:
-	.string "I test the challenge rock\nwith my fist every day!\pIt is important to make steady\nprogress, little by little.$"
+	.string "I test the challenge rock\nwith my fist every day!\pIt is important to make steady\nprogress, little by little.\p$"
 BwTrainerMsg_288:
 	.string "I still have not\ntried hard enough!$"
 BwTrainerMsg_289:
 	.string "I test the challenge rock every day\nwith my Pokémon!\pWhy don't you check out\nthe challenge rock\lwith a Fighting-type Pokémon?$"
 BwTrainerMsg_290:
-	.string "I am pleased to meet you.\pPlease allow me to introduce you\nto my Pokémon.$"
+	.string "I am pleased to meet you.\pPlease allow me to introduce you\nto my Pokémon.\p$"
 BwTrainerMsg_291:
 	.string "I had the honor of meeting\nyour Pokémon!$"
 BwTrainerMsg_292:
 	.string "Well, well, you are strong!\nI admire you.\lI would like to learn by watching you!$"
 BwTrainerMsg_293:
-	.string "Clerks exchange business cards.\pTrainers, of course, greet each other\nwith a Pokémon battle!$"
+	.string "Clerks exchange business cards.\pTrainers, of course, greet each other\nwith a Pokémon battle!\p$"
 BwTrainerMsg_294:
 	.string "What an impressive greeting!\nThat was a great Pokémon battle!$"
 BwTrainerMsg_295:
 	.string "When I was a child,\nI traveled with Pokémon...\pOf course, I am still raising Pokémon!\n'Cause Pokémon are my friends for life!$"
 BwTrainerMsg_296:
-	.string "My work is a Pokémon battle!$"
+	.string "My work is a Pokémon battle!\p$"
 BwTrainerMsg_297:
 	.string "Today's work\ndidn't go well...$"
 BwTrainerMsg_298:
 	.string "Our company develops goods\nfor Pokémon and Trainers.\pSo, Pokémon battles are also\nan important part of my work!$"
 BwTrainerMsg_299:
-	.string "I received intense training from Clay.\pNo Trainer around here\nis out of my league.$"
+	.string "I received intense training from Clay.\pNo Trainer around here\nis out of my league.\p$"
 BwTrainerMsg_300:
 	.string "Oh, no... I've found someone who's out\nof my league!$"
 BwTrainerMsg_301:
 	.string "Clay is a Gym Leader and\na company president.\lAnd he scolds me all the time.$"
 BwTrainerMsg_302:
-	.string "I was about to take a break,\nthen I met you!$"
+	.string "I was about to take a break,\nthen I met you!\p$"
 BwTrainerMsg_303:
 	.string "This encounter was a good one...\nfor you!$"
 BwTrainerMsg_304:
@@ -616,107 +616,107 @@ BwTrainerMsg_305:
 BwTrainerMsg_306:
 	.string "Wow, you really cleaned up!$"
 BwTrainerMsg_307:
-	.string "When Pokémon Trainers meet,\nwhat we do is, of course,\lengage in a Pokémon battle, don't we?$"
+	.string "When Pokémon Trainers meet,\nwhat we do is, of course,\lengage in a Pokémon battle, don't we?\p$"
 BwTrainerMsg_308:
 	.string "Oh no...\nI'm pathetic...$"
 BwTrainerMsg_309:
 	.string "Perhaps I meet people here because of\nguidance from my Pokémon.$"
 BwTrainerMsg_310:
-	.string "Oh?\nYou want to have a battle with me?\pAll right!\nI have a strong Pokémon.$"
+	.string "Oh?\nYou want to have a battle with me?\pAll right!\nI have a strong Pokémon.\p$"
 BwTrainerMsg_311:
 	.string "That's right.\nThe Pokémon is no longer with me.$"
 BwTrainerMsg_312:
 	.string "...The Pokémon is no longer with me.\p...That's not true.\nAs long as I remember,\lit will be with me forever.$"
 BwTrainerMsg_313:
-	.string "If you like, I will make\nyour Pokémon healthy!\pHowever! Let me challenge you\nto a battle first!$"
+	.string "If you like, I will make\nyour Pokémon healthy!\pHowever! Let me challenge you\nto a battle first!\p$"
 BwTrainerMsg_314:
 	.string "What? \nDid MY Pokémon lose energy?$"
 BwTrainerMsg_315:
-	.string "Now, as I promised,\nI will make your Pokémon healthy.$"
+	.string "Now, as I promised,\nI will make your Pokémon healthy.\p$"
 BwTrainerMsg_316:
 	.string "To make people healthy,\nDoctors go where they are needed.$"
 BwTrainerMsg_317:
-	.string "During a long journey,\nyou'll be happy if you meet a Doctor.\pIf you can win against me,\nI'll make your Pokémon healthy!$"
+	.string "During a long journey,\nyou'll be happy if you meet a Doctor.\pIf you can win against me,\nI'll make your Pokémon healthy!\p$"
 BwTrainerMsg_318:
 	.string "Your team is very healthy. Let me\njust fix your team up a little bit...$"
 BwTrainerMsg_319:
-	.string "After a Pokémon battle,\nlet them recover slowly.$"
+	.string "After a Pokémon battle,\nlet them recover slowly.\p$"
 BwTrainerMsg_320:
 	.string "Health is always crucial!\nIt really is.$"
 BwTrainerMsg_321:
-	.string "I've survived a lot of fierce battles\nwith my Pokémon!\pI don't think I will lose!$"
+	.string "I've survived a lot of fierce battles\nwith my Pokémon!\pI don't think I will lose!\p$"
 BwTrainerMsg_322:
 	.string "The one who survived\nfierce battles was you?!$"
 BwTrainerMsg_323:
 	.string "My heart is not broken.\pI will survive further fierce battles\nwith my Pokémon,\land I will become much stronger.$"
 BwTrainerMsg_324:
-	.string "Take this!\nThe winning strategy I've developed!$"
+	.string "Take this!\nThe winning strategy I've developed!\p$"
 BwTrainerMsg_325:
 	.string "Sigh...\nI feel down.$"
 BwTrainerMsg_326:
 	.string "I feel down only briefly!\pI am a Trainer. If I give up,\nmy Pokémon cannot do anything! Right?$"
 BwTrainerMsg_327:
-	.string "I will test you to see whether\nyou have what it takes...\pto aim for the Pokémon League!$"
+	.string "I will test you to see whether\nyou have what it takes...\pto aim for the Pokémon League!\p$"
 BwTrainerMsg_328:
 	.string "I see! I see, I see!\nI see, I see, I see, I see!$"
 BwTrainerMsg_329:
 	.string "They say that there is a strong\nChampion in the Pokémon League.\pSomeday, I will be able to challenge\nthe Pokémon League!$"
 BwTrainerMsg_330:
-	.string "I am an Ace Trainer!\nBasically, I am very strong.\pThe Unova region will be shaken\nif I lose.$"
+	.string "I am an Ace Trainer!\nBasically, I am very strong.\pThe Unova region will be shaken\nif I lose.\p$"
 BwTrainerMsg_331:
 	.string "...The meaning of my existence\nis being threatened right now!$"
 BwTrainerMsg_332:
 	.string "Someday, your existence will shake\nthis Unova region!\pMy loss looks more impressive\nif I praise you as a hotshot.$"
 BwTrainerMsg_333:
-	.string "Hey! My Pokémon are great.\nLook, look!$"
+	.string "Hey! My Pokémon are great.\nLook, look!\p$"
 BwTrainerMsg_334:
 	.string "Argh!$"
 BwTrainerMsg_335:
 	.string "I am called an Ace Trainer, but\nthat doesn't sit well with me.\p'Cause I just love Pokémon,\nand I just want to be strong!$"
 BwTrainerMsg_336:
-	.string "Even at an electrified place like this,\nif somebody challenges me,\lI will take that challenge.\lThat is an Ace Trainer!$"
+	.string "Even at an electrified place like this,\nif somebody challenges me,\lI will take that challenge.\lThat is an Ace Trainer!\p$"
 BwTrainerMsg_337:
 	.string "Hmmm...\nI am electrified!$"
 BwTrainerMsg_338:
 	.string "Bits of knowledge about electricity!\pAn electric current runs from plus\nto minus, and an electron runs\lfrom minus to plus.$"
 BwTrainerMsg_339:
-	.string "I'm really serious about training.\pI even visit this electrified cave\nto train myself and my Pokémon!$"
+	.string "I'm really serious about training.\pI even visit this electrified cave\nto train myself and my Pokémon!\p$"
 BwTrainerMsg_340:
 	.string "The electric shock racing...\nMe falling down...$"
 BwTrainerMsg_341:
 	.string "Some Pokémon like to live\nin this electrified cave...\pDon't you think that people\nshould stay out?$"
 BwTrainerMsg_342:
-	.string "I've improved my ability\nby fighting strong opponents,\lcatching them, and overtaking them!\pYou're strong!\nI'll overtake you at all costs!$"
+	.string "I've improved my ability\nby fighting strong opponents,\lcatching them, and overtaking them!\pYou're strong!\nI'll overtake you at all costs!\p$"
 BwTrainerMsg_343:
 	.string "I was far from catching up with you...\nYou are no ordinary person!!$"
 BwTrainerMsg_344:
 	.string "No time to feel down after a defeat!\pIf moaning over a loss made me strong,\nI would bemoan a loss forever, though.$"
 BwTrainerMsg_345:
-	.string "What pleases sleeping spirits\nis a hot Pokémon battle!$"
+	.string "What pleases sleeping spirits\nis a hot Pokémon battle!\p$"
 BwTrainerMsg_346:
 	.string "It's a spark of your flaming spirit!$"
 BwTrainerMsg_347:
 	.string "When I come here... At Celestial Tower,\nstrangely, I feel the urge to fight.\pDoes that prove I am alive?$"
 BwTrainerMsg_348:
-	.string "I'm here to understand the end\nof the world, but I don't quite get it.\pIf I have a battle,\nwill I be enlightened...?$"
+	.string "I'm here to understand the end\nof the world, but I don't quite get it.\pIf I have a battle,\nwill I be enlightened...?\p$"
 BwTrainerMsg_349:
 	.string "The end...\nIs that it?$"
 BwTrainerMsg_350:
 	.string "People, Pokémon...\nEven if the world is gone,\lthat is not the end.\lI feel sure of it.$"
 BwTrainerMsg_351:
-	.string "Indescribable energy\nis flowing to me!$"
+	.string "Indescribable energy\nis flowing to me!\p$"
 BwTrainerMsg_352:
 	.string "The energy is escaping...\nAww...$"
 BwTrainerMsg_353:
 	.string "A lot of energies are swirling\naround in the world,\lincluding hopes and dreams.$"
 BwTrainerMsg_354:
-	.string "...I still want to fight!\nWandering spirits command me!$"
+	.string "...I still want to fight!\nWandering spirits command me!\p$"
 BwTrainerMsg_355:
 	.string "Lemme breathe a sec...\nThe spirits have calmed down a bit.$"
 BwTrainerMsg_356:
 	.string "In a way...the Celestial Tower\nis a space full of desires to live.$"
 BwTrainerMsg_357:
-	.string "Watching a practice makes you feel\nthat you are stronger, too,\ldoesn't it?\lSo let's have a battle!$"
+	.string "Watching a practice makes you feel\nthat you are stronger, too,\ldoesn't it?\lSo let's have a battle!\p$"
 BwTrainerMsg_358:
 	.string "Hawk: ...I could not\ndo it well at all.\pDar: ...I could not\ndo it right at all.$"
 BwTrainerMsg_359:
@@ -724,7 +724,7 @@ BwTrainerMsg_359:
 BwTrainerMsg_360:
 	.string "We cannot have\na one-on-two battle.$"
 BwTrainerMsg_361:
-	.string "We were watching various team sports,\nand we wanted to fight as a duo, too!$"
+	.string "We were watching various team sports,\nand we wanted to fight as a duo, too!\p$"
 BwTrainerMsg_362:
 	.string "$"
 BwTrainerMsg_363:
@@ -732,7 +732,7 @@ BwTrainerMsg_363:
 BwTrainerMsg_364:
 	.string "We would like to have\na Pokémon battle as a duo.$"
 BwTrainerMsg_365:
-	.string "I get excited just by\ncoming to this stadium!!$"
+	.string "I get excited just by\ncoming to this stadium!!\p$"
 BwTrainerMsg_366:
 	.string "Joe: I got super excited!\pRoss: What a thrill!\nIt's taking my breath away!$"
 BwTrainerMsg_367:
@@ -740,7 +740,7 @@ BwTrainerMsg_367:
 BwTrainerMsg_368:
 	.string "We don't want to have\na one-on-two battle.$"
 BwTrainerMsg_369:
-	.string "If we fight in this stadium,\ndon't you think we will understand\lhow our star players feel?$"
+	.string "If we fight in this stadium,\ndon't you think we will understand\lhow our star players feel?\p$"
 BwTrainerMsg_370:
 	.string "$"
 BwTrainerMsg_371:
@@ -748,7 +748,7 @@ BwTrainerMsg_371:
 BwTrainerMsg_372:
 	.string "One-on-two? \nWe cannot fight like that.$"
 BwTrainerMsg_373:
-	.string "Watching people practicing\nmakes me want to get moving, too!\pSoooooo, let's practice\nPokémon battles.$"
+	.string "Watching people practicing\nmakes me want to get moving, too!\pSoooooo, let's practice\nPokémon battles.\p$"
 BwTrainerMsg_374:
 	.string "Masa: I laugh even though\nwe lost because it was fun!\pYas: Ah! I didn't cheer enough\nfor our Pokémon.$"
 BwTrainerMsg_375:
@@ -756,7 +756,7 @@ BwTrainerMsg_375:
 BwTrainerMsg_376:
 	.string "We cannot have\na one-on-two battle.$"
 BwTrainerMsg_377:
-	.string "We usually cheer for other people,\nbut today we would like\lto gather our courage\land have our own Pokémon battle.$"
+	.string "We usually cheer for other people,\nbut today we would like\lto gather our courage\land have our own Pokémon battle.\p$"
 BwTrainerMsg_378:
 	.string "$"
 BwTrainerMsg_379:
@@ -764,7 +764,7 @@ BwTrainerMsg_379:
 BwTrainerMsg_380:
 	.string "You have only one Pokémon that can\nfight. It's out of the question.$"
 BwTrainerMsg_381:
-	.string "Watching athletes practice with\nPokémon made me want to have a Pokémon\lbattle.$"
+	.string "Watching athletes practice with\nPokémon made me want to have a Pokémon\lbattle.\p$"
 BwTrainerMsg_382:
 	.string "Kay: Great!\nYou are like a professional!\pAli: How did you know?$"
 BwTrainerMsg_383:
@@ -772,7 +772,7 @@ BwTrainerMsg_383:
 BwTrainerMsg_384:
 	.string "We are two!\nWe use two Pokémon, too!$"
 BwTrainerMsg_385:
-	.string "Pokémon do\nwhat I cannot do.\pYou know how wonderful this is,\ndon't you?$"
+	.string "Pokémon do\nwhat I cannot do.\pYou know how wonderful this is,\ndon't you?\p$"
 BwTrainerMsg_386:
 	.string "$"
 BwTrainerMsg_387:
@@ -780,7 +780,7 @@ BwTrainerMsg_387:
 BwTrainerMsg_388:
 	.string "Aren't you in trouble if you don't have\nmore Pokémon that can fight?$"
 BwTrainerMsg_389:
-	.string "Which do you like better,\ntennis or basketball?$"
+	.string "Which do you like better,\ntennis or basketball?\p$"
 BwTrainerMsg_390:
 	.string "Ami: The game ended\nbefore I knew what was going on.\pEira: The combination of you\nand your Pokémon is great!$"
 BwTrainerMsg_391:
@@ -788,7 +788,7 @@ BwTrainerMsg_391:
 BwTrainerMsg_392:
 	.string "What? You have only one\nPokémon that can fight?$"
 BwTrainerMsg_393:
-	.string "We are always together!\nOur combination play must be great!$"
+	.string "We are always together!\nOur combination play must be great!\p$"
 BwTrainerMsg_394:
 	.string "$"
 BwTrainerMsg_395:
@@ -796,43 +796,43 @@ BwTrainerMsg_395:
 BwTrainerMsg_396:
 	.string "You have only one\nhealthy Pokémon...?$"
 BwTrainerMsg_397:
-	.string "Real Fishermen are impatient!\nSo we must battle immediately!$"
+	.string "Real Fishermen are impatient!\nSo we must battle immediately!\p$"
 BwTrainerMsg_398:
 	.string "I lost!\nIt's the end!!$"
 BwTrainerMsg_399:
 	.string "How do I know that real Fishermen\nare so impatient?\pBecause we change places frantically\nif we cannot catch Pokémon!$"
 BwTrainerMsg_400:
-	.string "Kids! Please cooperate with the\nphysical therapy for me and my Pokémon!$"
+	.string "Kids! Please cooperate with the\nphysical therapy for me and my Pokémon!\p$"
 BwTrainerMsg_401:
 	.string "My tackle was supposed to crush\neven Rock-type Pokémon...$"
 BwTrainerMsg_402:
 	.string "I was injured in a rough game, so\nI am undergoing some physical therapy.$"
 BwTrainerMsg_403:
-	.string "Join our team!\pActually, I will force you\nto join our team!$"
+	.string "Join our team!\pActually, I will force you\nto join our team!\p$"
 BwTrainerMsg_404:
 	.string "Our team doesn't need a Trainer\nwho is quite that strong!$"
 BwTrainerMsg_405:
 	.string "We are cooooool!\nWe hang out here every day!$"
 BwTrainerMsg_406:
-	.string "If I win, give me your Pokémon!$"
+	.string "If I win, give me your Pokémon!\p$"
 BwTrainerMsg_407:
 	.string "That was just a joke.\nYou didn't have to take it so seriously!$"
 BwTrainerMsg_408:
 	.string "Bah! I haven't fallen so low\nthat I would steal somebody's Pokémon\llike Team Plasma!$"
 BwTrainerMsg_409:
-	.string "Mua-ha-ha! I will leave here\nfor Victory Road.\lIt's my hobby to win against Trainers!$"
+	.string "Mua-ha-ha! I will leave here\nfor Victory Road.\lIt's my hobby to win against Trainers!\p$"
 BwTrainerMsg_410:
 	.string "I can't believe this!$"
 BwTrainerMsg_411:
 	.string "Rather than enjoying defeating\nsomeone, should I aim higher...?\pI guess the Pokémon League is the\nplace to find a better class of\lchallengers.$"
 BwTrainerMsg_412:
-	.string "Words are unnecessary! I can\nunderstand everything if we battle.$"
+	.string "Words are unnecessary! I can\nunderstand everything if we battle.\p$"
 BwTrainerMsg_413:
 	.string "...$"
 BwTrainerMsg_414:
 	.string "Though people and Pokémon\ncannot communicate with words,\lwe can communicate with our hearts!$"
 BwTrainerMsg_415:
-	.string "I trained and trained like a madman,\nand my Pokémon trained even more!$"
+	.string "I trained and trained like a madman,\nand my Pokémon trained even more!\p$"
 BwTrainerMsg_416:
 	.string "Yeah! Yeah!\nEven though I lost, I'm energetic!$"
 BwTrainerMsg_417:
@@ -856,219 +856,219 @@ BwTrainerMsg_425:
 BwTrainerMsg_426:
 	.string "This intense feeling that floods\nme after a defeat...\lI don't know how to describe it.$"
 BwTrainerMsg_427:
-	.string "Meow, meow, meow!\pThis sign means\nhave a battle with me!$"
+	.string "Meow, meow, meow!\pThis sign means\nhave a battle with me!\p$"
 BwTrainerMsg_428:
 	.string "Thank you for having a battle\nwith me!$"
 BwTrainerMsg_429:
 	.string "Meow, meow, meow!\pI am copying the Pokémon\nI used to live with.$"
 BwTrainerMsg_430:
-	.string "Victory Road!\pI'll test myself by fighting against\nyou to see if I am ready to climb it!$"
+	.string "Victory Road!\pI'll test myself by fighting against\nyou to see if I am ready to climb it!\p$"
 BwTrainerMsg_431:
 	.string "Agh...\nWas it too early for me?!$"
 BwTrainerMsg_432:
 	.string "Victory Road!\nIt is really amazing!\pThat's the road to\nthe Pokémon League!$"
 BwTrainerMsg_433:
-	.string "I'm a Hiker exploring caves.\nI will teach you the harshness of life\land the difficulty of Pokémon battles.$"
+	.string "I'm a Hiker exploring caves.\nI will teach you the harshness of life\land the difficulty of Pokémon battles.\p$"
 BwTrainerMsg_434:
 	.string "Well...\nGuess I'll take a hike.$"
 BwTrainerMsg_435:
 	.string "In the caves...\nPokémon lurk in the piles of dirt!$"
 BwTrainerMsg_436:
-	.string "Conquering a mountain means\nconquering your fears!\pCan you win against Pokémon\nthat have conquered many mountains?$"
+	.string "Conquering a mountain means\nconquering your fears!\pCan you win against Pokémon\nthat have conquered many mountains?\p$"
 BwTrainerMsg_437:
 	.string "You conquered a B-list mountain.\nThat B-lister is me!$"
 BwTrainerMsg_438:
 	.string "Hikers aim at summits.\pPokémon Trainers aim\nfor the Pokémon League!$"
 BwTrainerMsg_439:
-	.string "You need a Nurse's help?\pSure, if you can win against me,\nI'll make your Pokémon healthy!$"
+	.string "You need a Nurse's help?\pSure, if you can win against me,\nI'll make your Pokémon healthy!\p$"
 BwTrainerMsg_440:
 	.string "Come on!\nYour team is really healthy!$"
 BwTrainerMsg_441:
-	.string "OK! Then...\nTime to give your Pokémon some energy!$"
+	.string "OK! Then...\nTime to give your Pokémon some energy!\p$"
 BwTrainerMsg_442:
 	.string "It's wonderful that each Pokémon and\neach person can do something special!\pMe, I know how to make Pokémon healthy!$"
 BwTrainerMsg_443:
-	.string "Welcome to the Battle Company!\nSince you are here, battle with me.\lI won't take no for an answer!$"
+	.string "Welcome to the Battle Company!\nSince you are here, battle with me.\lI won't take no for an answer!\p$"
 BwTrainerMsg_444:
 	.string "Oh, dear. Aren't you being\ntoo hard on me?$"
 BwTrainerMsg_445:
 	.string "In the Battle Company, the stronger\nyou are, the higher the floor you work\lon.$"
 BwTrainerMsg_446:
-	.string "Hee hee! I am better at Pokémon battles\nthan I am at work!$"
+	.string "Hee hee! I am better at Pokémon battles\nthan I am at work!\p$"
 BwTrainerMsg_447:
 	.string "I'm good at Pokémon, but I still lost!$"
 BwTrainerMsg_448:
 	.string "A competent woman is\nas good at Pokémon battles\las she is at her work!$"
 BwTrainerMsg_449:
-	.string "Clay is at the bottom of the Gym,\nbut I will test you to see\lwhether you are skilled enough\lto face the Gym Leader.$"
+	.string "Clay is at the bottom of the Gym,\nbut I will test you to see\lwhether you are skilled enough\lto face the Gym Leader.\p$"
 BwTrainerMsg_450:
 	.string "Agh, so frustrating!\nMaybe I'm not skilled enough...$"
 BwTrainerMsg_451:
 	.string "I started Pokémon battles\nafter I grew up,\lbut I got so into it!$"
 BwTrainerMsg_452:
-	.string "Pouring rain... ?\nFighting Pokémon... ?$"
+	.string "Pouring rain... ?\nFighting Pokémon... ?\p$"
 BwTrainerMsg_453:
 	.string "Ah, hear the sad melody\nof a total defeat...$"
 BwTrainerMsg_454:
 	.string "Rain is a wonderful melody\nthat nature plays! ?$"
 BwTrainerMsg_455:
-	.string "Water fun with Pokémon!\nDo you want to play with us?$"
+	.string "Water fun with Pokémon!\nDo you want to play with us?\p$"
 BwTrainerMsg_456:
 	.string "Uh-oh... I lost.\nBut it was fun, so I'm satisfied.$"
 BwTrainerMsg_457:
 	.string "Aquatic sports with Pokémon!\nNothing is more fun than that!\pIt's 100% impossible to live\nwithout Pokémon.$"
 BwTrainerMsg_458:
-	.string "The splish-splosh sounds! Those were\nyour footsteps, weren't they?\lSo cute!$"
+	.string "The splish-splosh sounds! Those were\nyour footsteps, weren't they?\lSo cute!\p$"
 BwTrainerMsg_459:
 	.string "You are so strong--too strong to be\ncute!$"
 BwTrainerMsg_460:
 	.string "According to footstep\nfortune-telling...\pThose whose footsteps make a splish\nand a splosh are Trainers that Pokémon\llike.$"
 BwTrainerMsg_461:
-	.string "If you turn a parasol around, it's like a\nflower blossoming in the rain!$"
+	.string "If you turn a parasol around, it's like a\nflower blossoming in the rain!\p$"
 BwTrainerMsg_462:
 	.string "Ack...\nCome on!$"
 BwTrainerMsg_463:
 	.string "On rainy days, use a parasol,\nwear a coat, or get wet.\lDo as you like!$"
 BwTrainerMsg_464:
-	.string "I am a Rich Boy,\nso I have a great Pokémon!$"
+	.string "I am a Rich Boy,\nso I have a great Pokémon!\p$"
 BwTrainerMsg_465:
 	.string "I am a Rich Boy. Even though I lost,\nI'm not frustrated! Bah!$"
 BwTrainerMsg_466:
 	.string "I am a Rich Boy. I will go on a shopping\nspree to make myself feel better!$"
 BwTrainerMsg_467:
-	.string "Even when I am resting from too much\nshopping, I'm willing to battle!$"
+	.string "Even when I am resting from too much\nshopping, I'm willing to battle!\p$"
 BwTrainerMsg_468:
 	.string "Oh, no! I'm still the one to beat\nin shopping competitions, though!$"
 BwTrainerMsg_469:
 	.string "I'm very rich, but even I am pleased\nwith the selection at this shopping\lmall. I want to buy more!$"
 BwTrainerMsg_470:
-	.string "I will show you how energetic\nI've become just by being here!$"
+	.string "I will show you how energetic\nI've become just by being here!\p$"
 BwTrainerMsg_471:
 	.string "Naaatuuure!$"
 BwTrainerMsg_472:
-	.string "If I use this, will my Pokémon\nalso become energetic?$"
+	.string "If I use this, will my Pokémon\nalso become energetic?\p$"
 BwTrainerMsg_473:
 	.string "When we are surrounded by green, we\nfeel more energetic. Don't you think?\lThank you, Mother Nature!$"
 BwTrainerMsg_474:
-	.string "We are totally in sync!\pUsing our amazing connection,\nI will teach you all about Rangers!$"
+	.string "We are totally in sync!\pUsing our amazing connection,\nI will teach you all about Rangers!\p$"
 BwTrainerMsg_475:
 	.string "In fact, we learned\nall about you!$"
 BwTrainerMsg_476:
-	.string "Do you know much\nabout this Berry?$"
+	.string "Do you know much\nabout this Berry?\p$"
 BwTrainerMsg_477:
 	.string "Listen carefully...\pYou may hear the sound\nof breathing Pokémon and plants.$"
 BwTrainerMsg_478:
-	.string "Mother Nature changes her look\naccording to the seasons...\lThat's something I cherish!$"
+	.string "Mother Nature changes her look\naccording to the seasons...\lThat's something I cherish!\p$"
 BwTrainerMsg_479:
 	.string "OK!\nYou seem to cherish nature!$"
 BwTrainerMsg_480:
-	.string "When seasons change,\nMother Nature gives us this.$"
+	.string "When seasons change,\nMother Nature gives us this.\p$"
 BwTrainerMsg_481:
 	.string "Nature changes,\nand Pokémon evolve...\pHow can people change?$"
 BwTrainerMsg_482:
-	.string "It takes 20 or even 30 years\nfor a tree to be fully grown!\pWill you have a Pokémon battle\nthat pleases the trees?$"
+	.string "It takes 20 or even 30 years\nfor a tree to be fully grown!\pWill you have a Pokémon battle\nthat pleases the trees?\p$"
 BwTrainerMsg_483:
 	.string "I did my best...\nI am satisfied!$"
 BwTrainerMsg_484:
-	.string "This is what a tree gave me!$"
+	.string "This is what a tree gave me!\p$"
 BwTrainerMsg_485:
 	.string "It's a slow business,\ngrowing a tree.\pNo need to rush.\nRaise strong Pokémon slowly.$"
 BwTrainerMsg_486:
-	.string "I'll show you our style.\nMy Pokémon and nature are in harmony.$"
+	.string "I'll show you our style.\nMy Pokémon and nature are in harmony.\p$"
 BwTrainerMsg_487:
 	.string "Wasn't our style worthy?$"
 BwTrainerMsg_488:
-	.string "What do you let your Pokémon have?\nWhat is their style?$"
+	.string "What do you let your Pokémon have?\nWhat is their style?\p$"
 BwTrainerMsg_489:
 	.string "First, we'll create our own style!\pBecause I am hopeless\nat social niceties and fashions!$"
 BwTrainerMsg_490:
-	.string "It blends in among the trees and grass,\nand it shows its strength.\lSee the strength of my Pokémon!$"
+	.string "It blends in among the trees and grass,\nand it shows its strength.\lSee the strength of my Pokémon!\p$"
 BwTrainerMsg_491:
 	.string "What I wanted to see\nwas not YOUR strength...$"
 BwTrainerMsg_492:
-	.string "This is what Pokémon love.\nHere, take some!$"
+	.string "This is what Pokémon love.\nHere, take some!\p$"
 BwTrainerMsg_493:
 	.string "There is nature and there are cities,\nand it's lovely to have the choice.\pBoth people and Pokémon\ncan choose their favorite places!$"
 BwTrainerMsg_494:
-	.string "Hm! You are an interesting case!\nPlease help me with my experiment!$"
+	.string "Hm! You are an interesting case!\nPlease help me with my experiment!\p$"
 BwTrainerMsg_495:
 	.string "Hm-hum! It's difficult to get a result\nwith this method.$"
 BwTrainerMsg_496:
 	.string "When the wind blows, seeds fly.\pWhen seeds fly, flowers bloom.\pWhen the flowers bloom, we'll get seeds.\pEverything is connected!$"
 BwTrainerMsg_497:
-	.string "Just because I am a Scientist,\npeople think I am so serious!$"
+	.string "Just because I am a Scientist,\npeople think I am so serious!\p$"
 BwTrainerMsg_498:
 	.string "Shocking! Nooooo waaaay!\nI loooooost!$"
 BwTrainerMsg_499:
 	.string "To turn a ridiculous idea\ninto a reality...\pScience can make much more happen\nthan everyone thinks!$"
 BwTrainerMsg_500:
-	.string "Oh! An unfamiliar face!\pTo help scientific progress,\nplease lend me a hand!$"
+	.string "Oh! An unfamiliar face!\pTo help scientific progress,\nplease lend me a hand!\p$"
 BwTrainerMsg_501:
 	.string "Instead of lending a hand,\nyou gave me a workout!$"
 BwTrainerMsg_502:
 	.string "I don't know if science will make\neveryone happy, but if I believe it will,\lthat helps me do my best. That's a fact.$"
 BwTrainerMsg_503:
-	.string "I want to solve!\pAll the mysteries!\pIn the world!\pFor that purpose! I will keep fighting!$"
+	.string "I want to solve!\pAll the mysteries!\pIn the world!\pFor that purpose! I will keep fighting!\p$"
 BwTrainerMsg_504:
 	.string "Whether I win or lose!\nMysteries only deepen!$"
 BwTrainerMsg_505:
 	.string "I don't think I can solve\nall mysteries by myself!\pHowever! If I can discover something\nnew and help someone, I will be\lsatisfied!$"
 BwTrainerMsg_506:
-	.string "I've found a wonderful Trainer!\nI will research you immediately!$"
+	.string "I've found a wonderful Trainer!\nI will research you immediately!\p$"
 BwTrainerMsg_507:
 	.string "The results of my research have\nrevealed that you are the best!$"
 BwTrainerMsg_508:
 	.string "It is very exciting\nto unlock the secrets\lof Pokémon and their Trainers.$"
 BwTrainerMsg_509:
-	.string "I love this place! The electricity\ncharges up my inspiration!$"
+	.string "I love this place! The electricity\ncharges up my inspiration!\p$"
 BwTrainerMsg_510:
 	.string "Aha!  \nThat made a light bulb go on in my head!$"
 BwTrainerMsg_511:
 	.string "When a person moves,\nelectric signals travel in the body!\pAlso, when a person has an inspiration,\nelectric signals travel to the brain!$"
 BwTrainerMsg_512:
-	.string "Pokémon and Poké Balls\nare my real friends!\pJoin the training of\nour Pokémon Eleven!$"
+	.string "Pokémon and Poké Balls\nare my real friends!\pJoin the training of\nour Pokémon Eleven!\p$"
 BwTrainerMsg_513:
 	.string "Aghhhhh! I must still be green!\nI have plenty of guts, though!$"
 BwTrainerMsg_514:
 	.string "Both my Pokémon and I\nstill haven't gotten enough practice...\lIn terms of levels, that would be five...$"
 BwTrainerMsg_515:
-	.string "I am about to give a lecture\non the strength created by gathering\la proper balance of different Pokémon!$"
+	.string "I am about to give a lecture\non the strength created by gathering\la proper balance of different Pokémon!\p$"
 BwTrainerMsg_516:
 	.string "Bam! You lectured me!\nWhat a great Trainer!$"
 BwTrainerMsg_517:
 	.string "Team play with Pokémon\nbrought new fun to our sport.$"
 BwTrainerMsg_518:
-	.string "My dad is working in a Gym!\nI am receiving special training there!$"
+	.string "My dad is working in a Gym!\nI am receiving special training there!\p$"
 BwTrainerMsg_519:
 	.string "...Dad.\n...I couldn't win.$"
 BwTrainerMsg_520:
 	.string "I have Pokémon battles with my dad,\ntoo. My dad and I are quite evenly\lmatched!$"
 BwTrainerMsg_521:
-	.string "Workers carry Pokémon and loads.\nI am a Youngster.\pI am close to my Pokémon,\nand we all cooperate happily!$"
+	.string "Workers carry Pokémon and loads.\nI am a Youngster.\pI am close to my Pokémon,\nand we all cooperate happily!\p$"
 BwTrainerMsg_522:
 	.string "Ummmm! You're closer\nto your Pokémon than I am!$"
 BwTrainerMsg_523:
 	.string "It never occurred to you that\nthe Pokémon you find around containers\lcame here from another place?$"
 BwTrainerMsg_524:
-	.string "Sometimes you find more than just\nstrong Pokémon in the tall grass!$"
+	.string "Sometimes you find more than just\nstrong Pokémon in the tall grass!\p$"
 BwTrainerMsg_525:
 	.string "Strooooong!\nWhat a Trainer!!$"
 BwTrainerMsg_526:
 	.string "I will grow better and better\nby fighting Pokémon in the tall grass!$"
 BwTrainerMsg_527:
-	.string "Oh!\pOhhh?\pWhat?! That's not a Pokémon,\njust an ordinary Trainer!$"
+	.string "Oh!\pOhhh?\pWhat?! That's not a Pokémon,\njust an ordinary Trainer!\p$"
 BwTrainerMsg_528:
 	.string "You are not an ordinary Trainer.\nYou are a strong Trainer!!$"
 BwTrainerMsg_529:
 	.string "Have you heard that when tall grass\nwaves in the breeze,\la rare Pokémon jumps out?$"
 BwTrainerMsg_530:
-	.string "These are special Pokémon\nI just caught!$"
+	.string "These are special Pokémon\nI just caught!\p$"
 BwTrainerMsg_531:
 	.string "I just caught them\nand have not raised them yet!$"
 BwTrainerMsg_532:
 	.string "OK! I will catch some different Pokémon\nin Pinwheel Forest and have more\lfriends!$"
 BwTrainerMsg_533:
-	.string "OK! I'm brave and I'm bold!\nLet's get right to the battle!$"
+	.string "OK! I'm brave and I'm bold!\nLet's get right to the battle!\p$"
 BwTrainerMsg_534:
 	.string "Pfft... My bold bravery is vanishing into\nthe air...$"
 BwTrainerMsg_535:
@@ -1076,85 +1076,85 @@ BwTrainerMsg_535:
 BwTrainerMsg_536:
 	.string "I wanted to captivate you,\nbut I feel like I slipped and fell!$"
 BwTrainerMsg_537:
-	.string "I've seen a lot of Trainers!\pYou seem to have the same aura\nthat I felt from strong Trainers.$"
+	.string "I've seen a lot of Trainers!\pYou seem to have the same aura\nthat I felt from strong Trainers.\p$"
 BwTrainerMsg_538:
 	.string "Exactly!\nYour aura is exactly what I felt!$"
 BwTrainerMsg_539:
 	.string "You have abundant kindness\nas well as strength.$"
 BwTrainerMsg_540:
-	.string "I'm the best around here.\nCan you possibly be a match for me?$"
+	.string "I'm the best around here.\nCan you possibly be a match for me?\p$"
 BwTrainerMsg_541:
 	.string "Your talent and sense...\nBoth are dazzling.$"
 BwTrainerMsg_542:
 	.string "Perhaps the secret of your strength\nis your commitment.$"
 BwTrainerMsg_543:
-	.string "I am a Waiter who is good\nat Pokémon battles.$"
+	.string "I am a Waiter who is good\nat Pokémon battles.\p$"
 BwTrainerMsg_544:
 	.string "Wonderful battle! A learning\nexperience. ...Thanks for the tip!$"
 BwTrainerMsg_545:
 	.string "Our specialty is the best\nPokémon battles.$"
 BwTrainerMsg_546:
-	.string "Welcome!\pWould you like a cold drink\nwith your Pokémon battle?$"
+	.string "Welcome!\pWould you like a cold drink\nwith your Pokémon battle?\p$"
 BwTrainerMsg_547:
 	.string "That was a wonderful battle.\nBravo!$"
 BwTrainerMsg_548:
 	.string "Invigorating Soda Pop for exhausted\nPokémon after a battle!\lAvailable in any vending machine!$"
 BwTrainerMsg_549:
-	.string "Twist Mountain changes in every\nseason, and this old man changes in\levery battle!$"
+	.string "Twist Mountain changes in every\nseason, and this old man changes in\levery battle!\p$"
 BwTrainerMsg_550:
 	.string "Go easy on...\na grown-up?!$"
 BwTrainerMsg_551:
 	.string "This old man likes winter.\pSnow on Twist Mountain...\nhas an indescribable beauty.$"
 BwTrainerMsg_552:
-	.string "My Pokémon love the ore mined here,\nand they love fiery Pokémon battles!$"
+	.string "My Pokémon love the ore mined here,\nand they love fiery Pokémon battles!\p$"
 BwTrainerMsg_553:
 	.string "You got me!\nMy Pokémon thinks so, too!$"
 BwTrainerMsg_554:
 	.string "If Pokémon eat the ore inside a\nmountain, a hole grows, and our work\lspeeds up!\pPeople and Pokémon\nwork great together!$"
 BwTrainerMsg_555:
-	.string "The number two Trainer\non Twist Mountain is me!$"
+	.string "The number two Trainer\non Twist Mountain is me!\p$"
 BwTrainerMsg_556:
 	.string "From now on, you are the number two\nTrainer on Twist Mountain.$"
 BwTrainerMsg_557:
 	.string "From now on, I will be the\nnumber three Trainer on Twist Mountain.\pFor your information,\nthe number one is Clay!$"
 BwTrainerMsg_558:
-	.string "What do you think about the cannons?\pIsn't it great that you can\nexperience how flying Pokémon feel?\pNext, experience the feeling\nof losing a Pokémon battle!$"
+	.string "What do you think about the cannons?\pIsn't it great that you can\nexperience how flying Pokémon feel?\pNext, experience the feeling\nof losing a Pokémon battle!\p$"
 BwTrainerMsg_559:
 	.string "I was blown away!!$"
 BwTrainerMsg_560:
 	.string "I'll be stronger if I fight\nwhile thinking about Pokémon!\lVictory will come my way!$"
 BwTrainerMsg_561:
-	.string "Trainer! I bet you're\ntoo blown away to fight!$"
+	.string "Trainer! I bet you're\ntoo blown away to fight!\p$"
 BwTrainerMsg_562:
 	.string "What a calm person you are!\nYou're amazing!$"
 BwTrainerMsg_563:
 	.string "Cannons used once may be used again.\nIt's recycling! Precisely!$"
 BwTrainerMsg_564:
-	.string "In order to jump higher,\nI am practicing really hard!$"
+	.string "In order to jump higher,\nI am practicing really hard!\p$"
 BwTrainerMsg_565:
 	.string "No problem! Even though I lost,\nI will just prepare and jump again!$"
 BwTrainerMsg_566:
 	.string "Trainer! Do you remember\nwhat you were told at the beginning?\p“The cannons go up, down,\nleft, and right.\lYou can enter them from anywhere!“\pHow about that?\nI am good at imitating him, aren't I?$"
 BwTrainerMsg_567:
-	.string "My plans are perfectly honed!\nI cannot lose!$"
+	.string "My plans are perfectly honed!\nI cannot lose!\p$"
 BwTrainerMsg_568:
 	.string "No way! What part of my fighting style\ndid I forget to double-check?$"
 BwTrainerMsg_569:
 	.string "Check after check after check!\nComplacency leads to accidents!$"
 BwTrainerMsg_570:
-	.string "Battles in the Castelia Gym are\nbeautiful! They are pure art!!$"
+	.string "Battles in the Castelia Gym are\nbeautiful! They are pure art!!\p$"
 BwTrainerMsg_571:
 	.string "Falling beautifully...\nThis is also an art...$"
 BwTrainerMsg_572:
 	.string "If you step on two switches, two lamps\nwill light up and a gate will open!\lThis is also an art!$"
 BwTrainerMsg_573:
-	.string "I like the feeling of walking\nthrough the honey walls...\lI've walked through them many times.$"
+	.string "I like the feeling of walking\nthrough the honey walls...\lI've walked through them many times.\p$"
 BwTrainerMsg_574:
 	.string "How is this possible? I will walk through\nthe honey walls again.$"
 BwTrainerMsg_575:
 	.string "The honey walls...\nWhat do you think they are made of?\pDon't you think it is odd\nthat Burgh never tells us?$"
 BwTrainerMsg_576:
-	.string "What do you think? This Pokémon Gym...\nHow should I say? Isn't it full of...\loutrageous and mysterious charms?$"
+	.string "What do you think? This Pokémon Gym...\nHow should I say? Isn't it full of...\loutrageous and mysterious charms?\p$"
 BwTrainerMsg_577:
 	.string "As a Trainer,\nyou are full of charm!$"
 BwTrainerMsg_578:
@@ -1164,19 +1164,19 @@ BwTrainerMsg_579:
 BwTrainerMsg_580:
 	.string "I was defeated by your strong spirit.\nYou seem unfazed by anything!$"
 BwTrainerMsg_581:
-	.string "OK, challenger!\nBring it on!$"
+	.string "OK, challenger!\nBring it on!\p$"
 BwTrainerMsg_582:
 	.string "But then, but...\nI lost?!$"
 BwTrainerMsg_583:
 	.string "Get on the elevators,\nand go down and down!\pA Trainer's spirit means\ntake it as far as you can!$"
 BwTrainerMsg_584:
-	.string "When the elevator goes up,\nmy spirits rise!\pWhen the elevator goes down,\nmy spirits fall...\pIf you want to know why Clay\nis at the bottom, defeat me!$"
+	.string "When the elevator goes up,\nmy spirits rise!\pWhen the elevator goes down,\nmy spirits fall...\pIf you want to know why Clay\nis at the bottom, defeat me!\p$"
 BwTrainerMsg_585:
 	.string "I lost. There go my spirits...\naaaaaall the way down!$"
 BwTrainerMsg_586:
 	.string "Clay is waiting\nat the very bottom because...\phe wants to remember\nthat he was at the bottom in the past.$"
 BwTrainerMsg_587:
-	.string "I face my Pokémon,\nand we share our real feelings.\pSometimes that's what I do\nin this Pokémon Gym.$"
+	.string "I face my Pokémon,\nand we share our real feelings.\pSometimes that's what I do\nin this Pokémon Gym.\p$"
 BwTrainerMsg_588:
 	.string "Right now, my Pokémon and I\nboth feel the sting of defeat!$"
 BwTrainerMsg_589:
@@ -1208,97 +1208,97 @@ BwTrainerMsg_601:
 BwTrainerMsg_602:
 	.string "Dizzy...\nSo very dizzzzzy...$"
 BwTrainerMsg_603:
-	.string "Having traveled the world, I realized we\ncan communicate through our Pokémon.$"
+	.string "Having traveled the world, I realized we\ncan communicate through our Pokémon.\p$"
 BwTrainerMsg_604:
 	.string "That message came through loud and\nclear!$"
 BwTrainerMsg_605:
 	.string "Having traveled around the world,\nI learned that travel brings change!\pWe should not be afraid of change.$"
 BwTrainerMsg_606:
-	.string "Countless feelings infuse these ruins!\pIt's fun to imagine them!\nAnd how are you feeling?$"
+	.string "Countless feelings infuse these ruins!\pIt's fun to imagine them!\nAnd how are you feeling?\p$"
 BwTrainerMsg_607:
 	.string "I am feeling...\nvery upset because I could not win!$"
 BwTrainerMsg_608:
 	.string "People and Pokémon\neach have different feelings.\pAnd probably both are correct.$"
 BwTrainerMsg_609:
-	.string "Being with my Pokémon makes me happy\neven when we're in a bad situation!$"
+	.string "Being with my Pokémon makes me happy\neven when we're in a bad situation!\p$"
 BwTrainerMsg_610:
 	.string "Yes! It was fun that your and my\nPokémon were both so energetic!$"
 BwTrainerMsg_611:
 	.string "When I feel lonely at night,\nI curl up with my Pokémon\land watch the twinkling stars.\pI track the shooting stars\nand slow down the rhythm of my life.$"
 BwTrainerMsg_612:
-	.string "Whether I travel or not,\nI want to make a great discovery.$"
+	.string "Whether I travel or not,\nI want to make a great discovery.\p$"
 BwTrainerMsg_613:
 	.string "Oh! I may have discovered\nsomething good about you!$"
 BwTrainerMsg_614:
 	.string "The world is full of mysteries!\pThat's why I look closely.\nThat's why I listen carefully.\pI think, I reflect, and\nI discover something new.$"
 BwTrainerMsg_615:
-	.string "The Abilities of my Pokémon!\nI will show them to you.$"
+	.string "The Abilities of my Pokémon!\nI will show them to you.\p$"
 BwTrainerMsg_616:
 	.string "I could not make really good use\nof the Ability Mummy...$"
 BwTrainerMsg_617:
 	.string "If an Ability is changed to Mummy,\nthe Pokémon cannot use its original\lAbility. It's subtly devious, isn't it?$"
 BwTrainerMsg_618:
-	.string "Oh! That moment!\pThat's when we use Pokémon.$"
+	.string "Oh! That moment!\pThat's when we use Pokémon.\p$"
 BwTrainerMsg_619:
 	.string "Oh! Is it over already?$"
 BwTrainerMsg_620:
 	.string "Oh! That moment.\pThat's when you notice\nhow great Pokémon are!$"
 BwTrainerMsg_621:
-	.string "I am a Psychic, so just one look at you\ntells me that you are a Trainer!$"
+	.string "I am a Psychic, so just one look at you\ntells me that you are a Trainer!\p$"
 BwTrainerMsg_622:
 	.string "I am a Psychic,\nso I can tell the battle is over.$"
 BwTrainerMsg_623:
 	.string "Sifting the ever-changing sands...\nSifting my ever-changing feelings...\pTelepathy means others will be aware of\nmy feelings. That could be a good thing.\pWait! It means others will be aware when\nI have awkward or painful feelings, too!$"
 BwTrainerMsg_624:
-	.string "Let me battle with you!$"
+	.string "Let me battle with you!\p$"
 BwTrainerMsg_625:
 	.string "Wow...\nYou are my strongest challenger so far.$"
 BwTrainerMsg_626:
 	.string "Engage the switches and\nstart from the defined position.\pIf you try all the combinations,\nsomeday you'll find the right one!$"
 BwTrainerMsg_627:
-	.string "The problem is never\nwhether you can battle or not.\lIt's whether you will battle or not.$"
+	.string "The problem is never\nwhether you can battle or not.\lIt's whether you will battle or not.\p$"
 BwTrainerMsg_628:
 	.string "If you don't fight, you won't lose,\nbut you won't grow stronger, either.$"
 BwTrainerMsg_629:
 	.string "When you're not sure if you'll succeed,\nbuild momentum and take a leap!\pIt's fine! Because your Pokémon\nare always with you!$"
 BwTrainerMsg_630:
-	.string "The slippery frozen floor is perfect\nfor improving your sense of balance!$"
+	.string "The slippery frozen floor is perfect\nfor improving your sense of balance!\p$"
 BwTrainerMsg_631:
 	.string "I slipped and lost!$"
 BwTrainerMsg_632:
 	.string "Brycen slides on the frozen floor\nall the time, so it's worn down, and\lit looks like you can see the path...\lbut maybe I'm imagining it.$"
 BwTrainerMsg_633:
-	.string "Well, well, if you are feeling dizzy\nbecause of the Gym machines,\lI will stand in your path!$"
+	.string "Well, well, if you are feeling dizzy\nbecause of the Gym machines,\lI will stand in your path!\p$"
 BwTrainerMsg_634:
 	.string "Oh, dear me!$"
 BwTrainerMsg_635:
 	.string "Being fired into the air by cannons\nand spinning on the ice many times...\lIt's difficult to get Badges.$"
 BwTrainerMsg_636:
-	.string "I always calm myself and choose\nthe critical moment in a battle.$"
+	.string "I always calm myself and choose\nthe critical moment in a battle.\p$"
 BwTrainerMsg_637:
 	.string "Mmmm?! What?!\nNo way? Really?!$"
 BwTrainerMsg_638:
 	.string "Being calm and having no emotion\nare different.\pBrycen rejoices quietly,\nand he grows quietly in rage...$"
 BwTrainerMsg_639:
-	.string "I am the King of Karate!!\pI've taught my Pokémon moves\nthat they'll use in battle with you!$"
+	.string "I am the King of Karate!!\pI've taught my Pokémon moves\nthat they'll use in battle with you!\p$"
 BwTrainerMsg_640:
 	.string "I am the King of Karate!!\nI am skillful, but I lose quite often...$"
 BwTrainerMsg_641:
 	.string "I am from a fighting dojo in Kanto!!\nThis is my global debut, so to speak!$"
 BwTrainerMsg_642:
-	.string "Oh! Trainer!\nDo you want to learn a bitter lesson?$"
+	.string "Oh! Trainer!\nDo you want to learn a bitter lesson?\p$"
 BwTrainerMsg_643:
 	.string "The training is over!$"
 BwTrainerMsg_644:
 	.string "Going slowly is fine.\pIf I train every single day,\nI will be strong someday!$"
 BwTrainerMsg_645:
-	.string "Are you looking for a Pokémon here,\nor are you just taking a walk?\lEither way, have a battle with me!$"
+	.string "Are you looking for a Pokémon here,\nor are you just taking a walk?\lEither way, have a battle with me!\p$"
 BwTrainerMsg_646:
 	.string "What is it?\nI can't explain it, but you are great!$"
 BwTrainerMsg_647:
 	.string "Even if you forget about this battle,\nI will never forget this!$"
 BwTrainerMsg_648:
-	.string "Competitive eating\nis one thing I'm good at!$"
+	.string "Competitive eating\nis one thing I'm good at!\p$"
 BwTrainerMsg_649:
 	.string "What I am bad at\nis Pokémon battles...$"
 BwTrainerMsg_650:
@@ -1362,141 +1362,141 @@ BwTrainerMsg_678:
 BwTrainerMsg_679:
 	.string "My calculations... No! My careful\nschemes! The world should be mine!$"
 BwTrainerMsg_680:
-	.string "I am a Doctor!\pIf you have Pokémon in bad shape...\nLet me see your Pokémon in battle!$"
+	.string "I am a Doctor!\pIf you have Pokémon in bad shape...\nLet me see your Pokémon in battle!\p$"
 BwTrainerMsg_681:
 	.string "Your strength is fathomless!\nI am deeply impressed.$"
 BwTrainerMsg_682:
-	.string "Whether your Pokémon are healthy\nor not, I'll restore them to full health!$"
+	.string "Whether your Pokémon are healthy\nor not, I'll restore them to full health!\p$"
 BwTrainerMsg_683:
 	.string "I aim to be the best Doctor in the\nworld!\pBut first, I intend to become\nthe best Trainer in the world!$"
 BwTrainerMsg_684:
-	.string "An Ace Trainer like me has pride,\nso I won't lose!$"
+	.string "An Ace Trainer like me has pride,\nso I won't lose!\p$"
 BwTrainerMsg_685:
 	.string "I could not protect my pride.\nI'm mortified!$"
 BwTrainerMsg_686:
 	.string "Pride does not mean acting arrogantly!\pI'm really proud of what\nI have achieved in my life!$"
 BwTrainerMsg_687:
-	.string "I've thought about what I can do\nto help my Pokémon win, and\lfinally I figured out the answer!$"
+	.string "I've thought about what I can do\nto help my Pokémon win, and\lfinally I figured out the answer!\p$"
 BwTrainerMsg_688:
 	.string "I'm afraid I could not read\nwhat you wanted to do...$"
 BwTrainerMsg_689:
 	.string "Read what your opponent wants to do.\pYour opponent is human and may change\nplans from moment to moment. Be\lcareful!$"
 BwTrainerMsg_690:
-	.string "Before going to the Pokémon League,\nlet me test my skills!$"
+	.string "Before going to the Pokémon League,\nlet me test my skills!\p$"
 BwTrainerMsg_691:
 	.string "It's obvious, but there is always\nsomeone better...$"
 BwTrainerMsg_692:
 	.string "The Elite Four are said to be\nwaiting at the Pokémon League.\lI wonder what kind of people they are.$"
 BwTrainerMsg_693:
-	.string "Oh, boy...\nMy Pokémon want to brag about me.\pSo, let's start!$"
+	.string "Oh, boy...\nMy Pokémon want to brag about me.\pSo, let's start!\p$"
 BwTrainerMsg_694:
 	.string "Ouch!\nThey can't brag about me.$"
 BwTrainerMsg_695:
 	.string "Because I respect my opponents,\nI want to win against them!\pThat's why I want other people to think\nthey want to win against me!$"
 BwTrainerMsg_696:
-	.string "Whenever I am lost, I meet a Trainer!\nOf course, we're gonna fight!$"
+	.string "Whenever I am lost, I meet a Trainer!\nOf course, we're gonna fight!\p$"
 BwTrainerMsg_697:
 	.string "Mmmmm... It's not good\nto fight when I am lost.$"
 BwTrainerMsg_698:
 	.string "When people move ahead,\nthey get lost, or they stop...\pAt those moments, Pokémon give you\ncourage to keep moving forward!$"
 BwTrainerMsg_699:
-	.string "The people who pass by here\nhave such different moods!\pIt's fun to watch, and even more fun\nto fight against them!$"
+	.string "The people who pass by here\nhave such different moods!\pIt's fun to watch, and even more fun\nto fight against them!\p$"
 BwTrainerMsg_700:
 	.string "Mwa haha!\nIt's fun!$"
 BwTrainerMsg_701:
 	.string "Winning is good,\nbut winning is not everything...\lDon't lose sight of what's important!$"
 BwTrainerMsg_702:
-	.string "Wait! \nYou, young Trainer over there!\pLook at my Pokémon.$"
+	.string "Wait! \nYou, young Trainer over there!\pLook at my Pokémon.\p$"
 BwTrainerMsg_703:
 	.string "Not bad!\nI like your strength.$"
 BwTrainerMsg_704:
 	.string "As a Pokémon grows, its connection\nto its Trainer will improve,\land their bond becomes stronger!$"
 BwTrainerMsg_705:
-	.string "If there is a steep cave in the east,\nI go there and train my Pokémon, and\lif there is a strong Trainer in the west,\lI go there and challenge that Trainer!$"
+	.string "If there is a steep cave in the east,\nI go there and train my Pokémon, and\lif there is a strong Trainer in the west,\lI go there and challenge that Trainer!\p$"
 BwTrainerMsg_706:
 	.string "My Pokémon clearly lack\nproper training!!$"
 BwTrainerMsg_707:
 	.string "Pokémon training Pokémon...\pIf they live in rugged wilderness,\nthat can happen naturally.$"
 BwTrainerMsg_708:
-	.string "Oh, are you the legendary Pokémon\nthat is said to live here?$"
+	.string "Oh, are you the legendary Pokémon\nthat is said to live here?\p$"
 BwTrainerMsg_709:
 	.string "You startled me.\nYou are a person!$"
 BwTrainerMsg_710:
 	.string "In the story I know,\nthe legendary Pokémon\lwas training its student Pokémon.$"
 BwTrainerMsg_711:
-	.string "These Pokémon were born\non the same day and raised together!$"
+	.string "These Pokémon were born\non the same day and raised together!\p$"
 BwTrainerMsg_712:
 	.string "Oh!\nYou're pretty good!$"
 BwTrainerMsg_713:
 	.string "Our days with Pokémon\nare full of happiness, and\lour joys will grow as we live together!$"
 BwTrainerMsg_714:
-	.string "Please tell me what kinds of Pokémon\nare by your side and share your\lhappiness when you are happy!$"
+	.string "Please tell me what kinds of Pokémon\nare by your side and share your\lhappiness when you are happy!\p$"
 BwTrainerMsg_715:
 	.string "Wow!\nWonderful!$"
 BwTrainerMsg_716:
 	.string "When I've been happy or sad,\nthe Pokémon have always been with me.\pI hope I can stay with them\nas long as possible.$"
 BwTrainerMsg_717:
-	.string "Celestial Tower means a perfect tower!\pOh, never mind.\nLet's have a Pokémon battle.$"
+	.string "Celestial Tower means a perfect tower!\pOh, never mind.\nLet's have a Pokémon battle.\p$"
 BwTrainerMsg_718:
 	.string "You're really perfect!$"
 BwTrainerMsg_719:
 	.string "I am far from perfect...$"
 BwTrainerMsg_720:
-	.string "Pokémon that grew up in Unova and\nPokémon that grew up elsewhere--\lboth rest here quietly.$"
+	.string "Pokémon that grew up in Unova and\nPokémon that grew up elsewhere--\lboth rest here quietly.\p$"
 BwTrainerMsg_721:
 	.string "Your Pokémon are full of life!$"
 BwTrainerMsg_722:
 	.string "Pokémon that grew up in Unova and\nPokémon that grew up elsewhere--\lall are precious Pokémon...$"
 BwTrainerMsg_723:
-	.string "I will guess what you are...\pYou are...\na Pokémon Trainer!$"
+	.string "I will guess what you are...\pYou are...\na Pokémon Trainer!\p$"
 BwTrainerMsg_724:
 	.string "What was that?\nI guessed what you were, though.$"
 BwTrainerMsg_725:
 	.string "Everyone can make the effort\nto understand their opponent.$"
 BwTrainerMsg_726:
-	.string "The Dragon Gym in Opelucid City\nis where tough Trainers show\lthey can carve out their own path!$"
+	.string "The Dragon Gym in Opelucid City\nis where tough Trainers show\lthey can carve out their own path!\p$"
 BwTrainerMsg_727:
 	.string "I'm sure you can carve out\nyour own path!$"
 BwTrainerMsg_728:
 	.string "As the name suggests,\na Gym Leader is the top of a Gym!\pThe Leader is top of the heap\nat this Opelucid Gym!\pIf you want to meet the Leader,\nclimb up on the dragons' backs\land aim for the top floor!$"
 BwTrainerMsg_729:
-	.string "Do you understand\nhow the dragons' heads move?$"
+	.string "Do you understand\nhow the dragons' heads move?\p$"
 BwTrainerMsg_730:
 	.string "You're strong! I guess you want to\nknow about the dragons' heads pretty\lbadly.$"
 BwTrainerMsg_731:
 	.string "The dragons' arms go up and down...\pAnd depending on the arms,\nthe dragons' heads turn right and left\land move up and down, too.\pListen! Here is a hint!\pIf both arms point down,\nthe dragon's head sinks down, too.$"
 BwTrainerMsg_732:
-	.string "I will test you to see how well\nyou really know Pokémon!$"
+	.string "I will test you to see how well\nyou really know Pokémon!\p$"
 BwTrainerMsg_733:
 	.string "You are bringing out your Pokémon's\nfull potential!$"
 BwTrainerMsg_734:
 	.string "I am a Trainer. \nI don't have to get strong myself.\pAll I have to do is to support Pokémon\nso that they can fight at their best.$"
 BwTrainerMsg_735:
-	.string "By any chance,\nare you unsure of what to do?$"
+	.string "By any chance,\nare you unsure of what to do?\p$"
 BwTrainerMsg_736:
 	.string "What is this?\nI felt your confidence.$"
 BwTrainerMsg_737:
 	.string "The dragons in this Gym\ncan be elevators, too!$"
 BwTrainerMsg_738:
-	.string "I will tell a Trainer who beats me\nhow to move forward in this Gym!$"
+	.string "I will tell a Trainer who beats me\nhow to move forward in this Gym!\p$"
 BwTrainerMsg_739:
 	.string "Wow! \nYou beat me!$"
 BwTrainerMsg_740:
 	.string "Jump from a triangle mark!\pWhen you land on a switch on an arm,\nthe dragon's head will move,\land you can move ahead!$"
 BwTrainerMsg_741:
-	.string "Are you happy just hanging out\nwith Pokémon?\lOr do they have to be strong?\lWe'll see which type you are!$"
+	.string "Are you happy just hanging out\nwith Pokémon?\lOr do they have to be strong?\lWe'll see which type you are!\p$"
 BwTrainerMsg_742:
 	.string "Your Pokémon seem to be happy\njust hanging around with you!$"
 BwTrainerMsg_743:
 	.string "Every person loves Pokémon\nin a different way.\pGetting strong with my Pokémon...\nThat's the way I chose.$"
 BwTrainerMsg_744:
-	.string "I wonder what you will do\nas a Trainer?!$"
+	.string "I wonder what you will do\nas a Trainer?!\p$"
 BwTrainerMsg_745:
 	.string "Oh, you fight very well.\nYou are great!$"
 BwTrainerMsg_746:
 	.string "I love Pokémon battles!\pI never know what my opponent will do.\nIt gives me chills!\pWin or lose, it's the excitement\nof the fight that counts!$"
 BwTrainerMsg_747:
-	.string "My favorite word is “challenge“!\nDo you like challenges?$"
+	.string "My favorite word is “challenge“!\nDo you like challenges?\p$"
 BwTrainerMsg_748:
 	.string "You seem to like challenges!$"
 BwTrainerMsg_749:
@@ -1504,97 +1504,97 @@ BwTrainerMsg_749:
 BwTrainerMsg_750:
 	.string "Argh...\nMy heart aches!$"
 BwTrainerMsg_751:
-	.string "We have ten years' experience\nbattling! I give you a taste of a\lVeteran's skill!$"
+	.string "We have ten years' experience\nbattling! I give you a taste of a\lVeteran's skill!\p$"
 BwTrainerMsg_752:
 	.string "I guess the time spent\nis not everything!$"
 BwTrainerMsg_753:
 	.string "Getting stronger...\pis like walking down a road\nthat never ends,\lno matter how much you fight...\pIt's what this Dragon Gym is about.\nIt's the secret of the dragons'\lbacks...$"
 BwTrainerMsg_754:
-	.string "I've heard about you.\nI heard you work Pokémon hard!$"
+	.string "I've heard about you.\nI heard you work Pokémon hard!\p$"
 BwTrainerMsg_755:
 	.string "Yes, I heard you are strong.\nYou match what I heard exactly.$"
 BwTrainerMsg_756:
 	.string "To get to a lower level, stand still\nin the midst of quicksand.\pI'm not being kind...\nMy companions will defeat you.$"
 BwTrainerMsg_757:
-	.string "You!\nTo please my Pokémon, lose!$"
+	.string "You!\nTo please my Pokémon, lose!\p$"
 BwTrainerMsg_758:
 	.string "What a Trainer!$"
 BwTrainerMsg_759:
 	.string "Because of you,\nmy Pokémon lost!\lDon't you feel sorry for them?\pBesides, you are just depending\non your Pokémon for strength.$"
 BwTrainerMsg_760:
-	.string "If everyone frees their Pokémon,\nthere is no winning or losing!$"
+	.string "If everyone frees their Pokémon,\nthere is no winning or losing!\p$"
 BwTrainerMsg_761:
 	.string "If I don't have Pokémon,\nI won't lose like this!$"
 BwTrainerMsg_762:
 	.string "How dare you interrupt us\nwithout understanding us?$"
 BwTrainerMsg_763:
-	.string "We fight for the young king...\nThat's it!$"
+	.string "We fight for the young king...\nThat's it!\p$"
 BwTrainerMsg_764:
 	.string "My king...\nI am so sorry.$"
 BwTrainerMsg_765:
 	.string "Everything changes.\nUnova will also be born again.\lWhy don't you admit that?$"
 BwTrainerMsg_766:
-	.string "You can't change the world\nwithout a little pain!$"
+	.string "You can't change the world\nwithout a little pain!\p$"
 BwTrainerMsg_767:
 	.string "Ouch...\nI don't like pain.$"
 BwTrainerMsg_768:
 	.string "We're trying so hard to change the\nworld because nobody else is trying.\lYet...\pThat's right! You! Can you understand\nour lord N's feelings?$"
 BwTrainerMsg_769:
-	.string "Pokémon are too good for the likes of\nyou! They are amazing, but putting them\lin the hands of foolish Trainers can\lbring nothing good!$"
+	.string "Pokémon are too good for the likes of\nyou! They are amazing, but putting them\lin the hands of foolish Trainers can\lbring nothing good!\p$"
 BwTrainerMsg_770:
 	.string "Argh!\nAnnoying!$"
 BwTrainerMsg_771:
 	.string "Me, lose? Here I am, covered in sand,\nthrowing everything I have into it,\land I lose? Am I that much of a loser?\pIt should be your loss.\nAnd that's an order!$"
 BwTrainerMsg_772:
-	.string "I won't tolerate people\nwho have different ideas!$"
+	.string "I won't tolerate people\nwho have different ideas!\p$"
 BwTrainerMsg_773:
 	.string "Argh...\nI won't forgive you!$"
 BwTrainerMsg_774:
 	.string "I repeat! We won't tolerate people\nwho have different ideas!\pYour friends are waiting below--\nnow get out!$"
 BwTrainerMsg_775:
-	.string "When I am surrounded by rocks,\nmy spirit goes up!!$"
+	.string "When I am surrounded by rocks,\nmy spirit goes up!!\p$"
 BwTrainerMsg_776:
 	.string "When I lose,\nmy spirits sink...$"
 BwTrainerMsg_777:
 	.string "My spirits rise and fall.\nI'm just charmingly unpredictable!$"
 BwTrainerMsg_778:
-	.string "Why do I dig?\nWhy do you fight?\lLet's find out.$"
+	.string "Why do I dig?\nWhy do you fight?\lLet's find out.\p$"
 BwTrainerMsg_779:
 	.string "Your past experience...\nIs that the source of your strength?$"
 BwTrainerMsg_780:
 	.string "The more you fight,  \nthe stronger you'll be.\pThe more you dig, \nthe bigger the hole will be...\pIf you have a purpose, \nthere's no wasted effort!$"
 BwTrainerMsg_781:
-	.string "At work, we do our best. That is my, and\nmy Pokémon's, way of life!$"
+	.string "At work, we do our best. That is my, and\nmy Pokémon's, way of life!\p$"
 BwTrainerMsg_782:
 	.string "We did our best,\nand this is the result?!$"
 BwTrainerMsg_783:
 	.string "Well, well, I guess I'll go back to work.\p'Cause my precious Pokémon\nare better at work.$"
 BwTrainerMsg_784:
-	.string "My favorite things are:\nMountains! Meals! Pokémon!\lAnd fun battles!!$"
+	.string "My favorite things are:\nMountains! Meals! Pokémon!\lAnd fun battles!!\p$"
 BwTrainerMsg_785:
 	.string "Oh, ho ho!\nYou got me!$"
 BwTrainerMsg_786:
 	.string "Your team is so strong!\pBut my Pokémon were also\nquite good, weren't they?$"
 BwTrainerMsg_787:
-	.string "I'm chasing my dream,\nand I'm fighting for a victory!$"
+	.string "I'm chasing my dream,\nand I'm fighting for a victory!\p$"
 BwTrainerMsg_788:
 	.string "I can't catch that dream!$"
 BwTrainerMsg_789:
 	.string "I am looking for a legendary Pokémon\nsaid to be hiding in this cave.\pYes, it's true. Men are suckers for\nadventure, no matter how old we get!$"
 BwTrainerMsg_790:
-	.string "This cave is full of rocks\ngenerating electricity!\lThe electricity is charging me up!$"
+	.string "This cave is full of rocks\ngenerating electricity!\lThe electricity is charging me up!\p$"
 BwTrainerMsg_791:
 	.string "Yowch, a lightning spark!$"
 BwTrainerMsg_792:
 	.string "The sources of my energy are\nmy precious Pokémon!\lThis has been scientifically proven!!$"
 BwTrainerMsg_793:
-	.string "I will research and investigate\nyour Pokémon!$"
+	.string "I will research and investigate\nyour Pokémon!\p$"
 BwTrainerMsg_794:
 	.string "I must analyze my defeat...$"
 BwTrainerMsg_795:
 	.string "Why don't you go discover\nsomething else?$"
 BwTrainerMsg_796:
-	.string "I will unlock the mechanism\nand find the secret of your power!$"
+	.string "I will unlock the mechanism\nand find the secret of your power!\p$"
 BwTrainerMsg_797:
 	.string "I was so preoccupied with the\nmechanism, I forgot to concentrate on\lthe battle!$"
 BwTrainerMsg_798:
@@ -1632,7 +1632,7 @@ BwTrainerMsg_813:
 BwTrainerMsg_814:
 	.string "Whoa, whoa, come on now! I'm shocked to\nlose against a little kid!$"
 BwTrainerMsg_815:
-	.string "It's best to use what you have learned\nin order to master it!$"
+	.string "It's best to use what you have learned\nin order to master it!\p$"
 BwTrainerMsg_816:
 	.string "What can you learn by losing? I feel\nlike there's a “Eureka!“ here for me.$"
 BwTrainerMsg_817:
@@ -1664,13 +1664,13 @@ BwTrainerMsg_829:
 BwTrainerMsg_830:
 	.string "Impressive.\nBut why can't I win?!$"
 BwTrainerMsg_831:
-	.string "Well, at a time like this,\nlet's have a Pokémon battle!$"
+	.string "Well, at a time like this,\nlet's have a Pokémon battle!\p$"
 BwTrainerMsg_832:
 	.string "I see. \nWas that your favorite Pokémon?$"
 BwTrainerMsg_833:
 	.string "Wherever I go in the world,\nI have Pokémon battles!\pOnce I ask about someone's favorite\nPokémon, we soon become friends!$"
 BwTrainerMsg_834:
-	.string "My way of life is dynamic!$"
+	.string "My way of life is dynamic!\p$"
 BwTrainerMsg_835:
 	.string "My way of losing is\nalso dynamic!$"
 BwTrainerMsg_836:
@@ -1692,355 +1692,355 @@ BwTrainerMsg_843:
 BwTrainerMsg_844:
 	.string "$"
 BwTrainerMsg_845:
-	.string "The ideal movement of living things,\nsuch pure beauty!\pAh, let me behold them!$"
+	.string "The ideal movement of living things,\nsuch pure beauty!\pAh, let me behold them!\p$"
 BwTrainerMsg_846:
 	.string "I saw their beauty up close!$"
 BwTrainerMsg_847:
 	.string "You know, creatures that exert \nall their strength are always beautiful.$"
 BwTrainerMsg_848:
-	.string "If you win against me,\nI will give you something good\lfrom this backpack!$"
+	.string "If you win against me,\nI will give you something good\lfrom this backpack!\p$"
 BwTrainerMsg_849:
 	.string "You are great!\nAnd strong!$"
 BwTrainerMsg_850:
-	.string "Here you are.\nI will give you this as I promised!$"
+	.string "Here you are.\nI will give you this as I promised!\p$"
 BwTrainerMsg_851:
 	.string "It feels great to run as fast as you\ncan over mountains and through\lforests. Right?$"
 BwTrainerMsg_852:
-	.string "I came here on my journey,\nbut it's kind of lively here, isn't it?$"
+	.string "I came here on my journey,\nbut it's kind of lively here, isn't it?\p$"
 BwTrainerMsg_853:
 	.string "Is there a festival or something \ngoing on here?$"
 BwTrainerMsg_854:
-	.string "This is what I found during my trip.\nI don't need it, so I will give it to you.$"
+	.string "This is what I found during my trip.\nI don't need it, so I will give it to you.\p$"
 BwTrainerMsg_855:
 	.string "Everybody is dressed the same way.\nIs this some kind of ceremony?$"
 BwTrainerMsg_856:
-	.string "I bet athletes are not satisfied\nwith their games.\pThat's how I feel\nwhen I watch them.\pThe reason? If you win against me,\nI will tell you why!$"
+	.string "I bet athletes are not satisfied\nwith their games.\pThat's how I feel\nwhen I watch them.\pThe reason? If you win against me,\nI will tell you why!\p$"
 BwTrainerMsg_857:
 	.string "Are you pleased with your victory?\nOr are you unsatisfied?$"
 BwTrainerMsg_858:
-	.string "This Moomoo Milk is tasty\nand so very satisfying!$"
+	.string "This Moomoo Milk is tasty\nand so very satisfying!\p$"
 BwTrainerMsg_859:
 	.string "No matter how great their play is,\nthere is always a greater play.\pI am never satisfied with my bread,\neven though I bake it very well.\pI always want to make the next\nloaf even more delicious!$"
 BwTrainerMsg_860:
-	.string "A place where you can warm up! That's\nwhat I heard and why I came here! Let's\lturn up the heat on this thing!$"
+	.string "A place where you can warm up! That's\nwhat I heard and why I came here! Let's\lturn up the heat on this thing!\p$"
 BwTrainerMsg_861:
 	.string "The heat here is too much.\nI'm just burning up!$"
 BwTrainerMsg_862:
 	.string "My warrior's heart is burning!\nThank you for the hot battle!\pNext, I will stay on this hot streak\nand watch the game!$"
 BwTrainerMsg_863:
-	.string "To raise healthy Pokémon, you need\nto keep their minds and bodies active,\lwatching games and having battles!$"
+	.string "To raise healthy Pokémon, you need\nto keep their minds and bodies active,\lwatching games and having battles!\p$"
 BwTrainerMsg_864:
 	.string "It's so frustrating to lose! But it's\nalso important to learn from it.$"
 BwTrainerMsg_865:
 	.string "You learn more when you lose\nthan when you win!\lI think it's the same for sports, too.$"
 BwTrainerMsg_866:
-	.string "The Pokémon I raised are\nas good as professionals!$"
+	.string "The Pokémon I raised are\nas good as professionals!\p$"
 BwTrainerMsg_867:
 	.string "The Pokémon you raised\nare great, too!$"
 BwTrainerMsg_868:
 	.string "There are so many ways\nto raise Pokémon.$"
 BwTrainerMsg_869:
-	.string "I am not skipping work!$"
+	.string "I am not skipping work!\p$"
 BwTrainerMsg_870:
 	.string "If I had known this would happen,\nI would have worked diligently.$"
 BwTrainerMsg_871:
 	.string "Taking a productive break\nis also part of any job!$"
 BwTrainerMsg_872:
-	.string "Someone sent me a ticket, so I came.\nBut there's no game going on!$"
+	.string "Someone sent me a ticket, so I came.\nBut there's no game going on!\p$"
 BwTrainerMsg_873:
 	.string "I have a lot of work to do.\nWhat am I doing here?$"
 BwTrainerMsg_874:
 	.string "Athletes on off days are no better\nthan guys on days off.$"
 BwTrainerMsg_875:
-	.string "I wonder if there are great children\nwho will become stars someday\lwho are now just kids at my preschool.$"
+	.string "I wonder if there are great children\nwho will become stars someday\lwho are now just kids at my preschool.\p$"
 BwTrainerMsg_876:
 	.string "You are also quite brilliant, but\nreal stars are cool.$"
 BwTrainerMsg_877:
-	.string "You seem to have potential as a star.\nSo, will you please be my friend?$"
+	.string "You seem to have potential as a star.\nSo, will you please be my friend?\p$"
 BwTrainerMsg_878:
 	.string "Should I get autographs now from\nchildren who are likely to be stars?$"
 BwTrainerMsg_879:
-	.string "I love sports and Pokémon most of all.\pHow about a battle?\nThey used to call me the Cleaner!$"
+	.string "I love sports and Pokémon most of all.\pHow about a battle?\nThey used to call me the Cleaner!\p$"
 BwTrainerMsg_880:
 	.string "I could not stop all\nof your Pokémon's attacks...$"
 BwTrainerMsg_881:
 	.string "I used to be a Striker.\nI was responsible for scoring goals.\pNow I am a sweeper.\nI am responsible for sweeping floors.$"
 BwTrainerMsg_882:
-	.string "The athletes' Pokémon are great!\pBut my Pokémon are also great!$"
+	.string "The athletes' Pokémon are great!\pBut my Pokémon are also great!\p$"
 BwTrainerMsg_883:
 	.string "Your Pokémon are also great!$"
 BwTrainerMsg_884:
 	.string "I will strive to raise my Pokémon\nto that level!$"
 BwTrainerMsg_885:
-	.string "Did you see today's game?!\pThere was some great ball handling\nby players and Pokémon!\pThe excitement is pumping me up\nfor a battle!$"
+	.string "Did you see today's game?!\pThere was some great ball handling\nby players and Pokémon!\pThe excitement is pumping me up\nfor a battle!\p$"
 BwTrainerMsg_886:
 	.string "I lost, but I am still excited!$"
 BwTrainerMsg_887:
 	.string "The only place you can watch Pokémon\nenjoying sports is Nimbasa City!$"
 BwTrainerMsg_888:
-	.string "When I come here, I get hyper!\nSo, let's have a battle right away!$"
+	.string "When I come here, I get hyper!\nSo, let's have a battle right away!\p$"
 BwTrainerMsg_889:
 	.string "I lost against you too quickly!$"
 BwTrainerMsg_890:
 	.string "When I am watching a game, I get hyper!\nI just can't sit still!$"
 BwTrainerMsg_891:
-	.string "Doctor! Is there a Doctor\nin the audience?\pYes, I am a Doctor.\nLet's get into a battle.$"
+	.string "Doctor! Is there a Doctor\nin the audience?\pYes, I am a Doctor.\nLet's get into a battle.\p$"
 BwTrainerMsg_892:
 	.string "Oh! My Pokémon is all worn out!$"
 BwTrainerMsg_893:
-	.string "When Pokémon lose energy, Max Revive!\nYou should also take one with you.$"
+	.string "When Pokémon lose energy, Max Revive!\nYou should also take one with you.\p$"
 BwTrainerMsg_894:
 	.string "When I am watching a game,\nI just keep worrying about\lwhether an athlete will be injured.$"
 BwTrainerMsg_895:
-	.string "You chose to speak to me from\namong so many people!\lYou have a good eye!$"
+	.string "You chose to speak to me from\namong so many people!\lYou have a good eye!\p$"
 BwTrainerMsg_896:
 	.string "You are a worthy opponent!$"
 BwTrainerMsg_897:
-	.string "The way you use moves...\nQuite honestly, I like it!\pHere, this is for you!$"
+	.string "The way you use moves...\nQuite honestly, I like it!\pHere, this is for you!\p$"
 BwTrainerMsg_898:
 	.string "Heehee.\pEven when I am in the crowd,\npeople can tell I am strong.$"
 BwTrainerMsg_899:
-	.string "I usually act like an Ace Trainer,\nbut I want to be an ordinary girl,\lat least when I am here.$"
+	.string "I usually act like an Ace Trainer,\nbut I want to be an ordinary girl,\lat least when I am here.\p$"
 BwTrainerMsg_900:
 	.string "I don't want to think about Pokémon\nvery much right now!$"
 BwTrainerMsg_901:
-	.string "If I give you this,\nwill you leave me alone?$"
+	.string "If I give you this,\nwill you leave me alone?\p$"
 BwTrainerMsg_902:
 	.string "Even as an Ace Trainer, sometimes\nI just want to be an ordinary girl!\pI want to scream for the cool athletes,\nand enjoy my time.$"
 BwTrainerMsg_903:
-	.string "Which team will score next?!\nIf you can win, I will tell you!$"
+	.string "Which team will score next?!\nIf you can win, I will tell you!\p$"
 BwTrainerMsg_904:
 	.string "Aha!\nThat team will score next!$"
 BwTrainerMsg_905:
 	.string "My psychic power only works\nright before a player scores a point.$"
 BwTrainerMsg_906:
-	.string "Heheh...\pThe team I want to win\nalways wins!$"
+	.string "Heheh...\pThe team I want to win\nalways wins!\p$"
 BwTrainerMsg_907:
 	.string "What...? Was everything up till now\njust a coincidence...?$"
 BwTrainerMsg_908:
 	.string "Feelings matter when you cheer!\nIf I believe, I feel my team will win!$"
 BwTrainerMsg_909:
-	.string "Fishing is a perfectly respectable\nsport! Why isn't there a fishing\lstadium?!$"
+	.string "Fishing is a perfectly respectable\nsport! Why isn't there a fishing\lstadium?!\p$"
 BwTrainerMsg_910:
-	.string "...Of course, fishing is fun\nwhen you enjoy it in nature.$"
+	.string "...Of course, fishing is fun\nwhen you enjoy it in nature.\p$"
 BwTrainerMsg_911:
 	.string "I like quiet nature,\nbut I like lively places like this, too.$"
 BwTrainerMsg_912:
-	.string "A lot of sports started\nas Gentlemen's games!$"
+	.string "A lot of sports started\nas Gentlemen's games!\p$"
 BwTrainerMsg_913:
 	.string "Ladies and Gentlemen!\nThe game is over!$"
 BwTrainerMsg_914:
-	.string "Because I am a Gentleman,\nI will present you with this gift.$"
+	.string "Because I am a Gentleman,\nI will present you with this gift.\p$"
 BwTrainerMsg_915:
 	.string "Pokémon battles were born\nspontaneously when people and Pokémon\lfirst became friendly.$"
 BwTrainerMsg_916:
-	.string "Hey, hey, did you see that? Awesome!\nA lot of famous people from TV are here!$"
+	.string "Hey, hey, did you see that? Awesome!\nA lot of famous people from TV are here!\p$"
 BwTrainerMsg_917:
 	.string "Athletes are all coooool.\nI want to be like them.$"
 BwTrainerMsg_918:
 	.string "Aghhhhh. Why didn't I bring a camera,\nor a notebook for an autograph?$"
 BwTrainerMsg_919:
-	.string "Sports and juggling are the same. You\nmust entertain the audience! I will\lshow you the fruits of my practice.$"
+	.string "Sports and juggling are the same. You\nmust entertain the audience! I will\lshow you the fruits of my practice.\p$"
 BwTrainerMsg_920:
 	.string "While I am having a Pokémon battle,\nI catch ten balls!$"
 BwTrainerMsg_921:
 	.string "I have mastered the technique,\nbut I cannot use it!\lI just have to have real battles!$"
 BwTrainerMsg_922:
-	.string "That incredibly flashy dorm,\nand squealing cheerleaders all around...\pGrrr...\nI am envious!$"
+	.string "That incredibly flashy dorm,\nand squealing cheerleaders all around...\pGrrr...\nI am envious!\p$"
 BwTrainerMsg_923:
 	.string "What is so great about popular\nathletes? What is bad about martial\lartists?$"
 BwTrainerMsg_924:
 	.string "A run-down dojo, and a lot of shouts\nlike hai-ya and kee-up...\pIf I had known this before, I would have\nbeen a different kind of athlete.$"
 BwTrainerMsg_925:
-	.string "When I grow up,\nI will be a pro athlete!$"
+	.string "When I grow up,\nI will be a pro athlete!\p$"
 BwTrainerMsg_926:
 	.string "Waaaaah!\nI will never give you my autograph!$"
 BwTrainerMsg_927:
 	.string "I will practice my autograph\nfor when I go pro!$"
 BwTrainerMsg_928:
-	.string "My daddy is\nan athlete here!$"
+	.string "My daddy is\nan athlete here!\p$"
 BwTrainerMsg_929:
 	.string "Waaaaaah. Dadddddddy.$"
 BwTrainerMsg_930:
 	.string "...I won't cry.\n'Cause I promised my daddy.$"
 BwTrainerMsg_931:
-	.string "Even Socialites enjoy sports,\nin a very elegant way!\pA Pokémon battle is\na sport in a way!\lLet's fight elegantly!$"
+	.string "Even Socialites enjoy sports,\nin a very elegant way!\pA Pokémon battle is\na sport in a way!\lLet's fight elegantly!\p$"
 BwTrainerMsg_932:
 	.string "O-ho-ho!\nI lost so elegantly.$"
 BwTrainerMsg_933:
-	.string "Oh dear, I mistook this for a ball\nand ordered it. Now it's yours.$"
+	.string "Oh dear, I mistook this for a ball\nand ordered it. Now it's yours.\p$"
 BwTrainerMsg_934:
 	.string "First of all, we should enjoy\nsports and Pokémon battles!\pIf you get hung up on winning and\nlosing, you lose sight of what is most\lvaluable.$"
 BwTrainerMsg_935:
-	.string "I will be strong in Pokémon battles,\nand I will marry a professional athlete!$"
+	.string "I will be strong in Pokémon battles,\nand I will marry a professional athlete!\p$"
 BwTrainerMsg_936:
 	.string "Ah.\nI still have a long way to go!$"
 BwTrainerMsg_937:
-	.string "Your Pokémon are strong. I will give\nsomething good to a strong person!$"
+	.string "Your Pokémon are strong. I will give\nsomething good to a strong person!\p$"
 BwTrainerMsg_938:
 	.string "Strong people are always totally\nattractive. Don't you think?$"
 BwTrainerMsg_939:
-	.string "A Hiker, an athlete,\nand a Pokémon Trainer.\lDo you know what is important?$"
+	.string "A Hiker, an athlete,\nand a Pokémon Trainer.\lDo you know what is important?\p$"
 BwTrainerMsg_940:
 	.string "Grrrrrrr!\nClearly you know it!$"
 BwTrainerMsg_941:
 	.string "Prepare thoroughly. \nIf you don't, you can't do anything!$"
 BwTrainerMsg_942:
-	.string "I can't believe nobody has noticed me...\nI am a star!$"
+	.string "I can't believe nobody has noticed me...\nI am a star!\p$"
 BwTrainerMsg_943:
 	.string "Don't look at me. I lost!$"
 BwTrainerMsg_944:
 	.string "Whose autograph do you want?\nDon't you want one of mine?$"
 BwTrainerMsg_945:
-	.string "You are energetic!\nI will punish lazy children!$"
+	.string "You are energetic!\nI will punish lazy children!\p$"
 BwTrainerMsg_946:
 	.string "You just don't quit!\nYou are so energetic!$"
 BwTrainerMsg_947:
-	.string "OK! An energetic Trainer!\nTake this!$"
+	.string "OK! An energetic Trainer!\nTake this!\p$"
 BwTrainerMsg_948:
 	.string "Nurses need plenty of stamina,\nboth day and night!$"
 BwTrainerMsg_949:
-	.string "My darling is working here.\nHow about that? Are you envious?$"
+	.string "My darling is working here.\nHow about that? Are you envious?\p$"
 BwTrainerMsg_950:
 	.string "My darling is seriously the best.\nHe puts athletes to shame.$"
 BwTrainerMsg_951:
 	.string "My darling is a Janitor!\nHe cleans this entire big place\lby himself every day. Cool, huh?\lNobody else can do what he does.$"
 BwTrainerMsg_952:
-	.string "Games in the rain look extra tough,\ndon't they?\pI wonder what Pokémon battles\nin rain are like.$"
+	.string "Games in the rain look extra tough,\ndon't they?\pI wonder what Pokémon battles\nin rain are like.\p$"
 BwTrainerMsg_953:
 	.string "Well, this place is indoors,\nso they don't get rained out.$"
 BwTrainerMsg_954:
 	.string "If a stadium has a roof, \nthey can play a game anytime!$"
 BwTrainerMsg_955:
-	.string "Hey! It's me! It's me!\nI am the best Pilot in Unova!$"
+	.string "Hey! It's me! It's me!\nI am the best Pilot in Unova!\p$"
 BwTrainerMsg_956:
 	.string "You! You are daring!\nBe my apprentice!$"
 BwTrainerMsg_957:
 	.string "A once-in-a-lifetime flight!\nFly, fly, and fly away!$"
 BwTrainerMsg_958:
-	.string "Do you want to know\nhow the VIP seats are?\pI will tell you\nif you win against me!$"
+	.string "Do you want to know\nhow the VIP seats are?\pI will tell you\nif you win against me!\p$"
 BwTrainerMsg_959:
 	.string "VIP seats are very far away\nfrom the athletes!$"
 BwTrainerMsg_960:
 	.string "I could see the game fine, but\nthe athletes looked like grains of rice.$"
 BwTrainerMsg_961:
-	.string "You!\nYou are a fan of that person.\pI can tell!\nBut that person is mine!$"
+	.string "You!\nYou are a fan of that person.\pI can tell!\nBut that person is mine!\p$"
 BwTrainerMsg_962:
 	.string "Oh no, oh why?\nI am sorry...$"
 BwTrainerMsg_963:
 	.string "Come to think of it,\nthe more supporters there are,\lthe better.\pYou! Cheer until you lose your voice,\nand clap until your hands fall off!$"
 BwTrainerMsg_964:
-	.string "When I am watching a game,\nI feel like I should be moving, too!$"
+	.string "When I am watching a game,\nI feel like I should be moving, too!\p$"
 BwTrainerMsg_965:
 	.string "That was a good workout!$"
 BwTrainerMsg_966:
 	.string "The dorm is fine, but I want to play\nsports outdoors.$"
 BwTrainerMsg_967:
-	.string "I want to drag people here and have\nthem enlist as Pokémon Rangers.$"
+	.string "I want to drag people here and have\nthem enlist as Pokémon Rangers.\p$"
 BwTrainerMsg_968:
 	.string "Wow! Electrifying!\nYou are so goooood!$"
 BwTrainerMsg_969:
 	.string "You! Be a Pokémon Ranger!\nI will give you a good workout!$"
 BwTrainerMsg_970:
-	.string "Watch a game during a study break!\nHave a battle during a game break!$"
+	.string "Watch a game during a study break!\nHave a battle during a game break!\p$"
 BwTrainerMsg_971:
 	.string "Gah!\nThis is so not relaxing!$"
 BwTrainerMsg_972:
 	.string "When I come here for fun,\nI can study more efficiently!$"
 BwTrainerMsg_973:
-	.string "OK, I decided!\nIf I win against you,\lI will be a Gym Leader!$"
+	.string "OK, I decided!\nIf I win against you,\lI will be a Gym Leader!\p$"
 BwTrainerMsg_974:
 	.string "Ummmm...\nMaybe I'm not ready to be a Gym Leader?$"
 BwTrainerMsg_975:
 	.string "I have to consider what I will be\nby trying a lot of things!$"
 BwTrainerMsg_976:
-	.string "I wonder if being good at sports\nand being good at battles are related?$"
+	.string "I wonder if being good at sports\nand being good at battles are related?\p$"
 BwTrainerMsg_977:
 	.string "It was very helpful...$"
 BwTrainerMsg_978:
-	.string "Ummmm. You are\nquite interesting.\pPlease have this!$"
+	.string "Ummmm. You are\nquite interesting.\pPlease have this!\p$"
 BwTrainerMsg_979:
 	.string "Both sports and Pokémon are\nlike a science for me!$"
 BwTrainerMsg_980:
-	.string "I am stuck inside the lab,\nwith a medicinal smell every day,\land then I get stressed out.$"
+	.string "I am stuck inside the lab,\nwith a medicinal smell every day,\land then I get stressed out.\p$"
 BwTrainerMsg_981:
 	.string "Waaaaaahhh! Frustrating!$"
 BwTrainerMsg_982:
-	.string "Breaking out made me feel better!\nHere's a token of my appreciation.$"
+	.string "Breaking out made me feel better!\nHere's a token of my appreciation.\p$"
 BwTrainerMsg_983:
 	.string "Let's have another Pokémon battle\nsometime, so we won't be stressed out!$"
 BwTrainerMsg_984:
-	.string "These are not shorts!\nThese are half pants!$"
+	.string "These are not shorts!\nThese are half pants!\p$"
 BwTrainerMsg_985:
 	.string "You were so strong that\nmy half pants almost fell down!$"
 BwTrainerMsg_986:
-	.string "You are awesome!\nHere's an awesome gift for you!$"
+	.string "You are awesome!\nHere's an awesome gift for you!\p$"
 BwTrainerMsg_987:
 	.string "I envy basketball players. 'Cause they\nwear shorts, not half pants.\pBut baseball and football\nuniforms are also cool!$"
 BwTrainerMsg_988:
-	.string "Mmm!\nYou smell like an athlete!$"
+	.string "Mmm!\nYou smell like an athlete!\p$"
 BwTrainerMsg_989:
 	.string "I see. That is the smell\nthat strong people give off...$"
 BwTrainerMsg_990:
-	.string "You seem to be getting even stronger...\nOK. Please take this.$"
+	.string "You seem to be getting even stronger...\nOK. Please take this.\p$"
 BwTrainerMsg_991:
 	.string "I hope you will get even stronger\nby using it.$"
 BwTrainerMsg_992:
-	.string "Wow, you have a lot of Badges.\nLet me see your skills!$"
+	.string "Wow, you have a lot of Badges.\nLet me see your skills!\p$"
 BwTrainerMsg_993:
 	.string "That fighting style reminds me\nof the old days!$"
 BwTrainerMsg_994:
-	.string "A person like you should use\ntop-shelf items--like this!$"
+	.string "A person like you should use\ntop-shelf items--like this!\p$"
 BwTrainerMsg_995:
 	.string "No matter how old we get,\nlet's stay Trainers!$"
 BwTrainerMsg_996:
-	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!\p$"
 BwTrainerMsg_997:
 	.string "The battle made me\neven thirstier!$"
 BwTrainerMsg_998:
-	.string "Here you are.\nI will give you something good!$"
+	.string "Here you are.\nI will give you something good!\p$"
 BwTrainerMsg_999:
 	.string "At a place like this,\nit's good to drink a lot of water!$"
 BwTrainerMsg_1000:
-	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!\p$"
 BwTrainerMsg_1001:
 	.string "The battle made me\neven thirstier!$"
 BwTrainerMsg_1002:
-	.string "Here you are.\nI will give you something good!$"
+	.string "Here you are.\nI will give you something good!\p$"
 BwTrainerMsg_1003:
 	.string "At a place like this,\nit's good to drink a lot of water!$"
 BwTrainerMsg_1004:
-	.string "Let's have a battle on these grounds,\nwhich I keep looking sharp!$"
+	.string "Let's have a battle on these grounds,\nwhich I keep looking sharp!\p$"
 BwTrainerMsg_1005:
 	.string "The best battle\non the best ground!$"
 BwTrainerMsg_1006:
 	.string "OK! I will keep the grounds\nlooking perfect!$"
 BwTrainerMsg_1007:
-	.string "This air of excitement brings back\nmemories. In those days, I was also...$"
+	.string "This air of excitement brings back\nmemories. In those days, I was also...\p$"
 BwTrainerMsg_1008:
 	.string "It makes my old wound ache...$"
 BwTrainerMsg_1009:
 	.string "I may not look like it,\nbut I used to be quite an athlete.$"
 BwTrainerMsg_1010:
-	.string "Are you a criminal?!$"
+	.string "Are you a criminal?!\p$"
 BwTrainerMsg_1011:
 	.string "Oh, you are not a criminal...\nSorry! Lo siento!$"
 BwTrainerMsg_1012:
 	.string "I'm here because I heard someone\naround here was faking points.$"
 BwTrainerMsg_1013:
-	.string "What? A battle at a place like this?\nWait! Everybody is watching us!$"
+	.string "What? A battle at a place like this?\nWait! Everybody is watching us!\p$"
 BwTrainerMsg_1014:
 	.string "Well, thanks to you, \nI overcame my stage fright.$"
 BwTrainerMsg_1015:
 	.string "What? Nobody is watching me?\nNooooo. Look at me, please!$"
 BwTrainerMsg_1016:
-	.string "I want you to tell me something!$"
+	.string "I want you to tell me something!\p$"
 BwTrainerMsg_1017:
 	.string "You showed me your full strength!$"
 BwTrainerMsg_1018:
 	.string "I will work at the Battle Subway\nfrom now on, but...\lwhere is it?$"
 BwTrainerMsg_1019:
-	.string "I want to play tennis\nlike a strong athlete!$"
+	.string "I want to play tennis\nlike a strong athlete!\p$"
 BwTrainerMsg_1020:
 	.string "Joe: A no-point game\nagainst you 'cause you're strong...\pRoss: A no-point game\n'cause we could not win at all!$"
 BwTrainerMsg_1021:
@@ -2048,7 +2048,7 @@ BwTrainerMsg_1021:
 BwTrainerMsg_1022:
 	.string "Only one Pokémon?\nThen, we cannot have a battle.$"
 BwTrainerMsg_1023:
-	.string "I want to play ball\nlike a strong athlete!$"
+	.string "I want to play ball\nlike a strong athlete!\p$"
 BwTrainerMsg_1024:
 	.string "$"
 BwTrainerMsg_1025:
@@ -2056,7 +2056,7 @@ BwTrainerMsg_1025:
 BwTrainerMsg_1026:
 	.string "Only one Pokémon?\nI prefer a doubles match.$"
 BwTrainerMsg_1027:
-	.string "Whoosh! Whoosh!\nI can fight like that!$"
+	.string "Whoosh! Whoosh!\nI can fight like that!\p$"
 BwTrainerMsg_1028:
 	.string "Joe: Fffffft...\nFffffft, fffffft... The ball needs air.\pRoss: Faaaault!\nI missed a serve!$"
 BwTrainerMsg_1029:
@@ -2064,7 +2064,7 @@ BwTrainerMsg_1029:
 BwTrainerMsg_1030:
 	.string "Whoosh! Whoosh!$"
 BwTrainerMsg_1031:
-	.string "Hah!\pDid you see my power serve?\pAnd my Pokémon is\neven stronger!$"
+	.string "Hah!\pDid you see my power serve?\pAnd my Pokémon is\neven stronger!\p$"
 BwTrainerMsg_1032:
 	.string "$"
 BwTrainerMsg_1033:
@@ -2072,7 +2072,7 @@ BwTrainerMsg_1033:
 BwTrainerMsg_1034:
 	.string "Hah!$"
 BwTrainerMsg_1035:
-	.string "I love to watch professionals play!\nYaaaay! I won't lose, either!$"
+	.string "I love to watch professionals play!\nYaaaay! I won't lose, either!\p$"
 BwTrainerMsg_1036:
 	.string "Ai: What?\nDid we lose...?\pCiel: Ouch... I knew watching a game and\nplaying it are different!$"
 BwTrainerMsg_1037:
@@ -2080,7 +2080,7 @@ BwTrainerMsg_1037:
 BwTrainerMsg_1038:
 	.string "Exciting!$"
 BwTrainerMsg_1039:
-	.string "I want to move elegantly, too!\nHey! Have a battle with me!$"
+	.string "I want to move elegantly, too!\nHey! Have a battle with me!\p$"
 BwTrainerMsg_1040:
 	.string "$"
 BwTrainerMsg_1041:
@@ -2088,7 +2088,7 @@ BwTrainerMsg_1041:
 BwTrainerMsg_1042:
 	.string "Thrilling!$"
 BwTrainerMsg_1043:
-	.string "Oh!\pAthletes are looking over this way!\nLet's have a battle to impress them.$"
+	.string "Oh!\pAthletes are looking over this way!\nLet's have a battle to impress them.\p$"
 BwTrainerMsg_1044:
 	.string "Masa: Agghhh!\nWe showed them an embarrassing scene.\pYas: Hurrah! Hurrah!\nMy Pokémon! What...?$"
 BwTrainerMsg_1045:
@@ -2096,7 +2096,7 @@ BwTrainerMsg_1045:
 BwTrainerMsg_1046:
 	.string "Is that athlete looking at me?\nNo, he's not.$"
 BwTrainerMsg_1047:
-	.string "If I win in a Pokémon battle,\ncheer for this team.$"
+	.string "If I win in a Pokémon battle,\ncheer for this team.\p$"
 BwTrainerMsg_1048:
 	.string "$"
 BwTrainerMsg_1049:
@@ -2104,7 +2104,7 @@ BwTrainerMsg_1049:
 BwTrainerMsg_1050:
 	.string "Ummmm. The cheering for this team\nis not nearly loud enough...$"
 BwTrainerMsg_1051:
-	.string "Look at this buff body!\nAnd the Pokémon that support it!\pLet's have a Pokémon battle\nto show off my greatness!$"
+	.string "Look at this buff body!\nAnd the Pokémon that support it!\pLet's have a Pokémon battle\nto show off my greatness!\p$"
 BwTrainerMsg_1052:
 	.string "Masa: The greatness of basketball...\nI think you got it.\pYas: Shall we curl up \nlike balls?$"
 BwTrainerMsg_1053:
@@ -2112,7 +2112,7 @@ BwTrainerMsg_1053:
 BwTrainerMsg_1054:
 	.string "Hmph! Hmph!\pFirst-class athletes \nspeak with their backs.$"
 BwTrainerMsg_1055:
-	.string "The way the athletes scramble\nfor that ball...\pI wish they'd fight over me that way!$"
+	.string "The way the athletes scramble\nfor that ball...\pI wish they'd fight over me that way!\p$"
 BwTrainerMsg_1056:
 	.string "$"
 BwTrainerMsg_1057:
@@ -2120,7 +2120,7 @@ BwTrainerMsg_1057:
 BwTrainerMsg_1058:
 	.string "The way the athletes scramble\nfor that ball...\pI wish they'd fight over me that way!$"
 BwTrainerMsg_1059:
-	.string "If you win, I will tell you\nwhy I like basketball!$"
+	.string "If you win, I will tell you\nwhy I like basketball!\p$"
 BwTrainerMsg_1060:
 	.string "Kat: Come on!\pPhae: Look! Even though we lost, \nthe ball is still spinning!$"
 BwTrainerMsg_1061:
@@ -2128,7 +2128,7 @@ BwTrainerMsg_1061:
 BwTrainerMsg_1062:
 	.string "Basketball... No, no. For a battle, \nyou need to have two Pokémon.$"
 BwTrainerMsg_1063:
-	.string "My special skill is that I can\nspin a ball on my finger.\lI can spin it forever!$"
+	.string "My special skill is that I can\nspin a ball on my finger.\lI can spin it forever!\p$"
 BwTrainerMsg_1064:
 	.string "$"
 BwTrainerMsg_1065:
@@ -2136,7 +2136,7 @@ BwTrainerMsg_1065:
 BwTrainerMsg_1066:
 	.string "Basketball... No, no. For a battle,\nyou need to have two Pokémon.$"
 BwTrainerMsg_1067:
-	.string "Look!\nMy defense is magnificent!$"
+	.string "Look!\nMy defense is magnificent!\p$"
 BwTrainerMsg_1068:
 	.string "Hawk: It's strange. When professionals\nare playing, it looks so easy...\pDar: I guess we cannot play\nquite as well as the professionals...$"
 BwTrainerMsg_1069:
@@ -2144,7 +2144,7 @@ BwTrainerMsg_1069:
 BwTrainerMsg_1070:
 	.string "DE-fense! DE-fense!$"
 BwTrainerMsg_1071:
-	.string "Look!\nMy magnificent offense!$"
+	.string "Look!\nMy magnificent offense!\p$"
 BwTrainerMsg_1072:
 	.string "$"
 BwTrainerMsg_1073:
@@ -2152,7 +2152,7 @@ BwTrainerMsg_1073:
 BwTrainerMsg_1074:
 	.string "Offffffense!$"
 BwTrainerMsg_1075:
-	.string "The bond of football fans\nis stronger than any tackle!$"
+	.string "The bond of football fans\nis stronger than any tackle!\p$"
 BwTrainerMsg_1076:
 	.string "Hawk: The bond between you and\nyour Pokémon is strong, too!\pDar: This feeling will go well past\nthe goal line...$"
 BwTrainerMsg_1077:
@@ -2160,7 +2160,7 @@ BwTrainerMsg_1077:
 BwTrainerMsg_1078:
 	.string "Our bond as fans\nis way stronger than this!$"
 BwTrainerMsg_1079:
-	.string "My cheer will go over the goal line\nand will be heard for a million miles!$"
+	.string "My cheer will go over the goal line\nand will be heard for a million miles!\p$"
 BwTrainerMsg_1080:
 	.string "$"
 BwTrainerMsg_1081:
@@ -2168,7 +2168,7 @@ BwTrainerMsg_1081:
 BwTrainerMsg_1082:
 	.string "Come on! Cheer louder!\nYell! Yell!$"
 BwTrainerMsg_1083:
-	.string "I mainly play on offense.\nMy friend is mainly defense.\pI will show you the teamwork\nof football fans!$"
+	.string "I mainly play on offense.\nMy friend is mainly defense.\pI will show you the teamwork\nof football fans!\p$"
 BwTrainerMsg_1084:
 	.string "Cam: The teamwork of your Pokémon\nis outstanding!\pAbby: I'm super impressed!$"
 BwTrainerMsg_1085:
@@ -2176,7 +2176,7 @@ BwTrainerMsg_1085:
 BwTrainerMsg_1086:
 	.string "You know, football is a team sport!\nPlease prepare at least two Pokémon!$"
 BwTrainerMsg_1087:
-	.string "Double Battles!\pThis is the best way to feel\nthe heat of the game of football!$"
+	.string "Double Battles!\pThis is the best way to feel\nthe heat of the game of football!\p$"
 BwTrainerMsg_1088:
 	.string "$"
 BwTrainerMsg_1089:
@@ -2184,7 +2184,7 @@ BwTrainerMsg_1089:
 BwTrainerMsg_1090:
 	.string "Double Battles!\pYou need at least two Pokémon to feel\nthe heat of the game of football!$"
 BwTrainerMsg_1091:
-	.string "Boom-boom-badum! Ha!\nBoom-boom-badum! Listen to the fans'\ldrumbeat!$"
+	.string "Boom-boom-badum! Ha!\nBoom-boom-badum! Listen to the fans'\ldrumbeat!\p$"
 BwTrainerMsg_1092:
 	.string "Les: Thank you for listening to the\nbeat of our spirit!\pWeb: Thank you for listening to the yell\nof our spirit!$"
 BwTrainerMsg_1093:
@@ -2192,7 +2192,7 @@ BwTrainerMsg_1093:
 BwTrainerMsg_1094:
 	.string "Bam-bam-bam! Ha! Bam-bam-bam!\nI see the end coming?$"
 BwTrainerMsg_1095:
-	.string "Beep-beep-beep! Ha! Ta-roo Ta-raaa!\nListen to the fans shout!$"
+	.string "Beep-beep-beep! Ha! Ta-roo Ta-raaa!\nListen to the fans shout!\p$"
 BwTrainerMsg_1096:
 	.string "$"
 BwTrainerMsg_1097:
@@ -2200,7 +2200,7 @@ BwTrainerMsg_1097:
 BwTrainerMsg_1098:
 	.string "Beep-beep-beep! Ha! Ta-roo ta-raaa!\nListen to the fans shout!$"
 BwTrainerMsg_1099:
-	.string "Olé, olé, oléeee!\nThis is the fan song I wrote!\pThe Pokémon listening to this song\ntry harder than usual!$"
+	.string "Olé, olé, oléeee!\nThis is the fan song I wrote!\pThe Pokémon listening to this song\ntry harder than usual!\p$"
 BwTrainerMsg_1100:
 	.string "Kay: Olé, olé...\nHuh? It's over.\pAli: You are very strong!$"
 BwTrainerMsg_1101:
@@ -2208,7 +2208,7 @@ BwTrainerMsg_1101:
 BwTrainerMsg_1102:
 	.string "Olé, olé, oléeee!\nI am cheering now!\pIf you have two Pokémon,\nI don't mind battling with you!$"
 BwTrainerMsg_1103:
-	.string "My friend came here with me...\nShe comes 'cause she wants to sing\lmore than cheering for the team.$"
+	.string "My friend came here with me...\nShe comes 'cause she wants to sing\lmore than cheering for the team.\p$"
 BwTrainerMsg_1104:
 	.string "$"
 BwTrainerMsg_1105:
@@ -2216,7 +2216,7 @@ BwTrainerMsg_1105:
 BwTrainerMsg_1106:
 	.string "With only one Pokémon,\nit's a bit hard to battle.$"
 BwTrainerMsg_1107:
-	.string "Hey, you!\nDo you know what offside means?$"
+	.string "Hey, you!\nDo you know what offside means?\p$"
 BwTrainerMsg_1108:
 	.string "Kay: What we just saw is offside!\nI bet it's offside!\pAli: B... Baaaaah!\nI won't tell you anymore!$"
 BwTrainerMsg_1109:
@@ -2224,7 +2224,7 @@ BwTrainerMsg_1109:
 BwTrainerMsg_1110:
 	.string "Off!$"
 BwTrainerMsg_1111:
-	.string "Hey, shall I tell you\nabout the offside penalty?$"
+	.string "Hey, shall I tell you\nabout the offside penalty?\p$"
 BwTrainerMsg_1112:
 	.string "$"
 BwTrainerMsg_1113:
@@ -2232,7 +2232,7 @@ BwTrainerMsg_1113:
 BwTrainerMsg_1114:
 	.string "Side!$"
 BwTrainerMsg_1115:
-	.string "The bases loaded with two outs\nin the bottom of the ninth inning...\lAfter that... Isn't that obvious?$"
+	.string "The bases loaded with two outs\nin the bottom of the ninth inning...\lAfter that... Isn't that obvious?\p$"
 BwTrainerMsg_1116:
 	.string "Alf: Strike!\nGame over! Yes, the end!\pFred: Ah, my Poké Ball!$"
 BwTrainerMsg_1117:
@@ -2240,7 +2240,7 @@ BwTrainerMsg_1117:
 BwTrainerMsg_1118:
 	.string "Striiiiike!!$"
 BwTrainerMsg_1119:
-	.string "I don't have a home-run ball,\nbut I do have a Poké Ball!$"
+	.string "I don't have a home-run ball,\nbut I do have a Poké Ball!\p$"
 BwTrainerMsg_1120:
 	.string "$"
 BwTrainerMsg_1121:
@@ -2248,7 +2248,7 @@ BwTrainerMsg_1121:
 BwTrainerMsg_1122:
 	.string "Ball!$"
 BwTrainerMsg_1123:
-	.string "Hit a home run!$"
+	.string "Hit a home run!\p$"
 BwTrainerMsg_1124:
 	.string "Ami: We're slammed.\pEira: I'm going home.$"
 BwTrainerMsg_1125:
@@ -2256,7 +2256,7 @@ BwTrainerMsg_1125:
 BwTrainerMsg_1126:
 	.string "A one-on-two battle is\ntoo funky!$"
 BwTrainerMsg_1127:
-	.string "Hey, what does “long ball“ mean?$"
+	.string "Hey, what does “long ball“ mean?\p$"
 BwTrainerMsg_1128:
 	.string "$"
 BwTrainerMsg_1129:
@@ -2264,7 +2264,7 @@ BwTrainerMsg_1129:
 BwTrainerMsg_1130:
 	.string "We two battle together, so\nyou need two Pokémon!$"
 BwTrainerMsg_1131:
-	.string "Hey, you!\pDon't smile at my favorite player.$"
+	.string "Hey, you!\pDon't smile at my favorite player.\p$"
 BwTrainerMsg_1132:
 	.string "Ami: Argh! We lost,\nand it's your fault.\pEira: You should try harder.\nDon't drag me down.$"
 BwTrainerMsg_1133:
@@ -2272,7 +2272,7 @@ BwTrainerMsg_1133:
 BwTrainerMsg_1134:
 	.string "Argh, because of you, \nwe're in a big pinch.$"
 BwTrainerMsg_1135:
-	.string "Argh, annoying!\pIt's none of your business\nwho I cheer for.$"
+	.string "Argh, annoying!\pIt's none of your business\nwho I cheer for.\p$"
 BwTrainerMsg_1136:
 	.string "$"
 BwTrainerMsg_1137:
@@ -2280,151 +2280,151 @@ BwTrainerMsg_1137:
 BwTrainerMsg_1138:
 	.string "No way! Argh, we are losing\nbecause you are not really trying!$"
 BwTrainerMsg_1139:
-	.string "I am quite strong.\nI will work out today, too!$"
+	.string "I am quite strong.\nI will work out today, too!\p$"
 BwTrainerMsg_1140:
 	.string "I... I got worked over.$"
 BwTrainerMsg_1141:
 	.string "Your strength!\nYou pack quite a punch!$"
 BwTrainerMsg_1142:
-	.string "POWER!!\pIf you have power that nobody can\nbeat, you can win both Pokémon battles\land football games!$"
+	.string "POWER!!\pIf you have power that nobody can\nbeat, you can win both Pokémon battles\land football games!\p$"
 BwTrainerMsg_1143:
 	.string "I...still don't have enough power?$"
 BwTrainerMsg_1144:
 	.string "Mmmm... Maybe I should\ntrain more...$"
 BwTrainerMsg_1145:
-	.string "Pokémon and Poké Balls\nare my real friends!\pJoin the training of\nour Pokémon Eleven!$"
+	.string "Pokémon and Poké Balls\nare my real friends!\pJoin the training of\nour Pokémon Eleven!\p$"
 BwTrainerMsg_1146:
 	.string "Aghhhhh! I am still such a rookie!\nBut I have more guts than anybody else!$"
 BwTrainerMsg_1147:
 	.string "My Pokémon and I still haven't\npracticed enough...\pTo put it in levels, we're maybe a ten...$"
 BwTrainerMsg_1148:
-	.string "I am stronger than ever.\nI will work out today, too!!$"
+	.string "I am stronger than ever.\nI will work out today, too!!\p$"
 BwTrainerMsg_1149:
 	.string "I got worked over.$"
 BwTrainerMsg_1150:
 	.string "A swing and a miss...\nI can't keep up with your strength!$"
 BwTrainerMsg_1151:
-	.string "POWER!!!\pWith my ripped muscles,\nI will overcome everything!$"
+	.string "POWER!!!\pWith my ripped muscles,\nI will overcome everything!\p$"
 BwTrainerMsg_1152:
 	.string "I still don't have\nenough muscles...?!$"
 BwTrainerMsg_1153:
 	.string "Maybe I should change\nmy training regimen...$"
 BwTrainerMsg_1154:
-	.string "Pokémon and Poké Balls\nare my real friends!\pPlease join the training of\nour Pokémon Eleven!$"
+	.string "Pokémon and Poké Balls\nare my real friends!\pPlease join the training of\nour Pokémon Eleven!\p$"
 BwTrainerMsg_1155:
 	.string "Aghhhhh! I'm still such a rookie!\nI have more than enough guts, though!$"
 BwTrainerMsg_1156:
 	.string "My Pokémon and I\nstill haven't practiced enough...\lTo put it in levels, we're about a 20...$"
 BwTrainerMsg_1157:
-	.string "I am the strongest.\nI will work out today, too!!$"
+	.string "I am the strongest.\nI will work out today, too!!\p$"
 BwTrainerMsg_1158:
 	.string "I...got worked over!$"
 BwTrainerMsg_1159:
 	.string "Your strength is\nhome-run class!$"
 BwTrainerMsg_1160:
-	.string "POWER!!!!\pI will win! My superior power\ncan blaze any trail!$"
+	.string "POWER!!!!\pI will win! My superior power\ncan blaze any trail!\p$"
 BwTrainerMsg_1161:
 	.string "Is it possible that just having power\nis not enough...?$"
 BwTrainerMsg_1162:
 	.string "Football games and Pokémon battles\nboth require power and technique.$"
 BwTrainerMsg_1163:
-	.string "Pokémon and Poké Balls\nare my real friends!\pPlease join the training of\nour Pokémon Eleven!$"
+	.string "Pokémon and Poké Balls\nare my real friends!\pPlease join the training of\nour Pokémon Eleven!\p$"
 BwTrainerMsg_1164:
 	.string "Aghhhhh! I am such a rookie!\nI've got more guts, though!$"
 BwTrainerMsg_1165:
 	.string "My Pokémon and I still\nhaven't practiced enough...\lTo put it in levels, we're maybe a 50...$"
 BwTrainerMsg_1166:
-	.string "I've practiced and practiced\nand become a great player!\lNow, let's play ball!$"
+	.string "I've practiced and practiced\nand become a great player!\lNow, let's play ball!\p$"
 BwTrainerMsg_1167:
 	.string "Game over!$"
 BwTrainerMsg_1168:
 	.string "Now, practice, practice, practice!\pPracticing over and over is the best\nway to be good at anything!\pMy hard work will make me a great player!$"
 BwTrainerMsg_1169:
-	.string "Kids! Please cooperate with the\nspecial training for my Pokémon!$"
+	.string "Kids! Please cooperate with the\nspecial training for my Pokémon!\p$"
 BwTrainerMsg_1170:
 	.string "My block was supposed to guard\nagainst even Steel-type Pokémon...$"
 BwTrainerMsg_1171:
 	.string "Physical therapy is over,\nso we're doing some special training.$"
 BwTrainerMsg_1172:
-	.string "Let me tell you about the strength\nof the team you create when\lyou put a strong Pokémon at the core.$"
+	.string "Let me tell you about the strength\nof the team you create when\lyou put a strong Pokémon at the core.\p$"
 BwTrainerMsg_1173:
 	.string "...You taught me!\nYou are great!$"
 BwTrainerMsg_1174:
 	.string "It looks like a team built around\na strong Pokémon. That is, an ace\lhas advantages and disadvantages.$"
 BwTrainerMsg_1175:
-	.string "Together, my Pokémon and I\nare the world's strongest!!$"
+	.string "Together, my Pokémon and I\nare the world's strongest!!\p$"
 BwTrainerMsg_1176:
 	.string "Wow! I didn't think anyone could\ncatch my blazing fastball!$"
 BwTrainerMsg_1177:
 	.string "My fastballs are so fast,\nnobody can hit them.\pVery few can catch my fastballs\nexcept Pokémon.$"
 BwTrainerMsg_1178:
-	.string "I, I...\nI'm not fat, am I?$"
+	.string "I, I...\nI'm not fat, am I?\p$"
 BwTrainerMsg_1179:
 	.string "Ripped!$"
 BwTrainerMsg_1180:
 	.string "I am ripped!\nI am not fat.$"
 BwTrainerMsg_1181:
-	.string "I have great footwork with the ball.\nPoké Balls, too. See?$"
+	.string "I have great footwork with the ball.\nPoké Balls, too. See?\p$"
 BwTrainerMsg_1182:
 	.string "After I let Pokémon out of\nPoké Balls... Well, I am still practicing...$"
 BwTrainerMsg_1183:
 	.string "I should practice more\non Pokémon handling, too.$"
 BwTrainerMsg_1184:
-	.string "I play occasionally,\nbut I want to become a better player!\pSo I will fight\na lot of Pokémon battles, too!$"
+	.string "I play occasionally,\nbut I want to become a better player!\pSo I will fight\na lot of Pokémon battles, too!\p$"
 BwTrainerMsg_1185:
 	.string "UGHH!\nI couldn't even pass the ball!$"
 BwTrainerMsg_1186:
 	.string "I will do anything to play better!\nIt's over if you get complacent!$"
 BwTrainerMsg_1187:
-	.string "An elegant Smasher\nhas an elegant battle!$"
+	.string "An elegant Smasher\nhas an elegant battle!\p$"
 BwTrainerMsg_1188:
 	.string "E-e-e-even though I lost,\nI will not panic.$"
 BwTrainerMsg_1189:
 	.string "Because I am a lady, I won't be,\nwell, you know,\lch-ch-chagrined at losing.\lWell, maybe a teensy little bit.$"
 BwTrainerMsg_1190:
-	.string "I am in the starting lineup now,\nbut I will be even better soon!\pI will practice with a lot\nof Pokémon battles!$"
+	.string "I am in the starting lineup now,\nbut I will be even better soon!\pI will practice with a lot\nof Pokémon battles!\p$"
 BwTrainerMsg_1191:
 	.string "UGHH!\nMy field positioning was terrible!$"
 BwTrainerMsg_1192:
 	.string "If I think about why I made a mistake\nand correct it, I'll make fewer\lmistakes.\pAnd if I work to improve my strength,\nI'll get even stronger!$"
 BwTrainerMsg_1193:
-	.string "As a proper lady, I am elegant\nall the way down to my toes!$"
+	.string "As a proper lady, I am elegant\nall the way down to my toes!\p$"
 BwTrainerMsg_1194:
 	.string "Wahhhhh! What is this??$"
 BwTrainerMsg_1195:
 	.string "Oh! I am a lady,\nyet I have lost my nerve...$"
 BwTrainerMsg_1196:
-	.string "I've always played games,\nbut now I want to be the best player!\pI will practice with a lot of\nPokémon battles!$"
+	.string "I've always played games,\nbut now I want to be the best player!\pI will practice with a lot of\nPokémon battles!\p$"
 BwTrainerMsg_1197:
 	.string "UGHH! I missed the goal!\nI was blocked!!$"
 BwTrainerMsg_1198:
 	.string "I won't give up games!\nI won't accept limits!\pNobody can stop me\nas long as I want to improve!$"
 BwTrainerMsg_1199:
-	.string "I am a lady. I will challenge others\nto battle elegantly!$"
+	.string "I am a lady. I will challenge others\nto battle elegantly!\p$"
 BwTrainerMsg_1200:
 	.string "You should...\nGo easy on me!$"
 BwTrainerMsg_1201:
 	.string "B-b-b-because I am a lady...\nwaaaah...\lI will admit my defeat gracefully...$"
 BwTrainerMsg_1202:
-	.string "No matter how much I sweat,\nI won't smell sweaty!$"
+	.string "No matter how much I sweat,\nI won't smell sweaty!\p$"
 BwTrainerMsg_1203:
 	.string "A healthy sweat...\nBoy, I am glad that I am an athlete!$"
 BwTrainerMsg_1204:
 	.string "After a battle, take a bath!\nAfter eating, brush your teeth!$"
 BwTrainerMsg_1205:
-	.string "The world championships are coming\nsoon! I will practice volleys by using\lyou as a wall!$"
+	.string "The world championships are coming\nsoon! I will practice volleys by using\lyou as a wall!\p$"
 BwTrainerMsg_1206:
 	.string "Whoa! Lemme...catch...my breath...\nThat was some good training...$"
 BwTrainerMsg_1207:
 	.string "You and I have just met. Let's start\nthe game from the beginning!$"
 BwTrainerMsg_1208:
-	.string "Hey! Trainer!\pI will strike you from above.\nMy attack has a height!$"
+	.string "Hey! Trainer!\pI will strike you from above.\nMy attack has a height!\p$"
 BwTrainerMsg_1209:
 	.string "That's right.\nThe Pokémon do the fighting, not me...$"
 BwTrainerMsg_1210:
 	.string "We always play basketball\nwith Pokémon here!$"
 BwTrainerMsg_1211:
-	.string "I will show you a powerful serve! Watch\nthis burn in at 120 miles per hour!$"
+	.string "I will show you a powerful serve! Watch\nthis burn in at 120 miles per hour!\p$"
 BwTrainerMsg_1212:
 	.string "Your attack just now...\nMore powerful!$"
 BwTrainerMsg_1213:
@@ -2434,61 +2434,61 @@ BwTrainerMsg_1214:
 BwTrainerMsg_1215:
 	.string "My Pokémon listened to what I said\nand fought for me!$"
 BwTrainerMsg_1216:
-	.string "You... You came here because\nsomebody manipulated you.\pIf you can win against me,\nI will tell you the secret!$"
+	.string "You... You came here because\nsomebody manipulated you.\pIf you can win against me,\nI will tell you the secret!\p$"
 BwTrainerMsg_1217:
 	.string "Argh! I can't believe\nI lost...$"
 BwTrainerMsg_1218:
 	.string "Ghetsis of the Seven Sages supports\nour king, and Ghetsis has\lthree subordinates...\lThey are the Shadow Triad!$"
 BwTrainerMsg_1219:
-	.string "If I win against you,\nrelease your Pokémon!$"
+	.string "If I win against you,\nrelease your Pokémon!\p$"
 BwTrainerMsg_1220:
 	.string "Plasmaaaa!\nI'm mortified.$"
 BwTrainerMsg_1221:
 	.string "I don't understand... Your Pokémon seem\nto be happy next to you.$"
 BwTrainerMsg_1222:
-	.string "Pokémon living in this Chargestone Cave\nare so beautiful.\lBecause they are free from people.$"
+	.string "Pokémon living in this Chargestone Cave\nare so beautiful.\lBecause they are free from people.\p$"
 BwTrainerMsg_1223:
 	.string "Oh, my! No, no.\nPlasmaaaa!$"
 BwTrainerMsg_1224:
 	.string "It's bad for ordinary Trainers like you\nto use Pokémon.\pIt's good for us members of Team\nPlasma to use Pokémon!$"
 BwTrainerMsg_1225:
-	.string "As a proud member of Team Plasma,\nI will gladly battle with you.$"
+	.string "As a proud member of Team Plasma,\nI will gladly battle with you.\p$"
 BwTrainerMsg_1226:
 	.string "As a proud member of...\nTeam Plasma...$"
 BwTrainerMsg_1227:
 	.string "What do you fight for?\nNo, what do you live for?$"
 BwTrainerMsg_1228:
-	.string "OK, Trainer, you use Pokémon!\nShow me your strength!$"
+	.string "OK, Trainer, you use Pokémon!\nShow me your strength!\p$"
 BwTrainerMsg_1229:
 	.string "...I see.\nYou're very good at using Pokémon.$"
 BwTrainerMsg_1230:
 	.string "Because they use Pokémon, people hold\ncompetitions to sort out the strong\lfrom the weak...\pIs this fair? Is this right?\nAre Pokémon just the Trainers' tools?$"
 BwTrainerMsg_1231:
-	.string "The hope of Team Plasma!\nWell, it has nothing to do with you.$"
+	.string "The hope of Team Plasma!\nWell, it has nothing to do with you.\p$"
 BwTrainerMsg_1232:
 	.string "Hey! What was that?\nYou're too strong! Ugh!$"
 BwTrainerMsg_1233:
 	.string "The hope of Team Plasma!\pWe know our king will lead us.\nHe will free the Pokémon!\pYou! Release your Pokémon\nand stop being a Trainer!$"
 BwTrainerMsg_1234:
-	.string "Since coming to Dragonspiral Tower,\nmy stress level has maxed out! The more\lhyper I am, the faster you'll go down!$"
+	.string "Since coming to Dragonspiral Tower,\nmy stress level has maxed out! The more\lhyper I am, the faster you'll go down!\p$"
 BwTrainerMsg_1235:
 	.string "Bahhh.\nI have lost my motivation.$"
 BwTrainerMsg_1236:
 	.string "Still, this is a great tower.\pI feel not only its history\nbut also its awe-inspiring power.$"
 BwTrainerMsg_1237:
-	.string "Brycen, Cheren...\nThey are moving around being annoying.$"
+	.string "Brycen, Cheren...\nThey are moving around being annoying.\p$"
 BwTrainerMsg_1238:
 	.string "I don't understand...\nI don't understand you guys...$"
 BwTrainerMsg_1239:
 	.string "Why are you and the Gym Leaders\nagainst us?\lI just can't understand it at all.$"
 BwTrainerMsg_1240:
-	.string "I'm sure you also thought\n“I am strong“ and “I can win”\land came here.$"
+	.string "I'm sure you also thought\n“I am strong“ and “I can win”\land came here.\p$"
 BwTrainerMsg_1241:
 	.string "Huh...\nYou thought right!$"
 BwTrainerMsg_1242:
 	.string "If the king of Team Plasma rules the\nworld, Trainers will disappear, and\ldisputes will end!$"
 BwTrainerMsg_1243:
-	.string "We exist to serve our lord N!$"
+	.string "We exist to serve our lord N!\p$"
 BwTrainerMsg_1244:
 	.string "Ah!\nOur lord N!$"
 BwTrainerMsg_1245:
@@ -2538,19 +2538,19 @@ BwTrainerMsg_1266:
 BwTrainerMsg_1267:
 	.string "The Pokémon on both sides\ntried sooo hard, didn't they?$"
 BwTrainerMsg_1268:
-	.string "Moves that never miss\nand moves that can attack first...\lThere sure are a lot of different moves.$"
+	.string "Moves that never miss\nand moves that can attack first...\lThere sure are a lot of different moves.\p$"
 BwTrainerMsg_1269:
 	.string "It's important to choose\nwhich item your Pokémon holds...$"
 BwTrainerMsg_1270:
 	.string "I see!\pLosing to you means\nthat I still have a lot to learn.$"
 BwTrainerMsg_1271:
-	.string "Moves that never miss\nand moves that can attack first...\lThere sure are a lot of different moves.$"
+	.string "Moves that never miss\nand moves that can attack first...\lThere sure are a lot of different moves.\p$"
 BwTrainerMsg_1272:
 	.string "It's important to choose\nwhich item your Pokémon holds...$"
 BwTrainerMsg_1273:
 	.string "I see!\pLosing to you means\nthat I still have a lot to learn.$"
 BwTrainerMsg_1274:
-	.string "Moves that never miss\nand moves that can attack first...\lThere sure are a lot of different moves.$"
+	.string "Moves that never miss\nand moves that can attack first...\lThere sure are a lot of different moves.\p$"
 BwTrainerMsg_1275:
 	.string "It's important to choose\nwhich item your Pokémon holds...$"
 BwTrainerMsg_1276:
@@ -2580,43 +2580,43 @@ BwTrainerMsg_1287:
 BwTrainerMsg_1288:
 	.string "Aww...\nI couldn't win...$"
 BwTrainerMsg_1289:
-	.string "Hi, hi! Trainer!\pI will let you see\nwhat kind of Pokémon I have!$"
+	.string "Hi, hi! Trainer!\pI will let you see\nwhat kind of Pokémon I have!\p$"
 BwTrainerMsg_1290:
 	.string "Did you see my Pokémon?\nIt's sturdy and great, isn't it?$"
 BwTrainerMsg_1291:
 	.string "Pokémon with the Sturdy Ability\ncannot be knocked out with one hit!$"
 BwTrainerMsg_1292:
-	.string "Hi, hi! Trainer!\pPlease show me what kinds of Pokémon\nyou are training!$"
+	.string "Hi, hi! Trainer!\pPlease show me what kinds of Pokémon\nyou are training!\p$"
 BwTrainerMsg_1293:
 	.string "Great, great! I didn't know\nthat way to raise Pokémon!$"
 BwTrainerMsg_1294:
 	.string "When you let a Pokémon evolve, it will be\nstronger, but if you don't let it\levolve, it will learn moves quicker.$"
 BwTrainerMsg_1295:
-	.string "I can't see up ahead\nbecause of the sandstorm!\pBecause I can't see,\nI'll have a battle with you!$"
+	.string "I can't see up ahead\nbecause of the sandstorm!\pBecause I can't see,\nI'll have a battle with you!\p$"
 BwTrainerMsg_1296:
 	.string "S-a-n-d-s-t-o-r-m.$"
 BwTrainerMsg_1297:
 	.string "This parasol keeps off the sun and rain,\nbut it can't stand up to sandstorms...\pAh! My tears are falling on Route 4...$"
 BwTrainerMsg_1298:
-	.string "A battle on a raised walkway!\nThat's kind of cool.$"
+	.string "A battle on a raised walkway!\nThat's kind of cool.\p$"
 BwTrainerMsg_1299:
 	.string "Losing is uncool.\nNo, no, you are cool.$"
 BwTrainerMsg_1300:
 	.string "It's good to sway wildly\non a raised walkway!$"
 BwTrainerMsg_1301:
-	.string "I love raised walkways!\pBalancing is fun,\nso I often come here to play.$"
+	.string "I love raised walkways!\pBalancing is fun,\nso I often come here to play.\p$"
 BwTrainerMsg_1302:
 	.string "I lost, \nbut I won't stop!$"
 BwTrainerMsg_1303:
 	.string "If you walk on a raised walkway, you can\nmove without encountering wild\lPokémon.\pBut if you stop to rest for a while,\nyou'll fall!$"
 BwTrainerMsg_1304:
-	.string "Originally, Pokémon lived\nin the natural world!\pSo, it's good to train Pokémon\nin nature like this!$"
+	.string "Originally, Pokémon lived\nin the natural world!\pSo, it's good to train Pokémon\nin nature like this!\p$"
 BwTrainerMsg_1305:
 	.string "I will start all over again.\nWe still have time.$"
 BwTrainerMsg_1306:
 	.string "Twist Mountain looks complicated, but\nbasically, it's a single road.\pKeep cool and move forward!\nThat is the trick to reach the goal.$"
 BwTrainerMsg_1307:
-	.string "Being with Pokémon is natural. Having a\nPokémon battle is natural. Why don't we\ltest whether that is true?$"
+	.string "Being with Pokémon is natural. Having a\nPokémon battle is natural. Why don't we\ltest whether that is true?\p$"
 BwTrainerMsg_1308:
 	.string "We are happy to be with our Pokémon.\nThat's why we have battles!$"
 BwTrainerMsg_1309:
@@ -2656,23 +2656,23 @@ BwTrainerMsg_1325:
 BwTrainerMsg_1326:
 	.string "There are so many things to consider,\nbut that is part of the fun of\lTriple Battles!$"
 BwTrainerMsg_1327:
-	.string "I choose a move, and\nmy Pokémon will do the move.\pIn a moment, that move will\nreach your Pokémon!$"
+	.string "I choose a move, and\nmy Pokémon will do the move.\pIn a moment, that move will\nreach your Pokémon!\p$"
 BwTrainerMsg_1328:
 	.string "I lost, but during the battle,\nwe were connected. Right?$"
 BwTrainerMsg_1329:
-	.string "This Berry may connect\nyou and your Pokémon.$"
+	.string "This Berry may connect\nyou and your Pokémon.\p$"
 BwTrainerMsg_1330:
 	.string "From today to tomorrow...\npeople, Pokémon, and the world...\pI love this connected feeling...$"
 BwTrainerMsg_1331:
-	.string "I am not running now,\nbut I usually barrel through\las quickly as I can!$"
+	.string "I am not running now,\nbut I usually barrel through\las quickly as I can!\p$"
 BwTrainerMsg_1332:
 	.string "I have not crossed\nthe finish line of victory!$"
 BwTrainerMsg_1333:
-	.string "I'm going to use this little rest\nto give you this present!$"
+	.string "I'm going to use this little rest\nto give you this present!\p$"
 BwTrainerMsg_1334:
 	.string "Run and run in cities\nand on mountain paths!\pRun and feel the world around you\nwith your whole being!$"
 BwTrainerMsg_1335:
-	.string "I am just watching\nthe dangling tip of the fishhook.\pSince you and I have met, let's send\nour Pokémon out to meet in battle!$"
+	.string "I am just watching\nthe dangling tip of the fishhook.\pSince you and I have met, let's send\nour Pokémon out to meet in battle!\p$"
 BwTrainerMsg_1336:
 	.string "Because I love fishing and Pokémon,\nI enjoy my life twice as much.$"
 BwTrainerMsg_1337:
@@ -2708,7 +2708,7 @@ BwTrainerMsg_1351:
 BwTrainerMsg_1352:
 	.string "A Rotation Battle is a new kind of\nbattle that uses three Pokémon.\pPlease prepare at least three Pokémon\nfor battle!$"
 BwTrainerMsg_1353:
-	.string "The flow of a game changes\nevery turn in a Rotation Battle!\lCan you master it?$"
+	.string "The flow of a game changes\nevery turn in a Rotation Battle!\lCan you master it?\p$"
 BwTrainerMsg_1354:
 	.string "It made my head spin,\nand I feel dizzy...$"
 BwTrainerMsg_1355:
@@ -2716,7 +2716,7 @@ BwTrainerMsg_1355:
 BwTrainerMsg_1356:
 	.string "A Triple Battle is a new style of battle\nin which you use three Pokémon!\pPlease get three Pokémon together\nto use in battle!$"
 BwTrainerMsg_1357:
-	.string "I thought and thought and chose these\nthree! Their destructive force is\loverwhelming!$"
+	.string "I thought and thought and chose these\nthree! Their destructive force is\loverwhelming!\p$"
 BwTrainerMsg_1358:
 	.string "Did I position them wrong?\nOr is there a more fundamental problem?$"
 BwTrainerMsg_1359:
@@ -2724,71 +2724,71 @@ BwTrainerMsg_1359:
 BwTrainerMsg_1360:
 	.string "My!\nSpecial Emolga?!$"
 BwTrainerMsg_1361:
-	.string "Fishermen read the flow of water\nor the flow of a battle!$"
+	.string "Fishermen read the flow of water\nor the flow of a battle!\p$"
 BwTrainerMsg_1362:
 	.string "The flow of the battle...\nIt's too wild to follow!$"
 BwTrainerMsg_1363:
 	.string "The flow of water here on Route 17\nis very wild.\pIf you don't tap into it well,\nyou cannot go where you want!$"
 BwTrainerMsg_1364:
-	.string "I am good at backstroke,\nfreestyle, butterfly...\lAnd, of course, Pokémon battles!$"
+	.string "I am good at backstroke,\nfreestyle, butterfly...\lAnd, of course, Pokémon battles!\p$"
 BwTrainerMsg_1365:
 	.string "Did I just lose a Pokémon battle,\neven though I'm so good at them??$"
 BwTrainerMsg_1366:
 	.string "Shall I practice my swimming?\nOr shall I train my Pokémon?\pHmmmm, it's hard to decide,\nso I will swim with my Pokémon!$"
 BwTrainerMsg_1367:
-	.string "The Pokémon is riding the wave,\nand you are riding the Pokémon.\lAre you riding high?$"
+	.string "The Pokémon is riding the wave,\nand you are riding the Pokémon.\lAre you riding high?\p$"
 BwTrainerMsg_1368:
 	.string "The big wave has come and gone...\nMy heart is calm...$"
 BwTrainerMsg_1369:
 	.string "If you can surf calmly through the\nrough waters of your life,\lyou'll be riding high!$"
 BwTrainerMsg_1370:
-	.string "I learned all the good points of my\nAlomomola by swimming with Pokémon!\lI will show off its strength!$"
+	.string "I learned all the good points of my\nAlomomola by swimming with Pokémon!\lI will show off its strength!\p$"
 BwTrainerMsg_1371:
 	.string "What a fresh Trainer!\nReally fresh, fresh!$"
 BwTrainerMsg_1372:
 	.string "I'm a girl with everything...\pWell, everything but a place to\nput my Poké Balls!$"
 BwTrainerMsg_1373:
-	.string "I was taking a little break, but hey,\nI always have time for Pokémon battles!\lLet's enjoy it as much as possible!$"
+	.string "I was taking a little break, but hey,\nI always have time for Pokémon battles!\lLet's enjoy it as much as possible!\p$"
 BwTrainerMsg_1374:
 	.string "Wooosh!\nSsshhhh!!$"
 BwTrainerMsg_1375:
 	.string "I'll tell you why I was taking a break.\pI have trouble with my bikini.\nIt could be washed away...$"
 BwTrainerMsg_1376:
-	.string "Did you come here by looking\nat the Town Map, too?\pMaps are good.\nThey tell you a lot of things!$"
+	.string "Did you come here by looking\nat the Town Map, too?\pMaps are good.\nThey tell you a lot of things!\p$"
 BwTrainerMsg_1377:
 	.string "I want something that's like a map but\ntells me how to fight instead of where\lto go.$"
 BwTrainerMsg_1378:
 	.string "Where shall I go next...?\nI use the Town Map to decide!$"
 BwTrainerMsg_1379:
-	.string "I came all the way here\nlooking for various Pokémon.\pLet me see what kinds of Pokémon\nyou came here with!$"
+	.string "I came all the way here\nlooking for various Pokémon.\pLet me see what kinds of Pokémon\nyou came here with!\p$"
 BwTrainerMsg_1380:
 	.string "Your Pokémon is...\nVery cool!!$"
 BwTrainerMsg_1381:
 	.string "There are Pokémon Trainers\nacross the water, too.\pI wonder what kinds\nof Pokémon and Trainers live there...$"
 BwTrainerMsg_1382:
-	.string "Fights have their own rhythms!\pI wonder whose Pokémon\ncan fight rhythmically.$"
+	.string "Fights have their own rhythms!\pI wonder whose Pokémon\ncan fight rhythmically.\p$"
 BwTrainerMsg_1383:
 	.string "Your Pokémon!\nTheir movements are right on the beat!$"
 BwTrainerMsg_1384:
 	.string "I am living with so many rhythms!\pMy rhythm, the Pokémon's rhythm,\nand nature's rhythm...$"
 BwTrainerMsg_1385:
-	.string "When I look down from a high place,\nI feel very good!\pPokémon battles are the same! I will\nfight looking down from the heights!$"
+	.string "When I look down from a high place,\nI feel very good!\pPokémon battles are the same! I will\nfight looking down from the heights!\p$"
 BwTrainerMsg_1386:
 	.string "You're great!\nI can't help but look up to you!$"
 BwTrainerMsg_1387:
 	.string "We climb mountains because,\nno matter how hard it is,\lthe higher we climb,\lthe closer we get to the sky!$"
 BwTrainerMsg_1388:
-	.string "On a small rise of land...\nyou and I face each other...$"
+	.string "On a small rise of land...\nyou and I face each other...\p$"
 BwTrainerMsg_1389:
 	.string "On a small rise of land,\nI lost and was left speechless...$"
 BwTrainerMsg_1390:
 	.string "On a small rise of land...\nWhat am I seeing...?\pSo many Trainers I faced before...\pHow many more Trainers I can fight...\nI will cherish every battle.$"
 BwTrainerMsg_1391:
-	.string "Are you going deeper into Pinwheel\nForest? Or to the challenge rock?\pEither way, unless you are tough,\nyou'll be just rooted to the spot!$"
+	.string "Are you going deeper into Pinwheel\nForest? Or to the challenge rock?\pEither way, unless you are tough,\nyou'll be just rooted to the spot!\p$"
 BwTrainerMsg_1392:
 	.string "Oh, my...\nYou are very tough!$"
 BwTrainerMsg_1393:
-	.string "Tough Trainer!\nI will make your Pokémon healthy.$"
+	.string "Tough Trainer!\nI will make your Pokémon healthy.\p$"
 BwTrainerMsg_1394:
 	.string "Around Pinwheel Forest, many Pokémon\nuse moves to inflict problems such as\lpoison and paralysis.\lIf anything happens, let me know!$"
 BwTrainerMsg_1395:
@@ -2796,93 +2796,93 @@ BwTrainerMsg_1395:
 BwTrainerMsg_1396:
 	.string "Zowie-e-e-e!$"
 BwTrainerMsg_1397:
-	.string "Mmmmm...?!\nThat's how you showed up?$"
+	.string "Mmmmm...?!\nThat's how you showed up?\p$"
 BwTrainerMsg_1398:
 	.string "Your power exceeds my\npsychic power!$"
 BwTrainerMsg_1399:
 	.string "People say the Musharna that show up\nhere every Friday are a bit different.$"
 BwTrainerMsg_1400:
-	.string "This is a power spot!\nIt awakens your dormant power!$"
+	.string "This is a power spot!\nIt awakens your dormant power!\p$"
 BwTrainerMsg_1401:
 	.string "Did you spot my weakness?$"
 BwTrainerMsg_1402:
 	.string "To tell you the truth,\neverybody has Dream Mist.\p'Cause if you can make a dream come\ntrue, it's the same as having Dream\lMist. Right?$"
 BwTrainerMsg_1403:
-	.string "Eeek! Why? I foresaw your move,\nand I was running away from you.$"
+	.string "Eeek! Why? I foresaw your move,\nand I was running away from you.\p$"
 BwTrainerMsg_1404:
 	.string "Eeek! I foresaw your thoughts,\nbut I lost!$"
 BwTrainerMsg_1405:
 	.string "Dreams slip away when they almost\ncome true...\pIf you don't grab important things\ntight, you will lose them.$"
 BwTrainerMsg_1406:
-	.string "To research strange Pokémon, having a\nbattle is a good approach.\pDon't you think?$"
+	.string "To research strange Pokémon, having a\nbattle is a good approach.\pDon't you think?\p$"
 BwTrainerMsg_1407:
 	.string "I cannot help but wonder...\nWhy did I lose?$"
 BwTrainerMsg_1408:
 	.string "No matter how much you research,\nPokémon are full of new discoveries!$"
 BwTrainerMsg_1409:
-	.string "I've been researching\nwithout sleeping for days.\lI see you, but are you a dream?$"
+	.string "I've been researching\nwithout sleeping for days.\lI see you, but are you a dream?\p$"
 BwTrainerMsg_1410:
 	.string "Theoretically, it's impossible!\nIs this a dream...?$"
 BwTrainerMsg_1411:
 	.string "Talking about dreams, Fennel's\nPokémon DW!\lThat is some great research!\lAre you doing Game Sync, too?$"
 BwTrainerMsg_1412:
-	.string "For my research on dreams,\nI will research your dream!$"
+	.string "For my research on dreams,\nI will research your dream!\p$"
 BwTrainerMsg_1413:
 	.string "No! \nI may dream about this defeat later!$"
 BwTrainerMsg_1414:
 	.string "The Dream Mist of the\nPokémon Musharna...\pThe secret has not been unlocked,\nbut it must be a great ability.$"
 BwTrainerMsg_1415:
-	.string "I want to figure out\nPsychics' strange powers!$"
+	.string "I want to figure out\nPsychics' strange powers!\p$"
 BwTrainerMsg_1416:
 	.string "I decided to fight using pure logic,\nyet I lost!$"
 BwTrainerMsg_1417:
 	.string "The things we can explain with logic\nare half of the world...\pThe rest, we explain with feeling!\nBecause the world is full of wonders.$"
 BwTrainerMsg_1418:
-	.string "Permets-moi de te provoquer en duel\nafin que je puisse graver notre\lrencontre dans ma mémoire.$"
+	.string "Permets-moi de te provoquer en duel\nafin que je puisse graver notre\lrencontre dans ma mémoire.\p$"
 BwTrainerMsg_1419:
 	.string "Notre combat est à jamais gravé\ndans ma mémoire!$"
 BwTrainerMsg_1420:
 	.string "Les paysages que nous avons admirés...\nLes gens que nous avons rencontrés...\pLes Pokémon avec qui nous avons\ncroisé le fer...\pIls resteront à jamais gravés\ndans ma mémoire.$"
 BwTrainerMsg_1421:
-	.string "Tu n'imagineras jamais le nombre de\npays que j'ai visités, et le nombre\lde Dresseurs que j'ai combattus!$"
+	.string "Tu n'imagineras jamais le nombre de\npays que j'ai visités, et le nombre\lde Dresseurs que j'ai combattus!\p$"
 BwTrainerMsg_1422:
 	.string "Wah! Encore un formidable souvenir de\nvoyage!$"
 BwTrainerMsg_1423:
 	.string "Quand j'aurai beaucoup, beaucoup\nvoyagé, je rentrerai à la maison,\let je pourrai raconter tout\lplein de choses à ma famille!$"
 BwTrainerMsg_1424:
-	.string "The power of thundering waterfalls...\pExperience the great power\nof a battle with me!$"
+	.string "The power of thundering waterfalls...\pExperience the great power\nof a battle with me!\p$"
 BwTrainerMsg_1425:
 	.string "I cannot believe our attack\nhad no impact on you!!$"
 BwTrainerMsg_1426:
-	.string "I admit your strength\nand give you this gift!$"
+	.string "I admit your strength\nand give you this gift!\p$"
 BwTrainerMsg_1427:
 	.string "Maybe I should train my body and mind\nby standing under a waterfall!$"
 BwTrainerMsg_1428:
-	.string "My Pokémon and I spend so much time\ntogether, we don't need words\lto understand one another.\pDo you think you can win against us?$"
+	.string "My Pokémon and I spend so much time\ntogether, we don't need words\lto understand one another.\pDo you think you can win against us?\p$"
 BwTrainerMsg_1429:
 	.string "You can understand each other\nvery well, too!$"
 BwTrainerMsg_1430:
-	.string "When you see this Berry,\nplease remember us!$"
+	.string "When you see this Berry,\nplease remember us!\p$"
 BwTrainerMsg_1431:
 	.string "I enjoy working as a Ranger, but I love\nto spend my time with Pokémon!\pWhatever happens, I won't leave\nmy Pokémon!$"
 BwTrainerMsg_1432:
-	.string "Are you raising these Pokémon all\nalone? Or do you rely on Pokémon Day\lCare?$"
+	.string "Are you raising these Pokémon all\nalone? Or do you rely on Pokémon Day\lCare?\p$"
 BwTrainerMsg_1433:
 	.string "I was only thinking about Eggs...$"
 BwTrainerMsg_1434:
-	.string "Share this Berry with\nyour precious Pokémon!$"
+	.string "Share this Berry with\nyour precious Pokémon!\p$"
 BwTrainerMsg_1435:
 	.string "The Pokémon Day Care on Route 3!\pIf you leave two Pokémon there,\nyou may find an Egg!$"
 BwTrainerMsg_1436:
-	.string "My Pokémon are running around\nin this beautiful grassland...\lPlease take a look!$"
+	.string "My Pokémon are running around\nin this beautiful grassland...\lPlease take a look!\p$"
 BwTrainerMsg_1437:
 	.string "They were bouncing around\njust a few minutes ago!$"
 BwTrainerMsg_1438:
-	.string "Share the Berry with your Pokémon, too!$"
+	.string "Share the Berry with your Pokémon, too!\p$"
 BwTrainerMsg_1439:
 	.string "They must have been tired\nbecause they were running around.\lAww! So cute!$"
 BwTrainerMsg_1440:
-	.string "It's OK to have a battle\nduring a picnic. Right?$"
+	.string "It's OK to have a battle\nduring a picnic. Right?\p$"
 BwTrainerMsg_1441:
 	.string "Fey: Your Pokémon are\ngreat friends, aren't they?\pSue: It was over while I was\nconsidering what my partner would do.$"
 BwTrainerMsg_1442:
@@ -2890,7 +2890,7 @@ BwTrainerMsg_1442:
 BwTrainerMsg_1443:
 	.string "We two are having a picnic together!\nDon't you have two Pokémon?$"
 BwTrainerMsg_1444:
-	.string "We will rattle you and your Pokémon\nwith our perfect combination.$"
+	.string "We will rattle you and your Pokémon\nwith our perfect combination.\p$"
 BwTrainerMsg_1445:
 	.string "$"
 BwTrainerMsg_1446:
@@ -2898,49 +2898,49 @@ BwTrainerMsg_1446:
 BwTrainerMsg_1447:
 	.string "We fight as a duo.\nSo you need at least two Pokémon.$"
 BwTrainerMsg_1448:
-	.string "I was checking for Pokémon\naround here just now,\lbut I am also interested in you.$"
+	.string "I was checking for Pokémon\naround here just now,\lbut I am also interested in you.\p$"
 BwTrainerMsg_1449:
 	.string "Oh! \nWhat interesting Pokémon!$"
 BwTrainerMsg_1450:
 	.string "Even similar Pokémon will have\ndifferent behavior and appearances\lin Unova and other regions.$"
 BwTrainerMsg_1451:
-	.string "I was checking the landscape\naround here just now,\lbut I am also interested in you.$"
+	.string "I was checking the landscape\naround here just now,\lbut I am also interested in you.\p$"
 BwTrainerMsg_1452:
 	.string "Oh, my!\nWhat an interesting Trainer!$"
 BwTrainerMsg_1453:
 	.string "The unevenness of this landscape...\nWe can tell that the flow of a river\lcreated the undulation.$"
 BwTrainerMsg_1454:
-	.string "From my point of view,\nart is feeling and logic!\pAnd a beautiful battle is also\nfeeling and logic!$"
+	.string "From my point of view,\nart is feeling and logic!\pAnd a beautiful battle is also\nfeeling and logic!\p$"
 BwTrainerMsg_1455:
 	.string "I could not see your strength?!$"
 BwTrainerMsg_1456:
 	.string "Artists can be divided\ninto two types...\pSome draw what they see,\nand some draw what they can't see!$"
 BwTrainerMsg_1457:
-	.string "I am a wonderful Fisherman\nwho loves everything!\pThis Fisherman will fight\nwith wonderful Pokémon!!$"
+	.string "I am a wonderful Fisherman\nwho loves everything!\pThis Fisherman will fight\nwith wonderful Pokémon!!\p$"
 BwTrainerMsg_1458:
 	.string "I lost!\nBut I still love everything!$"
 BwTrainerMsg_1459:
 	.string "I want to go deep-sea fishing\nusing the Royal Unova\lthat leaves from Castelia City!$"
 BwTrainerMsg_1460:
-	.string "Don't be overwhelmed\nby my awesome Pokémon!$"
+	.string "Don't be overwhelmed\nby my awesome Pokémon!\p$"
 BwTrainerMsg_1461:
 	.string "I'm so overwhelmed that I cannot\nspeak...$"
 BwTrainerMsg_1462:
 	.string "Is my fishing rod bad?\nOr is it my fishing skill that's bad?\lI always catch the same Pokémon.$"
 BwTrainerMsg_1463:
-	.string "Hm! You look like a competent\nPokémon Trainer!\pIf I have a battle with you,\nI may learn some secrets!$"
+	.string "Hm! You look like a competent\nPokémon Trainer!\pIf I have a battle with you,\nI may learn some secrets!\p$"
 BwTrainerMsg_1464:
 	.string "Yep! A strong person is strong.\nAnd a weak person is weak.$"
 BwTrainerMsg_1465:
 	.string "The secret of fishing...\nIsn't it “hurry up slowly“?$"
 BwTrainerMsg_1466:
-	.string "Hey! Please show me what kinds\nof great Pokémon you have caught!$"
+	.string "Hey! Please show me what kinds\nof great Pokémon you have caught!\p$"
 BwTrainerMsg_1467:
 	.string "Ho ho!\nThese are some impressive Pokémon!$"
 BwTrainerMsg_1468:
 	.string "Even if others catch great Pokémon,\nI won't get jealous.\pBecause my own Pokémon\nare the best ones for me!$"
 BwTrainerMsg_1469:
-	.string "Our Pokémon make a nice matchup!$"
+	.string "Our Pokémon make a nice matchup!\p$"
 BwTrainerMsg_1470:
 	.string "Emy: No, I can't believe it!\nHow come you're so strong?\pLin: Our team is the best in the whole\nworld ever! How did you beat us?$"
 BwTrainerMsg_1471:
@@ -2948,7 +2948,7 @@ BwTrainerMsg_1471:
 BwTrainerMsg_1472:
 	.string "What? Only one Pokémon?\nThen, we can't fight!$"
 BwTrainerMsg_1473:
-	.string "Our combination is the best!\nThere is no chance we will ever lose!$"
+	.string "Our combination is the best!\nThere is no chance we will ever lose!\p$"
 BwTrainerMsg_1474:
 	.string "$"
 BwTrainerMsg_1475:
@@ -2956,155 +2956,155 @@ BwTrainerMsg_1475:
 BwTrainerMsg_1476:
 	.string "What? Only one Pokémon?\nSorry, we won't battle with you!$"
 BwTrainerMsg_1477:
-	.string "While we watch the beautiful scenery,\nlet's have an exciting Pokémon battle!$"
+	.string "While we watch the beautiful scenery,\nlet's have an exciting Pokémon battle!\p$"
 BwTrainerMsg_1478:
 	.string "I was absorbed in our Pokémon battle.$"
 BwTrainerMsg_1479:
 	.string "The quiet sound of a multitude of waves\nendlessly overlapping...\pIt's like a first-class orchestra...\nDoesn't it sound like that?$"
 BwTrainerMsg_1480:
-	.string "I will keep walking\non the sandy beach...\pHow about that?\nSounds pretty great, doesn't it?$"
+	.string "I will keep walking\non the sandy beach...\pHow about that?\nSounds pretty great, doesn't it?\p$"
 BwTrainerMsg_1481:
 	.string "I'd have more fun\njust walking on the beach...$"
 BwTrainerMsg_1482:
 	.string "I walk on the sandy beach...\pBecause I love footprints!$"
 BwTrainerMsg_1483:
-	.string "Oh?\nA lovely Trainer.\pWould you like to meet the Pokémon\nthat make me proud?$"
+	.string "Oh?\nA lovely Trainer.\pWould you like to meet the Pokémon\nthat make me proud?\p$"
 BwTrainerMsg_1484:
 	.string "Uh...\nShocking!!$"
 BwTrainerMsg_1485:
 	.string "...Looking back, when I had\nups and downs, my Pokémon\lwere always there for me.$"
 BwTrainerMsg_1486:
-	.string "Oh, a traveling Trainer!\nLet's battle, just for fun!$"
+	.string "Oh, a traveling Trainer!\nLet's battle, just for fun!\p$"
 BwTrainerMsg_1487:
 	.string "Huh? Is it already over? Noooo!\nI want to see more Pokémon!$"
 BwTrainerMsg_1488:
 	.string "When Pokémon use moves, or when they\nsee you and catch your eye, your heart\lbeats a little faster, doesn't it?$"
 BwTrainerMsg_1489:
-	.string "A woman standing alone with a parasol\nin one hand at the beach...\lHi... Please have a battle with me.$"
+	.string "A woman standing alone with a parasol\nin one hand at the beach...\lHi... Please have a battle with me.\p$"
 BwTrainerMsg_1490:
 	.string "The parasol can block ultraviolet rays, \nbut it can't block moves...$"
 BwTrainerMsg_1491:
 	.string "I heard a parasol is a must\non the beach...\lBut I'm the only one who has one?$"
 BwTrainerMsg_1492:
-	.string "What? Will you fight against me?\nIt's OK, but are you strong?$"
+	.string "What? Will you fight against me?\nIt's OK, but are you strong?\p$"
 BwTrainerMsg_1493:
 	.string "Ugh...\nYour Pokémon are strong!$"
 BwTrainerMsg_1494:
 	.string "I'm happy when I am with my Pokémon!\pThat means I will be happy for years\nto come! Because I'm always with them!$"
 BwTrainerMsg_1495:
-	.string "If I battle until I win, I will never\nultimately lose!$"
+	.string "If I battle until I win, I will never\nultimately lose!\p$"
 BwTrainerMsg_1496:
 	.string "Try seven times and fall eight times...\nNo!\lFall down seven times, stand up eight!$"
 BwTrainerMsg_1497:
 	.string "The more I rise up,\nthe stronger my mind grows!\pThat's why I thank you for each round\nthat I lost!$"
 BwTrainerMsg_1498:
-	.string "Do you understand why Trainers\nand Pokémon are together?$"
+	.string "Do you understand why Trainers\nand Pokémon are together?\p$"
 BwTrainerMsg_1499:
 	.string "You and your Pokémon share the sad\nfeeling of losing half-and-half...$"
 BwTrainerMsg_1500:
 	.string "With a friend, you laugh twice for happy\nthings, and you cry half for sad ones.\lThat is the joy of living with Pokémon.$"
 BwTrainerMsg_1501:
-	.string "An expert Fisherman can time many\nthings perfectly and precisely!$"
+	.string "An expert Fisherman can time many\nthings perfectly and precisely!\p$"
 BwTrainerMsg_1502:
 	.string "Hmmmm! A lot of my timing\ndidn't go well!$"
 BwTrainerMsg_1503:
 	.string "You! It's impressive that\nyou have a Super Rod!\pOK! Probably you know, but\nI will tell you how to use it!\pFirst, you face any body of water,\nthen you cast with your Super Rod.\pNext you must focus!\pWhen a Pokémon bites,\n“!“ appears.\lThat's your cue to reel it in!$"
 BwTrainerMsg_1504:
-	.string "On a bridge!\nFighting Trainers!\lIt's a perfect picture!$"
+	.string "On a bridge!\nFighting Trainers!\lIt's a perfect picture!\p$"
 BwTrainerMsg_1505:
 	.string "I am not weak, even though I lost.\nYou, who won, are just too strong!$"
 BwTrainerMsg_1506:
 	.string "On a bridge!\nA sentimental Trainer after his defeat!\lThis is also a good, tragic picture!$"
 BwTrainerMsg_1507:
-	.string "My Pokémon climbed many mountains and\nbuilt up their physiques!$"
+	.string "My Pokémon climbed many mountains and\nbuilt up their physiques!\p$"
 BwTrainerMsg_1508:
 	.string "My tears fell after the defeat.\nWatch them become an ocean!$"
 BwTrainerMsg_1509:
 	.string "With the Pokémon move Waterfall,\na Pokémon can climb a waterfall!\p...There is no move called Mountainfall.$"
 BwTrainerMsg_1510:
-	.string "I will battle with you,\nbut you must relax your shoulders.\pBecause you need to relax\nto show your ability.$"
+	.string "I will battle with you,\nbut you must relax your shoulders.\pBecause you need to relax\nto show your ability.\p$"
 BwTrainerMsg_1511:
 	.string "Natural stance!\nYou are good!$"
 BwTrainerMsg_1512:
 	.string "When people try to do what they can't,\nthey become clumsy.\pIf they do what they can do very well,\nthey can always be themselves!$"
 BwTrainerMsg_1513:
-	.string "I will unveil my Pokémon to you!\nThey are the best in the world!$"
+	.string "I will unveil my Pokémon to you!\nThey are the best in the world!\p$"
 BwTrainerMsg_1514:
 	.string "Your Pokémon are also cute,\nbut my Pokémon are charming!$"
 BwTrainerMsg_1515:
 	.string "Listen. My love for my Pokémon\nis the best in the world.\lNobody can beat it.$"
 BwTrainerMsg_1516:
-	.string "Se ripenso a quante montagne\nho attraversato in lungo e in largo,\lmi viene tanta voglia di una lotta.$"
+	.string "Se ripenso a quante montagne\nho attraversato in lungo e in largo,\lmi viene tanta voglia di una lotta.\p$"
 BwTrainerMsg_1517:
 	.string "Vengono in mente altre lotte in\ncui ho perso proprio come adesso!$"
 BwTrainerMsg_1518:
 	.string "La strada percorsa non si cambia!\pMa su quella da percorrere\npuò accadere ancora di tutto!$"
 BwTrainerMsg_1519:
-	.string "What's wrong, Pokémon Trainer?\pAre you lost in your journey?\nNo... In your life? At times like that,\lif you fight, you'll know!$"
+	.string "What's wrong, Pokémon Trainer?\pAre you lost in your journey?\nNo... In your life? At times like that,\lif you fight, you'll know!\p$"
 BwTrainerMsg_1520:
 	.string "You have no doubts\nabout your way of fighting!$"
 BwTrainerMsg_1521:
-	.string "Such a strong Trainer!\nPlease accept this!$"
+	.string "Such a strong Trainer!\nPlease accept this!\p$"
 BwTrainerMsg_1522:
 	.string "Life itself is a journey, and it's\nnatural to get lost sometimes!\pSome truths you can find\nonly when you get lost!$"
 BwTrainerMsg_1523:
-	.string "Yoo-hoo, Pokémon!\nYoo-hoo, Pokémonnnn!\lYoo-hoo, are you a Trainer?!$"
+	.string "Yoo-hoo, Pokémon!\nYoo-hoo, Pokémonnnn!\lYoo-hoo, are you a Trainer?!\p$"
 BwTrainerMsg_1524:
 	.string "A tough Trainer,\nand a tough Pokémon. I lost.$"
 BwTrainerMsg_1525:
-	.string "I will give you this as a sign\nof my respect for your toughness!$"
+	.string "I will give you this as a sign\nof my respect for your toughness!\p$"
 BwTrainerMsg_1526:
 	.string "I am checking to see whether Pokémon\nthat came from other regions\lby Poké Transfer have escaped.$"
 BwTrainerMsg_1527:
-	.string "I'm looking for a place...\nthat is not in any guidebook.$"
+	.string "I'm looking for a place...\nthat is not in any guidebook.\p$"
 BwTrainerMsg_1528:
 	.string "Your strength!\nI want to put it in a guidebook!$"
 BwTrainerMsg_1529:
 	.string "A journey to find something new!\nThat is my goal.\pFor example, that big rock!\nYou can push it with the move Strength!$"
 BwTrainerMsg_1530:
-	.string "Amazing, to find a quiet spot like this\nright next to the big city!\pWow! I got a little excited,\nso I want to have a battle!$"
+	.string "Amazing, to find a quiet spot like this\nright next to the big city!\pWow! I got a little excited,\nso I want to have a battle!\p$"
 BwTrainerMsg_1531:
 	.string "Well, I have calmed down.$"
 BwTrainerMsg_1532:
 	.string "Do Pokémon also\nfeel calm in nature?\pOr do they also enjoy\nthe glitz of cities?$"
 BwTrainerMsg_1533:
-	.string "Because all roads are connected, I can\ngo anywhere and challenge anyone!$"
+	.string "Because all roads are connected, I can\ngo anywhere and challenge anyone!\p$"
 BwTrainerMsg_1534:
 	.string "I felt the bond between\nyou and your Pokémon!$"
 BwTrainerMsg_1535:
 	.string "I keep traveling\nto forget my sadness...\pBut the sad memory returns\nevery time a season passes.$"
 BwTrainerMsg_1536:
-	.string "I ride a Bicycle,\nI feel fresh winds,\land I win Pokémon battles!$"
+	.string "I ride a Bicycle,\nI feel fresh winds,\land I win Pokémon battles!\p$"
 BwTrainerMsg_1537:
 	.string "A pleasant wind is carrying a defeat.\n...Now, it is stopping here, though.$"
 BwTrainerMsg_1538:
 	.string "Most people don't know this,\nbut coming to Nimbasa\land riding a Bicycle is very popular.$"
 BwTrainerMsg_1539:
-	.string "Ting-a-ling-ling. ?\pI will have a Pokémon battle\nat this speed!$"
+	.string "Ting-a-ling-ling. ?\pI will have a Pokémon battle\nat this speed!\p$"
 BwTrainerMsg_1540:
 	.string "I'm upset because I lost,\nso I will ring the bell. Ting-a-ling. ?$"
 BwTrainerMsg_1541:
 	.string "If you ride a Bicycle,\nyou zip along!\pIf you are with Pokémon,\nyou can do many things.\pIt's fun to do things\nyou can't usually do!$"
 BwTrainerMsg_1542:
-	.string "I am patrolling.\nI will check your strength, too!$"
+	.string "I am patrolling.\nI will check your strength, too!\p$"
 BwTrainerMsg_1543:
 	.string "You were so strong\nthat I couldn't help falling back!$"
 BwTrainerMsg_1544:
 	.string "Nothing scares me\nwhen I patrol with my Pokémon!$"
 BwTrainerMsg_1545:
-	.string "I will show you the harshness\nof the desert through a battle!$"
+	.string "I will show you the harshness\nof the desert through a battle!\p$"
 BwTrainerMsg_1546:
 	.string "Desert...hot... Mouth...dry... Grfrrrfl...$"
 BwTrainerMsg_1547:
-	.string "Be careful of burns!$"
+	.string "Be careful of burns!\p$"
 BwTrainerMsg_1548:
 	.string "If a Pokémon gets a burn, \nit also weakens physical attacks.\lThis works quite well!$"
 BwTrainerMsg_1549:
-	.string "Scorching desert!\nA passion for adventure!\lAnd a heated battle!$"
+	.string "Scorching desert!\nA passion for adventure!\lAnd a heated battle!\p$"
 BwTrainerMsg_1550:
 	.string "Hot! Hot! Hot! Hot!!$"
 BwTrainerMsg_1551:
-	.string "Speed is crucial\nto treat a burn!$"
+	.string "Speed is crucial\nto treat a burn!\p$"
 BwTrainerMsg_1552:
 	.string "Whether it is hot or cold,\nthere is no problem if you have passion!$"
 BwTrainerMsg_1553:
@@ -3124,25 +3124,25 @@ BwTrainerMsg_1559:
 BwTrainerMsg_1560:
 	.string "Come on! Seriously?! All I did was\ntake away people's Pokémon.$"
 BwTrainerMsg_1561:
-	.string "We finally reached the secret sleeping\nin the basement of the lighthouse. I\lwon't let you interrupt us!$"
+	.string "We finally reached the secret sleeping\nin the basement of the lighthouse. I\lwon't let you interrupt us!\p$"
 BwTrainerMsg_1562:
 	.string "I am bitterly disappointed...$"
 BwTrainerMsg_1563:
 	.string "In the basement of the lighthouse\nbuilt over 200 years ago,\lthe mythical Pokémon\lVictini was sleeping!$"
 BwTrainerMsg_1564:
-	.string "I was ordered not to let anyone\napproach the Plasma Ship!$"
+	.string "I was ordered not to let anyone\napproach the Plasma Ship!\p$"
 BwTrainerMsg_1565:
 	.string "I lost the battle though...$"
 BwTrainerMsg_1566:
 	.string "Although I lost, I won't move!\nI will follow my orders!$"
 BwTrainerMsg_1567:
-	.string "We will release Victini\nfrom its confinement\lin a small basement on the island!$"
+	.string "We will release Victini\nfrom its confinement\lin a small basement on the island!\p$"
 BwTrainerMsg_1568:
 	.string "You're sabotaging\nour noble cause!$"
 BwTrainerMsg_1569:
 	.string "Selfish people are making\nVictini suffer...$"
 BwTrainerMsg_1570:
-	.string "The Victini on this island\ncreates limitless energy!$"
+	.string "The Victini on this island\ncreates limitless energy!\p$"
 BwTrainerMsg_1571:
 	.string "You are just a kid!$"
 BwTrainerMsg_1572:
@@ -3202,113 +3202,113 @@ BwTrainerMsg_1598:
 BwTrainerMsg_1599:
 	.string "My heart is pounding so hard because I\nhad such a heated battle with you.\pYou are a really great Trainer!!$"
 BwTrainerMsg_1600:
-	.string "I bought new boots,\nso I came all this way to get them dirty.\pYou're right! If I have a battle,\nthey may get even dirtier!$"
+	.string "I bought new boots,\nso I came all this way to get them dirty.\pYou're right! If I have a battle,\nthey may get even dirtier!\p$"
 BwTrainerMsg_1601:
 	.string "Oh! My boots got completely soaked\nin the battle!$"
 BwTrainerMsg_1602:
 	.string "I would feel sorry for boots\nif I cared about them getting dirty.\pPokémon are the same. Right?\nI feel sorry for them getting hurt,\lbut it makes them stronger.$"
 BwTrainerMsg_1603:
-	.string "If there are Trainers,\nI just have battles with them.\pBecause they may show me\nWater-type Pokémon\lI've never seen.$"
+	.string "If there are Trainers,\nI just have battles with them.\pBecause they may show me\nWater-type Pokémon\lI've never seen.\p$"
 BwTrainerMsg_1604:
 	.string "I've never seen\nsuch a strong Trainer!$"
 BwTrainerMsg_1605:
 	.string "If I find water, I drop in my fishing\nline.\pBecause even with a puddle,\nthere may be Pokémon\lthat I've never seen.$"
 BwTrainerMsg_1606:
-	.string "Knowing oneself, knowing the other,\nand knowing the surroundings...\lThat's a Ranger!$"
+	.string "Knowing oneself, knowing the other,\nand knowing the surroundings...\lThat's a Ranger!\p$"
 BwTrainerMsg_1607:
 	.string "I guess there's still\na lot I don't know!$"
 BwTrainerMsg_1608:
-	.string "If you are prepared,\nyou don't have to worry!$"
+	.string "If you are prepared,\nyou don't have to worry!\p$"
 BwTrainerMsg_1609:
 	.string "I'm researching what kinds of\nPokémon live around here.\pThat way, I can plan which Pokémon\nI should take along.$"
 BwTrainerMsg_1610:
-	.string "Pokémon Trainers nurture friendship\nwith their battles!$"
+	.string "Pokémon Trainers nurture friendship\nwith their battles!\p$"
 BwTrainerMsg_1611:
 	.string "This feeling of defeat...\nis like a bottomless swamp...$"
 BwTrainerMsg_1612:
-	.string "Please accept this Sitrus Berry\nas a token of our friendship!$"
+	.string "Please accept this Sitrus Berry\nas a token of our friendship!\p$"
 BwTrainerMsg_1613:
 	.string "Stay still and listen carefully!\nHear the sounds of nearby Pokémon...\lthe breath of trees and swamps.$"
 BwTrainerMsg_1614:
-	.string "I got tired of Pokémon battles\nwith the same people,\lso I want to have a battle with you!$"
+	.string "I got tired of Pokémon battles\nwith the same people,\lso I want to have a battle with you!\p$"
 BwTrainerMsg_1615:
 	.string "Wow! Surprising!\nThe move just now was great!$"
 BwTrainerMsg_1616:
 	.string "The Pokémon called Burmy\ncan change their forms\ldepending on where they battle!\lIsn't that great??$"
 BwTrainerMsg_1617:
-	.string "Eeek!!\pHey! Don't sneak up\non me like that!$"
+	.string "Eeek!!\pHey! Don't sneak up\non me like that!\p$"
 BwTrainerMsg_1618:
 	.string "Argh, I lost again...\nI'm a little bit sad.$"
 BwTrainerMsg_1619:
 	.string "I was writing this and that on the wall.\pOh, I will never show it to you!\n...Because it's my secret!$"
 BwTrainerMsg_1620:
-	.string "Let's compare whose Pokémon\nare stronger!$"
+	.string "Let's compare whose Pokémon\nare stronger!\p$"
 BwTrainerMsg_1621:
 	.string "You won!\nYour Pokémon are awesome!$"
 BwTrainerMsg_1622:
 	.string "I scrape my legs a lot\n'cause I'm wearing shorts.\pBut I'm fine!\pMy Pokémon lick the scraped parts!$"
 BwTrainerMsg_1623:
-	.string "This is our playground!\pGreat Landorus, watch out for us!$"
+	.string "This is our playground!\pGreat Landorus, watch out for us!\p$"
 BwTrainerMsg_1624:
 	.string "Wahaha! Your Pokémon looks like it is\nhaving fun!$"
 BwTrainerMsg_1625:
 	.string "Great Landorus...\nIs it a strong and kind Pokémon?$"
 BwTrainerMsg_1626:
-	.string "If you have the move Dive,\nyou can dive and sink!$"
+	.string "If you have the move Dive,\nyou can dive and sink!\p$"
 BwTrainerMsg_1627:
 	.string "Blub, blub, blub...\n...I am sinking.$"
 BwTrainerMsg_1628:
 	.string "Have your Pokémon\nlearned the move Dive?\pDive is good! Great!\n'Cause it's Dive!$"
 BwTrainerMsg_1629:
-	.string "I just love swimming, so I have only\nfought against wild Pokémon.$"
+	.string "I just love swimming, so I have only\nfought against wild Pokémon.\p$"
 BwTrainerMsg_1630:
 	.string "I guess people get strong\nby visiting Gyms!$"
 BwTrainerMsg_1631:
 	.string "OK! I will challenge Pokémon in Gyms\nall over the world!\pWhere do I find Water-type Gyms...\nKanto, Hoenn, and Sinnoh, right?$"
 BwTrainerMsg_1632:
-	.string "My Pokémon and I are always swimming.\nOf course, I can battle while swimming!$"
+	.string "My Pokémon and I are always swimming.\nOf course, I can battle while swimming!\p$"
 BwTrainerMsg_1633:
 	.string "I lost. But I'm still cool, because not\nmany people can say they battled while\lswimming!$"
 BwTrainerMsg_1634:
 	.string "They say a temple sank\nto the ocean floor in Undella!$"
 BwTrainerMsg_1635:
-	.string "Seeing a Pokémon use its best moves\nagainst another Pokémon\lis really an adventure!$"
+	.string "Seeing a Pokémon use its best moves\nagainst another Pokémon\lis really an adventure!\p$"
 BwTrainerMsg_1636:
 	.string "The adventure is over already.$"
 BwTrainerMsg_1637:
 	.string "I am on vacation\nall year round...$"
 BwTrainerMsg_1638:
-	.string "Oh? Did you come here to see\nCynthia in a bathing suit?$"
+	.string "Oh? Did you come here to see\nCynthia in a bathing suit?\p$"
 BwTrainerMsg_1639:
 	.string "You should put on a bathing suit and\nswim instead of riding on a Pokémon!$"
 BwTrainerMsg_1640:
 	.string "I heard that Cynthia swims secretly\nwhen nobody else is around.\pAnd I heard she is great!\nJust great!$"
 BwTrainerMsg_1641:
-	.string "The sea waves in Undella Town are\nnice and calm!$"
+	.string "The sea waves in Undella Town are\nnice and calm!\p$"
 BwTrainerMsg_1642:
 	.string "Your battling style\nis very rough and ready!$"
 BwTrainerMsg_1643:
 	.string "Floating in the sea, very nice!\nBeing with Pokémon, very nice!$"
 BwTrainerMsg_1644:
-	.string "What I learned after reading many\nbooks is that there are still a lot of\lmysteries in the world!$"
+	.string "What I learned after reading many\nbooks is that there are still a lot of\lmysteries in the world!\p$"
 BwTrainerMsg_1645:
 	.string "How we can be friendlier with Pokémon\nis also a mystery.$"
 BwTrainerMsg_1646:
 	.string "The book I am reading now was\nwritten by Professor Juniper.\pIt says the origin of Pokémon\nis still a mystery.$"
 BwTrainerMsg_1647:
-	.string "I've been researching the Village\nBridge, but taking a break is also\limportant!$"
+	.string "I've been researching the Village\nBridge, but taking a break is also\limportant!\p$"
 BwTrainerMsg_1648:
 	.string "You and your Pokémon! You are\nsupporting each other perfectly!$"
 BwTrainerMsg_1649:
 	.string "In the Village Bridge,\na lot of bricks support each other\land keep the bridge from collapsing.\pThat's how the bridge has kept its\nshape for over 100 years.$"
 BwTrainerMsg_1650:
-	.string "My journey has taught me\nthat everybody loves Pokémon!\lI'm sure you love them, too.$"
+	.string "My journey has taught me\nthat everybody loves Pokémon!\lI'm sure you love them, too.\p$"
 BwTrainerMsg_1651:
 	.string "Although we lost,\nour journey will still continue!$"
 BwTrainerMsg_1652:
 	.string "We will keep walking!\nAs long as the road goes on...\lAs long as I am with my Pokémon!$"
 BwTrainerMsg_1653:
-	.string "You are the 99th person\nthat I have greeted this way.\pLet's have a Pokémon battle!$"
+	.string "You are the 99th person\nthat I have greeted this way.\pLet's have a Pokémon battle!\p$"
 BwTrainerMsg_1654:
 	.string "Thank you! Now you and I are friends.\nRight?$"
 BwTrainerMsg_1655:
@@ -3404,7 +3404,7 @@ BwTrainerMsg_1699:
 BwTrainerMsg_1700:
 	.string "Triple Battles are battles with\nthree Pokémon!\pPlease get three Pokémon ready\nfor battle!$"
 BwTrainerMsg_1701:
-	.string "Which Pokémon you use...\pYes! Preparation before a battle\nis very important for Triple Battles!\lNow, let's start!$"
+	.string "Which Pokémon you use...\pYes! Preparation before a battle\nis very important for Triple Battles!\lNow, let's start!\p$"
 BwTrainerMsg_1702:
 	.string "Be ready! Stay prepared so\nyou can battle anytime!$"
 BwTrainerMsg_1703:
@@ -3412,7 +3412,7 @@ BwTrainerMsg_1703:
 BwTrainerMsg_1704:
 	.string "Rotation Battles are battles\nwith three Pokémon!\pI want you to prepare at least\nthree Pokémon for a fight!$"
 BwTrainerMsg_1705:
-	.string "Which Pokémon you use...\pYes! Preparation before a battle\nis very important for Rotation Battles!\lNow, let's start!$"
+	.string "Which Pokémon you use...\pYes! Preparation before a battle\nis very important for Rotation Battles!\lNow, let's start!\p$"
 BwTrainerMsg_1706:
 	.string "Be ready! Stay prepared so\nyou can battle anytime!$"
 BwTrainerMsg_1707:
@@ -3420,7 +3420,7 @@ BwTrainerMsg_1707:
 BwTrainerMsg_1708:
 	.string "Triple Battles are new battles\nwith three Pokémon!\pYou cannot fight if you don't have\nat least three Pokémon.$"
 BwTrainerMsg_1709:
-	.string "Triple Battles are three-on-three\nPokémon battles.\pI will overpower you with\nmy perfect combination\land overwhelming attack power!$"
+	.string "Triple Battles are three-on-three\nPokémon battles.\pI will overpower you with\nmy perfect combination\land overwhelming attack power!\p$"
 BwTrainerMsg_1710:
 	.string "Did I overthink it\nbecause of the unfamiliar rules?$"
 BwTrainerMsg_1711:
@@ -3428,7 +3428,7 @@ BwTrainerMsg_1711:
 BwTrainerMsg_1712:
 	.string "Rotation Battles are new battles\nwith three Pokémon!\pYou can't battle if you don't have\nat least three Pokémon.$"
 BwTrainerMsg_1713:
-	.string "Rotation Battles are\nnew Pokémon battles\lin which the positions always change.\pI will overpower you\nwhile you are confused!$"
+	.string "Rotation Battles are\nnew Pokémon battles\lin which the positions always change.\pI will overpower you\nwhile you are confused!\p$"
 BwTrainerMsg_1714:
 	.string "Did I overthink it\nbecause of the unfamiliar rules?$"
 BwTrainerMsg_1715:
@@ -3436,7 +3436,7 @@ BwTrainerMsg_1715:
 BwTrainerMsg_1716:
 	.string "A Triple Battle is a new style of battle\nin which you use three Pokémon!\pPlease get three Pokémon together\nto use in battle!$"
 BwTrainerMsg_1717:
-	.string "Let me test what fighting style\nis more effective!$"
+	.string "Let me test what fighting style\nis more effective!\p$"
 BwTrainerMsg_1718:
 	.string "By any chance, are you a\nTriple Battle genius?!$"
 BwTrainerMsg_1719:
@@ -3444,7 +3444,7 @@ BwTrainerMsg_1719:
 BwTrainerMsg_1720:
 	.string "A Rotation Battle is a new kind of\nbattle that uses three Pokémon.\pPlease prepare at least three Pokémon\nfor battle!$"
 BwTrainerMsg_1721:
-	.string "Let me test what fighting style\nis more effective!$"
+	.string "Let me test what fighting style\nis more effective!\p$"
 BwTrainerMsg_1722:
 	.string "By any chance, are you a\nRotation Battle genius?!$"
 BwTrainerMsg_1723:
@@ -3452,27 +3452,27 @@ BwTrainerMsg_1723:
 BwTrainerMsg_1724:
 	.string "Great plans are\nalways interrupted.$"
 BwTrainerMsg_1725:
-	.string "You... You are the Trainer\nthat my lord N is worried about!$"
+	.string "You... You are the Trainer\nthat my lord N is worried about!\p$"
 BwTrainerMsg_1726:
 	.string "You may have beaten me, but you're\nstill no better than other Trainers\laround here.$"
 BwTrainerMsg_1727:
 	.string "My lord N grew up with Pokémon...\pHe thinks about Pokémon more than\nanybody else!$"
 BwTrainerMsg_1728:
-	.string "I will hurt anyone\nwho disobeys Team Plasma!$"
+	.string "I will hurt anyone\nwho disobeys Team Plasma!\p$"
 BwTrainerMsg_1729:
 	.string "Ouch, ouuuuch!\nMy Pokémon got hurt!$"
 BwTrainerMsg_1730:
 	.string "You, before you came here,\nhow many Pokémon did you hurt?$"
 BwTrainerMsg_1731:
-	.string "I am a Trainer first\nand a Doctor second!$"
+	.string "I am a Trainer first\nand a Doctor second!\p$"
 BwTrainerMsg_1732:
 	.string "Whenever I meet a Trainer,\nI can't help having a battle...$"
 BwTrainerMsg_1733:
-	.string "Now, I will make\nyour Pokémon healthy!$"
+	.string "Now, I will make\nyour Pokémon healthy!\p$"
 BwTrainerMsg_1734:
 	.string "Desert Resort is a harsh place.\nDo you have medicines?$"
 BwTrainerMsg_1735:
-	.string "The more I fight along with my Pokémon,\nthe happier I will be!$"
+	.string "The more I fight along with my Pokémon,\nthe happier I will be!\p$"
 BwTrainerMsg_1736:
 	.string "I lost, but I am happy!\nBecause I have learned a few things!$"
 BwTrainerMsg_1737:

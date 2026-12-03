@@ -298,6 +298,7 @@ enum
     BW_G3D_SMOKE,        // Castelia 0x23E's event (bw_cmds_d.inc)
     BW_G3D_NUVEMA,       // 0x250: until Nuvema's birds are done
     BW_G3D_TICKS,        // `ticks` field ticks (an event that ends on its own tick count)
+    BW_G3D_LIFT,         // Driftveil's lifts and elevators (sBwLift)
 };
 static EWRAM_DATA struct
 {
@@ -371,6 +372,33 @@ static const s32 sBwNimbasaPos[12][3] =
     {0x168000, 0x20000, 0x258000}, {0x298000, 0x20000, 0x268000}, {0x228000, 0x20000, 0x068000}, {0x058000, 0x20000, 0x258000},
 };
 static EWRAM_DATA s32 sBwNimbasaCart[4] = {0};   // ov39 save words 0-3: where each cart is on its rail clip
+
+// overlay 39's ride tables: the stations (0x021f4c58: the tile you board from - the cart stops two
+// tiles north of it), each station's cart (0x021f4c0c), per route (cart * 2 + its switch) the two
+// frames its cart stops at (0x021f4d78, checked in this order) and the station there (0x021f4c28, -1:
+// none), per cart the frame of its switch's branch (0x021f4be4)
+static const u8 sBwNimbasaStation[9][2] = {{14, 39}, {22, 39}, {16, 27}, {16, 15}, {41, 40}, {49, 40}, {34, 8}, {22, 8}, {5, 39}};
+static const u8 sBwNimbasaStationCart[9] = {0, 0, 0, 1, 1, 2, 2, 3, 3};
+static const u16 sBwNimbasaStop[8][2] = {{0, 40}, {0, 65}, {0, 0}, {0, 124}, {0, 0}, {0, 126}, {0, 0}, {0, 138}};
+static const s8 sBwNimbasaStopStation[8][2] = {{1, 0}, {1, 2}, {4, -1}, {4, 3}, {6, -1}, {6, 5}, {8, -1}, {8, 7}};
+static const u8 sBwNimbasaBranch[4] = {13, 105, 93, 70};
+
+// overlay 39's work (0x21f4 bytes, made with the gimmick, 0x021f36fc)
+static EWRAM_DATA struct
+{
+    u8 route[4];          // +0x21ec: the route each cart runs (its clip - 1)
+    s8 station[4];        // +0x21f0: the station a cart stands at (-1: running)
+    bool8 pending[4];     // +0x21e8: a switch thrown after the branch: the cart changes route at frame 0
+    u16 timer[4];         // +8: ticks a stopped cart still stands (it waits 90)
+    u8 rideRoute;         // +4: the route of the cart the player is in (0xFF: none)
+    s8 boarding;          // +7: the cart the player gets in or out of: its wait stands still (-1: none)
+    bool8 riding;         // +0x21e4: the update puts the player at the cart's place
+    // ours: the event (0x021f41a8 the ride, 0x021f4610 a trainer stops it), its state, its zone scripts
+    u8 kind, state;
+    bool8 script, endInScript;
+    s32 pos[3];           // the rider's position (Black's world, fx32)
+    s32 camX, camY;       // the 2D camera's tile while it follows the rider
+} sBwNimbasa;
 
 // overlay 43: the lifts (0x021f4358, their heights A / B at 0x021f4480 + 16), which clip a lift's state
 // shows (0x021f4328), the partition (0x021f4340), the elevator (0x021f434c)
@@ -456,6 +484,38 @@ static void BwG3dOpelucidPose(u32 p)
     BwG3dPlay(obj + 2, w[2] != 0, FALSE, BwG3dLastFrame(obj + 2, w[2] != 0));
 }
 
+// overlay 46's model event 0x021f3de9: state 0: the object's first `n` clips stopped and unbound, then
+// clip `clip` bound, running from frame 0 (no loop: 0x021f3838), SE `se`; state 1: when the clip has
+// ended (0x021be6bc), SEStop and SE `seEnd` (0xFFFF: none). The clip stays at its last frame.
+static EWRAM_DATA u16 sBwOpelucidSeEnd = 0;
+
+static bool32 BwG3dOpelucidClipEnd(void)
+{
+    BwGimSE(BW_GIM_SE_STOP, 0);
+    if (sBwOpelucidSeEnd != 0xFFFF)
+        PlayBwSE(sBwOpelucidSeEnd, 0);
+    return FALSE;
+}
+
+static void BwG3dOpelucidClip(u32 obj, u32 n, u32 clip, u16 se, u16 seEnd)
+{
+    u32 j;
+    for (j = 0; j < n; j++)
+    {
+        BwG3dStop(obj, j, TRUE);
+        BwG3dValid(obj, j, FALSE);
+    }
+    BwG3dPlay(obj, clip, FALSE, 0);
+    PlayBwSE(se, 0);
+    sBwOpelucidSeEnd = seEnd;
+    BwG3dWaitFor(BW_G3D_ENDED, obj, clip, 0);
+    sBwG3dWait.onEnd = BwG3dOpelucidClipEnd;
+}
+
+// 0x021f41c4 [old stance][new stance] - 5 (0x021f3be8): the dragon's clip between two stances (-1: none;
+// a stance only changes between 0/1 and 2/3)
+static const s8 sBwOpelucidStanceClip[4][4] = {{-1, -1, 2, 0}, {-1, -1, 6, 4}, {3, 7, -1, -1}, {1, 5, -1, -1}};
+
 // Castelia's events' later steps (overlay 38 0x021f4200 / 0x021f42bc, state 1 and 2)
 static bool32 BwG3dCasteliaDoorEnd(void)        // the door's animation 0 has ended: door n opened
 {
@@ -498,9 +558,31 @@ static bool32 BwG3dCasteliaSwitchEnd(void)      // the pole's animation 0 has en
     return TRUE;
 }
 
-static bool32 BwG3dNimbasaSwitchEnd(void)       // overlay 39 0x021f3e70 state 1: the switch's new position
+// 0x021f47d8: cart i leaves the route of switch position `old` for the other one, where it is on it
+// (frame and stopped carried over)
+static void BwNimbasaReroute(u32 old, u32 i)
 {
-    sBwGym.nimbasaSwitch[sBwG3dWait.arg] ^= 1;
+    u32 from = 2 * i + 1 + old, to = 2 * i + 2 - old;
+    s32 frame = BwG3dFrame(i, from);
+    BwG3dValid(i, from, FALSE);
+    BwG3dValid(i, to, TRUE);
+    BwG3dSetFrame(i, to, frame);
+    BwG3dStop(i, to, sBwG3dAnm[i][from].stop);
+}
+
+static bool32 BwG3dNimbasaSwitchEnd(void)       // overlay 39 0x021f3e70 state 1 -> 0x021f4740: the switch's
+{                                               // new position; a cart not yet at its branch takes the
+    u8 n = sBwG3dWait.arg, old = sBwGym.nimbasaSwitch[n] != 0;   // new route now, else at frame 0
+    sBwGym.nimbasaSwitch[n] = !old;
+    if (BwG3dFrame(n, sBwNimbasa.route[n] + 1) <= (s32)sBwNimbasaBranch[n] << 12)    // 0x021f4894
+    {
+        BwNimbasaReroute(old, n);
+        sBwNimbasa.route[n] = 2 * n + !old;
+    }
+    else
+    {
+        sBwNimbasa.pending[n] = !sBwNimbasa.pending[n];
+    }
     return FALSE;
 }
 
@@ -522,24 +604,30 @@ static bool32 BwG3dIcirrusBridgeEnd(void)       // overlay 45 0x021f3a68 state 1
     return FALSE;
 }
 
+static void BwLiftHeldModel(u32 obj);
+
 static void BwG3dGymInit(u32 set)
 {
     u32 i, j;
     const u32 *w;
     switch (set)
     {
-    case BW_GIM_NIMBASA:             // overlay 39 0x021f36fc (its own update, the ride, isn't converted)
+    case BW_GIM_NIMBASA:             // overlay 39 0x021f36fc (its update, the ride: BwNimbasaTick)
         for (i = 0; i < 12; i++)
             BwG3dSetPos(i, sBwNimbasaPos[i]);
+        memset(&sBwNimbasa, 0, sizeof(sBwNimbasa));
+        sBwNimbasa.rideRoute = 0xFF;
+        sBwNimbasa.boarding = -1;
         for (i = 0; i < 4; i++)
         {
             u32 clip = sBwGym.nimbasaSwitch[i] ? 2 * i + 2 : 2 * i + 1, sw = sBwGym.nimbasaSwitch[i] != 0;
-            BwG3dValid(i, clip, TRUE);          // the cart: its rail's clip for the switch, at its saved frame
-            BwG3dValid(i, 0, TRUE);
+            BwG3dValid(i, clip, TRUE);          // the cart: its route's clip, running (looping), from its
+            BwG3dValid(i, 0, TRUE);             // saved frame; its clip 0 (the safety bar) stopped
             BwG3dStop(i, 0, TRUE);
             BwG3dLoop(i, 0, FALSE);
             BwG3dSetFrame(i, clip, sBwNimbasaCart[i]);
-            BwG3dStop(i, clip, TRUE);           // ours: the carts stand (Black's ride moves them, not converted)
+            sBwNimbasa.route[i] = 2 * i + sw;
+            sBwNimbasa.station[i] = -1;
             for (j = 4; j <= 8; j += 4)         // the switch and the rail: the switch's clip, at its end
             {
                 BwG3dValid(i + j, sw, TRUE);
@@ -577,10 +665,24 @@ static void BwG3dGymInit(u32 set)
             BwG3dStop(6, 0, TRUE);
             if (w[6])
                 BwG3dSetFrame(6, 0, BwG3dLastFrame(6, 0));
+            BwLiftHeldModel(7);
         }
         break;
-    case BW_GIM_DRIFTVEIL_ENTRANCE:  // overlay 44: the entrance's elevator (not read: it stands at 0, at rest)
+    case BW_GIM_DRIFTVEIL_ENTRANCE:  // overlay 44 0x021f36c0: the elevator at (7.5, 0, 4.5) tiles (0x021f3a1c), its
+    {                                // clips not looping, stopped; at rest (0x021f392c: clip 1 bound, frame 0)
+        static const s32 sPos[3] = {0x78000, 0, 0x48000};
+        BwG3dSetPos(0, sPos);
+        for (j = 0; j < 2; j++)
+        {
+            BwG3dLoop(0, j, FALSE);
+            BwG3dStop(0, j, TRUE);
+        }
+        BwG3dValid(0, 1, TRUE);
+        BwG3dValid(0, 0, FALSE);
+        BwG3dSetFrame(0, 1, 0);
+        BwLiftHeldModel(0);
         break;
+    }
     case BW_GIM_ICIRRUS:             // overlay 45 0x021f36c0
         w = BwGimmickWork();
         for (i = 0; i < 3; i++)
@@ -729,10 +831,828 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
     }
 }
 
+// --- Nimbasa Gym's roller coaster (overlay 39). The four carts run their routes (looping clips of
+// a/1/0/7) all the time; at a route's stop frames a cart stands 90 ticks (at a station, or not). You
+// board a cart standing at your station with A (0x0218af90 -> 0x021f404c), ride it - hidden, the
+// field (camera) following where the route's path puts you - and get off with Down at a station.
+#include "field_camera.h"
+#include "constants/script_commands.h"
+#ifdef PLATFORM_WEB
+#define BW_GIM_LOG(...) do { if (gBwRefTrace) emscripten_log(1, __VA_ARGS__); } while (0)   // the harness
+#else
+#define BW_GIM_LOG(...) do { } while (0)
+#endif
+static bool32 Run(void);
+static void BwNimbasaStep(void);
+static bool32 BwG3dTickNow(void);
+
+static bool32 BwNimbasaRiderOn(u32 cart)
+{
+    return sBwNimbasa.rideRoute != 0xFF && (sBwNimbasa.rideRoute >> 1) == cart;
+}
+
+// the rider's place (0x021f3a34): the cart's place (0x021f4ca0) + its route's path at the clip's frame
+static void BwNimbasaRiderPos(s32 *pos)
+{
+    u32 r = sBwNimbasa.rideRoute & 7, c = r >> 1, i;
+    s32 f = BwG3dFrame(c, r + 1);
+    f = (f < 0 ? -((-f) >> 12) : f >> 12) % sBwNimbasaPathFrames[r];   // 0x02011688: frame % count
+    for (i = 0; i < 3; i++)
+        pos[i] = sBwNimbasaPos[c][i] + sBwNimbasaPath[sBwNimbasaPathStart[r] + f][i];
+}
+
+// ours: the 2D camera (the people near it are spawned and drawn) to the tile of Black's world point, a
+// tile at a time (the 3D camera takes the exact point, BwScript_GimmickPlayerPos). Whole tiles: objects
+// spawned while our camera is between tiles would be put a few pixels off (GetMapCoordsFromSpritePos)
+static void BwNimbasaCameraTo(const s32 *pos)
+{
+    s16 ox, oy;
+    s32 x, y;
+    BwScript_ZoneOrigin(&ox, &oy);
+    x = (pos[0] >> 16) - ox;
+    y = (pos[2] >> 16) - oy;
+    while (x != sBwNimbasa.camX || y != sBwNimbasa.camY)
+    {
+        s32 sx = x > sBwNimbasa.camX ? 1 : x < sBwNimbasa.camX ? -1 : 0, sy = y > sBwNimbasa.camY ? 1 : y < sBwNimbasa.camY ? -1 : 0;
+        MoveFieldCameraByPixels(sx * 16, sy * 16);
+        sBwNimbasa.camX += sx;
+        sBwNimbasa.camY += sy;
+    }
+}
+
+static void BwNimbasaDebug(const char *what)   // the harness: where the camera and the people are
+{
+#ifdef PLATFORM_WEB
+    u32 i;
+    if (!gBwRefTrace)
+        return;
+    emscripten_log(1, "[gim] %s: cam pos %d,%d fc %d,%d total %d,%d spriteoff %d,%d", what, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y,
+        gFieldCamera.x, gFieldCamera.y, gTotalCameraPixelOffsetX, gTotalCameraPixelOffsetY, gSpriteCoordOffsetX, gSpriteCoordOffsetY);
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (gObjectEvents[i].active)
+            emscripten_log(1, "[gim]   obj %d (local %d) at %d,%d sprite %d,%d", i, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x,
+                gObjectEvents[i].currentCoords.y, gSprites[gObjectEvents[i].spriteId].x, gSprites[gObjectEvents[i].spriteId].y);
+#endif
+}
+
+// overlay 39 0x021f3d1c (after the models' tick) and the update task 0x021f3a34, one field tick
+static void BwNimbasaTick(void)
+{
+    u32 i;
+    for (i = 0; i < 4; i++)                       // 0x021f3d1c: each cart's frame into the save work
+        sBwNimbasaCart[i] = BwG3dFrame(i, sBwNimbasa.route[i] + 1);
+    for (i = 0; i < 4; i++)                       // a pending switch: the cart changes route at its frame 0
+    {
+        u32 sw = sBwGym.nimbasaSwitch[i] != 0;
+        if (!sBwNimbasa.pending[i] || BwG3dFrame(i, 2 * i + 1 + !sw) != 0)
+            continue;
+        BwNimbasaReroute(!sw, i);
+        sBwNimbasa.route[i] = 2 * i + sw;
+        if (BwNimbasaRiderOn(i) && sBwNimbasa.rideRoute != sBwNimbasa.route[i])
+            sBwNimbasa.rideRoute = sBwNimbasa.route[i];      // and the rider's path (0x02011428)
+        sBwNimbasa.pending[i] = FALSE;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        u32 r = sBwNimbasa.route[i], clip = r + 1, k;
+        if (sBwNimbasa.timer[i])
+        {
+            // standing: the wait goes on, but not while the player gets in or out
+            if (sBwNimbasa.boarding == (s8)i || --sBwNimbasa.timer[i])
+                continue;
+            BwG3dStop(i, clip, FALSE);
+            if (BwNimbasaRiderOn(i))
+                PlayBwSE(0x6DB, 0);              // with the rolling loop 0x68A at full volume again
+            sBwNimbasa.station[i] = -1;
+            continue;
+        }
+        for (k = 0; k < 2; k++)                   // 0x021f4864: at one of its route's stop frames
+            if (BwG3dFrame(i, clip) == (s32)sBwNimbasaStop[r][k] << 12)
+                break;
+        if (k == 2)
+            continue;
+        BwG3dStop(i, clip, TRUE);
+        if (BwNimbasaRiderOn(i))
+            BwGimSE(BW_GIM_SE_STOP, 0);          // the rolling loop off (0x02028b50), SEStop
+        sBwNimbasa.timer[i] = 90;
+        sBwNimbasa.station[i] = sBwNimbasaStopStation[r][k];
+        BW_GIM_LOG("[gim] nimbasa: cart %d (route %d) stops at frame %d, station %d", i, r, sBwNimbasaStop[r][k], sBwNimbasa.station[i]);
+    }
+    if (sBwNimbasa.riding)
+    {
+        BwNimbasaRiderPos(sBwNimbasa.pos);       // 0x021a3044: the player there
+        BwNimbasaCameraTo(sBwNimbasa.pos);
+    }
+    // not here: 0x021f4a18, the rolling loop's volume by how near the nearest cart is and how fast
+    // it goes (our sounds have no volume control from here)
+}
+
+// the event's zone scripts (Black's 0x02158780 calls one, 0x021587b0 ends the event in one)
+static void BwNimbasaScript(u16 id, bool32 last)
+{
+    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    sVm.zone = BwScript_CurrentZone();
+    BW_GIM_LOG("[gim] nimbasa: zone script %d", id);
+    sBwNimbasa.script = sVm.zone < ARRAY_COUNT(sBwZones)
+                     && PushScript(id, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE);
+    sBwNimbasa.endInScript = last;
+}
+
+static bool8 BwNimbasaEventNative(void)
+{
+    if (sBwNimbasa.script)
+    {
+        if (Run())
+            return FALSE;
+        sBwNimbasa.script = FALSE;
+        if (sBwNimbasa.endInScript)
+            return TRUE;
+    }
+    if (!BwG3dTickNow())                          // the event: a step a field tick
+        return FALSE;
+    BwNimbasaStep();
+    return sBwNimbasa.state == 0xFF && !sBwNimbasa.script;
+}
+
+static void Script_BwGimmickEvent(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, BwNimbasaEventNative);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+// one step of the event (0x021f41a8: the ride; 0x021f4610: the trainer who stops it)
+static void BwNimbasaStep(void)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 r = sBwNimbasa.rideRoute & 7, c = r >> 1, clip = r + 1;
+    s32 f0 = BwG3dFrame(c, 0);
+    if (sBwNimbasa.kind == 1)
+    {
+        switch (sBwNimbasa.state)
+        {
+        case 0:                                   // zone script 15: the trainer appears
+            BwNimbasaScript(15, FALSE);
+            sBwNimbasa.state++;
+            break;
+        case 1:                                   // the safety bar opens (clip 0 from 0, SE 0x687)
+        case 3:
+            if (sBwNimbasa.state == 1)
+                BwG3dSetFrame(c, 0, 0);
+            BwG3dStop(c, 0, FALSE);
+            PlayBwSE(0x687, 0);
+            sBwNimbasa.state++;
+            break;
+        case 2:                                   // ... to frame 15; zone script 7 (the trainer comes)
+            if (f0 < 15 << 12)
+                break;
+            BwG3dStop(c, 0, TRUE);
+            BwNimbasaScript(7, FALSE);
+            sBwNimbasa.state++;
+            break;
+        case 4:                                   // the bar's end: the cart goes without you; the event
+            if (!BwG3dEnded(c, 0))                // becomes zone script 8 (the battle)
+                break;
+            BwG3dStop(c, 0, TRUE);
+            BwG3dStop(c, clip, FALSE);
+            sBwNimbasa.timer[c] = 0;
+            sBwNimbasa.station[c] = -1;
+            sBwNimbasa.rideRoute = 0xFF;          // (Black leaves +7, the boarding cart, as it is)
+            BwNimbasaScript(8, TRUE);
+            sBwNimbasa.state = 0xFF;
+            break;
+        }
+        return;
+    }
+    switch (sBwNimbasa.state)
+    {
+    case 0:                                       // the bar opens (clip 0 from 0, SE 0x687)
+        BwG3dSetFrame(c, 0, 0);
+        BwG3dStop(c, 0, FALSE);
+        PlayBwSE(0x687, 0);
+        sBwNimbasa.state++;
+        break;
+    case 1:                                       // at frame 15: zone script 13 (you jump in)
+        if (f0 < 15 << 12)
+            break;
+        BwG3dStop(c, 0, TRUE);
+        BwNimbasaScript(13, FALSE);
+        sBwNimbasa.state++;
+        break;
+    case 2:                                       // the bar closes
+    case 8:
+        BwG3dStop(c, 0, FALSE);
+        PlayBwSE(0x687, 0);
+        sBwNimbasa.state++;
+        break;
+    case 3:                                       // closed: you're hidden, the cart goes (SE 0x6DB, the
+        if (!BwG3dEnded(c, 0))                    // rolling loop 0x68A), the update carries you
+            break;
+        pl->invisible = TRUE;                     // 0x0216dac8(player, 1)
+        BwNimbasaDebug("ride starts");
+        BwG3dStop(c, 0, TRUE);
+        BwG3dStop(c, clip, FALSE);
+        sBwNimbasa.timer[c] = 0;
+        sBwNimbasa.station[c] = -1;
+        sBwNimbasa.boarding = -1;
+        PlayBwSE(0x6DB, 0);
+        sBwNimbasa.camX = gSaveBlock1Ptr->pos.x;
+        sBwNimbasa.camY = gSaveBlock1Ptr->pos.y;
+        sBwNimbasa.riding = TRUE;
+        sBwNimbasa.state++;
+        break;
+    case 4:                                       // at a station, Down gets you off (0x0203630c & 0x80;
+        if (sBwNimbasa.station[c] < 0 || !JOY_HELD(DPAD_DOWN))   // unverified: held or newly pressed)
+            break;
+        sBwNimbasa.state++;
+        break;
+    case 5:                                       // the cart stands; the bar opens; you face down, shown
+        BwG3dStop(c, clip, TRUE);
+        sBwNimbasa.boarding = c;
+        BwG3dSetFrame(c, 0, 0);
+        BwG3dStop(c, 0, FALSE);
+        PlayBwSE(0x687, 0);
+        ObjectEventTurn(pl, DIR_SOUTH);           // 0x0216d5e0(player, 1)
+        pl->invisible = FALSE;
+        sBwNimbasa.state++;
+        break;
+    case 6:                                       // at frame 15: you're in the cart's place by the
+    {                                             // station (two tiles north of it)
+        const u8 *st;
+        s32 pos[3];
+        s16 ox, oy;
+        if (f0 < 15 << 12 || sBwNimbasa.station[c] < 0)
+            break;
+        BwG3dStop(c, 0, TRUE);
+        st = sBwNimbasaStation[sBwNimbasa.station[c]];
+        pos[0] = (st[0] << 16) + 0x8000;
+        pos[1] = 0x20000;
+        pos[2] = ((st[1] - 2) << 16) + 0x8000;
+        sBwNimbasa.riding = FALSE;
+        BwNimbasaCameraTo(pos);
+        BwScript_ZoneOrigin(&ox, &oy);
+        MoveObjectEventToMapCoords(pl, st[0] - ox + MAP_OFFSET, st[1] - 2 - oy + MAP_OFFSET);
+        BwNimbasaDebug("off");
+        sBwNimbasa.state++;
+        break;
+    }
+    case 7:                                       // zone script 14: you jump out
+        BwNimbasaScript(14, FALSE);
+        sBwNimbasa.state++;
+        break;
+    case 9:                                       // the bar's end: the cart goes on without you
+        if (!BwG3dEnded(c, 0))
+            break;
+        BwG3dStop(c, 0, TRUE);
+        BwG3dStop(c, clip, FALSE);
+        sBwNimbasa.timer[c] = 0;
+        sBwNimbasa.station[c] = -1;
+        sBwNimbasa.boarding = -1;
+        sBwNimbasa.rideRoute = 0xFF;
+        BwGimSE(BW_GIM_SE_STOP, 0);               // the rolling loop off
+        BwNimbasaDebug("ride over");
+        sBwNimbasa.state = 0xFF;
+        return;
+    }
+    // the ride's sounds at points of routes 2-5 (0x021f4472)
+    if (sBwNimbasa.state != 0xFF && r >= 2 && r <= 5)
+    {
+        s32 f = BwG3dFrame(c, clip) >> 12;
+        static const s16 sAt[4][3] = {{191, 235, 255}, {264, 305, 328}, {177, -1, -1}, {182, -1, -1}};
+        const s16 *at = sAt[r - 2];
+        if (f == at[0])
+        {
+            BwGimSE(BW_GIM_SE_STOP, 0);
+            PlayBwSE(r <= 3 ? 0x68B : 0x6D2, 0);
+        }
+        else if (f == at[1])
+        {
+            BwGimSE(BW_GIM_SE_STOP, 0);
+        }
+        else if (f == at[2])
+        {
+            PlayBwSE(0x68C, 0);
+        }
+    }
+}
+
+// A on the field (0x0218af90: after people and BG events, Nimbasa's gimmick 0x021f404c): on a station
+// whose cart stands there, you board it
+bool32 BwScript_GimmickTalk(void)
+{
+    static u8 sBuf[6];
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 s, c, fn;
+    s16 ox, oy;
+    if (sBwG3d.set != BW_GIM_NIMBASA || sBwNimbasa.riding)
+        return FALSE;
+    BwScript_ZoneOrigin(&ox, &oy);
+    for (s = 0; s < ARRAY_COUNT(sBwNimbasaStation); s++)
+        if (pl->currentCoords.x - MAP_OFFSET + ox == sBwNimbasaStation[s][0] && pl->currentCoords.y - MAP_OFFSET + oy == sBwNimbasaStation[s][1])
+            break;
+    BW_GIM_LOG("[gim] nimbasa: A at %d,%d station %d", pl->currentCoords.x - MAP_OFFSET + ox, pl->currentCoords.y - MAP_OFFSET + oy, s);
+    if (s == ARRAY_COUNT(sBwNimbasaStation))
+        return FALSE;
+    c = sBwNimbasaStationCart[s];
+    if (sBwNimbasa.station[c] != (s8)s)           // 0x021f3db8: its cart stands there
+        return FALSE;
+    sBwNimbasa.rideRoute = sBwNimbasa.route[c];
+    BwG3dStop(c, sBwNimbasa.rideRoute + 1, TRUE);
+    sBwNimbasa.boarding = c;
+    // 0x021f4158: carts 1 and 2 go only once their trainer (work +20 / +22, 0x181) is beaten
+    sBwNimbasa.kind = (c == 1 || c == 2) && !sBwGym.nimbasaPass[c - 1];
+    sBwNimbasa.state = 0;
+    sBwNimbasa.script = FALSE;
+    BW_GIM_LOG("[gim] nimbasa: board cart %d at station %d (route %d, %s)", c, s, sBwNimbasa.rideRoute, sBwNimbasa.kind ? "blocked" : "ride");
+    fn = (u32)(uintptr_t)Script_BwGimmickEvent;
+    sBuf[0] = SCR_OP_CALLNATIVE;
+    sBuf[1] = fn;
+    sBuf[2] = fn >> 8;
+    sBuf[3] = fn >> 16;
+    sBuf[4] = fn >> 24;
+    sBuf[5] = SCR_OP_END;
+    ScriptContext_SetupScript(sBuf);
+    return TRUE;
+}
+
+// the riding player's place for the 3D camera (src/platform/web3d.c)
+bool32 BwScript_GimmickPlayerPos(s32 *pos)
+{
+    if (sBwG3d.set != BW_GIM_NIMBASA || !sBwNimbasa.riding)
+        return FALSE;
+    memcpy(pos, sBwNimbasa.pos, sizeof(sBwNimbasa.pos));
+    return TRUE;
+}
+
+// --- Driftveil Gym's lifts (overlay 43) and elevators (overlay 43: the Gym's, model 7; overlay 44: the
+// entrance's, zone 98, model 0). A lift's event (0x190) moves it and whoever stands on it a step a
+// field tick, with a camera jolt as it starts and stops; the elevators (0x191 / 0x192) carry the player.
+// Ours: the heights are drawn (the models', and the people's on them: web3d.c asks for a sprite's height,
+// BwScript_GimmickSpriteWorldY); our collision has no heights (Black's 0x021c06c0 gives a lift's area its
+// new height), so the tiles stay as the map has them.
+// overlay 43 0x021f4480: per lift its area, x, z, width, depth in tiles (its heights A / B: sBwDriftveilLiftY)
+static const u8 sBwDriftveilLiftRect[6][4] = {{18, 24, 5, 3}, {18, 20, 5, 3}, {8, 24, 5, 3}, {13, 24, 5, 3}, {8, 20, 5, 3}, {14, 20, 3, 3}};
+
+enum { BW_LIFT_NONE, BW_LIFT_LIFT, BW_LIFT_ELEVATOR, BW_LIFT_ENTRANCE };
+
+static EWRAM_DATA struct
+{
+    u8 kind, n, state;
+    s32 cur, to, speed;      // the event's work +4, +8, +12
+    bool8 paused;            // +24: lift 5 stands (its first way down, 0x021f3fe8)
+    bool8 up;                // 0x191 / 0x192: leaving
+    bool8 camBound;          // +16 (ov44 +12): the camera followed before 0x18A / 0x18B let it go
+    bool8 held;              // the player stands on the elevator, at `cur` (0x021a3044 every tick)
+    u16 zone;                // ... in this zone + 1
+    u8 riders[5], nRiders;   // +68: who stands on the lift (object event ids)
+    u16 pauseTicks;          // +28
+    u8 pauseState;           // +30
+    u8 partition;            // +64
+    // the camera jolt (0x021f41b8 / 0x021f4210, work +32)
+    u8 jState, jCount, jMax, jTick;
+    s32 jAmp, jAdded;
+    bool8 jBound;
+} sBwLift;
+
+// The Gym's ground (overlay 43 0x021f36c0): Black's map marks the lifts' and walkways' tiles blocked and
+// gives them ground through height regions (0x021c0628): ids 0-7 the walkways at 0x021f4510 (x, z, w,
+// d, height in tiles: three levels of the same rows), ids 8-13 the lifts' areas at their state's
+// height (0x021c06c0 moves one when its lift has moved). Black walks where a region is at the player's
+// height, and its blockers (OBJ 185, sBwBlockers' height) stand at one height only. Ours: the player's
+// height (sBwDv.h, tiles), and every frame the tiles of the Gym's floor are walls or not for it.
+static const s8 sBwDriftveilFloor[8][5] =
+{
+    {7, 19, 17, 1, 50}, {7, 23, 17, 1, 50}, {13, 24, 5, 3, 50}, {7, 19, 17, 1, 40},
+    {7, 20, 1, 3, 40}, {7, 23, 17, 1, 40}, {7, 19, 6, 1, 30}, {7, 23, 11, 1, 30},
+};
+static EWRAM_DATA struct
+{
+    u16 zone;            // zone + 1 h belongs to
+    s16 h;
+} sBwDv = {0};
+
+static bool32 BwDvIn(const u8 *r, s32 x, s32 z)
+{
+    return x >= r[0] && x < r[0] + r[2] && z >= r[1] && z < r[1] + r[3];
+}
+
+static s16 BwDvLiftH(u32 k)      // a lift's height in tiles (moving: where it is now)
+{
+    s32 y = sBwLift.kind == BW_LIFT_LIFT && sBwLift.n == k ? sBwLift.cur : sBwDriftveilLiftY[k][BwGimmickWork()[k] ? 1 : 0];
+    return (y + 0x8000) >> 16;
+}
+
+// is Black tile (x, z) ground at height h (a walkway's or a lift's region)?
+static bool32 BwDvGround(s32 x, s32 z, s16 h)
+{
+    u32 k;
+    for (k = 0; k < ARRAY_COUNT(sBwDriftveilFloor); k++)
+        if (sBwDriftveilFloor[k][4] == h && BwDvIn((const u8 *)sBwDriftveilFloor[k], x, z))
+            return TRUE;
+    for (k = 0; k < 6; k++)
+        if (BwDvIn(sBwDriftveilLiftRect[k], x, z) && BwDvLiftH(k) == h)
+            return TRUE;
+    return FALSE;
+}
+
+static s16 BwDvPlayerH(void)
+{
+    u16 zone = BwScript_CurrentZone();
+    if (sBwDv.zone != zone + 1)
+    {
+        // coming in (the entrance's elevator, a reload): the highest ground under the player
+        struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+        s16 ox, oy, h;
+        BwScript_ZoneOrigin(&ox, &oy);
+        sBwDv.zone = zone + 1;
+        sBwDv.h = 50;
+        for (h = 60; h >= -60; h--)
+            if (BwDvGround(pl->currentCoords.x - MAP_OFFSET + ox, pl->currentCoords.y - MAP_OFFSET + oy, h))
+            {
+                sBwDv.h = h;
+                break;
+            }
+    }
+    return sBwDv.h;
+}
+
+static void BwDriftveilCollision(void)
+{
+    s16 ox, oy, h = BwDvPlayerH();
+    s32 x, z;
+    u32 i, k;
+    BwScript_ZoneOrigin(&ox, &oy);
+    if (sBwLift.kind == BW_LIFT_LIFT)            // riding: the lift's height
+        for (k = 0; k < sBwLift.nRiders; k++)
+            if (sBwLift.riders[k] == gPlayerAvatar.objectEventId)
+                sBwDv.h = h = BwDvLiftH(sBwLift.n);
+    // the stoppers (OBJ 185, and OBJ 0 with no script: unverified that Black draws nothing for those
+    // three) are walls below: their objects (23, converted as people) would take the map's object slots
+    // (16) from the Gym's trainers - they never come into view (their templates off the map) and the
+    // ones in view go. The others are in the player's way at the player's height only (an elevation
+    // the player is never at, else ours)
+    for (i = 0; i < ARRAY_COUNT(sBwDriftveilActors); i++)
+    {
+        const s16 *a = sBwDriftveilActors[i];
+        u8 lid = LocalIdOf(a[0]);
+        if (!lid)
+            continue;
+        if (a[1] == 185 || (a[1] == 0 && a[2] == 2000))
+        {
+            for (k = 0; k < OBJECT_EVENT_TEMPLATES_COUNT; k++)
+                if (gSaveBlock1Ptr->objectEventTemplates[k].localId == lid)
+                    gSaveBlock1Ptr->objectEventTemplates[k].x = -0x400;
+            RemoveObjectEventByLocalIdAndMap(lid, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+        }
+        else if (a[3] >= 7 && a[3] <= 23 && a[4] >= 19 && a[4] <= 26)   // on the lifts' floor (not Clay)
+        {
+            struct ObjectEvent *o = ActorObject(a[0]);
+            if (o && o != &gObjectEvents[gPlayerAvatar.objectEventId])
+                o->currentElevation = o->previousElevation = a[5] == h ? 3 : 14;
+        }
+    }
+    for (z = 19; z <= 26; z++)
+        for (x = 7; x <= 23; x++)
+        {
+            bool32 wall = !BwDvGround(x, z, h);
+            for (i = 0; i < ARRAY_COUNT(sBwDriftveilActors) && !wall; i++)
+            {
+                const s16 *a = sBwDriftveilActors[i];      // a stopper (the scripts never remove them)
+                if ((a[1] == 185 || (a[1] == 0 && a[2] == 2000)) && a[5] == h && a[3] == x && a[4] == z)
+                    wall = TRUE;
+            }
+            MapGridSetMetatileImpassabilityAt(x - ox + MAP_OFFSET, z - oy + MAP_OFFSET, wall);
+        }
+    {
+        static EWRAM_DATA s16 sLast[3] = {0};
+        struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+        if (sLast[0] != pl->currentCoords.x || sLast[1] != pl->currentCoords.y || sLast[2] != h)
+        {
+            sLast[0] = pl->currentCoords.x;
+            sLast[1] = pl->currentCoords.y;
+            sLast[2] = h;
+            BW_GIM_LOG("[gim] driftveil: player at %d,%d (origin %d,%d) height %d", pl->currentCoords.x - MAP_OFFSET,
+                       pl->currentCoords.y - MAP_OFFSET, ox, oy, h);
+        }
+    }
+}
+
+static void BwLiftHold(u32 obj, s32 y)   // 0x18A / 0x18B
+{
+    s32 pos[3];
+    memset(&sBwLift, 0, sizeof(sBwLift));
+    sBwLift.camBound = Web3D_CameraFollows();
+    Web3D_CameraBind(FALSE);
+    if (obj < sBwG3d.objs)
+    {
+        memcpy(pos, sBwG3d.o[obj].pos, sizeof(pos));
+        pos[1] = y;
+        BwG3dSetPos(obj, pos);
+    }
+    sBwLift.cur = y;
+    sBwLift.held = TRUE;
+    sBwLift.zone = BwScript_CurrentZone() + 1;
+}
+
+// the elevator where 0x18A / 0x18B put it, if they did in this zone (our models are made after the init)
+static void BwLiftHeldModel(u32 obj)
+{
+    s32 pos[3];
+    if (!sBwLift.held || sBwLift.zone != BwScript_CurrentZone() + 1 || obj >= sBwG3d.objs)
+        return;
+    memcpy(pos, sBwG3d.o[obj].pos, sizeof(pos));
+    pos[1] = sBwLift.cur;
+    BwG3dSetPos(obj, pos);
+}
+
+static void BwLiftJoltStart(u32 n, s32 speed, bool32 first)   // 0x021f41b8
+{
+    sBwLift.jState = sBwLift.jCount = 0;
+    sBwLift.jBound = Web3D_CameraFollows();
+    sBwLift.jAdded = 0;
+    sBwLift.jAmp = first ? 0x1000 : n == 5 ? 0x4000 : 0x2000;
+    sBwLift.jMax = first ? 2 : 4;
+    if (speed < 0)
+        sBwLift.jAmp = -sBwLift.jAmp;
+}
+
+// 0x021f4210: the camera let go, its look-at height up and back every other tick, jMax times; TRUE
+// once done (then the camera follows again if it did, its offset as it was)
+static bool32 BwLiftJoltStep(void)
+{
+    if (sBwLift.jState == 0)
+    {
+        Web3D_CameraBind(FALSE);
+        sBwLift.jState = 1;
+    }
+    if (!(sBwLift.jTick & 1))
+    {
+        Web3D_CameraOffsetAddY(sBwLift.jAmp);
+        sBwLift.jAdded += sBwLift.jAmp;
+        sBwLift.jAmp = -sBwLift.jAmp;
+        if (++sBwLift.jCount >= sBwLift.jMax * 2)
+        {
+            if (sBwLift.jBound)
+                Web3D_CameraBind(TRUE);
+            Web3D_CameraOffsetAddY(-sBwLift.jAdded);
+            sBwLift.jAdded = 0;
+            return TRUE;
+        }
+    }
+    sBwLift.jTick++;
+    return FALSE;
+}
+
+static bool32 BwLiftOnRect(const struct ObjectEvent *o, u32 n)   // 0x021f3eec
+{
+    s16 ox, oy;
+    s32 x, z;
+    const u8 *r = sBwDriftveilLiftRect[n];
+    BwScript_ZoneOrigin(&ox, &oy);
+    x = o->currentCoords.x - MAP_OFFSET + ox;
+    z = o->currentCoords.y - MAP_OFFSET + oy;
+    return x >= r[0] && x <= r[0] + r[2] - 1 && z >= r[1] && z <= r[1] + r[3] - 1;
+}
+
+// Black's clip a lift's state shows (0x021f3fbc)
+static u32 BwLiftClip(u32 n)
+{
+    return (BwGimmickWork()[n] != 0) != sBwDriftveilLiftClip[n];
+}
+
+// overlay 43 0x021f3fe8, every tick of a lift's event: lift 5's first way down stops at -35 (the
+// partition, model 6, breaks: SE 0x6CD), jolts, stands 100 ticks and goes on slower. Not here: its
+// light (0x021a01fc to colour 0x7fdf below -49, back above -42; state 8 waits for it)
+static void BwLiftFive(void)
+{
+    u32 *w = BwGimmickWork();
+    if (sBwLift.n != 5)
+        return;
+    if (!w[6] && sBwLift.cur <= -35 << 16)
+    {
+        w[6] = 1;
+        BwG3dStop(6, 0, FALSE);
+        PlayBwSE(0x6CD, 0);
+        sBwLift.cur = -35 << 16;
+        sBwLift.paused = TRUE;
+        sBwLift.pauseTicks = sBwLift.pauseState = 0;
+        sBwLift.partition = 1;
+    }
+    if (sBwLift.paused)
+    {
+        if (sBwLift.pauseState == 0)
+        {
+            BwLiftJoltStart(5, sBwLift.speed, FALSE);
+            PlayBwSE(0x6CB, 0);
+            sBwLift.pauseState++;
+        }
+        else if (BwLiftJoltStep() && ++sBwLift.pauseTicks >= 100)
+        {
+            sBwLift.speed = -0x2000;
+            sBwLift.paused = FALSE;
+            PlayBwSE(0x6CA, 0);
+        }
+    }
+    if (sBwLift.partition == 1)
+        sBwLift.partition = 2;
+    else if (sBwLift.partition == 2 && BwG3dEnded(6, 0))
+    {
+        BwGimSE(BW_GIM_SE_STOP, 0);      // SE 0x6CD stopped
+        sBwLift.partition = 0;
+    }
+}
+
+static void BwLiftMoveModel(void)
+{
+    s32 pos[3];
+    if (sBwLift.n >= sBwG3d.objs)
+        return;
+    memcpy(pos, sBwG3d.o[sBwLift.n].pos, sizeof(pos));
+    pos[1] = sBwLift.cur;
+    BwG3dSetPos(sBwLift.n, pos);
+}
+
+static bool32 BwLiftReached(void)   // 0x021f3ecc / overlay 44 0x021f390c
+{
+    return sBwLift.speed < 0 ? sBwLift.to >= sBwLift.cur : sBwLift.to <= sBwLift.cur;
+}
+
+// a field tick of the event (BW_WAIT_G3D); TRUE while it runs
+static bool32 BwLiftStep(void)
+{
+    u32 i;
+    if (sBwLift.kind == BW_LIFT_LIFT)            // overlay 43 0x021f3ac0
+    {
+        bool32 more = TRUE;
+        u32 n = sBwLift.n;
+        switch (sBwLift.state)
+        {
+        case 0:                                   // who stands on it (Black: within a tile of the player's
+            for (i = 0; i < OBJECT_EVENTS_COUNT && sBwLift.nRiders < 5; i++)   // height; ours: its area)
+                if (gObjectEvents[i].active && BwLiftOnRect(&gObjectEvents[i], n)
+                 && (i != gPlayerAvatar.objectEventId || BwDvPlayerH() == BwDvLiftH(n)))
+                    sBwLift.riders[sBwLift.nRiders++] = i;
+            BwLiftJoltStart(n, sBwLift.speed, TRUE);
+            sBwLift.state++;
+            break;
+        case 1:
+            if (BwLiftJoltStep())
+                sBwLift.state++;
+            break;
+        case 2:                                   // the camera's height lag drained (0x0218f0a8)
+            Web3D_CameraTraceStop();
+            sBwLift.state++;
+            break;
+        case 3:
+            if (Web3D_CameraTraceOn())
+                break;
+            PlayBwSE(0x6CA, 0);
+            sBwLift.state++;
+            // fall through: the same tick moves it
+        case 4:
+            if (!sBwLift.paused)
+                sBwLift.cur += sBwLift.speed;
+            if (BwLiftReached())
+            {
+                sBwLift.cur = sBwLift.to;
+                BwLiftJoltStart(n, sBwLift.speed, FALSE);
+                PlayBwSE(0x6CB, 0);
+                sBwLift.state++;
+            }
+            BwLiftMoveModel();
+            break;
+        case 5:
+            if (BwLiftJoltStep())
+                sBwLift.state++;
+            break;
+        case 6:                                   // the height lag again; the lift's clip for its state
+            Web3D_RailCameraTraceReset();
+            BwG3dStop(n, BwLiftClip(n), FALSE);
+            sBwLift.state++;
+            break;
+        case 7:                                   // its end: the state flips, the lift at rest in it
+            if (!BwG3dEnded(n, BwLiftClip(n)))
+                break;
+            BwGimmickWork()[n] ^= 1;
+            BwG3dDriftveilLift(n);
+            sBwLift.kind = BW_LIFT_NONE;
+            more = FALSE;
+            break;
+        }
+        if (more)
+            BwLiftFive();
+        return more;
+    }
+    if (sBwLift.kind == BW_LIFT_ELEVATOR || sBwLift.kind == BW_LIFT_ENTRANCE)   // 0x021f3d78 / ov44 0x021f37f0
+    {
+        bool32 gym = sBwLift.kind == BW_LIFT_ELEVATOR;
+        u32 obj = sBwLift.n;
+        switch (sBwLift.state)
+        {
+        case 0:
+            if (sBwLift.up)
+            {
+                sBwLift.camBound = Web3D_CameraFollows();
+                Web3D_CameraBind(FALSE);
+            }
+            PlayBwSE(sBwLift.up ? 0x6CA : 0x6DA, 0);
+            sBwLift.state++;
+            break;
+        case 1:
+            sBwLift.cur += sBwLift.speed;
+            if (BwLiftReached())
+            {
+                sBwLift.cur = sBwLift.to;
+                if (!sBwLift.up)
+                {
+                    if (gym)
+                        BwLiftJoltStart(255, sBwLift.speed, FALSE);
+                    PlayBwSE(0x6CB, 0);
+                }
+                sBwLift.state++;
+            }
+            BwLiftMoveModel();
+            break;
+        case 2:
+            if (sBwLift.up)
+                return FALSE;                     // the player stays up there (the script warps)
+            if (gym && !BwLiftJoltStep())
+                break;
+            if (sBwLift.camBound)
+                Web3D_CameraBind(TRUE);
+            BwG3dStop(obj, gym ? 1 : 0, FALSE);   // the doors
+            sBwLift.state++;
+            break;
+        case 3:
+            if (!BwG3dEnded(obj, gym ? 1 : 0))
+                break;
+            BwG3dValid(obj, gym ? 0 : 1, TRUE);   // at rest (0x021f4174 / ov44 0x021f392c)
+            BwG3dValid(obj, gym ? 1 : 0, FALSE);
+            BwG3dSetFrame(obj, gym ? 0 : 1, 0);
+            BwG3dStop(obj, gym ? 0 : 1, TRUE);
+            sBwLift.held = FALSE;
+            sBwLift.kind = BW_LIFT_NONE;
+            return FALSE;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// the height a sprite stands at on a lift or the elevator (0x021f3ac0 state 4 puts the riders at the
+// lift's height; at rest the lift's area has its state's height)
+static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
+{
+    u32 i, k;
+    const struct ObjectEvent *o = NULL;
+    if (sBwG3d.set != BW_GIM_DRIFTVEIL && sBwG3d.set != BW_GIM_DRIFTVEIL_ENTRANCE)
+        return FALSE;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (gObjectEvents[i].active && &gSprites[gObjectEvents[i].spriteId] == sprite)
+            break;
+    if (i == OBJECT_EVENTS_COUNT)
+        return FALSE;
+    o = &gObjectEvents[i];
+    if (sBwLift.held && sBwLift.zone == BwScript_CurrentZone() + 1 && i == gPlayerAvatar.objectEventId)
+    {
+        *y = sBwLift.cur;
+        return TRUE;
+    }
+    if (sBwG3d.set != BW_GIM_DRIFTVEIL)
+        return FALSE;
+    if (sBwLift.kind == BW_LIFT_LIFT)
+        for (k = 0; k < sBwLift.nRiders; k++)
+            if (sBwLift.riders[k] == i)
+            {
+                *y = sBwLift.cur;
+                return TRUE;
+            }
+    if (i == gPlayerAvatar.objectEventId)    // the player: the height it walks at (sBwDv)
+    {
+        *y = BwDvPlayerH() << 16;
+        return TRUE;
+    }
+    for (k = 0; k < 6; k++)
+    {
+        if (!BwLiftOnRect(o, k))
+            continue;
+        *y = sBwLift.kind == BW_LIFT_LIFT && sBwLift.n == k ? sBwLift.cur : sBwDriftveilLiftY[k][BwGimmickWork()[k] ? 1 : 0];
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// a sprite a gimmick lifts (Driftveil's lifts and elevators): the height it stands at (web3d.c)
+bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y)
+{
+    return BwG3dLiftSpriteY(sprite, y);
+}
+
 static EWRAM_DATA bool8 sBwNuvemaBirds = FALSE;   // overlay 65's work +0: the birds are flying (0x24F)
 
 static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x021be580)
 {
+    if (set == BW_GIM_NIMBASA)
+        BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc
     {
         if (set == BW_GIM_NUVEMA_DAY && BwG3dFrame(0, 0) == 60 << 12)
@@ -750,6 +1670,8 @@ static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x02
 static void BwG3dCollision(u32 set)
 {
     u32 i, x;
+    if (set == BW_GIM_DRIFTVEIL)
+        BwDriftveilCollision();
     if (set != BW_GIM_STRIATON)
         return;
     for (i = 0; i < 3; i++)
@@ -763,6 +1685,80 @@ static void BwG3dCollision(u32 set)
             ToLocal(x, sBwStriatonCurtainRow[i], &lx, &ly);
             MapGridSetMetatileImpassabilityAt(lx + MAP_OFFSET, ly + MAP_OFFSET, !sBwGym.striatonCurtain[i]);
         }
+    }
+}
+
+// Black's invisible blockers (OBJ code 185, bw/gimmicks.py: sBwBlockers): an actor that draws nothing
+// and stands for a wall of w x d tiles from its tile (Striaton's curtains, Nacrene's bookshelf, Driftveil's
+// lift edges, the caves' and routes' event walls). Ours: the object is not drawn (it is converted as an
+// unknown code's sprite) and, while it exists, the tiles of its area are walls; where it was (moved by a
+// script, removed) they get the map's own collision back. Striaton's are BwG3dCollision's.
+#define BW_BLOCKERS_MAX 16
+static EWRAM_DATA struct
+{
+    u16 zone;            // zone + 1 the applied areas belong to
+    s16 x[BW_BLOCKERS_MAX], y[BW_BLOCKERS_MAX];   // the applied area's corner (map grid), x 0x7FFF: none
+} sBwBlock = {0};
+
+static void BwBlockerArea(s16 x, s16 y, u16 w, u16 d, bool32 wall)
+{
+    const struct MapLayout *l = gMapHeader.mapLayout;
+    s32 i, j;
+    for (j = 0; j < d; j++)
+        for (i = 0; i < w; i++)
+        {
+            s32 mx = x + i - MAP_OFFSET, my = y + j - MAP_OFFSET;
+            bool32 own = TRUE;
+            if (!wall)
+            {
+                if (l == NULL || mx < 0 || my < 0 || mx >= l->width || my >= l->height)
+                    continue;
+                own = (l->map[my * l->width + mx] & MAPGRID_COLLISION_MASK) != 0;
+            }
+            MapGridSetMetatileImpassabilityAt(x + i, y + j, own);
+        }
+}
+
+static void BwBlockerCollision(void)
+{
+    u16 zone = BwScript_CurrentZone();
+    u32 i, k = 0;
+    if (sBwBlock.zone != zone + 1)
+    {
+        sBwBlock.zone = zone + 1;
+        for (i = 0; i < BW_BLOCKERS_MAX; i++)
+            sBwBlock.x[i] = 0x7FFF;
+    }
+    if (zone == 7)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sBwBlockers); i++)
+    {
+        const s16 *b = sBwBlockers[i];
+        struct ObjectEvent *o;
+        s16 x = 0x7FFF, y = 0;
+        if (b[0] != zone)
+            continue;
+        o = ActorObject(b[1]);
+        if (o && o->active && o != &gObjectEvents[gPlayerAvatar.objectEventId])
+        {
+            o->invisible = TRUE;
+            x = o->currentCoords.x;
+            y = o->currentCoords.y;
+            if (zone == 97)      // Driftveil Gym's stand at one height: BwDriftveilCollision's walls, so
+            {                    // not in the way as objects (an elevation the player is never at)
+                o->currentElevation = o->previousElevation = 14;
+                continue;
+            }
+        }
+        if (b[4] * b[5] <= 1 || k >= BW_BLOCKERS_MAX)   // one tile: the object itself is in the way
+            continue;
+        if (sBwBlock.x[k] != 0x7FFF && (sBwBlock.x[k] != x || sBwBlock.y[k] != y))
+            BwBlockerArea(sBwBlock.x[k], sBwBlock.y[k], b[4], b[5], FALSE);
+        if (x != 0x7FFF)
+            BwBlockerArea(x, y, b[4], b[5], TRUE);
+        sBwBlock.x[k] = x;
+        sBwBlock.y[k] = y;
+        k++;
     }
 }
 
@@ -794,6 +1790,7 @@ void BwScript_GimmickFrame(void)
         sBwG3dTickFrame = gMain.vblankCounter1 + 1;
     }
     BwG3dCollision(set);
+    BwBlockerCollision();
     Web3D_SetGimmicks(set ? &sBwG3d : NULL);
 }
 
@@ -1129,6 +2126,10 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
             if (++sBwG3dWait.count < sBwG3dWait.ticks)
                 return TRUE;
             break;
+        case BW_G3D_LIFT:
+            if (BwLiftStep())
+                return TRUE;
+            break;
         default:                   // N's Castle, Castelia, Nuvema (src/bw_cmds_d.inc)
             if (BwG3dWaitOther())
                 return TRUE;
@@ -1369,93 +2370,60 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
         }
 
         // --- Driftveil Gym (zone 97 the Gym floor, gimmick 7, overlay 43; zone 98 the entrance, overlay 44)
-        case 0x18A: // (Black 0x021b268c -> 0x021f42a8): arriving on the Gym floor from above: the elevator
-                    // (gimmick model 7) and the player put at height 55 and the camera unbound, for
-                    // 0x191(0)'s ride down. Ours: no elevator model and no player height in the 3D view
+        case 0x18A: // (Black 0x021b268c -> 0x021f42a8): arriving on the Gym floor from above: the camera lets go
+                    // (whether it followed kept, +16), the elevator (model 7) and the player at height 55, for
+                    // 0x191(0)'s ride down
+            BwLiftHold(7, 55 << 16);
             break;
         case 0x18B: // (Black 0x021b269c -> overlay 44 0x021f3970): the same at the entrance (zone 98): model 0
-                    // and the player at height -5, the camera unbound, for 0x192(0)'s ride up. Ours: as 0x18A
+                    // and the player at height -5, for 0x192(0)'s ride up
+            BwLiftHold(0, -5 << 16);
             break;
-        case 0x190: // (lift) (Black 0x021b25dc -> 0x021f398c, event 0x021f3ac1): one of the Gym's six lifts
-        {           // goes to its other height, with the people standing on it; waits
+        case 0x190: // (lift) (Black 0x021b25dc -> 0x021f398c, event 0x021f3ac1): one of the Gym's six lifts goes
+        {           // to its other height (0x021f4480: A, B) with the people standing on it; waits
             u16 n = Read16();
             u32 *w = BwGimmickWork();
-            s32 from, to, d;
             if (n >= 6)
             {
                 sVm.wait = BW_WAIT_FRAMES;    // no event: the handler only yields
                 sVm.waitFrames = 1;
                 break;
             }
-            from = sBwDriftveilLifts[n][w[n] ? 1 : 0];
-            to = sBwDriftveilLifts[n][w[n] ? 0 : 1];
-            d = to > from ? to - from : from - to;
-            BwGimBegin();
-            // tick 1 gathers who stands on it; a small camera jolt (0x021f41b8: 2 bounces of 1 unit,
-            // every other tick, 7 ticks); the camera's height lag drained (0x0218f0a8 / 0x0218f0e8)
-            BwGimStep(9, 0, 0);
-            if (n == 5 && from == 50 && !w[6])
-            {
-                // the last lift, the first time down (0x021f3fe8, save word 6): at 0.5 units a tick to
-                // -35, a stop (SE 0x6CD, a camera bounce of 4 every other tick, 15 ticks, then 100 ticks),
-                // then on at 1/8 unit a tick to -59
-                BwGimStep((50 + 35) * 2, 0x6CA, 0);
-                BwGimStep(15 + 100, 0x6CD, 0);
-                BwGimStep((59 - 35) * 8, 0x6CA, 0);
-                w[6] = 1;
-            }
-            else
-            {
-                BwGimStep(d * (n == 5 ? 2 : 4), 0x6CA, 0);     // 0x4000 a tick (lift 5: 0x8000), fx 1 << 16
-            }
-            // at the top / bottom: SE 0x6CB and a camera bounce (4, every other tick: 15 ticks), then the
-            // lift's own clip (0x021f3fbc) and its new collision height (0x021c06c0, 0x021f3f38)
-            BwGimStep(15 + 1, 0x6CB, 0);
-            BwGimStep(BW_GIM_CLIP_UNKNOWN, 0, 0);
-            w[n] = !w[n];                                  // 0x021f3cf6: the state flips once it's there
-            BwGimRun();
-            sBwGimEnd = BwG3dDriftveilLiftEnd;             // ours: the lift's model at its new height then
-            sBwGimEndArg = n;
-            // not here: the lift models (unova3d.js has no gimmick models), the riders' heights and
-            // the camera bounce (web3d.c), the lift's collision height (our collision has no heights);
-            // lift 5's last state (0x021f3d4c, waits for 0x021a0244) not read
+            memset(&sBwLift, 0, sizeof(sBwLift));
+            sBwLift.kind = BW_LIFT_LIFT;
+            sBwLift.n = n;
+            sBwLift.cur = sBwDriftveilLiftY[n][w[n] ? 1 : 0];
+            sBwLift.to = sBwDriftveilLiftY[n][w[n] ? 0 : 1];
+            sBwLift.speed = n == 5 ? 0x8000 : 0x4000;           // a field tick; lift 5 faster
+            if (sBwLift.to < sBwLift.cur)
+                sBwLift.speed = -sBwLift.speed;
+            BwG3dWaitFor(BW_G3D_LIFT, n, 0, 0);
             break;
         }
-        case 0x191: // (up) (Black 0x021b2614 -> 0x021f3a28, event 0x021f3d79): the elevator between the Gym
-        {           // floor and the entrance: up != 0 from 50 up to 55 (leaving), 0 from 55 down to 50
-                    // (arriving, after 0x18A); waits
-            bool32 up = Read16() != 0;
-            BwGimBegin();
-            BwGimStep(1, up ? 0x6CA : 0x6DA, 0);    // tick 1: up keeps the camera where it is (0x0218ec54)
-            BwGimStep(40, 0, 0);                    // 5 units at 0x2000 a tick, the player riding along
-            if (!up)
+        case 0x191: // (up) (Black 0x021b2614 -> 0x021f3a28, event 0x021f3d79): the elevator (model 7) between the
+        case 0x192: // Gym floor and the entrance: up != 0 from 50 up to 55 (leaving), 0 from 55 down to 50 (after
+        {           // 0x18A). 0x192 (down) (Black 0x021b2650 -> overlay 44 0x021f3770, event 0x021f37f1): the
+                    // entrance's (zone 98, model 0): down != 0 from 0 to -5, 0 from -5 up to 0 (after 0x18B). Waits
+            bool32 leave = Read16() != 0, gym = op == 0x191;
+            u32 obj = gym ? 7 : 0;
+            s32 at = gym ? 50 << 16 : 0, away = gym ? 55 << 16 : -5 << 16;
+            bool8 bound = sBwLift.camBound;
+            memset(&sBwLift, 0, sizeof(sBwLift));
+            sBwLift.kind = gym ? BW_LIFT_ELEVATOR : BW_LIFT_ENTRANCE;
+            sBwLift.n = obj;
+            sBwLift.up = leave;
+            sBwLift.camBound = bound;
+            sBwLift.cur = leave ? at : away;
+            sBwLift.to = leave ? away : at;
+            sBwLift.speed = sBwLift.to > sBwLift.cur ? 0x2000 : -0x2000;
+            sBwLift.held = TRUE;
+            sBwLift.zone = BwScript_CurrentZone() + 1;
+            if (!leave)                           // arriving: the doors' clip 0 bound (0x021be700)
             {
-                BwGimStep(15 + 1, 0x6CB, 0);        // the landing: camera bounce (0x021f41b8: 4, every other tick)
-                BwGimStep(BW_GIM_CLIP_UNKNOWN, 0, 0);   // model 7's clip 1 (the doors), the camera rebound
+                BwG3dValid(obj, gym ? 1 : 0, TRUE);
+                BwG3dValid(obj, gym ? 0 : 1, FALSE);
             }
-            else
-            {
-                BwGimStep(1, 0, 0);
-            }
-            BwGimRun();
-            break;
-        }
-        case 0x192: // (down) (Black 0x021b2650 -> overlay 44 0x021f3770, event 0x021f37f1): the entrance's
-        {           // elevator (zone 98, model 0): down != 0 from 0 to -5 (leaving), 0 from -5 up to 0 (arriving)
-            bool32 down = Read16() != 0;
-            BwGimBegin();
-            BwGimStep(1, down ? 0x6CA : 0x6DA, 0);
-            BwGimStep(40, 0, 0);                    // 5 units at 0x2000 a tick
-            if (!down)
-            {
-                BwGimStep(1, 0x6CB, 0);
-                BwGimStep(BW_GIM_CLIP_UNKNOWN, 0, 0);   // model 0's clip 0, the camera rebound (0x0218ec30)
-            }
-            else
-            {
-                BwGimStep(1, 0, 0);
-            }
-            BwGimRun();
+            BwG3dWaitFor(BW_G3D_LIFT, obj, 0, 0);
             break;
         }
 
@@ -1523,13 +2491,10 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
         }
         case 0x197: // (part, side) (Black 0x021b273c -> 0x021f3a88, event 0x021f3bfd): the lever (model
         {           // part * 5 + 3, side: + 4) plays clip 0 with SE 0x6D3 (sub-event 0x021f3de9); waits
-            u16 part = Read16();
-            Read16();
-            (void)part;
-            BwGimBegin();
-            BwGimStep(1, 0x6D3, 0);
-            BwGimStep(BW_GIM_CLIP_UNKNOWN, 0, 0);
-            BwGimRun();
+            u16 part = BwFlex(Read16());
+            u16 side = BwFlex(Read16());
+            if (part < 3)
+                BwG3dOpelucidClip(part * 5 + (side ? 4 : 3), 1, 0, 0x6D3, 0xFFFF);
             break;
         }
         case 0x198: // (way) (Black 0x021b277c -> 0x021f3b5c, event 0x021f3efd): the player hops one tile
@@ -1548,40 +2513,37 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
             break;
         }
         case 0x199: // (part) (Black 0x021b27f8 -> 0x021f3b18, event 0x021f3d41): the part takes the stance
-        {           // its two slots make (0x021f3bc8: 0 0 -> 0, 0 x -> 3, x 0 -> 2, x x -> 1), its clip
-                    // from the old stance to the new (0x021f41c4) with SE 0x6D4 then 0x6D9; waits
+        {           // its two slots make (0x021f3bc8: 0 0 -> 0, 0 x -> 3, x 0 -> 2, x x -> 1): the dragon
+                    // (model part * 5) plays the clip from the old stance to the new (0x021f3be8) with SE
+                    // 0x6D4, then SEStop, SE 0x6D9; waits. Not here: 0x021f4078's new rail lines for the
+                    // stance (which arms you can walk on; src/bw_rail.c)
             u16 part = BwFlex(Read16());
             u32 *w = BwGimmickWork();
             if (part < 3)
             {
                 u32 *p = &w[part * 3];
-                p[0] = !p[1] ? (!p[2] ? 0 : 3) : (!p[2] ? 2 : 1);
+                u32 to = !p[1] ? (!p[2] ? 0 : 3) : (!p[2] ? 2 : 1);
+                s8 clip = sBwOpelucidStanceClip[p[0] & 3][to];
+                p[0] = to;
+                if (clip >= 0)
+                    BwG3dOpelucidClip(part * 5, 8, clip, 0x6D4, 0x6D9);
+                else                       // the same stance: Black's table gives clip -6, unbound (nothing
+                    BwG3dOpelucidPose(part);   // plays; unverified: whether its wait then ends at once)
             }
-            BwGimBegin();
-            BwGimStep(1, 0x6D4, 0);
-            BwGimStep(BW_GIM_CLIP_UNKNOWN, 0, 0);
-            BwGimStep(0, BW_GIM_SE_STOP, 0);
-            BwGimStep(1, 0x6D9, 0);
-            BwGimRun();
-            if (part < 3)                  // the statue in its new stance's rest pose (0x021f38d4); not here:
-                BwG3dOpelucidPose(part);   // the clip between the stances (0x021f41c4) and 0x021f4078's new
-            break;                         // rail lines for the stance (which arms you can walk on)
+            break;
         }
         case 0x19A: // (part, slot) (Black 0x021b27b4 -> 0x021f3ad0, event 0x021f3c8d): the slot (model part *
-        {           // 5 + 1, slot 1: + 2) flips (its word: 0 <-> 1) with SE 0x6FC then 0x6FD; waits
+        {           // 5 + 1, slot 1: + 2) flips (its word: 0 <-> 1) and plays clip <new word> of its 2 with
+                    // SE 0x6FC, then SEStop, SE 0x6FD; waits
             u16 part = BwFlex(Read16());
             u16 slot = BwFlex(Read16());
             u32 *w = BwGimmickWork();
             if (part < 3 && slot < 2)
-                w[part * 3 + 1 + slot] = !w[part * 3 + 1 + slot];
-            BwGimBegin();
-            BwGimStep(1, 0x6FC, 0);
-            BwGimStep(BW_GIM_CLIP_UNKNOWN, 0, 0);
-            BwGimStep(0, BW_GIM_SE_STOP, 0);
-            BwGimStep(1, 0x6FD, 0);
-            BwGimRun();
-            if (part < 3)                  // the arm's new rest pose (0x021f38d4; its clip not read)
-                BwG3dOpelucidPose(part);
+            {
+                u32 *s = &w[part * 3 + 1 + slot];
+                *s = !*s;
+                BwG3dOpelucidClip(part * 5 + 1 + slot, 2, *s, 0x6FC, 0x6FD);
+            }
             break;
         }
 

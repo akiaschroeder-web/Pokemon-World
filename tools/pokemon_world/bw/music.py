@@ -222,8 +222,8 @@ class Walker:
 # ndspy reads 0xE0 (modulation delay) with a 1-byte argument; the Nitro sequence player's is 2 bytes
 # (SSEQPlayer / VGMTrans), so a sequence using it desyncs (SEQ_SE_FLD_162: "Event 0x90 unrecognized").
 # This reader decodes the event bytes linearly with the player's sizes and builds ndspy's event objects
-# for Walker. Used where ndspy fails, for FIELD_SES only (write: other sequences keep ndspy's result so
-# the song table doesn't change under the maps).
+# for Walker. Used where ndspy fails (write: the sequences ndspy reads keep ndspy's result, and the ones
+# it fails on that aren't FIELD_SES go last, so the song table doesn't change under the maps).
 def _varlen(d, o):
     v = 0
     while True:
@@ -571,20 +571,33 @@ def write(rom, seq_names, first_id):
     by_name = {n: (i, s) for i, (n, s) in enumerate(sdat.sequences) if n}
     samples = Samples(sdat)
     vg, cfg, table, consts, lengths = [], [], [], {}, {}
-    for name in seq_names:
+    # ndspy can't read every sequence (SEQ_BGM_H_01, D_06, E_LAST: "Event 0x82 unrecognized" - it reads
+    # 0xE0 with a 1-byte argument and desyncs): those are read with our SSEQ reader (read_events). The
+    # field SEs keep their place in the list; any other such song goes after all the rest, so the songs
+    # ndspy reads keep their numbers (they were left out before)
+    later = []
+    order = list(seq_names)
+    k = 0
+    while k < len(order):
+        name = order[k]
+        k += 1
         if name not in by_name or by_name[name][1] is None:
             continue
         sid, sseq = by_name[name]
         try:
+            if name in later:
+                raise ValueError('ndspy failed before')
             sseq.parse()
-        except Exception as ex:          # ndspy can't read every command (0x82...): leave the song out
-            try:                         # our reader, for the field SEs (see read_events)
-                if sid not in FIELD_SES:
-                    raise
+        except Exception as ex:
+            if sid not in FIELD_SES and name not in later:
+                later.append(name)
+                order.append(name)
+                continue
+            try:
                 sseq = OwnSequence(sseq)
                 print('music: %s read with our SSEQ reader (ndspy: %s)' % (name, ex))
-            except Exception:
-                print('music: %s skipped (%s)' % (name, ex))
+            except Exception as ex2:
+                print('music: %s skipped (%s)' % (name, ex2))
                 continue
         if sseq.bankID >= len(sdat.banks) or sdat.banks[sseq.bankID][1] is None:
             continue

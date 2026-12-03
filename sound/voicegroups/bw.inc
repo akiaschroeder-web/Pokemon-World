@@ -10117,3 +10117,231 @@ voice_group bw_se_fld_162
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1943_0_60, 127, 0, 255, 235
 
 
+@ SEQ_BGM_H_01 (bank 1055)
+voice_group bw_h_01
+	voice_keysplit voicegroup_bw_h_01_s0, keysplit_bw_h_01_s0
+	voice_keysplit voicegroup_bw_h_01_s1, keysplit_bw_h_01_s1
+	voice_keysplit voicegroup_bw_h_01_s2, keysplit_bw_h_01_s2
+	voice_keysplit voicegroup_bw_h_01_s3, keysplit_bw_h_01_s3
+	voice_keysplit voicegroup_bw_h_01_s4, keysplit_bw_h_01_s4
+	voice_keysplit voicegroup_bw_h_01_s5, keysplit_bw_h_01_s5
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_28_36, 255, 0, 255, 194
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_14_60, 40, 0, 255, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_2_36, 255, 0, 255, 194
+	voice_keysplit_all voicegroup_bw_h_01_d9
+
+voice_group bw_h_01_s0
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_15_48, 255, 248, 0, 213
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_16_60, 255, 248, 0, 213
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_17_72, 255, 248, 0, 213
+	.global keysplit_bw_h_01_s0
+keysplit_bw_h_01_s0:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+voice_group bw_h_01_s1
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_12_65, 255, 241, 157, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_11_72, 255, 241, 157, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_10_81, 255, 241, 157, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_13_89, 255, 241, 157, 205
+	.global keysplit_bw_h_01_s1
+keysplit_bw_h_01_s1:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
+voice_group bw_h_01_s2
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_6_55, 255, 235, 157, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_5_64, 255, 235, 157, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_4_72, 255, 235, 157, 205
+	.global keysplit_bw_h_01_s2
+keysplit_bw_h_01_s2:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+voice_group bw_h_01_s3
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_25_60, 255, 235, 191, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_24_69, 255, 235, 191, 205
+	.global keysplit_bw_h_01_s3
+keysplit_bw_h_01_s3:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+voice_group bw_h_01_s4
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_8_45, 255, 223, 191, 194
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_9_57, 255, 223, 191, 194
+	.global keysplit_bw_h_01_s4
+keysplit_bw_h_01_s4:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+voice_group bw_h_01_s5
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_21_43, 255, 250, 6, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_22_55, 255, 250, 6, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_20_64, 255, 250, 6, 205
+	.global keysplit_bw_h_01_s5
+keysplit_bw_h_01_s5:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+voice_group bw_h_01_d9, 31
+	voice_directsound 31, 0, DirectSoundWaveData_bw_1055_23_31, 255, 0, 227, 205
+	voice_directsound 32, 0, DirectSoundWaveData_bw_1055_23_31, 255, 0, 227, 205
+	voice_directsound 33, 0, DirectSoundWaveData_bw_1055_23_31, 255, 0, 227, 205
+	voice_directsound 34, 0, DirectSoundWaveData_bw_1055_0_34, 255, 0, 227, 205
+	voice_directsound 35, 0, DirectSoundWaveData_bw_1055_0_34, 255, 0, 227, 205
+	voice_directsound 36, 0, DirectSoundWaveData_bw_1055_0_34, 255, 0, 227, 205
+	voice_directsound 37, 0, DirectSoundWaveData_bw_1055_0_34, 255, 0, 227, 205
+	voice_directsound 38, 0, DirectSoundWaveData_bw_1055_0_34, 255, 0, 227, 205
+	voice_directsound 39, 0, DirectSoundWaveData_bw_1055_0_34, 255, 0, 227, 205
+	voice_directsound 40, 0, DirectSoundWaveData_bw_1055_0_34, 255, 0, 227, 205
+	voice_directsound 41, 0, DirectSoundWaveData_bw_1055_26_41, 255, 0, 255, 205
+	voice_directsound 42, 0, DirectSoundWaveData_bw_1055_18_42, 255, 84, 0, 205
+	voice_directsound 43, 0, DirectSoundWaveData_bw_1055_18_42, 255, 84, 0, 205
+	voice_directsound 44, 0, DirectSoundWaveData_bw_1055_18_42, 255, 84, 0, 205
+	voice_directsound 45, 0, DirectSoundWaveData_bw_1055_18_42, 255, 84, 0, 205
+	voice_directsound 46, 0, DirectSoundWaveData_bw_1055_19_46, 255, 233, 0, 205
+	voice_directsound 47, 0, DirectSoundWaveData_bw_1055_27_47, 255, 0, 255, 205
+	voice_directsound 48, 0, DirectSoundWaveData_bw_1055_27_47, 255, 0, 255, 205
+	voice_directsound 49, 0, DirectSoundWaveData_bw_1055_7_49, 255, 241, 0, 213
+	voice_directsound 50, 0, DirectSoundWaveData_bw_1055_7_49, 255, 241, 0, 213
+	voice_directsound 51, 0, DirectSoundWaveData_bw_1055_7_49, 255, 241, 0, 213
+	voice_directsound 52, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 53, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 54, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 55, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 56, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 57, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 58, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 59, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 61, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 62, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 63, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 64, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 65, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
+	voice_directsound 66, 0, DirectSoundWaveData_bw_1055_1_66, 255, 235, 128, 177
+
+@ SEQ_BGM_D_06 (bank 1082)
+voice_group bw_d_06
+	voice_keysplit voicegroup_bw_d_06_s0, keysplit_bw_d_06_s0
+	voice_keysplit voicegroup_bw_d_06_s1, keysplit_bw_d_06_s1
+	voice_keysplit voicegroup_bw_d_06_s2, keysplit_bw_d_06_s2
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_3_37, 255, 0, 255, 177
+	voice_keysplit voicegroup_bw_d_06_s4, keysplit_bw_d_06_s4
+	voice_keysplit voicegroup_bw_d_06_s5, keysplit_bw_d_06_s5
+	voice_keysplit voicegroup_bw_d_06_s6, keysplit_bw_d_06_s6
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_5_40, 255, 0, 255, 235
+	voice_keysplit_all voicegroup_bw_d_06_d8
+
+voice_group bw_d_06_s0
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_21_63, 255, 0, 255, 177
+	.global keysplit_bw_d_06_s0
+keysplit_bw_d_06_s0:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+voice_group bw_d_06_s1
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_2_55, 255, 235, 157, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_1_64, 255, 235, 157, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_0_72, 255, 235, 157, 177
+	.global keysplit_bw_d_06_s1
+keysplit_bw_d_06_s1:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+voice_group bw_d_06_s2
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_20_60, 255, 235, 191, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_19_69, 255, 235, 191, 177
+	.global keysplit_bw_d_06_s2
+keysplit_bw_d_06_s2:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+voice_group bw_d_06_s4
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_18_43, 255, 246, 0, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_17_52, 255, 245, 0, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_16_60, 255, 245, 0, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_15_69, 255, 244, 0, 177
+	.global keysplit_bw_d_06_s4
+keysplit_bw_d_06_s4:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
+voice_group bw_d_06_s5
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_13_51, 255, 241, 157, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_14_63, 255, 241, 157, 223
+	.global keysplit_bw_d_06_s5
+keysplit_bw_d_06_s5:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+voice_group bw_d_06_s6
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_11_55, 255, 245, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_12_67, 255, 244, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_10_76, 255, 244, 0, 223
+	.global keysplit_bw_d_06_s6
+keysplit_bw_d_06_s6:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+voice_group bw_d_06_d8, 26
+	voice_directsound 26, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 27, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 28, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 29, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 30, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 31, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 32, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 33, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 34, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 35, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 36, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 37, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 38, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 39, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 40, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 41, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 42, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 43, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 44, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 45, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 46, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 47, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 48, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 49, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 50, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 51, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 52, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 53, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 54, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 55, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 56, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 57, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 58, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 59, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
+	voice_directsound 61, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 62, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 63, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 64, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 65, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 66, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 67, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 68, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 69, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 70, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 71, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 72, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
+	voice_directsound 73, 0, DirectSoundWaveData_bw_1082_4_73, 255, 241, 0, 213
+
+@ SEQ_BGM_E_LAST (bank 1099)
+voice_group bw_e_last
+	voice_keysplit voicegroup_bw_e_last_s0, keysplit_bw_e_last_s0
+	voice_keysplit voicegroup_bw_e_last_s1, keysplit_bw_e_last_s1
+	voice_keysplit voicegroup_bw_e_last_s2, keysplit_bw_e_last_s2
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_0_40, 255, 0, 255, 235
+	voice_keysplit_all voicegroup_bw_e_last_d4
+
+voice_group bw_e_last_s0
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_2_36, 255, 251, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_3_48, 255, 251, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_6_55, 255, 251, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_4_60, 255, 251, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_7_67, 255, 251, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_5_72, 255, 251, 0, 223
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_8_79, 255, 251, 0, 223
+	.global keysplit_bw_e_last_s0
+keysplit_bw_e_last_s0:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+voice_group bw_e_last_s1
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_10_60, 255, 235, 191, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_9_69, 255, 235, 191, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_12_77, 255, 235, 191, 205
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_11_84, 255, 235, 191, 205
+	.global keysplit_bw_e_last_s1
+keysplit_bw_e_last_s1:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
+voice_group bw_e_last_s2
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1099_13_55, 255, 249, 0, 205
+	.global keysplit_bw_e_last_s2
+keysplit_bw_e_last_s2:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+voice_group bw_e_last_d4, 48
+	voice_directsound 48, 0, DirectSoundWaveData_bw_1099_1_48, 255, 246, 0, 213
+

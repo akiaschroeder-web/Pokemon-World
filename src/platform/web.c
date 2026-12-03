@@ -168,6 +168,53 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugFlagOn(int flag)
     FlagSet(flag);
 }
 
+// The harness's "call": give the party a Pokémon, (level << 16) | species (the scenes that ask for an
+// event Pokémon: Black's PokePartyFindEx, bit 24: met in a fateful encounter)
+#include "script_pokemon_util.h"
+#include "constants/moves.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugGiveMon(int packed)
+{
+    u8 n = gPlayerPartyCount;
+    ScriptGiveMon(packed & 0xFFFF, (packed >> 16) & 0xFF ? (packed >> 16) & 0xFF : 50, ITEM_NONE);
+    if ((packed >> 24) & 1 && gPlayerPartyCount > n)
+    {
+        bool8 on = TRUE;
+        u32 i;
+        struct Pokemon *mon = &gPlayerParty[gPlayerPartyCount - 1];
+        SetMonData(mon, MON_DATA_MODERN_FATEFUL_ENCOUNTER, &on);
+        for (i = 0; i < MAX_MON_MOVES; i++)   // the event moves the scenes teach (Relic Song, Secret Sword): not yet
+        {
+            u16 move = GetMonData(mon, MON_DATA_MOVE1 + i);
+            if (move == MOVE_RELIC_SONG || move == MOVE_SECRET_SWORD)
+            {
+                move = MOVE_POUND;
+                SetMonData(mon, MON_DATA_MOVE1 + i, &move);
+            }
+        }
+        emscripten_log(1, "[gim] gave species %d (party %d)", packed & 0xFFFF, gPlayerPartyCount);
+    }
+    else
+    {
+        emscripten_log(1, "[gim] gave species %d: not to the party (%d)", packed & 0xFFFF, gPlayerPartyCount);
+    }
+}
+
+// The harness: raise the party's first Pokémon to a level (so a story's scripted battles are won), healed
+#include "pokemon.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugLevelLead(int level)
+{
+    struct Pokemon *mon = &gPlayerParty[0];
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 exp;
+    if (!species || level < 1 || level > MAX_LEVEL)
+        return;
+    exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon);
+    HealPlayerParty();
+    emscripten_log(1, "[gim] lead (species %d) now level %d", species, level);
+}
+
 // The harness: warp to a map's tile, (group << 24) | (num << 16) | (x << 8) | y, done between frames
 // on the map like the save
 #include "field_screen_effect.h"
@@ -180,6 +227,26 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugWarp(int packed)
     sWarpRequest[2] = (packed >> 8) & 0xFF;
     sWarpRequest[3] = packed & 0xFF;
     sWarpRequested = TRUE;
+}
+
+// The harness: play song BW_SONGS_START + n (Pokémon Black's songs, include/constants/songs_bw.h) as a
+// sound effect at the next frame, to check that a converted sound plays (its "audio" capture)
+#include "sound.h"
+#include "constants/songs.h"
+#include "gba/m4a_internal.h"
+static u16 sSongRequest, sSongPlayed;
+EMSCRIPTEN_KEEPALIVE void Web_DebugPlaySong(int n)
+{
+    sSongRequest = BW_SONGS_START + n;
+}
+
+// The harness: is the song Web_DebugPlaySong started still playing on its player (tracks still active)?
+EMSCRIPTEN_KEEPALIVE void Web_DebugSongStatus(void)
+{
+    const struct Song *song = &gSongTable[sSongPlayed];
+    struct MusicPlayerInfo *mp = gMPlayTable[song->ms].info;
+    emscripten_log(1, "[song] %d: player %d, %s, status %08x, tracks %d", sSongPlayed - BW_SONGS_START, song->ms,
+        mp->songHeader == song->header ? "its song" : "another song", mp->status, song->header->trackCount);
 }
 
 // The harness: 1 while a script or message has the player (it presses A until this is 0).
@@ -309,6 +376,12 @@ void VBlankIntrWait(void)
         sWarpRequested = FALSE;
         SetWarpDestination(sWarpRequest[0], sWarpRequest[1], WARP_ID_NONE, sWarpRequest[2], sWarpRequest[3]);
         DoWarp();
+    }
+    if (sSongRequest)   // the harness: play a song as a sound effect (Web_DebugPlaySong), between frames
+    {
+        PlaySE(sSongRequest);
+        sSongPlayed = sSongRequest;
+        sSongRequest = 0;
     }
 
     // Timers: the game reads them to seed its random numbers (e.g. the trainer ID),

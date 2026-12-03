@@ -443,6 +443,7 @@ void RunOnTransitionMapScript(void)
 void RunOnResumeMapScript(void)
 {
     MapHeaderRunScriptType(MAP_SCRIPT_ON_RESUME);
+    BwScript_OnResumeMap(); // Pokémon World: Unova's tag 3 init scripts ran or were skipped (bwscript_reload)
 }
 
 void RunOnReturnToFieldMapScript(void)

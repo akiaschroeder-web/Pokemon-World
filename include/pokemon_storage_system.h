@@ -43,6 +43,7 @@ struct UnovaPlayerExtra
     u8 surveyRequest;                                   // block 52 +70: the request taken (0: none)
     u8 surveyParams[3];                                 // block 52 +71
     u8 surveyAnswers[10];                               // block 63 +210: the player's own answers, bit-packed
+    u16 ruinsSteps;                                     // save block 28 +126: steps in the Abyssal Ruins (src/bw_cmds_a.inc)
 };
 
 struct PokemonStorage

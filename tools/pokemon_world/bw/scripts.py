@@ -178,12 +178,20 @@ ALLOWED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,
 
 def to_vm_string(codes):
     """Like to_script_string, for text the BW script interpreter shows: BW's word buffers (filled by
-    its WordSet* commands, e.g. the player's name) become {STR_VAR_1..3}."""
-    return to_script_string(codes, buffers=True)
+    its WordSet* commands, e.g. the player's name) become {STR_VAR_1..3}. A last page break stays
+    (end_wait): see to_script_string."""
+    return to_script_string(codes, buffers=True, end_wait=True)
 
 
-def to_script_string(codes, buffers=False):
-    """BW text (decoded code units) -> a pokeemerald .string body, pages and lines like BW's."""
+def to_script_string(codes, buffers=False, end_wait=False):
+    """BW text (decoded code units) -> a pokeemerald .string body, pages and lines like BW's.
+    end_wait: text Black's script interpreter prints (MsgActorEx and the other message commands, whose
+    wait callbacks - 0x021b0ced for 0x3C / 0x3D - end only when the printer is done, 0x02191388): a
+    string that ends in BW's page break (F000 BE01: wait for A / B, then clear the box) keeps it as a
+    last \\p, so the line stays until the button like Black's, before the script's close (0x3E,
+    0x021b0a88, closes at once: no wait of its own). Without it our message box finishes as soon as the
+    last page has printed and the script closes it right away. Elsewhere (our own msgbox scripts, which
+    wait for the button themselves) the last page break is dropped."""
     out, line, i = '', 0, 0
     quote_open = False
     scrolled = False      # the last thing was BW scroll code (its line break follows)
@@ -235,9 +243,10 @@ def to_script_string(codes, buffers=False):
                 ch = '?'
             out += ch
         i += 1
+    wait = end_wait and out.endswith('\\p')
     while out.endswith('\\p') or out.endswith('\\n') or out.endswith('\\l'):
         out = out[:-2]
-    return fit_text(out)
+    return fit_text(out) + ('\\p' if wait and out else '')
 
 
 # --- fitting BW's lines into our text boxes ---

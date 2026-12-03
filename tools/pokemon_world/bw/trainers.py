@@ -551,7 +551,9 @@ def write_eye_data(rom, decode_text, zones):
         if k >= len(lines) or (tid, typ) in seen:
             continue
         seen.add((tid, typ))
-        out.append("BwTrainerMsg_%d:\n\t.string \"%s$\"\n" % (k, scripts.to_script_string(unpack9(lines[k]))))
+        # shown by TrainerEyeSayMessage (0x87) through the same printer as MsgActor: a last page break
+        # waits for the button (scripts.to_script_string end_wait)
+        out.append("BwTrainerMsg_%d:\n\t.string \"%s$\"\n" % (k, scripts.to_script_string(unpack9(lines[k]), end_wait=True)))
         msgs.append((tid, typ, k))
     out.append("\t.align 2\n\t.global gBwTrainerMsgs\ngBwTrainerMsgs:\n")
     for tid, typ, k in msgs:

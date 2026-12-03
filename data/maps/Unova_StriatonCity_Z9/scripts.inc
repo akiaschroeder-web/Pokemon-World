@@ -2,11 +2,15 @@
 Unova_StriatonCity_Z9_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Unova_StriatonCity_Z9_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Unova_StriatonCity_Z9_OnFrameTable
+	map_script MAP_SCRIPT_ON_RESUME, Unova_StriatonCity_Z9_OnResume
 	.byte 0
 
 Unova_StriatonCity_Z9_OnTransition:
 	call Unova_StriatonCity_Z9_OnLoad_6
-	call Unova_StriatonCity_Z9_OnLoad_7
+	end
+
+Unova_StriatonCity_Z9_OnResume:
+	call Unova_StriatonCity_Z9_OnReload_7
 	end
 
 Unova_StriatonCity_Z9_OnFrameTable:
@@ -33,8 +37,8 @@ Unova_StriatonCity_Z9_OnLoad_6:
 	bwscript_init 9, 6
 	return
 
-Unova_StriatonCity_Z9_OnLoad_7:
-	bwscript_init 9, 7
+Unova_StriatonCity_Z9_OnReload_7:
+	bwscript_reload 9, 7
 	return
 
 Unova_StriatonCity_Z9_OnFrame_5::

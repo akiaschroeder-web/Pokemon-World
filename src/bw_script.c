@@ -981,9 +981,17 @@ static bool32 BwSetZoneWarp(u16 zone, u16 x, u16 z)
 extern ScrCmdFunc gScriptCmdTable[], gScriptCmdTableEnd[];
 static bool8 BwScript_Native(void);
 
+// MapChangeFake / WarpPad / Warp / Core's last param: the way the player faces on the new map (Black
+// 0x021afd44 .. 0x021afefc hand it to the map-change event with the place). Ours: our warp faces the
+// player south (overworld.c GetAdjustedInitialDirection), so the field callback turns it. 0xFFFF: none
+static EWRAM_DATA u16 sBwWarpDir = 0xFFFF;
+
 static void FieldCB_BwWarpExit(void)
 {
     struct ScriptContext ctx;
+    if (sBwWarpDir < 4)
+        ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], OurDir(sBwWarpDir));
+    sBwWarpDir = 0xFFFF;
     InitScriptContext(&ctx, gScriptCmdTable, gScriptCmdTableEnd);
     SetupNativeScript(&ctx, BwScript_Native);
     ScriptContext_ContinueScript(&ctx);
@@ -3252,23 +3260,26 @@ again:
 
         // --- map changes: the script waits through the warp and carries on on the new map (BwMapChange).
         // All read raw u16s. unverified: each one's own transition (events 0x02185534, 0x02185050,
-        // 0x02184e40, 0x02184d38, 0x021854b0 not read; ours is the warp's fade), and what Black does with dir
+        // 0x02184e40, 0x02184d38, 0x021854b0 not read; ours is the warp's fade). dir: the player's facing on
+        // arrival (Juniper's MapChangeFake into Accumula's Pokémon Center, dir 0: Black's player faces up)
         case 0xBE: // MapChangeFake (Black 0x021afd44): zone, x, z, dir
         case 0xBF: // MapChangeWarpPad (Black 0x021afe64): zone, x, z, dir
         case 0xC1: // MapChangeQuicksand (Black 0x021afdac): zone, x, z (unverified: the sinking effect 0x021bb578)
         case 0xC2: // MapChangeWarp (Black 0x021afcd8): zone, x, z, dir
         case 0xC4: // MapChangeCore (Black 0x021afefc): zone, x, y, z, dir
         {
-            u16 zone = Read16(), x = Read16(), z;
+            u16 zone = Read16(), x = Read16(), z, dir = 0xFFFF;
             if (op == 0xC4)
                 Read16();                                       // y
             z = Read16();
             if (op != 0xC1)
-                Read16();                                       // dir
+                dir = Read16();                                 // the facing on arrival (sBwWarpDir)
             if (op == 0xC1)                // its effect 0x021bb578(.., 0, 1) -> 0x021bb778(0): SE 0x678
                 PlayBwSE(0x678, 0);
+            sBwWarpDir = dir;
             if (BwMapChange(zone, x, z))
                 return TRUE;
+            sBwWarpDir = 0xFFFF;
             break;
         }
 
@@ -4649,6 +4660,31 @@ void Script_BwScriptInit(struct ScriptContext *ctx)
         memcpy(&sVm, &sBwSuspendedVm, sizeof(sVm));
 }
 
+// Black's zone init scripts of tag 3 run when the field is made again on the zone it is in - back from
+// a battle or an app, a continued game - and not when the zone is entered (tags 2 and 4: Black's
+// traces through the Pokémon Centers' doors and MapChangeFake; tools/pokemon_world/import_bw.py).
+// Ours: the map's on-resume script, which our field also runs right after the transition of a warp or
+// a walk over a connection (overworld.c): those it skips.
+static EWRAM_DATA bool8 sBwJustEntered = FALSE;
+
+// bwscript_reload: as bwscript_init, for a tag 3 script
+void Script_BwScriptReload(struct ScriptContext *ctx)
+{
+    if (sBwJustEntered)
+    {
+        ScriptReadHalfword(ctx);
+        ScriptReadHalfword(ctx);
+        return;
+    }
+    Script_BwScriptInit(ctx);
+}
+
+// script.c RunOnResumeMapScript, after the map's on-resume script
+void BwScript_OnResumeMap(void)
+{
+    sBwJustEntered = FALSE;
+}
+
 #include "data/bw_start_flags.h"
 #include "data/bw_season_music.h"   // sBwSeasonMusic: spring, summer, autumn, winter (bw/music.py)
 
@@ -4675,6 +4711,7 @@ EWRAM_DATA bool8 gBwCameraTransition = FALSE;
 void BwScript_OnEnterMap(void)
 {
     u32 i;
+    sBwJustEntered = TRUE;      // the on-resume that follows skips the tag 3 scripts (Script_BwScriptReload)
     // walking over a map connection keeps the objects (a scene's characters stay with you, as in
     // Black's seamless field); a warp starts the map afresh
     if (!gBwCameraTransition)

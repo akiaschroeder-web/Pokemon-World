@@ -63,7 +63,8 @@ static u8 BwRoamerStatus(u8 idx)
         case 0x1B4: // (Black 0x021b2891): the map-change fade-in of kind 3 (0x021be92c -> event 0x021bebd8) with
                     // the season (fieldsys+0x1C4) as both its arguments; returns 0, Fade.Wait (0x1B1) waits for it.
             // Used by the Pokémon Center's global 2107 in place of InBlackQ (0x1B2). Ours: a fade-in from black
-            // (unverified: what kind 3's event 0x021bf0a5 draws for the season - not read)
+            // (kind 3's event 0x021bf0a5 starts 0x0218774c, the season-change scene, with the season as both
+            // the old and the new one - its drawing (event 0x021876e1) not read; unverified)
             FadeScreen(FADE_FROM_BLACK, 0);
             break;
 

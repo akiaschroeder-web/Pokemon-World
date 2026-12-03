@@ -11237,3 +11237,255 @@ DirectSoundWaveData_bw_1972_0_60::
 DirectSoundWaveData_bw_1943_0_60::
 	.incbin "sound/direct_sound_samples/bw/bw_1943_0_60.bin"
 
+	.align 2
+DirectSoundWaveData_bw_1055_15_48::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_15_48.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_16_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_16_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_17_72::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_17_72.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_12_65::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_12_65.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_11_72::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_11_72.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_10_81::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_10_81.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_13_89::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_13_89.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_6_55::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_6_55.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_5_64::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_5_64.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_4_72::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_4_72.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_25_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_25_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_24_69::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_24_69.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_8_45::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_8_45.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_9_57::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_9_57.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_21_43::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_21_43.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_22_55::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_22_55.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_20_64::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_20_64.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_28_36::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_28_36.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_14_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_14_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_2_36::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_2_36.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_23_31::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_23_31.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_0_34::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_0_34.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_26_41::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_26_41.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_18_42::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_18_42.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_19_46::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_19_46.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_27_47::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_27_47.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_7_49::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_7_49.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_3_52::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_3_52.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1055_1_66::
+	.incbin "sound/direct_sound_samples/bw/bw_1055_1_66.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_21_63::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_21_63.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_2_55::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_2_55.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_1_64::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_1_64.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_0_72::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_0_72.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_20_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_20_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_19_69::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_19_69.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_3_37::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_3_37.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_18_43::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_18_43.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_17_52::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_17_52.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_16_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_16_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_15_69::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_15_69.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_13_51::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_13_51.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_14_63::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_14_63.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_11_55::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_11_55.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_12_67::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_12_67.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_10_76::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_10_76.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_5_40::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_5_40.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_22_26::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_22_26.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_23_61::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_23_61.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1082_4_73::
+	.incbin "sound/direct_sound_samples/bw/bw_1082_4_73.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_2_36::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_2_36.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_3_48::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_3_48.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_6_55::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_6_55.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_4_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_4_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_7_67::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_7_67.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_5_72::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_5_72.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_8_79::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_8_79.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_10_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_10_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_9_69::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_9_69.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_12_77::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_12_77.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_11_84::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_11_84.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_13_55::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_13_55.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_0_40::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_0_40.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1099_1_48::
+	.incbin "sound/direct_sound_samples/bw/bw_1099_1_48.bin"
+

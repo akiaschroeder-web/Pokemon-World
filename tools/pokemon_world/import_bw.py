@@ -43,7 +43,9 @@ import music as bw_music  # noqa: E402
 import movement as bw_movement  # noqa: E402
 import scenes as bw_scenes  # noqa: E402
 import rails as bw_rails  # noqa: E402
+import dive as bw_dive  # noqa: E402
 import demos as bw_demos  # noqa: E402
+import gimmicks as bw_gimmicks  # noqa: E402
 import heal as bw_heal  # noqa: E402
 import buildings as bw_props  # noqa: E402
 import intro as bw_intro  # noqa: E402
@@ -525,6 +527,7 @@ class GameMap:
         self.actor_ids = []      # (BW NPC uid, our local id)
         self.triggers = []
         self.on_load = []        # scripts run when the map loads
+        self.on_reload = []      # scripts run when the field comes back on the same map (init tag 3)
         self.on_frame = []       # (var, value, script)
         self.bw_warps = {}       # Black's warp index -> (its origin tile here, [indices into self.warps])
         self.bw_bgs = {}         # Black's BG (sign) index -> index into self.signs
@@ -711,10 +714,12 @@ def main():
     write_music(rom, zones)
     bw_intro.write(rom)                                 # Juniper's introduction (graphics, text)
     bw_demos.write(rom)                                 # BW's 3D cutscenes (Call3DDemo)
+    bw_gimmicks.write(rom.rom)                          # the zone gimmicks' models (the gyms...), src/data/bw_gimmicks.h
     write_tileset()
     write_game_maps(maps, warp_event, places)
     bw_param_sizes.write_header()                    # the interpreter's parameter sizes (corrected list)
     bw_rails.write_c(rom)                            # Black's rails, for src/bw_rail.c
+    bw_dive.write(rom)                               # Black's dive spots (HMCallDiving, src/bw_cmds_a.inc)
     bw_heal.main()                                   # heal locations + debug warp list, from the maps just written
     label = {gm.const: 'g' + gm.name for gm in maps}
     n = encounters.write(rom, [(gm.const, gm.zone) for gm in maps], label.get, BASE_METATILES)
@@ -1103,7 +1108,13 @@ def add_people(rom, zones, by_zone, people):
                                             'var': var, 'var_value': str(ref), 'script': label})
                     stats['triggers'] += 1
         # BW's zone init scripts (after the triggers): tag 1 = a per-frame table of (work, value, script),
-        # other tags = scripts run when the zone loads
+        # tags 2 and 4 = scripts run when the zone is entered (a door, a script's MapChange: Black's
+        # traces run both, e.g. Nuvema's 17 then 13 leaving Bianca's house; the lab's 4 after the
+        # MapChangeWarp), tag 3 = when the field is made again on the same zone (back from a battle or
+        # an app, or a continued game): Black never runs it on entering - Accumula's and Striaton's
+        # Pokémon Centers (398 / 8) run only their tag 4 script through the door and through
+        # MapChangeFake - and those scripts start with FieldGetContinueFlag (0x22). Ours: tag 3 on
+        # resume, unless the map was just entered (bwscript_reload, src/bw_script.c)
         p0 = 4 + u32(e, 0)
         init, frame = [], []
         q = p0
@@ -1121,6 +1132,11 @@ def add_people(rom, zones, by_zone, people):
             q += 6
         for gm in maps:
             for tag, scrid in init:
+                if tag == 3:
+                    label = '%s_OnReload_%d' % (gm.name, scrid)
+                    gm.on_reload.append(label)
+                    gm.script_text.append('%s:\n\tbwscript_reload %d, %d\n\treturn\n\n' % (label, z.id, scrid))
+                    continue
                 label = '%s_OnLoad_%d' % (gm.name, scrid)
                 gm.on_load.append(label)
                 gm.script_text.append('%s:\n\tbwscript_init %d, %d\n\treturn\n\n' % (label, z.id, scrid))
@@ -1167,9 +1183,13 @@ def map_scripts(gm):
         out += '\tmap_script MAP_SCRIPT_ON_TRANSITION, %s_OnTransition\n' % gm.name
     if gm.on_frame:
         out += '\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, %s_OnFrameTable\n' % gm.name
+    if gm.on_reload:
+        out += '\tmap_script MAP_SCRIPT_ON_RESUME, %s_OnResume\n' % gm.name
     out += '\t.byte 0\n\n'
     if gm.on_load:
         out += '%s_OnTransition:\n' % gm.name + ''.join('\tcall %s\n' % l for l in gm.on_load) + '\tend\n\n'
+    if gm.on_reload:
+        out += '%s_OnResume:\n' % gm.name + ''.join('\tcall %s\n' % l for l in gm.on_reload) + '\tend\n\n'
     if gm.on_frame:
         out += '%s_OnFrameTable:\n' % gm.name + ''.join('\tmap_script_2 %s, %d, %s\n' % (v, val, l) for v, val, l in gm.on_frame) + '\t.2byte 0\n\n'
     return out

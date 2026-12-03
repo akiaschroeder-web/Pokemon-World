@@ -2,11 +2,15 @@
 Unova_GearStation_Z73_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Unova_GearStation_Z73_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Unova_GearStation_Z73_OnFrameTable
+	map_script MAP_SCRIPT_ON_RESUME, Unova_GearStation_Z73_OnResume
 	.byte 0
 
 Unova_GearStation_Z73_OnTransition:
 	call Unova_GearStation_Z73_OnLoad_10330
-	call Unova_GearStation_Z73_OnLoad_10331
+	end
+
+Unova_GearStation_Z73_OnResume:
+	call Unova_GearStation_Z73_OnReload_10331
 	end
 
 Unova_GearStation_Z73_OnFrameTable:
@@ -48,8 +52,8 @@ Unova_GearStation_Z73_OnLoad_10330:
 	bwscript_init 73, 10330
 	return
 
-Unova_GearStation_Z73_OnLoad_10331:
-	bwscript_init 73, 10331
+Unova_GearStation_Z73_OnReload_10331:
+	bwscript_reload 73, 10331
 	return
 
 Unova_GearStation_Z73_OnFrame_1::

@@ -12,6 +12,7 @@
     BW_WAIT_TRAINER_EYE,   // TrainerEyeEventStart: the trainers who saw you walk up (Black 0x021ae754)
     BW_WAIT_MOVE_REPLACE,  // CallPokeMoveReplace: our summary screen's move choice, until we're back
     BW_WAIT_HM,            // HMCallSurf / HMCallWaterfall: until the field effect is done
+    BW_WAIT_DIVE,          // HMCallDiving: Black's dive / surfacing events (0x021d2279 / 0x021d2359)
 #endif
 
 #ifdef BW_CMDS_HELPERS
@@ -20,6 +21,7 @@
 #include "constants/field_effects.h"
 #include "constants/trainer_types.h"
 #include "pokemon_summary_screen.h"
+#include "new_game.h"
 
 struct BwTrainerMsg { u16 tid, type; const u8 *text; };
 struct BwTrainerEyeInfo { u8 btype, heal; u16 prize; };
@@ -280,24 +282,31 @@ static bool32 BwEyeStep(struct BwEye *e, u32 index)
     return e->state != BW_EYE_DONE;
 }
 
-// starts a trainer script on our VM in the zone you're in, as Black's 0x02158920: work 0x8011 is
-// the actor it starts with (0x02158f94)
-static bool32 BwStartTrainerScript(struct ScriptContext *ctx, u16 scrid, u8 objId)
+// starts a script the field starts (Black 0x02158920) on our VM in the zone you're in
+static bool32 BwStartFieldScript(struct ScriptContext *ctx, u16 scrid)
 {
     const struct BwZoneMap *m = CurrentZoneMap();
     if (!m || m->zone >= ARRAY_COUNT(sBwZones))
         return FALSE;
     memset(&sVm, 0, offsetof(typeof(sVm), temps));
     sVm.zone = m->zone;
-    BW_TRACE("[bw] start zone %d script %d (trainer)", sVm.zone, scrid);
+    BW_TRACE("[bw] start zone %d script %d (field)", sVm.zone, scrid);
     SpawnCompanionsHere();
     if (!PushScript(scrid, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE))
+        return FALSE;
+    SetupNativeScript(ctx, BwScript_Native);
+    ctx->waitAfterCallNative = TRUE;
+    return TRUE;
+}
+
+// a trainer script, as Black's 0x02158920: work 0x8011 is the actor it starts with (0x02158f94)
+static bool32 BwStartTrainerScript(struct ScriptContext *ctx, u16 scrid, u8 objId)
+{
+    if (!BwStartFieldScript(ctx, scrid))
         return FALSE;
     sBwTrainerScrid = scrid;
     if (objId < OBJECT_EVENTS_COUNT)
         BwVarSet(0x8011, BwActorOfLocalId(gObjectEvents[objId].localId));
-    SetupNativeScript(ctx, BwScript_Native);
-    ctx->waitAfterCallNative = TRUE;
     return TRUE;
 }
 
@@ -478,6 +487,112 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
     SetMonData(mon, MON_DATA_MOVE1 + MAX_MON_MOVES - 1, &none);
     SetMonData(mon, MON_DATA_PP1 + MAX_MON_MOVES - 1, &zero);
 }
+
+// --- the player's height moving: PlayerMoveToYAsync (0x76) and the dive's sink. Black's actor-move
+// task (0x021c78dc, tick 0x021c7a7c; the dive's 0x021c7858 -> 0x021c7878 likewise): from the actor's
+// position when it starts (+28), each field tick count (+12) goes up by one to ticks (+14), and the
+// actor stands at start + offset * t (0x021c7940: t = count / ticks as fx32, rounded, then
+// (offset * t + 2048) >> 12); mode 1 (+8: ticks given negative) runs t from ticks back to 0. It
+// stays there afterwards, until a map change makes the actor anew.
+// Not drawn: our 3D scene stands the player on the ground (platform/web3d.c's sprites and camera
+// point); BwScript_PlayerLiftY gives the offset for web3d.c / the gimmick lift hook to add.
+static struct
+{
+    bool8 on;
+    bool8 back;     // mode 1
+    u16 ticks;
+    u16 map;        // the map it started on
+    s32 dy;         // the offset (fx32 world units, only y: x and z are 0 in every caller)
+    u32 start;      // gMain.vblankCounter1 when it started
+} sBwPlayerLift;
+
+static u16 BwMapId(void)
+{
+    return ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+}
+
+static void BwPlayerLiftStart(s32 ticks, s32 dy)
+{
+    sBwPlayerLift.on = TRUE;
+    sBwPlayerLift.back = ticks < 0;
+    sBwPlayerLift.ticks = ticks < 0 ? -ticks : ticks;
+    sBwPlayerLift.dy = dy;
+    sBwPlayerLift.map = BwMapId();
+    sBwPlayerLift.start = gMain.vblankCounter1;
+}
+
+bool32 BwScript_PlayerLiftY(s32 *dy)
+{
+    u32 count, n;
+    s32 t;
+    if (!sBwPlayerLift.on || sBwPlayerLift.map != BwMapId())
+        return FALSE;
+    count = (gMain.vblankCounter1 - sBwPlayerLift.start) / 2 + 1;   // one step a Black tick (2 frames)
+    if (count > sBwPlayerLift.ticks)
+        count = sBwPlayerLift.ticks;
+    n = sBwPlayerLift.back ? sBwPlayerLift.ticks - count : count;
+    t = sBwPlayerLift.ticks ? (s32)((n * 8192 + sBwPlayerLift.ticks) / (2 * sBwPlayerLift.ticks)) : 4096;   // round(n / ticks * 4096)
+    *dy = (s32)(((s64)sBwPlayerLift.dy * t + 2048) >> 12);
+    return TRUE;
+}
+
+// --- the Abyssal Ruins' steps (CMD_E9 reads them): Black's step check 0x0218ac08 (from the field's
+// step events 0x0218a9b0, before the Day Care's 0x0218ab50): in the zones of 0x0209dfb8 (0x02013ffc)
+// 0x021d220c starts a global script when the count (save block 28 +126) is one of table 0x021dd6bc's,
+// or is past 500; then the count goes up by one. A map change into any other zone sets it back to 0
+// (0x02164434); ours does that on the next step there (the ruins are only reached through other zones).
+static const u16 sBwRuinsZones[] = {245, 246, 247, 248};
+static const u16 sBwRuinsSteps[][2] = {{0, 10461}, {100, 10462}, {300, 10463}, {450, 10464}, {500, 10465}};
+#define BW_RUINS_STEPS_MAX    500     // 0x021d224a
+#define BW_RUINS_SCRIPT_PAST  10465   // 0x021d225a: 0x28E1
+
+static u16 sBwStepScrid;
+static void Script_BwRuinsStep(struct ScriptContext *ctx)
+{
+    BwStartFieldScript(ctx, sBwStepScrid);
+}
+static const struct BwNativeScript sBwRuinsStepScript = {SCR_OP_CALLNATIVE, Script_BwRuinsStep, SCR_OP_END};
+
+// field_control_avatar.c: every step in Unova. TRUE: a script started
+bool32 BwScript_RuinsStep(void)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    u16 *steps = &gPokemonStoragePtr->unova.ruinsSteps;
+    u16 scrid = 0;
+    u32 i;
+    for (i = 0; m && i < ARRAY_COUNT(sBwRuinsZones) && sBwRuinsZones[i] != m->zone; i++)
+        ;
+    if (!m || i == ARRAY_COUNT(sBwRuinsZones))
+    {
+        *steps = 0;
+        return FALSE;
+    }
+    for (i = 0; i < ARRAY_COUNT(sBwRuinsSteps); i++)
+        if (*steps == sBwRuinsSteps[i][0])
+            scrid = sBwRuinsSteps[i][1];
+    if (!scrid && *steps > BW_RUINS_STEPS_MAX)
+        scrid = BW_RUINS_SCRIPT_PAST;
+    (*steps)++;
+    if (!scrid)
+        return FALSE;
+    sBwStepScrid = scrid;
+    ScriptContext_SetupScript((const u8 *)&sBwRuinsStepScript);
+    return TRUE;
+}
+
+// --- HMCallDiving: Black's dive spots (src/data/bw_dive.h, bw/dive.py) and its two events
+#include "data/bw_dive.h"
+static struct { u16 zone, x, z; u8 phase; } sBwDive;   // phase: 0 surfacing, 1 / 2 diving (before / during the SE)
+
+// --- 0x136 (SaveDataWrite): Black's weather ids -> ours (as bw_script.c's sBwWeatherToOurs, which
+// comes after this part in the file)
+static const u8 sBwWeatherIds[] =
+{
+    [0] = WEATHER_NONE, [1] = WEATHER_SNOW, [2] = WEATHER_RAIN, [3] = WEATHER_SANDSTORM,
+    [4] = WEATHER_SNOW_HEAVY, [5] = WEATHER_SNOW_LIGHT, [6] = WEATHER_RAIN_THUNDERSTORM,
+    [7] = WEATHER_RAIN_THUNDERSTORM, [8] = WEATHER_BLIZZARD, [9] = WEATHER_FOG_HORIZONTAL,
+    [10] = WEATHER_NONE, [11] = WEATHER_NONE, [12] = WEATHER_SANDSTORM,
+};
 #endif
 
 #ifdef BW_CMDS_WAITS
@@ -503,6 +618,24 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
     }
     case BW_WAIT_HM:
         if (FieldEffectActiveListContains(FLDEFF_USE_SURF) || FieldEffectActiveListContains(FLDEFF_USE_WATERFALL))
+            return TRUE;
+        break;
+    case BW_WAIT_DIVE:   // the event's ticks, then (diving) SE 0x63C and its end, then the map change
+        if (sVm.waitFrames)
+        {
+            sVm.waitFrames--;
+            return TRUE;
+        }
+        if (sBwDive.phase == 1)          // diving, 0x021d22da: SE 0x63C at the end of its 8 ticks
+        {
+            PlayBwSE(0x63C, 0);
+            sBwDive.phase = 2;
+            return TRUE;
+        }
+        if (sBwDive.phase == 2 && IsSEPlaying())   // 0x021d22e2: 0x02006224 while it plays
+            return TRUE;
+        sVm.wait = BW_WAIT_NONE;
+        if (BwMapChange(sBwDive.zone, sBwDive.x, sBwDive.z))
             return TRUE;
         break;
 #endif
@@ -540,9 +673,14 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
         case 0x83: BwVarSet(Read16(), sBwEye[0].btype); break;    // TrainerEyeGetBattleType (Black 0x021ae9cd): record 0's +20
         case 0x84: BwVarSet(Read16(), BwTrainerOfScript(sBwTrainerScrid)); break;   // ActorGetTrainerID (0x021aea8d): of the script's id
         case 0x87: // TrainerEyeSayMessage(trainer, type, actor) (Black 0x021b0ef5): the trainer's line
-        {          // (a/0/0/2 file 189 by 0x0202a310) in the talk window at the actor; waits as MsgActor
+        {          // (a/0/0/2 file 189 by 0x0202a310) in a balloon at the actor, which the wait callback
+                   // 0x021b0ced keeps over it (0x021b0b08) until the text has printed. Unlike MsgActorEx
+                   // it shows with no such actor too (0x0216de94 none: 255, a balloon that stays put),
+                   // and with no opening sound (0x021b0adc's kind 0: no BalloonOpenSE). The tail points
+                   // up or down by where the actor stands from the player (0x021b0a40). Ours: the line in
+                   // our talk window (as MsgActorEx and the other balloon commands), which can't point
             u16 tid = BwFlex(Read16()), type = BwFlex(Read16());
-            BwFlex(Read16());   // the actor: only where Black's balloon points
+            BwFlex(Read16());   // the actor: only where Black's balloon stands
             ShowMessage(BwTrainerMsg(tid, type));
             break;
         }
@@ -611,9 +749,13 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
         }
 
         // --- actors
-        case 0x76: // PlayerMoveToYAsync(down, ticks, units, up) (Black 0x021b1d65 -> 0x021c78dc): starts
-        {          // the player's 3D height moving (lifts) and goes on. Ours has no height: nothing moves
-            BwFlex(Read16()); BwFlex(Read16()); BwFlex(Read16()); BwFlex(Read16());
+        case 0x76: // PlayerMoveToYAsync(back, ticks, units, up) (Black 0x021b1d65 -> 0x021c78dc): starts
+        {          // the player's height moving by units (up 0: down) over ticks (back != 0: ticks
+                   // negated, mode 1) and goes on, not waited for. Only the Abyssal Ruins' stairs (zones
+                   // 245-248: 0, 60, 64, 1 / 0, then VMSleep 40 and MapChangeCore). Not drawn: see BwPlayerLiftStart
+            u16 back = BwFlex(Read16()), ticks = BwFlex(Read16()), units = BwFlex(Read16()), up = BwFlex(Read16());
+            if (!sVm.immediate)
+                BwPlayerLiftStart(back ? -(s32)ticks : ticks, up ? units << 12 : -(units << 12));
             break;
         }
         case 0x79: // ActorGetUserParam(actor, n, -> value) (Black 0x021b19e1 -> 0x0216d63c): the entity's
@@ -644,12 +786,14 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
             break;
         }
 
-        // --- field moves (Black's global scripts 10000-10089; ours use pokeemerald's field effects,
-        // which show their own Pokémon cut-in after the scripts' PlayHMCutInEffect)
+        // --- field moves (Black's global scripts 10000-10089): the scripts show the Pokémon's cut-in
+        // themselves (PlayHMCutInEffect, 0x1A0) before HMCallSurf / HMCallWaterfall, whose own tasks
+        // (0x021c10b5, 0x021c1989) show none - only 0x1A0 starts the cut-in effect (0x021c1d68). Ours
+        // use pokeemerald's field effects without their cut-in (FIELD_MOVE_NO_SHOW_MON)
         case 0xC5: // HMCallSurf (Black 0x021c459d -> 0x021c1024): onto the water, waits
             if (!sVm.immediate)
             {
-                gFieldEffectArguments[0] = 0;
+                gFieldEffectArguments[0] = FIELD_MOVE_NO_SHOW_MON;
                 FieldEffectStart(FLDEFF_USE_SURF);
                 sVm.wait = BW_WAIT_HM;
             }
@@ -659,18 +803,71 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
             u16 slot = BwFlex(Read16());
             if (!sVm.immediate)
             {
-                gFieldEffectArguments[0] = slot < PARTY_SIZE ? slot : 0;
+                gFieldEffectArguments[0] = (slot < PARTY_SIZE ? slot : 0) | FIELD_MOVE_NO_SHOW_MON;
                 FieldEffectStart(FLDEFF_USE_WATERFALL);
                 sVm.wait = BW_WAIT_HM;
             }
             break;
         }
-        case 0xC7: break;   // HMCallCut (Black 0x021c4679 -> 0x021c9550): the player's cut pose, not waited for; not drawn here
-        case 0xC8: // HMCallDiving(kind) (Black 0x021c46a5): 0 dives (0x021d2418), 1 / 2 surface (0x021d2440)
-        {          // at FieldSetNextZone's place. unverified: kind 0's place (Black's dive data) is not converted
+        case 0xC7: // HMCallCut (Black 0x021c4679 -> 0x021c9550): no pose - an effect object (kind 0x021dac80:
+            break; // model resource 12, its 3 animations played once at 1.0 a tick, then removed, 0x021c9660)
+                   // on the tile in front of the player (0x0216d5f8's direction: z -1 / +1, x -1 / +1 tile),
+                   // not waited for; the scripts then sleep 3 ticks and delete the tree's actor. Not drawn:
+                   // the model isn't converted and our 3D scene has no effect objects (platform/web3d.c)
+        case 0xC8: // HMCallDiving(kind) (Black 0x021c46a5): 0 dives (event 0x021d2279), 1 / 2 surface
+        {          // (0x021d2359, 2 also starts two actor tasks, 0x021c7260 / 0x021c71d4, and a palette
+                   // effect 0x021a01fc - unverified, not done). Diving: at a dive spot (0x021cd440, bw/dive.py)
+                   // the place you are at becomes the special location (+0x168, 0x0201289c) and the player
+                   // sinks 64 units in 40 ticks (BwPlayerLiftStart); 8 ticks, SE 0x63C, until it ends, then to the
+                   // spot's zone at its default location. No spot: Black would change to this zone's own
+                   // default location; its field and menu only offer Dive on a spot, so ours does nothing.
+                   // Surfacing: SE 0x63C, 24 ticks, then to the special location (FieldSetNextZone's place)
             u16 kind = BwFlex(Read16());
-            if (kind != 0 && sBwNextZone.set && BwMapChange(sBwNextZone.zone, sBwNextZone.x, sBwNextZone.z))
-                return TRUE;
+            if (sVm.immediate)
+                break;
+            if (kind == 0)
+            {
+                const struct BwZoneMap *m = CurrentZoneMap();
+                u32 i;
+                s16 x, z;
+                if (!m)
+                    break;
+                x = gSaveBlock1Ptr->pos.x + m->x;
+                z = gSaveBlock1Ptr->pos.y + m->y;
+                for (i = 0; i < ARRAY_COUNT(sBwDiveSpots); i++)
+                {
+                    const struct BwDiveSpot *s = &sBwDiveSpots[i];
+                    if (s->zone == m->zone && x >= s->x && x < s->x + BW_DIVE_SPOT_SIZE
+                     && z >= s->z && z < s->z + BW_DIVE_SPOT_SIZE)
+                        break;
+                }
+                if (i == ARRAY_COUNT(sBwDiveSpots))
+                    break;
+                sBwNextZone.set = TRUE;
+                sBwNextZone.zone = m->zone;
+                sBwNextZone.dir = 0xFFFF;   // unverified: Black keeps the facing (0x02012ae4); ours doesn't use it
+                sBwNextZone.x = x;
+                sBwNextZone.y = 0;
+                sBwNextZone.z = z;
+                sBwDive.zone = sBwDiveSpots[i].destZone;
+                sBwDive.x = sBwDiveSpots[i].destX;
+                sBwDive.z = sBwDiveSpots[i].destZ;
+                sBwDive.phase = 1;
+                BwPlayerLiftStart(40, -0x40000);   // 0x021d22a8: y -0x40000 over 40 ticks
+                sVm.waitFrames = 8 * 2;      // 0x021d22c4
+            }
+            else
+            {
+                if (!sBwNextZone.set)
+                    break;
+                sBwDive.zone = sBwNextZone.zone;
+                sBwDive.x = sBwNextZone.x;
+                sBwDive.z = sBwNextZone.z;
+                sBwDive.phase = 0;
+                PlayBwSE(0x63C, 0);          // 0x021d2382
+                sVm.waitFrames = 24 * 2;     // 0x021d2388, counted down by 0x021d23ee
+            }
+            sVm.wait = BW_WAIT_DIVE;
             break;
         }
 
@@ -707,8 +904,11 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
             sBwNextZone.set = TRUE;
             break;
         case 0xE2: // SaveDataCheckRequired(-> 0 / 1) (Black 0x0215b029): bit 9 of save block 27's first
-        {          // halfword (0x02008428). unverified: what sets that bit; nothing does here: 0
-            BwVarSet(Read16(), 0);
+        {          // halfword (0x02008428) - the Options' SAVE BEFORE IR (a/0/0/2 file 29 line 7; 1 SAVE,
+                   // 0 NO SAVE). A new game sets it (0x02008320: 1 << 9); only the Options screen
+                   // (overlay 68, 0x021bafa8 -> 0x02008430) changes it. Global 2002 then runs the save
+                   // questions when it is 1. Ours has no such option: Black's default, 1
+            BwVarSet(Read16(), 1);
             break;
         }
         case 0xE4: BwFlex(Read16()); break;   // CMD_E4(n) (Black 0x0215b085): n 1 / 2 or'd into a save byte (block 0 +988, 0x02007a68). unverified: its reader; not kept
@@ -723,7 +923,11 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
             sBwE5Told = TRUE;
             break;
         }
-        case 0xE9: BwVarSet(Read16(), 0); break;   // CMD_E9(-> n) (Black 0x021cfa89): save block 28's u16 at +126. unverified: what counts it; nothing does here: 0
+        case 0xE9: // CMD_E9(-> n) (Black 0x021cfa89): save block 28's u16 at +126 (0x02008990), the steps
+                   // taken in the Abyssal Ruins (BwScript_RuinsStep); zone 245 opens its last room only
+                   // within 190 (0xBE) of them
+            BwVarSet(Read16(), gPokemonStoragePtr->unova.ruinsSteps);
+            break;
 
         // --- party
         case 0x109: // CallPokeMoveReplace(-> picked, -> move slot, slot, new move) (Black 0x021b636d ->
@@ -851,20 +1055,47 @@ static void BwDeleteMove(struct Pokemon *mon, u32 slot)
         }
 
         // --- field effects and the rest
-        case 0x134: break;   // CasteliaRushInit (Black 0x021b69b1 -> 0x021bb990 kind 0x37): the rush-hour crowd effect object; not drawn here
-        case 0x135: break;   // FieldSetWeather (Black 0x021cfa59 -> 0x021bb990 kind 0x39): the sea floor's effect object; not drawn here
-        case 0x136: // SaveDataWrite(a, b) (Black 0x02166f1d): 0xFFFF -> 0x0202c794 of the zone; b picks
-        {           // 0x021a1be4 / 0x021a1bdc, then 0x020129a0. unverified: what these set; nothing here
-            BwFlex(Read16());
-            BwFlex(Read16());
+        // 0x134 / 0x135 make a zone effect object (0x021bb990: loads the overlay of its kind, runs the
+        // descriptor's init; the field updates and draws it until the zone ends). Neither is drawn here:
+        // our 3D scene has no effect objects (platform/web3d.c, unova3d.js) and their models aren't converted
+        case 0x134: break;   // CasteliaRushInit (Black 0x021b69b1, kind 0x37: overlay 55, descriptor 0x021f45f0,
+                             // init 0x021f39c1, 0x3D8 bytes): Castelia's rush (zones 32-34, 254), 32 records of
+                             // 24 bytes tied to actors (0x021f3c2c), registered with the field (0x02189a68)
+                             // and stepped each tick (0x021f3aa5); 0x021f3b48 finds one next to a tile.
+                             // Not done: those people's walks (0x021f3cf4, 0x021f3d90) aren't read
+        case 0x135: break;   // FieldSetWeather (Black 0x021cfa59, kind 0x39: overlay 57, descriptor 0x021f3900,
+                             // init 0x021f36c1): the sea floor's scenery (zones 241-244): 7 resources of
+                             // archive 190, 3 models, 4 animations looping at 1.0 a tick (0x021f381d)
+        case 0x136: // SaveDataWrite(weather, now) (Black 0x02166f1d) - the field weather: 0xFFFF the zone's
+        {           // own (0x0202c794, our BwScript_ZoneWeather); kept at game data +0x1C5 (0x020129a0) and
+                    // handed to the weather (0x021a1c34: current +12, next +14). now != 0 also clears its
+                    // +16 (0x021a1be4). Giant Chasm (232): 4; Route 7 (337): 7 / 6, then 0xFFFF.
+                    // unverified: what +16 does; ours: now -> at once, else our gradual change
+            u16 w = BwFlex(Read16()), now = BwFlex(Read16());
+            s32 ours = w == 0xFFFF ? BwScript_ZoneWeather() : w < ARRAY_COUNT(sBwWeatherIds) ? sBwWeatherIds[w] : WEATHER_NONE;
+            if (sVm.immediate)
+                break;
+            if (ours < 0)
+                ours = gMapHeader.weather;   // a zone with no calendar: the map's own (its header's)
+            if (now)
+                SetCurrentAndNextWeather(ours);
+            else
+                SetNextWeather(ours);
             break;
         }
-        case 0x138: // GameCommDisconnect(-> a, -> b, -> c) (Black 0x0215acc9): two bytes of the save's
-        {           // system data (+1, +0) and 0 / 1 from 0x020319e4. unverified: what they hold; 0 here
+        case 0x138: // GameCommDisconnect(-> a, -> b, -> c) (Black 0x0215acc9): the save control's +1 and +0
+        {           // and whether saving is a lot of data. +0: the game isn't on the card yet (1 at boot,
+                    // 0 once a save loads or a save is written, 1 with a new game: 0x02006f20, 0x02007168,
+                    // 0x02007220); +1: the card has a save (after loading or writing one). Global 2003 says
+                    // "There is already a saved game file... impossible to save" when both are 1. Ours:
+                    // pokeemerald's - a save at boot (gSaveFileStatus) and a new game not saved yet
+                    // (gDifferentSaveFile). c: 1 when the blocks to write are a third of the save or more
+                    // (0x020329ac: their bytes x 3 >= all), the "Saving a lot of data" line. unverified:
+                    // ours doesn't count changed blocks: 1 for a game not on the card yet (all of it), else 0
             u16 a = Read16(), b = Read16(), c = Read16();
-            BwVarSet(a, 0);
-            BwVarSet(b, 0);
-            BwVarSet(c, 0);
+            BwVarSet(a, gSaveFileStatus == SAVE_STATUS_OK || !gDifferentSaveFile);
+            BwVarSet(b, gDifferentSaveFile);
+            BwVarSet(c, gDifferentSaveFile);
             break;
         }
 #endif

@@ -2,12 +2,16 @@
 Unova_Entralink_Z279_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Unova_Entralink_Z279_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Unova_Entralink_Z279_OnFrameTable
+	map_script MAP_SCRIPT_ON_RESUME, Unova_Entralink_Z279_OnResume
 	.byte 0
 
 Unova_Entralink_Z279_OnTransition:
 	call Unova_Entralink_Z279_OnLoad_1
-	call Unova_Entralink_Z279_OnLoad_2
 	call Unova_Entralink_Z279_OnLoad_10390
+	end
+
+Unova_Entralink_Z279_OnResume:
+	call Unova_Entralink_Z279_OnReload_2
 	end
 
 Unova_Entralink_Z279_OnFrameTable:
@@ -43,8 +47,8 @@ Unova_Entralink_Z279_OnLoad_1:
 	bwscript_init 279, 1
 	return
 
-Unova_Entralink_Z279_OnLoad_2:
-	bwscript_init 279, 2
+Unova_Entralink_Z279_OnReload_2:
+	bwscript_reload 279, 2
 	return
 
 Unova_Entralink_Z279_OnLoad_10390:

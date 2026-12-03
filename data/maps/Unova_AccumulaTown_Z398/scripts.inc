@@ -2,11 +2,15 @@
 Unova_AccumulaTown_Z398_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Unova_AccumulaTown_Z398_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Unova_AccumulaTown_Z398_OnFrameTable
+	map_script MAP_SCRIPT_ON_RESUME, Unova_AccumulaTown_Z398_OnResume
 	.byte 0
 
 Unova_AccumulaTown_Z398_OnTransition:
 	call Unova_AccumulaTown_Z398_OnLoad_6
-	call Unova_AccumulaTown_Z398_OnLoad_10
+	end
+
+Unova_AccumulaTown_Z398_OnResume:
+	call Unova_AccumulaTown_Z398_OnReload_10
 	end
 
 Unova_AccumulaTown_Z398_OnFrameTable:
@@ -74,8 +78,8 @@ Unova_AccumulaTown_Z398_OnLoad_6:
 	bwscript_init 398, 6
 	return
 
-Unova_AccumulaTown_Z398_OnLoad_10:
-	bwscript_init 398, 10
+Unova_AccumulaTown_Z398_OnReload_10:
+	bwscript_reload 398, 10
 	return
 
 Unova_AccumulaTown_Z398_OnFrame_1::

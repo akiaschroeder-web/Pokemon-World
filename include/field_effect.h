@@ -8,6 +8,10 @@ extern const struct SpriteTemplate gNewGameBirchObjectTemplate;
 extern const struct OamData gNewGameBirchOamAttributes;
 
 extern s32 gFieldEffectArguments[8];
+
+// Pokémon World: or'd into FLDEFF_USE_SURF / FLDEFF_USE_WATERFALL's party slot: no Pokémon cut-in (Unova:
+// Black's scripts play their own, PlayHMCutInEffect, before HMCallSurf / HMCallWaterfall - src/bw_cmds_a.inc)
+#define FIELD_MOVE_NO_SHOW_MON 0x4000
 extern void (*gPostMenuFieldCallback)(void);
 extern bool8 (*gFieldCallback2)(void);
 

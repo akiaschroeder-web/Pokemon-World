@@ -224,6 +224,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->pressedAButton && TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
         return TRUE;
+    if (input->pressedAButton && BwScript_GimmickTalk())    // Pokémon World: a Unova gym's gimmick (src/bw_cmds_b.inc)
+        return TRUE;
 
     if (input->heldDirection2 && input->dpadDirection == playerDirection)
     {
@@ -791,7 +793,10 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         if (GetCurrentRegion() == REGION_UNOVA)
         {
             // Pokémon World: Black's step (0x0218ab50): the Day Care's steps and Egg chance, the
-            // egg cycle, and global script 2250 when an Egg is ready (src/bw_daycare.c)
+            // egg cycle, and global script 2250 when an Egg is ready (src/bw_daycare.c). Before it
+            // (0x0218a9b0): the Abyssal Ruins' steps, 0x0218ac08 (src/bw_cmds_a.inc)
+            if (BwScript_RuinsStep())
+                return TRUE;
             BwDaycare_OnStep();
             if (BwDaycare_EggCycleStep())
             {

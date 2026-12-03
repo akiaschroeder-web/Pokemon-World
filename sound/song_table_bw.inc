@@ -240,3 +240,6 @@
 	song mus_bw_se_fld_165, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_175, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_162, MUSIC_PLAYER_SE2, 0
+	song mus_bw_h_01, MUSIC_PLAYER_BGM, 0
+	song mus_bw_d_06, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_last, MUSIC_PLAYER_BGM, 0

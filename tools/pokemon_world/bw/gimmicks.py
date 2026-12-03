@@ -140,6 +140,73 @@ def export_model(name, bmd, anims):
     return base
 
 
+def f32(x):
+    return struct.unpack('<f', struct.pack('<f', x))[0]
+
+
+def ica_translations(buf):
+    """A GFL ICA binary (u32 frames, 4 flag bytes, per frame its rotation then its translation, floats)
+    -> its translation per frame as Black loads it (0x0201183c: x * 4096.0f, then + 0.5f if > 0 else
+    - 0.5f, truncated)."""
+    n = struct.unpack_from('<I', buf, 0)[0]
+    out = []
+    for k in range(n):
+        v = struct.unpack_from('<3f', buf, 8 + 24 * k + 12)
+        out.append([int(f32(f32(x * 4096.0) + (0.5 if x > 0 else -0.5))) for x in v])
+    return out
+
+
+def nimbasa_paths(rom, arc):
+    """Nimbasa Gym's ride: per route (cart * 2 + switch) the rider's path, the a/1/0/7 file overlay 39
+    0x021f4c38 names (its update 0x021f3a34 puts the rider at the cart's place + the translation at
+    the cart's frame, 0x02011688)."""
+    ov = rom.loadArm9Overlays()[39]
+    d = bytes(ov.data)
+    files = [struct.unpack_from('<I', d, 0x021f4c38 + 4 * k - ov.ramAddress)[0] for k in range(8)]
+    return [ica_translations(arc(107)[f]) for f in files]
+
+
+BLOCKER_CODE = 185      # Black's OBJ code that draws nothing and stands for a wall of params 0x0E x 0x10 tiles
+
+
+def blockers(arc):
+    """Black's invisible blockers: per zone (a/0/1/2) its actors (a/1/2/5, 0x24 bytes each) of OBJ code
+    185 off rails: zone, actor id, tile x, z, width, depth (params 0x0E / 0x10, 0: 1), height (0x20, fx32
+    >> 16: tiles)."""
+    zt = arc(12)[0]
+    out = []
+    for zi in range(len(zt) // 0x30):
+        e = arc(125)[struct.unpack_from('<H', zt, zi * 0x30 + 0x16)[0]]
+        nf, nn = e[4], e[5]
+        for i in range(nn):
+            r = e[8 + 0x14 * nf + 0x24 * i:8 + 0x14 * nf + 0x24 * (i + 1)]
+            uid, code = struct.unpack_from('<2H', r, 0)
+            if code != BLOCKER_CODE or struct.unpack_from('<I', r, 0x18)[0]:
+                continue
+            w, d = struct.unpack_from('<2H', r, 0x0E)
+            x, z = struct.unpack_from('<2H', r, 0x1C)
+            y = struct.unpack_from('<i', r, 0x20)[0]
+            out.append((zi, uid, x, z, max(w, 1), max(d, 1), y >> 16))
+    return out
+
+
+def zone_actors(arc, zone):
+    """A zone's actors off rails: actor id, OBJ code, script, tile x, z, height in tiles (0x20 >> 16)."""
+    zt = arc(12)[0]
+    e = arc(125)[struct.unpack_from('<H', zt, zone * 0x30 + 0x16)[0]]
+    nf, nn = e[4], e[5]
+    out = []
+    for i in range(nn):
+        r = e[8 + 0x14 * nf + 0x24 * i:8 + 0x14 * nf + 0x24 * (i + 1)]
+        if struct.unpack_from('<I', r, 0x18)[0]:
+            continue
+        uid, code = struct.unpack_from('<2H', r, 0)
+        scr = struct.unpack_from('<H', r, 0x0A)[0]
+        x, z = struct.unpack_from('<2H', r, 0x1C)
+        out.append((uid, code, scr, x, z, struct.unpack_from('<i', r, 0x20)[0] >> 16))
+    return out
+
+
 def write(rom):
     """rom: an ndspy NintendoDSRom of Black."""
     import ndspy.narc
@@ -181,6 +248,26 @@ def write(rom):
                'static const u16 sBwGimFrames[][BW_GIM_MAX_OBJS][BW_GIM_MAX_ANIMS] =', '{', '    {{0}},']
     for i, fr in enumerate(frames):
         header.append('    [BW_GIM_%s] = {%s},' % (SETS[i][0], ', '.join('{%s}' % ', '.join(str(x) for x in o) if o else '{0}' for o in fr)))
+    header.append('};')
+    paths = nimbasa_paths(rom, arc)
+    header += ['', '// Nimbasa Gym\'s ride (overlay 39): per route its rider\'s path, the translation from the cart\'s place at',
+               '// each frame of the cart\'s clip (a/1/0/7 files 0x021f4c38 names: GFL ICA binaries, fx32 as 0x0201183c makes them)',
+               'static const u16 sBwNimbasaPathFrames[8] = {%s};' % ', '.join(str(len(p)) for p in paths),
+               'static const u16 sBwNimbasaPathStart[8] = {%s};' % ', '.join(str(sum(len(q) for q in paths[:k])) for k in range(8)),
+               'static const s32 sBwNimbasaPath[][3] =', '{']
+    for p in paths:
+        for v in p:
+            header.append('    {%d, %d, %d},' % tuple(v))
+    header.append('};')
+    header += ['', '// Black\'s invisible blockers (OBJ code %d actors): zone, actor, tile x, z, width, depth, height (tiles)' % BLOCKER_CODE,
+               'static const s16 sBwBlockers[][7] =', '{']
+    for b in blockers(arc):
+        header.append('    {%d, %d, %d, %d, %d, %d, %d},' % b)
+    header.append('};')
+    header += ['', '// Driftveil Gym (zone 97): its actors - actor, OBJ code, script, tile x, z, height (tiles)',
+               'static const s16 sBwDriftveilActors[][6] =', '{']
+    for a in zone_actors(arc, 97):
+        header.append('    {%d, %d, %d, %d, %d, %d},' % a)
     header.append('};')
     with open('src/data/bw_gimmicks.h', 'w') as f:
         f.write('\n'.join(header) + '\n')

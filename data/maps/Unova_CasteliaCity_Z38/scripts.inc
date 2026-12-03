@@ -2,12 +2,16 @@
 Unova_CasteliaCity_Z38_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Unova_CasteliaCity_Z38_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Unova_CasteliaCity_Z38_OnFrameTable
+	map_script MAP_SCRIPT_ON_RESUME, Unova_CasteliaCity_Z38_OnResume
 	.byte 0
 
 Unova_CasteliaCity_Z38_OnTransition:
 	call Unova_CasteliaCity_Z38_OnLoad_3
 	call Unova_CasteliaCity_Z38_OnLoad_4
-	call Unova_CasteliaCity_Z38_OnLoad_5
+	end
+
+Unova_CasteliaCity_Z38_OnResume:
+	call Unova_CasteliaCity_Z38_OnReload_5
 	end
 
 Unova_CasteliaCity_Z38_OnFrameTable:
@@ -42,8 +46,8 @@ Unova_CasteliaCity_Z38_OnLoad_4:
 	bwscript_init 38, 4
 	return
 
-Unova_CasteliaCity_Z38_OnLoad_5:
-	bwscript_init 38, 5
+Unova_CasteliaCity_Z38_OnReload_5:
+	bwscript_reload 38, 5
 	return
 
 Unova_CasteliaCity_Z38_OnFrame_8::
