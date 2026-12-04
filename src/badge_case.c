@@ -23,11 +23,13 @@
 // badges you haven't earned yet show as dark outlines.
 //
 // Badge art: Hoenn from Emerald, Kanto from FireRed, Sinnoh from the Sinnoh
-// project, Johto from Pokémon Heart & Soul (see PROJECT_CREDITS.md).
+// project, Johto from Pokémon Heart & Soul (see PROJECT_CREDITS.md), Unova from
+// Pokémon Black's Trainer Card (a/0/4/0: cells 0-7 of file 45, graphics 27, palette 2),
+// shrunk from up to 32x64 to fit 14x14 with a 1px outline.
 
-enum { BADGE_ROW_KANTO, BADGE_ROW_JOHTO, BADGE_ROW_HOENN, BADGE_ROW_SINNOH, BADGE_ROW_COUNT };
+enum { BADGE_ROW_KANTO, BADGE_ROW_JOHTO, BADGE_ROW_HOENN, BADGE_ROW_SINNOH, BADGE_ROW_UNOVA, BADGE_ROW_COUNT };
 
-static const u8 sRowRegions[BADGE_ROW_COUNT] = {REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH};
+static const u8 sRowRegions[BADGE_ROW_COUNT] = {REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH, REGION_UNOVA};
 
 static const u8 *const sRowNames[BADGE_ROW_COUNT] =
 {
@@ -35,6 +37,7 @@ static const u8 *const sRowNames[BADGE_ROW_COUNT] =
     COMPOUND_STRING("JOHTO"),
     COMPOUND_STRING("HOENN"),
     COMPOUND_STRING("SINNOH"),
+    COMPOUND_STRING("UNOVA"),
 };
 
 // Each sheet is 128x16: eight 16x16 badges side by side.
@@ -42,16 +45,21 @@ static const u32 sBadgeTiles_Kanto[]  = INCGFX_U32("graphics/badge_case/kanto.pn
 static const u32 sBadgeTiles_Johto[]  = INCGFX_U32("graphics/badge_case/johto.png", ".4bpp");
 static const u32 sBadgeTiles_Hoenn[]  = INCGFX_U32("graphics/badge_case/hoenn.png", ".4bpp");
 static const u32 sBadgeTiles_Sinnoh[] = INCGFX_U32("graphics/badge_case/sinnoh.png", ".4bpp");
+static const u32 sBadgeTiles_Unova[]  = INCGFX_U32("graphics/badge_case/unova.png", ".4bpp");
 static const u16 sBadgePal_Kanto[]  = INCGFX_U16("graphics/badge_case/kanto.png", ".gbapal");
 static const u16 sBadgePal_Johto[]  = INCGFX_U16("graphics/badge_case/johto.png", ".gbapal");
 static const u16 sBadgePal_Hoenn[]  = INCGFX_U16("graphics/badge_case/hoenn.png", ".gbapal");
 static const u16 sBadgePal_Sinnoh[] = INCGFX_U16("graphics/badge_case/sinnoh.png", ".gbapal");
+static const u16 sBadgePal_Unova[]  = INCGFX_U16("graphics/badge_case/unova.png", ".gbapal");
 
-static const u32 *const sBadgeTiles[BADGE_ROW_COUNT] = {sBadgeTiles_Kanto, sBadgeTiles_Johto, sBadgeTiles_Hoenn, sBadgeTiles_Sinnoh};
-static const u16 *const sBadgePals[BADGE_ROW_COUNT] = {sBadgePal_Kanto, sBadgePal_Johto, sBadgePal_Hoenn, sBadgePal_Sinnoh};
+static const u32 *const sBadgeTiles[BADGE_ROW_COUNT] = {sBadgeTiles_Kanto, sBadgeTiles_Johto, sBadgeTiles_Hoenn, sBadgeTiles_Sinnoh, sBadgeTiles_Unova};
+static const u16 *const sBadgePals[BADGE_ROW_COUNT] = {sBadgePal_Kanto, sBadgePal_Johto, sBadgePal_Hoenn, sBadgePal_Sinnoh, sBadgePal_Unova};
 
 #define TILES_PER_SHEET   32        // 16 tiles wide x 2 tiles tall
 #define SHEET_SIZE        (TILES_PER_SHEET * TILE_SIZE_4BPP)
+// Tile 0 stays blank: every empty spot of the tilemap is tile 0, so a badge there
+// would repeat over the whole background.
+#define SHEET_TILE(row)   (1 + (row) * TILES_PER_SHEET)
 #define PAL_EARNED(row)   (1 + (row))
 #define PAL_MISSING(row)  (1 + BADGE_ROW_COUNT + (row))
 #define PAL_TEXT          15
@@ -59,7 +67,7 @@ static const u16 *const sBadgePals[BADGE_ROW_COUNT] = {sBadgePal_Kanto, sBadgePa
 // Layout, in 8x8 tiles.
 #define BADGE_X           6         // first badge column
 #define BADGE_STEP_X      3         // 16px badge + 8px gap
-#define ROW_Y(row)        (3 + (row) * 4)
+#define ROW_Y(row)        (4 + (row) * 3)   // five rows: 4, 7, 10, 13, 16
 
 #define BG_COLOR          RGB(4, 6, 12)
 #define MISSING_COLOR     RGB(9, 11, 17)
@@ -100,7 +108,7 @@ static void LoadBadgeGraphics(void)
 
     for (row = 0; row < BADGE_ROW_COUNT; row++)
     {
-        LoadBgTiles(1, sBadgeTiles[row], SHEET_SIZE, row * TILES_PER_SHEET);
+        LoadBgTiles(1, sBadgeTiles[row], SHEET_SIZE, SHEET_TILE(row));
         LoadPalette(sBadgePals[row], BG_PLTT_ID(PAL_EARNED(row)), PLTT_SIZE_4BPP);
 
         // Badges not yet earned: the same shape in one flat color.
@@ -121,7 +129,7 @@ static void DrawBadges(void)
         {
             u32 x = BADGE_X + badge * BADGE_STEP_X;
             u32 y = ROW_Y(row);
-            u32 firstTile = row * TILES_PER_SHEET + badge * 2;
+            u32 firstTile = SHEET_TILE(row) + badge * 2;
             u32 pal = PW_HasBadge(sRowRegions[row], badge) ? PAL_EARNED(row) : PAL_MISSING(row);
 
             sTilemap[y * 32 + x]           = (firstTile)      | (pal << 12);
@@ -148,7 +156,7 @@ static void DrawText(void)
         AddTextPrinterParameterized4(WIN_TEXT, FONT_NORMAL, 4, y, 0, 0, sColor, TEXT_SKIP_DRAW, sRowNames[row]);
         end = ConvertIntToDecimalStringN(gStringVar1, PW_CountBadges(sRowRegions[row]), STR_CONV_MODE_LEFT_ALIGN, 1);
         StringCopy(end, COMPOUND_STRING("/8"));
-        AddTextPrinterParameterized4(WIN_TEXT, FONT_SMALL, 4, y + 12, 0, 0, sColor, TEXT_SKIP_DRAW, gStringVar1);
+        AddTextPrinterParameterized4(WIN_TEXT, FONT_SMALL, 4, y + 11, 0, 0, sColor, TEXT_SKIP_DRAW, gStringVar1);
     }
     PutWindowTilemap(WIN_TEXT);
     CopyWindowToVram(WIN_TEXT, COPYWIN_FULL);

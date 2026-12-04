@@ -66,6 +66,8 @@ itself is never in the repository. The file formats were worked out from these o
 - Wild encounter and trainer data, item balls, hidden items and shop lists: **Universal Pokémon Randomizer ZX** (Dabomstew and contributors) and **PokeFinder** (Admiral-Fish)
 - BW's music (SDAT sequences, instrument banks, wave archives), converted to our sound engine: **ndspy** (RoadrunnerWMC) reads the files; the meaning of the sequence and envelope commands follows **SSEQPlayer** / **FeOS Sound System** (fincs, Naram Qashat), **VGMTrans** and **kiwi.ds**' NDS sound notes
 
+Also used: Unova badge artwork (Badge Case), from Black's Trainer Card, shrunk to 16x16.
+
 ### Web/PC version — from pokeemerald-multiplatform
 MIT License — https://github.com/gradenGnostic/pokeemerald-multiplatform
 
