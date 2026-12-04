@@ -790,7 +790,11 @@ static void AnimSparkElectricityFlashing_Step(struct Sprite *sprite)
     sprite->y2 = Cos(sprite->data[7], sprite->data[5]);
 
     sprite->data[7] = (sprite->data[7] + sprite->data[6]) & 0xFF;
-    if (sprite->data[7] % sprite->data[4] == 0)
+    // Pokémon World: several scripts pass a flash interval of 0 (args[7] 0 or 0x8000: Bolt Beak,
+    // CreateSparks, Gigavolt Havoc, Havoc Spear). On the GBA x % 0 returns 0 (libgcc's __div0 path),
+    // so the sparks flash every frame; WebAssembly traps instead ("remainder by zero"). Keep the GBA's
+    // result without dividing.
+    if (sprite->data[4] == 0 || sprite->data[7] % sprite->data[4] == 0)
         sprite->invisible ^= TRUE;
 
     if (sprite->data[0]-- <= 0)
