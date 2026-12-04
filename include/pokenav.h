@@ -90,6 +90,8 @@ enum
     POKENAV_SUBSTRUCT_REGION_MAP,
     POKENAV_SUBSTRUCT_LIST,
     POKENAV_SUBSTRUCT_MON_LIST,
+    POKENAV_SUBSTRUCT_REGION_MAP_LIST,
+    POKENAV_SUBSTRUCT_REGION_MAP_LIST_MENU,
     POKENAV_SUBSTRUCT_COUNT,
 };
 
@@ -131,6 +133,7 @@ enum
     POKENAV_RIBBONS_MON_LIST,                   // The list of Pokémon with ribbons
     POKENAV_RIBBONS_SUMMARY_SCREEN,             // The ribbon summary screen shown when a Pokémon has been selected
     POKENAV_RIBBONS_RETURN_TO_MON_LIST,         // Exited the summary screen back to the ribbon list
+    POKENAV_REGION_MAP_LIST,                    // Pokémon World: the list of the player's Town Maps
 };
 
 enum
@@ -183,6 +186,7 @@ enum
     HELPBAR_RIBBONS_MON_LIST,
     HELPBAR_RIBBONS_LIST,
     HELPBAR_RIBBONS_CHECK,
+    HELPBAR_MAP_LIST,
     HELPBAR_COUNT
 };
 
@@ -366,6 +370,7 @@ void LoadLeftHeaderGfxForIndex(u32 menuGfxId);
 void ShowLeftHeaderGfx(u32 menuGfxId, bool32 isMain, bool32 isOnRightSide);
 void PokenavFadeScreen(s32 fadeType);
 bool32 AreLeftHeaderSpritesMoving(void);
+void HideLeftHeaderSubtitle(void);
 void InitBgTemplates(const struct BgTemplate *templates, int count);
 bool32 IsPaletteFadeActive(void);
 void PrintHelpBarText(u32 textId);
@@ -491,6 +496,19 @@ bool32 OpenRibbonsMonListFromRibbonsSummary(void);
 void CreateRibbonsMonListLoopedTask(s32 idx);
 bool32 IsRibbonsMonListLoopedTaskActive(void);
 void FreeRibbonsMonMenu(void);
+
+// pokenav_region_map_list.c (Pokémon World)
+u32 GetOwnedRegionMapTypes(u8 *types);
+u32 ChoosePokenavRegionMapMenu(void);
+u32 GetPokenavRegionMapExitMenuId(void);
+bool32 PokenavRegionMapReturnsToList(void);
+bool32 PokenavCallback_Init_RegionMapList(void);
+u32 GetRegionMapListCallback(void);
+void FreeRegionMapList(void);
+bool32 OpenRegionMapList(void);
+void CreateRegionMapListLoopedTask(s32 idx);
+bool32 IsRegionMapListLoopedTaskActive(void);
+void FreeRegionMapListMenu(void);
 
 // pokenav_ribbons_summary.c
 bool32 PokenavCallback_Init_RibbonsSummaryMenu(void);

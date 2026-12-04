@@ -56,6 +56,8 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
 	setflag FLAG_RECEIVED_POKENAV
 	setflag FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp, MSGBOX_DEFAULT
+	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneTakeHoennMap, MSGBOX_DEFAULT
+	giveitem ITEM_HOENN_TOWN_MAP
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneGoWithCautionAndCare, MSGBOX_DEFAULT
@@ -304,3 +306,6 @@ RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "It's a collection of rare rocks and\n"
 	.string "stones assembled by the PRESIDENT.$"
 
+RustboroCity_DevonCorp_3F_Text_MrStoneTakeHoennMap:
+	.string "And take this map of HOENN too.\n"
+	.string "Your POKéNAV can show it as well.$"

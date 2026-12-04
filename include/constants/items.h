@@ -1094,7 +1094,13 @@ enum __attribute__((packed)) Item
     ITEM_GRAM_3 = 908,
     // END UNOVA_ITEMS
 
-    ITEMS_COUNT = ITEM_GRAM_3 + 1,
+    // Pokémon World: each region's Town Map (ITEM_TOWN_MAP is Kanto's)
+    ITEM_HOENN_TOWN_MAP = 909,
+    ITEM_JOHTO_TOWN_MAP = 910,
+    ITEM_SINNOH_TOWN_MAP = 911,
+    ITEM_UNOVA_TOWN_MAP = 912,
+
+    ITEMS_COUNT = ITEM_UNOVA_TOWN_MAP + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

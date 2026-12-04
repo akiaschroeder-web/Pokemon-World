@@ -3,6 +3,7 @@
 #include "badge_case.h"
 #include "sinnoh_radar.h"
 #include "item_use.h"
+#include "region_map.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_stat_change.h"
@@ -1633,6 +1634,8 @@ static void ItemUseOnFieldCB_TownMap(u8 taskId)
 
 void ItemUseOutOfBattle_TownMap(u8 taskId)
 {
+    // Pokémon World: each region has its own Town Map
+    SetRegionMapTypeToShow(GetTownMapItemRegionMapType(gSpecialVar_ItemId));
     if (!gTasks[taskId].tUsingRegisteredKeyItem)
     {
         sItemUseOnFieldCB = ItemUseOnFieldCB_TownMap;

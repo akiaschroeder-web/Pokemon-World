@@ -280,7 +280,7 @@ static const struct WindowTemplate sOptionDescWindowTemplate =
 
 static const u8 *const sPageDescriptions[] =
 {
-    [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("Check the map of the SINNOH region"),
+    [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("Check the map of each region"),
     [POKENAV_MENUITEM_CONDITION]               = COMPOUND_STRING("Check POKéMON in detail."),
     [POKENAV_MENUITEM_MATCH_CALL]              = COMPOUND_STRING("Call a registered TRAINER."),
     [POKENAV_MENUITEM_RIBBONS]                 = COMPOUND_STRING("Check obtained RIBBONS."),
@@ -1243,7 +1243,8 @@ static void PrintCurrentOptionDescription(void)
 static void PrintNoRibbonWinners(void)
 {
     struct Pokenav_MenuGfx *gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_MENU_GFX);
-    const u8 *s = gText_NoRibbonWinners;
+    // Pokémon World: also says when the player has no Town Map to show
+    const u8 *s = GetCurrentMenuItemId() == POKENAV_MENUITEM_MAP ? COMPOUND_STRING("You don't have any maps yet.") : gText_NoRibbonWinners;
     u32 width = GetStringWidth(FONT_NORMAL, s, -1);
     FillWindowPixelBuffer(gfx->optionDescWindowId, PIXEL_FILL(6));
     AddTextPrinterParameterized3(gfx->optionDescWindowId, FONT_NORMAL, (192 - width) / 2, 1, sOptionDescTextColors2, 0, s);

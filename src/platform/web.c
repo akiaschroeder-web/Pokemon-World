@@ -667,3 +667,38 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaRibbons(int mode)
         GetBoxMonData(box, MON_DATA_SINNOH_RIBBONS), CountGen4Ribbons(box),
         GetBoxMonData(box, MON_DATA_SPECIES), !GetBoxMonData(box, MON_DATA_SANITY_IS_BAD_EGG));
 }
+
+#include "item.h"
+#include "region_map.h"
+#include "fieldmap.h"
+#include "item_menu.h"
+// The harness: the Town Maps. Bits 0-4 give the Hoenn / Kanto / Johto / Sinnoh / Unova map,
+// 0x20 marks the Sevii Islands visited, 0x40 opens the Pokénav, 0x80 opens the field Town Map of
+// the item number in the upper 16 bits.
+EMSCRIPTEN_KEEPALIVE void Web_DebugTownMaps(int mode)
+{
+    static const u16 items[] = {ITEM_HOENN_TOWN_MAP, ITEM_TOWN_MAP, ITEM_JOHTO_TOWN_MAP, ITEM_SINNOH_TOWN_MAP, ITEM_UNOVA_TOWN_MAP};
+    u8 types[REGION_MAP_COUNT];
+    u32 i, count;
+
+    for (i = 0; i < ARRAY_COUNT(items); i++)
+        if ((mode & (1 << i)) && !CheckBagHasItem(items[i], 1))
+            AddBagItem(items[i], 1);
+    if (mode & 0x20)
+    {
+        FlagSet(FLAG_WORLD_MAP_ONE_ISLAND);
+        FlagSet(FLAG_WORLD_MAP_FOUR_ISLAND);
+        FlagSet(FLAG_WORLD_MAP_SIX_ISLAND);
+    }
+    count = GetOwnedRegionMapTypes(types);
+    emscripten_log(1, "[tmap] owned %d first %d player type %d mapsec %d", count, count ? types[0] : -1,
+        GetPlayerRegionMapType(), gMapHeader.regionMapSectionId);
+    if (mode & 0x40)
+        SetMainCallback2(CB2_InitPokeNav);
+    if (mode & 0x80)
+    {
+        gSpecialVar_ItemId = (u32)mode >> 16;
+        SetRegionMapTypeToShow(GetTownMapItemRegionMapType(gSpecialVar_ItemId));
+        FieldInitRegionMap(CB2_ReturnToField);
+    }
+}

@@ -14411,12 +14411,12 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TOWN_MAP] =
     {
-        .name = ITEM_NAME("Town Map"),
+        .name = ITEM_NAME("Kanto Town Map"),   // Pokémon World: Kanto's (and the Sevii Islands')
         .price = 0,
         .description = COMPOUND_STRING(
             "Can be viewed\n"
-            "anytime. Shows your\n"
-            "present location."),
+            "anytime. Shows a\n"
+            "map of the region."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16459,6 +16459,29 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_MYSTERY_EGG]  = HNS_KEY_ITEM("Mystery Egg", "Obtained from MR.\nPOKéMON. Who knows\nwhat's inside?", MysteryEgg),
 #undef HNS_KEY_ITEM
 #include "items_unova.h" // Pokémon World: Pokémon Black's key items (generated)
+
+    // Pokémon World: each region's Town Map. ITEM_TOWN_MAP is Kanto's; using one opens its
+    // region's map (ItemUseOutOfBattle_TownMap), and the Pokénav's map list shows the ones owned.
+#define REGION_TOWN_MAP(_name)                          \
+    {                                                   \
+        .name = ITEM_NAME(_name),                       \
+        .price = 0,                                     \
+        .description = COMPOUND_STRING(                 \
+            "Can be viewed\n"                           \
+            "anytime. Shows a\n"                        \
+            "map of the region."),                      \
+        .importance = 1,                                \
+        .pocket = POCKET_KEY_ITEMS,                     \
+        .type = ITEM_USE_BAG_MENU,                      \
+        .fieldUseFunc = ItemUseOutOfBattle_TownMap,     \
+        .iconPic = gItemIcon_TownMap,                   \
+        .iconPalette = gItemIconPalette_TownMap,        \
+    }
+    [ITEM_HOENN_TOWN_MAP]  = REGION_TOWN_MAP("Hoenn Town Map"),
+    [ITEM_JOHTO_TOWN_MAP]  = REGION_TOWN_MAP("Johto Town Map"),
+    [ITEM_SINNOH_TOWN_MAP] = REGION_TOWN_MAP("Sinnoh Town Map"),
+    [ITEM_UNOVA_TOWN_MAP]  = REGION_TOWN_MAP("Unova Town Map"),
+#undef REGION_TOWN_MAP
 
     [ITEM_SQUIRT_BOTTLE] =
     {

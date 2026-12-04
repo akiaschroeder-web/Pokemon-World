@@ -405,7 +405,7 @@ static u32 BwItemPrice(enum Item item, u32 ours)
     case ITEM_WORKS_KEY: return 0;
     case ITEM_OLD_CHARM: return 0;
     case ITEM_GALACTIC_KEY: return 0;
-    case ITEM_TOWN_MAP: return 0;
+    case ITEM_UNOVA_TOWN_MAP: return 0;
     case ITEM_VS_SEEKER: return 0;
     case ITEM_COIN_CASE: return 0;
     case ITEM_OLD_ROD: return 0;

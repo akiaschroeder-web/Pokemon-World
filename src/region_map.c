@@ -21,6 +21,7 @@
 #include "fldeff.h"
 #include "regions.h"
 #include "region_map.h"
+#include "constants/items.h"
 #include "pokemon_world.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
@@ -91,6 +92,8 @@ static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 c, s16 d, u16 e, 
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y);
 static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static void InitMapBasedOnPlayerLocation(void);
+static enum RegionMapType GetActiveRegionMapType(void);
+static void PlaceCursorOnShownMap(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
 static u8 GetMapsecType(mapsec_u16_t mapSecId);
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
@@ -159,6 +162,7 @@ static const u8 sRegionMapPlayerIcon_RosaGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii67.h"
 #include "data/region_map/region_map_layout_sinnoh.h"
 #include "data/region_map/region_map_layout_johto.h"
+#include "data/region_map/region_map_layout_unova.h"
 #include "data/region_map/region_map_entries.h"
 
 // Pokémon World: each region map's layout (which map section is in which cell)
@@ -171,6 +175,7 @@ static const mapsec_u8_t (*const sRegionMapLayouts[REGION_MAP_COUNT])[MAP_WIDTH]
     [REGION_MAP_SEVII67]  = sRegionMapSections_Sevii67,
     [REGION_MAP_SINNOH]   = sRegionMapSections_Sinnoh,
     [REGION_MAP_JOHTO]    = sRegionMapSections_Johto,
+    [REGION_MAP_UNOVA]    = sRegionMapSections_Unova,
 };
 
 // Heart & Soul's map sections that aren't on its Johto layout are shown where these are.
@@ -178,6 +183,33 @@ static const mapsec_u16_t sRegionMapSectionAliases[][2] =
 {
     {MAPSEC_SS_AQUA,           MAPSEC_OLIVINE_CITY},
     {MAPSEC_JOHTO_SAFARI_ZONE, MAPSEC_SAFARI_ZONE_GATE},
+    // Unova's places that aren't drawn on its map are shown where these are
+    {MAPSEC_UNOVA_NACRENE_GATE,      MAPSEC_UNOVA_NACRENE_CITY},
+    {MAPSEC_UNOVA_RUMINATION_FIELD,  MAPSEC_UNOVA_NACRENE_CITY},
+    {MAPSEC_UNOVA_CASTELIA_GATE,     MAPSEC_UNOVA_CASTELIA_CITY},
+    {MAPSEC_UNOVA_ROYAL_UNOVA,       MAPSEC_UNOVA_CASTELIA_CITY},
+    {MAPSEC_UNOVA_UNOVA,             MAPSEC_UNOVA_CASTELIA_CITY},
+    {MAPSEC_UNOVA_ROUTE_GATE,        MAPSEC_UNOVA_ROUTE_4},
+    {MAPSEC_UNOVA_RELIC_CASTLE,      MAPSEC_UNOVA_DESERT_RESORT},
+    {MAPSEC_UNOVA_BATTLE_SUBWAY,     MAPSEC_UNOVA_NIMBASA_CITY},
+    {MAPSEC_UNOVA_MUSICAL_THEATER,   MAPSEC_UNOVA_NIMBASA_CITY},
+    {MAPSEC_UNOVA_NIMBASA_GATE,      MAPSEC_UNOVA_NIMBASA_CITY},
+    {MAPSEC_UNOVA_COLD_STORAGE,      MAPSEC_UNOVA_DRIFTVEIL_CITY},
+    {MAPSEC_UNOVA_MISTRALTON_CAVE,   MAPSEC_UNOVA_ROUTE_6},
+    {MAPSEC_UNOVA_GUIDANCE_CHAMBER,  MAPSEC_UNOVA_ROUTE_6},
+    {MAPSEC_UNOVA_MOOR_OF_ICIRRUS,   MAPSEC_UNOVA_ROUTE_8},
+    {MAPSEC_UNOVA_SHOPPING_MALL,     MAPSEC_UNOVA_ROUTE_9},
+    {MAPSEC_UNOVA_CHALLENGER_S_CAVE, MAPSEC_UNOVA_ROUTE_9},
+    {MAPSEC_UNOVA_OPELUCID_GATE,     MAPSEC_UNOVA_OPELUCID_CITY},
+    {MAPSEC_UNOVA_TRIAL_CHAMBER,     MAPSEC_UNOVA_VICTORY_ROAD},
+    {MAPSEC_UNOVA_UNITY_TOWER,       MAPSEC_UNOVA_LIBERTY_GARDEN},
+    {MAPSEC_UNOVA_BRIDGE_GATE,       MAPSEC_UNOVA_SKYARROW_BRIDGE},
+    {MAPSEC_UNOVA_ACCUMULA_GATE,     MAPSEC_UNOVA_ACCUMULA_TOWN},
+    {MAPSEC_UNOVA_WHITE_FOREST,      MAPSEC_UNOVA_BLACK_CITY},
+    {MAPSEC_UNOVA_BLACK_GATE,        MAPSEC_UNOVA_BLACK_CITY},
+    {MAPSEC_UNOVA_UNDELLA_GATE,      MAPSEC_UNOVA_UNDELLA_TOWN},
+    {MAPSEC_UNOVA_POKE_TRANSFER_LAB, MAPSEC_UNOVA_ROUTE_15},
+    {MAPSEC_UNOVA_ENTREE_FOREST,     MAPSEC_UNOVA_ENTRALINK},
 };
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -381,6 +413,14 @@ static const u16 ALIGNED(4) sRegionMapJohto_Pal[] = INCGFX_U16("graphics/pokenav
 static const u32 sRegionMapJohto_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.png", ".8bpp.smol");
 static const u32 sRegionMapJohto_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.bin", ".smolTM");
 
+// Pokémon World: the owner's GBA-style Unova map (tools/pokemon_world/unova_town_map.py)
+static const u16 ALIGNED(4) sPokedexAreaMapUnova_Pal[] = INCGFX_U16("graphics/pokedex/region_map_unova.pal", ".gbapal");
+static const u32 sPokedexAreaMapUnova_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_unova.png", ".8bpp.smol");
+static const u32 sPokedexAreaMapUnova_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_unova.bin", ".smolTM");
+static const u16 ALIGNED(4) sRegionMapUnova_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_unova.pal", ".gbapal");
+static const u32 sRegionMapUnova_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_unova.png", ".8bpp.smol");
+static const u32 sRegionMapUnova_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_unova.bin", ".smolTM");
+
 const struct RegionMapInfo gRegionMapInfos[] =
 {
     [REGION_MAP_HOENN]    =
@@ -453,6 +493,16 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapPalette = sRegionMapJohto_Pal,
         .regionMapGfx = sRegionMapJohto_Gfx,
         .regionMapTilemap = sRegionMapJohto_Tilemap,
+    },
+    [REGION_MAP_UNOVA]    =
+    {
+        .dexMapPalette = sPokedexAreaMapUnova_Pal,
+        .dexMapGfx = sPokedexAreaMapUnova_Gfx,
+        .dexMapTilemap = sPokedexAreaMapUnova_Tilemap,
+        .dexMapPaletteSize = sizeof(sPokedexAreaMapUnova_Pal),
+        .regionMapPalette = sRegionMapUnova_Pal,
+        .regionMapGfx = sRegionMapUnova_Gfx,
+        .regionMapTilemap = sRegionMapUnova_Tilemap,
     },
 };
 
@@ -942,14 +992,14 @@ bool8 LoadRegionMapGfx(void)
     switch (sRegionMap->initStep)
     {
     case 0:
-        regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        regionMapType = GetActiveRegionMapType();
         if (sRegionMap->bgManaged)
             DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapGfx, 0, 0, 0);
         else
             DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapGfx, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
-        regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        regionMapType = GetActiveRegionMapType();
         if (sRegionMap->bgManaged)
         {
             if (!FreeTempTileDataBuffersIfPossible())
@@ -961,7 +1011,7 @@ bool8 LoadRegionMapGfx(void)
         }
         break;
     case 2:
-        regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        regionMapType = GetActiveRegionMapType();
         if (!FreeTempTileDataBuffersIfPossible())
             LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
@@ -973,6 +1023,8 @@ bool8 LoadRegionMapGfx(void)
         break;
     case 5:
         InitMapBasedOnPlayerLocation();
+        if (!IsRegionMapShowingPlayersRegion())
+            PlaceCursorOnShownMap();
         sRegionMap->playerIconSpritePosX = sRegionMap->cursorPosX;
         sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
         sRegionMap->mapSecId = CorrectSpecialMapSecId_Internal(sRegionMap->mapSecId);
@@ -1382,16 +1434,114 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
         return REGION_MAP_SINNOH;
     case REGION_JOHTO:
         return REGION_MAP_JOHTO;
+    case REGION_UNOVA:
+        return REGION_MAP_UNOVA;
     case REGION_HOENN:
     default:
         return REGION_MAP_HOENN;
     }
 }
 
-// Pokémon World: the map shown is the one of the region the player is in.
-static enum RegionMapType GetActiveRegionMapType(void)
+// Pokémon World: the map shown is the one of the region the player is in, unless a Town Map
+// of another region asked for its own (SetRegionMapTypeToShow).
+static u8 sRegionMapTypeToShow = REGION_MAP_COUNT;
+
+void SetRegionMapTypeToShow(u32 regionMapType)
+{
+    sRegionMapTypeToShow = regionMapType < REGION_MAP_COUNT ? regionMapType : REGION_MAP_COUNT;
+}
+
+// The map of the place the player is in
+enum RegionMapType GetPlayerRegionMapType(void)
 {
     return GetRegionMapType(gMapHeader.regionMapSectionId);
+}
+
+static enum RegionMapType GetActiveRegionMapType(void)
+{
+    if (sRegionMapTypeToShow < REGION_MAP_COUNT)
+        return sRegionMapTypeToShow;
+    return GetPlayerRegionMapType();
+}
+
+enum RegionMapType GetShownRegionMapType(void)
+{
+    return GetActiveRegionMapType();
+}
+
+bool32 IsRegionMapShowingPlayersRegion(void)
+{
+    return GetActiveRegionMapType() == GetPlayerRegionMapType();
+}
+
+static const u8 *const sRegionMapTypeNames[REGION_MAP_COUNT] =
+{
+    [REGION_MAP_HOENN]    = COMPOUND_STRING("HOENN"),
+    [REGION_MAP_KANTO]    = COMPOUND_STRING("KANTO"),
+    [REGION_MAP_SEVII123] = COMPOUND_STRING("SEVII"),
+    [REGION_MAP_SEVII45]  = COMPOUND_STRING("SEVII"),
+    [REGION_MAP_SEVII67]  = COMPOUND_STRING("SEVII"),
+    [REGION_MAP_SINNOH]   = COMPOUND_STRING("SINNOH"),
+    [REGION_MAP_JOHTO]    = COMPOUND_STRING("JOHTO"),
+    [REGION_MAP_UNOVA]    = COMPOUND_STRING("UNOVA"),
+};
+
+const u8 *GetRegionMapTypeName(u32 regionMapType)
+{
+    if (regionMapType >= REGION_MAP_COUNT || sRegionMapTypeNames[regionMapType] == NULL)
+        return sRegionMapTypeNames[REGION_MAP_HOENN];
+    return sRegionMapTypeNames[regionMapType];
+}
+
+// Which map a region's Town Map shows. Kanto's shows the Sevii Islands when the player is there.
+enum RegionMapType GetTownMapItemRegionMapType(u32 itemId)
+{
+    enum RegionMapType playerType = GetPlayerRegionMapType();
+
+    switch (itemId)
+    {
+    case ITEM_TOWN_MAP:
+        if (playerType == REGION_MAP_SEVII123 || playerType == REGION_MAP_SEVII45 || playerType == REGION_MAP_SEVII67)
+            return playerType;
+        return REGION_MAP_KANTO;
+    case ITEM_JOHTO_TOWN_MAP:
+        return REGION_MAP_JOHTO;
+    case ITEM_SINNOH_TOWN_MAP:
+        return REGION_MAP_SINNOH;
+    case ITEM_UNOVA_TOWN_MAP:
+        return REGION_MAP_UNOVA;
+    case ITEM_HOENN_TOWN_MAP:
+    default:
+        return REGION_MAP_HOENN;
+    }
+}
+
+// When another region's map is shown, the cursor starts on the place nearest its middle.
+static void PlaceCursorOnShownMap(void)
+{
+    const mapsec_u8_t (*layout)[MAP_WIDTH] = sRegionMapLayouts[GetActiveRegionMapType()];
+    s32 x, y, dist, best = 0x7FFFFFFF;
+    s32 midX = (MAPCURSOR_X_MAX - MAPCURSOR_X_MIN) / 2, midY = (MAPCURSOR_Y_MAX - MAPCURSOR_Y_MIN) / 2;
+
+    sRegionMap->cursorPosX = MAPCURSOR_X_MIN + midX;
+    sRegionMap->cursorPosY = MAPCURSOR_Y_MIN + midY;
+    for (y = 0; y <= MAPCURSOR_Y_MAX - MAPCURSOR_Y_MIN; y++)
+    {
+        for (x = 0; x <= MAPCURSOR_X_MAX - MAPCURSOR_X_MIN; x++)
+        {
+            if (layout[y][x] == MAPSEC_NONE)
+                continue;
+            dist = (x - midX) * (x - midX) + (y - midY) * (y - midY);
+            if (dist < best)
+            {
+                best = dist;
+                sRegionMap->cursorPosX = MAPCURSOR_X_MIN + x;
+                sRegionMap->cursorPosY = MAPCURSOR_Y_MIN + y;
+            }
+        }
+    }
+    sRegionMap->mapSecId = layout[sRegionMap->cursorPosY - MAPCURSOR_Y_MIN][sRegionMap->cursorPosX - MAPCURSOR_X_MIN];
+    sRegionMap->playerIsInCave = FALSE;
 }
 
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
@@ -1412,6 +1562,8 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
 static bool32 IsHnsMapSec(u32 mapSecId)
 {
     if (mapSecId >= JOHTO_MAPSEC_START && mapSecId <= JOHTO_MAPSEC_END)
+        return TRUE;
+    if (mapSecId >= UNOVA_MAPSEC_START && mapSecId < MAPSEC_NONE)   // Pokémon World: Unova's too
         return TRUE;
     if (KANTO_HNS_MAPSEC_START != MAPSEC_NONE && mapSecId >= KANTO_HNS_MAPSEC_START && mapSecId <= KANTO_HNS_MAPSEC_END)
         return TRUE;
@@ -1936,7 +2088,8 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
     struct SpritePalette palette = {sRegionMapPlayerIcon_BrendanPal, paletteTag};
     struct SpriteTemplate template = {tileTag, paletteTag, &sRegionMapPlayerIconOam, sRegionMapPlayerIconAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy};
 
-    if (IsEventIslandMapSecId(gMapHeader.regionMapSectionId))
+    // Pokémon World: nor on another region's map
+    if (IsEventIslandMapSecId(gMapHeader.regionMapSectionId) || !IsRegionMapShowingPlayersRegion())
     {
         sRegionMap->playerIconSprite = NULL;
         return;
@@ -2194,6 +2347,7 @@ void CB2_OpenFlyMap(void)
     switch (gMain.state)
     {
     case 0:
+        SetRegionMapTypeToShow(REGION_MAP_COUNT);   // Pokémon World: Fly shows where the player is
         SetVBlankCallback(NULL);
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
         SetGpuReg(REG_OFFSET_BG0HOFS, 0);

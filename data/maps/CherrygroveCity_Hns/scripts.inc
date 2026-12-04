@@ -112,6 +112,8 @@ CherryGroveCity_EventScript_GentTour_Hns::
 	waitmovement 0
 	delay 20
 	msgbox CherrygroveCity_Hns_Text_GuideGentMap, MSGBOX_DEFAULT
+	giveitem ITEM_JOHTO_TOWN_MAP
+	msgbox CherrygroveCity_Hns_Text_GuideGentLuck, MSGBOX_DEFAULT
 	closemessage
 
 	applymovement LOCALID_HNS_GUIDE_GENT, CherryGroveCity_Movement_Gent_Leave_Hns
@@ -315,8 +317,10 @@ CherrygroveCity_Hns_Text_GuideGentMap:
 	.string "Here…\p"
 	.string "It's my house! Thanks for\n"
 	.string "your company.\p"
-	.string "Oh, and if you're ever lost, check\n"
-	.string "the MAP on your POKéGEAR!\p"
+	.string "Oh, and take this. If you're ever\n"
+	.string "lost, a map of JOHTO will help!$"
+
+CherrygroveCity_Hns_Text_GuideGentLuck:
 	.string "I wish you luck on your journey!$"
 
 CherrygroveCity_Hns_Text_GuideGentDecline:

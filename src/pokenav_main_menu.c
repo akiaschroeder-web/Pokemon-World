@@ -99,6 +99,7 @@ static const u8 *const sHelpBarTexts[HELPBAR_COUNT] =
     [HELPBAR_MC_CALL_MENU]          = COMPOUND_STRING("{A_BUTTON}OK {B_BUTTON}CANCEL"),
     [HELPBAR_MC_CHECK_PAGE]         = COMPOUND_STRING("{B_BUTTON}CANCEL"),
     [HELPBAR_RIBBONS_MON_LIST]      = COMPOUND_STRING("{A_BUTTON}RIBBONS {B_BUTTON}CANCEL"),
+    [HELPBAR_MAP_LIST]              = COMPOUND_STRING("{A_BUTTON}VIEW MAP {B_BUTTON}CANCEL"),
     [HELPBAR_RIBBONS_LIST]          = COMPOUND_STRING("{A_BUTTON}CHECK {B_BUTTON}CANCEL"),
     [HELPBAR_RIBBONS_CHECK]         = COMPOUND_STRING("{B_BUTTON}CANCEL"),
 };
@@ -722,6 +723,14 @@ void HideMainOrSubMenuLeftHeader(u32 id, bool32 onRightSide)
         HideLeftHeaderSprites(onRightSide);
     else
         HideLeftHeaderSubmenuSprites(onRightSide);
+}
+
+// Pokémon World: the map list shows the map header's title without its FULL VIEW / ZOOM VIEW part
+void HideLeftHeaderSubtitle(void)
+{
+    struct Pokenav_MainMenu *menu = GetSubstructPtr(POKENAV_SUBSTRUCT_MAIN_MENU);
+    menu->leftHeaderSprites[1]->callback = SpriteCallbackDummy;
+    menu->leftHeaderSprites[1]->invisible = TRUE;
 }
 
 void SetLeftHeaderSpritesInvisibility(void)

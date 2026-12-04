@@ -182,7 +182,7 @@ u32 PokenavCallback_Init_RegionMap(void)
     if (!AllocSubstruct(POKENAV_SUBSTRUCT_REGION_MAP, sizeof(struct RegionMap)))
         return FALSE;
 
-    state->zoomDisabled = IsEventIslandMapSecId(gMapHeader.regionMapSectionId);
+    state->zoomDisabled = IsEventIslandMapSecId(gMapHeader.regionMapSectionId) && IsRegionMapShowingPlayersRegion();
     if (!state->zoomDisabled)
         state->callback = HandleRegionMapInput;
     else
@@ -221,7 +221,8 @@ static u32 HandleRegionMapInput(struct Pokenav_RegionMapMenu *state)
         return POKENAV_MAP_FUNC_EXIT;
     case MAP_INPUT_R_BUTTON:
         if (regionMap->mapSecType == MAPSECTYPE_CITY_CANFLY && FlagGet(OW_FLAG_POKE_RIDER)
-        && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
+        && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE
+        && IsRegionMapShowingPlayersRegion())
             return POKENAV_MAP_FUNC_FLY;
     }
 
@@ -241,7 +242,8 @@ static u32 HandleRegionMapInputZoomDisabled(struct Pokenav_RegionMapMenu *state)
 
 static u32 GetExitRegionMapMenuId(struct Pokenav_RegionMapMenu *state)
 {
-    return POKENAV_MAIN_MENU_CURSOR_ON_MAP;
+    // Pokémon World: back to the list of maps if it was chosen there
+    return GetPokenavRegionMapExitMenuId();
 }
 
 bool32 GetZoomDisabled(void)
@@ -477,7 +479,9 @@ static u32 LoopedTask_ExitRegionMap(s32 taskState)
             return LT_PAUSE;
 
         SetLeftHeaderSpritesInvisibility();
-        SlideMenuHeaderDown();
+        // Pokémon World: the list of maps keeps the header where it is
+        if (!PokenavRegionMapReturnsToList())
+            SlideMenuHeaderDown();
         return LT_INC_AND_PAUSE;
     case 2:
         if (MainMenuLoopedTaskIsBusy())
@@ -500,6 +504,7 @@ static u32 LoopedTask_TreatAsPokeNavFlyMap(s32 taskState)
         PlaySE(SE_SELECT);
         struct RegionMap* regionMap = GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP);
         SetFlyDestination(regionMap);
+        SetRegionMapTypeToShow(REGION_MAP_COUNT);
         gSkipShowMonAnim = TRUE;
         ReturnToFieldFromFlyMapSelect();
 
@@ -773,7 +778,8 @@ void UpdateRegionMapHelpBarText(void)
     struct RegionMap* regionMap = GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP);
 
     if (regionMap->mapSecType == MAPSECTYPE_CITY_CANFLY && FlagGet(OW_FLAG_POKE_RIDER)
-        && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
+        && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE
+        && IsRegionMapShowingPlayersRegion())
     {
         if (IsRegionMapZoomed())
             PrintHelpBarText(HELPBAR_MAP_ZOOMED_IN_CANFLY);

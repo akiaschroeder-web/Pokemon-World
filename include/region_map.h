@@ -15,6 +15,7 @@ enum RegionMapType
     REGION_MAP_SEVII67,
     REGION_MAP_SINNOH, // Pokémon World
     REGION_MAP_JOHTO,
+    REGION_MAP_UNOVA,  // Pokémon World
     REGION_MAP_COUNT
 };
 
@@ -139,6 +140,13 @@ void TrySetPlayerIconBlink(void);
 void BlendRegionMap(u16 color, u32 coeff);
 void SetRegionMapDataForZoom(void);
 enum RegionMapType GetRegionMapType(u32 mapSecId);
+// Pokémon World: which region's map the Town Map / Pokénav shows (REGION_MAP_COUNT = the player's)
+void SetRegionMapTypeToShow(u32 regionMapType);
+enum RegionMapType GetPlayerRegionMapType(void);
+bool32 IsRegionMapShowingPlayersRegion(void);
+enum RegionMapType GetShownRegionMapType(void);
+const u8 *GetRegionMapTypeName(u32 regionMapType);
+enum RegionMapType GetTownMapItemRegionMapType(u32 itemId);
 void GetRegionMapSectionRect(u32 mapSecId, u16 *x, u16 *y, u16 *width, u16 *height);
 void SetSinnohVisitedFlag(void);
 

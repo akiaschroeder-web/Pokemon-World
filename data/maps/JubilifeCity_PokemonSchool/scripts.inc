@@ -95,7 +95,7 @@ JubilifeCity_PokemonSchool_EventScript_BarryScene::
 	waitfanfare
 	waitmessage
 	msgbox JubilifeCity_PokemonSchool_Text_Barry2, MSGBOX_DEFAULT
-	giveitem ITEM_TOWN_MAP
+	giveitem ITEM_SINNOH_TOWN_MAP
 	msgbox JubilifeCity_PokemonSchool_Text_Barry3, MSGBOX_DEFAULT
 	closemessage
 	sn_walkto LOCALID_SCHOOL_BARRY, 6, 10, SN_SPEED_FAST, 0, 0, 0
