@@ -18,5 +18,7 @@ struct BoxPokemon;
 bool32 HasGen4Ribbon(struct BoxPokemon *boxMon, enum Gen4Ribbon ribbon);
 void GiveGen4Ribbon(struct BoxPokemon *boxMon, enum Gen4Ribbon ribbon);
 u32 CountGen4Ribbons(struct BoxPokemon *boxMon);
+bool32 GiveGen4RibbonToParty(enum Gen4Ribbon ribbon);   // non-Egg party Pokémon; TRUE if any got it
+u32 GetContestRibbonField(u32 category);                // MON_DATA_ field of a contest's rank ribbon
 
 #endif // GUARD_RIBBONS_GEN4_H

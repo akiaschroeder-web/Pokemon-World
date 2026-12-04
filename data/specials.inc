@@ -337,6 +337,9 @@ gSpecials::
 	def_special SinnohRestaurantVariant
 	def_special SinnohPartyMaxRibbons
 	def_special SinnohSpaTreatment
+	def_special SinnohFootstepCheck
+	def_special SinnohJuliaRibbon
+	def_special SinnohRibbonSyndicateSell
 	def_special SinnohUnownFormsCount
 	def_special SinnohCountAllMons
 	def_special SinnohPathToPlayer

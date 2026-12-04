@@ -1,6 +1,7 @@
 #include "global.h"
 #include "pokemon.h"
 #include "battle.h"
+#include "event_data.h"
 #include "ribbons_unova.h"
 #include "constants/battle.h"
 #include "constants/opponents.h"
@@ -69,6 +70,7 @@ void GiveUnovaRibbon(struct BoxPokemon *boxMon, enum UnovaRibbon ribbon)
         return;
     bits = GetBoxMonData(boxMon, MON_DATA_UNOVA_RIBBONS) | (1u << ribbon);
     SetBoxMonData(boxMon, MON_DATA_UNOVA_RIBBONS, &bits);
+    FlagSet(FLAG_SYS_RIBBON_GET);   // shows the Pokénav's Ribbons menu
 }
 
 u32 CountUnovaRibbons(struct BoxPokemon *boxMon)
@@ -87,7 +89,7 @@ bool32 GiveUnovaRibbonToParty(enum UnovaRibbon ribbon)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        struct BoxPokemon *box = &gPlayerParty[i].box;
+        struct BoxPokemon *box = &gParties[B_TRAINER_PLAYER][i].box;
         if (!GetBoxMonData(box, MON_DATA_SANITY_HAS_SPECIES) || GetBoxMonData(box, MON_DATA_SANITY_IS_EGG))
             continue;
         if (!HasUnovaRibbon(box, ribbon))

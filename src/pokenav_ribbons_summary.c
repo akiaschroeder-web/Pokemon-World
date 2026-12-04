@@ -5,6 +5,8 @@
 #include "international_string_util.h"
 #include "palette.h"
 #include "pokenav.h"
+#include "ribbons_gen4.h"
+#include "ribbons_unova.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -22,9 +24,26 @@ enum
     RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE,
     RIBBONS_SUMMARY_FUNC_EXPANDED_CANCEL,
     RIBBONS_SUMMARY_FUNC_EXIT,
+    RIBBONS_SUMMARY_FUNC_SWITCH_PAGE,
 };
 
+// Pokémon World: the ribbon screen has a page per region's ribbons, switched with L/R or
+// Left/Right. Hoenn's page is the original screen; the others list Generation IV (Sinnoh) and
+// our Unova ribbons in one grid. Super Contest ribbons show only the highest rank won.
+enum
+{
+    RIBBON_PAGE_HOENN,
+    RIBBON_PAGE_SINNOH,
+    RIBBON_PAGE_UNOVA,
+    RIBBON_PAGE_COUNT,
+};
+
+#define MAX_EXTRA_RIBBONS 36   // 4 rows of 9
+
 #define GFXTAG_RIBBON_ICONS_BIG 9
+#define GFXTAG_RIBBON_ICON_EXTRA 0x5A10
+#define PALTAG_RIBBON_ICON_EXTRA 0x5A10
+#define EXTRA_SMALL_TILE_BASE    64    // BG1 tiles for the extra 16x16 icons, after Gen III's
 
 #define PALTAG_RIBBON_ICONS_1 15
 #define PALTAG_RIBBON_ICONS_2 16
@@ -52,7 +71,9 @@ struct Pokenav_RibbonsSummaryList
     u16 numGiftRibbons;
     u32 ribbonIds[FIRST_GIFT_RIBBON];
     u32 giftRibbonIds[NUM_GIFT_RIBBONS];
-    u32 unused2;
+    u8 page;
+    u8 numExtraRibbons;
+    u8 extraRibbonIds[MAX_EXTRA_RIBBONS];   // enum Gen4Ribbon or enum UnovaRibbon, by page
     u32 (*callback)(struct Pokenav_RibbonsSummaryList *);
 };
 
@@ -115,6 +136,18 @@ static u32 LoopedTask_ExpandSelectedRibbon(s32);
 static u32 LoopedTask_MoveRibbonsCursorExpanded(s32);
 static u32 LoopedTask_ShrinkExpandedRibbon(s32);
 static u32 LoopedTask_ExitRibbonsSummaryMenu(s32);
+static u32 LoopedTask_SwitchRibbonsPage(s32);
+static struct BoxPokemon *GetCurrBoxMon(struct Pokenav_RibbonsSummaryList *);
+static u32 GetPageIconCount(struct Pokenav_RibbonsSummaryList *);
+static bool32 TrySwitchRibbonsPage(struct Pokenav_RibbonsSummaryList *, s32);
+static void ChooseNonEmptyRibbonsPage(struct Pokenav_RibbonsSummaryList *);
+static bool32 TrySelectExtraRibbon(struct Pokenav_RibbonsSummaryList *, u32);
+static void LoadExtraRibbonPagePals(u32, bool32);
+static void DrawExtraRibbonSmall(u32, u32, u32);
+static void SetBigExtraRibbonGfx(struct Pokenav_RibbonsSummaryMenu *, u32, u32);
+static void CreateBigExtraRibbonGfx(void);
+static const u8 *const *GetExtraRibbonDescription(u32, u32);
+static u32 GetCurrentRibbonsPage(void);
 
 struct
 {
@@ -155,6 +188,8 @@ static const u16 sMonInfo_Pal[] = INCGFX_U16("graphics/pokenav/ribbons/mon_info.
 static const u32 sRibbonIconsSmall_Gfx[] = INCGFX_U32("graphics/pokenav/ribbons/icons.png", ".4bpp.smol");
 static const u32 sRibbonIconsBig_Gfx[] = INCGFX_U32("graphics/pokenav/ribbons/icons_big.png", ".4bpp.smol");
 
+#include "data/pokenav/ribbon_icons_extra.h"
+
 static const struct BgTemplate sBgTemplates[] =
 {
     {
@@ -184,7 +219,8 @@ static const LoopedTask sRibbonsSummaryMenuLoopTaskFuncs[] =
     [RIBBONS_SUMMARY_FUNC_SELECT_RIBBON]        = LoopedTask_ExpandSelectedRibbon,
     [RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE] = LoopedTask_MoveRibbonsCursorExpanded,
     [RIBBONS_SUMMARY_FUNC_EXPANDED_CANCEL]      = LoopedTask_ShrinkExpandedRibbon,
-    [RIBBONS_SUMMARY_FUNC_EXIT]                 = LoopedTask_ExitRibbonsSummaryMenu
+    [RIBBONS_SUMMARY_FUNC_EXIT]                 = LoopedTask_ExitRibbonsSummaryMenu,
+    [RIBBONS_SUMMARY_FUNC_SWITCH_PAGE]          = LoopedTask_SwitchRibbonsPage,
 };
 
 bool32 PokenavCallback_Init_RibbonsSummaryMenu(void)
@@ -197,7 +233,8 @@ bool32 PokenavCallback_Init_RibbonsSummaryMenu(void)
     if (list->monList == NULL)
         return FALSE;
 
-    GetMonRibbons(list);
+    list->page = RIBBON_PAGE_HOENN;
+    ChooseNonEmptyRibbonsPage(list);
     list->callback = RibbonsSummaryHandleInput;
     gKeyRepeatContinueDelay = 3;
     gKeyRepeatStartDelay = 10;
@@ -223,18 +260,24 @@ static u32 RibbonsSummaryHandleInput(struct Pokenav_RibbonsSummaryList *list)
     {
         list->monList->currIndex--;
         list->selectedPos = 0;
-        GetMonRibbons(list);
+        ChooseNonEmptyRibbonsPage(list);
         return RIBBONS_SUMMARY_FUNC_SWITCH_MONS;
     }
     if (JOY_REPEAT(DPAD_DOWN) && list->monList->currIndex < list->monList->listCount - 1)
     {
         list->monList->currIndex++;
         list->selectedPos = 0;
-        GetMonRibbons(list);
+        ChooseNonEmptyRibbonsPage(list);
         return RIBBONS_SUMMARY_FUNC_SWITCH_MONS;
     }
 
-    if (JOY_NEW(A_BUTTON))
+    // Switch between the regions' ribbon pages
+    if ((JOY_NEW(L_BUTTON) || JOY_REPEAT(DPAD_LEFT)) && TrySwitchRibbonsPage(list, -1))
+        return RIBBONS_SUMMARY_FUNC_SWITCH_PAGE;
+    if ((JOY_NEW(R_BUTTON) || JOY_REPEAT(DPAD_RIGHT)) && TrySwitchRibbonsPage(list, 1))
+        return RIBBONS_SUMMARY_FUNC_SWITCH_PAGE;
+
+    if (JOY_NEW(A_BUTTON) && GetPageIconCount(list) != 0)
     {
         // Enter ribbon selection
         list->callback = HandleExpandedRibbonInput;
@@ -253,7 +296,19 @@ static u32 RibbonsSummaryHandleInput(struct Pokenav_RibbonsSummaryList *list)
 static u32 HandleExpandedRibbonInput(struct Pokenav_RibbonsSummaryList *list)
 {
     // Handle movement while a ribbon is selected
-    if (JOY_REPEAT(DPAD_UP) && TrySelectRibbonUp(list))
+    if (list->page != RIBBON_PAGE_HOENN)
+    {
+        // One grid, in the extra pages
+        if (JOY_REPEAT(DPAD_UP) && TrySelectExtraRibbon(list, DPAD_UP))
+            return RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE;
+        if (JOY_REPEAT(DPAD_DOWN) && TrySelectExtraRibbon(list, DPAD_DOWN))
+            return RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE;
+        if (JOY_REPEAT(DPAD_LEFT) && TrySelectExtraRibbon(list, DPAD_LEFT))
+            return RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE;
+        if (JOY_REPEAT(DPAD_RIGHT) && TrySelectExtraRibbon(list, DPAD_RIGHT))
+            return RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE;
+    }
+    else if (JOY_REPEAT(DPAD_UP) && TrySelectRibbonUp(list))
         return RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE;
     if (JOY_REPEAT(DPAD_DOWN) && TrySelectRibbonDown(list))
         return RIBBONS_SUMMARY_FUNC_EXPANDED_CURSOR_MOVE;
@@ -274,6 +329,146 @@ static u32 HandleExpandedRibbonInput(struct Pokenav_RibbonsSummaryList *list)
 static u32 ReturnToRibbonsListFromSummary(struct Pokenav_RibbonsSummaryList *list)
 {
     return POKENAV_RIBBONS_RETURN_TO_MON_LIST;
+}
+
+static bool32 TrySelectExtraRibbon(struct Pokenav_RibbonsSummaryList *list, u32 dir)
+{
+    u32 pos = list->selectedPos, n = list->numExtraRibbons;
+    u32 column = pos % RIBBONS_PER_ROW;
+
+    switch (dir)
+    {
+    case DPAD_UP:
+        if (pos < RIBBONS_PER_ROW)
+            return FALSE;
+        pos -= RIBBONS_PER_ROW;
+        break;
+    case DPAD_DOWN:
+        if (pos / RIBBONS_PER_ROW >= (n - 1) / RIBBONS_PER_ROW)
+            return FALSE;
+        pos += RIBBONS_PER_ROW;
+        if (pos >= n)
+            pos = n - 1;
+        break;
+    case DPAD_LEFT:
+        if (column == 0)
+            return FALSE;
+        pos--;
+        break;
+    default:
+        if (column >= RIBBONS_PER_ROW - 1 || pos + 1 >= n)
+            return FALSE;
+        pos++;
+        break;
+    }
+    list->selectedPos = pos;
+    return TRUE;
+}
+
+static struct BoxPokemon *GetCurrBoxMon(struct Pokenav_RibbonsSummaryList *list)
+{
+    struct PokenavMonListItem *monInfo = &list->monList->monData[list->monList->currIndex];
+
+    if (monInfo->boxId == TOTAL_BOXES_COUNT)
+        return &gParties[B_TRAINER_PLAYER][monInfo->monId].box;
+    return GetBoxedMonPtr(monInfo->boxId, monInfo->monId);
+}
+
+static bool32 PageHasRibbons(struct BoxPokemon *boxMon, u32 page)
+{
+    switch (page)
+    {
+    case RIBBON_PAGE_HOENN:
+        return GetBoxMonData(boxMon, MON_DATA_RIBBONS) != 0;
+    case RIBBON_PAGE_SINNOH:
+        return CountGen4Ribbons(boxMon) != 0;
+    default:
+        return CountUnovaRibbons(boxMon) != 0;
+    }
+}
+
+static u32 GetPageIconCount(struct Pokenav_RibbonsSummaryList *list)
+{
+    if (list->page == RIBBON_PAGE_HOENN)
+        return list->numNormalRibbons + list->numGiftRibbons;
+    return list->numExtraRibbons;
+}
+
+// Fills the current page's ribbon list; keeps the page if this Pokémon has ribbons on it,
+// otherwise moves to its first page with ribbons
+static void ChooseNonEmptyRibbonsPage(struct Pokenav_RibbonsSummaryList *list)
+{
+    struct BoxPokemon *boxMon = GetCurrBoxMon(list);
+    u32 i;
+
+    if (!PageHasRibbons(boxMon, list->page))
+    {
+        for (i = 0; i < RIBBON_PAGE_COUNT; i++)
+        {
+            if (PageHasRibbons(boxMon, i))
+            {
+                list->page = i;
+                break;
+            }
+        }
+    }
+    GetMonRibbons(list);
+}
+
+// Moves to the next or previous page that has ribbons, if there is one
+static bool32 TrySwitchRibbonsPage(struct Pokenav_RibbonsSummaryList *list, s32 delta)
+{
+    struct BoxPokemon *boxMon = GetCurrBoxMon(list);
+    u32 i, page = list->page;
+
+    for (i = 1; i < RIBBON_PAGE_COUNT; i++)
+    {
+        page = (page + RIBBON_PAGE_COUNT + delta) % RIBBON_PAGE_COUNT;
+        if (PageHasRibbons(boxMon, page))
+        {
+            list->page = page;
+            GetMonRibbons(list);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static void GetMonExtraRibbons(struct Pokenav_RibbonsSummaryList *list)
+{
+    struct BoxPokemon *boxMon = GetCurrBoxMon(list);
+    u32 i, n = 0;
+
+    if (list->page == RIBBON_PAGE_SINNOH)
+    {
+        for (i = RIBBON_G4_SINNOH_CHAMPION; i < RIBBON_G4_FIRST_CONTEST; i++)
+        {
+            if (HasGen4Ribbon(boxMon, i))
+                list->extraRibbonIds[n++] = i;
+        }
+        // Super Contest ribbons: the highest rank won in each condition
+        for (i = 0; i < 5; i++)   // Cool, Beauty, Cute, Smart, Tough
+        {
+            u32 rank = GetBoxMonData(boxMon, MON_DATA_SUPER_COOL_RIBBON + i);
+            if (rank != 0)
+                list->extraRibbonIds[n++] = RIBBON_G4_FIRST_CONTEST + i * RIBBON_G4_CONTEST_RANKS + rank - 1;
+        }
+    }
+    else if (list->page == RIBBON_PAGE_UNOVA)
+    {
+        for (i = 0; i < RIBBON_UNOVA_COUNT; i++)
+        {
+            if (HasUnovaRibbon(boxMon, i))
+                list->extraRibbonIds[n++] = i;
+        }
+    }
+    list->numExtraRibbons = n;
+}
+
+static u32 GetCurrentRibbonsPage(void)
+{
+    struct Pokenav_RibbonsSummaryList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_RIBBONS_SUMMARY_LIST);
+    return list->page;
 }
 
 static bool32 TrySelectRibbonUp(struct Pokenav_RibbonsSummaryList *list)
@@ -482,6 +677,10 @@ static void GetMonRibbons(struct Pokenav_RibbonsSummaryList *list)
         list->normalRibbonLastRowStart = 0;
         list->selectedPos = GIFT_RIBBON_START_POS;
     }
+
+    GetMonExtraRibbons(list);
+    if (list->page != RIBBON_PAGE_HOENN)
+        list->selectedPos = 0;
 }
 
 static u32 *GetNormalRibbonIds(u32 *size)
@@ -508,6 +707,8 @@ static u32 GetRibbonId(void)
 {
     struct Pokenav_RibbonsSummaryList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_RIBBONS_SUMMARY_LIST);
     int ribbonPos = list->selectedPos;
+    if (list->page != RIBBON_PAGE_HOENN)
+        return list->extraRibbonIds[ribbonPos];
     if (ribbonPos < FIRST_GIFT_RIBBON)
         return list->ribbonIds[ribbonPos];
     else
@@ -554,6 +755,8 @@ void FreeRibbonsSummaryScreen2(void)
     FreeSpritePaletteByTag(PALTAG_RIBBON_ICONS_3);
     FreeSpritePaletteByTag(PALTAG_RIBBON_ICONS_4);
     FreeSpritePaletteByTag(PALTAG_RIBBON_ICONS_5);
+    FreeSpriteTilesByTag(GFXTAG_RIBBON_ICON_EXTRA);
+    FreeSpritePaletteByTag(PALTAG_RIBBON_ICON_EXTRA);
     FreeSpriteOamMatrix(menu->bigRibbonSprite);
     DestroySprite(menu->bigRibbonSprite);
     FreePokenavSubstruct(POKENAV_SUBSTRUCT_RIBBONS_SUMMARY_MENU);
@@ -583,6 +786,8 @@ static u32 LoopedTask_OpenRibbonsSummaryMenu(s32 state)
         {
             BgDmaFill(1, 0, 0, 1);
             DecompressAndCopyTileDataToVram(1, sRibbonIconsSmall_Gfx, 0, 1, 0);
+            LoadBgTiles(1, sExtraRibbonSmall_Gfx, sizeof(sExtraRibbonSmall_Gfx), EXTRA_SMALL_TILE_BASE);
+            LoadExtraRibbonPagePals(GetCurrentRibbonsPage(), TRUE);
             SetBgTilemapBuffer(1, menu->tilemapBuffers[1]);
             FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 32, 20);
             CopyPaletteIntoBufferUnfaded(sRibbonIcons1_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -689,6 +894,7 @@ static u32 LoopedTask_SwitchRibbonsSummaryMon(s32 state)
         }
         return LT_PAUSE;
     case 2:
+        LoadExtraRibbonPagePals(GetCurrentRibbonsPage(), FALSE);
         DrawAllRibbonsSmall(menu);
         return LT_INC_AND_CONTINUE;
     case 3:
@@ -706,6 +912,26 @@ static u32 LoopedTask_SwitchRibbonsSummaryMon(s32 state)
         return LT_PAUSE;
     case 6:
         if (IsMonSpriteAnimating(menu))
+            return LT_PAUSE;
+    }
+    return LT_FINISH;
+}
+
+static u32 LoopedTask_SwitchRibbonsPage(s32 state)
+{
+    struct Pokenav_RibbonsSummaryMenu *menu = GetSubstructPtr(POKENAV_SUBSTRUCT_RIBBONS_SUMMARY_MENU);
+    switch (state)
+    {
+    case 0:
+        PlaySE(SE_SELECT);
+        DrawAllRibbonsSmall(menu);
+        PrintCurrentMonRibbonCount(menu);
+        return LT_INC_AND_PAUSE;
+    case 1:
+        LoadExtraRibbonPagePals(GetCurrentRibbonsPage(), FALSE);
+        return LT_INC_AND_PAUSE;
+    case 2:
+        if (IsDma3ManagerBusyWithBgCopy())
             return LT_PAUSE;
     }
     return LT_FINISH;
@@ -817,6 +1043,32 @@ static void PrintCurrentMonRibbonCount(struct Pokenav_RibbonsSummaryMenu *menu)
     DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_RibbonsF700);
     FillWindowPixelBuffer(menu->ribbonCountWindowId, PIXEL_FILL(4));
     AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 1, color, TEXT_SKIP_DRAW, gStringVar4);
+
+    // Second line: this page's region and how many of its ribbons the Pokémon has
+    {
+        static const u8 *const sPageNames[RIBBON_PAGE_COUNT] =
+        {
+            [RIBBON_PAGE_HOENN]  = COMPOUND_STRING("HOENN"),
+            [RIBBON_PAGE_SINNOH] = COMPOUND_STRING("SINNOH"),
+            [RIBBON_PAGE_UNOVA]  = COMPOUND_STRING("UNOVA"),
+        };
+        struct Pokenav_RibbonsSummaryList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_RIBBONS_SUMMARY_LIST);
+        struct BoxPokemon *boxMon = GetCurrBoxMon(list);
+        u32 count;
+        u8 *txt;
+
+        if (list->page == RIBBON_PAGE_HOENN)
+            count = list->numNormalRibbons + list->numGiftRibbons;
+        else if (list->page == RIBBON_PAGE_SINNOH)
+            count = CountGen4Ribbons(boxMon);
+        else
+            count = CountUnovaRibbons(boxMon);
+        txt = StringCopy(gStringVar4, sPageNames[list->page]);
+        *(txt++) = CHAR_SPACE;
+        txt = ConvertIntToDecimalStringN(txt, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringCopy(txt, COMPOUND_STRING("  {L_BUTTON}{R_BUTTON}"));
+        AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 17, color, TEXT_SKIP_DRAW, gStringVar4);
+    }
     CopyWindowToVram(menu->ribbonCountWindowId, COPYWIN_GFX);
 }
 
@@ -825,9 +1077,16 @@ static void PrintRibbonNameAndDescription(struct Pokenav_RibbonsSummaryMenu *men
     s32 i;
     u32 ribbonId = GetRibbonId();
     u8 color[] = {TEXT_COLOR_RED, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    u32 page = GetCurrentRibbonsPage();
 
     FillWindowPixelBuffer(menu->ribbonCountWindowId, PIXEL_FILL(4));
-    if (ribbonId < FIRST_GIFT_RIBBON)
+    if (page != RIBBON_PAGE_HOENN)
+    {
+        const u8 *const *description = GetExtraRibbonDescription(page, ribbonId);
+        for (i = 0; i < 2; i++)
+            AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, (i * 16) + 1, color, TEXT_SKIP_DRAW, description[i]);
+    }
+    else if (ribbonId < FIRST_GIFT_RIBBON)
     {
         // Print normal ribbon name/description
         for (i = 0; i < 2; i++)
@@ -1046,6 +1305,15 @@ static void DrawAllRibbonsSmall(struct Pokenav_RibbonsSummaryMenu *menu)
 
     ClearRibbonsSummaryBg();
 
+    if (GetCurrentRibbonsPage() != RIBBON_PAGE_HOENN)
+    {
+        struct Pokenav_RibbonsSummaryList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_RIBBONS_SUMMARY_LIST);
+        for (sRibbonDraw_Current = 0; sRibbonDraw_Current < list->numExtraRibbons; sRibbonDraw_Current++)
+            DrawExtraRibbonSmall(sRibbonDraw_Current, list->page, list->extraRibbonIds[sRibbonDraw_Current]);
+        CopyBgTilemapBufferToVram(1);
+        return;
+    }
+
     ribbonIds = GetNormalRibbonIds(&sRibbonDraw_Total);
     for (sRibbonDraw_Current = 0; sRibbonDraw_Current < sRibbonDraw_Total; sRibbonDraw_Current++)
         DrawRibbonSmall(sRibbonDraw_Current, *(ribbonIds++));
@@ -1132,6 +1400,167 @@ struct
 };
 
 #undef TO_PAL_OFFSET
+
+// The Sinnoh and Unova pages' icons: a generated icon (data/pokenav/ribbon_icons_extra.h), or a
+// Gen III icon in one of its five palettes (0 red, 1 blue, 2 pink, 3 green, 4 yellow) for ribbons
+// we have no icon of: Super Contest ranks look like Gen III's contest ribbons, the Ability
+// ribbons like the Winning/Victory ribbons, and the event ribbons like the gift ribbons.
+#define NO_EXTRA_ICON 0xFF
+
+struct ExtraRibbonIcon
+{
+    u8 extraIcon;
+    u8 gen3Gfx;
+    u8 gen3Pal;
+};
+
+#define EXTRA(name)     {EXTRA_RIBBON_ICON_##name, 0, 0}
+#define GEN3(gfx, pal)  {NO_EXTRA_ICON, RIBBONGFX_##gfx, pal}
+
+static const struct ExtraRibbonIcon sSinnohRibbonIcons[RIBBON_G4_FIRST_CONTEST] =
+{
+    [RIBBON_G4_SINNOH_CHAMPION] = EXTRA(SINNOH_CHAMPION),
+    [RIBBON_G4_ABILITY]         = GEN3(WINNING, 0),
+    [RIBBON_G4_GREAT_ABILITY]   = GEN3(VICTORY, 0),
+    [RIBBON_G4_DOUBLE_ABILITY]  = GEN3(WINNING, 1),
+    [RIBBON_G4_MULTI_ABILITY]   = GEN3(WINNING, 3),
+    [RIBBON_G4_PAIR_ABILITY]    = GEN3(WINNING, 2),
+    [RIBBON_G4_WORLD_ABILITY]   = GEN3(VICTORY, 4),
+    [RIBBON_G4_ALERT]           = EXTRA(ALERT),
+    [RIBBON_G4_SHOCK]           = EXTRA(SHOCK),
+    [RIBBON_G4_DOWNCAST]        = EXTRA(DOWNCAST),
+    [RIBBON_G4_CARELESS]        = EXTRA(CARELESS),
+    [RIBBON_G4_RELAX]           = EXTRA(RELAX),
+    [RIBBON_G4_SNOOZE]          = EXTRA(SNOOZE),
+    [RIBBON_G4_SMILE]           = EXTRA(SMILE),
+    [RIBBON_G4_GORGEOUS]        = EXTRA(GORGEOUS),
+    [RIBBON_G4_ROYAL]           = EXTRA(ROYAL),
+    [RIBBON_G4_GORGEOUS_ROYAL]  = EXTRA(GORGEOUS_ROYAL),
+    [RIBBON_G4_FOOTPRINT]       = EXTRA(FOOTPRINT),
+    [RIBBON_G4_RECORD]          = EXTRA(RECORD),
+    [RIBBON_G4_HISTORY]         = GEN3(GIFT_1, 4),
+    [RIBBON_G4_LEGEND]          = EXTRA(LEGEND),
+    [RIBBON_G4_RED]             = GEN3(GIFT_2, 0),
+    [RIBBON_G4_GREEN]           = GEN3(GIFT_2, 3),
+    [RIBBON_G4_BLUE]            = GEN3(GIFT_2, 1),
+    [RIBBON_G4_FESTIVAL]        = GEN3(GIFT_3, 2),
+    [RIBBON_G4_CARNIVAL]        = GEN3(GIFT_3, 4),
+    [RIBBON_G4_CLASSIC]         = EXTRA(CLASSIC),
+    [RIBBON_G4_PREMIER]         = EXTRA(PREMIER),
+};
+
+#undef EXTRA
+#undef GEN3
+
+// BG palettes for the generated small icons (2-6 are Gen III's, 10 the Pokémon's name)
+static const u8 sExtraRibbonBgPals[EXTRA_RIBBON_SMALL_PALS] = {7, 8, 9, 11, 12, 13, 14};
+
+static struct ExtraRibbonIcon GetExtraRibbonIcon(u32 page, u32 id)
+{
+    struct ExtraRibbonIcon icon = {NO_EXTRA_ICON, 0, 0};
+
+    if (page == RIBBON_PAGE_UNOVA)
+    {
+        icon.extraIcon = EXTRA_RIBBON_ICON_UNOVA_CHAMPION + id;
+    }
+    else if (id >= RIBBON_G4_FIRST_CONTEST)
+    {
+        id -= RIBBON_G4_FIRST_CONTEST;
+        icon.gen3Gfx = RIBBONGFX_CONTEST_NORMAL + id % RIBBON_G4_CONTEST_RANKS;
+        icon.gen3Pal = id / RIBBON_G4_CONTEST_RANKS;
+    }
+    else
+    {
+        icon = sSinnohRibbonIcons[id];
+    }
+    return icon;
+}
+
+static const u8 *const *GetExtraRibbonDescription(u32 page, u32 id)
+{
+    if (page == RIBBON_PAGE_UNOVA)
+        return gUnovaRibbonsInfo[id].description;
+    return gGen4RibbonsInfo[id].description;
+}
+
+static void LoadExtraRibbonPagePals(u32 page, bool32 beforeFadeIn)
+{
+    const u16 (*pals)[16];
+    u32 i;
+
+    if (page == RIBBON_PAGE_SINNOH)
+        pals = sExtraRibbonSmallPals_Sinnoh;
+    else if (page == RIBBON_PAGE_UNOVA)
+        pals = sExtraRibbonSmallPals_Unova;
+    else
+        return;
+
+    for (i = 0; i < EXTRA_RIBBON_SMALL_PALS; i++)
+    {
+        if (beforeFadeIn)
+            CopyPaletteIntoBufferUnfaded(pals[i], BG_PLTT_ID(sExtraRibbonBgPals[i]), PLTT_SIZE_4BPP);
+        else
+            LoadPalette(pals[i], BG_PLTT_ID(sExtraRibbonBgPals[i]), PLTT_SIZE_4BPP);
+    }
+}
+
+static void DrawExtraRibbonSmall(u32 i, u32 page, u32 id)
+{
+    u16 bgData[4];
+    struct ExtraRibbonIcon icon = GetExtraRibbonIcon(page, id);
+
+    if (icon.extraIcon == NO_EXTRA_ICON)
+    {
+        // Gen III icons are drawn as a left half and its mirror
+        u16 palNum = icon.gen3Pal + 2;
+        u16 tileNum = icon.gen3Gfx * 2 + 1;
+        bgData[0] = tileNum | (palNum << 12);
+        bgData[1] = tileNum | (palNum << 12) | 0x400;
+        bgData[2] = (tileNum + 1) | (palNum << 12);
+        bgData[3] = (tileNum + 1) | (palNum << 12) | 0x400;
+    }
+    else
+    {
+        u16 palNum = sExtraRibbonBgPals[sExtraRibbonSmallPalSlot[icon.extraIcon]];
+        u16 tileNum = EXTRA_SMALL_TILE_BASE + icon.extraIcon * 4;
+        bgData[0] = tileNum | (palNum << 12);
+        bgData[1] = (tileNum + 1) | (palNum << 12);
+        bgData[2] = (tileNum + 2) | (palNum << 12);
+        bgData[3] = (tileNum + 3) | (palNum << 12);
+    }
+    CopyToBgTilemapBufferRect(1, bgData, (i % RIBBONS_PER_ROW) * 2 + 11, (i / RIBBONS_PER_ROW) * 2 + 4, 2, 2);
+}
+
+// The zoomed-in icon of a generated ribbon icon is copied into its own 16 tiles and palette
+static void CreateBigExtraRibbonGfx(void)
+{
+    struct SpriteSheet sheet = {sExtraRibbonBig_Gfx[0], sizeof(sExtraRibbonBig_Gfx[0]), GFXTAG_RIBBON_ICON_EXTRA};
+    struct SpritePalette palette = {sExtraRibbonBig_Pal[0], PALTAG_RIBBON_ICON_EXTRA};
+
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+}
+
+static void SetBigExtraRibbonGfx(struct Pokenav_RibbonsSummaryMenu *menu, u32 page, u32 id)
+{
+    struct ExtraRibbonIcon icon = GetExtraRibbonIcon(page, id);
+
+    if (icon.extraIcon == NO_EXTRA_ICON)
+    {
+        menu->bigRibbonSprite->oam.tileNum = icon.gen3Gfx * 16 + GetSpriteTileStartByTag(GFXTAG_RIBBON_ICONS_BIG);
+        menu->bigRibbonSprite->oam.paletteNum = IndexOfSpritePaletteTag(PALTAG_RIBBON_ICONS_1 + icon.gen3Pal);
+    }
+    else
+    {
+        u16 tileStart = GetSpriteTileStartByTag(GFXTAG_RIBBON_ICON_EXTRA);
+        u8 palNum = IndexOfSpritePaletteTag(PALTAG_RIBBON_ICON_EXTRA);
+
+        CpuCopy32(sExtraRibbonBig_Gfx[icon.extraIcon], (void *)(OBJ_VRAM0 + tileStart * TILE_SIZE_4BPP), sizeof(sExtraRibbonBig_Gfx[0]));
+        LoadPalette(sExtraRibbonBig_Pal[icon.extraIcon], OBJ_PLTT_ID(palNum), PLTT_SIZE_4BPP);
+        menu->bigRibbonSprite->oam.tileNum = tileStart;
+        menu->bigRibbonSprite->oam.paletteNum = palNum;
+    }
+}
 
 static void BufferSmallRibbonGfxData(u16 *dst, u32 ribbonId)
 {
@@ -1224,6 +1653,7 @@ static void CreateBigRibbonSprite(struct Pokenav_RibbonsSummaryMenu *menu)
 
     LoadCompressedSpriteSheet(&sSpriteSheet_RibbonIconsBig);
     Pokenav_AllocAndLoadPalettes(sSpritePalettes_RibbonIcons);
+    CreateBigExtraRibbonGfx();
 
     spriteId = CreateSprite(&sSpriteTemplate_RibbonIconBig, 0, 0, 0);
     menu->bigRibbonSprite = &gSprites[spriteId];
@@ -1244,8 +1674,15 @@ static void UpdateAndZoomInSelectedRibbon(struct Pokenav_RibbonsSummaryMenu *men
 
     // Set new selected ribbon's gfx data
     ribbonId = GetRibbonId();
-    menu->bigRibbonSprite->oam.tileNum = (sRibbonGfxData[ribbonId].tileNumOffset * 16) + GetSpriteTileStartByTag(GFXTAG_RIBBON_ICONS_BIG);
-    menu->bigRibbonSprite->oam.paletteNum = IndexOfSpritePaletteTag(sRibbonGfxData[ribbonId].palNumOffset + PALTAG_RIBBON_ICONS_1);
+    if (GetCurrentRibbonsPage() != RIBBON_PAGE_HOENN)
+    {
+        SetBigExtraRibbonGfx(menu, GetCurrentRibbonsPage(), ribbonId);
+    }
+    else
+    {
+        menu->bigRibbonSprite->oam.tileNum = (sRibbonGfxData[ribbonId].tileNumOffset * 16) + GetSpriteTileStartByTag(GFXTAG_RIBBON_ICONS_BIG);
+        menu->bigRibbonSprite->oam.paletteNum = IndexOfSpritePaletteTag(sRibbonGfxData[ribbonId].palNumOffset + PALTAG_RIBBON_ICONS_1);
+    }
 
     // Start zoom in animation
     StartSpriteAffineAnim(menu->bigRibbonSprite, RIBBONANIM_ZOOM_IN);

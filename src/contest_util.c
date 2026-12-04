@@ -37,6 +37,8 @@
 #include "text.h"
 #include "trig.h"
 #include "tv.h"
+#include "regions.h"
+#include "ribbons_gen4.h"
 #include "util.h"
 #include "window.h"
 #include "constants/event_objects.h"
@@ -1924,7 +1926,7 @@ void TryEnterContestMon(void)
 
 u16 HasMonWonThisContestBefore(void)
 {
-    if (GetMonData(&gParties[B_TRAINER_PLAYER][gContestMonPartyIndex], gContestCategoryInfo[gSpecialVar_ContestCategory].ribbon) > gSpecialVar_ContestRank)
+    if (GetMonData(&gParties[B_TRAINER_PLAYER][gContestMonPartyIndex], GetContestRibbonField(gSpecialVar_ContestCategory)) > gSpecialVar_ContestRank)
         return TRUE;
 
     return FALSE;
@@ -1939,6 +1941,14 @@ void GiveMonContestRibbon(void)
 
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gContestMonPartyIndex];
     u8 ribbon = gContestCategoryInfo[gSpecialVar_ContestCategory].ribbon;
+
+    // Pokémon World: Hearthome's contests (Sinnoh) give the Super Contest ribbons
+    if (GetCurrentRegion() == REGION_SINNOH)
+    {
+        if (gSpecialVar_ContestRank <= CONTEST_RANK_MASTER)
+            GiveGen4Ribbon(&mon->box, RIBBON_G4_FIRST_CONTEST + gSpecialVar_ContestCategory * RIBBON_G4_CONTEST_RANKS + gSpecialVar_ContestRank);
+        return;
+    }
 
     ribbonData = GetMonData(mon, ribbon);
     if (ribbonData <= gSpecialVar_ContestRank && ribbonData <= CONTEST_RANK_MASTER)

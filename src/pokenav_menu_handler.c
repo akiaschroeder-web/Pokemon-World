@@ -38,7 +38,8 @@ static const u8 sLastCursorPositions[] =
     [POKENAV_MENU_TYPE_UNLOCK_MC]         = 3,
     [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] = 4,
     [POKENAV_MENU_TYPE_CONDITION]         = 2,
-    [POKENAV_MENU_TYPE_CONDITION_SEARCH]  = 5
+    [POKENAV_MENU_TYPE_CONDITION_SEARCH]  = 5,
+    [POKENAV_MENU_TYPE_UNLOCK_RIBBONS]    = 3,
 };
 
 static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
@@ -63,6 +64,14 @@ static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
         POKENAV_MENUITEM_MATCH_CALL,
         POKENAV_MENUITEM_RIBBONS,
         [4 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    // Pokémon World: a Pokémon can earn Sinnoh or Unova ribbons before Match Call is added
+    [POKENAV_MENU_TYPE_UNLOCK_RIBBONS] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_RIBBONS,
+        [3 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
     },
     [POKENAV_MENU_TYPE_CONDITION] =
     {
@@ -92,6 +101,10 @@ static u8 GetPokenavMainMenuType(void)
 
         if (FlagGet(FLAG_SYS_RIBBON_GET))
             menuType = POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS;
+    }
+    else if (FlagGet(FLAG_SYS_RIBBON_GET))
+    {
+        menuType = POKENAV_MENU_TYPE_UNLOCK_RIBBONS;
     }
 
     return menuType;
@@ -132,7 +145,7 @@ bool32 PokenavCallback_Init_MainMenuCursorOnRibbons(void)
         return FALSE;
 
     menu->menuType = GetPokenavMainMenuType();
-    menu->cursorPos = POKENAV_MENUITEM_RIBBONS;
+    menu->cursorPos = menu->menuType == POKENAV_MENU_TYPE_UNLOCK_RIBBONS ? 2 : POKENAV_MENUITEM_RIBBONS;
     menu->currMenuItem = POKENAV_MENUITEM_RIBBONS;
     SetMenuInputHandler(menu);
     return TRUE;
@@ -175,6 +188,7 @@ static void SetMenuInputHandler(struct Pokenav_Menu *menu)
         // fallthrough
     case POKENAV_MENU_TYPE_UNLOCK_MC:
     case POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS:
+    case POKENAV_MENU_TYPE_UNLOCK_RIBBONS:
         menu->callback = GetMainMenuInputHandler();
         break;
     case POKENAV_MENU_TYPE_CONDITION:

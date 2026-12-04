@@ -7,6 +7,7 @@
 #include "load_save.h"
 #include "overworld.h"
 #include "regions.h"
+#include "ribbons_gen4.h"
 #include "script_pokemon_util.h"
 #include "tv.h"
 #include "constants/heal_locations.h"
@@ -44,6 +45,16 @@ int GameClear(void)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
     else
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
+
+    // Pokémon World: Sinnoh's Hall of Fame gives the Sinnoh Champ Ribbon (Gen IV) instead of
+    // Hoenn's Champion Ribbon; Unova's Champion ribbon comes from beating N or Alder.
+    if (GetCurrentRegion() == REGION_SINNOH || GetCurrentRegion() == REGION_UNOVA)
+    {
+        if (GetCurrentRegion() == REGION_SINNOH)
+            GiveGen4RibbonToParty(RIBBON_G4_SINNOH_CHAMPION);
+        SetMainCallback2(CB2_DoHallOfFameScreen);
+        return 0;
+    }
 
     ribbonGet = FALSE;
 

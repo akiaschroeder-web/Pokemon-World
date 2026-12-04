@@ -623,6 +623,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugSaveTail(void)
 
 #include "battle.h"
 #include "ribbons_unova.h"
+#include "pokenav.h"
 #include "constants/opponents.h"
 // The harness: the custom Unova ribbons on the party. mode 1 gives the lead each one but the
 // Champion Ribbon by hand; mode 2 acts as if N's final battle (trainer 586) was just won; any mode
@@ -638,6 +639,26 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaRibbons(int mode)
     {
         gBattleOutcome = B_OUTCOME_WON;
         TryGiveUnovaChampionRibbon(TRAINER_BW_N_586);
+    }
+    if (mode == 4)   // max friendship, for Dr. Footstep
+    {
+        u32 f = MAX_FRIENDSHIP;
+        SetBoxMonData(box, MON_DATA_FRIENDSHIP, &f);
+        f = GetBoxMonData(box, MON_DATA_SINNOH_RIBBONS) & ~(1u << RIBBON_G4_FOOTPRINT);
+        SetBoxMonData(box, MON_DATA_SINNOH_RIBBONS, &f);
+    }
+    if (mode == 3)   // Super Contest ranks for the ribbon screen's Sinnoh page, then open the Pokénav
+    {
+        GiveGen4Ribbon(box, RIBBON_G4_COOL_MASTER);
+        GiveGen4Ribbon(box, RIBBON_G4_CUTE_GREAT);
+        GiveGen4Ribbon(box, RIBBON_G4_TOUGH);
+        GiveGen4Ribbon(box, RIBBON_G4_ABILITY);
+        GiveGen4Ribbon(box, RIBBON_G4_RED);
+        GiveGen4Ribbon(box, RIBBON_G4_ALERT);
+        GiveGen4Ribbon(box, RIBBON_G4_GORGEOUS);
+        emscripten_log(1, "[urib] ribbon count %d (gen4 %d unova %d)", GetBoxMonData(box, MON_DATA_RIBBON_COUNT),
+            CountGen4Ribbons(box), CountUnovaRibbons(box));
+        SetMainCallback2(CB2_InitPokeNav);
     }
     emscripten_log(1, "[urib] lead bits %x count %d champ %d single %d white %d; party %d; gen4 bits %x count %d; species %d checksumOK %d",
         GetBoxMonData(box, MON_DATA_UNOVA_RIBBONS), CountUnovaRibbons(box),

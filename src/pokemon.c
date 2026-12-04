@@ -39,6 +39,8 @@
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "ribbons_gen4.h"
+#include "ribbons_unova.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -2528,6 +2530,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
 
     if (field > MON_DATA_ENCRYPT_SEPARATOR)
         EncryptBoxMon(boxMon);
+
+    // Pokémon World: the ribbon count includes the Gen IV (Sinnoh) and Unova ribbons. They are
+    // counted here, once the Pokémon is encrypted again, because counting reads its data.
+    if (field == MON_DATA_RIBBON_COUNT
+     && GetBoxMonData(boxMon, MON_DATA_SPECIES) != SPECIES_NONE && !GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+        retVal += CountGen4Ribbons(boxMon) + CountUnovaRibbons(boxMon);
 
     return retVal;
 }

@@ -25,6 +25,7 @@
 #include "task.h"
 #include "text.h"
 #include "tv.h"
+#include "ribbons_gen4.h"
 #include "scanline_effect.h"
 #include "util.h"
 #include "contest_util.h"
@@ -3073,7 +3074,7 @@ u8 GetContestEntryEligibility(struct Pokemon *pkmn)
     if (GetMonData(pkmn, MON_DATA_HP) == 0)
         return CANT_ENTER_CONTEST_FAINTED;
 
-    ribbon = GetMonData(pkmn, MON_DATA_COOL_RIBBON + gSpecialVar_ContestCategory);
+    ribbon = GetMonData(pkmn, GetContestRibbonField(gSpecialVar_ContestCategory));   // Sinnoh's in Hearthome
 
     // Couldn't get this to match any other way.
     // Returns 2, 1, or 0 respectively if ribbon's rank is above, equal, or below
