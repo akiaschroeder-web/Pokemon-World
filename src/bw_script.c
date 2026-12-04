@@ -51,6 +51,7 @@
 #include "pokeball.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "ribbons_unova.h"
 #include "pokerus.h"
 #include "pokedex.h"
 #include "map_name_popup.h"

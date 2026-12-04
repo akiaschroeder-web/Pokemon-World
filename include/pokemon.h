@@ -133,6 +133,7 @@ enum MonData {
     MON_DATA_SUPER_SMART_RIBBON,
     MON_DATA_SUPER_TOUGH_RIBBON,
     MON_DATA_SINNOH_RIBBONS,
+    MON_DATA_UNOVA_RIBBONS,   // Pokémon World: the custom Unova ribbons, a bit each (ribbons_unova.h)
 };
 
 #define BLOCK_AI_DYNAMAX 15 // Used as dynamax level value by the AI to indicate this mon shouldn't dynamax
@@ -151,7 +152,7 @@ struct PokemonSubstruct0
     u8 friendship;
     u16 pokeball:6; // 63 balls.
     u16 nickname12:8; // 12th character of nickname.
-    u16 unused_0A:2;
+    u16 unovaRibbons2:2;   // Pokémon World: Unova ribbons 4-5 (see ribbons_unova.c)
 };
 
 struct PokemonSubstruct1
@@ -162,7 +163,8 @@ struct PokemonSubstruct1
     u16 evolutionTracker2:5;
     enum Move move3:11; // 2047 moves.
     u16 superSmartRibbon:3;   // Pokémon World: Gen IV Super Contest (highest rank)
-    u16 unused_04:2;
+    u16 unovaRibbons3:1;      // Pokémon World: Unova ribbon 6 (see ribbons_unova.c)
+    u16 unused_04:1;
     enum Move move4:11; // 2047 moves.
     u16 superToughRibbon:3;   // Pokémon World: Gen IV Super Contest (highest rank)
     u16 hyperTrainedHP:1;
@@ -296,7 +298,7 @@ struct BoxPokemon
     // (bit n = RIBBON_G4_SINNOH_CHAMPION + n, up to RIBBON_G4_PREMIER). Outside the
     // encrypted part, like the nickname and OT name.
     u32 sinnohRibbons:28;
-    u32 unusedRibbons:4;
+    u32 unovaRibbons:4;   // Pokémon World: Unova ribbons 0-3 (the rest are in substructs 0 and 1)
 };
 
 struct Pokemon

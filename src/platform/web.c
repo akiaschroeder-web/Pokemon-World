@@ -620,3 +620,29 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugSaveTail(void)
         gPokemonStoragePtr->boxNames[0][3], gPokemonStoragePtr->boxWallpapers[1], gPokemonStoragePtr->currentBox,
         flags, vars, gPlayerPartyCount, GetMoney(&gSaveBlock1Ptr->money));
 }
+
+#include "battle.h"
+#include "ribbons_unova.h"
+#include "constants/opponents.h"
+// The harness: the custom Unova ribbons on the party. mode 1 gives the lead each one but the
+// Champion Ribbon by hand; mode 2 acts as if N's final battle (trainer 586) was just won; any mode
+// logs them.
+EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaRibbons(int mode)
+{
+    struct BoxPokemon *box = &gPlayerParty[0].box;
+    u32 i;
+    if (mode == 1)
+        for (i = RIBBON_UNOVA_SUBWAY_SINGLE; i < RIBBON_UNOVA_COUNT; i++)
+            GiveUnovaRibbon(box, i);
+    if (mode == 2)
+    {
+        gBattleOutcome = B_OUTCOME_WON;
+        TryGiveUnovaChampionRibbon(TRAINER_BW_N_586);
+    }
+    emscripten_log(1, "[urib] lead bits %x count %d champ %d single %d white %d; party %d; gen4 bits %x count %d; species %d checksumOK %d",
+        GetBoxMonData(box, MON_DATA_UNOVA_RIBBONS), CountUnovaRibbons(box),
+        HasUnovaRibbon(box, RIBBON_UNOVA_CHAMPION), HasUnovaRibbon(box, RIBBON_UNOVA_SUBWAY_SINGLE),
+        HasUnovaRibbon(box, RIBBON_UNOVA_WHITE), gPlayerPartyCount,
+        GetBoxMonData(box, MON_DATA_SINNOH_RIBBONS), CountGen4Ribbons(box),
+        GetBoxMonData(box, MON_DATA_SPECIES), !GetBoxMonData(box, MON_DATA_SANITY_IS_BAD_EGG));
+}

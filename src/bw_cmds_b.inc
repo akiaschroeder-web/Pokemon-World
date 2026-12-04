@@ -3265,7 +3265,17 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
                 if (sub == 0x0E)
                     r = bit == 11 ? 1 : BwSubwayBit(bit, 0);
                 else if (bit != 11)
+                {
                     BwSubwayBit(bit, 1);
+                    // Pokémon World: a Super Train beaten gives its Subway ribbon (ribbons_unova.c).
+                    // unverified: the ride's members aren't kept here (sBwSubway.slot), so the party has it.
+                    if (a == 5)
+                        GiveUnovaRibbonToParty(RIBBON_UNOVA_SUBWAY_SINGLE);
+                    else if (a == 6)
+                        GiveUnovaRibbonToParty(RIBBON_UNOVA_SUBWAY_DOUBLE);
+                    else if (a == 7 || a == 8)
+                        GiveUnovaRibbonToParty(RIBBON_UNOVA_SUBWAY_MULTI);
+                }
                 break;
             }
             case SUBWAY_SUB(0x10): r = BwSubwayBit(10, 0); break;
@@ -3298,6 +3308,8 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
                 {
                     sBwSubwayRec.rank++;
                     r = 1;
+                    if (sBwSubwayRec.rank == 10)   // Pokémon World: the Wi-Fi Train's top rank (ribbons_unova.c)
+                        GiveUnovaRibbonToParty(RIBBON_UNOVA_SUBWAY_WIFI);
                 }
                 break;
             case SUBWAY_SUB(0x1D): r = 0; break;   // 0x021ca164(4): rank down after enough losses (+2 count, table 0x021dacd0):

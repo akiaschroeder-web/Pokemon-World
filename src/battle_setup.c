@@ -59,6 +59,7 @@
 #include "constants/game_stat.h"
 #include "constants/items.h"
 #include "constants/songs.h"
+#include "ribbons_unova.h"
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
@@ -1640,6 +1641,7 @@ static void HandleBattleVariantEndParty(void)
 static void CB2_EndTrainerBattle(void)
 {
     HandleBattleVariantEndParty();
+    TryGiveUnovaChampionRibbon(TRAINER_BATTLE_PARAM.opponentA);   // Pokémon World (ribbons_unova.c)
 
     gIsDebugBattle = FALSE;
     if (FollowerNPCIsBattlePartner())

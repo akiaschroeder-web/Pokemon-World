@@ -2450,6 +2450,11 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_SINNOH_RIBBONS:
             retVal = boxMon->sinnohRibbons;
             break;
+        case MON_DATA_UNOVA_RIBBONS:   // Pokémon World: 7 bits from three places
+            retVal = boxMon->unovaRibbons
+                   | (GetSubstruct0(boxMon)->unovaRibbons2 << 4)
+                   | (GetSubstruct1(boxMon)->unovaRibbons3 << 6);
+            break;
         default:
             break;
         }
@@ -2907,6 +2912,15 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         case MON_DATA_SINNOH_RIBBONS:
             SET32(boxMon->sinnohRibbons);
             break;
+        case MON_DATA_UNOVA_RIBBONS:
+        {
+            u32 bits;
+            SET32(bits);
+            boxMon->unovaRibbons = bits & 15;
+            GetSubstruct0(boxMon)->unovaRibbons2 = (bits >> 4) & 3;
+            GetSubstruct1(boxMon)->unovaRibbons3 = (bits >> 6) & 1;
+            break;
+        }
         default:
             break;
         }
