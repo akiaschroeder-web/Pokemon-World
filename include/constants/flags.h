@@ -1705,6 +1705,22 @@
 #define FLAG_UNOVA_BADGE08_GET                      (PW_FLAGS_START + 0x3F) // Legend
 // Got a starter from Prof. Elm. FLAG_SYS_POKEMON_GET is shared by all regions (any starter).
 #define FLAG_JOHTO_GOT_STARTER                      (PW_FLAGS_START + 0x40)
+// Unova's Fly destinations, set on entering the place (SetVisitedFlagForFly, src/region_map.c)
+#define FLAG_UNOVA_VISITED_NUVEMA_TOWN                    (PW_FLAGS_START + 0x41)
+#define FLAG_UNOVA_VISITED_ACCUMULA_TOWN                  (PW_FLAGS_START + 0x42)
+#define FLAG_UNOVA_VISITED_STRIATON_CITY                  (PW_FLAGS_START + 0x43)
+#define FLAG_UNOVA_VISITED_NACRENE_CITY                   (PW_FLAGS_START + 0x44)
+#define FLAG_UNOVA_VISITED_CASTELIA_CITY                  (PW_FLAGS_START + 0x45)
+#define FLAG_UNOVA_VISITED_NIMBASA_CITY                   (PW_FLAGS_START + 0x46)
+#define FLAG_UNOVA_VISITED_DRIFTVEIL_CITY                 (PW_FLAGS_START + 0x47)
+#define FLAG_UNOVA_VISITED_MISTRALTON_CITY                (PW_FLAGS_START + 0x48)
+#define FLAG_UNOVA_VISITED_ICIRRUS_CITY                   (PW_FLAGS_START + 0x49)
+#define FLAG_UNOVA_VISITED_OPELUCID_CITY                  (PW_FLAGS_START + 0x4A)
+#define FLAG_UNOVA_VISITED_POKEMON_LEAGUE                 (PW_FLAGS_START + 0x4B)
+#define FLAG_UNOVA_VISITED_LACUNOSA_TOWN                  (PW_FLAGS_START + 0x4C)
+#define FLAG_UNOVA_VISITED_UNDELLA_TOWN                   (PW_FLAGS_START + 0x4D)
+#define FLAG_UNOVA_VISITED_BLACK_CITY                     (PW_FLAGS_START + 0x4E)
+#define FLAG_UNOVA_VISITED_ANVILLE_TOWN                   (PW_FLAGS_START + 0x4F)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

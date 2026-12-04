@@ -911,6 +911,26 @@
       "respawn_npc": "5",
       "respawn_x": 7,
       "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA_POKEMON_LEAGUE",
+      "map": "MAP_UNOVA_POKEMON_LEAGUE_Z137",
+      "x": 32,
+      "y": 50,
+      "respawn_map": "MAP_UNOVA_POKEMON_LEAGUE_Z146",
+      "respawn_npc": "3",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA_ANVILLE_TOWN",
+      "map": "MAP_UNOVA_ANVILLE_TOWN_Z418",
+      "x": 40,
+      "y": 39,
+      "respawn_map": "MAP_UNOVA_ANVILLE_TOWN_Z418",
+      "respawn_npc": "0",
+      "respawn_x": 40,
+      "respawn_y": 39
     }
   ]
 }

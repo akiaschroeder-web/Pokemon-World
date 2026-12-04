@@ -1,6 +1,11 @@
 """Pokémon World: Unova's heal locations (one per Pokémon Center, plus Nuvema Town's house) and the
 debug menu's Unova warp list, from the converted maps in data/maps.
 
+Also two Fly destinations without a Pokémon Center door (Pokémon World): the Pokémon League (its
+plaza at the top of the stairs, as its Center's door isn't converted yet; a whiteout there respawns
+at the League Center's nurse) and Anville Town (in front of the house by the station). They come
+last so the other heal locations keep their numbers, which saves hold.
+
 A Pokémon Center is a Unova map with BW's Pokémon Center building (map matrix 13 in
 src/data/unova_zones.h). Its heal location is the square in front of its door outside (the
 outside end of the Center's exit warp, one step south); after a whiteout the player respawns in
@@ -21,7 +26,7 @@ NURSE_GFX = 'OBJ_EVENT_GFX_UNOVA_OBJ78'
 # BW's story order (Black: Black City, not White Forest)
 ORDER = ['NUVEMA_TOWN', 'ACCUMULA_TOWN', 'STRIATON_CITY', 'NACRENE_CITY', 'CASTELIA_CITY', 'NIMBASA_CITY',
          'DRIFTVEIL_CITY', 'MISTRALTON_CITY', 'ICIRRUS_CITY', 'OPELUCID_CITY', 'LACUNOSA_TOWN', 'UNDELLA_TOWN',
-         'BLACK_CITY']
+         'BLACK_CITY', 'POKEMON_LEAGUE', 'ANVILLE_TOWN']
 
 
 def town_of(map_const):
@@ -66,6 +71,13 @@ def main():
             ('x', door['x']), ('y', door['y'] + 1),
             ('respawn_map', pc), ('respawn_npc', str(nurse + 1)),
             ('respawn_x', n['x']), ('respawn_y', n['y'] + 2)])
+
+    heals['POKEMON_LEAGUE'] = OrderedDict([
+        ('id', 'HEAL_LOCATION_UNOVA_POKEMON_LEAGUE'), ('map', 'MAP_UNOVA_POKEMON_LEAGUE_Z137'), ('x', 32), ('y', 50),
+        ('respawn_map', 'MAP_UNOVA_POKEMON_LEAGUE_Z146'), ('respawn_npc', '3'), ('respawn_x', 7), ('respawn_y', 12)])
+    heals['ANVILLE_TOWN'] = OrderedDict([
+        ('id', 'HEAL_LOCATION_UNOVA_ANVILLE_TOWN'), ('map', 'MAP_UNOVA_ANVILLE_TOWN_Z418'), ('x', 40), ('y', 39),
+        ('respawn_map', 'MAP_UNOVA_ANVILLE_TOWN_Z418'), ('respawn_npc', '0'), ('respawn_x', 40), ('respawn_y', 39)])
 
     hj = json.load(open('src/data/heal_locations.json'), object_pairs_hook=OrderedDict)
     hj['heal_locations'] = [h for h in hj['heal_locations']

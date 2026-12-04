@@ -14,5 +14,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpUnova[] =
     { COMPOUND_STRING("Lacunosa Town"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_LACUNOSA_TOWN) },
     { COMPOUND_STRING("Undella Town"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_UNDELLA_TOWN) },
     { COMPOUND_STRING("Black City"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_BLACK_CITY) },
+    { COMPOUND_STRING("Pokemon League"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_POKEMON_LEAGUE) },
+    { COMPOUND_STRING("Anville Town"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_UNOVA_ANVILLE_TOWN) },
     { NULL }
 };

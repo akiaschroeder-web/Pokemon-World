@@ -673,6 +673,8 @@ static const u8 sMapHealLocations[][3] =
 //  - Johto: Heart & Soul's FLAG_VISITED_* (its map scripts) and heal locations.
 //  - Sinnoh: FLAG_SINNOH_VISITED_*, set on entering the place (SetSinnohVisitedFlag below), as the
 //    Sinnoh port's maps don't set any.
+//  - Unova: FLAG_UNOVA_VISITED_*, the same way. Its towns and the Pokémon League land at their heal
+//    locations (tools/pokemon_world/bw/heal.py).
 // Flying only goes to places on the map shown: no Fly between regions.
 struct FlyLocation
 {
@@ -754,6 +756,21 @@ static const struct FlyLocation sFlyLocations[] =
     FLY_LOCATION(SINNOH, FIGHT_AREA, FLAG_SINNOH_VISITED_FIGHT_AREA, 0, FIGHT_AREA),
     FLY_LOCATION(SINNOH, SURVIVAL_AREA, FLAG_SINNOH_VISITED_SURVIVAL_AREA, 0, SURVIVAL_AREA),
     FLY_LOCATION(SINNOH, RESORT_AREA, FLAG_SINNOH_VISITED_RESORT_AREA, 0, RESORT_AREA),
+    FLY_LOCATION(UNOVA, UNOVA_NUVEMA_TOWN, FLAG_UNOVA_VISITED_NUVEMA_TOWN, 0, NUVEMA_TOWN),
+    FLY_LOCATION(UNOVA, UNOVA_ACCUMULA_TOWN, FLAG_UNOVA_VISITED_ACCUMULA_TOWN, 0, UNOVA_ACCUMULA_TOWN),
+    FLY_LOCATION(UNOVA, UNOVA_STRIATON_CITY, FLAG_UNOVA_VISITED_STRIATON_CITY, 0, UNOVA_STRIATON_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_NACRENE_CITY, FLAG_UNOVA_VISITED_NACRENE_CITY, 0, UNOVA_NACRENE_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_CASTELIA_CITY, FLAG_UNOVA_VISITED_CASTELIA_CITY, 0, UNOVA_CASTELIA_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_NIMBASA_CITY, FLAG_UNOVA_VISITED_NIMBASA_CITY, 0, UNOVA_NIMBASA_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_DRIFTVEIL_CITY, FLAG_UNOVA_VISITED_DRIFTVEIL_CITY, 0, UNOVA_DRIFTVEIL_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_MISTRALTON_CITY, FLAG_UNOVA_VISITED_MISTRALTON_CITY, 0, UNOVA_MISTRALTON_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_ICIRRUS_CITY, FLAG_UNOVA_VISITED_ICIRRUS_CITY, 0, UNOVA_ICIRRUS_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_OPELUCID_CITY, FLAG_UNOVA_VISITED_OPELUCID_CITY, 0, UNOVA_OPELUCID_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_POKEMON_LEAGUE, FLAG_UNOVA_VISITED_POKEMON_LEAGUE, 0, UNOVA_POKEMON_LEAGUE),
+    FLY_LOCATION(UNOVA, UNOVA_LACUNOSA_TOWN, FLAG_UNOVA_VISITED_LACUNOSA_TOWN, 0, UNOVA_LACUNOSA_TOWN),
+    FLY_LOCATION(UNOVA, UNOVA_UNDELLA_TOWN, FLAG_UNOVA_VISITED_UNDELLA_TOWN, 0, UNOVA_UNDELLA_TOWN),
+    FLY_LOCATION(UNOVA, UNOVA_BLACK_CITY, FLAG_UNOVA_VISITED_BLACK_CITY, 0, UNOVA_BLACK_CITY),
+    FLY_LOCATION(UNOVA, UNOVA_ANVILLE_TOWN, FLAG_UNOVA_VISITED_ANVILLE_TOWN, 0, UNOVA_ANVILLE_TOWN),
 };
 
 #undef FLY_LOCATION
@@ -775,15 +792,23 @@ static bool32 IsFlyLocationVisited(const struct FlyLocation *flyLocation)
     return FlagGet(flyLocation->flag) || (flyLocation->flag2 != 0 && FlagGet(flyLocation->flag2));
 }
 
-// Sinnoh's towns set no flags of their own, so entering one sets its fly flag.
+// Sinnoh's and Unova's towns set no flags of their own, so entering one sets its fly flag.
 // Called whenever a map is entered (src/overworld.c).
 void SetSinnohVisitedFlag(void)
 {
     const struct FlyLocation *flyLocation;
 
-    if (GetRegionForSectionId(gMapHeader.regionMapSectionId) != REGION_SINNOH)
+    switch (GetRegionForSectionId(gMapHeader.regionMapSectionId))
+    {
+    case REGION_SINNOH:
+        flyLocation = GetFlyLocation(gMapHeader.regionMapSectionId, REGION_MAP_SINNOH);
+        break;
+    case REGION_UNOVA:
+        flyLocation = GetFlyLocation(gMapHeader.regionMapSectionId, REGION_MAP_UNOVA);
+        break;
+    default:
         return;
-    flyLocation = GetFlyLocation(gMapHeader.regionMapSectionId, REGION_MAP_SINNOH);
+    }
     if (flyLocation != NULL)
         FlagSet(flyLocation->flag);
 }
