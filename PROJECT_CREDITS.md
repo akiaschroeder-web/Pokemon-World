@@ -77,9 +77,15 @@ renderer) come from this port, adapted for pokeemerald-expansion. So does the so
 sequencer and PCM mixer, and the Game Boy sound channels). They build on earlier
 portable work by the pret community (the BIOS code is based on VBA-M).
 
+### Later-generation ribbons, marks and badges (for later use)
+`graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
+(Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Not
+in the game yet; see `graphics/modern/README.md`.
+
 ## In-game credits
 The credits roll (`src/data/credits.h`, the `PAGE_PW_*` pages before Emerald's own credits) lists the
 projects above and the people they credit. Update both together.
 
 ## Original Work
+- The custom Unova ribbons (Unova Champion, the four Subway Master ribbons, Black and White Ribbons): designed by the owner (`graphics/ribbons/unova/art/`); the 32x32 icons are pixel versions of them in the style of the game's ribbon icons
 - <YOUR TEAM HERE>
