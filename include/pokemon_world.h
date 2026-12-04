@@ -47,7 +47,12 @@ enum PwDesign PW_GetRivalDesign(void);
 struct ObjectEventGraphicsInfo;
 const struct ObjectEventGraphicsInfo *PW_SubstituteGraphicsInfo(u16 graphicsId, const struct ObjectEventGraphicsInfo *info);
 enum TrainerPicID PW_GetPlayerTrainerPic(enum TrainerPicID fallback);
-enum TrainerPicID PW_SubstituteOpponentTrainerPic(enum TrainerClassID trainerClass, enum TrainerPicID pic);
+
+// The rival chosen at the start (for a world-travelling rival later). Each region's story keeps
+// its own rival: Kanto's, Johto's Silver, Hoenn's May/Brendan, Sinnoh's Barry, Unova's Cheren/Bianca.
+const struct ObjectEventGraphicsInfo *PW_GetWorldRivalGraphicsInfo(void);
+enum TrainerPicID PW_GetWorldRivalTrainerPic(enum TrainerPicID fallback);
+const u8 *PW_GetWorldRivalName(void); // NULL if none was chosen
 
 // Badges: each region keeps its own 8.
 #define PW_BADGES_PER_REGION 8

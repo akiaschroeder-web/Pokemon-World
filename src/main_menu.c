@@ -1834,7 +1834,8 @@ static void Task_PwSetup_HandleInput(u8 taskId)
     // All chosen.
     PW_SetPendingChoices(sPwSetup.region, sPwSetup.player, sPwSetup.rival);
     gSaveBlock2Ptr->playerGender = gPwDesigns[sPwSetup.player].gender;
-    StringCopy_PlayerName(gSaveBlock1Ptr->rivalName, gPwDesigns[sPwSetup.rival].name);
+    // Each region keeps its own rival; Sinnoh's Barry is named in Rowan's intro (BARRY if not).
+    gSaveBlock1Ptr->rivalName[0] = EOS;
     NewGameBirchSpeech_ClearWindow(0);
     ClearDialogWindowAndFrame(0, TRUE);
     if (sPwSetup.region == REGION_SINNOH)

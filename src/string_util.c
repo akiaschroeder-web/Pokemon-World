@@ -3,6 +3,9 @@
 #include "text.h"
 #include "strings.h"
 #include "union_room_chat.h"
+#include "fieldmap.h"
+#include "pokemon_world.h"
+#include "regions.h"
 
 EWRAM_DATA u8 gStringVar1[0x100] = {0};
 EWRAM_DATA u8 gStringVar2[0x100] = {0};
@@ -481,8 +484,32 @@ static bool32 IsRivalNameValid(void)
     return FALSE;
 }
 
+// Pokémon World: each region has its own rival, and {RIVAL} is the one of the region the
+// player is in. Hoenn: May or Brendan (whoever the player isn't, as in Emerald). Kanto: Blue.
+// Sinnoh (and the new game intros): Barry, named in Rowan's intro. Johto's Silver has
+// {JOHTO_RIVAL}; Unova's Cheren and Bianca are named in their text.
 static const u8 *ExpandPlaceholder_RivalName(void)
 {
+    static const u8 sText_Blue[] = _("BLUE");
+    const u8 *worldRivalName = PW_GetWorldRivalName();
+
+    if (gMapHeader.mapLayout != NULL) // not in a new game intro
+    {
+        switch (GetCurrentRegion())
+        {
+        case REGION_HOENN:
+            return gSaveBlock2Ptr->playerGender == MALE ? gText_ExpandedPlaceholder_May : gText_ExpandedPlaceholder_Brendan;
+        case REGION_KANTO:
+            return sText_Blue;
+        default:
+            break;
+        }
+    }
+
+    // Saves from when the chosen rival stood in for every region's rival hold its name here.
+    if (worldRivalName != NULL && PW_GetRivalDesign() != PW_DESIGN_BARRY
+     && !StringCompare(gSaveBlock1Ptr->rivalName, worldRivalName))
+        gSaveBlock1Ptr->rivalName[0] = EOS;
     if (!IS_FRLG && !IsRivalNameValid())
         StringCopy(gSaveBlock1Ptr->rivalName, gText_ExpandedPlaceholder_Barry);
     if (gSaveBlock1Ptr->rivalName[0] != EOS)

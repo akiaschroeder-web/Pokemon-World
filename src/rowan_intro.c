@@ -1225,11 +1225,7 @@ static void Task_RowanIntro(u8 taskId)
         if (IsMessageDone())
         {
             StartSpriteFade(1 << SLOT_A, FALSE, 1);
-            // Pokémon World: the rival was already chosen (and named) in the new game setup.
-            if (PW_GetRivalDesign() != PW_DESIGN_NONE)
-                sRI.state = RI_RIVAL_FADE_OUT;
-            else
-                sRI.state = RI_RIVAL_FADE_IN;
+            sRI.state = RI_RIVAL_FADE_IN;
             sRI.subState = 0;
         }
         break;

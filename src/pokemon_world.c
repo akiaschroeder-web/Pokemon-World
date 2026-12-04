@@ -225,7 +225,7 @@ static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW
     [PW_DESIGN_ROSA]    = RIVAL_SET(gObjectEventGraphicsInfo_RivalPwRosa),
 };
 
-enum { ROLE_NONE, ROLE_PLAYER, ROLE_RIVAL };
+enum { ROLE_NONE, ROLE_PLAYER };
 
 static u32 GetRoleAndState(u16 graphicsId, u32 *state)
 {
@@ -241,13 +241,8 @@ static u32 GetRoleAndState(u16 graphicsId, u32 *state)
     case OBJ_EVENT_GFX_BRENDAN_FISHING:    case OBJ_EVENT_GFX_MAY_FISHING:    *state = PW_STATE_FISHING;    return ROLE_PLAYER;
     case OBJ_EVENT_GFX_BRENDAN_WATERING:   case OBJ_EVENT_GFX_MAY_WATERING:   *state = PW_STATE_WATERING;   return ROLE_PLAYER;
     case OBJ_EVENT_GFX_BRENDAN_DECORATING: case OBJ_EVENT_GFX_MAY_DECORATING: *state = PW_STATE_DECORATING; return ROLE_PLAYER;
-    // The rival: Hoenn's May/Brendan and Sinnoh's Barry.
-    case OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL:     case OBJ_EVENT_GFX_RIVAL_MAY_NORMAL:     *state = PW_STATE_NORMAL;     return ROLE_RIVAL;
-    case OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE:  case OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE:  *state = PW_STATE_MACH_BIKE;  return ROLE_RIVAL;
-    case OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE:  case OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE:  *state = PW_STATE_ACRO_BIKE;  return ROLE_RIVAL;
-    case OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING:    case OBJ_EVENT_GFX_RIVAL_MAY_SURFING:    *state = PW_STATE_SURFING;    return ROLE_RIVAL;
-    case OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE: case OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE: *state = PW_STATE_FIELD_MOVE; return ROLE_RIVAL;
-    case OBJ_EVENT_GFX_SINNOH_BARRY: *state = PW_STATE_NORMAL; return ROLE_RIVAL;
+    // Each region's own rival (Hoenn's May/Brendan, Sinnoh's Barry, ...) keeps its own sprites:
+    // the rival chosen at the start is kept for a rival who travels the world (PW_GetWorldRival*).
     default:
         return ROLE_NONE;
     }
@@ -263,9 +258,6 @@ const struct ObjectEventGraphicsInfo *PW_SubstituteGraphicsInfo(u16 graphicsId, 
     case ROLE_PLAYER:
         swapped = sPlayerGfx[PW_GetPlayerDesign()][state];
         break;
-    case ROLE_RIVAL:
-        swapped = sRivalGfx[PW_GetRivalDesign()][state];
-        break;
     }
     return swapped != NULL ? swapped : info;
 }
@@ -278,16 +270,23 @@ enum TrainerPicID PW_GetPlayerTrainerPic(enum TrainerPicID fallback)
     return design != PW_DESIGN_NONE ? gPwDesigns[design].trainerPic : fallback;
 }
 
-enum TrainerPicID PW_SubstituteOpponentTrainerPic(enum TrainerClassID trainerClass, enum TrainerPicID pic)
+// The rival chosen at the start of a new game, for the world-travelling rival to come.
+// Each region's story uses its own rival; nothing uses these yet.
+const struct ObjectEventGraphicsInfo *PW_GetWorldRivalGraphicsInfo(void)
+{
+    return sRivalGfx[PW_GetRivalDesign()][PW_STATE_NORMAL];
+}
+
+enum TrainerPicID PW_GetWorldRivalTrainerPic(enum TrainerPicID fallback)
 {
     enum PwDesign design = PW_GetRivalDesign();
+    return design != PW_DESIGN_NONE ? gPwDesigns[design].trainerPic : fallback;
+}
 
-    if (design == PW_DESIGN_NONE)
-        return pic;
-    if ((trainerClass == TRAINER_CLASS_RIVAL && (pic == TRAINER_PIC_BRENDAN || pic == TRAINER_PIC_MAY))
-     || pic == TRAINER_PIC_SINNOH_BARRY)
-        return gPwDesigns[design].trainerPic;
-    return pic;
+const u8 *PW_GetWorldRivalName(void)
+{
+    enum PwDesign design = PW_GetRivalDesign();
+    return design != PW_DESIGN_NONE ? gPwDesigns[design].name : NULL;
 }
 
 // ---------------------------------------------------------------- badges

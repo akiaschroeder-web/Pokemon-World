@@ -702,3 +702,59 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugTownMaps(int mode)
         FieldInitRegionMap(CB2_ReturnToField);
     }
 }
+
+// Each region's own rival: logs what {RIVAL}, the rival sprites and the rival trainers become in
+// each region, with the start-of-game rival set to `design` (and its name left in rivalName, as
+// saves from before kept it).
+#include "pokemon_world.h"
+#include "regions.h"
+#include "string_util.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "constants/event_objects.h"
+#include "constants/characters.h"
+#include "data.h"
+static const char *Web_AsciiOf(const u8 *str)
+{
+    static char out[4][32];
+    static u32 which;
+    char *o = out[which++ & 3];
+    u32 i;
+    for (i = 0; i < 31 && str[i] != EOS; i++)
+    {
+        u8 c = str[i];
+        o[i] = (c >= CHAR_A && c <= CHAR_Z) ? 'A' + c - CHAR_A : (c >= CHAR_a && c <= CHAR_z) ? 'a' + c - CHAR_a : (c >= CHAR_0 && c <= CHAR_9) ? '0' + c - CHAR_0 : '?';
+    }
+    o[i] = 0;
+    return o;
+}
+
+EMSCRIPTEN_KEEPALIVE void Web_DebugRival(int design)
+{
+    static const u16 mapsecs[] = {MAPSEC_LITTLEROOT_TOWN, KANTO_MAPSEC_START, JOHTO_MAPSEC_START, MAPSEC_TWINLEAF_TOWN, UNOVA_MAPSEC_START};
+    static const u8 sRival[] = _("{RIVAL}");
+    u16 saved = gMapHeader.regionMapSectionId;
+    u8 buf[64];
+    u32 i;
+    const void *may, *barry;
+
+    VarSet(VAR_PW_RIVAL_DESIGN, 0);
+    may = GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_RIVAL_MAY_NORMAL);
+    barry = GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_SINNOH_BARRY);
+    VarSet(VAR_PW_RIVAL_DESIGN, design);
+    if (design != 0)
+        StringCopy_PlayerName(gSaveBlock1Ptr->rivalName, gPwDesigns[design].name);
+    for (i = 0; i < ARRAY_COUNT(mapsecs); i++)
+    {
+        gMapHeader.regionMapSectionId = mapsecs[i];
+        StringExpandPlaceholders(buf, sRival);
+        emscripten_log(1, "[rival] region %d: {RIVAL} = %s", GetCurrentRegion(), Web_AsciiOf(buf));
+    }
+    gMapHeader.regionMapSectionId = saved;
+    emscripten_log(1, "[rival] May sprite kept %d, Barry sprite kept %d",
+        GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_RIVAL_MAY_NORMAL) == may,
+        GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_SINNOH_BARRY) == barry);
+    emscripten_log(1, "[rival] Hoenn May trainer: name %s pic %d (May %d)",
+        Web_AsciiOf(GetTrainerNameFromId(TRAINER_MAY_ROUTE_103_MUDKIP)), GetTrainerPicFromId(TRAINER_MAY_ROUTE_103_MUDKIP), TRAINER_PIC_MAY);
+    emscripten_log(1, "[rival] world rival: name %s pic %d", PW_GetWorldRivalName() ? Web_AsciiOf(PW_GetWorldRivalName()) : "-", PW_GetWorldRivalTrainerPic(0));
+}

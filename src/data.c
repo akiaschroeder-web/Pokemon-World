@@ -248,16 +248,10 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 
 #include "data/text/follower_messages.h"
 
-// Pokémon World: Hoenn's rival trainers are named MAY/BRENDAN in the trainer data;
-// in battle they use the name the player gave the rival.
 const u8 *GetTrainerNameFromId(u16 trainerId)
 {
     const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
 
-    if (trainer->trainerClass == TRAINER_CLASS_RIVAL
-     && (!StringCompare(trainer->trainerName, gText_ExpandedPlaceholder_May)
-      || !StringCompare(trainer->trainerName, gText_ExpandedPlaceholder_Brendan)))
-        return GetRivalName();
     // Pokémon World: Johto's rival (Heart & Soul's trainers named SILVER) uses the name the
     // player gave him in Elm's lab.
     if (trainerId >= JOHTO_TRAINERS_START && trainerId < JOHTO_TRAINERS_START + JOHTO_TRAINERS_COUNT
@@ -270,5 +264,5 @@ const u8 *GetTrainerNameFromId(u16 trainerId)
 enum TrainerPicID GetTrainerPicFromId(u16 trainerId)
 {
     const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
-    return PW_SubstituteOpponentTrainerPic(trainer->trainerClass, trainer->trainerPic);
+    return trainer->trainerPic;
 }
