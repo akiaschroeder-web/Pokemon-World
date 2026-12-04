@@ -8,12 +8,14 @@ Sources (the owner's sheets, at GBA pixel size):
       fishing frames (48-wide cells, y=192..350) and the 80x80 back frames along the bottom (y=352).
   graphics/object_events/pics/people/oras_brendan/source.png
       Brendan's walking sheet (4x4 16x24 frames, rows down/left/right/up).
+  graphics/object_events/pics/people/oras_brendan/bike.png
+      Brendan's bike frames (4x4 24x24 cells, rows down/left/right/up).
   graphics/trainers/front_pics/sources/oras_fronts.png       both front pictures, May left
   graphics/trainers/back_pics/sources/oras_brendan.png       hyo-oppa's five back frames (96x72 cells)
 
-May's own walking, running, bike and fishing frames are used as they are. Everything her sheet
-doesn't draw (acro bike wheelies, surfing, field move, watering, decorating, diving), and all of
-Brendan's animations but walking, are transplanted from Emerald's Brendan and May with
+May's own walking, running, bike and fishing frames and Brendan's own walking and bike frames are
+used as they are. Everything else (acro bike wheelies, surfing, field move, watering, decorating,
+diving, and Brendan's running and fishing) is transplanted from Emerald's Brendan and May with
 new_designs.py: the ORAS head on Emerald's body, recoloured into the ORAS clothes.
 
     PYTHONPATH=~/pylib python3 tools/pokemon_world/oras_outfits.py
@@ -127,10 +129,16 @@ def build(name, log):
     walk = nd.new_walking(name)
     new_heads = nd.heads_from(walk, extend=True)
     if name == "oras_may":
-        sheet = Image.open(os.path.join(PEOPLE, name, "sheet.png")).convert("RGBA")
-        cells = may_cells(sheet)
+        cells = may_cells(Image.open(os.path.join(PEOPLE, name, "sheet.png")).convert("RGBA"))
+    else:
+        bike = Image.open(os.path.join(PEOPLE, name, "bike.png")).convert("RGBA")
+        cells = {"mach_bike": {(r, c): bike.crop((24 * c, 24 * r, 24 * c + 24, 24 * r + 24))
+                               for r in range(4) for c in range(4)}}
+    if True:
         em_heads = nd.heads_from(nd.frames(nd.load_idx(os.path.join(PEOPLE, base, "walking.png")), 16))
         for anim, order, w in (("running", WALK9, 16), ("mach_bike", WALK9, 32), ("fishing", FISH12, 32)):
+            if anim not in cells:
+                continue
             em = nd.frames(nd.load_idx(os.path.join(PEOPLE, base, anim + ".png")), w)
             out = []
             # one shift per facing, from its first frame, so the animation keeps its own motion
