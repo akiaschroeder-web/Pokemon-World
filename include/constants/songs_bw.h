@@ -246,10 +246,15 @@
 #define MUS_BW_SE_FLD_165                (BW_SONGS_START + 237)
 #define MUS_BW_SE_FLD_175                (BW_SONGS_START + 238)
 #define MUS_BW_SE_FLD_162                (BW_SONGS_START + 239)
-#define MUS_BW_H_01                      (BW_SONGS_START + 240)
-#define MUS_BW_D_06                      (BW_SONGS_START + 241)
-#define MUS_BW_E_LAST                    (BW_SONGS_START + 242)
-#define BW_SONGS_END (BW_SONGS_START + 242)
+#define MUS_BW_SE_FLD_25                 (BW_SONGS_START + 240)
+#define MUS_BW_SE_FLD_26                 (BW_SONGS_START + 241)
+#define MUS_BW_SE_FLD_27                 (BW_SONGS_START + 242)
+#define MUS_BW_SE_FLD_67                 (BW_SONGS_START + 243)
+#define MUS_BW_SE_FLD_76                 (BW_SONGS_START + 244)
+#define MUS_BW_H_01                      (BW_SONGS_START + 245)
+#define MUS_BW_D_06                      (BW_SONGS_START + 246)
+#define MUS_BW_E_LAST                    (BW_SONGS_START + 247)
+#define BW_SONGS_END (BW_SONGS_START + 247)
 
 // For the debug menu's sound test
 #define BW_SOUND_LIST_BGM \
@@ -493,6 +498,11 @@
     X(MUS_BW_SE_FLD_165) \
     X(MUS_BW_SE_FLD_175) \
     X(MUS_BW_SE_FLD_162) \
+    X(MUS_BW_SE_FLD_25) \
+    X(MUS_BW_SE_FLD_26) \
+    X(MUS_BW_SE_FLD_27) \
+    X(MUS_BW_SE_FLD_67) \
+    X(MUS_BW_SE_FLD_76) \
     X(MUS_BW_H_01) \
     X(MUS_BW_D_06) \
     X(MUS_BW_E_LAST) \

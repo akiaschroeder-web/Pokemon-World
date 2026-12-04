@@ -11238,6 +11238,26 @@ DirectSoundWaveData_bw_1943_0_60::
 	.incbin "sound/direct_sound_samples/bw/bw_1943_0_60.bin"
 
 	.align 2
+DirectSoundWaveData_bw_1636_0_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1636_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1637_0_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1637_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1638_0_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1638_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1702_0_60::
+	.incbin "sound/direct_sound_samples/bw/bw_1702_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_bw_1714_0_48::
+	.incbin "sound/direct_sound_samples/bw/bw_1714_0_48.bin"
+
+	.align 2
 DirectSoundWaveData_bw_1055_15_48::
 	.incbin "sound/direct_sound_samples/bw/bw_1055_15_48.bin"
 

@@ -80,6 +80,7 @@ FIELD_SES = [
     0x566, 0x567, 0x793,                 # ov59 0x021f39e2 / 0x021f3ac2 / 0x021f3ac6
     0x7CC, 0x7D0, 0x7F2,                 # ov64 0x021f38d6 / .. / 0x021f38f4
     0x7CB,                               # ov64 0x021f38b8 (needs our SSEQ reader: read_events)
+    0x68A, 0x68B, 0x68C, 0x6D2, 0x6DB,   # Nimbasa Gym's coaster (ov39: carts, switches, ride)
 ]
 DUMMY_VOICE ='\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0\n'
 

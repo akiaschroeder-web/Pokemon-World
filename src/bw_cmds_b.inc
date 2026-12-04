@@ -22,7 +22,7 @@ static EWRAM_DATA struct {
     u8 nimbasaPass[2];       // ov39 work +20 / +22 (u16): 17F / 181
     u8 casteliaDoor[8];      // ov38 work +0 (u32 each): door n opened (18C)
     u8 casteliaSwitch[10];   // ov38 work +32: switch n pressed (18D)
-    u8 casteliaWall[6];      // ov38 work +72: wall w gone (18D)
+    u8 casteliaWall[7];      // ov38 work +72: wall w gone (18D; wall 6, the entrance's, 18F)
     u8 casteliaDoorSaved[8]; // the second area +132 (u16 each): door n opened, what 18F reads
 } sBwGym;
 static EWRAM_DATA u16 sBwGymNext = 0;      // BW_WAIT_GYM: zone script to run when the wait ends (0 none)
@@ -605,6 +605,9 @@ static bool32 BwG3dIcirrusBridgeEnd(void)       // overlay 45 0x021f3a68 state 1
 }
 
 static void BwLiftHeldModel(u32 obj);
+static void BwNimbasaLoopStart(void);
+static void BwNimbasaLoopStop(void);
+static void BwNimbasaLoopVolume(u32 vol);
 
 static void BwG3dGymInit(u32 set)
 {
@@ -618,6 +621,8 @@ static void BwG3dGymInit(u32 set)
         memset(&sBwNimbasa, 0, sizeof(sBwNimbasa));
         sBwNimbasa.rideRoute = 0xFF;
         sBwNimbasa.boarding = -1;
+        BwNimbasaLoopStart();                   // 0x021f39d6: the rolling loop, volume 0
+        BwNimbasaLoopVolume(0);
         for (i = 0; i < 4; i++)
         {
             u32 clip = sBwGym.nimbasaSwitch[i] ? 2 * i + 2 : 2 * i + 1, sw = sBwGym.nimbasaSwitch[i] != 0;
@@ -851,14 +856,21 @@ static bool32 BwNimbasaRiderOn(u32 cart)
     return sBwNimbasa.rideRoute != 0xFF && (sBwNimbasa.rideRoute >> 1) == cart;
 }
 
-// the rider's place (0x021f3a34): the cart's place (0x021f4ca0) + its route's path at the clip's frame
-static void BwNimbasaRiderPos(s32 *pos)
+// cart c's place on route r at clip frame f (fx): the cart's place (0x021f4ca0) + the route's path there
+static void BwNimbasaPathPos(u32 c, u32 r, s32 f, s32 *pos)
 {
-    u32 r = sBwNimbasa.rideRoute & 7, c = r >> 1, i;
-    s32 f = BwG3dFrame(c, r + 1);
+    u32 i;
+    r &= 7;
     f = (f < 0 ? -((-f) >> 12) : f >> 12) % sBwNimbasaPathFrames[r];   // 0x02011688: frame % count
     for (i = 0; i < 3; i++)
         pos[i] = sBwNimbasaPos[c][i] + sBwNimbasaPath[sBwNimbasaPathStart[r] + f][i];
+}
+
+// the rider's place (0x021f3a34): the cart's place on its route at the clip's frame
+static void BwNimbasaRiderPos(s32 *pos)
+{
+    u32 r = sBwNimbasa.rideRoute & 7, c = r >> 1;
+    BwNimbasaPathPos(c, r, BwG3dFrame(c, r + 1), pos);
 }
 
 // ours: the 2D camera (the people near it are spawned and drawn) to the tile of Black's world point, a
@@ -895,6 +907,89 @@ static void BwNimbasaDebug(const char *what)   // the harness: where the camera 
 #endif
 }
 
+// The carts' rolling sound: Black keeps SE 0x68A looping on its own handle the whole time you are in
+// the Gym (0x02028a7c starts it, 0x02028b18 sets its volume 0-127, 0x02028b50 stops it), apart from the
+// other sounds. Ours: on music player SE3 (only the weather's rain uses it, never indoors), volume by
+// m4aMPlayVolumeControl. A battle stops every player (PlayBattleBGM: m4aMPlayAllStop); Black's field is
+// made again after it, with the loop started at volume 0 (0x021f39d6) - ours starts it again on the
+// next tick it should be on and isn't.
+static EWRAM_DATA bool8 sBwNimbasaLoopOn = FALSE;
+
+static const struct SongHeader *BwNimbasaLoopHeader(void)
+{
+    u16 song = BwSong(0x68A);
+    return song ? gSongTable[song].header : NULL;
+}
+
+static void BwNimbasaLoopVolume(u32 vol)       // 0x02028b18
+{
+    if (BwNimbasaLoopHeader() && gMPlayInfo_SE3.songHeader == BwNimbasaLoopHeader())
+        m4aMPlayVolumeControl(&gMPlayInfo_SE3, TRACKS_ALL, vol * 256 / 127);
+}
+
+static void BwNimbasaLoopStart(void)            // 0x02028a7c
+{
+    const struct SongHeader *h = BwNimbasaLoopHeader();
+    if (h)
+        MPlayStart(&gMPlayInfo_SE3, (struct SongHeader *)h);
+    sBwNimbasaLoopOn = TRUE;
+}
+
+static void BwNimbasaLoopStop(void)             // 0x02028b50
+{
+    if (sBwNimbasaLoopOn && BwNimbasaLoopHeader() && gMPlayInfo_SE3.songHeader == BwNimbasaLoopHeader())
+        m4aMPlayStop(&gMPlayInfo_SE3);
+    sBwNimbasaLoopOn = FALSE;
+}
+
+static void BwNimbasaPathPos(u32 c, u32 r, s32 frame, s32 *pos);
+
+// 0x021f4a18 (the update while you aren't riding): the loop's volume by the nearest cart - none within
+// 6 tiles: 0; else by how far that cart's route goes from its frame to the next (0x021f48c0: the path
+// at a frame): 2 tiles or more 127, 1.5 120, 1 90, 0.5 60, less 0. Stopped carts count too (Black
+// doesn't look at whether a cart runs).
+static void BwNimbasaLoopNearest(void)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 me[3], p[3], q[3];
+    s64 best = 0;
+    u32 i, near = 0, vol = 0;
+    s16 ox, oy;
+    BwScript_ZoneOrigin(&ox, &oy);
+    me[0] = ((pl->currentCoords.x - MAP_OFFSET + ox) << 16) + 0x8000;   // 0x021a3038: the player's place
+    me[1] = 0x20000;
+    me[2] = ((pl->currentCoords.y - MAP_OFFSET + oy) << 16) + 0x8000;
+    for (i = 0; i < 4; i++)
+    {
+        s64 d = 0;
+        u32 k;
+        BwNimbasaPathPos(i, sBwNimbasa.route[i], BwG3dFrame(i, sBwNimbasa.route[i] + 1), p);
+        for (k = 0; k < 3; k++)
+            d += (s64)(p[k] - me[k]) * (p[k] - me[k]);
+        if (i == 0 || d < best)
+        {
+            best = d;
+            near = i;
+        }
+    }
+    if (best < (s64)(6 << 16) * (6 << 16))
+    {
+        u32 clip = sBwNimbasa.route[near] + 1;
+        s32 f = BwG3dFrame(near, clip), g = f + (1 << 12);
+        s64 d = 0;
+        u32 k;
+        if (g >= BwG3dLastFrame(near, clip))
+            g = 0;
+        BwNimbasaPathPos(near, sBwNimbasa.route[near], f, p);
+        BwNimbasaPathPos(near, sBwNimbasa.route[near], g, q);
+        for (k = 0; k < 3; k++)
+            d += (s64)(q[k] - p[k]) * (q[k] - p[k]);
+        vol = d >= (s64)0x20000 * 0x20000 ? 127 : d >= (s64)0x18000 * 0x18000 ? 120
+            : d >= (s64)0x10000 * 0x10000 ? 90 : d >= (s64)0x8000 * 0x8000 ? 60 : 0;
+    }
+    BwNimbasaLoopVolume(vol);
+}
+
 // overlay 39 0x021f3d1c (after the models' tick) and the update task 0x021f3a34, one field tick
 static void BwNimbasaTick(void)
 {
@@ -921,8 +1016,12 @@ static void BwNimbasaTick(void)
             if (sBwNimbasa.boarding == (s8)i || --sBwNimbasa.timer[i])
                 continue;
             BwG3dStop(i, clip, FALSE);
-            if (BwNimbasaRiderOn(i))
-                PlayBwSE(0x6DB, 0);              // with the rolling loop 0x68A at full volume again
+            if (BwNimbasaRiderOn(i))             // 0x021f3ba2: the rolling loop again, SE 0x6DB, the
+            {                                    // loop at full volume
+                BwNimbasaLoopStart();
+                PlayBwSE(0x6DB, 0);
+                BwNimbasaLoopVolume(127);
+            }
             sBwNimbasa.station[i] = -1;
             continue;
         }
@@ -933,18 +1032,29 @@ static void BwNimbasaTick(void)
             continue;
         BwG3dStop(i, clip, TRUE);
         if (BwNimbasaRiderOn(i))
-            BwGimSE(BW_GIM_SE_STOP, 0);          // the rolling loop off (0x02028b50), SEStop
+        {
+            BwNimbasaLoopStop();                 // the rolling loop off (0x02028b50), SEStop
+            BwGimSE(BW_GIM_SE_STOP, 0);
+        }
         sBwNimbasa.timer[i] = 90;
         sBwNimbasa.station[i] = sBwNimbasaStopStation[r][k];
         BW_GIM_LOG("[gim] nimbasa: cart %d (route %d) stops at frame %d, station %d", i, r, sBwNimbasaStop[r][k], sBwNimbasa.station[i]);
+    }
+    if (sBwNimbasaLoopOn && !(gMPlayInfo_SE3.songHeader == BwNimbasaLoopHeader()
+        && (gMPlayInfo_SE3.status & MUSICPLAYER_STATUS_TRACK) && !(gMPlayInfo_SE3.status & MUSICPLAYER_STATUS_PAUSE)))
+    {
+        BwNimbasaLoopStart();                    // back from a battle: the field's init (0x021f39d6)
+        BwNimbasaLoopVolume(0);
     }
     if (sBwNimbasa.riding)
     {
         BwNimbasaRiderPos(sBwNimbasa.pos);       // 0x021a3044: the player there
         BwNimbasaCameraTo(sBwNimbasa.pos);
     }
-    // not here: 0x021f4a18, the rolling loop's volume by how near the nearest cart is and how fast
-    // it goes (our sounds have no volume control from here)
+    else
+    {
+        BwNimbasaLoopNearest();                  // 0x021f4a18
+    }
 }
 
 // the event's zone scripts (Black's 0x02158780 calls one, 0x021587b0 ends the event in one)
@@ -1054,7 +1164,9 @@ static void BwNimbasaStep(void)
         sBwNimbasa.timer[c] = 0;
         sBwNimbasa.station[c] = -1;
         sBwNimbasa.boarding = -1;
+        BwNimbasaLoopStart();                     // 0x021f4304: the loop, SE 0x6DB, the loop at 127
         PlayBwSE(0x6DB, 0);
+        BwNimbasaLoopVolume(127);
         sBwNimbasa.camX = gSaveBlock1Ptr->pos.x;
         sBwNimbasa.camY = gSaveBlock1Ptr->pos.y;
         sBwNimbasa.riding = TRUE;
@@ -1108,7 +1220,9 @@ static void BwNimbasaStep(void)
         sBwNimbasa.station[c] = -1;
         sBwNimbasa.boarding = -1;
         sBwNimbasa.rideRoute = 0xFF;
-        BwGimSE(BW_GIM_SE_STOP, 0);               // the rolling loop off
+        BwNimbasaLoopStart();                     // 0x021f4454: the loop again at volume 0 (the update
+        BwNimbasaLoopVolume(0);                   // sets it by the nearest cart from now), SE 0x6DB off
+        BwGimSE(BW_GIM_SE_STOP, 0);               // (0x020061f8)
         BwNimbasaDebug("ride over");
         sBwNimbasa.state = 0xFF;
         return;
@@ -1119,13 +1233,15 @@ static void BwNimbasaStep(void)
         s32 f = BwG3dFrame(c, clip) >> 12;
         static const s16 sAt[4][3] = {{191, 235, 255}, {264, 305, 328}, {177, -1, -1}, {182, -1, -1}};
         const s16 *at = sAt[r - 2];
-        if (f == at[0])
+        if (f == at[0])                           // the loop off, SEStop, the drop's sound
         {
+            BwNimbasaLoopStop();
             BwGimSE(BW_GIM_SE_STOP, 0);
             PlayBwSE(r <= 3 ? 0x68B : 0x6D2, 0);
         }
         else if (f == at[1])
         {
+            BwNimbasaLoopStop();
             BwGimSE(BW_GIM_SE_STOP, 0);
         }
         else if (f == at[2])
@@ -1133,6 +1249,156 @@ static void BwNimbasaStep(void)
             PlayBwSE(0x68C, 0);
         }
     }
+}
+
+// --- Mistralton Gym's cannons (overlay 41; zone 108's gimmick 5). A on the field (0x0218b0b6, after
+// people and BG events) -> 0x021f37e0: the tile two ahead (by Black's direction) is a cannon's
+// (0x021f40f0: x, height, z of ten) -> its event 0x021f3884, which ends at once if the cannon has no
+// flight that way (0x021f4320: per cannon per direction (up, down, right, left: 0x021f3f44) its
+// flight's a/1/2/1 file (-1: none), where you land (x, height, z in tiles) and its camera). The cannon's
+// clip (2 x its own direction: the player's turned by its turn, 0x021f4660 / 0x021f3f70) runs: frame 15
+// SE 0x698 (0x021f4084), frame 30 (0x021f408c) it stops and zone script 2 runs (you hop in), you're
+// hidden, it runs on (SE 0x699), at frame 30 / 45 (0x021f409c) you're fired (SE 0x6A0): the flight is
+// the file's path a field tick a frame (80-120 frames), you're shown at frame 69 / 84 (0x021f4094, SE
+// 0x696), and at its end you stand where you land. Ours: the cannons aren't drawn (no model set) and the
+// flight is a straight line (the sprite carried there a tick at a time, hidden until frame 69 / 84).
+static const u8 sBwMistraltonCannon[10][2] = {{15, 28}, {10, 19}, {20, 29}, {10, 25}, {15, 13}, {5, 8}, {7, 36}, {26, 34}, {24, 6}, {15, 3}};
+static const u8 sBwMistraltonTurn[10] = {0, 0, 1, 3, 1, 2, 3, 0, 1, 2};
+// per cannon per direction: the flight's file (0: none), x, z where you land, the file's frame count
+static const u8 sBwMistraltonFlight[10][4][4] =
+{
+    {{9, 15, 19, 80}, {10, 15, 35, 80}, {0}, {0}},
+    {{0}, {0}, {11, 21, 19, 83}, {12, 3, 19, 95}},
+    {{0}, {0}, {0}, {13, 10, 29, 80}},
+    {{14, 10, 13, 80}, {0}, {15, 20, 25, 80}, {0}},
+    {{0}, {0}, {16, 25, 13, 80}, {17, 5, 13, 80}},
+    {{0}, {18, 5, 34, 88}, {0}, {0}},
+    {{0}, {0}, {19, 26, 36, 92}, {0}},
+    {{20, 26, 4, 120}, {0}, {0}, {0}},
+    {{0}, {0}, {0}, {21, 15, 6, 80}},
+    {{0}, {22, 15, 32, 102}, {0}, {0}},
+};
+static EWRAM_DATA struct
+{
+    u8 state, cannon, dir, local, frame, script, half;
+    u16 tick;
+    s16 x0, y0, dx, dy;     // the sprite's start; the way to where you land (pixels)
+    s16 lx, lz;             // where you land (map grid)
+} sBwCannon = {0};
+
+static bool8 BwCannonEventNative(void)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct Sprite *sp = &gSprites[pl->spriteId];
+    const u8 *f = sBwMistraltonFlight[sBwCannon.cannon][sBwCannon.dir];
+    u8 launch = sBwCannon.local < 2 ? 30 : 45;
+    if (sBwCannon.script)
+    {
+        if (Run())
+            return FALSE;
+        sBwCannon.script = FALSE;
+    }
+    if ((sBwCannon.half ^= 1))                    // a field tick every second frame (no model set here)
+        return FALSE;
+    switch (sBwCannon.state)
+    {
+    case 0:                                       // the cannon's clip to frame 30 (SE 0x698 at 15)
+        if (++sBwCannon.frame == 15)
+            PlayBwSE(0x698, 0);
+        if (sBwCannon.frame < 30)
+            break;
+        memset(&sVm, 0, offsetof(typeof(sVm), temps));   // zone script 2: you hop in
+        sVm.zone = BwScript_CurrentZone();
+        sBwCannon.script = sVm.zone < ARRAY_COUNT(sBwZones) && PushScript(2, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE);
+        sBwCannon.state++;
+        break;
+    case 1:                                       // hidden; the clip on (SE 0x699)
+        pl->invisible = TRUE;
+        PlayBwSE(0x699, 0);
+        sBwCannon.state++;
+        break;
+    case 2:                                       // fired at frame 30 / 45 (SE 0x6A0)
+        if (sBwCannon.frame < launch && ++sBwCannon.frame < launch)
+            break;
+        PlayBwSE(0x6A0, 0);
+        sBwCannon.x0 = sp->x;
+        sBwCannon.y0 = sp->y;
+        sBwCannon.tick = 0;
+        sBwCannon.state++;
+        break;
+    case 3:                                       // the flight, a frame a tick
+        sBwCannon.tick++;
+        if (++sBwCannon.frame == (sBwCannon.local < 2 ? 69 : 84))
+        {
+            PlayBwSE(0x696, 0);
+            pl->invisible = FALSE;
+        }
+        sp->x = sBwCannon.x0 + sBwCannon.dx * sBwCannon.tick / f[3];
+        sp->y = sBwCannon.y0 + sBwCannon.dy * sBwCannon.tick / f[3];
+        if (sBwCannon.tick < f[3])
+            break;
+        MoveObjectEventToMapCoords(pl, sBwCannon.lx, sBwCannon.lz);
+        pl->invisible = FALSE;
+        BW_GIM_LOG("[gim] mistralton: landed at %d,%d", f[1], f[2]);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void Script_BwCannonEvent(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, BwCannonEventNative);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+static bool32 BwMistraltonTalk(void)
+{
+    static const u8 sDirIndex[4] = {1, 0, 3, 2};           // ours (S, N, W, E) -> 0x021f3f44's index
+    static const u8 sOrder[4] = {0, 2, 1, 3};              // 0x021f4080
+    static u8 sBuf[6];
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 ox, oy, x, z;
+    u32 c, i, fn;
+    const u8 *f;
+    BwScript_ZoneOrigin(&ox, &oy);
+    x = pl->currentCoords.x - MAP_OFFSET + ox;
+    z = pl->currentCoords.y - MAP_OFFSET + oy;
+    switch (pl->facingDirection)
+    {
+    case DIR_NORTH: z -= 2; break;
+    case DIR_SOUTH: z += 2; break;
+    case DIR_WEST:  x -= 2; break;
+    case DIR_EAST:  x += 2; break;
+    default: return FALSE;
+    }
+    for (c = 0; c < ARRAY_COUNT(sBwMistraltonCannon); c++)
+        if (sBwMistraltonCannon[c][0] == x && sBwMistraltonCannon[c][1] == z)
+            break;
+    if (c == ARRAY_COUNT(sBwMistraltonCannon))
+        return FALSE;
+    memset(&sBwCannon, 0, sizeof(sBwCannon));
+    sBwCannon.cannon = c;
+    sBwCannon.dir = sDirIndex[pl->facingDirection - 1];
+    f = sBwMistraltonFlight[c][sBwCannon.dir];
+    BW_GIM_LOG("[gim] mistralton: cannon %d dir %d file %d", c, sBwCannon.dir, f[0]);
+    if (!f[0])                                    // 0x021f392e: no flight that way
+        return FALSE;
+    for (i = 0; i < 4 && sOrder[i] != sBwCannon.dir; i++)
+        ;
+    sBwCannon.local = sOrder[(i + sBwMistraltonTurn[c]) % 4];
+    sBwCannon.lx = f[1] - ox + MAP_OFFSET;
+    sBwCannon.lz = f[2] - oy + MAP_OFFSET;
+    sBwCannon.dx = (sBwCannon.lx - pl->currentCoords.x) * 16;
+    sBwCannon.dy = (sBwCannon.lz - pl->currentCoords.y) * 16;
+    fn = (u32)(uintptr_t)Script_BwCannonEvent;
+    sBuf[0] = SCR_OP_CALLNATIVE;
+    sBuf[1] = fn;
+    sBuf[2] = fn >> 8;
+    sBuf[3] = fn >> 16;
+    sBuf[4] = fn >> 24;
+    sBuf[5] = SCR_OP_END;
+    ScriptContext_SetupScript(sBuf);
+    return TRUE;
 }
 
 // A on the field (0x0218af90: after people and BG events, Nimbasa's gimmick 0x021f404c): on a station
@@ -1143,6 +1409,8 @@ bool32 BwScript_GimmickTalk(void)
     struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
     u32 s, c, fn;
     s16 ox, oy;
+    if (BwScript_CurrentZone() == 108)
+        return BwMistraltonTalk();
     if (sBwG3d.set != BW_GIM_NIMBASA || sBwNimbasa.riding)
         return FALSE;
     BwScript_ZoneOrigin(&ox, &oy);
@@ -1694,6 +1962,7 @@ static void BwG3dCollision(u32 set)
 // unknown code's sprite) and, while it exists, the tiles of its area are walls; where it was (moved by a
 // script, removed) they get the map's own collision back. Striaton's are BwG3dCollision's.
 #define BW_BLOCKERS_MAX 16
+static const u8 sBwInvisibleActors[][3] = {{29, 0, 6}, {114, 2, 10}, {97, 23, 25}};   // zone, actors a-b (code 0)
 static EWRAM_DATA struct
 {
     u16 zone;            // zone + 1 the applied areas belong to
@@ -1707,7 +1976,8 @@ static void BwBlockerArea(s16 x, s16 y, u16 w, u16 d, bool32 wall)
     for (j = 0; j < d; j++)
         for (i = 0; i < w; i++)
         {
-            s32 mx = x + i - MAP_OFFSET, my = y + j - MAP_OFFSET;
+            s32 mx = x + i - MAP_OFFSET, my = y - j - MAP_OFFSET;   // back from the actor's tile, as Nacrene's
+                                                                  // bookshelf (actor 3 at 11,10: rows 7-10)
             bool32 own = TRUE;
             if (!wall)
             {
@@ -1715,7 +1985,7 @@ static void BwBlockerArea(s16 x, s16 y, u16 w, u16 d, bool32 wall)
                     continue;
                 own = (l->map[my * l->width + mx] & MAPGRID_COLLISION_MASK) != 0;
             }
-            MapGridSetMetatileImpassabilityAt(x + i, y + j, own);
+            MapGridSetMetatileImpassabilityAt(x + i, y - j, own);
         }
 }
 
@@ -1728,6 +1998,20 @@ static void BwBlockerCollision(void)
         sBwBlock.zone = zone + 1;
         for (i = 0; i < BW_BLOCKERS_MAX; i++)
             sBwBlock.x[i] = 0x7FFF;
+    }
+    // the Gyms' OBJ code 0 actors (Castelia's walls, Icirrus's bridge ends, Driftveil's 23-25): Black's
+    // registry gives code 0 the same entry as 185 - drawn as nothing; in the way as themselves
+    for (i = 0; i < ARRAY_COUNT(sBwInvisibleActors); i++)
+    {
+        u32 a;
+        if (sBwInvisibleActors[i][0] != zone)
+            continue;
+        for (a = sBwInvisibleActors[i][1]; a <= sBwInvisibleActors[i][2]; a++)
+        {
+            struct ObjectEvent *o = ActorObject(a);
+            if (o && o->active && o != &gObjectEvents[gPlayerAvatar.objectEventId])
+                o->invisible = TRUE;
+        }
     }
     if (zone == 7)
         return;
@@ -1762,6 +2046,148 @@ static void BwBlockerCollision(void)
     }
 }
 
+// --- Castelia Gym's honey walls (overlay 38). Black's hook on a step's way (0x021f3a88: the tile ahead,
+// only facing up or down) looks it up in the seven walls (0x021f4694 via 0x021f3a08): a wall's own tile
+// while it stands (work +72 + 4w = 0): it wobbles (0x021f407c: object 33 in its place, clip 0 / 1 by the
+// direction, SE 0x6C5); beside it (x - 1 / x + 1): 0x021f3f40, the same with clip 2 / 3 (object 34 once
+// it's gone); its tile once it's gone: you push through (0x021f3b3c): object 34 (clip 0 / 1, stopped) in
+// its place; while the direction is held (0x0203630c & 0x40 / 0x80), every second field tick a unit on
+// (fx 1 << 12; the clip's frame = units / 2; SE 0x6C2 at the first frame); at 32 units (two tiles) a walk
+// step on (0x021f4608 / 0x021f4600: Black's walk up / down), SE 0x6C3, the clip plays out; let go and
+// you're pushed back to where you started, a unit more each tick (0x021f3dfc: SE stop, SE 0x6C4).
+// Ours: a unit is a pixel of the player's sprite (the camera follows it as on a walk).
+static EWRAM_DATA struct
+{
+    u8 kind;             // 0 a wobble, 1 pushing through
+    u8 state, dir, obj, wallObj, clip, step, hold, se;
+} sBwHoney = {0};
+
+static bool8 BwHoneyEventNative(void)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct Sprite *sp = &gSprites[pl->spriteId];
+    s32 sign = sBwHoney.dir ? 1 : -1;
+    if (sBwHoney.state == 2 && !ObjectEventClearHeldMovementIfFinished(pl))
+        return FALSE;
+    if (!BwG3dTickNow())
+        return FALSE;
+    if (sBwHoney.kind == 1 && sBwHoney.state == 0)          // 0x021f3c56
+    {
+        if (JOY_HELD(sBwHoney.dir ? DPAD_DOWN : DPAD_UP))
+        {
+            if (++sBwHoney.hold < 2)
+                return FALSE;
+            sBwHoney.hold = 0;
+            sBwHoney.step++;
+            sp->y += sign;
+            if (!sBwHoney.se && sBwHoney.step / 2)
+            {
+                PlayBwSE(0x6C2, 0);
+                sBwHoney.se = 1;
+            }
+            BwG3dSetFrame(34, sBwHoney.clip, (sBwHoney.step / 2) << 12);
+            if (sBwHoney.step < 32)
+                return FALSE;
+            // 0x021f3cfe: through - two tiles on, a walk step more, the clip on to its end
+            MoveObjectEventToMapCoords(pl, pl->currentCoords.x, pl->currentCoords.y + 2 * sign);
+            ObjectEventSetHeldMovement(pl, sign > 0 ? MOVEMENT_ACTION_WALK_NORMAL_DOWN : MOVEMENT_ACTION_WALK_NORMAL_UP);
+            BwG3dStop(34, sBwHoney.clip, FALSE);
+            PlayBwSE(0x6C3, 0);
+            sBwHoney.state = 2;
+            return FALSE;
+        }
+        BwGimSE(BW_GIM_SE_STOP, 0);                         // 0x021f3dfc: pushed back
+        sBwHoney.state = 1;
+        sBwHoney.hold = 0;
+        sBwHoney.se = 0;
+    }
+    if (sBwHoney.kind == 1 && sBwHoney.state == 1)
+    {
+        u32 d = ++sBwHoney.hold;
+        if (d > sBwHoney.step)
+            d = sBwHoney.step;
+        sBwHoney.step -= d;
+        sp->y -= sign * (s32)d;
+        if (!sBwHoney.se && sBwHoney.step / 2)
+        {
+            PlayBwSE(0x6C4, 0);
+            sBwHoney.se = 1;
+        }
+        BwG3dSetFrame(34, sBwHoney.clip, (sBwHoney.step / 2) << 12);
+        if (sBwHoney.step)
+            return FALSE;
+    }
+    else if (!BwG3dEnded(sBwHoney.obj, sBwHoney.clip))     // a wobble's / the way through's clip
+    {
+        return FALSE;
+    }
+    BwG3dValid(sBwHoney.obj, sBwHoney.clip, FALSE);
+    BwG3dShow(sBwHoney.obj, FALSE);
+    BwG3dShow(sBwHoney.wallObj, TRUE);
+    return TRUE;
+}
+
+static void Script_BwHoneyEvent(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, BwHoneyEventNative);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+static void BwHoneyCheck(u32 set)
+{
+    static u8 sBuf[6];
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 w, fn;
+    s16 ox, oy, x, z;
+    u8 dir;
+    if (set != BW_GIM_CASTELIA_GYM || ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked() || !IsPlayerStandingStill())
+        return;
+    if (pl->facingDirection == DIR_NORTH && JOY_HELD(DPAD_UP))
+        dir = 0;
+    else if (pl->facingDirection == DIR_SOUTH && JOY_HELD(DPAD_DOWN))
+        dir = 1;
+    else
+        return;
+    BwScript_ZoneOrigin(&ox, &oy);
+    x = pl->currentCoords.x - MAP_OFFSET + ox;
+    z = pl->currentCoords.y - MAP_OFFSET + oy + (dir ? 1 : -1);
+    for (w = 0; w < 7; w++)
+        if (z == sBwCasteliaWallPos[w][2] >> 16 && x >= (sBwCasteliaWallPos[w][0] >> 16) - 1 && x <= (sBwCasteliaWallPos[w][0] >> 16) + 1)
+            break;
+    if (w == 7)
+        return;
+    memset(&sBwHoney, 0, sizeof(sBwHoney));
+    sBwHoney.dir = dir;
+    if (x != sBwCasteliaWallPos[w][0] >> 16)                // 0x021f3f40: beside it
+    {
+        sBwHoney.obj = sBwGym.casteliaWall[w] ? 34 : 33;
+        sBwHoney.wallObj = (sBwGym.casteliaWall[w] ? 25 : 18) + w;
+        sBwHoney.clip = 2 + dir;
+    }
+    else
+    {
+        sBwHoney.kind = sBwGym.casteliaWall[w];              // 0x021f3b3c / 0x021f407c
+        sBwHoney.obj = sBwHoney.kind ? 34 : 33;
+        sBwHoney.wallObj = (sBwHoney.kind ? 25 : 18) + w;
+        sBwHoney.clip = dir;
+    }
+    BwG3dShow(sBwHoney.wallObj, FALSE);
+    BwG3dShow(sBwHoney.obj, TRUE);
+    BwG3dSetPos(sBwHoney.obj, sBwCasteliaWallPos[w]);
+    BwG3dPlay(sBwHoney.obj, sBwHoney.clip, sBwHoney.kind == 1, 0);
+    if (sBwHoney.kind == 0)
+        PlayBwSE(0x6C5, 0);
+    BW_GIM_LOG("[gim] castelia: wall %d %s (dir %d)", w, sBwHoney.kind ? "push" : "wobble", dir);
+    fn = (u32)(uintptr_t)Script_BwHoneyEvent;
+    sBuf[0] = SCR_OP_CALLNATIVE;
+    sBuf[1] = fn;
+    sBuf[2] = fn >> 8;
+    sBuf[3] = fn >> 16;
+    sBuf[4] = fn >> 24;
+    sBuf[5] = SCR_OP_END;
+    ScriptContext_SetupScript(sBuf);
+}
+
 // every overworld frame (src/overworld.c): the zone's models set up when it changes (as Black's field
 // makes its gimmick when it starts in a zone - after the zone's init script), one field tick of them
 // every second frame, and what the page draws
@@ -1779,6 +2205,8 @@ void BwScript_GimmickFrame(void)
     {
         if (zone + 1 != sBwG3dZone)
             sBwNuvemaBirds = FALSE;
+        if (sBwG3d.set == BW_GIM_NIMBASA)       // the Gym's gimmick ends (overlay 39 0x021f3cd8): the
+            BwNimbasaLoopStop();                // rolling loop off
         sBwG3dZone = zone + 1;
         BwG3dSetup(set);
         BwG3dZoneInit(set);
@@ -1791,6 +2219,7 @@ void BwScript_GimmickFrame(void)
     }
     BwG3dCollision(set);
     BwBlockerCollision();
+    BwHoneyCheck(set);
     Web3D_SetGimmicks(set ? &sBwG3d : NULL);
 }
 
@@ -2252,7 +2681,8 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
             for (i = 0; i < 6; i++)
                 if (sBwGym.casteliaSwitch[sBwCasteliaWallSwitch[i][0]] && sBwGym.casteliaSwitch[sBwCasteliaWallSwitch[i][1]])
                     sBwGym.casteliaWall[i] = 1;
-            sBwG3dZone = 0;                // the gimmick's models are set up from it (ov38 0x021f36c0)
+            sBwGym.casteliaWall[6] = 1;    // ov37 0x021f37f4: the entrance's wall (work +96) is always gone
+            sBwG3dZone = 0;               // the gimmick's models are set up from it (ov38 0x021f36c0)
             break;
         }
         case 0x18C: // (VARREF door) (Black 0x021b252c -> ov38 0x021f4184 / event 0x021f4200): door n (< 8) plays

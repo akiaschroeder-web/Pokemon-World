@@ -10117,6 +10117,32 @@ voice_group bw_se_fld_162
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1943_0_60, 127, 0, 255, 235
 
 
+@ SEQ_SE_FLD_25 (bank 1636)
+voice_group bw_se_fld_25
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1636_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_FLD_26 (bank 1637)
+voice_group bw_se_fld_26
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1637_0_60, 255, 0, 255, 28
+
+
+@ SEQ_SE_FLD_27 (bank 1638)
+voice_group bw_se_fld_27
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1638_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_FLD_67 (bank 1702)
+voice_group bw_se_fld_67
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1702_0_60, 255, 0, 255, 194
+	voice_directsound 60, 0, DirectSoundWaveData_bw_noise, 255, 235, 255, 223
+
+
+@ SEQ_SE_FLD_76 (bank 1714)
+voice_group bw_se_fld_76
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1714_0_48, 255, 0, 255, 223
+
+
 @ SEQ_BGM_H_01 (bank 1055)
 voice_group bw_h_01
 	voice_keysplit voicegroup_bw_h_01_s0, keysplit_bw_h_01_s0
