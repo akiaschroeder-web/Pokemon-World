@@ -707,6 +707,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugTownMaps(int mode)
 // each region, with the start-of-game rival set to `design` (and its name left in rivalName, as
 // saves from before kept it).
 #include "pokemon_world.h"
+#include "event_scripts.h"
 #include "regions.h"
 #include "string_util.h"
 #include "event_data.h"
@@ -771,4 +772,34 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugElmStarters(int unused)
     FlagClear(FLAG_HIDE_TOTODILEBALL);
     VarSet(VAR_NEWBARKTOWN_LABSTATE, 1);
     Web_DebugWarp((MAP_GROUP(MAP_NEW_BARK_TOWN_LAB_HNS) << 24) | (MAP_NUM(MAP_NEW_BARK_TOWN_LAB_HNS) << 16) | (9 << 8) | 5);
+}
+
+// Unova's Fly: marks the towns in `mask` (bit n = FLAG_UNOVA_VISITED_NUVEMA_TOWN + n, BW's story
+// order) visited and opens the Fly map, flying with the first Pokémon in the party.
+#include "party_menu.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaFly(int mask)
+{
+    u32 i;
+    for (i = 0; i <= FLAG_UNOVA_VISITED_ANVILLE_TOWN - FLAG_UNOVA_VISITED_NUVEMA_TOWN; i++)
+        if (mask & (1 << i))
+            FlagSet(FLAG_UNOVA_VISITED_NUVEMA_TOWN + i);
+    gPartyMenu.slotId = 0;
+    SetMainCallback2(CB2_OpenFlyMap);
+}
+
+// Pokémon World: gives the Outfit Case. packed = design << 8 | outfit: sets the design if not 0, then
+// wears the outfit (0 = usual) as PW_SetOutfit does; outfit 0xFF opens the Outfit Case's menu instead.
+EMSCRIPTEN_KEEPALIVE void Web_DebugOutfit(int packed)
+{
+    if (!CheckBagHasItem(ITEM_OUTFIT_CASE, 1))
+        AddBagItem(ITEM_OUTFIT_CASE, 1);
+    if (packed >> 8)
+        VarSet(VAR_PW_PLAYER_DESIGN, packed >> 8);
+    if ((packed & 0xFF) == 0xFF)
+    {
+        ScriptContext_SetupScript(EventScript_PwOutfitCase);
+        return;
+    }
+    gSpecialVar_Result = packed & 0xFF;
+    PW_SetOutfit();
 }

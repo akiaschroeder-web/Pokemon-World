@@ -1100,7 +1100,9 @@ enum __attribute__((packed)) Item
     ITEM_SINNOH_TOWN_MAP = 911,
     ITEM_UNOVA_TOWN_MAP = 912,
 
-    ITEMS_COUNT = ITEM_UNOVA_TOWN_MAP + 1,
+    ITEM_OUTFIT_CASE = 913, // Pokémon World: changes the player's outfit
+
+    ITEMS_COUNT = ITEM_OUTFIT_CASE + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

@@ -798,6 +798,20 @@ static void Task_OpenRegisteredBadgeCase(u8 taskId)
     }
 }
 
+// Pokémon World: the Outfit Case lists the outfits of the player's character (data/scripts/pw_outfits.inc).
+static void ItemUseOnFieldCB_OutfitCase(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_PwOutfitCase);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_OutfitCase(u8 taskId)
+{
+    sItemUseOnFieldCB = ItemUseOnFieldCB_OutfitCase;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_BadgeCase(u8 taskId)
 {
     if (!gTasks[taskId].tUsingRegisteredKeyItem)

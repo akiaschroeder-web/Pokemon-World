@@ -707,3 +707,6 @@ gSpecials::
 	def_special Hns_RemoveSafariBalls
 	def_special Hns_ShowBugContestChosenMon
 	def_special Hns_NameRival
+	def_special PW_CountOutfits
+	def_special PW_PushOutfitChoices
+	def_special PW_SetOutfit

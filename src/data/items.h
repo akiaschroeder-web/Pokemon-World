@@ -16419,6 +16419,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_CoinCase,
     },
 
+    [ITEM_OUTFIT_CASE] =
+    {
+        .name = ITEM_NAME("Outfit Case"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A case of clothes\n"
+            "for changing into\n"
+            "another outfit."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_OutfitCase,
+        .iconPic = gItemIcon_PropCase_Bw,
+        .iconPalette = gItemIconPalette_PropCase_Bw,
+    },
+
 // Pokémon World: Johto key items, from Heart & Soul (names, descriptions, icons and uses
 // are Heart & Soul's; the GS Ball is a key item here, see PROJECT_CREDITS.md).
 #define HNS_KEY_ITEM(_name, _desc, _icon)                    \

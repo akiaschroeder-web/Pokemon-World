@@ -1252,6 +1252,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_PW_NATE_REFLECTION      0x1F47
 #define OBJ_EVENT_PAL_TAG_PW_ROSA                 0x1F48
 #define OBJ_EVENT_PAL_TAG_PW_ROSA_REFLECTION      0x1F49
+// Pokémon World: reflections for Ruby and Sapphire's Brendan and May as player outfits
+#define OBJ_EVENT_PAL_TAG_RS_BRENDAN_REFLECTION   0x1F4A
+#define OBJ_EVENT_PAL_TAG_RS_MAY_REFLECTION       0x1F4B
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos

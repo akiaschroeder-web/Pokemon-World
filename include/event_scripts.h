@@ -810,4 +810,6 @@ extern const u8 EventScript_Indigo_HighestAuthority[];
 
 extern const u8 EventScript_Headbutt_Hns[]; // Pokémon World: Johto's Headbutt trees (Heart & Soul)
 
+extern const u8 EventScript_PwOutfitCase[];
+
 #endif // GUARD_EVENT_SCRIPTS_H

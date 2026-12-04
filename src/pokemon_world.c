@@ -9,6 +9,11 @@
 #include "constants/field_move.h"
 #include "constants/flags.h"
 #include "string_util.h"
+#include "field_player_avatar.h"
+#include "list_menu.h"
+#include "malloc.h"
+#include "script_menu.h"
+#include "constants/trainers.h"
 #include "constants/characters.h"
 
 // Pokémon World: starting region and character designs.
@@ -63,6 +68,7 @@ void PW_SetPendingChoices(enum Region region, enum PwDesign player, enum PwDesig
     VarSet(VAR_PW_START_REGION, 0);
     VarSet(VAR_PW_PLAYER_DESIGN, 0);
     VarSet(VAR_PW_RIVAL_DESIGN, 0);
+    VarSet(VAR_PW_PLAYER_OUTFIT, 0);
 }
 
 // Called at the end of NewGameInitData(), after the save (and its vars) were cleared.
@@ -72,6 +78,7 @@ void PW_ApplyPendingChoices(void)
     VarSet(VAR_PW_PLAYER_DESIGN, sPending.player);
     VarSet(VAR_PW_RIVAL_DESIGN, sPending.rival);
     AddBagItem(ITEM_BADGE_CASE, 1); // every journey starts with the Badge Case
+    AddBagItem(ITEM_OUTFIT_CASE, 1);
 }
 
 // The vars hold the choice once the game has started; before that (during the
@@ -162,6 +169,10 @@ PW_GFX_SET(gObjectEventGraphicsInfo_RivalPwNate)
 PW_GFX_SET(gObjectEventGraphicsInfo_PwRosa)
 PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwRosa)
 PW_GFX_SET(gObjectEventGraphicsInfo_RivalPwRosa)
+PW_GFX_SET(gObjectEventGraphicsInfo_PwRsBrendan)
+PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwRsBrendan)
+PW_GFX_SET(gObjectEventGraphicsInfo_PwRsMay)
+PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwRsMay)
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBarry;
 
 #define PLAYER_SET(prefix)                               \
@@ -225,6 +236,92 @@ static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW
     [PW_DESIGN_ROSA]    = RIVAL_SET(gObjectEventGraphicsInfo_RivalPwRosa),
 };
 
+// ---------------------------------------------------------------- outfits
+
+struct PwOutfit
+{
+    enum PwDesign design;
+    const u8 *name;
+    const struct ObjectEventGraphicsInfo *gfx[PW_STATE_COUNT];
+    enum TrainerPicID trainerPic;
+};
+
+// VAR_PW_PLAYER_OUTFIT holds an index into this table + 1 (0 = the character's usual look).
+// Add to the end only: saves keep the number.
+static const struct PwOutfit sPwOutfits[] =
+{
+    // Ruby and Sapphire's own Brendan and May (from pret/pokeruby)
+    {PW_DESIGN_BRENDAN, COMPOUND_STRING("Ruby & Sapphire"), PLAYER_SET(gObjectEventGraphicsInfo_PwRsBrendan), TRAINER_PIC_RS_BRENDAN},
+    {PW_DESIGN_MAY,     COMPOUND_STRING("Ruby & Sapphire"), PLAYER_SET(gObjectEventGraphicsInfo_PwRsMay),     TRAINER_PIC_RS_MAY},
+};
+
+// Old saves have no design: they play as Emerald's Brendan or May.
+static enum PwDesign GetOutfitDesign(void)
+{
+    enum PwDesign design = PW_GetPlayerDesign();
+    if (design == PW_DESIGN_NONE)
+        design = gSaveBlock2Ptr->playerGender == MALE ? PW_DESIGN_BRENDAN : PW_DESIGN_MAY;
+    return design;
+}
+
+static const struct PwOutfit *GetWornOutfit(void)
+{
+    u32 outfit = VarGet(VAR_PW_PLAYER_OUTFIT);
+    if (outfit == 0 || outfit > ARRAY_COUNT(sPwOutfits) || sPwOutfits[outfit - 1].design != GetOutfitDesign())
+        return NULL;
+    return &sPwOutfits[outfit - 1];
+}
+
+static u32 CountOutfits(void)
+{
+    u32 i, count = 1;
+    enum PwDesign design = GetOutfitDesign();
+    for (i = 0; i < ARRAY_COUNT(sPwOutfits); i++)
+    {
+        if (sPwOutfits[i].design == design)
+            count++;
+    }
+    return count;
+}
+
+void PW_CountOutfits(void)
+{
+    gSpecialVar_Result = CountOutfits();
+}
+
+static void PushOutfitChoice(const u8 *name, u32 id)
+{
+    struct ListMenuItem item;
+    u8 *buffer = Alloc(StringLength(name) + 1); // the menu frees it
+    StringCopy(buffer, name);
+    item.name = buffer;
+    item.id = id;
+    MultichoiceDynamic_PushElement(item);
+}
+
+void PW_PushOutfitChoices(void)
+{
+    u32 i;
+    enum PwDesign design = GetOutfitDesign();
+
+    PushOutfitChoice(COMPOUND_STRING("Usual"), 0);
+    for (i = 0; i < ARRAY_COUNT(sPwOutfits); i++)
+    {
+        if (sPwOutfits[i].design == design)
+            PushOutfitChoice(sPwOutfits[i].name, i + 1);
+    }
+    gSpecialVar_0x8004 = GetWornOutfit() != NULL ? VarGet(VAR_PW_PLAYER_OUTFIT) : 0;
+}
+
+void PW_SetOutfit(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    VarSet(VAR_PW_PLAYER_OUTFIT, gSpecialVar_Result);
+    ObjectEventSetGraphicsId(player, player->graphicsId);
+    ObjectEventTurn(player, player->facingDirection);
+}
+
 enum { ROLE_NONE, ROLE_PLAYER };
 
 static u32 GetRoleAndState(u16 graphicsId, u32 *state)
@@ -256,8 +353,13 @@ const struct ObjectEventGraphicsInfo *PW_SubstituteGraphicsInfo(u16 graphicsId, 
     switch (GetRoleAndState(graphicsId, &state))
     {
     case ROLE_PLAYER:
-        swapped = sPlayerGfx[PW_GetPlayerDesign()][state];
+    {
+        const struct PwOutfit *outfit = GetWornOutfit();
+        swapped = outfit != NULL ? outfit->gfx[state] : NULL;
+        if (swapped == NULL)
+            swapped = sPlayerGfx[PW_GetPlayerDesign()][state];
         break;
+    }
     }
     return swapped != NULL ? swapped : info;
 }
@@ -267,6 +369,9 @@ const struct ObjectEventGraphicsInfo *PW_SubstituteGraphicsInfo(u16 graphicsId, 
 enum TrainerPicID PW_GetPlayerTrainerPic(enum TrainerPicID fallback)
 {
     enum PwDesign design = PW_GetPlayerDesign();
+    const struct PwOutfit *outfit = GetWornOutfit();
+    if (outfit != NULL)
+        return outfit->trainerPic;
     return design != PW_DESIGN_NONE ? gPwDesigns[design].trainerPic : fallback;
 }
 

@@ -48,6 +48,11 @@ struct ObjectEventGraphicsInfo;
 const struct ObjectEventGraphicsInfo *PW_SubstituteGraphicsInfo(u16 graphicsId, const struct ObjectEventGraphicsInfo *info);
 enum TrainerPicID PW_GetPlayerTrainerPic(enum TrainerPicID fallback);
 
+// Outfits: other looks for a character (VAR_PW_PLAYER_OUTFIT, 0 = the usual one), worn with the Outfit Case.
+void PW_CountOutfits(void);         // special: VAR_RESULT = how many the player's character has, usual one included
+void PW_PushOutfitChoices(void);    // special: the choices for dynmultistack; VAR_0x8004 = the one worn
+void PW_SetOutfit(void);            // special: wears outfit VAR_RESULT and redraws the player
+
 // The rival chosen at the start (for a world-travelling rival later). Each region's story keeps
 // its own rival: Kanto's, Johto's Silver, Hoenn's May/Brendan, Sinnoh's Barry, Unova's Cheren/Bianca.
 const struct ObjectEventGraphicsInfo *PW_GetWorldRivalGraphicsInfo(void);
