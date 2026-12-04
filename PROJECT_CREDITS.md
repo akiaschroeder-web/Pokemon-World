@@ -87,5 +87,5 @@ The credits roll (`src/data/credits.h`, the `PAGE_PW_*` pages before Emerald's o
 projects above and the people they credit. Update both together.
 
 ## Original Work
-- The custom Unova ribbons (Unova Champion, the four Subway Master ribbons, Black and White Ribbons): designed by the owner (`graphics/ribbons/unova/art/`); the 32x32 icons are pixel versions of them in the style of the game's ribbon icons
+- The custom Unova ribbons (Unova Champion, the four Subway Master ribbons, Black and White Ribbons): designed by the owner (`graphics/ribbons/unova/art/`); the 32x32 icons are those designs shrunk to 16 colours
 - <YOUR TEAM HERE>

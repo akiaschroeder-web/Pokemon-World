@@ -17,8 +17,8 @@
 // The Black Ribbon is for the Black Tower and the White Ribbon for the White Treehollow,
 // neither of which this game has yet; nothing gives them out.
 //
-// The icons are drawn in the style of the game's own (graphics/pokenav/ribbons/icons_big.png);
-// nothing shows them yet.
+// The icons are the owner's art shrunk to 32x32 and 16 colours, outlined like the game's own
+// (graphics/pokenav/ribbons/icons_big.png); nothing shows them yet.
 
 static const u32 sIcon_champion[] = INCBIN_U32("graphics/ribbons/unova/champion.4bpp");
 static const u16 sPal_champion[] = INCBIN_U16("graphics/ribbons/unova/champion.gbapal");
