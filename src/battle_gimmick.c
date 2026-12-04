@@ -106,6 +106,85 @@ void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;
 }
 
+// Pokémon World: a battler that can both Dynamax and Terastallize cycles Dynamax -> Tera -> off with
+// Start. usableGimmick[battler] holds the one shown on the trigger; playerSelect says whether it's on.
+
+static bool32 CanDynamaxAndTera(enum BattlerId battler)
+{
+    return CanActivateGimmick(battler, GIMMICK_DYNAMAX) && CanActivateGimmick(battler, GIMMICK_TERA);
+}
+
+// Called when the move menu opens (playerSelect is off): show Dynamax first when both can be used, or
+// whichever one is still possible (in doubles the partner may have just taken the other one).
+// Returns TRUE if it changed, so a trigger already on screen shows the wrong icon.
+bool32 ResetDynamaxTeraChoice(enum BattlerId battler)
+{
+    enum Gimmick current = gBattleStruct->gimmick.usableGimmick[battler];
+
+    if (current != GIMMICK_DYNAMAX && current != GIMMICK_TERA)
+        return FALSE;
+    if (CanActivateGimmick(battler, GIMMICK_DYNAMAX))
+        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_DYNAMAX;
+    else if (CanActivateGimmick(battler, GIMMICK_TERA))
+        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_TERA;
+    return gBattleStruct->gimmick.usableGimmick[battler] != current;
+}
+
+static void SwapGimmickTriggerGfx(enum BattlerId battler)
+{
+    s16 x = 0;
+    u8 priority = 1;
+    bool32 hadSprite = (gBattleStruct->gimmick.triggerSpriteId != 0xFF);
+
+    if (hadSprite)
+    {
+        x = gSprites[gBattleStruct->gimmick.triggerSpriteId].x;
+        priority = gSprites[gBattleStruct->gimmick.triggerSpriteId].oam.priority;
+    }
+    DestroyGimmickTriggerSprite();
+    CreateGimmickTriggerSprite(battler);
+    if (hadSprite && gBattleStruct->gimmick.triggerSpriteId != 0xFF)
+    {
+        // Keep it where it was instead of sliding in again.
+        gSprites[gBattleStruct->gimmick.triggerSpriteId].x = x;
+        gSprites[gBattleStruct->gimmick.triggerSpriteId].oam.priority = priority;
+    }
+}
+
+// Handles Start in the move menu when both are usable. Returns FALSE to leave it to the normal toggle.
+bool32 TryCycleDynamaxTera(enum BattlerId battler)
+{
+    enum Gimmick current = gBattleStruct->gimmick.usableGimmick[battler];
+
+    if ((current != GIMMICK_DYNAMAX && current != GIMMICK_TERA) || !CanDynamaxAndTera(battler))
+        return FALSE;
+
+    if (!gBattleStruct->gimmick.playerSelect)
+    {
+        gBattleStruct->gimmick.playerSelect = TRUE;          // off -> Dynamax
+        if (current != GIMMICK_DYNAMAX)
+        {
+            gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_DYNAMAX;
+            SwapGimmickTriggerGfx(battler);
+        }
+    }
+    else if (current == GIMMICK_DYNAMAX)
+    {
+        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_TERA;  // Dynamax -> Tera
+        SwapGimmickTriggerGfx(battler);
+    }
+    else
+    {
+        gBattleStruct->gimmick.playerSelect = FALSE;         // Tera -> off
+        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_DYNAMAX;
+        SwapGimmickTriggerGfx(battler);
+    }
+
+    if (gBattleStruct->gimmick.triggerSpriteId != 0xFF)
+        ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, gBattleStruct->gimmick.playerSelect);
+    return TRUE;
+}
+
 #define SINGLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (30)
 #define SINGLES_GIMMICK_TRIGGER_POS_X_PRIORITY (31)
 #define SINGLES_GIMMICK_TRIGGER_POS_X_SLIDE (15)

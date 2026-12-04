@@ -76,7 +76,7 @@ bool32 CanTerastallize(enum BattlerId battler)
     if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler))
         return FALSE;
 
-    if (TESTING || !IsOnPlayerSide(battler))
+    if (TESTING || !IsOnPlayerSide(battler) || PW_DYNAMAX_TERA_ALWAYS)
     {
         // Skip all other checks in this block, go to HasTrainerUsedGimmick
     }

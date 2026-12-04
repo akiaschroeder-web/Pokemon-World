@@ -35,6 +35,8 @@ enum Gimmick GetActiveGimmick(enum BattlerId battler);
 bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmick);
 bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick);
 void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick);
+bool32 ResetDynamaxTeraChoice(enum BattlerId battler);
+bool32 TryCycleDynamaxTera(enum BattlerId battler);
 
 void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId);
 void CreateGimmickTriggerSprite(enum BattlerId battler);
