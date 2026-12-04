@@ -5,7 +5,10 @@
 #include "link.h"
 #include "random.h"
 
-#define BATTLER_RECORD_SIZE 388
+// Pokémon World: 388 -> 364 to pay for the 4 bytes of Gen IV ribbons each of the 24 recorded
+// Pokémon gained (RecordedBattleSave must fit one sector). A battle longer than this just
+// stops recording its later actions.
+#define BATTLER_RECORD_SIZE 364
 
 struct RecordedBattleSave
 {

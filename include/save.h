@@ -19,15 +19,19 @@
 #define SECTOR_ID_SAVEBLOCK2          0
 #define SECTOR_ID_SAVEBLOCK1_START    1
 #define SECTOR_ID_SAVEBLOCK1_END      4
+// Pokémon World: the PC has 10 sectors, not 9 (the Gen IV ribbons made every Pokémon 4 bytes
+// bigger), so the save is 34 sectors (136 KiB) instead of the GBA's 32. This build doesn't run
+// on a GBA cartridge. Saves in the old 32-sector layout are converted when loaded
+// (src/save_upgrade.c).
 #define SECTOR_ID_PKMN_STORAGE_START  5
-#define SECTOR_ID_PKMN_STORAGE_END   13
-#define NUM_SECTORS_PER_SLOT         14
-// Save Slot 1: 0-13;  Save Slot 2: 14-27
-#define SECTOR_ID_HOF_1              28
-#define SECTOR_ID_HOF_2              29
-#define SECTOR_ID_TRAINER_HILL       30
-#define SECTOR_ID_RECORDED_BATTLE    31
-#define SECTORS_COUNT                32
+#define SECTOR_ID_PKMN_STORAGE_END   14
+#define NUM_SECTORS_PER_SLOT         15
+// Save Slot 1: 0-14;  Save Slot 2: 15-29
+#define SECTOR_ID_HOF_1              30
+#define SECTOR_ID_HOF_2              31
+#define SECTOR_ID_TRAINER_HILL       32
+#define SECTOR_ID_RECORDED_BATTLE    33
+#define SECTORS_COUNT                34
 
 #define NUM_HOF_SECTORS 2
 

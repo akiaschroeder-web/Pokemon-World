@@ -225,7 +225,9 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       if (!b64) return;
       var bytes = fromBase64(b64);
       HEAPU8.set(bytes.subarray(0, size), ptr);
+      return bytes.length;   // 0x20000: the old 32-sector layout, which the game converts
     } catch (e) { console.warn('Could not load the save', e); }
+    return 0;
   };
   Module.pwStoreSave = function (ptr, size) {
     try {
@@ -249,10 +251,11 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     var r = new FileReader();
     r.onload = function () {
       var bytes = new Uint8Array(r.result);
+      // 0x22000: this game's save; 0x20000 (or a shorter GBA .sav): the old layout, converted on load
       if (bytes.length < 0x20000) {
         var full = new Uint8Array(0x20000); full.fill(0xFF); full.set(bytes); bytes = full;
       }
-      localStorage.setItem(SAVE_KEY, toBase64(bytes.subarray(0, 0x20000)));
+      localStorage.setItem(SAVE_KEY, toBase64(bytes.subarray(0, Math.min(bytes.length, 0x22000))));
       location.reload();
     };
     r.readAsArrayBuffer(file);

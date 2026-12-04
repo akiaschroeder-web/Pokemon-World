@@ -125,6 +125,14 @@ enum MonData {
     MON_DATA_GIGANTAMAX_FACTOR,
     MON_DATA_TERA_TYPE,
     MON_DATA_EVOLUTION_TRACKER,
+    // Pokémon World: Gen IV ribbons (at the end so no other MON_DATA_ value moves).
+    // Use HasGen4Ribbon / GiveGen4Ribbon (ribbons_gen4.h) rather than these directly.
+    MON_DATA_SUPER_COOL_RIBBON,
+    MON_DATA_SUPER_BEAUTY_RIBBON,
+    MON_DATA_SUPER_CUTE_RIBBON,
+    MON_DATA_SUPER_SMART_RIBBON,
+    MON_DATA_SUPER_TOUGH_RIBBON,
+    MON_DATA_SINNOH_RIBBONS,
 };
 
 #define BLOCK_AI_DYNAMAX 15 // Used as dynamax level value by the AI to indicate this mon shouldn't dynamax
@@ -134,10 +142,11 @@ struct PokemonSubstruct0
     enum Species species:11; // 2047 species.
     enum Type teraType:5; // 30 types.
     enum Item heldItem:10; // 1023 items.
-    u16 unused_02:6;
+    u16 superCoolRibbon:3;    // Pokémon World: Gen IV Super Contest ribbons, the highest rank won
+    u16 superBeautyRibbon:3;  // (0 none, 1 normal, 2 Great, 3 Ultra, 4 Master); see ribbons_gen4.c
     u32 experience:21;
     u32 nickname11:8; // 11th character of nickname.
-    u32 unused_04:3;
+    u32 superCuteRibbon:3;    // Pokémon World: Gen IV Super Contest (highest rank)
     u8 ppBonuses;
     u8 friendship;
     u16 pokeball:6; // 63 balls.
@@ -152,9 +161,10 @@ struct PokemonSubstruct1
     enum Move move2:11; // 2047 moves.
     u16 evolutionTracker2:5;
     enum Move move3:11; // 2047 moves.
-    u16 unused_04:5;
+    u16 superSmartRibbon:3;   // Pokémon World: Gen IV Super Contest (highest rank)
+    u16 unused_04:2;
     enum Move move4:11; // 2047 moves.
-    u16 unused_06:3;
+    u16 superToughRibbon:3;   // Pokémon World: Gen IV Super Contest (highest rank)
     u16 hyperTrainedHP:1;
     u16 hyperTrainedAttack:1;
     u8 pp1:7; // 127 PP.
@@ -281,6 +291,12 @@ struct BoxPokemon
         u32 raw[(NUM_SUBSTRUCT_BYTES * 4) / 4]; // *4 because there are 4 substructs, /4 because it's u32, not u8
         union PokemonSubstruct substructs[4];
     } secure;
+
+    // Pokémon World: the Gen IV ribbons other than the Super Contest ones, one bit each
+    // (bit n = RIBBON_G4_SINNOH_CHAMPION + n, up to RIBBON_G4_PREMIER). Outside the
+    // encrypted part, like the nickname and OT name.
+    u32 sinnohRibbons:28;
+    u32 unusedRibbons:4;
 };
 
 struct Pokemon

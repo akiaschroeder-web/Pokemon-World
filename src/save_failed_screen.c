@@ -402,7 +402,7 @@ static bool8 WipeSectors(u32 sectorBits)
 {
     u16 i;
 
-    for (i = 0; i < SECTORS_COUNT; i++)
+    for (i = 0; i < NUM_SECTORS_PER_SLOT * NUM_SAVE_SLOTS; i++)  // Pokémon World: the bits are a u32
         if ((sectorBits & (1 << i)) && !WipeSector(i))
             sectorBits &= ~(1 << i);
 

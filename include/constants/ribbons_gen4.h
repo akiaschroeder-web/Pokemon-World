@@ -3,8 +3,8 @@
 
 // Pokémon World: the Generation IV ribbons (Diamond, Pearl, Platinum, HeartGold, SoulSilver),
 // in the order Gen IV keeps them on a Pokémon: its two 16-bit "Sinnoh" ribbon sets, then the
-// 20 Super Contest ribbons. Defined for later use: nothing gives them yet and they are not
-// stored on Pokémon (see gGen4RibbonsInfo in src/ribbons_gen4.c for where they could go).
+// 20 Super Contest ribbons. Stored on every Pokémon (see src/ribbons_gen4.c); nothing in the
+// game gives them out yet.
 //
 // These are separate from the Gen III ribbon IDs (CHAMPION_RIBBON ... WORLD_RIBBON in
 // constants/pokemon.h), which the Pokénav and TV use.

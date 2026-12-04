@@ -1,15 +1,16 @@
 #include "global.h"
+#include "pokemon.h"
 #include "ribbons_gen4.h"
 
 // Pokémon World: the Generation IV ribbons, for later use (see constants/ribbons_gen4.h).
 // The descriptions are our own wording, two lines of at most 24 characters each to fit the
 // Pokénav's ribbon description box.
 //
-// Storage, when they are given out: Gen IV keeps them as 28 single bits plus the 20 contest
-// ribbons. Like Gen III's contest ribbons, the contest ones fit in 15 bits (the highest rank,
-// 0-4, per condition), and a BoxPokemon has 19 unused bits. The other 28 need room the
-// Pokémon data doesn't have yet: the PC boxes' save sectors have about 1.9 KB to spare,
-// enough for 4 more bytes per stored Pokémon, but that moves every box slot in existing saves.
+// Storage: the 20 Super Contest ribbons are the highest rank won per condition (3 bits each,
+// MON_DATA_SUPER_*_RIBBON, in spare bits of substructs 0 and 1), like Gen III's contest
+// ribbons. The other 28 are one bit each in BoxPokemon.sinnohRibbons (MON_DATA_SINNOH_RIBBONS),
+// which made a stored Pokémon 4 bytes bigger (2026-12-04; there were no saves with PC
+// Pokémon to convert).
 
 #define RIBBON(_name, _line1, _line2, _source)       \
 {                                                    \
@@ -69,3 +70,50 @@ const struct Gen4RibbonInfo gGen4RibbonsInfo[RIBBON_G4_COUNT] =
     [RIBBON_G4_TOUGH_ULTRA]     = RIBBON("Tough Ribbon Ultra",   "Super Contest Tough", "Ultra Rank winner!", RIBBON_SOURCE_SUPER_CONTEST),
     [RIBBON_G4_TOUGH_MASTER]    = RIBBON("Tough Ribbon Master",  "Super Contest Tough", "Master Rank winner!", RIBBON_SOURCE_SUPER_CONTEST),
 };
+
+static u32 ContestField(enum Gen4Ribbon ribbon)
+{
+    return MON_DATA_SUPER_COOL_RIBBON + (ribbon - RIBBON_G4_FIRST_CONTEST) / RIBBON_G4_CONTEST_RANKS;
+}
+
+static u32 ContestRank(enum Gen4Ribbon ribbon)
+{
+    return (ribbon - RIBBON_G4_FIRST_CONTEST) % RIBBON_G4_CONTEST_RANKS + 1;
+}
+
+bool32 HasGen4Ribbon(struct BoxPokemon *boxMon, enum Gen4Ribbon ribbon)
+{
+    if (ribbon >= RIBBON_G4_COUNT)
+        return FALSE;
+    if (ribbon >= RIBBON_G4_FIRST_CONTEST)
+        return GetBoxMonData(boxMon, ContestField(ribbon)) >= ContestRank(ribbon);
+    return (GetBoxMonData(boxMon, MON_DATA_SINNOH_RIBBONS) >> ribbon) & 1;
+}
+
+void GiveGen4Ribbon(struct BoxPokemon *boxMon, enum Gen4Ribbon ribbon)
+{
+    if (ribbon >= RIBBON_G4_COUNT)
+        return;
+    if (ribbon >= RIBBON_G4_FIRST_CONTEST)
+    {
+        u32 field = ContestField(ribbon), rank = ContestRank(ribbon);
+        if (GetBoxMonData(boxMon, field) < rank)
+            SetBoxMonData(boxMon, field, &rank);
+    }
+    else
+    {
+        u32 bits = GetBoxMonData(boxMon, MON_DATA_SINNOH_RIBBONS) | (1u << ribbon);
+        SetBoxMonData(boxMon, MON_DATA_SINNOH_RIBBONS, &bits);
+    }
+}
+
+u32 CountGen4Ribbons(struct BoxPokemon *boxMon)
+{
+    u32 i, count = 0, bits = GetBoxMonData(boxMon, MON_DATA_SINNOH_RIBBONS);
+
+    for (i = 0; i < RIBBON_G4_NUM_SINNOH_SET; i++)
+        count += (bits >> i) & 1;
+    for (i = 0; i < 5; i++)
+        count += GetBoxMonData(boxMon, MON_DATA_SUPER_COOL_RIBBON + i);
+    return count;
+}

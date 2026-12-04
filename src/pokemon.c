@@ -2431,6 +2431,25 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }.combinedValue;
             }
             break;
+        // Pokémon World: Gen IV ribbons
+        case MON_DATA_SUPER_COOL_RIBBON:
+            retVal = GetSubstruct0(boxMon)->superCoolRibbon;
+            break;
+        case MON_DATA_SUPER_BEAUTY_RIBBON:
+            retVal = GetSubstruct0(boxMon)->superBeautyRibbon;
+            break;
+        case MON_DATA_SUPER_CUTE_RIBBON:
+            retVal = GetSubstruct0(boxMon)->superCuteRibbon;
+            break;
+        case MON_DATA_SUPER_SMART_RIBBON:
+            retVal = GetSubstruct1(boxMon)->superSmartRibbon;
+            break;
+        case MON_DATA_SUPER_TOUGH_RIBBON:
+            retVal = GetSubstruct1(boxMon)->superToughRibbon;
+            break;
+        case MON_DATA_SINNOH_RIBBONS:
+            retVal = boxMon->sinnohRibbons;
+            break;
         default:
             break;
         }
@@ -2869,6 +2888,25 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             substruct1->evolutionTracker2 = evoTracker.tracker2;
             break;
         }
+        // Pokémon World: Gen IV ribbons
+        case MON_DATA_SUPER_COOL_RIBBON:
+            SET8(GetSubstruct0(boxMon)->superCoolRibbon);
+            break;
+        case MON_DATA_SUPER_BEAUTY_RIBBON:
+            SET8(GetSubstruct0(boxMon)->superBeautyRibbon);
+            break;
+        case MON_DATA_SUPER_CUTE_RIBBON:
+            SET8(GetSubstruct0(boxMon)->superCuteRibbon);
+            break;
+        case MON_DATA_SUPER_SMART_RIBBON:
+            SET8(GetSubstruct1(boxMon)->superSmartRibbon);
+            break;
+        case MON_DATA_SUPER_TOUGH_RIBBON:
+            SET8(GetSubstruct1(boxMon)->superToughRibbon);
+            break;
+        case MON_DATA_SINNOH_RIBBONS:
+            SET32(boxMon->sinnohRibbons);
+            break;
         default:
             break;
         }

@@ -12,4 +12,11 @@ struct Gen4RibbonInfo
 
 extern const struct Gen4RibbonInfo gGen4RibbonsInfo[RIBBON_G4_COUNT];
 
+struct BoxPokemon;
+// Super Contest ribbons go in order, like Gen III's: having a rank counts the ranks below it,
+// and giving one never lowers the rank already won.
+bool32 HasGen4Ribbon(struct BoxPokemon *boxMon, enum Gen4Ribbon ribbon);
+void GiveGen4Ribbon(struct BoxPokemon *boxMon, enum Gen4Ribbon ribbon);
+u32 CountGen4Ribbons(struct BoxPokemon *boxMon);
+
 #endif // GUARD_RIBBONS_GEN4_H

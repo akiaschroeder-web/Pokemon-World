@@ -1,4 +1,4 @@
-// Pokémon World web/PC build: the save chip, as 128 KB of memory.
+// Pokémon World web/PC build: the save chip, as 136 KB of memory (34 sectors, see save.h).
 // Same interface as src/agb_flash*.c (which talk to the real chip on a cartridge).
 // The platform layer stores this memory to disk or to the browser after writes.
 
@@ -7,9 +7,10 @@
 #include "global.h"
 #include "gba/flash_internal.h"
 #include "agb_flash.h"
+#include "save.h"
 
 #define FLASH_SECTOR_SIZE  0x1000
-#define FLASH_SECTOR_COUNT 32
+#define FLASH_SECTOR_COUNT SECTORS_COUNT   // 34 (include/save.h)
 
 extern unsigned char gPlatformFlash[];
 void Web_MarkSaveDirty(void);

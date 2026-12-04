@@ -10,7 +10,7 @@ unsigned char gPlatformIoRegs[0x400] __attribute__ ((aligned (4)));
 unsigned char gPlatformPltt[PLTT_SIZE] __attribute__ ((aligned (4)));
 unsigned char gPlatformVram[VRAM_SIZE] __attribute__ ((aligned (4)));
 unsigned char gPlatformOam[OAM_SIZE] __attribute__ ((aligned (4)));
-unsigned char gPlatformFlash[131072] __attribute__ ((aligned (4)));
+unsigned char gPlatformFlash[0x22000] __attribute__ ((aligned (4)));   // 34 save sectors (include/save.h)
 
 static uint32_t CPUReadMemory(const void *src)
 {

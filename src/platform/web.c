@@ -27,7 +27,8 @@ extern IntrFunc gIntrTable[];
 extern unsigned char gPlatformFlash[];
 void AgbMain(void);
 
-#define FLASH_SIZE 0x20000
+#include "save_upgrade.h"
+#define FLASH_SIZE 0x22000   // 34 save sectors (include/save.h); saves of 0x20000 are the old layout
 
 
 static u16 sGbaFrame[DISPLAY_WIDTH * DISPLAY_HEIGHT];
@@ -46,8 +47,9 @@ EM_JS(void, Web_PresentFrame, (const void *rgba), {
     Module.pwPresentFrame(rgba);
 });
 
-EM_JS(void, Web_LoadSave, (void *dest, int size), {
-    Module.pwLoadSave(dest, size);
+// returns how many bytes the stored save had (0: none)
+EM_JS(int, Web_LoadSave, (void *dest, int size), {
+    return Module.pwLoadSave(dest, size) | 0;
 });
 
 EM_JS(void, Web_StoreSave, (const void *src, int size), {
@@ -168,6 +170,18 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugFlagOn(int flag)
     FlagSet(flag);
 }
 
+// The harness's "call": empty the player's party (the PC with no Pokémon in the party); 1: into the boxes
+#include "pokemon.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugEmptyParty(int toBoxes)
+{
+    if (toBoxes)
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+            if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE)
+                CopyMonToPC(&gPlayerParty[i]);
+    ZeroPlayerPartyMons();
+    gPlayerPartyCount = 0;
+}
+
 // The harness's "call": give the party a Pokémon, (level << 16) | species (the scenes that ask for an
 // event Pokémon: Black's PokePartyFindEx, bit 24: met in a fateful encounter)
 #include "script_pokemon_util.h"
@@ -215,10 +229,27 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugLevelLead(int level)
     emscripten_log(1, "[gim] lead (species %d) now level %d", species, level);
 }
 
+// The harness: a Z-Move for the lead, (move << 16) | held item (a Z-Crystal): the lead holds the item,
+// knows the move in its first slot, and the bag gets the Z-Power Ring
+#include "item.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugZSetup(int packed)
+{
+    struct Pokemon *mon = &gPlayerParty[0];
+    u16 item = packed & 0xFFFF, move = (packed >> 16) & 0xFFFF;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+    if (move)
+        SetMonMoveSlot(mon, move, 0);
+    if (!CheckBagHasItem(ITEM_Z_POWER_RING, 1))
+        AddBagItem(ITEM_Z_POWER_RING, 1);
+    emscripten_log(1, "[gim] lead holds item %d, move %d, ring %d", item, move, CheckBagHasItem(ITEM_Z_POWER_RING, 1));
+}
+
 // The harness: warp to a map's tile, (group << 24) | (num << 16) | (x << 8) | y, done between frames
 // on the map like the save
 #include "field_screen_effect.h"
 static bool8 sWarpRequested;
+#include "badge_case.h"
+static bool8 sBadgeCaseRequested;   // Web_DebugShowBadgeCase
 static s8 sWarpRequest[4];
 EMSCRIPTEN_KEEPALIVE void Web_DebugWarp(int packed)
 {
@@ -377,6 +408,11 @@ void VBlankIntrWait(void)
         SetWarpDestination(sWarpRequest[0], sWarpRequest[1], WARP_ID_NONE, sWarpRequest[2], sWarpRequest[3]);
         DoWarp();
     }
+    if (sBadgeCaseRequested && gMain.callback2 == CB2_Overworld && !ScriptContext_IsEnabled())
+    {
+        sBadgeCaseRequested = FALSE;
+        ShowBadgeCase(CB2_ReturnToField);
+    }
     if (sSongRequest)   // the harness: play a song as a sound effect (Web_DebugPlaySong), between frames
     {
         PlaySE(sSongRequest);
@@ -399,8 +435,12 @@ void Web_MarkSaveDirty(void)
 
 int main(void)
 {
+    int loaded;
+
     memset(gPlatformFlash, 0xFF, FLASH_SIZE);
-    Web_LoadSave(gPlatformFlash, FLASH_SIZE);
+    loaded = Web_LoadSave(gPlatformFlash, FLASH_SIZE);
+    if (loaded > 0 && loaded <= OLD_SAVE_FLASH_SIZE && UpgradeOldSaveLayout(gPlatformFlash))
+        Web_MarkSaveDirty();   // store it back in the new layout
     REG_KEYINPUT = KEYS_MASK;
     REG_VCOUNT = DISPLAY_HEIGHT + 1;
     AgbMain();
@@ -519,4 +559,64 @@ _Noreturn void Web_FatalLog(const char *fmt, ...)
     va_end(ap);
     emscripten_log(EM_LOG_CONSOLE | EM_LOG_ERROR, "[fatal] %s", buf);
     __builtin_trap();
+}
+
+// The harness: put an item in the bag (item id), e.g. the Dynamax Band (705) or Tera Orb (772)
+EMSCRIPTEN_KEEPALIVE void Web_DebugGiveItem(int item)
+{
+    if (!CheckBagHasItem(item, 1))
+        AddBagItem(item, 1);
+    emscripten_log(1, "[gim] bag has item %d: %d", item, CheckBagHasItem(item, 1));
+}
+
+// The harness: open the Badge Case from the field; mask = the Unova badges to set first (bit n: badge n + 1)
+EMSCRIPTEN_KEEPALIVE void Web_DebugShowBadgeCase(int mask)
+{
+    for (int i = 0; i < 8; i++)
+        if (mask & (1 << i))
+            FlagSet(FLAG_UNOVA_BADGE01_GET + i);
+    sBadgeCaseRequested = TRUE;
+}
+
+// The harness: Gen IV ribbons on the lead. mode 1 gives Sinnoh Champ, Footprint, Premier,
+// Cool Ultra, then Cool Great (which must not lower Ultra), Tough Master; any mode logs them.
+#include "ribbons_gen4.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugGen4Ribbons(int mode)
+{
+    struct BoxPokemon *box = &gPlayerParty[0].box;
+    if (mode == 1)
+    {
+        GiveGen4Ribbon(box, RIBBON_G4_SINNOH_CHAMPION);
+        GiveGen4Ribbon(box, RIBBON_G4_FOOTPRINT);
+        GiveGen4Ribbon(box, RIBBON_G4_PREMIER);
+        GiveGen4Ribbon(box, RIBBON_G4_COOL_ULTRA);
+        GiveGen4Ribbon(box, RIBBON_G4_COOL_GREAT);
+        GiveGen4Ribbon(box, RIBBON_G4_TOUGH_MASTER);
+    }
+    emscripten_log(1, "[rib] boxmon %d bytes, mon %d; bits %x cool %d beauty %d tough %d count %d; champ %d footprint %d premier %d legend %d coolUltra %d coolMaster %d toughGreat %d; species %d checksumOK %d",
+        (int)sizeof(struct BoxPokemon), (int)sizeof(struct Pokemon),
+        GetBoxMonData(box, MON_DATA_SINNOH_RIBBONS), GetBoxMonData(box, MON_DATA_SUPER_COOL_RIBBON),
+        GetBoxMonData(box, MON_DATA_SUPER_BEAUTY_RIBBON), GetBoxMonData(box, MON_DATA_SUPER_TOUGH_RIBBON),
+        CountGen4Ribbons(box),
+        HasGen4Ribbon(box, RIBBON_G4_SINNOH_CHAMPION), HasGen4Ribbon(box, RIBBON_G4_FOOTPRINT),
+        HasGen4Ribbon(box, RIBBON_G4_PREMIER), HasGen4Ribbon(box, RIBBON_G4_LEGEND),
+        HasGen4Ribbon(box, RIBBON_G4_COOL_ULTRA), HasGen4Ribbon(box, RIBBON_G4_COOL_MASTER),
+        HasGen4Ribbon(box, RIBBON_G4_TOUGH_GREAT),
+        GetBoxMonData(box, MON_DATA_SPECIES), !GetBoxMonData(box, MON_DATA_SANITY_IS_BAD_EGG));
+}
+
+#include "pokemon_storage_system.h"
+#include "money.h"
+// The harness: data that sits after the widened Pokémon in the save (checks src/save_upgrade.c)
+EMSCRIPTEN_KEEPALIVE void Web_DebugSaveTail(void)
+{
+    u32 i, flags = 0, vars = 0;
+    for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->unovaFlags); i++)
+        flags += __builtin_popcount(gSaveBlock1Ptr->unovaFlags[i]);
+    for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->unovaVars); i++)
+        vars += gSaveBlock1Ptr->unovaVars[i] != 0;
+    emscripten_log(1, "[tail] box1 name %02x %02x %02x %02x wallpaper %d currentBox %d; unova flags set %d vars set %d; party %d; money %d",
+        gPokemonStoragePtr->boxNames[0][0], gPokemonStoragePtr->boxNames[0][1], gPokemonStoragePtr->boxNames[0][2],
+        gPokemonStoragePtr->boxNames[0][3], gPokemonStoragePtr->boxWallpapers[1], gPokemonStoragePtr->currentBox,
+        flags, vars, gPlayerPartyCount, GetMoney(&gSaveBlock1Ptr->money));
 }
