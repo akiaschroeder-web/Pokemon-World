@@ -803,3 +803,11 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugOutfit(int packed)
     gSpecialVar_Result = packed & 0xFF;
     PW_SetOutfit();
 }
+
+// Pokémon World: a wild battle with `species` at level 5 (to see the player's battle pictures).
+#include "battle_setup.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugWildBattle(int species)
+{
+    CreateScriptedWildMon(species, 5, ITEM_NONE);
+    BattleSetup_StartScriptedWildBattle();
+}

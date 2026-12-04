@@ -757,6 +757,16 @@ const u16 gTrainerPalette_PwRosa[] = INCGFX_U16("graphics/trainers/front_pics/ro
 const u8 gTrainerBackPic_PwRosa[] = INCGFX_U8("graphics/trainers/back_pics/rosa.png", ".4bpp");
 const u16 gTrainerBackPicPalette_PwRosa[] = INCGFX_U16("graphics/trainers/back_pics/rosa.png", ".gbapal");
 
+// Pokémon World: Omega Ruby / Alpha Sapphire's Brendan and May (outfits; tools/pokemon_world/oras_outfits.py)
+const u32 gTrainerFrontPic_PwOrasBrendan[] = INCGFX_U32("graphics/trainers/front_pics/brendan_oras.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwOrasBrendan[] = INCGFX_U16("graphics/trainers/front_pics/brendan_oras.png", ".gbapal");
+const u8 gTrainerBackPic_PwOrasBrendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan_oras.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwOrasBrendan[] = INCGFX_U16("graphics/trainers/back_pics/brendan_oras.png", ".gbapal");
+const u32 gTrainerFrontPic_PwOrasMay[] = INCGFX_U32("graphics/trainers/front_pics/may_oras.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwOrasMay[] = INCGFX_U16("graphics/trainers/front_pics/may_oras.png", ".gbapal");
+const u8 gTrainerBackPic_PwOrasMay[] = INCGFX_U8("graphics/trainers/back_pics/may_oras.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwOrasMay[] = INCGFX_U16("graphics/trainers/back_pics/may_oras.png", ".gbapal");
+
 #include "trainers_hns_gfx.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_gfx.h" // Pokémon World: Pokémon Black's battle pictures (generated)
 #include "trainers_unova_back.h" // Pokémon World: Pokémon Black's battle back sprites (bw/backpics.py)
@@ -1705,6 +1715,16 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwRosa, gTrainerPalette_PwRosa),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_PwRosa, gTrainerBackPicPalette_PwRosa, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_PW_ORAS_BRENDAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwOrasBrendan, gTrainerPalette_PwOrasBrendan),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_PwOrasBrendan, gTrainerBackPicPalette_PwOrasBrendan, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_PW_ORAS_MAY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwOrasMay, gTrainerPalette_PwOrasMay),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_PwOrasMay, gTrainerBackPicPalette_PwOrasMay, sBackAnims_Hoenn),
     },
 #include "trainers_hns_table.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_table.h" // Pokémon World: Pokémon Black's battle pictures (generated)

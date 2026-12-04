@@ -173,6 +173,10 @@ PW_GFX_SET(gObjectEventGraphicsInfo_PwRsBrendan)
 PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwRsBrendan)
 PW_GFX_SET(gObjectEventGraphicsInfo_PwRsMay)
 PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwRsMay)
+PW_GFX_SET(gObjectEventGraphicsInfo_PwOrasBrendan)
+PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwOrasBrendan)
+PW_GFX_SET(gObjectEventGraphicsInfo_PwOrasMay)
+PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwOrasMay)
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBarry;
 
 #define PLAYER_SET(prefix)                               \
@@ -253,6 +257,9 @@ static const struct PwOutfit sPwOutfits[] =
     // Ruby and Sapphire's own Brendan and May (from pret/pokeruby)
     {PW_DESIGN_BRENDAN, COMPOUND_STRING("Ruby & Sapphire"), PLAYER_SET(gObjectEventGraphicsInfo_PwRsBrendan), TRAINER_PIC_RS_BRENDAN},
     {PW_DESIGN_MAY,     COMPOUND_STRING("Ruby & Sapphire"), PLAYER_SET(gObjectEventGraphicsInfo_PwRsMay),     TRAINER_PIC_RS_MAY},
+    // Omega Ruby and Alpha Sapphire's (the owner's sprite sheets; tools/pokemon_world/oras_outfits.py)
+    {PW_DESIGN_BRENDAN, COMPOUND_STRING("ORAS"),            PLAYER_SET(gObjectEventGraphicsInfo_PwOrasBrendan), TRAINER_PIC_PW_ORAS_BRENDAN},
+    {PW_DESIGN_MAY,     COMPOUND_STRING("ORAS"),            PLAYER_SET(gObjectEventGraphicsInfo_PwOrasMay),     TRAINER_PIC_PW_ORAS_MAY},
 };
 
 // Old saves have no design: they play as Emerald's Brendan or May.
