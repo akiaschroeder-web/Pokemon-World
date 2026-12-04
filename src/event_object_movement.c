@@ -562,6 +562,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_PwOrasBrendanReflection, OBJ_EVENT_PAL_TAG_PW_ORAS_BRENDAN_REFLECTION},
     {gObjectEventPal_PwOrasMay,               OBJ_EVENT_PAL_TAG_PW_ORAS_MAY},
     {gObjectEventPal_PwOrasMayReflection,     OBJ_EVENT_PAL_TAG_PW_ORAS_MAY_REFLECTION},
+    {gObjectEventPal_PwAlolaRed,              OBJ_EVENT_PAL_TAG_PW_ALOLA_RED},
+    {gObjectEventPal_PwAlolaRedReflection,    OBJ_EVENT_PAL_TAG_PW_ALOLA_RED_REFLECTION},
 #if 1 // Proyecto Sinnoh: gráficos de Rojo Fuego siempre disponibles (antes IS_FRLG)
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
@@ -811,6 +813,13 @@ static const u16 sReflectionPaletteTags_PwOrasMay[] = {
     OBJ_EVENT_PAL_TAG_PW_ORAS_MAY_REFLECTION,
 };
 
+static const u16 sReflectionPaletteTags_PwAlolaRed[] = {
+    OBJ_EVENT_PAL_TAG_PW_ALOLA_RED_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_ALOLA_RED_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_ALOLA_RED_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_ALOLA_RED_REFLECTION,
+};
+
 static const u16 sReflectionPaletteTags_PwHilda[] = {
     OBJ_EVENT_PAL_TAG_PW_HILDA_REFLECTION,
     OBJ_EVENT_PAL_TAG_PW_HILDA_REFLECTION,
@@ -856,6 +865,7 @@ static const struct PairedPalettes sPlayerReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_RS_MAY,           sReflectionPaletteTags_PwRsMay},
     {OBJ_EVENT_PAL_TAG_PW_ORAS_BRENDAN,  sReflectionPaletteTags_PwOrasBrendan},
     {OBJ_EVENT_PAL_TAG_PW_ORAS_MAY,      sReflectionPaletteTags_PwOrasMay},
+    {OBJ_EVENT_PAL_TAG_PW_ALOLA_RED,     sReflectionPaletteTags_PwAlolaRed},
     {OBJ_EVENT_PAL_TAG_PW_HILDA,         sReflectionPaletteTags_PwHilda},
     {OBJ_EVENT_PAL_TAG_PW_LYRA,          sReflectionPaletteTags_PwLyra},
     {OBJ_EVENT_PAL_TAG_PW_NATE,          sReflectionPaletteTags_PwNate},
@@ -953,6 +963,7 @@ static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_RS_MAY,           sReflectionPaletteTags_PwRsMay},
     {OBJ_EVENT_PAL_TAG_PW_ORAS_BRENDAN,  sReflectionPaletteTags_PwOrasBrendan},
     {OBJ_EVENT_PAL_TAG_PW_ORAS_MAY,      sReflectionPaletteTags_PwOrasMay},
+    {OBJ_EVENT_PAL_TAG_PW_ALOLA_RED,     sReflectionPaletteTags_PwAlolaRed},
     {OBJ_EVENT_PAL_TAG_PW_HILDA,         sReflectionPaletteTags_PwHilda},
     {OBJ_EVENT_PAL_TAG_PW_LYRA,          sReflectionPaletteTags_PwLyra},
     {OBJ_EVENT_PAL_TAG_PW_NATE,          sReflectionPaletteTags_PwNate},

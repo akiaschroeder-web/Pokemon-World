@@ -1260,6 +1260,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_PW_ORAS_BRENDAN_REFLECTION 0x1F4D
 #define OBJ_EVENT_PAL_TAG_PW_ORAS_MAY                0x1F4E
 #define OBJ_EVENT_PAL_TAG_PW_ORAS_MAY_REFLECTION     0x1F4F
+// Pokémon World: Red in Alola, as Red's outfit
+#define OBJ_EVENT_PAL_TAG_PW_ALOLA_RED               0x1F50
+#define OBJ_EVENT_PAL_TAG_PW_ALOLA_RED_REFLECTION    0x1F51
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos

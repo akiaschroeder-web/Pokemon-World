@@ -30,6 +30,8 @@ static const u8 sText_Hilda[] = _("HILDA");
 static const u8 sText_Lyra[] = _("LYRA");
 static const u8 sText_Nate[] = _("NATE");
 static const u8 sText_Rosa[] = _("ROSA");
+static const u8 sText_Red[] = _("RED");
+static const u8 sText_Leaf[] = _("LEAF");
 
 const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT] =
 {
@@ -47,6 +49,9 @@ const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT] =
     [PW_DESIGN_LYRA]    = { sText_Lyra,    FEMALE, TRUE,  TRAINER_PIC_PW_LYRA },
     [PW_DESIGN_NATE]    = { sText_Nate,    MALE,   TRUE,  TRAINER_PIC_PW_NATE },
     [PW_DESIGN_ROSA]    = { sText_Rosa,    FEMALE, TRUE,  TRAINER_PIC_PW_ROSA },
+    // FireRed / LeafGreen's players
+    [PW_DESIGN_RED]     = { sText_Red,     MALE,   TRUE,  TRAINER_PIC_RED },
+    [PW_DESIGN_LEAF]    = { sText_Leaf,    FEMALE, TRUE,  TRAINER_PIC_LEAF },
 };
 
 // ---------------------------------------------------------------- choices
@@ -178,6 +183,35 @@ PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwOrasBrendan)
 PW_GFX_SET(gObjectEventGraphicsInfo_PwOrasMay)
 PW_GFX_SET_PLAYER_EXTRA(gObjectEventGraphicsInfo_PwOrasMay)
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBarry;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwRedAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwRedUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwRedWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwRedDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Red;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Leaf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedDecorating;
 
 #define PLAYER_SET(prefix)                               \
     {                                                    \
@@ -190,6 +224,20 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBarry
         [PW_STATE_FISHING]    = &prefix##Fishing,        \
         [PW_STATE_WATERING]   = &prefix##Watering,       \
         [PW_STATE_DECORATING] = &prefix##Decorating,     \
+    }
+
+// FRLG's own sheets where FRLG draws the pose; tools/pokemon_world/frlg_designs.py's for the rest.
+#define FRLG_SET(frlg, pw)                               \
+    {                                                    \
+        [PW_STATE_NORMAL]     = &frlg##Normal,           \
+        [PW_STATE_MACH_BIKE]  = &frlg##Bike,             \
+        [PW_STATE_ACRO_BIKE]  = &pw##AcroBike,           \
+        [PW_STATE_SURFING]    = &frlg##Surf,             \
+        [PW_STATE_FIELD_MOVE] = &frlg##FieldMove,        \
+        [PW_STATE_UNDERWATER] = &pw##Underwater,         \
+        [PW_STATE_FISHING]    = &frlg##Fish,             \
+        [PW_STATE_WATERING]   = &pw##Watering,           \
+        [PW_STATE_DECORATING] = &pw##Decorating,         \
     }
 
 // The rival only ever walks, bikes, surfs or uses a field move.
@@ -222,6 +270,8 @@ static const struct ObjectEventGraphicsInfo *const sPlayerGfx[PW_DESIGN_COUNT][P
     [PW_DESIGN_LYRA]    = PLAYER_SET(gObjectEventGraphicsInfo_PwLyra),
     [PW_DESIGN_NATE]    = PLAYER_SET(gObjectEventGraphicsInfo_PwNate),
     [PW_DESIGN_ROSA]    = PLAYER_SET(gObjectEventGraphicsInfo_PwRosa),
+    [PW_DESIGN_RED]     = FRLG_SET(gObjectEventGraphicsInfo_Red, gObjectEventGraphicsInfo_PwRed),
+    [PW_DESIGN_LEAF]    = FRLG_SET(gObjectEventGraphicsInfo_Green, gObjectEventGraphicsInfo_PwLeaf),
 };
 
 static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW_STATE_COUNT] =
@@ -238,6 +288,9 @@ static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW
     [PW_DESIGN_LYRA]    = RIVAL_SET(gObjectEventGraphicsInfo_RivalPwLyra),
     [PW_DESIGN_NATE]    = RIVAL_SET(gObjectEventGraphicsInfo_RivalPwNate),
     [PW_DESIGN_ROSA]    = RIVAL_SET(gObjectEventGraphicsInfo_RivalPwRosa),
+    // as rivals, FRLG's own Red and Leaf (they have their own palettes, apart from the player's)
+    [PW_DESIGN_RED]     = SINGLE_SET(gObjectEventGraphicsInfo_Red),
+    [PW_DESIGN_LEAF]    = SINGLE_SET(gObjectEventGraphicsInfo_Leaf),
 };
 
 // ---------------------------------------------------------------- outfits
@@ -260,6 +313,9 @@ static const struct PwOutfit sPwOutfits[] =
     // Omega Ruby and Alpha Sapphire's (the owner's sprite sheets; tools/pokemon_world/oras_outfits.py)
     {PW_DESIGN_BRENDAN, COMPOUND_STRING("ORAS"),            PLAYER_SET(gObjectEventGraphicsInfo_PwOrasBrendan), TRAINER_PIC_PW_ORAS_BRENDAN},
     {PW_DESIGN_MAY,     COMPOUND_STRING("ORAS"),            PLAYER_SET(gObjectEventGraphicsInfo_PwOrasMay),     TRAINER_PIC_PW_ORAS_MAY},
+    // Red in Alola (the owner's walking sheet, on Red's own sheets; tools/pokemon_world/frlg_designs.py).
+    // No battle pictures of his own yet: FireRed Red's.
+    {PW_DESIGN_RED,     COMPOUND_STRING("Alola"),           FRLG_SET(gObjectEventGraphicsInfo_PwAlolaRed, gObjectEventGraphicsInfo_PwAlolaRed), TRAINER_PIC_RED},
 };
 
 // Old saves have no design: they play as Emerald's Brendan or May.

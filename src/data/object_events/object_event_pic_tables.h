@@ -3205,6 +3205,135 @@ static const struct SpriteFrameImage sPicTable_PwHilbertWatering[] = {
 static const struct SpriteFrameImage sPicTable_PwHilbertDecorating[] = {
     obj_frame_tiles(gObjectEventPic_PwHilbertDecorating),
 };
+static const struct SpriteFrameImage sPicTable_PwRedAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PwRedAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwRedUnderwater[] = {
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwRedUnderwater, 4, 4, 2),
+};
+static const struct SpriteFrameImage sPicTable_PwRedWatering[] = {
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PwRedWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPicTable_PwRedDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_PwRedDecorating),
+};
+static const struct SpriteFrameImage sPicTable_PwLeafAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PwLeafAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwLeafUnderwater[] = {
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwLeafUnderwater, 4, 4, 2),
+};
+static const struct SpriteFrameImage sPicTable_PwLeafWatering[] = {
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PwLeafWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPicTable_PwLeafDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_PwLeafDecorating),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedNormal[] = {
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwAlolaRedNormal, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 11),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 12),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 13),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PwAlolaRedBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedSurf[] = {
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedSurfRun, 2, 4, 2),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedItem[] = {
+    overworld_ascending_frames(gObjectEventPic_PwAlolaRedItem, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedFish[] = {
+    overworld_ascending_frames(gObjectEventPic_PwAlolaRedFish, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PwAlolaRedAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedUnderwater[] = {
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaRedUnderwater, 4, 4, 2),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedWatering[] = {
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PwAlolaRedWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPicTable_PwAlolaRedDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_PwAlolaRedDecorating),
+};
 static const struct SpriteFrameImage sPicTable_PwRsBrendanNormal[] = {
     overworld_ascending_frames(gObjectEventPic_PwRsBrendanNormalRunning, 2, 4),
 };

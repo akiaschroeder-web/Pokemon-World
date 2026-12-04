@@ -2183,6 +2183,14 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
             sheet.data = sRegionMapPlayerIcon_RosaGfx;
             palette.data = sRegionMapPlayerIcon_RosaPal;
             break;
+        case PW_DESIGN_RED:
+            sheet.data = sRegionMapPlayerIcon_RedGfx;
+            palette.data = sRegionMapPlayerIcon_RedPal;
+            break;
+        case PW_DESIGN_LEAF:
+            sheet.data = sRegionMapPlayerIcon_LeafGfx;
+            palette.data = sRegionMapPlayerIcon_LeafPal;
+            break;
         default: // nothing chosen (old saves): Brendan or May, as above
             break;
         }

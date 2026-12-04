@@ -22,6 +22,8 @@ enum PwDesign
     PW_DESIGN_LYRA,
     PW_DESIGN_NATE,
     PW_DESIGN_ROSA,
+    PW_DESIGN_RED,      // FireRed / LeafGreen's players (their own sheets, the rest in tools/pokemon_world/frlg_designs.py)
+    PW_DESIGN_LEAF,
     PW_DESIGN_COUNT
 };
 

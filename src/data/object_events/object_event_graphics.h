@@ -486,6 +486,27 @@ const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_even
 
 const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
+// Pokémon World: what FRLG's Red and Leaf lack as player designs (tools/pokemon_world/frlg_designs.py)
+const u32 gObjectEventPic_PwRedAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/red/pw_acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwRedUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/red/pw_underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwRedWatering[] = INCGFX_U32("graphics/object_events/pics/people/red/pw_watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwRedDecorating[] = INCGFX_U32("graphics/object_events/pics/people/red/pw_decorating.png", ".4bpp");
+// Pokémon World: Red in Alola (tools/pokemon_world/frlg_designs.py), on Red's sheets
+const u16 gObjectEventPic_PwAlolaRedNormal[] = INCGFX_U16("graphics/object_events/pics/people/alola_red/normal.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_PwAlolaRedBike[] = INCGFX_U16("graphics/object_events/pics/people/alola_red/bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_PwAlolaRedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/alola_red/surf_run.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_PwAlolaRedFish[] = INCGFX_U16("graphics/object_events/pics/people/alola_red/fish.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_PwAlolaRedItem[] = INCGFX_U16("graphics/object_events/pics/people/alola_red/item.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_PwAlolaRedAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/alola_red/pw_acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwAlolaRedUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/alola_red/pw_underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwAlolaRedWatering[] = INCGFX_U32("graphics/object_events/pics/people/alola_red/pw_watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwAlolaRedDecorating[] = INCGFX_U32("graphics/object_events/pics/people/alola_red/pw_decorating.png", ".4bpp");
+const u16 gObjectEventPal_PwAlolaRed[] = INCGFX_U16("graphics/object_events/palettes/alola_red.pal", ".gbapal");
+const u16 gObjectEventPal_PwAlolaRedReflection[] = INCGFX_U16("graphics/object_events/palettes/alola_red_reflection.pal", ".gbapal");
+const u32 gObjectEventPic_PwLeafAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/leaf/pw_acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwLeafUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/leaf/pw_underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwLeafWatering[] = INCGFX_U32("graphics/object_events/pics/people/leaf/pw_watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PwLeafDecorating[] = INCGFX_U32("graphics/object_events/pics/people/leaf/pw_decorating.png", ".4bpp");
 const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");
 const u16 gObjectEventPal_NpcPink[] = INCGFX_U16("graphics/object_events/palettes/npc_pink.pal", ".gbapal");
 const u16 gObjectEventPal_NpcGreen[] = INCGFX_U16("graphics/object_events/palettes/npc_green.pal", ".gbapal");
