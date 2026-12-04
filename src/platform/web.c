@@ -758,3 +758,17 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugRival(int design)
         Web_AsciiOf(GetTrainerNameFromId(TRAINER_MAY_ROUTE_103_MUDKIP)), GetTrainerPicFromId(TRAINER_MAY_ROUTE_103_MUDKIP), TRAINER_PIC_MAY);
     emscripten_log(1, "[rival] world rival: name %s pic %d", PW_GetWorldRivalName() ? Web_AsciiOf(PW_GetWorldRivalName()) : "-", PW_GetWorldRivalTrainerPic(0));
 }
+
+// Elm's starters after a starter from another region: puts the player in front of Cyndaquil's
+// ball in Elm's lab, at the choice (VAR_NEWBARKTOWN_LABSTATE 1), with FLAG_SYS_POKEMON_GET set
+// as Oak's (or any professor's) starter leaves it.
+EMSCRIPTEN_KEEPALIVE void Web_DebugElmStarters(int unused)
+{
+    FlagSet(FLAG_SYS_POKEMON_GET);
+    FlagClear(FLAG_JOHTO_GOT_STARTER);
+    FlagClear(FLAG_HIDE_CHIKORITABALL);
+    FlagClear(FLAG_HIDE_CYNDAQUILBALL);
+    FlagClear(FLAG_HIDE_TOTODILEBALL);
+    VarSet(VAR_NEWBARKTOWN_LABSTATE, 1);
+    Web_DebugWarp((MAP_GROUP(MAP_NEW_BARK_TOWN_LAB_HNS) << 24) | (MAP_NUM(MAP_NEW_BARK_TOWN_LAB_HNS) << 16) | (9 << 8) | 5);
+}

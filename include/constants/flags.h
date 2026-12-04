@@ -1703,6 +1703,8 @@
 #define FLAG_UNOVA_BADGE06_GET                      (PW_FLAGS_START + 0x3D) // Jet
 #define FLAG_UNOVA_BADGE07_GET                      (PW_FLAGS_START + 0x3E) // Freeze
 #define FLAG_UNOVA_BADGE08_GET                      (PW_FLAGS_START + 0x3F) // Legend
+// Got a starter from Prof. Elm. FLAG_SYS_POKEMON_GET is shared by all regions (any starter).
+#define FLAG_JOHTO_GOT_STARTER                      (PW_FLAGS_START + 0x40)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

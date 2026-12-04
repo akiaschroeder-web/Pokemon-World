@@ -86,7 +86,8 @@ NewBarkTown_Lab_Hns_EventScript_Elm::
 	goto_if_ge VAR_NEWBARKTOWN_LABSTATE, 6, NewBarkTown_Lab_Hns_EventScript_ElmState5
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 2, CopNewBarkTown_Lab_EventScript_ElmState2_Hns
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 3, CopNewBarkTown_Lab_EventScript_ElmState2_Hns
-	goto_if_set FLAG_SYS_POKEMON_GET, NewBarkTown_Lab_Hns_EventScript_MrPokemon
+	call NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter
+	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_Hns_EventScript_MrPokemon
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 1, NewBarkTown_Lab_Hns_EventScript_ElmChoosePokemon
 	end
 
@@ -160,9 +161,24 @@ NewBarkTown_Lab_Hns_EventScript_ShouldntTouch::
 	end
 
 
+@ Pokémon World: whether the player has had their starter from Elm (VAR_RESULT). Not
+@ FLAG_SYS_POKEMON_GET, which a starter from another region's professor sets too.
+@ Saves from before FLAG_JOHTO_GOT_STARTER: a ball taken from the table also means it.
+NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter::
+	setvar VAR_RESULT, TRUE
+	goto_if_set FLAG_JOHTO_GOT_STARTER, NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter_End
+	goto_if_ge VAR_NEWBARKTOWN_LABSTATE, 2, NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter_End
+	goto_if_set FLAG_HIDE_CHIKORITABALL, NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter_End
+	goto_if_set FLAG_HIDE_CYNDAQUILBALL, NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter_End
+	goto_if_set FLAG_HIDE_TOTODILEBALL, NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter_End
+	setvar VAR_RESULT, FALSE
+NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter_End:
+	return
+
 NewBarkTown_Lab_Hns_EventScript_ChikoritaBall::
 	lock
-	goto_if_set FLAG_SYS_POKEMON_GET, NewBarkTown_Lab_Hns_EventScript_ShouldntTouch
+	call NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter
+	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_Hns_EventScript_ShouldntTouch
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 1, NewBarkTown_Lab_Hns_EventScript_ChikoritaBall_Choice
 	msgbox NewBarkTown_Lab_Hns_Text_ShouldntTouch, MSGBOX_DEFAULT
 	release
@@ -184,7 +200,8 @@ NewBarkTown_Lab_Hns_EventScript_ChikoritaBall_Choice::
 
 NewBarkTown_Lab_Hns_EventScript_CyndaquilBall::
 	lock
-	goto_if_set FLAG_SYS_POKEMON_GET, NewBarkTown_Lab_Hns_EventScript_ShouldntTouch
+	call NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter
+	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_Hns_EventScript_ShouldntTouch
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 1, NewBarkTown_Lab_Hns_EventScript_CyndaquilBall_Choice
 	msgbox NewBarkTown_Lab_Hns_Text_ShouldntTouch, MSGBOX_DEFAULT
 	closemessage
@@ -206,7 +223,8 @@ NewBarkTown_Lab_Hns_EventScript_CyndaquilBall_Choice::
 
 NewBarkTown_Lab_Hns_EventScript_TotodileBall::
 	lock
-	goto_if_set FLAG_SYS_POKEMON_GET, NewBarkTown_Lab_Hns_EventScript_ShouldntTouch
+	call NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter
+	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_Hns_EventScript_ShouldntTouch
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 1, NewBarkTown_Lab_Hns_EventScript_TotodileBall_Choice
 	msgbox NewBarkTown_Lab_Hns_Text_ShouldntTouch, MSGBOX_DEFAULT
 	release
@@ -240,7 +258,9 @@ NewBarkTown_Lab_Hns_EventScript_ChoseStarter::
 	removeobject VAR_LAST_TALKED
 	msgbox NewBarkTown_Lab_Hns_Text_ChoseStarter, MSGBOX_DEFAULT
 	givemon PLAYER_STARTER_SPECIES, 5
+	copyvar VAR_0x8006, VAR_RESULT @ Pokémon World: party or PC, for the nickname
 	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_JOHTO_GOT_STARTER
 	playfanfare MUS_OBTAIN_ITEM
 	bufferspeciesname STR_VAR_1, PLAYER_STARTER_SPECIES
 	message NewBarkTown_Lab_Hns_Text_ReceivedStarter
@@ -249,22 +269,33 @@ NewBarkTown_Lab_Hns_EventScript_ChoseStarter::
 	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_Hns_EventScript_ChoseStarter_NicknameStarter_Nuzlocke
 	msgbox NewBarkTown_Lab_Hns_Text_Nickname, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, NewBarkTown_Lab_Hns_EventScript_NicknameStarter
+	call_if_eq VAR_0x8006, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
 	callnative UpdateFollowingPokemon
 	release
 	end
 
+@ Pokémon World: names the starter just received, not the first Pokémon in the party (the
+@ player may already have a starter from another region), or the one in the PC if the party was full.
 NewBarkTown_Lab_Hns_EventScript_NicknameStarter::
-	setvar VAR_0x8004, 0
+	goto_if_eq VAR_0x8006, MON_GIVEN_TO_PC, NewBarkTown_Lab_Hns_EventScript_NicknameStarterInPC
+	getpartysize
+	subvar VAR_RESULT, 1
+	copyvar VAR_0x8004, VAR_RESULT
 	call Common_EventScript_NameReceivedPartyMon
+	callnative UpdateFollowingPokemon
+	release
+	end
+
+NewBarkTown_Lab_Hns_EventScript_NicknameStarterInPC::
+	call Common_EventScript_NameReceivedBoxMon
+	call Common_EventScript_TransferredToPC
+	release
 	end
 
 NewBarkTown_Lab_Hns_EventScript_ChoseStarter_NicknameStarter_Nuzlocke::
 	message NewBarkTown_Lab_Hns_Text_Nickname
 	waitmessage
-	setvar VAR_0x8004, 0
-	call Common_EventScript_NameReceivedPartyMon
-	release
-	end
+	goto NewBarkTown_Lab_Hns_EventScript_NicknameStarter
 
 NewBarkTown_Lab_Hns_EventScript_MrPokemon::
 	setvar VAR_NEWBARKTOWN_LABSTATE, 2
