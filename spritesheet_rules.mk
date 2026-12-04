@@ -51,32 +51,35 @@ $(OBJEVENTGFXDIR)/people/kris_hns/running.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
 # Pokémon World: Hilbert, Hilda, Lyra, Nate and Rosa (tools/pokemon_world/new_designs.py)
-$(OBJEVENTGFXDIR)/people/hilbert/walking.4bpp: %.4bpp: %.png
+# These sheets also depend on this file: they were first built with the generic rule (scrambled), and
+# the web build's CI cache kept those .4bpp files after these rules were added, because the PNGs never
+# changed. With this file as a prerequisite, a change to a rule here rebuilds its sheets.
+$(OBJEVENTGFXDIR)/people/hilbert/walking.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/hilbert/running.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/hilbert/running.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/hilda/walking.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/hilda/walking.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/hilda/running.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/hilda/running.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/lyra/walking.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/lyra/walking.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/lyra/running.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/lyra/running.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/nate/walking.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/nate/walking.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/nate/running.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/nate/running.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/rosa/walking.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/rosa/walking.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
-$(OBJEVENTGFXDIR)/people/rosa/running.4bpp: %.4bpp: %.png
+$(OBJEVENTGFXDIR)/people/rosa/running.4bpp: %.4bpp: %.png spritesheet_rules.mk
 	$(GFX) $< $@ -mwidth 2 -mheight 4
