@@ -1,0 +1,6 @@
+--- 01-start: frame 60
+--- 02-intro: frame 467
+--- 03-title: frame 725
+--- 04-menu: frame 862
+--- 05-after-A: frame 1156
+frames run: 1161
