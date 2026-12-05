@@ -28,7 +28,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
       "x": 17,
       "y": 9,
       "elevation": 3,
@@ -41,7 +41,7 @@
       "flag": "0x2282"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
       "x": 20,
       "y": 11,
       "elevation": 3,
@@ -54,7 +54,7 @@
       "flag": "0x2283"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
       "x": 14,
       "y": 11,
       "elevation": 3,
@@ -67,7 +67,7 @@
       "flag": "0x2284"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_3",
       "x": 14,
       "y": 9,
       "elevation": 3,
@@ -80,7 +80,7 @@
       "flag": "0x2285"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_4",
       "x": 20,
       "y": 9,
       "elevation": 3,

@@ -640,6 +640,12 @@ def check_zone(ctx, z):
                     body = label_body(repo, sev[0]['script']) if sev else ''
                     okk = okk and bool(sev) and not cev and (var == 'TRIGGER_ALWAYS' or
                                                              ('goto_if_ne %s, %d,' % (var, ref)) in body)
+                elif 1 <= typ <= 4:
+                    # src/data/bw_dir_triggers.h: { map, x, y, type, var, value, script }
+                    okk = okk and not cev and any(
+                        r[0] == m['id'] and r[1:4] == (str(f[1]), str(f[2]), str(typ))
+                        and r[4] == ('0' if var == 'TRIGGER_ALWAYS' else var) and r[5] == str(ref)
+                        for r in header_rows('bw_dir_triggers.h', 7))
                 elif not talk:
                     okk = okk and any(e['var'] == var and e['var_value'] == str(ref) for e in cev)
         if talk and var is None:
@@ -648,10 +654,8 @@ def check_zone(ctx, z):
             else:
                 c.add(item=it)
         elif not okk:
-            c.add(miss='a square of it has no %s' % ('A-press sign checking its work' if talk else 'coord event'), item=it)
-        elif 1 <= typ <= 4:
-            c.add(diff='type %d (runs while on it moving or pressing %s): ours runs it on stepping onto it'
-                       % (typ, ('up', 'down', 'left', 'right')[typ - 1]), item=it)
+            c.add(miss='a square of it has no %s' % ('A-press sign checking its work' if talk else
+                                                    'row in bw_dir_triggers.h' if 1 <= typ <= 4 else 'coord event'), item=it)
         else:
             c.add(item=it)
 
@@ -1109,7 +1113,11 @@ def check_global(ctx):
     c = cat('overworld sprites (objCodes NPCs and ActorNew use)')
     for o in sorted(objs):
         g = repo.objgfx.get(o)
-        if not g:
+        if not g and 0xA2 <= o <= 0xB1:
+            # Black 0x0216e3d8: its look is the code in work 0x4020 + (o - 0xA2); ours OBJ_EVENT_GFX_VAR_n
+            # (src/event_data.c -> BwScript_VarLook)
+            c.add(item='%d (work 0x%X)' % (o, 0x4020 + o - 0xA2))
+        elif not g:
             c.add(miss='no sprite (a 3D model or an unread format)', item=str(o))
         else:
             c.add(item=str(o))
@@ -1150,8 +1158,9 @@ def check_global(ctx):
             if all(str(s_) in sc for s_ in want):
                 c.add(item=it)
                 cg = cat('season swaps: our map grid (collision)')
+                seasons_done = {r[1] for r in header_rows('bw_season_grid.h', 4) if r[0] != '0xFFFF'}
                 for s_ in want:
-                    if kind or chunk_grid(rom, vals[0]) != chunk_grid(rom, vals[s_]):
+                    if (kind or chunk_grid(rom, vals[0]) != chunk_grid(rom, vals[s_])) and str(s_) not in seasons_done:
                         cg.add(diff='only the 3D model swaps; the walkable grid stays spring\'s', item='%s, season %d' % (it, s_))
                     else:
                         cg.add(item='%s, season %d' % (it, s_))
@@ -1176,6 +1185,18 @@ def check_global(ctx):
     for k, (path, what) in {'in-game trades (a/1/6/5)': ('src/data/bw_trades.h', 'trade table'),
                             'easy chat words (BW)': ('src/data/bw_easy_chat.h', 'easy chat table')}.items():
         cat(k).add(item=path) if os.path.exists(path) else cat(k).add(miss='%s not generated (%s)' % (what, path), item=k)
+
+
+_HEADERS = {}
+
+
+def header_rows(name, width):
+    """Rows { a, b, ... } of a generated header src/data/<name> (numbers and names as text)."""
+    if name not in _HEADERS:
+        s = open(os.path.join(HERE, '..', '..', '..', 'src', 'data', name)).read()
+        _HEADERS[name] = [tuple(x.strip() for x in m.split(','))
+                          for m in re.findall(r'^    \{ (.*?) \},$', s, re.M) if m.count(',') == width - 1]
+    return _HEADERS[name]
 
 
 def chunk_grid(rom, cid):

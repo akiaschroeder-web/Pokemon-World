@@ -41,7 +41,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_NONE",
       "x": 20,
       "y": 34,
       "elevation": 3,
@@ -54,7 +54,7 @@
       "flag": "0x2270"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_NONE",
       "x": 21,
       "y": 34,
       "elevation": 3,
@@ -67,7 +67,7 @@
       "flag": "0x2270"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_NONE",
       "x": 22,
       "y": 34,
       "elevation": 3,
@@ -80,7 +80,7 @@
       "flag": "0x2270"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_NONE",
       "x": 23,
       "y": 34,
       "elevation": 3,

@@ -327,3 +327,5 @@ const u32 gObjectEventPic_UnovaObj220[] = INCGFX_U32("graphics/object_events/pic
 const u16 gObjectEventPal_UnovaObj220[] = INCGFX_U16("graphics/object_events/pics/unova/obj220.png", ".gbapal");
 const u32 gObjectEventPic_UnovaObj4407[] = INCGFX_U32("graphics/object_events/pics/unova/obj4407.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_UnovaObj4407[] = INCGFX_U16("graphics/object_events/pics/unova/obj4407.png", ".gbapal");
+const u32 gObjectEventPic_UnovaNone[] = INCGFX_U32("graphics/object_events/pics/unova/none.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_UnovaNone[] = INCGFX_U16("graphics/object_events/pics/unova/none.png", ".gbapal");

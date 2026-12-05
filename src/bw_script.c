@@ -1527,6 +1527,22 @@ static void BwSetNpcScript(u16 index, u16 script)
     }
 }
 
+// Black 0x0216e3d8: an actor with object code 0xA2 + n looks like the code in work 0x4020 + n (with no
+// script system: 10). Ours: the converter gives those NPCs OBJ_EVENT_GFX_VAR_n. A code with no look of
+// ours (0: a blank registry entry, Black draws nothing) is the blank look.
+u16 BwScript_VarLook(u8 n)
+{
+    u32 i;
+    u16 code;
+    if (BwScript_CurrentZone() == 0xFFFF)
+        return 0xFFFF;
+    code = BwVarGet(0x4020 + n);
+    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
+        if (sBwObjGfx[i][0] == code)
+            return sBwObjGfx[i][1];
+    return OBJ_EVENT_GFX_UNOVA_NONE;
+}
+
 // Black 0x02162774: NPC `index`'s object code (its look when it's made)
 static void BwSetNpcGfx(u16 index, u16 objCode)
 {
@@ -1688,8 +1704,67 @@ static void BwMoveBg(u16 index, u16 x, u16 z)
 }
 
 // The map's grid is loaded (RunOnLoadMapScript): moved warps take their tiles along.
+#include "data/bw_season_grid.h"   // sBwSeasonGridMaps / sBwSeasonGrid (import_bw.py season_tiles)
+
+// Black draws other chunks in summer, autumn or winter (Icirrus City's frozen ponds...) and walks on
+// their grid: ours has spring's, so the season's tiles go in when the map loads. BW's season: the
+// month's (Jan/May/Sep spring, as BwSeasonMusic)
+static void BwApplySeasonGrid(void)
+{
+    u32 i, k;
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    u8 season = (GetMonth() - MONTH_JAN) % 4;
+    for (i = 0; i < ARRAY_COUNT(sBwSeasonGridMaps); i++)
+    {
+        if (sBwSeasonGridMaps[i].map != map || sBwSeasonGridMaps[i].season != season)
+            continue;
+        for (k = 0; k < sBwSeasonGridMaps[i].count; k++)
+        {
+            const u16 *r = sBwSeasonGrid[sBwSeasonGridMaps[i].first + k];
+            MapGridSetMetatileEntryAt(r[0] + MAP_OFFSET, r[1] + MAP_OFFSET, r[2]);
+        }
+    }
+}
+
+#include "data/bw_dir_triggers.h"   // sBwDirTriggers (import_bw.py write_dir_triggers)
+
+// Black's triggers of types 1-4 (0x0218a784 -> 0x021627c8, the direction -> type at 0x0216279c: up 1,
+// down 2, left 3, right 4): the first one, in Black's order, on the player's tile with that type whose
+// condition holds (its work equals the value; work 0 none). The field checks it after a step with the
+// way just walked, then the way held if another (0x0218a7f0), and standing with a held way other than
+// the one faced (0x0218a824) - src/field_control_avatar.c
+bool32 BwScript_DirTrigger(u8 dir)
+{
+    u32 i, type;
+    s16 x, y;
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    switch (dir)
+    {
+    case DIR_NORTH: type = 1; break;
+    case DIR_SOUTH: type = 2; break;
+    case DIR_WEST:  type = 3; break;
+    case DIR_EAST:  type = 4; break;
+    default: return FALSE;
+    }
+    PlayerGetDestCoords(&x, &y);
+    x -= MAP_OFFSET;
+    y -= MAP_OFFSET;
+    for (i = 0; i < ARRAY_COUNT(sBwDirTriggers); i++)
+    {
+        const struct BwDirTrigger *t = &sBwDirTriggers[i];
+        if (t->map != map || t->type != type || t->x != x || t->y != y)
+            continue;
+        if (t->var && VarGet(t->var) != t->value)
+            continue;
+        ScriptContext_SetupScript(t->script);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void BwScript_OnLoadMap(void)
 {
+    BwApplySeasonGrid();
     BwApplyMovedEvents(TRUE);
 }
 

@@ -15,25 +15,6 @@
   "connections": null,
   "object_events": [],
   "warp_events": [],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 15,
-      "y": 24,
-      "elevation": 0,
-      "var": "0x4B11",
-      "var_value": "0",
-      "script": "Unova_EntreeForest_Z281_EventScript_Trigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 16,
-      "y": 24,
-      "elevation": 0,
-      "var": "0x4B11",
-      "var_value": "0",
-      "script": "Unova_EntreeForest_Z281_EventScript_Trigger0"
-    }
-  ],
+  "coord_events": [],
   "bg_events": []
 }

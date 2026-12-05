@@ -164,3 +164,4 @@
     [OBJ_EVENT_GFX_UNOVA_OBJ219] = &gObjectEventGraphicsInfo_UnovaObj219,
     [OBJ_EVENT_GFX_UNOVA_OBJ220] = &gObjectEventGraphicsInfo_UnovaObj220,
     [OBJ_EVENT_GFX_UNOVA_OBJ4407] = &gObjectEventGraphicsInfo_UnovaObj4407,
+    [OBJ_EVENT_GFX_UNOVA_NONE] = &gObjectEventGraphicsInfo_UnovaNone,

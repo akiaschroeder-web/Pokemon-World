@@ -164,3 +164,4 @@
     {gObjectEventPal_UnovaObj219, OBJ_EVENT_PAL_TAG_UNOVA_OBJ219},
     {gObjectEventPal_UnovaObj220, OBJ_EVENT_PAL_TAG_UNOVA_OBJ220},
     {gObjectEventPal_UnovaObj4407, OBJ_EVENT_PAL_TAG_UNOVA_OBJ4407},
+    {gObjectEventPal_UnovaNone, OBJ_EVENT_PAL_TAG_UNOVA_NONE},

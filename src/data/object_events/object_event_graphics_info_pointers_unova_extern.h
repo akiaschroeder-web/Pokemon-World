@@ -164,3 +164,4 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj218
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj219;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj220;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaObj4407;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnovaNone;

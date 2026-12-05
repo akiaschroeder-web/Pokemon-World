@@ -24,6 +24,8 @@ s32 BwScript_WarpEventOf(u16 bwWarp);              // our first warp event for B
 s32 BwScript_BwWarpOfEvent(s32 warpEvent);         // Black's warp an event of ours belongs to (-1)
 u16 BwScript_Song(u16 bwSound);                    // our song for Black's sound id (0: none)
 u16 BwScript_VarGet(u16 id);
+bool32 BwScript_DirTrigger(u8 dir);                 // Black's trigger types 1-4 for a direction (DIR_*); TRUE: one started
+u16 BwScript_VarLook(u8 n);                         // OBJ_EVENT_GFX_VAR_n in Unova: our look; 0xFFFF: not Unova
 u32 BwMapReplaceBits(void);                        // MapReplace ids that are on (bit n = id n)
 s32 BwScript_ZoneAllowsFly(void);                  // Black's fly-from flag here (Fly, Teleport); -1: not Unova
 s32 BwScript_ZoneWeather(void);                    // Black's weather here today (WEATHER_*); -1: the map's own

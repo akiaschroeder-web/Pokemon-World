@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bw_script.h"
 #include "event_data.h"
 #include "pokedex.h"
 
@@ -209,6 +210,10 @@ bool8 VarSet(u16 id, u16 value)
 
 u16 VarGetObjectEventGraphicsId(u8 id)
 {
+    // Pokémon World: in Unova the look is Black's (work 0x4020 + id holds an object code, src/bw_script.c)
+    u16 gfx = BwScript_VarLook(id);
+    if (gfx != 0xFFFF)
+        return gfx;
     return VarGet(VAR_OBJ_GFX_ID_0 + id);
 }
 

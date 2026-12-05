@@ -197,7 +197,7 @@
       "flag": "0x22D3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
       "x": 7,
       "y": 22,
       "elevation": 3,
@@ -210,7 +210,7 @@
       "flag": "0x22D4"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
       "x": 12,
       "y": 26,
       "elevation": 3,
@@ -223,7 +223,7 @@
       "flag": "0x22D5"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_3",
       "x": 5,
       "y": 25,
       "elevation": 3,

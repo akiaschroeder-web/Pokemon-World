@@ -196,6 +196,16 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         DespawnAllOverworldWildEncounters(OWE_GENERATED, WILD_CHECK_REPEL);
         if (FindTaskIdByFunc(Task_FollowerNPCOutOfDoor) == TASK_NONE && TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
+        // Pokémon World: Black's direction triggers - the way just walked, then the way held (src/bw_script.c)
+        if (BwScript_DirTrigger(playerDirection)
+         || (input->dpadDirection && input->dpadDirection != playerDirection && BwScript_DirTrigger(input->dpadDirection)))
+            return TRUE;
+    }
+    // Pokémon World: standing on one of Black's direction triggers and pressing another way than faced
+    else if (input->heldDirection && input->dpadDirection && input->dpadDirection != playerDirection
+          && gPlayerAvatar.tileTransitionState == T_NOT_MOVING && BwScript_DirTrigger(input->dpadDirection))
+    {
+        return TRUE;
     }
 
     if ((input->checkStandardWildEncounter) && ((input->dpadDirection == 0) || input->dpadDirection == playerDirection))

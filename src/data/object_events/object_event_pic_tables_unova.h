@@ -1892,3 +1892,7 @@ static const struct SpriteFrameImage sPicTable_UnovaObj4407[] = {
     overworld_frame(gObjectEventPic_UnovaObj4407, 4, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_UnovaNone[] = {
+    overworld_frame(gObjectEventPic_UnovaNone, 2, 2, 0),
+};
+
