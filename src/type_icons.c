@@ -3,6 +3,7 @@
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_gimmick.h"
+#include "battle_interface.h"
 #include "decompress.h"
 #include "graphics.h"
 #include "pokedex.h"
@@ -54,6 +55,15 @@ const struct Coords16 sTypeIconPositions[][2] =
     [B_POSITION_OPPONENT_RIGHT] =
     {
         [TRUE] = {85, 39},
+    },
+    // Pokémon World: a triple battle's middles (their x; SetTypeIconXY places triples by the healthboxes)
+    [B_POSITION_PLAYER_CENTER] =
+    {
+        [TRUE] = {150, 75},
+    },
+    [B_POSITION_OPPONENT_CENTER] =
+    {
+        [TRUE] = {91, 29},
     },
 };
 
@@ -387,6 +397,15 @@ static bool32 ShouldSkipSecondType(enum Type types[], u32 typeNum)
 
 static void SetTypeIconXY(s32* x, s32* y, u32 position, bool32 useDoubleBattleCoords, u32 typeNum)
 {
+    if (IsTripleBattle())
+    {
+        // Pokémon World: beside each triple battle healthbox, as in a double battle
+        s16 hx, hy;
+        GetBattlerHealthboxCoords(GetBattlerAtPosition(position), &hx, &hy);
+        *x = hx + ((position & BIT_SIDE) == B_SIDE_PLAYER ? -15 : 53);
+        *y = hy - 5 + (11 * typeNum);
+        return;
+    }
     *x = sTypeIconPositions[position][useDoubleBattleCoords].x;
     *y = sTypeIconPositions[position][useDoubleBattleCoords].y + (11 * typeNum);
 }
@@ -511,7 +530,7 @@ static s32 GetTypeIconHideMovement(bool32 useDoubleBattleCoords, u32 position)
 {
     if (useDoubleBattleCoords)
     {
-        if (position == B_POSITION_PLAYER_LEFT || position == B_POSITION_PLAYER_RIGHT)
+        if ((position & BIT_SIDE) == B_SIDE_PLAYER)
             return 1;
         else
             return -1;
@@ -531,6 +550,7 @@ static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, 
         {
         case B_POSITION_PLAYER_LEFT:
         case B_POSITION_PLAYER_RIGHT:
+        case B_POSITION_PLAYER_CENTER:
             if (xPos > sTypeIconPositions[position][useDoubleBattleCoords].x - 10)
                 return -1;
             break;

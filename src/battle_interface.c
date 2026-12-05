@@ -224,7 +224,8 @@ static const struct OamData sOamData_64x32 =
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[2] =
+// [2]: Pokémon World, a triple battle's middle (HealthboxTemplateIndex)
+static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[3] =
 {
     {
         .tileTag = TAG_HEALTHBOX_PLAYER1_TILE,
@@ -235,10 +236,15 @@ static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[2] =
         .tileTag = TAG_HEALTHBOX_PLAYER2_TILE,
         .paletteTag = TAG_HEALTHBOX_PAL,
         .oam = &sOamData_64x32,
+    },
+    {
+        .tileTag = TAG_HEALTHBOX_PLAYER3_TILE,
+        .paletteTag = TAG_HEALTHBOX_PAL,
+        .oam = &sOamData_64x32,
     }
 };
 
-static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[2] =
+static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[3] =
 {
     {
         .tileTag = TAG_HEALTHBOX_OPPONENT1_TILE,
@@ -249,8 +255,21 @@ static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[2] =
         .tileTag = TAG_HEALTHBOX_OPPONENT2_TILE,
         .paletteTag = TAG_HEALTHBOX_PAL,
         .oam = &sOamData_64x32,
+    },
+    {
+        .tileTag = TAG_HEALTHBOX_OPPONENT3_TILE,
+        .paletteTag = TAG_HEALTHBOX_PAL,
+        .oam = &sOamData_64x32,
     }
 };
+
+// left 0, right 1, middle 2
+static u32 HealthboxTemplateIndex(enum BattlerId battler)
+{
+    if (IsBattlerCenter(battler))
+        return 2;
+    return GetBattlerPosition(battler) / 2;
+}
 
 static const struct SpriteTemplate sHealthboxSafariSpriteTemplate =
 {
@@ -298,6 +317,18 @@ static const struct SpriteTemplate sHealthbarSpriteTemplates[MAX_BATTLERS_COUNT]
     },
     {
         .tileTag = TAG_HEALTHBAR_OPPONENT2_TILE,
+        .paletteTag = TAG_HEALTHBAR_PAL,
+        .oam = &sOamData_Healthbar,
+        .callback = SpriteCB_HealthBar
+    },
+    [B_POSITION_PLAYER_CENTER] = {
+        .tileTag = TAG_HEALTHBAR_PLAYER3_TILE,
+        .paletteTag = TAG_HEALTHBAR_PAL,
+        .oam = &sOamData_Healthbar,
+        .callback = SpriteCB_HealthBar
+    },
+    [B_POSITION_OPPONENT_CENTER] = {
+        .tileTag = TAG_HEALTHBAR_OPPONENT3_TILE,
         .paletteTag = TAG_HEALTHBAR_PAL,
         .oam = &sOamData_Healthbar,
         .callback = SpriteCB_HealthBar
@@ -599,6 +630,8 @@ static const union TextColor sHealthBoxTextColor =
 // The same goes for a 2 vs 1 where opponent has only one Pokémon.
 enum BattleCoordTypes GetBattlerCoordsIndex(enum BattlerId battler)
 {
+    if (IsTripleBattle())
+        return BATTLE_COORDS_DOUBLES;
     if (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT && gPartiesCount[B_TRAINER_PLAYER] == 1 && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         return BATTLE_COORDS_SINGLES;
     else if (GetBattlerPosition(battler) == B_POSITION_OPPONENT_LEFT && gPartiesCount[B_TRAINER_OPPONENT_A] == 1 && !(gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS))
@@ -607,6 +640,14 @@ enum BattleCoordTypes GetBattlerCoordsIndex(enum BattlerId battler)
         return BATTLE_COORDS_DOUBLES;
     else
         return BATTLE_COORDS_SINGLES;
+}
+
+// Pokémon World: the row of sBattlerCoords / sBattlerHealthboxCoords to use: a triple battle's own
+enum BattleCoordTypes GetBattlerCoordsTable(enum BattlerId battler)
+{
+    if (IsTripleBattle())
+        return BATTLE_COORDS_TRIPLES;
+    return GetBattlerCoordsIndex(battler);
 }
 
 u8 CreateBattlerHealthboxSprites(enum BattlerId battler)
@@ -658,14 +699,14 @@ u8 CreateBattlerHealthboxSprites(enum BattlerId battler)
     {
         if (IsOnPlayerSide(battler))
         {
-            healthboxLeftSpriteId = CreateSprite(&sHealthboxPlayerSpriteTemplates[GetBattlerPosition(battler) / 2], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
-            healthboxRightSpriteId = CreateSpriteAtEnd(&sHealthboxPlayerSpriteTemplates[GetBattlerPosition(battler) / 2], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
+            healthboxLeftSpriteId = CreateSprite(&sHealthboxPlayerSpriteTemplates[HealthboxTemplateIndex(battler)], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
+            healthboxRightSpriteId = CreateSpriteAtEnd(&sHealthboxPlayerSpriteTemplates[HealthboxTemplateIndex(battler)], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
             data6 = 1;
         }
         else
         {
-            healthboxLeftSpriteId = CreateSprite(&sHealthboxOpponentSpriteTemplates[GetBattlerPosition(battler) / 2], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
-            healthboxRightSpriteId = CreateSpriteAtEnd(&sHealthboxOpponentSpriteTemplates[GetBattlerPosition(battler) / 2], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
+            healthboxLeftSpriteId = CreateSprite(&sHealthboxOpponentSpriteTemplates[HealthboxTemplateIndex(battler)], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
+            healthboxRightSpriteId = CreateSpriteAtEnd(&sHealthboxOpponentSpriteTemplates[HealthboxTemplateIndex(battler)], DISPLAY_WIDTH, DISPLAY_HEIGHT, 1);
             data6 = 2;
         }
         gSprites[healthboxLeftSpriteId].oam.affineParam = healthboxRightSpriteId;
@@ -852,12 +893,22 @@ static const s16 sBattlerHealthboxCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT
         [B_POSITION_OPPONENT_LEFT]  = { 44,  19 },
         [B_POSITION_OPPONENT_RIGHT] = { 32,  44 },
     },
+    // Pokémon World: three to a side, the ends above and below the middle
+    [BATTLE_COORDS_TRIPLES] =
+    {
+        [B_POSITION_PLAYER_LEFT]     = { 159, 60 },
+        [B_POSITION_PLAYER_CENTER]   = { 165, 80 },
+        [B_POSITION_PLAYER_RIGHT]    = { 171, 100 },
+        [B_POSITION_OPPONENT_LEFT]   = { 44,  14 },
+        [B_POSITION_OPPONENT_CENTER] = { 38,  34 },
+        [B_POSITION_OPPONENT_RIGHT]  = { 32,  54 },
+    },
 };
 
 void GetBattlerHealthboxCoords(enum BattlerId battler, s16 *x, s16 *y)
 {
     enum BattlerPosition position = GetBattlerPosition(battler);
-    enum BattleCoordTypes index = GetBattlerCoordsIndex(battler);
+    enum BattleCoordTypes index = GetBattlerCoordsTable(battler);
 
     *x = sBattlerHealthboxCoords[index][position][0];
     *y = sBattlerHealthboxCoords[index][position][1];

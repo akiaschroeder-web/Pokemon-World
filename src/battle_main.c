@@ -3807,6 +3807,31 @@ enum
     STATE_SELECTION_SCRIPT_MAY_RUN
 };
 
+// Pokémon World: a triple battle's side chooses its actions left, then middle, then right
+static bool32 IsTriplePreviousChooserDone(enum BattlerPosition position)
+{
+    enum BattlerPosition side = position & BIT_SIDE;
+    enum BattlerPosition before[2];
+    u32 n = 0;
+
+    if (IsCenterPosition(position))
+    {
+        before[n++] = side | B_FLANK_LEFT;
+    }
+    else if (position & BIT_FLANK)
+    {
+        before[n++] = side | B_FLANK_LEFT;
+        before[n++] = (side == B_SIDE_PLAYER) ? B_POSITION_PLAYER_CENTER : B_POSITION_OPPONENT_CENTER;
+    }
+    for (u32 i = 0; i < n; i++)
+    {
+        enum BattlerId b = GetBattlerAtPosition(before[i]);
+        if (!(gAbsentBattlerFlags & (1u << b)) && gBattleCommunication[b] != STATE_WAIT_ACTION_CONFIRMED)
+            return FALSE;
+    }
+    return TRUE;
+}
+
 static void HandleTurnActionSelectionState(void)
 {
     s32 i;
@@ -3829,7 +3854,8 @@ static void HandleTurnActionSelectionState(void)
             // fallthrough
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
             gBattleStruct->monToSwitchIntoId[battler] = PARTY_SIZE;
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI
+            if (IsTripleBattle() ? IsTriplePreviousChooserDone(position)
+                : gBattleTypeFlags & BATTLE_TYPE_MULTI
                 || (position & BIT_FLANK) == B_FLANK_LEFT
                 || gAbsentBattlerFlags & 1u << GetBattlerAtPosition(GetPartnerPosition(position))
                 || gBattleCommunication[GetBattlerAtPosition(GetPartnerPosition(position))] == STATE_WAIT_ACTION_CONFIRMED)

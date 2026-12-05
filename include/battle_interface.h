@@ -8,6 +8,8 @@ enum BattleCoordTypes
 {
     BATTLE_COORDS_SINGLES,
     BATTLE_COORDS_DOUBLES,
+    BATTLE_COORDS_TRIPLES,   // Pokémon World: only the position tables (GetBattlerCoordsTable); a triple battle's
+                             // healthboxes and the rest are a double battle's (GetBattlerCoordsIndex)
     BATTLE_COORDS_COUNT,
 };
 
@@ -42,6 +44,11 @@ enum
 #define TAG_HEALTHBAR_OPPONENT1_TILE    0xD705
 #define TAG_HEALTHBAR_PLAYER2_TILE      0xD706
 #define TAG_HEALTHBAR_OPPONENT2_TILE    0xD707
+// Pokémon World: the middles of a triple battle
+#define TAG_HEALTHBOX_PLAYER3_TILE      0xD703
+#define TAG_HEALTHBOX_OPPONENT3_TILE    0xD708
+#define TAG_HEALTHBAR_PLAYER3_TILE      0xD70D
+#define TAG_HEALTHBAR_OPPONENT3_TILE    0xD70E
 
 #define TAG_HEALTHBOX_PALS_1            0xD709
 #define TAG_HEALTHBOX_PALS_2            0xD70A
@@ -109,6 +116,7 @@ enum
 };
 
 enum BattleCoordTypes GetBattlerCoordsIndex(enum BattlerId battler);
+enum BattleCoordTypes GetBattlerCoordsTable(enum BattlerId battler);
 u8 CreateBattlerHealthboxSprites(enum BattlerId battler);
 u8 CreateSafariPlayerHealthboxSprites(void);
 void SetBattleBarStruct(enum BattlerId battler, u8 healthboxSpriteId, s32 maxVal, s32 oldVal, s32 receivedValue);

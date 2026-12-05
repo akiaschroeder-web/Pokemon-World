@@ -811,3 +811,48 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugWildBattle(int species)
     CreateScriptedWildMon(species, 5, ITEM_NONE);
     BattleSetup_StartScriptedWildBattle();
 }
+
+// Pokémon World: a battle against `trainerId`: type 0 = the trainer's own battle type, 1 = single,
+// 2 = double, 3 = triple (to test triple battles). Returns to the field afterwards.
+#include "data.h"
+#include "battle_controllers.h"
+#include "constants/battle_script_commands.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugBattleSprites(void)
+{
+    printf("main %u exec %#x comm %u,%u,%u,%u turnAct %u/%u cb2 %u\n", (u32)(uintptr_t)gBattleMainFunc, gBattleControllerExecFlags,
+           gBattleCommunication[0], gBattleCommunication[1], gBattleCommunication[2], gBattleCommunication[3],
+           gCurrentTurnActionNumber, gBattlersCount, (u32)(uintptr_t)gMain.callback2);
+    printf("script %#x cmd %u %u %u %u action %u atk %u def %u fainted %u eff %u state %u moveend %u\n", (u32)(uintptr_t)gBattlescriptCurrInstr,
+           gBattlescriptCurrInstr ? gBattlescriptCurrInstr[0] : 0, gBattlescriptCurrInstr ? gBattlescriptCurrInstr[1] : 0,
+           gBattlescriptCurrInstr ? gBattlescriptCurrInstr[2] : 0, gBattlescriptCurrInstr ? gBattlescriptCurrInstr[3] : 0,
+           gCurrentActionFuncId, gBattlerAttacker, gBattlerTarget, gBattlerFainted, gBattlerAbility, gBattleCommunication[MULTIUSE_STATE], gBattleScripting.moveendState);
+    for (u32 b = 0; b < gBattlersCount; b++)
+        printf("ctrl %u func %u action %u target %u buffA0 %u\n", b, (u32)(uintptr_t)gBattlerControllerFuncs[b],
+               gChosenActionByBattler[b], gBattleStruct->moveTarget[b], gBattleResources->bufferA[b][0]);
+    for (u32 b = 0; b < gBattlersCount; b++)
+    {
+        struct Sprite *h = &gSprites[gHealthboxSpriteIds[b]];
+        struct Sprite *m = &gSprites[gBattlerSpriteIds[b]];
+        printf("battler %u pos %u party %u species %u | hbox %u use %u inv %u xy %d,%d+%d,%d tile %u | mon %u use %u inv %u xy %d,%d+%d,%d\n",
+               b, gBattlerPositions[b], gBattlerPartyIndexes[b], gBattleMons[b].species,
+               gHealthboxSpriteIds[b], h->inUse, h->invisible, h->x, h->y, h->x2, h->y2, h->oam.tileNum,
+               gBattlerSpriteIds[b], m->inUse, m->invisible, m->x, m->y, m->x2, m->y2);
+    }
+}
+
+EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
+{
+    if (type == 0)
+        type = 1 + GetTrainerBattleType(trainerId);
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    if (type >= 2)
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    if (type == 3)
+        gBattleTypeFlags |= BATTLE_TYPE_TRIPLE;
+    TRAINER_BATTLE_PARAM.opponentA = trainerId;
+    TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
+    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_OPPONENT_A], GetTrainerStructFromId(trainerId));
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
+    CalculateEnemyPartyCount();
+    BattleSetup_StartTrainerBattle_Debug();
+}

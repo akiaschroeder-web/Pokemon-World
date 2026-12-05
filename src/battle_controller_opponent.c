@@ -134,6 +134,12 @@ static void Intro_WaitForShinyAnimAndHealthbox(enum BattlerId battler)
     bool8 healthboxAnimDone = FALSE;
     bool8 twoMons;
 
+    if (IsTripleBattle())
+    {
+        BtlController_TripleIntro_WaitForHealthboxes(battler);
+        return;
+    }
+
     twoMons = TwoOpponentIntroMons(battler);
     if (!twoMons || ((twoMons && (gBattleTypeFlags & BATTLE_TYPE_MULTI) && !BATTLE_TWO_VS_ONE_OPPONENT) || (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)))
     {
@@ -199,6 +205,12 @@ static void Intro_TryShinyAnimShowHealthbox(enum BattlerId battler)
     bool32 bgmRestored = FALSE;
     bool32 battlerAnimsDone = FALSE;
     bool32 twoMons;
+
+    if (IsTripleBattle())
+    {
+        BtlController_TripleIntro_ShowHealthboxes(battler, Intro_WaitForShinyAnimAndHealthbox);
+        return;
+    }
 
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].triedShinyMonAnim
      && !gBattleSpritesDataPtr->healthBoxesData[battler].ballAnimActive

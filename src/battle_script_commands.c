@@ -3389,6 +3389,47 @@ static void ChooseMonToSendOut(enum BattlerId battler, u8 slotId)
     MarkBattlerForControllerExec(battler);
 }
 
+// Pokémon World: triple battles. Each pass of openpartyscreen BS_FAINTED_MULTIPLE_1/_2 has the first
+// fainted battler of each side (left, middle, right) that has yet to choose its replacement choose it;
+// a fainted battler with nothing left to send out is marked absent.
+static void OpenTriplePartyScreens(void)
+{
+    static const enum BattlerPosition order[] = {
+        B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_CENTER, B_POSITION_PLAYER_RIGHT,
+        B_POSITION_OPPONENT_LEFT, B_POSITION_OPPONENT_CENTER, B_POSITION_OPPONENT_RIGHT,
+    };
+    bool32 sideChoosing[NUM_BATTLE_SIDES] = {FALSE};
+
+    for (u32 i = 0; i < ARRAY_COUNT(order); i++)
+    {
+        enum BattlerId battler = GetBattlerAtPosition(order[i]);
+        enum BattleSide side = GetBattlerSide(battler);
+
+        if (battler >= gBattlersCount || !(gHitMarker & HITMARKER_FAINTED(battler)) || gSpecialStatuses[battler].faintedHasReplacement)
+            continue;
+        if (HasNoMonsToSwitch(battler, PARTY_SIZE, PARTY_SIZE))
+        {
+            gAbsentBattlerFlags |= 1u << battler;
+            gHitMarker &= ~HITMARKER_FAINTED(battler);
+            BtlController_EmitCantSwitch(battler, B_COMM_TO_CONTROLLER);
+            MarkBattlerForControllerExec(battler);
+        }
+        else if (!sideChoosing[side])
+        {
+            // grey out the replacement a sidemate already chose (the party screen takes one)
+            u8 chosen = PARTY_SIZE;
+            for (enum BattlerId b = 0; b < gBattlersCount; b++)
+            {
+                if (b != battler && GetBattlerSide(b) == side && gSpecialStatuses[b].faintedHasReplacement)
+                    chosen = gBattleStruct->monToSwitchIntoId[b];
+            }
+            ChooseMonToSendOut(battler, chosen);
+            gSpecialStatuses[battler].faintedHasReplacement = TRUE;
+            sideChoosing[side] = TRUE;
+        }
+    }
+}
+
 static void Cmd_openpartyscreen(void)
 {
     CMD_ARGS(u8 battler:7, u8 partyScreenOptional:1, const u8 *failInstr);
@@ -3426,11 +3467,15 @@ static void Cmd_openpartyscreen(void)
                 }
             }
         }
+        else if (IsTripleBattle())
+        {
+            OpenTriplePartyScreens();
+        }
         else if (IsDoubleBattle())
         {
             bool32 hasReplacement;
 
-            hitmarkerFaintBits = gHitMarker >> 28;
+            hitmarkerFaintBits = HITMARKER_FAINTED_BITS(gHitMarker);
             for (enum BattlerId i = 0; i < gBattlersCount; i++)
             {
                 if (((1u << i) & hitmarkerFaintBits))
@@ -3491,11 +3536,16 @@ static void Cmd_openpartyscreen(void)
     }
     else if (cmd->battler == BS_FAINTED_MULTIPLE_2)
     {
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (IsTripleBattle())
+        {
+            OpenTriplePartyScreens();
+            gBattlescriptCurrInstr = cmd->nextInstr;
+        }
+        else if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         {
             if (IsDoubleBattle())
             {
-                hitmarkerFaintBits = gHitMarker >> 28;
+                hitmarkerFaintBits = HITMARKER_FAINTED_BITS(gHitMarker);
                 for (enum BattlerId i = 0; i < MAX_BATTLERS_COUNT / 2; i++)
                 {
                     if ((1 << GetPartnerBattler(i)) & hitmarkerFaintBits && (1 << i) & hitmarkerFaintBits)
@@ -3529,7 +3579,7 @@ static void Cmd_openpartyscreen(void)
             gBattlescriptCurrInstr = cmd->nextInstr;
         }
 
-        hitmarkerFaintBits = gHitMarker >> 28;
+        hitmarkerFaintBits = HITMARKER_FAINTED_BITS(gHitMarker);
 
         u32 fainted = 0;
         while (fainted < gBattlersCount && !((1u << fainted) & hitmarkerFaintBits))

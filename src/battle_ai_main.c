@@ -855,7 +855,7 @@ void SetAiLogicDataForTurn(struct AiLogicData *aiData)
 {
     memset(aiData, 0, sizeof(struct AiLogicData));
     gAiBattleData->aiUsingGimmick = 0;
-    if (IsDoubleBattle())
+    if (IsDoubleBattle() && !IsTripleBattle()) // Pokémon World: a triple battle's battlers aren't partner pairs
     {
         aiData->reverseBattlerLogicOrder = RandomPercentage(RNG_AI_REVERSE_BATTLER_LOGIC_ORDER, GetConfig(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE));
     }
@@ -953,7 +953,7 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
     gAiThinkingStruct->movesetIndex = 0;
 
     if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
-        BattleAI_SetupAIData(gBattleStruct->palaceFlags >> 4, battlerAtk);
+        BattleAI_SetupAIData(gBattleStruct->palaceFlags >> MAX_BATTLERS_COUNT, battlerAtk);
     else
         BattleAI_SetupAIData(0xF, battlerAtk);
 

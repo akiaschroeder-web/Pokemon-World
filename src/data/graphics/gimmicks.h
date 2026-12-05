@@ -142,6 +142,9 @@ static const struct SpriteSheet sBattler_GimmickSpritesheets[] =
     {sNormalIndicatorGfx, sizeof(sNormalIndicatorGfx), BATTLER_INDICATOR_TAG+1},
     {sNormalIndicatorGfx, sizeof(sNormalIndicatorGfx), BATTLER_INDICATOR_TAG+2},
     {sNormalIndicatorGfx, sizeof(sNormalIndicatorGfx), BATTLER_INDICATOR_TAG+3},
+    // Pokémon World: a triple battle's middles
+    {sNormalIndicatorGfx, sizeof(sNormalIndicatorGfx), BATTLER_INDICATOR_TAG+4},
+    {sNormalIndicatorGfx, sizeof(sNormalIndicatorGfx), BATTLER_INDICATOR_TAG+5},
 };
 
 static const struct SpriteTemplate sSpriteTemplate_BattlerIndicators[] =
@@ -174,4 +177,20 @@ static const struct SpriteTemplate sSpriteTemplate_BattlerIndicators[] =
         .oam = &sOamData_GimmickIndicator,
         .callback = SpriteCb_GimmickIndicator,
     },
+    [4] =
+    {
+        .tileTag = BATTLER_INDICATOR_TAG + 4,   // updated dynamically
+        .paletteTag = TAG_TERA_INDICATOR_PAL,   // updated dynamically
+        .oam = &sOamData_GimmickIndicator,
+        .callback = SpriteCb_GimmickIndicator,
+    },
+    [5] =
+    {
+        .tileTag = BATTLER_INDICATOR_TAG + 5,   // updated dynamically
+        .paletteTag = TAG_TERA_INDICATOR_PAL,   // updated dynamically
+        .oam = &sOamData_GimmickIndicator,
+        .callback = SpriteCb_GimmickIndicator,
+    },
 };
+STATIC_ASSERT(ARRAY_COUNT(sBattler_GimmickSpritesheets) == MAX_BATTLERS_COUNT, GimmickSpritesheetsPerBattler);
+STATIC_ASSERT(ARRAY_COUNT(sSpriteTemplate_BattlerIndicators) == MAX_BATTLERS_COUNT, GimmickIndicatorsPerBattler);

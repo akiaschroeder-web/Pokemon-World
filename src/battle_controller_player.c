@@ -412,6 +412,66 @@ static void HandleInputChooseAction(enum BattlerId battler)
     }
 }
 
+// Pokémon World: triple battles. Whether the player may aim `move` at `target`, and the cursor
+// stepping through the battlers it may aim at, in their order on the screen.
+static bool32 IsTripleSelectableTarget(enum BattlerId battler, enum BattlerId target, enum Move move, enum MoveTarget moveTarget)
+{
+    if (target >= gBattlersCount || !CanTargetBattler(battler, target, move))
+        return FALSE;
+    switch (moveTarget)
+    {
+    case TARGET_USER_OR_ALLY:
+        return IsBattlerAlly(battler, target) && AreBattlersAdjacent(battler, target);
+    case TARGET_ALLY:
+        return target != battler && IsBattlerAlly(battler, target) && AreBattlersAdjacent(battler, target);
+    case TARGET_OPPONENT:
+        return !IsBattlerAlly(battler, target) && CanMoveReachBattler(battler, target, move);
+    default:
+        return target != battler && CanMoveReachBattler(battler, target, move);
+    }
+}
+
+static const enum BattlerPosition sTripleScreenOrder[6] =
+{
+    B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_CENTER, B_POSITION_PLAYER_RIGHT,
+    B_POSITION_OPPONENT_RIGHT, B_POSITION_OPPONENT_CENTER, B_POSITION_OPPONENT_LEFT,
+};
+
+static void MoveTripleTargetCursor(enum BattlerId battler, enum Move move, enum MoveTarget moveTarget, s32 step)
+{
+    u32 i, k;
+    enum BattlerPosition position = GetBattlerPosition(gMultiUsePlayerCursor);
+    for (i = 0; i < ARRAY_COUNT(sTripleScreenOrder) && sTripleScreenOrder[i] != position; i++)
+        ;
+    for (k = 0; k < ARRAY_COUNT(sTripleScreenOrder); k++)
+    {
+        enum BattlerId target;
+        i = (i + ARRAY_COUNT(sTripleScreenOrder) + step) % ARRAY_COUNT(sTripleScreenOrder);
+        target = GetBattlerAtPosition(sTripleScreenOrder[i]);
+        if (IsTripleSelectableTarget(battler, target, move, moveTarget))
+        {
+            gMultiUsePlayerCursor = target;
+            break;
+        }
+    }
+    if (B_SHOW_EFFECTIVENESS)
+        MoveSelectionDisplayMoveEffectiveness(CheckTypeEffectiveness(battler, gMultiUsePlayerCursor), battler);
+}
+
+// The first target to show: the foe across (or the user, for a move on the user or an ally).
+static enum BattlerId GetTripleFirstTarget(enum BattlerId battler, enum Move move, enum MoveTarget moveTarget)
+{
+    enum BattlerId first = (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY) ? battler
+                         : (moveTarget == TARGET_ALLY) ? GetPartnerBattler(battler) : GetBattlerAcrossFoe(battler);
+    if (!IsTripleSelectableTarget(battler, first, move, moveTarget))
+    {
+        gMultiUsePlayerCursor = first;
+        MoveTripleTargetCursor(battler, move, moveTarget, 1);
+        return gMultiUsePlayerCursor;
+    }
+    return first;
+}
+
 void HandleInputChooseTarget(enum BattlerId battler)
 {
     enum BattlerId i;
@@ -471,7 +531,11 @@ void HandleInputChooseTarget(enum BattlerId battler)
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
 
-        if (moveTarget == TARGET_USER_OR_ALLY)
+        if (IsTripleBattle())
+        {
+            MoveTripleTargetCursor(battler, move, moveTarget, -1);
+        }
+        else if (moveTarget == TARGET_USER_OR_ALLY)
         {
             gMultiUsePlayerCursor ^= BIT_FLANK;
         }
@@ -527,7 +591,11 @@ void HandleInputChooseTarget(enum BattlerId battler)
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
 
-        if (moveTarget == TARGET_USER_OR_ALLY)
+        if (IsTripleBattle())
+        {
+            MoveTripleTargetCursor(battler, move, moveTarget, 1);
+        }
+        else if (moveTarget == TARGET_USER_OR_ALLY)
         {
             gMultiUsePlayerCursor ^= BIT_FLANK;
         }
@@ -736,6 +804,22 @@ void HandleInputChooseMove(enum BattlerId battler)
 
                     canSelectTarget = 3;
                 }
+                else if (IsTripleBattle() && (IsSpreadMove(moveTarget) || moveTarget == TARGET_OPPONENTS_FIELD || moveTarget == TARGET_USER_AND_ALLY))
+                {
+                    // Pokémon World: the battlers a triple battle's spread move reaches
+                    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+                    {
+                        if (i == battler)
+                            continue;
+                        if (moveTarget == TARGET_USER_AND_ALLY ? IsBattlerAlly(battler, i)
+                          : moveTarget == TARGET_OPPONENTS_FIELD ? !IsBattlerAlly(battler, i)
+                          : (AreBattlersAdjacent(battler, i) && (moveTarget == TARGET_FOES_AND_ALLY || !IsBattlerAlly(battler, i))))
+                            TryShowAsTarget(i);
+                    }
+                    if (moveTarget == TARGET_USER_AND_ALLY)
+                        TryShowAsTarget(battler);
+                    canSelectTarget = 2;
+                }
                 else if (IsSpreadMove(moveTarget) || moveTarget == TARGET_OPPONENTS_FIELD || moveTarget == TARGET_USER_AND_ALLY)
                 {
                     TryShowAsTarget(gMultiUsePlayerCursor);
@@ -762,7 +846,9 @@ void HandleInputChooseMove(enum BattlerId battler)
         case 1:
             gBattlerControllerFuncs[battler] = HandleInputChooseTarget;
 
-            if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY)
+            if (IsTripleBattle())
+                gMultiUsePlayerCursor = GetTripleFirstTarget(battler, moveInfo->moves[gMoveSelectionCursor[battler]], moveTarget);
+            else if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY)
                 gMultiUsePlayerCursor = battler;
             else if (!IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
                 gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
@@ -1258,6 +1344,12 @@ static void Intro_WaitForShinyAnimAndHealthbox(enum BattlerId battler)
 {
     bool8 healthboxAnimDone = FALSE;
 
+    if (IsTripleBattle())
+    {
+        BtlController_TripleIntro_WaitForHealthboxes(battler);
+        return;
+    }
+
     // Check if healthbox has finished sliding in
     if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
@@ -1296,6 +1388,12 @@ static void Intro_TryShinyAnimShowHealthbox(enum BattlerId battler)
 {
     bool32 bgmRestored = FALSE;
     bool32 battlerAnimsDone = FALSE;
+
+    if (IsTripleBattle())
+    {
+        BtlController_TripleIntro_ShowHealthboxes(battler, Intro_WaitForShinyAnimAndHealthbox);
+        return;
+    }
 
     // Start shiny animation if applicable for 1st Pokémon
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].triedShinyMonAnim

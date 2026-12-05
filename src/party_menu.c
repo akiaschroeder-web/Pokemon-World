@@ -7651,6 +7651,19 @@ static void BufferBattlePartyOrder(u8 *partyBattleOrder, u8 flankId)
             }
         }
     }
+    else if (IsTripleBattle())
+    {
+        // Pokémon World: the triple battle's left, middle and right first
+        j = 3;
+        partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
+        partyIds[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_CENTER)];
+        partyIds[2] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)];
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (i != partyIds[0] && i != partyIds[1] && i != partyIds[2])
+                partyIds[j++] = i;
+        }
+    }
     else
     {
         j = 2;
@@ -7720,6 +7733,20 @@ static void BufferBattlePartyOrderBySide(u8 *partyBattleOrder, u8 flankId, enum 
                 partyIndexes[j] = i;
                 j++;
             }
+        }
+    }
+    else if (IsTripleBattle())
+    {
+        // Pokémon World: the triple battle's left, middle and right first
+        enum BattleSide side = GetBattlerSide(battler);
+        j = 3;
+        partyIndexes[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT | side)];
+        partyIndexes[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | side)];
+        partyIndexes[2] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT | side)];
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (i != partyIndexes[0] && i != partyIndexes[1] && i != partyIndexes[2])
+                partyIndexes[j++] = i;
         }
     }
     else

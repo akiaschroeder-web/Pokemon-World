@@ -51,6 +51,16 @@ const struct UCoords8 sBattlerCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT] =
         [B_POSITION_PLAYER_RIGHT]   = { 90, 84 },
         [B_POSITION_OPPONENT_RIGHT] = { 152, 32 },
     },
+    // Pokémon World: triple battles
+    [BATTLE_COORDS_TRIPLES] =
+    {
+        [B_POSITION_PLAYER_LEFT]     = { 24,  82 },
+        [B_POSITION_PLAYER_CENTER]   = { 70,  78 },
+        [B_POSITION_PLAYER_RIGHT]    = { 116, 86 },
+        [B_POSITION_OPPONENT_RIGHT]  = { 128, 34 },
+        [B_POSITION_OPPONENT_CENTER] = { 168, 30 },
+        [B_POSITION_OPPONENT_LEFT]   = { 208, 38 },
+    },
 };
 
 // Placeholders for Pokémon sprites to be created for a move animation effect (e.g. Role Play / Snatch)
@@ -94,10 +104,10 @@ u8 GetBattlerSpriteCoord(enum BattlerId battler, u8 coordType)
     {
     case BATTLER_COORD_X:
     case BATTLER_COORD_X_2:
-        retVal = sBattlerCoords[GetBattlerCoordsIndex(battler)][GetBattlerPosition(battler)].x;
+        retVal = sBattlerCoords[GetBattlerCoordsTable(battler)][GetBattlerPosition(battler)].x;
         break;
     case BATTLER_COORD_Y:
-        retVal = sBattlerCoords[GetBattlerCoordsIndex(battler)][GetBattlerPosition(battler)].y;
+        retVal = sBattlerCoords[GetBattlerCoordsTable(battler)][GetBattlerPosition(battler)].y;
         break;
     case BATTLER_COORD_Y_PIC_OFFSET:
     case BATTLER_COORD_Y_PIC_OFFSET_DEFAULT:
@@ -197,7 +207,7 @@ u8 GetBattlerSpriteFinal_Y(enum BattlerId battler, enum Species species, bool32 
         offset = GetBattlerYDelta(battler, species);
         offset -= GetBattlerElevation(battler, species);
     }
-    y = offset + sBattlerCoords[GetBattlerCoordsIndex(battler)][GetBattlerPosition(battler)].y;
+    y = offset + sBattlerCoords[GetBattlerCoordsTable(battler)][GetBattlerPosition(battler)].y;
     if (a3)
     {
         if (IsOnPlayerSide(battler))

@@ -625,7 +625,7 @@ struct BattleStruct
     u8 stateIdAfterSelScript[MAX_BATTLERS_COUNT];
     u8 prevSelectedPartySlot;
     u8 stringMoveType;
-    u8 palaceFlags; // First 4 bits are "is <= 50% HP and not asleep" for each battler, last 4 bits are selected moves to pass to AI
+    u16 palaceFlags; // First MAX_BATTLERS_COUNT bits are "is <= 50% HP and not asleep" for each battler, the next 4 bits are selected moves to pass to AI
     u8 recordedActionSet; // related to choosing Pokémon?
     u8 wallyBattleState;
     u8 wallyMovesState;
@@ -1122,6 +1122,7 @@ enum BattlerPosition GetPartnerPosition(enum BattlerPosition position);
 enum BattlerPosition GetOppositePosition(enum BattlerPosition position);
 enum BattlerId GetBattlerLeftFoe(enum BattlerId battler);
 enum BattlerId GetBattlerRightFoe(enum BattlerId battler);
+enum BattlerId GetBattlerAcrossFoe(enum BattlerId battler);
 enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget moveTarget);
 
 static inline bool32 IsBattlerAlive(enum BattlerId battler)
@@ -1181,6 +1182,39 @@ static inline bool32 IsBattlerAlly(enum BattlerId battlerAtk, enum BattlerId bat
 static inline bool32 IsDoubleBattle(void)
 {
     return !!(gBattleTypeFlags & BATTLE_TYPE_MORE_THAN_TWO_BATTLERS);
+}
+
+// Pokémon World: triple battles. IsDoubleBattle is TRUE in them too (BATTLE_TYPE_DOUBLE is set).
+static inline bool32 IsTripleBattle(void)
+{
+    return !!(gBattleTypeFlags & BATTLE_TYPE_TRIPLE);
+}
+
+static inline bool32 IsCenterPosition(enum BattlerPosition position)
+{
+    return position == B_POSITION_PLAYER_CENTER || position == B_POSITION_OPPONENT_CENTER;
+}
+
+static inline bool32 IsBattlerCenter(enum BattlerId battler)
+{
+    return IsCenterPosition(GetBattlerPosition(battler));
+}
+
+// Whether battlerAtk can reach battlerDef with a move that hits adjacent battlers (in triple battles
+// the two ends of the field don't reach each other's side's far end, or each other). TRUE outside
+// triple battles, and for the battler itself.
+static inline bool32 AreBattlersAdjacent(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+{
+    enum BattlerPosition posAtk, posDef;
+    if (!IsTripleBattle() || battlerAtk == battlerDef)
+        return TRUE;
+    posAtk = GetBattlerPosition(battlerAtk);
+    posDef = GetBattlerPosition(battlerDef);
+    if (IsCenterPosition(posAtk) || IsCenterPosition(posDef))
+        return TRUE;
+    if ((posAtk & BIT_SIDE) == (posDef & BIT_SIDE))
+        return FALSE;                                   // the two ends of one side
+    return (posAtk & BIT_FLANK) != (posDef & BIT_FLANK); // a foe at an end: only the one across
 }
 
 static inline bool32 IsMoveValid(enum Move move)

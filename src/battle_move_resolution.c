@@ -695,7 +695,9 @@ static bool32 IsSmartTarget(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
 static bool32 IsTargetingBothFoes(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    if (battlerDef == GetPartnerBattler(battlerAtk) || battlerAtk == battlerDef)
+    // Pokémon World: in triple battles, the adjacent foes
+    if (battlerDef == GetPartnerBattler(battlerAtk) || battlerAtk == battlerDef
+     || (IsTripleBattle() && (IsBattlerAlly(battlerAtk, battlerDef) || !AreBattlersAdjacent(battlerAtk, battlerDef))))
     {
         gBattleStruct->moveResultFlags[battlerDef] = MOVE_RESULT_DOESNT_AFFECT_FOE;
         return skipFailure;
@@ -710,7 +712,10 @@ static bool32 IsTargetingSelf(enum BattlerId battlerAtk, enum BattlerId battlerD
 
 static bool32 IsTargetingAlly(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    if (battlerDef != GetPartnerBattler(battlerAtk))
+    // Pokémon World: in triple battles the middle chooses which ally (the target), an end has only the middle
+    enum BattlerId ally = (IsTripleBattle() && IsBattlerAlly(battlerAtk, gBattlerTarget) && gBattlerTarget != battlerAtk
+                           && AreBattlersAdjacent(battlerAtk, gBattlerTarget)) ? gBattlerTarget : GetPartnerBattler(battlerAtk);
+    if (battlerDef != ally)
     {
         gBattleStruct->moveResultFlags[battlerDef] = MOVE_RESULT_DOESNT_AFFECT_FOE;
         return skipFailure;
@@ -720,7 +725,8 @@ static bool32 IsTargetingAlly(enum BattlerId battlerAtk, enum BattlerId battlerD
 
 static bool32 IsTargetingSelfAndAlly(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    if (battlerDef != GetPartnerBattler(battlerAtk))
+    // Pokémon World: in triple battles, both allies
+    if (IsTripleBattle() ? (!IsBattlerAlly(battlerAtk, battlerDef) || battlerAtk == battlerDef) : battlerDef != GetPartnerBattler(battlerAtk))
     {
         if (battlerDef != battlerAtk) // Don't set result flags for user
             gBattleStruct->moveResultFlags[battlerDef] = MOVE_RESULT_DOESNT_AFFECT_FOE;
@@ -745,6 +751,12 @@ static bool32 IsTargetingFoesAndAlly(enum BattlerId battlerAtk, enum BattlerId b
 {
     if (battlerAtk == battlerDef)
         return skipFailure;  // Don't set result flags for user
+    if (!AreBattlersAdjacent(battlerAtk, battlerDef))
+    {
+        // Pokémon World: in triple battles, the adjacent battlers only
+        gBattleStruct->moveResultFlags[battlerDef] = MOVE_RESULT_DOESNT_AFFECT_FOE;
+        return skipFailure;
+    }
     return checkFailure;
 }
 
@@ -956,6 +968,14 @@ static enum CancelerResult CancelerSetTargets(struct BattleCalcValues *cv)
         else if (isDoubleBattle && moveTarget == TARGET_USER_OR_ALLY && (!IsBattlerAlive(cv->battlerDef) || !IsBattlerAlly(cv->battlerAtk, cv->battlerDef)))
         {
             cv->battlerDef = cv->battlerAtk;
+        }
+        else if (IsTripleBattle()
+              && (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || moveTarget == TARGET_OPPONENT || moveTarget == TARGET_DEPENDS)
+              && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef)
+              && (!IsBattlerAlive(cv->battlerDef) || !CanMoveReachBattler(cv->battlerAtk, cv->battlerDef, cv->move)))
+        {
+            // Pokémon World: the chosen foe fainted or is out of reach (it moved): another foe in reach
+            cv->battlerDef = GetReachableFoe(cv->battlerAtk, cv->move);
         }
         else if (isDoubleBattle
               && moveTarget != TARGET_OPPONENTS_FIELD
@@ -2272,7 +2292,18 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
         gBattleStruct->eventState.moveEndBlock++;
     }
 
-    if (IsDoubleBattle())
+    if (IsTripleBattle() && (moveTarget == TARGET_BOTH || moveTarget == TARGET_FOES_AND_ALLY))
+    {
+        // Pokémon World: the adjacent battlers a triple battle's spread move reaches
+        gBattleStruct->numSpreadTargets = 0;
+        for (enum BattlerId b = 0; b < gBattlersCount; b++)
+        {
+            if (b != gBattlerAttacker && IsBattlerAlive(b) && AreBattlersAdjacent(gBattlerAttacker, b)
+             && (moveTarget == TARGET_FOES_AND_ALLY || !IsBattlerAlly(gBattlerAttacker, b)))
+                gBattleStruct->numSpreadTargets++;
+        }
+    }
+    else if (IsDoubleBattle())
     {
         if (moveTarget == TARGET_BOTH)
             gBattleStruct->numSpreadTargets = CountAliveMonsInBattle(BATTLE_ALIVE_EXCEPT_BATTLER_SIDE, gBattlerAttacker);

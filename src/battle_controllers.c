@@ -221,8 +221,10 @@ static void InitBtlControllersInternal(void)
 
     if (!isDouble)
         gBattlersCount = 2;
+    else if (IsTripleBattle())
+        gBattlersCount = 6;   // Pokémon World: triple battles
     else
-        gBattlersCount = MAX_BATTLERS_COUNT;
+        gBattlersCount = 4;
 
     if ((gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
         || !isMulti
@@ -246,6 +248,11 @@ static void InitBtlControllersInternal(void)
         {
             gBattlerPositions[B_BATTLER_2] = isPlayerPrimary ? B_POSITION_PLAYER_RIGHT : B_POSITION_OPPONENT_RIGHT;
             gBattlerPositions[B_BATTLER_3] = isPlayerPrimary ? B_POSITION_OPPONENT_RIGHT : B_POSITION_PLAYER_RIGHT;
+            if (IsTripleBattle())
+            {
+                gBattlerPositions[B_BATTLER_4] = B_POSITION_PLAYER_CENTER;
+                gBattlerPositions[B_BATTLER_5] = B_POSITION_OPPONENT_CENTER;
+            }
         }
 
         if (isLink)
@@ -353,6 +360,13 @@ static void InitBtlControllersInternal(void)
                     SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToOpponent);
                 else
                     SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToRecordedOpponent);
+
+                // Pokémon World: the middles of a triple battle (never linked or recorded)
+                if (IsTripleBattle())
+                {
+                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_4), SetControllerToPlayer);
+                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_5), SetControllerToOpponent);
+                }
             }
         }
 
@@ -491,8 +505,46 @@ bool32 ShouldUpdateTvData(enum BattlerId battler)
     return (IsControllerPlayer(battler) || BattlerIsLink(battler));
 }
 
+// Pokémon World: a triple battle sends out a side's first three Pokémon that can battle, in party
+// order, to its left, middle and right. A side with fewer gets other (empty, fainted or egg) slots
+// for the rest, which the battle starts as absent, as a double battle does with one Pokémon.
+static void SetTripleBattlePartyIds(void)
+{
+    static const u8 sOrder[3] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_CENTER, B_POSITION_PLAYER_RIGHT};
+    for (enum BattleSide side = B_SIDE_PLAYER; side < NUM_BATTLE_SIDES; side++)
+    {
+        u32 used = 0, slot = 0;
+        for (u32 k = 0; k < 3; k++)
+        {
+            enum BattlerId battler = GetBattlerAtPosition(sOrder[k] | side);
+            struct Pokemon *party = GetBattlerParty(battler);
+            while (slot < PARTY_SIZE && !IsValidForBattle(&party[slot]))
+                slot++;
+            if (slot < PARTY_SIZE)
+            {
+                gBattlerPartyIndexes[battler] = slot;
+                used |= 1u << slot;
+                slot++;
+            }
+            else
+            {
+                u32 j;
+                for (j = 0; j < PARTY_SIZE && (used & (1u << j)); j++)
+                    ;
+                gBattlerPartyIndexes[battler] = (j < PARTY_SIZE) ? j : 0;
+                used |= 1u << gBattlerPartyIndexes[battler];
+            }
+        }
+    }
+}
+
 static void SetBattlePartyIds(void)
 {
+    if (IsTripleBattle())
+    {
+        SetTripleBattlePartyIds();
+        return;
+    }
     if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
         for (enum BattlerId i = 0; i < gBattlersCount; i++)
@@ -2938,6 +2990,105 @@ static bool32 TwoMonsAtSendOut(enum BattlerId battler)
     return FALSE;
 }
 
+// Pokémon World: triple battles. The Pokémon a side's intro sends out (from its left battler, `battler`).
+bool32 IsTripleIntroMon(enum BattlerId battler, enum BattlerId b)
+{
+    if (b >= gBattlersCount || GetBattlerSide(b) != GetBattlerSide(battler))
+        return FALSE;
+    return b == battler || IsValidForBattle(GetBattlerMon(b));
+}
+
+// The intro after the balls are thrown, for all of the side's Pokémon: their shiny animations,
+// healthboxes and cries, then `next`.
+void BtlController_TripleIntro_ShowHealthboxes(enum BattlerId battler, void (*next)(enum BattlerId))
+{
+    struct BattleHealthboxInfo *data = gBattleSpritesDataPtr->healthBoxesData;
+    bool32 ballsDone = TRUE, criesDone = TRUE, animsDone = TRUE, bgmRestored = FALSE;
+    enum BattlerId b;
+
+    for (b = 0; b < gBattlersCount; b++)
+    {
+        if (!IsTripleIntroMon(battler, b))
+            continue;
+        if (!data[b].triedShinyMonAnim && !data[b].ballAnimActive && !data[b].finishedShinyMonAnim)
+            TryShinyAnimation(b, GetBattlerMon(b));
+        if (data[b].ballAnimActive)
+            ballsDone = FALSE;
+        if (data[b].waitForCry)
+            criesDone = FALSE;
+        if (gSprites[gBattleControllerData[b]].callback != SpriteCallbackDummy)
+            animsDone = FALSE;
+        else if (!IsOnPlayerSide(b))
+            TrySetBattlerShadowSpriteCallback(b);
+        if (gSprites[gBattlerSpriteIds[b]].callback != SpriteCallbackDummy)
+            animsDone = FALSE;
+    }
+
+    if (ballsDone)
+    {
+        if (!data[battler].healthboxSlideInStarted)
+        {
+            for (b = 0; b < gBattlersCount; b++)
+            {
+                if (!IsTripleIntroMon(battler, b))
+                    continue;
+                UpdateHealthboxAttribute(gHealthboxSpriteIds[b], GetBattlerMon(b), HEALTHBOX_ALL);
+                StartHealthboxSlideIn(b);
+                SetHealthboxSpriteVisible(gHealthboxSpriteIds[b]);
+            }
+        }
+        data[battler].healthboxSlideInStarted = TRUE;
+    }
+
+    if (criesDone && data[battler].healthboxSlideInStarted && !IsCryPlayingOrClearCrySongs())
+    {
+        if (!data[battler].bgmRestored)
+            m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x100);
+        data[battler].bgmRestored = TRUE;
+        bgmRestored = TRUE;
+    }
+
+    if (bgmRestored && animsDone)
+    {
+        for (b = 0; b < gBattlersCount; b++)
+        {
+            if (IsTripleIntroMon(battler, b))
+                DestroySprite(&gSprites[gBattleControllerData[b]]);
+        }
+        gBattleSpritesDataPtr->animationData->introAnimActive = FALSE;
+        data[battler].bgmRestored = FALSE;
+        data[battler].healthboxSlideInStarted = FALSE;
+        gBattlerControllerFuncs[battler] = next;
+    }
+}
+
+// Then wait for the healthboxes to slide in and the shiny animations to end.
+void BtlController_TripleIntro_WaitForHealthboxes(enum BattlerId battler)
+{
+    struct BattleHealthboxInfo *data = gBattleSpritesDataPtr->healthBoxesData;
+    enum BattlerId b;
+
+    for (b = 0; b < gBattlersCount; b++)
+    {
+        if (!IsTripleIntroMon(battler, b))
+            continue;
+        if (gSprites[gHealthboxSpriteIds[b]].callback != SpriteCallbackDummy || !data[b].finishedShinyMonAnim)
+            return;
+    }
+    for (b = 0; b < gBattlersCount; b++)
+    {
+        if (!IsTripleIntroMon(battler, b))
+            continue;
+        data[b].triedShinyMonAnim = FALSE;
+        data[b].finishedShinyMonAnim = FALSE;
+        if (IsOnPlayerSide(b))
+            HandleLowHpMusicChange(GetBattlerMon(b), b);
+    }
+    FreeShinyStars();
+    data[battler].introEndDelay = 3;
+    gBattlerControllerFuncs[battler] = BtlController_Intro_DelayAndEnd;
+}
+
 // Send out at start of battle
 static void Task_StartSendOutAnim(u8 taskId)
 {
@@ -2950,7 +3101,20 @@ static void Task_StartSendOutAnim(u8 taskId)
         enum BattlerId battlerPartner;
         enum BattlerId battler = gTasks[taskId].tBattlerId;
 
-        if (TwoMonsAtSendOut(battler))
+        if (IsTripleBattle())
+        {
+            // Pokémon World: the side's left battler sends out all of its Pokémon
+            for (enum BattlerId b = 0; b < gBattlersCount; b++)
+            {
+                if (!IsTripleIntroMon(battler, b))
+                    continue;
+                gBattleResources->bufferA[b][1] = gBattlerPartyIndexes[b];
+                if (b != battler)
+                    BattleLoadMonSpriteGfx(GetBattlerMon(b), b);
+                StartSendOutAnim(b, FALSE, FALSE, ShouldDoSlideInAnim(battler));
+            }
+        }
+        else if (TwoMonsAtSendOut(battler))
         {
             gBattleResources->bufferA[battler][1] = gBattlerPartyIndexes[battler];
             StartSendOutAnim(battler, FALSE, FALSE, ShouldDoSlideInAnim(battler));

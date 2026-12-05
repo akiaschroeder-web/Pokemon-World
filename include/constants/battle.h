@@ -23,6 +23,21 @@
  *   |                           |
  *   |                           |
  *   +---------------------------+
+ *
+ * Pokémon World: triple battles (BATTLE_TYPE_TRIPLE, set together with BATTLE_TYPE_DOUBLE) add a
+ * middle position on each side, 4 and 5; the side bit is the same, the flank bit is 0 there, so
+ * use IsBattlerCenter, not the flank bit, to tell a middle battler. As in Pokémon Black and White,
+ * the battlers at the two ends (left/right, not the middle) only reach adjacent battlers: the foe
+ * across from them and the foe in the middle, and their middle ally (AreBattlersAdjacent).
+ *
+ *   + --------------------------------- +
+ *   |               Opponent's side     |
+ *   |            Right  Center  Left    |
+ *   |              3      5      1      |
+ *   | Player's side                     |
+ *   |  Left  Center  Right              |
+ *   |   0      4      2                 |
+ *   +-----------------------------------+
  */
 
 /*
@@ -62,6 +77,8 @@ enum BattlerPosition
     B_POSITION_OPPONENT_LEFT,
     B_POSITION_PLAYER_RIGHT,
     B_POSITION_OPPONENT_RIGHT,
+    B_POSITION_PLAYER_CENTER,     // triple battles only
+    B_POSITION_OPPONENT_CENTER,   // triple battles only
     MAX_POSITION_COUNT,
     B_POSITION_ABSENT = 0xFF,
 };
@@ -72,6 +89,8 @@ enum __attribute__((packed)) BattlerId
     B_BATTLER_1,
     B_BATTLER_2,
     B_BATTLER_3,
+    B_BATTLER_4,   // triple battles only
+    B_BATTLER_5,   // triple battles only
     MAX_BATTLERS_COUNT,
 };
 
@@ -112,7 +131,7 @@ enum BattleSide
 #define BATTLE_TYPE_EREADER_TRAINER    (1 << 11)
 #define BATTLE_TYPE_RAID               (1 << 12)
 #define BATTLE_TYPE_LEGENDARY          (1 << 13)
-#define BATTLE_TYPE_14                 (1 << 14)
+#define BATTLE_TYPE_TRIPLE             (1 << 14) // Pokémon World: 3 on 3; always with BATTLE_TYPE_DOUBLE
 #define BATTLE_TYPE_TWO_OPPONENTS      (1 << 15)
 #define BATTLE_TYPE_DOME               (1 << 16)
 #define BATTLE_TYPE_PALACE             (1 << 17)
@@ -136,7 +155,8 @@ enum BattleSide
 #define BATTLE_TYPE_RECORDED_INVALID        ((BATTLE_TYPE_LINK | BATTLE_TYPE_SAFARI | BATTLE_TYPE_FIRST_BATTLE                  \
                                              | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_ROAMER | BATTLE_TYPE_EREADER_TRAINER    \
                                              | BATTLE_TYPE_LEGENDARY                                                            \
-                                             | BATTLE_TYPE_RECORDED | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
+                                             | BATTLE_TYPE_RECORDED | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE \
+                                             | BATTLE_TYPE_TRIPLE))
 
 #define WILD_DOUBLE_BATTLE                  ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER))))
 #define RECORDED_WILD_BATTLE                ((gBattleTypeFlags & BATTLE_TYPE_RECORDED) && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER)))
@@ -365,12 +385,7 @@ enum QueuedSwitch
 };
 
 #define HITMARKER_NO_ANIMATIONS         (1 << 7)   // set from battleSceneOff. Never changed during battle
-#define HITMARKER_UNUSED_8              (1 << 8)
-#define HITMARKER_UNUSED_9              (1 << 9)
-#define HITMARKER_UNUSED_10             (1 << 10)
-#define HITMARKER_UNUSED_11             (1 << 11)
-#define HITMARKER_UNUSED_12             (1 << 12)
-#define HITMARKER_UNUSED_13             (1 << 13)
+// Bits 8-13: HITMARKER_FAINTED (Pokémon World: moved from 28-31 for the six battlers of a triple battle)
 #define HITMARKER_UNUSED_14             (1 << 14)
 #define HITMARKER_RUN                   (1 << 15)
 #define HITMARKER_UNUSED_16             (1 << 16)
@@ -385,7 +400,9 @@ enum QueuedSwitch
 #define HITMARKER_UNUSED_25             (1 << 25)
 #define HITMARKER_UNUSED_26             (1 << 26)
 #define HITMARKER_UNUSED_27             (1 << 27)
-#define HITMARKER_FAINTED(battler)      (1u << (battler + 28)) // Also uses bits 29, 30 and 31
+#define HITMARKER_FAINTED_SHIFT         8
+#define HITMARKER_FAINTED(battler)      (1u << (battler + HITMARKER_FAINTED_SHIFT)) // bits 8-13, one per battler
+#define HITMARKER_FAINTED_BITS(hitMarker) (((hitMarker) >> HITMARKER_FAINTED_SHIFT) & ((1u << MAX_BATTLERS_COUNT) - 1))
 
 // Per-side statuses that affect an entire party.
 // These select from gSideStatuses[n], which is a u32.

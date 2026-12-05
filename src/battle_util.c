@@ -89,8 +89,16 @@ enum BattlerId GetBattlerAtPosition(enum BattlerPosition position)
     return battler;
 }
 
+// Pokémon World: in triple battles an end's partner is the middle (its only adjacent ally); the
+// middle's is its left ally (GetPartnerBattler takes the right one when the left has fainted).
 enum BattlerPosition GetPartnerPosition(enum BattlerPosition position)
 {
+    if (IsTripleBattle())
+    {
+        if (IsCenterPosition(position))
+            return (position & BIT_SIDE);
+        return (position & BIT_SIDE) | B_POSITION_PLAYER_CENTER;
+    }
     return (position ^ BIT_FLANK);
 }
 
@@ -101,7 +109,29 @@ enum BattlerPosition GetOppositePosition(enum BattlerPosition position)
 
 enum BattlerId GetPartnerBattler(enum BattlerId battler)
 {
-    return GetBattlerAtPosition(GetPartnerPosition(GetBattlerPosition(battler)));
+    enum BattlerPosition position = GetBattlerPosition(battler);
+    if (IsTripleBattle() && IsCenterPosition(position))
+    {
+        enum BattlerId left = GetBattlerAtPosition(position & BIT_SIDE);
+        if (!IsBattlerAlive(left))
+        {
+            enum BattlerId right = GetBattlerAtPosition((position & BIT_SIDE) | BIT_FLANK);
+            if (IsBattlerAlive(right))
+                return right;
+        }
+        return left;
+    }
+    return GetBattlerAtPosition(GetPartnerPosition(position));
+}
+
+// Pokémon World: the foe in front of a battler in a triple battle (adjacent to it): across from an
+// end is the foes' other end (their right faces our left), across from the middle is their middle.
+enum BattlerId GetBattlerAcrossFoe(enum BattlerId battler)
+{
+    enum BattlerPosition position = GetBattlerPosition(battler);
+    if (IsCenterPosition(position))
+        return GetBattlerAtPosition(position ^ BIT_SIDE);
+    return GetBattlerAtPosition((position ^ BIT_SIDE) ^ BIT_FLANK);
 }
 
 enum BattlerId GetOppositeBattler(enum BattlerId battler)
@@ -118,7 +148,7 @@ enum BattlerId GetBattlerLeftFoe(enum BattlerId battler)
 
 enum BattlerId GetBattlerRightFoe(enum BattlerId battler)
 {
-    return GetPartnerBattler(GetBattlerLeftFoe(battler));
+    return GetBattlerAtPosition(GetOppositePosition((enum BattlerPosition)GetBattlerSide(battler)) | BIT_FLANK);
 }
 
 enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget moveTarget)
@@ -132,6 +162,8 @@ enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget
     case TARGET_ALLY:
         return GetPartnerBattler(battler);
     default:
+        if (IsTripleBattle())
+            return GetBattlerAcrossFoe(battler);
         return GetBattlerLeftFoe(battler);
     }
 }
@@ -1022,8 +1054,8 @@ void HandleAction_ActionFinished(void)
     gBattleStruct->bouncedMoveIsUsed = FALSE;
     gBattleStruct->snatchedMoveIsUsed = FALSE;
     gBattleScripting.moveendState = 0;
-    gBattleCommunication[3] = 0;
-    gBattleCommunication[4] = 0;
+    gBattleCommunication[MOVE_EFFECT_BYTE] = 0;
+    gBattleCommunication[ACTIONS_CONFIRMED_COUNT] = 0;
     gBattleResources->battleScriptsStack->size = 0;
 
     if (GetConfig(B_RECALC_TURN_AFTER_ACTIONS) >= GEN_8
@@ -1916,6 +1948,28 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, u8 partyIdBattlerOn1, u8 partyI
 
     if (!IsDoubleBattle())
         return FALSE;
+
+    if (IsTripleBattle())
+    {
+        // Pokémon World: a party Pokémon that's neither on the field nor chosen to come in by the side
+        for (i = 0; i < (u32)lastId; i++)
+        {
+            enum BattlerId b;
+            if (!IsValidForBattle(&party[i]))
+                continue;
+            for (b = 0; b < gBattlersCount; b++)
+            {
+                if (GetBattlerSide(b) != GetBattlerSide(battler))
+                    continue;
+                if ((i == gBattlerPartyIndexes[b] && !(gAbsentBattlerFlags & (1u << b)))
+                 || (b != battler && i == gBattleStruct->monToSwitchIntoId[b]))
+                    break;
+            }
+            if (b == gBattlersCount)
+                return FALSE;
+        }
+        return TRUE;
+    }
 
     bool32 isPlayerSide = IsOnPlayerSide(battler);
 
@@ -5549,9 +5603,38 @@ void HandleAction_RunBattleScript(void)
     RunBattleScriptCommands();
 }
 
+// Pokémon World: triple battles. A move that targets one Pokémon reaches the adjacent ones, and a
+// long-range move any of them: as in Black and White, Flying-type moves and the pulse moves.
+bool32 IsLongRangeMove(enum Move move)
+{
+    return GetMoveType(move) == TYPE_FLYING || IsPulseMove(move);
+}
+
+bool32 CanMoveReachBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+{
+    return AreBattlersAdjacent(battlerAtk, battlerDef) || IsLongRangeMove(move);
+}
+
+// A random living foe the move can reach (triple battles); the foe across if none is alive.
+enum BattlerId GetReachableFoe(enum BattlerId battlerAtk, enum Move move)
+{
+    enum BattlerId foes[3];
+    u32 n = 0;
+    for (enum BattlerId b = 0; b < gBattlersCount; b++)
+    {
+        if (!IsBattlerAlly(battlerAtk, b) && IsBattlerAlive(b) && CanMoveReachBattler(battlerAtk, b, move) && n < ARRAY_COUNT(foes))
+            foes[n++] = b;
+    }
+    if (n == 0)
+        return GetBattlerAcrossFoe(battlerAtk);
+    return foes[RandomUniform(RNG_RANDOM_TARGET, 0, n - 1)];
+}
+
 u32 SetRandomTarget(enum BattlerId battlerAtk)
 {
     enum BattlerId target;
+    if (IsTripleBattle())
+        return GetReachableFoe(battlerAtk, gCurrentMove);
     static const u8 targets[NUM_BATTLE_SIDES][MAX_BATTLERS_COUNT / 2] =
     {
         [B_SIDE_PLAYER] = {B_POSITION_OPPONENT_LEFT, B_POSITION_OPPONENT_RIGHT},
