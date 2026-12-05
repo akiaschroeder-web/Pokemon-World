@@ -52,7 +52,44 @@ voice_group bw_c_10_b_s5
 	.global keysplit_bw_c_10_b_s5
 keysplit_bw_c_10_b_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_c_10_b_d6, 37
+voice_group bw_c_10_b_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1035_9_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1035_9_36, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1035_9_36, 255, 0, 227, 205
@@ -67,6 +104,83 @@ voice_group bw_c_10_b_d6, 37
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1035_8_46, 255, 233, 0, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1035_8_46, 255, 233, 0, 205
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1035_2_48, 255, 235, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_POKECEN (bank 1060)
 voice_group bw_pokecen
@@ -137,7 +251,36 @@ voice_group bw_pokecen_s7
 	.global keysplit_bw_pokecen_s7
 keysplit_bw_pokecen_s7:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_pokecen_d8, 29
+voice_group bw_pokecen_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1060_20_29, 255, 0, 227, 177
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1060_38_30, 255, 255, 191, 177
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1060_33_31, 2, 0, 227, 177
@@ -191,6 +334,52 @@ voice_group bw_pokecen_d8, 29
 	voice_directsound 79, 0, DirectSoundWaveData_bw_1060_37_78, 255, 235, 128, 177
 	voice_directsound 80, 0, DirectSoundWaveData_bw_1060_53_80, 255, 177, 0, 28
 	voice_directsound 81, 0, DirectSoundWaveData_bw_1060_53_81, 255, 244, 0, 194
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_C_01 (bank 1026)
 voice_group bw_c_01
@@ -229,7 +418,42 @@ voice_group bw_c_01_s3
 	.global keysplit_bw_c_01_s3
 keysplit_bw_c_01_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_c_01_d4, 35
+voice_group bw_c_01_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1026_18_35, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1026_18_35, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1026_18_35, 255, 0, 227, 205
@@ -281,6 +505,48 @@ voice_group bw_c_01_d4, 35
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1026_14_80, 255, 223, 191, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1026_19_84, 255, 223, 191, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1026_20_85, 255, 223, 191, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_GYM (bank 1062)
 voice_group bw_gym
@@ -327,7 +593,40 @@ voice_group bw_gym_s4
 	.global keysplit_bw_gym_s4
 keysplit_bw_gym_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_gym_d5, 33
+voice_group bw_gym_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1062_0_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1062_0_33, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1062_0_33, 255, 0, 227, 205
@@ -355,6 +654,74 @@ voice_group bw_gym_d5, 33
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1062_1_52, 255, 244, 0, 223
 	voice_directsound 58, 0, DirectSoundWaveData_bw_1062_1_52, 255, 244, 0, 223
 	voice_directsound 59, 0, DirectSoundWaveData_bw_1062_14_59, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_C_02 (bank 1027)
 voice_group bw_c_02
@@ -392,14 +759,172 @@ voice_group bw_c_02_s3
 	.global keysplit_bw_c_02_s3
 keysplit_bw_c_02_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_c_02_d4, 35
+voice_group bw_c_02_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1027_12_35, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1027_13_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1027_13_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1027_16_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1027_16_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1027_17_40, 255, 213, 128, 205
-voice_group bw_c_02_d5, 36
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+voice_group bw_c_02_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1027_14_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1027_14_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1027_14_36, 255, 0, 227, 205
@@ -422,6 +947,76 @@ voice_group bw_c_02_d5, 36
 	voice_directsound 55, 0, DirectSoundWaveData_bw_1027_19_55, 255, 223, 0, 205
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1027_19_55, 255, 223, 0, 205
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1027_4_57, 255, 247, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_c_02_s6
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1027_1_48, 255, 223, 191, 194
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1027_2_60, 255, 223, 191, 194
@@ -469,7 +1064,40 @@ voice_group bw_gate_s3
 	.global keysplit_bw_gate_s3
 keysplit_bw_gate_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_gate_d4, 33
+voice_group bw_gate_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1065_0_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1065_0_33, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1065_0_33, 255, 0, 227, 205
@@ -484,6 +1112,87 @@ voice_group bw_gate_d4, 33
 	voice_directsound 44, 0, DirectSoundWaveData_bw_1065_12_42, 255, 84, 0, 205
 	voice_directsound 45, 0, DirectSoundWaveData_bw_1065_12_42, 255, 84, 0, 205
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1065_13_46, 255, 233, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_C_03 (bank 1028)
 voice_group bw_c_03
@@ -536,7 +1245,41 @@ voice_group bw_c_03_s6
 	.global keysplit_bw_c_03_s6
 keysplit_bw_c_03_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_c_03_d7, 34
+voice_group bw_c_03_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1028_0_34, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1028_0_34, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1028_0_34, 255, 0, 227, 205
@@ -556,6 +1299,81 @@ voice_group bw_c_03_d7, 34
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1028_2_49, 255, 241, 0, 213
 	voice_directsound 51, 0, DirectSoundWaveData_bw_1028_2_49, 255, 241, 0, 213
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1028_1_52, 255, 244, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_PLEASURE_BOAT (bank 1069)
 voice_group bw_pleasure_boat
@@ -640,7 +1458,42 @@ voice_group bw_c_04_s5
 	.global keysplit_bw_c_04_s5
 keysplit_bw_c_04_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_c_04_d6, 35
+voice_group bw_c_04_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1029_9_35, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1029_9_35, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1029_9_35, 255, 0, 227, 205
@@ -657,6 +1510,83 @@ voice_group bw_c_04_d6, 35
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1029_17_47, 255, 0, 255, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1029_3_49, 255, 241, 0, 213
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1029_3_49, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_GEAR_STATION (bank 1066)
 voice_group bw_gear_station
@@ -700,7 +1630,43 @@ voice_group bw_gear_station_s7
 	.global keysplit_bw_gear_station_s7
 keysplit_bw_gear_station_s7:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_gear_station_d8, 36
+voice_group bw_gear_station_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1066_16_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1066_16_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1066_16_36, 255, 0, 227, 205
@@ -755,6 +1721,44 @@ voice_group bw_gear_station_d8, 36
 	voice_directsound 87, 0, DirectSoundWaveData_bw_1066_1_81, 255, 241, 0, 213
 	voice_directsound 88, 0, DirectSoundWaveData_bw_1066_1_81, 255, 241, 0, 213
 	voice_directsound 89, 0, DirectSoundWaveData_bw_1066_1_89, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_BATTLE_SUBWAY (bank 1067)
 voice_group bw_battle_subway
@@ -780,7 +1784,28 @@ voice_group bw_battle_subway_s2
 	.global keysplit_bw_battle_subway_s2
 keysplit_bw_battle_subway_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_battle_subway_d3, 21
+voice_group bw_battle_subway_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 21, 0, DirectSoundWaveData_bw_1067_11_31, 255, 177, 227, 0
 	voice_directsound 22, 0, DirectSoundWaveData_bw_1067_11_31, 255, 177, 227, 0
 	voice_directsound 23, 0, DirectSoundWaveData_bw_1067_11_35, 255, 177, 227, 0
@@ -838,6 +1863,56 @@ voice_group bw_battle_subway_d3, 21
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1067_13_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1067_13_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1067_13_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_MSL_FIELD (bank 1107)
 voice_group bw_msl_field
@@ -933,7 +2008,33 @@ voice_group bw_c_05_s5
 	.global keysplit_bw_c_05_s5
 keysplit_bw_c_05_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_c_05_d6, 26
+voice_group bw_c_05_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1030_19_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1030_19_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1030_19_26, 2, 0, 227, 177
@@ -979,7 +2080,100 @@ voice_group bw_c_05_d6, 26
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1030_1_66, 255, 235, 128, 177
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1030_1_66, 255, 235, 128, 177
 	voice_directsound 70, 0, DirectSoundWaveData_bw_1030_12_67, 255, 0, 255, 177
-voice_group bw_c_05_d7, 36
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+voice_group bw_c_05_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1030_14_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1030_14_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1030_20_38, 255, 0, 227, 205
@@ -994,6 +2188,84 @@ voice_group bw_c_05_d7, 36
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1030_13_42, 255, 230, 0, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1030_13_42, 255, 230, 0, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1030_3_49, 255, 235, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_GYM_C05 (bank 1063)
 voice_group bw_gym_c05
@@ -1041,7 +2313,40 @@ voice_group bw_gym_c05_s4
 	.global keysplit_bw_gym_c05_s4
 keysplit_bw_gym_c05_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_gym_c05_d5, 33
+voice_group bw_gym_c05_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1063_0_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1063_0_33, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1063_0_33, 255, 0, 227, 205
@@ -1069,6 +2374,74 @@ voice_group bw_gym_c05_d5, 33
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1063_1_52, 255, 244, 0, 223
 	voice_directsound 58, 0, DirectSoundWaveData_bw_1063_1_52, 255, 244, 0, 223
 	voice_directsound 59, 0, DirectSoundWaveData_bw_1063_14_59, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_C_06 (bank 1031)
 voice_group bw_c_06
@@ -1129,7 +2502,42 @@ voice_group bw_c_06_s6
 	.global keysplit_bw_c_06_s6
 keysplit_bw_c_06_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_c_06_d8, 35
+voice_group bw_c_06_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1031_3_35, 255, 0, 255, 177
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1031_3_35, 255, 0, 255, 177
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1031_3_35, 255, 0, 255, 177
@@ -1173,6 +2581,56 @@ voice_group bw_c_06_d8, 35
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1031_4_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1031_4_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1031_4_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_C_07 (bank 1032)
 voice_group bw_c_07
@@ -1234,7 +2692,34 @@ voice_group bw_c_07_s6
 	.global keysplit_bw_c_07_s6
 keysplit_bw_c_07_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_c_07_d7, 27
+voice_group bw_c_07_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1032_15_27, 255, 177, 227, 205
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1032_15_27, 255, 177, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1032_15_27, 255, 177, 227, 205
@@ -1278,6 +2763,64 @@ voice_group bw_c_07_d7, 27
 	voice_directsound 67, 0, DirectSoundWaveData_bw_1032_32_67, 255, 223, 128, 177
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1032_25_68, 255, 0, 227, 177
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1032_18_69, 255, 0, 227, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_C_08_B (bank 1033)
 voice_group bw_c_08_b
@@ -1297,7 +2840,28 @@ voice_group bw_c_08_b_s0
 	.global keysplit_bw_c_08_b_s0
 keysplit_bw_c_08_b_s0:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_c_08_b_d1, 21
+voice_group bw_c_08_b_d1
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 21, 0, DirectSoundWaveData_bw_1033_4_31, 255, 177, 227, 0
 	voice_directsound 22, 0, DirectSoundWaveData_bw_1033_4_31, 255, 177, 227, 0
 	voice_directsound 23, 0, DirectSoundWaveData_bw_1033_4_35, 255, 177, 227, 0
@@ -1345,6 +2909,66 @@ voice_group bw_c_08_b_d1, 21
 	voice_directsound 65, 0, DirectSoundWaveData_bw_1033_7_61, 255, 241, 0, 213
 	voice_directsound 66, 0, DirectSoundWaveData_bw_1033_7_61, 255, 241, 0, 213
 	voice_directsound 67, 0, DirectSoundWaveData_bw_1033_17_67, 255, 246, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_c_08_b_s3
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1033_12_57, 255, 248, 0, 194
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1033_14_65, 255, 248, 0, 194
@@ -1402,7 +3026,38 @@ voice_group bw_pokemon_league_s5
 	.global keysplit_bw_pokemon_league_s5
 keysplit_bw_pokemon_league_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_pokemon_league_d6, 31
+voice_group bw_pokemon_league_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1073_8_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1073_8_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1073_8_31, 255, 0, 227, 205
@@ -1421,6 +3076,85 @@ voice_group bw_pokemon_league_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1073_8_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1073_8_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1073_2_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_N_CASTLE_BRIDGE (bank 1075)
 voice_group bw_n_castle_bridge
@@ -1462,7 +3196,43 @@ voice_group bw_n_castle_bridge_s3
 	.global keysplit_bw_n_castle_bridge_s3
 keysplit_bw_n_castle_bridge_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_n_castle_bridge_d5, 36
+voice_group bw_n_castle_bridge_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1075_14_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1075_14_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1075_14_36, 255, 0, 227, 205
@@ -1477,6 +3247,84 @@ voice_group bw_n_castle_bridge_d5, 36
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1075_13_46, 255, 247, 0, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1075_13_46, 255, 247, 0, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1075_3_49, 255, 235, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_C_SP (bank 1042)
 voice_group bw_r_c_sp
@@ -1529,7 +3377,33 @@ voice_group bw_r_c_sp_s5
 	.global keysplit_bw_r_c_sp_s5
 keysplit_bw_r_c_sp_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_c_sp_d6, 26
+voice_group bw_r_c_sp_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1042_8_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1042_8_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1042_8_26, 2, 0, 227, 177
@@ -1553,6 +3427,85 @@ voice_group bw_r_c_sp_d6, 26
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1042_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1042_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1042_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_C_SU (bank 1043)
 voice_group bw_r_c_su
@@ -1605,7 +3558,33 @@ voice_group bw_r_c_su_s5
 	.global keysplit_bw_r_c_su_s5
 keysplit_bw_r_c_su_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_c_su_d6, 26
+voice_group bw_r_c_su_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1043_8_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1043_8_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1043_8_26, 2, 0, 227, 177
@@ -1629,6 +3608,85 @@ voice_group bw_r_c_su_d6, 26
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1043_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1043_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1043_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_C_AU (bank 1044)
 voice_group bw_r_c_au
@@ -1682,7 +3740,33 @@ voice_group bw_r_c_au_s5
 	.global keysplit_bw_r_c_au_s5
 keysplit_bw_r_c_au_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_c_au_d6, 26
+voice_group bw_r_c_au_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1044_8_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1044_8_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1044_8_26, 2, 0, 227, 177
@@ -1706,6 +3790,85 @@ voice_group bw_r_c_au_d6, 26
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1044_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1044_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1044_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_r_c_au_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1044_21_60, 255, 246, 0, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1044_20_69, 255, 246, 0, 205
@@ -1765,7 +3928,33 @@ voice_group bw_r_c_wi_s5
 	.global keysplit_bw_r_c_wi_s5
 keysplit_bw_r_c_wi_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_c_wi_d6, 26
+voice_group bw_r_c_wi_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1045_10_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1045_10_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1045_10_26, 2, 0, 227, 177
@@ -1789,6 +3978,85 @@ voice_group bw_r_c_wi_d6, 26
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1045_11_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1045_11_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1045_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_r_c_wi_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1045_5_60, 255, 245, 0, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1045_6_72, 255, 245, 0, 205
@@ -1850,7 +4118,45 @@ voice_group bw_united_nations_s5
 	.global keysplit_bw_united_nations_s5
 keysplit_bw_united_nations_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_united_nations_d6, 38
+voice_group bw_united_nations_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1072_13_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1072_13_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1072_13_38, 255, 0, 227, 205
@@ -1871,6 +4177,76 @@ voice_group bw_united_nations_d6, 38
 	voice_directsound 55, 0, DirectSoundWaveData_bw_1072_13_38, 255, 0, 227, 205
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1072_13_38, 255, 0, 227, 205
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1072_0_57, 255, 247, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_D_01 (bank 1077)
 voice_group bw_d_01
@@ -1925,7 +4301,35 @@ voice_group bw_d_01_s5
 	.global keysplit_bw_d_01_s5
 keysplit_bw_d_01_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_d_01_d7, 28
+voice_group bw_d_01_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1077_17_28, 255, 0, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1077_18_29, 255, 0, 227, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1077_18_29, 255, 0, 227, 205
@@ -1951,6 +4355,81 @@ voice_group bw_d_01_d7, 28
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1077_2_49, 255, 235, 0, 205
 	voice_directsound 51, 0, DirectSoundWaveData_bw_1077_2_49, 255, 235, 0, 205
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1077_1_52, 255, 246, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_B_SP (bank 1038)
 voice_group bw_r_b_sp
@@ -2000,7 +4479,45 @@ voice_group bw_r_b_sp_s4
 	.global keysplit_bw_r_b_sp_s4
 keysplit_bw_r_b_sp_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_r_b_sp_d5, 38
+voice_group bw_r_b_sp_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1038_21_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1038_21_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1038_21_38, 255, 0, 227, 205
@@ -2049,6 +4566,48 @@ voice_group bw_r_b_sp_d5, 38
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1038_4_57, 255, 247, 0, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1038_4_57, 255, 247, 0, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1038_26_85, 255, 244, 0, 194
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_B_SU (bank 1039)
 voice_group bw_r_b_su
@@ -2098,7 +4657,45 @@ voice_group bw_r_b_su_s4
 	.global keysplit_bw_r_b_su_s4
 keysplit_bw_r_b_su_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_r_b_su_d5, 38
+voice_group bw_r_b_su_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1039_18_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1039_18_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1039_18_38, 255, 0, 227, 205
@@ -2147,6 +4744,48 @@ voice_group bw_r_b_su_d5, 38
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1039_4_57, 255, 247, 0, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1039_4_57, 255, 247, 0, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1039_23_85, 255, 244, 0, 194
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_B_AU (bank 1040)
 voice_group bw_r_b_au
@@ -2197,7 +4836,45 @@ voice_group bw_r_b_au_s4
 	.global keysplit_bw_r_b_au_s4
 keysplit_bw_r_b_au_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_r_b_au_d5, 38
+voice_group bw_r_b_au_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1040_20_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1040_20_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1040_20_38, 255, 0, 227, 205
@@ -2246,6 +4923,48 @@ voice_group bw_r_b_au_d5, 38
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1040_4_57, 255, 247, 0, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1040_4_57, 255, 247, 0, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1040_25_85, 255, 244, 0, 194
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_r_b_au_s6
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1040_9_72, 255, 248, 0, 213
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1040_10_79, 255, 249, 0, 213
@@ -2308,7 +5027,45 @@ voice_group bw_r_b_wi_s5
 	.global keysplit_bw_r_b_wi_s5
 keysplit_bw_r_b_wi_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_b_wi_d6, 38
+voice_group bw_r_b_wi_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1041_20_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1041_20_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1041_20_38, 255, 0, 227, 205
@@ -2357,6 +5114,48 @@ voice_group bw_r_b_wi_d6, 38
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1041_4_57, 255, 247, 0, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1041_4_57, 255, 247, 0, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1041_25_85, 255, 244, 0, 194
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_D_02 (bank 1078)
 voice_group bw_d_02
@@ -2417,8 +5216,135 @@ voice_group bw_d_02_s7
 	.global keysplit_bw_d_02_s7
 keysplit_bw_d_02_s7:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_d_02_d8, 76
+voice_group bw_d_02_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1078_14_76, 255, 223, 128, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_D_04 (bank 1080)
 voice_group bw_d_04
@@ -2480,7 +5406,39 @@ voice_group bw_d_04_s6
 	.global keysplit_bw_d_04_s6
 keysplit_bw_d_04_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_d_04_d7, 32
+voice_group bw_d_04_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1080_15_32, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1080_15_32, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1080_0_34, 255, 0, 227, 205
@@ -2499,6 +5457,84 @@ voice_group bw_d_04_d7, 32
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1080_8_46, 255, 233, 0, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1080_8_46, 255, 233, 0, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1080_1_49, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_D_03 (bank 1079)
 voice_group bw_d_03
@@ -2529,7 +5565,39 @@ voice_group bw_d_03_s3
 	.global keysplit_bw_d_03_s3
 keysplit_bw_d_03_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_d_03_d5, 32
+voice_group bw_d_03_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1079_9_32, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1079_0_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1079_1_34, 255, 0, 227, 205
@@ -2584,6 +5652,48 @@ voice_group bw_d_03_d5, 32
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1079_2_52, 255, 244, 0, 223
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1079_10_84, 255, 223, 191, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1079_11_85, 255, 223, 191, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_D_SP (bank 1046)
 voice_group bw_r_d_sp
@@ -2637,7 +5747,38 @@ voice_group bw_r_d_sp_s5
 	.global keysplit_bw_r_d_sp_s5
 keysplit_bw_r_d_sp_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_r_d_sp_d6, 31
+voice_group bw_r_d_sp_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1046_12_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1046_12_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1046_12_31, 255, 0, 227, 205
@@ -2656,6 +5797,85 @@ voice_group bw_r_d_sp_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1046_12_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1046_12_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1046_0_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_r_d_sp_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1046_9_60, 255, 241, 157, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1046_8_69, 255, 241, 157, 205
@@ -2717,7 +5937,38 @@ voice_group bw_r_d_su_s5
 	.global keysplit_bw_r_d_su_s5
 keysplit_bw_r_d_su_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_r_d_su_d6, 31
+voice_group bw_r_d_su_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1047_9_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1047_9_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1047_9_31, 255, 0, 227, 205
@@ -2736,6 +5987,85 @@ voice_group bw_r_d_su_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1047_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1047_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1047_0_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_D_AU (bank 1048)
 voice_group bw_r_d_au
@@ -2790,7 +6120,38 @@ voice_group bw_r_d_au_s5
 	.global keysplit_bw_r_d_au_s5
 keysplit_bw_r_d_au_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_r_d_au_d6, 31
+voice_group bw_r_d_au_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1048_12_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1048_12_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1048_12_31, 255, 0, 227, 205
@@ -2809,6 +6170,85 @@ voice_group bw_r_d_au_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1048_12_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1048_12_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1048_3_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_r_d_au_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1048_2_55, 255, 235, 157, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1048_1_64, 255, 235, 157, 205
@@ -2870,7 +6310,38 @@ voice_group bw_r_d_wi_s5
 	.global keysplit_bw_r_d_wi_s5
 keysplit_bw_r_d_wi_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_r_d_wi_d6, 31
+voice_group bw_r_d_wi_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1049_10_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1049_10_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1049_10_31, 255, 0, 227, 205
@@ -2889,6 +6360,85 @@ voice_group bw_r_d_wi_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1049_10_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1049_10_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1049_0_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_r_d_wi_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1049_9_84, 255, 241, 0, 205
 	.global keysplit_bw_r_d_wi_s7
@@ -2948,7 +6498,43 @@ voice_group bw_d_05_s5
 	.global keysplit_bw_d_05_s5
 keysplit_bw_d_05_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
-voice_group bw_d_05_d6, 36
+voice_group bw_d_05_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1081_7_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1081_7_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1081_7_36, 255, 0, 227, 205
@@ -2956,6 +6542,91 @@ voice_group bw_d_05_d6, 36
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1081_7_36, 255, 0, 227, 205
 	voice_directsound 41, 0, DirectSoundWaveData_bw_1081_7_36, 255, 0, 227, 205
 	voice_directsound 42, 0, DirectSoundWaveData_bw_1081_6_42, 255, 230, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_D_07 (bank 1083)
 voice_group bw_d_07
@@ -3046,8 +6717,135 @@ voice_group bw_d_champroad_s6
 	.global keysplit_bw_d_champroad_s6
 keysplit_bw_d_champroad_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_d_champroad_d8, 38
+voice_group bw_d_champroad_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1084_11_38, 255, 0, 227, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_E_SP (bank 1050)
 voice_group bw_r_e_sp
@@ -3088,7 +6886,38 @@ voice_group bw_r_e_sp_s4
 	.global keysplit_bw_r_e_sp_s4
 keysplit_bw_r_e_sp_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_e_sp_d5, 31
+voice_group bw_r_e_sp_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1050_9_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1050_9_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1050_9_31, 255, 0, 227, 205
@@ -3116,6 +6945,76 @@ voice_group bw_r_e_sp_d5, 31
 	voice_directsound 55, 0, DirectSoundWaveData_bw_1050_9_31, 255, 0, 227, 205
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1050_9_31, 255, 0, 227, 205
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1050_0_57, 255, 247, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_E_SU (bank 1051)
 voice_group bw_r_e_su
@@ -3155,7 +7054,38 @@ voice_group bw_r_e_su_s4
 	.global keysplit_bw_r_e_su_s4
 keysplit_bw_r_e_su_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_e_su_d5, 31
+voice_group bw_r_e_su_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1051_8_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1051_8_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1051_8_31, 255, 0, 227, 205
@@ -3183,6 +7113,76 @@ voice_group bw_r_e_su_d5, 31
 	voice_directsound 55, 0, DirectSoundWaveData_bw_1051_8_31, 255, 0, 227, 205
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1051_8_31, 255, 0, 227, 205
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1051_0_57, 255, 247, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_E_AU (bank 1052)
 voice_group bw_r_e_au
@@ -3223,7 +7223,38 @@ voice_group bw_r_e_au_s4
 	.global keysplit_bw_r_e_au_s4
 keysplit_bw_r_e_au_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_e_au_d5, 31
+voice_group bw_r_e_au_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1052_9_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1052_9_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1052_9_31, 255, 0, 227, 205
@@ -3251,6 +7282,76 @@ voice_group bw_r_e_au_d5, 31
 	voice_directsound 55, 0, DirectSoundWaveData_bw_1052_9_31, 255, 0, 227, 205
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1052_9_31, 255, 0, 227, 205
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1052_0_57, 255, 247, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_E_WI (bank 1053)
 voice_group bw_r_e_wi
@@ -3290,7 +7391,38 @@ voice_group bw_r_e_wi_s4
 	.global keysplit_bw_r_e_wi_s4
 keysplit_bw_r_e_wi_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_r_e_wi_d5, 31
+voice_group bw_r_e_wi_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1053_5_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1053_5_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1053_5_31, 255, 0, 227, 205
@@ -3318,6 +7450,76 @@ voice_group bw_r_e_wi_d5, 31
 	voice_directsound 55, 0, DirectSoundWaveData_bw_1053_5_31, 255, 0, 227, 205
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1053_5_31, 255, 0, 227, 205
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1053_0_57, 255, 247, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_DIVING (bank 1014)
 voice_group bw_diving
@@ -3366,7 +7568,33 @@ voice_group bw_diving_s4
 	.global keysplit_bw_diving_s4
 keysplit_bw_diving_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
-voice_group bw_diving_d5, 26
+voice_group bw_diving_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1014_8_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1014_8_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1014_8_26, 2, 0, 227, 177
@@ -3427,6 +7655,48 @@ voice_group bw_diving_d5, 26
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1014_6_67, 255, 0, 255, 177
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1014_6_67, 255, 0, 255, 177
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1014_22_85, 255, 223, 191, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_H_02 (bank 1056)
 voice_group bw_h_02
@@ -3504,7 +7774,43 @@ voice_group bw_h_03_s4
 	.global keysplit_bw_h_03_s4
 keysplit_bw_h_03_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_h_03_d6, 36
+voice_group bw_h_03_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1057_9_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1057_9_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1057_9_36, 255, 0, 227, 205
@@ -3522,6 +7828,81 @@ voice_group bw_h_03_d6, 36
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1057_4_49, 255, 241, 0, 213
 	voice_directsound 51, 0, DirectSoundWaveData_bw_1057_4_49, 255, 241, 0, 213
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1057_0_52, 255, 244, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_H_04 (bank 1058)
 voice_group bw_h_04
@@ -3575,7 +7956,41 @@ voice_group bw_h_04_s27
 	.global keysplit_bw_h_04_s27
 keysplit_bw_h_04_s27:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_h_04_d28, 34
+voice_group bw_h_04_d28
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1058_36_34, 255, 0, 255, 28
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1058_36_34, 255, 0, 255, 28
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1058_35_36, 255, 0, 255, 28
@@ -3619,6 +8034,57 @@ voice_group bw_h_04_d28, 34
 	voice_directsound 74, 0, DirectSoundWaveData_bw_1058_3_52, 255, 0, 255, 28
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1058_3_52, 255, 0, 255, 28
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1058_6_76, 255, 223, 128, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_H_05 (bank 1059)
 voice_group bw_h_05
@@ -3651,7 +8117,42 @@ voice_group bw_h_05_s2
 	.global keysplit_bw_h_05_s2
 keysplit_bw_h_05_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
-voice_group bw_h_05_d3, 35
+voice_group bw_h_05_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1059_15_35, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1059_15_35, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1059_15_35, 255, 0, 227, 205
@@ -3703,6 +8204,48 @@ voice_group bw_h_05_d3, 35
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1059_24_83, 255, 223, 191, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1059_22_84, 255, 223, 191, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1059_23_85, 255, 223, 191, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_N_CASTLE (bank 1076)
 voice_group bw_n_castle
@@ -3756,7 +8299,38 @@ voice_group bw_n_castle_s5
 	.global keysplit_bw_n_castle_s5
 keysplit_bw_n_castle_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_n_castle_d6, 31
+voice_group bw_n_castle_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1076_12_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1076_12_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1076_12_31, 255, 0, 227, 205
@@ -3775,6 +8349,85 @@ voice_group bw_n_castle_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1076_12_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1076_12_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1076_11_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_n_castle_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1076_19_60, 255, 244, 0, 194
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1076_20_72, 255, 244, 0, 205
@@ -3861,7 +8514,38 @@ voice_group bw_palace_s8
 	.global keysplit_bw_palace_s8
 keysplit_bw_palace_s8:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_palace_d9, 31
+voice_group bw_palace_d9
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1070_12_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1070_12_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1070_12_31, 255, 0, 227, 205
@@ -3880,6 +8564,85 @@ voice_group bw_palace_d9, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1070_12_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1070_12_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1070_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_PALACE2 (bank 1071)
 voice_group bw_palace2
@@ -3923,7 +8686,48 @@ voice_group bw_palace2_s4
 	.global keysplit_bw_palace2_s4
 keysplit_bw_palace2_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_palace2_d5, 41
+voice_group bw_palace2_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 41, 0, DirectSoundWaveData_bw_1071_18_41, 255, 0, 255, 205
 	voice_directsound 42, 0, DirectSoundWaveData_bw_1071_18_41, 255, 0, 255, 205
 	voice_directsound 43, 0, DirectSoundWaveData_bw_1071_20_43, 255, 0, 255, 205
@@ -3954,6 +8758,63 @@ voice_group bw_palace2_d5, 41
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1071_24_68, 255, 0, 227, 205
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1071_23_69, 255, 0, 227, 205
 	voice_directsound 70, 0, DirectSoundWaveData_bw_1071_22_67, 255, 0, 255, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_A (bank 1037)
 voice_group bw_r_a
@@ -4009,7 +8870,45 @@ voice_group bw_r_a_s5
 	.global keysplit_bw_r_a_s5
 keysplit_bw_r_a_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_r_a_d6, 38
+voice_group bw_r_a_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1037_15_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1037_15_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1037_15_38, 255, 0, 227, 205
@@ -4055,6 +8954,51 @@ voice_group bw_r_a_d6, 38
 	voice_directsound 80, 0, DirectSoundWaveData_bw_1037_4_57, 255, 247, 0, 205
 	voice_directsound 81, 0, DirectSoundWaveData_bw_1037_4_57, 255, 247, 0, 205
 	voice_directsound 82, 0, DirectSoundWaveData_bw_1037_20_82, 255, 209, 227, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_FS (bank 1061)
 voice_group bw_fs
@@ -4086,7 +9030,43 @@ voice_group bw_fs_s2
 	.global keysplit_bw_fs_s2
 keysplit_bw_fs_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_fs_d3, 36
+voice_group bw_fs_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1061_10_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1061_10_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1061_11_38, 255, 0, 227, 205
@@ -4137,6 +9117,48 @@ voice_group bw_fs_d3, 36
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1061_17_47, 255, 0, 255, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1061_17_47, 255, 0, 255, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1061_20_85, 255, 223, 191, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_R_F (bank 1054)
 voice_group bw_r_f
@@ -4185,7 +9207,33 @@ voice_group bw_r_f_s5
 	.global keysplit_bw_r_f_s5
 keysplit_bw_r_f_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_r_f_d7, 26
+voice_group bw_r_f_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1054_15_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1054_15_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1054_15_26, 2, 0, 227, 177
@@ -4210,6 +9258,84 @@ voice_group bw_r_f_d7, 26
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1054_6_39, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1054_6_39, 255, 0, 227, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1054_3_49, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_PALPARK (bank 1068)
 voice_group bw_palpark
@@ -4248,7 +9374,34 @@ voice_group bw_palpark_s3
 	.global keysplit_bw_palpark_s3
 keysplit_bw_palpark_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_palpark_d4, 27
+voice_group bw_palpark_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1068_10_27, 255, 177, 227, 205
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1068_10_27, 255, 177, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1068_10_27, 255, 177, 227, 205
@@ -4269,6 +9422,87 @@ voice_group bw_palpark_d4, 27
 	voice_directsound 44, 0, DirectSoundWaveData_bw_1068_11_42, 255, 84, 0, 205
 	voice_directsound 45, 0, DirectSoundWaveData_bw_1068_11_42, 255, 84, 0, 205
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1068_12_46, 255, 233, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_T_01 (bank 1018)
 voice_group bw_t_01
@@ -4408,7 +9642,38 @@ voice_group bw_t_02_s3
 	.global keysplit_bw_t_02_s3
 keysplit_bw_t_02_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_t_02_d4, 31
+voice_group bw_t_02_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1019_19_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1019_19_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1019_19_31, 255, 0, 227, 205
@@ -4428,6 +9693,84 @@ voice_group bw_t_02_d4, 31
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1019_14_46, 255, 233, 0, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1019_14_46, 255, 233, 0, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1019_3_49, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_T_04 (bank 1021)
 voice_group bw_t_04
@@ -4470,7 +9813,36 @@ voice_group bw_t_04_s3
 	.global keysplit_bw_t_04_s3
 keysplit_bw_t_04_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_t_04_d4, 29
+voice_group bw_t_04_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1021_16_29, 255, 0, 227, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1021_16_29, 255, 0, 227, 205
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1021_16_29, 255, 0, 227, 205
@@ -4519,6 +9891,57 @@ voice_group bw_t_04_d4, 29
 	voice_directsound 74, 0, DirectSoundWaveData_bw_1021_11_67, 255, 0, 255, 177
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1021_11_67, 255, 0, 255, 177
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1021_17_76, 255, 223, 128, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_T_05_SP (bank 1022)
 voice_group bw_t_05_sp
@@ -4590,7 +10013,36 @@ voice_group bw_t_05_su_s4
 	.global keysplit_bw_t_05_su_s4
 keysplit_bw_t_05_su_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_t_05_su_d5, 29
+voice_group bw_t_05_su_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1023_10_29, 255, 0, 227, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1023_10_29, 255, 0, 227, 205
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1023_10_29, 255, 0, 227, 205
@@ -4648,6 +10100,48 @@ voice_group bw_t_05_su_d5, 29
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1023_11_76, 255, 223, 128, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1023_18_84, 255, 223, 191, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1023_19_85, 255, 223, 191, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_T_05_AU (bank 1024)
 voice_group bw_t_05_au
@@ -4749,8 +10243,135 @@ voice_group bw_t_03_s4
 	.global keysplit_bw_t_03_s4
 keysplit_bw_t_03_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_t_03_d5, 34
+voice_group bw_t_03_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1020_23_34, 255, 205, 0, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_t_03_s6
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1020_4_65, 255, 241, 157, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1020_3_72, 255, 241, 157, 205
@@ -4808,7 +10429,39 @@ voice_group bw_c_10_w_s5
 	.global keysplit_bw_c_10_w_s5
 keysplit_bw_c_10_w_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_c_10_w_d6, 32
+voice_group bw_c_10_w_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1036_18_32, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1036_18_32, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1036_18_32, 255, 0, 227, 205
@@ -4848,6 +10501,63 @@ voice_group bw_c_10_w_d6, 32
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1036_11_68, 255, 0, 227, 205
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1036_7_69, 255, 0, 227, 205
 	voice_directsound 70, 0, DirectSoundWaveData_bw_1036_6_67, 255, 0, 255, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_MESSAGE (bank 1351)
 voice_group bw_se_message
@@ -4926,7 +10636,38 @@ voice_group bw_me_badge_s5
 	.global keysplit_bw_me_badge_s5
 keysplit_bw_me_badge_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_me_badge_d6, 31
+voice_group bw_me_badge_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1306_7_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1306_7_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1306_7_31, 255, 0, 227, 205
@@ -4945,6 +10686,85 @@ voice_group bw_me_badge_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1306_7_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1306_7_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1306_1_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_ME_KEYITEM (bank 1303)
 voice_group bw_me_keyitem
@@ -4973,7 +10793,53 @@ voice_group bw_me_keyitem_s2
 	.global keysplit_bw_me_keyitem_s2
 keysplit_bw_me_keyitem_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_me_keyitem_d3, 46
+voice_group bw_me_keyitem_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1303_5_46, 255, 233, 0, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1303_5_46, 255, 233, 0, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1303_5_46, 255, 233, 0, 205
@@ -4983,6 +10849,79 @@ voice_group bw_me_keyitem_d3, 46
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1303_5_46, 255, 233, 0, 205
 	voice_directsound 53, 0, DirectSoundWaveData_bw_1303_5_46, 255, 233, 0, 205
 	voice_directsound 54, 0, DirectSoundWaveData_bw_1303_6_54, 255, 0, 227, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_DECIDE3 (bank 1358)
 voice_group bw_se_decide3
@@ -5092,10 +11031,135 @@ voice_group bw_e_tsureteke2_s5
 	.global keysplit_bw_e_tsureteke2_s5
 keysplit_bw_e_tsureteke2_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_e_tsureteke2_d6, 68
+voice_group bw_e_tsureteke2_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1086_13_68, 255, 0, 255, 177
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1086_9_69, 255, 0, 255, 177
 	voice_directsound 70, 0, DirectSoundWaveData_bw_1086_9_67, 255, 0, 255, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_143 (bank 1903)
 voice_group bw_se_fld_143
@@ -5155,7 +11219,38 @@ voice_group bw_e_trouble_s5
 	.global keysplit_bw_e_trouble_s5
 keysplit_bw_e_trouble_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_e_trouble_d6, 31
+voice_group bw_e_trouble_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1098_3_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1098_3_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1098_3_31, 255, 0, 227, 205
@@ -5174,6 +11269,85 @@ voice_group bw_e_trouble_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1098_3_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1098_3_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1098_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_58 (bank 1693)
 voice_group bw_se_fld_58
@@ -5236,7 +11410,35 @@ voice_group bw_e_plasma_s7
 	.global keysplit_bw_e_plasma_s7
 keysplit_bw_e_plasma_s7:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_e_plasma_d8, 28
+voice_group bw_e_plasma_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1091_1_28, 255, 0, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1091_0_29, 255, 0, 227, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1091_0_29, 255, 0, 227, 205
@@ -5287,6 +11489,56 @@ voice_group bw_e_plasma_d8, 28
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1091_3_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1091_3_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1091_3_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_SYS_82 (bank 1882)
 voice_group bw_se_sys_82
@@ -5357,7 +11609,38 @@ voice_group bw_me_pokeget_s5
 	.global keysplit_bw_me_pokeget_s5
 keysplit_bw_me_pokeget_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_me_pokeget_d6, 31
+voice_group bw_me_pokeget_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1304_6_31, 255, 0, 255, 177
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1304_6_31, 255, 0, 255, 177
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1304_6_31, 255, 0, 255, 177
@@ -5376,6 +11659,85 @@ voice_group bw_me_pokeget_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1304_6_31, 255, 0, 255, 177
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1304_6_31, 255, 0, 255, 177
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1304_3_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_me_pokeget_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1304_2_55, 255, 235, 157, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1304_1_64, 255, 235, 157, 205
@@ -5421,7 +11783,41 @@ voice_group bw_e_sound_designer_s3
 	.global keysplit_bw_e_sound_designer_s3
 keysplit_bw_e_sound_designer_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_e_sound_designer_d4, 34
+voice_group bw_e_sound_designer_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1162_0_34, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1162_0_34, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1162_0_34, 255, 0, 227, 205
@@ -5441,6 +11837,81 @@ voice_group bw_e_sound_designer_d4, 34
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1162_2_49, 255, 244, 0, 213
 	voice_directsound 51, 0, DirectSoundWaveData_bw_1162_2_49, 255, 244, 0, 213
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1162_1_52, 255, 244, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_E_SUPPORT (bank 1088)
 voice_group bw_e_support
@@ -5478,7 +11949,40 @@ voice_group bw_e_support_s3
 	.global keysplit_bw_e_support_s3
 keysplit_bw_e_support_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_e_support_d4, 33
+voice_group bw_e_support_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1088_0_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1088_0_33, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1088_0_33, 255, 0, 227, 205
@@ -5501,6 +12005,79 @@ voice_group bw_e_support_d4, 33
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1088_7_40, 255, 213, 128, 205
 	voice_directsound 53, 0, DirectSoundWaveData_bw_1088_7_40, 255, 213, 128, 205
 	voice_directsound 54, 0, DirectSoundWaveData_bw_1088_11_54, 255, 0, 227, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_78 (bank 1740)
 voice_group bw_se_fld_78
@@ -5550,8 +12127,135 @@ voice_group bw_e_inishie_s3
 	.global keysplit_bw_e_inishie_s3
 keysplit_bw_e_inishie_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_e_inishie_d4, 39
+voice_group bw_e_inishie_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1096_8_39, 255, 0, 227, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_145 (bank 1913)
 voice_group bw_se_fld_145
@@ -5632,7 +12336,33 @@ voice_group bw_e_emotion_s3
 	.global keysplit_bw_e_emotion_s3
 keysplit_bw_e_emotion_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_e_emotion_d4, 26
+voice_group bw_e_emotion_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1097_11_26, 255, 0, 255, 235
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1097_11_26, 255, 0, 255, 235
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1097_11_26, 255, 0, 255, 235
@@ -5657,6 +12387,84 @@ voice_group bw_e_emotion_d4, 26
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1097_11_26, 255, 0, 255, 235
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1097_11_26, 255, 0, 255, 235
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1097_2_49, 255, 248, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_ME_ASA (bank 1300)
 voice_group bw_me_asa
@@ -5734,7 +12542,43 @@ voice_group bw_me_bpget_s2
 	.global keysplit_bw_me_bpget_s2
 keysplit_bw_me_bpget_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_me_bpget_d3, 36
+voice_group bw_me_bpget_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1318_8_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1318_8_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1318_8_36, 255, 0, 227, 205
@@ -5752,6 +12596,81 @@ voice_group bw_me_bpget_d3, 36
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1318_12_40, 255, 213, 128, 205
 	voice_directsound 51, 0, DirectSoundWaveData_bw_1318_12_40, 255, 213, 128, 205
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1318_0_52, 255, 246, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_ME_HYOUKA6 (bank 1316)
 voice_group bw_me_hyouka6
@@ -5800,7 +12719,45 @@ voice_group bw_me_hyouka6_s5
 	.global keysplit_bw_me_hyouka6_s5
 keysplit_bw_me_hyouka6_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_me_hyouka6_d6, 38
+voice_group bw_me_hyouka6_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1316_8_38, 255, 0, 255, 177
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1316_8_38, 255, 0, 255, 177
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1316_8_38, 255, 0, 255, 177
@@ -5812,6 +12769,85 @@ voice_group bw_me_hyouka6_d6, 38
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1316_8_38, 255, 0, 255, 177
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1316_8_38, 255, 0, 255, 177
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1316_1_48, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_BDEMO_03 (bank 1940)
 voice_group bw_se_bdemo_03
@@ -5885,7 +12921,38 @@ voice_group bw_e_doctor_s5
 	.global keysplit_bw_e_doctor_s5
 keysplit_bw_e_doctor_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_e_doctor_d6, 31
+voice_group bw_e_doctor_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1089_10_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1089_10_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1089_2_33, 255, 0, 227, 205
@@ -5902,6 +12969,87 @@ voice_group bw_e_doctor_d6, 31
 	voice_directsound 44, 0, DirectSoundWaveData_bw_1089_8_42, 255, 84, 0, 205
 	voice_directsound 45, 0, DirectSoundWaveData_bw_1089_8_42, 255, 84, 0, 205
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1089_9_46, 255, 233, 0, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_61 (bank 1696)
 voice_group bw_se_fld_61
@@ -5945,7 +13093,67 @@ voice_group bw_e_doctor2_s3
 	.global keysplit_bw_e_doctor2_s3
 keysplit_bw_e_doctor2_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_e_doctor2_d4, 60
+voice_group bw_e_doctor2_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1090_3_60, 255, 0, 255, 205
 	voice_directsound 61, 0, DirectSoundWaveData_bw_1090_3_64, 255, 0, 255, 205
 	voice_directsound 62, 0, DirectSoundWaveData_bw_1090_3_64, 255, 0, 255, 205
@@ -5954,6 +13162,66 @@ voice_group bw_e_doctor2_d4, 60
 	voice_directsound 65, 0, DirectSoundWaveData_bw_1090_3_64, 255, 0, 255, 205
 	voice_directsound 66, 0, DirectSoundWaveData_bw_1090_4_66, 255, 235, 128, 177
 	voice_directsound 67, 0, DirectSoundWaveData_bw_1090_4_67, 255, 235, 128, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_64 (bank 1699)
 voice_group bw_se_fld_64
@@ -6079,7 +13347,43 @@ voice_group bw_e_handsome_s3
 	.global keysplit_bw_e_handsome_s3
 keysplit_bw_e_handsome_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_e_handsome_d4, 36
+voice_group bw_e_handsome_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1100_8_36, 255, 0, 227, 205
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1100_8_36, 255, 0, 227, 205
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1100_9_38, 255, 0, 227, 205
@@ -6094,6 +13398,84 @@ voice_group bw_e_handsome_d4, 36
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1100_12_47, 255, 0, 255, 177
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1100_12_47, 255, 0, 255, 177
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1100_0_52, 255, 235, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_04 (bank 1616)
 voice_group bw_se_fld_04
@@ -6138,7 +13520,35 @@ voice_group bw_eye_plasma_s6
 	.global keysplit_bw_eye_plasma_s6
 keysplit_bw_eye_plasma_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_eye_plasma_d8, 28
+voice_group bw_eye_plasma_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1127_1_28, 255, 0, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1127_0_29, 255, 0, 227, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1127_0_29, 255, 0, 227, 205
@@ -6189,6 +13599,56 @@ voice_group bw_eye_plasma_d8, 28
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1127_3_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1127_3_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1127_3_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_ARDEMO_01 (bank 1962)
 voice_group bw_se_ardemo_01
@@ -6249,7 +13709,37 @@ voice_group bw_e_rival_s4
 	.global keysplit_bw_e_rival_s4
 keysplit_bw_e_rival_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_e_rival_d6, 30
+voice_group bw_e_rival_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1087_19_30, 255, 255, 191, 177
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1087_19_30, 255, 255, 191, 177
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1087_19_30, 255, 255, 191, 177
@@ -6298,6 +13788,56 @@ voice_group bw_e_rival_d6, 30
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1087_7_69, 255, 241, 0, 194
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1087_7_69, 255, 241, 0, 194
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1087_7_77, 255, 241, 0, 194
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_E_CHAMPION (bank 1101)
 voice_group bw_e_champion
@@ -6337,7 +13877,41 @@ voice_group bw_e_champion_s4
 	.global keysplit_bw_e_champion_s4
 keysplit_bw_e_champion_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_e_champion_d5, 34
+voice_group bw_e_champion_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1101_0_34, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1101_0_34, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1101_0_34, 255, 0, 227, 205
@@ -6382,6 +13956,56 @@ voice_group bw_e_champion_d5, 34
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1101_8_67, 255, 0, 255, 205
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1101_8_67, 255, 0, 255, 205
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1101_14_77, 255, 223, 128, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_144 (bank 1904)
 voice_group bw_se_fld_144
@@ -6447,7 +14071,45 @@ voice_group bw_e_gl_union_s7
 	.global keysplit_bw_e_gl_union_s7
 keysplit_bw_e_gl_union_s7:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_e_gl_union_d8, 38
+voice_group bw_e_gl_union_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1095_8_38, 255, 0, 227, 205
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1095_8_38, 255, 0, 227, 205
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1095_8_38, 255, 0, 227, 205
@@ -6459,6 +14121,85 @@ voice_group bw_e_gl_union_d8, 38
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1095_8_38, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1095_8_38, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1095_3_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_END_01 (bank 1967)
 voice_group bw_se_end_01
@@ -6506,8 +14247,135 @@ voice_group bw_e_g_cis_s4
 	.global keysplit_bw_e_g_cis_s4
 keysplit_bw_e_g_cis_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_e_g_cis_d5, 48
+voice_group bw_e_g_cis_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1094_1_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_176 (bank 1984)
 voice_group bw_se_fld_176
@@ -6557,10 +14425,135 @@ voice_group bw_e_tsureteke1_s3
 	.global keysplit_bw_e_tsureteke1_s3
 keysplit_bw_e_tsureteke1_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_e_tsureteke1_d4, 68
+voice_group bw_e_tsureteke1_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1085_10_68, 255, 0, 255, 177
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1085_6_69, 255, 0, 255, 177
 	voice_directsound 70, 0, DirectSoundWaveData_bw_1085_6_67, 255, 0, 255, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_SYS_71 (bank 1836)
 voice_group bw_se_sys_71
@@ -6700,7 +14693,40 @@ voice_group bw_e_friend_s5
 	.global keysplit_bw_e_friend_s5
 keysplit_bw_e_friend_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_e_friend_d6, 33
+voice_group bw_e_friend_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1161_0_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1161_0_33, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1161_0_33, 255, 0, 227, 205
@@ -6721,6 +14747,81 @@ voice_group bw_e_friend_d6, 33
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1161_2_49, 255, 241, 0, 213
 	voice_directsound 51, 0, DirectSoundWaveData_bw_1161_2_49, 255, 241, 0, 213
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1161_1_52, 255, 244, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_E_SHIRONA (bank 1160)
 voice_group bw_e_shirona
@@ -6894,8 +14995,135 @@ voice_group bw_me_item_mystery_s5
 	.global keysplit_bw_me_item_mystery_s5
 keysplit_bw_me_item_mystery_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_me_item_mystery_d6, 48
+voice_group bw_me_item_mystery_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1326_1_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_ME_WAZA (bank 1307)
 voice_group bw_me_waza
@@ -6938,7 +15166,38 @@ voice_group bw_me_waza_s4
 	.global keysplit_bw_me_waza_s4
 keysplit_bw_me_waza_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_me_waza_d5, 31
+voice_group bw_me_waza_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1307_12_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1307_12_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1307_12_31, 255, 0, 227, 205
@@ -6957,6 +15216,85 @@ voice_group bw_me_waza_d5, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1307_12_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1307_12_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1307_3_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_me_waza_s6
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1307_8_72, 255, 235, 157, 205
 	.global keysplit_bw_me_waza_s6
@@ -7059,7 +15397,42 @@ voice_group bw_me_hyouka1_s4
 	.global keysplit_bw_me_hyouka1_s4
 keysplit_bw_me_hyouka1_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_me_hyouka1_d5, 35
+voice_group bw_me_hyouka1_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1311_0_35, 255, 0, 255, 177
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1311_0_35, 255, 0, 255, 177
 	voice_directsound 37, 0, DirectSoundWaveData_bw_1311_0_35, 255, 0, 255, 177
@@ -7084,6 +15457,75 @@ voice_group bw_me_hyouka1_d5, 35
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1311_1_53, 255, 246, 0, 223
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1311_1_53, 255, 246, 0, 223
 	voice_directsound 58, 0, DirectSoundWaveData_bw_1311_2_57, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_me_hyouka1_s6
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1311_4_64, 255, 235, 157, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1311_3_72, 255, 235, 157, 205
@@ -7171,7 +15613,41 @@ voice_group bw_me_hyouka3_s5
 	.global keysplit_bw_me_hyouka3_s5
 keysplit_bw_me_hyouka3_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_me_hyouka3_d6, 34
+voice_group bw_me_hyouka3_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1313_10_34, 255, 205, 0, 177
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1313_0_35, 255, 0, 255, 177
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1313_0_35, 255, 0, 255, 177
@@ -7191,6 +15667,81 @@ voice_group bw_me_hyouka3_d6, 34
 	voice_directsound 50, 0, DirectSoundWaveData_bw_1313_2_52, 255, 235, 0, 213
 	voice_directsound 51, 0, DirectSoundWaveData_bw_1313_2_52, 255, 235, 0, 213
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1313_1_53, 255, 246, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_ME_HYOUKA4 (bank 1314)
 voice_group bw_me_hyouka4
@@ -7228,7 +15779,38 @@ voice_group bw_me_hyouka4_s4
 	.global keysplit_bw_me_hyouka4_s4
 keysplit_bw_me_hyouka4_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_me_hyouka4_d5, 31
+voice_group bw_me_hyouka4_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1314_4_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1314_4_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1314_4_31, 255, 0, 227, 205
@@ -7247,6 +15829,85 @@ voice_group bw_me_hyouka4_d5, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1314_4_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1314_4_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1314_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_ME_HYOUKA5 (bank 1315)
 voice_group bw_me_hyouka5
@@ -7290,7 +15951,45 @@ voice_group bw_me_hyouka5_s5
 	.global keysplit_bw_me_hyouka5_s5
 keysplit_bw_me_hyouka5_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_me_hyouka5_d6, 38
+voice_group bw_me_hyouka5_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 38, 0, DirectSoundWaveData_bw_1315_8_38, 255, 0, 255, 177
 	voice_directsound 39, 0, DirectSoundWaveData_bw_1315_8_38, 255, 0, 255, 177
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1315_8_38, 255, 0, 255, 177
@@ -7302,6 +16001,85 @@ voice_group bw_me_hyouka5_d6, 38
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1315_8_38, 255, 0, 255, 177
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1315_8_38, 255, 0, 255, 177
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1315_2_48, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_SE_FLD_133 (bank 1891)
 voice_group bw_se_fld_133
@@ -7379,7 +16157,39 @@ voice_group bw_e_kanransya_s4
 	.global keysplit_bw_e_kanransya_s4
 keysplit_bw_e_kanransya_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_e_kanransya_d5, 32
+voice_group bw_e_kanransya_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1103_11_32, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1103_2_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1103_2_33, 255, 0, 227, 205
@@ -7434,6 +16244,48 @@ voice_group bw_e_kanransya_d5, 32
 	voice_directsound 83, 0, DirectSoundWaveData_bw_1103_7_42, 255, 84, 0, 205
 	voice_directsound 84, 0, DirectSoundWaveData_bw_1103_7_42, 255, 84, 0, 205
 	voice_directsound 85, 0, DirectSoundWaveData_bw_1103_16_85, 255, 223, 191, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_NORAPOKE (bank 1128)
 voice_group bw_vs_norapoke
@@ -7502,7 +16354,36 @@ voice_group bw_vs_norapoke_s12
 	.global keysplit_bw_vs_norapoke_s12
 keysplit_bw_vs_norapoke_s12:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_vs_norapoke_d13, 29
+voice_group bw_vs_norapoke_d13
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1128_17_29, 255, 0, 255, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1128_17_29, 255, 0, 255, 205
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1128_17_29, 255, 0, 255, 205
@@ -7552,6 +16433,56 @@ voice_group bw_vs_norapoke_d13, 29
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1128_5_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1128_5_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1128_5_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_TSUYOPOKE (bank 1129)
 voice_group bw_vs_tsuyopoke
@@ -7600,7 +16531,35 @@ voice_group bw_vs_tsuyopoke_s7
 	.global keysplit_bw_vs_tsuyopoke_s7
 keysplit_bw_vs_tsuyopoke_s7:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_vs_tsuyopoke_d8, 28
+voice_group bw_vs_tsuyopoke_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1129_1_28, 255, 0, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1129_0_29, 255, 0, 227, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1129_0_29, 255, 0, 227, 205
@@ -7651,6 +16610,56 @@ voice_group bw_vs_tsuyopoke_d8, 28
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1129_3_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1129_3_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1129_3_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_TRAINER (bank 1130)
 voice_group bw_vs_trainer
@@ -7718,7 +16727,38 @@ voice_group bw_vs_trainer_s10
 	.global keysplit_bw_vs_trainer_s10
 keysplit_bw_vs_trainer_s10:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_vs_trainer_d11, 31
+voice_group bw_vs_trainer_d11
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1130_13_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1130_13_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1130_13_31, 255, 0, 227, 205
@@ -7758,6 +16798,64 @@ voice_group bw_vs_trainer_d11, 31
 	voice_directsound 67, 0, DirectSoundWaveData_bw_1130_3_67, 255, 244, 0, 223
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1130_4_65, 255, 241, 0, 213
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1130_4_65, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_GYMLEADER (bank 1132)
 voice_group bw_vs_gymleader
@@ -7829,7 +16927,38 @@ voice_group bw_vs_gymleader_s12
 	.global keysplit_bw_vs_gymleader_s12
 keysplit_bw_vs_gymleader_s12:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_vs_gymleader_d13, 31
+voice_group bw_vs_gymleader_d13
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1132_3_31, 255, 0, 255, 177
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1132_3_31, 255, 0, 255, 177
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1132_3_31, 255, 0, 255, 177
@@ -7869,6 +16998,64 @@ voice_group bw_vs_gymleader_d13, 31
 	voice_directsound 67, 0, DirectSoundWaveData_bw_1132_4_67, 255, 244, 0, 223
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1132_5_65, 255, 241, 0, 213
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1132_5_65, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_RIVAL (bank 1133)
 voice_group bw_vs_rival
@@ -7910,7 +17097,35 @@ voice_group bw_vs_rival_s4
 	.global keysplit_bw_vs_rival_s4
 keysplit_bw_vs_rival_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_vs_rival_d10, 28
+voice_group bw_vs_rival_d10
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1133_7_28, 255, 0, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1133_6_29, 255, 0, 227, 205
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1133_6_29, 255, 0, 227, 205
@@ -7955,6 +17170,62 @@ voice_group bw_vs_rival_d10, 28
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1133_10_65, 255, 241, 0, 213
 	voice_directsound 70, 0, DirectSoundWaveData_bw_1133_10_65, 255, 241, 0, 213
 	voice_directsound 71, 0, DirectSoundWaveData_bw_1133_16_71, 255, 0, 255, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_PLASMA (bank 1134)
 voice_group bw_vs_plasma
@@ -7998,7 +17269,28 @@ voice_group bw_vs_plasma_s10
 	.global keysplit_bw_vs_plasma_s10
 keysplit_bw_vs_plasma_s10:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_vs_plasma_d20, 21
+voice_group bw_vs_plasma_d20
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 21, 0, DirectSoundWaveData_bw_1134_4_31, 255, 177, 227, 84
 	voice_directsound 22, 0, DirectSoundWaveData_bw_1134_4_31, 255, 177, 227, 84
 	voice_directsound 23, 0, DirectSoundWaveData_bw_1134_4_35, 255, 177, 227, 84
@@ -8068,6 +17360,44 @@ voice_group bw_vs_plasma_d20, 21
 	voice_directsound 87, 0, DirectSoundWaveData_bw_1134_6_81, 255, 241, 0, 213
 	voice_directsound 88, 0, DirectSoundWaveData_bw_1134_6_81, 255, 241, 0, 213
 	voice_directsound 89, 0, DirectSoundWaveData_bw_1134_6_89, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_SHITENNO (bank 1135)
 voice_group bw_vs_shitenno
@@ -8124,7 +17454,23 @@ voice_group bw_vs_shitenno_s8
 	.global keysplit_bw_vs_shitenno_s8
 keysplit_bw_vs_shitenno_s8:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_vs_shitenno_d14, 16
+voice_group bw_vs_shitenno_d14
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 16, 0, DirectSoundWaveData_bw_1135_3_31, 255, 177, 227, 0
 	voice_directsound 17, 0, DirectSoundWaveData_bw_1135_3_31, 255, 177, 227, 0
 	voice_directsound 18, 0, DirectSoundWaveData_bw_1135_3_31, 255, 177, 227, 0
@@ -8187,6 +17533,56 @@ voice_group bw_vs_shitenno_d14, 16
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1135_4_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1135_4_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1135_4_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_CHAMP (bank 1136)
 voice_group bw_vs_champ
@@ -8260,7 +17656,34 @@ voice_group bw_vs_champ_s9
 	.global keysplit_bw_vs_champ_s9
 keysplit_bw_vs_champ_s9:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_vs_champ_d10, 27
+voice_group bw_vs_champ_d10
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1136_13_27, 255, 177, 227, 205
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1136_0_28, 255, 0, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1136_0_28, 255, 0, 227, 205
@@ -8312,6 +17735,56 @@ voice_group bw_vs_champ_d10, 27
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1136_4_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1136_4_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1136_4_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_N (bank 1137)
 voice_group bw_vs_n
@@ -8348,7 +17821,32 @@ voice_group bw_vs_n_s6
 	.global keysplit_bw_vs_n_s6
 keysplit_bw_vs_n_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_vs_n_d7, 25
+voice_group bw_vs_n_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 25, 0, DirectSoundWaveData_bw_1137_11_25, 255, 0, 227, 205
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1137_11_25, 255, 0, 227, 205
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1137_16_27, 255, 0, 227, 205
@@ -8402,6 +17900,56 @@ voice_group bw_vs_n_d7, 25
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1137_2_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1137_2_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1137_2_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_STARTING (bank 1008)
 voice_group bw_starting
@@ -8454,7 +18002,33 @@ voice_group bw_starting_s5
 	.global keysplit_bw_starting_s5
 keysplit_bw_starting_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_starting_d6, 26
+voice_group bw_starting_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1008_8_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1008_8_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1008_8_26, 2, 0, 227, 177
@@ -8478,6 +18052,85 @@ voice_group bw_starting_d6, 26
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1008_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1008_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1008_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_STARTING2 (bank 1008)
 voice_group bw_starting2
@@ -8530,7 +18183,33 @@ voice_group bw_starting2_s5
 	.global keysplit_bw_starting2_s5
 keysplit_bw_starting2_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_starting2_d6, 26
+voice_group bw_starting2_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1008_8_26, 2, 0, 227, 177
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1008_8_26, 2, 0, 227, 177
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1008_8_26, 2, 0, 227, 177
@@ -8554,6 +18233,85 @@ voice_group bw_starting2_d6, 26
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1008_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1008_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1008_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_VS_G_CIS (bank 1139)
 voice_group bw_vs_g_cis
@@ -8604,8 +18362,135 @@ voice_group bw_vs_g_cis_s14
 	.global keysplit_bw_vs_g_cis_s14
 keysplit_bw_vs_g_cis_s14:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_vs_g_cis_d17, 52
+voice_group bw_vs_g_cis_d17
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1139_4_52, 255, 244, 0, 223
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_vs_g_cis_s18
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1139_2_60, 255, 241, 210, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1139_1_69, 255, 241, 210, 205
@@ -8675,7 +18560,33 @@ voice_group bw_vs_shin_s12
 	.global keysplit_bw_vs_shin_s12
 keysplit_bw_vs_shin_s12:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_vs_shin_d15, 26
+voice_group bw_vs_shin_d15
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1140_22_26, 255, 0, 227, 84
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1140_22_26, 255, 0, 227, 84
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1140_1_28, 255, 0, 227, 205
@@ -8728,6 +18639,56 @@ voice_group bw_vs_shin_d15, 26
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1140_3_69, 255, 241, 0, 213
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1140_3_69, 255, 241, 0, 213
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1140_3_77, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_vs_shin_s16
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1140_28_55, 255, 249, 0, 205
 	.global keysplit_bw_vs_shin_s16
@@ -8765,7 +18726,38 @@ voice_group bw_win1_s2
 	.global keysplit_bw_win1_s2
 keysplit_bw_win1_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_win1_d3, 31
+voice_group bw_win1_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1148_9_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1148_9_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1148_9_31, 255, 0, 227, 205
@@ -8784,6 +18776,85 @@ voice_group bw_win1_d3, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1148_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1148_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1148_2_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_win1_s4
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1148_11_60, 255, 235, 191, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1148_10_69, 255, 235, 191, 205
@@ -8843,7 +18914,38 @@ voice_group bw_win2_s2
 	.global keysplit_bw_win2_s2
 keysplit_bw_win2_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_win2_d3, 31
+voice_group bw_win2_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1149_7_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1149_7_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1149_7_31, 255, 0, 227, 205
@@ -8862,6 +18964,85 @@ voice_group bw_win2_d3, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1149_7_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1149_7_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1149_3_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_win2_s4
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1149_9_60, 255, 235, 191, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1149_8_69, 255, 235, 191, 205
@@ -8925,7 +19106,38 @@ voice_group bw_win3_s4
 	.global keysplit_bw_win3_s4
 keysplit_bw_win3_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_win3_d6, 31
+voice_group bw_win3_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1150_9_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1150_9_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1150_9_31, 255, 0, 227, 205
@@ -8944,6 +19156,85 @@ voice_group bw_win3_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1150_9_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1150_9_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1150_5_48, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_win3_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1150_14_55, 255, 249, 0, 205
 	.global keysplit_bw_win3_s7
@@ -8999,7 +19290,33 @@ voice_group bw_win4_s3
 	.global keysplit_bw_win4_s3
 keysplit_bw_win4_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_win4_d4, 26
+voice_group bw_win4_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1151_16_26, 255, 0, 227, 84
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1151_16_26, 255, 0, 227, 84
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1151_16_26, 255, 0, 227, 84
@@ -9048,6 +19365,60 @@ voice_group bw_win4_d4, 26
 	voice_directsound 71, 0, DirectSoundWaveData_bw_1151_3_61, 255, 241, 0, 213
 	voice_directsound 72, 0, DirectSoundWaveData_bw_1151_3_61, 255, 241, 0, 213
 	voice_directsound 73, 0, DirectSoundWaveData_bw_1151_3_73, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_win4_s6
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1151_21_60, 255, 241, 210, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1151_20_69, 255, 241, 210, 205
@@ -9097,7 +19468,34 @@ voice_group bw_eye_01_s3
 	.global keysplit_bw_eye_01_s3
 keysplit_bw_eye_01_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_eye_01_d5, 27
+voice_group bw_eye_01_d5
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1114_6_27, 255, 177, 227, 205
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1114_6_27, 255, 177, 227, 205
 	voice_directsound 29, 0, DirectSoundWaveData_bw_1114_6_27, 255, 177, 227, 205
@@ -9121,6 +19519,84 @@ voice_group bw_eye_01_d5, 27
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1114_15_45, 255, 0, 255, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1114_15_45, 255, 0, 255, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1114_3_49, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_02 (bank 1115)
 voice_group bw_eye_02
@@ -9167,7 +19643,74 @@ voice_group bw_eye_02_s5
 	.global keysplit_bw_eye_02_s5
 keysplit_bw_eye_02_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_eye_02_d6, 67
+voice_group bw_eye_02_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 67, 0, DirectSoundWaveData_bw_1115_3_67, 255, 235, 128, 177
 	voice_directsound 68, 0, DirectSoundWaveData_bw_1115_3_67, 255, 235, 128, 177
 	voice_directsound 69, 0, DirectSoundWaveData_bw_1115_3_67, 255, 235, 128, 177
@@ -9178,6 +19721,57 @@ voice_group bw_eye_02_d6, 67
 	voice_directsound 74, 0, DirectSoundWaveData_bw_1115_3_67, 255, 235, 128, 177
 	voice_directsound 75, 0, DirectSoundWaveData_bw_1115_3_67, 255, 235, 128, 177
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1115_9_76, 255, 223, 128, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_03 (bank 1116)
 voice_group bw_eye_03
@@ -9206,7 +19800,38 @@ voice_group bw_eye_03_s2
 	.global keysplit_bw_eye_03_s2
 keysplit_bw_eye_03_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_eye_03_d3, 31
+voice_group bw_eye_03_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1116_10_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1116_10_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1116_10_31, 255, 0, 227, 205
@@ -9255,6 +19880,55 @@ voice_group bw_eye_03_d3, 31
 	voice_directsound 76, 0, DirectSoundWaveData_bw_1116_11_54, 255, 0, 227, 205
 	voice_directsound 77, 0, DirectSoundWaveData_bw_1116_11_54, 255, 0, 227, 205
 	voice_directsound 78, 0, DirectSoundWaveData_bw_1116_0_78, 255, 209, 227, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_04 (bank 1117)
 voice_group bw_eye_04
@@ -9282,7 +19956,41 @@ voice_group bw_eye_04_s2
 	.global keysplit_bw_eye_04_s2
 keysplit_bw_eye_04_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_eye_04_d3, 34
+voice_group bw_eye_04_d3
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1117_0_34, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1117_0_34, 255, 0, 227, 205
 	voice_directsound 36, 0, DirectSoundWaveData_bw_1117_0_34, 255, 0, 227, 205
@@ -9304,6 +20012,79 @@ voice_group bw_eye_04_d3, 34
 	voice_directsound 52, 0, DirectSoundWaveData_bw_1117_1_49, 255, 244, 0, 213
 	voice_directsound 53, 0, DirectSoundWaveData_bw_1117_1_49, 255, 244, 0, 213
 	voice_directsound 54, 0, DirectSoundWaveData_bw_1117_12_54, 255, 0, 255, 205
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_05 (bank 1118)
 voice_group bw_eye_05
@@ -9341,7 +20122,38 @@ voice_group bw_eye_05_s3
 	.global keysplit_bw_eye_05_s3
 keysplit_bw_eye_05_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
-voice_group bw_eye_05_d4, 31
+voice_group bw_eye_05_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1118_12_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1118_12_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1118_12_31, 255, 0, 227, 205
@@ -9361,6 +20173,84 @@ voice_group bw_eye_05_d4, 31
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1118_13_38, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1118_13_38, 255, 0, 227, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1118_3_49, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_06 (bank 1119)
 voice_group bw_eye_06
@@ -9416,7 +20306,37 @@ voice_group bw_eye_06_s6
 	.global keysplit_bw_eye_06_s6
 keysplit_bw_eye_06_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
-voice_group bw_eye_06_d7, 30
+voice_group bw_eye_06_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1119_13_30, 255, 255, 191, 177
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1119_13_30, 255, 255, 191, 177
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1119_13_30, 255, 255, 191, 177
@@ -9445,6 +20365,76 @@ voice_group bw_eye_06_d7, 30
 	voice_directsound 55, 0, DirectSoundWaveData_bw_1119_22_54, 255, 0, 255, 177
 	voice_directsound 56, 0, DirectSoundWaveData_bw_1119_22_54, 255, 0, 255, 177
 	voice_directsound 57, 0, DirectSoundWaveData_bw_1119_2_57, 255, 244, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_07 (bank 1120)
 voice_group bw_eye_07
@@ -9486,7 +20476,37 @@ voice_group bw_eye_07_s4
 	.global keysplit_bw_eye_07_s4
 keysplit_bw_eye_07_s4:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_eye_07_d7, 30
+voice_group bw_eye_07_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1120_21_30, 255, 255, 191, 177
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1120_17_31, 2, 0, 227, 177
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1120_17_31, 2, 0, 227, 177
@@ -9546,6 +20566,45 @@ voice_group bw_eye_07_d7, 30
 	voice_directsound 86, 0, DirectSoundWaveData_bw_1120_30_84, 255, 0, 255, 177
 	voice_directsound 87, 0, DirectSoundWaveData_bw_1120_30_84, 255, 0, 255, 177
 	voice_directsound 88, 0, DirectSoundWaveData_bw_1120_30_84, 255, 0, 255, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_08 (bank 1121)
 voice_group bw_eye_08
@@ -9585,7 +20644,37 @@ voice_group bw_eye_08_s8
 	.global keysplit_bw_eye_08_s8
 keysplit_bw_eye_08_s8:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
-voice_group bw_eye_08_d9, 30
+voice_group bw_eye_08_d9
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 30, 0, DirectSoundWaveData_bw_1121_8_30, 255, 255, 191, 177
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1121_8_30, 255, 255, 191, 177
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1121_8_30, 255, 255, 191, 177
@@ -9599,6 +20688,91 @@ voice_group bw_eye_08_d9, 30
 	voice_directsound 40, 0, DirectSoundWaveData_bw_1121_9_40, 255, 213, 128, 177
 	voice_directsound 41, 0, DirectSoundWaveData_bw_1121_9_40, 255, 213, 128, 177
 	voice_directsound 42, 0, DirectSoundWaveData_bw_1121_6_42, 255, 235, 0, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_09 (bank 1122)
 voice_group bw_eye_09
@@ -9664,7 +20838,39 @@ voice_group bw_eye_10_s3
 	.global keysplit_bw_eye_10_s3
 keysplit_bw_eye_10_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_eye_10_d4, 32
+voice_group bw_eye_10_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1123_6_32, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1123_6_32, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1123_6_32, 255, 0, 227, 205
@@ -9683,6 +20889,84 @@ voice_group bw_eye_10_d4, 32
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1123_4_46, 255, 233, 0, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1123_4_46, 255, 233, 0, 205
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1123_0_49, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_11 (bank 1124)
 voice_group bw_eye_11
@@ -9729,7 +21013,38 @@ voice_group bw_eye_11_s5
 	.global keysplit_bw_eye_11_s5
 keysplit_bw_eye_11_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_eye_11_d6, 31
+voice_group bw_eye_11_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1124_5_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1124_5_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1124_5_31, 255, 0, 227, 205
@@ -9748,6 +21063,85 @@ voice_group bw_eye_11_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1124_5_31, 255, 0, 227, 205
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1124_5_31, 255, 0, 227, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1124_0_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_12 (bank 1125)
 voice_group bw_eye_12
@@ -9782,7 +21176,40 @@ voice_group bw_eye_12_s3
 	.global keysplit_bw_eye_12_s3
 keysplit_bw_eye_12_s3:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_eye_12_d4, 33
+voice_group bw_eye_12_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1125_0_33, 255, 0, 227, 205
 	voice_directsound 34, 0, DirectSoundWaveData_bw_1125_0_33, 255, 0, 227, 205
 	voice_directsound 35, 0, DirectSoundWaveData_bw_1125_1_35, 255, 0, 255, 177
@@ -9800,6 +21227,84 @@ voice_group bw_eye_12_d4, 33
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1125_16_47, 255, 0, 255, 205
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1125_2_48, 255, 241, 0, 213
 	voice_directsound 49, 0, DirectSoundWaveData_bw_1125_2_48, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_EYE_13 (bank 1126)
 voice_group bw_eye_13
@@ -9877,7 +21382,38 @@ voice_group bw_me_shinkaome_s5
 	.global keysplit_bw_me_shinkaome_s5
 keysplit_bw_me_shinkaome_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-voice_group bw_me_shinkaome_d6, 31
+voice_group bw_me_shinkaome_d6
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1305_6_31, 255, 0, 255, 177
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1305_6_31, 255, 0, 255, 177
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1305_6_31, 255, 0, 255, 177
@@ -9896,6 +21432,85 @@ voice_group bw_me_shinkaome_d6, 31
 	voice_directsound 46, 0, DirectSoundWaveData_bw_1305_6_31, 255, 0, 255, 177
 	voice_directsound 47, 0, DirectSoundWaveData_bw_1305_6_31, 255, 0, 255, 177
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1305_3_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 voice_group bw_me_shinkaome_s7
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1305_2_55, 255, 235, 157, 205
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1305_1_64, 255, 235, 157, 205
@@ -10197,7 +21812,38 @@ voice_group bw_h_01_s5
 	.global keysplit_bw_h_01_s5
 keysplit_bw_h_01_s5:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_h_01_d9, 31
+voice_group bw_h_01_d9
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 31, 0, DirectSoundWaveData_bw_1055_23_31, 255, 0, 227, 205
 	voice_directsound 32, 0, DirectSoundWaveData_bw_1055_23_31, 255, 0, 227, 205
 	voice_directsound 33, 0, DirectSoundWaveData_bw_1055_23_31, 255, 0, 227, 205
@@ -10234,6 +21880,67 @@ voice_group bw_h_01_d9, 31
 	voice_directsound 64, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
 	voice_directsound 65, 0, DirectSoundWaveData_bw_1055_3_52, 255, 244, 0, 223
 	voice_directsound 66, 0, DirectSoundWaveData_bw_1055_1_66, 255, 235, 128, 177
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_D_06 (bank 1082)
 voice_group bw_d_06
@@ -10286,7 +21993,33 @@ voice_group bw_d_06_s6
 	.global keysplit_bw_d_06_s6
 keysplit_bw_d_06_s6:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-voice_group bw_d_06_d8, 26
+voice_group bw_d_06_d8
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 26, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
 	voice_directsound 27, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
 	voice_directsound 28, 0, DirectSoundWaveData_bw_1082_22_26, 255, 0, 227, 84
@@ -10335,6 +22068,60 @@ voice_group bw_d_06_d8, 26
 	voice_directsound 71, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
 	voice_directsound 72, 0, DirectSoundWaveData_bw_1082_23_61, 255, 241, 0, 213
 	voice_directsound 73, 0, DirectSoundWaveData_bw_1082_4_73, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
 @ SEQ_BGM_E_LAST (bank 1099)
 voice_group bw_e_last
@@ -10368,6 +22155,133 @@ voice_group bw_e_last_s2
 	.global keysplit_bw_e_last_s2
 keysplit_bw_e_last_s2:
 	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-voice_group bw_e_last_d4, 48
+voice_group bw_e_last_d4
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_directsound 48, 0, DirectSoundWaveData_bw_1099_1_48, 255, 246, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
 

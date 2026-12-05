@@ -83,6 +83,7 @@ FIELD_SES = [
     0x68A, 0x68B, 0x68C, 0x6D2, 0x6DB,   # Nimbasa Gym's coaster (ov39: carts, switches, ride)
 ]
 DUMMY_VOICE ='\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0\n'
+NO_DRUM = '\tvoice_keysplit_all voicegroup_dummy @ no drum on this key\n'
 
 
 def amp(v):
@@ -530,12 +531,20 @@ def voicegroup(name, bank, progs, samples):
             out.append(DUMMY_VOICE)
         elif isinstance(inst, ndspy.soundBank.SingleNoteInstrument):
             out.append(voice_line(samples, bank, inst.noteDefinition))
-        elif isinstance(inst, ndspy.soundBank.RangeInstrument):          # drum kit: key k plays entry k-first
+        elif isinstance(inst, ndspy.soundBank.RangeInstrument):          # drum kit: key k plays entry k
             sub = '%s_d%d' % (name, k)
             out.append('\tvoice_keysplit_all voicegroup_%s\n' % sub)
-            subs.append('voice_group %s, %d\n' % (sub, inst.firstPitch))
-            for i, nd in enumerate(inst.noteDefinitions):
-                subs.append(voice_line(samples, bank, nd, key_field=inst.firstPitch + i))
+            subs.append('voice_group %s\n' % sub)
+            # all 128 keys: the DS plays nothing for a key outside the kit, and Black's songs have such
+            # notes (key 0 at velocity 4, ...). A rhythm entry inside a kit is skipped by ply_note; a
+            # kit that started at its first key made those notes read the data before it (another
+            # song's key split table, ...: a bad wave pointer, the web build crashed)
+            for key in range(128):
+                i = key - inst.firstPitch
+                if 0 <= i < len(inst.noteDefinitions):
+                    subs.append(voice_line(samples, bank, inst.noteDefinitions[i], key_field=key))
+                else:
+                    subs.append(NO_DRUM)
         elif isinstance(inst, ndspy.soundBank.RegionalInstrument):       # key split
             sub = '%s_s%d' % (name, k)
             out.append('\tvoice_keysplit voicegroup_%s, keysplit_%s\n' % (sub, sub))
