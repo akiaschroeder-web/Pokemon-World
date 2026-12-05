@@ -134,7 +134,13 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       // the player's GBA sprite is drawn a bit bigger in Unova, to stand as tall as BW's people
       var scale = (flags & 1) ? PLAYER_SCALE : 1;
       // on one of Black's rails (flag 2) a sprite stands at the rail's own height (src/bw_rail.c)
-      var wy = (flags & 2) ? s[(o >> 2) + 4] / 4096 : PW3D.groundHeight(wx, wz);
+      // flag 4: a Black boulder (or someone on a filled hole) stands at the ground of the tile the boulder
+      // started on, word 4 = its offset in pixels (x << 16 | y); flag 8: 26 units lower, a boulder Black
+      // has dropped into a hole (the hole's walls hide the rest)
+      var g = s[(o >> 2) + 4];
+      var wy = (flags & 2) ? g / 4096 : (flags & 4) ? PW3D.groundHeight(wx + (g >> 16), wz + ((g << 16) >> 16))
+                                                    : PW3D.groundHeight(wx, wz);
+      if (flags & 8) wy -= 26;
       sprites.push({ x: wx, z: wz, y: wy, w: w, h: h, scale: scale, order: order,
                      image: HEAPU8.subarray(px + 4 * off, px + 4 * (off + w * h)) });
     }

@@ -1726,12 +1726,78 @@ bool8 TryGetObjectEventIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroupId, u
         return FALSE;
 }
 
+// Pokémon World: Pokémon Black's Strength boulders stand on 2x2 tiles (its object registry a/0/4/8): their
+// own and the ones east and north of it. One pushed into a hole (its _SUNK look) has filled it: floor.
+bool32 IsUnovaBoulder(u16 graphicsId)
+{
+    return graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8195 || graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8197;
+}
+
+bool32 IsUnovaSunkBoulder(u16 graphicsId)
+{
+    return graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8195_SUNK || graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8197_SUNK;
+}
+
+static bool32 ObjectStandsOn(u16 graphicsId, s16 ox, s16 oy, s16 x, s16 y)
+{
+    if (IsUnovaBoulder(graphicsId) || IsUnovaSunkBoulder(graphicsId))
+        return x >= ox && x <= ox + 1 && y >= oy - 1 && y <= oy;
+    return x == ox && y == oy;
+}
+
+bool32 IsUnovaSunkBoulderAt(s16 x, s16 y)
+{
+    u32 i;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (gObjectEvents[i].active && IsUnovaSunkBoulder(gObjectEvents[i].graphicsId)
+         && ObjectStandsOn(gObjectEvents[i].graphicsId, gObjectEvents[i].currentCoords.x, gObjectEvents[i].currentCoords.y, x, y))
+            return TRUE;
+    return FALSE;
+}
+
+// The web build's 3D Unova (src/platform/web3d.c): where a sprite takes its ground height from, in pixels
+// from its own tile. A Black boulder keeps the level of the tile it started on (pushed, it keeps it;
+// sunk, it is lowered into the hole from there: *sunk), and so does anyone standing on a filled hole.
+bool32 UnovaBoulderGroundOffset(const struct Sprite *sprite, s16 *dx, s16 *dy, bool32 *sunk)
+{
+    u32 i, j;
+    struct ObjectEvent *o, *b;
+    u8 id;
+    // a shadow (field_effect_helpers.c: data 0-2 = its object's local id, map) goes with its object
+    if (sprite->callback == UpdateShadowFieldEffect
+     && !TryGetObjectEventIdByLocalIdAndMap(sprite->data[0], sprite->data[1], sprite->data[2], &id))
+        return UnovaBoulderGroundOffset(&gSprites[gObjectEvents[id].spriteId], dx, dy, sunk);
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (gObjectEvents[i].active && &gSprites[gObjectEvents[i].spriteId] == sprite)
+            break;
+    if (i == OBJECT_EVENTS_COUNT)
+        return FALSE;
+    o = &gObjectEvents[i];
+    j = i;
+    if (!IsUnovaBoulder(o->graphicsId) && !IsUnovaSunkBoulder(o->graphicsId))
+    {
+        for (j = 0; j < OBJECT_EVENTS_COUNT; j++)
+            if (gObjectEvents[j].active && IsUnovaSunkBoulder(gObjectEvents[j].graphicsId)
+             && ObjectStandsOn(gObjectEvents[j].graphicsId, gObjectEvents[j].currentCoords.x, gObjectEvents[j].currentCoords.y,
+                               o->currentCoords.x, o->currentCoords.y))
+                break;
+        if (j == OBJECT_EVENTS_COUNT)
+            return FALSE;
+    }
+    b = &gObjectEvents[j];
+    *sunk = (j == i && IsUnovaSunkBoulder(o->graphicsId));
+    *dx = (b->initialCoords.x - o->currentCoords.x) * 16;
+    *dy = (b->initialCoords.y - o->currentCoords.y) * 16;
+    return TRUE;
+}
+
 u8 GetObjectEventIdByXY(s16 x, s16 y)
 {
     u8 i;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        if (gObjectEvents[i].active && gObjectEvents[i].currentCoords.x == x && gObjectEvents[i].currentCoords.y == y)
+        if (gObjectEvents[i].active && !IsUnovaSunkBoulder(gObjectEvents[i].graphicsId)
+         && ObjectStandsOn(gObjectEvents[i].graphicsId, gObjectEvents[i].currentCoords.x, gObjectEvents[i].currentCoords.y, x, y))
             break;
     }
 
@@ -3743,8 +3809,8 @@ u8 GetObjectEventIdByPosition(u16 x, u16 y, u8 elevation)
     {
         if (gObjectEvents[i].active)
         {
-            if (gObjectEvents[i].currentCoords.x == x
-             && gObjectEvents[i].currentCoords.y == y
+            if (!IsUnovaSunkBoulder(gObjectEvents[i].graphicsId)
+             && ObjectStandsOn(gObjectEvents[i].graphicsId, gObjectEvents[i].currentCoords.x, gObjectEvents[i].currentCoords.y, x, y)
              && ObjectEventDoesElevationMatch(&gObjectEvents[i], elevation))
                 return i;
         }
@@ -6650,7 +6716,8 @@ static enum Collision GetVanillaCollision(struct ObjectEvent *objectEvent, s16 x
 {
     if (IsCoordOutsideObjectEventMovementRange(objectEvent, x, y))
         return COLLISION_OUTSIDE_RANGE;
-    else if (MapGridGetCollisionAt(x, y) || GetMapBorderIdAt(x, y) == CONNECTION_INVALID || IsMetatileDirectionallyImpassable(objectEvent, x, y, direction))
+    else if ((MapGridGetCollisionAt(x, y) && !IsUnovaSunkBoulderAt(x, y))   // Pokémon World: a filled hole
+          || GetMapBorderIdAt(x, y) == CONNECTION_INVALID || IsMetatileDirectionallyImpassable(objectEvent, x, y, direction))
         return COLLISION_IMPASSABLE;
     else if (objectEvent->trackedByCamera && !CanCameraMoveInDirection(direction))
         return COLLISION_IMPASSABLE;
@@ -6818,7 +6885,10 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
          )
         {
             // check for collision if curObject is active, not the object in question, and not exempt from collisions
-            if ((curObject->currentCoords.x == x && curObject->currentCoords.y == y) || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
+            if (IsUnovaSunkBoulder(curObject->graphicsId))   // Pokémon World: floor now
+                continue;
+            if (ObjectStandsOn(curObject->graphicsId, curObject->currentCoords.x, curObject->currentCoords.y, x, y)
+             || ObjectStandsOn(curObject->graphicsId, curObject->previousCoords.x, curObject->previousCoords.y, x, y))
             {
                 if (AreElevationsCompatible(objectEvent->currentElevation, curObject->currentElevation))
                 {
@@ -10314,6 +10384,8 @@ static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sp
         objEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     SetObjectSubpriorityByElevation(objEvent->previousElevation, sprite, 1);
+    if (IsUnovaSunkBoulder(objEvent->graphicsId))   // Pokémon World: in the floor, under whoever walks on it
+        sprite->subpriority = 0xFF;
 }
 
 bool8 AreElevationsCompatible(u8 a, u8 b)

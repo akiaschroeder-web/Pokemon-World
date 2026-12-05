@@ -232,6 +232,7 @@ def write(rom, objs):
     os.makedirs(PIC_DIR, exist_ok=True)
     done = {}
     gfx, pics, infos, pals, ptrs, externs, consts, tags, poses = [], [], [], [], [], [], [], [], []
+    looks = []
     for obj in sorted(objs):
         r = frames_of(rom, obj)
         model = False
@@ -239,16 +240,21 @@ def write(rom, objs):
             # a 3D model: one still frame drawn from it (bw/model_sprites.py); it has its own shadow
             m = model_sprites.model_sprite(rom, obj, model_res(rom, obj))
             if m:
-                r = m + ('model',)
-                model = True
-        if not r:
+                looks.append((obj, '', m + ('model',), True))
+                # a Strength boulder pushed into a hole: its own look (src/field_player_avatar.c)
+                m = model_sprites.model_sprite(rom, obj, model_res(rom, obj), sunk=True)
+                if m:
+                    looks.append((obj, '_SUNK', m + ('model',), True))
             continue
+        if r:
+            looks.append((obj, '', r, False))
+    for obj, suffix, r, model in looks:
         frames, pal, (w, h), layout = r
         em = list(frames) if model else emerald_frames(frames, w, h, layout)
-        name = 'obj%d' % obj
-        camel = 'UnovaObj%d' % obj
-        const = 'OBJ_EVENT_GFX_UNOVA_OBJ%d' % obj
-        tag = 'OBJ_EVENT_PAL_TAG_UNOVA_OBJ%d' % obj
+        name = 'obj%d%s' % (obj, suffix.lower())
+        camel = 'UnovaObj%d%s' % (obj, suffix.title().replace('_', ''))
+        const = 'OBJ_EVENT_GFX_UNOVA_OBJ%d%s' % (obj, suffix)
+        tag = 'OBJ_EVENT_PAL_TAG_UNOVA_OBJ%d%s' % (obj, suffix)
         inanimate = len(em) == 1
         anims, proc = (None, None) if model else (special_anims(rom, obj) or (None, None))
         anim_table = 'sAnimTable_Inanimate' if inanimate else 'sAnimTable_Standard'
@@ -293,7 +299,8 @@ def write(rom, objs):
         externs.append('extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_%s;\n' % camel)
         consts.append('    %s,\n' % const)
         tags.append('#define %-40s 0x%04X\n' % (tag, PAL_TAG_START + len(tags)))
-        done[obj] = const
+        if not suffix:
+            done[obj] = const
 
     # objects Black draws nothing for (blank registry entries: the cutscene anchors with codes 0 and 185):
     # one blank 16x16 look, no shadow, no tracks

@@ -37,11 +37,14 @@ struct Web3DSprite
     u32 pixels;        // offset (in RGBA pixels) into sScenePixels
     u16 order;         // OAM index: lower = drawn in front
     u16 flags;         // WEB3D_SPRITE_*
-    s32 worldY;        // WEB3D_SPRITE_HEIGHT: the height it stands at (fx32)
+    s32 worldY;        // WEB3D_SPRITE_HEIGHT: the height it stands at (fx32); WEB3D_SPRITE_GROUND: x << 16 | y
 };
 
 #define WEB3D_SPRITE_PLAYER 1   // the player's own sprite (drawn a little bigger, to match BW's people)
 #define WEB3D_SPRITE_HEIGHT 2   // on one of Black's rails: stands at the rail's own height (src/bw_rail.c)
+#define WEB3D_SPRITE_GROUND 4   // stands at the ground of another tile, this many pixels away: Black's
+                                // boulders and whoever is on a filled hole (UnovaBoulderGroundOffset)
+#define WEB3D_SPRITE_SUNK   8   // and 26 units below it: a Black boulder in a hole (Black 0x021c0e98)
 
 #include "../data/bw_map_replace.h"   // sBwMapReplace (bw/mapreplace.py)
 
@@ -156,7 +159,19 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
     if (sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
         mark |= WEB3D_SPRITE_PLAYER << 1;
     if (BwRail_SpriteWorldY(sprite, &y) || BwScript_GimmickSpriteWorldY(sprite, &y))
+    {
         mark |= WEB3D_SPRITE_HEIGHT << 1;
+    }
+    else
+    {
+        s16 dx, dy;
+        bool32 sunk;
+        if (UnovaBoulderGroundOffset(sprite, &dx, &dy, &sunk))
+        {
+            mark |= (WEB3D_SPRITE_GROUND | (sunk ? WEB3D_SPRITE_SUNK : 0)) << 1;
+            y = ((s32)dx << 16) | (u16)dy;
+        }
+    }
     for (i = firstOam; i < endOam && i < 128; i++)
     {
         sBuildWorld[i] = mark;

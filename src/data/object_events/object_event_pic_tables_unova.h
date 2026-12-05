@@ -1893,11 +1893,19 @@ static const struct SpriteFrameImage sPicTable_UnovaObj4407[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj8195[] = {
-    overworld_frame(gObjectEventPic_UnovaObj8195, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UnovaObj8195, 8, 8, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UnovaObj8195Sunk[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8195Sunk, 8, 8, 0),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj8197[] = {
-    overworld_frame(gObjectEventPic_UnovaObj8197, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UnovaObj8197, 8, 8, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UnovaObj8197Sunk[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8197Sunk, 8, 8, 0),
 };
 
 static const struct SpriteFrameImage sPicTable_UnovaObj8198[] = {

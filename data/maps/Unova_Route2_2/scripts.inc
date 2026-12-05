@@ -6,6 +6,10 @@ Unova_Route2_2_EventScript_Npc1::
 	bwscript 319, 4
 	end
 
+Unova_Route2_2_EventScript_Npc2::
+	bwscript 319, 10000
+	end
+
 Unova_Route2_2_EventScript_Npc8::
 	finditem ITEM_RARE_CANDY, 1
 	end

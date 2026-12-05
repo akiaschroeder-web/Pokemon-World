@@ -8,6 +8,12 @@ the same rock texture, the cave one darker), Nacrene's fossil skull (8198), the 
 Abyssal Ruins' slab (8201). The camera is a/0/6/0 camera 0 (pitch 0x25D8, about 53 degrees),
 orthographic, 1 world unit = 1 pixel (a tile is 16 units in both). Textures are sampled nearest,
 alpha-tested at half, times the vertex colour; 4x4 supersampled, then reduced to 15 colours + clear.
+
+A model is drawn where Black puts it: at its registry entry's offset from the object's tile (bytes 0x0D
+and 0x0F, s8 x and z). The Strength boulders stand on 2x2 tiles (entry bytes 0x0B, 0x0C), the object's
+own and the ones east and north of it, so they sit 8 units east and 8 north of the tile's centre.
+A boulder pushed into a hole keeps this look: the web build lowers it into the 3D hole (Black 0x021c0e98
+lowers the model 26 units), where the hole's walls hide what is below the ground.
 """
 
 import math
@@ -19,17 +25,19 @@ FIELD_PITCH = 0x25D8 * 360.0 / 0x10000
 
 # objCode -> (width, height, row of the tile's ground under the model's origin, camera pitch in degrees)
 VIEWS = {
-    8195: (32, 32, 24, FIELD_PITCH),
-    8197: (32, 32, 24, FIELD_PITCH),
+    8195: (64, 64, 56, FIELD_PITCH),     # 2x2 tiles: room for the boulder 8 units east and north
+    8197: (64, 64, 56, FIELD_PITCH),
     8198: (32, 32, 80, 0.0),     # the skull hangs ~3 tiles up in Black; ours stands on its tile
     8199: (32, 32, 28, 0.0),     # billboards: face-on
     8200: (32, 32, 28, 0.0),
     8201: (64, 64, 40, FIELD_PITCH),
 }
+SINKS = (8195, 8197)     # the boulders: a second look for one sunk in a hole (bw/sprites.py), the same picture
 
 
-def render(bmd, width, height, ground, pitch, ss=4):
-    """RGBA bytes (width x height) of the model; alpha 0 or 255."""
+def render(bmd, width, height, ground, pitch, ss=4, offset=(0, 0)):
+    """RGBA bytes (width x height) of the model; alpha 0 or 255. offset: (x, z) of the model from the
+    tile's centre."""
     md = nitro.load_bmd(bmd)[0]
     mesh = nitro.run_sbc(md, nitro.Mesh())
     textures, palettes, buf = nitro.load_btx(bmd)
@@ -40,8 +48,11 @@ def render(bmd, width, height, ground, pitch, ss=4):
     col = [None] * (W * H)
     dep = [-1e9] * (W * H)
 
+    ox, oz = offset
+
     def proj(p):
         x, y, z = p
+        x, z = x + ox, z + oz
         return ((x + width / 2) * ss, (ground + z * sa - y * ca) * ss, y * sa + z * ca)
 
     def wrap(c, n, mode):
@@ -147,11 +158,19 @@ def quantize(rgba, width, height, n=15):
     return bytes(idx), pal + [0] * (16 - len(pal))
 
 
-def model_sprite(rom, obj, res):
-    """(frames, palette, (w, h)) for a 3D objCode in VIEWS, else None."""
-    if obj not in VIEWS:
+def offset(rom, obj):
+    """(x, z) of the model from its tile's centre: registry entry bytes 0x0D and 0x0F (s8)."""
+    import sprites
+    reg = rom.narc('a/0/4/8')[0]
+    e = 4 + 0x1C * sprites.registry_index(obj)
+    return struct.unpack_from('<b', reg, e + 0x0D)[0], struct.unpack_from('<b', reg, e + 0x0F)[0]
+
+
+def model_sprite(rom, obj, res, sunk=False):
+    """(frames, palette, (w, h)) for a 3D objCode in VIEWS, else None; sunk: its look in a hole."""
+    if obj not in VIEWS or (sunk and obj not in SINKS):
         return None
     w, h, ground, pitch = VIEWS[obj]
-    rgba = render(rom.narc('a/0/4/9')[res], w, h, ground, pitch)
+    rgba = render(rom.narc('a/0/4/9')[res], w, h, ground, pitch, offset=offset(rom, obj))
     idx, pal = quantize(rgba, w, h)
     return [idx], pal, (w, h)

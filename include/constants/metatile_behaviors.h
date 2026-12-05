@@ -6,7 +6,7 @@ enum {
     MB_SECRET_BASE_WALL,
     MB_TALL_GRASS,
     MB_LONG_GRASS,
-    MB_UNUSED_04,
+    MB_UNOVA_BOULDER_HOLE,     // Pokémon World: Pokémon Black's hole a Strength boulder fills (behaviour 0x1D)
     MB_UNUSED_05,
     MB_DEEP_SAND,
     MB_SHORT_GRASS,

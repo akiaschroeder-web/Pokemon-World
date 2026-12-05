@@ -2,6 +2,14 @@
 Unova_GuidanceChamber_Z335_MapScripts::
 	.byte 0
 
+Unova_GuidanceChamber_Z335_EventScript_Npc0::
+	bwscript 335, 10000
+	end
+
+Unova_GuidanceChamber_Z335_EventScript_Npc1::
+	bwscript 335, 10000
+	end
+
 Unova_GuidanceChamber_Z335_EventScript_Npc2::
 	bwscript 335, 1
 	end

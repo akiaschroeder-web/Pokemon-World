@@ -60,6 +60,7 @@
 #include "party_menu.h"
 #include "malloc.h"
 #include "fieldmap.h"
+#include "field_move.h"
 #include "follower_npc.h"
 #include "money.h"
 #include "pokemon_world.h"
@@ -274,9 +275,15 @@ static u16 BwFlex(u16 v)
     return v;
 }
 
+// Black's "Strength is on" (its field's push test, 0x02189cb8, reads it): the expansion's own, so its
+// Strength (the party menu's, FLDEFF_USE_STRENGTH) and Black's boulder script (global 10000) are one
+#define BW_FLAG_STRENGTH 0x964
+
 static u16 BwFlagId(u16 flag)
 {
     flag = BwFlex(flag);
+    if (flag == BW_FLAG_STRENGTH)
+        return FLAG_SYS_USE_STRENGTH;
     if (flag == 0 || flag >= UNOVA_FLAGS_COUNT)   // Black 0x02014388: flag 0 has no storage
         return 0;
     return FLAG_UNOVA_START + flag;
@@ -3264,6 +3271,9 @@ again:
             for (i = 0; i < gPlayerPartyCount; i++)
                 if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && MonKnowsMove(&gPlayerParty[i], mv))
                     break;
+            // Strength (Black's boulders, global script 10000): only when the expansion lets it be used
+            if (mv == MOVE_STRENGTH && !IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH))
+                i = gPlayerPartyCount;
             BwVarSet(dest, i < gPlayerPartyCount ? i : 6);
             break;
         }

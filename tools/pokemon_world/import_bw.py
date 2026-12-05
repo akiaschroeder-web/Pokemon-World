@@ -363,6 +363,8 @@ MT = {b: i for i, b in enumerate(METATILES)}
 # then Black's tile classes for encounters and phenomena (bw/encounters.py EXTRA_METATILES, src/data/bw_wild.h)
 BASE_METATILES = list(METATILES)
 METATILES = BASE_METATILES + [mb for (mb, _, _, _) in encounters.EXTRA_METATILES]
+HOLE_METATILE = len(METATILES)          # after the others, so their ids stay
+METATILES.append('MB_UNOVA_BOULDER_HOLE')
 ARROW = {1: 'MB_SOUTH_ARROW_WARP', 2: 'MB_NORTH_ARROW_WARP', 3: 'MB_EAST_ARROW_WARP', 4: 'MB_WEST_ARROW_WARP'}
 
 
@@ -406,7 +408,8 @@ def write_tileset():
 
 
 GRASS = {0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x21, 0x22}
-STRENGTH_BOULDERS = (8195, 8197)   # Black's "bigrock" models: outdoors, in caves (bw/model_sprites.py)
+# Black's behaviour 0x1D: a hole a Strength boulder fills (Black 0x021ab2dc; src/field_player_avatar.c)
+BOULDER_HOLE = 0x1D
 # 0xD4: Black's counters (every Pokémon Center / Mart / Day Care counter tile in front of its clerk):
 # you talk across them to the person behind
 INTERACT = {0xD4: 'MB_COUNTER', 0xD6: 'MB_PC', 0xD8: 'MB_TELEVISION', 0xE2: 'MB_SHOP_SHELF'}
@@ -415,6 +418,8 @@ INTERACT = {0xD4: 'MB_COUNTER', 0xD6: 'MB_PC', 0xD8: 'MB_TELEVISION', 0xE2: 'MB_
 def tile_block(beh, flags):
     """Map grid entry (metatile | collision << 10 | elevation << 12) for a BW tile (behaviour, flags).
     The metatile id also carries Black's encounter class of the tile (bw/encounters.py tile_class)."""
+    if beh == BOULDER_HOLE:
+        return HOLE_METATILE | (1 << 10 if beh == 0xFF or flags & 1 else 0) | 3 << 12
     v = tile_block_base(beh, flags)
     i = v & 0x3FF
     return (v & ~0x3FF) | encounters.metatile_for(i, BASE_METATILES[i], len(BASE_METATILES), beh, flags)
@@ -1048,10 +1053,6 @@ def add_people(rom, zones, by_zone, people):
                 stats['trainers'] += 1
             elif 7000 <= scrid < 8000 and item_ball(gm, label, scrid, people):
                 stats['items'] += 1
-            elif obj in STRENGTH_BOULDERS and scrid == 10000:
-                # Black's Strength boulders: pokeemerald-expansion's Strength pushes them (src/field_player_avatar.c
-                # IsPushableBoulder) and its boulder script asks to use it
-                label = 'EventScript_StrengthBoulder'
             else:
                 run(gm, label, scrid)
             # Black's move code and area (bw/movecodes.py, read from Black's move-code table 0x021d5e04)

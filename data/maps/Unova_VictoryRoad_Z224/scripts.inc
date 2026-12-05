@@ -30,6 +30,10 @@ Unova_VictoryRoad_Z224_EventScript_Npc0_HealOffer:
 Unova_VictoryRoad_Z224_EventScript_Npc0_Healed:
 	.string "I aim to be the best Doctor in the\nworld!\pBut first, I intend to become\nthe best Trainer in the world!$"
 
+Unova_VictoryRoad_Z224_EventScript_Npc1::
+	bwscript 224, 10000
+	end
+
 Unova_VictoryRoad_Z224_EventScript_Npc2::
 	finditem ITEM_CALCIUM, 1
 	end

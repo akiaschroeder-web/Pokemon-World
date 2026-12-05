@@ -2,6 +2,18 @@
 Unova_MistraltonCave_Z333_MapScripts::
 	.byte 0
 
+Unova_MistraltonCave_Z333_EventScript_Npc0::
+	bwscript 333, 10000
+	end
+
+Unova_MistraltonCave_Z333_EventScript_Npc1::
+	bwscript 333, 10000
+	end
+
+Unova_MistraltonCave_Z333_EventScript_Npc2::
+	bwscript 333, 10000
+	end
+
 Unova_MistraltonCave_Z333_EventScript_Npc3::
 	trainerbattle_single TRAINER_BW_CLARKE_256, Unova_MistraltonCave_Z333_EventScript_Npc3_Intro, Unova_MistraltonCave_Z333_EventScript_Npc3_Defeat
 	msgbox Unova_MistraltonCave_Z333_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE

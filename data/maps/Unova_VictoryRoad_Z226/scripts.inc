@@ -16,6 +16,10 @@ Unova_VictoryRoad_Z226_EventScript_Npc0_Defeat:
 Unova_VictoryRoad_Z226_EventScript_Npc0_Post:
 	.string "Read what your opponent wants to do.\pYour opponent is human and may change\nplans from moment to moment. Be\lcareful!$"
 
+Unova_VictoryRoad_Z226_EventScript_Npc1::
+	bwscript 226, 10000
+	end
+
 Unova_VictoryRoad_Z226_EventScript_Npc2::
 	bwscript 226, 2000
 	end

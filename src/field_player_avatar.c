@@ -1025,11 +1025,39 @@ static bool8 ShouldJumpLedge(s16 x, s16 y, enum Direction direction)
         return FALSE;
 }
 
-// Pokémon World: Emerald's and FRLG's boulders, and Pokémon Black's (outdoors, in caves)
-bool32 IsPushableBoulder(u16 graphicsId)
+// Pokémon World: Pokémon Black's push (its field 0x021c0ddc, 0x021c0d08), with the expansion's Strength on.
+// Every tile the 2x2 boulder moves onto must be floor or a hole and free of others; onto holes only, it
+// falls in and fills them (PushBoulder_End).
+static bool8 TryPushUnovaBoulder(u8 objectEventId, enum Direction direction)
 {
-    return graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG
-        || graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8195 || graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8197;
+    struct ObjectEvent *boulder = &gObjectEvents[objectEventId];
+    s16 x = boulder->currentCoords.x, y = boulder->currentCoords.y, i, j;
+    u32 holes = 0, floor = 0;
+
+    MoveCoords(direction, &x, &y);
+    for (j = 0; j < 2; j++)
+    {
+        for (i = 0; i < 2; i++)
+        {
+            s16 tx = x + i, ty = y - j;
+            if (GetMapBorderIdAt(tx, ty) == CONNECTION_INVALID
+             || GetObjectObjectCollidesWith(boulder, tx, ty, FALSE) < OBJECT_EVENTS_COUNT)
+                return FALSE;
+            if (MapGridGetCollisionAt(tx, ty) && !IsUnovaSunkBoulderAt(tx, ty))
+            {
+                if (MapGridGetMetatileBehaviorAt(tx, ty) != MB_UNOVA_BOULDER_HOLE)
+                    return FALSE;
+                holes++;
+            }
+            else
+            {
+                floor++;
+            }
+        }
+    }
+    StartStrengthAnim(objectEventId, direction);
+    gTasks[FindTaskIdByFunc(Task_PushBoulder)].data[3] = (holes != 0 && floor == 0);   // tIntoHole
+    return TRUE;
 }
 
 static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
@@ -1038,7 +1066,9 @@ static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
     {
         u8 objectEventId = GetObjectEventIdByXY(x, y);
 
-        if (objectEventId != OBJECT_EVENTS_COUNT && IsPushableBoulder(gObjectEvents[objectEventId].graphicsId))
+        if (objectEventId != OBJECT_EVENTS_COUNT && IsUnovaBoulder(gObjectEvents[objectEventId].graphicsId))
+            return TryPushUnovaBoulder(objectEventId, direction);
+        if (objectEventId != OBJECT_EVENTS_COUNT && (gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG))
         {
             x = gObjectEvents[objectEventId].currentCoords.x;
             y = gObjectEvents[objectEventId].currentCoords.y;
@@ -1805,6 +1835,7 @@ static void HideShowWarpArrow(struct ObjectEvent *objectEvent)
 #define tState        data[0]
 #define tBoulderObjId data[1]
 #define tDirection    data[2]
+#define tIntoHole     data[3]   // Pokémon World: a Pokémon Black boulder pushed onto a hole (TryPushUnovaBoulder)
 
 static void StartStrengthAnim(u8 objectEventId, enum Direction direction)
 {
@@ -1866,6 +1897,13 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         ObjectEventClearHeldMovementIfFinished(boulder);
         HandleBoulderFallThroughHole(boulder);
         HandleBoulderActivateVictoryRoadSwitch(boulder->currentCoords.x, boulder->currentCoords.y);
+        if (task->tIntoHole)
+        {
+            // Pokémon World: Black's boulder drops into the hole (0x021c0e98) and fills it
+            ObjectEventSetGraphicsId(boulder, boulder->graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8195
+                                              ? OBJ_EVENT_GFX_UNOVA_OBJ8195_SUNK : OBJ_EVENT_GFX_UNOVA_OBJ8197_SUNK);
+            PlaySE(SE_M_ROCK_THROW);
+        }
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
@@ -1876,6 +1914,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
 #undef tState
 #undef tBoulderObjId
 #undef tDirection
+#undef tIntoHole
 
 /* Some field effect */
 
