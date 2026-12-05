@@ -6323,6 +6323,18 @@ bool32 IsPartyMonOnFieldOrChosenToSwitch(enum BattlerId battler, u32 slot, enum 
      || (slot == gBattleStruct->monToSwitchIntoId[battlerIn2] && BattlersShareParty(battler, battlerIn2)))
         return TRUE;
 
+    // Pokémon World: a triple battle's third battler on the side
+    if (IsTripleBattle())
+    {
+        for (enum BattlerId b = 0; b < gBattlersCount; b++)
+        {
+            if (!IsBattlerAlly(b, battler) || !BattlersShareParty(battler, b))
+                continue;
+            if (slot == gBattlerPartyIndexes[b] || slot == gBattleStruct->monToSwitchIntoId[b])
+                return TRUE;
+        }
+    }
+
     return FALSE;
 }
 
@@ -6331,6 +6343,13 @@ bool32 IsPartyMonPlannedToBeSwitchedInByPartner(u32 partyIndex, enum BattlerId b
     enum BattlerId battlerPartner = GetPartnerBattler(battler);
     if (partyIndex == gAiLogicData->mostSuitableMonId[battlerPartner] && (gAiLogicData->shouldSwitch & (1u << battlerPartner)) && BattlersShareParty(battler, battlerPartner))
         return TRUE;
+    // Pokémon World: a triple battle's other two battlers on the side
+    for (enum BattlerId b = 0; b < gBattlersCount && IsTripleBattle(); b++)
+    {
+        if (b != battler && IsBattlerAlly(b, battler) && BattlersShareParty(battler, b)
+         && partyIndex == gAiLogicData->mostSuitableMonId[b] && (gAiLogicData->shouldSwitch & (1u << b)))
+            return TRUE;
+    }
     return FALSE;
 }
 

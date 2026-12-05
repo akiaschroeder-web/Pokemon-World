@@ -860,6 +860,25 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugPartyHp(int slot, int hp)
     SetMonData(&gPlayerParty[slot], MON_DATA_HP, &hp);
 }
 
+#include "battle_ai_switch.h"
+#include "battle_ai_util.h"
+
+// The harness: which party Pokemon the AI would send into each foe battler after a knockout
+EMSCRIPTEN_KEEPALIVE void Web_DebugAiSwitchPick(void)
+{
+    for (u32 b = 0; b < gBattlersCount; b++)
+    {
+        enum BattlerId in1, in2;
+        if (IsOnPlayerSide(b))
+            continue;
+        GetActiveBattlerIds(b, &in1, &in2);
+        printf("aipick %u: best %u | on field:", b, GetMostSuitableMonToSwitchInto(b, SWITCH_AFTER_KO));
+        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+            printf(" %u", IsPartyMonOnFieldOrChosenToSwitch(b, slot, in1, in2));
+        printf("\n");
+    }
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
 {
     if (type == 0)
