@@ -85,7 +85,7 @@ Unova_Route15_EventScript_Npc7::
 	end
 
 Unova_Route15_EventScript_Npc8::
-	finditem ITEM_TM09, 1
+	finditem ITEM_TM95, 1
 	end
 
 Unova_Route15_EventScript_Sign0::

@@ -81,7 +81,7 @@ Unova_Route18_EventScript_Npc6_Post:
 	.string "There are Pokémon Trainers\nacross the water, too.\pI wonder what kinds\nof Pokémon and Trainers live there...$"
 
 Unova_Route18_EventScript_Npc7::
-	finditem ITEM_TM19, 1
+	finditem ITEM_TM96, 1
 	end
 
 Unova_Route18_EventScript_Npc8::

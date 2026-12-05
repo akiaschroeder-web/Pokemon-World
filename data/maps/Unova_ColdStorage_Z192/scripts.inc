@@ -103,7 +103,7 @@ Unova_ColdStorage_Z192_EventScript_Npc9_Post:
 	.string "...\p...Kn-know what?\n...Th-this place is cold.$"
 
 Unova_ColdStorage_Z192_EventScript_Npc10::
-	finditem ITEM_TM55, 1
+	finditem ITEM_TM104, 1
 	end
 
 Unova_ColdStorage_Z192_EventScript_Npc11::

@@ -11,7 +11,7 @@ Unova_VictoryRoad_Z214_EventScript_Npc1::
 	end
 
 Unova_VictoryRoad_Z214_EventScript_Npc2::
-	finditem ITEM_TM93, 1
+	finditem ITEM_TM116, 1
 	end
 
 Unova_VictoryRoad_Z214_EventScript_Npc3::

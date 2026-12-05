@@ -11,7 +11,7 @@ Unova_WellspringCave_Z325_EventScript_Npc1::
 	end
 
 Unova_WellspringCave_Z325_EventScript_Npc2::
-	finditem ITEM_TM47, 1
+	finditem ITEM_TM100, 1
 	end
 
 Unova_WellspringCave_Z325_EventScript_Npc3::

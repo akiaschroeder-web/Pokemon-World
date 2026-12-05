@@ -812,6 +812,24 @@ enum __attribute__((packed)) Item
     ITEM_TM98 = 679,
     ITEM_TM99 = 680,
     ITEM_TM100 = 681,
+    // Pokémon World: TM101-117, Unova's TMs (include/constants/tms_hms.h); after the last item so no IDs move
+    ITEM_TM101 = 914,
+    ITEM_TM102 = 915,
+    ITEM_TM103 = 916,
+    ITEM_TM104 = 917,
+    ITEM_TM105 = 918,
+    ITEM_TM106 = 919,
+    ITEM_TM107 = 920,
+    ITEM_TM108 = 921,
+    ITEM_TM109 = 922,
+    ITEM_TM110 = 923,
+    ITEM_TM111 = 924,
+    ITEM_TM112 = 925,
+    ITEM_TM113 = 926,
+    ITEM_TM114 = 927,
+    ITEM_TM115 = 928,
+    ITEM_TM116 = 929,
+    ITEM_TM117 = 930,
 
     ITEM_HM01 = 682,
     ITEM_HM02 = 683,
@@ -1102,7 +1120,9 @@ enum __attribute__((packed)) Item
 
     ITEM_OUTFIT_CASE = 913, // Pokémon World: changes the player's outfit
 
-    ITEMS_COUNT = ITEM_OUTFIT_CASE + 1,
+    // 914-930 = ITEM_TM101-117, with the TMs above
+
+    ITEMS_COUNT = ITEM_TM117 + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

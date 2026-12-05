@@ -877,6 +877,7 @@ def check_global(ctx):
     item_names = [vmdata.scripts_plain(s) for s in I.decode_text(sys_text[54])]
     known_items = vmdata.const_names('include/constants/items.h', 'ITEM_')
     moves = {int(n): m for m, n in re.findall(r'^\s*(MOVE_\w+)\s*=\s*(\d+)\s*,', open('include/constants/moves.h').read(), re.M)}
+    moves.setdefault(468, 'MOVE_HONE_CLAWS')   # moves.h has it as MOVES_COUNT_GEN4, not a number
     byid = {}
     for k in repo.party:
         m = re.search(r'_(\d+)$', k)

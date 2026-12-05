@@ -76,7 +76,8 @@ def item_const(name, known):
 # TM01-92, HM01-06, TM93-95; found by its first four, Hone Claws, Dragon Claw, Psyshock, Calm Mind).
 # Our TM/HM numbering is the game's own (include/constants/tms_hms.h), so a Black TM whose number
 # teaches another move here becomes our TM/HM that teaches Black's move, where we have one
-# (Black HM05 Waterfall -> our HM07...). Those we don't have stay by number: coverage.py lists them.
+# (Black HM05 Waterfall -> our HM07...). Black's TMs for moves the Platinum list has no TM for are
+# our TM93-117 (include/constants/tms_hms.h), so every Black TM now has one of ours.
 TM_REMAP = {}
 TM_FIRST_MOVES = (468, 337, 473, 347)
 TM_LABELS = ['ITEM_TM%02d' % (i + 1) for i in range(92)] + ['ITEM_HM%02d' % (i + 1) for i in range(6)] +             ['ITEM_TM%02d' % i for i in (93, 94, 95)]
@@ -104,6 +105,7 @@ def black_tm_moves(rom):
     if off < 0:
         raise SystemExit('Black TM table not found')
     moves = {int(n): m for m, n in re.findall(r'^\s*(MOVE_\w+)\s*=\s*(\d+)\s*,', open('include/constants/moves.h').read(), re.M)}
+    moves.setdefault(468, 'MOVE_HONE_CLAWS')   # moves.h has it as MOVES_COUNT_GEN4, not a number
     return [moves.get(v) for v in struct.unpack_from('<%dH' % len(TM_LABELS), a9, off)]
 
 

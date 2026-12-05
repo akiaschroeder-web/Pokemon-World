@@ -350,6 +350,7 @@ def write(rom, decode_text, item_of, species_of):
     pics_of_class = class_pictures(rom)
     eye = class_eye_music(rom)
     moves = {int(n): m for m, n in re.findall(r'^\s*(MOVE_\w+)\s*=\s*(\d+)\s*,', open('include/constants/moves.h').read(), re.M)}
+    moves.setdefault(468, 'MOVE_HONE_CLAWS')   # moves.h has it as MOVES_COUNT_GEN4, not a number
 
     # classes
     our_class, new_classes = {}, {}

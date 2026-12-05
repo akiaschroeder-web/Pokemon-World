@@ -48,7 +48,7 @@ Unova_MistraltonCity_1_EventScript_Npc11::
 	end
 
 Unova_MistraltonCity_1_EventScript_Npc12::
-	finditem ITEM_TM58, 1
+	finditem ITEM_TM105, 1
 	end
 
 Unova_MistraltonCity_1_EventScript_Npc13::

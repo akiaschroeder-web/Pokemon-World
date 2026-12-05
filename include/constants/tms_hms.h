@@ -94,7 +94,33 @@
     F(U_TURN) \
     F(SUBSTITUTE) \
     F(FLASH_CANNON) \
-    F(TRICK_ROOM)
+    F(TRICK_ROOM) \
+    /* Pokémon World: TM93-117, Black's TMs for moves the list above has no TM for (in Black's order) */ \
+    F(HONE_CLAWS) \
+    F(PSYSHOCK) \
+    F(VENOSHOCK) \
+    F(TELEKINESIS) \
+    F(SMACK_DOWN) \
+    F(SLUDGE_WAVE) \
+    F(FLAME_CHARGE) \
+    F(LOW_SWEEP) \
+    F(ROUND) \
+    F(ECHOED_VOICE) \
+    F(ALLY_SWITCH) \
+    F(SCALD) \
+    F(SKY_DROP) \
+    F(INCINERATE) \
+    F(QUASH) \
+    F(ACROBATICS) \
+    F(RETALIATE) \
+    F(VOLT_SWITCH) \
+    F(STRUGGLE_BUG) \
+    F(BULLDOZE) \
+    F(FROST_BREATH) \
+    F(DRAGON_TAIL) \
+    F(WORK_UP) \
+    F(WILD_CHARGE) \
+    F(SNARL)
 
 #define FOREACH_HM(F) \
     F(CUT) \

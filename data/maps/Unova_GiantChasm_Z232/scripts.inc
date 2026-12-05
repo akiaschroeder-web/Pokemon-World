@@ -23,7 +23,7 @@ Unova_GiantChasm_Z232_EventScript_Npc4::
 	end
 
 Unova_GiantChasm_Z232_EventScript_Npc5::
-	finditem ITEM_TM03, 1
+	finditem ITEM_TM94, 1
 	end
 
 Unova_GiantChasm_Z232_EventScript_Npc6::
