@@ -2175,7 +2175,7 @@ static void Cmd_getexp(void)
             u32 orderId = 0;
             u32 calculatedExp = 0;
             u32 *exp = &gBattleStruct->expValue;
-            u32 sentInBits = gSentPokesToOpponent[(gBattlerFainted & 2) >> 1];
+            u32 sentInBits = gSentPokesToOpponent[SentPokesSlot(gBattlerFainted)];
             u32 expShareBits = 0;
             s32 viaSentIn = 0;
             s32 viaExpShare = 0;
@@ -9710,8 +9710,24 @@ void BS_AllySwitchSwapBattler(void)
     NATIVE_ARGS();
 
     gBattleScripting.battler = gBattlerAttacker;
-    gBattlerAttacker ^= BIT_FLANK;
+    gBattlerAttacker = GetPartnerBattler(gBattlerAttacker); // Pokémon World: a triple battle's middle
     gProtectStructs[gBattlerAttacker].usedAllySwitch = TRUE;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Pokémon World: a triple battle's side Pokémon moves to the middle, and the middle one to its place
+void BS_TripleShift(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+    enum BattlerId center = GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | GetBattlerSide(gBattlerAttacker));
+
+    if (!IsTripleBattle() || IsBattlerCenter(gBattlerAttacker) || !IsBattlerAlive(gBattlerAttacker) || !IsBattlerAlive(center))
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+    SwapBattlersPositions(gBattlerAttacker, center);
+    gBattlerAttacker = center;
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -11423,7 +11439,8 @@ void BS_TryTrainerSlideMsgFirstOff(void)
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
 
-    switch (battler)
+    // Pokémon World: a triple battle's middles as the sides' left battlers
+    switch (IsBattlerCenter(battler) ? (enum BattlerId)(battler & BIT_SIDE) : battler)
     {
     case B_BATTLER_0:
         if ((ShouldDoTrainerSlide(B_BATTLER_1, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_DOWN)))
@@ -11495,6 +11512,7 @@ void BS_TryTrainerSlideMsgFirstOff(void)
         }
         break;
     default:
+        gBattlescriptCurrInstr = cmd->nextInstr;   // Pokémon World: never stall the script
         break;
     }
 }
@@ -11506,7 +11524,8 @@ void BS_TryTrainerSlideMsgLastOn(void)
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     enum BattlerId tempBattler = gBattleScripting.battler;
 
-    switch (gBattleScripting.battler)
+    // Pokémon World: a triple battle's middles as the sides' left battlers
+    switch (IsBattlerCenter(gBattleScripting.battler) ? (enum BattlerId)(gBattleScripting.battler & BIT_SIDE) : gBattleScripting.battler)
     {
     case B_BATTLER_0:
         if ((ShouldDoTrainerSlide(B_BATTLER_1, TRAINER_SLIDE_OPPONENT_LAST_SWITCHIN)))
@@ -11620,6 +11639,7 @@ void BS_TryTrainerSlideMsgLastOn(void)
         }
         break;
     default:
+        gBattlescriptCurrInstr = cmd->nextInstr;   // Pokémon World: never stall the script
         break;
     }
 }

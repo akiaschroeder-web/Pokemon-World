@@ -200,7 +200,7 @@ EWRAM_DATA struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gBattleWeather = 0;
 EWRAM_DATA u16 gIntroSlideFlags = 0;
-EWRAM_DATA u8 gSentPokesToOpponent[2] = {0};
+EWRAM_DATA u8 gSentPokesToOpponent[3] = {0}; // per foe slot (SentPokesSlot): left, right, and a triple battle's middle
 EWRAM_DATA struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA struct BattleScripting gBattleScripting = {0};
 EWRAM_DATA struct BattleStruct *gBattleStruct = NULL;
@@ -454,6 +454,7 @@ static void (*const sTurnActionsFuncsTable[])(void) =
     [B_ACTION_FINISHED]               = HandleAction_ActionFinished,
     [B_ACTION_NOTHING_FAINTED]        = HandleAction_NothingIsFainted,
     [B_ACTION_THROW_BALL]             = HandleAction_ThrowBall,
+    [B_ACTION_SHIFT]                  = HandleAction_Shift,
 };
 
 static void (*const sEndTurnFuncsTable[])(void) =
@@ -3757,6 +3758,14 @@ void SwitchTwoBattlersInParty(enum BattlerId battler, enum BattlerId battler2)
     {
         *(battler * 3 + i + (u8 *)(gBattleStruct->battlerPartyOrders)) = gBattlePartyCurrentOrder[i];
         *(GetPartnerBattler(battler) * 3 + i + (u8 *)(gBattleStruct->battlerPartyOrders)) = gBattlePartyCurrentOrder[i];
+        if (IsTripleBattle()) // Pokémon World: the side's third battler too
+        {
+            for (enum BattlerId b = 0; b < gBattlersCount; b++)
+            {
+                if (IsBattlerAlly(b, battler))
+                    *(b * 3 + i + (u8 *)(gBattleStruct->battlerPartyOrders)) = gBattlePartyCurrentOrder[i];
+            }
+        }
     }
 }
 
@@ -4250,6 +4259,9 @@ static void HandleTurnActionSelectionState(void)
                 case B_ACTION_SAFARI_GO_NEAR:
                     gBattleCommunication[battler]++;
                     break;
+                case B_ACTION_SHIFT:
+                    gBattleCommunication[battler]++;
+                    break;
                 case B_ACTION_SAFARI_RUN:
                     gHitMarker |= HITMARKER_RUN;
                     gBattleCommunication[battler]++;
@@ -4737,7 +4749,8 @@ static void SetActionsAndBattlersTurnOrder(void)
             {
                 if (gChosenActionByBattler[battler] == B_ACTION_USE_ITEM
                   || gChosenActionByBattler[battler] == B_ACTION_SWITCH
-                  || gChosenActionByBattler[battler] == B_ACTION_THROW_BALL)
+                  || gChosenActionByBattler[battler] == B_ACTION_THROW_BALL
+                  || gChosenActionByBattler[battler] == B_ACTION_SHIFT)
                 {
                     gActionsByTurnOrder[turnOrderId] = gChosenActionByBattler[battler];
                     gBattlerByTurnOrder[turnOrderId] = battler;
@@ -4748,7 +4761,8 @@ static void SetActionsAndBattlersTurnOrder(void)
             {
                 if (gChosenActionByBattler[battler] != B_ACTION_USE_ITEM
                   && gChosenActionByBattler[battler] != B_ACTION_SWITCH
-                  && gChosenActionByBattler[battler] != B_ACTION_THROW_BALL)
+                  && gChosenActionByBattler[battler] != B_ACTION_THROW_BALL
+                  && gChosenActionByBattler[battler] != B_ACTION_SHIFT)
                 {
                     gActionsByTurnOrder[turnOrderId] = gChosenActionByBattler[battler];
                     gBattlerByTurnOrder[turnOrderId] = battler;
@@ -4775,7 +4789,9 @@ static void SetActionsAndBattlersTurnOrder(void)
                         && gActionsByTurnOrder[battler] != B_ACTION_SWITCH
                         && gActionsByTurnOrder[battler2] != B_ACTION_SWITCH
                         && gActionsByTurnOrder[battler] != B_ACTION_THROW_BALL
-                        && gActionsByTurnOrder[battler2] != B_ACTION_THROW_BALL)
+                        && gActionsByTurnOrder[battler2] != B_ACTION_THROW_BALL
+                        && gActionsByTurnOrder[battler] != B_ACTION_SHIFT
+                        && gActionsByTurnOrder[battler2] != B_ACTION_SHIFT)
                     {
                         if (GetWhichBattlerFaster(&calcValues, FALSE) == -1)
                             SwapTurnOrder(battler, battler2);

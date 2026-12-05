@@ -1241,6 +1241,8 @@ void LoadAndCreateEnemyShadowSprites(void)
         battler = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
         CreateEnemyShadowSprite(battler);
     }
+    if (IsTripleBattle()) // Pokémon World: a triple battle's middle foe
+        CreateEnemyShadowSprite(GetBattlerAtPosition(B_POSITION_OPPONENT_CENTER));
 }
 
 void SpriteCB_EnemyShadow(struct Sprite *shadowSprite)

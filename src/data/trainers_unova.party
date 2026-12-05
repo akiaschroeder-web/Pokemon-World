@@ -9021,7 +9021,7 @@ Class: TRAINER_CLASS_MOTORCYCLIST_BW
 Pic: TRAINER_PIC_BW_71
 Gender: Male
 Music: TRAINER_ENCOUNTER_MUSIC_MALE
-Double Battle: Yes
+Battle Type: Triples
 AI: Check Bad Move / Try To Faint / Check Viability
 
 SPECIES_BASCULIN_RED_STRIPED
@@ -9180,7 +9180,7 @@ Class: TRAINER_CLASS_ACE_TRAINER
 Pic: TRAINER_PIC_BW_49
 Gender: Male
 Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
-Double Battle: Yes
+Battle Type: Triples
 AI: Check Bad Move / Try To Faint / Check Viability
 
 SPECIES_SIMISEAR
@@ -9448,7 +9448,7 @@ Class: TRAINER_CLASS_SCHOOL_KID
 Pic: TRAINER_PIC_BW_4
 Gender: Male
 Music: TRAINER_ENCOUNTER_MUSIC_MALE
-Double Battle: Yes
+Battle Type: Triples
 AI: Check Bad Move / Try To Faint / Check Viability
 
 SPECIES_REUNICLUS
@@ -9469,7 +9469,7 @@ Class: TRAINER_CLASS_NURSERY_AIDE_BW
 Pic: TRAINER_PIC_BW_13
 Gender: Female
 Music: TRAINER_ENCOUNTER_MUSIC_COOL
-Double Battle: Yes
+Battle Type: Triples
 AI: Check Bad Move
 
 SPECIES_VANILLUXE
@@ -11334,7 +11334,7 @@ Class: TRAINER_CLASS_ACE_TRAINER
 Pic: TRAINER_PIC_BW_48
 Gender: Female
 Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
-Double Battle: Yes
+Battle Type: Triples
 AI: Check Bad Move / Try To Faint / Check Viability
 
 SPECIES_MIENFOO
@@ -11376,7 +11376,7 @@ Class: TRAINER_CLASS_ACE_TRAINER
 Pic: TRAINER_PIC_BW_49
 Gender: Male
 Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
-Double Battle: Yes
+Battle Type: Triples
 AI: Check Bad Move / Try To Faint / Check Viability
 
 SPECIES_LIEPARD
@@ -11418,7 +11418,7 @@ Class: TRAINER_CLASS_ACE_TRAINER
 Pic: TRAINER_PIC_BW_48
 Gender: Female
 Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
-Double Battle: Yes
+Battle Type: Triples
 AI: Check Bad Move / Try To Faint / Check Viability
 
 SPECIES_ALOMOMOLA

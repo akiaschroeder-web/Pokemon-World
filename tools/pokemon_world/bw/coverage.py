@@ -923,11 +923,12 @@ def check_global(ctx):
         c = cat('trainers: party (species, level, held item, moves, IVs)')
         c.add(item=it) if got == want else c.add(diff='party differs', item=it)
         c = cat('trainers: battle type')
-        if btype == 0 or (btype == 1 and ours.get('Double Battle') == 'Yes'):
+        kind = ('triple' if ours.get('Battle Type') in ('Triple', 'Triples')
+                else 'double' if ours.get('Double Battle') == 'Yes' else 'single')
+        if btype == 0 or (btype == 1 and kind == 'double') or (btype == 2 and kind == 'triple'):
             c.add(item=it)
         else:
-            c.add(diff={1: 'double', 2: 'triple', 3: 'rotation'}.get(btype, str(btype)) + ' battle in Black; ours: '
-                  + ('double' if ours.get('Double Battle') == 'Yes' else 'single'), item=it)
+            c.add(diff={1: 'double', 2: 'triple', 3: 'rotation'}.get(btype, str(btype)) + ' battle in Black; ours: ' + kind, item=it)
         c = cat('trainers: items they use in battle')
         bag = [u16(t, 4 + 2 * k) for k in range(4)]
         bag = [vmdata.item_const(item_names[b], known_items) for b in bag if b]

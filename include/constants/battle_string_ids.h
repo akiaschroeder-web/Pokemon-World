@@ -725,6 +725,7 @@ enum StringID
     STRINGID_S,
     STRINGID_LOSTSOMEOFITSHP,
     STRINGID_BELCHCANTUSE,
+    STRINGID_PKMNMOVEDTOCENTER, // Pokémon World: triple battles' Shift
     STRINGID_COUNT
 };
 

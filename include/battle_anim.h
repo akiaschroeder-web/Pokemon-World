@@ -607,4 +607,7 @@ void AnimTranslateStinger(struct Sprite *sprite);
 
 extern const struct BattleAnimBackground gBattleAnimBackgroundTable[];
 
+// Pokémon World: swap two battlers' Pokémon (Ally Switch's swap, and a triple battle's Shift)
+void SwapBattlersPositions(enum BattlerId battler1, enum BattlerId battler2);
+
 #endif // GUARD_BATTLE_ANIM_H

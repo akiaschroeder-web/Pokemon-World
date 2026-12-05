@@ -769,6 +769,15 @@ BattleScript_EffectAllySwitch::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+@ Pokémon World: a triple battle's side Pokémon moves to the middle
+BattleScript_ActionShift::
+	callnative BS_TripleShift
+	.4byte BattleScript_ActionShiftEnd
+	printstring STRINGID_PKMNMOVEDTOCENTER
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_ActionShiftEnd:
+	end
+
 BattleScript_EffectFairyLock::
 	attackcanceler
 	trysetfairylock BattleScript_ButItFailed

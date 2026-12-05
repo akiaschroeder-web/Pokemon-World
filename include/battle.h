@@ -58,6 +58,7 @@ enum BattleAction
     B_ACTION_UNK_15,
     B_ACTION_DEBUG = 20,
     B_ACTION_THROW_BALL, // R to throw last used ball
+    B_ACTION_SHIFT, // Pokémon World: a triple battle's side Pokémon moves to the middle
     B_ACTION_NONE = 0xFF
 };
 
@@ -1066,7 +1067,10 @@ extern struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT];
 extern struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT];
 extern u16 gBattleWeather;
 extern u16 gIntroSlideFlags;
-extern u8 gSentPokesToOpponent[2];
+extern u8 gSentPokesToOpponent[3];
+
+// Pokémon World: the gSentPokesToOpponent entry of a foe: left 0, right 1, a triple battle's middle 2
+#define SentPokesSlot(battler) (IsBattlerCenter(battler) ? 2 : (((battler) & BIT_FLANK) >> 1))
 extern struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT];
 extern struct BattleScripting gBattleScripting;
 extern struct BattleStruct *gBattleStruct;

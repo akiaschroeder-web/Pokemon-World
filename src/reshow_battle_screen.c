@@ -112,6 +112,8 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
     case 10:
         if (!LoadBattlerSpriteGfx(3))
             gBattleScripting.reshowMainState--;
+        LoadBattlerSpriteGfx(4); // Pokémon World: a triple battle's middles (no-ops outside triples)
+        LoadBattlerSpriteGfx(5);
         break;
     case 11:
         CreateBattlerSprite(0);
@@ -124,6 +126,8 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         break;
     case 14:
         CreateBattlerSprite(3);
+        CreateBattlerSprite(4); // Pokémon World: a triple battle's middles (no-ops outside triples)
+        CreateBattlerSprite(5);
         break;
     case 15:
         CreateHealthboxSprite(0);
@@ -136,6 +140,8 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         break;
     case 18:
         CreateHealthboxSprite(3);
+        CreateHealthboxSprite(4); // Pokémon World: a triple battle's middles (no-ops outside triples)
+        CreateHealthboxSprite(5);
         break;
     case 19:
         {
@@ -151,6 +157,12 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
             if (IsDoubleBattle())
             {
                 opponentBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
+                species = GetMonData(GetBattlerMon(opponentBattler), MON_DATA_SPECIES);
+                SetBattlerShadowSpriteCallback(opponentBattler, species);
+            }
+            if (IsTripleBattle())
+            {
+                opponentBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_CENTER);
                 species = GetMonData(GetBattlerMon(opponentBattler), MON_DATA_SPECIES);
                 SetBattlerShadowSpriteCallback(opponentBattler, species);
             }
@@ -242,6 +254,8 @@ static void CB2_ReshowBlankBattleScreenAfterMenu(void)
     case 9:
         if (!LoadBattlerSpriteGfx(3))
             gBattleScripting.reshowMainState--;
+        LoadBattlerSpriteGfx(4); // Pokémon World: a triple battle's middles (no-ops outside triples)
+        LoadBattlerSpriteGfx(5);
         break;
     case 10:
         if (gBattleScripting.monCaught)

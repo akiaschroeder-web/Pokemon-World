@@ -1001,6 +1001,24 @@ void HandleAction_GoNear(void)
 #undef safariBaitThrowCounter
 #undef safariRockThrowCounter
 
+// Pokémon World: whether a triple battle's side Pokémon can move to the middle (its menu's Run becomes Shift)
+bool32 CanBattlerShift(enum BattlerId battler)
+{
+    if (!IsTripleBattle() || IsBattlerCenter(battler))
+        return FALSE;
+    return IsBattlerAlive(GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | GetBattlerSide(battler)));
+}
+
+// Pokémon World: a triple battle's side Pokémon moves to the middle
+void HandleAction_Shift(void)
+{
+    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    gBattlescriptCurrInstr = BattleScript_ActionShift;
+    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
+}
+
 void HandleAction_SafariZoneRun(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
@@ -1320,12 +1338,13 @@ void ResetSentPokesToOpponentValue(void)
 
     gSentPokesToOpponent[0] = 0;
     gSentPokesToOpponent[1] = 0;
+    gSentPokesToOpponent[2] = 0;
 
     for (i = 0; i < gBattlersCount; i += 2)
         bits |= 1u << gBattlerPartyIndexes[i];
 
     for (i = 1; i < gBattlersCount; i += 2)
-        gSentPokesToOpponent[(i & BIT_FLANK) >> 1] = bits;
+        gSentPokesToOpponent[SentPokesSlot(i)] = bits;
 }
 
 void OpponentSwitchInResetSentPokesToOpponentValue(enum BattlerId battler)
@@ -1335,7 +1354,7 @@ void OpponentSwitchInResetSentPokesToOpponentValue(enum BattlerId battler)
 
     if (!IsOnPlayerSide(battler))
     {
-        u8 flank = ((battler & BIT_FLANK) >> 1);
+        u8 flank = SentPokesSlot(battler);
         gSentPokesToOpponent[flank] = 0;
 
         for (i = 0; i < gBattlersCount; i += 2)
@@ -1357,7 +1376,7 @@ void UpdateSentPokesToOpponentValue(enum BattlerId battler)
     {
         s32 i;
         for (i = 1; i < gBattlersCount; i++)
-            gSentPokesToOpponent[(i & BIT_FLANK) >> 1] |= 1u << gBattlerPartyIndexes[battler];
+            gSentPokesToOpponent[SentPokesSlot(i)] |= 1u << gBattlerPartyIndexes[battler];
     }
 }
 

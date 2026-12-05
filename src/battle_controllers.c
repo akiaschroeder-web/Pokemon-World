@@ -3256,6 +3256,8 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
     enum Species species = GetBattlerVisualSpecies(battlerId);
     u32 spriteId = gBattlerSpriteIds[battlerId];
 
+    if (spriteId >= MAX_SPRITES || !gSprites[spriteId].inUse) // Pokémon World: no sprite, nothing to wait for
+        return;
     gBattleStruct->battlerKOAnimsRunning++;
 
     if (isFront)

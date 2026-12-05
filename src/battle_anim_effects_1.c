@@ -6734,13 +6734,13 @@ static void SwapBattlerMoveData(enum BattlerId battler1, enum BattlerId battler2
     SWAP(gLastHitBy[battler1],          gLastHitBy[battler2], temp);
 }
 
-static void AnimTask_AllySwitchDataSwap(u8 taskId)
+// Pokémon World: Ally Switch's swap, also a triple battle's Shift (relabelTurnOrder: the turn order follows the
+// Pokémon to their new places rather than swapping the two entries, so each still does what it chose)
+static void SwapBattlersData(enum BattlerId battlerAtk, enum BattlerId battlerPartner, bool32 relabelTurnOrder)
 {
     enum BattlerId i, j;
     struct Pokemon *party;
     u32 temp;
-    enum BattlerId battlerAtk = gBattlerAttacker;
-    enum BattlerId battlerPartner = GetPartnerBattler(battlerAtk);
 
     void *data = Alloc(0x200);
     if (data == NULL)
@@ -6767,7 +6767,14 @@ static void AnimTask_AllySwitchDataSwap(u8 taskId)
 
     // Swap turn order, so that all the battlers take action
     SWAP(gChosenActionByBattler[battlerAtk], gChosenActionByBattler[battlerPartner], temp);
-    for (i = 0; i < gBattlersCount; i++)
+    for (i = 0; i < gBattlersCount && relabelTurnOrder; i++)
+    {
+        if (gBattlerByTurnOrder[i] == battlerAtk)
+            gBattlerByTurnOrder[i] = battlerPartner;
+        else if (gBattlerByTurnOrder[i] == battlerPartner)
+            gBattlerByTurnOrder[i] = battlerAtk;
+    }
+    for (i = 0; i < gBattlersCount && !relabelTurnOrder; i++)
     {
         if (gBattlerByTurnOrder[i] == battlerAtk || gBattlerByTurnOrder[i] == battlerPartner)
         {
@@ -6799,7 +6806,13 @@ static void AnimTask_AllySwitchDataSwap(u8 taskId)
             continue;
 
         if (GetMoveEffect(gChosenMoveByBattler[i]) == EFFECT_SNIPE_SHOT || ability == ABILITY_PROPELLER_TAIL || ability == ABILITY_STALWART)
-            gBattleStruct->moveTarget[i] ^= BIT_FLANK;
+        {
+            // Pokémon World: between the two swapped places (a triple battle's third one stays)
+            if (gBattleStruct->moveTarget[i] == battlerAtk)
+                gBattleStruct->moveTarget[i] = battlerPartner;
+            else if (gBattleStruct->moveTarget[i] == battlerPartner)
+                gBattleStruct->moveTarget[i] = battlerAtk;
+        }
     }
 
     // For some reason the order in which the sprites are created matters. Looks like an issue with the sprite system, potentially with the Sprite Template.
@@ -6815,9 +6828,26 @@ static void AnimTask_AllySwitchDataSwap(u8 taskId)
     }
 
     Free(data);
+}
 
+static void AnimTask_AllySwitchDataSwap(u8 taskId)
+{
+    enum BattlerId battlerAtk = gBattlerAttacker;
+    enum BattlerId battlerPartner = GetPartnerBattler(battlerAtk);
+
+    SwapBattlersData(battlerAtk, battlerPartner, FALSE);
     gBattleScripting.battler = battlerPartner;
     DestroyAnimVisualTask(taskId);
+}
+
+// Pokémon World: swap two battlers' Pokémon right away (a triple battle's Shift)
+void SwapBattlersPositions(enum BattlerId battler1, enum BattlerId battler2)
+{
+    DestroySprite(&gSprites[gBattlerSpriteIds[battler1]]);
+    DestroySprite(&gSprites[gBattlerSpriteIds[battler2]]);
+    SwapBattlersData(battler1, battler2, TRUE);
+    UpdateIndicatorVisibilityAndType(gHealthboxSpriteIds[battler1], FALSE);
+    UpdateIndicatorVisibilityAndType(gHealthboxSpriteIds[battler2], FALSE);
 }
 
 static void AnimTask_DoubleTeam_Step(u8 taskId)

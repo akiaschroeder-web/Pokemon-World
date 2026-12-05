@@ -826,6 +826,9 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattleSprites(void)
            gBattlescriptCurrInstr ? gBattlescriptCurrInstr[0] : 0, gBattlescriptCurrInstr ? gBattlescriptCurrInstr[1] : 0,
            gBattlescriptCurrInstr ? gBattlescriptCurrInstr[2] : 0, gBattlescriptCurrInstr ? gBattlescriptCurrInstr[3] : 0,
            gCurrentActionFuncId, gBattlerAttacker, gBattlerTarget, gBattlerFainted, gBattlerAbility, gBattleCommunication[MULTIUSE_STATE], gBattleScripting.moveendState);
+    printf("exp %u %u %u %u | sent %#x %#x %#x\n", GetMonData(&gPlayerParty[0], MON_DATA_EXP), GetMonData(&gPlayerParty[1], MON_DATA_EXP),
+           GetMonData(&gPlayerParty[2], MON_DATA_EXP), GetMonData(&gPlayerParty[3], MON_DATA_EXP),
+           gSentPokesToOpponent[0], gSentPokesToOpponent[1], gSentPokesToOpponent[2]);
     for (u32 b = 0; b < gBattlersCount; b++)
         printf("ctrl %u func %u action %u target %u buffA0 %u\n", b, (u32)(uintptr_t)gBattlerControllerFuncs[b],
                gChosenActionByBattler[b], gBattleStruct->moveTarget[b], gBattleResources->bufferA[b][0]);
@@ -838,6 +841,15 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattleSprites(void)
                gHealthboxSpriteIds[b], h->inUse, h->invisible, h->x, h->y, h->x2, h->y2, h->oam.tileNum,
                gBattlerSpriteIds[b], m->inUse, m->invisible, m->x, m->y, m->x2, m->y2);
     }
+}
+
+// The harness: set a battler's HP in battle (to make a Pokémon faint on the next hit)
+EMSCRIPTEN_KEEPALIVE void Web_DebugBattlerHp(int battler, int hp)
+{
+    if (battler < 0 || battler >= gBattlersCount)
+        return;
+    gBattleMons[battler].hp = hp;
+    SetMonData(GetBattlerMon(battler), MON_DATA_HP, &hp);
 }
 
 EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
