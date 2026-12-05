@@ -3334,6 +3334,80 @@ static const struct SpriteFrameImage sPicTable_PwAlolaRedWatering[] = {
 static const struct SpriteFrameImage sPicTable_PwAlolaRedDecorating[] = {
     obj_frame_tiles(gObjectEventPic_PwAlolaRedDecorating),
 };
+
+static const struct SpriteFrameImage sPicTable_PwClassicRedNormal[] = {
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwClassicRedNormal, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 11),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 12),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 13),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PwClassicRedBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedSurf[] = {
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedSurfRun, 2, 4, 2),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedItem[] = {
+    overworld_ascending_frames(gObjectEventPic_PwClassicRedItem, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedFish[] = {
+    overworld_ascending_frames(gObjectEventPic_PwClassicRedFish, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PwClassicRedAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedUnderwater[] = {
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwClassicRedUnderwater, 4, 4, 2),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedWatering[] = {
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PwClassicRedWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPicTable_PwClassicRedDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_PwClassicRedDecorating),
+};
 static const struct SpriteFrameImage sPicTable_PwRsBrendanNormal[] = {
     overworld_ascending_frames(gObjectEventPic_PwRsBrendanNormalRunning, 2, 4),
 };

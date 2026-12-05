@@ -212,6 +212,15 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedA
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedUnderwater;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedWatering;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedDecorating;
 
 #define PLAYER_SET(prefix)                               \
     {                                                    \
@@ -316,6 +325,9 @@ static const struct PwOutfit sPwOutfits[] =
     // Red in Alola (the owner's walking sheet, on Red's own sheets; tools/pokemon_world/frlg_designs.py).
     // Battle pictures hand-drawn on FireRed Red's (graphics/trainers/{front,back}_pics/red_alola.png).
     {PW_DESIGN_RED,     COMPOUND_STRING("Alola"),           FRLG_SET(gObjectEventGraphicsInfo_PwAlolaRed, gObjectEventGraphicsInfo_PwAlolaRed), TRAINER_PIC_PW_ALOLA_RED},
+    // Classic Red (the owner's sheet, cut into Red's own sheets; tools/pokemon_world/frlg_designs.py).
+    // Front picture: Kensuyjin33's remake sprite; back picture from the owner's sheet.
+    {PW_DESIGN_RED,     COMPOUND_STRING("Classic"),         FRLG_SET(gObjectEventGraphicsInfo_PwClassicRed, gObjectEventGraphicsInfo_PwClassicRed), TRAINER_PIC_PW_CLASSIC_RED},
 };
 
 // Old saves have no design: they play as Emerald's Brendan or May.

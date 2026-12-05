@@ -772,6 +772,10 @@ const u32 gTrainerFrontPic_PwAlolaRed[] = INCGFX_U32("graphics/trainers/front_pi
 const u16 gTrainerPalette_PwAlolaRed[] = INCGFX_U16("graphics/trainers/front_pics/red_alola.png", ".gbapal");
 const u8 gTrainerBackPic_PwAlolaRed[] = INCGFX_U8("graphics/trainers/back_pics/red_alola.png", ".4bpp");
 const u16 gTrainerBackPicPalette_PwAlolaRed[] = INCGFX_U16("graphics/trainers/back_pics/red_alola.png", ".gbapal");
+const u32 gTrainerFrontPic_PwClassicRed[] = INCGFX_U32("graphics/trainers/front_pics/red_classic.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwClassicRed[] = INCGFX_U16("graphics/trainers/front_pics/red_classic.png", ".gbapal");
+const u8 gTrainerBackPic_PwClassicRed[] = INCGFX_U8("graphics/trainers/back_pics/red_classic.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwClassicRed[] = INCGFX_U16("graphics/trainers/back_pics/red_classic.png", ".gbapal");
 
 #include "trainers_hns_gfx.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_gfx.h" // Pokémon World: Pokémon Black's battle pictures (generated)
@@ -1736,6 +1740,11 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwAlolaRed, gTrainerPalette_PwAlolaRed),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwAlolaRed, gTrainerBackPicPalette_PwAlolaRed, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_CLASSIC_RED] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwClassicRed, gTrainerPalette_PwClassicRed),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwClassicRed, gTrainerBackPicPalette_PwClassicRed, sBackAnims_Kanto),
     },
 #include "trainers_hns_table.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_table.h" // Pokémon World: Pokémon Black's battle pictures (generated)
