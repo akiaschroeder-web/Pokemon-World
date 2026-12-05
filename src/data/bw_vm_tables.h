@@ -3845,7 +3845,7 @@ static const struct BwZoneMap sBwZoneMaps[] =
     { 133, MAP_UNOVA_OPELUCID_GATE_Z133, 0, 0, 32, 32 },
     { 134, MAP_UNOVA_OPELUCID_CITY_Z134, 0, 0, 32, 32 },
     { 135, MAP_UNOVA_OPELUCID_CITY_Z135, 0, 0, 32, 32 },
-    { 136, MAP_UNOVA_POKEMON_LEAGUE_Z136, 0, 0, 32, 32 },
+    { 136, MAP_UNOVA_POKEMON_LEAGUE_Z136, 0, 0, 64, 64 },
     { 137, MAP_UNOVA_POKEMON_LEAGUE_Z137, 0, 0, 64, 64 },
     { 138, MAP_UNOVA_POKEMON_LEAGUE_Z138, 0, 0, 64, 96 },
     { 139, MAP_UNOVA_POKEMON_LEAGUE_Z139, 0, 0, 64, 64 },
@@ -4288,6 +4288,18 @@ static const u16 sBwItems[] =
     [134] = ITEM_SWEET_HEART,
     [135] = ITEM_ADAMANT_ORB,
     [136] = ITEM_LUSTROUS_ORB,
+    [137] = ITEM_GREET_MAIL,
+    [138] = ITEM_FAVORED_MAIL,
+    [139] = ITEM_RSVP_MAIL,
+    [140] = ITEM_THANKS_MAIL,
+    [141] = ITEM_INQUIRY_MAIL,
+    [142] = ITEM_LIKE_MAIL,
+    [143] = ITEM_REPLY_MAIL,
+    [144] = ITEM_BRIDGEMAIL_S,
+    [145] = ITEM_BRIDGEMAIL_D,
+    [146] = ITEM_BRIDGEMAIL_T,
+    [147] = ITEM_BRIDGEMAIL_V,
+    [148] = ITEM_BRIDGEMAIL_M,
     [149] = ITEM_CHERI_BERRY,
     [150] = ITEM_CHESTO_BERRY,
     [151] = ITEM_PECHA_BERRY,
@@ -4618,6 +4630,7 @@ static const u16 sBwItems[] =
     [500] = ITEM_PARK_BALL,
     [503] = ITEM_TIDAL_BELL,
     [504] = ITEM_RAGECANDYBAR,
+    [533] = ITEM_LOCK_CAPSULE,
     [534] = ITEM_RED_ORB,
     [535] = ITEM_BLUE_ORB,
     [537] = ITEM_PRISM_SCALE,
@@ -4771,12 +4784,41 @@ static const u16 sBwShops[] =
     ITEM_REPEL,
     ITEM_SUPER_REPEL,
     ITEM_MAX_REPEL,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_HEAL_BALL,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_HEAL_BALL,
     ITEM_NET_BALL,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_HEAL_BALL,
     ITEM_NET_BALL,
     ITEM_NEST_BALL,
+    ITEM_BRIDGEMAIL_S,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_TM21,
     ITEM_TM27,
     ITEM_TM73,
@@ -4787,6 +4829,14 @@ static const u16 sBwShops[] =
     ITEM_NET_BALL,
     ITEM_NEST_BALL,
     ITEM_DUSK_BALL,
+    ITEM_BRIDGEMAIL_D,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_TM07,
     ITEM_TM11,
     ITEM_TM18,
@@ -4797,6 +4847,14 @@ static const u16 sBwShops[] =
     ITEM_DUSK_BALL,
     ITEM_TIMER_BALL,
     ITEM_QUICK_BALL,
+    ITEM_BRIDGEMAIL_T,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_HEAL_BALL,
     ITEM_NET_BALL,
     ITEM_NEST_BALL,
@@ -4805,8 +4863,31 @@ static const u16 sBwShops[] =
     ITEM_TIMER_BALL,
     ITEM_REPEAT_BALL,
     ITEM_LUXURY_BALL,
+    ITEM_BRIDGEMAIL_V,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_LUXURY_BALL,
     ITEM_DIVE_BALL,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
+    ITEM_BRIDGEMAIL_M,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_X_SPEED,
     ITEM_X_ATTACK,
     ITEM_X_DEFENSE,
@@ -4855,6 +4936,13 @@ static const u16 sBwShops[] =
     ITEM_DUSK_BALL,
     ITEM_QUICK_BALL,
     ITEM_TIMER_BALL,
+    ITEM_GREET_MAIL,
+    ITEM_FAVORED_MAIL,
+    ITEM_RSVP_MAIL,
+    ITEM_THANKS_MAIL,
+    ITEM_INQUIRY_MAIL,
+    ITEM_LIKE_MAIL,
+    ITEM_REPLY_MAIL,
     ITEM_PROTEIN,
     ITEM_IRON,
     ITEM_CALCIUM,
@@ -4863,7 +4951,16 @@ static const u16 sBwShops[] =
     ITEM_HP_UP,
 };
 
-static const u16 sBwShopOffsets[] = {0, 2, 13, 27, 44, 62, 81, 81, 82, 84, 87, 94, 97, 101, 104, 107, 115, 115, 117, 117, 125, 129, 138, 154, 156, 165, 171};
+static const u16 sBwShopOffsets[] = {0, 2, 13, 27, 44, 62, 81, 88, 96, 105, 116, 123, 134, 138, 141, 152, 160, 168, 177, 185, 193, 197, 206, 222, 224, 240, 246};
+
+// Black City's residents' goods (a/1/5/4 per resident type: +40 item, +42 price)
+static const u16 sBwResidentGoods[][2] = {{ITEM_STARDUST, 10000}, {ITEM_PEARL, 6000}, {ITEM_TINYMUSHROOM, 3000}, {ITEM_RARE_BONE, 30000}, {ITEM_FRESH_WATER, 1000}, {ITEM_MAX_REPEL, 5500}, {ITEM_NUGGET, 50000}, {ITEM_LEAF_STONE, 10000}, {ITEM_RED_SHARD, 3000}, {ITEM_FIRE_STONE, 10000}, {ITEM_GREEN_SHARD, 3000}, {ITEM_SUN_STONE, 10000}, {ITEM_OVAL_STONE, 10000}, {ITEM_SHINY_STONE, 10000}, {ITEM_LUXURY_BALL, 50000}, {ITEM_HEART_SCALE, 10000}, {ITEM_POKE_BALL, 10000}, {ITEM_BIG_MUSHROOM, 20000}, {ITEM_STAR_PIECE, 48000}, {ITEM_BIG_PEARL, 38000}, {ITEM_BERRY_JUICE, 1500}, {ITEM_WATER_STONE, 10000}, {ITEM_BLUE_SHARD, 3000}, {ITEM_YELLOW_SHARD, 3000}, {ITEM_THUNDER_STONE, 10000}, {ITEM_POKE_DOLL, 18000}, {ITEM_MOON_STONE, 10000}, {ITEM_DUSK_STONE, 10000}, {ITEM_FLUFFY_TAIL, 15000}, {ITEM_DAWN_STONE, 10000}};
+
+// the Battle Subway's BP exchange (overlay 21 0x021de164): list n (shop 253 + n) is
+// sBwBpShops[sBwBpShopOffsets[n]..[n + 1]], at sBwBpPrices' Battle Points
+static const u16 sBwBpShops[] = {ITEM_TM97, ITEM_TM101, ITEM_TM87, ITEM_TM88, ITEM_TM98, ITEM_TM103, ITEM_TM106, ITEM_TM107, ITEM_TM64, ITEM_TM77, ITEM_PROTEIN, ITEM_CALCIUM, ITEM_IRON, ITEM_ZINC, ITEM_CARBOS, ITEM_HP_UP, ITEM_POWER_BRACER, ITEM_POWER_BELT, ITEM_POWER_LENS, ITEM_POWER_BAND, ITEM_POWER_ANKLET, ITEM_POWER_WEIGHT, ITEM_TOXIC_ORB, ITEM_FLAME_ORB, ITEM_WHITE_HERB, ITEM_POWER_HERB, ITEM_ABSORB_BULB, ITEM_CELL_BATTERY, ITEM_RED_CARD, ITEM_EJECT_BUTTON, ITEM_WISE_GLASSES, ITEM_CHOICE_SPECS, ITEM_SCOPE_LENS, ITEM_ZOOM_LENS, ITEM_WIDE_LENS, ITEM_MUSCLE_BAND, ITEM_FOCUS_BAND, ITEM_CHOICE_BAND, ITEM_CHOICE_SCARF, ITEM_FOCUS_SASH, ITEM_RAZOR_CLAW, ITEM_RAZOR_FANG, ITEM_BRIGHT_POWDER, ITEM_LIFE_ORB, ITEM_IRON_BALL, ITEM_AIR_BALLOON, ITEM_BINDING_BAND, ITEM_RARE_CANDY};
+static const u16 sBwBpPrices[] = {36, 36, 36, 36, 48, 48, 48, 48, 48, 48, 1, 1, 1, 1, 1, 1, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48};
+static const u16 sBwBpShopOffsets[] = {0, 10, 48};
 
 // National Dex number -> species
 static const u16 sBwSpecies[] =
@@ -5632,8 +5729,8 @@ static const u8 sBwActors_Unova_MistraltonCity_Z109[][2] = {{0, 1}, {1, 2}, {2, 
 static const u8 sBwActors_Unova_MistraltonCity_Z110[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_MistraltonCity_Z111[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}};
 static const u8 sBwActors_Unova_MistraltonCity_Z112[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}};
-static const u8 sBwActors_Unova_IcirrusCity_1[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}, {11, 12}, {12, 13}, {13, 14}, {15, 15}, {19, 16}};
-static const u8 sBwActors_Unova_IcirrusCity_2[][2] = {{18, 1}};
+static const u8 sBwActors_Unova_IcirrusCity_1[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}, {11, 12}, {12, 13}, {13, 14}, {14, 15}, {15, 16}, {19, 17}};
+static const u8 sBwActors_Unova_IcirrusCity_2[][2] = {{16, 1}, {17, 2}, {18, 3}};
 static const u8 sBwActors_Unova_IcirrusCity_Z114[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}, {11, 12}, {12, 13}, {13, 14}, {14, 15}, {15, 16}, {16, 17}};
 static const u8 sBwActors_Unova_IcirrusCity_Z115[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}};
 static const u8 sBwActors_Unova_IcirrusCity_Z116[][2] = {{0, 1}, {1, 2}, {2, 3}};
@@ -5656,6 +5753,7 @@ static const u8 sBwActors_Unova_OpelucidGate_Z132[][2] = {{0, 1}, {1, 2}, {2, 3}
 static const u8 sBwActors_Unova_OpelucidGate_Z133[][2] = {{0, 1}, {1, 2}};
 static const u8 sBwActors_Unova_OpelucidCity_Z134[][2] = {{0, 1}, {1, 2}};
 static const u8 sBwActors_Unova_OpelucidCity_Z135[][2] = {{0, 1}, {1, 2}, {2, 3}};
+static const u8 sBwActors_Unova_PokemonLeague_Z136[][2] = {{0, 1}, {1, 2}};
 static const u8 sBwActors_Unova_PokemonLeague_Z140[][2] = {{0, 1}};
 static const u8 sBwActors_Unova_PokemonLeague_Z141[][2] = {{0, 1}};
 static const u8 sBwActors_Unova_PokemonLeague_Z142[][2] = {{0, 1}};
@@ -5871,7 +5969,7 @@ static const u8 sBwActors_Unova_NuvemaTown_PlayersHouse_2F[][2] = {{0, 1}, {1, 2
 static const u8 sBwActors_Unova_NuvemaTown_House2_1F[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_NuvemaTown_House3_1F[][2] = {{0, 1}, {1, 2}};
 static const u8 sBwActors_Unova_NuvemaTown_JunipersLab[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}};
-static const u8 sBwActors_Unova_AccumulaTown[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}, {11, 12}, {12, 13}, {13, 14}, {14, 15}, {15, 16}, {16, 17}, {17, 18}, {18, 19}, {19, 20}, {20, 21}, {21, 22}, {22, 23}, {23, 24}, {24, 25}, {25, 26}, {26, 27}, {27, 28}, {28, 29}, {31, 30}, {32, 31}};
+static const u8 sBwActors_Unova_AccumulaTown[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 11}, {11, 12}, {12, 13}, {13, 14}, {14, 15}, {15, 16}, {16, 17}, {17, 18}, {18, 19}, {19, 20}, {20, 21}, {21, 22}, {22, 23}, {23, 24}, {24, 25}, {25, 26}, {26, 27}, {27, 28}, {28, 29}, {29, 30}, {30, 31}, {31, 32}, {32, 33}};
 static const u8 sBwActors_Unova_AccumulaTown_Z398[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}};
 static const u8 sBwActors_Unova_AccumulaTown_Z399[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_AccumulaTown_Z400[][2] = {{0, 1}, {1, 2}};
@@ -5880,7 +5978,7 @@ static const u8 sBwActors_Unova_AccumulaTown_Z402[][2] = {{0, 1}, {1, 2}};
 static const u8 sBwActors_Unova_AccumulaTown_Z403[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_AccumulaTown_Z404[][2] = {{0, 1}, {1, 2}, {2, 3}};
 static const u8 sBwActors_Unova_AccumulaTown_Z405[][2] = {{0, 1}, {1, 2}, {2, 3}};
-static const u8 sBwActors_Unova_LacunosaTown[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}};
+static const u8 sBwActors_Unova_LacunosaTown[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}};
 static const u8 sBwActors_Unova_LacunosaTown_Z407[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}};
 static const u8 sBwActors_Unova_LacunosaTown_Z408[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 4}};
 static const u8 sBwActors_Unova_LacunosaTown_Z409[][2] = {{0, 1}, {1, 2}};
@@ -6016,8 +6114,8 @@ static const struct BwMapActors sBwMapActors[] =
     { MAP_UNOVA_MISTRALTON_CITY_Z110, sBwActors_Unova_MistraltonCity_Z110, 3 },
     { MAP_UNOVA_MISTRALTON_CITY_Z111, sBwActors_Unova_MistraltonCity_Z111, 9 },
     { MAP_UNOVA_MISTRALTON_CITY_Z112, sBwActors_Unova_MistraltonCity_Z112, 4 },
-    { MAP_UNOVA_ICIRRUS_CITY_1, sBwActors_Unova_IcirrusCity_1, 16 },
-    { MAP_UNOVA_ICIRRUS_CITY_2, sBwActors_Unova_IcirrusCity_2, 1 },
+    { MAP_UNOVA_ICIRRUS_CITY_1, sBwActors_Unova_IcirrusCity_1, 17 },
+    { MAP_UNOVA_ICIRRUS_CITY_2, sBwActors_Unova_IcirrusCity_2, 3 },
     { MAP_UNOVA_ICIRRUS_CITY_Z114, sBwActors_Unova_IcirrusCity_Z114, 17 },
     { MAP_UNOVA_ICIRRUS_CITY_Z115, sBwActors_Unova_IcirrusCity_Z115, 9 },
     { MAP_UNOVA_ICIRRUS_CITY_Z116, sBwActors_Unova_IcirrusCity_Z116, 3 },
@@ -6040,6 +6138,7 @@ static const struct BwMapActors sBwMapActors[] =
     { MAP_UNOVA_OPELUCID_GATE_Z133, sBwActors_Unova_OpelucidGate_Z133, 2 },
     { MAP_UNOVA_OPELUCID_CITY_Z134, sBwActors_Unova_OpelucidCity_Z134, 2 },
     { MAP_UNOVA_OPELUCID_CITY_Z135, sBwActors_Unova_OpelucidCity_Z135, 3 },
+    { MAP_UNOVA_POKEMON_LEAGUE_Z136, sBwActors_Unova_PokemonLeague_Z136, 2 },
     { MAP_UNOVA_POKEMON_LEAGUE_Z140, sBwActors_Unova_PokemonLeague_Z140, 1 },
     { MAP_UNOVA_POKEMON_LEAGUE_Z141, sBwActors_Unova_PokemonLeague_Z141, 1 },
     { MAP_UNOVA_POKEMON_LEAGUE_Z142, sBwActors_Unova_PokemonLeague_Z142, 1 },
@@ -6255,7 +6354,7 @@ static const struct BwMapActors sBwMapActors[] =
     { MAP_UNOVA_NUVEMA_TOWN_HOUSE2_1F, sBwActors_Unova_NuvemaTown_House2_1F, 3 },
     { MAP_UNOVA_NUVEMA_TOWN_HOUSE3_1F, sBwActors_Unova_NuvemaTown_House3_1F, 2 },
     { MAP_UNOVA_NUVEMA_TOWN_JUNIPERS_LAB, sBwActors_Unova_NuvemaTown_JunipersLab, 6 },
-    { MAP_UNOVA_ACCUMULA_TOWN, sBwActors_Unova_AccumulaTown, 31 },
+    { MAP_UNOVA_ACCUMULA_TOWN, sBwActors_Unova_AccumulaTown, 33 },
     { MAP_UNOVA_ACCUMULA_TOWN_Z398, sBwActors_Unova_AccumulaTown_Z398, 10 },
     { MAP_UNOVA_ACCUMULA_TOWN_Z399, sBwActors_Unova_AccumulaTown_Z399, 3 },
     { MAP_UNOVA_ACCUMULA_TOWN_Z400, sBwActors_Unova_AccumulaTown_Z400, 2 },
@@ -6264,7 +6363,7 @@ static const struct BwMapActors sBwMapActors[] =
     { MAP_UNOVA_ACCUMULA_TOWN_Z403, sBwActors_Unova_AccumulaTown_Z403, 3 },
     { MAP_UNOVA_ACCUMULA_TOWN_Z404, sBwActors_Unova_AccumulaTown_Z404, 3 },
     { MAP_UNOVA_ACCUMULA_TOWN_Z405, sBwActors_Unova_AccumulaTown_Z405, 3 },
-    { MAP_UNOVA_LACUNOSA_TOWN, sBwActors_Unova_LacunosaTown, 9 },
+    { MAP_UNOVA_LACUNOSA_TOWN, sBwActors_Unova_LacunosaTown, 10 },
     { MAP_UNOVA_LACUNOSA_TOWN_Z407, sBwActors_Unova_LacunosaTown_Z407, 10 },
     { MAP_UNOVA_LACUNOSA_TOWN_Z408, sBwActors_Unova_LacunosaTown_Z408, 4 },
     { MAP_UNOVA_LACUNOSA_TOWN_Z409, sBwActors_Unova_LacunosaTown_Z409, 2 },

@@ -93,6 +93,8 @@ struct MartInfo
     u8 windowId;
     u8 martType;
     bool8 buyOnly;   // Pokémon World: the buy screen alone (Black's 0x149, src/bw_script.c), no Buy/Sell menu
+    const u16 *prices;     // Pokémon World: the shop's own price per item (Black's BP exchange, Black City's market)
+    bool8 bp;              // Pokémon World: priced in Battle Points (Black's Battle Subway exchange)
 };
 
 struct ShopData
@@ -344,12 +346,63 @@ static const u8 sShopBuyMenuTextColors[][3] =
 
 static const enum Item sShopItemsListDummy[] = { ITEM_NONE };
 
+// Pokémon World: a shop priced in Battle Points (CreateBpMartBuyMenu: Black's Battle Subway exchange).
+// They are the Battle Frontier's own points, gSaveBlock2Ptr->frontier.battlePoints.
+static const u8 sText_Var1BP[] = _("{STR_VAR_1} BP");
+static const u8 sText_Var1AndYouWantedVar2BP[] = _("{STR_VAR_1}? And you wanted {STR_VAR_2}?\nThat will be {STR_VAR_3} BP.");
+static const u8 sText_YouWantedVar1ThatllBeVar2BP[] = _("You wanted {STR_VAR_1}?\nThat'll be {STR_VAR_2} BP. Will that be okay?");
+static const u8 sText_YouDontHaveBP[] = _("You don't have enough BP.{PAUSE_UNTIL_PRESS}");
+
+static u32 BuyMenuPrice(u32 itemId)
+{
+    u32 i;
+    if (sMartInfo.prices == NULL)
+        return GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
+    for (i = 0; i < sMartInfo.itemCount; i++)
+    {
+        if (sMartInfo.itemList[i] == itemId)
+            return sMartInfo.prices[i];
+    }
+    return 0;
+}
+
+static u32 BuyMenuFunds(void)
+{
+    if (sMartInfo.bp)
+        return gSaveBlock2Ptr->frontier.battlePoints;
+    return GetMoney(&gSaveBlock1Ptr->money);
+}
+
+static void BuyMenuSpend(u32 cost)
+{
+    if (sMartInfo.bp)
+        gSaveBlock2Ptr->frontier.battlePoints -= min(cost, gSaveBlock2Ptr->frontier.battlePoints);
+    else
+        RemoveMoney(&gSaveBlock1Ptr->money, cost);
+}
+
+// the money box and the price window: "n BP", right-aligned, in a BP shop
+static void BuyMenuPrintAmount(u8 windowId, u32 amount, u8 speed)
+{
+    if (!sMartInfo.bp)
+    {
+        PrintMoneyAmount(windowId, CalculateMoneyTextHorizontalPosition(amount), 1, amount, speed);
+        return;
+    }
+    ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringExpandPlaceholders(gStringVar4, sText_Var1BP);
+    AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4,
+        GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, GetWindowAttribute(windowId, WINDOW_WIDTH) * 8), 1, speed, NULL);
+}
+
 static u8 CreateShopMenu(u8 martType)
 {
     int numMenuItems;
 
     LockPlayerFieldControls();
     sMartInfo.martType = martType;
+    sMartInfo.prices = NULL;
+    sMartInfo.bp = FALSE;
 
     if (martType == MART_TYPE_NORMAL)
     {
@@ -655,7 +708,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         {
             ConvertIntToDecimalStringN(
                 gStringVar1,
-                GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT),
+                BuyMenuPrice(itemId),
                 STR_CONV_MODE_LEFT_ALIGN,
                 6);
         }
@@ -671,7 +724,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
             StringCopy(gStringVar4, gText_SoldOut);
         else
-            StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
+            StringExpandPlaceholders(gStringVar4, sMartInfo.bp ? sText_Var1BP : gText_PokedollarVar1);
         x = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 120);
         AddTextPrinterParameterized4(windowId, FONT_NARROW, x, y, 0, 0, sShopBuyMenuTextColors[COLORID_ITEM_LIST], TEXT_SKIP_DRAW, gStringVar4);
     }
@@ -801,8 +854,10 @@ static void BuyMenuDrawGraphics(void)
 {
     BuyMenuDrawMapGraphics();
     BuyMenuCopyMenuBgToBg1TilemapBuffer();
-    AddMoneyLabelObject(19, 11);
-    PrintMoneyAmountInMoneyBoxWithBorder(WIN_MONEY, 1, 13, GetMoney(&gSaveBlock1Ptr->money));
+    if (!sMartInfo.bp)
+        AddMoneyLabelObject(19, 11);
+    DrawStdFrameWithCustomTileAndPalette(WIN_MONEY, FALSE, 1, 13);
+    BuyMenuPrintAmount(WIN_MONEY, BuyMenuFunds(), 0);
     ScheduleBgCopyTilemapToVram(0);
     ScheduleBgCopyTilemapToVram(1);
     ScheduleBgCopyTilemapToVram(2);
@@ -1028,15 +1083,15 @@ static void Task_BuyMenu(u8 taskId)
             BuyMenuPrintCursor(tListTaskId, COLORID_GRAY_CURSOR);
 
             if (sMartInfo.martType == MART_TYPE_NORMAL)
-                sShopData->totalCost = (GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
+                sShopData->totalCost = BuyMenuPrice(itemId);
             else
                 sShopData->totalCost = gDecorations[itemId].price;
 
             if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
                 BuyMenuDisplayMessage(taskId, gText_ThatItemIsSoldOut, BuyMenuReturnToItemList);
-            else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData->totalCost))
+            else if (BuyMenuFunds() < sShopData->totalCost)
             {
-                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);
+                BuyMenuDisplayMessage(taskId, sMartInfo.bp ? sText_YouDontHaveBP : gText_YouDontHaveMoney, BuyMenuReturnToItemList);
             }
             else
             {
@@ -1046,9 +1101,9 @@ static void Task_BuyMenu(u8 taskId)
                     if (GetItemImportance(itemId))
                     {
                         ConvertIntToDecimalStringN(gStringVar2, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, 6);
-                        StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
+                        StringExpandPlaceholders(gStringVar4, sMartInfo.bp ? sText_YouWantedVar1ThatllBeVar2BP : gText_YouWantedVar1ThatllBeVar2);
                         tItemCount = 1;
-                        sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+                        sShopData->totalCost = BuyMenuPrice(tItemId) * tItemCount;
                         BuyMenuDisplayMessage(taskId, gStringVar4, BuyMenuConfirmPurchase);
                     }
                     else if (GetItemPocket(itemId) == POCKET_TM_HM)
@@ -1099,7 +1154,7 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     if (sShopData->totalCost == 0)
         maxQuantity = MAX_BAG_ITEM_CAPACITY;
     else
-        maxQuantity = GetMoney(&gSaveBlock1Ptr->money) / sShopData->totalCost;
+        maxQuantity = BuyMenuFunds() / sShopData->totalCost;
 
     if (maxQuantity > MAX_BAG_ITEM_CAPACITY)
         sShopData->maxQuantity = MAX_BAG_ITEM_CAPACITY;
@@ -1115,7 +1170,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
     {
-        sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+        sShopData->totalCost = BuyMenuPrice(tItemId) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);
     }
     else
@@ -1131,7 +1186,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
             CopyItemName(tItemId, gStringVar1);
             ConvertIntToDecimalStringN(gStringVar2, tItemCount, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
             ConvertIntToDecimalStringN(gStringVar3, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
-            BuyMenuDisplayMessage(taskId, gText_Var1AndYouWantedVar2, BuyMenuConfirmPurchase);
+            BuyMenuDisplayMessage(taskId, sMartInfo.bp ? sText_Var1AndYouWantedVar2BP : gText_Var1AndYouWantedVar2, BuyMenuConfirmPurchase);
         }
         else if (JOY_NEW(B_BUTTON))
         {
@@ -1188,9 +1243,10 @@ static void BuyMenuTryMakePurchase(u8 taskId)
 static void BuyMenuSubtractMoney(u8 taskId)
 {
     IncrementGameStat(GAME_STAT_SHOPPED);
-    RemoveMoney(&gSaveBlock1Ptr->money, sShopData->totalCost);
+    BuyMenuSpend(sShopData->totalCost);
     PlaySE(SE_SHOP);
-    PrintMoneyAmountInMoneyBox(WIN_MONEY, GetMoney(&gSaveBlock1Ptr->money), 0);
+    FillWindowPixelBuffer(WIN_MONEY, PIXEL_FILL(1));
+    BuyMenuPrintAmount(WIN_MONEY, BuyMenuFunds(), 0);
 
     if (sMartInfo.martType == MART_TYPE_NORMAL)
         gTasks[taskId].func = Task_ReturnToItemListAfterItemPurchase;
@@ -1260,7 +1316,7 @@ static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     FillWindowPixelBuffer(WIN_QUANTITY_PRICE, PIXEL_FILL(1));
-    PrintMoneyAmount(WIN_QUANTITY_PRICE, CalculateMoneyTextHorizontalPosition(sShopData->totalCost), 1, sShopData->totalCost, TEXT_SKIP_DRAW);
+    BuyMenuPrintAmount(WIN_QUANTITY_PRICE, sShopData->totalCost, TEXT_SKIP_DRAW);
     ConvertIntToDecimalStringN(gStringVar1, tItemCount, STR_CONV_MODE_LEADING_ZEROS, MAX_ITEM_DIGITS);
     StringExpandPlaceholders(gStringVar4, gText_xVar1);
     BuyMenuPrint(WIN_QUANTITY_PRICE, gStringVar4, 0, 1, 0, COLORID_NORMAL);
@@ -1277,7 +1333,8 @@ static void Task_ExitBuyMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        RemoveMoneyLabelObject();
+        if (!sMartInfo.bp)
+            RemoveMoneyLabelObject();
         BuyMenuFreeMemory();
         SetMainCallback2(CB2_ReturnToField);
         DestroyTask(taskId);
@@ -1330,6 +1387,8 @@ void CreatePokemartBuyMenu(const u16 *itemsForSale, void (*callback)(void))
     LockPlayerFieldControls();
     sMartInfo.martType = MART_TYPE_NORMAL;
     sMartInfo.buyOnly = TRUE;
+    sMartInfo.prices = NULL;
+    sMartInfo.bp = FALSE;
     SetShopItemsForSale(itemsForSale);
     ClearItemPurchases();
     SetShopMenuCallback(callback);
@@ -1337,6 +1396,15 @@ void CreatePokemartBuyMenu(const u16 *itemsForSale, void (*callback)(void))
     gTasks[taskId].data[8] = (u32)CB2_InitBuyMenu >> 16;   // tCallbackHi / tCallbackLo
     gTasks[taskId].data[9] = (u32)CB2_InitBuyMenu;
     FadeScreen(FADE_TO_BLACK, 0);
+}
+
+// Pokémon World: the buy screen with the shop's own prices, prices[i] for itemsForSale[i], in money or
+// (bp) in Battle Points
+void CreatePricedMartBuyMenu(const u16 *itemsForSale, const u16 *prices, bool32 bp, void (*callback)(void))
+{
+    CreatePokemartBuyMenu(itemsForSale, callback);
+    sMartInfo.prices = prices;
+    sMartInfo.bp = bp;
 }
 
 void CreatePokemartMenu(const u16 *itemsForSale)

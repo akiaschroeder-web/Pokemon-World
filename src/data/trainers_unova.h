@@ -25456,7 +25456,7 @@
 #line 9161
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS,
 #line 9162
-        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+        .battleType = TRAINER_BATTLE_TYPE_TRIPLES,
 #line 9163
         .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
 #line 0
@@ -26214,7 +26214,7 @@
 #line 9429
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_ELITE_FOUR,
 #line 9430
-        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+        .battleType = TRAINER_BATTLE_TYPE_TRIPLES,
 #line 9431
         .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
 #line 0
@@ -31331,7 +31331,7 @@
 #line 11315
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
 #line 11316
-        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+        .battleType = TRAINER_BATTLE_TYPE_TRIPLES,
 #line 11317
         .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
 #line 0
@@ -31451,7 +31451,7 @@
 #line 11357
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS,
 #line 11358
-        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+        .battleType = TRAINER_BATTLE_TYPE_TRIPLES,
 #line 11359
         .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
 #line 0
@@ -31571,7 +31571,7 @@
 #line 11399
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS,
 #line 11400
-        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+        .battleType = TRAINER_BATTLE_TYPE_TRIPLES,
 #line 11401
         .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
 #line 0
@@ -31691,7 +31691,7 @@
 #line 11441
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS,
 #line 11442
-        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+        .battleType = TRAINER_BATTLE_TYPE_TRIPLES,
 #line 11443
         .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
 #line 0
@@ -31957,7 +31957,7 @@
 #line 11536
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_INTENSE,
 #line 11537
-        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+        .battleType = TRAINER_BATTLE_TYPE_TRIPLES,
 #line 11538
         .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
 #line 0

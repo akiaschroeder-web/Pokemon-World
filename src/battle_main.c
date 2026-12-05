@@ -5492,9 +5492,13 @@ static void ReturnFromBattleToOverworld(void)
     gMain.inBattle = FALSE;
     gMain.callback1 = gPreBattleCallback1;
 
+    // Pokémon World: Black's roamers after a wild battle (src/roamer.c)
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_ROAMER)))
+        UnovaRoamerBattleEnded(FALSE, gBattleOutcome);
     if (gBattleTypeFlags & BATTLE_TYPE_ROAMER)
     {
         UpdateRoamerHPStatus(&gParties[B_TRAINER_OPPONENT_A][0]);
+        UnovaRoamerBattleEnded(TRUE, gBattleOutcome);
         ZeroEnemyPartyMons();
 
 #ifndef BUGFIX

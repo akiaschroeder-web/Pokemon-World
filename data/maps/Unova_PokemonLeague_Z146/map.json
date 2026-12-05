@@ -80,7 +80,29 @@
       "flag": "0x2291"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z136",
+      "dest_warp_id": "12"
+    },
+    {
+      "x": 7,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z136",
+      "dest_warp_id": "12"
+    },
+    {
+      "x": 8,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z136",
+      "dest_warp_id": "12"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

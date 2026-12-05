@@ -236,7 +236,15 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 61,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_NIMBASA_CITY_Z79",
+      "dest_warp_id": "3"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

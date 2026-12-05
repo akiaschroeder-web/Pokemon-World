@@ -123,6 +123,14 @@ Unova_AccumulaTown_EventScript_Npc28::
 	bwscript 397, 15
 	end
 
+Unova_AccumulaTown_EventScript_Npc29::
+	bwscript 397, 2000
+	end
+
+Unova_AccumulaTown_EventScript_Npc30::
+	bwscript 397, 2000
+	end
+
 Unova_AccumulaTown_EventScript_Npc31::
 	bwscript 397, 2000
 	end

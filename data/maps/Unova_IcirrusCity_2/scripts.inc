@@ -8,6 +8,14 @@ Unova_IcirrusCity_2_OnFrameTable:
 	map_script_2 0x4A97, 3, Unova_IcirrusCity_2_OnFrame_2
 	.2byte 0
 
+Unova_IcirrusCity_2_EventScript_Npc16::
+	bwscript 113, 2000
+	end
+
+Unova_IcirrusCity_2_EventScript_Npc17::
+	bwscript 113, 2000
+	end
+
 Unova_IcirrusCity_2_EventScript_Npc18::
 	bwscript 113, 15
 	end

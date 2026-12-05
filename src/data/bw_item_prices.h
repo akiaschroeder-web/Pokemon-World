@@ -123,6 +123,18 @@ static u32 BwItemPrice(enum Item item, u32 ours)
     case ITEM_SWEET_HEART: return 100;
     case ITEM_ADAMANT_ORB: return 10000;
     case ITEM_LUSTROUS_ORB: return 10000;
+    case ITEM_GREET_MAIL: return 50;
+    case ITEM_FAVORED_MAIL: return 50;
+    case ITEM_RSVP_MAIL: return 50;
+    case ITEM_THANKS_MAIL: return 50;
+    case ITEM_INQUIRY_MAIL: return 50;
+    case ITEM_LIKE_MAIL: return 50;
+    case ITEM_REPLY_MAIL: return 50;
+    case ITEM_BRIDGEMAIL_S: return 50;
+    case ITEM_BRIDGEMAIL_D: return 50;
+    case ITEM_BRIDGEMAIL_T: return 50;
+    case ITEM_BRIDGEMAIL_V: return 50;
+    case ITEM_BRIDGEMAIL_M: return 50;
     case ITEM_CHERI_BERRY: return 20;
     case ITEM_CHESTO_BERRY: return 20;
     case ITEM_PECHA_BERRY: return 20;
@@ -453,6 +465,7 @@ static u32 BwItemPrice(enum Item item, u32 ours)
     case ITEM_PARK_BALL: return 0;
     case ITEM_TIDAL_BELL: return 0;
     case ITEM_RAGECANDYBAR: return 300;
+    case ITEM_LOCK_CAPSULE: return 0;
     case ITEM_RED_ORB: return 0;
     case ITEM_BLUE_ORB: return 0;
     case ITEM_PRISM_SCALE: return 500;

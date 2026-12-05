@@ -19354,8 +19354,8 @@
     {
       "id": "LAYOUT_UNOVA_POKEMON_LEAGUE_Z136",
       "name": "Unova_PokemonLeague_Z136_Layout",
-      "width": 32,
-      "height": 32,
+      "width": 64,
+      "height": 64,
       "primary_tileset": "gTileset_Unova3D",
       "secondary_tileset": "gTileset_Unova3D_2",
       "border_filepath": "data/layouts/Unova_PokemonLeague_Z136/border.bin",

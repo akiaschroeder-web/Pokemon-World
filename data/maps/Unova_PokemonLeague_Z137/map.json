@@ -16,6 +16,13 @@
   "object_events": [],
   "warp_events": [
     {
+      "x": 30,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z137",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 19,
       "y": 42,
       "elevation": 0,

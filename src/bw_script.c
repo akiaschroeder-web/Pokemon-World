@@ -61,6 +61,7 @@
 #include "malloc.h"
 #include "fieldmap.h"
 #include "field_move.h"
+#include "roamer.h"
 #include "follower_npc.h"
 #include "money.h"
 #include "pokemon_world.h"
@@ -1353,7 +1354,19 @@ static u8 *DefeatText(u16 tr)
 
 // BW's Poké Mart: the counter's list grows with your badges (BW's "primary" lists), the other
 // clerks have fixed lists. sBwShops / sBwShopOffsets come from overlay 21 (bw/vmdata.py).
-static u16 sBwShopItems[24];
+static u16 sBwShopItems[40];
+static u16 sBwShopPrices[40];
+
+static bool32 OpenShopMenu(u32 n, bool32 priced, bool32 bp);
+
+// Black City's resident in slot i (0-9): its type (a/1/5/4 file), or 0xFF for none. Black keeps 10
+// records of 24 bytes (byte 0 low nibble: in use, byte 9: type) filled by Entralink visitors moving in;
+// ours has no Entralink, so no residents
+static u32 BwCityResident(u32 i)
+{
+    (void)i;
+    return 0xFF;
+}
 
 static bool32 OpenShop(u16 shop)
 {
@@ -1370,11 +1383,43 @@ static bool32 OpenShop(u16 shop)
     {
         shop += 6;
     }
+    else if (shop == 253 || shop == 254)
+    {
+        // the Battle Subway's BP exchange (0x021de164 lists): priced in the Battle Frontier's BP
+        shop -= 253;
+        start = sBwBpShopOffsets[shop];
+        n = min(sBwBpShopOffsets[shop + 1] - start, ARRAY_COUNT(sBwShopItems) - 1);
+        for (i = 0; i < n; i++)
+        {
+            sBwShopItems[i] = sBwBpShops[start + i];
+            sBwShopPrices[i] = sBwBpPrices[start + i];
+        }
+        sBwShopItems[n] = ITEM_NONE;
+        return OpenShopMenu(n, TRUE, TRUE);
+    }
+    else if (shop >= 247 && shop <= 251)
+    {
+        // Black City's market (overlay 20 0x02186670): stall k (shop 247 + k) sells what residents 2k and
+        // 2k + 1 brought, each one item at its own price (a/1/5/4 file = the resident's type: u16 +40
+        // item, +42 price; sBwResidentGoods, bw/vmdata.py). Black's residents are Entralink visitors who
+        // moved in (overlay 20 0x0218739c -> 0x02161f90); ours has no Entralink yet, so BwCityResident
+        // finds none and the stall has nothing (Black: an empty stall).
+        shop -= 247;
+        n = 0;
+        for (i = shop * 2; i < shop * 2 + 2; i++)
+        {
+            u32 type = BwCityResident(i);
+            if (type < ARRAY_COUNT(sBwResidentGoods) && sBwResidentGoods[type][0] != ITEM_NONE)
+            {
+                sBwShopItems[n] = sBwResidentGoods[type][0];
+                sBwShopPrices[n++] = sBwResidentGoods[type][1];
+            }
+        }
+        sBwShopItems[n] = ITEM_NONE;
+        return OpenShopMenu(n, TRUE, FALSE);
+    }
     else
     {
-        // 247-251: Black City's market (overlay 20 0x02186670: stock from its residents' save records);
-        // 253 / 254: the Battle Subway's BP exchange (0x021de164 lists, priced in BP). Not converted:
-        // no shop opens and the script goes on.
         return FALSE;
     }
     start = sBwShopOffsets[shop];
@@ -1382,6 +1427,11 @@ static bool32 OpenShop(u16 shop)
     for (i = 0; i < n; i++)
         sBwShopItems[i] = sBwShops[start + i];
     sBwShopItems[n] = ITEM_NONE;
+    return OpenShopMenu(n, FALSE, FALSE);
+}
+
+static bool32 OpenShopMenu(u32 n, bool32 priced, bool32 bp)
+{
     if (n == 0)
         return FALSE;
     if (sVm.messageOpen)
@@ -1391,7 +1441,10 @@ static bool32 OpenShop(u16 shop)
     }
     // only the buy screen: Black's clerk script (global 10110) has already shown its own
     // Buy / Sell / No thanks menu
-    CreatePokemartBuyMenu(sBwShopItems, ScriptContext_Enable);
+    if (priced)
+        CreatePricedMartBuyMenu(sBwShopItems, sBwShopPrices, bp, ScriptContext_Enable);
+    else
+        CreatePokemartBuyMenu(sBwShopItems, ScriptContext_Enable);
     ScriptContext_Stop();               // the buy screen re-enables the script when it closes
     return TRUE;
 }
@@ -3302,18 +3355,9 @@ again:
         // --- clock (BW: day parts 0 morning, 1 day, 2 evening, 3 night, 4 late night)
         case 0xCF: BwVarSet(Read16(), GetDayOfWeek()); break;
         case 0xD2: BwVarSet(Read16(), (GetMonth() - MONTH_JAN) % 4); break;
-        case 0xCD: // RTCGetDayPart (Black 0x0215ab18 -> 0x021690b4): the byte table 0x0209df24 [season][hour]
-        {
-            static const u8 sBwDayParts[4][24] = {
-                {4,4,4,4,4,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,3,3,3},
-                {4,4,4,4,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,2,2,3,3,3},
-                {4,4,4,4,4,4,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,3,3,3},
-                {4,4,4,4,4,4,4,0,0,0,0,1,1,1,1,1,1,2,2,3,3,3,3,3},
-            };
-            RtcCalcLocalTime();
-            BwVarSet(Read16(), sBwDayParts[(GetMonth() - MONTH_JAN) % 4][gLocalTime.hours % 24]);
+        case 0xCD: // RTCGetDayPart (Black 0x0215ab18 -> 0x021690b4): BwScript_DayPart
+            BwVarSet(Read16(), BwScript_DayPart());
             break;
-        }
         case 0xCE: // CMD_CE (Black 0x0215aaf4 -> 0x0216f830): a count of 5 tests, +1 if flag 0x960 is set
             // unverified: the other 4 tests (0x0200d298, records 7/8, 0x0200a73c, two counters >= 30) not read
             BwVarSet(Read16(), BwFlagGet(0x960) ? 1 : 0);
@@ -4882,13 +4926,29 @@ static const u8 sBwWeatherToOurs[] =
     // 10, 11, 13, 14: the Entralink copies of the towns (0x0202c8b8), not converted
 };
 
+// Black's day part now (0 morning, 1 day, 2 evening, 3 night, 4 late night): the byte table 0x0209df24
+// [season][hour] (0x021690b4)
+u8 BwScript_DayPart(void)
+{
+    static const u8 sBwDayParts[4][24] = {
+        {4,4,4,4,4,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,3,3,3},
+        {4,4,4,4,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,2,2,3,3,3},
+        {4,4,4,4,4,4,0,0,0,0,1,1,1,1,1,1,1,2,2,2,3,3,3,3},
+        {4,4,4,4,4,4,4,0,0,0,0,1,1,1,1,1,1,2,2,3,3,3,3,3},
+    };
+    RtcCalcLocalTime();
+    return sBwDayParts[(GetMonth() - MONTH_JAN) % 4][gLocalTime.hours % 24];
+}
+
 // Black's field weather for the zone you are in (0x0202c794), as far as it is converted:
 // 0x0202c934: Route 7 (zone 337) with flag 0x96F set: 7 in Black;
 // 0x021647e8: the zone's day in the calendar (a/0/9/7) when it has one (Black uses it while the saved
 // season, 0x02012984, is the current one, 0x0202e888 - ours is always the current one);
 // else the zone header's weather (the map's own, in map.json). -1: not a Unova map or no calendar.
-// Not converted: the roamers' storms (0x0215e6a8), the Entralink towns (0x0202c8b8) and the clear day
-// of Routes 14 / 15 (0x0202c970: zones 374 / 378 when today matches a saved date).
+// First (Black's order): the roamers' storms (0x0215e6a8: src/roamer.c UnovaRoamerWeather). Not converted:
+// the Entralink towns (0x0202c8b8). Routes 14 / 15 (zones 374 / 378) are clear on the DS owner's
+// birthday (0x0202c970: today against OS_GetOwnerInfo's birthday, 0x0202eb60): ours has no owner
+// birthday (as TrainerCardGetBirthDate, 0xD4), so that day never comes.
 s32 BwScript_ZoneWeather(void)
 {
     static const u8 sMonthDays[] = {0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};   // 0x02171c20
@@ -4896,6 +4956,9 @@ s32 BwScript_ZoneWeather(void)
     u32 i, day, month;
     if (zone == 0xFFFF)
         return -1;
+    i = UnovaRoamerWeather(zone);
+    if (i != (u32)-1)
+        return sBwWeatherToOurs[i];
     if (zone == 337 && BwFlagGet(0x96F))
         return sBwWeatherToOurs[7];
     for (i = 0; i < ARRAY_COUNT(sBwWeatherZones); i++)

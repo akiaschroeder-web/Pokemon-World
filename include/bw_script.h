@@ -17,6 +17,8 @@ extern bool8 gBwRefTrace;           // the harness: log every command for compar
 u16 BwSeasonMusic(u16 song);                       // a Unova song -> this season's version                    // before a map's transition scripts
 bool32 BwFlagGet(u16 flag);
 // for Black's rails (src/bw_rail.c)
+u8 BwScript_DayPart(void);                         // Black's day part: 0 morning .. 4 late night
+void BwScript_SetRoamerStatus(u8 idx, u8 status);   // Black's roamer status byte (0x0200d470)
 u16 BwScript_CurrentZone(void);                    // 0xFFFF: not a Unova map
 void BwScript_ZoneOrigin(s16 *x, s16 *y);          // the map's tile (0, 0) in Black's matrix tiles
 u8 BwScript_LocalIdOfActor(u16 actor);             // our local id of Black's actor (0: none)

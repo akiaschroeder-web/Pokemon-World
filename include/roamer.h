@@ -14,6 +14,9 @@ void UpdateRoamerHPStatus(struct Pokemon *mon);
 void SetRoamerInactive(u32 roamerIndex);
 void GetRoamerLocation(u32 roamerIndex, u8 *mapGroup, u8 *mapNum);
 bool8 TryAddRoamer(enum Species species, u8 level);
+void UnovaRoamerStart(u8 bwIndex);                        // Pokémon World: Black's roamers
+s32 UnovaRoamerWeather(u16 zone);
+void UnovaRoamerBattleEnded(bool32 roamerBattle, u32 outcome);
 void MoveAllRoamersToOtherLocationSets(void);
 void MoveAllRoamers(void);
 

@@ -43,6 +43,10 @@ Unova_LacunosaTown_EventScript_Npc8::
 	bwscript 406, 10
 	end
 
+Unova_LacunosaTown_EventScript_Npc9::
+	bwscript 406, 2000
+	end
+
 Unova_LacunosaTown_EventScript_Sign0::
 	bwscript 406, 1
 	end

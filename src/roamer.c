@@ -4,6 +4,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "roamer.h"
+#include "bw_script.h"
 
 // Despite having a variable to track it, the roamer is
 // hard-coded to only ever be in map group 0
@@ -124,8 +125,115 @@ static void CreateInitialRoamerMon(u8 index, enum Species species, u8 level)
     ROAMER(index)->tough = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_TOUGH);
     ROAMER(index)->shiny = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY);
     ROAMER(index)->active = TRUE;
+    memset(ROAMER(index)->filler, 0, sizeof(ROAMER(index)->filler));   // Pokémon World: not Unova's (UNOVA_ROAMER)
     sRoamerLocation[index][MAP_GRP] = ROAMER_MAP_GROUP;
     sRoamerLocation[index][MAP_NUM] = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
+}
+
+// --- Pokémon World: Pokémon Black's roamers (Thundurus, roamer 0; Tornadus, roamer 1), on this
+// module's records, battles and encounters (TryStartRoamerEncounter). Black decides where they are
+// (overlay 10, 0x0215e2a0..0x0215e804): the record's spare bytes keep Black's roamer index + 1 and its
+// location (0-15 a route of sUnovaRoamZones, 16 nowhere), saved with it.
+#define UNOVA_ROAMER(i)     (ROAMER(i)->filler[0])   // 1 + Black's roamer index; 0: not one of Black's
+#define UNOVA_ROAMER_LOC(i) (ROAMER(i)->filler[1])
+#define UNOVA_LOC_NONE      16
+
+// 0x021711c6: location -> zone (Routes 1-18's zones)
+static const u16 sUnovaRoamZones[] = {319, 321, 326, 329, 331, 337, 345, 348, 355, 365, 368, 370, 374, 378, 383, 387};
+// 0x021711a8: per day part (Black's 0 morning .. 4 late night) the locations it can go to
+static const u8 sUnovaRoamSets[5][4] = {{0, 1, 15, 0xFF}, {2, 3, 14, 0xFF}, {4, 5, 6, 0xFF}, {7, 8, 9, 0xFF},
+                                        {10, 11, 12, 13}};
+
+// 0x0215e740: 20% of the time a roamer that is somewhere goes nowhere; else it goes to one of the
+// day part's locations that isn't where it is nor `avoid` (Black's start: 5, Route 7)
+static void UnovaRoamerMove(u32 i, u8 avoid)
+{
+    u8 cur = UNOVA_ROAMER_LOC(i), pick[4], n = 0;
+    const u8 *set = sUnovaRoamSets[min(BwScript_DayPart(), 4)];
+    u32 k;
+    if (cur != UNOVA_LOC_NONE && Random() % 100 < 20)
+    {
+        UNOVA_ROAMER_LOC(i) = UNOVA_LOC_NONE;
+        return;
+    }
+    for (k = 0; k < 4 && set[k] != 0xFF; k++)
+    {
+        if (set[k] != cur && set[k] != avoid)
+            pick[n++] = set[k];
+    }
+    if (n)
+        UNOVA_ROAMER_LOC(i) = pick[Random() % n];
+}
+
+// 0x0215e364: every active roamer of Black's moves (on entering another zone, 0x021643e8; after a
+// battle with one that ends with it still free, and 30% of the time after another wild battle)
+static void UnovaRoamersMoveAll(void)
+{
+    u32 i;
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        if (ROAMER(i)->active && UNOVA_ROAMER(i))
+            UnovaRoamerMove(i, 0xFF);
+    }
+}
+
+// script command 0x1BC (0x0215e440): roamer bwIndex starts, Lv. 40, and moves away from Route 7
+void UnovaRoamerStart(u8 bwIndex)
+{
+    u32 i;
+    u16 species = bwIndex == 0 ? SPECIES_THUNDURUS : SPECIES_TORNADUS;   // 0x282 / 0x281
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        if (ROAMER(i)->active && UNOVA_ROAMER(i) == bwIndex + 1)
+            return;
+    }
+    if (!TryAddRoamer(species, 40))
+        return;
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        if (ROAMER(i)->active && ROAMER(i)->species == species && !UNOVA_ROAMER(i))
+        {
+            UNOVA_ROAMER(i) = bwIndex + 1;
+            UNOVA_ROAMER_LOC(i) = UNOVA_LOC_NONE;
+            UnovaRoamerMove(i, 5);
+            return;
+        }
+    }
+}
+
+// 0x0215e6a8: the zone of roamer 0 has Black's weather 6, of roamer 1 weather 7; -1 none here
+s32 UnovaRoamerWeather(u16 zone)
+{
+    u32 b, i;
+    for (b = 0; b < 2; b++)
+    {
+        for (i = 0; i < ROAMER_COUNT; i++)
+        {
+            if (ROAMER(i)->active && UNOVA_ROAMER(i) == b + 1 && UNOVA_ROAMER_LOC(i) < UNOVA_LOC_NONE
+             && sUnovaRoamZones[UNOVA_ROAMER_LOC(i)] == zone)
+                return 6 + b;
+        }
+    }
+    return -1;
+}
+
+// battle_main.c, as Black's 0x0215e5b0 after a wild battle: a roamer of Black's caught ends with status 3,
+// one whose HP reached 0 with status 2 (it goes nowhere, 0x0200d470); other wild battles move them 30%
+// of the time
+void UnovaRoamerBattleEnded(bool32 roamerBattle, u32 outcome)
+{
+    u32 i = gEncounteredRoamerIndex;
+    if (roamerBattle && i < ROAMER_COUNT && UNOVA_ROAMER(i))
+    {
+        if (outcome == B_OUTCOME_CAUGHT || ROAMER(i)->hp == 0)
+        {
+            BwScript_SetRoamerStatus(UNOVA_ROAMER(i) - 1, outcome == B_OUTCOME_CAUGHT ? 3 : 2);
+            UNOVA_ROAMER_LOC(i) = UNOVA_LOC_NONE;
+        }
+        return;
+    }
+    if (!roamerBattle && BwScript_CurrentZone() != 0xFFFF && Random() % 100 < 30)
+        UnovaRoamersMoveAll();
 }
 
 static u8 GetFirstInactiveRoamerIndex(void)
@@ -193,6 +301,12 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 
     if (!ROAMER(roamerIndex)->active)
         return;
+    if (UNOVA_ROAMER(roamerIndex))
+    {
+        // Pokémon World: after a battle it got away from, Black moves all its roamers (0x0215e6a0)
+        UnovaRoamersMoveAll();
+        return;
+    }
 
     sRoamerLocation[roamerIndex][MAP_GRP] = ROAMER_MAP_GROUP;
 
@@ -213,6 +327,14 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 void RoamerMove(u32 roamerIndex)
 {
     u8 locSet = 0;
+
+    if (UNOVA_ROAMER(roamerIndex))
+    {
+        // Pokémon World: Black's move on entering another map (its zone change, 0x021643e8)
+        if (ROAMER(roamerIndex)->active)
+            UnovaRoamerMove(roamerIndex, 0xFF);
+        return;
+    }
 
     if ((Random() % 16) == 0)
     {
@@ -247,6 +369,9 @@ void RoamerMove(u32 roamerIndex)
 
 bool8 IsRoamerAt(u32 roamerIndex, u8 mapGroup, u8 mapNum)
 {
+    if (UNOVA_ROAMER(roamerIndex))   // Pokémon World: Black's roamers are in a zone of Unova
+        return ROAMER(roamerIndex)->active && UNOVA_ROAMER_LOC(roamerIndex) < UNOVA_LOC_NONE
+            && sUnovaRoamZones[UNOVA_ROAMER_LOC(roamerIndex)] == BwScript_CurrentZone();
     if (ROAMER(roamerIndex)->active && mapGroup == sRoamerLocation[roamerIndex][MAP_GRP] && mapNum == sRoamerLocation[roamerIndex][MAP_NUM])
         return TRUE;
     else

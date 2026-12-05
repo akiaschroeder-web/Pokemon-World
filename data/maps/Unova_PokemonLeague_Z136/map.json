@@ -13,8 +13,196 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
-  "warp_events": [],
-  "coord_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ32",
+      "x": 29,
+      "y": 48,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ32",
+      "x": 23,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Npc1",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 28,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 29,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 30,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 31,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 32,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 33,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 34,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 35,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 36,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_VICTORY_ROAD_Z214",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 31,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z137",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 32,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z137",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 33,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z137",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z146",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z146",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA_POKEMON_LEAGUE_Z146",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 48,
+      "elevation": 0,
+      "var": "0x4AA1",
+      "var_value": "0",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 48,
+      "elevation": 0,
+      "var": "0x4AA1",
+      "var_value": "0",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 48,
+      "elevation": 0,
+      "var": "0x4AA1",
+      "var_value": "0",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 48,
+      "elevation": 0,
+      "var": "0x4A0A",
+      "var_value": "111",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 48,
+      "elevation": 0,
+      "var": "0x4A0A",
+      "var_value": "111",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 48,
+      "elevation": 0,
+      "var": "0x4A0A",
+      "var_value": "111",
+      "script": "Unova_PokemonLeague_Z136_EventScript_Trigger1"
+    }
+  ],
   "bg_events": []
 }

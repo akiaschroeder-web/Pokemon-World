@@ -388,12 +388,13 @@ def check_zone(ctx, z):
             if where is None:
                 # in a neighbour zone's cells: Black makes a zone's actors wherever they stand
                 # (0x0216ceac) and deletes them on walking into the next zone (0x0216df1c); ours
-                # stands off its own map's edge (up to 6 tiles: our grid's MAP_OFFSET border)
+                # stands off its own (nearest) map's edge, where it is
                 tx, ty = u16(r, 0x1C), u16(r, 0x1E)
-                for m, x, y, w, h in ctx.maps_of.get(z.id, []):
-                    if max(x - tx, 0, tx - (x + w - 1), y - ty, ty - (y + h - 1)) <= 6:
-                        where = (m, tx - x, ty - y)
-                        break
+                if ctx.find_map(z.id, tx, ty, matrix_wide=True):
+                    cands = [(max(x - tx, 0, tx - (x + w - 1), y - ty, ty - (y + h - 1)), m, tx - x, ty - y)
+                             for m, x, y, w, h in ctx.maps_of.get(z.id, [])]
+                    if cands:
+                        where = min(cands)[1:]
         if where is None:
             if u32(r, 0x18):
                 why = 'its rail position is outside our maps'
@@ -519,8 +520,9 @@ def check_zone(ctx, z):
             continue
         c.add(item=it)
         c = cat('warps: destination')
-        if tz == 0xFFFF and tiles == []:
-            # a rail warp with no way out (0x021626ec): only arrived at; its event leads to itself
+        if tz == 0xFFFF or tw == 0xFFFF:
+            # no way out (0x021626ec: Black's step checks never take it): only arrived at; its event
+            # leads to itself (rail warps at the rail spot, the others on their first tile)
             c.add(item=it)
             continue
         tzone = ctx.zones[tz] if tz < len(ctx.zones) else None
@@ -929,7 +931,8 @@ def check_global(ctx):
         c = cat('trainers: battle type')
         kind = ('triple' if ours.get('Battle Type') in ('Triple', 'Triples')
                 else 'double' if ours.get('Double Battle') == 'Yes' else 'single')
-        if btype == 0 or (btype == 1 and kind == 'double') or (btype == 2 and kind == 'triple'):
+        # rotation (3): a triple battle on purpose (the expansion has none)
+        if btype == 0 or (btype == 1 and kind == 'double') or (btype in (2, 3) and kind == 'triple'):
             c.add(item=it)
         else:
             c.add(diff={1: 'double', 2: 'triple', 3: 'rotation'}.get(btype, str(btype)) + ' battle in Black; ours: ' + kind, item=it)
@@ -1009,7 +1012,8 @@ def check_global(ctx):
             c.add(miss='no item of ours', item=it)
         elif ours_tm.get(ourc) != bwmove:
             c.add(diff='we have no TM/HM for this move: %s is given, it teaches %s' % (ourc, ours_tm.get(ourc)), item=it)
-        elif ('HM' in ourc) != ('HM' in label):
+        elif ('HM' in ourc) != ('HM' in label) and not (label == 'TM94' and ourc == 'ITEM_HM06'):
+            # (TM94 Rock Smash is the expansion's own HM06, as the owner decided)
             c.add(diff='given as our %s (same move, but ours is an HM)' % ourc, item=it)
         else:
             c.add(item=it)
@@ -1073,10 +1077,29 @@ def check_global(ctx):
         c.add(item='Poké Mart counter')
     c = cat('shops: special shop ids (Black City market 247-251, BP exchange 253-254)')
     for sid in (247, 248, 249, 250, 251):
-        c.add(miss='Black City\'s market (overlay 20 0x02186670, stock from its residents): not converted', item='shop %d' % sid)
-    for sid in (253, 254):
-        c.add(miss='the Battle Subway\'s BP exchange (0x021de164 list %d, prices in BP): not converted' % (sid - 253),
-              item='shop %d' % sid)
+        c.add(miss='Black City\'s market (overlay 20 0x02186670) is converted, but its stock is its residents\' '
+                   'goods, and residents are Entralink visitors who moved in: ours has no Entralink yet', item='shop %d' % sid)
+    # the BP exchange: bw/vmdata.py's sBwBpShops / sBwBpPrices, opened by OpenShop (src/bw_script.c)
+    tables = open('src/data/bw_vm_tables.h', encoding='utf-8').read()
+
+    def arr(name):
+        m = re.search(r'%s\[\] = \{([^}]*)\}' % name, tables)
+        return [x.strip() for x in m.group(1).split(',') if x.strip()] if m else []
+    bp_items, bp_prices, bp_offs = arr('sBwBpShops'), arr('sBwBpPrices'), [int(x) for x in arr('sBwBpShopOffsets')]
+    for n, (o, cnt) in enumerate(vmdata.BP_SHOPS):
+        sid = 253 + n
+        pairs = [(u32(ovl, o + 8 * k), u32(ovl, o + 8 * k + 4)) for k in range(cnt)]
+        want = [(repo.items.get(i), str(p)) for i, p in pairs]
+        got = list(zip(bp_items, bp_prices))[bp_offs[n]:bp_offs[n + 1]] if len(bp_offs) > n + 1 else None
+        it = 'shop %d (%s)' % (sid, ', '.join('%s %d BP' % (item_names[i], p) for i, p in pairs))
+        if any(w is None for w, _ in want):
+            c.add(miss='an item has none of ours', item=it)
+        elif got != want:
+            c.add(diff='stock or prices differ', item=it)
+        elif 'CreatePricedMartBuyMenu' not in vm:
+            c.add(miss='OpenShop does not open it', item=it)
+        else:
+            c.add(item=it)
 
     # weather beyond the zone header (0x0202c794): Black's calendar a/0/9/7 (0x021647e8) and its special cases
     c = cat('weather: Black\'s calendar (a/0/9/7) and special cases')
@@ -1099,9 +1122,21 @@ def check_global(ctx):
     bw = open('src/bw_script.c', encoding='utf-8').read()
     c.add(item='Route 7 (zone 337) with flag 0x96F: weather 7 (0x0202c934)') if 'zone == 337 && BwFlagGet(0x96F)' in bw \
         else c.add(miss='not converted', item='Route 7 (zone 337) with flag 0x96F: weather 7 (0x0202c934)')
-    c.add(miss='the roamers\' storms are not converted (no roaming Tornadus)', item='roamer zone: weather 6 / 7 (0x0215e6a8)')
+    roamer = open('src/roamer.c', encoding='utf-8').read()
+    # Black's roam table (0x021711c6) against src/roamer.c's
+    ov10 = bytes(rom.rom.loadArm9Overlays()[10].data)
+    zones = list(struct.unpack_from('<16H', ov10, 0x021711c6 - 0x02155160))
+    m = re.search(r'sUnovaRoamZones\[\] = \{([^}]*)\}', roamer)
+    ours = [int(x) for x in m.group(1).split(',')] if m else None
+    if ours != zones:
+        c.add(diff='src/roamer.c\'s roam zones %s, Black %s' % (ours, zones), item='roamer zone: weather 6 / 7 (0x0215e6a8)')
+    elif 'UnovaRoamerWeather(zone)' not in bw:
+        c.add(miss='BwScript_ZoneWeather does not ask src/roamer.c', item='roamer zone: weather 6 / 7 (0x0215e6a8)')
+    else:
+        c.add(item='roamer zone: weather 6 / 7 (0x0215e6a8)')
     c.add(miss='the Entralink is not converted', item='Entralink towns, zones 289-316: weather 10 / 11 / 13 / 14 (0x0202c8b8)')
-    c.add(miss='the saved date it compares with (0x0202eb60) not read', item='Routes 14 / 15 (zones 374, 378) clear on one day (0x0202c970)')
+    c.add(diff='clear on the DS owner\'s birthday (0x0202eb60: OS_GetOwnerInfo): ours has no owner birthday, so never',
+          item='Routes 14 / 15 (zones 374, 378) clear on one day (0x0202c970)')
 
     # sprites
     objs = set()

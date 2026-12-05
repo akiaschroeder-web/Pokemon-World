@@ -149,6 +149,21 @@ SIGN_FACING = {0: 'BG_EVENT_PLAYER_FACING_NORTH', 1: 'BG_EVENT_PLAYER_FACING_EAS
                5: 'BG_EVENT_PLAYER_FACING_EAST_OR_WEST', 6: 'BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH'}
 
 
+_SPANS = {}
+
+
+def chunk_span(rom, cid):
+    """How many 32-tile cells a map chunk's tile grid spans each way (1, or 2 for a 64 x 64 chunk)."""
+    if cid not in _SPANS:
+        d = rom.narc('a/0/0/8')[cid]
+        span = 1
+        if d[:2] in (b'WB', b'GC'):
+            _, sec = container(d)
+            span = max(1, u16(sec[1], 0) // 32)
+        _SPANS[cid] = span
+    return _SPANS[cid]
+
+
 class Zone:
     def __init__(self, rom, zid):
         r = rom.narc('a/0/1/2')[0][zid * 0x30:(zid + 1) * 0x30]
@@ -178,6 +193,10 @@ class Zone:
         self.matrix_size = (w, h)
         self.chunks = [(i % w, i // w, cells[i]) for i in range(w * h)
                        if cells[i] >= 0 and (zl is None or zl[i] == zid)]
+        # the matrix cells (32 x 32 tiles each) the chunks cover: a chunk's own tile grid can be larger
+        # (Black centres its model on that grid): chunk 120, the League's outside, is 64 x 64
+        self.cells = [(cx + i, cy + j, cid) for cx, cy, cid in self.chunks
+                      for j in range(chunk_span(rom, cid)) for i in range(chunk_span(rom, cid))]
 
     def texture_set(self, rom, season):
         area = self.area + season if self.seasonal else self.area
@@ -237,7 +256,9 @@ class Converter:
         map_tex = export3d.TextureSet(rom.narc('a/0/1/4')[map_set])
         models, bld_tex, bld_dir = self.buildings(zone)
         writer = export3d.MeshWriter()
-        centre = nitro.trans(CHUNK / 2, 0.0, CHUNK / 2)
+        span = chunk_span(rom, cid)
+        half = CHUNK * span / 2          # Black centres a chunk's model on its tile grid
+        centre = nitro.trans(half, 0.0, half)
         map_meshes = []
         for md in nitro.load_bmd(sec[0]):
             mesh = nitro.run_sbc(md, nitro.Mesh(), centre)
@@ -276,7 +297,7 @@ class Converter:
                 continue
             # placement Z runs north (the opposite way to the map model); checked against the
             # collision grid: with -z every building of Nuvema Town sits on its blocked footprint
-            m = nitro.mul(nitro.trans(CHUNK / 2 + bx, by, CHUNK / 2 - bz), rot_y(yaw))
+            m = nitro.mul(nitro.trans(half + bx, by, half - bz), rot_y(yaw))
             info = headers.get(uid)
             if info and info['door'] >= 0:      # the engine adds the building's door where its header says
                 dx, dy, dz = info['door_pos']
@@ -305,11 +326,23 @@ class Converter:
                 'heights': heights(map_meshes), 'magic': magic.decode('latin1'), 'props': props}
         with open('%s/chunks/%s.json' % (OUT, name), 'w') as f:
             json.dump(info, f, separators=(',', ':'))
+        # a chunk larger than a cell: the model is drawn from its first cell; each other cell gets a
+        # chunk with no model, only its tiles' heights (web3d looks the ground up per cell)
+        for j in range(span):
+            for i in range(span):
+                if i or j:
+                    with open('%s/chunks/%s_%d_%d.bin' % (OUT, name, i, j), 'wb') as f:
+                        f.write(export3d.MeshWriter().data())
+                    with open('%s/chunks/%s_%d_%d.json' % (OUT, name, i, j), 'w') as f:
+                        json.dump({'mapTextures': sets, 'buildingTextures': bld_dir, 'textures': [],
+                                   'heights': heights(map_meshes, i * CHUNK, j * CHUNK),
+                                   'magic': magic.decode('latin1'), 'props': []}, f, separators=(',', ':'))
         return name, tiles
 
 
-def heights(meshes):
-    """Ground height (world units) under each tile's centre: the highest upward surface of the map model."""
+def heights(meshes, ox=0.0, oz=0.0):
+    """Ground height (world units) under each tile's centre: the highest upward surface of the map model
+    (the cell at ox, oz of a larger chunk)."""
     n = 32
     h = [[None] * n for _ in range(n)]
     for mesh in meshes:
@@ -319,9 +352,9 @@ def heights(meshes):
                 if abs(d) < 1e-6:
                     continue      # a wall (vertical in x/z)
                 xs, zs = (a[0], b[0], c[0]), (a[2], b[2], c[2])
-                for tz in range(max(0, int(min(zs) // TILE)), min(n, int(max(zs) // TILE) + 1)):
-                    for tx in range(max(0, int(min(xs) // TILE)), min(n, int(max(xs) // TILE) + 1)):
-                        px, pz = tx * TILE + 8, tz * TILE + 8
+                for tz in range(max(0, int((min(zs) - oz) // TILE)), min(n, int((max(zs) - oz) // TILE) + 1)):
+                    for tx in range(max(0, int((min(xs) - ox) // TILE)), min(n, int((max(xs) - ox) // TILE) + 1)):
+                        px, pz = ox + tx * TILE + 8, oz + tz * TILE + 8
                         l1 = ((b[2] - c[2]) * (px - c[0]) + (c[0] - b[0]) * (pz - c[2])) / d
                         l2 = ((c[2] - a[2]) * (px - c[0]) + (a[0] - c[0]) * (pz - c[2])) / d
                         l3 = 1 - l1 - l2
@@ -565,20 +598,26 @@ def main():
     chunk_tiles = {}
     for z in zones:
         zone_info[z.id] = {'matrix': z.matrix, 'camera': camera(rom, z), 'name': places[z.place] if z.place < len(places) else ''}
-        m = matrices.setdefault(z.matrix, {'width': z.matrix_size[0], 'height': z.matrix_size[1],
-                                           'cells': [None] * (z.matrix_size[0] * z.matrix_size[1])})
+        mw = max([z.matrix_size[0]] + [x + 1 for x, _, _ in z.cells])
+        mh = max([z.matrix_size[1]] + [y + 1 for _, y, _ in z.cells])
+        m = matrices.setdefault(z.matrix, {'width': mw, 'height': mh, 'cells': [None] * (mw * mh)})
         for cx, cy, cid in z.chunks:
             if only is None or z.id in only:
                 name, tiles = conv.chunk(cid, z)
-                m['cells'][cy * m['width'] + cx] = name
             else:
                 _, sec = container(rom.narc('a/0/0/8')[cid])
                 t = sec[1] if rom.narc('a/0/0/8')[cid][:2] in (b'WB', b'GC') else None
-                tiles = [[(u16(t, 4 + 8 * (yy * 32 + xx) + 4), u16(t, 4 + 8 * (yy * 32 + xx) + 6)) for xx in range(32)]
-                         for yy in range(32)] if t else None
+                tw = u16(t, 0) if t else 32
+                tiles = [[(u16(t, 4 + 8 * (yy * tw + xx) + 4), u16(t, 4 + 8 * (yy * tw + xx) + 6)) for xx in range(tw)]
+                         for yy in range(tw)] if t else None
                 name = 'c%da%d' % (cid, z.area)
-                if os.path.exists('%s/chunks/%s.bin' % (OUT, name)):
-                    m['cells'][cy * m['width'] + cx] = name
+                if not os.path.exists('%s/chunks/%s.bin' % (OUT, name)):
+                    name = None
+            if name:
+                span = chunk_span(rom, cid)
+                for j in range(span):
+                    for i in range(span):
+                        m['cells'][(cy + j) * m['width'] + cx + i] = name if not (i or j) else '%s_%d_%d' % (name, i, j)
             chunk_tiles[(z.id, cx, cy)] = tiles
         print('zone %d (%s): %d chunks' % (z.id, zone_info[z.id]['name'], len(z.chunks)), flush=True)
     os.makedirs(OUT + '/matrices', exist_ok=True)
@@ -595,7 +634,7 @@ def main():
     indoor_count = 0
     used_names = set()
     for z in zones:
-        rects = rectangles(z.chunks)
+        rects = rectangles(z.cells)
         base = NAMES.get(z.id)
         place = ident(places[z.place]) if z.place < len(places) and places[z.place] else 'Zone%d' % z.id
         for i, rect in enumerate(rects):
@@ -614,11 +653,12 @@ def main():
                 group = GROUP_INDOORS % (indoor_count // INDOORS_PER_GROUP + 1)
                 indoor_count += 1
             gm = GameMap(z, rect, name, group)
-            for cx, cy, _ in z.chunks:
-                if gm.contains(cx * 32, cy * 32):
-                    t = chunk_tiles[(z.id, cx, cy)]
-                    for yy in range(32):
-                        for xx in range(32):
+            for cx, cy, cid in z.chunks:
+                t = chunk_tiles[(z.id, cx, cy)]
+                n = 32 * chunk_span(rom, cid)
+                for yy in range(n):
+                    for xx in range(n):
+                        if gm.contains(cx * 32 + xx, cy * 32 + yy):
                             lx, ly = gm.local(cx * 32 + xx, cy * 32 + yy)
                             gm.tiles[ly][lx] = t[yy][xx] if t else (0, 0x80)
             maps.append(gm)
@@ -652,6 +692,21 @@ def main():
                         gm.self_warps = set()
                     gm.self_warps.add(len(gm.warps))
                 gm.warps.append((lx, ly, tz, tw))
+                continue
+            if tz == 0xFFFF or tw == 0xFFFF:
+                # Black's field never takes a warp to 0xFFFF (0x021626ec, read by the step checks in
+                # overlay 21 0x0218acf6..0x0218b1cc): it is only a place to arrive (Nimbasa's Gear Station
+                # from the subway lines, Opelucid's gate, the League from Victory Road). An event leading
+                # to itself on its first tile, with no warp behaviour there, which nothing takes
+                gm = next((m for m in by_zone.get(z.id, []) if tiles and m.contains(*tiles[0])), None)
+                if gm:
+                    lx, ly = gm.local(*tiles[0])
+                    gm.bw_warps.setdefault(wi, ((lx, ly), []))[1].append(len(gm.warps))
+                    warp_event.setdefault((z.id, wi), (gm, len(gm.warps)))
+                    if not hasattr(gm, 'self_warps'):
+                        gm.self_warps = set()
+                    gm.self_warps.add(len(gm.warps))
+                    gm.warps.append((lx, ly, tz, tw))
                 continue
             for (tx, ty) in tiles:
                 for gm in by_zone[z.id]:
@@ -985,6 +1040,7 @@ def add_people(rom, zones, by_zone, people):
     cleared = scripts.flags_cleared(rom)
     rail_of = bw_rails.zone_rails(rom)
     matrix_zones = {}
+    zone_of = {z.id: z for z in zones}
     for z in zones:
         matrix_zones.setdefault(z.matrix, []).append(z.id)
     later = set()
@@ -1003,13 +1059,17 @@ def add_people(rom, zones, by_zone, people):
             # Black makes all of a zone's actors when the zone loads, wherever they stand
             # (0x0216ceac), and deletes them when you walk into the next zone (0x0216df1c): one in a
             # neighbour zone's cells is seen only from its own zone - ours stands off its map's edge,
-            # where our map grid still has the neighbour's tiles (MAP_OFFSET, 7 rows)
+            # where it is, on its own zone's nearest map (an object's place is s16, spawned when the
+            # camera comes near: our map grid needn't hold it, only Black's matrix)
+            if not any((tx // 32, ty // 32) == (cx, cy) for o in matrix_zones.get(z.matrix, ()) if o != z.id
+                       for cx, cy, _ in zone_of[o].cells):
+                return None
             best = None
             for gm in maps:
                 x, y, w, h = gm.rect
                 lx, ly = tx - x * 32, ty - y * 32
                 d = max(-lx, 0, lx - (w * 32 - 1), -ly, ly - (h * 32 - 1))
-                if d <= 6 and (best is None or d < best[0]):
+                if best is None or d < best[0]:
                     best = (d, gm)
             return best[1] if best else None
 

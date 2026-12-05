@@ -57,6 +57,7 @@
 #include "random.h"
 #include "sprite.h"
 #include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "constants/map_groups.h"
 
 #define BW_TICK_FRAMES 2
@@ -102,6 +103,7 @@ struct BwNpcState
     u8 gate;        // event type 12's steps left (0x0219b2e8)
     u8 linked;      // follow: has a leader
     s16 delay;      // look / wander delay, spin count (ticks)
+    u16 gfx;        // hidden: its own look, while it shows the cover's
 };
 
 static EWRAM_DATA struct BwNpcState sBwNpc[OBJECT_EVENTS_COUNT] = {0};
@@ -663,6 +665,36 @@ void BwNpc_InitFacing(struct ObjectEvent *obj)
     }
 }
 
+// Hidden (51-54): Black draws its effect object 0x021d046c over the NPC (field effect resource 15,
+// kind 0 for 51/54, 1 for 52/53: Pinwheel Forest's grass, Twist Mountain's dirt) until it jumps out.
+// Ours shows the NPC as that cover - the grass and dirt mound looks of the same places (8199, 8200;
+// unverified that resource 15 is those models) - and gives it its own look back when it jumps out
+// (src/bw_cmds_a.inc BwEyeStep) or its move code changes (BwNpc_SetMoveCode).
+static void HideUnderCover(struct ObjectEvent *obj, struct BwNpcState *st)
+{
+    u16 cover = (st->code == 52 || st->code == 53) ? OBJ_EVENT_GFX_UNOVA_OBJ8200 : OBJ_EVENT_GFX_UNOVA_OBJ8199;
+    if (obj->graphicsId != cover)
+    {
+        st->gfx = obj->graphicsId;
+        ObjectEventSetGraphicsId(obj, cover);
+        // the cover has one picture: no walking / facing animations (their numbers are past its table)
+        obj->inanimate = TRUE;
+        StartSpriteAnim(&gSprites[obj->spriteId], 0);
+    }
+}
+
+void BwNpc_Reveal(struct ObjectEvent *obj)
+{
+    struct BwNpcState *st = &sBwNpc[obj - gObjectEvents];
+    if (st->gfx != 0 && st->localId == obj->localId && st->mapNum == obj->mapNum && st->mapGroup == obj->mapGroup)
+    {
+        ObjectEventSetGraphicsId(obj, st->gfx);
+        obj->inanimate = GetObjectEventGraphicsInfo(st->gfx)->inanimate;
+        ObjectEventTurn(obj, obj->facingDirection);
+        st->gfx = 0;
+    }
+}
+
 static void Init(struct ObjectEvent *obj, struct BwNpcState *st)
 {
     memset(st, 0, sizeof(*st));
@@ -677,6 +709,8 @@ static void Init(struct ObjectEvent *obj, struct BwNpcState *st)
         st->delay = RandomDelay();                      // 0x0219a098
     if (st->kind == KIND_WALL)
         st->leg = (st->code == 64 || st->code == 66);   // 0x0219c0e8..: the hand
+    if (st->kind == KIND_HIDDEN)
+        HideUnderCover(obj, st);
 }
 
 static bool8 BwNpc_Callback(struct ObjectEvent *obj, struct Sprite *sprite)
@@ -742,6 +776,7 @@ u8 BwNpc_MoveCode(struct ObjectEvent *obj)
 void BwNpc_SetMoveCode(struct ObjectEvent *obj, u8 code)
 {
     struct BwNpcState *st = &sBwNpc[obj - gObjectEvents];
+    BwNpc_Reveal(obj);                                  // a hidden one's cover goes with its code
     SetTrainerMovementType(obj, MOVEMENT_TYPE_BW_NPC);
     Init(obj, st);
     gSprites[obj->spriteId].sTypeFuncId = 1;

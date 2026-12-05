@@ -12,7 +12,8 @@ Read from Black's own code (USA/Europe ARM9 + overlays):
 Every other code a non-rail Unova NPC uses runs in src/bw_npc.c (MOVEMENT_TYPE_BW_NPC), which says
 what each does and where it was read: look around (2, 6-13, 45, 46), wander (3, 4, 5, 67), spin
 (18, 19), back and forth (20), routes (21-36), routes that turn back (37-44), follow (50), along a
-wall (63-66), and the hidden ones (51-54: Black draws an effect over them and never moves them).
+wall (63-66), and the hidden ones (51-54: Black draws an effect over them and never moves them; ours
+shows them as that cover, the grass / dirt mound look, until they jump out).
 Each tick-based wait there is Black's (field ticks, 2 of our frames each - bw/movement.py's
 TICK_FRAMES, the same unverified premise).
 Rail NPCs (codes 0x45-0x54) are src/bw_rail.c's; import_bw.py keeps them out of this.
@@ -65,8 +66,8 @@ def convert(code, face, area_w, area_h):
     if code in FIXED_FACE:
         return FACE[FIXED_FACE[code]], 0, 0, ''
     if code in HIDDEN:
-        return (BW_NPC, 0, 0, 'hidden (code %d): stands as Black\'s does, but Black draws its effect object '
-                '0x021d046c over it (kind %d) and lowers it 2 units: not drawn' % (code, 1 if code in (52, 53) else 0))
+        # src/bw_npc.c shows it as its cover (Black's effect object 0x021d046c) until it jumps out
+        return BW_NPC, 0, 0, ''
     if code in DRIVEN:
         return BW_NPC, 0, 0, ''
     return FACE.get(face, 'MOVEMENT_TYPE_FACE_DOWN'), 0, 0, 'Black move code %d not read: stands facing its direction' % code

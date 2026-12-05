@@ -1,4 +1,4 @@
-BW scene check (tools/pokemon_world/bw/scenes.py): 255 scenes with movement, 4453 steps, 261 onto blocked tiles, 112 outside the zone
+BW scene check (tools/pokemon_world/bw/scenes.py): 255 scenes with movement, 4453 steps, 261 onto blocked tiles, 111 outside the zone
 
 zone 6 Striaton City, script 14: actor 9 at (790, 594) (blocked tile)
 zone 7 Striaton City, script 3: actor 3 at (14, 4) (blocked tile)
@@ -24,7 +24,6 @@ zone 120 Opelucid City, script 1: actor 20 at (399, 164) (blocked tile); actor 2
 zone 120 Opelucid City, script 14: actor 7 at (409, 172) (blocked tile); actor 7 at (409, 171) (blocked tile)
 zone 123 Opelucid City, script 1: actor 1 at (10, 15) (blocked tile)
 zone 133 Opelucid Gate, script 2: actor 255 at (8, 3) (blocked tile)
-zone 136 Pokémon League, script 5: actor 255 at (31, 49) (outside the zone)
 zone 141 Pokémon League, script 2: actor 255 at (15, 24) (blocked tile); actor 255 at (15, 23) (blocked tile); actor 255 at (15, 22) (blocked tile); actor 255 at (15, 21) (blocked tile)
 zone 142 Pokémon League, script 2: actor 255 at (15, 24) (blocked tile); actor 255 at (15, 23) (blocked tile); actor 255 at (15, 22) (blocked tile)
 zone 143 Pokémon League, script 2: actor 255 at (16, 24) (blocked tile); actor 255 at (16, 23) (blocked tile); actor 255 at (16, 22) (blocked tile); actor 255 at (16, 21) (blocked tile); actor 0 at (16, 6) (blocked tile)

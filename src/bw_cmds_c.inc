@@ -41,11 +41,18 @@ static void BwSetFlagBits(u32 first, u32 n, u32 v)
 
 // Black's roamers (save block 56, 0x0200d418): a 20-byte record each at +4 and a status byte each at
 // +46 (0x0200d468 reads it, 0x0200d470 writes it). 0x0215e440 starts roamer 0 (Thundurus, 0x282) or 1
-// (Tornadus, 0x281) at Lv. 40 and sets its status to 1. Ours keeps the status only: no roaming Pokémon
-// is made (our game has no Unova roamers), so a started one stays at 1.
+// (Tornadus, 0x281) at Lv. 40 and sets its status to 1. Ours keeps the status in BW flags and the roamer
+// in the expansion's roamer records (src/roamer.c UnovaRoamerStart: where it roams is Black's).
 static u8 BwRoamerStatus(u8 idx)
 {
     return idx < 2 ? BwFlagBits(BW_ROAMER_FLAG + 2 * idx, 2) : 0;
+}
+
+// src/roamer.c: 2 its HP reached 0, 3 caught (Black's 0x0215e5b0)
+void BwScript_SetRoamerStatus(u8 idx, u8 status)
+{
+    if (idx < 2)
+        BwSetFlagBits(BW_ROAMER_FLAG + 2 * idx, 2, status);
 }
 #endif
 
@@ -116,8 +123,11 @@ static u8 BwRoamerStatus(u8 idx)
         case 0x1BC: // (idx) (Black 0x021b5155): roamer idx's record unused (block 56 +22+20*idx == 0) -> start it
         {           // (0x0215e440, only for 0 and 1: status 1). Route 7's storm scene starts Thundurus/Tornadus.
             u8 idx = BwFlex(Read16());
-            if (idx < 2 && BwRoamerStatus(idx) == 0)    // ours: status 0 = never started (never 2/3 here)
+            if (idx < 2 && BwRoamerStatus(idx) == 0)    // ours: status 0 = never started
+            {
                 BwSetFlagBits(BW_ROAMER_FLAG + 2 * idx, 2, 1);
+                UnovaRoamerStart(idx);
+            }
             break;
         }
         case 0x1BD: // (idx, -> status) (Black 0x0216bf39): roamer idx's status byte (block 56 +46+idx);

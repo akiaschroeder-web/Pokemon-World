@@ -29,6 +29,10 @@ SHOPS = [(0x51538, 2), (0x51686, 11), (0x516F8, 14), (0x51774, 17), (0x51796, 18
          (0x51546, 3), (0x516C8, 11), (0x51610, 8), (0x51620, 8), (0x51674, 9), (0x51630, 8), (0x51640, 8),
          (0x5154C, 4), (0x51650, 9), (0x51714, 16), (0x5153C, 2), (0x51734, 16), (0x51590, 6)]
 
+# the Battle Subway's BP exchange (shop ids 253, 254): overlay 21 0x021de164 points at two lists of
+# (u32 BW item, u32 BP price), (overlay 21 offset, count)
+BP_SHOPS = [(0x51850, 10), (0x518A0, 38)]
+
 
 def global_ranges(rom_path):
     rom = ndspy.rom.NintendoDSRom.fromFile(rom_path)
@@ -238,6 +242,27 @@ def write(rom, rom_path, zones, maps, places, text_decoder, species_by_dex):
              'static const u16 sBwShops[] =\n{\n')
     c += ['    %s,\n' % it for it in flat]
     c.append('};\n\nstatic const u16 sBwShopOffsets[] = {%s};\n' % ', '.join(str(o) for o in offs))
+    bp, bp_prices, offs = [], [], [0]
+    for off, n in BP_SHOPS:
+        for k in range(n):
+            bw, price = struct.unpack_from('<II', ovl, off + 8 * k)
+            if bw < len(items) and items[bw]:
+                bp.append(items[bw])
+                bp_prices.append(str(price))
+        offs.append(len(bp))
+    # Black City's residents' goods: a/1/5/4 file per resident type (0-29, 48 bytes), u16 +40 item,
+    # u16 +42 price (overlay 20 0x02186670 reads them for the market's stalls)
+    goods = []
+    for f in rom.narc('a/1/5/4')[:30]:
+        bw, price = struct.unpack_from('<HH', f, 40) if len(f) >= 44 else (0, 0)
+        goods.append('{%s, %d}' % ((items[bw] if bw < len(items) and items[bw] else 'ITEM_NONE'), price))
+    c.append('\n// Black City\'s residents\' goods (a/1/5/4 per resident type: +40 item, +42 price)\n'
+             'static const u16 sBwResidentGoods[][2] = {%s};\n' % ', '.join(goods))
+    c.append('\n// the Battle Subway\'s BP exchange (overlay 21 0x021de164): list n (shop 253 + n) is\n'
+             '// sBwBpShops[sBwBpShopOffsets[n]..[n + 1]], at sBwBpPrices\' Battle Points\n'
+             'static const u16 sBwBpShops[] = {%s};\nstatic const u16 sBwBpPrices[] = {%s};\n'
+             'static const u16 sBwBpShopOffsets[] = {%s};\n' % (
+                 ', '.join(bp), ', '.join(bp_prices), ', '.join(map(str, offs))))
     c.append('\n// National Dex number -> species\nstatic const u16 sBwSpecies[] =\n{\n')
     for dex in sorted(species_by_dex):
         if dex <= 649:

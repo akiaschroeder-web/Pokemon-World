@@ -34,6 +34,7 @@ extern const u32 gBwSecondTrainerNpcCount;
 
 u8 BwNpc_MoveCode(struct ObjectEvent *obj);              // src/bw_npc.c
 void BwNpc_SetMoveCode(struct ObjectEvent *obj, u8 code);
+void BwNpc_Reveal(struct ObjectEvent *obj);                  // a hidden NPC (51-54) jumps out of its cover
 
 #define BW_TRAINER_EYE_SCRIPT 3616   // 0x021ae930: 0xE2 << 4
 
@@ -200,6 +201,7 @@ static bool32 BwEyeStep(struct BwEye *e, u32 index)
         {
             // state 7: actor command 101 (0x65, a hop in place)
             static const u8 sHop[] = {0x65, 0, 1, 0, 0xFE, 0, 0, 0};
+            BwNpc_Reveal(obj);
             SetObjectEventDirection(obj, e->dir);
             StartMovement(BwActorOfLocalId(obj->localId), sHop, sizeof(sHop));
             e->hop = TRUE;

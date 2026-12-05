@@ -425,8 +425,9 @@ def write(rom, decode_text, item_of, species_of):
         consts[tid] = const
         pic = pics_of_class[cls] if cls < len(pics_of_class) else 0
         female = pic in FEMALE_PICS
-        # Black's battle type: 1 double, 2 triple (Battle Type: Triples), 3 rotation (a single battle here)
-        battle = ('Battle Type: Triples' if btype == 2 and count >= 3
+        # Black's battle type: 1 double, 2 triple (Battle Type: Triples), 3 rotation: a triple battle here
+        # (the expansion has no rotation battles)
+        battle = ('Battle Type: Triples' if btype in (2, 3) and count >= 3
                   else 'Double Battle: %s' % ('Yes' if btype in (1, 2) and count >= 2 else 'No'))
         out.append('=== %s ===\nName: %s\nClass: %s\nPic: %s\nGender: %s\nMusic: %s\n%s\nAI: %s\n'
                    % (const, safe_name(name), our_class.get(cls, 'TRAINER_CLASS_PKMN_TRAINER_1'), pic_const.get(pic, 'TRAINER_PIC_BW_0'),

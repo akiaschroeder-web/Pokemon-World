@@ -13,6 +13,22 @@ Unova_PokemonLeague_Z136_OnResume:
 	call Unova_PokemonLeague_Z136_OnReload_8
 	end
 
+Unova_PokemonLeague_Z136_EventScript_Npc0::
+	bwscript 136, 1
+	end
+
+Unova_PokemonLeague_Z136_EventScript_Npc1::
+	bwscript 136, 2
+	end
+
+Unova_PokemonLeague_Z136_EventScript_Trigger0::
+	bwscript 136, 3
+	end
+
+Unova_PokemonLeague_Z136_EventScript_Trigger1::
+	bwscript 136, 5
+	end
+
 Unova_PokemonLeague_Z136_OnLoad_4:
 	bwscript_init 136, 4
 	return
