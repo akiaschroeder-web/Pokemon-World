@@ -85,8 +85,16 @@ Unova_ChargestoneCave_Z196_EventScript_Npc7_Post:
 	.string "Because they use Pokémon, people hold\ncompetitions to sort out the strong\lfrom the weak...\pIs this fair? Is this right?\nAre Pokémon just the Trainers' tools?$"
 
 Unova_ChargestoneCave_Z196_EventScript_Npc8::
-	trainerbattle_single TRAINER_BW_WAYNE_150, Unova_ChargestoneCave_Z196_EventScript_Npc8_Intro, Unova_ChargestoneCave_Z196_EventScript_Npc8_Defeat
-	msgbox Unova_ChargestoneCave_Z196_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_WAYNE_150, Unova_ChargestoneCave_Z196_EventScript_Npc8_Intro, Unova_ChargestoneCave_Z196_EventScript_Npc8_Defeat, Unova_ChargestoneCave_Z196_EventScript_Npc8_Heal
+Unova_ChargestoneCave_Z196_EventScript_Npc8_Heal:
+	msgbox Unova_ChargestoneCave_Z196_EventScript_Npc8_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova_ChargestoneCave_Z196_EventScript_Npc8_Healed, MSGBOX_AUTOCLOSE
 	end
 
 Unova_ChargestoneCave_Z196_EventScript_Npc8_Intro:
@@ -97,6 +105,12 @@ Unova_ChargestoneCave_Z196_EventScript_Npc8_Defeat:
 
 Unova_ChargestoneCave_Z196_EventScript_Npc8_Post:
 	.string "What? \nDid MY Pokémon lose energy?$"
+
+Unova_ChargestoneCave_Z196_EventScript_Npc8_HealOffer:
+	.string "Now, as I promised,\nI will make your Pokémon healthy.$"
+
+Unova_ChargestoneCave_Z196_EventScript_Npc8_Healed:
+	.string "To make people healthy,\nDoctors go where they are needed.$"
 
 Unova_ChargestoneCave_Z196_EventScript_Npc9::
 	finditem ITEM_TIMER_BALL, 1

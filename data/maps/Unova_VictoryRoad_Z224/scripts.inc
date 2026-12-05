@@ -3,8 +3,16 @@ Unova_VictoryRoad_Z224_MapScripts::
 	.byte 0
 
 Unova_VictoryRoad_Z224_EventScript_Npc0::
-	trainerbattle_single TRAINER_BW_LOGAN_249, Unova_VictoryRoad_Z224_EventScript_Npc0_Intro, Unova_VictoryRoad_Z224_EventScript_Npc0_Defeat
-	msgbox Unova_VictoryRoad_Z224_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_LOGAN_249, Unova_VictoryRoad_Z224_EventScript_Npc0_Intro, Unova_VictoryRoad_Z224_EventScript_Npc0_Defeat, Unova_VictoryRoad_Z224_EventScript_Npc0_Heal
+Unova_VictoryRoad_Z224_EventScript_Npc0_Heal:
+	msgbox Unova_VictoryRoad_Z224_EventScript_Npc0_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova_VictoryRoad_Z224_EventScript_Npc0_Healed, MSGBOX_AUTOCLOSE
 	end
 
 Unova_VictoryRoad_Z224_EventScript_Npc0_Intro:
@@ -15,6 +23,12 @@ Unova_VictoryRoad_Z224_EventScript_Npc0_Defeat:
 
 Unova_VictoryRoad_Z224_EventScript_Npc0_Post:
 	.string "Your strength is fathomless!\nI am deeply impressed.$"
+
+Unova_VictoryRoad_Z224_EventScript_Npc0_HealOffer:
+	.string "Whether your Pokémon are healthy\nor not, I'll restore them to full health!$"
+
+Unova_VictoryRoad_Z224_EventScript_Npc0_Healed:
+	.string "I aim to be the best Doctor in the\nworld!\pBut first, I intend to become\nthe best Trainer in the world!$"
 
 Unova_VictoryRoad_Z224_EventScript_Npc1::
 	bwscript 224, 10000

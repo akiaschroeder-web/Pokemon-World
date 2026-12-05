@@ -707,6 +707,7 @@ def main():
     backpics.write(rom)
     people = People(rom, tr_consts, btypes, trainers.texts(rom, decode_text), item_of)
     trainers.write_defeat_texts(people.texts)
+    trainers.write_money(rom)                           # prize money per trainer (GetTrainerMoneyToGive)
     trainers.write_eye_data(rom, decode_text, zones)    # Black's global trainer scripts (src/bw_cmds_a.inc)
     add_people(rom, zones, by_zone, people)
     write_table_trainers(rom, people)                # 0x1F3 / 0x1F6 / 0x1F7's trainers
@@ -827,10 +828,56 @@ class People:
         self.ball_entries = scripts.entries(self.balls)
         self.hidden = rom.narc('a/0/5/7')[865]
         self.hidden_entries = scripts.entries(self.hidden)
+        self.field = field_actions(rom, item_of)
 
 
 def text_block(gm, label, codes):
     gm.script_text.append('%s:\n\t.string "%s$"\n\n' % (label, scripts.to_script_string(codes) if codes else '...'))
+
+
+def field_actions(rom, item_of):
+    """{trainer id: (1, None) heals you / (2, ITEM_) gives an item} after the battle: Black's trainer
+    data a/0/9/2 byte 0x10 bit 0 and the u16 at 0x12, read by TrainerGetFieldAction (0x021aecc1)."""
+    out = {}
+    for tid, d in enumerate(rom.narc('a/0/9/2')):
+        if len(d) < 0x14 or not tid:
+            continue
+        prize = struct.unpack_from('<H', d, 0x12)[0]
+        if d[0x10] & 1:
+            out[tid] = (1, None)
+        elif prize and item_of(prize):
+            out[tid] = (2, item_of(prize))
+    return out
+
+
+def trainer_battle_script(label, const, double, action, prize=None):
+    """Our script for a BW trainer NPC. Black's global trainer script (a/0/5/7 file 863, 3000 + id)
+    after a won battle, by TrainerGetFieldAction: 1 heals the party (lines 13 and 14, a fade, the
+    heal jingle) - again every time you talk to them; 2 gives TrainerGetPrizeItem's item once
+    (line 15, the item, line 16), then says line 16; else the post-battle line."""
+    then = {1: ', %s_Heal' % label, 2: ', %s_Prize' % label}.get(action, '')
+    if double:
+        battle = '\ttrainerbattle_double %s, %s_Intro, %s_Defeat, %s_NotEnough%s\n' % (const, label, label, label, then)
+    else:
+        battle = '\ttrainerbattle_single %s, %s_Intro, %s_Defeat%s\n' % (const, label, label, then)
+    if action == 1:
+        return ('%s::\n%s%s_Heal:\n\tmsgbox %s_HealOffer, MSGBOX_DEFAULT\n\tclosemessage\n\tfadescreen FADE_TO_BLACK\n'
+                '\tspecial HealPlayerParty\n\tplayfanfare MUS_HEAL\n\twaitfanfare\n\tfadescreen FADE_FROM_BLACK\n'
+                '\tmsgbox %s_Healed, MSGBOX_AUTOCLOSE\n\tend\n\n' % (label, battle, label, label, label))
+    if action == 2:
+        return ('%s::\n%s\tmsgbox %s_After, MSGBOX_AUTOCLOSE\n\tend\n\n'
+                '%s_Prize:\n\tmsgbox %s_PrizeOffer, MSGBOX_DEFAULT\n\tgiveitem %s\n'
+                '\tmsgbox %s_After, MSGBOX_AUTOCLOSE\n\tend\n\n' % (label, battle, label, label, label, prize, label))
+    return '%s::\n%s\tmsgbox %s_Post, MSGBOX_AUTOCLOSE\n\tend\n\n' % (label, battle, label)
+
+
+def field_texts(label, t, action, post):
+    """[(label, text)] of the post-battle heal / prize lines (Black's message types 13-16)."""
+    if action == 1:
+        return [(label + '_HealOffer', t.get(13) or post), (label + '_Healed', t.get(14) or post)]
+    if action == 2:
+        return [(label + '_PrizeOffer', t.get(15) or post), (label + '_After', t.get(16) or post)]
+    return []
 
 
 def trainer_script(gm, label, tid, people):
@@ -838,14 +885,13 @@ def trainer_script(gm, label, tid, people):
     t = people.texts.get(tid, {})
     intro, defeat, post = (t.get(0) or t.get(3)), (t.get(1) or t.get(4)), (t.get(2) or t.get(5))
     const = people.trainers[tid]
-    if people.btypes.get(tid) in (1, 2):
-        battle = '\ttrainerbattle_double %s, %s_Intro, %s_Defeat, %s_NotEnough\n' % (const, label, label, label)
-    else:
-        battle = '\ttrainerbattle_single %s, %s_Intro, %s_Defeat\n' % (const, label, label)
-    gm.script_text.append('%s::\n%s\tmsgbox %s_Post, MSGBOX_AUTOCLOSE\n\tend\n\n' % (label, battle, label))
+    action, prize = people.field.get(tid, (0, None))
+    gm.script_text.append(trainer_battle_script(label, const, people.btypes.get(tid) in (1, 2), action, prize))
     text_block(gm, label + '_Intro', intro)
     text_block(gm, label + '_Defeat', defeat)
     text_block(gm, label + '_Post', post or defeat)
+    for lab, codes in field_texts(label, t, action, post or defeat):
+        text_block(gm, lab, codes)
     if people.btypes.get(tid) in (1, 2):
         gm.script_text.append('%s_NotEnough:\n\t.string "You need two Pokémon to battle us!$"\n\n' % label)
 

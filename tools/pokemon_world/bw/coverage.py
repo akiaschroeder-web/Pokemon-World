@@ -661,10 +661,13 @@ def check_zone(ctx, z):
         txt = repo.map_text.get(mc, '')
         for tag, scrid in init:
             c = cat('zone init scripts (on load)')
-            if 'bwscript_init %d, %d' % (z.id, scrid) in txt:
+            # tag 3 runs only when the field is rebuilt on the same zone (MAP_SCRIPT_ON_RESUME,
+            # bwscript_reload), as in Black; the others on entry (bwscript_init)
+            want = ('bwscript_reload %d, %d' if tag == 3 else 'bwscript_init %d, %d') % (z.id, scrid)
+            if want in txt:
                 c.add(item='%s %s init %d' % (name, mc, scrid))
             else:
-                c.add(miss='not run on load', item='%s %s init %d' % (name, mc, scrid))
+                c.add(miss='not run on %s' % ('reload' if tag == 3 else 'load'), item='%s %s init %d' % (name, mc, scrid))
         for work, value, scrid in frame:
             c = cat('zone per-frame scripts (work == value)')
             it = '%s %s 0x%X==%d -> %d' % (name, mc, work, value, scrid)
@@ -883,6 +886,13 @@ def check_global(ctx):
         m = re.search(r'_(\d+)$', k)
         if m:
             byid[int(m.group(1))] = repo.party[k]
+    # prize money (src/data/bw_trainer_money.h), heal / prize item (data/unova_trainer_eye.s), Black item -> ours
+    repo_money = [int(v) for v in re.findall(r'\d+', open('src/data/bw_trainer_money.h').read().split('{', 1)[1])] \
+        if os.path.exists('src/data/bw_trainer_money.h') else []
+    eye = open('data/unova_trainer_eye.s', encoding='utf-8').read().split('gBwTrainerEyeInfo:', 1)[1].split('.global', 1)[0]
+    repo_eye = [(int(h), int(p)) for _, h, p in re.findall(r'\.byte (\d+), (\d+)\n\t\.2byte (\d+)', eye)]
+    vm = open('src/data/bw_vm_tables.h', encoding='utf-8').read().split('sBwItems[] =', 1)[1].split('};', 1)[0]
+    repo_vm_items = {int(k): v for k, v in re.findall(r'\[(\d+)\] = (\w+)', vm) if v != 'ITEM_NONE'}
     for tid in range(1, len(tdata)):
         t = tdata[tid]
         flags, cls, btype, count = t[0], t[1], t[2], t[3]
@@ -929,10 +939,19 @@ def check_global(ctx):
         c.add(diff='Black AI flags 0x%X = a/1/7/1 scripts %s; ours expansion\'s "%s" (a different AI: no exact mapping)'
               % (u32(t, 0xC), [b for b in range(32) if u32(t, 0xC) >> b & 1], ours.get('AI')), item=it)
         c = cat('trainers: prize money (Black multiplier at +0x11)')
-        c.add(diff='ours: the class\'s average multiplier, Black %d per trainer' % t[0x11], item=it)
+        if tid < len(repo_money) and repo_money[tid] == t[0x11]:
+            c.add(item=it)
+        else:
+            c.add(diff='src/data/bw_trainer_money.h has %s, Black %d' % (repo_money[tid] if tid < len(repo_money) else None, t[0x11]), item=it)
+        # given after the battle by Black's own global trainer scripts (TrainerGetFieldAction 0x92,
+        # TrainerGetPrizeItem 0x93, src/bw_cmds_a.inc) from data/unova_trainer_eye.s; the item through sBwItems
         c = cat('trainers: post-battle heal / prize item (+0x10, +0x12)')
-        if t[0x10] or u16(t, 0x12):
-            c.add(miss='heal %d, prize item %d not converted' % (t[0x10], u16(t, 0x12)), item=it)
+        info = repo_eye[tid] if tid < len(repo_eye) else None
+        prize = u16(t, 0x12)
+        if info != (t[0x10] & 1, prize):
+            c.add(diff='data/unova_trainer_eye.s has %s, Black heal %d prize %d' % (info, t[0x10] & 1, prize), item=it)
+        elif prize and not repo_vm_items.get(prize):
+            c.add(miss='prize item %d has no item of ours in sBwItems' % prize, item=it)
         else:
             c.add(item=it)
 

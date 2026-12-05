@@ -78,6 +78,7 @@
 #include "test/battle.h"
 #include "follower_npc.h"
 #include "load_save.h"
+#include "data/bw_trainer_money.h" // Pokémon World: Unova trainers' prize money
 
 // Helper for accessing command arguments and advancing gBattlescriptCurrInstr.
 //
@@ -4050,6 +4051,10 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
             return 20;
         lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
+        // Pokémon World: Unova's trainers pay their own multiplier, as in Pokémon Black
+        if (trainerId >= UNOVA_TRAINERS_START && trainerId - UNOVA_TRAINERS_START < ARRAY_COUNT(sBwTrainerMoney)
+         && sBwTrainerMoney[trainerId - UNOVA_TRAINERS_START] != 0)
+            trainerMoney = sBwTrainerMoney[trainerId - UNOVA_TRAINERS_START];
 
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * trainerMoney;

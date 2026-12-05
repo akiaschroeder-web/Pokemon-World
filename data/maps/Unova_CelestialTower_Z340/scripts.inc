@@ -59,8 +59,16 @@ Unova_CelestialTower_Z340_EventScript_Npc3_Post:
 	.string "People, Pokémon...\nEven if the world is gone,\lthat is not the end.\lI feel sure of it.$"
 
 Unova_CelestialTower_Z340_EventScript_Npc4::
-	trainerbattle_single TRAINER_BW_SACHIKO_152, Unova_CelestialTower_Z340_EventScript_Npc4_Intro, Unova_CelestialTower_Z340_EventScript_Npc4_Defeat
-	msgbox Unova_CelestialTower_Z340_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_SACHIKO_152, Unova_CelestialTower_Z340_EventScript_Npc4_Intro, Unova_CelestialTower_Z340_EventScript_Npc4_Defeat, Unova_CelestialTower_Z340_EventScript_Npc4_Heal
+Unova_CelestialTower_Z340_EventScript_Npc4_Heal:
+	msgbox Unova_CelestialTower_Z340_EventScript_Npc4_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova_CelestialTower_Z340_EventScript_Npc4_Healed, MSGBOX_AUTOCLOSE
 	end
 
 Unova_CelestialTower_Z340_EventScript_Npc4_Intro:
@@ -71,6 +79,12 @@ Unova_CelestialTower_Z340_EventScript_Npc4_Defeat:
 
 Unova_CelestialTower_Z340_EventScript_Npc4_Post:
 	.string "Come on!\nYour team is really healthy!$"
+
+Unova_CelestialTower_Z340_EventScript_Npc4_HealOffer:
+	.string "OK! Then...\nTime to give your Pokémon some energy!$"
+
+Unova_CelestialTower_Z340_EventScript_Npc4_Healed:
+	.string "It's wonderful that each Pokémon and\neach person can do something special!\pMe, I know how to make Pokémon healthy!$"
 
 Unova_CelestialTower_Z340_EventScript_Npc5::
 	finditem ITEM_SPELL_TAG, 1

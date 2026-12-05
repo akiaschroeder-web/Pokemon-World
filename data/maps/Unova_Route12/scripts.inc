@@ -65,8 +65,14 @@ Unova_Route12_EventScript_Npc3_Post:
 	.string "The unevenness of this landscape...\nWe can tell that the flow of a river\lcreated the undulation.$"
 
 Unova_Route12_EventScript_Npc4::
-	trainerbattle_single TRAINER_BW_EUSTACE_451, Unova_Route12_EventScript_Npc4_Intro, Unova_Route12_EventScript_Npc4_Defeat
-	msgbox Unova_Route12_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_EUSTACE_451, Unova_Route12_EventScript_Npc4_Intro, Unova_Route12_EventScript_Npc4_Defeat, Unova_Route12_EventScript_Npc4_Prize
+	msgbox Unova_Route12_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route12_EventScript_Npc4_Prize:
+	msgbox Unova_Route12_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova_Route12_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route12_EventScript_Npc4_Intro:
@@ -78,9 +84,21 @@ Unova_Route12_EventScript_Npc4_Defeat:
 Unova_Route12_EventScript_Npc4_Post:
 	.string "I was only thinking about Eggs...$"
 
+Unova_Route12_EventScript_Npc4_PrizeOffer:
+	.string "Share this Berry with\nyour precious Pokémon!$"
+
+Unova_Route12_EventScript_Npc4_After:
+	.string "The Pokémon Day Care on Route 3!\pIf you leave two Pokémon there,\nyou may find an Egg!$"
+
 Unova_Route12_EventScript_Npc5::
-	trainerbattle_single TRAINER_BW_ETHEL_452, Unova_Route12_EventScript_Npc5_Intro, Unova_Route12_EventScript_Npc5_Defeat
-	msgbox Unova_Route12_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_ETHEL_452, Unova_Route12_EventScript_Npc5_Intro, Unova_Route12_EventScript_Npc5_Defeat, Unova_Route12_EventScript_Npc5_Prize
+	msgbox Unova_Route12_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route12_EventScript_Npc5_Prize:
+	msgbox Unova_Route12_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova_Route12_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route12_EventScript_Npc5_Intro:
@@ -91,6 +109,12 @@ Unova_Route12_EventScript_Npc5_Defeat:
 
 Unova_Route12_EventScript_Npc5_Post:
 	.string "They were bouncing around\njust a few minutes ago!$"
+
+Unova_Route12_EventScript_Npc5_PrizeOffer:
+	.string "Share the Berry with your Pokémon, too!$"
+
+Unova_Route12_EventScript_Npc5_After:
+	.string "They must have been tired\nbecause they were running around.\lAww! So cute!$"
 
 Unova_Route12_EventScript_Npc6::
 	finditem ITEM_FULL_HEAL, 1

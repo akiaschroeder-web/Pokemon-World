@@ -96,8 +96,14 @@ Unova_Route3_1_EventScript_Npc12_Post:
 	.string "Argh! You went all out against a kid!\n...Actually, that's a good thing. Thanks!$"
 
 Unova_Route3_1_EventScript_Npc13::
-	trainerbattle_single TRAINER_BW_ADELAIDE_20, Unova_Route3_1_EventScript_Npc13_Intro, Unova_Route3_1_EventScript_Npc13_Defeat
-	msgbox Unova_Route3_1_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_ADELAIDE_20, Unova_Route3_1_EventScript_Npc13_Intro, Unova_Route3_1_EventScript_Npc13_Defeat, Unova_Route3_1_EventScript_Npc13_Prize
+	msgbox Unova_Route3_1_EventScript_Npc13_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route3_1_EventScript_Npc13_Prize:
+	msgbox Unova_Route3_1_EventScript_Npc13_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ORAN_BERRY
+	msgbox Unova_Route3_1_EventScript_Npc13_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route3_1_EventScript_Npc13_Intro:
@@ -108,6 +114,12 @@ Unova_Route3_1_EventScript_Npc13_Defeat:
 
 Unova_Route3_1_EventScript_Npc13_Post:
 	.string "Oh, I see! You've trained them by\ntraveling together!$"
+
+Unova_Route3_1_EventScript_Npc13_PrizeOffer:
+	.string "Please, let your precious Pokémon\nhave this.$"
+
+Unova_Route3_1_EventScript_Npc13_After:
+	.string "I guess when Pokémon and Trainers\nspend that much time together,\lthey naturally understand each other!$"
 
 Unova_Route3_1_EventScript_Npc14::
 	trainerbattle_single TRAINER_BW_AL_3, Unova_Route3_1_EventScript_Npc14_Intro, Unova_Route3_1_EventScript_Npc14_Defeat
@@ -128,8 +140,14 @@ Unova_Route3_1_EventScript_Npc17::
 	end
 
 Unova_Route3_1_EventScript_Npc20::
-	trainerbattle_single TRAINER_BW_GALEN_19, Unova_Route3_1_EventScript_Npc20_Intro, Unova_Route3_1_EventScript_Npc20_Defeat
-	msgbox Unova_Route3_1_EventScript_Npc20_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_GALEN_19, Unova_Route3_1_EventScript_Npc20_Intro, Unova_Route3_1_EventScript_Npc20_Defeat, Unova_Route3_1_EventScript_Npc20_Prize
+	msgbox Unova_Route3_1_EventScript_Npc20_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route3_1_EventScript_Npc20_Prize:
+	msgbox Unova_Route3_1_EventScript_Npc20_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova_Route3_1_EventScript_Npc20_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route3_1_EventScript_Npc20_Intro:
@@ -140,6 +158,12 @@ Unova_Route3_1_EventScript_Npc20_Defeat:
 
 Unova_Route3_1_EventScript_Npc20_Post:
 	.string "Oh. I guess they're still pretty green.$"
+
+Unova_Route3_1_EventScript_Npc20_PrizeOffer:
+	.string "You are great!\nThis is a present for you.$"
+
+Unova_Route3_1_EventScript_Npc20_After:
+	.string "Thank you very much.\pI learned a lot about how I should\ntrain my Pokémon from battling you.$"
 
 Unova_Route3_1_EventScript_Npc21::
 	bwscript 321, 2000

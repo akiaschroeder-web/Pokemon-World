@@ -173,8 +173,14 @@ Unova_DesertResort_Z158_EventScript_Npc24::
 	end
 
 Unova_DesertResort_Z158_EventScript_Npc25::
-	trainerbattle_single TRAINER_BW_JADEN_550, Unova_DesertResort_Z158_EventScript_Npc25_Intro, Unova_DesertResort_Z158_EventScript_Npc25_Defeat
-	msgbox Unova_DesertResort_Z158_EventScript_Npc25_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_JADEN_550, Unova_DesertResort_Z158_EventScript_Npc25_Intro, Unova_DesertResort_Z158_EventScript_Npc25_Defeat, Unova_DesertResort_Z158_EventScript_Npc25_Prize
+	msgbox Unova_DesertResort_Z158_EventScript_Npc25_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_DesertResort_Z158_EventScript_Npc25_Prize:
+	msgbox Unova_DesertResort_Z158_EventScript_Npc25_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RAWST_BERRY
+	msgbox Unova_DesertResort_Z158_EventScript_Npc25_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_DesertResort_Z158_EventScript_Npc25_Intro:
@@ -186,9 +192,21 @@ Unova_DesertResort_Z158_EventScript_Npc25_Defeat:
 Unova_DesertResort_Z158_EventScript_Npc25_Post:
 	.string "Desert...hot... Mouth...dry... Grfrrrfl...$"
 
+Unova_DesertResort_Z158_EventScript_Npc25_PrizeOffer:
+	.string "Be careful of burns!$"
+
+Unova_DesertResort_Z158_EventScript_Npc25_After:
+	.string "If a Pokémon gets a burn, \nit also weakens physical attacks.\lThis works quite well!$"
+
 Unova_DesertResort_Z158_EventScript_Npc26::
-	trainerbattle_single TRAINER_BW_MYLENE_549, Unova_DesertResort_Z158_EventScript_Npc26_Intro, Unova_DesertResort_Z158_EventScript_Npc26_Defeat
-	msgbox Unova_DesertResort_Z158_EventScript_Npc26_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_MYLENE_549, Unova_DesertResort_Z158_EventScript_Npc26_Intro, Unova_DesertResort_Z158_EventScript_Npc26_Defeat, Unova_DesertResort_Z158_EventScript_Npc26_Prize
+	msgbox Unova_DesertResort_Z158_EventScript_Npc26_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_DesertResort_Z158_EventScript_Npc26_Prize:
+	msgbox Unova_DesertResort_Z158_EventScript_Npc26_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RAWST_BERRY
+	msgbox Unova_DesertResort_Z158_EventScript_Npc26_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_DesertResort_Z158_EventScript_Npc26_Intro:
@@ -200,9 +218,23 @@ Unova_DesertResort_Z158_EventScript_Npc26_Defeat:
 Unova_DesertResort_Z158_EventScript_Npc26_Post:
 	.string "Hot! Hot! Hot! Hot!!$"
 
+Unova_DesertResort_Z158_EventScript_Npc26_PrizeOffer:
+	.string "Speed is crucial\nto treat a burn!$"
+
+Unova_DesertResort_Z158_EventScript_Npc26_After:
+	.string "Whether it is hot or cold,\nthere is no problem if you have passion!$"
+
 Unova_DesertResort_Z158_EventScript_Npc27::
-	trainerbattle_single TRAINER_BW_JERRY_613, Unova_DesertResort_Z158_EventScript_Npc27_Intro, Unova_DesertResort_Z158_EventScript_Npc27_Defeat
-	msgbox Unova_DesertResort_Z158_EventScript_Npc27_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_JERRY_613, Unova_DesertResort_Z158_EventScript_Npc27_Intro, Unova_DesertResort_Z158_EventScript_Npc27_Defeat, Unova_DesertResort_Z158_EventScript_Npc27_Heal
+Unova_DesertResort_Z158_EventScript_Npc27_Heal:
+	msgbox Unova_DesertResort_Z158_EventScript_Npc27_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova_DesertResort_Z158_EventScript_Npc27_Healed, MSGBOX_AUTOCLOSE
 	end
 
 Unova_DesertResort_Z158_EventScript_Npc27_Intro:
@@ -213,6 +245,12 @@ Unova_DesertResort_Z158_EventScript_Npc27_Defeat:
 
 Unova_DesertResort_Z158_EventScript_Npc27_Post:
 	.string "Whenever I meet a Trainer,\nI can't help having a battle...$"
+
+Unova_DesertResort_Z158_EventScript_Npc27_HealOffer:
+	.string "Now, I will make\nyour Pokémon healthy!$"
+
+Unova_DesertResort_Z158_EventScript_Npc27_Healed:
+	.string "Desert Resort is a harsh place.\nDo you have medicines?$"
 
 Unova_DesertResort_Z158_EventScript_Trigger0::
 	bwscript 158, 3

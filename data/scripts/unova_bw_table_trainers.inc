@@ -126,8 +126,14 @@ UnovaBwTableTrainer_136_Post:
 	.string "Aghhhhh. Why didn't I bring a camera,\nor a notebook for an autograph?$"
 
 UnovaBwTableTrainer_147::
-	trainerbattle_single TRAINER_BW_KEVIN_147, UnovaBwTableTrainer_147_Intro, UnovaBwTableTrainer_147_Defeat
-	msgbox UnovaBwTableTrainer_147_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_KEVIN_147, UnovaBwTableTrainer_147_Intro, UnovaBwTableTrainer_147_Defeat, UnovaBwTableTrainer_147_Prize
+	msgbox UnovaBwTableTrainer_147_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_147_Prize:
+	msgbox UnovaBwTableTrainer_147_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ULTRA_BALL
+	msgbox UnovaBwTableTrainer_147_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_147_Intro:
@@ -138,6 +144,12 @@ UnovaBwTableTrainer_147_Defeat:
 
 UnovaBwTableTrainer_147_Post:
 	.string "You were so strong that\nmy half pants almost fell down!$"
+
+UnovaBwTableTrainer_147_PrizeOffer:
+	.string "You are awesome!\nHere's an awesome gift for you!$"
+
+UnovaBwTableTrainer_147_After:
+	.string "I envy basketball players. 'Cause they\nwear shorts, not half pants.\pBut baseball and football\nuniforms are also cool!$"
 
 UnovaBwTableTrainer_149::
 	trainerbattle_single TRAINER_BW_DEVON_149, UnovaBwTableTrainer_149_Intro, UnovaBwTableTrainer_149_Defeat
@@ -928,8 +940,14 @@ UnovaBwTableTrainer_353_NotEnough:
 	.string "You need two Pokémon to battle us!$"
 
 UnovaBwTableTrainer_354::
-	trainerbattle_single TRAINER_BW_DANA_354, UnovaBwTableTrainer_354_Intro, UnovaBwTableTrainer_354_Defeat
-	msgbox UnovaBwTableTrainer_354_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_DANA_354, UnovaBwTableTrainer_354_Intro, UnovaBwTableTrainer_354_Defeat, UnovaBwTableTrainer_354_Prize
+	msgbox UnovaBwTableTrainer_354_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_354_Prize:
+	msgbox UnovaBwTableTrainer_354_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ULTRA_BALL
+	msgbox UnovaBwTableTrainer_354_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_354_Intro:
@@ -940,6 +958,12 @@ UnovaBwTableTrainer_354_Defeat:
 
 UnovaBwTableTrainer_354_Post:
 	.string "Ah.\nI still have a long way to go!$"
+
+UnovaBwTableTrainer_354_PrizeOffer:
+	.string "Your Pokémon are strong. I will give\nsomething good to a strong person!$"
+
+UnovaBwTableTrainer_354_After:
+	.string "Strong people are always totally\nattractive. Don't you think?$"
 
 UnovaBwTableTrainer_355::
 	trainerbattle_single TRAINER_BW_ALAN_355, UnovaBwTableTrainer_355_Intro, UnovaBwTableTrainer_355_Defeat
@@ -970,8 +994,14 @@ UnovaBwTableTrainer_356_Post:
 	.string "I have to consider what I will be\nby trying a lot of things!$"
 
 UnovaBwTableTrainer_357::
-	trainerbattle_single TRAINER_BW_LUCILLE_357, UnovaBwTableTrainer_357_Intro, UnovaBwTableTrainer_357_Defeat
-	msgbox UnovaBwTableTrainer_357_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_LUCILLE_357, UnovaBwTableTrainer_357_Intro, UnovaBwTableTrainer_357_Defeat, UnovaBwTableTrainer_357_Prize
+	msgbox UnovaBwTableTrainer_357_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_357_Prize:
+	msgbox UnovaBwTableTrainer_357_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PP_UP
+	msgbox UnovaBwTableTrainer_357_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_357_Intro:
@@ -983,9 +1013,21 @@ UnovaBwTableTrainer_357_Defeat:
 UnovaBwTableTrainer_357_Post:
 	.string "I don't want to think about Pokémon\nvery much right now!$"
 
+UnovaBwTableTrainer_357_PrizeOffer:
+	.string "If I give you this,\nwill you leave me alone?$"
+
+UnovaBwTableTrainer_357_After:
+	.string "Even as an Ace Trainer, sometimes\nI just want to be an ordinary girl!\pI want to scream for the cool athletes,\nand enjoy my time.$"
+
 UnovaBwTableTrainer_358::
-	trainerbattle_single TRAINER_BW_CHARLIE_358, UnovaBwTableTrainer_358_Intro, UnovaBwTableTrainer_358_Defeat
-	msgbox UnovaBwTableTrainer_358_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CHARLIE_358, UnovaBwTableTrainer_358_Intro, UnovaBwTableTrainer_358_Defeat, UnovaBwTableTrainer_358_Prize
+	msgbox UnovaBwTableTrainer_358_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_358_Prize:
+	msgbox UnovaBwTableTrainer_358_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PP_UP
+	msgbox UnovaBwTableTrainer_358_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_358_Intro:
@@ -997,9 +1039,21 @@ UnovaBwTableTrainer_358_Defeat:
 UnovaBwTableTrainer_358_Post:
 	.string "You are a worthy opponent!$"
 
+UnovaBwTableTrainer_358_PrizeOffer:
+	.string "The way you use moves...\nQuite honestly, I like it!\pHere, this is for you!$"
+
+UnovaBwTableTrainer_358_After:
+	.string "Heehee.\pEven when I am in the crowd,\npeople can tell I am strong.$"
+
 UnovaBwTableTrainer_359::
-	trainerbattle_single TRAINER_BW_ARLEN_359, UnovaBwTableTrainer_359_Intro, UnovaBwTableTrainer_359_Defeat
-	msgbox UnovaBwTableTrainer_359_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_ARLEN_359, UnovaBwTableTrainer_359_Intro, UnovaBwTableTrainer_359_Defeat, UnovaBwTableTrainer_359_Prize
+	msgbox UnovaBwTableTrainer_359_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_359_Prize:
+	msgbox UnovaBwTableTrainer_359_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX
+	msgbox UnovaBwTableTrainer_359_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_359_Intro:
@@ -1011,9 +1065,21 @@ UnovaBwTableTrainer_359_Defeat:
 UnovaBwTableTrainer_359_Post:
 	.string "I see. That is the smell\nthat strong people give off...$"
 
+UnovaBwTableTrainer_359_PrizeOffer:
+	.string "You seem to be getting even stronger...\nOK. Please take this.$"
+
+UnovaBwTableTrainer_359_After:
+	.string "I hope you will get even stronger\nby using it.$"
+
 UnovaBwTableTrainer_360::
-	trainerbattle_single TRAINER_BW_SAYURI_360, UnovaBwTableTrainer_360_Intro, UnovaBwTableTrainer_360_Defeat
-	msgbox UnovaBwTableTrainer_360_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_SAYURI_360, UnovaBwTableTrainer_360_Intro, UnovaBwTableTrainer_360_Defeat, UnovaBwTableTrainer_360_Prize
+	msgbox UnovaBwTableTrainer_360_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_360_Prize:
+	msgbox UnovaBwTableTrainer_360_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX
+	msgbox UnovaBwTableTrainer_360_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_360_Intro:
@@ -1024,6 +1090,12 @@ UnovaBwTableTrainer_360_Defeat:
 
 UnovaBwTableTrainer_360_Post:
 	.string "That fighting style reminds me\nof the old days!$"
+
+UnovaBwTableTrainer_360_PrizeOffer:
+	.string "A person like you should use\ntop-shelf items--like this!$"
+
+UnovaBwTableTrainer_360_After:
+	.string "No matter how old we get,\nlet's stay Trainers!$"
 
 UnovaBwTableTrainer_361::
 	trainerbattle_single TRAINER_BW_OWEN_361, UnovaBwTableTrainer_361_Intro, UnovaBwTableTrainer_361_Defeat
@@ -1054,8 +1126,14 @@ UnovaBwTableTrainer_362_Post:
 	.string "There are so many ways\nto raise Pokémon.$"
 
 UnovaBwTableTrainer_363::
-	trainerbattle_single TRAINER_BW_CLINT_363, UnovaBwTableTrainer_363_Intro, UnovaBwTableTrainer_363_Defeat
-	msgbox UnovaBwTableTrainer_363_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CLINT_363, UnovaBwTableTrainer_363_Intro, UnovaBwTableTrainer_363_Defeat, UnovaBwTableTrainer_363_Prize
+	msgbox UnovaBwTableTrainer_363_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_363_Prize:
+	msgbox UnovaBwTableTrainer_363_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_FRESH_WATER
+	msgbox UnovaBwTableTrainer_363_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_363_Intro:
@@ -1067,9 +1145,21 @@ UnovaBwTableTrainer_363_Defeat:
 UnovaBwTableTrainer_363_Post:
 	.string "The battle made me\neven thirstier!$"
 
+UnovaBwTableTrainer_363_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+UnovaBwTableTrainer_363_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
+
 UnovaBwTableTrainer_364::
-	trainerbattle_single TRAINER_BW_BONITA_364, UnovaBwTableTrainer_364_Intro, UnovaBwTableTrainer_364_Defeat
-	msgbox UnovaBwTableTrainer_364_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_BONITA_364, UnovaBwTableTrainer_364_Intro, UnovaBwTableTrainer_364_Defeat, UnovaBwTableTrainer_364_Prize
+	msgbox UnovaBwTableTrainer_364_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_364_Prize:
+	msgbox UnovaBwTableTrainer_364_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_FRESH_WATER
+	msgbox UnovaBwTableTrainer_364_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_364_Intro:
@@ -1081,9 +1171,21 @@ UnovaBwTableTrainer_364_Defeat:
 UnovaBwTableTrainer_364_Post:
 	.string "The battle made me\neven thirstier!$"
 
+UnovaBwTableTrainer_364_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+UnovaBwTableTrainer_364_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
+
 UnovaBwTableTrainer_365::
-	trainerbattle_single TRAINER_BW_SIMON_365, UnovaBwTableTrainer_365_Intro, UnovaBwTableTrainer_365_Defeat
-	msgbox UnovaBwTableTrainer_365_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_SIMON_365, UnovaBwTableTrainer_365_Intro, UnovaBwTableTrainer_365_Defeat, UnovaBwTableTrainer_365_Prize
+	msgbox UnovaBwTableTrainer_365_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_365_Prize:
+	msgbox UnovaBwTableTrainer_365_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ETHER
+	msgbox UnovaBwTableTrainer_365_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_365_Intro:
@@ -1095,9 +1197,21 @@ UnovaBwTableTrainer_365_Defeat:
 UnovaBwTableTrainer_365_Post:
 	.string "It was very helpful...$"
 
+UnovaBwTableTrainer_365_PrizeOffer:
+	.string "Ummmm. You are\nquite interesting.\pPlease have this!$"
+
+UnovaBwTableTrainer_365_After:
+	.string "Both sports and Pokémon are\nlike a science for me!$"
+
 UnovaBwTableTrainer_366::
-	trainerbattle_single TRAINER_BW_BLYTHE_366, UnovaBwTableTrainer_366_Intro, UnovaBwTableTrainer_366_Defeat
-	msgbox UnovaBwTableTrainer_366_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_BLYTHE_366, UnovaBwTableTrainer_366_Intro, UnovaBwTableTrainer_366_Defeat, UnovaBwTableTrainer_366_Prize
+	msgbox UnovaBwTableTrainer_366_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_366_Prize:
+	msgbox UnovaBwTableTrainer_366_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ETHER
+	msgbox UnovaBwTableTrainer_366_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_366_Intro:
@@ -1108,6 +1222,12 @@ UnovaBwTableTrainer_366_Defeat:
 
 UnovaBwTableTrainer_366_Post:
 	.string "Waaaaaahhh! Frustrating!$"
+
+UnovaBwTableTrainer_366_PrizeOffer:
+	.string "Breaking out made me feel better!\nHere's a token of my appreciation.$"
+
+UnovaBwTableTrainer_366_After:
+	.string "Let's have another Pokémon battle\nsometime, so we won't be stressed out!$"
 
 UnovaBwTableTrainer_367::
 	trainerbattle_single TRAINER_BW_SOPHIE_367, UnovaBwTableTrainer_367_Intro, UnovaBwTableTrainer_367_Defeat
@@ -1138,8 +1258,14 @@ UnovaBwTableTrainer_368_Post:
 	.string "I could see the game fine, but\nthe athletes looked like grains of rice.$"
 
 UnovaBwTableTrainer_369::
-	trainerbattle_single TRAINER_BW_EMILIA_369, UnovaBwTableTrainer_369_Intro, UnovaBwTableTrainer_369_Defeat
-	msgbox UnovaBwTableTrainer_369_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_EMILIA_369, UnovaBwTableTrainer_369_Intro, UnovaBwTableTrainer_369_Defeat, UnovaBwTableTrainer_369_Prize
+	msgbox UnovaBwTableTrainer_369_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_369_Prize:
+	msgbox UnovaBwTableTrainer_369_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_BIG_PEARL
+	msgbox UnovaBwTableTrainer_369_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_369_Intro:
@@ -1151,9 +1277,21 @@ UnovaBwTableTrainer_369_Defeat:
 UnovaBwTableTrainer_369_Post:
 	.string "O-ho-ho!\nI lost so elegantly.$"
 
+UnovaBwTableTrainer_369_PrizeOffer:
+	.string "Oh dear, I mistook this for a ball\nand ordered it. Now it's yours.$"
+
+UnovaBwTableTrainer_369_After:
+	.string "First of all, we should enjoy\nsports and Pokémon battles!\pIf you get hung up on winning and\nlosing, you lose sight of what is most\lvaluable.$"
+
 UnovaBwTableTrainer_370::
-	trainerbattle_single TRAINER_BW_RENAUD_370, UnovaBwTableTrainer_370_Intro, UnovaBwTableTrainer_370_Defeat
-	msgbox UnovaBwTableTrainer_370_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_RENAUD_370, UnovaBwTableTrainer_370_Intro, UnovaBwTableTrainer_370_Defeat, UnovaBwTableTrainer_370_Prize
+	msgbox UnovaBwTableTrainer_370_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_370_Prize:
+	msgbox UnovaBwTableTrainer_370_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_NUGGET
+	msgbox UnovaBwTableTrainer_370_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_370_Intro:
@@ -1164,6 +1302,12 @@ UnovaBwTableTrainer_370_Defeat:
 
 UnovaBwTableTrainer_370_Post:
 	.string "Ladies and Gentlemen!\nThe game is over!$"
+
+UnovaBwTableTrainer_370_PrizeOffer:
+	.string "Because I am a Gentleman,\nI will present you with this gift.$"
+
+UnovaBwTableTrainer_370_After:
+	.string "Pokémon battles were born\nspontaneously when people and Pokémon\lfirst became friendly.$"
 
 UnovaBwTableTrainer_371::
 	trainerbattle_single TRAINER_BW_LAO_371, UnovaBwTableTrainer_371_Intro, UnovaBwTableTrainer_371_Defeat
@@ -1250,8 +1394,14 @@ UnovaBwTableTrainer_376_Post:
 	.string "I may not look like it,\nbut I used to be quite an athlete.$"
 
 UnovaBwTableTrainer_377::
-	trainerbattle_single TRAINER_BW_LILLY_377, UnovaBwTableTrainer_377_Intro, UnovaBwTableTrainer_377_Defeat
-	msgbox UnovaBwTableTrainer_377_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_LILLY_377, UnovaBwTableTrainer_377_Intro, UnovaBwTableTrainer_377_Defeat, UnovaBwTableTrainer_377_Prize
+	msgbox UnovaBwTableTrainer_377_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_377_Prize:
+	msgbox UnovaBwTableTrainer_377_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox UnovaBwTableTrainer_377_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_377_Intro:
@@ -1263,9 +1413,21 @@ UnovaBwTableTrainer_377_Defeat:
 UnovaBwTableTrainer_377_Post:
 	.string "Are you pleased with your victory?\nOr are you unsatisfied?$"
 
+UnovaBwTableTrainer_377_PrizeOffer:
+	.string "This Moomoo Milk is tasty\nand so very satisfying!$"
+
+UnovaBwTableTrainer_377_After:
+	.string "No matter how great their play is,\nthere is always a greater play.\pI am never satisfied with my bread,\neven though I bake it very well.\pI always want to make the next\nloaf even more delicious!$"
+
 UnovaBwTableTrainer_378::
-	trainerbattle_single TRAINER_BW_LEAH_378, UnovaBwTableTrainer_378_Intro, UnovaBwTableTrainer_378_Defeat
-	msgbox UnovaBwTableTrainer_378_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_LEAH_378, UnovaBwTableTrainer_378_Intro, UnovaBwTableTrainer_378_Defeat, UnovaBwTableTrainer_378_Prize
+	msgbox UnovaBwTableTrainer_378_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_378_Prize:
+	msgbox UnovaBwTableTrainer_378_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+	msgbox UnovaBwTableTrainer_378_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_378_Intro:
@@ -1276,6 +1438,12 @@ UnovaBwTableTrainer_378_Defeat:
 
 UnovaBwTableTrainer_378_Post:
 	.string "You are also quite brilliant, but\nreal stars are cool.$"
+
+UnovaBwTableTrainer_378_PrizeOffer:
+	.string "You seem to have potential as a star.\nSo, will you please be my friend?$"
+
+UnovaBwTableTrainer_378_After:
+	.string "Should I get autographs now from\nchildren who are likely to be stars?$"
 
 UnovaBwTableTrainer_379::
 	trainerbattle_single TRAINER_BW_NELSON_379, UnovaBwTableTrainer_379_Intro, UnovaBwTableTrainer_379_Defeat
@@ -1320,8 +1488,14 @@ UnovaBwTableTrainer_381_Post:
 	.string "I used to be a Striker.\nI was responsible for scoring goals.\pNow I am a sweeper.\nI am responsible for sweeping floors.$"
 
 UnovaBwTableTrainer_382::
-	trainerbattle_single TRAINER_BW_PATTY_382, UnovaBwTableTrainer_382_Intro, UnovaBwTableTrainer_382_Defeat
-	msgbox UnovaBwTableTrainer_382_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_PATTY_382, UnovaBwTableTrainer_382_Intro, UnovaBwTableTrainer_382_Defeat, UnovaBwTableTrainer_382_Prize
+	msgbox UnovaBwTableTrainer_382_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_382_Prize:
+	msgbox UnovaBwTableTrainer_382_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MAX_REPEL
+	msgbox UnovaBwTableTrainer_382_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_382_Intro:
@@ -1333,9 +1507,21 @@ UnovaBwTableTrainer_382_Defeat:
 UnovaBwTableTrainer_382_Post:
 	.string "Is there a festival or something \ngoing on here?$"
 
+UnovaBwTableTrainer_382_PrizeOffer:
+	.string "This is what I found during my trip.\nI don't need it, so I will give it to you.$"
+
+UnovaBwTableTrainer_382_After:
+	.string "Everybody is dressed the same way.\nIs this some kind of ceremony?$"
+
 UnovaBwTableTrainer_383::
-	trainerbattle_single TRAINER_BW_ALEXANDER_383, UnovaBwTableTrainer_383_Intro, UnovaBwTableTrainer_383_Defeat
-	msgbox UnovaBwTableTrainer_383_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_ALEXANDER_383, UnovaBwTableTrainer_383_Intro, UnovaBwTableTrainer_383_Defeat, UnovaBwTableTrainer_383_Prize
+	msgbox UnovaBwTableTrainer_383_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_383_Prize:
+	msgbox UnovaBwTableTrainer_383_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MAX_REPEL
+	msgbox UnovaBwTableTrainer_383_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_383_Intro:
@@ -1347,9 +1533,21 @@ UnovaBwTableTrainer_383_Defeat:
 UnovaBwTableTrainer_383_Post:
 	.string "You are great!\nAnd strong!$"
 
+UnovaBwTableTrainer_383_PrizeOffer:
+	.string "Here you are.\nI will give you this as I promised!$"
+
+UnovaBwTableTrainer_383_After:
+	.string "It feels great to run as fast as you\ncan over mountains and through\lforests. Right?$"
+
 UnovaBwTableTrainer_384::
-	trainerbattle_single TRAINER_BW_JULES_384, UnovaBwTableTrainer_384_Intro, UnovaBwTableTrainer_384_Defeat
-	msgbox UnovaBwTableTrainer_384_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_JULES_384, UnovaBwTableTrainer_384_Intro, UnovaBwTableTrainer_384_Defeat, UnovaBwTableTrainer_384_Prize
+	msgbox UnovaBwTableTrainer_384_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_384_Prize:
+	msgbox UnovaBwTableTrainer_384_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MAX_REVIVE
+	msgbox UnovaBwTableTrainer_384_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_384_Intro:
@@ -1361,9 +1559,21 @@ UnovaBwTableTrainer_384_Defeat:
 UnovaBwTableTrainer_384_Post:
 	.string "Oh! My Pokémon is all worn out!$"
 
+UnovaBwTableTrainer_384_PrizeOffer:
+	.string "When Pokémon lose energy, Max Revive!\nYou should also take one with you.$"
+
+UnovaBwTableTrainer_384_After:
+	.string "When I am watching a game,\nI just keep worrying about\lwhether an athlete will be injured.$"
+
 UnovaBwTableTrainer_385::
-	trainerbattle_single TRAINER_BW_KIRSTEN_385, UnovaBwTableTrainer_385_Intro, UnovaBwTableTrainer_385_Defeat
-	msgbox UnovaBwTableTrainer_385_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_KIRSTEN_385, UnovaBwTableTrainer_385_Intro, UnovaBwTableTrainer_385_Defeat, UnovaBwTableTrainer_385_Prize
+	msgbox UnovaBwTableTrainer_385_After, MSGBOX_AUTOCLOSE
+	end
+
+UnovaBwTableTrainer_385_Prize:
+	msgbox UnovaBwTableTrainer_385_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_FULL_RESTORE
+	msgbox UnovaBwTableTrainer_385_After, MSGBOX_AUTOCLOSE
 	end
 
 UnovaBwTableTrainer_385_Intro:
@@ -1374,6 +1584,12 @@ UnovaBwTableTrainer_385_Defeat:
 
 UnovaBwTableTrainer_385_Post:
 	.string "You just don't quit!\nYou are so energetic!$"
+
+UnovaBwTableTrainer_385_PrizeOffer:
+	.string "OK! An energetic Trainer!\nTake this!$"
+
+UnovaBwTableTrainer_385_After:
+	.string "Nurses need plenty of stamina,\nboth day and night!$"
 
 UnovaBwTableTrainer_386::
 	trainerbattle_single TRAINER_BW_GERARD_386, UnovaBwTableTrainer_386_Intro, UnovaBwTableTrainer_386_Defeat

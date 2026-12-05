@@ -11,8 +11,14 @@ Unova_Route15_EventScript_Npc1::
 	end
 
 Unova_Route15_EventScript_Npc2::
-	trainerbattle_single TRAINER_BW_SHELLY_454, Unova_Route15_EventScript_Npc2_Intro, Unova_Route15_EventScript_Npc2_Defeat
-	msgbox Unova_Route15_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_SHELLY_454, Unova_Route15_EventScript_Npc2_Intro, Unova_Route15_EventScript_Npc2_Defeat, Unova_Route15_EventScript_Npc2_Prize
+	msgbox Unova_Route15_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route15_EventScript_Npc2_Prize:
+	msgbox Unova_Route15_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova_Route15_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route15_EventScript_Npc2_Intro:
@@ -23,6 +29,12 @@ Unova_Route15_EventScript_Npc2_Defeat:
 
 Unova_Route15_EventScript_Npc2_Post:
 	.string "A tough Trainer,\nand a tough Pokémon. I lost.$"
+
+Unova_Route15_EventScript_Npc2_PrizeOffer:
+	.string "I will give you this as a sign\nof my respect for your toughness!$"
+
+Unova_Route15_EventScript_Npc2_After:
+	.string "I am checking to see whether Pokémon\nthat came from other regions\lby Poké Transfer have escaped.$"
 
 Unova_Route15_EventScript_Npc3::
 	trainerbattle_single TRAINER_BW_SUSIE_444, Unova_Route15_EventScript_Npc3_Intro, Unova_Route15_EventScript_Npc3_Defeat
@@ -39,8 +51,14 @@ Unova_Route15_EventScript_Npc3_Post:
 	.string "When people try to do what they can't,\nthey become clumsy.\pIf they do what they can do very well,\nthey can always be themselves!$"
 
 Unova_Route15_EventScript_Npc4::
-	trainerbattle_single TRAINER_BW_KEITH_456, Unova_Route15_EventScript_Npc4_Intro, Unova_Route15_EventScript_Npc4_Defeat
-	msgbox Unova_Route15_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_KEITH_456, Unova_Route15_EventScript_Npc4_Intro, Unova_Route15_EventScript_Npc4_Defeat, Unova_Route15_EventScript_Npc4_Prize
+	msgbox Unova_Route15_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route15_EventScript_Npc4_Prize:
+	msgbox Unova_Route15_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova_Route15_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route15_EventScript_Npc4_Intro:
@@ -51,6 +69,12 @@ Unova_Route15_EventScript_Npc4_Defeat:
 
 Unova_Route15_EventScript_Npc4_Post:
 	.string "You have no doubts\nabout your way of fighting!$"
+
+Unova_Route15_EventScript_Npc4_PrizeOffer:
+	.string "Such a strong Trainer!\nPlease accept this!$"
+
+Unova_Route15_EventScript_Npc4_After:
+	.string "Life itself is a journey, and it's\nnatural to get lost sometimes!\pSome truths you can find\nonly when you get lost!$"
 
 Unova_Route15_EventScript_Npc5::
 	trainerbattle_single TRAINER_BW_KIT_459, Unova_Route15_EventScript_Npc5_Intro, Unova_Route15_EventScript_Npc5_Defeat

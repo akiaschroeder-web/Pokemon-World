@@ -27,8 +27,14 @@ Unova_Route7_1_EventScript_Npc1_Post:
 	.string "I've heard that both Professor\nJunipers were Backpackers when they\lwere young.$"
 
 Unova_Route7_1_EventScript_Npc3::
-	trainerbattle_single TRAINER_BW_PEDRO_183, Unova_Route7_1_EventScript_Npc3_Intro, Unova_Route7_1_EventScript_Npc3_Defeat
-	msgbox Unova_Route7_1_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_PEDRO_183, Unova_Route7_1_EventScript_Npc3_Intro, Unova_Route7_1_EventScript_Npc3_Defeat, Unova_Route7_1_EventScript_Npc3_Prize
+	msgbox Unova_Route7_1_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route7_1_EventScript_Npc3_Prize:
+	msgbox Unova_Route7_1_EventScript_Npc3_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ASPEAR_BERRY
+	msgbox Unova_Route7_1_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route7_1_EventScript_Npc3_Intro:
@@ -40,9 +46,21 @@ Unova_Route7_1_EventScript_Npc3_Defeat:
 Unova_Route7_1_EventScript_Npc3_Post:
 	.string "I did my best...\nI am satisfied!$"
 
+Unova_Route7_1_EventScript_Npc3_PrizeOffer:
+	.string "This is what a tree gave me!$"
+
+Unova_Route7_1_EventScript_Npc3_After:
+	.string "It's a slow business,\ngrowing a tree.\pNo need to rush.\nRaise strong Pokémon slowly.$"
+
 Unova_Route7_1_EventScript_Npc4::
-	trainerbattle_single TRAINER_BW_MARY_187, Unova_Route7_1_EventScript_Npc4_Intro, Unova_Route7_1_EventScript_Npc4_Defeat
-	msgbox Unova_Route7_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_MARY_187, Unova_Route7_1_EventScript_Npc4_Intro, Unova_Route7_1_EventScript_Npc4_Defeat, Unova_Route7_1_EventScript_Npc4_Prize
+	msgbox Unova_Route7_1_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route7_1_EventScript_Npc4_Prize:
+	msgbox Unova_Route7_1_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ASPEAR_BERRY
+	msgbox Unova_Route7_1_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route7_1_EventScript_Npc4_Intro:
@@ -53,6 +71,12 @@ Unova_Route7_1_EventScript_Npc4_Defeat:
 
 Unova_Route7_1_EventScript_Npc4_Post:
 	.string "Wasn't our style worthy?$"
+
+Unova_Route7_1_EventScript_Npc4_PrizeOffer:
+	.string "What do you let your Pokémon have?\nWhat is their style?$"
+
+Unova_Route7_1_EventScript_Npc4_After:
+	.string "First, we'll create our own style!\pBecause I am hopeless\nat social niceties and fashions!$"
 
 Unova_Route7_1_EventScript_Npc8::
 	finditem ITEM_PP_UP, 1

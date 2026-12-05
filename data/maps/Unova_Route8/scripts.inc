@@ -21,8 +21,14 @@ Unova_Route8_EventScript_Npc1_Post:
 	.string "How do I know that real Fishermen\nare so impatient?\pBecause we change places frantically\nif we cannot catch Pokémon!$"
 
 Unova_Route8_EventScript_Npc2::
-	trainerbattle_single TRAINER_BW_LEWIS_184, Unova_Route8_EventScript_Npc2_Intro, Unova_Route8_EventScript_Npc2_Defeat
-	msgbox Unova_Route8_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_LEWIS_184, Unova_Route8_EventScript_Npc2_Intro, Unova_Route8_EventScript_Npc2_Defeat, Unova_Route8_EventScript_Npc2_Prize
+	msgbox Unova_Route8_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route8_EventScript_Npc2_Prize:
+	msgbox Unova_Route8_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PECHA_BERRY
+	msgbox Unova_Route8_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route8_EventScript_Npc2_Intro:
@@ -33,6 +39,12 @@ Unova_Route8_EventScript_Npc2_Defeat:
 
 Unova_Route8_EventScript_Npc2_Post:
 	.string "OK!\nYou seem to cherish nature!$"
+
+Unova_Route8_EventScript_Npc2_PrizeOffer:
+	.string "When seasons change,\nMother Nature gives us this.$"
+
+Unova_Route8_EventScript_Npc2_After:
+	.string "Nature changes,\nand Pokémon evolve...\pHow can people change?$"
 
 Unova_Route8_EventScript_Npc3::
 	trainerbattle_single TRAINER_BW_LUMI_164, Unova_Route8_EventScript_Npc3_Intro, Unova_Route8_EventScript_Npc3_Defeat
@@ -63,8 +75,14 @@ Unova_Route8_EventScript_Npc4_Post:
 	.string "According to footstep\nfortune-telling...\pThose whose footsteps make a splish\nand a splosh are Trainers that Pokémon\llike.$"
 
 Unova_Route8_EventScript_Npc5::
-	trainerbattle_single TRAINER_BW_ANNIE_188, Unova_Route8_EventScript_Npc5_Intro, Unova_Route8_EventScript_Npc5_Defeat
-	msgbox Unova_Route8_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_ANNIE_188, Unova_Route8_EventScript_Npc5_Intro, Unova_Route8_EventScript_Npc5_Defeat, Unova_Route8_EventScript_Npc5_Prize
+	msgbox Unova_Route8_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route8_EventScript_Npc5_Prize:
+	msgbox Unova_Route8_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PECHA_BERRY
+	msgbox Unova_Route8_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route8_EventScript_Npc5_Intro:
@@ -75,6 +93,12 @@ Unova_Route8_EventScript_Npc5_Defeat:
 
 Unova_Route8_EventScript_Npc5_Post:
 	.string "What I wanted to see\nwas not YOUR strength...$"
+
+Unova_Route8_EventScript_Npc5_PrizeOffer:
+	.string "This is what Pokémon love.\nHere, take some!$"
+
+Unova_Route8_EventScript_Npc5_After:
+	.string "There is nature and there are cities,\nand it's lovely to have the choice.\pBoth people and Pokémon\ncan choose their favorite places!$"
 
 Unova_Route8_EventScript_Npc6::
 	finditem ITEM_POISON_BARB, 1

@@ -3,8 +3,14 @@ Unova_Route1_2_MapScripts::
 	.byte 0
 
 Unova_Route1_2_EventScript_Npc5::
-	trainerbattle_single TRAINER_BW_BRENDA_531, Unova_Route1_2_EventScript_Npc5_Intro, Unova_Route1_2_EventScript_Npc5_Defeat
-	msgbox Unova_Route1_2_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_BRENDA_531, Unova_Route1_2_EventScript_Npc5_Intro, Unova_Route1_2_EventScript_Npc5_Defeat, Unova_Route1_2_EventScript_Npc5_Prize
+	msgbox Unova_Route1_2_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route1_2_EventScript_Npc5_Prize:
+	msgbox Unova_Route1_2_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PERSIM_BERRY
+	msgbox Unova_Route1_2_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route1_2_EventScript_Npc5_Intro:
@@ -15,6 +21,12 @@ Unova_Route1_2_EventScript_Npc5_Defeat:
 
 Unova_Route1_2_EventScript_Npc5_Post:
 	.string "I lost, but during the battle,\nwe were connected. Right?$"
+
+Unova_Route1_2_EventScript_Npc5_PrizeOffer:
+	.string "This Berry may connect\nyou and your Pokémon.$"
+
+Unova_Route1_2_EventScript_Npc5_After:
+	.string "From today to tomorrow...\npeople, Pokémon, and the world...\pI love this connected feeling...$"
 
 Unova_Route1_2_EventScript_Npc6::
 	trainerbattle_single TRAINER_BW_SEAN_533, Unova_Route1_2_EventScript_Npc6_Intro, Unova_Route1_2_EventScript_Npc6_Defeat
@@ -31,8 +43,14 @@ Unova_Route1_2_EventScript_Npc6_Post:
 	.string "The dangling tip of the fishhook.\nI am just watching it.\pYes, in life, even meaningless things\ncan have meaning.$"
 
 Unova_Route1_2_EventScript_Npc7::
-	trainerbattle_single TRAINER_BW_CLAUDE_532, Unova_Route1_2_EventScript_Npc7_Intro, Unova_Route1_2_EventScript_Npc7_Defeat
-	msgbox Unova_Route1_2_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CLAUDE_532, Unova_Route1_2_EventScript_Npc7_Intro, Unova_Route1_2_EventScript_Npc7_Defeat, Unova_Route1_2_EventScript_Npc7_Prize
+	msgbox Unova_Route1_2_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route1_2_EventScript_Npc7_Prize:
+	msgbox Unova_Route1_2_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PERSIM_BERRY
+	msgbox Unova_Route1_2_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route1_2_EventScript_Npc7_Intro:
@@ -43,6 +61,12 @@ Unova_Route1_2_EventScript_Npc7_Defeat:
 
 Unova_Route1_2_EventScript_Npc7_Post:
 	.string "I have not crossed\nthe finish line of victory!$"
+
+Unova_Route1_2_EventScript_Npc7_PrizeOffer:
+	.string "I'm going to use this little rest\nto give you this present!$"
+
+Unova_Route1_2_EventScript_Npc7_After:
+	.string "Run and run in cities\nand on mountain paths!\pRun and feel the world around you\nwith your whole being!$"
 
 Unova_Route1_2_EventScript_Npc8::
 	finditem ITEM_MAX_ETHER, 1

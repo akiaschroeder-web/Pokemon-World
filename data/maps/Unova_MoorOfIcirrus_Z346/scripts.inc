@@ -51,8 +51,14 @@ Unova_MoorOfIcirrus_Z346_EventScript_Npc6_Post:
 	.string "If I find water, I drop in my fishing\nline.\pBecause even with a puddle,\nthere may be Pokémon\lthat I've never seen.$"
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc7::
-	trainerbattle_single TRAINER_BW_HARRY_583, Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Intro, Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Defeat
-	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_HARRY_583, Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Intro, Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Defeat, Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Prize
+	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Prize:
+	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Intro:
@@ -63,6 +69,12 @@ Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Defeat:
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc7_Post:
 	.string "I guess there's still\na lot I don't know!$"
+
+Unova_MoorOfIcirrus_Z346_EventScript_Npc7_PrizeOffer:
+	.string "If you are prepared,\nyou don't have to worry!$"
+
+Unova_MoorOfIcirrus_Z346_EventScript_Npc7_After:
+	.string "I'm researching what kinds of\nPokémon live around here.\pThat way, I can plan which Pokémon\nI should take along.$"
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc8::
 	trainerbattle_single TRAINER_BW_MARIAH_585, Unova_MoorOfIcirrus_Z346_EventScript_Npc8_Intro, Unova_MoorOfIcirrus_Z346_EventScript_Npc8_Defeat
@@ -79,8 +91,14 @@ Unova_MoorOfIcirrus_Z346_EventScript_Npc8_Post:
 	.string "I would feel sorry for boots\nif I cared about them getting dirty.\pPokémon are the same. Right?\nI feel sorry for them getting hurt,\lbut it makes them stronger.$"
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc9::
-	trainerbattle_single TRAINER_BW_CHLORIS_582, Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Intro, Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Defeat
-	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CHLORIS_582, Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Intro, Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Defeat, Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Prize
+	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Prize:
+	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc9_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Intro:
@@ -91,6 +109,12 @@ Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Defeat:
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc9_Post:
 	.string "This feeling of defeat...\nis like a bottomless swamp...$"
+
+Unova_MoorOfIcirrus_Z346_EventScript_Npc9_PrizeOffer:
+	.string "Please accept this Sitrus Berry\nas a token of our friendship!$"
+
+Unova_MoorOfIcirrus_Z346_EventScript_Npc9_After:
+	.string "Stay still and listen carefully!\nHear the sounds of nearby Pokémon...\lthe breath of trees and swamps.$"
 
 Unova_MoorOfIcirrus_Z346_EventScript_Npc10::
 	finditem ITEM_MAX_REVIVE, 1

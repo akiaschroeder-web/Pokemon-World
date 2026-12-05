@@ -31,8 +31,14 @@ Unova_Route11_EventScript_Npc1_Post:
 	.string "Quand j'aurai beaucoup, beaucoup\nvoyagé, je rentrerai à la maison,\let je pourrai raconter tout\lplein de choses à ma famille!$"
 
 Unova_Route11_EventScript_Npc2::
-	trainerbattle_single TRAINER_BW_CROFTON_455, Unova_Route11_EventScript_Npc2_Intro, Unova_Route11_EventScript_Npc2_Defeat
-	msgbox Unova_Route11_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CROFTON_455, Unova_Route11_EventScript_Npc2_Intro, Unova_Route11_EventScript_Npc2_Defeat, Unova_Route11_EventScript_Npc2_Prize
+	msgbox Unova_Route11_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route11_EventScript_Npc2_Prize:
+	msgbox Unova_Route11_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LEPPA_BERRY
+	msgbox Unova_Route11_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route11_EventScript_Npc2_Intro:
@@ -44,9 +50,21 @@ Unova_Route11_EventScript_Npc2_Defeat:
 Unova_Route11_EventScript_Npc2_Post:
 	.string "I cannot believe our attack\nhad no impact on you!!$"
 
+Unova_Route11_EventScript_Npc2_PrizeOffer:
+	.string "I admit your strength\nand give you this gift!$"
+
+Unova_Route11_EventScript_Npc2_After:
+	.string "Maybe I should train my body and mind\nby standing under a waterfall!$"
+
 Unova_Route11_EventScript_Npc3::
-	trainerbattle_single TRAINER_BW_THALIA_453, Unova_Route11_EventScript_Npc3_Intro, Unova_Route11_EventScript_Npc3_Defeat
-	msgbox Unova_Route11_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_THALIA_453, Unova_Route11_EventScript_Npc3_Intro, Unova_Route11_EventScript_Npc3_Defeat, Unova_Route11_EventScript_Npc3_Prize
+	msgbox Unova_Route11_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route11_EventScript_Npc3_Prize:
+	msgbox Unova_Route11_EventScript_Npc3_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LEPPA_BERRY
+	msgbox Unova_Route11_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route11_EventScript_Npc3_Intro:
@@ -57,6 +75,12 @@ Unova_Route11_EventScript_Npc3_Defeat:
 
 Unova_Route11_EventScript_Npc3_Post:
 	.string "You can understand each other\nvery well, too!$"
+
+Unova_Route11_EventScript_Npc3_PrizeOffer:
+	.string "When you see this Berry,\nplease remember us!$"
+
+Unova_Route11_EventScript_Npc3_After:
+	.string "I enjoy working as a Ranger, but I love\nto spend my time with Pokémon!\pWhatever happens, I won't leave\nmy Pokémon!$"
 
 Unova_Route11_EventScript_Npc4::
 	finditem ITEM_HYPER_POTION, 1

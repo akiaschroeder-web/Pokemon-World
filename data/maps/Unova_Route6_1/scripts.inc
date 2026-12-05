@@ -7,8 +7,14 @@ Unova_Route6_1_EventScript_Npc0::
 	end
 
 Unova_Route6_1_EventScript_Npc2::
-	trainerbattle_single TRAINER_BW_SHANTI_186, Unova_Route6_1_EventScript_Npc2_Intro, Unova_Route6_1_EventScript_Npc2_Defeat
-	msgbox Unova_Route6_1_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_SHANTI_186, Unova_Route6_1_EventScript_Npc2_Intro, Unova_Route6_1_EventScript_Npc2_Defeat, Unova_Route6_1_EventScript_Npc2_Prize
+	msgbox Unova_Route6_1_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route6_1_EventScript_Npc2_Prize:
+	msgbox Unova_Route6_1_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHERI_BERRY
+	msgbox Unova_Route6_1_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route6_1_EventScript_Npc2_Intro:
@@ -19,6 +25,12 @@ Unova_Route6_1_EventScript_Npc2_Defeat:
 
 Unova_Route6_1_EventScript_Npc2_Post:
 	.string "In fact, we learned\nall about you!$"
+
+Unova_Route6_1_EventScript_Npc2_PrizeOffer:
+	.string "Do you know much\nabout this Berry?$"
+
+Unova_Route6_1_EventScript_Npc2_After:
+	.string "Listen carefully...\pYou may hear the sound\nof breathing Pokémon and plants.$"
 
 Unova_Route6_1_EventScript_Npc3::
 	trainerbattle_single TRAINER_BW_RON_257, Unova_Route6_1_EventScript_Npc3_Intro, Unova_Route6_1_EventScript_Npc3_Defeat
@@ -35,8 +47,14 @@ Unova_Route6_1_EventScript_Npc3_Post:
 	.string "Why don't you go discover\nsomething else?$"
 
 Unova_Route6_1_EventScript_Npc4::
-	trainerbattle_single TRAINER_BW_RICHARD_182, Unova_Route6_1_EventScript_Npc4_Intro, Unova_Route6_1_EventScript_Npc4_Defeat
-	msgbox Unova_Route6_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_RICHARD_182, Unova_Route6_1_EventScript_Npc4_Intro, Unova_Route6_1_EventScript_Npc4_Defeat, Unova_Route6_1_EventScript_Npc4_Prize
+	msgbox Unova_Route6_1_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_Route6_1_EventScript_Npc4_Prize:
+	msgbox Unova_Route6_1_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHERI_BERRY
+	msgbox Unova_Route6_1_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_Route6_1_EventScript_Npc4_Intro:
@@ -47,6 +65,12 @@ Unova_Route6_1_EventScript_Npc4_Defeat:
 
 Unova_Route6_1_EventScript_Npc4_Post:
 	.string "Naaatuuure!$"
+
+Unova_Route6_1_EventScript_Npc4_PrizeOffer:
+	.string "If I use this, will my Pokémon\nalso become energetic?$"
+
+Unova_Route6_1_EventScript_Npc4_After:
+	.string "When we are surrounded by green, we\nfeel more energetic. Don't you think?\lThank you, Mother Nature!$"
 
 Unova_Route6_1_EventScript_Npc5::
 	trainerbattle_single TRAINER_BW_TIHANA_162, Unova_Route6_1_EventScript_Npc5_Intro, Unova_Route6_1_EventScript_Npc5_Defeat

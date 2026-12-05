@@ -87,8 +87,16 @@ Unova_PinwheelForest_1_EventScript_Npc11::
 	end
 
 Unova_PinwheelForest_1_EventScript_Npc12::
-	trainerbattle_single TRAINER_BW_SHERY_546, Unova_PinwheelForest_1_EventScript_Npc12_Intro, Unova_PinwheelForest_1_EventScript_Npc12_Defeat
-	msgbox Unova_PinwheelForest_1_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_SHERY_546, Unova_PinwheelForest_1_EventScript_Npc12_Intro, Unova_PinwheelForest_1_EventScript_Npc12_Defeat, Unova_PinwheelForest_1_EventScript_Npc12_Heal
+Unova_PinwheelForest_1_EventScript_Npc12_Heal:
+	msgbox Unova_PinwheelForest_1_EventScript_Npc12_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova_PinwheelForest_1_EventScript_Npc12_Healed, MSGBOX_AUTOCLOSE
 	end
 
 Unova_PinwheelForest_1_EventScript_Npc12_Intro:
@@ -99,6 +107,12 @@ Unova_PinwheelForest_1_EventScript_Npc12_Defeat:
 
 Unova_PinwheelForest_1_EventScript_Npc12_Post:
 	.string "Oh, my...\nYou are very tough!$"
+
+Unova_PinwheelForest_1_EventScript_Npc12_HealOffer:
+	.string "Tough Trainer!\nI will make your Pokémon healthy.$"
+
+Unova_PinwheelForest_1_EventScript_Npc12_Healed:
+	.string "Around Pinwheel Forest, many Pokémon\nuse moves to inflict problems such as\lpoison and paralysis.\lIf anything happens, let me know!$"
 
 Unova_PinwheelForest_1_EventScript_Npc13::
 	finditem ITEM_ETHER, 1

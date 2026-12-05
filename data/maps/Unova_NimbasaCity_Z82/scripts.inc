@@ -70,8 +70,14 @@ Unova_NimbasaCity_Z82_EventScript_Npc3_NotEnough:
 	.string "You need two Pokémon to battle us!$"
 
 Unova_NimbasaCity_Z82_EventScript_Npc4::
-	trainerbattle_single TRAINER_BW_CLINT_363, Unova_NimbasaCity_Z82_EventScript_Npc4_Intro, Unova_NimbasaCity_Z82_EventScript_Npc4_Defeat
-	msgbox Unova_NimbasaCity_Z82_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CLINT_363, Unova_NimbasaCity_Z82_EventScript_Npc4_Intro, Unova_NimbasaCity_Z82_EventScript_Npc4_Defeat, Unova_NimbasaCity_Z82_EventScript_Npc4_Prize
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_NimbasaCity_Z82_EventScript_Npc4_Prize:
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_FRESH_WATER
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_NimbasaCity_Z82_EventScript_Npc4_Intro:
@@ -83,9 +89,21 @@ Unova_NimbasaCity_Z82_EventScript_Npc4_Defeat:
 Unova_NimbasaCity_Z82_EventScript_Npc4_Post:
 	.string "The battle made me\neven thirstier!$"
 
+Unova_NimbasaCity_Z82_EventScript_Npc4_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc4_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
+
 Unova_NimbasaCity_Z82_EventScript_Npc5::
-	trainerbattle_single TRAINER_BW_CLINT_363, Unova_NimbasaCity_Z82_EventScript_Npc5_Intro, Unova_NimbasaCity_Z82_EventScript_Npc5_Defeat
-	msgbox Unova_NimbasaCity_Z82_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CLINT_363, Unova_NimbasaCity_Z82_EventScript_Npc5_Intro, Unova_NimbasaCity_Z82_EventScript_Npc5_Defeat, Unova_NimbasaCity_Z82_EventScript_Npc5_Prize
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_NimbasaCity_Z82_EventScript_Npc5_Prize:
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_FRESH_WATER
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_NimbasaCity_Z82_EventScript_Npc5_Intro:
@@ -97,9 +115,21 @@ Unova_NimbasaCity_Z82_EventScript_Npc5_Defeat:
 Unova_NimbasaCity_Z82_EventScript_Npc5_Post:
 	.string "The battle made me\neven thirstier!$"
 
+Unova_NimbasaCity_Z82_EventScript_Npc5_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc5_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
+
 Unova_NimbasaCity_Z82_EventScript_Npc6::
-	trainerbattle_single TRAINER_BW_CLINT_363, Unova_NimbasaCity_Z82_EventScript_Npc6_Intro, Unova_NimbasaCity_Z82_EventScript_Npc6_Defeat
-	msgbox Unova_NimbasaCity_Z82_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_CLINT_363, Unova_NimbasaCity_Z82_EventScript_Npc6_Intro, Unova_NimbasaCity_Z82_EventScript_Npc6_Defeat, Unova_NimbasaCity_Z82_EventScript_Npc6_Prize
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_NimbasaCity_Z82_EventScript_Npc6_Prize:
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc6_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_FRESH_WATER
+	msgbox Unova_NimbasaCity_Z82_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_NimbasaCity_Z82_EventScript_Npc6_Intro:
@@ -110,6 +140,12 @@ Unova_NimbasaCity_Z82_EventScript_Npc6_Defeat:
 
 Unova_NimbasaCity_Z82_EventScript_Npc6_Post:
 	.string "The battle made me\neven thirstier!$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc6_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova_NimbasaCity_Z82_EventScript_Npc6_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova_NimbasaCity_Z82_EventScript_Npc7::
 	bwscript 82, 4

@@ -80,8 +80,14 @@ Unova_PinwheelForest_Z155_EventScript_Npc8_Post:
 	.string "You know, there's a pedestal at the\nentrance of each Pokémon Gym.\pIf you get that Gym's Badge,\nyour name will be carved there.$"
 
 Unova_PinwheelForest_Z155_EventScript_Npc9::
-	trainerbattle_single TRAINER_BW_MIGUEL_28, Unova_PinwheelForest_Z155_EventScript_Npc9_Intro, Unova_PinwheelForest_Z155_EventScript_Npc9_Defeat
-	msgbox Unova_PinwheelForest_Z155_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_MIGUEL_28, Unova_PinwheelForest_Z155_EventScript_Npc9_Intro, Unova_PinwheelForest_Z155_EventScript_Npc9_Defeat, Unova_PinwheelForest_Z155_EventScript_Npc9_Prize
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_PinwheelForest_Z155_EventScript_Npc9_Prize:
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc9_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PECHA_BERRY
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_PinwheelForest_Z155_EventScript_Npc9_Intro:
@@ -93,9 +99,21 @@ Unova_PinwheelForest_Z155_EventScript_Npc9_Defeat:
 Unova_PinwheelForest_Z155_EventScript_Npc9_Post:
 	.string "Did you feel my wildness?$"
 
+Unova_PinwheelForest_Z155_EventScript_Npc9_PrizeOffer:
+	.string "I'm sure you can fully\nutilize this.$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc9_After:
+	.string "If you blend into the wilderness too\nwell, you won't be noticed by Pokémon,\llet alone by people. That is a problem...$"
+
 Unova_PinwheelForest_Z155_EventScript_Npc10::
-	trainerbattle_single TRAINER_BW_FORREST_26, Unova_PinwheelForest_Z155_EventScript_Npc10_Intro, Unova_PinwheelForest_Z155_EventScript_Npc10_Defeat
-	msgbox Unova_PinwheelForest_Z155_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_FORREST_26, Unova_PinwheelForest_Z155_EventScript_Npc10_Intro, Unova_PinwheelForest_Z155_EventScript_Npc10_Defeat, Unova_PinwheelForest_Z155_EventScript_Npc10_Prize
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc10_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_PinwheelForest_Z155_EventScript_Npc10_Prize:
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc10_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHESTO_BERRY
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc10_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_PinwheelForest_Z155_EventScript_Npc10_Intro:
@@ -107,9 +125,21 @@ Unova_PinwheelForest_Z155_EventScript_Npc10_Defeat:
 Unova_PinwheelForest_Z155_EventScript_Npc10_Post:
 	.string "What a huge mistake to lose\na battle in Pinwheel Forest!$"
 
+Unova_PinwheelForest_Z155_EventScript_Npc10_PrizeOffer:
+	.string "A Ranger always has one of these.\nI'll give it to you!$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc10_After:
+	.string "The forest is alive...\pSomething changes every day,\nso it's fun to patrol!$"
+
 Unova_PinwheelForest_Z155_EventScript_Npc11::
-	trainerbattle_single TRAINER_BW_IRENE_27, Unova_PinwheelForest_Z155_EventScript_Npc11_Intro, Unova_PinwheelForest_Z155_EventScript_Npc11_Defeat
-	msgbox Unova_PinwheelForest_Z155_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_IRENE_27, Unova_PinwheelForest_Z155_EventScript_Npc11_Intro, Unova_PinwheelForest_Z155_EventScript_Npc11_Defeat, Unova_PinwheelForest_Z155_EventScript_Npc11_Prize
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc11_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_PinwheelForest_Z155_EventScript_Npc11_Prize:
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc11_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PECHA_BERRY
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc11_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_PinwheelForest_Z155_EventScript_Npc11_Intro:
@@ -121,9 +151,21 @@ Unova_PinwheelForest_Z155_EventScript_Npc11_Defeat:
 Unova_PinwheelForest_Z155_EventScript_Npc11_Post:
 	.string "In this situation...\nAll that comes out is a sigh...$"
 
+Unova_PinwheelForest_Z155_EventScript_Npc11_PrizeOffer:
+	.string "Well, a sigh and this lovely gift for you!$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc11_After:
+	.string "Different Pokémon can be found\nin different places.\pDoes that mean there is\na perfect place for everyone?$"
+
 Unova_PinwheelForest_Z155_EventScript_Npc12::
-	trainerbattle_single TRAINER_BW_AUDRA_29, Unova_PinwheelForest_Z155_EventScript_Npc12_Intro, Unova_PinwheelForest_Z155_EventScript_Npc12_Defeat
-	msgbox Unova_PinwheelForest_Z155_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_AUDRA_29, Unova_PinwheelForest_Z155_EventScript_Npc12_Intro, Unova_PinwheelForest_Z155_EventScript_Npc12_Defeat, Unova_PinwheelForest_Z155_EventScript_Npc12_Prize
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc12_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova_PinwheelForest_Z155_EventScript_Npc12_Prize:
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc12_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHESTO_BERRY
+	msgbox Unova_PinwheelForest_Z155_EventScript_Npc12_After, MSGBOX_AUTOCLOSE
 	end
 
 Unova_PinwheelForest_Z155_EventScript_Npc12_Intro:
@@ -134,6 +176,12 @@ Unova_PinwheelForest_Z155_EventScript_Npc12_Defeat:
 
 Unova_PinwheelForest_Z155_EventScript_Npc12_Post:
 	.string "You and your Pokémon make a great\nteam!$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc12_PrizeOffer:
+	.string "This is one of the powers\nI got from nature.$"
+
+Unova_PinwheelForest_Z155_EventScript_Npc12_After:
+	.string "Even the things you can't do alone,\nif you're with someone else...\pThat's right. We always\nhave Pokémon around us.\lIsn't that great?$"
 
 Unova_PinwheelForest_Z155_EventScript_Npc13::
 	trainerbattle_single TRAINER_BW_SAMMY_30, Unova_PinwheelForest_Z155_EventScript_Npc13_Intro, Unova_PinwheelForest_Z155_EventScript_Npc13_Defeat

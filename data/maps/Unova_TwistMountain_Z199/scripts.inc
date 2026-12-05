@@ -60,8 +60,16 @@ Unova_TwistMountain_Z199_EventScript_Npc7::
 	end
 
 Unova_TwistMountain_Z199_EventScript_Npc8::
-	trainerbattle_single TRAINER_BW_HANK_151, Unova_TwistMountain_Z199_EventScript_Npc8_Intro, Unova_TwistMountain_Z199_EventScript_Npc8_Defeat
-	msgbox Unova_TwistMountain_Z199_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_BW_HANK_151, Unova_TwistMountain_Z199_EventScript_Npc8_Intro, Unova_TwistMountain_Z199_EventScript_Npc8_Defeat, Unova_TwistMountain_Z199_EventScript_Npc8_Heal
+Unova_TwistMountain_Z199_EventScript_Npc8_Heal:
+	msgbox Unova_TwistMountain_Z199_EventScript_Npc8_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova_TwistMountain_Z199_EventScript_Npc8_Healed, MSGBOX_AUTOCLOSE
 	end
 
 Unova_TwistMountain_Z199_EventScript_Npc8_Intro:
@@ -72,6 +80,12 @@ Unova_TwistMountain_Z199_EventScript_Npc8_Defeat:
 
 Unova_TwistMountain_Z199_EventScript_Npc8_Post:
 	.string "Your team is very healthy. Let me\njust fix your team up a little bit...$"
+
+Unova_TwistMountain_Z199_EventScript_Npc8_HealOffer:
+	.string "After a Pokémon battle,\nlet them recover slowly.$"
+
+Unova_TwistMountain_Z199_EventScript_Npc8_Healed:
+	.string "Health is always crucial!\nIt really is.$"
 
 Unova_TwistMountain_Z199_OnLoad_3:
 	bwscript_init 199, 3
