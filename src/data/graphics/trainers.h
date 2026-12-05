@@ -767,6 +767,12 @@ const u16 gTrainerPalette_PwOrasMay[] = INCGFX_U16("graphics/trainers/front_pics
 const u8 gTrainerBackPic_PwOrasMay[] = INCGFX_U8("graphics/trainers/back_pics/may_oras.png", ".4bpp");
 const u16 gTrainerBackPicPalette_PwOrasMay[] = INCGFX_U16("graphics/trainers/back_pics/may_oras.png", ".gbapal");
 
+// Pokémon World: Red in Alola (hand-drawn on FireRed Red's front and back pictures, after the Sun & Moon concept sheet)
+const u32 gTrainerFrontPic_PwAlolaRed[] = INCGFX_U32("graphics/trainers/front_pics/red_alola.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwAlolaRed[] = INCGFX_U16("graphics/trainers/front_pics/red_alola.png", ".gbapal");
+const u8 gTrainerBackPic_PwAlolaRed[] = INCGFX_U8("graphics/trainers/back_pics/red_alola.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwAlolaRed[] = INCGFX_U16("graphics/trainers/back_pics/red_alola.png", ".gbapal");
+
 #include "trainers_hns_gfx.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_gfx.h" // Pokémon World: Pokémon Black's battle pictures (generated)
 #include "trainers_unova_back.h" // Pokémon World: Pokémon Black's battle back sprites (bw/backpics.py)
@@ -1725,6 +1731,11 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwOrasMay, gTrainerPalette_PwOrasMay),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_PwOrasMay, gTrainerBackPicPalette_PwOrasMay, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_PW_ALOLA_RED] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwAlolaRed, gTrainerPalette_PwAlolaRed),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwAlolaRed, gTrainerBackPicPalette_PwAlolaRed, sBackAnims_Kanto),
     },
 #include "trainers_hns_table.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_table.h" // Pokémon World: Pokémon Black's battle pictures (generated)

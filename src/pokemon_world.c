@@ -314,8 +314,8 @@ static const struct PwOutfit sPwOutfits[] =
     {PW_DESIGN_BRENDAN, COMPOUND_STRING("ORAS"),            PLAYER_SET(gObjectEventGraphicsInfo_PwOrasBrendan), TRAINER_PIC_PW_ORAS_BRENDAN},
     {PW_DESIGN_MAY,     COMPOUND_STRING("ORAS"),            PLAYER_SET(gObjectEventGraphicsInfo_PwOrasMay),     TRAINER_PIC_PW_ORAS_MAY},
     // Red in Alola (the owner's walking sheet, on Red's own sheets; tools/pokemon_world/frlg_designs.py).
-    // No battle pictures of his own yet: FireRed Red's.
-    {PW_DESIGN_RED,     COMPOUND_STRING("Alola"),           FRLG_SET(gObjectEventGraphicsInfo_PwAlolaRed, gObjectEventGraphicsInfo_PwAlolaRed), TRAINER_PIC_RED},
+    // Battle pictures hand-drawn on FireRed Red's (graphics/trainers/{front,back}_pics/red_alola.png).
+    {PW_DESIGN_RED,     COMPOUND_STRING("Alola"),           FRLG_SET(gObjectEventGraphicsInfo_PwAlolaRed, gObjectEventGraphicsInfo_PwAlolaRed), TRAINER_PIC_PW_ALOLA_RED},
 };
 
 // Old saves have no design: they play as Emerald's Brendan or May.
