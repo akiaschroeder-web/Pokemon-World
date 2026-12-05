@@ -694,8 +694,6 @@ def main():
     known_items = vmdata.const_names('include/constants/items.h', 'ITEM_')
 
     def item_of(bw):
-        if 0 < bw < len(item_names) and item_names[bw] == "Town Map":
-            return "ITEM_UNOVA_TOWN_MAP"   # each region has its own Town Map
         return vmdata.item_const(item_names[bw], known_items) if 0 < bw < len(item_names) and item_names[bw] else None
     bw_items.write_prices(rom, item_of)               # Black's prices, for Unova (src/item.c GetItemPrice)
     dex = encounters.species_names()

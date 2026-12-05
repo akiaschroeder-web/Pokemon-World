@@ -59,7 +59,8 @@ ITEM_FIXES = {'PARLYZ_HEAL': 'PARALYZE_HEAL', 'THUNDERSTONE': 'THUNDER_STONE', '
               'NEVERMELTICE': 'NEVER_MELT_ICE', 'SILVERPOWDER': 'SILVER_POWDER', 'TWISTEDSPOON': 'TWISTED_SPOON',
               'ENERGYPOWDER': 'ENERGY_POWDER', 'KINGS_ROCK': 'KINGS_ROCK', 'X_DEFEND': 'X_DEFENSE',
               'X_SPECIAL': 'X_SP_ATK', 'X_SP_DEF': 'X_SP_DEF', 'DOWSING_MCHN': 'DOWSING_MACHINE',
-              'POKE_BALL': 'POKE_BALL', 'TM_V_PASS': 'TM_V_PASS'}
+              'POKE_BALL': 'POKE_BALL', 'TM_V_PASS': 'TM_V_PASS',
+              'TOWN_MAP': 'UNOVA_TOWN_MAP'}   # each region has its own Town Map (Kanto's is ITEM_TOWN_MAP)
 
 
 def item_const(name, known):
