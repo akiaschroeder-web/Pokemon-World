@@ -54,6 +54,7 @@ struct BattleCalcValues
 void HandleAction_ThrowBall(void);
 void HandleAction_Shift(void);
 bool32 CanBattlerShift(enum BattlerId battler);
+bool32 ShouldTripleMoveToCenter(void);
 enum BattleWeather GetBattleWeather(u32 weather);
 bool32 EndOrContinueWeather(void);
 enum DamageCategory GetReflectDamageMoveDamageCategory(enum BattlerId battler, enum Move move);

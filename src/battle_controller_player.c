@@ -373,9 +373,10 @@ static void HandleInputChooseAction(enum BattlerId battler)
     }
     else if (JOY_NEW(B_BUTTON) || gPlayerDpadHoldFrames > 59)
     {
-        if (IsDoubleBattle()
-         && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT
-         && !(gAbsentBattlerFlags & (1u << GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
+        if ((IsTripleBattle() ? GetPreviousActionChooser(battler) != MAX_BATTLERS_COUNT // Pokémon World: back to the one before
+                              : (IsDoubleBattle()
+                                 && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT
+                                 && !(gAbsentBattlerFlags & (1u << GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))))
          && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         {
             // Return item to bag if partner had selected one (if consumable).

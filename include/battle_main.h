@@ -96,6 +96,7 @@ void BattleTurnPassed(void);
 bool32 EndTurnEvents(void);
 u8 IsRunningFromBattleImpossible(enum BattlerId battler);
 void SwitchTwoBattlersInParty(enum BattlerId battler, enum BattlerId battler2);
+enum BattlerId GetPreviousActionChooser(enum BattlerId battler);
 void SwitchPartyOrder(enum BattlerId battler);
 void SwapTurnOrder(u8 id1, u8 id2);
 u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect);

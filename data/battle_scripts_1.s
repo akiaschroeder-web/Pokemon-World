@@ -778,6 +778,13 @@ BattleScript_ActionShift::
 BattleScript_ActionShiftEnd:
 	end
 
+@ Pokémon World: a triple battle's last two Pokémon, out of each other's reach, move to the middles
+BattleScript_TripleMoveToCenterRet::
+	callnative BS_TripleMoveToCenter
+	printstring STRINGID_PKMNSMOVEDTOCENTER
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_EffectFairyLock::
 	attackcanceler
 	trysetfairylock BattleScript_ButItFailed

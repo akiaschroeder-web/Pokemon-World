@@ -907,6 +907,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
     [STRINGID_PKMNMOVEDTOCENTER]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} moved to the center!"),
+    [STRINGID_PKMNSMOVEDTOCENTER]                   = COMPOUND_STRING("The Pokémon moved to the center!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

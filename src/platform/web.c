@@ -852,6 +852,14 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattlerHp(int battler, int hp)
     SetMonData(GetBattlerMon(battler), MON_DATA_HP, &hp);
 }
 
+// The harness: set a party Pokemon's HP (to leave a battle without replacements)
+EMSCRIPTEN_KEEPALIVE void Web_DebugPartyHp(int slot, int hp)
+{
+    if (slot < 0 || slot >= PARTY_SIZE)
+        return;
+    SetMonData(&gPlayerParty[slot], MON_DATA_HP, &hp);
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
 {
     if (type == 0)

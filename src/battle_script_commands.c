@@ -9715,6 +9715,25 @@ void BS_AllySwitchSwapBattler(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// Pokémon World: a triple battle's last two Pokémon, out of each other's reach, move to the middles
+void BS_TripleMoveToCenter(void)
+{
+    NATIVE_ARGS();
+
+    for (enum BattlerId b = 0; b < gBattlersCount; b++)
+    {
+        enum BattlerId center = GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | GetBattlerSide(b));
+        u8 temp;
+
+        if (IsBattlerCenter(b) || !IsBattlerAlive(b) || IsBattlerAlive(center))
+            continue;
+        if (!IsOnPlayerSide(b)) // who fought the foe goes with it
+            SWAP(gSentPokesToOpponent[SentPokesSlot(b)], gSentPokesToOpponent[SentPokesSlot(center)], temp);
+        MoveBattlerToEmptySlot(b, center);
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 // Pokémon World: a triple battle's side Pokémon moves to the middle, and the middle one to its place
 void BS_TripleShift(void)
 {
@@ -12064,7 +12083,9 @@ void BS_EndTurnEvents(void)
     if (gBattleOutcome != 0)
         return;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+    if (ShouldTripleMoveToCenter()) // Pokémon World
+        BattleScriptCall(BattleScript_TripleMoveToCenterRet);
+    else if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
         BattleScriptCall(BattleScript_PalacePrintFlavorTextRet);
     else if (gBattleTypeFlags & BATTLE_TYPE_ARENA && gBattleStruct->eventState.arenaTurn == 0)
         BattleScriptCall(BattleScript_ArenaTurnBeginningRet);

@@ -609,5 +609,6 @@ extern const struct BattleAnimBackground gBattleAnimBackgroundTable[];
 
 // Pokémon World: swap two battlers' Pokémon (Ally Switch's swap, and a triple battle's Shift)
 void SwapBattlersPositions(enum BattlerId battler1, enum BattlerId battler2);
+void MoveBattlerToEmptySlot(enum BattlerId from, enum BattlerId to);
 
 #endif // GUARD_BATTLE_ANIM_H

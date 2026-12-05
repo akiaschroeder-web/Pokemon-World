@@ -6850,6 +6850,24 @@ void SwapBattlersPositions(enum BattlerId battler1, enum BattlerId battler2)
     UpdateIndicatorVisibilityAndType(gHealthboxSpriteIds[battler2], FALSE);
 }
 
+// Pokémon World: move a battler's Pokémon to a fainted battler's empty place (a triple battle's middle)
+void MoveBattlerToEmptySlot(enum BattlerId from, enum BattlerId to)
+{
+    u32 absentFrom = (gAbsentBattlerFlags >> from) & 1, absentTo = (gAbsentBattlerFlags >> to) & 1;
+
+    DestroySprite(&gSprites[gBattlerSpriteIds[from]]); // the empty place's sprite went when it fainted
+    SwapBattlersData(from, to, TRUE);
+    gBattlerSpriteIds[from] = MAX_SPRITES;              // a fainted Pokémon gets no sprite
+    if (!IsOnPlayerSide(from))
+        HideBattlerShadowSprite(from);
+    gAbsentBattlerFlags &= ~((1u << from) | (1u << to));
+    gAbsentBattlerFlags |= (absentTo << from) | (absentFrom << to);
+    SetHealthboxSpriteInvisible(gHealthboxSpriteIds[from]);
+    SetHealthboxSpriteVisible(gHealthboxSpriteIds[to]);
+    UpdateIndicatorVisibilityAndType(gHealthboxSpriteIds[from], TRUE);
+    UpdateIndicatorVisibilityAndType(gHealthboxSpriteIds[to], FALSE);
+}
+
 static void AnimTask_DoubleTeam_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];

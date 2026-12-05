@@ -3817,6 +3817,28 @@ enum
 };
 
 // Pokémon World: a triple battle's side chooses its actions left, then middle, then right
+// Pokémon World: the battler that chose its action just before this one (B goes back to it), or
+// MAX_BATTLERS_COUNT for the first to choose. A triple battle's order is left, middle, right.
+enum BattlerId GetPreviousActionChooser(enum BattlerId battler)
+{
+    u32 side = GetBattlerSide(battler);
+    enum BattlerId left = GetBattlerAtPosition(side | B_FLANK_LEFT);
+    enum BattlerId center = GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | side);
+
+    if (!IsTripleBattle())
+        return GetPartnerBattler(battler);
+    if (IsBattlerCenter(battler))
+        return (gAbsentBattlerFlags & (1u << left)) ? MAX_BATTLERS_COUNT : left;
+    if (battler & BIT_FLANK)
+    {
+        if (!(gAbsentBattlerFlags & (1u << center)))
+            return center;
+        if (!(gAbsentBattlerFlags & (1u << left)))
+            return left;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
 static bool32 IsTriplePreviousChooserDone(enum BattlerPosition position)
 {
     enum BattlerPosition side = position & BIT_SIDE;
@@ -4042,45 +4064,48 @@ static void HandleTurnActionSelectionState(void)
                     }
                     break;
                 case B_ACTION_CANCEL_PARTNER:
+                {
+                    enum BattlerId previous = GetPreviousActionChooser(battler); // Pokémon World: a triple battle's order
                     gBattleCommunication[battler] = STATE_WAIT_SET_BEFORE_ACTION;
-                    gBattleCommunication[GetPartnerBattler(battler)] = STATE_BEFORE_ACTION_CHOSEN;
+                    gBattleCommunication[previous] = STATE_BEFORE_ACTION_CHOSEN;
                     RecordedBattle_ClearBattlerAction(battler, 1);
-                    if (gBattleMons[GetPartnerBattler(battler)].volatiles.multipleTurns
-                        || gBattleMons[GetPartnerBattler(battler)].volatiles.rechargeTimer > 0)
+                    if (gBattleMons[previous].volatiles.multipleTurns
+                        || gBattleMons[previous].volatiles.rechargeTimer > 0)
                     {
                         BtlController_EmitEndBounceEffect(battler, B_COMM_TO_CONTROLLER);
                         MarkBattlerForControllerExec(battler);
                         return;
                     }
-                    else if (gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_SWITCH)
+                    else if (gChosenActionByBattler[previous] == B_ACTION_SWITCH)
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 2);
+                        RecordedBattle_ClearBattlerAction(previous, 2);
                     }
-                    else if (gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_RUN)
+                    else if (gChosenActionByBattler[previous] == B_ACTION_RUN)
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 1);
+                        RecordedBattle_ClearBattlerAction(previous, 1);
                     }
-                    else if (gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_USE_MOVE
-                             && (gProtectStructs[GetPartnerBattler(battler)].noValidMoves
-                                || gBattleMons[GetPartnerBattler(battler)].volatiles.encoredMove))
+                    else if (gChosenActionByBattler[previous] == B_ACTION_USE_MOVE
+                             && (gProtectStructs[previous].noValidMoves
+                                || gBattleMons[previous].volatiles.encoredMove))
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 1);
+                        RecordedBattle_ClearBattlerAction(previous, 1);
                     }
                     else if (gBattleTypeFlags & BATTLE_TYPE_PALACE
-                             && gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_USE_MOVE)
+                             && gChosenActionByBattler[previous] == B_ACTION_USE_MOVE)
                     {
                         gRngValue = gBattlePalaceMoveSelectionRngValue;
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 1);
+                        RecordedBattle_ClearBattlerAction(previous, 1);
                     }
                     else
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 3);
+                        RecordedBattle_ClearBattlerAction(previous, 3);
                     }
 
-                    gBattleStruct->gimmick.toActivate &= ~((1u << GetPartnerPosition(GetBattlerPosition(battler))));
+                    gBattleStruct->gimmick.toActivate &= ~(1u << previous); // Pokémon World: the battler, not a position
                     BtlController_EmitEndBounceEffect(battler, B_COMM_TO_CONTROLLER);
                     MarkBattlerForControllerExec(battler);
                     return;
+                }
                 case B_ACTION_DEBUG:
                     BtlController_EmitDebugMenu(battler, B_COMM_TO_CONTROLLER);
                     MarkBattlerForControllerExec(battler);

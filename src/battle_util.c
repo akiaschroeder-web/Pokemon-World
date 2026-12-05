@@ -1009,6 +1009,26 @@ bool32 CanBattlerShift(enum BattlerId battler)
     return IsBattlerAlive(GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | GetBattlerSide(battler)));
 }
 
+// Pokémon World: whether a triple battle is down to one Pokémon a side, out of each other's reach
+bool32 ShouldTripleMoveToCenter(void)
+{
+    enum BattlerId lone[NUM_BATTLE_SIDES];
+    u32 count[NUM_BATTLE_SIDES] = {0};
+
+    if (!IsTripleBattle())
+        return FALSE;
+    for (enum BattlerId b = 0; b < gBattlersCount; b++)
+    {
+        if (IsBattlerAlive(b))
+        {
+            lone[GetBattlerSide(b)] = b;
+            count[GetBattlerSide(b)]++;
+        }
+    }
+    return count[B_SIDE_PLAYER] == 1 && count[B_SIDE_OPPONENT] == 1
+        && !AreBattlersAdjacent(lone[B_SIDE_PLAYER], lone[B_SIDE_OPPONENT]);
+}
+
 // Pokémon World: a triple battle's side Pokémon moves to the middle
 void HandleAction_Shift(void)
 {
