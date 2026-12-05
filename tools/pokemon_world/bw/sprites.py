@@ -18,6 +18,7 @@ import re
 import struct
 
 import nitro
+import model_sprites
 
 PIC_DIR = 'graphics/object_events/pics/unova'
 PAL_TAG_START = 0x2100     # OBJ_EVENT_PAL_TAG_UNOVA_*: after Heart & Soul's 0x1Fxx tags
@@ -47,6 +48,16 @@ def is_blank(rom, obj):
     if i >= struct.unpack_from('<I', reg, 0)[0]:
         return False
     return reg[4 + 0x1C * i + 2] == 0
+
+
+def model_res(rom, obj):
+    """The registry entry's resource when it is a 3D model (a/0/4/9 files 0-5), else None."""
+    reg = rom.narc('a/0/4/8')[0]
+    i = registry_index(obj)
+    if i >= struct.unpack_from('<I', reg, 0)[0] or reg[4 + 0x1C * i + 2] == 0:
+        return None
+    res = struct.unpack_from('<H', reg, 4 + 0x1C * i + 0x10)[0]
+    return res if res < 6 else None
 
 
 def frames_of(rom, obj):
@@ -223,16 +234,23 @@ def write(rom, objs):
     gfx, pics, infos, pals, ptrs, externs, consts, tags, poses = [], [], [], [], [], [], [], [], []
     for obj in sorted(objs):
         r = frames_of(rom, obj)
+        model = False
+        if not r and model_res(rom, obj) is not None:
+            # a 3D model: one still frame drawn from it (bw/model_sprites.py); it has its own shadow
+            m = model_sprites.model_sprite(rom, obj, model_res(rom, obj))
+            if m:
+                r = m + ('model',)
+                model = True
         if not r:
             continue
         frames, pal, (w, h), layout = r
-        em = emerald_frames(frames, w, h, layout)
+        em = list(frames) if model else emerald_frames(frames, w, h, layout)
         name = 'obj%d' % obj
         camel = 'UnovaObj%d' % obj
         const = 'OBJ_EVENT_GFX_UNOVA_OBJ%d' % obj
         tag = 'OBJ_EVENT_PAL_TAG_UNOVA_OBJ%d' % obj
         inanimate = len(em) == 1
-        anims, proc = special_anims(rom, obj) or (None, None)
+        anims, proc = (None, None) if model else (special_anims(rom, obj) or (None, None))
         anim_table = 'sAnimTable_Inanimate' if inanimate else 'sAnimTable_Standard'
         if anims:     # the poses: Black's frames past the walking ones go after ours (same indexes kept)
             first_extra = frame_map(layout, len(frames), proc == 18)[1]
@@ -256,10 +274,10 @@ def write(rom, objs):
     .width = %d,
     .height = %d,
     .paletteSlot = PALSLOT_NPC_1,
-    .shadowSize = SHADOW_SIZE_M,
+    .shadowSize = %s,
     .inanimate = %s,
     .compressed = FALSE,
-    .tracks = TRACKS_FOOT,
+    .tracks = %s,
     .oam = &gObjectEventBaseOam_%s,
     .subspriteTables = sOamTables_%s,
     .anims = %s,
@@ -267,7 +285,8 @@ def write(rom, objs):
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-''' % (camel, tag, w * h // 2, w, h, 'TRUE' if inanimate else 'FALSE', size, size,
+''' % (camel, tag, w * h // 2, w, h, 'SHADOW_SIZE_NONE' if model else 'SHADOW_SIZE_M',
+            'TRUE' if inanimate else 'FALSE', 'TRACKS_NONE' if model else 'TRACKS_FOOT', size, size,
             anim_table, camel))
         pals.append('    {gObjectEventPal_%s, %s},\n' % (camel, tag))
         ptrs.append('    [%s] = &gObjectEventGraphicsInfo_%s,\n' % (const, camel))

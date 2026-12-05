@@ -1892,6 +1892,30 @@ static const struct SpriteFrameImage sPicTable_UnovaObj4407[] = {
     overworld_frame(gObjectEventPic_UnovaObj4407, 4, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_UnovaObj8195[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8195, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UnovaObj8197[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8197, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UnovaObj8198[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8198, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UnovaObj8199[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8199, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UnovaObj8200[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8200, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UnovaObj8201[] = {
+    overworld_frame(gObjectEventPic_UnovaObj8201, 8, 8, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_UnovaNone[] = {
     overworld_frame(gObjectEventPic_UnovaNone, 2, 2, 0),
 };
