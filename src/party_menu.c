@@ -7653,10 +7653,10 @@ static void BufferBattlePartyOrder(u8 *partyBattleOrder, u8 flankId)
     }
     else if (IsTripleBattle())
     {
-        // Pokémon World: the triple battle's left, middle and right first
+        // Pokémon World: the triple battle's middle, left and right first (the order they're sent out in)
         j = 3;
-        partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
-        partyIds[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_CENTER)];
+        partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_CENTER)];
+        partyIds[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
         partyIds[2] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)];
         for (i = 0; i < PARTY_SIZE; i++)
         {
@@ -7737,11 +7737,11 @@ static void BufferBattlePartyOrderBySide(u8 *partyBattleOrder, u8 flankId, enum 
     }
     else if (IsTripleBattle())
     {
-        // Pokémon World: the triple battle's left, middle and right first
+        // Pokémon World: the triple battle's middle, left and right first (the order they're sent out in)
         enum BattleSide side = GetBattlerSide(battler);
         j = 3;
-        partyIndexes[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT | side)];
-        partyIndexes[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | side)];
+        partyIndexes[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_CENTER | side)];
+        partyIndexes[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT | side)];
         partyIndexes[2] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT | side)];
         for (i = 0; i < PARTY_SIZE; i++)
         {

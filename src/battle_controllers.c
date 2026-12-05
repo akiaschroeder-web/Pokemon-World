@@ -510,7 +510,8 @@ bool32 ShouldUpdateTvData(enum BattlerId battler)
 // for the rest, which the battle starts as absent, as a double battle does with one Pokémon.
 static void SetTripleBattlePartyIds(void)
 {
-    static const u8 sOrder[3] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_CENTER, B_POSITION_PLAYER_RIGHT};
+    // as in Black and White: the first Pokémon in the middle, the second on the left, the third on the right
+    static const u8 sOrder[3] = {B_POSITION_PLAYER_CENTER, B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_RIGHT};
     for (enum BattleSide side = B_SIDE_PLAYER; side < NUM_BATTLE_SIDES; side++)
     {
         u32 used = 0, slot = 0;
