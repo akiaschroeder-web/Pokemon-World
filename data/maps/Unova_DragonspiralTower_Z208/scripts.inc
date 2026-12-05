@@ -2,10 +2,6 @@
 Unova_DragonspiralTower_Z208_MapScripts::
 	.byte 0
 
-Unova_DragonspiralTower_Z208_EventScript_Npc0::
-	bwscript 208, 10000
-	end
-
 Unova_DragonspiralTower_Z208_EventScript_Npc1::
 	finditem ITEM_HYPER_POTION, 1
 	end

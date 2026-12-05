@@ -1025,13 +1025,20 @@ static bool8 ShouldJumpLedge(s16 x, s16 y, enum Direction direction)
         return FALSE;
 }
 
+// Pokémon World: Emerald's and FRLG's boulders, and Pokémon Black's (outdoors, in caves)
+bool32 IsPushableBoulder(u16 graphicsId)
+{
+    return graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG
+        || graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8195 || graphicsId == OBJ_EVENT_GFX_UNOVA_OBJ8197;
+}
+
 static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
 {
     if (FlagGet(FLAG_SYS_USE_STRENGTH))
     {
         u8 objectEventId = GetObjectEventIdByXY(x, y);
 
-        if (objectEventId != OBJECT_EVENTS_COUNT && (gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG))
+        if (objectEventId != OBJECT_EVENTS_COUNT && IsPushableBoulder(gObjectEvents[objectEventId].graphicsId))
         {
             x = gObjectEvents[objectEventId].currentCoords.x;
             y = gObjectEvents[objectEventId].currentCoords.y;

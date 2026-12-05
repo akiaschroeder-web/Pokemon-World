@@ -2,14 +2,6 @@
 Unova_Route13_1_MapScripts::
 	.byte 0
 
-Unova_Route13_1_EventScript_Npc0::
-	bwscript 370, 10000
-	end
-
-Unova_Route13_1_EventScript_Npc1::
-	bwscript 370, 10000
-	end
-
 Unova_Route13_1_EventScript_Npc2::
 	bwscript 370, 10004
 	end

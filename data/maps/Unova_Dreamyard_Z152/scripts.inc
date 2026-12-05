@@ -79,10 +79,6 @@ Unova_Dreamyard_Z152_EventScript_Npc12::
 	bwscript 152, 2000
 	end
 
-Unova_Dreamyard_Z152_EventScript_Npc13::
-	bwscript 152, 10000
-	end
-
 Unova_Dreamyard_Z152_EventScript_Npc14::
 	finditem ITEM_REVIVE, 1
 	end

@@ -18,7 +18,9 @@ static void StartStrengthFieldEffect(void);
 bool32 SetUpFieldMove_Strength(void)
 {
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER) == TRUE
-     || CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG) == TRUE)
+     || CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG) == TRUE
+     || CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_UNOVA_OBJ8195) == TRUE    // Pokémon World: Black's boulders
+     || CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_UNOVA_OBJ8197) == TRUE)
     {
         gSpecialVar_Result = GetCursorSelectionMonId();
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;

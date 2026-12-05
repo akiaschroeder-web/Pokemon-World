@@ -102,10 +102,6 @@ Unova_Route16_EventScript_Npc9::
 	finditem ITEM_TM66, 1
 	end
 
-Unova_Route16_EventScript_Npc10::
-	bwscript 383, 10000
-	end
-
 Unova_Route16_EventScript_Npc11::
 	finditem ITEM_CHARCOAL, 1
 	end

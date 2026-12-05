@@ -12,22 +12,6 @@ Unova_GiantChasm_Z231_OnResume:
 	call Unova_GiantChasm_Z231_OnReload_2
 	end
 
-Unova_GiantChasm_Z231_EventScript_Npc0::
-	bwscript 231, 10000
-	end
-
-Unova_GiantChasm_Z231_EventScript_Npc1::
-	bwscript 231, 10000
-	end
-
-Unova_GiantChasm_Z231_EventScript_Npc2::
-	bwscript 231, 10000
-	end
-
-Unova_GiantChasm_Z231_EventScript_Npc3::
-	bwscript 231, 10000
-	end
-
 Unova_GiantChasm_Z231_EventScript_Npc4::
 	finditem ITEM_STAR_PIECE, 1
 	end

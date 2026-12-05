@@ -16,7 +16,3 @@ Unova_VictoryRoad_Z216_EventScript_Npc0_Defeat:
 Unova_VictoryRoad_Z216_EventScript_Npc0_Post:
 	.string "The Elite Four are said to be\nwaiting at the Pokémon League.\lI wonder what kind of people they are.$"
 
-Unova_VictoryRoad_Z216_EventScript_Npc1::
-	bwscript 216, 10000
-	end
-

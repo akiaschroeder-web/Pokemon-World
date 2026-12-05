@@ -2,14 +2,6 @@
 Unova_Route18_MapScripts::
 	.byte 0
 
-Unova_Route18_EventScript_Npc0::
-	bwscript 387, 10000
-	end
-
-Unova_Route18_EventScript_Npc1::
-	bwscript 387, 10000
-	end
-
 Unova_Route18_EventScript_Npc2::
 	trainerbattle_single TRAINER_BW_SAM_441, Unova_Route18_EventScript_Npc2_Intro, Unova_Route18_EventScript_Npc2_Defeat
 	msgbox Unova_Route18_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE

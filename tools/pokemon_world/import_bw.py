@@ -406,6 +406,7 @@ def write_tileset():
 
 
 GRASS = {0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x21, 0x22}
+STRENGTH_BOULDERS = (8195, 8197)   # Black's "bigrock" models: outdoors, in caves (bw/model_sprites.py)
 # 0xD4: Black's counters (every Pokémon Center / Mart / Day Care counter tile in front of its clerk):
 # you talk across them to the person behind
 INTERACT = {0xD4: 'MB_COUNTER', 0xD6: 'MB_PC', 0xD8: 'MB_TELEVISION', 0xE2: 'MB_SHOP_SHELF'}
@@ -1047,6 +1048,10 @@ def add_people(rom, zones, by_zone, people):
                 stats['trainers'] += 1
             elif 7000 <= scrid < 8000 and item_ball(gm, label, scrid, people):
                 stats['items'] += 1
+            elif obj in STRENGTH_BOULDERS and scrid == 10000:
+                # Black's Strength boulders: pokeemerald-expansion's Strength pushes them (src/field_player_avatar.c
+                # IsPushableBoulder) and its boulder script asks to use it
+                label = 'EventScript_StrengthBoulder'
             else:
                 run(gm, label, scrid)
             # Black's move code and area (bw/movecodes.py, read from Black's move-code table 0x021d5e04)

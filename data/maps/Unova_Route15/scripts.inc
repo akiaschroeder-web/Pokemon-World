@@ -2,14 +2,6 @@
 Unova_Route15_MapScripts::
 	.byte 0
 
-Unova_Route15_EventScript_Npc0::
-	bwscript 378, 10000
-	end
-
-Unova_Route15_EventScript_Npc1::
-	bwscript 378, 10000
-	end
-
 Unova_Route15_EventScript_Npc2::
 	trainerbattle_single TRAINER_BW_SHELLY_454, Unova_Route15_EventScript_Npc2_Intro, Unova_Route15_EventScript_Npc2_Defeat, Unova_Route15_EventScript_Npc2_Prize
 	msgbox Unova_Route15_EventScript_Npc2_After, MSGBOX_AUTOCLOSE

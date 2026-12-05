@@ -32,10 +32,6 @@ Unova_MoorOfIcirrus_Z346_EventScript_Npc4::
 	bwscript 346, 3
 	end
 
-Unova_MoorOfIcirrus_Z346_EventScript_Npc5::
-	bwscript 346, 10000
-	end
-
 Unova_MoorOfIcirrus_Z346_EventScript_Npc6::
 	trainerbattle_single TRAINER_BW_DAMON_584, Unova_MoorOfIcirrus_Z346_EventScript_Npc6_Intro, Unova_MoorOfIcirrus_Z346_EventScript_Npc6_Defeat
 	msgbox Unova_MoorOfIcirrus_Z346_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE

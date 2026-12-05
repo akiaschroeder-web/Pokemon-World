@@ -2,18 +2,6 @@
 Unova_MistraltonCave_Z334_MapScripts::
 	.byte 0
 
-Unova_MistraltonCave_Z334_EventScript_Npc0::
-	bwscript 334, 10000
-	end
-
-Unova_MistraltonCave_Z334_EventScript_Npc1::
-	bwscript 334, 10000
-	end
-
-Unova_MistraltonCave_Z334_EventScript_Npc2::
-	bwscript 334, 10000
-	end
-
 Unova_MistraltonCave_Z334_EventScript_Npc3::
 	finditem ITEM_TM80, 1
 	end
