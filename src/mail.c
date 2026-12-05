@@ -1,6 +1,7 @@
 #include "global.h"
 #include "mail.h"
 #include "constants/items.h"
+#include "item.h"
 #include "overworld.h"
 #include "task.h"
 #include "scanline_effect.h"
@@ -456,7 +457,7 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
     sMailRead->parserMultiple = ConvertEasyChatWordsToString;
     if (IS_ITEM_MAIL(mail->itemId))
     {
-        sMailRead->mailType = ITEM_TO_MAIL(mail->itemId);
+        sMailRead->mailType = GetItemSecondaryId(mail->itemId); // Black's mail: its Emerald stationery
     }
     else
     {

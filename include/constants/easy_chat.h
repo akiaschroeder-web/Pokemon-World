@@ -1107,13 +1107,15 @@
 
 #define EC_NUM_ALPHABET_GROUPS 27 // 26 (1 for each letter) + 1 (Others)
 
-#define EC_MAX_WORDS_IN_GROUP 270 // The closest is words by letter S, at 262
+// Pokémon World: Black's extra words (constants/easy_chat_unova.h) make groups and letters longer
+#define EC_MAX_WORDS_IN_GROUP (EC_MAX_WORDS_UNOVA > 262 ? EC_MAX_WORDS_UNOVA + 8 : 270)
 
 // If the Pokémon or Move group tables have an ID higher than 511, the word will be seen as
 // invalid due to the index looping back to the beginning and not matching the proper value.
 // To allow for higher values on those tables, increase the value of EC_MASK_BITS and the max value
 // will increase to (2 ^ EC_MASK_BITS). Keep in mind that existing saved words will be shifted.
-#define EC_MASK_BITS 9
+// Pokémon World: 10, for Black's Pokémon (to 649) and moves (to 559) - tools/pokemon_world/bw/easychat.py
+#define EC_MASK_BITS 10
 #define EC_MASK_GROUP ((1 << (16 - EC_MASK_BITS)) - 1)
 #define EC_MASK_INDEX ((1 << EC_MASK_BITS) - 1)
 
@@ -1127,5 +1129,7 @@
 #define EC_WORD(group, index) ((((group) & EC_MASK_GROUP) << EC_MASK_BITS) | ((index) & EC_MASK_INDEX))
 
 #define EC_EMPTY_WORD 0xFFFF
+
+#include "constants/easy_chat_unova.h"
 
 #endif  // GUARD_CONSTANTS_EASY_CHAT_H

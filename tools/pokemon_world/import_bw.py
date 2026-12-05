@@ -39,6 +39,7 @@ import vmdata      # noqa: E402
 import trainers    # noqa: E402
 import backpics    # noqa: E402
 import items as bw_items  # noqa: E402
+import easychat as bw_easychat  # noqa: E402
 import music as bw_music  # noqa: E402
 import movement as bw_movement  # noqa: E402
 import scenes as bw_scenes  # noqa: E402
@@ -751,6 +752,7 @@ def main():
     vmdata.load_tm_remap(rom)                         # Black's TMs by the move they teach (bw/vmdata.py)
     bw_items.write(rom, decode_text, text_plain)
     bw_items.write_pockets(rom)                       # ItemGetPocket's answers
+    bw_easychat.write(rom, decode_text, text_plain)   # Black's easy chat words Emerald lacks, added to Emerald's
     item_names = [vmdata.scripts_plain(s) for s in decode_text(rom.narc('a/0/0/2')[54])]
     known_items = vmdata.const_names('include/constants/items.h', 'ITEM_')
 

@@ -127,6 +127,8 @@ struct BwZoneMap { u16 zone, map, x, y, w, h; };
 struct BwMapActors { u16 map; const u8 (*ids)[2]; u8 count; };
 
 #include "data/bw_vm_tables.h"
+#include "easy_chat.h"
+#include "data/bw_easy_chat.h"   // gBwEasyChatWords: Black's easy chat words as ours (bw/easychat.py)
 #include "data/bw_param_sizes.h"     // sBwParamSizes[opcode]: parameter sizes (1, 2, 4), 0-terminated
 
 #define BW_ZONE_TEXT 1024            // a message command's "text file" meaning the running script's own
@@ -3362,11 +3364,14 @@ again:
             // unverified: the other 4 tests (0x0200d298, records 7/8, 0x0200a73c, two counters >= 30) not read
             BwVarSet(Read16(), BwFlagGet(0x960) ? 1 : 0);
             break;
-        case 0xD4: // TrainerCardGetBirthDate (Black 0x0215abec): the DS owner's birthday; ours has none
-        {
+        case 0xD4: // TrainerCardGetBirthDate (Black 0x0215abec): the DS owner's birthday - ours is the
+        {          // player's, given after choosing the character (0, 0: none given)
             u16 m = Read16(), d = Read16();
-            BwVarSet(m, 0);
-            BwVarSet(d, 0);
+            u8 month, day;
+            if (!PW_GetBirthday(&month, &day))
+                month = day = 0;
+            BwVarSet(m, month);
+            BwVarSet(d, day);
             break;
         }
         case 0xEA: // HOFCheckIntegrity (Black 0x0215b190): 1 = flag 0x97B set and the Hall of Fame data valid
@@ -4946,9 +4951,9 @@ u8 BwScript_DayPart(void)
 // season, 0x02012984, is the current one, 0x0202e888 - ours is always the current one);
 // else the zone header's weather (the map's own, in map.json). -1: not a Unova map or no calendar.
 // First (Black's order): the roamers' storms (0x0215e6a8: src/roamer.c UnovaRoamerWeather). Not converted:
-// the Entralink towns (0x0202c8b8). Routes 14 / 15 (zones 374 / 378) are clear on the DS owner's
-// birthday (0x0202c970: today against OS_GetOwnerInfo's birthday, 0x0202eb60): ours has no owner
-// birthday (as TrainerCardGetBirthDate, 0xD4), so that day never comes.
+// the Entralink towns (0x0202c8b8). After Route 7: Routes 14 / 15 (zones 374 / 378, 0x02014044) are
+// clear (weather 0) on the DS owner's birthday (0x0202c970: today against OS_GetOwnerInfo's, 0x0202eb60);
+// ours is the player's birthday, given after choosing the character (PW_GetBirthday).
 s32 BwScript_ZoneWeather(void)
 {
     static const u8 sMonthDays[] = {0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};   // 0x02171c20
@@ -4961,6 +4966,12 @@ s32 BwScript_ZoneWeather(void)
         return sBwWeatherToOurs[i];
     if (zone == 337 && BwFlagGet(0x96F))
         return sBwWeatherToOurs[7];
+    if (zone == 374 || zone == 378)
+    {
+        u8 bm, bd;
+        if (PW_GetBirthday(&bm, &bd) && bm == GetMonth() - MONTH_JAN + 1 && bd == GetDay())
+            return sBwWeatherToOurs[0];
+    }
     for (i = 0; i < ARRAY_COUNT(sBwWeatherZones); i++)
     {
         if (sBwWeatherZones[i][0] != zone)

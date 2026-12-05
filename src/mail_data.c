@@ -187,6 +187,7 @@ bool8 ItemIsMail(enum Item itemId)
     case ITEM_RETRO_MAIL:
         return TRUE;
     default:
-        return FALSE;
+        // Black's mail, on Emerald's stationery
+        return itemId >= ITEM_GREET_MAIL && itemId <= ITEM_BRIDGEMAIL_M;
     }
 }

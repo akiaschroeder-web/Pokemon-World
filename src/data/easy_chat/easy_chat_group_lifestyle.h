@@ -8,264 +8,384 @@ const struct EasyChatWordInfo gEasyChatGroup_Lifestyle[] = {
     [EC_INDEX(EC_WORD_HOME)] =
     {
         .text = COMPOUND_STRING("HOME"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_BATH),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_ANNIVERSARY),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_MONEY)] =
     {
         .text = COMPOUND_STRING("MONEY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_CHORES),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_AUTUMN),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ALLOWANCE)] =
     {
         .text = COMPOUND_STRING("ALLOWANCE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_CLASS),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_BATH),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_BATH)] =
     {
         .text = COMPOUND_STRING("BATH"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_COMMEMORATE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_BICYCLE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_CONVERSATION)] =
     {
         .text = COMPOUND_STRING("CONVERSATION"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_CONVERSATION),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_BIRTHDAY),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SCHOOL)] =
     {
         .text = COMPOUND_STRING("SCHOOL"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DEPT_STORE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_CHIT_CHAT),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_COMMEMORATE)] =
     {
         .text = COMPOUND_STRING("COMMEMORATE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DIGITAL),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_CHORES),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_HABIT)] =
     {
         .text = COMPOUND_STRING("HABIT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DREAM),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_CLASS),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_GROUP)] =
     {
         .text = COMPOUND_STRING("GROUP"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_EVENT),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_COMMEMORATE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_WORD)] =
     {
         .text = COMPOUND_STRING("WORD"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_GROUP),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_COMPUTER),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_STORE)] =
     {
         .text = COMPOUND_STRING("STORE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HABIT),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_CONVERSATION),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SERVICE)] =
     {
         .text = COMPOUND_STRING("SERVICE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HOME),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_CRAZE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_WORK)] =
     {
         .text = COMPOUND_STRING("WORK"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_INFORMATION),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_DAILY_LIFE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SYSTEM)] =
     {
         .text = COMPOUND_STRING("SYSTEM"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ITEM),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_DEPT_STORE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TRAIN)] =
     {
         .text = COMPOUND_STRING("TRAIN"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_KINDERGARTEN),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_DIGITAL),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_CLASS)] =
     {
         .text = COMPOUND_STRING("CLASS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_LESSONS),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_DREAM),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_LESSONS)] =
     {
         .text = COMPOUND_STRING("LESSONS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_LETTER),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_EVENT),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_INFORMATION)] =
     {
         .text = COMPOUND_STRING("INFORMATION"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_LIFE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_FAIRGROUND),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_LIVING)] =
     {
         .text = COMPOUND_STRING("LIVING"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_LIVING),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_GROUP),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TEACHER)] =
     {
         .text = COMPOUND_STRING("TEACHER"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_MACHINE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_GYM),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TOURNAMENT)] =
     {
         .text = COMPOUND_STRING("TOURNAMENT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_MAIL),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HABIT),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_LETTER)] =
     {
         .text = COMPOUND_STRING("LETTER"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_MESSAGE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HOME),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_EVENT)] =
     {
         .text = COMPOUND_STRING("EVENT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_MONEY),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_INFORMATION),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DIGITAL)] =
     {
         .text = COMPOUND_STRING("DIGITAL"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_NAME),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_ITEM),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TEST)] =
     {
         .text = COMPOUND_STRING("TEST"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_NEWS),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_JOB),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DEPT_STORE)] =
     {
         .text = COMPOUND_STRING("DEPT. STORE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_PARTY),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_KINDERGARTEN),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TELEVISION)] =
     {
         .text = COMPOUND_STRING("TELEVISION"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_PHONE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_LESSONS),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_PHONE)] =
     {
         .text = COMPOUND_STRING("PHONE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_POPULAR),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_LETTER),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ITEM)] =
     {
         .text = COMPOUND_STRING("ITEM"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_PROMISE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_LIFE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_NAME)] =
     {
         .text = COMPOUND_STRING("NAME"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_RADIO),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_LIVING),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_NEWS)] =
     {
         .text = COMPOUND_STRING("NEWS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_RENTAL),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_MACHINE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_POPULAR)] =
     {
         .text = COMPOUND_STRING("POPULAR"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SCHOOL),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_MAIL),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_PARTY)] =
     {
         .text = COMPOUND_STRING("PARTY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SERVICE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_MESSAGE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_STUDY)] =
     {
         .text = COMPOUND_STRING("STUDY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_STORE),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_MONEY),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_MACHINE)] =
     {
         .text = COMPOUND_STRING("MACHINE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_STUDY),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_NAME),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_MAIL)] =
     {
         .text = COMPOUND_STRING("MAIL"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SYSTEM),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_NEWS),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_MESSAGE)] =
     {
         .text = COMPOUND_STRING("MESSAGE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TEACHER),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_PARTY),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_PROMISE)] =
     {
         .text = COMPOUND_STRING("PROMISE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TELEVISION),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_PHONE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DREAM)] =
     {
         .text = COMPOUND_STRING("DREAM"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TEST),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_PLAY_HOUSE),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_KINDERGARTEN)] =
     {
         .text = COMPOUND_STRING("KINDERGARTEN"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TOURNAMENT),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_PLAYING),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_LIFE)] =
     {
         .text = COMPOUND_STRING("LIFE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TRAIN),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_POCKET_MONEY),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_RADIO)] =
     {
         .text = COMPOUND_STRING("RADIO"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_WORD),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_POPULAR),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_RENTAL)] =
     {
         .text = COMPOUND_STRING("RENTAL"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_WORK),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_POPULARITY),
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_WORLD)] =
     {
         .text = COMPOUND_STRING("WORLD"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_PROMISE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_AUTUMN)] =
+    {
+        .text = COMPOUND_STRING("AUTUMN"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_RADIO),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_PLAYING)] =
+    {
+        .text = COMPOUND_STRING("PLAYING"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_RENTAL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_JOB)] =
+    {
+        .text = COMPOUND_STRING("JOB"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SCHOOL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_POCKET_MONEY)] =
+    {
+        .text = COMPOUND_STRING("POCKET MONEY"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SCIENCE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_CHIT_CHAT)] =
+    {
+        .text = COMPOUND_STRING("CHIT-CHAT"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SERVICE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_PLAY_HOUSE)] =
+    {
+        .text = COMPOUND_STRING("PLAY HOUSE"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SHOP),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_SCIENCE)] =
+    {
+        .text = COMPOUND_STRING("SCIENCE"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SPECTATE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_SPECTATE)] =
+    {
+        .text = COMPOUND_STRING("SPECTATE"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_STORE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_ANNIVERSARY)] =
+    {
+        .text = COMPOUND_STRING("ANNIVERSARY"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_STUDY),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_BICYCLE)] =
+    {
+        .text = COMPOUND_STRING("BICYCLE"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_STUFFED_TOY),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_GYM)] =
+    {
+        .text = COMPOUND_STRING("GYM"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SYSTEM),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_TRAINING)] =
+    {
+        .text = COMPOUND_STRING("TRAINING"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_TEACHER),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_SHOP)] =
+    {
+        .text = COMPOUND_STRING("SHOP"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_TELEVISION),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_DAILY_LIFE)] =
+    {
+        .text = COMPOUND_STRING("DAILY LIFE"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_TEST),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_BIRTHDAY)] =
+    {
+        .text = COMPOUND_STRING("BIRTHDAY"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_TOURNAMENT),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_POPULARITY)] =
+    {
+        .text = COMPOUND_STRING("POPULARITY"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_TRAIN),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_STUFFED_TOY)] =
+    {
+        .text = COMPOUND_STRING("STUFFED TOY"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_TRAINING),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_COMPUTER)] =
+    {
+        .text = COMPOUND_STRING("COMPUTER"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WORD),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_FAIRGROUND)] =
+    {
+        .text = COMPOUND_STRING("FAIRGROUND"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WORK),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_CRAZE)] =
+    {
+        .text = COMPOUND_STRING("CRAZE"),
         .alphabeticalOrder = EC_INDEX(EC_WORD_WORLD),
         .enabled = TRUE,
     },

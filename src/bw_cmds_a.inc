@@ -719,11 +719,13 @@ static const u8 sBwWeatherIds[] =
         }
 
         // --- WordSet*(buffer u8, value): Black 0x021afafd .. 0x021afc19
-        case 0x5A: // WordSetTrendName (0x0201efc8 -> 0x02024838): an Easy Chat word; 0xFFFF: empty.
-        {          // unverified: Easy Chat's word files (table 0x0209f7ac) are not converted: empty too
+        case 0x5A: // WordSetTrendName (0x0201efc8 -> 0x02024838): Black's easy chat word (id & 0x7FF,
+        {          // 0x020248d8) as ours (src/data/bw_easy_chat.h); 0xFFFF or past Black's words: empty
             u8 b = Read8();
-            BwFlex(Read16());
+            u16 w = BwFlex(Read16());
             Buffer(b)[0] = EOS;
+            if (w != 0xFFFF && (w & 0x7FF) < ARRAY_COUNT(gBwEasyChatWords) && gBwEasyChatWords[w & 0x7FF] != EC_EMPTY_WORD)
+                CopyEasyChatWord(Buffer(b), gBwEasyChatWords[w & 0x7FF]);
             break;
         }
         case 0x5E: { u8 b = Read8(); BwWordSet(b, gBwWordFile231, gBwWordFile231Count, BwFlex(Read16())); break; }   // WordSetCountry (0x0201f048: file 231)

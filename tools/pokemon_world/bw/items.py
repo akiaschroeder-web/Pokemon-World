@@ -30,14 +30,21 @@ FIRST_ID = 899         # after ITEM_HM09 = 898
 # more of Black's items, after everything else (ITEM_TM117 = 930): block UNOVA_ITEMS_2, which ITEMS_COUNT follows
 NEW_2 = [
     (533, 'ITEM_LOCK_CAPSULE', 791),
-    # Black's mail (Unova's shops sell it): bought and held like any item. Writing it needs its own
-    # stationery (src/mail.c sMailGraphics, include/mail.h IS_ITEM_MAIL), which it doesn't have yet.
+    # Black's mail (Unova's shops sell it): written on Emerald's stationery (STATIONERY), as the
+    # owner chose; include/mail.h IS_ITEM_MAIL and src/mail_data.c ItemIsMail take the whole range.
     (137, 'ITEM_GREET_MAIL', 793), (138, 'ITEM_FAVORED_MAIL', 795), (139, 'ITEM_RSVP_MAIL', 797),
     (140, 'ITEM_THANKS_MAIL', 799), (141, 'ITEM_INQUIRY_MAIL', 801), (142, 'ITEM_LIKE_MAIL', 803),
     (143, 'ITEM_REPLY_MAIL', 805), (144, 'ITEM_BRIDGEMAIL_S', 807), (145, 'ITEM_BRIDGEMAIL_D', 809),
     (146, 'ITEM_BRIDGEMAIL_T', 811), (147, 'ITEM_BRIDGEMAIL_V', 813), (148, 'ITEM_BRIDGEMAIL_M', 815),
 ]
 MAIL = range(137, 149)
+# Black's mail -> the Emerald mail whose stationery it is written on (.secondaryId, src/mail.c mailType)
+STATIONERY = {
+    'ITEM_GREET_MAIL': 'ORANGE', 'ITEM_FAVORED_MAIL': 'GLITTER', 'ITEM_RSVP_MAIL': 'RETRO',
+    'ITEM_THANKS_MAIL': 'TROPIC', 'ITEM_INQUIRY_MAIL': 'MECH', 'ITEM_LIKE_MAIL': 'BEAD',
+    'ITEM_REPLY_MAIL': 'WOOD', 'ITEM_BRIDGEMAIL_S': 'WAVE', 'ITEM_BRIDGEMAIL_D': 'SHADOW',
+    'ITEM_BRIDGEMAIL_T': 'FAB', 'ITEM_BRIDGEMAIL_V': 'DREAM', 'ITEM_BRIDGEMAIL_M': 'HARBOR',
+}
 FIRST_ID_2 = 931
 
 
@@ -69,17 +76,47 @@ def icon(files, n):
     return out, pal
 
 
-def wrap(text, width=18, lines=3):
-    words, out, cur = text.split(), [], ''
-    for w in words:
-        if cur and len(cur) + 1 + len(w) > width:
-            out.append(cur)
-            cur = w
-        else:
-            cur = (cur + ' ' + w).strip()
-    if cur:
-        out.append(cur)
-    return '\\n'.join(out[:lines])
+_WIDTHS = None
+
+
+def text_width(s):
+    """Pixels the text takes in FONT_NORMAL (src/fonts.c gFontNormalLatinGlyphWidths, charmap.txt)."""
+    global _WIDTHS
+    if _WIDTHS is None:
+        src = open('src/fonts.c', encoding='utf-8').read()
+        body = src[src.index('gFontNormalLatinGlyphWidths[] = {'):]
+        widths = [int(x) for x in re.findall(r'\d+', body[body.index('{'):body.index('}')])]
+        _WIDTHS = {}
+        for line in open('charmap.txt', encoding='utf-8'):
+            m = re.match(r"'(.)'\s*=\s*([0-9A-F]{2})\s*$", line.split('@')[0].strip())
+            if m and m.group(1) not in _WIDTHS:
+                _WIDTHS[m.group(1)] = widths[int(m.group(2), 16)]
+    return sum(_WIDTHS.get(c, 6) for c in s)
+
+
+def wrap(text, width=109, lines=3):
+    """Black's description in the bag's 3 lines (WIN_DESCRIPTION: 14 tiles, text at x 3 - so `width`
+    pixels): its first sentences, as many as fit; if even the first doesn't, as much of it as fits
+    and an ellipsis."""
+    def lay(t):
+        out, cur = [], ''
+        for w in t.split():
+            if cur and text_width(cur + ' ' + w) > width:
+                out.append(cur)
+                cur = w
+            else:
+                cur = (cur + ' ' + w).strip()
+        return out + [cur] if cur else out
+    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    for k in range(len(sentences), 0, -1):
+        out = lay(' '.join(sentences[:k]))
+        if len(out) <= lines:
+            return '\\n'.join(out)
+    out = lay(sentences[0])[:lines]
+    while text_width(out[-1] + '…') > width:
+        out[-1] = out[-1].rsplit(' ', 1)[0]
+    out[-1] = out[-1].rstrip('.,;:') + '…'
+    return '\\n'.join(out)
 
 
 def write(rom, decode_text, plain):
@@ -112,16 +149,19 @@ def write(rom, decode_text, plain):
             ext.append('extern const u32 gItemIcon_%s_Bw[];\nextern const u16 gItemIconPalette_%s_Bw[];\n' % (camel, camel))
         desc = re.sub(r'\s+', ' ', descs[bw]).strip().replace('"', "'")
         if bw in MAIL:
-            # an ordinary item: Black's price (a/0/2/4 +0, x 10), the Items pocket
+            # mail: Black's price (a/0/2/4 +0, x 10), the Items pocket, Emerald's stationery
             price = u16(rom.narc('a/0/2/4')[bw], 0) * 10
             kind = ('        .price = %d,\n        .description = COMPOUND_STRING("%s"),\n'
-                    '        .pocket = POCKET_ITEMS,\n' % (price, wrap(desc)))
+                    '        .pocket = POCKET_ITEMS,\n        .sortType = ITEM_TYPE_MAIL,\n'
+                    '        .type = ITEM_USE_MAIL,\n        .fieldUseFunc = ItemUseOutOfBattle_Mail,\n'
+                    '        .secondaryId = ITEM_TO_MAIL(ITEM_%s_MAIL),\n'
+                    % (price, wrap(desc), STATIONERY[const]))
         else:
             kind = ('        .price = 0,\n        .description = COMPOUND_STRING("%s"),\n        .importance = 1,\n'
-                    '        .pocket = POCKET_KEY_ITEMS,\n' % wrap(desc))
+                    '        .pocket = POCKET_KEY_ITEMS,\n'
+                    '        .type = ITEM_USE_BAG_MENU,\n        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,\n'
+                    % wrap(desc))
         data.append('    [%s] =\n    {\n        .name = ITEM_NAME("%s"),\n%s'
-                    '        .type = ITEM_USE_BAG_MENU,\n'
-                    '        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,\n'
                     '        .iconPic = gItemIcon_%s_Bw,\n        .iconPalette = gItemIconPalette_%s_Bw,\n    },\n'
                     % (const, names[bw], kind, icon_camel, icon_camel))
     consts.update(ALIASES)

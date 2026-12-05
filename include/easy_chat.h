@@ -33,8 +33,9 @@ struct EasyChatScreen
     /*0x0B*/ s8 keyboardRow;
     /*0x0C*/ u8 keyboardScrollOffset;
     /*0x0D*/ u8 keyboardLastRow;
-    /*0x0E*/ u8 wordSelectScrollOffset;
-    /*0x0F*/ u8 wordSelectLastRow;
+    // Pokémon World: u16 - with Black's Pokémon, POKéMON2 has 516 words (258 rows; bw/easychat.py)
+    u16 wordSelectScrollOffset;
+    u16 wordSelectLastRow;
     /*0x10*/ s8 wordSelectColumn;
     /*0x11*/ s8 wordSelectRow;
     /*0x12*/ u8 displayedPersonType;

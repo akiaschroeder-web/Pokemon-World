@@ -1365,6 +1365,7 @@ enum
 {
     PW_SETUP_REGION,
     PW_SETUP_PLAYER,
+    PW_SETUP_BIRTHDAY,
     PW_SETUP_RIVAL,
 };
 
@@ -1377,11 +1378,23 @@ static EWRAM_DATA struct
     u8 listTaskId;
     u8 arrowTaskId;
     u16 scroll;
+    u8 birthMonth;      // 1-12
+    u8 birthDay;        // 1-31
+    bool8 birthDayField; // choosing the day (else the month)
 } sPwSetup = {0};
 
 static const u8 sText_PwSetup_Region[] = _("Where will your journey begin?");
 static const u8 sText_PwSetup_Player[] = _("Which TRAINER are you?");
 static const u8 sText_PwSetup_Rival[] = _("And who is your rival?");
+static const u8 sText_PwSetup_Birthday[] = _("When is your birthday?");
+static const u8 *const sPwSetupMonths[] =
+{
+    COMPOUND_STRING("JANUARY"), COMPOUND_STRING("FEBRUARY"), COMPOUND_STRING("MARCH"),
+    COMPOUND_STRING("APRIL"), COMPOUND_STRING("MAY"), COMPOUND_STRING("JUNE"),
+    COMPOUND_STRING("JULY"), COMPOUND_STRING("AUGUST"), COMPOUND_STRING("SEPTEMBER"),
+    COMPOUND_STRING("OCTOBER"), COMPOUND_STRING("NOVEMBER"), COMPOUND_STRING("DECEMBER"),
+};
+static const u8 sPwSetupMonthDays[] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
 static const struct MenuAction sPwSetupRegionActions[] =
 {
@@ -1409,6 +1422,7 @@ static void Task_PwSetup_ShowPrompt(u8 taskId);
 static void Task_PwSetup_WaitPrompt(u8 taskId);
 static void Task_PwSetup_HandleInput(u8 taskId);
 static void Task_PwSetup_FadeToRowan(u8 taskId);
+static void Task_PwSetup_Birthday(u8 taskId);
 static void Task_PwSetup_FadeToJuniper(u8 taskId);
 
 static void PwSetup_PrintMessage(const u8 *text)
@@ -1741,6 +1755,76 @@ static void PwSetup_FlushBg0Copies(void)
     ProcessDma3Requests();
 }
 
+// ---------------------------------------------------------------------------
+// Pokémon World: the player's birthday, asked after the character (Black clears Routes 14 and 15 on
+// the DS owner's birthday; ours is the player's - src/bw_script.c BwScript_ZoneWeather). The month,
+// then the day: left/right (or up/down) to change it, A to go on, B to go back.
+// ---------------------------------------------------------------------------
+
+static void PwSetup_PrintBirthday(void)
+{
+    static const u8 sMonthFormat[] = _("{STR_VAR_1}\n{LEFT_ARROW} {STR_VAR_2} {RIGHT_ARROW} {STR_VAR_3}");
+    static const u8 sDayFormat[] = _("{STR_VAR_1}\n{STR_VAR_2} {LEFT_ARROW} {STR_VAR_3} {RIGHT_ARROW}");
+    StringCopy(gStringVar1, sText_PwSetup_Birthday);
+    StringCopy(gStringVar2, sPwSetupMonths[sPwSetup.birthMonth - 1]);
+    ConvertIntToDecimalStringN(gStringVar3, sPwSetup.birthDay, STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringExpandPlaceholders(gStringVar4, sPwSetup.birthDayField ? sDayFormat : sMonthFormat);
+    FillWindowPixelBuffer(0, PIXEL_FILL(1));
+    AddTextPrinterParameterized2(0, FONT_NORMAL, gStringVar4, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+    CopyWindowToVram(0, COPYWIN_GFX);
+}
+
+static void Task_PwSetup_Birthday(u8 taskId)
+{
+    s32 dir = 0;
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        if (!sPwSetup.birthDayField)
+        {
+            sPwSetup.birthDayField = TRUE;
+            PwSetup_PrintBirthday();
+            return;
+        }
+        sPwSetup.step++;
+        gTasks[taskId].func = Task_PwSetup_ShowPrompt;
+        return;
+    }
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        if (sPwSetup.birthDayField)
+        {
+            sPwSetup.birthDayField = FALSE;
+            PwSetup_PrintBirthday();
+            return;
+        }
+        sPwSetup.step--;
+        gTasks[taskId].func = Task_PwSetup_ShowPrompt;
+        return;
+    }
+    if (JOY_REPEAT(DPAD_RIGHT | DPAD_DOWN))
+        dir = 1;
+    else if (JOY_REPEAT(DPAD_LEFT | DPAD_UP))
+        dir = -1;
+    if (dir == 0)
+        return;
+    PlaySE(SE_SELECT);
+    if (sPwSetup.birthDayField)
+    {
+        u32 days = sPwSetupMonthDays[sPwSetup.birthMonth - 1];
+        sPwSetup.birthDay = (sPwSetup.birthDay - 1 + days + dir) % days + 1;
+    }
+    else
+    {
+        sPwSetup.birthMonth = (sPwSetup.birthMonth - 1 + 12 + dir) % 12 + 1;
+        if (sPwSetup.birthDay > sPwSetupMonthDays[sPwSetup.birthMonth - 1])
+            sPwSetup.birthDay = sPwSetupMonthDays[sPwSetup.birthMonth - 1];
+    }
+    PwSetup_PrintBirthday();
+}
+
 static void Task_PwSetup_Start(u8 taskId)
 {
     if (gPaletteFade.active)
@@ -1748,6 +1832,7 @@ static void Task_PwSetup_Start(u8 taskId)
     memset(&sPwSetup, 0, sizeof(sPwSetup));
     sPwCarousel.active = FALSE;
     PW_SetPendingChoices(REGION_NONE, PW_DESIGN_NONE, PW_DESIGN_NONE);
+    PW_SetPendingBirthday(0, 0);
     InitWindows(sNewGameBirchSpeechTextWindows);
     LoadMainMenuWindowFrameTiles(0, 0xF3);
     LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
@@ -1755,12 +1840,22 @@ static void Task_PwSetup_Start(u8 taskId)
     PutWindowTilemap(0);
     CopyWindowToVram(0, COPYWIN_GFX);
     sPwSetup.step = PW_SETUP_REGION;
+    sPwSetup.birthMonth = 1;
+    sPwSetup.birthDay = 1;
     gTasks[taskId].func = Task_PwSetup_ShowPrompt;
 }
 
 static void Task_PwSetup_ShowPrompt(u8 taskId)
 {
-    static const u8 *const sPrompts[] = {sText_PwSetup_Region, sText_PwSetup_Player, sText_PwSetup_Rival};
+    static const u8 *const sPrompts[] = {sText_PwSetup_Region, sText_PwSetup_Player, sText_PwSetup_Birthday, sText_PwSetup_Rival};
+    if (sPwSetup.step == PW_SETUP_BIRTHDAY)
+    {
+        // in the text box, on the room as it is (no spotlight)
+        sPwSetup.birthDayField = FALSE;
+        PwSetup_PrintBirthday();
+        gTasks[taskId].func = Task_PwSetup_Birthday;
+        return;
+    }
     if (sPwSetup.step != PW_SETUP_REGION)
     {
         // the characters: the spotlight scene, its question and the trainer's name at once
@@ -1834,6 +1929,7 @@ static void Task_PwSetup_HandleInput(u8 taskId)
 
     // All chosen.
     PW_SetPendingChoices(sPwSetup.region, sPwSetup.player, sPwSetup.rival);
+    PW_SetPendingBirthday(sPwSetup.birthMonth, sPwSetup.birthDay);
     gSaveBlock2Ptr->playerGender = gPwDesigns[sPwSetup.player].gender;
     // Each region keeps its own rival; Sinnoh's Barry is named in Rowan's intro (BARRY if not).
     gSaveBlock1Ptr->rivalName[0] = EOS;

@@ -3,7 +3,9 @@
 
 #include "main.h"
 
-#define IS_ITEM_MAIL(itemId) ((itemId == ITEM_ORANGE_MAIL           \
+// Black's mail (ITEM_GREET_MAIL .. ITEM_BRIDGEMAIL_M) is written on Emerald's stationery: its .secondaryId
+#define IS_ITEM_MAIL(itemId) (((itemId) >= ITEM_GREET_MAIL && (itemId) <= ITEM_BRIDGEMAIL_M) \
+                              || (itemId == ITEM_ORANGE_MAIL           \
                               || itemId == ITEM_HARBOR_MAIL         \
                               || itemId == ITEM_GLITTER_MAIL        \
                               || itemId == ITEM_MECH_MAIL           \

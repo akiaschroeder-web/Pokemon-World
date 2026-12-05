@@ -142,6 +142,14 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugPlayer(void)
 // writes: calling game code that starts tasks or warps from the page, mid-frame, crashes the web build.
 #include "event_data.h"
 
+// the game's date (its clock, not the computer's) and Black's weather for the zone here
+EMSCRIPTEN_KEEPALIVE void Web_DebugDate(void)
+{
+    extern enum Month GetMonth(void);
+    extern u8 GetDay(void);
+    emscripten_log(1, "[date] month %d day %d, zone weather %d", GetMonth() - MONTH_JAN + 1, GetDay(), (int)BwScript_ZoneWeather());
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugSetVar(int var, int value)
 {
     VarSet(var, value);

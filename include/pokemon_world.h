@@ -40,6 +40,8 @@ extern const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT];
 // New game setup: remembered until NewGameInitData() clears the save, then stored.
 void PW_SetPendingChoices(enum Region region, enum PwDesign player, enum PwDesign rival);
 void PW_ApplyPendingChoices(void);
+void PW_SetPendingBirthday(u8 month, u8 day);   // month 1-12, day 1-31 (asked after the character)
+bool32 PW_GetBirthday(u8 *month, u8 *day);       // FALSE: none given (a game started before it was asked)
 
 enum Region PW_GetStartRegion(void);
 enum PwDesign PW_GetPlayerDesign(void);

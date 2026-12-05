@@ -61,6 +61,8 @@ static EWRAM_DATA struct
     u8 region;
     u8 player;
     u8 rival;
+    u8 birthMonth;
+    u8 birthDay;
 } sPending = {0};
 
 void PW_SetPendingChoices(enum Region region, enum PwDesign player, enum PwDesign rival)
@@ -74,6 +76,24 @@ void PW_SetPendingChoices(enum Region region, enum PwDesign player, enum PwDesig
     VarSet(VAR_PW_PLAYER_DESIGN, 0);
     VarSet(VAR_PW_RIVAL_DESIGN, 0);
     VarSet(VAR_PW_PLAYER_OUTFIT, 0);
+    VarSet(VAR_PW_BIRTHDAY, 0);
+}
+
+void PW_SetPendingBirthday(u8 month, u8 day)
+{
+    sPending.birthMonth = month;
+    sPending.birthDay = day;
+}
+
+// The player's birthday (Black's Routes 14 and 15 are clear on it, as on the DS owner's birthday there)
+bool32 PW_GetBirthday(u8 *month, u8 *day)
+{
+    u16 v = VarGet(VAR_PW_BIRTHDAY);
+    if (v == 0 && sPending.birthMonth != 0)          // still in the intro
+        v = sPending.birthMonth * 32 + sPending.birthDay;
+    *month = v / 32;
+    *day = v % 32;
+    return *month >= 1 && *month <= 12 && *day >= 1;
 }
 
 // Called at the end of NewGameInitData(), after the save (and its vars) were cleared.
@@ -82,6 +102,8 @@ void PW_ApplyPendingChoices(void)
     VarSet(VAR_PW_START_REGION, sPending.region);
     VarSet(VAR_PW_PLAYER_DESIGN, sPending.player);
     VarSet(VAR_PW_RIVAL_DESIGN, sPending.rival);
+    if (sPending.birthMonth != 0)
+        VarSet(VAR_PW_BIRTHDAY, sPending.birthMonth * 32 + sPending.birthDay);
     AddBagItem(ITEM_BADGE_CASE, 1); // every journey starts with the Badge Case
     AddBagItem(ITEM_OUTFIT_CASE, 1);
 }

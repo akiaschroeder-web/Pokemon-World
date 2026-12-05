@@ -1135,8 +1135,12 @@ def check_global(ctx):
     else:
         c.add(item='roamer zone: weather 6 / 7 (0x0215e6a8)')
     c.add(miss='the Entralink is not converted', item='Entralink towns, zones 289-316: weather 10 / 11 / 13 / 14 (0x0202c8b8)')
-    c.add(diff='clear on the DS owner\'s birthday (0x0202eb60: OS_GetOwnerInfo): ours has no owner birthday, so never',
-          item='Routes 14 / 15 (zones 374, 378) clear on one day (0x0202c970)')
+    if 'zone == 374 || zone == 378' in bw and 'PW_GetBirthday' in bw:
+        c.add(diff='the DS owner\'s birthday (0x0202eb60: OS_GetOwnerInfo) is the player\'s, asked at the start',
+              item='Routes 14 / 15 (zones 374, 378) clear on one day (0x0202c970)')
+    else:
+        c.add(miss='BwScript_ZoneWeather has no birthday check',
+              item='Routes 14 / 15 (zones 374, 378) clear on one day (0x0202c970)')
 
     # sprites
     objs = set()
