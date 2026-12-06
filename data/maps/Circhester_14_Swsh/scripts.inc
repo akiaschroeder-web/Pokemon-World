@@ -8,7 +8,7 @@ Swsh_EventScript_8758AEB::
 	gotostd 204
 
 Swsh_EventScript_88023ED::
-	showmonpic SPECIES_NONE, 1, 0
+	showmonpic SPECIES_UNOWN_O, 1, 0
 	loadword 0, Swsh_Text_88023FE
 	callstd 6
 	release
@@ -77,7 +77,7 @@ Swsh_EventScript_8ADDE98::
 	applymovement 2, Swsh_Movement_8AD2485
 	applymovement 255, Swsh_Movement_8AD2485
 	waitmovement 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_R, 10, 3
 	loadword 0, Swsh_Text_8AD248C
 	callstd 6
 	release

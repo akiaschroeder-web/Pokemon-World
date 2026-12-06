@@ -206,7 +206,7 @@ Swsh_EventScript_88B1D8F::
 	goto Swsh_EventScript_88B1FFF
 
 Swsh_EventScript_88B1D9C::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_VIVILLON, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88B1FFF
 
@@ -732,7 +732,7 @@ Swsh_EventScript_88B24ED::
 	goto Swsh_EventScript_88B275D
 
 Swsh_EventScript_88B24FA::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_VIVILLON, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88B275D
 

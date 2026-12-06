@@ -56,24 +56,24 @@ Swsh_EventScript_885E434::
 	fadescreen 1
 	applymovement 6, Swsh_Movement_885E8C1
 	waitmovement 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_C, 10, 3
 	loadword 0, Swsh_Text_885E897
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_D, 10, 3
 	loadword 0, Swsh_Text_885E897
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_E, 10, 3
 	playmoncry SPECIES_ETERNATUS, 0
 	loadword 0, Swsh_Text_885E897
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_J, 10, 3
 	loadword 0, Swsh_Text_885E897
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_F, 10, 3
 	loadword 0, Swsh_Text_885E897
 	callstd 6
 	hidemonpic
@@ -84,7 +84,7 @@ Swsh_EventScript_885E434::
 	delay 20
 	delay 20
 	playmoncry SPECIES_ETERNATUS, 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_G, 10, 3
 	loadword 0, Swsh_Text_885E59D
 	callstd 6
 	hidemonpic
@@ -159,24 +159,24 @@ Swsh_EventScript_885E8C4::
 	fadescreen 1
 	applymovement 6, Swsh_Movement_885ED5E
 	waitmovement 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_C, 10, 3
 	loadword 0, Swsh_Text_885ED31
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_D, 10, 3
 	loadword 0, Swsh_Text_885ED31
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_E, 10, 3
 	playmoncry SPECIES_ETERNATUS, 0
 	loadword 0, Swsh_Text_885ED31
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_J, 10, 3
 	loadword 0, Swsh_Text_885ED31
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_F, 10, 3
 	loadword 0, Swsh_Text_885ED31
 	callstd 6
 	hidemonpic
@@ -187,7 +187,7 @@ Swsh_EventScript_885E8C4::
 	delay 20
 	delay 20
 	playmoncry SPECIES_ETERNATUS, 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_G, 10, 3
 	loadword 0, Swsh_Text_885EA37
 	callstd 6
 	hidemonpic
@@ -262,24 +262,24 @@ Swsh_EventScript_885ED64::
 	fadescreen 1
 	applymovement 6, Swsh_Movement_885F1FE
 	waitmovement 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_C, 10, 3
 	loadword 0, Swsh_Text_885F1D1
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_D, 10, 3
 	loadword 0, Swsh_Text_885F1D1
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_E, 10, 3
 	playmoncry SPECIES_ETERNATUS, 0
 	loadword 0, Swsh_Text_885F1D1
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_J, 10, 3
 	loadword 0, Swsh_Text_885F1D1
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_F, 10, 3
 	loadword 0, Swsh_Text_885F1D1
 	callstd 6
 	hidemonpic
@@ -290,7 +290,7 @@ Swsh_EventScript_885ED64::
 	delay 20
 	delay 20
 	playmoncry SPECIES_ETERNATUS, 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_G, 10, 3
 	loadword 0, Swsh_Text_885EED7
 	callstd 6
 	hidemonpic

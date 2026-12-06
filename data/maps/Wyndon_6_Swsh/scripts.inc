@@ -15,7 +15,7 @@ Swsh_EventScript_81717C3::
 Swsh_EventScript_828F5C0::
 	lock
 	faceplayer
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_B, 10, 3
 	loadword 0, Swsh_Text_828F77F
 	callstd 5
 	compare_var_to_value VAR_RESULT, 1

@@ -110805,7 +110805,7 @@
               {
                 "min_level": 1,
                 "max_level": 15,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_FLABEBE"
               },
               {
                 "min_level": 1,
@@ -110815,7 +110815,7 @@
               {
                 "min_level": 1,
                 "max_level": 15,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_FLABEBE"
               }
             ]
           },
@@ -112032,17 +112032,17 @@
               {
                 "min_level": 28,
                 "max_level": 32,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_UNOWN_QUESTION"
               },
               {
                 "min_level": 28,
                 "max_level": 32,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_MINIOR"
               },
               {
                 "min_level": 28,
                 "max_level": 32,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_MINIOR"
               },
               {
                 "min_level": 28,
@@ -115231,12 +115231,12 @@
               {
                 "min_level": 40,
                 "max_level": 50,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_VIVILLON"
               },
               {
                 "min_level": 40,
                 "max_level": 50,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_FURFROU"
               },
               {
                 "min_level": 40,
@@ -115419,7 +115419,7 @@
               {
                 "min_level": 40,
                 "max_level": 50,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_MINIOR"
               },
               {
                 "min_level": 40,
@@ -115967,7 +115967,7 @@
               {
                 "min_level": 42,
                 "max_level": 52,
-                "species": "SPECIES_WOOLOO"
+                "species": "SPECIES_MINIOR"
               },
               {
                 "min_level": 42,

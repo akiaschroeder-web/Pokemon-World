@@ -24,9 +24,9 @@ Swsh_EventScript_893974D::
 	end
 
 Swsh_EventScript_8939770::
-	playmoncry SPECIES_NONE, 0
+	playmoncry SPECIES_GENESECT, 0
 	waitmoncry
-	setwildbattle SPECIES_NONE, 70, ITEM_NONE
+	setwildbattle SPECIES_GENESECT, 70, ITEM_NONE
 	dowildbattle
 	fadescreen 1
 	removeobject 9

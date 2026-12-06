@@ -349,9 +349,9 @@ Swsh_EventScript_893DEDC::
 
 Swsh_EventScript_893DFD7::
 	setflag FLAG_SWSH_10A9
-	playmoncry SPECIES_NONE, 0
+	playmoncry SPECIES_ARCEUS, 0
 	waitmoncry
-	setwildbattle SPECIES_NONE, 70, ITEM_NONE
+	setwildbattle SPECIES_ARCEUS, 70, ITEM_NONE
 	dowildbattle
 	fadescreen 1
 	removeobject 1

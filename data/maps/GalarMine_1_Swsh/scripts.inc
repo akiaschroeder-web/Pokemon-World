@@ -185,7 +185,7 @@ Swsh_EventScript_882599F::
 	goto Swsh_EventScript_88259FA
 
 Swsh_EventScript_88259AC::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_MINIOR, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88259FA
 

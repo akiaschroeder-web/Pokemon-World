@@ -59,7 +59,7 @@ class OurData:
                 if len(types) == 1:
                     types = (types[0], types[0])
                 self.species[m.group(1)] = (nm.group(1), stats, types)
-        self.species_consts = set(re.findall(r"#define\s+(SPECIES_\w+)", rd("include/constants/species.h")))
+        self.species_consts = set(re.findall(r"\b(SPECIES_\w+)\s*=", rd("include/constants/species.h")))   # enum members
         self.species_by_name = defaultdict(list)
         for k, (nm, st, ty) in self.species.items():
             self.species_by_name[norm(nm)].append(k)
@@ -145,6 +145,8 @@ class Matcher:
         if not cands and key.startswith("unown"):
             letter = {"?": "QUESTION", "!": "EXCLAMATION"}.get(nm.split()[-1], nm.split()[-1].upper())
             cands = [c for c in (f"SPECIES_UNOWN_{letter}", "SPECIES_UNOWN") if c in self.o.species_consts][:1]
+            for c in cands:     # the letters are written with a template, so they aren't in self.o.species
+                self.o.species.setdefault(c, (nm, st, ty))
         if not cands:
             # forms written with a template (Vivillon, Flabébé, Arceus...): the constant by name
             base = "SPECIES_" + re.sub(r"[^A-Z0-9]", "_", nm.upper().replace("É", "E")).strip("_")

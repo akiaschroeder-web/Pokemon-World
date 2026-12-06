@@ -79,7 +79,7 @@ Swsh_EventScript_88CE9A8::
 	loadword 0, Swsh_Text_88CEEBE
 	callstd 6
 	fadescreen 1
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_I, 10, 3
 	loadword 0, Swsh_Text_88CEED4
 	callstd 6
 	hidemonpic

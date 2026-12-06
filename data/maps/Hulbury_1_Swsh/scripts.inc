@@ -56,7 +56,7 @@ Swsh_EventScript_88186C8::
 	applymovement 2, Swsh_Movement_8AB2485
 	applymovement 255, Swsh_Movement_8AB2485
 	waitmovement 0
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_O, 10, 3
 	loadword 0, Swsh_Text_8818879
 	callstd 6
 	release

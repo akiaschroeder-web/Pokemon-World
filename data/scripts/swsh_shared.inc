@@ -18180,9 +18180,9 @@ Swsh_EventScript_898F8A0::
 Swsh_EventScript_898F8C0::
 	lock
 	faceplayer
-	playmoncry SPECIES_NONE, 0
+	playmoncry SPECIES_FLABEBE, 0
 	delay 20
-	setwildbattle SPECIES_NONE, 10, ITEM_NONE
+	setwildbattle SPECIES_FLABEBE, 10, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release

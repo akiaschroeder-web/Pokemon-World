@@ -4,14 +4,14 @@ Hammerlocke_12_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_88015CC::
-	showmonpic SPECIES_NONE, 1, 0
+	showmonpic SPECIES_UNOWN_P, 1, 0
 	loadword 0, Swsh_Text_880235A
 	callstd 6
 	release
 	hidemonpic
 	end
 Swsh_EventScript_88015DC::
-	showmonpic SPECIES_NONE, 1, 0
+	showmonpic SPECIES_UNOWN_Q, 1, 0
 	loadword 0, Swsh_Text_8801AA8
 	callstd 6
 	release
@@ -19,7 +19,7 @@ Swsh_EventScript_88015DC::
 	end
 
 Swsh_EventScript_8802380::
-	showmonpic SPECIES_NONE, 1, 0
+	showmonpic SPECIES_UNOWN_R, 1, 0
 	loadword 0, Swsh_Text_8802391
 	callstd 6
 	release
@@ -27,7 +27,7 @@ Swsh_EventScript_8802380::
 	end
 
 Swsh_EventScript_88023C1::
-	showmonpic SPECIES_NONE, 1, 0
+	showmonpic SPECIES_UNOWN_N, 1, 0
 	loadword 0, Swsh_Text_88023D2
 	callstd 6
 	release
@@ -49,19 +49,19 @@ Swsh_EventScript_88F554F::
 	loadword 0, Swsh_Text_88F55B9
 	callstd 6
 	release
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_P, 10, 3
 	loadword 0, Swsh_Text_88F564A
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_Q, 10, 3
 	loadword 0, Swsh_Text_88F5675
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_R, 10, 3
 	loadword 0, Swsh_Text_88F56AC
 	callstd 6
 	hidemonpic
-	showmonpic SPECIES_NONE, 10, 3
+	showmonpic SPECIES_UNOWN_N, 10, 3
 	loadword 0, Swsh_Text_88F56F2
 	callstd 6
 	hidemonpic

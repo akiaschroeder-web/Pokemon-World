@@ -225,7 +225,7 @@ Swsh_EventScript_88AF167::
 	goto Swsh_EventScript_88AF3D7
 
 Swsh_EventScript_88AF174::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_VIVILLON, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88AF3D7
 
@@ -751,7 +751,7 @@ Swsh_EventScript_88B001F::
 	goto Swsh_EventScript_88B028F
 
 Swsh_EventScript_88B002C::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_VIVILLON, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88B028F
 
@@ -1277,7 +1277,7 @@ Swsh_EventScript_88B077B::
 	goto Swsh_EventScript_88B09EB
 
 Swsh_EventScript_88B0788::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_VIVILLON, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88B09EB
 
@@ -1803,7 +1803,7 @@ Swsh_EventScript_88B0ED7::
 	goto Swsh_EventScript_88B1147
 
 Swsh_EventScript_88B0EE4::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_VIVILLON, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88B1147
 
@@ -2329,7 +2329,7 @@ Swsh_EventScript_88B1633::
 	goto Swsh_EventScript_88B18A3
 
 Swsh_EventScript_88B1640::
-	setwildbattle SPECIES_NONE, 5, ITEM_NONE
+	setwildbattle SPECIES_VIVILLON, 5, ITEM_NONE
 	dowildbattle
 	goto Swsh_EventScript_88B18A3
 
