@@ -83,6 +83,8 @@
 #include "tv.h"
 void ChangePokemonNickname(void);   // src/tv.c (a special, not in tv.h)
 #include "constants/battle.h"
+#include "constants/battle_ai.h"
+#include "constants/battle_frontier.h"
 #include "constants/event_objects.h"
 #include "constants/opponents.h"
 #include "constants/flags.h"
@@ -882,6 +884,17 @@ static void DropCompanion(u16 actor)
             sCompanions[k] = 0;
 }
 
+// Turn an actor; one added while its map loads (a map's on-transition script) has no sprite yet - its
+// sprite comes later, made facing the object's direction - so only its direction is set (turning the
+// placeholder sprite would read past its one-animation table: harmless on the GBA, a crash on the web)
+static void ActorTurn(struct ObjectEvent *o, u16 dir)
+{
+    if (o->spriteId < MAX_SPRITES && gSprites[o->spriteId].inUse)
+        ObjectEventTurn(o, OurDir(dir));
+    else
+        SetObjectEventDirection(o, OurDir(dir));
+}
+
 // ActorNew: a character a cutscene brings in
 static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
 {
@@ -908,7 +921,7 @@ static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
     {
         struct ObjectEvent *o = ActorObject(actor);
         if (o)
-            ObjectEventTurn(o, OurDir(dir));
+            ActorTurn(o, dir);
     }
 }
 
@@ -921,7 +934,7 @@ static void SetActorPos(u16 actor, u16 x, u16 z, u16 dir, bool32 turn)
     ToLocal(x, z, &lx, &ly);
     MoveObjectEventToMapCoords(o, lx + MAP_OFFSET, ly + MAP_OFFSET);
     if (turn)
-        ObjectEventTurn(o, OurDir(dir));
+        ActorTurn(o, dir);
 }
 
 // a list menu option: BW's text, in our box
@@ -2221,6 +2234,7 @@ static bool32 Waiting(void)
             LoadPlayerParty();      // the demonstration's Minccino goes, the player's party comes back
             sVm.captureDemo = FALSE;
         }
+        BwSubwayAfterBattle();      // a Battle Subway battle: the party back (bw_cmds_b.inc)
         BwVarSet(sVm.battleDest, PlayerWon() ? 1 : 0);
         break;
     case BW_WAIT_FREEZE:

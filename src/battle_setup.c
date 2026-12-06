@@ -958,8 +958,15 @@ enum BattleTransition GetTrainerBattleTransition(void)
     u8 transitionType;
     u8 enemyLevel;
     u8 playerLevel;
-    u32 trainerId = SanitizeTrainerId(TRAINER_BATTLE_PARAM.opponentA);
+    u32 trainerId;
     enum TrainerClassID trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
+
+#if !(defined(FIRERED) || defined(LEAFGREEN))
+    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_BW_SUBWAY_A)   // Pokémon World: the Battle Subway (not in gTrainers)
+        trainerId = TRAINER_NONE;
+    else
+#endif
+        trainerId = SanitizeTrainerId(TRAINER_BATTLE_PARAM.opponentA);
 
     if (DoesTrainerHaveMugshot(trainerId))
         return B_TRANSITION_MUGSHOT;
@@ -1119,6 +1126,10 @@ STATIC_ASSERT(JOHTO_TRAINERS_END < SAVEBLOCK1_TRAINER_FLAGS_COUNT + REGION_TRAIN
 STATIC_ASSERT(UNOVA_TRAINERS_END - UNOVA_TRAINERS_START < UNOVA_TRAINER_FLAGS_COUNT, UnovaTrainerFlagsFit);
 u16 GetTrainerFlagId(u16 trainerId)
 {
+#if !(defined(FIRERED) || defined(LEAFGREEN))
+    if (trainerId == TRAINER_BW_SUBWAY_A || trainerId == TRAINER_BW_SUBWAY_B)
+        return 0;   // Pokémon World: the Battle Subway's opponents have no flag (FlagSet(0) does nothing)
+#endif
     if (trainerId >= UNOVA_TRAINERS_START && trainerId <= UNOVA_TRAINERS_END)
         return FLAG_UNOVA_TRAINERS_START + trainerId - UNOVA_TRAINERS_START;
     if (trainerId < SAVEBLOCK1_TRAINER_FLAGS_COUNT)

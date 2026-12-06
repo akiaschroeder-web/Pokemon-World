@@ -41,6 +41,7 @@ extern const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT];
 void PW_SetPendingChoices(enum Region region, enum PwDesign player, enum PwDesign rival);
 void PW_ApplyPendingChoices(void);
 void PW_SetPendingBirthday(u8 month, u8 day);   // month 1-12, day 1-31 (asked after the character)
+extern bool8 gPwSubwayBattle;   // a Battle Subway battle (bw_cmds_b.inc): no EXP, prize money or bag
 bool32 PW_GetBirthday(u8 *month, u8 *day);       // FALSE: none given (a game started before it was asked)
 
 enum Region PW_GetStartRegion(void);

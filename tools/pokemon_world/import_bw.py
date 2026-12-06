@@ -40,6 +40,7 @@ import trainers    # noqa: E402
 import backpics    # noqa: E402
 import items as bw_items  # noqa: E402
 import easychat as bw_easychat  # noqa: E402
+import subway as bw_subway  # noqa: E402
 import music as bw_music  # noqa: E402
 import movement as bw_movement  # noqa: E402
 import scenes as bw_scenes  # noqa: E402
@@ -766,6 +767,7 @@ def main():
             return encounters.FORMS[n][form]
         return dex.get(n)
     tr_consts, btypes = trainers.write(rom, decode_text, item_of, species_of)
+    bw_subway.write(rom, decode_text, item_of, species_of)   # the Battle Subway's trainers and Pokémon
     backpics.write(rom)
     people = People(rom, tr_consts, btypes, trainers.texts(rom, decode_text), item_of)
     trainers.write_defeat_texts(people.texts)

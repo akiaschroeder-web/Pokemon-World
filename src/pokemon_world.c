@@ -56,6 +56,8 @@ const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT] =
 
 // ---------------------------------------------------------------- choices
 
+EWRAM_DATA bool8 gPwSubwayBattle = FALSE;
+
 static EWRAM_DATA struct
 {
     u8 region;

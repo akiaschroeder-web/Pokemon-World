@@ -279,9 +279,15 @@ static inline u16 GetPartnerIdFromTrainerId(u16 trainerId)
     return (trainerId - TRAINER_PARTNER(PARTNER_NONE));
 }
 
+const struct Trainer *BwSubway_Trainer(u32 which);   // Pokémon World: the Battle Subway's opponents (bw_cmds_b.inc)
+
 static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
 {
     if (gIsDebugBattle) return GetDebugAiTrainer();
+#if !(defined(FIRERED) || defined(LEAFGREEN))
+    if (trainerId == TRAINER_BW_SUBWAY_A || trainerId == TRAINER_BW_SUBWAY_B)
+        return BwSubway_Trainer(trainerId - TRAINER_BW_SUBWAY_A);
+#endif
     enum DifficultyLevel difficulty;
 
     if (IsPartnerTrainerId(trainerId))

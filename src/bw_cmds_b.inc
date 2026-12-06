@@ -9,6 +9,8 @@
     BW_WAIT_CUTIN,       // 0x1A0: our field-move cut-in (FLDEFF_FIELD_MOVE_SHOW_MON) until it has gone
     BW_WAIT_ENTREE,      // 0x173: "Checked your Entree." printed, then a key, then the window closes
     BW_WAIT_G3D,         // a zone gimmick model's event (sBwG3dWait: an animation's end or frame, a move...)
+    BW_WAIT_SUBWAY_PARTY, // 0x15A sub 0x12C: the Battle Subway's members chosen (Emerald's frontier choice)
+    BW_WAIT_SUBWAY_TALK,  // 0x15A sub 0x135: the subway trainer's line, then its battle
 #endif
 
 #ifdef BW_CMDS_HELPERS
@@ -2477,9 +2479,344 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
         sBwSubwayRec.bits &= ~(1u << bit);
     return FALSE;
 }
+
+// --- the Battle Subway's battles (Black ov21 0x021c9e8c / 0x021cbd90 the ride's trainers, ov10 0x021681c8 the
+// battle setup, 0x021684e8 / 0x02168924 the foes' Pokémon, 0x021c9db0 the BP). Black's trainers and Pokémon:
+// src/data/bw_subway.h (bw/subway.py). Our battle is the expansion's, with Black's trainer and Pokémon.
+#include "data/bw_subway.h"
+
+void ChoosePartyForBattleFrontier(void);
+
+static EWRAM_DATA struct Trainer sBwSubwayFoe = {0};
+static EWRAM_DATA struct TrainerMon sBwSubwayFoeMons[4] = {0};
+static EWRAM_DATA u8 sBwSubwayFoeEvs[4][6] = {0};
+static EWRAM_DATA struct
+{
+    u16 best[9];     // block 58 +26: the best streak per mode (0x0200daec keeps the larger)
+    bool8 picked;    // 0x12D: members chosen
+    bool8 battling;  // a subway battle is on: our party is the level-50 copy
+    bool8 won;       // 0x14C: the last battle's result
+} sBwSubwayRide = {0};
+
+const struct Trainer *BwSubway_Trainer(u32 which)
+{
+    return &sBwSubwayFoe;
+}
+
+static bool32 BwSubwayMulti(u16 mode)
+{
+    return mode == 2 || mode == 3 || mode == 7 || mode == 8;
+}
+
+// this battle's trainer a (0x15F's index: won, Multi modes won * 2 + a)
+static u16 BwSubwayFoeId(u16 a)
+{
+    u16 i = sBwSubwayPlay.won;
+    if (BwSubwayMulti(BW_SUB_MODE()))
+        i = i * 2 + a;
+    return i < ARRAY_COUNT(sBwSubway.trainer) ? sBwSubway.trainer[i] : 0;
+}
+
+// 0x021cbd90: the trainer for battle `battle` (0-6) of round `round` (the streak / 7). Normal trains (modes
+// 0-4): rounds 0-2 from 0..49 / 30..69 / 50..109, battle 7 of rounds 0-1 from 50..69 / 70..89, round 2's
+// battle 7 the boss; past round 2: trainer 0. Super trains (5-8): rounds 0-3 from 110..159 / 140..179 /
+// 160..199 / 180..219, battle 7 from 160..179 / 180..199 / 200..219 / 220..239; later 200..299, round 6's
+// battle 7 the boss. Bosses (0x132-0x139): singles 306 / 307 (Super), doubles 308 / 309, Multi 311 (310
+// for the second trainer) / 313 (312). Wi-Fi (4): 0
+static u16 BwSubwayDraw(u16 round, u16 battle, u16 mode, u8 second)
+{
+    static const u16 sNormal[3][2] = {{0, 49}, {30, 69}, {50, 109}};
+    static const u16 sNormal7[2][2] = {{50, 69}, {70, 89}};
+    static const u16 sSuper[4][2] = {{110, 159}, {140, 179}, {160, 199}, {180, 219}};
+    static const u16 sSuper7[4][2] = {{160, 179}, {180, 199}, {200, 219}, {220, 239}};
+    bool32 super = mode >= 5 && mode <= 8;
+    const u16 *range;
+    if (mode > 8 || mode == 4)
+        return 0;
+    if (battle == 6 && round == (super ? 6 : 2))
+    {
+        switch (mode)
+        {
+        case 0: case 5: return super ? 307 : 306;
+        case 1: case 6: return super ? 309 : 308;
+        default:        return super ? (second ? 312 : 313) : (second ? 310 : 311);
+        }
+    }
+    if (!super)
+    {
+        if (round >= 3 || (battle >= 6 && round >= 2))
+            return 0;
+        range = battle < 6 ? sNormal[round] : sNormal7[round];
+    }
+    else
+    {
+        if (round >= 4)
+            return 200 + Random() % 100;
+        range = battle < 6 ? sSuper[round] : sSuper7[round];
+    }
+    return range[0] + Random() % (range[1] - range[0] + 1);
+}
+
+// 0x13C (0x021c9e8c): the ride's 7 trainers (Multi: 14, two per battle), none twice
+static void BwSubwayDrawRide(void)
+{
+    u16 mode = BW_SUB_MODE(), round = sBwSubway.streak / 7;
+    u32 i, j, n = BwSubwayMulti(mode) ? 14 : 7, tries;
+    memset(sBwSubway.trainer, 0xFF, sizeof(sBwSubway.trainer));
+    for (i = 0; i < n; i++)
+    {
+        for (tries = 0; tries < 100; tries++)
+        {
+            u16 t = BwSubwayMulti(mode) ? BwSubwayDraw(round, i / 2, mode, i & 1) : BwSubwayDraw(round, i, mode, 0);
+            for (j = 0; j < i; j++)
+                if (sBwSubway.trainer[j] == t)
+                    break;
+            sBwSubway.trainer[i] = t;
+            if (j == i)
+                break;
+        }
+    }
+}
+
+// 0x0216883c: the foes' IVs by trainer id
+static u8 BwSubwayIv(u16 t)
+{
+    if (t < 100) return 3;
+    if (t < 120) return 6;
+    if (t < 140) return 9;
+    if (t < 160) return 12;
+    if (t < 180) return 15;
+    if (t < 200) return 18;
+    if (t < 220) return 21;
+    return 31;
+}
+
+// 0x02168924 / 0x021684e8: trainer t's Pokémon - `count` sets drawn from its list, no species twice and no
+// held item twice (after 50 clashes items may repeat); level 50, all IVs BwSubwayIv(t), EVs 510 / the
+// number of stats its set flags (at most 255 each), the set's nature, friendship 255 (0 with Frustration).
+// unverified: after 50 item clashes Black swaps the item from its table 0x02172084; ours keeps it
+static void BwSubwayBuildFoe(u16 t, u32 count, bool32 doubles)
+{
+    const struct BwSubwayTrainer *tr;
+    u32 n = 0, clashes = 0, tries = 0, k, j;
+    if (t >= ARRAY_COUNT(sBwSubwayTrainers))
+        t = 0;
+    tr = &sBwSubwayTrainers[t];
+    memset(&sBwSubwayFoe, 0, sizeof(sBwSubwayFoe));
+    memset(sBwSubwayFoeMons, 0, sizeof(sBwSubwayFoeMons));
+    if (count > ARRAY_COUNT(sBwSubwayFoeMons))
+        count = ARRAY_COUNT(sBwSubwayFoeMons);
+    while (n < count && tr->count && tries++ < 500)
+    {
+        const struct BwSubwaySet *set = &sBwSubwaySets[sBwSubwaySetIds[tr->first + Random() % tr->count]];
+        struct TrainerMon *mon = &sBwSubwayFoeMons[n];
+        u32 flags = 0, ev;
+        bool32 ok = set->species != SPECIES_NONE;
+        for (k = 0; k < n && ok; k++)
+        {
+            if (sBwSubwayFoeMons[k].species == set->species)
+                ok = FALSE;
+            else if (set->item != ITEM_NONE && sBwSubwayFoeMons[k].heldItem == set->item && clashes < 50)
+            {
+                clashes++;
+                ok = FALSE;
+            }
+        }
+        if (!ok)
+            continue;
+        mon->species = set->species;
+        mon->heldItem = set->item;
+        mon->lvl = 50;
+        mon->iv = TRAINER_PARTY_IVS(BwSubwayIv(t), BwSubwayIv(t), BwSubwayIv(t), BwSubwayIv(t), BwSubwayIv(t), BwSubwayIv(t));
+        mon->nature = set->nature;
+        mon->gender = TRAINER_MON_RANDOM_GENDER;
+        mon->ball = POKEBALL_COUNT;
+        mon->friendship = 255;
+        for (k = 0; k < MAX_MON_MOVES; k++)
+        {
+            mon->moves[k] = set->moves[k];
+            if (set->moves[k] == MOVE_FRUSTRATION)
+                mon->friendship = 0;
+        }
+        for (k = 0; k < 6; k++)
+            if (set->evs & (1 << k))
+                flags++;
+        ev = flags ? min(510 / flags, 255) : 0;
+        // Black's bits: HP Atk Def Spe SpA SpD; TrainerMon.ev: HP Atk Def SpA SpD Spe
+        {
+            static const u8 sBit[6] = {0, 1, 2, 4, 5, 3};
+            for (j = 0; j < 6; j++)
+                sBwSubwayFoeEvs[n][j] = (set->evs & (1 << sBit[j])) ? ev : 0;
+        }
+        mon->ev = sBwSubwayFoeEvs[n];
+        n++;
+    }
+    if (!n)   // (no set fitted: not in Black's data)
+    {
+        sBwSubwayFoeMons[0].species = SPECIES_PATRAT;
+        sBwSubwayFoeMons[0].lvl = 50;
+        sBwSubwayFoeMons[0].gender = TRAINER_MON_RANDOM_GENDER;
+        sBwSubwayFoeMons[0].ball = POKEBALL_COUNT;
+        n = 1;
+    }
+    sBwSubwayFoe.party = sBwSubwayFoeMons;
+    sBwSubwayFoe.partySize = n;
+    sBwSubwayFoe.trainerClass = tr->trainerClass;
+    sBwSubwayFoe.trainerPic = tr->pic;
+    sBwSubwayFoe.battleType = doubles ? TRAINER_BATTLE_TYPE_DOUBLES : TRAINER_BATTLE_TYPE_SINGLES;
+    sBwSubwayFoe.aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY;
+    sBwSubwayFoe.encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE;
+    StringCopyN(sBwSubwayFoe.trainerName, tr->name, TRAINER_NAME_LENGTH);
+    sBwSubwayFoe.trainerName[TRAINER_NAME_LENGTH] = EOS;
+}
+
+// ov10 0x021681c8: the chosen members (sBwSubway.slot) at level 50 - Black copies them into the battle; ours
+// battles with a copy as the party (healed: Black's subway restores them after each battle) and puts the
+// real party back afterwards (BwSubwayAfterBattle), so nothing the battle does to them stays
+static void BwSubwayBattleParty(void)
+{
+    struct Pokemon *copy = Alloc(sizeof(struct Pokemon) * 4);
+    u32 i, n = 0, count = sBwSubway.type ? sBwSubway.type : 3;
+    if (!copy)
+        return;
+    SavePlayerParty();
+    for (i = 0; i < count && i < 4; i++)
+    {
+        u8 slot = sBwSubway.slot[i];
+        if (slot >= PARTY_SIZE || !GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_SPECIES)
+         || GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_IS_EGG))
+            continue;
+        copy[n++] = gParties[B_TRAINER_PLAYER][slot];
+    }
+    if (!n)   // none chosen (unverified: Black's party select doesn't let this happen): the party's first ones
+        for (i = 0; i < PARTY_SIZE && n < count; i++)
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+                copy[n++] = gParties[B_TRAINER_PLAYER][i];
+    ZeroPlayerPartyMons();
+    for (i = 0; i < n; i++)
+    {
+        u32 level = 50, exp = gExperienceTables[gSpeciesInfo[GetMonData(&copy[i], MON_DATA_SPECIES)].growthRate][50];
+        gParties[B_TRAINER_PLAYER][i] = copy[i];
+        SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_EXP, &exp);
+        SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL, &level);
+        CalculateMonStats(&gParties[B_TRAINER_PLAYER][i]);
+    }
+    Free(copy);
+    CalculatePlayerPartyCount();
+    HealPlayerParty();
+}
+
+// 0x135 (0x0216c640): the battle with this battle's trainer
+static bool32 BwSubwayStartBattle(void)
+{
+    u16 mode = BW_SUB_MODE(), t = BwSubwayFoeId(0);
+    if (BwSubwayMulti(mode) || mode == 4 || t >= ARRAY_COUNT(sBwSubwayTrainers))
+        return FALSE;   // unverified: Multi and Wi-Fi trains have no partner / downloaded data here
+    BwSubwayBuildFoe(t, sBwSubway.type ? sBwSubway.type : 3, mode == 1 || mode == 6);
+    BwSubwayBattleParty();
+    InitTrainerBattleParameter();
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_BW_SUBWAY_A;
+    TRAINER_BATTLE_PARAM.defeatTextA = sBwSubwayTrainers[t].lost;
+    TRAINER_BATTLE_PARAM.continueScript = TRUE;
+    gNoOfApproachingTrainers = 1;
+    FlagSet(B_FLAG_NO_WHITEOUT);    // a loss goes back to the train (the party is put back afterwards)
+    gPwSubwayBattle = TRUE;
+    sBwSubwayRide.battling = TRUE;
+    sBwSubwayRide.won = FALSE;
+    BattleSetup_StartTrainerBattle();
+    return TRUE;
+}
+
+// the battle's end (BW_WAIT_BATTLE): the real party back, the result for 0x14C
+static void BwSubwayAfterBattle(void)
+{
+    if (!sBwSubwayRide.battling)
+        return;
+    sBwSubwayRide.battling = FALSE;
+    sBwSubwayRide.won = PlayerWon();
+    gPwSubwayBattle = FALSE;
+    FlagClear(B_FLAG_NO_WHITEOUT);
+    LoadPlayerParty();
+}
+
+// 0x139 (0x021c9db0): BP for the ride just cleared, added to ours (the Battle Frontier's, at most 9999).
+// Table 0x021dacdc by the mode's row and the ride count - 2 (0-9): normal trains 3, 3, 3, then 0; Super
+// trains 5, 6, 7, 8, 9, then 10. A ride ending with a boss: 10 (normal) / 30 (Super). At least 1.
+// unverified: Black marks the boss ride in the work's bits 14-15; ours looks at the ride's last trainer
+static u16 BwSubwayAwardBp(void)
+{
+    static const u8 sNormal[10] = {3, 3, 3, 0, 0, 0, 0, 0, 0, 0};
+    static const u8 sSuper[10] = {5, 6, 7, 8, 9, 10, 10, 10, 10, 10};
+    u16 mode = BW_SUB_MODE(), last = sBwSubway.trainer[BwSubwayMulti(mode) ? 12 : 6];
+    bool32 super = mode >= 5 && mode <= 8;
+    s32 i = (mode < 9 ? sBwSubwayRec.count[mode] : 0) - 2;
+    u16 bp;
+    if (mode == 4)
+        bp = 5;   // unverified: the Wi-Fi Train's table (0x021dad18 by rank) isn't read here
+    else if (last >= 306 && last <= 313)
+        bp = super ? 30 : 10;
+    else
+        bp = (super ? sSuper : sNormal)[i < 0 ? 0 : i > 9 ? 9 : i];
+    if (!bp)
+        bp = 1;
+    gSaveBlock2Ptr->frontier.battlePoints = min(gSaveBlock2Ptr->frontier.battlePoints + bp, 9999);
+    return bp;
+}
+
+// 0x130 (0x021c9d70, lost) / 0x131 (0x021c9ffc, a ride cleared): block 58's streak and best streak for the
+// mode; a loss ends the count, a cleared ride adds one; block 57's won count back to 0
+static void BwSubwayRecord(bool32 cleared)
+{
+    u16 m = BW_SUB_MODE();
+    if (m < 9)
+    {
+        sBwSubwayRec.streak[m] = sBwSubway.streak;
+        if (sBwSubwayRide.best[m] < sBwSubway.streak)
+            sBwSubwayRide.best[m] = sBwSubway.streak;
+        if (!cleared)
+            sBwSubwayRec.count[m] = 0;
+        else if (sBwSubwayRec.count[m] < 0xFFFE)
+            sBwSubwayRec.count[m]++;
+    }
+    sBwSubwayPlay.won = 0;
+}
+
+// 0x160 / 0x140 (0x0216c6e8 events 6 / 5): actor `actor` shows this battle's trainer a, then walks in. Black
+// places it from the car's layout (0x021b09d8); ours three tiles right of the player, facing them (the
+// ride script then walks each a step: player right, trainer left). unverified: Black's exact spot
+static void BwSubwayTrainerActor(u16 a, u16 actor)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    u16 t = BwSubwayFoeId(a);
+    u16 obj = t < ARRAY_COUNT(sBwSubwayTrainers) ? sBwSubwayTrainers[t].objCode : 10;
+    s16 x = gSaveBlock1Ptr->pos.x + (m ? m->x : 0) + 3 + 2 * a, z = gSaveBlock1Ptr->pos.y + (m ? m->y : 0);
+    NewActor(x, z, 2, actor, obj);
+}
 #endif
 
 #ifdef BW_CMDS_WAITS
+    case BW_WAIT_SUBWAY_PARTY:   // back on the field: the chosen slots (gSelectedOrderFromParty, 1-based)
+        if (gMain.callback2 != CB2_Overworld)
+            return TRUE;
+        {
+            u32 i;
+            for (i = 0; i < ARRAY_COUNT(sBwSubway.slot); i++)
+                sBwSubway.slot[i] = (i < MAX_FRONTIER_PARTY_SIZE && gSelectedOrderFromParty[i]) ? gSelectedOrderFromParty[i] - 1 : 0xFF;
+        }
+        sBwSubwayRide.picked = gSelectedOrderFromParty[0] != 0;
+        break;
+    case BW_WAIT_SUBWAY_TALK:    // the trainer's line printed, then a button: the battle
+        if (!IsFieldMessageBoxHidden() || !JOY_NEW(A_BUTTON | B_BUTTON))
+            return TRUE;
+        HideFieldMessageBox();
+        sVm.messageOpen = FALSE;
+        if (BwSubwayStartBattle())
+        {
+            sVm.battleDest = 0;
+            sVm.wait = BW_WAIT_BATTLE;
+            return TRUE;
+        }
+        break;
     case BW_WAIT_GYM:
         if (sVm.waitFrames)
         {
@@ -3228,7 +3565,7 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
                 break;
             case SUBWAY_SUB(0x03): r = (sBwSubwayPlay.flags >> 1) & 1; break;    // block 57 bit 1 (0x0200d87c)
             case SUBWAY_SUB(0x04):  // the special location (gamedata +0x168, 0x0201289c) = here, facing; flag 0x966 set.
-            case SUBWAY_SUB(0x2D):  // 0x2D: the platform of the play mode (0x021dadac zone, 0x021dae50 its spot); flag 0x966
+            case SUBWAY_SUB(0x2C):  // 0x2C: the platform of the play mode (0x021dadac zone, 0x021dae50 its spot); flag 0x966
                 // unverified: our continue doesn't use Black's special location; only the flag is kept
                 if (BwFlagId(0x966))
                     FlagSet(BwFlagId(0x966));
@@ -3383,13 +3720,79 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
                 }
                 break;
             }
+
+            // --- the battles (Black's subway trainers and Pokémon: src/data/bw_subway.h, bw/subway.py)
+            case SUBWAY_SUB(0x12C):  // the members' choice (0x0216c538: Black's party select app with the regulation
+                                     // of 0x155). Ours: Emerald's frontier choice - the mode's number of members,
+                                     // no species or held item twice, no level cap (Black battles them at 50)
+                VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER);
+                gSpecialVar_0x8004 = FRONTIER_LVL_OPEN;
+                gSpecialVar_0x8005 = sBwSubway.type ? sBwSubway.type : 3;
+                if (sVm.messageOpen)
+                {
+                    HideFieldMessageBox();
+                    sVm.messageOpen = FALSE;
+                }
+                sBwSubwayRide.picked = FALSE;
+                ChoosePartyForBattleFrontier();
+                ScriptContext_Stop();
+                sVm.wait = BW_WAIT_SUBWAY_PARTY;
+                return TRUE;
+            case SUBWAY_SUB(0x12D): r = sBwSubwayRide.picked; break;   // 0x021c9f44: 1 with the members chosen
+            case SUBWAY_SUB(0x12F): r = sBwSubwayPlay.won >= 7; break;  // 0x021c9fd0: the ride's 7 battles won
+                                     // unverified: Black also keeps work bit 0 set; ours asks each time
+            case SUBWAY_SUB(0x130): BwSubwayRecord(FALSE); break;        // lost: the streak recorded, the count ended
+            case SUBWAY_SUB(0x131): BwSubwayRecord(TRUE); break;         // a ride cleared
+            case SUBWAY_SUB(0x133): break;   // 0x021ca05c: this battle's trainer(s) loaded into the work (+136): ours builds
+                                             // them at 0x135
+            case SUBWAY_SUB(0x134):  // 0x021ca150 -> 0x02168aec: trainer a's OBJ code (class table 0x0217208c, else 10)
+            {
+                u16 t = BwSubwayFoeId(a);
+                r = t < ARRAY_COUNT(sBwSubwayTrainers) ? sBwSubwayTrainers[t].objCode : 10;
+                break;
+            }
+            case SUBWAY_SUB(0x135):  // 0x0216c640: the battle (the setup ov10 0x021681c8). The trainer's line before it
+            {                        // (a/0/0/2 file 184, 3t): unverified where Black shows it; ours on the field
+                u16 t = BwSubwayFoeId(0), m = BW_SUB_MODE();
+                if (BwSubwayMulti(m) || m == 4 || t >= ARRAY_COUNT(sBwSubwayTrainers))
+                {
+                    // unverified: the Multi trains' partners and the Wi-Fi Train's data aren't converted;
+                    // no battle (0x14C: not won)
+                    sBwSubwayRide.won = FALSE;
+                    break;
+                }
+                ShowMessage(sBwSubwayTrainers[t].before);
+                sVm.wait = BW_WAIT_SUBWAY_TALK;
+                return TRUE;
+            }
+            case SUBWAY_SUB(0x139): r = BwSubwayAwardBp(); break;        // the BP for the ride, -> how many
+            case SUBWAY_SUB(0x13C): BwSubwayDrawRide(); break;           // the ride's trainers drawn
+            case SUBWAY_SUB(0x140):  // (a, actor): event 5 / 6 (0x0216c6e8): actor shows this battle's trainer a
+            case SUBWAY_SUB(0x160):
+                BwSubwayTrainerActor(a, b);
+                break;
+            case SUBWAY_SUB(0x144):  // block 57 field 10 (bit 9) = a (0x0200d914)
+                sBwSubwayPlay.flags = (sBwSubwayPlay.flags & ~0x200) | ((a & 1) << 9);
+                break;
+            case SUBWAY_SUB(0x14C): r = sBwSubwayRide.won; break;        // the battle's result (+0x7CC's +140 == 1)
+            case SUBWAY_SUB(0x132): case SUBWAY_SUB(0x141):  // the challenge saved to block 57 (0x021c9bcc / 0x021c9cac):
+            case SUBWAY_SUB(0x143):  // and read back (0x021c9c54): ours keeps the work in EWRAM, not saved
+            case SUBWAY_SUB(0x13F):  // work +0x724 (70 bytes) cleared
+            case SUBWAY_SUB(0x142):  // the play mode's platform spot (0x021dae50) as a location: not used here
+            case SUBWAY_SUB(0x145):  // 0x021c9b78
+            case SUBWAY_SUB(0x149):  // 0x021cb9e4 (field system)
+            case SUBWAY_SUB(0x14E):  // won > 0: names to the records (0x0202b578)
+            case SUBWAY_SUB(0x14F):  // 0x021ca338 (Wi-Fi)
+            case SUBWAY_SUB(0x154):  // the battle party's buffer (+0x7C8) made again (0x021ca1e4)
+            case SUBWAY_SUB(0x15E):  // 0x021f388c (the zone overlay)
+            case SUBWAY_SUB(0x159): case SUBWAY_SUB(0x15B): case SUBWAY_SUB(0x161):   // links: none here
+            case SUBWAY_SUB(0x2D):   // nothing in Black (0x021cb6ca)
+                break;
             case SUBWAY_SUB(0x19F): r = 0; break;   // a link running (0x0200fb24): none here
             case SUBWAY_SUB(0x1A0): r = 0; break;   // the link's partner state (+0x7CC): no link here
             default:
-                // not done here: the subs that start the subway's battles, trainer draws, apps and
-                // links (0x2C, 0x67-0x69, 0x6F, 0x12C-0x135, 0x139, 0x13C, 0x13F-0x145, 0x149, 0x14C-0x14F,
-                // 0x154, 0x157, 0x159-0x15E, 0x160, 0x161, 0x190-0x19E): ours has no subway battles
-                // (Black's subway trainer and Pokémon data aren't converted); nothing is written
+                // not done here: apps, the Wi-Fi Train and links (0x67-0x69, 0x6F, 0x12E, 0x14D, 0x153,
+                // 0x156, 0x157, 0x15A, 0x15C, 0x190-0x19E); nothing is written
                 BW_TRACE("[bw] 15a sub %x not done", sub);
                 break;
             }

@@ -79,6 +79,7 @@
 #include "follower_npc.h"
 #include "load_save.h"
 #include "data/bw_trainer_money.h" // Pokémon World: Unova trainers' prize money
+#include "pokemon_world.h"
 
 // Helper for accessing command arguments and advancing gBattlescriptCurrInstr.
 //
@@ -2101,6 +2102,8 @@ FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag)
 
 static bool32 BattleTypeAllowsExp(void)
 {
+    if (gPwSubwayBattle)   // Pokémon World: the Battle Subway (its party is a level-50 copy)
+        return FALSE;
     if (RECORDED_WILD_BATTLE)
         return TRUE;
     else if (gBattleTypeFlags &
@@ -4090,6 +4093,8 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
     u32 moneyReward;
     u8 trainerMoney = 0;
 
+    if (gPwSubwayBattle)   // Pokémon World: the Battle Subway pays BP, not money
+        return 0;
     if (trainerId == TRAINER_SECRET_BASE)
     {
         moneyReward = 20 * gBattleResources->secretBase->party.levels[0] * gBattleStruct->moneyMultiplier;
@@ -4897,7 +4902,8 @@ static void Cmd_hpthresholds2(void)
         enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
         enum BattlerId opposingBattler = GetOppositeBattler(battler);
         u32 hpSwitchout = gBattleStruct->battlerState[opposingBattler].hpOnSwitchout;
-        s32 result = (hpSwitchout - gBattleMons[opposingBattler].hp) * 100 / hpSwitchout;
+        // Pokémon World: no HP recorded at the switch-out (0) divides by 0: harmless on the GBA, a crash on the web
+        s32 result = hpSwitchout ? (s32)(hpSwitchout - gBattleMons[opposingBattler].hp) * 100 / (s32)hpSwitchout : 0;
 
         if (gBattleMons[opposingBattler].hp >= hpSwitchout)
             gBattleStruct->hpScale = 0;

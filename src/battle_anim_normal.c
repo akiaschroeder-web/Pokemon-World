@@ -937,6 +937,9 @@ void AnimTask_TintPalettes(u8 taskId)
 #define sType          data[5]
 #define sShakePtrLo    data[6]
 #define sShakePtrHi    data[7]
+// Pokémon World: the low half as u16 (as SetCallbackToStoredInData6 does): data[] is s16, and a low half
+// of 0x8000 or more would fill the high half with 1s (an address outside the web build's memory)
+#define SHAKE_PTR(sprite) ((u16 *)(uintptr_t)((u16)(sprite)->sShakePtrLo | ((u32)(u16)(sprite)->sShakePtrHi << 16)))
 
 static void AnimShakeMonOrBattlePlatforms(struct Sprite *sprite)
 {
@@ -964,7 +967,7 @@ static void AnimShakeMonOrBattlePlatforms(struct Sprite *sprite)
         break;
     }
 
-    sprite->sOriginalValue = *(u16 *)(sprite->sShakePtrLo | (sprite->sShakePtrHi << 16));
+    sprite->sOriginalValue = *SHAKE_PTR(sprite);
     sprite->sType = cmd->type;
     if (sprite->sType == SHAKE_MON_X || sprite->sType == SHAKE_MON_Y)
         AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled();
@@ -984,13 +987,13 @@ static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *sprite)
         else
         {
             sprite->sShakeTimer = sprite->sShakeDuration;
-            *(u16 *)(sprite->sShakePtrLo | (sprite->sShakePtrHi << 16)) += sprite->sShakeVelocity;
+            *SHAKE_PTR(sprite) += sprite->sShakeVelocity;
             sprite->sShakeVelocity = -sprite->sShakeVelocity;
         }
     }
     else
     {
-        *(u16 *)(sprite->sShakePtrLo | (sprite->sShakePtrHi << 16)) = sprite->sOriginalValue;
+        *SHAKE_PTR(sprite) = sprite->sOriginalValue;
         if (sprite->sType == SHAKE_MON_X || sprite->sType == SHAKE_MON_Y)
         {
             for (enum BattlerId i = 0; i < gBattlersCount; i++)

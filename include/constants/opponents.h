@@ -1581,6 +1581,10 @@
 #endif
 
 #define TRAINERS_COUNT_EMERALD     (UNOVA_TRAINERS_END + 1)
+// Pokémon World: the Battle Subway's opponents (Pokémon Black's subway trainers, built for each battle
+// by src/bw_cmds_b.inc; GetTrainerStructFromId returns those). Not in gTrainers: no trainer flags.
+#define TRAINER_BW_SUBWAY_A        (UNOVA_TRAINERS_END + 1)
+#define TRAINER_BW_SUBWAY_B        (UNOVA_TRAINERS_END + 2)
 #define MAX_TRAINERS_COUNT_EMERALD 3328
 
 #if IS_FRLG
