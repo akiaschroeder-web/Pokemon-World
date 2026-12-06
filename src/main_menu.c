@@ -55,13 +55,23 @@ extern const u8 gText_Oak_WhatsYourName[];
 extern const u8 gText_Oak_SoItsPlayer[];
 extern const u8 gText_Oak_YourePlayer[];
 extern const u8 gText_Oak_AreYouReady[];
+// A game that starts in Galar gets Chairman Rose (Sword and Shield Ultimate Plus's picture) with a Cufant.
+extern const u8 gText_Rose_Welcome[];
+extern const u8 gText_Rose_MainSpeech[];
+extern const u8 gText_Rose_WhatsYourName[];
+extern const u8 gText_Rose_SoItsPlayer[];
+extern const u8 gText_Rose_YourePlayer[];
+extern const u8 gText_Rose_AreYouReady[];
 #define PW_OAK_INTRO() (PW_GetStartRegion() == REGION_JOHTO || PW_GetStartRegion() == REGION_KANTO)
-#define PROF_TEXT(name) (PW_OAK_INTRO() ? gText_Oak_##name : gText_Birch_##name)
+#define PW_ROSE_INTRO() (PW_GetStartRegion() == REGION_GALAR)
+#define PROF_TEXT(name) (PW_ROSE_INTRO() ? gText_Rose_##name : PW_OAK_INTRO() ? gText_Oak_##name : gText_Birch_##name)
 
 static u16 BirchSpeech_GetMonSpecies(void)
 {
     if (PW_GetStartRegion() == REGION_KANTO)
         return SPECIES_NIDORAN_F; // FireRed & LeafGreen's Oak shows a Nidoran F
+    if (PW_ROSE_INTRO())
+        return SPECIES_CUFANT;    // Chairman Rose's
     return PW_GetStartRegion() == REGION_JOHTO ? SPECIES_WOOPER : SPECIES_LOTAD;
 }
 
@@ -1718,6 +1728,7 @@ static void PwSetup_CloseMenu(void)
 // Heart & Soul's Oak and Wooper for Johto).
 static void PwSetup_RecreateProfessorSprites(u8 taskId)
 {
+    // made as Birch (the region wasn't chosen yet): his sprite's palette stays loaded, as before
     DestroySprite(&gSprites[gTasks[taskId].tBirchSpriteId]);
     FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
     BirchSpeech_CreateProfessorAndMon(taskId);
@@ -2596,8 +2607,10 @@ static void BirchSpeech_CreateProfessorAndMon(u8 taskId)
     u8 birchSpriteId;
     u8 lotadSpriteId;
 
-    // Pokémon World: Prof. Oak when the game starts in Johto or Kanto
-    if (PW_OAK_INTRO())
+    // Pokémon World: Prof. Oak when the game starts in Johto or Kanto, Chairman Rose in Galar
+    if (PW_ROSE_INTRO())
+        birchSpriteId = CreateTrainerSprite(TRAINER_PIC_SWSH_132, 0x88, 0x3C, 1, NULL);
+    else if (PW_OAK_INTRO())
         birchSpriteId = AddNewGameOakObject(0x88, 0x3C, 1);
     else
         birchSpriteId = AddNewGameBirchObject(0x88, 0x3C, 1);

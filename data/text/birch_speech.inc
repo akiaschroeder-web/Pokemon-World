@@ -103,3 +103,51 @@ gText_Oak_AreYouReady::
 	.string "with POKéMON awaits! Let's go!\p"
 	.string "I'll be seeing you later!\p"
 	.string "$"
+
+@ Pokémon World: Chairman Rose's intro when the game starts in Galar (in his voice, after Sword and
+@ Shield's opening: the Galar Pokémon League, Dynamax, the Gym Challenge).
+
+gText_Rose_Welcome::
+	.string "Hello there! It's a pleasure to\n"
+	.string "meet you!\p"
+	.string "Welcome to the GALAR region!\p"
+	.string "My name is ROSE.\p"
+	.string "I'm the chairman of the GALAR\n"
+	.string "POKéMON LEAGUE.\p"
+	.string "$"
+
+gText_Rose_MainSpeech::
+	.string "Here in GALAR, people and POKéMON\n"
+	.string "work side by side.\p"
+	.string "They power our cities, light our\n"
+	.string "homes, and keep our industries\l"
+	.string "moving forward.\p"
+	.string "And in our stadiums, Trainers and\n"
+	.string "their POKéMON battle before\l"
+	.string "roaring crowds!\p"
+	.string "Some POKéMON can even DYNAMAX,\n"
+	.string "growing to a tremendous size!\p"
+	.string "Every year, Trainers from across\n"
+	.string "GALAR take on the GYM CHALLENGE\l"
+	.string "for a shot at the CHAMPION.\p"
+	.string "$"
+
+gText_Rose_WhatsYourName::
+	.string "Now then, may I have your name?$"
+
+gText_Rose_SoItsPlayer::
+	.string "{PLAYER}{KUN}, is it?$"
+
+gText_Rose_YourePlayer::
+	.string "Splendid! {PLAYER}{KUN}, a name with a\n"
+	.string "bright future ahead of it!\p"
+	.string "$"
+
+gText_Rose_AreYouReady::
+	.string "Your journey through GALAR is\n"
+	.string "about to begin.\p"
+	.string "Train hard, make friends, and aim\n"
+	.string "for the very top!\p"
+	.string "I'll be cheering for you from\n"
+	.string "the stands!\p"
+	.string "$"
