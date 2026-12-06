@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BALDING_MAN",
       "x": 5,
       "y": 5,
       "elevation": 1,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BIKER",
       "x": 5,
       "y": 8,
       "elevation": 3,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LITTLE_GIRL",
       "x": 6,
       "y": 5,
       "elevation": 1,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MAN",
       "x": 4,
       "y": 2,
       "elevation": 3,

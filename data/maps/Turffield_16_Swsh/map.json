@@ -2,7 +2,7 @@
   "id": "MAP_TURFFIELD_16_SWSH",
   "name": "Turffield_16_Swsh",
   "layout": "LAYOUT_TURFFIELD_16_SWSH",
-  "music": "MUS_RG_ROUTE1",
+  "music": "MUS_SWSH_ROUTE1",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_TURFFIELD_SWSH",
   "requires_flash": false,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CAMPER",
       "x": 7,
       "y": 5,
       "elevation": 3,

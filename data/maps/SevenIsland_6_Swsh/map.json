@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SEAGALLOP",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SEAGALLOP",
       "x": 8,
       "y": 9,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SAILOR",
       "x": 8,
       "y": 6,
       "elevation": 3,

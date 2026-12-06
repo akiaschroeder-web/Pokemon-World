@@ -24,7 +24,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CLERK",
       "x": 11,
       "y": 32,
       "elevation": 0,
@@ -38,7 +38,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 16,
       "y": 12,
       "elevation": 0,
@@ -52,7 +52,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CLIPBOARD",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CLIPBOARD",
       "x": 3,
       "y": 14,
       "elevation": 0,
@@ -66,7 +66,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_D",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_D",
       "x": 3,
       "y": 17,
       "elevation": 0,
@@ -80,7 +80,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_D",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_D",
       "x": 23,
       "y": 32,
       "elevation": 0,
@@ -94,7 +94,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_D",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_D",
       "x": 11,
       "y": 19,
       "elevation": 0,
@@ -108,7 +108,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 28,
       "y": 22,
       "elevation": 0,
@@ -122,7 +122,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LANCE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LANCE",
       "x": 6,
       "y": 38,
       "elevation": 0,
@@ -150,7 +150,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E0",
       "x": 18,
       "y": 32,
       "elevation": 0,
@@ -178,7 +178,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E0",
       "x": 14,
       "y": 24,
       "elevation": 0,
@@ -192,7 +192,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E6",
       "x": 24,
       "y": 22,
       "elevation": 0,
@@ -206,7 +206,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E6",
       "x": 25,
       "y": 26,
       "elevation": 0,
@@ -234,7 +234,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E3",
       "x": 4,
       "y": 27,
       "elevation": 0,
@@ -262,7 +262,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_OMANYTE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_OMANYTE",
       "x": 13,
       "y": 15,
       "elevation": 0,
@@ -276,7 +276,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_OMANYTE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_OMANYTE",
       "x": 17,
       "y": 17,
       "elevation": 0,
@@ -290,7 +290,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CLIPBOARD",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CLIPBOARD",
       "x": 19,
       "y": 26,
       "elevation": 0,
@@ -304,7 +304,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E3",
       "x": 2,
       "y": 21,
       "elevation": 0,

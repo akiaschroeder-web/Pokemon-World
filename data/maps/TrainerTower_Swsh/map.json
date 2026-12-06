@@ -24,7 +24,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BOY",
       "x": 56,
       "y": 26,
       "elevation": 3,
@@ -38,7 +38,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_WOMAN_1",
       "x": 56,
       "y": 29,
       "elevation": 3,

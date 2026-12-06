@@ -2,7 +2,7 @@
   "id": "MAP_POSTWICK_22_SWSH",
   "name": "Postwick_22_Swsh",
   "layout": "LAYOUT_POSTWICK_22_SWSH",
-  "music": "MUS_RG_SS_ANNE",
+  "music": "MUS_SWSH_SS_ANNE",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_POSTWICK_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 10,
       "y": 2,
       "elevation": 3,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_C0",
       "x": 14,
       "y": 3,
       "elevation": 0,

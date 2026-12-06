@@ -2,7 +2,7 @@
   "id": "MAP_SEAFOAM_ISLANDS_5_SWSH",
   "name": "SeafoamIslands_5_Swsh",
   "layout": "LAYOUT_SEAFOAM_ISLANDS_5_SWSH",
-  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "music": "MUS_SWSH_VIRIDIAN_FOREST",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_SEAFOAM_ISLANDS_SWSH",
   "requires_flash": false,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ARTICUNO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ARTICUNO",
       "x": 9,
       "y": 2,
       "elevation": 4,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 22,
       "y": 19,
       "elevation": 4,

@@ -2,7 +2,7 @@
   "id": "MAP_BALLONLEA_7_SWSH",
   "name": "Ballonlea_7_Swsh",
   "layout": "LAYOUT_BALLONLEA_7_SWSH",
-  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "music": "MUS_SWSH_VIRIDIAN_FOREST",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_BALLONLEA_SWSH",
   "requires_flash": false,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_OLD_MAN_1",
       "x": 6,
       "y": 6,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LITTLE_GIRL",
       "x": 12,
       "y": 5,
       "elevation": 0,

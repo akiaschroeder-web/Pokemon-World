@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SWIMMER_F_WATER",
       "x": 4,
       "y": 1,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_COOLTRAINER_M",
       "x": 1,
       "y": 0,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LITTLE_BOY",
       "x": 14,
       "y": 0,
       "elevation": 0,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_YOUNGSTER",
       "x": 8,
       "y": 0,
       "elevation": 0,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_COOLTRAINER_F",
       "x": 3,
       "y": 0,
       "elevation": 0,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_POLICEMAN",
       "x": 2,
       "y": 1,
       "elevation": 0,
@@ -116,7 +116,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_NIDORAN_F",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_NIDORAN_F",
       "x": 8,
       "y": 6,
       "elevation": 0,
@@ -130,7 +130,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LASS",
       "x": 10,
       "y": 0,
       "elevation": 0,
@@ -144,7 +144,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CAMPER",
       "x": 5,
       "y": 0,
       "elevation": 0,
@@ -158,7 +158,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LASS",
       "x": 7,
       "y": 1,
       "elevation": 0,
@@ -186,7 +186,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_PICNICKER",
       "x": 11,
       "y": 1,
       "elevation": 0,
@@ -200,7 +200,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_GBA_KID",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_GBA_KID",
       "x": 8,
       "y": 4,
       "elevation": 0,
@@ -214,7 +214,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ROCKET_F",
       "x": 8,
       "y": 5,
       "elevation": 0,

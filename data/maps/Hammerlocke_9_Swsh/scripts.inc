@@ -4,7 +4,7 @@ Hammerlocke_9_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_8852EBC::
-	setvar VAR_SWSH_6024, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	applymovement 255, Swsh_Movement_8A1869D
 	waitmovement 0
 	loadword 0, Swsh_Text_8853025
@@ -61,7 +61,7 @@ Swsh_EventScript_8A18803::
 	end
 
 Swsh_EventScript_8A5A0EB::
-	setvar VAR_SWSH_6024, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	applymovement 255, Swsh_Movement_8A1869D
 	waitmovement 0
 	loadword 0, Swsh_Text_8A180C8

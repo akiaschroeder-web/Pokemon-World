@@ -29,7 +29,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_WOMAN_1",
       "x": 9,
       "y": 8,
       "elevation": 3,
@@ -43,7 +43,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LASS",
       "x": 75,
       "y": 3,
       "elevation": 3,
@@ -57,7 +57,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 67,
       "y": 5,
       "elevation": 3,
@@ -71,7 +71,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BOY",
       "x": 15,
       "y": 14,
       "elevation": 3,
@@ -85,7 +85,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLACK_BELT",
       "x": 47,
       "y": 3,
       "elevation": 3,
@@ -99,7 +99,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLACK_BELT",
       "x": 50,
       "y": 3,
       "elevation": 3,
@@ -113,7 +113,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_COOLTRAINER_M",
       "x": 109,
       "y": 3,
       "elevation": 12,

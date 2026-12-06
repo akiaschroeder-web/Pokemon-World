@@ -77,9 +77,9 @@ Swsh_EventScript_8165134::
 	end
 Swsh_EventScript_81651D9::
 	setflag FLAG_SWSH_02F5
-	setvar VAR_0x8004, 249
+	setvar VAR_0x8004, SPECIES_LUGIA
 	goto Swsh_EventScript_81A9236
 
 Swsh_EventScript_81651E7::
-	setvar VAR_0x8004, 249
+	setvar VAR_0x8004, SPECIES_LUGIA
 	goto Swsh_EventScript_81A9236

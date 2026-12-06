@@ -19,9 +19,9 @@ Swsh_EventScript_8828310::
 	end
 
 Swsh_EventScript_8855600::
-	compare_var_to_value VAR_SWSH_7000, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_8A55182
-	compare_var_to_value VAR_SWSH_7000, 1
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 1
 	call_if 1, Swsh_EventScript_8A55196
 	end
 
@@ -202,7 +202,7 @@ Swsh_EventScript_8BC03D9::
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
 	removeobject 5
-	setvar VAR_SWSH_670D, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	applymovement 1, Swsh_Movement_8BC082C
 	waitmovement 0
 	loadword 0, Swsh_Text_8BC064B

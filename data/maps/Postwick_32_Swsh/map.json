@@ -2,7 +2,7 @@
   "id": "MAP_POSTWICK_32_SWSH",
   "name": "Postwick_32_Swsh",
   "layout": "LAYOUT_POSTWICK_32_SWSH",
-  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "music": "MUS_SWSH_VIRIDIAN_FOREST",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_POSTWICK_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SUICUNE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SUICUNE",
       "x": 10,
       "y": 14,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_RAIKOU",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_RAIKOU",
       "x": 10,
       "y": 13,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLUE",
       "x": 58,
       "y": 16,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CLIPBOARD",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CLIPBOARD",
       "x": 15,
       "y": 11,
       "elevation": 0,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_PROF_OAK",
       "x": 15,
       "y": 10,
       "elevation": 0,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_NIDORINO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_NIDORINO",
       "x": 15,
       "y": 10,
       "elevation": 0,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLUE",
       "x": 15,
       "y": 10,
       "elevation": 0,
@@ -169,7 +169,7 @@
       "x": 59,
       "y": 16,
       "elevation": 3,
-      "var": "VAR_SWSH_6712",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_883881C"
     }

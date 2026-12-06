@@ -20,7 +20,7 @@ Swsh_EventScript_8160859::
 	call_if 3, Swsh_EventScript_81608A1
 	compare_var_to_value VAR_0x8005, 7
 	call_if 4, Swsh_EventScript_81608AC
-	fadenewbgm MUS_RG_SURF
+	fadenewbgm MUS_SWSH_SURF
 	delay 50
 	special DoSSAnneDepartureCutscene
 	waitstate

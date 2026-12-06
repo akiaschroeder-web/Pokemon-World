@@ -22,7 +22,7 @@ Swsh_EventScript_8168CE4::
 	setvar VAR_0x8004, 32
 	special Swsh_Script_SetHelpContext
 	setvar VAR_0x8004, 1
-	special Swsh_AnimatePcTurnOn
+	special DoPCTurnOnEffect
 	playse SE_PC_ON
 	loadword 0, Swsh_Text_81A5420
 	callstd 4

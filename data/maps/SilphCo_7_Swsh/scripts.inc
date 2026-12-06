@@ -100,7 +100,7 @@ Swsh_EventScript_8161AC8::
 	goto_if 1, Swsh_EventScript_8161B8D
 	loadword 0, Swsh_Text_8176266
 	callstd 4
-	setvar VAR_TEMP_1, 131
+	setvar VAR_TEMP_1, SPECIES_LAPRAS
 	givemon SPECIES_LAPRAS, 25, ITEM_NONE
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_8161B12

@@ -156,7 +156,7 @@ Swsh_EventScript_816320F::
 	goto Swsh_EventScript_81A922D
 
 Swsh_EventScript_8163218::
-	setvar VAR_0x8004, 144
+	setvar VAR_0x8004, SPECIES_ARTICUNO
 	goto Swsh_EventScript_81A9236
 
 Swsh_EventScript_8163223::

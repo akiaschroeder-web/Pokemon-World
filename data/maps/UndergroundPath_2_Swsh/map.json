@@ -2,7 +2,7 @@
   "id": "MAP_UNDERGROUND_PATH_2_SWSH",
   "name": "UndergroundPath_2_Swsh",
   "layout": "LAYOUT_UNDERGROUND_PATH_2_SWSH",
-  "music": "MUS_RG_ROUTE1",
+  "music": "MUS_SWSH_ROUTE1",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_UNDERGROUND_PATH_SWSH",
   "requires_flash": false,

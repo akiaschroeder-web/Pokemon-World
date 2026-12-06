@@ -6,7 +6,7 @@ Postwick_13_Swsh_MapScripts::
 
 Swsh_EventScript_8757E21::
 	waitse
-	addvar VAR_SWSH_1430, 5424
+	addvar VAR_SWSH_NOT_A_VAR, 5424
 	@ stops here: command 0x04 with a non-pointer 0x30153014
 	end
 
@@ -63,7 +63,7 @@ Swsh_EventScript_8757EB8::
 
 Swsh_EventScript_8757EBB::
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	end

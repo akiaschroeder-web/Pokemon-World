@@ -2,7 +2,7 @@
   "id": "MAP_SEAFOAM_ISLANDS_4_SWSH",
   "name": "SeafoamIslands_4_Swsh",
   "layout": "LAYOUT_SEAFOAM_ISLANDS_4_SWSH",
-  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "music": "MUS_SWSH_VIRIDIAN_FOREST",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_SEAFOAM_ISLANDS_SWSH",
   "requires_flash": false,

@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CF",
       "x": 32,
       "y": 9,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CF",
       "x": 67,
       "y": 7,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CF",
       "x": 61,
       "y": 42,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CF",
       "x": 14,
       "y": 40,
       "elevation": 0,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CF",
       "x": 33,
       "y": 65,
       "elevation": 0,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CF",
       "x": 48,
       "y": 55,
       "elevation": 0,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CF",
       "x": 43,
       "y": 27,
       "elevation": 0,
@@ -116,7 +116,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_N",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_N",
       "x": 32,
       "y": 5,
       "elevation": 0,
@@ -130,7 +130,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_N",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_N",
       "x": 67,
       "y": 3,
       "elevation": 0,
@@ -144,7 +144,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_N",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_N",
       "x": 57,
       "y": 37,
       "elevation": 0,

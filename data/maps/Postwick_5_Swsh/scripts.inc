@@ -84,8 +84,8 @@ Swsh_EventScript_88D6DDA::
 	lock
 	faceplayer
 	setvar VAR_TEMP_1, 0
-	setvar VAR_TEMP_2, 1102
-	setvar VAR_TEMP_3, 1108
+	setvar VAR_TEMP_2, SPECIES_GROOKEY
+	setvar VAR_TEMP_3, SPECIES_SOBBLE
 	setvar VAR_TEMP_4, 1105
 	compare_var_to_value VAR_SWSH_4055, 3
 	goto_if 4, Swsh_EventScript_8169DE4
@@ -100,8 +100,8 @@ Swsh_EventScript_88D7486::
 	lock
 	faceplayer
 	setvar VAR_TEMP_1, 1
-	setvar VAR_TEMP_2, 1105
-	setvar VAR_TEMP_3, 1102
+	setvar VAR_TEMP_2, SPECIES_SCORBUNNY
+	setvar VAR_TEMP_3, SPECIES_GROOKEY
 	setvar VAR_TEMP_4, 1108
 	compare_var_to_value VAR_SWSH_4055, 3
 	goto_if 4, Swsh_EventScript_8169DE4
@@ -116,8 +116,8 @@ Swsh_EventScript_88D8C7C::
 	lock
 	faceplayer
 	setvar VAR_TEMP_1, 2
-	setvar VAR_TEMP_2, 1108
-	setvar VAR_TEMP_3, 1105
+	setvar VAR_TEMP_2, SPECIES_SOBBLE
+	setvar VAR_TEMP_3, SPECIES_SCORBUNNY
 	setvar VAR_TEMP_4, 1102
 	compare_var_to_value VAR_SWSH_4055, 3
 	goto_if 4, Swsh_EventScript_8169DE4

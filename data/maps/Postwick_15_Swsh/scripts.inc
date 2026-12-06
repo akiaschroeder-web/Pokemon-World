@@ -31,7 +31,7 @@ Swsh_EventScript_8806903::
 
 Swsh_EventScript_8806E6F::
 	nop
-	createvobject OBJ_EVENT_GFX_SABRINA, 63, 69, 6932, 240, 1
+	createvobject OBJ_EVENT_GFX_SWSH_SABRINA, 63, 69, 6932, 240, 1
 	@ stops here: unknown command 0xf0
 	end
 

@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_FOSSIL_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_FOSSIL",
       "x": 41,
       "y": 34,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_POKEDEX",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_POKEDEX",
       "x": 40,
       "y": 35,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_TOWN_MAP",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_TOWN_MAP",
       "x": 42,
       "y": 35,
       "elevation": 0,

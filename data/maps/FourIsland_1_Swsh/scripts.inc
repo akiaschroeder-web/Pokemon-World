@@ -118,7 +118,7 @@ Swsh_EventScript_8171A90::
 	goto Swsh_EventScript_8171ACF
 
 Swsh_EventScript_8171ACF::
-	special Swsh_GetDaycareCost
+	special Hns_GetDaycareCost
 	loadword 0, Swsh_Text_81BFA3B
 	callstd 5
 	compare_var_to_value VAR_RESULT, 1

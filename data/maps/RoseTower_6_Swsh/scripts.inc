@@ -12,7 +12,7 @@ Swsh_EventScript_81634B8::
 	compare_var_to_value VAR_RESULT, 2
 	goto_if 1, Swsh_EventScript_81A7AE0
 	setwildbattle SPECIES_MAROWAK_ALOLA, 30, ITEM_NONE
-	special Swsh_StartGhostBattle
+	special StartMarowakBattle
 	waitstate
 	special Swsh_QuestLog_CutRecording
 	compare_var_to_value VAR_RESULT, 0

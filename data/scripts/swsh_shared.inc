@@ -829,7 +829,7 @@ Swsh_EventScript_8164AD8::
 	lockall
 	fadescreen 1
 	setvar VAR_0x8004, 1
-	special Swsh_ShowBattleRecords
+	special ShowLinkBattleRecords
 	waitstate
 	releaseall
 	end
@@ -1807,7 +1807,7 @@ Swsh_EventScript_81698B8::
 
 Swsh_EventScript_81698D6::
 	setvar VAR_0x8004, 0
-	specialvar VAR_RESULT, Swsh_GetPokedexCount
+	specialvar VAR_RESULT, GetFrlgPokedexCount
 	copyvar VAR_0x8008, VAR_0x8005
 	copyvar VAR_0x8009, VAR_0x8006
 	buffernumberstring STR_VAR_1, VAR_0x8008
@@ -1995,8 +1995,8 @@ Swsh_EventScript_8169BAB::
 	lock
 	faceplayer
 	setvar VAR_TEMP_1, 0
-	setvar VAR_TEMP_2, 1102
-	setvar VAR_TEMP_3, 1105
+	setvar VAR_TEMP_2, SPECIES_GROOKEY
+	setvar VAR_TEMP_3, SPECIES_SCORBUNNY
 	setvar VAR_TEMP_4, 1108
 	compare_var_to_value VAR_SWSH_4055, 3
 	goto_if 4, Swsh_EventScript_8169DE4
@@ -2105,8 +2105,8 @@ Swsh_EventScript_8169D78::
 	lock
 	faceplayer
 	setvar VAR_TEMP_1, 1
-	setvar VAR_TEMP_2, 1105
-	setvar VAR_TEMP_3, 1108
+	setvar VAR_TEMP_2, SPECIES_SCORBUNNY
+	setvar VAR_TEMP_3, SPECIES_SOBBLE
 	setvar VAR_TEMP_4, 1102
 	compare_var_to_value VAR_SWSH_4055, 3
 	goto_if 4, Swsh_EventScript_8169DE4
@@ -2120,8 +2120,8 @@ Swsh_EventScript_8169DAE::
 	lock
 	faceplayer
 	setvar VAR_TEMP_1, 2
-	setvar VAR_TEMP_2, 1108
-	setvar VAR_TEMP_3, 1102
+	setvar VAR_TEMP_2, SPECIES_SOBBLE
+	setvar VAR_TEMP_3, SPECIES_GROOKEY
 	setvar VAR_TEMP_4, 1105
 	compare_var_to_value VAR_SWSH_4055, 3
 	goto_if 4, Swsh_EventScript_8169DE4
@@ -2314,15 +2314,15 @@ Swsh_EventScript_816B2AA::
 	release
 	end
 Swsh_EventScript_816B2B4::
-	specialvar VAR_RESULT, Swsh_GetPartyMonSpecies
-	compare_var_to_value VAR_RESULT, 412
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	compare_var_to_value VAR_RESULT, SPECIES_EGG
 	goto_if 1, Swsh_EventScript_816B307
-	special Swsh_Special_0x07C
-	special Swsh_Special_0x07D
-	compare_var_to_value VAR_RESULT, 1
+	special BufferMonNickname
+	special IsMonOTIDNotPlayers
+	compare_var_to_value VAR_RESULT, SPECIES_BULBASAUR
 	goto_if 1, Swsh_EventScript_816B311
 	specialvar VAR_RESULT, Swsh_IsMonOTNameNotPlayers
-	special Swsh_Special_0x07C
+	special BufferMonNickname
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_816B311
 	loadword 0, Swsh_Text_8193AD2
@@ -2347,7 +2347,7 @@ Swsh_EventScript_816B31B::
 	callstd 4
 	call Swsh_EventScript_81A74EB
 	specialvar VAR_RESULT, Swsh_NameRaterWasNicknameChanged
-	special Swsh_Special_0x07C
+	special BufferMonNickname
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_816B345
 	loadword 0, Swsh_Text_8193BF0
@@ -2825,7 +2825,7 @@ Swsh_EventScript_816D8B0::
 	loadword 0, Swsh_Text_8199445
 	callstd 4
 	fadescreen 1
-	special Swsh_SelectMoveDeleterMove
+	special MoveDeleterChooseMoveToForget
 	fadescreen 0
 	compare_var_to_value VAR_0x8005, 4
 	goto_if 1, Swsh_EventScript_816D8B0
@@ -7378,7 +7378,7 @@ Swsh_EventScript_81BBA04::
 	faceplayer
 	checkflag FLAG_SWSH_0829
 	goto_if 0, Swsh_EventScript_81BB877
-	specialvar VAR_RESULT, Swsh_Special_0x1AE
+	specialvar VAR_RESULT, IsBadEggInParty
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_81BB867
 	copyvar VAR_0x8007, VAR_LAST_TALKED
@@ -7493,7 +7493,7 @@ Swsh_EventScript_81BBB9C::
 	faceplayer
 	checkflag FLAG_SWSH_0829
 	goto_if 0, Swsh_EventScript_81BB877
-	specialvar VAR_RESULT, Swsh_Special_0x1AE
+	specialvar VAR_RESULT, IsBadEggInParty
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_81BB867
 	specialvar VAR_RESULT, IsWirelessAdapterConnected
@@ -9439,7 +9439,7 @@ Swsh_EventScript_82E3D80::
 	applymovement 255, Swsh_Movement_8C02EDC
 	fadescreen 0
 	setvar VAR_SWSH_40C9, 1
-	setvar VAR_SWSH_6044, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	waitmovement 0
 	loadword 0, Swsh_Text_8C02B23
 	callstd 6
@@ -9450,8 +9450,8 @@ Swsh_EventScript_82E3D80::
 	end
 
 Swsh_EventScript_8725830::
-	createvobject OBJ_EVENT_GFX_BOY_1, 170, 43571, 170, 170, 123
-	createvobject OBJ_EVENT_GFX_BOY_1, 170, 65387, 163, 227, 51
+	createvobject OBJ_EVENT_GFX_SWSH_AA, 170, 43571, 170, 170, 123
+	createvobject OBJ_EVENT_GFX_SWSH_AA, 170, 65387, 163, 227, 51
 	@ stops here: command 0x33 with an impossible value 0x3aa3
 	end
 
@@ -9912,7 +9912,7 @@ Swsh_EventScript_87416B9::
 
 Swsh_EventScript_8757D71::
 	waitse
-	addvar VAR_SWSH_1430, 5424
+	addvar VAR_SWSH_NOT_A_VAR, 5424
 	@ stops here: command 0x04 with a non-pointer 0x30173016
 	end
 
@@ -9923,52 +9923,52 @@ Swsh_EventScript_8757EB9::
 
 Swsh_EventScript_8757EC3::
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	end
 
 Swsh_EventScript_8757ECB::
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	end
 
 Swsh_EventScript_8757ED3::
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	end
 
 Swsh_EventScript_8757EDB::
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x17301604
 	end
 
 Swsh_EventScript_8757EE3::
 	waitse
-	setvar VAR_SWSH_1730, 5636
+	setvar VAR_SWSH_NOT_A_VAR, 5636
 	waitse
-	addvar VAR_SWSH_1430, 5424
+	addvar VAR_SWSH_NOT_A_VAR, 5424
 	end
 
 Swsh_EventScript_8757EEB::
 	waitse
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301604, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301604, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x1d301c04, 0x1f301e30
 	waitse
@@ -9996,29 +9996,29 @@ Swsh_EventScript_8757EEB::
 	compare_local_to_ptr 4, 0x30173016
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x15301404, 0x17301630
 	waitse
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5124
+	setvar VAR_SWSH_NOT_A_VAR, 5124
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5124
+	setvar VAR_SWSH_NOT_A_VAR, 5124
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 7684
+	setvar VAR_SWSH_NOT_A_VAR, 7684
 	waitse
 	compare_ptr_to_value 0x1d301c30, 48
 	compare_ptr_to_local 0x1c301f30, 48
@@ -10044,29 +10044,29 @@ Swsh_EventScript_8757FE6::
 	compare_local_to_ptr 48, 0x41f301e
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x17301604
 	waitse
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301604, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301604, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x1d301c04, 0x1f301e30
 	waitse
@@ -10094,29 +10094,29 @@ Swsh_EventScript_8757FE6::
 	compare_local_to_ptr 4, 0x30173016
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x15301404, 0x17301630
 	waitse
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 7728
+	setvar VAR_SWSH_NOT_A_VAR, 7728
 	waitse
 	compare_ptr_to_value 0x1d301c30, 48
 	compare_ptr_to_local 0x1c301f30, 48
@@ -10141,29 +10141,29 @@ Swsh_EventScript_8757FE6::
 	compare_local_to_ptr 48, 0x301f301e
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x17301630
 	waitse
 	copylocal 48, 21
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15301430
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x3030, 0x3000
 	nop
@@ -11731,7 +11731,7 @@ Swsh_EventScript_882853C::
 	end
 
 Swsh_EventScript_882C840::
-	setvar VAR_SWSH_5566, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	loadword 0, Swsh_Text_82DDE80
 	callstd 6
 	removeobject 1
@@ -11742,9 +11742,9 @@ Swsh_EventScript_882C840::
 
 Swsh_EventScript_882CA9C::
 	setflag FLAG_SWSH_1289
-	compare_var_to_value VAR_SWSH_5567, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_882CAB7
-	compare_var_to_value VAR_SWSH_5567, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_882CAC2
 	end
 
@@ -12147,12 +12147,12 @@ Swsh_EventScript_88A5049::
 	end
 
 Swsh_EventScript_88A5180::
-	setvar VAR_0x8000, 20722
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F2
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88A58AF
-	setvar VAR_0x8000, 20722
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F2
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88A5876
@@ -12671,7 +12671,7 @@ Swsh_EventScript_88A5873::
 	end
 
 Swsh_EventScript_88A58AF::
-	setvar VAR_0x8000, 20722
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F2
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -12680,12 +12680,12 @@ Swsh_EventScript_88A58AF::
 	end
 
 Swsh_EventScript_88A58F4::
-	setvar VAR_0x8000, 20724
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F4
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88A6023
-	setvar VAR_0x8000, 20724
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F4
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88A5FEA
@@ -13204,7 +13204,7 @@ Swsh_EventScript_88A5FE7::
 	end
 
 Swsh_EventScript_88A6023::
-	setvar VAR_0x8000, 20724
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F4
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -13213,12 +13213,12 @@ Swsh_EventScript_88A6023::
 	end
 
 Swsh_EventScript_88A6068::
-	setvar VAR_0x8000, 20726
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F6
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88A6797
-	setvar VAR_0x8000, 20726
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F6
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88A675E
@@ -13737,7 +13737,7 @@ Swsh_EventScript_88A675B::
 	end
 
 Swsh_EventScript_88A6797::
-	setvar VAR_0x8000, 20726
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F6
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -13746,12 +13746,12 @@ Swsh_EventScript_88A6797::
 	end
 
 Swsh_EventScript_88B28E8::
-	setvar VAR_0x8000, 20534
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5036
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B2FFF
-	setvar VAR_0x8000, 20534
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5036
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B2FC6
@@ -14263,7 +14263,7 @@ Swsh_EventScript_88B2FC3::
 	end
 
 Swsh_EventScript_88B2FFF::
-	setvar VAR_0x8000, 20534
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5036
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -14272,12 +14272,12 @@ Swsh_EventScript_88B2FFF::
 	end
 
 Swsh_EventScript_88B37A0::
-	setvar VAR_0x8000, 20538
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_503A
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B3EB7
-	setvar VAR_0x8000, 20538
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_503A
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B3E7E
@@ -14789,7 +14789,7 @@ Swsh_EventScript_88B3E7B::
 	end
 
 Swsh_EventScript_88B3EB7::
-	setvar VAR_0x8000, 20538
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_503A
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -15707,12 +15707,12 @@ Swsh_EventScript_88D7ABC::
 	end
 
 Swsh_EventScript_88E0E74::
-	setvar VAR_0x8000, 20694
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50D6
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88E142F
-	setvar VAR_0x8000, 20694
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50D6
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88E13F6
@@ -16123,7 +16123,7 @@ Swsh_EventScript_88E13F3::
 	end
 
 Swsh_EventScript_88E142F::
-	setvar VAR_0x8000, 20694
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50D6
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -17893,9 +17893,9 @@ Swsh_EventScript_891C315::
 	end
 
 Swsh_EventScript_891C50A::
-	compare_var_to_value VAR_SWSH_5467, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_891C521
-	compare_var_to_value VAR_SWSH_5467, 1
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 1
 	call_if 1, Swsh_EventScript_891C52B
 	return
 Swsh_EventScript_891C521::
@@ -18075,33 +18075,33 @@ Swsh_EventScript_89510B5::
 
 Swsh_EventScript_89694A2::
 	compare_var_to_value VAR_0x8000, 1
-	setvar VAR_SWSH_4500, 20
-	setvar VAR_SWSH_4501, 1
-	setvar VAR_SWSH_4502, 0
+	setvar VAR_SWSH_NOT_A_VAR, 20
+	setvar VAR_SWSH_NOT_A_VAR, 1
+	setvar VAR_SWSH_NOT_A_VAR, 0
 	special LoadPlayerParty
-	setvar VAR_SWSH_4500, 20
-	setvar VAR_SWSH_4501, 1
-	setvar VAR_SWSH_4502, 0
-	setvar VAR_SWSH_4500, 4
-	setvar VAR_SWSH_4501, 1
-	setvar VAR_SWSH_4502, 0
-	setvar VAR_SWSH_4500, 0
-	setvar VAR_SWSH_4501, 0
-	setvar VAR_SWSH_4502, 0
-	setvar VAR_SWSH_4500, 4
-	setvar VAR_SWSH_4501, 1
-	setvar VAR_SWSH_4502, 0
-	setvar VAR_SWSH_4500, 0
-	setvar VAR_SWSH_4501, 0
-	setvar VAR_SWSH_4502, 0
+	setvar VAR_SWSH_NOT_A_VAR, 20
+	setvar VAR_SWSH_NOT_A_VAR, 1
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 4
+	setvar VAR_SWSH_NOT_A_VAR, 1
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 4
+	setvar VAR_SWSH_NOT_A_VAR, 1
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
 	setvar VAR_0x8004, 5
 	setvar VAR_0x8005, 5
 	setvar VAR_0x8006, 32
 	setvar VAR_0x8007, 5
 	special DrawWholeMapView
-	setvar VAR_SWSH_4500, 0
-	setvar VAR_SWSH_4501, 0
-	setvar VAR_SWSH_4502, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
+	setvar VAR_SWSH_NOT_A_VAR, 0
 	releaseall
 	end
 
@@ -18517,9 +18517,9 @@ Swsh_EventScript_8A55196::
 	end
 
 Swsh_EventScript_8A551E5::
-	compare_var_to_value VAR_SWSH_7000, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_8A55182
-	compare_var_to_value VAR_SWSH_7000, 1
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 1
 	call_if 1, Swsh_EventScript_8A55196
 	end
 
@@ -18962,7 +18962,7 @@ Swsh_EventScript_8C8FE99::
 	end
 
 Swsh_EventScript_8CFF3BB::
-	setvar VAR_0x8004, 150
+	setvar VAR_0x8004, SPECIES_MEWTWO
 	goto Swsh_EventScript_8CFF3C5
 Swsh_EventScript_8CFF3C5::
 	bufferspeciesname STR_VAR_1, VAR_0x8004

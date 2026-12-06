@@ -29,7 +29,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_WOMAN_2",
       "x": 12,
       "y": 6,
       "elevation": 3,
@@ -43,7 +43,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BEAUTY_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BEAUTY",
       "x": 3,
       "y": 34,
       "elevation": 3,
@@ -57,7 +57,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MAN",
       "x": 4,
       "y": 34,
       "elevation": 3,
@@ -71,7 +71,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CAMPER",
       "x": 11,
       "y": 26,
       "elevation": 3,
@@ -85,7 +85,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_PICNICKER",
       "x": 10,
       "y": 26,
       "elevation": 3,
@@ -99,7 +99,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ROCKER",
       "x": 11,
       "y": 17,
       "elevation": 5,
@@ -113,7 +113,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_COOLTRAINER_M",
       "x": 7,
       "y": -2,
       "elevation": 1,

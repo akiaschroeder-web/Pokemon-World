@@ -6,12 +6,12 @@ WildArea_29_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_88B5C6C::
-	setvar VAR_0x8000, 20548
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5044
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B6383
-	setvar VAR_0x8000, 20548
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5044
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B634A
@@ -523,7 +523,7 @@ Swsh_EventScript_88B6347::
 	end
 
 Swsh_EventScript_88B6383::
-	setvar VAR_0x8000, 20548
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5044
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -532,12 +532,12 @@ Swsh_EventScript_88B6383::
 	end
 
 Swsh_EventScript_88B63C8::
-	setvar VAR_0x8000, 20550
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5046
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B6ADF
-	setvar VAR_0x8000, 20550
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5046
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B6AA6
@@ -1049,7 +1049,7 @@ Swsh_EventScript_88B6AA3::
 	end
 
 Swsh_EventScript_88B6ADF::
-	setvar VAR_0x8000, 20550
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5046
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -1058,12 +1058,12 @@ Swsh_EventScript_88B6ADF::
 	end
 
 Swsh_EventScript_88B6B24::
-	setvar VAR_0x8000, 20552
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5048
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B723B
-	setvar VAR_0x8000, 20552
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5048
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B7202
@@ -1575,7 +1575,7 @@ Swsh_EventScript_88B71FF::
 	end
 
 Swsh_EventScript_88B723B::
-	setvar VAR_0x8000, 20552
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5048
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -1584,12 +1584,12 @@ Swsh_EventScript_88B723B::
 	end
 
 Swsh_EventScript_88B7280::
-	setvar VAR_0x8000, 20554
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_504A
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B7997
-	setvar VAR_0x8000, 20554
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_504A
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B795E
@@ -2101,7 +2101,7 @@ Swsh_EventScript_88B795B::
 	end
 
 Swsh_EventScript_88B7997::
-	setvar VAR_0x8000, 20554
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_504A
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -2110,12 +2110,12 @@ Swsh_EventScript_88B7997::
 	end
 
 Swsh_EventScript_88B79DC::
-	setvar VAR_0x8000, 20556
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_504C
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B80F3
-	setvar VAR_0x8000, 20556
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_504C
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B80BA
@@ -2627,7 +2627,7 @@ Swsh_EventScript_88B80B7::
 	end
 
 Swsh_EventScript_88B80F3::
-	setvar VAR_0x8000, 20556
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_504C
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -2636,12 +2636,12 @@ Swsh_EventScript_88B80F3::
 	end
 
 Swsh_EventScript_88B8894::
-	setvar VAR_0x8000, 20560
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5050
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B8FAB
-	setvar VAR_0x8000, 20560
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5050
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B8F72
@@ -3153,7 +3153,7 @@ Swsh_EventScript_88B8F6F::
 	end
 
 Swsh_EventScript_88B8FAB::
-	setvar VAR_0x8000, 20560
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5050
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -3162,12 +3162,12 @@ Swsh_EventScript_88B8FAB::
 	end
 
 Swsh_EventScript_88B8FF0::
-	setvar VAR_0x8000, 20562
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5052
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88B9707
-	setvar VAR_0x8000, 20562
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5052
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88B96CE
@@ -3679,7 +3679,7 @@ Swsh_EventScript_88B96CB::
 	end
 
 Swsh_EventScript_88B9707::
-	setvar VAR_0x8000, 20562
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_5052
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT

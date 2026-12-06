@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_PROF_OAK",
       "x": 7,
       "y": 15,
       "elevation": 3,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLUE",
       "x": 8,
       "y": 14,
       "elevation": 3,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SUICUNE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SUICUNE",
       "x": 8,
       "y": 9,
       "elevation": 0,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_RAIKOU",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_RAIKOU",
       "x": 10,
       "y": 9,
       "elevation": 0,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CELEBI",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CELEBI",
       "x": 9,
       "y": 12,
       "elevation": 0,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 9,
       "y": 8,
       "elevation": 0,
@@ -139,7 +139,7 @@
       "x": 9,
       "y": 17,
       "elevation": 3,
-      "var": "VAR_SWSH_6A09",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8AB8834"
     },

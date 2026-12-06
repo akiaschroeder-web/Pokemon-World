@@ -71,129 +71,82 @@
 #define VAR_SWSH_40A0              (JOHTO_VARS_START+0x87)      // hack 0x40A0 (FireRed's VAR_0x40A0)
 #define VAR_SWSH_40BE              (JOHTO_VARS_START+0x88)      // hack 0x40BE (FireRed's VAR_0x40BE)
 #define VAR_SWSH_40C9              (JOHTO_VARS_START+0x89)      // hack 0x40C9 (FireRed's VAR_0x40C9)
-#define VAR_SWSH_6044              (JOHTO_VARS_START+0x8A)      // hack 0x6044
-#define VAR_SWSH_1430              (JOHTO_VARS_START+0x8B)      // hack 0x1430
-#define VAR_SWSH_1730              (JOHTO_VARS_START+0x8C)      // hack 0x1730
-#define VAR_SWSH_007E              (JOHTO_VARS_START+0x8D)      // hack 0x007E
-#define VAR_SWSH_B47A              (JOHTO_VARS_START+0x8E)      // hack 0xB47A
-#define VAR_SWSH_40BD              (JOHTO_VARS_START+0x8F)      // hack 0x40BD (FireRed's VAR_0x40BD)
-#define VAR_SWSH_40C7              (JOHTO_VARS_START+0x90)      // hack 0x40C7 (FireRed's VAR_0x40C7)
-#define VAR_SWSH_40E6              (JOHTO_VARS_START+0x91)      // hack 0x40E6 (FireRed's VAR_DAILY_SLOTS)
-#define VAR_SWSH_40EB              (JOHTO_VARS_START+0x92)      // hack 0x40EB (FireRed's VAR_DAILY_ROULETTE)
-#define VAR_SWSH_6A02              (JOHTO_VARS_START+0x93)      // hack 0x6A02
-#define VAR_SWSH_5566              (JOHTO_VARS_START+0x94)      // hack 0x5566
-#define VAR_SWSH_5567              (JOHTO_VARS_START+0x95)      // hack 0x5567
-#define VAR_SWSH_5467              (JOHTO_VARS_START+0x96)      // hack 0x5467
-#define VAR_SWSH_40A6              (JOHTO_VARS_START+0x97)      // hack 0x40A6 (FireRed's VAR_0x40A6)
-#define VAR_SWSH_40D3              (JOHTO_VARS_START+0x98)      // hack 0x40D3 (FireRed's VAR_0x40D3)
-#define VAR_SWSH_40A8              (JOHTO_VARS_START+0x99)      // hack 0x40A8 (FireRed's VAR_0x40A8)
-#define VAR_SWSH_40AA              (JOHTO_VARS_START+0x9A)      // hack 0x40AA (FireRed's VAR_QLBAK_TRAINER_REMATCHES)
-#define VAR_SWSH_6024              (JOHTO_VARS_START+0x9B)      // hack 0x6024
-#define VAR_SWSH_7000              (JOHTO_VARS_START+0x9C)      // hack 0x7000
-#define VAR_SWSH_40C2              (JOHTO_VARS_START+0x9D)      // hack 0x40C2 (FireRed's VAR_0x40C2)
-#define VAR_SWSH_6A0A              (JOHTO_VARS_START+0x9E)      // hack 0x6A0A
-#define VAR_SWSH_40AF              (JOHTO_VARS_START+0x9F)      // hack 0x40AF (FireRed's VAR_0x40AF)
-#define VAR_SWSH_40CA              (JOHTO_VARS_START+0xA0)      // hack 0x40CA (FireRed's VAR_0x40CA)
-#define VAR_SWSH_40D2              (JOHTO_VARS_START+0xA1)      // hack 0x40D2 (FireRed's VAR_0x40D2)
-#define VAR_SWSH_40E3              (JOHTO_VARS_START+0xA2)      // hack 0x40E3 (FireRed's VAR_0x40E3)
-#define VAR_SWSH_40E5              (JOHTO_VARS_START+0xA3)      // hack 0x40E5 (FireRed's VAR_0x40E5)
-#define VAR_SWSH_40DE              (JOHTO_VARS_START+0xA4)      // hack 0x40DE (FireRed's VAR_0x40DE)
-#define VAR_SWSH_6723              (JOHTO_VARS_START+0xA5)      // hack 0x6723
-#define VAR_SWSH_40EF              (JOHTO_VARS_START+0xA6)      // hack 0x40EF (FireRed's VAR_0x40EF)
-#define VAR_SWSH_5010              (JOHTO_VARS_START+0xA7)      // hack 0x5010
-#define VAR_SWSH_5011              (JOHTO_VARS_START+0xA8)      // hack 0x5011
-#define VAR_SWSH_5012              (JOHTO_VARS_START+0xA9)      // hack 0x5012
-#define VAR_SWSH_4041              (JOHTO_VARS_START+0xAA)      // hack 0x4041 (FireRed's VAR_0x4041)
-#define VAR_SWSH_40F5              (JOHTO_VARS_START+0xAB)      // hack 0x40F5 (FireRed's VAR_0x40F5)
-#define VAR_SWSH_40AD              (JOHTO_VARS_START+0xAC)      // hack 0x40AD
-#define VAR_SWSH_40F2              (JOHTO_VARS_START+0xAD)      // hack 0x40F2 (FireRed's VAR_0x40F2)
-#define VAR_SWSH_603C              (JOHTO_VARS_START+0xAE)      // hack 0x603C
-#define VAR_SWSH_40D7              (JOHTO_VARS_START+0xAF)      // hack 0x40D7 (FireRed's VAR_0x40D7)
-#define VAR_SWSH_40FE              (JOHTO_VARS_START+0xB0)      // hack 0x40FE (FireRed's VAR_0x40FE)
-#define VAR_SWSH_40C1              (JOHTO_VARS_START+0xB1)      // hack 0x40C1 (FireRed's VAR_0x40C1)
-#define VAR_SWSH_40F1              (JOHTO_VARS_START+0xB2)      // hack 0x40F1 (FireRed's VAR_DAILY_BP)
-#define VAR_SWSH_40B1              (JOHTO_VARS_START+0xB3)      // hack 0x40B1 (FireRed's VAR_0x40B1)
-#define VAR_SWSH_40C5              (JOHTO_VARS_START+0xB4)      // hack 0x40C5 (FireRed's VAR_0x40C5)
-#define VAR_SWSH_5000              (JOHTO_VARS_START+0xB5)      // hack 0x5000
-#define VAR_SWSH_5481              (JOHTO_VARS_START+0xB6)      // hack 0x5481
-#define VAR_SWSH_40AB              (JOHTO_VARS_START+0xB7)      // hack 0x40AB
-#define VAR_SWSH_40AC              (JOHTO_VARS_START+0xB8)      // hack 0x40AC
-#define VAR_SWSH_40B7              (JOHTO_VARS_START+0xB9)      // hack 0x40B7 (FireRed's VAR_MYSTERY_GIFT_2)
-#define VAR_SWSH_40BF              (JOHTO_VARS_START+0xBA)      // hack 0x40BF (FireRed's VAR_0x40BF)
-#define VAR_SWSH_40F0              (JOHTO_VARS_START+0xBB)      // hack 0x40F0 (FireRed's VAR_0x40F0)
-#define VAR_SWSH_40B9              (JOHTO_VARS_START+0xBC)      // hack 0x40B9 (FireRed's VAR_MYSTERY_GIFT_4)
-#define VAR_SWSH_4500              (JOHTO_VARS_START+0xBD)      // hack 0x4500
-#define VAR_SWSH_4501              (JOHTO_VARS_START+0xBE)      // hack 0x4501
-#define VAR_SWSH_4502              (JOHTO_VARS_START+0xBF)      // hack 0x4502
-#define VAR_SWSH_5B0F              (JOHTO_VARS_START+0xC0)      // hack 0x5B0F
-#define VAR_SWSH_5132              (JOHTO_VARS_START+0xC1)      // hack 0x5132
-#define VAR_SWSH_40B5              (JOHTO_VARS_START+0xC2)      // hack 0x40B5 (FireRed's VAR_EVENT_PICHU_SLOT)
-#define VAR_SWSH_40CB              (JOHTO_VARS_START+0xC3)      // hack 0x40CB (FireRed's VAR_0x40CB)
-#define VAR_SWSH_40B0              (JOHTO_VARS_START+0xC4)      // hack 0x40B0 (FireRed's VAR_0x40B0)
-#define VAR_SWSH_40A5              (JOHTO_VARS_START+0xC5)      // hack 0x40A5 (FireRed's VAR_0x40A5)
-#define VAR_SWSH_40C6              (JOHTO_VARS_START+0xC6)      // hack 0x40C6 (FireRed's VAR_0x40C6)
-#define VAR_SWSH_40E4              (JOHTO_VARS_START+0xC7)      // hack 0x40E4 (FireRed's VAR_0x40E4)
-#define VAR_SWSH_40C0              (JOHTO_VARS_START+0xC8)      // hack 0x40C0 (FireRed's VAR_0x40C0)
-#define VAR_SWSH_40D1              (JOHTO_VARS_START+0xC9)      // hack 0x40D1 (FireRed's VAR_0x40D1)
-#define VAR_SWSH_602A              (JOHTO_VARS_START+0xCA)      // hack 0x602A
-#define VAR_SWSH_40D9              (JOHTO_VARS_START+0xCB)      // hack 0x40D9 (FireRed's VAR_0x40D9)
-#define VAR_SWSH_40A9              (JOHTO_VARS_START+0xCC)      // hack 0x40A9 (FireRed's VAR_0x40A9)
-#define VAR_SWSH_40E8              (JOHTO_VARS_START+0xCD)      // hack 0x40E8 (FireRed's VAR_DAILY_BLENDER)
-#define VAR_SWSH_40D8              (JOHTO_VARS_START+0xCE)      // hack 0x40D8 (FireRed's VAR_0x40D8)
-#define VAR_SWSH_40EA              (JOHTO_VARS_START+0xCF)      // hack 0x40EA (FireRed's VAR_DAILY_PICKED_BERRIES)
-#define VAR_SWSH_670D              (JOHTO_VARS_START+0xD0)      // hack 0x670D
-#define VAR_SWSH_40E9              (JOHTO_VARS_START+0xD1)      // hack 0x40E9 (FireRed's VAR_DAILY_PLANTED_BERRIES)
-#define VAR_SWSH_40EC              (JOHTO_VARS_START+0xD2)      // hack 0x40EC (FireRed's VAR_0x40EC)
-#define VAR_SWSH_40ED              (JOHTO_VARS_START+0xD3)      // hack 0x40ED (FireRed's VAR_0x40ED)
-#define VAR_SWSH_40DB              (JOHTO_VARS_START+0xD4)      // hack 0x40DB (FireRed's VAR_0x40DB)
-#define VAR_SWSH_40DC              (JOHTO_VARS_START+0xD5)      // hack 0x40DC (FireRed's VAR_0x40DC)
-#define VAR_SWSH_40DD              (JOHTO_VARS_START+0xD6)      // hack 0x40DD (FireRed's VAR_0x40DD)
-#define VAR_SWSH_40DF              (JOHTO_VARS_START+0xD7)      // hack 0x40DF (FireRed's VAR_0x40DF)
-#define VAR_SWSH_40E0              (JOHTO_VARS_START+0xD8)      // hack 0x40E0 (FireRed's VAR_0x40E0)
-#define VAR_SWSH_40E1              (JOHTO_VARS_START+0xD9)      // hack 0x40E1 (FireRed's VAR_0x40E1)
-#define VAR_SWSH_40E2              (JOHTO_VARS_START+0xDA)      // hack 0x40E2 (FireRed's VAR_0x40E2)
-#define VAR_SWSH_40AE              (JOHTO_VARS_START+0xDB)      // hack 0x40AE (FireRed's VAR_QLBAK_MAP_LAYOUT)
-#define VAR_SWSH_40B4              (JOHTO_VARS_START+0xDC)      // hack 0x40B4 (FireRed's VAR_PORTHOLE)
-#define VAR_SWSH_D278              (JOHTO_VARS_START+0xDD)      // hack 0xD278
-#define VAR_SWSH_4BB4              (JOHTO_VARS_START+0xDE)      // hack 0x4BB4
-#define VAR_SWSH_40D0              (JOHTO_VARS_START+0xDF)      // hack 0x40D0 (FireRed's VAR_0x40D0)
-#define VAR_SWSH_601D              (JOHTO_VARS_START+0xE0)      // hack 0x601D
-#define VAR_SWSH_5001              (JOHTO_VARS_START+0xE1)      // hack 0x5001
-#define VAR_SWSH_40CC              (JOHTO_VARS_START+0xE2)      // hack 0x40CC (FireRed's VAR_0x40CC)
-#define VAR_SWSH_6026              (JOHTO_VARS_START+0xE3)      // hack 0x6026
-#define VAR_SWSH_6003              (JOHTO_VARS_START+0xE4)      // hack 0x6003
-#define VAR_SWSH_6005              (JOHTO_VARS_START+0xE5)      // hack 0x6005
-#define VAR_SWSH_6004              (JOHTO_VARS_START+0xE6)      // hack 0x6004
-#define VAR_SWSH_6007              (JOHTO_VARS_START+0xE7)      // hack 0x6007
-#define VAR_SWSH_7067              (JOHTO_VARS_START+0xE8)      // hack 0x7067
-#define VAR_SWSH_601A              (JOHTO_VARS_START+0xE9)      // hack 0x601A
-#define VAR_SWSH_603B              (JOHTO_VARS_START+0xEA)      // hack 0x603B
-#define VAR_SWSH_6050              (JOHTO_VARS_START+0xEB)      // hack 0x6050
-#define VAR_SWSH_601B              (JOHTO_VARS_START+0xEC)      // hack 0x601B
-#define VAR_SWSH_0003              (JOHTO_VARS_START+0xED)      // hack 0x0003
-#define VAR_SWSH_40DA              (JOHTO_VARS_START+0xEE)      // hack 0x40DA (FireRed's VAR_0x40DA)
-#define VAR_SWSH_6045              (JOHTO_VARS_START+0xEF)      // hack 0x6045
-#define VAR_SWSH_6027              (JOHTO_VARS_START+0xF0)      // hack 0x6027
-#define VAR_SWSH_40CE              (JOHTO_VARS_START+0xF1)      // hack 0x40CE (FireRed's VAR_0x40CE)
-#define VAR_SWSH_6712              (JOHTO_VARS_START+0xF2)      // hack 0x6712
-#define VAR_SWSH_701E              (JOHTO_VARS_START+0xF3)      // hack 0x701E
-#define VAR_SWSH_5004              (JOHTO_VARS_START+0xF4)      // hack 0x5004
-#define VAR_SWSH_6000              (KANTO_VARS_START+0xD4)      // hack 0x6000
-#define VAR_SWSH_6A0B              (KANTO_VARS_START+0xD5)      // hack 0x6A0B
-#define VAR_SWSH_1903              (KANTO_VARS_START+0xD6)      // hack 0x1903
-#define VAR_SWSH_5FF7              (KANTO_VARS_START+0xD7)      // hack 0x5FF7
-#define VAR_SWSH_0051              (KANTO_VARS_START+0xD8)      // hack 0x0051
-#define VAR_SWSH_5108              (KANTO_VARS_START+0xD9)      // hack 0x5108
-#define VAR_SWSH_410B              (KANTO_VARS_START+0xDA)      // hack 0x410B
-#define VAR_SWSH_5140              (KANTO_VARS_START+0xDB)      // hack 0x5140
-#define VAR_SWSH_40A2              (KANTO_VARS_START+0xDC)      // hack 0x40A2 (FireRed's VAR_0x40A2)
-#define VAR_SWSH_670B              (KANTO_VARS_START+0xDD)      // hack 0x670B
-#define VAR_SWSH_40CD              (KANTO_VARS_START+0xDE)      // hack 0x40CD (FireRed's VAR_0x40CD)
-#define VAR_SWSH_6A09              (KANTO_VARS_START+0xDF)      // hack 0x6A09
-#define VAR_SWSH_5A0A              (VAR_UNOVA_START+0x13A)      // hack 0x5A0A
-#define VAR_SWSH_5072              (VAR_UNOVA_START+0x13B)      // hack 0x5072
-#define VAR_SWSH_500D              (VAR_UNOVA_START+0x13C)      // hack 0x500D
-#define VAR_SWSH_6719              (VAR_UNOVA_START+0x13D)      // hack 0x6719
+#define VAR_SWSH_NOT_A_VAR         (JOHTO_VARS_START+0x8A)      // the hack's scripts name these, but they aren't vars there
+#define VAR_SWSH_40BD              (JOHTO_VARS_START+0x8B)      // hack 0x40BD (FireRed's VAR_0x40BD)
+#define VAR_SWSH_40C7              (JOHTO_VARS_START+0x8C)      // hack 0x40C7 (FireRed's VAR_0x40C7)
+#define VAR_SWSH_DAILY_DAY         (JOHTO_VARS_START+0x8D)      // the day Galar's daily flags were last cleared
+#define VAR_SWSH_40E6              (JOHTO_VARS_START+0x8E)      // hack 0x40E6 (FireRed's VAR_DAILY_SLOTS)
+#define VAR_SWSH_40EB              (JOHTO_VARS_START+0x8F)      // hack 0x40EB (FireRed's VAR_DAILY_ROULETTE)
+#define VAR_SWSH_40A6              (JOHTO_VARS_START+0x90)      // hack 0x40A6 (FireRed's VAR_0x40A6)
+#define VAR_SWSH_40D3              (JOHTO_VARS_START+0x91)      // hack 0x40D3 (FireRed's VAR_0x40D3)
+#define VAR_SWSH_40A8              (JOHTO_VARS_START+0x92)      // hack 0x40A8 (FireRed's VAR_0x40A8)
+#define VAR_SWSH_40AA              (JOHTO_VARS_START+0x93)      // hack 0x40AA (FireRed's VAR_QLBAK_TRAINER_REMATCHES)
+#define VAR_SWSH_40C2              (JOHTO_VARS_START+0x94)      // hack 0x40C2 (FireRed's VAR_0x40C2)
+#define VAR_SWSH_40AF              (JOHTO_VARS_START+0x95)      // hack 0x40AF (FireRed's VAR_0x40AF)
+#define VAR_SWSH_40CA              (JOHTO_VARS_START+0x96)      // hack 0x40CA (FireRed's VAR_0x40CA)
+#define VAR_SWSH_40D2              (JOHTO_VARS_START+0x97)      // hack 0x40D2 (FireRed's VAR_0x40D2)
+#define VAR_SWSH_40E3              (JOHTO_VARS_START+0x98)      // hack 0x40E3 (FireRed's VAR_0x40E3)
+#define VAR_SWSH_40E5              (JOHTO_VARS_START+0x99)      // hack 0x40E5 (FireRed's VAR_0x40E5)
+#define VAR_SWSH_40DE              (JOHTO_VARS_START+0x9A)      // hack 0x40DE (FireRed's VAR_0x40DE)
+#define VAR_SWSH_40EF              (JOHTO_VARS_START+0x9B)      // hack 0x40EF (FireRed's VAR_0x40EF)
+#define VAR_SWSH_5010              (JOHTO_VARS_START+0x9C)      // hack 0x5010
+#define VAR_SWSH_5011              (JOHTO_VARS_START+0x9D)      // hack 0x5011
+#define VAR_SWSH_5012              (JOHTO_VARS_START+0x9E)      // hack 0x5012
+#define VAR_SWSH_4041              (JOHTO_VARS_START+0x9F)      // hack 0x4041 (FireRed's VAR_0x4041)
+#define VAR_SWSH_40F5              (JOHTO_VARS_START+0xA0)      // hack 0x40F5 (FireRed's VAR_0x40F5)
+#define VAR_SWSH_40AD              (JOHTO_VARS_START+0xA1)      // hack 0x40AD
+#define VAR_SWSH_40F2              (JOHTO_VARS_START+0xA2)      // hack 0x40F2 (FireRed's VAR_0x40F2)
+#define VAR_SWSH_40D7              (JOHTO_VARS_START+0xA3)      // hack 0x40D7 (FireRed's VAR_0x40D7)
+#define VAR_SWSH_40FE              (JOHTO_VARS_START+0xA4)      // hack 0x40FE (FireRed's VAR_0x40FE)
+#define VAR_SWSH_40C1              (JOHTO_VARS_START+0xA5)      // hack 0x40C1 (FireRed's VAR_0x40C1)
+#define VAR_SWSH_40F1              (JOHTO_VARS_START+0xA6)      // hack 0x40F1 (FireRed's VAR_DAILY_BP)
+#define VAR_SWSH_40B1              (JOHTO_VARS_START+0xA7)      // hack 0x40B1 (FireRed's VAR_0x40B1)
+#define VAR_SWSH_40C5              (JOHTO_VARS_START+0xA8)      // hack 0x40C5 (FireRed's VAR_0x40C5)
+#define VAR_SWSH_5000              (JOHTO_VARS_START+0xA9)      // hack 0x5000
+#define VAR_SWSH_40AB              (JOHTO_VARS_START+0xAA)      // hack 0x40AB
+#define VAR_SWSH_40AC              (JOHTO_VARS_START+0xAB)      // hack 0x40AC
+#define VAR_SWSH_40B7              (JOHTO_VARS_START+0xAC)      // hack 0x40B7 (FireRed's VAR_MYSTERY_GIFT_2)
+#define VAR_SWSH_40BF              (JOHTO_VARS_START+0xAD)      // hack 0x40BF (FireRed's VAR_0x40BF)
+#define VAR_SWSH_40F0              (JOHTO_VARS_START+0xAE)      // hack 0x40F0 (FireRed's VAR_0x40F0)
+#define VAR_SWSH_40B9              (JOHTO_VARS_START+0xAF)      // hack 0x40B9 (FireRed's VAR_MYSTERY_GIFT_4)
+#define VAR_SWSH_5132              (JOHTO_VARS_START+0xB0)      // hack 0x5132
+#define VAR_SWSH_40B5              (JOHTO_VARS_START+0xB1)      // hack 0x40B5 (FireRed's VAR_EVENT_PICHU_SLOT)
+#define VAR_SWSH_40CB              (JOHTO_VARS_START+0xB2)      // hack 0x40CB (FireRed's VAR_0x40CB)
+#define VAR_SWSH_40B0              (JOHTO_VARS_START+0xB3)      // hack 0x40B0 (FireRed's VAR_0x40B0)
+#define VAR_SWSH_40A5              (JOHTO_VARS_START+0xB4)      // hack 0x40A5 (FireRed's VAR_0x40A5)
+#define VAR_SWSH_40C6              (JOHTO_VARS_START+0xB5)      // hack 0x40C6 (FireRed's VAR_0x40C6)
+#define VAR_SWSH_40E4              (JOHTO_VARS_START+0xB6)      // hack 0x40E4 (FireRed's VAR_0x40E4)
+#define VAR_SWSH_40C0              (JOHTO_VARS_START+0xB7)      // hack 0x40C0 (FireRed's VAR_0x40C0)
+#define VAR_SWSH_40D1              (JOHTO_VARS_START+0xB8)      // hack 0x40D1 (FireRed's VAR_0x40D1)
+#define VAR_SWSH_40D9              (JOHTO_VARS_START+0xB9)      // hack 0x40D9 (FireRed's VAR_0x40D9)
+#define VAR_SWSH_40A9              (JOHTO_VARS_START+0xBA)      // hack 0x40A9 (FireRed's VAR_0x40A9)
+#define VAR_SWSH_40E8              (JOHTO_VARS_START+0xBB)      // hack 0x40E8 (FireRed's VAR_DAILY_BLENDER)
+#define VAR_SWSH_40D8              (JOHTO_VARS_START+0xBC)      // hack 0x40D8 (FireRed's VAR_0x40D8)
+#define VAR_SWSH_40EA              (JOHTO_VARS_START+0xBD)      // hack 0x40EA (FireRed's VAR_DAILY_PICKED_BERRIES)
+#define VAR_SWSH_40E9              (JOHTO_VARS_START+0xBE)      // hack 0x40E9 (FireRed's VAR_DAILY_PLANTED_BERRIES)
+#define VAR_SWSH_40EC              (JOHTO_VARS_START+0xBF)      // hack 0x40EC (FireRed's VAR_0x40EC)
+#define VAR_SWSH_40ED              (JOHTO_VARS_START+0xC0)      // hack 0x40ED (FireRed's VAR_0x40ED)
+#define VAR_SWSH_40DB              (JOHTO_VARS_START+0xC1)      // hack 0x40DB (FireRed's VAR_0x40DB)
+#define VAR_SWSH_40DC              (JOHTO_VARS_START+0xC2)      // hack 0x40DC (FireRed's VAR_0x40DC)
+#define VAR_SWSH_40DD              (JOHTO_VARS_START+0xC3)      // hack 0x40DD (FireRed's VAR_0x40DD)
+#define VAR_SWSH_40DF              (JOHTO_VARS_START+0xC4)      // hack 0x40DF (FireRed's VAR_0x40DF)
+#define VAR_SWSH_40E0              (JOHTO_VARS_START+0xC5)      // hack 0x40E0 (FireRed's VAR_0x40E0)
+#define VAR_SWSH_40E1              (JOHTO_VARS_START+0xC6)      // hack 0x40E1 (FireRed's VAR_0x40E1)
+#define VAR_SWSH_40E2              (JOHTO_VARS_START+0xC7)      // hack 0x40E2 (FireRed's VAR_0x40E2)
+#define VAR_SWSH_40AE              (JOHTO_VARS_START+0xC8)      // hack 0x40AE (FireRed's VAR_QLBAK_MAP_LAYOUT)
+#define VAR_SWSH_40B4              (JOHTO_VARS_START+0xC9)      // hack 0x40B4 (FireRed's VAR_PORTHOLE)
+#define VAR_SWSH_40D0              (JOHTO_VARS_START+0xCA)      // hack 0x40D0 (FireRed's VAR_0x40D0)
+#define VAR_SWSH_5001              (JOHTO_VARS_START+0xCB)      // hack 0x5001
+#define VAR_SWSH_40CC              (JOHTO_VARS_START+0xCC)      // hack 0x40CC (FireRed's VAR_0x40CC)
+#define VAR_SWSH_40DA              (JOHTO_VARS_START+0xCD)      // hack 0x40DA (FireRed's VAR_0x40DA)
+#define VAR_SWSH_40CE              (JOHTO_VARS_START+0xCE)      // hack 0x40CE (FireRed's VAR_0x40CE)
+#define VAR_SWSH_5004              (JOHTO_VARS_START+0xCF)      // hack 0x5004
+#define VAR_SWSH_5108              (JOHTO_VARS_START+0xD0)      // hack 0x5108
+#define VAR_SWSH_5140              (JOHTO_VARS_START+0xD1)      // hack 0x5140
+#define VAR_SWSH_40A2              (JOHTO_VARS_START+0xD2)      // hack 0x40A2 (FireRed's VAR_0x40A2)
+#define VAR_SWSH_40CD              (JOHTO_VARS_START+0xD3)      // hack 0x40CD (FireRed's VAR_0x40CD)
+#define VAR_SWSH_5072              (JOHTO_VARS_START+0xD4)      // hack 0x5072
+#define VAR_SWSH_500D              (JOHTO_VARS_START+0xD5)      // hack 0x500D
 
-#define GALAR_VARS_USED 0xAD // of Johto's spare ones
+#define GALAR_VARS_USED 0x8E // of Johto's spare ones
 #endif // GUARD_CONSTANTS_VARS_SWSH_H

@@ -154,7 +154,7 @@ Swsh_EventScript_816B055::
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_816AEC8
 	copyvar VAR_0x8004, VAR_0x8009
-	specialvar VAR_RESULT, Swsh_Script_HasEnoughBerryPowder
+	specialvar VAR_RESULT, HasEnoughBerryPowder
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_816B0CC
 	setorcopyvar VAR_0x8000, VAR_0x8008
@@ -163,7 +163,7 @@ Swsh_EventScript_816B055::
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_816B0BF
 	copyvar VAR_0x8004, VAR_0x8009
-	special Swsh_Script_TakeBerryPowder
+	special TakeBerryPowder
 	special PrintPlayerBerryPowderAmount
 	loadword 0, Swsh_Text_819337A
 	callstd 5

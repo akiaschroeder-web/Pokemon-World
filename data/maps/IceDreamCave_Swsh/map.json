@@ -29,7 +29,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ERIKA",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ERIKA",
       "x": 18,
       "y": 29,
       "elevation": 0,
@@ -43,7 +43,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_GREEN_SURF",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_GREEN_SURF",
       "x": 17,
       "y": 29,
       "elevation": 0,
@@ -57,7 +57,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CELIO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CELIO",
       "x": 12,
       "y": 2,
       "elevation": 0,

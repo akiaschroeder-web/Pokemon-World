@@ -666,6 +666,7 @@ gSongTable::
 @ Pokemon World: the HGSS songs. Keep this last (their ids are counted from here)
 	.include "sound/song_table_hns.inc"
 	.include "sound/song_table_bw.inc"
+	.include "sound/song_table_swsh.inc"
 
 	.align 2
 dummy_song_header:

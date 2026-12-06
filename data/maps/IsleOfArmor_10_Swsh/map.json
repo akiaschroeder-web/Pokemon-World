@@ -2,7 +2,7 @@
   "id": "MAP_ISLE_OF_ARMOR_10_SWSH",
   "name": "IsleOfArmor_10_Swsh",
   "layout": "LAYOUT_ISLE_OF_ARMOR_10_SWSH",
-  "music": "MUS_RG_SS_ANNE",
+  "music": "MUS_SWSH_SS_ANNE",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_ISLE_OF_ARMOR_SWSH",
   "requires_flash": false,
@@ -34,7 +34,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_LYING_DOWN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_OLD_MAN_LYING_DOWN",
       "x": 91,
       "y": 28,
       "elevation": 0,
@@ -48,7 +48,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DD",
       "x": 74,
       "y": 31,
       "elevation": 0,
@@ -62,7 +62,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_TUBER_F_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_TUBER_F",
       "x": 75,
       "y": 31,
       "elevation": 0,
@@ -76,7 +76,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E8",
       "x": 91,
       "y": 19,
       "elevation": 0,
@@ -90,7 +90,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E8",
       "x": 88,
       "y": 27,
       "elevation": 0,
@@ -104,7 +104,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_B1",
       "x": 20,
       "y": 45,
       "elevation": 0,
@@ -118,7 +118,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ARTICUNO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ARTICUNO",
       "x": 66,
       "y": 54,
       "elevation": 0,
@@ -132,7 +132,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ARTICUNO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ARTICUNO",
       "x": 94,
       "y": 39,
       "elevation": 0,
@@ -146,7 +146,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_B1",
       "x": 20,
       "y": 46,
       "elevation": 0,
@@ -174,7 +174,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_D0",
       "x": 59,
       "y": 53,
       "elevation": 0,
@@ -188,7 +188,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOLTRES",
       "x": 79,
       "y": 63,
       "elevation": 0,
@@ -202,7 +202,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOLTRES",
       "x": 95,
       "y": 54,
       "elevation": 0,
@@ -216,7 +216,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_KANGASKHAN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_KANGASKHAN",
       "x": 78,
       "y": 45,
       "elevation": 0,
@@ -230,7 +230,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MEWTWO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MEWTWO",
       "x": 93,
       "y": 34,
       "elevation": 0,
@@ -244,7 +244,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOLTRES",
       "x": 15,
       "y": 13,
       "elevation": 0,
@@ -258,7 +258,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOLTRES",
       "x": 15,
       "y": 29,
       "elevation": 0,
@@ -272,7 +272,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOLTRES",
       "x": 39,
       "y": 34,
       "elevation": 0,
@@ -286,7 +286,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOLTRES",
       "x": 46,
       "y": 21,
       "elevation": 0,
@@ -300,7 +300,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOLTRES",
       "x": 46,
       "y": 4,
       "elevation": 0,

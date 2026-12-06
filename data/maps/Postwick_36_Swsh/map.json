@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BILL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BILL",
       "x": 7,
       "y": 15,
       "elevation": 3,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CUBONE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CUBONE",
       "x": 10,
       "y": 16,
       "elevation": 0,

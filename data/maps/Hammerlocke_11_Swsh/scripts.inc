@@ -36,7 +36,7 @@ Swsh_EventScript_88F5DA4::
 	end
 
 Swsh_EventScript_8B0220F::
-	compare_var_to_value VAR_SWSH_602A, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_8B02224
 	loadword 0, Swsh_Text_8B02230
 	callstd 4

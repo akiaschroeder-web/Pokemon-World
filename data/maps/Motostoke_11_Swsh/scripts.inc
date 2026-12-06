@@ -217,9 +217,9 @@ Swsh_EventScript_8905676::
 	return
 
 Swsh_EventScript_8917886::
-	compare_var_to_value VAR_SWSH_5467, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_8905555
-	compare_var_to_value VAR_SWSH_5467, 1
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 1
 	call_if 1, Swsh_EventScript_8905676
 	end
 

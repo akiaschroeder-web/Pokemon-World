@@ -75,8 +75,8 @@ Swsh_EventScript_89983A2::
 	waitstate
 	compare_var_to_value VAR_0x8004, 6
 	goto_if 4, Swsh_EventScript_89983E7
-	specialvar VAR_RESULT, Swsh_GetPartyMonSpecies
-	compare_var_to_value VAR_RESULT, 478
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	compare_var_to_value VAR_RESULT, SPECIES_DRIFLOON
 	goto_if 1, Swsh_EventScript_89983EA
 	loadword 0, Swsh_Text_8998426
 	callstd 4

@@ -43,8 +43,8 @@ Swsh_EventScript_89E8B80::
 	waitstate
 	compare_var_to_value VAR_0x8004, 6
 	goto_if 4, Swsh_EventScript_89E8BBF
-	specialvar VAR_RESULT, Swsh_GetPartyMonSpecies
-	compare_var_to_value VAR_RESULT, 1183
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	compare_var_to_value VAR_RESULT, SPECIES_KUBFU
 	goto_if 1, Swsh_EventScript_88D785C
 	loadword 0, Swsh_Text_89E8C38
 	callstd 6

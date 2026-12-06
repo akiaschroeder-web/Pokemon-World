@@ -85,8 +85,8 @@ Swsh_EventScript_898EF90::
 	waitstate
 	compare_var_to_value VAR_0x8004, 6
 	goto_if 4, Swsh_EventScript_898EFC1
-	specialvar VAR_RESULT, Swsh_GetPartyMonSpecies
-	compare_var_to_value VAR_RESULT, 314
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	compare_var_to_value VAR_RESULT, SPECIES_WAILORD
 	goto_if 1, Swsh_EventScript_898EFB2
 	release
 	end
@@ -118,8 +118,8 @@ Swsh_EventScript_898EFF0::
 	waitstate
 	compare_var_to_value VAR_0x8004, 6
 	goto_if 4, Swsh_EventScript_898F021
-	specialvar VAR_RESULT, Swsh_GetPartyMonSpecies
-	compare_var_to_value VAR_RESULT, 381
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	compare_var_to_value VAR_RESULT, SPECIES_RELICANTH
 	goto_if 1, Swsh_EventScript_898F012
 	release
 	end

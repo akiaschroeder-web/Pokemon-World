@@ -2,7 +2,7 @@
   "id": "MAP_TURFFIELD_13_SWSH",
   "name": "Turffield_13_Swsh",
   "layout": "LAYOUT_TURFFIELD_13_SWSH",
-  "music": "MUS_RG_ROUTE1",
+  "music": "MUS_SWSH_ROUTE1",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_TURFFIELD_SWSH",
   "requires_flash": false,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BALDING_MAN",
       "x": 6,
       "y": 6,
       "elevation": 3,

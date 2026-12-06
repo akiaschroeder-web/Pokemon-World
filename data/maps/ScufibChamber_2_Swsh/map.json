@@ -2,7 +2,7 @@
   "id": "MAP_SCUFIB_CHAMBER_2_SWSH",
   "name": "ScufibChamber_2_Swsh",
   "layout": "LAYOUT_SCUFIB_CHAMBER_2_SWSH",
-  "music": "MUS_RG_UNION_ROOM",
+  "music": "MUS_SWSH_UNION_ROOM",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_SCUFIB_CHAMBER_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHANSEY",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CHANSEY",
       "x": 14,
       "y": 15,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHANSEY",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CHANSEY",
       "x": 19,
       "y": 14,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_B0",
       "x": 20,
       "y": 19,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_B0",
       "x": 42,
       "y": 21,
       "elevation": 0,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_NIDORAN_M",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_NIDORAN_M",
       "x": 15,
       "y": 23,
       "elevation": 0,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_B0",
       "x": 9,
       "y": 23,
       "elevation": 0,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_NIDORAN_M",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_NIDORAN_M",
       "x": 1,
       "y": 4,
       "elevation": 0,
@@ -116,7 +116,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_B0",
       "x": 10,
       "y": 34,
       "elevation": 0,
@@ -130,7 +130,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 16,
       "y": 28,
       "elevation": 0,
@@ -144,7 +144,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 25,
       "y": 34,
       "elevation": 0,
@@ -158,7 +158,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHANSEY",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CHANSEY",
       "x": 31,
       "y": 19,
       "elevation": 0,
@@ -172,7 +172,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 29,
       "y": 24,
       "elevation": 0,
@@ -186,7 +186,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 26,
       "y": 14,
       "elevation": 0,
@@ -200,7 +200,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 42,
       "y": 29,
       "elevation": 0,
@@ -214,7 +214,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 40,
       "y": 34,
       "elevation": 0,

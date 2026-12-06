@@ -50,11 +50,26 @@ CFRU_RANGES = [(0x07, 0x1B), (0x24, 0x25), (0x2B, 0x2F), (0x3E, 0x44), (0x46, 0x
                (0x7C, 0x7F), (0x81, 0x81), (0x86, 0x8A), (0x97, 0x98), (0x9A, 0x9A), (0x9C, 0x9C), (0x9E, 0x9E),
                (0xAC, 0xAC), (0xAE, 0xAE), (0xB0, 0xB3), (0xC9, 0xCF), (0xD1, 0xD3), (0xE1, 0xE2), (0xE4, 0xE5),
                (0xE7, 0xEA), (0x100, 0x10C), (0x112, 0x112), (0x12C, 0x12D), (0x1AE, 0x1AE)]
+# FireRed's specials (and FireRed's numbered ones the hack keeps) that are ours under another name
+SPECIAL_ALIASES = {
+    "LoopWingFlapSound": "LoopWingFlapSE", "SelectMoveDeleterMove": "MoveDeleterChooseMoveToForget",
+    "Script_HasEnoughBerryPowder": "HasEnoughBerryPowder", "Script_TakeBerryPowder": "TakeBerryPowder",
+    "ShowBattleRecords": "ShowLinkBattleRecords", "StartGhostBattle": "StartMarowakBattle",
+    "AnimatePcTurnOn": "DoPCTurnOnEffect", "GetDaycareCost": "Hns_GetDaycareCost",
+    "GetPokedexCount": "GetFrlgPokedexCount", "GetPartyMonSpecies": "ScriptGetPartyMonSpecies",
+    "Special_0x07C": "BufferMonNickname", "Special_0x07D": "IsMonOTIDNotPlayers",
+    "Special_0x1AE": "IsBadEggInParty",
+}
 # specials written by hand in src/swsh_specials.c
 SPECIALS_IMPLEMENTED = {"GetTimeOfDay", "GetHour", "GetDayOfWeek", "DismountBicycle", "CheckAndSetDailyEvent",
                         "RaidBattleAvailable", "StartRaidBattleIntro", "CreateRaidMon", "StartRaidBattle",
                         "SetRaidBattleFlag", "ClearRaidBattleFlag", "AllRaidBattlesCompleted",
-                        "GiveRaidBattleRewards", "StartLegendaryBattle"}
+                        "GiveRaidBattleRewards", "StartLegendaryBattle",
+                        "UpdateTimeInVars", "GetTimeDifference", "IsMonOTNameNotPlayers",
+                        "NameRaterWasNicknameChanged", "ChangeBoxPokemonNickname", "BufferBigGuyOrBigGirlString",
+                        "GetStarterSpecies", "ReducePlayerPartyToThree", "IsThereRoomInAnyBoxForMorePokemon",
+                        "DoCredits", "Special_0x016", "Special_0x05D", "Special_0x09E", "Special_0x108",
+                        "Special_0x12C", "Special_0x12D"}
 
 # FireRed's engine flags that mean the same thing in our game (everything else of FireRed's is Galar's own)
 SHARED_SYS_FLAGS = {"FLAG_SYS_POKEMON_GET", "FLAG_SYS_POKEDEX_GET", "FLAG_SYS_NATIONAL_DEX", "FLAG_SYS_B_DASH",
@@ -142,6 +157,7 @@ class Gen:
     def run(self):
         imp = self.imp
         self.load_ours()
+        self.gen_music()            # first: song() hands out Galar's songs
         self.plan_mapsecs()
         self.gen_tilesets()
         self.gen_layouts()
@@ -157,6 +173,7 @@ class Gen:
         self.gen_wild()
         self.gen_mapsecs()
         self.gen_map_groups()
+        self.gen_sprites()          # after maps and scripts: every sprite they use is known
         json.dump(self.new_state, open(STATE, "w"), indent=1)
         open(STATE, "a").write("\n")
 
@@ -186,6 +203,7 @@ class Gen:
         imp = self.imp
         imp.flag = self.flag
         imp.var = self.var
+        imp.daily = self.daily
         imp.is_var = self.is_var
         imp.trainer = self.trainer
         imp.special = self.special
@@ -197,7 +215,19 @@ class Gen:
         imp.heal_location = self.heal_location
 
     # ---- small converters ---------------------------------------------------------------------
+    def gen_music(self):
+        from swsh_music import HackSongs, gen_music
+        self.swsh_songs = {}
+        hs = HackSongs(self.imp.rom, self.fr.songs, self.fr_song)
+        got = set(gen_music(self.imp.rom, hs, self.state, self.new_state, note))
+        self.swsh_songs = {v: c for v, c in hs.new.items() if c in got}
+
     def song(self, v):
+        if v in getattr(self, "swsh_songs", {}):
+            return self.swsh_songs[v]
+        return self.fr_song(v)
+
+    def fr_song(self, v):
         n = self.fr.songs.get(v)
         if n is None:
             note("songs past FireRed's table (became MUS_DUMMY)", f"{v:#x}")
@@ -210,6 +240,14 @@ class Gen:
         return "MUS_DUMMY"
 
     def gfx(self, v):
+        # the hack redrew every overworld sprite: Galar's own (swsh_sprites.py), except the var sprites
+        if not hasattr(self, "hack_sprites"):
+            from swsh_sprites import HackSprites
+            self.hack_sprites, self.sprites_used = HackSprites(self.imp.rom), set()
+        name = self.swsh_gfx_name(v)
+        if name:
+            self.sprites_used.add(v)
+            return name
         n = self.fr.gfx.get(v)
         if n is None:
             note("overworld sprites past FireRed's (became OBJ_EVENT_GFX_BOY_1)", f"{v:#x}")
@@ -223,6 +261,19 @@ class Gen:
                 return c
         note("FireRed overworld sprites we don't have (became OBJ_EVENT_GFX_BOY_1)", n)
         return "OBJ_EVENT_GFX_BOY_1"
+
+    def swsh_gfx_name(self, v):
+        from swsh_sprites import SIZES
+        f = self.hack_sprites.info(v)
+        if not f or (f["w"], f["h"]) not in SIZES or self.hack_sprites.palette(f["pal"]) is None:
+            return None
+        return "OBJ_EVENT_GFX_SWSH_" + self.fr.gfx.get(v, f"OBJ_EVENT_GFX_{v:02X}")[len("OBJ_EVENT_GFX_"):]
+
+    def gen_sprites(self):
+        from swsh_sprites import gen_sprites
+        got = gen_sprites(self.imp.rom, getattr(self, "sprites_used", set()), self.fr.gfx, self.state, self.new_state, note)
+        for v in getattr(self, "sprites_used", set()):
+            assert got.get(v) == self.swsh_gfx_name(v), (v, got.get(v))
 
     def movement_type(self, v):
         n = self.fr.movement_types.get(v)
@@ -457,6 +508,7 @@ class Gen:
         self.pool_pos = [0] * len(self.pools)
         self.var_pool = ("JOHTO_VARS_START+0x48", 0xB8)
         self.var_pos = 0
+        self.daily_flags = []         # FLAG_SWSH_DAILY_* (see daily())
         self.extra_flags = 0
         # Galar's trainers' flags: the region trainer flags past Heart & Soul's, then pool flags
         v = our_values(["REGION_TRAINER_FLAGS_START", "SAVEBLOCK1_TRAINER_FLAGS_COUNT", "JOHTO_TRAINERS_END", "REGION_FLAGS_END"],
@@ -528,6 +580,18 @@ class Gen:
         self.flag_names[v] = name
         return name
 
+    def daily(self, v):
+        """The hack keeps each once-a-day event's date in a pair of vars from v; ours is a Galar flag,
+        cleared with the rest of them when the day changes (VAR_SWSH_DAILY_DAY, src/swsh_specials.c)."""
+        name = f"FLAG_SWSH_DAILY_{v:04X}"
+        if name not in self.flag_defs:
+            self.flag_defs[name] = (self.alloc_flag(name, False), f"hack vars 0x{v:04X}/0x{v + 1:04X}: a daily event")
+            self.daily_flags.append(name)
+            if "VAR_SWSH_DAILY_DAY" not in self.var_defs:
+                self.var_defs["VAR_SWSH_DAILY_DAY"] = (None, "the day Galar's daily flags were last cleared")
+                self.var_pos += 1
+        return name
+
     def is_var(self, v):
         return 0x4000 <= v <= 0x40FF or 0x8000 <= v <= 0x8015 or 0x5000 <= v <= 0x51FF
 
@@ -545,6 +609,14 @@ class Gen:
             else:
                 name = f"0x{v:04X}"
                 note("special vars written as numbers (same number in ours)", name)
+        elif not self.is_var(v):
+            # not a var in the hack either (its scripts read 0 and lose writes): one shared sink of ours,
+            # so they don't take a save slot each, nor land on a var of another region
+            name = "VAR_SWSH_NOT_A_VAR"
+            note("Galar's script vars that aren't vars in the hack (VAR_SWSH_NOT_A_VAR)", f"0x{v:04X}")
+            if name not in self.var_defs:
+                self.var_defs[name] = (None, "the hack's scripts name these, but they aren't vars there")
+                self.var_pos += 1
         else:
             name = f"VAR_SWSH_{v:04X}"
             n = self.fr.vars.get(v)
@@ -580,6 +652,8 @@ class Gen:
                    f"#define GALAR_EXTRA_FLAGS_COUNT 0x{nv * 16:03X}\n"
                    f"#define GALAR_EXTRA_FLAGS_VAR (JOHTO_VARS_START + 0x100 - {nv})\n")
         out.append(f"#define GALAR_TRAINER_FLAGS_A_USED {sum(1 for f in self.trainer_flag.values() if 'GALAR_TRAINER_FLAGS_A' in f)}\n")
+        out.append("// once-a-day events: cleared together when the day changes (src/swsh_specials.c)\n"
+                   f"#define SWSH_DAILY_FLAGS {', '.join(self.daily_flags) or 'FLAG_TEMP_1'}\n")
         out.append("\n#endif // GUARD_CONSTANTS_FLAGS_SWSH_H\n")
         wr("include/constants/flags_swsh.h", "".join(out))
         out = [GEN_C, "#ifndef GUARD_CONSTANTS_VARS_SWSH_H\n#define GUARD_CONSTANTS_VARS_SWSH_H\n\n",
@@ -611,6 +685,8 @@ class Gen:
                 name = f"Swsh_{n}"
             else:
                 name = f"Swsh_Special_0x{v:03X}"
+        if name.startswith("Swsh_") and name[5:] in SPECIAL_ALIASES:
+            name = SPECIAL_ALIASES[name[5:]]
         self.special_used[v] = name
         return name
 
@@ -619,13 +695,19 @@ class Gen:
         impl = {f"Swsh_{n}" for n in SPECIALS_IMPLEMENTED}
         splice_asm("data/specials.inc", "SWSH_SPECIALS",
                    "".join(f"\tdef_special {n}\n" for n in new))
-        stubs = [GEN_C, '#include "global.h"\n#include "event_data.h"\n\n',
+        stubs = [GEN_C, '#include "global.h"\n#include "event_data.h"\n#include "script.h"\n#include "task.h"\n\n',
                  "// Galar's specials we haven't written yet (Sword and Shield Ultimate Plus / CFRU's):\n",
-                 "// they do nothing and leave VAR_RESULT at 0. The written ones are in src/swsh_specials.c.\n\n"]
+                 "// they do nothing and leave VAR_RESULT at 0. The written ones are in src/swsh_specials.c.\n",
+                 "// Those the scripts \"waitstate\" on let the script go on next frame.\n\n",
+                 "static void Task_SwshStubDone(u8 taskId)\n{\n    ScriptContext_Enable();\n    DestroyTask(taskId);\n}\n\n"]
+        waited = getattr(self, "waited_specials", set())
         for n in new:
             if n not in impl:
-                stubs.append(f"void {n}(void) {{ gSpecialVar_Result = 0; }}\n")
-                note("Galar specials stubbed (do nothing yet)", n)
+                if n in waited:
+                    stubs.append(f"void {n}(void) {{ gSpecialVar_Result = 0; CreateTask(Task_SwshStubDone, 80); }}\n")
+                else:
+                    stubs.append(f"void {n}(void) {{ gSpecialVar_Result = 0; }}\n")
+                note("Galar specials stubbed (do nothing yet)", n + (" (the script waits on it: released)" if n in waited else ""))
         wr("src/swsh_special_stubs.c", "".join(stubs))
 
     # ---- multichoices -------------------------------------------------------------------------
@@ -729,6 +811,8 @@ class Gen:
         parts = dc.emit(own)
         # labels referenced but never written (pointers into the middle of other code): stubs
         text = "\n".join("\n".join(v) for v in parts.values())
+        # specials the scripts wait on (a stub of one has to let the script go on: write_specials)
+        self.waited_specials = set(re.findall(r"(?m)^\tspecial (\w+)\n\twaitstate$", text))
         defined = set(re.findall(r"(?m)^(\w+)::?$", text))
         refd = set(re.findall(r"\b(Swsh_(?:EventScript|Text|Movement|Mart|Data)_[0-9A-F]{7})\b", text))
         stubs = []

@@ -12,12 +12,12 @@ Swsh_EventScript_82A8C80::
 	end
 
 Swsh_EventScript_88A67DC::
-	setvar VAR_0x8000, 20726
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F6
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88A6F0B
-	setvar VAR_0x8000, 20726
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F6
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88A6ED2
@@ -536,7 +536,7 @@ Swsh_EventScript_88A6ECF::
 	end
 
 Swsh_EventScript_88A6F0B::
-	setvar VAR_0x8000, 20726
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F6
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -545,12 +545,12 @@ Swsh_EventScript_88A6F0B::
 	end
 
 Swsh_EventScript_88A6F50::
-	setvar VAR_0x8000, 20728
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F8
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88A767F
-	setvar VAR_0x8000, 20728
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F8
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88A7646
@@ -1069,7 +1069,7 @@ Swsh_EventScript_88A7643::
 	end
 
 Swsh_EventScript_88A767F::
-	setvar VAR_0x8000, 20728
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50F8
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -1078,12 +1078,12 @@ Swsh_EventScript_88A767F::
 	end
 
 Swsh_EventScript_88A76C4::
-	setvar VAR_0x8000, 20730
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50FA
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_CheckAndSetDailyEvent
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88A7DF3
-	setvar VAR_0x8000, 20730
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50FA
 	special Swsh_UpdateTimeInVars
 	lock
 	loadword 0, Swsh_Text_88A7DBA
@@ -1602,7 +1602,7 @@ Swsh_EventScript_88A7DB7::
 	end
 
 Swsh_EventScript_88A7DF3::
-	setvar VAR_0x8000, 20730
+	setvar VAR_0x8000, FLAG_SWSH_DAILY_50FA
 	setvar VAR_0x8001, 0
 	specialvar VAR_RESULT, Swsh_GetTimeDifference
 	buffernumberstring STR_VAR_1, VAR_RESULT

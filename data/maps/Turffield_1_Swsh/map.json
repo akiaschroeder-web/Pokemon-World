@@ -2,7 +2,7 @@
   "id": "MAP_TURFFIELD_1_SWSH",
   "name": "Turffield_1_Swsh",
   "layout": "LAYOUT_TURFFIELD_1_SWSH",
-  "music": "MUS_RG_UNION_ROOM",
+  "music": "MUS_SWSH_UNION_ROOM",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_TURFFIELD_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_GENTLEMAN",
       "x": 6,
       "y": 5,
       "elevation": 3,

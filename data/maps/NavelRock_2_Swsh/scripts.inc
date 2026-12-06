@@ -42,7 +42,7 @@ Swsh_EventScript_8164FFB::
 	special SpawnCameraObject
 	setvar VAR_0x8004, 3
 	setvar VAR_0x8005, 35
-	special Swsh_LoopWingFlapSound
+	special LoopWingFlapSE
 	applymovement 1, Swsh_Movement_81650E0
 	applymovement 127, Swsh_Movement_81650CD
 	waitmovement 0
@@ -56,7 +56,7 @@ Swsh_EventScript_8164FFB::
 	delay 60
 	setvar VAR_0x8004, 3
 	setvar VAR_0x8005, 35
-	special Swsh_LoopWingFlapSound
+	special LoopWingFlapSE
 	applymovement 127, Swsh_Movement_81650D1
 	applymovement 1, Swsh_Movement_81650D7
 	waitmovement 0
@@ -82,11 +82,11 @@ Swsh_EventScript_8164FFB::
 	end
 Swsh_EventScript_81650B4::
 	setflag FLAG_SWSH_02F6
-	setvar VAR_0x8004, 250
+	setvar VAR_0x8004, SPECIES_HO_OH
 	goto Swsh_EventScript_81A9236
 
 Swsh_EventScript_81650C2::
-	setvar VAR_0x8004, 250
+	setvar VAR_0x8004, SPECIES_HO_OH
 	goto Swsh_EventScript_81A9236
 
 Swsh_Movement_81650CD:

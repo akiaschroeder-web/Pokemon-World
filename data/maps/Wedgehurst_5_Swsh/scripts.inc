@@ -39,7 +39,7 @@ Swsh_EventScript_828EEC0::
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89085DF
 	setvar VAR_0x8004, 1
-	specialvar VAR_RESULT, Swsh_GetPokedexCount
+	specialvar VAR_RESULT, GetFrlgPokedexCount
 	buffernumberstring STR_VAR_3, VAR_0x8006
 	call Swsh_EventScript_89085CE
 	compare_var_to_value VAR_0x8006, 897

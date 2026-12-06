@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLUE",
       "x": 11,
       "y": 26,
       "elevation": 3,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LORELEI",
       "x": 12,
       "y": 25,
       "elevation": 3,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SAILOR",
       "x": 9,
       "y": 23,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_TEACHY_TV_HOST",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_TEACHY_TV_HOST",
       "x": 15,
       "y": 23,
       "elevation": 3,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BALDING_MAN",
       "x": 18,
       "y": 22,
       "elevation": 3,

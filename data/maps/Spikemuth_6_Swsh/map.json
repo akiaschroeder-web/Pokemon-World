@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLACK_BELT",
       "x": 11,
       "y": 10,
       "elevation": 3,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLACK_BELT",
       "x": 1,
       "y": 10,
       "elevation": 3,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLACK_BELT",
       "x": 11,
       "y": 8,
       "elevation": 3,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLACK_BELT",
       "x": 1,
       "y": 8,
       "elevation": 3,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLACK_BELT",
       "x": 6,
       "y": 5,
       "elevation": 3,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 5,
       "y": 3,
       "elevation": 3,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 7,
       "y": 3,
       "elevation": 3,

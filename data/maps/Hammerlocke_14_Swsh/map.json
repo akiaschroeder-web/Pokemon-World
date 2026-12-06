@@ -2,7 +2,7 @@
   "id": "MAP_HAMMERLOCKE_14_SWSH",
   "name": "Hammerlocke_14_Swsh",
   "layout": "LAYOUT_HAMMERLOCKE_14_SWSH",
-  "music": "MUS_RG_UNION_ROOM",
+  "music": "MUS_SWSH_UNION_ROOM",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_HAMMERLOCKE_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LITTLE_GIRL",
       "x": 4,
       "y": 9,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_NIDORINO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_NIDORINO",
       "x": 3,
       "y": 9,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PIDGEOT",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_PIDGEOT",
       "x": 4,
       "y": 10,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CUBONE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CUBONE",
       "x": 5,
       "y": 8,
       "elevation": 0,

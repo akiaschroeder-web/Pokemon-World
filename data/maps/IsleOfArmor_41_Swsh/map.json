@@ -2,7 +2,7 @@
   "id": "MAP_ISLE_OF_ARMOR_41_SWSH",
   "name": "IsleOfArmor_41_Swsh",
   "layout": "LAYOUT_ISLE_OF_ARMOR_41_SWSH",
-  "music": "MUS_RG_CYCLING",
+  "music": "MUS_SWSH_CYCLING",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_ISLE_OF_ARMOR_SWSH",
   "requires_flash": false,
@@ -24,7 +24,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_TUBER_M_WATER",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_TUBER_M_WATER",
       "x": 2,
       "y": 37,
       "elevation": 0,
@@ -52,7 +52,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_TUBER_F_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_TUBER_F",
       "x": 77,
       "y": 53,
       "elevation": 0,
@@ -66,7 +66,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_POLIWRATH",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_POLIWRATH",
       "x": 8,
       "y": 12,
       "elevation": 0,
@@ -80,7 +80,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 8,
       "y": 17,
       "elevation": 0,
@@ -94,7 +94,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_AD",
       "x": 45,
       "y": 11,
       "elevation": 0,
@@ -108,7 +108,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_POLIWRATH",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_POLIWRATH",
       "x": 12,
       "y": 14,
       "elevation": 0,
@@ -122,7 +122,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E0",
       "x": 65,
       "y": 3,
       "elevation": 0,
@@ -136,7 +136,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_AD",
       "x": 35,
       "y": 14,
       "elevation": 0,
@@ -150,7 +150,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_AD",
       "x": 41,
       "y": 17,
       "elevation": 0,
@@ -164,7 +164,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 39,
       "y": 13,
       "elevation": 0,
@@ -178,7 +178,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 66,
       "y": 11,
       "elevation": 0,
@@ -192,7 +192,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_POLIWRATH",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_POLIWRATH",
       "x": 12,
       "y": 20,
       "elevation": 0,
@@ -206,7 +206,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E0",
       "x": 81,
       "y": 19,
       "elevation": 0,
@@ -220,7 +220,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_EB",
       "x": 21,
       "y": 6,
       "elevation": 0,
@@ -234,7 +234,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E0",
       "x": 74,
       "y": 18,
       "elevation": 0,
@@ -248,7 +248,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_E0",
       "x": 81,
       "y": 13,
       "elevation": 0,
@@ -262,7 +262,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_D",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_D",
       "x": 72,
       "y": 33,
       "elevation": 0,
@@ -276,7 +276,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_RED_NORMAL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_RED_NORMAL",
       "x": 81,
       "y": -4,
       "elevation": 12,

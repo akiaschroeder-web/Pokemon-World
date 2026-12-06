@@ -285,21 +285,21 @@ Swsh_EventScript_8A7BCA0::
 	loadword 0, Swsh_Text_8A7BD43
 	callstd 6
 	setvar VAR_0x8004, 0
-	specialvar VAR_0x8005, Swsh_GetPartyMonSpecies
-	compare_var_to_value VAR_0x8005, 410
+	specialvar VAR_0x8005, ScriptGetPartyMonSpecies
+	compare_var_to_value VAR_0x8005, SPECIES_DEOXYS_NORMAL
 	goto_if 1, Swsh_EventScript_8A7BCE4
-	compare_var_to_value VAR_0x8005, 1042
+	compare_var_to_value VAR_0x8005, SPECIES_DEOXYS_SPEED
 	goto_if 1, Swsh_EventScript_8A7BCF8
-	compare_var_to_value VAR_0x8005, 1041
+	compare_var_to_value VAR_0x8005, SPECIES_DEOXYS_DEFENSE
 	goto_if 1, Swsh_EventScript_8A7BD0C
-	compare_var_to_value VAR_0x8005, 1040
+	compare_var_to_value VAR_0x8005, SPECIES_DEOXYS_ATTACK
 	goto_if 1, Swsh_EventScript_8A7BD20
 	release
 	end
 
 Swsh_EventScript_8A7BCE4::
 	call Swsh_EventScript_8A7BD34
-	setvar VAR_0x8005, 1042
+	setvar VAR_0x8005, SPECIES_DEOXYS_SPEED
 	special Swsh_Special_0x016
 	fadescreen 1
 	fadescreen 0
@@ -308,7 +308,7 @@ Swsh_EventScript_8A7BCE4::
 
 Swsh_EventScript_8A7BCF8::
 	call Swsh_EventScript_8A7BD34
-	setvar VAR_0x8005, 1041
+	setvar VAR_0x8005, SPECIES_DEOXYS_DEFENSE
 	special Swsh_Special_0x016
 	fadescreen 1
 	fadescreen 0
@@ -317,7 +317,7 @@ Swsh_EventScript_8A7BCF8::
 
 Swsh_EventScript_8A7BD0C::
 	call Swsh_EventScript_8A7BD34
-	setvar VAR_0x8005, 1040
+	setvar VAR_0x8005, SPECIES_DEOXYS_ATTACK
 	special Swsh_Special_0x016
 	fadescreen 1
 	fadescreen 0
@@ -326,7 +326,7 @@ Swsh_EventScript_8A7BD0C::
 
 Swsh_EventScript_8A7BD20::
 	call Swsh_EventScript_8A7BD34
-	setvar VAR_0x8005, 410
+	setvar VAR_0x8005, SPECIES_DEOXYS_NORMAL
 	special Swsh_Special_0x016
 	fadescreen 1
 	fadescreen 0

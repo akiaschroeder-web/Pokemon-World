@@ -712,7 +712,6 @@ gSpecials::
 	def_special PW_SetOutfit
 
 @ BEGIN SWSH_SPECIALS
-	def_special Swsh_AnimatePcTurnOn
 	def_special Swsh_BufferBigGuyOrBigGirlString
 	def_special Swsh_BufferEReaderTrainerGreeting
 	def_special Swsh_ChangeBoxPokemonNickname
@@ -721,9 +720,6 @@ gSpecials::
 	def_special Swsh_DoDeoxysTriangleInteraction
 	def_special Swsh_EnterColosseumPlayerSpot
 	def_special Swsh_EnterTradeSeat
-	def_special Swsh_GetDaycareCost
-	def_special Swsh_GetPartyMonSpecies
-	def_special Swsh_GetPokedexCount
 	def_special Swsh_GetQuestLogState
 	def_special Swsh_GetStarterSpecies
 	def_special Swsh_GetTimeDifference
@@ -733,24 +729,17 @@ gSpecials::
 	def_special Swsh_IsMonOTNameNotPlayers
 	def_special Swsh_IsThereRoomInAnyBoxForMorePokemon
 	def_special Swsh_ListMenu
-	def_special Swsh_LoopWingFlapSound
 	def_special Swsh_NameRaterWasNicknameChanged
 	def_special Swsh_NullFieldSpecial
 	def_special Swsh_QuestLog_CutRecording
 	def_special Swsh_QuestLog_StartRecordingInputsAfterDeferredEvent
 	def_special Swsh_ReducePlayerPartyToThree
-	def_special Swsh_Script_HasEnoughBerryPowder
 	def_special Swsh_Script_SetHelpContext
-	def_special Swsh_Script_TakeBerryPowder
-	def_special Swsh_SelectMoveDeleterMove
 	def_special Swsh_SetDeoxysTrianglePalette
 	def_special Swsh_SetHelpContextForMap
 	def_special Swsh_SetUsedPkmnCenterQuestLogEvent
-	def_special Swsh_ShowBattleRecords
 	def_special Swsh_Special_0x016
 	def_special Swsh_Special_0x05D
-	def_special Swsh_Special_0x07C
-	def_special Swsh_Special_0x07D
 	def_special Swsh_Special_0x09E
 	def_special Swsh_Special_0x0AC
 	def_special Swsh_Special_0x0CD
@@ -762,8 +751,6 @@ gSpecials::
 	def_special Swsh_Special_0x108
 	def_special Swsh_Special_0x12C
 	def_special Swsh_Special_0x12D
-	def_special Swsh_Special_0x1AE
-	def_special Swsh_StartGhostBattle
 	def_special Swsh_StartLegendaryBattle
 	def_special Swsh_StartRaidBattle
 	def_special Swsh_StartSpecialBattle

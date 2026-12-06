@@ -2,7 +2,7 @@
   "id": "MAP_SPIKEMUTH_12_SWSH",
   "name": "Spikemuth_12_Swsh",
   "layout": "LAYOUT_SPIKEMUTH_12_SWSH",
-  "music": "MUS_RG_UNION_ROOM",
+  "music": "MUS_SWSH_UNION_ROOM",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_SPIKEMUTH_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CRUSH_GIRL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CRUSH_GIRL",
       "x": 7,
       "y": 13,
       "elevation": 3,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LITTLE_GIRL",
       "x": 3,
       "y": 13,
       "elevation": 3,

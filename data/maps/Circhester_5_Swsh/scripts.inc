@@ -232,7 +232,7 @@ Swsh_EventScript_816E736::
 	goto_if 1, Swsh_EventScript_816E7E2
 	end
 Swsh_EventScript_816E758::
-	setvar VAR_TEMP_1, 138
+	setvar VAR_TEMP_1, SPECIES_OMANYTE
 	bufferspeciesname STR_VAR_1, SPECIES_OMANYTE
 	loadword 0, Swsh_Text_819A34F
 	callstd 4
@@ -246,7 +246,7 @@ Swsh_EventScript_816E758::
 	goto_if 1, Swsh_EventScript_816E85B
 	end
 Swsh_EventScript_816E79D::
-	setvar VAR_TEMP_1, 140
+	setvar VAR_TEMP_1, SPECIES_KABUTO
 	bufferspeciesname STR_VAR_1, SPECIES_KABUTO
 	loadword 0, Swsh_Text_819A34F
 	callstd 4
@@ -260,7 +260,7 @@ Swsh_EventScript_816E79D::
 	goto_if 1, Swsh_EventScript_816E85B
 	end
 Swsh_EventScript_816E7E2::
-	setvar VAR_TEMP_1, 142
+	setvar VAR_TEMP_1, SPECIES_AERODACTYL
 	bufferspeciesname STR_VAR_1, SPECIES_AERODACTYL
 	loadword 0, Swsh_Text_819A34F
 	callstd 4

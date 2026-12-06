@@ -349,8 +349,74 @@ class Decompiler:
             return str(v)
         return str(v)
 
+    # ---- vars holding a Pokémon -------------------------------------------------------------
+    # The hack's scripts put species numbers in vars ("setvar VAR_TEMP_2, <Grookey>" ... "givemon VAR_TEMP_2")
+    # and compare species returned by specials. Those numbers are the hack's: they become our SPECIES_*.
+    SPECIES_SPECIALS = {"GetPartyMonSpecies", "ScriptGetPartyMonSpecies", "Swsh_GetPartyMonSpecies",
+                        "Swsh_GetStarterSpecies", "GetStarterSpecies"}
+    VAR_WRITERS = {0x16, 0x17, 0x18, 0x19, 0x1A, 0x26}
+    # specials reading a species or a var number from a special var ("setvar VAR_0x8000, <var>")
+    ARG_SPECIALS = {"Swsh_CheckAndSetDailyEvent": {0x8000: "D"}, "Swsh_UpdateTimeInVars": {0x8000: "D"},
+                    "Swsh_GetTimeDifference": {0x8000: "D"}, "Swsh_Special_0x016": {0x8005: "N"}}
+
+    def _succ(self, pc):
+        op, args, ln = self.ins[pc]
+        out = [v for k, v in args if k == "S" and v is not None]
+        if op not in STOP:
+            out.append(pc + ln)
+        return [s for s in out if s in self.ins]
+
+    def _reaches(self, start, var, want, limit=400):
+        """Walk forward from `start` while `var` keeps its value; want(pc, op, args) -> stop, True."""
+        seen, todo = set(), list(self._succ(start))
+        while todo and len(seen) < limit:
+            pc = todo.pop()
+            if pc in seen:
+                continue
+            seen.add(pc)
+            op, args, ln = self.ins[pc]
+            if want(pc, op, args):
+                return True
+            if op in self.VAR_WRITERS and args and args[0] == ("V", var):
+                continue
+            todo.extend(self._succ(pc))
+        return False
+
+    def find_species_vars(self):
+        self.species_lits = set()       # pcs whose "n" argument is a species
+        self.daily_lits = set()         # pcs whose "n" argument is a daily event (the hack: a var pair)
+        imp = self.imp
+
+        def arg_kind(o, a, var):
+            if o in (0x25, 0x26):
+                return self.ARG_SPECIALS.get(imp.special(a[-1][1]), {}).get(var)
+            return None
+        for pc, (op, args, ln) in list(self.ins.items()):
+            if op == 0x16 and args[1][1]:                       # setvar var, n: is var later a Pokémon?
+                var = args[0][1]
+                if self._reaches(pc, var, lambda p, o, a: o != 0x5C and (any(
+                        k == "N" and v == var for k, v in a) or arg_kind(o, a, var) == "N")):
+                    self.species_lits.add(pc)
+                elif self._reaches(pc, var, lambda p, o, a: arg_kind(o, a, var) == "D"):
+                    self.daily_lits.add(pc)
+            src = None
+            if op == 0x26 and imp.special(args[1][1]) in self.SPECIES_SPECIALS:
+                src = args[0][1]
+            elif pc in self.species_lits:
+                src = args[0][1]
+            if src is not None:                                  # compares against that var: species too
+                hits = []
+                self._reaches(pc, src, lambda p, o, a: bool(o == 0x21 and a[0] == ("V", src) and hits.append(p)))
+                self.species_lits.update(hits)
+
     def ins_line(self, pc):
         op, args, ln = self.ins[pc]
+        if pc in getattr(self, "species_lits", ()) and op in (0x16, 0x21):
+            sp = self.imp.species(args[1][1])
+            self.stats["species numbers in vars (made ours)"][sp] += 1
+            return f"\t{CMDS[op][0]} {self.fmt('V', args[0][1])}, {sp}"
+        if pc in getattr(self, "daily_lits", ()):
+            return f"\tsetvar {self.fmt('V', args[0][1])}, {self.imp.daily(args[1][1])}"
         if op == 0x5C:
             t = args[0][1]
             macro, kinds, extra = TB[t]
@@ -403,6 +469,7 @@ class Decompiler:
     def emit(self, owner_of):
         """-> {owner: [lines]} where owner is a map key or 'shared'. owner_of(set of map keys) -> owner."""
         out = defaultdict(list)
+        self.find_species_vars()
         for start, pcs, end in self.runs():
             keys = set()
             for pc in pcs:

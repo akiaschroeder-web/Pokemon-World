@@ -2,7 +2,7 @@
   "id": "MAP_POSTWICK_21_SWSH",
   "name": "Postwick_21_Swsh",
   "layout": "LAYOUT_POSTWICK_21_SWSH",
-  "music": "MUS_RG_SS_ANNE",
+  "music": "MUS_SWSH_SS_ANNE",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_POSTWICK_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MOM_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MOM",
       "x": 8,
       "y": 4,
       "elevation": 3,

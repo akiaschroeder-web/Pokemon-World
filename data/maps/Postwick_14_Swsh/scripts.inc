@@ -11,9 +11,9 @@ Swsh_EventScript_8165B94::
 
 Swsh_EventScript_882CB3C::
 	setflag FLAG_SWSH_0204
-	compare_var_to_value VAR_SWSH_5467, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_882CB57
-	compare_var_to_value VAR_SWSH_5467, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_882CB62
 	return
 
@@ -34,9 +34,9 @@ Swsh_EventScript_882CB62::
 	end
 
 Swsh_EventScript_882CC28::
-	compare_var_to_value VAR_SWSH_5467, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_882CC40
-	compare_var_to_value VAR_SWSH_5467, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_882CC4B
 	return
 

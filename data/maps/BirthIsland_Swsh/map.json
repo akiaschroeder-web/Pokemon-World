@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_DEOXYS_A",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_DEOXYS_A",
       "x": 15,
       "y": 12,
       "elevation": 3,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_B7",
       "x": 15,
       "y": 3,
       "elevation": 3,

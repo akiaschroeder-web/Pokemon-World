@@ -139,6 +139,9 @@ class Matcher:
             return "SPECIES_NONE"
         nm = self.h.species_names[i]
         nm = SPECIES_ALIASES.get(nm, nm)
+        if nm in ("Egg", "Bad Egg"):        # FireRed's SPECIES_EGG slot (412): what species specials return for eggs
+            self._sp[i] = "SPECIES_EGG"
+            return "SPECIES_EGG"
         st, ty = self.h.species_stats[i]
         key = norm(nm)
         cands = list(self.o.species_by_name.get(key, []))

@@ -2,7 +2,7 @@
   "id": "MAP_ISLE_OF_ARMOR_19_SWSH",
   "name": "IsleOfArmor_19_Swsh",
   "layout": "LAYOUT_ISLE_OF_ARMOR_19_SWSH",
-  "music": "MUS_RG_SS_ANNE",
+  "music": "MUS_SWSH_SS_ANNE",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_ISLE_OF_ARMOR_SWSH",
   "requires_flash": false,
@@ -34,7 +34,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ED",
       "x": 50,
       "y": 36,
       "elevation": 0,

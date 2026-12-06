@@ -2,7 +2,7 @@
   "id": "MAP_CRYSTAL_HOTEL_16_SWSH",
   "name": "CrystalHotel_16_Swsh",
   "layout": "LAYOUT_CRYSTAL_HOTEL_15_SWSH",
-  "music": "MUS_RG_SS_ANNE",
+  "music": "MUS_SWSH_SS_ANNE",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_CRYSTAL_HOTEL_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_FISHER",
       "x": 5,
       "y": 5,
       "elevation": 3,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_GENTLEMAN",
       "x": 1,
       "y": 4,
       "elevation": 3,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 3,
       "y": 3,
       "elevation": 0,

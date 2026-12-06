@@ -267,7 +267,7 @@ Swsh_EventScript_88F50B0::
 	setvar VAR_SWSH_40F2, 1
 	loadword 0, Swsh_Text_884EC0C
 	callstd 6
-	setvar VAR_SWSH_603C, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	removeobject 9
 	fadescreen 0
 	warp MAP_HAMMERLOCKE_11_SWSH, 255, 4, 6

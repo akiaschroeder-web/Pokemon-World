@@ -1879,7 +1879,7 @@
       "x": 17,
       "y": 17066,
       "elevation": 1,
-      "var": "VAR_SWSH_1903",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_90B2103"
     }

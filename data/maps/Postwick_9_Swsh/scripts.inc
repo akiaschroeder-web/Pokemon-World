@@ -21,7 +21,7 @@ Swsh_EventScript_882624C::
 	clearflag FLAG_SWSH_0918
 	release
 	setflag FLAG_SWSH_TRAINER_557
-	setvar VAR_SWSH_6A02, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	applymovement 2, Swsh_Movement_8A5EB52
 	waitmovement 0
 	applymovement 255, Swsh_Movement_8A5EB55

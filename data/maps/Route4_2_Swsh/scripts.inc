@@ -48,7 +48,7 @@ Swsh_EventScript_816F7A2::
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_816F895
 	textcolor 3
-	setvar VAR_TEMP_1, 129
+	setvar VAR_TEMP_1, SPECIES_MAGIKARP
 	givemon SPECIES_MAGIKARP, 5, ITEM_NONE
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_816F7F6

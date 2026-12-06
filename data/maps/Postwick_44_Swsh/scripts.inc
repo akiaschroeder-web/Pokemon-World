@@ -6,7 +6,7 @@ Postwick_44_Swsh_MapScripts::
 Swsh_EventScript_876BA41::
 	drawbox
 	bufferdecorationname 114, 31409
-	checkcoins VAR_SWSH_007E
+	checkcoins VAR_SWSH_NOT_A_VAR
 	nop
 	nop
 	nop
@@ -25,7 +25,7 @@ Swsh_EventScript_876BA41::
 	nop
 	nop
 	bufferdecorationname 118, 30392
-	checkcoins VAR_SWSH_B47A
+	checkcoins VAR_SWSH_NOT_A_VAR
 	giveegg SPECIES_NONE
 	nop
 	nop

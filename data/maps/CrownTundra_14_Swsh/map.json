@@ -2,7 +2,7 @@
   "id": "MAP_CROWN_TUNDRA_14_SWSH",
   "name": "CrownTundra_14_Swsh",
   "layout": "LAYOUT_CROWN_TUNDRA_14_SWSH",
-  "music": "MUS_RG_UNION_ROOM",
+  "music": "MUS_SWSH_UNION_ROOM",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_CROWN_TUNDRA_SWSH",
   "requires_flash": false,

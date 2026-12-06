@@ -2,7 +2,7 @@
   "id": "MAP_POSTWICK_31_SWSH",
   "name": "Postwick_31_Swsh",
   "layout": "LAYOUT_POSTWICK_31_SWSH",
-  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "music": "MUS_SWSH_VIRIDIAN_FOREST",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_POSTWICK_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BRENDAN_NORMAL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_RS_BRENDAN",
       "x": 2,
       "y": 2,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MACHOP",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MACHOP",
       "x": 3,
       "y": 2,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LORELEI",
       "x": 4,
       "y": 2,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SUICUNE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SUICUNE",
       "x": 17,
       "y": 6,
       "elevation": 0,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_RAIKOU",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_RAIKOU",
       "x": 15,
       "y": 6,
       "elevation": 0,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ITEM_BALL",
       "x": 16,
       "y": 8,
       "elevation": 0,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLUE",
       "x": 18,
       "y": 11,
       "elevation": 0,
@@ -144,7 +144,7 @@
       "x": 17,
       "y": 31,
       "elevation": 3,
-      "var": "VAR_SWSH_701E",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8A05076"
     },
@@ -153,7 +153,7 @@
       "x": 15,
       "y": 31,
       "elevation": 3,
-      "var": "VAR_SWSH_701E",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8A05094"
     },
@@ -162,7 +162,7 @@
       "x": 16,
       "y": 31,
       "elevation": 3,
-      "var": "VAR_SWSH_701E",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8A05069"
     }

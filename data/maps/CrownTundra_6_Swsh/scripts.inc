@@ -5,7 +5,7 @@ CrownTundra_6_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_896F5E5::
-	setvar VAR_SWSH_5B0F, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	applymovement 255, Swsh_Movement_8948C87
 	waitmovement 0
 	warp MAP_CROWN_TUNDRA_SWSH, 255, 7, 8

@@ -29,7 +29,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BRENDAN_NORMAL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_RS_BRENDAN",
       "x": 60,
       "y": 22,
       "elevation": 0,
@@ -43,7 +43,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CELIO",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CELIO",
       "x": 60,
       "y": 21,
       "elevation": 0,
@@ -57,7 +57,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MR_FUJI",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_MR_FUJI",
       "x": 61,
       "y": 21,
       "elevation": 0,
@@ -71,7 +71,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_YOUNGSTER",
       "x": 44,
       "y": 23,
       "elevation": 3,
@@ -85,7 +85,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPEAROW",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SPEAROW",
       "x": 44,
       "y": 24,
       "elevation": 0,
@@ -99,7 +99,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_YOUNGSTER",
       "x": 44,
       "y": 26,
       "elevation": 3,
@@ -113,7 +113,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CUBONE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_CUBONE",
       "x": 44,
       "y": 25,
       "elevation": 0,
@@ -127,7 +127,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_PROF_OAK",
       "x": 38,
       "y": 22,
       "elevation": 0,
@@ -141,7 +141,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLAINE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLAINE",
       "x": 33,
       "y": 22,
       "elevation": 0,
@@ -155,7 +155,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ROCKET_F",
       "x": 90,
       "y": 21,
       "elevation": 0,
@@ -169,7 +169,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPEAROW",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SPEAROW",
       "x": 90,
       "y": 22,
       "elevation": 0,
@@ -183,7 +183,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_ROCKET_M",
       "x": 90,
       "y": 23,
       "elevation": 0,
@@ -197,7 +197,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LASS",
       "x": 67,
       "y": 27,
       "elevation": 0,
@@ -211,7 +211,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_YOUNGSTER",
       "x": 29,
       "y": 23,
       "elevation": 0,
@@ -225,7 +225,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LASS",
       "x": 68,
       "y": 32,
       "elevation": 0,
@@ -239,7 +239,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_WOMAN_1",
       "x": 52,
       "y": 29,
       "elevation": 0,
@@ -267,7 +267,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_WOMAN_2",
       "x": 82,
       "y": 12,
       "elevation": 0,
@@ -281,7 +281,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_TEACHY_TV_HOST",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_TEACHY_TV_HOST",
       "x": 77,
       "y": 24,
       "elevation": 0,
@@ -295,7 +295,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BILL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BILL",
       "x": 42,
       "y": 6,
       "elevation": 0,
@@ -309,7 +309,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LORELEI",
       "x": 41,
       "y": 5,
       "elevation": 0,
@@ -323,7 +323,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BLUE",
       "x": 42,
       "y": 3,
       "elevation": 0,
@@ -337,7 +337,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_PROF_OAK",
       "x": 42,
       "y": 5,
       "elevation": 0,
@@ -351,7 +351,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BILL",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BILL",
       "x": 37,
       "y": 8,
       "elevation": 0,
@@ -365,7 +365,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_LORELEI",
       "x": 38,
       "y": 8,
       "elevation": 0,
@@ -526,7 +526,7 @@
       "x": 61,
       "y": 26,
       "elevation": 3,
-      "var": "VAR_SWSH_601A",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_89226EC"
     },
@@ -535,7 +535,7 @@
       "x": 60,
       "y": 26,
       "elevation": 3,
-      "var": "VAR_SWSH_601A",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8911C32"
     },
@@ -544,7 +544,7 @@
       "x": 62,
       "y": 26,
       "elevation": 3,
-      "var": "VAR_SWSH_601A",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8911D72"
     },
@@ -553,7 +553,7 @@
       "x": 38,
       "y": 23,
       "elevation": 3,
-      "var": "VAR_SWSH_603B",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_89227BD"
     },
@@ -562,7 +562,7 @@
       "x": 33,
       "y": 24,
       "elevation": 3,
-      "var": "VAR_SWSH_603C",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8902BF1"
     },
@@ -571,7 +571,7 @@
       "x": 33,
       "y": 23,
       "elevation": 3,
-      "var": "VAR_SWSH_603C",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8902BDA"
     },
@@ -580,7 +580,7 @@
       "x": 61,
       "y": 26,
       "elevation": 3,
-      "var": "VAR_SWSH_6050",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8C30C2A"
     },
@@ -589,7 +589,7 @@
       "x": 62,
       "y": 26,
       "elevation": 3,
-      "var": "VAR_SWSH_6050",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8C30C82"
     },
@@ -598,7 +598,7 @@
       "x": 60,
       "y": 26,
       "elevation": 3,
-      "var": "VAR_SWSH_6050",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8C30C64"
     },
@@ -607,7 +607,7 @@
       "x": 38,
       "y": 24,
       "elevation": 3,
-      "var": "VAR_SWSH_603B",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8CFFE5D"
     },
@@ -616,7 +616,7 @@
       "x": 61,
       "y": 17,
       "elevation": 0,
-      "var": "VAR_SWSH_601B",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8A13707"
     },
@@ -625,7 +625,7 @@
       "x": 60,
       "y": 17,
       "elevation": 3,
-      "var": "VAR_SWSH_601B",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8A136E1"
     },
@@ -634,7 +634,7 @@
       "x": 62,
       "y": 17,
       "elevation": 3,
-      "var": "VAR_SWSH_601B",
+      "var": "VAR_SWSH_NOT_A_VAR",
       "var_value": "0",
       "script": "Swsh_EventScript_8A13722"
     }

@@ -610,5 +610,7 @@
 #include "constants/songs_hns.h"
 // Pokémon World: then Pokémon Black's (Unova), after Heart & Soul's
 #include "constants/songs_bw.h"
+// Pokémon World: then Galar's (Sword and Shield Ultimate Plus), after Pokémon Black's
+#include "constants/songs_swsh.h"
 
 #endif  // GUARD_CONSTANTS_SONGS_H

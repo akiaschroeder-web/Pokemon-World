@@ -23,7 +23,7 @@ Swsh_EventScript_816EC00::
 	checkflag FLAG_SWSH_0278
 	goto_if 1, Swsh_EventScript_816EC3C
 	showmonpic SPECIES_HITMONLEE, 10, 3
-	setvar VAR_TEMP_1, 106
+	setvar VAR_TEMP_1, SPECIES_HITMONLEE
 	applymovement 5, Swsh_Movement_81A75E9
 	waitmovement 0
 	textcolor 0
@@ -46,7 +46,7 @@ Swsh_EventScript_816EC46::
 	checkflag FLAG_SWSH_0278
 	goto_if 1, Swsh_EventScript_816EC3C
 	showmonpic SPECIES_HITMONCHAN, 10, 3
-	setvar VAR_TEMP_1, 107
+	setvar VAR_TEMP_1, SPECIES_HITMONCHAN
 	applymovement 5, Swsh_Movement_81A75E9
 	waitmovement 0
 	textcolor 0

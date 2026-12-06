@@ -262,6 +262,13 @@ bool8 ArePlayerFieldControlsLocked(void)
 // The ScriptContext_* functions work with the primary script context,
 // which yields control back to native code should the script make a wait call.
 
+// Pokémon World: what "loadword 0, ..." last put in the global script context (a FireRed/CFRU
+// special's text argument, like gLoadPointer in FireRed)
+u32 ScriptContext_GetLoadedWord(void)
+{
+    return sGlobalScriptContext.data[0];
+}
+
 // Checks if the global script context is able to be run right now.
 bool8 ScriptContext_IsEnabled(void)
 {

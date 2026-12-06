@@ -9,8 +9,8 @@ StowOnSide_21_Swsh_MapScripts::
 StowOnSide_21_Swsh_MapScripts_4:
 	map_script_2 VAR_SWSH_405E, 1, Swsh_EventScript_816811D
 	map_script_2 VAR_SWSH_405E, 1, Swsh_EventScript_816811D
-	map_script_2 VAR_SWSH_D278, 2161, Swsh_EventScript_82AC040
-	map_script_2 VAR_SWSH_4BB4, 2093, Swsh_EventScript_82D4C74
+	map_script_2 VAR_SWSH_NOT_A_VAR, 2161, Swsh_EventScript_82AC040
+	map_script_2 VAR_SWSH_NOT_A_VAR, 2093, Swsh_EventScript_82D4C74
 	.2byte 0
 
 Swsh_EventScript_885F840::

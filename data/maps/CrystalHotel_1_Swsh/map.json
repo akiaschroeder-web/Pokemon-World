@@ -2,7 +2,7 @@
   "id": "MAP_CRYSTAL_HOTEL_1_SWSH",
   "name": "CrystalHotel_1_Swsh",
   "layout": "LAYOUT_CRYSTAL_HOTEL_1_SWSH",
-  "music": "MUS_RG_SS_ANNE",
+  "music": "MUS_SWSH_SS_ANNE",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_CRYSTAL_HOTEL_SWSH",
   "requires_flash": false,

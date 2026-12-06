@@ -11,7 +11,7 @@ Swsh_EventScript_887321C::
 	loadword 0, Swsh_Text_8873299
 	callstd 6
 	release
-	setvar VAR_SWSH_6A0A, 1
+	setvar VAR_SWSH_NOT_A_VAR, 1
 	loadword 0, Swsh_Text_88732E1
 	callstd 6
 	release
@@ -156,7 +156,7 @@ Swsh_EventScript_8A1491D::
 Swsh_EventScript_8A97155::
 	checkflag FLAG_SWSH_0303
 	call_if 1, Swsh_EventScript_8A1491D
-	compare_var_to_value VAR_SWSH_6A0A, 0
+	compare_var_to_value VAR_SWSH_NOT_A_VAR, 0
 	call_if 1, Swsh_EventScript_8A9716A
 	end
 Swsh_EventScript_8A9716A::

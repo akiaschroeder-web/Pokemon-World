@@ -2,7 +2,7 @@
   "id": "MAP_COURAGEOUS_CAVERN_1_SWSH",
   "name": "CourageousCavern_1_Swsh",
   "layout": "LAYOUT_COURAGEOUS_CAVERN_1_SWSH",
-  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "music": "MUS_SWSH_VIRIDIAN_FOREST",
   "region": "REGION_GALAR",
   "region_map_section": "MAPSEC_COURAGEOUS_CAVERN_SWSH",
   "requires_flash": false,
@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_HIKER",
       "x": 4,
       "y": 4,
       "elevation": 3,

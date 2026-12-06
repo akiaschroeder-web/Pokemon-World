@@ -41,27 +41,27 @@ Swsh_EventScript_816CC10::
 	release
 	end
 Swsh_EventScript_816CC15::
-	setvar VAR_TEMP_1, 63
+	setvar VAR_TEMP_1, SPECIES_ABRA
 	setvar VAR_TEMP_2, 180
 	goto Swsh_EventScript_816CC65
 
 Swsh_EventScript_816CC25::
-	setvar VAR_TEMP_1, 35
+	setvar VAR_TEMP_1, SPECIES_CLEFAIRY
 	setvar VAR_TEMP_2, 500
 	goto Swsh_EventScript_816CC65
 
 Swsh_EventScript_816CC35::
-	setvar VAR_TEMP_1, 147
+	setvar VAR_TEMP_1, SPECIES_DRATINI
 	setvar VAR_TEMP_2, 2800
 	goto Swsh_EventScript_816CC65
 
 Swsh_EventScript_816CC45::
-	setvar VAR_TEMP_1, 123
+	setvar VAR_TEMP_1, SPECIES_SCYTHER
 	setvar VAR_TEMP_2, 5500
 	goto Swsh_EventScript_816CC65
 
 Swsh_EventScript_816CC55::
-	setvar VAR_TEMP_1, 137
+	setvar VAR_TEMP_1, SPECIES_PORYGON
 	setvar VAR_TEMP_2, 9999
 	goto Swsh_EventScript_816CC65
 

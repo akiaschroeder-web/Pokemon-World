@@ -504,170 +504,218 @@
 #define FLAG_SWSH_1120                     (JOHTO_FLAGS_START+0x260+0x1EB)          // hack 0x1120
 #define FLAG_SWSH_TRAINER_162              (GALAR_TRAINER_FLAGS_A+99)               // hack 0x05A2: trainer 162's flag
 #define FLAG_SWSH_0CCB                     (JOHTO_FLAGS_START+0x260+0x1EC)          // hack 0x0CCB
-#define FLAG_SWSH_0919                     (JOHTO_FLAGS_START+0x260+0x1ED)          // hack 0x0919
-#define FLAG_SWSH_091A                     (JOHTO_FLAGS_START+0x260+0x1EE)          // hack 0x091A
-#define FLAG_SWSH_0225                     (JOHTO_FLAGS_START+0x260+0x1EF)          // hack 0x0225 (FireRed's FLAG_0x225)
-#define FLAG_SWSH_03E3                     (JOHTO_FLAGS_START+0x260+0x1F0)          // hack 0x03E3 (FireRed's FLAG_MYSTERY_GIFT_11)
-#define FLAG_SWSH_0AE6                     (JOHTO_FLAGS_START+0x260+0x1F1)          // hack 0x0AE6
-#define FLAG_SWSH_0AE7                     (JOHTO_FLAGS_START+0x260+0x1F2)          // hack 0x0AE7
-#define FLAG_SWSH_0316                     (JOHTO_FLAGS_START+0x260+0x1F3)          // hack 0x0316 (FireRed's FLAG_0x316)
-#define FLAG_SWSH_04AF                     (JOHTO_FLAGS_START+0x260+0x1F4)          // hack 0x04AF (FireRed's FLAG_UNUSED_0x4AF)
-#define FLAG_SWSH_5566                     (JOHTO_FLAGS_START+0x260+0x1F5)          // hack 0x5566
-#define FLAG_SWSH_1289                     (JOHTO_FLAGS_START+0x260+0x1F6)          // hack 0x1289
-#define FLAG_SWSH_1299                     (JOHTO_FLAGS_START+0x260+0x1F7)          // hack 0x1299
-#define FLAG_SWSH_0204                     (JOHTO_FLAGS_START+0x260+0x1F8)          // hack 0x0204 (FireRed's FLAG_0x204)
-#define FLAG_SWSH_0164                     (JOHTO_FLAGS_START+0x260+0x1F9)          // hack 0x0164 (FireRed's FLAG_HIDE_SSANNE_1F_ROOM2_TM31)
-#define FLAG_SWSH_0203                     (JOHTO_FLAGS_START+0x260+0x1FA)          // hack 0x0203 (FireRed's FLAG_0x203)
-#define FLAG_SWSH_40A8                     (JOHTO_FLAGS_START+0x260+0x1FB)          // hack 0x40A8
-#define FLAG_SWSH_0802                     (JOHTO_FLAGS_START+0x260+0x1FC)          // hack 0x0802
-#define FLAG_SWSH_0BAE                     (JOHTO_FLAGS_START+0x260+0x1FD)          // hack 0x0BAE
-#define FLAG_SWSH_0317                     (JOHTO_FLAGS_START+0x260+0x1FE)          // hack 0x0317 (FireRed's FLAG_0x317)
-#define FLAG_SWSH_0207                     (JOHTO_FLAGS_START+0x260+0x1FF)          // hack 0x0207 (FireRed's FLAG_0x207)
-#define FLAG_SWSH_0C00                     (JOHTO_FLAGS_START+0x260+0x200)          // hack 0x0C00
-#define FLAG_SWSH_3857                     (JOHTO_FLAGS_START+0x260+0x201)          // hack 0x3857
-#define FLAG_SWSH_0319                     (JOHTO_FLAGS_START+0x260+0x202)          // hack 0x0319 (FireRed's FLAG_0x319)
-#define FLAG_SWSH_0263                     (JOHTO_FLAGS_START+0x260+0x203)          // hack 0x0263 (FireRed's FLAG_GOT_EEVEE)
-#define FLAG_SWSH_0326                     (JOHTO_FLAGS_START+0x260+0x204)          // hack 0x0326 (FireRed's FLAG_0x326)
-#define FLAG_SWSH_090D                     (JOHTO_FLAGS_START+0x260+0x205)          // hack 0x090D
-#define FLAG_SWSH_0218                     (JOHTO_FLAGS_START+0x260+0x206)          // hack 0x0218 (FireRed's FLAG_0x218)
+#define FLAG_SWSH_DAILY_50D2               (JOHTO_FLAGS_START+0x260+0x1ED)          // hack vars 0x50D2/0x50D3: a daily event
+#define FLAG_SWSH_0919                     (JOHTO_FLAGS_START+0x260+0x1EE)          // hack 0x0919
+#define FLAG_SWSH_091A                     (JOHTO_FLAGS_START+0x260+0x1EF)          // hack 0x091A
+#define FLAG_SWSH_0225                     (JOHTO_FLAGS_START+0x260+0x1F0)          // hack 0x0225 (FireRed's FLAG_0x225)
+#define FLAG_SWSH_DAILY_50D4               (JOHTO_FLAGS_START+0x260+0x1F1)          // hack vars 0x50D4/0x50D5: a daily event
+#define FLAG_SWSH_DAILY_50D6               (JOHTO_FLAGS_START+0x260+0x1F2)          // hack vars 0x50D6/0x50D7: a daily event
+#define FLAG_SWSH_DAILY_50D8               (JOHTO_FLAGS_START+0x260+0x1F3)          // hack vars 0x50D8/0x50D9: a daily event
+#define FLAG_SWSH_DAILY_50DA               (JOHTO_FLAGS_START+0x260+0x1F4)          // hack vars 0x50DA/0x50DB: a daily event
+#define FLAG_SWSH_DAILY_50DE               (JOHTO_FLAGS_START+0x260+0x1F5)          // hack vars 0x50DE/0x50DF: a daily event
+#define FLAG_SWSH_03E3                     (JOHTO_FLAGS_START+0x260+0x1F6)          // hack 0x03E3 (FireRed's FLAG_MYSTERY_GIFT_11)
+#define FLAG_SWSH_0AE6                     (JOHTO_FLAGS_START+0x260+0x1F7)          // hack 0x0AE6
+#define FLAG_SWSH_0AE7                     (JOHTO_FLAGS_START+0x260+0x1F8)          // hack 0x0AE7
+#define FLAG_SWSH_0316                     (JOHTO_FLAGS_START+0x260+0x1F9)          // hack 0x0316 (FireRed's FLAG_0x316)
+#define FLAG_SWSH_DAILY_50E2               (JOHTO_FLAGS_START+0x260+0x1FA)          // hack vars 0x50E2/0x50E3: a daily event
+#define FLAG_SWSH_04AF                     (JOHTO_FLAGS_START+0x260+0x1FB)          // hack 0x04AF (FireRed's FLAG_UNUSED_0x4AF)
+#define FLAG_SWSH_DAILY_50DC               (JOHTO_FLAGS_START+0x260+0x1FC)          // hack vars 0x50DC/0x50DD: a daily event
+#define FLAG_SWSH_DAILY_50E4               (JOHTO_FLAGS_START+0x260+0x1FD)          // hack vars 0x50E4/0x50E5: a daily event
+#define FLAG_SWSH_DAILY_50E6               (JOHTO_FLAGS_START+0x260+0x1FE)          // hack vars 0x50E6/0x50E7: a daily event
+#define FLAG_SWSH_DAILY_50E8               (JOHTO_FLAGS_START+0x260+0x1FF)          // hack vars 0x50E8/0x50E9: a daily event
+#define FLAG_SWSH_DAILY_50EA               (JOHTO_FLAGS_START+0x260+0x200)          // hack vars 0x50EA/0x50EB: a daily event
+#define FLAG_SWSH_DAILY_50EC               (JOHTO_FLAGS_START+0x260+0x201)          // hack vars 0x50EC/0x50ED: a daily event
+#define FLAG_SWSH_5566                     (JOHTO_FLAGS_START+0x260+0x202)          // hack 0x5566
+#define FLAG_SWSH_1289                     (JOHTO_FLAGS_START+0x260+0x203)          // hack 0x1289
+#define FLAG_SWSH_1299                     (JOHTO_FLAGS_START+0x260+0x204)          // hack 0x1299
+#define FLAG_SWSH_0204                     (JOHTO_FLAGS_START+0x260+0x205)          // hack 0x0204 (FireRed's FLAG_0x204)
+#define FLAG_SWSH_0164                     (JOHTO_FLAGS_START+0x260+0x206)          // hack 0x0164 (FireRed's FLAG_HIDE_SSANNE_1F_ROOM2_TM31)
+#define FLAG_SWSH_0203                     (JOHTO_FLAGS_START+0x260+0x207)          // hack 0x0203 (FireRed's FLAG_0x203)
+#define FLAG_SWSH_DAILY_50EE               (JOHTO_FLAGS_START+0x260+0x208)          // hack vars 0x50EE/0x50EF: a daily event
+#define FLAG_SWSH_DAILY_50F0               (JOHTO_FLAGS_START+0x260+0x209)          // hack vars 0x50F0/0x50F1: a daily event
+#define FLAG_SWSH_40A8                     (JOHTO_FLAGS_START+0x260+0x20A)          // hack 0x40A8
+#define FLAG_SWSH_0802                     (JOHTO_FLAGS_START+0x260+0x20B)          // hack 0x0802
+#define FLAG_SWSH_0BAE                     (JOHTO_FLAGS_START+0x260+0x20C)          // hack 0x0BAE
+#define FLAG_SWSH_0317                     (JOHTO_FLAGS_START+0x260+0x20D)          // hack 0x0317 (FireRed's FLAG_0x317)
+#define FLAG_SWSH_0207                     (JOHTO_FLAGS_START+0x260+0x20E)          // hack 0x0207 (FireRed's FLAG_0x207)
+#define FLAG_SWSH_0C00                     (JOHTO_FLAGS_START+0x260+0x20F)          // hack 0x0C00
+#define FLAG_SWSH_3857                     (JOHTO_FLAGS_START+0x260+0x210)          // hack 0x3857
+#define FLAG_SWSH_0319                     (JOHTO_FLAGS_START+0x260+0x211)          // hack 0x0319 (FireRed's FLAG_0x319)
+#define FLAG_SWSH_0263                     (JOHTO_FLAGS_START+0x260+0x212)          // hack 0x0263 (FireRed's FLAG_GOT_EEVEE)
+#define FLAG_SWSH_0326                     (JOHTO_FLAGS_START+0x260+0x213)          // hack 0x0326 (FireRed's FLAG_0x326)
+#define FLAG_SWSH_090D                     (JOHTO_FLAGS_START+0x260+0x214)          // hack 0x090D
+#define FLAG_SWSH_0218                     (JOHTO_FLAGS_START+0x260+0x215)          // hack 0x0218 (FireRed's FLAG_0x218)
 #define FLAG_SWSH_TRAINER_577              (GALAR_TRAINER_FLAGS_A+454)              // hack 0x0741: trainer 577's flag
 #define FLAG_SWSH_TRAINER_556              (GALAR_TRAINER_FLAGS_A+436)              // hack 0x072C: trainer 556's flag
-#define FLAG_SWSH_022D                     (JOHTO_FLAGS_START+0x260+0x207)          // hack 0x022D (FireRed's FLAG_0x22D)
-#define FLAG_SWSH_0304                     (JOHTO_FLAGS_START+0x260+0x208)          // hack 0x0304 (FireRed's FLAG_0x304)
-#define FLAG_SWSH_0305                     (JOHTO_FLAGS_START+0x260+0x209)          // hack 0x0305 (FireRed's FLAG_0x305)
-#define FLAG_SWSH_0306                     (JOHTO_FLAGS_START+0x260+0x20A)          // hack 0x0306 (FireRed's FLAG_0x306)
-#define FLAG_SWSH_0308                     (JOHTO_FLAGS_START+0x260+0x20B)          // hack 0x0308 (FireRed's FLAG_0x308)
-#define FLAG_SWSH_0307                     (JOHTO_FLAGS_START+0x260+0x20C)          // hack 0x0307 (FireRed's FLAG_0x307)
-#define FLAG_SWSH_0303                     (JOHTO_FLAGS_START+0x260+0x20D)          // hack 0x0303 (FireRed's FLAG_0x303)
-#define FLAG_SWSH_0311                     (JOHTO_FLAGS_START+0x260+0x20E)          // hack 0x0311 (FireRed's FLAG_0x311)
+#define FLAG_SWSH_DAILY_50F2               (JOHTO_FLAGS_START+0x260+0x216)          // hack vars 0x50F2/0x50F3: a daily event
+#define FLAG_SWSH_DAILY_50F4               (JOHTO_FLAGS_START+0x260+0x217)          // hack vars 0x50F4/0x50F5: a daily event
+#define FLAG_SWSH_DAILY_50F6               (JOHTO_FLAGS_START+0x260+0x218)          // hack vars 0x50F6/0x50F7: a daily event
+#define FLAG_SWSH_DAILY_50F8               (JOHTO_FLAGS_START+0x260+0x219)          // hack vars 0x50F8/0x50F9: a daily event
+#define FLAG_SWSH_DAILY_50FA               (JOHTO_FLAGS_START+0x260+0x21A)          // hack vars 0x50FA/0x50FB: a daily event
+#define FLAG_SWSH_DAILY_50FC               (JOHTO_FLAGS_START+0x260+0x21B)          // hack vars 0x50FC/0x50FD: a daily event
+#define FLAG_SWSH_DAILY_5010               (JOHTO_FLAGS_START+0x260+0x21C)          // hack vars 0x5010/0x5011: a daily event
+#define FLAG_SWSH_DAILY_5012               (JOHTO_FLAGS_START+0x260+0x21D)          // hack vars 0x5012/0x5013: a daily event
+#define FLAG_SWSH_DAILY_5014               (JOHTO_FLAGS_START+0x260+0x21E)          // hack vars 0x5014/0x5015: a daily event
+#define FLAG_SWSH_DAILY_5016               (JOHTO_FLAGS_START+0x260+0x21F)          // hack vars 0x5016/0x5017: a daily event
+#define FLAG_SWSH_DAILY_5018               (JOHTO_FLAGS_START+0x260+0x220)          // hack vars 0x5018/0x5019: a daily event
+#define FLAG_SWSH_DAILY_5024               (JOHTO_FLAGS_START+0x260+0x221)          // hack vars 0x5024/0x5025: a daily event
+#define FLAG_SWSH_DAILY_5028               (JOHTO_FLAGS_START+0x260+0x222)          // hack vars 0x5028/0x5029: a daily event
+#define FLAG_SWSH_DAILY_502A               (JOHTO_FLAGS_START+0x260+0x223)          // hack vars 0x502A/0x502B: a daily event
+#define FLAG_SWSH_DAILY_502C               (JOHTO_FLAGS_START+0x260+0x224)          // hack vars 0x502C/0x502D: a daily event
+#define FLAG_SWSH_DAILY_502E               (JOHTO_FLAGS_START+0x260+0x225)          // hack vars 0x502E/0x502F: a daily event
+#define FLAG_SWSH_DAILY_5030               (JOHTO_FLAGS_START+0x260+0x226)          // hack vars 0x5030/0x5031: a daily event
+#define FLAG_SWSH_DAILY_5032               (JOHTO_FLAGS_START+0x260+0x227)          // hack vars 0x5032/0x5033: a daily event
+#define FLAG_SWSH_DAILY_5036               (JOHTO_FLAGS_START+0x260+0x228)          // hack vars 0x5036/0x5037: a daily event
+#define FLAG_SWSH_DAILY_5038               (JOHTO_FLAGS_START+0x260+0x229)          // hack vars 0x5038/0x5039: a daily event
+#define FLAG_SWSH_DAILY_503A               (JOHTO_FLAGS_START+0x260+0x22A)          // hack vars 0x503A/0x503B: a daily event
+#define FLAG_SWSH_DAILY_503C               (JOHTO_FLAGS_START+0x260+0x22B)          // hack vars 0x503C/0x503D: a daily event
+#define FLAG_SWSH_DAILY_503E               (JOHTO_FLAGS_START+0x260+0x22C)          // hack vars 0x503E/0x503F: a daily event
+#define FLAG_SWSH_DAILY_5040               (JOHTO_FLAGS_START+0x260+0x22D)          // hack vars 0x5040/0x5041: a daily event
+#define FLAG_SWSH_DAILY_5042               (JOHTO_FLAGS_START+0x260+0x22E)          // hack vars 0x5042/0x5043: a daily event
+#define FLAG_SWSH_DAILY_5044               (JOHTO_FLAGS_START+0x260+0x22F)          // hack vars 0x5044/0x5045: a daily event
+#define FLAG_SWSH_DAILY_5046               (JOHTO_FLAGS_START+0x260+0x230)          // hack vars 0x5046/0x5047: a daily event
+#define FLAG_SWSH_DAILY_5048               (JOHTO_FLAGS_START+0x260+0x231)          // hack vars 0x5048/0x5049: a daily event
+#define FLAG_SWSH_DAILY_504A               (JOHTO_FLAGS_START+0x260+0x232)          // hack vars 0x504A/0x504B: a daily event
+#define FLAG_SWSH_DAILY_504C               (JOHTO_FLAGS_START+0x260+0x233)          // hack vars 0x504C/0x504D: a daily event
+#define FLAG_SWSH_DAILY_5050               (JOHTO_FLAGS_START+0x260+0x234)          // hack vars 0x5050/0x5051: a daily event
+#define FLAG_SWSH_DAILY_5052               (JOHTO_FLAGS_START+0x260+0x235)          // hack vars 0x5052/0x5053: a daily event
+#define FLAG_SWSH_022D                     (JOHTO_FLAGS_START+0x260+0x236)          // hack 0x022D (FireRed's FLAG_0x22D)
+#define FLAG_SWSH_0304                     (JOHTO_FLAGS_START+0x260+0x237)          // hack 0x0304 (FireRed's FLAG_0x304)
+#define FLAG_SWSH_0305                     (JOHTO_FLAGS_START+0x260+0x238)          // hack 0x0305 (FireRed's FLAG_0x305)
+#define FLAG_SWSH_0306                     (JOHTO_FLAGS_START+0x260+0x239)          // hack 0x0306 (FireRed's FLAG_0x306)
+#define FLAG_SWSH_0308                     (JOHTO_FLAGS_START+0x260+0x23A)          // hack 0x0308 (FireRed's FLAG_0x308)
+#define FLAG_SWSH_0307                     (JOHTO_FLAGS_START+0x260+0x23B)          // hack 0x0307 (FireRed's FLAG_0x307)
+#define FLAG_SWSH_0303                     (JOHTO_FLAGS_START+0x260+0x23C)          // hack 0x0303 (FireRed's FLAG_0x303)
+#define FLAG_SWSH_0311                     (JOHTO_FLAGS_START+0x260+0x23D)          // hack 0x0311 (FireRed's FLAG_0x311)
 #define FLAG_SWSH_TRAINER_521              (GALAR_TRAINER_FLAGS_A+407)              // hack 0x0709: trainer 521's flag
 #define FLAG_SWSH_TRAINER_526              (GALAR_TRAINER_FLAGS_A+411)              // hack 0x070E: trainer 526's flag
 #define FLAG_SWSH_TRAINER_527              (GALAR_TRAINER_FLAGS_A+412)              // hack 0x070F: trainer 527's flag
 #define FLAG_SWSH_TRAINER_525              (GALAR_TRAINER_FLAGS_A+410)              // hack 0x070D: trainer 525's flag
-#define FLAG_SWSH_090F                     (JOHTO_FLAGS_START+0x260+0x20F)          // hack 0x090F
-#define FLAG_SWSH_0AC4                     (JOHTO_FLAGS_START+0x260+0x210)          // hack 0x0AC4
-#define FLAG_SWSH_0AC6                     (JOHTO_FLAGS_START+0x260+0x211)          // hack 0x0AC6
-#define FLAG_SWSH_0AC5                     (JOHTO_FLAGS_START+0x260+0x212)          // hack 0x0AC5
-#define FLAG_SWSH_0205                     (JOHTO_FLAGS_START+0x260+0x213)          // hack 0x0205 (FireRed's FLAG_0x205)
-#define FLAG_SWSH_0419                     (JOHTO_FLAGS_START+0x260+0x214)          // hack 0x0419 (FireRed's FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY)
-#define FLAG_SWSH_0416                     (JOHTO_FLAGS_START+0x260+0x215)          // hack 0x0416 (FireRed's FLAG_HIDDEN_ITEM_UNUSED_0x2E)
-#define FLAG_SWSH_0417                     (JOHTO_FLAGS_START+0x260+0x216)          // hack 0x0417 (FireRed's FLAG_HIDDEN_ITEM_CELADON_CITY_PP_UP)
+#define FLAG_SWSH_090F                     (JOHTO_FLAGS_START+0x260+0x23E)          // hack 0x090F
+#define FLAG_SWSH_0AC4                     (JOHTO_FLAGS_START+0x260+0x23F)          // hack 0x0AC4
+#define FLAG_SWSH_0AC6                     (JOHTO_FLAGS_START+0x260+0x240)          // hack 0x0AC6
+#define FLAG_SWSH_0AC5                     (JOHTO_FLAGS_START+0x260+0x241)          // hack 0x0AC5
+#define FLAG_SWSH_0205                     (JOHTO_FLAGS_START+0x260+0x242)          // hack 0x0205 (FireRed's FLAG_0x205)
+#define FLAG_SWSH_0419                     (JOHTO_FLAGS_START+0x260+0x243)          // hack 0x0419 (FireRed's FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY)
+#define FLAG_SWSH_0416                     (JOHTO_FLAGS_START+0x260+0x244)          // hack 0x0416 (FireRed's FLAG_HIDDEN_ITEM_UNUSED_0x2E)
+#define FLAG_SWSH_0417                     (JOHTO_FLAGS_START+0x260+0x245)          // hack 0x0417 (FireRed's FLAG_HIDDEN_ITEM_CELADON_CITY_PP_UP)
 #define FLAG_SWSH_TRAINER_565              (GALAR_TRAINER_FLAGS_A+442)              // hack 0x0735: trainer 565's flag
-#define FLAG_SWSH_10A8                     (JOHTO_FLAGS_START+0x260+0x217)          // hack 0x10A8
-#define FLAG_SWSH_3853                     (JOHTO_FLAGS_START+0x260+0x218)          // hack 0x3853
-#define FLAG_SWSH_0202                     (JOHTO_FLAGS_START+0x260+0x219)          // hack 0x0202 (FireRed's FLAG_0x202)
-#define FLAG_SWSH_0909                     (JOHTO_FLAGS_START+0x260+0x21A)          // hack 0x0909
-#define FLAG_SWSH_0908                     (JOHTO_FLAGS_START+0x260+0x21B)          // hack 0x0908
+#define FLAG_SWSH_DAILY_50E0               (JOHTO_FLAGS_START+0x260+0x246)          // hack vars 0x50E0/0x50E1: a daily event
+#define FLAG_SWSH_10A8                     (JOHTO_FLAGS_START+0x260+0x247)          // hack 0x10A8
+#define FLAG_SWSH_3853                     (JOHTO_FLAGS_START+0x260+0x248)          // hack 0x3853
+#define FLAG_SWSH_0202                     (JOHTO_FLAGS_START+0x260+0x249)          // hack 0x0202 (FireRed's FLAG_0x202)
+#define FLAG_SWSH_0909                     (JOHTO_FLAGS_START+0x260+0x24A)          // hack 0x0909
+#define FLAG_SWSH_0908                     (JOHTO_FLAGS_START+0x260+0x24B)          // hack 0x0908
 #define FLAG_SWSH_TRAINER_244              (GALAR_TRAINER_FLAGS_A+169)              // hack 0x05F4: trainer 244's flag
-#define FLAG_SWSH_0AE3                     (JOHTO_FLAGS_START+0x260+0x21C)          // hack 0x0AE3
-#define FLAG_SWSH_0AE9                     (JOHTO_FLAGS_START+0x260+0x21D)          // hack 0x0AE9
-#define FLAG_SWSH_0AEA                     (JOHTO_FLAGS_START+0x260+0x21E)          // hack 0x0AEA
-#define FLAG_SWSH_15EB                     (JOHTO_FLAGS_START+0x260+0x21F)          // hack 0x15EB
-#define FLAG_SWSH_15EC                     (JOHTO_FLAGS_START+0x260+0x220)          // hack 0x15EC
-#define FLAG_SWSH_0AF0                     (JOHTO_FLAGS_START+0x260+0x221)          // hack 0x0AF0
-#define FLAG_SWSH_0AE8                     (JOHTO_FLAGS_START+0x260+0x222)          // hack 0x0AE8
-#define FLAG_SWSH_0FAB                     (JOHTO_FLAGS_START+0x260+0x223)          // hack 0x0FAB
-#define FLAG_SWSH_0AE5                     (JOHTO_FLAGS_START+0x260+0x224)          // hack 0x0AE5
-#define FLAG_SWSH_1800                     (JOHTO_FLAGS_START+0x260+0x225)          // hack 0x1800
+#define FLAG_SWSH_0AE3                     (JOHTO_FLAGS_START+0x260+0x24C)          // hack 0x0AE3
+#define FLAG_SWSH_0AE9                     (JOHTO_FLAGS_START+0x260+0x24D)          // hack 0x0AE9
+#define FLAG_SWSH_0AEA                     (JOHTO_FLAGS_START+0x260+0x24E)          // hack 0x0AEA
+#define FLAG_SWSH_15EB                     (JOHTO_FLAGS_START+0x260+0x24F)          // hack 0x15EB
+#define FLAG_SWSH_15EC                     (JOHTO_FLAGS_START+0x260+0x250)          // hack 0x15EC
+#define FLAG_SWSH_0AF0                     (JOHTO_FLAGS_START+0x260+0x251)          // hack 0x0AF0
+#define FLAG_SWSH_0AE8                     (JOHTO_FLAGS_START+0x260+0x252)          // hack 0x0AE8
+#define FLAG_SWSH_0FAB                     (JOHTO_FLAGS_START+0x260+0x253)          // hack 0x0FAB
+#define FLAG_SWSH_0AE5                     (JOHTO_FLAGS_START+0x260+0x254)          // hack 0x0AE5
+#define FLAG_SWSH_1800                     (JOHTO_FLAGS_START+0x260+0x255)          // hack 0x1800
 #define FLAG_SWSH_TRAINER_561              (GALAR_TRAINER_FLAGS_A+438)              // hack 0x0731: trainer 561's flag
 #define FLAG_SWSH_TRAINER_542              (GALAR_TRAINER_FLAGS_A+422)              // hack 0x071E: trainer 542's flag
 #define FLAG_SWSH_TRAINER_543              (GALAR_TRAINER_FLAGS_A+423)              // hack 0x071F: trainer 543's flag
-#define FLAG_SWSH_0AE4                     (JOHTO_FLAGS_START+0x260+0x226)          // hack 0x0AE4
-#define FLAG_SWSH_0AC1                     (JOHTO_FLAGS_START+0x260+0x227)          // hack 0x0AC1
-#define FLAG_SWSH_0A03                     (JOHTO_FLAGS_START+0x260+0x228)          // hack 0x0A03
-#define FLAG_SWSH_15F0                     (JOHTO_FLAGS_START+0x260+0x229)          // hack 0x15F0
-#define FLAG_SWSH_15EF                     (JOHTO_FLAGS_START+0x260+0x22A)          // hack 0x15EF
-#define FLAG_SWSH_15F1                     (JOHTO_FLAGS_START+0x260+0x22B)          // hack 0x15F1
+#define FLAG_SWSH_0AE4                     (JOHTO_FLAGS_START+0x260+0x256)          // hack 0x0AE4
+#define FLAG_SWSH_0AC1                     (JOHTO_FLAGS_START+0x260+0x257)          // hack 0x0AC1
+#define FLAG_SWSH_0A03                     (JOHTO_FLAGS_START+0x260+0x258)          // hack 0x0A03
+#define FLAG_SWSH_15F0                     (JOHTO_FLAGS_START+0x260+0x259)          // hack 0x15F0
+#define FLAG_SWSH_15EF                     (JOHTO_FLAGS_START+0x260+0x25A)          // hack 0x15EF
+#define FLAG_SWSH_15F1                     (JOHTO_FLAGS_START+0x260+0x25B)          // hack 0x15F1
 #define FLAG_SWSH_TRAINER_554              (GALAR_TRAINER_FLAGS_A+434)              // hack 0x072A: trainer 554's flag
-#define FLAG_SWSH_0832                     (JOHTO_FLAGS_START+0x260+0x22C)          // hack 0x0832
+#define FLAG_SWSH_0832                     (JOHTO_FLAGS_START+0x260+0x25C)          // hack 0x0832
 #define FLAG_SWSH_TRAINER_572              (GALAR_TRAINER_FLAGS_A+449)              // hack 0x073C: trainer 572's flag
 #define FLAG_SWSH_TRAINER_513              (GALAR_TRAINER_FLAGS_A+399)              // hack 0x0701: trainer 513's flag
 #define FLAG_SWSH_TRAINER_519              (GALAR_TRAINER_FLAGS_A+405)              // hack 0x0707: trainer 519's flag
 #define FLAG_SWSH_TRAINER_518              (GALAR_TRAINER_FLAGS_A+404)              // hack 0x0706: trainer 518's flag
-#define FLAG_SWSH_2000                     (JOHTO_FLAGS_START+0x260+0x22D)          // hack 0x2000
-#define FLAG_SWSH_2003                     (JOHTO_FLAGS_START+0x260+0x22E)          // hack 0x2003
-#define FLAG_SWSH_0AFF                     (JOHTO_FLAGS_START+0x260+0x22F)          // hack 0x0AFF
-#define FLAG_SWSH_2005                     (JOHTO_FLAGS_START+0x260+0x230)          // hack 0x2005
-#define FLAG_SWSH_022B                     (JOHTO_FLAGS_START+0x260+0x231)          // hack 0x022B (FireRed's FLAG_0x22B)
-#define FLAG_SWSH_04FF                     (JOHTO_FLAGS_START+0x260+0x232)          // hack 0x04FF (FireRed's FLAG_0x4FF)
-#define FLAG_SWSH_0A0C                     (JOHTO_FLAGS_START+0x260+0x233)          // hack 0x0A0C
-#define FLAG_SWSH_0A0E                     (JOHTO_FLAGS_START+0x260+0x234)          // hack 0x0A0E
-#define FLAG_SWSH_0A0F                     (JOHTO_FLAGS_START+0x260+0x235)          // hack 0x0A0F
+#define FLAG_SWSH_2000                     (JOHTO_FLAGS_START+0x260+0x25D)          // hack 0x2000
+#define FLAG_SWSH_2003                     (JOHTO_FLAGS_START+0x260+0x25E)          // hack 0x2003
+#define FLAG_SWSH_0AFF                     (JOHTO_FLAGS_START+0x260+0x25F)          // hack 0x0AFF
+#define FLAG_SWSH_2005                     (JOHTO_FLAGS_START+0x260+0x260)          // hack 0x2005
+#define FLAG_SWSH_022B                     (JOHTO_FLAGS_START+0x260+0x261)          // hack 0x022B (FireRed's FLAG_0x22B)
+#define FLAG_SWSH_04FF                     (JOHTO_FLAGS_START+0x260+0x262)          // hack 0x04FF (FireRed's FLAG_0x4FF)
+#define FLAG_SWSH_0A0C                     (JOHTO_FLAGS_START+0x260+0x263)          // hack 0x0A0C
+#define FLAG_SWSH_0A0E                     (JOHTO_FLAGS_START+0x260+0x264)          // hack 0x0A0E
+#define FLAG_SWSH_0A0F                     (JOHTO_FLAGS_START+0x260+0x265)          // hack 0x0A0F
 #define FLAG_SWSH_TRAINER_257              (GALAR_TRAINER_FLAGS_A+179)              // hack 0x0601: trainer 257's flag
-#define FLAG_SWSH_120B                     (JOHTO_FLAGS_START+0x260+0x236)          // hack 0x120B
+#define FLAG_SWSH_120B                     (JOHTO_FLAGS_START+0x260+0x266)          // hack 0x120B
 #define FLAG_SWSH_TRAINER_258              (GALAR_TRAINER_FLAGS_A+180)              // hack 0x0602: trainer 258's flag
-#define FLAG_SWSH_09CE                     (JOHTO_FLAGS_START+0x260+0x237)          // hack 0x09CE
-#define FLAG_SWSH_0AD7                     (JOHTO_FLAGS_START+0x260+0x238)          // hack 0x0AD7
-#define FLAG_SWSH_0A09                     (JOHTO_FLAGS_START+0x260+0x239)          // hack 0x0A09
-#define FLAG_SWSH_71BC                     (JOHTO_FLAGS_START+0x260+0x23A)          // hack 0x71BC
-#define FLAG_SWSH_1098                     (JOHTO_FLAGS_START+0x260+0x23B)          // hack 0x1098
-#define FLAG_SWSH_109A                     (JOHTO_FLAGS_START+0x260+0x23C)          // hack 0x109A
-#define FLAG_SWSH_109B                     (JOHTO_FLAGS_START+0x260+0x23D)          // hack 0x109B
-#define FLAG_SWSH_082F                     (JOHTO_FLAGS_START+0x260+0x23E)          // hack 0x082F
-#define FLAG_SWSH_091E                     (JOHTO_FLAGS_START+0x260+0x23F)          // hack 0x091E
-#define FLAG_SWSH_0235                     (JOHTO_FLAGS_START+0x260+0x240)          // hack 0x0235 (FireRed's FLAG_GOT_SS_TICKET_DUP)
-#define FLAG_SWSH_0031                     (JOHTO_FLAGS_START+0x260+0x241)          // hack 0x0031 (FireRed's FLAG_HIDE_NUGGET_BRIDGE_ROCKET)
-#define FLAG_SWSH_0206                     (JOHTO_FLAGS_START+0x260+0x242)          // hack 0x0206 (FireRed's FLAG_0x206)
-#define FLAG_SWSH_600A                     (JOHTO_FLAGS_START+0x260+0x243)          // hack 0x600A
-#define FLAG_SWSH_020B                     (JOHTO_FLAGS_START+0x260+0x244)          // hack 0x020B (FireRed's FLAG_0x20B)
-#define FLAG_SWSH_0090                     (JOHTO_FLAGS_START+0x260+0x245)          // hack 0x0090 (FireRed's FLAG_HIDE_DOTTED_HOLE_SCIENTIST)
-#define FLAG_SWSH_10B3                     (JOHTO_FLAGS_START+0x260+0x246)          // hack 0x10B3
-#define FLAG_SWSH_10B8                     (JOHTO_FLAGS_START+0x260+0x247)          // hack 0x10B8
-#define FLAG_SWSH_109C                     (JOHTO_FLAGS_START+0x260+0x248)          // hack 0x109C
-#define FLAG_SWSH_1096                     (JOHTO_FLAGS_START+0x260+0x249)          // hack 0x1096
-#define FLAG_SWSH_1097                     (JOHTO_FLAGS_START+0x260+0x24A)          // hack 0x1097
-#define FLAG_SWSH_10A7                     (JOHTO_FLAGS_START+0x260+0x24B)          // hack 0x10A7
-#define FLAG_SWSH_0024                     (JOHTO_FLAGS_START+0x260+0x24C)          // hack 0x0024 (FireRed's FLAG_0x024)
-#define FLAG_SWSH_10A3                     (JOHTO_FLAGS_START+0x260+0x24D)          // hack 0x10A3
-#define FLAG_SWSH_10A4                     (JOHTO_FLAGS_START+0x260+0x24E)          // hack 0x10A4
-#define FLAG_SWSH_10A5                     (JOHTO_FLAGS_START+0x260+0x24F)          // hack 0x10A5
-#define FLAG_SWSH_10A6                     (JOHTO_FLAGS_START+0x260+0x250)          // hack 0x10A6
-#define FLAG_SWSH_10A9                     (JOHTO_FLAGS_START+0x260+0x251)          // hack 0x10A9
-#define FLAG_SWSH_0899                     (JOHTO_FLAGS_START+0x260+0x252)          // hack 0x0899
-#define FLAG_SWSH_1093                     (JOHTO_FLAGS_START+0x260+0x253)          // hack 0x1093
-#define FLAG_SWSH_109D                     (JOHTO_FLAGS_START+0x260+0x254)          // hack 0x109D
-#define FLAG_SWSH_109E                     (JOHTO_FLAGS_START+0x260+0x255)          // hack 0x109E
-#define FLAG_SWSH_109F                     (JOHTO_FLAGS_START+0x260+0x256)          // hack 0x109F
-#define FLAG_SWSH_10A0                     (JOHTO_FLAGS_START+0x260+0x257)          // hack 0x10A0
-#define FLAG_SWSH_10AA                     (JOHTO_FLAGS_START+0x260+0x258)          // hack 0x10AA
-#define FLAG_SWSH_10A1                     (JOHTO_FLAGS_START+0x260+0x259)          // hack 0x10A1
-#define FLAG_SWSH_10A2                     (JOHTO_FLAGS_START+0x260+0x25A)          // hack 0x10A2
-#define FLAG_SWSH_2B11                     (JOHTO_FLAGS_START+0x260+0x25B)          // hack 0x2B11
-#define FLAG_SWSH_110E                     (JOHTO_FLAGS_START+0x260+0x25C)          // hack 0x110E
-#define FLAG_SWSH_10B0                     (JOHTO_FLAGS_START+0x260+0x25D)          // hack 0x10B0
-#define FLAG_SWSH_10B1                     (JOHTO_FLAGS_START+0x260+0x25E)          // hack 0x10B1
-#define FLAG_SWSH_10AC                     (JOHTO_FLAGS_START+0x260+0x25F)          // hack 0x10AC
-#define FLAG_SWSH_10AD                     (JOHTO_FLAGS_START+0x260+0x260)          // hack 0x10AD
-#define FLAG_SWSH_10AF                     (JOHTO_FLAGS_START+0x260+0x261)          // hack 0x10AF
-#define FLAG_SWSH_10AE                     (JOHTO_FLAGS_START+0x260+0x262)          // hack 0x10AE
-#define FLAG_SWSH_10B2                     (JOHTO_FLAGS_START+0x260+0x263)          // hack 0x10B2
-#define FLAG_SWSH_0093                     (JOHTO_FLAGS_START+0x260+0x264)          // hack 0x0093 (FireRed's FLAG_HIDE_LOST_CAVE_SELPHY)
-#define FLAG_SWSH_0309                     (JOHTO_FLAGS_START+0x260+0x265)          // hack 0x0309 (FireRed's FLAG_0x309)
-#define FLAG_SWSH_2B31                     (JOHTO_FLAGS_START+0x260+0x266)          // hack 0x2B31
-#define FLAG_SWSH_1838                     (JOHTO_FLAGS_START+0x260+0x267)          // hack 0x1838
-#define FLAG_SWSH_0258                     (JOHTO_FLAGS_START+0x260+0x268)          // hack 0x0258 (FireRed's FLAG_BEAT_RIVAL_IN_OAKS_LAB)
-#define FLAG_SWSH_0321                     (JOHTO_FLAGS_START+0x260+0x269)          // hack 0x0321 (FireRed's FLAG_0x321)
-#define FLAG_SWSH_0403                     (JOHTO_FLAGS_START+0x260+0x26A)          // hack 0x0403 (FireRed's FLAG_HIDDEN_ITEM_POWER_PLANT_MAX_ELIXIR)
-#define FLAG_SWSH_0404                     (JOHTO_FLAGS_START+0x260+0x26B)          // hack 0x0404 (FireRed's FLAG_HIDDEN_ITEM_POWER_PLANT_THUNDER_STONE)
-#define FLAG_SWSH_02BC                     (JOHTO_FLAGS_START+0x260+0x26C)          // hack 0x02BC (FireRed's FLAG_FOUGHT_MEWTWO)
-#define FLAG_SWSH_1000                     (JOHTO_FLAGS_START+0x260+0x26D)          // hack 0x1000
-#define FLAG_SWSH_1001                     (JOHTO_FLAGS_START+0x260+0x26E)          // hack 0x1001
-#define FLAG_SWSH_1002                     (JOHTO_FLAGS_START+0x260+0x26F)          // hack 0x1002
-#define FLAG_SWSH_1003                     (JOHTO_FLAGS_START+0x260+0x270)          // hack 0x1003
-#define FLAG_SWSH_1004                     (JOHTO_FLAGS_START+0x260+0x271)          // hack 0x1004
-#define FLAG_SWSH_1005                     (JOHTO_FLAGS_START+0x260+0x272)          // hack 0x1005
-#define FLAG_SWSH_1006                     (JOHTO_FLAGS_START+0x260+0x273)          // hack 0x1006
-#define FLAG_SWSH_1007                     (JOHTO_FLAGS_START+0x260+0x274)          // hack 0x1007
-#define FLAG_SWSH_1008                     (JOHTO_FLAGS_START+0x260+0x275)          // hack 0x1008
-#define FLAG_SWSH_1009                     (JOHTO_FLAGS_START+0x260+0x276)          // hack 0x1009
-#define FLAG_SWSH_1010                     (JOHTO_FLAGS_START+0x260+0x277)          // hack 0x1010
-#define FLAG_SWSH_0210                     (JOHTO_FLAGS_START+0x260+0x278)          // hack 0x0210 (FireRed's FLAG_0x210)
-#define FLAG_SWSH_1100                     (JOHTO_FLAGS_START+0x260+0x279)          // hack 0x1100
-#define FLAG_SWSH_020E                     (JOHTO_FLAGS_START+0x260+0x27A)          // hack 0x020E (FireRed's FLAG_0x20E)
-#define FLAG_SWSH_0240                     (JOHTO_FLAGS_START+0x260+0x27B)          // hack 0x0240 (FireRed's FLAG_GOT_OLD_ROD)
+#define FLAG_SWSH_09CE                     (JOHTO_FLAGS_START+0x260+0x267)          // hack 0x09CE
+#define FLAG_SWSH_0AD7                     (JOHTO_FLAGS_START+0x260+0x268)          // hack 0x0AD7
+#define FLAG_SWSH_0A09                     (JOHTO_FLAGS_START+0x260+0x269)          // hack 0x0A09
+#define FLAG_SWSH_71BC                     (JOHTO_FLAGS_START+0x260+0x26A)          // hack 0x71BC
+#define FLAG_SWSH_1098                     (JOHTO_FLAGS_START+0x260+0x26B)          // hack 0x1098
+#define FLAG_SWSH_109A                     (JOHTO_FLAGS_START+0x260+0x26C)          // hack 0x109A
+#define FLAG_SWSH_109B                     (JOHTO_FLAGS_START+0x260+0x26D)          // hack 0x109B
+#define FLAG_SWSH_082F                     (JOHTO_FLAGS_START+0x260+0x26E)          // hack 0x082F
+#define FLAG_SWSH_091E                     (JOHTO_FLAGS_START+0x260+0x26F)          // hack 0x091E
+#define FLAG_SWSH_0235                     (JOHTO_FLAGS_START+0x260+0x270)          // hack 0x0235 (FireRed's FLAG_GOT_SS_TICKET_DUP)
+#define FLAG_SWSH_0031                     (JOHTO_FLAGS_START+0x260+0x271)          // hack 0x0031 (FireRed's FLAG_HIDE_NUGGET_BRIDGE_ROCKET)
+#define FLAG_SWSH_0206                     (JOHTO_FLAGS_START+0x260+0x272)          // hack 0x0206 (FireRed's FLAG_0x206)
+#define FLAG_SWSH_600A                     (JOHTO_FLAGS_START+0x260+0x273)          // hack 0x600A
+#define FLAG_SWSH_020B                     (JOHTO_FLAGS_START+0x260+0x274)          // hack 0x020B (FireRed's FLAG_0x20B)
+#define FLAG_SWSH_0090                     (JOHTO_FLAGS_START+0x260+0x275)          // hack 0x0090 (FireRed's FLAG_HIDE_DOTTED_HOLE_SCIENTIST)
+#define FLAG_SWSH_10B3                     (JOHTO_FLAGS_START+0x260+0x276)          // hack 0x10B3
+#define FLAG_SWSH_10B8                     (JOHTO_FLAGS_START+0x260+0x277)          // hack 0x10B8
+#define FLAG_SWSH_109C                     (JOHTO_FLAGS_START+0x260+0x278)          // hack 0x109C
+#define FLAG_SWSH_1096                     (JOHTO_FLAGS_START+0x260+0x279)          // hack 0x1096
+#define FLAG_SWSH_1097                     (JOHTO_FLAGS_START+0x260+0x27A)          // hack 0x1097
+#define FLAG_SWSH_10A7                     (JOHTO_FLAGS_START+0x260+0x27B)          // hack 0x10A7
+#define FLAG_SWSH_0024                     (JOHTO_FLAGS_START+0x260+0x27C)          // hack 0x0024 (FireRed's FLAG_0x024)
+#define FLAG_SWSH_10A3                     (JOHTO_FLAGS_START+0x260+0x27D)          // hack 0x10A3
+#define FLAG_SWSH_10A4                     (JOHTO_FLAGS_START+0x260+0x27E)          // hack 0x10A4
+#define FLAG_SWSH_10A5                     (JOHTO_FLAGS_START+0x260+0x27F)          // hack 0x10A5
+#define FLAG_SWSH_10A6                     (JOHTO_FLAGS_START+0x260+0x280)          // hack 0x10A6
+#define FLAG_SWSH_10A9                     (JOHTO_FLAGS_START+0x260+0x281)          // hack 0x10A9
+#define FLAG_SWSH_0899                     (JOHTO_FLAGS_START+0x260+0x282)          // hack 0x0899
+#define FLAG_SWSH_1093                     (JOHTO_FLAGS_START+0x260+0x283)          // hack 0x1093
+#define FLAG_SWSH_109D                     (JOHTO_FLAGS_START+0x260+0x284)          // hack 0x109D
+#define FLAG_SWSH_109E                     (JOHTO_FLAGS_START+0x260+0x285)          // hack 0x109E
+#define FLAG_SWSH_109F                     (JOHTO_FLAGS_START+0x260+0x286)          // hack 0x109F
+#define FLAG_SWSH_10A0                     (JOHTO_FLAGS_START+0x260+0x287)          // hack 0x10A0
+#define FLAG_SWSH_10AA                     (JOHTO_FLAGS_START+0x260+0x288)          // hack 0x10AA
+#define FLAG_SWSH_10A1                     (JOHTO_FLAGS_START+0x260+0x289)          // hack 0x10A1
+#define FLAG_SWSH_10A2                     (JOHTO_FLAGS_START+0x260+0x28A)          // hack 0x10A2
+#define FLAG_SWSH_2B11                     (JOHTO_FLAGS_START+0x260+0x28B)          // hack 0x2B11
+#define FLAG_SWSH_110E                     (JOHTO_FLAGS_START+0x260+0x28C)          // hack 0x110E
+#define FLAG_SWSH_10B0                     (JOHTO_FLAGS_START+0x260+0x28D)          // hack 0x10B0
+#define FLAG_SWSH_10B1                     (JOHTO_FLAGS_START+0x260+0x28E)          // hack 0x10B1
+#define FLAG_SWSH_10AC                     (JOHTO_FLAGS_START+0x260+0x28F)          // hack 0x10AC
+#define FLAG_SWSH_10AD                     (JOHTO_FLAGS_START+0x260+0x290)          // hack 0x10AD
+#define FLAG_SWSH_10AF                     (JOHTO_FLAGS_START+0x260+0x291)          // hack 0x10AF
+#define FLAG_SWSH_10AE                     (JOHTO_FLAGS_START+0x260+0x292)          // hack 0x10AE
+#define FLAG_SWSH_10B2                     (JOHTO_FLAGS_START+0x260+0x293)          // hack 0x10B2
+#define FLAG_SWSH_0093                     (JOHTO_FLAGS_START+0x260+0x294)          // hack 0x0093 (FireRed's FLAG_HIDE_LOST_CAVE_SELPHY)
+#define FLAG_SWSH_0309                     (JOHTO_FLAGS_START+0x260+0x295)          // hack 0x0309 (FireRed's FLAG_0x309)
+#define FLAG_SWSH_2B31                     (JOHTO_FLAGS_START+0x260+0x296)          // hack 0x2B31
+#define FLAG_SWSH_1838                     (JOHTO_FLAGS_START+0x260+0x297)          // hack 0x1838
+#define FLAG_SWSH_0258                     (JOHTO_FLAGS_START+0x260+0x298)          // hack 0x0258 (FireRed's FLAG_BEAT_RIVAL_IN_OAKS_LAB)
+#define FLAG_SWSH_0321                     (JOHTO_FLAGS_START+0x260+0x299)          // hack 0x0321 (FireRed's FLAG_0x321)
+#define FLAG_SWSH_0403                     (JOHTO_FLAGS_START+0x260+0x29A)          // hack 0x0403 (FireRed's FLAG_HIDDEN_ITEM_POWER_PLANT_MAX_ELIXIR)
+#define FLAG_SWSH_0404                     (JOHTO_FLAGS_START+0x260+0x29B)          // hack 0x0404 (FireRed's FLAG_HIDDEN_ITEM_POWER_PLANT_THUNDER_STONE)
+#define FLAG_SWSH_02BC                     (JOHTO_FLAGS_START+0x260+0x29C)          // hack 0x02BC (FireRed's FLAG_FOUGHT_MEWTWO)
+#define FLAG_SWSH_1000                     (JOHTO_FLAGS_START+0x260+0x29D)          // hack 0x1000
+#define FLAG_SWSH_1001                     (JOHTO_FLAGS_START+0x260+0x29E)          // hack 0x1001
+#define FLAG_SWSH_1002                     (JOHTO_FLAGS_START+0x260+0x29F)          // hack 0x1002
+#define FLAG_SWSH_1003                     (KANTO_FLAGS_START+0x310+0x000)          // hack 0x1003
+#define FLAG_SWSH_1004                     (KANTO_FLAGS_START+0x310+0x001)          // hack 0x1004
+#define FLAG_SWSH_1005                     (KANTO_FLAGS_START+0x310+0x002)          // hack 0x1005
+#define FLAG_SWSH_1006                     (KANTO_FLAGS_START+0x310+0x003)          // hack 0x1006
+#define FLAG_SWSH_1007                     (KANTO_FLAGS_START+0x310+0x004)          // hack 0x1007
+#define FLAG_SWSH_1008                     (KANTO_FLAGS_START+0x310+0x005)          // hack 0x1008
+#define FLAG_SWSH_1009                     (KANTO_FLAGS_START+0x310+0x006)          // hack 0x1009
+#define FLAG_SWSH_1010                     (KANTO_FLAGS_START+0x310+0x007)          // hack 0x1010
+#define FLAG_SWSH_0210                     (KANTO_FLAGS_START+0x310+0x008)          // hack 0x0210 (FireRed's FLAG_0x210)
+#define FLAG_SWSH_1100                     (KANTO_FLAGS_START+0x310+0x009)          // hack 0x1100
+#define FLAG_SWSH_020E                     (KANTO_FLAGS_START+0x310+0x00A)          // hack 0x020E (FireRed's FLAG_0x20E)
+#define FLAG_SWSH_0240                     (KANTO_FLAGS_START+0x310+0x00B)          // hack 0x0240 (FireRed's FLAG_GOT_OLD_ROD)
 #define FLAG_SWSH_TRAINER_250              (GALAR_TRAINER_FLAGS_A+175)              // hack 0x05FA: trainer 250's flag
-#define FLAG_SWSH_0600                     (JOHTO_FLAGS_START+0x260+0x27C)          // hack 0x0600
-#define FLAG_SWSH_0AFB                     (JOHTO_FLAGS_START+0x260+0x27D)          // hack 0x0AFB
+#define FLAG_SWSH_0600                     (KANTO_FLAGS_START+0x310+0x00C)          // hack 0x0600
+#define FLAG_SWSH_0AFB                     (KANTO_FLAGS_START+0x310+0x00D)          // hack 0x0AFB
 #define FLAG_SWSH_TRAINER_251              (GALAR_TRAINER_FLAGS_A+176)              // hack 0x05FB: trainer 251's flag
 #define FLAG_SWSH_TRAINER_622              (GALAR_TRAINER_FLAGS_A+495)              // hack 0x076E: trainer 622's flag
 #define FLAG_SWSH_TRAINER_624              (GALAR_TRAINER_FLAGS_A+497)              // hack 0x0770: trainer 624's flag
@@ -678,681 +726,683 @@
 #define FLAG_SWSH_TRAINER_630              (JOHTO_FLAGS_START+0x260+0x003)          // hack 0x0776: trainer 630's flag
 #define FLAG_SWSH_TRAINER_629              (JOHTO_FLAGS_START+0x260+0x002)          // hack 0x0775: trainer 629's flag
 #define FLAG_SWSH_TRAINER_628              (JOHTO_FLAGS_START+0x260+0x001)          // hack 0x0774: trainer 628's flag
-#define FLAG_SWSH_0779                     (JOHTO_FLAGS_START+0x260+0x27E)          // hack 0x0779
-#define FLAG_SWSH_0778                     (JOHTO_FLAGS_START+0x260+0x27F)          // hack 0x0778
-#define FLAG_SWSH_0777                     (JOHTO_FLAGS_START+0x260+0x280)          // hack 0x0777
-#define FLAG_SWSH_077C                     (JOHTO_FLAGS_START+0x260+0x281)          // hack 0x077C
+#define FLAG_SWSH_0779                     (KANTO_FLAGS_START+0x310+0x00E)          // hack 0x0779
+#define FLAG_SWSH_0778                     (KANTO_FLAGS_START+0x310+0x00F)          // hack 0x0778
+#define FLAG_SWSH_0777                     (KANTO_FLAGS_START+0x310+0x010)          // hack 0x0777
+#define FLAG_SWSH_077C                     (KANTO_FLAGS_START+0x310+0x011)          // hack 0x077C
 #define FLAG_SWSH_TRAINER_635              (JOHTO_FLAGS_START+0x260+0x004)          // hack 0x077B: trainer 635's flag
-#define FLAG_SWSH_077A                     (JOHTO_FLAGS_START+0x260+0x282)          // hack 0x077A
-#define FLAG_SWSH_A42E                     (JOHTO_FLAGS_START+0x260+0x283)          // hack 0xA42E
-#define FLAG_SWSH_0028                     (JOHTO_FLAGS_START+0x260+0x284)          // hack 0x0028 (FireRed's FLAG_HIDE_BULBASAUR_BALL)
-#define FLAG_SWSH_0029                     (JOHTO_FLAGS_START+0x260+0x285)          // hack 0x0029 (FireRed's FLAG_HIDE_SQUIRTLE_BALL)
-#define FLAG_SWSH_002A                     (JOHTO_FLAGS_START+0x260+0x286)          // hack 0x002A (FireRed's FLAG_HIDE_CHARMANDER_BALL)
-#define FLAG_SWSH_002D                     (JOHTO_FLAGS_START+0x260+0x287)          // hack 0x002D (FireRed's FLAG_HIDE_RIVAL_IN_LAB)
-#define FLAG_SWSH_A40C                     (JOHTO_FLAGS_START+0x260+0x288)          // hack 0xA40C
-#define FLAG_SWSH_0BA6                     (JOHTO_FLAGS_START+0x260+0x289)          // hack 0x0BA6
-#define FLAG_SWSH_0AC7                     (JOHTO_FLAGS_START+0x260+0x28A)          // hack 0x0AC7
-#define FLAG_SWSH_13F0                     (JOHTO_FLAGS_START+0x260+0x28B)          // hack 0x13F0
+#define FLAG_SWSH_077A                     (KANTO_FLAGS_START+0x310+0x012)          // hack 0x077A
+#define FLAG_SWSH_A42E                     (KANTO_FLAGS_START+0x310+0x013)          // hack 0xA42E
+#define FLAG_SWSH_0028                     (KANTO_FLAGS_START+0x310+0x014)          // hack 0x0028 (FireRed's FLAG_HIDE_BULBASAUR_BALL)
+#define FLAG_SWSH_0029                     (KANTO_FLAGS_START+0x310+0x015)          // hack 0x0029 (FireRed's FLAG_HIDE_SQUIRTLE_BALL)
+#define FLAG_SWSH_002A                     (KANTO_FLAGS_START+0x310+0x016)          // hack 0x002A (FireRed's FLAG_HIDE_CHARMANDER_BALL)
+#define FLAG_SWSH_002D                     (KANTO_FLAGS_START+0x310+0x017)          // hack 0x002D (FireRed's FLAG_HIDE_RIVAL_IN_LAB)
+#define FLAG_SWSH_A40C                     (KANTO_FLAGS_START+0x310+0x018)          // hack 0xA40C
+#define FLAG_SWSH_0BA6                     (KANTO_FLAGS_START+0x310+0x019)          // hack 0x0BA6
+#define FLAG_SWSH_0AC7                     (KANTO_FLAGS_START+0x310+0x01A)          // hack 0x0AC7
+#define FLAG_SWSH_13F0                     (KANTO_FLAGS_START+0x310+0x01B)          // hack 0x13F0
 #define FLAG_SWSH_TRAINER_520              (GALAR_TRAINER_FLAGS_A+406)              // hack 0x0708: trainer 520's flag
-#define FLAG_SWSH_015F                     (JOHTO_FLAGS_START+0x260+0x28C)          // hack 0x015F (FireRed's FLAG_HIDE_MT_MOON_B2F_STAR_PIECE)
-#define FLAG_SWSH_0160                     (JOHTO_FLAGS_START+0x260+0x28D)          // hack 0x0160 (FireRed's FLAG_HIDE_MT_MOON_B2F_TM46)
-#define FLAG_SWSH_01BF                     (JOHTO_FLAGS_START+0x260+0x28E)          // hack 0x01BF (FireRed's FLAG_HIDE_MT_MOON_B2F_REVIVE)
-#define FLAG_SWSH_03E5                     (JOHTO_FLAGS_START+0x260+0x28F)          // hack 0x03E5 (FireRed's FLAG_MYSTERY_GIFT_13)
-#define FLAG_SWSH_03D9                     (JOHTO_FLAGS_START+0x260+0x290)          // hack 0x03D9 (FireRed's FLAG_MYSTERY_GIFT_1)
-#define FLAG_SWSH_0087                     (JOHTO_FLAGS_START+0x260+0x291)          // hack 0x0087 (FireRed's FLAG_HIDE_SS_ANNE)
-#define FLAG_SWSH_016A                     (JOHTO_FLAGS_START+0x260+0x292)          // hack 0x016A (FireRed's FLAG_HIDE_SSANNE_KITCHEN_GREAT_BALL)
-#define FLAG_SWSH_0165                     (JOHTO_FLAGS_START+0x260+0x293)          // hack 0x0165 (FireRed's FLAG_HIDE_SSANNE_2F_ROOM2_STARDUST)
-#define FLAG_SWSH_0166                     (JOHTO_FLAGS_START+0x260+0x294)          // hack 0x0166 (FireRed's FLAG_HIDE_SSANNE_2F_ROOM4_X_ATTACK)
-#define FLAG_SWSH_A43F                     (JOHTO_FLAGS_START+0x260+0x295)          // hack 0xA43F
-#define FLAG_SWSH_0167                     (JOHTO_FLAGS_START+0x260+0x296)          // hack 0x0167 (FireRed's FLAG_HIDE_SSANNE_B1F_ROOM2_TM44)
-#define FLAG_SWSH_0168                     (JOHTO_FLAGS_START+0x260+0x297)          // hack 0x0168 (FireRed's FLAG_HIDE_SSANNE_B1F_ROOM3_ETHER)
-#define FLAG_SWSH_0AD3                     (JOHTO_FLAGS_START+0x260+0x298)          // hack 0x0AD3
-#define FLAG_SWSH_0AC9                     (JOHTO_FLAGS_START+0x260+0x299)          // hack 0x0AC9
-#define FLAG_SWSH_0AC8                     (JOHTO_FLAGS_START+0x260+0x29A)          // hack 0x0AC8
-#define FLAG_SWSH_03D7                     (JOHTO_FLAGS_START+0x260+0x29B)          // hack 0x03D7 (FireRed's FLAG_0x3D7)
-#define FLAG_SWSH_01A9                     (JOHTO_FLAGS_START+0x260+0x29C)          // hack 0x01A9 (FireRed's FLAG_HIDE_VICTORY_ROAD_1F_RARE_CANDY)
-#define FLAG_SWSH_01AA                     (JOHTO_FLAGS_START+0x260+0x29D)          // hack 0x01AA (FireRed's FLAG_HIDE_VICTORY_ROAD_1F_TM02)
-#define FLAG_SWSH_01AB                     (JOHTO_FLAGS_START+0x260+0x29E)          // hack 0x01AB (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_GUARD_SPEC)
-#define FLAG_SWSH_01AC                     (JOHTO_FLAGS_START+0x260+0x29F)          // hack 0x01AC (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_TM07)
-#define FLAG_SWSH_01AD                     (KANTO_FLAGS_START+0x310+0x000)          // hack 0x01AD (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_FULL_HEAL)
-#define FLAG_SWSH_01AE                     (KANTO_FLAGS_START+0x310+0x001)          // hack 0x01AE (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_TM37)
-#define FLAG_SWSH_03D1                     (KANTO_FLAGS_START+0x310+0x002)          // hack 0x03D1 (FireRed's FLAG_0x3D1)
-#define FLAG_SWSH_A432                     (KANTO_FLAGS_START+0x310+0x003)          // hack 0xA432
-#define FLAG_SWSH_016C                     (KANTO_FLAGS_START+0x310+0x004)          // hack 0x016C (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B1F_ESCAPE_ROPE)
-#define FLAG_SWSH_016D                     (KANTO_FLAGS_START+0x310+0x005)          // hack 0x016D (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B1F_HYPER_POTION)
-#define FLAG_SWSH_016E                     (KANTO_FLAGS_START+0x310+0x006)          // hack 0x016E (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_X_SPEED)
-#define FLAG_SWSH_016F                     (KANTO_FLAGS_START+0x310+0x007)          // hack 0x016F (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_MOON_STONE)
-#define FLAG_SWSH_0170                     (KANTO_FLAGS_START+0x310+0x008)          // hack 0x0170 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_TM12)
-#define FLAG_SWSH_0171                     (KANTO_FLAGS_START+0x310+0x009)          // hack 0x0171 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_SUPER_POTION)
-#define FLAG_SWSH_0172                     (KANTO_FLAGS_START+0x310+0x00A)          // hack 0x0172 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B3F_RARE_CANDY)
-#define FLAG_SWSH_0173                     (KANTO_FLAGS_START+0x310+0x00B)          // hack 0x0173 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B3F_TM21)
-#define FLAG_SWSH_01D2                     (KANTO_FLAGS_START+0x310+0x00C)          // hack 0x01D2 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B3F_BLACK_GLASSES)
-#define FLAG_SWSH_0175                     (KANTO_FLAGS_START+0x310+0x00D)          // hack 0x0175 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B4F_MAX_ETHER)
-#define FLAG_SWSH_0176                     (KANTO_FLAGS_START+0x310+0x00E)          // hack 0x0176 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B4F_CALCIUM)
-#define FLAG_SWSH_0053                     (KANTO_FLAGS_START+0x310+0x00F)          // hack 0x0053 (FireRed's FLAG_HIDE_SILPH_ROCKETS)
-#define FLAG_SWSH_018C                     (KANTO_FLAGS_START+0x310+0x010)          // hack 0x018C (FireRed's FLAG_HIDE_SILPH_CO_3F_HYPER_POTION)
-#define FLAG_SWSH_018D                     (KANTO_FLAGS_START+0x310+0x011)          // hack 0x018D (FireRed's FLAG_HIDE_SILPH_CO_4F_MAX_REVIVE)
-#define FLAG_SWSH_018E                     (KANTO_FLAGS_START+0x310+0x012)          // hack 0x018E (FireRed's FLAG_HIDE_SILPH_CO_4F_ESCAPE_ROPE)
-#define FLAG_SWSH_018F                     (KANTO_FLAGS_START+0x310+0x013)          // hack 0x018F (FireRed's FLAG_HIDE_SILPH_CO_4F_FULL_HEAL)
-#define FLAG_SWSH_01FE                     (KANTO_FLAGS_START+0x310+0x014)          // hack 0x01FE (FireRed's FLAG_HIDE_SILPH_CO_4F_TM41)
-#define FLAG_SWSH_0190                     (KANTO_FLAGS_START+0x310+0x015)          // hack 0x0190 (FireRed's FLAG_HIDE_SILPH_CO_5F_PROTEIN)
-#define FLAG_SWSH_0191                     (KANTO_FLAGS_START+0x310+0x016)          // hack 0x0191 (FireRed's FLAG_HIDE_SILPH_CO_5F_TM01)
-#define FLAG_SWSH_0193                     (KANTO_FLAGS_START+0x310+0x017)          // hack 0x0193 (FireRed's FLAG_HIDE_SILPH_CO_6F_HP_UP)
-#define FLAG_SWSH_0194                     (KANTO_FLAGS_START+0x310+0x018)          // hack 0x0194 (FireRed's FLAG_HIDE_SILPH_CO_6F_X_SPECIAL)
-#define FLAG_SWSH_004E                     (KANTO_FLAGS_START+0x310+0x019)          // hack 0x004E (FireRed's FLAG_HIDE_SILPH_RIVAL)
-#define FLAG_SWSH_0195                     (KANTO_FLAGS_START+0x310+0x01A)          // hack 0x0195 (FireRed's FLAG_HIDE_SILPH_CO_7F_CALCIUM)
-#define FLAG_SWSH_0196                     (KANTO_FLAGS_START+0x310+0x01B)          // hack 0x0196 (FireRed's FLAG_HIDE_SILPH_CO_7F_TM08)
-#define FLAG_SWSH_01C8                     (KANTO_FLAGS_START+0x310+0x01C)          // hack 0x01C8 (FireRed's FLAG_HIDE_SILPH_CO_8F_IRON)
-#define FLAG_SWSH_0197                     (KANTO_FLAGS_START+0x310+0x01D)          // hack 0x0197 (FireRed's FLAG_HIDE_SILPH_CO_10F_CARBOS)
-#define FLAG_SWSH_0198                     (KANTO_FLAGS_START+0x310+0x01E)          // hack 0x0198 (FireRed's FLAG_HIDE_SILPH_CO_10F_ULTRA_BALL)
-#define FLAG_SWSH_0199                     (KANTO_FLAGS_START+0x310+0x01F)          // hack 0x0199 (FireRed's FLAG_HIDE_SILPH_CO_10F_RARE_CANDY)
-#define FLAG_SWSH_01C9                     (KANTO_FLAGS_START+0x310+0x020)          // hack 0x01C9 (FireRed's FLAG_HIDE_SILPH_CO_11F_ZINC)
-#define FLAG_SWSH_019F                     (KANTO_FLAGS_START+0x310+0x021)          // hack 0x019F (FireRed's FLAG_HIDE_POKEMON_MANSION_1F_CARBOS)
-#define FLAG_SWSH_01A0                     (KANTO_FLAGS_START+0x310+0x022)          // hack 0x01A0 (FireRed's FLAG_HIDE_POKEMON_MANSION_1F_ESCAPE_ROPE)
-#define FLAG_SWSH_01CA                     (KANTO_FLAGS_START+0x310+0x023)          // hack 0x01CA (FireRed's FLAG_HIDE_POKEMON_MANSION_1F_PROTEIN)
-#define FLAG_SWSH_01A1                     (KANTO_FLAGS_START+0x310+0x024)          // hack 0x01A1 (FireRed's FLAG_HIDE_POKEMON_MANSION_2F_CALCIUM)
-#define FLAG_SWSH_01CB                     (KANTO_FLAGS_START+0x310+0x025)          // hack 0x01CB (FireRed's FLAG_HIDE_POKEMON_MANSION_2F_ZINC)
-#define FLAG_SWSH_01CC                     (KANTO_FLAGS_START+0x310+0x026)          // hack 0x01CC (FireRed's FLAG_HIDE_POKEMON_MANSION_2F_HP_UP)
-#define FLAG_SWSH_01A2                     (KANTO_FLAGS_START+0x310+0x027)          // hack 0x01A2 (FireRed's FLAG_HIDE_POKEMON_MANSION_3F_MAX_POTION)
-#define FLAG_SWSH_01A3                     (KANTO_FLAGS_START+0x310+0x028)          // hack 0x01A3 (FireRed's FLAG_HIDE_POKEMON_MANSION_3F_IRON)
-#define FLAG_SWSH_01A7                     (KANTO_FLAGS_START+0x310+0x029)          // hack 0x01A7 (FireRed's FLAG_HIDE_POKEMON_MANSION_B1F_TM22)
-#define FLAG_SWSH_01A4                     (KANTO_FLAGS_START+0x310+0x02A)          // hack 0x01A4 (FireRed's FLAG_HIDE_POKEMON_MANSION_B1F_TM14)
-#define FLAG_SWSH_01A5                     (KANTO_FLAGS_START+0x310+0x02B)          // hack 0x01A5 (FireRed's FLAG_HIDE_POKEMON_MANSION_B1F_FULL_RESTORE)
-#define FLAG_SWSH_03BE                     (KANTO_FLAGS_START+0x310+0x02C)          // hack 0x03BE (FireRed's FLAG_0x3BE)
-#define FLAG_SWSH_03BD                     (KANTO_FLAGS_START+0x310+0x02D)          // hack 0x03BD (FireRed's FLAG_0x3BD)
-#define FLAG_SWSH_0186                     (KANTO_FLAGS_START+0x310+0x02E)          // hack 0x0186 (FireRed's FLAG_HIDE_SAFARI_ZONE_NORTH_PROTEIN)
-#define FLAG_SWSH_0187                     (KANTO_FLAGS_START+0x310+0x02F)          // hack 0x0187 (FireRed's FLAG_HIDE_SAFARI_ZONE_NORTH_TM47)
-#define FLAG_SWSH_01D3                     (KANTO_FLAGS_START+0x310+0x030)          // hack 0x01D3 (FireRed's FLAG_HIDE_SAFARI_ZONE_NORTH_QUICK_CLAW)
-#define FLAG_SWSH_0189                     (KANTO_FLAGS_START+0x310+0x031)          // hack 0x0189 (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH)
-#define FLAG_SWSH_0188                     (KANTO_FLAGS_START+0x310+0x032)          // hack 0x0188 (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_TM32)
-#define FLAG_SWSH_018A                     (KANTO_FLAGS_START+0x310+0x033)          // hack 0x018A (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_MAX_POTION)
-#define FLAG_SWSH_018B                     (KANTO_FLAGS_START+0x310+0x034)          // hack 0x018B (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_MAX_REVIVE)
-#define FLAG_SWSH_005A                     (KANTO_FLAGS_START+0x310+0x035)          // hack 0x005A (FireRed's FLAG_HIDE_OAK_IN_CHAMP_ROOM)
-#define FLAG_SWSH_01C3                     (KANTO_FLAGS_START+0x310+0x036)          // hack 0x01C3 (FireRed's FLAG_HIDE_ROCK_TUNNEL_1F_REPEL)
-#define FLAG_SWSH_01C4                     (KANTO_FLAGS_START+0x310+0x037)          // hack 0x01C4 (FireRed's FLAG_HIDE_ROCK_TUNNEL_1F_PEARL)
-#define FLAG_SWSH_01C5                     (KANTO_FLAGS_START+0x310+0x038)          // hack 0x01C5 (FireRed's FLAG_HIDE_ROCK_TUNNEL_1F_ESCAPE_ROPE)
-#define FLAG_SWSH_01C6                     (KANTO_FLAGS_START+0x310+0x039)          // hack 0x01C6 (FireRed's FLAG_HIDE_ROCK_TUNNEL_B1F_REVIVE)
-#define FLAG_SWSH_01C7                     (KANTO_FLAGS_START+0x310+0x03A)          // hack 0x01C7 (FireRed's FLAG_HIDE_ROCK_TUNNEL_B1F_MAX_ETHER)
-#define FLAG_SWSH_01D4                     (KANTO_FLAGS_START+0x310+0x03B)          // hack 0x01D4 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_1F_ICE_HEAL)
-#define FLAG_SWSH_01D5                     (KANTO_FLAGS_START+0x310+0x03C)          // hack 0x01D5 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B1F_WATER_STONE)
-#define FLAG_SWSH_01D6                     (KANTO_FLAGS_START+0x310+0x03D)          // hack 0x01D6 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B1F_REVIVE)
-#define FLAG_SWSH_01D7                     (KANTO_FLAGS_START+0x310+0x03E)          // hack 0x01D7 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B2F_BIG_PEARL)
-#define FLAG_SWSH_01D8                     (KANTO_FLAGS_START+0x310+0x03F)          // hack 0x01D8 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B4F_ULTRA_BALL)
-#define FLAG_SWSH_0051                     (KANTO_FLAGS_START+0x310+0x040)          // hack 0x0051 (FireRed's FLAG_HIDE_TOWER_RIVAL)
-#define FLAG_SWSH_0034                     (KANTO_FLAGS_START+0x310+0x041)          // hack 0x0034 (FireRed's FLAG_HIDE_TOWER_FUJI)
-#define FLAG_SWSH_0177                     (KANTO_FLAGS_START+0x310+0x042)          // hack 0x0177 (FireRed's FLAG_HIDE_POKEMON_TOWER_3F_ESCAPE_ROPE)
-#define FLAG_SWSH_0178                     (KANTO_FLAGS_START+0x310+0x043)          // hack 0x0178 (FireRed's FLAG_HIDE_POKEMON_TOWER_4F_ELIXIR)
-#define FLAG_SWSH_0179                     (KANTO_FLAGS_START+0x310+0x044)          // hack 0x0179 (FireRed's FLAG_HIDE_POKEMON_TOWER_4F_AWAKENING)
-#define FLAG_SWSH_017A                     (KANTO_FLAGS_START+0x310+0x045)          // hack 0x017A (FireRed's FLAG_HIDE_POKEMON_TOWER_4F_GREAT_BALL)
-#define FLAG_SWSH_017B                     (KANTO_FLAGS_START+0x310+0x046)          // hack 0x017B (FireRed's FLAG_HIDE_POKEMON_TOWER_5F_NUGGET)
-#define FLAG_SWSH_01D0                     (KANTO_FLAGS_START+0x310+0x047)          // hack 0x01D0 (FireRed's FLAG_HIDE_POKEMON_TOWER_5F_CLEANSE_TAG)
-#define FLAG_SWSH_017C                     (KANTO_FLAGS_START+0x310+0x048)          // hack 0x017C (FireRed's FLAG_HIDE_POKEMON_TOWER_6F_RARE_CANDY)
-#define FLAG_SWSH_017D                     (KANTO_FLAGS_START+0x310+0x049)          // hack 0x017D (FireRed's FLAG_HIDE_POKEMON_TOWER_6F_X_ACCURACY)
-#define FLAG_SWSH_0089                     (KANTO_FLAGS_START+0x310+0x04A)          // hack 0x0089 (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_ROCKETS)
-#define FLAG_SWSH_01ED                     (KANTO_FLAGS_START+0x310+0x04B)          // hack 0x01ED (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_ULTRA_BALL)
-#define FLAG_SWSH_01EE                     (KANTO_FLAGS_START+0x310+0x04C)          // hack 0x01EE (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_FIRE_STONE)
-#define FLAG_SWSH_01EF                     (KANTO_FLAGS_START+0x310+0x04D)          // hack 0x01EF (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_DIRE_HIT)
-#define FLAG_SWSH_A40E                     (KANTO_FLAGS_START+0x310+0x04E)          // hack 0xA40E
-#define FLAG_SWSH_A40D                     (KANTO_FLAGS_START+0x310+0x04F)          // hack 0xA40D
-#define FLAG_SWSH_13F5                     (KANTO_FLAGS_START+0x310+0x050)          // hack 0x13F5
-#define FLAG_SWSH_13F7                     (KANTO_FLAGS_START+0x310+0x051)          // hack 0x13F7
-#define FLAG_SWSH_13F6                     (KANTO_FLAGS_START+0x310+0x052)          // hack 0x13F6
-#define FLAG_SWSH_008A                     (KANTO_FLAGS_START+0x310+0x053)          // hack 0x008A (FireRed's FLAG_HIDE_RUBY)
-#define FLAG_SWSH_01EA                     (KANTO_FLAGS_START+0x310+0x054)          // hack 0x01EA (FireRed's FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_MAX_ETHER)
-#define FLAG_SWSH_01EB                     (KANTO_FLAGS_START+0x310+0x055)          // hack 0x01EB (FireRed's FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_FULL_HEAL)
-#define FLAG_SWSH_03D0                     (KANTO_FLAGS_START+0x310+0x056)          // hack 0x03D0 (FireRed's FLAG_0x3D0)
-#define FLAG_SWSH_007A                     (KANTO_FLAGS_START+0x310+0x057)          // hack 0x007A (FireRed's FLAG_HIDE_LOSTELLE_IN_BERRY_FOREST)
-#define FLAG_SWSH_03D8                     (KANTO_FLAGS_START+0x310+0x058)          // hack 0x03D8 (FireRed's FLAG_MYSTERY_GIFT_DONE)
-#define FLAG_SWSH_0183                     (KANTO_FLAGS_START+0x310+0x059)          // hack 0x0183 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_FULL_RESTORE)
-#define FLAG_SWSH_0184                     (KANTO_FLAGS_START+0x310+0x05A)          // hack 0x0184 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_TM11)
-#define FLAG_SWSH_0181                     (KANTO_FLAGS_START+0x310+0x05B)          // hack 0x0181 (FireRed's FLAG_HIDE_SAFARI_ZONE_CENTER_NUGGET)
-#define FLAG_SWSH_0180                     (KANTO_FLAGS_START+0x310+0x05C)          // hack 0x0180 (FireRed's FLAG_HIDE_ROUTE15_TM18)
-#define FLAG_SWSH_0185                     (KANTO_FLAGS_START+0x310+0x05D)          // hack 0x0185 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_LEAF_STONE)
-#define FLAG_SWSH_0182                     (KANTO_FLAGS_START+0x310+0x05E)          // hack 0x0182 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_MAX_POTION)
-#define FLAG_SWSH_01F0                     (KANTO_FLAGS_START+0x310+0x05F)          // hack 0x01F0 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_ULTRA_BALL)
-#define FLAG_SWSH_01F1                     (KANTO_FLAGS_START+0x310+0x060)          // hack 0x01F1 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_HM07)
-#define FLAG_SWSH_01F2                     (KANTO_FLAGS_START+0x310+0x061)          // hack 0x01F2 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE)
-#define FLAG_SWSH_01F3                     (KANTO_FLAGS_START+0x310+0x062)          // hack 0x01F3 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_NEVER_MELT_ICE)
-#define FLAG_SWSH_008D                     (KANTO_FLAGS_START+0x310+0x063)          // hack 0x008D (FireRed's FLAG_HIDE_ICEFALL_CAVE_ROCKETS)
-#define FLAG_SWSH_01F4                     (KANTO_FLAGS_START+0x310+0x064)          // hack 0x01F4 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_BIG_PEARL)
-#define FLAG_SWSH_01F5                     (KANTO_FLAGS_START+0x310+0x065)          // hack 0x01F5 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_TM36)
-#define FLAG_SWSH_01F6                     (KANTO_FLAGS_START+0x310+0x066)          // hack 0x01F6 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_PEARL)
-#define FLAG_SWSH_01F7                     (KANTO_FLAGS_START+0x310+0x067)          // hack 0x01F7 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_UP_GRADE)
-#define FLAG_SWSH_008F                     (KANTO_FLAGS_START+0x310+0x068)          // hack 0x008F (FireRed's FLAG_HIDE_SAPPHIRE)
-#define FLAG_SWSH_01F8                     (KANTO_FLAGS_START+0x310+0x069)          // hack 0x01F8 (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM10_SILK_SCARF)
-#define FLAG_SWSH_01F9                     (KANTO_FLAGS_START+0x310+0x06A)          // hack 0x01F9 (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM11_LAX_INCENSE)
-#define FLAG_SWSH_01FA                     (KANTO_FLAGS_START+0x310+0x06B)          // hack 0x01FA (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM12_SEA_INCENSE)
-#define FLAG_SWSH_01FB                     (KANTO_FLAGS_START+0x310+0x06C)          // hack 0x01FB (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM13_MAX_REVIVE)
-#define FLAG_SWSH_01FC                     (KANTO_FLAGS_START+0x310+0x06D)          // hack 0x01FC (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM14_RARE_CANDY)
-#define FLAG_SWSH_13FA                     (KANTO_FLAGS_START+0x310+0x06E)          // hack 0x13FA
-#define FLAG_SWSH_13F8                     (KANTO_FLAGS_START+0x310+0x06F)          // hack 0x13F8
-#define FLAG_SWSH_13F9                     (KANTO_FLAGS_START+0x310+0x070)          // hack 0x13F9
-#define FLAG_SWSH_020F                     (KANTO_FLAGS_START+0x310+0x071)          // hack 0x020F (FireRed's FLAG_0x20F)
-#define FLAG_SWSH_0414                     (KANTO_FLAGS_START+0x310+0x072)          // hack 0x0414 (FireRed's FLAG_HIDDEN_ITEM_UNUSED_0x2C)
-#define FLAG_SWSH_0BA5                     (KANTO_FLAGS_START+0x310+0x073)          // hack 0x0BA5
-#define FLAG_SWSH_0500                     (KANTO_FLAGS_START+0x310+0x074)          // hack 0x0500
-#define FLAG_SWSH_0038                     (KANTO_FLAGS_START+0x310+0x075)          // hack 0x0038 (FireRed's FLAG_HIDE_HIDEOUT_GIOVANNI)
-#define FLAG_SWSH_1099                     (KANTO_FLAGS_START+0x310+0x076)          // hack 0x1099
-#define FLAG_SWSH_0337                     (KANTO_FLAGS_START+0x310+0x077)          // hack 0x0337 (FireRed's FLAG_0x337)
-#define FLAG_SWSH_1207                     (KANTO_FLAGS_START+0x310+0x078)          // hack 0x1207
-#define FLAG_SWSH_0219                     (KANTO_FLAGS_START+0x310+0x079)          // hack 0x0219 (FireRed's FLAG_0x219)
-#define FLAG_SWSH_1101                     (KANTO_FLAGS_START+0x310+0x07A)          // hack 0x1101
-#define FLAG_SWSH_0230                     (KANTO_FLAGS_START+0x310+0x07B)          // hack 0x0230 (FireRed's FLAG_GOT_POTION_ON_ROUTE_1)
-#define FLAG_SWSH_022A                     (KANTO_FLAGS_START+0x310+0x07C)          // hack 0x022A (FireRed's FLAG_0x22A)
-#define FLAG_SWSH_0AF8                     (KANTO_FLAGS_START+0x310+0x07D)          // hack 0x0AF8
-#define FLAG_SWSH_0AFA                     (KANTO_FLAGS_START+0x310+0x07E)          // hack 0x0AFA
-#define FLAG_SWSH_05FD                     (KANTO_FLAGS_START+0x310+0x07F)          // hack 0x05FD
+#define FLAG_SWSH_015F                     (KANTO_FLAGS_START+0x310+0x01C)          // hack 0x015F (FireRed's FLAG_HIDE_MT_MOON_B2F_STAR_PIECE)
+#define FLAG_SWSH_0160                     (KANTO_FLAGS_START+0x310+0x01D)          // hack 0x0160 (FireRed's FLAG_HIDE_MT_MOON_B2F_TM46)
+#define FLAG_SWSH_01BF                     (KANTO_FLAGS_START+0x310+0x01E)          // hack 0x01BF (FireRed's FLAG_HIDE_MT_MOON_B2F_REVIVE)
+#define FLAG_SWSH_03E5                     (KANTO_FLAGS_START+0x310+0x01F)          // hack 0x03E5 (FireRed's FLAG_MYSTERY_GIFT_13)
+#define FLAG_SWSH_03D9                     (KANTO_FLAGS_START+0x310+0x020)          // hack 0x03D9 (FireRed's FLAG_MYSTERY_GIFT_1)
+#define FLAG_SWSH_0087                     (KANTO_FLAGS_START+0x310+0x021)          // hack 0x0087 (FireRed's FLAG_HIDE_SS_ANNE)
+#define FLAG_SWSH_016A                     (KANTO_FLAGS_START+0x310+0x022)          // hack 0x016A (FireRed's FLAG_HIDE_SSANNE_KITCHEN_GREAT_BALL)
+#define FLAG_SWSH_0165                     (KANTO_FLAGS_START+0x310+0x023)          // hack 0x0165 (FireRed's FLAG_HIDE_SSANNE_2F_ROOM2_STARDUST)
+#define FLAG_SWSH_0166                     (KANTO_FLAGS_START+0x310+0x024)          // hack 0x0166 (FireRed's FLAG_HIDE_SSANNE_2F_ROOM4_X_ATTACK)
+#define FLAG_SWSH_A43F                     (KANTO_FLAGS_START+0x310+0x025)          // hack 0xA43F
+#define FLAG_SWSH_0167                     (KANTO_FLAGS_START+0x310+0x026)          // hack 0x0167 (FireRed's FLAG_HIDE_SSANNE_B1F_ROOM2_TM44)
+#define FLAG_SWSH_0168                     (KANTO_FLAGS_START+0x310+0x027)          // hack 0x0168 (FireRed's FLAG_HIDE_SSANNE_B1F_ROOM3_ETHER)
+#define FLAG_SWSH_0AD3                     (KANTO_FLAGS_START+0x310+0x028)          // hack 0x0AD3
+#define FLAG_SWSH_0AC9                     (KANTO_FLAGS_START+0x310+0x029)          // hack 0x0AC9
+#define FLAG_SWSH_0AC8                     (KANTO_FLAGS_START+0x310+0x02A)          // hack 0x0AC8
+#define FLAG_SWSH_03D7                     (KANTO_FLAGS_START+0x310+0x02B)          // hack 0x03D7 (FireRed's FLAG_0x3D7)
+#define FLAG_SWSH_01A9                     (KANTO_FLAGS_START+0x310+0x02C)          // hack 0x01A9 (FireRed's FLAG_HIDE_VICTORY_ROAD_1F_RARE_CANDY)
+#define FLAG_SWSH_01AA                     (KANTO_FLAGS_START+0x310+0x02D)          // hack 0x01AA (FireRed's FLAG_HIDE_VICTORY_ROAD_1F_TM02)
+#define FLAG_SWSH_01AB                     (KANTO_FLAGS_START+0x310+0x02E)          // hack 0x01AB (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_GUARD_SPEC)
+#define FLAG_SWSH_01AC                     (KANTO_FLAGS_START+0x310+0x02F)          // hack 0x01AC (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_TM07)
+#define FLAG_SWSH_01AD                     (KANTO_FLAGS_START+0x310+0x030)          // hack 0x01AD (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_FULL_HEAL)
+#define FLAG_SWSH_01AE                     (KANTO_FLAGS_START+0x310+0x031)          // hack 0x01AE (FireRed's FLAG_HIDE_VICTORY_ROAD_2F_TM37)
+#define FLAG_SWSH_03D1                     (KANTO_FLAGS_START+0x310+0x032)          // hack 0x03D1 (FireRed's FLAG_0x3D1)
+#define FLAG_SWSH_A432                     (KANTO_FLAGS_START+0x310+0x033)          // hack 0xA432
+#define FLAG_SWSH_016C                     (KANTO_FLAGS_START+0x310+0x034)          // hack 0x016C (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B1F_ESCAPE_ROPE)
+#define FLAG_SWSH_016D                     (KANTO_FLAGS_START+0x310+0x035)          // hack 0x016D (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B1F_HYPER_POTION)
+#define FLAG_SWSH_016E                     (KANTO_FLAGS_START+0x310+0x036)          // hack 0x016E (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_X_SPEED)
+#define FLAG_SWSH_016F                     (KANTO_FLAGS_START+0x310+0x037)          // hack 0x016F (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_MOON_STONE)
+#define FLAG_SWSH_0170                     (KANTO_FLAGS_START+0x310+0x038)          // hack 0x0170 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_TM12)
+#define FLAG_SWSH_0171                     (KANTO_FLAGS_START+0x310+0x039)          // hack 0x0171 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B2F_SUPER_POTION)
+#define FLAG_SWSH_0172                     (KANTO_FLAGS_START+0x310+0x03A)          // hack 0x0172 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B3F_RARE_CANDY)
+#define FLAG_SWSH_0173                     (KANTO_FLAGS_START+0x310+0x03B)          // hack 0x0173 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B3F_TM21)
+#define FLAG_SWSH_01D2                     (KANTO_FLAGS_START+0x310+0x03C)          // hack 0x01D2 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B3F_BLACK_GLASSES)
+#define FLAG_SWSH_0175                     (KANTO_FLAGS_START+0x310+0x03D)          // hack 0x0175 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B4F_MAX_ETHER)
+#define FLAG_SWSH_0176                     (KANTO_FLAGS_START+0x310+0x03E)          // hack 0x0176 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B4F_CALCIUM)
+#define FLAG_SWSH_0053                     (KANTO_FLAGS_START+0x310+0x03F)          // hack 0x0053 (FireRed's FLAG_HIDE_SILPH_ROCKETS)
+#define FLAG_SWSH_018C                     (KANTO_FLAGS_START+0x310+0x040)          // hack 0x018C (FireRed's FLAG_HIDE_SILPH_CO_3F_HYPER_POTION)
+#define FLAG_SWSH_018D                     (KANTO_FLAGS_START+0x310+0x041)          // hack 0x018D (FireRed's FLAG_HIDE_SILPH_CO_4F_MAX_REVIVE)
+#define FLAG_SWSH_018E                     (KANTO_FLAGS_START+0x310+0x042)          // hack 0x018E (FireRed's FLAG_HIDE_SILPH_CO_4F_ESCAPE_ROPE)
+#define FLAG_SWSH_018F                     (KANTO_FLAGS_START+0x310+0x043)          // hack 0x018F (FireRed's FLAG_HIDE_SILPH_CO_4F_FULL_HEAL)
+#define FLAG_SWSH_01FE                     (KANTO_FLAGS_START+0x310+0x044)          // hack 0x01FE (FireRed's FLAG_HIDE_SILPH_CO_4F_TM41)
+#define FLAG_SWSH_0190                     (KANTO_FLAGS_START+0x310+0x045)          // hack 0x0190 (FireRed's FLAG_HIDE_SILPH_CO_5F_PROTEIN)
+#define FLAG_SWSH_0191                     (KANTO_FLAGS_START+0x310+0x046)          // hack 0x0191 (FireRed's FLAG_HIDE_SILPH_CO_5F_TM01)
+#define FLAG_SWSH_0193                     (KANTO_FLAGS_START+0x310+0x047)          // hack 0x0193 (FireRed's FLAG_HIDE_SILPH_CO_6F_HP_UP)
+#define FLAG_SWSH_0194                     (KANTO_FLAGS_START+0x310+0x048)          // hack 0x0194 (FireRed's FLAG_HIDE_SILPH_CO_6F_X_SPECIAL)
+#define FLAG_SWSH_004E                     (KANTO_FLAGS_START+0x310+0x049)          // hack 0x004E (FireRed's FLAG_HIDE_SILPH_RIVAL)
+#define FLAG_SWSH_0195                     (KANTO_FLAGS_START+0x310+0x04A)          // hack 0x0195 (FireRed's FLAG_HIDE_SILPH_CO_7F_CALCIUM)
+#define FLAG_SWSH_0196                     (KANTO_FLAGS_START+0x310+0x04B)          // hack 0x0196 (FireRed's FLAG_HIDE_SILPH_CO_7F_TM08)
+#define FLAG_SWSH_01C8                     (KANTO_FLAGS_START+0x310+0x04C)          // hack 0x01C8 (FireRed's FLAG_HIDE_SILPH_CO_8F_IRON)
+#define FLAG_SWSH_0197                     (KANTO_FLAGS_START+0x310+0x04D)          // hack 0x0197 (FireRed's FLAG_HIDE_SILPH_CO_10F_CARBOS)
+#define FLAG_SWSH_0198                     (KANTO_FLAGS_START+0x310+0x04E)          // hack 0x0198 (FireRed's FLAG_HIDE_SILPH_CO_10F_ULTRA_BALL)
+#define FLAG_SWSH_0199                     (KANTO_FLAGS_START+0x310+0x04F)          // hack 0x0199 (FireRed's FLAG_HIDE_SILPH_CO_10F_RARE_CANDY)
+#define FLAG_SWSH_01C9                     (KANTO_FLAGS_START+0x310+0x050)          // hack 0x01C9 (FireRed's FLAG_HIDE_SILPH_CO_11F_ZINC)
+#define FLAG_SWSH_019F                     (KANTO_FLAGS_START+0x310+0x051)          // hack 0x019F (FireRed's FLAG_HIDE_POKEMON_MANSION_1F_CARBOS)
+#define FLAG_SWSH_01A0                     (KANTO_FLAGS_START+0x310+0x052)          // hack 0x01A0 (FireRed's FLAG_HIDE_POKEMON_MANSION_1F_ESCAPE_ROPE)
+#define FLAG_SWSH_01CA                     (KANTO_FLAGS_START+0x310+0x053)          // hack 0x01CA (FireRed's FLAG_HIDE_POKEMON_MANSION_1F_PROTEIN)
+#define FLAG_SWSH_01A1                     (KANTO_FLAGS_START+0x310+0x054)          // hack 0x01A1 (FireRed's FLAG_HIDE_POKEMON_MANSION_2F_CALCIUM)
+#define FLAG_SWSH_01CB                     (KANTO_FLAGS_START+0x310+0x055)          // hack 0x01CB (FireRed's FLAG_HIDE_POKEMON_MANSION_2F_ZINC)
+#define FLAG_SWSH_01CC                     (KANTO_FLAGS_START+0x310+0x056)          // hack 0x01CC (FireRed's FLAG_HIDE_POKEMON_MANSION_2F_HP_UP)
+#define FLAG_SWSH_01A2                     (KANTO_FLAGS_START+0x310+0x057)          // hack 0x01A2 (FireRed's FLAG_HIDE_POKEMON_MANSION_3F_MAX_POTION)
+#define FLAG_SWSH_01A3                     (KANTO_FLAGS_START+0x310+0x058)          // hack 0x01A3 (FireRed's FLAG_HIDE_POKEMON_MANSION_3F_IRON)
+#define FLAG_SWSH_01A7                     (KANTO_FLAGS_START+0x310+0x059)          // hack 0x01A7 (FireRed's FLAG_HIDE_POKEMON_MANSION_B1F_TM22)
+#define FLAG_SWSH_01A4                     (KANTO_FLAGS_START+0x310+0x05A)          // hack 0x01A4 (FireRed's FLAG_HIDE_POKEMON_MANSION_B1F_TM14)
+#define FLAG_SWSH_01A5                     (KANTO_FLAGS_START+0x310+0x05B)          // hack 0x01A5 (FireRed's FLAG_HIDE_POKEMON_MANSION_B1F_FULL_RESTORE)
+#define FLAG_SWSH_03BE                     (KANTO_FLAGS_START+0x310+0x05C)          // hack 0x03BE (FireRed's FLAG_0x3BE)
+#define FLAG_SWSH_03BD                     (KANTO_FLAGS_START+0x310+0x05D)          // hack 0x03BD (FireRed's FLAG_0x3BD)
+#define FLAG_SWSH_0186                     (KANTO_FLAGS_START+0x310+0x05E)          // hack 0x0186 (FireRed's FLAG_HIDE_SAFARI_ZONE_NORTH_PROTEIN)
+#define FLAG_SWSH_0187                     (KANTO_FLAGS_START+0x310+0x05F)          // hack 0x0187 (FireRed's FLAG_HIDE_SAFARI_ZONE_NORTH_TM47)
+#define FLAG_SWSH_01D3                     (KANTO_FLAGS_START+0x310+0x060)          // hack 0x01D3 (FireRed's FLAG_HIDE_SAFARI_ZONE_NORTH_QUICK_CLAW)
+#define FLAG_SWSH_0189                     (KANTO_FLAGS_START+0x310+0x061)          // hack 0x0189 (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH)
+#define FLAG_SWSH_0188                     (KANTO_FLAGS_START+0x310+0x062)          // hack 0x0188 (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_TM32)
+#define FLAG_SWSH_018A                     (KANTO_FLAGS_START+0x310+0x063)          // hack 0x018A (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_MAX_POTION)
+#define FLAG_SWSH_018B                     (KANTO_FLAGS_START+0x310+0x064)          // hack 0x018B (FireRed's FLAG_HIDE_SAFARI_ZONE_WEST_MAX_REVIVE)
+#define FLAG_SWSH_005A                     (KANTO_FLAGS_START+0x310+0x065)          // hack 0x005A (FireRed's FLAG_HIDE_OAK_IN_CHAMP_ROOM)
+#define FLAG_SWSH_01C3                     (KANTO_FLAGS_START+0x310+0x066)          // hack 0x01C3 (FireRed's FLAG_HIDE_ROCK_TUNNEL_1F_REPEL)
+#define FLAG_SWSH_01C4                     (KANTO_FLAGS_START+0x310+0x067)          // hack 0x01C4 (FireRed's FLAG_HIDE_ROCK_TUNNEL_1F_PEARL)
+#define FLAG_SWSH_01C5                     (KANTO_FLAGS_START+0x310+0x068)          // hack 0x01C5 (FireRed's FLAG_HIDE_ROCK_TUNNEL_1F_ESCAPE_ROPE)
+#define FLAG_SWSH_01C6                     (KANTO_FLAGS_START+0x310+0x069)          // hack 0x01C6 (FireRed's FLAG_HIDE_ROCK_TUNNEL_B1F_REVIVE)
+#define FLAG_SWSH_01C7                     (KANTO_FLAGS_START+0x310+0x06A)          // hack 0x01C7 (FireRed's FLAG_HIDE_ROCK_TUNNEL_B1F_MAX_ETHER)
+#define FLAG_SWSH_01D4                     (KANTO_FLAGS_START+0x310+0x06B)          // hack 0x01D4 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_1F_ICE_HEAL)
+#define FLAG_SWSH_01D5                     (KANTO_FLAGS_START+0x310+0x06C)          // hack 0x01D5 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B1F_WATER_STONE)
+#define FLAG_SWSH_01D6                     (KANTO_FLAGS_START+0x310+0x06D)          // hack 0x01D6 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B1F_REVIVE)
+#define FLAG_SWSH_01D7                     (KANTO_FLAGS_START+0x310+0x06E)          // hack 0x01D7 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B2F_BIG_PEARL)
+#define FLAG_SWSH_01D8                     (KANTO_FLAGS_START+0x310+0x06F)          // hack 0x01D8 (FireRed's FLAG_HIDE_SEAFOAM_ISLANDS_B4F_ULTRA_BALL)
+#define FLAG_SWSH_0051                     (KANTO_FLAGS_START+0x310+0x070)          // hack 0x0051 (FireRed's FLAG_HIDE_TOWER_RIVAL)
+#define FLAG_SWSH_0034                     (KANTO_FLAGS_START+0x310+0x071)          // hack 0x0034 (FireRed's FLAG_HIDE_TOWER_FUJI)
+#define FLAG_SWSH_0177                     (KANTO_FLAGS_START+0x310+0x072)          // hack 0x0177 (FireRed's FLAG_HIDE_POKEMON_TOWER_3F_ESCAPE_ROPE)
+#define FLAG_SWSH_0178                     (KANTO_FLAGS_START+0x310+0x073)          // hack 0x0178 (FireRed's FLAG_HIDE_POKEMON_TOWER_4F_ELIXIR)
+#define FLAG_SWSH_0179                     (KANTO_FLAGS_START+0x310+0x074)          // hack 0x0179 (FireRed's FLAG_HIDE_POKEMON_TOWER_4F_AWAKENING)
+#define FLAG_SWSH_017A                     (KANTO_FLAGS_START+0x310+0x075)          // hack 0x017A (FireRed's FLAG_HIDE_POKEMON_TOWER_4F_GREAT_BALL)
+#define FLAG_SWSH_017B                     (KANTO_FLAGS_START+0x310+0x076)          // hack 0x017B (FireRed's FLAG_HIDE_POKEMON_TOWER_5F_NUGGET)
+#define FLAG_SWSH_01D0                     (KANTO_FLAGS_START+0x310+0x077)          // hack 0x01D0 (FireRed's FLAG_HIDE_POKEMON_TOWER_5F_CLEANSE_TAG)
+#define FLAG_SWSH_017C                     (KANTO_FLAGS_START+0x310+0x078)          // hack 0x017C (FireRed's FLAG_HIDE_POKEMON_TOWER_6F_RARE_CANDY)
+#define FLAG_SWSH_017D                     (KANTO_FLAGS_START+0x310+0x079)          // hack 0x017D (FireRed's FLAG_HIDE_POKEMON_TOWER_6F_X_ACCURACY)
+#define FLAG_SWSH_0089                     (KANTO_FLAGS_START+0x310+0x07A)          // hack 0x0089 (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_ROCKETS)
+#define FLAG_SWSH_01ED                     (KANTO_FLAGS_START+0x310+0x07B)          // hack 0x01ED (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_ULTRA_BALL)
+#define FLAG_SWSH_01EE                     (KANTO_FLAGS_START+0x310+0x07C)          // hack 0x01EE (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_FIRE_STONE)
+#define FLAG_SWSH_01EF                     (KANTO_FLAGS_START+0x310+0x07D)          // hack 0x01EF (FireRed's FLAG_HIDE_MT_EMBER_EXTERIOR_DIRE_HIT)
+#define FLAG_SWSH_A40E                     (KANTO_FLAGS_START+0x310+0x07E)          // hack 0xA40E
+#define FLAG_SWSH_A40D                     (KANTO_FLAGS_START+0x310+0x07F)          // hack 0xA40D
+#define FLAG_SWSH_13F5                     (KANTO_FLAGS_START+0x310+0x080)          // hack 0x13F5
+#define FLAG_SWSH_13F7                     (KANTO_FLAGS_START+0x310+0x081)          // hack 0x13F7
+#define FLAG_SWSH_13F6                     (KANTO_FLAGS_START+0x310+0x082)          // hack 0x13F6
+#define FLAG_SWSH_008A                     (KANTO_FLAGS_START+0x310+0x083)          // hack 0x008A (FireRed's FLAG_HIDE_RUBY)
+#define FLAG_SWSH_01EA                     (KANTO_FLAGS_START+0x310+0x084)          // hack 0x01EA (FireRed's FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_MAX_ETHER)
+#define FLAG_SWSH_01EB                     (KANTO_FLAGS_START+0x310+0x085)          // hack 0x01EB (FireRed's FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_FULL_HEAL)
+#define FLAG_SWSH_03D0                     (KANTO_FLAGS_START+0x310+0x086)          // hack 0x03D0 (FireRed's FLAG_0x3D0)
+#define FLAG_SWSH_007A                     (KANTO_FLAGS_START+0x310+0x087)          // hack 0x007A (FireRed's FLAG_HIDE_LOSTELLE_IN_BERRY_FOREST)
+#define FLAG_SWSH_03D8                     (KANTO_FLAGS_START+0x310+0x088)          // hack 0x03D8 (FireRed's FLAG_MYSTERY_GIFT_DONE)
+#define FLAG_SWSH_0183                     (KANTO_FLAGS_START+0x310+0x089)          // hack 0x0183 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_FULL_RESTORE)
+#define FLAG_SWSH_0184                     (KANTO_FLAGS_START+0x310+0x08A)          // hack 0x0184 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_TM11)
+#define FLAG_SWSH_0181                     (KANTO_FLAGS_START+0x310+0x08B)          // hack 0x0181 (FireRed's FLAG_HIDE_SAFARI_ZONE_CENTER_NUGGET)
+#define FLAG_SWSH_0180                     (KANTO_FLAGS_START+0x310+0x08C)          // hack 0x0180 (FireRed's FLAG_HIDE_ROUTE15_TM18)
+#define FLAG_SWSH_0185                     (KANTO_FLAGS_START+0x310+0x08D)          // hack 0x0185 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_LEAF_STONE)
+#define FLAG_SWSH_0182                     (KANTO_FLAGS_START+0x310+0x08E)          // hack 0x0182 (FireRed's FLAG_HIDE_SAFARI_ZONE_EAST_MAX_POTION)
+#define FLAG_SWSH_01F0                     (KANTO_FLAGS_START+0x310+0x08F)          // hack 0x01F0 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_ULTRA_BALL)
+#define FLAG_SWSH_01F1                     (KANTO_FLAGS_START+0x310+0x090)          // hack 0x01F1 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_HM07)
+#define FLAG_SWSH_01F2                     (KANTO_FLAGS_START+0x310+0x091)          // hack 0x01F2 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE)
+#define FLAG_SWSH_01F3                     (KANTO_FLAGS_START+0x310+0x092)          // hack 0x01F3 (FireRed's FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_NEVER_MELT_ICE)
+#define FLAG_SWSH_008D                     (KANTO_FLAGS_START+0x310+0x093)          // hack 0x008D (FireRed's FLAG_HIDE_ICEFALL_CAVE_ROCKETS)
+#define FLAG_SWSH_01F4                     (KANTO_FLAGS_START+0x310+0x094)          // hack 0x01F4 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_BIG_PEARL)
+#define FLAG_SWSH_01F5                     (KANTO_FLAGS_START+0x310+0x095)          // hack 0x01F5 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_TM36)
+#define FLAG_SWSH_01F6                     (KANTO_FLAGS_START+0x310+0x096)          // hack 0x01F6 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_PEARL)
+#define FLAG_SWSH_01F7                     (KANTO_FLAGS_START+0x310+0x097)          // hack 0x01F7 (FireRed's FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_UP_GRADE)
+#define FLAG_SWSH_008F                     (KANTO_FLAGS_START+0x310+0x098)          // hack 0x008F (FireRed's FLAG_HIDE_SAPPHIRE)
+#define FLAG_SWSH_01F8                     (KANTO_FLAGS_START+0x310+0x099)          // hack 0x01F8 (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM10_SILK_SCARF)
+#define FLAG_SWSH_01F9                     (KANTO_FLAGS_START+0x310+0x09A)          // hack 0x01F9 (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM11_LAX_INCENSE)
+#define FLAG_SWSH_01FA                     (KANTO_FLAGS_START+0x310+0x09B)          // hack 0x01FA (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM12_SEA_INCENSE)
+#define FLAG_SWSH_01FB                     (KANTO_FLAGS_START+0x310+0x09C)          // hack 0x01FB (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM13_MAX_REVIVE)
+#define FLAG_SWSH_01FC                     (KANTO_FLAGS_START+0x310+0x09D)          // hack 0x01FC (FireRed's FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM14_RARE_CANDY)
+#define FLAG_SWSH_13FA                     (KANTO_FLAGS_START+0x310+0x09E)          // hack 0x13FA
+#define FLAG_SWSH_13F8                     (KANTO_FLAGS_START+0x310+0x09F)          // hack 0x13F8
+#define FLAG_SWSH_13F9                     (KANTO_FLAGS_START+0x310+0x0A0)          // hack 0x13F9
+#define FLAG_SWSH_020F                     (KANTO_FLAGS_START+0x310+0x0A1)          // hack 0x020F (FireRed's FLAG_0x20F)
+#define FLAG_SWSH_0414                     (KANTO_FLAGS_START+0x310+0x0A2)          // hack 0x0414 (FireRed's FLAG_HIDDEN_ITEM_UNUSED_0x2C)
+#define FLAG_SWSH_0BA5                     (KANTO_FLAGS_START+0x310+0x0A3)          // hack 0x0BA5
+#define FLAG_SWSH_0500                     (KANTO_FLAGS_START+0x310+0x0A4)          // hack 0x0500
+#define FLAG_SWSH_0038                     (KANTO_FLAGS_START+0x310+0x0A5)          // hack 0x0038 (FireRed's FLAG_HIDE_HIDEOUT_GIOVANNI)
+#define FLAG_SWSH_1099                     (KANTO_FLAGS_START+0x310+0x0A6)          // hack 0x1099
+#define FLAG_SWSH_0337                     (KANTO_FLAGS_START+0x310+0x0A7)          // hack 0x0337 (FireRed's FLAG_0x337)
+#define FLAG_SWSH_1207                     (KANTO_FLAGS_START+0x310+0x0A8)          // hack 0x1207
+#define FLAG_SWSH_0219                     (KANTO_FLAGS_START+0x310+0x0A9)          // hack 0x0219 (FireRed's FLAG_0x219)
+#define FLAG_SWSH_1101                     (KANTO_FLAGS_START+0x310+0x0AA)          // hack 0x1101
+#define FLAG_SWSH_0230                     (KANTO_FLAGS_START+0x310+0x0AB)          // hack 0x0230 (FireRed's FLAG_GOT_POTION_ON_ROUTE_1)
+#define FLAG_SWSH_022A                     (KANTO_FLAGS_START+0x310+0x0AC)          // hack 0x022A (FireRed's FLAG_0x22A)
+#define FLAG_SWSH_0AF8                     (KANTO_FLAGS_START+0x310+0x0AD)          // hack 0x0AF8
+#define FLAG_SWSH_0AFA                     (KANTO_FLAGS_START+0x310+0x0AE)          // hack 0x0AFA
+#define FLAG_SWSH_05FD                     (KANTO_FLAGS_START+0x310+0x0AF)          // hack 0x05FD
 #define FLAG_SWSH_TRAINER_254              (GALAR_TRAINER_FLAGS_A+178)              // hack 0x05FE: trainer 254's flag
-#define FLAG_SWSH_0BA4                     (KANTO_FLAGS_START+0x310+0x080)          // hack 0x0BA4
+#define FLAG_SWSH_0BA4                     (KANTO_FLAGS_START+0x310+0x0B0)          // hack 0x0BA4
 #define FLAG_SWSH_TRAINER_431              (GALAR_TRAINER_FLAGS_A+341)              // hack 0x06AF: trainer 431's flag
-#define FLAG_SWSH_0071                     (KANTO_FLAGS_START+0x310+0x081)          // hack 0x0071 (FireRed's FLAG_HIDE_ONE_ISLAND_BILL)
-#define FLAG_SWSH_01BA                     (KANTO_FLAGS_START+0x310+0x082)          // hack 0x01BA (FireRed's FLAG_HIDE_TWO_ISLAND_REVIVE)
-#define FLAG_SWSH_03D4                     (KANTO_FLAGS_START+0x310+0x083)          // hack 0x03D4 (FireRed's FLAG_0x3D4)
-#define FLAG_SWSH_03D5                     (KANTO_FLAGS_START+0x310+0x084)          // hack 0x03D5 (FireRed's FLAG_0x3D5)
-#define FLAG_SWSH_0161                     (KANTO_FLAGS_START+0x310+0x085)          // hack 0x0161 (FireRed's FLAG_HIDE_ROUTE4_TM05)
-#define FLAG_SWSH_A421                     (KANTO_FLAGS_START+0x310+0x086)          // hack 0xA421
-#define FLAG_SWSH_A422                     (KANTO_FLAGS_START+0x310+0x087)          // hack 0xA422
-#define FLAG_SWSH_A423                     (KANTO_FLAGS_START+0x310+0x088)          // hack 0xA423
-#define FLAG_SWSH_A424                     (KANTO_FLAGS_START+0x310+0x089)          // hack 0xA424
-#define FLAG_SWSH_A425                     (KANTO_FLAGS_START+0x310+0x08A)          // hack 0xA425
-#define FLAG_SWSH_A429                     (KANTO_FLAGS_START+0x310+0x08B)          // hack 0xA429
-#define FLAG_SWSH_A426                     (KANTO_FLAGS_START+0x310+0x08C)          // hack 0xA426
-#define FLAG_SWSH_A42A                     (KANTO_FLAGS_START+0x310+0x08D)          // hack 0xA42A
-#define FLAG_SWSH_A427                     (KANTO_FLAGS_START+0x310+0x08E)          // hack 0xA427
-#define FLAG_SWSH_A42B                     (KANTO_FLAGS_START+0x310+0x08F)          // hack 0xA42B
-#define FLAG_SWSH_A428                     (KANTO_FLAGS_START+0x310+0x090)          // hack 0xA428
-#define FLAG_SWSH_A42D                     (KANTO_FLAGS_START+0x310+0x091)          // hack 0xA42D
-#define FLAG_SWSH_016B                     (KANTO_FLAGS_START+0x310+0x092)          // hack 0x016B (FireRed's FLAG_HIDE_ROUTE9_TM40)
-#define FLAG_SWSH_01C2                     (KANTO_FLAGS_START+0x310+0x093)          // hack 0x01C2 (FireRed's FLAG_HIDE_ROUTE9_BURN_HEAL)
-#define FLAG_SWSH_E7B4                     (KANTO_FLAGS_START+0x310+0x094)          // hack 0xE7B4
-#define FLAG_SWSH_E0E8                     (KANTO_FLAGS_START+0x310+0x095)          // hack 0xE0E8
-#define FLAG_SWSH_E2E3                     (KANTO_FLAGS_START+0x310+0x096)          // hack 0xE2E3
-#define FLAG_SWSH_FFFF                     (KANTO_FLAGS_START+0x310+0x097)          // hack 0xFFFF
-#define FLAG_SWSH_01C1                     (KANTO_FLAGS_START+0x310+0x098)          // hack 0x01C1 (FireRed's FLAG_HIDE_ROUTE11_X_DEFEND)
-#define FLAG_SWSH_01CE                     (KANTO_FLAGS_START+0x310+0x099)          // hack 0x01CE (FireRed's FLAG_HIDE_ROUTE11_GREAT_BALL)
-#define FLAG_SWSH_A406                     (KANTO_FLAGS_START+0x310+0x09A)          // hack 0xA406
-#define FLAG_SWSH_A405                     (KANTO_FLAGS_START+0x310+0x09B)          // hack 0xA405
-#define FLAG_SWSH_A407                     (KANTO_FLAGS_START+0x310+0x09C)          // hack 0xA407
-#define FLAG_SWSH_A408                     (KANTO_FLAGS_START+0x310+0x09D)          // hack 0xA408
-#define FLAG_SWSH_017E                     (KANTO_FLAGS_START+0x310+0x09E)          // hack 0x017E (FireRed's FLAG_HIDE_ROUTE12_TM48)
-#define FLAG_SWSH_017F                     (KANTO_FLAGS_START+0x310+0x09F)          // hack 0x017F (FireRed's FLAG_HIDE_ROUTE12_IRON)
-#define FLAG_SWSH_A40A                     (KANTO_FLAGS_START+0x310+0x0A0)          // hack 0xA40A
-#define FLAG_SWSH_A409                     (KANTO_FLAGS_START+0x310+0x0A1)          // hack 0xA409
-#define FLAG_SWSH_A404                     (KANTO_FLAGS_START+0x310+0x0A2)          // hack 0xA404
-#define FLAG_SWSH_A403                     (KANTO_FLAGS_START+0x310+0x0A3)          // hack 0xA403
-#define FLAG_SWSH_A3FF                     (KANTO_FLAGS_START+0x310+0x0A4)          // hack 0xA3FF
-#define FLAG_SWSH_A401                     (KANTO_FLAGS_START+0x310+0x0A5)          // hack 0xA401
-#define FLAG_SWSH_A400                     (KANTO_FLAGS_START+0x310+0x0A6)          // hack 0xA400
-#define FLAG_SWSH_A3FE                     (KANTO_FLAGS_START+0x310+0x0A7)          // hack 0xA3FE
-#define FLAG_SWSH_A3FC                     (KANTO_FLAGS_START+0x310+0x0A8)          // hack 0xA3FC
-#define FLAG_SWSH_A3FD                     (KANTO_FLAGS_START+0x310+0x0A9)          // hack 0xA3FD
-#define FLAG_SWSH_A3FB                     (KANTO_FLAGS_START+0x310+0x0AA)          // hack 0xA3FB
-#define FLAG_SWSH_A402                     (KANTO_FLAGS_START+0x310+0x0AB)          // hack 0xA402
-#define FLAG_SWSH_A3FA                     (KANTO_FLAGS_START+0x310+0x0AC)          // hack 0xA3FA
-#define FLAG_SWSH_A3F8                     (KANTO_FLAGS_START+0x310+0x0AD)          // hack 0xA3F8
-#define FLAG_SWSH_A3F7                     (KANTO_FLAGS_START+0x310+0x0AE)          // hack 0xA3F7
-#define FLAG_SWSH_A3F9                     (KANTO_FLAGS_START+0x310+0x0AF)          // hack 0xA3F9
-#define FLAG_SWSH_004F                     (KANTO_FLAGS_START+0x310+0x0B0)          // hack 0x004F (FireRed's FLAG_HIDE_ROUTE_22_RIVAL)
-#define FLAG_SWSH_0162                     (KANTO_FLAGS_START+0x310+0x0B1)          // hack 0x0162 (FireRed's FLAG_HIDE_ROUTE24_TM45)
-#define FLAG_SWSH_0163                     (KANTO_FLAGS_START+0x310+0x0B2)          // hack 0x0163 (FireRed's FLAG_HIDE_ROUTE25_TM43)
-#define FLAG_SWSH_01DB                     (KANTO_FLAGS_START+0x310+0x0B3)          // hack 0x01DB (FireRed's FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_ETHER)
-#define FLAG_SWSH_01DC                     (KANTO_FLAGS_START+0x310+0x0B4)          // hack 0x01DC (FireRed's FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_MAX_REPEL)
-#define FLAG_SWSH_01DD                     (KANTO_FLAGS_START+0x310+0x0B5)          // hack 0x01DD (FireRed's FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_CARBOS)
-#define FLAG_SWSH_231A                     (KANTO_FLAGS_START+0x310+0x0B6)          // hack 0x231A
-#define FLAG_SWSH_03E2                     (KANTO_FLAGS_START+0x310+0x0B7)          // hack 0x03E2 (FireRed's FLAG_MYSTERY_GIFT_10)
-#define FLAG_SWSH_0094                     (KANTO_FLAGS_START+0x310+0x0B8)          // hack 0x0094 (FireRed's FLAG_HIDE_RESORT_GORGEOUS_SELPHY)
-#define FLAG_SWSH_01DE                     (KANTO_FLAGS_START+0x310+0x0B9)          // hack 0x01DE (FireRed's FLAG_HIDE_FIVE_ISLAND_MEADOW_MAX_POTION)
-#define FLAG_SWSH_01DF                     (KANTO_FLAGS_START+0x310+0x0BA)          // hack 0x01DF (FireRed's FLAG_HIDE_FIVE_ISLAND_MEADOW_PP_UP)
-#define FLAG_SWSH_01E0                     (KANTO_FLAGS_START+0x310+0x0BB)          // hack 0x01E0 (FireRed's FLAG_HIDE_FIVE_ISLAND_MEMORIAL_PILLAR_METAL_COAT)
-#define FLAG_SWSH_01E1                     (KANTO_FLAGS_START+0x310+0x0BC)          // hack 0x01E1 (FireRed's FLAG_HIDE_SIX_ISLAND_OUTCAST_ISLAND_PP_UP)
-#define FLAG_SWSH_01E2                     (KANTO_FLAGS_START+0x310+0x0BD)          // hack 0x01E2 (FireRed's FLAG_HIDE_SIX_ISLAND_WATER_PATH_ELIXIR)
-#define FLAG_SWSH_01E3                     (KANTO_FLAGS_START+0x310+0x0BE)          // hack 0x01E3 (FireRed's FLAG_HIDE_SIX_ISLAND_WATER_PATH_DRAGON_SCALE)
-#define FLAG_SWSH_008E                     (KANTO_FLAGS_START+0x310+0x0BF)          // hack 0x008E (FireRed's FLAG_HIDE_RUIN_VALLEY_SCIENTIST)
-#define FLAG_SWSH_01E5                     (KANTO_FLAGS_START+0x310+0x0C0)          // hack 0x01E5 (FireRed's FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_HP_UP)
-#define FLAG_SWSH_01E4                     (KANTO_FLAGS_START+0x310+0x0C1)          // hack 0x01E4 (FireRed's FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE)
-#define FLAG_SWSH_01E6                     (KANTO_FLAGS_START+0x310+0x0C2)          // hack 0x01E6 (FireRed's FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE)
-#define FLAG_SWSH_01E7                     (KANTO_FLAGS_START+0x310+0x0C3)          // hack 0x01E7 (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_KINGS_ROCK)
-#define FLAG_SWSH_01E8                     (KANTO_FLAGS_START+0x310+0x0C4)          // hack 0x01E8 (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR)
-#define FLAG_SWSH_01E9                     (KANTO_FLAGS_START+0x310+0x0C5)          // hack 0x01E9 (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_NUGGET)
+#define FLAG_SWSH_0071                     (KANTO_FLAGS_START+0x310+0x0B1)          // hack 0x0071 (FireRed's FLAG_HIDE_ONE_ISLAND_BILL)
+#define FLAG_SWSH_01BA                     (KANTO_FLAGS_START+0x310+0x0B2)          // hack 0x01BA (FireRed's FLAG_HIDE_TWO_ISLAND_REVIVE)
+#define FLAG_SWSH_03D4                     (KANTO_FLAGS_START+0x310+0x0B3)          // hack 0x03D4 (FireRed's FLAG_0x3D4)
+#define FLAG_SWSH_03D5                     (KANTO_FLAGS_START+0x310+0x0B4)          // hack 0x03D5 (FireRed's FLAG_0x3D5)
+#define FLAG_SWSH_0161                     (KANTO_FLAGS_START+0x310+0x0B5)          // hack 0x0161 (FireRed's FLAG_HIDE_ROUTE4_TM05)
+#define FLAG_SWSH_A421                     (KANTO_FLAGS_START+0x310+0x0B6)          // hack 0xA421
+#define FLAG_SWSH_A422                     (KANTO_FLAGS_START+0x310+0x0B7)          // hack 0xA422
+#define FLAG_SWSH_A423                     (KANTO_FLAGS_START+0x310+0x0B8)          // hack 0xA423
+#define FLAG_SWSH_A424                     (KANTO_FLAGS_START+0x310+0x0B9)          // hack 0xA424
+#define FLAG_SWSH_A425                     (KANTO_FLAGS_START+0x310+0x0BA)          // hack 0xA425
+#define FLAG_SWSH_A429                     (KANTO_FLAGS_START+0x310+0x0BB)          // hack 0xA429
+#define FLAG_SWSH_A426                     (KANTO_FLAGS_START+0x310+0x0BC)          // hack 0xA426
+#define FLAG_SWSH_A42A                     (KANTO_FLAGS_START+0x310+0x0BD)          // hack 0xA42A
+#define FLAG_SWSH_A427                     (KANTO_FLAGS_START+0x310+0x0BE)          // hack 0xA427
+#define FLAG_SWSH_A42B                     (KANTO_FLAGS_START+0x310+0x0BF)          // hack 0xA42B
+#define FLAG_SWSH_A428                     (KANTO_FLAGS_START+0x310+0x0C0)          // hack 0xA428
+#define FLAG_SWSH_A42D                     (KANTO_FLAGS_START+0x310+0x0C1)          // hack 0xA42D
+#define FLAG_SWSH_016B                     (KANTO_FLAGS_START+0x310+0x0C2)          // hack 0x016B (FireRed's FLAG_HIDE_ROUTE9_TM40)
+#define FLAG_SWSH_01C2                     (KANTO_FLAGS_START+0x310+0x0C3)          // hack 0x01C2 (FireRed's FLAG_HIDE_ROUTE9_BURN_HEAL)
+#define FLAG_SWSH_E7B4                     (KANTO_FLAGS_START+0x310+0x0C4)          // hack 0xE7B4
+#define FLAG_SWSH_E0E8                     (KANTO_FLAGS_START+0x310+0x0C5)          // hack 0xE0E8
+#define FLAG_SWSH_E2E3                     (KANTO_FLAGS_START+0x310+0x0C6)          // hack 0xE2E3
+#define FLAG_SWSH_FFFF                     (KANTO_FLAGS_START+0x310+0x0C7)          // hack 0xFFFF
+#define FLAG_SWSH_01C1                     (KANTO_FLAGS_START+0x310+0x0C8)          // hack 0x01C1 (FireRed's FLAG_HIDE_ROUTE11_X_DEFEND)
+#define FLAG_SWSH_01CE                     (KANTO_FLAGS_START+0x310+0x0C9)          // hack 0x01CE (FireRed's FLAG_HIDE_ROUTE11_GREAT_BALL)
+#define FLAG_SWSH_A406                     (KANTO_FLAGS_START+0x310+0x0CA)          // hack 0xA406
+#define FLAG_SWSH_A405                     (KANTO_FLAGS_START+0x310+0x0CB)          // hack 0xA405
+#define FLAG_SWSH_A407                     (KANTO_FLAGS_START+0x310+0x0CC)          // hack 0xA407
+#define FLAG_SWSH_A408                     (KANTO_FLAGS_START+0x310+0x0CD)          // hack 0xA408
+#define FLAG_SWSH_017E                     (KANTO_FLAGS_START+0x310+0x0CE)          // hack 0x017E (FireRed's FLAG_HIDE_ROUTE12_TM48)
+#define FLAG_SWSH_017F                     (KANTO_FLAGS_START+0x310+0x0CF)          // hack 0x017F (FireRed's FLAG_HIDE_ROUTE12_IRON)
+#define FLAG_SWSH_A40A                     (KANTO_FLAGS_START+0x310+0x0D0)          // hack 0xA40A
+#define FLAG_SWSH_A409                     (KANTO_FLAGS_START+0x310+0x0D1)          // hack 0xA409
+#define FLAG_SWSH_A404                     (KANTO_FLAGS_START+0x310+0x0D2)          // hack 0xA404
+#define FLAG_SWSH_A403                     (KANTO_FLAGS_START+0x310+0x0D3)          // hack 0xA403
+#define FLAG_SWSH_A3FF                     (KANTO_FLAGS_START+0x310+0x0D4)          // hack 0xA3FF
+#define FLAG_SWSH_A401                     (KANTO_FLAGS_START+0x310+0x0D5)          // hack 0xA401
+#define FLAG_SWSH_A400                     (KANTO_FLAGS_START+0x310+0x0D6)          // hack 0xA400
+#define FLAG_SWSH_A3FE                     (KANTO_FLAGS_START+0x310+0x0D7)          // hack 0xA3FE
+#define FLAG_SWSH_A3FC                     (KANTO_FLAGS_START+0x310+0x0D8)          // hack 0xA3FC
+#define FLAG_SWSH_A3FD                     (KANTO_FLAGS_START+0x310+0x0D9)          // hack 0xA3FD
+#define FLAG_SWSH_A3FB                     (KANTO_FLAGS_START+0x310+0x0DA)          // hack 0xA3FB
+#define FLAG_SWSH_A402                     (KANTO_FLAGS_START+0x310+0x0DB)          // hack 0xA402
+#define FLAG_SWSH_A3FA                     (KANTO_FLAGS_START+0x310+0x0DC)          // hack 0xA3FA
+#define FLAG_SWSH_A3F8                     (KANTO_FLAGS_START+0x310+0x0DD)          // hack 0xA3F8
+#define FLAG_SWSH_A3F7                     (KANTO_FLAGS_START+0x310+0x0DE)          // hack 0xA3F7
+#define FLAG_SWSH_A3F9                     (KANTO_FLAGS_START+0x310+0x0DF)          // hack 0xA3F9
+#define FLAG_SWSH_004F                     (KANTO_FLAGS_START+0x310+0x0E0)          // hack 0x004F (FireRed's FLAG_HIDE_ROUTE_22_RIVAL)
+#define FLAG_SWSH_0162                     (KANTO_FLAGS_START+0x310+0x0E1)          // hack 0x0162 (FireRed's FLAG_HIDE_ROUTE24_TM45)
+#define FLAG_SWSH_0163                     (KANTO_FLAGS_START+0x310+0x0E2)          // hack 0x0163 (FireRed's FLAG_HIDE_ROUTE25_TM43)
+#define FLAG_SWSH_01DB                     (KANTO_FLAGS_START+0x310+0x0E3)          // hack 0x01DB (FireRed's FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_ETHER)
+#define FLAG_SWSH_01DC                     (KANTO_FLAGS_START+0x310+0x0E4)          // hack 0x01DC (FireRed's FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_MAX_REPEL)
+#define FLAG_SWSH_01DD                     (KANTO_FLAGS_START+0x310+0x0E5)          // hack 0x01DD (FireRed's FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_CARBOS)
+#define FLAG_SWSH_231A                     (KANTO_FLAGS_START+0x310+0x0E6)          // hack 0x231A
+#define FLAG_SWSH_03E2                     (KANTO_FLAGS_START+0x310+0x0E7)          // hack 0x03E2 (FireRed's FLAG_MYSTERY_GIFT_10)
+#define FLAG_SWSH_0094                     (KANTO_FLAGS_START+0x310+0x0E8)          // hack 0x0094 (FireRed's FLAG_HIDE_RESORT_GORGEOUS_SELPHY)
+#define FLAG_SWSH_01DE                     (KANTO_FLAGS_START+0x310+0x0E9)          // hack 0x01DE (FireRed's FLAG_HIDE_FIVE_ISLAND_MEADOW_MAX_POTION)
+#define FLAG_SWSH_01DF                     (KANTO_FLAGS_START+0x310+0x0EA)          // hack 0x01DF (FireRed's FLAG_HIDE_FIVE_ISLAND_MEADOW_PP_UP)
+#define FLAG_SWSH_01E0                     (KANTO_FLAGS_START+0x310+0x0EB)          // hack 0x01E0 (FireRed's FLAG_HIDE_FIVE_ISLAND_MEMORIAL_PILLAR_METAL_COAT)
+#define FLAG_SWSH_01E1                     (KANTO_FLAGS_START+0x310+0x0EC)          // hack 0x01E1 (FireRed's FLAG_HIDE_SIX_ISLAND_OUTCAST_ISLAND_PP_UP)
+#define FLAG_SWSH_01E2                     (KANTO_FLAGS_START+0x310+0x0ED)          // hack 0x01E2 (FireRed's FLAG_HIDE_SIX_ISLAND_WATER_PATH_ELIXIR)
+#define FLAG_SWSH_01E3                     (KANTO_FLAGS_START+0x310+0x0EE)          // hack 0x01E3 (FireRed's FLAG_HIDE_SIX_ISLAND_WATER_PATH_DRAGON_SCALE)
+#define FLAG_SWSH_008E                     (KANTO_FLAGS_START+0x310+0x0EF)          // hack 0x008E (FireRed's FLAG_HIDE_RUIN_VALLEY_SCIENTIST)
+#define FLAG_SWSH_01E5                     (FLAG_UNOVA_TRAINERS_START+0x270+0x000)  // hack 0x01E5 (FireRed's FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_HP_UP)
+#define FLAG_SWSH_01E4                     (FLAG_UNOVA_TRAINERS_START+0x270+0x001)  // hack 0x01E4 (FireRed's FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE)
+#define FLAG_SWSH_01E6                     (FLAG_UNOVA_TRAINERS_START+0x270+0x002)  // hack 0x01E6 (FireRed's FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE)
+#define FLAG_SWSH_01E7                     (FLAG_UNOVA_TRAINERS_START+0x270+0x003)  // hack 0x01E7 (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_KINGS_ROCK)
+#define FLAG_SWSH_01E8                     (FLAG_UNOVA_TRAINERS_START+0x270+0x004)  // hack 0x01E8 (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR)
+#define FLAG_SWSH_01E9                     (FLAG_UNOVA_TRAINERS_START+0x270+0x005)  // hack 0x01E9 (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_NUGGET)
 #define FLAG_SWSH_TRAINER_551              (GALAR_TRAINER_FLAGS_A+431)              // hack 0x0727: trainer 551's flag
-#define FLAG_SWSH_A40F                     (KANTO_FLAGS_START+0x310+0x0C6)          // hack 0xA40F
-#define FLAG_SWSH_A418                     (KANTO_FLAGS_START+0x310+0x0C7)          // hack 0xA418
-#define FLAG_SWSH_0BAD                     (KANTO_FLAGS_START+0x310+0x0C8)          // hack 0x0BAD
-#define FLAG_SWSH_0BA7                     (KANTO_FLAGS_START+0x310+0x0C9)          // hack 0x0BA7
-#define FLAG_SWSH_0BAB                     (KANTO_FLAGS_START+0x310+0x0CA)          // hack 0x0BAB
-#define FLAG_SWSH_03E7                     (KANTO_FLAGS_START+0x310+0x0CB)          // hack 0x03E7 (FireRed's FLAG_MYSTERY_GIFT_15)
-#define FLAG_SWSH_03C9                     (KANTO_FLAGS_START+0x310+0x0CC)          // hack 0x03C9 (FireRed's FLAG_0x3C9)
-#define FLAG_SWSH_0510                     (KANTO_FLAGS_START+0x310+0x0CD)          // hack 0x0510
-#define FLAG_SWSH_1065                     (KANTO_FLAGS_START+0x310+0x0CE)          // hack 0x1065
-#define FLAG_SWSH_0AC0                     (KANTO_FLAGS_START+0x310+0x0CF)          // hack 0x0AC0
-#define FLAG_SWSH_03C6                     (KANTO_FLAGS_START+0x310+0x0D0)          // hack 0x03C6 (FireRed's FLAG_0x3C6)
+#define FLAG_SWSH_A40F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x006)  // hack 0xA40F
+#define FLAG_SWSH_A418                     (FLAG_UNOVA_TRAINERS_START+0x270+0x007)  // hack 0xA418
+#define FLAG_SWSH_0BAD                     (FLAG_UNOVA_TRAINERS_START+0x270+0x008)  // hack 0x0BAD
+#define FLAG_SWSH_0BA7                     (FLAG_UNOVA_TRAINERS_START+0x270+0x009)  // hack 0x0BA7
+#define FLAG_SWSH_0BAB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00A)  // hack 0x0BAB
+#define FLAG_SWSH_03E7                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00B)  // hack 0x03E7 (FireRed's FLAG_MYSTERY_GIFT_15)
+#define FLAG_SWSH_03C9                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00C)  // hack 0x03C9 (FireRed's FLAG_0x3C9)
+#define FLAG_SWSH_0510                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00D)  // hack 0x0510
+#define FLAG_SWSH_1065                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00E)  // hack 0x1065
+#define FLAG_SWSH_0AC0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00F)  // hack 0x0AC0
+#define FLAG_SWSH_03C6                     (FLAG_UNOVA_TRAINERS_START+0x270+0x010)  // hack 0x03C6 (FireRed's FLAG_0x3C6)
 #define FLAG_SWSH_TRAINER_562              (GALAR_TRAINER_FLAGS_A+439)              // hack 0x0732: trainer 562's flag
-#define FLAG_SWSH_05FF                     (KANTO_FLAGS_START+0x310+0x0D1)          // hack 0x05FF
-#define FLAG_SWSH_03CA                     (KANTO_FLAGS_START+0x310+0x0D2)          // hack 0x03CA (FireRed's FLAG_0x3CA)
-#define FLAG_SWSH_0026                     (KANTO_FLAGS_START+0x310+0x0D3)          // hack 0x0026 (FireRed's FLAG_0x026)
-#define FLAG_SWSH_0027                     (KANTO_FLAGS_START+0x310+0x0D4)          // hack 0x0027 (FireRed's FLAG_0x027)
-#define FLAG_SWSH_03C5                     (KANTO_FLAGS_START+0x310+0x0D5)          // hack 0x03C5 (FireRed's FLAG_0x3C5)
-#define FLAG_SWSH_071B                     (KANTO_FLAGS_START+0x310+0x0D6)          // hack 0x071B
-#define FLAG_SWSH_03CB                     (KANTO_FLAGS_START+0x310+0x0D7)          // hack 0x03CB (FireRed's FLAG_0x3CB)
-#define FLAG_SWSH_0714                     (KANTO_FLAGS_START+0x310+0x0D8)          // hack 0x0714
+#define FLAG_SWSH_05FF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x011)  // hack 0x05FF
+#define FLAG_SWSH_03CA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x012)  // hack 0x03CA (FireRed's FLAG_0x3CA)
+#define FLAG_SWSH_0026                     (FLAG_UNOVA_TRAINERS_START+0x270+0x013)  // hack 0x0026 (FireRed's FLAG_0x026)
+#define FLAG_SWSH_0027                     (FLAG_UNOVA_TRAINERS_START+0x270+0x014)  // hack 0x0027 (FireRed's FLAG_0x027)
+#define FLAG_SWSH_03C5                     (FLAG_UNOVA_TRAINERS_START+0x270+0x015)  // hack 0x03C5 (FireRed's FLAG_0x3C5)
+#define FLAG_SWSH_071B                     (FLAG_UNOVA_TRAINERS_START+0x270+0x016)  // hack 0x071B
+#define FLAG_SWSH_03CB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x017)  // hack 0x03CB (FireRed's FLAG_0x3CB)
+#define FLAG_SWSH_0714                     (FLAG_UNOVA_TRAINERS_START+0x270+0x018)  // hack 0x0714
 #define FLAG_SWSH_TRAINER_540              (GALAR_TRAINER_FLAGS_A+420)              // hack 0x071C: trainer 540's flag
-#define FLAG_SWSH_03CD                     (KANTO_FLAGS_START+0x310+0x0D9)          // hack 0x03CD (FireRed's FLAG_0x3CD)
-#define FLAG_SWSH_03C4                     (KANTO_FLAGS_START+0x310+0x0DA)          // hack 0x03C4 (FireRed's FLAG_0x3C4)
-#define FLAG_SWSH_0035                     (KANTO_FLAGS_START+0x310+0x0DB)          // hack 0x0035 (FireRed's FLAG_HIDE_POKEHOUSE_FUJI)
-#define FLAG_SWSH_03CC                     (KANTO_FLAGS_START+0x310+0x0DC)          // hack 0x03CC (FireRed's FLAG_0x3CC)
-#define FLAG_SWSH_0903                     (KANTO_FLAGS_START+0x310+0x0DD)          // hack 0x0903
-#define FLAG_SWSH_03C8                     (KANTO_FLAGS_START+0x310+0x0DE)          // hack 0x03C8 (FireRed's FLAG_0x3C8)
-#define FLAG_SWSH_0415                     (KANTO_FLAGS_START+0x310+0x0DF)          // hack 0x0415 (FireRed's FLAG_HIDDEN_ITEM_UNUSED_0x2D)
+#define FLAG_SWSH_03CD                     (FLAG_UNOVA_TRAINERS_START+0x270+0x019)  // hack 0x03CD (FireRed's FLAG_0x3CD)
+#define FLAG_SWSH_03C4                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01A)  // hack 0x03C4 (FireRed's FLAG_0x3C4)
+#define FLAG_SWSH_0035                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01B)  // hack 0x0035 (FireRed's FLAG_HIDE_POKEHOUSE_FUJI)
+#define FLAG_SWSH_03CC                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01C)  // hack 0x03CC (FireRed's FLAG_0x3CC)
+#define FLAG_SWSH_0903                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01D)  // hack 0x0903
+#define FLAG_SWSH_03C8                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01E)  // hack 0x03C8 (FireRed's FLAG_0x3C8)
+#define FLAG_SWSH_0415                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01F)  // hack 0x0415 (FireRed's FLAG_HIDDEN_ITEM_UNUSED_0x2D)
 #define FLAG_SWSH_TRAINER_376              (GALAR_TRAINER_FLAGS_A+292)              // hack 0x0678: trainer 376's flag
 #define FLAG_SWSH_TRAINER_377              (GALAR_TRAINER_FLAGS_A+293)              // hack 0x0679: trainer 377's flag
 #define FLAG_SWSH_TRAINER_384              (GALAR_TRAINER_FLAGS_A+300)              // hack 0x0680: trainer 384's flag
-#define FLAG_SWSH_2081                     (KANTO_FLAGS_START+0x310+0x0E0)          // hack 0x2081
-#define FLAG_SWSH_5A10                     (KANTO_FLAGS_START+0x310+0x0E1)          // hack 0x5A10
-#define FLAG_SWSH_4441                     (KANTO_FLAGS_START+0x310+0x0E2)          // hack 0x4441
-#define FLAG_SWSH_0335                     (KANTO_FLAGS_START+0x310+0x0E3)          // hack 0x0335 (FireRed's FLAG_0x335)
-#define FLAG_SWSH_3201                     (KANTO_FLAGS_START+0x310+0x0E4)          // hack 0x3201
-#define FLAG_SWSH_E1FC                     (KANTO_FLAGS_START+0x310+0x0E5)          // hack 0xE1FC
-#define FLAG_SWSH_6600                     (KANTO_FLAGS_START+0x310+0x0E6)          // hack 0x6600
-#define FLAG_SWSH_6655                     (KANTO_FLAGS_START+0x310+0x0E7)          // hack 0x6655
-#define FLAG_SWSH_39CB                     (KANTO_FLAGS_START+0x310+0x0E8)          // hack 0x39CB
-#define FLAG_SWSH_019A                     (KANTO_FLAGS_START+0x310+0x0E9)          // hack 0x019A (FireRed's FLAG_HIDE_POWER_PLANT_MAX_POTION)
-#define FLAG_SWSH_766B                     (KANTO_FLAGS_START+0x310+0x0EA)          // hack 0x766B
-#define FLAG_SWSH_0344                     (KANTO_FLAGS_START+0x310+0x0EB)          // hack 0x0344 (FireRed's FLAG_0x344)
-#define FLAG_SWSH_3558                     (KANTO_FLAGS_START+0x310+0x0EC)          // hack 0x3558
-#define FLAG_SWSH_DBBB                     (KANTO_FLAGS_START+0x310+0x0ED)          // hack 0xDBBB
-#define FLAG_SWSH_5733                     (KANTO_FLAGS_START+0x310+0x0EE)          // hack 0x5733
-#define FLAG_SWSH_7703                     (KANTO_FLAGS_START+0x310+0x0EF)          // hack 0x7703
-#define FLAG_SWSH_7B10                     (FLAG_UNOVA_TRAINERS_START+0x270+0x000)  // hack 0x7B10
-#define FLAG_SWSH_1063                     (FLAG_UNOVA_TRAINERS_START+0x270+0x001)  // hack 0x1063
-#define FLAG_SWSH_9970                     (FLAG_UNOVA_TRAINERS_START+0x270+0x002)  // hack 0x9970
-#define FLAG_SWSH_75A5                     (FLAG_UNOVA_TRAINERS_START+0x270+0x003)  // hack 0x75A5
-#define FLAG_SWSH_3A24                     (FLAG_UNOVA_TRAINERS_START+0x270+0x004)  // hack 0x3A24
-#define FLAG_SWSH_6638                     (FLAG_UNOVA_TRAINERS_START+0x270+0x005)  // hack 0x6638
-#define FLAG_SWSH_6693                     (FLAG_UNOVA_TRAINERS_START+0x270+0x006)  // hack 0x6693
-#define FLAG_SWSH_6765                     (FLAG_UNOVA_TRAINERS_START+0x270+0x007)  // hack 0x6765
-#define FLAG_SWSH_3620                     (FLAG_UNOVA_TRAINERS_START+0x270+0x008)  // hack 0x3620
-#define FLAG_SWSH_5F14                     (FLAG_UNOVA_TRAINERS_START+0x270+0x009)  // hack 0x5F14
-#define FLAG_SWSH_7933                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00A)  // hack 0x7933
-#define FLAG_SWSH_CA02                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00B)  // hack 0xCA02
-#define FLAG_SWSH_6503                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00C)  // hack 0x6503
-#define FLAG_SWSH_DB00                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00D)  // hack 0xDB00
-#define FLAG_SWSH_5377                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00E)  // hack 0x5377
-#define FLAG_SWSH_8092                     (FLAG_UNOVA_TRAINERS_START+0x270+0x00F)  // hack 0x8092
-#define FLAG_SWSH_3445                     (FLAG_UNOVA_TRAINERS_START+0x270+0x010)  // hack 0x3445
-#define FLAG_SWSH_3812                     (FLAG_UNOVA_TRAINERS_START+0x270+0x011)  // hack 0x3812
-#define FLAG_SWSH_772F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x012)  // hack 0x772F
-#define FLAG_SWSH_3369                     (FLAG_UNOVA_TRAINERS_START+0x270+0x013)  // hack 0x3369
-#define FLAG_SWSH_2073                     (FLAG_UNOVA_TRAINERS_START+0x270+0x014)  // hack 0x2073
-#define FLAG_SWSH_3377                     (FLAG_UNOVA_TRAINERS_START+0x270+0x015)  // hack 0x3377
-#define FLAG_SWSH_E5D5                     (FLAG_UNOVA_TRAINERS_START+0x270+0x016)  // hack 0xE5D5
-#define FLAG_SWSH_D405                     (FLAG_UNOVA_TRAINERS_START+0x270+0x017)  // hack 0xD405
-#define FLAG_SWSH_00F9                     (FLAG_UNOVA_TRAINERS_START+0x270+0x018)  // hack 0x00F9 (FireRed's FLAG_0x0F9)
-#define FLAG_SWSH_1036                     (FLAG_UNOVA_TRAINERS_START+0x270+0x019)  // hack 0x1036
-#define FLAG_SWSH_120A                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01A)  // hack 0x120A
-#define FLAG_SWSH_1700                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01B)  // hack 0x1700
-#define FLAG_SWSH_0F54                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01C)  // hack 0x0F54
-#define FLAG_SWSH_0FF6                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01D)  // hack 0x0FF6
-#define FLAG_SWSH_FF57                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01E)  // hack 0xFF57
-#define FLAG_SWSH_17E0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x01F)  // hack 0x17E0
-#define FLAG_SWSH_2207                     (FLAG_UNOVA_TRAINERS_START+0x270+0x020)  // hack 0x2207
-#define FLAG_SWSH_E5E0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x021)  // hack 0xE5E0
-#define FLAG_SWSH_60F0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x022)  // hack 0x60F0
-#define FLAG_SWSH_3210                     (FLAG_UNOVA_TRAINERS_START+0x270+0x023)  // hack 0x3210
-#define FLAG_SWSH_1FE2                     (FLAG_UNOVA_TRAINERS_START+0x270+0x024)  // hack 0x1FE2
-#define FLAG_SWSH_110B                     (FLAG_UNOVA_TRAINERS_START+0x270+0x025)  // hack 0x110B
-#define FLAG_SWSH_6334                     (FLAG_UNOVA_TRAINERS_START+0x270+0x026)  // hack 0x6334
-#define FLAG_SWSH_4007                     (FLAG_UNOVA_TRAINERS_START+0x270+0x027)  // hack 0x4007
-#define FLAG_SWSH_5300                     (FLAG_UNOVA_TRAINERS_START+0x270+0x028)  // hack 0x5300
-#define FLAG_SWSH_7734                     (FLAG_UNOVA_TRAINERS_START+0x270+0x029)  // hack 0x7734
-#define FLAG_SWSH_7777                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02A)  // hack 0x7777
-#define FLAG_SWSH_55DF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02B)  // hack 0x55DF
-#define FLAG_SWSH_44C1                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02C)  // hack 0x44C1
-#define FLAG_SWSH_C7DD                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02D)  // hack 0xC7DD
-#define FLAG_SWSH_EF10                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02E)  // hack 0xEF10
+#define FLAG_SWSH_2081                     (FLAG_UNOVA_TRAINERS_START+0x270+0x020)  // hack 0x2081
+#define FLAG_SWSH_5A10                     (FLAG_UNOVA_TRAINERS_START+0x270+0x021)  // hack 0x5A10
+#define FLAG_SWSH_4441                     (FLAG_UNOVA_TRAINERS_START+0x270+0x022)  // hack 0x4441
+#define FLAG_SWSH_0335                     (FLAG_UNOVA_TRAINERS_START+0x270+0x023)  // hack 0x0335 (FireRed's FLAG_0x335)
+#define FLAG_SWSH_3201                     (FLAG_UNOVA_TRAINERS_START+0x270+0x024)  // hack 0x3201
+#define FLAG_SWSH_E1FC                     (FLAG_UNOVA_TRAINERS_START+0x270+0x025)  // hack 0xE1FC
+#define FLAG_SWSH_6600                     (FLAG_UNOVA_TRAINERS_START+0x270+0x026)  // hack 0x6600
+#define FLAG_SWSH_6655                     (FLAG_UNOVA_TRAINERS_START+0x270+0x027)  // hack 0x6655
+#define FLAG_SWSH_39CB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x028)  // hack 0x39CB
+#define FLAG_SWSH_019A                     (FLAG_UNOVA_TRAINERS_START+0x270+0x029)  // hack 0x019A (FireRed's FLAG_HIDE_POWER_PLANT_MAX_POTION)
+#define FLAG_SWSH_766B                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02A)  // hack 0x766B
+#define FLAG_SWSH_0344                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02B)  // hack 0x0344 (FireRed's FLAG_0x344)
+#define FLAG_SWSH_3558                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02C)  // hack 0x3558
+#define FLAG_SWSH_DBBB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02D)  // hack 0xDBBB
+#define FLAG_SWSH_5733                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02E)  // hack 0x5733
+#define FLAG_SWSH_7703                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02F)  // hack 0x7703
+#define FLAG_SWSH_7B10                     (FLAG_UNOVA_TRAINERS_START+0x270+0x030)  // hack 0x7B10
+#define FLAG_SWSH_1063                     (FLAG_UNOVA_TRAINERS_START+0x270+0x031)  // hack 0x1063
+#define FLAG_SWSH_9970                     (FLAG_UNOVA_TRAINERS_START+0x270+0x032)  // hack 0x9970
+#define FLAG_SWSH_75A5                     (FLAG_UNOVA_TRAINERS_START+0x270+0x033)  // hack 0x75A5
+#define FLAG_SWSH_3A24                     (FLAG_UNOVA_TRAINERS_START+0x270+0x034)  // hack 0x3A24
+#define FLAG_SWSH_6638                     (FLAG_UNOVA_TRAINERS_START+0x270+0x035)  // hack 0x6638
+#define FLAG_SWSH_6693                     (FLAG_UNOVA_TRAINERS_START+0x270+0x036)  // hack 0x6693
+#define FLAG_SWSH_6765                     (FLAG_UNOVA_TRAINERS_START+0x270+0x037)  // hack 0x6765
+#define FLAG_SWSH_3620                     (FLAG_UNOVA_TRAINERS_START+0x270+0x038)  // hack 0x3620
+#define FLAG_SWSH_5F14                     (FLAG_UNOVA_TRAINERS_START+0x270+0x039)  // hack 0x5F14
+#define FLAG_SWSH_7933                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03A)  // hack 0x7933
+#define FLAG_SWSH_CA02                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03B)  // hack 0xCA02
+#define FLAG_SWSH_6503                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03C)  // hack 0x6503
+#define FLAG_SWSH_DB00                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03D)  // hack 0xDB00
+#define FLAG_SWSH_5377                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03E)  // hack 0x5377
+#define FLAG_SWSH_8092                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03F)  // hack 0x8092
+#define FLAG_SWSH_3445                     (FLAG_UNOVA_TRAINERS_START+0x270+0x040)  // hack 0x3445
+#define FLAG_SWSH_3812                     (FLAG_UNOVA_TRAINERS_START+0x270+0x041)  // hack 0x3812
+#define FLAG_SWSH_772F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x042)  // hack 0x772F
+#define FLAG_SWSH_3369                     (FLAG_UNOVA_TRAINERS_START+0x270+0x043)  // hack 0x3369
+#define FLAG_SWSH_2073                     (FLAG_UNOVA_TRAINERS_START+0x270+0x044)  // hack 0x2073
+#define FLAG_SWSH_3377                     (FLAG_UNOVA_TRAINERS_START+0x270+0x045)  // hack 0x3377
+#define FLAG_SWSH_E5D5                     (FLAG_UNOVA_TRAINERS_START+0x270+0x046)  // hack 0xE5D5
+#define FLAG_SWSH_D405                     (FLAG_UNOVA_TRAINERS_START+0x270+0x047)  // hack 0xD405
+#define FLAG_SWSH_00F9                     (FLAG_UNOVA_TRAINERS_START+0x270+0x048)  // hack 0x00F9 (FireRed's FLAG_0x0F9)
+#define FLAG_SWSH_1036                     (FLAG_UNOVA_TRAINERS_START+0x270+0x049)  // hack 0x1036
+#define FLAG_SWSH_120A                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04A)  // hack 0x120A
+#define FLAG_SWSH_1700                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04B)  // hack 0x1700
+#define FLAG_SWSH_0F54                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04C)  // hack 0x0F54
+#define FLAG_SWSH_0FF6                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04D)  // hack 0x0FF6
+#define FLAG_SWSH_FF57                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04E)  // hack 0xFF57
+#define FLAG_SWSH_17E0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04F)  // hack 0x17E0
+#define FLAG_SWSH_2207                     (FLAG_UNOVA_TRAINERS_START+0x270+0x050)  // hack 0x2207
+#define FLAG_SWSH_E5E0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x051)  // hack 0xE5E0
+#define FLAG_SWSH_60F0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x052)  // hack 0x60F0
+#define FLAG_SWSH_3210                     (FLAG_UNOVA_TRAINERS_START+0x270+0x053)  // hack 0x3210
+#define FLAG_SWSH_1FE2                     (FLAG_UNOVA_TRAINERS_START+0x270+0x054)  // hack 0x1FE2
+#define FLAG_SWSH_110B                     (FLAG_UNOVA_TRAINERS_START+0x270+0x055)  // hack 0x110B
+#define FLAG_SWSH_6334                     (FLAG_UNOVA_TRAINERS_START+0x270+0x056)  // hack 0x6334
+#define FLAG_SWSH_4007                     (FLAG_UNOVA_TRAINERS_START+0x270+0x057)  // hack 0x4007
+#define FLAG_SWSH_5300                     (FLAG_UNOVA_TRAINERS_START+0x270+0x058)  // hack 0x5300
+#define FLAG_SWSH_7734                     (FLAG_UNOVA_TRAINERS_START+0x270+0x059)  // hack 0x7734
+#define FLAG_SWSH_7777                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05A)  // hack 0x7777
+#define FLAG_SWSH_55DF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05B)  // hack 0x55DF
+#define FLAG_SWSH_44C1                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05C)  // hack 0x44C1
+#define FLAG_SWSH_C7DD                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05D)  // hack 0xC7DD
+#define FLAG_SWSH_EF10                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05E)  // hack 0xEF10
 #define FLAG_SWSH_TRAINER_80               (GALAR_TRAINER_FLAGS_A+30)               // hack 0x0550: trainer 80's flag
-#define FLAG_SWSH_5444                     (FLAG_UNOVA_TRAINERS_START+0x270+0x02F)  // hack 0x5444
-#define FLAG_SWSH_5771                     (FLAG_UNOVA_TRAINERS_START+0x270+0x030)  // hack 0x5771
-#define FLAG_SWSH_D00C                     (FLAG_UNOVA_TRAINERS_START+0x270+0x031)  // hack 0xD00C
-#define FLAG_SWSH_7797                     (FLAG_UNOVA_TRAINERS_START+0x270+0x032)  // hack 0x7797
-#define FLAG_SWSH_7775                     (FLAG_UNOVA_TRAINERS_START+0x270+0x033)  // hack 0x7775
-#define FLAG_SWSH_C1DC                     (FLAG_UNOVA_TRAINERS_START+0x270+0x034)  // hack 0xC1DC
-#define FLAG_SWSH_6666                     (FLAG_UNOVA_TRAINERS_START+0x270+0x035)  // hack 0x6666
-#define FLAG_SWSH_361A                     (FLAG_UNOVA_TRAINERS_START+0x270+0x036)  // hack 0x361A
-#define FLAG_SWSH_1757                     (FLAG_UNOVA_TRAINERS_START+0x270+0x037)  // hack 0x1757
-#define FLAG_SWSH_1A04                     (FLAG_UNOVA_TRAINERS_START+0x270+0x038)  // hack 0x1A04
-#define FLAG_SWSH_1276                     (FLAG_UNOVA_TRAINERS_START+0x270+0x039)  // hack 0x1276
-#define FLAG_SWSH_E703                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03A)  // hack 0xE703
-#define FLAG_SWSH_44E7                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03B)  // hack 0x44E7
-#define FLAG_SWSH_C742                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03C)  // hack 0xC742
-#define FLAG_SWSH_9B01                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03D)  // hack 0x9B01
-#define FLAG_SWSH_4501                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03E)  // hack 0x4501
-#define FLAG_SWSH_5234                     (FLAG_UNOVA_TRAINERS_START+0x270+0x03F)  // hack 0x5234
-#define FLAG_SWSH_433F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x040)  // hack 0x433F
-#define FLAG_SWSH_1CF0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x041)  // hack 0x1CF0
+#define FLAG_SWSH_5444                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05F)  // hack 0x5444
+#define FLAG_SWSH_5771                     (FLAG_UNOVA_TRAINERS_START+0x270+0x060)  // hack 0x5771
+#define FLAG_SWSH_D00C                     (FLAG_UNOVA_TRAINERS_START+0x270+0x061)  // hack 0xD00C
+#define FLAG_SWSH_7797                     (FLAG_UNOVA_TRAINERS_START+0x270+0x062)  // hack 0x7797
+#define FLAG_SWSH_7775                     (FLAG_UNOVA_TRAINERS_START+0x270+0x063)  // hack 0x7775
+#define FLAG_SWSH_C1DC                     (FLAG_UNOVA_TRAINERS_START+0x270+0x064)  // hack 0xC1DC
+#define FLAG_SWSH_6666                     (FLAG_UNOVA_TRAINERS_START+0x270+0x065)  // hack 0x6666
+#define FLAG_SWSH_361A                     (FLAG_UNOVA_TRAINERS_START+0x270+0x066)  // hack 0x361A
+#define FLAG_SWSH_1757                     (FLAG_UNOVA_TRAINERS_START+0x270+0x067)  // hack 0x1757
+#define FLAG_SWSH_1A04                     (FLAG_UNOVA_TRAINERS_START+0x270+0x068)  // hack 0x1A04
+#define FLAG_SWSH_1276                     (FLAG_UNOVA_TRAINERS_START+0x270+0x069)  // hack 0x1276
+#define FLAG_SWSH_E703                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06A)  // hack 0xE703
+#define FLAG_SWSH_44E7                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06B)  // hack 0x44E7
+#define FLAG_SWSH_C742                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06C)  // hack 0xC742
+#define FLAG_SWSH_9B01                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06D)  // hack 0x9B01
+#define FLAG_SWSH_4501                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06E)  // hack 0x4501
+#define FLAG_SWSH_5234                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06F)  // hack 0x5234
+#define FLAG_SWSH_433F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x070)  // hack 0x433F
+#define FLAG_SWSH_1CF0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x071)  // hack 0x1CF0
 #define FLAG_SWSH_TRAINER_79               (GALAR_TRAINER_FLAGS_A+29)               // hack 0x054F: trainer 79's flag
-#define FLAG_SWSH_CF41                     (FLAG_UNOVA_TRAINERS_START+0x270+0x042)  // hack 0xCF41
-#define FLAG_SWSH_2A6F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x043)  // hack 0x2A6F
-#define FLAG_SWSH_26DA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x044)  // hack 0x26DA
-#define FLAG_SWSH_FF00                     (FLAG_UNOVA_TRAINERS_START+0x270+0x045)  // hack 0xFF00
-#define FLAG_SWSH_AAF0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x046)  // hack 0xAAF0
-#define FLAG_SWSH_44FF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x047)  // hack 0x44FF
-#define FLAG_SWSH_5598                     (FLAG_UNOVA_TRAINERS_START+0x270+0x048)  // hack 0x5598
-#define FLAG_SWSH_0F4F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x049)  // hack 0x0F4F
-#define FLAG_SWSH_94E4                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04A)  // hack 0x94E4
-#define FLAG_SWSH_4443                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04B)  // hack 0x4443
-#define FLAG_SWSH_F2F2                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04C)  // hack 0xF2F2
-#define FLAG_SWSH_FAF0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04D)  // hack 0xFAF0
-#define FLAG_SWSH_5555                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04E)  // hack 0x5555
-#define FLAG_SWSH_FAAA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x04F)  // hack 0xFAAA
-#define FLAG_SWSH_F444                     (FLAG_UNOVA_TRAINERS_START+0x270+0x050)  // hack 0xF444
-#define FLAG_SWSH_00FA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x051)  // hack 0x00FA (FireRed's FLAG_0x0FA)
-#define FLAG_SWSH_55FF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x052)  // hack 0x55FF
-#define FLAG_SWSH_EEEE                     (FLAG_UNOVA_TRAINERS_START+0x270+0x053)  // hack 0xEEEE
-#define FLAG_SWSH_6040                     (FLAG_UNOVA_TRAINERS_START+0x270+0x054)  // hack 0x6040
-#define FLAG_SWSH_0F0F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x055)  // hack 0x0F0F
-#define FLAG_SWSH_00B8                     (FLAG_UNOVA_TRAINERS_START+0x270+0x056)  // hack 0x00B8 (FireRed's FLAG_0x0B8)
-#define FLAG_SWSH_BBBB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x057)  // hack 0xBBBB
-#define FLAG_SWSH_10BA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x058)  // hack 0x10BA
-#define FLAG_SWSH_3203                     (FLAG_UNOVA_TRAINERS_START+0x270+0x059)  // hack 0x3203
-#define FLAG_SWSH_F001                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05A)  // hack 0xF001
-#define FLAG_SWSH_7503                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05B)  // hack 0x7503
-#define FLAG_SWSH_88F0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05C)  // hack 0x88F0
-#define FLAG_SWSH_2711                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05D)  // hack 0x2711
-#define FLAG_SWSH_5303                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05E)  // hack 0x5303
-#define FLAG_SWSH_F0FD                     (FLAG_UNOVA_TRAINERS_START+0x270+0x05F)  // hack 0xF0FD
-#define FLAG_SWSH_11F6                     (FLAG_UNOVA_TRAINERS_START+0x270+0x060)  // hack 0x11F6
-#define FLAG_SWSH_0300                     (FLAG_UNOVA_TRAINERS_START+0x270+0x061)  // hack 0x0300 (FireRed's FLAG_0x300)
-#define FLAG_SWSH_6422                     (FLAG_UNOVA_TRAINERS_START+0x270+0x062)  // hack 0x6422
-#define FLAG_SWSH_0380                     (FLAG_UNOVA_TRAINERS_START+0x270+0x063)  // hack 0x0380 (FireRed's FLAG_0x380)
-#define FLAG_SWSH_2223                     (FLAG_UNOVA_TRAINERS_START+0x270+0x064)  // hack 0x2223
-#define FLAG_SWSH_8556                     (FLAG_UNOVA_TRAINERS_START+0x270+0x065)  // hack 0x8556
-#define FLAG_SWSH_DB14                     (FLAG_UNOVA_TRAINERS_START+0x270+0x066)  // hack 0xDB14
-#define FLAG_SWSH_F002                     (FLAG_UNOVA_TRAINERS_START+0x270+0x067)  // hack 0xF002
-#define FLAG_SWSH_00E0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x068)  // hack 0x00E0 (FireRed's FLAG_0x0E0)
-#define FLAG_SWSH_DE15                     (FLAG_UNOVA_TRAINERS_START+0x270+0x069)  // hack 0xDE15
-#define FLAG_SWSH_F0EE                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06A)  // hack 0xF0EE
-#define FLAG_SWSH_2222                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06B)  // hack 0x2222
-#define FLAG_SWSH_0022                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06C)  // hack 0x0022 (FireRed's FLAG_0x022)
-#define FLAG_SWSH_5500                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06D)  // hack 0x5500
-#define FLAG_SWSH_0122                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06E)  // hack 0x0122 (FireRed's FLAG_0x122)
-#define FLAG_SWSH_B600                     (FLAG_UNOVA_TRAINERS_START+0x270+0x06F)  // hack 0xB600
-#define FLAG_SWSH_5533                     (FLAG_UNOVA_TRAINERS_START+0x270+0x070)  // hack 0x5533
-#define FLAG_SWSH_2072                     (FLAG_UNOVA_TRAINERS_START+0x270+0x071)  // hack 0x2072
-#define FLAG_SWSH_6900                     (FLAG_UNOVA_TRAINERS_START+0x270+0x072)  // hack 0x6900
-#define FLAG_SWSH_0330                     (FLAG_UNOVA_TRAINERS_START+0x270+0x073)  // hack 0x0330 (FireRed's FLAG_0x330)
-#define FLAG_SWSH_F003                     (FLAG_UNOVA_TRAINERS_START+0x270+0x074)  // hack 0xF003
-#define FLAG_SWSH_320F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x075)  // hack 0x320F
-#define FLAG_SWSH_2F32                     (FLAG_UNOVA_TRAINERS_START+0x270+0x076)  // hack 0x2F32
-#define FLAG_SWSH_2232                     (FLAG_UNOVA_TRAINERS_START+0x270+0x077)  // hack 0x2232
-#define FLAG_SWSH_22F8                     (FLAG_UNOVA_TRAINERS_START+0x270+0x078)  // hack 0x22F8
-#define FLAG_SWSH_FF33                     (FLAG_UNOVA_TRAINERS_START+0x270+0x079)  // hack 0xFF33
-#define FLAG_SWSH_E300                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07A)  // hack 0xE300
-#define FLAG_SWSH_20F0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07B)  // hack 0x20F0
-#define FLAG_SWSH_5FE3                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07C)  // hack 0x5FE3
-#define FLAG_SWSH_4E55                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07D)  // hack 0x4E55
-#define FLAG_SWSH_00AA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07E)  // hack 0x00AA (FireRed's FLAG_HIDE_LORELEIS_HOUSE_FEAROW_DOLL)
-#define FLAG_SWSH_005F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07F)  // hack 0x005F (FireRed's FLAG_HIDE_CELADON_ROCKETS)
-#define FLAG_SWSH_5455                     (FLAG_UNOVA_TRAINERS_START+0x270+0x080)  // hack 0x5455
-#define FLAG_SWSH_55CB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x081)  // hack 0x55CB
-#define FLAG_SWSH_ACAB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x082)  // hack 0xACAB
-#define FLAG_SWSH_ABBF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x083)  // hack 0xABBF
-#define FLAG_SWSH_AA00                     (FLAG_UNOVA_TRAINERS_START+0x270+0x084)  // hack 0xAA00
-#define FLAG_SWSH_B0F0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x085)  // hack 0xB0F0
-#define FLAG_SWSH_00F0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x086)  // hack 0x00F0 (FireRed's FLAG_0x0F0)
-#define FLAG_SWSH_CBAA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x087)  // hack 0xCBAA
-#define FLAG_SWSH_AAFF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x088)  // hack 0xAAFF
-#define FLAG_SWSH_FF9C                     (FLAG_UNOVA_TRAINERS_START+0x270+0x089)  // hack 0xFF9C
-#define FLAG_SWSH_9966                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08A)  // hack 0x9966
-#define FLAG_SWSH_8F00                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08B)  // hack 0x8F00
-#define FLAG_SWSH_CC00                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08C)  // hack 0xCC00
-#define FLAG_SWSH_23BA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08D)  // hack 0x23BA
-#define FLAG_SWSH_AA97                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08E)  // hack 0xAA97
-#define FLAG_SWSH_B900                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08F)  // hack 0xB900
-#define FLAG_SWSH_F000                     (FLAG_UNOVA_START+0xAD0+0x000)           // hack 0xF000
-#define FLAG_SWSH_EE22                     (FLAG_UNOVA_START+0xAD0+0x001)           // hack 0xEE22
-#define FLAG_SWSH_3E33                     (FLAG_UNOVA_START+0xAD0+0x002)           // hack 0x3E33
-#define FLAG_SWSH_3300                     (FLAG_UNOVA_START+0xAD0+0x003)           // hack 0x3300
-#define FLAG_SWSH_EE23                     (FLAG_UNOVA_START+0xAD0+0x004)           // hack 0xEE23
-#define FLAG_SWSH_23F2                     (FLAG_UNOVA_START+0xAD0+0x005)           // hack 0x23F2
-#define FLAG_SWSH_FE00                     (FLAG_UNOVA_START+0xAD0+0x006)           // hack 0xFE00
-#define FLAG_SWSH_33D3                     (FLAG_UNOVA_START+0xAD0+0x007)           // hack 0x33D3
-#define FLAG_SWSH_5544                     (FLAG_UNOVA_START+0xAD0+0x008)           // hack 0x5544
-#define FLAG_SWSH_44C4                     (FLAG_UNOVA_START+0xAD0+0x009)           // hack 0x44C4
-#define FLAG_SWSH_55BB                     (FLAG_UNOVA_START+0xAD0+0x00A)           // hack 0x55BB
-#define FLAG_SWSH_BCFA                     (FLAG_UNOVA_START+0xAD0+0x00B)           // hack 0xBCFA
-#define FLAG_SWSH_9BAA                     (FLAG_UNOVA_START+0xAD0+0x00C)           // hack 0x9BAA
-#define FLAG_SWSH_0B00                     (FLAG_UNOVA_START+0xAD0+0x00D)           // hack 0x0B00
-#define FLAG_SWSH_00BA                     (FLAG_UNOVA_START+0xAD0+0x00E)           // hack 0x00BA (FireRed's FLAG_0x0BA)
-#define FLAG_SWSH_BACB                     (FLAG_UNOVA_START+0xAD0+0x00F)           // hack 0xBACB
-#define FLAG_SWSH_AAAA                     (FLAG_UNOVA_START+0xAD0+0x010)           // hack 0xAAAA
-#define FLAG_SWSH_CA99                     (FLAG_UNOVA_START+0xAD0+0x011)           // hack 0xCA99
-#define FLAG_SWSH_CF0B                     (FLAG_UNOVA_START+0xAD0+0x012)           // hack 0xCF0B
-#define FLAG_SWSH_22F2                     (FLAG_UNOVA_START+0xAD0+0x013)           // hack 0x22F2
-#define FLAG_SWSH_6966                     (FLAG_UNOVA_START+0xAD0+0x014)           // hack 0x6966
-#define FLAG_SWSH_66F9                     (FLAG_UNOVA_START+0xAD0+0x015)           // hack 0x66F9
-#define FLAG_SWSH_BFAB                     (FLAG_UNOVA_START+0xAD0+0x016)           // hack 0xBFAB
-#define FLAG_SWSH_AA22                     (FLAG_UNOVA_START+0xAD0+0x017)           // hack 0xAA22
-#define FLAG_SWSH_AFFC                     (FLAG_UNOVA_START+0xAD0+0x018)           // hack 0xAFFC
-#define FLAG_SWSH_33E2                     (FLAG_UNOVA_START+0xAD0+0x019)           // hack 0x33E2
-#define FLAG_SWSH_EE00                     (FLAG_UNOVA_START+0xAD0+0x01A)           // hack 0xEE00
-#define FLAG_SWSH_00FC                     (FLAG_UNOVA_START+0xAD0+0x01B)           // hack 0x00FC (FireRed's FLAG_0x0FC)
-#define FLAG_SWSH_3333                     (FLAG_UNOVA_START+0xAD0+0x01C)           // hack 0x3333
-#define FLAG_SWSH_EF2E                     (FLAG_UNOVA_START+0xAD0+0x01D)           // hack 0xEF2E
-#define FLAG_SWSH_2200                     (FLAG_UNOVA_START+0xAD0+0x01E)           // hack 0x2200
-#define FLAG_SWSH_0055                     (FLAG_UNOVA_START+0xAD0+0x01F)           // hack 0x0055 (FireRed's FLAG_HIDE_VIRIDIAN_GIOVANNI)
-#define FLAG_SWSH_4500                     (FLAG_UNOVA_START+0xAD0+0x020)           // hack 0x4500
-#define FLAG_SWSH_EE5C                     (FLAG_UNOVA_START+0xAD0+0x021)           // hack 0xEE5C
-#define FLAG_SWSH_35DD                     (FLAG_UNOVA_START+0xAD0+0x022)           // hack 0x35DD
-#define FLAG_SWSH_4355                     (FLAG_UNOVA_START+0xAD0+0x023)           // hack 0x4355
-#define FLAG_SWSH_4455                     (FLAG_UNOVA_START+0xAD0+0x024)           // hack 0x4455
-#define FLAG_SWSH_45AA                     (FLAG_UNOVA_START+0xAD0+0x025)           // hack 0x45AA
-#define FLAG_SWSH_AABA                     (FLAG_UNOVA_START+0xAD0+0x026)           // hack 0xAABA
-#define FLAG_SWSH_AA69                     (FLAG_UNOVA_START+0xAD0+0x027)           // hack 0xAA69
-#define FLAG_SWSH_AF00                     (FLAG_UNOVA_START+0xAD0+0x028)           // hack 0xAF00
-#define FLAG_SWSH_0209                     (FLAG_UNOVA_START+0xAD0+0x029)           // hack 0x0209 (FireRed's FLAG_0x209)
-#define FLAG_SWSH_03D3                     (FLAG_UNOVA_START+0xAD0+0x02A)           // hack 0x03D3 (FireRed's FLAG_0x3D3)
-#define FLAG_SWSH_410B                     (FLAG_UNOVA_START+0xAD0+0x02B)           // hack 0x410B
-#define FLAG_SWSH_03CE                     (FLAG_UNOVA_START+0xAD0+0x02C)           // hack 0x03CE (FireRed's FLAG_0x3CE)
-#define FLAG_SWSH_03E6                     (FLAG_GALAR_EXTRA_START+0x000)           // hack 0x03E6 (FireRed's FLAG_MYSTERY_GIFT_14)
-#define FLAG_SWSH_A436                     (FLAG_GALAR_EXTRA_START+0x001)           // hack 0xA436
-#define FLAG_SWSH_0BA8                     (FLAG_GALAR_EXTRA_START+0x002)           // hack 0x0BA8
-#define FLAG_SWSH_04EF                     (FLAG_GALAR_EXTRA_START+0x003)           // hack 0x04EF (FireRed's FLAG_0x4EF)
-#define FLAG_SWSH_F9C2                     (FLAG_GALAR_EXTRA_START+0x004)           // hack 0xF9C2
-#define FLAG_SWSH_0BA9                     (FLAG_GALAR_EXTRA_START+0x005)           // hack 0x0BA9
-#define FLAG_SWSH_0BAA                     (FLAG_GALAR_EXTRA_START+0x006)           // hack 0x0BAA
-#define FLAG_SWSH_023A                     (FLAG_GALAR_EXTRA_START+0x007)           // hack 0x023A (FireRed's FLAG_GOT_HM04)
-#define FLAG_SWSH_0057                     (FLAG_GALAR_EXTRA_START+0x008)           // hack 0x0057 (FireRed's FLAG_HIDE_EEVEE_BALL)
-#define FLAG_SWSH_0A00                     (FLAG_GALAR_EXTRA_START+0x009)           // hack 0x0A00
-#define FLAG_SWSH_0169                     (FLAG_GALAR_EXTRA_START+0x00A)           // hack 0x0169 (FireRed's FLAG_HIDE_SSANNE_B1F_ROOM5_SUPER_POTION)
-#define FLAG_SWSH_03DF                     (FLAG_GALAR_EXTRA_START+0x00B)           // hack 0x03DF (FireRed's FLAG_MYSTERY_GIFT_7)
-#define FLAG_SWSH_03CF                     (FLAG_GALAR_EXTRA_START+0x00C)           // hack 0x03CF (FireRed's FLAG_0x3CF)
-#define FLAG_SWSH_03E0                     (FLAG_GALAR_EXTRA_START+0x00D)           // hack 0x03E0 (FireRed's FLAG_MYSTERY_GIFT_8)
-#define FLAG_SWSH_03C7                     (FLAG_GALAR_EXTRA_START+0x00E)           // hack 0x03C7 (FireRed's FLAG_0x3C7)
-#define FLAG_SWSH_0AFD                     (FLAG_GALAR_EXTRA_START+0x00F)           // hack 0x0AFD
-#define FLAG_SWSH_0AFC                     (FLAG_GALAR_EXTRA_START+0x010)           // hack 0x0AFC
-#define FLAG_SWSH_0AFE                     (FLAG_GALAR_EXTRA_START+0x011)           // hack 0x0AFE
-#define FLAG_SWSH_0BAC                     (FLAG_GALAR_EXTRA_START+0x012)           // hack 0x0BAC
-#define FLAG_SWSH_0BA3                     (FLAG_GALAR_EXTRA_START+0x013)           // hack 0x0BA3
-#define FLAG_SWSH_0060                     (FLAG_GALAR_EXTRA_START+0x014)           // hack 0x0060 (FireRed's FLAG_HIDE_DOJO_HITMONLEE_BALL)
-#define FLAG_SWSH_0061                     (FLAG_GALAR_EXTRA_START+0x015)           // hack 0x0061 (FireRed's FLAG_HIDE_DOJO_HITMONCHAN_BALL)
-#define FLAG_SWSH_0BB0                     (FLAG_GALAR_EXTRA_START+0x016)           // hack 0x0BB0
-#define FLAG_SWSH_03C3                     (FLAG_GALAR_EXTRA_START+0x017)           // hack 0x03C3 (FireRed's FLAG_0x3C3)
-#define FLAG_SWSH_A435                     (FLAG_GALAR_EXTRA_START+0x018)           // hack 0xA435
-#define FLAG_SWSH_A416                     (FLAG_GALAR_EXTRA_START+0x019)           // hack 0xA416
-#define FLAG_SWSH_A417                     (FLAG_GALAR_EXTRA_START+0x01A)           // hack 0xA417
-#define FLAG_SWSH_13F2                     (FLAG_GALAR_EXTRA_START+0x01B)           // hack 0x13F2
-#define FLAG_SWSH_13F1                     (FLAG_GALAR_EXTRA_START+0x01C)           // hack 0x13F1
-#define FLAG_SWSH_13F3                     (FLAG_GALAR_EXTRA_START+0x01D)           // hack 0x13F3
-#define FLAG_SWSH_13F4                     (FLAG_GALAR_EXTRA_START+0x01E)           // hack 0x13F4
-#define FLAG_SWSH_0073                     (FLAG_GALAR_EXTRA_START+0x01F)           // hack 0x0073 (FireRed's FLAG_HIDE_ONE_ISLAND_POKECENTER_CELIO)
-#define FLAG_SWSH_0074                     (FLAG_GALAR_EXTRA_START+0x020)           // hack 0x0074 (FireRed's FLAG_HIDE_TWO_ISLAND_GAME_CORNER_BIKER)
-#define FLAG_SWSH_A419                     (FLAG_GALAR_EXTRA_START+0x021)           // hack 0xA419
-#define FLAG_SWSH_A420                     (FLAG_GALAR_EXTRA_START+0x022)           // hack 0xA420
-#define FLAG_SWSH_0F24                     (FLAG_GALAR_EXTRA_START+0x023)           // hack 0x0F24
-#define FLAG_SWSH_36FF                     (FLAG_GALAR_EXTRA_START+0x024)           // hack 0x36FF
-#define FLAG_SWSH_0EF8                     (FLAG_GALAR_EXTRA_START+0x025)           // hack 0x0EF8
-#define FLAG_SWSH_1601                     (FLAG_GALAR_EXTRA_START+0x026)           // hack 0x1601
-#define FLAG_SWSH_35FF                     (FLAG_GALAR_EXTRA_START+0x027)           // hack 0x35FF
-#define FLAG_SWSH_1600                     (FLAG_GALAR_EXTRA_START+0x028)           // hack 0x1600
-#define FLAG_SWSH_07B9                     (FLAG_GALAR_EXTRA_START+0x029)           // hack 0x07B9
-#define FLAG_SWSH_07BB                     (FLAG_GALAR_EXTRA_START+0x02A)           // hack 0x07BB
-#define FLAG_SWSH_07BC                     (FLAG_GALAR_EXTRA_START+0x02B)           // hack 0x07BC
-#define FLAG_SWSH_1605                     (FLAG_GALAR_EXTRA_START+0x02C)           // hack 0x1605
-#define FLAG_SWSH_07AA                     (FLAG_GALAR_EXTRA_START+0x02D)           // hack 0x07AA
-#define FLAG_SWSH_07A8                     (FLAG_GALAR_EXTRA_START+0x02E)           // hack 0x07A8
-#define FLAG_SWSH_07A7                     (FLAG_GALAR_EXTRA_START+0x02F)           // hack 0x07A7
-#define FLAG_SWSH_07A6                     (FLAG_GALAR_EXTRA_START+0x030)           // hack 0x07A6
-#define FLAG_SWSH_07A9                     (FLAG_GALAR_EXTRA_START+0x031)           // hack 0x07A9
-#define FLAG_SWSH_07A4                     (FLAG_GALAR_EXTRA_START+0x032)           // hack 0x07A4
-#define FLAG_SWSH_07A5                     (FLAG_GALAR_EXTRA_START+0x033)           // hack 0x07A5
-#define FLAG_SWSH_07A3                     (FLAG_GALAR_EXTRA_START+0x034)           // hack 0x07A3
-#define FLAG_SWSH_07A2                     (FLAG_GALAR_EXTRA_START+0x035)           // hack 0x07A2
-#define FLAG_SWSH_160E                     (FLAG_GALAR_EXTRA_START+0x036)           // hack 0x160E
-#define FLAG_SWSH_07B2                     (FLAG_GALAR_EXTRA_START+0x037)           // hack 0x07B2
-#define FLAG_SWSH_07B3                     (FLAG_GALAR_EXTRA_START+0x038)           // hack 0x07B3
+#define FLAG_SWSH_CF41                     (FLAG_UNOVA_TRAINERS_START+0x270+0x072)  // hack 0xCF41
+#define FLAG_SWSH_2A6F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x073)  // hack 0x2A6F
+#define FLAG_SWSH_26DA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x074)  // hack 0x26DA
+#define FLAG_SWSH_FF00                     (FLAG_UNOVA_TRAINERS_START+0x270+0x075)  // hack 0xFF00
+#define FLAG_SWSH_AAF0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x076)  // hack 0xAAF0
+#define FLAG_SWSH_44FF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x077)  // hack 0x44FF
+#define FLAG_SWSH_5598                     (FLAG_UNOVA_TRAINERS_START+0x270+0x078)  // hack 0x5598
+#define FLAG_SWSH_0F4F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x079)  // hack 0x0F4F
+#define FLAG_SWSH_94E4                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07A)  // hack 0x94E4
+#define FLAG_SWSH_4443                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07B)  // hack 0x4443
+#define FLAG_SWSH_F2F2                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07C)  // hack 0xF2F2
+#define FLAG_SWSH_FAF0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07D)  // hack 0xFAF0
+#define FLAG_SWSH_5555                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07E)  // hack 0x5555
+#define FLAG_SWSH_FAAA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x07F)  // hack 0xFAAA
+#define FLAG_SWSH_F444                     (FLAG_UNOVA_TRAINERS_START+0x270+0x080)  // hack 0xF444
+#define FLAG_SWSH_00FA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x081)  // hack 0x00FA (FireRed's FLAG_0x0FA)
+#define FLAG_SWSH_55FF                     (FLAG_UNOVA_TRAINERS_START+0x270+0x082)  // hack 0x55FF
+#define FLAG_SWSH_EEEE                     (FLAG_UNOVA_TRAINERS_START+0x270+0x083)  // hack 0xEEEE
+#define FLAG_SWSH_6040                     (FLAG_UNOVA_TRAINERS_START+0x270+0x084)  // hack 0x6040
+#define FLAG_SWSH_0F0F                     (FLAG_UNOVA_TRAINERS_START+0x270+0x085)  // hack 0x0F0F
+#define FLAG_SWSH_00B8                     (FLAG_UNOVA_TRAINERS_START+0x270+0x086)  // hack 0x00B8 (FireRed's FLAG_0x0B8)
+#define FLAG_SWSH_BBBB                     (FLAG_UNOVA_TRAINERS_START+0x270+0x087)  // hack 0xBBBB
+#define FLAG_SWSH_10BA                     (FLAG_UNOVA_TRAINERS_START+0x270+0x088)  // hack 0x10BA
+#define FLAG_SWSH_3203                     (FLAG_UNOVA_TRAINERS_START+0x270+0x089)  // hack 0x3203
+#define FLAG_SWSH_F001                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08A)  // hack 0xF001
+#define FLAG_SWSH_7503                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08B)  // hack 0x7503
+#define FLAG_SWSH_88F0                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08C)  // hack 0x88F0
+#define FLAG_SWSH_2711                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08D)  // hack 0x2711
+#define FLAG_SWSH_5303                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08E)  // hack 0x5303
+#define FLAG_SWSH_F0FD                     (FLAG_UNOVA_TRAINERS_START+0x270+0x08F)  // hack 0xF0FD
+#define FLAG_SWSH_11F6                     (FLAG_UNOVA_START+0xAD0+0x000)           // hack 0x11F6
+#define FLAG_SWSH_0300                     (FLAG_UNOVA_START+0xAD0+0x001)           // hack 0x0300 (FireRed's FLAG_0x300)
+#define FLAG_SWSH_6422                     (FLAG_UNOVA_START+0xAD0+0x002)           // hack 0x6422
+#define FLAG_SWSH_0380                     (FLAG_UNOVA_START+0xAD0+0x003)           // hack 0x0380 (FireRed's FLAG_0x380)
+#define FLAG_SWSH_2223                     (FLAG_UNOVA_START+0xAD0+0x004)           // hack 0x2223
+#define FLAG_SWSH_8556                     (FLAG_UNOVA_START+0xAD0+0x005)           // hack 0x8556
+#define FLAG_SWSH_DB14                     (FLAG_UNOVA_START+0xAD0+0x006)           // hack 0xDB14
+#define FLAG_SWSH_F002                     (FLAG_UNOVA_START+0xAD0+0x007)           // hack 0xF002
+#define FLAG_SWSH_00E0                     (FLAG_UNOVA_START+0xAD0+0x008)           // hack 0x00E0 (FireRed's FLAG_0x0E0)
+#define FLAG_SWSH_DE15                     (FLAG_UNOVA_START+0xAD0+0x009)           // hack 0xDE15
+#define FLAG_SWSH_F0EE                     (FLAG_UNOVA_START+0xAD0+0x00A)           // hack 0xF0EE
+#define FLAG_SWSH_2222                     (FLAG_UNOVA_START+0xAD0+0x00B)           // hack 0x2222
+#define FLAG_SWSH_0022                     (FLAG_UNOVA_START+0xAD0+0x00C)           // hack 0x0022 (FireRed's FLAG_0x022)
+#define FLAG_SWSH_5500                     (FLAG_UNOVA_START+0xAD0+0x00D)           // hack 0x5500
+#define FLAG_SWSH_0122                     (FLAG_UNOVA_START+0xAD0+0x00E)           // hack 0x0122 (FireRed's FLAG_0x122)
+#define FLAG_SWSH_B600                     (FLAG_UNOVA_START+0xAD0+0x00F)           // hack 0xB600
+#define FLAG_SWSH_5533                     (FLAG_UNOVA_START+0xAD0+0x010)           // hack 0x5533
+#define FLAG_SWSH_2072                     (FLAG_UNOVA_START+0xAD0+0x011)           // hack 0x2072
+#define FLAG_SWSH_6900                     (FLAG_UNOVA_START+0xAD0+0x012)           // hack 0x6900
+#define FLAG_SWSH_0330                     (FLAG_UNOVA_START+0xAD0+0x013)           // hack 0x0330 (FireRed's FLAG_0x330)
+#define FLAG_SWSH_F003                     (FLAG_UNOVA_START+0xAD0+0x014)           // hack 0xF003
+#define FLAG_SWSH_320F                     (FLAG_UNOVA_START+0xAD0+0x015)           // hack 0x320F
+#define FLAG_SWSH_2F32                     (FLAG_UNOVA_START+0xAD0+0x016)           // hack 0x2F32
+#define FLAG_SWSH_2232                     (FLAG_UNOVA_START+0xAD0+0x017)           // hack 0x2232
+#define FLAG_SWSH_22F8                     (FLAG_UNOVA_START+0xAD0+0x018)           // hack 0x22F8
+#define FLAG_SWSH_FF33                     (FLAG_UNOVA_START+0xAD0+0x019)           // hack 0xFF33
+#define FLAG_SWSH_E300                     (FLAG_UNOVA_START+0xAD0+0x01A)           // hack 0xE300
+#define FLAG_SWSH_20F0                     (FLAG_UNOVA_START+0xAD0+0x01B)           // hack 0x20F0
+#define FLAG_SWSH_5FE3                     (FLAG_UNOVA_START+0xAD0+0x01C)           // hack 0x5FE3
+#define FLAG_SWSH_4E55                     (FLAG_UNOVA_START+0xAD0+0x01D)           // hack 0x4E55
+#define FLAG_SWSH_00AA                     (FLAG_UNOVA_START+0xAD0+0x01E)           // hack 0x00AA (FireRed's FLAG_HIDE_LORELEIS_HOUSE_FEAROW_DOLL)
+#define FLAG_SWSH_005F                     (FLAG_UNOVA_START+0xAD0+0x01F)           // hack 0x005F (FireRed's FLAG_HIDE_CELADON_ROCKETS)
+#define FLAG_SWSH_5455                     (FLAG_UNOVA_START+0xAD0+0x020)           // hack 0x5455
+#define FLAG_SWSH_55CB                     (FLAG_UNOVA_START+0xAD0+0x021)           // hack 0x55CB
+#define FLAG_SWSH_ACAB                     (FLAG_UNOVA_START+0xAD0+0x022)           // hack 0xACAB
+#define FLAG_SWSH_ABBF                     (FLAG_UNOVA_START+0xAD0+0x023)           // hack 0xABBF
+#define FLAG_SWSH_AA00                     (FLAG_UNOVA_START+0xAD0+0x024)           // hack 0xAA00
+#define FLAG_SWSH_B0F0                     (FLAG_UNOVA_START+0xAD0+0x025)           // hack 0xB0F0
+#define FLAG_SWSH_00F0                     (FLAG_UNOVA_START+0xAD0+0x026)           // hack 0x00F0 (FireRed's FLAG_0x0F0)
+#define FLAG_SWSH_CBAA                     (FLAG_UNOVA_START+0xAD0+0x027)           // hack 0xCBAA
+#define FLAG_SWSH_AAFF                     (FLAG_UNOVA_START+0xAD0+0x028)           // hack 0xAAFF
+#define FLAG_SWSH_FF9C                     (FLAG_UNOVA_START+0xAD0+0x029)           // hack 0xFF9C
+#define FLAG_SWSH_9966                     (FLAG_UNOVA_START+0xAD0+0x02A)           // hack 0x9966
+#define FLAG_SWSH_8F00                     (FLAG_UNOVA_START+0xAD0+0x02B)           // hack 0x8F00
+#define FLAG_SWSH_CC00                     (FLAG_UNOVA_START+0xAD0+0x02C)           // hack 0xCC00
+#define FLAG_SWSH_23BA                     (FLAG_GALAR_EXTRA_START+0x000)           // hack 0x23BA
+#define FLAG_SWSH_AA97                     (FLAG_GALAR_EXTRA_START+0x001)           // hack 0xAA97
+#define FLAG_SWSH_B900                     (FLAG_GALAR_EXTRA_START+0x002)           // hack 0xB900
+#define FLAG_SWSH_F000                     (FLAG_GALAR_EXTRA_START+0x003)           // hack 0xF000
+#define FLAG_SWSH_EE22                     (FLAG_GALAR_EXTRA_START+0x004)           // hack 0xEE22
+#define FLAG_SWSH_3E33                     (FLAG_GALAR_EXTRA_START+0x005)           // hack 0x3E33
+#define FLAG_SWSH_3300                     (FLAG_GALAR_EXTRA_START+0x006)           // hack 0x3300
+#define FLAG_SWSH_EE23                     (FLAG_GALAR_EXTRA_START+0x007)           // hack 0xEE23
+#define FLAG_SWSH_23F2                     (FLAG_GALAR_EXTRA_START+0x008)           // hack 0x23F2
+#define FLAG_SWSH_FE00                     (FLAG_GALAR_EXTRA_START+0x009)           // hack 0xFE00
+#define FLAG_SWSH_33D3                     (FLAG_GALAR_EXTRA_START+0x00A)           // hack 0x33D3
+#define FLAG_SWSH_5544                     (FLAG_GALAR_EXTRA_START+0x00B)           // hack 0x5544
+#define FLAG_SWSH_44C4                     (FLAG_GALAR_EXTRA_START+0x00C)           // hack 0x44C4
+#define FLAG_SWSH_55BB                     (FLAG_GALAR_EXTRA_START+0x00D)           // hack 0x55BB
+#define FLAG_SWSH_BCFA                     (FLAG_GALAR_EXTRA_START+0x00E)           // hack 0xBCFA
+#define FLAG_SWSH_9BAA                     (FLAG_GALAR_EXTRA_START+0x00F)           // hack 0x9BAA
+#define FLAG_SWSH_0B00                     (FLAG_GALAR_EXTRA_START+0x010)           // hack 0x0B00
+#define FLAG_SWSH_00BA                     (FLAG_GALAR_EXTRA_START+0x011)           // hack 0x00BA (FireRed's FLAG_0x0BA)
+#define FLAG_SWSH_BACB                     (FLAG_GALAR_EXTRA_START+0x012)           // hack 0xBACB
+#define FLAG_SWSH_AAAA                     (FLAG_GALAR_EXTRA_START+0x013)           // hack 0xAAAA
+#define FLAG_SWSH_CA99                     (FLAG_GALAR_EXTRA_START+0x014)           // hack 0xCA99
+#define FLAG_SWSH_CF0B                     (FLAG_GALAR_EXTRA_START+0x015)           // hack 0xCF0B
+#define FLAG_SWSH_22F2                     (FLAG_GALAR_EXTRA_START+0x016)           // hack 0x22F2
+#define FLAG_SWSH_6966                     (FLAG_GALAR_EXTRA_START+0x017)           // hack 0x6966
+#define FLAG_SWSH_66F9                     (FLAG_GALAR_EXTRA_START+0x018)           // hack 0x66F9
+#define FLAG_SWSH_BFAB                     (FLAG_GALAR_EXTRA_START+0x019)           // hack 0xBFAB
+#define FLAG_SWSH_AA22                     (FLAG_GALAR_EXTRA_START+0x01A)           // hack 0xAA22
+#define FLAG_SWSH_AFFC                     (FLAG_GALAR_EXTRA_START+0x01B)           // hack 0xAFFC
+#define FLAG_SWSH_33E2                     (FLAG_GALAR_EXTRA_START+0x01C)           // hack 0x33E2
+#define FLAG_SWSH_EE00                     (FLAG_GALAR_EXTRA_START+0x01D)           // hack 0xEE00
+#define FLAG_SWSH_00FC                     (FLAG_GALAR_EXTRA_START+0x01E)           // hack 0x00FC (FireRed's FLAG_0x0FC)
+#define FLAG_SWSH_3333                     (FLAG_GALAR_EXTRA_START+0x01F)           // hack 0x3333
+#define FLAG_SWSH_EF2E                     (FLAG_GALAR_EXTRA_START+0x020)           // hack 0xEF2E
+#define FLAG_SWSH_2200                     (FLAG_GALAR_EXTRA_START+0x021)           // hack 0x2200
+#define FLAG_SWSH_0055                     (FLAG_GALAR_EXTRA_START+0x022)           // hack 0x0055 (FireRed's FLAG_HIDE_VIRIDIAN_GIOVANNI)
+#define FLAG_SWSH_4500                     (FLAG_GALAR_EXTRA_START+0x023)           // hack 0x4500
+#define FLAG_SWSH_EE5C                     (FLAG_GALAR_EXTRA_START+0x024)           // hack 0xEE5C
+#define FLAG_SWSH_35DD                     (FLAG_GALAR_EXTRA_START+0x025)           // hack 0x35DD
+#define FLAG_SWSH_4355                     (FLAG_GALAR_EXTRA_START+0x026)           // hack 0x4355
+#define FLAG_SWSH_4455                     (FLAG_GALAR_EXTRA_START+0x027)           // hack 0x4455
+#define FLAG_SWSH_45AA                     (FLAG_GALAR_EXTRA_START+0x028)           // hack 0x45AA
+#define FLAG_SWSH_AABA                     (FLAG_GALAR_EXTRA_START+0x029)           // hack 0xAABA
+#define FLAG_SWSH_AA69                     (FLAG_GALAR_EXTRA_START+0x02A)           // hack 0xAA69
+#define FLAG_SWSH_AF00                     (FLAG_GALAR_EXTRA_START+0x02B)           // hack 0xAF00
+#define FLAG_SWSH_0209                     (FLAG_GALAR_EXTRA_START+0x02C)           // hack 0x0209 (FireRed's FLAG_0x209)
+#define FLAG_SWSH_03D3                     (FLAG_GALAR_EXTRA_START+0x02D)           // hack 0x03D3 (FireRed's FLAG_0x3D3)
+#define FLAG_SWSH_410B                     (FLAG_GALAR_EXTRA_START+0x02E)           // hack 0x410B
+#define FLAG_SWSH_03CE                     (FLAG_GALAR_EXTRA_START+0x02F)           // hack 0x03CE (FireRed's FLAG_0x3CE)
+#define FLAG_SWSH_03E6                     (FLAG_GALAR_EXTRA_START+0x030)           // hack 0x03E6 (FireRed's FLAG_MYSTERY_GIFT_14)
+#define FLAG_SWSH_A436                     (FLAG_GALAR_EXTRA_START+0x031)           // hack 0xA436
+#define FLAG_SWSH_0BA8                     (FLAG_GALAR_EXTRA_START+0x032)           // hack 0x0BA8
+#define FLAG_SWSH_04EF                     (FLAG_GALAR_EXTRA_START+0x033)           // hack 0x04EF (FireRed's FLAG_0x4EF)
+#define FLAG_SWSH_F9C2                     (FLAG_GALAR_EXTRA_START+0x034)           // hack 0xF9C2
+#define FLAG_SWSH_0BA9                     (FLAG_GALAR_EXTRA_START+0x035)           // hack 0x0BA9
+#define FLAG_SWSH_0BAA                     (FLAG_GALAR_EXTRA_START+0x036)           // hack 0x0BAA
+#define FLAG_SWSH_023A                     (FLAG_GALAR_EXTRA_START+0x037)           // hack 0x023A (FireRed's FLAG_GOT_HM04)
+#define FLAG_SWSH_0057                     (FLAG_GALAR_EXTRA_START+0x038)           // hack 0x0057 (FireRed's FLAG_HIDE_EEVEE_BALL)
+#define FLAG_SWSH_0A00                     (FLAG_GALAR_EXTRA_START+0x039)           // hack 0x0A00
+#define FLAG_SWSH_0169                     (FLAG_GALAR_EXTRA_START+0x03A)           // hack 0x0169 (FireRed's FLAG_HIDE_SSANNE_B1F_ROOM5_SUPER_POTION)
+#define FLAG_SWSH_03DF                     (FLAG_GALAR_EXTRA_START+0x03B)           // hack 0x03DF (FireRed's FLAG_MYSTERY_GIFT_7)
+#define FLAG_SWSH_03CF                     (FLAG_GALAR_EXTRA_START+0x03C)           // hack 0x03CF (FireRed's FLAG_0x3CF)
+#define FLAG_SWSH_03E0                     (FLAG_GALAR_EXTRA_START+0x03D)           // hack 0x03E0 (FireRed's FLAG_MYSTERY_GIFT_8)
+#define FLAG_SWSH_03C7                     (FLAG_GALAR_EXTRA_START+0x03E)           // hack 0x03C7 (FireRed's FLAG_0x3C7)
+#define FLAG_SWSH_0AFD                     (FLAG_GALAR_EXTRA_START+0x03F)           // hack 0x0AFD
+#define FLAG_SWSH_0AFC                     (FLAG_GALAR_EXTRA_START+0x040)           // hack 0x0AFC
+#define FLAG_SWSH_0AFE                     (FLAG_GALAR_EXTRA_START+0x041)           // hack 0x0AFE
+#define FLAG_SWSH_0BAC                     (FLAG_GALAR_EXTRA_START+0x042)           // hack 0x0BAC
+#define FLAG_SWSH_0BA3                     (FLAG_GALAR_EXTRA_START+0x043)           // hack 0x0BA3
+#define FLAG_SWSH_0060                     (FLAG_GALAR_EXTRA_START+0x044)           // hack 0x0060 (FireRed's FLAG_HIDE_DOJO_HITMONLEE_BALL)
+#define FLAG_SWSH_0061                     (FLAG_GALAR_EXTRA_START+0x045)           // hack 0x0061 (FireRed's FLAG_HIDE_DOJO_HITMONCHAN_BALL)
+#define FLAG_SWSH_0BB0                     (FLAG_GALAR_EXTRA_START+0x046)           // hack 0x0BB0
+#define FLAG_SWSH_03C3                     (FLAG_GALAR_EXTRA_START+0x047)           // hack 0x03C3 (FireRed's FLAG_0x3C3)
+#define FLAG_SWSH_A435                     (FLAG_GALAR_EXTRA_START+0x048)           // hack 0xA435
+#define FLAG_SWSH_A416                     (FLAG_GALAR_EXTRA_START+0x049)           // hack 0xA416
+#define FLAG_SWSH_A417                     (FLAG_GALAR_EXTRA_START+0x04A)           // hack 0xA417
+#define FLAG_SWSH_13F2                     (FLAG_GALAR_EXTRA_START+0x04B)           // hack 0x13F2
+#define FLAG_SWSH_13F1                     (FLAG_GALAR_EXTRA_START+0x04C)           // hack 0x13F1
+#define FLAG_SWSH_13F3                     (FLAG_GALAR_EXTRA_START+0x04D)           // hack 0x13F3
+#define FLAG_SWSH_13F4                     (FLAG_GALAR_EXTRA_START+0x04E)           // hack 0x13F4
+#define FLAG_SWSH_0073                     (FLAG_GALAR_EXTRA_START+0x04F)           // hack 0x0073 (FireRed's FLAG_HIDE_ONE_ISLAND_POKECENTER_CELIO)
+#define FLAG_SWSH_0074                     (FLAG_GALAR_EXTRA_START+0x050)           // hack 0x0074 (FireRed's FLAG_HIDE_TWO_ISLAND_GAME_CORNER_BIKER)
+#define FLAG_SWSH_A419                     (FLAG_GALAR_EXTRA_START+0x051)           // hack 0xA419
+#define FLAG_SWSH_A420                     (FLAG_GALAR_EXTRA_START+0x052)           // hack 0xA420
+#define FLAG_SWSH_0F24                     (FLAG_GALAR_EXTRA_START+0x053)           // hack 0x0F24
+#define FLAG_SWSH_36FF                     (FLAG_GALAR_EXTRA_START+0x054)           // hack 0x36FF
+#define FLAG_SWSH_0EF8                     (FLAG_GALAR_EXTRA_START+0x055)           // hack 0x0EF8
+#define FLAG_SWSH_1601                     (FLAG_GALAR_EXTRA_START+0x056)           // hack 0x1601
+#define FLAG_SWSH_35FF                     (FLAG_GALAR_EXTRA_START+0x057)           // hack 0x35FF
+#define FLAG_SWSH_1600                     (FLAG_GALAR_EXTRA_START+0x058)           // hack 0x1600
+#define FLAG_SWSH_07B9                     (FLAG_GALAR_EXTRA_START+0x059)           // hack 0x07B9
+#define FLAG_SWSH_07BB                     (FLAG_GALAR_EXTRA_START+0x05A)           // hack 0x07BB
+#define FLAG_SWSH_07BC                     (FLAG_GALAR_EXTRA_START+0x05B)           // hack 0x07BC
+#define FLAG_SWSH_1605                     (FLAG_GALAR_EXTRA_START+0x05C)           // hack 0x1605
+#define FLAG_SWSH_07AA                     (FLAG_GALAR_EXTRA_START+0x05D)           // hack 0x07AA
+#define FLAG_SWSH_07A8                     (FLAG_GALAR_EXTRA_START+0x05E)           // hack 0x07A8
+#define FLAG_SWSH_07A7                     (FLAG_GALAR_EXTRA_START+0x05F)           // hack 0x07A7
+#define FLAG_SWSH_07A6                     (FLAG_GALAR_EXTRA_START+0x060)           // hack 0x07A6
+#define FLAG_SWSH_07A9                     (FLAG_GALAR_EXTRA_START+0x061)           // hack 0x07A9
+#define FLAG_SWSH_07A4                     (FLAG_GALAR_EXTRA_START+0x062)           // hack 0x07A4
+#define FLAG_SWSH_07A5                     (FLAG_GALAR_EXTRA_START+0x063)           // hack 0x07A5
+#define FLAG_SWSH_07A3                     (FLAG_GALAR_EXTRA_START+0x064)           // hack 0x07A3
+#define FLAG_SWSH_07A2                     (FLAG_GALAR_EXTRA_START+0x065)           // hack 0x07A2
+#define FLAG_SWSH_160E                     (FLAG_GALAR_EXTRA_START+0x066)           // hack 0x160E
+#define FLAG_SWSH_07B2                     (FLAG_GALAR_EXTRA_START+0x067)           // hack 0x07B2
+#define FLAG_SWSH_07B3                     (FLAG_GALAR_EXTRA_START+0x068)           // hack 0x07B3
 #define FLAG_SWSH_TRAINER_686              (JOHTO_FLAGS_START+0x260+0x007)          // hack 0x07AE: trainer 686's flag
-#define FLAG_SWSH_07AB                     (FLAG_GALAR_EXTRA_START+0x039)           // hack 0x07AB
-#define FLAG_SWSH_1609                     (FLAG_GALAR_EXTRA_START+0x03A)           // hack 0x1609
-#define FLAG_SWSH_160F                     (FLAG_GALAR_EXTRA_START+0x03B)           // hack 0x160F
-#define FLAG_SWSH_07B4                     (FLAG_GALAR_EXTRA_START+0x03C)           // hack 0x07B4
-#define FLAG_SWSH_07B5                     (FLAG_GALAR_EXTRA_START+0x03D)           // hack 0x07B5
-#define FLAG_SWSH_07B6                     (FLAG_GALAR_EXTRA_START+0x03E)           // hack 0x07B6
-#define FLAG_SWSH_07B8                     (FLAG_GALAR_EXTRA_START+0x03F)           // hack 0x07B8
-#define FLAG_SWSH_07B7                     (FLAG_GALAR_EXTRA_START+0x040)           // hack 0x07B7
-#define FLAG_SWSH_2120                     (FLAG_GALAR_EXTRA_START+0x041)           // hack 0x2120
-#define FLAG_SWSH_2111                     (FLAG_GALAR_EXTRA_START+0x042)           // hack 0x2111
-#define FLAG_SWSH_2112                     (FLAG_GALAR_EXTRA_START+0x043)           // hack 0x2112
-#define FLAG_SWSH_F0D2                     (FLAG_GALAR_EXTRA_START+0x044)           // hack 0xF0D2
-#define FLAG_SWSH_2220                     (FLAG_GALAR_EXTRA_START+0x045)           // hack 0x2220
-#define FLAG_SWSH_22FD                     (FLAG_GALAR_EXTRA_START+0x046)           // hack 0x22FD
-#define FLAG_SWSH_4444                     (FLAG_GALAR_EXTRA_START+0x047)           // hack 0x4444
-#define FLAG_SWSH_0110                     (FLAG_GALAR_EXTRA_START+0x048)           // hack 0x0110 (FireRed's FLAG_0x110)
-#define FLAG_SWSH_4211                     (FLAG_GALAR_EXTRA_START+0x049)           // hack 0x4211
-#define FLAG_SWSH_4044                     (FLAG_GALAR_EXTRA_START+0x04A)           // hack 0x4044
-#define FLAG_SWSH_5F20                     (FLAG_GALAR_EXTRA_START+0x04B)           // hack 0x5F20
-#define FLAG_SWSH_4B5F                     (FLAG_GALAR_EXTRA_START+0x04C)           // hack 0x4B5F
-#define FLAG_SWSH_7F20                     (FLAG_GALAR_EXTRA_START+0x04D)           // hack 0x7F20
-#define FLAG_SWSH_F510                     (FLAG_GALAR_EXTRA_START+0x04E)           // hack 0xF510
-#define FLAG_SWSH_D9E6                     (FLAG_GALAR_EXTRA_START+0x04F)           // hack 0xD9E6
-#define FLAG_SWSH_DBE2                     (FLAG_GALAR_EXTRA_START+0x050)           // hack 0xDBE2
-#define FLAG_SWSH_E6D9                     (FLAG_GALAR_EXTRA_START+0x051)           // hack 0xE6D9
-#define FLAG_SWSH_DEFA                     (FLAG_GALAR_EXTRA_START+0x052)           // hack 0xDEFA
-#define FLAG_SWSH_07C6                     (FLAG_GALAR_EXTRA_START+0x053)           // hack 0x07C6
-#define FLAG_SWSH_07C5                     (FLAG_GALAR_EXTRA_START+0x054)           // hack 0x07C5
-#define FLAG_SWSH_07C4                     (FLAG_GALAR_EXTRA_START+0x055)           // hack 0x07C4
-#define FLAG_SWSH_07C3                     (FLAG_GALAR_EXTRA_START+0x056)           // hack 0x07C3
-#define FLAG_SWSH_07CC                     (FLAG_GALAR_EXTRA_START+0x057)           // hack 0x07CC
-#define FLAG_SWSH_07CD                     (FLAG_GALAR_EXTRA_START+0x058)           // hack 0x07CD
-#define FLAG_SWSH_07CE                     (FLAG_GALAR_EXTRA_START+0x059)           // hack 0x07CE
-#define FLAG_SWSH_07CF                     (FLAG_GALAR_EXTRA_START+0x05A)           // hack 0x07CF
-#define FLAG_SWSH_07D0                     (FLAG_GALAR_EXTRA_START+0x05B)           // hack 0x07D0
-#define FLAG_SWSH_07D1                     (FLAG_GALAR_EXTRA_START+0x05C)           // hack 0x07D1
-#define FLAG_SWSH_07D2                     (FLAG_GALAR_EXTRA_START+0x05D)           // hack 0x07D2
-#define FLAG_SWSH_07D3                     (FLAG_GALAR_EXTRA_START+0x05E)           // hack 0x07D3
-#define FLAG_SWSH_07D4                     (FLAG_GALAR_EXTRA_START+0x05F)           // hack 0x07D4
-#define FLAG_SWSH_07D5                     (FLAG_GALAR_EXTRA_START+0x060)           // hack 0x07D5
-#define FLAG_SWSH_16F5                     (FLAG_GALAR_EXTRA_START+0x061)           // hack 0x16F5
-#define FLAG_SWSH_1604                     (FLAG_GALAR_EXTRA_START+0x062)           // hack 0x1604
-#define FLAG_SWSH_1602                     (FLAG_GALAR_EXTRA_START+0x063)           // hack 0x1602
-#define FLAG_SWSH_1603                     (FLAG_GALAR_EXTRA_START+0x064)           // hack 0x1603
-#define FLAG_SWSH_1608                     (FLAG_GALAR_EXTRA_START+0x065)           // hack 0x1608
-#define FLAG_SWSH_0784                     (FLAG_GALAR_EXTRA_START+0x066)           // hack 0x0784
-#define FLAG_SWSH_0781                     (FLAG_GALAR_EXTRA_START+0x067)           // hack 0x0781
-#define FLAG_SWSH_077E                     (FLAG_GALAR_EXTRA_START+0x068)           // hack 0x077E
-#define FLAG_SWSH_077F                     (FLAG_GALAR_EXTRA_START+0x069)           // hack 0x077F
-#define FLAG_SWSH_078B                     (FLAG_GALAR_EXTRA_START+0x06A)           // hack 0x078B
-#define FLAG_SWSH_0780                     (FLAG_GALAR_EXTRA_START+0x06B)           // hack 0x0780
-#define FLAG_SWSH_0785                     (FLAG_GALAR_EXTRA_START+0x06C)           // hack 0x0785
-#define FLAG_SWSH_077D                     (FLAG_GALAR_EXTRA_START+0x06D)           // hack 0x077D
+#define FLAG_SWSH_07AB                     (FLAG_GALAR_EXTRA_START+0x069)           // hack 0x07AB
+#define FLAG_SWSH_1609                     (FLAG_GALAR_EXTRA_START+0x06A)           // hack 0x1609
+#define FLAG_SWSH_160F                     (FLAG_GALAR_EXTRA_START+0x06B)           // hack 0x160F
+#define FLAG_SWSH_07B4                     (FLAG_GALAR_EXTRA_START+0x06C)           // hack 0x07B4
+#define FLAG_SWSH_07B5                     (FLAG_GALAR_EXTRA_START+0x06D)           // hack 0x07B5
+#define FLAG_SWSH_07B6                     (FLAG_GALAR_EXTRA_START+0x06E)           // hack 0x07B6
+#define FLAG_SWSH_07B8                     (FLAG_GALAR_EXTRA_START+0x06F)           // hack 0x07B8
+#define FLAG_SWSH_07B7                     (FLAG_GALAR_EXTRA_START+0x070)           // hack 0x07B7
+#define FLAG_SWSH_2120                     (FLAG_GALAR_EXTRA_START+0x071)           // hack 0x2120
+#define FLAG_SWSH_2111                     (FLAG_GALAR_EXTRA_START+0x072)           // hack 0x2111
+#define FLAG_SWSH_2112                     (FLAG_GALAR_EXTRA_START+0x073)           // hack 0x2112
+#define FLAG_SWSH_F0D2                     (FLAG_GALAR_EXTRA_START+0x074)           // hack 0xF0D2
+#define FLAG_SWSH_2220                     (FLAG_GALAR_EXTRA_START+0x075)           // hack 0x2220
+#define FLAG_SWSH_22FD                     (FLAG_GALAR_EXTRA_START+0x076)           // hack 0x22FD
+#define FLAG_SWSH_4444                     (FLAG_GALAR_EXTRA_START+0x077)           // hack 0x4444
+#define FLAG_SWSH_0110                     (FLAG_GALAR_EXTRA_START+0x078)           // hack 0x0110 (FireRed's FLAG_0x110)
+#define FLAG_SWSH_4211                     (FLAG_GALAR_EXTRA_START+0x079)           // hack 0x4211
+#define FLAG_SWSH_4044                     (FLAG_GALAR_EXTRA_START+0x07A)           // hack 0x4044
+#define FLAG_SWSH_5F20                     (FLAG_GALAR_EXTRA_START+0x07B)           // hack 0x5F20
+#define FLAG_SWSH_4B5F                     (FLAG_GALAR_EXTRA_START+0x07C)           // hack 0x4B5F
+#define FLAG_SWSH_7F20                     (FLAG_GALAR_EXTRA_START+0x07D)           // hack 0x7F20
+#define FLAG_SWSH_F510                     (FLAG_GALAR_EXTRA_START+0x07E)           // hack 0xF510
+#define FLAG_SWSH_D9E6                     (FLAG_GALAR_EXTRA_START+0x07F)           // hack 0xD9E6
+#define FLAG_SWSH_DBE2                     (FLAG_GALAR_EXTRA_START+0x080)           // hack 0xDBE2
+#define FLAG_SWSH_E6D9                     (FLAG_GALAR_EXTRA_START+0x081)           // hack 0xE6D9
+#define FLAG_SWSH_DEFA                     (FLAG_GALAR_EXTRA_START+0x082)           // hack 0xDEFA
+#define FLAG_SWSH_07C6                     (FLAG_GALAR_EXTRA_START+0x083)           // hack 0x07C6
+#define FLAG_SWSH_07C5                     (FLAG_GALAR_EXTRA_START+0x084)           // hack 0x07C5
+#define FLAG_SWSH_07C4                     (FLAG_GALAR_EXTRA_START+0x085)           // hack 0x07C4
+#define FLAG_SWSH_07C3                     (FLAG_GALAR_EXTRA_START+0x086)           // hack 0x07C3
+#define FLAG_SWSH_07CC                     (FLAG_GALAR_EXTRA_START+0x087)           // hack 0x07CC
+#define FLAG_SWSH_07CD                     (FLAG_GALAR_EXTRA_START+0x088)           // hack 0x07CD
+#define FLAG_SWSH_07CE                     (FLAG_GALAR_EXTRA_START+0x089)           // hack 0x07CE
+#define FLAG_SWSH_07CF                     (FLAG_GALAR_EXTRA_START+0x08A)           // hack 0x07CF
+#define FLAG_SWSH_07D0                     (FLAG_GALAR_EXTRA_START+0x08B)           // hack 0x07D0
+#define FLAG_SWSH_07D1                     (FLAG_GALAR_EXTRA_START+0x08C)           // hack 0x07D1
+#define FLAG_SWSH_07D2                     (FLAG_GALAR_EXTRA_START+0x08D)           // hack 0x07D2
+#define FLAG_SWSH_07D3                     (FLAG_GALAR_EXTRA_START+0x08E)           // hack 0x07D3
+#define FLAG_SWSH_07D4                     (FLAG_GALAR_EXTRA_START+0x08F)           // hack 0x07D4
+#define FLAG_SWSH_07D5                     (FLAG_GALAR_EXTRA_START+0x090)           // hack 0x07D5
+#define FLAG_SWSH_16F5                     (FLAG_GALAR_EXTRA_START+0x091)           // hack 0x16F5
+#define FLAG_SWSH_1604                     (FLAG_GALAR_EXTRA_START+0x092)           // hack 0x1604
+#define FLAG_SWSH_1602                     (FLAG_GALAR_EXTRA_START+0x093)           // hack 0x1602
+#define FLAG_SWSH_1603                     (FLAG_GALAR_EXTRA_START+0x094)           // hack 0x1603
+#define FLAG_SWSH_1608                     (FLAG_GALAR_EXTRA_START+0x095)           // hack 0x1608
+#define FLAG_SWSH_0784                     (FLAG_GALAR_EXTRA_START+0x096)           // hack 0x0784
+#define FLAG_SWSH_0781                     (FLAG_GALAR_EXTRA_START+0x097)           // hack 0x0781
+#define FLAG_SWSH_077E                     (FLAG_GALAR_EXTRA_START+0x098)           // hack 0x077E
+#define FLAG_SWSH_077F                     (FLAG_GALAR_EXTRA_START+0x099)           // hack 0x077F
+#define FLAG_SWSH_078B                     (FLAG_GALAR_EXTRA_START+0x09A)           // hack 0x078B
+#define FLAG_SWSH_0780                     (FLAG_GALAR_EXTRA_START+0x09B)           // hack 0x0780
+#define FLAG_SWSH_0785                     (FLAG_GALAR_EXTRA_START+0x09C)           // hack 0x0785
+#define FLAG_SWSH_077D                     (FLAG_GALAR_EXTRA_START+0x09D)           // hack 0x077D
 #define FLAG_SWSH_TRAINER_648              (JOHTO_FLAGS_START+0x260+0x005)          // hack 0x0788: trainer 648's flag
-#define FLAG_SWSH_0783                     (FLAG_GALAR_EXTRA_START+0x06E)           // hack 0x0783
-#define FLAG_SWSH_078A                     (FLAG_GALAR_EXTRA_START+0x06F)           // hack 0x078A
-#define FLAG_SWSH_0786                     (FLAG_GALAR_EXTRA_START+0x070)           // hack 0x0786
-#define FLAG_SWSH_0782                     (FLAG_GALAR_EXTRA_START+0x071)           // hack 0x0782
-#define FLAG_SWSH_0787                     (FLAG_GALAR_EXTRA_START+0x072)           // hack 0x0787
-#define FLAG_SWSH_0789                     (FLAG_GALAR_EXTRA_START+0x073)           // hack 0x0789
-#define FLAG_SWSH_078C                     (FLAG_GALAR_EXTRA_START+0x074)           // hack 0x078C
-#define FLAG_SWSH_0796                     (FLAG_GALAR_EXTRA_START+0x075)           // hack 0x0796
-#define FLAG_SWSH_0792                     (FLAG_GALAR_EXTRA_START+0x076)           // hack 0x0792
-#define FLAG_SWSH_078E                     (FLAG_GALAR_EXTRA_START+0x077)           // hack 0x078E
-#define FLAG_SWSH_0795                     (FLAG_GALAR_EXTRA_START+0x078)           // hack 0x0795
+#define FLAG_SWSH_0783                     (FLAG_GALAR_EXTRA_START+0x09E)           // hack 0x0783
+#define FLAG_SWSH_078A                     (FLAG_GALAR_EXTRA_START+0x09F)           // hack 0x078A
+#define FLAG_SWSH_0786                     (FLAG_GALAR_EXTRA_START+0x0A0)           // hack 0x0786
+#define FLAG_SWSH_0782                     (FLAG_GALAR_EXTRA_START+0x0A1)           // hack 0x0782
+#define FLAG_SWSH_0787                     (FLAG_GALAR_EXTRA_START+0x0A2)           // hack 0x0787
+#define FLAG_SWSH_0789                     (FLAG_GALAR_EXTRA_START+0x0A3)           // hack 0x0789
+#define FLAG_SWSH_078C                     (FLAG_GALAR_EXTRA_START+0x0A4)           // hack 0x078C
+#define FLAG_SWSH_0796                     (FLAG_GALAR_EXTRA_START+0x0A5)           // hack 0x0796
+#define FLAG_SWSH_0792                     (FLAG_GALAR_EXTRA_START+0x0A6)           // hack 0x0792
+#define FLAG_SWSH_078E                     (FLAG_GALAR_EXTRA_START+0x0A7)           // hack 0x078E
+#define FLAG_SWSH_0795                     (FLAG_GALAR_EXTRA_START+0x0A8)           // hack 0x0795
 #define FLAG_SWSH_TRAINER_656              (JOHTO_FLAGS_START+0x260+0x006)          // hack 0x0790: trainer 656's flag
-#define FLAG_SWSH_0791                     (FLAG_GALAR_EXTRA_START+0x079)           // hack 0x0791
-#define FLAG_SWSH_079B                     (FLAG_GALAR_EXTRA_START+0x07A)           // hack 0x079B
-#define FLAG_SWSH_079A                     (FLAG_GALAR_EXTRA_START+0x07B)           // hack 0x079A
-#define FLAG_SWSH_0798                     (FLAG_GALAR_EXTRA_START+0x07C)           // hack 0x0798
-#define FLAG_SWSH_0797                     (FLAG_GALAR_EXTRA_START+0x07D)           // hack 0x0797
-#define FLAG_SWSH_078F                     (FLAG_GALAR_EXTRA_START+0x07E)           // hack 0x078F
-#define FLAG_SWSH_0794                     (FLAG_GALAR_EXTRA_START+0x07F)           // hack 0x0794
-#define FLAG_SWSH_0793                     (FLAG_GALAR_EXTRA_START+0x080)           // hack 0x0793
-#define FLAG_SWSH_0799                     (FLAG_GALAR_EXTRA_START+0x081)           // hack 0x0799
-#define FLAG_SWSH_07A0                     (FLAG_GALAR_EXTRA_START+0x082)           // hack 0x07A0
-#define FLAG_SWSH_079C                     (FLAG_GALAR_EXTRA_START+0x083)           // hack 0x079C
-#define FLAG_SWSH_079F                     (FLAG_GALAR_EXTRA_START+0x084)           // hack 0x079F
-#define FLAG_SWSH_079D                     (FLAG_GALAR_EXTRA_START+0x085)           // hack 0x079D
-#define FLAG_SWSH_079E                     (FLAG_GALAR_EXTRA_START+0x086)           // hack 0x079E
-#define FLAG_SWSH_07A1                     (FLAG_GALAR_EXTRA_START+0x087)           // hack 0x07A1
-#define FLAG_SWSH_0AC2                     (FLAG_GALAR_EXTRA_START+0x088)           // hack 0x0AC2
-#define FLAG_SWSH_0ACC                     (FLAG_GALAR_EXTRA_START+0x089)           // hack 0x0ACC
-#define FLAG_SWSH_A414                     (FLAG_GALAR_EXTRA_START+0x08A)           // hack 0xA414
-#define FLAG_SWSH_A415                     (FLAG_GALAR_EXTRA_START+0x08B)           // hack 0xA415
-#define FLAG_SWSH_A430                     (FLAG_GALAR_EXTRA_START+0x08C)           // hack 0xA430
+#define FLAG_SWSH_0791                     (FLAG_GALAR_EXTRA_START+0x0A9)           // hack 0x0791
+#define FLAG_SWSH_079B                     (FLAG_GALAR_EXTRA_START+0x0AA)           // hack 0x079B
+#define FLAG_SWSH_079A                     (FLAG_GALAR_EXTRA_START+0x0AB)           // hack 0x079A
+#define FLAG_SWSH_0798                     (FLAG_GALAR_EXTRA_START+0x0AC)           // hack 0x0798
+#define FLAG_SWSH_0797                     (FLAG_GALAR_EXTRA_START+0x0AD)           // hack 0x0797
+#define FLAG_SWSH_078F                     (FLAG_GALAR_EXTRA_START+0x0AE)           // hack 0x078F
+#define FLAG_SWSH_0794                     (FLAG_GALAR_EXTRA_START+0x0AF)           // hack 0x0794
+#define FLAG_SWSH_0793                     (FLAG_GALAR_EXTRA_START+0x0B0)           // hack 0x0793
+#define FLAG_SWSH_0799                     (FLAG_GALAR_EXTRA_START+0x0B1)           // hack 0x0799
+#define FLAG_SWSH_07A0                     (FLAG_GALAR_EXTRA_START+0x0B2)           // hack 0x07A0
+#define FLAG_SWSH_079C                     (FLAG_GALAR_EXTRA_START+0x0B3)           // hack 0x079C
+#define FLAG_SWSH_079F                     (FLAG_GALAR_EXTRA_START+0x0B4)           // hack 0x079F
+#define FLAG_SWSH_079D                     (FLAG_GALAR_EXTRA_START+0x0B5)           // hack 0x079D
+#define FLAG_SWSH_079E                     (FLAG_GALAR_EXTRA_START+0x0B6)           // hack 0x079E
+#define FLAG_SWSH_07A1                     (FLAG_GALAR_EXTRA_START+0x0B7)           // hack 0x07A1
+#define FLAG_SWSH_0AC2                     (FLAG_GALAR_EXTRA_START+0x0B8)           // hack 0x0AC2
+#define FLAG_SWSH_0ACC                     (FLAG_GALAR_EXTRA_START+0x0B9)           // hack 0x0ACC
+#define FLAG_SWSH_A414                     (FLAG_GALAR_EXTRA_START+0x0BA)           // hack 0xA414
+#define FLAG_SWSH_A415                     (FLAG_GALAR_EXTRA_START+0x0BB)           // hack 0xA415
+#define FLAG_SWSH_A430                     (FLAG_GALAR_EXTRA_START+0x0BC)           // hack 0xA430
 #define FLAG_SWSH_TRAINER_621              (GALAR_TRAINER_FLAGS_A+494)              // hack 0x076D: trainer 621's flag
 #define FLAG_SWSH_TRAINER_593              (GALAR_TRAINER_FLAGS_A+470)              // hack 0x0751: trainer 593's flag
-#define FLAG_SWSH_0752                     (FLAG_GALAR_EXTRA_START+0x08D)           // hack 0x0752
+#define FLAG_SWSH_0752                     (FLAG_GALAR_EXTRA_START+0x0BD)           // hack 0x0752
 #define FLAG_SWSH_TRAINER_592              (GALAR_TRAINER_FLAGS_A+469)              // hack 0x0750: trainer 592's flag
 #define FLAG_SWSH_TRAINER_595              (GALAR_TRAINER_FLAGS_A+471)              // hack 0x0753: trainer 595's flag
-#define FLAG_SWSH_A411                     (FLAG_GALAR_EXTRA_START+0x08E)           // hack 0xA411
-#define FLAG_SWSH_0AC3                     (FLAG_GALAR_EXTRA_START+0x08F)           // hack 0x0AC3
-#define FLAG_SWSH_A431                     (FLAG_GALAR_EXTRA_START+0x090)           // hack 0xA431
-#define FLAG_SWSH_3758                     (FLAG_GALAR_EXTRA_START+0x091)           // hack 0x3758
-#define FLAG_SWSH_3759                     (FLAG_GALAR_EXTRA_START+0x092)           // hack 0x3759
+#define FLAG_SWSH_A411                     (FLAG_GALAR_EXTRA_START+0x0BE)           // hack 0xA411
+#define FLAG_SWSH_0AC3                     (FLAG_GALAR_EXTRA_START+0x0BF)           // hack 0x0AC3
+#define FLAG_SWSH_A431                     (FLAG_GALAR_EXTRA_START+0x0C0)           // hack 0xA431
+#define FLAG_SWSH_3758                     (FLAG_GALAR_EXTRA_START+0x0C1)           // hack 0x3758
+#define FLAG_SWSH_3759                     (FLAG_GALAR_EXTRA_START+0x0C2)           // hack 0x3759
 #define FLAG_SWSH_TRAINER_603              (GALAR_TRAINER_FLAGS_A+479)              // hack 0x075B: trainer 603's flag
 #define FLAG_SWSH_TRAINER_602              (GALAR_TRAINER_FLAGS_A+478)              // hack 0x075A: trainer 602's flag
 #define FLAG_SWSH_TRAINER_604              (GALAR_TRAINER_FLAGS_A+480)              // hack 0x075C: trainer 604's flag
-#define FLAG_SWSH_3757                     (FLAG_GALAR_EXTRA_START+0x093)           // hack 0x3757
-#define FLAG_SWSH_0ACB                     (FLAG_GALAR_EXTRA_START+0x094)           // hack 0x0ACB
-#define FLAG_SWSH_0760                     (FLAG_GALAR_EXTRA_START+0x095)           // hack 0x0760
-#define FLAG_SWSH_075F                     (FLAG_GALAR_EXTRA_START+0x096)           // hack 0x075F
+#define FLAG_SWSH_3757                     (FLAG_GALAR_EXTRA_START+0x0C3)           // hack 0x3757
+#define FLAG_SWSH_0ACB                     (FLAG_GALAR_EXTRA_START+0x0C4)           // hack 0x0ACB
+#define FLAG_SWSH_0760                     (FLAG_GALAR_EXTRA_START+0x0C5)           // hack 0x0760
+#define FLAG_SWSH_075F                     (FLAG_GALAR_EXTRA_START+0x0C6)           // hack 0x075F
 #define FLAG_SWSH_TRAINER_605              (GALAR_TRAINER_FLAGS_A+481)              // hack 0x075D: trainer 605's flag
-#define FLAG_SWSH_075E                     (FLAG_GALAR_EXTRA_START+0x097)           // hack 0x075E
+#define FLAG_SWSH_075E                     (FLAG_GALAR_EXTRA_START+0x0C7)           // hack 0x075E
 #define FLAG_SWSH_TRAINER_609              (GALAR_TRAINER_FLAGS_A+482)              // hack 0x0761: trainer 609's flag
 #define FLAG_SWSH_TRAINER_610              (GALAR_TRAINER_FLAGS_A+483)              // hack 0x0762: trainer 610's flag
-#define FLAG_SWSH_160B                     (FLAG_GALAR_EXTRA_START+0x098)           // hack 0x160B
-#define FLAG_SWSH_A412                     (FLAG_GALAR_EXTRA_START+0x099)           // hack 0xA412
+#define FLAG_SWSH_160B                     (FLAG_GALAR_EXTRA_START+0x0C8)           // hack 0x160B
+#define FLAG_SWSH_A412                     (FLAG_GALAR_EXTRA_START+0x0C9)           // hack 0xA412
 #define FLAG_SWSH_TRAINER_611              (GALAR_TRAINER_FLAGS_A+484)              // hack 0x0763: trainer 611's flag
-#define FLAG_SWSH_0ACA                     (FLAG_GALAR_EXTRA_START+0x09A)           // hack 0x0ACA
+#define FLAG_SWSH_0ACA                     (FLAG_GALAR_EXTRA_START+0x0CA)           // hack 0x0ACA
 #define FLAG_SWSH_TRAINER_612              (GALAR_TRAINER_FLAGS_A+485)              // hack 0x0764: trainer 612's flag
 #define FLAG_SWSH_TRAINER_614              (GALAR_TRAINER_FLAGS_A+487)              // hack 0x0766: trainer 614's flag
 #define FLAG_SWSH_TRAINER_613              (GALAR_TRAINER_FLAGS_A+486)              // hack 0x0765: trainer 613's flag
-#define FLAG_SWSH_A40B                     (FLAG_GALAR_EXTRA_START+0x09B)           // hack 0xA40B
-#define FLAG_SWSH_A413                     (FLAG_GALAR_EXTRA_START+0x09C)           // hack 0xA413
-#define FLAG_SWSH_0ACD                     (FLAG_GALAR_EXTRA_START+0x09D)           // hack 0x0ACD
-#define FLAG_SWSH_021B                     (FLAG_GALAR_EXTRA_START+0x09E)           // hack 0x021B (FireRed's FLAG_0x21B)
-#define FLAG_SWSH_0CCC                     (FLAG_GALAR_EXTRA_START+0x09F)           // hack 0x0CCC
-#define FLAG_SWSH_0ACF                     (FLAG_GALAR_EXTRA_START+0x0A0)           // hack 0x0ACF
-#define FLAG_SWSH_0ACE                     (FLAG_GALAR_EXTRA_START+0x0A1)           // hack 0x0ACE
-#define FLAG_SWSH_A433                     (FLAG_GALAR_EXTRA_START+0x0A2)           // hack 0xA433
+#define FLAG_SWSH_A40B                     (FLAG_GALAR_EXTRA_START+0x0CB)           // hack 0xA40B
+#define FLAG_SWSH_A413                     (FLAG_GALAR_EXTRA_START+0x0CC)           // hack 0xA413
+#define FLAG_SWSH_0ACD                     (FLAG_GALAR_EXTRA_START+0x0CD)           // hack 0x0ACD
+#define FLAG_SWSH_021B                     (FLAG_GALAR_EXTRA_START+0x0CE)           // hack 0x021B (FireRed's FLAG_0x21B)
+#define FLAG_SWSH_0CCC                     (FLAG_GALAR_EXTRA_START+0x0CF)           // hack 0x0CCC
+#define FLAG_SWSH_0ACF                     (FLAG_GALAR_EXTRA_START+0x0D0)           // hack 0x0ACF
+#define FLAG_SWSH_0ACE                     (FLAG_GALAR_EXTRA_START+0x0D1)           // hack 0x0ACE
+#define FLAG_SWSH_A433                     (FLAG_GALAR_EXTRA_START+0x0D2)           // hack 0xA433
 #define FLAG_SWSH_TRAINER_620              (GALAR_TRAINER_FLAGS_A+493)              // hack 0x076C: trainer 620's flag
 #define FLAG_SWSH_TRAINER_615              (GALAR_TRAINER_FLAGS_A+488)              // hack 0x0767: trainer 615's flag
-#define FLAG_SWSH_0096                     (FLAG_GALAR_EXTRA_START+0x0A3)           // hack 0x0096 (FireRed's FLAG_HIDE_SELPHYS_BUTLER)
-#define FLAG_SWSH_01FD                     (FLAG_GALAR_EXTRA_START+0x0A4)           // hack 0x01FD (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE_LUCKY_PUNCH)
-#define FLAG_SWSH_0A21                     (FLAG_GALAR_EXTRA_START+0x0A5)           // hack 0x0A21
-#define FLAG_SWSH_0A22                     (FLAG_GALAR_EXTRA_START+0x0A6)           // hack 0x0A22
-#define FLAG_SWSH_03C2                     (FLAG_GALAR_EXTRA_START+0x0A7)           // hack 0x03C2 (FireRed's FLAG_0x3C2)
-#define FLAG_SWSH_0174                     (FLAG_GALAR_EXTRA_START+0x0A8)           // hack 0x0174 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B4F_TM49)
-#define FLAG_SWSH_03E1                     (FLAG_GALAR_EXTRA_START+0x0A9)           // hack 0x03E1 (FireRed's FLAG_MYSTERY_GIFT_9)
-#define FLAG_SWSH_A410                     (FLAG_GALAR_EXTRA_START+0x0AA)           // hack 0xA410
-#define FLAG_SWSH_03DA                     (FLAG_GALAR_EXTRA_START+0x0AB)           // hack 0x03DA (FireRed's FLAG_MYSTERY_GIFT_2)
-#define FLAG_SWSH_03E4                     (FLAG_GALAR_EXTRA_START+0x0AC)           // hack 0x03E4 (FireRed's FLAG_MYSTERY_GIFT_12)
-#define FLAG_SWSH_03D2                     (FLAG_GALAR_EXTRA_START+0x0AD)           // hack 0x03D2 (FireRed's FLAG_0x3D2)
-#define FLAG_SWSH_160A                     (FLAG_GALAR_EXTRA_START+0x0AE)           // hack 0x160A
+#define FLAG_SWSH_0096                     (FLAG_GALAR_EXTRA_START+0x0D3)           // hack 0x0096 (FireRed's FLAG_HIDE_SELPHYS_BUTLER)
+#define FLAG_SWSH_01FD                     (FLAG_GALAR_EXTRA_START+0x0D4)           // hack 0x01FD (FireRed's FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE_LUCKY_PUNCH)
+#define FLAG_SWSH_0A21                     (FLAG_GALAR_EXTRA_START+0x0D5)           // hack 0x0A21
+#define FLAG_SWSH_0A22                     (FLAG_GALAR_EXTRA_START+0x0D6)           // hack 0x0A22
+#define FLAG_SWSH_03C2                     (FLAG_GALAR_EXTRA_START+0x0D7)           // hack 0x03C2 (FireRed's FLAG_0x3C2)
+#define FLAG_SWSH_0174                     (FLAG_GALAR_EXTRA_START+0x0D8)           // hack 0x0174 (FireRed's FLAG_HIDE_ROCKET_HIDEOUT_B4F_TM49)
+#define FLAG_SWSH_03E1                     (FLAG_GALAR_EXTRA_START+0x0D9)           // hack 0x03E1 (FireRed's FLAG_MYSTERY_GIFT_9)
+#define FLAG_SWSH_A410                     (FLAG_GALAR_EXTRA_START+0x0DA)           // hack 0xA410
+#define FLAG_SWSH_03DA                     (FLAG_GALAR_EXTRA_START+0x0DB)           // hack 0x03DA (FireRed's FLAG_MYSTERY_GIFT_2)
+#define FLAG_SWSH_03E4                     (FLAG_GALAR_EXTRA_START+0x0DC)           // hack 0x03E4 (FireRed's FLAG_MYSTERY_GIFT_12)
+#define FLAG_SWSH_03D2                     (FLAG_GALAR_EXTRA_START+0x0DD)           // hack 0x03D2 (FireRed's FLAG_0x3D2)
+#define FLAG_SWSH_160A                     (FLAG_GALAR_EXTRA_START+0x0DE)           // hack 0x160A
 
 // spare flags used, per range: 0x2A0/0x2A0, 0xF0/0xF0, 0x90/0x90, 0x2D/0x2D
 // the rest live in the last spare Johto vars (src/event_data.c, GetFlagPointer)
 #define FLAG_GALAR_EXTRA_START 0x2E00
-#define GALAR_EXTRA_FLAGS_COUNT 0x0B0
-#define GALAR_EXTRA_FLAGS_VAR (JOHTO_VARS_START + 0x100 - 11)
+#define GALAR_EXTRA_FLAGS_COUNT 0x0E0
+#define GALAR_EXTRA_FLAGS_VAR (JOHTO_VARS_START + 0x100 - 14)
 #define GALAR_TRAINER_FLAGS_A_USED 500
+// once-a-day events: cleared together when the day changes (src/swsh_specials.c)
+#define SWSH_DAILY_FLAGS FLAG_SWSH_DAILY_50D2, FLAG_SWSH_DAILY_50D4, FLAG_SWSH_DAILY_50D6, FLAG_SWSH_DAILY_50D8, FLAG_SWSH_DAILY_50DA, FLAG_SWSH_DAILY_50DE, FLAG_SWSH_DAILY_50E2, FLAG_SWSH_DAILY_50DC, FLAG_SWSH_DAILY_50E4, FLAG_SWSH_DAILY_50E6, FLAG_SWSH_DAILY_50E8, FLAG_SWSH_DAILY_50EA, FLAG_SWSH_DAILY_50EC, FLAG_SWSH_DAILY_50EE, FLAG_SWSH_DAILY_50F0, FLAG_SWSH_DAILY_50F2, FLAG_SWSH_DAILY_50F4, FLAG_SWSH_DAILY_50F6, FLAG_SWSH_DAILY_50F8, FLAG_SWSH_DAILY_50FA, FLAG_SWSH_DAILY_50FC, FLAG_SWSH_DAILY_5010, FLAG_SWSH_DAILY_5012, FLAG_SWSH_DAILY_5014, FLAG_SWSH_DAILY_5016, FLAG_SWSH_DAILY_5018, FLAG_SWSH_DAILY_5024, FLAG_SWSH_DAILY_5028, FLAG_SWSH_DAILY_502A, FLAG_SWSH_DAILY_502C, FLAG_SWSH_DAILY_502E, FLAG_SWSH_DAILY_5030, FLAG_SWSH_DAILY_5032, FLAG_SWSH_DAILY_5036, FLAG_SWSH_DAILY_5038, FLAG_SWSH_DAILY_503A, FLAG_SWSH_DAILY_503C, FLAG_SWSH_DAILY_503E, FLAG_SWSH_DAILY_5040, FLAG_SWSH_DAILY_5042, FLAG_SWSH_DAILY_5044, FLAG_SWSH_DAILY_5046, FLAG_SWSH_DAILY_5048, FLAG_SWSH_DAILY_504A, FLAG_SWSH_DAILY_504C, FLAG_SWSH_DAILY_5050, FLAG_SWSH_DAILY_5052, FLAG_SWSH_DAILY_50E0
 
 #endif // GUARD_CONSTANTS_FLAGS_SWSH_H

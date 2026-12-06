@@ -22,9 +22,9 @@ Swsh_EventScript_87575B0::
 	compare_local_to_value 48, 29
 	waitse
 	compare_ptr_to_local 0x16301f30, 48
-	addvar VAR_SWSH_1430, 5424
+	addvar VAR_SWSH_NOT_A_VAR, 5424
 	waitse
-	setvar VAR_SWSH_1730, 5168
+	setvar VAR_SWSH_NOT_A_VAR, 5168
 	waitse
 	copybyte 0x17301630, 0x15041430
 	@ stops here: command 0x04 with a non-pointer 0x32453244

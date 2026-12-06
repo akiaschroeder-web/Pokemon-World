@@ -103,11 +103,11 @@ Swsh_EventScript_81652C0::
 	end
 Swsh_EventScript_816533A::
 	setflag FLAG_SWSH_02F7
-	setvar VAR_0x8004, 410
+	setvar VAR_0x8004, SPECIES_DEOXYS_NORMAL
 	goto Swsh_EventScript_81A9236
 
 Swsh_EventScript_8165348::
-	setvar VAR_0x8004, 410
+	setvar VAR_0x8004, SPECIES_DEOXYS_NORMAL
 	goto Swsh_EventScript_81A9236
 
 Swsh_Movement_8165353:

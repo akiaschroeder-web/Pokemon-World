@@ -3842,4 +3842,5 @@ static const struct SpriteFrameImage sPicTable_PwRosaDecorating[] = {
 };
 
 #include "object_event_pic_tables_hns.h" // Pokémon World: Heart & Soul's sprites (generated)
+#include "object_event_pic_tables_swsh.h" // Pokémon World: Galar's sprites (generated)
 #include "object_event_pic_tables_unova.h" // Pokémon World: Pokémon Black's Unova characters (generated)
