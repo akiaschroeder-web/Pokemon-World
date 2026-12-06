@@ -24,6 +24,8 @@ enum PwDesign
     PW_DESIGN_ROSA,
     PW_DESIGN_RED,      // FireRed / LeafGreen's players (their own sheets, the rest in tools/pokemon_world/frlg_designs.py)
     PW_DESIGN_LEAF,
+    PW_DESIGN_VICTOR,   // Galar's players (Sword and Shield Ultimate Plus: the owner's overworld sheets)
+    PW_DESIGN_GLORIA,
     PW_DESIGN_COUNT
 };
 

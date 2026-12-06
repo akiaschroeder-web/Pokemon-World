@@ -777,6 +777,17 @@ const u16 gTrainerPalette_PwClassicRed[] = INCGFX_U16("graphics/trainers/front_p
 const u8 gTrainerBackPic_PwClassicRed[] = INCGFX_U8("graphics/trainers/back_pics/red_classic.png", ".4bpp");
 const u16 gTrainerBackPicPalette_PwClassicRed[] = INCGFX_U16("graphics/trainers/back_pics/red_classic.png", ".gbapal");
 
+// Pokémon World: Galar's players, Victor and Gloria (Sword and Shield Ultimate Plus's own front pictures;
+// Victor's back from the hack, Gloria's rebuilt on Victor's throw from her one drawn frame)
+const u32 gTrainerFrontPic_PwVictor[] = INCGFX_U32("graphics/trainers/front_pics/victor_swsh.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwVictor[] = INCGFX_U16("graphics/trainers/front_pics/victor_swsh.png", ".gbapal");
+const u8 gTrainerBackPic_PwVictor[] = INCGFX_U8("graphics/trainers/back_pics/victor_swsh.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwVictor[] = INCGFX_U16("graphics/trainers/back_pics/victor_swsh.png", ".gbapal");
+const u32 gTrainerFrontPic_PwGloria[] = INCGFX_U32("graphics/trainers/front_pics/gloria_swsh.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwGloria[] = INCGFX_U16("graphics/trainers/front_pics/gloria_swsh.png", ".gbapal");
+const u8 gTrainerBackPic_PwGloria[] = INCGFX_U8("graphics/trainers/back_pics/gloria_swsh.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwGloria[] = INCGFX_U16("graphics/trainers/back_pics/gloria_swsh.png", ".gbapal");
+
 #include "trainers_hns_gfx.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_gfx.h" // Pokémon World: Pokémon Black's battle pictures (generated)
 #include "trainers_unova_back.h" // Pokémon World: Pokémon Black's battle back sprites (bw/backpics.py)
@@ -1746,6 +1757,16 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwClassicRed, gTrainerPalette_PwClassicRed),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwClassicRed, gTrainerBackPicPalette_PwClassicRed, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_VICTOR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwVictor, gTrainerPalette_PwVictor),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwVictor, gTrainerBackPicPalette_PwVictor, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_GLORIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwGloria, gTrainerPalette_PwGloria),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwGloria, gTrainerBackPicPalette_PwGloria, sBackAnims_Kanto),
     },
 #include "trainers_hns_table.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_table.h" // Pokémon World: Pokémon Black's battle pictures (generated)

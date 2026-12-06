@@ -32,6 +32,26 @@ PAL_TAG_BASE = 0x2100           # free: Heart & Soul's are 0x1F10 on
 STATE_KEY = "object_sprite_files"
 SIZES = {(16, 16), (16, 32), (32, 32), (64, 32), (64, 64)}   # ours has both an oam and subsprite tables for these
 
+# The hack's player slots (FireRed's Red and Green, redrawn as Victor and Gloria): Galar's players are our own
+# designs (the owner's overworld sheets, src/pokemon_world.c), so these come from our graphics infos, in an
+# NPC palette slot, instead of from the hack's art.
+OWN_PLAYERS = {
+    "RED_NORMAL": "PwVictorNormal", "RED_BIKE": "PwVictorBike", "RED_SURF": "PwVictorSurf",
+    "RED_FIELD_MOVE": "PwVictorFieldMove", "RED_FISH": "PwVictorFish",
+    "GREEN_NORMAL": "PwGloriaNormal", "GREEN_BIKE": "PwGloriaBike", "GREEN_SURF": "PwGloriaSurf",
+    "GREEN_VS_SEEKER": "PwGloriaFieldMove", "GREEN_FISH": "PwGloriaFish", "GREEN_FIELD_MOVE": "PwGloriaFieldMove",
+}
+
+
+def own_player_info(own, c):
+    """Our graphics info gObjectEventGraphicsInfo_<own>, renamed <c>, in an NPC palette slot."""
+    src = open(f"{D}/object_event_graphics_info.h", encoding="utf-8").read()
+    m = re.search(r"const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_%s = \{.*?\n\};\n" % own, src, re.S)
+    if not m:
+        raise SystemExit(f"swsh_sprites: no gObjectEventGraphicsInfo_{own}")
+    info = m.group(0).replace(f"gObjectEventGraphicsInfo_{own} ", f"gObjectEventGraphicsInfo_{c} ")
+    return info.replace("PALSLOT_PLAYER", "PALSLOT_NPC_SPECIAL") + "\n"
+
 
 def _wr(p, s):
     os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
@@ -161,6 +181,17 @@ def gen_sprites(rom, used, fr_gfx, state, new_state, note):
     pals = {}            # hack tag -> (sym, our tag)
     pics = {}            # images address -> (sym, frames)
     for v in sorted(used):
+        own = OWN_PLAYERS.get(fr_gfx.get(v, "")[len("OBJ_EVENT_GFX_"):])
+        if own:
+            name = fr_gfx[v][len("OBJ_EVENT_GFX_"):]
+            c, const = "Swsh" + camel(name), f"OBJ_EVENT_GFX_SWSH_{name}"
+            infos.append(own_player_info(own, c))
+            enum.append(f"    {const},\n")
+            ext.append(f"extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_{c};\n")
+            ptrs.append(f"    [{const}] = &gObjectEventGraphicsInfo_{c},\n")
+            result[v] = const
+            note("Galar's players, from our Victor and Gloria", f"{v:#x} {const} <- {own}")
+            continue
         f = hs.info(v)
         if not f or (f["w"], f["h"]) not in SIZES:
             note("Galar sprites that couldn't be read (became OBJ_EVENT_GFX_BOY_1)", f"{v:#x}")

@@ -146,6 +146,10 @@ static const u16 sRegionMapPlayerIcon_KrisPal[] = INCGFX_U16("graphics/pokenav/r
 static const u8 sRegionMapPlayerIcon_KrisGfx[] = INCGFX_U8("graphics/pokenav/region_map/kris_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_HilbertPal[] = INCGFX_U16("graphics/pokenav/region_map/hilbert_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_HilbertGfx[] = INCGFX_U8("graphics/pokenav/region_map/hilbert_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_VictorPal[] = INCGFX_U16("graphics/pokenav/region_map/victor_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_VictorGfx[] = INCGFX_U8("graphics/pokenav/region_map/victor_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_GloriaPal[] = INCGFX_U16("graphics/pokenav/region_map/gloria_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_GloriaGfx[] = INCGFX_U8("graphics/pokenav/region_map/gloria_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_HildaPal[] = INCGFX_U16("graphics/pokenav/region_map/hilda_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_HildaGfx[] = INCGFX_U8("graphics/pokenav/region_map/hilda_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_LyraPal[] = INCGFX_U16("graphics/pokenav/region_map/lyra_icon.png", ".gbapal");
@@ -2190,6 +2194,14 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
         case PW_DESIGN_LEAF:
             sheet.data = sRegionMapPlayerIcon_LeafGfx;
             palette.data = sRegionMapPlayerIcon_LeafPal;
+            break;
+        case PW_DESIGN_VICTOR:
+            sheet.data = sRegionMapPlayerIcon_VictorGfx;
+            palette.data = sRegionMapPlayerIcon_VictorPal;
+            break;
+        case PW_DESIGN_GLORIA:
+            sheet.data = sRegionMapPlayerIcon_GloriaGfx;
+            palette.data = sRegionMapPlayerIcon_GloriaPal;
             break;
         default: // nothing chosen (old saves): Brendan or May, as above
             break;

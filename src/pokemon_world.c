@@ -32,6 +32,8 @@ static const u8 sText_Nate[] = _("NATE");
 static const u8 sText_Rosa[] = _("ROSA");
 static const u8 sText_Red[] = _("RED");
 static const u8 sText_Leaf[] = _("LEAF");
+static const u8 sText_Victor[] = _("VICTOR");
+static const u8 sText_Gloria[] = _("GLORIA");
 
 const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT] =
 {
@@ -52,6 +54,9 @@ const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT] =
     // FireRed / LeafGreen's players
     [PW_DESIGN_RED]     = { sText_Red,     MALE,   TRUE,  TRAINER_PIC_RED },
     [PW_DESIGN_LEAF]    = { sText_Leaf,    FEMALE, TRUE,  TRAINER_PIC_LEAF },
+    // Galar's players
+    [PW_DESIGN_VICTOR]  = { sText_Victor,  MALE,   TRUE,  TRAINER_PIC_PW_VICTOR },
+    [PW_DESIGN_GLORIA]  = { sText_Gloria,  FEMALE, TRUE,  TRAINER_PIC_PW_GLORIA },
 };
 
 // ---------------------------------------------------------------- choices
@@ -245,6 +250,26 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRe
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedUnderwater;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedWatering;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaNpc;
 
 #define PLAYER_SET(prefix)                               \
     {                                                    \
@@ -305,6 +330,8 @@ static const struct ObjectEventGraphicsInfo *const sPlayerGfx[PW_DESIGN_COUNT][P
     [PW_DESIGN_ROSA]    = PLAYER_SET(gObjectEventGraphicsInfo_PwRosa),
     [PW_DESIGN_RED]     = FRLG_SET(gObjectEventGraphicsInfo_Red, gObjectEventGraphicsInfo_PwRed),
     [PW_DESIGN_LEAF]    = FRLG_SET(gObjectEventGraphicsInfo_Green, gObjectEventGraphicsInfo_PwLeaf),
+    [PW_DESIGN_VICTOR]  = FRLG_SET(gObjectEventGraphicsInfo_PwVictor, gObjectEventGraphicsInfo_PwVictor),
+    [PW_DESIGN_GLORIA]  = FRLG_SET(gObjectEventGraphicsInfo_PwGloria, gObjectEventGraphicsInfo_PwGloria),
 };
 
 static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW_STATE_COUNT] =
@@ -324,6 +351,8 @@ static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW
     // as rivals, FRLG's own Red and Leaf (they have their own palettes, apart from the player's)
     [PW_DESIGN_RED]     = SINGLE_SET(gObjectEventGraphicsInfo_Red),
     [PW_DESIGN_LEAF]    = SINGLE_SET(gObjectEventGraphicsInfo_Leaf),
+    [PW_DESIGN_VICTOR]  = SINGLE_SET(gObjectEventGraphicsInfo_PwVictorNpc),
+    [PW_DESIGN_GLORIA]  = SINGLE_SET(gObjectEventGraphicsInfo_PwGloriaNpc),
 };
 
 // ---------------------------------------------------------------- outfits

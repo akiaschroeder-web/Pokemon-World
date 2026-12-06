@@ -72,7 +72,8 @@ def build(name):
 
 
 # outfit -> the design whose sheets it is drawn on
-OUTFITS = {"alola_red": "red", "classic_red": "red"}
+OUTFITS = {"alola_red": "red", "classic_red": "red",
+           "victor": "red", "gloria": "leaf"}   # Galar's players (the owner's walking sheets), designs of their own
 
 # Classic Red (the owner's sheet, classic_red/source.png) draws his own frames for most of Red's
 # sheets: where each of Red's frames is on it, as boxes (x, y, w, h) around the frame. A frame is
