@@ -2847,7 +2847,16 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
     const struct BwZoneMap *m = CurrentZoneMap();
     u16 t = BwSubwayFoeId(a);
     u16 obj = t < ARRAY_COUNT(sBwSubwayTrainers) ? sBwSubwayTrainers[t].objCode : 10;
-    s16 x = gSaveBlock1Ptr->pos.x + (m ? m->x : 0) + 3 + 2 * a, z = gSaveBlock1Ptr->pos.y + (m ? m->y : 0);
+    struct ObjectEvent *o = ActorObject(actor);
+    s16 x, z;
+    if (o)   // the car's own script placed it ((9, 4); Multi (9, 5) / (9, 3)): it keeps its spot, our look
+    {
+        if (o->graphicsId != BwObjCodeGfx(obj))
+            ObjectEventSetGraphicsId(o, BwObjCodeGfx(obj));
+        return;
+    }
+    x = gSaveBlock1Ptr->pos.x + (m ? m->x : 0) + 3 + 2 * a;   // none yet: three tiles right of the player
+    z = gSaveBlock1Ptr->pos.y + (m ? m->y : 0);
     NewActor(x, z, 2, actor, obj);
 }
 #endif
@@ -3655,7 +3664,13 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
                                     // Hilbert / Hilda sprites (NewActor)
                 r = gSaveBlock2Ptr->playerGender == MALE ? BW_OBJ_PW_HILDA : BW_OBJ_PW_HILBERT;
                 break;
-            case SUBWAY_SUB(0x0D):  // actor a's flag 4 set (b == 1) or cleared (0x0216dac8). unverified: what flag 4 does
+            case SUBWAY_SUB(0x0D):  // actor a's flag 4 set (b == 1) or cleared (0x0216dac8). Ours: the player hidden
+                                    // (the car's script sets it on the player, warped to (7, 4), and shows its own
+                                    // stand-in instead). unverified that flag 4 hides: others (the platform's partner) untouched
+                if (a == 0xFF && BwScript_CurrentZone() == 75   // the car (zone 75) only
+                 && !BwPend(BW_PENDING_HIDE_PLAYER, 0, 0, 0, 0, 0, b != 0))
+                    gObjectEvents[gPlayerAvatar.objectEventId].invisible = (b != 0);
+                break;
             case SUBWAY_SUB(0x17):  // actor a's height set to b, flag 0x200 set (0x0216e014, 0x0216db4c): ours has no heights
             case SUBWAY_SUB(0x18):  // actor a's flag 0x200 cleared
             case SUBWAY_SUB(0x23):  // actor a: 0x0216d5e0(b)

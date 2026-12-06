@@ -26,6 +26,7 @@ import json
 import math
 import os
 import re
+import collections
 import struct
 import sys
 
@@ -325,7 +326,9 @@ class Converter:
             self.write_textures('map%d' % tid, ts, set(map_names))
         self.write_textures(bld_dir, bld_tex, {t['name'] for t in writer.textures if t['kind'] == 'bld'})
         info = {'mapTextures': sets, 'buildingTextures': bld_dir, 'textures': writer.textures,
-                'heights': heights(map_meshes), 'magic': magic.decode('latin1'), 'props': props}
+                'heights': flat_heights(heights(map_meshes), magic, sec, zone.exterior),
+                'magic': magic.decode('latin1'),
+                'props': props}
         with open('%s/chunks/%s.json' % (OUT, name), 'w') as f:
             json.dump(info, f, separators=(',', ':'))
         # a chunk larger than a cell: the model is drawn from its first cell; each other cell gets a
@@ -337,9 +340,41 @@ class Converter:
                         f.write(export3d.MeshWriter().data())
                     with open('%s/chunks/%s_%d_%d.json' % (OUT, name, i, j), 'w') as f:
                         json.dump({'mapTextures': sets, 'buildingTextures': bld_dir, 'textures': [],
-                                   'heights': heights(map_meshes, i * CHUNK, j * CHUNK),
+                                   'heights': flat_heights(heights(map_meshes, i * CHUNK, j * CHUNK), magic, sec,
+                                                           zone.exterior, i, j),
                                    'magic': magic.decode('latin1'), 'props': []}, f, separators=(',', ':'))
         return name, tiles
+
+
+def flat_heights(hs, magic, sec, exterior, ci=0, cj=0):
+    """Where people stand, indoors: a blocked tile Black's tile data (WB / GC section 1, u16 x 2 per tile
+    before the behaviour and flags) marks 0 / 0 (no terrain of its own) is under a counter or a booth - only
+    the staff Black places there stand on it, on the floor. The model's highest surface there, if over the
+    cell's floor (its 0 / 0 walkable tiles' commonest height) by over 10, is the counter or the booth's roof (the
+    platforms' BP booth: 57 over a floor of -2): the floor instead. Walkable tiles keep the model's height
+    (0 / 0 ones can be ramps or raised floors), and so do outdoor maps and maps without tile data (NG, RD)."""
+    if exterior or magic not in (b'WB', b'GC') or len(sec) < 2:
+        return hs
+    t = sec[1]
+    tw = u16(t, 0)
+    flat = [False] * 1024    # blocked, 0 / 0
+    walk = []
+    for z in range(32):
+        for x in range(32):
+            gx, gz = ci * 32 + x, cj * 32 + z
+            o = 4 + 8 * (gz * tw + gx)
+            if gx >= tw or o + 8 > len(t):
+                continue
+            a, b, _, fl = struct.unpack_from('<HHHH', t, o)
+            if a == 0 and b == 0:
+                if fl & 1:
+                    flat[z * 32 + x] = True
+                else:
+                    walk.append(round(hs[z * 32 + x]))
+    if not walk:
+        return hs
+    floor = collections.Counter(walk).most_common(1)[0][0]
+    return [float(floor) if flat[i] and h > floor + 10 else h for i, h in enumerate(hs)]
 
 
 def heights(meshes, ox=0.0, oz=0.0):

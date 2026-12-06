@@ -9,6 +9,8 @@ void Script_BwScriptInit(struct ScriptContext *ctx);
 void Script_BwFieldScript(struct ScriptContext *ctx);   // bwscript_field <script id>: in the zone you are in
 void Script_BwScriptReload(struct ScriptContext *ctx);   // bwscript_reload: a zone's init tag 3 (not on entering it)
 void BwScript_OnEnterMap(void);
+void BwScript_ObjectsPending(void);               // overworld.c: map scripts before the characters are made
+void BwScript_OnFieldReady(void);                 // overworld.c: the characters are made
 void BwScript_OnResumeMap(void);                   // after the map's on-resume script (Script_BwScriptReload)
 void BwScript_OnLoadMap(void);                    // the map grid is loaded: moved warps (0x1EB) take their tiles
 extern bool8 gBwCameraTransition;  // walking over a map connection (the objects stay), not a warp

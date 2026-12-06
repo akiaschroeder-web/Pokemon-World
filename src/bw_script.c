@@ -910,10 +910,46 @@ static u16 BwPwObjGfx(u16 code)   // BW_OBJ_PW_*: our graphics id; 0xFFFF: none
     }
     return 0xFFFF;
 }
-static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
+// A map's on-load scripts (bwscript_init / reload) run before our field makes the map's characters
+// (overworld.c: the on-transition and on-resume scripts, then InitObjectEventsLocal / ReturnToField,
+// which start the objects afresh). Black's run with its characters there: what they do to them - add
+// one (ActorNew), stand one somewhere (ObjInit.SetNPCGPos, ActorSetGPos), hide the player - waits here
+// and is done in order once the characters are made (BwScript_OnFieldReady)
+enum { BW_PENDING_NEW, BW_PENDING_POS, BW_PENDING_HIDE_PLAYER };
+#define BW_PENDING_MAX 24
+static EWRAM_DATA bool8 sBwObjectsPending = FALSE;
+static EWRAM_DATA u8 sBwPendingCount = 0;
+static EWRAM_DATA struct { u8 kind; u8 flag; u16 a, x, z, dir, obj; } sBwPending[BW_PENDING_MAX] = {0};
+
+static bool32 BwPend(u8 kind, u16 a, u16 x, u16 z, u16 dir, u16 obj, u8 flag)
+{
+    if (!sBwObjectsPending)
+        return FALSE;
+    if (sBwPendingCount < BW_PENDING_MAX)
+    {
+        sBwPending[sBwPendingCount].kind = kind;
+        sBwPending[sBwPendingCount].flag = flag;
+        sBwPending[sBwPendingCount].a = a;
+        sBwPending[sBwPendingCount].x = x;
+        sBwPending[sBwPendingCount].z = z;
+        sBwPending[sBwPendingCount].dir = dir;
+        sBwPending[sBwPendingCount].obj = obj;
+        sBwPendingCount++;
+    }
+    return TRUE;
+}
+
+// overworld.c, before a warp's / a return to the field's map scripts: the characters come after them
+void BwScript_ObjectsPending(void)
+{
+    sBwObjectsPending = TRUE;
+    sBwPendingCount = 0;
+}
+
+// our graphics for one of Black's OBJ codes
+static u32 BwObjCodeGfx(u16 objCode)
 {
     u32 i, gfx = OBJ_EVENT_GFX_BOY_1;
-    s16 lx, ly;
     for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
         if (sBwObjGfx[i][0] == objCode)
             gfx = sBwObjGfx[i][1];
@@ -921,6 +957,15 @@ static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
         gfx = BwPwObjGfx(objCode);
     else if (objCode >= 0xA2 && objCode <= 0xB1 && BwScript_VarLook(objCode - 0xA2) != 0xFFFF)
         gfx = BwScript_VarLook(objCode - 0xA2);   // Black 0x0216e3d8: the look in work 0x4020 + n (the car's partner)
+    return gfx;
+}
+
+static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
+{
+    u32 i, gfx = BwObjCodeGfx(objCode);
+    s16 lx, ly;
+    if (BwPend(BW_PENDING_NEW, actor, x, z, dir, objCode, 0))
+        return;
     for (i = 0; i < BW_DYN_ACTORS; i++)
         if (sDynActors[i] == 0 || sDynActors[i] == actor + 1)
             break;
@@ -945,8 +990,11 @@ static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
 
 static void SetActorPos(u16 actor, u16 x, u16 z, u16 dir, bool32 turn)
 {
-    struct ObjectEvent *o = ActorObject(actor);
+    struct ObjectEvent *o;
     s16 lx, ly;
+    if (BwPend(BW_PENDING_POS, actor, x, z, dir, 0, turn))
+        return;
+    o = ActorObject(actor);
     if (!o || LocalIdOf(actor) == LOCALID_PLAYER)
         return;            // the player stays where they are (moving them would leave the camera behind)
     ToLocal(x, z, &lx, &ly);
@@ -3242,7 +3290,14 @@ again:
             u16 actor = Read16(), vx = Read16(), vz = Read16();
             struct ObjectEvent *o = ActorObject(actor);
             const struct BwZoneMap *m = CurrentZoneMap();
-            if (o)
+            if (sBwObjectsPending && LocalIdOf(actor) == LOCALID_PLAYER)
+            {
+                // a map's on-load script: the player isn't made yet (the object is still the last map's) -
+                // where the warp puts them (the platform's attendant then stands beside the player)
+                BwVarSet(vx, gSaveBlock1Ptr->pos.x + (m ? m->x : 0));
+                BwVarSet(vz, gSaveBlock1Ptr->pos.y + (m ? m->y : 0));
+            }
+            else if (o)
             {
                 BwVarSet(vx, o->currentCoords.x - MAP_OFFSET + (m ? m->x : 0));
                 BwVarSet(vz, o->currentCoords.y - MAP_OFFSET + (m ? m->y : 0));
@@ -4846,6 +4901,31 @@ void Script_BwScriptReload(struct ScriptContext *ctx)
         return;
     }
     Script_BwScriptInit(ctx);
+}
+
+// overworld.c: the map's characters and the player are made - what the on-load scripts did to them now
+void BwScript_OnFieldReady(void)
+{
+    u32 i;
+    if (!sBwObjectsPending)
+        return;
+    sBwObjectsPending = FALSE;
+    for (i = 0; i < sBwPendingCount; i++)
+    {
+        switch (sBwPending[i].kind)
+        {
+        case BW_PENDING_NEW:
+            NewActor(sBwPending[i].x, sBwPending[i].z, sBwPending[i].dir, sBwPending[i].a, sBwPending[i].obj);
+            break;
+        case BW_PENDING_POS:
+            SetActorPos(sBwPending[i].a, sBwPending[i].x, sBwPending[i].z, sBwPending[i].dir, sBwPending[i].flag);
+            break;
+        case BW_PENDING_HIDE_PLAYER:
+            gObjectEvents[gPlayerAvatar.objectEventId].invisible = sBwPending[i].flag;
+            break;
+        }
+    }
+    sBwPendingCount = 0;
 }
 
 // script.c RunOnResumeMapScript, after the map's on-resume script

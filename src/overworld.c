@@ -2380,6 +2380,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
     {
     case 0:
         FieldClearVBlankHBlankCallbacks();
+        BwScript_ObjectsPending();   // Pokémon World: Unova's on-load scripts' characters (made in state 3)
         LoadMapFromWarp(a2);
         (*state)++;
         break;
@@ -2395,6 +2396,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
     case 3:
         InitObjectEventsLocal();
         SetCameraToTrackPlayer();
+        BwScript_OnFieldReady();     // Pokémon World: what Unova's on-load scripts did to the characters
         BwRail_OnFieldReady(TRUE);   // Pokémon World: arriving on one of Black's rails
         (*state)++;
         break;
@@ -2459,9 +2461,11 @@ static bool32 ReturnToFieldLocal(u8 *state)
     case 0:
         ResetMirageTowerAndSaveBlockPtrs();
         ResetScreenForMapLoad();
+        BwScript_ObjectsPending();   // Pokémon World: Unova's on-resume scripts' characters
         ResumeMap(FALSE);
         BwRail_RestoreCamera();      // Pokémon World: Black's rails (the camera between tiles)
         InitObjectEventsReturnToField();
+        BwScript_OnFieldReady();
         if (gFieldCallback == FieldCallback_UseFly)
             RemoveFollowingPokemon();
         else
