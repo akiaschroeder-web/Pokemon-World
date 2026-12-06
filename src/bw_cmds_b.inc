@@ -2431,31 +2431,16 @@ static EWRAM_DATA u8 sBwEntreePhase = 0;
 // block 59, the Wi-Fi Train's downloaded data: bytes +254, +255, +257, +258, +259 and 30 records.
 // Play modes (0x021cbcc4 from the platform's zone 67-73): 0 Single, 1 Double, 2 Multi, 3 Multi with
 // a friend, 4 Wi-Fi, 5 Super Single, 6 Super Double, 7 Super Multi, 8 Super Multi with a friend.
-// unverified: ours are EWRAM, not saved (Black saves them; nothing here wins a battle that would
-// write a record, so they stay as a new game's)
-static EWRAM_DATA struct
-{
-    u16 flags;       // block 57 +0
-    u8 won;          // +2 field 1
-    u8 f2;           // +3
-} sBwSubwayPlay = {0};
-static EWRAM_DATA struct
-{
-    u8 rank;         // block 58 +3
-    u32 bits;        // +4
-    u16 streak[9];   // +8
-    u16 count[9];    // +44
-} sBwSubwayRec = {0};
+// Ours are kept in the save as Black's are: SaveBlock3's unovaSubway (play = block 57's fields above,
+// rec = block 58's, with its best streaks)
+#define sBwSubwayPlay (gSaveBlock3Ptr->unovaSubway.play)
+#define sBwSubwayRec  (gSaveBlock3Ptr->unovaSubway.rec)
 // the work (0x021c9934 allocates it): +8 the members to choose (0x021ca270), +9 the play mode,
 // u16 +12 bits (1-2, 5-7, 8, 9, 10-11, 12: what 0x137-0x163 set), u16 +14 the streak this ride,
-// u16 +16, +30.. the members' party slots, u16 +50.. the trainers of the ride
-static EWRAM_DATA struct
-{
-    u8 type, mode;
-    u16 bits, streak, f16;
-    u8 slot[4];
-    u16 trainer[14];
-} sBwSubway = {0};
+// u16 +16, +30.. the members' party slots, u16 +50.. the trainers of the ride. Black copies what a
+// rest needs into block 57 (0x132 / 0x141) and back (0x143, 0x158 mode != 0); ours keeps the work
+// itself in the save (SaveBlock3's unovaSubway.work), so a rested ride goes on from it
+#define sBwSubway (gSaveBlock3Ptr->unovaSubway.work)
 static EWRAM_DATA bool8 sBwSubwayOn = FALSE;
 
 #define SUBWAY_SUB(x) (x)   // 0x15A's sub-ids (not script ops: kept apart from audit.py's "case 0x" count)
@@ -2480,6 +2465,32 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
     return FALSE;
 }
 
+// 0x132 / 0x141 (0x021c9bcc / 0x021c9cac): the challenge kept for a rest - block 57 bit 1 (sub 0x03: the
+// platform's entry script, global 882 entry 1, resumes the ride when it's set with work 0x4130 == 1) and
+// the special location: the play mode's platform (zones 0x021dadac: 67 69 71 71 73 68 70 72 72) at its spot
+// (0x021dae50: 11.5, 15.5 on each, beside the attendant). Ours: the continue-game warp the Frontier uses
+static void BwSubwayKeepForRest(void)
+{
+    static const u8 sZone[9] = {67, 69, 71, 71, 73, 68, 70, 72, 72};
+    u16 mode = BW_SUB_MODE();
+    u32 i;
+    sBwSubwayPlay.flags |= 2;
+    for (i = 0; mode < 9 && i < ARRAY_COUNT(sBwZoneMaps); i++)
+    {
+        if (sBwZoneMaps[i].zone == sZone[mode])
+        {
+            struct WarpData *w = &gSaveBlock1Ptr->continueGameWarp;
+            w->mapGroup = sBwZoneMaps[i].map >> 8;
+            w->mapNum = sBwZoneMaps[i].map & 0xFF;
+            w->warpId = WARP_ID_NONE;
+            w->x = 11 - sBwZoneMaps[i].x;
+            w->y = 15 - sBwZoneMaps[i].y;
+            SetContinueGameWarpStatus();
+            break;
+        }
+    }
+}
+
 // --- the Battle Subway's battles (Black ov21 0x021c9e8c / 0x021cbd90 the ride's trainers, ov10 0x021681c8 the
 // battle setup, 0x021684e8 / 0x02168924 the foes' Pokémon, 0x021c9db0 the BP). Black's trainers and Pokémon:
 // src/data/bw_subway.h (bw/subway.py). Our battle is the expansion's, with Black's trainer and Pokémon.
@@ -2487,20 +2498,21 @@ static bool32 BwSubwayBit(u32 bit, u32 op)   // 0x0200dba0 on block 58: 0 get, 1
 
 void ChoosePartyForBattleFrontier(void);
 
-static EWRAM_DATA struct Trainer sBwSubwayFoe = {0};
-static EWRAM_DATA struct TrainerMon sBwSubwayFoeMons[4] = {0};
-static EWRAM_DATA u8 sBwSubwayFoeEvs[4][6] = {0};
+// the battle's trainers: 0 trainer a, 1 trainer b (Multi), 2 the Multi partner
+static EWRAM_DATA struct Trainer sBwSubwayFoe[3] = {0};
+static EWRAM_DATA struct TrainerMon sBwSubwayFoeMons[3][4] = {0};
+static EWRAM_DATA u8 sBwSubwayFoeEvs[3][4][6] = {0};
 static EWRAM_DATA struct
 {
-    u16 best[9];     // block 58 +26: the best streak per mode (0x0200daec keeps the larger)
     bool8 picked;    // 0x12D: members chosen
     bool8 battling;  // a subway battle is on: our party is the level-50 copy
     bool8 won;       // 0x14C: the last battle's result
+    bool8 talkB;     // Multi: trainer b's line shown
 } sBwSubwayRide = {0};
 
 const struct Trainer *BwSubway_Trainer(u32 which)
 {
-    return &sBwSubwayFoe;
+    return &sBwSubwayFoe[which < ARRAY_COUNT(sBwSubwayFoe) ? which : 0];
 }
 
 static bool32 BwSubwayMulti(u16 mode)
@@ -2595,28 +2607,36 @@ static u8 BwSubwayIv(u16 t)
 // held item twice (after 50 clashes items may repeat); level 50, all IVs BwSubwayIv(t), EVs 510 / the
 // number of stats its set flags (at most 255 each), the set's nature, friendship 255 (0 with Frustration).
 // unverified: after 50 item clashes Black swaps the item from its table 0x02172084; ours keeps it
-static void BwSubwayBuildFoe(u16 t, u32 count, bool32 doubles)
+// trainer `which` (sBwSubwayFoe) as subway trainer t with `count` of its sets; trainer b and the partner take no
+// species already on the trainers before them. unverified: Black's own clash rule between a Multi's trainers
+static void BwSubwayBuildFoe(u32 which, u16 t, u32 count, bool32 doubles)
 {
     const struct BwSubwayTrainer *tr;
-    u32 n = 0, clashes = 0, tries = 0, k, j;
+    struct Trainer *foe = &sBwSubwayFoe[which];
+    struct TrainerMon *mons = sBwSubwayFoeMons[which];
+    u32 n = 0, clashes = 0, tries = 0, k, j, w;
     if (t >= ARRAY_COUNT(sBwSubwayTrainers))
         t = 0;
     tr = &sBwSubwayTrainers[t];
-    memset(&sBwSubwayFoe, 0, sizeof(sBwSubwayFoe));
-    memset(sBwSubwayFoeMons, 0, sizeof(sBwSubwayFoeMons));
-    if (count > ARRAY_COUNT(sBwSubwayFoeMons))
-        count = ARRAY_COUNT(sBwSubwayFoeMons);
+    memset(foe, 0, sizeof(*foe));
+    memset(mons, 0, sizeof(sBwSubwayFoeMons[0]));
+    if (count > ARRAY_COUNT(sBwSubwayFoeMons[0]))
+        count = ARRAY_COUNT(sBwSubwayFoeMons[0]);
     while (n < count && tr->count && tries++ < 500)
     {
         const struct BwSubwaySet *set = &sBwSubwaySets[sBwSubwaySetIds[tr->first + Random() % tr->count]];
-        struct TrainerMon *mon = &sBwSubwayFoeMons[n];
+        struct TrainerMon *mon = &mons[n];
         u32 flags = 0, ev;
         bool32 ok = set->species != SPECIES_NONE;
+        for (w = 0; w < which && ok; w++)
+            for (k = 0; k < sBwSubwayFoe[w].partySize; k++)
+                if (sBwSubwayFoeMons[w][k].species == set->species)
+                    ok = FALSE;
         for (k = 0; k < n && ok; k++)
         {
-            if (sBwSubwayFoeMons[k].species == set->species)
+            if (mons[k].species == set->species)
                 ok = FALSE;
-            else if (set->item != ITEM_NONE && sBwSubwayFoeMons[k].heldItem == set->item && clashes < 50)
+            else if (set->item != ITEM_NONE && mons[k].heldItem == set->item && clashes < 50)
             {
                 clashes++;
                 ok = FALSE;
@@ -2646,28 +2666,28 @@ static void BwSubwayBuildFoe(u16 t, u32 count, bool32 doubles)
         {
             static const u8 sBit[6] = {0, 1, 2, 4, 5, 3};
             for (j = 0; j < 6; j++)
-                sBwSubwayFoeEvs[n][j] = (set->evs & (1 << sBit[j])) ? ev : 0;
+                sBwSubwayFoeEvs[which][n][j] = (set->evs & (1 << sBit[j])) ? ev : 0;
         }
-        mon->ev = sBwSubwayFoeEvs[n];
+        mon->ev = sBwSubwayFoeEvs[which][n];
         n++;
     }
     if (!n)   // (no set fitted: not in Black's data)
     {
-        sBwSubwayFoeMons[0].species = SPECIES_PATRAT;
-        sBwSubwayFoeMons[0].lvl = 50;
-        sBwSubwayFoeMons[0].gender = TRAINER_MON_RANDOM_GENDER;
-        sBwSubwayFoeMons[0].ball = POKEBALL_COUNT;
+        mons[0].species = SPECIES_PATRAT;
+        mons[0].lvl = 50;
+        mons[0].gender = TRAINER_MON_RANDOM_GENDER;
+        mons[0].ball = POKEBALL_COUNT;
         n = 1;
     }
-    sBwSubwayFoe.party = sBwSubwayFoeMons;
-    sBwSubwayFoe.partySize = n;
-    sBwSubwayFoe.trainerClass = tr->trainerClass;
-    sBwSubwayFoe.trainerPic = tr->pic;
-    sBwSubwayFoe.battleType = doubles ? TRAINER_BATTLE_TYPE_DOUBLES : TRAINER_BATTLE_TYPE_SINGLES;
-    sBwSubwayFoe.aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY;
-    sBwSubwayFoe.encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE;
-    StringCopyN(sBwSubwayFoe.trainerName, tr->name, TRAINER_NAME_LENGTH);
-    sBwSubwayFoe.trainerName[TRAINER_NAME_LENGTH] = EOS;
+    foe->party = mons;
+    foe->partySize = n;
+    foe->trainerClass = tr->trainerClass;
+    foe->trainerPic = tr->pic;
+    foe->battleType = doubles ? TRAINER_BATTLE_TYPE_DOUBLES : TRAINER_BATTLE_TYPE_SINGLES;
+    foe->aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY;
+    foe->encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE;
+    StringCopyN(foe->trainerName, tr->name, TRAINER_NAME_LENGTH);
+    foe->trainerName[TRAINER_NAME_LENGTH] = EOS;
 }
 
 // ov10 0x021681c8: the chosen members (sBwSubway.slot) at level 50 - Black copies them into the battle; ours
@@ -2707,18 +2727,54 @@ static void BwSubwayBattleParty(void)
 }
 
 // 0x135 (0x0216c640): the battle with this battle's trainer
+// The Multi trains (2, 7; 3 and 8 with a friend, which ours plays with the partner too): trainers a and b with
+// two Pokémon each against the player's two and the partner's. Black's partner (sub 0x13A's style in the work's
+// bits 5-7: 0 Attack, 1 Defense, 2 Balance) is the other gender's hero: subway trainer 303 + style (Hilda) for
+// a male player, 300 + style (Hilbert) for a female one. Ours shows our own Hilbert / Hilda sprites
+static u16 BwSubwayPartnerId(void)
+{
+    return (gSaveBlock2Ptr->playerGender == MALE ? 303 : 300) + min((sBwSubway.bits >> 5) & 7, 2);
+}
+
+static u16 BwSubwayFoeB(void)
+{
+    u16 b = BwSubwayFoeId(1);
+    return b < ARRAY_COUNT(sBwSubwayTrainers) ? b : BwSubwayFoeId(0);
+}
+
 static bool32 BwSubwayStartBattle(void)
 {
     u16 mode = BW_SUB_MODE(), t = BwSubwayFoeId(0);
-    if (BwSubwayMulti(mode) || mode == 4 || t >= ARRAY_COUNT(sBwSubwayTrainers))
-        return FALSE;   // unverified: Multi and Wi-Fi trains have no partner / downloaded data here
-    BwSubwayBuildFoe(t, sBwSubway.type ? sBwSubway.type : 3, mode == 1 || mode == 6);
+    bool32 multi = BwSubwayMulti(mode);
+    if (mode == 4 || t >= ARRAY_COUNT(sBwSubwayTrainers))
+        return FALSE;   // unverified: the Wi-Fi Train has no downloaded data here
+    if (multi)
+    {
+        u16 b = BwSubwayFoeB();
+        bool32 male = gSaveBlock2Ptr->playerGender == MALE;
+        BwSubwayBuildFoe(0, t, 2, TRUE);
+        BwSubwayBuildFoe(1, b, 2, TRUE);
+        BwSubwayBuildFoe(2, BwSubwayPartnerId(), 2, TRUE);
+        sBwSubwayFoe[2].trainerPic = male ? TRAINER_PIC_PW_HILDA : TRAINER_PIC_PW_HILBERT;
+        sBwSubwayFoe[2].encounterMusic = male ? TRAINER_ENCOUNTER_MUSIC_FEMALE : TRAINER_ENCOUNTER_MUSIC_MALE;
+    }
+    else
+    {
+        BwSubwayBuildFoe(0, t, sBwSubway.type ? sBwSubway.type : 3, mode == 1 || mode == 6);
+    }
     BwSubwayBattleParty();
     InitTrainerBattleParameter();
     TRAINER_BATTLE_PARAM.opponentA = TRAINER_BW_SUBWAY_A;
     TRAINER_BATTLE_PARAM.defeatTextA = sBwSubwayTrainers[t].lost;
     TRAINER_BATTLE_PARAM.continueScript = TRUE;
     gNoOfApproachingTrainers = 1;
+    if (multi)
+    {
+        TRAINER_BATTLE_PARAM.opponentB = TRAINER_BW_SUBWAY_B;
+        TRAINER_BATTLE_PARAM.defeatTextB = sBwSubwayTrainers[BwSubwayFoeB()].lost;
+        gPartnerTrainerId = TRAINER_PARTNER(PARTNER_BW_SUBWAY);
+        gNoOfApproachingTrainers = 2;
+    }
     FlagSet(B_FLAG_NO_WHITEOUT);    // a loss goes back to the train (the party is put back afterwards)
     gPwSubwayBattle = TRUE;
     sBwSubwayRide.battling = TRUE;
@@ -2735,6 +2791,8 @@ static void BwSubwayAfterBattle(void)
     sBwSubwayRide.battling = FALSE;
     sBwSubwayRide.won = PlayerWon();
     gPwSubwayBattle = FALSE;
+    if (gPartnerTrainerId == TRAINER_PARTNER(PARTNER_BW_SUBWAY))
+        gPartnerTrainerId = TRAINER_NONE;
     FlagClear(B_FLAG_NO_WHITEOUT);
     LoadPlayerParty();
 }
@@ -2771,8 +2829,8 @@ static void BwSubwayRecord(bool32 cleared)
     if (m < 9)
     {
         sBwSubwayRec.streak[m] = sBwSubway.streak;
-        if (sBwSubwayRide.best[m] < sBwSubway.streak)
-            sBwSubwayRide.best[m] = sBwSubway.streak;
+        if (sBwSubwayRec.best[m] < sBwSubway.streak)   // block 58 +26 (0x0200daec keeps the larger)
+            sBwSubwayRec.best[m] = sBwSubway.streak;
         if (!cleared)
             sBwSubwayRec.count[m] = 0;
         else if (sBwSubwayRec.count[m] < 0xFFFE)
@@ -2808,6 +2866,13 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
     case BW_WAIT_SUBWAY_TALK:    // the trainer's line printed, then a button: the battle
         if (!IsFieldMessageBoxHidden() || !JOY_NEW(A_BUTTON | B_BUTTON))
             return TRUE;
+        if (!sBwSubwayRide.talkB)
+        {
+            sBwSubwayRide.talkB = TRUE;
+            ShowMessage(sBwSubwayTrainers[BwSubwayFoeB()].before);
+            sVm.wait = BW_WAIT_SUBWAY_TALK;   // (ShowMessage's own wait would skip the battle)
+            return TRUE;
+        }
         HideFieldMessageBox();
         sVm.messageOpen = FALSE;
         if (BwSubwayStartBattle())
@@ -3522,11 +3587,11 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
         case 0x158: // (READ16 mode, VALUE v) (Black 0x021ca544 -> 0x021c9934): a new work. Mode 0: play mode v,
         {           // its members (0x021ca270), slots 0xFF, trainers 0xFFFF; block 57 cleared (0x0200d85c,
             u16 mode = Read16(), v = BwFlex(Read16());   // 0x0200da14), its field 0 = v; the streak from
-            memset(&sBwSubway, 0, sizeof(sBwSubway));    // block 58 if its count for v is set. Others:
-            memset(sBwSubway.slot, 0xFF, sizeof(sBwSubway.slot));      // from block 57 (fields 0, 10, 5,
-            memset(sBwSubway.trainer, 0xFF, sizeof(sBwSubway.trainer)); // 8, 9, 6, 7). unverified: block
-            if (mode == 0)                                // 57's other fields and the Multi partner (0x021cbf38)
-            {                                             // aren't kept here
+            if (mode == 0)                                // block 58 if its count for v is set. Others:
+            {                                             // from block 57 (fields 0, 10, 5, 8, 9, 6, 7):
+                memset(&sBwSubway, 0, sizeof(sBwSubway)); // ours keeps the whole work in the save
+                memset(sBwSubway.slot, 0xFF, sizeof(sBwSubway.slot));
+                memset(sBwSubway.trainer, 0xFF, sizeof(sBwSubway.trainer));
                 sBwSubway.mode = v;
                 memset(&sBwSubwayPlay, 0, sizeof(sBwSubwayPlay));
                 sBwSubwayPlay.flags = (v & 15) << 2;
@@ -3536,6 +3601,7 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             else
             {
                 sBwSubway.mode = BW_SUB_MODE();
+                sBwSubwayPlay.flags &= ~2;   // the rested ride resumed. unverified: where Black clears bit 1
             }
             sBwSubway.type = BwSubwayMembers(sBwSubway.mode);
             sBwSubwayOn = TRUE;
@@ -3583,8 +3649,12 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
                 break;
             case SUBWAY_SUB(0x08): r = sBwSubwayPlay.won + 1; break;              // the next battle (block 57 field 1 + 1)
             case SUBWAY_SUB(0x0B): r = sBwSubwayPlay.won + 1; break;              // the same through the work's block 57 pointer
-            case SUBWAY_SUB(0x0C): r = gSaveBlock2Ptr->playerGender == MALE ? 1 : 4; break;   // the player's OBJ (0x021d890c [gender][0])
-            case SUBWAY_SUB(0x1F): r = gSaveBlock2Ptr->playerGender == MALE ? 4 : 1; break;   // the other gender's (0x021a31a4)
+            case SUBWAY_SUB(0x0C): r = BW_OBJ_PW_PLAYER; break;   // the player's OBJ (0x021d890c [gender][0]: Black's 1 / 4).
+                                                                  // Ours: our player's own look (NewActor)
+            case SUBWAY_SUB(0x1F):  // the other gender's (0x021a31a4: Black's 4 / 1): the Multi partner. Ours: our
+                                    // Hilbert / Hilda sprites (NewActor)
+                r = gSaveBlock2Ptr->playerGender == MALE ? BW_OBJ_PW_HILDA : BW_OBJ_PW_HILBERT;
+                break;
             case SUBWAY_SUB(0x0D):  // actor a's flag 4 set (b == 1) or cleared (0x0216dac8). unverified: what flag 4 does
             case SUBWAY_SUB(0x17):  // actor a's height set to b, flag 0x200 set (0x0216e014, 0x0216db4c): ours has no heights
             case SUBWAY_SUB(0x18):  // actor a's flag 0x200 cleared
@@ -3754,13 +3824,13 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             case SUBWAY_SUB(0x135):  // 0x0216c640: the battle (the setup ov10 0x021681c8). The trainer's line before it
             {                        // (a/0/0/2 file 184, 3t): unverified where Black shows it; ours on the field
                 u16 t = BwSubwayFoeId(0), m = BW_SUB_MODE();
-                if (BwSubwayMulti(m) || m == 4 || t >= ARRAY_COUNT(sBwSubwayTrainers))
+                if (m == 4 || t >= ARRAY_COUNT(sBwSubwayTrainers))
                 {
-                    // unverified: the Multi trains' partners and the Wi-Fi Train's data aren't converted;
-                    // no battle (0x14C: not won)
+                    // unverified: the Wi-Fi Train's data isn't converted; no battle (0x14C: not won)
                     sBwSubwayRide.won = FALSE;
                     break;
                 }
+                sBwSubwayRide.talkB = !BwSubwayMulti(m);   // Multi: trainer b's line next
                 ShowMessage(sBwSubwayTrainers[t].before);
                 sVm.wait = BW_WAIT_SUBWAY_TALK;
                 return TRUE;
@@ -3775,8 +3845,10 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
                 sBwSubwayPlay.flags = (sBwSubwayPlay.flags & ~0x200) | ((a & 1) << 9);
                 break;
             case SUBWAY_SUB(0x14C): r = sBwSubwayRide.won; break;        // the battle's result (+0x7CC's +140 == 1)
-            case SUBWAY_SUB(0x132): case SUBWAY_SUB(0x141):  // the challenge saved to block 57 (0x021c9bcc / 0x021c9cac):
-            case SUBWAY_SUB(0x143):  // and read back (0x021c9c54): ours keeps the work in EWRAM, not saved
+            case SUBWAY_SUB(0x132): case SUBWAY_SUB(0x141):  // the challenge saved to block 57 (0x021c9bcc / 0x021c9cac)
+                BwSubwayKeepForRest();                      // for a rest
+                break;
+            case SUBWAY_SUB(0x143):  // and read back (0x021c9c54): ours keeps the work itself in the save
             case SUBWAY_SUB(0x13F):  // work +0x724 (70 bytes) cleared
             case SUBWAY_SUB(0x142):  // the play mode's platform spot (0x021dae50) as a location: not used here
             case SUBWAY_SUB(0x145):  // 0x021c9b78

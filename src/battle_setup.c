@@ -10,6 +10,7 @@
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_partner.h"
+#include "pokemon_world.h"
 #include "battle_tower.h"
 #include "battle_transition.h"
 #include "event_data.h"
@@ -1542,6 +1543,12 @@ void BattleSetup_StartTrainerBattle(void)
         {
             gBattleTypeFlags = (BATTLE_TYPE_TRAINER);
         }
+    }
+
+    if (gPwSubwayBattle && gPartnerTrainerId == TRAINER_PARTNER(PARTNER_BW_SUBWAY))   // Pokémon World: the Multi Train's partner
+    {
+        gBattleTypeFlags = (BATTLE_TYPE_MULTI | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_TWO_OPPONENTS | BATTLE_TYPE_TRAINER);
+        FillPartnerParty(gPartnerTrainerId);
     }
 
     // RIVAL_BATTLE_TUTORIAL is 3, so it includes RIVAL_BATTLE_HEAL_AFTER's bit: test for both bits,

@@ -305,6 +305,32 @@ struct SaveBlock3
         s16 side;
         u16 front;
     } unovaRail;
+    // Pokémon World: the Battle Subway's challenge and records (Pokémon Black's save blocks 57 and 58;
+    // src/bw_cmds_b.inc, the Battle Subway section). At the end so older saves still load.
+    struct UnovaSubwaySave
+    {
+        struct
+        {
+            u16 flags;       // block 57 +0: bit 1, bits 2-5 the play mode, bit 9
+            u8 won;          // +2: the battles won this ride
+            u8 f2;           // +3
+        } play;
+        struct
+        {
+            u8 rank;         // block 58 +3: the Wi-Fi rank
+            u32 bits;        // +4: flag bits
+            u16 streak[9];   // +8: the streak per play mode
+            u16 count[9];    // +44: the rides in the streak per play mode
+            u16 best[9];     // +26: the best streak per play mode
+        } rec;
+        struct
+        {
+            u8 type, mode;   // the members to choose, the play mode
+            u16 bits, streak, f16;
+            u8 slot[4];      // the members' party slots
+            u16 trainer[14]; // the ride's trainers
+        } work;              // the ride in play (Black keeps it in block 57 when the player rests)
+    } unovaSubway;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

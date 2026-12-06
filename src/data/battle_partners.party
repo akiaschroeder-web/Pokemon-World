@@ -508,3 +508,15 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_EMBER
 - MOVE_SCRATCH
 
+
+=== PARTNER_BW_SUBWAY ===
+Name: HILDA
+Class: Pkmn Trainer 1
+Pic: Pw Hilda
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_PATRAT
+Level: 50
+- MOVE_TACKLE

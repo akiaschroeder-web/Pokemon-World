@@ -287,6 +287,8 @@ static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
 #if !(defined(FIRERED) || defined(LEAFGREEN))
     if (trainerId == TRAINER_BW_SUBWAY_A || trainerId == TRAINER_BW_SUBWAY_B)
         return BwSubway_Trainer(trainerId - TRAINER_BW_SUBWAY_A);
+    if (trainerId == TRAINER_PARTNER(PARTNER_BW_SUBWAY))
+        return BwSubway_Trainer(2);
 #endif
     enum DifficultyLevel difficulty;
 

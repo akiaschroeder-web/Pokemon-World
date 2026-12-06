@@ -24,6 +24,7 @@
 #define PARTNER_LUCAS_J_TURTWIG 19
 #define PARTNER_LUCAS_J_CHIMCHAR 20
 #define PARTNER_LUCAS_J_PIPLUP 21
-#define PARTNER_COUNT 22
+#define PARTNER_BW_SUBWAY 22   // Pokémon World: the Battle Subway's Multi Train partner (built at runtime, bw_cmds_b.inc)
+#define PARTNER_COUNT 23
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

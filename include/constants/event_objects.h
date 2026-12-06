@@ -736,6 +736,9 @@ enum
     OBJ_EVENT_GFX_UNOVA_OBJ8201,
     OBJ_EVENT_GFX_UNOVA_NONE,
     // END UNOVA_OBJ_EVENT_GFX
+    // Pokémon World: our Hilbert and Hilda as characters other than the player (the Battle Subway's Multi partner)
+    OBJ_EVENT_GFX_PW_HILBERT_NPC,
+    OBJ_EVENT_GFX_PW_HILDA_NPC,
     NUM_OBJ_EVENT_GFX,
 };
 

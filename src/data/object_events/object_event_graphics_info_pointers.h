@@ -512,6 +512,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRiley
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCheryl;
 #include "object_event_graphics_info_pointers_hns_extern.h" // Pokémon World: Heart & Soul's sprites (generated)
 #include "object_event_graphics_info_pointers_unova_extern.h" // Pokémon World: Pokémon Black's Unova characters (generated)
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalPwHilbertNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalPwHildaNormal;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1015,6 +1017,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_CHERYL] = &gObjectEventGraphicsInfo_SinnohCheryl,
 #include "object_event_graphics_info_pointers_hns.h" // Pokémon World: Heart & Soul's sprites (generated)
 #include "object_event_graphics_info_pointers_unova.h" // Pokémon World: Pokémon Black's Unova characters (generated)
+    [OBJ_EVENT_GFX_PW_HILBERT_NPC] = &gObjectEventGraphicsInfo_RivalPwHilbertNormal,
+    [OBJ_EVENT_GFX_PW_HILDA_NPC] = &gObjectEventGraphicsInfo_RivalPwHildaNormal,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

@@ -895,7 +895,21 @@ static void ActorTurn(struct ObjectEvent *o, u16 dir)
         SetObjectEventDirection(o, OurDir(dir));
 }
 
-// ActorNew: a character a cutscene brings in
+// ActorNew: a character a cutscene brings in. BW_OBJ_PW_*: codes outside Black's for our own sprites
+#define BW_OBJ_PW_PLAYER  0xFF00   // the player's own look (Emerald's player ids take the chosen design)
+#define BW_OBJ_PW_HILBERT 0xFF01
+#define BW_OBJ_PW_HILDA   0xFF04
+
+static u16 BwPwObjGfx(u16 code)   // BW_OBJ_PW_*: our graphics id; 0xFFFF: none
+{
+    switch (code)
+    {
+    case BW_OBJ_PW_PLAYER:  return gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_BRENDAN_NORMAL : OBJ_EVENT_GFX_MAY_NORMAL;
+    case BW_OBJ_PW_HILBERT: return OBJ_EVENT_GFX_PW_HILBERT_NPC;
+    case BW_OBJ_PW_HILDA:   return OBJ_EVENT_GFX_PW_HILDA_NPC;
+    }
+    return 0xFFFF;
+}
 static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
 {
     u32 i, gfx = OBJ_EVENT_GFX_BOY_1;
@@ -903,6 +917,10 @@ static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
     for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
         if (sBwObjGfx[i][0] == objCode)
             gfx = sBwObjGfx[i][1];
+    if (BwPwObjGfx(objCode) != 0xFFFF)      // the Battle Subway's stand-in for the player, its Multi partner
+        gfx = BwPwObjGfx(objCode);
+    else if (objCode >= 0xA2 && objCode <= 0xB1 && BwScript_VarLook(objCode - 0xA2) != 0xFFFF)
+        gfx = BwScript_VarLook(objCode - 0xA2);   // Black 0x0216e3d8: the look in work 0x4020 + n (the car's partner)
     for (i = 0; i < BW_DYN_ACTORS; i++)
         if (sDynActors[i] == 0 || sDynActors[i] == actor + 1)
             break;
@@ -1612,6 +1630,8 @@ u16 BwScript_VarLook(u8 n)
     if (BwScript_CurrentZone() == 0xFFFF)
         return 0xFFFF;
     code = BwVarGet(0x4020 + n);
+    if (BwPwObjGfx(code) != 0xFFFF)   // the Battle Subway's stand-in for the player (sub 0x0C), Multi partner (0x1F)
+        return BwPwObjGfx(code);
     for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
         if (sBwObjGfx[i][0] == code)
             return sBwObjGfx[i][1];
