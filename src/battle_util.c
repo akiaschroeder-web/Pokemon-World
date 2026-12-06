@@ -5761,6 +5761,8 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return OBEYS;
+    if (gPwSubwayBattle)   // Pokémon World: the Battle Subway, like the Frontier (its party is a level-50 copy)
+        return OBEYS;
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         return OBEYS;
     if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
