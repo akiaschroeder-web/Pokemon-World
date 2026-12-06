@@ -17,24 +17,6 @@ Swsh_EventScript_8162D61::
 	turnobject 255, 2
 	end
 
-Swsh_EventScript_81A651A::
-	clearflag FLAG_SWSH_009D
-	call Swsh_EventScript_81A6551
-	special Script_UpdateTrainerFanClubGameClear
-	specialvar VAR_RESULT, IsNationalPokedexEnabled
-	compare_var_to_value VAR_RESULT, 0
-	call_if 1, Swsh_EventScript_81A653B
-	call Swsh_EventScript_81A6541
-	return
-Swsh_EventScript_81A653B::
-	setvar VAR_SWSH_4050, 2
-	return
-Swsh_EventScript_81A6541::
-	clearflag FLAG_SWSH_02F5
-	clearflag FLAG_SWSH_02F6
-	clearflag FLAG_SWSH_02F7
-	return
-
 Swsh_EventScript_88B9968::
 	clearflag FLAG_SWSH_0918
 	clearflag FLAG_SWSH_090E

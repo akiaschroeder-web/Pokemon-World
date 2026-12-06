@@ -3303,6 +3303,76 @@ Swsh_EventScript_81A4EAF::
 	waitstate
 	return
 
+Swsh_EventScript_NewGame::
+	setflag FLAG_SWSH_002B
+	setflag FLAG_SWSH_002C
+	setflag FLAG_SWSH_0033
+	setflag FLAG_SWSH_0092
+	setflag FLAG_SWSH_0035
+	setflag FLAG_SWSH_0036
+	setflag FLAG_SWSH_0037
+	setflag FLAG_SWSH_003C
+	setflag FLAG_SWSH_003D
+	setflag FLAG_SWSH_00A1
+	setflag FLAG_SWSH_003F
+	setflag FLAG_SWSH_004F
+	setflag FLAG_SWSH_005A
+	setflag FLAG_SWSH_00A3
+	setflag FLAG_SWSH_00A4
+	setflag FLAG_SWSH_0062
+	setflag FLAG_SWSH_006B
+	setflag FLAG_SWSH_00A2
+	setflag FLAG_SWSH_008C
+	setflag FLAG_SWSH_006C
+	setflag FLAG_SWSH_006D
+	setflag FLAG_SWSH_006E
+	setflag FLAG_SWSH_006F
+	setflag FLAG_SWSH_0075
+	setflag FLAG_SWSH_0074
+	setflag FLAG_SWSH_007B
+	setflag FLAG_SWSH_007C
+	setflag FLAG_SWSH_007D
+	setflag FLAG_SWSH_0076
+	setflag FLAG_SWSH_0091
+	setflag FLAG_SWSH_0097
+	setflag FLAG_SWSH_0090
+	setflag FLAG_SWSH_0094
+	setflag FLAG_SWSH_0095
+	setflag FLAG_SWSH_0096
+	setflag FLAG_SWSH_0099
+	setflag FLAG_SWSH_00A5
+	setflag FLAG_SWSH_00A6
+	setflag FLAG_SWSH_00A7
+	setflag FLAG_SWSH_00A8
+	setflag FLAG_SWSH_00A9
+	setflag FLAG_SWSH_00AA
+	setflag FLAG_SWSH_00AB
+	setflag FLAG_SWSH_00AC
+	setflag FLAG_SWSH_009D
+	setflag FLAG_SWSH_009E
+	setflag FLAG_SWSH_009F
+	setflag FLAG_SWSH_00A0
+	setflag FLAG_SWSH_00AE
+	setvar VAR_SWSH_4025, 500
+	end
+Swsh_EventScript_81A651A::
+	clearflag FLAG_SWSH_009D
+	call Swsh_EventScript_81A6551
+	special Script_UpdateTrainerFanClubGameClear
+	specialvar VAR_RESULT, IsNationalPokedexEnabled
+	compare_var_to_value VAR_RESULT, 0
+	call_if 1, Swsh_EventScript_81A653B
+	call Swsh_EventScript_81A6541
+	return
+Swsh_EventScript_81A653B::
+	setvar VAR_SWSH_4050, 2
+	return
+Swsh_EventScript_81A6541::
+	clearflag FLAG_SWSH_02F5
+	clearflag FLAG_SWSH_02F6
+	clearflag FLAG_SWSH_02F7
+	return
+
 Swsh_EventScript_81A6551::
 	clearflag FLAG_SWSH_04B8
 	clearflag FLAG_SWSH_04B9

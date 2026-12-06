@@ -61,6 +61,7 @@ extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
 extern const u8 EventScript_ResetAllMapFlags_Hns[];
 extern const u8 EventScript_NewGameItems_Hns[];
+extern const u8 Swsh_EventScript_NewGame[];
 
 static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
@@ -152,6 +153,12 @@ static void WarpToTruck(void)
         SetLastHealLocationWarp(HEAL_LOCATION_NUVEMA_TOWN);
         gBwIntroDemoPending = TRUE;
     }
+    else if (PW_GetStartRegion() == REGION_GALAR)
+    {
+        // Where Sword and Shield Ultimate Plus begins: the player's room in Postwick (FireRed's, 4.1)
+        SetWarpDestination(MAP_GROUP(MAP_POSTWICK_22_SWSH), MAP_NUM(MAP_POSTWICK_22_SWSH), WARP_ID_NONE, 6, 6);
+        SetLastHealLocationWarp(HEAL_LOCATION_SWSH_1);
+    }
     else if (PW_GetStartRegion() == REGION_JOHTO)
     {
         // Where Heart & Soul's new game begins: the player's room in New Bark Town (its warp 1).
@@ -242,6 +249,8 @@ void NewGameInitData(void)
     RunScriptImmediately(EventScript_ResetAllMapFlags_Hns); // and Johto's (data/scripts/hns_new_game.inc)
     if (PW_GetStartRegion() == REGION_JOHTO)
         RunScriptImmediately(EventScript_NewGameItems_Hns); // the items Heart & Soul's new game gives
+    if (PW_GetStartRegion() == REGION_GALAR)
+        RunScriptImmediately(Swsh_EventScript_NewGame); // Galar's starting flags (tools/pokemon_world/import_swsh.py)
     StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
