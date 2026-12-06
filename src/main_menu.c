@@ -1396,15 +1396,16 @@ static const u8 *const sPwSetupMonths[] =
 };
 static const u8 sPwSetupMonthDays[] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
+// in the regions' own order (Kalos joins at the end once it is playable)
 static const struct MenuAction sPwSetupRegionActions[] =
 {
+    {COMPOUND_STRING("KANTO"),  {NULL}},
+    {COMPOUND_STRING("JOHTO"),  {NULL}},
     {COMPOUND_STRING("HOENN"),  {NULL}},
     {COMPOUND_STRING("SINNOH"), {NULL}},
-    {COMPOUND_STRING("JOHTO"),  {NULL}},
     {COMPOUND_STRING("UNOVA"),  {NULL}},
-    {COMPOUND_STRING("KANTO"),  {NULL}},
 };
-static const u8 sPwSetupRegions[] = {REGION_HOENN, REGION_SINNOH, REGION_JOHTO, REGION_UNOVA, REGION_KANTO};
+static const u8 sPwSetupRegions[] = {REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH, REGION_UNOVA};
 
 // The designs in menu order: the player picks from the playable ones; the rival from all
 // but the player's own (so both lists have at most PW_DESIGN_COUNT - 2 entries).
