@@ -780,6 +780,7 @@ const u16 gTrainerBackPicPalette_PwClassicRed[] = INCGFX_U16("graphics/trainers/
 #include "trainers_hns_gfx.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_gfx.h" // Pokémon World: Pokémon Black's battle pictures (generated)
 #include "trainers_unova_back.h" // Pokémon World: Pokémon Black's battle back sprites (bw/backpics.py)
+#include "trainers_swsh_gfx.h" // Pokémon World: Galar's front pics (generated)
 
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
@@ -1749,4 +1750,5 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 #include "trainers_hns_table.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_table.h" // Pokémon World: Pokémon Black's battle pictures (generated)
 #include "trainers_unova_back_table.h" // Pokémon World: Pokémon Black's battle back sprites (generated)
+#include "trainers_swsh_table.h" // Pokémon World: Galar's front pics (generated)
 };

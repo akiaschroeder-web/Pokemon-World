@@ -1,0 +1,288 @@
+{
+  "id": "MAP_COURAGEOUS_CAVERN_3_SWSH",
+  "name": "CourageousCavern_3_Swsh",
+  "layout": "LAYOUT_COURAGEOUS_CAVERN_3_SWSH",
+  "music": "MUS_RG_MT_MOON",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_COURAGEOUS_CAVERN_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 13,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Swsh_EventScript_8161037",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "x": 20,
+      "y": 11,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Swsh_EventScript_816104E",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "x": 31,
+      "y": 16,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Swsh_EventScript_8161065",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": -100,
+      "y": -100,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "x": 36,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_816107C",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BE9EC",
+      "flag": "FLAG_SWSH_01AB"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 40,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BE9F9",
+      "flag": "FLAG_SWSH_01AC"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 24,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BEA06",
+      "flag": "FLAG_SWSH_01AD"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BEA13",
+      "flag": "FLAG_SWSH_01AE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG",
+      "x": 3,
+      "y": 0,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BE11D",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 41,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_89772A0",
+      "flag": "FLAG_SWSH_03D1"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG",
+      "x": 0,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BE11D",
+      "flag": "FLAG_SWSH_0058"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 50,
+      "y": 0,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81C47AE",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE_10_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_COURAGEOUS_CAVERN_4_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_COURAGEOUS_CAVERN_3_SWSH",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 38,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_COURAGEOUS_CAVERN_4_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 36,
+      "y": 17,
+      "elevation": 4,
+      "dest_map": "MAP_COURAGEOUS_CAVERN_4_SWSH",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 47,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_WILD_AREA_9_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 48,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE_10_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 47,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_WILD_AREA_9_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 36,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_COURAGEOUS_CAVERN_3_SWSH",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_SWSH_4065",
+      "var_value": "99",
+      "script": "Swsh_EventScript_8160FD5"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_SWSH_4066",
+      "var_value": "99",
+      "script": "Swsh_EventScript_8161006"
+    }
+  ],
+  "bg_events": []
+}

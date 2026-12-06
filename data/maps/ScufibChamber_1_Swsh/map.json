@@ -1,0 +1,30 @@
+{
+  "id": "MAP_SCUFIB_CHAMBER_1_SWSH",
+  "name": "ScufibChamber_1_Swsh",
+  "layout": "LAYOUT_SCUFIB_CHAMBER_1_SWSH",
+  "music": "MUS_RG_SEVII_DUNGEON",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_SCUFIB_CHAMBER_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_1",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_TANOBY_RUINS_SWSH",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

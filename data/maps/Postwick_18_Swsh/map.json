@@ -1,0 +1,205 @@
+{
+  "id": "MAP_POSTWICK_18_SWSH",
+  "name": "Postwick_18_Swsh",
+  "layout": "LAYOUT_POSTWICK_18_SWSH",
+  "music": "MUS_RG_FOLLOW_ME",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_POSTWICK_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_DYNAMAX_ADVENTURE_7_SWSH",
+      "offset": 12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_DYNAMAX_ADVENTURE_6_SWSH",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_DYNAMAX_ADVENTURE_5_SWSH",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "x": 19,
+      "y": 25,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8C0782C",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_KOGA",
+      "x": 27,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8A22AEF",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "x": 34,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_891C50A",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MEOWTH",
+      "x": 23,
+      "y": 47,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8000000",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": -6443,
+      "y": -11008,
+      "elevation": 250,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "215"
+    },
+    {
+      "x": -10776,
+      "y": -83,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_7_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_5_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 26,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_10_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 25,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_10_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 27,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_10_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 22,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_9_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_7_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_12_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_SWSH_6026",
+      "var_value": "0",
+      "script": "Swsh_EventScript_8A41B41"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_SWSH_6026",
+      "var_value": "0",
+      "script": "Swsh_EventScript_8A48779"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 20,
+      "elevation": 38,
+      "var": "VAR_SWSH_0003",
+      "var_value": "0",
+      "script": "Swsh_EventScript_8A4A1C5"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 35,
+      "elevation": 0,
+      "item": "ITEM_GREPA_BERRY",
+      "flag": "FLAG_SWSH_03E9",
+      "quantity": 96,
+      "underfoot": false
+    }
+  ]
+}

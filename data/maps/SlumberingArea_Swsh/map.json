@@ -1,0 +1,148 @@
+{
+  "id": "MAP_SLUMBERING_AREA_SWSH",
+  "name": "SlumberingArea_Swsh",
+  "layout": "LAYOUT_SLUMBERING_AREA_SWSH",
+  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_SLUMBERING_AREA_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SUICUNE",
+      "x": 8,
+      "y": 21,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8000000",
+      "flag": "FLAG_SWSH_0BA6"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_RAIKOU",
+      "x": 7,
+      "y": 21,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8000000",
+      "flag": "FLAG_SWSH_0BA6"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "x": 8,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_88D58FA",
+      "flag": "FLAG_SWSH_0BA6"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "x": 17,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_882470C",
+      "flag": "FLAG_SWSH_0BA6"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_31_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_31_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_31_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 45,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_30_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 45,
+      "y": 59,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_30_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 45,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_30_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 45,
+      "y": 59,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_30_SWSH",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_SWSH_40E6",
+      "var_value": "0",
+      "script": "Swsh_EventScript_88D59EA"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_SWSH_40E6",
+      "var_value": "0",
+      "script": "Swsh_EventScript_88D5FE6"
+    }
+  ],
+  "bg_events": []
+}

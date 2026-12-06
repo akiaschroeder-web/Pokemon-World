@@ -1,0 +1,39 @@
+{
+  "id": "MAP_SILPH_CO_12_SWSH",
+  "name": "SilphCo_12_Swsh",
+  "layout": "LAYOUT_SILPH_CO_12_SWSH",
+  "music": "MUS_RG_SILPH",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_SILPH_CO_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "127"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 2,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Swsh_EventScript_8161F6F"
+    }
+  ]
+}

@@ -1,0 +1,1888 @@
+{
+  "id": "MAP_POSTWICK_49_SWSH",
+  "name": "Postwick_49_Swsh",
+  "layout": "LAYOUT_POSTWICK_49_SWSH",
+  "music": "MUS_DUMMY",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_POSTWICK_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 8,
+      "dest_map": "MAP_HULBURY_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 1032,
+      "y": 12930,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1767,
+      "y": 1668,
+      "elevation": 132,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 1671,
+      "y": 1668,
+      "elevation": 231,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 12929,
+      "y": 12929,
+      "elevation": 8,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 12930,
+      "y": 12929,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12970,
+      "y": 12971,
+      "elevation": 142,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1708,
+      "y": 1966,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 1032,
+      "elevation": 8,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 12929,
+      "y": 12929,
+      "elevation": 42,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 12979,
+      "y": 13155,
+      "elevation": 99,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "51"
+    },
+    {
+      "x": 1669,
+      "y": 12929,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1032,
+      "y": 1032,
+      "elevation": 130,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 1921,
+      "elevation": 188,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 1724,
+      "y": 1724,
+      "elevation": 188,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 12929,
+      "y": 12929,
+      "elevation": 129,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1032,
+      "y": 12930,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 13184,
+      "y": 12983,
+      "elevation": 183,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12983,
+      "y": 12983,
+      "elevation": 246,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 12929,
+      "elevation": 8,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 12930,
+      "y": 12929,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 12937,
+      "elevation": 138,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 12929,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 1032,
+      "elevation": 8,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1692,
+      "y": 1693,
+      "elevation": 253,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12945,
+      "y": 12946,
+      "elevation": 147,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 13045,
+      "y": 1692,
+      "elevation": 157,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 1032,
+      "y": 1032,
+      "elevation": 253,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1701,
+      "y": 13045,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12954,
+      "y": 12955,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1700,
+      "y": 1701,
+      "elevation": 245,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1032,
+      "y": 12961,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 12929,
+      "elevation": 194,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12996,
+      "y": 12929,
+      "elevation": 129,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 12929,
+      "y": 12962,
+      "elevation": 8,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1032,
+      "y": 1032,
+      "elevation": 8,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1032,
+      "y": 1050,
+      "elevation": 27,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1032,
+      "y": 1032,
+      "elevation": 8,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1032,
+      "y": 1032,
+      "elevation": 15,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "228"
+    },
+    {
+      "x": -7160,
+      "y": 2173,
+      "elevation": 180,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "75"
+    },
+    {
+      "x": 19428,
+      "y": 2093,
+      "elevation": 2,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 17409,
+      "y": 0,
+      "elevation": 8,
+      "dest_map": "MAP_POSTWICK_2_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 259,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20452,
+      "y": 2186,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17410,
+      "y": 0,
+      "elevation": 6,
+      "dest_map": "MAP_POSTWICK_2_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 259,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30448,
+      "y": 2196,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_WEDGEHURST_3_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 258,
+      "y": 0,
+      "elevation": 80,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "229"
+    },
+    {
+      "x": -6760,
+      "y": 2173,
+      "elevation": 160,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "229"
+    },
+    {
+      "x": -6752,
+      "y": 2173,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8208,
+      "y": 0,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "196"
+    },
+    {
+      "x": 21103,
+      "y": 27222,
+      "elevation": 65,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12790,
+      "y": 15994,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20520,
+      "y": 15649,
+      "elevation": 91,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "175"
+    },
+    {
+      "x": 9528,
+      "y": 7298,
+      "elevation": 122,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "34"
+    },
+    {
+      "x": 16,
+      "y": 8,
+      "elevation": 63,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": -4095,
+      "y": -4095,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -255,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 496,
+      "y": 496,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 496,
+      "y": 496,
+      "elevation": 242,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -4095,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 32515,
+      "y": 168,
+      "elevation": 6,
+      "dest_map": "MAP_POSTWICK_12_SWSH",
+      "dest_warp_id": "136"
+    },
+    {
+      "x": 16488,
+      "y": -28921,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "208"
+    },
+    {
+      "x": 4351,
+      "y": -228,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "136"
+    },
+    {
+      "x": -28928,
+      "y": 26231,
+      "elevation": 120,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "247"
+    },
+    {
+      "x": 135,
+      "y": 8568,
+      "elevation": 38,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "120"
+    },
+    {
+      "x": -30703,
+      "y": 4865,
+      "elevation": 17,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "17"
+    },
+    {
+      "x": 4371,
+      "y": 15392,
+      "elevation": 128,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 3958,
+      "y": -30976,
+      "elevation": 119,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "247"
+    },
+    {
+      "x": 30774,
+      "y": 136,
+      "elevation": 34,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "136"
+    },
+    {
+      "x": 8448,
+      "y": -1806,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "33"
+    },
+    {
+      "x": -3841,
+      "y": -3991,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -4095,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -32767,
+      "y": 496,
+      "elevation": 192,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "204"
+    },
+    {
+      "x": -13107,
+      "y": 3135,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "221"
+    },
+    {
+      "x": 1792,
+      "y": -3328,
+      "elevation": 252,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "136"
+    },
+    {
+      "x": 32720,
+      "y": 135,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "119"
+    },
+    {
+      "x": -4096,
+      "y": -1930,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "34"
+    },
+    {
+      "x": 16896,
+      "y": -6622,
+      "elevation": 17,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "50"
+    },
+    {
+      "x": 1041,
+      "y": 4658,
+      "elevation": 17,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "17"
+    },
+    {
+      "x": -8201,
+      "y": 52,
+      "elevation": 17,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "45"
+    },
+    {
+      "x": 12852,
+      "y": -8739,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "117"
+    },
+    {
+      "x": 242,
+      "y": -3840,
+      "elevation": 78,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20065,
+      "y": 1245,
+      "elevation": 33,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "210"
+    },
+    {
+      "x": 8708,
+      "y": -8748,
+      "elevation": 4,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "66"
+    },
+    {
+      "x": 77,
+      "y": 30596,
+      "elevation": 72,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 1919,
+      "y": 28656,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 496,
+      "y": 496,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": -3900,
+      "y": -4095,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": 800,
+      "y": -128,
+      "elevation": 130,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 143,
+      "y": -2048,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": -2287,
+      "y": 784,
+      "elevation": 128,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "141"
+    },
+    {
+      "x": 26775,
+      "y": -26880,
+      "elevation": 153,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "157"
+    },
+    {
+      "x": -12930,
+      "y": 102,
+      "elevation": 118,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "222"
+    },
+    {
+      "x": -10138,
+      "y": 32716,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "135"
+    },
+    {
+      "x": 2175,
+      "y": -10024,
+      "elevation": 120,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": -30584,
+      "y": 13824,
+      "elevation": 103,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "127"
+    },
+    {
+      "x": 32256,
+      "y": 30584,
+      "elevation": 136,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "105"
+    },
+    {
+      "x": 26112,
+      "y": -131,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "103"
+    },
+    {
+      "x": -19456,
+      "y": 19472,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "16"
+    },
+    {
+      "x": -30975,
+      "y": 3586,
+      "elevation": 102,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "118"
+    },
+    {
+      "x": 26159,
+      "y": -30874,
+      "elevation": 127,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "119"
+    },
+    {
+      "x": -4083,
+      "y": 30591,
+      "elevation": 19,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": 17153,
+      "y": 4848,
+      "elevation": 250,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -4095,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "210"
+    },
+    {
+      "x": -206,
+      "y": -14336,
+      "elevation": 2,
+      "dest_map": "MAP_FIVE_ISLAND_SWSH",
+      "dest_warp_id": "251"
+    },
+    {
+      "x": 26352,
+      "y": 816,
+      "elevation": 128,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "118"
+    },
+    {
+      "x": -28920,
+      "y": -30857,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "127"
+    },
+    {
+      "x": -4000,
+      "y": -19456,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 26214,
+      "y": 2424,
+      "elevation": 102,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "102"
+    },
+    {
+      "x": 768,
+      "y": 30456,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "19"
+    },
+    {
+      "x": 30256,
+      "y": -10480,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 136,
+      "y": 168,
+      "elevation": 22,
+      "dest_map": "MAP_POSTWICK_12_SWSH",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 134,
+      "y": 30211,
+      "elevation": 102,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "103"
+    },
+    {
+      "x": -4071,
+      "y": 4743,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 16384,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_21_SWSH",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 31952,
+      "y": -24815,
+      "elevation": 0,
+      "dest_map": "MAP_NAVEL_ROCK_1_SWSH",
+      "dest_warp_id": "17"
+    },
+    {
+      "x": 7424,
+      "y": 6624,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 496,
+      "y": -3867,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": 16385,
+      "y": 16434,
+      "elevation": 155,
+      "dest_map": "MAP_POSTWICK_12_SWSH",
+      "dest_warp_id": "35"
+    },
+    {
+      "x": 9280,
+      "y": 7632,
+      "elevation": 66,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "143"
+    },
+    {
+      "x": -15118,
+      "y": -8959,
+      "elevation": 132,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "244"
+    },
+    {
+      "x": 17421,
+      "y": 768,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "64"
+    },
+    {
+      "x": -12288,
+      "y": -9012,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "17"
+    },
+    {
+      "x": 76,
+      "y": 3331,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "104"
+    },
+    {
+      "x": -11221,
+      "y": 172,
+      "elevation": 11,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "172"
+    },
+    {
+      "x": 8412,
+      "y": 20507,
+      "elevation": 3,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "63"
+    },
+    {
+      "x": 768,
+      "y": 496,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 496,
+      "y": 496,
+      "elevation": 250,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -4095,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "146"
+    },
+    {
+      "x": 768,
+      "y": -24364,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": -8445,
+      "y": 1228,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "223"
+    },
+    {
+      "x": 4,
+      "y": -8883,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 77,
+      "y": -8960,
+      "elevation": 16,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 784,
+      "y": -28419,
+      "elevation": 16,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "53"
+    },
+    {
+      "x": 3072,
+      "y": 1244,
+      "elevation": 64,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "221"
+    },
+    {
+      "x": -4092,
+      "y": 864,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "36"
+    },
+    {
+      "x": -8445,
+      "y": 255,
+      "elevation": 3,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -4095,
+      "elevation": 1,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -1535,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": -6384,
+      "y": -3309,
+      "elevation": 3,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "174"
+    },
+    {
+      "x": -28699,
+      "y": 4283,
+      "elevation": 3,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "120"
+    },
+    {
+      "x": -7392,
+      "y": -13485,
+      "elevation": 132,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "64"
+    },
+    {
+      "x": -26381,
+      "y": -9883,
+      "elevation": 223,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "13"
+    },
+    {
+      "x": 3328,
+      "y": -30577,
+      "elevation": 0,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 74,
+      "y": -29200,
+      "elevation": 119,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 26232,
+      "y": 9224,
+      "elevation": 74,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "240"
+    },
+    {
+      "x": -4095,
+      "y": -8191,
+      "elevation": 240,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 352,
+      "y": 0,
+      "elevation": 16,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "32"
+    },
+    {
+      "x": 3584,
+      "y": 32595,
+      "elevation": 103,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "221"
+    },
+    {
+      "x": 54,
+      "y": 9517,
+      "elevation": 177,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "106"
+    },
+    {
+      "x": 17768,
+      "y": -6400,
+      "elevation": 28,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "122"
+    },
+    {
+      "x": 30562,
+      "y": 46,
+      "elevation": 223,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "73"
+    },
+    {
+      "x": 32767,
+      "y": 0,
+      "elevation": 8,
+      "dest_map": "MAP_HULBURY_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 172,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1192,
+      "y": 1208,
+      "elevation": 168,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1179,
+      "y": 1208,
+      "elevation": 194,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1204,
+      "y": 1205,
+      "elevation": 176,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1200,
+      "y": 1216,
+      "elevation": 163,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1226,
+      "y": 1226,
+      "elevation": 28,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12561,
+      "y": 12561,
+      "elevation": 17,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12561,
+      "y": 12561,
+      "elevation": 50,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12630,
+      "y": 12553,
+      "elevation": 9,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12553,
+      "y": 12553,
+      "elevation": 9,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12553,
+      "y": 12553,
+      "elevation": 94,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 12553,
+      "y": 12553,
+      "elevation": 9,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12580,
+      "y": 12580,
+      "elevation": 36,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12561,
+      "y": 12553,
+      "elevation": 9,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12553,
+      "y": 12587,
+      "elevation": 38,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 1321,
+      "y": 12589,
+      "elevation": 86,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12553,
+      "y": 12553,
+      "elevation": 9,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12588,
+      "y": 1328,
+      "elevation": 49,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 1374,
+      "y": 12553,
+      "elevation": 9,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12553,
+      "y": 12595,
+      "elevation": 52,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12596,
+      "y": 12597,
+      "elevation": 17,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12607,
+      "y": 12615,
+      "elevation": 79,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 12553,
+      "y": 12553,
+      "elevation": 9,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "49"
+    },
+    {
+      "x": 1032,
+      "y": 1032,
+      "elevation": 26,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1052,
+      "y": 1032,
+      "elevation": 8,
+      "dest_map": "MAP_HAMMERLOCKE_1_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1032,
+      "y": 1032,
+      "elevation": 10,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "elevation": 132,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "233"
+    },
+    {
+      "x": -5748,
+      "y": 2173,
+      "elevation": 180,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "75"
+    },
+    {
+      "x": 19500,
+      "y": 2093,
+      "elevation": 2,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "elevation": 255,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "255"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 255,
+      "y": -4098,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": -16256,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 127,
+      "y": 30479,
+      "elevation": 170,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 21845,
+      "y": 21829,
+      "elevation": 85,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 4082,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": -8192,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 226,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 24320,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 21845,
+      "y": 21589,
+      "elevation": 85,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 255,
+      "elevation": 238,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": 0,
+      "y": 226,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "weather",
+      "x": -16192,
+      "y": 0,
+      "elevation": 0,
+      "weather": "COORD_EVENT_WEATHER_SUNNY"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 17066,
+      "elevation": 1,
+      "var": "VAR_SWSH_1903",
+      "var_value": "0",
+      "script": "Swsh_EventScript_90B2103"
+    }
+  ],
+  "bg_events": []
+}

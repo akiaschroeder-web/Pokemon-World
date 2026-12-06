@@ -1,0 +1,33 @@
+{
+  "id": "MAP_POSTWICK_35_SWSH",
+  "name": "Postwick_35_Swsh",
+  "layout": "LAYOUT_POSTWICK_35_SWSH",
+  "music": "MUS_DUMMY",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_POSTWICK_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE_2_SWSH",
+      "offset": -64,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_ROUTE_1_SWSH",
+      "offset": -36,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

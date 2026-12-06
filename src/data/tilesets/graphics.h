@@ -3765,6 +3765,7 @@ const u16 gTilesetPalettes_OreburghMuseum[][16] =
 
 const u32 gTilesetTiles_OreburghMuseum[] = INCGFX_U32("data/tilesets/secondary/oreburgh_museum/tiles.png", ".4bpp.fastSmol");
 #include "graphics_hns.h" // Pokémon World: Heart & Soul tilesets (generated)
+#include "graphics_swsh.h" // Pokémon World: Galar tilesets (generated)
 
 // Pokémon World: Unova's invisible tilesets (blank: the 3D map is the picture)
 const u16 ALIGNED(4) gTilesetPalettes_Unova3D[][16] =

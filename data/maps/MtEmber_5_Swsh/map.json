@@ -1,0 +1,37 @@
+{
+  "id": "MAP_MT_EMBER_5_SWSH",
+  "name": "MtEmber_5_Swsh",
+  "layout": "LAYOUT_MT_EMBER_5_SWSH",
+  "music": "MUS_RG_SEVII_CAVE",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_MT_EMBER_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 1,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_MT_EMBER_4_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_MT_EMBER_6_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

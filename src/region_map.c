@@ -1588,7 +1588,7 @@ static bool32 IsHnsMapSec(u32 mapSecId)
 {
     if (mapSecId >= JOHTO_MAPSEC_START && mapSecId <= JOHTO_MAPSEC_END)
         return TRUE;
-    if (mapSecId >= UNOVA_MAPSEC_START && mapSecId < MAPSEC_NONE)   // Pokémon World: Unova's too
+    if (mapSecId >= UNOVA_MAPSEC_START && mapSecId < MAPSEC_NONE)   // Pokémon World: Unova's and Galar's too
         return TRUE;
     if (KANTO_HNS_MAPSEC_START != MAPSEC_NONE && mapSecId >= KANTO_HNS_MAPSEC_START && mapSecId <= KANTO_HNS_MAPSEC_END)
         return TRUE;

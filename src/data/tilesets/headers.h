@@ -1975,3 +1975,4 @@ const struct Tileset gTileset_Unova3D_2 =
 };
 
 #include "headers_hns.h" // Pokémon World: Heart & Soul tilesets (generated)
+#include "headers_swsh.h" // Pokémon World: Galar tilesets (generated)

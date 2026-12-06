@@ -1,0 +1,76 @@
+{
+  "id": "MAP_CRYSTAL_HOTEL_5_SWSH",
+  "name": "CrystalHotel_5_Swsh",
+  "layout": "LAYOUT_CRYSTAL_HOTEL_5_SWSH",
+  "music": "MUS_RG_UNION_ROOM",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_CRYSTAL_HOTEL_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_CRYSTAL_HOTEL_27_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CRYSTAL_HOTEL_21_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CRYSTAL_HOTEL_22_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CRYSTAL_HOTEL_23_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CRYSTAL_HOTEL_24_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CRYSTAL_HOTEL_25_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 21,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_HYPER_POTION",
+      "flag": "FLAG_SWSH_03F0",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "MAP_SPIKEMUTH_SWSH",
+  "name": "Spikemuth_Swsh",
+  "layout": "LAYOUT_SPIKEMUTH_SWSH",
+  "music": "MUS_RG_PEWTER",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_SPIKEMUTH_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_WILD_AREA_7_SWSH",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE_6_SWSH",
+      "offset": 12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE_7_SWSH",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE_8_SWSH",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -1,0 +1,115 @@
+{
+  "id": "MAP_CROWN_TUNDRA_15_SWSH",
+  "name": "CrownTundra_15_Swsh",
+  "layout": "LAYOUT_CROWN_TUNDRA_15_SWSH",
+  "music": "MUS_RG_UNION_ROOM",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_CROWN_TUNDRA_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_LAND",
+      "x": 20,
+      "y": 43,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_88F98C8",
+      "flag": "FLAG_SWSH_16F5"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SNORLAX",
+      "x": 21,
+      "y": 43,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_88F98E0",
+      "flag": "FLAG_SWSH_1604"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 6,
+      "y": 39,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8B67B76",
+      "flag": "FLAG_SWSH_1602"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "x": 5,
+      "y": 39,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_897B4D8",
+      "flag": "FLAG_SWSH_1603"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 31,
+      "y": 59,
+      "elevation": 0,
+      "dest_map": "MAP_CROWN_TUNDRA_14_SWSH",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 49,
+      "elevation": 3,
+      "var": "VAR_SWSH_40F1",
+      "var_value": "0",
+      "script": "Swsh_EventScript_88FA668"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 49,
+      "elevation": 3,
+      "var": "VAR_SWSH_40F1",
+      "var_value": "0",
+      "script": "Swsh_EventScript_88FA668"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 48,
+      "elevation": 3,
+      "var": "VAR_SWSH_5072",
+      "var_value": "0",
+      "script": "Swsh_EventScript_892531F"
+    }
+  ],
+  "bg_events": []
+}

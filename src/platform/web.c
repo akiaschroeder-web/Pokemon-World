@@ -814,9 +814,14 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugOutfit(int packed)
 
 // Pokémon World: a wild battle with `species` at level 5 (to see the player's battle pictures).
 #include "battle_setup.h"
+// species | 0x10000: a Max Raid (Galar's, Swsh_StartRaidBattle); level in bits 17-23 (5 if none)
 EMSCRIPTEN_KEEPALIVE void Web_DebugWildBattle(int species)
 {
-    CreateScriptedWildMon(species, 5, ITEM_NONE);
+    u32 level = (species >> 17) & 0x7F;
+
+    CreateScriptedWildMon(species & 0xFFFF, level ? level : 5, ITEM_NONE);
+    if (species & 0x10000)
+        BattleSetup_SetNextWildBattleRaid();
     BattleSetup_StartScriptedWildBattle();
 }
 

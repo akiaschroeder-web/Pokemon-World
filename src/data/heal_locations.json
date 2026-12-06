@@ -931,6 +931,164 @@
       "respawn_npc": "0",
       "respawn_x": 40,
       "respawn_y": 39
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_1",
+      "map": "MAP_POSTWICK_12_SWSH",
+      "x": 53,
+      "y": 25
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_3",
+      "map": "MAP_POSTWICK_14_SWSH",
+      "x": 10,
+      "y": 12,
+      "respawn_map": "MAP_MOTOSTOKE_1_SWSH",
+      "respawn_npc": "3",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_4",
+      "map": "MAP_POSTWICK_15_SWSH",
+      "x": 52,
+      "y": 34,
+      "respawn_map": "MAP_TURFFIELD_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_5",
+      "map": "MAP_POSTWICK_16_SWSH",
+      "x": 12,
+      "y": 23,
+      "respawn_map": "MAP_HULBURY_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_6",
+      "map": "MAP_HAMMERLOCKE_SWSH",
+      "x": 53,
+      "y": 27,
+      "respawn_map": "MAP_HAMMERLOCKE_18_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_7",
+      "map": "MAP_POSTWICK_17_SWSH",
+      "x": 37,
+      "y": 54,
+      "respawn_map": "MAP_STOW_ON_SIDE_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_8",
+      "map": "MAP_POSTWICK_18_SWSH",
+      "x": 26,
+      "y": 36,
+      "respawn_map": "MAP_BALLONLEA_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_9",
+      "map": "MAP_POSTWICK_19_SWSH",
+      "x": 9,
+      "y": 56,
+      "respawn_map": "MAP_CIRCHESTER_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_11",
+      "map": "MAP_POSTWICK_20_SWSH",
+      "x": 11,
+      "y": 20,
+      "respawn_map": "MAP_SPIKEMUTH_9_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_12",
+      "map": "MAP_ROUTE_4_SWSH",
+      "x": 12,
+      "y": 6,
+      "respawn_map": "MAP_ROUTE_4_2_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_14",
+      "map": "MAP_ISLE_OF_ARMOR_2_SWSH",
+      "x": 14,
+      "y": 6,
+      "respawn_map": "MAP_ISLE_OF_ARMOR_4_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 5,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_15",
+      "map": "MAP_ROUTE_8_CAVE_SWSH",
+      "x": 21,
+      "y": 8,
+      "respawn_map": "MAP_WYNDON_6_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_16",
+      "map": "MAP_POSTWICK_71_SWSH",
+      "x": 7,
+      "y": 32
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_18",
+      "map": "MAP_FIVE_ISLAND_SWSH",
+      "x": 18,
+      "y": 7,
+      "respawn_map": "MAP_CROWN_TUNDRA_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_19",
+      "map": "MAP_SEVEN_ISLAND_SWSH",
+      "x": 12,
+      "y": 4,
+      "respawn_map": "MAP_SEVEN_ISLAND_4_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_20",
+      "map": "MAP_SIX_ISLAND_SWSH",
+      "x": 11,
+      "y": 12,
+      "respawn_map": "MAP_CROWN_TUNDRA_7_SWSH",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SWSH_39538",
+      "map": "MAP_POSTWICK_71_SWSH",
+      "x": 7,
+      "y": 32
     }
   ]
 }

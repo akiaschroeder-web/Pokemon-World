@@ -1,0 +1,259 @@
+{
+  "id": "MAP_BALLONLEA_10_SWSH",
+  "name": "Ballonlea_10_Swsh",
+  "layout": "LAYOUT_BALLONLEA_10_SWSH",
+  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_BALLONLEA_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "x": 19,
+      "y": 25,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8860230",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_KOGA",
+      "x": 27,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8A22AEF",
+      "flag": "FLAG_SWSH_A436"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": -100,
+      "y": -100,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MEOWTH",
+      "x": 23,
+      "y": 47,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8000000",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_FRLG",
+      "x": 16,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_88F2C38",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 28,
+      "y": 37,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_88F2E14",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 16,
+      "y": 26,
+      "elevation": 2,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SWSH_TRAINER_571"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 28,
+      "y": 36,
+      "elevation": 2,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SWSH_TRAINER_570"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 1,
+      "y": 45,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_88F503C",
+      "flag": "FLAG_SWSH_2005"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": -6443,
+      "y": -11008,
+      "elevation": 250,
+      "dest_map": "MAP_UNDEFINED",
+      "dest_warp_id": "215"
+    },
+    {
+      "x": -10776,
+      "y": -83,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_7_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_8_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 26,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 26,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_GLIMWOOD_TANGLE_1_SWSH",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 25,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_GLIMWOOD_TANGLE_1_SWSH",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 27,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_GLIMWOOD_TANGLE_1_SWSH",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 22,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_13_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_7_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_BALLONLEA_12_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_SWSH_40BE",
+      "var_value": "0",
+      "script": "Swsh_EventScript_89EE1CD"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_SWSH_40BE",
+      "var_value": "0",
+      "script": "Swsh_EventScript_89EE9BF"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_SWSH_40BE",
+      "var_value": "0",
+      "script": "Swsh_EventScript_89EE9CC"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 34,
+      "elevation": 0,
+      "item": "ITEM_GREPA_BERRY",
+      "flag": "FLAG_SWSH_03E9",
+      "quantity": 96,
+      "underfoot": false
+    }
+  ]
+}

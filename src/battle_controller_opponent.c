@@ -472,6 +472,15 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
         enum Move move = MOVE_NONE;
         u32 chosenMoveIndex = 0;
         struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+        u32 raidGimmick = 0;
+
+        // Pokémon World: a Max Raid's boss Dynamaxes on its first turn
+        if ((gBattleTypeFlags & BATTLE_TYPE_RAID) && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_DYNAMAX
+         && !HasTrainerUsedGimmick(battler, GIMMICK_DYNAMAX))
+        {
+            gBattleStruct->gimmick.toActivate |= 1u << battler;
+            raidGimmick = RET_GIMMICK;
+        }
 
         do
         {
@@ -482,7 +491,7 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
         enum MoveTarget moveTarget = GetBattlerMoveSelectionTargetType(battler, move);
         if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY || moveTarget == TARGET_ALLY)
         {
-            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (chosenMoveIndex) | (GetDefaultSelectionTarget(battler, moveTarget) << 8));
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, raidGimmick | (chosenMoveIndex) | (GetDefaultSelectionTarget(battler, moveTarget) << 8));
         }
         else if (IsDoubleBattle())
         {
@@ -502,17 +511,17 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
                 bool32 isPartnerEnemy = IsNaturalEnemy(speciesAttacker, speciesTarget);
 
                 if (isPartnerEnemy && CanTargetBattler(battler, GetPartnerBattler(battler), move))
-                    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (chosenMoveIndex) | (GetPartnerBattler(battler) << 8));
+                    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, raidGimmick | (chosenMoveIndex) | (GetPartnerBattler(battler) << 8));
                 else
-                    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (chosenMoveIndex) | (targetBattler << 8));
+                    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, raidGimmick | (chosenMoveIndex) | (targetBattler << 8));
             }
             else
             {
-                BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (chosenMoveIndex) | (targetBattler << 8));
+                BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, raidGimmick | (chosenMoveIndex) | (targetBattler << 8));
             }
         }
         else
-            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (chosenMoveIndex) | (GetBattlerAtPosition(B_POSITION_PLAYER_LEFT) << 8));
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, raidGimmick | (chosenMoveIndex) | (GetBattlerAtPosition(B_POSITION_PLAYER_LEFT) << 8));
 
         BtlController_Complete(battler);
     }

@@ -1,0 +1,246 @@
+{
+  "id": "MAP_TURFFIELD_11_SWSH",
+  "name": "Turffield_11_Swsh",
+  "layout": "LAYOUT_TURFFIELD_11_SWSH",
+  "music": "MUS_RG_GYM",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_TURFFIELD_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG",
+      "x": 12,
+      "y": 65,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8832D00",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 10,
+      "y": 66,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8832C80",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": -100,
+      "y": -100,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
+      "x": 2,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_81A9D79",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "x": 3,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_81A9DF5",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "x": 10,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_81A9F2B",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
+      "x": 3,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_81A9E71",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "x": 15,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_81A9EED",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
+      "x": 12,
+      "y": 58,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_81A9F69",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 67,
+      "elevation": 0,
+      "dest_map": "MAP_TURFFIELD_10_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_TURFFIELD_12_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_SWSH_4064",
+      "var_value": "99",
+      "script": "Swsh_EventScript_87AC4A5"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_SWSH_4064",
+      "var_value": "99",
+      "script": "Swsh_EventScript_8832E94"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_SWSH_4066",
+      "var_value": "99",
+      "script": "Swsh_EventScript_87B66B7"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 35,
+      "elevation": 3,
+      "var": "VAR_SWSH_4065",
+      "var_value": "99",
+      "script": "Swsh_EventScript_87B66B7"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 52,
+      "elevation": 3,
+      "var": "VAR_SWSH_4064",
+      "var_value": "99",
+      "script": "Swsh_EventScript_87AC4A5"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 35,
+      "elevation": 3,
+      "var": "VAR_SWSH_4065",
+      "var_value": "99",
+      "script": "Swsh_EventScript_8832EE8"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 15,
+      "elevation": 3,
+      "var": "0",
+      "var_value": "99",
+      "script": "Swsh_EventScript_87AC651"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_SWSH_4066",
+      "var_value": "99",
+      "script": "Swsh_EventScript_8832F3C"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_SWSH_4066",
+      "var_value": "99",
+      "script": "Swsh_EventScript_87AC651"
+    }
+  ],
+  "bg_events": []
+}

@@ -1134,6 +1134,7 @@ struct MultichoiceListStruct
 };
 
 #include "script_menu_hns_lists.h" // Pokémon World: Heart & Soul's menus (generated)
+#include "script_menu_swsh_lists.h" // Pokémon World: Galar's menus (generated)
 
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
@@ -1297,6 +1298,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
 #include "script_menu_hns_table.h"
+#include "script_menu_swsh_table.h"
 };
 
 const u8 *const gStdStrings[] =

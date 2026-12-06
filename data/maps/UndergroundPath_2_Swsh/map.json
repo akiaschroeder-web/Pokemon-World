@@ -1,0 +1,108 @@
+{
+  "id": "MAP_UNDERGROUND_PATH_2_SWSH",
+  "name": "UndergroundPath_2_Swsh",
+  "layout": "LAYOUT_UNDERGROUND_PATH_2_SWSH",
+  "music": "MUS_RG_ROUTE1",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_UNDERGROUND_PATH_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_UNDERGROUND_PATH_1_SWSH",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 3,
+      "y": 60,
+      "elevation": 3,
+      "dest_map": "MAP_UNDERGROUND_PATH_3_SWSH",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 30,
+      "elevation": 3,
+      "item": "ITEM_POTION",
+      "flag": "FLAG_SWSH_042E",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 6,
+      "elevation": 3,
+      "item": "ITEM_ANTIDOTE",
+      "flag": "FLAG_SWSH_042F",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 57,
+      "elevation": 3,
+      "item": "ITEM_BURN_HEAL",
+      "flag": "FLAG_SWSH_0432",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 1,
+      "y": 24,
+      "elevation": 3,
+      "item": "ITEM_AWAKENING",
+      "flag": "FLAG_SWSH_0431",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 53,
+      "elevation": 3,
+      "item": "ITEM_ICE_HEAL",
+      "flag": "FLAG_SWSH_0433",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 15,
+      "elevation": 3,
+      "item": "ITEM_PARALYZE_HEAL",
+      "flag": "FLAG_SWSH_0430",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 39,
+      "elevation": 3,
+      "item": "ITEM_ETHER",
+      "flag": "FLAG_SWSH_0434",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

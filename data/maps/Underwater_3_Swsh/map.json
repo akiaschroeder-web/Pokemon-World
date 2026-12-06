@@ -1,0 +1,76 @@
+{
+  "id": "MAP_UNDERWATER_3_SWSH",
+  "name": "Underwater_3_Swsh",
+  "layout": "LAYOUT_UNDERWATER_3_SWSH",
+  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_UNDERWATER_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 8,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81704FC",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_WILD_AREA_9_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_UNDERWATER_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_UNDERWATER_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_UNDERWATER_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_SWSH_405F",
+      "var_value": "0",
+      "script": "Swsh_EventScript_817050D"
+    }
+  ],
+  "bg_events": []
+}

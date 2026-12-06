@@ -1,0 +1,37 @@
+{
+  "id": "MAP_MT_EMBER_2_SWSH",
+  "name": "MtEmber_2_Swsh",
+  "layout": "LAYOUT_MT_EMBER_2_SWSH",
+  "music": "MUS_RG_SEVII_CAVE",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_MT_EMBER_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_DYNAMAX_ADVENTURE_1_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MT_EMBER_SWSH",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

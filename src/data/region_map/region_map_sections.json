@@ -3110,6 +3110,294 @@
     {
       "id": "MAPSEC_UNOVA_ROUTE_17",
       "name": "ROUTE 17"
+    },
+    {
+      "id": "MAPSEC_POSTWICK_SWSH",
+      "name": "POSTWICK"
+    },
+    {
+      "id": "MAPSEC_ISLE_OF_ARMOR_SWSH",
+      "name": "ISLE OF ARMOR"
+    },
+    {
+      "id": "MAPSEC_WILD_AREA_SWSH",
+      "name": "WILD AREA"
+    },
+    {
+      "id": "MAPSEC_STOW_ON_SIDE_SWSH",
+      "name": "STOW ON SIDE"
+    },
+    {
+      "id": "MAPSEC_MOTOSTOKE_SWSH",
+      "name": "MOTOSTOKE"
+    },
+    {
+      "id": "MAPSEC_CRYSTAL_HOTEL_SWSH",
+      "name": "CRYSTAL HOTEL"
+    },
+    {
+      "id": "MAPSEC_HAMMERLOCKE_SWSH",
+      "name": "HAMMERLOCKE"
+    },
+    {
+      "id": "MAPSEC_NAVEL_ROCK_SWSH",
+      "name": "NAVEL ROCK"
+    },
+    {
+      "id": "MAPSEC_CROWN_TUNDRA_SWSH",
+      "name": "CROWN TUNDRA"
+    },
+    {
+      "id": "MAPSEC_CIRCHESTER_SWSH",
+      "name": "CIRCHESTER"
+    },
+    {
+      "id": "MAPSEC_TURFFIELD_SWSH",
+      "name": "TURFFIELD"
+    },
+    {
+      "id": "MAPSEC_BALLONLEA_SWSH",
+      "name": "BALLONLEA"
+    },
+    {
+      "id": "MAPSEC_SPIKEMUTH_SWSH",
+      "name": "SPIKEMUTH"
+    },
+    {
+      "id": "MAPSEC_LOST_CAVE_SWSH",
+      "name": "LOST CAVE"
+    },
+    {
+      "id": "MAPSEC_HULBURY_SWSH",
+      "name": "HULBURY"
+    },
+    {
+      "id": "MAPSEC_SILPH_CO_SWSH",
+      "name": "SILPH CO."
+    },
+    {
+      "id": "MAPSEC_TRAINER_TOWER_SWSH",
+      "name": "TRAINER TOWER"
+    },
+    {
+      "id": "MAPSEC_WEDGEHURST_SWSH",
+      "name": "WEDGEHURST"
+    },
+    {
+      "id": "MAPSEC_DYNAMAX_ADVENTURE_SWSH",
+      "name": "DYNAMAX ADVENTURE"
+    },
+    {
+      "id": "MAPSEC_WYNDON_SWSH",
+      "name": "WYNDON"
+    },
+    {
+      "id": "MAPSEC_MT_EMBER_SWSH",
+      "name": "MT. EMBER"
+    },
+    {
+      "id": "MAPSEC_SEVEN_ISLAND_SWSH",
+      "name": "SEVEN ISLAND"
+    },
+    {
+      "id": "MAPSEC_ROSE_TOWER_SWSH",
+      "name": "ROSE TOWER"
+    },
+    {
+      "id": "MAPSEC_SIX_ISLAND_SWSH",
+      "name": "SIX ISLAND"
+    },
+    {
+      "id": "MAPSEC_ROUTE_2_SWSH",
+      "name": "ROUTE 2"
+    },
+    {
+      "id": "MAPSEC_POKEMON_LEAGUE_SWSH",
+      "name": "POKÉMON LEAGUE"
+    },
+    {
+      "id": "MAPSEC_ROUTE_8_CAVE_SWSH",
+      "name": "ROUTE 8 CAVE"
+    },
+    {
+      "id": "MAPSEC_SEAFOAM_ISLANDS_SWSH",
+      "name": "SEAFOAM ISLANDS"
+    },
+    {
+      "id": "MAPSEC_CELADON_DEPT_SWSH",
+      "name": "CELADON DEPT."
+    },
+    {
+      "id": "MAPSEC_FIVE_ISLAND_SWSH",
+      "name": "FIVE ISLAND"
+    },
+    {
+      "id": "MAPSEC_SECRET_BASE_SWSH",
+      "name": "SECRET BASE"
+    },
+    {
+      "id": "MAPSEC_UNDERGROUND_PATH_SWSH",
+      "name": "UNDERGROUND PATH"
+    },
+    {
+      "id": "MAPSEC_DOTTED_HOLE_SWSH",
+      "name": "DOTTED HOLE"
+    },
+    {
+      "id": "MAPSEC_ROUTE_4_SWSH",
+      "name": "ROUTE 4"
+    },
+    {
+      "id": "MAPSEC_ROUTE_6_SWSH",
+      "name": "ROUTE 6"
+    },
+    {
+      "id": "MAPSEC_POKEMON_MANSION_SWSH",
+      "name": "POKÉMON MANSION"
+    },
+    {
+      "id": "MAPSEC_ROUTE_16_SWSH",
+      "name": "ROUTE 16"
+    },
+    {
+      "id": "MAPSEC_NEWMOON_ISLAND_SWSH",
+      "name": "NEWMOON ISLAND"
+    },
+    {
+      "id": "MAPSEC_UNDERWATER_SWSH",
+      "name": "UNDERWATER"
+    },
+    {
+      "id": "MAPSEC_ROUTE_8_SWSH",
+      "name": "ROUTE 8"
+    },
+    {
+      "id": "MAPSEC_COURAGEOUS_CAVERN_SWSH",
+      "name": "COURAGEOUS CAVERN"
+    },
+    {
+      "id": "MAPSEC_ROUTE_7_SWSH",
+      "name": "ROUTE 7"
+    },
+    {
+      "id": "MAPSEC_BRAWLERS_CAVE_SWSH",
+      "name": "BRAWLERS CAVE"
+    },
+    {
+      "id": "MAPSEC_WATER_PATH_SWSH",
+      "name": "WATER PATH"
+    },
+    {
+      "id": "MAPSEC_GALAR_MINE_SWSH",
+      "name": "GALAR MINE"
+    },
+    {
+      "id": "MAPSEC_ROUTE_5_SWSH",
+      "name": "ROUTE 5"
+    },
+    {
+      "id": "MAPSEC_RIXY_CHAMBER_SWSH",
+      "name": "RIXY CHAMBER"
+    },
+    {
+      "id": "MAPSEC_LIPTOO_CHAMBER_SWSH",
+      "name": "LIPTOO CHAMBER"
+    },
+    {
+      "id": "MAPSEC_SCUFIB_CHAMBER_SWSH",
+      "name": "SCUFIB CHAMBER"
+    },
+    {
+      "id": "MAPSEC_ROUTE_10_SWSH",
+      "name": "ROUTE 10"
+    },
+    {
+      "id": "MAPSEC_TANOBY_KEY_SWSH",
+      "name": "TANOBY KEY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_18_SWSH",
+      "name": "ROUTE 18"
+    },
+    {
+      "id": "MAPSEC_WARM_UP_TUNNEL_SWSH",
+      "name": "WARM UP TUNNEL"
+    },
+    {
+      "id": "MAPSEC_RESORT_GORGEOUS_SWSH",
+      "name": "RESORT GORGEOUS"
+    },
+    {
+      "id": "MAPSEC_SEVAULT_CANYON_SWSH",
+      "name": "SEVAULT CANYON"
+    },
+    {
+      "id": "MAPSEC_ROUTE_9_SWSH",
+      "name": "ROUTE 9"
+    },
+    {
+      "id": "MAPSEC_ICE_DREAM_CAVE_SWSH",
+      "name": "ICE DREAM CAVE"
+    },
+    {
+      "id": "MAPSEC_ALTERING_CAVE_SWSH",
+      "name": "ALTERING CAVE"
+    },
+    {
+      "id": "MAPSEC_MONEAN_CHAMBER_SWSH",
+      "name": "MONEAN CHAMBER"
+    },
+    {
+      "id": "MAPSEC_ROUTE_1_SWSH",
+      "name": "ROUTE 1"
+    },
+    {
+      "id": "MAPSEC_THREE_ISLAND_SWSH",
+      "name": "THREE ISLAND"
+    },
+    {
+      "id": "MAPSEC_DILFORD_CHAMBER_SWSH",
+      "name": "DILFORD CHAMBER"
+    },
+    {
+      "id": "MAPSEC_TANOBY_RUINS_SWSH",
+      "name": "TANOBY RUINS"
+    },
+    {
+      "id": "MAPSEC_SLUMBERING_AREA_SWSH",
+      "name": "SLUMBERING AREA"
+    },
+    {
+      "id": "MAPSEC_TREASURE_BEACH_SWSH",
+      "name": "TREASURE BEACH"
+    },
+    {
+      "id": "MAPSEC_WATER_LABYRINTH_SWSH",
+      "name": "WATER LABYRINTH"
+    },
+    {
+      "id": "MAPSEC_PATTERN_BUSH_SWSH",
+      "name": "PATTERN BUSH"
+    },
+    {
+      "id": "MAPSEC_ROUTE_14_SWSH",
+      "name": "ROUTE 14"
+    },
+    {
+      "id": "MAPSEC_GREEN_PATH_SWSH",
+      "name": "GREEN PATH"
+    },
+    {
+      "id": "MAPSEC_KINDLE_ROAD_SWSH",
+      "name": "KINDLE ROAD"
+    },
+    {
+      "id": "MAPSEC_CANYON_ENTRANCE_SWSH",
+      "name": "CANYON ENTRANCE"
+    },
+    {
+      "id": "MAPSEC_ROUTE_25_SWSH",
+      "name": "ROUTE 25"
     }
   ]
 }

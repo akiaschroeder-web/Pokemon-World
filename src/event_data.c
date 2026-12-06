@@ -229,6 +229,10 @@ u8 *GetFlagPointer(u16 id)
         return &gSaveBlock1Ptr->unovaFlags[(id - FLAG_UNOVA_START) / 8];
     else if (id >= FLAG_UNOVA_TRAINERS_START && id <= FLAG_UNOVA_END)
         return &gSaveBlock1Ptr->unovaTrainerFlags[(id - FLAG_UNOVA_TRAINERS_START) / 8];
+    else if (id >= FLAG_GALAR_EXTRA_START && id < FLAG_GALAR_EXTRA_START + GALAR_EXTRA_FLAGS_COUNT)
+        // Pokémon World: Galar's flags that didn't fit the spare flag ids live in its last spare
+        // Johto vars (constants/flags_swsh.h)
+        return (u8 *)GetVarPointer(GALAR_EXTRA_FLAGS_VAR) + (id - FLAG_GALAR_EXTRA_START) / 8;
     else if (id < SPECIAL_FLAGS_START)
         return NULL;
 #if TESTING

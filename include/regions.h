@@ -4,6 +4,7 @@
 #include "global.h"
 #include "constants/regions.h"
 #include "constants/map_groups_hns.h"
+#include "constants/region_map_sections_swsh.h"
 
 enum KantoSubRegion GetKantoSubregion(u32 mapSecId);
 
@@ -18,7 +19,9 @@ enum KantoSubRegion GetKantoSubregion(u32 mapSecId);
 
 static inline enum Region GetRegionForSectionId(u32 sectionId)
 {
-    if (sectionId >= UNOVA_MAPSEC_START && sectionId < MAPSEC_NONE)
+    if (sectionId >= GALAR_MAPSEC_START && sectionId <= GALAR_MAPSEC_END) // Pokémon World: Galar (after Unova's)
+        return REGION_GALAR;
+    if (sectionId >= UNOVA_MAPSEC_START && sectionId < GALAR_MAPSEC_START)
         return REGION_UNOVA;
     if (sectionId >= SINNOH_MAPSEC_START && sectionId <= SINNOH_MAPSEC_END)
         return REGION_SINNOH;

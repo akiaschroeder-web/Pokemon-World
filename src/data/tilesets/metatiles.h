@@ -508,3 +508,4 @@ const u16 gMetatiles_Unova3D_2[] = INCBIN_U16("data/tilesets/secondary/unova3d_2
 const u16 gMetatileAttributes_Unova3D_2[] = INCBIN_U16("data/tilesets/secondary/unova3d_2/metatile_attributes.bin");
 
 #include "metatiles_hns.h" // Pokémon World: Heart & Soul tilesets (generated)
+#include "metatiles_swsh.h" // Pokémon World: Galar tilesets (generated)

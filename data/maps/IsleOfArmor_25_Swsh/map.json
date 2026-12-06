@@ -1,0 +1,46 @@
+{
+  "id": "MAP_ISLE_OF_ARMOR_25_SWSH",
+  "name": "IsleOfArmor_25_Swsh",
+  "layout": "LAYOUT_ISLE_OF_ARMOR_25_SWSH",
+  "music": "MUS_RG_SEVII_123",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_ISLE_OF_ARMOR_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_ISLE_OF_ARMOR_21_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_ISLE_OF_ARMOR_14_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 2,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Swsh_EventScript_8161F6F"
+    }
+  ]
+}

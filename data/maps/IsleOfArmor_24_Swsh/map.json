@@ -1,0 +1,163 @@
+{
+  "id": "MAP_ISLE_OF_ARMOR_24_SWSH",
+  "name": "IsleOfArmor_24_Swsh",
+  "layout": "LAYOUT_ISLE_OF_ARMOR_24_SWSH",
+  "music": "MUS_RG_SEVII_123",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_ISLE_OF_ARMOR_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_LANCE",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Swsh_EventScript_89E8C80",
+      "flag": "FLAG_SWSH_0ACD"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 22,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Swsh_EventScript_81622E5",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BE984",
+      "flag": "FLAG_SWSH_01A2"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 32,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BE991",
+      "flag": "FLAG_SWSH_01A3"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 3,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_ISLE_OF_ARMOR_23_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_1_SWSH",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 19,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_1_SWSH",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 23,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 20,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_1_SWSH",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 24,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2_SWSH",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Swsh_EventScript_81622C5"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Swsh_EventScript_81622B1"
+    },
+    {
+      "type": "hidden_item",
+      "x": 36,
+      "y": 13,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_SWSH_0408",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

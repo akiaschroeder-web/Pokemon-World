@@ -1,0 +1,94 @@
+{
+  "id": "MAP_CROWN_TUNDRA_3_SWSH",
+  "name": "CrownTundra_3_Swsh",
+  "layout": "LAYOUT_CROWN_TUNDRA_3_SWSH",
+  "music": "MUS_DUMMY",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_CROWN_TUNDRA_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 11,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BED53",
+      "flag": "FLAG_SWSH_01F0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 12,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_81BED60",
+      "flag": "FLAG_SWSH_01F1"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_CROWN_TUNDRA_12_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 16,
+      "elevation": 3,
+      "dest_map": "MAP_POSTWICK_10_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_CROWN_TUNDRA_4_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_CROWN_TUNDRA_4_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_CROWN_TUNDRA_4_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_CROWN_TUNDRA_5_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -1,0 +1,37 @@
+{
+  "id": "MAP_LOST_CAVE_1_SWSH",
+  "name": "LostCave_1_Swsh",
+  "layout": "LAYOUT_LOST_CAVE_1_SWSH",
+  "music": "MUS_RG_SEVII_CAVE",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_LOST_CAVE_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_RESORT_GORGEOUS_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_LOST_CAVE_2_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

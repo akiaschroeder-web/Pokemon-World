@@ -436,6 +436,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_MAID] = { _("MAID"), 10 },
 #include "data/trainer_classes_hns.h" // Pokémon World: Heart & Soul's classes (generated)
 #include "data/trainer_classes_unova.h" // Pokémon World: Pokémon Black's classes (generated)
+#include "data/trainer_classes_swsh.h" // Pokémon World: Galar's classes (generated)
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

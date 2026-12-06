@@ -1,0 +1,70 @@
+{
+  "id": "MAP_POSTWICK_30_SWSH",
+  "name": "Postwick_30_Swsh",
+  "layout": "LAYOUT_POSTWICK_30_SWSH",
+  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_POSTWICK_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 58,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_27_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 17,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_SLUMBERING_AREA_SWSH",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 17,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_SLUMBERING_AREA_SWSH",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 59,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_POSTWICK_27_SWSH",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_SWSH_6712",
+      "var_value": "0",
+      "script": "Swsh_EventScript_8A008EF"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_SWSH_6712",
+      "var_value": "0",
+      "script": "Swsh_EventScript_8A0AFDA"
+    }
+  ],
+  "bg_events": []
+}

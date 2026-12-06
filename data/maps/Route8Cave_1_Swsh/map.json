@@ -1,0 +1,118 @@
+{
+  "id": "MAP_ROUTE_8_CAVE_1_SWSH",
+  "name": "Route8Cave_1_Swsh",
+  "layout": "LAYOUT_ROUTE_8_CAVE_1_SWSH",
+  "music": "MUS_RG_VIRIDIAN_FOREST",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_ROUTE_8_CAVE_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 72,
+      "y": 65,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8977A10",
+      "flag": "FLAG_SWSH_03D7"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
+      "x": 23,
+      "y": 66,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Swsh_EventScript_82E34C0",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 72,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE_8_1_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 66,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE_8_1_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 69,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE_8_2_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 60,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE_8_1_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 79,
+      "y": 72,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE_5_SWSH",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 67,
+      "y": 30,
+      "elevation": 0,
+      "item": "ITEM_RAZOR_CLAW",
+      "flag": "FLAG_SWSH_03E8",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 63,
+      "elevation": 0,
+      "item": "ITEM_BIG_MALASADA",
+      "flag": "FLAG_SWSH_03E8",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 25,
+      "y": 66,
+      "elevation": 0,
+      "item": "ITEM_BIG_PEARL",
+      "flag": "FLAG_SWSH_03E8",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

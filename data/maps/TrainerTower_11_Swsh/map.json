@@ -1,0 +1,39 @@
+{
+  "id": "MAP_TRAINER_TOWER_11_SWSH",
+  "name": "TrainerTower_11_Swsh",
+  "layout": "LAYOUT_TRAINER_TOWER_11_SWSH",
+  "music": "MUS_RG_TRAINER_TOWER",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_TRAINER_TOWER_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "127"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Swsh_EventScript_8164B03"
+    }
+  ]
+}

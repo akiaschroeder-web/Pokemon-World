@@ -574,11 +574,28 @@ void StartOldManTutorialBattle(void)
     CreateBattleStartTask(B_TRANSITION_SLICE, 0);
 }
 
+// Pokémon World: Galar's Max Raids. Swsh_StartRaidBattle (src/swsh_specials.c) marks the next scripted
+// wild battle as a raid: the boss Dynamaxes and is caught on victory (IsVictoryCatch).
+static EWRAM_DATA bool8 sNextWildBattleIsRaid = FALSE;
+
+void BattleSetup_SetNextWildBattleRaid(void)
+{
+    sNextWildBattleIsRaid = TRUE;
+}
+
 void BattleSetup_StartScriptedWildBattle(void)
 {
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = 0;
+    if (sNextWildBattleIsRaid)
+    {
+        u8 dynamaxLevel = MAX_DYNAMAX_LEVEL;
+
+        sNextWildBattleIsRaid = FALSE;
+        gBattleTypeFlags = BATTLE_TYPE_RAID;
+        SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_DYNAMAX_LEVEL, &dynamaxLevel);
+    }
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -1125,6 +1142,13 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
 // Unova's (Pokémon Black's) have their own, from FLAG_UNOVA_TRAINERS_START.
 STATIC_ASSERT(JOHTO_TRAINERS_END < SAVEBLOCK1_TRAINER_FLAGS_COUNT + REGION_TRAINER_FLAGS_COUNT, RegionTrainerFlagsFit);
 STATIC_ASSERT(UNOVA_TRAINERS_END - UNOVA_TRAINERS_START < UNOVA_TRAINER_FLAGS_COUNT, UnovaTrainerFlagsFit);
+// Pokémon World: Galar's trainers' flags are spare ids in other regions' ranges (constants/flags_swsh.h).
+#include "data/trainer_flags_swsh.h"
+STATIC_ASSERT(GALAR_TRAINER_FLAGS_A + GALAR_TRAINER_FLAGS_A_USED - 1 <= REGION_FLAGS_END, GalarTrainerFlagsFit);
+STATIC_ASSERT(JOHTO_FLAGS_USED <= 0x260, GalarFlagsAfterJohtos);
+STATIC_ASSERT(JOHTO_VARS_USED <= 0x48, GalarVarsAfterJohtos);
+STATIC_ASSERT(UNOVA_TRAINERS_COUNT <= 0x270, GalarFlagsAfterUnovaTrainers);
+STATIC_ASSERT(JOHTO_VARS_START + 0x48 + GALAR_VARS_USED - 1 <= REGION_VARS_END, GalarVarsFit);
 u16 GetTrainerFlagId(u16 trainerId)
 {
 #if !(defined(FIRERED) || defined(LEAFGREEN))
@@ -1133,6 +1157,8 @@ u16 GetTrainerFlagId(u16 trainerId)
 #endif
     if (trainerId >= UNOVA_TRAINERS_START && trainerId <= UNOVA_TRAINERS_END)
         return FLAG_UNOVA_TRAINERS_START + trainerId - UNOVA_TRAINERS_START;
+    if (trainerId >= GALAR_TRAINERS_START && trainerId <= GALAR_TRAINERS_END) // Pokémon World: Galar (flags_swsh.h)
+        return sGalarTrainerFlags[trainerId - GALAR_TRAINERS_START];
     if (trainerId < SAVEBLOCK1_TRAINER_FLAGS_COUNT)
         return TRAINER_FLAGS_START + trainerId;
     return REGION_TRAINER_FLAGS_START + trainerId - SAVEBLOCK1_TRAINER_FLAGS_COUNT;

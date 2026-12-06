@@ -1,0 +1,38 @@
+{
+  "id": "MAP_POSTWICK_124_SWSH",
+  "name": "Postwick_124_Swsh",
+  "layout": "LAYOUT_POSTWICK_124_SWSH",
+  "music": "MUS_RG_SEVII_123",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_POSTWICK_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_POSTWICK_125_SWSH",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_POSTWICK_123_SWSH",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ISLE_OF_ARMOR_14_SWSH",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

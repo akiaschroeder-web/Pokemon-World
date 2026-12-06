@@ -1,0 +1,61 @@
+{
+  "id": "MAP_STOW_ON_SIDE_15_SWSH",
+  "name": "StowOnSide_15_Swsh",
+  "layout": "LAYOUT_STOW_ON_SIDE_15_SWSH",
+  "music": "MUS_RG_CELADON",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_STOW_ON_SIDE_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_STOW_ON_SIDE_14_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_STOW_ON_SIDE_14_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 2,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_HAMMERLOCKE_17_SWSH",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Swsh_EventScript_816C45A"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Swsh_EventScript_816C45A"
+    }
+  ]
+}

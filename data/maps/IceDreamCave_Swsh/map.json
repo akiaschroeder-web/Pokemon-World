@@ -1,0 +1,98 @@
+{
+  "id": "MAP_ICE_DREAM_CAVE_SWSH",
+  "name": "IceDreamCave_Swsh",
+  "layout": "LAYOUT_ICE_DREAM_CAVE_SWSH",
+  "music": "MUS_RG_MT_MOON",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_ICE_DREAM_CAVE_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_POSTWICK_14_SWSH",
+      "offset": -12,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_POSTWICK_13_SWSH",
+      "offset": -12,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ERIKA",
+      "x": 18,
+      "y": 29,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8B98660",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GREEN_SURF",
+      "x": 17,
+      "y": 29,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_888C5A0",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CELIO",
+      "x": 12,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Swsh_EventScript_8A8C620",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 20,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE_8_2_SWSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 10,
+      "y": 37,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE_8_2_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 64,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_DEPT_1_SWSH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -1,0 +1,51 @@
+{
+  "id": "MAP_DOTTED_HOLE_1_SWSH",
+  "name": "DottedHole_1_Swsh",
+  "layout": "LAYOUT_DOTTED_HOLE_1_SWSH",
+  "music": "MUS_RG_SEVII_DUNGEON",
+  "region": "REGION_GALAR",
+  "region_map_section": "MAPSEC_DOTTED_HOLE_SWSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_CROWN_TUNDRA_10_SWSH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_DOTTED_HOLE_2_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_POSTWICK_11_SWSH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_DOTTED_HOLE_2_SWSH",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

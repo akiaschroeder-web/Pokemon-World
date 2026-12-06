@@ -1749,6 +1749,7 @@
 #define NUM_REGION_FLAG_BYTES                   ((REGION_FLAGS_END - REGION_FLAGS_START + 1) / 8)
 
 #include "constants/flags_hns.h" // Pokémon World: Heart & Soul's Johto and later-Kanto flags (generated)
+#include "constants/flags_swsh.h" // Pokémon World: Galar's flags, in spare ids of the ranges above (generated)
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
