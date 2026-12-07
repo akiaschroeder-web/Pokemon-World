@@ -1697,6 +1697,39 @@ enum
 // Pokémon World: Gloria, Galar's player
 #define OBJ_EVENT_PAL_TAG_PW_GLORIA                   0x1F56
 #define OBJ_EVENT_PAL_TAG_PW_GLORIA_REFLECTION        0x1F57
+// Pokémon World: Calem, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_CALEM                        0x1F58
+#define OBJ_EVENT_PAL_TAG_PW_CALEM_REFLECTION             0x1F59
+// Pokémon World: Serena, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_SERENA                       0x1F5A
+#define OBJ_EVENT_PAL_TAG_PW_SERENA_REFLECTION            0x1F5B
+// Pokémon World: Paxton, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_PAXTON                       0x1F5C
+#define OBJ_EVENT_PAL_TAG_PW_PAXTON_REFLECTION            0x1F5D
+// Pokémon World: Harmony, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_HARMONY                      0x1F5E
+#define OBJ_EVENT_PAL_TAG_PW_HARMONY_REFLECTION           0x1F5F
+// Pokémon World: Elio, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_ELIO                         0x1F60
+#define OBJ_EVENT_PAL_TAG_PW_ELIO_REFLECTION              0x1F61
+// Pokémon World: Selene, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_SELENE                       0x1F62
+#define OBJ_EVENT_PAL_TAG_PW_SELENE_REFLECTION            0x1F63
+// Pokémon World: Wes, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_WES                          0x1F64
+#define OBJ_EVENT_PAL_TAG_PW_WES_REFLECTION               0x1F65
+// Pokémon World: Michael, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_MICHAEL                      0x1F66
+#define OBJ_EVENT_PAL_TAG_PW_MICHAEL_REFLECTION           0x1F67
+// Pokémon World: Florian, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_FLORIAN                      0x1F68
+#define OBJ_EVENT_PAL_TAG_PW_FLORIAN_REFLECTION           0x1F69
+// Pokémon World: Juliana, as a player design
+#define OBJ_EVENT_PAL_TAG_PW_JULIANA                      0x1F6A
+#define OBJ_EVENT_PAL_TAG_PW_JULIANA_REFLECTION           0x1F6B
+// Pokémon World: Green, Leaf's Let's Go outfit
+#define OBJ_EVENT_PAL_TAG_PW_LEAF_LG                      0x1F6C
+#define OBJ_EVENT_PAL_TAG_PW_LEAF_LG_REFLECTION           0x1F6D
 
 // This + localId is used as the tileTag
 // for compressed graphicsInfos

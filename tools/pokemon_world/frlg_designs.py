@@ -73,7 +73,17 @@ def build(name):
 
 # outfit -> the design whose sheets it is drawn on
 OUTFITS = {"alola_red": "red", "classic_red": "red",
-           "victor": "red", "gloria": "leaf"}   # Galar's players (the owner's walking sheets), designs of their own
+           "victor": "red", "gloria": "leaf",   # Galar's players (the owner's walking sheets), designs of their own
+           "calem": "red", "serena": "leaf",  # X and Y's players (the owner's walking sheets)
+           "elio": "red", "selene": "red",  # Sun and Moon's players: Alola Red's sheet recoloured (Selene on it too: no long hair to hide)
+           "wes": "red",   # Colosseum's Wes: the owner's sheets, cut into Red's layouts (CUTS)
+           "michael": "red",   # XD's hero: Wes's sheets recoloured to his reference art (no sprites of his own exist)
+           "florian": "red", "juliana": "red",   # Scarlet and Violet's players: the owner's walking sheets (one sprite, two colourways)
+           "leaf_lg": "leaf",   # Leaf's Let's Go look ("Green"): her own frames, the hat redrawn as Green's hair, recoloured
+           "paxton": "red", "harmony": "red"}   # Legends Z-A's players: Red recoloured, with their trilbies (after PixelSnivy's Gen 4 sprites; Harmony on Red too: his jacket and jeans are hers, and no long hair to hide)
+
+# outfits whose walking sheet is Red's own frames recoloured (and a new head): their colours map frame by frame
+RECOLOURED = {"paxton", "harmony", "leaf_lg"}
 
 # Classic Red (the owner's sheet, classic_red/source.png) draws his own frames for most of Red's
 # sheets: where each of Red's frames is on it, as boxes (x, y, w, h) around the frame. A frame is
@@ -106,7 +116,33 @@ CLASSIC = {
     "fish": ["fish2_0", "fish2_1", "fish2_2", "fish2_3", "fish1_0", "fish1_1", "fish1_2", "fish1_3",
              "fish0_0", "fish0_1", "fish0_2", "fish0_3"],
 }
-CUTS = {"classic_red": CLASSIC}
+# Wes (Colosseum; the owner's sheets): walking, bike, fishing and surfing frames, each in a 40x40
+# slot of wes/source.png (tools: built from the owner's 2x sheets, the surf blob taken off): rows
+# 0-3 walking, 4-7 bike, 8-11 fishing, 12-15 surfing, each four rows down, left, right, up, frames
+# standing, step, standing, step. He has no running, field-move or VS Seeker frames of his own.
+def _wes_boxes():
+    b = {}
+    for k, kind in enumerate(("w", "b", "f", "s")):
+        for r in range(4):
+            for c in range(4):
+                b["%s%d%d" % (kind, r, c)] = (40 * c, 40 * (4 * k + r), 40, 40)
+    return b
+
+
+def _wes_walk(kind):
+    """Red's order: standing down, up, left, then the steps down, up, left."""
+    return ["%s00" % kind, "%s30" % kind, "%s10" % kind, "%s01" % kind, "%s03" % kind,
+            "%s31" % kind, "%s33" % kind, "%s11" % kind, "%s13" % kind]
+
+
+WES = {
+    "normal": _wes_walk("w"),
+    "surf_run": ["s00", "s30", "s10"] + [None] * 11,
+    "bike": _wes_walk("b"),
+    "fish": ["f1%d" % c for c in range(4)] + ["f3%d" % c for c in range(4)] + ["f0%d" % c for c in range(4)],
+}
+CUTS = {"classic_red": CLASSIC, "wes": WES, "michael": WES}
+BOXES = {"classic_red": CLASSIC_BOXES, "wes": _wes_boxes(), "michael": _wes_boxes()}
 
 
 def cut_sheet(name, d, prefix):
@@ -165,7 +201,7 @@ def cut_sheet(name, d, prefix):
     for sheet, keys in CUTS[name].items():
         w = 32 if sheet in ("bike", "fish") else 16
         refs = nd.frames(nd.load_idx(os.path.join(d, prefix + "_" + sheet + ".png")), w)
-        out[sheet] = [None if k is None else place(grab(CLASSIC_BOXES[k]), ref) for k, ref in zip(keys, refs)]
+        out[sheet] = [None if k is None else place(grab(BOXES[name][k]), ref) for k, ref in zip(keys, refs)]
     return out
 # Red's sheets: (file in red/ without the "red_" prefix, frame width)
 RED_SHEETS = [("surf_run", 16), ("bike", 32), ("item", 16), ("fish", 32),
@@ -183,6 +219,47 @@ def build_outfit(name):
     necks = {k: nd.NECK for k in nd.DIRS}
     base_heads = nd.heads_from(base_walk)
     cmap = nd.colour_map(base_walk, necks, walk, necks)
+    if name in RECOLOURED:
+        # drawn over Red pixel for pixel (only the head differs, so lining frames up by their
+        # outlines would be thrown off by it): Red's colour -> his, the standing frames first,
+        # then the other walking frames for the colours they lack (the jacket's lighter red)
+        from collections import defaultdict
+
+        def votes(pairs):
+            co = defaultdict(Counter)
+            for fa, fb in pairs:
+                pa, pb = fa.load(), fb.load()
+                for y in range(nd.NECK, 32):
+                    for x in range(16):
+                        if nd.opaque(pa[x, y]) and nd.opaque(pb[x, y]):
+                            co[pa[x, y][:3]][pb[x, y][:3]] += 1
+            return {c: n.most_common(1)[0][0] for c, n in co.items()}
+        cmap = votes([(base_walk[i], walk[i]) for i in nd.DIRS.values()])
+        cmap.update({c: v for c, v in votes(zip(base_walk, walk)).items() if c not in cmap})
+        # Red's jacket, jeans and shoes share his blue; his are green, black and red: the colour map
+        # gives the jacket, and bands up from each frame's bottom (feet, then legs) get what the
+        # walking frames give there
+        BANDS = ((0, 1), (2, 3))                 # rows above the bottom: feet, legs
+
+        def band_votes(rows_of):
+            co = defaultdict(Counter)
+            for fa, fb in zip(base_walk, walk):
+                pa, pb = fa.load(), fb.load()
+                for y in rows_of(nd.bbox(fa)[3]):
+                    for x in range(16):
+                        if nd.opaque(pa[x, y]) and nd.opaque(pb[x, y]):
+                            co[pa[x, y][:3]][pb[x, y][:3]] += 1
+            return {c: n.most_common(1)[0][0] for c, n in co.items()}
+        body = band_votes(lambda b: range(nd.NECK, b - 3))
+        feet = []
+        for band in BANDS:
+            v = band_votes(lambda b, band=band: [b - k for k in band])
+            feet.append((band, {c: x for c, x in v.items() if c in body and body[c] != x}))
+        for band, v in feet:
+            for c in v:
+                cmap[c] = body[c]
+    else:
+        feet = []
     sheets = {"normal": Image.new("RGBA", (16 * 9, 32), T)}
     for i, im in enumerate(walk):
         sheets["normal"].alpha_composite(im, (i * 16, 0))
@@ -198,6 +275,14 @@ def build_outfit(name):
             # the VS Seeker's flash frames (item 7, 8) shift Red's head a pixel: a looser match
             least = 0.3 if sheet == "item" else 0.35
             im, loc = nd.transplant(f, base_heads, new_heads, cmap, least)
+            if feet:
+                fp, ip = f.load(), im.load()
+                bottom = nd.bbox(f)[3]
+                for band, v in feet:
+                    for y in (bottom - k for k in band):
+                        for x in range(w):
+                            if nd.opaque(fp[x, y]) and fp[x, y][:3] in v:
+                                ip[x, y] = v[fp[x, y][:3]] + (255,)
             if loc is None or loc[3] < least:
                 bad.append((sheet, i))
             out.append(im)

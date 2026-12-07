@@ -34,6 +34,16 @@ static const u8 sText_Red[] = _("RED");
 static const u8 sText_Leaf[] = _("LEAF");
 static const u8 sText_Victor[] = _("VICTOR");
 static const u8 sText_Gloria[] = _("GLORIA");
+static const u8 sText_Calem[] = _("CALEM");
+static const u8 sText_Serena[] = _("SERENA");
+static const u8 sText_Paxton[] = _("PAXTON");
+static const u8 sText_Harmony[] = _("HARMONY");
+static const u8 sText_Elio[] = _("ELIO");
+static const u8 sText_Selene[] = _("SELENE");
+static const u8 sText_Wes[] = _("WES");
+static const u8 sText_Michael[] = _("MICHAEL");
+static const u8 sText_Florian[] = _("FLORIAN");
+static const u8 sText_Juliana[] = _("JULIANA");
 
 const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT] =
 {
@@ -57,6 +67,17 @@ const struct PwDesignInfo gPwDesigns[PW_DESIGN_COUNT] =
     // Galar's players
     [PW_DESIGN_VICTOR]  = { sText_Victor,  MALE,   TRUE,  TRAINER_PIC_PW_VICTOR },
     [PW_DESIGN_GLORIA]  = { sText_Gloria,  FEMALE, TRUE,  TRAINER_PIC_PW_GLORIA },
+    // the owner's later heroes: Kalos, Lumiose (Z-A), Alola, Orre, Paldea
+    [PW_DESIGN_CALEM]    = { sText_Calem,   MALE,   TRUE,  TRAINER_PIC_PW_CALEM },
+    [PW_DESIGN_SERENA]   = { sText_Serena,  FEMALE, TRUE,  TRAINER_PIC_PW_SERENA },
+    [PW_DESIGN_PAXTON]   = { sText_Paxton,  MALE,   TRUE,  TRAINER_PIC_PW_PAXTON },
+    [PW_DESIGN_HARMONY]  = { sText_Harmony, FEMALE, TRUE,  TRAINER_PIC_PW_HARMONY },
+    [PW_DESIGN_ELIO]     = { sText_Elio,    MALE,   TRUE,  TRAINER_PIC_PW_ELIO },
+    [PW_DESIGN_SELENE]   = { sText_Selene,  FEMALE, TRUE,  TRAINER_PIC_PW_SELENE },
+    [PW_DESIGN_WES]      = { sText_Wes,     MALE,   TRUE,  TRAINER_PIC_PW_WES },
+    [PW_DESIGN_MICHAEL]  = { sText_Michael, MALE,   TRUE,  TRAINER_PIC_PW_MICHAEL },
+    [PW_DESIGN_FLORIAN]  = { sText_Florian, MALE,   TRUE,  TRAINER_PIC_PW_FLORIAN },
+    [PW_DESIGN_JULIANA]  = { sText_Juliana, FEMALE, TRUE,  TRAINER_PIC_PW_JULIANA },
 };
 
 // ---------------------------------------------------------------- choices
@@ -270,6 +291,115 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaUnd
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaWatering;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaDecorating;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonySurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaNpc;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgDecorating;
 
 #define PLAYER_SET(prefix)                               \
     {                                                    \
@@ -332,6 +462,16 @@ static const struct ObjectEventGraphicsInfo *const sPlayerGfx[PW_DESIGN_COUNT][P
     [PW_DESIGN_LEAF]    = FRLG_SET(gObjectEventGraphicsInfo_Green, gObjectEventGraphicsInfo_PwLeaf),
     [PW_DESIGN_VICTOR]  = FRLG_SET(gObjectEventGraphicsInfo_PwVictor, gObjectEventGraphicsInfo_PwVictor),
     [PW_DESIGN_GLORIA]  = FRLG_SET(gObjectEventGraphicsInfo_PwGloria, gObjectEventGraphicsInfo_PwGloria),
+    [PW_DESIGN_CALEM]    = FRLG_SET(gObjectEventGraphicsInfo_PwCalem, gObjectEventGraphicsInfo_PwCalem),
+    [PW_DESIGN_SERENA]   = FRLG_SET(gObjectEventGraphicsInfo_PwSerena, gObjectEventGraphicsInfo_PwSerena),
+    [PW_DESIGN_PAXTON]   = FRLG_SET(gObjectEventGraphicsInfo_PwPaxton, gObjectEventGraphicsInfo_PwPaxton),
+    [PW_DESIGN_HARMONY]  = FRLG_SET(gObjectEventGraphicsInfo_PwHarmony, gObjectEventGraphicsInfo_PwHarmony),
+    [PW_DESIGN_ELIO]     = FRLG_SET(gObjectEventGraphicsInfo_PwElio, gObjectEventGraphicsInfo_PwElio),
+    [PW_DESIGN_SELENE]   = FRLG_SET(gObjectEventGraphicsInfo_PwSelene, gObjectEventGraphicsInfo_PwSelene),
+    [PW_DESIGN_WES]      = FRLG_SET(gObjectEventGraphicsInfo_PwWes, gObjectEventGraphicsInfo_PwWes),
+    [PW_DESIGN_MICHAEL]  = FRLG_SET(gObjectEventGraphicsInfo_PwMichael, gObjectEventGraphicsInfo_PwMichael),
+    [PW_DESIGN_FLORIAN]  = FRLG_SET(gObjectEventGraphicsInfo_PwFlorian, gObjectEventGraphicsInfo_PwFlorian),
+    [PW_DESIGN_JULIANA]  = FRLG_SET(gObjectEventGraphicsInfo_PwJuliana, gObjectEventGraphicsInfo_PwJuliana),
 };
 
 static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW_STATE_COUNT] =
@@ -353,6 +493,16 @@ static const struct ObjectEventGraphicsInfo *const sRivalGfx[PW_DESIGN_COUNT][PW
     [PW_DESIGN_LEAF]    = SINGLE_SET(gObjectEventGraphicsInfo_Leaf),
     [PW_DESIGN_VICTOR]  = SINGLE_SET(gObjectEventGraphicsInfo_PwVictorNpc),
     [PW_DESIGN_GLORIA]  = SINGLE_SET(gObjectEventGraphicsInfo_PwGloriaNpc),
+    [PW_DESIGN_CALEM]    = SINGLE_SET(gObjectEventGraphicsInfo_PwCalemNpc),
+    [PW_DESIGN_SERENA]   = SINGLE_SET(gObjectEventGraphicsInfo_PwSerenaNpc),
+    [PW_DESIGN_PAXTON]   = SINGLE_SET(gObjectEventGraphicsInfo_PwPaxtonNpc),
+    [PW_DESIGN_HARMONY]  = SINGLE_SET(gObjectEventGraphicsInfo_PwHarmonyNpc),
+    [PW_DESIGN_ELIO]     = SINGLE_SET(gObjectEventGraphicsInfo_PwElioNpc),
+    [PW_DESIGN_SELENE]   = SINGLE_SET(gObjectEventGraphicsInfo_PwSeleneNpc),
+    [PW_DESIGN_WES]      = SINGLE_SET(gObjectEventGraphicsInfo_PwWesNpc),
+    [PW_DESIGN_MICHAEL]  = SINGLE_SET(gObjectEventGraphicsInfo_PwMichaelNpc),
+    [PW_DESIGN_FLORIAN]  = SINGLE_SET(gObjectEventGraphicsInfo_PwFlorianNpc),
+    [PW_DESIGN_JULIANA]  = SINGLE_SET(gObjectEventGraphicsInfo_PwJulianaNpc),
 };
 
 // ---------------------------------------------------------------- outfits
@@ -381,6 +531,8 @@ static const struct PwOutfit sPwOutfits[] =
     // Classic Red (the owner's sheet, cut into Red's own sheets; tools/pokemon_world/frlg_designs.py).
     // Front picture: Kensuyjin33's remake sprite; back picture from the owner's sheet.
     {PW_DESIGN_RED,     COMPOUND_STRING("Classic"),         FRLG_SET(gObjectEventGraphicsInfo_PwClassicRed, gObjectEventGraphicsInfo_PwClassicRed), TRAINER_PIC_PW_CLASSIC_RED},
+    // Green, Leaf's look in Let's Go (on Leaf's own sheets; tools/pokemon_world/frlg_designs.py)
+    {PW_DESIGN_LEAF,    COMPOUND_STRING("Let's Go"),        FRLG_SET(gObjectEventGraphicsInfo_PwLeafLg, gObjectEventGraphicsInfo_PwLeafLg), TRAINER_PIC_PW_LEAF_LG},
 };
 
 // Old saves have no design: they play as Emerald's Brendan or May.

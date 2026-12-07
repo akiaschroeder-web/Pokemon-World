@@ -150,6 +150,26 @@ static const u16 sRegionMapPlayerIcon_VictorPal[] = INCGFX_U16("graphics/pokenav
 static const u8 sRegionMapPlayerIcon_VictorGfx[] = INCGFX_U8("graphics/pokenav/region_map/victor_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_GloriaPal[] = INCGFX_U16("graphics/pokenav/region_map/gloria_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_GloriaGfx[] = INCGFX_U8("graphics/pokenav/region_map/gloria_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_CalemPal[] = INCGFX_U16("graphics/pokenav/region_map/calem_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_CalemGfx[] = INCGFX_U8("graphics/pokenav/region_map/calem_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_SerenaPal[] = INCGFX_U16("graphics/pokenav/region_map/serena_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_SerenaGfx[] = INCGFX_U8("graphics/pokenav/region_map/serena_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_PaxtonPal[] = INCGFX_U16("graphics/pokenav/region_map/paxton_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_PaxtonGfx[] = INCGFX_U8("graphics/pokenav/region_map/paxton_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_HarmonyPal[] = INCGFX_U16("graphics/pokenav/region_map/harmony_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_HarmonyGfx[] = INCGFX_U8("graphics/pokenav/region_map/harmony_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_ElioPal[] = INCGFX_U16("graphics/pokenav/region_map/elio_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_ElioGfx[] = INCGFX_U8("graphics/pokenav/region_map/elio_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_SelenePal[] = INCGFX_U16("graphics/pokenav/region_map/selene_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_SeleneGfx[] = INCGFX_U8("graphics/pokenav/region_map/selene_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_WesPal[] = INCGFX_U16("graphics/pokenav/region_map/wes_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_WesGfx[] = INCGFX_U8("graphics/pokenav/region_map/wes_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_MichaelPal[] = INCGFX_U16("graphics/pokenav/region_map/michael_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_MichaelGfx[] = INCGFX_U8("graphics/pokenav/region_map/michael_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_FlorianPal[] = INCGFX_U16("graphics/pokenav/region_map/florian_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_FlorianGfx[] = INCGFX_U8("graphics/pokenav/region_map/florian_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_JulianaPal[] = INCGFX_U16("graphics/pokenav/region_map/juliana_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_JulianaGfx[] = INCGFX_U8("graphics/pokenav/region_map/juliana_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_HildaPal[] = INCGFX_U16("graphics/pokenav/region_map/hilda_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_HildaGfx[] = INCGFX_U8("graphics/pokenav/region_map/hilda_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_LyraPal[] = INCGFX_U16("graphics/pokenav/region_map/lyra_icon.png", ".gbapal");
@@ -2202,6 +2222,46 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
         case PW_DESIGN_GLORIA:
             sheet.data = sRegionMapPlayerIcon_GloriaGfx;
             palette.data = sRegionMapPlayerIcon_GloriaPal;
+            break;
+        case PW_DESIGN_CALEM:
+            sheet.data = sRegionMapPlayerIcon_CalemGfx;
+            palette.data = sRegionMapPlayerIcon_CalemPal;
+            break;
+        case PW_DESIGN_SERENA:
+            sheet.data = sRegionMapPlayerIcon_SerenaGfx;
+            palette.data = sRegionMapPlayerIcon_SerenaPal;
+            break;
+        case PW_DESIGN_PAXTON:
+            sheet.data = sRegionMapPlayerIcon_PaxtonGfx;
+            palette.data = sRegionMapPlayerIcon_PaxtonPal;
+            break;
+        case PW_DESIGN_HARMONY:
+            sheet.data = sRegionMapPlayerIcon_HarmonyGfx;
+            palette.data = sRegionMapPlayerIcon_HarmonyPal;
+            break;
+        case PW_DESIGN_ELIO:
+            sheet.data = sRegionMapPlayerIcon_ElioGfx;
+            palette.data = sRegionMapPlayerIcon_ElioPal;
+            break;
+        case PW_DESIGN_SELENE:
+            sheet.data = sRegionMapPlayerIcon_SeleneGfx;
+            palette.data = sRegionMapPlayerIcon_SelenePal;
+            break;
+        case PW_DESIGN_WES:
+            sheet.data = sRegionMapPlayerIcon_WesGfx;
+            palette.data = sRegionMapPlayerIcon_WesPal;
+            break;
+        case PW_DESIGN_MICHAEL:
+            sheet.data = sRegionMapPlayerIcon_MichaelGfx;
+            palette.data = sRegionMapPlayerIcon_MichaelPal;
+            break;
+        case PW_DESIGN_FLORIAN:
+            sheet.data = sRegionMapPlayerIcon_FlorianGfx;
+            palette.data = sRegionMapPlayerIcon_FlorianPal;
+            break;
+        case PW_DESIGN_JULIANA:
+            sheet.data = sRegionMapPlayerIcon_JulianaGfx;
+            palette.data = sRegionMapPlayerIcon_JulianaPal;
             break;
         default: // nothing chosen (old saves): Brendan or May, as above
             break;

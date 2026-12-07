@@ -787,6 +787,51 @@ const u32 gTrainerFrontPic_PwGloria[] = INCGFX_U32("graphics/trainers/front_pics
 const u16 gTrainerPalette_PwGloria[] = INCGFX_U16("graphics/trainers/front_pics/gloria_swsh.png", ".gbapal");
 const u8 gTrainerBackPic_PwGloria[] = INCGFX_U8("graphics/trainers/back_pics/gloria_swsh.png", ".4bpp");
 const u16 gTrainerBackPicPalette_PwGloria[] = INCGFX_U16("graphics/trainers/back_pics/gloria_swsh.png", ".gbapal");
+// Pokémon World: the owner's later heroes and Green (Leaf's Let's Go outfit)
+const u32 gTrainerFrontPic_PwCalem[] = INCGFX_U32("graphics/trainers/front_pics/calem_xy.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwCalem[] = INCGFX_U16("graphics/trainers/front_pics/calem_xy.png", ".gbapal");
+const u8 gTrainerBackPic_PwCalem[] = INCGFX_U8("graphics/trainers/back_pics/calem_xy.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwCalem[] = INCGFX_U16("graphics/trainers/back_pics/calem_xy.png", ".gbapal");
+const u32 gTrainerFrontPic_PwSerena[] = INCGFX_U32("graphics/trainers/front_pics/serena_xy.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwSerena[] = INCGFX_U16("graphics/trainers/front_pics/serena_xy.png", ".gbapal");
+const u8 gTrainerBackPic_PwSerena[] = INCGFX_U8("graphics/trainers/back_pics/serena_xy.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwSerena[] = INCGFX_U16("graphics/trainers/back_pics/serena_xy.png", ".gbapal");
+const u32 gTrainerFrontPic_PwPaxton[] = INCGFX_U32("graphics/trainers/front_pics/paxton_za.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwPaxton[] = INCGFX_U16("graphics/trainers/front_pics/paxton_za.png", ".gbapal");
+const u8 gTrainerBackPic_PwPaxton[] = INCGFX_U8("graphics/trainers/back_pics/paxton_za.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwPaxton[] = INCGFX_U16("graphics/trainers/back_pics/paxton_za.png", ".gbapal");
+const u32 gTrainerFrontPic_PwHarmony[] = INCGFX_U32("graphics/trainers/front_pics/harmony_za.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwHarmony[] = INCGFX_U16("graphics/trainers/front_pics/harmony_za.png", ".gbapal");
+const u8 gTrainerBackPic_PwHarmony[] = INCGFX_U8("graphics/trainers/back_pics/harmony_za.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwHarmony[] = INCGFX_U16("graphics/trainers/back_pics/harmony_za.png", ".gbapal");
+const u32 gTrainerFrontPic_PwElio[] = INCGFX_U32("graphics/trainers/front_pics/elio_sm.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwElio[] = INCGFX_U16("graphics/trainers/front_pics/elio_sm.png", ".gbapal");
+const u8 gTrainerBackPic_PwElio[] = INCGFX_U8("graphics/trainers/back_pics/elio_sm.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwElio[] = INCGFX_U16("graphics/trainers/back_pics/elio_sm.png", ".gbapal");
+const u32 gTrainerFrontPic_PwSelene[] = INCGFX_U32("graphics/trainers/front_pics/selene_sm.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwSelene[] = INCGFX_U16("graphics/trainers/front_pics/selene_sm.png", ".gbapal");
+const u8 gTrainerBackPic_PwSelene[] = INCGFX_U8("graphics/trainers/back_pics/selene_sm.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwSelene[] = INCGFX_U16("graphics/trainers/back_pics/selene_sm.png", ".gbapal");
+const u32 gTrainerFrontPic_PwWes[] = INCGFX_U32("graphics/trainers/front_pics/wes_colo.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwWes[] = INCGFX_U16("graphics/trainers/front_pics/wes_colo.png", ".gbapal");
+const u8 gTrainerBackPic_PwWes[] = INCGFX_U8("graphics/trainers/back_pics/wes_colo.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwWes[] = INCGFX_U16("graphics/trainers/back_pics/wes_colo.png", ".gbapal");
+const u32 gTrainerFrontPic_PwMichael[] = INCGFX_U32("graphics/trainers/front_pics/michael_xd.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwMichael[] = INCGFX_U16("graphics/trainers/front_pics/michael_xd.png", ".gbapal");
+const u8 gTrainerBackPic_PwMichael[] = INCGFX_U8("graphics/trainers/back_pics/michael_xd.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwMichael[] = INCGFX_U16("graphics/trainers/back_pics/michael_xd.png", ".gbapal");
+const u32 gTrainerFrontPic_PwFlorian[] = INCGFX_U32("graphics/trainers/front_pics/florian_sv.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwFlorian[] = INCGFX_U16("graphics/trainers/front_pics/florian_sv.png", ".gbapal");
+const u8 gTrainerBackPic_PwFlorian[] = INCGFX_U8("graphics/trainers/back_pics/florian_sv.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwFlorian[] = INCGFX_U16("graphics/trainers/back_pics/florian_sv.png", ".gbapal");
+const u32 gTrainerFrontPic_PwJuliana[] = INCGFX_U32("graphics/trainers/front_pics/juliana_sv.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwJuliana[] = INCGFX_U16("graphics/trainers/front_pics/juliana_sv.png", ".gbapal");
+const u8 gTrainerBackPic_PwJuliana[] = INCGFX_U8("graphics/trainers/back_pics/juliana_sv.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwJuliana[] = INCGFX_U16("graphics/trainers/back_pics/juliana_sv.png", ".gbapal");
+const u32 gTrainerFrontPic_PwLeafLg[] = INCGFX_U32("graphics/trainers/front_pics/leaf_lg.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwLeafLg[] = INCGFX_U16("graphics/trainers/front_pics/leaf_lg.png", ".gbapal");
+const u8 gTrainerBackPic_PwLeafLg[] = INCGFX_U8("graphics/trainers/back_pics/leaf_lg.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwLeafLg[] = INCGFX_U16("graphics/trainers/back_pics/leaf_lg.png", ".gbapal");
 
 #include "trainers_hns_gfx.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_gfx.h" // Pokémon World: Pokémon Black's battle pictures (generated)
@@ -1767,6 +1812,61 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwGloria, gTrainerPalette_PwGloria),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwGloria, gTrainerBackPicPalette_PwGloria, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_CALEM] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwCalem, gTrainerPalette_PwCalem),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwCalem, gTrainerBackPicPalette_PwCalem, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_SERENA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwSerena, gTrainerPalette_PwSerena),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwSerena, gTrainerBackPicPalette_PwSerena, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_PAXTON] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwPaxton, gTrainerPalette_PwPaxton),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwPaxton, gTrainerBackPicPalette_PwPaxton, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_HARMONY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwHarmony, gTrainerPalette_PwHarmony),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwHarmony, gTrainerBackPicPalette_PwHarmony, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_ELIO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwElio, gTrainerPalette_PwElio),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwElio, gTrainerBackPicPalette_PwElio, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_SELENE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwSelene, gTrainerPalette_PwSelene),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwSelene, gTrainerBackPicPalette_PwSelene, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_WES] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwWes, gTrainerPalette_PwWes),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwWes, gTrainerBackPicPalette_PwWes, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_MICHAEL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwMichael, gTrainerPalette_PwMichael),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwMichael, gTrainerBackPicPalette_PwMichael, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_FLORIAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwFlorian, gTrainerPalette_PwFlorian),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwFlorian, gTrainerBackPicPalette_PwFlorian, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_JULIANA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwJuliana, gTrainerPalette_PwJuliana),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwJuliana, gTrainerBackPicPalette_PwJuliana, sBackAnims_Kanto),
+    },
+    [TRAINER_PIC_PW_LEAF_LG] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwLeafLg, gTrainerPalette_PwLeafLg),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwLeafLg, gTrainerBackPicPalette_PwLeafLg, sBackAnims_Kanto),
     },
 #include "trainers_hns_table.h" // Pokémon World: Heart & Soul's front pics (generated)
 #include "trainers_unova_table.h" // Pokémon World: Pokémon Black's battle pictures (generated)

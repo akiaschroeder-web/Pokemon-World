@@ -570,6 +570,28 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_PwVictorReflection,  OBJ_EVENT_PAL_TAG_PW_VICTOR_REFLECTION},
     {gObjectEventPal_PwGloria,  OBJ_EVENT_PAL_TAG_PW_GLORIA},
     {gObjectEventPal_PwGloriaReflection,  OBJ_EVENT_PAL_TAG_PW_GLORIA_REFLECTION},
+    {gObjectEventPal_PwCalem,  OBJ_EVENT_PAL_TAG_PW_CALEM},
+    {gObjectEventPal_PwCalemReflection,  OBJ_EVENT_PAL_TAG_PW_CALEM_REFLECTION},
+    {gObjectEventPal_PwSerena,  OBJ_EVENT_PAL_TAG_PW_SERENA},
+    {gObjectEventPal_PwSerenaReflection,  OBJ_EVENT_PAL_TAG_PW_SERENA_REFLECTION},
+    {gObjectEventPal_PwPaxton,  OBJ_EVENT_PAL_TAG_PW_PAXTON},
+    {gObjectEventPal_PwPaxtonReflection,  OBJ_EVENT_PAL_TAG_PW_PAXTON_REFLECTION},
+    {gObjectEventPal_PwHarmony,  OBJ_EVENT_PAL_TAG_PW_HARMONY},
+    {gObjectEventPal_PwHarmonyReflection,  OBJ_EVENT_PAL_TAG_PW_HARMONY_REFLECTION},
+    {gObjectEventPal_PwElio,  OBJ_EVENT_PAL_TAG_PW_ELIO},
+    {gObjectEventPal_PwElioReflection,  OBJ_EVENT_PAL_TAG_PW_ELIO_REFLECTION},
+    {gObjectEventPal_PwSelene,  OBJ_EVENT_PAL_TAG_PW_SELENE},
+    {gObjectEventPal_PwSeleneReflection,  OBJ_EVENT_PAL_TAG_PW_SELENE_REFLECTION},
+    {gObjectEventPal_PwWes,  OBJ_EVENT_PAL_TAG_PW_WES},
+    {gObjectEventPal_PwWesReflection,  OBJ_EVENT_PAL_TAG_PW_WES_REFLECTION},
+    {gObjectEventPal_PwMichael,  OBJ_EVENT_PAL_TAG_PW_MICHAEL},
+    {gObjectEventPal_PwMichaelReflection,  OBJ_EVENT_PAL_TAG_PW_MICHAEL_REFLECTION},
+    {gObjectEventPal_PwFlorian,  OBJ_EVENT_PAL_TAG_PW_FLORIAN},
+    {gObjectEventPal_PwFlorianReflection,  OBJ_EVENT_PAL_TAG_PW_FLORIAN_REFLECTION},
+    {gObjectEventPal_PwJuliana,  OBJ_EVENT_PAL_TAG_PW_JULIANA},
+    {gObjectEventPal_PwJulianaReflection,  OBJ_EVENT_PAL_TAG_PW_JULIANA_REFLECTION},
+    {gObjectEventPal_PwLeafLg,  OBJ_EVENT_PAL_TAG_PW_LEAF_LG},
+    {gObjectEventPal_PwLeafLgReflection,  OBJ_EVENT_PAL_TAG_PW_LEAF_LG_REFLECTION},
 #if 1 // Proyecto Sinnoh: gráficos de Rojo Fuego siempre disponibles (antes IS_FRLG)
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
@@ -848,6 +870,83 @@ static const u16 sReflectionPaletteTags_PwGloria[] = {
     OBJ_EVENT_PAL_TAG_PW_GLORIA_REFLECTION,
 };
 
+static const u16 sReflectionPaletteTags_PwCalem[] = {
+    OBJ_EVENT_PAL_TAG_PW_CALEM_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_CALEM_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_CALEM_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_CALEM_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwSerena[] = {
+    OBJ_EVENT_PAL_TAG_PW_SERENA_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_SERENA_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_SERENA_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_SERENA_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwPaxton[] = {
+    OBJ_EVENT_PAL_TAG_PW_PAXTON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_PAXTON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_PAXTON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_PAXTON_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwHarmony[] = {
+    OBJ_EVENT_PAL_TAG_PW_HARMONY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_HARMONY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_HARMONY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_HARMONY_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwElio[] = {
+    OBJ_EVENT_PAL_TAG_PW_ELIO_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_ELIO_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_ELIO_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_ELIO_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwSelene[] = {
+    OBJ_EVENT_PAL_TAG_PW_SELENE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_SELENE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_SELENE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_SELENE_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwWes[] = {
+    OBJ_EVENT_PAL_TAG_PW_WES_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_WES_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_WES_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_WES_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwMichael[] = {
+    OBJ_EVENT_PAL_TAG_PW_MICHAEL_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_MICHAEL_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_MICHAEL_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_MICHAEL_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwFlorian[] = {
+    OBJ_EVENT_PAL_TAG_PW_FLORIAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_FLORIAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_FLORIAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_FLORIAN_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwJuliana[] = {
+    OBJ_EVENT_PAL_TAG_PW_JULIANA_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_JULIANA_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_JULIANA_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_JULIANA_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PwLeafLg[] = {
+    OBJ_EVENT_PAL_TAG_PW_LEAF_LG_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_LEAF_LG_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_LEAF_LG_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PW_LEAF_LG_REFLECTION,
+};
+
 static const u16 sReflectionPaletteTags_PwHilda[] = {
     OBJ_EVENT_PAL_TAG_PW_HILDA_REFLECTION,
     OBJ_EVENT_PAL_TAG_PW_HILDA_REFLECTION,
@@ -897,6 +996,17 @@ static const struct PairedPalettes sPlayerReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_PW_CLASSIC_RED,   sReflectionPaletteTags_PwClassicRed},
     {OBJ_EVENT_PAL_TAG_PW_VICTOR,   sReflectionPaletteTags_PwVictor},
     {OBJ_EVENT_PAL_TAG_PW_GLORIA,   sReflectionPaletteTags_PwGloria},
+    {OBJ_EVENT_PAL_TAG_PW_CALEM,   sReflectionPaletteTags_PwCalem},
+    {OBJ_EVENT_PAL_TAG_PW_SERENA,   sReflectionPaletteTags_PwSerena},
+    {OBJ_EVENT_PAL_TAG_PW_PAXTON,   sReflectionPaletteTags_PwPaxton},
+    {OBJ_EVENT_PAL_TAG_PW_HARMONY,   sReflectionPaletteTags_PwHarmony},
+    {OBJ_EVENT_PAL_TAG_PW_ELIO,   sReflectionPaletteTags_PwElio},
+    {OBJ_EVENT_PAL_TAG_PW_SELENE,   sReflectionPaletteTags_PwSelene},
+    {OBJ_EVENT_PAL_TAG_PW_WES,   sReflectionPaletteTags_PwWes},
+    {OBJ_EVENT_PAL_TAG_PW_MICHAEL,   sReflectionPaletteTags_PwMichael},
+    {OBJ_EVENT_PAL_TAG_PW_FLORIAN,   sReflectionPaletteTags_PwFlorian},
+    {OBJ_EVENT_PAL_TAG_PW_JULIANA,   sReflectionPaletteTags_PwJuliana},
+    {OBJ_EVENT_PAL_TAG_PW_LEAF_LG,   sReflectionPaletteTags_PwLeafLg},
     {OBJ_EVENT_PAL_TAG_PW_HILDA,         sReflectionPaletteTags_PwHilda},
     {OBJ_EVENT_PAL_TAG_PW_LYRA,          sReflectionPaletteTags_PwLyra},
     {OBJ_EVENT_PAL_TAG_PW_NATE,          sReflectionPaletteTags_PwNate},
@@ -998,6 +1108,17 @@ static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_PW_CLASSIC_RED,   sReflectionPaletteTags_PwClassicRed},
     {OBJ_EVENT_PAL_TAG_PW_VICTOR,   sReflectionPaletteTags_PwVictor},
     {OBJ_EVENT_PAL_TAG_PW_GLORIA,   sReflectionPaletteTags_PwGloria},
+    {OBJ_EVENT_PAL_TAG_PW_CALEM,   sReflectionPaletteTags_PwCalem},
+    {OBJ_EVENT_PAL_TAG_PW_SERENA,   sReflectionPaletteTags_PwSerena},
+    {OBJ_EVENT_PAL_TAG_PW_PAXTON,   sReflectionPaletteTags_PwPaxton},
+    {OBJ_EVENT_PAL_TAG_PW_HARMONY,   sReflectionPaletteTags_PwHarmony},
+    {OBJ_EVENT_PAL_TAG_PW_ELIO,   sReflectionPaletteTags_PwElio},
+    {OBJ_EVENT_PAL_TAG_PW_SELENE,   sReflectionPaletteTags_PwSelene},
+    {OBJ_EVENT_PAL_TAG_PW_WES,   sReflectionPaletteTags_PwWes},
+    {OBJ_EVENT_PAL_TAG_PW_MICHAEL,   sReflectionPaletteTags_PwMichael},
+    {OBJ_EVENT_PAL_TAG_PW_FLORIAN,   sReflectionPaletteTags_PwFlorian},
+    {OBJ_EVENT_PAL_TAG_PW_JULIANA,   sReflectionPaletteTags_PwJuliana},
+    {OBJ_EVENT_PAL_TAG_PW_LEAF_LG,   sReflectionPaletteTags_PwLeafLg},
     {OBJ_EVENT_PAL_TAG_PW_HILDA,         sReflectionPaletteTags_PwHilda},
     {OBJ_EVENT_PAL_TAG_PW_LYRA,          sReflectionPaletteTags_PwLyra},
     {OBJ_EVENT_PAL_TAG_PW_NATE,          sReflectionPaletteTags_PwNate},

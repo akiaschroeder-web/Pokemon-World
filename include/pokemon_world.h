@@ -26,6 +26,16 @@ enum PwDesign
     PW_DESIGN_LEAF,
     PW_DESIGN_VICTOR,   // Galar's players (Sword and Shield Ultimate Plus: the owner's overworld sheets)
     PW_DESIGN_GLORIA,
+    PW_DESIGN_CALEM,    // the owner's later heroes (Kalos, Lumiose, Alola, Orre, Paldea): sheets on Red's and Leaf's
+    PW_DESIGN_SERENA,
+    PW_DESIGN_PAXTON,
+    PW_DESIGN_HARMONY,
+    PW_DESIGN_ELIO,
+    PW_DESIGN_SELENE,
+    PW_DESIGN_WES,
+    PW_DESIGN_MICHAEL,
+    PW_DESIGN_FLORIAN,
+    PW_DESIGN_JULIANA,
     PW_DESIGN_COUNT
 };
 
