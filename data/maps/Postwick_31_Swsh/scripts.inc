@@ -5,12 +5,12 @@ Postwick_31_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_88383AC::
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_RUSTED_SWORD, 1
 	lock
 	faceplayer
 	playmoncry SPECIES_ZACIAN_HERO, 0
 	delay 20
-	setwildbattle SPECIES_ZACIAN_CROWNED, 70, ITEM_NONE
+	setwildbattle SPECIES_ZACIAN_CROWNED, 70, ITEM_RUSTED_SWORD
 	dowildbattle
 	setflag FLAG_SWSH_0BAE
 	removeobject VAR_LAST_TALKED
@@ -18,12 +18,12 @@ Swsh_EventScript_88383AC::
 	end
 
 Swsh_EventScript_88383D8::
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_RUSTED_SHIELD, 1
 	lock
 	faceplayer
 	playmoncry SPECIES_ZACIAN_HERO, 0
 	delay 20
-	setwildbattle SPECIES_ZAMAZENTA_CROWNED, 70, ITEM_NONE
+	setwildbattle SPECIES_ZAMAZENTA_CROWNED, 70, ITEM_RUSTED_SHIELD
 	dowildbattle
 	setflag FLAG_SWSH_0BAE
 	removeobject VAR_LAST_TALKED
@@ -38,10 +38,10 @@ Swsh_EventScript_8838404::
 	loadword 0, Swsh_Text_8838459
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 485
+	setorcopyvar VAR_0x8000, ITEM_RUSTED_SWORD
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 486
+	setorcopyvar VAR_0x8000, ITEM_RUSTED_SHIELD
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	removeobject 6

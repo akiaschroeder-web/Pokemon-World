@@ -369,61 +369,61 @@ Swsh_EventScript_882FB0B::
 	end
 
 Swsh_EventScript_882FB51::
-	setorcopyvar VAR_0x8000, 13
+	setorcopyvar VAR_0x8000, ITEM_POTION
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 22
+	setorcopyvar VAR_0x8000, ITEM_SUPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_882FB0B
 
 Swsh_EventScript_882FB87::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 2
+	setorcopyvar VAR_0x8000, ITEM_ULTRA_BALL
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_882FB0B
 
 Swsh_EventScript_882FBB1::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_882FB0B
 
 Swsh_EventScript_882FBC3::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_882FB0B
 
 Swsh_EventScript_882FBE1::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 79
+	setorcopyvar VAR_0x8000, ITEM_X_SP_ATK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 77
+	setorcopyvar VAR_0x8000, ITEM_X_SPEED
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 78
+	setorcopyvar VAR_0x8000, ITEM_X_ACCURACY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_882FB0B
@@ -815,61 +815,61 @@ Swsh_EventScript_883015F::
 	end
 
 Swsh_EventScript_88301A5::
-	setorcopyvar VAR_0x8000, 13
+	setorcopyvar VAR_0x8000, ITEM_POTION
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 22
+	setorcopyvar VAR_0x8000, ITEM_SUPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_883015F
 
 Swsh_EventScript_88301DB::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 2
+	setorcopyvar VAR_0x8000, ITEM_ULTRA_BALL
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_883015F
 
 Swsh_EventScript_8830205::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_883015F
 
 Swsh_EventScript_8830217::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_883015F
 
 Swsh_EventScript_8830235::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 79
+	setorcopyvar VAR_0x8000, ITEM_X_SP_ATK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 77
+	setorcopyvar VAR_0x8000, ITEM_X_SPEED
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 78
+	setorcopyvar VAR_0x8000, ITEM_X_ACCURACY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_883015F

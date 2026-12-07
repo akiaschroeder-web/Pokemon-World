@@ -468,43 +468,43 @@ Swsh_EventScript_88B6263::
 	end
 
 Swsh_EventScript_88B62A9::
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B6263
 
 Swsh_EventScript_88B62C7::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B6263
 
 Swsh_EventScript_88B62E5::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B6263
 
 Swsh_EventScript_88B62F7::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_88B6263
 
 Swsh_EventScript_88B6315::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B6263
@@ -994,43 +994,43 @@ Swsh_EventScript_88B69BF::
 	end
 
 Swsh_EventScript_88B6A05::
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B69BF
 
 Swsh_EventScript_88B6A23::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B69BF
 
 Swsh_EventScript_88B6A41::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B69BF
 
 Swsh_EventScript_88B6A53::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_88B69BF
 
 Swsh_EventScript_88B6A71::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B69BF
@@ -1520,43 +1520,43 @@ Swsh_EventScript_88B711B::
 	end
 
 Swsh_EventScript_88B7161::
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B711B
 
 Swsh_EventScript_88B717F::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B711B
 
 Swsh_EventScript_88B719D::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B711B
 
 Swsh_EventScript_88B71AF::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_88B711B
 
 Swsh_EventScript_88B71CD::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B711B
@@ -2046,43 +2046,43 @@ Swsh_EventScript_88B7877::
 	end
 
 Swsh_EventScript_88B78BD::
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B7877
 
 Swsh_EventScript_88B78DB::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B7877
 
 Swsh_EventScript_88B78F9::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B7877
 
 Swsh_EventScript_88B790B::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_88B7877
 
 Swsh_EventScript_88B7929::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B7877
@@ -2572,43 +2572,43 @@ Swsh_EventScript_88B7FD3::
 	end
 
 Swsh_EventScript_88B8019::
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B7FD3
 
 Swsh_EventScript_88B8037::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B7FD3
 
 Swsh_EventScript_88B8055::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B7FD3
 
 Swsh_EventScript_88B8067::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_88B7FD3
 
 Swsh_EventScript_88B8085::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B7FD3
@@ -3098,43 +3098,43 @@ Swsh_EventScript_88B8E8B::
 	end
 
 Swsh_EventScript_88B8ED1::
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B8E8B
 
 Swsh_EventScript_88B8EEF::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B8E8B
 
 Swsh_EventScript_88B8F0D::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B8E8B
 
 Swsh_EventScript_88B8F1F::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_88B8E8B
 
 Swsh_EventScript_88B8F3D::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B8E8B
@@ -3624,43 +3624,43 @@ Swsh_EventScript_88B95E7::
 	end
 
 Swsh_EventScript_88B962D::
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B95E7
 
 Swsh_EventScript_88B964B::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_88B95E7
 
 Swsh_EventScript_88B9669::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B95E7
 
 Swsh_EventScript_88B967B::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_88B95E7
 
 Swsh_EventScript_88B9699::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_88B95E7
@@ -3712,7 +3712,7 @@ Swsh_EventScript_89228F9::
 	end
 
 Swsh_EventScript_8947930::
-	setorcopyvar VAR_0x8000, 631
+	setorcopyvar VAR_0x8000, ITEM_PLUME_FOSSIL
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

@@ -101,7 +101,7 @@ Swsh_EventScript_8994850::
 	loadword 0, Swsh_Text_8994882
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 683
+	setorcopyvar VAR_0x8000, ITEM_FOCUS_SASH
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_8994877

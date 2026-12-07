@@ -72,7 +72,7 @@ Swsh_EventScript_890CEA4::
 	setflag FLAG_SWSH_0906
 	setflag FLAG_SWSH_0928
 	setflag FLAG_SWSH_091E
-	setorcopyvar VAR_0x8000, 262
+	setorcopyvar VAR_0x8000, ITEM_OLD_ROD
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

@@ -8,7 +8,7 @@ Swsh_EventScript_89E9170::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9199
-	setorcopyvar VAR_0x8000, 479
+	setorcopyvar VAR_0x8000, ITEM_GRACIDEA
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -23,7 +23,7 @@ Swsh_EventScript_89E91C0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E91E9
-	setorcopyvar VAR_0x8000, 480
+	setorcopyvar VAR_0x8000, ITEM_DNA_SPLICERS
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -38,7 +38,7 @@ Swsh_EventScript_89E94F0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9519
-	setorcopyvar VAR_0x8000, 481
+	setorcopyvar VAR_0x8000, ITEM_REVEAL_GLASS
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -53,7 +53,7 @@ Swsh_EventScript_89E9540::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9569
-	setorcopyvar VAR_0x8000, 482
+	setorcopyvar VAR_0x8000, ITEM_PRISON_BOTTLE
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -68,7 +68,7 @@ Swsh_EventScript_89E9590::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E95B9
-	setorcopyvar VAR_0x8000, 483
+	setorcopyvar VAR_0x8000, ITEM_N_SOLARIZER
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -83,7 +83,7 @@ Swsh_EventScript_89E95E0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, 484
+	setorcopyvar VAR_0x8000, ITEM_N_LUNARIZER
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -98,7 +98,7 @@ Swsh_EventScript_89E9630::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, 487
+	setorcopyvar VAR_0x8000, ITEM_ADAMANT_ORB
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -109,7 +109,7 @@ Swsh_EventScript_89E9680::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, 488
+	setorcopyvar VAR_0x8000, ITEM_LUSTROUS_ORB
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -120,7 +120,7 @@ Swsh_EventScript_89E96D0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, 489
+	setorcopyvar VAR_0x8000, ITEM_GRISEOUS_ORB
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -131,7 +131,7 @@ Swsh_EventScript_89E9720::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, 532
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8

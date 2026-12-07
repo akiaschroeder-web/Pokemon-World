@@ -42,7 +42,7 @@ Swsh_EventScript_81702E3::
 	goto_if 1, Swsh_EventScript_81A7AC7
 	additem ITEM_AMULET_COIN, 1
 	loadword 0, Swsh_Text_819FC68
-	setorcopyvar VAR_0x8000, 189
+	setorcopyvar VAR_0x8000, ITEM_AMULET_COIN
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

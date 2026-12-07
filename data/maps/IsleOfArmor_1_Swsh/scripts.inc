@@ -299,7 +299,7 @@ Swsh_EventScript_8BBEF1D::
 	loadword 0, Swsh_Text_8BBF393
 	callstd 4
 	release
-	setorcopyvar VAR_0x8000, 734
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 6
 	callstd 0
 	applymovement 2, Swsh_Movement_8BBFA89

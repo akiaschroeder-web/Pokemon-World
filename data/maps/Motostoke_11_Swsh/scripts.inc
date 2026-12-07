@@ -88,13 +88,13 @@ Swsh_EventScript_882D6FC::
 	loadword 0, Swsh_Text_882D900
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 124
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_882D9B8
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 15
+	setorcopyvar VAR_0x8000, ITEM_BURN_HEAL
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	loadword 0, Swsh_Text_882DA33

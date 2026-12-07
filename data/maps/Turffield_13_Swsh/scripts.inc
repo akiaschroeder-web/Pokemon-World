@@ -23,7 +23,7 @@ Swsh_EventScript_892A7A3::
 	callstd 6
 	setflag FLAG_SWSH_10B8
 	release
-	setorcopyvar VAR_0x8000, 733
+	setorcopyvar VAR_0x8000, ITEM_ZYGARDE_CUBE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	end

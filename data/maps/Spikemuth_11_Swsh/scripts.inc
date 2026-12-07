@@ -15,7 +15,7 @@ Swsh_EventScript_816F05F::
 	goto_if 1, Swsh_EventScript_816F0AB
 	additem ITEM_TM_PSYCHIC, 1
 	loadword 0, Swsh_Text_819C16C
-	setorcopyvar VAR_0x8000, 317
+	setorcopyvar VAR_0x8000, ITEM_TM_PSYCHIC
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

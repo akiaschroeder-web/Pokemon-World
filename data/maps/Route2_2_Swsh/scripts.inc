@@ -76,13 +76,13 @@ Swsh_EventScript_8917028::
 	goto_if 1, Swsh_EventScript_81706BE
 	additem ITEM_SS_TICKET, 1
 	loadword 0, Swsh_Text_81A028E
-	setorcopyvar VAR_0x8000, 265
+	setorcopyvar VAR_0x8000, ITEM_SS_TICKET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 348
+	setorcopyvar VAR_0x8000, ITEM_GOLD_TEETH
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 52
+	setorcopyvar VAR_0x8000, ITEM_RAGE_CANDY_BAR
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0235
@@ -118,7 +118,7 @@ Swsh_EventScript_8A66D90::
 	loadword 0, Swsh_Text_8A67076
 	callstd 4
 	release
-	setorcopyvar VAR_0x8000, 347
+	setorcopyvar VAR_0x8000, ITEM_DYNAMAX_BAND
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_8A6709B

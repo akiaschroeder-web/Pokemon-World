@@ -64,7 +64,7 @@ Swsh_EventScript_8172121::
 	setflag FLAG_SWSH_02D9
 	loadword 0, Swsh_Text_81A4A88
 	callstd 4
-	setorcopyvar VAR_0x8000, 8
+	setorcopyvar VAR_0x8000, ITEM_NEST_BALL
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	compare_var_to_value VAR_RESULT, 0

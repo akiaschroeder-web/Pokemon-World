@@ -22,7 +22,7 @@ Swsh_EventScript_8160B3A::
 	callstd 4
 	additem ITEM_HM_CUT, 1
 	loadword 0, Swsh_Text_81737AF
-	setorcopyvar VAR_0x8000, 339
+	setorcopyvar VAR_0x8000, ITEM_HM_CUT
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12

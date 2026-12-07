@@ -154,7 +154,7 @@ Swsh_EventScript_81715C4::
 	additem ITEM_MOON_STONE, 1
 	setflag FLAG_SWSH_02FB
 	loadword 0, Swsh_Text_81A2A9A
-	setorcopyvar VAR_0x8000, 94
+	setorcopyvar VAR_0x8000, ITEM_MOON_STONE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

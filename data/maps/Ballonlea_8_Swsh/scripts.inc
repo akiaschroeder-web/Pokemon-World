@@ -29,7 +29,7 @@ Swsh_EventScript_816D849::
 	goto_if 1, Swsh_EventScript_816D88A
 	additem ITEM_GOOD_ROD, 1
 	loadword 0, Swsh_Text_819925E
-	setorcopyvar VAR_0x8000, 263
+	setorcopyvar VAR_0x8000, ITEM_GOOD_ROD
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

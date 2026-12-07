@@ -35,7 +35,7 @@ Swsh_EventScript_816A5F3::
 	goto_if 1, Swsh_EventScript_816A634
 	additem ITEM_TM_ROCK_TOMB, 1
 	loadword 0, Swsh_Text_8190FDB
-	setorcopyvar VAR_0x8000, 327
+	setorcopyvar VAR_0x8000, ITEM_TM_ROCK_TOMB
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

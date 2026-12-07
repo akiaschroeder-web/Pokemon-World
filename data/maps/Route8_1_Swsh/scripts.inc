@@ -66,7 +66,7 @@ Swsh_EventScript_886C9D0::
 	end
 
 Swsh_EventScript_89478A4::
-	setorcopyvar VAR_0x8000, 358
+	setorcopyvar VAR_0x8000, ITEM_DOME_FOSSIL
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

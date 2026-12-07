@@ -37,7 +37,7 @@ Swsh_EventScript_8997FDC::
 	updatemoneybox
 	loadword 0, Swsh_Text_899812D
 	callstd 6
-	setorcopyvar VAR_0x8000, 350
+	setorcopyvar VAR_0x8000, ITEM_POKE_FLUTE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	closemessage

@@ -52,7 +52,7 @@ Swsh_EventScript_88EFFE8::
 	loadword 0, Swsh_Text_8A550B4
 	callstd 4
 	setvar VAR_SWSH_4057, 1
-	setorcopyvar VAR_0x8000, 349
+	setorcopyvar VAR_0x8000, ITEM_PARCEL
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setvar VAR_SWSH_4055, 5

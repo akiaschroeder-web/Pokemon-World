@@ -82,7 +82,7 @@ Swsh_EventScript_88E25AE::
 	trainerbattle_no_intro TRAINER_SWSH_11, Swsh_Text_82E0E80
 	loadword 0, Swsh_Text_891AD17
 	callstd 6
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	setflag FLAG_SWSH_10A8

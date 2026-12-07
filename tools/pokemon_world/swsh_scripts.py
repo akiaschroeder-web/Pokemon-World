@@ -409,8 +409,30 @@ class Decompiler:
                 self._reaches(pc, src, lambda p, o, a: bool(o == 0x21 and a[0] == ("V", src) and hits.append(p)))
                 self.species_lits.update(hits)
 
+    # FireRed's std scripts that take an item in VAR_0x8000: ObtainItem, FindItem, ReceivedItem
+    ITEM_STDS = {0, 1, 9}
+
+    def find_item_vars(self):
+        """pcs that put an item number in VAR_0x8000 for an item std script (setorcopyvar VAR_0x8000, n
+        then callstd STD_OBTAIN_ITEM): the hack's own number, so it is matched to ours by name."""
+        self.item_lits = set()
+
+        def gives(p, o, a):
+            if o in (0x08, 0x09):
+                return a[0][1] in self.ITEM_STDS
+            if o in (0x0A, 0x0B):
+                return a[1][1] in self.ITEM_STDS
+            return False
+        for pc, (op, args, ln) in list(self.ins.items()):
+            if op in (0x16, 0x1A) and args[0] == ("V", 0x8000) and args[1][1] < 0x4000                     and self._reaches(pc, 0x8000, gives, limit=40):
+                self.item_lits.add(pc)
+
     def ins_line(self, pc):
         op, args, ln = self.ins[pc]
+        if pc in getattr(self, "item_lits", ()):
+            it = self.imp.item(args[1][1])
+            self.stats["item numbers in vars (made ours)"][it] += 1
+            return f"	{CMDS[op][0]} {self.fmt('V', args[0][1])}, {it}"
         if pc in getattr(self, "species_lits", ()) and op in (0x16, 0x21):
             sp = self.imp.species(args[1][1])
             self.stats["species numbers in vars (made ours)"][sp] += 1
@@ -470,6 +492,7 @@ class Decompiler:
         """-> {owner: [lines]} where owner is a map key or 'shared'. owner_of(set of map keys) -> owner."""
         out = defaultdict(list)
         self.find_species_vars()
+        self.find_item_vars()
         for start, pcs, end in self.runs():
             keys = set()
             for pc in pcs:

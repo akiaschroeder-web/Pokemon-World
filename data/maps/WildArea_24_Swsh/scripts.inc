@@ -45,7 +45,7 @@ Swsh_EventScript_88FAC9D::
 	end
 
 Swsh_EventScript_8947980::
-	setorcopyvar VAR_0x8000, 635
+	setorcopyvar VAR_0x8000, ITEM_FOSSILIZED_FISH
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

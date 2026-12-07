@@ -16,7 +16,7 @@ Swsh_EventScript_816C321::
 	loadword 0, Swsh_Text_82B0200
 	callstd 4
 	setflag FLAG_SWSH_02A6
-	setorcopyvar VAR_0x8000, 369
+	setorcopyvar VAR_0x8000, ITEM_TEA
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	compare_var_to_value VAR_RESULT, 0

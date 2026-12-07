@@ -154,7 +154,7 @@ Swsh_EventScript_8833A9C::
 	faceplayer
 	checkflag FLAG_SWSH_0802
 	goto_if 1, Swsh_EventScript_8833ABC
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	removeobject VAR_LAST_TALKED

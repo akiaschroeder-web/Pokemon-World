@@ -109,7 +109,7 @@ Swsh_EventScript_8170CB1::
 	loadword 0, Swsh_Text_81A0FB1
 	callstd 4
 	loadword 0, Swsh_Text_81A10EE
-	setorcopyvar VAR_0x8000, 280
+	setorcopyvar VAR_0x8000, ITEM_METEORITE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12
@@ -120,7 +120,7 @@ Swsh_EventScript_8170CB1::
 	callstd 4
 	additem ITEM_NONE, 1
 	loadword 0, Swsh_Text_81A231B
-	setorcopyvar VAR_0x8000, 367
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12
@@ -163,7 +163,7 @@ Swsh_EventScript_8170E58::
 	setvar VAR_SWSH_4058, 2
 	additem ITEM_NONE, 1
 	loadword 0, Swsh_Text_81A1218
-	setorcopyvar VAR_0x8000, 361
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12

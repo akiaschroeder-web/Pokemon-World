@@ -66,7 +66,7 @@ Swsh_EventScript_8A179A5::
 	loadword 0, Swsh_Text_8A965C7
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 25
+	setorcopyvar VAR_0x8000, ITEM_MAX_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	fadescreen 1

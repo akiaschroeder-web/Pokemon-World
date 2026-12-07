@@ -64,7 +64,7 @@ Swsh_EventScript_88BBA04::
 	end
 
 Swsh_EventScript_894791C::
-	setorcopyvar VAR_0x8000, 630
+	setorcopyvar VAR_0x8000, ITEM_COVER_FOSSIL
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end
@@ -116,7 +116,7 @@ Swsh_EventScript_89E17EA::
 	fadescreen 0
 	loadword 0, Swsh_Text_89E186C
 	callstd 6
-	setorcopyvar VAR_0x8000, 731
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_89E1997

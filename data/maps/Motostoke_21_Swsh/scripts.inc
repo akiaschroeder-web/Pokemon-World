@@ -39,7 +39,7 @@ Swsh_EventScript_88F451A::
 	clearflag FLAG_SWSH_0225
 	loadword 0, Swsh_Text_88F4580
 	callstd 6
-	setorcopyvar VAR_0x8000, 353
+	setorcopyvar VAR_0x8000, ITEM_MEGA_RING
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_82DEEC0

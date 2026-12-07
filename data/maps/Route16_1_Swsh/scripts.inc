@@ -15,7 +15,7 @@ Swsh_EventScript_817014F::
 	goto_if 1, Swsh_EventScript_817019B
 	additem ITEM_HM_FLY, 1
 	loadword 0, Swsh_Text_819F8C0
-	setorcopyvar VAR_0x8000, 340
+	setorcopyvar VAR_0x8000, ITEM_HM_FLY
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

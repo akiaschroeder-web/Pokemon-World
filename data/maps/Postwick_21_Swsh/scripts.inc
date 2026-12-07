@@ -61,105 +61,105 @@ Swsh_EventScript_898EC90::
 	end
 
 Swsh_EventScript_898ED7C::
-	setorcopyvar VAR_0x8000, 142
+	setorcopyvar VAR_0x8000, ITEM_SITRUS_BERRY
 	setorcopyvar VAR_0x8001, 10
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898ED8B::
-	setorcopyvar VAR_0x8000, 640
+	setorcopyvar VAR_0x8000, ITEM_GOLD_BOTTLE_CAP
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898ED9A::
-	setorcopyvar VAR_0x8000, 684
+	setorcopyvar VAR_0x8000, ITEM_ZOOM_LENS
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EDA9::
-	setorcopyvar VAR_0x8000, 711
+	setorcopyvar VAR_0x8000, ITEM_ASSAULT_VEST
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EDB8::
-	setorcopyvar VAR_0x8000, 728
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EDC7::
-	setorcopyvar VAR_0x8000, 184
+	setorcopyvar VAR_0x8000, ITEM_SOOTHE_BELL
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EDD6::
-	setorcopyvar VAR_0x8000, 471
+	setorcopyvar VAR_0x8000, ITEM_SHINY_CHARM
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EDE5::
-	setorcopyvar VAR_0x8000, 189
+	setorcopyvar VAR_0x8000, ITEM_AMULET_COIN
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EDF4::
-	setorcopyvar VAR_0x8000, 196
+	setorcopyvar VAR_0x8000, ITEM_FOCUS_BAND
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EE03::
-	setorcopyvar VAR_0x8000, 200
+	setorcopyvar VAR_0x8000, ITEM_LEFTOVERS
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EE12::
-	setorcopyvar VAR_0x8000, 202
+	setorcopyvar VAR_0x8000, ITEM_LIGHT_BALL
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EE21::
-	setorcopyvar VAR_0x8000, 214
+	setorcopyvar VAR_0x8000, ITEM_TWISTED_SPOON
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EE30::
-	setorcopyvar VAR_0x8000, 215
+	setorcopyvar VAR_0x8000, ITEM_CHARCOAL
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EE3F::
-	setorcopyvar VAR_0x8000, 276
+	setorcopyvar VAR_0x8000, ITEM_RED_ORB
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release
 	end
 
 Swsh_EventScript_898EE4E::
-	setorcopyvar VAR_0x8000, 277
+	setorcopyvar VAR_0x8000, ITEM_BLUE_ORB
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release

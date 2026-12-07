@@ -22,7 +22,7 @@ Swsh_EventScript_8161101::
 	end
 
 Swsh_EventScript_89659A8::
-	setorcopyvar VAR_0x8000, 526
+	setorcopyvar VAR_0x8000, ITEM_SHOCK_DRIVE
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end
@@ -42,7 +42,7 @@ Swsh_EventScript_8977A5C::
 	end
 
 Swsh_EventScript_898F380::
-	setorcopyvar VAR_0x8000, 579
+	setorcopyvar VAR_0x8000, ITEM_DIANCITE
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

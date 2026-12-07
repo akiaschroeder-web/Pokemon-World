@@ -68,10 +68,10 @@ Swsh_EventScript_88C94E8::
 	faceplayer
 	checkflag FLAG_SWSH_TRAINER_526
 	goto_if 1, Swsh_EventScript_88C9514
-	setorcopyvar VAR_0x8000, 267
+	setorcopyvar VAR_0x8000, ITEM_Z_POWER_RING
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 353
+	setorcopyvar VAR_0x8000, ITEM_MEGA_RING
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	removeobject VAR_LAST_TALKED

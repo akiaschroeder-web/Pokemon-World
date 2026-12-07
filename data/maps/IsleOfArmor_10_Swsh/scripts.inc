@@ -60,7 +60,7 @@ Swsh_EventScript_88D1CE4::
 	end
 
 Swsh_EventScript_8965980::
-	setorcopyvar VAR_0x8000, 524
+	setorcopyvar VAR_0x8000, ITEM_BURN_DRIVE
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

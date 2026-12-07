@@ -26,7 +26,7 @@ Swsh_EventScript_816F67F::
 	goto_if 1, Swsh_EventScript_81A7AC7
 	additem ITEM_HM_DEFOG, 1
 	loadword 0, Swsh_Text_819D7A1
-	setorcopyvar VAR_0x8000, 343
+	setorcopyvar VAR_0x8000, ITEM_HM_DEFOG
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

@@ -58,7 +58,7 @@ Swsh_EventScript_8163FCD::
 	loadword 0, Swsh_Text_817BC6C
 	callstd 4
 	setflag FLAG_SWSH_02DC
-	setorcopyvar VAR_0x8000, 374
+	setorcopyvar VAR_0x8000, ITEM_SAPPHIRE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release

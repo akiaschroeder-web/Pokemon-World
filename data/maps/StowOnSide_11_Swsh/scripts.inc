@@ -46,7 +46,7 @@ Swsh_EventScript_816BC96::
 	.align 2
 Swsh_Mart_816BC84:
 	.2byte ITEM_X_ATTACK
-	.2byte ITEM_NONE
+	.2byte ITEM_X_DEFENSE
 	.2byte ITEM_X_SPEED
 	.2byte ITEM_X_SP_ATK
 	.2byte ITEM_X_ACCURACY

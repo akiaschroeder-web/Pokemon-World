@@ -188,7 +188,7 @@ Swsh_EventScript_81677A4::
 	end
 
 Swsh_EventScript_81BEAAF::
-	setorcopyvar VAR_0x8000, 305
+	setorcopyvar VAR_0x8000, ITEM_TM_PROTECT
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

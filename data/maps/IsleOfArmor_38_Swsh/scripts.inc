@@ -14,10 +14,10 @@ Swsh_EventScript_88D7A2C::
 	loadword 0, Swsh_Text_8BF6F3B
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 19
+	setorcopyvar VAR_0x8000, ITEM_FULL_RESTORE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 328
+	setorcopyvar VAR_0x8000, ITEM_TM_AERIAL_ACE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0417

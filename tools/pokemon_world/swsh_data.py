@@ -20,7 +20,10 @@ HACK_TYPES = {0: "NORMAL", 1: "FIGHTING", 2: "FLYING", 3: "POISON", 4: "GROUND",
 ITEM_ALIASES = {"Paralyz Heal": "Paralyze Heal", "Straw. Sweet": "Strawberry Sweet", "Pretty Wing": "Pretty Feather",
                 "Itemfinder": "Dowsing Machine", "Whip Dream": "Whipped Dream", "Jacoba Berry": "Jaboca Berry",
                 "Galar Cuff": "Galarica Cuff", "Galar Wreath": "Galarica Wreath", "Fly Map": "Town Map",
-                "Rotom Bike": "Bicycle"}
+                "Rotom Bike": "Bicycle", "X Defend": "X Defense", "R. of Unity": "Reins of Unity",
+                "Rusty Sword": "Rusted Sword", "Rusty Shield": "Rusted Shield", "Bird Fossil": "Fossilized Bird",
+                "Fish Fossil": "Fossilized Fish", "Drake Fossil": "Fossilized Drake",
+                "Dino Fossil": "Fossilized Dino", "G.Bottle Cap": "Gold Bottle Cap", "Oak’s Parcel": "Parcel"}
 MOVE_ALIASES = {"Hi Jump Kick": "High Jump Kick", "Voigin Pulse": "Origin Pulse", "Doll Eyes": "Baby-Doll Eyes",
                 "Drain Kiss": "Draining Kiss", "Dazzle Gleam": "Dazzling Gleam", "Metal Bash": "Behemoth Bash",
                 "Space Hole": "Hyperspace Hole", "Mystic Fire": "Mystical Fire", "Psychic Fang": "Psychic Fangs",

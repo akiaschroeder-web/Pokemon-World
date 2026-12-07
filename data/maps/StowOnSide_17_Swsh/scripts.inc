@@ -36,7 +36,7 @@ Swsh_EventScript_816D0C6::
 	goto_if 1, Swsh_EventScript_816D107
 	additem ITEM_TM_GIGA_DRAIN, 1
 	loadword 0, Swsh_Text_81973BA
-	setorcopyvar VAR_0x8000, 307
+	setorcopyvar VAR_0x8000, ITEM_TM_GIGA_DRAIN
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12
@@ -113,7 +113,7 @@ Swsh_EventScript_8C04990::
 	goto_if 1, Swsh_EventScript_816D107
 	additem ITEM_TM_TORMENT, 1
 	loadword 0, Swsh_Text_893A3DC
-	setorcopyvar VAR_0x8000, 329
+	setorcopyvar VAR_0x8000, ITEM_TM_TORMENT
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

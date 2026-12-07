@@ -13,10 +13,10 @@ Swsh_EventScript_88D79E4::
 	trainerbattle_no_intro TRAINER_SWSH_231, Swsh_Text_8BF71E9
 	loadword 0, Swsh_Text_8BF720A
 	callstd 6
-	setorcopyvar VAR_0x8000, 19
+	setorcopyvar VAR_0x8000, ITEM_FULL_RESTORE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 332
+	setorcopyvar VAR_0x8000, ITEM_TM_REST
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release

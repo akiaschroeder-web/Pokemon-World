@@ -17,7 +17,7 @@ Swsh_EventScript_816AE50::
 	loadword 0, Swsh_Text_8193003
 	callstd 4
 	setflag FLAG_SWSH_02BB
-	setorcopyvar VAR_0x8000, 372
+	setorcopyvar VAR_0x8000, ITEM_POWDER_JAR
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	compare_var_to_value VAR_RESULT, 0

@@ -32,9 +32,9 @@ Swsh_EventScript_816A205::
 	loadword 0, Swsh_Text_819023A
 	callstd 4
 	setvar VAR_SWSH_4057, 1
-	additem ITEM_NONE, 1
+	additem ITEM_PARCEL, 1
 	loadword 0, Swsh_Text_8190289
-	setorcopyvar VAR_0x8000, 349
+	setorcopyvar VAR_0x8000, ITEM_PARCEL
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12

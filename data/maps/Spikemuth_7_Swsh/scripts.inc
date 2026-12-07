@@ -36,7 +36,7 @@ Swsh_EventScript_816EE3D::
 	goto_if 1, Swsh_EventScript_816EE7E
 	additem ITEM_TM_CALM_MIND, 1
 	loadword 0, Swsh_Text_819B7D3
-	setorcopyvar VAR_0x8000, 292
+	setorcopyvar VAR_0x8000, ITEM_TM_CALM_MIND
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12
@@ -127,7 +127,7 @@ Swsh_EventScript_8AF0073::
 	goto_if 1, Swsh_EventScript_816EE7E
 	additem ITEM_TM_BLIZZARD, 1
 	loadword 0, Swsh_Text_8A7993C
-	setorcopyvar VAR_0x8000, 302
+	setorcopyvar VAR_0x8000, ITEM_TM_BLIZZARD
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

@@ -55,7 +55,7 @@ Swsh_EventScript_8168678::
 Swsh_EventScript_81686B9::
 	additem ITEM_NUGGET, 1
 	loadword 0, Swsh_Text_8188C93
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

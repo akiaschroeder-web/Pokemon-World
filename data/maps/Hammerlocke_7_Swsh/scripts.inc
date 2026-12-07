@@ -177,7 +177,7 @@ Swsh_EventScript_88526F4::
 	goto_if 1, Swsh_EventScript_885275D
 	loadword 0, Swsh_Text_885271E
 	callstd 6
-	setorcopyvar VAR_0x8000, 260
+	setorcopyvar VAR_0x8000, ITEM_COIN_CASE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 0
 	callstd 12

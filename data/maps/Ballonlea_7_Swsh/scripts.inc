@@ -33,7 +33,7 @@ Swsh_EventScript_8928E27::
 	loadword 0, Swsh_Text_892948C
 	callstd 6
 	removeitem ITEM_NONE, 1
-	setorcopyvar VAR_0x8000, 186
+	setorcopyvar VAR_0x8000, ITEM_CHOICE_BAND
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	release

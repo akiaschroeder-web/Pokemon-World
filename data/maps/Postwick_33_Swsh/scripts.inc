@@ -38,7 +38,7 @@ Swsh_EventScript_8169F2F::
 	goto_if 1, Swsh_EventScript_8169F70
 	additem ITEM_TM_DRAGON_CLAW, 1
 	loadword 0, Swsh_Text_818F675
-	setorcopyvar VAR_0x8000, 290
+	setorcopyvar VAR_0x8000, ITEM_TM_DRAGON_CLAW
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

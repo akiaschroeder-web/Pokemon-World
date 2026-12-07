@@ -11,7 +11,7 @@ Swsh_EventScript_891C740::
 	faceplayer
 	loadword 0, Swsh_Text_891C78F
 	callstd 6
-	setorcopyvar VAR_0x8000, 279
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	lock

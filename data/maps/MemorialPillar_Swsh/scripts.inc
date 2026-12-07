@@ -31,7 +31,7 @@ Swsh_EventScript_8168A18::
 Swsh_EventScript_8168A22::
 	loadword 0, Swsh_Text_818B282
 	callstd 4
-	setorcopyvar VAR_0x8000, 330
+	setorcopyvar VAR_0x8000, ITEM_TM_FACADE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	compare_var_to_value VAR_RESULT, 0
@@ -76,7 +76,7 @@ Swsh_EventScript_8168A9B::
 	textcolor 0
 	loadword 0, Swsh_Text_818B171
 	callstd 4
-	setorcopyvar VAR_0x8000, 330
+	setorcopyvar VAR_0x8000, ITEM_TM_FACADE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	compare_var_to_value VAR_RESULT, 0

@@ -96,7 +96,7 @@ Swsh_EventScript_828C380::
 	loadword 0, Swsh_Text_89437E1
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 130
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_894386D
@@ -121,16 +121,16 @@ Swsh_EventScript_828D6C0::
 Swsh_EventScript_828D6D5::
 	loadword 0, Swsh_Text_828D769
 	callstd 4
-	setorcopyvar VAR_0x8000, 634
+	setorcopyvar VAR_0x8000, ITEM_FOSSILIZED_BIRD
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 635
+	setorcopyvar VAR_0x8000, ITEM_FOSSILIZED_FISH
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 636
+	setorcopyvar VAR_0x8000, ITEM_FOSSILIZED_DRAKE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 637
+	setorcopyvar VAR_0x8000, ITEM_FOSSILIZED_DINO
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_002F
@@ -269,7 +269,7 @@ Swsh_EventScript_8939520::
 	goto Swsh_EventScript_8B91B70
 
 Swsh_EventScript_8947890::
-	setorcopyvar VAR_0x8000, 357
+	setorcopyvar VAR_0x8000, ITEM_HELIX_FOSSIL
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end
@@ -595,7 +595,7 @@ Swsh_EventScript_8B9200F::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_8B91CBD
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_FOSSILIZED_DRAKE, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_8B92042
 	loadword 0, Swsh_Text_8B921A5
@@ -604,7 +604,7 @@ Swsh_EventScript_8B9200F::
 	end
 
 Swsh_EventScript_8B92042::
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_FOSSILIZED_DRAKE, 1
 	setflag FLAG_SWSH_10A3
 	loadword 0, Swsh_Text_8B921D6
 	callstd 6
@@ -618,7 +618,7 @@ Swsh_EventScript_8B92058::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_8B91CBD
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_FOSSILIZED_DINO, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_8B9208B
 	loadword 0, Swsh_Text_8B921A5
@@ -628,7 +628,7 @@ Swsh_EventScript_8B92058::
 
 Swsh_EventScript_8B9208B::
 	setflag FLAG_SWSH_10A4
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_FOSSILIZED_DINO, 1
 	loadword 0, Swsh_Text_8B921D6
 	callstd 6
 	goto Swsh_EventScript_8B92133
@@ -641,7 +641,7 @@ Swsh_EventScript_8B920A1::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_8B91CBD
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_FOSSILIZED_BIRD, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_8B920D4
 	loadword 0, Swsh_Text_8B921A5
@@ -651,7 +651,7 @@ Swsh_EventScript_8B920A1::
 
 Swsh_EventScript_8B920D4::
 	setflag FLAG_SWSH_10A5
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_FOSSILIZED_BIRD, 1
 	loadword 0, Swsh_Text_8B921D6
 	callstd 6
 	goto Swsh_EventScript_8B92133
@@ -664,7 +664,7 @@ Swsh_EventScript_8B920EA::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_8B91CBD
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_FOSSILIZED_FISH, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_8B9211C
 	loadword 0, Swsh_Text_8B921A5
@@ -672,7 +672,7 @@ Swsh_EventScript_8B920EA::
 	release
 	end
 Swsh_EventScript_8B9211C::
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_FOSSILIZED_FISH, 1
 	setflag FLAG_SWSH_10A6
 	loadword 0, Swsh_Text_8B921D6
 	callstd 6

@@ -37,7 +37,7 @@ Swsh_EventScript_816AC22::
 	loadword 0, Swsh_Text_81927B2
 	callstd 4
 	loadword 0, Swsh_Text_81927E1
-	setorcopyvar VAR_0x8000, 360
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12

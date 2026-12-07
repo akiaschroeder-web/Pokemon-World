@@ -16,7 +16,7 @@ Swsh_EventScript_816B14A::
 	setflag FLAG_SWSH_023D
 	additem ITEM_POKE_FLUTE, 1
 	loadword 0, Swsh_Text_81937BD
-	setorcopyvar VAR_0x8000, 350
+	setorcopyvar VAR_0x8000, ITEM_POKE_FLUTE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12

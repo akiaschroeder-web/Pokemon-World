@@ -18,7 +18,7 @@ Swsh_EventScript_8BCD75B::
 	end
 
 Swsh_EventScript_8BCD780::
-	setorcopyvar VAR_0x8000, 104
+	setorcopyvar VAR_0x8000, ITEM_BIG_MUSHROOM
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release

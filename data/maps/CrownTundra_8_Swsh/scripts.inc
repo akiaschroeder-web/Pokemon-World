@@ -31,7 +31,7 @@ Swsh_EventScript_88E5CA8::
 	setflag FLAG_SWSH_0904
 	setwildbattle SPECIES_GLASTRIER, 80, ITEM_NONE
 	dowildbattle
-	setorcopyvar VAR_0x8000, 284
+	setorcopyvar VAR_0x8000, ITEM_REINS_OF_UNITY
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	setflag FLAG_SWSH_15EB
@@ -43,7 +43,7 @@ Swsh_EventScript_88E5CD0::
 	setflag FLAG_SWSH_0904
 	setwildbattle SPECIES_SPECTRIER, 80, ITEM_NONE
 	dowildbattle
-	setorcopyvar VAR_0x8000, 284
+	setorcopyvar VAR_0x8000, ITEM_REINS_OF_UNITY
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	setflag FLAG_SWSH_15EB
@@ -367,7 +367,7 @@ Swsh_EventScript_88E9ABD::
 	loadword 0, Swsh_Text_88E9D2D
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 283
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0250

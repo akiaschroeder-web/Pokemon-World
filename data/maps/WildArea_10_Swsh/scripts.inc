@@ -386,61 +386,61 @@ Swsh_EventScript_882E937::
 	end
 
 Swsh_EventScript_882E97D::
-	setorcopyvar VAR_0x8000, 13
+	setorcopyvar VAR_0x8000, ITEM_POTION
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 22
+	setorcopyvar VAR_0x8000, ITEM_SUPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 21
+	setorcopyvar VAR_0x8000, ITEM_HYPER_POTION
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 24
+	setorcopyvar VAR_0x8000, ITEM_REVIVE
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
 	goto Swsh_EventScript_882E937
 
 Swsh_EventScript_882E9B3::
-	setorcopyvar VAR_0x8000, 4
+	setorcopyvar VAR_0x8000, ITEM_POKE_BALL
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
-	setorcopyvar VAR_0x8000, 3
+	setorcopyvar VAR_0x8000, ITEM_GREAT_BALL
 	setorcopyvar VAR_0x8001, 3
 	callstd 0
-	setorcopyvar VAR_0x8000, 2
+	setorcopyvar VAR_0x8000, ITEM_ULTRA_BALL
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_882E937
 
 Swsh_EventScript_882E9DD::
-	setorcopyvar VAR_0x8000, 68
+	setorcopyvar VAR_0x8000, ITEM_RARE_CANDY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_882E937
 
 Swsh_EventScript_882E9EF::
-	setorcopyvar VAR_0x8000, 109
+	setorcopyvar VAR_0x8000, ITEM_STAR_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, 110
+	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	goto Swsh_EventScript_882E937
 
 Swsh_EventScript_882EA0D::
-	setorcopyvar VAR_0x8000, 75
+	setorcopyvar VAR_0x8000, ITEM_X_ATTACK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 76
+	setorcopyvar VAR_0x8000, ITEM_X_DEFENSE
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 79
+	setorcopyvar VAR_0x8000, ITEM_X_SP_ATK
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 77
+	setorcopyvar VAR_0x8000, ITEM_X_SPEED
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
-	setorcopyvar VAR_0x8000, 78
+	setorcopyvar VAR_0x8000, ITEM_X_ACCURACY
 	setorcopyvar VAR_0x8001, 2
 	callstd 0
 	goto Swsh_EventScript_882E937
@@ -497,7 +497,7 @@ Swsh_EventScript_88F3BD5::
 	setflag FLAG_SWSH_TRAINER_519
 	loadword 0, Swsh_Text_88F3BFF
 	callstd 6
-	setorcopyvar VAR_0x8000, 267
+	setorcopyvar VAR_0x8000, ITEM_Z_POWER_RING
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release

@@ -54,7 +54,7 @@ Swsh_EventScript_8919A26::
 	fadescreen 0
 	loadword 0, Swsh_Text_891A0EE
 	callstd 6
-	setorcopyvar VAR_0x8000, 292
+	setorcopyvar VAR_0x8000, ITEM_TM_CALM_MIND
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_891A205

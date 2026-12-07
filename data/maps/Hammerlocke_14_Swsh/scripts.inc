@@ -24,7 +24,7 @@ Swsh_EventScript_8928A60::
 	loadword 0, Swsh_Text_8928A9D
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, 274
+	setorcopyvar VAR_0x8000, ITEM_NONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_8928DD5

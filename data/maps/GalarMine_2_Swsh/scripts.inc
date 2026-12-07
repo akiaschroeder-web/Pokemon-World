@@ -51,7 +51,7 @@ Swsh_EventScript_882F308::
 	faceplayer
 	checkflag FLAG_SWSH_0164
 	goto_if 1, Swsh_EventScript_882F327
-	setorcopyvar VAR_0x8000, 10
+	setorcopyvar VAR_0x8000, ITEM_TIMER_BALL
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	removeobject VAR_LAST_TALKED

@@ -223,7 +223,7 @@ Swsh_EventScript_816B9AF::
 	goto_if 1, Swsh_EventScript_816B9F0
 	additem ITEM_TM_SHOCK_WAVE, 1
 	loadword 0, Swsh_Text_8194D87
-	setorcopyvar VAR_0x8000, 322
+	setorcopyvar VAR_0x8000, ITEM_TM_SHOCK_WAVE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12
@@ -300,7 +300,7 @@ Swsh_EventScript_8C047F0::
 	goto_if 1, Swsh_EventScript_816B9F0
 	additem ITEM_TM_OVERHEAT, 1
 	loadword 0, Swsh_Text_89F88CD
-	setorcopyvar VAR_0x8000, 338
+	setorcopyvar VAR_0x8000, ITEM_TM_OVERHEAT
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12

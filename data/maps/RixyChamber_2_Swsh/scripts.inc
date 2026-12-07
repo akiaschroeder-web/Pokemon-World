@@ -4,7 +4,7 @@ RixyChamber_2_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_8947908::
-	setorcopyvar VAR_0x8000, 629
+	setorcopyvar VAR_0x8000, ITEM_ARMOR_FOSSIL
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	end

@@ -25,7 +25,7 @@ Swsh_EventScript_81613AD::
 	faceplayer
 	setflag FLAG_SWSH_02A5
 	removeobject 4
-	setorcopyvar VAR_0x8000, 356
+	setorcopyvar VAR_0x8000, ITEM_LIFT_KEY
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	compare_var_to_value VAR_RESULT, 0
