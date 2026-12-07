@@ -890,6 +890,28 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpKantoLater[] =
 
 #include "data/bw_debug_warps.h"   // sDebugMenu_Actions_WarpUnova (tools/pokemon_world/bw/heal.py)
 
+// Galar (Sword and Shield Ultimate Plus): its heal locations, named by the town they respawn in (the hack's
+// town maps are mostly named Postwick_<n>); the Isle of Armor and the islands as the hack calls them
+static const struct DebugMenuOption sDebugMenu_Actions_WarpGalar[] =
+{
+    { COMPOUND_STRING("Postwick"),      DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_1) },
+    { COMPOUND_STRING("Motostoke"),     DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_3) },
+    { COMPOUND_STRING("Route 4"),       DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_12) },
+    { COMPOUND_STRING("Turffield"),     DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_4) },
+    { COMPOUND_STRING("Hulbury"),       DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_5) },
+    { COMPOUND_STRING("Hammerlocke"),   DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_6) },
+    { COMPOUND_STRING("Stow-on-Side"),  DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_7) },
+    { COMPOUND_STRING("Ballonlea"),     DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_8) },
+    { COMPOUND_STRING("Circhester"),    DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_9) },
+    { COMPOUND_STRING("Spikemuth"),     DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_11) },
+    { COMPOUND_STRING("Route 8 Cave"),  DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_15) },
+    { COMPOUND_STRING("Isle of Armor"), DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_14) },
+    { COMPOUND_STRING("Five Island"),   DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_18) },
+    { COMPOUND_STRING("Six Island"),    DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_20) },
+    { COMPOUND_STRING("Seven Island"),  DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_SWSH_19) },
+    { NULL }
+};
+
 static const struct DebugMenuOption sDebugMenu_Actions_WarpRegion[] =
 {
     { COMPOUND_STRING("Kanto…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpKanto },
@@ -898,6 +920,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpRegion[] =
     { COMPOUND_STRING("Hoenn…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpHoenn },
     { COMPOUND_STRING("Sinnoh…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpSinnoh },
     { COMPOUND_STRING("Unova…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpUnova },
+    { COMPOUND_STRING("Galar…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpGalar },
     { NULL }
 };
 

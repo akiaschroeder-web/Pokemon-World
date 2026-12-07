@@ -13,7 +13,8 @@ Each track in TRACKS becomes a song id, MUS_STREAM_<name>. What that song is dep
 
 Writes (all generated, rewritten on every run):
   platform/web/music/<file>.m4a              the tracks (AAC; the web build copies them to the site)
-  platform/web/music/streamed.json           [{name, file, rate, samples, loopStart}], in song order
+  platform/web/music/<file>_intro.m4a        their first INTRO_SECONDS
+  platform/web/music/streamed.json           [{name, file, intro, rate, samples, loopStart}], in song order
   include/constants/songs_streamed.h         MUS_STREAM_* ids, after Galar's (songs.h includes it)
   sound/song_table_streamed.inc              their song table entries (song_table.inc includes it last)
   sound/songs/mus_stream.s                   the silent songs (web build)
@@ -26,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 MUSIC_DIR = "platform/web/music"
 AAC_BITRATE = "96k"
+INTRO_SECONDS = 10   # each track's opening as its own small file: the page keeps them all at hand, so music
+                     # starts with the battle while the whole track loads
 
 # (name, the end of the BRSTM's file name (letters and digits only, lower case), GBA stand-in, what it is)
 TRACKS = [
@@ -153,11 +156,17 @@ def convert(found):
         if loop is None:
             print(f"  {name}: the BRSTM doesn't loop; looping from the start")
             loop = 0
+        intro = name.lower() + "_intro.m4a"
+        intro_out = os.path.join(ROOT, MUSIC_DIR, intro)
         if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
             os.makedirs(os.path.dirname(out), exist_ok=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-c:a", "aac", "-b:a", AAC_BITRATE, out],
                            check=True)
-        manifest.append({"name": name, "file": file, "rate": rate, "samples": total, "loopStart": loop})
+        if not os.path.exists(intro_out) or os.path.getmtime(intro_out) < os.path.getmtime(src):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-t", str(INTRO_SECONDS), "-c:a", "aac",
+                            "-b:a", AAC_BITRATE, intro_out], check=True)
+        manifest.append({"name": name, "file": file, "intro": intro, "rate": rate, "samples": total,
+                         "loopStart": loop})
         print(f"  {name}: {loop / rate:6.2f}s - {total / rate:6.2f}s  <- {os.path.basename(src)}")
     return manifest
 
