@@ -4,6 +4,7 @@
 #include "quickstart.h"
 #include "title_screen.h"
 #include "sinnoh_title.h"
+#include "pw_title.h"
 #include "sprite.h"
 #include "gba/m4a_internal.h"
 #include "clear_save_data_menu.h"
@@ -571,8 +572,9 @@ void CB2_InitTitleScreen(void)
     }
     else
     {
-        // Proyecto Sinnoh: pantalla de título de Platino
-        CB2_InitSinnohTitleScreen();
+        // Pokémon World: our own title screen (src/pw_title.c); before it, Platinum's
+        // (src/sinnoh_title.c, CB2_InitSinnohTitleScreen)
+        CB2_InitPwTitleScreen();
         return;
     }
     switch (gMain.state)
