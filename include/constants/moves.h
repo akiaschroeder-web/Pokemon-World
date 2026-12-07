@@ -907,7 +907,29 @@ enum __attribute__((packed)) Move
 
     // Add any custom moves here, not further down!
 
-    MOVES_COUNT = MOVES_COUNT_GEN9,
+    // Pokémon World: XD's Shadow moves (only Shadow Pokémon have them; src/shadow_pokemon.c)
+    MOVE_SHADOW_BLITZ = MOVES_COUNT_GEN9,
+    MOVE_SHADOW_WAVE,
+    MOVE_SHADOW_RUSH,
+    MOVE_SHADOW_RAVE,
+    MOVE_SHADOW_BREAK,
+    MOVE_SHADOW_STORM,
+    MOVE_SHADOW_END,
+    MOVE_SHADOW_FIRE,
+    MOVE_SHADOW_CHILL,
+    MOVE_SHADOW_BOLT,
+    MOVE_SHADOW_BLAST,
+    MOVE_SHADOW_MIST,
+    MOVE_SHADOW_HOLD,
+    MOVE_SHADOW_SHED,
+    MOVE_SHADOW_PANIC,
+    MOVE_SHADOW_SKY,
+    MOVE_SHADOW_HALF,
+    MOVE_SHADOW_DOWN,
+    FIRST_SHADOW_MOVE = MOVE_SHADOW_BLITZ,
+    LAST_SHADOW_MOVE = MOVE_SHADOW_DOWN,
+
+    MOVES_COUNT,
 
     // Z Moves
     FIRST_Z_MOVE = MOVES_COUNT,

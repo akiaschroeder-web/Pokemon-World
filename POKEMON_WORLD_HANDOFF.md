@@ -172,6 +172,14 @@ sprite chosen at setup.
   misreads (`SEQ_BGM_H_01`, `SEQ_BGM_D_06`). Note: the map group count is at its limit (128).
 - BW zone ids, area/texture sets and formats: see the converter's comments.
 
+## Shadow Pokémon (XD's rules; in progress)
+- Data: `tools/pokemon_world/shadow/xd_shadow_pokemon.csv` (XD's 83 Shadow Pokémon: level, heart gauge size, moves, and what each Shadow move becomes on purification) -> `make_shadow_data.py` -> `include/constants/shadow_pokemon.h` (`SHADOW_XD_*` Shadow IDs) and `src/data/shadow_pokemon.h` (`gShadowPokemonInfo`).
+- A Pokémon is a Shadow Pokémon while its `isShadow` bit is set (`MON_DATA_IS_SHADOW`). The player's ones are kept by Shadow ID in the save's Shadow sector (`SECTOR_ID_SHADOW`, the 35th; `gShadowSaveData`: personality, heart gauge left, snagged/purified/Reverse Mode/seen flags), written with every full save. The flash is 0x23000 now; older saves (0x22000) load with no Shadow data.
+- Trainers: `Shadow: XD Teddiursa` in a .party file (trainerproc) makes that Pokémon the Shadow Pokémon (XD's moves unless the party lists moves).
+- Moves: XD's 18 Shadow moves are `MOVE_SHADOW_BLITZ`..`MOVE_SHADOW_DOWN` (`FIRST_SHADOW_MOVE`/`LAST_SHADOW_MOVE`), ???-type.
+- Debug menu: `Shadow Pokémon…` gives a Shadow Pokémon (gauge full) or starts a trainer battle against Shadow Pokémon from XD's table with your own party.
+- Still to do: Shadow-move effectiveness and their special effects (Shadow End recoil, Shed, Sky, Half), Reverse Mode, Call, snagging (Snag Machine/Ball), the heart gauge opening and its limits (no level-up, evolving, move changes...), purification, the Purify Chamber and Shadow Lugia, then the Shadow look.
+
 ## Known gaps / not yet played (Johto stages 1–7)
 - ~~Wild battles turning into doubles~~ (fixed): a web-only compiler problem. Expansion's `if_comptime` (`include/metaprogram.h`) relies on a GCC trick that clang (Emscripten) folds the other way, so in the browser every `RandomPercentage()` was a coin flip (the 0% double-battle chance gave doubles half the time; battle effect chances too). It now has a clang version. The GBA build (GCC) was never affected.
 - ~~The GS Ball can't be thrown~~ (fixed): it's a Poké Ball again, as in Heart & Soul (`BALL_GS`, a sure catch, Heart & Soul's ball sprite), in the Poké Balls pocket and still Kurt's Celebi item (can't be sold or tossed). A follower caught in it comes out of an ordinary Poké Ball (no overworld GS Ball sprite).

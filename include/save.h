@@ -31,7 +31,11 @@
 #define SECTOR_ID_HOF_2              31
 #define SECTOR_ID_TRAINER_HILL       32
 #define SECTOR_ID_RECORDED_BATTLE    33
-#define SECTORS_COUNT                34
+// Pokémon World: Shadow Pokémon's heart gauges and state (include/shadow_pokemon.h), written with
+// every full save and read with it. The web/PC versions keep the whole save file at once, so it
+// doesn't need a copy in each save slot. A save from before it has none: no Shadow data yet.
+#define SECTOR_ID_SHADOW             34
+#define SECTORS_COUNT                35
 
 #define NUM_HOF_SECTORS 2
 

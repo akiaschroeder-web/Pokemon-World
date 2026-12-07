@@ -348,6 +348,8 @@ static void DebugAction_Give_MaxMoney(u8 taskId);
 static void DebugAction_Give_MaxCoins(u8 taskId);
 static void DebugAction_Give_MaxBattlePoints(u8 taskId);
 static void DebugAction_Give_DayCareEgg(u8 taskId);
+static void DebugAction_Shadow_Give(u8 taskId, const void *shadowId);
+static void DebugAction_Shadow_Battle(u8 taskId, const void *shadowIds);
 
 static void DebugAction_Sound_SE(u8 taskId);
 static void DebugAction_Sound_SE_SelectId(u8 taskId);
@@ -443,6 +445,7 @@ static const struct DebugSelection sTrainer2Selection;
 static const struct DebugSelection sPartnerSelection;
 
 #include "data/map_group_count.h"
+#include "shadow_pokemon.h"
 
 // Text
 // General
@@ -924,6 +927,23 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpRegion[] =
     { NULL }
 };
 
+// Pokémon World: Shadow Pokémon (include/shadow_pokemon.h), for testing until Orre has them
+#define DEBUG_SHADOW_ID(id) ((const void *)(uintptr_t)(id))
+static const u16 sDebugShadowBattleEarly[] = {SHADOW_XD_TEDDIURSA, SHADOW_XD_SPHEAL, SHADOW_XD_MAKUHITA, SHADOW_NONE};
+static const u16 sDebugShadowBattleLugia[] = {SHADOW_XD_LUGIA, SHADOW_NONE};
+static const u16 sDebugShadowBattleBirds[] = {SHADOW_XD_ZAPDOS, SHADOW_XD_MOLTRES, SHADOW_XD_ARTICUNO, SHADOW_NONE};
+
+static const struct DebugMenuOption sDebugMenu_Actions_Shadow[] =
+{
+    { COMPOUND_STRING("Give Shadow Teddiursa"), DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_TEDDIURSA) },
+    { COMPOUND_STRING("Give Shadow Makuhita"),  DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_MAKUHITA) },
+    { COMPOUND_STRING("Give Shadow Lugia"),     DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_LUGIA) },
+    { COMPOUND_STRING("Battle: Teddiursa+2"),   DebugAction_Shadow_Battle, sDebugShadowBattleEarly },
+    { COMPOUND_STRING("Battle: the birds"),     DebugAction_Shadow_Battle, sDebugShadowBattleBirds },
+    { COMPOUND_STRING("Battle: Shadow Lugia"),  DebugAction_Shadow_Battle, sDebugShadowBattleLugia },
+    { NULL }
+};
+
 static const struct DebugMenuOption sDebugMenu_Actions_Main[] =
 {
     { COMPOUND_STRING("Warp to town…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpRegion, },
@@ -931,6 +951,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Main[] =
     { COMPOUND_STRING("PC/Bag…"),       DebugAction_OpenSubMenu, sDebugMenu_Actions_PCBag, },
     { COMPOUND_STRING("Party…"),        DebugAction_OpenSubMenu, sDebugMenu_Actions_Party, },
     { COMPOUND_STRING("Give X…"),       DebugAction_OpenSubMenu, sDebugMenu_Actions_Give, },
+    { COMPOUND_STRING("Shadow Pokémon…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_Shadow, },
     { COMPOUND_STRING("Player…"),       DebugAction_OpenSubMenu, sDebugMenu_Actions_Player, },
     { COMPOUND_STRING("Scripts…"),      DebugAction_OpenSubMenu, sDebugMenu_Actions_Scripts, },
     { COMPOUND_STRING("Trainers…"),     DebugAction_OpenSubMenuTrainers, sDebugMenu_Actions_Trainers, },
@@ -5061,6 +5082,43 @@ static void DebugAction_Party_BattleSingle(u8 taskId)
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     if (sDebugTrainers[DIFFICULTY_NORMAL][DEBUG_TRAINER_AI].battleType == TRAINER_BATTLE_TYPE_DOUBLES)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    gDebugAIFlags = sDebugTrainers[DIFFICULTY_NORMAL][DEBUG_TRAINER_AI].aiFlags;
+    gIsDebugBattle = TRUE;
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
+    CalculateEnemyPartyCount();
+    BattleSetup_StartTrainerBattle_Debug();
+    Debug_DestroyMenu_Full(taskId);
+}
+
+// Pokémon World: a Shadow Pokémon from XD's table, given to the player (heart gauge full)
+static void DebugAction_Shadow_Give(u8 taskId, const void *shadowId)
+{
+    struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
+    u32 id = (uintptr_t)shadowId;
+
+    CreateShadowMon(mon, id, OTID_STRUCT_PLAYER_ID);
+    RegisterPlayerShadowMon(mon, id);
+    GiveCapturedMonToPlayer(mon);
+    Free(mon);
+    PlaySE(SE_SELECT);
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+// Pokémon World: a trainer battle with the player's own party against Shadow Pokémon from XD's table
+static void DebugAction_Shadow_Battle(u8 taskId, const void *shadowIds)
+{
+    const u16 *ids = shadowIds;
+    u32 i;
+
+    ZeroEnemyPartyMons();
+    ClearBattleShadowIds();
+    for (i = 0; i < PARTY_SIZE && ids[i] != SHADOW_NONE; i++)
+    {
+        CreateShadowMon(&gParties[B_TRAINER_OPPONENT_A][i], ids[i], OTID_STRUCT_RANDOM_NO_SHINY);
+        SetBattleShadowId(GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_PERSONALITY), ids[i]);
+    }
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     gDebugAIFlags = sDebugTrainers[DIFFICULTY_NORMAL][DEBUG_TRAINER_AI].aiFlags;
     gIsDebugBattle = TRUE;
     gBattleEnvironment = BattleSetup_GetEnvironmentId();

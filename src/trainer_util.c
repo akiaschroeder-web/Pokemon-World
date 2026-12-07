@@ -5,6 +5,7 @@
 #include "random.h"
 #include "string_util.h"
 #include "trainer_util.h"
+#include "shadow_pokemon.h"
 #include "text.h"
 
 #include "constants/battle_ai.h"
@@ -218,6 +219,13 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
     {
         data = TYPE_MYSTERY;
         SetMonData(mon, MON_DATA_TERA_TYPE, &data);
+    }
+
+    // Pokémon World: a Shadow Pokémon (XD's moves for it unless the party gives some)
+    if (trainerMon->shadowId != SHADOW_NONE)
+    {
+        MakeMonShadow(mon, trainerMon->shadowId, trainerMon->moves[0] != MOVE_NONE);
+        SetBattleShadowId(GetMonData(mon, MON_DATA_PERSONALITY), trainerMon->shadowId);
     }
 
     CalculateMonStats(mon);

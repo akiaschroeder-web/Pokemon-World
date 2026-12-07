@@ -1,0 +1,87 @@
+# Pokémon XD: Gale of Darkness's Shadow Pokémon, in XD's order (almarsguides.com's lists).
+# moves: the four move slots; "Shadow X (Y)" is a Shadow move that becomes Y on purification.
+# heart: the heart gauge's size (XD's purification counter).
+num,species,level,heart,moves
+1,Teddiursa,11,3000,Shadow Blitz (Return); Shadow Mist (Refresh); Lick; Metal Claw
+2,Vulpix,18,2000,Shadow Wave (Heat Wave); Shadow Hold (Charm); Ember; Dig
+3,Spheal,17,1500,Shadow Wave (Aurora Beam); Shadow Mist (Charm); Water Gun; Mud-Slap
+4,Baltoy,17,1500,Shadow Blitz (Rock Tomb); Shadow Mist (Refresh); Mud-Slap; Psybeam
+5,Mareep,17,1500,Shadow Blitz (Body Slam); Shadow Shed (Heal Bell); ThunderShock; Thunder Wave
+6,Gulpin,17,1500,Shadow Blitz (Shock Wave); Shadow Hold (Sing); Sludge; Toxic
+7,Seedot,17,1500,Shadow Wave (Giga Drain); Shadow Hold (Refresh); Bullet Seed; Secret Power
+8,Spinarak,14,1500,Shadow Blitz (Dig); Shadow Mist (Refresh); Signal Beam; Night Shade
+9,Numel,14,1500,Shadow Blitz (Take Down); Shadow Shed (Charm); Dig; Ember
+10,Carvanha,15,1700,Shadow Blitz (Water Pulse); Shadow Hold (Refresh); Scary Face; Bite
+11,Roselia,22,3000,Shadow Wave (Magical Leaf); Shadow Shed (Sweet Kiss); Grass Whistle; Leech Seed
+12,Delcatty,18,2500,Shadow Rush (Secret Power); Shadow Wave (Sweet Kiss); Attract; Shock Wave
+13,Nosepass,26,4000,Shadow Wave (Thunderbolt); Shadow Mist (Helping Hand); Thunder Wave; Rock Slide
+14,Houndour,17,1500,Shadow Blitz (Faint Attack); Shadow Shed (Charm); Ember; Roar
+15,Makuhita,18,2000,Shadow Blitz (Brick Break); Shadow Shed (Refresh); Arm Thrust; Rock Tomb
+16,Duskull,19,2200,Shadow Wave (Shadow Ball); Shadow Hold (Helping Hand); Astonish; Confuse Ray
+17,Ralts,20,2200,Shadow Wave (Shock Wave); Shadow Hold (Sing); Reflect; Confusion
+18,Mawile,22,2500,Shadow Rush (False Swipe); Shadow Wave (Sing); Vice Grip; Iron Defense
+19,Snorunt,20,2500,Shadow Wave (Water Pulse); Shadow Shed (Sing); Bite; Icy Wind
+20,Pineco,20,2500,Shadow Blitz (Pin Missile); Shadow Shed (Refresh); Spikes; Counter
+21,Swinub,22,2500,Shadow Blitz (Ancient Power); Shadow Wave (Charm); Mist; Mud Shot
+22,Natu,22,2500,Shadow Blitz (Future Sight); Shadow Shed (Baton Pass); Night Shade; Aerial Ace
+23,Shroomish,15,1800,Shadow Blitz (False Swipe); Shadow Mist (Refresh); Mega Drain; Stun Spore
+24,Meowth,22,3500,Shadow Rush (Slash); Shadow Hold (Sing); Pay Day; Bite
+25,Spearow,22,4500,Shadow Blitz (False Swipe); Shadow Panic (Baton Pass); Leer; Aerial Ace
+26,Grimer,23,3000,Shadow Blitz (Sludge Bomb); Shadow Hold (Helping Hand); Shadow Punch; Minimize
+27,Seel,23,3500,Shadow Wave (Surf); Shadow Mist (Helping Hand); Safeguard; Ice Beam
+28,Lunatone,25,5000,Shadow Wave (Psychic); Shadow Shed (Baton Pass); Shadow Sky (Rain Dance); Rock Tomb
+29,Voltorb,19,2500,Shadow Rush (Mirror Coat); Shadow Panic (Refresh); Spark; Swift
+30,Zangoose,28,5000,Shadow Rush (Brick Break); Shadow Mist (Refresh); Counter; Crush Claw
+31,Growlithe,28,4000,Shadow Blitz (Flamethrower); Shadow Wave (Charm); Bite; Take Down
+32,Paras,28,4000,Shadow Blitz (Spore); Shadow Shed (Refresh); Slash; False Swipe
+33,Shellder,29,4000,Shadow Blitz (Take Down); Shadow Shed (Refresh); Surf; Aurora Beam
+34,Beedrill,30,4500,Shadow Blitz (Sludge Bomb); Shadow Hold (Baton Pass); Twineedle; Swords Dance
+35,Pidgeotto,30,4000,Shadow Blitz (Wing Attack); Shadow Panic (Refresh); Steel Wing; Feather Dance
+36,Butterfree,30,4000,Shadow Rush (Psychic); Shadow Mist (Morning Sun); Sleep Powder; Aerial Ace
+37,Tangela,30,4000,Shadow Rave (SolarBeam); Shadow Hold (Morning Sun); Sunny Day; Ingrain
+38,Raticate,34,6000,Shadow Rush (Super Fang); Shadow Down (Refresh); Scary Face; Hyper Fang
+39,Venomoth,32,4000,Shadow Rush (Silver Wind); Shadow Mist (Refresh); Substitute; Psychic
+40,Weepinbell,32,4000,Shadow Rave (Magical Leaf); Shadow Hold (Morning Sun); Sludge Bomb; Sweet Scent
+41,Arbok,33,5000,Shadow Rush (Sludge Bomb); Shadow Half (Refresh); Glare; Bite
+42,Primeape,34,6000,Shadow Rush (Cross Chop); Shadow Storm (Helping Hand); Focus Energy; Reversal
+43,Hypno,34,5500,Shadow Storm (Psychic); Shadow Down (Baton Pass); Meditate; Shadow Ball
+44,Golduck,33,6500,Shadow Rave (Waterfall); Shadow Mist (Charm); Psych Up; Brick Break
+45,Sableye,33,7000,Shadow Blitz (Shadow Ball); Shadow Hold (Helping Hand); Faint Attack; Recover
+46,Magneton,30,4500,Shadow Rave (Double-Edge); Shadow Hold (Refresh); Shadow Sky (Rain Dance); Thunder
+47,Dodrio,34,8000,Shadow Blitz (Drill Peck); Shadow Shed (Baton Pass); Agility; Tri Attack
+48,Farfetch'd,36,5500,Shadow Break (Slash); Shadow Sky (Baton Pass); Shadow Panic (Swords Dance); Aerial Ace
+49,Altaria,36,6500,Shadow Break (DragonBreath); Shadow Mist (Heal Bell); Shadow Rave (SolarBeam); Aerial Ace
+50,Kangaskhan,35,6000,Shadow Rush (Earthquake); Shadow Mist (Sing); Tail Whip; Dizzy Punch
+51,Banette,37,7000,Shadow Rush (Faint Attack); Shadow Hold (Helping Hand); Shadow Ball; Curse
+52,Magmar,36,7000,Shadow Rave (Fire Blast); Shadow Rush (Follow Me); Shadow Shed (Cross Chop); ThunderPunch
+53,Pinsir,35,7000,Shadow Break (Guillotine); Shadow Shed (Helping Hand); False Swipe; Submission
+54,Magcargo,38,5500,Shadow Rave (Heat Wave); Shadow Shed (Refresh); Earthquake; Flamethrower
+55,Rapidash,40,6000,Shadow Rave (SolarBeam); Shadow Down (Baton Pass); Shadow Sky (Sunny Day); Flamethrower
+56,Hitmonchan,38,6000,Shadow Rush (Mega Punch); Shadow Down (Helping Hand); Mind Reader; Sky Uppercut
+57,Hitmonlee,38,7000,Shadow Rush (Hi Jump Kick); Shadow Down (Refresh); Shadow Half (Mind Reader); Mega Kick
+58,Lickitung,38,5000,Shadow Rush (Double-Edge); Shadow Panic (Helping Hand); Defense Curl; Rollout
+59,Scyther,40,8000,Shadow Rush (Razor Wind); Shadow Mist (Morning Sun); Silver Wind; Slash
+60,Chansey,39,4000,Shadow Rave (Thunderbolt); Shadow Hold (Sweet Kiss); Softboiled; Skill Swap
+61,Solrock,41,7500,Shadow Rave (Psychic); Shadow Panic (Baton Pass); Shadow Sky (Sunny Day); Cosmic Power
+62,Starmie,41,7500,Shadow Storm (Waterfall); Shadow Break (Refresh); Shadow Mist (Ice Beam); Recover
+63,Electabuzz,43,7000,Shadow Break (Cross Chop); Shadow Mist (Follow Me); Shadow Half (Thunder Wave); Thunderbolt
+64,Swellow,43,7000,Shadow Break (Sky Attack); Shadow Sky (Baton Pass); Shadow Half (Agility); Facade
+65,Snorlax,43,9000,Shadow End (Fissure); Shadow Shed (Refresh); Curse; Body Slam
+66,Poliwrath,42,7500,Shadow Storm (Hydro Pump); Shadow Rush (Helping Hand); Shadow Sky (Rain Dance); Brick Break
+67,Mr. Mime,42,6500,Shadow Storm (Psychic); Shadow Shed (Follow Me); Encore; ThunderPunch
+68,Dugtrio,40,5000,Shadow Break (Earthquake); Shadow Shed (Charm); Shadow Sky (Sandstorm); Tri Attack
+69,Manectric,44,7000,Shadow End (Thunder); Shadow Mist (Refresh); Shadow Sky (Rain Dance); Bite
+70,Salamence,50,9000,Shadow Rush (Dragon Claw); Shadow Hold (Refresh); Dragon Dance; Aerial Ace
+71,Marowak,44,6500,Shadow End (Earthquake); Shadow Panic (Sing); Swords Dance; Rock Slide
+72,Lapras,44,6000,Shadow Storm (Hydro Pump); Shadow Shed (Heal Bell); Shadow Sky (Rain Dance); Blizzard
+73,Lugia,50,12000,Shadow Blast (Psycho Boost); Shadow Shed (FeatherDance); Shadow Down (Earthquake); Hydro Pump
+74,Zapdos,50,10000,Shadow Bolt (Extrasensory); Shadow Shed (Baton Pass); Shadow Sky (Metal Sound); Thunderbolt
+75,Moltres,50,10000,Shadow Fire (Extrasensory); Shadow Shed (Morning Sun); Shadow Hold (Will-O-Wisp); Flamethrower
+76,Articuno,50,10000,Shadow Chill (Extrasensory); Shadow Shed (Heal Bell); Shadow Sky (Haze); Ice Beam
+77,Tauros,46,9000,Shadow Rush (Earthquake); Shadow Hold (Refresh); Shadow Shed (Tail Whip); Body Slam
+78,Rhydon,46,7000,Shadow End (Megahorn); Shadow Down (Helping Hand); Shadow Panic (Scary Face); Earthquake
+79,Exeggutor,46,9000,Shadow Storm (Psychic); Shadow Shed (Refresh); Shadow Hold (Hypnosis); AncientPower
+80,Dragonite,55,9000,Shadow Rush (Hyper Beam); Shadow Down (Heal Bell); Shadow Shed (Dragon Dance); Earthquake
+81,Togepi,30,4500,Shadow Rave (AncientPower); Shadow Shed (Helping Hand); Tri Attack; Follow Me
+82,Poochyena,10,2500,Shadow Blitz (Dig); Shadow Hold (Heal Bell); Poison Fang; Howl
+83,Ledyba,10,2500,Shadow Blitz (Psybeam); Shadow Shed (Refresh); Aerial Ace; Supersonic

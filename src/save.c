@@ -12,6 +12,7 @@
 #include "trainer_hill.h"
 #include "link.h"
 #include "constants/game_stat.h"
+#include "shadow_pokemon.h"
 
 static u16 CalculateChecksum(void *, u16);
 static bool8 ReadFlashSector(u8, struct SaveSector *);
@@ -711,6 +712,12 @@ static void UpdateSaveAddresses(void)
     }
 }
 
+// Pokémon World: Shadow Pokémon's data (include/shadow_pokemon.h), its own sector
+static void WriteShadowSector(void)
+{
+    HandleWriteSectorNBytes(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData));
+}
+
 u8 HandleSavingData(u8 saveType)
 {
     u8 i;
@@ -733,6 +740,7 @@ u8 HandleSavingData(u8 saveType)
         // Write the full save slot first
         CopyPartyAndObjectsToSave();
         WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        WriteShadowSector();
 
         // Save the Hall of Fame
         if (gHoFSaveBuffer != NULL)
@@ -746,6 +754,7 @@ u8 HandleSavingData(u8 saveType)
     default:
         CopyPartyAndObjectsToSave();
         WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        WriteShadowSector();
         break;
     case SAVE_LINK:
     case SAVE_EREADER: // Dummied, now duplicate of SAVE_LINK
@@ -765,6 +774,7 @@ u8 HandleSavingData(u8 saveType)
         // Overwrite save slot
         CopyPartyAndObjectsToSave();
         WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        WriteShadowSector();
         break;
     }
     gTrainerHillVBlankCounter = backupVar;
@@ -894,6 +904,7 @@ u8 LoadGameSave(u8 saveType)
     default:
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
         CopyPartyAndObjectsFromSave();
+        ShadowSaveData_Loaded(TryLoadSaveSector(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData)) == SAVE_STATUS_OK);
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;
         break;
