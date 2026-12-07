@@ -1,8 +1,13 @@
 // Pokémon World: Shadow Pokémon, with Pokémon XD's rules. See include/shadow_pokemon.h.
 #include "global.h"
+#include "battle.h"
+#include "battle_controllers.h"
+#include "item.h"
+#include "malloc.h"
 #include "pokemon.h"
 #include "random.h"
 #include "shadow_pokemon.h"
+#include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
 
@@ -18,10 +23,45 @@ void ClearShadowSaveData(void)
     gShadowSaveData.magic = SHADOW_SAVE_MAGIC;
 }
 
+// "SHD2": the layout before Exp. was banked (no bankedExp, room for 320)
+#define SHADOW_SAVE_MAGIC_2 0x53484432
+struct ShadowStateV2 { u32 personality; u16 heart; u16 heartMax; u8 flags; u8 steps; u16 preset; };
+
+static void ConvertShadowSaveDataV2(void)
+{
+    const struct ShadowStateV2 *old;
+    void *copy = Alloc(sizeof(gShadowSaveData));
+    u32 i, n = 0;
+
+    if (copy == NULL)
+    {
+        ClearShadowSaveData();
+        return;
+    }
+    memcpy(copy, &gShadowSaveData, sizeof(gShadowSaveData));
+    old = (const struct ShadowStateV2 *)((const u8 *)copy + sizeof(u32));
+    ClearShadowSaveData();
+    for (i = 0; i < 320 && (i + 1) * sizeof(*old) + sizeof(u32) <= sizeof(gShadowSaveData) && n < SHADOW_STATE_COUNT; i++)
+    {
+        if (!(old[i].flags & SHADOW_FLAG_USED))
+            continue;
+        gShadowSaveData.mons[n].personality = old[i].personality;
+        gShadowSaveData.mons[n].heart = old[i].heart;
+        gShadowSaveData.mons[n].heartMax = old[i].heartMax;
+        gShadowSaveData.mons[n].flags = old[i].flags;
+        gShadowSaveData.mons[n].steps = old[i].steps;
+        gShadowSaveData.mons[n].preset = old[i].preset;
+        n++;
+    }
+    Free(copy);
+}
+
 void ShadowSaveData_Loaded(bool32 ok)
 {
-    // a save from before Shadow Pokémon (no Shadow sector), or an older layout of it: nothing to keep
-    if (!ok || gShadowSaveData.magic != SHADOW_SAVE_MAGIC)
+    // a save from before Shadow Pokémon (no Shadow sector), or an older layout of it
+    if (ok && gShadowSaveData.magic == SHADOW_SAVE_MAGIC_2)
+        ConvertShadowSaveDataV2();
+    else if (!ok || gShadowSaveData.magic != SHADOW_SAVE_MAGIC)
         ClearShadowSaveData();
 }
 
@@ -157,6 +197,7 @@ bool32 RegisterPlayerShadowMon(struct Pokemon *mon, u32 heartMax, u32 preset)
     state->flags = SHADOW_FLAG_USED;
     state->steps = 0;
     state->preset = preset;
+    state->bankedExp = 0;
     return TRUE;
 }
 
@@ -249,4 +290,118 @@ u32 GetShadowHeartBars(const struct ShadowState *state)
     if (state->heart >= state->heartMax)
         return 5;
     return (state->heart * 5 + state->heartMax - 1) / state->heartMax;   // a bar is a fifth; a bar partly left counts
+}
+
+u32 GetMonShadowHeart(struct Pokemon *mon, u32 *heartMax)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+
+    if (state == NULL || state->heartMax == 0)
+    {
+        *heartMax = 1;
+        return 1;
+    }
+    *heartMax = state->heartMax;
+    return min(state->heart, state->heartMax);
+}
+
+bool32 IsMonHeartReadyToOpen(struct Pokemon *mon)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+
+    return state != NULL && state->heartMax != 0 && state->heart == 0;
+}
+
+// --- Exp. and purification
+
+void BankShadowMonExp(struct Pokemon *mon, u32 exp)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+
+    if (state != NULL)
+        state->bankedExp = min((u64)state->bankedExp + exp, 0x7FFFFFFF);
+}
+
+// A generic Shadow Pokémon's Shadow moves become the newest moves it would know by now
+static u32 GetLevelUpMoveNotKnown(struct Pokemon *mon, const u16 *taken, u32 nTaken)
+{
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(GetMonData(mon, MON_DATA_SPECIES));
+    u32 level = GetMonData(mon, MON_DATA_LEVEL), i, j, best = MOVE_NONE;
+
+    for (i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        bool32 known = FALSE;
+        if (learnset[i].level > level)
+            break;
+        for (j = 0; j < MAX_MON_MOVES; j++)
+            known |= GetMonData(mon, MON_DATA_MOVE1 + j) == learnset[i].move;
+        for (j = 0; j < nTaken; j++)
+            known |= taken[j] == learnset[i].move;
+        if (!known)
+            best = learnset[i].move;   // (the latest one learnt wins)
+    }
+    return best;
+}
+
+void PurifyShadowMon(struct Pokemon *mon)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+    u32 isShadow = FALSE, preset = state != NULL ? state->preset : SHADOW_GENERIC, i, nTaken = 0;
+    u16 taken[MAX_MON_MOVES];
+    bool32 isXD = preset != SHADOW_GENERIC && preset != SHADOW_NONE && preset < SHADOW_POKEMON_COUNT;
+
+    if (!IsMonShadow(mon))
+        return;
+
+    // its moves
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u32 move = GetMonData(mon, MON_DATA_MOVE1 + i), newMove;
+        if (!IsShadowMove(move))
+            continue;
+        newMove = isXD ? gShadowPokemonInfo[preset].purifiedMoves[i] : MOVE_NONE;
+        if (newMove == MOVE_NONE || IsShadowMove(newMove))
+            newMove = GetLevelUpMoveNotKnown(mon, taken, nTaken);
+        taken[nTaken++] = newMove;
+        SetMonMoveSlot(mon, newMove, i);
+    }
+    SetMonData(mon, MON_DATA_IS_SHADOW, &isShadow);
+
+    // the Exp. it earned meanwhile, all at once
+    if (state != NULL)
+    {
+        u32 species = GetMonData(mon, MON_DATA_SPECIES);
+        u32 exp = GetMonData(mon, MON_DATA_EXP);
+        u32 maxExp = gExperienceTables[gSpeciesInfo[species].growthRate][MAX_LEVEL];
+
+        exp = min((u64)exp + state->bankedExp, maxExp);
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+        memset(state, 0, sizeof(*state));   // its entry is free again
+    }
+}
+
+// --- snagging
+
+u32 GetSnagTargetBattler(void)
+{
+    u32 position;
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return MAX_BATTLERS_COUNT;
+    for (position = B_POSITION_OPPONENT_LEFT; position < MAX_POSITION_COUNT; position += 2)
+    {
+        u32 battler = GetBattlerAtPosition(position);
+        if (battler < gBattlersCount && IsBattlerAlive(battler) && IsMonShadow(GetBattlerMon(battler)))
+            return battler;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
+bool32 CanSnagInBattle(void)
+{
+    return (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
+        && CheckBagHasItem(ITEM_SNAG_ARM, 1)
+        && GetSnagTargetBattler() != MAX_BATTLERS_COUNT;
 }

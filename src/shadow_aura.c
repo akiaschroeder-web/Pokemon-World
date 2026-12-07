@@ -8,6 +8,7 @@
 #include "battle_anim.h"
 #include "event_object_movement.h"
 #include "main.h"
+#include "palette.h"
 #include "random.h"
 #include "shadow_pokemon.h"
 #include "sprite.h"
@@ -16,6 +17,18 @@
 
 #define TAG_SHADOW_AURA       0x5A0D
 #define TAG_SHADOW_AURA_SMALL 0x5A0E
+#define TAG_SHADOW_AURA_REVERSE 0x5A0F   // (palettes only)
+#define TAG_SHADOW_AURA_READY   0x5A10
+
+// Their colours tell its state: dark purple, a violent pinkish red in Reverse Mode, and fading between
+// the purple and white when the door to its heart is ready to open (its gauge is empty)
+enum AuraMode
+{
+    AURA_NORMAL,
+    AURA_REVERSE,
+    AURA_READY,
+    AURA_MODE_COUNT,
+};
 
 #define AURA_MAX_WISPS    30   // sprites at once, per Pokémon (one new one a frame up to this); each is a
                                // cluster of three or four wisps
@@ -131,8 +144,22 @@ static const u16 sAuraPal[16] =
     RGB(0, 0, 0), RGB(7, 0, 11), RGB(13, 2, 20), RGB(20, 9, 28),
 };
 
+static const u16 sAuraPal_Reverse[16] =
+{
+    RGB(0, 0, 0), RGB(14, 0, 5), RGB(24, 2, 10), RGB(31, 9, 16),
+};
+static const u16 sAuraPal_White[16] =   // where the heart-ready fade turns to
+{
+    RGB(0, 0, 0), RGB(22, 20, 26), RGB(28, 27, 31), RGB(31, 31, 31),
+};
+
 static const struct SpriteSheet sAuraSheet = {sAuraGfx, sizeof(sAuraGfx), TAG_SHADOW_AURA};
-static const struct SpritePalette sAuraPalette = {sAuraPal, TAG_SHADOW_AURA};
+static const struct SpritePalette sAuraPalettes[AURA_MODE_COUNT] =
+{
+    [AURA_NORMAL]  = {sAuraPal, TAG_SHADOW_AURA},
+    [AURA_REVERSE] = {sAuraPal_Reverse, TAG_SHADOW_AURA_REVERSE},
+    [AURA_READY]   = {sAuraPal, TAG_SHADOW_AURA_READY},
+};
 
 static const struct OamData sAuraOam =
 {
@@ -207,7 +234,6 @@ static const u32 sAuraSmallGfx[] =
 };
 
 static const struct SpriteSheet sAuraSmallSheet = {sAuraSmallGfx, sizeof(sAuraSmallGfx), TAG_SHADOW_AURA_SMALL};
-static const struct SpritePalette sAuraSmallPalette = {sAuraPal, TAG_SHADOW_AURA_SMALL};
 
 static const struct OamData sAuraSmallOam =
 {
@@ -240,7 +266,7 @@ static void SpriteCB_AuraWisp(struct Sprite *sprite);
 static const struct SpriteTemplate sAuraSmallTemplate =
 {
     .tileTag = TAG_SHADOW_AURA_SMALL,
-    .paletteTag = TAG_SHADOW_AURA_SMALL,
+    .paletteTag = TAG_NONE,   // (set by its mode)
     .oam = &sAuraSmallOam,
     .anims = sAuraSmallAnims,
     .images = NULL,
@@ -251,7 +277,7 @@ static const struct SpriteTemplate sAuraSmallTemplate =
 static const struct SpriteTemplate sAuraTemplate =
 {
     .tileTag = TAG_SHADOW_AURA,
-    .paletteTag = TAG_SHADOW_AURA,
+    .paletteTag = TAG_NONE,   // (set by its mode)
     .oam = &sAuraOam,
     .anims = sAuraAnims,
     .images = NULL,
@@ -290,19 +316,49 @@ static void SpriteCB_AuraWisp(struct Sprite *sprite)
     sprite->x2 = Sin((sprite->sPhase + sprite->sTimer * 8) & 0xFF, 2);   // and sways a little
 }
 
-static bool32 LoadAuraGfx(bool32 small)
+static enum AuraMode GetAuraMode(struct Pokemon *mon)
 {
-    const struct SpriteSheet *sheet = small ? &sAuraSmallSheet : &sAuraSheet;
-    const struct SpritePalette *palette = small ? &sAuraSmallPalette : &sAuraPalette;
-
-    if (IndexOfSpriteTileTag(sheet->tag) == 0xFF && LoadSpriteSheet(sheet) == 0)
-        return FALSE;
-    if (IndexOfSpritePaletteTag(palette->tag) == 0xFF && LoadSpritePalette(palette) == 0xFF)
-        return FALSE;   // no palette slot free just now
-    return TRUE;
+    if (IsMonInReverseMode(mon))
+        return AURA_REVERSE;
+    if (IsMonHeartReadyToOpen(mon))
+        return AURA_READY;
+    return AURA_NORMAL;
 }
 
-static void SpawnWisp(struct Sprite *mon, u32 owner, const struct AuraStyle *style)
+// the heart-ready palette fades between the purple and white, about once a second each way
+static void UpdateReadyPalette(void)
+{
+    u32 slot = IndexOfSpritePaletteTag(TAG_SHADOW_AURA_READY), i;
+    s32 t;
+
+    if (slot == 0xFF)
+        return;
+    t = (Sin((gMain.vblankCounter1 * 2) & 0xFF, 16) + 16) / 2;   // 0-16
+    for (i = 1; i < 4; i++)
+    {
+        s32 r = GET_R(sAuraPal[i]) + (GET_R(sAuraPal_White[i]) - GET_R(sAuraPal[i])) * t / 16;
+        s32 g = GET_G(sAuraPal[i]) + (GET_G(sAuraPal_White[i]) - GET_G(sAuraPal[i])) * t / 16;
+        s32 b = GET_B(sAuraPal[i]) + (GET_B(sAuraPal_White[i]) - GET_B(sAuraPal[i])) * t / 16;
+        gPlttBufferUnfaded[OBJ_PLTT_ID(slot) + i] = RGB(r, g, b);
+        if (!gPaletteFade.active)
+            gPlttBufferFaded[OBJ_PLTT_ID(slot) + i] = RGB(r, g, b);
+    }
+}
+
+static u32 LoadAuraGfx(bool32 small, enum AuraMode mode)   // its palette slot, or 0xFF
+{
+    const struct SpriteSheet *sheet = small ? &sAuraSmallSheet : &sAuraSheet;
+    u32 slot;
+
+    if (IndexOfSpriteTileTag(sheet->tag) == 0xFF && LoadSpriteSheet(sheet) == 0)
+        return 0xFF;
+    slot = IndexOfSpritePaletteTag(sAuraPalettes[mode].tag);
+    if (slot == 0xFF)
+        slot = LoadSpritePalette(&sAuraPalettes[mode]);   // (0xFF: no palette slot free just now)
+    return slot;
+}
+
+static void SpawnWisp(struct Sprite *mon, u32 owner, const struct AuraStyle *style, enum AuraMode mode)
 {
     u32 angle = Random() & 0xFF, spriteId;
     u32 reach = 40 + Random() % 61;   // percent of the way out: all over the Pokémon, not just around it
@@ -310,7 +366,9 @@ static void SpawnWisp(struct Sprite *mon, u32 owner, const struct AuraStyle *sty
     s32 x = mon->x + mon->x2 + Cos(angle, style->radiusX * reach / 100);
     s32 y = mon->y + mon->y2 + style->yOffset + Sin(angle, style->radiusY * reach / 100);
 
-    if (!LoadAuraGfx(style->small))
+    u32 paletteSlot = LoadAuraGfx(style->small, mode);
+
+    if (paletteSlot == 0xFF)
         return;
 
     // half in front of the Pokémon (checkerboard, so it shows through), half behind it (solid)
@@ -323,6 +381,7 @@ static void SpawnWisp(struct Sprite *mon, u32 owner, const struct AuraStyle *sty
     else
         StartSpriteAnim(&gSprites[spriteId], (inFront ? 3 : 0) + Random() % 3);
     gSprites[spriteId].oam.priority = mon->oam.priority;
+    gSprites[spriteId].oam.paletteNum = paletteSlot;
     gSprites[spriteId].coordOffsetEnabled = mon->coordOffsetEnabled;   // (the overworld's scroll with the map)
     gSprites[spriteId].sOwner = owner;
     gSprites[spriteId].sPhase = Random() & 0xFF;
@@ -356,12 +415,13 @@ static void DestroyWisps(u32 owner)
     }
 }
 
-static void UpdateAura(struct Sprite *mon, u32 owner, const struct AuraStyle *style)
+static void UpdateAura(struct Sprite *monSprite, struct Pokemon *mon, u32 owner, const struct AuraStyle *style)
 {
     u32 inUse;
 
     if (CountWisps(owner, &inUse) < style->maxWisps && inUse < MAX_SPRITES - AURA_SPARE_SPRITES)
-        SpawnWisp(mon, owner, style);
+        SpawnWisp(monSprite, owner, style, GetAuraMode(mon));
+    UpdateReadyPalette();
 }
 
 // --- battle
@@ -383,10 +443,12 @@ void UpdateShadowAura(void)
 {
     u32 battler;
 
+    UpdateShadowHealthboxes();
+
     for (battler = 0; battler < gBattlersCount; battler++)
     {
         if (ShouldShowAura(battler))
-            UpdateAura(&gSprites[gBattlerSpriteIds[battler]], battler, &sBattleAura);
+            UpdateAura(&gSprites[gBattlerSpriteIds[battler]], GetBattlerMon(battler), battler, &sBattleAura);
     }
 }
 
@@ -394,7 +456,7 @@ void UpdateShadowAura(void)
 void UpdateSummaryShadowAura(u32 spriteId, struct Pokemon *mon)
 {
     if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && !gSprites[spriteId].invisible && IsMonShadow(mon))
-        UpdateAura(&gSprites[spriteId], OWNER_SUMMARY, &sSummaryAura);
+        UpdateAura(&gSprites[spriteId], mon, OWNER_SUMMARY, &sSummaryAura);
     else
         DestroyWisps(OWNER_SUMMARY);   // another Pokémon now, or none
 }
@@ -407,7 +469,7 @@ void UpdateFollowerShadowAura(void)
 
     if (follower != NULL && mon != NULL && !follower->invisible && follower->spriteId < MAX_SPRITES
      && gSprites[follower->spriteId].inUse && !gSprites[follower->spriteId].invisible && IsMonShadow(mon))
-        UpdateAura(&gSprites[follower->spriteId], OWNER_FOLLOWER, &sFollowerAura);
+        UpdateAura(&gSprites[follower->spriteId], mon, OWNER_FOLLOWER, &sFollowerAura);
     else
         DestroyWisps(OWNER_FOLLOWER);
 }

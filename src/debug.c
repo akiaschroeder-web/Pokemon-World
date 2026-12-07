@@ -353,6 +353,9 @@ static void DebugAction_Shadow_Battle(u8 taskId, const void *presets);
 static void DebugAction_Shadow_MakeLead(u8 taskId);
 static void DebugAction_Shadow_OpenLeadHeart(u8 taskId);
 static void DebugAction_Shadow_MirrorBattle(u8 taskId);
+static void DebugAction_Shadow_ToggleReverse(u8 taskId);
+static void DebugAction_Shadow_PurifyLead(u8 taskId);
+static void DebugAction_Shadow_GiveSnagArm(u8 taskId);
 
 static void DebugAction_Sound_SE(u8 taskId);
 static void DebugAction_Sound_SE_SelectId(u8 taskId);
@@ -940,6 +943,9 @@ static const struct DebugMenuOption sDebugMenu_Actions_Shadow[] =
 {
     { COMPOUND_STRING("Make lead Shadow"),      DebugAction_Shadow_MakeLead },
     { COMPOUND_STRING("Open lead's heart 1 bar"), DebugAction_Shadow_OpenLeadHeart },
+    { COMPOUND_STRING("Lead Reverse Mode on/off"), DebugAction_Shadow_ToggleReverse },
+    { COMPOUND_STRING("Purify lead"),           DebugAction_Shadow_PurifyLead },
+    { COMPOUND_STRING("Give Snag Arm"),         DebugAction_Shadow_GiveSnagArm },
     { COMPOUND_STRING("Battle: Shadow mirror"), DebugAction_Shadow_MirrorBattle },
     { COMPOUND_STRING("Give Shadow Teddiursa"), DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_TEDDIURSA) },
     { COMPOUND_STRING("Give Shadow Makuhita"),  DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_MAKUHITA) },
@@ -5136,6 +5142,41 @@ static void DebugAction_Shadow_OpenLeadHeart(u8 taskId)
         state->heart = state->heart > bar ? state->heart - bar : 0;
         PlaySE(SE_SELECT);
     }
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+// Pokémon World: for testing Reverse Mode's look
+static void DebugAction_Shadow_ToggleReverse(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[0];
+
+    if (GetBoxMonShadowState(&mon->box) != NULL)
+    {
+        SetMonReverseMode(mon, !IsMonInReverseMode(mon));
+        PlaySE(SE_SELECT);
+    }
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+// Pokémon World: the lead stops being a Shadow Pokémon now (its moves, and the Exp. it banked)
+static void DebugAction_Shadow_PurifyLead(u8 taskId)
+{
+    if (IsMonShadow(&gPlayerParty[0]))
+    {
+        PurifyShadowMon(&gPlayerParty[0]);
+        PlaySE(SE_SELECT);
+    }
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+static void DebugAction_Shadow_GiveSnagArm(u8 taskId)
+{
+    if (!CheckBagHasItem(ITEM_SNAG_ARM, 1))
+        AddBagItem(ITEM_SNAG_ARM, 1);
+    PlaySE(SE_SELECT);
     Debug_DestroyMenu_Full(taskId);
     ScriptContext_Enable();
 }

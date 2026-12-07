@@ -39,10 +39,11 @@ struct ShadowState
     u8 flags;
     u8 steps;          // steps walked in the party since the gauge last opened (out of 256)
     u16 preset;        // SHADOW_XD_* if it's one of XD's (for its purified moves), else SHADOW_GENERIC
+    u32 bankedExp;     // Exp. it earned while a Shadow Pokémon, given to it when it's purified (like XD)
 };
 
-#define SHADOW_STATE_COUNT 320             // Shadow Pokémon the player can have at once
-#define SHADOW_SAVE_MAGIC 0x53484432       // "SHD2"
+#define SHADOW_STATE_COUNT 240             // Shadow Pokémon the player can have at once (XD has 83)
+#define SHADOW_SAVE_MAGIC 0x53484433       // "SHD3" ("SHD2", without bankedExp, is converted on loading)
 struct ShadowSaveData
 {
     u32 magic;
@@ -76,6 +77,18 @@ bool32 GetBattleShadowInfo(u32 personality, u32 *heartMax, u32 *preset);
 
 // The heart gauge: 0-5 bars filled (5: closed, 0: ready to purify), like XD's
 u32 GetShadowHeartBars(const struct ShadowState *state);
+// What's left of its heart gauge, and its size (an opponent's, or one not registered: full)
+u32 GetMonShadowHeart(struct Pokemon *mon, u32 *heartMax);
+bool32 IsMonHeartReadyToOpen(struct Pokemon *mon);   // its gauge is empty: it can be purified
+
+// Exp.: a Shadow Pokémon doesn't gain any; it's kept, and given to it when it's purified
+void BankShadowMonExp(struct Pokemon *mon, u32 exp);
+// It's no longer a Shadow Pokémon: its Shadow moves become ordinary ones and it gets its banked Exp.
+void PurifyShadowMon(struct Pokemon *mon);
+
+// Snagging (the Snag Arm): the opponents' Shadow Pokémon in a trainer battle can be caught with Poké Balls
+u32 GetSnagTargetBattler(void);   // an opponent out that's a Shadow Pokémon, or MAX_BATTLERS_COUNT
+bool32 CanSnagInBattle(void);     // a trainer battle, the player has the Snag Arm, and there's one to snag
 
 // Reverse Mode (XD): only the player's Shadow Pokémon. After it uses a move it may go into Reverse Mode
 // (more likely the more its heart is open; never with the gauge full), then it hurts itself by 1/16 of its
@@ -88,5 +101,9 @@ u32 GetReverseModeChance(struct Pokemon *mon);   // percent
 void UpdateShadowAura(void);
 void UpdateSummaryShadowAura(u32 spriteId, struct Pokemon *mon);   // every frame on the summary screen
 void UpdateFollowerShadowAura(void);                              // every frame in the overworld
+// The healthboxes of Shadow Pokémon: dark purple (red in Reverse Mode), the heart gauge for the Exp. bar
+void UpdateShadowHealthboxes(void);                               // every frame in battle
+void ResetShadowHealthbox(u32 battler, bool32 newHealthbox);      // its healthbox was made (or redrawn)
+bool32 IsShadowHealthboxGaugeShown(u32 battler);                  // (so the Exp. bar isn't drawn over it)
 
 #endif // GUARD_SHADOW_POKEMON_H

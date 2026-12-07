@@ -34,6 +34,7 @@
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "caps.h"
+#include "shadow_pokemon.h"
 
 #define HEALTHBOX_BG_INDEX 2
 
@@ -743,6 +744,7 @@ u8 CreateBattlerHealthboxSprites(enum BattlerId battler)
     gBattleStruct->ballSpriteIds[1] = MAX_SPRITES;
     gBattleStruct->moveInfoSpriteId = MAX_SPRITES;
 
+    ResetShadowHealthbox(battler, TRUE);   // Pokémon World
     return healthboxLeftSpriteId;
 }
 
@@ -2120,6 +2122,9 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elem
     s32 maxHp = GetMonData(mon, MON_DATA_MAX_HP);
     s32 currHp = GetMonData(mon, MON_DATA_HP);
 
+    if (elementId == HEALTHBOX_ALL)
+        ResetShadowHealthbox(battler, FALSE);   // Pokémon World: its Shadow look is put (back) on next frame
+
     if (IsOnPlayerSide(battler))
     {
         u8 isDoubles = GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES;
@@ -2141,7 +2146,11 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elem
             MoveBattleBar(battler, healthboxSpriteId, HEALTH_BAR, 0);
         }
 
-        if (!isDoubles && (elementId == HEALTHBOX_EXP_BAR || elementId == HEALTHBOX_ALL))
+        if (!isDoubles && (elementId == HEALTHBOX_EXP_BAR || elementId == HEALTHBOX_ALL) && IsShadowHealthboxGaugeShown(battler))
+        {
+            // Pokémon World: a Shadow Pokémon's heart gauge is where its Exp. bar would be
+        }
+        else if (!isDoubles && (elementId == HEALTHBOX_EXP_BAR || elementId == HEALTHBOX_ALL))
         {
             enum Species species;
             u32 exp, currLevelExp;
@@ -3377,4 +3386,381 @@ void CategoryIcons_LoadSpritesGfx(void)
 {
     LoadCompressedSpriteSheet(&gSpriteSheet_CategoryIcons);
     LoadSpritePalette(&gSpritePal_CategoryIcons);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Pokémon World: Shadow Pokémon's healthboxes (include/shadow_pokemon.h). The same as the others, but
+// dark purple (dark red in Reverse Mode), with light text, and the heart gauge where the Exp. bar is: on
+// the player's singles healthbox it's drawn into the Exp. strip; under an opponent's (which has none) it's
+// a sprite of its own along the healthbox's shadow. Doubles' healthboxes only change colour.
+
+#define TAG_SHADOW_HEALTHBOX_PAL   0x5A20   // + battler
+#define TAG_SHADOW_GAUGE_TILES     0x5A28   // + battler
+
+enum
+{
+    SHADOW_HB_NONE,
+    SHADOW_HB_SHADOW,
+    SHADOW_HB_REVERSE,
+};
+
+static EWRAM_DATA struct
+{
+    u8 look;
+    u8 dirty;
+    u8 gaugeSpriteId;
+    u16 gaugePixels;   // what's drawn (0xFFFF: nothing yet)
+} sShadowHb[MAX_BATTLERS_COUNT] = {0};
+
+// colours replaced in the healthbox's palette: 1 text, 2 background, 3 text shadow/dark shading,
+// 4 light shading, 9 the heart and the gauge (where the Exp. label is yellow)
+static const u16 sShadowHbColors[][5] =
+{
+    [SHADOW_HB_SHADOW]  = {RGB(31, 30, 31), RGB(9, 3, 14), RGB(4, 1, 7), RGB(15, 8, 20), RGB(25, 14, 31)},
+    [SHADOW_HB_REVERSE] = {RGB(31, 30, 30), RGB(15, 2, 4), RGB(7, 0, 2), RGB(22, 7, 9), RGB(31, 13, 16)},
+};
+static const u8 sShadowHbColorIndices[5] = {1, 2, 3, 4, 9};
+
+#define GAUGE_COLOR_FILL   9
+#define GAUGE_COLOR_EMPTY1 3
+#define GAUGE_COLOR_EMPTY2 4
+#define GAUGE_COLOR_STRIP  6
+
+static const u32 sZeroGaugeTiles[0x400 / 4] = {0};
+
+static const struct OamData sOamData_ShadowGauge =
+{
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .shape = SPRITE_SHAPE(64x32),
+    .size = SPRITE_SIZE(64x32),
+    .priority = 1,
+};
+
+#define sGaugeBattler data[0]
+
+// the opponent's gauge: under the healthbox, on its shadow
+#define GAUGE_X_FROM_HEALTHBOX 30
+#define GAUGE_Y_FROM_HEALTHBOX 26
+#define GAUGE_BAR_X       8     // in the gauge sprite
+#define GAUGE_BAR_WIDTH   54
+
+static void SpriteCB_ShadowGauge(struct Sprite *sprite)
+{
+    u32 battler = sprite->sGaugeBattler;
+    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[battler]];
+
+    if (!healthbox->inUse)
+    {
+        sShadowHb[battler].gaugeSpriteId = SPRITE_NONE;
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->x = healthbox->x + GAUGE_X_FROM_HEALTHBOX;
+    sprite->y = healthbox->y + GAUGE_Y_FROM_HEALTHBOX;
+    sprite->x2 = healthbox->x2;
+    sprite->y2 = healthbox->y2;
+    sprite->invisible = healthbox->invisible;
+    sprite->oam.priority = healthbox->oam.priority;
+}
+
+static bool32 IsHealthboxReady(u32 battler)
+{
+    u32 spriteId = gHealthboxSpriteIds[battler];
+
+    return gBattleStruct != NULL && gBattleSpritesDataPtr != NULL
+        && spriteId < MAX_SPRITES && gSprites[spriteId].inUse
+        && gSprites[spriteId].template->paletteTag == TAG_HEALTHBOX_PAL
+        && gSprites[spriteId].hMain_Battler == battler;
+}
+
+static bool32 HasExpStrip(u32 battler)   // the player's singles healthbox
+{
+    return IsOnPlayerSide(battler) && GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES
+        && !(gBattleTypeFlags & BATTLE_TYPE_SAFARI);
+}
+
+static bool32 HasGaugeSprite(u32 battler)   // an opponent's singles healthbox
+{
+    return !IsOnPlayerSide(battler) && GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES && !B_HP_PERCENTAGE_DISPLAY;
+}
+
+bool32 IsShadowHealthboxGaugeShown(u32 battler)
+{
+    return battler < MAX_BATTLERS_COUNT && IsMonShadow(GetBattlerMon(battler)) && HasExpStrip(battler);
+}
+
+void ResetShadowHealthbox(u32 battler, bool32 newHealthbox)
+{
+    if (battler >= MAX_BATTLERS_COUNT)
+        return;
+    if (newHealthbox)   // (nothing of an older one's is left)
+    {
+        sShadowHb[battler].look = SHADOW_HB_NONE;
+        sShadowHb[battler].gaugeSpriteId = SPRITE_NONE;
+    }
+    sShadowHb[battler].dirty = TRUE;
+}
+
+// a pixel of the healthbox, x 0-127 and y 0-63 across its two sprites (singles: 64x64 each)
+static void SetHealthboxPixel(u32 healthboxSpriteId, s32 x, s32 y, u32 color)
+{
+    u32 spriteId = healthboxSpriteId, tile;
+    u8 *byte;
+
+    if (x >= 64)
+    {
+        spriteId = gSprites[healthboxSpriteId].oam.affineParam;
+        x -= 64;
+    }
+    tile = gSprites[spriteId].oam.tileNum + (y / 8) * 8 + x / 8;
+    byte = (u8 *)(OBJ_VRAM0 + tile * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2);
+    *byte = (x & 1) ? ((*byte & 0x0F) | (color << 4)) : ((*byte & 0xF0) | color);
+}
+
+// a pixel of a 64-wide sprite (the gauge)
+static void SetSpritePixel(u32 spriteId, s32 x, s32 y, u32 color)
+{
+    u32 tile = gSprites[spriteId].oam.tileNum + (y / 8) * 8 + x / 8;
+    u8 *byte = (u8 *)(OBJ_VRAM0 + tile * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2);
+
+    *byte = (x & 1) ? ((*byte & 0x0F) | (color << 4)) : ((*byte & 0xF0) | color);
+}
+
+static const u8 sGaugeHeart[4][5] =
+{
+    {0, 1, 0, 1, 0},
+    {1, 1, 1, 1, 1},
+    {0, 1, 1, 1, 0},
+    {0, 0, 1, 0, 0},
+};
+
+// the bar: filled for what's left of the heart gauge, with notches at each fifth (XD's bars)
+static u32 GetGaugeColor(s32 i, s32 width, s32 filled)
+{
+    s32 k;
+
+    if (i >= filled)
+        return (i & 1) ? GAUGE_COLOR_EMPTY2 : GAUGE_COLOR_EMPTY1;
+    for (k = 1; k < 5; k++)
+    {
+        if (i == width * k / 5)
+            return GAUGE_COLOR_EMPTY1;
+    }
+    return GAUGE_COLOR_FILL;
+}
+
+static u32 GetGaugeFilled(u32 battler, u32 width)
+{
+    u32 heartMax, heart = GetMonShadowHeart(GetBattlerMon(battler), &heartMax);
+
+    if (heart == 0)
+        return 0;
+    return max(1, heart * width / heartMax);
+}
+
+static void DrawExpStripGauge(u32 battler)
+{
+    u32 healthbox = gHealthboxSpriteIds[battler];
+    s32 x, y, filled = GetGaugeFilled(battler, B_EXPBAR_PIXELS);
+
+    // the heart, where "EXP" is
+    for (y = 34; y < 38; y++)
+    {
+        for (x = 16; x < 31; x++)
+            SetHealthboxPixel(healthbox, x, y, GAUGE_COLOR_STRIP);
+    }
+    for (y = 0; y < 4; y++)
+    {
+        for (x = 0; x < 5; x++)
+        {
+            if (sGaugeHeart[y][x])
+                SetHealthboxPixel(healthbox, 21 + x, 34 + y, GAUGE_COLOR_FILL);
+        }
+    }
+    for (x = 0; x < B_EXPBAR_PIXELS; x++)
+    {
+        u32 color = GetGaugeColor(x, B_EXPBAR_PIXELS, filled);
+        SetHealthboxPixel(healthbox, 32 + x, 35, color);
+        SetHealthboxPixel(healthbox, 32 + x, 36, color);
+    }
+    sShadowHb[battler].gaugePixels = filled;
+}
+
+static void RestoreExpStrip(u32 battler)
+{
+    u32 healthbox = gHealthboxSpriteIds[battler], right = gSprites[healthbox].oam.affineParam;
+    u8 *gfx = Alloc(0x1000);
+
+    if (gfx == NULL)
+        return;
+    DecompressDataWithHeaderWram(gHealthboxSinglesPlayerGfx, gfx);
+    // the strip is tile row 4 of both halves
+    CpuCopy32(gfx + 32 * TILE_SIZE_4BPP, (void *)(OBJ_VRAM0 + (gSprites[healthbox].oam.tileNum + 32) * TILE_SIZE_4BPP), 8 * TILE_SIZE_4BPP);
+    CpuCopy32(gfx + (64 + 32) * TILE_SIZE_4BPP, (void *)(OBJ_VRAM0 + (gSprites[right].oam.tileNum + 32) * TILE_SIZE_4BPP), 8 * TILE_SIZE_4BPP);
+    Free(gfx);
+}
+
+static void DrawGaugeSprite(u32 battler)
+{
+    u32 spriteId = sShadowHb[battler].gaugeSpriteId;
+    s32 x, y, filled = GetGaugeFilled(battler, GAUGE_BAR_WIDTH);
+
+    if (spriteId >= MAX_SPRITES)
+        return;
+    for (y = 0; y < 4; y++)
+    {
+        for (x = 0; x < 5; x++)
+            SetSpritePixel(spriteId, 1 + x, y, sGaugeHeart[y][x] ? GAUGE_COLOR_FILL : 0);
+    }
+    for (x = 0; x < GAUGE_BAR_WIDTH; x++)
+    {
+        u32 color = GetGaugeColor(x, GAUGE_BAR_WIDTH, filled);
+        SetSpritePixel(spriteId, GAUGE_BAR_X + x, 1, color);
+        SetSpritePixel(spriteId, GAUGE_BAR_X + x, 2, color);
+    }
+    sShadowHb[battler].gaugePixels = filled;
+}
+
+static void CreateGaugeSprite(u32 battler, u32 paletteSlot)
+{
+    struct SpriteSheet sheet = {sZeroGaugeTiles, sizeof(sZeroGaugeTiles), TAG_SHADOW_GAUGE_TILES + battler};
+    struct SpriteTemplate template =
+    {
+        .tileTag = TAG_SHADOW_GAUGE_TILES + battler,
+        .paletteTag = TAG_NONE,
+        .oam = &sOamData_ShadowGauge,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCB_ShadowGauge,
+    };
+    u32 spriteId;
+
+    if (sShadowHb[battler].gaugeSpriteId < MAX_SPRITES && gSprites[sShadowHb[battler].gaugeSpriteId].inUse
+     && gSprites[sShadowHb[battler].gaugeSpriteId].callback == SpriteCB_ShadowGauge)
+    {
+        gSprites[sShadowHb[battler].gaugeSpriteId].oam.paletteNum = paletteSlot;
+        return;
+    }
+    if (IndexOfSpriteTileTag(sheet.tag) == 0xFF)
+        LoadSpriteSheet(&sheet);
+    else
+        CpuFill32(0, (void *)(OBJ_VRAM0 + GetSpriteTileStartByTag(sheet.tag) * TILE_SIZE_4BPP), sizeof(sZeroGaugeTiles));
+    spriteId = CreateSprite(&template, 0, 0, 0);
+    if (spriteId == MAX_SPRITES)
+    {
+        sShadowHb[battler].gaugeSpriteId = SPRITE_NONE;
+        return;
+    }
+    gSprites[spriteId].sGaugeBattler = battler;
+    gSprites[spriteId].oam.paletteNum = paletteSlot;
+    SpriteCB_ShadowGauge(&gSprites[spriteId]);
+    sShadowHb[battler].gaugeSpriteId = spriteId;
+}
+
+static void DestroyGaugeSprite(u32 battler)
+{
+    u32 spriteId = sShadowHb[battler].gaugeSpriteId;
+
+    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && gSprites[spriteId].callback == SpriteCB_ShadowGauge)
+        DestroySprite(&gSprites[spriteId]);
+    sShadowHb[battler].gaugeSpriteId = SPRITE_NONE;
+}
+
+static u32 LoadShadowHealthboxPalette(u32 battler, u32 look)
+{
+    u16 colors[16];
+    struct SpritePalette palette = {colors, TAG_SHADOW_HEALTHBOX_PAL + battler};
+    u32 i, slot;
+
+    CpuCopy16(gBattleInterface_BallStatusBarPal, colors, sizeof(colors));
+    for (i = 0; i < ARRAY_COUNT(sShadowHbColorIndices); i++)
+        colors[sShadowHbColorIndices[i]] = sShadowHbColors[look][i];
+    slot = IndexOfSpritePaletteTag(palette.tag);
+    if (slot == 0xFF)
+        return LoadSpritePalette(&palette);
+    LoadPalette(colors, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+    return slot;
+}
+
+static void SetHealthboxPaletteNum(u32 battler, u32 slot)
+{
+    u32 healthbox = gHealthboxSpriteIds[battler];
+
+    gSprites[healthbox].oam.paletteNum = slot;
+    gSprites[gSprites[healthbox].oam.affineParam].oam.paletteNum = slot;
+}
+
+static void ApplyShadowHealthbox(u32 battler, u32 look)
+{
+    u32 healthbox = gHealthboxSpriteIds[battler];
+    struct Pokemon *mon = GetBattlerMon(battler);
+
+    if (look == SHADOW_HB_NONE)
+    {
+        if (sShadowHb[battler].look != SHADOW_HB_NONE)
+        {
+            SetHealthboxPaletteNum(battler, IndexOfSpritePaletteTag(TAG_HEALTHBOX_PAL));
+            DestroyGaugeSprite(battler);
+            if (HasExpStrip(battler))
+            {
+                RestoreExpStrip(battler);
+                UpdateHealthboxAttribute(healthbox, mon, HEALTHBOX_EXP_BAR);
+            }
+            UpdateStatusIconInHealthbox(healthbox);
+        }
+    }
+    else
+    {
+        u32 slot = LoadShadowHealthboxPalette(battler, look);
+        if (slot == 0xFF)
+            return;   // (no palette free just now: next frame)
+        SetHealthboxPaletteNum(battler, slot);
+        UpdateStatusIconInHealthbox(healthbox);   // (its colour is in the palette)
+        sShadowHb[battler].gaugePixels = 0xFFFF;
+        if (HasExpStrip(battler))
+            DrawExpStripGauge(battler);
+        else if (HasGaugeSprite(battler))
+        {
+            CreateGaugeSprite(battler, slot);
+            DrawGaugeSprite(battler);
+        }
+    }
+    sShadowHb[battler].look = look;
+    sShadowHb[battler].dirty = FALSE;
+}
+
+void UpdateShadowHealthboxes(void)
+{
+    u32 battler;
+
+    for (battler = 0; battler < gBattlersCount; battler++)
+    {
+        struct Pokemon *mon;
+        u32 look;
+
+        if (!IsHealthboxReady(battler))
+            continue;
+        mon = GetBattlerMon(battler);
+        if (!IsMonShadow(mon) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            look = SHADOW_HB_NONE;
+        else if (IsMonInReverseMode(mon))
+            look = SHADOW_HB_REVERSE;
+        else
+            look = SHADOW_HB_SHADOW;
+
+        if (look != sShadowHb[battler].look || sShadowHb[battler].dirty)
+        {
+            ApplyShadowHealthbox(battler, look);
+        }
+        else if (look != SHADOW_HB_NONE)
+        {
+            // the gauge as it is now
+            if (HasExpStrip(battler) && GetGaugeFilled(battler, B_EXPBAR_PIXELS) != sShadowHb[battler].gaugePixels)
+                DrawExpStripGauge(battler);
+            else if (HasGaugeSprite(battler) && GetGaugeFilled(battler, GAUGE_BAR_WIDTH) != sShadowHb[battler].gaugePixels)
+                DrawGaugeSprite(battler);
+        }
+    }
 }

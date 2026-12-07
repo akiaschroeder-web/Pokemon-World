@@ -1910,6 +1910,9 @@ const u16 gItemIconPalette_GoGoggles[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_DevonScope[] = INCGFX_U32("graphics/items/icons/devon_scope.png", ".4bpp.smol");
 const u16 gItemIconPalette_DevonScope[] = INCGFX_U16("graphics/items/icon_palettes/devon_scope.pal", ".gbapal");
+// Pokémon World
+const u32 gItemIcon_SnagArm[] = INCGFX_U32("graphics/items/icons/snag_arm.png", ".4bpp.smol");
+const u16 gItemIconPalette_SnagArm[] = INCGFX_U16("graphics/items/icon_palettes/snag_arm.pal", ".gbapal");
 
 const u32 gItemIcon_BasementKey[] = INCGFX_U32("graphics/items/icons/basement_key.png", ".4bpp.smol");
 const u16 gItemIconPalette_OldKey[] = INCGFX_U16("graphics/items/icon_palettes/old_key.pal", ".gbapal");

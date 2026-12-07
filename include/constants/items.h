@@ -1181,7 +1181,9 @@ enum __attribute__((packed)) Item
     ITEM_MAX_SOUP = 970,
     // END GALAR_ITEMS
 
-    ITEMS_COUNT = ITEM_TM128 + 1,
+    ITEM_SNAG_ARM = 982, // Pokémon World: lets the player snag trainers' Shadow Pokémon with Poké Balls
+
+    ITEMS_COUNT = ITEM_SNAG_ARM + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

@@ -1656,6 +1656,10 @@ static const struct StepAnimTable sStepAnimTables[] = {
         .animPos = {1, 3, 0, 2},
     },
     {
+        .anims = sAnimTable_PwGroupedRunNormal,   // (without this their steps lost their place in the cycle)
+        .animPos = {1, 3, 0, 2},
+    },
+    {
         .anims = sAnimTable_AcroBike,
         .animPos = {1, 3, 0, 2},
     },

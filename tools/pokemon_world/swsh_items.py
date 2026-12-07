@@ -173,7 +173,7 @@ def main():
     else:
         a = s.index('    ITEM_TM117 = 930,\n') + len('    ITEM_TM117 = 930,\n')
         s = s[:a] + block + s[a:]
-    s = re.sub(r'ITEMS_COUNT = ITEM_\w+ \+ 1,', 'ITEMS_COUNT = ITEM_TM%d + 1,' % (FIRST_TM + len(TMS) - 1), s)
+    s = re.sub(r'ITEMS_COUNT = ITEM_TM\d+ \+ 1,', 'ITEMS_COUNT = ITEM_TM%d + 1,' % (FIRST_TM + len(TMS) - 1), s)
     open(p, 'w', encoding='utf-8').write(s)
     print('Galar items: %d added, and TM%d-%d' % (len(NEW), FIRST_TM, FIRST_TM + len(TMS) - 1))
 

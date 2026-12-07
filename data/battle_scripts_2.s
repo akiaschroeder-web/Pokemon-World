@@ -212,6 +212,26 @@ BattleScript_SuccessBallThrowEnd::
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
 	finishturn
 
+@ Pokémon World: a trainer's Shadow Pokémon, snagged with the Snag Arm; the battle goes on
+BattleScript_SuccessSnag::
+	incrementgamestat GAME_STAT_POKEMON_CAPTURES
+	printstring STRINGID_GOTCHAPKMNSNAGGED
+	waitmessage B_WAIT_TIME_LONG
+	jumpifbattletype BATTLE_TYPE_RECORDED, BattleScript_SnagGive
+	trysetcaughtmondexflags BattleScript_SnagGive
+	printstring STRINGID_PKMNDATAADDEDTODEX
+	waitstate
+	setbyte gBattleCommunication, 0
+	displaydexinfo
+BattleScript_SnagGive:
+	setbyte gBattleCommunication, 0
+	givecaughtmon BattleScript_SnagGiven
+	printfromtable gCaughtMonStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_SnagGiven:
+	callnative BS_FinishSnag
+	finishaction
+
 BattleScript_WallyBallThrow::
 	printstring STRINGID_GOTCHAPKMNCAUGHTWALLY
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT

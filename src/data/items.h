@@ -16665,6 +16665,22 @@ const struct ItemInfo gItemsInfo[] =
     },
 
     // Pokémon World
+    [ITEM_SNAG_ARM] =
+    {
+        .name = ITEM_NAME("Snag Arm"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A machine worn on\n"
+            "the arm that snags\n"
+            "Shadow Pokémon."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SnagArm,
+        .iconPalette = gItemIconPalette_SnagArm,
+    },
+
     [ITEM_BADGE_CASE] =
     {
         .name = ITEM_NAME("Badge Case"),

@@ -1716,6 +1716,8 @@ extern const u32 gItemIcon_GoGoggles[];
 extern const u16 gItemIconPalette_GoGoggles[];
 extern const u32 gItemIcon_DevonScope[];
 extern const u16 gItemIconPalette_DevonScope[];
+extern const u32 gItemIcon_SnagArm[];   // Pokémon World
+extern const u16 gItemIconPalette_SnagArm[];
 extern const u32 gItemIcon_BasementKey[];
 extern const u16 gItemIconPalette_OldKey[];
 extern const u32 gItemIcon_Scanner[];

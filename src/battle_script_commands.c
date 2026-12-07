@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "regions.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
@@ -2350,7 +2351,12 @@ static void Cmd_getexp(void)
         {
             gBattleResources->bufferB[0][0] = 0;
             currLvl = GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_LEVEL);
-            if (GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_HP) && currLvl != MAX_LEVEL)
+            if (IsMonShadow(&gParties[B_TRAINER_PLAYER][*expMonId]))
+            {
+                // Pokémon World: like XD, a Shadow Pokémon doesn't grow; its Exp. is kept for when it's purified
+                BankShadowMonExp(&gParties[B_TRAINER_PLAYER][*expMonId], gBattleStruct->battlerExpReward);
+            }
+            else if (GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_HP) && currLvl != MAX_LEVEL)
             {
                 gBattleResources->beforeLvlUp->stats[STAT_HP]    = GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_MAX_HP);
                 gBattleResources->beforeLvlUp->stats[STAT_ATK]   = GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_ATK);
@@ -7806,6 +7812,13 @@ static void Cmd_snatchsetbattlers(void)
 
 u8 GetCatchingBattler(void)
 {
+    // Pokémon World: in a trainer battle, the Shadow Pokémon the Snag Arm can take
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    {
+        u32 shadow = GetSnagTargetBattler();
+        if (shadow != MAX_BATTLERS_COUNT)
+            return shadow;
+    }
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     else
@@ -7826,7 +7839,8 @@ static void FinalizeCapture(void)
     BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
     MarkBattlerForControllerExec(gBattlerAttacker);
     TryBattleFormChange(gBattlerTarget, FORM_CHANGE_END_BATTLE, GetBattlerAbility(gBattlerTarget));
-    gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
+    // Pokémon World: a trainer's Shadow Pokémon, snagged (the battle goes on)
+    gBattlescriptCurrInstr = (gBattleTypeFlags & BATTLE_TYPE_TRAINER) ? BattleScript_SuccessSnag : BattleScript_SuccessBallThrow;
     struct Pokemon *caughtMon = GetBattlerMon(gBattlerTarget);
     SetMonData(caughtMon, MON_DATA_POKEBALL, &ballId);
     RestoreCaughtWildMonHeldItem(caughtMon, gBattlerTarget);
@@ -8263,7 +8277,7 @@ static void Cmd_handleballthrow(void)
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = BattleScript_GhostBallDodge;
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    else if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !CanSnagInBattle()) // Pokémon World: unless it's a Shadow Pokémon and the player has the Snag Arm
     {
         BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gBattlerAttacker);
@@ -8391,6 +8405,14 @@ static void Cmd_givecaughtmon(void)
         {
             if (GetMonData(&gParties[B_TRAINER_PLAYER][emptySlot], MON_DATA_SPECIES) == SPECIES_NONE)
                 break;
+        }
+
+        // Pokémon World: a Shadow Pokémon's heart gauge starts now (with the size it had in battle)
+        if (IsMonShadow(caughtMon))
+        {
+            u32 heartMax = 0, preset = SHADOW_GENERIC;
+            GetBattleShadowInfo(GetMonData(caughtMon, MON_DATA_PERSONALITY), &heartMax, &preset);
+            RegisterPlayerShadowMon(caughtMon, heartMax, preset);
         }
 
         if (GiveCapturedMonToPlayer(caughtMon) != MON_GIVEN_TO_PARTY
@@ -9124,6 +9146,21 @@ void RestoreTarget(void)
 }
 
 // Pokémon World: XD's Shadow Half: half the HP each Pokémon has left (at least 1), and the user recharges
+// Pokémon World: after a Shadow Pokémon was snagged from a trainer: it's gone from their party (as if it
+// fainted, but without Exp.), so they send out their next one or lose
+void BS_FinishSnag(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId battler = GetCatchingBattler();
+    u32 zero = 0;
+
+    gBattleMons[battler].hp = 0;
+    SetMonData(GetBattlerMon(battler), MON_DATA_HP, &zero);
+    gBattleStruct->givenExpMons[GetBattlerTrainer(battler) & BIT_FLANK] |= 1u << gBattlerPartyIndexes[battler];
+    SetHealthboxSpriteInvisible(gHealthboxSpriteIds[battler]);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_ShadowHalfDamage(void)
 {
     NATIVE_ARGS();
