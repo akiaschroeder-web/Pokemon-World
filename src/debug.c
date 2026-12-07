@@ -5140,6 +5140,16 @@ static void DebugAction_Shadow_OpenLeadHeart(u8 taskId)
     ScriptContext_Enable();
 }
 
+// Like trainers' parties (GenerateMonFromTrainerMon): no Dynamaxing and no Tera type, unless a trainer gives them
+static void SetDebugOpponentNoGimmicks(struct Pokemon *mon)
+{
+    u32 data = BLOCK_AI_DYNAMAX;
+
+    SetMonData(mon, MON_DATA_DYNAMAX_LEVEL, &data);
+    data = TYPE_MYSTERY;
+    SetMonData(mon, MON_DATA_TERA_TYPE, &data);
+}
+
 static void StartDebugShadowBattle(u8 taskId)
 {
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
@@ -5163,6 +5173,7 @@ static void DebugAction_Shadow_Battle(u8 taskId, const void *presets)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
         CreateXDShadowMon(mon, ids[i], OTID_STRUCT_RANDOM_NO_SHINY);
+        SetDebugOpponentNoGimmicks(mon);
         SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), gShadowPokemonInfo[ids[i]].heartMax, ids[i]);
     }
     StartDebugShadowBattle(taskId);
@@ -5185,6 +5196,7 @@ static void DebugAction_Shadow_MirrorBattle(u8 taskId)
         CreateMon(mon, species, GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), Random32(), OTID_STRUCT_RANDOM_NO_SHINY);
         GiveMonInitialMoveset(mon);
         SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+        SetDebugOpponentNoGimmicks(mon);
         CalculateMonStats(mon);   // (CreateMon doesn't: its HP would be 0)
     }
     StartDebugShadowBattle(taskId);

@@ -1,5 +1,4 @@
 #include "global.h"
-#include "shadow_pokemon.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -37,10 +36,6 @@ void AssignUsableGimmicks(void)
 // Returns whether a battler is able to use a gimmick. Checks consumption and gimmick specific functions.
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
-    // Pokémon World: Shadow Pokémon can't Mega Evolve, use Z-Moves, Dynamax or Terastallize (as in XD,
-    // they have none of it; include/shadow_pokemon.h)
-    if (IsMonShadow(GetBattlerMon(battler)))
-        return FALSE;
     return gGimmicksInfo[gimmick].CanActivate != NULL && gGimmicksInfo[gimmick].CanActivate(battler);
 }
 
