@@ -11,6 +11,7 @@ HACK_SPECIES_NAMES_PTR = 0x144     # FireRed code literal: gSpeciesNames (the ha
 HACK_MOVE_NAMES_PTR = 0x308A4      # a code literal pointing at the hack's (CFRU's) gMoveNames
 HACK_BASE_STATS_PTR = 0x1BC        # gBaseStats (28 bytes each)
 HACK_ITEMS_PTR = 0x1C8             # gItems (44 bytes each)
+HACK_TM_MOVES = 0x1A11DDC          # the moves TM01-120 then HM01-08 teach (u16 each; code at 0x125A8C reads it)
 HACK_TYPES = {0: "NORMAL", 1: "FIGHTING", 2: "FLYING", 3: "POISON", 4: "GROUND", 5: "ROCK", 6: "BUG", 7: "GHOST",
               8: "STEEL", 9: "MYSTERY", 10: "FIRE", 11: "WATER", 12: "GRASS", 13: "ELECTRIC", 14: "PSYCHIC",
               15: "ICE", 16: "DRAGON", 17: "DARK", 23: "FAIRY"}
@@ -33,12 +34,16 @@ ITEM_ALIASES = {"Paralyz Heal": "Paralyze Heal", "Straw. Sweet": "Strawberry Swe
                 "Lumiose Gal.": "Lumiose Galette", "Alorichium Z": "Aloraichium Z", "Pikshunium Z": "Pikashunium Z",
                 "WeaknessPol.": "Weakness Policy", "Safe Goggles": "Safety Goggles", "Adrenal Orb": "Adrenaline Orb",
                 "Terrain Ext.": "Terrain Extender", "Protect Pads": "Protective Pads", "Electr. Seed": "Electric Seed",
-                "Blunder Pol.": "Blunder Policy", "HeavyDBoots": "Heavy-Duty Boots", "Ut. Umbrella": "Utility Umbrella"}
+                "Blunder Pol.": "Blunder Policy", "HeavyDBoots": "Heavy-Duty Boots", "Ut. Umbrella": "Utility Umbrella",
+                # the hack's Max Candy gives or takes the Gigantamax Factor: Max Soup (swsh_items.py)
+                "Max Candy": "Max Soup"}
 MOVE_ALIASES = {"Hi Jump Kick": "High Jump Kick", "Voigin Pulse": "Origin Pulse", "Doll Eyes": "Baby-Doll Eyes",
                 "Drain Kiss": "Draining Kiss", "Dazzle Gleam": "Dazzling Gleam", "Metal Bash": "Behemoth Bash",
                 "Space Hole": "Hyperspace Hole", "Mystic Fire": "Mystical Fire", "Psychic Fang": "Psychic Fangs",
                 "Sparkle Aria": "Sparkling Aria", "Double Iron": "Double Iron Bash", "DMax Cannon": "Dynamax Cannon",
-                "Fishy Rend": "Fishious Rend", "SurgeStrikes": "Surging Strikes"}
+                "Fishy Rend": "Fishious Rend", "SurgeStrikes": "Surging Strikes", "Power-Up Hit": "Power-Up Punch",
+                # the hack's own move (Bug, 80 power, drains, contact): Leech Life's stats
+                "Leech Fang": "Leech Life"}
 SPECIES_ALIASES = {"Baraskewda": "Barraskewda"}
 TYPE_WORDS = {"Fight": "Fighting", "Psych": "Psychic", "Electr": "Electric", "Elec": "Electric"}
 
@@ -81,7 +86,14 @@ class OurData:
         for m in re.finditer(r"\[(ITEM_\w+)\]\s*=\s*\{\s*\.name\s*=\s*(?:ITEM_NAME|COMPOUND_STRING|_)\(\"([^\"]*)\"\)",
                              rd("src/data/items.h") + rd("src/data/items_galar.h")):    # + Galar's own (swsh_items.py)
             self.items_by_name.setdefault(norm(m.group(2)), m.group(1))
-        self.item_consts = set(re.findall(r"(ITEM_\w+)\s*=", rd("include/constants/items.h")))
+        self.item_consts = set(re.findall(r"\b(ITEM_\w+)\s*=", rd("include/constants/items.h")))
+        # our TMs and HMs by the move they teach (include/constants/tms_hms.h, in TM/HM order)
+        tms = rd("include/constants/tms_hms.h")
+        self.tm_by_move = {}
+        for kind, a, b in (("TM", "FOREACH_TM", "FOREACH_HM"), ("HM", "FOREACH_HM", None)):
+            body = re.sub(r"/\*.*?\*/", "", tms[tms.index(a):tms.index(b) if b else None], flags=re.S)
+            for k, mv in enumerate(re.findall(r"F\((\w+)\)", body)):
+                self.tm_by_move.setdefault("MOVE_" + mv, "ITEM_%s_%s" % (kind, mv))   # ITEM_TM_<move>
         # moves
         self.moves_by_name = {}
         for m in re.finditer(r"\[(MOVE_\w+)\]\s*=\s*\{\s*\.name\s*=\s*(?:COMPOUND_STRING|_)\(\"([^\"]*)\"\)",
@@ -135,6 +147,7 @@ class HackData:
             self.item_names.append(t)
             i += 1
         self.item_names = self.item_names[:len(self.item_names) - bad]
+        self.tm_moves = struct.unpack_from("<128H", r.b, HACK_TM_MOVES)
 
 
 class Matcher:
@@ -211,12 +224,17 @@ class Matcher:
             mm = re.fullmatch(r"(\w+) Mem\.", nm)
             if mm:
                 nm = TYPE_WORDS.get(mm.group(1), mm.group(1)) + " Memory"
-            r = self.o.items_by_name.get(norm(nm))
-            if r is None and re.fullmatch(r"(TM|HM)\d+", nm):
-                r = "ITEM_" + nm[:2] + nm[2:].zfill(2)
-                if r not in self.o.item_consts:     # ours go up to TM117
-                    r = None
-            if r is None:
+            tm = re.fullmatch(r"(TM|HM)(\d+)", nm)
+            if tm:
+                # by the move it teaches, not its number: our TM of that move
+                k = int(tm.group(2)) - 1 + (120 if tm.group(1) == "HM" else 0)
+                mv = self.move(self.h.tm_moves[k])
+                r = self.o.tm_by_move.get(mv)
+                if r is None:
+                    nm = f"{nm} ({mv})"
+            else:
+                r = self.o.items_by_name.get(norm(nm))
+            if r is None and not tm:
                 for alt in (nm.replace("Ball", " Ball"), nm + "s", nm.rstrip("s")):
                     r = self.o.items_by_name.get(norm(alt))
                     if r:

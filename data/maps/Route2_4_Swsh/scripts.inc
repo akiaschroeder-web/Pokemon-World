@@ -21,12 +21,12 @@ Swsh_EventScript_816F67F::
 	goto_if 0, Swsh_EventScript_81A7ABD
 	loadword 0, Swsh_Text_819D74E
 	callstd 4
-	checkitemspace ITEM_HM_DEFOG, 1
+	checkitemspace ITEM_HM_DIVE, 1
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_81A7AC7
-	additem ITEM_HM_DEFOG, 1
+	additem ITEM_HM_DIVE, 1
 	loadword 0, Swsh_Text_819D7A1
-	setorcopyvar VAR_0x8000, ITEM_HM_DEFOG
+	setorcopyvar VAR_0x8000, ITEM_HM_DIVE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 257
 	callstd 12
@@ -42,7 +42,7 @@ Swsh_EventScript_816F701::
 	end
 Swsh_EventScript_816F70B::
 	buffernumberstring STR_VAR_1, 10
-	bufferitemname STR_VAR_2, ITEM_HM_DEFOG
+	bufferitemname STR_VAR_2, ITEM_HM_DIVE
 	return
 Swsh_EventScript_816F714::
 	loadword 0, Swsh_Text_819D81E

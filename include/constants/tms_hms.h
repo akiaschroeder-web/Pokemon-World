@@ -120,7 +120,19 @@
     F(DRAGON_TAIL) \
     F(WORK_UP) \
     F(WILD_CHARGE) \
-    F(SNARL)
+    F(SNARL) \
+    /* Pokémon World: TM118-128, Galar's TMs and HMs for moves the list above has no TM for (in the hack's order; tools/pokemon_world/swsh_items.py) */ \
+    F(PLAY_ROUGH) \
+    F(LEECH_LIFE) \
+    F(LIQUIDATION) \
+    F(INFESTATION) \
+    F(POWER_UP_PUNCH) \
+    F(DAZZLING_GLEAM) \
+    F(BRUTAL_SWING) \
+    F(SMART_STRIKE) \
+    F(AURORA_VEIL) \
+    F(NATURE_POWER) \
+    F(ROCK_CLIMB)
 
 #define FOREACH_HM(F) \
     F(CUT) \

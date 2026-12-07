@@ -19,7 +19,7 @@ Swsh_EventScript_828E2C0::
 	goto_if 1, Swsh_EventScript_828E2EC
 	loadword 0, Swsh_Text_828E200
 	callstd 6
-	setorcopyvar VAR_0x8000, ITEM_TM53
+	setorcopyvar VAR_0x8000, ITEM_HM_SURF
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_828E2F6

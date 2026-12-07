@@ -503,7 +503,7 @@ Swsh_EventScript_8938510::
 	waitmoncry
 	setflag FLAG_SWSH_0904
 	setflag FLAG_SWSH_090C
-	setwildbattle SPECIES_VESPIQUEN, 24, ITEM_TM54
+	setwildbattle SPECIES_VESPIQUEN, 24, ITEM_TM_FALSE_SWIPE
 	dowildbattle
 	playmoncry SPECIES_VESPIQUEN, 0
 	waitmoncry

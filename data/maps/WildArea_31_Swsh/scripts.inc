@@ -1815,7 +1815,7 @@ Swsh_Mart_82A8C8C:
 	.2byte ITEM_ABOMASITE
 	.2byte ITEM_GALLADITE
 	.2byte ITEM_AUDINITE
-	.2byte ITEM_NONE
+	.2byte ITEM_MAX_SOUP
 	pokemartlistend
 
 Swsh_Text_88A6ED2::

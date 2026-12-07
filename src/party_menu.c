@@ -6159,6 +6159,54 @@ void ItemUseCB_DynamaxCandy(u8 taskId, TaskFunc task)
 #undef tState
 #undef tMonId
 #undef tDynamaxLevel
+
+// Pokémon World: Galar's Max Soup gives a Pokémon that has a Gigantamax form the Gigantamax
+// Factor, or takes it away if it has it (as the hack's "Max Candy" did).
+static void Task_MaxSoup(u8 taskId)
+{
+    static const u8 sText_Gained[] = _("{STR_VAR_1} can now\nGigantamax!{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_Lost[] = _("{STR_VAR_1} can no longer\nGigantamax.{PAUSE_UNTIL_PRESS}");
+    s16 *data = gTasks[taskId].data;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][data[1]];
+    bool32 factor = GetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR);
+
+    switch (data[0])
+    {
+    case 0:
+        if (GetMonData(mon, MON_DATA_IS_EGG)
+         || GetGMaxTargetSpecies(GetMonData(mon, MON_DATA_SPECIES)) == GetMonData(mon, MON_DATA_SPECIES))
+        {
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+            return;
+        }
+        gPartyMenuUseExitCallback = TRUE;
+        factor = !factor;
+        SetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR, &factor);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        GetMonNickname(mon, gStringVar1);
+        PlaySE(SE_USE_ITEM);
+        StringExpandPlaceholders(gStringVar4, factor ? sText_Gained : sText_Lost);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        data[0]++;
+        break;
+    case 1:
+        if (!IsPartyMenuTextPrinterActive())
+            gTasks[taskId].func = Task_ClosePartyMenu;
+        break;
+    }
+}
+
+void ItemUseCB_MaxSoup(u8 taskId, TaskFunc task)
+{
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = gPartyMenu.slotId;
+    gTasks[taskId].func = Task_MaxSoup;
+}
 #undef tOldFunc
 
 #define tUsedOnSlot   data[0]

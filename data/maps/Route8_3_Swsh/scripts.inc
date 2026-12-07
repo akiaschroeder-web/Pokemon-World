@@ -53,7 +53,7 @@ Swsh_EventScript_8994790::
 	applymovement 3, Swsh_Movement_899483E
 	waitmovement 0
 	setflag FLAG_SWSH_0904
-	setwildbattle SPECIES_GARBODOR, 50, ITEM_TM54
+	setwildbattle SPECIES_GARBODOR, 50, ITEM_TM_FALSE_SWIPE
 	dowildbattle
 	playmoncry SPECIES_GARBODOR, 0
 	waitmoncry

@@ -51,3 +51,5 @@ const u32 gItemIcon_Cutter_Galar[] = INCGFX_U32("graphics/items/icons/galar/cutt
 const u16 gItemIconPalette_Cutter_Galar[] = INCGFX_U16("graphics/items/icons/galar/cutter.png", ".gbapal");
 const u32 gItemIcon_QuickFly_Galar[] = INCGFX_U32("graphics/items/icons/galar/quick_fly.png", ".4bpp.smol");
 const u16 gItemIconPalette_QuickFly_Galar[] = INCGFX_U16("graphics/items/icons/galar/quick_fly.png", ".gbapal");
+const u32 gItemIcon_MaxSoup_Galar[] = INCGFX_U32("graphics/items/icons/galar/max_soup.png", ".4bpp.smol");
+const u16 gItemIconPalette_MaxSoup_Galar[] = INCGFX_U16("graphics/items/icons/galar/max_soup.png", ".gbapal");

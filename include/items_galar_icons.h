@@ -53,4 +53,6 @@ extern const u32 gItemIcon_Cutter_Galar[];
 extern const u16 gItemIconPalette_Cutter_Galar[];
 extern const u32 gItemIcon_QuickFly_Galar[];
 extern const u16 gItemIconPalette_QuickFly_Galar[];
+extern const u32 gItemIcon_MaxSoup_Galar[];
+extern const u16 gItemIconPalette_MaxSoup_Galar[];
 #endif
