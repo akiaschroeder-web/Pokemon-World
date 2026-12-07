@@ -1578,8 +1578,12 @@ void BattleSetup_StartTrainerBattle(void)
     }
 
     // RIVAL_BATTLE_TUTORIAL is 3, so it includes RIVAL_BATTLE_HEAL_AFTER's bit: test for both bits,
-    // or every heal-after rival battle (Unova's Bianca and Cheren) became Birch's Zigzagoon battle
-    if (TRAINER_BATTLE_PARAM.earlyRival && (GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL) == RIVAL_BATTLE_TUTORIAL)
+    // or every heal-after rival battle (Unova's Bianca and Cheren) became Birch's Zigzagoon battle.
+    // Only FireRed's rules have a tutorial rival battle (Oak's): anywhere else the first battle is
+    // Birch's Zigzagoon, so Galar's first Hop battle (the hack's FireRed-style tutorial flag) stays
+    // a plain rival battle that heals after a loss.
+    if (TRAINER_BATTLE_PARAM.earlyRival && (GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL) == RIVAL_BATTLE_TUTORIAL
+     && IsFrlgRegion())
         gBattleTypeFlags |= BATTLE_TYPE_FIRST_BATTLE;
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
