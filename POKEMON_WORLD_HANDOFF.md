@@ -189,6 +189,8 @@ sprite chosen at setup.
 - Heart & Soul's female player is **Kris** (Crystal), not Lyra: it has no Lyra sprites. Lyra would need new overworld and battle sprites.
 
 ## Status (Nov 22, 2026)
+Boot: Emerald's copyright screen and Game Freak logo (scene 1 of Emerald's opening, cut off once the logo fades), then straight to the Pokémon World title (`src/intro.c`). The RHH intro and Platinum's opening (`src/sinnoh_opening.c`) no longer play.
+
 Working in the browser: boot, intro, title, main menu, the PW character select, Birch's speech with its text box, and the naming screen.
 
 - **Fixed:** after character select, BG0's tilemap buffer was freed but BG0 still pointed at it, so the text box got drawn as tilemap. The fix is `UnsetBgTilemapBuffer(0)` after `FreeAllWindowBuffers` in `src/main_menu.c`. It's a real bug on hardware too.

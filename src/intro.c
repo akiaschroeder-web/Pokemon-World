@@ -154,6 +154,7 @@ enum {
 #define TIMER_BIG_DROP_FALLS            251
 #define TIMER_LOGO_BLEND_OUT            256
 #define TIMER_LOGO_DISAPPEAR            272
+#define TIMER_PW_SPLASH_END             336     // Pokémon World: the logo's blend out is done
 #define TIMER_SMALL_DROP_1              368
 #define TIMER_SMALL_DROP_2              384
 #define TIMER_SPARKLES                  560
@@ -1106,13 +1107,10 @@ static u8 SetUpCopyrightScreen(void)
     case COPYRIGHT_START_INTRO:
         if (UpdatePaletteFade())
             break;
-#if EXPANSION_INTRO == TRUE
-        SetMainCallback2(CB2_ExpansionIntro);
-        CreateTask(Task_HandleExpansionIntro, 0);
-#else
+        // Pokémon World: Emerald's copyright and Game Freak splash, then straight into the title
+        // (no RHH intro, no Platinum opening; see Task_Scene1_WaterDrops)
         CreateTask(Task_Scene1_Load, 0);
         SetMainCallback2(MainCB2_Intro);
-#endif
         if (gMultibootProgramStruct.gcmb_field_2 != 0)
         {
             if (gMultibootProgramStruct.gcmb_field_2 == 2)
@@ -1161,12 +1159,8 @@ void CB2_InitCopyrightScreenAfterTitleScreen(void)
 
 void Task_Scene1_Load(u8 taskId)
 {
-    if (!IS_FRLG)
-    {
-        // Proyecto Sinnoh: película de inicio de Platino
-        StartSinnohOpening(taskId);
-        return;
-    }
+    // Pokémon World: Emerald's opening again (its Game Freak splash only), not Platinum's
+    // (src/sinnoh_opening.c, StartSinnohOpening)
     SetVBlankCallback(NULL);
     sIntroCharacterGender = MOD(Random(), GENDER_COUNT);
     IntroResetGpuRegs();
@@ -1237,6 +1231,16 @@ static void Task_Scene1_WaterDrops(u8 taskId)
 
     if (gIntroFrameCounter == TIMER_LOGO_BLEND_OUT)
         CreateTask(Task_BlendLogoOut, 0);
+
+    // Pokémon World: the splash ends once the Game Freak logo has gone; fade to white (the title
+    // fades in from white) instead of going on into the rest of Emerald's opening
+    if (gIntroFrameCounter == TIMER_PW_SPLASH_END)
+    {
+        FadeOutBGM(4);
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 0, 16, RGB_WHITEALPHA);
+        SetMainCallback2(MainCB2_EndIntro);
+        return;
+    }
 
     if (gIntroFrameCounter == TIMER_SMALL_DROP_1)
         CreateWaterDrop(48, 0, 0x400, 5, 0x70, TRUE);
