@@ -85,7 +85,8 @@ struct TrainerMon
     u8 dynamaxLevel:4;
     u8 padding2:4;
     u32 tags;
-    u16 shadowId;   // Pokémon World: a Shadow Pokémon (SHADOW_XD_*, include/shadow_pokemon.h); 0: not
+    u16 shadowId;   // Pokémon World: a Shadow Pokémon: SHADOW_GENERIC, or one of XD's (SHADOW_XD_*); 0: not
+    u16 heartMax;   // its heart gauge (0: XD's, or worked out from its level; include/shadow_pokemon.h)
 };
 
 #define TRAINER_PARTY(partyArray) partyArray, .partySize = ARRAY_COUNT(partyArray)

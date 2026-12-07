@@ -1,4 +1,4 @@
-// Pokémon World: Shadow Pokémon, as in Pokémon XD: Gale of Darkness. See include/shadow_pokemon.h.
+// Pokémon World: Shadow Pokémon, with Pokémon XD's rules. See include/shadow_pokemon.h.
 #include "global.h"
 #include "pokemon.h"
 #include "random.h"
@@ -20,7 +20,7 @@ void ClearShadowSaveData(void)
 
 void ShadowSaveData_Loaded(bool32 ok)
 {
-    // a save from before Shadow Pokémon (no Shadow sector): nothing to keep
+    // a save from before Shadow Pokémon (no Shadow sector), or an older layout of it: nothing to keep
     if (!ok || gShadowSaveData.magic != SHADOW_SAVE_MAGIC)
         ClearShadowSaveData();
 }
@@ -40,111 +40,171 @@ bool32 IsMonShadow(struct Pokemon *mon)
     return IsBoxMonShadow(&mon->box);
 }
 
-static u32 FindPlayerShadowId(u32 personality)
+static struct ShadowState *FindShadowState(u32 personality)
 {
     u32 i;
 
-    for (i = 1; i <= SHADOW_ID_MAX; i++)
+    for (i = 0; i < SHADOW_STATE_COUNT; i++)
     {
-        if ((gShadowSaveData.mons[i].flags & SHADOW_FLAG_SNAGGED) && gShadowSaveData.mons[i].personality == personality)
-            return i;
+        if ((gShadowSaveData.mons[i].flags & SHADOW_FLAG_USED) && gShadowSaveData.mons[i].personality == personality)
+            return &gShadowSaveData.mons[i];
     }
-    return SHADOW_NONE;
-}
-
-u32 GetBoxMonShadowId(struct BoxPokemon *boxMon)
-{
-    if (!IsBoxMonShadow(boxMon))
-        return SHADOW_NONE;
-    return FindPlayerShadowId(GetBoxMonData(boxMon, MON_DATA_PERSONALITY));
+    return NULL;
 }
 
 struct ShadowState *GetBoxMonShadowState(struct BoxPokemon *boxMon)
 {
-    u32 id = GetBoxMonShadowId(boxMon);
-
-    return id == SHADOW_NONE ? NULL : &gShadowSaveData.mons[id];
+    if (!IsBoxMonShadow(boxMon))
+        return NULL;
+    return FindShadowState(GetBoxMonData(boxMon, MON_DATA_PERSONALITY));
 }
 
-void MakeMonShadow(struct Pokemon *mon, u32 shadowId, bool32 keepMoves)
+// XD's heart gauges run from 1500 (early, weak Pokémon) to 9000 for strong ones at level 40-50, and
+// 10000-12000 for its legendaries. This follows the level and base stats the same way.
+u32 GetDefaultShadowHeartMax(u32 species, u32 level)
 {
-    const struct ShadowPokemonInfo *info = &gShadowPokemonInfo[shadowId];
+    u32 heart = level * 130 + GetSpeciesBaseStatTotal(species) * 4;
+
+    if (gSpeciesInfo[species].isRestrictedLegendary || gSpeciesInfo[species].isMythical)
+        heart = heart * 13 / 10;
+    heart = (heart + 50) / 100 * 100;
+    return min(max(heart, 1500), 12000);
+}
+
+// XD-style Shadow moves: a damaging one for its level (physical or special, whichever it's better at)
+// and a status one, then the two last moves it knows.
+static const u16 sShadowStatusMoves[] = {MOVE_SHADOW_HOLD, MOVE_SHADOW_MIST, MOVE_SHADOW_SHED, MOVE_SHADOW_DOWN, MOVE_SHADOW_PANIC};
+
+static void GiveGenericShadowMoves(struct Pokemon *mon)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES), level = GetMonData(mon, MON_DATA_LEVEL);
+    bool32 special = GetSpeciesBaseSpAttack(species) > GetSpeciesBaseAttack(species);
+    u16 kept[MAX_MON_MOVES], attack;
+    u32 i, n = 0;
+
+    if (level < 25)
+        attack = special ? MOVE_SHADOW_WAVE : MOVE_SHADOW_BLITZ;
+    else if (level < 40)
+        attack = special ? MOVE_SHADOW_RAVE : MOVE_SHADOW_RUSH;
+    else
+        attack = special ? MOVE_SHADOW_STORM : MOVE_SHADOW_BREAK;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u16 move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        if (move != MOVE_NONE && !IsShadowMove(move))
+            kept[n++] = move;
+    }
+    SetMonMoveSlot(mon, attack, 0);
+    SetMonMoveSlot(mon, sShadowStatusMoves[GetMonData(mon, MON_DATA_PERSONALITY) % ARRAY_COUNT(sShadowStatusMoves)], 1);
+    SetMonMoveSlot(mon, n >= 2 ? kept[n - 2] : MOVE_NONE, 2);
+    SetMonMoveSlot(mon, n >= 1 ? kept[n - 1] : MOVE_NONE, 3);
+    if (n == 1)   // only one: keep it in the third slot
+    {
+        SetMonMoveSlot(mon, kept[0], 2);
+        SetMonMoveSlot(mon, MOVE_NONE, 3);
+    }
+}
+
+u32 MakeMonShadow(struct Pokemon *mon, u32 preset, u32 heartMax, bool32 keepMoves)
+{
     u32 isShadow = TRUE, i;
+    bool32 isXD = preset != SHADOW_GENERIC && preset != SHADOW_NONE && preset < SHADOW_POKEMON_COUNT;
 
     SetMonData(mon, MON_DATA_IS_SHADOW, &isShadow);
     if (!keepMoves)
     {
-        for (i = 0; i < MAX_MON_MOVES; i++)
-            SetMonMoveSlot(mon, info->moves[i], i);
+        if (isXD)
+        {
+            for (i = 0; i < MAX_MON_MOVES; i++)
+                SetMonMoveSlot(mon, gShadowPokemonInfo[preset].moves[i], i);
+        }
+        else
+        {
+            GiveGenericShadowMoves(mon);
+        }
     }
+    if (heartMax == 0)
+        heartMax = isXD ? gShadowPokemonInfo[preset].heartMax
+                        : GetDefaultShadowHeartMax(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_LEVEL));
+    return heartMax;
 }
 
-void CreateShadowMon(struct Pokemon *mon, u32 shadowId, struct OriginalTrainerId trainerId)
+void CreateXDShadowMon(struct Pokemon *mon, u32 preset, struct OriginalTrainerId trainerId)
 {
-    const struct ShadowPokemonInfo *info = &gShadowPokemonInfo[shadowId];
+    const struct ShadowPokemonInfo *info = &gShadowPokemonInfo[preset];
 
     CreateMon(mon, info->species, info->level, Random32(), trainerId);
-    MakeMonShadow(mon, shadowId, FALSE);
+    MakeMonShadow(mon, preset, 0, FALSE);
 }
 
-void RegisterPlayerShadowMon(struct Pokemon *mon, u32 shadowId)
+bool32 RegisterPlayerShadowMon(struct Pokemon *mon, u32 heartMax, u32 preset)
 {
-    struct ShadowState *state;
+    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY), i;
+    struct ShadowState *state = FindShadowState(personality);
 
-    if (shadowId == SHADOW_NONE || shadowId >= SHADOW_POKEMON_COUNT)
-        return;
-    state = &gShadowSaveData.mons[shadowId];
-    state->personality = GetMonData(mon, MON_DATA_PERSONALITY);
-    state->heart = gShadowPokemonInfo[shadowId].heartMax;
-    state->flags = (state->flags | SHADOW_FLAG_SNAGGED | SHADOW_FLAG_SEEN) & ~(SHADOW_FLAG_PURIFIED | SHADOW_FLAG_REVERSE);
+    for (i = 0; state == NULL && i < SHADOW_STATE_COUNT; i++)
+    {
+        if (!(gShadowSaveData.mons[i].flags & SHADOW_FLAG_USED))
+            state = &gShadowSaveData.mons[i];
+    }
+    if (state == NULL)
+        return FALSE;
+    state->personality = personality;
+    state->heartMax = heartMax ? heartMax : MakeMonShadow(mon, preset, 0, TRUE);
+    state->heart = state->heartMax;
+    state->flags = SHADOW_FLAG_USED;
     state->steps = 0;
+    state->preset = preset;
+    return TRUE;
 }
 
 // --- the current battle's Shadow Pokémon (the opponents')
 
-static EWRAM_DATA struct { u32 personality; u16 shadowId; } sBattleShadowIds[PARTY_SIZE * 2] = {0};
+static EWRAM_DATA struct { u32 personality; u16 heartMax; u16 preset; } sBattleShadow[PARTY_SIZE * 2] = {0};
 
-void ClearBattleShadowIds(void)
+void ClearBattleShadowInfo(void)
 {
-    memset(sBattleShadowIds, 0, sizeof(sBattleShadowIds));
+    memset(sBattleShadow, 0, sizeof(sBattleShadow));
 }
 
-void SetBattleShadowId(u32 personality, u32 shadowId)
+void SetBattleShadowInfo(u32 personality, u32 heartMax, u32 preset)
 {
     u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(sBattleShadowIds); i++)
+    for (i = 0; i < ARRAY_COUNT(sBattleShadow); i++)
     {
-        if (sBattleShadowIds[i].shadowId == SHADOW_NONE || sBattleShadowIds[i].personality == personality)
+        if (sBattleShadow[i].heartMax == 0 || sBattleShadow[i].personality == personality)
         {
-            sBattleShadowIds[i].personality = personality;
-            sBattleShadowIds[i].shadowId = shadowId;
-            if (shadowId < SHADOW_ID_MAX + 1)
-                gShadowSaveData.mons[shadowId].flags |= SHADOW_FLAG_SEEN;
+            sBattleShadow[i].personality = personality;
+            sBattleShadow[i].heartMax = heartMax;
+            sBattleShadow[i].preset = preset;
             return;
         }
     }
 }
 
-u32 GetBattleShadowId(u32 personality)
+bool32 GetBattleShadowInfo(u32 personality, u32 *heartMax, u32 *preset)
 {
     u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(sBattleShadowIds); i++)
+    for (i = 0; i < ARRAY_COUNT(sBattleShadow); i++)
     {
-        if (sBattleShadowIds[i].shadowId != SHADOW_NONE && sBattleShadowIds[i].personality == personality)
-            return sBattleShadowIds[i].shadowId;
+        if (sBattleShadow[i].heartMax != 0 && sBattleShadow[i].personality == personality)
+        {
+            *heartMax = sBattleShadow[i].heartMax;
+            *preset = sBattleShadow[i].preset;
+            return TRUE;
+        }
     }
-    return SHADOW_NONE;
+    return FALSE;
 }
 
-u32 GetShadowHeartBars(u32 shadowId)
+u32 GetShadowHeartBars(const struct ShadowState *state)
 {
-    u32 max = gShadowPokemonInfo[shadowId].heartMax, heart = gShadowSaveData.mons[shadowId].heart;
-
-    if (max == 0 || heart == 0)
+    if (state == NULL || state->heartMax == 0 || state->heart == 0)
         return 0;
-    if (heart >= max)
+    if (state->heart >= state->heartMax)
         return 5;
-    return (heart * 5 + max - 1) / max;   // a bar is a fifth; a bar partly left counts
+    return (state->heart * 5 + state->heartMax - 1) / state->heartMax;   // a bar is a fifth; a bar partly left counts
 }

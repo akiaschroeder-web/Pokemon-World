@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
@@ -122,6 +123,18 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
     {
     case BATTLE_WEATHER_FOG:
     case BATTLE_WEATHER_STRONG_WINDS:
+        break;
+    case BATTLE_WEATHER_SHADOW_SKY:   // Pokémon World: XD's Shadow Sky hurts all but Shadow Pokémon
+        if (!IsMonShadow(GetBattlerMon(battler))
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
+         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SHADOW_SKY;
+            BattleScriptCall(BattleScript_DamagingWeather);
+            effect = TRUE;
+        }
         break;
     case BATTLE_WEATHER_RAIN:
     case BATTLE_WEATHER_RAIN_PRIMAL:

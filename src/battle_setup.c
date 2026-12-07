@@ -515,7 +515,7 @@ static void DoBattlePikeWildBattle(void)
 
 static void DoTrainerBattle(void)
 {
-    ClearBattleShadowIds();   // Pokémon World: the opponents' Shadow Pokémon (include/shadow_pokemon.h)
+    ClearBattleShadowInfo();   // Pokémon World: the opponents' Shadow Pokémon (include/shadow_pokemon.h)
     CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_A][0], TRAINER_BATTLE_PARAM.opponentA);
     if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && !BATTLE_TWO_VS_ONE_OPPONENT)
         CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_B][0], TRAINER_BATTLE_PARAM.opponentB);

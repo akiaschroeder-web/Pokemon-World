@@ -315,6 +315,19 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .animation = B_ANIM_STRONG_WINDS,
         .type = BATTLE_WEATHER_STRONG_WINDS,
     },
+
+    // Pokémon World: XD's Shadow Sky: hurts all but Shadow Pokémon, powers up Shadow moves
+    [BATTLE_WEATHER_SHADOW_SKY] =
+    {
+        .flag = B_WEATHER_SHADOW_SKY,
+        .rock = HOLD_EFFECT_NONE,
+        .abilityStartMessage = B_MSG_STARTED_DRIZZLE, // Placeholder (no Ability starts it)
+        .moveStartMessage = B_MSG_STARTED_SHADOW_SKY,
+        .endMessage = B_MSG_WEATHER_END_SHADOW_SKY,
+        .continuesMessage = B_MSG_WEATHER_TURN_SHADOW_SKY,
+        .animation = B_ANIM_FOG_CONTINUES,
+        .type = BATTLE_WEATHER_SHADOW_SKY,
+    },
 };
 
 enum BattleWeather GetBattleWeather(u32 weather)
@@ -7473,6 +7486,10 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
         return UQ_4_12(1.5);
     if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_UTILITY_UMBRELLA)
         return UQ_4_12(1.0);
+
+    // Pokémon World: XD's Shadow Sky powers up Shadow moves by half
+    if ((ctx->weather | attackerWeather) & B_WEATHER_SHADOW_SKY)
+        return IsShadowMove(ctx->move) ? UQ_4_12(1.5) : UQ_4_12(1.0);
 
     if (ctx->weather & B_WEATHER_SUN || attackerWeather & B_WEATHER_SUN) // called because utility umbrella is only active on the defender for this calc.
     {

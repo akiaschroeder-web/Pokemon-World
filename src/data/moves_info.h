@@ -22539,14 +22539,15 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Darkens the sky; it hurts\n"
             "all but Shadow Pokémon."),
-        .effect = EFFECT_DO_NOTHING,
+        .effect = EFFECT_WEATHER,
         .power = 0,
         .type = TYPE_MYSTERY,
         .accuracy = 100,
         .pp = 40,
-        .target = TARGET_ALL_BATTLERS,
+        .target = TARGET_FIELD,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .weatherType = BATTLE_WEATHER_SHADOW_SKY },
         .ignoresKingsRock = TRUE,
         .mirrorMoveBanned = TRUE,
         .meFirstBanned = TRUE,

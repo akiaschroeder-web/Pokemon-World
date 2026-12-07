@@ -727,6 +727,10 @@ enum StringID
     STRINGID_BELCHCANTUSE,
     STRINGID_PKMNMOVEDTOCENTER, // Pokémon World: triple battles' Shift
     STRINGID_PKMNSMOVEDTOCENTER, // Pokémon World: a triple battle's last two
+    STRINGID_SHADOWSKYBEGAN,     // Pokémon World: XD's Shadow Sky
+    STRINGID_SHADOWSKYCONTINUES,
+    STRINGID_SHADOWSKYFADED,
+    STRINGID_PKMNHURTBYSHADOWSKY,
     STRINGID_COUNT
 };
 
@@ -775,6 +779,7 @@ enum MoveWeatherChangeStringID
     B_MSG_STARTED_HAIL,
     B_MSG_STARTED_SNOW,
     B_MSG_STARTED_FOG,
+    B_MSG_STARTED_SHADOW_SKY,   // Pokémon World
 };
 
 // gAbilityWeatherChangeStringId
@@ -802,6 +807,7 @@ enum WeatherEndStringID
     B_MSG_WEATHER_END_EXTREMELY_HARSH_SUNLIGHT,
     B_MSG_WEATHER_END_HEAVY_RAIN,
     B_MSG_WEATHER_END_STRONG_WINDS,
+    B_MSG_WEATHER_END_SHADOW_SKY,   // Pokémon World
     B_MSG_WEATHER_END_COUNT
 };
 
@@ -816,6 +822,7 @@ enum WeatherTurnStringID
     B_MSG_WEATHER_TURN_SNOW,
     B_MSG_WEATHER_TURN_FOG,
     B_MSG_WEATHER_TURN_STRONG_WINDS,
+    B_MSG_WEATHER_TURN_SHADOW_SKY,   // Pokémon World
 };
 
 // gSandStormHailSnowContinuesStringIds / gSandStormHailDmgStringIds/ gSandStormHailSnowEndStringIds
@@ -823,6 +830,7 @@ enum SandstormHailSnowStringID
 {
     B_MSG_SANDSTORM,
     B_MSG_HAIL,
+    B_MSG_SHADOW_SKY,   // Pokémon World (damage only)
 };
 
 // gReflectLightScreenSafeguardStringIds

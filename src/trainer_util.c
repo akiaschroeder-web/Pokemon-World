@@ -221,11 +221,11 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         SetMonData(mon, MON_DATA_TERA_TYPE, &data);
     }
 
-    // Pokémon World: a Shadow Pokémon (XD's moves for it unless the party gives some)
+    // Pokémon World: a Shadow Pokémon (Shadow moves for it unless the party gives it moves)
     if (trainerMon->shadowId != SHADOW_NONE)
     {
-        MakeMonShadow(mon, trainerMon->shadowId, trainerMon->moves[0] != MOVE_NONE);
-        SetBattleShadowId(GetMonData(mon, MON_DATA_PERSONALITY), trainerMon->shadowId);
+        u32 heartMax = MakeMonShadow(mon, trainerMon->shadowId, trainerMon->heartMax, trainerMon->moves[0] != MOVE_NONE);
+        SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), heartMax, trainerMon->shadowId);
     }
 
     CalculateMonStats(mon);

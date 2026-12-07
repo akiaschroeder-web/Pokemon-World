@@ -94,8 +94,10 @@ struct Pokemon
     struct String tera_type;
     int tera_type_line;
 
-    struct String shadow;   // Pokémon World: a Shadow Pokémon's Shadow ID (SHADOW_XD_*)
+    struct String shadow;   // Pokémon World: a Shadow Pokémon ("Yes", or one of XD's: "XD Teddiursa")
     int shadow_line;
+    int heart_gauge;        // its heart gauge's size (optional)
+    int heart_gauge_line;
 
     struct String moves[MAX_MON_MOVES];
     int moves_n;
@@ -1527,6 +1529,14 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
                 pokemon->shadow_line = value.location.line;
                 pokemon->shadow = token_string(&value);
             }
+            else if (is_literal_token(&key, "Heart Gauge"))
+            {
+                if (pokemon->heart_gauge_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Heart Gauge'");
+                pokemon->heart_gauge_line = value.location.line;
+                if (!token_int(p, &value, &pokemon->heart_gauge))
+                    any_error = !show_parse_error(p);
+            }
             else if (is_literal_token(&key, "Tags"))
             {
                 if (pokemon->tags_line)
@@ -1537,7 +1547,7 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
             }
             else
             {
-                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Dynamax Level', 'Gigantamax', 'Tera Type', or 'Shadow'");
+                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Dynamax Level', 'Gigantamax', 'Tera Type', 'Shadow', or 'Heart Gauge'");
             }
         }
 
@@ -2158,6 +2168,12 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
                 fprintf(f, "            .shadowId = ");
                 fprint_constant(f, "SHADOW", pokemon->shadow);
                 fprintf(f, ",\n");
+            }
+
+            if (pokemon->heart_gauge_line)
+            {
+                fprintf(f, "#line %d\n", pokemon->heart_gauge_line);
+                fprintf(f, "            .heartMax = %d,\n", pokemon->heart_gauge);
             }
 
             if (pokemon->tags_line)

@@ -2,9 +2,9 @@
 
 Usage: python3 tools/pokemon_world/shadow/make_shadow_data.py
 
-Each of XD's Shadow Pokémon gets a Shadow ID, SHADOW_XD_<SPECIES> (XD's order, from 1; 0 is none):
-trainers' parties name it ("Shadow: SHADOW_XD_TEDDIURSA"), and the save keeps each one's heart gauge
-by that ID (src/shadow_pokemon.c). Room is left up to SHADOW_ID_MAX for Colosseum's and our own.
+Any Pokémon can be a Shadow Pokémon ("Shadow: Yes" in a trainer's party, SHADOW_GENERIC); XD's own
+are presets, SHADOW_XD_<SPECIES> (XD's order, from 1; 0 is none), with XD's level, moves and heart
+gauge ("Shadow: XD Teddiursa"). See include/shadow_pokemon.h.
 
 Writes (generated, rewritten on every run):
   include/constants/shadow_pokemon.h    SHADOW_XD_* ids
@@ -69,11 +69,12 @@ def main():
             rows.append((int(r["num"]), const(r["species"]), sp, int(r["level"]), int(r["heart"]), slots, purified))
 
     h = [f"// {GEN}\n#ifndef GUARD_CONSTANTS_SHADOW_POKEMON_H\n#define GUARD_CONSTANTS_SHADOW_POKEMON_H\n\n",
-         "// Shadow IDs: XD's Shadow Pokémon in XD's order (0: not a Shadow Pokémon)\n#define SHADOW_NONE 0\n"]
+         "// XD's Shadow Pokémon in XD's order, as presets (0: not a Shadow Pokémon)\n#define SHADOW_NONE 0\n"]
     for num, name, *_ in rows:
         h.append(f"#define SHADOW_XD_{name:<12} {num}\n")
-    h.append(f"\n#define SHADOW_POKEMON_COUNT {len(rows) + 1}   // the IDs in use, with SHADOW_NONE\n"
-             "#define SHADOW_ID_MAX 255                  // the save has room for this many\n\n#endif\n")
+    h.append(f"\n#define SHADOW_POKEMON_COUNT {len(rows) + 1}   // XD's, with SHADOW_NONE\n"
+             "#define SHADOW_GENERIC 1023                // any Pokémon (not one of XD's)\n"
+             "#define SHADOW_YES SHADOW_GENERIC          // \"Shadow: Yes\" in a trainer's party\n\n#endif\n")
     write("include/constants/shadow_pokemon.h", "".join(h))
 
     d = [f"// {GEN}\n// purifiedMoves: what each Shadow move becomes on purification (MOVE_NONE: a regular move, kept)\n"

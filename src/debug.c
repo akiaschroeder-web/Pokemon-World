@@ -348,8 +348,10 @@ static void DebugAction_Give_MaxMoney(u8 taskId);
 static void DebugAction_Give_MaxCoins(u8 taskId);
 static void DebugAction_Give_MaxBattlePoints(u8 taskId);
 static void DebugAction_Give_DayCareEgg(u8 taskId);
-static void DebugAction_Shadow_Give(u8 taskId, const void *shadowId);
-static void DebugAction_Shadow_Battle(u8 taskId, const void *shadowIds);
+static void DebugAction_Shadow_Give(u8 taskId, const void *preset);
+static void DebugAction_Shadow_Battle(u8 taskId, const void *presets);
+static void DebugAction_Shadow_MakeLead(u8 taskId);
+static void DebugAction_Shadow_MirrorBattle(u8 taskId);
 
 static void DebugAction_Sound_SE(u8 taskId);
 static void DebugAction_Sound_SE_SelectId(u8 taskId);
@@ -935,6 +937,8 @@ static const u16 sDebugShadowBattleBirds[] = {SHADOW_XD_ZAPDOS, SHADOW_XD_MOLTRE
 
 static const struct DebugMenuOption sDebugMenu_Actions_Shadow[] =
 {
+    { COMPOUND_STRING("Make lead Shadow"),      DebugAction_Shadow_MakeLead },
+    { COMPOUND_STRING("Battle: Shadow mirror"), DebugAction_Shadow_MirrorBattle },
     { COMPOUND_STRING("Give Shadow Teddiursa"), DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_TEDDIURSA) },
     { COMPOUND_STRING("Give Shadow Makuhita"),  DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_MAKUHITA) },
     { COMPOUND_STRING("Give Shadow Lugia"),     DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_LUGIA) },
@@ -5090,14 +5094,14 @@ static void DebugAction_Party_BattleSingle(u8 taskId)
     Debug_DestroyMenu_Full(taskId);
 }
 
-// Pokémon World: a Shadow Pokémon from XD's table, given to the player (heart gauge full)
-static void DebugAction_Shadow_Give(u8 taskId, const void *shadowId)
+// Pokémon World: one of XD's Shadow Pokémon, given to the player (heart gauge full)
+static void DebugAction_Shadow_Give(u8 taskId, const void *preset)
 {
     struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
-    u32 id = (uintptr_t)shadowId;
+    u32 id = (uintptr_t)preset;
 
-    CreateShadowMon(mon, id, OTID_STRUCT_PLAYER_ID);
-    RegisterPlayerShadowMon(mon, id);
+    CreateXDShadowMon(mon, id, OTID_STRUCT_PLAYER_ID);
+    RegisterPlayerShadowMon(mon, 0, id);
     GiveCapturedMonToPlayer(mon);
     Free(mon);
     PlaySE(SE_SELECT);
@@ -5105,19 +5109,22 @@ static void DebugAction_Shadow_Give(u8 taskId, const void *shadowId)
     ScriptContext_Enable();
 }
 
-// Pokémon World: a trainer battle with the player's own party against Shadow Pokémon from XD's table
-static void DebugAction_Shadow_Battle(u8 taskId, const void *shadowIds)
+// Pokémon World: the first Pokémon in the party becomes a Shadow Pokémon (its moves too)
+static void DebugAction_Shadow_MakeLead(u8 taskId)
 {
-    const u16 *ids = shadowIds;
-    u32 i;
+    struct Pokemon *mon = &gPlayerParty[0];
 
-    ZeroEnemyPartyMons();
-    ClearBattleShadowIds();
-    for (i = 0; i < PARTY_SIZE && ids[i] != SHADOW_NONE; i++)
+    if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG))
     {
-        CreateShadowMon(&gParties[B_TRAINER_OPPONENT_A][i], ids[i], OTID_STRUCT_RANDOM_NO_SHINY);
-        SetBattleShadowId(GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_PERSONALITY), ids[i]);
+        RegisterPlayerShadowMon(mon, MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+        PlaySE(SE_SELECT);
     }
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+static void StartDebugShadowBattle(u8 taskId)
+{
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     gDebugAIFlags = sDebugTrainers[DIFFICULTY_NORMAL][DEBUG_TRAINER_AI].aiFlags;
     gIsDebugBattle = TRUE;
@@ -5125,6 +5132,43 @@ static void DebugAction_Shadow_Battle(u8 taskId, const void *shadowIds)
     CalculateEnemyPartyCount();
     BattleSetup_StartTrainerBattle_Debug();
     Debug_DestroyMenu_Full(taskId);
+}
+
+// Pokémon World: a trainer battle with the player's own party against XD's Shadow Pokémon
+static void DebugAction_Shadow_Battle(u8 taskId, const void *presets)
+{
+    const u16 *ids = presets;
+    u32 i;
+
+    ZeroEnemyPartyMons();
+    ClearBattleShadowInfo();
+    for (i = 0; i < PARTY_SIZE && ids[i] != SHADOW_NONE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+        CreateXDShadowMon(mon, ids[i], OTID_STRUCT_RANDOM_NO_SHINY);
+        SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), gShadowPokemonInfo[ids[i]].heartMax, ids[i]);
+    }
+    StartDebugShadowBattle(taskId);
+}
+
+// Pokémon World: a trainer battle against Shadow copies of the player's party (any Pokémon can be one)
+static void DebugAction_Shadow_MirrorBattle(u8 taskId)
+{
+    u32 i;
+
+    ZeroEnemyPartyMons();
+    ClearBattleShadowInfo();
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+
+        if (species == SPECIES_NONE || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        CreateMon(mon, species, GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), Random32(), OTID_STRUCT_RANDOM_NO_SHINY);
+        SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+    }
+    StartDebugShadowBattle(taskId);
 }
 
 void CheckEWRAMCounters(struct ScriptContext *ctx)

@@ -3,13 +3,17 @@
 
 #include "constants/shadow_pokemon.h"
 
-// Pokémon World: Shadow Pokémon, as in Pokémon XD: Gale of Darkness (src/shadow_pokemon.c).
+// Pokémon World: Shadow Pokémon, with Pokémon XD: Gale of Darkness's rules (src/shadow_pokemon.c).
 //
-// Every Shadow Pokémon has a Shadow ID (SHADOW_XD_*, include/constants/shadow_pokemon.h) with its
-// species, level, heart gauge size and moves (gShadowPokemonInfo, from XD's data). A Pokémon is a
-// Shadow Pokémon while its isShadow bit (MON_DATA_IS_SHADOW) is set. Once the player has it, the
-// save's Shadow sector (SECTOR_ID_SHADOW) keeps its heart gauge and state by Shadow ID, with its
-// personality value to find it by.
+// Any Pokémon can be a Shadow Pokémon: it is one while its isShadow bit (MON_DATA_IS_SHADOW) is set.
+// Its heart gauge is the size XD gives it (XD's own Shadow Pokémon, the SHADOW_XD_* presets in
+// gShadowPokemonInfo) or one worked out from its level (GetDefaultShadowHeartMax). Once the player
+// has it, the save's Shadow sector (SECTOR_ID_SHADOW) keeps its heart gauge and state, found by the
+// Pokémon's personality value.
+//
+// Trainers' parties: "Shadow: Yes" (any Pokémon; XD-style Shadow moves if the party gives it no
+// moves), "Shadow: XD Teddiursa" (one of XD's, with XD's moves and heart gauge), and optionally
+// "Heart Gauge: 5000".
 
 struct ShadowPokemonInfo
 {
@@ -23,24 +27,26 @@ struct ShadowPokemonInfo
 extern const struct ShadowPokemonInfo gShadowPokemonInfo[SHADOW_POKEMON_COUNT];
 
 // The save's Shadow sector
-#define SHADOW_FLAG_SNAGGED   (1 << 0)   // the player has it (or had it)
+#define SHADOW_FLAG_USED      (1 << 0)   // this entry is a Pokémon of the player's
 #define SHADOW_FLAG_PURIFIED  (1 << 1)
 #define SHADOW_FLAG_REVERSE   (1 << 2)   // in Reverse Mode (lasts after battle, like XD)
-#define SHADOW_FLAG_SEEN      (1 << 3)   // met in battle (for a Shadow Monitor)
 
 struct ShadowState
 {
-    u32 personality;   // the snagged Pokémon's, to find it by
+    u32 personality;   // the Pokémon's, to find it by
     u16 heart;         // the heart gauge: what's left (0: ready to purify)
+    u16 heartMax;
     u8 flags;
     u8 steps;          // steps walked in the party since the gauge last opened (out of 256)
+    u16 preset;        // SHADOW_XD_* if it's one of XD's (for its purified moves), else SHADOW_GENERIC
 };
 
-#define SHADOW_SAVE_MAGIC 0x53484457   // "SHDW"
+#define SHADOW_STATE_COUNT 320             // Shadow Pokémon the player can have at once
+#define SHADOW_SAVE_MAGIC 0x53484432       // "SHD2"
 struct ShadowSaveData
 {
     u32 magic;
-    struct ShadowState mons[SHADOW_ID_MAX + 1];
+    struct ShadowState mons[SHADOW_STATE_COUNT];
 };
 
 extern struct ShadowSaveData gShadowSaveData;
@@ -51,22 +57,24 @@ void ShadowSaveData_Loaded(bool32 ok);   // after the save's Shadow sector was r
 bool32 IsShadowMove(u32 move);
 bool32 IsMonShadow(struct Pokemon *mon);
 bool32 IsBoxMonShadow(struct BoxPokemon *boxMon);
-u32 GetBoxMonShadowId(struct BoxPokemon *boxMon);   // SHADOW_NONE if it isn't one the player has
-struct ShadowState *GetBoxMonShadowState(struct BoxPokemon *boxMon);
+struct ShadowState *GetBoxMonShadowState(struct BoxPokemon *boxMon);   // NULL: not one of the player's
+u32 GetDefaultShadowHeartMax(u32 species, u32 level);
 
-// Makes `mon` the Shadow Pokémon `shadowId` (XD's moves unless keepMoves).
-void MakeMonShadow(struct Pokemon *mon, u32 shadowId, bool32 keepMoves);
-// A new Shadow Pokémon from XD's table (species, level and moves).
-void CreateShadowMon(struct Pokemon *mon, u32 shadowId, struct OriginalTrainerId trainerId);
-// The player now has it (snagged, or given): its heart gauge starts full.
-void RegisterPlayerShadowMon(struct Pokemon *mon, u32 shadowId);
+// Makes `mon` a Shadow Pokémon. preset: SHADOW_XD_* (XD's moves) or SHADOW_GENERIC (XD-style Shadow
+// moves for its level, unless keepMoves). heartMax 0: the preset's or GetDefaultShadowHeartMax's.
+// Returns the heart gauge's size.
+u32 MakeMonShadow(struct Pokemon *mon, u32 preset, u32 heartMax, bool32 keepMoves);
+// One of XD's Shadow Pokémon, new (species, level and moves from XD)
+void CreateXDShadowMon(struct Pokemon *mon, u32 preset, struct OriginalTrainerId trainerId);
+// The player now has it (snagged, or given): its heart gauge starts full. FALSE: no room.
+bool32 RegisterPlayerShadowMon(struct Pokemon *mon, u32 heartMax, u32 preset);
 
-// Opponents' Shadow Pokémon in the current battle, by personality (so a snag knows which one it is)
-void ClearBattleShadowIds(void);
-void SetBattleShadowId(u32 personality, u32 shadowId);
-u32 GetBattleShadowId(u32 personality);
+// The opponents' Shadow Pokémon in the current battle, by personality (for snagging)
+void ClearBattleShadowInfo(void);
+void SetBattleShadowInfo(u32 personality, u32 heartMax, u32 preset);
+bool32 GetBattleShadowInfo(u32 personality, u32 *heartMax, u32 *preset);
 
 // The heart gauge: 0-5 bars filled (5: closed, 0: ready to purify), like XD's
-u32 GetShadowHeartBars(u32 shadowId);
+u32 GetShadowHeartBars(const struct ShadowState *state);
 
 #endif // GUARD_SHADOW_POKEMON_H

@@ -2,7 +2,7 @@
 #ifndef GUARD_CONSTANTS_SHADOW_POKEMON_H
 #define GUARD_CONSTANTS_SHADOW_POKEMON_H
 
-// Shadow IDs: XD's Shadow Pokémon in XD's order (0: not a Shadow Pokémon)
+// XD's Shadow Pokémon in XD's order, as presets (0: not a Shadow Pokémon)
 #define SHADOW_NONE 0
 #define SHADOW_XD_TEDDIURSA    1
 #define SHADOW_XD_VULPIX       2
@@ -88,7 +88,8 @@
 #define SHADOW_XD_POOCHYENA    82
 #define SHADOW_XD_LEDYBA       83
 
-#define SHADOW_POKEMON_COUNT 84   // the IDs in use, with SHADOW_NONE
-#define SHADOW_ID_MAX 255                  // the save has room for this many
+#define SHADOW_POKEMON_COUNT 84   // XD's, with SHADOW_NONE
+#define SHADOW_GENERIC 1023                // any Pokémon (not one of XD's)
+#define SHADOW_YES SHADOW_GENERIC          // "Shadow: Yes" in a trainer's party
 
 #endif
