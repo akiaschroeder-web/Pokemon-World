@@ -26,7 +26,7 @@ from PIL import Image, ImageFilter  # noqa: E402
 
 SRC = 'tools/pokemon_world/title_src'
 OUT = 'graphics/pw_title'
-LOGO_W = 200                # pixels (a multiple of 8); its height follows the logo's shape
+LOGO_W = 184                # pixels (a multiple of 8); its height follows the logo's shape
 LOGO_PALS = 6
 LOGO_PIXEL_COLOURS = 24       # the sprite-art logo's flat colours (shared out over LOGO_PALS)
 EARTH_D = 104               # the Earth's diameter in the tiles (13x13 cells), drawn as pixel art
@@ -73,9 +73,16 @@ def quantize(pixels, n):
         return uniq
     im = Image.new('RGB', (len(pixels), 1))
     im.putdata([rgb(p) for p in pixels])
-    q = im.quantize(n, method=Image.Quantize.MEDIANCUT)
-    pal = q.getpalette()[:3 * n]
-    return list({gba(pal[i:i + 3]) for i in range(0, len(pal), 3)})
+    q = im.quantize(n - 2, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()[:3 * (n - 2)]
+    out = list({gba(pal[i:i + 3]) for i in range(0, len(pal), 3)})
+    # the last two slots go to colours far from all the others (small accents median cut drops)
+    while len(out) < n:
+        worst = max(uniq, key=lambda c: min(dist(c, p) for p in out))
+        if min(dist(worst, p) for p in out) < 24:
+            break
+        out.append(worst)
+    return out
 
 
 def nearest(c, pal, cache):
@@ -108,7 +115,7 @@ def pixelate(im):
     far = lambda c: min((c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2 + (c[2] - p[2]) ** 2 for p in pal)
     for _ in range(4):
         worst = max(set(cs), key=far)
-        if far(worst) < 60 ** 2:
+        if far(worst) < 40 ** 2:
             break
         pal.append(worst)
     flat = [v for c in pal for v in c]
@@ -138,7 +145,9 @@ def pixelate(im):
 
 def logo():
     im = Image.open(os.path.join(SRC, 'logo.png')).convert('RGBA')
-    im = im.crop(im.getchannel('A').getbbox())
+    # crop to its solid pixels: the art has a faint haze off its right side that would
+    # otherwise push the logo left of centre
+    im = im.crop(im.getchannel('A').point(lambda v: 255 if v >= 128 else 0).getbbox())
     w = LOGO_W - 2                                      # room for the outline
     ih = round(im.height * w / im.width)
     h = (ih + 2 + 7) // 8 * 8
