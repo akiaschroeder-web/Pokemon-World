@@ -1,0 +1,198 @@
+[
+ {
+  "name": "SWSH_VS_WILD",
+  "file": "swsh_vs_wild.m4a",
+  "rate": 44100,
+  "samples": 3864681,
+  "loopStart": 1204224
+ },
+ {
+  "name": "SWSH_VS_TRAINER",
+  "file": "swsh_vs_trainer.m4a",
+  "rate": 48000,
+  "samples": 4850091,
+  "loopStart": 831488
+ },
+ {
+  "name": "SWSH_VS_HOP",
+  "file": "swsh_vs_hop.m4a",
+  "rate": 48000,
+  "samples": 8694295,
+  "loopStart": 186368
+ },
+ {
+  "name": "SWSH_VS_MARNIE",
+  "file": "swsh_vs_marnie.m4a",
+  "rate": 48000,
+  "samples": 6796175,
+  "loopStart": 3340288
+ },
+ {
+  "name": "SWSH_SHOWDOWN_MARNIE",
+  "file": "swsh_showdown_marnie.m4a",
+  "rate": 44100,
+  "samples": 7604927,
+  "loopStart": 4429824
+ },
+ {
+  "name": "SWSH_SHOWDOWN_HOP",
+  "file": "swsh_showdown_hop.m4a",
+  "rate": 44100,
+  "samples": 4899639,
+  "loopStart": 974848
+ },
+ {
+  "name": "SWSH_VS_BEDE",
+  "file": "swsh_vs_bede.m4a",
+  "rate": 48000,
+  "samples": 6448282,
+  "loopStart": 2809856
+ },
+ {
+  "name": "SWSH_VS_KLARA",
+  "file": "swsh_vs_klara.m4a",
+  "rate": 48000,
+  "samples": 3643703,
+  "loopStart": 1218560
+ },
+ {
+  "name": "SWSH_VS_AVERY",
+  "file": "swsh_vs_avery.m4a",
+  "rate": 48000,
+  "samples": 4858692,
+  "loopStart": 2938880
+ },
+ {
+  "name": "SWSH_VS_PEONY",
+  "file": "swsh_vs_peony.m4a",
+  "rate": 48000,
+  "samples": 4121760,
+  "loopStart": 172032
+ },
+ {
+  "name": "SWSH_VS_PIERS",
+  "file": "swsh_vs_piers.m4a",
+  "rate": 44100,
+  "samples": 5540989,
+  "loopStart": 1748992
+ },
+ {
+  "name": "SWSH_VS_TEAM_YELL",
+  "file": "swsh_vs_team_yell.m4a",
+  "rate": 44100,
+  "samples": 3927329,
+  "loopStart": 774144
+ },
+ {
+  "name": "SWSH_VS_CHAMPION",
+  "file": "swsh_vs_champion.m4a",
+  "rate": 44100,
+  "samples": 8156808,
+  "loopStart": 2738176
+ },
+ {
+  "name": "SWSH_VS_TOWER_BOSS",
+  "file": "swsh_vs_tower_boss.m4a",
+  "rate": 44100,
+  "samples": 6604436,
+  "loopStart": 172032
+ },
+ {
+  "name": "SWSH_VS_MAX_RAID",
+  "file": "swsh_vs_max_raid.m4a",
+  "rate": 44100,
+  "samples": 5965610,
+  "loopStart": 1347584
+ },
+ {
+  "name": "SWSH_VS_MYSTERIOUS_BEING",
+  "file": "swsh_vs_mysterious_being.m4a",
+  "rate": 44100,
+  "samples": 4301556,
+  "loopStart": 1591296
+ },
+ {
+  "name": "SWSH_VS_ZACIAN_ZAMAZENTA",
+  "file": "swsh_vs_zacian_zamazenta.m4a",
+  "rate": 48000,
+  "samples": 11411918,
+  "loopStart": 5691392
+ },
+ {
+  "name": "SWSH_VS_CALYREX",
+  "file": "swsh_vs_calyrex.m4a",
+  "rate": 48000,
+  "samples": 8364637,
+  "loopStart": 4960256
+ },
+ {
+  "name": "SWSH_VS_CALYREX_RIDER",
+  "file": "swsh_vs_calyrex_rider.m4a",
+  "rate": 48000,
+  "samples": 7108846,
+  "loopStart": 874496
+ },
+ {
+  "name": "SWSH_VS_GLASTRIER_SPECTRIER",
+  "file": "swsh_vs_glastrier_spectrier.m4a",
+  "rate": 48000,
+  "samples": 4348806,
+  "loopStart": 1705984
+ },
+ {
+  "name": "SWSH_VS_GYM_LEADER",
+  "file": "swsh_vs_gym_leader.m4a",
+  "rate": 48000,
+  "samples": 16047350,
+  "loopStart": 616448
+ },
+ {
+  "name": "SWSH_VS_ROSE",
+  "file": "swsh_vs_rose.m4a",
+  "rate": 44100,
+  "samples": 5700970,
+  "loopStart": 2164736
+ },
+ {
+  "name": "SWSH_VS_OLEANA",
+  "file": "swsh_vs_oleana.m4a",
+  "rate": 44100,
+  "samples": 4120963,
+  "loopStart": 1132544
+ },
+ {
+  "name": "SWSH_VS_MUSTARD_FINAL",
+  "file": "swsh_vs_mustard_final.m4a",
+  "rate": 48000,
+  "samples": 4704336,
+  "loopStart": 1103872
+ },
+ {
+  "name": "SWSH_VS_ETERNATUS_1",
+  "file": "swsh_vs_eternatus_1.m4a",
+  "rate": 44100,
+  "samples": 6427968,
+  "loopStart": 2150400
+ },
+ {
+  "name": "SWSH_VS_ETERNATUS_2",
+  "file": "swsh_vs_eternatus_2.m4a",
+  "rate": 44100,
+  "samples": 4729864,
+  "loopStart": 1347584
+ },
+ {
+  "name": "SWSH_VS_ETERNATUS_3",
+  "file": "swsh_vs_eternatus_3.m4a",
+  "rate": 48000,
+  "samples": 12509582,
+  "loopStart": 6608896
+ },
+ {
+  "name": "SWSH_VS_LEGENDARY_BIRDS",
+  "file": "swsh_vs_legendary_birds.m4a",
+  "rate": 48000,
+  "samples": 8215140,
+  "loopStart": 2222080
+ }
+]

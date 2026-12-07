@@ -3,7 +3,7 @@
 #define GUARD_CONSTANTS_SONGS_SWSH_H
 
 // Galar's songs (Sword and Shield Ultimate Plus), numbered after Pokémon Black's:
-// sound/song_table_swsh.inc stays the last thing in sound/song_table.inc.
+// sound/song_table_swsh.inc comes after Pokémon Black's in sound/song_table.inc (recorded music follows).
 
 #define SWSH_SONGS_START (BW_SONGS_END + 1)
 #define MUS_SWSH_CYCLING                 (SWSH_SONGS_START + 0)

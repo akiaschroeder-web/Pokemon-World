@@ -930,6 +930,7 @@ bool32 IsSpeciesInKantoDex(enum Species species);
 bool32 IsSpeciesInHoennDex(enum Species species);
 u16 GetBattleBGM(void);
 u16 GetHgssLegendaryBGM(enum Species species);
+u16 GetPwLegendaryBGM(enum Species species);
 u16 GetTrainerVictoryBGM(enum TrainerClassID trainerClass);
 u16 GetWildVictoryBGM(void);
 void PlayBattleBGM(void);

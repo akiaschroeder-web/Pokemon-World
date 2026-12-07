@@ -385,6 +385,8 @@ var Module = typeof Module !== 'undefined' ? Module : {};
   });
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && audio.ctx && audio.ctx.state !== 'running') audio.ctx.resume().catch(function () {});
+    // the game stops while the page is hidden, so recorded music has to stop too
+    if (document.hidden && audio.ctx && audio.ctx.state === 'running' && audio.ctx.suspend) audio.ctx.suspend().catch(function () {});
   });
 
   // Called by the game every V-blank (src/platform/web.c).
@@ -411,6 +413,70 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     if (Module.pwTurbo || !audio.send || !audio.ctx || audio.ctx.state !== 'running') return;
     audio.send(new Float32Array(s));
   };
+  // Recorded music (tools/pokemon_world/streamed_music.py). The game's MUS_STREAM_* songs are silent songs;
+  // every V-blank it says which one the BGM player is on (1-based, 0: none) and its volume (0-64,
+  // following fades and the ducking for cries), and the recording plays here with its loop point.
+  // music/streamed.json lists them: {name, file, rate, samples, loopStart} (in the recording's samples).
+  var MUSIC_VOLUME = 0.5;   // the recordings next to the GBA sound
+  var music = { list: null, listLoading: false, buffers: {}, loading: {}, want: 0, vol: 0, playing: 0, src: null, gain: null };
+  function musicList() {
+    if (music.list || music.listLoading) return music.list;
+    music.listLoading = true;
+    fetch('music/streamed.json').then(function (r) { return r.json(); })
+      .then(function (l) { music.list = l; }, function (e) { console.warn('No recorded music list', e); });
+    return null;
+  }
+  function loadMusic(track) {
+    var list = musicList();
+    if (!list || !list[track - 1] || music.buffers[track] || music.loading[track] || !audio.ctx) return;
+    var t = list[track - 1];
+    music.loading[track] = true;
+    fetch('music/' + t.file).then(function (r) { return r.arrayBuffer(); })
+      .then(function (data) {
+        return new Promise(function (ok, bad) { audio.ctx.decodeAudioData(data, ok, bad); });
+      })
+      .then(function (buf) {
+              // decoded, a track is ~35 MB: keep just the latest (the browser keeps the file cached)
+              music.buffers = {};
+              music.buffers[track] = buf;
+            },
+            function (e) { console.warn('Could not load ' + t.file, e); })
+      .then(function () { music.loading[track] = false; });
+  }
+  function stopMusic() {
+    if (music.src) { try { music.src.stop(); } catch (e) {} music.src.disconnect(); music.src = null; }
+    music.playing = 0;
+  }
+  function startMusic(track) {
+    var t = music.list[track - 1], buf = music.buffers[track], ctx = audio.ctx;
+    // The decoder works at the page's sample rate. AAC starts with 1024 samples of encoder delay, which
+    // most decoders take off; if this one didn't, the buffer is that much longer than the track.
+    var ratio = buf.sampleRate / t.rate;
+    var extra = buf.length - Math.round(t.samples * ratio);
+    var skip = extra >= Math.round(512 * ratio) ? 1024 / t.rate : 0;
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    src.loopStart = skip + t.loopStart / t.rate;
+    src.loopEnd = skip + t.samples / t.rate;
+    if (!music.gain) { music.gain = ctx.createGain(); music.gain.connect(ctx.destination); }
+    src.connect(music.gain);
+    src.start(0, skip);
+    music.src = src;
+    music.playing = track;
+  }
+  // Called by the game every V-blank (src/platform/web.c)
+  Module.pwMusicStream = function (track, volume) {
+    music.want = track;
+    music.vol = volume / 64;
+    if (track !== music.playing) stopMusic();
+    if (!track || Module.pwTurbo || !audio.ctx || audio.ctx.state !== 'running') return;
+    if (!music.buffers[track]) { loadMusic(track); return; }
+    if (!music.playing) startMusic(track);
+    music.gain.gain.value = music.vol * MUSIC_VOLUME;
+  };
+  musicList();
+
   Module.pwAudioInfo = function () {
     return { mode: audio.mode, state: audio.ctx ? audio.ctx.state : 'none', sampleRate: audio.ctx ? audio.ctx.sampleRate : 0,
              queue: audio.info ? audio.info() : null };

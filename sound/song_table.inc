@@ -667,6 +667,7 @@ gSongTable::
 	.include "sound/song_table_hns.inc"
 	.include "sound/song_table_bw.inc"
 	.include "sound/song_table_swsh.inc"
+	.include "sound/song_table_streamed.inc"
 
 	.align 2
 dummy_song_header:

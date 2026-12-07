@@ -5178,6 +5178,75 @@ bool32 IsSpeciesInHoennDex(enum Species species)
 }
 
 // Pokémon World: HGSS's themes for Johto's legendaries, in Johto and the later Kanto (0 = none)
+// Pokémon World: legendaries with a theme of their own wherever they're met (MUS_STREAM_*: recorded on the
+// web build, tools/pokemon_world/streamed_music.py). 0: none.
+u16 GetPwLegendaryBGM(enum Species species)
+{
+    switch (species)
+    {
+    case SPECIES_ARTICUNO:
+    case SPECIES_ZAPDOS:
+    case SPECIES_MOLTRES:
+    case SPECIES_ARTICUNO_GALAR:
+    case SPECIES_ZAPDOS_GALAR:
+    case SPECIES_MOLTRES_GALAR:
+        return MUS_STREAM_SWSH_VS_LEGENDARY_BIRDS;
+    case SPECIES_REGIELEKI:     // the same as Regirock, Regice and Registeel
+    case SPECIES_REGIDRAGO:
+        return MUS_VS_REGI;
+    case SPECIES_ZACIAN_HERO:
+    case SPECIES_ZACIAN_CROWNED:
+    case SPECIES_ZAMAZENTA_HERO:
+    case SPECIES_ZAMAZENTA_CROWNED:
+        return MUS_STREAM_SWSH_VS_ZACIAN_ZAMAZENTA;
+    case SPECIES_ETERNATUS:
+        return MUS_STREAM_SWSH_VS_ETERNATUS_1;
+    case SPECIES_ETERNATUS_ETERNAMAX:
+        return MUS_STREAM_SWSH_VS_ETERNATUS_2;
+    case SPECIES_CALYREX:
+        return MUS_STREAM_SWSH_VS_CALYREX;
+    case SPECIES_CALYREX_ICE:
+    case SPECIES_CALYREX_SHADOW:
+        return MUS_STREAM_SWSH_VS_CALYREX_RIDER;
+    case SPECIES_GLASTRIER:
+    case SPECIES_SPECTRIER:
+        return MUS_STREAM_SWSH_VS_GLASTRIER_SPECTRIER;
+    default:
+        return 0;
+    }
+}
+
+#include "data/streamed_music_galar.h"
+
+// Pokémon World: Galar's battle music (Sword/Shield's, recorded). 0: not decided here (legendaries).
+static u16 GetGalarBattleBGM(void)
+{
+    u32 i;
+
+    if (gBattleTypeFlags & BATTLE_TYPE_RAID)
+        return MUS_STREAM_SWSH_VS_MAX_RAID;
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    {
+        for (i = 0; i < ARRAY_COUNT(sGalarTrainerMusic); i++)
+        {
+            if (sGalarTrainerMusic[i].trainerId == TRAINER_BATTLE_PARAM.opponentA)
+                return sGalarTrainerMusic[i].song;
+        }
+        if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+        {
+            for (i = 0; i < ARRAY_COUNT(sGalarTrainerMusic); i++)
+            {
+                if (sGalarTrainerMusic[i].trainerId == TRAINER_BATTLE_PARAM.opponentB)
+                    return sGalarTrainerMusic[i].song;
+            }
+        }
+        return MUS_STREAM_SWSH_VS_TRAINER;
+    }
+    if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
+        return 0;
+    return MUS_STREAM_SWSH_VS_WILD;
+}
+
 u16 GetHgssLegendaryBGM(enum Species species)
 {
     if (!IsHgssMusicStyle(GetCurrentMusicStyle()))
@@ -5255,6 +5324,15 @@ static u16 GetUnovaTrainerBGM(enum TrainerClassID trainerClass, u16 trainerId)
 u16 GetBattleBGM(void)
 {
     enum MusicStyle style = GetCurrentMusicStyle();
+
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_RAID))
+     && GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
+        return GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES));
+
+    if (GetCurrentRegion() == REGION_GALAR
+     && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL))
+     && GetGalarBattleBGM())
+        return GetGalarBattleBGM();
 
     if (style == MUSIC_STYLE_UNOVA && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER)))
     {

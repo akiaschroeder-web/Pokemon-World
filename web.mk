@@ -108,10 +108,11 @@ WEB_LDFLAGS := $(WEB_OPT) -sASYNCIFY -sASYNCIFY_STACK_SIZE=65536 -sALLOW_MEMORY_
 
 web: $(WEB_SITE)/index.html
 
-$(WEB_SITE)/index.html: $(WEB_OBJS) platform/web/shell.html platform/web/pokeworld.js platform/web/unova3d.js
+$(WEB_SITE)/index.html: $(WEB_OBJS) platform/web/shell.html platform/web/pokeworld.js platform/web/unova3d.js $(wildcard platform/web/music/*)
 	$(WEB_CC) $(WEB_LDFLAGS) --pre-js platform/web/pokeworld.js $(WEB_OBJS) -o $@
 	cp platform/web/unova3d.js $(WEB_SITE)/
 	rm -rf $(WEB_SITE)/unova && cp -r graphics/unova $(WEB_SITE)/unova
+	rm -rf $(WEB_SITE)/music && cp -r platform/web/music $(WEB_SITE)/music
 	@echo "Web build: $(WEB_SITE)/"
 
 # Compile everything but don't link (for checking without Emscripten's linker).

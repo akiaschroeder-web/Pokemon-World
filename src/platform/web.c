@@ -61,6 +61,11 @@ EM_JS(void, Web_QueueAudio, (const float *samples, int count, int rate), {
     Module.pwQueueAudio && Module.pwQueueAudio(samples, count, rate);
 });
 
+// Recorded music: which track the BGM player is on (1-based, 0: none) and its volume (0-64)
+EM_JS(void, Web_MusicStream, (int track, int volume), {
+    Module.pwMusicStream && Module.pwMusicStream(track, volume);
+});
+
 EM_JS(void, Web_Reload, (void), {
     Module.pwReload();
 });
@@ -273,6 +278,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugWarp(int packed)
 #include "sound.h"
 #include "constants/songs.h"
 #include "gba/m4a_internal.h"
+#include "m4a.h"
 static u16 sSongRequest, sSongPlayed;
 EMSCRIPTEN_KEEPALIVE void Web_DebugPlaySong(int n)
 {
@@ -340,10 +346,35 @@ EMSCRIPTEN_KEEPALIVE const u32 *Web_GetAudio(void)
     return sAudioInfo;
 }
 
+// Recorded music (tools/pokemon_world/streamed_music.py): the MUS_STREAM_* songs are silent songs on the
+// BGM player, so they start, stop, fade and duck like any other; the page plays the recording for
+// whichever one is on, at the player's volume.
+static void SendMusicStream(void)
+{
+    struct MusicPlayerInfo *mp = &gMPlayInfo_BGM;
+    u32 i;
+
+    if ((mp->status & MUSICPLAYER_STATUS_TRACK) && !(mp->status & MUSICPLAYER_STATUS_PAUSE)
+     && (mp->tracks[0].flags & MPT_FLG_EXIST))
+    {
+        for (i = 0; i < STREAMED_SONGS_COUNT; i++)
+        {
+            if (gSongTable[STREAMED_SONGS_START + i].header == mp->songHeader)
+            {
+                Web_MusicStream(i + 1, mp->tracks[0].volX);
+                return;
+            }
+        }
+    }
+    Web_MusicStream(0, 0);
+}
+
 static void SendAudio(void)
 {
     const float *samples;
     u32 n = PlatformSound_TakeQueued(&samples);
+
+    SendMusicStream();
 
     sAudioInfo[0] = (uintptr_t)samples;
     sAudioInfo[1] = n;

@@ -12,7 +12,7 @@ that uses the same one in the hack (sound/songs/midi/midi.cfg -G). The tracks ar
 Writes (all generated, rewritten on every run):
   sound/songs/mus_swsh_*.s             the songs (built like our other assembly songs)
   include/constants/songs_swsh.h       MUS_SWSH_* ids, after Pokémon Black's (songs.h includes it)
-  sound/song_table_swsh.inc            their song table entries (song_table.inc includes it last)
+  sound/song_table_swsh.inc            their song table entries (song_table.inc includes it after BW's)
 """
 import os, re, struct
 
@@ -148,7 +148,7 @@ def gen_music(rom, hs, state, new_state, note):
         note("Galar songs brought over", f"{const} (slot {i}, {vg})")
     h = [f"// {GEN}\n#ifndef GUARD_CONSTANTS_SONGS_SWSH_H\n#define GUARD_CONSTANTS_SONGS_SWSH_H\n\n",
          "// Galar's songs (Sword and Shield Ultimate Plus), numbered after Pokémon Black's:\n",
-         "// sound/song_table_swsh.inc stays the last thing in sound/song_table.inc.\n\n",
+         "// sound/song_table_swsh.inc comes after Pokémon Black's in sound/song_table.inc (recorded music follows).\n\n",
          "#define SWSH_SONGS_START (BW_SONGS_END + 1)\n"]
     h += [f"#define {c:<32} (SWSH_SONGS_START + {k})\n" for k, c in enumerate(consts)]
     h.append(f"#define SWSH_SONGS_END (SWSH_SONGS_START + {len(consts)} - 1)\n\n#endif\n")

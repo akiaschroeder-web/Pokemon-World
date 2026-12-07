@@ -675,8 +675,11 @@ void BattleSetup_StartLegendaryBattle(void)
     case SPECIES_LUGIA:
     case SPECIES_HO_OH:
     default:
-        // Pokémon World: Lugia, Ho-Oh and the legendary beasts get their HGSS themes in Johto and the later Kanto
-        if (GetHgssLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
+        // Pokémon World: legendaries with a theme of their own (Galar's, the birds, ...: GetPwLegendaryBGM),
+        // and Lugia, Ho-Oh and the legendary beasts get their HGSS themes in Johto and the later Kanto
+        if (GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
+            CreateBattleStartTask(B_TRANSITION_BLUR, GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)));
+        else if (GetHgssLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
             CreateBattleStartTask(B_TRANSITION_BLUR, GetHgssLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)));
         else
             CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_LEGEND);
