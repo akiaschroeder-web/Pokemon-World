@@ -84,5 +84,8 @@ const u16 gBallPal_Cherish[] = INCGFX_U16("graphics/balls/cherish.png", ".gbapal
 // Pokémon World: Heart & Soul's GS Ball
 const u32 gBallGfx_GS[] = INCGFX_U32("graphics/balls/gs.png", ".4bpp.smol");
 const u16 gBallPal_GS[] = INCGFX_U16("graphics/balls/gs.png", ".gbapal");
+// Pokémon World: the Shadow Ball (the Poké Ball's sprite, recoloured after the user's design)
+const u32 gBallGfx_Shadow[] = INCGFX_U32("graphics/balls/shadow.png", ".4bpp.smol");
+const u16 gBallPal_Shadow[] = INCGFX_U16("graphics/balls/shadow.png", ".gbapal");
 
 const u32 gOpenPokeballGfx[] = INCGFX_U32("graphics/balls/open.png", ".4bpp.smol");

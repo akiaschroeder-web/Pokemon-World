@@ -10,7 +10,7 @@
 #include "save.h"
 
 #define FLASH_SECTOR_SIZE  0x1000
-#define FLASH_SECTOR_COUNT SECTORS_COUNT   // 35 (include/save.h)
+#define FLASH_SECTOR_COUNT SECTORS_COUNT   // 36 (include/save.h)
 
 extern unsigned char gPlatformFlash[];
 void Web_MarkSaveDirty(void);

@@ -26,11 +26,13 @@ EventScript_PCMainMenu::
 	end
 
 EventScript_AccessPC::
+	special RemapPCMultichoiceResult
 	switch VAR_RESULT
 	case 0, EventScript_AccessPokemonStorage
 	case 1, EventScript_AccessPlayersPC
 	case 2, EventScript_AccessHallOfFame
 	case 3, EventScript_TurnOffPC
+	case 4, EventScript_AccessPurifyChamber
 	case MULTI_B_PRESSED, EventScript_TurnOffPC
 	end
 
@@ -67,6 +69,13 @@ EventScript_TurnOffPC::
 	playse SE_PC_OFF
 	special DoPCTurnOffEffect
 	releaseall
+	end
+
+@ Pokémon World: the Purify Chamber (src/purify_chamber.c), once the player has the Snag Arm
+EventScript_AccessPurifyChamber::
+	playse SE_PC_LOGIN
+	special ShowPurifyChamber
+	goto EventScript_AccessPC
 	end
 
 EventScript_AccessHallOfFame::

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "purify_chamber.h"
 #include "platform/web3d.h"
 #include "sinnoh_radar.h"
 #include "battle_setup.h"
@@ -790,6 +791,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     SinnohRadar_OnStep();
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();
+    PurifyChamber_OnStep();   // Pokémon World
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {

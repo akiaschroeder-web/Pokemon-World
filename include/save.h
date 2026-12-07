@@ -35,7 +35,8 @@
 // every full save and read with it. The web/PC versions keep the whole save file at once, so it
 // doesn't need a copy in each save slot. A save from before it has none: no Shadow data yet.
 #define SECTOR_ID_SHADOW             34
-#define SECTORS_COUNT                35
+#define SECTOR_ID_PURIFY_CHAMBER     35   // Pokémon World: the Purify Chamber's Pokémon (include/purify_chamber.h)
+#define SECTORS_COUNT                36
 
 #define NUM_HOF_SECTORS 2
 

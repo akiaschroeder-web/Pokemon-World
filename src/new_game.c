@@ -57,6 +57,7 @@
 #include "difficulty.h"
 #include "follower_npc.h"
 #include "shadow_pokemon.h"
+#include "purify_chamber.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -199,6 +200,7 @@ void NewGameInitData(void)
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
         RtcReset();
     ClearShadowSaveData();   // Pokémon World: Shadow Pokémon (include/shadow_pokemon.h)
+    ClearPurifyChamber();
 
     StringCopy(rivalName, gSaveBlock1Ptr->rivalName);
     gDifferentSaveFile = TRUE;

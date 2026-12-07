@@ -1,4 +1,5 @@
 #include "global.h"
+#include "purify_chamber.h"
 #include "main.h"
 #include "event_data.h"
 #include "field_effect.h"
@@ -730,14 +731,26 @@ bool16 ScriptMenu_CreatePCMultichoice(void)
     }
 }
 
+// Pokémon World: the rows can include the Purify Chamber (include/purify_chamber.h); each row's choice,
+// as the PC's script knows them (0 storage, 1 player's PC, 2 Hall of Fame, 3 log off, 4 Purify Chamber)
+static EWRAM_DATA u8 sPCMenuRowIds[5] = {0};
+
+void RemapPCMultichoiceResult(void)
+{
+    if (gSpecialVar_Result < ARRAY_COUNT(sPCMenuRowIds))
+        gSpecialVar_Result = sPCMenuRowIds[gSpecialVar_Result];
+}
+
 static void CreatePCMultichoice(void)
 {
     u8 x = 8;
     u32 pixelWidth = 0;
     u8 width;
-    u8 numChoices;
+    u8 numChoices = 2;
     u8 windowId;
     int i;
+    bool32 chamber = PlayerHasPurifyChamber();
+    static const u8 sText_PurifyChamber[] = _("PURIFY CHAMBER");
 
     for (i = 0; i < ARRAY_COUNT(sPCNameStrings); i++)
     {
@@ -748,24 +761,25 @@ static void CreatePCMultichoice(void)
     {
         pixelWidth = DisplayTextAndGetWidth(gText_HallOfFame, pixelWidth);
     }
+    if (chamber)
+        pixelWidth = DisplayTextAndGetWidth(sText_PurifyChamber, pixelWidth);
 
     width = ConvertPixelWidthToTileWidth(pixelWidth);
 
-    // Include Hall of Fame option if player is champion
-    if (FlagGet(FLAG_SYS_GAME_CLEAR))
+    sPCMenuRowIds[0] = 0;
+    sPCMenuRowIds[1] = 1;
+    if (chamber)
+        sPCMenuRowIds[numChoices++] = 4;
+    if (FlagGet(FLAG_SYS_GAME_CLEAR))   // Hall of Fame option if player is champion
+        sPCMenuRowIds[numChoices++] = 2;
+    sPCMenuRowIds[numChoices++] = 3;
+
+    windowId = CreateWindowFromRect(0, 0, width, numChoices * 2);
+    SetStandardWindowBorderStyle(windowId, FALSE);
+    for (i = 2; i < numChoices; i++)
     {
-        numChoices = 4;
-        windowId = CreateWindowFromRect(0, 0, width, 8);
-        SetStandardWindowBorderStyle(windowId, FALSE);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_HallOfFame, x, 33, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, x, 49, TEXT_SKIP_DRAW, NULL);
-    }
-    else
-    {
-        numChoices = 3;
-        windowId = CreateWindowFromRect(0, 0, width, 6);
-        SetStandardWindowBorderStyle(windowId, FALSE);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, x, 33, TEXT_SKIP_DRAW, NULL);
+        const u8 *text = sPCMenuRowIds[i] == 4 ? sText_PurifyChamber : sPCMenuRowIds[i] == 2 ? gText_HallOfFame : gText_LogOff;
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, text, x, 1 + i * 16, TEXT_SKIP_DRAW, NULL);
     }
 
     // Change PC name if player has met Lanette

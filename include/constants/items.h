@@ -1182,8 +1182,9 @@ enum __attribute__((packed)) Item
     // END GALAR_ITEMS
 
     ITEM_SNAG_ARM = 982, // Pokémon World: lets the player snag trainers' Shadow Pokémon with Poké Balls
+    ITEM_SHADOW_BALL = 983, // Pokémon World: BALL_SHADOW
 
-    ITEMS_COUNT = ITEM_SNAG_ARM + 1,
+    ITEMS_COUNT = ITEM_SHADOW_BALL + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

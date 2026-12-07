@@ -161,6 +161,7 @@ static const struct CaptureStar sCaptureStars[] =
 #define TAG_PARTICLES_BEAST_BALL   65056
 #define TAG_PARTICLES_CHERISH_BALL 65057
 #define TAG_PARTICLES_GS_BALL      65058
+#define TAG_PARTICLES_SHADOW_BALL  65059
 
 static const union AnimCmd sAnim_RegularBall[] =
 {
@@ -466,6 +467,14 @@ static const struct PokeBallParticles sBallParticles[POKEBALL_COUNT] =
         POKE_BALL_ANIMATION(TAG_PARTICLES_GS_BALL, gBattleAnimSpriteGfx_Particles2, gBattleAnimSpritePal_Particles2),
         .openFadeColor = RGB(31, 25, 4),
         .animNums = 0,
+        .particleAnimationFunc = MasterBallOpenParticleAnimation,
+    },
+
+    [BALL_SHADOW] =   // Pokémon World: purple, like the Master Ball's
+    {
+        POKE_BALL_ANIMATION(TAG_PARTICLES_SHADOW_BALL, gBattleAnimSpriteGfx_Particles, gBattleAnimSpritePal_CircleImpact),
+        .openFadeColor = RGB(18, 8, 26),
+        .animNums = 1,
         .particleAnimationFunc = MasterBallOpenParticleAnimation,
     },
 };

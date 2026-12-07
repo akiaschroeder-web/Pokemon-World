@@ -16665,6 +16665,22 @@ const struct ItemInfo gItemsInfo[] =
     },
 
     // Pokémon World
+    [ITEM_SHADOW_BALL] =
+    {
+        .name = ITEM_NAME("Shadow Ball"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "A Poké Ball made\n"
+            "for Shadow Pokémon.\n"
+            "Poor for any other."),
+        .pocket = POCKET_POKE_BALLS,
+        .type = ITEM_USE_BAG_MENU,
+        .battleUsage = EFFECT_ITEM_THROW_BALL,
+        .secondaryId = BALL_SHADOW,
+        .iconPic = gItemIcon_ShadowBall,
+        .iconPalette = gItemIconPalette_ShadowBall,
+    },
+
     [ITEM_SNAG_ARM] =
     {
         .name = ITEM_NAME("Snag Arm"),

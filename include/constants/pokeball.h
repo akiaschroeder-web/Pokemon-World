@@ -32,6 +32,7 @@ enum PokeBall
     BALL_BEAST = 26,
     BALL_CHERISH = 27,
     BALL_GS = 28, // Pokémon World: Heart & Soul's GS Ball (Johto), a sure catch
+    BALL_SHADOW = 29, // Pokémon World: for Shadow Pokémon (like the Beast Ball is for Ultra Beasts)
     POKEBALL_COUNT
 };
 

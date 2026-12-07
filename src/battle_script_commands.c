@@ -8061,6 +8061,15 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         ball->multiplier = 410;
         ball->divider = 4096;
         break;
+    case BALL_SHADOW: // Pokémon World: like the Beast Ball, for Shadow Pokémon
+        if (IsMonShadow(GetBattlerMon(wildMonBattler)))
+            ball->multiplier = 500;
+        else
+        {
+            ball->multiplier = 410;
+            ball->divider = 4096;
+        }
+        break;
     default:
         break;
     }

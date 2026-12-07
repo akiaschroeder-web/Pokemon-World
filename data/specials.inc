@@ -282,6 +282,8 @@ gSpecials::
 	def_special SetTrickHouseNuggetFlag
 	def_special ScriptMenu_CreatePCMultichoice, waitstate=1
 	def_special AccessHallOfFamePC, waitstate=1
+	def_special ShowPurifyChamber, waitstate=1
+	def_special RemapPCMultichoiceResult
 	def_special Special_ShowDiploma, waitstate=1
 	def_special CheckLeadMonCool
 	def_special CheckLeadMonBeauty
