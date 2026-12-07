@@ -136,6 +136,7 @@ void CreateXDShadowMon(struct Pokemon *mon, u32 preset, struct OriginalTrainerId
 
     CreateMon(mon, info->species, info->level, Random32(), trainerId);
     MakeMonShadow(mon, preset, 0, FALSE);
+    CalculateMonStats(mon);   // (CreateMon doesn't: its HP would be 0)
 }
 
 bool32 RegisterPlayerShadowMon(struct Pokemon *mon, u32 heartMax, u32 preset)

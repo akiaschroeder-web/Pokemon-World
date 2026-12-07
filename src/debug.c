@@ -5183,7 +5183,9 @@ static void DebugAction_Shadow_MirrorBattle(u8 taskId)
         if (species == SPECIES_NONE || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
             continue;
         CreateMon(mon, species, GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), Random32(), OTID_STRUCT_RANDOM_NO_SHINY);
+        GiveMonInitialMoveset(mon);
         SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+        CalculateMonStats(mon);   // (CreateMon doesn't: its HP would be 0)
     }
     StartDebugShadowBattle(taskId);
 }
