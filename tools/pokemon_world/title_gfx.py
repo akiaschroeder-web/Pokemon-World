@@ -1,7 +1,10 @@
 """Pokémon World: the title screen's graphics (src/pw_title.c), from the owner's art.
 
-Sources (tools/pokemon_world/title_src/): logo.png, the owner's "Pokémon World" logo; earth.png,
-the Earth seen from space (NASA's Blue Marble). Writes graphics/pw_title/:
+Sources (tools/pokemon_world/title_src/): logo.png, the owner's "Pokémon World" logo, redrawn as
+sprite art (flat colours, hard edges, an outline); earth.png,
+the Earth seen from space (NASA's Blue Marble), redrawn here as pixel art: each pixel sorted
+into ocean, green land, desert or cloud, shaded darker towards the rim (the same all round, so
+it still looks right as it turns), with darker coasts, an atmosphere rim and an outline. Writes graphics/pw_title/:
   logo.png + logo.pal + logo.bin   BG1, 4bpp; its tiles share LOGO_PALS 15-colour palettes
                                    (BG palettes 1..LOGO_PALS), picked per tile
   earth.png + earth.pal + earth.bin  BG2, affine 8bpp (one byte per map cell, so at most 256
@@ -12,22 +15,25 @@ and a mock-up of the finished screen (title_mock.png) to check the layout.
 
 Run from the repo: python3 tools/pokemon_world/title_gfx.py [mock.png]
 """
+import colorsys
 import os
 import random
 import struct
 import sys
 
 sys.path.insert(0, os.path.expanduser('~/pylib'))
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageFilter  # noqa: E402
 
 SRC = 'tools/pokemon_world/title_src'
 OUT = 'graphics/pw_title'
-LOGO_W = 224                # pixels (a multiple of 8); its height follows the logo's shape
+LOGO_W = 200                # pixels (a multiple of 8); its height follows the logo's shape
 LOGO_PALS = 6
-EARTH_D = 136               # the Earth's diameter in the tiles (17x17 cells, 249 of them used)
+LOGO_PIXEL_COLOURS = 24       # the sprite-art logo's flat colours (shared out over LOGO_PALS)
+EARTH_D = 104               # the Earth's diameter in the tiles (13x13 cells), drawn as pixel art
+LOGO_Y = 10                 # where src/pw_title.c puts it (mock-up only)
 EARTH_COLOURS = 128         # palette entries 128-255
 STAR_SHADES = 8             # palette 0 entries 1-8
-EARTH_SCALE = 1.5           # how much src/pw_title.c enlarges it (mock-up only)
+EARTH_SCALE = 2             # how much src/pw_title.c enlarges it (mock-up only)
 
 
 def gba(c):
@@ -73,20 +79,73 @@ def quantize(pixels, n):
 
 
 def nearest(c, pal, cache):
-    k = (c, id(pal))
+    k = (c, tuple(pal))
     if k not in cache:
         cache[k] = min(range(len(pal)), key=lambda i: dist(c, pal[i]))
     return cache[k]
 
 
+def pixelate(im):
+    """The logo as sprite art: hard edges, LOGO_PIXEL_COLOURS flat colours (no dithering), stray
+    pixels tidied up and a 1-pixel outline in its darkest colour."""
+    W, H = im.size
+    px = im.load()
+    solid = [[px[x, y][3] >= 128 for x in range(W)] for y in range(H)]
+    rgb_im = Image.new('RGB', (W, H), (0, 0, 0))
+    rp = rgb_im.load()
+    for y in range(H):
+        for x in range(W):
+            if solid[y][x]:
+                rp[x, y] = px[x, y][:3]
+    cs = [px[x, y][:3] for y in range(H) for x in range(W) if solid[y][x]]
+    sample = Image.new('RGB', (len(cs), 1))
+    sample.putdata(cs)
+    pal_im = sample.quantize(LOGO_PIXEL_COLOURS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    flat = pal_im.getpalette()[:3 * LOGO_PIXEL_COLOURS]
+    pal = [tuple(flat[i:i + 3]) for i in range(0, len(flat), 3)]
+    # small accents (the Poke Ball's red) are too few pixels for median cut: keep any colour
+    # that is far from every palette colour
+    far = lambda c: min((c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2 + (c[2] - p[2]) ** 2 for p in pal)
+    for _ in range(4):
+        worst = max(set(cs), key=far)
+        if far(worst) < 60 ** 2:
+            break
+        pal.append(worst)
+    flat = [v for c in pal for v in c]
+    pal_im = Image.new('P', (1, 1))
+    pal_im.putpalette(flat + [0] * (768 - len(flat)))
+    q = rgb_im.quantize(palette=pal_im, dither=Image.Dither.NONE)
+    qp = q.load()
+    idx = [[qp[x, y] if solid[y][x] else None for x in range(W)] for y in range(H)]
+    # a pixel whose four neighbours all agree on another colour takes theirs
+    for y in range(1, H - 1):
+        for x in range(1, W - 1):
+            n = {idx[y][x - 1], idx[y][x + 1], idx[y - 1][x], idx[y + 1][x]}
+            if idx[y][x] is not None and len(n) == 1 and None not in n and idx[y][x] not in n:
+                idx[y][x] = n.pop()
+    dark = min(range(len(pal)), key=lambda i: sum(pal[i]))
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    op = out.load()
+    for y in range(H):
+        for x in range(W):
+            if idx[y][x] is not None:
+                op[x, y] = pal[idx[y][x]] + (255,)
+            elif any(0 <= x + a < W and 0 <= y + b < H and idx[y + b][x + a] is not None
+                     for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                op[x, y] = pal[dark] + (255,)
+    return out
+
+
 def logo():
     im = Image.open(os.path.join(SRC, 'logo.png')).convert('RGBA')
     im = im.crop(im.getchannel('A').getbbox())
-    h = (round(im.height * LOGO_W / im.width) + 7) // 8 * 8
-    im = im.resize((LOGO_W, round(im.height * LOGO_W / im.width)), Image.LANCZOS)
+    w = LOGO_W - 2                                      # room for the outline
+    ih = round(im.height * w / im.width)
+    h = (ih + 2 + 7) // 8 * 8
+    im = im.resize((w, ih), Image.LANCZOS)
     canvas = Image.new('RGBA', (LOGO_W, h), (0, 0, 0, 0))
-    canvas.paste(im, (0, (h - im.height) // 2))
-    im = canvas
+    canvas.paste(im, (1, (h - ih) // 2))
+    im = pixelate(canvas)
     tw, th = LOGO_W // 8, h // 8
     px = im.load()
     tiles = []      # [(tile x, tile y, [5-bit colour or None] * 64)]
@@ -177,12 +236,76 @@ def logo():
     return look, tw, th, n
 
 
-def earth():
-    im = Image.open(os.path.join(SRC, 'earth.png')).convert('RGBA')
-    im = im.crop(im.getchannel('A').getbbox()).resize((EARTH_D, EARTH_D), Image.LANCZOS)
+# shades per material: [dark, mid, light, highlight]
+OCEAN = [(16, 48, 136), (24, 80, 184), (40, 120, 224), (72, 160, 240)]
+LAND = [(32, 96, 40), (48, 136, 48), (88, 176, 64), (136, 208, 88)]
+DESERT = [(128, 96, 48), (176, 136, 72), (216, 184, 104), (240, 216, 144)]
+CLOUD = [(152, 176, 216), (200, 216, 240), (240, 244, 252), (255, 255, 255)]
+OUTLINE = (8, 16, 56)
+RIM = (112, 192, 248)
+MATS = [OCEAN, LAND, DESERT, CLOUD]
+
+
+def classify(c):
+    r, g, b = [v / 255 for v in c[:3]]
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    if v > 0.68 and s < 0.28:
+        return 3                        # cloud / ice
+    if b > r * 1.25 and b > g * 1.05:
+        return 0                        # ocean
+    if r > g * 1.10:
+        return 2                        # desert
+    return 1                            # green land
+
+
+def stylize(src, D):
+    im = Image.open(src).convert('RGB')
+    # crop to the disc (it sits on black)
+    bbox = im.convert('L').point(lambda v: 255 if v > 24 else 0).getbbox()
+    im = im.crop(bbox).resize((D, D), Image.LANCZOS)
     px = im.load()
-    r = EARTH_D / 2
-    inside = lambda x, y: (x + 0.5 - r) ** 2 + (y + 0.5 - r) ** 2 <= r * r
+    R = D / 2
+    cls = Image.new('L', (D, D), 0)
+    cp = cls.load()
+    for y in range(D):
+        for x in range(D):
+            cp[x, y] = classify(px[x, y]) * 60
+    cls = cls.filter(ImageFilter.ModeFilter(3))
+    cp = cls.load()
+    out = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    op = out.load()
+    for y in range(D):
+        for x in range(D):
+            dx, dy = x + 0.5 - R, y + 0.5 - R
+            d = (dx * dx + dy * dy) ** 0.5
+            if d > R:
+                continue
+            if d > R - 1:
+                op[x, y] = OUTLINE + (255,)
+                continue
+            if d > R - 2.2:
+                op[x, y] = RIM + (255,)
+                continue
+            f = d / R
+            band = 3 if f < 0.30 else 2 if f < 0.62 else 1 if f < 0.86 else 0
+            # ordered dither on the band edges so they read as pixel-art shading
+            edges = (0.30, 0.62, 0.86)
+            for i, e in enumerate(edges):
+                if abs(f - e) < 0.025 and (x + y) & 1:
+                    band = 3 - i if f >= e else 2 - i
+            m = cp[x, y] // 60
+            if m in (1, 2) and band > 0 and any(
+                    cp[min(D - 1, max(0, x + a)), min(D - 1, max(0, y + b))] == 0
+                    for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                band -= 1 if band < 3 else 2          # a darker coastline
+            op[x, y] = MATS[m][band] + (255,)
+    return out
+
+
+def earth():
+    im = stylize(os.path.join(SRC, 'earth.png'), EARTH_D)
+    px = im.load()
+    inside = lambda x, y: px[x, y][3] > 0
     cs = [gba(px[x, y]) for y in range(EARTH_D) for x in range(EARTH_D) if inside(x, y)]
     pal = quantize(cs, EARTH_COLOURS)
     cache = {}
@@ -273,7 +396,7 @@ def main():
                         sp[cx * 8 + i % 8, cy * 8 + i // 8] = (g, g, g, 255)
         big = ea.resize((round(EARTH_D * EARTH_SCALE),) * 2, Image.NEAREST)
         scr.alpha_composite(big, (120 - big.width // 2, 160 - big.height // 2))
-        scr.alpha_composite(lg, ((240 - lg.width) // 2, 2))
+        scr.alpha_composite(lg, ((240 - lg.width) // 2, LOGO_Y))
         scr.resize((720, 480), Image.NEAREST).save(sys.argv[1])
 
 

@@ -6,7 +6,7 @@
 //
 //   BG0  stars        4bpp, palette 0 (entries 1-8 twinkle)
 //   BG1  logo         4bpp, palettes 1-6
-//   BG2  the Earth    affine 8bpp, palette entries 128-255 (scaled up 1.5x and turning)
+//   BG2  the Earth    affine 8bpp, palette entries 128-255 (pixel art, scaled up 2x and turning)
 //   OBJ  "PRESS START", the copyright and the logo's shine (Emerald's own sprites)
 #include "global.h"
 #include "berry_fix_program.h"
@@ -47,11 +47,11 @@
 // The logo: 2 pixels from the top once in place; it starts 30 pixels lower (Emerald's logo
 // slides up 32)
 #define LOGO_X       ((DISPLAY_WIDTH - LOGO_W) / 2)
-#define LOGO_Y       0
+#define LOGO_Y       10
 #define LOGO_START_Y (LOGO_Y + 30)
 
-// The Earth: EARTH_D pixels across in its tiles, shown 1.5x; its centre on the bottom edge once risen
-#define EARTH_SCALE    Q_8_8(1.0 / 1.5)     // texture pixels per screen pixel
+// The Earth: EARTH_D pixels across in its tiles, shown 2x; its centre on the bottom edge once risen
+#define EARTH_SCALE    Q_8_8(1.0 / 2)       // texture pixels per screen pixel (pixel art, shown 2x)
 #define EARTH_Y        DISPLAY_HEIGHT
 #define EARTH_START_Y  (DISPLAY_HEIGHT + 104)
 #define EARTH_TURN     28                   // angle per frame (65536 = a full turn, ~39 seconds)
