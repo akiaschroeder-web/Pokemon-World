@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "pokemon_world.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -8485,7 +8486,11 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
 {
     uq4_12_t modifier = UQ_4_12(1.0);
 
-    if (!MoveIgnoresType(ctx))
+    // Pokémon World: XD's Shadow moves are super effective on everything but Shadow Pokémon, and not
+    // very effective on those (include/shadow_pokemon.h)
+    if (IsShadowMove(ctx->move) && !IsBattleMoveStatus(ctx->move))
+        modifier = IsMonShadow(GetBattlerMon(ctx->battlerDef)) ? UQ_4_12(0.5) : UQ_4_12(2.0);
+    else if (!MoveIgnoresType(ctx))
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
         if (GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE && !ctx->isAnticipation)

@@ -22291,7 +22291,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "A reckless Shadow move;\n"
             "the user takes recoil."),
-        .effect = EFFECT_HIT,
+        .effect = EFFECT_MAX_HP_50_RECOIL,
         .power = 120,
         .type = TYPE_MYSTERY,
         .accuracy = 60,
@@ -22490,7 +22490,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .type = TYPE_MYSTERY,
         .accuracy = 100,
         .pp = 40,
-        .target = TARGET_ALL_BATTLERS,
+        .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
         .ignoresKingsRock = TRUE,
