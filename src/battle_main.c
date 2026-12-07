@@ -1754,6 +1754,7 @@ static void CB2_HandleStartMultiBattle(void)
 
 void BattleMainCB2(void)
 {
+    UpdateShadowAura();   // Pokémon World: Shadow Pokémon's wisps (src/shadow_aura.c)
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();

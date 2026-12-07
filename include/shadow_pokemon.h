@@ -84,4 +84,7 @@ bool32 IsMonInReverseMode(struct Pokemon *mon);
 void SetMonReverseMode(struct Pokemon *mon, bool32 on);
 u32 GetReverseModeChance(struct Pokemon *mon);   // percent
 
+// Their look in battle: dark purple wisps around the sprite (src/shadow_aura.c), every frame in battle
+void UpdateShadowAura(void);
+
 #endif // GUARD_SHADOW_POKEMON_H
