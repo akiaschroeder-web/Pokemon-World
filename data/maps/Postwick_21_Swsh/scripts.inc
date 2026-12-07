@@ -89,7 +89,7 @@ Swsh_EventScript_898EDA9::
 	end
 
 Swsh_EventScript_898EDB8::
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ABILITY_CAPSULE
 	setorcopyvar VAR_0x8001, 5
 	callstd 0
 	release

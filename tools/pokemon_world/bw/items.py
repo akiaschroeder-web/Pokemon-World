@@ -192,7 +192,8 @@ def write(rom, decode_text, plain):
     else:
         i = s.index('\n    ITEMS_COUNT = ') + 1
         s = s[:i] + block2 + '\n' + s[i:]
-    s = re.sub(r'ITEMS_COUNT = ITEM_\w+ \+ 1,', 'ITEMS_COUNT = %s + 1,' % NEW_2[-1][1], s)
+    if '// BEGIN GALAR_ITEMS' not in s:     # Galar's (tools/pokemon_world/swsh_items.py) come after
+        s = re.sub(r'ITEMS_COUNT = ITEM_\w+ \+ 1,', 'ITEMS_COUNT = %s + 1,' % NEW_2[-1][1], s)
     open(p, 'w', encoding='utf-8').write(s)
     print('items: %d of Black\'s key items added' % len(NEW + NEW_2))
     return consts

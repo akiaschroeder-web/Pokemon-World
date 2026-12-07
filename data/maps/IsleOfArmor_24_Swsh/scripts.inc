@@ -16,7 +16,7 @@ Swsh_EventScript_88D3654::
 	loadword 0, Swsh_Text_8BF0E3D
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_SCROLL_OF_WATERS
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	release

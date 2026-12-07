@@ -99,7 +99,7 @@ Swsh_EventScript_8828004::
 	loadword 0, Swsh_Text_8828030
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ARMOR_PASS
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0400

@@ -226,6 +226,16 @@
       "flag": "FLAG_SWSH_0463",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 48,
+      "y": 2,
+      "elevation": 3,
+      "item": "ITEM_LEAGUE_CARD_RAIHAN",
+      "flag": "FLAG_SWSH_047E",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

@@ -2701,7 +2701,7 @@ Swsh_EventScript_88C8BEC::
 	end
 
 Swsh_EventScript_891C294::
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_DIVE_GOGGLES, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_891C2AF
 	loadword 0, Swsh_Text_891C1DB
@@ -2752,12 +2752,12 @@ Swsh_Text_82A8DAE::
 
 	.align 2
 Swsh_Mart_82A8DC8:
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
+	.2byte ITEM_HEALTH_FEATHER
+	.2byte ITEM_MUSCLE_FEATHER
+	.2byte ITEM_RESIST_FEATHER
+	.2byte ITEM_GENIUS_FEATHER
+	.2byte ITEM_CLEVER_FEATHER
+	.2byte ITEM_SWIFT_FEATHER
 	.2byte ITEM_HP_UP
 	.2byte ITEM_PROTEIN
 	.2byte ITEM_IRON

@@ -335,7 +335,7 @@ Swsh_EventScript_88F196B::
 	end
 
 Swsh_EventScript_891C1C0::
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_DIVE_GOGGLES, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_891C216
 	loadword 0, Swsh_Text_891C1DB

@@ -116,7 +116,7 @@ Swsh_EventScript_89E17EA::
 	fadescreen 0
 	loadword 0, Swsh_Text_89E186C
 	callstd 6
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_CUTTER
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_89E1997

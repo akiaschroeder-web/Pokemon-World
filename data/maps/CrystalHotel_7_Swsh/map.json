@@ -143,10 +143,30 @@
     {
       "type": "hidden_item",
       "x": 14,
+      "y": 8,
+      "elevation": 0,
+      "item": "ITEM_LEAGUE_CARD_RAIHAN",
+      "flag": "FLAG_SWSH_0462",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
       "y": 4,
       "elevation": 0,
       "item": "ITEM_PECHA_BERRY",
       "flag": "FLAG_SWSH_0460",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_LEAGUE_CARD_LEON",
+      "flag": "FLAG_SWSH_0461",
       "quantity": 1,
       "underfoot": false
     }

@@ -14,7 +14,7 @@ Swsh_EventScript_8860204::
 Swsh_EventScript_8928DF8::
 	lock
 	faceplayer
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_OLD_LETTER, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_8928E27
 	checkflag FLAG_SWSH_109B
@@ -32,7 +32,7 @@ Swsh_EventScript_8928E27::
 	setflag FLAG_SWSH_109B
 	loadword 0, Swsh_Text_892948C
 	callstd 6
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_OLD_LETTER, 1
 	setorcopyvar VAR_0x8000, ITEM_CHOICE_BAND
 	setorcopyvar VAR_0x8001, 2
 	callstd 0

@@ -18,13 +18,13 @@ Swsh_EventScript_890884C::
 Swsh_EventScript_8928A60::
 	lock
 	faceplayer
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_OLD_LETTER, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_8928A92
 	loadword 0, Swsh_Text_8928A9D
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_OLD_LETTER
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_8928DD5

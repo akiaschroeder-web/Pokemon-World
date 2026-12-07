@@ -118,9 +118,9 @@ Swsh_EventScript_8170CB1::
 	waitmovement 0
 	loadword 0, Swsh_Text_81A1113
 	callstd 4
-	additem ITEM_NONE, 1
+	additem ITEM_ARMOR_PASS, 1
 	loadword 0, Swsh_Text_81A231B
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ARMOR_PASS
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12
@@ -161,9 +161,9 @@ Swsh_EventScript_8170E46::
 Swsh_EventScript_8170E58::
 	setflag FLAG_SWSH_0039
 	setvar VAR_SWSH_4058, 2
-	additem ITEM_NONE, 1
+	additem ITEM_FLY_MAP, 1
 	loadword 0, Swsh_Text_81A1218
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_FLY_MAP
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12
@@ -336,9 +336,9 @@ Swsh_EventScript_81710B2::
 	loadword 0, Swsh_Text_81A1A3F
 	callstd 4
 	removeitem ITEM_RUBY, 1
-	removeitem ITEM_NONE, 1
+	removeitem ITEM_ARMOR_PASS, 1
 	setvar VAR_SWSH_4076, 5
-	additem ITEM_NONE, 1
+	additem ITEM_CROWN_PASS, 1
 	setflag FLAG_SWSH_0846
 	textcolor 3
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM

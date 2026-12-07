@@ -17146,7 +17146,7 @@ Swsh_EventScript_88F655B::
 	removeobject 3
 	loadword 0, Swsh_Text_890F58A
 	callstd 6
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ROTOM_BIKE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0A0C
@@ -17182,7 +17182,7 @@ Swsh_EventScript_88F65FF::
 	removeobject 3
 	loadword 0, Swsh_Text_891F58A
 	callstd 6
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ROTOM_BIKE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0A0C
@@ -17942,7 +17942,7 @@ Swsh_EventScript_891BF41::
 	end
 
 Swsh_EventScript_891C2E0::
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_DIVE_GOGGLES, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_891C2FB
 	loadword 0, Swsh_Text_891C1DB
@@ -18176,7 +18176,7 @@ Swsh_EventScript_89694A2::
 	end
 
 Swsh_EventScript_89772A0::
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ZYGARDE_CUBE
 	setorcopyvar VAR_0x8001, 10
 	callstd 1
 	end
@@ -18341,13 +18341,13 @@ Swsh_EventScript_8990A9B::
 	special EnableNationalPokedex
 	special SetUnlockedPokedexFlags
 	special Swsh_Special_0x100
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ROTOM_PHONE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	return
 
 Swsh_EventScript_89E0A10::
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_CUTTER, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_89E0A56
 	loadword 0, Swsh_Text_89E0A2A
@@ -23007,12 +23007,12 @@ Swsh_Mart_88EAFCA:
 	.2byte ITEM_RAGE_CANDY_BAR
 	.2byte ITEM_CASTELIACONE
 	.2byte ITEM_SHALOUR_SABLE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
+	.2byte ITEM_HEALTH_FEATHER
+	.2byte ITEM_MUSCLE_FEATHER
+	.2byte ITEM_RESIST_FEATHER
+	.2byte ITEM_GENIUS_FEATHER
+	.2byte ITEM_CLEVER_FEATHER
+	.2byte ITEM_SWIFT_FEATHER
 	.2byte ITEM_NONE
 	.2byte ITEM_BIG_MALASADA
 	.2byte ITEM_NONE
@@ -23025,8 +23025,8 @@ Swsh_Mart_88EAFCA:
 	.2byte ITEM_DUSK_STONE
 	.2byte ITEM_BALM_MUSHROOM
 	.2byte ITEM_RARE_BONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
+	.2byte ITEM_SCROLL_OF_DARKNESS
+	.2byte ITEM_SCROLL_OF_WATERS
 	.2byte ITEM_BIG_NUGGET
 	.2byte ITEM_HONEY
 	.2byte ITEM_PRETTY_FEATHER
@@ -23059,12 +23059,12 @@ Swsh_Mart_88EB02D:
 	.2byte ITEM_RAGE_CANDY_BAR
 	.2byte ITEM_CASTELIACONE
 	.2byte ITEM_SHALOUR_SABLE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
+	.2byte ITEM_HEALTH_FEATHER
+	.2byte ITEM_MUSCLE_FEATHER
+	.2byte ITEM_RESIST_FEATHER
+	.2byte ITEM_GENIUS_FEATHER
+	.2byte ITEM_CLEVER_FEATHER
+	.2byte ITEM_SWIFT_FEATHER
 	.2byte ITEM_NONE
 	.2byte ITEM_BIG_MALASADA
 	.2byte ITEM_NONE
@@ -23077,8 +23077,8 @@ Swsh_Mart_88EB02D:
 	.2byte ITEM_DUSK_STONE
 	.2byte ITEM_BALM_MUSHROOM
 	.2byte ITEM_RARE_BONE
-	.2byte ITEM_NONE
-	.2byte ITEM_NONE
+	.2byte ITEM_SCROLL_OF_DARKNESS
+	.2byte ITEM_SCROLL_OF_WATERS
 	.2byte ITEM_BIG_NUGGET
 	.2byte ITEM_HONEY
 	.2byte ITEM_PRETTY_FEATHER

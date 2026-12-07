@@ -131,7 +131,7 @@ Swsh_EventScript_89E9720::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ULTRANECROZIUM_Z
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8

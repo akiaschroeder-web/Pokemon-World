@@ -19,11 +19,21 @@ HACK_TYPES = {0: "NORMAL", 1: "FIGHTING", 2: "FLYING", 3: "POISON", 4: "GROUND",
 # the hack's names, cut to fit 12/14 letters -> the full names
 ITEM_ALIASES = {"Paralyz Heal": "Paralyze Heal", "Straw. Sweet": "Strawberry Sweet", "Pretty Wing": "Pretty Feather",
                 "Itemfinder": "Dowsing Machine", "Whip Dream": "Whipped Dream", "Jacoba Berry": "Jaboca Berry",
-                "Galar Cuff": "Galarica Cuff", "Galar Wreath": "Galarica Wreath", "Fly Map": "Town Map",
-                "Rotom Bike": "Bicycle", "X Defend": "X Defense", "R. of Unity": "Reins of Unity",
+                "Galar Cuff": "Galarica Cuff", "Galar Wreath": "Galarica Wreath", "X Defend": "X Defense", "R. of Unity": "Reins of Unity",
                 "Rusty Sword": "Rusted Sword", "Rusty Shield": "Rusted Shield", "Bird Fossil": "Fossilized Bird",
                 "Fish Fossil": "Fossilized Fish", "Drake Fossil": "Fossilized Drake",
-                "Dino Fossil": "Fossilized Dino", "G.Bottle Cap": "Gold Bottle Cap", "Oak’s Parcel": "Parcel"}
+                "Dino Fossil": "Fossilized Dino", "G.Bottle Cap": "Gold Bottle Cap", "Oak’s Parcel": "Parcel",
+                # the user's picks (2026-12-06): our nearest item for ones expansion lacks
+                "Necrozium Z": "Ultranecrozium Z", "Ability Pill": "Ability Capsule", "Zygarde Cell": "Zygarde Cube",
+                # Kubfu's scrolls; and Galar's own carrots (swsh_items.py), named in full
+                "Parchment D": "Scroll of Darkness", "Parchment W": "Scroll of Waters",
+                "C. Shaderoot": "Shaderoot Carrot", "C. of Ice": "Iceroot Carrot",
+                "CharzarditeX": "Charizardite X", "CharzarditeY": "Charizardite Y", "Blastoisnite": "Blastoisinite",
+                "Kangaskanite": "Kangaskhanite", "Aerodactlite": "Aerodactylite", "Houndoomnite": "Houndoominite",
+                "Lumiose Gal.": "Lumiose Galette", "Alorichium Z": "Aloraichium Z", "Pikshunium Z": "Pikashunium Z",
+                "WeaknessPol.": "Weakness Policy", "Safe Goggles": "Safety Goggles", "Adrenal Orb": "Adrenaline Orb",
+                "Terrain Ext.": "Terrain Extender", "Protect Pads": "Protective Pads", "Electr. Seed": "Electric Seed",
+                "Blunder Pol.": "Blunder Policy", "HeavyDBoots": "Heavy-Duty Boots", "Ut. Umbrella": "Utility Umbrella"}
 MOVE_ALIASES = {"Hi Jump Kick": "High Jump Kick", "Voigin Pulse": "Origin Pulse", "Doll Eyes": "Baby-Doll Eyes",
                 "Drain Kiss": "Draining Kiss", "Dazzle Gleam": "Dazzling Gleam", "Metal Bash": "Behemoth Bash",
                 "Space Hole": "Hyperspace Hole", "Mystic Fire": "Mystical Fire", "Psychic Fang": "Psychic Fangs",
@@ -69,7 +79,7 @@ class OurData:
         # items
         self.items_by_name = {}
         for m in re.finditer(r"\[(ITEM_\w+)\]\s*=\s*\{\s*\.name\s*=\s*(?:ITEM_NAME|COMPOUND_STRING|_)\(\"([^\"]*)\"\)",
-                             rd("src/data/items.h")):
+                             rd("src/data/items.h") + rd("src/data/items_galar.h")):    # + Galar's own (swsh_items.py)
             self.items_by_name.setdefault(norm(m.group(2)), m.group(1))
         self.item_consts = set(re.findall(r"(ITEM_\w+)\s*=", rd("include/constants/items.h")))
         # moves
@@ -197,6 +207,7 @@ class Matcher:
         r = None
         if nm:
             nm = ITEM_ALIASES.get(nm, nm)
+            nm = re.sub(r"^(Health|Muscle|Resist|Genius|Clever|Swift) Wing$", r"\1 Feather", nm)     # the stat Wings are Feathers (not Silver/Rainbow Wing)
             mm = re.fullmatch(r"(\w+) Mem\.", nm)
             if mm:
                 nm = TYPE_WORDS.get(mm.group(1), mm.group(1)) + " Memory"

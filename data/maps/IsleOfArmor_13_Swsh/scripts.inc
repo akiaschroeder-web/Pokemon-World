@@ -65,7 +65,7 @@ Swsh_EventScript_88D941C::
 	loadword 0, Swsh_Text_8BFB605
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_CROWN_PASS
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_8BFB780
@@ -2972,7 +2972,7 @@ Swsh_EventScript_8BFBAF8::
 	loadword 0, Swsh_Text_8BFB605
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_CROWN_PASS
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_8BFB780

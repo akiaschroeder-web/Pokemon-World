@@ -88,7 +88,7 @@ Swsh_EventScript_882D6FC::
 	loadword 0, Swsh_Text_882D900
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_LEAGUE_CARD_KABU
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_882D9B8

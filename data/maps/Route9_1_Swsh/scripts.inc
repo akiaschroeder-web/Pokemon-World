@@ -429,7 +429,7 @@ Swsh_EventScript_8A2220D::
 	goto Swsh_EventScript_8A21E58
 
 Swsh_EventScript_8A40B40::
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_DIVE_GOGGLES, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_8A40B5B
 	loadword 0, Swsh_Text_891C1DB

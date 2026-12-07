@@ -4,7 +4,7 @@ Route4_1_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_828DB00::
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ORIGIN_BALL
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	setflag FLAG_SWSH_0084

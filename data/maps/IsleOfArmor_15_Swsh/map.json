@@ -97,5 +97,16 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 76,
+      "y": 28,
+      "elevation": 0,
+      "item": "ITEM_SCROLL_OF_DARKNESS",
+      "flag": "FLAG_SWSH_03E8",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
 }

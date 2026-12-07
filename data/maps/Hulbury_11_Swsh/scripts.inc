@@ -34,7 +34,7 @@ Swsh_EventScript_88F64BA::
 	removeobject 3
 	loadword 0, Swsh_Text_890F58A
 	callstd 6
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ROTOM_BIKE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0A0C

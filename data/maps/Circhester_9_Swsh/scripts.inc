@@ -78,10 +78,10 @@ Swsh_EventScript_8A9AE4A::
 	loadword 0, Swsh_Text_8ABC039
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_LEAGUE_CARD_MELONY
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_LEAGUE_CARD_GORDIE
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_8ABC12D

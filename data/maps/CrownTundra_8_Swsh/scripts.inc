@@ -367,7 +367,7 @@ Swsh_EventScript_88E9ABD::
 	loadword 0, Swsh_Text_88E9D2D
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ICEROOT_CARROT
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	setflag FLAG_SWSH_0250

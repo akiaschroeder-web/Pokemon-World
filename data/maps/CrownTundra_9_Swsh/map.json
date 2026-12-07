@@ -743,5 +743,16 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 44,
+      "y": 4,
+      "elevation": 0,
+      "item": "ITEM_CROWN_PASS",
+      "flag": "FLAG_SWSH_03E8",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
 }

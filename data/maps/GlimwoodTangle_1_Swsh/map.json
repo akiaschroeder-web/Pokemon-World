@@ -592,6 +592,26 @@
     },
     {
       "type": "hidden_item",
+      "x": 14,
+      "y": 23,
+      "elevation": 3,
+      "item": "ITEM_LEAGUE_CARD_LEON",
+      "flag": "FLAG_SWSH_0447",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 47,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_LEAGUE_CARD_RAIHAN",
+      "flag": "FLAG_SWSH_0448",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
       "x": 7,
       "y": 30,
       "elevation": 3,

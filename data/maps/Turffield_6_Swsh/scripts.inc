@@ -37,12 +37,12 @@ Swsh_EventScript_816AC22::
 	loadword 0, Swsh_Text_81927B2
 	callstd 4
 	loadword 0, Swsh_Text_81927E1
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_ROTOM_BIKE
 	setorcopyvar VAR_0x8001, 1
 	setorcopyvar VAR_0x8002, 318
 	callstd 12
 	setflag FLAG_SWSH_0271
-	additem ITEM_NONE, 1
+	additem ITEM_ROTOM_BIKE, 1
 	removeitem ITEM_BIKE_VOUCHER, 1
 	loadword 0, Swsh_Text_819280E
 	callstd 4

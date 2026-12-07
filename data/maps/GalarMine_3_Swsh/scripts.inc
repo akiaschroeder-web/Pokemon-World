@@ -243,7 +243,7 @@ Swsh_EventScript_891BB5E::
 	end
 
 Swsh_EventScript_89772C0::
-	checkitem ITEM_NONE, 100
+	checkitem ITEM_ZYGARDE_CUBE, 100
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_89772D3
 	release

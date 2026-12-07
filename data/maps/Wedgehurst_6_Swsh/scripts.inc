@@ -92,7 +92,7 @@ Swsh_EventScript_88D952C::
 	end
 
 Swsh_EventScript_88D9563::
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_CROWN_PASS, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_88D9590
 	loadword 0, Swsh_Text_88D9606

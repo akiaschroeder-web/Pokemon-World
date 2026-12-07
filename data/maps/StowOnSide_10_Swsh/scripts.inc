@@ -32,7 +32,7 @@ Swsh_EventScript_816BC0A::
 	.align 2
 Swsh_Mart_816BC30:
 	.2byte ITEM_POKE_DOLL
-	.2byte ITEM_NONE
+	.2byte ITEM_LEAGUE_CARD_GORDIE
 	.2byte ITEM_FIRE_STONE
 	.2byte ITEM_THUNDER_STONE
 	.2byte ITEM_WATER_STONE

@@ -1176,6 +1176,8 @@
 #line 429
             .species = SPECIES_BLASTOISE,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 429
+            .heldItem = ITEM_BLASTOISINITE,
 #line 431
             .iv = TRAINER_PARTY_IVS(30, 30, 30, 30, 30, 30),
 #line 430
@@ -1844,6 +1846,8 @@
 #line 690
             .species = SPECIES_BLASTOISE,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 690
+            .heldItem = ITEM_BLASTOISINITE,
 #line 692
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 691
@@ -18539,6 +18543,8 @@
 #line 6785
             .species = SPECIES_CHARIZARD_MEGA_Y,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 6785
+            .heldItem = ITEM_CHARIZARDITE_Y,
 #line 6787
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 6786
@@ -19172,6 +19178,8 @@
 #line 7019
             .species = SPECIES_CHARIZARD_MEGA_X,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 7019
+            .heldItem = ITEM_CHARIZARDITE_X,
 #line 7021
             .iv = TRAINER_PARTY_IVS(30, 30, 30, 30, 30, 30),
 #line 7020
@@ -19898,6 +19906,8 @@
 #line 7279
             .species = SPECIES_BLASTOISE,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 7279
+            .heldItem = ITEM_BLASTOISINITE,
 #line 7281
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 7280
@@ -21375,6 +21385,8 @@
 #line 7823
             .species = SPECIES_CHARIZARD,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 7823
+            .heldItem = ITEM_CHARIZARDITE_X,
 #line 7825
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 7824
@@ -23410,6 +23422,8 @@
 #line 8603
             .species = SPECIES_CHARIZARD,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 8603
+            .heldItem = ITEM_CHARIZARDITE_X,
 #line 8605
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 8604
@@ -24012,6 +24026,8 @@
 #line 8835
             .species = SPECIES_BLASTOISE,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 8835
+            .heldItem = ITEM_BLASTOISINITE,
 #line 8837
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 8836
@@ -25417,6 +25433,8 @@
 #line 9387
             .species = SPECIES_FROSMOTH,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 9387
+            .heldItem = ITEM_BLASTOISINITE,
 #line 9389
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 9388
@@ -25436,6 +25454,8 @@
 #line 9395
             .species = SPECIES_DARMANITAN_GALAR_STANDARD,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 9395
+            .heldItem = ITEM_BLASTOISINITE,
 #line 9397
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 9396
@@ -25455,6 +25475,8 @@
 #line 9403
             .species = SPECIES_EISCUE_ICE,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 9403
+            .heldItem = ITEM_BLASTOISINITE,
 #line 9405
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 9404
@@ -29057,6 +29079,8 @@
 #line 10738
             .species = SPECIES_CHARIZARD,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 10738
+            .heldItem = ITEM_CHARIZARDITE_X,
 #line 10740
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 10739
@@ -29386,6 +29410,8 @@
 #line 10861
             .species = SPECIES_GLACEON,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 10861
+            .heldItem = ITEM_LEAGUE_CARD_RAIHAN,
 #line 10863
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 10862
@@ -30547,6 +30573,8 @@
 #line 11295
             .species = SPECIES_AERODACTYL,
             .gender = TRAINER_MON_RANDOM_GENDER,
+#line 11295
+            .heldItem = ITEM_AERODACTYLITE,
 #line 11297
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 11296

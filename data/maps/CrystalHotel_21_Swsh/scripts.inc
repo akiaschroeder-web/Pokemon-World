@@ -4,14 +4,14 @@ CrystalHotel_21_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_891C740::
-	checkitem ITEM_NONE, 1
+	checkitem ITEM_DIVE_GOGGLES, 1
 	compare_var_to_value VAR_RESULT, 1
 	goto_if 1, Swsh_EventScript_891C783
 	lock
 	faceplayer
 	loadword 0, Swsh_Text_891C78F
 	callstd 6
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_DIVE_GOGGLES
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	lock

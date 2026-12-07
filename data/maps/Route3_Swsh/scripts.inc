@@ -193,7 +193,7 @@ Swsh_EventScript_896F0E0::
 	loadword 0, Swsh_Text_82DFD40
 	callstd 6
 	release
-	setorcopyvar VAR_0x8000, ITEM_NONE
+	setorcopyvar VAR_0x8000, ITEM_FLY_MAP
 	setorcopyvar VAR_0x8001, 1
 	callstd 0
 	loadword 0, Swsh_Text_896F338

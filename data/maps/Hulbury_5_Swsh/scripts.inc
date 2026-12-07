@@ -1285,7 +1285,7 @@ Swsh_Mart_89385E0:
 	.2byte ITEM_BLACK_FLUTE
 	.2byte ITEM_WHITE_FLUTE
 	.2byte ITEM_CASTELIACONE
-	.2byte ITEM_NONE
+	.2byte ITEM_LUMIOSE_GALETTE
 	pokemartlistend
 
 Swsh_Text_89385F6::
@@ -1297,7 +1297,7 @@ Swsh_Text_893864E::
 
 	.align 2
 Swsh_Mart_8938680:
-	.2byte ITEM_NONE
+	.2byte ITEM_ORIGIN_BALL
 	.2byte ITEM_LEMONADE
 	.2byte ITEM_HEAL_POWDER
 	.2byte ITEM_ENERGY_POWDER
