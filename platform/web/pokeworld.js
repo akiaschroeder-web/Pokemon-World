@@ -416,18 +416,20 @@ var Module = typeof Module !== 'undefined' ? Module : {};
   // Recorded music (tools/pokemon_world/streamed_music.py). The game's MUS_STREAM_* songs are silent songs;
   // every V-blank it says which one the BGM player is on (1-based, 0: none) and its volume (0-64,
   // following fades and the ducking for cries), and the recording plays here with its loop point.
-  // music/streamed.json lists them: {name, file, intro, rate, samples, loopStart} (in the recording's samples).
-  // A whole track takes a few seconds to load and decode (and ~35 MB decoded), so each track's first
-  // 10 seconds are a small file of their own: all of those are fetched up front, so the music starts
-  // with the battle, and the page switches over to the whole track (at the same point) once it's ready.
+  // music/streamed.json lists them: {name, dir, rate, samples, loopStart, chunk, overlap, chunks} (in the
+  // recording's samples). Each track is in pieces of `chunk` samples (music/<dir>/<n>.m4a), each running
+  // on `overlap` samples into what plays next (the last one into the loop start). The pieces are played
+  // one after the other on the audio clock, crossfading over that overlap, loading a few seconds ahead;
+  // every track's first piece is fetched up front, so the music starts with the battle.
   var MUSIC_VOLUME = 0.5;   // the recordings next to the GBA sound
+  var MUSIC_AHEAD = 6;      // seconds scheduled ahead (and the pieces for them loaded)
   var music = {
     list: null, listLoading: false,
-    introData: {},          // track -> the intro file (compressed)
-    introBuf: {}, introOrder: [], introDecoding: {},
-    full: {}, fullLoading: {},
-    want: 0, vol: 0,
-    playing: 0, src: null, onIntro: false, t0: 0, gain: null
+    first: {},                          // track -> its first piece (compressed)
+    dec: {}, decOrder: [], pending: {}, // 'track:piece' -> decoded
+    want: 0, vol: 0, playing: 0,
+    pos: 0, at: 0, fresh: true,         // the next piece: from sample `pos`, at audio time `at`
+    pieces: [], gain: null, late: 0
   };
   function musicList() {
     if (music.list || music.listLoading) return music.list;
@@ -435,112 +437,112 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     fetch('music/streamed.json').then(function (r) { return r.json(); }).then(function (l) {
       music.list = l;
       l.forEach(function (t, i) {
-        fetch('music/' + t.intro).then(function (r) { return r.arrayBuffer(); })
-          .then(function (d) { music.introData[i + 1] = d; }, function () {});
+        fetch('music/' + t.dir + '/0.m4a').then(function (r) { return r.arrayBuffer(); })
+          .then(function (d) { music.first[i + 1] = d; }, function () {});
       });
     }, function (e) { console.warn('No recorded music list', e); });
     return null;
   }
-  function decode(data) {
-    // (decodeAudioData takes the buffer over, so it gets a copy)
-    return new Promise(function (ok, bad) { audio.ctx.decodeAudioData(data.slice(0), ok, bad); });
-  }
-  function decodeIntro(track) {
-    if (music.introBuf[track] || music.introDecoding[track] || !music.introData[track]) return;
-    music.introDecoding[track] = true;
-    decode(music.introData[track]).then(function (buf) {
-      music.introBuf[track] = buf;
-      music.introOrder.push(track);
-      while (music.introOrder.length > 4) delete music.introBuf[music.introOrder.shift()]; // ~4 MB each
-    }, function (e) { console.warn('Could not decode an intro', e); })
-      .then(function () { music.introDecoding[track] = false; });
-  }
-  function loadFull(track) {
-    var t = music.list[track - 1];
-    if (music.full[track] || music.fullLoading[track]) return;
-    music.fullLoading[track] = true;
-    fetch('music/' + t.file).then(function (r) { return r.arrayBuffer(); }).then(decode)
-      .then(function (buf) {
-        // decoded, a track is ~35 MB: keep just the latest (the browser keeps the file cached)
-        music.full = {};
-        music.full[track] = buf;
-      }, function (e) { console.warn('Could not load ' + t.file, e); })
-      .then(function () { music.fullLoading[track] = false; });
-  }
-  function stopMusic(when) {
-    if (music.src) {
-      var src = music.src;
-      try { src.stop(when || 0); } catch (e) {}
-      if (!when) src.disconnect();
-    }
-    music.src = null;
+  function needPiece(track, k) {
+    var t = music.list[track - 1], key = track + ':' + k;
+    if (music.dec[key] || music.pending[key] || k >= t.chunks) return;
+    music.pending[key] = true;
+    var data = (k === 0 && music.first[track]) ? Promise.resolve(music.first[track].slice(0))
+      : fetch('music/' + t.dir + '/' + k + '.m4a').then(function (r) {
+          if (!r.ok) throw new Error(r.status); return r.arrayBuffer();
+        });
+    data.then(function (d) {
+      return new Promise(function (ok, bad) { audio.ctx.decodeAudioData(d, ok, bad); });
+    }).then(function (buf) {
+      music.dec[key] = buf;
+      music.decOrder.push(key);
+      while (music.decOrder.length > 10) delete music.dec[music.decOrder.shift()]; // ~3 MB each
+    }, function (e) { console.warn('Could not load ' + t.dir + '/' + k, e); })
+      .then(function () { music.pending[key] = false; });
   }
   function musicGain() {
     if (!music.gain) { music.gain = audio.ctx.createGain(); music.gain.connect(audio.ctx.destination); }
     return music.gain;
   }
-  function startIntro(track) {
-    var src = audio.ctx.createBufferSource();
-    src.buffer = music.introBuf[track];
-    src.connect(musicGain());
-    src.onended = function () { if (music.src === src) music.src = null; };
-    music.t0 = audio.ctx.currentTime;
-    src.start(0);
-    music.src = src;
-    music.onIntro = true;
-    music.playing = track;
+  function stopMusic() {
+    music.pieces.forEach(function (p) { try { p.src.stop(); } catch (e) {} p.g.disconnect(); });
+    music.pieces = [];
+    music.playing = 0;
   }
-  // the whole track, from where the music has got to (pos seconds in; at time `when`)
-  function startFull(track, when, pos) {
-    var t = music.list[track - 1], buf = music.full[track], ctx = audio.ctx;
-    // The decoder works at the page's sample rate. AAC starts with 1024 samples of encoder delay, which
-    // most decoders take off; if this one didn't, the buffer is that much longer than the track.
-    var ratio = buf.sampleRate / t.rate;
-    var extra = buf.length - Math.round(t.samples * ratio);
-    var skip = extra >= Math.round(512 * ratio) ? 1024 / t.rate : 0;
-    var loopStart = t.loopStart / t.rate, loopEnd = t.samples / t.rate;
-    if (pos >= loopEnd) pos = loopStart + (pos - loopStart) % (loopEnd - loopStart);
-    var src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    src.loopStart = skip + loopStart;
-    src.loopEnd = skip + loopEnd;
-    src.connect(musicGain());
-    src.start(when, skip + pos);
-    music.src = src;
-    music.onIntro = false;
-    music.playing = track;
+  function pieceAt(t, pos) { return Math.floor(pos / t.chunk); }
+  function scheduleMusic(track) {
+    var t = music.list[track - 1], ctx = audio.ctx, R = t.rate, fade = t.overlap / R;
+    while (music.fresh || music.at < ctx.currentTime + MUSIC_AHEAD) {
+      var k = pieceAt(t, music.pos), buf = music.dec[track + ':' + k];
+      if (!buf) { needPiece(track, k); break; }
+      var start = k * t.chunk, end = Math.min(start + t.chunk, t.samples);
+      // The decoder works at the page's sample rate. AAC starts with 1024 samples of encoder delay, which
+      // most decoders take off; if this one didn't, the piece is that much longer.
+      var len = (end === t.samples ? end + t.overlap : Math.min(end + t.overlap, t.samples)) - start;
+      var ratio = buf.sampleRate / R;
+      var skip = buf.length - Math.round(len * ratio) >= Math.round(512 * ratio) ? 1024 / R : 0;
+      var now = ctx.currentTime;
+      if (music.fresh || music.at < now + 0.005) {
+        if (!music.fresh) music.late++;     // a piece wasn't ready in time: carry on from here
+        music.at = now + 0.005;
+        music.fresh = 'in';
+      }
+      var dur = (end - music.pos) / R, at = music.at;
+      var g = ctx.createGain(), src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(g);
+      g.connect(musicGain());
+      if (music.fresh === 'in') {
+        g.gain.setValueAtTime(0, at);
+        g.gain.linearRampToValueAtTime(1, at + 0.01);
+      } else {                              // crossfade with the end of the last piece (the same sound)
+        g.gain.setValueAtTime(0, at);
+        g.gain.linearRampToValueAtTime(1, at + fade);
+      }
+      g.gain.setValueAtTime(1, at + dur);
+      g.gain.linearRampToValueAtTime(0, at + dur + fade);
+      src.start(at, skip + (music.pos - start) / R, dur + fade);
+      music.pieces.push({ src: src, g: g, end: at + dur + fade });
+      music.at = at + dur;
+      music.pos = end >= t.samples ? t.loopStart : end;
+      music.fresh = false;
+    }
+    // load what comes next
+    var p = music.pos;
+    needPiece(track, pieceAt(t, p));
+    var after = (pieceAt(t, p) + 1) * t.chunk;
+    needPiece(track, after >= t.samples ? pieceAt(t, t.loopStart) : pieceAt(t, after));
+    var now2 = ctx.currentTime;
+    music.pieces = music.pieces.filter(function (x) {
+      if (x.end < now2 - 0.1) { x.g.disconnect(); return false; }
+      return true;
+    });
   }
   // Called by the game every V-blank (src/platform/web.c)
   Module.pwMusicStream = function (track, volume) {
     var ctx = audio.ctx;
     music.want = track;
     music.vol = volume / 64;
-    if (track !== music.playing) { stopMusic(); music.playing = 0; }
+    if (track !== music.playing) stopMusic();
     if (!track || Module.pwTurbo || !ctx || ctx.state !== 'running' || !musicList()) return;
     if (!music.list[track - 1]) return;
-    loadFull(track);
     if (!music.playing) {
-      if (music.full[track]) startFull(track, 0, 0);
-      else if (music.introBuf[track]) startIntro(track);
-      else { decodeIntro(track); return; }
-    } else if (music.onIntro && music.full[track]) {
-      // switch to the whole track, sample-exact on the audio clock
-      var when = ctx.currentTime + 0.05;
-      stopMusic(when);
-      startFull(track, when, when - music.t0);
+      music.playing = track;
+      music.pos = 0;
+      music.fresh = true;
     }
+    scheduleMusic(track);
     musicGain().gain.value = music.vol * MUSIC_VOLUME;
   };
   Module.pwMusicInfo = function () {   // testing aid
-    return { want: music.want, playing: music.playing, onIntro: music.onIntro, hasSrc: !!music.src,
-             full: Object.keys(music.full), intros: Object.keys(music.introData).length,
-             t: audio.ctx ? audio.ctx.currentTime - music.t0 : 0 };
+    return { want: music.want, playing: music.playing, pieces: music.pieces.length, late: music.late,
+             pos: music.pos, ahead: audio.ctx ? music.at - audio.ctx.currentTime : 0,
+             decoded: Object.keys(music.dec), firsts: Object.keys(music.first).length };
   };
   musicList();
   // the two most common (wild and trainer battles) ready to go once sound is on
   setInterval(function () {
-    if (audio.ctx && audio.ctx.state === 'running' && music.list) { decodeIntro(1); decodeIntro(2); }
+    if (audio.ctx && audio.ctx.state === 'running' && music.list) { needPiece(1, 0); needPiece(2, 0); }
   }, 2000);
 
   Module.pwAudioInfo = function () {
