@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "bw_script.h"
 #include "bw_rail.h"   // Pokémon World: Black's rails
 #include "platform/web3d.h"
@@ -1902,6 +1903,7 @@ static void OverworldBasic(void)
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();
+    UpdateFollowerShadowAura();
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();

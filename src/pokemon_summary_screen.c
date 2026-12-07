@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1266,6 +1267,8 @@ static void MainCB2(void)
 {
     RunTasks();
     AnimateSprites();
+    if (sMonSummaryScreen != NULL)
+        UpdateSummaryShadowAura(sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_MON], &sMonSummaryScreen->currentMon);
     BuildOamBuffer();
     DoScheduledBgTilemapCopiesToVram();
     UpdatePaletteFade();

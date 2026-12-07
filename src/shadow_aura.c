@@ -6,6 +6,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "event_object_movement.h"
 #include "main.h"
 #include "random.h"
 #include "shadow_pokemon.h"
@@ -13,7 +14,8 @@
 #include "trig.h"
 #include "constants/rgb.h"
 
-#define TAG_SHADOW_AURA 0x5A0D
+#define TAG_SHADOW_AURA       0x5A0D
+#define TAG_SHADOW_AURA_SMALL 0x5A0E
 
 #define AURA_MAX_WISPS    30   // sprites at once, per Pokémon (one new one a frame up to this); each is a
                                // cluster of three or four wisps
@@ -191,7 +193,60 @@ static const union AnimCmd sAuraAnim_Dithered2[] =
 // solid ones (behind the Pokémon) first, then the checkerboard ones (in front)
 static const union AnimCmd *const sAuraAnims[] = {sAuraAnim_Solid0, sAuraAnim_Solid1, sAuraAnim_Solid2, sAuraAnim_Dithered0, sAuraAnim_Dithered1, sAuraAnim_Dithered2};
 
+// single wisps (8x8), for the overworld's smaller sprites: four shrinking frames, solid then checkerboard
+static const u32 sAuraSmallGfx[] =
+{
+    0x00111100, 0x01222210, 0x12233221, 0x12333321, 0x12333321, 0x12233221, 0x01222210, 0x00111100,
+    0x00000000, 0x00111100, 0x01222210, 0x01233210, 0x01233210, 0x01222210, 0x00111100, 0x00000000,
+    0x00000000, 0x00000000, 0x00011000, 0x00122100, 0x00122100, 0x00011000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00011000, 0x00011000, 0x00000000, 0x00000000, 0x00000000,
+    0x00010100, 0x00202010, 0x02030201, 0x10303020, 0x02030301, 0x10203020, 0x01020200, 0x00101000,
+    0x00000000, 0x00101000, 0x01020200, 0x00203010, 0x01030200, 0x00202010, 0x00010100, 0x00000000,
+    0x00000000, 0x00000000, 0x00010000, 0x00102000, 0x00020100, 0x00001000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00001000, 0x00010000, 0x00000000, 0x00000000, 0x00000000,
+};
+
+static const struct SpriteSheet sAuraSmallSheet = {sAuraSmallGfx, sizeof(sAuraSmallGfx), TAG_SHADOW_AURA_SMALL};
+static const struct SpritePalette sAuraSmallPalette = {sAuraPal, TAG_SHADOW_AURA_SMALL};
+
+static const struct OamData sAuraSmallOam =
+{
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+};
+
+static const union AnimCmd sAuraSmallAnim_Solid[] =
+{
+    ANIMCMD_FRAME(0, 14),
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(3, 6),
+    ANIMCMD_END,
+};
+static const union AnimCmd sAuraSmallAnim_Dithered[] =
+{
+    ANIMCMD_FRAME(4, 14),
+    ANIMCMD_FRAME(5, 10),
+    ANIMCMD_FRAME(6, 8),
+    ANIMCMD_FRAME(7, 6),
+    ANIMCMD_END,
+};
+static const union AnimCmd *const sAuraSmallAnims[] = {sAuraSmallAnim_Solid, sAuraSmallAnim_Dithered};
+
 static void SpriteCB_AuraWisp(struct Sprite *sprite);
+
+static const struct SpriteTemplate sAuraSmallTemplate =
+{
+    .tileTag = TAG_SHADOW_AURA_SMALL,
+    .paletteTag = TAG_SHADOW_AURA_SMALL,
+    .oam = &sAuraSmallOam,
+    .anims = sAuraSmallAnims,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_AuraWisp,
+};
 
 static const struct SpriteTemplate sAuraTemplate =
 {
@@ -206,8 +261,21 @@ static const struct SpriteTemplate sAuraTemplate =
 
 #define sTimer   data[0]
 #define sPhase   data[1]
-#define sBattler data[2]
+#define sOwner   data[2]   // whose wisps: a battler (0-3), the summary screen or the follower
 
+#define OWNER_SUMMARY   8
+#define OWNER_FOLLOWER  9
+
+struct AuraStyle
+{
+    s16 radiusX, radiusY, yOffset;   // the area they start in, around the sprite's middle
+    u8 maxWisps;
+    bool8 small;                     // single 8x8 wisps (else 16x16 clusters)
+};
+
+static const struct AuraStyle sBattleAura   = {AURA_RADIUS_X, AURA_RADIUS_Y, 8, AURA_MAX_WISPS, FALSE};
+static const struct AuraStyle sSummaryAura  = {AURA_RADIUS_X, AURA_RADIUS_Y, 4, AURA_MAX_WISPS, FALSE};
+static const struct AuraStyle sFollowerAura = {9, 9, 4, 14, TRUE};
 
 static void SpriteCB_AuraWisp(struct Sprite *sprite)
 {
@@ -222,6 +290,82 @@ static void SpriteCB_AuraWisp(struct Sprite *sprite)
     sprite->x2 = Sin((sprite->sPhase + sprite->sTimer * 8) & 0xFF, 2);   // and sways a little
 }
 
+static bool32 LoadAuraGfx(bool32 small)
+{
+    const struct SpriteSheet *sheet = small ? &sAuraSmallSheet : &sAuraSheet;
+    const struct SpritePalette *palette = small ? &sAuraSmallPalette : &sAuraPalette;
+
+    if (IndexOfSpriteTileTag(sheet->tag) == 0xFF && LoadSpriteSheet(sheet) == 0)
+        return FALSE;
+    if (IndexOfSpritePaletteTag(palette->tag) == 0xFF && LoadSpritePalette(palette) == 0xFF)
+        return FALSE;   // no palette slot free just now
+    return TRUE;
+}
+
+static void SpawnWisp(struct Sprite *mon, u32 owner, const struct AuraStyle *style)
+{
+    u32 angle = Random() & 0xFF, spriteId;
+    u32 reach = 40 + Random() % 61;   // percent of the way out: all over the Pokémon, not just around it
+    bool32 inFront = Random() & 1;
+    s32 x = mon->x + mon->x2 + Cos(angle, style->radiusX * reach / 100);
+    s32 y = mon->y + mon->y2 + style->yOffset + Sin(angle, style->radiusY * reach / 100);
+
+    if (!LoadAuraGfx(style->small))
+        return;
+
+    // half in front of the Pokémon (checkerboard, so it shows through), half behind it (solid)
+    spriteId = CreateSprite(style->small ? &sAuraSmallTemplate : &sAuraTemplate, x, y,
+                            inFront ? max(mon->subpriority, 1) - 1 : min(mon->subpriority, 254) + 1);
+    if (spriteId == MAX_SPRITES)
+        return;
+    if (style->small)
+        StartSpriteAnim(&gSprites[spriteId], inFront ? 1 : 0);
+    else
+        StartSpriteAnim(&gSprites[spriteId], (inFront ? 3 : 0) + Random() % 3);
+    gSprites[spriteId].oam.priority = mon->oam.priority;
+    gSprites[spriteId].coordOffsetEnabled = mon->coordOffsetEnabled;   // (the overworld's scroll with the map)
+    gSprites[spriteId].sOwner = owner;
+    gSprites[spriteId].sPhase = Random() & 0xFF;
+}
+
+// (counted, not tracked: the bag and party screens clear every sprite)
+static u32 CountWisps(u32 owner, u32 *inUse)
+{
+    u32 i, n = 0;
+
+    *inUse = 0;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (!gSprites[i].inUse)
+            continue;
+        (*inUse)++;
+        if (gSprites[i].callback == SpriteCB_AuraWisp && gSprites[i].sOwner == owner)
+            n++;
+    }
+    return n;
+}
+
+static void DestroyWisps(u32 owner)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_AuraWisp && gSprites[i].sOwner == owner)
+            DestroySprite(&gSprites[i]);
+    }
+}
+
+static void UpdateAura(struct Sprite *mon, u32 owner, const struct AuraStyle *style)
+{
+    u32 inUse;
+
+    if (CountWisps(owner, &inUse) < style->maxWisps && inUse < MAX_SPRITES - AURA_SPARE_SPRITES)
+        SpawnWisp(mon, owner, style);
+}
+
+// --- battle
+
 static bool32 ShouldShowAura(u32 battler)
 {
     u32 spriteId = gBattlerSpriteIds[battler];
@@ -235,56 +379,35 @@ static bool32 ShouldShowAura(u32 battler)
         && !gBattleSpritesDataPtr->battlerData[battler].invisible;
 }
 
-static void SpawnWisp(u32 battler)
-{
-    struct Sprite *mon = &gSprites[gBattlerSpriteIds[battler]];
-    u32 angle = Random() & 0xFF, spriteId;
-    u32 reach = 40 + Random() % 61;   // percent of the way out: all over the Pokémon, not just around it
-    bool32 inFront = Random() & 1;
-    s32 x = mon->x + mon->x2 + Cos(angle, AURA_RADIUS_X * reach / 100);
-    s32 y = mon->y + mon->y2 + 8 + Sin(angle, AURA_RADIUS_Y * reach / 100);
-
-    if (IndexOfSpriteTileTag(TAG_SHADOW_AURA) == 0xFF && LoadSpriteSheet(&sAuraSheet) == 0)
-        return;
-    if (IndexOfSpritePaletteTag(TAG_SHADOW_AURA) == 0xFF && LoadSpritePalette(&sAuraPalette) == 0xFF)
-        return;   // no palette slot free just now
-
-    // half in front of the Pokémon (checkerboard, so it shows through), half behind it (solid)
-    spriteId = CreateSprite(&sAuraTemplate, x, y, inFront ? mon->subpriority - 1 : mon->subpriority + 1);
-    if (spriteId == MAX_SPRITES)
-        return;
-    StartSpriteAnim(&gSprites[spriteId], (inFront ? 3 : 0) + Random() % 3);
-    gSprites[spriteId].oam.priority = mon->oam.priority;
-    gSprites[spriteId].sBattler = battler;
-    gSprites[spriteId].sPhase = Random() & 0xFF;
-}
-
-// (counted, not tracked: the bag and party screens clear every sprite)
-static u32 CountWisps(u32 battler, u32 *inUse)
-{
-    u32 i, n = 0;
-
-    *inUse = 0;
-    for (i = 0; i < MAX_SPRITES; i++)
-    {
-        if (!gSprites[i].inUse)
-            continue;
-        (*inUse)++;
-        if (gSprites[i].callback == SpriteCB_AuraWisp && gSprites[i].sBattler == battler)
-            n++;
-    }
-    return n;
-}
-
 void UpdateShadowAura(void)
 {
     u32 battler;
 
     for (battler = 0; battler < gBattlersCount; battler++)
     {
-        u32 inUse;
-        if (ShouldShowAura(battler) && CountWisps(battler, &inUse) < AURA_MAX_WISPS
-         && inUse < MAX_SPRITES - AURA_SPARE_SPRITES)
-            SpawnWisp(battler);
+        if (ShouldShowAura(battler))
+            UpdateAura(&gSprites[gBattlerSpriteIds[battler]], battler, &sBattleAura);
     }
+}
+
+// --- the summary screen (its Pokémon's picture), every frame there
+void UpdateSummaryShadowAura(u32 spriteId, struct Pokemon *mon)
+{
+    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && !gSprites[spriteId].invisible && IsMonShadow(mon))
+        UpdateAura(&gSprites[spriteId], OWNER_SUMMARY, &sSummaryAura);
+    else
+        DestroyWisps(OWNER_SUMMARY);   // another Pokémon now, or none
+}
+
+// --- the overworld: the Pokémon following the player, every frame there
+void UpdateFollowerShadowAura(void)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    if (follower != NULL && mon != NULL && !follower->invisible && follower->spriteId < MAX_SPRITES
+     && gSprites[follower->spriteId].inUse && !gSprites[follower->spriteId].invisible && IsMonShadow(mon))
+        UpdateAura(&gSprites[follower->spriteId], OWNER_FOLLOWER, &sFollowerAura);
+    else
+        DestroyWisps(OWNER_FOLLOWER);
 }

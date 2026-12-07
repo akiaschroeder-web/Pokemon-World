@@ -86,5 +86,7 @@ u32 GetReverseModeChance(struct Pokemon *mon);   // percent
 
 // Their look in battle: dark purple wisps around the sprite (src/shadow_aura.c), every frame in battle
 void UpdateShadowAura(void);
+void UpdateSummaryShadowAura(u32 spriteId, struct Pokemon *mon);   // every frame on the summary screen
+void UpdateFollowerShadowAura(void);                              // every frame in the overworld
 
 #endif // GUARD_SHADOW_POKEMON_H
