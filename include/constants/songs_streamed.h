@@ -22,7 +22,7 @@
 #define MUS_STREAM_SWSH_VS_CHAMPION               (STREAMED_SONGS_START + 12) // Champion Leon
 #define MUS_STREAM_SWSH_VS_TOWER_BOSS             (STREAMED_SONGS_START + 13) // Battle Tower boss (Leon) - not used yet
 #define MUS_STREAM_SWSH_VS_MAX_RAID               (STREAMED_SONGS_START + 14) // Max Raid battles
-#define MUS_STREAM_SWSH_VS_MYSTERIOUS_BEING       (STREAMED_SONGS_START + 15) // first Slumbering Weald encounter - not used yet (the hack has no such battle)
+#define MUS_STREAM_SWSH_VS_MYSTERIOUS_BEING       (STREAMED_SONGS_START + 15) // the first Slumbering Weald encounter with Zacian/Zamazenta
 #define MUS_STREAM_SWSH_VS_ZACIAN_ZAMAZENTA       (STREAMED_SONGS_START + 16) // Zacian / Zamazenta
 #define MUS_STREAM_SWSH_VS_CALYREX                (STREAMED_SONGS_START + 17) // Calyrex
 #define MUS_STREAM_SWSH_VS_CALYREX_RIDER          (STREAMED_SONGS_START + 18) // Ice/Shadow Rider Calyrex

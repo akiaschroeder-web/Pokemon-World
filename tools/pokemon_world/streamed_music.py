@@ -55,7 +55,7 @@ TRACKS = [
     ("SWSH_VS_TOWER_BOSS", "battletowerboss", "MUS_RG_VS_CHAMPION", "Battle Tower boss (Leon) - not used yet"),
     ("SWSH_VS_MAX_RAID", "battlemaxraid", "MUS_RG_VS_LEGEND", "Max Raid battles"),
     ("SWSH_VS_MYSTERIOUS_BEING", "battlemysteriousbeing", "MUS_RG_VS_LEGEND",
-     "first Slumbering Weald encounter - not used yet (the hack has no such battle)"),
+     "the first Slumbering Weald encounter with Zacian/Zamazenta"),
     ("SWSH_VS_ZACIAN_ZAMAZENTA", "battlezacianzamazenta", "MUS_RG_VS_LEGEND", "Zacian / Zamazenta"),
     ("SWSH_VS_CALYREX", "battlecalyrex", "MUS_RG_VS_LEGEND", "Calyrex"),
     ("SWSH_VS_CALYREX_RIDER", "battleiceridershadowridercalyrex", "MUS_RG_VS_LEGEND", "Ice/Shadow Rider Calyrex"),
@@ -82,6 +82,8 @@ GALAR_TRAINER_CLASS_ONLY = {"rose": "TRAINER_CLASS_SWSH_55", "olena": "TRAINER_C
 GALAR_TRAINER_STRONGEST = {"mustard": "SWSH_VS_MUSTARD_FINAL"}  # only the strongest of his battles
 GALAR_TRAINER_OVERRIDES = {   # the Champion Cup: Marnie, then Hop (one per starter)
     "TRAINER_SWSH_76": "SWSH_SHOWDOWN_MARNIE",
+    # the first Slumbering Weald encounter: the hack makes it a battle with a nameless "trainer" (one per version)
+    "TRAINER_SWSH_9": "SWSH_VS_MYSTERIOUS_BEING", "TRAINER_SWSH_10": "SWSH_VS_MYSTERIOUS_BEING",
     "TRAINER_SWSH_438": "SWSH_SHOWDOWN_HOP", "TRAINER_SWSH_439": "SWSH_SHOWDOWN_HOP", "TRAINER_SWSH_440": "SWSH_SHOWDOWN_HOP",
 }
 GALAR_LEADER_CLASS = "TRAINER_CLASS_SWSH_24"   # Bede as Ballonlea's Gym Leader keeps the gym's music
