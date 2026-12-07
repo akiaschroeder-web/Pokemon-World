@@ -20,6 +20,7 @@ enum EndTurnResolutionOrder
     ENDTURN_LEECH_SEED,
     ENDTURN_POISON,
     ENDTURN_BURN,
+    ENDTURN_REVERSE_MODE,   // Pokémon World: XD's Reverse Mode hurts it
     ENDTURN_FROSTBITE,
     ENDTURN_NIGHTMARE,
     ENDTURN_CURSE,

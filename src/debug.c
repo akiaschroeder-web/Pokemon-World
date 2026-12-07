@@ -351,6 +351,7 @@ static void DebugAction_Give_DayCareEgg(u8 taskId);
 static void DebugAction_Shadow_Give(u8 taskId, const void *preset);
 static void DebugAction_Shadow_Battle(u8 taskId, const void *presets);
 static void DebugAction_Shadow_MakeLead(u8 taskId);
+static void DebugAction_Shadow_OpenLeadHeart(u8 taskId);
 static void DebugAction_Shadow_MirrorBattle(u8 taskId);
 
 static void DebugAction_Sound_SE(u8 taskId);
@@ -938,6 +939,7 @@ static const u16 sDebugShadowBattleBirds[] = {SHADOW_XD_ZAPDOS, SHADOW_XD_MOLTRE
 static const struct DebugMenuOption sDebugMenu_Actions_Shadow[] =
 {
     { COMPOUND_STRING("Make lead Shadow"),      DebugAction_Shadow_MakeLead },
+    { COMPOUND_STRING("Open lead's heart 1 bar"), DebugAction_Shadow_OpenLeadHeart },
     { COMPOUND_STRING("Battle: Shadow mirror"), DebugAction_Shadow_MirrorBattle },
     { COMPOUND_STRING("Give Shadow Teddiursa"), DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_TEDDIURSA) },
     { COMPOUND_STRING("Give Shadow Makuhita"),  DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_MAKUHITA) },
@@ -5117,6 +5119,21 @@ static void DebugAction_Shadow_MakeLead(u8 taskId)
     if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG))
     {
         RegisterPlayerShadowMon(mon, MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+        PlaySE(SE_SELECT);
+    }
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+// Pokémon World: opens the lead Shadow Pokémon's heart gauge by a bar (a fifth), for testing
+static void DebugAction_Shadow_OpenLeadHeart(u8 taskId)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&gPlayerParty[0].box);
+
+    if (state != NULL)
+    {
+        u32 bar = state->heartMax / 5;
+        state->heart = state->heart > bar ? state->heart - bar : 0;
         PlaySE(SE_SELECT);
     }
     Debug_DestroyMenu_Full(taskId);

@@ -592,6 +592,9 @@ extern const u8 BattleScript_EffectHappyHour[];
 extern const u8 BattleScript_EffectDisable[];
 extern const u8 BattleScript_EffectEncore[];
 extern const u8 BattleScript_EffectPainSplit[];
+extern const u8 BattleScript_EffectShadowHalf[];   // Pokémon World
+extern const u8 BattleScript_ReverseModeTurnDmg[];
+extern const u8 BattleScript_EnteredReverseMode[];
 extern const u8 BattleScript_EffectConversion2[];
 extern const u8 BattleScript_EffectLockOn[];
 extern const u8 BattleScript_EffectSketch[];

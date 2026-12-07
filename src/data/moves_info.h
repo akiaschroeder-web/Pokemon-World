@@ -22558,7 +22558,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .sleepTalkBanned = TRUE,
         .instructBanned = TRUE,
         .sketchBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_Haze,
+        .battleAnimScript = gBattleAnimGeneral_ShadowSky,
     },
 
     [MOVE_SHADOW_HALF] =
@@ -22567,12 +22567,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Halves the HP of all\n"
             "Pokémon. User must rest."),
-        .effect = EFFECT_DO_NOTHING,
+        .effect = EFFECT_SHADOW_HALF,
         .power = 0,
         .type = TYPE_MYSTERY,
         .accuracy = 100,
         .pp = 40,
-        .target = TARGET_ALL_BATTLERS,
+        .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
         .ignoresKingsRock = TRUE,

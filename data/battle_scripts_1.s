@@ -1989,6 +1989,26 @@ BattleScript_EffectPainSplit::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+@ Pokémon World: XD's Shadow Half: halves the HP every Pokémon has left; the user has to recharge
+BattleScript_EffectShadowHalf::
+	attackcanceler
+	attackanimation
+	waitanimation
+	callnative BS_ShadowHalfDamage
+	savetarget
+	setbyte gBattlerTarget, 0
+BattleScript_ShadowHalfLoop:
+	jumpifabsent BS_TARGET, BattleScript_ShadowHalfNext
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET, ASSURANCE_IGNORE
+BattleScript_ShadowHalfNext:
+	addbyte gBattlerTarget, 1
+	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_ShadowHalfLoop
+	restoretarget
+	printstring STRINGID_SHADOWHALFHPHALVED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
 BattleScript_EffectConversion2::
 	attackcanceler
 	settypetorandomresistance BattleScript_ButItFailed
@@ -4171,6 +4191,17 @@ BattleScript_BurnTurnDmg::
 	printstring STRINGID_PKMNHURTBYBURN
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_DoStatusTurnDmg
+
+@ Pokémon World: XD's Reverse Mode
+BattleScript_ReverseModeTurnDmg::
+	printstring STRINGID_PKMNHURTBYREVERSEMODE
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DoStatusTurnDmg
+
+BattleScript_EnteredReverseMode::
+	printstring STRINGID_PKMNENTEREDREVERSEMODE
+	waitmessage B_WAIT_TIME_LONG
+	return
 
 BattleScript_FrostbiteTurnDmg::
 	printstring STRINGID_PKMNHURTBYFROSTBITE

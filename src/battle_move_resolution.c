@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "battle.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
@@ -5073,6 +5074,27 @@ static inline bool32 TryEjectPack(enum BattlerId battlerAtk, enum BattlerId ejec
     return TRUE;
 }
 
+// Pokémon World: after one of the player's Shadow Pokémon uses a move, it may go into XD's Reverse Mode
+static enum MoveEndResult MoveEndReverseMode(struct BattleCalcValues *cv)
+{
+    enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
+    struct Pokemon *mon = GetBattlerMon(cv->battlerAtk);
+
+    if (IsBattlerAlive(cv->battlerAtk)
+     && !gBattleStruct->unableToUseMove
+     && IsOnPlayerSide(cv->battlerAtk)
+     && IsMonShadow(mon)
+     && !IsMonInReverseMode(mon)
+     && RandomPercentage(RNG_NONE, GetReverseModeChance(mon)))
+    {
+        SetMonReverseMode(mon, TRUE);
+        BattleScriptCall(BattleScript_EnteredReverseMode);
+        result = MOVEEND_RESULT_RUN_SCRIPT;
+    }
+    gBattleScripting.moveendState++;
+    return result;
+}
+
 static enum MoveEndResult MoveEndItemOnStatChange(struct BattleCalcValues *cv)
 {
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
@@ -5401,6 +5423,7 @@ static enum MoveEndResult (*const sMoveEndHandlers[])(struct BattleCalcValues *c
     [MOVEEND_CONFUSION_AFTER_SKY_DROP] = MoveEndConfusionAfterSkyDrop,
     [MOVEEND_SPRAY_LEPPA_BLUNDER] = MoveEndSprayLeppaBlunder,
     [MOVEEND_ITEM_ON_STAT_CHANGE] = MoveEndItemOnStatChange,
+    [MOVEEND_REVERSE_MODE] = MoveEndReverseMode,
     [MOVEEND_SEND_OUT_REPLACEMENTS] = MoveEndSendOutReplacements,
     [MOVEEND_CLEAR_BITS] = MoveEndClearBits,
     [MOVEEND_DANCER] = MoveEndDancer,

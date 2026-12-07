@@ -1882,4 +1882,10 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 1,
     },
+
+    [EFFECT_SHADOW_HALF] =   // Pokémon World
+    {
+        .battleScript = BattleScript_EffectShadowHalf,
+        .battleTvScore = 0,
+    },
 };

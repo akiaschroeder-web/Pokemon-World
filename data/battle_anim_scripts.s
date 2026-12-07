@@ -28705,6 +28705,22 @@ gBattleAnimGeneral_Snow::
 gBattleAnimGeneral_Fog::
 	goto gBattleAnimMove_Haze
 
+@ Pokémon World: XD's Shadow Sky: purple fog with purple rain through it
+gBattleAnimGeneral_ShadowSky::
+	waitforvisualfinish
+	playsewithpan SE_M_HAZE, SOUND_PAN_MIDDLE
+	createvisualtask AnimTask_ShadowSkyFog, 5
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_RAIN_DROPS, 0, 13, 13, RGB(22, 4, 28)
+	delay 20
+	playsewithpan SE_M_RAIN_DANCE, SOUND_PAN_MIDDLE
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BATTLERS_2, 2, 0, 8, RGB(10, 0, 14)
+	createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 60
+	createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 60
+	delay 90
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BATTLERS_2, 1, 8, 0, RGB(10, 0, 14)
+	waitforvisualfinish
+	end
+
 gBattleAnimGeneral_LeechSeedDrain::
 	createvisualtask AnimTask_GetBattlersFromArg, 5
 	delay 0

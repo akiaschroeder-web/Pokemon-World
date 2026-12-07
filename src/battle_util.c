@@ -325,7 +325,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .moveStartMessage = B_MSG_STARTED_SHADOW_SKY,
         .endMessage = B_MSG_WEATHER_END_SHADOW_SKY,
         .continuesMessage = B_MSG_WEATHER_TURN_SHADOW_SKY,
-        .animation = B_ANIM_FOG_CONTINUES,
+        .animation = B_ANIM_SHADOW_SKY,
         .type = BATTLE_WEATHER_SHADOW_SKY,
     },
 };

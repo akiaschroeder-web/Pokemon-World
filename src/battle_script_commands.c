@@ -9123,6 +9123,20 @@ void RestoreTarget(void)
     gBattlerTarget = gBattleStruct->savedBattlerTarget[gBattleStruct->savedTargetCount];
 }
 
+// Pokémon World: XD's Shadow Half: half the HP each Pokémon has left (at least 1), and the user recharges
+void BS_ShadowHalfDamage(void)
+{
+    NATIVE_ARGS();
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        gBattleStruct->passiveHpUpdate[battler] = 0;
+        if (IsBattlerAlive(battler))
+            gBattleStruct->passiveHpUpdate[battler] = max(1, GetNonDynamaxHP(battler) / 2);
+    }
+    gBattleMons[gBattlerAttacker].volatiles.rechargeTimer = 2;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_SaveTarget(void)
 {
     NATIVE_ARGS();

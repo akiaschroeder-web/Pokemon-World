@@ -614,6 +614,21 @@ static bool32 HandleEndTurnBurn(enum BattlerId battler)
     return effect;
 }
 
+// Pokémon World: XD's Reverse Mode: 1/16 of its HP a turn (give or take one)
+static bool32 HandleEndTurnReverseMode(enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurnBattler++;
+
+    if (IsBattlerPresent(battler) && IsOnPlayerSide(battler) && IsMonInReverseMode(GetBattlerMon(battler)))
+    {
+        s32 damage = GetNonDynamaxMaxHP(battler) / 16 + (s32)(Random() % 3) - 1;
+        SetPassiveDamageAmount(battler, max(1, damage));
+        BattleScriptCall(BattleScript_ReverseModeTurnDmg);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 HandleEndTurnFrostbite(enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1584,6 +1599,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_LEECH_SEED] = HandleEndTurnLeechSeed,
     [ENDTURN_POISON] = HandleEndTurnPoison,
     [ENDTURN_BURN] = HandleEndTurnBurn,
+    [ENDTURN_REVERSE_MODE] = HandleEndTurnReverseMode,
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
     [ENDTURN_CURSE] = HandleEndTurnCurse,

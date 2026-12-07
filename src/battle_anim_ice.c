@@ -1045,6 +1045,29 @@ static void AnimSwirlingFogAnim(struct Sprite *sprite)
     }
 }
 
+// Pokémon World: XD's Shadow Sky: Haze's fog, purple (src/shadow_pokemon.c)
+void AnimTask_HazeScrollingFog(u8 taskId);
+void AnimTask_ShadowSkyFog(u8 taskId)
+{
+    struct BattleAnimBgData animBg;
+    u32 i;
+
+    AnimTask_HazeScrollingFog(taskId);
+    GetBattleAnimBg1Data(&animBg);
+    for (i = 0; i < 16; i++)
+    {
+        u32 offset = BG_PLTT_ID(animBg.paletteId) + i;
+        u16 c = gPlttBufferUnfaded[offset];
+        u32 r = GET_R(c), g = GET_G(c), b = GET_B(c);
+
+        // most of the way to a deep purple, keeping some of the fog's light and dark
+        r = (r * 2 + 22 * 3) / 5;
+        g = (g * 2 + 4 * 3) / 5;
+        b = (b * 2 + 28 * 3) / 5;
+        gPlttBufferUnfaded[offset] = gPlttBufferFaded[offset] = RGB(r, g, b);
+    }
+}
+
 // Adds moving foggy overlay. Used by Haze.
 void AnimTask_HazeScrollingFog(u8 taskId)
 {

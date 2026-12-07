@@ -77,4 +77,11 @@ bool32 GetBattleShadowInfo(u32 personality, u32 *heartMax, u32 *preset);
 // The heart gauge: 0-5 bars filled (5: closed, 0: ready to purify), like XD's
 u32 GetShadowHeartBars(const struct ShadowState *state);
 
+// Reverse Mode (XD): only the player's Shadow Pokémon. After it uses a move it may go into Reverse Mode
+// (more likely the more its heart is open; never with the gauge full), then it hurts itself by 1/16 of its
+// HP each turn until it's called to, given a Scent or faints. It lasts after battle.
+bool32 IsMonInReverseMode(struct Pokemon *mon);
+void SetMonReverseMode(struct Pokemon *mon, bool32 on);
+u32 GetReverseModeChance(struct Pokemon *mon);   // percent
+
 #endif // GUARD_SHADOW_POKEMON_H

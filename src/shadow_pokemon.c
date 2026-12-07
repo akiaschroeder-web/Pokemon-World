@@ -200,6 +200,47 @@ bool32 GetBattleShadowInfo(u32 personality, u32 *heartMax, u32 *preset)
     return FALSE;
 }
 
+bool32 IsMonInReverseMode(struct Pokemon *mon)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+
+    if (state == NULL || !(state->flags & SHADOW_FLAG_REVERSE))
+        return FALSE;
+    if (GetMonData(mon, MON_DATA_HP) == 0)   // fainting ends it
+    {
+        state->flags &= ~SHADOW_FLAG_REVERSE;
+        return FALSE;
+    }
+    return TRUE;
+}
+
+void SetMonReverseMode(struct Pokemon *mon, bool32 on)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+
+    if (state == NULL)
+        return;
+    if (on)
+        state->flags |= SHADOW_FLAG_REVERSE;
+    else
+        state->flags &= ~SHADOW_FLAG_REVERSE;
+}
+
+// XD's chances run from 0 with the gauge full up to 50% for the most temperamental species (its legendary
+// birds and Lugia, Zangoose, Salamence) as the heart opens; here: up to 50% for legendaries, 30% for others.
+u32 GetReverseModeChance(struct Pokemon *mon)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+    u32 species = GetMonData(mon, MON_DATA_SPECIES), maxChance, bars;
+
+    if (state == NULL || state->heart >= state->heartMax)
+        return 0;
+    bars = GetShadowHeartBars(state);
+    maxChance = (gSpeciesInfo[species].isRestrictedLegendary || gSpeciesInfo[species].isSubLegendary
+              || species == SPECIES_ZANGOOSE || species == SPECIES_SALAMENCE) ? 50 : 30;
+    return maxChance * (5 - bars + 1) / 6;
+}
+
 u32 GetShadowHeartBars(const struct ShadowState *state)
 {
     if (state == NULL || state->heartMax == 0 || state->heart == 0)
