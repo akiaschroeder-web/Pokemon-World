@@ -4483,7 +4483,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_RedNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -4673,7 +4673,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_GreenNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -10449,7 +10449,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaRedNormal =
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwAlolaRedNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -10607,7 +10607,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwVictorNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -10765,7 +10765,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwGloriaNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -10924,7 +10924,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwClassicRedNormal
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwClassicRedNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -12737,7 +12737,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwVictorNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -12757,7 +12757,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwGloriaNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -12776,7 +12776,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwCalemNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -12934,7 +12934,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCalemNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwCalemNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -12953,7 +12953,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwSerenaNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13111,7 +13111,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSerenaNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwSerenaNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13130,7 +13130,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwPaxtonNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13288,7 +13288,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwPaxtonNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwPaxtonNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13307,7 +13307,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyNormal = 
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwHarmonyNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13465,7 +13465,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwHarmonyNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwHarmonyNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13484,7 +13484,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwElioNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13642,7 +13642,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwElioNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwElioNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13661,7 +13661,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwSeleneNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13819,7 +13819,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSeleneNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwSeleneNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13838,7 +13838,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwWesNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -13996,7 +13996,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWesNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwWesNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -14015,7 +14015,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelNormal = 
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwMichaelNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -14173,7 +14173,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwMichaelNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwMichaelNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -14192,7 +14192,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianNormal = 
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwFlorianNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -14350,7 +14350,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFlorianNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwFlorianNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -14369,7 +14369,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaNormal = 
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwJulianaNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -14527,7 +14527,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwJulianaNpc = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwJulianaNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -14546,7 +14546,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwLeafLgNormal = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_PwGroupedRunNormal,
     .images = sPicTable_PwLeafLgNormal,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
