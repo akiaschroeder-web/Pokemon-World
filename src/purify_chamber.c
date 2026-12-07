@@ -832,6 +832,12 @@ static void Withdraw(void)
         ShowMessage(COMPOUND_STRING("Your party is full!"), STATE_INPUT);
         return;
     }
+    // XD: Shadow Lugia's gauge closes again if it's taken out before it's purified
+    if (sChamber->slot == SLOT_SHADOW && IsXDLugia(slot))
+    {
+        struct ShadowState *state = GetBoxMonShadowState(slot);
+        state->heart = state->heartMax;
+    }
     BoxMonToMon(slot, &gPlayerParty[partyCount]);
     memset(slot, 0, sizeof(*slot));
     CalculatePlayerPartyCount();

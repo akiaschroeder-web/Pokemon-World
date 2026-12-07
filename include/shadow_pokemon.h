@@ -81,9 +81,27 @@ u32 GetShadowHeartBars(const struct ShadowState *state);
 u32 GetMonShadowHeart(struct Pokemon *mon, u32 *heartMax);
 bool32 IsMonHeartReadyToOpen(struct Pokemon *mon);   // its gauge is empty: it can be purified
 
+// Opening the heart gauge, by XD's table (by its nature): once in each battle it takes part in, every 256
+// steps it walks in the party, calling to it, Scents. XD's Shadow Lugia's only opens in the Purify Chamber.
+enum HeartEvent
+{
+    HEART_EVENT_BATTLE,
+    HEART_EVENT_CALL,
+    HEART_EVENT_WALK,
+    HEART_EVENT_SCENT_JOY,
+    HEART_EVENT_SCENT_EXCITE,
+    HEART_EVENT_SCENT_VIVID,
+    HEART_EVENT_COUNT,
+};
+void OpenShadowHeart(struct Pokemon *mon, enum HeartEvent event);
+void ShadowPokemon_OnStep(void);                 // every step: the party's Shadow Pokémon's own step counts
+void ShadowPokemon_AfterBattle(void);            // the ones that took part in the battle
+bool32 IsXDShadowLugia(struct BoxPokemon *boxMon);
+
 // Exp.: a Shadow Pokémon doesn't gain any; it's kept, and given to it when it's purified
 void BankShadowMonExp(struct Pokemon *mon, u32 exp);
-// It's no longer a Shadow Pokémon: its Shadow moves become ordinary ones and it gets its banked Exp.
+// It's no longer a Shadow Pokémon: its Shadow moves become ordinary ones, it gets its banked Exp. and the
+// National Ribbon
 void PurifyShadowMon(struct Pokemon *mon);
 
 // Snagging (the Snag Arm): the opponents' Shadow Pokémon in a trainer battle can be caught with Poké Balls

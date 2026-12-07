@@ -9,6 +9,7 @@
 #include "shadow_pokemon.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/pokemon.h"
 #include "constants/species.h"
 
 #include "data/shadow_pokemon.h"
@@ -366,6 +367,10 @@ void PurifyShadowMon(struct Pokemon *mon)
         SetMonMoveSlot(mon, newMove, i);
     }
     SetMonData(mon, MON_DATA_IS_SHADOW, &isShadow);
+    {
+        u32 ribbon = TRUE;   // like XD: the National Ribbon, for a Pokémon that was purified
+        SetMonData(mon, MON_DATA_NATIONAL_RIBBON, &ribbon);
+    }
 
     // the Exp. it earned meanwhile, all at once
     if (state != NULL)
@@ -404,4 +409,85 @@ bool32 CanSnagInBattle(void)
         && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
         && CheckBagHasItem(ITEM_SNAG_ARM, 1)
         && GetSnagTargetBattler() != MAX_BATTLERS_COUNT;
+}
+
+// --- opening the heart gauge (XD's table: Bulbapedia, "Heart Gauge"), by nature, in nature order
+static const u16 sHeartOpening[NUM_NATURES][HEART_EVENT_COUNT] =
+{
+    //            battle call walk  joy excite vivid
+    [NATURE_HARDY]   = {110, 300, 100,  90, 180, 270},
+    [NATURE_LONELY]  = { 70, 330, 100, 130, 260, 390},
+    [NATURE_BRAVE]   = {130, 270,  90,  80, 160, 240},
+    [NATURE_ADAMANT] = {110, 270, 110,  80, 160, 240},
+    [NATURE_NAUGHTY] = {120, 270, 110,  70, 140, 210},
+    [NATURE_BOLD]    = {110, 270,  90, 100, 200, 300},
+    [NATURE_DOCILE]  = {100, 360,  80, 120, 240, 360},
+    [NATURE_RELAXED] = { 90, 270, 110, 100, 200, 300},
+    [NATURE_IMPISH]  = {120, 300, 100,  80, 160, 240},
+    [NATURE_LAX]     = {100, 270,  90, 110, 220, 330},
+    [NATURE_TIMID]   = { 70, 330, 110, 120, 240, 360},
+    [NATURE_HASTY]   = {130, 300,  70, 100, 200, 300},
+    [NATURE_SERIOUS] = {100, 330, 110,  90, 180, 270},
+    [NATURE_JOLLY]   = {120, 300,  90,  90, 180, 270},
+    [NATURE_NAIVE]   = {100, 300, 120,  80, 160, 240},
+    [NATURE_MODEST]  = { 70, 300, 120, 110, 220, 330},
+    [NATURE_MILD]    = { 80, 270, 100, 120, 240, 360},
+    [NATURE_QUIET]   = {100, 300, 100, 100, 200, 300},
+    [NATURE_BASHFUL] = { 80, 300,  90, 130, 260, 390},
+    [NATURE_RASH]    = { 90, 300,  90, 120, 240, 360},
+    [NATURE_CALM]    = { 80, 300, 110, 110, 220, 330},
+    [NATURE_GENTLE]  = { 70, 300, 130, 100, 200, 300},
+    [NATURE_SASSY]   = {130, 240, 100,  70, 140, 210},
+    [NATURE_CAREFUL] = { 90, 300, 100, 110, 220, 330},
+    [NATURE_QUIRKY]  = {130, 270,  80,  90, 180, 270},
+};
+
+bool32 IsXDShadowLugia(struct BoxPokemon *boxMon)
+{
+    struct ShadowState *state = GetBoxMonShadowState(boxMon);
+    return state != NULL && state->preset == SHADOW_XD_LUGIA;
+}
+
+void OpenShadowHeart(struct Pokemon *mon, enum HeartEvent event)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+    u32 nature, amount;
+
+    if (state == NULL || event >= HEART_EVENT_COUNT || IsXDShadowLugia(&mon->box))
+        return;
+    nature = GetNatureFromPersonality(GetMonData(mon, MON_DATA_PERSONALITY));
+    amount = sHeartOpening[nature < NUM_NATURES ? nature : NATURE_HARDY][event];
+    state->heart = state->heart > amount ? state->heart - amount : 0;
+}
+
+void ShadowPokemon_OnStep(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        struct ShadowState *state;
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || !IsMonShadow(mon))
+            continue;
+        state = GetBoxMonShadowState(&mon->box);
+        if (state == NULL)
+            continue;
+        if (++state->steps == 0)   // (each one's own count, out of 256)
+            OpenShadowHeart(mon, HEART_EVENT_WALK);
+    }
+}
+
+void ShadowPokemon_AfterBattle(void)
+{
+    u32 i;
+
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER))
+        return;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (gBattleStruct->partyState[B_TRAINER_PLAYER][i].sentOut && IsMonShadow(&gPlayerParty[i]))
+            OpenShadowHeart(&gPlayerParty[i], HEART_EVENT_BATTLE);
+    }
 }
