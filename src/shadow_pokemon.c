@@ -491,3 +491,40 @@ void ShadowPokemon_AfterBattle(void)
             OpenShadowHeart(&gPlayerParty[i], HEART_EVENT_BATTLE);
     }
 }
+
+// --- XD's Shadow Lugia's own sprites (DestvoL's GBA-style Shadow Lugia, from DeviantArt; cleaned up, with a
+// shiny palette of our own: crimson where it's purple, gold eyes, like Lugia's shiny turns blue to red), for
+// as long as it's a Shadow Pokémon: the player's (by its heart gauge) or an opponent's in this battle
+static const u32 sShadowLugiaFrontPic[] = INCGFX_U32("graphics/pokemon/lugia/shadow/anim_front.png", ".4bpp.smol");
+static const u32 sShadowLugiaBackPic[] = INCGFX_U32("graphics/pokemon/lugia/shadow/back.png", ".4bpp.smol");
+static const u16 sShadowLugiaPalette[] = INCGFX_U16("graphics/pokemon/lugia/shadow/normal.pal", ".gbapal");
+static const u16 sShadowLugiaShinyPalette[] = INCGFX_U16("graphics/pokemon/lugia/shadow/shiny.pal", ".gbapal");
+static const u8 sShadowLugiaIcon[] = INCGFX_U8("graphics/pokemon/lugia/shadow/icon.png", ".4bpp");   // (icon palette 0, like Lugia's)
+
+bool32 IsShadowLugiaLook(u32 species, u32 personality)
+{
+    struct ShadowState *state;
+    u32 heartMax, preset;
+
+    if (species != SPECIES_LUGIA)
+        return FALSE;
+    state = FindShadowState(personality);
+    if (state != NULL)
+        return state->preset == SHADOW_XD_LUGIA && !(state->flags & SHADOW_FLAG_PURIFIED);
+    return GetBattleShadowInfo(personality, &heartMax, &preset) && preset == SHADOW_XD_LUGIA;
+}
+
+const u32 *GetShadowLugiaPic(bool32 isFrontPic)
+{
+    return isFrontPic ? sShadowLugiaFrontPic : sShadowLugiaBackPic;
+}
+
+const u16 *GetShadowLugiaPalette(bool32 isShiny)
+{
+    return isShiny ? sShadowLugiaShinyPalette : sShadowLugiaPalette;
+}
+
+const u8 *GetShadowLugiaIcon(void)
+{
+    return sShadowLugiaIcon;
+}

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "malloc.h"
 #include "data.h"
 #include "decompress.h"
@@ -1145,6 +1146,12 @@ void LoadSpecialPokePicIsEgg(void *dest, enum Species species, u32 personality, 
     species = SanitizeSpeciesId(species);
     if (species == SPECIES_UNOWN)
         species = GetUnownSpeciesId(personality);
+
+    if (!isEgg && IsShadowLugiaLook(species, personality))   // Pokémon World
+    {
+        DecompressDataWithHeaderWram(GetShadowLugiaPic(isFrontPic), dest);
+        return;
+    }
 
     if (isEgg)
     {

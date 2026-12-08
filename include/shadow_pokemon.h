@@ -98,6 +98,12 @@ void ShadowPokemon_OnStep(void);                 // every step: the party's Shad
 void ShadowPokemon_AfterBattle(void);            // the ones that took part in the battle
 bool32 IsXDShadowLugia(struct BoxPokemon *boxMon);
 
+// XD's Shadow Lugia has sprites of its own while it's a Shadow Pokémon (by species and personality)
+bool32 IsShadowLugiaLook(u32 species, u32 personality);
+const u32 *GetShadowLugiaPic(bool32 isFrontPic);
+const u16 *GetShadowLugiaPalette(bool32 isShiny);
+const u8 *GetShadowLugiaIcon(void);
+
 // Exp.: a Shadow Pokémon doesn't gain any; it's kept, and given to it when it's purified
 void BankShadowMonExp(struct Pokemon *mon, u32 exp);
 // It's no longer a Shadow Pokémon: its Shadow moves become ordinary ones, it gets its banked Exp. and the

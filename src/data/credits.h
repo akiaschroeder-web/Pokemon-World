@@ -16,6 +16,7 @@ enum
     PAGE_PW_SINNOH,
     PAGE_PW_UNOVA,
     PAGE_PW_WEB,
+    PAGE_PW_SPRITES,
     PAGE_TITLE,
     PAGE_DIRECTOR,
     PAGE_ART_DIRECTOR,
@@ -291,6 +292,8 @@ static const struct CreditsEntry sCreditsEntry_PwUnovaMaps        = { 0, FALSE, 
 static const struct CreditsEntry sCreditsEntry_PwUnovaNitro       = { 0, FALSE, COMPOUND_STRING("apicula, noclip, nitrog3d, GBATEK")};
 static const struct CreditsEntry sCreditsEntry_PwUnovaMapTools    = { 0, FALSE, COMPOUND_STRING("CTRMapV, PDSMS, DS hacking docs")};
 static const struct CreditsEntry sCreditsEntry_PwWeb              = { 0,  TRUE, COMPOUND_STRING("Web & PC Version")};
+static const struct CreditsEntry sCreditsEntry_PwSprites          = { 0,  TRUE, COMPOUND_STRING("Sprites")};
+static const struct CreditsEntry sCreditsEntry_PwShadowLugia      = { 0, FALSE, COMPOUND_STRING("Shadow Lugia: DestvoL")};
 static const struct CreditsEntry sCreditsEntry_PwMultiplatform    = { 0, FALSE, COMPOUND_STRING("pokeemerald-multiplatform")};
 static const struct CreditsEntry sCreditsEntry_PwGradenGnostic    = { 0, FALSE, COMPOUND_STRING("gradenGnostic")};
 static const struct CreditsEntry sCreditsEntry_PwPretPortable     = { 0, FALSE, COMPOUND_STRING("and the pret community")};
@@ -560,6 +563,13 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_PwMultiplatform,
         &sCreditsEntry_PwGradenGnostic,
         &sCreditsEntry_PwPretPortable,
+    },
+    [PAGE_PW_SPRITES] = {
+        _,
+        _,
+        &sCreditsEntry_PwSprites,
+        &sCreditsEntry_PwShadowLugia,
+        _,
     },
     [PAGE_TITLE] = {
         _,

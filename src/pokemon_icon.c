@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "graphics.h"
 #include "mail.h"
 #include "palette.h"
@@ -341,7 +342,11 @@ const u8 *GetMonIconTilesIsEgg(enum Species species, u32 personality, bool32 isE
     if (species > NUM_SPECIES)
         species = SPECIES_NONE;
 
-    if (isEgg)
+    if (!isEgg && IsShadowLugiaLook(species, personality))   // Pokémon World
+    {
+        iconSprite = GetShadowLugiaIcon();
+    }
+    else if (isEgg)
     {
         if (gSpeciesInfo[species].eggId != EGG_ID_NONE)
             iconSprite = gEggDatas[gSpeciesInfo[species].eggId].eggIcon;

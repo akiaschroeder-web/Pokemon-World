@@ -77,6 +77,11 @@ renderer) come from this port, adapted for pokeemerald-expansion. So does the so
 sequencer and PCM mixer, and the Game Boy sound channels). They build on earlier
 portable work by the pret community (the BIOS code is based on VBA-M).
 
+### Shadow Lugia's sprites
+`graphics/pokemon/lugia/shadow/`: the GBA-style Shadow Lugia front and back sprites by **DestvoL**
+(DeviantArt, "Shadow Lugia GBA sprite", made for Hyper Emerald 809), cleaned up from the sheet and given a
+second front frame and a shiny palette of our own; the icon is Lugia's, recoloured.
+
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
 (Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Not

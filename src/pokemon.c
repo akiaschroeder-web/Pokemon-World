@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "pokemon_world.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -5619,11 +5620,15 @@ const u16 *GetMonFrontSpritePal(struct Pokemon *mon)
 
 const u16 *GetMonSpritePalFromSpeciesAndPersonality(enum Species species, bool32 isShiny, u32 personality)
 {
+    if (IsShadowLugiaLook(species, personality))   // Pokémon World
+        return GetShadowLugiaPalette(isShiny);
     return GetMonSpritePalFromSpeciesIsEgg(species, isShiny, IsPersonalityFemale(species, personality), FALSE);
 }
 
 const u16 *GetMonSpritePalFromSpeciesAndPersonalityIsEgg(enum Species species, bool32 isShiny, u32 personality, bool32 isEgg)
 {
+    if (!isEgg && IsShadowLugiaLook(species, personality))   // Pokémon World
+        return GetShadowLugiaPalette(isShiny);
     return GetMonSpritePalFromSpeciesIsEgg(species, isShiny, IsPersonalityFemale(species, personality), isEgg);
 }
 
