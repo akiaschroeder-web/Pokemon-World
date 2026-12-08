@@ -15,6 +15,7 @@
 #include "main.h"
 #include "malloc.h"
 #include "overworld.h"
+#include "pokemon_world.h"
 #include "regions.h"
 #include "script.h"
 #include "script_menu.h"
@@ -61,6 +62,13 @@ bool32 WorldTravel_IsOpen(u32 mode)
 bool8 WorldTravel_ModeOpen(void)
 {
     return WorldTravel_IsOpen(gSpecialVar_0x8004);
+}
+
+// specialvar: a player who didn't start in Kanto skips the S.S. Anne; FireRed's Vermilion has the Seagallop
+// in port for them from the start (to One Island, before they have a pass)
+bool8 WorldTravel_SkipsSSAnne(void)
+{
+    return PW_GetStartRegion() != REGION_KANTO;
 }
 
 static bool32 IsStopAvailable(u32 stop)

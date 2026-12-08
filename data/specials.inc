@@ -763,3 +763,4 @@ gSpecials::
 	def_special WorldTravel_PushDestinations
 	def_special WorldTravel_Depart
 	def_special WorldTravel_SailToOneIsland
+	def_special WorldTravel_SkipsSSAnne

@@ -22,8 +22,33 @@ VermilionCity_Movement_ExitSSAnne::
 
 VermilionCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_VERMILION_CITY
+	@ Pokémon World: a player who didn't start in Kanto never sees the S.S. Anne; the Seagallop is in port
+	specialvar VAR_RESULT, WorldTravel_SkipsSSAnne
+	call_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_SkipSSAnne
 	call_if_set FLAG_TALKED_TO_OAKS_AIDE_IN_VERMILION, VermilionCity_EventScript_HideOaksAide
 	end
+
+VermilionCity_EventScript_SkipSSAnne::
+	goto_if_ge VAR_MAP_SCENE_VERMILION_CITY, 3, Common_EventScript_NopReturn
+	setvar VAR_MAP_SCENE_VERMILION_CITY, 3
+	return
+
+@ Pokémon World: no pass yet, but the player didn't start in Kanto: the Seagallop sails to One Island
+VermilionCity_EventScript_SeagallopVisitor::
+	specialvar VAR_RESULT, WorldTravel_SkipsSSAnne
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox VermilionCity_Text_SeagallopToOneIsland, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelSail
+	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
+	setvar VAR_0x8006, SEAGALLOP_ONE_ISLAND
+	goto EventScript_SailToDest
+	end
+
+VermilionCity_Text_SeagallopToOneIsland::
+	.string "The SEAGALLOP HI-SPEED 7 sails to\n"
+	.string "ONE ISLAND, the gateway to the\l"
+	.string "SEVII ISLANDS and the world.\p"
+	.string "Would you like to board?$"
 
 VermilionCity_EventScript_HideOaksAide::
 	setflag FLAG_HIDE_VERMILION_CITY_OAKS_AIDE
@@ -72,6 +97,7 @@ VermilionCity_EventScript_CheckSeagallopPresent::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
+	call VermilionCity_EventScript_SeagallopVisitor
 	msgbox VermilionCity_Text_TheShipSetSail
 	release
 	end
@@ -208,6 +234,7 @@ VermilionCity_EventScript_CheckSeagallopPresentTrigger::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
+	call VermilionCity_EventScript_SeagallopVisitor
 	msgbox VermilionCity_Text_TheShipSetSail
 	closemessage
 	goto VermilionCity_EventScript_WalkUpPier

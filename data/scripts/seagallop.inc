@@ -2,6 +2,8 @@
 EventScript_ChooseDestFromOneIsland::
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, EventScript_SeviiDestinationsPage1
 	goto_if_ge VAR_MAP_SCENE_CINNABAR_ISLAND, 4, EventScript_ChooseDestFromOneIslandVermilionAllowed
+	specialvar VAR_RESULT, WorldTravel_SkipsSSAnne   @ Pokémon World: Vermilion is open to visitors from other regions
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ChooseDestFromOneIslandVermilionAllowed
 	multichoice 19, 6, MULTI_ISLAND_23, FALSE
 	switch VAR_RESULT
 	case 0, EventScript_SailToTwoIsland2
@@ -23,6 +25,8 @@ EventScript_ChooseDestFromOneIslandVermilionAllowed::
 EventScript_ChooseDestFromTwoIsland::
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, EventScript_SeviiDestinationsPage1
 	goto_if_ge VAR_MAP_SCENE_CINNABAR_ISLAND, 4, EventScript_ChooseDestFromTwoIslandVermilionAllowed
+	specialvar VAR_RESULT, WorldTravel_SkipsSSAnne   @ Pokémon World: Vermilion is open to visitors from other regions
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ChooseDestFromTwoIslandVermilionAllowed
 	multichoice 19, 6, MULTI_ISLAND_13, FALSE
 	switch VAR_RESULT
 	case 0, EventScript_SailToOneIsland2
@@ -64,6 +68,8 @@ EventScript_SailToThreeIsland2::
 EventScript_ChooseDestFromIsland::
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, EventScript_SeviiDestinationsPage1
 	goto_if_ge VAR_MAP_SCENE_CINNABAR_ISLAND, 4, EventScript_ChooseDestFromIslandVermilionAllowed
+	specialvar VAR_RESULT, WorldTravel_SkipsSSAnne   @ Pokémon World: Vermilion is open to visitors from other regions
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ChooseDestFromIslandVermilionAllowed
 	multichoice 19, 6, MULTI_ISLAND_12, FALSE
 	switch VAR_RESULT
 	case 0, EventScript_SailToOneIsland2

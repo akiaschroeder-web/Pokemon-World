@@ -213,6 +213,9 @@ sprite chosen at setup.
 - **Skyla's planes**: Mistralton's runway and the department store rooftops (Celadon FRLG + HnS, Goldenrod, Lilycove,
   Veilstone; Galar has none) have a pilot (UNOVA_OBJ71) and the plane model (OBJ_EVENT_GFX_PW_SKYLA_PLANE).
   Talk, fade, the flight scene, then the rooftop.
+- **Kanto's Seagallop (FireRed's Vermilion)**: a player who started in Kanto gets it as in FireRed (Bill's Sevii
+  trip). Anyone else skips the S.S. Anne (Vermilion's scene var goes straight to 3 on entering) and the Seagallop
+  sails to One Island with no pass; the Sevii sailors always offer Vermilion back (`WorldTravel_SkipsSSAnne`).
 - Menus list the mode's stops outside the region you're in (dynmultichoice from `WorldTravel_PushDestinations`).
 - **Unlocks are not designed yet**: `WorldTravel_IsOpen` only checks FLAG_WORLD_TRAVEL_DEBUG (Debug > Utilities >
   "World Travel all open on/off"). The story's flags go there.
