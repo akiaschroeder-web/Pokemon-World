@@ -249,7 +249,7 @@ ValorLakefront_Text_SNHesYourFriend:
 	.string "He’s more impatient than he is\n"
 	.string "energetic, isn’t he?$"
 
-ValorLakefront_Text_SNIHadToTalk:
+ValorLakefront_Text_SNIHadToTalk::
 	.string "Cynthia: Oh, hello, long time no see! How\n"
 	.string "is your POKéDEX filling up?\p"
 	.string "I came to research the folklore about\n"

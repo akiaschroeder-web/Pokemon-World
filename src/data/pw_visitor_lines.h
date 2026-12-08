@@ -20,6 +20,13 @@ extern const u8 MauvilleCity_Text_WallyWillYouBattleMe[];
 extern const u8 VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore[], VictoryRoad_1F_Text_WallyEntranceDefeat[],
     VictoryRoad_1F_Text_WallyPostEntranceBattle[];
 
+// --- Sinnoh --------------------------------------------------------------------------------------
+// Canalave's library: Rowan's briefing, with the assistant and Barry; Cynthia at Lake Valor
+extern const u8 CanalaveCity_Library_F3_Text_SNLEveryone[], CanalaveCity_Library_F3_Text_SNLCountD[],
+    CanalaveCity_Library_F3_Text_SNLCountL[], CanalaveCity_Library_F3_Text_SNLBolted[],
+    CanalaveCity_Library_F3_Text_SNLYeah[];
+extern const u8 ValorLakefront_Text_SNIHadToTalk[];
+
 // --- Galar ---------------------------------------------------------------------------------------
 // Hop meets a visitor on arrival (data/scripts/pw_visitor.inc); these lines remember Postwick and the
 // Slumbering Weald together.
@@ -215,6 +222,53 @@ static const struct VisitorLine sVisitorLines[] =
         "WALLY: I couldn't beat you today,\n"
         "{PLAYER}, but one of these days, I'll\l"
         "catch up to you!"), REGION_HOENN, CHAR_NONE, FLAG_DEFEATED_WALLY_MAUVILLE},
+
+    // Canalave library (Sinnoh)
+    {CanalaveCity_Library_F3_Text_SNLEveryone, COMPOUND_STRING(
+        "Rowan: Hm! Everyone's here finally.\n"
+        "So you are {PLAYER}, the TRAINER from\l"
+        "abroad that this boy keeps talking about.\p"
+        "I am ROWAN. I study the evolution of\n"
+        "POKéMON."), REGION_SINNOH, CHAR_ROWAN, 0},
+    {CanalaveCity_Library_F3_Text_SNLCountD, COMPOUND_STRING(
+        "Dawn: You can count on me! It will help\n"
+        "with my POKéDEX, too.\p"
+        "Oh! I'm Dawn, the PROFESSOR's\n"
+        "assistant. Nice to meet you!\p"
+        "{PLAYER}, you'll go, too, won't you?"), REGION_SINNOH, CHAR_SINNOH_ASSISTANT, 0},
+    {CanalaveCity_Library_F3_Text_SNLCountL, COMPOUND_STRING(
+        "Lucas: You bet, Professor!\p"
+        "This will add to the POKéDEX database\n"
+        "and help advance your research.\p"
+        "Oh, I'm Lucas, the PROFESSOR's\n"
+        "assistant. Nice to meet you, {PLAYER}!"), REGION_SINNOH, CHAR_SINNOH_ASSISTANT, 0},
+    {CanalaveCity_Library_F3_Text_SNLYeah, COMPOUND_STRING(
+        "{RIVAL}: Uh... Yeah, of course!\n"
+        "Gramps, you know how to call it!\p"
+        "You can tell I'm the hotness!\p"
+        "And, you know what? I was going to\n"
+        "catch those legendary POKéMON for\l"
+        "you anyway.\p"
+        "You know, as thanks for my POKéMON."), REGION_SINNOH, CHAR_NONE, 0},
+    // Lake Valor: Cynthia, met for the first time (she gives the SecretPotion)
+    {ValorLakefront_Text_SNIHadToTalk, COMPOUND_STRING(
+        "Cynthia: Oh, hello. I don't believe\n"
+        "we've met. I'm Cynthia.\p"
+        "You're a TRAINER from far away, aren't\n"
+        "you? How is your POKéDEX filling up?\p"
+        "I came to research the folklore about\n"
+        "the lake, but...\p"
+        "Well, it doesn't appear as if the lake is\n"
+        "open to the public now.\p"
+        "Have you heard the folklore about it?\p"
+        "They say there is an island inside the\n"
+        "lake.\p"
+        "And inside that island is a mirage of a\n"
+        "POKéMON.\p"
+        "No one must enter the chamber of that\n"
+        "POKéMON...\p"
+        "Oh, that's right! I wanted to ask you\n"
+        "about something else..."), REGION_SINNOH, CHAR_CYNTHIA, 0},
 
     // Galar
     {Swsh_Text_8818A9C, sText_HopWealdVisitor, REGION_GALAR, CHAR_NONE, 0},

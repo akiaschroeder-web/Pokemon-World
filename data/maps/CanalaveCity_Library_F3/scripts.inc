@@ -325,7 +325,7 @@ CanalaveCity_Library_F3_Text_SNLDots:
 	.string "... ...$"
 CanalaveCity_Library_F3_Text_SNLGetIt:
 	.string "{RIVAL}: ...OK... I get it...$"
-CanalaveCity_Library_F3_Text_SNLEveryone:
+CanalaveCity_Library_F3_Text_SNLEveryone::
 	.string "Rowan: Hm! Everyone’s here finally.\n"
 	.string "{PLAYER}, everyone, listen.\p"
 	.string "You may have forgotten already, but I\n"
@@ -357,7 +357,7 @@ CanalaveCity_Library_F3_Text_SNLHelp:
 CanalaveCity_Library_F3_Text_SNLNoDex:
 	.string "{RIVAL}: What are you saying? I\n"
 	.string "didn’t get a POKéDEX!$"
-CanalaveCity_Library_F3_Text_SNLBolted:
+CanalaveCity_Library_F3_Text_SNLBolted::
 	.string "Rowan: ...And who was it that bolted\n"
 	.string "from the lab before I had a chance\p"
 	.string "to give you a POKéDEX?\p"
@@ -365,11 +365,11 @@ CanalaveCity_Library_F3_Text_SNLBolted:
 	.string "Seeing POKéMON with your own eyes is\n"
 	.string "important for you in becoming a better\p"
 	.string "Trainer, too.$"
-CanalaveCity_Library_F3_Text_SNLCountD:
+CanalaveCity_Library_F3_Text_SNLCountD::
 	.string "Dawn: You can count on me! It will help\n"
 	.string "with my POKéDEX, too.\p"
 	.string "{PLAYER}, you’ll go, too, won’t you?$"
-CanalaveCity_Library_F3_Text_SNLCountL:
+CanalaveCity_Library_F3_Text_SNLCountL::
 	.string "Lucas: You bet, Professor!\p"
 	.string "This will add to the POKéDEX database\n"
 	.string "and help advance your\p"
@@ -396,7 +396,7 @@ CanalaveCity_Library_F3_Text_SNLAcuity:
 	.string "Snowpoint City.\p"
 	.string "The road there is harsh. I need a tough\n"
 	.string "Trainer to go.$"
-CanalaveCity_Library_F3_Text_SNLYeah:
+CanalaveCity_Library_F3_Text_SNLYeah::
 	.string "{RIVAL}: Uh... Yeah, of course!\n"
 	.string "Gramps, you know how to call it!\p"
 	.string "You can tell I’m the hotness!\p"
