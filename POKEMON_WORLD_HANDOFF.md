@@ -236,6 +236,13 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
 - Galar: `VAR_SWSH_4055` (the hack's opening, FireRed's Oak's-lab var) raised to 9; Magnolia's house (Route2_1_Swsh, hand-edited after import_swsh.py) has the visitor scene; the choice goes in `VAR_SWSH_4031`. Gyms in the hack check only the previous badge flags at the leader (Nessa battles anyone), so no endorsement gate stops a visitor; Leon's Route 2 endorsement scene and the Motostoke registration still play as written.
 - Not done: Met flags, scaled rival battles (Q5), the time-skip choice (Q6), Celio without a league (Q7), Pokédex pages (Q8).
 
+## Met flags (src/pw_met.c, include/constants/pw_met.h)
+- 118 characters (`CHAR_x`), one flag each for the whole game (`FLAG_PW_MET_START` + n, PW flags 0x5C-0xD1). Scripts: `checkmet CHAR_x` (VAR_RESULT) and `setmet CHAR_x` (asm/macros/event.inc).
+- `PW_HasMet` = the flag, or the story's evidence: a Gym Leader's badge, the region's Hall of Fame for its Elite Four/Champion, the start region's opening characters, a visitor's professor (their visitor scene).
+- Done: Oak greets a Kanto visitor he met at Mr. Pokémon's (Johto) as an acquaintance; first meetings for May/Brendan (Lilycove), Silver (Burned Tower), Barry (Canalave); Unova's Cheren, Burgh, Bianca in Castelia and Bianca at the Castelia Gate.
+- Unova's lines are swapped one Black text line at a time: `sBwTextOverrides` (text file, message) -> the visitor's line, asked first by bw_script.c's Message(). An introduction line marks the character met.
+- To do: Galar (Hop, Leon: the SwSh maps' names don't match their places, so the scenes need finding first), Wally/Steven (Hoenn), Cynthia/Rowan at Canalave's library, N, the reunion lines for FireRed players in later Kanto and Johto (Bill, Lance, Koga, Bruno, Giovanni).
+
 ## World Travel (between the regions; src/world_travel.c, src/world_travel_scenes.c)
 
 - **Ships go through One Island.** Each harbour's sailor first asks "sail to One Island?" and plays its own
