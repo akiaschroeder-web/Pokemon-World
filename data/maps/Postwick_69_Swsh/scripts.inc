@@ -21,6 +21,8 @@ Postwick_69_Swsh_EventScript_ArrivalHop::
 	waitmovement 0
 	applymovement LOCALID_WYNDON_ARRIVAL_HOP, PW_Movement_HopWalkUp2
 	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
 	msgbox PW_Text_ArrivalHopTrain, MSGBOX_DEFAULT
 	call PW_EventScript_ArrivalHopIntro
 	fadescreen FADE_TO_BLACK
