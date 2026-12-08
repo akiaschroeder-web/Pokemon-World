@@ -159,6 +159,9 @@ void PW_StoreStarterChoice(u16 choice)
         VarSet(VAR_UNOVA_START + 0x30, choice);
         FlagSet(FLAG_UNOVA_START + 0x961);
         break;
+    case REGION_GALAR:  // the SwSh hack's starter (FireRed's VAR_STARTER_MON): 0 Grookey, 1 Scorbunny, 2 Sobble
+        VarSet(VAR_SWSH_4031, choice);
+        break;
     case REGION_JOHTO:  // Heart & Soul: 0 Chikorita, 1 Cyndaquil, 2 Totodile
         VarSet(VAR_HNS_STARTER_MON, choice);
         FlagSet(FLAG_JOHTO_GOT_STARTER);
