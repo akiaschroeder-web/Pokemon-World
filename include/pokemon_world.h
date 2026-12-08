@@ -70,6 +70,9 @@ bool8 PW_IsAnyGameClear(void);   // specialvar too: any region's Hall of Fame (t
 u16 PW_GetVisitorFlag(enum Region region);   // FLAG_PW_VISITOR_*, 0 for regions without a story
 bool32 PW_IsVisitor(enum Region region);
 bool8 PW_IsVisitorHere(void);                // specialvar: a visitor to the region the player is in
+struct Pokemon;
+struct Trainer;
+void PW_ScaleRivalParty(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer, const u32 *monIndices);   // src/pw_rival_scaling.c
 void PW_UpdateVisitor(void);                 // on every map load: sets the flag on the first visit
 void PW_StoreStarterChoice(u16 choice);      // the starter bag's choice, into the region's own starter var
 bool8 PW_VisitorStarterSceneReady(void);     // specialvar: the professor's visitor scene is due here

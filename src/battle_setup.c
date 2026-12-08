@@ -2336,6 +2336,8 @@ void SetMultiTrainerBattle(struct ScriptContext *ctx)
     gPartnerTrainerId = TRAINER_PARTNER(ScriptReadHalfword(ctx));
 };
 
+static u16 sPwCurrentTrainerId = TRAINER_NONE;   // Pokémon World: the trainer whose party is being built
+
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
 {
     s32 i;
@@ -2361,13 +2363,16 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
         GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
     }
     Free(trainerGen);
+    PW_ScaleRivalParty(sPwCurrentTrainerId, party, monsCount, trainer, monIndices);   // Pokémon World: a visitor's rival
 }
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    sPwCurrentTrainerId = trainerNum;   // Pokémon World: for PW_ScaleRivalParty
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        sPwCurrentTrainerId = TRAINER_NONE;
         return;
     }
 
@@ -2381,6 +2386,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
     CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    sPwCurrentTrainerId = TRAINER_NONE;
 }
 
 void CreateTrainerPartyForPlayer(void)

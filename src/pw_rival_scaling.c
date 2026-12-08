@@ -1,0 +1,87 @@
+// Pokémon World: a region's rival battles, scaled to a visitor (the "Region Entry Story Map" doc, Q5).
+// A player who arrived in the middle of a region's story (FLAG_PW_VISITOR_*) meets its rival with a
+// team built for a trainer just starting out. For a visitor, every one of the rival's battles
+// (src/data/pw_rival_trainers.h, tools/pokemon_world/rival_trainers.py) is raised so the rival's
+// strongest Pokémon matches the visitor's strongest: the whole team moves up by the same number of
+// levels, evolves the way it would have by then (by level), and relearns its level-up moves unless the
+// battle gives it set moves. Teams are only ever raised, never lowered; a player who started in the
+// region fights the original teams.
+
+#include "global.h"
+#include "data.h"
+#include "event_data.h"
+#include "pokemon.h"
+#include "pokemon_world.h"
+#include "constants/opponents.h"
+#include "constants/trainers.h"
+
+#include "data/pw_rival_trainers.h"
+
+static enum Region GetRivalRegion(u16 trainerId)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sRivalTrainers); i++)
+        if (sRivalTrainers[i].trainer == trainerId)
+            return sRivalTrainers[i].region;
+    return REGION_NONE;
+}
+
+static u32 GetPlayerTopLevel(void)
+{
+    u32 i, top = 0;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        top = max(top, (u32)GetMonData(mon, MON_DATA_LEVEL));
+    }
+    return top;
+}
+
+static void RaiseMon(struct Pokemon *mon, u32 level, bool32 setMoves)
+{
+    u32 i;
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon);
+    // evolve the way it would have by this level (twice at most: basic -> stage 2)
+    for (i = 0; i < 2; i++)
+    {
+        bool32 canStop = FALSE;
+        enum Species next = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, CHECK_EVO);
+        if (next == SPECIES_NONE || next == species)
+            break;
+        species = next;
+        SetMonData(mon, MON_DATA_SPECIES, &species);
+        exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+    }
+    if (!setMoves)
+        GiveMonInitialMoveset(mon);
+    i = GetMonData(mon, MON_DATA_MAX_HP);
+    SetMonData(mon, MON_DATA_HP, &i);
+}
+
+void PW_ScaleRivalParty(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer, const u32 *monIndices)
+{
+    enum Region region = GetRivalRegion(trainerId);
+    u32 i, ace = 0, target, delta;
+
+    if (region == REGION_NONE || !PW_IsVisitor(region))
+        return;
+    for (i = 0; i < count; i++)
+        ace = max(ace, (u32)GetMonData(&party[i], MON_DATA_LEVEL));
+    target = GetPlayerTopLevel();
+    if (target <= ace)
+        return;
+    delta = target - ace;
+    for (i = 0; i < count; i++)
+    {
+        u32 level = min((u32)GetMonData(&party[i], MON_DATA_LEVEL) + delta, (u32)MAX_LEVEL);
+        RaiseMon(&party[i], level, trainer->party[monIndices[i]].moves[0] != MOVE_NONE);
+    }
+}
