@@ -100,7 +100,7 @@ EcruteakCity_PokemonCenter_Hns_Movement_BillBot:
 	step_end
 
 
-EcruteakCity_Hns_PokemonCenter1F_Text_Bill1:
+EcruteakCity_Hns_PokemonCenter1F_Text_Bill1::
 	.string "Hi, I'm BILL. And who are you?\p"
 	.string "Hmm, {PLAYER}, huh?\n"
 	.string "You've come at the right time.$"

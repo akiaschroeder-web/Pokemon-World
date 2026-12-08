@@ -27,10 +27,16 @@ extern const u8 CanalaveCity_Library_F3_Text_SNLEveryone[], CanalaveCity_Library
     CanalaveCity_Library_F3_Text_SNLYeah[];
 extern const u8 ValorLakefront_Text_SNIHadToTalk[];
 
+// --- Reunions: met in FireRed's Kanto, met again in Johto or the later Kanto ----------------------
+extern const u8 LakeOfRage_Hns_Text_LanceIntro1[], PokemonLeague_KogasRoom_Hns_Text_Before[],
+    PokemonLeague_BrunosRoom_Hns_Text_Before[], EcruteakCity_Hns_PokemonCenter1F_Text_Bill1[],
+    ViridianCity_Gym_Hns_Text_LeaderBlue_Before[];
+
 // --- Galar ---------------------------------------------------------------------------------------
 // Hop meets a visitor on arrival (data/scripts/pw_visitor.inc); these lines remember Postwick and the
 // Slumbering Weald together.
 extern const u8 Swsh_Text_8818A9C[], Swsh_Text_8ADA2D9[], Swsh_Text_882D13C[], Swsh_Text_8A77393[];
+extern const u8 Swsh_Text_882B55C[], Swsh_Text_882B61E[];   // Route 2: Leon's endorsement
 
 static const u8 sText_HopWealdVisitor[] = _(
     "Hop: Back home, before I set out, I\n"
@@ -270,6 +276,71 @@ static const struct VisitorLine sVisitorLines[] =
         "Oh, that's right! I wanted to ask you\n"
         "about something else..."), REGION_SINNOH, CHAR_CYNTHIA, 0},
 
+    // Reunions (anyone who met them in FireRed's Kanto)
+    {LakeOfRage_Hns_Text_LanceIntro1, COMPOUND_STRING(
+        "Did you come here because of\n"
+        "the rumors?\p"
+        "…{PLAYER}? It is you! We battled\n"
+        "at the INDIGO PLATEAU, didn't we?\p"
+        "I'm still LANCE, still a trainer\n"
+        "like you."), REGION_NONE, CHAR_LANCE, 0, TRUE},
+    {PokemonLeague_KogasRoom_Hns_Text_Before, COMPOUND_STRING(
+        "Fwahahahaha!\p"
+        "So, we meet again, {PLAYER}!\n"
+        "Do you remember FUCHSIA's GYM?\p"
+        "I am KOGA of the ELITE FOUR now.\n"
+        "My ninja arts have only sharpened.\p"
+        "Confusion, sleep, poison…\p"
+        "Prepare to be the victim of my\n"
+        "sinister technique!\p"
+        "Fwahahahaha!\p"
+        "POKéMON is not merely about brute\n"
+        "force--you shall see soon enough!"), REGION_NONE, CHAR_KOGA, 0, TRUE},
+    {PokemonLeague_BrunosRoom_Hns_Text_Before, COMPOUND_STRING(
+        "I am BRUNO of the ELITE FOUR.\p"
+        "Hm? You! The one who bested us at\n"
+        "the INDIGO PLATEAU in KANTO!\p"
+        "We have trained to the extreme since\n"
+        "then. We are stronger now.\p"
+        "Ready, {PLAYER}? You will bow down\n"
+        "to our overwhelming power!\p"
+        "Hoo hah!"), REGION_NONE, CHAR_BRUNO, 0, TRUE},
+    {EcruteakCity_Hns_PokemonCenter1F_Text_Bill1, COMPOUND_STRING(
+        "Hey! {PLAYER}! It's me, BILL!\p"
+        "Fancy running into you all the way\n"
+        "out in JOHTO!\p"
+        "You've come at the right time."), REGION_NONE, CHAR_BILL, 0, TRUE},
+    {ViridianCity_Gym_Hns_Text_LeaderBlue_Before, COMPOUND_STRING(
+        "BLUE: Yo! Finally got here, huh?\p"
+        "Three years, {PLAYER}. Three years\n"
+        "since our battles in KANTO.\p"
+        "And now you've conquered all the\n"
+        "GYMS in JOHTO, too?\p"
+        "Heh! I've gotten a whole lot stronger\n"
+        "since then. This time's different.\p"
+        "Ready, JOHTO CHAMP?"), REGION_NONE, CHAR_BLUE, 0, TRUE},
+
+    // Galar: Leon on Route 2, endorsing a visitor alongside Hop
+    {Swsh_Text_882B55C, COMPOUND_STRING(
+        "Leon: So you're the Trainer from\n"
+        "abroad Hop's been telling me about!\p"
+        "I'm Leon, the Champion. Nice to\n"
+        "meet you, {PLAYER}!\p"
+        "Still… Hop's only just started out,\n"
+        "and you've only just arrived in\l"
+        "Galar. There's loads you two don't\l"
+        "know yet!"), REGION_GALAR, CHAR_LEON, 0},
+    {Swsh_Text_882B61E, COMPOUND_STRING(
+        "Leon: Well, yeah… you're not wrong.\p"
+        "Right, then.\n"
+        "In that case… how about this?\p"
+        "Let's see if the two of you can show\n"
+        "me such a brilliant battle that I'm\l"
+        "left with no choice but to endorse\l"
+        "you.\p"
+        "And don't worry. I'll make sure both\n"
+        "your teams are in good shape before\l"
+        "the battle starts."), REGION_GALAR, CHAR_NONE, 0},
     // Galar
     {Swsh_Text_8818A9C, sText_HopWealdVisitor, REGION_GALAR, CHAR_NONE, 0},
     {Swsh_Text_8ADA2D9, sText_HopWealdVisitor, REGION_GALAR, CHAR_NONE, 0},

@@ -62,7 +62,7 @@ PokemonLeague_KogasRoom_Hns_Text_RematchBefore:
     .string "Fwahahahaha!\p"
     .string "Show me how you've grown!$"
 
-PokemonLeague_KogasRoom_Hns_Text_Before:
+PokemonLeague_KogasRoom_Hns_Text_Before::
     .string "Fwahahahaha!\p"
     .string "I am KOGA of the ELITE FOUR.\p"
     .string "I live in shadows, a ninja!\p"

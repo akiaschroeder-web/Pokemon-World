@@ -39,6 +39,7 @@ static const struct MetRule sMetRules[CHAR_COUNT] =
 {
     [CHAR_OAK]       = OPENING(REGION_KANTO),
     [CHAR_BLUE]      = OPENING(REGION_KANTO),
+    [CHAR_BILL]      = STORY(FLAG_GOT_SS_TICKET),   // FireRed: the S.S. Ticket from his cottage
     [CHAR_BROCK]     = BADGE(REGION_KANTO, 0),
     [CHAR_MISTY]     = BADGE(REGION_KANTO, 1),
     [CHAR_SURGE]     = BADGE(REGION_KANTO, 2),
@@ -204,6 +205,9 @@ static const struct BwTextOverride sBwTextOverrides[] =
     // Castelia Gate: Bianca's battle (text file 56), promised over the Xtransceiver in Black
     {56, 0, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Heeey! You're a Trainer, right?\pI'm Bianca, from Nuvema Town!\pI've been dying to battle someone\nnew! So, let's have a Pokémon battle!\p")},
     {56, 1, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Hello! You're a Trainer, right?\pI'm Bianca, from Nuvema Town!\pI've been dying to battle someone\nnew! So, let's have a Pokémon battle!\p")},
+    // Nimbasa (Anville and Castelia visitors) and Chargestone Cave (Mistralton visitors): N
+    {69, 0, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: You're looking for Team Plasma,\nright?\pMy name is N.\pThey ran into the amusement park.\nCome with me.\p")},
+    {203, 2, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: Ah, yes. We haven't met.\nMy name is N.\pThat was the Shadow Triad, just now.\nGhetsis enlisted them in Team Plasma.\pApparently, they were the ones who\nprepared the Galvantula nest\lat the cave entrance.\p")},
     {56, 0, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Heeey, {STR_VAR_1}!\pIt's me, Bianca! From Castelia,\nremember?\pSo, let's have a Pokémon battle!\p")},
     {56, 1, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Hello, {STR_VAR_1}!\pIt's me, Bianca! From Castelia,\nremember?\pSo, let's have a Pokémon battle!\p")},
 };
@@ -250,9 +254,10 @@ struct VisitorLine
 {
     const u8 *original;
     const u8 *visitor;
-    u8 region;
+    u8 region;          // a visitor of this region (REGION_NONE: anyone)
     u8 character;
     u16 unlessFlag;
+    bool8 reunion;      // TRUE: only if the character HAS been met (somewhere else): the "met in another region" version
 };
 
 #include "data/pw_visitor_lines.h"
@@ -263,11 +268,16 @@ const u8 *PW_FieldTextOverride(const u8 *text)
     for (i = 0; i < ARRAY_COUNT(sVisitorLines); i++)
     {
         const struct VisitorLine *l = &sVisitorLines[i];
-        if (l->original != text || !PW_IsVisitor(l->region))
+        if (l->original != text || (l->region != REGION_NONE && !PW_IsVisitor(l->region)))
             continue;
         if (l->unlessFlag != 0 && FlagGet(l->unlessFlag))
             continue;
-        if (l->character != CHAR_NONE)
+        if (l->reunion)
+        {
+            if (!PW_HasMet(l->character))
+                continue;
+        }
+        else if (l->character != CHAR_NONE)
         {
             if (PW_HasMet(l->character))
                 continue;

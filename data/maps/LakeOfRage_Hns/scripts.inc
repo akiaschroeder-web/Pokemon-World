@@ -254,7 +254,7 @@ LakeOfRage_Hns_Text_LanceForcedToEvolve:
     .string "So the MAGIKARP are being forced\n"
     .string "to evolve…$"
 
-LakeOfRage_Hns_Text_LanceIntro1:
+LakeOfRage_Hns_Text_LanceIntro1::
     .string "Did you come here because of\n"
     .string "the rumors?\p"
     .string "You're {PLAYER}? I'm LANCE, a\n"

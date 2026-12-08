@@ -65,7 +65,7 @@ PokemonLeague_BrunosRoom_Hns_Text_RematchBefore:
     .string "training.\p"
     .string "Hoo hah!$"
 
-PokemonLeague_BrunosRoom_Hns_Text_Before:
+PokemonLeague_BrunosRoom_Hns_Text_Before::
     .string "I am BRUNO of the ELITE FOUR.\p"
     .string "I always train to the extreme be-\n"
     .string "cause I believe in our potential.\p"

@@ -69,7 +69,7 @@ ViridianCity_Gym_Hns_EventScript_BlueAtDojo::
 	release
 	end
 
-ViridianCity_Gym_Hns_Text_LeaderBlue_Before:
+ViridianCity_Gym_Hns_Text_LeaderBlue_Before::
 	.string "BLUE: Yo! Finally got here, huh?\p"
 	.string "I wasn't in the mood at CINNABAR,\p"
 	.string "but now I'm ready to battle you.\p"
