@@ -236,8 +236,10 @@ LilycoveCity_EventScript_May::
 	playbgm MUS_ENCOUNTER_MAY, TRUE
 	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattleAgain
 	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattle
+	setmet CHAR_HOENN_RIVAL   @ Pokémon World (introduced, battle or not)
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DeclineMayBattle
 	msgbox LilycoveCity_Text_MayWontBeBeaten, MSGBOX_DEFAULT
+	goto_if_set FLAG_TEMP_1, LilycoveCity_EventScript_BattleMayFirstMeeting
 	switch VAR_STARTER_MON
 	case 0, LilycoveCity_EventScript_BattleMayTreecko
 	case 1, LilycoveCity_EventScript_BattleMayTorchic
@@ -245,12 +247,45 @@ LilycoveCity_EventScript_May::
 	end
 
 LilycoveCity_EventScript_MayAskToBattleAgain::
+	goto_if_unset FLAG_PW_VISITOR_HOENN, LilycoveCity_EventScript_MayAskToBattleAgainMet
+	setflag FLAG_TEMP_1   @ Pokémon World: a visitor who declined the first time: the first-meeting last words
+LilycoveCity_EventScript_MayAskToBattleAgainMet::
 	msgbox LilycoveCity_Text_MayBattleMe, MSGBOX_YESNO
 	return
 
 LilycoveCity_EventScript_MayAskToBattle::
+	@ Pokémon World: a visitor who has never met May (checkmet; FLAG_TEMP_1 picks the battle's last words)
+	checkmet CHAR_HOENN_RIVAL
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_MayAskToBattleFirstMeeting
 	msgbox LilycoveCity_Text_MayShoppingLetsBattle, MSGBOX_YESNO
 	return
+
+LilycoveCity_EventScript_MayAskToBattleFirstMeeting::
+	setflag FLAG_TEMP_1
+	msgbox LilycoveCity_Text_MayFirstMeeting, MSGBOX_YESNO
+	return
+
+LilycoveCity_EventScript_BattleMayFirstMeeting::
+	switch VAR_STARTER_MON
+	case 0, LilycoveCity_EventScript_BattleMayTreeckoFirst
+	case 1, LilycoveCity_EventScript_BattleMayTorchicFirst
+	case 2, LilycoveCity_EventScript_BattleMayMudkipFirst
+	end
+
+LilycoveCity_EventScript_BattleMayTreeckoFirst::
+	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TREECKO, LilycoveCity_Text_MayDefeatFirstMeeting
+	goto LilycoveCity_EventScript_DefeatedMay
+	end
+
+LilycoveCity_EventScript_BattleMayTorchicFirst::
+	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TORCHIC, LilycoveCity_Text_MayDefeatFirstMeeting
+	goto LilycoveCity_EventScript_DefeatedMay
+	end
+
+LilycoveCity_EventScript_BattleMayMudkipFirst::
+	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_MUDKIP, LilycoveCity_Text_MayDefeatFirstMeeting
+	goto LilycoveCity_EventScript_DefeatedMay
+	end
 
 LilycoveCity_EventScript_DeclineMayBattle::
 	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
@@ -264,8 +299,10 @@ LilycoveCity_EventScript_Brendan::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattleAgain
 	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattle
+	setmet CHAR_HOENN_RIVAL   @ Pokémon World (introduced, battle or not)
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DeclineBrendanBattle
 	msgbox LilycoveCity_Text_BrendanWontBeBeaten, MSGBOX_DEFAULT
+	goto_if_set FLAG_TEMP_1, LilycoveCity_EventScript_BattleBrendanFirstMeeting
 	switch VAR_STARTER_MON
 	case 0, LilycoveCity_EventScript_BattleBrendanTreecko
 	case 1, LilycoveCity_EventScript_BattleBrendanTorchic
@@ -273,12 +310,45 @@ LilycoveCity_EventScript_Brendan::
 	end
 
 LilycoveCity_EventScript_BrendanAskToBattleAgain::
+	goto_if_unset FLAG_PW_VISITOR_HOENN, LilycoveCity_EventScript_BrendanAskToBattleAgainMet
+	setflag FLAG_TEMP_1   @ Pokémon World: a visitor who declined the first time: the first-meeting last words
+LilycoveCity_EventScript_BrendanAskToBattleAgainMet::
 	msgbox LilycoveCity_Text_BrendanBattleMe, MSGBOX_YESNO
 	return
 
 LilycoveCity_EventScript_BrendanAskToBattle::
+	@ Pokémon World: a visitor who has never met Brendan (checkmet; FLAG_TEMP_1 picks the battle's last words)
+	checkmet CHAR_HOENN_RIVAL
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_BrendanAskToBattleFirstMeeting
 	msgbox LilycoveCity_Text_BrendanShoppingLetsBattle, MSGBOX_YESNO
 	return
+
+LilycoveCity_EventScript_BrendanAskToBattleFirstMeeting::
+	setflag FLAG_TEMP_1
+	msgbox LilycoveCity_Text_BrendanFirstMeeting, MSGBOX_YESNO
+	return
+
+LilycoveCity_EventScript_BattleBrendanFirstMeeting::
+	switch VAR_STARTER_MON
+	case 0, LilycoveCity_EventScript_BattleBrendanTreeckoFirst
+	case 1, LilycoveCity_EventScript_BattleBrendanTorchicFirst
+	case 2, LilycoveCity_EventScript_BattleBrendanMudkipFirst
+	end
+
+LilycoveCity_EventScript_BattleBrendanTreeckoFirst::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TREECKO, LilycoveCity_Text_BrendanDefeatFirstMeeting
+	goto LilycoveCity_EventScript_DefeatedBrendan
+	end
+
+LilycoveCity_EventScript_BattleBrendanTorchicFirst::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TORCHIC, LilycoveCity_Text_BrendanDefeatFirstMeeting
+	goto LilycoveCity_EventScript_DefeatedBrendan
+	end
+
+LilycoveCity_EventScript_BattleBrendanMudkipFirst::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_MUDKIP, LilycoveCity_Text_BrendanDefeatFirstMeeting
+	goto LilycoveCity_EventScript_DefeatedBrendan
+	end
 
 LilycoveCity_EventScript_DeclineBrendanBattle::
 	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
@@ -754,3 +824,36 @@ LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
 	.string "POKéMON as soon as we arrived.\p"
 	.string "I mean, we are totally happy!$"
 
+@ Pokémon World: May and Brendan meeting a visitor for the first time
+LilycoveCity_Text_MayFirstMeeting:
+	.string "MAY: Oh, hi! You're a TRAINER, right?\p"
+	.string "I'm MAY. My dad is PROF. BIRCH, back in\n"
+	.string "LITTLEROOT. I'm filling in his POKéDEX\l"
+	.string "while I travel around HOENN.\p"
+	.string "I just bought a whole bunch of DOLLS\n"
+	.string "and POSTERS, but don't worry, I've\l"
+	.string "caught lots of POKéMON, too!\p"
+	.string "You're not from around here, are you?\n"
+	.string "Want to battle? I'd love to see what a\l"
+	.string "TRAINER from somewhere else can do!$"
+
+LilycoveCity_Text_MayDefeatFirstMeeting:
+	.string "… … … … … … … …\p"
+	.string "Wow… So that's what TRAINERS from\n"
+	.string "other regions are like!\p"
+	.string "I've still got a lot to learn.$"
+
+LilycoveCity_Text_BrendanFirstMeeting:
+	.string "BRENDAN: Hey. You're a TRAINER, right?\p"
+	.string "I'm BRENDAN. My dad's PROF. BIRCH, in\n"
+	.string "LITTLEROOT. I'm running an errand for\l"
+	.string "him. No, I'm not buying any DOLLS.\p"
+	.string "You look like you've come a long way.\n"
+	.string "How about a battle? I want to see\l"
+	.string "what you've got.$"
+
+LilycoveCity_Text_BrendanDefeatFirstMeeting:
+	.string "Humph…\n"
+	.string "So that's how they raise POKéMON where\l"
+	.string "you're from.\p"
+	.string "Not bad. Not bad at all.$"
