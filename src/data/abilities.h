@@ -2556,4 +2556,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+
+    [ABILITY_GALE_OF_DARKNESS] =   // Pokémon World: Shadow Lugia's
+    {
+        .name = _("Gale of Darkness"),
+        .description = COMPOUND_STRING("Summons a Shadow Sky."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
 };

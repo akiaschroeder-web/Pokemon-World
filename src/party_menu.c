@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -6199,6 +6200,101 @@ static void Task_MaxSoup(u8 taskId)
             gTasks[taskId].func = Task_ClosePartyMenu;
         break;
     }
+}
+
+// Pokémon World: XD's Scents open a Shadow Pokémon's heart by its nature (not Shadow Lugia's)
+static void Task_ShadowScent(u8 taskId)
+{
+    static const u8 sText_Opened[] = _("{STR_VAR_1}'s heart opened a little!{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_Ready[] = _("The door to {STR_VAR_1}'s heart\nis ready to open!{PAUSE_UNTIL_PRESS}");
+    s16 *data = gTasks[taskId].data;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][data[1]];
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+
+    switch (data[0])
+    {
+    case 0:
+        if (state == NULL || state->heart == 0 || IsXDShadowLugia(&mon->box))
+        {
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+            return;
+        }
+        gPartyMenuUseExitCallback = TRUE;
+        OpenShadowHeart(mon, GetItemSecondaryId(gSpecialVar_ItemId));
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        GetMonNickname(mon, gStringVar1);
+        PlaySE(SE_USE_ITEM);
+        StringExpandPlaceholders(gStringVar4, state->heart == 0 ? sText_Ready : sText_Opened);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        data[0]++;
+        break;
+    case 1:
+        if (!IsPartyMenuTextPrinterActive())
+            gTasks[taskId].func = Task_ClosePartyMenu;
+        break;
+    }
+}
+
+void ItemUseCB_ShadowScent(u8 taskId, TaskFunc task)
+{
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = gPartyMenu.slotId;
+    gTasks[taskId].func = Task_ShadowScent;
+}
+
+// Pokémon World: the Shadow Candy: one level for a Shadow Pokémon, like a Rare Candy (no moves learnt and no
+// evolving, as a Shadow Pokémon)
+static void Task_ShadowCandy(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][data[1]];
+    u32 level = GetMonData(mon, MON_DATA_LEVEL);
+
+    switch (data[0])
+    {
+    case 0:
+        if (!IsMonShadow(mon) || GetMonData(mon, MON_DATA_IS_EGG) || level >= MAX_LEVEL)
+        {
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+            return;
+        }
+        {
+            u32 exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level + 1];
+            SetMonData(mon, MON_DATA_EXP, &exp);
+            CalculateMonStats(mon);
+        }
+        gPartyMenuUseExitCallback = TRUE;
+        UpdateMonDisplayInfoAfterRareCandy(data[1], mon);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        GetMonNickname(mon, gStringVar1);
+        ConvertIntToDecimalStringN(gStringVar2, level + 1, STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringExpandPlaceholders(gStringVar4, gText_PkmnElevatedToLvVar2);
+        PlayFanfareByFanfareNum(FANFARE_LEVEL_UP);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        data[0]++;
+        break;
+    case 1:
+        if (WaitFanfare(FALSE) && !IsPartyMenuTextPrinterActive() && JOY_NEW(A_BUTTON | B_BUTTON))
+            gTasks[taskId].func = Task_ClosePartyMenu;
+        break;
+    }
+}
+
+void ItemUseCB_ShadowCandy(u8 taskId, TaskFunc task)
+{
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = gPartyMenu.slotId;
+    gTasks[taskId].func = Task_ShadowCandy;
 }
 
 void ItemUseCB_MaxSoup(u8 taskId, TaskFunc task)

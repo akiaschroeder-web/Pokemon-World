@@ -28706,6 +28706,183 @@ gBattleAnimGeneral_Fog::
 	goto gBattleAnimMove_Haze
 
 @ Pokémon World: XD's Shadow Sky: purple fog with purple rain through it
+@ Pokémon World: the Shadowium Z's Shadow Burst (Ultra Burst's, in darkness: purple energy, a dark flash)
+gBattleAnimGeneral_ShadowBurst::
+	monbg ANIM_ATTACKER
+	setalpha 12, 8
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_HYDRO_PUMP, 0, 13, 13, RGB(16, 4, 24)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_LEAF, 0, 14, 14, RGB(20, 4, 28)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_CIRCLE_OF_LIGHT, 0, 14, 14, RGB(12, 0, 18)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_ULTRA_BURST_SYMBOL, 0, 12, 12, RGB(18, 0, 24)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_ADJACENT), 2, 0, 15, RGB(2, 0, 4)
+	waitforvisualfinish
+	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
+	call NeverendingNightmareBuffEffect
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(12, 0, 18)
+	call NeverendingNightmareBuffEffect
+	delay 10
+	loopsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER, 14, 10
+	createsprite gSuperpowerOrbSpriteTemplate, ANIM_TARGET, 3, 0
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	call LightThatBurnsTheSkyGreenSparks
+	delay 20
+	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 0, 16, RGB(10, 0, 14)
+	createsprite gUltraBurstSymbolSpriteTemplate, ANIM_ATTACKER, 0, 0, 0, 0, 0
+	waitforvisualfinish
+	createvisualtask AnimTask_HideSwapSprite, 2
+	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 16, 0, RGB(10, 0, 14)
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_TARGET, 5, 14
+	createvisualtask SoundTask_PlayNormalCry, 0
+	call LightGeyser
+	call LightGeyser
+	call LightGeyser
+	call LightGeyser
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=3, initial_blend_y=0, target_blend_y=10, color=RGB(26, 2, 8)
+	waitforvisualfinish
+	clearmonbg ANIM_ATK_PARTNER
+	blendoff
+	end
+
+@ Pokémon World: Heartless Cataclysm, the Shadowium Z's Z-Move. The user's darkness gathers (Never-Ending
+@ Nightmare's), a black hole opens in its heart and pours over the foe (Black Hole Eclipse's), hands of
+@ darkness seize it, the hole swallows it, and it all erupts in purple geysers and red explosions.
+gBattleAnimMove_HeartlessCataclysm::
+	createvisualtask AnimTask_AllBattlersInvisibleExceptAttackerAndTarget, 10
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_ICE_CHUNK, 0, 12, 12, RGB(18, 4, 26)
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 9, RGB(4, 0, 8)
+	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
+	call NeverendingNightmareBuffEffect
+	delay 8
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=3, initial_blend_y=0, target_blend_y=12, color=RGB(12, 0, 18)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 2, 0, 40, 1
+	call NeverendingNightmareBuffEffect
+	delay 8
+	call NeverendingNightmareBuffEffect
+	delay 8
+	call NeverendingNightmareBuffEffect
+	playsewithpan SE_M_STRING_SHOT2, SOUND_PAN_ATTACKER
+	call NeverendingNightmareAttackerRings
+	delay 1
+	call NeverendingNightmareAttackerRings
+	delay 1
+	call NeverendingNightmareAttackerRings
+	waitforvisualfinish
+	unloadspritegfx ANIM_TAG_FOCUS_ENERGY
+	unloadspritepal ANIM_TAG_FOCUS_ENERGY
+	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER
+	createsprite gBlackHoleEclipseShockwaveSpriteTemplate, ANIM_ATTACKER, 2
+	waitforvisualfinish
+	unloadspritegfx ANIM_TAG_CIRCLE_OF_LIGHT
+	unloadspritepal ANIM_TAG_CIRCLE_OF_LIGHT
+	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_ATTACKER
+	createsprite gBlackHoleEclipseHoleUserSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_ATTACKER, 0
+	createsprite gBlackHoleEclipseBlueRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	delay 8
+	createsprite gBlackHoleEclipseBlackRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	delay 8
+	createsprite gBlackHoleEclipseBlueRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	delay 8
+	createsprite gBlackHoleEclipseBlackRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	delay 8
+	createsprite gBlackHoleEclipseBlueRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	delay 8
+	waitforvisualfinish
+	stopsound
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 9, 14, RGB(2, 0, 4)
+	invisible ANIM_ATTACKER
+	loopsewithpan SE_M_FLAMETHROWER, SOUND_PAN_TARGET, 16, 6
+	createsprite gBlackHoleEclipseWispSpriteTemplate, ANIM_ATTACKER, 2, 0, 16, 0
+	delay 3
+	createsprite gBlackHoleEclipseWispSpriteTemplate, ANIM_ATTACKER, 3, 0, 16, 1
+	delay 3
+	createsprite gBlackHoleEclipseWispSpriteTemplate, ANIM_ATTACKER, 4, 0, 16, 2
+	delay 3
+	createsprite gBlackHoleEclipseWispSpriteTemplate, ANIM_ATTACKER, 4, 0, 16, 3
+	delay 3
+	createsprite gBlackHoleEclipseWispSpriteTemplate, ANIM_ATTACKER, 2, 0, 16, 0
+	delay 3
+	createsprite gBlackHoleEclipseWispSpriteTemplate, ANIM_ATTACKER, 3, 0, 16, 1
+	waitforvisualfinish
+	fadetobg BG_BLACK_HOLE_ECLIPSE
+	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
+	createsprite gBlackHoleEclipseRedRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 256, 0
+	delay 4
+	createsprite gBlackHoleEclipseRedRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 256, 0
+	delay 4
+	createsprite gBlackHoleEclipseRedRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 256, 0
+	waitbgfadeout
+	unloadspritegfx ANIM_TAG_WISP_ORB
+	unloadspritepal ANIM_TAG_WISP_ORB
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 4, 90, 1
+	playsewithpan SE_M_WHIRLPOOL, SOUND_PAN_TARGET
+	call NeverendingNightmareHands
+	call NeverendingNightmareHands
+	waitforvisualfinish
+	createsprite gBlackHoleEclipseHoleSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0
+	delay 16
+	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 53, -19, 1, 2
+	delay 2
+	visible ANIM_TARGET
+	loopsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET, 10, 5
+	createvisualtask AnimTask_RotateMonSpriteToSide, 2, 80, -1024, ANIM_TARGET, 0
+	createsprite gBlackHoleEclipseBlueRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 0, 48
+	createsprite gBlackHoleEclipseBlueRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 21
+	invisible ANIM_TARGET
+	delay 8
+	createsprite gBlackHoleEclipseHoleShrinkSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0
+	waitforvisualfinish
+	unloadspritegfx ANIM_TAG_THIN_RING
+	unloadspritepal ANIM_TAG_THIN_RING
+	unloadspritegfx ANIM_TAG_ICE_CHUNK
+	unloadspritepal ANIM_TAG_ICE_CHUNK
+	unloadspritegfx ANIM_TAG_SHADOW_BALL
+	unloadspritepal ANIM_TAG_SHADOW_BALL
+	unloadspritegfx ANIM_TAG_BLACK_BALL_2
+	unloadspritepal ANIM_TAG_BLACK_BALL_2
+	visible ANIM_TARGET
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_VERTICAL_HEX, 2, 10, 10, RGB(14, 0, 22)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 14, RGB(10, 0, 16)
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	call NeverendingNightmareGeyser
+	call BlackHoleEclipseExplosion
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	call NeverendingNightmareGeyser
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 1, 0, 12, RGB(28, 2, 8)
+	call BlackHoleEclipseExplosion
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	call NeverendingNightmareGeyser
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 1, 12, 16, RGB_WHITE
+	call BlackHoleEclipseExplosion
+	waitforvisualfinish
+	delay 24
+	invisible ANIM_TARGET
+	createvisualtask AnimTask_RotateMonSpriteToSide, 2, 1, 0, ANIM_TARGET, 1
+	invisible ANIM_TARGET
+	delay 1
+	waitforvisualfinish
+	call ResetFromWhiteScreen
+	end
+
 gBattleAnimGeneral_ShadowSky::
 	waitforvisualfinish
 	playsewithpan SE_M_HAZE, SOUND_PAN_MIDDLE

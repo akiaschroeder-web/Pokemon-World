@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "malloc.h"
 #include "battle.h"
 #include "pokemon.h"
@@ -231,6 +232,10 @@ bool32 TryChangeZTrigger(enum BattlerId battler, u32 moveIndex)
 enum Move GetSignatureZMove(enum Move move, enum Species species, enum Item item)
 {
     u32 i;
+
+    // Pokémon World: the Shadowium Z's, from any damaging Shadow move
+    if (item == ITEM_SHADOWIUM_Z)
+        return GetShadowiumZMove(move);
 
     // Check signature z move
     for (i = 0; i < ARRAY_COUNT(sSignatureZMoves); ++i)

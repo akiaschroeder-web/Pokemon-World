@@ -321,7 +321,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
     {
         .flag = B_WEATHER_SHADOW_SKY,
         .rock = HOLD_EFFECT_NONE,
-        .abilityStartMessage = B_MSG_STARTED_DRIZZLE, // Placeholder (no Ability starts it)
+        .abilityStartMessage = B_MSG_STARTED_GALE_OF_DARKNESS,
         .moveStartMessage = B_MSG_STARTED_SHADOW_SKY,
         .endMessage = B_MSG_WEATHER_END_SHADOW_SKY,
         .continuesMessage = B_MSG_WEATHER_TURN_SHADOW_SKY,
@@ -3463,6 +3463,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             break;
         case ABILITY_SAND_STREAM:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SANDSTORM, gLastUsedAbility))
+                effect++;
+            break;
+        case ABILITY_GALE_OF_DARKNESS:   // Pokémon World: Shadow Lugia's
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SHADOW_SKY, gLastUsedAbility))
                 effect++;
             break;
         case ABILITY_DROUGHT:
@@ -7489,7 +7493,7 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
 
     // Pokémon World: XD's Shadow Sky powers up Shadow moves by half
     if ((ctx->weather | attackerWeather) & B_WEATHER_SHADOW_SKY)
-        return IsShadowMove(ctx->move) ? UQ_4_12(1.5) : UQ_4_12(1.0);
+        return IsShadowAttack(ctx->move) ? UQ_4_12(1.5) : UQ_4_12(1.0);
 
     if (ctx->weather & B_WEATHER_SUN || attackerWeather & B_WEATHER_SUN) // called because utility umbrella is only active on the defender for this calc.
     {
@@ -8505,7 +8509,7 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
 
     // Pokémon World: XD's Shadow moves are super effective on everything but Shadow Pokémon, and not
     // very effective on those (include/shadow_pokemon.h)
-    if (IsShadowMove(ctx->move) && !IsBattleMoveStatus(ctx->move))
+    if (IsShadowAttack(ctx->move) && !IsBattleMoveStatus(ctx->move))
         modifier = IsMonShadow(GetBattlerMon(ctx->battlerDef)) ? UQ_4_12(0.5) : UQ_4_12(2.0);
     else if (!MoveIgnoresType(ctx))
     {
@@ -8757,6 +8761,10 @@ bool32 CanUltraBurst(enum BattlerId battler)
     if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET)
         return FALSE;
 
+    // Pokémon World: the Shadowium Z: any Pokémon that isn't a Shadow Pokémon can Shadow Burst into one
+    if (gBattleMons[battler].item == ITEM_SHADOWIUM_Z)
+        return CanShadowBurst(battler);
+
     enum Ability ability = GetBattlerAbility(battler);
 
     // Check if there is an entry in the form change table for Ultra Burst and battler is holding a Z-Crystal.
@@ -8791,6 +8799,12 @@ void ActivateUltraBurst(enum BattlerId battler)
     gLastUsedItem = gBattleMons[battler].item;
     SetActiveGimmick(battler, GIMMICK_ULTRA_BURST);
     SetGimmickAsActivated(battler, GIMMICK_ULTRA_BURST);
+    if (gLastUsedItem == ITEM_SHADOWIUM_Z)   // Pokémon World: Shadow Burst
+    {
+        ShadowBurstBattler(battler);
+        BattleScriptPushCursorAndCallback(BattleScript_ShadowBurst);
+        return;
+    }
     TryBattleFormChange(battler, FORM_CHANGE_BATTLE_ULTRA_BURST, ability);
     BattleScriptPushCursorAndCallback(BattleScript_UltraBurst);
 }

@@ -11,8 +11,9 @@
 // (doubled with four); x4/3 if the Shadow Pokémon is super effective against the one it faces (the
 // top), x2/3 if not very effective. A set of four with no types in common, each super effective
 // against the next, has perfect flow; with two or more such sets, each gets a bonus. When a Shadow
-// Pokémon's gauge is empty it can be purified there. XD's Shadow Lugia only opens up in the chamber
-// with all nine sets full, and is only purified then.
+// Pokémon's gauge is empty it can be purified there. XD's Shadow Lugia is only purified in the chamber:
+// at once, as soon as it's in a set with all nine sets at maximum tempo (four in the ring, each super
+// effective against the next; no Shadow Pokémon needed in the others).
 
 #define PURIFY_CHAMBER_SETS   9
 #define PURIFY_CHAMBER_RING   4

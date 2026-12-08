@@ -994,6 +994,19 @@ void ItemUseOutOfBattle_DynamaxCandy(u8 taskId)
 }
 
 // Pokémon World: Galar's Max Soup
+// Pokémon World: XD's Scents, and the Shadow Candy (src/party_menu.c)
+void ItemUseOutOfBattle_ShadowScent(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_ShadowScent;
+    SetUpItemUseCallback(taskId);
+}
+
+void ItemUseOutOfBattle_ShadowCandy(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_ShadowCandy;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_MaxSoup(u8 taskId)
 {
     gItemUseCB = ItemUseCB_MaxSoup;

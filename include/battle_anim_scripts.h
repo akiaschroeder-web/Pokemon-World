@@ -1002,6 +1002,8 @@ extern const u8 gBattleAnimGeneral_MagicRoom[];
 extern const u8 gBattleAnimGeneral_Tailwind[];
 extern const u8 gBattleAnimGeneral_Fog[];
 extern const u8 gBattleAnimGeneral_ShadowSky[];   // Pokémon World
+extern const u8 gBattleAnimGeneral_ShadowBurst[];
+extern const u8 gBattleAnimMove_HeartlessCataclysm[];
 extern const u8 gBattleAnimGeneral_TeraCharge[];
 extern const u8 gBattleAnimGeneral_TeraActivate[];
 extern const u8 gBattleAnimGeneral_SimpleHeal[];

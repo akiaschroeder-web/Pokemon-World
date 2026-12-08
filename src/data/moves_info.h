@@ -23200,6 +23200,25 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .ignoresTargetAbility = TRUE,
         .battleAnimScript = gBattleAnimMove_LightThatBurnsTheSky,
     },
+    // Pokémon World: the Shadowium Z's Z-Move, from a Shadow move. Physical or special, whichever's higher
+    // (like Light That Burns the Sky); a Shadow move: super effective on all but Shadow Pokémon
+    [MOVE_HEARTLESS_CATACLYSM] =
+    {
+        .name = COMPOUND_STRING("Heartless Cataclysm"),
+        .description = COMPOUND_STRING(
+            "A heart closed to all\n"
+            "unleashes its darkness."),
+        .effect = EFFECT_PHOTON_GEYSER,
+        .power = 200,
+        .type = TYPE_MYSTERY,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .ignoresTargetAbility = TRUE,
+        .battleAnimScript = gBattleAnimMove_HeartlessCataclysm,
+    },
     [MOVE_SOUL_STEALING_7_STAR_STRIKE] =
     {
         .name = COMPOUND_STRING("Soul-Stealing 7-Star Strike"),

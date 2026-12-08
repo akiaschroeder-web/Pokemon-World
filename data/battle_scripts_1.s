@@ -3992,6 +3992,19 @@ BattleScript_UltraBurst::
 	effectsafterformchange
 	end3
 
+@ Pokémon World: the Shadowium Z's Shadow Burst: a Shadow Pokémon for the rest of the battle
+BattleScript_ShadowBurst::
+	flushtextbox
+	printstring STRINGID_SHADOWBURSTREACTING
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_SHADOW_BURST
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	printstring STRINGID_SHADOWBURSTCOMPLETED
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
+	end3
+
 BattleScript_BattlerFormChange::
 	pause 5
 	call BattleScript_AbilityPopUpScripting

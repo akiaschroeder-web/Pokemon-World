@@ -2351,7 +2351,7 @@ static void Cmd_getexp(void)
         {
             gBattleResources->bufferB[0][0] = 0;
             currLvl = GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_LEVEL);
-            if (IsMonShadow(&gParties[B_TRAINER_PLAYER][*expMonId]))
+            if (IsMonShadow(&gParties[B_TRAINER_PLAYER][*expMonId]) && !IsMonShadowBurst(&gParties[B_TRAINER_PLAYER][*expMonId]))
             {
                 // Pokémon World: like XD, a Shadow Pokémon doesn't grow; its Exp. is kept for when it's purified
                 BankShadowMonExp(&gParties[B_TRAINER_PLAYER][*expMonId], gBattleStruct->battlerExpReward);
@@ -3272,6 +3272,8 @@ static void Cmd_switchindataupdate(void)
     gBattleMons[battler].types[1] = GetSpeciesType(gBattleMons[battler].species, 1);
     gBattleMons[battler].types[2] = TYPE_MYSTERY;
     gBattleMons[battler].ability = GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum);
+    if (IsShadowLugiaLook(gBattleMons[battler].species, gBattleMons[battler].personality))   // Pokémon World
+        gBattleMons[battler].ability = ABILITY_GALE_OF_DARKNESS;
     #if TESTING
     if (gTestRunnerEnabled)
     {

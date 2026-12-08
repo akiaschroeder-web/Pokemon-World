@@ -1915,6 +1915,16 @@ const u32 gItemIcon_SnagArm[] = INCGFX_U32("graphics/items/icons/snag_arm.png", 
 const u16 gItemIconPalette_SnagArm[] = INCGFX_U16("graphics/items/icon_palettes/snag_arm.pal", ".gbapal");
 const u32 gItemIcon_ShadowBall[] = INCGFX_U32("graphics/items/icons/shadow_ball.png", ".4bpp.smol");
 const u16 gItemIconPalette_ShadowBall[] = INCGFX_U16("graphics/items/icon_palettes/shadow_ball.pal", ".gbapal");
+const u32 gItemIcon_JoyScent[] = INCGFX_U32("graphics/items/icons/joy_scent.png", ".4bpp.smol");
+const u16 gItemIconPalette_JoyScent[] = INCGFX_U16("graphics/items/icon_palettes/joy_scent.pal", ".gbapal");
+const u32 gItemIcon_ExciteScent[] = INCGFX_U32("graphics/items/icons/excite_scent.png", ".4bpp.smol");
+const u16 gItemIconPalette_ExciteScent[] = INCGFX_U16("graphics/items/icon_palettes/excite_scent.pal", ".gbapal");
+const u32 gItemIcon_VividScent[] = INCGFX_U32("graphics/items/icons/vivid_scent.png", ".4bpp.smol");
+const u16 gItemIconPalette_VividScent[] = INCGFX_U16("graphics/items/icon_palettes/vivid_scent.pal", ".gbapal");
+const u32 gItemIcon_ShadowCandy[] = INCGFX_U32("graphics/items/icons/shadow_candy.png", ".4bpp.smol");
+const u16 gItemIconPalette_ShadowCandy[] = INCGFX_U16("graphics/items/icon_palettes/shadow_candy.pal", ".gbapal");
+const u32 gItemIcon_ShadowiumZ[] = INCGFX_U32("graphics/items/icons/shadowium_z.png", ".4bpp.smol");
+const u16 gItemIconPalette_ShadowiumZ[] = INCGFX_U16("graphics/items/icon_palettes/shadowium_z.pal", ".gbapal");
 
 const u32 gItemIcon_BasementKey[] = INCGFX_U32("graphics/items/icons/basement_key.png", ".4bpp.smol");
 const u16 gItemIconPalette_OldKey[] = INCGFX_U16("graphics/items/icon_palettes/old_key.pal", ".gbapal");

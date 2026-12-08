@@ -846,6 +846,9 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNENTEREDREVERSEMODE]               = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} went into Reverse Mode!"),
     [STRINGID_PKMNHURTBYREVERSEMODE]                = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is hurt by Reverse Mode!"),
     [STRINGID_GOTCHAPKMNSNAGGED]                    = COMPOUND_STRING("Gotcha! {B_DEF_NAME} was snagged!"),
+    [STRINGID_GALEOFDARKNESS]                       = COMPOUND_STRING("A gale of darkness shrouded the sky!"),
+    [STRINGID_SHADOWBURSTREACTING]                  = COMPOUND_STRING("Darkness is pouring out of the Shadowium Z held by {B_ATK_NAME_WITH_PREFIX2}!"),
+    [STRINGID_SHADOWBURSTCOMPLETED]                 = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} closed the door to its heart and became a Shadow Pokémon!"),
     [STRINGID_PKMNMADESHELLGLEAM]                   = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} made its shell gleam! It's distorting type matchups!"),
     [STRINGID_FICKLEBEAMDOUBLED]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is going all out for this attack!"),
     [STRINGID_COMMANDERACTIVATES]                   = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} was swallowed by {B_BUFF1} and became {B_BUFF1}'s commander!"),
@@ -1053,6 +1056,7 @@ const u16 gAbilityWeatherChangeStringId[] =
     [B_MSG_STARTED_DESOLATE_LAND]  = STRINGID_EXTREMELYHARSHSUNLIGHT,
     [B_MSG_STARTED_PRIMORDIAL_SEA] = STRINGID_HEAVYRAIN,
     [B_MSG_STARTED_STRONG_WINDS]   = STRINGID_MYSTERIOUSAIRCURRENT,
+    [B_MSG_STARTED_GALE_OF_DARKNESS] = STRINGID_GALEOFDARKNESS,   // Pokémon World
 };
 
 const u16 gWeatherEndsStringIds[B_MSG_WEATHER_END_COUNT] =

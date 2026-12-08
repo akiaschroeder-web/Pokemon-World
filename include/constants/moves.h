@@ -970,7 +970,8 @@ enum __attribute__((packed)) Move
     MOVE_MENACING_MOONRAZE_MAELSTROM,
     MOVE_LIGHT_THAT_BURNS_THE_SKY,
     MOVE_SOUL_STEALING_7_STAR_STRIKE,
-    LAST_Z_MOVE = MOVE_SOUL_STEALING_7_STAR_STRIKE,
+    MOVE_HEARTLESS_CATACLYSM,   // Pokémon World: the Shadowium Z's, from a Shadow move
+    LAST_Z_MOVE = MOVE_HEARTLESS_CATACLYSM,
     MOVES_COUNT_Z,
 
     // Max Moves

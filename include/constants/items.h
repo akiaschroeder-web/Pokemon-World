@@ -1183,8 +1183,13 @@ enum __attribute__((packed)) Item
 
     ITEM_SNAG_ARM = 982, // Pokémon World: lets the player snag trainers' Shadow Pokémon with Poké Balls
     ITEM_SHADOW_BALL = 983, // Pokémon World: BALL_SHADOW
+    ITEM_JOY_SCENT = 984,     // Pokémon World: XD's Scents, opening a Shadow Pokémon's heart
+    ITEM_EXCITE_SCENT = 985,
+    ITEM_VIVID_SCENT = 986,
+    ITEM_SHADOW_CANDY = 987,  // Pokémon World: a Rare Candy for Shadow Pokémon
+    ITEM_SHADOWIUM_Z = 988,   // Pokémon World: Shadow Burst, and Heartless Cataclysm
 
-    ITEMS_COUNT = ITEM_SHADOW_BALL + 1,
+    ITEMS_COUNT = ITEM_SHADOWIUM_Z + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

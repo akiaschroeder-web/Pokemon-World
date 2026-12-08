@@ -610,7 +610,8 @@ enum AnimBattler
 #define B_ANIM_HELD_ITEM_BERRY          63
 #define B_ANIM_PROTECTED_ITSELF         64
 #define B_ANIM_SHADOW_SKY               65   // Pokémon World: XD's Shadow Sky (purple fog and rain)
-#define NUM_B_ANIMS_GENERAL             66
+#define B_ANIM_SHADOW_BURST             66   // Pokémon World: the Shadowium Z's Shadow Burst
+#define NUM_B_ANIMS_GENERAL             67
 
 // special animations table (sBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

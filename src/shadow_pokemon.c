@@ -2,6 +2,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_controllers.h"
+#include "battle_util.h"
 #include "item.h"
 #include "malloc.h"
 #include "pokemon.h"
@@ -397,7 +398,8 @@ u32 GetSnagTargetBattler(void)
     for (position = B_POSITION_OPPONENT_LEFT; position < MAX_POSITION_COUNT; position += 2)
     {
         u32 battler = GetBattlerAtPosition(position);
-        if (battler < gBattlersCount && IsBattlerAlive(battler) && IsMonShadow(GetBattlerMon(battler)))
+        if (battler < gBattlersCount && IsBattlerAlive(battler) && IsMonShadow(GetBattlerMon(battler))
+         && !IsMonShadowBurst(GetBattlerMon(battler)))   // (not one that Shadow Burst)
             return battler;
     }
     return MAX_BATTLERS_COUNT;
@@ -483,6 +485,8 @@ void ShadowPokemon_AfterBattle(void)
 {
     u32 i;
 
+    EndShadowBursts();   // (they weren't really Shadow Pokémon)
+
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER))
         return;
     for (i = 0; i < PARTY_SIZE; i++)
@@ -508,6 +512,8 @@ bool32 IsShadowLugiaLook(u32 species, u32 personality)
 
     if (species != SPECIES_LUGIA)
         return FALSE;
+    if (IsPersonalityShadowBurst(personality))   // a Lugia that Shadow Burst
+        return TRUE;
     state = FindShadowState(personality);
     if (state != NULL)
         return state->preset == SHADOW_XD_LUGIA && !(state->flags & SHADOW_FLAG_PURIFIED);
@@ -535,4 +541,109 @@ const u16 *GetShadowLugiaFollowerPalette(bool32 isShiny)
 const u8 *GetShadowLugiaIcon(void)
 {
     return sShadowLugiaIcon;
+}
+
+bool32 IsShadowAttack(u32 move)
+{
+    return IsShadowMove(move) || move == MOVE_HEARTLESS_CATACLYSM;
+}
+
+u32 GetShadowiumZMove(u32 move)
+{
+    if (IsShadowMove(move) && GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
+        return MOVE_HEARTLESS_CATACLYSM;
+    return MOVE_NONE;
+}
+
+// --- the Shadowium Z's Shadow Burst
+static EWRAM_DATA struct
+{
+    struct Pokemon *mon;
+    u32 personality;
+    u16 moves[MAX_MON_MOVES];
+    u8 pp[MAX_MON_MOVES];
+    u8 ppBonuses;
+} sShadowBurst[PARTY_SIZE * 2] = {0};
+
+bool32 IsPersonalityShadowBurst(u32 personality)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sShadowBurst); i++)
+    {
+        if (sShadowBurst[i].mon != NULL && sShadowBurst[i].personality == personality)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+bool32 IsMonShadowBurst(struct Pokemon *mon)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sShadowBurst); i++)
+    {
+        if (sShadowBurst[i].mon == mon)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+bool32 CanShadowBurst(u32 battler)
+{
+    return !IsMonShadow(GetBattlerMon(battler))
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_SAFARI));
+}
+
+void ShadowBurstBattler(u32 battler)
+{
+    struct Pokemon *mon = GetBattlerMon(battler);
+    u32 i, slot;
+
+    for (slot = 0; slot < ARRAY_COUNT(sShadowBurst) && sShadowBurst[slot].mon != NULL; slot++)
+        ;
+    if (slot == ARRAY_COUNT(sShadowBurst))
+        return;
+    sShadowBurst[slot].mon = mon;
+    sShadowBurst[slot].personality = GetMonData(mon, MON_DATA_PERSONALITY);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        sShadowBurst[slot].moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+        sShadowBurst[slot].pp[i] = GetMonData(mon, MON_DATA_PP1 + i);
+    }
+    sShadowBurst[slot].ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+
+    // a Shadow Pokémon now, with the Shadow moves any Shadow Pokémon that isn't one of XD's gets
+    MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        gBattleMons[battler].moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+        gBattleMons[battler].pp[i] = GetMonData(mon, MON_DATA_PP1 + i);
+    }
+    gBattleMons[battler].ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_LUGIA)   // it's Shadow Lugia now (its sprite too)
+        gBattleMons[battler].ability = ABILITY_GALE_OF_DARKNESS;
+}
+
+void EndShadowBursts(void)
+{
+    u32 i, j, isShadow = FALSE;
+
+    for (i = 0; i < ARRAY_COUNT(sShadowBurst); i++)
+    {
+        struct Pokemon *mon = sShadowBurst[i].mon;
+        if (mon == NULL)
+            continue;
+        if (GetMonData(mon, MON_DATA_PERSONALITY) == sShadowBurst[i].personality)
+        {
+            SetMonData(mon, MON_DATA_IS_SHADOW, &isShadow);
+            for (j = 0; j < MAX_MON_MOVES; j++)
+            {
+                SetMonData(mon, MON_DATA_MOVE1 + j, &sShadowBurst[i].moves[j]);
+                SetMonData(mon, MON_DATA_PP1 + j, &sShadowBurst[i].pp[j]);
+            }
+            SetMonData(mon, MON_DATA_PP_BONUSES, &sShadowBurst[i].ppBonuses);
+        }
+    }
+    memset(sShadowBurst, 0, sizeof(sShadowBurst));
 }

@@ -119,22 +119,30 @@ static u32 GetRing(u32 setId, const struct BoxPokemon *ring[PURIFY_CHAMBER_RING]
     return n;
 }
 
-static bool32 IsSetFull(u32 setId)
+// Maximum tempo: four in the ring, each super effective against the next clockwise (sharing types is fine,
+// unlike perfect flow; no Shadow Pokémon needed in it). All nine sets at it purify XD's Shadow Lugia.
+static bool32 IsSetAtMaxTempo(u32 setId)
 {
     const struct BoxPokemon *ring[PURIFY_CHAMBER_RING];
-    return HasMon(&gPurifyChamber.sets[setId].shadow) && GetRing(setId, ring) == PURIFY_CHAMBER_RING;
-}
-
-static bool32 IsEverySetFull(void)
-{
     u32 i;
 
-    for (i = 0; i < PURIFY_CHAMBER_SETS; i++)
+    if (GetRing(setId, ring) != PURIFY_CHAMBER_RING)
+        return FALSE;
+    for (i = 0; i < PURIFY_CHAMBER_RING; i++)
     {
-        if (!IsSetFull(i))
+        if (GetMatchup(ring[i], ring[(i + 1) % PURIFY_CHAMBER_RING]) != MATCHUP_SUPER)
             return FALSE;
     }
     return TRUE;
+}
+
+static u32 CountSetsAtMaxTempo(void)
+{
+    u32 i, n = 0;
+
+    for (i = 0; i < PURIFY_CHAMBER_SETS; i++)
+        n += IsSetAtMaxTempo(i);
+    return n;
 }
 
 // four in the ring, no type shared, each super effective against the next
@@ -225,27 +233,27 @@ bool32 CanPurifyInChamber(u32 setId)
     if (!HasMon(shadow) || !IsBoxMonShadow(shadow))
         return FALSE;
     state = GetBoxMonShadowState(shadow);
-    if (state == NULL || state->heart != 0)
+    if (state == NULL)
         return FALSE;
-    return !IsXDLugia(shadow) || IsEverySetFull();
+    if (IsXDLugia(shadow))   // its gauge doesn't matter: it's purified at once with all nine at maximum tempo
+        return CountSetsAtMaxTempo() == PURIFY_CHAMBER_SETS;
+    return state->heart == 0;
 }
 
 void PurifyChamber_OnStep(void)
 {
     u32 i;
-    bool32 everySetFull;
 
     if (++gPurifyChamber.steps < PURIFY_CHAMBER_STEPS)
         return;
     gPurifyChamber.steps = 0;
-    everySetFull = IsEverySetFull();
     for (i = 0; i < PURIFY_CHAMBER_SETS; i++)
     {
         struct BoxPokemon *shadow = &gPurifyChamber.sets[i].shadow;
         struct ShadowState *state = HasMon(shadow) ? GetBoxMonShadowState(shadow) : NULL;
         u32 power = GetPurifyChamberSetPower(i);
 
-        if (state == NULL || power == 0 || (IsXDLugia(shadow) && !everySetFull))
+        if (state == NULL || power == 0 || IsXDLugia(shadow))   // (Lugia: only maximum tempo everywhere)
             continue;
         state->heart = state->heart > power ? state->heart - power : 0;
     }
@@ -369,6 +377,7 @@ static void VBlankCB(void);
 static void Task_Chamber(u8 taskId);
 static void DrawScreen(void);
 static void RefreshIcons(void);
+static void TryPurifyLugia(void);
 
 // the cursor: four corner brackets around a 32x32 slot, drawn here
 static u32 sCursorTiles[16 * 8];
@@ -630,7 +639,15 @@ static void DrawScreen(void)
         PrintAt(COMPOUND_STRING("No Shadow Pokémon"), FONT_SMALL, 136, 24, sTextColorsGray);
     }
     PrintAt(COMPOUND_STRING("FLOW"), FONT_SMALL, 136, 52, sTextColorsGray);
-    DrawBars(170, 56, 8, power == 0 ? 0 : min(8, (power * 8 + 191) / 192), 6, COL_FLOW, COL_FLOW_DIM);
+    if (IsSetAtMaxTempo(set))
+    {
+        DrawBars(170, 56, 8, 8, 6, COL_WHITE, COL_FLOW_DIM);
+        PrintAt(COMPOUND_STRING("MAX"), FONT_SMALL, 136, 60, sTextColorsPurple);
+    }
+    else
+    {
+        DrawBars(170, 56, 8, power == 0 ? 0 : min(7, (power * 8 + 191) / 192), 6, COL_FLOW, COL_FLOW_DIM);
+    }
     if (power != 0)
     {
         end = StringCopy(gStringVar1, COMPOUND_STRING("-"));
@@ -640,8 +657,13 @@ static void DrawScreen(void)
     }
     if (CanPurifyInChamber(set))
         PrintAt(COMPOUND_STRING("Ready to purify!"), FONT_NORMAL, 136, 80, sTextColorsPurple);
-    else if (HasMon(shadow) && IsXDLugia(shadow) && !IsEverySetFull())
-        PrintAt(COMPOUND_STRING("Needs all 9 sets full"), FONT_SMALL, 136, 82, sTextColorsGray);
+    else if (HasMon(shadow) && IsXDLugia(shadow))
+    {
+        end = StringCopy(gStringVar1, COMPOUND_STRING("Max tempo: "));
+        end = ConvertIntToDecimalStringN(end, CountSetsAtMaxTempo(), STR_CONV_MODE_LEFT_ALIGN, 1);
+        StringCopy(end, COMPOUND_STRING(" / 9 sets"));
+        PrintAt(gStringVar1, FONT_SMALL, 136, 82, sTextColorsGray);
+    }
 
     // the Pokémon under the cursor
     FillRect(136, 100, 96, 1, COL_DIM);
@@ -820,6 +842,7 @@ static void Deposit(u32 partyId)
     RefreshIcons();
     DrawScreen();
     sChamber->state = STATE_INPUT;
+    TryPurifyLugia();
 }
 
 static void Withdraw(void)
@@ -845,6 +868,29 @@ static void Withdraw(void)
     RefreshIcons();
     DrawScreen();
     sChamber->state = STATE_INPUT;
+    TryPurifyLugia();
+}
+
+// XD: Shadow Lugia in a set, all nine at maximum tempo: it's purified the moment the chamber's opened
+static void TryPurifyLugia(void)
+{
+    u32 i;
+
+    for (i = 0; i < PURIFY_CHAMBER_SETS; i++)
+    {
+        struct BoxPokemon *shadow = &gPurifyChamber.sets[i].shadow;
+        if (HasMon(shadow) && IsXDLugia(shadow) && CanPurifyInChamber(i))
+        {
+            sChamber->set = i;
+            sChamber->slot = SLOT_SHADOW;
+            RefreshIcons();
+            DrawScreen();
+            GetBoxMonData(shadow, MON_DATA_NICKNAME, gStringVar1);
+            sChamber->purifySet = i;
+            ShowMessage(COMPOUND_STRING("All nine sets are at maximum tempo!\n{STR_VAR_1}'s heart is opening!"), STATE_PURIFY_FLASH_OUT);
+            return;
+        }
+    }
 }
 
 static void StartPurify(void)
@@ -877,7 +923,10 @@ static void Task_Chamber(u8 taskId)
     {
     case STATE_FADE_IN:
         if (!gPaletteFade.active)
+        {
             sChamber->state = STATE_INPUT;
+            TryPurifyLugia();
+        }
         break;
     case STATE_INPUT:
         gSprites[sChamber->cursorSpriteId].invisible = (gMain.vblankCounter1 & 0x18) == 0x18;

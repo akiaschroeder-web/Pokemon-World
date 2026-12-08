@@ -945,7 +945,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Shadow[] =
     { COMPOUND_STRING("Open lead's heart 1 bar"), DebugAction_Shadow_OpenLeadHeart },
     { COMPOUND_STRING("Lead Reverse Mode on/off"), DebugAction_Shadow_ToggleReverse },
     { COMPOUND_STRING("Purify lead"),           DebugAction_Shadow_PurifyLead },
-    { COMPOUND_STRING("Give Snag Arm"),         DebugAction_Shadow_GiveSnagArm },
+    { COMPOUND_STRING("Give Shadow items"),     DebugAction_Shadow_GiveSnagArm },
     { COMPOUND_STRING("Battle: Shadow mirror"), DebugAction_Shadow_MirrorBattle },
     { COMPOUND_STRING("Give Shadow Teddiursa"), DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_TEDDIURSA) },
     { COMPOUND_STRING("Give Shadow Makuhita"),  DebugAction_Shadow_Give, DEBUG_SHADOW_ID(SHADOW_XD_MAKUHITA) },
@@ -5174,8 +5174,18 @@ static void DebugAction_Shadow_PurifyLead(u8 taskId)
 
 static void DebugAction_Shadow_GiveSnagArm(u8 taskId)
 {
-    if (!CheckBagHasItem(ITEM_SNAG_ARM, 1))
-        AddBagItem(ITEM_SNAG_ARM, 1);
+    static const u16 sItems[][2] =
+    {
+        {ITEM_SNAG_ARM, 1}, {ITEM_Z_POWER_RING, 1}, {ITEM_SHADOWIUM_Z, 1}, {ITEM_SHADOW_BALL, 10},
+        {ITEM_JOY_SCENT, 5}, {ITEM_EXCITE_SCENT, 5}, {ITEM_VIVID_SCENT, 5}, {ITEM_SHADOW_CANDY, 10},
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sItems); i++)
+    {
+        if (!CheckBagHasItem(sItems[i][0], sItems[i][1]))
+            AddBagItem(sItems[i][0], sItems[i][1]);
+    }
     PlaySE(SE_SELECT);
     Debug_DestroyMenu_Full(taskId);
     ScriptContext_Enable();

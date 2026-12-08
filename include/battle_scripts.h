@@ -232,6 +232,7 @@ extern const u8 BattleScript_BallThrowByWally[];
 extern const u8 BattleScript_SafariBallThrow[];
 extern const u8 BattleScript_SuccessBallThrow[];
 extern const u8 BattleScript_SuccessSnag[]; // Pokémon World
+extern const u8 BattleScript_ShadowBurst[];
 extern const u8 BattleScript_WallyBallThrow[];
 extern const u8 BattleScript_ShakeBallThrow[];
 extern const u8 BattleScript_TrainerBallBlock[];

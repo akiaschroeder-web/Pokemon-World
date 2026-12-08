@@ -16665,6 +16665,88 @@ const struct ItemInfo gItemsInfo[] =
     },
 
     // Pokémon World
+    [ITEM_JOY_SCENT] =
+    {
+        .name = ITEM_NAME("Joy Scent"),
+        .price = 300,
+        .description = COMPOUND_STRING(
+            "A sweet scent that\n"
+            "opens a Shadow\n"
+            "Pokémon's heart a bit."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_ShadowScent,
+        .secondaryId = HEART_EVENT_SCENT_JOY,
+        .iconPic = gItemIcon_JoyScent,
+        .iconPalette = gItemIconPalette_JoyScent,
+    },
+
+    [ITEM_EXCITE_SCENT] =
+    {
+        .name = ITEM_NAME("Excite Scent"),
+        .price = 600,
+        .description = COMPOUND_STRING(
+            "A rousing scent\n"
+            "that opens a Shadow\n"
+            "Pokémon's heart."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_ShadowScent,
+        .secondaryId = HEART_EVENT_SCENT_EXCITE,
+        .iconPic = gItemIcon_ExciteScent,
+        .iconPalette = gItemIconPalette_ExciteScent,
+    },
+
+    [ITEM_VIVID_SCENT] =
+    {
+        .name = ITEM_NAME("Vivid Scent"),
+        .price = 800,
+        .description = COMPOUND_STRING(
+            "A strong scent that\n"
+            "opens a Shadow\n"
+            "Pokémon's heart a lot."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_ShadowScent,
+        .secondaryId = HEART_EVENT_SCENT_VIVID,
+        .iconPic = gItemIcon_VividScent,
+        .iconPalette = gItemIconPalette_VividScent,
+    },
+
+    [ITEM_SHADOW_CANDY] =
+    {
+        .name = ITEM_NAME("Shadow Candy"),
+        .pluralName = ITEM_PLURAL_NAME("Shadow Candies"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Raises the level\n"
+            "of a Shadow Pokémon\n"
+            "by one."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_ShadowCandy,
+        .iconPic = gItemIcon_ShadowCandy,
+        .iconPalette = gItemIconPalette_ShadowCandy,
+    },
+
+    [ITEM_SHADOWIUM_Z] =
+    {
+        .name = ITEM_NAME("Shadowium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Makes a Pokémon a\n"
+            "Shadow Pokémon in\n"
+            "battle, for a Z-Move."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = 255, // signature Z-Move (Heartless Cataclysm, from a Shadow move)
+        .iconPic = gItemIcon_ShadowiumZ,
+        .iconPalette = gItemIconPalette_ShadowiumZ,
+    },
+
     [ITEM_SHADOW_BALL] =
     {
         .name = ITEM_NAME("Shadow Ball"),

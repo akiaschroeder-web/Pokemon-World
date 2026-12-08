@@ -56,6 +56,7 @@ void ClearShadowSaveData(void);
 void ShadowSaveData_Loaded(bool32 ok);   // after the save's Shadow sector was read (or wasn't there)
 
 bool32 IsShadowMove(u32 move);
+bool32 IsShadowAttack(u32 move);   // a Shadow move or Heartless Cataclysm (Shadow damage: x2, x0.5 on Shadow Pokémon)
 bool32 IsMonShadow(struct Pokemon *mon);
 bool32 IsBoxMonShadow(struct BoxPokemon *boxMon);
 struct ShadowState *GetBoxMonShadowState(struct BoxPokemon *boxMon);   // NULL: not one of the player's
@@ -97,6 +98,15 @@ void OpenShadowHeart(struct Pokemon *mon, enum HeartEvent event);
 void ShadowPokemon_OnStep(void);                 // every step: the party's Shadow Pokémon's own step counts
 void ShadowPokemon_AfterBattle(void);            // the ones that took part in the battle
 bool32 IsXDShadowLugia(struct BoxPokemon *boxMon);
+
+// The Shadowium Z's Shadow Burst: a Pokémon that isn't one becomes a Shadow Pokémon for the rest of the
+// battle (with the Shadow moves a non-XD Shadow Pokémon gets), and everything's put back after it.
+bool32 CanShadowBurst(u32 battler);
+void ShadowBurstBattler(u32 battler);
+bool32 IsMonShadowBurst(struct Pokemon *mon);
+bool32 IsPersonalityShadowBurst(u32 personality);
+void EndShadowBursts(void);
+u32 GetShadowiumZMove(u32 move);   // Heartless Cataclysm, from a damaging Shadow move
 
 // XD's Shadow Lugia has sprites of its own while it's a Shadow Pokémon (by species and personality)
 bool32 IsShadowLugiaLook(u32 species, u32 personality);

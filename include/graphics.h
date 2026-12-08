@@ -1722,6 +1722,16 @@ extern const u32 gItemIcon_SnagArm[];   // Pokémon World
 extern const u16 gItemIconPalette_SnagArm[];
 extern const u32 gItemIcon_ShadowBall[];
 extern const u16 gItemIconPalette_ShadowBall[];
+extern const u32 gItemIcon_JoyScent[];
+extern const u16 gItemIconPalette_JoyScent[];
+extern const u32 gItemIcon_ExciteScent[];
+extern const u16 gItemIconPalette_ExciteScent[];
+extern const u32 gItemIcon_VividScent[];
+extern const u16 gItemIconPalette_VividScent[];
+extern const u32 gItemIcon_ShadowCandy[];
+extern const u16 gItemIconPalette_ShadowCandy[];
+extern const u32 gItemIcon_ShadowiumZ[];
+extern const u16 gItemIconPalette_ShadowiumZ[];
 extern const u32 gItemIcon_BasementKey[];
 extern const u16 gItemIconPalette_OldKey[];
 extern const u32 gItemIcon_Scanner[];

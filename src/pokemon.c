@@ -3197,6 +3197,8 @@ enum Ability GetMonAbility(struct Pokemon *mon)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     u8 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
+    if (IsShadowLugiaLook(species, GetMonData(mon, MON_DATA_PERSONALITY)))   // Pokémon World
+        return ABILITY_GALE_OF_DARKNESS;
     return GetAbilityBySpecies(species, abilityNum);
 }
 
