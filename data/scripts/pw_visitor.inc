@@ -102,3 +102,63 @@ PW_Text_ObtainedPokegear:
 PW_Text_PokegearHowTo:
 	.string "The POKéGEAR can be opened from\n"
 	.string "the menu.$"
+
+@ Galar: Hop meets a visitor as they step off the boat at Hulbury or the train at Wyndon, and takes them
+@ as his rival, so the SwSh scenes that treat the player as his friend fit (the doc's Met flags; the
+@ owner chose this plus touching up the lines that recall Postwick, src/pw_met.c)
+PW_EventScript_ArrivalHopCheck::
+	setflag FLAG_PW_HIDE_ARRIVAL_HOP
+	goto_if_unset FLAG_PW_VISITOR_GALAR, Common_EventScript_NopReturn
+	checkmet CHAR_HOP
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+	clearflag FLAG_PW_HIDE_ARRIVAL_HOP
+	setvar VAR_TEMP_E, 2
+	return
+
+PW_EventScript_ArrivalHopIntro::
+	msgbox PW_Text_ArrivalHopIntro, MSGBOX_DEFAULT
+	closemessage
+	setmet CHAR_HOP
+	setflag FLAG_PW_HIDE_ARRIVAL_HOP
+	return
+
+PW_EventScript_ArrivalHopTalk::
+	end
+
+PW_Movement_HopWalkDown3:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+PW_Movement_HopWalkUp2:
+	walk_up
+	walk_up
+	step_end
+
+PW_Text_ArrivalHopBoat:
+	.string "Hop: Whoa! You just got off that\n"
+	.string "boat, didn't you?\p"
+	.string "A Trainer from another region!\n"
+	.string "That's brilliant!$"
+
+PW_Text_ArrivalHopTrain:
+	.string "Hop: Whoa! You just got off the\n"
+	.string "train from abroad, didn't you?\p"
+	.string "A Trainer from another region!\n"
+	.string "That's brilliant!$"
+
+PW_Text_ArrivalHopIntro:
+	.string "I'm Hop! My big brother's Leon, the\n"
+	.string "undefeated Champion of Galar!\p"
+	.string "I'm taking on the Gym Challenge so\n"
+	.string "I can beat him someday.\p"
+	.string "What's your name?\n"
+	.string "…{PLAYER}? Wicked!\p"
+	.string "Tell you what, {PLAYER}. From now on,\n"
+	.string "you're my rival! Let's both get\l"
+	.string "stronger, yeah?\p"
+	.string "If you want to take on the GYM\n"
+	.string "CHALLENGE, too, talk to Lee. I bet\l"
+	.string "he'll endorse you!\p"
+	.string "See you around, mate!$"

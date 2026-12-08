@@ -239,3 +239,70 @@ const u8 *PW_BwTextOverride(u16 file, u16 msg)
     sLastFile = 0xFFFF;
     return NULL;
 }
+
+// ---- Galar: lines that recall a past only the SwSh hack's own hero had ----------------------------
+// A Galar visitor meets Hop on arrival (data/scripts/pw_visitor.inc), so the scenes that treat the
+// player as his rival fit; these lines, though, remember Postwick and the Slumbering Weald together.
+// ScrCmd_message asks here: the hack's line -> the visitor's line.
+extern const u8 Swsh_Text_8818A9C[], Swsh_Text_8ADA2D9[], Swsh_Text_882D13C[], Swsh_Text_8A77393[];
+
+static const u8 sText_HopWealdVisitor[] = _(
+    "Hop: Back home, before I set out, I\n"
+    "got lost in the Slumbering Weald.\p"
+    "There was this mad Pokémon in the\n"
+    "fog! Do you think…it could've been\l"
+    "one of them? The sword or shield\l"
+    "Pokémon?\p"
+    "Sonia: Oh, that's right! You were\n"
+    "in the Slumbering Weald, Hop.\p"
+    "I only started this journey\n"
+    "because my gran told me to, but\l"
+    "this is turning out to be too\l"
+    "much fun! You've got to tell me\l"
+    "more.\p"
+    "How about we discuss this over\n"
+    "a meal? Go on, what do you want\l"
+    "to eat? Let's get our orders in!");
+
+static const struct
+{
+    const u8 *original;
+    const u8 *visitor;
+} sGalarVisitorLines[] =
+{
+    {Swsh_Text_8818A9C, sText_HopWealdVisitor},
+    {Swsh_Text_8ADA2D9, sText_HopWealdVisitor},
+    {Swsh_Text_882D13C, COMPOUND_STRING(
+        "Sonia: Hi! It looks like you two\n"
+        "registered.\p"
+        "Hop: Oh, hi Sonia! What are you\n"
+        "doing here at the hotel?\p"
+        "Sonia: I'm researching the\n"
+        "mysterious Pokémon Hop saw in the\l"
+        "Slumbering Weald. I think if I\l"
+        "look at some Galar legends, I might\l"
+        "discover something. Wanna join me?\l"
+        "You are already here.")},
+    {Swsh_Text_8A77393, COMPOUND_STRING(
+        "Hop: Remember? Back when you'd only\n"
+        "just stepped off into Galar.\p"
+        "When I made you my rival that day,\n"
+        "I never would've dreamed that I'd\l"
+        "end up standing here… facing you,\l"
+        "of all people.\p"
+        "But it's time I finish what I\n"
+        "started… Got it?\l"
+        "The one who'll become Champion is\l"
+        "me!")},
+};
+
+const u8 *PW_FieldTextOverride(const u8 *text)
+{
+    u32 i;
+    if (!PW_IsVisitor(REGION_GALAR))
+        return text;
+    for (i = 0; i < ARRAY_COUNT(sGalarVisitorLines); i++)
+        if (sGalarVisitorLines[i].original == text)
+            return sGalarVisitorLines[i].visitor;
+    return text;
+}

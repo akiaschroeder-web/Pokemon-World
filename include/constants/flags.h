@@ -1738,6 +1738,8 @@
 #define FLAG_PW_VISITOR_STARTER_GALAR                     (PW_FLAGS_START + 0x5B)
 // Met flags: one per important character (include/constants/pw_met.h, src/pw_met.c), 0x5C to 0xD1
 #define FLAG_PW_MET_START                                 (PW_FLAGS_START + 0x5C)
+// Hop waiting for a Galar visitor at the harbour or station (data/scripts/pw_visitor.inc)
+#define FLAG_PW_HIDE_ARRIVAL_HOP                          (PW_FLAGS_START + 0xD2)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

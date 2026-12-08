@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "frontier_util.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -1757,6 +1758,7 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
 
     if (msg == NULL)
         msg = (const u8 *)ctx->data[0];
+    msg = PW_FieldTextOverride(msg);   // Pokémon World: a visitor's version of a line (src/pw_met.c)
     ShowFieldMessage(msg);
     return FALSE;
 }
