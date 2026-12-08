@@ -57,6 +57,8 @@ extern bool8 gPwSubwayBattle;   // a Battle Subway battle (bw_cmds_b.inc): no EX
 bool32 PW_GetBirthday(u8 *month, u8 *day);       // FALSE: none given (a game started before it was asked)
 
 enum Region PW_GetStartRegion(void);
+u16 PW_GetGameClearFlag(void);
+bool8 PW_IsAnyGameClear(void);   // specialvar too: any region's Hall of Fame (the PC's Hall of Fame option)   // the game-clear flag of the region the player is in (each region has its own)
 enum PwDesign PW_GetPlayerDesign(void);
 enum PwDesign PW_GetRivalDesign(void);
 

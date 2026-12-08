@@ -7,6 +7,7 @@
 #include "load_save.h"
 #include "overworld.h"
 #include "regions.h"
+#include "pokemon_world.h"
 #include "ribbons_gen4.h"
 #include "script_pokemon_util.h"
 #include "tv.h"
@@ -23,15 +24,15 @@ int GameClear(void)
 
     HealPlayerParty();
 
-    // Pokémon World: Sinnoh keeps its own game-clear flag (the Sinnoh flag split); Hoenn's is FLAG_SYS_GAME_CLEAR
-    if (FlagGet(GetCurrentRegion() == REGION_SINNOH ? FLAG_SN_GAME_CLEAR : FLAG_SYS_GAME_CLEAR) == TRUE)
+    // Pokémon World: each region keeps its own game-clear flag (PW_GetGameClearFlag); Hoenn's is FLAG_SYS_GAME_CLEAR
+    if (FlagGet(PW_GetGameClearFlag()) == TRUE)
     {
         gHasHallOfFameRecords = TRUE;
     }
     else
     {
         gHasHallOfFameRecords = FALSE;
-        FlagSet(GetCurrentRegion() == REGION_SINNOH ? FLAG_SN_GAME_CLEAR : FLAG_SYS_GAME_CLEAR);
+        FlagSet(PW_GetGameClearFlag());
     }
 
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
@@ -117,21 +118,25 @@ bool8 EnterHallOfFame(void)
     int i;
     bool8 gaveAtLeastOneRibbon;
     HealPlayerParty();
-    if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
+    // Pokémon World: FireRed's Kanto and Galar run this one; each keeps its own game-clear flag
+    if (FlagGet(PW_GetGameClearFlag()) == TRUE)
     {
         gHasHallOfFameRecords = TRUE;
     }
     else
     {
         gHasHallOfFameRecords = FALSE;
-        FlagSet(FLAG_SYS_GAME_CLEAR);
+        FlagSet(PW_GetGameClearFlag());
     }
+    if (GetCurrentRegion() == REGION_KANTO)
+        FlagSet(FLAG_KT_IS_CHAMPION);   // FireRed's League: its rematches and post-game check this
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
     {
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
     }
     SetContinueGameWarpStatus();
-    SetContinueGameWarpToHealLocation(HEAL_LOCATION_PALLET_TOWN);
+    // Pokémon World: Galar's League continues in Galar (its script's respawn), FireRed's in Pallet Town
+    SetContinueGameWarpToHealLocation(GetCurrentRegion() == REGION_GALAR ? HEAL_LOCATION_SWSH_1 : HEAL_LOCATION_PALLET_TOWN);
     gaveAtLeastOneRibbon = FALSE;
     for (i = 0, r7 = &ribbonState; i < PARTY_SIZE; i++)
     {

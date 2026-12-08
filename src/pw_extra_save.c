@@ -15,6 +15,7 @@ void ClearPwExtraSave(void)
 {
     memset(&gPwExtraSave, 0, sizeof(gPwExtraSave));
     gPwExtraSave.magic = PW_EXTRA_SAVE_MAGIC;
+    gPwExtraSave.conversions = 0xFF;   // a new game has nothing to convert
 }
 
 u8 *GetPwExtraFlagPointer(u16 id)
@@ -52,10 +53,25 @@ static void ConvertFromSharedFlags(void)
         FlagSet(FLAG_SN_GAME_CLEAR);
 }
 
+// Every region's Hall of Fame used to set Hoenn's game-clear flag, and their own were never set. Where the save
+// shows which region was won, that region's own flag is set now; Hoenn's stays as it is (it can't be told apart).
+static void ConvertGameClearFlags(void)
+{
+    if (FlagGet(FLAG_HNS_IS_CHAMPION))
+        FlagSet(FLAG_HNS_SYS_GAME_CLEAR);
+}
+
 void PwExtraSave_Loaded(bool32 ok)
 {
-    if (ok && gPwExtraSave.magic == PW_EXTRA_SAVE_MAGIC)
-        return;
-    ClearPwExtraSave();
-    ConvertFromSharedFlags();
+    if (!ok || gPwExtraSave.magic != PW_EXTRA_SAVE_MAGIC)
+    {
+        ClearPwExtraSave();
+        gPwExtraSave.conversions = 0;   // a save from before this sector: every conversion is due
+        ConvertFromSharedFlags();
+    }
+    if (!(gPwExtraSave.conversions & PW_EXTRA_CONVERTED_GAME_CLEAR))
+    {
+        ConvertGameClearFlags();
+        gPwExtraSave.conversions |= PW_EXTRA_CONVERTED_GAME_CLEAR;
+    }
 }

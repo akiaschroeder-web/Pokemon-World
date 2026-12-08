@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "berry.h"
@@ -355,6 +356,7 @@ static void DebugAction_Shadow_OpenLeadHeart(u8 taskId);
 static void DebugAction_Shadow_MirrorBattle(u8 taskId);
 static void DebugAction_Shadow_ToggleReverse(u8 taskId);
 static void DebugAction_Util_WorldTravelOpen(u8 taskId);
+static void DebugAction_Util_RegionGameClear(u8 taskId);
 static void DebugAction_Shadow_PurifyLead(u8 taskId);
 static void DebugAction_Shadow_GiveSnagArm(u8 taskId);
 
@@ -604,6 +606,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
 {
     { COMPOUND_STRING("Fly to map…"),               DebugAction_Util_Fly },
     { COMPOUND_STRING("World Travel all open on/off"), DebugAction_Util_WorldTravelOpen },
+    { COMPOUND_STRING("This region game clear on/off"), DebugAction_Util_RegionGameClear },
     { COMPOUND_STRING("Warp to map warp…"),         DebugAction_Selection_Init, &sWarpSelection},
     { COMPOUND_STRING("Set weather…"),              DebugAction_Selection_Init, &sSetWeatherSelection },
     { COMPOUND_STRING("Font Test…"),                DebugAction_ExecuteScript, Debug_EventScript_FontTest },
@@ -5157,6 +5160,19 @@ static void DebugAction_Util_WorldTravelOpen(u8 taskId)
     else
         FlagSet(FLAG_WORLD_TRAVEL_DEBUG);
     PlaySE(FlagGet(FLAG_WORLD_TRAVEL_DEBUG) ? SE_PC_LOGIN : SE_PC_OFF);
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+// Pokémon World: the game-clear flag of the region you're in (each region has its own; PW_GetGameClearFlag)
+static void DebugAction_Util_RegionGameClear(u8 taskId)
+{
+    u16 flag = PW_GetGameClearFlag();
+    if (FlagGet(flag))
+        FlagClear(flag);
+    else
+        FlagSet(flag);
+    PlaySE(FlagGet(flag) ? SE_PC_LOGIN : SE_PC_OFF);
     Debug_DestroyMenu_Full(taskId);
     ScriptContext_Enable();
 }

@@ -7,11 +7,15 @@
 
 #define PW_EXTRA_SAVE_MAGIC 0x50575831   // "PWX1"
 
+// one-time conversions of saves from before a split (struct PwExtraSave.conversions)
+#define PW_EXTRA_CONVERTED_GAME_CLEAR   (1 << 0)   // each region's own game-clear flag
+
 struct PwExtraSave
 {
     u32 magic;
     u8 sinnohFlags[FLAG_SINNOH_COUNT / 8];
-    u8 reserved[1024];                   // room for more (each region's met flags, ...)
+    u8 conversions;                      // the one-time save conversions done (PW_EXTRA_CONVERTED_*)
+    u8 reserved[1023];                   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "purify_chamber.h"
 #include "main.h"
 #include "event_data.h"
@@ -757,7 +758,7 @@ static void CreatePCMultichoice(void)
         pixelWidth = DisplayTextAndGetWidth(sPCNameStrings[i], pixelWidth);
     }
 
-    if (FlagGet(FLAG_SYS_GAME_CLEAR))
+    if (PW_IsAnyGameClear())   // Pokémon World: any region's
     {
         pixelWidth = DisplayTextAndGetWidth(gText_HallOfFame, pixelWidth);
     }
@@ -770,7 +771,7 @@ static void CreatePCMultichoice(void)
     sPCMenuRowIds[1] = 1;
     if (chamber)
         sPCMenuRowIds[numChoices++] = 4;
-    if (FlagGet(FLAG_SYS_GAME_CLEAR))   // Hall of Fame option if player is champion
+    if (PW_IsAnyGameClear())   // Hall of Fame option if player is champion (Pokémon World: of any region)
         sPCMenuRowIds[numChoices++] = 2;
     sPCMenuRowIds[numChoices++] = 3;
 

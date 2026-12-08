@@ -218,6 +218,13 @@ Sinnoh map shared with anything outside Sinnoh (or with another Sinnoh flag) to 
   Sinnoh shares again). Shared on purpose: system flags (Pokédex, Pokémon, running shoes…), FLAG_IS_CHAMPION, days.
 - Not done: Galar's Hall of Fame (`EnterHallOfFame`) still sets Hoenn's FLAG_SYS_GAME_CLEAR.
 
+## Shared flags and each region's game clear
+- `tools/pokemon_world/flag_audit.py` lists every flag/var number that maps of two regions both use. It must report 0. A share that is meant (Kanto badges in both eras, Day Care egg, Union Room, ship tickets, Town Map landmarks, One Island's Pokémon Center scene, engine state such as the cable-club and Safari vars) goes in its allow-list with a reason.
+- Each region has its own game-clear flag: Hoenn `FLAG_SYS_GAME_CLEAR`, Sinnoh `FLAG_SN_GAME_CLEAR`, Johto (and HnS's Kanto) `FLAG_HNS_SYS_GAME_CLEAR`, FireRed's Kanto `FLAG_KT_SYS_GAME_CLEAR`, Galar `FLAG_SWSH_082C`. `PW_GetGameClearFlag()` returns the one for where the player is. `GameClear` and `EnterHallOfFame` set it (Kanto also gets `FLAG_KT_IS_CHAMPION`). Before this, every Hall of Fame set Hoenn's.
+- `PW_IsAnyGameClear()` (also a special) is what the PC's Hall of Fame option checks.
+- Old saves: a Johto champion (`FLAG_HNS_IS_CHAMPION`) gets `FLAG_HNS_SYS_GAME_CLEAR` once on load (`gPwExtraSave.conversions`). Others can't be told apart, so Hoenn's flag stays as it was.
+- Debug menu → Utilities → "This region game clear on/off".
+
 ## World Travel (between the regions; src/world_travel.c, src/world_travel_scenes.c)
 
 - **Ships go through One Island.** Each harbour's sailor first asks "sail to One Island?" and plays its own

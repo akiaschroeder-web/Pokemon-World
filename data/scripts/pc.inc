@@ -79,7 +79,8 @@ EventScript_AccessPurifyChamber::
 	end
 
 EventScript_AccessHallOfFame::
-	goto_if_unset FLAG_SYS_GAME_CLEAR, EventScript_TurnOffPC
+	specialvar VAR_RESULT, PW_IsAnyGameClear   @ Pokémon World: any region's Hall of Fame
+	goto_if_eq VAR_RESULT, FALSE, EventScript_TurnOffPC
 	playse SE_PC_LOGIN
 	special AccessHallOfFamePC
 	goto EventScript_AccessPC

@@ -9,6 +9,7 @@
 #include "constants/field_move.h"
 #include "constants/flags.h"
 #include "string_util.h"
+#include "regions.h"
 #include "field_player_avatar.h"
 #include "list_menu.h"
 #include "malloc.h"
@@ -142,6 +143,30 @@ static u32 GetChoice(u16 var, u8 pending)
 {
     u32 value = VarGet(var);
     return value != 0 ? value : pending;
+}
+
+// Each region's Hall of Fame sets its own game-clear flag (they had all set Hoenn's, and their own were never set)
+u16 PW_GetGameClearFlag(void)
+{
+    switch (GetCurrentRegion())
+    {
+    case REGION_SINNOH:
+        return FLAG_SN_GAME_CLEAR;
+    case REGION_GALAR:
+        return FLAG_SWSH_082C;              // FireRed's FLAG_SYS_GAME_CLEAR in SwSh Ultimate Plus's scripts
+    case REGION_JOHTO:
+        return FLAG_HNS_SYS_GAME_CLEAR;
+    case REGION_KANTO:                      // Mt. Silver (Heart & Soul's) is Johto's story; FireRed's League is Kanto's
+        return IsHnsMapGroup(gSaveBlock1Ptr->location.mapGroup) ? FLAG_HNS_SYS_GAME_CLEAR : FLAG_KT_SYS_GAME_CLEAR;
+    default:
+        return FLAG_SYS_GAME_CLEAR;
+    }
+}
+
+bool8 PW_IsAnyGameClear(void)
+{
+    return FlagGet(FLAG_SYS_GAME_CLEAR) || FlagGet(FLAG_SN_GAME_CLEAR) || FlagGet(FLAG_HNS_SYS_GAME_CLEAR)
+        || FlagGet(FLAG_KT_SYS_GAME_CLEAR) || FlagGet(FLAG_SWSH_082C);
 }
 
 enum Region PW_GetStartRegion(void)
