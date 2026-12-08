@@ -152,6 +152,7 @@ DIRECTIVES = [
     (J, 'KOGA', E4, 'all', [('ACE', 'Z', 'ITEM_POISONIUM_Z')]),
     (None, 'GIOVANNI', None, 'all', [('NIDOKING', 'DYNAMAX', None), ('KANGASKHAN', 'MEGA', 'FIRST')]),
     (J, 'PROTON', ADMIN, 'all', [('WEEZING', 'Z', 'ITEM_POISONIUM_Z')]),
+    (J, 'PETREL', ADMIN, 'all', [('MAGCARGO', 'DYNAMAX', None)]),
     (J, 'ARIANA', ADMIN, 'all', [(None, 'NONE', None)]),
     (H, 'SHELLY', ADMIN, 'all', [(None, 'NONE', None)]),
     (H, 'PHOEBE', E4, 'all', [('SABLEYE', 'MEGA', 'FIRST')]),
