@@ -115,9 +115,10 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CheckVisitor::
 LittlerootTown_ProfessorBirchsLab_EventScript_VisitorScene::
 	lockall
 	setvar VAR_TEMP_E, 0
+	call PW_EventScript_VisitorAlignPlayer
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, PW_Movement_ProfWalkDown6
 	waitmovement 0
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_VisitorGreeting, MSGBOX_DEFAULT

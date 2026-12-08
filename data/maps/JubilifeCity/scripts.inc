@@ -548,10 +548,12 @@ JubilifeCity_EventScript_PresidentScene::
 	releaseall
 	end
 
+@ Pokémon World: the campaign checks Sinnoh's own Pokétch flag, not the system's PokéNav flag (a Hoenn
+@ PokéNav or Johto Pokégear would end it before it began); a visitor can still collect the coupons
 JubilifeCity_EventScript_President::
 	lock
 	faceplayer
-	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_PresidentAfter
+	goto_if_set FLAG_SN_RECEIVED_POKENAV, JubilifeCity_EventScript_PresidentAfter
 	checkitem ITEM_COUPON_1
 	goto_if_eq VAR_RESULT, FALSE, JubilifeCity_EventScript_PresidentNoCoupons
 	checkitem ITEM_COUPON_2
@@ -606,7 +608,7 @@ JubilifeCity_EventScript_Clown1::
 	faceplayer
 	checkitem ITEM_COUPON_1
 	goto_if_eq VAR_RESULT, TRUE, JubilifeCity_EventScript_ClownDone
-	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_ClownDone
+	goto_if_set FLAG_SN_RECEIVED_POKENAV, JubilifeCity_EventScript_ClownDone
 	msgbox JubilifeCity_Text_ClownQuiz1, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, JubilifeCity_EventScript_ClownWrong
 	msgbox JubilifeCity_Text_ClownRight, MSGBOX_DEFAULT
@@ -618,7 +620,7 @@ JubilifeCity_EventScript_Clown2::
 	faceplayer
 	checkitem ITEM_COUPON_2
 	goto_if_eq VAR_RESULT, TRUE, JubilifeCity_EventScript_ClownDone
-	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_ClownDone
+	goto_if_set FLAG_SN_RECEIVED_POKENAV, JubilifeCity_EventScript_ClownDone
 	msgbox JubilifeCity_Text_ClownQuiz2, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, JubilifeCity_EventScript_ClownWrong
 	msgbox JubilifeCity_Text_ClownRight, MSGBOX_DEFAULT
@@ -630,7 +632,7 @@ JubilifeCity_EventScript_Clown3::
 	faceplayer
 	checkitem ITEM_COUPON_3
 	goto_if_eq VAR_RESULT, TRUE, JubilifeCity_EventScript_ClownDone
-	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_ClownDone
+	goto_if_set FLAG_SN_RECEIVED_POKENAV, JubilifeCity_EventScript_ClownDone
 	msgbox JubilifeCity_Text_ClownQuiz3, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, JubilifeCity_EventScript_ClownWrong
 	msgbox JubilifeCity_Text_ClownRight, MSGBOX_DEFAULT

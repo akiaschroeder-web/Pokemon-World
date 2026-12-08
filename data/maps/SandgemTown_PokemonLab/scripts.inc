@@ -17,9 +17,10 @@ SandgemLab_EventScript_CheckVisitor::
 SandgemLab_EventScript_VisitorScene::
 	lockall
 	setvar VAR_TEMP_E, 0
+	call PW_EventScript_VisitorAlignPlayer
 	applymovement LOCALID_SANDGEM_LAB_ROWAN, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_SANDGEM_LAB_ROWAN, PW_Movement_ProfWalkDown7
 	waitmovement 0
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
 	msgbox SandgemLab_Text_VisitorGreeting, MSGBOX_DEFAULT

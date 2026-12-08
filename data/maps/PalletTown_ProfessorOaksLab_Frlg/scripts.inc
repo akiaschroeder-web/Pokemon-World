@@ -31,9 +31,10 @@ PalletTown_ProfessorOaksLab_EventScript_VisitorScene::
 	lockall
 	setvar VAR_TEMP_E, 0
 	textcolor NPC_TEXT_COLOR_MALE
+	call PW_EventScript_VisitorAlignPlayer
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PW_Movement_ProfWalkDown7
 	waitmovement 0
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
 	msgbox PalletTown_ProfessorOaksLab_Text_VisitorGreeting, MSGBOX_DEFAULT

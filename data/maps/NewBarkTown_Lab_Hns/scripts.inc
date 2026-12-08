@@ -21,9 +21,10 @@ NewBarkTown_Lab_Hns_EventScript_CheckVisitor::
 NewBarkTown_Lab_Hns_EventScript_VisitorScene::
 	lockall
 	setvar VAR_TEMP_E, 0
+	call PW_EventScript_VisitorAlignPlayer
 	applymovement LOCALID_HNS_ELM, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_HNS_ELM, PW_Movement_ProfWalkDown7
 	waitmovement 0
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
 	msgbox NewBarkTown_Lab_Hns_Text_VisitorGreeting, MSGBOX_DEFAULT

@@ -2,6 +2,45 @@
 @ meets its professor in the lab and gets one of the region's starters (the "Region Entry Story Map"
 @ doc, Q2). Each lab's own script shows the professor's greeting, then calls this.
 
+@ The player steps onto the lab's middle column (x 6), facing up, so the professor can walk down to them
+PW_EventScript_VisitorAlignPlayer::
+	getplayerxy VAR_0x8008, VAR_0x8009
+	call_if_eq VAR_0x8008, 5, PW_EventScript_VisitorStepRight
+	call_if_eq VAR_0x8008, 7, PW_EventScript_VisitorStepLeft
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+PW_EventScript_VisitorStepRight::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+	waitmovement 0
+	return
+
+PW_EventScript_VisitorStepLeft::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
+	waitmovement 0
+	return
+
+PW_Movement_ProfWalkDown6:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+PW_Movement_ProfWalkDown7:
+	walk_down
+PW_Movement_ProfWalkDown6b:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
 @ Offers the starter bag, gives the choice, and lets the player nickname it.
 PW_EventScript_VisitorStarter::
 	special ChooseStarter
