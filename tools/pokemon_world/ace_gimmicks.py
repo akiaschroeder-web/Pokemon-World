@@ -128,6 +128,63 @@ def role(t):
     return None
 
 
+# Per-trainer assignments (the user's list): (region, 'FRLG'/'HNS' for that game's file, or None, NAME, roles or None, scope, [(target, mechanic, value)])
+#   scope: 'all' battles, or 'final' (the battles marked final)
+#   target: a species (its strongest Pokémon of that species, any form), or 'ACE'
+#   mechanic: MEGA (value 'FIRST'/'SECOND'), Z (value: a Z-Crystal, or None for its own type's Z-Crystal;
+#   it's taught a move of that type if it has none), DYNAMAX (plain), GMAX, TERA (value: a type, or None for its own first type),
+#   NONE (no mechanics in these battles at all)
+K, J, H, S, U, G = 'REGION_KANTO', 'REGION_JOHTO', 'REGION_HOENN', 'REGION_SINNOH', 'REGION_UNOVA', 'REGION_GALAR'
+GYM, E4, CHAMP, BOSS, ADMIN, RIVAL = ('Gym',), ('EliteFour',), ('Champion',), ('Boss',), ('Admin',), ('Rival',)
+DIRECTIVES = [
+    ('FRLG', 'KOGA', GYM, 'all', [('ACE', 'Z', 'ITEM_POISONIUM_Z')]),
+    ('FRLG', 'BLAINE', GYM, 'all', [('ACE', 'Z', 'ITEM_FIRIUM_Z')]),
+    ('HNS', 'BROCK', GYM, 'all', [('ACE', 'TERA', 'TYPE_STEEL')]),         # later Kanto's Brock (no Steelix on his team)
+    (K, 'JANINE', GYM, 'all', [('ACE', 'TERA', 'TYPE_DARK')]),
+    (K, 'ERIKA', GYM, 'all', [('VICTREEBEL', 'MEGA', 'FIRST')]),
+    (K, 'BLUE', GYM, 'all', [('PIDGEOT', 'MEGA', 'FIRST'), ('EXEGGUTOR', 'Z', None), ('ARCANINE', 'DYNAMAX', None), ('RHYPERIOR', 'TERA', None)]),
+    (K, 'TERRY', CHAMP, 'all', [('EXEGGUTOR', 'Z', None), ('ARCANINE', 'DYNAMAX', None), ('RHYDON', 'TERA', None)]),   # FireRed's Blue
+    (J, 'FALKNER', GYM, 'all', [('PIDGEOT', 'MEGA', 'FIRST')]),
+    (J, 'BUGSY', GYM, 'all', [('SCIZOR', 'MEGA', 'FIRST')]),
+    (J, 'WHITNEY', GYM, 'all', [('MILTANK', 'DYNAMAX', None)]),
+    (J, 'CHUCK', GYM, 'all', [('POLIWRATH', 'DYNAMAX', None)]),
+    (J, 'CLAIR', GYM, 'all', [('KINGDRA', 'TERA', 'TYPE_DRAGON')]),
+    (J, 'KOGA', E4, 'all', [('ACE', 'Z', 'ITEM_POISONIUM_Z')]),
+    (None, 'GIOVANNI', None, 'all', [('NIDOKING', 'DYNAMAX', None), ('KANGASKHAN', 'MEGA', 'FIRST')]),
+    (J, 'PROTON', ADMIN, 'all', [('WEEZING', 'Z', 'ITEM_POISONIUM_Z')]),
+    (J, 'ARIANA', ADMIN, 'all', [(None, 'NONE', None)]),
+    (H, 'SHELLY', ADMIN, 'all', [(None, 'NONE', None)]),
+    (H, 'PHOEBE', E4, 'all', [('SABLEYE', 'MEGA', 'FIRST')]),
+    (H, 'GLACIA', E4, 'all', [('GLALIE', 'MEGA', 'FIRST')]),
+    (H, 'WALLACE', CHAMP, 'all', [('MILOTIC', 'TERA', 'TYPE_DRAGON'), ('GYARADOS', 'MEGA', 'FIRST'), ('WHISCASH', 'DYNAMAX', None)]),
+    (S, 'GARDENIA', GYM, 'all', [('ROSERADE', 'TERA', 'TYPE_POISON')]),
+    (S, 'WAKE', GYM, 'all', [('LUDICOLO', 'DYNAMAX', None)]),
+    (S, 'VOLKNER', GYM, 'all', [('RAICHU', 'MEGA', 'SECOND'), ('ELECTIVIRE', 'DYNAMAX', None)]),
+    (S, 'BARRY', RIVAL, 'all', [('ACE', 'Z', None)]),
+    (S, 'BARRY', RIVAL, 'final', [('STARAPTOR', 'MEGA', 'FIRST'), ('SNORLAX', 'GMAX', None)]),
+    (S, 'CYRUS', BOSS, 'all', [('HONCHKROW', 'TERA', 'TYPE_DARK'), ('HOUNDOOM', 'MEGA', 'FIRST')]),
+    (S, 'MARS', ADMIN, 'all', [('PURUGLY', 'TERA', 'TYPE_NORMAL')]),
+    (S, 'SATURN', ADMIN, 'all', [('TOXICROAK', 'Z', 'ITEM_FIGHTINIUM_Z')]),
+    (S, 'JUPITER', ADMIN, 'all', [('SKUNTANK', 'DYNAMAX', None)]),
+    (U, 'CHILI', GYM, 'all', [('ACE', 'TERA', 'TYPE_WATER')]),     # Pansear: weak to Water
+    (U, 'CILAN', GYM, 'all', [('ACE', 'TERA', 'TYPE_FIRE')]),      # Pansage: weak to Fire
+    (U, 'CRESS', GYM, 'all', [('ACE', 'TERA', 'TYPE_GRASS')]),     # Panpour: weak to Grass
+    (U, 'LENORA', GYM, 'all', [('ACE', 'Z', 'ITEM_NORMALIUM_Z')]),
+    (U, 'BURGH', GYM, 'all', [('ACE', 'Z', 'ITEM_BUGINIUM_Z')]),
+    (U, 'ELESA', GYM, 'all', [('ACE', 'DYNAMAX', None)]),
+    (U, 'SKYLA', GYM, 'all', [('ACE', 'TERA', 'TYPE_FLYING')]),
+    (U, 'BRYCEN', GYM, 'all', [('ACE', 'DYNAMAX', None)]),
+    (U, 'IRIS', GYM, 'all', [('ACE', 'DYNAMAX', None)]),
+    (U, 'DRAYDEN', GYM, 'all', [('ACE', 'DYNAMAX', None)]),
+    (U, 'MARSHAL', E4, 'all', [('ACE', 'Z', 'ITEM_FIGHTINIUM_Z')]),
+    (U, 'ALDER', CHAMP, 'all', [('VANILLUXE', 'TERA', 'TYPE_STEEL'), ('ESCAVALIER', 'DYNAMAX', None), ('VOLCARONA', 'Z', 'ITEM_BUGINIUM_Z')]),
+    (U, 'N', BOSS, 'final', [('ZEKROM', 'Z', 'ITEM_ELECTRIUM_Z'), ('RESHIRAM', 'Z', 'ITEM_FIRIUM_Z'), ('ZOROARK', 'TERA', 'TYPE_DARK'), ('KLINKLANG', 'DYNAMAX', None)]),
+    (U, 'GHETSIS', BOSS, 'all', [('HYDREIGON', 'DYNAMAX', None), ('EELEKTROSS', 'MEGA', 'FIRST'), ('COFAGRIGUS', 'TERA', 'TYPE_GHOST'), ('SEISMITOAD', 'Z', 'ITEM_WATERIUM_Z')]),
+    (G, 'PIERS', GYM, 'all', [(None, 'NONE', None)]),
+    (G, 'KLARA', None, 'all', [('SLOWBRO', 'DYNAMAX', None)]),
+    (G, 'AVERY', None, 'all', [('SLOWBRO', 'DYNAMAX', None), ('SLOWKING', 'DYNAMAX', None)]),
+]
+
 # which form a Pokémon with several takes, per trainer: (species, choice)
 CHOICES = {
     ('REGION_GALAR', 'LEON'): ('SPECIES_CHARIZARD', 'PW_CHOICE_GMAX'),
@@ -157,7 +214,7 @@ def main():
         if t['role'] in ('Rival', 'Boss'):
             best[(t['region'], t['name'].upper())] = max(best[(t['region'], t['name'].upper())], t['ace'])
 
-    rows = []
+    rows, directives = [], []
     for t in trainers:
         key = (t['region'], t['name'].upper())
         final = t['role'] in ('EliteFour', 'Champion') or (t['role'] in ('Rival', 'Boss') and key not in champs and t['ace'] == best[key])
@@ -165,11 +222,34 @@ def main():
         flags = ['PW_ACE_FINAL'] if final else []
         if t['role'] == 'Champion':
             flags.append('PW_ACE_CHAMPION')   # every mechanic, unique to its Pokémon or not
+        if t['role'] == 'Gym':
+            flags.append('PW_ACE_GYM')
         if t['region'] == 'REGION_GALAR' and t['name'].upper() not in GALAR_GUESTS:
             flags.append('PW_ACE_PREFER_GMAX')
         if t['role'] in ('Admin', 'Boss'):
             flags.append('PW_ACE_SCALE')     # raised for a visitor, like the rivals
         rows.append((t['id'], t['region'], ' | '.join(flags) or '0', sp, ch, t['name'], t['role']))
+        for reg, name, roles, scope, items in DIRECTIVES:
+            files = {'FRLG': 'trainers_frlg.party', 'HNS': 'trainers_hns.party'}
+            if name != t['name'].upper() or (roles and t['role'] not in roles):
+                continue
+            if reg in files and t['file'] != files[reg]:
+                continue
+            if reg and reg not in files and reg != t['region']:
+                continue
+            if scope == 'final' and not final:
+                continue
+            for target, mech, value in items:
+                sp = 'SPECIES_NONE' if target in (None, 'ACE') else 'SPECIES_' + target
+                if mech == 'MEGA':
+                    val, item = ('PW_CHOICE_MEGA_SECOND' if value == 'SECOND' else 'PW_CHOICE_MEGA_FIRST'), 'ITEM_NONE'
+                elif mech == 'Z':
+                    val, item = '0', (value or 'ITEM_NONE')
+                elif mech == 'TERA':
+                    val, item = (value or 'TYPE_NONE'), 'ITEM_NONE'
+                else:
+                    val, item = '0', 'ITEM_NONE'
+                directives.append((t['id'], sp, 'PW_DIR_' + mech, val, item, t['name']))
 
     # Gym Leaders with more than one team: the first (lowest ace) and its rematches
     gyms = defaultdict(list)
@@ -191,12 +271,17 @@ def main():
         for tid, reg, flags, sp, ch, name, r in rows:
             f.write(f'    {{{tid}, {reg}, {flags}, {sp}, {ch}}}, // {name} ({r})\n')
         f.write('};\n\n')
+        f.write('// per-trainer assignments: {battle, species (SPECIES_NONE: the ace), mechanic, choice or Tera Type, Z-Crystal}\n')
+        f.write('static const struct PwAceDirective sAceDirectives[] =\n{\n')
+        for tid, sp, mech, val, item, name in directives:
+            f.write(f'    {{{tid}, {sp}, {mech}, {val}, {item}}}, // {name}\n')
+        f.write('};\n\n')
         f.write('// a Gym Leader\'s first team, and the rematch teams a player from another region meets instead\n')
         f.write('static const struct PwVisitorGymTeam sVisitorGymTeams[] =\n{\n')
         for first, reg, rem, name in gymRows:
             f.write(f'    {{{first}, {reg}, {{{", ".join(rem)}}}}}, // {name.title()}\n')
         f.write('};\n')
-    print(len(rows), 'battles,', sum('FINAL' in r[2] for r in rows), 'final,', sum('SCALE' in r[2] for r in rows), 'scaled villain battles,', len(gymRows), 'gym leaders with rematches')
+    print(len(directives), 'assignments;', len(rows), 'battles,', sum('FINAL' in r[2] for r in rows), 'final,', sum('SCALE' in r[2] for r in rows), 'scaled villain battles,', len(gymRows), 'gym leaders with rematches')
 
 
 if __name__ == '__main__':
