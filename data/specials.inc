@@ -766,3 +766,5 @@ gSpecials::
 	def_special WorldTravel_SkipsSSAnne
 	def_special PW_IsAnyGameClear
 	def_special PW_IsVisitorHere
+	def_special PW_VisitorStarterSceneReady
+	def_special PW_AfterVisitorStarter

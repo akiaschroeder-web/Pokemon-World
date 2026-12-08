@@ -65,6 +65,9 @@ u16 PW_GetVisitorFlag(enum Region region);   // FLAG_PW_VISITOR_*, 0 for regions
 bool32 PW_IsVisitor(enum Region region);
 bool8 PW_IsVisitorHere(void);                // specialvar: a visitor to the region the player is in
 void PW_UpdateVisitor(void);                 // on every map load: sets the flag on the first visit
+void PW_StoreStarterChoice(u16 choice);      // the starter bag's choice, into the region's own starter var
+bool8 PW_VisitorStarterSceneReady(void);     // specialvar: the professor's visitor scene is due here
+void PW_AfterVisitorStarter(void);           // special: after the visitor scene's ChooseStarter
 enum PwDesign PW_GetPlayerDesign(void);
 enum PwDesign PW_GetRivalDesign(void);
 

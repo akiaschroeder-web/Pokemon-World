@@ -1089,10 +1089,10 @@ static void CB2_GiveStarter(void)
 {
     u16 starterMon;
 
-    // Pokémon World: Sinnoh's starter is kept apart from Hoenn's (the rivals' teams follow them)
-    *GetVarPointer(GetCurrentRegion() == REGION_SINNOH ? VAR_SN_STARTER_MON : VAR_STARTER_MON) = gSpecialVar_Result;
+    // Pokémon World: each region keeps its own starter (the rivals' teams follow it; src/pw_visitor.c)
+    PW_StoreStarterChoice(gSpecialVar_Result);
     starterMon = GetStarterPokemon(gSpecialVar_Result);
-    ScriptGiveMon(starterMon, 5, ITEM_NONE);
+    gSpecialVar_0x8005 = ScriptGiveMon(starterMon, 5, ITEM_NONE);   // Pokémon World: to the party, or the PC (a visitor's full team)
     ResetTasks();
     // Proyecto Sinnoh: como en Platino, no hay combate tras elegir el inicial.
     if (FALSE)

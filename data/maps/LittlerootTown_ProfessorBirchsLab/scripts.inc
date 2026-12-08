@@ -22,6 +22,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 LittlerootTown_ProfessorBirchsLab_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
+	call LittlerootTown_ProfessorBirchsLab_EventScript_CheckVisitor   @ Pokémon World
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
@@ -96,11 +97,36 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnFrame:
+	map_script_2 VAR_TEMP_E, 1, LittlerootTown_ProfessorBirchsLab_EventScript_VisitorScene   @ Pokémon World
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_ChooseJohtoStarter
 	.2byte 0
+
+@ Pokémon World: a visitor (arrived mid-story) meets Birch here and gets a starter (data/scripts/pw_visitor.inc)
+LittlerootTown_ProfessorBirchsLab_EventScript_CheckVisitor::
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	setvar VAR_TEMP_E, 1
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_VisitorScene::
+	lockall
+	setvar VAR_TEMP_E, 0
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	closemessage
+	call PW_EventScript_VisitorStarter
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_VisitorFarewell, MSGBOX_DEFAULT
+	setvar VAR_BIRCH_LAB_STATE, 5
+	releaseall
+	end
 
 @ The starter is technically given prior to this on Route 101 by special ChooseStarter
 @ This is just where the game tells you its yours and lets you nickname it
@@ -992,3 +1018,26 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_VisitorGreeting:
+	.string "PROF. BIRCH: Oh! Hello there!\n"
+	.string "You must be the TRAINER from {STR_VAR_1}!\p"
+	.string "I'm BIRCH. People around here call me\n"
+	.string "the POKéMON PROFESSOR.\p"
+	.string "I spend most of my time out in the\n"
+	.string "field, so you're lucky to catch me in!\p"
+	.string "Every TRAINER who sets out from\n"
+	.string "LITTLEROOT gets a POKéMON from me.\p"
+	.string "You didn't start your journey here,\n"
+	.string "but I don't see why that should stop\l"
+	.string "you from having one too!\p"
+	.string "Go on, pick any one you like from\n"
+	.string "my bag!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_VisitorFarewell:
+	.string "PROF. BIRCH: Ha ha! That POKéMON's\n"
+	.string "in good hands, I can tell.\p"
+	.string "HOENN is full of POKéMON you won't\n"
+	.string "have seen back home.\p"
+	.string "Get out there and meet as many of\n"
+	.string "them as you can!$"

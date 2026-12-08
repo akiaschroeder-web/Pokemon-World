@@ -7,8 +7,12 @@
 
 #include "global.h"
 #include "event_data.h"
+#include "pokemon.h"
 #include "pokemon_world.h"
 #include "regions.h"
+#include "starter_choose.h"
+#include "string_util.h"
+#include "strings.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
 
@@ -20,6 +24,26 @@ static const u16 sVisitorFlags[] =
     [REGION_SINNOH] = FLAG_PW_VISITOR_SINNOH,
     [REGION_UNOVA]  = FLAG_PW_VISITOR_UNOVA,
     [REGION_GALAR]  = FLAG_PW_VISITOR_GALAR,
+};
+
+static const u16 sVisitorStarterFlags[] =
+{
+    [REGION_KANTO]  = FLAG_PW_VISITOR_STARTER_KANTO,
+    [REGION_JOHTO]  = FLAG_PW_VISITOR_STARTER_JOHTO,
+    [REGION_HOENN]  = FLAG_PW_VISITOR_STARTER_HOENN,
+    [REGION_SINNOH] = FLAG_PW_VISITOR_STARTER_SINNOH,
+    [REGION_UNOVA]  = FLAG_PW_VISITOR_STARTER_UNOVA,
+    [REGION_GALAR]  = FLAG_PW_VISITOR_STARTER_GALAR,
+};
+
+static const u8 *const sRegionNames[] =
+{
+    [REGION_KANTO]  = COMPOUND_STRING("KANTO"),
+    [REGION_JOHTO]  = COMPOUND_STRING("JOHTO"),
+    [REGION_HOENN]  = COMPOUND_STRING("HOENN"),
+    [REGION_SINNOH] = COMPOUND_STRING("SINNOH"),
+    [REGION_UNOVA]  = COMPOUND_STRING("UNOVA"),
+    [REGION_GALAR]  = COMPOUND_STRING("GALAR"),
 };
 
 // Sinnoh's story counter (VAR_SINNOH_STORY) for a visitor: the Eterna Galactic building is done (28).
@@ -97,4 +121,62 @@ void PW_UpdateVisitor(void)
         return;
     FlagSet(flag);
     CountEarlyGatesAsDone(region);
+}
+
+// The starter bag (ChooseStarter, CB2_GiveStarter) offers grass, fire, water: 0, 1, 2. Each region keeps
+// the choice in its own var, numbered the way its own scripts number it, so its rival's team follows it.
+static u16 sLastStarterChoice;
+
+void PW_StoreStarterChoice(u16 choice)
+{
+    static const u8 sKantoOrder[] = {0, 2, 1};  // FireRed: 0 Bulbasaur, 1 Squirtle, 2 Charmander
+
+    if (choice > 2)
+        choice = 0;
+    sLastStarterChoice = choice;
+    switch (GetCurrentRegion())
+    {
+    case REGION_SINNOH:
+        VarSet(VAR_SN_STARTER_MON, choice);
+        break;
+    case REGION_KANTO:
+        VarSet(VAR_KT_STARTER_MON, sKantoOrder[choice]);
+        break;
+    case REGION_JOHTO:  // Heart & Soul: 0 Chikorita, 1 Cyndaquil, 2 Totodile
+        VarSet(VAR_HNS_STARTER_MON, choice);
+        FlagSet(FLAG_JOHTO_GOT_STARTER);
+        break;
+    default:
+        VarSet(VAR_STARTER_MON, choice);
+        break;
+    }
+}
+
+// specialvar: should the professor's visitor scene play here? A visitor to this region who hasn't had
+// a starter from its professor yet. Also buffers the player's home region in STR_VAR_1.
+bool8 PW_VisitorStarterSceneReady(void)
+{
+    enum Region region = GetCurrentRegion();
+    enum Region home = PW_GetStartRegion();
+
+    if (home < ARRAY_COUNT(sRegionNames) && sRegionNames[home] != NULL)
+        StringCopy(gStringVar1, sRegionNames[home]);
+    else
+        StringCopy(gStringVar1, COMPOUND_STRING("far away"));
+    if (!PW_IsVisitor(region) || region >= ARRAY_COUNT(sVisitorStarterFlags))
+        return FALSE;
+    return !FlagGet(sVisitorStarterFlags[region]);
+}
+
+// special, after ChooseStarter in the visitor scene: marks the starter as given; STR_VAR_1 = its species,
+// VAR_RESULT = MON_GIVEN_TO_PARTY or _PC, VAR_0x8004 = its party slot (for the nickname)
+void PW_AfterVisitorStarter(void)
+{
+    enum Region region = GetCurrentRegion();
+
+    if (region < ARRAY_COUNT(sVisitorStarterFlags) && sVisitorStarterFlags[region] != 0)
+        FlagSet(sVisitorStarterFlags[region]);
+    gSpecialVar_Result = gSpecialVar_0x8005;
+    gSpecialVar_0x8004 = CalculatePlayerPartyCount() - 1;
+    StringCopy(gStringVar1, GetSpeciesName(GetStarterPokemon(sLastStarterChoice)));
 }

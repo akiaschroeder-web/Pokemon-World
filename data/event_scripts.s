@@ -1043,6 +1043,7 @@ gStdScripts_End::
 	.include "data/text/day_care_frlg.inc"
 	.include "data/scripts/seagallop.inc"
 	.include "data/scripts/world_travel.inc"
+	.include "data/scripts/pw_visitor.inc"
 	.include "data/scripts/static_pokemon.inc"
 	.include "data/scripts/aide.inc"
 	.include "data/scripts/pokemon_mansion.inc"

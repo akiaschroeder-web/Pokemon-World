@@ -1729,6 +1729,13 @@
 #define FLAG_PW_VISITOR_SINNOH                            (PW_FLAGS_START + 0x53)
 #define FLAG_PW_VISITOR_UNOVA                             (PW_FLAGS_START + 0x54)
 #define FLAG_PW_VISITOR_GALAR                             (PW_FLAGS_START + 0x55)
+// A visitor's starter, from the professor's lab (PW_EventScript_VisitorStarter)
+#define FLAG_PW_VISITOR_STARTER_KANTO                     (PW_FLAGS_START + 0x56)
+#define FLAG_PW_VISITOR_STARTER_JOHTO                     (PW_FLAGS_START + 0x57)
+#define FLAG_PW_VISITOR_STARTER_HOENN                     (PW_FLAGS_START + 0x58)
+#define FLAG_PW_VISITOR_STARTER_SINNOH                    (PW_FLAGS_START + 0x59)
+#define FLAG_PW_VISITOR_STARTER_UNOVA                     (PW_FLAGS_START + 0x5A)
+#define FLAG_PW_VISITOR_STARTER_GALAR                     (PW_FLAGS_START + 0x5B)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

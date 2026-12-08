@@ -130,6 +130,11 @@ static const u16 sStarterMonSinnoh[STARTER_MON_COUNT] =
     SPECIES_PIPLUP,
 };
 
+// Pokémon World: a visitor's starter (src/pw_visitor.c) comes from this bag too, in every region: grass, fire, water
+static const u16 sStarterMonKanto[STARTER_MON_COUNT] = {SPECIES_BULBASAUR, SPECIES_CHARMANDER, SPECIES_SQUIRTLE};
+static const u16 sStarterMonJohto[STARTER_MON_COUNT] = {SPECIES_CHIKORITA, SPECIES_CYNDAQUIL, SPECIES_TOTODILE};
+static const u16 sStarterMonGalar[STARTER_MON_COUNT] = {SPECIES_GROOKEY, SPECIES_SCORBUNNY, SPECIES_SOBBLE};
+
 // Pokémon World: Unova's, in the order Pokémon Black's gift box returns them (src/bw_script.c)
 static const u16 sStarterMonUnova[STARTER_MON_COUNT] =
 {
@@ -372,6 +377,12 @@ u16 GetStarterPokemon(u16 chosenStarterId)
         return sStarterMonSinnoh[chosenStarterId];
     if (GetCurrentRegion() == REGION_UNOVA)
         return sStarterMonUnova[chosenStarterId];
+    if (GetCurrentRegion() == REGION_KANTO)
+        return sStarterMonKanto[chosenStarterId];
+    if (GetCurrentRegion() == REGION_JOHTO)
+        return sStarterMonJohto[chosenStarterId];
+    if (GetCurrentRegion() == REGION_GALAR)
+        return sStarterMonGalar[chosenStarterId];
     return sStarterMon[chosenStarterId];
 }
 

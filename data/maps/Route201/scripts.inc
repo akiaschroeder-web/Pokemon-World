@@ -126,6 +126,7 @@ Route201_EventScript_PtBrief_N:
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
 	special ChooseStarter
+	waitstate   @ Pokémon World: until the bag closes (Barry's pick below reads the choice)
 	setflag FLAG_SYS_POKEMON_GET
 	setvar VAR_SINNOH_HAS_POKEMON, 1
 	switch VAR_SN_STARTER_MON
