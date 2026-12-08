@@ -8,6 +8,7 @@
 // region fights the original teams.
 
 #include "global.h"
+#include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
 #include "pokemon.h"
@@ -17,11 +18,12 @@
 
 #include "data/pw_rival_trainers.h"
 
-static enum Region GetRivalRegion(u16 trainerId)
+// The battle's trainer: by its id when the caller knew it, else by its entry in the trainer tables
+static enum Region GetRivalRegion(u16 trainerId, const struct Trainer *trainer)
 {
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sRivalTrainers); i++)
-        if (sRivalTrainers[i].trainer == trainerId)
+        if (sRivalTrainers[i].trainer == trainerId || GetTrainerStructFromId(sRivalTrainers[i].trainer) == trainer)
             return sRivalTrainers[i].region;
     return REGION_NONE;
 }
@@ -68,7 +70,7 @@ static void RaiseMon(struct Pokemon *mon, u32 level, bool32 setMoves)
 
 void PW_ScaleRivalParty(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer, const u32 *monIndices)
 {
-    enum Region region = GetRivalRegion(trainerId);
+    enum Region region = GetRivalRegion(trainerId, trainer);
     u32 i, ace = 0, target, delta;
 
     if (region == REGION_NONE || !PW_IsVisitor(region))
