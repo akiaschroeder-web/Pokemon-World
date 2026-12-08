@@ -6,6 +6,7 @@
 // Decisions: the "Region Entry Story Map" doc (Q1 visitors, Q3 early gates).
 
 #include "global.h"
+#include "bw_script.h"
 #include "event_data.h"
 #include "event_scripts.h"
 #include "script.h"
@@ -109,9 +110,13 @@ static void CountEarlyGatesAsDone(enum Region region)
         VarSet(VAR_SINNOH_HAS_POKEMON, 1);
         RaiseVar(VAR_SINNOH_STORY, SINNOH_VISITOR_STORY);
         break;
+    case REGION_UNOVA:
+        // Black's opening in Nuvema (house, Bianca's house, Juniper's lab, her Route 1 lesson) is
+        // past; the rest of Unova's towns keep their own scenes, each waiting on its own value
+        BwScript_SkipUnovaOpening();
+        break;
     default:
-        // Johto, Unova and Galar have no early gates a visitor walks into (Unova's own scripts set
-        // Black's new-game flags on the first visit)
+        // Johto and Galar have no early gates a visitor walks into
         break;
     }
 }
@@ -149,6 +154,10 @@ void PW_StoreStarterChoice(u16 choice)
         break;
     case REGION_KANTO:
         VarSet(VAR_KT_STARTER_MON, sKantoOrder[choice]);
+        break;
+    case REGION_UNOVA:  // Black's work value 0x4030 (0 Snivy, 1 Tepig, 2 Oshawott) and its "has a starter" flag
+        VarSet(VAR_UNOVA_START + 0x30, choice);
+        FlagSet(FLAG_UNOVA_START + 0x961);
         break;
     case REGION_JOHTO:  // Heart & Soul: 0 Chikorita, 1 Cyndaquil, 2 Totodile
         VarSet(VAR_HNS_STARTER_MON, choice);

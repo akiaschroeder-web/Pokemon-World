@@ -4994,6 +4994,14 @@ void BwScript_OnEnterMap(void)
                 FlagClear(FLAG_UNOVA_START + 514);
         }
     }
+    BwScript_InitUnovaStory();
+}
+
+// Black's new game, the first time the player is in Unova (also run first by a visitor's arrival,
+// src/pw_visitor.c, which then counts Black's opening as done)
+void BwScript_InitUnovaStory(void)
+{
+    u32 i;
     if (FlagGet(FLAG_UNOVA_INITIALIZED))
         return;
     FlagSet(FLAG_UNOVA_START + BW_START_FLAGS_FIXED_FLAG);
@@ -5003,6 +5011,26 @@ void BwScript_OnEnterMap(void)
         BwVarSet(sBwStartVars[i][0], sBwStartVars[i][1]);
     memset(&gPokemonStoragePtr->unova, 0, sizeof(gPokemonStoragePtr->unova));   // Day Care / trade piece: a new game's
     FlagSet(FLAG_UNOVA_INITIALIZED);
+}
+
+// A visitor's Unova: Black's opening in Nuvema (the player's house, Bianca's house, Juniper's lab and
+// her Route 1 lesson) counted as done, with the flags and work values those scenes leave (traced from
+// Black's scripts: zones 389-392, 396, 317). Juniper stays in her lab for the visitor scene.
+void BwScript_SkipUnovaOpening(void)
+{
+    static const u16 sSet[] = {505, 506, 507, 513, 514, 515, 535, 679, 736, 2402, 2434};
+    static const u16 sClear[] = {501, 512, 2430};
+    static const u16 sVars[][2] = {{0x4081, 2}, {0x4085, 3}, {0x407F, 2}, {0x4080, 5}, {0x4078, 1},
+                                   {0x4079, 1}, {0x407C, 2}, {0x400F, 333}};
+    u32 i;
+    BwScript_InitUnovaStory();
+    for (i = 0; i < ARRAY_COUNT(sSet); i++)
+        FlagSet(FLAG_UNOVA_START + sSet[i]);
+    for (i = 0; i < ARRAY_COUNT(sClear); i++)
+        FlagClear(FLAG_UNOVA_START + sClear[i]);
+    for (i = 0; i < ARRAY_COUNT(sVars); i++)
+        if (BwVarGet(sVars[i][0]) < sVars[i][1])
+            BwVarSet(sVars[i][0], sVars[i][1]);
 }
 
 // ---- piece "Black's rail system": what src/bw_rail.c needs from the interpreter ----------------

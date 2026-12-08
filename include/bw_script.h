@@ -48,4 +48,7 @@ bool32 BwScript_PlayerLiftY(s32 *dy);              // PlayerMoveToYAsync / the d
 void Script_BwTrainerTalk(struct ScriptContext *ctx);
 void Script_BwTrainerEye(struct ScriptContext *ctx);
 
+void BwScript_InitUnovaStory(void);   // Black's new-game flags, once
+void BwScript_SkipUnovaOpening(void);  // a visitor: Black's Nuvema opening counted as done
+
 #endif // GUARD_BW_SCRIPT_H

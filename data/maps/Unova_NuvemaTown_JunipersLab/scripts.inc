@@ -5,10 +5,69 @@ Unova_NuvemaTown_JunipersLab_MapScripts::
 	.byte 0
 
 Unova_NuvemaTown_JunipersLab_OnTransition:
+	call Unova_NuvemaTown_JunipersLab_EventScript_CheckVisitor   @ Pokémon World
 	call Unova_NuvemaTown_JunipersLab_OnLoad_13
 	end
 
+@ Pokémon World (edited by hand after import_bw.py): a visitor (arrived mid-story) meets Juniper here
+@ and gets a starter (data/scripts/pw_visitor.inc). Black's opening is already counted as done
+@ (BwScript_SkipUnovaOpening), which also hides Juniper (Black's flag 505): she's shown for this.
+Unova_NuvemaTown_JunipersLab_EventScript_CheckVisitor::
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	clearflag 0x21F9
+	setvar VAR_TEMP_E, 1
+	return
+
+Unova_NuvemaTown_JunipersLab_EventScript_VisitorScene::
+	lockall
+	setvar VAR_TEMP_E, 0
+	getplayerxy VAR_0x8008, VAR_0x8009
+	call_if_eq VAR_0x8008, 3, PW_EventScript_VisitorStepRight
+	call_if_eq VAR_0x8008, 5, PW_EventScript_VisitorStepLeft
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	applymovement 1, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement 1, Unova_NuvemaTown_JunipersLab_Movement_JuniperWalkDown
+	waitmovement 0
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	msgbox Unova_NuvemaTown_JunipersLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	closemessage
+	call PW_EventScript_VisitorStarter
+	msgbox Unova_NuvemaTown_JunipersLab_Text_VisitorFarewell, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Unova_NuvemaTown_JunipersLab_Movement_JuniperWalkDown:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+Unova_NuvemaTown_JunipersLab_Text_VisitorGreeting:
+	.string "JUNIPER: Oh! Hi there! You must be the\n"
+	.string "TRAINER who came all the way from\l"
+	.string "{STR_VAR_1}!\p"
+	.string "I'm PROFESSOR JUNIPER. I research where\n"
+	.string "POKéMON come from.\p"
+	.string "Here in UNOVA, new TRAINERS get their\n"
+	.string "first partner from my lab.\p"
+	.string "You're not exactly new, but a journey\n"
+	.string "through UNOVA should start with an\l"
+	.string "UNOVA POKéMON, don't you think?\p"
+	.string "Go ahead, choose one!$"
+
+Unova_NuvemaTown_JunipersLab_Text_VisitorFarewell:
+	.string "JUNIPER: Wonderful! You two are going\n"
+	.string "to get along great.\p"
+	.string "UNOVA has all sorts of POKéMON you\n"
+	.string "won't find anywhere else. Go meet\l"
+	.string "them!$"
+
 Unova_NuvemaTown_JunipersLab_OnFrameTable:
+	map_script_2 VAR_TEMP_E, 1, Unova_NuvemaTown_JunipersLab_EventScript_VisitorScene
 	map_script_2 0x4A79, 0, Unova_NuvemaTown_JunipersLab_OnFrame_1
 	.2byte 0
 
