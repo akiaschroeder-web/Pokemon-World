@@ -24,6 +24,8 @@ PalletTown_ProfessorOaksLab_OnTransition::
 PalletTown_ProfessorOaksLab_EventScript_CheckVisitor::
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
+	setflag FLAG_HIDE_RIVAL_IN_LAB
 	setvar VAR_TEMP_E, 1
 	return
 
