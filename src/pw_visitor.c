@@ -7,6 +7,8 @@
 
 #include "global.h"
 #include "event_data.h"
+#include "event_scripts.h"
+#include "script.h"
 #include "pokemon.h"
 #include "pokemon_world.h"
 #include "regions.h"
@@ -185,4 +187,16 @@ void PW_AfterVisitorStarter(void)
     gSpecialVar_Result = gSpecialVar_0x8005;
     gSpecialVar_0x8004 = CalculatePlayerPartyCount() - 1;
     StringCopy(gStringVar1, GetSpeciesName(GetStarterPokemon(sLastStarterChoice)));
+}
+
+// On a step (field_control_avatar.c): things a visitor's own mom sends from home, which the region's
+// mom hands over in its opening (the doc's Q4). Johto: the Pokégear.
+bool8 PW_TryHomeDelivery(void)
+{
+    if (GetCurrentRegion() == REGION_JOHTO && PW_IsVisitor(REGION_JOHTO) && !FlagGet(FLAG_HNS_RECEIVED_POKENAV))
+    {
+        ScriptContext_SetupScript(PW_EventScript_HomeDeliveryJohto);
+        return TRUE;
+    }
+    return FALSE;
 }

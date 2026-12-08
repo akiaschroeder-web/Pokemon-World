@@ -812,4 +812,6 @@ extern const u8 EventScript_Headbutt_Hns[]; // Pokémon World: Johto's Headbutt 
 
 extern const u8 EventScript_PwOutfitCase[];
 
+extern const u8 PW_EventScript_HomeDeliveryJohto[];
+
 #endif // GUARD_EVENT_SCRIPTS_H

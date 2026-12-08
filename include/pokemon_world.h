@@ -68,6 +68,7 @@ void PW_UpdateVisitor(void);                 // on every map load: sets the flag
 void PW_StoreStarterChoice(u16 choice);      // the starter bag's choice, into the region's own starter var
 bool8 PW_VisitorStarterSceneReady(void);     // specialvar: the professor's visitor scene is due here
 void PW_AfterVisitorStarter(void);           // special: after the visitor scene's ChooseStarter
+bool8 PW_TryHomeDelivery(void);              // on a step: a parcel from the visitor's mom (Johto's Pokégear)
 enum PwDesign PW_GetPlayerDesign(void);
 enum PwDesign PW_GetRivalDesign(void);
 

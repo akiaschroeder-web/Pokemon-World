@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "purify_chamber.h"
 #include "shadow_pokemon.h"
 #include "platform/web3d.h"
@@ -870,6 +871,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     if (SafariZoneTakeStep() == TRUE)
         return TRUE;
     if (Hns_BugContestCheckTimeLimit() == TRUE) // Pokémon World: Johto's Bug-Catching Contest
+        return TRUE;
+    if (PW_TryHomeDelivery())   // Pokémon World: a parcel from a visitor's mom (src/pw_visitor.c)
         return TRUE;
     if (CountSSTidalStep(1) == TRUE)
     {

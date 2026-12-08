@@ -28,3 +28,39 @@ PW_Text_VisitorReceivedStarter:
 PW_Text_VisitorStarterSentToPC:
 	.string "There's no room in your party, so the\n"
 	.string "{STR_VAR_1} was sent to the PC.$"
+
+@ A parcel from the visitor's mom: what the region's own mom hands over in its opening (src/pw_visitor.c)
+PW_EventScript_HomeDeliveryJohto::
+	lockall
+	playse SE_PIN
+	msgbox PW_Text_ParcelFromHome, MSGBOX_DEFAULT
+	msgbox PW_Text_MomsLetterPokegear, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message PW_Text_ObtainedPokegear
+	waitmessage
+	waitfanfare
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_HNS_RECEIVED_POKENAV
+	setflag FLAG_HNS_ADDED_MATCH_CALL_TO_POKENAV
+	msgbox PW_Text_PokegearHowTo, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Text_ParcelFromHome:
+	.string "Hm? A DELIVERY PERSON hands {PLAYER}\n"
+	.string "a parcel…\p"
+	.string "It's from MOM!$"
+
+PW_Text_MomsLetterPokegear:
+	.string "There's a letter inside.\p"
+	.string "“{PLAYER}, I hear everyone in JOHTO\n"
+	.string "carries a POKéGEAR, so I got you one!\p"
+	.string "It has a phone, so call home once in a\n"
+	.string "while, okay? Love, MOM.”$"
+
+PW_Text_ObtainedPokegear:
+	.string "{PLAYER} obtained the POKéGEAR!$"
+
+PW_Text_PokegearHowTo:
+	.string "The POKéGEAR can be opened from\n"
+	.string "the menu.$"
