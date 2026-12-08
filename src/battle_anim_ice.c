@@ -1144,7 +1144,9 @@ static void AnimTask_HazeScrollingFog_Step(u8 taskId)
         ClearBattleAnimBg(1);
         ClearBattleAnimBg(2);
         gTasks[taskId].data[12]++;
-        // fall through
+        // Pokémon World: a frame for the cleared tilemap to reach VRAM before blending stops and the
+        // tiles are switched back (as Sandstorm's does), or the old fog tilemap shows garbage for a frame
+        break;
     case 4:
         if (!IsContest())
             SetAnimBgAttribute(1, BG_ANIM_CHAR_BASE_BLOCK, 0);
