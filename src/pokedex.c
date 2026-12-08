@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "battle_main.h"
 #include "battle_script_commands.h"
 #include "bg.h"
@@ -1179,12 +1180,26 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
     },
 };
 
-static const struct SearchOptionText sDexModeOptions[] =
+// Pokémon World: the Mode list is built when the search menu opens from the pages the player has
+// (src/pw_pokedex.c): National, then each region's page in story order.
+static const struct SearchOptionText sDexModeOptions[DEX_MODE_COUNT] =
 {
-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("SINNOH region's POKéDEX"),   COMPOUND_STRING("SINNOH DEX")},
-    [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
-    {},
+    [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"),        COMPOUND_STRING("NATIONAL DEX")},
+    [DEX_MODE_KANTO]    = {COMPOUND_STRING("KANTO region's POKéDEX\npage."),   COMPOUND_STRING("KANTO DEX")},
+    [DEX_MODE_JOHTO]    = {COMPOUND_STRING("JOHTO region's POKéDEX\npage."),   COMPOUND_STRING("JOHTO DEX")},
+    [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX\npage."),   COMPOUND_STRING("HOENN DEX")},
+    [DEX_MODE_SINNOH]   = {COMPOUND_STRING("SINNOH region's POKéDEX\npage."),  COMPOUND_STRING("SINNOH DEX")},
+    [DEX_MODE_UNOVA]    = {COMPOUND_STRING("UNOVA region's POKéDEX\npage."),   COMPOUND_STRING("UNOVA DEX")},
+    [DEX_MODE_GALAR]    = {COMPOUND_STRING("GALAR region's POKéDEX\npage."),   COMPOUND_STRING("GALAR DEX")},
 };
+static const u8 sDexModeListOrder[] =
+{
+    DEX_MODE_NATIONAL, DEX_MODE_KANTO, DEX_MODE_JOHTO, DEX_MODE_HOENN,
+    DEX_MODE_SINNOH, DEX_MODE_UNOVA, DEX_MODE_GALAR,
+};
+static EWRAM_DATA struct SearchOptionText sModeOptionTexts[DEX_MODE_COUNT + 1] = {0};
+static EWRAM_DATA u8 sModeOptionModes[DEX_MODE_COUNT] = {0};
+static EWRAM_DATA u8 sModeOptionCount = 0;
 
 static const struct SearchOptionText sDexOrderOptions[] =
 {
@@ -1252,7 +1267,6 @@ static const struct SearchOptionText sDexSearchTypeOptions[] =
     {},
 };
 
-static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_NATIONAL};
 static const u8 sOrderOptions[] =
 {
     ORDER_NUMERICAL,
@@ -1295,8 +1309,32 @@ static const struct SearchOption sSearchOptions[] =
     [SEARCH_TYPE_LEFT]  = {sDexSearchTypeOptions, 10, 11, ARRAY_COUNT(sDexSearchTypeOptions) - 1},
     [SEARCH_TYPE_RIGHT] = {sDexSearchTypeOptions, 12, 13, ARRAY_COUNT(sDexSearchTypeOptions) - 1},
     [SEARCH_ORDER]      = {sDexOrderOptions,       4,  5, ARRAY_COUNT(sDexOrderOptions) - 1},
-    [SEARCH_MODE]       = {sDexModeOptions,        2,  3, ARRAY_COUNT(sDexModeOptions) - 1},
+    [SEARCH_MODE]       = {sModeOptionTexts,       2,  3, 0}, // built by BuildDexModeOptions
 };
+
+static void BuildDexModeOptions(void)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ARRAY_COUNT(sDexModeListOrder); i++)
+    {
+        u8 mode = sDexModeListOrder[i];
+        if (!PW_IsDexModeUnlocked(mode))
+            continue;
+        sModeOptionTexts[n] = sDexModeOptions[mode];
+        sModeOptionModes[n] = mode;
+        n++;
+    }
+    sModeOptionTexts[n].description = NULL;
+    sModeOptionTexts[n].title = NULL;
+    sModeOptionCount = n;
+}
+
+static u16 GetSearchOptionCount(u8 menuItem)
+{
+    if (menuItem == SEARCH_MODE)
+        return sModeOptionCount;
+    return sSearchOptions[menuItem].numOptions;
+}
 
 const struct BgTemplate sSearchMenu_BgTemplate[] =
 {
@@ -1467,21 +1505,13 @@ void CB2_OpenPokedex(void)
         sPokedexView = AllocZeroed(sizeof(struct PokedexView));
         ResetPokedexView(sPokedexView);
         CreateTask(Task_OpenPokedexMainPage, 0);
-        sPokedexView->dexMode = DEX_MODE_NATIONAL; // Proyecto Sinnoh: siempre Nacional
+        sPokedexView->dexMode = PW_ValidDexMode(gSaveBlock2Ptr->pokedex.mode); // Pokémon World: the last page used
         sPokedexView->dexOrder = gSaveBlock2Ptr->pokedex.order;
         sPokedexView->selectedPokemon = sLastSelectedPokemon;
         sPokedexView->pokeBallRotation = sPokeBallRotation;
         sPokedexView->selectedScreen = AREA_SCREEN;
-        if (!IsNationalPokedexEnabled())
-        {
-            sPokedexView->seenCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
-            sPokedexView->ownCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
-        }
-        else
-        {
-            sPokedexView->seenCount = GetNationalPokedexCount(FLAG_GET_SEEN);
-            sPokedexView->ownCount = GetNationalPokedexCount(FLAG_GET_CAUGHT);
-        }
+        sPokedexView->seenCount = PW_DexPageCount(sPokedexView->dexMode, FLAG_GET_SEEN);   // Pokémon World: the page's counts
+        sPokedexView->ownCount = PW_DexPageCount(sPokedexView->dexMode, FLAG_GET_CAUGHT);
         sPokedexView->initialVOffset = 8;
         gMain.state++;
         break;
@@ -1697,9 +1727,7 @@ static void Task_WaitForExitSearch(u8 taskId)
         {
             sPokedexView->pokeBallRotation = sPokedexView->pokeBallRotationBackup;
             sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
-            sPokedexView->dexMode = sPokedexView->dexModeBackup;
-            if (!IsNationalPokedexEnabled())
-                sPokedexView->dexMode = DEX_MODE_HOENN;
+            sPokedexView->dexMode = PW_ValidDexMode(sPokedexView->dexModeBackup);
             sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
             gTasks[taskId].func = Task_OpenPokedexMainPage;
         }
@@ -1710,9 +1738,7 @@ static void Task_ClosePokedex(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        gSaveBlock2Ptr->pokedex.mode = sPokedexView->dexMode;
-        if (!IsNationalPokedexEnabled())
-            gSaveBlock2Ptr->pokedex.mode = DEX_MODE_HOENN;
+        gSaveBlock2Ptr->pokedex.mode = PW_ValidDexMode(sPokedexView->dexMode);
         gSaveBlock2Ptr->pokedex.order = sPokedexView->dexOrder;
         ClearMonSprites();
         FreeWindowAndBgBuffers();
@@ -1901,9 +1927,7 @@ static void Task_ReturnToPokedexFromSearchResults(u8 taskId)
     {
         sPokedexView->pokeBallRotation = sPokedexView->pokeBallRotationBackup;
         sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
-        sPokedexView->dexMode = sPokedexView->dexModeBackup;
-        if (!IsNationalPokedexEnabled())
-            sPokedexView->dexMode = DEX_MODE_HOENN;
+        sPokedexView->dexMode = PW_ValidDexMode(sPokedexView->dexModeBackup);
         sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
         gTasks[taskId].func = Task_OpenPokedexMainPage;
         ClearMonSprites();
@@ -1917,9 +1941,7 @@ static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId)
     {
         sPokedexView->pokeBallRotation = sPokedexView->pokeBallRotationBackup;
         sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
-        sPokedexView->dexMode = sPokedexView->dexModeBackup;
-        if (!IsNationalPokedexEnabled())
-            sPokedexView->dexMode = DEX_MODE_HOENN;
+        sPokedexView->dexMode = PW_ValidDexMode(sPokedexView->dexModeBackup);
         sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
         gTasks[taskId].func = Task_ClosePokedex;
     }
@@ -2085,26 +2107,10 @@ void CreatePokedexList(u8 dexMode, u8 order)
 
     sPokedexView->pokemonListCount = 0;
 
-    switch (dexMode)
-    {
-    default:
-    case DEX_MODE_HOENN:
-        temp_dexCount = REGIONAL_DEX_COUNT;
-        temp_isHoennDex = TRUE;
-        break;
-    case DEX_MODE_NATIONAL:
-        if (IsNationalPokedexEnabled())
-        {
-            temp_dexCount = NATIONAL_DEX_COUNT;
-            temp_isHoennDex = FALSE;
-        }
-        else
-        {
-            temp_dexCount = REGIONAL_DEX_COUNT;
-            temp_isHoennDex = TRUE;
-        }
-        break;
-    }
+    // Pokémon World: a region's page (src/pw_pokedex.c), or the National list
+    dexMode = PW_ValidDexMode(dexMode);
+    temp_isHoennDex = PW_IsRegionalDexMode(dexMode);
+    temp_dexCount = PW_DexCount(dexMode);
 
     switch (order)
     {
@@ -2113,7 +2119,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             if (temp_isHoennDex)
             {
-                temp_dexNum = RegionalToNationalOrder(i + 1);
+                temp_dexNum = PW_DexToNational(dexMode, i);
             }
             else
             {
@@ -2141,7 +2147,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Alphabetical[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || PW_NationalToDexNumber(dexMode, temp_dexNum) != 0xFFFF) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2155,7 +2161,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || PW_NationalToDexNumber(dexMode, temp_dexNum) != 0xFFFF) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2169,7 +2175,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || PW_NationalToDexNumber(dexMode, temp_dexNum) != 0xFFFF) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2183,7 +2189,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || PW_NationalToDexNumber(dexMode, temp_dexNum) != 0xFFFF) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2197,7 +2203,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || PW_NationalToDexNumber(dexMode, temp_dexNum) != 0xFFFF) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2336,10 +2342,10 @@ void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused)
         offset = 0;
 
     dexNum = sPokedexView->pokedexList[entryNum].dexNum;
-    if (sPokedexView->dexMode == DEX_MODE_HOENN)
-        dexNum = NationalToRegionalOrder(dexNum);
+    if (PW_IsRegionalDexMode(sPokedexView->dexMode))
+        dexNum = PW_NationalToDexNumber(sPokedexView->dexMode, dexNum);
     memcpy(text, sText_No0000, ARRAY_COUNT(sText_No0000));
-    if (NATIONAL_DEX_COUNT > 999 && sPokedexView->dexMode != DEX_MODE_HOENN)
+    if (NATIONAL_DEX_COUNT > 999 && !PW_IsRegionalDexMode(sPokedexView->dexMode))
     {
         text[offset] = CHAR_0 + dexNum / 1000;
         offset++;
@@ -3250,7 +3256,7 @@ void Task_LoadInfoScreen(u8 taskId)
         gMain.state++;
         break;
     case 4:
-        PrintMonInfo(sPokedexListItem->dexNum, sPokedexView->dexMode == DEX_MODE_HOENN ? FALSE : TRUE, sPokedexListItem->owned, 0);
+        PrintMonInfo(sPokedexListItem->dexNum, PW_IsRegionalDexMode(sPokedexView->dexMode) ? PW_NationalToDexNumber(sPokedexView->dexMode, sPokedexListItem->dexNum) + 0x10000 : TRUE, sPokedexListItem->owned, 0);
         if (!sPokedexListItem->owned)
             LoadPalette(&gPlttBufferUnfaded[BG_PLTT_ID(0) + 1], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(16 - 1));
         CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
@@ -4165,7 +4171,12 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
 
     if (newEntry)
         PrintInfoScreenText(sText_PokedexRegistration, GetStringCenterAlignXOffset(FONT_NORMAL, sText_PokedexRegistration, DISPLAY_WIDTH), 0);
-    if (value == 0)
+    if (value >= 0x10000)   // Pokémon World: a page's own number (+ 0x10000), src/pw_pokedex.c
+    {
+        value -= 0x10000;
+        digitCount = 3;
+    }
+    else if (value == 0)
         value = NationalToRegionalOrder(num);
     else
         value = num;
@@ -5259,9 +5270,7 @@ static void Task_HandleSearchMenuInput(u8 taskId)
                 sPokedexView->pokeBallRotationBackup = POKEBALL_ROTATION_TOP;
                 sLastSelectedPokemon = 0;
                 sPokedexView->selectedPokemonBackup = 0;
-                gSaveBlock2Ptr->pokedex.mode = DEX_MODE_NATIONAL; // Proyecto Sinnoh
-                if (!IsNationalPokedexEnabled())
-                    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_HOENN;
+                gSaveBlock2Ptr->pokedex.mode = PW_ValidDexMode(GetSearchModeSelection(taskId, SEARCH_MODE));   // Pokémon World: the page chosen
                 sPokedexView->dexModeBackup = gSaveBlock2Ptr->pokedex.mode;
                 gSaveBlock2Ptr->pokedex.order = GetSearchModeSelection(taskId, SEARCH_ORDER);
                 sPokedexView->dexOrderBackup = gSaveBlock2Ptr->pokedex.order;
@@ -5404,7 +5413,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
     texts = sSearchOptions[menuItem].texts;
     cursorPos = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataCursorPos];
     scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
-    maxOption = sSearchOptions[menuItem].numOptions - 1;
+    maxOption = GetSearchOptionCount(menuItem) - 1;
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_PIN);
@@ -5671,7 +5680,7 @@ void PrintSelectedSearchParameters(u8 taskId)
     if (IsNationalPokedexEnabled())
     {
         searchParamId = gTasks[taskId].tCursorPos_Mode + gTasks[taskId].tScrollOffset_Mode;
-        PrintSearchText(sDexModeOptions[searchParamId].title, 0x2D, 0x51);
+        PrintSearchText(sModeOptionTexts[searchParamId].title, 0x2D, 0x51);
     }
 }
 
@@ -5737,7 +5746,7 @@ static u8 GetSearchModeSelection(u8 taskId, u8 option)
     default:
         return 0;
     case SEARCH_MODE:
-        return sPokedexModes[id];
+        return sModeOptionModes[id];
     case SEARCH_ORDER:
         return sOrderOptions[id];
     case SEARCH_NAME:
@@ -5760,15 +5769,19 @@ void SetDefaultSearchModeAndOrder(u8 taskId)
 {
     u16 selected;
 
-    switch (sPokedexView->dexModeBackup)
+    BuildDexModeOptions();
+    selected = 0;
+    for (u32 i = 0; i < sModeOptionCount; i++)
+        if (sModeOptionModes[i] == PW_ValidDexMode(sPokedexView->dexModeBackup))
+            selected = i;
+    if (selected > MAX_SEARCH_PARAM_CURSOR_POS)
     {
-    default:
-    case DEX_MODE_HOENN:
-        selected = DEX_MODE_HOENN;
-        break;
-    case DEX_MODE_NATIONAL:
-        selected = DEX_MODE_NATIONAL;
-        break;
+        gTasks[taskId].tScrollOffset_Mode = selected - MAX_SEARCH_PARAM_CURSOR_POS;
+        selected = MAX_SEARCH_PARAM_CURSOR_POS;
+    }
+    else
+    {
+        gTasks[taskId].tScrollOffset_Mode = 0;
     }
     gTasks[taskId].tCursorPos_Mode = selected;
 
@@ -5801,7 +5814,7 @@ static bool8 SearchParamCantScrollUp(u8 taskId)
 {
     u8 menuItem = gTasks[taskId].tMenuItem;
     const s16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
-    u16 lastOption = sSearchOptions[menuItem].numOptions - 1;
+    u16 lastOption = GetSearchOptionCount(menuItem) - 1;
 
     if (lastOption > MAX_SEARCH_PARAM_CURSOR_POS && *scrollOffset != 0)
         return FALSE;
@@ -5813,7 +5826,7 @@ static bool8 SearchParamCantScrollDown(u8 taskId)
 {
     u8 menuItem = gTasks[taskId].tMenuItem;
     const s16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
-    u16 lastOption = sSearchOptions[menuItem].numOptions - 1;
+    u16 lastOption = GetSearchOptionCount(menuItem) - 1;
 
     if (lastOption > MAX_SEARCH_PARAM_CURSOR_POS && *scrollOffset < lastOption - MAX_SEARCH_PARAM_CURSOR_POS)
         return FALSE;

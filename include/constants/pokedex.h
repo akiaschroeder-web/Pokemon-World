@@ -1550,7 +1550,14 @@ enum KantoDexOrder
 enum
 {
     DEX_MODE_HOENN,
-    DEX_MODE_NATIONAL
+    DEX_MODE_NATIONAL,
+    // Pokémon World: each region's page (src/pw_pokedex.c)
+    DEX_MODE_KANTO,
+    DEX_MODE_JOHTO,
+    DEX_MODE_SINNOH,
+    DEX_MODE_UNOVA,
+    DEX_MODE_GALAR,
+    DEX_MODE_COUNT
 };
 
 enum

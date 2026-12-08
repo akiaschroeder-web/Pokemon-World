@@ -97,6 +97,16 @@ const struct ObjectEventGraphicsInfo *PW_GetWorldRivalGraphicsInfo(void);
 enum TrainerPicID PW_GetWorldRivalTrainerPic(enum TrainerPicID fallback);
 const u8 *PW_GetWorldRivalName(void); // NULL if none was chosen
 
+// The Pokédex's pages (src/pw_pokedex.c): DEX_MODE_x (constants/pokedex.h)
+bool32 PW_IsRegionalDexMode(u32 mode);
+u32 PW_GetDexModeForRegion(enum Region region);
+bool32 PW_IsDexModeUnlocked(u32 mode);
+u32 PW_ValidDexMode(u32 mode);
+u32 PW_DexCount(u32 mode);
+u32 PW_DexToNational(u32 mode, u32 index);
+u32 PW_NationalToDexNumber(u32 mode, u32 nationalNum);   // 0xFFFF: not on that page
+u32 PW_DexPageCount(u32 mode, u32 caseId);               // FLAG_GET_SEEN / FLAG_GET_CAUGHT
+
 // Badges: each region keeps its own 8.
 #define PW_BADGES_PER_REGION 8
 bool32 PW_HasBadge(enum Region region, u32 badgeIndex);
