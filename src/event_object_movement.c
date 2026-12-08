@@ -556,6 +556,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
     {gObjectEventPal_PwShadowLugia,         OBJ_EVENT_PAL_TAG_PW_SHADOW_LUGIA},
+    {gObjectEventPal_PwSkylaPlane,          OBJ_EVENT_PAL_TAG_PW_SKYLA_PLANE},
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
     {gObjectEventPal_PwRsBrendanReflection, OBJ_EVENT_PAL_TAG_RS_BRENDAN_REFLECTION},

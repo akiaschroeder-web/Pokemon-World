@@ -13,6 +13,8 @@
 #define SEAGALLOP_NAVEL_ROCK       9
 #define SEAGALLOP_BIRTH_ISLAND    10
 
+#define SEAGALLOP_WORLD           20  // Pokémon World: overseas, to the World Travel stop in gSpecialVar_0x8007
+
 #define SEAGALLOP_MORE           254
 
 #endif //GUARD_CONSTANTS_SEAGALLOP_H

@@ -15,6 +15,7 @@
 #include "text_window.h"
 #include "trainer_pokemon_sprites.h"
 #include "window.h"
+#include "world_travel.h"
 #include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/seagallop.h"
@@ -310,6 +311,12 @@ static void Task_Seagallop_3(void)
 {
     const s8 * warpInfo;
 
+    // Pokémon World: overseas, to a World Travel harbour (src/world_travel.c)
+    if (gSpecialVar_0x8006 == SEAGALLOP_WORLD)
+    {
+        WorldTravel_SetStopWarp(gSpecialVar_0x8007);
+        goto warp;
+    }
     if (gSpecialVar_0x8006 >= NELEMS(sSeag))
         gSpecialVar_0x8006 = 0;
 
@@ -320,6 +327,7 @@ static void Task_Seagallop_3(void)
         SetWarpDestination(MAP_GROUP(MAP_VERMILION_CITY_PORT_INSIDE_HNS), MAP_NUM(MAP_VERMILION_CITY_PORT_INSIDE_HNS), WARP_ID_NONE, 8, 9);
     else
         SetWarpDestination(warpInfo[0], warpInfo[1], -1, warpInfo[2], warpInfo[3]);
+warp:
     PlayRainStoppingSoundEffect();
     PlaySE(SE_EXIT);
     gFieldCallback = FieldCB_DefaultWarpExit;

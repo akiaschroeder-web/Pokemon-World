@@ -13,6 +13,10 @@ GoldenrodCity_TrainStation_Hns_OnFrame::
 GoldenrodCity_TrainStation_Hns_EventScript_Attendant::
 	lock
 	faceplayer
+	setvar VAR_0x8005, WT_CANCEL   @ Pokémon World: the Magnet Train's own ride (else the Undersea Line's stop)
+	setvar VAR_0x8004, WT_MODE_TRAIN
+	specialvar VAR_RESULT, WorldTravel_ModeOpen
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodCity_TrainStation_Hns_EventScript_WorldMenu
 	checkitem ITEM_PASS
 	goto_if_eq VAR_RESULT, TRUE, GoldenrodCity_TrainStation_Hns_EventScript_BoardTrain
 	goto_if_set FLAG_RETURNED_MACHINE_PART, GoldenrodCity_TrainStation_Hns_EventScript_Attendant2
@@ -59,6 +63,7 @@ GoldenrodCity_TrainStation_Hns_EventScript_BoardTrain::
 	fadescreen FADE_TO_BLACK
 	waitse
 	special RemoveCameraObject
+	goto_if_ne VAR_0x8005, WT_CANCEL, GoldenrodCity_TrainStation_Hns_EventScript_UnderseaRide
 	setvar VAR_TRAIN, 1
 	delay 60
 	warp MAP_SAFFRON_CITY_TRAIN_STATION_HNS, 1
@@ -323,3 +328,28 @@ GoldenrodCity_TrainStation_Hns_Text_Boy:
 
 GoldenrodCity_TrainStation_Hns_Text_Psychic:
 	.string "I thought you had it!$"
+
+@ Pokémon World: World Travel. The Undersea Line's menu, with the Magnet Train's other station in it
+GoldenrodCity_TrainStation_Hns_EventScript_WorldMenu::
+	msgbox WorldTravel_Text_UnderseaWelcome, MSGBOX_DEFAULT
+	call WorldTravel_EventScript_TrainMenu
+	goto_if_eq VAR_RESULT, WT_CANCEL, WorldTravel_EventScript_Goodbye
+	goto_if_eq VAR_RESULT, WT_TRAIN_SAFFRON, GoldenrodCity_TrainStation_Hns_EventScript_WorldMagnetTrain
+	copyvar VAR_0x8005, VAR_RESULT
+	goto GoldenrodCity_TrainStation_Hns_EventScript_BoardTrain
+	end
+
+GoldenrodCity_TrainStation_Hns_EventScript_WorldMagnetTrain::
+	setvar VAR_0x8005, WT_CANCEL
+	checkitem ITEM_PASS
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodCity_TrainStation_Hns_EventScript_BoardTrain
+	msgbox WorldTravel_Text_MagnetNeedsPass, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+GoldenrodCity_TrainStation_Hns_EventScript_UnderseaRide::
+	delay 30
+	special WorldTravel_Depart
+	waitstate
+	end

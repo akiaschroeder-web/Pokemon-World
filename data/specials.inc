@@ -758,3 +758,8 @@ gSpecials::
 	def_special Swsh_StartSpecialBattle
 	def_special Swsh_UpdateTimeInVars
 @ END SWSH_SPECIALS
+	@ Pokémon World: World Travel (src/world_travel.c)
+	def_special WorldTravel_ModeOpen
+	def_special WorldTravel_PushDestinations
+	def_special WorldTravel_Depart
+	def_special WorldTravel_SailToOneIsland

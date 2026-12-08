@@ -110,6 +110,8 @@ OlivinePort_EventScript_Youngster_Hns::
 OlivinePort_EventScript_Sailor_Hns::
 	lock
 	faceplayer
+	call WorldTravel_EventScript_AskOneIsland   @ Pokémon World: World Travel
+	goto_if_eq VAR_RESULT, TRUE, OlivinePort_EventScript_SailOneIsland_Hns
 	goto_if_ge VAR_SSAQUA_STATE, 7, OlivinePort_EventScript_Sailor_AfterKanto_Hns
 	msgbox OlivinePort_Text_AskBoard_Hns, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_Refused_Hns
@@ -198,6 +200,13 @@ OlivinePort_EventScript_Sailor_MaidenVoyage_Hns::
 
 	warpsilent MAP_SSAQUA_1F_HNS, 29, 3
 	release
+	end
+
+OlivinePort_EventScript_SailOneIsland_Hns::
+	closemessage
+	delay 20
+	call OlivinePort_EventScript_EnterShip_Hns
+	goto WorldTravel_EventScript_ArriveOneIsland
 	end
 
 OlivinePort_EventScript_EnterShip_Hns::

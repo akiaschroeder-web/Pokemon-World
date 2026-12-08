@@ -354,6 +354,7 @@ static void DebugAction_Shadow_MakeLead(u8 taskId);
 static void DebugAction_Shadow_OpenLeadHeart(u8 taskId);
 static void DebugAction_Shadow_MirrorBattle(u8 taskId);
 static void DebugAction_Shadow_ToggleReverse(u8 taskId);
+static void DebugAction_Util_WorldTravelOpen(u8 taskId);
 static void DebugAction_Shadow_PurifyLead(u8 taskId);
 static void DebugAction_Shadow_GiveSnagArm(u8 taskId);
 
@@ -602,6 +603,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_FollowerNPCMenu[] =
 static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
 {
     { COMPOUND_STRING("Fly to map…"),               DebugAction_Util_Fly },
+    { COMPOUND_STRING("World Travel all open on/off"), DebugAction_Util_WorldTravelOpen },
     { COMPOUND_STRING("Warp to map warp…"),         DebugAction_Selection_Init, &sWarpSelection},
     { COMPOUND_STRING("Set weather…"),              DebugAction_Selection_Init, &sSetWeatherSelection },
     { COMPOUND_STRING("Font Test…"),                DebugAction_ExecuteScript, Debug_EventScript_FontTest },
@@ -5147,6 +5149,18 @@ static void DebugAction_Shadow_OpenLeadHeart(u8 taskId)
 }
 
 // Pokémon World: for testing Reverse Mode's look
+// Pokémon World: every World Travel route open (src/world_travel.c), until the story's unlocks exist
+static void DebugAction_Util_WorldTravelOpen(u8 taskId)
+{
+    if (FlagGet(FLAG_WORLD_TRAVEL_DEBUG))
+        FlagClear(FLAG_WORLD_TRAVEL_DEBUG);
+    else
+        FlagSet(FLAG_WORLD_TRAVEL_DEBUG);
+    PlaySE(FlagGet(FLAG_WORLD_TRAVEL_DEBUG) ? SE_PC_LOGIN : SE_PC_OFF);
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
 static void DebugAction_Shadow_ToggleReverse(u8 taskId)
 {
     struct Pokemon *mon = &gPlayerParty[0];

@@ -1328,6 +1328,10 @@ static const struct SpriteFrameImage sPicTable_LugiaOld[] = {
 };
 
 // Pokémon World
+static const struct SpriteFrameImage sPicTable_PwSkylaPlane[] = {
+    overworld_frame(gObjectEventPic_PwSkylaPlane, 8, 8, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_PwShadowLugia[] = {
     overworld_frame(gObjectEventPic_PwShadowLugia, 4, 4, 0),
     overworld_frame(gObjectEventPic_PwShadowLugia, 4, 4, 0),

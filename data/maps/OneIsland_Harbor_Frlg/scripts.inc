@@ -35,6 +35,10 @@ OneIsland_Harbor_Movement_PlayerExitHarbor::
 OneIsland_Harbor_EventScript_Sailor::
 	lock
 	faceplayer
+	@ Pokémon World: World Travel, overseas
+	setvar VAR_0x8004, WT_MODE_SHIP
+	specialvar VAR_RESULT, WorldTravel_ModeOpen
+	goto_if_eq VAR_RESULT, TRUE, WorldTravel_EventScript_OneIslandSailor
 	message Text_WhereDoYouWantToSail
 	waitmessage
 	setvar VAR_0x8004, SEAGALLOP_ONE_ISLAND

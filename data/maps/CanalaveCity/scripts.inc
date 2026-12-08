@@ -218,10 +218,16 @@ CanalaveCity_EventScript_SNEldritchMenu:
 	dynmultipush CanalaveCity_Text_DestFullmoon, 1
 	dynmultipush CanalaveCity_Text_DestNewmoon, 2
 CanalaveCity_EventScript_SailorMenu:
+	setvar VAR_0x8004, WT_MODE_SHIP   @ Pokémon World: World Travel
+	specialvar VAR_RESULT, WorldTravel_ModeOpen
+	goto_if_eq VAR_RESULT, FALSE, CanalaveCity_EventScript_SailorMenuCancel
+	dynmultipush CanalaveCity_Text_DestOneIsland, 4
+CanalaveCity_EventScript_SailorMenuCancel:
 	dynmultipush CanalaveCity_Text_DestCancel, 3
 	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, CanalaveCity_EventScript_SailIronIsland
+	case 4, CanalaveCity_EventScript_SailOneIsland
 	case 1, CanalaveCity_EventScript_SailFullmoon
 	case 2, CanalaveCity_EventScript_SailNewmoon
 	msgbox CanalaveCity_Text_TellWheneverSetSail, MSGBOX_DEFAULT
@@ -251,6 +257,36 @@ CanalaveCity_EventScript_SailNewmoon:
 	waitstate
 	release
 	end
+
+CanalaveCity_EventScript_SailOneIsland:
+	msgbox CanalaveCity_Text_SailorAllAboard, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CANALAVE_SAILOR, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 20
+	hideobjectat LOCALID_CANALAVE_SAILOR, MAP_CANALAVE_CITY
+	playse SE_EXIT
+	hideplayer
+	delay 30
+	playse SE_SHIP
+	applymovement LOCALID_CANALAVE_BOAT, CanalaveCity_Movement_BoatDepart
+	waitmovement 0
+	goto WorldTravel_EventScript_ArriveOneIsland
+	end
+
+CanalaveCity_Movement_BoatDepart:
+	walk_slow_up
+	walk_slow_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+CanalaveCity_Text_DestOneIsland:
+	.string "ONE ISLAND$"
 
 CanalaveCity_Text_DestIronIsland:
 	.string "IRON ISLAND$"

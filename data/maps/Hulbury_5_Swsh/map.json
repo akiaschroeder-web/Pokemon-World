@@ -48,7 +48,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Swsh_EventScript_8000000",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_HULBURY_WORLD_SHIP"
     },
     {
       "type": "object",
@@ -595,6 +596,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Swsh_EventScript_8843C38",
       "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_SAILOR",
+      "x": 53,
+      "y": 48,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Hulbury_5_Swsh_EventScript_WorldSailor",
+      "flag": "0",
+      "local_id": "LOCALID_HULBURY_WORLD_SAILOR"
     }
   ],
   "warp_events": [

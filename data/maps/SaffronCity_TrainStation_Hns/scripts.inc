@@ -28,6 +28,10 @@ SaffronStation_EventScript_Teacher_Hns::
 SaffronStation_EventScript_Attendant_Hns::
 	lock
 	faceplayer
+	setvar VAR_0x8005, WT_CANCEL   @ Pokémon World: the Magnet Train's own ride (else the Undersea Line's stop)
+	setvar VAR_0x8004, WT_MODE_TRAIN
+	specialvar VAR_RESULT, WorldTravel_ModeOpen
+	goto_if_eq VAR_RESULT, TRUE, SaffronStation_EventScript_WorldMenu
 	goto_if_unset FLAG_RETURNED_MACHINE_PART, SaffronStation_EventScript_AttendantTrainNotRunning_Hns
 	checkitem ITEM_PASS
 	goto_if_eq VAR_RESULT, TRUE, SaffronStation_EventScript_BoardTrain_Hns
@@ -80,6 +84,7 @@ SaffronStation_EventScript_BoardTrain_Hns::
 	fadescreen FADE_TO_BLACK
 	waitse
 	special RemoveCameraObject
+	goto_if_ne VAR_0x8005, WT_CANCEL, SaffronStation_EventScript_UnderseaRide
 	setvar VAR_TRAIN, 1
 	delay 60
 	warp MAP_GOLDENROD_CITY_TRAIN_STATION_HNS, 19, 16
@@ -346,3 +351,28 @@ SaffronMagnetTrainStation_Text_Lass_Hns:
 	.string "I have one.\p"
 	.string "All the people in SAFFRON who ride\n"
 	.string "the MAGNET TRAIN have PASSES.$"
+
+@ Pokémon World: World Travel. The Undersea Line's menu, with the Magnet Train's other station in it
+SaffronStation_EventScript_WorldMenu::
+	msgbox WorldTravel_Text_UnderseaWelcome, MSGBOX_DEFAULT
+	call WorldTravel_EventScript_TrainMenu
+	goto_if_eq VAR_RESULT, WT_CANCEL, WorldTravel_EventScript_Goodbye
+	goto_if_eq VAR_RESULT, WT_TRAIN_GOLDENROD, SaffronStation_EventScript_WorldMagnetTrain
+	copyvar VAR_0x8005, VAR_RESULT
+	goto SaffronStation_EventScript_BoardTrain_Hns
+	end
+
+SaffronStation_EventScript_WorldMagnetTrain::
+	setvar VAR_0x8005, WT_CANCEL
+	checkitem ITEM_PASS
+	goto_if_eq VAR_RESULT, TRUE, SaffronStation_EventScript_BoardTrain_Hns
+	msgbox WorldTravel_Text_MagnetNeedsPass, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+SaffronStation_EventScript_UnderseaRide::
+	delay 30
+	special WorldTravel_Depart
+	waitstate
+	end

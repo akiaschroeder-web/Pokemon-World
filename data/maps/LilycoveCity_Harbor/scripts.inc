@@ -9,6 +9,8 @@ LilycoveCity_Harbor_OnTransition:
 LilycoveCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
+	call WorldTravel_EventScript_AskOneIsland   @ Pokémon World: World Travel
+	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_SailOneIsland
 	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	call LilycoveCity_Harbor_EventScript_GetEonTicketState
 	call LilycoveCity_Harbor_EventScript_GetAuroraTicketState
@@ -47,6 +49,11 @@ LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect::
 	case 5, LilycoveCity_Harbor_EventScript_GoToFarawayIsland
 	case 6, LilycoveCity_Harbor_EventScript_ExitSailSelect
 	case MULTI_B_PRESSED, LilycoveCity_Harbor_EventScript_ExitSailSelect
+	end
+
+LilycoveCity_Harbor_EventScript_SailOneIsland::
+	call LilycoveCity_Harbor_EventScript_BoardFerry
+	goto WorldTravel_EventScript_ArriveOneIsland
 	end
 
 LilycoveCity_Harbor_EventScript_GoToSouthernIsland::
