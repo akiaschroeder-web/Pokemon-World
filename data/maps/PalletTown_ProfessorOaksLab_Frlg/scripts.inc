@@ -26,6 +26,7 @@ PalletTown_ProfessorOaksLab_EventScript_CheckVisitor::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
 	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
 	setflag FLAG_HIDE_RIVAL_IN_LAB
+	setobjectxyperm LOCALID_OAKS_LAB_PROF_OAK, 6, 5
 	setvar VAR_TEMP_E, 1
 	return
 
@@ -36,7 +37,7 @@ PalletTown_ProfessorOaksLab_EventScript_VisitorScene::
 	call PW_EventScript_VisitorAlignPlayer
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_OAKS_LAB_PROF_OAK, PW_Movement_ProfWalkDown7
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PW_Movement_ProfWalkDown5
 	waitmovement 0
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
 	msgbox PalletTown_ProfessorOaksLab_Text_VisitorGreeting, MSGBOX_DEFAULT

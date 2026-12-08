@@ -30,10 +30,9 @@ PW_Movement_ProfWalkDown6:
 	walk_down
 	step_end
 
-PW_Movement_ProfWalkDown7:
-	walk_down
-PW_Movement_ProfWalkDown6b:
-	walk_down
+@ (a professor further back than y 5 is moved to y 5 by the lab's transition script first: objects more
+@ than a screen away from the player aren't loaded yet, so one at the back can't be walked down)
+PW_Movement_ProfWalkDown5:
 	walk_down
 	walk_down
 	walk_down
