@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "pokemon_world.h"
 #include "malloc.h"
 #include "battle_anim.h"
@@ -554,6 +555,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
     {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
+    {gObjectEventPal_PwShadowLugia,         OBJ_EVENT_PAL_TAG_PW_SHADOW_LUGIA},
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
     {gObjectEventPal_PwRsBrendanReflection, OBJ_EVENT_PAL_TAG_RS_BRENDAN_REFLECTION},
@@ -2665,6 +2667,21 @@ const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(enum Species species
 static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32 female)
 {
     u32 paletteNum;
+
+    // Pokémon World: XD's Shadow Lugia following the player has Shadow Lugia's colours
+    if (species == SPECIES_LUGIA)
+    {
+        struct Pokemon *mon = GetFirstLiveMon();
+        if (mon != NULL && IsShadowLugiaLook(SPECIES_LUGIA, GetMonData(mon, MON_DATA_PERSONALITY)))
+        {
+            struct SpritePalette spritePalette = {GetShadowLugiaFollowerPalette(shiny), TAG_SHADOW_LUGIA_FOLLOWER + (shiny ? 1 : 0)};
+            if ((paletteNum = IndexOfSpritePaletteTag(spritePalette.tag)) >= 16)
+                paletteNum = LoadSpritePalette(&spritePalette);
+            if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL)
+                UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+            return paletteNum;
+        }
+    }
     // Use standalone palette, unless entry is OOB or NULL (fallback to front-sprite-based)
 #if OW_POKEMON_OBJECT_EVENTS == TRUE && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     if ((shiny && gSpeciesInfo[species].overworldPalette)

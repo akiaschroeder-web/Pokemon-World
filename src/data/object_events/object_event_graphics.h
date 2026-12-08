@@ -385,6 +385,9 @@ const u32 gObjectEventPic_RayquazaCutscene[] = INCGFX_U32("graphics/object_event
 
 const u16 gObjectEventPal_HoOh[] = INCGFX_U16("graphics/object_events/palettes/ho_oh.pal", ".gbapal");
 const u16 gObjectEventPal_Lugia[] = INCGFX_U16("graphics/object_events/palettes/lugia.pal", ".gbapal");
+// Pokémon World: Shadow Lugia (Emerald's Lugia recoloured, with red eyes)
+const u32 gObjectEventPic_PwShadowLugia[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/pw_shadow_lugia.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_PwShadowLugia[] = INCGFX_U16("graphics/object_events/palettes/pw_shadow_lugia.pal", ".gbapal");
 
 const u16 gObjectEventPaletteLight[] = INCGFX_U16("graphics/object_events/palettes/light.pal", ".gbapal");
 const u16 gObjectEventPaletteLight2[] = INCGFX_U16("graphics/object_events/palettes/light2.pal", ".gbapal");

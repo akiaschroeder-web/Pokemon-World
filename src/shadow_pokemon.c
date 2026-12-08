@@ -524,6 +524,14 @@ const u16 *GetShadowLugiaPalette(bool32 isShiny)
     return isShiny ? sShadowLugiaShinyPalette : sShadowLugiaPalette;
 }
 
+static const u16 sShadowLugiaFollowerPalette[] = INCGFX_U16("graphics/pokemon/lugia/shadow/overworld_normal.pal", ".gbapal");
+static const u16 sShadowLugiaFollowerShinyPalette[] = INCGFX_U16("graphics/pokemon/lugia/shadow/overworld_shiny.pal", ".gbapal");
+
+const u16 *GetShadowLugiaFollowerPalette(bool32 isShiny)
+{
+    return isShiny ? sShadowLugiaFollowerShinyPalette : sShadowLugiaFollowerPalette;
+}
+
 const u8 *GetShadowLugiaIcon(void)
 {
     return sShadowLugiaIcon;

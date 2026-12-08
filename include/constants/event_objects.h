@@ -954,6 +954,7 @@ enum
     OBJ_EVENT_GFX_PW_HILDA_NPC,
     OBJ_EVENT_GFX_PW_VICTOR_NPC,   // Galar's players, as NPCs
     OBJ_EVENT_GFX_PW_GLORIA_NPC,
+    OBJ_EVENT_GFX_PW_SHADOW_LUGIA,   // Emerald's Lugia (Navel Rock's) in Shadow Lugia's colours, for a map later
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -1091,6 +1092,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE      0x111F
 #define OBJ_EVENT_PAL_TAG_HO_OH                   0x1120
 #define OBJ_EVENT_PAL_TAG_LUGIA                   0x1121
+#define OBJ_EVENT_PAL_TAG_PW_SHADOW_LUGIA         0x1170   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_RS_BRENDAN              0x1122
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124

@@ -103,6 +103,8 @@ bool32 IsShadowLugiaLook(u32 species, u32 personality);
 const u32 *GetShadowLugiaPic(bool32 isFrontPic);
 const u16 *GetShadowLugiaPalette(bool32 isShiny);
 const u8 *GetShadowLugiaIcon(void);
+#define TAG_SHADOW_LUGIA_FOLLOWER 0x5A50   // (+1 shiny)
+const u16 *GetShadowLugiaFollowerPalette(bool32 isShiny);   // for Lugia's own overworld (follower) sprite
 
 // Exp.: a Shadow Pokémon doesn't gain any; it's kept, and given to it when it's purified
 void BankShadowMonExp(struct Pokemon *mon, u32 exp);
