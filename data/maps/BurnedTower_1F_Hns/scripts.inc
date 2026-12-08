@@ -110,10 +110,15 @@ BurnedTower_1F_Hns_EventScript_Silver::
 	applymovement LOCALID_HNS_BURNED_TOWER_SILVER, Common_Movement_WalkLeft1_Hns
 	waitmovement 0
 	waitmovement 0
+	@ Pokémon World (hand-edited after import_hns.py): a visitor who has never met Silver
+	checkmet CHAR_SILVER
+	goto_if_eq VAR_RESULT, FALSE, BurnedTower_1F_Hns_EventScript_SilverFirstMeeting
 	msgbox BurnedTowerSilver_BeforeText_Hns, MSGBOX_DEFAULT
 	call_if_eq VAR_HNS_STARTER_MON, 0, BurnedTower_1F_Hns_Silver_Battle_Cyndaquil
 	call_if_eq VAR_HNS_STARTER_MON, 1, BurnedTower_1F_Hns_Silver_Battle_Totodile
 	call_if_eq VAR_HNS_STARTER_MON, 2, BurnedTower_1F_Hns_Silver_Battle_Chikorita
+BurnedTower_1F_Hns_EventScript_SilverAfterBattle::
+	setmet CHAR_SILVER
 	playbgm MUS_HG_RIVAL_EXIT, TRUE
 	msgbox BurnedTowerSilver_AfterText1_Hns, MSGBOX_DEFAULT
 	closemessage
@@ -138,6 +143,46 @@ BurnedTower_1F_Hns_EventScript_Silver::
 	setvar VAR_ECRUTEAK_CITY_STATE, 3
 	release
 	end
+
+BurnedTower_1F_Hns_EventScript_SilverFirstMeeting::
+	msgbox BurnedTowerSilver_FirstMeetingText_Hns, MSGBOX_DEFAULT
+	call_if_eq VAR_HNS_STARTER_MON, 0, BurnedTower_1F_Hns_Silver_BattleFirst_Cyndaquil
+	call_if_eq VAR_HNS_STARTER_MON, 1, BurnedTower_1F_Hns_Silver_BattleFirst_Totodile
+	call_if_eq VAR_HNS_STARTER_MON, 2, BurnedTower_1F_Hns_Silver_BattleFirst_Chikorita
+	goto BurnedTower_1F_Hns_EventScript_SilverAfterBattle
+
+BurnedTower_1F_Hns_Silver_BattleFirst_Cyndaquil::
+	trainerbattle_no_intro TRAINER_RIVAL_CYNDAQUIL_3, BurnedTowerSilver_FirstMeetingWinText_Hns
+	return
+
+BurnedTower_1F_Hns_Silver_BattleFirst_Totodile::
+	trainerbattle_no_intro TRAINER_RIVAL_TOTODILE_3, BurnedTowerSilver_FirstMeetingWinText_Hns
+	return
+
+BurnedTower_1F_Hns_Silver_BattleFirst_Chikorita::
+	trainerbattle_no_intro TRAINER_RIVAL_CHIKORITA_3, BurnedTowerSilver_FirstMeetingWinText_Hns
+	return
+
+BurnedTowerSilver_FirstMeetingText_Hns:
+	.string "..............................\p"
+	.string "...Who are you?\n"
+	.string "Humph. Doesn't matter.\p"
+	.string "I came looking for some\n"
+	.string "legendary POKéMON they say\l"
+	.string "roost here.\p"
+	.string "But there's nothing here!\p"
+	.string "Nothing, after all the effort\n"
+	.string "of coming to this dump?\l"
+	.string "And now some stranger's\l"
+	.string "sniffing around, too.\p"
+	.string "Get out of my way!$"
+
+BurnedTowerSilver_FirstMeetingWinText_Hns:
+	.string "...Humph!\p"
+	.string "I only lost because my\n"
+	.string "POKéMON are weak.\p"
+	.string "Remember this. I'm going to be\n"
+	.string "the toughest TRAINER there is.$"
 
 BurnedTower_1F_Hns_Silver_Battle_Cyndaquil::
 	trainerbattle_no_intro TRAINER_RIVAL_CYNDAQUIL_3, BurnedTowerSilver_WinText_Hns

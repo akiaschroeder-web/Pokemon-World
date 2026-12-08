@@ -326,10 +326,17 @@ CanalaveCity_EventScript_SNVis_CANAL_BARRY_End:
 CanalaveCity_EventScript_SNBarry::
 	lock
 	faceplayer
+	@ Pokémon World: a visitor who has never met Barry gets his introduction (FLAG_TEMP_1)
+	checkmet CHAR_SINNOH_RIVAL
+	call_if_eq VAR_RESULT, FALSE, CanalaveCity_EventScript_SNBarry_FirstMeeting
 	checkitem ITEM_HM_STRENGTH
 	goto_if_eq VAR_RESULT, FALSE, CanalaveCity_EventScript_SNBarry_NoHM
+	goto_if_set FLAG_TEMP_1, CanalaveCity_EventScript_SNBarry_IntroFirst
 	msgbox CanalaveCity_EventScript_SNBarry_Intro, MSGBOX_DEFAULT
+CanalaveCity_EventScript_SNBarry_Battle:
+	setmet CHAR_SINNOH_RIVAL
 	closemessage
+	goto_if_set FLAG_TEMP_1, CanalaveCity_EventScript_SNBarry_BattleFirst
 	switch VAR_SN_STARTER_MON
 	case 0, CanalaveCity_EventScript_SNBarry_B0
 	case 1, CanalaveCity_EventScript_SNBarry_B1
@@ -344,7 +351,9 @@ CanalaveCity_EventScript_SNBarry_B2:
 	trainerbattle_no_intro TRAINER_SN_BARRY_6, CanalaveCity_EventScript_SNBarry_Defeat
 	goto CanalaveCity_EventScript_SNBarry_After
 CanalaveCity_EventScript_SNBarry_After:
+	goto_if_set FLAG_TEMP_1, CanalaveCity_EventScript_SNBarry_PostFirstMsg
 	msgbox CanalaveCity_EventScript_SNBarry_Post, MSGBOX_DEFAULT
+CanalaveCity_EventScript_SNBarry_Leave:
 	closemessage
 	sn_walkto VAR_LAST_TALKED, 3, 25, SN_SPEED_FAST, 0, 0, 0
 	waitmovement VAR_LAST_TALKED
@@ -354,9 +363,77 @@ CanalaveCity_EventScript_SNBarry_After:
 	end
 
 CanalaveCity_EventScript_SNBarry_NoHM:
+	goto_if_set FLAG_TEMP_1, CanalaveCity_EventScript_SNBarry_NoHMFirst
 	msgbox CanalaveCity_EventScript_SNBarry_NoHMT, MSGBOX_DEFAULT
 	release
 	end
+
+@ Pokémon World: Barry meeting a Sinnoh visitor for the first time
+CanalaveCity_EventScript_SNBarry_FirstMeeting::
+	setflag FLAG_TEMP_1
+	return
+
+CanalaveCity_EventScript_SNBarry_IntroFirst::
+	msgbox CanalaveCity_Text_SNBarry_IntroFirst, MSGBOX_DEFAULT
+	goto CanalaveCity_EventScript_SNBarry_Battle
+
+CanalaveCity_EventScript_SNBarry_BattleFirst::
+	switch VAR_SN_STARTER_MON
+	case 0, CanalaveCity_EventScript_SNBarry_BF0
+	case 1, CanalaveCity_EventScript_SNBarry_BF1
+	case 2, CanalaveCity_EventScript_SNBarry_BF2
+CanalaveCity_EventScript_SNBarry_BF0:
+	trainerbattle_no_intro TRAINER_SN_BARRY_4, CanalaveCity_Text_SNBarry_DefeatFirst
+	goto CanalaveCity_EventScript_SNBarry_After
+CanalaveCity_EventScript_SNBarry_BF1:
+	trainerbattle_no_intro TRAINER_SN_BARRY_5, CanalaveCity_Text_SNBarry_DefeatFirst
+	goto CanalaveCity_EventScript_SNBarry_After
+CanalaveCity_EventScript_SNBarry_BF2:
+	trainerbattle_no_intro TRAINER_SN_BARRY_6, CanalaveCity_Text_SNBarry_DefeatFirst
+	goto CanalaveCity_EventScript_SNBarry_After
+
+CanalaveCity_EventScript_SNBarry_PostFirstMsg::
+	msgbox CanalaveCity_Text_SNBarry_PostFirst, MSGBOX_DEFAULT
+	goto CanalaveCity_EventScript_SNBarry_Leave
+
+CanalaveCity_EventScript_SNBarry_NoHMFirst::
+	msgbox CanalaveCity_Text_SNBarry_NoHMFirst, MSGBOX_DEFAULT
+	release
+	end
+
+CanalaveCity_Text_SNBarry_IntroFirst:
+	.string "BARRY: Whoa! Hey, you! Yeah, you!\p"
+	.string "You're a TRAINER, right? I can tell!\n"
+	.string "I'm BARRY, from TWINLEAF TOWN!\p"
+	.string "You're going to challenge the GYM\n"
+	.string "LEADER up past here, aren't you?\p"
+	.string "Someone should check if you're ready\n"
+	.string "for this! And that someone is me,\l"
+	.string "with my brand-new GYM BADGE!$"
+
+CanalaveCity_Text_SNBarry_DefeatFirst:
+	.string "BARRY: Argh! What?!\n"
+	.string "Who ARE you?!$"
+
+CanalaveCity_Text_SNBarry_PostFirst:
+	.string "BARRY: Okay, okay, you're pretty good.\n"
+	.string "For someone I just met!\p"
+	.string "But listen up! Who's going to take on\n"
+	.string "the POKéMON LEAGUE and become the\l"
+	.string "CHAMPION? Me! That's who!\p"
+	.string "You should go to IRON ISLAND and\n"
+	.string "toughen up some more.\p"
+	.string "That's what I did before going to\n"
+	.string "the GYM! See you around!$"
+
+CanalaveCity_Text_SNBarry_NoHMFirst:
+	.string "BARRY: Whoa! Hey, you! Yeah, you!\p"
+	.string "You're a TRAINER, right? I'm BARRY,\n"
+	.string "from TWINLEAF TOWN!\p"
+	.string "You're heading for the GYM? Not\n"
+	.string "without STRENGTH, you aren't!\p"
+	.string "Go to IRON ISLAND and get the HM.\n"
+	.string "I'll wait right here! Hurry up!$"
 CanalaveCity_EventScript_SNBarry_Intro:
 	.string "BARRY: Whoops! Hey, {PLAYER}!\p"
 	.string "You’re going to challenge the Gym\n"
