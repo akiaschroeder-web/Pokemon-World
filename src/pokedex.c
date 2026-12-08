@@ -164,6 +164,7 @@ static void ClearSearchParameterBoxText(void);
 
 // const rom data
 #include "data/pokemon/pokedex_orders.h"
+#include "data/pw_dex_labels.h"
 
 static const struct OamData sOamData_ScrollBar =
 {
@@ -1510,8 +1511,8 @@ void CB2_OpenPokedex(void)
         sPokedexView->selectedPokemon = sLastSelectedPokemon;
         sPokedexView->pokeBallRotation = sPokeBallRotation;
         sPokedexView->selectedScreen = AREA_SCREEN;
-        sPokedexView->seenCount = PW_DexPageCount(sPokedexView->dexMode, FLAG_GET_SEEN);   // Pokémon World: the page's counts
-        sPokedexView->ownCount = PW_DexPageCount(sPokedexView->dexMode, FLAG_GET_CAUGHT);
+        sPokedexView->seenCount = GetNationalPokedexCount(FLAG_GET_SEEN);   // Pokémon World: the second row is always National's;
+        sPokedexView->ownCount = GetNationalPokedexCount(FLAG_GET_CAUGHT);  // the first is the page's (CreateInterfaceSprites)
         sPokedexView->initialVOffset = 8;
         gMain.state++;
         break;
@@ -2823,6 +2824,7 @@ static void CreateInterfaceSprites(u8 page)
         else
         {
             u16 seenOwnedCount;
+            u32 labelMode;
             // Changes sprite distance based on the seen count (owned count can't ever be bigger than it)
             u8 counterXDist  = 7;
             u8 counterX1s    = sPokedexView->seenCount > 999 ? 57 : 56;
@@ -2835,6 +2837,14 @@ static void CreateInterfaceSprites(u8 page)
             // Own text
             spriteId = CreateSprite(&sSeenOwnTextSpriteTemplate, 32, 76, 1);
             StartSpriteAnim(&gSprites[spriteId], 1);
+
+            // Pokémon World: the first row is the page's region (or the player's own region's on the
+            // National page), its name drawn over the HOENN label's tiles
+            labelMode = PW_IsRegionalDexMode(sPokedexView->dexMode) ? sPokedexView->dexMode : PW_GetDexModeForRegion(PW_GetStartRegion());
+            if (PW_IsRegionalDexMode(labelMode))
+                CpuCopy32(sPwDexLabelTiles[labelMode], (void *)(OBJ_VRAM0 + (GetSpriteTileStartByTag(TAG_DEX_INTERFACE) + 160) * TILE_SIZE_4BPP), sizeof(sPwDexLabelTiles[0]));
+            else
+                labelMode = DEX_MODE_HOENN;
 
             // Hoenn text (seen)
             CreateSprite(&sHoennNationalTextSpriteTemplate, 17, 45, 1);
@@ -2851,7 +2861,7 @@ static void CreateInterfaceSprites(u8 page)
             StartSpriteAnim(&gSprites[spriteId], 1);
 
             // Hoenn seen value - 100s
-            seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
+            seenOwnedCount = PW_DexPageCount(labelMode, FLAG_GET_SEEN);
             drawNextDigit = FALSE;
             spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX100s, 45, 1);
             digitNum = seenOwnedCount / 100;
@@ -2908,7 +2918,7 @@ static void CreateInterfaceSprites(u8 page)
             digitNum = ((sPokedexView->seenCount % 1000) % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
-            seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
+            seenOwnedCount = PW_DexPageCount(labelMode, FLAG_GET_CAUGHT);
 
             // Hoenn owned value - 100s
             drawNextDigit = FALSE;
