@@ -13,6 +13,7 @@
 #include "event_data.h"
 #include "pokemon.h"
 #include "pokemon_world.h"
+#include "string_util.h"
 #include "constants/opponents.h"
 #include "constants/trainers.h"
 
@@ -56,6 +57,13 @@ static void RaiseMon(struct Pokemon *mon, u32 level, bool32 setMoves)
         enum Species next = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, CHECK_EVO);
         if (next == SPECIES_NONE || next == species)
             break;
+        {
+            // its name follows unless the battle gave it a nickname
+            u8 name[POKEMON_NAME_LENGTH + 1];
+            GetMonData(mon, MON_DATA_NICKNAME, name);
+            if (StringCompare(name, GetSpeciesName(species)) == 0)
+                SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(next));
+        }
         species = next;
         SetMonData(mon, MON_DATA_SPECIES, &species);
         exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
