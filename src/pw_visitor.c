@@ -115,8 +115,13 @@ static void CountEarlyGatesAsDone(enum Region region)
         // past; the rest of Unova's towns keep their own scenes, each waiting on its own value
         BwScript_SkipUnovaOpening();
         break;
+    case REGION_GALAR:
+        // the SwSh hack's opening (FireRed's Oak's-lab var): Leon's starters in Postwick and the
+        // scenes after them are past (9, as after Wedgehurst's lab)
+        RaiseVar(VAR_SWSH_4055, 9);
+        break;
     default:
-        // Johto and Galar have no early gates a visitor walks into
+        // Johto has no early gates a visitor walks into
         break;
     }
 }
