@@ -225,6 +225,15 @@ Sinnoh map shared with anything outside Sinnoh (or with another Sinnoh flag) to 
 - Old saves: a Johto champion (`FLAG_HNS_IS_CHAMPION`) gets `FLAG_HNS_SYS_GAME_CLEAR` once on load (`gPwExtraSave.conversions`). Others can't be told apart, so Hoenn's flag stays as it was.
 - Debug menu → Utilities → "This region game clear on/off".
 
+## Visitors (arriving mid-story; src/pw_visitor.c, data/scripts/pw_visitor.inc)
+Decisions in the "Region Entry Story Map" doc (Q1-Q9).
+- `FLAG_PW_VISITOR_<REGION>`: set by `PW_UpdateVisitor()` (every map load, overworld.c) the first time the player is in a region they didn't start in (and has a Pokémon). Never cleared.
+- Setting it counts the early gates as done (`CountEarlyGatesAsDone`): Kanto - Viridian old man up, Oak's Route 1 stop past, no parcel at Viridian's Mart, Oak in his lab and Blue not; Cerulean's exits open (its OnTransition). Hoenn - Littleroot/Route 101 past, Oldale open. Sinnoh - Route 201's grass, `VAR_SINNOH_STORY` raised to 28 (after Eterna; Canalave's library at 31 still plays).
+- Lab scene: Birch's, Oak's (FireRed), Elm's and Rowan's labs check `PW_VisitorStarterSceneReady` on transition (VAR_TEMP_E), and on frame the professor walks down, greets the visitor and `PW_EventScript_VisitorStarter` offers the starter bag with that region's three (starter_choose.c). `PW_StoreStarterChoice` keeps the choice in the region's own starter var, in its own numbering. `FLAG_PW_VISITOR_STARTER_<REGION>` marks it done. Elm's lab is hand-edited after import_hns.py (re-running the importer loses it, as with the World Travel edits).
+- Items from home: `PW_TryHomeDelivery` (on a step): Johto's Pokégear in a parcel from the visitor's mom.
+- Jubilife's Pokétch campaign checks `FLAG_SN_RECEIVED_POKENAV` (it checked the shared system PokéNav flag).
+- Not done: Unova (a visitor's Unova is Black's new game: Juniper's lab plays Black's opening; needs Black's story state replayed to the arrival point), Galar (SwSh's raw scripts; the endorsement), Met flags, scaled rival battles (Q5), the time-skip choice (Q6), Celio without a league (Q7), Pokédex pages (Q8).
+
 ## World Travel (between the regions; src/world_travel.c, src/world_travel_scenes.c)
 
 - **Ships go through One Island.** Each harbour's sailor first asks "sail to One Island?" and plays its own
