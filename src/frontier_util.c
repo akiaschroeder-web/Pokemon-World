@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "frontier_util.h"
 #include "easy_chat.h"
 #include "event_data.h"
@@ -2649,6 +2650,7 @@ void CreateFrontierBrainPokemon(void)
         CalculateMonStats(&gParties[B_TRAINER_OPPONENT_A][monPartyId]);
         monPartyId++;
     }
+    PW_ApplyFrontierBrainGimmicks(gParties[B_TRAINER_OPPONENT_A], monPartyId, facility, symbol);   // Pokémon World
 }
 
 enum Species GetFrontierBrainMonSpecies(u8 monId)

@@ -24,4 +24,5 @@ void SetZEffect(const u8 *nextInstr);
 void AssignUsableZMoves(enum BattlerId battler, enum Move *moves);
 u32 GetZMovePower(enum Move move);
 
+enum Item PW_GetSignatureZCrystal(enum Species species, enum Move *baseMove);   // Pokémon World
 #endif // GUARD_BATTLE_Z_MOVE_H

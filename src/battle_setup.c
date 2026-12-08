@@ -2364,10 +2364,12 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     }
     Free(trainerGen);
     PW_ScaleRivalParty(sPwCurrentTrainerId, party, monsCount, trainer, monIndices);   // Pokémon World: a visitor's rival
+    PW_ApplyTrainerGimmicks(sPwCurrentTrainerId, party, monsCount, trainer);           // Mega, Z-Moves, Gigantamax
 }
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    trainerNum = PW_GetVisitorGymTeam(trainerNum);   // Pokémon World: a Gym Leader's rematch team for a player from elsewhere
     sPwCurrentTrainerId = trainerNum;   // Pokémon World: for PW_ScaleRivalParty
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {

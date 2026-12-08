@@ -95,6 +95,22 @@ static const struct SignatureZMove sSignatureZMoves[] =
     {SPECIES_SNORLAX,                 ITEM_SNORLIUM_Z,           MOVE_GIGA_IMPACT,         MOVE_PULVERIZING_PANCAKE},
 };
 
+// Pokémon World: the Z-Crystal that gives this Pokémon its own Z-Move, and the move it needs (src/pw_ace_gimmicks.c)
+enum Item PW_GetSignatureZCrystal(enum Species species, enum Move *baseMove)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sSignatureZMoves); i++)
+    {
+        if (sSignatureZMoves[i].species == species)
+        {
+            *baseMove = sSignatureZMoves[i].move;
+            return sSignatureZMoves[i].item;
+        }
+    }
+    *baseMove = MOVE_NONE;
+    return ITEM_NONE;
+}
+
 static const u8 sText_ResetStats[] = _("Reset Lowered Stats");
 static const u8 sText_StatsPlus[] = _("+ All Stats");
 static const u8 sText_StatsPlus2[] = _("++ All Stats");

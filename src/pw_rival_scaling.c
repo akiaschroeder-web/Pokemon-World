@@ -5,7 +5,8 @@
 // strongest Pokémon matches the visitor's strongest: the whole team moves up by the same number of
 // levels, evolves the way it would have by then (by level), and relearns its level-up moves unless the
 // battle gives it set moves. Teams are only ever raised, never lowered; a player who started in the
-// region fights the original teams.
+// region fights the original teams. Evil team admins' and bosses' battles are raised the same way
+// (src/pw_ace_gimmicks.c lists them).
 
 #include "global.h"
 #include "battle_setup.h"
@@ -26,7 +27,7 @@ static enum Region GetRivalRegion(u16 trainerId, const struct Trainer *trainer)
     for (i = 0; i < ARRAY_COUNT(sRivalTrainers); i++)
         if (sRivalTrainers[i].trainer == trainerId || GetTrainerStructFromId(sRivalTrainers[i].trainer) == trainer)
             return sRivalTrainers[i].region;
-    return REGION_NONE;
+    return PW_GetScaledVillainRegion(trainerId, trainer);   // evil team admins and bosses too
 }
 
 static u32 GetPlayerTopLevel(void)
