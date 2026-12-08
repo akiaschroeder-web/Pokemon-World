@@ -21,7 +21,7 @@ import nitro
 import model_sprites
 
 PIC_DIR = 'graphics/object_events/pics/unova'
-PAL_TAG_START = 0x2100     # OBJ_EVENT_PAL_TAG_UNOVA_*: after Heart & Soul's 0x1Fxx tags
+PAL_TAG_START = 0x2200     # OBJ_EVENT_PAL_TAG_UNOVA_*: after Heart & Soul's 0x1Fxx tags and Galar's 0x21xx
 
 
 def registry_index(obj):

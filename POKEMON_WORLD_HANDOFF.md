@@ -200,6 +200,24 @@ sprite chosen at setup.
 - Debug menu `Shadow Pokémon…`: make the party's first Pokémon a Shadow Pokémon, open its heart a bar, battle Shadow copies of your party, give/battle XD's.
 - Still to do: Call, snagging (Snag Machine/Ball), the heart gauge opening and its limits (no level-up, evolving, move changes...), purification, the Purify Chamber and Shadow Lugia; the Shadow look outside battle (summary screen, party).
 
+## World Travel (between the regions; src/world_travel.c, src/world_travel_scenes.c)
+
+- **Ships go through One Island.** Each harbour's sailor first asks "sail to One Island?" and plays its own
+  departure (Olivine/Vermilion: the S.S. Aqua; Lilycove: the ferry; Canalave: Eldritch's boat sails up the canal;
+  Hulbury: a new sailor on the pier, the moored ship sails off), then `WorldTravel_SailToOneIsland`.
+  One Island's sailor offers SEVII ISLANDS / OVERSEAS; overseas runs the Seagallop scene with
+  `SEAGALLOP_WORLD` (VAR_0x8007 = the stop). Castelia (the Royal Unova) is not placed yet (`IsStopAvailable`).
+- **The Undersea Line**: Goldenrod and Saffron's Magnet Train attendants show the line's menu (the Magnet Train's
+  other station still needs the Pass), Anville (Z418) and Wyndon's station (Postwick_69_Swsh) have new attendants.
+  Goldenrod/Saffron keep the Magnet Train departure, then the tunnel scene; arriving there uses VAR_TRAIN's exit.
+- **Skyla's planes**: Mistralton's runway and the department store rooftops (Celadon FRLG + HnS, Goldenrod, Lilycove,
+  Veilstone; Galar has none) have a pilot (UNOVA_OBJ71) and the plane model (OBJ_EVENT_GFX_PW_SKYLA_PLANE).
+  Talk, fade, the flight scene, then the rooftop.
+- Menus list the mode's stops outside the region you're in (dynmultichoice from `WorldTravel_PushDestinations`).
+- **Unlocks are not designed yet**: `WorldTravel_IsOpen` only checks FLAG_WORLD_TRAVEL_DEBUG (Debug > Utilities >
+  "World Travel all open on/off"). The story's flags go there.
+- Art: `tools/pokemon_world/world_travel_art.py` (drawn in code) -> graphics/world_travel/.
+
 ## Known gaps / not yet played (Johto stages 1–7)
 - ~~Wild battles turning into doubles~~ (fixed): a web-only compiler problem. Expansion's `if_comptime` (`include/metaprogram.h`) relies on a GCC trick that clang (Emscripten) folds the other way, so in the browser every `RandomPercentage()` was a coin flip (the 0% double-battle chance gave doubles half the time; battle effect chances too). It now has a clang version. The GBA build (GCC) was never affected.
 - ~~The GS Ball can't be thrown~~ (fixed): it's a Poké Ball again, as in Heart & Soul (`BALL_GS`, a sure catch, Heart & Soul's ball sprite), in the Poké Balls pocket and still Kurt's Celebi item (can't be sold or tossed). A follower caught in it comes out of an ordinary Poké Ball (no overworld GS Ball sprite).
