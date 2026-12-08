@@ -30,7 +30,7 @@ Hulbury_5_Swsh_EventScript_WorldSailor::
 	end
 
 Hulbury_5_Swsh_EventScript_WorldSail::
-	msgbox WorldTravel_Text_AllAboard, MSGBOX_DEFAULT
+	msgbox WorldTravel_Text_SettingSail, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_HULBURY_WORLD_SAILOR, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
@@ -165,6 +165,10 @@ WorldTravel_Text_SailToOneIsland::
 WorldTravel_Text_HulburyCargo::
 	.string "This ship only carries cargo for now.\n"
 	.string "Maybe someday it'll take passengers!$"
+
+WorldTravel_Text_SettingSail::
+	.string "All aboard!\n"
+	.string "We're setting sail!$"
 
 WorldTravel_Text_SeviiIslands::
 	.string "SEVII ISLANDS$"
