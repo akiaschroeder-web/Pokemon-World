@@ -924,6 +924,23 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugAiSwitchPick(void)
     }
 }
 
+// The harness: the opponent's team as built (species, level, held item, Tera Type, Dynamax level,
+// Gigantamax factor, moves), to check the important trainers' mechanics (src/pw_ace_gimmicks.c)
+EMSCRIPTEN_KEEPALIVE void Web_DebugEnemyParty(int unused)
+{
+    u32 i;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        emscripten_log(1, "[enemy] %u: species %u lv %u item %u tera %u dmax %u gmax %u moves %u %u %u %u", i,
+            GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_LEVEL), GetMonData(mon, MON_DATA_HELD_ITEM),
+            GetMonData(mon, MON_DATA_TERA_TYPE), GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), GetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR),
+            GetMonData(mon, MON_DATA_MOVE1), GetMonData(mon, MON_DATA_MOVE2), GetMonData(mon, MON_DATA_MOVE3), GetMonData(mon, MON_DATA_MOVE4));
+    }
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
 {
     if (type == 0)
