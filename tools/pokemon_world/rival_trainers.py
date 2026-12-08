@@ -6,7 +6,7 @@ Heart & Soul's Silver (TRAINER_CLASS_RIVAL), Unova's Cheren and Bianca, Galar's 
 import re
 
 RULES = [
-    ('src/data/trainers.party', 'REGION_HOENN', lambda i, n, c: re.match(r'TRAINER_(MAY|BRENDAN)_(ROUTE_|RUSTBORO|LILYCOVE)', i)),
+    ('src/data/trainers.party', 'REGION_HOENN', lambda i, n, c: re.match(r'TRAINER_(MAY|BRENDAN)_(ROUTE_|RUSTBORO|LILYCOVE|VICTORY_ROAD)', i)),
     ('src/data/trainers.party', 'REGION_SINNOH', lambda i, n, c: i.startswith('TRAINER_SN_BARRY_')),
     ('src/data/trainers_frlg.party', 'REGION_KANTO', lambda i, n, c: c.startswith('Rival Early') or c.startswith('Rival Late')),
     ('src/data/trainers_hns.party', 'REGION_JOHTO', lambda i, n, c: c == 'TRAINER_CLASS_RIVAL'),

@@ -181,7 +181,7 @@
 #define TRAINER_FRANKLIN                    170
 #define TRAINER_KEVIN                       171
 #define TRAINER_JACK                        172
-#define TRAINER_DUDLEY                      173
+#define TRAINER_MAY_VICTORY_ROAD_TORCHIC 173   // Pokémon World: the rival before Victory Road (was TRAINER_DUDLEY, unused)
 #define TRAINER_CHAD                        174
 #define TRAINER_TONY_2                      175
 #define TRAINER_TONY_3                      176
@@ -576,7 +576,7 @@
 #define TRAINER_CATHERINE_5                 565
 #define TRAINER_JULIO                       566
 #define TRAINER_GRUNT_SEAFLOOR_CAVERN_5     567
-#define TRAINER_GRUNT_UNUSED                568
+#define TRAINER_MAY_VICTORY_ROAD_TREECKO 568   // Pokémon World: the rival before Victory Road (was TRAINER_GRUNT_UNUSED, unused)
 #define TRAINER_GRUNT_MT_PYRE_4             569
 #define TRAINER_GRUNT_JAGGED_PASS           570
 #define TRAINER_MARC                        571
@@ -859,10 +859,10 @@
 #define TRAINER_MARIELA                     848
 #define TRAINER_ALVARO                      849
 #define TRAINER_EVERETT                     850
-#define TRAINER_RED                         851
-#define TRAINER_LEAF                        852
-#define TRAINER_BRENDAN_PLACEHOLDER         853
-#define TRAINER_MAY_PLACEHOLDER             854
+#define TRAINER_BRENDAN_VICTORY_ROAD_MUDKIP 851   // Pokémon World: the rival before Victory Road (was TRAINER_RED, unused)
+#define TRAINER_BRENDAN_VICTORY_ROAD_TREECKO 852   // Pokémon World: the rival before Victory Road (was TRAINER_LEAF, unused)
+#define TRAINER_BRENDAN_VICTORY_ROAD_TORCHIC 853   // Pokémon World: the rival before Victory Road (was TRAINER_BRENDAN_PLACEHOLDER, unused)
+#define TRAINER_MAY_VICTORY_ROAD_MUDKIP 854   // Pokémon World: the rival before Victory Road (was TRAINER_MAY_PLACEHOLDER, unused)
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled

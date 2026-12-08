@@ -1740,6 +1740,7 @@
 #define FLAG_PW_MET_START                                 (PW_FLAGS_START + 0x5C)
 // Hop waiting for a Galar visitor at the harbour or station (data/scripts/pw_visitor.inc)
 #define FLAG_PW_HIDE_ARRIVAL_HOP                          (PW_FLAGS_START + 0xD2)
+#define FLAG_PW_EVER_GRANDE_RIVAL                         (PW_FLAGS_START + 0xD3)   // the rival's battle before Victory Road (and hides them)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)
