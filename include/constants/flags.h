@@ -1721,6 +1721,14 @@
 #define FLAG_UNOVA_VISITED_UNDELLA_TOWN                   (PW_FLAGS_START + 0x4D)
 #define FLAG_UNOVA_VISITED_BLACK_CITY                     (PW_FLAGS_START + 0x4E)
 #define FLAG_UNOVA_VISITED_ANVILLE_TOWN                   (PW_FLAGS_START + 0x4F)
+// Visitors: set the first time you enter a region that isn't the one you started in, so you arrived
+// in the middle of its story (src/pw_visitor.c). Never cleared. Scenes that need a visitor version check these.
+#define FLAG_PW_VISITOR_KANTO                             (PW_FLAGS_START + 0x50)
+#define FLAG_PW_VISITOR_JOHTO                             (PW_FLAGS_START + 0x51)
+#define FLAG_PW_VISITOR_HOENN                             (PW_FLAGS_START + 0x52)
+#define FLAG_PW_VISITOR_SINNOH                            (PW_FLAGS_START + 0x53)
+#define FLAG_PW_VISITOR_UNOVA                             (PW_FLAGS_START + 0x54)
+#define FLAG_PW_VISITOR_GALAR                             (PW_FLAGS_START + 0x55)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

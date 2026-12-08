@@ -4,7 +4,9 @@ CeruleanCity_Frlg_MapScripts::
 
 CeruleanCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_CERULEAN_CITY
+	goto_if_set FLAG_PW_VISITOR_KANTO, CeruleanCity_EventScript_ExitsOpen   @ Pokémon World: a visitor came north from Vermilion
 	call_if_unset FLAG_GOT_SS_TICKET, CeruleanCity_EventScript_BlockExits
+CeruleanCity_EventScript_ExitsOpen::
 	end
 
 CeruleanCity_EventScript_BlockExits::

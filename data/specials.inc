@@ -765,3 +765,4 @@ gSpecials::
 	def_special WorldTravel_SailToOneIsland
 	def_special WorldTravel_SkipsSSAnne
 	def_special PW_IsAnyGameClear
+	def_special PW_IsVisitorHere

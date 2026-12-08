@@ -57,8 +57,14 @@ extern bool8 gPwSubwayBattle;   // a Battle Subway battle (bw_cmds_b.inc): no EX
 bool32 PW_GetBirthday(u8 *month, u8 *day);       // FALSE: none given (a game started before it was asked)
 
 enum Region PW_GetStartRegion(void);
-u16 PW_GetGameClearFlag(void);
-bool8 PW_IsAnyGameClear(void);   // specialvar too: any region's Hall of Fame (the PC's Hall of Fame option)   // the game-clear flag of the region the player is in (each region has its own)
+u16 PW_GetGameClearFlag(void);   // the game-clear flag of the region the player is in (each region has its own)
+bool8 PW_IsAnyGameClear(void);   // specialvar too: any region's Hall of Fame (the PC's Hall of Fame option)
+
+// Visitors (src/pw_visitor.c): arrived in a region's story somewhere other than its first town
+u16 PW_GetVisitorFlag(enum Region region);   // FLAG_PW_VISITOR_*, 0 for regions without a story
+bool32 PW_IsVisitor(enum Region region);
+bool8 PW_IsVisitorHere(void);                // specialvar: a visitor to the region the player is in
+void PW_UpdateVisitor(void);                 // on every map load: sets the flag on the first visit
 enum PwDesign PW_GetPlayerDesign(void);
 enum PwDesign PW_GetRivalDesign(void);
 

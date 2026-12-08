@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "shadow_pokemon.h"
 #include "bw_script.h"
 #include "bw_rail.h"   // Pokémon World: Black's rails
@@ -911,6 +912,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ResetCyclingRoadChallengeData();
     RestartWildEncounterImmunitySteps();
     SetSinnohVisitedFlag(); // Pokémon World: Sinnoh's Fly flags (src/region_map.c)
+    PW_UpdateVisitor();     // Pokémon World: arrived in another region's story (src/pw_visitor.c)
 #if FREE_MATCH_CALL == FALSE
     TryUpdateRandomTrainerRematches(mapGroup, mapNum);
 #endif //FREE_MATCH_CALL
@@ -981,6 +983,7 @@ static void LoadMapFromWarp(bool32 a1)
     ResetCyclingRoadChallengeData();
     RestartWildEncounterImmunitySteps();
     SetSinnohVisitedFlag(); // Pokémon World: Sinnoh's Fly flags (src/region_map.c)
+    PW_UpdateVisitor();     // Pokémon World: arrived in another region's story (src/pw_visitor.c)
 #if FREE_MATCH_CALL == FALSE
     TryUpdateRandomTrainerRematches(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
 #endif //FREE_MATCH_CALL
