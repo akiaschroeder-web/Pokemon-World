@@ -1253,7 +1253,7 @@
       "y": 55,
       "elevation": 3,
       "item": "ITEM_STARDUST",
-      "flag": "FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET"
+      "flag": "FLAG_SN_HIDDEN_ITEM_TRICK_HOUSE_NUGGET"
     }
   ]
 }

@@ -46,7 +46,7 @@ OreburghCity_PokemonCenter_1F_Text_PtNpc3:
 OreburghCity_PokemonCenter_1F_EventScript_PtNpc4::
 	lock
 	faceplayer
-	goto_if_set FLAG_SYS_GAME_CLEAR, OreburghCity_PokemonCenter_1F_EventScript_PtNpc4_SNVar0
+	goto_if_set FLAG_SN_GAME_CLEAR, OreburghCity_PokemonCenter_1F_EventScript_PtNpc4_SNVar0
 	msgbox OreburghCity_PokemonCenter_1F_Text_PtNpc4, MSGBOX_DEFAULT
 	release
 	end

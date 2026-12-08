@@ -28,8 +28,8 @@ extern unsigned char gPlatformFlash[];
 void AgbMain(void);
 
 #include "save_upgrade.h"
-#define FLASH_SIZE 0x24000   // 36 save sectors (include/save.h); saves of 0x20000 are the old layout,
-                             // of 0x22000/0x23000 from before the Shadow/Purify Chamber sectors (read as they are)
+#define FLASH_SIZE 0x25000   // 37 save sectors (include/save.h); saves of 0x20000 are the old layout,
+                             // of 0x22000-0x24000 from before the Shadow/Purify Chamber/extra sectors (read as they are)
 
 
 static u16 sGbaFrame[DISPLAY_WIDTH * DISPLAY_HEIGHT];

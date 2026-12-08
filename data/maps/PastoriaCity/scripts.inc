@@ -149,7 +149,7 @@ PastoriaCity_EventScript_SNBarry::
 	faceplayer
 	msgbox PastoriaCity_EventScript_SNBarry_Intro, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, PastoriaCity_EventScript_SNBarry_B0
 	case 1, PastoriaCity_EventScript_SNBarry_B1
 	case 2, PastoriaCity_EventScript_SNBarry_B2

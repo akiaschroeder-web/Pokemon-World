@@ -1073,6 +1073,7 @@ gStdScripts_End::
 
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
+	call PokemonLeague_EventScript_ResetEliteFour   @ Pokémon World: Sinnoh's
 	goto EventScript_ResetMrBriney
 	end
 

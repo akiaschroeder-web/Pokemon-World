@@ -1089,7 +1089,8 @@ static void CB2_GiveStarter(void)
 {
     u16 starterMon;
 
-    *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
+    // Pokémon World: Sinnoh's starter is kept apart from Hoenn's (the rivals' teams follow them)
+    *GetVarPointer(GetCurrentRegion() == REGION_SINNOH ? VAR_SN_STARTER_MON : VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
     ScriptGiveMon(starterMon, 5, ITEM_NONE);
     ResetTasks();

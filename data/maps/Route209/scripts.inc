@@ -237,7 +237,7 @@ Route209_EventScript_SNTower::
 	goto_if_set FLAG_SN_DONE_SPIRITOMB, Route209_EventScript_SNTowerText
 	checkitem ITEM_ODD_KEYSTONE
 	goto_if_eq VAR_RESULT, FALSE, Route209_EventScript_SNTowerText
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Route209_EventScript_SNTowerText
+	goto_if_unset FLAG_SN_GAME_CLEAR, Route209_EventScript_SNTowerText
 	msgbox Route209_Text_SNPutKeystone, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route209_EventScript_SNTowerEnd
 	removeitem ITEM_ODD_KEYSTONE

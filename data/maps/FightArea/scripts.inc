@@ -163,7 +163,7 @@ FightArea_EventScript_SNMulti::
 	msgbox FightArea_EventScript_SNMulti_V2, MSGBOX_DEFAULT
 	msgbox FightArea_EventScript_SNMulti_B4, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 1, FightArea_EventScript_SNMulti_P1
 	case 2, FightArea_EventScript_SNMulti_P2
 	setfollowernpc LOCALID_SN_FIGHTAREA_BARRY, FNPC_ALL_LAND, 0, PARTNER_BARRY_CHIMCHAR

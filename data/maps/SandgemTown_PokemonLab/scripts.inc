@@ -68,7 +68,7 @@ SandgemLab_EventScript_PtDexYes:
 SandgemLab_EventScript_Rowan::
 	lock
 	faceplayer
-	goto_if_set FLAG_SYS_GAME_CLEAR, SandgemLab_EventScript_SNRowanDex
+	goto_if_set FLAG_SN_GAME_CLEAR, SandgemLab_EventScript_SNRowanDex
 SandgemLab_EventScript_RowanNormal:
 	msgbox SandgemLab_Text_RowanAdvice, MSGBOX_DEFAULT
 	release
@@ -505,9 +505,9 @@ SandgemLab_Text_PtCounterpart:
 
 SandgemLab_Text_PtCounterpart_ScrD:
 	bufferspeciesname STR_VAR_2, SPECIES_PIPLUP
-	goto_if_eq VAR_STARTER_MON, 0, SandgemLab_Text_PtCounterpart_ScrD2
+	goto_if_eq VAR_SN_STARTER_MON, 0, SandgemLab_Text_PtCounterpart_ScrD2
 	bufferspeciesname STR_VAR_2, SPECIES_TURTWIG
-	goto_if_eq VAR_STARTER_MON, 1, SandgemLab_Text_PtCounterpart_ScrD2
+	goto_if_eq VAR_SN_STARTER_MON, 1, SandgemLab_Text_PtCounterpart_ScrD2
 	bufferspeciesname STR_VAR_2, SPECIES_CHIMCHAR
 SandgemLab_Text_PtCounterpart_ScrD2:
 	checkplayergender

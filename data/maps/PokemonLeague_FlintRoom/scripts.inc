@@ -13,19 +13,19 @@ PokemonLeague_FlintRoom_EventScript_PlayerTurnNorth::
 	end
 
 PokemonLeague_FlintRoom_OnFrame:
-	map_script_2 VAR_ELITE_4_STATE, 2, PokemonLeague_FlintRoom_EventScript_WalkInCloseDoor
+	map_script_2 VAR_SN_ELITE_4_STATE, 2, PokemonLeague_FlintRoom_EventScript_WalkInCloseDoor
 	.2byte 0
 
 PokemonLeague_FlintRoom_EventScript_WalkInCloseDoor::
 	lockall
 	call PokemonLeague_EliteFour_EventScript_WalkInCloseDoor
-	setvar VAR_ELITE_4_STATE, 3
+	setvar VAR_SN_ELITE_4_STATE, 3
 	releaseall
 	end
 
 PokemonLeague_FlintRoom_OnLoad:
-	call_if_set FLAG_DEFEATED_ELITE_4_GLACIA, PokemonLeague_FlintRoom_EventScript_ResetAdvanceToNextRoom
-	call_if_eq VAR_ELITE_4_STATE, 3, PokemonLeague_FlintRoom_EventScript_CloseDoor
+	call_if_set FLAG_SN_DEFEATED_ELITE_4_GLACIA, PokemonLeague_FlintRoom_EventScript_ResetAdvanceToNextRoom
+	call_if_eq VAR_SN_ELITE_4_STATE, 3, PokemonLeague_FlintRoom_EventScript_CloseDoor
 	end
 
 PokemonLeague_FlintRoom_EventScript_ResetAdvanceToNextRoom::
@@ -39,10 +39,10 @@ PokemonLeague_FlintRoom_EventScript_CloseDoor::
 PokemonLeague_FlintRoom_EventScript_Glacia::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_ELITE_4_GLACIA, PokemonLeague_FlintRoom_EventScript_PostBattleSpeech
+	goto_if_set FLAG_SN_DEFEATED_ELITE_4_GLACIA, PokemonLeague_FlintRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox PokemonLeague_FlintRoom_Text_IntroSpeech, MSGBOX_DEFAULT
-	goto_if_set FLAG_SYS_GAME_CLEAR, PokemonLeague_FlintRoom_EventScript_SNRematchBattle
+	goto_if_set FLAG_SN_GAME_CLEAR, PokemonLeague_FlintRoom_EventScript_SNRematchBattle
 	trainerbattle_no_intro TRAINER_SN_FLINT_1, PokemonLeague_FlintRoom_Text_Defeat
 PokemonLeague_FlintRoom_EventScript_SNAfterBattle:
 	goto PokemonLeague_FlintRoom_EventScript_Defeated
@@ -54,7 +54,7 @@ PokemonLeague_FlintRoom_EventScript_PostBattleSpeech::
 	end
 
 PokemonLeague_FlintRoom_EventScript_Defeated::
-	setflag FLAG_DEFEATED_ELITE_4_GLACIA
+	setflag FLAG_SN_DEFEATED_ELITE_4_GLACIA
 	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
 	msgbox PokemonLeague_FlintRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 	release

@@ -10,7 +10,7 @@ Pokémon World is a fan game that puts the main-series regions into one game you
 | Region | Source | Status |
 |---|---|---|
 | Hoenn | pokeemerald-expansion (Emerald) | In the game |
-| Sinnoh | LiderMorti00's Sinnoh port on pokeemerald-expansion | In the game (flag split still partly to do) |
+| Sinnoh | LiderMorti00's Sinnoh port on pokeemerald-expansion | In the game; its flags are split from Hoenn's (see "Sinnoh's own flags") |
 | Kanto | FireRed (pokefirered), merged in; after the time skip, Heart & Soul's Gold/Silver-era Kanto | In the game: FireRed's Kanto first, then the Gold/Silver-era one after Johto's Champion |
 | Johto | The Heart & Soul pokeemerald-expansion project | In the game (maps, story, trainers, wild Pokémon, HGSS music); can be the starting region |
 | Unova | Pokémon Black (the owner's ROM), drawn in 3D | All zones, BW's scripts, trainers, items, music; startable; see “Unova” below |
@@ -200,6 +200,24 @@ sprite chosen at setup.
 - Debug menu `Shadow Pokémon…`: make the party's first Pokémon a Shadow Pokémon, open its heart a bar, battle Shadow copies of your party, give/battle XD's.
 - Still to do: Call, snagging (Snag Machine/Ball), the heart gauge opening and its limits (no level-up, evolving, move changes...), purification, the Purify Chamber and Shadow Lugia; the Shadow look outside battle (summary screen, party).
 
+## Sinnoh's own flags (the split from Hoenn)
+
+The Sinnoh port reused Emerald's flag numbers. `tools/pokemon_world/sinnoh_flag_split.py` moved every one a
+Sinnoh map shared with anything outside Sinnoh (or with another Sinnoh flag) to Sinnoh's own range:
+- `FLAG_SINNOH_START` (0x3000) to 0x33FF, kept in their own save sector (`SECTOR_ID_PW_EXTRA`, `include/pw_extra_save.h`;
+  the save is now 37 sectors, 0x25000 bytes). Hidden items use ids from `SINNOH_HIDDEN_ITEM_ID_BASE` (0x1F00), like Unova's.
+- Names only Sinnoh used keep their name (new value in `include/constants/flags_sinnoh.h`, generated); Hoenn names a
+  Sinnoh map used got a Sinnoh copy, `FLAG_SN_<name>` (items, hidden items, hide flags, gym and Elite Four flags).
+- Vars: `VAR_SN_ELITE_4_STATE`, `VAR_SN_MAUVILLE_GYM_STATE` (Sunyshore Gym), `VAR_SN_SLATEPORT_FAN_CLUB_STATE`,
+  `VAR_SN_STARTER_MON` (ChooseStarter writes it in Sinnoh).
+- Sinnoh's Hall of Fame sets `FLAG_SN_GAME_CLEAR` (GameClear in Sinnoh), resets its own Elite Four (also on a whiteout),
+  continues in Twinleaf, and no longer runs Hoenn's game-clear script.
+- Old saves: with Sinnoh progress (`VAR_SINNOH_STORY` > 0), Sinnoh's flags are copied from their old numbers once
+  (`src/pw_extra_save.c`, table `src/data/sinnoh_flag_moves.h`). Hoenn flags Sinnoh had already changed stay changed.
+- Check after adding Sinnoh content: `python3 tools/pokemon_world/sinnoh_flag_split.py --check` (lists any number
+  Sinnoh shares again). Shared on purpose: system flags (Pokédex, Pokémon, running shoes…), FLAG_IS_CHAMPION, days.
+- Not done: Galar's Hall of Fame (`EnterHallOfFame`) still sets Hoenn's FLAG_SYS_GAME_CLEAR.
+
 ## World Travel (between the regions; src/world_travel.c, src/world_travel_scenes.c)
 
 - **Ships go through One Island.** Each harbour's sailor first asks "sail to One Island?" and plays its own
@@ -257,7 +275,7 @@ Working in the browser: boot, intro, title, main menu, the PW character select, 
    - ~~the Johto port from Heart & Soul~~ (done, Johto stages 1–7; see the known gaps below)
    - ~~the Kanto time change~~ (done: at Johto's first Hall of Fame)
    - ~~region-based battle music~~ (done, Johto stage 4)
-   - the rest of the Sinnoh flag split
+   - ~~the rest of the Sinnoh flag split~~ (done: see "Sinnoh's own flags")
    - ~~a Town Map per region~~ (done: each region's Town Map / Fly map; Fly stays within the region, see the known gaps)
    - Sinnoh's visited flags in its own map scripts, as part of the Sinnoh flag split (for now entering a place sets them)
    - the Badge Case

@@ -507,7 +507,7 @@
       "y": 3,
       "elevation": 3,
       "item": "ITEM_BIG_MUSHROOM",
-      "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP"
+      "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_127_HP_UP"
     }
   ]
 }

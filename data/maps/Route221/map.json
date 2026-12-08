@@ -114,7 +114,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_PROTEIN",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL"
+      "flag": "FLAG_SN_ITEM_NEW_MAUVILLE_PARALYZE_HEAL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -127,7 +127,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_ULTRA_BALL",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL"
+      "flag": "FLAG_SN_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -140,7 +140,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_PURE_INCENSE",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL"
+      "flag": "FLAG_SN_ITEM_MT_PYRE_2F_ULTRA_BALL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
@@ -259,7 +259,7 @@
       "y": 29,
       "elevation": 3,
       "item": "ITEM_HYPER_POTION",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_2"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_2"
     },
     {
       "type": "hidden_item",
@@ -267,7 +267,7 @@
       "y": 3,
       "elevation": 3,
       "item": "ITEM_BIG_MUSHROOM",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3"
     },
     {
       "type": "hidden_item",
@@ -275,7 +275,7 @@
       "y": 27,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1"
     },
     {
       "type": "hidden_item",
@@ -283,7 +283,7 @@
       "y": 25,
       "elevation": 3,
       "item": "ITEM_CARBOS",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2"
     },
     {
       "type": "hidden_item",
@@ -291,7 +291,7 @@
       "y": 23,
       "elevation": 3,
       "item": "ITEM_MAX_REVIVE",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_3"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_3"
     }
   ]
 }

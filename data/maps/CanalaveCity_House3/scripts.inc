@@ -10,7 +10,7 @@ CanalaveCity_House3_Text_PtNpc1:
 
 CanalaveCity_House3_EventScript_PtNpc1::
 	lock
-	goto_if_unset FLAG_SYS_GAME_CLEAR, CanalaveCity_House3_EventScript_SNBoyAwake
+	goto_if_unset FLAG_SN_GAME_CLEAR, CanalaveCity_House3_EventScript_SNBoyAwake
 	goto_if_set FLAG_SN_ELDRITCH_SON_WOKE, CanalaveCity_House3_EventScript_SNBoyScary
 	checkitem ITEM_LUNAR_WING
 	goto_if_eq VAR_RESULT, FALSE, CanalaveCity_House3_EventScript_SNBoyThrash
@@ -64,7 +64,7 @@ CanalaveCity_House3_EventScript_PtNpc2::
 	lock
 	faceplayer
 	goto_if_set FLAG_SN_ELDRITCH_SON_WOKE, CanalaveCity_House3_EventScript_SNMomThanks
-	goto_if_set FLAG_SYS_GAME_CLEAR, CanalaveCity_House3_EventScript_SNMomWorried
+	goto_if_set FLAG_SN_GAME_CLEAR, CanalaveCity_House3_EventScript_SNMomWorried
 	msgbox CanalaveCity_House3_Text_SNEnergy, MSGBOX_DEFAULT
 	release
 	end

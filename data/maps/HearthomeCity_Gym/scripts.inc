@@ -143,7 +143,7 @@ HearthomeCity_Gym_Text_CatherinePost:
 	.string "mistakes to learn what is right.$"
 
 HearthomeCity_Gym_EventScript_Leader::
-	goto_if_set FLAG_SYS_GAME_CLEAR, HearthomeCity_Gym_EventScript_SNRematch
+	goto_if_set FLAG_SN_GAME_CLEAR, HearthomeCity_Gym_EventScript_SNRematch
 	trainerbattle_single TRAINER_SN_FANTINA_1, HearthomeCity_Gym_Text_LeaderIntro, HearthomeCity_Gym_Text_LeaderDefeat, HearthomeCity_Gym_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_ITEM_TM65_FROM_FANTINA, HearthomeCity_Gym_EventScript_GiveTM
 	msgbox HearthomeCity_Gym_Text_LeaderPostBattle, MSGBOX_DEFAULT

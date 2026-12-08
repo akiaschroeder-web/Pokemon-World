@@ -2,9 +2,9 @@ EternaCity_Gym_MapScripts::
 	.byte 0
 
 EternaCity_Gym_EventScript_Gardenia::
-	goto_if_set FLAG_SYS_GAME_CLEAR, EternaCity_Gym_EventScript_SNRematch
+	goto_if_set FLAG_SN_GAME_CLEAR, EternaCity_Gym_EventScript_SNRematch
 	trainerbattle_single TRAINER_SN_GARDENIA_1, EternaCity_Gym_Text_GardeniaIntro, EternaCity_Gym_Text_GardeniaDefeat, EternaCity_Gym_EventScript_GardeniaDefeated, NO_MUSIC
-	goto_if_unset FLAG_RECEIVED_TM_GIGA_DRAIN, EternaCity_Gym_EventScript_GiveTM
+	goto_if_unset FLAG_SN_RECEIVED_TM_GIGA_DRAIN, EternaCity_Gym_EventScript_GiveTM
 	msgbox EternaCity_Gym_Text_GardeniaPost, MSGBOX_DEFAULT
 	release
 	end
@@ -22,7 +22,7 @@ EternaCity_Gym_EventScript_GiveTM::
 	msgbox EternaCity_Gym_Text_GiveTM, MSGBOX_DEFAULT
 	giveitem ITEM_TM86
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_TM_GIGA_DRAIN
+	setflag FLAG_SN_RECEIVED_TM_GIGA_DRAIN
 	msgbox EternaCity_Gym_Text_TMInfo, MSGBOX_DEFAULT
 	release
 	end

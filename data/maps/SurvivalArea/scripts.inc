@@ -51,7 +51,7 @@ SurvivalArea_EventScript_SNBarry::
 	goto_if_set FLAG_DAILY_SN_BARRY, SurvivalArea_EventScript_SNBarry_Done
 	msgbox SurvivalArea_EventScript_SNBarry_Intro, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, SurvivalArea_EventScript_SNBarry_B0
 	case 1, SurvivalArea_EventScript_SNBarry_B1
 	case 2, SurvivalArea_EventScript_SNBarry_B2

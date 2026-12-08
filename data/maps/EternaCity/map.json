@@ -574,7 +574,7 @@
       "y": 9,
       "elevation": 3,
       "item": "ITEM_DRACO_PLATE",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_ETHER"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_113_ETHER"
     },
     {
       "type": "hidden_item",
@@ -582,7 +582,7 @@
       "y": 6,
       "elevation": 3,
       "item": "ITEM_MOON_STONE",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_114_CARBOS"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_114_CARBOS"
     }
   ]
 }

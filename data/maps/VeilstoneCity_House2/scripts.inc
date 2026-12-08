@@ -30,7 +30,7 @@ VeilstoneCity_House2_EventScript_SNPorygon::
 	lock
 	faceplayer
 	goto_if_set FLAG_SN_RECEIVED_PORYGON, VeilstoneCity_House2_EventScript_SNPorygonDone
-	goto_if_unset FLAG_SYS_GAME_CLEAR, VeilstoneCity_House2_EventScript_SNPorygonDone
+	goto_if_unset FLAG_SN_GAME_CLEAR, VeilstoneCity_House2_EventScript_SNPorygonDone
 	msgbox VeilstoneCity_House2_Text_SNPory1, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, VeilstoneCity_House2_EventScript_SNPorygonEnd
 	getpartysize

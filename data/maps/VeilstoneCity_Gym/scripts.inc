@@ -387,7 +387,7 @@ VeilstoneCity_Gym_Text_RafaelPost:
 	.string "Maylene’s gonna trample me again...$"
 
 VeilstoneCity_Gym_EventScript_Leader::
-	goto_if_set FLAG_SYS_GAME_CLEAR, VeilstoneCity_Gym_EventScript_SNRematch
+	goto_if_set FLAG_SN_GAME_CLEAR, VeilstoneCity_Gym_EventScript_SNRematch
 	trainerbattle_single TRAINER_SN_MAYLENE_1, VeilstoneCity_Gym_Text_LeaderIntro, VeilstoneCity_Gym_Text_LeaderDefeat, VeilstoneCity_Gym_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_ITEM_TM60_FROM_MAYLENE, VeilstoneCity_Gym_EventScript_GiveTM
 	msgbox VeilstoneCity_Gym_Text_LeaderPostBattle, MSGBOX_DEFAULT
@@ -396,7 +396,7 @@ VeilstoneCity_Gym_EventScript_Leader::
 
 VeilstoneCity_Gym_EventScript_LeaderDefeated::
 	call VeilstoneCity_Gym_EventScript_AnimateFlashFullBrightness
-	setflag FLAG_DEFEATED_DEWFORD_GYM
+	setflag FLAG_SN_DEFEATED_DEWFORD_GYM
 	message VeilstoneCity_Gym_Text_ReceivedBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare

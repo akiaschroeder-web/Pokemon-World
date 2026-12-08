@@ -379,7 +379,7 @@ VeilstoneCity_GameCorner_EventScript_GiveTreeckoDoll::
 	goto_if_eq VAR_RESULT, FALSE, VeilstoneCity_GameCorner_EventScript_NoRoomForStarterDoll
 	msgbox VeilstoneCity_GameCorner_Text_HereYouGo2, MSGBOX_DEFAULT
 	givedecoration DECOR_PIKACHU_DOLL
-	setflag FLAG_RECEIVED_STARTER_DOLL
+	setflag FLAG_SN_RECEIVED_STARTER_DOLL
 	goto VeilstoneCity_GameCorner_EventScript_ReceivedStarterDoll
 	end
 
@@ -389,7 +389,7 @@ VeilstoneCity_GameCorner_EventScript_GiveTorchicDoll::
 	goto_if_eq VAR_RESULT, FALSE, VeilstoneCity_GameCorner_EventScript_NoRoomForStarterDoll
 	msgbox VeilstoneCity_GameCorner_Text_HereYouGo2, MSGBOX_DEFAULT
 	givedecoration DECOR_CLEFAIRY_DOLL
-	setflag FLAG_RECEIVED_STARTER_DOLL
+	setflag FLAG_SN_RECEIVED_STARTER_DOLL
 	goto VeilstoneCity_GameCorner_EventScript_ReceivedStarterDoll
 	end
 
@@ -399,7 +399,7 @@ VeilstoneCity_GameCorner_EventScript_GiveMudkipDoll::
 	goto_if_eq VAR_RESULT, FALSE, VeilstoneCity_GameCorner_EventScript_NoRoomForStarterDoll
 	msgbox VeilstoneCity_GameCorner_Text_HereYouGo2, MSGBOX_DEFAULT
 	givedecoration DECOR_JIGGLYPUFF_DOLL
-	setflag FLAG_RECEIVED_STARTER_DOLL
+	setflag FLAG_SN_RECEIVED_STARTER_DOLL
 	goto VeilstoneCity_GameCorner_EventScript_ReceivedStarterDoll
 	end
 
@@ -429,10 +429,10 @@ VeilstoneCity_GameCorner_EventScript_PokefanM::
 	end
 
 VeilstoneCity_GameCorner_EventScript_TryGive20Coins::
-	goto_if_set FLAG_RECEIVED_20_COINS, VeilstoneCity_GameCorner_EventScript_PokefanMNormal
+	goto_if_set FLAG_SN_RECEIVED_20_COINS, VeilstoneCity_GameCorner_EventScript_PokefanMNormal
 	checkcoins VAR_TEMP_1
 	goto_if_ge VAR_TEMP_1, 1, VeilstoneCity_GameCorner_EventScript_PokefanMNormal @ Only give 20 coins if player has no coins
-	setflag FLAG_RECEIVED_20_COINS
+	setflag FLAG_SN_RECEIVED_20_COINS
 	addcoins 20
 	msgbox VeilstoneCity_GameCorner_Text_LuckOnlyLastSoLongTakeCoins, MSGBOX_DEFAULT
 	playse SE_SHOP

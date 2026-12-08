@@ -114,7 +114,7 @@ TwinleafTown_MainHouse_1F_Movement_SNLeave:
 TwinleafTown_MainHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, TwinleafTown_MainHouse_1F_EventScript_SNMomNormal
+	goto_if_unset FLAG_SN_GAME_CLEAR, TwinleafTown_MainHouse_1F_EventScript_SNMomNormal
 	goto_if_set FLAG_SN_MOM_POSTGAME, TwinleafTown_MainHouse_1F_EventScript_SNMomNormal
 	setflag FLAG_SN_MOM_POSTGAME
 	msgbox TwinleafTown_MainHouse_1F_Text_SNMomPost, MSGBOX_DEFAULT
@@ -127,7 +127,7 @@ TwinleafTown_MainHouse_1F_EventScript_SNMomNormal:
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	goto_if_lt VAR_SINNOH_STORY, 31, TwinleafTown_MainHouse_1F_EventScript_SNMomRandom
-	goto_if_set FLAG_SYS_GAME_CLEAR, TwinleafTown_MainHouse_1F_EventScript_SNMomRandom
+	goto_if_set FLAG_SN_GAME_CLEAR, TwinleafTown_MainHouse_1F_EventScript_SNMomRandom
 	msgbox TwinleafTown_MainHouse_1F_Text_SNMomWorried, MSGBOX_DEFAULT
 	release
 	end

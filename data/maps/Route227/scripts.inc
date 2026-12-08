@@ -98,7 +98,7 @@ Route227_OnTransitionSN:
 
 Route227_EventScript_SNVis_R227_BUCK:
 	setflag FLAG_SN_HIDE_R227_BUCK
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Route227_EventScript_SNVis_R227_BUCK_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, Route227_EventScript_SNVis_R227_BUCK_End
 	goto_if_set FLAG_SN_R227_BUCK_DONE, Route227_EventScript_SNVis_R227_BUCK_End
 	goto_if_set FLAG_SN_STARK_BUCK_MET, Route227_EventScript_SNVis_R227_BUCK_End
 	clearflag FLAG_SN_HIDE_R227_BUCK
@@ -107,7 +107,7 @@ Route227_EventScript_SNVis_R227_BUCK_End:
 
 Route227_EventScript_SNVis_R227_WAKE:
 	setflag FLAG_SN_HIDE_R227_WAKE
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Route227_EventScript_SNVis_R227_WAKE_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, Route227_EventScript_SNVis_R227_WAKE_End
 	goto_if_set FLAG_SN_R227_WAKE_DONE, Route227_EventScript_SNVis_R227_WAKE_End
 	clearflag FLAG_SN_HIDE_R227_WAKE
 Route227_EventScript_SNVis_R227_WAKE_End:

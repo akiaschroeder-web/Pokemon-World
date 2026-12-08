@@ -112,7 +112,7 @@ PastoriaCity_Gym_Text_WalterPost:
 	.string "when you’re set to lose.$"
 
 PastoriaCity_Gym_EventScript_Leader::
-	goto_if_set FLAG_SYS_GAME_CLEAR, PastoriaCity_Gym_EventScript_SNRematch
+	goto_if_set FLAG_SN_GAME_CLEAR, PastoriaCity_Gym_EventScript_SNRematch
 	trainerbattle_single TRAINER_SN_WAKE_1, PastoriaCity_Gym_Text_LeaderIntro, PastoriaCity_Gym_Text_LeaderDefeat, PastoriaCity_Gym_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_ITEM_TM55_FROM_WAKE, PastoriaCity_Gym_EventScript_GiveTM
 	msgbox PastoriaCity_Gym_Text_LeaderPostBattle, MSGBOX_DEFAULT

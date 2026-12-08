@@ -259,7 +259,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC11_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12:
 	setflag FLAG_SN_HIDE_VILLA_PTNPC12
-	goto_if_unset FLAG_SYS_GAME_CLEAR, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12_End
 	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 0, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12_End
 	clearflag FLAG_SN_HIDE_VILLA_PTNPC12

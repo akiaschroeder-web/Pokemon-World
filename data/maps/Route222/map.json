@@ -231,7 +231,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_FULL_RESTORE",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE"
+      "flag": "FLAG_SN_ITEM_MT_PYRE_4F_SEA_INCENSE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -244,7 +244,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_CARBOS",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE"
+      "flag": "FLAG_SN_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -257,7 +257,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_QUICK_BALL",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET"
+      "flag": "FLAG_SN_ITEM_AQUA_HIDEOUT_B1F_NUGGET"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -270,7 +270,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_PP_UP",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_ROUTE_119_NUGGET"
+      "flag": "FLAG_SN_ITEM_ROUTE_119_NUGGET"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
@@ -401,7 +401,7 @@
       "y": 23,
       "elevation": 3,
       "item": "ITEM_FULL_RESTORE",
-      "flag": "FLAG_HIDDEN_ITEM_PETALBURG_CITY_RARE_CANDY"
+      "flag": "FLAG_SN_HIDDEN_ITEM_PETALBURG_CITY_RARE_CANDY"
     },
     {
       "type": "hidden_item",
@@ -409,7 +409,7 @@
       "y": 24,
       "elevation": 3,
       "item": "ITEM_TINY_MUSHROOM",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES"
     },
     {
       "type": "hidden_item",
@@ -417,7 +417,7 @@
       "y": 8,
       "elevation": 4,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_115_HEART_SCALE"
     }
   ]
 }

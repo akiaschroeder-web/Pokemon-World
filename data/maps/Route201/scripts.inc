@@ -128,7 +128,7 @@ Route201_EventScript_PtBrief_N:
 	special ChooseStarter
 	setflag FLAG_SYS_POKEMON_GET
 	setvar VAR_SINNOH_HAS_POKEMON, 1
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 1, Route201_EventScript_PtBufPiplup
 	case 2, Route201_EventScript_PtBufTurtwig
 	bufferspeciesname STR_VAR_1, SPECIES_CHIMCHAR
@@ -170,7 +170,7 @@ Route201_EventScript_PtBattle:
 	msgbox Route201_Text_PtIChallengeYouToABattle, MSGBOX_DEFAULT
 	closemessage
 	setflag B_FLAG_NO_WHITEOUT
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, Route201_EventScript_BattleChimchar
 	case 1, Route201_EventScript_BattlePiplup
 	case 2, Route201_EventScript_BattleTurtwig

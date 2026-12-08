@@ -105,7 +105,7 @@ SpearPillar_EventScript_SNVis_SP_CYRUS_End:
 
 SpearPillar_EventScript_SNVis_DIALGA:
 	setflag FLAG_SN_HIDE_DIALGA
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SpearPillar_EventScript_SNVis_DIALGA_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, SpearPillar_EventScript_SNVis_DIALGA_End
 	checkitem ITEM_ADAMANT_ORB
 	goto_if_eq VAR_RESULT, FALSE, SpearPillar_EventScript_SNVis_DIALGA_End
 	goto_if_set FLAG_SN_DONE_DIALGA, SpearPillar_EventScript_SNVis_DIALGA_End
@@ -115,7 +115,7 @@ SpearPillar_EventScript_SNVis_DIALGA_End:
 
 SpearPillar_EventScript_SNVis_PALKIA:
 	setflag FLAG_SN_HIDE_PALKIA
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SpearPillar_EventScript_SNVis_PALKIA_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, SpearPillar_EventScript_SNVis_PALKIA_End
 	checkitem ITEM_LUSTROUS_ORB
 	goto_if_eq VAR_RESULT, FALSE, SpearPillar_EventScript_SNVis_PALKIA_End
 	goto_if_set FLAG_SN_DONE_PALKIA, SpearPillar_EventScript_SNVis_PALKIA_End
@@ -449,7 +449,7 @@ SpearPillar_EventScript_SNSPCommanders_Talk:
 	msgbox SpearPillar_EventScript_SNSPCommanders_T5, MSGBOX_DEFAULT
 	msgbox SpearPillar_EventScript_SNSPCommanders_T6, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 1, SpearPillar_EventScript_SNSPCommanders_P1
 	case 2, SpearPillar_EventScript_SNSPCommanders_P2
 	setfollowernpc LOCALID_SN_SP_BARRY, FNPC_ALL_LAND, 0, PARTNER_BARRY_CHIMCHAR

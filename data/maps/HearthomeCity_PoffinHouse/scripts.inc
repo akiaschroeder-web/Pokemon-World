@@ -16,7 +16,7 @@ HearthomeCity_PoffinHouse_Text_PtNpc1_0:
 HearthomeCity_PoffinHouse_EventScript_PtNpc1::
 	lock
 	faceplayer
-	goto_if_unset FLAG_RECEIVED_POKEBLOCK_CASE, HearthomeCity_PoffinHouse_EventScript_SNCase
+	goto_if_unset FLAG_SN_RECEIVED_POKEBLOCK_CASE, HearthomeCity_PoffinHouse_EventScript_SNCase
 	msgbox HearthomeCity_PoffinHouse_Text_PtNpc1_0, MSGBOX_DEFAULT
 	release
 	end
@@ -150,7 +150,7 @@ Sinnoh_Pokemart_Tier5:
 HearthomeCity_PoffinHouse_EventScript_SNCase:
 	msgbox HearthomeCity_PoffinHouse_Text_SNCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
-	setflag FLAG_RECEIVED_POKEBLOCK_CASE
+	setflag FLAG_SN_RECEIVED_POKEBLOCK_CASE
 	msgbox HearthomeCity_PoffinHouse_Text_SNCase2, MSGBOX_DEFAULT
 	release
 	end

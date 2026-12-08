@@ -153,7 +153,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_IRON",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_ROUTE_103_GUARD_SPEC"
+      "flag": "FLAG_SN_ITEM_ROUTE_103_GUARD_SPEC"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -166,7 +166,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_TM_HAIL",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_ROUTE_104_X_ACCURACY"
+      "flag": "FLAG_SN_ITEM_ROUTE_104_X_ACCURACY"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -179,7 +179,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_BLUE_SHARD",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_MAUVILLE_CITY_X_SPEED"
+      "flag": "FLAG_SN_ITEM_MAUVILLE_CITY_X_SPEED"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -192,7 +192,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_ULTRA_BALL",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_PETALBURG_WOODS_PARALYZE_HEAL"
+      "flag": "FLAG_SN_ITEM_PETALBURG_WOODS_PARALYZE_HEAL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -205,7 +205,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_RARE_CANDY",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_ROUTE_115_GREAT_BALL"
+      "flag": "FLAG_SN_ITEM_ROUTE_115_GREAT_BALL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -306,7 +306,7 @@
       "y": 74,
       "elevation": 3,
       "item": "ITEM_IRON",
-      "flag": "FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_MAX_ETHER"
+      "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_EXTERIOR_MAX_ETHER"
     },
     {
       "type": "hidden_item",
@@ -314,7 +314,7 @@
       "y": 35,
       "elevation": 3,
       "item": "ITEM_MAX_REVIVE",
-      "flag": "FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_ZINC"
+      "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_SUMMIT_ZINC"
     },
     {
       "type": "hidden_item",
@@ -322,7 +322,7 @@
       "y": 43,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_RARE_CANDY"
+      "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_SUMMIT_RARE_CANDY"
     },
     {
       "type": "hidden_item",
@@ -330,7 +330,7 @@
       "y": 98,
       "elevation": 3,
       "item": "ITEM_REVIVAL_HERB",
-      "flag": "FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL"
+      "flag": "FLAG_SN_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL"
     },
     {
       "type": "hidden_item",
@@ -338,7 +338,7 @@
       "y": 52,
       "elevation": 3,
       "item": "ITEM_MAX_REPEL",
-      "flag": "FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_ELIXIR"
+      "flag": "FLAG_SN_HIDDEN_ITEM_VICTORY_ROAD_B2F_ELIXIR"
     },
     {
       "type": "hidden_item",
@@ -346,7 +346,7 @@
       "y": 68,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL"
+      "flag": "FLAG_SN_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL"
     },
     {
       "type": "hidden_item",
@@ -354,7 +354,7 @@
       "y": 63,
       "elevation": 3,
       "item": "ITEM_PROTEIN",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_120_REVIVE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_120_REVIVE"
     },
     {
       "type": "hidden_item",
@@ -362,7 +362,7 @@
       "y": 47,
       "elevation": 3,
       "item": "ITEM_MAX_POTION",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_ANTIDOTE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_104_ANTIDOTE"
     },
     {
       "type": "hidden_item",
@@ -370,7 +370,7 @@
       "y": 92,
       "elevation": 3,
       "item": "ITEM_FULL_HEAL",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_108_RARE_CANDY"
     },
     {
       "type": "hidden_item",
@@ -378,7 +378,7 @@
       "y": 79,
       "elevation": 3,
       "item": "ITEM_NUGGET",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_MAX_ETHER"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_119_MAX_ETHER"
     }
   ]
 }

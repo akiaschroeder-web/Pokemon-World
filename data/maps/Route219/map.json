@@ -62,7 +62,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_ANTIDOTE",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_SAFARI_ZONE_NORTH_CALCIUM"
+      "flag": "FLAG_SN_ITEM_SAFARI_ZONE_NORTH_CALCIUM"
     }
   ],
   "warp_events": [],
@@ -82,7 +82,7 @@
       "y": 24,
       "elevation": 3,
       "item": "ITEM_ZINC",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_104_HEART_SCALE"
     }
   ]
 }

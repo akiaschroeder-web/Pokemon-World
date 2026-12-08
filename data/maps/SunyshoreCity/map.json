@@ -249,7 +249,7 @@
       "y": 20,
       "elevation": 4,
       "item": "ITEM_CARBOS",
-      "flag": "FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL"
+      "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL"
     },
     {
       "type": "hidden_item",

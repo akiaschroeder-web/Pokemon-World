@@ -131,7 +131,7 @@ CanalaveCity_Gym_Text_BreannaPost:
 	.string "how you should battle with it.$"
 
 CanalaveCity_Gym_EventScript_Leader::
-	goto_if_set FLAG_SYS_GAME_CLEAR, CanalaveCity_Gym_EventScript_SNRematch
+	goto_if_set FLAG_SN_GAME_CLEAR, CanalaveCity_Gym_EventScript_SNRematch
 	trainerbattle_single TRAINER_SN_BYRON_1, CanalaveCity_Gym_Text_LeaderIntro, CanalaveCity_Gym_Text_LeaderDefeat, CanalaveCity_Gym_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_ITEM_TM91_FROM_BYRON, CanalaveCity_Gym_EventScript_GiveTM
 	msgbox CanalaveCity_Gym_Text_LeaderPostBattle, MSGBOX_DEFAULT

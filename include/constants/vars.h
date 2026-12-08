@@ -387,4 +387,10 @@
 #define VAR_SINNOH_LOOKER                 VAR_UNUSED_0x40DC
 #define VAR_SINNOH_HAS_POKEMON            VAR_UNUSED_0x40DB
 
+// Pokémon World: Sinnoh's own copies of vars it shared with Hoenn (tools/pokemon_world/sinnoh_flag_split.py)
+#define VAR_SN_ELITE_4_STATE                     VAR_UNUSED_0x40F7
+#define VAR_SN_MAUVILLE_GYM_STATE                VAR_UNUSED_0x40F8
+#define VAR_SN_SLATEPORT_FAN_CLUB_STATE          VAR_UNUSED_0x40F9
+#define VAR_SN_STARTER_MON                       VAR_UNUSED_0x40FA
+
 #endif // GUARD_CONSTANTS_VARS_H

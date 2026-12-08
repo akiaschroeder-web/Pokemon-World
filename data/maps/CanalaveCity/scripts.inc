@@ -194,7 +194,7 @@ CanalaveCity_EventScript_PtNpc6_NPCEnd:
 CanalaveCity_EventScript_SailorEldritch::
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, CanalaveCity_EventScript_SNEldritchMenu
+	goto_if_unset FLAG_SN_GAME_CLEAR, CanalaveCity_EventScript_SNEldritchMenu
 	goto_if_set FLAG_SN_ELDRITCH_SON_WOKE, CanalaveCity_EventScript_SNEldritchWoke
 	checkitem ITEM_LUNAR_WING
 	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_SNEldritchTakeWing
@@ -214,7 +214,7 @@ CanalaveCity_EventScript_SNEldritchWoke:
 CanalaveCity_EventScript_SNEldritchMenu:
 	msgbox CanalaveCity_Text_DoYouWannaSetSail, MSGBOX_DEFAULT
 	dynmultipush CanalaveCity_Text_DestIronIsland, 0
-	goto_if_unset FLAG_SYS_GAME_CLEAR, CanalaveCity_EventScript_SailorMenu
+	goto_if_unset FLAG_SN_GAME_CLEAR, CanalaveCity_EventScript_SailorMenu
 	dynmultipush CanalaveCity_Text_DestFullmoon, 1
 	dynmultipush CanalaveCity_Text_DestNewmoon, 2
 CanalaveCity_EventScript_SailorMenu:
@@ -330,7 +330,7 @@ CanalaveCity_EventScript_SNBarry::
 	goto_if_eq VAR_RESULT, FALSE, CanalaveCity_EventScript_SNBarry_NoHM
 	msgbox CanalaveCity_EventScript_SNBarry_Intro, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, CanalaveCity_EventScript_SNBarry_B0
 	case 1, CanalaveCity_EventScript_SNBarry_B1
 	case 2, CanalaveCity_EventScript_SNBarry_B2

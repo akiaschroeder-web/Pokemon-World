@@ -79,7 +79,7 @@
       "y": 39,
       "elevation": 3,
       "item": "ITEM_SKY_PLATE",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM"
     }
   ]
 }

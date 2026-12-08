@@ -8,7 +8,7 @@ HallOfOrigin_OnTransitionSN:
 
 HallOfOrigin_EventScript_SNVis_ARCEUS:
 	setflag FLAG_SN_HIDE_ARCEUS
-	goto_if_unset FLAG_SYS_GAME_CLEAR, HallOfOrigin_EventScript_SNVis_ARCEUS_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, HallOfOrigin_EventScript_SNVis_ARCEUS_End
 	goto_if_set FLAG_SN_DONE_ARCEUS, HallOfOrigin_EventScript_SNVis_ARCEUS_End
 	clearflag FLAG_SN_HIDE_ARCEUS
 HallOfOrigin_EventScript_SNVis_ARCEUS_End:

@@ -3,7 +3,7 @@ CanalaveCity_Library_F1_MapScripts::
 	.byte 0
 
 CanalaveCity_Library_F1_OnTransitionSN:
-	goto_if_unset FLAG_SYS_GAME_CLEAR, CanalaveCity_Library_F1_OnTransitionSN_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, CanalaveCity_Library_F1_OnTransitionSN_End
 	setflag FLAG_SN_HIDE_LIB_LUCIAN
 CanalaveCity_Library_F1_OnTransitionSN_End:
 	end

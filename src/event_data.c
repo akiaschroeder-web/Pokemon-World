@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_extra_save.h"
 #include "bw_script.h"
 #include "event_data.h"
 #include "pokedex.h"
@@ -229,6 +230,8 @@ u8 *GetFlagPointer(u16 id)
         return &gSaveBlock1Ptr->unovaFlags[(id - FLAG_UNOVA_START) / 8];
     else if (id >= FLAG_UNOVA_TRAINERS_START && id <= FLAG_UNOVA_END)
         return &gSaveBlock1Ptr->unovaTrainerFlags[(id - FLAG_UNOVA_TRAINERS_START) / 8];
+    else if (id >= FLAG_SINNOH_START && id < FLAG_SINNOH_START + FLAG_SINNOH_COUNT)
+        return GetPwExtraFlagPointer(id);   // Pokémon World: Sinnoh's own flags (include/pw_extra_save.h)
     else if (id >= FLAG_GALAR_EXTRA_START && id < FLAG_GALAR_EXTRA_START + GALAR_EXTRA_FLAGS_COUNT)
         // Pokémon World: Galar's flags that didn't fit the spare flag ids live in its last spare
         // Johto vars (constants/flags_swsh.h)

@@ -12,7 +12,7 @@ Route203_EventScript_BarryScene::
 	waitmovement OBJ_EVENT_ID_PLAYER
 	msgbox Route203_Text_BarryIntro, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, Route203_EventScript_BattleChimchar
 	case 1, Route203_EventScript_BattlePiplup
 	case 2, Route203_EventScript_BattleTurtwig

@@ -25,7 +25,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_OLD_GATEAU",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_ROUTE_132_RARE_CANDY"
+      "flag": "FLAG_SN_ITEM_ROUTE_132_RARE_CANDY"
     }
   ],
   "warp_events": [

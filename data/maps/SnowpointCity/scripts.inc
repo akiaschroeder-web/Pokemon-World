@@ -76,7 +76,7 @@ SnowpointCity_EventScript_PtNpc5::
 SnowpointCity_EventScript_FerrySailor::
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SnowpointCity_EventScript_FerryNotYet
+	goto_if_unset FLAG_SN_GAME_CLEAR, SnowpointCity_EventScript_FerryNotYet
 	msgbox SnowpointCity_Text_SailToBattleZone, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SnowpointCity_EventScript_FerryNo
 	msgbox SnowpointCity_Text_LetsSetSail, MSGBOX_DEFAULT
@@ -114,7 +114,7 @@ SnowpointCity_OnTransitionSN:
 
 SnowpointCity_EventScript_SNVis_SNOW_CYNTHIA:
 	setflag FLAG_SN_HIDE_SNOW_CYNTHIA
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SnowpointCity_EventScript_SNVis_SNOW_CYNTHIA_End
+	goto_if_unset FLAG_SN_GAME_CLEAR, SnowpointCity_EventScript_SNVis_SNOW_CYNTHIA_End
 	goto_if_set FLAG_SN_SNOWPOINT_CYNTHIA, SnowpointCity_EventScript_SNVis_SNOW_CYNTHIA_End
 	clearflag FLAG_SN_HIDE_SNOW_CYNTHIA
 SnowpointCity_EventScript_SNVis_SNOW_CYNTHIA_End:
@@ -124,7 +124,7 @@ SnowpointCity_EventScript_SNTemple::
 	goto_if_set FLAG_SN_TEMPLE_OPEN, SnowpointCity_EventScript_SNTemple_End
 	lockall
 	msgbox SnowpointCity_Text_PtNpc4, MSGBOX_DEFAULT
-	goto_if_set FLAG_SYS_GAME_CLEAR, SnowpointCity_EventScript_SNTemple_Candice
+	goto_if_set FLAG_SN_GAME_CLEAR, SnowpointCity_EventScript_SNTemple_Candice
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0

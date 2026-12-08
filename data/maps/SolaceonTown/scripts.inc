@@ -91,11 +91,11 @@ SolaceonTown_Text_PtSign3:
 SolaceonTown_EventScript_SNSecretPower::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_SECRET_POWER, SolaceonTown_EventScript_SNSecretPower_Done
+	goto_if_set FLAG_SN_RECEIVED_SECRET_POWER, SolaceonTown_EventScript_SNSecretPower_Done
 	msgbox SolaceonTown_EventScript_SNSecretPower_T1, MSGBOX_DEFAULT
 	giveitem ITEM_TM_SECRET_POWER
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_SECRET_POWER
+	setflag FLAG_SN_RECEIVED_SECRET_POWER
 SolaceonTown_EventScript_SNSecretPower_Done:
 	msgbox SolaceonTown_EventScript_SNSecretPower_T2, MSGBOX_DEFAULT
 	release

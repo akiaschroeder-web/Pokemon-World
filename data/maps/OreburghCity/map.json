@@ -576,7 +576,7 @@
       "y": 38,
       "elevation": 3,
       "item": "ITEM_PEARL",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_111_STARDUST"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_111_STARDUST"
     }
   ]
 }

@@ -2,7 +2,7 @@ OldChateau_2F_MapScripts::
 	.byte 0
 
 OldChateau_2F_EventScript_TV::
-	goto_if_unset FLAG_SYS_GAME_CLEAR, OldChateau_2F_EventScript_TVOnly
+	goto_if_unset FLAG_SN_GAME_CLEAR, OldChateau_2F_EventScript_TVOnly
 	goto_if_set FLAG_SN_DONE_ROTOM, OldChateau_2F_EventScript_TVOnly
 	goto OldChateau_2F_EventScript_SNRotom
 	end

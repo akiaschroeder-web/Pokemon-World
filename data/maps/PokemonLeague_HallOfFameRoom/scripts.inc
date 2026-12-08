@@ -55,7 +55,7 @@ PokemonLeague_HallOfFameRoom_EventScript_EnterHallOfFame::
 	delay 20
 	applymovement LOCALID_SN_HOF_ROWAN, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
-	goto_if_set FLAG_SYS_GAME_CLEAR, PokemonLeague_HallOfFameRoom_EventScript_SNRepeat
+	goto_if_set FLAG_SN_GAME_CLEAR, PokemonLeague_HallOfFameRoom_EventScript_SNRepeat
 	msgbox PokemonLeague_HallOfFameRoom_Text_SNLongWhile, MSGBOX_DEFAULT
 	msgbox PokemonLeague_HallOfFameRoom_Text_SNLongTimeAgo, MSGBOX_DEFAULT
 	goto PokemonLeague_HallOfFameRoom_EventScript_SNWelcome
@@ -81,7 +81,7 @@ PokemonLeague_HallOfFameRoom_EventScript_SNWelcome:
 	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD
 	delay 40
 	setvar VAR_TEMP_1, 1
-	call EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags
+	call PokemonLeague_HallOfFameRoom_EventScript_SetGameClearFlags   @ Pokémon World: Sinnoh's own, not Hoenn's
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, PokemonLeague_HallOfFameRoom_EventScript_GameClearMale
 	goto_if_eq VAR_RESULT, FEMALE, PokemonLeague_HallOfFameRoom_EventScript_GameClearFemale
@@ -186,3 +186,20 @@ PokemonLeague_HallOfFameRoom_Text_SNLegacy:
 	.string "This room is a legacy to the hopes,\n"
 	.string "dreams, and struggles of POKéMON\l"
 	.string "and their Trainers to excel.$"
+
+@ Pokémon World: Sinnoh's game clear (it used Hoenn's, which changed Hoenn's world)
+PokemonLeague_HallOfFameRoom_EventScript_SetGameClearFlags::
+	special SetChampionSaveWarp
+	setflag FLAG_IS_CHAMPION
+	call PokemonLeague_EventScript_ResetEliteFour
+	return
+
+@ Pokémon World: Sinnoh's Elite Four, reset on a whiteout and after its Hall of Fame (they had shared Hoenn's)
+PokemonLeague_EventScript_ResetEliteFour::
+	clearflag FLAG_SN_DEFEATED_ELITE_4_SIDNEY
+	clearflag FLAG_SN_DEFEATED_ELITE_4_PHOEBE
+	clearflag FLAG_SN_DEFEATED_ELITE_4_GLACIA
+	clearflag FLAG_SN_DEFEATED_ELITE_4_DRAKE
+	setvar VAR_SN_ELITE_4_STATE, 0
+	return
+

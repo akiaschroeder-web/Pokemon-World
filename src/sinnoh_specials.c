@@ -348,7 +348,7 @@ void SinnohLoadCounterpartMon(void)
 {
     // Barry se queda el inicial con ventaja; el acompañante, el que sobra.
     static const u16 sCounterpartStarter[] = {SPECIES_TURTWIG, SPECIES_CHIMCHAR, SPECIES_PIPLUP};
-    u16 species = sCounterpartStarter[VarGet(VAR_STARTER_MON) % 3];
+    u16 species = sCounterpartStarter[VarGet(VAR_SN_STARTER_MON) % 3];
     u16 move = MOVE_TACKLE;
     if (species == SPECIES_CHIMCHAR)
         move = MOVE_SCRATCH;

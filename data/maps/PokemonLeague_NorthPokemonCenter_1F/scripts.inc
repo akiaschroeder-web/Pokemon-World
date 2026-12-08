@@ -7,7 +7,7 @@ PokemonLeague_NorthPokemonCenter_1F_OnTransition:
 	call PokemonLeague_NorthPokemonCenter_1F_EventScript_SNVis_LEAGUE_BARRY
 	setrespawn HEAL_LOCATION_POKEMON_LEAGUE_NORTH
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
-	call_if_unset FLAG_ENTERED_ELITE_FOUR, PokemonLeague_NorthPokemonCenter_1F_EventScript_GuardsBlockDoor
+	call_if_unset FLAG_SN_ENTERED_ELITE_FOUR, PokemonLeague_NorthPokemonCenter_1F_EventScript_GuardsBlockDoor
 	end
 
 PokemonLeague_NorthPokemonCenter_1F_EventScript_GuardsBlockDoor::
@@ -48,7 +48,7 @@ PokemonLeague_NorthPokemonCenter_1F_Pokemart:
 @ Its assumed the player has the remaining badges
 PokemonLeague_NorthPokemonCenter_1F_EventScript_DoorGuard::
 	lockall
-	goto_if_set FLAG_ENTERED_ELITE_FOUR, PokemonLeague_NorthPokemonCenter_1F_EventScript_GoForth
+	goto_if_set FLAG_SN_ENTERED_ELITE_FOUR, PokemonLeague_NorthPokemonCenter_1F_EventScript_GoForth
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	call_if_ge VAR_TEMP_0, 11, PokemonLeague_NorthPokemonCenter_1F_EventScript_PlayerMoveToFrontFromRight
 	call_if_le VAR_TEMP_0, 8, PokemonLeague_NorthPokemonCenter_1F_EventScript_PlayerMoveToFrontFromLeft
@@ -68,7 +68,7 @@ PokemonLeague_NorthPokemonCenter_1F_EventScript_DoorGuard::
 	closemessage
 	copyobjectxytoperm LOCALID_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F_LEAGUE_GUARD_1
 	copyobjectxytoperm LOCALID_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F_LEAGUE_GUARD_2
-	setflag FLAG_ENTERED_ELITE_FOUR
+	setflag FLAG_SN_ENTERED_ELITE_FOUR
 	releaseall
 	end
 
@@ -162,7 +162,7 @@ PokemonLeague_NorthPokemonCenter_1F_EventScript_SNBarry::
 	faceplayer
 	msgbox PokemonLeague_NorthPokemonCenter_1F_EventScript_SNBarry_Intro, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, PokemonLeague_NorthPokemonCenter_1F_EventScript_SNBarry_B0
 	case 1, PokemonLeague_NorthPokemonCenter_1F_EventScript_SNBarry_B1
 	case 2, PokemonLeague_NorthPokemonCenter_1F_EventScript_SNBarry_B2

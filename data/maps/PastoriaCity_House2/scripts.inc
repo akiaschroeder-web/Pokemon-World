@@ -33,8 +33,8 @@ PastoriaCity_House2_EventScript_PtNpc3::
 PastoriaCity_House2_EventScript_SNScarfGuy::
 	lock
 	faceplayer
-	goto_if_ne VAR_SLATEPORT_FAN_CLUB_STATE, 0, SlateportCity_PokemonFanClub_EventScript_ChairmanTryAssessPokemon
-	setvar VAR_SLATEPORT_FAN_CLUB_STATE, 1
+	goto_if_ne VAR_SN_SLATEPORT_FAN_CLUB_STATE, 0, SlateportCity_PokemonFanClub_EventScript_ChairmanTryAssessPokemon
+	setvar VAR_SN_SLATEPORT_FAN_CLUB_STATE, 1
 	msgbox PastoriaCity_House2_Text_SNScarf, MSGBOX_DEFAULT
 	goto SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon
 	end

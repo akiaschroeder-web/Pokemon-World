@@ -102,7 +102,7 @@ Route209_Access_EventScript_SNBarry::
 	playbgm MUS_RG_ENCOUNTER_RIVAL, FALSE
 	msgbox Route209_Access_EventScript_SNBarry_Intro, MSGBOX_DEFAULT
 	closemessage
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, Route209_Access_EventScript_SNBarry_B0
 	case 1, Route209_Access_EventScript_SNBarry_B1
 	case 2, Route209_Access_EventScript_SNBarry_B2

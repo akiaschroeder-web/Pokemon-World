@@ -567,7 +567,7 @@ JubilifeCity_EventScript_President::
 	waitfanfare
 	waitmessage
 	setflag FLAG_SYS_POKENAV_GET
-	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_SN_RECEIVED_POKENAV
 	call_if_eq VAR_SINNOH_STORY, 15, JubilifeCity_EventScript_SetStory16
 	msgbox JubilifeCity_Text_PresidentPokenav, MSGBOX_DEFAULT
 	release
@@ -671,7 +671,7 @@ JubilifeCity_EventScript_GalacticScene::
 	waitmovement 0
 	checkplayergender
 	goto_if_eq VAR_RESULT, FEMALE, JubilifeCity_EventScript_SNMulti_PL
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, JubilifeCity_EventScript_SNMulti_PD0
 	case 1, JubilifeCity_EventScript_SNMulti_PD1
 	case 2, JubilifeCity_EventScript_SNMulti_PD2
@@ -685,7 +685,7 @@ JubilifeCity_EventScript_SNMulti_PD2:
 	setfollowernpc LOCALID_JUBILIFE_DAWN, FNPC_ALL_LAND, 0, PARTNER_DAWN_J_PIPLUP
 	goto JubilifeCity_EventScript_SNMulti_Battle
 JubilifeCity_EventScript_SNMulti_PL:
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, JubilifeCity_EventScript_SNMulti_PL0
 	case 1, JubilifeCity_EventScript_SNMulti_PL1
 	case 2, JubilifeCity_EventScript_SNMulti_PL2

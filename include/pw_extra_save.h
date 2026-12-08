@@ -1,0 +1,23 @@
+#ifndef GUARD_PW_EXTRA_SAVE_H
+#define GUARD_PW_EXTRA_SAVE_H
+
+// Pokémon World: data in a save sector of its own (SECTOR_ID_PW_EXTRA), for what the save blocks had no room
+// for. Sinnoh's own flags (FLAG_SINNOH_START on, include/constants/flags_sinnoh.h): the Sinnoh port had used
+// Hoenn's flag numbers, so one region's story changed the other's (tools/pokemon_world/sinnoh_flag_split.py).
+
+#define PW_EXTRA_SAVE_MAGIC 0x50575831   // "PWX1"
+
+struct PwExtraSave
+{
+    u32 magic;
+    u8 sinnohFlags[FLAG_SINNOH_COUNT / 8];
+    u8 reserved[1024];                   // room for more (each region's met flags, ...)
+};
+
+extern struct PwExtraSave gPwExtraSave;
+
+void ClearPwExtraSave(void);
+void PwExtraSave_Loaded(bool32 ok);
+u8 *GetPwExtraFlagPointer(u16 id);
+
+#endif // GUARD_PW_EXTRA_SAVE_H

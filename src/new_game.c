@@ -58,6 +58,7 @@
 #include "follower_npc.h"
 #include "shadow_pokemon.h"
 #include "purify_chamber.h"
+#include "pw_extra_save.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -201,6 +202,7 @@ void NewGameInitData(void)
         RtcReset();
     ClearShadowSaveData();   // Pokémon World: Shadow Pokémon (include/shadow_pokemon.h)
     ClearPurifyChamber();
+    ClearPwExtraSave();      // Pokémon World: Sinnoh's own flags (include/pw_extra_save.h)
 
     StringCopy(rivalName, gSaveBlock1Ptr->rivalName);
     gDifferentSaveFile = TRUE;

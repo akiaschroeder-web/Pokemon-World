@@ -2,9 +2,9 @@ OreburghCity_Gym_MapScripts::
 	.byte 0
 
 OreburghCity_Gym_EventScript_Roark::
-	goto_if_set FLAG_SYS_GAME_CLEAR, OreburghCity_Gym_EventScript_SNRematch
+	goto_if_set FLAG_SN_GAME_CLEAR, OreburghCity_Gym_EventScript_SNRematch
 	trainerbattle_single TRAINER_ROARK_1, OreburghCity_Gym_Text_RoarkIntro, OreburghCity_Gym_Text_RoarkDefeat, OreburghCity_Gym_EventScript_RoarkDefeated, NO_MUSIC
-	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, OreburghCity_Gym_EventScript_GiveTM
+	goto_if_unset FLAG_SN_RECEIVED_TM_ROCK_TOMB, OreburghCity_Gym_EventScript_GiveTM
 	msgbox OreburghCity_Gym_Text_RoarkPost, MSGBOX_DEFAULT
 	release
 	end
@@ -15,7 +15,7 @@ OreburghCity_Gym_EventScript_RoarkDefeated::
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox OreburghCity_Gym_Text_BadgeInfo, MSGBOX_DEFAULT
 	setflag FLAG_SINNOH_BADGE01_GET
-	setflag FLAG_DEFEATED_RUSTBORO_GYM
+	setflag FLAG_SN_DEFEATED_RUSTBORO_GYM
 	setvar VAR_0x8008, 1
 	call Common_EventScript_SetGymTrainers
 	setvar VAR_SINNOH_STORY, 19
@@ -26,7 +26,7 @@ OreburghCity_Gym_EventScript_RoarkDefeated::
 OreburghCity_Gym_EventScript_GiveTM::
 	giveitem ITEM_TM76
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_TM_ROCK_TOMB
+	setflag FLAG_SN_RECEIVED_TM_ROCK_TOMB
 	msgbox OreburghCity_Gym_Text_ExplainTM, MSGBOX_DEFAULT
 	release
 	end

@@ -23,14 +23,15 @@ int GameClear(void)
 
     HealPlayerParty();
 
-    if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
+    // Pokémon World: Sinnoh keeps its own game-clear flag (the Sinnoh flag split); Hoenn's is FLAG_SYS_GAME_CLEAR
+    if (FlagGet(GetCurrentRegion() == REGION_SINNOH ? FLAG_SN_GAME_CLEAR : FLAG_SYS_GAME_CLEAR) == TRUE)
     {
         gHasHallOfFameRecords = TRUE;
     }
     else
     {
         gHasHallOfFameRecords = FALSE;
-        FlagSet(FLAG_SYS_GAME_CLEAR);
+        FlagSet(GetCurrentRegion() == REGION_SINNOH ? FLAG_SN_GAME_CLEAR : FLAG_SYS_GAME_CLEAR);
     }
 
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
@@ -41,6 +42,8 @@ int GameClear(void)
     // Pokémon World: after Johto's Hall of Fame (Heart & Soul's), continue at home in New Bark Town
     if (IsHnsMapGroup(gSaveBlock1Ptr->location.mapGroup))
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F_HNS);
+    else if (GetCurrentRegion() == REGION_SINNOH)   // Pokémon World: after Sinnoh's, at home in Twinleaf
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_TWINLEAF_TOWN);
     else if (gSaveBlock2Ptr->playerGender == MALE)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
     else

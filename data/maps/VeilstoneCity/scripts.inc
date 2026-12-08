@@ -500,7 +500,7 @@ VeilstoneCity_EventScript_SNWHCP_Team_N:
 	closemessage
 	checkplayergender
 	goto_if_eq VAR_RESULT, FEMALE, VeilstoneCity_EventScript_SNWHCP_PL
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, VeilstoneCity_EventScript_SNWHCP_PD0
 	case 1, VeilstoneCity_EventScript_SNWHCP_PD1
 	case 2, VeilstoneCity_EventScript_SNWHCP_PD2
@@ -514,7 +514,7 @@ VeilstoneCity_EventScript_SNWHCP_PD2:
 	setfollowernpc LOCALID_SN_WH_CP, FNPC_ALL_LAND, 0, PARTNER_DAWN_PIPLUP
 	goto VeilstoneCity_EventScript_SNWHCP_Battle
 VeilstoneCity_EventScript_SNWHCP_PL:
-	switch VAR_STARTER_MON
+	switch VAR_SN_STARTER_MON
 	case 0, VeilstoneCity_EventScript_SNWHCP_PL0
 	case 1, VeilstoneCity_EventScript_SNWHCP_PL1
 	case 2, VeilstoneCity_EventScript_SNWHCP_PL2

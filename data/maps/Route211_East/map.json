@@ -187,7 +187,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_TM_PSYCHIC",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL"
+      "flag": "FLAG_SN_ITEM_NEW_MAUVILLE_ULTRA_BALL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -200,7 +200,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_CARBOS",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE"
+      "flag": "FLAG_SN_ITEM_NEW_MAUVILLE_ESCAPE_ROPE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
@@ -322,7 +322,7 @@
       "y": 1,
       "elevation": 5,
       "item": "ITEM_CALCIUM",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_109_REVIVE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_109_REVIVE"
     },
     {
       "type": "secret_base",
