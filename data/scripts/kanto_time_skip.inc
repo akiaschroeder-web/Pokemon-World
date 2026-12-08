@@ -9,6 +9,41 @@ EventScript_PwKantoTimeSkip::
 	call SSAqua_1F_Hns_EventScript_KantoFlagHeap
 	return
 
+@ Pokémon World: at Johto's Hall of Fame the player chooses whether to go on to the Kanto of three
+@ years later (the "Region Entry Story Map" doc, Q6). No keeps FireRed's Kanto as it is; the question
+@ comes again at the next Johto Hall of Fame.
+EventScript_PwAskKantoTimeSkip::
+	goto_if_set FLAG_PW_KANTO_TIME_SKIP, EventScript_PwAskKantoTimeSkip_Done
+	msgbox EventScript_PwAskKantoTimeSkip_Text_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_PwAskKantoTimeSkip_No
+	msgbox EventScript_PwAskKantoTimeSkip_Text_Yes, MSGBOX_DEFAULT
+	closemessage
+	call EventScript_PwKantoTimeSkip
+	return
+
+EventScript_PwAskKantoTimeSkip_No::
+	msgbox EventScript_PwAskKantoTimeSkip_Text_No, MSGBOX_DEFAULT
+	closemessage
+EventScript_PwAskKantoTimeSkip_Done::
+	return
+
+EventScript_PwAskKantoTimeSkip_Text_Ask:
+	.string "Beyond JOHTO lies KANTO.\p"
+	.string "Will you go on to the KANTO of\n"
+	.string "three years from now?\p"
+	.string "The KANTO of today, and anything\n"
+	.string "still unfinished there, will be left\l"
+	.string "behind for good.$"
+
+EventScript_PwAskKantoTimeSkip_Text_Yes:
+	.string "Time moves on…\p"
+	.string "Three years later, KANTO awaits.$"
+
+EventScript_PwAskKantoTimeSkip_Text_No:
+	.string "KANTO stays as it is today.\p"
+	.string "You can choose again the next time\n"
+	.string "you enter JOHTO's HALL OF FAME.$"
+
 Debug_EventScript_PwKantoTimeSkip::
 	call EventScript_PwKantoTimeSkip
 	end

@@ -48,6 +48,7 @@ PokemonLeague_HallOfFame_Hns_EventScript_CutsceneKantoChamp::
 	delay 40
 	setvar VAR_TEMP_1, 1
 	call PokemonLeague_HallOfFame_Hns_EventScript_SetGameClearFlags
+	call EventScript_PwAskKantoTimeSkip @ Pokémon World: asked again until the player says yes
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
@@ -58,7 +59,7 @@ PokemonLeague_HallOfFame_Hns_EventScript_CutsceneKantoChamp::
 PokemonLeague_HallOfFame_Hns_EventScript_SetFirstGameClearFlags::
 	clearflag FLAG_HIDE_LEAGUE_BLACKBELT
 	setflag FLAG_HNS_IS_CHAMPION
-	call EventScript_PwKantoTimeSkip @ Pokémon World: Kanto's time skip (data/scripts/kanto_time_skip.inc)
+	call EventScript_PwAskKantoTimeSkip @ Pokémon World (hand-edited after import_hns.py): the player chooses (data/scripts/kanto_time_skip.inc)
 	setflag FLAG_HIDE_BATTLEFRONTIER_ENGINEER
 	setvar VAR_LEAGUE_STATE, 1
 	setvar VAR_NEWBARK_TOWN_STATE, 6

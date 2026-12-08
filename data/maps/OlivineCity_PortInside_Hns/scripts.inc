@@ -112,6 +112,7 @@ OlivinePort_EventScript_Sailor_Hns::
 	faceplayer
 	call WorldTravel_EventScript_AskOneIsland   @ Pokémon World: World Travel
 	goto_if_eq VAR_RESULT, TRUE, OlivinePort_EventScript_SailOneIsland_Hns
+	goto_if_unset FLAG_PW_KANTO_TIME_SKIP, OlivinePort_EventScript_Sailor_NotYetLaterKanto_Hns   @ Pokémon World: the time skip is the player's choice
 	goto_if_ge VAR_SSAQUA_STATE, 7, OlivinePort_EventScript_Sailor_AfterKanto_Hns
 	msgbox OlivinePort_Text_AskBoard_Hns, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_Refused_Hns
@@ -121,6 +122,21 @@ OlivinePort_EventScript_Sailor_Hns::
 	closemessage
 	release
 	end
+
+@ Pokémon World (hand-edited after import_hns.py): the S.S. AQUA sails to the Kanto of three years
+@ later, which comes only once the player has chosen it at Johto's Hall of Fame
+@ (EventScript_PwAskKantoTimeSkip); until then KANTO is FireRed's, reached by the SEAGALLOP
+OlivinePort_EventScript_Sailor_NotYetLaterKanto_Hns::
+	msgbox OlivinePort_Text_NotYetLaterKanto_Hns, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+OlivinePort_Text_NotYetLaterKanto_Hns:
+	.string "The S.S. AQUA isn't making her KANTO\n"
+	.string "run just yet.\p"
+	.string "If it's KANTO you're after, ask about\n"
+	.string "the SEAGALLOP ferries.$"
 
 OlivinePort_EventScript_Sailor_AfterKanto_Hns::
 	message OlivinePort_Text_WhereSail_Hns
