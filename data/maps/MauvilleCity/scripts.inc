@@ -482,7 +482,7 @@ MauvilleCity_Text_WallyWeCanBeatAnyone:
 	.string "If I combine forces with RALTS,\n"
 	.string "we can beat anyone!$"
 
-MauvilleCity_Text_WallyWillYouBattleMe:
+MauvilleCity_Text_WallyWillYouBattleMe::
 	.string "WALLY: Oh! Hi, {PLAYER}!\p"
 	.string "I've gotten a lot stronger since\n"
 	.string "we met.\p"

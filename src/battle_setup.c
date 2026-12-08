@@ -1921,7 +1921,7 @@ const u8 *GetTrainerALoseText(void)
     if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
         string = GetSecretBaseTrainerLoseText();
     else
-        string = TRAINER_BATTLE_PARAM.defeatTextA;
+        string = PW_FieldTextOverride(TRAINER_BATTLE_PARAM.defeatTextA);   // Pokémon World: a visitor's version (src/pw_met.c)
 
     StringExpandPlaceholders(gStringVar4, ReturnEmptyStringIfNull(string));
     return gStringVar4;

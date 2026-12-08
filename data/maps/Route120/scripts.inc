@@ -359,7 +359,7 @@ Route120_EventScript_Callie::
 	msgbox Route120_Text_CalliePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_Text_StevenGreeting:
+Route120_Text_StevenGreeting::
 	.string "STEVEN: Hm? {PLAYER}{KUN}, hi.\n"
 	.string "It's been a while.\p"
 	.string "There's something here that you can't\n"
@@ -390,7 +390,7 @@ Route120_Text_StevenUsedDevonScope:
 	.string "visible!\p"
 	.string "The startled POKéMON attacked!$"
 
-Route120_Text_StevenGiveDevonScope:
+Route120_Text_StevenGiveDevonScope::
 	.string "STEVEN: I see…\n"
 	.string "Your battle style is intriguing.\p"
 	.string "Your POKéMON have obviously grown\n"
