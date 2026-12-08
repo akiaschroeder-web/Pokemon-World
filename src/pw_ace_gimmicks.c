@@ -1,4 +1,5 @@
-// Pokémon World: Mega Evolution, Z-Moves and Gigantamax for the important trainers, and the Gym Leader
+// Pokémon World: Mega Evolution, Z-Moves, Gigantamax/Dynamax and Terastallization for the important
+// trainers, and the Gym Leader
 // teams a player from another region meets.
 //
 // The battles (src/data/pw_ace_trainers.h, tools/pokemon_world/ace_gimmicks.py) are every battle of the
@@ -7,12 +8,17 @@
 //   - in the region the player started in, nothing until they hold 4 of its badges;
 //   - otherwise its ace (the highest level, the last of a tie) uses one mechanic: Galar's own characters
 //     Gigantamax first, everyone else (other regions' characters in Galar too) Mega Evolves first; then
-//     a signature Z-Move, then the other. Anyone can use any of the three: the order is which comes first;
-//   - a final battle (a rival's last, every Elite Four and Champion battle) gives the mechanics the ace
-//     didn't use to other team members, one each (each can be used once a battle anyway);
+//     a signature Z-Move, then the other, then Terastallization (a Pokémon's own only for Ogerpon and
+//     Terapagos). Anyone can use any of them: the order is which comes first;
+//   - a final battle (a rival's or an evil team boss's last, every Elite Four and Champion battle) gives
+//     the mechanics the ace didn't use to other team members that fit them, one each (each can be used
+//     once a battle anyway);
+//   - a Champion uses all four even where no Pokémon has its own: a type Z-Crystal for one of its
+//     moves, a plain Dynamax, a Tera Type of its own type (a Mega still needs a Pokémon that can);
 //   - a per-trainer choice says which form a Pokémon with several takes (Leon's Charizard Gigantamaxes,
 //     Red's Mega X, Blue's Mega Y, Cynthia's Garchomp Mega Z, ...).
-// The Pokémon get the Mega Stone, the Z-Crystal (and the move its Z-Move needs) or Gigantamax.
+// The Pokémon get the Mega Stone, the Z-Crystal (and the move its Z-Move needs), Gigantamax/Dynamax or
+// a Tera Type.
 // Every trainer's team is tidied first: a Pokémon listed already in a G-Max or Mega form (some of Galar's)
 // is put back in its usual form, and a Mega Stone that isn't its own is taken away.
 
@@ -22,6 +28,7 @@
 #include "data.h"
 #include "event_data.h"
 #include "item.h"
+#include "move.h"
 #include "pokemon.h"
 #include "pokemon_world.h"
 #include "constants/battle_frontier.h"
@@ -35,6 +42,7 @@
 #define PW_ACE_FINAL (1 << 0)
 #define PW_ACE_SCALE (1 << 1)
 #define PW_ACE_PREFER_GMAX (1 << 2)   // Galar's own characters: Gigantamax first
+#define PW_ACE_CHAMPION (1 << 3)      // every mechanic, its Pokémon's own or not
 
 enum
 {
@@ -49,6 +57,7 @@ enum
     MECH_MEGA,
     MECH_Z,
     MECH_GMAX,
+    MECH_TERA,
     MECH_COUNT,
 };
 
@@ -171,9 +180,51 @@ static bool32 CanUseMechanic(enum Species species, u32 mech, u32 choice)
         return GetMegaStone(species, choice) != ITEM_NONE;
     case MECH_Z:
         return PW_GetSignatureZCrystal(species, &move) != ITEM_NONE;
+    case MECH_TERA:
+        return GET_BASE_SPECIES_ID(species) == SPECIES_OGERPON || GET_BASE_SPECIES_ID(species) == SPECIES_TERAPAGOS;
     default:
         return CanGigantamax(species);
     }
+}
+
+// Terastallization: Ogerpon's mask's type, Terapagos's Stellar, anyone else its own (first) type
+static void GiveTera(struct Pokemon *mon)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    enum Type type = gSpeciesInfo[species].types[0];
+    if (GET_BASE_SPECIES_ID(species) == SPECIES_OGERPON)
+        type = gSpeciesInfo[species].types[1];
+    else if (GET_BASE_SPECIES_ID(species) == SPECIES_TERAPAGOS)
+        type = TYPE_STELLAR;
+    SetMonData(mon, MON_DATA_TERA_TYPE, &type);
+}
+
+// a Champion's Z-Move where no Pokémon has its own: the type Z-Crystal of its strongest damaging move
+static const u16 sTypeZCrystals[NUMBER_OF_MON_TYPES] =
+{
+    [TYPE_NORMAL] = ITEM_NORMALIUM_Z, [TYPE_FIRE] = ITEM_FIRIUM_Z, [TYPE_WATER] = ITEM_WATERIUM_Z,
+    [TYPE_ELECTRIC] = ITEM_ELECTRIUM_Z, [TYPE_GRASS] = ITEM_GRASSIUM_Z, [TYPE_ICE] = ITEM_ICIUM_Z,
+    [TYPE_FIGHTING] = ITEM_FIGHTINIUM_Z, [TYPE_POISON] = ITEM_POISONIUM_Z, [TYPE_GROUND] = ITEM_GROUNDIUM_Z,
+    [TYPE_FLYING] = ITEM_FLYINIUM_Z, [TYPE_PSYCHIC] = ITEM_PSYCHIUM_Z, [TYPE_BUG] = ITEM_BUGINIUM_Z,
+    [TYPE_ROCK] = ITEM_ROCKIUM_Z, [TYPE_GHOST] = ITEM_GHOSTIUM_Z, [TYPE_DRAGON] = ITEM_DRAGONIUM_Z,
+    [TYPE_DARK] = ITEM_DARKINIUM_Z, [TYPE_STEEL] = ITEM_STEELIUM_Z, [TYPE_FAIRY] = ITEM_FAIRIUM_Z,
+};
+
+static enum Item GetTypeZCrystal(struct Pokemon *mon)
+{
+    u32 i, bestPower = 0;
+    enum Item best = ITEM_NONE;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        enum Type type;
+        if (move == MOVE_NONE || GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+            continue;
+        type = GetMoveType(move);
+        if (type < NUMBER_OF_MON_TYPES && sTypeZCrystals[type] != ITEM_NONE && GetMovePower(move) >= bestPower)
+            best = sTypeZCrystals[type], bestPower = GetMovePower(move);
+    }
+    return best;
 }
 
 static void TeachMove(struct Pokemon *mon, enum Move move)
@@ -210,6 +261,9 @@ static void GiveMechanic(struct Pokemon *mon, u32 mech, u32 choice)
         item = PW_GetSignatureZCrystal(species, &move);
         SetMonData(mon, MON_DATA_HELD_ITEM, &item);
         TeachMove(mon, move);
+        break;
+    case MECH_TERA:
+        GiveTera(mon);
         break;
     default:
         data = TRUE;
@@ -262,13 +316,15 @@ static void TidyMon(struct Pokemon *mon, bool32 stripAll)
         SetMonData(mon, MON_DATA_DYNAMAX_LEVEL, &data);
         data = FALSE;
         SetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR, &data);
+        data = TYPE_MYSTERY;   // no Terastallizing
+        SetMonData(mon, MON_DATA_TERA_TYPE, &data);
     }
 }
 
-static void ApplyGimmicks(struct Pokemon *party, u32 count, enum Region region, bool32 final, bool32 preferGmax, u16 choiceSpecies, u32 choice)
+static void ApplyGimmicks(struct Pokemon *party, u32 count, enum Region region, bool32 final, bool32 champion, bool32 preferGmax, u16 choiceSpecies, u32 choice)
 {
-    static const u8 sOrderGalar[MECH_COUNT] = {MECH_GMAX, MECH_MEGA, MECH_Z};
-    static const u8 sOrderOther[MECH_COUNT] = {MECH_MEGA, MECH_Z, MECH_GMAX};
+    static const u8 sOrderGalar[MECH_COUNT] = {MECH_GMAX, MECH_MEGA, MECH_Z, MECH_TERA};
+    static const u8 sOrderOther[MECH_COUNT] = {MECH_MEGA, MECH_Z, MECH_GMAX, MECH_TERA};
     const u8 *order = preferGmax ? sOrderGalar : sOrderOther;
     bool8 used[MECH_COUNT] = {FALSE};
     u32 given = 0;   // party slots that have a mechanic
@@ -340,6 +396,51 @@ static void ApplyGimmicks(struct Pokemon *party, u32 count, enum Region region, 
             used[mech] = TRUE, given |= 1 << best;
         }
     }
+    if (!champion)
+        return;
+
+    // a Champion: a Z-Move, a Dynamax and a Terastallization even where no Pokémon has its own, each for
+    // the strongest Pokémon still without one (a Pokémon meant to Mega Evolve keeps waiting for that)
+    for (k = 0; k < MECH_COUNT; k++)
+    {
+        u32 mech = order[k], best = PARTY_SIZE, bestLevel = 0;
+        if (used[mech] || mech == MECH_MEGA)
+            continue;
+        for (j = 0; j < count; j++)
+        {
+            enum Species species = GetMonData(&party[j], MON_DATA_SPECIES);
+            u32 level = GetMonData(&party[j], MON_DATA_LEVEL);
+            if ((given & (1 << j)) || species == SPECIES_NONE || (!used[MECH_MEGA] && GetMegaStone(species, PW_CHOICE_DEFAULT) != ITEM_NONE))
+                continue;
+            if (mech == MECH_Z && GetTypeZCrystal(&party[j]) == ITEM_NONE)
+                continue;
+            if (best == PARTY_SIZE || level >= bestLevel)
+                best = j, bestLevel = level;
+        }
+        if (best == PARTY_SIZE)
+            continue;
+        if (mech == MECH_Z)
+        {
+            enum Item item = GetTypeZCrystal(&party[best]);
+            SetMonData(&party[best], MON_DATA_HELD_ITEM, &item);
+        }
+        else if (mech == MECH_GMAX)
+        {
+            u32 data = MAX_DYNAMAX_LEVEL;   // a plain Dynamax
+            enum Item item = GetMonData(&party[best], MON_DATA_HELD_ITEM);
+            SetMonData(&party[best], MON_DATA_DYNAMAX_LEVEL, &data);
+            if (GetItemHoldEffect(item) == HOLD_EFFECT_MEGA_STONE || GetItemHoldEffect(item) == HOLD_EFFECT_Z_CRYSTAL)
+            {
+                item = ITEM_NONE;
+                SetMonData(&party[best], MON_DATA_HELD_ITEM, &item);
+            }
+        }
+        else
+        {
+            GiveTera(&party[best]);
+        }
+        used[mech] = TRUE, given |= 1 << best;
+    }
 }
 
 // Every NPC trainer's team, once built (src/battle_setup.c)
@@ -354,13 +455,13 @@ void PW_ApplyTrainerGimmicks(u16 trainerId, struct Pokemon *party, u32 count, co
             TidyMon(&party[i], FALSE);
         return;
     }
-    ApplyGimmicks(party, count, ace->region, (ace->flags & PW_ACE_FINAL) != 0, (ace->flags & PW_ACE_PREFER_GMAX) != 0, ace->choiceSpecies, ace->choice);
+    ApplyGimmicks(party, count, ace->region, (ace->flags & PW_ACE_FINAL) != 0, (ace->flags & PW_ACE_CHAMPION) != 0, (ace->flags & PW_ACE_PREFER_GMAX) != 0, ace->choiceSpecies, ace->choice);
 }
 
 // Emerald's Frontier Brains (src/frontier_util.c): a Gold Symbol battle is a final one; Tucker's
 // Charizard Mega Evolves into Mega Charizard Y
 void PW_ApplyFrontierBrainGimmicks(struct Pokemon *party, u32 count, u32 facility, u32 symbol)
 {
-    ApplyGimmicks(party, count, REGION_HOENN, symbol != 0, FALSE,
+    ApplyGimmicks(party, count, REGION_HOENN, symbol != 0, FALSE, FALSE,
                   facility == FRONTIER_FACILITY_DOME ? SPECIES_CHARIZARD : SPECIES_NONE, PW_CHOICE_MEGA_SECOND);
 }

@@ -10,8 +10,11 @@ Important trainers: Gym Leaders, rivals, evil team admins and bosses, the Elite 
     characters Gigantamax first (as they do in Sword and Shield), everyone else, the characters from
     other regions who appear in Galar included, Mega Evolves first; then a signature Z-Move, then the
     other one. Any trainer can use any of the three: the order only says which comes first;
-  - a FINAL battle (a rival's last battles, every Elite Four and Champion battle) also gives the
-    mechanics the ace didn't use to other team members, one each;
+  - a FINAL battle (a rival's or an evil team boss's last battles, every Elite Four and Champion
+    battle) also gives the mechanics the ace didn't use to other team members that fit them, one each;
+  - a Champion uses every mechanic, its Pokémon's own or not: a type Z-Crystal, a plain Dynamax and a
+    Tera Type where no Pokémon has its own (a Mega still needs a Pokémon that can Mega Evolve);
+  - Terastallization counts as a Pokémon's own only for Ogerpon and Terapagos;
   - a per-trainer choice says which form a Pokémon with several takes (Charizard, Raichu, Garchomp).
 A Gym Leader with several teams (the first, then rematches) gives a player from another region one of
 the rematch teams (sVisitorGymTeams).
@@ -147,18 +150,21 @@ def main():
         t['region'], t['role'] = region(t), role(t)
 
     # a rival's final battles: its strongest, unless it is the region's Champion too (FireRed's Blue)
+    # (an evil team boss's final battles likewise: its strongest)
     best = defaultdict(int)
     champs = {(t['region'], t['name'].upper()) for t in trainers if t['role'] == 'Champion'}
     for t in trainers:
-        if t['role'] == 'Rival':
+        if t['role'] in ('Rival', 'Boss'):
             best[(t['region'], t['name'].upper())] = max(best[(t['region'], t['name'].upper())], t['ace'])
 
     rows = []
     for t in trainers:
         key = (t['region'], t['name'].upper())
-        final = t['role'] in ('EliteFour', 'Champion') or (t['role'] == 'Rival' and key not in champs and t['ace'] == best[key])
+        final = t['role'] in ('EliteFour', 'Champion') or (t['role'] in ('Rival', 'Boss') and key not in champs and t['ace'] == best[key])
         sp, ch = CHOICES.get(key, ('SPECIES_NONE', 'PW_CHOICE_DEFAULT'))
         flags = ['PW_ACE_FINAL'] if final else []
+        if t['role'] == 'Champion':
+            flags.append('PW_ACE_CHAMPION')   # every mechanic, unique to its Pokémon or not
         if t['region'] == 'REGION_GALAR' and t['name'].upper() not in GALAR_GUESTS:
             flags.append('PW_ACE_PREFER_GMAX')
         if t['role'] in ('Admin', 'Boss'):
