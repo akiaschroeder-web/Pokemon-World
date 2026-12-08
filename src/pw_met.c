@@ -9,6 +9,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "pokemon_world.h"
+#include "string_util.h"
 #include "constants/flags.h"
 #include "constants/pw_met.h"
 #include "constants/vars.h"
@@ -177,4 +178,64 @@ void PW_SetMet(u32 character)
 bool8 PW_CheckMet(void)
 {
     return PW_HasMet(gSpecialVar_0x8004);
+}
+
+// ---- Unova: Black's own lines for a visitor (bw_script.c's Message() asks here first) ----------
+// Black's scenes run Black's scripts and text, so a first meeting is a different line of text rather
+// than a different script: (text file, message) -> the visitor's line. NOT_MET lines are the
+// character's introduction (showing one counts as meeting them); VISITOR lines are for any visitor
+// (they leave out a past only Black's own hero had).
+enum { OV_NOT_MET, OV_VISITOR };
+
+struct BwTextOverride
+{
+    u16 file, msg;
+    u8 character, when;
+    const u8 *text;
+};
+
+static const struct BwTextOverride sBwTextOverrides[] =
+{
+    // Castelia: Cheren outside the Gym, Burgh, then Bianca at Prime Pier (text file 36)
+    {36, 0, CHAR_CHEREN, OV_NOT_MET, COMPOUND_STRING("Cheren: Hey. You're a Trainer,\naren't you?\pI'm Cheren. I'm from Nuvema Town,\nall the way down south.\pI just challenged the Gym Leader Burgh.\p")},
+    {36, 3, CHAR_BURGH, OV_NOT_MET, COMPOUND_STRING("Burgh: Ah hah!\pA Trainer I haven't seen around\nCastelia before!\pI'm Burgh, the Gym Leader here.\nAnd you are...? {STR_VAR_1}, is it?\pCome to challenge the Gym, I suppose?\p")},
+    {36, 4, CHAR_BURGH, OV_NOT_MET, COMPOUND_STRING("Burgh: Ah hah!\pA Trainer I haven't seen around\nCastelia before!\pI'm Burgh, the Gym Leader here.\nAnd you are...? {STR_VAR_1}, is it?\pCome to challenge the Gym, I suppose?\p")},
+    {36, 19, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: W-wait!\pUm, {STR_VAR_1}, right? I'm Bianca!\nYou come, too! Please!\p")},
+    // Castelia Gate: Bianca's battle (text file 56), promised over the Xtransceiver in Black
+    {56, 0, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Heeey! You're a Trainer, right?\pI'm Bianca, from Nuvema Town!\pI've been dying to battle someone\nnew! So, let's have a Pokémon battle!\p")},
+    {56, 1, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Hello! You're a Trainer, right?\pI'm Bianca, from Nuvema Town!\pI've been dying to battle someone\nnew! So, let's have a Pokémon battle!\p")},
+    {56, 0, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Heeey, {STR_VAR_1}!\pIt's me, Bianca! From Castelia,\nremember?\pSo, let's have a Pokémon battle!\p")},
+    {56, 1, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Hello, {STR_VAR_1}!\pIt's me, Bianca! From Castelia,\nremember?\pSo, let's have a Pokémon battle!\p")},
+};
+
+const u8 *PW_BwTextOverride(u16 file, u16 msg)
+{
+    // the line last given out, so asking again for the same one (a re-layout) still gets it after
+    // the first ask marked the character met
+    static u16 sLastFile = 0xFFFF, sLastMsg;
+    static const u8 *sLastText;
+    u32 i;
+
+    if (!PW_IsVisitor(REGION_UNOVA))
+        return NULL;
+    if (file == sLastFile && msg == sLastMsg)
+        return sLastText;
+    for (i = 0; i < ARRAY_COUNT(sBwTextOverrides); i++)
+    {
+        const struct BwTextOverride *o = &sBwTextOverrides[i];
+        if (o->file != file || o->msg != msg)
+            continue;
+        if (o->when == OV_NOT_MET)
+        {
+            if (PW_HasMet(o->character))
+                continue;
+            PW_SetMet(o->character);
+        }
+        sLastFile = file;
+        sLastMsg = msg;
+        sLastText = o->text;
+        return o->text;
+    }
+    sLastFile = 0xFFFF;
+    return NULL;
 }

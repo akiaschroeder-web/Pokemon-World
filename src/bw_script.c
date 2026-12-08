@@ -390,6 +390,11 @@ static const u8 *Message(u16 textFile, u16 msgId)
     msgId = BwFlex(msgId);
     if (file >= ARRAY_COUNT(sBwTextFiles) || !sBwTextFiles[file].strings || msgId >= *sBwTextFiles[file].count)
         return NULL;
+    {
+        const u8 *visitorLine = PW_BwTextOverride(file, msgId);   // Pokémon World: a visitor's first meetings (src/pw_met.c)
+        if (visitorLine)
+            return visitorLine;
+    }
     return sBwTextFiles[file].strings[msgId];
 }
 
