@@ -35,6 +35,7 @@ MrPokemonHouse_EventScript_GiveEgg_Hns::
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	msgbox MrPokemonHouse_Text_OakIntro_Hns, MSGBOX_DEFAULT
+	setmet CHAR_OAK   @ Pokémon World (hand-edited after import_hns.py)
 	
 
 	playfanfare MUS_OBTAIN_ITEM

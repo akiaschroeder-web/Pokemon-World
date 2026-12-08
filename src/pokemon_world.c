@@ -163,6 +163,20 @@ u16 PW_GetGameClearFlag(void)
     }
 }
 
+// A region's Hall of Fame (Kanto: FireRed's)
+bool32 PW_IsRegionClear(enum Region region)
+{
+    switch (region)
+    {
+    case REGION_KANTO:  return FlagGet(FLAG_KT_SYS_GAME_CLEAR);
+    case REGION_JOHTO:  return FlagGet(FLAG_HNS_SYS_GAME_CLEAR);
+    case REGION_HOENN:  return FlagGet(FLAG_SYS_GAME_CLEAR);
+    case REGION_SINNOH: return FlagGet(FLAG_SN_GAME_CLEAR);
+    case REGION_GALAR:  return FlagGet(FLAG_SWSH_082C);
+    default:            return FALSE;
+    }
+}
+
 bool8 PW_IsAnyGameClear(void)
 {
     return FlagGet(FLAG_SYS_GAME_CLEAR) || FlagGet(FLAG_SN_GAME_CLEAR) || FlagGet(FLAG_HNS_SYS_GAME_CLEAR)

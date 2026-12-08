@@ -385,6 +385,18 @@
 	.2byte \flag
 	.endm
 
+	@ Pokémon World: has the player met this important character (CHAR_x, constants/pw_met.h) anywhere?
+	@ VAR_RESULT = TRUE/FALSE (src/pw_met.c: the met flag, or what the story shows)
+	.macro checkmet char:req
+	setvar VAR_0x8004, \char
+	specialvar VAR_RESULT, PW_CheckMet
+	.endm
+
+	@ Pokémon World: the player has now met this important character
+	.macro setmet char:req
+	setflag FLAG_PW_MET_START + \char
+	.endm
+
 	@ Initializes the RTC`s local time offset to the given hour and minute.
 	.macro initclock hour:req, minute:req
 	.byte SCR_OP_INITCLOCK

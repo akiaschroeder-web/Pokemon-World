@@ -39,8 +39,9 @@ PalletTown_ProfessorOaksLab_EventScript_VisitorScene::
 	waitmovement 0
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, PW_Movement_ProfWalkDown5
 	waitmovement 0
-	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
-	msgbox PalletTown_ProfessorOaksLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	checkmet CHAR_OAK
+	call_if_eq VAR_RESULT, TRUE, PalletTown_ProfessorOaksLab_EventScript_VisitorGreetingMet
+	call_if_eq VAR_RESULT, FALSE, PalletTown_ProfessorOaksLab_EventScript_VisitorGreetingNew
 	closemessage
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	call PW_EventScript_VisitorStarter
@@ -53,6 +54,19 @@ PalletTown_ProfessorOaksLab_EventScript_VisitorScene::
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6
 	releaseall
 	end
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorGreetingNew::
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	msgbox PalletTown_ProfessorOaksLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2   @ (not TRUE or FALSE: the call_if after this one is skipped)
+	return
+
+@ Met before (Johto: Mr. Pokémon's house)
+PalletTown_ProfessorOaksLab_EventScript_VisitorGreetingMet::
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	msgbox PalletTown_ProfessorOaksLab_Text_VisitorGreetingMet, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
 
 PalletTown_ProfessorOaksLab_EventScript_VisitorTookBulbasaur::
 	setflag FLAG_HIDE_BULBASAUR_BALL
@@ -1730,3 +1744,15 @@ PalletTown_ProfessorOaksLab_Text_VisitorFarewell:
 	.string "A TRAINER from far away with a\n"
 	.string "POKéMON from KANTO… I can't wait to\l"
 	.string "see what you two will do together!$"
+
+PalletTown_ProfessorOaksLab_Text_VisitorGreetingMet:
+	.string "OAK: Oh! Why, it's {PLAYER}!\p"
+	.string "We met at MR. POKéMON's house in\n"
+	.string "JOHTO, didn't we? Welcome to KANTO!\p"
+	.string "This is my laboratory. When TRAINERS\n"
+	.string "set out from PALLET TOWN, I give them\l"
+	.string "a POKéMON to start them on their way.\p"
+	.string "You're already a fine TRAINER, but\n"
+	.string "every TRAINER who travels KANTO\l"
+	.string "deserves a KANTO partner.\p"
+	.string "Here, choose one!$"

@@ -768,3 +768,4 @@ gSpecials::
 	def_special PW_IsVisitorHere
 	def_special PW_VisitorStarterSceneReady
 	def_special PW_AfterVisitorStarter
+	def_special PW_CheckMet
