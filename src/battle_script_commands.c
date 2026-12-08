@@ -9157,6 +9157,25 @@ void RestoreTarget(void)
 }
 
 // Pokémon World: XD's Shadow Half: half the HP each Pokémon has left (at least 1), and the user recharges
+// Pokémon World: XD's Shadow Shed: Reflect, Light Screen, Aurora Veil, Safeguard and Mist end on both sides
+void BS_ShadowShed(void)
+{
+    NATIVE_ARGS();
+    enum BattleSide side;
+
+    for (side = 0; side < NUM_BATTLE_SIDES; side++)
+    {
+        gSideStatuses[side] &= ~(SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN | SIDE_STATUS_AURORA_VEIL
+                                 | SIDE_STATUS_SAFEGUARD | SIDE_STATUS_MIST);
+        gSideTimers[side].reflectTimer = 0;
+        gSideTimers[side].lightscreenTimer = 0;
+        gSideTimers[side].auroraVeilTimer = 0;
+        gSideTimers[side].safeguardTimer = 0;
+        gSideTimers[side].mistTimer = 0;
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 // Pokémon World: after a Shadow Pokémon was snagged from a trainer: it's gone from their party (as if it
 // fainted, but without Exp.), so they send out their next one or lose
 void BS_FinishSnag(void)

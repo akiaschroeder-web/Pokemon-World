@@ -22485,12 +22485,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Sheds a dark aura that\n"
             "removes barriers on all."),
-        .effect = EFFECT_DEFOG,
+        .effect = EFFECT_SHADOW_SHED,
         .power = 0,
         .type = TYPE_MYSTERY,
         .accuracy = 100,
         .pp = 40,
-        .target = TARGET_SELECTED,
+        .target = TARGET_FIELD,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
         .ignoresKingsRock = TRUE,

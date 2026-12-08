@@ -625,6 +625,22 @@ void ShadowBurstBattler(u32 battler)
         gBattleMons[battler].ability = ABILITY_GALE_OF_DARKNESS;
 }
 
+static struct Pokemon *FindBattleMonByPersonality(u32 personality)
+{
+    u32 trainer, i;
+
+    for (trainer = 0; trainer < MAX_BATTLE_TRAINERS; trainer++)
+    {
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            struct Pokemon *mon = &gParties[trainer][i];
+            if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(mon, MON_DATA_PERSONALITY) == personality)
+                return mon;
+        }
+    }
+    return NULL;
+}
+
 void EndShadowBursts(void)
 {
     u32 i, j, isShadow = FALSE;
@@ -634,7 +650,9 @@ void EndShadowBursts(void)
         struct Pokemon *mon = sShadowBurst[i].mon;
         if (mon == NULL)
             continue;
-        if (GetMonData(mon, MON_DATA_PERSONALITY) == sShadowBurst[i].personality)
+        if (GetMonData(mon, MON_DATA_PERSONALITY) != sShadowBurst[i].personality)
+            mon = FindBattleMonByPersonality(sShadowBurst[i].personality);   // (moved)
+        if (mon != NULL)
         {
             SetMonData(mon, MON_DATA_IS_SHADOW, &isShadow);
             for (j = 0; j < MAX_MON_MOVES; j++)
@@ -646,4 +664,34 @@ void EndShadowBursts(void)
         }
     }
     memset(sShadowBurst, 0, sizeof(sShadowBurst));
+
+    // the safety net: a Shadow Pokémon of the player's always has a heart gauge on record; one without
+    // is one that burst (and somehow wasn't put back)
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && IsMonShadow(mon) && GetBoxMonShadowState(&mon->box) == NULL)
+            SetMonData(mon, MON_DATA_IS_SHADOW, &isShadow);
+    }
+}
+
+// What a Pokémon's moves would be if it burst now (for the move menu, before it does)
+void GetShadowBurstMoves(u32 battler, u16 *moves)
+{
+    struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
+    u32 i;
+
+    if (mon == NULL)
+    {
+        for (i = 0; i < MAX_MON_MOVES; i++)
+            moves[i] = gBattleMons[battler].moves[i];
+        return;
+    }
+    *mon = *GetBattlerMon(battler);
+    for (i = 0; i < MAX_MON_MOVES; i++)   // (its moves as they are in battle)
+        SetMonData(mon, MON_DATA_MOVE1 + i, &gBattleMons[battler].moves[i]);
+    GiveGenericShadowMoves(mon);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+    Free(mon);
 }

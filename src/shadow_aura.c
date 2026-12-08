@@ -436,7 +436,11 @@ static bool32 ShouldShowAura(u32 battler)
         && IsMonShadow(GetBattlerMon(battler))
         && gSprites[spriteId].inUse
         && !gSprites[spriteId].invisible
-        && !gBattleSpritesDataPtr->battlerData[battler].invisible;
+        && !gBattleSpritesDataPtr->battlerData[battler].invisible
+        // its own Pokémon's sprite (each has the battler's palette), not one that's taken over a sprite
+        // slot it no longer uses (while the next Pokémon comes out, or the trainer's still there)
+        && gSprites[spriteId].template == &gMultiuseSpriteTemplate
+        && gSprites[spriteId].oam.paletteNum == battler;
 }
 
 void UpdateShadowAura(void)

@@ -848,6 +848,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_GOTCHAPKMNSNAGGED]                    = COMPOUND_STRING("Gotcha! {B_DEF_NAME} was snagged!"),
     [STRINGID_GALEOFDARKNESS]                       = COMPOUND_STRING("A gale of darkness shrouded the sky!"),
     [STRINGID_SHADOWBURSTREACTING]                  = COMPOUND_STRING("Darkness is pouring out of the Shadowium Z held by {B_ATK_NAME_WITH_PREFIX2}!"),
+    [STRINGID_SHADOWSHED]                           = COMPOUND_STRING("The darkness tore down every barrier!"),
     [STRINGID_SHADOWBURSTCOMPLETED]                 = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} closed the door to its heart and became a Shadow Pokémon!"),
     [STRINGID_PKMNMADESHELLGLEAM]                   = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} made its shell gleam! It's distorting type matchups!"),
     [STRINGID_FICKLEBEAMDOUBLED]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is going all out for this attack!"),

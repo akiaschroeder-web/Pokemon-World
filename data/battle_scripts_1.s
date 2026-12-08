@@ -1990,6 +1990,16 @@ BattleScript_EffectPainSplit::
 	goto BattleScript_MoveEnd
 
 @ Pokémon World: XD's Shadow Half: halves the HP every Pokémon has left; the user has to recharge
+@ Pokémon World: XD's Shadow Shed: barriers gone on both sides
+BattleScript_EffectShadowShed::
+	attackcanceler
+	attackanimation
+	waitanimation
+	callnative BS_ShadowShed
+	printstring STRINGID_SHADOWSHED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
 BattleScript_EffectShadowHalf::
 	attackcanceler
 	attackanimation

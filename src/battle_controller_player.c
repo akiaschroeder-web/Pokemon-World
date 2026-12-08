@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -1773,6 +1774,25 @@ static void PlayerHandleYesNoInput(enum BattlerId battler)
     }
 }
 
+// Pokémon World: with the Shadowium Z's Shadow Burst selected, the moves it'll have once it's burst
+static bool32 IsShadowBurstSelected(enum BattlerId battler)
+{
+    return IsGimmickSelected(battler, GIMMICK_ULTRA_BURST) && gBattleMons[battler].item == ITEM_SHADOWIUM_Z;
+}
+
+static enum Move GetDisplayedMove(enum BattlerId battler, u32 slot)
+{
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+
+    if (IsShadowBurstSelected(battler))
+    {
+        u16 moves[MAX_MON_MOVES];
+        GetShadowBurstMoves(battler, moves);
+        return moves[slot];
+    }
+    return moveInfo->moves[slot];
+}
+
 static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
 {
     s32 i;
@@ -1785,7 +1805,7 @@ static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
         if (IsGimmickSelected(battler, GIMMICK_DYNAMAX) || GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
             StringCopy(gDisplayedStringBattle, GetMoveName(GetMaxMove(battler, moveInfo->moves[i])));
         else
-            StringCopy(gDisplayedStringBattle, GetMoveName(moveInfo->moves[i]));
+            StringCopy(gDisplayedStringBattle, GetMoveName(GetDisplayedMove(battler, i)));
         // Prints on windows B_WIN_MOVE_NAME_1, B_WIN_MOVE_NAME_2, B_WIN_MOVE_NAME_3, B_WIN_MOVE_NAME_4
         BattlePutTextOnWindow(gDisplayedStringBattle, i + B_WIN_MOVE_NAME_1);
         if (moveInfo->moves[i] != MOVE_NONE)
@@ -1809,6 +1829,15 @@ static void MoveSelectionDisplayPPNumber(enum BattlerId battler)
 
     SetPPNumbersPaletteInMoveSelection(battler);
     moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+    if (IsShadowBurstSelected(battler))   // Pokémon World: a burst's new moves, at full PP
+    {
+        u32 pp = GetMovePP(GetDisplayedMove(battler, gMoveSelectionCursor[battler]));
+        txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, pp, STR_CONV_MODE_RIGHT_ALIGN, 2);
+        *(txtPtr)++ = CHAR_SLASH;
+        ConvertIntToDecimalStringN(txtPtr, pp, STR_CONV_MODE_RIGHT_ALIGN, 2);
+        BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
+        return;
+    }
     txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPP[gMoveSelectionCursor[battler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
     *(txtPtr)++ = CHAR_SLASH;
     ConvertIntToDecimalStringN(txtPtr, moveInfo->maxPP[gMoveSelectionCursor[battler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
@@ -1822,7 +1851,7 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
     enum Species speciesId = gBattleMons[battler].species;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
     txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
-    enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
+    enum Move move = GetDisplayedMove(battler, gMoveSelectionCursor[battler]);   // Pokémon World (Shadow Burst)
     enum Type type = GetMoveType(move);
     enum BattleMoveEffects effect = GetMoveEffect(move);
 

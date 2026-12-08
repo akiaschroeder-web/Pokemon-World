@@ -2782,6 +2782,7 @@ static void ClearSetBScriptingStruct(void)
 
 static void BattleStartClearSetData(void)
 {
+    EndShadowBursts();   // Pokémon World: (nothing left over from one before)
     s32 i;
 
     TurnValuesCleanUp(FALSE);

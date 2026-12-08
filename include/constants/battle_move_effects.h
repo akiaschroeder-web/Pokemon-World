@@ -285,6 +285,7 @@ enum  BattleMoveEffects
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,
     EFFECT_SHADOW_HALF,   // Pokémon World: XD's Shadow Half (every Pokémon's HP halved; the user recharges)
+    EFFECT_SHADOW_SHED,   // Pokémon World: XD's Shadow Shed (Reflect, Light Screen, Safeguard... gone on both sides)
     NUM_BATTLE_MOVE_EFFECTS,
 };
 

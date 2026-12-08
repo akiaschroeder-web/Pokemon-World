@@ -106,6 +106,7 @@ void ShadowBurstBattler(u32 battler);
 bool32 IsMonShadowBurst(struct Pokemon *mon);
 bool32 IsPersonalityShadowBurst(u32 personality);
 void EndShadowBursts(void);
+void GetShadowBurstMoves(u32 battler, u16 *moves);   // its moves after a burst (MAX_MON_MOVES)
 u32 GetShadowiumZMove(u32 move);   // Heartless Cataclysm, from a damaging Shadow move
 
 // XD's Shadow Lugia has sprites of its own while it's a Shadow Pokémon (by species and personality)
