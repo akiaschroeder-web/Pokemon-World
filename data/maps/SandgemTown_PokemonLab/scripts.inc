@@ -1,8 +1,36 @@
 SandgemTown_PokemonLab_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SandgemLab_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SandgemLab_OnFrame
 	.byte 0
 
+@ Pokémon World: a visitor (arrived mid-story) meets Rowan here and gets a starter (data/scripts/pw_visitor.inc)
+SandgemLab_OnFrame:
+	map_script_2 VAR_TEMP_E, 1, SandgemLab_EventScript_VisitorScene
+	.2byte 0
+
+SandgemLab_EventScript_CheckVisitor::
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setvar VAR_TEMP_E, 1
+	return
+
+SandgemLab_EventScript_VisitorScene::
+	lockall
+	setvar VAR_TEMP_E, 0
+	applymovement LOCALID_SANDGEM_LAB_ROWAN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	msgbox SandgemLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	closemessage
+	call PW_EventScript_VisitorStarter
+	msgbox SandgemLab_Text_VisitorFarewell, MSGBOX_DEFAULT
+	releaseall
+	end
+
 SandgemLab_OnTransition:
+	call SandgemLab_EventScript_CheckVisitor
 	call LittlerootTown_ProfessorBirchsLab_EventScript_SNVis_LAB_CP_SAFE
 	call LittlerootTown_ProfessorBirchsLab_EventScript_SNVis_LAB_OAK
 	checkplayergender
@@ -577,3 +605,22 @@ SandgemLab_Text_SNRadar2:
 	.string "POKéDEX, but you took care of that!\p"
 	.string "I’m sure it will be useful for your goal\n"
 	.string "of filling the National POKéDEX.$"
+
+SandgemLab_Text_VisitorGreeting:
+	.string "ROWAN: Hm. So you are the TRAINER who\n"
+	.string "came here from {STR_VAR_1}.\p"
+	.string "I am ROWAN. I study POKéMON, and\n"
+	.string "evolution in particular.\p"
+	.string "Every TRAINER who sets out on a journey\n"
+	.string "in SINNOH is entrusted with a POKéMON\l"
+	.string "from this laboratory.\p"
+	.string "That you began elsewhere changes\n"
+	.string "nothing. If you are to travel SINNOH,\l"
+	.string "you will do so with one of these.\p"
+	.string "Choose.$"
+
+SandgemLab_Text_VisitorFarewell:
+	.string "ROWAN: Good. Raise it well.\p"
+	.string "The POKéMON of SINNOH have much to\n"
+	.string "teach a TRAINER from abroad.\p"
+	.string "See that you learn it.$"

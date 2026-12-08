@@ -85,6 +85,12 @@ static void CountEarlyGatesAsDone(enum Region region)
         // his catching lesson. Cerulean's exits (the Slowbro south, the policeman) are opened by its
         // own map script (CeruleanCity_OnTransition).
         RaiseVar(VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1);
+        // Oak's Route 1 stop is past; he's in his lab for the visitor scene (Blue isn't: his scenes are
+        // the rival battles, designed apart); Viridian's Mart has no parcel waiting
+        RaiseVar(VAR_MAP_SCENE_PALLET_TOWN_OAK, 1);
+        RaiseVar(VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2);
+        FlagClear(FLAG_HIDE_OAK_IN_HIS_LAB);
+        FlagSet(FLAG_HIDE_RIVAL_IN_LAB);
         break;
     case REGION_HOENN:
         // Littleroot's "you need a Pokémon" trigger and Birch's Route 101 rescue are past;

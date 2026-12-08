@@ -13,11 +13,63 @@ PalletTown_ProfessorOaksLab_Frlg_MapScripts::
 
 PalletTown_ProfessorOaksLab_OnTransition::
 	setflag FLAG_VISITED_OAKS_LAB
+	call PalletTown_ProfessorOaksLab_EventScript_CheckVisitor   @ Pokémon World
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForStarterScene
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForNationalDexScene
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_SetNationalDexSceneFinished
 	call_if_set FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL, PalletTown_ProfessorOaksLab_EventScript_SetSkipPokeBallCheck
 	end
+
+@ Pokémon World: a visitor (arrived mid-story) meets Oak here and gets a starter (data/scripts/pw_visitor.inc)
+PalletTown_ProfessorOaksLab_EventScript_CheckVisitor::
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setvar VAR_TEMP_E, 1
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorScene::
+	lockall
+	setvar VAR_TEMP_E, 0
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	msgbox PalletTown_ProfessorOaksLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	closemessage
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	call PW_EventScript_VisitorStarter
+	@ the ball the player took, and the one Blue will have taken (the type that beats it)
+	call_if_eq VAR_KT_STARTER_MON, 0, PalletTown_ProfessorOaksLab_EventScript_VisitorTookBulbasaur
+	call_if_eq VAR_KT_STARTER_MON, 1, PalletTown_ProfessorOaksLab_EventScript_VisitorTookSquirtle
+	call_if_eq VAR_KT_STARTER_MON, 2, PalletTown_ProfessorOaksLab_EventScript_VisitorTookCharmander
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox PalletTown_ProfessorOaksLab_Text_VisitorFarewell, MSGBOX_DEFAULT
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorTookBulbasaur::
+	setflag FLAG_HIDE_BULBASAUR_BALL
+	setflag FLAG_HIDE_CHARMANDER_BALL
+	removeobject LOCALID_BULBASAUR_BALL
+	removeobject LOCALID_CHARMANDER_BALL
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorTookSquirtle::
+	setflag FLAG_HIDE_SQUIRTLE_BALL
+	setflag FLAG_HIDE_BULBASAUR_BALL
+	removeobject LOCALID_SQUIRTLE_BALL
+	removeobject LOCALID_BULBASAUR_BALL
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorTookCharmander::
+	setflag FLAG_HIDE_CHARMANDER_BALL
+	setflag FLAG_HIDE_SQUIRTLE_BALL
+	removeobject LOCALID_CHARMANDER_BALL
+	removeobject LOCALID_SQUIRTLE_BALL
+	return
 
 PalletTown_ProfessorOaksLab_EventScript_SetSkipPokeBallCheck::
 	setflag FLAG_OAK_SKIP_22_RIVAL_CHECK
@@ -47,6 +99,7 @@ PalletTown_ProfessorOaksLab_EventScript_ReadyPlayerForStarterScene::
 	end
 
 PalletTown_ProfessorOaksLab_OnFrame::
+	map_script_2 VAR_TEMP_E, 1, PalletTown_ProfessorOaksLab_EventScript_VisitorScene   @ Pokémon World
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_ChooseStarterScene
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_EnterForNationalDexScene
 	.2byte 0
@@ -1655,3 +1708,21 @@ PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex::
 	.string "ONE ISLAND first…\p"
 	.string "Anyways, I'm outta here!$"
 
+PalletTown_ProfessorOaksLab_Text_VisitorGreeting:
+	.string "OAK: Ah! You must be the TRAINER\n"
+	.string "who came all the way from {STR_VAR_1}!\p"
+	.string "Welcome to KANTO! My name is OAK.\n"
+	.string "People call me the POKéMON PROFESSOR.\p"
+	.string "When TRAINERS set out from PALLET\n"
+	.string "TOWN, I give them a POKéMON to start\l"
+	.string "them on their way.\p"
+	.string "You've come a long way already, but\n"
+	.string "every TRAINER who travels KANTO\l"
+	.string "deserves a KANTO partner.\p"
+	.string "Here, choose one!$"
+
+PalletTown_ProfessorOaksLab_Text_VisitorFarewell:
+	.string "OAK: Ah, a fine choice!\p"
+	.string "A TRAINER from far away with a\n"
+	.string "POKéMON from KANTO… I can't wait to\l"
+	.string "see what you two will do together!$"
