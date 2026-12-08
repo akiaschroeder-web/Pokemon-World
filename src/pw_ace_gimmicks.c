@@ -5,8 +5,9 @@
 // Gym Leaders, rivals, evil team admins and bosses, Elite Four and Champions. When such a team is built
 // (after a visitor's scaling, so a rival raised to the player's level counts as it is then):
 //   - in the region the player started in, nothing until they hold 4 of its badges;
-//   - otherwise its ace (the highest level, the last of a tie) uses one mechanic: in Galar Gigantamax
-//     first, elsewhere Mega Evolution first, then a signature Z-Move, then Gigantamax;
+//   - otherwise its ace (the highest level, the last of a tie) uses one mechanic: Galar's own characters
+//     Gigantamax first, everyone else (other regions' characters in Galar too) Mega Evolves first; then
+//     a signature Z-Move, then the other. Anyone can use any of the three: the order is which comes first;
 //   - a final battle (a rival's last, every Elite Four and Champion battle) gives the mechanics the ace
 //     didn't use to other team members, one each (each can be used once a battle anyway);
 //   - a per-trainer choice says which form a Pokémon with several takes (Leon's Charizard Gigantamaxes,
@@ -33,6 +34,7 @@
 
 #define PW_ACE_FINAL (1 << 0)
 #define PW_ACE_SCALE (1 << 1)
+#define PW_ACE_PREFER_GMAX (1 << 2)   // Galar's own characters: Gigantamax first
 
 enum
 {
@@ -263,11 +265,11 @@ static void TidyMon(struct Pokemon *mon, bool32 stripAll)
     }
 }
 
-static void ApplyGimmicks(struct Pokemon *party, u32 count, enum Region region, bool32 final, u16 choiceSpecies, u32 choice)
+static void ApplyGimmicks(struct Pokemon *party, u32 count, enum Region region, bool32 final, bool32 preferGmax, u16 choiceSpecies, u32 choice)
 {
     static const u8 sOrderGalar[MECH_COUNT] = {MECH_GMAX, MECH_MEGA, MECH_Z};
     static const u8 sOrderOther[MECH_COUNT] = {MECH_MEGA, MECH_Z, MECH_GMAX};
-    const u8 *order = (region == REGION_GALAR) ? sOrderGalar : sOrderOther;
+    const u8 *order = preferGmax ? sOrderGalar : sOrderOther;
     bool8 used[MECH_COUNT] = {FALSE};
     u32 given = 0;   // party slots that have a mechanic
     u32 i, j, k, ace = 0, aceLevel = 0;
@@ -352,13 +354,13 @@ void PW_ApplyTrainerGimmicks(u16 trainerId, struct Pokemon *party, u32 count, co
             TidyMon(&party[i], FALSE);
         return;
     }
-    ApplyGimmicks(party, count, ace->region, (ace->flags & PW_ACE_FINAL) != 0, ace->choiceSpecies, ace->choice);
+    ApplyGimmicks(party, count, ace->region, (ace->flags & PW_ACE_FINAL) != 0, (ace->flags & PW_ACE_PREFER_GMAX) != 0, ace->choiceSpecies, ace->choice);
 }
 
 // Emerald's Frontier Brains (src/frontier_util.c): a Gold Symbol battle is a final one; Tucker's
 // Charizard Mega Evolves into Mega Charizard Y
 void PW_ApplyFrontierBrainGimmicks(struct Pokemon *party, u32 count, u32 facility, u32 symbol)
 {
-    ApplyGimmicks(party, count, REGION_HOENN, symbol != 0,
+    ApplyGimmicks(party, count, REGION_HOENN, symbol != 0, FALSE,
                   facility == FRONTIER_FACILITY_DOME ? SPECIES_CHARIZARD : SPECIES_NONE, PW_CHOICE_MEGA_SECOND);
 }

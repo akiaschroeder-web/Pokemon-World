@@ -6,7 +6,10 @@ read by src/pw_ace_gimmicks.c.
 Important trainers: Gym Leaders, rivals, evil team admins and bosses, the Elite Four and Champions
 (Emerald's Frontier Brains are set in src/frontier_util.c). For each of their battles:
   - the ace (the highest level, the last of a tie) gets one mechanic, chosen in the game when the
-    team is built (src/pw_ace_gimmicks.c), so a team raised for a visitor still gets one;
+    team is built (src/pw_ace_gimmicks.c), so a team raised for a visitor still gets one. Galar's own
+    characters Gigantamax first (as they do in Sword and Shield), everyone else, the characters from
+    other regions who appear in Galar included, Mega Evolves first; then a signature Z-Move, then the
+    other one. Any trainer can use any of the three: the order only says which comes first;
   - a FINAL battle (a rival's last battles, every Elite Four and Champion battle) also gives the
     mechanics the ace didn't use to other team members, one each;
   - a per-trainer choice says which form a Pokémon with several takes (Charizard, Raichu, Garchomp).
@@ -70,6 +73,10 @@ def region(t):
         return 'REGION_UNOVA'
     return 'REGION_GALAR'
 
+
+# characters from other regions who appear in Galar's battles (they keep their own region's habits)
+GALAR_GUESTS = {'ALAN', 'ASH', 'BRENDAN', 'CYNTHIA', 'DAWN', 'ETHAN', 'FELIPEMX', 'GREEN', 'HILDA', 'IRIS', 'LANCE',
+                'MAY', 'PCL.G', 'RED', 'STEVEN', 'AGATHA', 'BRUNO', 'LORELEI', 'BROCK', 'MISTY', 'GOH', 'LEAF', 'ANDO'}
 
 RIVALS = {'WALLY', 'BRENDAN', 'MAY', 'BARRY', 'BEDE', 'MARNIE', 'HOP', 'KLARA', 'AVERY', 'SILVER', 'CHEREN', 'BIANCA', 'TERRY'}
 
@@ -152,6 +159,8 @@ def main():
         final = t['role'] in ('EliteFour', 'Champion') or (t['role'] == 'Rival' and key not in champs and t['ace'] == best[key])
         sp, ch = CHOICES.get(key, ('SPECIES_NONE', 'PW_CHOICE_DEFAULT'))
         flags = ['PW_ACE_FINAL'] if final else []
+        if t['region'] == 'REGION_GALAR' and t['name'].upper() not in GALAR_GUESTS:
+            flags.append('PW_ACE_PREFER_GMAX')
         if t['role'] in ('Admin', 'Boss'):
             flags.append('PW_ACE_SCALE')     # raised for a visitor, like the rivals
         rows.append((t['id'], t['region'], ' | '.join(flags) or '0', sp, ch, t['name'], t['role']))
