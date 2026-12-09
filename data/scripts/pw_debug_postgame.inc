@@ -317,7 +317,6 @@ PW_Debug_EventScript_HoennPostgame::
 	additem ITEM_HM_FLY
 	additem ITEM_HM_SURF
 	additem ITEM_HM_STRENGTH
-	additem ITEM_HM_FLASH
 	additem ITEM_HM_ROCK_SMASH
 	additem ITEM_HM_WATERFALL
 	additem ITEM_HM_DIVE
