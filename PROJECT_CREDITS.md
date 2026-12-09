@@ -88,6 +88,22 @@ Pokémon Omega Ruby & Alpha Sapphire, by **Zame**: https://youtu.be/3i7Wr6Qc6rM.
 credit. Loop points found by matching the track against itself (`AUDIO_LOOPS` in
 `tools/pokemon_world/streamed_music.py`).
 
+### The Alola story's music (Sevii Islands)
+`platform/web/music/alola_*`, `usum_vs_giovanni`: recorded music from Pokémon Sun & Moon and Ultra Sun & Ultra Moon
+(music by Game Freak), from the owner's own game files; "Battle! (Island Kahuna)" is Super Smash Bros. Ultimate's
+arrangement (Nintendo / Bandai Namco). Loop points are the ones stored in each .bcstm file.
+
+### The Alola story's characters (Sevii Islands)
+Trainer and overworld sprites in `graphics/trainers/front_pics/pw_alola_*.png`, `graphics/trainers/back_pics/pw_alola_*.png`
+and `graphics/object_events/pics/people/pw_alola/` (sources kept in `graphics/alola_wip/source/`, converted by
+`tools/pokemon_world/alola_gfx.py`):
+- **Mid117**: Lusamine's and the Aether Foundation Employees' trainer sprites.
+- **Silentninja, Previous for TSR and Furs the Fox**, recoloured by **ShiningStar5022**: the Team Skull Grunt, Guzma,
+  Plumeria, Aether Foundation Employee, Faba and Wicke overworld sprites.
+- The other Alola sheets (the Trial Captain, Kahuna and Elite Four lineup, Hau, Lillie, Gladion, Kukui and the rest of
+  the overworlds, the Ultra Wormhole) were shared as free to use; their artists are not known yet. Hau's and
+  Sophocles' overworlds were adapted for this project from the game's own NPC sprites.
+
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
 (Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Not

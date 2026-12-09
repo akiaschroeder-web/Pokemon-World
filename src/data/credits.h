@@ -17,6 +17,7 @@ enum
     PAGE_PW_UNOVA,
     PAGE_PW_WEB,
     PAGE_PW_SPRITES,
+    PAGE_PW_ALOLA_SPRITES,
     PAGE_TITLE,
     PAGE_DIRECTOR,
     PAGE_ART_DIRECTOR,
@@ -296,6 +297,11 @@ static const struct CreditsEntry sCreditsEntry_PwSprites          = { 0,  TRUE, 
 static const struct CreditsEntry sCreditsEntry_PwShadowLugia      = { 0, FALSE, COMPOUND_STRING("Shadow Lugia: DestvoL")};
 static const struct CreditsEntry sCreditsEntry_PwZinniaMusic      = { 0, FALSE, COMPOUND_STRING("Zinnia's battle (GBA remix): Zame")};
 static const struct CreditsEntry sCreditsEntry_PwZinniaMusicLink  = { 0, FALSE, COMPOUND_STRING("youtu.be/3i7Wr6Qc6rM")};
+static const struct CreditsEntry sCreditsEntry_PwAlolaArt        = { 0,  TRUE, COMPOUND_STRING("Alola sprites")};
+static const struct CreditsEntry sCreditsEntry_PwAlolaMid117      = { 0, FALSE, COMPOUND_STRING("Mid117")};
+static const struct CreditsEntry sCreditsEntry_PwAlolaSilentninja = { 0, FALSE, COMPOUND_STRING("Silentninja, Previous for TSR")};
+static const struct CreditsEntry sCreditsEntry_PwAlolaFurs        = { 0, FALSE, COMPOUND_STRING("Furs the Fox")};
+static const struct CreditsEntry sCreditsEntry_PwAlolaRecolour    = { 0, FALSE, COMPOUND_STRING("Recolours: ShiningStar5022")};
 static const struct CreditsEntry sCreditsEntry_PwMultiplatform    = { 0, FALSE, COMPOUND_STRING("pokeemerald-multiplatform")};
 static const struct CreditsEntry sCreditsEntry_PwGradenGnostic    = { 0, FALSE, COMPOUND_STRING("gradenGnostic")};
 static const struct CreditsEntry sCreditsEntry_PwPretPortable     = { 0, FALSE, COMPOUND_STRING("and the pret community")};
@@ -572,6 +578,13 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_PwShadowLugia,
         &sCreditsEntry_PwZinniaMusic,
         &sCreditsEntry_PwZinniaMusicLink,
+    },
+    [PAGE_PW_ALOLA_SPRITES] = {
+        &sCreditsEntry_PwAlolaArt,
+        &sCreditsEntry_PwAlolaMid117,
+        &sCreditsEntry_PwAlolaSilentninja,
+        &sCreditsEntry_PwAlolaFurs,
+        &sCreditsEntry_PwAlolaRecolour,
     },
     [PAGE_TITLE] = {
         _,
