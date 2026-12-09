@@ -897,6 +897,17 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattlerHp(int battler, int hp)
     SetMonData(GetBattlerMon(battler), MON_DATA_HP, &hp);
 }
 
+// The harness: turn this game into one that has just finished Hoenn's Elite Four
+// (data/scripts/pw_debug_postgame.inc), with a male player named BRENDAN
+EMSCRIPTEN_KEEPALIVE void Web_DebugHoennPostgame(int unused)
+{
+    extern const u8 PW_Debug_EventScript_HoennPostgame[];
+    static const u8 sName[] = _("BRENDAN");
+    StringCopy(gSaveBlock2Ptr->playerName, sName);
+    gSaveBlock2Ptr->playerGender = MALE;
+    ScriptContext_SetupScript(PW_Debug_EventScript_HoennPostgame);
+}
+
 // The harness: win the current battle (it ends after the next action is chosen)
 EMSCRIPTEN_KEEPALIVE void Web_DebugWinBattle(int unused)
 {

@@ -109,6 +109,11 @@ fs.mkdirSync(out, { recursive: true });
       const [op, a, b, c] = st;
       if (op === 'wait') await waitFrames(a);
       else if (op === 'call') await page.evaluate(([f, x]) => Module['_' + f](x), [a, b]); // e.g. Web_DebugWindows (prints)
+      else if (op === 'savefile') { // write the game's stored save (localStorage) to outdir/<a>
+        const b64 = await page.evaluate(() => localStorage.getItem('pokemon-world-save-v1'));
+        if (!b64) console.log('savefile: no save stored');
+        else { fs.writeFileSync(path.join(out, a), Buffer.from(b64, 'base64')); console.log('savefile: ' + a); }
+      }
       else if (op === 'call2') await page.evaluate(([f, x, y]) => Module['_' + f](x, y), [a, b, c]); // e.g. Web_DebugSetVar, var, value
       else if (op === 'trace') await page.evaluate((tbl) => { // log callbacks and tasks every frame from now on
         const w = Module.pwWaitForNextFrame;
