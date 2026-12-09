@@ -866,6 +866,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             ScriptContext_SetupScript(EventScript_VsSeekerChargingDone);
             return TRUE;
         }
+        if (PW_AlolaOnStep())   // Pokémon World: the Alola story's calls (src/pw_alola.c)
+            return TRUE;
     }
 
     if (SafariZoneTakeStep() == TRUE)

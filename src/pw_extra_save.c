@@ -22,6 +22,8 @@ u8 *GetPwExtraFlagPointer(u16 id)
 {
     if (id >= FLAG_SINNOH_START && id < FLAG_SINNOH_START + FLAG_SINNOH_COUNT)
         return &gPwExtraSave.sinnohFlags[(id - FLAG_SINNOH_START) / 8];
+    if (id >= FLAG_ALOLA_START && id < FLAG_ALOLA_START + FLAG_ALOLA_COUNT)
+        return &gPwExtraSave.alolaFlags[(id - FLAG_ALOLA_START) / 8];
     return NULL;
 }
 

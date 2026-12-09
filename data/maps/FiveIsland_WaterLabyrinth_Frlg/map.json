@@ -54,15 +54,24 @@
       "trainer_sight_or_berry_tree_id": "1",
       "script": "FiveIsland_WaterLabyrinth_EventScript_Alize",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_LABYRINTH_TAPU_FINI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TAPU_FINI)",
+      "x": 67,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_TapuFini",
+      "flag": "FLAG_ALOLA_VIS_LABYRINTH_TAPU_FINI"
     }
   ],
-  "warp_events": [
-
-  ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
 }

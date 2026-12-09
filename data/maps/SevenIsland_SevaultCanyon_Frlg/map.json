@@ -306,6 +306,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SevenIsland_SevaultCanyon_EventScript_BlackBelt",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_CANYON_GRUNT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_SKULL_GRUNT_F",
+      "x": 16,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "PW_Alola_EventScript_GruntCanyon",
+      "flag": "FLAG_ALOLA_VIS_CANYON_GRUNT"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_CANYON_HAPU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_HAPU",
+      "x": 14,
+      "y": 65,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Hapu",
+      "flag": "FLAG_ALOLA_VIS_CANYON_HAPU"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_CANYON_DRAGONIUM",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_ItemDragonium",
+      "flag": "FLAG_PW_ALOLA_ITEM_DRAGONIUM"
     }
   ],
   "warp_events": [
@@ -324,9 +369,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",
@@ -345,6 +388,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SevenIsland_SevaultCanyon_EventScript_RouteSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 18,
+      "y": 4,
+      "elevation": 0,
+      "item": "ITEM_KOMMONIUM_Z",
+      "flag": "FLAG_PW_ALOLA_HIDDEN_KOMMONIUM",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

@@ -2,6 +2,7 @@
 #include "pw_extra_save.h"
 #include "bw_script.h"
 #include "event_data.h"
+#include "pokemon_world.h"
 #include "pokedex.h"
 
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
@@ -232,6 +233,8 @@ u8 *GetFlagPointer(u16 id)
         return &gSaveBlock1Ptr->unovaTrainerFlags[(id - FLAG_UNOVA_TRAINERS_START) / 8];
     else if (id >= FLAG_SINNOH_START && id < FLAG_SINNOH_START + FLAG_SINNOH_COUNT)
         return GetPwExtraFlagPointer(id);   // Pokémon World: Sinnoh's own flags (include/pw_extra_save.h)
+    else if (id >= FLAG_ALOLA_START && id < FLAG_ALOLA_START + FLAG_ALOLA_COUNT)
+        return GetPwExtraFlagPointer(id);   // Pokémon World: the Alola story's flags
     else if (id >= FLAG_GALAR_EXTRA_START && id < FLAG_GALAR_EXTRA_START + GALAR_EXTRA_FLAGS_COUNT)
         // Pokémon World: Galar's flags that didn't fit the spare flag ids live in its last spare
         // Johto vars (constants/flags_swsh.h)
@@ -272,7 +275,11 @@ u8 FlagClear(u16 id)
 
 bool8 FlagGet(u16 id)
 {
-    u8 *ptr = GetFlagPointer(id);
+    u8 *ptr;
+
+    if (id >= FLAG_ALOLA_VIS_START && id < FLAG_ALOLA_VIS_START + FLAG_ALOLA_VIS_COUNT)
+        return PW_AlolaVisFlag(id);   // Pokémon World: computed (the Alola story's people and triggers)
+    ptr = GetFlagPointer(id);
 
     if (!ptr)
         return FALSE;

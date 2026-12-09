@@ -11,11 +11,19 @@
 @@ Map scripts
 
 TrainerTower_OnResume::
+	specialvar VAR_RESULT, PW_AlolaTowerMode   @ Pokémon World: the Alola festival's Elite Four (pw_alola.inc)
+	goto_if_eq VAR_RESULT, TRUE, TrainerTower_EventScript_PwAlolaResume
 	setvar VAR_TEMP_2, 0
 	ttower_resumetimer
 	end
 
+TrainerTower_EventScript_PwAlolaResume::
+	setvar VAR_TEMP_2, 1
+	end
+
 TrainerTower_OnTransition::
+	specialvar VAR_RESULT, PW_AlolaTowerMode   @ Pokémon World: the Alola festival's Elite Four (pw_alola.inc)
+	goto_if_eq VAR_RESULT, TRUE, PW_Alola_EventScript_TowerFloor
 	ttower_initfloor
 	switch VAR_RESULT
 	case CHALLENGE_TYPE_SINGLE, TrainerTower_EventScript_SetObjectsSingles

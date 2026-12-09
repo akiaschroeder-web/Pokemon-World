@@ -4471,6 +4471,10 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             if (GetCurrentRegion() != params[i].arg1)
                 currentCondition = TRUE;
             break;
+        case IF_PW_UNCLAIMED_LEGEND:
+            if (PW_AlolaCosmoemBecomes(params[i].arg1))
+                currentCondition = TRUE;
+            break;
         case CONDITIONS_END:
             break;
         }
@@ -5338,6 +5342,13 @@ u16 GetBattleBGM(void)
      && (TRAINER_BATTLE_PARAM.opponentA == TRAINER_STEVEN || TRAINER_BATTLE_PARAM.opponentA == TRAINER_PW_KRIS_METEOR_FALLS))
         return MUS_HG_VS_CHAMPION;
 #endif
+
+    // Pokémon World: the Alola story's battles (src/pw_alola.c)
+    {
+        u16 alola = PW_AlolaBattleMusic();
+        if (alola != 0)
+            return alola;
+    }
 
     // Pokémon World: every Giovanni battle (FireRed's Kanto and Johto) plays his Ultra Sun/Ultra Moon theme
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))

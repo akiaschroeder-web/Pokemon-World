@@ -6350,8 +6350,9 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
         .levelUpLearnset = sCosmoemLevelUpLearnset,
         .teachableLearnset = sCosmoemTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 53, SPECIES_SOLGALEO, CONDITIONS({IF_NOT_TIME, TIME_NIGHT})},
-                                {EVO_LEVEL, 53, SPECIES_LUNALA, CONDITIONS({IF_TIME, TIME_NIGHT})}),
+        // Pokémon World: the legend the player didn't claim in the Alola story (else by time of day)
+        .evolutions = EVOLUTION({EVO_LEVEL, 53, SPECIES_SOLGALEO, CONDITIONS({IF_PW_UNCLAIMED_LEGEND, SPECIES_SOLGALEO})},
+                                {EVO_LEVEL, 53, SPECIES_LUNALA, CONDITIONS({IF_PW_UNCLAIMED_LEGEND, SPECIES_LUNALA})}),
     },
 
     [SPECIES_SOLGALEO] =

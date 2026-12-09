@@ -1039,6 +1039,9 @@ enum TrainerClassID
     TRAINER_CLASS_SWSH_106,
     // END SWSH_TRAINER_CLASSES
     TRAINER_CLASS_LOREKEEPER,   // Pokémon World: Zinnia (Hoenn's Delta Episode)
+    TRAINER_CLASS_PW_CAPTAIN,   // Pokémon World: the Alola story's Trial Captains
+    TRAINER_CLASS_PW_KAHUNA,    // ... its Kahunas
+    TRAINER_CLASS_PW_TEAM_SKULL,   // ... Team Skull (Grunts and Plumeria)
     TRAINER_CLASS_COUNT,
 };
 
@@ -1072,6 +1075,9 @@ enum TrainerApproachMusic
     TRAINER_ENCOUNTER_MUSIC_HG_SUSPICIOUS_1,
     TRAINER_ENCOUNTER_MUSIC_HG_SUSPICIOUS_2,
     TRAINER_ENCOUNTER_MUSIC_HG_SAGE,
+    // Pokémon World: the Alola story (recorded music)
+    TRAINER_ENCOUNTER_MUSIC_ALOLA_SKULL,
+    TRAINER_ENCOUNTER_MUSIC_ALOLA_HAU,
 
     TRAINER_ENCOUNTER_MUSIC_COUNT // at most 32: struct Trainer's encounterMusic is 5 bits
 };

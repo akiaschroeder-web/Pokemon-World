@@ -119,6 +119,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_OutcastIsland_EventScript_ItemPPUp",
       "flag": "FLAG_HIDE_SIX_ISLAND_OUTCAST_ISLAND_PP_UP"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_OUTCAST_GRUNT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_SKULL_GRUNT_F",
+      "x": 9,
+      "y": 22,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "PW_Alola_EventScript_GruntOutcast",
+      "flag": "FLAG_ALOLA_VIS_OUTCAST_GRUNT"
     }
   ],
   "warp_events": [
@@ -130,9 +145,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",

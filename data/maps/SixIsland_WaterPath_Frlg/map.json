@@ -157,6 +157,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_WaterPath_EventScript_ItemDragonScale",
       "flag": "FLAG_HIDE_SIX_ISLAND_WATER_PATH_DRAGON_SCALE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_WATER_PATH_GRUNT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_SKULL_GRUNT_F",
+      "x": 17,
+      "y": 70,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "PW_Alola_EventScript_GruntWaterPath",
+      "flag": "FLAG_ALOLA_VIS_WATER_PATH_GRUNT"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_WATER_PATH_PLUMERIA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_PLUMERIA",
+      "x": 8,
+      "y": 86,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_PlumeriaTalk",
+      "flag": "FLAG_ALOLA_VIS_WATER_PATH_PLUMERIA"
     }
   ],
   "warp_events": [
@@ -176,7 +206,24 @@
     }
   ],
   "coord_events": [
-
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 84,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_PLUMERIA",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Plumeria"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 84,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_PLUMERIA",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Plumeria"
+    }
   ],
   "bg_events": [
     {

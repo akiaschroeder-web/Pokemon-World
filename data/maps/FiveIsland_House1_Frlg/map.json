@@ -41,5 +41,16 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 0,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_EEVIUM_Z",
+      "flag": "FLAG_PW_ALOLA_HIDDEN_EEVIUM",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
 }

@@ -231,6 +231,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ThreeIsland_EventScript_Biker6",
       "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_THREE_ISLAND_HAU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_HAU",
+      "x": 11,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Hau2Talk",
+      "flag": "FLAG_ALOLA_VIS_THREE_ISLAND_HAU"
     }
   ],
   "warp_events": [
@@ -374,6 +389,33 @@
       "var": "VAR_MAP_SCENE_THREE_ISLAND",
       "var_value": "3",
       "script": "ThreeIsland_EventScript_BattleBikersTriggerRight"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 34,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_HAU_2",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Hau2"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 34,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_HAU_2",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Hau2"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 34,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_HAU_2",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Hau2"
     }
   ],
   "bg_events": [

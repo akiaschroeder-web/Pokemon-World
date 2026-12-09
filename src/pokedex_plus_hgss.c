@@ -3915,6 +3915,9 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     StringAppend(gStringVar4, gStringVar2);
                     StringAppend(gStringVar4, COMPOUND_STRING(" in bag"));
                     break;
+                case IF_PW_UNCLAIMED_LEGEND:   // Pokémon World: the Alola story's Cosmoem
+                    StringAppend(gStringVar4, COMPOUND_STRING("the other legend"));
+                    break;
                 case CONDITIONS_END:
                     break;
                 }

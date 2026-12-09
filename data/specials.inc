@@ -716,6 +716,15 @@ gSpecials::
 	def_special PW_IsPlayerEthan
 	def_special PW_DeltaTeachDragonAscent
 	def_special PW_DeltaDoRayquazaFlight, waitstate=1
+	@ Pokémon World: the Alola story (src/pw_alola.c)
+	def_special PW_AlolaBufferStrings
+	def_special PW_AlolaHasCallDevice
+	def_special PW_AlolaPartnerOnlyParty
+	def_special PW_AlolaRestoreParty
+	def_special PW_AlolaPartnerZCrystal
+	def_special PW_AlolaPartnerTypeZCrystal
+	def_special PW_AlolaGiveChampionRibbons
+	def_special PW_AlolaTowerMode
 	def_special PW_PushOutfitChoices
 	def_special PW_SetOutfit
 

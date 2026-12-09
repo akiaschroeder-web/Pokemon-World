@@ -54,8 +54,8 @@ static const struct WorldStop sStops[WT_STOP_COUNT] =
 
 bool32 WorldTravel_IsOpen(u32 mode)
 {
-    // TODO (story): the first region's routes open late in the game, then the rest
-    return FlagGet(FLAG_WORLD_TRAVEL_DEBUG);
+    // Open once the player is Champion of any region (the Sevii Islands, the hub, and every route on)
+    return FlagGet(FLAG_WORLD_TRAVEL_DEBUG) || PW_IsAnyGameClear();
 }
 
 // specialvar: is VAR_0x8004's mode open?

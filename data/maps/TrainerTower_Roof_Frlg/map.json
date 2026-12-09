@@ -29,6 +29,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TrainerTower_EventScript_Owner",
       "flag": "FLAG_TEMP_6"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_TOWER_ROOF_KUKUI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_KUKUI",
+      "x": 13,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_KukuiRoofTalk",
+      "flag": "FLAG_ALOLA_VIS_TOWER_ROOF_KUKUI"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_TOWER_ROOF_HAU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_HAU",
+      "x": 13,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_ALOLA_VIS_TOWER_ROOF_HAU"
     }
   ],
   "warp_events": [
@@ -47,6 +77,25 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_KUKUI_ROOF",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_KukuiRoof"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 6,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_KUKUI_ROOF",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_KukuiRoof"
+    }
+  ],
   "bg_events": []
 }

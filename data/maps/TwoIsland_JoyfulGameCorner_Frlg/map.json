@@ -74,6 +74,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TwoIsland_JoyfulGameCorner_EventScript_InfoMan",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_GAME_CORNER_SOPHOCLES",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_SOPHOCLES",
+      "x": 10,
+      "y": 6,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Sophocles",
+      "flag": "FLAG_ALOLA_VIS_GAME_CORNER_SOPHOCLES"
     }
   ],
   "warp_events": [

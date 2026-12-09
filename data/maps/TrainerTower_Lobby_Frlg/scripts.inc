@@ -140,6 +140,8 @@ TrainerTower_Lobby_Mart_Items::
 	end
 
 TrainerTower_Lobby_EventScript_EntryTrigger::
+	specialvar VAR_RESULT, PW_AlolaTowerMode   @ Pokémon World: the Alola festival's Elite Four (pw_alola.inc)
+	goto_if_eq VAR_RESULT, TRUE, PW_Alola_EventScript_TowerLobbyEntry
 	lockall
 	applymovement LOCALID_PLAYER, TrainerTower_Lobby_Movement_FaceReceptionist
 	textcolor NPC_TEXT_COLOR_FEMALE

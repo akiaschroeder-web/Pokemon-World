@@ -291,6 +291,41 @@
 #define PW_VARS_START                 (REGION_VARS_START+0x000) // 0x10 vars of our own
 #define VAR_PW_DELTA_EPISODE          (PW_VARS_START + 0x0) // Hoenn's Delta Episode (data/scripts/pw_delta_episode.inc; DELTA_* below)
 #define VAR_PW_DELTA_STEP             (PW_VARS_START + 0x1) // a step within one of its parts (Devon's raid: grunts beaten)
+// The Alola story on the Sevii Islands (data/scripts/pw_alola.inc, src/pw_alola.c)
+#define VAR_PW_ALOLA                  (PW_VARS_START + 0x2) // ALOLA_* below: the Island Challenge
+#define VAR_PW_ALOLA_STARTER          (PW_VARS_START + 0x3) // the species of the player's Alola partner
+#define VAR_PW_ALOLA_HOLES            (PW_VARS_START + 0x4) // the Ultra Wormholes closed (bit per Ultra Beast, ALOLA_HOLE_*)
+#define VAR_PW_ALOLA_FINALE           (PW_VARS_START + 0x5) // FINALE_* below: Darkness over One Island
+#define VAR_PW_ALOLA_STEPS            (PW_VARS_START + 0x6) // steps counted towards the next call
+#define VAR_PW_ALOLA_LEGEND           (PW_VARS_START + 0x7) // the species of the legend the player claimed
+#define VAR_PW_ALOLA_EGG              (PW_VARS_START + 0x8) // EGG_* below: the Cosmog Egg
+#define VAR_PW_ALOLA_HOLE             (PW_VARS_START + 0x9) // the wormhole being visited (ALOLA_HOLE_*), to return through
+#define ALOLA_NONE            0
+#define ALOLA_CHALLENGE       1   // the partner received: the Island Challenge is on
+#define ALOLA_CHAMPION        2   // Kukui and Hau beaten: Champion of the festival
+#define FINALE_NONE           0
+#define FINALE_COUNTING       1   // Champion and the wormholes done: 500 steps to Gladion's call
+#define FINALE_CALLED         2   // One Island in darkness
+#define FINALE_WAVE_1         3   // waves beaten so far
+#define FINALE_WAVE_2         4
+#define FINALE_WAVE_3         5
+#define FINALE_LEGEND         6   // the player claimed Solgaleo or Lunala
+#define FINALE_FUSED          7   // fused Necrozma beaten (it fled into the portal)
+#define FINALE_DONE           8   // Ultra Necrozma beaten, the island is back to normal
+#define EGG_NONE              0
+#define EGG_COUNTING          1   // the darkness over: 50 steps to Kukui's call
+#define EGG_CALLED            2   // meet at Mr. Pokémon's house
+#define EGG_DONE              3
+#define ALOLA_HOLE_NIHILEGO    0
+#define ALOLA_HOLE_BUZZWOLE    1
+#define ALOLA_HOLE_PHEROMOSA   2
+#define ALOLA_HOLE_XURKITREE   3
+#define ALOLA_HOLE_CELESTEELA  4
+#define ALOLA_HOLE_KARTANA     5
+#define ALOLA_HOLE_GUZZLORD    6
+#define ALOLA_HOLE_STAKATAKA   7
+#define ALOLA_HOLE_BLACEPHALON 8
+#define ALOLA_HOLE_COUNT       9
 // the Delta Episode's parts (VAR_PW_DELTA_EPISODE): where it is now
 #define DELTA_NONE                0
 #define DELTA_LITTLEROOT          1   // Dad gave the Star Show tickets; Zinnia and the rival outside

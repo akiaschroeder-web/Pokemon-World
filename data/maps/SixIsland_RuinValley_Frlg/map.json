@@ -260,6 +260,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_ItemSunStone",
       "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_RUIN_VALLEY_NANU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_NANU",
+      "x": 27,
+      "y": 26,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Nanu",
+      "flag": "FLAG_ALOLA_VIS_RUIN_VALLEY_NANU"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_RUIN_VALLEY_TAPU_BULU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TAPU_BULU)",
+      "x": 5,
+      "y": 34,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_TapuBulu",
+      "flag": "FLAG_ALOLA_VIS_RUIN_VALLEY_TAPU_BULU"
     }
   ],
   "warp_events": [
@@ -271,9 +301,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",

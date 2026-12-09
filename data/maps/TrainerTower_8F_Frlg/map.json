@@ -89,6 +89,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TrainerTower_EventScript_DoublesTrainer2",
       "flag": "FLAG_TEMP_5"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_TOWER_8F_KAHILI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_KAHILI",
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_KahiliTalk",
+      "flag": "FLAG_ALOLA_VIS_TOWER_8F_KAHILI"
     }
   ],
   "warp_events": [
@@ -141,6 +156,15 @@
       "var": "VAR_TEMP_F",
       "var_value": "0",
       "script": "TrainerTower_EventScript_DoubleBattleTriggerBottom"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 13,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_TOWER_KAHILI",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Kahili"
     }
   ],
   "bg_events": []

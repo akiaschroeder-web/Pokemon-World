@@ -69,6 +69,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_EventScript_BaldingMan",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_KUKUI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_KUKUI",
+      "x": 14,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_FestivalKukui",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_KUKUI"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_HAU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_HAU",
+      "x": 15,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_FestivalHau",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_HAU"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_HALA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_HALA",
+      "x": 9,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Hala",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_HALA"
     }
   ],
   "warp_events": [
@@ -101,9 +146,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
