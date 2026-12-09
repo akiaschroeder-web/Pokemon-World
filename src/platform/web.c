@@ -897,6 +897,12 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattlerHp(int battler, int hp)
     SetMonData(GetBattlerMon(battler), MON_DATA_HP, &hp);
 }
 
+// The harness: win the current battle (it ends after the next action is chosen)
+EMSCRIPTEN_KEEPALIVE void Web_DebugWinBattle(int unused)
+{
+    gBattleOutcome = B_OUTCOME_WON;
+}
+
 // The harness: set a party Pokemon's HP (to leave a battle without replacements)
 EMSCRIPTEN_KEEPALIVE void Web_DebugPartyHp(int slot, int hp)
 {
