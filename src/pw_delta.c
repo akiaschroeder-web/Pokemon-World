@@ -8,10 +8,13 @@
 #include "field_specials.h"
 #include "main.h"
 #include "overworld.h"
+#include "palette.h"
+#include "script.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_world.h"
 #include "constants/flags.h"
+#include "constants/rgb.h"
 #include "constants/map_groups.h"
 #include "constants/moves.h"
 #include "constants/species.h"
@@ -104,8 +107,23 @@ void PW_DeltaTeachDragonAscent(void)
 }
 
 // special (waitstate): Emerald's Rayquaza flying scene, the ride up to the meteor
+// After the flight the field comes back still black (the script goes on with narration over black,
+// instead of the Sky Pillar flashing up first)
+static void FieldCB_PW_DeltaStayBlack(void)
+{
+    LockPlayerFieldControls();
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 16, RGB_BLACK);
+    ScriptContext_Enable();
+}
+
+static void CB2_PW_DeltaReturnBlack(void)
+{
+    CB2_ReturnToFieldContinueScript();
+    gFieldCallback = FieldCB_PW_DeltaStayBlack;   // set up the field load; this runs at its end
+}
+
 void PW_DeltaDoRayquazaFlight(void)
 {
     extern void DoRayquazaScene(u8 animId, bool8 endEarly, MainCallback exitCallback);
-    DoRayquazaScene(2, TRUE, CB2_ReturnToFieldContinueScriptPlayMapMusic);   // RAY_ANIM_TAKES_FLIGHT
+    DoRayquazaScene(2, TRUE, CB2_PW_DeltaReturnBlack);   // RAY_ANIM_TAKES_FLIGHT
 }
