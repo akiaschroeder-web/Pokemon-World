@@ -271,13 +271,15 @@ PW_Delta_EventScript_Release::
 
 @ ---------------------------------------------------------------------------------------------
 @ Mossdeep Space Center: the attack
+@ the two grunts guard the stairs and battle on sight; once beaten (bit 1 of VAR_PW_DELTA_STEP) they
+@ stay gone (src/pw_delta.c)
 PW_Delta_EventScript_SpaceCenterGrunts::
-	lockall
-	faceplayer
 	trainerbattle_double TRAINER_DELTA_GRUNTS_SPACE_CENTER, PW_Delta_Text_HordeIntro, PW_Delta_Text_HordeDefeat, PW_Delta_Text_HordeNotEnough, PW_Delta_EventScript_SpaceCenterGruntsWon
 	end
 
 PW_Delta_EventScript_SpaceCenterGruntsWon::
+	lockall
+	addvar VAR_PW_DELTA_STEP, 1
 	msgbox PW_Delta_Text_HordeAfter, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -329,6 +331,7 @@ PW_Delta_EventScript_SpaceCenterWon::
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_SPACE_CENTER_2F_DELTA_STEVEN_2
 	fadescreen FADE_FROM_BLACK
+	setvar VAR_PW_DELTA_STEP, 0
 	setvar VAR_PW_DELTA_EPISODE, DELTA_HIDEOUTS
 	releaseall
 	end
