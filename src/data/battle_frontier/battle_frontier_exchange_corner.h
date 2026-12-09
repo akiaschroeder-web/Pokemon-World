@@ -45,6 +45,13 @@ static const enum Item sFrontierExchangeCorner_HoldItems[] =
     ITEM_KINGS_ROCK,
     ITEM_FOCUS_BAND,
     ITEM_SCOPE_LENS,
+    ITEM_DECIDIUM_Z,
+    ITEM_INCINIUM_Z,
+    ITEM_PRIMARIUM_Z,
+    ITEM_PIKANIUM_Z,
+    ITEM_PIKASHUNIUM_Z,
+    ITEM_MEWNIUM_Z,
+    ITEM_MARSHADIUM_Z,
     ITEM_LIST_END
 };
 
@@ -95,5 +102,12 @@ static const u8 *const sFrontierExchangeCorner_HoldItemsDescriptions[] =
     BattleFrontier_ExchangeServiceCorner_Text_KingsRockDesc,
     BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc,
     BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc,
+    COMPOUND_STRING("A Z-Crystal for Decidueye.\nIt upgrades its signature move."),
+    COMPOUND_STRING("A Z-Crystal for Incineroar.\nIt upgrades its signature move."),
+    COMPOUND_STRING("A Z-Crystal for Primarina.\nIt upgrades its signature move."),
+    COMPOUND_STRING("A Z-Crystal for Pikachu.\nIt upgrades its signature move."),
+    COMPOUND_STRING("A Z-Crystal for a cap-wearing Pikachu.\nIt upgrades its signature move."),
+    COMPOUND_STRING("A Z-Crystal for Mew.\nIt upgrades its signature move."),
+    COMPOUND_STRING("A Z-Crystal for Marshadow.\nIt upgrades its signature move."),
     gText_Exit
 };

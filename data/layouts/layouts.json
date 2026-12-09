@@ -31136,7 +31136,9 @@
       "secondary_tileset": "gTileset_SeviiIslands67",
       "border_filepath": "data/layouts/PwAlola_Clearing/border.bin",
       "blockdata_filepath": "data/layouts/PwAlola_Clearing/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "border_width": 2,
+      "border_height": 2
     },
     {
       "id": "LAYOUT_PW_ALOLA_ARENA",

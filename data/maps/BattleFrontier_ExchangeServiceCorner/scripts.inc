@@ -275,7 +275,14 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem::
 	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock
 	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand
 	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens
-	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_PwDecidiumZ
+	case 10, BattleFrontier_ExchangeServiceCorner_EventScript_PwInciniumZ
+	case 11, BattleFrontier_ExchangeServiceCorner_EventScript_PwPrimariumZ
+	case 12, BattleFrontier_ExchangeServiceCorner_EventScript_PwPikaniumZ
+	case 13, BattleFrontier_ExchangeServiceCorner_EventScript_PwPikashuniumZ
+	case 14, BattleFrontier_ExchangeServiceCorner_EventScript_PwMewniumZ
+	case 15, BattleFrontier_ExchangeServiceCorner_EventScript_PwMarshadiumZ
+	case 16, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -318,6 +325,34 @@ BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand::
 	setitemandprice ITEM_FOCUS_BAND, 64
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
 
+BattleFrontier_ExchangeServiceCorner_EventScript_PwDecidiumZ::
+	setitemandprice ITEM_DECIDIUM_Z, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PwInciniumZ::
+	setitemandprice ITEM_INCINIUM_Z, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PwPrimariumZ::
+	setitemandprice ITEM_PRIMARIUM_Z, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PwPikaniumZ::
+	setitemandprice ITEM_PIKANIUM_Z, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PwPikashuniumZ::
+	setitemandprice ITEM_PIKASHUNIUM_Z, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PwMewniumZ::
+	setitemandprice ITEM_MEWNIUM_Z, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PwMarshadiumZ::
+	setitemandprice ITEM_MARSHADIUM_Z, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
 BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens::
 	setitemandprice ITEM_SCOPE_LENS, 64
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
@@ -355,7 +390,7 @@ BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize:
 BattleFrontier_ExchangeServiceCorner_Text_PleaseChoosePrize:
 	.string "Please choose a prize from this list.$"
 
-BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase:
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase::
 	.string "You've chosen the {STR_VAR_1}.\n"
 	.string "Is that correct?$"
 

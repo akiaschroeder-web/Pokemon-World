@@ -124,6 +124,9 @@ def make_layout(layouts, name, src_id, crop):
              'primary_tileset': src['primary_tileset'], 'secondary_tileset': src['secondary_tileset'],
              'border_filepath': f'{d}/border.bin', 'blockdata_filepath': f'{d}/map.bin',
              'layout_version': src.get('layout_version', 'emerald')}
+    for k in ('border_width', 'border_height'):
+        if k in src:
+            entry[k] = src[k]
     layouts['layouts'] = [l for l in layouts['layouts'] if l.get('id') != lid] + [entry]
     return lid
 
