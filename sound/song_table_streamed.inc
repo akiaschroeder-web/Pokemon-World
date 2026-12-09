@@ -30,6 +30,21 @@
 	song mus_stream_swsh_vs_eternatus_3, MUSIC_PLAYER_BGM, 0
 	song mus_stream_swsh_vs_legendary_birds, MUSIC_PLAYER_BGM, 0
 	song mus_stream_hoenn_vs_zinnia, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_elite_four, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_hau, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_encounter_hau, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_lillie, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_gladion, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_lusamine, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_skull, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_encounter_skull, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_skull_admin, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_skull_boss, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_guzma, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_ultra_beast, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_tapu, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_space, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_darkness, MUSIC_PLAYER_BGM, 0
 .else
 	song mus_swsh_vs_wild, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_WILD
 	song mus_swsh_vs_trainer, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_TRAINER
@@ -60,4 +75,19 @@
 	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_ETERNATUS_3
 	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_LEGENDARY_BIRDS
 	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ HOENN_VS_ZINNIA
+	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_ELITE_FOUR
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_HAU
+	song mus_encounter_brendan, MUSIC_PLAYER_BGM, 0  @ ALOLA_ENCOUNTER_HAU
+	song mus_encounter_girl, MUSIC_PLAYER_BGM, 0  @ ALOLA_LILLIE
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_GLADION
+	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_LUSAMINE
+	song mus_vs_aqua_magma, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_SKULL
+	song mus_encounter_aqua, MUSIC_PLAYER_BGM, 0  @ ALOLA_ENCOUNTER_SKULL
+	song mus_vs_aqua_magma, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_SKULL_ADMIN
+	song mus_vs_aqua_magma_leader, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_SKULL_BOSS
+	song mus_encounter_magma, MUSIC_PLAYER_BGM, 0  @ ALOLA_GUZMA
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_ULTRA_BEAST
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_TAPU
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_SPACE
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_DARKNESS
 .endif

@@ -214,3 +214,108 @@ mus_stream_hoenn_vs_zinnia:
 	.byte	1, 0, 0, 0x00
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_elite_four
+	.align	2
+mus_stream_alola_vs_elite_four:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_hau
+	.align	2
+mus_stream_alola_vs_hau:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_encounter_hau
+	.align	2
+mus_stream_alola_encounter_hau:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_lillie
+	.align	2
+mus_stream_alola_lillie:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_gladion
+	.align	2
+mus_stream_alola_vs_gladion:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_lusamine
+	.align	2
+mus_stream_alola_vs_lusamine:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_skull
+	.align	2
+mus_stream_alola_vs_skull:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_encounter_skull
+	.align	2
+mus_stream_alola_encounter_skull:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_skull_admin
+	.align	2
+mus_stream_alola_vs_skull_admin:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_skull_boss
+	.align	2
+mus_stream_alola_vs_skull_boss:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_guzma
+	.align	2
+mus_stream_alola_guzma:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_ultra_beast
+	.align	2
+mus_stream_alola_vs_ultra_beast:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_tapu
+	.align	2
+mus_stream_alola_vs_tapu:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_space
+	.align	2
+mus_stream_alola_ultra_space:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_darkness
+	.align	2
+mus_stream_alola_darkness:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data

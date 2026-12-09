@@ -1,6 +1,6 @@
 """Pokémon World: recorded music (BRSTM rips with their loop points) for the web/PC versions.
 
-Usage: python3 tools/pokemon_world/streamed_music.py DIR_WITH_BRSTMS
+Usage: python3 tools/pokemon_world/streamed_music.py DIR_WITH_BRSTMS (BRSTM or 3DS BCSTM rips)
 (needs ffmpeg; the BRSTMs themselves are not kept in the repo). A track can also come from another audio
 file (an MP3, say) with its loop points given in AUDIO_LOOPS, for music that isn't a BRSTM rip.
 
@@ -75,6 +75,23 @@ TRACKS = [
     # (used with credit, as Zame asks: see credits and POKEMON_WORLD_HANDOFF.md)
     ("HOENN_VS_ZINNIA", "battlelorekeeperzinniagbaremixpokemonomegarubyalphasapphire", "MUS_VS_ELITE_FOUR",
      "Lorekeeper Zinnia (Hoenn's Delta Episode), Zame's GBA remix"),
+    # Sun/Moon rips (BCSTM, loop points from the file) for the Alola story on the Sevii Islands - not used yet
+    ("ALOLA_VS_ELITE_FOUR", "battleelitefour", "MUS_VS_ELITE_FOUR", "Alola's Elite Four (Trainer Tower)"),
+    ("ALOLA_VS_HAU", "battlehau", "MUS_VS_RIVAL", "Hau"),
+    ("ALOLA_ENCOUNTER_HAU", "encounterhau", "MUS_ENCOUNTER_BRENDAN", "Hau appears"),
+    ("ALOLA_LILLIE", "lilliestheme", "MUS_ENCOUNTER_GIRL", "Lillie's theme (scenes with Lillie)"),
+    ("ALOLA_VS_GLADION", "battlegladion", "MUS_VS_RIVAL", "Gladion"),
+    ("ALOLA_VS_LUSAMINE", "battlelusamine", "MUS_VS_CHAMPION", "Lusamine's battle theme"),
+    ("ALOLA_VS_SKULL", "battleteamskull", "MUS_VS_AQUA_MAGMA", "Team Skull Grunts"),
+    ("ALOLA_ENCOUNTER_SKULL", "encounterteamskull", "MUS_ENCOUNTER_AQUA", "a Skull Grunt spots you"),
+    ("ALOLA_VS_SKULL_ADMIN", "battleteamskulladmin", "MUS_VS_AQUA_MAGMA", "Plumeria"),
+    ("ALOLA_VS_SKULL_BOSS", "battleteamskullboss", "MUS_VS_AQUA_MAGMA_LEADER", "Guzma"),
+    ("ALOLA_GUZMA", "guzmastheme", "MUS_ENCOUNTER_MAGMA", "Guzma appears"),
+    ("ALOLA_VS_ULTRA_BEAST", "battleultrabeast", "MUS_VS_REGI", "Ultra Beasts"),
+    ("ALOLA_VS_TAPU", "battletapu", "MUS_VS_REGI", "the Tapus"),
+    ("ALOLA_ULTRA_SPACE", "ultraspace", "MUS_ABNORMAL_WEATHER", "inside the Ultra Wormholes"),
+    ("ALOLA_DARKNESS", "altarlakeofthesunnemoone", "MUS_ABNORMAL_WEATHER",
+     "One Island in darkness (Altar of the Sunne / Moone)"),
 ]
 
 # Tracks from other audio files: the file's end (as in TRACKS) -> (loop start, loop end) in samples at RATE.
@@ -137,10 +154,30 @@ def brstm_info(path):
     return rate, total, (loop_start if loops else None)
 
 
+def bcstm_info(path):
+    """(sample rate, total samples, loop start sample or None) from a 3DS BCSTM's INFO block."""
+    with open(path, "rb") as f:
+        b = f.read(0x1000)
+    if b[:4] != b"CSTM":
+        sys.exit(f"{path}: not a BCSTM")
+    e = "<" if b[4:6] == b"\xff\xfe" else ">"
+    info = None
+    for i in range(struct.unpack_from(e + "H", b, 0x10)[0]):
+        kind, _, off, _ = struct.unpack_from(e + "HHiI", b, 0x14 + i * 12)
+        if kind == 0x4000:
+            info = off
+    if info is None or b[info:info + 4] != b"INFO":
+        sys.exit(f"{path}: no INFO block")
+    stream = info + 8 + struct.unpack_from(e + "i", b, info + 12)[0]
+    loops = b[stream + 1]
+    rate, loop_start, total = struct.unpack_from(e + "III", b, stream + 4)
+    return rate, total, (loop_start if loops else None)
+
+
 def find_sources(src_dir):
     digests = {}
     for f in sorted(os.listdir(src_dir)):
-        if f.lower().endswith((".brstm", ".mp3", ".ogg", ".wav", ".flac")):
+        if f.lower().endswith((".brstm", ".bcstm", ".mp3", ".ogg", ".wav", ".flac")):
             with open(os.path.join(src_dir, f), "rb") as fh:
                 digests[f] = hashlib.md5(fh.read()).hexdigest()
 
@@ -200,6 +237,8 @@ def convert(found):
             continue
         if src.lower().endswith(".brstm"):
             rate, total, loop = brstm_info(src)
+        elif src.lower().endswith(".bcstm"):
+            rate, total, loop = bcstm_info(src)
         else:
             key = next(k for n2, k, _, _ in TRACKS if n2 == name)
             rate, (loop, total) = AUDIO_RATE, AUDIO_LOOPS[key]
