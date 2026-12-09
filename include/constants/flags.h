@@ -1741,6 +1741,8 @@
 // Hop waiting for a Galar visitor at the harbour or station (data/scripts/pw_visitor.inc)
 #define FLAG_PW_HIDE_ARRIVAL_HOP                          (PW_FLAGS_START + 0xD2)
 #define FLAG_PW_EVER_GRANDE_RIVAL                         (PW_FLAGS_START + 0xD3)   // the rival's battle before Victory Road (and hides them)
+#define FLAG_PW_SOUTHERN_ISLAND_SCENE                     (PW_FLAGS_START + 0xD4)   // flying to Southern Island with Steven (the Mega Ring)
+#define FLAG_PW_RECEIVED_HOENN_MEGA_RING                  (PW_FLAGS_START + 0xD5)   // Steven's Mega Ring
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

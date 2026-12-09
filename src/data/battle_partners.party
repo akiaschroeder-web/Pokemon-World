@@ -520,3 +520,67 @@ AI: Basic Trainer
 SPECIES_PATRAT
 Level: 50
 - MOVE_TACKLE
+
+=== PARTNER_STEVEN_SOUTHERN_ISLAND ===
+Name: STEVEN
+Class: Rival
+Pic: Steven
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Skarmory
+Level: 31
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Steel Wing
+- Aerial Ace
+- Sand Attack
+- Swift
+
+Metang
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Metal Claw
+- Confusion
+- Take Down
+- Pursuit
+
+Lairon
+Level: 32
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Rock Tomb
+- Protect
+- Headbutt
+
+=== PARTNER_STEVEN_DELTA ===
+Name: STEVEN
+Class: Rival
+Pic: Steven
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Skarmory
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Steel Wing
+- Brave Bird
+- Spikes
+- Roost
+
+Aggron
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Tail
+- Earthquake
+- Stone Edge
+- Protect
+
+Metagross
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch

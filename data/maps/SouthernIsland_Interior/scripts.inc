@@ -1,7 +1,12 @@
 SouthernIsland_Interior_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, SouthernIsland_Interior_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, SouthernIsland_Interior_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SouthernIsland_Interior_OnFrame
 	.byte 0
+
+SouthernIsland_Interior_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, SouthernIsland_Interior_EventScript_MegaRingScene
+	.2byte 0
 
 SouthernIsland_Interior_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SouthernIsland_Interior_EventScript_TryRemoveLati
@@ -14,10 +19,17 @@ SouthernIsland_Interior_EventScript_TryRemoveLati::
 	return
 
 SouthernIsland_Interior_OnTransition:
+	@ Pokémon World: Steven, the Lati and two grunts appear only for the Mega Ring scene (pw_mega_ring.inc)
+	setflag FLAG_TEMP_1F
+	call_if_unset FLAG_PW_SOUTHERN_ISLAND_SCENE, SouthernIsland_Interior_EventScript_HideSceneObjects
 	call_if_eq VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetUpLatios
 	call_if_ne VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetUpLatias
 	call SouthernIsland_Interior_EventScript_SetUpPlayerGfx
 	end
+
+SouthernIsland_Interior_EventScript_HideSceneObjects::
+	setflag FLAG_TEMP_1E
+	return
 
 SouthernIsland_Interior_EventScript_SetUpLatios::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_LATIOS

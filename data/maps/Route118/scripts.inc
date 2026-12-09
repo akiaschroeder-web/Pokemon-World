@@ -5,6 +5,8 @@ Route118_MapScripts::
 	.byte 0
 
 Route118_OnTransition:
+	setflag FLAG_TEMP_1F   @ Pokémon World: the Lati that comes for Steven (pw_mega_ring.inc)
+	call PW_EventScript_SetLatiGfxF
 	call GabbyAndTy_EventScript_UpdateLocation
 	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_EAST, AbnormalWeather_StartGroudonWeather
@@ -95,6 +97,7 @@ Route118_EventScript_StevenTrigger::
 	delay 30
 	msgbox Route118_Text_StevenQuestions, MSGBOX_DEFAULT
 	closemessage
+	goto PW_EventScript_Route118LatiArrives   @ Pokémon World: off to Southern Island for the Mega Ring
 	call_if_eq VAR_0x8008, 0, Route118_EventScript_StevenExit0
 	call_if_eq VAR_0x8008, 1, Route118_EventScript_StevenExit1
 	call_if_eq VAR_0x8008, 2, Route118_EventScript_StevenExit2
@@ -257,9 +260,7 @@ Route118_Text_StevenQuestions:
 	.string "all sorts of POKéMON.\p"
 	.string "As a TRAINER of POKéMON,\n"
 	.string "what do you think?\p"
-	.string "Of course, it's not any of my business.\p"
-	.string "It would be nice if we were to meet\n"
-	.string "again somewhere.$"
+	.string "Of course, it's not any of my business.$"
 
 Route118_Text_YouAgreeGoodRodIsGood:
 	.string "Hmm!\n"

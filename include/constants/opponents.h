@@ -470,7 +470,7 @@
 #define TRAINER_SIENNA                      459
 #define TRAINER_DEBRA                       460
 #define TRAINER_LINDA                       461
-#define TRAINER_KAYLEE                      462
+#define TRAINER_GRUNT_SOUTHERN_ISLAND_MAGMA 462   // Pokémon World: Southern Island, with Steven (was TRAINER_KAYLEE, unused)
 #define TRAINER_LAUREL                      463
 #define TRAINER_CARLEE                      464
 #define TRAINER_JENNY_2                     465
@@ -642,7 +642,7 @@
 #define TRAINER_CLARK                       631
 #define TRAINER_ERIC                        632
 #define TRAINER_LUCAS_2                     633
-#define TRAINER_MIKE_1                      634
+#define TRAINER_GRUNT_SOUTHERN_ISLAND_AQUA 634   // Pokémon World: Southern Island, with Steven (was TRAINER_MIKE_1, unused)
 #define TRAINER_MIKE_2                      635
 #define TRAINER_TRENT_2                     636
 #define TRAINER_TRENT_3                     637
