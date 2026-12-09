@@ -63,7 +63,11 @@
 #define MUS_STREAM_ALOLA_ULTRA_FOREST             (STREAMED_SONGS_START + 53) // Kartana's world
 #define MUS_STREAM_ALOLA_ULTRA_RUIN               (STREAMED_SONGS_START + 54) // Guzzlord's world
 #define MUS_STREAM_USUM_VS_GIOVANNI               (STREAMED_SONGS_START + 55) // Giovanni (Ultra Sun/Ultra Moon) - not placed yet
-#define STREAMED_SONGS_COUNT 56
+#define MUS_STREAM_ALOLA_VS_TRAINER               (STREAMED_SONGS_START + 56) // Alola's trainer theme: the Trial Captains
+#define MUS_STREAM_ALOLA_VS_KAHUNA                (STREAMED_SONGS_START + 57) // the Kahunas (Smash Bros. Ultimate's arrangement)
+#define MUS_STREAM_ALOLA_VS_KUKUI                 (STREAMED_SONGS_START + 58) // Kukui (the Battle Royal theme)
+#define MUS_STREAM_ALOLA_SOLGALEO_LUNALA          (STREAMED_SONGS_START + 59) // Solgaleo and Lunala burst out of the portals
+#define STREAMED_SONGS_COUNT 60
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

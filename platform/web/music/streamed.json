@@ -558,5 +558,45 @@
   "chunk": 261824,
   "overlap": 1636,
   "chunks": 13
+ },
+ {
+  "name": "ALOLA_VS_TRAINER",
+  "dir": "alola_vs_trainer",
+  "rate": 32728,
+  "samples": 2920317,
+  "loopStart": 272384,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 12
+ },
+ {
+  "name": "ALOLA_VS_KAHUNA",
+  "dir": "alola_vs_kahuna",
+  "rate": 48000,
+  "samples": 6201255,
+  "loopStart": 1361920,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 17
+ },
+ {
+  "name": "ALOLA_VS_KUKUI",
+  "dir": "alola_vs_kukui",
+  "rate": 32728,
+  "samples": 2549917,
+  "loopStart": 616448,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 10
+ },
+ {
+  "name": "ALOLA_SOLGALEO_LUNALA",
+  "dir": "alola_solgaleo_lunala",
+  "rate": 32728,
+  "samples": 3323635,
+  "loopStart": 530432,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
  }
 ]

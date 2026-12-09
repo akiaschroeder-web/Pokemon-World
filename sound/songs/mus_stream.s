@@ -403,3 +403,31 @@ mus_stream_usum_vs_giovanni:
 	.byte	1, 0, 0, 0x00
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_trainer
+	.align	2
+mus_stream_alola_vs_trainer:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_kahuna
+	.align	2
+mus_stream_alola_vs_kahuna:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_kukui
+	.align	2
+mus_stream_alola_vs_kukui:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_solgaleo_lunala
+	.align	2
+mus_stream_alola_solgaleo_lunala:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
