@@ -428,6 +428,9 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
 	applymovement VAR_0x8009, Common_Movement_Delay48
 	waitmovement 0
 	delay 20
+	@ Pokémon World: Hoenn's Delta Episode comes first (Dad brings star show tickets; the S.S. Ticket
+	@ waits until it ends, as in ORAS)
+	goto_if_lt VAR_PW_DELTA_EPISODE, DELTA_DONE, PW_Delta_EventScript_DadTickets
 	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadApproachPlayerMale
 	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadApproachPlayerFemale
 	msgbox PlayersHouse_1F_Text_TicketFromBrineyCameForYou, MSGBOX_DEFAULT

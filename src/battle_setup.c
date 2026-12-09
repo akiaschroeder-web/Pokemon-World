@@ -1163,6 +1163,8 @@ u16 GetTrainerFlagId(u16 trainerId)
 #endif
     if (trainerId >= UNOVA_TRAINERS_START && trainerId <= UNOVA_TRAINERS_END)
         return FLAG_UNOVA_TRAINERS_START + trainerId - UNOVA_TRAINERS_START;
+    if (trainerId >= DELTA_TRAINERS_START && trainerId <= DELTA_TRAINERS_END)
+        return 0;   // Pokémon World: Hoenn's Delta Episode: story battles, no flag (FlagSet(0) does nothing)
     if (trainerId >= GALAR_TRAINERS_START && trainerId <= GALAR_TRAINERS_END) // Pokémon World: Galar (flags_swsh.h)
         return sGalarTrainerFlags[trainerId - GALAR_TRAINERS_START];
     if (trainerId < SAVEBLOCK1_TRAINER_FLAGS_COUNT)

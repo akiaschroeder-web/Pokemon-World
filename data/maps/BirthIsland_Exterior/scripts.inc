@@ -2,7 +2,13 @@ BirthIsland_Exterior_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, BirthIsland_Exterior_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, BirthIsland_Exterior_OnResume
 	map_script MAP_SCRIPT_ON_RETURN_TO_FIELD, BirthIsland_Exterior_OnReturnToField
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BirthIsland_Exterior_OnFrame
 	.byte 0
+
+@ Pokémon World: the Delta Episode's crash landing (data/scripts/pw_delta_episode.inc)
+BirthIsland_Exterior_OnFrame:
+	map_script_2 VAR_PW_DELTA_EPISODE, DELTA_BIRTH_ISLAND, PW_Delta_EventScript_BirthIsland
+	.2byte 0
 
 BirthIsland_Exterior_OnReturnToField:
 	special SetDeoxysRockPalette

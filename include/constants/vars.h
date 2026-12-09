@@ -289,6 +289,23 @@
 // Pokémon World: each added region's vars, stored in SaveBlock3 (gSaveBlock3Ptr->regionVars).
 #define REGION_VARS_START             0x4800
 #define PW_VARS_START                 (REGION_VARS_START+0x000) // 0x10 vars of our own
+#define VAR_PW_DELTA_EPISODE          (PW_VARS_START + 0x0) // Hoenn's Delta Episode (data/scripts/pw_delta_episode.inc; DELTA_* below)
+#define VAR_PW_DELTA_STEP             (PW_VARS_START + 0x1) // a step within one of its parts (Devon's raid: grunts beaten)
+// the Delta Episode's parts (VAR_PW_DELTA_EPISODE): where it is now
+#define DELTA_NONE                0
+#define DELTA_LITTLEROOT          1   // Dad gave the Star Show tickets; Zinnia and the rival outside
+#define DELTA_PETALBURG           2   // Team Magma at Wally's house
+#define DELTA_DEVON               3   // Steven and Mr. Stone at Devon
+#define DELTA_GRANITE_CAVE        4   // Zinnia in Granite Cave
+#define DELTA_SPACE_CENTER        5   // the plan at the Space Center
+#define DELTA_METEOR_FALLS        6   // the Draconids at Meteor Falls
+#define DELTA_DEVON_RAID          7   // grunts at Devon
+#define DELTA_SPACE_CENTER_ATTACK 8   // Magma and Aqua at the Space Center
+#define DELTA_HIDEOUTS            9   // both hideouts (FLAG_PW_DELTA_MAGMA_DONE / _AQUA_DONE)
+#define DELTA_ROUTE_131           10  // Wallace by the Sky Pillar
+#define DELTA_SKY_PILLAR          11  // Zinnia up the Sky Pillar
+#define DELTA_BIRTH_ISLAND        12  // crash-landed on Birth Island: Deoxys
+#define DELTA_DONE                13
 #define KANTO_VARS_START              (REGION_VARS_START+0x010) // 0xE0 vars
 #define JOHTO_VARS_START              (REGION_VARS_START+0x0F0) // 0x100 vars
 #define REGION_VARS_END               (REGION_VARS_START+0x1EF)

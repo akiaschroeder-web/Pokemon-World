@@ -105,6 +105,7 @@ LittlerootTown_OnFrame:
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, LittlerootTown_EventScript_StepOffTruckMale
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_StepOffTruckFemale
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_BeginDexUpgradeScene
+	map_script_2 VAR_PW_DELTA_EPISODE, DELTA_LITTLEROOT, PW_Delta_EventScript_LittlerootZinnia
 	.2byte 0
 
 LittlerootTown_EventScript_StepOffTruckMale::

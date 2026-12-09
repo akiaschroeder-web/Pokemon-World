@@ -1589,11 +1589,33 @@
 #define GALAR_TRAINERS_END         UNOVA_TRAINERS_END
 #endif
 
-#define TRAINERS_COUNT_EMERALD     (GALAR_TRAINERS_END + 1)
+// Pokémon World: Hoenn's Delta Episode (src/data/trainers.party): story battles, tracked by the story's
+// own progress, so they have no defeat flags (GetTrainerFlagId gives 0).
+#define DELTA_TRAINERS_START       (GALAR_TRAINERS_END + 1)
+#define TRAINER_DELTA_ZINNIA_GRANITE_CAVE             (DELTA_TRAINERS_START + 0)
+#define TRAINER_DELTA_ZINNIA_SKY_PILLAR               (DELTA_TRAINERS_START + 1)
+#define TRAINER_DELTA_TABITHA_PETALBURG               (DELTA_TRAINERS_START + 2)
+#define TRAINER_DELTA_TABITHA_SPACE_CENTER            (DELTA_TRAINERS_START + 3)
+#define TRAINER_DELTA_MATT_SPACE_CENTER               (DELTA_TRAINERS_START + 4)
+#define TRAINER_DELTA_GRUNT_DEVON_1                   (DELTA_TRAINERS_START + 5)
+#define TRAINER_DELTA_GRUNT_DEVON_2                   (DELTA_TRAINERS_START + 6)
+#define TRAINER_DELTA_GRUNT_DEVON_3                   (DELTA_TRAINERS_START + 7)
+#define TRAINER_DELTA_GRUNTS_SPACE_CENTER             (DELTA_TRAINERS_START + 8)
+#define TRAINER_DELTA_DRAGON_TAMER_METEOR_FALLS       (DELTA_TRAINERS_START + 9)
+#define TRAINER_DELTA_OLD_COUPLE_METEOR_FALLS         (DELTA_TRAINERS_START + 10)
+#define TRAINER_DELTA_GRUNT_MAGMA_HIDEOUT_1           (DELTA_TRAINERS_START + 11)
+#define TRAINER_DELTA_GRUNT_MAGMA_HIDEOUT_2           (DELTA_TRAINERS_START + 12)
+#define TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_1            (DELTA_TRAINERS_START + 13)
+#define TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_2            (DELTA_TRAINERS_START + 14)
+#define TRAINER_DELTA_WALLACE_ROUTE131                (DELTA_TRAINERS_START + 15)
+#define DELTA_TRAINERS_COUNT       16
+#define DELTA_TRAINERS_END         (DELTA_TRAINERS_START + DELTA_TRAINERS_COUNT - 1)
+
+#define TRAINERS_COUNT_EMERALD     (DELTA_TRAINERS_END + 1)
 // Pokémon World: the Battle Subway's opponents (Pokémon Black's subway trainers, built for each battle
 // by src/bw_cmds_b.inc; GetTrainerStructFromId returns those). Not in gTrainers: no trainer flags.
-#define TRAINER_BW_SUBWAY_A        (GALAR_TRAINERS_END + 1)
-#define TRAINER_BW_SUBWAY_B        (GALAR_TRAINERS_END + 2)
+#define TRAINER_BW_SUBWAY_A        (DELTA_TRAINERS_END + 1)
+#define TRAINER_BW_SUBWAY_B        (DELTA_TRAINERS_END + 2)
 #define MAX_TRAINERS_COUNT_EMERALD 4096
 
 #if IS_FRLG

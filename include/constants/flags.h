@@ -1743,6 +1743,8 @@
 #define FLAG_PW_EVER_GRANDE_RIVAL                         (PW_FLAGS_START + 0xD3)   // the rival's battle before Victory Road (and hides them)
 #define FLAG_PW_SOUTHERN_ISLAND_SCENE                     (PW_FLAGS_START + 0xD4)   // flying to Southern Island with Steven (the Mega Ring)
 #define FLAG_PW_RECEIVED_HOENN_MEGA_RING                  (PW_FLAGS_START + 0xD5)   // Steven's Mega Ring
+#define FLAG_PW_DELTA_MAGMA_DONE                          (PW_FLAGS_START + 0xD6)   // Delta Episode: Maxie at the Magma Hideout
+#define FLAG_PW_DELTA_AQUA_DONE                           (PW_FLAGS_START + 0xD7)   // Delta Episode: Archie at the Aqua Hideout
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

@@ -72,6 +72,7 @@ bool32 PW_IsVisitor(enum Region region);
 bool8 PW_IsVisitorHere(void);                // specialvar: a visitor to the region the player is in
 struct Pokemon;
 struct Trainer;
+void PW_DeltaUpdateObjects(void);   // src/pw_delta.c: Hoenn's Delta Episode
 u16 PW_GetVisitorGymTeam(u16 trainerId);   // src/pw_ace_gimmicks.c: a Gym Leader's rematch team for a player from another region
 enum Region PW_GetScaledVillainRegion(u16 trainerId, const struct Trainer *trainer);
 void PW_ApplyTrainerGimmicks(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer);

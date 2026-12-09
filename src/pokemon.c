@@ -5408,6 +5408,8 @@ u16 GetBattleBGM(void)
 
         switch (trainerClass)
         {
+        case TRAINER_CLASS_LOREKEEPER:   // Pokémon World: Zinnia, Zame's GBA remix (recorded music)
+            return MUS_STREAM_HOENN_VS_ZINNIA;
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
             return MUS_VS_AQUA_MAGMA_LEADER;

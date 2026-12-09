@@ -710,6 +710,9 @@ gSpecials::
 	def_special Hns_ShowBugContestChosenMon
 	def_special Hns_NameRival
 	def_special PW_CountOutfits
+	def_special PW_DeltaRayquazaState
+	def_special PW_DeltaTeachDragonAscent
+	def_special PW_DeltaDoRayquazaFlight, waitstate=1
 	def_special PW_PushOutfitChoices
 	def_special PW_SetOutfit
 

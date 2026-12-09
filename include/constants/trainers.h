@@ -1011,6 +1011,7 @@ enum TrainerClassID
     TRAINER_CLASS_SWSH_105,
     TRAINER_CLASS_SWSH_106,
     // END SWSH_TRAINER_CLASSES
+    TRAINER_CLASS_LOREKEEPER,   // Pokémon World: Zinnia (Hoenn's Delta Episode)
     TRAINER_CLASS_COUNT,
 };
 

@@ -913,6 +913,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RestartWildEncounterImmunitySteps();
     SetSinnohVisitedFlag(); // Pokémon World: Sinnoh's Fly flags (src/region_map.c)
     PW_UpdateVisitor();     // Pokémon World: arrived in another region's story (src/pw_visitor.c)
+    PW_DeltaUpdateObjects(); // Pokémon World: Hoenn's Delta Episode's people (src/pw_delta.c)
 #if FREE_MATCH_CALL == FALSE
     TryUpdateRandomTrainerRematches(mapGroup, mapNum);
 #endif //FREE_MATCH_CALL
@@ -984,6 +985,7 @@ static void LoadMapFromWarp(bool32 a1)
     RestartWildEncounterImmunitySteps();
     SetSinnohVisitedFlag(); // Pokémon World: Sinnoh's Fly flags (src/region_map.c)
     PW_UpdateVisitor();     // Pokémon World: arrived in another region's story (src/pw_visitor.c)
+    PW_DeltaUpdateObjects(); // Pokémon World: Hoenn's Delta Episode's people (src/pw_delta.c)
 #if FREE_MATCH_CALL == FALSE
     TryUpdateRandomTrainerRematches(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
 #endif //FREE_MATCH_CALL
