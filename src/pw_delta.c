@@ -23,9 +23,10 @@
 struct DeltaObjects
 {
     u16 map;        // MAP_*
-    u16 flag;       // FLAG_TEMP_1F or FLAG_TEMP_1E: the objects behind it
+    u16 flag;       // FLAG_TEMP_1C..1F: the objects behind it
     u8 first, last; // shown while VAR_PW_DELTA_EPISODE is in first..last
     u16 unlessFlag; // and this flag isn't set (0: none)
+    u16 beatenBit;  // and this bit of VAR_PW_DELTA_STEP isn't set (a beaten grunt; 0: none)
 };
 
 static const struct DeltaObjects sDeltaObjects[] =
@@ -38,9 +39,16 @@ static const struct DeltaObjects sDeltaObjects[] =
     {MAP_MOSSDEEP_CITY_SPACE_CENTER_2F, FLAG_TEMP_1E, DELTA_SPACE_CENTER_ATTACK, DELTA_SPACE_CENTER_ATTACK, 0},
     {MAP_MOSSDEEP_CITY_SPACE_CENTER_1F, FLAG_TEMP_1F, DELTA_SPACE_CENTER_ATTACK, DELTA_SPACE_CENTER_ATTACK, 0},
     {MAP_METEOR_FALLS_1F_1R,          FLAG_TEMP_1F, DELTA_METEOR_FALLS,        DELTA_METEOR_FALLS,        0},
-    {MAP_RUSTBORO_CITY_DEVON_CORP_1F, FLAG_TEMP_1F, DELTA_DEVON_RAID,          DELTA_DEVON_RAID,          0},
+    // the grunts (one flag each; their scripts add their bit to VAR_PW_DELTA_STEP when beaten)
+    {MAP_RUSTBORO_CITY_DEVON_CORP_1F, FLAG_TEMP_1D, DELTA_DEVON_RAID,          DELTA_DEVON_RAID,          0, 1},
+    {MAP_RUSTBORO_CITY_DEVON_CORP_2F, FLAG_TEMP_1D, DELTA_DEVON_RAID,          DELTA_DEVON_RAID,          0, 2},
+    {MAP_RUSTBORO_CITY_DEVON_CORP_3F, FLAG_TEMP_1D, DELTA_DEVON_RAID,          DELTA_DEVON_RAID,          0, 4},
     {MAP_MAGMA_HIDEOUT_4F,            FLAG_TEMP_1F, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            FLAG_PW_DELTA_MAGMA_DONE},
+    {MAP_MAGMA_HIDEOUT_4F,            FLAG_TEMP_1D, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            0, 1},
+    {MAP_MAGMA_HIDEOUT_4F,            FLAG_TEMP_1C, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            0, 2},
     {MAP_AQUA_HIDEOUT_B2F,            FLAG_TEMP_1F, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            FLAG_PW_DELTA_AQUA_DONE},
+    {MAP_AQUA_HIDEOUT_B2F,            FLAG_TEMP_1D, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            0, 4},
+    {MAP_AQUA_HIDEOUT_B2F,            FLAG_TEMP_1C, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            0, 8},
     {MAP_SKY_PILLAR_OUTSIDE,          FLAG_TEMP_1F, DELTA_ROUTE_131,           DELTA_ROUTE_131,           0},
     {MAP_SKY_PILLAR_1F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
     {MAP_SKY_PILLAR_2F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
@@ -51,7 +59,7 @@ static const struct DeltaObjects sDeltaObjects[] =
 };
 
 // Every map load (src/overworld.c): the Delta Episode's people are hidden unless they belong here now.
-// Maps whose own scripts use FLAG_TEMP_1E/1F only see them set (hidden) when they have no entry here.
+// Maps whose own scripts use FLAG_TEMP_1C..1F only see them set (hidden) when they have no entry here.
 void PW_DeltaUpdateObjects(void)
 {
     u16 map = (gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8));
@@ -64,12 +72,15 @@ void PW_DeltaUpdateObjects(void)
             any = TRUE;
     if (!any)
         return;
+    FlagSet(FLAG_TEMP_1C);
+    FlagSet(FLAG_TEMP_1D);
     FlagSet(FLAG_TEMP_1E);
     FlagSet(FLAG_TEMP_1F);
     for (i = 0; i < ARRAY_COUNT(sDeltaObjects); i++)
     {
         const struct DeltaObjects *d = &sDeltaObjects[i];
-        if (d->map == map && state >= d->first && state <= d->last && (d->unlessFlag == 0 || !FlagGet(d->unlessFlag)))
+        if (d->map == map && state >= d->first && state <= d->last && (d->unlessFlag == 0 || !FlagGet(d->unlessFlag))
+         && !(VarGet(VAR_PW_DELTA_STEP) & d->beatenBit))
             FlagClear(d->flag);
     }
 }

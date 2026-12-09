@@ -218,42 +218,46 @@ PW_Delta_EventScript_MeteorFallsSteven::
 	end
 
 @ ---------------------------------------------------------------------------------------------
-@ Devon: the raid (three grunts; VAR_PW_DELTA_STEP counts them)
+@ Devon: the raid (a grunt on each floor; they battle on sight). Each beaten grunt adds its bit to
+@ VAR_PW_DELTA_STEP (1, 2, 4), which keeps it gone (src/pw_delta.c); all three: the raid is over
 PW_Delta_EventScript_DevonGrunt1::
-	lockall
-	faceplayer
-	msgbox PW_Delta_Text_DevonGrunt1, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_DELTA_GRUNT_DEVON_1, PW_Delta_Text_GruntDefeat
+	trainerbattle_single TRAINER_DELTA_GRUNT_DEVON_1, PW_Delta_Text_DevonGrunt1, PW_Delta_Text_GruntDefeat, PW_Delta_EventScript_DevonGrunt1Beaten
+	end
+
+PW_Delta_EventScript_DevonGrunt1Beaten::
 	setvar VAR_0x8004, LOCALID_DEVON_1F_DELTA_GRUNT_1
+	addvar VAR_PW_DELTA_STEP, 1
 	goto PW_Delta_EventScript_DevonGruntBeaten
 	end
 
 PW_Delta_EventScript_DevonGrunt2::
-	lockall
-	faceplayer
-	msgbox PW_Delta_Text_DevonGrunt2, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_DELTA_GRUNT_DEVON_2, PW_Delta_Text_GruntDefeat
-	setvar VAR_0x8004, LOCALID_DEVON_1F_DELTA_GRUNT_2
+	trainerbattle_single TRAINER_DELTA_GRUNT_DEVON_2, PW_Delta_Text_DevonGrunt2, PW_Delta_Text_GruntDefeat, PW_Delta_EventScript_DevonGrunt2Beaten
+	end
+
+PW_Delta_EventScript_DevonGrunt2Beaten::
+	setvar VAR_0x8004, LOCALID_DEVON_2F_DELTA_GRUNT
+	addvar VAR_PW_DELTA_STEP, 2
 	goto PW_Delta_EventScript_DevonGruntBeaten
 	end
 
 PW_Delta_EventScript_DevonGrunt3::
-	lockall
-	faceplayer
-	msgbox PW_Delta_Text_DevonGrunt3, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_DELTA_GRUNT_DEVON_3, PW_Delta_Text_GruntDefeat
-	setvar VAR_0x8004, LOCALID_DEVON_1F_DELTA_GRUNT_3
+	trainerbattle_single TRAINER_DELTA_GRUNT_DEVON_3, PW_Delta_Text_DevonGrunt3, PW_Delta_Text_GruntDefeat, PW_Delta_EventScript_DevonGrunt3Beaten
+	end
+
+PW_Delta_EventScript_DevonGrunt3Beaten::
+	setvar VAR_0x8004, LOCALID_DEVON_3F_DELTA_GRUNT
+	addvar VAR_PW_DELTA_STEP, 4
 	goto PW_Delta_EventScript_DevonGruntBeaten
 	end
 
 PW_Delta_EventScript_DevonGruntBeaten::
+	lockall
 	msgbox PW_Delta_Text_GruntFlees, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
 	removeobject VAR_0x8004
 	fadescreen FADE_FROM_BLACK
-	addvar VAR_PW_DELTA_STEP, 1
-	goto_if_lt VAR_PW_DELTA_STEP, 3, PW_Delta_EventScript_Release
+	goto_if_ne VAR_PW_DELTA_STEP, 7, PW_Delta_EventScript_Release
 	msgbox PW_Delta_Text_DevonLinkCableStolen, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_PW_DELTA_STEP, 0
@@ -332,42 +336,47 @@ PW_Delta_EventScript_SpaceCenterWon::
 @ ---------------------------------------------------------------------------------------------
 @ The hideouts: Zinnia got there first
 PW_Delta_EventScript_MagmaGrunt1::
-	lockall
-	faceplayer
-	msgbox PW_Delta_Text_HideoutGrunt, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_DELTA_GRUNT_MAGMA_HIDEOUT_1, PW_Delta_Text_GruntDefeat
+	trainerbattle_single TRAINER_DELTA_GRUNT_MAGMA_HIDEOUT_1, PW_Delta_Text_HideoutGrunt, PW_Delta_Text_GruntDefeat, PW_Delta_EventScript_MagmaGrunt1Beaten
+	end
+
+PW_Delta_EventScript_MagmaGrunt1Beaten::
 	setvar VAR_0x8004, LOCALID_MAGMA_HIDEOUT_4F_DELTA_GRUNT_1
+	addvar VAR_PW_DELTA_STEP, 1
 	goto PW_Delta_EventScript_HideoutGruntBeaten
 	end
 
 PW_Delta_EventScript_MagmaGrunt2::
-	lockall
-	faceplayer
-	msgbox PW_Delta_Text_HideoutGrunt, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_DELTA_GRUNT_MAGMA_HIDEOUT_2, PW_Delta_Text_GruntDefeat
+	trainerbattle_single TRAINER_DELTA_GRUNT_MAGMA_HIDEOUT_2, PW_Delta_Text_HideoutGrunt, PW_Delta_Text_GruntDefeat, PW_Delta_EventScript_MagmaGrunt2Beaten
+	end
+
+PW_Delta_EventScript_MagmaGrunt2Beaten::
 	setvar VAR_0x8004, LOCALID_MAGMA_HIDEOUT_4F_DELTA_GRUNT_2
+	addvar VAR_PW_DELTA_STEP, 2
 	goto PW_Delta_EventScript_HideoutGruntBeaten
 	end
 
 PW_Delta_EventScript_AquaGrunt1::
-	lockall
-	faceplayer
-	msgbox PW_Delta_Text_HideoutGrunt, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_1, PW_Delta_Text_GruntDefeat
+	trainerbattle_single TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_1, PW_Delta_Text_HideoutGrunt, PW_Delta_Text_GruntDefeat, PW_Delta_EventScript_AquaGrunt1Beaten
+	end
+
+PW_Delta_EventScript_AquaGrunt1Beaten::
 	setvar VAR_0x8004, LOCALID_AQUA_HIDEOUT_B2F_DELTA_GRUNT_1
+	addvar VAR_PW_DELTA_STEP, 4
 	goto PW_Delta_EventScript_HideoutGruntBeaten
 	end
 
 PW_Delta_EventScript_AquaGrunt2::
-	lockall
-	faceplayer
-	msgbox PW_Delta_Text_HideoutGrunt, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_2, PW_Delta_Text_GruntDefeat
+	trainerbattle_single TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_2, PW_Delta_Text_HideoutGrunt, PW_Delta_Text_GruntDefeat, PW_Delta_EventScript_AquaGrunt2Beaten
+	end
+
+PW_Delta_EventScript_AquaGrunt2Beaten::
 	setvar VAR_0x8004, LOCALID_AQUA_HIDEOUT_B2F_DELTA_GRUNT_2
+	addvar VAR_PW_DELTA_STEP, 8
 	goto PW_Delta_EventScript_HideoutGruntBeaten
 	end
 
 PW_Delta_EventScript_HideoutGruntBeaten::
+	lockall
 	msgbox PW_Delta_Text_GruntFlees, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
