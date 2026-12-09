@@ -292,6 +292,7 @@ static void DebugAction_Selection_NextStep(u8 taskId);
 
 static void DebugAction_Util_Fly(u8 taskId);
 static void DebugAction_Util_WarpToTown(u8 taskId, const void *healLocation);
+static void DebugAction_Util_WarpToSkyPillar(u8 taskId);
 static void DebugAction_Util_WatchCredits(u8 taskId);
 static void DebugAction_Util_CheatStart(u8 taskId);
 
@@ -813,6 +814,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpHoenn[] =
     { COMPOUND_STRING("Ever Grande City"),    DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_EVER_GRANDE_CITY) },
     { COMPOUND_STRING("Pokémon League"),      DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE) },
     { COMPOUND_STRING("Battle Frontier"),     DebugAction_Util_WarpToTown, DEBUG_HEAL_LOCATION(HEAL_LOCATION_BATTLE_FRONTIER_OUTSIDE_EAST) },
+    { COMPOUND_STRING("Sky Pillar"),          DebugAction_Util_WarpToSkyPillar },
     { NULL }
 };
 
@@ -1984,6 +1986,16 @@ static void DebugAction_Util_Fly(u8 taskId)
 static void DebugAction_Util_WarpToTown(u8 taskId, const void *healLocation)
 {
     SetWarpDestinationToHealLocation((uintptr_t)healLocation);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Stop();
+}
+
+// Pokémon World: outside the Sky Pillar's door (it has no heal location)
+static void DebugAction_Util_WarpToSkyPillar(u8 taskId)
+{
+    SetWarpDestination(MAP_GROUP(MAP_SKY_PILLAR_OUTSIDE), MAP_NUM(MAP_SKY_PILLAR_OUTSIDE), WARP_ID_NONE, 14, 8);
     DoWarp();
     ResetInitialPlayerAvatarState();
     Debug_DestroyMenu_Full(taskId);
