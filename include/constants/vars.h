@@ -307,6 +307,7 @@
 #define DELTA_BIRTH_ISLAND        12  // crash-landed on Birth Island: Deoxys
 #define DELTA_DONE                13
 #define DELTA_BIRTH_ISLAND_LANDED 14  // landed on Birth Island; the island as in Emerald, Deoxys at Lv. 80, then the ending
+#define DELTA_METEOR_SHOWER       15  // the meteor shower at Mossdeep with the rival, then home
 #define KANTO_VARS_START              (REGION_VARS_START+0x010) // 0xE0 vars
 #define JOHTO_VARS_START              (REGION_VARS_START+0x0F0) // 0x100 vars
 #define REGION_VARS_END               (REGION_VARS_START+0x1EF)

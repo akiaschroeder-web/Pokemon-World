@@ -55,6 +55,7 @@ static const struct DeltaObjects sDeltaObjects[] =
     {MAP_SKY_PILLAR_3F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 4},
     {MAP_SKY_PILLAR_4F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 8},
     {MAP_SKY_PILLAR_5F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 16},
+    {MAP_MOSSDEEP_CITY,               FLAG_TEMP_1F, DELTA_METEOR_SHOWER,       DELTA_METEOR_SHOWER,       0},  // the rival
     {MAP_SKY_PILLAR_TOP,              FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
 };
 
@@ -83,7 +84,16 @@ void PW_DeltaUpdateObjects(void)
 {
     u16 map = (gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8));
     if (map == MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F || map == MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
+    {
+        // Dad (FLAG_TEMP_1B) and his ticket scene (VAR_TEMP_F) only in the player's own house
+        bool32 own = (map == MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F) == (gSaveBlock2Ptr->playerGender == MALE);
         PW_SetupLittlerootHouses();
+        if (own && !FlagGet(FLAG_HIDE_PLAYERS_HOUSE_DAD))
+            FlagClear(FLAG_TEMP_1B);
+        else
+            FlagSet(FLAG_TEMP_1B);
+        VarSet(VAR_TEMP_F, own ? VarGet(VAR_LITTLEROOT_HOUSES_STATE_MAY) : 0);
+    }
     u16 state = VarGet(VAR_PW_DELTA_EPISODE);
     u32 i;
     bool32 any = FALSE;

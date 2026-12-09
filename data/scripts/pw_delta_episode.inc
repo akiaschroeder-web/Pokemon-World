@@ -21,6 +21,7 @@ PW_Delta_EventScript_DadTickets::
 	removeobject VAR_0x8009
 	setflag FLAG_HIDE_PLAYERS_HOUSE_DAD
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 6
+	setvar VAR_TEMP_F, 0
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 6
 	setvar VAR_PW_DELTA_EPISODE, DELTA_LITTLEROOT
 	releaseall
@@ -629,14 +630,48 @@ PW_Delta_EventScript_Ending::
 	msgbox PW_Delta_Text_Ending1, MSGBOX_DEFAULT
 	msgbox PW_Delta_Text_Ending2, MSGBOX_DEFAULT
 	msgbox PW_Delta_Text_ZinniaLetter, MSGBOX_DEFAULT
+	closemessage
+	special HealPlayerParty
+	@ as ORAS ends: the meteor shower at Mossdeep with the rival (MossdeepCity_OnFrame)
+	setvar VAR_PW_DELTA_EPISODE, DELTA_METEOR_SHOWER
+	call Common_EventScript_SetupRivalGfxId
+	warp MAP_MOSSDEEP_CITY, 64, 17
+	waitstate
+	releaseall
+	end
+
+@ Mossdeep, outside the Space Center: the meteor shower, then home
+PW_Delta_EventScript_MeteorShower::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	delay 30
 	msgbox PW_Delta_Text_Ending3, MSGBOX_DEFAULT
 	closemessage
+	playse SE_SHINY
+	delay 40
+	playse SE_SHINY
+	delay 20
+	playse SE_SHINY
+	delay 40
+	applymovement LOCALID_MOSSDEEP_DELTA_RIVAL, Common_Movement_FaceLeft
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, PW_Delta_EventScript_MayMeteorShower
+	call_if_eq VAR_RESULT, FEMALE, PW_Delta_EventScript_BrendanMeteorShower
+	closemessage
+	applymovement LOCALID_MOSSDEEP_DELTA_RIVAL, Common_Movement_FaceUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	playse SE_SHINY
+	delay 60
+	fadescreen FADE_TO_BLACK
 	setvar VAR_PW_DELTA_EPISODE, DELTA_DONE
 	@ Dad's S.S. Ticket comes now (Emerald's scene, as ORAS ends)
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 3
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3
 	clearflag FLAG_HIDE_PLAYERS_HOUSE_DAD
-	special HealPlayerParty
 	checkplayergender
 	goto_if_eq VAR_RESULT, FEMALE, PW_Delta_EventScript_HomeFemale
 	warp MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F, 4, 2
@@ -649,6 +684,14 @@ PW_Delta_EventScript_HomeFemale::
 	waitstate
 	releaseall
 	end
+
+PW_Delta_EventScript_MayMeteorShower::
+	msgbox PW_Delta_Text_MayMeteorShower, MSGBOX_DEFAULT
+	return
+
+PW_Delta_EventScript_BrendanMeteorShower::
+	msgbox PW_Delta_Text_BrendanMeteorShower, MSGBOX_DEFAULT
+	return
 
 PW_Delta_EventScript_DeoxysCaught::
 	setflag FLAG_BATTLED_DEOXYS
@@ -1151,5 +1194,26 @@ PW_Delta_Text_ZinniaLetter:
 	.string "again, in another sky. -Z”$"
 
 PW_Delta_Text_Ending3:
-	.string "That night, a meteor shower fell\n"
-	.string "softly over MOSSDEEP CITY…$"
+	.string "That night, a meteor shower lit up\n"
+	.string "the sky over MOSSDEEP CITY…$"
+
+PW_Delta_Text_MayMeteorShower:
+	.string "MAY: {PLAYER}{KUN}, look! There's\n"
+	.string "another one! And another!\p"
+	.string "To think one of those almost hit us…\n"
+	.string "And you went all the way up there\l"
+	.string "and stopped it.\p"
+	.string "I made a wish, you know.\n"
+	.string "That we keep going on adventures\l"
+	.string "together, all over the world!\p"
+	.string "…Hehe. Don't tell anyone!$"
+
+PW_Delta_Text_BrendanMeteorShower:
+	.string "BRENDAN: …Not bad, huh?\p"
+	.string "Hard to believe one of those almost\n"
+	.string "hit us. And you went up there and\l"
+	.string "stopped it.\p"
+	.string "I made a wish, by the way.\n"
+	.string "…Not telling you what it was.\p"
+	.string "Just… don't go running off without\n"
+	.string "me next time, okay?$"

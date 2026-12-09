@@ -1,6 +1,12 @@
 MossdeepCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_OnFrame
 	.byte 0
+
+@ Pokémon World: the Delta Episode's meteor shower (data/scripts/pw_delta_episode.inc)
+MossdeepCity_OnFrame:
+	map_script_2 VAR_PW_DELTA_EPISODE, DELTA_METEOR_SHOWER, PW_Delta_EventScript_MeteorShower
+	.2byte 0
 
 MossdeepCity_OnTransition:
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_1
