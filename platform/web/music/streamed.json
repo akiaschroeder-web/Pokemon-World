@@ -598,5 +598,15 @@
   "chunk": 261824,
   "overlap": 1636,
   "chunks": 13
+ },
+ {
+  "name": "ALOLA_Z_CRYSTAL",
+  "dir": "alola_z_crystal",
+  "rate": 32728,
+  "samples": 119355,
+  "loopStart": 53899,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 1
  }
 ]

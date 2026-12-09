@@ -67,7 +67,8 @@
 #define MUS_STREAM_ALOLA_VS_KAHUNA                (STREAMED_SONGS_START + 57) // the Kahunas (Smash Bros. Ultimate's arrangement)
 #define MUS_STREAM_ALOLA_VS_KUKUI                 (STREAMED_SONGS_START + 58) // Kukui (the Battle Royal theme)
 #define MUS_STREAM_ALOLA_SOLGALEO_LUNALA          (STREAMED_SONGS_START + 59) // Solgaleo and Lunala burst out of the portals
-#define STREAMED_SONGS_COUNT 60
+#define MUS_STREAM_ALOLA_Z_CRYSTAL                (STREAMED_SONGS_START + 60) // the jingle for a Z-Crystal (plays once, then silence)
+#define STREAMED_SONGS_COUNT 61
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

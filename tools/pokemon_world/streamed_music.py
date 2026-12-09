@@ -110,7 +110,10 @@ TRACKS = [
     ("ALOLA_VS_KAHUNA", "battleislandkahuna", "MUS_RG_VS_GYM_LEADER", "the Kahunas (Smash Bros. Ultimate's arrangement)"),
     ("ALOLA_VS_KUKUI", "battlebattleroyal", "MUS_VS_CHAMPION", "Kukui (the Battle Royal theme)"),
     ("ALOLA_SOLGALEO_LUNALA", "battlesolgaleolunala", "MUS_VS_REGI", "Solgaleo and Lunala burst out of the portals"),
+    ("ALOLA_Z_CRYSTAL", "obtainedazcrystal", "MUS_OBTAIN_ITEM", "the jingle for a Z-Crystal (plays once, then silence)"),
 ]
+
+JINGLES = {"ALOLA_Z_CRYSTAL"}   # short tunes that play once
 
 # Tracks from other audio files: the file's end (as in TRACKS) -> (loop start, loop end) in samples at RATE.
 # The loop points were found by matching the track against itself (the body repeats; the end fades out).
@@ -260,7 +263,10 @@ def convert(found):
         else:
             key = next(k for n2, k, _, _ in TRACKS if n2 == name)
             rate, (loop, total) = AUDIO_RATE, AUDIO_LOOPS[key]
-        if loop is None:
+        pad = 0
+        if loop is None and name in JINGLES:   # plays once: it "loops" on silence added at the end
+            pad, loop = 2 * rate, total
+        elif loop is None:
             print(f"  {name}: the BRSTM doesn't loop; looping from the start")
             loop = 0
         prev = _previous(name, required=False)
@@ -271,6 +277,9 @@ def convert(found):
         pcm = decode_pcm(src, rate)
         if len(pcm) < total:
             sys.exit(f"{name}: decoded {len(pcm)} samples, the BRSTM says {total}")
+        if pad:
+            pcm = np.concatenate([pcm[:total], np.zeros((pad, 2), dtype=pcm.dtype)])
+            total += pad
         chunk, overlap, count = write_chunks(pcm, rate, total, loop, out_dir)
         manifest.append({"name": name, "dir": d, "rate": rate, "samples": total, "loopStart": loop,
                          "chunk": chunk, "overlap": overlap, "chunks": count})

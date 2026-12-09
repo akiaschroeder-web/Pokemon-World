@@ -78,7 +78,8 @@ PW_Alola_EventScript_AfterPartner:
 	msgbox PW_Text_AlolaFestival_ZRing, MSGBOX_DEFAULT
 	giveitem ITEM_Z_POWER_RING
 	specialvar VAR_0x8006, PW_AlolaPartnerTypeZCrystal
-	giveitem VAR_0x8006
+	copyvar VAR_0x8007, VAR_0x8006
+	call PW_Alola_EventScript_ObtainZ
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaFestival_KukuiWhere, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaFestival_HauChallenge, MSGBOX_DEFAULT
@@ -167,7 +168,8 @@ PW_Alola_EventScript_Ilima::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_ILIMA, PW_Text_AlolaIlima_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaIlima_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_NORMALIUM_Z
+	setvar VAR_0x8007, ITEM_NORMALIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_IlimaAfter:
@@ -190,7 +192,8 @@ PW_Alola_EventScript_Kiawe::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_KIAWE, PW_Text_AlolaKiawe_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaKiawe_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_FIRIUM_Z
+	setvar VAR_0x8007, ITEM_FIRIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_KiaweAfter:
@@ -213,7 +216,8 @@ PW_Alola_EventScript_Sophocles::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_SOPHOCLES, PW_Text_AlolaSophocles_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaSophocles_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_ELECTRIUM_Z
+	setvar VAR_0x8007, ITEM_ELECTRIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_SophoclesAfter:
@@ -236,7 +240,8 @@ PW_Alola_EventScript_Lana::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_LANA, PW_Text_AlolaLana_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaLana_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_WATERIUM_Z
+	setvar VAR_0x8007, ITEM_WATERIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_LanaAfter:
@@ -259,7 +264,8 @@ PW_Alola_EventScript_Mallow::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_MALLOW, PW_Text_AlolaMallow_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaMallow_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_GRASSIUM_Z
+	setvar VAR_0x8007, ITEM_GRASSIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_MallowAfter:
@@ -282,7 +288,8 @@ PW_Alola_EventScript_Mina::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_MINA, PW_Text_AlolaMina_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaMina_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_FAIRIUM_Z
+	setvar VAR_0x8007, ITEM_FAIRIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_MinaAfter:
@@ -305,7 +312,8 @@ PW_Alola_EventScript_Acerola::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_ACEROLA, PW_Text_AlolaAcerola_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaAcerola_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_GHOSTIUM_Z
+	setvar VAR_0x8007, ITEM_GHOSTIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_AcerolaAfter:
@@ -330,7 +338,8 @@ PW_Alola_EventScript_Hala::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_HALA, PW_Text_AlolaHala_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaHala_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_FIGHTINIUM_Z
+	setvar VAR_0x8007, ITEM_FIGHTINIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_HalaAfter:
@@ -360,7 +369,8 @@ PW_Alola_EventScript_Olivia::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_OLIVIA, PW_Text_AlolaOlivia_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaOlivia_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_ROCKIUM_Z
+	setvar VAR_0x8007, ITEM_ROCKIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_OliviaAfter:
@@ -390,7 +400,8 @@ PW_Alola_EventScript_Nanu::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_NANU, PW_Text_AlolaNanu_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNanu_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_DARKINIUM_Z
+	setvar VAR_0x8007, ITEM_DARKINIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_NanuAfter:
@@ -419,7 +430,8 @@ PW_Alola_EventScript_Hapu::
 	trainerbattle_no_intro TRAINER_PW_ALOLA_HAPU, PW_Text_AlolaHapu_Defeat
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaHapu_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_GROUNDIUM_Z
+	setvar VAR_0x8007, ITEM_GROUNDIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	release
 	end
 PW_Alola_EventScript_HapuAfter:
@@ -579,7 +591,8 @@ PW_Alola_EventScript_TapuStays:
 PW_Alola_EventScript_TapuCrystal:
 	goto_if_set FLAG_PW_ALOLA_TAPUNIUM, PW_Alola_EventScript_TapuStays
 	msgbox PW_Text_AlolaTapu_Crystal, MSGBOX_DEFAULT
-	giveitem ITEM_TAPUNIUM_Z
+	setvar VAR_0x8007, ITEM_TAPUNIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	setflag FLAG_PW_ALOLA_TAPUNIUM
 	release
 	end
@@ -703,7 +716,8 @@ PW_Alola_EventScript_PlumeriaBattle:
 	trainerbattle_no_intro TRAINER_PW_ALOLA_PLUMERIA, PW_Text_AlolaPlumeria_Defeat
 	msgbox PW_Text_AlolaPlumeria_After, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaPlumeria_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_POISONIUM_Z
+	setvar VAR_0x8007, ITEM_POISONIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	closemessage
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_PW_ALOLA_WATER_PATH_PLUMERIA
@@ -729,7 +743,8 @@ PW_Alola_EventScript_GuzmaBattle:
 	trainerbattle_no_intro TRAINER_PW_ALOLA_GUZMA, PW_Text_AlolaGuzma_Defeat
 	msgbox PW_Text_AlolaGuzma_After, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaGuzma_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_BUGINIUM_Z
+	setvar VAR_0x8007, ITEM_BUGINIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	closemessage
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_PW_ALOLA_TOWER_GROUNDS_GUZMA
@@ -786,7 +801,8 @@ PW_Alola_EventScript_MolayneBattle:
 	msgbox PW_Text_AlolaMolayne_Intro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_PW_ALOLA_MOLAYNE, PW_Text_AlolaMolayne_Defeat
 	msgbox PW_Text_AlolaMolayne_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_STEELIUM_Z
+	setvar VAR_0x8007, ITEM_STEELIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	msgbox PW_Text_AlolaMolayne_After, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PW_ALOLA_TOWER_2F_MOLAYNE, PW_Alola_EventScript_Movement_E4Return
@@ -869,7 +885,8 @@ PW_Alola_EventScript_KahiliBattle:
 	msgbox PW_Text_AlolaKahili_Intro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_PW_ALOLA_KAHILI, PW_Text_AlolaKahili_Defeat
 	msgbox PW_Text_AlolaKahili_Reward, MSGBOX_DEFAULT
-	giveitem ITEM_FLYINIUM_Z
+	setvar VAR_0x8007, ITEM_FLYINIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	msgbox PW_Text_AlolaKahili_After, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PW_ALOLA_TOWER_8F_KAHILI, PW_Alola_EventScript_Movement_E4Return
@@ -926,7 +943,8 @@ PW_Alola_EventScript_KukuiDone:
 	msgbox PW_Text_AlolaKukui_Ribbon, MSGBOX_DEFAULT
 	special PW_AlolaGiveChampionRibbons
 	specialvar VAR_0x8006, PW_AlolaPartnerZCrystal
-	giveitem VAR_0x8006
+	copyvar VAR_0x8007, VAR_0x8006
+	call PW_Alola_EventScript_ObtainZ
 	closemessage
 	delay 30
 	playse SE_DING_DONG
@@ -952,7 +970,8 @@ PW_Alola_EventScript_Hau4Done:
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaHau4_After, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaHau4_Ending, MSGBOX_DEFAULT
-	giveitem ITEM_ALORAICHIUM_Z
+	setvar VAR_0x8007, ITEM_ALORAICHIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	setvar VAR_PW_ALOLA, ALOLA_CHAMPION
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -1351,7 +1370,8 @@ PW_Alola_EventScript_WormholesDoneTalk::
 	msgbox PW_Text_AlolaWormholesDone_1, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaWormholesDone_2, MSGBOX_DEFAULT
 	givemon SPECIES_POIPOLE, 40
-	giveitem ITEM_PSYCHIUM_Z
+	setvar VAR_0x8007, ITEM_PSYCHIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaWormholesDone_3, MSGBOX_DEFAULT
 	closemessage
@@ -1669,7 +1689,8 @@ PW_Alola_EventScript_Arena:
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, PW_Alola_EventScript_ArenaLeave
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaArena_After, MSGBOX_DEFAULT
-	giveitem ITEM_ULTRANECROZIUM_Z
+	setvar VAR_0x8007, ITEM_ULTRANECROZIUM_Z
+	call PW_Alola_EventScript_ObtainZ
 	removeobject LOCALID_PW_ALOLA_ARENA_NECROZMA
 	special PW_AlolaEndDarkness
 	special PW_AlolaAddNecrozmaRoamer
@@ -1701,6 +1722,24 @@ PW_Alola_EventScript_DarkEndTalk::
 	fadescreen FADE_FROM_BLACK
 	releaseall
 	end
+
+@ VAR_0x8007: the Z-Crystal. Sun and Moon's jingle plays once, then the map's music comes back.
+PW_Alola_EventScript_ObtainZ::
+	additem VAR_0x8007
+	bufferitemname STR_VAR_2, VAR_0x8007
+	playbgm MUS_STREAM_ALOLA_Z_CRYSTAL, FALSE
+	message PW_Alola_Text_ObtainedZ
+	waitmessage
+	delay 100
+	fadedefaultbgm
+	msgbox PW_Alola_Text_ZPocket, MSGBOX_DEFAULT
+	return
+
+PW_Alola_Text_ObtainedZ:
+	.string "{PLAYER} obtained the\n{STR_VAR_2}!$"
+
+PW_Alola_Text_ZPocket:
+	.string "{PLAYER} put the {STR_VAR_2}\nin the BAG.$"
 
 @ Kukui's call, 50 steps after the darkness (src/pw_alola.c PW_AlolaOnStep)
 PW_Alola_EventScript_KukuiEggCall::
@@ -1749,7 +1788,8 @@ PW_Alola_EventScript_EggRest:
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
 	specialvar VAR_0x8006, PW_AlolaOtherLegendCrystal
-	additem VAR_0x8006
+	copyvar VAR_0x8007, VAR_0x8006
+	call PW_Alola_EventScript_ObtainZ
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaEgg_Give, MSGBOX_DEFAULT
 	closemessage

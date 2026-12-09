@@ -61,6 +61,7 @@
 	song mus_stream_alola_vs_kahuna, MUSIC_PLAYER_BGM, 0
 	song mus_stream_alola_vs_kukui, MUSIC_PLAYER_BGM, 0
 	song mus_stream_alola_solgaleo_lunala, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_z_crystal, MUSIC_PLAYER_BGM, 0
 .else
 	song mus_swsh_vs_wild, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_WILD
 	song mus_swsh_vs_trainer, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_TRAINER
@@ -122,4 +123,5 @@
 	song mus_rg_vs_gym_leader, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_KAHUNA
 	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_KUKUI
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ ALOLA_SOLGALEO_LUNALA
+	song mus_obtain_item, MUSIC_PLAYER_BGM, 0  @ ALOLA_Z_CRYSTAL
 .endif
