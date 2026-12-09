@@ -513,6 +513,7 @@ PW_Delta_EventScript_DragonAscent::
 	fadescreen FADE_TO_WHITE
 	special PW_DeltaDoRayquazaFlight
 	waitstate
+	fadescreen FADE_TO_BLACK
 	msgbox PW_Delta_Text_Space, MSGBOX_DEFAULT
 	closemessage
 	playse SE_THUNDER
