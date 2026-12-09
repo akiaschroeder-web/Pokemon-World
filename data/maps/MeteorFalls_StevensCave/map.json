@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_METEOR_FALLS_STEVEN",
-      "graphics_id": "OBJ_EVENT_GFX_STEVEN",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ETHAN_NPC",
       "x": 19,
       "y": 3,
       "elevation": 3,

@@ -6289,9 +6289,9 @@ Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_WALLACE ===
-Name: WALLACE
+Name: STEVEN
 Class: Champion
-Pic: Champion Wallace
+Pic: Steven
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
@@ -6299,53 +6299,53 @@ Double Battle: No
 AI: Basic Trainer
 Mugshot: Yellow
 
-Wailord
+Skarmory
 Level: 57
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Spout
-- Double Edge
-- Blizzard
-
-Tentacruel
-Level: 55
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Toxic
-- Hydro Pump
-- Sludge Bomb
-- Ice Beam
+- Aerial Ace
+- Spikes
+- Steel Wing
 
-Ludicolo
+Claydol
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Reflect
+- Light Screen
+- Ancient Power
+- Earthquake
+
+Aggron
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder
+- Earthquake
+- Solar Beam
+- Dragon Claw
+
+Cradily
 Level: 56
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
-- Surf
-- Leech Seed
-- Double Team
+- Ancient Power
+- Ingrain
+- Confuse Ray
 
-Whiscash
+Armaldo
 Level: 56
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Surf
-- Amnesia
-- Hyper Beam
+- Water Pulse
+- Ancient Power
+- Aerial Ace
+- Slash
 
-Gyarados
-Level: 56
+Metagross @ Metagrossite
+Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Dance
+- Meteor Mash
+- Zen Headbutt
 - Earthquake
-- Hyper Beam
-- Surf
-
-Milotic @ Sitrus Berry
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Recover
-- Surf
-- Ice Beam
-- Toxic
+- Bullet Punch
 
 === TRAINER_ANDREW ===
 Name: ANDREW
@@ -15941,61 +15941,62 @@ Level: 30
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_STEVEN ===
-Name: STEVEN
-Class: Rival
-Pic: Steven
+Name: ETHAN
+Class: TRAINER_CLASS_PKMN_TRAINER_1
+Pic: TRAINER_PIC_PW_ETHAN
 Gender: Male
-Music: Male
-Items: Full Restore / Full Restore / Full Restore / Full Restore
+Music: TRAINER_ENCOUNTER_MUSIC_HG_CHAMPION
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Skarmory
-Level: 77
+Togekiss
+Level: 82
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Toxic
-- Aerial Ace
-- Spikes
-- Steel Wing
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+- Roost
 
-Claydol
-Level: 75
+Ampharos
+Level: 84
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Reflect
-- Light Screen
-- Ancient Power
+- Thunderbolt
+- Dragon Pulse
+- Focus Blast
+- Power Gem
+
+Gyarados
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Shiny: Yes
+- Waterfall
+- Dragon Dance
+- Ice Fang
 - Earthquake
 
-Aggron
-Level: 76
+Meganium
+Level: 84
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
+- Petal Blizzard
 - Earthquake
-- Solar Beam
-- Dragon Claw
+- Body Slam
+- Synthesis
 
-Cradily
-Level: 76
+Feraligatr
+Level: 84
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Ancient Power
-- Ingrain
-- Confuse Ray
+- Waterfall
+- Ice Fang
+- Crunch
+- Dragon Dance
 
-Armaldo
-Level: 76
+Typhlosion
+Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Ancient Power
-- Aerial Ace
-- Slash
-
-Metagross @ Sitrus Berry
-Level: 78
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Psychic
-- Meteor Mash
+- Eruption
+- Flamethrower
+- Focus Blast
 - Shadow Ball
 
 === TRAINER_ANABEL ===
@@ -31619,7 +31620,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_DELTA_WALLACE_ROUTE131 ===
 Name: WALLACE
-Class: Champion
+Class: Leader
 Pic: Champion Wallace
 Gender: Male
 Music: Male

@@ -37,6 +37,8 @@ EverGrandeCity_ChampionsRoom_Movement_PlayerApproachWallace:
 	walk_up
 	step_end
 
+@ Pokémon World: Steven is HOENN's Champion (as in Ruby/Sapphire and ORAS); the Champion's battle,
+@ TRAINER_WALLACE, has Steven's team (src/data/trainers.party)
 EverGrandeCity_ChampionsRoom_EventScript_Wallace::
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
 	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
@@ -220,52 +222,34 @@ EverGrandeCity_ChampionsRoom_Movement_BirchArrives:
 	step_end
 
 EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
-	.string "WALLACE: Welcome, {PLAYER}{KUN}.\p"
-	.string "That incident in SOOTOPOLIS CITY…\n"
-	.string "That was superb work, putting an end\l"
-	.string "to that crisis all by yourself.\p"
-	.string "Oops!\p"
-	.string "It wouldn't be fair to say that you\n"
-	.string "alone ended the crisis.\p"
-	.string "You overcame that difficult situation\n"
-	.string "by working as one with your POKéMON.\p"
-	.string "We TRAINERS raise POKéMON by giving\n"
-	.string "them items and by teaching them new\l"
-	.string "techniques for battle.\p"
-	.string "But we ourselves also learn many\n"
-	.string "things from POKéMON.\p"
-	.string "And this is where your achievements\n"
-	.string "are put to the test against what\l"
-	.string "others like you have achieved.\p"
-	.string "Now!\p"
-	.string "Who can most elegantly dance with\n"
-	.string "their POKéMON in HOENN?\p"
-	.string "Show me right here and now!$"
-
+	.string "STEVEN: Welcome, {PLAYER}{KUN}.\p"
+	.string "Surprised? I suppose I never did\n"
+	.string "mention what I do when I'm not\l"
+	.string "hunting for rare stones.\p"
+	.string "I'm HOENN's CHAMPION.\p"
+	.string "Ever since we met in GRANITE CAVE,\n"
+	.string "I've watched you grow. Through\l"
+	.string "SOOTOPOLIS, and every step after.\p"
+	.string "I had a feeling you'd make it\n"
+	.string "all the way here.\p"
+	.string "So now, let's see it. Everything\n"
+	.string "you and your POKéMON have become.\p"
+	.string "Come at me with all you've got!$"
 EverGrandeCity_ChampionsRoom_Text_Defeat:
-	.string "I, the CHAMPION, fall in defeat…\p"
-	.string "That was wonderful work.\n"
-	.string "You were elegant, infuriatingly so.\l"
-	.string "And yet it was utterly glorious!\p"
-	.string "Kudos to you, {PLAYER}{KUN}!\p"
-	.string "You are a truly noble POKéMON\n"
-	.string "TRAINER!$"
-
+	.string "I, the CHAMPION, have lost…\p"
+	.string "That was a wonderful battle,\n"
+	.string "{PLAYER}{KUN}.\p"
+	.string "You and your POKéMON were simply\n"
+	.string "stronger today.$"
 EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
-	.string "WALLACE: The POKéMON you sent into\n"
-	.string "battle…\p"
-	.string "At times they danced like a spring\n"
-	.string "breeze, and at times they struck\l"
-	.string "like lightning.\p"
-	.string "It was with light, yet surefooted,\n"
-	.string "elegance that you led your POKéMON.\p"
-	.string "Even I felt bedazzled by your\n"
-	.string "masterful performance!\p"
-	.string "You now stand at the glorious peak\n"
+	.string "STEVEN: Your POKéMON believed in you,\n"
+	.string "and you believed in them.\p"
+	.string "That bond is stronger than any\n"
+	.string "rare stone I've ever found.\p"
+	.string "You now stand at the very peak\n"
 	.string "of the POKéMON LEAGUE.\p"
 	.string "I now proclaim you to be the new\n"
 	.string "HOENN region…$"
-
 EverGrandeCity_ChampionsRoom_Text_MayAdvice:
 	.string "MAY: {PLAYER}{KUN}!\p"
 	.string "Here's some advice before you challenge\n"
@@ -310,18 +294,16 @@ EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	.string "Now, go proudly into the final room!$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceComeWithMe:
-	.string "WALLACE: {PLAYER}{KUN}…\p"
-	.string "No, let me rephrase that properly.\p"
+	.string "STEVEN: {PLAYER}{KUN}…\p"
+	.string "No, I should say it properly.\p"
 	.string "The new CHAMPION!\p"
 	.string "Come with me.$"
-
 EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside:
-	.string "WALLACE: I'm sorry, but…\p"
-	.string "From here on, only those TRAINERS who\n"
-	.string "have become CHAMPIONS may enter.\p"
+	.string "STEVEN: Sorry, but…\p"
+	.string "From here on, only TRAINERS who have\n"
+	.string "become CHAMPIONS may enter.\p"
 	.string "You'll have to wait outside with\n"
 	.string "PROF. BIRCH.$"
-
 EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 	.string "MAY: Groan…\p"
 	.string "… … … … … … … …\n"

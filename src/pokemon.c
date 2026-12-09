@@ -5332,6 +5332,12 @@ u16 GetBattleBGM(void)
      && GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
         return GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES));
 
+#if !(defined(FIRERED) || defined(LEAFGREEN))
+    // Pokémon World: Ethan at Meteor Falls (in Steven's old trainer slot) plays HGSS's Champion theme, like Red
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && TRAINER_BATTLE_PARAM.opponentA == TRAINER_STEVEN)
+        return MUS_HG_VS_CHAMPION;
+#endif
+
     if (GetCurrentRegion() == REGION_GALAR
      && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL))
      && GetGalarBattleBGM())

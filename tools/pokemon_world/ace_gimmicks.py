@@ -110,7 +110,7 @@ def role(t):
             return 'Rival'
         if n == 'N':
             return 'Boss'
-        if n in ('CYNTHIA', 'RED', 'GREEN'):
+        if n in ('CYNTHIA', 'RED', 'GREEN', 'ETHAN'):   # Ethan: Hoenn's post-game, at Meteor Falls
             return 'Champion'
         return None
     if c == 'rocket admin':
@@ -157,7 +157,9 @@ DIRECTIVES = [
     (H, 'SHELLY', ADMIN, 'all', [(None, 'NONE', None)]),
     (H, 'PHOEBE', E4, 'all', [('SABLEYE', 'MEGA', 'FIRST')]),
     (H, 'GLACIA', E4, 'all', [('GLALIE', 'MEGA', 'FIRST')]),
-    (H, 'WALLACE', CHAMP, 'all', [('MILOTIC', 'TERA', 'TYPE_DRAGON'), ('GYARADOS', 'MEGA', 'FIRST'), ('WHISCASH', 'DYNAMAX', None)]),
+    (H, 'WALLACE', None, 'all', [('MILOTIC', 'TERA', 'TYPE_DRAGON'), ('GYARADOS', 'MEGA', 'FIRST'), ('WHISCASH', 'DYNAMAX', None)]),  # the Delta Episode's
+    (H, 'STEVEN', CHAMP, 'all', [('METAGROSS', 'MEGA', 'FIRST')]),   # Hoenn's Champion (TRAINER_WALLACE's battle)
+    (H, 'ETHAN', CHAMP, 'all', [('AMPHAROS', 'MEGA', 'FIRST'), ('TYPHLOSION', 'Z', 'ITEM_FIRIUM_Z'), ('GYARADOS', 'DYNAMAX', None), ('TOGEKISS', 'TERA', 'TYPE_FAIRY')]),
     (S, 'GARDENIA', GYM, 'all', [('ROSERADE', 'TERA', 'TYPE_POISON')]),
     (S, 'WAKE', GYM, 'all', [('LUDICOLO', 'DYNAMAX', None)]),
     (S, 'VOLKNER', GYM, 'all', [('RAICHU', 'MEGA', 'SECOND'), ('ELECTIVIRE', 'DYNAMAX', None)]),

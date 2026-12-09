@@ -956,7 +956,8 @@ enum
     OBJ_EVENT_GFX_PW_GLORIA_NPC,
     OBJ_EVENT_GFX_PW_SHADOW_LUGIA,   // Emerald's Lugia (Navel Rock's) in Shadow Lugia's colours, for a map later
     OBJ_EVENT_GFX_PW_SKYLA_PLANE,    // a model of Skyla's cargo plane: World Travel's rooftop gates
-    OBJ_EVENT_GFX_PW_ZINNIA,         // Zinnia (Hoenn's Delta Episode): 32x48 frames in 64x64
+    OBJ_EVENT_GFX_PW_ZINNIA,         // Zinnia (Hoenn's Delta Episode)
+    OBJ_EVENT_GFX_PW_ETHAN_NPC,      // Ethan as an NPC (Hoenn's post-game, at Meteor Falls)
     NUM_OBJ_EVENT_GFX,
 };
 
