@@ -89,9 +89,23 @@ TRACKS = [
     ("ALOLA_GUZMA", "guzmastheme", "MUS_ENCOUNTER_MAGMA", "Guzma appears"),
     ("ALOLA_VS_ULTRA_BEAST", "battleultrabeast", "MUS_VS_REGI", "Ultra Beasts"),
     ("ALOLA_VS_TAPU", "battletapu", "MUS_VS_REGI", "the Tapus"),
-    ("ALOLA_ULTRA_SPACE", "ultraspace", "MUS_ABNORMAL_WEATHER", "inside the Ultra Wormholes"),
+    ("ALOLA_ULTRA_SPACE", "sunmoonultraspace", "MUS_ABNORMAL_WEATHER", "the giant Ultra Wormhole's clearing (final sequence)"),
     ("ALOLA_DARKNESS", "altarlakeofthesunnemoone", "MUS_ABNORMAL_WEATHER",
      "One Island in darkness (Altar of the Sunne / Moone)"),
+    # Ultra Sun/Ultra Moon rips
+    ("ALOLA_VS_HAU_CHAMPION", "battlechampionhau", "MUS_VS_RIVAL", "Hau's last battle, after Kukui"),
+    ("ALOLA_VS_NECROZMA", "battlenecrozma", "MUS_VS_REGI", "Dusk Mane / Dawn Wings Necrozma (with Hau)"),
+    ("ALOLA_VS_ULTRA_NECROZMA", "battleultranecrozma", "MUS_VS_REGI", "Ultra Necrozma"),
+    ("ALOLA_ULTRA_MEGALOPOLIS", "ultramegalopolis", "MUS_ABNORMAL_WEATHER", "Necrozma's arena inside the portal"),
+    ("ALOLA_ULTRA_SPACE_WILDS", "ultraspacewilds", "MUS_ABNORMAL_WEATHER",
+     "Ultra Beast worlds without their own track (Nihilego, Stakataka, Blacephalon)"),
+    ("ALOLA_ULTRA_JUNGLE", "ultrajungle", "MUS_ABNORMAL_WEATHER", "Buzzwole's world"),
+    ("ALOLA_ULTRA_DESERT", "ultradesert", "MUS_ABNORMAL_WEATHER", "Pheromosa's world"),
+    ("ALOLA_ULTRA_PLANT", "ultraplant", "MUS_ABNORMAL_WEATHER", "Xurkitree's world"),
+    ("ALOLA_ULTRA_CRATER", "ultracrater", "MUS_ABNORMAL_WEATHER", "Celesteela's world"),
+    ("ALOLA_ULTRA_FOREST", "ultraforest", "MUS_ABNORMAL_WEATHER", "Kartana's world"),
+    ("ALOLA_ULTRA_RUIN", "ultraruin", "MUS_ABNORMAL_WEATHER", "Guzzlord's world"),
+    ("USUM_VS_GIOVANNI", "battlegiovanni", "MUS_RG_VS_GYM_LEADER", "Giovanni (Ultra Sun/Ultra Moon) - not placed yet"),
 ]
 
 # Tracks from other audio files: the file's end (as in TRACKS) -> (loop start, loop end) in samples at RATE.

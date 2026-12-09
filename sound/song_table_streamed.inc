@@ -45,6 +45,18 @@
 	song mus_stream_alola_vs_tapu, MUSIC_PLAYER_BGM, 0
 	song mus_stream_alola_ultra_space, MUSIC_PLAYER_BGM, 0
 	song mus_stream_alola_darkness, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_hau_champion, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_necrozma, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_vs_ultra_necrozma, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_megalopolis, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_space_wilds, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_jungle, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_desert, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_plant, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_crater, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_forest, MUSIC_PLAYER_BGM, 0
+	song mus_stream_alola_ultra_ruin, MUSIC_PLAYER_BGM, 0
+	song mus_stream_usum_vs_giovanni, MUSIC_PLAYER_BGM, 0
 .else
 	song mus_swsh_vs_wild, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_WILD
 	song mus_swsh_vs_trainer, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_TRAINER
@@ -90,4 +102,16 @@
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_TAPU
 	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_SPACE
 	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_DARKNESS
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_HAU_CHAMPION
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_NECROZMA
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_ULTRA_NECROZMA
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_MEGALOPOLIS
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_SPACE_WILDS
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_JUNGLE
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_DESERT
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_PLANT
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_CRATER
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_FOREST
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ALOLA_ULTRA_RUIN
+	song mus_rg_vs_gym_leader, MUSIC_PLAYER_BGM, 0  @ USUM_VS_GIOVANNI
 .endif

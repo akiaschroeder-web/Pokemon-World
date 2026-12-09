@@ -49,9 +49,21 @@
 #define MUS_STREAM_ALOLA_GUZMA                    (STREAMED_SONGS_START + 39) // Guzma appears
 #define MUS_STREAM_ALOLA_VS_ULTRA_BEAST           (STREAMED_SONGS_START + 40) // Ultra Beasts
 #define MUS_STREAM_ALOLA_VS_TAPU                  (STREAMED_SONGS_START + 41) // the Tapus
-#define MUS_STREAM_ALOLA_ULTRA_SPACE              (STREAMED_SONGS_START + 42) // inside the Ultra Wormholes
+#define MUS_STREAM_ALOLA_ULTRA_SPACE              (STREAMED_SONGS_START + 42) // the giant Ultra Wormhole's clearing (final sequence)
 #define MUS_STREAM_ALOLA_DARKNESS                 (STREAMED_SONGS_START + 43) // One Island in darkness (Altar of the Sunne / Moone)
-#define STREAMED_SONGS_COUNT 44
+#define MUS_STREAM_ALOLA_VS_HAU_CHAMPION          (STREAMED_SONGS_START + 44) // Hau's last battle, after Kukui
+#define MUS_STREAM_ALOLA_VS_NECROZMA              (STREAMED_SONGS_START + 45) // Dusk Mane / Dawn Wings Necrozma (with Hau)
+#define MUS_STREAM_ALOLA_VS_ULTRA_NECROZMA        (STREAMED_SONGS_START + 46) // Ultra Necrozma
+#define MUS_STREAM_ALOLA_ULTRA_MEGALOPOLIS        (STREAMED_SONGS_START + 47) // Necrozma's arena inside the portal
+#define MUS_STREAM_ALOLA_ULTRA_SPACE_WILDS        (STREAMED_SONGS_START + 48) // Ultra Beast worlds without their own track (Nihilego, Stakataka, Blacephalon)
+#define MUS_STREAM_ALOLA_ULTRA_JUNGLE             (STREAMED_SONGS_START + 49) // Buzzwole's world
+#define MUS_STREAM_ALOLA_ULTRA_DESERT             (STREAMED_SONGS_START + 50) // Pheromosa's world
+#define MUS_STREAM_ALOLA_ULTRA_PLANT              (STREAMED_SONGS_START + 51) // Xurkitree's world
+#define MUS_STREAM_ALOLA_ULTRA_CRATER             (STREAMED_SONGS_START + 52) // Celesteela's world
+#define MUS_STREAM_ALOLA_ULTRA_FOREST             (STREAMED_SONGS_START + 53) // Kartana's world
+#define MUS_STREAM_ALOLA_ULTRA_RUIN               (STREAMED_SONGS_START + 54) // Guzzlord's world
+#define MUS_STREAM_USUM_VS_GIOVANNI               (STREAMED_SONGS_START + 55) // Giovanni (Ultra Sun/Ultra Moon) - not placed yet
+#define STREAMED_SONGS_COUNT 56
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

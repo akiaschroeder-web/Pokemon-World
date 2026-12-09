@@ -438,5 +438,125 @@
   "chunk": 261824,
   "overlap": 1636,
   "chunks": 6
+ },
+ {
+  "name": "ALOLA_VS_HAU_CHAMPION",
+  "dir": "alola_vs_hau_champion",
+  "rate": 32728,
+  "samples": 3334779,
+  "loopStart": 487424,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
+ },
+ {
+  "name": "ALOLA_VS_NECROZMA",
+  "dir": "alola_vs_necrozma",
+  "rate": 32728,
+  "samples": 2732000,
+  "loopStart": 14336,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 11
+ },
+ {
+  "name": "ALOLA_VS_ULTRA_NECROZMA",
+  "dir": "alola_vs_ultra_necrozma",
+  "rate": 32728,
+  "samples": 3233405,
+  "loopStart": 516096,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
+ },
+ {
+  "name": "ALOLA_ULTRA_MEGALOPOLIS",
+  "dir": "alola_ultra_megalopolis",
+  "rate": 32728,
+  "samples": 2306012,
+  "loopStart": 372736,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_ULTRA_SPACE_WILDS",
+  "dir": "alola_ultra_space_wilds",
+  "rate": 32728,
+  "samples": 787905,
+  "loopStart": 329728,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 4
+ },
+ {
+  "name": "ALOLA_ULTRA_JUNGLE",
+  "dir": "alola_ultra_jungle",
+  "rate": 32728,
+  "samples": 1924904,
+  "loopStart": 200704,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 8
+ },
+ {
+  "name": "ALOLA_ULTRA_DESERT",
+  "dir": "alola_ultra_desert",
+  "rate": 32728,
+  "samples": 2553495,
+  "loopStart": 172032,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 10
+ },
+ {
+  "name": "ALOLA_ULTRA_PLANT",
+  "dir": "alola_ultra_plant",
+  "rate": 32728,
+  "samples": 2312146,
+  "loopStart": 372736,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_ULTRA_CRATER",
+  "dir": "alola_ultra_crater",
+  "rate": 32728,
+  "samples": 2209282,
+  "loopStart": 114688,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_ULTRA_FOREST",
+  "dir": "alola_ultra_forest",
+  "rate": 32728,
+  "samples": 2447434,
+  "loopStart": 215040,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 10
+ },
+ {
+  "name": "ALOLA_ULTRA_RUIN",
+  "dir": "alola_ultra_ruin",
+  "rate": 32728,
+  "samples": 2257392,
+  "loopStart": 86016,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "USUM_VS_GIOVANNI",
+  "dir": "usum_vs_giovanni",
+  "rate": 32728,
+  "samples": 3334821,
+  "loopStart": 286720,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
  }
 ]

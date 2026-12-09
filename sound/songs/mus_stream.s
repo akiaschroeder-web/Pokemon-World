@@ -319,3 +319,87 @@ mus_stream_alola_darkness:
 	.byte	1, 0, 0, 0x00
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_hau_champion
+	.align	2
+mus_stream_alola_vs_hau_champion:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_necrozma
+	.align	2
+mus_stream_alola_vs_necrozma:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_vs_ultra_necrozma
+	.align	2
+mus_stream_alola_vs_ultra_necrozma:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_megalopolis
+	.align	2
+mus_stream_alola_ultra_megalopolis:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_space_wilds
+	.align	2
+mus_stream_alola_ultra_space_wilds:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_jungle
+	.align	2
+mus_stream_alola_ultra_jungle:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_desert
+	.align	2
+mus_stream_alola_ultra_desert:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_plant
+	.align	2
+mus_stream_alola_ultra_plant:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_crater
+	.align	2
+mus_stream_alola_ultra_crater:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_forest
+	.align	2
+mus_stream_alola_ultra_forest:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_alola_ultra_ruin
+	.align	2
+mus_stream_alola_ultra_ruin:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_usum_vs_giovanni
+	.align	2
+mus_stream_usum_vs_giovanni:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
