@@ -1110,15 +1110,20 @@ emit(f"""
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaEgg_Reveal, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaEgg_Experts, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaEgg_Give, MSGBOX_DEFAULT
 	special PW_AlolaGiveCosmogEgg
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, {P}EggNoRoom
 	playfanfare MUS_OBTAIN_ITEM
+	message PW_Text_AlolaEgg_GotEgg
+	waitmessage
 	waitfanfare
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaEgg_Crystal, MSGBOX_DEFAULT
 	specialvar VAR_0x8006, PW_AlolaOtherLegendCrystal
 	copyvar VAR_0x8007, VAR_0x8006
 	call {P}ObtainZ
 	special PW_AlolaBufferStrings
-	msgbox PW_Text_AlolaEgg_Give, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaEgg_Bye, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_PW_ALOLA_EGG, EGG_DONE
 	fadescreen FADE_TO_BLACK

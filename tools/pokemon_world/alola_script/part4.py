@@ -55,10 +55,13 @@ Scene("Mr. Pokémon's house", "Johto, Route 30", [
       ("OAK", "It belongs with the Trainer who fought for those islands. Don't you agree, Professor?"),
       ("KUKUI", "Couldn't have said it better myself!")),
     T("AlolaEgg_Give",
-      ("KUKUI", "{PLAYER}, it's yours. Take good care of it."),
-      (None, "{PLAYER} received the Egg!"),
-      ("KUKUI", "Oh, and this was lying right next to it. I think it's meant to go with whatever hatches."),
-      (None, "{PLAYER} received a Z-Crystal that shines like {OTHER}!"),
+      ("KUKUI", "{PLAYER}, it's yours. Take good care of it.")),
+    T("AlolaEgg_GotEgg",
+      (None, "{PLAYER} received the Egg!")),
+    T("AlolaEgg_Crystal",
+      ("KUKUI", "Oh, and this was lying right next to it. It shines just like {OTHER}. I think it's meant to go "
+                "with whatever hatches.")),
+    T("AlolaEgg_Bye",
       ("KUKUI", "Let me know what hatches, yeah? Woo!")),
 ]),
 

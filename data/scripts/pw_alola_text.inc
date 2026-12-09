@@ -1492,13 +1492,18 @@ PW_Text_AlolaEgg_Experts::
 
 PW_Text_AlolaEgg_Give::
 	.string "KUKUI: {PLAYER}, it's yours. Take good\n"
-	.string "care of it.\p"
-	.string "{PLAYER} received the Egg!\p"
+	.string "care of it.$"
+
+PW_Text_AlolaEgg_GotEgg::
+	.string "{PLAYER} received the Egg!$"
+
+PW_Text_AlolaEgg_Crystal::
 	.string "KUKUI: Oh, and this was lying right next\n"
-	.string "to it. I think it's meant to go with\l"
-	.string "whatever hatches.\p"
-	.string "{PLAYER} received a Z-Crystal that\n"
-	.string "shines like {STR_VAR_2}!\p"
+	.string "to it. It shines just like {STR_VAR_2}. I\l"
+	.string "think it's meant to go with whatever\l"
+	.string "hatches.$"
+
+PW_Text_AlolaEgg_Bye::
 	.string "KUKUI: Let me know what hatches, yeah?\n"
 	.string "Woo!$"
 
