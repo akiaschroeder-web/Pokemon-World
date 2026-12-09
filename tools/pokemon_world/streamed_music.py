@@ -1,7 +1,8 @@
 """Pokémon World: recorded music (BRSTM rips with their loop points) for the web/PC versions.
 
 Usage: python3 tools/pokemon_world/streamed_music.py DIR_WITH_BRSTMS
-(needs ffmpeg; the BRSTMs themselves are not kept in the repo)
+(needs ffmpeg; the BRSTMs themselves are not kept in the repo). A track can also come from another audio
+file (an MP3, say) with its loop points given in AUDIO_LOOPS, for music that isn't a BRSTM rip.
 
 Each track in TRACKS becomes a song id, MUS_STREAM_<name>. What that song is depends on the build:
   - the web build (PORTABLE): a silent song that loops forever (sound/songs/mus_stream.s), one header each.
@@ -70,7 +71,18 @@ TRACKS = [
     ("SWSH_VS_ETERNATUS_3", "battleeternatusphase3", "MUS_RG_VS_LEGEND", "Eternamax Eternatus, last part - not used yet"),
     ("SWSH_VS_LEGENDARY_BIRDS", "battlegalarianlegendarybirds", "MUS_RG_VS_LEGEND",
      "Articuno, Zapdos and Moltres, Galar's and the others, in every region"),
+    # Zame's GBA remix of ORAS's Lorekeeper Zinnia battle: https://youtu.be/3i7Wr6Qc6rM
+    # (used with credit, as Zame asks: see credits and POKEMON_WORLD_HANDOFF.md)
+    ("HOENN_VS_ZINNIA", "battlelorekeeperzinniagbaremixpokemonomegarubyalphasapphire", "MUS_VS_ELITE_FOUR",
+     "Lorekeeper Zinnia (Hoenn's Delta Episode), Zame's GBA remix"),
 ]
+
+# Tracks from other audio files: the file's end (as in TRACKS) -> (loop start, loop end) in samples at RATE.
+# The loop points were found by matching the track against itself (the body repeats; the end fades out).
+AUDIO_RATE = 48000
+AUDIO_LOOPS = {
+    "battlelorekeeperzinniagbaremixpokemonomegarubyalphasapphire": (960000, 8432432),   # 20.0 s - 175.68 s
+}
 
 # Galar's trainers (src/data/trainers_swsh.party) by name -> track; MARNIE_SHOWDOWN: her Champion Cup battle
 GALAR_TRAINER_TRACKS = {
@@ -128,7 +140,7 @@ def brstm_info(path):
 def find_sources(src_dir):
     digests = {}
     for f in sorted(os.listdir(src_dir)):
-        if f.lower().endswith(".brstm"):
+        if f.lower().endswith((".brstm", ".mp3", ".ogg", ".wav", ".flac")):
             with open(os.path.join(src_dir, f), "rb") as fh:
                 digests[f] = hashlib.md5(fh.read()).hexdigest()
 
@@ -186,7 +198,11 @@ def convert(found):
                 sys.exit(f"{name}: no BRSTM for it, and no {MUSIC_DIR}/{d}/ from an earlier run")
             manifest.append(_previous(name))
             continue
-        rate, total, loop = brstm_info(src)
+        if src.lower().endswith(".brstm"):
+            rate, total, loop = brstm_info(src)
+        else:
+            key = next(k for n2, k, _, _ in TRACKS if n2 == name)
+            rate, (loop, total) = AUDIO_RATE, AUDIO_LOOPS[key]
         if loop is None:
             print(f"  {name}: the BRSTM doesn't loop; looping from the start")
             loop = 0

@@ -278,5 +278,15 @@
   "chunk": 384000,
   "overlap": 2400,
   "chunks": 22
+ },
+ {
+  "name": "HOENN_VS_ZINNIA",
+  "dir": "hoenn_vs_zinnia",
+  "rate": 48000,
+  "samples": 8432432,
+  "loopStart": 960000,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 22
  }
 ]

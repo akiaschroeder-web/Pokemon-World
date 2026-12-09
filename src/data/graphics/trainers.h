@@ -779,6 +779,8 @@ const u16 gTrainerBackPicPalette_PwClassicRed[] = INCGFX_U16("graphics/trainers/
 
 // Pokémon World: Galar's players, Victor and Gloria (Sword and Shield Ultimate Plus's own front pictures;
 // Victor's back from the hack, Gloria's rebuilt on Victor's throw from her one drawn frame)
+const u32 gTrainerFrontPic_Zinnia[] = INCGFX_U32("graphics/trainers/front_pics/zinnia.png", ".4bpp.smol");
+const u16 gTrainerPalette_Zinnia[] = INCGFX_U16("graphics/trainers/front_pics/zinnia.png", ".gbapal");
 const u32 gTrainerFrontPic_PwVictor[] = INCGFX_U32("graphics/trainers/front_pics/victor_swsh.png", ".4bpp.smol");
 const u16 gTrainerPalette_PwVictor[] = INCGFX_U16("graphics/trainers/front_pics/victor_swsh.png", ".gbapal");
 const u8 gTrainerBackPic_PwVictor[] = INCGFX_U8("graphics/trainers/back_pics/victor_swsh.png", ".4bpp");
@@ -849,6 +851,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Brendan, gTrainerPalette_Brendan),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Brendan, gTrainerPalette_Brendan, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_ZINNIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Zinnia, gTrainerPalette_Zinnia),
     },
     [TRAINER_PIC_MAY] =
     {

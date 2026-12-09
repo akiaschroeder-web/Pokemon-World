@@ -956,6 +956,7 @@ enum
     OBJ_EVENT_GFX_PW_GLORIA_NPC,
     OBJ_EVENT_GFX_PW_SHADOW_LUGIA,   // Emerald's Lugia (Navel Rock's) in Shadow Lugia's colours, for a map later
     OBJ_EVENT_GFX_PW_SKYLA_PLANE,    // a model of Skyla's cargo plane: World Travel's rooftop gates
+    OBJ_EVENT_GFX_PW_ZINNIA,         // Zinnia (Hoenn's Delta Episode): 32x48 frames in 64x64
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -1095,6 +1096,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_LUGIA                   0x1121
 #define OBJ_EVENT_PAL_TAG_PW_SHADOW_LUGIA         0x1170   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_SKYLA_PLANE          0x1171   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_ZINNIA               0x1172   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_RS_BRENDAN              0x1122
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124

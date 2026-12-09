@@ -35,7 +35,8 @@
 #define MUS_STREAM_SWSH_VS_ETERNATUS_2            (STREAMED_SONGS_START + 25) // Eternamax Eternatus - not used yet
 #define MUS_STREAM_SWSH_VS_ETERNATUS_3            (STREAMED_SONGS_START + 26) // Eternamax Eternatus, last part - not used yet
 #define MUS_STREAM_SWSH_VS_LEGENDARY_BIRDS        (STREAMED_SONGS_START + 27) // Articuno, Zapdos and Moltres, Galar's and the others, in every region
-#define STREAMED_SONGS_COUNT 28
+#define MUS_STREAM_HOENN_VS_ZINNIA                (STREAMED_SONGS_START + 28) // Lorekeeper Zinnia (Hoenn's Delta Episode), Zame's GBA remix
+#define STREAMED_SONGS_COUNT 29
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

@@ -82,6 +82,12 @@ portable work by the pret community (the BIOS code is based on VBA-M).
 (DeviantArt, "Shadow Lugia GBA sprite", made for Hyper Emerald 809), cleaned up from the sheet and given a
 second front frame and a shiny palette of our own; the icon is Lugia's, recoloured.
 
+### Zinnia's battle music
+`platform/web/music/hoenn_vs_zinnia/` (`MUS_STREAM_HOENN_VS_ZINNIA`): "Battle! Lorekeeper Zinnia [GBA Remix]" from
+Pokémon Omega Ruby & Alpha Sapphire, by **Zame**: https://youtu.be/3i7Wr6Qc6rM. Zame allows its use in games with
+credit. Loop points found by matching the track against itself (`AUDIO_LOOPS` in
+`tools/pokemon_world/streamed_music.py`).
+
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
 (Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Not

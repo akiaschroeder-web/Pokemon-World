@@ -29,6 +29,7 @@
 	song mus_stream_swsh_vs_eternatus_2, MUSIC_PLAYER_BGM, 0
 	song mus_stream_swsh_vs_eternatus_3, MUSIC_PLAYER_BGM, 0
 	song mus_stream_swsh_vs_legendary_birds, MUSIC_PLAYER_BGM, 0
+	song mus_stream_hoenn_vs_zinnia, MUSIC_PLAYER_BGM, 0
 .else
 	song mus_swsh_vs_wild, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_WILD
 	song mus_swsh_vs_trainer, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_TRAINER
@@ -58,4 +59,5 @@
 	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_ETERNATUS_2
 	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_ETERNATUS_3
 	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_LEGENDARY_BIRDS
+	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ HOENN_VS_ZINNIA
 .endif

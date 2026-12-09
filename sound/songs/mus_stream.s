@@ -207,3 +207,10 @@ mus_stream_swsh_vs_legendary_birds:
 	.byte	1, 0, 0, 0x00
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
+
+	.global	mus_stream_hoenn_vs_zinnia
+	.align	2
+mus_stream_hoenn_vs_zinnia:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data

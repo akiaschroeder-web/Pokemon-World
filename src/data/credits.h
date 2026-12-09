@@ -294,6 +294,8 @@ static const struct CreditsEntry sCreditsEntry_PwUnovaMapTools    = { 0, FALSE, 
 static const struct CreditsEntry sCreditsEntry_PwWeb              = { 0,  TRUE, COMPOUND_STRING("Web & PC Version")};
 static const struct CreditsEntry sCreditsEntry_PwSprites          = { 0,  TRUE, COMPOUND_STRING("Sprites")};
 static const struct CreditsEntry sCreditsEntry_PwShadowLugia      = { 0, FALSE, COMPOUND_STRING("Shadow Lugia: DestvoL")};
+static const struct CreditsEntry sCreditsEntry_PwZinniaMusic      = { 0, FALSE, COMPOUND_STRING("Zinnia's battle (GBA remix): Zame")};
+static const struct CreditsEntry sCreditsEntry_PwZinniaMusicLink  = { 0, FALSE, COMPOUND_STRING("youtu.be/3i7Wr6Qc6rM")};
 static const struct CreditsEntry sCreditsEntry_PwMultiplatform    = { 0, FALSE, COMPOUND_STRING("pokeemerald-multiplatform")};
 static const struct CreditsEntry sCreditsEntry_PwGradenGnostic    = { 0, FALSE, COMPOUND_STRING("gradenGnostic")};
 static const struct CreditsEntry sCreditsEntry_PwPretPortable     = { 0, FALSE, COMPOUND_STRING("and the pret community")};
@@ -566,10 +568,10 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
     },
     [PAGE_PW_SPRITES] = {
         _,
-        _,
         &sCreditsEntry_PwSprites,
         &sCreditsEntry_PwShadowLugia,
-        _,
+        &sCreditsEntry_PwZinniaMusic,
+        &sCreditsEntry_PwZinniaMusicLink,
     },
     [PAGE_TITLE] = {
         _,

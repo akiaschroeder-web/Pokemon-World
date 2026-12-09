@@ -519,6 +519,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorNpc
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwGloriaNpc;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwShadowLugia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSkylaPlane;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwZinnia;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1029,6 +1030,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_PW_GLORIA_NPC] = &gObjectEventGraphicsInfo_PwGloriaNpc,
     [OBJ_EVENT_GFX_PW_SHADOW_LUGIA] = &gObjectEventGraphicsInfo_PwShadowLugia,
     [OBJ_EVENT_GFX_PW_SKYLA_PLANE] = &gObjectEventGraphicsInfo_PwSkylaPlane,
+    [OBJ_EVENT_GFX_PW_ZINNIA] = &gObjectEventGraphicsInfo_PwZinnia,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {
