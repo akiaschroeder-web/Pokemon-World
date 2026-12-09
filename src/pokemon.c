@@ -5339,6 +5339,16 @@ u16 GetBattleBGM(void)
         return MUS_HG_VS_CHAMPION;
 #endif
 
+    // Pokémon World: every Giovanni battle (FireRed's Kanto and Johto) plays his Ultra Sun/Ultra Moon theme
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+     && (TRAINER_BATTLE_PARAM.opponentA == TRAINER_BOSS_GIOVANNI || TRAINER_BATTLE_PARAM.opponentA == TRAINER_BOSS_GIOVANNI_2
+      || TRAINER_BATTLE_PARAM.opponentA == TRAINER_LEADER_GIOVANNI
+#ifdef TRAINER_GIOVANNI
+      || TRAINER_BATTLE_PARAM.opponentA == TRAINER_GIOVANNI
+#endif
+        ))
+        return MUS_STREAM_USUM_VS_GIOVANNI;
+
     if (GetCurrentRegion() == REGION_GALAR
      && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL))
      && GetGalarBattleBGM())
