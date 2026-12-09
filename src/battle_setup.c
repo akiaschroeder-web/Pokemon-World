@@ -605,6 +605,30 @@ void BattleSetup_StartScriptedWildBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
+// Pokémon World: the Alola story's partner battles. A scripted wild battle (setwildbattle first: one or
+// two Pokémon) fought beside the partner VAR_0x8008 (battle_partners.party), with no NPC following the
+// player; the script goes on after it, won or lost (VAR_RESULT = GetBattleOutcome).
+static void CB2_EndPwPartnerWildBattle(void)
+{
+    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+    RestorePartyAfterFollowerNPCBattle();
+    HealPlayerParty();
+    DowngradeBadPoison();
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void BattleSetup_StartPwPartnerWildBattle(void)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndPwPartnerWildBattle;
+    gBattleTypeFlags = BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_DOUBLE;
+    PW_PreparePartnerBattle(gSpecialVar_0x8008);
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+}
+
 void BattleSetup_StartScriptedDoubleWildBattle(void)
 {
     LockPlayerFieldControls();

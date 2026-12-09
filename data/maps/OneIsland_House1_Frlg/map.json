@@ -28,7 +28,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_House1_EventScript_OldMan",
-      "flag": "0"
+      "flag": "FLAG_ALOLA_VIS_PATCH_ONEISLAND_HOUSE1_FRLG_4_5",
+      "pw_alola_orig_flag": "0"
     },
     {
       "type": "object",
@@ -43,6 +44,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_House1_EventScript_OldWoman",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_DARK_OLD_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 4,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_DarkOldMan",
+      "flag": "FLAG_ALOLA_VIS_DARK_OLD_MAN"
     }
   ],
   "warp_events": [

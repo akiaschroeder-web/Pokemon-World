@@ -31126,6 +31126,28 @@
       "border_filepath": "data/layouts/PwAlola_UltraStage/border.bin",
       "blockdata_filepath": "data/layouts/PwAlola_UltraStage/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_CLEARING",
+      "name": "PwAlola_Clearing_Layout",
+      "width": 24,
+      "height": 22,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands67",
+      "border_filepath": "data/layouts/PwAlola_Clearing/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_Clearing/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ARENA",
+      "name": "PwAlola_Arena_Layout",
+      "width": 27,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/PwAlola_Arena/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_Arena/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

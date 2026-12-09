@@ -1264,6 +1264,8 @@ u16 GetLocationMusic(struct WarpData *warp)
         return MUS_ENCOUNTER_MAGMA;
     else if (IsInfiltratedWeatherInstitute(warp) == TRUE)
         return MUS_MT_CHIMNEY;
+    else if (PW_AlolaIsDarkLocation(warp->mapGroup, warp->mapNum))
+        return MUS_STREAM_ALOLA_DARKNESS;   // Pokémon World: One Island in the Alola story's darkness
 
     const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
     if (mapHeader->nightMusic != MUS_NONE && GetTimeOfDay() == TIME_NIGHT)

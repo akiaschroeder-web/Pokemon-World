@@ -236,6 +236,30 @@ void UnovaRoamerBattleEnded(bool32 roamerBattle, u32 outcome)
         UnovaRoamersMoveAll();
 }
 
+// --- Pokémon World: the Alola story's Necrozma roams the Sevii Islands (filler[2] = ALOLA_ROAMER_MARK, filler[3]
+// = which of sAlolaRoamMaps it is on). It moves to another of them each time the player changes map.
+#define ALOLA_ROAMER_MARK   0xA1
+#define ALOLA_ROAMER(i)     (ROAMER(i)->filler[2] == ALOLA_ROAMER_MARK)
+#define ALOLA_ROAMER_LOC(i) (ROAMER(i)->filler[3])
+
+static const u16 sAlolaRoamMaps[] =
+{
+    MAP_ONE_ISLAND_KINDLE_ROAD, MAP_ONE_ISLAND_TREASURE_BEACH, MAP_TWO_ISLAND_CAPE_BRINK, MAP_THREE_ISLAND_BOND_BRIDGE,
+    MAP_THREE_ISLAND_BERRY_FOREST, MAP_FIVE_ISLAND_MEADOW, MAP_FIVE_ISLAND_WATER_LABYRINTH, MAP_FIVE_ISLAND_RESORT_GORGEOUS,
+    MAP_SIX_ISLAND_WATER_PATH, MAP_SIX_ISLAND_RUIN_VALLEY, MAP_SIX_ISLAND_GREEN_PATH, MAP_SIX_ISLAND_OUTCAST_ISLAND,
+    MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE, MAP_SEVEN_ISLAND_SEVAULT_CANYON, MAP_SEVEN_ISLAND_TANOBY_RUINS,
+};
+
+static void AlolaRoamerMove(u32 i)
+{
+    u8 loc;
+
+    do
+        loc = Random() % ARRAY_COUNT(sAlolaRoamMaps);
+    while (loc == ALOLA_ROAMER_LOC(i));
+    ALOLA_ROAMER_LOC(i) = loc;
+}
+
 static u8 GetFirstInactiveRoamerIndex(void)
 {
     u32 i;
@@ -270,6 +294,18 @@ void SinnohAddRoamer(void)
     TryAddRoamer(gSpecialVar_0x8004, gSpecialVar_0x8005);
 }
 
+// special: Necrozma starts roaming the Sevii Islands (the Alola story, after the darkness lifts)
+void PW_AlolaAddNecrozmaRoamer(void)
+{
+    u8 index = GetFirstInactiveRoamerIndex();
+
+    if (index >= ROAMER_COUNT)
+        return;
+    CreateInitialRoamerMon(index, SPECIES_NECROZMA, 70);
+    ROAMER(index)->filler[2] = ALOLA_ROAMER_MARK;
+    ALOLA_ROAMER_LOC(index) = Random() % ARRAY_COUNT(sAlolaRoamMaps);
+}
+
 void InitRoamer(void)
 {
     if (gSpecialVar_0x8004 == 0) // Red
@@ -297,6 +333,13 @@ void UpdateLocationHistoryForRoamer(void)
 
 void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 {
+    if (ALOLA_ROAMER(roamerIndex))
+    {
+        if (ROAMER(roamerIndex)->active)
+            AlolaRoamerMove(roamerIndex);
+        return;
+    }
+
     u8 mapNum = 0;
 
     if (!ROAMER(roamerIndex)->active)
@@ -327,6 +370,13 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 void RoamerMove(u32 roamerIndex)
 {
     u8 locSet = 0;
+
+    if (ALOLA_ROAMER(roamerIndex))
+    {
+        if (ROAMER(roamerIndex)->active)
+            AlolaRoamerMove(roamerIndex);
+        return;
+    }
 
     if (UNOVA_ROAMER(roamerIndex))
     {
@@ -369,6 +419,9 @@ void RoamerMove(u32 roamerIndex)
 
 bool8 IsRoamerAt(u32 roamerIndex, u8 mapGroup, u8 mapNum)
 {
+    if (ALOLA_ROAMER(roamerIndex))
+        return ROAMER(roamerIndex)->active
+            && sAlolaRoamMaps[ALOLA_ROAMER_LOC(roamerIndex) % ARRAY_COUNT(sAlolaRoamMaps)] == ((mapGroup << 8) | mapNum);
     if (UNOVA_ROAMER(roamerIndex))   // Pokémon World: Black's roamers are in a zone of Unova
         return ROAMER(roamerIndex)->active && UNOVA_ROAMER_LOC(roamerIndex) < UNOVA_LOC_NONE
             && sUnovaRoamZones[UNOVA_ROAMER_LOC(roamerIndex)] == BwScript_CurrentZone();
@@ -428,6 +481,13 @@ void SetRoamerInactive(u32 roamerIndex)
 
 void GetRoamerLocation(u32 roamerIndex, u8 *mapGroup, u8 *mapNum)
 {
+    if (ALOLA_ROAMER(roamerIndex))
+    {
+        u16 map = sAlolaRoamMaps[ALOLA_ROAMER_LOC(roamerIndex) % ARRAY_COUNT(sAlolaRoamMaps)];
+        *mapGroup = map >> 8;
+        *mapNum = map & 0xFF;
+        return;
+    }
     *mapGroup = sRoamerLocation[roamerIndex][MAP_GRP];
     *mapNum = sRoamerLocation[roamerIndex][MAP_NUM];
 }

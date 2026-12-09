@@ -751,13 +751,361 @@ emit(f"""
 """)
 
 # ---------------------------------------------------------------- Parts 2-4 (filled in as they're built)
-emit(f'''
-@ Part 3 and 4's calls (src/pw_alola.c PW_AlolaOnStep): placeholders until those parts are built
+# ---------------------------------------------------------------- Part 3: Darkness over One Island
+CL = f'{L}CLEARING_'
+WAVES = [(1, 'GLADION', 'NIHILEGO', 'PHEROMOSA'), (2, 'LILLIE', 'KARTANA', 'XURKITREE'),
+         (3, 'HAU', 'CELESTEELA', 'GUZZLORD')]
+emit(f"""
+@ Gladion's call, 500 steps after the Island Challenge and the wormholes are done (src/pw_alola.c PW_AlolaOnStep)
 {P}GladionCall::
+	lockall
+	special PW_AlolaBufferStrings
+	specialvar VAR_RESULT, PW_AlolaHasCallDevice
+	goto_if_eq VAR_RESULT, FALSE, {P}GladionCallLillie
+	playse SE_POKENAV_CALL
+	waitse
+	msgbox PW_Text_AlolaDark_Call, MSGBOX_DEFAULT
+	goto {P}GladionCallDone
+{P}GladionCallLillie:
+	playbgm MUS_STREAM_ALOLA_LILLIE, FALSE
+	msgbox PW_Text_AlolaDark_CallLillie, MSGBOX_DEFAULT
+	fadedefaultbgm
+{P}GladionCallDone:
+	closemessage
+	setvar VAR_PW_ALOLA_FINALE, FINALE_CALLED
+	setvar VAR_PW_ALOLA_STEPS, 0
+	releaseall
 	end
+
+@ One Island in darkness (OneIsland_OnTransition: VAR_TEMP_1 = 2), and its people indoors
+{P}DarkArrive::
+	lockall
+	setvar VAR_TEMP_1, 0
+	msgbox PW_Text_AlolaDark_Arrive, MSGBOX_DEFAULT
+	releaseall
+	end
+{P}DarkOldMan::
+	msgbox PW_Text_AlolaDark_OldMan, MSGBOX_NPC
+	end
+{P}DarkWoman::
+	msgbox PW_Text_AlolaDark_Woman, MSGBOX_NPC
+	end
+{P}DarkBoy::
+	msgbox PW_Text_AlolaDark_Boy, MSGBOX_NPC
+	end
+{P}DarkNurse::
+	msgbox PW_Text_AlolaDark_Nurse, MSGBOX_NPC
+	end
+{P}DarkCelio::
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaDark_Celio, MSGBOX_NPC
+	end
+
+@ the cracked cliff east of the plaza leads to the clearing
+{P}ToClearing::
+	lockall
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_CLEARING, 11, 18
+	waitstate
+	releaseall
+	end
+
+@ the clearing: VAR_PW_ALOLA_STEPS is its stage (0 arrived, 1-3 waves, 4 the legends, 5 Necrozma, 6 into the portal)
+PwAlola_Clearing_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, {P}ClearingOnFrame
+	.byte 0
+{P}ClearingOnFrame:
+	map_script_2 VAR_TEMP_0, 0, {P}ClearingArrive
+	.2byte 0
+
+{P}ClearingTalk::
+	lock
+	faceplayer
+	msgbox PW_Alola_Text_HoldTheLine, MSGBOX_DEFAULT
+	release
+	end
+
+{P}ClearingArrive:
+	lockall
+	setvar VAR_TEMP_0, 1
+	special PW_AlolaBufferStrings
+	goto_if_eq VAR_PW_ALOLA_STEPS, 4, {P}LegendsWaiting
+	goto_if_ge VAR_PW_ALOLA_STEPS, 6, {P}IntoThePortal
+	goto_if_eq VAR_PW_ALOLA_STEPS, 5, {P}NecrozmaBattle
+	goto_if_ge VAR_PW_ALOLA_STEPS, 1, {P}Waves
+	msgbox PW_Text_AlolaClearing_1, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaClearing_2, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaClearing_3, MSGBOX_DEFAULT
+	closemessage
+{P}Waves:
+	call_if_lt VAR_PW_ALOLA_STEPS, 2, {P}Wave1
+	call_if_lt VAR_PW_ALOLA_STEPS, 3, {P}Wave2
+	call_if_lt VAR_PW_ALOLA_STEPS, 4, {P}Wave3
+	goto {P}Legends
+
+PW_Alola_Text_HoldTheLine:
+	.string "Stay close. We hold the line\\n"
+	.string "right here.$"
+PW_Alola_Text_WaveLost:
+	.string "LUSAMINE: Fall back for a moment!\\n"
+	.string "...There. Your Pokémon are healed.\\p"
+	.string "Again. They are still coming!$"
+""")
+for n, partner, a, b in WAVES:
+    emit(f"""
+{P}Wave{n}:
+	setvar VAR_PW_ALOLA_STEPS, {n}
+	addobject {CL}WAVE{n}_A
+	addobject {CL}WAVE{n}_B
+	playmoncry SPECIES_{a}, CRY_MODE_ENCOUNTER
+	waitmoncry
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaWave{n}_Before, MSGBOX_DEFAULT
+	closemessage
+{P}Wave{n}Battle:
+	setwildbattle SPECIES_{a}, 70, ITEM_NONE, SPECIES_{b}, 70, ITEM_NONE
+	setvar VAR_0x8008, PARTNER_PW_ALOLA_{partner}
+	setflag FLAG_PW_NO_CATCHING
+	special BattleSetup_StartPwPartnerWildBattle
+	clearflag FLAG_PW_NO_CATCHING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, {P}Wave{n}Lost
+	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, {P}Wave{n}Lost
+	removeobject {CL}WAVE{n}_A
+	removeobject {CL}WAVE{n}_B
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaWave{n}_After, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PW_ALOLA_STEPS, {n + 1}
+	return
+{P}Wave{n}Lost:
+	msgbox PW_Alola_Text_WaveLost, MSGBOX_DEFAULT
+	special HealPlayerParty
+	closemessage
+	goto {P}Wave{n}Battle
+""")
+emit(f"""
+@ Solgaleo and Lunala
+{P}Legends:
+	setvar VAR_PW_ALOLA_STEPS, 4
+	playbgm MUS_STREAM_ALOLA_SOLGALEO_LUNALA, FALSE
+	addobject {CL}SOLGALEO
+	addobject {CL}LUNALA
+	msgbox PW_Text_AlolaLegends_Arrive, MSGBOX_DEFAULT
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaLegends_Talk, MSGBOX_DEFAULT
+{P}LegendsWaiting:
+	closemessage
+	releaseall
+	end
+
+{P}ClaimSolgaleo::
+	lock
+	faceplayer
+	setvar VAR_0x8004, SPECIES_SOLGALEO
+	goto {P}Claim
+{P}ClaimLunala::
+	lock
+	faceplayer
+	setvar VAR_0x8004, SPECIES_LUNALA
+{P}Claim:
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	playmoncry VAR_0x8004, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox PW_Text_AlolaLegends_Choose, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, {P}ClaimNo
+	copyvar VAR_PW_ALOLA_LEGEND, VAR_0x8004
+	setvar VAR_PW_ALOLA_FINALE, FINALE_LEGEND
+	goto_if_eq VAR_0x8004, SPECIES_LUNALA, {P}ClaimGiveLunala
+	givemon SPECIES_SOLGALEO, 70, ITEM_SOLGANIUM_Z
+	goto {P}Claimed
+{P}ClaimGiveLunala:
+	givemon SPECIES_LUNALA, 70, ITEM_LUNALIUM_Z
+{P}Claimed:
+	playfanfare MUS_OBTAIN_ITEM
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaLegends_Joined, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+	removeobject {CL}SOLGALEO
+	removeobject {CL}LUNALA
+	setvar VAR_PW_ALOLA_STEPS, 5
+	addobject {CL}NECROZMA
+	release
+	goto {P}NecrozmaBattle
+{P}ClaimNo:
+	release
+	end
+
+@ Necrozma takes the other legend; the player and Hau against it
+{P}NecrozmaBattle:
+	lockall
+	playbgm MUS_STREAM_ALOLA_VS_NECROZMA, FALSE
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaNecrozma_Arrive, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaNecrozma_Fuse, MSGBOX_DEFAULT
+	closemessage
+{P}NecrozmaFight:
+	specialvar VAR_0x8004, PW_AlolaFusedNecrozma
+	setwildbattle VAR_0x8004, 72
+	setvar VAR_0x8008, PARTNER_PW_ALOLA_HAU
+	setflag FLAG_PW_NO_CATCHING
+	special BattleSetup_StartPwPartnerWildBattle
+	clearflag FLAG_PW_NO_CATCHING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, {P}NecrozmaLost
+	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, {P}NecrozmaLost
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaNecrozma_Flee, MSGBOX_DEFAULT
+	removeobject {CL}NECROZMA
+	msgbox PW_Text_AlolaNecrozma_Choice, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PW_ALOLA_STEPS, 6
+	setvar VAR_PW_ALOLA_FINALE, FINALE_FUSED
+{P}IntoThePortal:
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ARENA, 13, 15
+	waitstate
+	releaseall
+	end
+{P}NecrozmaLost:
+	msgbox PW_Alola_Text_WaveLost, MSGBOX_DEFAULT
+	special HealPlayerParty
+	closemessage
+	goto {P}NecrozmaFight
+
+@ the arena inside the portal: Ultra Necrozma, alone, uncatchable, every stat raised
+PwAlola_Arena_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, {P}ArenaOnFrame
+	.byte 0
+{P}ArenaOnFrame:
+	map_script_2 VAR_TEMP_0, 0, {P}Arena
+	.2byte 0
+
+{P}Arena:
+	lockall
+	setvar VAR_TEMP_0, 1
+	goto_if_ge VAR_PW_ALOLA_FINALE, FINALE_DONE, {P}ArenaLeave
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaArena_1, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaArena_2, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_NECROZMA_ULTRA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	setwildbattle SPECIES_NECROZMA_ULTRA, 75
+	settotemboost B_POSITION_OPPONENT_LEFT, 1, 1, 1, 1, 1
+	setflag FLAG_PW_NO_CATCHING
+	dowildbattle
+	clearflag FLAG_PW_NO_CATCHING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, {P}ArenaLeave
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaArena_After, MSGBOX_DEFAULT
+	giveitem ITEM_ULTRANECROZIUM_Z
+	removeobject {L}ARENA_NECROZMA
+	special PW_AlolaEndDarkness
+	special PW_AlolaAddNecrozmaRoamer
+	closemessage
+{P}ArenaLeave:
+	fadescreen FADE_TO_WHITE
+	warp MAP_ONE_ISLAND, 12, 14
+	waitstate
+	releaseall
+	end
+
+@ back on One Island, the light is back (OneIsland_OnTransition: VAR_TEMP_1 = 3)
+{P}DarkEnd::
+{P}DarkEndTalk::
+	lockall
+	setvar VAR_TEMP_1, 0
+	special PW_AlolaBufferStrings
+	playbgm MUS_STREAM_ALOLA_LILLIE, FALSE
+	msgbox PW_Text_AlolaDarkEnd_1, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaDarkEnd_2, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PW_ALOLA_DARK_DONE
+	fadescreen FADE_TO_BLACK
+	removeobject {L}ONE_ISLAND_DARKEND_LUSAMINE
+	removeobject {L}ONE_ISLAND_DARKEND_LILLIE
+	removeobject {L}ONE_ISLAND_DARKEND_GLADION
+	removeobject {L}ONE_ISLAND_DARKEND_HAU
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+""")
+
+# ---------------------------------------------------------------- Part 4: the Cosmog Egg
+emit(f"""
+@ Kukui's call, 50 steps after the darkness (src/pw_alola.c PW_AlolaOnStep)
 {P}KukuiEggCall::
+	setvar VAR_PW_ALOLA_EGG, EGG_CALLED
+	specialvar VAR_RESULT, PW_AlolaHasCallDevice
+	goto_if_eq VAR_RESULT, FALSE, {P}KukuiEggCallEnd
+	lockall
+	special PW_AlolaBufferStrings
+	playse SE_POKENAV_CALL
+	waitse
+	msgbox PW_Text_AlolaEgg_Call, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+{P}KukuiEggCallEnd:
 	end
-''')
+
+@ without a call device, a sailor at One Island's harbor has the message
+{P}EggSailor::
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaEgg_Sailor, MSGBOX_NPC
+	end
+
+@ Mr. Pokémon's house (Johto, Route 30): Kukui, Mr. Pokémon and Professor Oak
+{P}EggTalk::
+{P}EggScene::
+	lockall
+	special PW_AlolaBufferStrings
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	specialvar VAR_RESULT, PW_AlolaEggOpening
+	goto_if_eq VAR_RESULT, 2, {P}EggMetBoth
+	goto_if_eq VAR_RESULT, 1, {P}EggMetOak
+	msgbox PW_Text_AlolaEgg_MetNeither, MSGBOX_DEFAULT
+	goto {P}EggRest
+{P}EggMetBoth:
+	msgbox PW_Text_AlolaEgg_MetBoth, MSGBOX_DEFAULT
+	goto {P}EggRest
+{P}EggMetOak:
+	msgbox PW_Text_AlolaEgg_MetOak, MSGBOX_DEFAULT
+{P}EggRest:
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaEgg_Reveal, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaEgg_Experts, MSGBOX_DEFAULT
+	special PW_AlolaGiveCosmogEgg
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, {P}EggNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	specialvar VAR_0x8006, PW_AlolaOtherLegendCrystal
+	additem VAR_0x8006
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaEgg_Give, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PW_ALOLA_EGG, EGG_DONE
+	fadescreen FADE_TO_BLACK
+	removeobject {L}EGG_KUKUI
+	removeobject {L}EGG_MR_POKEMON
+	removeobject {L}EGG_OAK
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+{P}EggNoRoom:
+	msgbox PW_Alola_Text_EggNoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Alola_Text_EggNoRoom:
+	.string "KUKUI: Your party and your boxes\\n"
+	.string "are full, cousin! Make some room\\p"
+	.string "and come back for it.$"
+""")
 
 
 def main():

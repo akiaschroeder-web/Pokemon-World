@@ -54,7 +54,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_EventScript_OldMan",
-      "flag": "0"
+      "flag": "FLAG_ALOLA_VIS_PATCH_ONEISLAND_FRLG_16_12",
+      "pw_alola_orig_flag": "0"
     },
     {
       "type": "object",
@@ -68,7 +69,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_EventScript_BaldingMan",
-      "flag": "0"
+      "flag": "FLAG_ALOLA_VIS_PATCH_ONEISLAND_FRLG_13_9",
+      "pw_alola_orig_flag": "0"
     },
     {
       "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_KUKUI",
@@ -159,6 +161,66 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Alola_EventScript_WormholesDoneTalk",
       "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_END_GLADION"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_DARKEND_LUSAMINE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_LUSAMINE",
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_DarkEndTalk",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_DARKEND_LUSAMINE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_DARKEND_LILLIE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_LILLIE",
+      "x": 11,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_DarkEndTalk",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_DARKEND_LILLIE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_DARKEND_GLADION",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_GLADION",
+      "x": 13,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_DarkEndTalk",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_DARKEND_GLADION"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_DARKEND_HAU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_HAU",
+      "x": 14,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_DarkEndTalk",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_DARKEND_HAU"
     }
   ],
   "warp_events": [
@@ -191,7 +253,26 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 12,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_TO_CLEARING",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_ToClearing"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 13,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_TO_CLEARING",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_ToClearing"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

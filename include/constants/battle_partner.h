@@ -27,6 +27,9 @@
 #define PARTNER_BW_SUBWAY 22   // Pokémon World: the Battle Subway's Multi Train partner (built at runtime, bw_cmds_b.inc)
 #define PARTNER_STEVEN_SOUTHERN_ISLAND 23   // Pokémon World: with Steven on Southern Island (the Mega Ring)
 #define PARTNER_STEVEN_DELTA 24   // Pokémon World: with Steven at the Space Center (Hoenn's Delta Episode)
-#define PARTNER_COUNT 25
+#define PARTNER_PW_ALOLA_GLADION 25   // Pokémon World: the Alola story's waves of Ultra Beasts
+#define PARTNER_PW_ALOLA_LILLIE 26
+#define PARTNER_PW_ALOLA_HAU 27
+#define PARTNER_COUNT 28
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

@@ -59,7 +59,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_PokemonCenter_1F_EventScript_Celio",
-      "flag": "FLAG_HIDE_ONE_ISLAND_POKECENTER_CELIO"
+      "flag": "FLAG_ALOLA_VIS_PATCH_ONEISLAND_POKEMONCENTER__15_6",
+      "pw_alola_orig_flag": "FLAG_HIDE_ONE_ISLAND_POKECENTER_CELIO"
     },
     {
       "type": "object",
@@ -102,6 +103,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_PokemonCenter_1F_EventScript_BattleGirl",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_DARK_CELIO",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CELIO",
+      "x": 15,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_DarkCelio",
+      "flag": "FLAG_ALOLA_VIS_DARK_CELIO"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_DARK_NURSE_AIDE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE_FRLG",
+      "x": 4,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_DarkNurse",
+      "flag": "FLAG_ALOLA_VIS_DARK_NURSE_AIDE"
     }
   ],
   "warp_events": [

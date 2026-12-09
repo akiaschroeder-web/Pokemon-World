@@ -79,7 +79,8 @@ u16 PW_AlolaBattleMusic(void);
 bool32 PW_AlolaOnStep(void);
 bool32 PW_AlolaCosmoemBecomes(u16 species);
 void PW_AlolaTintMapPalettes(void);
-void PW_AlolaWaveVBlank(void);   // src/pw_delta.c: Hoenn's Delta Episode
+void PW_AlolaWaveVBlank(void);
+bool32 PW_AlolaIsDarkLocation(u8 mapGroup, u8 mapNum);   // src/pw_delta.c: Hoenn's Delta Episode
 u16 PW_GetVisitorGymTeam(u16 trainerId);   // src/pw_ace_gimmicks.c: a Gym Leader's rematch team for a player from another region
 enum Region PW_GetScaledVillainRegion(u16 trainerId, const struct Trainer *trainer);
 void PW_ApplyTrainerGimmicks(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer);

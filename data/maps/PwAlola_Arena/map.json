@@ -1,0 +1,38 @@
+{
+  "id": "MAP_PW_ALOLA_ARENA",
+  "name": "PwAlola_Arena",
+  "layout": "LAYOUT_PW_ALOLA_ARENA",
+  "music": "MUS_STREAM_ALOLA_ULTRA_MEGALOPOLIS",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_ONE_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": 0,
+  "object_events": [
+    {
+      "local_id": "LOCALID_PW_ALOLA_ARENA_NECROZMA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NECROZMA)",
+      "x": 13,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_ALOLA_VIS_ARENA_NECROZMA"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -2380,7 +2380,9 @@
     "PwAlola_UltraForest",
     "PwAlola_UltraRuin",
     "PwAlola_UltraStoneWalls",
-    "PwAlola_UltraStage"
+    "PwAlola_UltraStage",
+    "PwAlola_Clearing",
+    "PwAlola_Arena"
   ],
   "gMapGroup_IndoorThreeIslandRoute_Frlg": [
     "ThreeIsland_Harbor_Frlg"

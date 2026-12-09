@@ -136,6 +136,7 @@ bool32 FollowerNPCIsBattlePartner(void);
 bool32 IsNPCFollowerWildBattle(void);
 void PrepareForFollowerNPCBattle(void);
 void RestorePartyAfterFollowerNPCBattle(void);
+void PW_PreparePartnerBattle(u16 partner);
 void FollowerNPC_TryRemoveFollowerOnWhiteOut(void);
 
 void Task_MoveNPCFollowerAfterForcedMovement(u8 taskId);

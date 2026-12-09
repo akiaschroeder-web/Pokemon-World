@@ -1698,6 +1698,23 @@ void PrepareForFollowerNPCBattle(void)
     }
 }
 
+// Pokémon World: a partner from battle_partners.party for one battle, with no NPC following the player
+// (the Alola story's waves; src/battle_setup.c BattleSetup_StartPwPartnerWildBattle)
+void PW_PreparePartnerBattle(u16 partner)
+{
+    if (!AreMultiPartiesFullTeams())
+    {
+        SavePlayerParty();
+        ChooseFirstThreeEligibleMons();
+        ReducePlayerPartyToSelectedMons();
+        VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA);
+        VarSet(VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER);
+        CallFrontierUtilFunc();
+    }
+    gPartnerTrainerId = TRAINER_PARTNER(partner);
+    FillPartnerParty(gPartnerTrainerId);
+}
+
 void RestorePartyAfterFollowerNPCBattle(void)
 {
     if (!AreMultiPartiesFullTeams())

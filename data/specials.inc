@@ -730,6 +730,13 @@ gSpecials::
 	def_special PW_AlolaAllHolesClosed
 	def_special PW_AlolaHoleIndex
 	def_special PW_AlolaOneIslandScene
+	def_special BattleSetup_StartPwPartnerWildBattle, waitstate=1
+	def_special PW_AlolaEndDarkness
+	def_special PW_AlolaFusedNecrozma
+	def_special PW_AlolaAddNecrozmaRoamer
+	def_special PW_AlolaEggOpening
+	def_special PW_AlolaGiveCosmogEgg
+	def_special PW_AlolaOtherLegendCrystal
 	def_special PW_PushOutfitChoices
 	def_special PW_SetOutfit
 

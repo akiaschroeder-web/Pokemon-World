@@ -11,6 +11,8 @@ OneIsland_OnTransition::
 OneIsland_OnFrame::
 	map_script_2 VAR_MAP_SCENE_ONE_ISLAND_HARBOR, 2, OneIsland_EventScript_EnterOneIslandFirstTime
 	map_script_2 VAR_TEMP_1, 1, PW_Alola_EventScript_WormholesDone
+	map_script_2 VAR_TEMP_1, 2, PW_Alola_EventScript_DarkArrive
+	map_script_2 VAR_TEMP_1, 3, PW_Alola_EventScript_DarkEnd
 	.2byte 0
 
 OneIsland_EventScript_EnterOneIslandFirstTime::

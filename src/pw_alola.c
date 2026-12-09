@@ -20,7 +20,9 @@
 #include "trig.h"
 #include "field_weather.h"
 #include "item.h"
+#include "daycare.h"
 #include "load_save.h"
+#include "malloc.h"
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
@@ -39,6 +41,7 @@
 #include "constants/opponents.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/battle_partner.h"
 #include "constants/species.h"
 #include "constants/vars.h"
 
@@ -420,6 +423,10 @@ u16 PW_AlolaHoleIndex(void)
 // specialvar (One Island's transition): 1 when the wormholes' ending is due there
 u16 PW_AlolaOneIslandScene(void)
 {
+    if (DARK)
+        return 2;
+    if (FINALE == FINALE_DONE && !FlagGet(FLAG_PW_ALOLA_DARK_DONE))
+        return 3;
     if (FlagGet(FLAG_PW_ALOLA_REVEAL) && AllHolesClosed() && !FlagGet(FLAG_PW_ALOLA_WORMHOLES_ENDING) && !DARK)
         return 1;
     return 0;
@@ -465,6 +472,17 @@ void PW_AlolaTintMapPalettes(void)
     {
         color = RGB(1, 1, 6);
         amount = 10;
+    }
+    else if (PW_AlolaIsArenaMap())
+    {
+        color = RGB(10, 2, 16);
+        amount = 8;
+    }
+    else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PW_ALOLA_CLEARING)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PW_ALOLA_CLEARING))
+    {
+        color = RGB(4, 2, 12);
+        amount = 8;
     }
     else
     {
@@ -516,13 +534,66 @@ void PW_AlolaWaveVBlank(void)
 // ---------------------------------------------------------------------------------------------
 // Part 3: Darkness over One Island
 
+bool32 PW_AlolaIsDarkLocation(u8 mapGroup, u8 mapNum)
+{
+    return DARK && mapGroup == MAP_GROUP(MAP_ONE_ISLAND) && mapNum == MAP_NUM(MAP_ONE_ISLAND);
+}
+
 static bool32 PW_AlolaIsDarkMap(void)
 {
-    return DARK && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ONE_ISLAND)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ONE_ISLAND);
+    return PW_AlolaIsDarkLocation(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
 }
 
 static bool32 PW_AlolaIsArenaMap(void)
 {
-    return FALSE;
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PW_ALOLA_ARENA)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PW_ALOLA_ARENA);
+}
+
+// special (after Ultra Necrozma): the darkness is over; Kukui calls in 50 steps
+void PW_AlolaEndDarkness(void)
+{
+    VarSet(VAR_PW_ALOLA_FINALE, FINALE_DONE);
+    VarSet(VAR_PW_ALOLA_STEPS, 0);
+    if (EGG == EGG_NONE)
+        VarSet(VAR_PW_ALOLA_EGG, EGG_COUNTING);
+}
+
+// specialvar: the fused Necrozma for the legend the player didn't claim
+u16 PW_AlolaFusedNecrozma(void)
+{
+    return OtherLegend() == SPECIES_SOLGALEO ? SPECIES_NECROZMA_DUSK_MANE : SPECIES_NECROZMA_DAWN_WINGS;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Part 4: the Cosmog Egg at Mr. Pokémon's house
+
+// specialvar: how the scene opens: 2 the player met both Mr. Pokémon and Professor Oak (delivered
+// Mr. Pokémon's Egg in Johto), 1 only Oak (a game started in Kanto), 0 neither
+u16 PW_AlolaEggOpening(void)
+{
+    if (FlagGet(FLAG_DELIVERED_EGG))
+        return 2;
+    if (PW_GetStartRegion() == REGION_KANTO)
+        return 1;
+    return 0;
+}
+
+// special: the Egg (Cosmog), about 2,500 steps from hatching
+void PW_AlolaGiveCosmogEgg(void)
+{
+    struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
+    u8 cycles = 10, isEgg = TRUE;
+
+    CreateEgg(mon, SPECIES_COSMOG, TRUE);
+    SetMonData(mon, MON_DATA_IS_EGG, &isEgg);
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &cycles);
+    gSpecialVar_Result = GiveCapturedMonToPlayer(mon);
+    Free(mon);
+}
+
+// specialvar: the Z-Crystal of the legend the player didn't claim
+u16 PW_AlolaOtherLegendCrystal(void)
+{
+    return OtherLegend() == SPECIES_SOLGALEO ? ITEM_SOLGANIUM_Z : ITEM_LUNALIUM_Z;
 }

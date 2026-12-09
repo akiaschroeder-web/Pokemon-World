@@ -48,6 +48,42 @@ WORLDS = [
 ]
 
 
+# Part 3: the clearing behind Celio's lab (Birth Island's rocks) and the arena inside the giant wormhole
+# (the Sky Pillar's top). Their people are shown by the clearing's stage (VAR_PW_ALOLA_STEPS while the
+# darkness lasts: 0 arrived, 1-3 a wave of Ultra Beasts out, 4 Solgaleo and Lunala out, 5 Necrozma out,
+# 6 Necrozma fled into the portal).
+STAGE = 'VarGet(VAR_PW_ALOLA_STEPS)'
+CLEARING_OBJS = [
+    # local suffix, gfx, x, y, facing, script, shown when
+    ('GIANT_WORMHOLE', 'OBJ_EVENT_GFX_PW_ALOLA_GIANT_WORMHOLE', 15, 8, 'FACE_DOWN', '0x0', 'DARK'),
+    ('LUSAMINE', 'OBJ_EVENT_GFX_PW_ALOLA_LUSAMINE', 12, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    ('LILLIE', 'OBJ_EVENT_GFX_PW_ALOLA_LILLIE', 14, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    ('GLADION', 'OBJ_EVENT_GFX_PW_ALOLA_GLADION', 16, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    ('HAU', 'OBJ_EVENT_GFX_PW_ALOLA_HAU', 18, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    ('WAVE1_A', 'OBJ_EVENT_GFX_SPECIES(NIHILEGO)', 13, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 1'),
+    ('WAVE1_B', 'OBJ_EVENT_GFX_SPECIES(PHEROMOSA)', 17, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 1'),
+    ('WAVE2_A', 'OBJ_EVENT_GFX_SPECIES(KARTANA)', 13, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 2'),
+    ('WAVE2_B', 'OBJ_EVENT_GFX_SPECIES(XURKITREE)', 17, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 2'),
+    ('WAVE3_A', 'OBJ_EVENT_GFX_SPECIES(CELESTEELA)', 13, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 3'),
+    ('WAVE3_B', 'OBJ_EVENT_GFX_SPECIES(GUZZLORD)', 17, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 3'),
+    ('SOLGALEO', 'OBJ_EVENT_GFX_SPECIES(SOLGALEO)', 11, 10, 'FACE_DOWN', 'PW_Alola_EventScript_ClaimSolgaleo',
+     f'DARK && {STAGE} == 4'),
+    ('LUNALA', 'OBJ_EVENT_GFX_SPECIES(LUNALA)', 19, 10, 'FACE_DOWN', 'PW_Alola_EventScript_ClaimLunala',
+     f'DARK && {STAGE} == 4'),
+    ('NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 15, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 5'),
+]
+ARENA_OBJS = [
+    ('ARENA_NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 13, 6, 'FACE_DOWN', '0x0', 'DARK && FINALE < FINALE_DONE'),
+]
+EXTRA_MAPS = [
+    # name, source layout, crop, music, map section, objects
+    ('Clearing', 'LAYOUT_BIRTH_ISLAND_EXTERIOR_FRLG', (4, 4, 24, 22), 'MUS_STREAM_ALOLA_ULTRA_SPACE', 'MAPSEC_ONE_ISLAND',
+     CLEARING_OBJS),
+    ('Arena', 'LAYOUT_SKY_PILLAR_TOP_CLEAN', None, 'MUS_STREAM_ALOLA_ULTRA_MEGALOPOLIS', 'MAPSEC_ONE_ISLAND', ARENA_OBJS),
+]
+EXTRA_VIS = [(f'{"CLEARING_" if m == "Clearing" else ""}{o[0]}', o[6]) for m, *_r, objs in EXTRA_MAPS for o in objs]
+
+
 def snake(name):
     out = ''
     for i, c in enumerate(name):
@@ -125,6 +161,14 @@ def main():
         mid = make_map(name, lid, music, mapsec, objects)
         names.append(f'PwAlola_{name}')
         rows.append((mid, species, tint, arr, island))
+    for name, src, crop, music, mapsec, objs in EXTRA_MAPS:
+        lid = make_layout(layouts, name, src, crop)
+        pre = 'CLEARING_' if name == 'Clearing' else ''
+        dx, dy = (crop[0], crop[1]) if crop else (0, 0)
+        objects = [obj(f'LOCALID_PW_ALOLA_{pre}{o[0]}', o[1], o[2] - dx, o[3] - dy, o[5], face=o[4],
+                       flag=f'FLAG_ALOLA_VIS_{pre}{o[0]}') for o in objs]
+        make_map(name, lid, music, mapsec, objects)
+        names.append(f'PwAlola_{name}')
     groups.pop('gMapGroup_PwAlola', None)
     if 'gMapGroup_PwAlola' in groups['group_order']:
         groups['group_order'].remove('gMapGroup_PwAlola')

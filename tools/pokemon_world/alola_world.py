@@ -172,6 +172,44 @@ for name, gfx, x, y in [('LUSAMINE', 'LUSAMINE', 12, 12), ('LILLIE', 'LILLIE', 1
     obj('OneIsland_Frlg', f'ONE_ISLAND_END_{name}', GFX + gfx, x, y, 'FACE_DOWN', S + 'WormholesDoneTalk', ENDING)
 
 
+# ------------------------------------------------------------------ Part 3: Darkness over One Island
+EXTRA_VIS += _maps.EXTRA_VIS
+PATCHES = []   # (map, script of an existing person, shown when): the islanders go indoors in the darkness
+
+
+def patch(map_, script, show):
+    PATCHES.append((map_, script, show))
+
+
+patch('OneIsland_Frlg', 'OneIsland_EventScript_OldMan', '!DARK')
+patch('OneIsland_Frlg', 'OneIsland_EventScript_BaldingMan', '!DARK')
+patch('OneIsland_House1_Frlg', 'OneIsland_House1_EventScript_OldMan', '!DARK')
+patch('OneIsland_PokemonCenter_1F_Frlg', 'OneIsland_PokemonCenter_1F_EventScript_Celio', '!DARK')
+obj('OneIsland_House1_Frlg', 'DARK_OLD_MAN', 'OBJ_EVENT_GFX_OLD_MAN_1', 4, 5, 'FACE_DOWN', S + 'DarkOldMan', 'DARK')
+obj('OneIsland_House2_Frlg', 'DARK_WOMAN', 'OBJ_EVENT_GFX_WOMAN_1_FRLG', 2, 5, 'FACE_RIGHT', S + 'DarkWoman', 'DARK')
+obj('OneIsland_House2_Frlg', 'DARK_BOY', 'OBJ_EVENT_GFX_LITTLE_BOY_FRLG', 3, 5, 'FACE_LEFT', S + 'DarkBoy', 'DARK')
+obj('OneIsland_PokemonCenter_1F_Frlg', 'DARK_CELIO', 'OBJ_EVENT_GFX_CELIO', 15, 6, 'FACE_DOWN', S + 'DarkCelio', 'DARK')
+obj('OneIsland_PokemonCenter_1F_Frlg', 'DARK_NURSE_AIDE', 'OBJ_EVENT_GFX_NURSE_FRLG', 4, 3, 'FACE_DOWN', S + 'DarkNurse',
+    'DARK')
+trig('OneIsland_Frlg', 'TO_CLEARING', [(23, 12), (23, 13)], S + 'ToClearing', 'DARK')
+DARKEND = 'FINALE == FINALE_DONE && !FlagGet(FLAG_PW_ALOLA_DARK_DONE)'
+for name, gfx, x, y in [('LUSAMINE', 'LUSAMINE', 12, 12), ('LILLIE', 'LILLIE', 11, 12), ('GLADION', 'GLADION', 13, 12),
+                        ('HAU', 'HAU', 14, 12)]:
+    obj('OneIsland_Frlg', f'ONE_ISLAND_DARKEND_{name}', GFX + gfx, x, y, 'FACE_DOWN', S + 'DarkEndTalk', DARKEND)
+
+
+# ------------------------------------------------------------------ Part 4: the Cosmog Egg
+EGGSCENE = 'EGG == EGG_CALLED'
+for script in ['MrPokemonHouse_EventScript_MrPokemon_Hns', 'NULL']:
+    patch('Route30_MrPokemonsHouse_Hns', script, f'!({EGGSCENE})')
+obj('Route30_MrPokemonsHouse_Hns', 'EGG_KUKUI', GFX + 'KUKUI', 6, 6, 'FACE_DOWN', S + 'EggTalk', EGGSCENE)
+obj('Route30_MrPokemonsHouse_Hns', 'EGG_MR_POKEMON', 'OBJ_EVENT_GFX_GENTLEMAN', 5, 4, 'FACE_DOWN', S + 'EggTalk', EGGSCENE)
+obj('Route30_MrPokemonsHouse_Hns', 'EGG_OAK', 'OBJ_EVENT_GFX_PROF_OAK', 8, 5, 'FACE_LEFT', S + 'EggTalk', EGGSCENE)
+trig('Route30_MrPokemonsHouse_Hns', 'EGG_SCENE', [(4, 7), (5, 7), (6, 7), (4, 8), (6, 8)], S + 'EggScene', EGGSCENE)
+obj('OneIsland_Harbor_Frlg', 'HARBOR_SAILOR', 'OBJ_EVENT_GFX_SAILOR_FRLG', 7, 4, 'FACE_DOWN', S + 'EggSailor',
+    f'{EGGSCENE} && !FlagGet(FLAG_SYS_POKENAV_GET)')
+
+
 # ------------------------------------------------------------------ output
 
 def load(m):
@@ -214,6 +252,19 @@ def main():
             'movement_range_x': 0, 'movement_range_y': 0,
             'trainer_type': 'TRAINER_TYPE_NORMAL' if o['sight'] else 'TRAINER_TYPE_NONE',
             'trainer_sight_or_berry_tree_id': str(o['sight']), 'script': o['script'], 'flag': flag})
+    for m, script, show in PATCHES:
+        j = maps.setdefault(m, None) or load(m)
+        maps[m] = j
+        for o in j['object_events']:
+            if o.get('script') == script:
+                orig = o.get('flag', '0')
+                if orig.startswith('FLAG_ALOLA_VIS_PATCH_'):
+                    orig = o.get('pw_alola_orig_flag', '0')
+                name = 'PATCH_' + re.sub(r'\W', '_', m).upper()[:24] + f'_{o["x"]}_{o["y"]}'
+                o['pw_alola_orig_flag'] = orig
+                o['flag'] = f'FLAG_ALOLA_VIS_{name}'
+                cond = show if orig in ('0', '') else f'!FlagGet({orig}) && ({show})'
+                vis.append((f'FLAG_ALOLA_VIS_{name}', f'!({cond})'))
     for name, show in EXTRA_VIS:
         vis.append((f'FLAG_ALOLA_VIS_{name}', f'!({show})'))
     for t in TRIGS:

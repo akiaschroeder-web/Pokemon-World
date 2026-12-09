@@ -27,7 +27,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MrPokemonHouse_EventScript_MrPokemon_Hns",
-      "flag": "FLAG_HIDE_MRPOKEMON"
+      "flag": "FLAG_ALOLA_VIS_PATCH_ROUTE30_MRPOKEMONSHOUSE__5_4",
+      "pw_alola_orig_flag": "FLAG_HIDE_MRPOKEMON"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
@@ -40,7 +41,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MrPokemonHouse_EventScript_MrPokemon_Hns",
-      "flag": "FLAG_DELIVERED_EGG"
+      "flag": "FLAG_ALOLA_VIS_PATCH_ROUTE30_MRPOKEMONSHOUSE__7_5",
+      "pw_alola_orig_flag": "FLAG_DELIVERED_EGG"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
@@ -53,7 +55,53 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_DELIVERED_EGG"
+      "flag": "FLAG_ALOLA_VIS_PATCH_ROUTE30_MRPOKEMONSHOUSE__8_5",
+      "pw_alola_orig_flag": "FLAG_DELIVERED_EGG"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_EGG_KUKUI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_KUKUI",
+      "x": 6,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_EggTalk",
+      "flag": "FLAG_ALOLA_VIS_EGG_KUKUI"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_EGG_MR_POKEMON",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_EggTalk",
+      "flag": "FLAG_ALOLA_VIS_EGG_MR_POKEMON"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_EGG_OAK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "x": 8,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_EggTalk",
+      "flag": "FLAG_ALOLA_VIS_EGG_OAK"
     }
   ],
   "warp_events": [
@@ -65,7 +113,53 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_EGG_SCENE",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_EggScene"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 7,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_EGG_SCENE",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_EggScene"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_EGG_SCENE",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_EggScene"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 8,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_EGG_SCENE",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_EggScene"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_EGG_SCENE",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_EggScene"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
