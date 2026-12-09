@@ -73,6 +73,11 @@ fs.mkdirSync(out, { recursive: true });
     if (turbo) { await page.evaluate(([k, f]) => Module.pwHoldKeys(Module.pwKeyBits[k], f), [key, frames]); await waitFrames(frames); }
     else { await page.keyboard.down(key); await waitFrames(frames); await page.keyboard.up(key); }
   };
+  // env LOADSAVE=file.sav: start with that save stored (as the page's Import save would)
+  if (process.env.LOADSAVE) {
+    const b64 = fs.readFileSync(process.env.LOADSAVE).toString('base64');
+    await page.addInitScript((x) => { try { localStorage.setItem('pokemon-world-save-v1', x); } catch (e) {} }, b64);
+  }
   await page.goto(url);
 
   const timeout = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));
