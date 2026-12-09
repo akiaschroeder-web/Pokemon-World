@@ -2371,7 +2371,16 @@
     "SixIsland_PokemonCenter_2F_Frlg",
     "SixIsland_Harbor_Frlg",
     "SixIsland_House_Frlg",
-    "SixIsland_Mart_Frlg"
+    "SixIsland_Mart_Frlg",
+    "PwAlola_UltraDeepSea",
+    "PwAlola_UltraJungle",
+    "PwAlola_UltraDesert",
+    "PwAlola_UltraPlant",
+    "PwAlola_UltraCrater",
+    "PwAlola_UltraForest",
+    "PwAlola_UltraRuin",
+    "PwAlola_UltraStoneWalls",
+    "PwAlola_UltraStage"
   ],
   "gMapGroup_IndoorThreeIslandRoute_Frlg": [
     "ThreeIsland_Harbor_Frlg"

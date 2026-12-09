@@ -41,9 +41,9 @@ Swsh_EventScript_89E89E0::
 	waitmovement 0
 	applymovement 1, Swsh_Movement_89E8A0D
 	waitmovement 0
-	playmoncry SPECIES_LUNALA, 0
+	playmoncry SPECIES_CERULEDGE, 0
 	waitmoncry
-	setwildbattle SPECIES_LUNALA, 70, ITEM_NONE
+	setwildbattle SPECIES_CERULEDGE, 70, ITEM_NONE
 	dowildbattle
 	fadescreen 1
 	removeobject 1
@@ -56,9 +56,9 @@ Swsh_EventScript_89E8A20::
 	waitmovement 0
 	applymovement 3, Swsh_Movement_89E8A4D
 	waitmovement 0
-	playmoncry SPECIES_SOLGALEO, 0
+	playmoncry SPECIES_ARMAROUGE, 0
 	waitmoncry
-	setwildbattle SPECIES_SOLGALEO, 70, ITEM_NONE
+	setwildbattle SPECIES_ARMAROUGE, 70, ITEM_NONE
 	dowildbattle
 	fadescreen 1
 	removeobject 3
@@ -67,9 +67,9 @@ Swsh_EventScript_89E8A20::
 	end
 
 Swsh_EventScript_89E8A60::
-	playmoncry SPECIES_NECROZMA, 0
+	playmoncry SPECIES_GLIMMORA, 0
 	waitmoncry
-	setwildbattle SPECIES_NECROZMA, 70, ITEM_NONE
+	setwildbattle SPECIES_GLIMMORA, 70, ITEM_NONE
 	dowildbattle
 	fadescreen 1
 	setflag FLAG_SWSH_10AD

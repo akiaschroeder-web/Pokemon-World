@@ -246,6 +246,96 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Alola_EventScript_Hau2Talk",
       "flag": "FLAG_ALOLA_VIS_THREE_ISLAND_HAU"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_REVEAL_LUSAMINE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_LUSAMINE",
+      "x": 12,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_RevealTalk",
+      "flag": "FLAG_ALOLA_VIS_REVEAL_LUSAMINE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_REVEAL_LILLIE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_LILLIE",
+      "x": 11,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_RevealTalk",
+      "flag": "FLAG_ALOLA_VIS_REVEAL_LILLIE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_REVEAL_GLADION",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_GLADION",
+      "x": 13,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_RevealTalk",
+      "flag": "FLAG_ALOLA_VIS_REVEAL_GLADION"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_REVEAL_AETHER_M",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_AETHER_M",
+      "x": 9,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_RevealTalk",
+      "flag": "FLAG_ALOLA_VIS_REVEAL_AETHER_M"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_REVEAL_AETHER_F",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_AETHER_F",
+      "x": 15,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_RevealTalk",
+      "flag": "FLAG_ALOLA_VIS_REVEAL_AETHER_F"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_REVEAL_HAU",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_HAU",
+      "x": 11,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_ALOLA_VIS_REVEAL_HAU"
     }
   ],
   "warp_events": [
@@ -416,6 +506,78 @@
       "var": "FLAG_ALOLA_TRIG_HAU_2",
       "var_value": "1",
       "script": "PW_Alola_EventScript_Hau2"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 31,
+      "elevation": 0,
+      "var": "FLAG_ALOLA_TRIG_REVEAL",
+      "var_value": "1",
+      "script": "PW_Alola_EventScript_Reveal"
     }
   ],
   "bg_events": [

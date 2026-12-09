@@ -31027,6 +31027,105 @@
       "border_filepath": "data/layouts/Postwick_175_Swsh/border.bin",
       "blockdata_filepath": "data/layouts/Postwick_175_Swsh/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_DEEP_SEA",
+      "name": "PwAlola_UltraDeepSea_Layout",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/PwAlola_UltraDeepSea/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraDeepSea/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_JUNGLE",
+      "name": "PwAlola_UltraJungle_Layout",
+      "width": 34,
+      "height": 22,
+      "primary_tileset": "gTileset_Johto_South_Hns",
+      "secondary_tileset": "gTileset_IlexForest_Hns",
+      "border_filepath": "data/layouts/PwAlola_UltraJungle/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraJungle/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_DESERT",
+      "name": "PwAlola_UltraDesert_Layout",
+      "width": 26,
+      "height": 23,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/PwAlola_UltraDesert/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraDesert/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_PLANT",
+      "name": "PwAlola_UltraPlant_Layout",
+      "width": 18,
+      "height": 14,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom_Hns",
+      "border_filepath": "data/layouts/PwAlola_UltraPlant/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraPlant/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_CRATER",
+      "name": "PwAlola_UltraCrater_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/PwAlola_UltraCrater/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraCrater/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_FOREST",
+      "name": "PwAlola_UltraForest_Layout",
+      "width": 40,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/PwAlola_UltraForest/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraForest/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_RUIN",
+      "name": "PwAlola_UltraRuin_Layout",
+      "width": 27,
+      "height": 25,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_BurnedTower_Hns",
+      "border_filepath": "data/layouts/PwAlola_UltraRuin/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraRuin/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_STONE_WALLS",
+      "name": "PwAlola_UltraStoneWalls_Layout",
+      "width": 20,
+      "height": 17,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlphWriting_Hns",
+      "border_filepath": "data/layouts/PwAlola_UltraStoneWalls/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraStoneWalls/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ULTRA_STAGE",
+      "name": "PwAlola_UltraStage_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Contest",
+      "border_filepath": "data/layouts/PwAlola_UltraStage/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_UltraStage/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

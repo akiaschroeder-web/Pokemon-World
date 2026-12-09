@@ -78,9 +78,9 @@ Swsh_EventScript_899817C::
 	return
 
 Swsh_EventScript_89981C0::
-	playmoncry SPECIES_TAPU_KOKO, 0
+	playmoncry SPECIES_PAWMOT, 0
 	waitmoncry
-	setwildbattle SPECIES_TAPU_KOKO, 50, ITEM_NONE
+	setwildbattle SPECIES_PAWMOT, 50, ITEM_NONE
 	dowildbattle
 	fadescreen 1
 	removeobject VAR_LAST_TALKED
@@ -88,9 +88,9 @@ Swsh_EventScript_89981C0::
 	end
 
 Swsh_EventScript_8998200::
-	playmoncry SPECIES_TAPU_BULU, 0
+	playmoncry SPECIES_ARBOLIVA, 0
 	waitmoncry
-	setwildbattle SPECIES_TAPU_BULU, 50, ITEM_NONE
+	setwildbattle SPECIES_ARBOLIVA, 50, ITEM_NONE
 	dowildbattle
 	fadescreen 1
 	removeobject VAR_LAST_TALKED

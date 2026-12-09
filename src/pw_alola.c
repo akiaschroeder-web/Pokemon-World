@@ -14,7 +14,10 @@
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
+#include "field_camera.h"
 #include "field_screen_effect.h"
+#include "gpu_regs.h"
+#include "trig.h"
 #include "field_weather.h"
 #include "item.h"
 #include "load_save.h"
@@ -34,12 +37,15 @@
 #include "constants/items.h"
 #include "constants/map_groups.h"
 #include "constants/opponents.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/vars.h"
 
 extern const u8 PW_Alola_EventScript_GladionCall[];
 extern const u8 PW_Alola_EventScript_KukuiEggCall[];
+extern const u8 PW_Alola_EventScript_HoleClosed[];
+static s32 CurrentWorld(void);
 
 #define STATE      VarGet(VAR_PW_ALOLA)
 #define FINALE     VarGet(VAR_PW_ALOLA_FINALE)
@@ -72,6 +78,8 @@ static bool32 UNUSED AllHolesClosed(void)
     return (HOLES & ((1 << ALOLA_HOLE_COUNT) - 1)) == (1 << ALOLA_HOLE_COUNT) - 1;
 }
 
+static bool32 PW_AlolaIsDarkMap(void);
+static bool32 PW_AlolaIsArenaMap(void);
 #include "data/pw_alola_vis.h"
 
 bool8 PW_AlolaVisFlag(u16 id)
@@ -302,6 +310,14 @@ bool32 PW_AlolaOnStep(void)
 {
     u16 steps;
 
+    // back on the island after a world: the wormhole closes behind the player
+    if (VarGet(VAR_PW_ALOLA_HOLE) >= 100 && CurrentWorld() < 0)
+    {
+        VarSet(VAR_PW_ALOLA_HOLE, 0);
+        ScriptContext_SetupScript(PW_Alola_EventScript_HoleClosed);
+        return TRUE;
+    }
+
     if (FINALE == FINALE_NONE)
     {
         if (STATE >= ALOLA_CHAMPION && FlagGet(FLAG_PW_ALOLA_WORMHOLES_ENDING))
@@ -350,4 +366,163 @@ bool32 PW_AlolaCosmoemBecomes(u16 species)
     if (species == SPECIES_LUNALA)
         return GetTimeOfDay() == TIME_NIGHT;
     return GetTimeOfDay() != TIME_NIGHT;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Part 2: the Ultra Wormholes and the Ultra Space worlds behind them
+
+struct AlolaWorld
+{
+    u16 map;      // MAP_PW_ALOLA_ULTRA_*
+    u16 species;  // its Ultra Beast
+    u16 tint;     // the colour its tiles are blended towards
+};
+
+#include "data/pw_alola_worlds.h"
+
+static s32 CurrentWorld(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u32 i;
+
+    for (i = 0; i < ALOLA_HOLE_COUNT; i++)
+        if (sAlolaWorlds[i].map == map)
+            return i;
+    return -1;
+}
+
+// special: the wormhole VAR_PW_ALOLA_HOLE was entered through is closed (its Ultra Beast met); the
+// player's first steps back on the island say so (PW_AlolaOnStep)
+void PW_AlolaCloseHole(void)
+{
+    u16 hole = VarGet(VAR_PW_ALOLA_HOLE);
+
+    if (hole < ALOLA_HOLE_COUNT)
+    {
+        VarSet(VAR_PW_ALOLA_HOLES, HOLES | (1 << hole));
+        VarSet(VAR_PW_ALOLA_HOLE, 100 + hole);
+    }
+}
+
+// specialvar: the species of the Ultra Beast in the world the player is in
+u16 PW_AlolaWorldBeast(void)
+{
+    s32 w = CurrentWorld();
+    return w < 0 ? SPECIES_NONE : sAlolaWorlds[w].species;
+}
+
+// specialvar: the wormhole the player went through (0-8)
+u16 PW_AlolaHoleIndex(void)
+{
+    return VarGet(VAR_PW_ALOLA_HOLE) % 100;
+}
+
+// specialvar (One Island's transition): 1 when the wormholes' ending is due there
+u16 PW_AlolaOneIslandScene(void)
+{
+    if (FlagGet(FLAG_PW_ALOLA_REVEAL) && AllHolesClosed() && !FlagGet(FLAG_PW_ALOLA_WORMHOLES_ENDING) && !DARK)
+        return 1;
+    return 0;
+}
+
+// specialvar: all nine wormholes are closed
+bool8 PW_AlolaAllHolesClosed(void)
+{
+    return AllHolesClosed();
+}
+
+static void BlendTowards(u16 *pal, u32 count, u16 color, u32 amount)
+{
+    u32 i, r, g, b;
+    u32 tr = GET_R(color), tg = GET_G(color), tb = GET_B(color);
+
+    for (i = 0; i < count; i++)
+    {
+        r = GET_R(pal[i]);
+        g = GET_G(pal[i]);
+        b = GET_B(pal[i]);
+        r = (r * (16 - amount) + tr * amount) / 16;
+        g = (g * (16 - amount) + tg * amount) / 16;
+        b = (b * (16 - amount) + tb * amount) / 16;
+        pal[i] = RGB2(r, g, b);
+    }
+}
+
+// src/fieldmap.c, after a map's tileset palettes are loaded: the Ultra Space worlds are tinted (and,
+// in Part 3, One Island in darkness)
+void PW_AlolaTintMapPalettes(void)
+{
+    s32 w = CurrentWorld();
+    u16 color;
+    u32 amount;
+
+    if (w >= 0)
+    {
+        color = sAlolaWorlds[w].tint;
+        amount = 6;
+    }
+    else if (PW_AlolaIsDarkMap())
+    {
+        color = RGB(1, 1, 6);
+        amount = 10;
+    }
+    else
+    {
+        return;
+    }
+    BlendTowards(gPlttBufferUnfaded, BG_PLTT_SIZE / 2 - 3 * 16, color, amount);
+    CpuCopy16(gPlttBufferUnfaded, gPlttBufferFaded, BG_PLTT_SIZE - 3 * 16 * 2);
+}
+
+// The ripple: in a world, each scanline's background is shifted a little side to side
+// (src/overworld.c VBlankCB_Field; the H-blank callback runs between lines)
+static EWRAM_DATA u16 sWaveBaseX = 0;
+static EWRAM_DATA u16 sWavePhase = 0;
+
+static void PW_AlolaWaveHBlank(void)
+{
+    u16 line = REG_VCOUNT + 1;
+    s16 off = gSineTable[(line * 6 + sWavePhase) & 0xFF] / 128;   // +/- 2 pixels
+    u16 x = sWaveBaseX + off;
+
+    if (line >= DISPLAY_HEIGHT)
+        return;
+    REG_BG1HOFS = x;
+    REG_BG2HOFS = x;
+    REG_BG3HOFS = x;
+}
+
+void PW_AlolaWaveVBlank(void)
+{
+    s16 x, y;
+
+    if (CurrentWorld() >= 0 || PW_AlolaIsArenaMap())
+    {
+        GetCameraOffsetWithPan(&x, &y);
+        sWaveBaseX = x;
+        sWavePhase += 2;
+        if (gMain.hblankCallback != PW_AlolaWaveHBlank)
+        {
+            SetHBlankCallback(PW_AlolaWaveHBlank);
+            EnableInterrupts(INTR_FLAG_HBLANK);
+        }
+    }
+    else if (gMain.hblankCallback == PW_AlolaWaveHBlank)
+    {
+        SetHBlankCallback(NULL);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Part 3: Darkness over One Island
+
+static bool32 PW_AlolaIsDarkMap(void)
+{
+    return DARK && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ONE_ISLAND)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ONE_ISLAND);
+}
+
+static bool32 PW_AlolaIsArenaMap(void)
+{
+    return FALSE;
 }

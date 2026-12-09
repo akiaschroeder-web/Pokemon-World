@@ -183,6 +183,36 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "SixIsland_PatternBush_EventScript_Layton",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_WORMHOLE_PHEROMOSA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Wormhole2",
+      "flag": "FLAG_ALOLA_VIS_WORMHOLE_PHEROMOSA"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_PATTERN_BUSH_GLADION",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_GLADION",
+      "x": 4,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Gladion",
+      "flag": "FLAG_ALOLA_VIS_PATTERN_BUSH_GLADION"
     }
   ],
   "warp_events": [
@@ -229,10 +259,6 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": []
 }

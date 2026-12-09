@@ -969,6 +969,402 @@ PW_Alola_EventScript_Movement_HauOutOfElevator:
 	face_left
 	step_end
 
+@ Lusamine's reveal on Three Island (after Mallow's Trial)
+PW_Alola_EventScript_Reveal::
+	lockall
+	special PW_AlolaBufferStrings
+	playbgm MUS_STREAM_ALOLA_VS_LUSAMINE, FALSE
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+PW_Alola_EventScript_RevealTalk::
+	lockall
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaReveal_1, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_2, MSGBOX_DEFAULT
+	closemessage
+	addobject LOCALID_PW_ALOLA_REVEAL_HAU
+	playse SE_EXIT
+	applymovement LOCALID_PW_ALOLA_REVEAL_HAU, PW_Alola_EventScript_Movement_HauRunsUp2
+	waitmovement 0
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaReveal_3, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_4, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_5, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_6, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PW_ALOLA_REVEAL
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_ALOLA_REVEAL_LUSAMINE
+	removeobject LOCALID_PW_ALOLA_REVEAL_LILLIE
+	removeobject LOCALID_PW_ALOLA_REVEAL_GLADION
+	removeobject LOCALID_PW_ALOLA_REVEAL_AETHER_M
+	removeobject LOCALID_PW_ALOLA_REVEAL_AETHER_F
+	removeobject LOCALID_PW_ALOLA_REVEAL_HAU
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+PW_Alola_EventScript_Movement_HauRunsUp2:
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+@ an Ultra Wormhole on an island (VAR_PW_ALOLA_HOLE: which one, to come back through)
+PW_Alola_EventScript_WormholeAsk:
+	msgbox PW_Text_AlolaWormhole_Ask, MSGBOX_YESNO
+	return
+
+PW_Alola_EventScript_Wormhole0::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 0
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_DEEP_SEA, 4, 9
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole1::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 1
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_JUNGLE, 5, 5
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole2::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 2
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_DESERT, 3, 9
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole3::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 3
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_PLANT, 3, 12
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole4::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 4
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_CRATER, 16, 16
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole5::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 5
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_FOREST, 14, 14
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole6::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 6
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_RUIN, 12, 19
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole7::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 7
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_STONE_WALLS, 10, 14
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_Wormhole8::
+	lock
+	special PW_AlolaBufferStrings
+	call PW_Alola_EventScript_WormholeAsk
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, 8
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_ULTRA_STAGE, 7, 9
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_WormholeNo:
+	release
+	end
+
+@ inside a world: the line on arrival, the Ultra Beast, and the way back
+PW_Alola_EventScript_WorldArrive:
+	setvar VAR_TEMP_0, 1
+	special PW_AlolaBufferStrings
+	switch VAR_PW_ALOLA_HOLE
+	case 0, PW_Alola_EventScript_WorldArrive0
+	case 1, PW_Alola_EventScript_WorldArrive1
+	case 2, PW_Alola_EventScript_WorldArrive2
+	case 3, PW_Alola_EventScript_WorldArrive3
+	case 4, PW_Alola_EventScript_WorldArrive4
+	case 5, PW_Alola_EventScript_WorldArrive5
+	case 6, PW_Alola_EventScript_WorldArrive6
+	case 7, PW_Alola_EventScript_WorldArrive7
+	case 8, PW_Alola_EventScript_WorldArrive8
+	end
+PW_Alola_EventScript_WorldArrive0:
+	msgbox PW_Text_AlolaWorld_Nihilego, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive1:
+	msgbox PW_Text_AlolaWorld_Buzzwole, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive2:
+	msgbox PW_Text_AlolaWorld_Pheromosa, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive3:
+	msgbox PW_Text_AlolaWorld_Xurkitree, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive4:
+	msgbox PW_Text_AlolaWorld_Celesteela, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive5:
+	msgbox PW_Text_AlolaWorld_Kartana, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive6:
+	msgbox PW_Text_AlolaWorld_Guzzlord, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive7:
+	msgbox PW_Text_AlolaWorld_Stakataka, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_WorldArrive8:
+	msgbox PW_Text_AlolaWorld_Blacephalon, MSGBOX_SIGN
+	end
+
+PW_Alola_EventScript_UltraBeast::
+	lock
+	faceplayer
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaWormhole_Beast, MSGBOX_DEFAULT
+	specialvar VAR_0x8004, PW_AlolaWorldBeast
+	playmoncry VAR_0x8004, CRY_MODE_ENCOUNTER
+	waitmoncry
+	closemessage
+	setwildbattle VAR_0x8004, 70
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, PW_Alola_EventScript_UltraBeastStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PW_Alola_EventScript_UltraBeastStays
+	msgbox PW_Text_AlolaWormhole_Calm, MSGBOX_DEFAULT
+	closemessage
+	special PW_AlolaCloseHole
+	goto PW_Alola_EventScript_UltraBack
+PW_Alola_EventScript_UltraBeastStays:
+	release
+	end
+
+PW_Alola_EventScript_UltraReturn::
+	lock
+	msgbox PW_Alola_Text_GoBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_UltraBeastStays
+PW_Alola_EventScript_UltraBack:
+	playse SE_WARP_OUT
+	specialvar VAR_RESULT, PW_AlolaHoleIndex
+	switch VAR_RESULT
+	case 0, PW_Alola_EventScript_UltraBack0
+	case 1, PW_Alola_EventScript_UltraBack1
+	case 2, PW_Alola_EventScript_UltraBack2
+	case 3, PW_Alola_EventScript_UltraBack3
+	case 4, PW_Alola_EventScript_UltraBack4
+	case 5, PW_Alola_EventScript_UltraBack5
+	case 6, PW_Alola_EventScript_UltraBack6
+	case 7, PW_Alola_EventScript_UltraBack7
+	case 8, PW_Alola_EventScript_UltraBack8
+	release
+	end
+PW_Alola_EventScript_UltraBack0:
+	warp MAP_SIX_ISLAND_ALTERING_CAVE, 7, 3
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack1:
+	warp MAP_FIVE_ISLAND_MEADOW, 3, 9
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack2:
+	warp MAP_SIX_ISLAND_PATTERN_BUSH, 4, 7
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack3:
+	warp MAP_THREE_ISLAND_BERRY_FOREST, 4, 25
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack4:
+	warp MAP_SEVEN_ISLAND_SEVAULT_CANYON, 3, 40
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack5:
+	warp MAP_TWO_ISLAND_CAPE_BRINK, 7, 14
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack6:
+	warp MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F, 17, 3
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack7:
+	warp MAP_SEVEN_ISLAND_TANOBY_RUINS, 119, 4
+	waitstate
+	release
+	end
+PW_Alola_EventScript_UltraBack8:
+	warp MAP_MT_EMBER_EXTERIOR, 39, 12
+	waitstate
+	release
+	end
+
+PW_Alola_EventScript_HoleClosed::
+	lockall
+	msgbox PW_Text_AlolaWormhole_Closed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Alola_Text_GoBack:
+	.string "The way back is still open.\n"
+	.string "Step back through the wormhole?$"
+
+PwAlola_UltraDeepSea_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraJungle_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraDesert_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraPlant_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraCrater_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraForest_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraRuin_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraStoneWalls_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PwAlola_UltraStage_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_WorldOnFrame
+	.byte 0
+
+PW_Alola_EventScript_WorldOnFrame:
+	map_script_2 VAR_TEMP_0, 0, PW_Alola_EventScript_WorldArrive
+	.2byte 0
+
+@ Gladion at Pattern Bush
+PW_Alola_EventScript_Gladion::
+	lock
+	faceplayer
+	special PW_AlolaBufferStrings
+	goto_if_defeated TRAINER_PW_ALOLA_GLADION, PW_Alola_EventScript_GladionGift
+	playbgm MUS_STREAM_ALOLA_VS_GLADION, FALSE
+	msgbox PW_Text_AlolaGladion_Before, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaGladion_Intro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_PW_ALOLA_GLADION, PW_Text_AlolaGladion_Defeat
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaGladion_After, MSGBOX_DEFAULT
+PW_Alola_EventScript_GladionGift:
+	msgbox PW_Text_AlolaGladion_Gift, MSGBOX_DEFAULT
+	givemon SPECIES_TYPE_NULL, 60
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, PW_Alola_EventScript_GladionNoRoom
+	setflag FLAG_PW_ALOLA_GLADION_GIFT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_ALOLA_PATTERN_BUSH_GLADION
+	fadescreen FADE_FROM_BLACK
+	fadedefaultbgm
+	release
+	end
+PW_Alola_EventScript_GladionNoRoom:
+	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT
+	fadedefaultbgm
+	release
+	end
+
+@ One Island after the last wormhole (OneIsland_OnTransition -> VAR_TEMP_1 = 1)
+PW_Alola_EventScript_OneIslandTransition::
+	specialvar VAR_TEMP_1, PW_AlolaOneIslandScene
+	return
+
+PW_Alola_EventScript_WormholesDone::
+PW_Alola_EventScript_WormholesDoneTalk::
+	lockall
+	special PW_AlolaBufferStrings
+	setvar VAR_TEMP_1, 0
+	playbgm MUS_STREAM_ALOLA_LILLIE, FALSE
+	msgbox PW_Text_AlolaWormholesDone_1, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaWormholesDone_2, MSGBOX_DEFAULT
+	givemon SPECIES_POIPOLE, 40
+	giveitem ITEM_PSYCHIUM_Z
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaWormholesDone_3, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PW_ALOLA_WORMHOLES_ENDING
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_ALOLA_ONE_ISLAND_END_LUSAMINE
+	removeobject LOCALID_PW_ALOLA_ONE_ISLAND_END_LILLIE
+	removeobject LOCALID_PW_ALOLA_ONE_ISLAND_END_GLADION
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
 @ Part 3 and 4's calls (src/pw_alola.c PW_AlolaOnStep): placeholders until those parts are built
 PW_Alola_EventScript_GladionCall::
 	end

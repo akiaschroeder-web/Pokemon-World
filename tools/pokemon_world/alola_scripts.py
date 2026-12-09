@@ -541,6 +541,215 @@ emit(f'''
 	step_end
 ''')
 
+# ---------------------------------------------------------------- Part 2: the Ultra Wormholes
+import importlib.util as _u
+_spec = _u.spec_from_file_location('alola_maps', os.path.join(os.path.dirname(__file__), 'alola_maps.py'))
+_maps = _u.module_from_spec(_spec)
+_spec.loader.exec_module(_maps)
+WORLDS = _maps.WORLDS
+
+
+def _snake(n):
+    return _maps.snake(n)
+
+
+def _map_id(name):
+    import json
+    return json.load(open(os.path.join(ROOT, 'data/maps', name, 'map.json')))['id']
+
+
+emit(f"""
+@ Lusamine's reveal on Three Island (after Mallow's Trial)
+{P}Reveal::
+	lockall
+	special PW_AlolaBufferStrings
+	playbgm MUS_STREAM_ALOLA_VS_LUSAMINE, FALSE
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+{P}RevealTalk::
+	lockall
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaReveal_1, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_2, MSGBOX_DEFAULT
+	closemessage
+	addobject {L}REVEAL_HAU
+	playse SE_EXIT
+	applymovement {L}REVEAL_HAU, {P}Movement_HauRunsUp2
+	waitmovement 0
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaReveal_3, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_4, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_5, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaReveal_6, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PW_ALOLA_REVEAL
+	fadescreen FADE_TO_BLACK
+	removeobject {L}REVEAL_LUSAMINE
+	removeobject {L}REVEAL_LILLIE
+	removeobject {L}REVEAL_GLADION
+	removeobject {L}REVEAL_AETHER_M
+	removeobject {L}REVEAL_AETHER_F
+	removeobject {L}REVEAL_HAU
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+{P}Movement_HauRunsUp2:
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+@ an Ultra Wormhole on an island (VAR_PW_ALOLA_HOLE: which one, to come back through)
+{P}WormholeAsk:
+	msgbox PW_Text_AlolaWormhole_Ask, MSGBOX_YESNO
+	return
+""")
+for i, w in enumerate(WORLDS):
+    name, arr = w[0], w[3]
+    emit(f"""
+{P}Wormhole{i}::
+	lock
+	special PW_AlolaBufferStrings
+	call {P}WormholeAsk
+	goto_if_eq VAR_RESULT, NO, {P}WormholeNo
+	setvar VAR_PW_ALOLA_HOLE, {i}
+	playse SE_WARP_IN
+	warp MAP_PW_ALOLA_{_snake(name)}, {arr[0]}, {arr[1]}
+	waitstate
+	release
+	end
+""")
+emit(f"""
+{P}WormholeNo:
+	release
+	end
+
+@ inside a world: the line on arrival, the Ultra Beast, and the way back
+{P}WorldArrive:
+	setvar VAR_TEMP_0, 1
+	special PW_AlolaBufferStrings
+	switch VAR_PW_ALOLA_HOLE
+""" + ''.join(f"\tcase {i}, {P}WorldArrive{i}\n" for i in range(len(WORLDS))) + "\tend\n" + ''.join(f"""{P}WorldArrive{i}:
+	msgbox PW_Text_AlolaWorld_{w[6].capitalize()}, MSGBOX_SIGN
+	end
+""" for i, w in enumerate(WORLDS)) + f"""
+{P}UltraBeast::
+	lock
+	faceplayer
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaWormhole_Beast, MSGBOX_DEFAULT
+	specialvar VAR_0x8004, PW_AlolaWorldBeast
+	playmoncry VAR_0x8004, CRY_MODE_ENCOUNTER
+	waitmoncry
+	closemessage
+	setwildbattle VAR_0x8004, 70
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, {P}UltraBeastStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, {P}UltraBeastStays
+	msgbox PW_Text_AlolaWormhole_Calm, MSGBOX_DEFAULT
+	closemessage
+	special PW_AlolaCloseHole
+	goto {P}UltraBack
+{P}UltraBeastStays:
+	release
+	end
+
+{P}UltraReturn::
+	lock
+	msgbox PW_Alola_Text_GoBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, {P}UltraBeastStays
+{P}UltraBack:
+	playse SE_WARP_OUT
+	specialvar VAR_RESULT, PW_AlolaHoleIndex
+	switch VAR_RESULT
+""" + ''.join(f"\tcase {i}, {P}UltraBack{i}\n" for i in range(len(WORLDS))) + "\trelease\n\tend\n" + ''.join(f"""{P}UltraBack{i}:
+	warp {_map_id(w[10][0])}, {w[10][3]}, {w[10][4]}
+	waitstate
+	release
+	end
+""" for i, w in enumerate(WORLDS)) + f"""
+{P}HoleClosed::
+	lockall
+	msgbox PW_Text_AlolaWormhole_Closed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Alola_Text_GoBack:
+	.string "The way back is still open.\\n"
+	.string "Step back through the wormhole?$"
+""")
+for i, w in enumerate(WORLDS):
+    emit(f"""
+PwAlola_{w[0]}_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, {P}WorldOnFrame
+	.byte 0
+""")
+emit(f"""
+{P}WorldOnFrame:
+	map_script_2 VAR_TEMP_0, 0, {P}WorldArrive
+	.2byte 0
+
+@ Gladion at Pattern Bush
+{P}Gladion::
+	lock
+	faceplayer
+	special PW_AlolaBufferStrings
+	goto_if_defeated TRAINER_PW_ALOLA_GLADION, {P}GladionGift
+	playbgm MUS_STREAM_ALOLA_VS_GLADION, FALSE
+	msgbox PW_Text_AlolaGladion_Before, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaGladion_Intro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_PW_ALOLA_GLADION, PW_Text_AlolaGladion_Defeat
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaGladion_After, MSGBOX_DEFAULT
+{P}GladionGift:
+	msgbox PW_Text_AlolaGladion_Gift, MSGBOX_DEFAULT
+	givemon SPECIES_TYPE_NULL, 60
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, {P}GladionNoRoom
+	setflag FLAG_PW_ALOLA_GLADION_GIFT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject {L}PATTERN_BUSH_GLADION
+	fadescreen FADE_FROM_BLACK
+	fadedefaultbgm
+	release
+	end
+{P}GladionNoRoom:
+	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT
+	fadedefaultbgm
+	release
+	end
+
+@ One Island after the last wormhole (OneIsland_OnTransition -> VAR_TEMP_1 = 1)
+{P}OneIslandTransition::
+	specialvar VAR_TEMP_1, PW_AlolaOneIslandScene
+	return
+
+{P}WormholesDone::
+{P}WormholesDoneTalk::
+	lockall
+	special PW_AlolaBufferStrings
+	setvar VAR_TEMP_1, 0
+	playbgm MUS_STREAM_ALOLA_LILLIE, FALSE
+	msgbox PW_Text_AlolaWormholesDone_1, MSGBOX_DEFAULT
+	msgbox PW_Text_AlolaWormholesDone_2, MSGBOX_DEFAULT
+	givemon SPECIES_POIPOLE, 40
+	giveitem ITEM_PSYCHIUM_Z
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaWormholesDone_3, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PW_ALOLA_WORMHOLES_ENDING
+	fadescreen FADE_TO_BLACK
+	removeobject {L}ONE_ISLAND_END_LUSAMINE
+	removeobject {L}ONE_ISLAND_END_LILLIE
+	removeobject {L}ONE_ISLAND_END_GLADION
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+""")
+
 # ---------------------------------------------------------------- Parts 2-4 (filled in as they're built)
 emit(f'''
 @ Part 3 and 4's calls (src/pw_alola.c PW_AlolaOnStep): placeholders until those parts are built

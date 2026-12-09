@@ -45,8 +45,8 @@ Scene("Lusamine's reveal", "Three Island, 13,21", [
       ("LILLIE", "Brother! ...He means good luck."),
       ("HAU", "And I'll be cheering! From very far away! Those things sound scary!")),
     T("AlolaReveal_6",
-      ("LUSAMINE", "Our scanner is linked to your Town Map now. It will mark every wormhole we find."),
-      (None, "The Town Map now shows the nine wormholes!"),
+      ("LUSAMINE", "Our scanners have found them all. Cape Brink, Berry Forest, Mt. Ember and Icefall Cave."),
+      ("LUSAMINE", "Five Isle Meadow, Pattern Bush, Altering Cave, Sevault Canyon and the Tanoby Ruins."),
       ("LUSAMINE", "Be careful. Ultra Space is beautiful, but it is not kind to those who do not belong there.")),
 ]),
 

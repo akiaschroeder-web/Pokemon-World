@@ -351,6 +351,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Alola_EventScript_ItemDragonium",
       "flag": "FLAG_PW_ALOLA_ITEM_DRAGONIUM"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_WORMHOLE_CELESTEELA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE",
+      "x": 3,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_Wormhole4",
+      "flag": "FLAG_ALOLA_VIS_WORMHOLE_CELESTEELA"
     }
   ],
   "warp_events": [

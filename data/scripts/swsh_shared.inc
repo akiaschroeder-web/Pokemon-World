@@ -9400,13 +9400,13 @@ Swsh_EventScript_8280315::
 	loadword 0, Swsh_Text_82E3900
 	callstd 2
 	playfanfare MUS_DUMMY
-	showmonpic SPECIES_POIPOLE, 1, 4
+	showmonpic SPECIES_CLODSIRE, 1, 4
 	message Swsh_Text_82802A0
 	waitfanfare
 	hidemonpic
 	setflag FLAG_SWSH_0928
 	setflag FLAG_SWSH_0913
-	givemon SPECIES_POIPOLE, 35, ITEM_NONE
+	givemon SPECIES_CLODSIRE, 35, ITEM_NONE
 	clearflag FLAG_SWSH_0913
 	clearflag FLAG_SWSH_0928
 	loadword 0, Swsh_Text_824C740
@@ -11519,7 +11519,7 @@ Swsh_EventScript_881C403::
 
 Swsh_EventScript_881C42F::
 	special Swsh_StartRaidBattle
-	setwildbattle SPECIES_TAPU_KOKO, 70, ITEM_NONE
+	setwildbattle SPECIES_PAWMOT, 70, ITEM_NONE
 	dowildbattle
 	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 10
@@ -11533,7 +11533,7 @@ Swsh_EventScript_881C42F::
 
 Swsh_EventScript_881C45B::
 	special Swsh_StartRaidBattle
-	setwildbattle SPECIES_SOLGALEO, 70, ITEM_NONE
+	setwildbattle SPECIES_ARMAROUGE, 70, ITEM_NONE
 	dowildbattle
 	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 10
@@ -11547,7 +11547,7 @@ Swsh_EventScript_881C45B::
 
 Swsh_EventScript_881C487::
 	special Swsh_StartRaidBattle
-	setwildbattle SPECIES_LUNALA, 70, ITEM_NONE
+	setwildbattle SPECIES_CERULEDGE, 70, ITEM_NONE
 	dowildbattle
 	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 10
@@ -11561,7 +11561,7 @@ Swsh_EventScript_881C487::
 
 Swsh_EventScript_881C63C::
 	special Swsh_StartRaidBattle
-	setwildbattle SPECIES_NECROZMA, 70, ITEM_NONE
+	setwildbattle SPECIES_GLIMMORA, 70, ITEM_NONE
 	dowildbattle
 	setorcopyvar VAR_0x8000, ITEM_NUGGET
 	setorcopyvar VAR_0x8001, 10
@@ -16670,9 +16670,9 @@ Swsh_EventScript_88EB440::
 Swsh_EventScript_88EB4C9::
 	lock
 	faceplayer
-	playmoncry SPECIES_NIHILEGO, 0
+	playmoncry SPECIES_GHOLDENGO, 0
 	delay 20
-	setwildbattle SPECIES_NIHILEGO, 80, ITEM_NONE
+	setwildbattle SPECIES_GHOLDENGO, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16681,9 +16681,9 @@ Swsh_EventScript_88EB4C9::
 Swsh_EventScript_88EB4E0::
 	lock
 	faceplayer
-	playmoncry SPECIES_BUZZWOLE, 0
+	playmoncry SPECIES_ANNIHILAPE, 0
 	delay 20
-	setwildbattle SPECIES_BUZZWOLE, 80, ITEM_NONE
+	setwildbattle SPECIES_ANNIHILAPE, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16692,9 +16692,9 @@ Swsh_EventScript_88EB4E0::
 Swsh_EventScript_88EB4F7::
 	lock
 	faceplayer
-	playmoncry SPECIES_PHEROMOSA, 0
+	playmoncry SPECIES_LOKIX, 0
 	delay 20
-	setwildbattle SPECIES_PHEROMOSA, 80, ITEM_NONE
+	setwildbattle SPECIES_LOKIX, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16703,9 +16703,9 @@ Swsh_EventScript_88EB4F7::
 Swsh_EventScript_88EB50E::
 	lock
 	faceplayer
-	playmoncry SPECIES_XURKITREE, 0
+	playmoncry SPECIES_KILOWATTREL, 0
 	delay 20
-	setwildbattle SPECIES_XURKITREE, 80, ITEM_NONE
+	setwildbattle SPECIES_KILOWATTREL, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16714,9 +16714,9 @@ Swsh_EventScript_88EB50E::
 Swsh_EventScript_88EB525::
 	lock
 	faceplayer
-	playmoncry SPECIES_CELESTEELA, 0
+	playmoncry SPECIES_REVAVROOM, 0
 	delay 20
-	setwildbattle SPECIES_CELESTEELA, 80, ITEM_NONE
+	setwildbattle SPECIES_REVAVROOM, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16725,9 +16725,9 @@ Swsh_EventScript_88EB525::
 Swsh_EventScript_88EB53C::
 	lock
 	faceplayer
-	playmoncry SPECIES_KARTANA, 0
+	playmoncry SPECIES_KINGAMBIT, 0
 	delay 20
-	setwildbattle SPECIES_KARTANA, 80, ITEM_NONE
+	setwildbattle SPECIES_KINGAMBIT, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16736,9 +16736,9 @@ Swsh_EventScript_88EB53C::
 Swsh_EventScript_88EB553::
 	lock
 	faceplayer
-	playmoncry SPECIES_GUZZLORD, 0
+	playmoncry SPECIES_BAXCALIBUR, 0
 	delay 20
-	setwildbattle SPECIES_GUZZLORD, 80, ITEM_NONE
+	setwildbattle SPECIES_BAXCALIBUR, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16747,9 +16747,9 @@ Swsh_EventScript_88EB553::
 Swsh_EventScript_88EB56A::
 	lock
 	faceplayer
-	playmoncry SPECIES_POIPOLE, 0
+	playmoncry SPECIES_CLODSIRE, 0
 	delay 20
-	setwildbattle SPECIES_POIPOLE, 80, ITEM_NONE
+	setwildbattle SPECIES_CLODSIRE, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16758,9 +16758,9 @@ Swsh_EventScript_88EB56A::
 Swsh_EventScript_88EB581::
 	lock
 	faceplayer
-	playmoncry SPECIES_STAKATAKA, 0
+	playmoncry SPECIES_GARGANACL, 0
 	delay 20
-	setwildbattle SPECIES_STAKATAKA, 80, ITEM_NONE
+	setwildbattle SPECIES_GARGANACL, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16769,9 +16769,9 @@ Swsh_EventScript_88EB581::
 Swsh_EventScript_88EB598::
 	lock
 	faceplayer
-	playmoncry SPECIES_BLACEPHALON, 0
+	playmoncry SPECIES_SCOVILLAIN, 0
 	delay 20
-	setwildbattle SPECIES_BLACEPHALON, 80, ITEM_NONE
+	setwildbattle SPECIES_SCOVILLAIN, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release
@@ -16780,9 +16780,9 @@ Swsh_EventScript_88EB598::
 Swsh_EventScript_88EB5AF::
 	lock
 	faceplayer
-	playmoncry SPECIES_NECROZMA, 0
+	playmoncry SPECIES_GLIMMORA, 0
 	delay 20
-	setwildbattle SPECIES_NECROZMA, 80, ITEM_NONE
+	setwildbattle SPECIES_GLIMMORA, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	release

@@ -5,10 +5,12 @@ OneIsland_Frlg_MapScripts::
 
 OneIsland_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_ONE_ISLAND
+	call PW_Alola_EventScript_OneIslandTransition   @ Pokémon World: the Alola story (pw_alola.inc)
 	end
 
 OneIsland_OnFrame::
 	map_script_2 VAR_MAP_SCENE_ONE_ISLAND_HARBOR, 2, OneIsland_EventScript_EnterOneIslandFirstTime
+	map_script_2 VAR_TEMP_1, 1, PW_Alola_EventScript_WormholesDone
 	.2byte 0
 
 OneIsland_EventScript_EnterOneIslandFirstTime::

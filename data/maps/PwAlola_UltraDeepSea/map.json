@@ -1,0 +1,53 @@
+{
+  "id": "MAP_PW_ALOLA_ULTRA_DEEP_SEA",
+  "name": "PwAlola_UltraDeepSea",
+  "layout": "LAYOUT_PW_ALOLA_ULTRA_DEEP_SEA",
+  "music": "MUS_STREAM_ALOLA_ULTRA_SPACE_WILDS",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_ALTERING_CAVE_FRLG",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": 0,
+  "object_events": [
+    {
+      "local_id": "LOCALID_PW_ALOLA_ULTRA_DEEP_SEA_RETURN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE",
+      "x": 3,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_UltraReturn",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ULTRA_DEEP_SEA_BEAST",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NIHILEGO)",
+      "x": 11,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_UltraBeast",
+      "flag": "FLAG_ALOLA_VIS_HOLE_BEAST_0"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

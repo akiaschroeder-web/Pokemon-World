@@ -77,7 +77,8 @@ obj('ThreeIsland_BondBridge_Frlg', 'BRIDGE_GRUNT', GFX + 'SKULL_GRUNT_F', 40, 9,
 obj('ThreeIsland_BerryForest_Frlg', 'FOREST_MALLOW', GFX + 'MALLOW', 48, 25, 'FACE_DOWN', S + 'Mallow', ON)
 obj('ThreeIsland_BerryForest_Frlg', 'FOREST_TAPU_LELE', 'OBJ_EVENT_GFX_SPECIES(TAPU_LELE)', 15, 5, 'FACE_DOWN',
     S + 'TapuLele', 'STATE >= ALOLA_CHALLENGE && !DARK && !FlagGet(FLAG_PW_ALOLA_TAPU_LELE)')
-HAU2 = 'STATE == ALOLA_CHALLENGE && !DARK && BEATEN(LANA) && BEATEN(MALLOW) && !FlagGet(FLAG_PW_ALOLA_HAU_2_DONE)'
+HAU2 = ('STATE == ALOLA_CHALLENGE && !DARK && BEATEN(LANA) && BEATEN(MALLOW) && FlagGet(FLAG_PW_ALOLA_REVEAL) '
+        '&& !FlagGet(FLAG_PW_ALOLA_HAU_2_DONE)')
 obj('ThreeIsland_Frlg', 'THREE_ISLAND_HAU', GFX + 'HAU', 11, 30, 'FACE_DOWN', S + 'Hau2Talk', HAU2)
 trig('ThreeIsland_Frlg', 'HAU_2', [(10, 34), (11, 34), (12, 34)], S + 'Hau2', HAU2)
 
@@ -144,6 +145,33 @@ obj('TrainerTower_Roof_Frlg', 'TOWER_ROOF_HAU', GFX + 'HAU', 13, 6, 'FACE_DOWN',
 trig('TrainerTower_Roof_Frlg', 'KUKUI_ROOF', [(4, 7), (5, 6)], S + 'KukuiRoof', TOWER)
 
 
+# ------------------------------------------------------------------ Part 2: the Ultra Wormholes
+REVEAL = 'STATE >= ALOLA_CHALLENGE && !DARK && BEATEN(MALLOW) && !FlagGet(FLAG_PW_ALOLA_REVEAL)'
+for name, gfx, x, y in [('LUSAMINE', 'LUSAMINE', 12, 28), ('LILLIE', 'LILLIE', 11, 29), ('GLADION', 'GLADION', 13, 29),
+                        ('AETHER_M', 'AETHER_M', 9, 28), ('AETHER_F', 'AETHER_F', 15, 28)]:
+    obj('ThreeIsland_Frlg', f'REVEAL_{name}', GFX + gfx, x, y, 'FACE_DOWN', S + 'RevealTalk', REVEAL)
+obj('ThreeIsland_Frlg', 'REVEAL_HAU', GFX + 'HAU', 11, 34, 'FACE_UP', '0x0', 'FALSE')   # addobject only
+trig('ThreeIsland_Frlg', 'REVEAL', [(7, 31), (8, 31), (9, 31), (10, 31), (11, 31), (13, 31), (14, 31), (16, 31)],
+     S + 'Reveal', REVEAL)
+
+import importlib.util as _u
+_spec = _u.spec_from_file_location('alola_maps', os.path.join(os.path.dirname(__file__), 'alola_maps.py'))
+_maps = _u.module_from_spec(_spec)
+_spec.loader.exec_module(_maps)
+for i, w in enumerate(_maps.WORLDS):
+    island, wx, wy = w[10][0], w[10][1], w[10][2]
+    obj(island, f'WORMHOLE_{w[6]}', GFX + 'ULTRA_WORMHOLE', wx, wy, 'FACE_DOWN', S + f'Wormhole{i}',
+        f'FlagGet(FLAG_PW_ALOLA_REVEAL) && !HOLE({i}) && !DARK')
+EXTRA_VIS = [(f'HOLE_BEAST_{i}', f'!HOLE({i})') for i in range(len(_maps.WORLDS))]
+
+obj('SixIsland_PatternBush_Frlg', 'PATTERN_BUSH_GLADION', GFX + 'GLADION', 4, 8, 'FACE_DOWN', S + 'Gladion',
+    'FlagGet(FLAG_PW_ALOLA_REVEAL) && !DARK && !FlagGet(FLAG_PW_ALOLA_GLADION_GIFT)')
+
+ENDING = ('FlagGet(FLAG_PW_ALOLA_REVEAL) && AllHolesClosed() && !FlagGet(FLAG_PW_ALOLA_WORMHOLES_ENDING) && !DARK')
+for name, gfx, x, y in [('LUSAMINE', 'LUSAMINE', 12, 12), ('LILLIE', 'LILLIE', 11, 12), ('GLADION', 'GLADION', 13, 12)]:
+    obj('OneIsland_Frlg', f'ONE_ISLAND_END_{name}', GFX + gfx, x, y, 'FACE_DOWN', S + 'WormholesDoneTalk', ENDING)
+
+
 # ------------------------------------------------------------------ output
 
 def load(m):
@@ -186,6 +214,8 @@ def main():
             'movement_range_x': 0, 'movement_range_y': 0,
             'trainer_type': 'TRAINER_TYPE_NORMAL' if o['sight'] else 'TRAINER_TYPE_NONE',
             'trainer_sight_or_berry_tree_id': str(o['sight']), 'script': o['script'], 'flag': flag})
+    for name, show in EXTRA_VIS:
+        vis.append((f'FLAG_ALOLA_VIS_{name}', f'!({show})'))
     for t in TRIGS:
         j = maps[t['map']]
         flag = f'FLAG_ALOLA_TRIG_{t["name"]}'

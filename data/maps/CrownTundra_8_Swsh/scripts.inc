@@ -480,7 +480,7 @@ Swsh_EventScript_88EB204::
 	end
 
 Swsh_EventScript_88EB280::
-	random 3
+	random 4   @ Pokémon World: four Paldean Pokémon now
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_88EB309
 	compare_var_to_value VAR_RESULT, 1
@@ -510,9 +510,9 @@ Swsh_EventScript_88EB280::
 Swsh_EventScript_88EB309::
 	lock
 	faceplayer
-	playmoncry SPECIES_NIHILEGO, 0
+	playmoncry SPECIES_CETITAN, 0
 	delay 20
-	setwildbattle SPECIES_NIHILEGO, 80, ITEM_NONE
+	setwildbattle SPECIES_CETITAN, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -522,9 +522,9 @@ Swsh_EventScript_88EB309::
 Swsh_EventScript_88EB323::
 	lock
 	faceplayer
-	playmoncry SPECIES_BUZZWOLE, 0
+	playmoncry SPECIES_HOUNDSTONE, 0
 	delay 20
-	setwildbattle SPECIES_BUZZWOLE, 80, ITEM_NONE
+	setwildbattle SPECIES_HOUNDSTONE, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -534,9 +534,9 @@ Swsh_EventScript_88EB323::
 Swsh_EventScript_88EB33D::
 	lock
 	faceplayer
-	playmoncry SPECIES_PHEROMOSA, 0
+	playmoncry SPECIES_TINKATON, 0
 	delay 20
-	setwildbattle SPECIES_PHEROMOSA, 80, ITEM_NONE
+	setwildbattle SPECIES_TINKATON, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -546,9 +546,9 @@ Swsh_EventScript_88EB33D::
 Swsh_EventScript_88EB357::
 	lock
 	faceplayer
-	playmoncry SPECIES_XURKITREE, 0
+	playmoncry SPECIES_DUDUNSPARCE, 0
 	delay 20
-	setwildbattle SPECIES_XURKITREE, 80, ITEM_NONE
+	setwildbattle SPECIES_DUDUNSPARCE, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -558,9 +558,9 @@ Swsh_EventScript_88EB357::
 Swsh_EventScript_88EB371::
 	lock
 	faceplayer
-	playmoncry SPECIES_CELESTEELA, 0
+	playmoncry SPECIES_REVAVROOM, 0
 	delay 20
-	setwildbattle SPECIES_CELESTEELA, 80, ITEM_NONE
+	setwildbattle SPECIES_REVAVROOM, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -570,9 +570,9 @@ Swsh_EventScript_88EB371::
 Swsh_EventScript_88EB38B::
 	lock
 	faceplayer
-	playmoncry SPECIES_KARTANA, 0
+	playmoncry SPECIES_KINGAMBIT, 0
 	delay 20
-	setwildbattle SPECIES_KARTANA, 80, ITEM_NONE
+	setwildbattle SPECIES_KINGAMBIT, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -582,9 +582,9 @@ Swsh_EventScript_88EB38B::
 Swsh_EventScript_88EB3A5::
 	lock
 	faceplayer
-	playmoncry SPECIES_GUZZLORD, 0
+	playmoncry SPECIES_BAXCALIBUR, 0
 	delay 20
-	setwildbattle SPECIES_GUZZLORD, 80, ITEM_NONE
+	setwildbattle SPECIES_BAXCALIBUR, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -594,9 +594,9 @@ Swsh_EventScript_88EB3A5::
 Swsh_EventScript_88EB3BF::
 	lock
 	faceplayer
-	playmoncry SPECIES_POIPOLE, 0
+	playmoncry SPECIES_CLODSIRE, 0
 	delay 20
-	setwildbattle SPECIES_POIPOLE, 80, ITEM_NONE
+	setwildbattle SPECIES_CLODSIRE, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -606,9 +606,9 @@ Swsh_EventScript_88EB3BF::
 Swsh_EventScript_88EB3D9::
 	lock
 	faceplayer
-	playmoncry SPECIES_STAKATAKA, 0
+	playmoncry SPECIES_GARGANACL, 0
 	delay 20
-	setwildbattle SPECIES_STAKATAKA, 80, ITEM_NONE
+	setwildbattle SPECIES_GARGANACL, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -618,9 +618,9 @@ Swsh_EventScript_88EB3D9::
 Swsh_EventScript_88EB3F3::
 	lock
 	faceplayer
-	playmoncry SPECIES_BLACEPHALON, 0
+	playmoncry SPECIES_SCOVILLAIN, 0
 	delay 20
-	setwildbattle SPECIES_BLACEPHALON, 80, ITEM_NONE
+	setwildbattle SPECIES_SCOVILLAIN, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542
@@ -630,9 +630,9 @@ Swsh_EventScript_88EB3F3::
 Swsh_EventScript_88EB40D::
 	lock
 	faceplayer
-	playmoncry SPECIES_NECROZMA, 0
+	playmoncry SPECIES_GLIMMORA, 0
 	delay 20
-	setwildbattle SPECIES_NECROZMA, 80, ITEM_NONE
+	setwildbattle SPECIES_GLIMMORA, 80, ITEM_NONE
 	dowildbattle
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_SWSH_TRAINER_542

@@ -1025,11 +1025,12 @@ PW_Text_AlolaReveal_5::
 	.string "away! Those things sound scary!$"
 
 PW_Text_AlolaReveal_6::
-	.string "LUSAMINE: Our scanner is linked to your\n"
-	.string "Town Map now. It will mark every\l"
-	.string "wormhole we find.\p"
-	.string "The Town Map now shows the nine\n"
-	.string "wormholes!\p"
+	.string "LUSAMINE: Our scanners have found\n"
+	.string "them all. Cape Brink, Berry Forest, Mt.\l"
+	.string "Ember and Icefall Cave.\p"
+	.string "LUSAMINE: Five Isle Meadow, Pattern\n"
+	.string "Bush, Altering Cave, Sevault Canyon\l"
+	.string "and the Tanoby Ruins.\p"
 	.string "LUSAMINE: Be careful. Ultra Space is\n"
 	.string "beautiful, but it is not kind to those\l"
 	.string "who do not belong there.$"

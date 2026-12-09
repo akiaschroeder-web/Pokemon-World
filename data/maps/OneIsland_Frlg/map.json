@@ -114,6 +114,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Alola_EventScript_Hala",
       "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_HALA"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_END_LUSAMINE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_LUSAMINE",
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_WormholesDoneTalk",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_END_LUSAMINE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_END_LILLIE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_LILLIE",
+      "x": 11,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_WormholesDoneTalk",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_END_LILLIE"
+    },
+    {
+      "local_id": "LOCALID_PW_ALOLA_ONE_ISLAND_END_GLADION",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_GLADION",
+      "x": 13,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Alola_EventScript_WormholesDoneTalk",
+      "flag": "FLAG_ALOLA_VIS_ONE_ISLAND_END_GLADION"
     }
   ],
   "warp_events": [

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "platform/web3d.h"
 #include "battle_pyramid.h"
 #include "bg.h"
@@ -1056,6 +1057,7 @@ void LoadMapTilesetPalettes(struct MapLayout const *mapLayout)
     {
         LoadPrimaryTilesetPalette(mapLayout);
         LoadSecondaryTilesetPalette(mapLayout, FALSE);
+        PW_AlolaTintMapPalettes();   // Pokémon World: the Alola story's Ultra Space worlds and darkness
     }
 }
 

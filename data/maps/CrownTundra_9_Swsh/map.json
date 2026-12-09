@@ -146,7 +146,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KINGAMBIT)",
       "x": 77,
       "y": 5,
       "elevation": 0,
@@ -160,7 +160,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(BAXCALIBUR)",
       "x": 79,
       "y": 23,
       "elevation": 0,
@@ -174,7 +174,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(REVAVROOM)",
       "x": 66,
       "y": 20,
       "elevation": 0,
@@ -188,7 +188,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(FARIGIRAF)",
       "x": 89,
       "y": 13,
       "elevation": 0,
@@ -202,7 +202,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LOKIX)",
       "x": 41,
       "y": 23,
       "elevation": 0,
@@ -216,7 +216,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KILOWATTREL)",
       "x": 56,
       "y": 13,
       "elevation": 0,
@@ -230,7 +230,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ANNIHILAPE)",
       "x": 30,
       "y": 11,
       "elevation": 0,
@@ -244,7 +244,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GHOLDENGO)",
       "x": 10,
       "y": 13,
       "elevation": 0,

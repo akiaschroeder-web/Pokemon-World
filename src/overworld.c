@@ -2281,6 +2281,7 @@ static void VBlankCB_Field(void)
     ProcessSpriteCopyRequests();
     ScanlineEffect_InitHBlankDmaTransfer();
     FieldUpdateBgTilemapScroll();
+    PW_AlolaWaveVBlank();   // Pokémon World: the Ultra Space worlds' ripple (src/pw_alola.c)
     TransferPlttBuffer();
     TransferTilesetAnimsBuffer();
 }

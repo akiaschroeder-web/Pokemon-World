@@ -725,6 +725,11 @@ gSpecials::
 	def_special PW_AlolaPartnerTypeZCrystal
 	def_special PW_AlolaGiveChampionRibbons
 	def_special PW_AlolaTowerMode
+	def_special PW_AlolaCloseHole
+	def_special PW_AlolaWorldBeast
+	def_special PW_AlolaAllHolesClosed
+	def_special PW_AlolaHoleIndex
+	def_special PW_AlolaOneIslandScene
 	def_special PW_PushOutfitChoices
 	def_special PW_SetOutfit
 

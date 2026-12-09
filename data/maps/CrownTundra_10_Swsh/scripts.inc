@@ -4,7 +4,7 @@ CrownTundra_10_Swsh_MapScripts::
 	.byte 0
 
 Swsh_EventScript_82703C0::
-	setwildbattle SPECIES_COSMOG, 5, ITEM_NONE
+	setwildbattle SPECIES_TINKATON, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -14,7 +14,7 @@ Swsh_EventScript_82703C0::
 	end
 
 Swsh_EventScript_8270680::
-	setwildbattle SPECIES_COSMOG, 5, ITEM_NONE
+	setwildbattle SPECIES_CETITAN, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -211,7 +211,7 @@ Swsh_EventScript_88EAC2C::
 	end
 
 Swsh_EventScript_88FAF94::
-	setwildbattle SPECIES_POIPOLE, 80, ITEM_NONE
+	setwildbattle SPECIES_CLODSIRE, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -221,7 +221,7 @@ Swsh_EventScript_88FAF94::
 	end
 
 Swsh_EventScript_88FAFAC::
-	setwildbattle SPECIES_STAKATAKA, 80, ITEM_NONE
+	setwildbattle SPECIES_GARGANACL, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -231,7 +231,7 @@ Swsh_EventScript_88FAFAC::
 	end
 
 Swsh_EventScript_88FAFC4::
-	setwildbattle SPECIES_BLACEPHALON, 80, ITEM_NONE
+	setwildbattle SPECIES_SCOVILLAIN, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome

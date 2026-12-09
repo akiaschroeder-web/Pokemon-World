@@ -231,7 +231,7 @@ Swsh_EventScript_88F83E4::
 	end
 
 Swsh_EventScript_88FADB0::
-	setwildbattle SPECIES_NIHILEGO, 80, ITEM_NONE
+	setwildbattle SPECIES_GHOLDENGO, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -241,7 +241,7 @@ Swsh_EventScript_88FADB0::
 	end
 
 Swsh_EventScript_88FADC8::
-	setwildbattle SPECIES_BUZZWOLE, 80, ITEM_NONE
+	setwildbattle SPECIES_ANNIHILAPE, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -251,7 +251,7 @@ Swsh_EventScript_88FADC8::
 	end
 
 Swsh_EventScript_88FADE0::
-	setwildbattle SPECIES_PHEROMOSA, 80, ITEM_NONE
+	setwildbattle SPECIES_LOKIX, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -261,7 +261,7 @@ Swsh_EventScript_88FADE0::
 	end
 
 Swsh_EventScript_88FADF8::
-	setwildbattle SPECIES_XURKITREE, 80, ITEM_NONE
+	setwildbattle SPECIES_KILOWATTREL, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -271,7 +271,7 @@ Swsh_EventScript_88FADF8::
 	end
 
 Swsh_EventScript_88FAE10::
-	setwildbattle SPECIES_CELESTEELA, 80, ITEM_NONE
+	setwildbattle SPECIES_REVAVROOM, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -281,7 +281,7 @@ Swsh_EventScript_88FAE10::
 	end
 
 Swsh_EventScript_88FAF1C::
-	setwildbattle SPECIES_KARTANA, 80, ITEM_NONE
+	setwildbattle SPECIES_KINGAMBIT, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -291,7 +291,7 @@ Swsh_EventScript_88FAF1C::
 	end
 
 Swsh_EventScript_88FAF34::
-	setwildbattle SPECIES_GUZZLORD, 80, ITEM_NONE
+	setwildbattle SPECIES_BAXCALIBUR, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -301,7 +301,7 @@ Swsh_EventScript_88FAF34::
 	end
 
 Swsh_EventScript_88FAF64::
-	setwildbattle SPECIES_COSMOEM, 40, ITEM_NONE
+	setwildbattle SPECIES_FARIGIRAF, 80, ITEM_NONE
 	special Swsh_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
