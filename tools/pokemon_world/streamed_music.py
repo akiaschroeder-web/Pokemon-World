@@ -105,7 +105,7 @@ TRACKS = [
     ("ALOLA_ULTRA_CRATER", "ultracrater", "MUS_ABNORMAL_WEATHER", "Celesteela's world"),
     ("ALOLA_ULTRA_FOREST", "ultraforest", "MUS_ABNORMAL_WEATHER", "Kartana's world"),
     ("ALOLA_ULTRA_RUIN", "ultraruin", "MUS_ABNORMAL_WEATHER", "Guzzlord's world"),
-    ("USUM_VS_GIOVANNI", "battlegiovanni", "MUS_RG_VS_GYM_LEADER", "Giovanni (Ultra Sun/Ultra Moon) - not placed yet"),
+    ("USUM_VS_GIOVANNI", "battlegiovanni", "MUS_RG_VS_GYM_LEADER", "Giovanni (Ultra Sun/Ultra Moon): every Giovanni battle"),
     ("ALOLA_VS_TRAINER", "sunmoonbattletrainer", "MUS_VS_TRAINER", "Alola's trainer theme: the Trial Captains"),
     ("ALOLA_VS_KAHUNA", "battleislandkahuna", "MUS_RG_VS_GYM_LEADER", "the Kahunas (Smash Bros. Ultimate's arrangement)"),
     ("ALOLA_VS_KUKUI", "battlebattleroyal", "MUS_VS_CHAMPION", "Kukui (the Battle Royal theme)"),
