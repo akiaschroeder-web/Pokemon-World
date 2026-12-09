@@ -52,7 +52,98 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 3,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 3,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 3,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_PW_DELTA_EPISODE",
+      "var_value": "DELTA_SKY_PILLAR",
+      "script": "PW_Delta_EventScript_SkyPillar4F"
+    }
+  ],
   "bg_events": [],
   "region": "REGION_HOENN"
 }

@@ -440,28 +440,81 @@ PW_Delta_EventScript_Wallace::
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_SKY_PILLAR_DELTA_WALLACE
 	fadescreen FADE_FROM_BLACK
+	setvar VAR_PW_DELTA_STEP, 0
 	setvar VAR_PW_DELTA_EPISODE, DELTA_SKY_PILLAR
 	releaseall
 	end
 
+@ On each floor Zinnia speaks as the player passes (her object, or the floor's trigger tiles around
+@ where the player arrives), then goes on ahead and stays gone: bits 1..16 of VAR_PW_DELTA_STEP
 PW_Delta_EventScript_SkyPillar1F::
-	msgbox PW_Delta_Text_Lore1F, MSGBOX_NPC
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, PW_DeltaCheckStepBit
+	goto_if_eq VAR_RESULT, TRUE, PW_Delta_EventScript_Nothing
+	call PW_Delta_EventScript_ZinniaNotices
+	msgbox PW_Delta_Text_Lore1F, MSGBOX_DEFAULT
+	addvar VAR_PW_DELTA_STEP, 1
+	goto PW_Delta_EventScript_ZinniaLeavesFloor
 	end
 
 PW_Delta_EventScript_SkyPillar2F::
-	msgbox PW_Delta_Text_Lore2F, MSGBOX_NPC
+	setvar VAR_0x8004, 2
+	specialvar VAR_RESULT, PW_DeltaCheckStepBit
+	goto_if_eq VAR_RESULT, TRUE, PW_Delta_EventScript_Nothing
+	call PW_Delta_EventScript_ZinniaNotices
+	msgbox PW_Delta_Text_Lore2F, MSGBOX_DEFAULT
+	addvar VAR_PW_DELTA_STEP, 2
+	goto PW_Delta_EventScript_ZinniaLeavesFloor
 	end
 
 PW_Delta_EventScript_SkyPillar3F::
-	msgbox PW_Delta_Text_Lore3F, MSGBOX_NPC
+	setvar VAR_0x8004, 4
+	specialvar VAR_RESULT, PW_DeltaCheckStepBit
+	goto_if_eq VAR_RESULT, TRUE, PW_Delta_EventScript_Nothing
+	call PW_Delta_EventScript_ZinniaNotices
+	msgbox PW_Delta_Text_Lore3F, MSGBOX_DEFAULT
+	addvar VAR_PW_DELTA_STEP, 4
+	goto PW_Delta_EventScript_ZinniaLeavesFloor
 	end
 
 PW_Delta_EventScript_SkyPillar4F::
-	msgbox PW_Delta_Text_Lore4F, MSGBOX_NPC
+	setvar VAR_0x8004, 8
+	specialvar VAR_RESULT, PW_DeltaCheckStepBit
+	goto_if_eq VAR_RESULT, TRUE, PW_Delta_EventScript_Nothing
+	call PW_Delta_EventScript_ZinniaNotices
+	msgbox PW_Delta_Text_Lore4F, MSGBOX_DEFAULT
+	addvar VAR_PW_DELTA_STEP, 8
+	goto PW_Delta_EventScript_ZinniaLeavesFloor
 	end
 
 PW_Delta_EventScript_SkyPillar5F::
-	msgbox PW_Delta_Text_Lore5F, MSGBOX_NPC
+	setvar VAR_0x8004, 16
+	specialvar VAR_RESULT, PW_DeltaCheckStepBit
+	goto_if_eq VAR_RESULT, TRUE, PW_Delta_EventScript_Nothing
+	call PW_Delta_EventScript_ZinniaNotices
+	msgbox PW_Delta_Text_Lore5F, MSGBOX_DEFAULT
+	addvar VAR_PW_DELTA_STEP, 16
+	goto PW_Delta_EventScript_ZinniaLeavesFloor
+	end
+
+PW_Delta_EventScript_ZinniaNotices::
+	lockall
+	applymovement LOCALID_SKY_PILLAR_DELTA_ZINNIA, Common_Movement_FacePlayer
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_SKY_PILLAR_DELTA_ZINNIA, Common_Movement_ExclamationMark
+	waitmovement 0
+	return
+
+PW_Delta_EventScript_ZinniaLeavesFloor::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_SKY_PILLAR_DELTA_ZINNIA
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+PW_Delta_EventScript_Nothing::
 	end
 
 @ The summit. Rayquaza: 0 never caught (summoned, eats the Meteorite, caught here), 1 caught but not in
@@ -544,8 +597,6 @@ PW_Delta_EventScript_DragonAscent::
 	msgbox PW_Delta_Text_MeteorDestroyed, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_PW_DELTA_EPISODE, DELTA_BIRTH_ISLAND
-	setflag FLAG_HIDE_DEOXYS
-	setflag FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE
 	warpsilent MAP_BIRTH_ISLAND_EXTERIOR, 15, 10
 	waitstate
 	releaseall
@@ -560,22 +611,20 @@ PW_Delta_EventScript_BirthIsland::
 	delay 30
 	msgbox PW_Delta_Text_CrashLanded, MSGBOX_DEFAULT
 	closemessage
-	playse SE_THUNDER
-	addobject LOCALID_BIRTH_ISLAND_DEOXYS
-	setobjectxy LOCALID_BIRTH_ISLAND_DEOXYS, 15, 7
-	delay 40
-	playmoncry SPECIES_DEOXYS, CRY_MODE_ENCOUNTER
-	waitmoncry
-	msgbox PW_Delta_Text_DeoxysAppears, MSGBOX_DEFAULT
-	closemessage
-	setwildbattle SPECIES_DEOXYS, 80
-	special BattleSetup_StartLegendaryBattle
-	waitstate
-	setflag FLAG_BATTLED_DEOXYS
+	setvar VAR_PW_DELTA_EPISODE, DELTA_BIRTH_ISLAND_LANDED
+	@ a Deoxys already caught: nothing waits here
+	goto_if_set FLAG_BATTLED_DEOXYS, PW_Delta_EventScript_Ending
+	releaseall
+	end
+
+@ After the island's Deoxys (BirthIsland_Exterior_EventScript_Deoxys) in the Delta Episode
+PW_Delta_EventScript_DeoxysDone::
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, PW_Delta_EventScript_DeoxysCaught
-	removeobject LOCALID_BIRTH_ISLAND_DEOXYS
+	call_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, PW_Delta_EventScript_DeoxysFlewAway
 	delay 30
+PW_Delta_EventScript_Ending::
+	lockall
 	fadescreen FADE_TO_BLACK
 	msgbox PW_Delta_Text_Ending1, MSGBOX_DEFAULT
 	msgbox PW_Delta_Text_Ending2, MSGBOX_DEFAULT
@@ -602,7 +651,16 @@ PW_Delta_EventScript_HomeFemale::
 	end
 
 PW_Delta_EventScript_DeoxysCaught::
-	setflag FLAG_DEFEATED_DEOXYS
+	setflag FLAG_BATTLED_DEOXYS
+	return
+
+PW_Delta_EventScript_DeoxysFlewAway::
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BIRTH_ISLAND_DEOXYS
+	fadescreen FADE_FROM_BLACK
+	bufferspeciesname STR_VAR_1, SPECIES_DEOXYS_NORMAL
+	msgbox gText_LegendaryFlewAway, MSGBOX_DEFAULT
+	closemessage
 	return
 
 PW_Delta_Movement_WalkUp2:
@@ -1068,10 +1126,6 @@ PW_Delta_Text_CrashLanded:
 	.string "… … …\p"
 	.string "…This is… an island?\n"
 	.string "RAYQUAZA must have come down here.$"
-
-PW_Delta_Text_DeoxysAppears:
-	.string "Something fell from the sky after\n"
-	.string "you!$"
 
 PW_Delta_Text_Ending1:
 	.string "… … … … … …\p"

@@ -21,7 +21,16 @@ BirthIsland_Exterior_OnTransition:
 	setvar VAR_DEOXYS_ROCK_LEVEL, 0
 	call_if_set FLAG_BATTLED_DEOXYS, BirthIsland_Exterior_EventScript_HideDeoxysAndPuzzle
 	call_if_unset FLAG_BATTLED_DEOXYS, BirthIsland_Exterior_EventScript_TryShowDeoxysPuzzle
+	@ Pokémon World: in the Delta Episode the puzzle is back even if Deoxys was beaten (not caught) before
+	call_if_eq VAR_PW_DELTA_EPISODE, DELTA_BIRTH_ISLAND, BirthIsland_Exterior_EventScript_DeltaPuzzle
+	call_if_eq VAR_PW_DELTA_EPISODE, DELTA_BIRTH_ISLAND_LANDED, BirthIsland_Exterior_EventScript_DeltaPuzzle
 	end
+
+BirthIsland_Exterior_EventScript_DeltaPuzzle::
+	goto_if_set FLAG_BATTLED_DEOXYS, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE
+	clearflag FLAG_DEOXYS_ROCK_COMPLETE
+	return
 
 BirthIsland_Exterior_EventScript_HideDeoxysAndPuzzle::
 	setflag FLAG_HIDE_DEOXYS
@@ -86,6 +95,8 @@ BirthIsland_Exterior_EventScript_Deoxys::
 	delay 40
 	waitmoncry
 	setvar VAR_LAST_TALKED, LOCALID_BIRTH_ISLAND_DEOXYS
+	@ Pokémon World: the Delta Episode's Deoxys is Lv. 80, and its ending follows the battle
+	goto_if_eq VAR_PW_DELTA_EPISODE, DELTA_BIRTH_ISLAND_LANDED, BirthIsland_Exterior_EventScript_DeltaDeoxys
 	seteventmon SPECIES_DEOXYS_NORMAL, 30
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special BattleSetup_StartLegendaryBattle
@@ -96,6 +107,21 @@ BirthIsland_Exterior_EventScript_Deoxys::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, BirthIsland_Exterior_EventScript_RanFromDeoxys
 	setflag FLAG_BATTLED_DEOXYS
 	release
+	end
+
+BirthIsland_Exterior_EventScript_DeltaDeoxys::
+	seteventmon SPECIES_DEOXYS_NORMAL, 80
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, BirthIsland_Exterior_EventScript_DeltaDeoxysDefeated
+	goto PW_Delta_EventScript_DeoxysDone
+	end
+
+BirthIsland_Exterior_EventScript_DeltaDeoxysDefeated::
+	setflag FLAG_DEFEATED_DEOXYS
+	goto PW_Delta_EventScript_DeoxysDone
 	end
 
 BirthIsland_Exterior_EventScript_DefeatedDeoxys::

@@ -50,19 +50,40 @@ static const struct DeltaObjects sDeltaObjects[] =
     {MAP_AQUA_HIDEOUT_B2F,            FLAG_TEMP_1D, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            0, 4},
     {MAP_AQUA_HIDEOUT_B2F,            FLAG_TEMP_1C, DELTA_HIDEOUTS,            DELTA_HIDEOUTS,            0, 8},
     {MAP_SKY_PILLAR_OUTSIDE,          FLAG_TEMP_1F, DELTA_ROUTE_131,           DELTA_ROUTE_131,           0},
-    {MAP_SKY_PILLAR_1F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
-    {MAP_SKY_PILLAR_2F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
-    {MAP_SKY_PILLAR_3F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
-    {MAP_SKY_PILLAR_4F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
-    {MAP_SKY_PILLAR_5F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
+    {MAP_SKY_PILLAR_1F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 1},
+    {MAP_SKY_PILLAR_2F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 2},
+    {MAP_SKY_PILLAR_3F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 4},
+    {MAP_SKY_PILLAR_4F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 8},
+    {MAP_SKY_PILLAR_5F,               FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0, 16},
     {MAP_SKY_PILLAR_TOP,              FLAG_TEMP_1F, DELTA_SKY_PILLAR,          DELTA_SKY_PILLAR,          0},
 };
 
 // Every map load (src/overworld.c): the Delta Episode's people are hidden unless they belong here now.
 // Maps whose own scripts use FLAG_TEMP_1C..1F only see them set (hidden) when they have no entry here.
+// Littleroot's two houses: only the player's own Mom in theirs, and only the rival's Mom and
+// sibling in the rival's (Emerald sets these in the moving truck, which a game started elsewhere
+// never rides)
+static void PW_SetupLittlerootHouses(void)
+{
+    if (gSaveBlock2Ptr->playerGender == MALE)
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING);
+    }
+    else
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING);
+    }
+}
+
 void PW_DeltaUpdateObjects(void)
 {
     u16 map = (gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8));
+    if (map == MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F || map == MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
+        PW_SetupLittlerootHouses();
     u16 state = VarGet(VAR_PW_DELTA_EPISODE);
     u32 i;
     bool32 any = FALSE;
@@ -83,6 +104,12 @@ void PW_DeltaUpdateObjects(void)
          && !(VarGet(VAR_PW_DELTA_STEP) & d->beatenBit))
             FlagClear(d->flag);
     }
+}
+
+// specialvar: is bit gSpecialVar_0x8004 of VAR_PW_DELTA_STEP set (a grunt beaten, a floor passed)?
+u16 PW_DeltaCheckStepBit(void)
+{
+    return (VarGet(VAR_PW_DELTA_STEP) & gSpecialVar_0x8004) != 0;
 }
 
 // specialvar: has the player caught Rayquaza (its Pokédex entry)? 2 if it's in the party now
