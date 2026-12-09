@@ -991,6 +991,8 @@ class Importer:
             for ob in j.get("object_events", []):
                 ob = OrderedDict(ob)
                 ob["graphics_id"] = self.gfx(ob["graphics_id"])
+                if m == "MtSilver_SummitDay" and ob["graphics_id"] == "OBJ_EVENT_GFX_RED_NORMAL":
+                    ob["graphics_id"] = "OBJ_EVENT_GFX_VAR_1"   # Pokémon World: Red, or Leaf for a player who is Red (pw_script_patches)
                 s = ob.get("script", "NULL")
                 ob["script"] = self.labels.get(s, s)
                 f = ob.get("flag", "0")
@@ -1818,6 +1820,26 @@ def pw_script_patches(outs):
         if n != 1:
             sys.exit(f"pw_script_patches: {m}: expected '{old.strip()}' once, found it {n} times")
         outs[m] = outs[m].replace(old, new)
+
+    # 0. Mt. Silver: a player who plays as Red meets Leaf there instead (src/data/trainers.party)
+    sub("MtSilver_SummitDay", "MtSilver_SummitDay_Hns_OnTransition:\n",
+        "MtSilver_SummitDay_Hns_OnTransition:\n"
+        "\tsetvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RED_NORMAL @ Pokémon World: Red, or Leaf for a player who is Red\n"
+        "\tspecialvar VAR_RESULT, PW_IsPlayerRed\n"
+        "\tcall_if_eq VAR_RESULT, TRUE, MtSilver_SummitDay_Hns_EventScript_PwLeafGfx\n")
+    sub("MtSilver_SummitDay", "\ttrainerbattle_no_intro TRAINER_RED_2, MtSilver_SummitDay_Hns_Text_RedBeaten\n",
+        "\tspecialvar VAR_RESULT, PW_IsPlayerRed\n"
+        "\tgoto_if_eq VAR_RESULT, TRUE, MtSilver_SummitDay_Hns_EventScript_PwLeafBattle\n"
+        "\ttrainerbattle_no_intro TRAINER_RED_2, MtSilver_SummitDay_Hns_Text_RedBeaten\n"
+        "MtSilver_SummitDay_Hns_EventScript_PwAfterBattle:\n")
+    outs["MtSilver_SummitDay"] += ("\n@ Pokémon World: Leaf, for a player who plays as Red\n"
+        "MtSilver_SummitDay_Hns_EventScript_PwLeafGfx::\n"
+        "\tsetvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GREEN_NORMAL\n"
+        "\treturn\n\n"
+        "MtSilver_SummitDay_Hns_EventScript_PwLeafBattle::\n"
+        "\ttrainerbattle_no_intro TRAINER_PW_LEAF_MT_SILVER, MtSilver_SummitDay_Hns_Text_RedBeaten\n"
+        "\tgoto MtSilver_SummitDay_Hns_EventScript_PwAfterBattle\n"
+        "\tend\n")
 
     # 1. Becoming Johto's Champion (the first Hall of Fame) is Kanto's time skip
     sub("PokemonLeague_HallOfFame", "\tsetflag FLAG_HNS_IS_CHAMPION\n",

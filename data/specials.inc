@@ -712,6 +712,8 @@ gSpecials::
 	def_special PW_CountOutfits
 	def_special PW_DeltaRayquazaState
 	def_special PW_DeltaCheckStepBit
+	def_special PW_IsPlayerRed
+	def_special PW_IsPlayerEthan
 	def_special PW_DeltaTeachDragonAscent
 	def_special PW_DeltaDoRayquazaFlight, waitstate=1
 	def_special PW_PushOutfitChoices

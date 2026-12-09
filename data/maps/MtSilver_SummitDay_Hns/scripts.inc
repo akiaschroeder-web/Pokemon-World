@@ -16,6 +16,9 @@ MtSilver_SummitDay_Hns_Blizzard::
 	end
 
 MtSilver_SummitDay_Hns_OnTransition:
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RED_NORMAL @ Pokémon World: Red, or Leaf for a player who is Red
+	specialvar VAR_RESULT, PW_IsPlayerRed
+	call_if_eq VAR_RESULT, TRUE, MtSilver_SummitDay_Hns_EventScript_PwLeafGfx
 	setescapewarp MAP_MT_SILVER_OUTSIDE_HNS, 17, 8
 	call_if_set FLAG_DAY_POKEMON, MtSilver_SummitDay_Hns_EventScript_SetNight
 	call_if_unset FLAG_DAY_POKEMON, MtSilver_SummitDay_Hns_EventScript_SetDay
@@ -34,7 +37,10 @@ MtSilver_SummitDay_Hns_EventScript_Red::
 	faceplayer
 	msgbox MtSilver_SummitDay_Hns_Text_Red, MSGBOX_DEFAULT
 	closemessage
+	specialvar VAR_RESULT, PW_IsPlayerRed
+	goto_if_eq VAR_RESULT, TRUE, MtSilver_SummitDay_Hns_EventScript_PwLeafBattle
 	trainerbattle_no_intro TRAINER_RED_2, MtSilver_SummitDay_Hns_Text_RedBeaten
+MtSilver_SummitDay_Hns_EventScript_PwAfterBattle:
 	playse SE_M_BLIZZARD
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
 	msgbox MtSilver_SummitDay_Hns_Text_Red, MSGBOX_DEFAULT
@@ -58,3 +64,13 @@ MtSilver_SummitDay_Hns_Text_Red:
 
 MtSilver_SummitDay_Hns_Text_RedBeaten:
 	.string "...!$"
+
+@ Pokémon World: Leaf, for a player who plays as Red
+MtSilver_SummitDay_Hns_EventScript_PwLeafGfx::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GREEN_NORMAL
+	return
+
+MtSilver_SummitDay_Hns_EventScript_PwLeafBattle::
+	trainerbattle_no_intro TRAINER_PW_LEAF_MT_SILVER, MtSilver_SummitDay_Hns_Text_RedBeaten
+	goto MtSilver_SummitDay_Hns_EventScript_PwAfterBattle
+	end

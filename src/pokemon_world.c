@@ -785,3 +785,15 @@ bool32 PW_HasFieldMoveBadge(u32 fieldMove)
     }
     return FALSE;
 }
+
+// specials: does the player play as Red / Ethan? (Mt. Silver's Red and Meteor Falls' Ethan step aside
+// for Leaf and Kris)
+u16 PW_IsPlayerRed(void)
+{
+    return PW_GetPlayerDesign() == PW_DESIGN_RED;
+}
+
+u16 PW_IsPlayerEthan(void)
+{
+    return PW_GetPlayerDesign() == PW_DESIGN_ETHAN;
+}

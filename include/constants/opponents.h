@@ -1608,7 +1608,10 @@
 #define TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_1            (DELTA_TRAINERS_START + 13)
 #define TRAINER_DELTA_GRUNT_AQUA_HIDEOUT_2            (DELTA_TRAINERS_START + 14)
 #define TRAINER_DELTA_WALLACE_ROUTE131                (DELTA_TRAINERS_START + 15)
-#define DELTA_TRAINERS_COUNT       16
+// and our own post-game stand-ins (the same range: no defeat flags of their own)
+#define TRAINER_PW_KRIS_METEOR_FALLS                  (DELTA_TRAINERS_START + 16)  // instead of Ethan when the player is Ethan
+#define TRAINER_PW_LEAF_MT_SILVER                     (DELTA_TRAINERS_START + 17)  // instead of Red when the player is Red
+#define DELTA_TRAINERS_COUNT       18
 #define DELTA_TRAINERS_END         (DELTA_TRAINERS_START + DELTA_TRAINERS_COUNT - 1)
 
 #define TRAINERS_COUNT_EMERALD     (DELTA_TRAINERS_END + 1)

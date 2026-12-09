@@ -958,6 +958,7 @@ enum
     OBJ_EVENT_GFX_PW_SKYLA_PLANE,    // a model of Skyla's cargo plane: World Travel's rooftop gates
     OBJ_EVENT_GFX_PW_ZINNIA,         // Zinnia (Hoenn's Delta Episode)
     OBJ_EVENT_GFX_PW_ETHAN_NPC,      // Ethan as an NPC (Hoenn's post-game, at Meteor Falls)
+    OBJ_EVENT_GFX_PW_KRIS_NPC,       // Kris there instead, for a player who is Ethan
     NUM_OBJ_EVENT_GFX,
 };
 

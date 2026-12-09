@@ -5333,8 +5333,9 @@ u16 GetBattleBGM(void)
         return GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES));
 
 #if !(defined(FIRERED) || defined(LEAFGREEN))
-    // Pokémon World: Ethan at Meteor Falls (in Steven's old trainer slot) plays HGSS's Champion theme, like Red
-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && TRAINER_BATTLE_PARAM.opponentA == TRAINER_STEVEN)
+    // Pokémon World: Ethan (in Steven's old trainer slot) or Kris at Meteor Falls plays HGSS's Champion theme, like Red
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && (TRAINER_BATTLE_PARAM.opponentA == TRAINER_STEVEN || TRAINER_BATTLE_PARAM.opponentA == TRAINER_PW_KRIS_METEOR_FALLS))
         return MUS_HG_VS_CHAMPION;
 #endif
 

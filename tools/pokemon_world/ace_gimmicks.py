@@ -66,6 +66,8 @@ def parse():
 
 def region(t):
     f, n = t['file'], t['name'].upper()
+    if t['id'] == 'TRAINER_PW_LEAF_MT_SILVER':
+        return 'REGION_KANTO'
     if f == 'trainers.party':
         return 'REGION_SINNOH' if t['id'].startswith('TRAINER_SN_') else 'REGION_HOENN'
     if f == 'trainers_frlg.party':
@@ -110,7 +112,7 @@ def role(t):
             return 'Rival'
         if n == 'N':
             return 'Boss'
-        if n in ('CYNTHIA', 'RED', 'GREEN', 'ETHAN'):   # Ethan: Hoenn's post-game, at Meteor Falls
+        if n in ('CYNTHIA', 'RED', 'GREEN', 'ETHAN', 'KRIS', 'LEAF'):   # Ethan/Kris at Meteor Falls, Leaf on Mt. Silver
             return 'Champion'
         return None
     if c == 'rocket admin':
@@ -159,7 +161,9 @@ DIRECTIVES = [
     (H, 'GLACIA', E4, 'all', [('GLALIE', 'MEGA', 'FIRST')]),
     (H, 'WALLACE', None, 'all', [('MILOTIC', 'TERA', 'TYPE_DRAGON'), ('GYARADOS', 'MEGA', 'FIRST'), ('WHISCASH', 'DYNAMAX', None)]),  # the Delta Episode's
     (H, 'STEVEN', CHAMP, 'all', [('METAGROSS', 'MEGA', 'FIRST')]),   # Hoenn's Champion (TRAINER_WALLACE's battle)
-    (H, 'ETHAN', CHAMP, 'all', [('AMPHAROS', 'MEGA', 'FIRST'), ('TYPHLOSION', 'Z', 'ITEM_FIRIUM_Z'), ('GYARADOS', 'DYNAMAX', None), ('TOGEKISS', 'TERA', 'TYPE_FAIRY')]),
+    (H, 'ETHAN', CHAMP, 'all', [('FERALIGATR', 'MEGA', 'FIRST'), ('TYPHLOSION', 'Z', 'ITEM_FIRIUM_Z'), ('GYARADOS', 'DYNAMAX', None), ('TOGEKISS', 'TERA', 'TYPE_FAIRY')]),
+    (H, 'KRIS', CHAMP, 'all', [('MEGANIUM', 'MEGA', 'FIRST'), ('TYPHLOSION', 'Z', 'ITEM_FIRIUM_Z'), ('GYARADOS', 'DYNAMAX', None), ('TOGEKISS', 'TERA', 'TYPE_FAIRY')]),
+    (K, 'LEAF', CHAMP, 'all', [('VENUSAUR', 'MEGA', 'FIRST')]),
     (S, 'GARDENIA', GYM, 'all', [('ROSERADE', 'TERA', 'TYPE_POISON')]),
     (S, 'WAKE', GYM, 'all', [('LUDICOLO', 'DYNAMAX', None)]),
     (S, 'VOLKNER', GYM, 'all', [('RAICHU', 'MEGA', 'SECOND'), ('ELECTIVIRE', 'DYNAMAX', None)]),
