@@ -31676,6 +31676,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Recover
 - Dragon Tail
+
 === TRAINER_PW_KRIS_METEOR_FALLS ===
 Name: KRIS
 Class: TRAINER_CLASS_PKMN_TRAINER_1
