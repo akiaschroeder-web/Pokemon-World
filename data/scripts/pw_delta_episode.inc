@@ -70,6 +70,7 @@ PW_Delta_EventScript_BrendanRunsUp::
 @ Petalburg: Tabitha at Wally's door
 PW_Delta_EventScript_PetalburgTabitha::
 	lockall
+	goto_if_ne VAR_PW_DELTA_EPISODE, DELTA_PETALBURG, PW_Delta_EventScript_WallyAfterTabitha
 	msgbox PW_Delta_Text_TabithaWally, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PETALBURG_DELTA_TABITHA, Common_Movement_FacePlayer
@@ -91,6 +92,13 @@ PW_Delta_EventScript_PetalburgTabitha::
 	delay 30
 	closemessage
 	setvar VAR_PW_DELTA_EPISODE, DELTA_DEVON
+	releaseall
+	end
+
+@ Wally, after Tabitha has gone (he stays outside his house until the player leaves)
+PW_Delta_EventScript_WallyAfterTabitha::
+	faceplayer
+	msgbox PW_Delta_Text_WallyAfter, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -674,6 +682,11 @@ PW_Delta_Text_WallyThanks:
 	.string "Why would TEAM MAGMA want KEY STONES\n"
 	.string "again, after everything that\l"
 	.string "happened?$"
+
+PW_Delta_Text_WallyAfter:
+	.string "WALLY: Thanks again, {PLAYER}.\n"
+	.string "STEVEN needs you at DEVON, right?\p"
+	.string "I'll be fine. Go!$"
 
 PW_Delta_Text_StevenCallDevon:
 	.string "… … … … … …\n"

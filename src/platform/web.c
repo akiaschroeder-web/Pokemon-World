@@ -293,6 +293,12 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugSongStatus(void)
     struct MusicPlayerInfo *mp = gMPlayTable[song->ms].info;
     emscripten_log(1, "[song] %d: player %d, %s, status %08x, tracks %d", sSongPlayed - BW_SONGS_START, song->ms,
         mp->songHeader == song->header ? "its song" : "another song", mp->status, song->header->trackCount);
+    {
+        u32 i, bgm = 0xFFFF;
+        for (i = 0; i <= BW_SONGS_END; i++)
+            if (gSongTable[i].header == gMPlayInfo_BGM.songHeader) { bgm = i; break; }
+        emscripten_log(1, "[song] BGM song %u, map music %u", bgm, GetCurrentMapMusic());
+    }
 }
 
 // The harness: 1 while a script or message has the player (it presses A until this is 0).
