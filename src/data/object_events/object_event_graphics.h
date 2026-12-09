@@ -390,7 +390,7 @@ const u32 gObjectEventPic_PwShadowLugia[] = INCGFX_U32("graphics/object_events/p
 const u16 gObjectEventPal_PwShadowLugia[] = INCGFX_U16("graphics/object_events/palettes/pw_shadow_lugia.pal", ".gbapal");
 const u32 gObjectEventPic_PwSkylaPlane[] = INCGFX_U32("graphics/object_events/pics/misc/pw_skyla_plane.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u16 gObjectEventPal_PwSkylaPlane[] = INCGFX_U16("graphics/object_events/palettes/pw_skyla_plane.pal", ".gbapal");
-const u32 gObjectEventPic_PwZinnia[] = INCGFX_U32("graphics/object_events/pics/people/pw_zinnia.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u32 gObjectEventPic_PwZinnia[] = INCGFX_U32("graphics/object_events/pics/people/pw_zinnia.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PwZinnia[] = INCGFX_U16("graphics/object_events/palettes/pw_zinnia.pal", ".gbapal");
 
 const u16 gObjectEventPaletteLight[] = INCGFX_U16("graphics/object_events/palettes/light.pal", ".gbapal");
