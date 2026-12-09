@@ -1068,7 +1068,7 @@ PW_Delta_Text_ZinniaLetter:
 	.string "story ends happily because of you.\p"
 	.string "I gave the KEY STONES back to their\n"
 	.string "owners. Maybe someday we'll meet\l"
-	.string "again, in another sky. —Z”$"
+	.string "again, in another sky. -Z”$"
 
 PW_Delta_Text_Ending3:
 	.string "That night, a meteor shower fell\n"
