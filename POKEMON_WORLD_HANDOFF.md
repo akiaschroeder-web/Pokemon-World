@@ -50,6 +50,23 @@ The Heart & Soul and Sinnoh developers gave permission to use their work as long
 - Asyncify: `VBlankIntrWait` draws the frame, runs the V-blank interrupt, then yields to the browser.
 - Sound: `src/m4a_1.s` is replaced by C. `src/platform/m4a_engine.c` is the sequencer and `SoundMain`; `sound_mixer.c` mixes the PCM channels (envelopes, reverb, reversed and compressed cries) in float at 42048 Hz, 704 samples per frame; `cgb_audio.c` plays the Game Boy channels from the `REG_NRxx` registers that `CgbSound` (in `src/m4a.c`, unchanged) writes. `VBlankIntrWait` hands each frame's samples to `Module.pwQueueAudio` in `platform/web/pokeworld.js`, which queues about 70 ms and plays it through an AudioWorklet (or a ScriptProcessorNode). The AudioContext starts on the first touch or key press. In turbo mode sound is dropped.
   - **Recorded music** (`tools/pokemon_world/streamed_music.py DIR_WITH_BRSTMS`, needs ffmpeg): BRSTM rips with their loop points become 8-second AAC pieces (`platform/web/music/<track>/<n>.m4a`, copied to the site; each runs 50 ms on into the next, the last into the loop start) and `MUS_STREAM_*` song ids (after Galar's). On the web build each is a silent looping song (`sound/songs/mus_stream.s`), so it starts/stops/fades/ducks like any song; every V-blank `SendMusicStream` (`src/platform/web.c`) tells `Module.pwMusicStream` which one the BGM player is on and its volume, and the page plays the pieces back to back on the audio clock, crossfading over the overlap and loading ~6 s ahead. Every track's first piece is fetched when the page opens, so music starts with the battle (`MUSIC_VOLUME` sets its level next to the GBA sound; `Module.pwMusicInfo()` shows the state, `late` counts pieces that weren't ready in time). Whole tracks were tried first: they took several seconds to load and decode on a phone and ~35-65 MB decoded. On the GBA ROM each id is a stand-in GBA song (`STANDIN` in the script). The BRSTMs aren't in the repo: to add tracks, run the script on a folder with them (tracks already converted are kept); add new ones to `TRACKS`.
+    - Adding tracks (how the Zinnia, Alola and Giovanni tracks went in, Dec 2026):
+      1. Put the user's files in one folder (any names). `.brstm` and 3DS `.bcstm` carry their own loop points
+         (`brstm_info` / `bcstm_info`). Other audio (`.mp3/.ogg/.wav/.flac`) needs its loop in `AUDIO_LOOPS`
+         (samples at `AUDIO_RATE`), found by matching the track against itself (Zame's Zinnia remix).
+      2. Add a `TRACKS` row: (`NAME`, the end of the file name in lower-case letters/digits only, e.g.
+         "battleelitefour" for "Pokémon Sun & Moon - Battle! Elite Four.bcstm", a GBA stand-in song, a note).
+         If two different files match one key, it stops; make the key longer (e.g. "sunmoonultraspace").
+         Files that match nothing are listed as "not used".
+      3. A short tune that plays once: add it to `JINGLES` (it gets 2 s of silence it then loops on).
+      4. Run `python3 tools/pokemon_world/streamed_music.py FOLDER`. Tracks whose files aren't in the folder are
+         kept from the earlier run (`platform/web/music/streamed.json` + their piece folders), so you only need
+         the new files. Commit the new `platform/web/music/<track>/` pieces and the generated headers.
+      5. Hook the `MUS_STREAM_<NAME>` id up where it plays: a battle's music in `GetBattleBGM` (src/pokemon.c,
+         e.g. Giovanni by trainer pic; the Alola story through `PW_AlolaBattleMusic` in src/pw_alola.c), a map's
+         music in its map.json "music" (Ultra worlds, set by alola_maps.py), a scene with `playbgm`/`fadenewbgm`,
+         a jingle with `playbgm` then the map music back (alola_scripts.py `ObtainZ`).
+      6. Credit the source when asked (Zame: PROJECT_CREDITS.md + the video link in the TRACKS comment).
     - In use: Galar's battle music (`GetGalarBattleBGM` in `src/pokemon.c`: wild, trainers, rivals, Gym Leaders/Elite Four, Team Yell, Macro Cosmos, Leon, Mustard's last battle, the first Slumbering Weald encounter (TRAINER_SWSH_9/10), Max Raids; trainers by id in the generated `src/data/streamed_music_galar.h`) and `GetPwLegendaryBGM` (any region: the legendary birds incl. Galarian, Zacian/Zamazenta, Eternatus, Calyrex and its riders, Glastrier/Spectrier; Regieleki/Regidrago get the Regi theme).
     - Converted but not used yet: Battle Tower boss, Eternatus phases 2/3. The Gym Leader showdown is one file with both parts, played straight through (no switch at the last Pokémon yet).
   - Testing: `AUDIOLOG=1` makes the page log loudness, active channels and cries once a second; the drive.js step `["audio", "name", frames]` writes `name.wav`.
