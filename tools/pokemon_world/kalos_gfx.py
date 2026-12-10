@@ -62,8 +62,8 @@ def figures(im, n):
     w, h = im.size
     px = im.load()
     mask = [1 if px[x, y][3] >= 128 else 0 for y in range(h) for x in range(w)]
-    comps = sorted(ndp.components(mask, w, h), key=len, reverse=True)
-    big = comps[:n]
+    comps = [c for c in sorted(ndp.components(mask, w, h), key=len, reverse=True) if len(c) >= 6]
+    big = comps[:n]                                   # (specks of a few pixels are dropped)
     groups = [list(c) for c in big]
     for c in comps[n:]:
         cx = sum(p[0] for p in c) / len(c)
@@ -144,11 +144,31 @@ def front_korrina_gym():
     return {'korrina_gym': figures(src('korrina_gym_front.png'), 1)[0]}
 
 
+def resample(im, period, phase):
+    """An AI-upscaled pixel-art picture back on its pixel grid: each output pixel is the commonest
+    colour (opaque or not) near the centre of its cell."""
+    w, h = int((im.width - phase[0]) / period[0]), int((im.height - phase[1]) / period[1])
+    out = Image.new('RGBA', (w, h))
+    s, d = im.load(), out.load()
+    r = max(1, int(min(period) / 5))
+    for y in range(h):
+        for x in range(w):
+            cx = int(phase[0] + (x + 0.5) * period[0]); cy = int(phase[1] + (y + 0.5) * period[1])
+            votes = Counter()
+            for yy in range(cy - r, cy + r + 1):
+                for xx in range(cx - r, cx + r + 1):
+                    if 0 <= xx < im.width and 0 <= yy < im.height:
+                        p = s[xx, yy]
+                        votes[(p[0] & 0xF8, p[1] & 0xF8, p[2] & 0xF8, 255) if p[3] >= 128 else T] += 1
+            d[x, y] = votes.most_common(1)[0][0]
+    return out
+
+
 def front_korrina_modern():
-    im = solid(src('korrina_modern_front.png'))
-    fig = im.crop(im.getbbox())
-    s = 64 / fig.height
-    return {'korrina': ndp.downscale(fig, s)}
+    # an AI upscale on an uneven grid of about 13.4 pixels: back to its pixels, then shrunk to fit
+    im = src('korrina_modern_front_v2.png')
+    fig = figures(resample(im, (13.4, 13.3), (4, 6)), 1)[0]
+    return {'korrina': ndp.downscale(fig, 0.5)}          # 50x120: an exact half shrinks cleanest
 
 
 def make_fronts():
@@ -440,15 +460,56 @@ def save_walk(name, frames, w=16, recolour=None):
     return sheet
 
 
-# Korrina's modern look on her Gym sheet: helmet -> visor cap, red suit -> white top and
-# blue/green shorts (filled in by korrina_colours() once the Gym sheet's colours are known)
-KORRINA_MODERN = {}
+# Korrina's modern look on her Gym sheet (her modern front: an open-topped pink-and-white visor
+# with blue stripes, blonde hair on top, white top and shorts with green trim, light blue belt).
+# Rows are counted from the top of her head (it bobs when walking): the helmet's dome becomes
+# hair, its band (with the red goggles) the visor, and the body below takes the outfit.
+DOME, BAND = 6, 10                    # head rows [0, 6) dome, [6, 10) band; the body from row 12
+KORRINA_DOME = {
+    (248, 248, 248): (255, 255, 151), (253, 253, 253): (255, 255, 151), (232, 232, 232): (255, 255, 151),
+    (197, 205, 205): (255, 255, 151), (160, 153, 150): (216, 214, 124), (142, 137, 134): (216, 214, 124),
+    (116, 108, 105): (204, 176, 91), (238, 90, 98): (216, 214, 124), (243, 105, 113): (216, 214, 124),
+    (190, 20, 29): (204, 176, 91),
+}
+KORRINA_BAND = {
+    (160, 153, 150): (232, 176, 216), (142, 137, 134): (216, 150, 200), (116, 108, 105): (200, 120, 176),
+    (197, 205, 205): (248, 216, 240), (238, 90, 98): (72, 112, 216), (243, 105, 113): (104, 152, 232),
+    (190, 20, 29): (48, 72, 168),
+}
+KORRINA_BODY = {
+    (238, 90, 98): (240, 240, 240), (243, 105, 113): (248, 248, 248), (190, 20, 29): (112, 192, 40),
+    (197, 205, 205): (120, 192, 232), (116, 108, 105): (176, 176, 192), (160, 153, 150): (216, 216, 224),
+}
+
+
+def korrina_modern(frame):
+    out = frame.copy()
+    px = out.load()
+    top = out.getbbox()[1]
+    for y in range(out.height):
+        r = y - top
+        m = KORRINA_DOME if r < DOME else KORRINA_BAND if r < BAND else {} if r < 12 else KORRINA_BODY
+        for x in range(out.width):
+            p = px[x, y]
+            if not nd.opaque(p):
+                continue
+            c = p[:3]
+            if r < DOME and c == (0, 0, 0):
+                # the helmet's inner shading lines: hair outline brown, unless on the silhouette
+                edge = any(not (0 <= x + a < out.width and 0 <= y + b < out.height) or not nd.opaque(px[x + a, y + b])
+                           for a, b in ((1, 0), (-1, 0), (0, -1)))
+                if not edge:
+                    px[x, y] = (104, 78, 51, 255)
+                continue
+            if c in m:
+                px[x, y] = m[c] + (255,)
+    return out
 
 
 def make_korrina():
     walk = korrina_gym_walk()
     gym = save_walk('korrina_gym', walk)
-    modern = save_walk('korrina', walk, recolour=KORRINA_MODERN) if KORRINA_MODERN else None
+    modern = save_walk('korrina', [korrina_modern(f) for f in walk])
     return gym, modern
 
 
