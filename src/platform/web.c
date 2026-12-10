@@ -615,6 +615,15 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugGiveItem(int item)
     emscripten_log(1, "[gim] bag has item %d: %d", item, CheckBagHasItem(item, 1));
 }
 
+// The harness: take an item out of the bag (all of it)
+EMSCRIPTEN_KEEPALIVE void Web_DebugRemoveItem(int item)
+{
+    u16 n = CountTotalItemQuantityInBag(item);
+    if (n)
+        RemoveBagItem(item, n);
+    emscripten_log(1, "[gim] bag has item %d: %d", item, CheckBagHasItem(item, 1));
+}
+
 // The harness: open the Badge Case from the field; mask = the Unova badges to set first (bit n: badge n + 1)
 EMSCRIPTEN_KEEPALIVE void Web_DebugShowBadgeCase(int mask)
 {
