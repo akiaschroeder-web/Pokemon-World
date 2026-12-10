@@ -168,7 +168,12 @@ def front_korrina_modern():
     # an AI upscale on an uneven grid of about 13.4 pixels: back to its pixels, then shrunk to fit
     im = src('korrina_modern_front_v2.png')
     fig = figures(resample(im, (13.4, 13.3), (4, 6)), 1)[0]
-    return {'korrina': ndp.downscale(fig, 0.5)}          # 50x120: an exact half shrinks cleanest
+    # 50x120 is too tall for 64x64: her ribbon is trimmed (the top 16 rows) so she shrinks less
+    fig = fig.crop((0, RIBBON_TRIM, fig.width, fig.height))
+    return {'korrina': fig.crop(fig.getbbox())}
+
+
+RIBBON_TRIM = 16                                         # owner's pick of 12/16/20
 
 
 def make_fronts():
