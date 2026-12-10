@@ -57,8 +57,8 @@ Scene("The ring", "GoldenrodCity_Hns, the crossroads 33,24", [
 
 Scene("Hyperspace Goldenrod", "Hyperspace GoldenrodCity_Hns, arrive at 33,25", [
     N("Arrive facing up at (33,25). Hyperspace mode: colours inverted, a slow horizontal ripple on the map "
-      "(NEW effect, planned), the Pokémon World ambience replaced by a low hum [music: X/Y or Z-A hyperspace "
-      "track when sent]. {HERO} and Korrina step out behind the player (they appear with "
+      "(NEW effect, planned), the Pokémon World ambience replaced by a low hum [music: Z-A's Hyperspace "
+      "Lumiose (MUS_STREAM_ZA_HYPERSPACE)]. {HERO} and Korrina step out behind the player (they appear with "
       "[FLDEFF_OW_ENCOUNTER_SPAWN_ANIM]). The ring behind them hangs in the air, still open. Nobody is in the "
       "streets. A green, hexagonal object lies on the ground at (34,25): the Zygarde Cube."),
     T("KalosHyper_Arrive",

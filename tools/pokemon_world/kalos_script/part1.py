@@ -35,7 +35,7 @@ INTRO = ("The Kalos update starts after the player has cleared Johto's Indigo Le
 SCENES = [
 Scene("Goldenrod — a collision", "GoldenrodCity_Hns, 33,33", [
     N("Trigger: the player steps onto the crossroads south of the Radio Tower with the Indigo League cleared. "
-      "[music: Z-A's Lumiose City theme fades in over Goldenrod's.] {FRIEND} comes running north from the "
+      "[music: Z-A's Lumiose City theme (MUS_STREAM_ZA_LUMIOSE_CITY) fades in over Goldenrod's.] {FRIEND} comes running north from the "
       "station road with an armful of flyers, looking back over a shoulder, and walks straight into the player. "
       "[ShakeCamera, small] Both get [emote !]. Flyers scatter: [FLDEFF_ASH] recoloured as paper, drifting "
       "on the wind (NEW recolour only)."),
@@ -205,7 +205,7 @@ Scene("A moment for AZ", "Team MZ's room, the window (9,2)", [
     T("KalosAZ_Later",
       ("{FRIEND}", "Another time, then. He'd have liked you. He liked people who didn't pry.")),
     N("YES: Everyone gathers. {FRIEND} walks to the window; the others turn to face it. [music: X/Y's AZ theme, "
-      "quietly, when the owner sends it.]"),
+      "quietly (MUS_STREAM_KALOS_AZ).]"),
     T("KalosAZ_Story",
       ("{FRIEND}", "AZ owned Hotel Z, in Lumiose. He gave me my first job there. Carrying bags, mostly. "
                    "Badly."),

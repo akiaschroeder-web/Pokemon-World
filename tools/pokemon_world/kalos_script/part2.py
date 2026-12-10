@@ -12,7 +12,7 @@ INTRO = ("Fifty one-time Royale Trainers, two per rank from Z to B, levels 45 to
 
 RANKUP = [
     N("After the second Trainer of a rank: the Royale Card buzzes [ShakeScreen, 1 frame, tiny] and a jingle "
-      "plays [music: Z-A's rank-up fanfare, when the owner sends it]. {RANK} is the new rank."),
+      "plays [music: Z-A's rank-up jingle (MUS_STREAM_ZA_RANK_UP), then the map's music again]. {RANK} is the new rank."),
     N("The player pulls out the Card and looks at it [walk in place, facing down]."),
     T("KalosRoyale_RankUp",
       (None, "The Royale Card is buzzing!"),
