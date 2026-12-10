@@ -587,6 +587,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_PwAlolaKahili, OBJ_EVENT_PAL_TAG_PW_ALOLA_KAHILI},
     {gObjectEventPal_PwAlolaUltraWormhole, OBJ_EVENT_PAL_TAG_PW_ALOLA_ULTRA_WORMHOLE},
     {gObjectEventPal_PwAlolaGiantWormhole, OBJ_EVENT_PAL_TAG_PW_ALOLA_GIANT_WORMHOLE},
+    {gObjectEventPal_PwAlolaUltraWormholeOut, OBJ_EVENT_PAL_TAG_PW_ALOLA_ULTRA_WORMHOLE_OUT},
 // END PW_ALOLA_GFX 
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},

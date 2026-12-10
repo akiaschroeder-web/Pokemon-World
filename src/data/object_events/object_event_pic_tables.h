@@ -1665,6 +1665,18 @@ static const struct SpriteFrameImage sPicTable_PwAlolaGiantWormhole[] = {
     overworld_frame(gObjectEventPic_PwAlolaGiantWormhole, 8, 8, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_PwAlolaUltraWormholeOut[] = {
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 6),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 7),
+    overworld_frame(gObjectEventPic_PwAlolaUltraWormholeOut, 4, 4, 8),
+};
+
 // END PW_ALOLA_GFX 
 static const struct SpriteFrameImage sPicTable_PwZinnia[] = {
     overworld_frame(gObjectEventPic_PwZinnia, 2, 4, 0),

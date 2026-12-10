@@ -1585,6 +1585,7 @@ PW_Alola_EventScript_ClearingTalk::
 PW_Alola_EventScript_ClearingArrive::
 	lockall
 	setvar VAR_TEMP_0, 1
+	goto_if_ge VAR_PW_ALOLA_STEPS, 6, PW_Alola_EventScript_ClearingBackFromPortal
 	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_JoinTheLine
 	waitmovement 0
 	special PW_AlolaBufferStrings
@@ -1828,7 +1829,21 @@ PW_Alola_EventScript_Claim:
 	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_ClaimNo
 	copyvar VAR_PW_ALOLA_LEGEND, VAR_0x8004
 	setvar VAR_PW_ALOLA_FINALE, FINALE_LEGEND
-	goto_if_eq VAR_0x8004, SPECIES_LUNALA, PW_Alola_EventScript_ClaimGiveLunala
+	@ a full party: the player picks one to go to the PC, so the legend joins the team
+	getpartysize
+	goto_if_lt VAR_RESULT, PARTY_SIZE, PW_Alola_EventScript_ClaimGive
+	msgbox PW_Alola_EventScript_Text_PartyFull, MSGBOX_DEFAULT
+	closemessage
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, PW_Alola_EventScript_ClaimGive
+	specialvar VAR_RESULT, PW_AlolaSendPartyMonToPC
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, PW_Alola_EventScript_ClaimGive
+	bufferspeciesname STR_VAR_1, VAR_PW_ALOLA_LEGEND
+	msgbox PW_Alola_EventScript_Text_SentToPC, MSGBOX_DEFAULT
+PW_Alola_EventScript_ClaimGive:
+	bufferspeciesname STR_VAR_1, VAR_PW_ALOLA_LEGEND
+	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, PW_Alola_EventScript_ClaimGiveLunala
 	givemon SPECIES_SOLGALEO, 70, ITEM_SOLGANIUM_Z
 	goto PW_Alola_EventScript_Claimed
 PW_Alola_EventScript_ClaimGiveLunala:
@@ -1867,6 +1882,12 @@ PW_Alola_EventScript_ClaimNo:
 	release
 	end
 
+PW_Alola_EventScript_Text_PartyFull:
+	.string "Your party is full!\nChoose a POKéMON to send to the PC\l"
+	.string "so {STR_VAR_1} can join your team.$"
+PW_Alola_EventScript_Text_SentToPC:
+	.string "{STR_VAR_2} was sent to the PC.$"
+
 @ Necrozma takes the other legend; the player and Hau against it
 PW_Alola_EventScript_NecrozmaBattle:
 	lockall
@@ -1880,13 +1901,21 @@ PW_Alola_EventScript_NecrozmaFuse:
 	closemessage
 	@ it lunges at the legend that's left, and the two become one in a blinding light
 	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, PW_Alola_EventScript_NecrozmaGoesSolgaleo
+	setvar VAR_0x8004, 14
+	setvar VAR_0x8005, 6
+	special PW_AlolaCameraPan
 	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_NecrozmaToLunala
-	waitmovement 0
+	waitmovement LOCALID_CAMERA
+	waitmovement LOCALID_PW_ALOLA_CLEARING_NECROZMA
 	playmoncry SPECIES_LUNALA, CRY_MODE_FAINT
 	goto PW_Alola_EventScript_NecrozmaFusing
 PW_Alola_EventScript_NecrozmaGoesSolgaleo:
+	setvar VAR_0x8004, 8
+	setvar VAR_0x8005, 6
+	special PW_AlolaCameraPan
 	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_NecrozmaToSolgaleo
-	waitmovement 0
+	waitmovement LOCALID_CAMERA
+	waitmovement LOCALID_PW_ALOLA_CLEARING_NECROZMA
 	playmoncry SPECIES_SOLGALEO, CRY_MODE_FAINT
 PW_Alola_EventScript_NecrozmaFusing:
 	playse SE_M_PSYBEAM
@@ -1904,6 +1933,11 @@ PW_Alola_EventScript_NecrozmaFusing:
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Fuse, MSGBOX_DEFAULT
 	closemessage
+	@ back to the player
+	setvar VAR_0x8004, 0xFFFF
+	special PW_AlolaCameraPan
+	waitmovement LOCALID_CAMERA
+	special PW_AlolaCameraDone
 	applymovement LOCALID_PW_ALOLA_CLEARING_HAU, PW_Alola_EventScript_Movement_Brace
 	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_Brace
 	waitmovement 0
@@ -1934,10 +1968,16 @@ PW_Alola_EventScript_NecrozmaFight:
 PW_Alola_EventScript_IntoThePortal:
 	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_PlayerToPortal
 	waitmovement 0
+PW_Alola_EventScript_IntoThePortalNow::
+	lockall
 	playse SE_WARP_IN
 	call PW_Alola_EventScript_Flash
 	warp MAP_PW_ALOLA_ARENA, 13, 15
 	waitstate
+	releaseall
+	end
+@ back out of Necrozma's realm to get ready: the scene is over, the wormhole's mouth leads back in
+PW_Alola_EventScript_ClearingBackFromPortal:
 	releaseall
 	end
 PW_Alola_EventScript_NecrozmaLost:
@@ -1948,15 +1988,33 @@ PW_Alola_EventScript_NecrozmaLost:
 
 @ the arena inside the portal: Ultra Necrozma, alone, uncatchable, every stat raised
 PwAlola_Arena_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Alola_EventScript_ArenaOnFrame
 	.byte 0
-PW_Alola_EventScript_ArenaOnFrame:
-	map_script_2 VAR_TEMP_0, 0, PW_Alola_EventScript_Arena
-	.2byte 0
 
-PW_Alola_EventScript_Arena:
+PW_Alola_EventScript_ArenaRock::
+	msgbox PW_Alola_EventScript_Text_ArenaRock, MSGBOX_SIGN
+	end
+PW_Alola_EventScript_Text_ArenaRock:
+	.string "A heavy rock sits over the way down.\nThere's no going back that way.$"
+
+@ the upside-down portal: back to the clearing to get ready
+PW_Alola_EventScript_ArenaExit::
 	lockall
-	setvar VAR_TEMP_0, 1
+	msgbox PW_Alola_EventScript_Text_ArenaExit, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Alola_EventScript_ArenaExitNo
+	closemessage
+	playse SE_WARP_IN
+	call PW_Alola_EventScript_Flash
+	warp MAP_PW_ALOLA_CLEARING, 11, 7
+	waitstate
+PW_Alola_EventScript_ArenaExitNo:
+	releaseall
+	end
+PW_Alola_EventScript_Text_ArenaExit:
+	.string "The portal leads back to the clearing.\nGo back and get ready?$"
+
+@ talk to Necrozma
+PW_Alola_EventScript_Arena::
+	lockall
 	goto_if_ge VAR_PW_ALOLA_FINALE, FINALE_DONE, PW_Alola_EventScript_ArenaLeave
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaArena_1, MSGBOX_DEFAULT

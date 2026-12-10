@@ -403,6 +403,9 @@ def make_wormholes():
     idx, C = quantize_frames(frames)
     pal = save_indexed(f'{OW_DIR}/ultra_wormhole.png', np.concatenate(idx, 1), C)
     write_pal('ultra_wormhole', pal)
+    # the way back out of an Ultra Space world: the same portal, upside down
+    pal = save_indexed(f'{OW_DIR}/ultra_wormhole_out.png', np.concatenate([np.flipud(f) for f in idx], 1), C)
+    write_pal('ultra_wormhole_out', pal)
     # the giant wormhole: the source's 9 frames on a 4-wide grid of 132-pixel cells (2x), each shrunk to 64x64
     src = load('ultra_wormhole.png')
     big = []
@@ -451,7 +454,7 @@ def replace_block(path, text, start_pat, before=None, tag=''):
 
 
 def glue(widths):
-    objs = OW_NAMES + ['ultra_wormhole', 'giant_wormhole']
+    objs = OW_NAMES + ['ultra_wormhole', 'giant_wormhole', 'ultra_wormhole_out']
     enum = ''.join(f'    OBJ_EVENT_GFX_PW_ALOLA_{n.upper()},\n' for n in objs)
     replace_block('include/constants/event_objects.h', enum, '    NUM_OBJ_EVENT_GFX,', before=True, tag='GFX_IDS')
     tags = ''.join(f'#define OBJ_EVENT_PAL_TAG_PW_ALOLA_{n.upper():<20} 0x{PAL_TAG_BASE + i:04X}\n'
@@ -543,6 +546,7 @@ def main():
     make_wormholes()
     widths['ultra_wormhole'] = 32
     widths['giant_wormhole'] = 64
+    widths['ultra_wormhole_out'] = 32
     glue(widths)
     print('fronts', len(FRONT_NAMES), 'backs', len(BACK_NAMES), 'overworlds', widths)
 

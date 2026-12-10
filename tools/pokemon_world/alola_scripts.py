@@ -964,6 +964,7 @@ PwAlola_Clearing_MapScripts::
 {P}ClearingArrive::
 	lockall
 	setvar VAR_TEMP_0, 1
+	goto_if_ge VAR_PW_ALOLA_STEPS, 6, {P}ClearingBackFromPortal
 	applymovement LOCALID_PLAYER, {P}Movement_JoinTheLine
 	waitmovement 0
 	special PW_AlolaBufferStrings
@@ -1098,7 +1099,21 @@ emit(f"""
 	goto_if_eq VAR_RESULT, NO, {P}ClaimNo
 	copyvar VAR_PW_ALOLA_LEGEND, VAR_0x8004
 	setvar VAR_PW_ALOLA_FINALE, FINALE_LEGEND
-	goto_if_eq VAR_0x8004, SPECIES_LUNALA, {P}ClaimGiveLunala
+	@ a full party: the player picks one to go to the PC, so the legend joins the team
+	getpartysize
+	goto_if_lt VAR_RESULT, PARTY_SIZE, {P}ClaimGive
+	msgbox {P}Text_PartyFull, MSGBOX_DEFAULT
+	closemessage
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, {P}ClaimGive
+	specialvar VAR_RESULT, PW_AlolaSendPartyMonToPC
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, {P}ClaimGive
+	bufferspeciesname STR_VAR_1, VAR_PW_ALOLA_LEGEND
+	msgbox {P}Text_SentToPC, MSGBOX_DEFAULT
+{P}ClaimGive:
+	bufferspeciesname STR_VAR_1, VAR_PW_ALOLA_LEGEND
+	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, {P}ClaimGiveLunala
 	givemon SPECIES_SOLGALEO, 70, ITEM_SOLGANIUM_Z
 	goto {P}Claimed
 {P}ClaimGiveLunala:
@@ -1137,6 +1152,12 @@ emit(f"""
 	release
 	end
 
+{P}Text_PartyFull:
+	.string "Your party is full!\\nChoose a POKéMON to send to the PC\\l"
+	.string "so {{STR_VAR_1}} can join your team.$"
+{P}Text_SentToPC:
+	.string "{{STR_VAR_2}} was sent to the PC.$"
+
 @ Necrozma takes the other legend; the player and Hau against it
 {P}NecrozmaBattle:
 	lockall
@@ -1150,13 +1171,21 @@ emit(f"""
 	closemessage
 	@ it lunges at the legend that's left, and the two become one in a blinding light
 	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, {P}NecrozmaGoesSolgaleo
+	setvar VAR_0x8004, 14
+	setvar VAR_0x8005, 6
+	special PW_AlolaCameraPan
 	applymovement {CL}NECROZMA, {P}Movement_NecrozmaToLunala
-	waitmovement 0
+	waitmovement LOCALID_CAMERA
+	waitmovement {CL}NECROZMA
 	playmoncry SPECIES_LUNALA, CRY_MODE_FAINT
 	goto {P}NecrozmaFusing
 {P}NecrozmaGoesSolgaleo:
+	setvar VAR_0x8004, 8
+	setvar VAR_0x8005, 6
+	special PW_AlolaCameraPan
 	applymovement {CL}NECROZMA, {P}Movement_NecrozmaToSolgaleo
-	waitmovement 0
+	waitmovement LOCALID_CAMERA
+	waitmovement {CL}NECROZMA
 	playmoncry SPECIES_SOLGALEO, CRY_MODE_FAINT
 {P}NecrozmaFusing:
 	playse SE_M_PSYBEAM
@@ -1174,6 +1203,11 @@ emit(f"""
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Fuse, MSGBOX_DEFAULT
 	closemessage
+	@ back to the player
+	setvar VAR_0x8004, 0xFFFF
+	special PW_AlolaCameraPan
+	waitmovement LOCALID_CAMERA
+	special PW_AlolaCameraDone
 	applymovement {CL}HAU, {P}Movement_Brace
 	applymovement LOCALID_PLAYER, {P}Movement_Brace
 	waitmovement 0
@@ -1204,10 +1238,16 @@ emit(f"""
 {P}IntoThePortal:
 	applymovement LOCALID_PLAYER, {P}Movement_PlayerToPortal
 	waitmovement 0
+{P}IntoThePortalNow::
+	lockall
 	playse SE_WARP_IN
 	call {P}Flash
 	warp MAP_PW_ALOLA_ARENA, 13, 15
 	waitstate
+	releaseall
+	end
+@ back out of Necrozma's realm to get ready: the scene is over, the wormhole's mouth leads back in
+{P}ClearingBackFromPortal:
 	releaseall
 	end
 {P}NecrozmaLost:
@@ -1218,15 +1258,33 @@ emit(f"""
 
 @ the arena inside the portal: Ultra Necrozma, alone, uncatchable, every stat raised
 PwAlola_Arena_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, {P}ArenaOnFrame
 	.byte 0
-{P}ArenaOnFrame:
-	map_script_2 VAR_TEMP_0, 0, {P}Arena
-	.2byte 0
 
-{P}Arena:
+{P}ArenaRock::
+	msgbox {P}Text_ArenaRock, MSGBOX_SIGN
+	end
+{P}Text_ArenaRock:
+	.string "A heavy rock sits over the way down.\\nThere's no going back that way.$"
+
+@ the upside-down portal: back to the clearing to get ready
+{P}ArenaExit::
 	lockall
-	setvar VAR_TEMP_0, 1
+	msgbox {P}Text_ArenaExit, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, {P}ArenaExitNo
+	closemessage
+	playse SE_WARP_IN
+	call {P}Flash
+	warp MAP_PW_ALOLA_CLEARING, 11, 7
+	waitstate
+{P}ArenaExitNo:
+	releaseall
+	end
+{P}Text_ArenaExit:
+	.string "The portal leads back to the clearing.\\nGo back and get ready?$"
+
+@ talk to Necrozma
+{P}Arena::
+	lockall
 	goto_if_ge VAR_PW_ALOLA_FINALE, FINALE_DONE, {P}ArenaLeave
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaArena_1, MSGBOX_DEFAULT

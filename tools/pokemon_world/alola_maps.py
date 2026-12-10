@@ -77,7 +77,12 @@ CLEARING_OBJS = [
     ('NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 15, 9, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 5'),
 ]
 ARENA_OBJS = [
-    ('ARENA_NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 13, 6, 'FACE_DOWN', '0x0', 'DARK && FINALE < FINALE_DONE'),
+    # talk to Necrozma to start; a rock over the tower's door; an upside-down portal back to the clearing
+    ('ARENA_NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 13, 6, 'WALK_IN_PLACE_DOWN', 'PW_Alola_EventScript_Arena',
+     'DARK && FINALE < FINALE_DONE'),
+    ('ARENA_ROCK', 'OBJ_EVENT_GFX_PUSHABLE_BOULDER', 16, 14, 'FACE_DOWN', 'PW_Alola_EventScript_ArenaRock', 'TRUE'),
+    ('ARENA_EXIT', 'OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE_OUT', 13, 17, 'FACE_DOWN', 'PW_Alola_EventScript_ArenaExit',
+     'DARK && FINALE < FINALE_DONE'),
 ]
 EXTRA_MAPS = [
     # name, source layout, crop, music, map section, objects
@@ -147,7 +152,10 @@ COORDS = {
     'Clearing': [{'type': 'trigger', 'x': 11, 'y': 13, 'elevation': 0, 'var': 'VAR_TEMP_0', 'var_value': '0',
                   'script': 'PW_Alola_EventScript_ClearingArrive'}]
                + [{'type': 'trigger', 'x': x, 'y': 20, 'elevation': 0, 'var': 'VAR_TEMP_F', 'var_value': '0',
-                   'script': 'PW_Alola_EventScript_ClearingExit'} for x in (10, 11, 12)],
+                   'script': 'PW_Alola_EventScript_ClearingExit'} for x in (10, 11, 12)]
+               # once Necrozma has fled into it: the giant wormhole's mouth leads into its realm
+               + [{'type': 'trigger', 'x': x, 'y': 5, 'elevation': 0, 'var': 'VAR_PW_ALOLA_STEPS', 'var_value': '6',
+                   'script': 'PW_Alola_EventScript_IntoThePortalNow'} for x in (10, 11, 12)],
 }
 
 

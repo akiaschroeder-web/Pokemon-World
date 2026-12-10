@@ -549,6 +549,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaMola
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaKahili;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaUltraWormhole;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaGiantWormhole;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaUltraWormholeOut;
 // END PW_ALOLA_GFX EXTERNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalPwEthanNormal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKrisNormal;
@@ -1092,6 +1093,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_PW_ALOLA_KAHILI] = &gObjectEventGraphicsInfo_PwAlolaKahili,
     [OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE] = &gObjectEventGraphicsInfo_PwAlolaUltraWormhole,
     [OBJ_EVENT_GFX_PW_ALOLA_GIANT_WORMHOLE] = &gObjectEventGraphicsInfo_PwAlolaGiantWormhole,
+    [OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE_OUT] = &gObjectEventGraphicsInfo_PwAlolaUltraWormholeOut,
 // END PW_ALOLA_GFX POINTERS
     [OBJ_EVENT_GFX_PW_ETHAN_NPC] = &gObjectEventGraphicsInfo_RivalPwEthanNormal,
     [OBJ_EVENT_GFX_PW_KRIS_NPC] = &gObjectEventGraphicsInfo_PwKrisNormal,

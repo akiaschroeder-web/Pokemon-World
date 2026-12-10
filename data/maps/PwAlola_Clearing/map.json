@@ -264,6 +264,33 @@
       "var": "VAR_TEMP_F",
       "var_value": "0",
       "script": "PW_Alola_EventScript_ClearingExit"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_PW_ALOLA_STEPS",
+      "var_value": "6",
+      "script": "PW_Alola_EventScript_IntoThePortalNow"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_PW_ALOLA_STEPS",
+      "var_value": "6",
+      "script": "PW_Alola_EventScript_IntoThePortalNow"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_PW_ALOLA_STEPS",
+      "var_value": "6",
+      "script": "PW_Alola_EventScript_IntoThePortalNow"
     }
   ],
   "bg_events": []

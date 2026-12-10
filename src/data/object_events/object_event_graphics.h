@@ -449,6 +449,8 @@ const u32 gObjectEventPic_PwAlolaUltraWormhole[] = INCGFX_U32("graphics/object_e
 const u16 gObjectEventPal_PwAlolaUltraWormhole[] = INCGFX_U16("graphics/object_events/palettes/pw_alola_ultra_wormhole.pal", ".gbapal");
 const u32 gObjectEventPic_PwAlolaGiantWormhole[] = INCGFX_U32("graphics/object_events/pics/people/pw_alola/giant_wormhole.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u16 gObjectEventPal_PwAlolaGiantWormhole[] = INCGFX_U16("graphics/object_events/palettes/pw_alola_giant_wormhole.pal", ".gbapal");
+const u32 gObjectEventPic_PwAlolaUltraWormholeOut[] = INCGFX_U32("graphics/object_events/pics/people/pw_alola/ultra_wormhole_out.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_PwAlolaUltraWormholeOut[] = INCGFX_U16("graphics/object_events/palettes/pw_alola_ultra_wormhole_out.pal", ".gbapal");
 // END PW_ALOLA_GFX 
 
 const u16 gObjectEventPaletteLight[] = INCGFX_U16("graphics/object_events/palettes/light.pal", ".gbapal");

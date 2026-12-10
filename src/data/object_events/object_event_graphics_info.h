@@ -4920,6 +4920,24 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaGiantWormho
     .images = sPicTable_PwAlolaGiantWormhole,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwAlolaUltraWormholeOut = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_ALOLA_ULTRA_WORMHOLE_OUT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_PwAlolaWormhole,
+    .images = sPicTable_PwAlolaUltraWormholeOut,
+};
+
 // END PW_ALOLA_GFX 
 // Pokémon World: Zinnia (the user's 32x48 sprite, centred at the bottom of 64x64 frames)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwZinnia = {

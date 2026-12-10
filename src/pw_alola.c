@@ -15,6 +15,7 @@
 #include "data.h"
 #include "event_data.h"
 #include "field_camera.h"
+#include "fieldmap.h"
 #include "field_screen_effect.h"
 #include "gpu_regs.h"
 #include "trig.h"
@@ -33,6 +34,10 @@
 #include "rtc.h"
 #include "script.h"
 #include "script_pokemon_util.h"
+#include "script_movement.h"
+#include "event_object_movement.h"
+#include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "string_util.h"
 #include "constants/battle.h"
 #include "constants/flags.h"
@@ -629,4 +634,79 @@ void PW_AlolaLoneWildMon(void)
 {
     u16 hp = 0;
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_HP, &hp);
+}
+
+// special: the camera glides to map tile (VAR_0x8004, VAR_0x8005) (the fused Necrozma scene); VAR_0x8004 = 0xFFFF
+// glides it back to the player and hands the view back. The script waits with "waitmovement LOCALID_CAMERA".
+extern void SpawnCameraObject(void);
+extern void RemoveCameraObject(void);
+static EWRAM_DATA u8 sCameraPath[40] = {0};
+static EWRAM_DATA bool8 sCameraOut = FALSE;
+void PW_AlolaCameraPan(void)
+{
+    u8 objId;
+    s16 x, y, tx, ty;
+    u32 n = 0;
+
+    if (!sCameraOut)
+    {
+        SpawnCameraObject();
+        sCameraOut = TRUE;
+    }
+    if (!TryGetObjectEventIdByLocalIdAndMap(LOCALID_CAMERA, gSaveBlock1Ptr->location.mapNum,
+                                            gSaveBlock1Ptr->location.mapGroup, &objId))
+        return;
+    x = gObjectEvents[objId].currentCoords.x - MAP_OFFSET;
+    y = gObjectEvents[objId].currentCoords.y - MAP_OFFSET;
+    if (gSpecialVar_0x8004 == 0xFFFF)
+    {
+        tx = gSaveBlock1Ptr->pos.x;
+        ty = gSaveBlock1Ptr->pos.y;
+    }
+    else
+    {
+        tx = gSpecialVar_0x8004;
+        ty = gSpecialVar_0x8005;
+    }
+    while (x != tx && n < ARRAY_COUNT(sCameraPath) - 1)
+    {
+        sCameraPath[n++] = x < tx ? MOVEMENT_ACTION_WALK_NORMAL_RIGHT : MOVEMENT_ACTION_WALK_NORMAL_LEFT;
+        x += x < tx ? 1 : -1;
+    }
+    while (y != ty && n < ARRAY_COUNT(sCameraPath) - 1)
+    {
+        sCameraPath[n++] = y < ty ? MOVEMENT_ACTION_WALK_NORMAL_DOWN : MOVEMENT_ACTION_WALK_NORMAL_UP;
+        y += y < ty ? 1 : -1;
+    }
+    sCameraPath[n] = MOVEMENT_ACTION_STEP_END;
+    ScriptMovement_StartObjectMovementScript(LOCALID_CAMERA, gSaveBlock1Ptr->location.mapNum,
+                                             gSaveBlock1Ptr->location.mapGroup, sCameraPath);
+}
+
+// special: after the camera is back on the player, the player's view again
+void PW_AlolaCameraDone(void)
+{
+    if (sCameraOut)
+    {
+        RemoveCameraObject();
+        sCameraOut = FALSE;
+    }
+}
+
+// specialvar: the party Pokémon VAR_0x8004 goes to the PC (making room for Solgaleo or Lunala);
+// MON_CANT_GIVE if the boxes are full too
+u16 PW_AlolaSendPartyMonToPC(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+
+    if (slot >= PARTY_SIZE || GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_SPECIES) == SPECIES_NONE)
+        return MON_CANT_GIVE;
+    GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_NICKNAME, gStringVar2);
+    StringGet_Nickname(gStringVar2);
+    if (CopyMonToPC(&gParties[B_TRAINER_PLAYER][slot]) == MON_CANT_GIVE)
+        return MON_CANT_GIVE;
+    ZeroMonData(&gParties[B_TRAINER_PLAYER][slot]);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    return MON_GIVEN_TO_PC;
 }
