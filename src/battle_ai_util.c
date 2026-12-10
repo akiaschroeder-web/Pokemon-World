@@ -432,7 +432,8 @@ void RestoreBattlerData(enum BattlerId battlerId)
 
 u32 GetHealthPercentage(enum BattlerId battlerId)
 {
-    return (u32)((100 * gBattleMons[battlerId].hp) / gBattleMons[battlerId].maxHP);
+    // Pokémon World: 0 for an empty slot (one wild Pokémon in a double battle), not a divide by zero
+    return gBattleMons[battlerId].maxHP ? (u32)((100 * gBattleMons[battlerId].hp) / gBattleMons[battlerId].maxHP) : 0;
 }
 
 bool32 AI_BattlerAtMaxHp(enum BattlerId battlerId)
@@ -1745,10 +1746,10 @@ bool32 CanTargetFaintAiWithMod(enum BattlerId battlerDef, enum BattlerId battler
 
         if (dmg >= hpCheck && !(CanEndureHit(battlerDef, battlerAtk, moves[moveIndex]) && (dmgMod <= 1)))
         {
-            gAiLogicData->hpPercents[battlerAtk] = (gBattleMons[battlerAtk].hp / gBattleMons[battlerAtk].maxHP) * 100;
+            gAiLogicData->hpPercents[battlerAtk] = SAFE_DIV(gBattleMons[battlerAtk].hp, gBattleMons[battlerAtk].maxHP) * 100;
             return TRUE;
         }
-        gAiLogicData->hpPercents[battlerAtk] = (gBattleMons[battlerAtk].hp / gBattleMons[battlerAtk].maxHP) * 100;
+        gAiLogicData->hpPercents[battlerAtk] = SAFE_DIV(gBattleMons[battlerAtk].hp, gBattleMons[battlerAtk].maxHP) * 100;
     }
 
     return FALSE;

@@ -91,7 +91,8 @@ extern unsigned int gWebTrace;
 
 // Used in cases where division by 0 can occur in the retail version.
 // Avoids invalid opcodes on some emulators, and the otherwise UB.
-#ifdef UBFIX
+// (Pokémon World: always on the web/PC build, where a division by 0 stops the game)
+#if defined(UBFIX) || defined(PORTABLE)
 #define SAFE_DIV(a, b) (((b) != 0) ? (a) / (b) : 0)
 #else
 #define SAFE_DIV(a, b) ((a) / (b))
