@@ -15,4 +15,4 @@ editing its output.
 
 ## Credits
 
-Supplied by the project owner. Original artists: to be added.
+Supplied by the project owner as free-use art. The original artists aren't known yet; add them here if found.
