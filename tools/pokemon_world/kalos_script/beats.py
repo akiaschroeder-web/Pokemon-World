@@ -8,7 +8,8 @@ class N:            # stage direction (and effects): doc only
 
 
 @dataclass
-class T:            # one message: T("Label", ("SPEAKER", "text"), ...); speaker None = narration
+class T:            # one message: T("Label", ("SPEAKER", "text"), ...); speaker None = narration; an N(...) among the
+                    # lines is movement between text boxes and splits the message (<label>_2, _3, ...)
     label: str
     lines: tuple
 

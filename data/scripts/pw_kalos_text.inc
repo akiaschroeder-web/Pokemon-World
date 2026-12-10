@@ -14,9 +14,13 @@ PW_Text_KalosMeet_Flyer::
 	.string "The flyer reads: THE Z-A ROYALE COMES\n"
 	.string "TO GOLDENROD! Climb from Rank Z to\l"
 	.string "Rank A! Ask Team MZ for your Royale\l"
-	.string "Card!\p"
+	.string "Card!$"
+
+PW_Text_KalosMeet_Flyer_2::
 	.string "{STR_VAR_1}: You're a lifesaver. Thank you,\n"
-	.string "um...\p"
+	.string "um...$"
+
+PW_Text_KalosMeet_Flyer_3::
 	.string "{STR_VAR_1}: ...Wait. Wait wait wait. I know\n"
 	.string "that face. You're {PLAYER}! Johto's new\l"
 	.string "Champion!\p"
@@ -31,7 +35,9 @@ PW_Text_KalosMeet_Intro::
 	.string "{STR_VAR_1}: Well. I started Team MZ. These\n"
 	.string "days I also run a company called\l"
 	.string "Quasartico, which is a long story with a\l"
-	.string "lot of paperwork in it.\p"
+	.string "lot of paperwork in it.$"
+
+PW_Text_KalosMeet_Intro_2::
 	.string "{STR_VAR_1}: Lumiose and Goldenrod just\n"
 	.string "became sister cities. Big cities, big\l"
 	.string "towers, lots of people who love\l"
@@ -42,14 +48,18 @@ PW_Text_KalosMeet_Intro::
 PW_Text_KalosMeet_Royale::
 	.string "{STR_VAR_1}: In Lumiose, the Royale is how\n"
 	.string "Trainers prove themselves. Everybody\l"
-	.string "starts at Rank Z.\p"
+	.string "starts at Rank Z.$"
+
+PW_Text_KalosMeet_Royale_2::
 	.string "{STR_VAR_1}: You beat other Royale\n"
 	.string "Trainers, you climb. Z, Y, X... all the way\l"
 	.string "up to Rank A.\p"
 	.string "{STR_VAR_1}: It's not about one big title.\n"
 	.string "It's about showing up, again and again,\l"
 	.string "and getting a little better every time.\l"
-	.string "That's the part I love.\p"
+	.string "That's the part I love.$"
+
+PW_Text_KalosMeet_Royale_3::
 	.string "{STR_VAR_1}: Hey, Team MZ rented a room\n"
 	.string "above a house on the west side. Come\l"
 	.string "meet everyone! They'll lose their minds\l"
@@ -71,33 +81,43 @@ PW_Text_KalosRoom_Welcome::
 PW_Text_KalosRoom_Lida::
 	.string "LIDA: The Champion! In our room! And\n"
 	.string "I'm in my practice clothes. Perfect.\l"
-	.string "Love that for me.\p"
+	.string "Love that for me.$"
+
+PW_Text_KalosRoom_Lida_2::
 	.string "LIDA: I'm Lida! I dance, and I battle,\n"
 	.string "and honestly those are the same thing\l"
 	.string "if you squint.\p"
 	.string "LIDA: Footwork, timing, knowing when\n"
 	.string "your partner's about to move... My\l"
 	.string "Staryu taught me more about rhythm\l"
-	.string "than any teacher.\p"
+	.string "than any teacher.$"
+
+PW_Text_KalosRoom_Lida_3::
 	.string "LIDA: Also, do you know where to get a\n"
 	.string "good croissant in Goldenrod? It's been\l"
 	.string "four days. I'm starting to get worried.$"
 
 PW_Text_KalosRoom_Naveen::
-	.string "NAVEEN: ...Hm. Naveen. I make clothes.\p"
+	.string "NAVEEN: ...Hm. Naveen. I make clothes.$"
+
+PW_Text_KalosRoom_Naveen_2::
 	.string "NAVEEN: You've walked a long way in\n"
 	.string "those shoes. The heels are worn on the\l"
 	.string "outside edge. You lean into turns.\p"
 	.string "NAVEEN: I don't battle much. I'm not\n"
 	.string "fond of it. But I like watching people\l"
 	.string "who do. You learn how someone moves\l"
-	.string "when they stop thinking about it.\p"
+	.string "when they stop thinking about it.$"
+
+PW_Text_KalosRoom_Naveen_3::
 	.string "NAVEEN: Hold still a moment. ...There.\n"
 	.string "I'll remember that.$"
 
 PW_Text_KalosRoom_Korrina::
 	.string "KORRINA: Did I hear CHAMPION? Where?\n"
-	.string "Oh! Right there! Hi!\p"
+	.string "Oh! Right there! Hi!$"
+
+PW_Text_KalosRoom_Korrina_2::
 	.string "KORRINA: Korrina! Shalour City's Gym\n"
 	.string "Leader! I'm here for the Royale. When\l"
 	.string "Trainers in Goldenrod start Mega\l"
@@ -106,7 +126,9 @@ PW_Text_KalosRoom_Korrina::
 	.string "KORRINA: Mega Evolution is a bond. A\n"
 	.string "real one. When it goes wrong, it goes\l"
 	.string "really wrong. Lumiose learned that the\l"
-	.string "hard way.\p"
+	.string "hard way.$"
+
+PW_Text_KalosRoom_Korrina_3::
 	.string "KORRINA: But when it goes right... Ha!\n"
 	.string "You'll see. I can tell already. You've\l"
 	.string "got that look Lucario gets right\l"
@@ -115,13 +137,17 @@ PW_Text_KalosRoom_Korrina::
 PW_Text_KalosRoom_Hero::
 	.string "{STR_VAR_1}: And that's {STR_VAR_2}.\n"
 	.string "{STR_VAR_2} doesn't talk much. Don't take\l"
-	.string "it personally.\p"
+	.string "it personally.$"
+
+PW_Text_KalosRoom_Hero_2::
 	.string "{STR_VAR_2}: ...Hi.\p"
 	.string "{STR_VAR_1}: {STR_VAR_2} is the reason\n"
 	.string "there's still a Lumiose to have a\l"
 	.string "Royale in. Long story. It involves a\l"
 	.string "tower, a lot of Rogue Megas, and the\l"
-	.string "scariest night of my life.\p"
+	.string "scariest night of my life.$"
+
+PW_Text_KalosRoom_Hero_3::
 	.string "{STR_VAR_2}: It wasn't just me.\p"
 	.string "{STR_VAR_1}: See? That's all you'll get.\n"
 	.string "That's {STR_VAR_2} being chatty.$"
@@ -134,7 +160,9 @@ PW_Text_KalosRoom_Membership::
 	.string "things nobody else wants to fix.\p"
 	.string "{STR_VAR_1}: We're a long way from Lumiose.\n"
 	.string "But we figured, if we're here, we should\l"
-	.string "be useful here too.\p"
+	.string "be useful here too.$"
+
+PW_Text_KalosRoom_Membership_2::
 	.string "{STR_VAR_1}: So... {PLAYER}, would you be an\n"
 	.string "honorary member of Team MZ? It's not a\l"
 	.string "big deal! It's a huge deal. Please say\l"
@@ -143,29 +171,41 @@ PW_Text_KalosRoom_Membership::
 PW_Text_KalosRoom_MembershipNo::
 	.string "{STR_VAR_1}: That's... fine! Totally fine.\n"
 	.string "Think it over. Sleep on it. Sleep on it in\l"
-	.string "Goldenrod, ideally.\p"
+	.string "Goldenrod, ideally.$"
+
+PW_Text_KalosRoom_MembershipNo_2::
 	.string "{STR_VAR_1}: The door's always open. Well,\n"
 	.string "the door sticks a little. But it opens.$"
 
 PW_Text_KalosRoom_MembershipYes::
-	.string "{STR_VAR_1}: YES! Okay! Naveen, the thing!\p"
+	.string "{STR_VAR_1}: YES! Okay! Naveen, the thing!$"
+
+PW_Text_KalosRoom_MembershipYes_2::
 	.string "NAVEEN: I made it last night. I didn't\n"
 	.string "know who it was for yet. Now I do.\p"
 	.string "Naveen pinned a small enamel badge to\n"
 	.string "{PLAYER}'s collar. A Z and an A, crossed,\l"
 	.string "in Lumiose gold.\p"
 	.string "NAVEEN: Gold thread wouldn't hold up on\n"
-	.string "the road. Enamel will.\p"
+	.string "the road. Enamel will.$"
+
+PW_Text_KalosRoom_MembershipYes_3::
 	.string "LIDA: Welcome to the team! We have\n"
 	.string "snacks. Usually. Today we have half a\l"
-	.string "bag of crackers.\p"
+	.string "bag of crackers.$"
+
+PW_Text_KalosRoom_MembershipYes_4::
 	.string "KORRINA: Welcome aboard! First\n"
 	.string "training session's tomorrow at dawn!\l"
-	.string "Kidding! ...Mostly!\p"
+	.string "Kidding! ...Mostly!$"
+
+PW_Text_KalosRoom_MembershipYes_5::
 	.string "{STR_VAR_1}: And this is your Royale Card.\n"
 	.string "You're Rank Z, same as everyone on day\l"
 	.string "one.\p"
-	.string "{PLAYER} received the ROYALE CARD!\p"
+	.string "{PLAYER} received the ROYALE CARD!$"
+
+PW_Text_KalosRoom_MembershipYes_6::
 	.string "{STR_VAR_1}: Royale Trainers are all over\n"
 	.string "Goldenrod: the streets, the\l"
 	.string "Underground, the Department Store,\l"
@@ -181,10 +221,14 @@ PW_Text_KalosAZ_Flower::
 	.string "A single white flower in a glass of\n"
 	.string "water. It's perfectly fresh, though\l"
 	.string "nothing about the room suggests\l"
-	.string "anyone bought it today.\p"
+	.string "anyone bought it today.$"
+
+PW_Text_KalosAZ_Flower_2::
 	.string "LIDA: Floette does that. Every morning,\n"
 	.string "wherever we are, there's a new one.\l"
-	.string "We've never seen where it gets them.\p"
+	.string "We've never seen where it gets them.$"
+
+PW_Text_KalosAZ_Flower_3::
 	.string "{STR_VAR_1}: It's for AZ.$"
 
 PW_Text_KalosAZ_AskHear::
@@ -203,21 +247,29 @@ PW_Text_KalosAZ_Story::
 	.string "bags, mostly. Badly.\p"
 	.string "{STR_VAR_1}: He was very tall and very old.\n"
 	.string "Older than you're thinking. Older than\l"
-	.string "the city.\p"
+	.string "the city.$"
+
+PW_Text_KalosAZ_Story_2::
 	.string "NAVEEN: Three thousand years, give or\n"
 	.string "take. He said it the way other people\l"
 	.string "say they're from out of town.\p"
 	.string "{STR_VAR_1}: A long, long time ago he was a\n"
 	.string "king. There was a war, and his Floette\l"
-	.string "was lost in it.\p"
+	.string "was lost in it.$"
+
+PW_Text_KalosAZ_Story_3::
 	.string "{STR_VAR_1}: He did something terrible to\n"
 	.string "bring Floette back, and then something\l"
 	.string "worse with the same power to end the\l"
 	.string "war. And then he spent three thousand\l"
-	.string "years wishing he hadn't.\p"
+	.string "years wishing he hadn't.$"
+
+PW_Text_KalosAZ_Story_4::
 	.string "LIDA: He used to say he was just\n"
 	.string "waiting. We never knew for what. I\l"
-	.string "think... for permission to stop waiting.\p"
+	.string "think... for permission to stop waiting.$"
+
+PW_Text_KalosAZ_Story_5::
 	.string "KORRINA: Floette came back to him a\n"
 	.string "few years before Lumiose's troubles. A\l"
 	.string "young Trainer battled him, the day\l"
@@ -227,11 +279,15 @@ PW_Text_KalosAZ_Story::
 	.string "{STR_VAR_1}: And when Lumiose nearly fell,\n"
 	.string "he put everything he had left into\l"
 	.string "stopping it. Him, {STR_VAR_2}, Zygarde, all\l"
-	.string "of us.\p"
+	.string "of us.$"
+
+PW_Text_KalosAZ_Story_6::
 	.string "{STR_VAR_1}: After, he was so tired. He sat\n"
 	.string "in the lobby in his big chair, with\l"
 	.string "Floette, and he said thank you to\l"
-	.string "every single one of us. By name.\p"
+	.string "every single one of us. By name.$"
+
+PW_Text_KalosAZ_Story_7::
 	.string "{STR_VAR_1}: And then he was gone.$"
 
 PW_Text_KalosAZ_Hero::
@@ -244,8 +300,12 @@ PW_Text_KalosAZ_Hero::
 	.string "{STR_VAR_2}: ...I don't know if I'm the\n"
 	.string "right person. He waited three thousand\l"
 	.string "years for Floette. I've had Floette for\l"
-	.string "a season.\p"
-	.string "LIDA: {STR_VAR_2}. You're doing fine.\p"
+	.string "a season.$"
+
+PW_Text_KalosAZ_Hero_2::
+	.string "LIDA: {STR_VAR_2}. You're doing fine.$"
+
+PW_Text_KalosAZ_Hero_3::
 	.string "{STR_VAR_2}: Floette brings the flower. I\n"
 	.string "just change the water.$"
 
@@ -255,7 +315,9 @@ PW_Text_KalosAZ_Close::
 	.string "every city we go to.\p"
 	.string "{STR_VAR_1}: He spent so long being sorry.\n"
 	.string "I like to think the flowers are Floette\l"
-	.string "saying he can stop now.\p"
+	.string "saying he can stop now.$"
+
+PW_Text_KalosAZ_Close_2::
 	.string "The flower trembles slightly, though\n"
 	.string "the window is closed.$"
 
@@ -1144,18 +1206,26 @@ PW_Text_KalosCall_Friend::
 PW_Text_KalosRankA_Room::
 	.string "LIDA: Rank A! Rank A! I brought\n"
 	.string "croissants! I ate two on the way!\l"
-	.string "There are still four!\p"
+	.string "There are still four!$"
+
+PW_Text_KalosRankA_Room_2::
 	.string "NAVEEN: Here. Try it on. ...No. Don't. Not\n"
 	.string "yet. Keep it for when it matters.\p"
 	.string "Naveen handed over a jacket in Lumiose\n"
 	.string "gold and Goldenrod blue. The left\l"
 	.string "sleeve is cut slightly looser than the\l"
-	.string "right.\p"
-	.string "NAVEEN: Throwing arm.\p"
+	.string "right.$"
+
+PW_Text_KalosRankA_Room_3::
+	.string "NAVEEN: Throwing arm.$"
+
+PW_Text_KalosRankA_Room_4::
 	.string "KORRINA: Z to A without a single Mega\n"
 	.string "of your own! That's insane! That's\l"
 	.string "amazing! I'm so proud and I didn't even\l"
-	.string "do anything!\p"
+	.string "do anything!$"
+
+PW_Text_KalosRankA_Room_5::
 	.string "{STR_VAR_1}: In Lumiose, the Royale ends\n"
 	.string "one way. Every Rank A gets one more\l"
 	.string "battle.\p"
@@ -1163,14 +1233,20 @@ PW_Text_KalosRankA_Room::
 
 PW_Text_KalosRankA_Hero::
 	.string "{STR_VAR_2}: I've been watching your\n"
-	.string "battles. All fifty.\p"
+	.string "battles. All fifty.$"
+
+PW_Text_KalosRankA_Hero_2::
 	.string "{STR_VAR_2}: In Lumiose, I battled Rogue\n"
 	.string "Megas because nobody else could. I\l"
 	.string "never got to battle someone just\l"
 	.string "because I wanted to see who'd win.\p"
-	.string "{STR_VAR_2}: I want to. With you.\p"
+	.string "{STR_VAR_2}: I want to. With you.$"
+
+PW_Text_KalosRankA_Hero_3::
 	.string "{STR_VAR_2}: The Department Store roof.\n"
-	.string "Tonight. Bring everything.\p"
+	.string "Tonight. Bring everything.$"
+
+PW_Text_KalosRankA_Hero_4::
 	.string "{STR_VAR_1}: That's the most words\n"
 	.string "{STR_VAR_2} has said in a month. You\l"
 	.string "should be honoured. I'm honoured. I'm\l"
@@ -1213,57 +1289,85 @@ PW_Text_KalosRing_Open::
 PW_Text_KalosRing_Korrina::
 	.string "KORRINA: {PLAYER}! Don't touch it!\n"
 	.string "Don't... okay, you're not touching it.\l"
-	.string "Good. Great. Nobody touch it.\p"
+	.string "Good. Great. Nobody touch it.$"
+
+PW_Text_KalosRing_Korrina_2::
 	.string "KORRINA: Lucario felt it from across\n"
 	.string "the city. Its aura's going haywire. Mine\l"
-	.string "too, honestly.\p"
-	.string "{STR_VAR_2}: Floette too.\p"
+	.string "too, honestly.$"
+
+PW_Text_KalosRing_Korrina_3::
+	.string "{STR_VAR_2}: Floette too.$"
+
+PW_Text_KalosRing_Korrina_4::
 	.string "{STR_VAR_2}: ...That's not Lumiose's power.\n"
 	.string "It's something else. Something that's\l"
 	.string "laughing at us.$"
 
 PW_Text_KalosRing_Invite::
 	.string "KORRINA: Did that thing just... throw us\n"
-	.string "an invitation?\p"
-	.string "{STR_VAR_2}: It did.\p"
+	.string "an invitation?$"
+
+PW_Text_KalosRing_Invite_2::
+	.string "{STR_VAR_2}: It did.$"
+
+PW_Text_KalosRing_Invite_3::
 	.string "{STR_VAR_2}: {PLAYER}. Our battle can\n"
 	.string "wait. I want to know what's on the\l"
 	.string "other side.\p"
 	.string "KORRINA: Of course you do. Of course\n"
-	.string "we're doing this.\p"
+	.string "we're doing this.$"
+
+PW_Text_KalosRing_Invite_4::
 	.string "KORRINA: Okay! Rules! We stick\n"
 	.string "together. If anything turns Rogue,\l"
 	.string "Lucario and I handle the Mega. If\l"
 	.string "anything gets weird, we come straight\l"
 	.string "back here.\p"
-	.string "{STR_VAR_2}: Everything's already weird.\p"
+	.string "{STR_VAR_2}: Everything's already weird.$"
+
+PW_Text_KalosRing_Invite_5::
 	.string "KORRINA: WEIRDER, then!$"
 
 PW_Text_KalosHyper_Arrive::
 	.string "KORRINA: ...Okay. Okay okay okay. This\n"
-	.string "is weird. This qualifies as weirder.\p"
-	.string "{STR_VAR_2}: Listen.\p"
+	.string "is weird. This qualifies as weirder.$"
+
+PW_Text_KalosHyper_Arrive_2::
+	.string "{STR_VAR_2}: Listen.$"
+
+PW_Text_KalosHyper_Arrive_3::
 	.string "No traffic. No radio. No voices. Only a\n"
-	.string "faint hum, everywhere and nowhere.\p"
+	.string "faint hum, everywhere and nowhere.$"
+
+PW_Text_KalosHyper_Arrive_4::
 	.string "KORRINA: It's Goldenrod. It's exactly\n"
 	.string "Goldenrod. Every sign, every flowerpot.\l"
 	.string "Except there's nobody here. Not one\l"
-	.string "person.\p"
+	.string "person.$"
+
+PW_Text_KalosHyper_Arrive_5::
 	.string "{STR_VAR_2}: It's like a memory of the\n"
 	.string "city. Somebody remembered every\l"
 	.string "building and forgot every person.$"
 
 PW_Text_KalosHyper_Cube::
-	.string "{STR_VAR_2}: That's a Zygarde Cube.\p"
+	.string "{STR_VAR_2}: That's a Zygarde Cube.$"
+
+PW_Text_KalosHyper_Cube_2::
 	.string "{STR_VAR_2}: Zygarde watches over the\n"
 	.string "balance of an entire region. When\l"
 	.string "something's wrong with the land, it\l"
 	.string "breaks into Cells and spreads out to\l"
 	.string "hold it together.\p"
 	.string "KORRINA: Is that your Zygarde? The\n"
-	.string "one from Lumiose?\p"
+	.string "one from Lumiose?$"
+
+PW_Text_KalosHyper_Cube_3::
 	.string "{STR_VAR_2}: No. Mine's home, asleep in the\n"
-	.string "Wild Zone. This one's... local. Johto's.\p"
+	.string "Wild Zone. This one's... local. Johto's.$"
+
+PW_Text_KalosHyper_Cube_4::
 	.string "{STR_VAR_2}: Something tore a hole\n"
 	.string "between Johto and wherever this is.\l"
 	.string "Johto's Zygarde came apart trying to\l"
@@ -1275,14 +1379,18 @@ PW_Text_KalosHyper_CubeTake::
 	.string "and drifted into {PLAYER}'s hands. It's\l"
 	.string "warm, and humming in time with the hum\l"
 	.string "all around.\p"
-	.string "{PLAYER} received the ZYGARDE CUBE!\p"
+	.string "{PLAYER} received the ZYGARDE CUBE!$"
+
+PW_Text_KalosHyper_CubeTake_2::
 	.string "{STR_VAR_2}: It chose you. Of course it\n"
 	.string "did. It's Johto's Zygarde, and you're\l"
 	.string "Johto's Champion.\p"
 	.string "{STR_VAR_2}: Cells glow green. Walk over\n"
 	.string "one and the Cube takes it in. Gather\l"
 	.string "enough, and Zygarde can come back\l"
-	.string "together.\p"
+	.string "together.$"
+
+PW_Text_KalosHyper_CubeTake_3::
 	.string "KORRINA: There's something else. Look\n"
 	.string "at the Gyms.\p"
 	.string "Every Gym in Hyperspace Johto has its\n"
@@ -1291,7 +1399,9 @@ PW_Text_KalosHyper_CubeTake::
 PW_Text_KalosHyper_Gyms::
 	.string "KORRINA: Nobody's on the streets. But\n"
 	.string "somebody's in the Gyms. Lucario can\l"
-	.string "feel them.\p"
+	.string "feel them.$"
+
+PW_Text_KalosHyper_Gyms_2::
 	.string "KORRINA: ...And I know them. All of them.\n"
 	.string "That's Viola. That's Grant. That's\l"
 	.string "Clemont, and Ramos, and Olympia, and\l"
@@ -1301,7 +1411,9 @@ PW_Text_KalosHyper_Gyms::
 	.string "right here. But Lucario's feeling eight.\p"
 	.string "{STR_VAR_2}: Whatever made this place\n"
 	.string "pulled them through too. Into Johto's\l"
-	.string "Gyms.\p"
+	.string "Gyms.$"
+
+PW_Text_KalosHyper_Gyms_3::
 	.string "KORRINA: Then we go Gym to Gym. We find\n"
 	.string "out what happened. And if they want a\l"
 	.string "battle... Ha! When do Gym Leaders ever\l"
@@ -1336,25 +1448,33 @@ PW_Text_KalosCells_Check::
 
 PW_Text_KalosViola_Before::
 	.string "VIOLA: Oh! People! Real ones! Hold that\n"
-	.string "expression. ...Got it!\p"
+	.string "expression. ...Got it!$"
+
+PW_Text_KalosViola_Before_2::
 	.string "VIOLA: I was photographing a Surskit\n"
 	.string "on Santalune's pond. I leaned in for\l"
 	.string "the close-up and the pond turned into\l"
 	.string "a ring and I fell straight through.\l"
-	.string "Camera first. Priorities!\p"
+	.string "Camera first. Priorities!$"
+
+PW_Text_KalosViola_Before_3::
 	.string "VIOLA: Korrina! And... the Lumiose hero?\n"
 	.string "And a Trainer I don't know. With that\l"
 	.string "look on their face.\p"
 	.string "KORRINA: It's okay, Viola. We don't know\n"
 	.string "what's going on either. We're finding\l"
-	.string "out.\p"
+	.string "out.$"
+
+PW_Text_KalosViola_Before_4::
 	.string "VIOLA: Whatever brought us here built\n"
 	.string "this room for a battle. I'm a Gym\l"
 	.string "Leader. I know a stage when I'm\l"
 	.string "standing on one.\p"
 	.string "VIOLA: My sister Alexa would say get\n"
 	.string "the story first. But I'm the\l"
-	.string "photographer. I get the moment.\p"
+	.string "photographer. I get the moment.$"
+
+PW_Text_KalosViola_Before_5::
 	.string "VIOLA: Ready? Say cheese!$"
 
 PW_Text_KalosViolaBattle_Intro::
@@ -1373,13 +1493,19 @@ PW_Text_KalosViola_After::
 	.string "not scared. I should be, but I'm not.\l"
 	.string "This place doesn't feel angry. It\l"
 	.string "feels... curious. Like a child looking\l"
-	.string "through a window.\p"
+	.string "through a window.$"
+
+PW_Text_KalosViola_After_2::
 	.string "VIOLA: Here. Take this. The first photo\n"
 	.string "I took in here. The ring, just before it\l"
 	.string "closed behind me.\p"
 	.string "The photo shows a golden ring and,\n"
-	.string "inside it, two big green eyes, mid-blink.\p"
-	.string "{STR_VAR_2}: Those eyes are laughing.\p"
+	.string "inside it, two big green eyes, mid-blink.$"
+
+PW_Text_KalosViola_After_3::
+	.string "{STR_VAR_2}: Those eyes are laughing.$"
+
+PW_Text_KalosViola_After_4::
 	.string "VIOLA: Find whoever owns them. And tell\n"
 	.string "them I want a proper portrait.$"
 
@@ -1390,16 +1516,22 @@ PW_Text_KalosViola_Idle::
 PW_Text_KalosRamos_Before::
 	.string "RAMOS: Ho! Visitors! Come in, come in,\n"
 	.string "mind the plant. It's had a strange day.\l"
-	.string "So have I.\p"
+	.string "So have I.$"
+
+PW_Text_KalosRamos_Before_2::
 	.string "RAMOS: One moment I'm pruning the\n"
 	.string "hedges in Coumarine, the next the\l"
 	.string "hedge has a hole in it and I'm here. At\l"
-	.string "my age! Hoho!\p"
+	.string "my age! Hoho!$"
+
+PW_Text_KalosRamos_Before_3::
 	.string "RAMOS: But look. This plant's leaves are\n"
 	.string "the wrong colour, but it's still\l"
 	.string "reaching for the light. There's no light\l"
 	.string "here and it's reaching anyway.\l"
-	.string "Stubborn little sprout.\p"
+	.string "Stubborn little sprout.$"
+
+PW_Text_KalosRamos_Before_4::
 	.string "RAMOS: You young ones are the same.\n"
 	.string "Strange places don't stop you growing.\l"
 	.string "Let's see how tall you've got.$"
@@ -1420,10 +1552,14 @@ PW_Text_KalosRamos_After::
 	.string "strength was a mighty oak. Now I think\l"
 	.string "it's moss. It grows on stone. It grows\l"
 	.string "in shade. It's there when the oak's\l"
-	.string "long gone.\p"
+	.string "long gone.$"
+
+PW_Text_KalosRamos_After_2::
 	.string "RAMOS: You, young Lumiose hero. You\n"
 	.string "carry that Floette like it might break.\p"
-	.string "{STR_VAR_2}: ...It might.\p"
+	.string "{STR_VAR_2}: ...It might.$"
+
+PW_Text_KalosRamos_After_3::
 	.string "RAMOS: Hoho. It's survived three\n"
 	.string "thousand years. It won't break. It's\l"
 	.string "been waiting for someone to stop\l"
@@ -1439,18 +1575,26 @@ PW_Text_KalosRamos_Idle::
 
 PW_Text_KalosClemont_Before::
 	.string "CLEMONT: Ah! Don't mind that. That\n"
-	.string "was... intended. Mostly. Hello!\p"
+	.string "was... intended. Mostly. Hello!$"
+
+PW_Text_KalosClemont_Before_2::
 	.string "CLEMONT: I was testing a new power cell\n"
 	.string "in my lab when a ring opened under it. I\l"
 	.string "dived after the cell. I caught the cell!\l"
-	.string "I did not catch myself.\p"
+	.string "I did not catch myself.$"
+
+PW_Text_KalosClemont_Before_3::
 	.string "CLEMONT: I've been measuring this\n"
 	.string "place for hours. There's no electricity\l"
 	.string "here. None. Every light is on and none\l"
 	.string "of it's powered. It's like the city is\l"
-	.string "remembering being lit.\p"
+	.string "remembering being lit.$"
+
+PW_Text_KalosClemont_Before_4::
 	.string "CLEMONT: Bonnie will be furious I went\n"
-	.string "somewhere interesting without her.\p"
+	.string "somewhere interesting without her.$"
+
+PW_Text_KalosClemont_Before_5::
 	.string "CLEMONT: But, as a scientist, I must\n"
 	.string "collect all the data I can. And a battle\l"
 	.string "is wonderful data!$"
@@ -1469,16 +1613,24 @@ PW_Text_KalosClemontBattle_After::
 PW_Text_KalosClemont_After::
 	.string "CLEMONT: Thank you! I have a theory\n"
 	.string "now. This place doesn't run on power. It\l"
-	.string "runs on attention.\p"
+	.string "runs on attention.$"
+
+PW_Text_KalosClemont_After_2::
 	.string "CLEMONT: Every Gym's lit because\n"
 	.string "someone's in it. The streets are empty\l"
 	.string "because nobody's watching them.\l"
 	.string "Something here only keeps alive what\l"
-	.string "someone's looking at.\p"
+	.string "someone's looking at.$"
+
+PW_Text_KalosClemont_After_3::
 	.string "KORRINA: So if we stopped paying\n"
-	.string "attention...?\p"
+	.string "attention...?$"
+
+PW_Text_KalosClemont_After_4::
 	.string "CLEMONT: Then I'd suggest we don't!\n"
-	.string "Ahaha! ...Please don't.\p"
+	.string "Ahaha! ...Please don't.$"
+
+PW_Text_KalosClemont_After_5::
 	.string "CLEMONT: Oh, and whoever made the\n"
 	.string "rings is extremely strong. Psychic and\l"
 	.string "Ghost readings off the chart. And it\l"
@@ -1492,33 +1644,49 @@ PW_Text_KalosClemont_Idle::
 	.string "Fascinating!$"
 
 PW_Text_KalosKorrina_Before::
-	.string "KORRINA: ...No.\p"
+	.string "KORRINA: ...No.$"
+
+PW_Text_KalosKorrina_Before_2::
 	.string "KORRINA?: Hey! Challengers! Welcome to\n"
 	.string "the Shalour Gym! I'm Korrina, and I'm\l"
-	.string "the...\p"
+	.string "the...$"
+
+PW_Text_KalosKorrina_Before_3::
 	.string "KORRINA?: ...Huh. Why do you look like\n"
-	.string "me?\p"
+	.string "me?$"
+
+PW_Text_KalosKorrina_Before_4::
 	.string "KORRINA: Because I am you. Kind of.\n"
 	.string "Later. You're... me, from before Lumiose.\l"
-	.string "Before the Rogue Megas.\p"
+	.string "Before the Rogue Megas.$"
+
+PW_Text_KalosKorrina_Before_5::
 	.string "KORRINA?: That's the weirdest thing\n"
 	.string "anyone's ever said to me. Is it a trick?\l"
-	.string "I love tricks!\p"
+	.string "I love tricks!$"
+
+PW_Text_KalosKorrina_Before_6::
 	.string "{STR_VAR_2}: It's not her. Not really.\n"
 	.string "There's no ring that could pull Korrina\l"
 	.string "in, because Korrina's already here.\p"
 	.string "{STR_VAR_2}: So this place made one. Out\n"
 	.string "of what it saw in you.\p"
 	.string "KORRINA: Out of what I... remember\n"
-	.string "being.\p"
+	.string "being.$"
+
+PW_Text_KalosKorrina_Before_7::
 	.string "KORRINA?: Hey, are you guys going to\n"
 	.string "battle or what? I just got my Mega\l"
 	.string "Ring! Grandpa only gave it to me last\l"
 	.string "week! I haven't even used it in a real\l"
-	.string "fight yet!\p"
+	.string "fight yet!$"
+
+PW_Text_KalosKorrina_Before_8::
 	.string "KORRINA: ...She's so loud. Was I that\n"
 	.string "loud?\p"
-	.string "{STR_VAR_2}: You're that loud now.\p"
+	.string "{STR_VAR_2}: You're that loud now.$"
+
+PW_Text_KalosKorrina_Before_9::
 	.string "KORRINA: {PLAYER}. You battle her. I...\n"
 	.string "can't. I don't know what I'd do. Please.$"
 
@@ -1540,7 +1708,9 @@ PW_Text_KalosKorrina_After::
 	.string "KORRINA: Hey. Me. Can I tell you\n"
 	.string "something?\p"
 	.string "KORRINA?: You're a weird ghost version\n"
-	.string "of future me, so... sure?\p"
+	.string "of future me, so... sure?$"
+
+PW_Text_KalosKorrina_After_2::
 	.string "KORRINA: In a few years, a city's going\n"
 	.string "to need you. Megas are going to go\l"
 	.string "Rogue all over Lumiose. You're going to\l"
@@ -1548,24 +1718,32 @@ PW_Text_KalosKorrina_After::
 	.string "scared.\p"
 	.string "KORRINA: And you're going to think the\n"
 	.string "Mega Ring was a mistake. That Grandpa\l"
-	.string "should never have given it to you.\p"
+	.string "should never have given it to you.$"
+
+PW_Text_KalosKorrina_After_3::
 	.string "KORRINA: He wasn't wrong. You'll be\n"
 	.string "okay. Lucario will be okay. And there'll\l"
 	.string "be people there. Good people. A whole\l"
 	.string "team.\p"
 	.string "KORRINA?: ...That's a lot. I don't really\n"
-	.string "get it.\p"
+	.string "get it.$"
+
+PW_Text_KalosKorrina_After_4::
 	.string "KORRINA: You don't have to. I didn't.\n"
 	.string "Just don't stop skating, okay?\p"
 	.string "KORRINA?: Ha! As if!$"
 
 PW_Text_KalosKorrina_End::
 	.string "KORRINA: ...Ha. She didn't even say\n"
-	.string "goodbye. Rude. That's definitely me.\p"
+	.string "goodbye. Rude. That's definitely me.$"
+
+PW_Text_KalosKorrina_End_2::
 	.string "KORRINA: Thanks, {PLAYER}. And\n"
 	.string "{STR_VAR_2}. I'm fine. I'm totally fine.\l"
 	.string "Lucario, stop looking at me like that.\p"
-	.string "{STR_VAR_2}: You're allowed not to be.\p"
+	.string "{STR_VAR_2}: You're allowed not to be.$"
+
+PW_Text_KalosKorrina_End_3::
 	.string "KORRINA: ...Yeah. I know. Come on. Let's\n"
 	.string "go find out who's doing this, so I can\l"
 	.string "yell at them.$"
@@ -1576,18 +1754,24 @@ PW_Text_KalosKorrina_Idle::
 	.string "figure-eight.$"
 
 PW_Text_KalosGrant_Before::
-	.string "GRANT: Hm. Company.\p"
+	.string "GRANT: Hm. Company.$"
+
+PW_Text_KalosGrant_Before_2::
 	.string "GRANT: I was on the cliffs above\n"
 	.string "Cyllage. Reached for a hold that\l"
 	.string "turned out to be a ring. First time I've\l"
-	.string "ever fallen up.\p"
+	.string "ever fallen up.$"
+
+PW_Text_KalosGrant_Before_3::
 	.string "GRANT: I've been climbing these walls\n"
 	.string "since. They don't go anywhere. That's\l"
 	.string "fine. Most walls don't. You climb them\l"
 	.string "to find out what you're made of.\p"
 	.string "GRANT: Korrina says you're Johto's\n"
 	.string "Champion. Then you've climbed a lot of\l"
-	.string "walls.\p"
+	.string "walls.$"
+
+PW_Text_KalosGrant_Before_4::
 	.string "GRANT: I'm one more. Let's see how you\n"
 	.string "climb this one.$"
 
@@ -1609,10 +1793,14 @@ PW_Text_KalosGrant_After::
 	.string "GRANT: A good climber looks up. A great\n"
 	.string "one looks back down sometimes, to see\l"
 	.string "how far they've come. Then looks up\l"
-	.string "again.\p"
+	.string "again.$"
+
+PW_Text_KalosGrant_After_2::
 	.string "GRANT: {STR_VAR_2}. You've been looking\n"
 	.string "down this whole time. At that Floette.\p"
-	.string "{STR_VAR_2}: ...I'm keeping an eye on it.\p"
+	.string "{STR_VAR_2}: ...I'm keeping an eye on it.$"
+
+PW_Text_KalosGrant_After_3::
 	.string "GRANT: It doesn't need you to. Look up.\n"
 	.string "It's following you, not the other way\l"
 	.string "round.$"
@@ -1624,20 +1812,30 @@ PW_Text_KalosGrant_Idle::
 
 PW_Text_KalosOlympia_Before::
 	.string "OLYMPIA: You came. Of course you came.\n"
-	.string "The stars were very clear.\p"
+	.string "The stars were very clear.$"
+
+PW_Text_KalosOlympia_Before_2::
 	.string "OLYMPIA: I did not fall through a ring.\n"
 	.string "I saw it coming three days ago. I\l"
 	.string "packed a bag. I waited by the sundial. I\l"
-	.string "stepped in.\p"
-	.string "KORRINA: ...You KNEW about this?\p"
+	.string "stepped in.$"
+
+PW_Text_KalosOlympia_Before_3::
+	.string "KORRINA: ...You KNEW about this?$"
+
+PW_Text_KalosOlympia_Before_4::
 	.string "OLYMPIA: I knew a door would open. I\n"
 	.string "didn't know where to. Doors are like\l"
 	.string "that. The stars show you the door,\l"
-	.string "never the room.\p"
+	.string "never the room.$"
+
+PW_Text_KalosOlympia_Before_5::
 	.string "OLYMPIA: {STR_VAR_2}. The Floette's light\n"
 	.string "is different from the last time I saw\l"
 	.string "it. Softer. It has stopped being\l"
-	.string "afraid.\p"
+	.string "afraid.$"
+
+PW_Text_KalosOlympia_Before_6::
 	.string "OLYMPIA: And you, Johto's Champion.\n"
 	.string "Your future is very loud. Let us quiet\l"
 	.string "it a little.$"
@@ -1656,16 +1854,24 @@ PW_Text_KalosOlympiaBattle_After::
 
 PW_Text_KalosOlympia_After::
 	.string "OLYMPIA: I will tell you three things,\n"
-	.string "and then I will be quiet.\p"
+	.string "and then I will be quiet.$"
+
+PW_Text_KalosOlympia_After_2::
 	.string "OLYMPIA: The one who laughs waits at\n"
 	.string "the highest place in Johto. It is not\l"
-	.string "cruel. It has simply never been told no.\p"
+	.string "cruel. It has simply never been told no.$"
+
+PW_Text_KalosOlympia_After_3::
 	.string "OLYMPIA: The Champion of Kalos waits\n"
 	.string "at the end of a hall, with a question\l"
 	.string "for {STR_VAR_2}.\p"
 	.string "OLYMPIA: And a flower will change hands\n"
-	.string "before the next new moon.\p"
-	.string "{STR_VAR_2}: ...Whose hands?\p"
+	.string "before the next new moon.$"
+
+PW_Text_KalosOlympia_After_4::
+	.string "{STR_VAR_2}: ...Whose hands?$"
+
+PW_Text_KalosOlympia_After_5::
 	.string "OLYMPIA: I said I would be quiet.$"
 
 PW_Text_KalosOlympia_Idle::
@@ -1673,18 +1879,26 @@ PW_Text_KalosOlympia_Idle::
 
 PW_Text_KalosWulfric_Before::
 	.string "WULFRIC: HA! Visitors! In the snow!\n"
-	.string "Welcome, welcome!\p"
+	.string "Welcome, welcome!$"
+
+PW_Text_KalosWulfric_Before_2::
 	.string "WULFRIC: I was out on the ice past\n"
 	.string "Snowbelle, minding my own business,\l"
 	.string "when the ice got a hole in it shaped\l"
 	.string "like a ring. Into the water I went! And\l"
 	.string "out into here! Dry! Ha!\p"
 	.string "WULFRIC: Funny place. Cold, though. I\n"
-	.string "like it.\p"
+	.string "like it.$"
+
+PW_Text_KalosWulfric_Before_3::
 	.string "WULFRIC: Korrina! Good to see you!\n"
 	.string "Still skating on everything that isn't\l"
-	.string "ice?\p"
-	.string "KORRINA: Ice is for amateurs, Wulfric!\p"
+	.string "ice?$"
+
+PW_Text_KalosWulfric_Before_4::
+	.string "KORRINA: Ice is for amateurs, Wulfric!$"
+
+PW_Text_KalosWulfric_Before_5::
 	.string "WULFRIC: HA! Then you can watch from\n"
 	.string "the side. Champion! Let's warm up!$"
 
@@ -1704,13 +1918,17 @@ PW_Text_KalosWulfric_After::
 	.string "WULFRIC: In Snowbelle we say: the ice\n"
 	.string "remembers everything. Footprints from\l"
 	.string "last winter, the winter before. It all\l"
-	.string "freezes in.\p"
+	.string "freezes in.$"
+
+PW_Text_KalosWulfric_After_2::
 	.string "WULFRIC: This whole place is like that.\n"
 	.string "Johto, frozen the way somebody\l"
 	.string "remembers it.\p"
 	.string "WULFRIC: But ice melts. Every spring.\n"
 	.string "And nobody's sad about it, because\l"
-	.string "then it's spring!\p"
+	.string "then it's spring!$"
+
+PW_Text_KalosWulfric_After_3::
 	.string "WULFRIC: Ha! Don't let a memory freeze\n"
 	.string "you, Lumiose kid. That Floette's had\l"
 	.string "enough winters.$"
@@ -1723,21 +1941,29 @@ PW_Text_KalosWulfric_Idle::
 PW_Text_KalosValerie_Before::
 	.string "VALERIE: ...Oh. You've found me. Hello.\n"
 	.string "Forgive me. I was somewhere else for a\l"
-	.string "moment.\p"
+	.string "moment.$"
+
+PW_Text_KalosValerie_Before_2::
 	.string "VALERIE: Do you know, I was born in\n"
 	.string "Johto? Long ago, before Laverre,\l"
 	.string "before the Gym. I've not been back in\l"
-	.string "years and years.\p"
+	.string "years and years.$"
+
+PW_Text_KalosValerie_Before_3::
 	.string "VALERIE: And now here I am. In Johto.\n"
 	.string "Except it's wrong. The colours are\l"
 	.string "wrong. And no one is here.\p"
 	.string "VALERIE: It's like coming home and\n"
 	.string "finding everyone has moved away and\l"
-	.string "left the lamps on for me.\p"
+	.string "left the lamps on for me.$"
+
+PW_Text_KalosValerie_Before_4::
 	.string "VALERIE: I'm not sad, I think. Or I am, a\n"
 	.string "little, and that's all right. Sadness is\l"
 	.string "a kind of fairy too. It flutters in and\l"
-	.string "it leaves when it wants.\p"
+	.string "it leaves when it wants.$"
+
+PW_Text_KalosValerie_Before_5::
 	.string "VALERIE: Shall we battle? It would\n"
 	.string "help. Here, in the only Johto I have.$"
 
@@ -1757,12 +1983,16 @@ PW_Text_KalosValerieBattle_After::
 PW_Text_KalosValerie_After::
 	.string "VALERIE: I'm the last Gym, aren't I? The\n"
 	.string "others are all waiting too. And beyond\l"
-	.string "us...\p"
+	.string "us...$"
+
+PW_Text_KalosValerie_After_2::
 	.string "VALERIE: At the end of Johto, in the\n"
 	.string "great Plateau, there are more of us.\l"
 	.string "The Elite Four. Diantha. And Kalos's\l"
 	.string "Champion. I can feel them, like music\l"
-	.string "from another room.\p"
+	.string "from another room.$"
+
+PW_Text_KalosValerie_After_3::
 	.string "VALERIE: {STR_VAR_2}. Floette reminds me\n"
 	.string "of a flower I pressed in a book as a\l"
 	.string "girl, here in Johto. I kept the book for\l"
@@ -1771,7 +2001,9 @@ PW_Text_KalosValerie_After::
 	.string "reason to be kept. They only need\l"
 	.string "someone to keep them.\p"
 	.string "{STR_VAR_2}: ...And when that someone\n"
-	.string "can't anymore?\p"
+	.string "can't anymore?$"
+
+PW_Text_KalosValerie_After_4::
 	.string "VALERIE: Then they find someone new.\n"
 	.string "That's how a flower gets passed from\l"
 	.string "book to book.$"
@@ -1783,13 +2015,19 @@ PW_Text_KalosValerie_Idle::
 
 PW_Text_KalosXerneas::
 	.string "The forest is completely silent. Even\n"
-	.string "the hum has stopped.\p"
+	.string "the hum has stopped.$"
+
+PW_Text_KalosXerneas_2::
 	.string "A great deer-like Pokémon stands\n"
 	.string "before the shrine. Its antlers glow\l"
-	.string "every colour at once.\p"
+	.string "every colour at once.$"
+
+PW_Text_KalosXerneas_3::
 	.string "Where it has stepped, the inverted\n"
 	.string "grass has turned green again. Real\l"
-	.string "green.\p"
+	.string "green.$"
+
+PW_Text_KalosXerneas_4::
 	.string "It is looking at the shrine as though\n"
 	.string "it knows who used to live there.$"
 
@@ -1801,12 +2039,16 @@ PW_Text_KalosXerneas_After::
 PW_Text_KalosYveltal::
 	.string "The Burned Tower. The place where fire\n"
 	.string "took everything, and three Pokémon\l"
-	.string "were reborn from it.\p"
+	.string "were reborn from it.$"
+
+PW_Text_KalosYveltal_2::
 	.string "A great dark shape is wrapped around\n"
 	.string "itself in the ruin. It is not sleeping.\l"
 	.string "It is waiting.\p"
 	.string "Everything near it is grey. The beams,\n"
-	.string "the floor, the ash in the air.\p"
+	.string "the floor, the ash in the air.$"
+
+PW_Text_KalosYveltal_3::
 	.string "It unfolds one wing and looks straight\n"
 	.string "at {PLAYER}.$"
 
@@ -1816,11 +2058,15 @@ PW_Text_KalosYveltal_After::
 
 PW_Text_KalosVolcanion::
 	.string "A blast of scalding steam roars past, a\n"
-	.string "hand's width overhead!\p"
+	.string "hand's width overhead!$"
+
+PW_Text_KalosVolcanion_2::
 	.string "A Pokémon like a walking furnace glares\n"
 	.string "from the fog. It doesn't want company.\l"
 	.string "It especially doesn't want human\l"
-	.string "company.\p"
+	.string "company.$"
+
+PW_Text_KalosVolcanion_3::
 	.string "...But it hasn't left either. It's\n"
 	.string "watching to see whether {PLAYER} will\l"
 	.string "run.$"
@@ -1834,7 +2080,9 @@ PW_Text_KalosDiancie::
 	.string "diamonds.\p"
 	.string "A small, jewelled Pokémon floats in the\n"
 	.string "middle of it all, making them. One at a\l"
-	.string "time. Very carefully.\p"
+	.string "time. Very carefully.$"
+
+PW_Text_KalosDiancie_2::
 	.string "It holds one up to {PLAYER}, like a gift,\n"
 	.string "or a question.$"
 
@@ -1852,7 +2100,9 @@ PW_Text_KalosMagearna::
 	.string "inside its chest.\p"
 	.string "Someone built it, a very long time ago,\n"
 	.string "and gave it a heart. It has outlived\l"
-	.string "them by centuries.\p"
+	.string "them by centuries.$"
+
+PW_Text_KalosMagearna_2::
 	.string "It turns. It tilts its head at {PLAYER},\n"
 	.string "the way someone does at a friend they\l"
 	.string "haven't seen in a while.$"
@@ -1864,36 +2114,52 @@ PW_Text_KalosMagearna_After::
 
 PW_Text_KalosHoopa::
 	.string "KORRINA: THAT's the giggle. That's the\n"
-	.string "giggle Clemont's sensors heard.\p"
+	.string "giggle Clemont's sensors heard.$"
+
+PW_Text_KalosHoopa_2::
 	.string "{STR_VAR_2}: Hoopa. The Pokémon that\n"
-	.string "moves things through rings.\p"
+	.string "moves things through rings.$"
+
+PW_Text_KalosHoopa_3::
 	.string "{STR_VAR_2}: It found the strongest\n"
 	.string "Trainers in Kalos and pulled them\l"
 	.string "through. Then it found you. And it built\l"
 	.string "them all a Johto to battle in. Out of\l"
-	.string "what you remember.\p"
+	.string "what you remember.$"
+
+PW_Text_KalosHoopa_4::
 	.string "KORRINA: Why? WHY would you do that?\n"
 	.string "Viola fell in a pond! Wulfric fell\l"
 	.string "through ICE!\p"
 	.string "Hoopa laughs, holds up a ring, and\n"
 	.string "through it shows the Hall of Fame:\l"
 	.string "{PLAYER}, a moment ago, shaking the\l"
-	.string "Champion's hand.\p"
+	.string "Champion's hand.$"
+
+PW_Text_KalosHoopa_5::
 	.string "{STR_VAR_2}: ...It wanted to watch. That's\n"
 	.string "all. Something exciting was about to\l"
-	.string "happen, and it wanted a better seat.\p"
+	.string "happen, and it wanted a better seat.$"
+
+PW_Text_KalosHoopa_6::
 	.string "KORRINA: That's the most annoying,\n"
 	.string "most adorable thing I've ever heard.\p"
 	.string "{STR_VAR_2}: Olympia said it had never\n"
-	.string "been told no.\p"
+	.string "been told no.$"
+
+PW_Text_KalosHoopa_7::
 	.string "{STR_VAR_2}: {PLAYER}. I think it's your\n"
 	.string "turn.$"
 
 PW_Text_KalosHoopa_After::
 	.string "The rings over the summit close one by\n"
-	.string "one, softly, like eyes.\p"
+	.string "one, softly, like eyes.$"
+
+PW_Text_KalosHoopa_After_2::
 	.string "KORRINA: ...Do you think it learned\n"
-	.string "anything?\p"
+	.string "anything?$"
+
+PW_Text_KalosHoopa_After_3::
 	.string "{STR_VAR_2}: It learned somebody could\n"
 	.string "tell it no. And still want it around.\p"
 	.string "{STR_VAR_2}: That's most of what anybody\n"
@@ -1902,12 +2168,18 @@ PW_Text_KalosHoopa_After::
 PW_Text_KalosPlateau_Lobby::
 	.string "KORRINA: Malva, Siebold, Wikstrom,\n"
 	.string "Drasna. Lucario can feel all four of\l"
-	.string "them through those doors.\p"
+	.string "them through those doors.$"
+
+PW_Text_KalosPlateau_Lobby_2::
 	.string "KORRINA: We'll wait here. The Elite\n"
 	.string "Four's for one Trainer at a time. That's\l"
-	.string "how it's always been.\p"
+	.string "how it's always been.$"
+
+PW_Text_KalosPlateau_Lobby_3::
 	.string "{STR_VAR_2}: ...Go on. We'll come when it's\n"
-	.string "the Champion.\p"
+	.string "the Champion.$"
+
+PW_Text_KalosPlateau_Lobby_4::
 	.string "KORRINA: And {PLAYER}? Malva's going to\n"
 	.string "be mean to you. It's not personal. It's\l"
 	.string "just Malva.$"
@@ -1922,25 +2194,33 @@ PW_Text_KalosPlateau_Heal::
 PW_Text_KalosMalva_Before::
 	.string "MALVA: So. Johto's Champion. They made\n"
 	.string "you walk all the way through a dream to\l"
-	.string "get here, did they?\p"
+	.string "get here, did they?$"
+
+PW_Text_KalosMalva_Before_2::
 	.string "MALVA: I was reading the evening news\n"
 	.string "in Lumiose when the camera turned into\l"
 	.string "a ring. Live. On air. Two million people\l"
 	.string "watched me disappear.\p"
 	.string "MALVA: Do you know what they'll say?\n"
 	.string "'Malva vanishes. Former Team Flare, you\l"
-	.string "know. Probably on the run.'\p"
+	.string "know. Probably on the run.'$"
+
+PW_Text_KalosMalva_Before_3::
 	.string "MALVA: And they'll be right to wonder. I\n"
 	.string "followed a man who wanted to burn the\l"
 	.string "world down and keep only the beautiful\l"
 	.string "parts. I thought he was a visionary.\p"
 	.string "MALVA: He wanted AZ's old weapon. The\n"
 	.string "one that ended a war three thousand\l"
-	.string "years ago. He nearly fired it.\p"
+	.string "years ago. He nearly fired it.$"
+
+PW_Text_KalosMalva_Before_4::
 	.string "MALVA: ...I heard AZ died. In that hotel.\n"
 	.string "Peacefully, they said.\p"
 	.string "MALVA: Good. Somebody in that story\n"
-	.string "should have got a peaceful ending.\p"
+	.string "should have got a peaceful ending.$"
+
+PW_Text_KalosMalva_Before_5::
 	.string "MALVA: Enough. You didn't come to\n"
 	.string "watch me be sorry. You came to battle.\l"
 	.string "Let's burn.$"
@@ -1959,10 +2239,14 @@ PW_Text_KalosMalvaBattle_After::
 PW_Text_KalosMalva_After::
 	.string "MALVA: When I go back, they'll ask\n"
 	.string "where I went. I'll tell them the truth:\l"
-	.string "somewhere honest.\p"
+	.string "somewhere honest.$"
+
+PW_Text_KalosMalva_After_2::
 	.string "MALVA: That room in Lumiose with the\n"
 	.string "flower on the sill. Team MZ. I've walked\l"
-	.string "past it. I never went in.\p"
+	.string "past it. I never went in.$"
+
+PW_Text_KalosMalva_After_3::
 	.string "MALVA: ...Tell the hero with the Floette\n"
 	.string "that I'm glad it's them carrying it.\l"
 	.string "Don't tell them I said 'glad'. Go.$"
@@ -1972,18 +2256,24 @@ PW_Text_KalosSiebold_Before::
 	.string "the table. I was plating a dish at Le\l"
 	.string "Wow when the ring opened beneath the\l"
 	.string "counter. I refused to leave the plate\l"
-	.string "behind.\p"
+	.string "behind.$"
+
+PW_Text_KalosSiebold_Before_2::
 	.string "SIEBOLD: It has gone cold, of course.\n"
 	.string "Everything here is a little cold.\l"
 	.string "Nothing here has a flavour. Have you\l"
 	.string "noticed? The air tastes of nothing.\p"
 	.string "SIEBOLD: This place is a recipe with\n"
 	.string "every ingredient listed and nothing in\l"
-	.string "the pot.\p"
+	.string "the pot.$"
+
+PW_Text_KalosSiebold_Before_3::
 	.string "SIEBOLD: But you. You taste of\n"
 	.string "something. Salt from the coast, smoke\l"
 	.string "from a tower, the sweetness of a long\l"
-	.string "journey nearly over.\p"
+	.string "journey nearly over.$"
+
+PW_Text_KalosSiebold_Before_4::
 	.string "SIEBOLD: Let me see how you hold up\n"
 	.string "over heat. Battle is the only real\l"
 	.string "kitchen.$"
@@ -2005,7 +2295,9 @@ PW_Text_KalosSiebold_After::
 	.string "SIEBOLD: Do you know why I became a\n"
 	.string "chef? Because a meal is gone the\l"
 	.string "moment it's finished. You can't keep it.\l"
-	.string "You can only remember it.\p"
+	.string "You can only remember it.$"
+
+PW_Text_KalosSiebold_After_2::
 	.string "SIEBOLD: Everyone wants to make\n"
 	.string "things that last forever. AZ tried.\l"
 	.string "Three thousand years of lasting. I\l"
@@ -2021,7 +2313,9 @@ PW_Text_KalosSiebold_After::
 PW_Text_KalosWikstrom_Before::
 	.string "WIKSTROM: HALT! Who approaches?! ...Ah.\n"
 	.string "A challenger. Of course. Forgive me. A\l"
-	.string "knight must always ask.\p"
+	.string "knight must always ask.$"
+
+PW_Text_KalosWikstrom_Before_2::
 	.string "WIKSTROM: I am Wikstrom! A knight of\n"
 	.string "Kalos's Elite Four! I was mid-oath in my\l"
 	.string "chamber when the floor became a ring. I\l"
@@ -2029,7 +2323,9 @@ PW_Text_KalosWikstrom_Before::
 	.string "knight finishes his oaths.\p"
 	.string "WIKSTROM: Tell me, Champion. In Johto's\n"
 	.string "stories, do your kings keep their\l"
-	.string "promises?\p"
+	.string "promises?$"
+
+PW_Text_KalosWikstrom_Before_3::
 	.string "WIKSTROM: Kalos had a king once. AZ.\n"
 	.string "Three thousand years ago he swore to\l"
 	.string "protect his people, and then he built a\l"
@@ -2038,10 +2334,14 @@ PW_Text_KalosWikstrom_Before::
 	.string "WIKSTROM: I have thought about him all\n"
 	.string "my life. A king who broke the oath to\l"
 	.string "keep it. I have never decided if he was\l"
-	.string "a villain or a fool.\p"
+	.string "a villain or a fool.$"
+
+PW_Text_KalosWikstrom_Before_4::
 	.string "WIKSTROM: ...Only that he paid, and paid,\n"
 	.string "and paid. Three thousand years of\l"
-	.string "paying.\p"
+	.string "paying.$"
+
+PW_Text_KalosWikstrom_Before_5::
 	.string "WIKSTROM: Now! Draw! A battle is the\n"
 	.string "only honest conversation between\l"
 	.string "strangers!$"
@@ -2059,14 +2359,18 @@ PW_Text_KalosWikstromBattle_After::
 
 PW_Text_KalosWikstrom_After::
 	.string "WIKSTROM: I have decided, Champion.\n"
-	.string "Watching you.\p"
+	.string "Watching you.$"
+
+PW_Text_KalosWikstrom_After_2::
 	.string "WIKSTROM: AZ was not a villain, nor a\n"
 	.string "fool. He was a man who did a terrible\l"
 	.string "thing for love, and then spent the rest\l"
 	.string "of time trying to deserve to be\l"
 	.string "forgiven.\p"
 	.string "WIKSTROM: That is the hardest oath of\n"
-	.string "all. The one with no end.\p"
+	.string "all. The one with no end.$"
+
+PW_Text_KalosWikstrom_After_3::
 	.string "WIKSTROM: ...I hope someone told him he\n"
 	.string "had kept it. At the end. A knight would\l"
 	.string "want to hear that.$"
@@ -2076,11 +2380,15 @@ PW_Text_KalosDrasna_Before::
 	.string "come in. Would you like tea? I brought\l"
 	.string "my thermos. I always bring my thermos.\l"
 	.string "You never know when you'll fall through\l"
-	.string "a ring.\p"
+	.string "a ring.$"
+
+PW_Text_KalosDrasna_Before_2::
 	.string "DRASNA: I was feeding my Noivern on\n"
 	.string "the cliffs above Snowbelle. Noivern\l"
 	.string "spotted the ring first. Silly thing flew\l"
-	.string "straight in, and I went after it.\p"
+	.string "straight in, and I went after it.$"
+
+PW_Text_KalosDrasna_Before_3::
 	.string "DRASNA: And now here I am, in Johto! At\n"
 	.string "my age! I've always wanted to see\l"
 	.string "Blackthorn. They say there's a family\l"
@@ -2088,12 +2396,16 @@ PW_Text_KalosDrasna_Before::
 	.string "thousand years.\p"
 	.string "DRASNA: Dragons live a very long time,\n"
 	.string "you know. Longer than people. Much\l"
-	.string "longer.\p"
+	.string "longer.$"
+
+PW_Text_KalosDrasna_Before_4::
 	.string "DRASNA: When you raise them, you have\n"
 	.string "to accept that they'll miss you one\l"
 	.string "day. That's the kindest thing about\l"
 	.string "dragons and the saddest. They\l"
-	.string "remember for you.\p"
+	.string "remember for you.$"
+
+PW_Text_KalosDrasna_Before_5::
 	.string "DRASNA: Now! Enough of an old woman's\n"
 	.string "chatter. Let's see what you've got,\l"
 	.string "dear!$"
@@ -2118,7 +2430,9 @@ PW_Text_KalosDrasna_After::
 	.string "think about how tired he must have\l"
 	.string "been. Three thousand years. Most of us\l"
 	.string "get eighty, and we're worn out by the\l"
-	.string "end.\p"
+	.string "end.$"
+
+PW_Text_KalosDrasna_After_2::
 	.string "DRASNA: When I heard he'd passed, I\n"
 	.string "wasn't sad. I made a pot of tea and\l"
 	.string "said, well done, old thing. You can rest\l"
@@ -2132,7 +2446,9 @@ PW_Text_KalosDiantha_Before::
 	.string "DIANTHA: Welcome. You found your way\n"
 	.string "through a whole world made of memories\l"
 	.string "to reach this room. That's quite an\l"
-	.string "entrance.\p"
+	.string "entrance.$"
+
+PW_Text_KalosDiantha_Before_2::
 	.string "DIANTHA: I was on a film set in Lumiose.\n"
 	.string "A death scene, of all things. I'd just\l"
 	.string "said my final line when the floor\l"
@@ -2142,13 +2458,17 @@ PW_Text_KalosDiantha_Before::
 	.string "were already in their rooms. Nobody\l"
 	.string "told us to wait for you. We simply knew.\l"
 	.string "Like knowing where to stand when the\l"
-	.string "curtain rises.\p"
+	.string "curtain rises.$"
+
+PW_Text_KalosDiantha_Before_3::
 	.string "DIANTHA: {STR_VAR_2}. Korrina. It's good\n"
 	.string "to see you both. You look tired,\l"
 	.string "{STR_VAR_2}.\p"
 	.string "{STR_VAR_2}: ...It's been a long night.\p"
 	.string "DIANTHA: It has been a long few years,\n"
-	.string "I think. For all of us in Kalos.\p"
+	.string "I think. For all of us in Kalos.$"
+
+PW_Text_KalosDiantha_Before_4::
 	.string "DIANTHA: On screen, I play queens, and\n"
 	.string "thieves, and women who save the world.\l"
 	.string "People sometimes ask which one is\l"
@@ -2156,7 +2476,9 @@ PW_Text_KalosDiantha_Before::
 	.string "DIANTHA: None of them. The real me is\n"
 	.string "the one standing here, with Gardevoir,\l"
 	.string "about to battle someone she's only\l"
-	.string "just met, for the joy of it.\p"
+	.string "just met, for the joy of it.$"
+
+PW_Text_KalosDiantha_Before_5::
 	.string "DIANTHA: {PLAYER}. Shall we? No script.\n"
 	.string "No second takes.$"
 
@@ -2174,14 +2496,20 @@ PW_Text_KalosDianthaBattle_After::
 
 PW_Text_KalosDiantha_After::
 	.string "DIANTHA: Ah... That was wonderful. I\n"
-	.string "haven't felt that free in a long time.\p"
+	.string "haven't felt that free in a long time.$"
+
+PW_Text_KalosDiantha_After_2::
 	.string "DIANTHA: Through that door is the Hall\n"
 	.string "of Fame. Someone's waiting for you\l"
 	.string "there. Someone who's waited a very long\l"
 	.string "time to ask one question.\p"
 	.string "DIANTHA: {STR_VAR_2}, I think the\n"
-	.string "question is for you.\p"
-	.string "{STR_VAR_2}: ...Olympia said.\p"
+	.string "question is for you.$"
+
+PW_Text_KalosDiantha_After_3::
+	.string "{STR_VAR_2}: ...Olympia said.$"
+
+PW_Text_KalosDiantha_After_4::
 	.string "DIANTHA: Then let's not keep them\n"
 	.string "waiting.$"
 
@@ -2190,12 +2518,18 @@ PW_Text_KalosChamp_Before::
 	.string "Johto was coming. That everybody else\l"
 	.string "had lost.\p"
 	.string "{STR_VAR_3}: I'm {STR_VAR_3}. Kalos's Champion.\n"
-	.string "For now, anyway.\p"
+	.string "For now, anyway.$"
+
+PW_Text_KalosChamp_Before_2::
 	.string "{STR_VAR_3} turns around and sees\n"
 	.string "Floette.\p"
-	.string "{STR_VAR_3}: ...\p"
+	.string "{STR_VAR_3}: ...$"
+
+PW_Text_KalosChamp_Before_3::
 	.string "{STR_VAR_3}: ...That's AZ's Floette.\p"
-	.string "{STR_VAR_2}: Yes.\p"
+	.string "{STR_VAR_2}: Yes.$"
+
+PW_Text_KalosChamp_Before_4::
 	.string "{STR_VAR_3}: I battled him. Years ago. When\n"
 	.string "I was barely more than a kid. An\l"
 	.string "enormous old man, in Lumiose, on the\l"
@@ -2206,10 +2540,14 @@ PW_Text_KalosChamp_Before::
 	.string "Floette came back. Out of nowhere. I\l"
 	.string "watched them find each other after\l"
 	.string "three thousand years. I've never\l"
-	.string "forgotten his face.\p"
+	.string "forgotten his face.$"
+
+PW_Text_KalosChamp_Before_5::
 	.string "{STR_VAR_3}: I heard he died. In Lumiose. I\n"
 	.string "never went to see him. I always\l"
-	.string "thought there'd be time.\p"
+	.string "thought there'd be time.$"
+
+PW_Text_KalosChamp_Before_6::
 	.string "{STR_VAR_3}: ...{STR_VAR_2}. Were you there?\p"
 	.string "{STR_VAR_2}: I was.\p"
 	.string "{STR_VAR_3}: Was he happy? At the end?$"
@@ -2223,16 +2561,22 @@ PW_Text_KalosChamp_Answer::
 	.string "{STR_VAR_2}: I think the last thing he saw\n"
 	.string "was a flower.\p"
 	.string "{STR_VAR_3}: ...\p"
-	.string "{STR_VAR_3}: Thank you.\p"
+	.string "{STR_VAR_3}: Thank you.$"
+
+PW_Text_KalosChamp_Answer_2::
 	.string "KORRINA: ...Okay. I'm not crying.\n"
-	.string "Lucario's crying. That's Lucario.\p"
+	.string "Lucario's crying. That's Lucario.$"
+
+PW_Text_KalosChamp_Answer_3::
 	.string "{STR_VAR_3}: Ha. Sorry. That's not how a\n"
 	.string "Champion's meant to greet a\l"
 	.string "challenger.\p"
 	.string "{STR_VAR_3}: {PLAYER}. You walked through a\n"
 	.string "dream of your own region and beat the\l"
 	.string "best that Kalos has. I don't know what\l"
-	.string "Hoopa wants, but I know what I want.\p"
+	.string "Hoopa wants, but I know what I want.$"
+
+PW_Text_KalosChamp_Answer_4::
 	.string "{STR_VAR_3}: I want to see what you've\n"
 	.string "become. The way AZ wanted to see what\l"
 	.string "I had. Let's do this right.$"
@@ -2252,9 +2596,13 @@ PW_Text_KalosChamp_After::
 	.string "{STR_VAR_3}: AZ asked me once what a\n"
 	.string "Trainer and their Pokémon could be\l"
 	.string "together. I didn't have an answer then.\l"
-	.string "I just battled.\p"
+	.string "I just battled.$"
+
+PW_Text_KalosChamp_After_2::
 	.string "{STR_VAR_3}: I think you just answered him.\n"
-	.string "For both of us.\p"
+	.string "For both of us.$"
+
+PW_Text_KalosChamp_After_3::
 	.string "{STR_VAR_3}: Come on. The Hall of Fame's\n"
 	.string "waiting. Even in a dream, it should have\l"
 	.string "your name in it.$"
@@ -2265,39 +2613,53 @@ PW_Text_KalosChamp_Ribbon::
 
 PW_Text_KalosBack_Ring::
 	.string "{STR_VAR_3}: There's our door home. I\n"
-	.string "suppose the show's over.\p"
+	.string "suppose the show's over.$"
+
+PW_Text_KalosBack_Ring_2::
 	.string "{STR_VAR_3}: The others will find theirs.\n"
 	.string "Viola will want a photo of hers.\l"
-	.string "Wikstrom will want to salute his.\p"
+	.string "Wikstrom will want to salute his.$"
+
+PW_Text_KalosBack_Ring_3::
 	.string "KORRINA: {STR_VAR_3}, are you coming to\n"
 	.string "Goldenrod?\p"
 	.string "{STR_VAR_3}: Not today. I've got someone\n"
 	.string "in Lumiose I should've visited a long\l"
 	.string "time ago. A hotel lobby, and a flower on\l"
-	.string "a windowsill.\p"
+	.string "a windowsill.$"
+
+PW_Text_KalosBack_Ring_4::
 	.string "{STR_VAR_3}: {STR_VAR_2}. Take care of\n"
 	.string "Floette. Or let Floette take care of\l"
 	.string "you. I think that's how it works.$"
 
 PW_Text_KalosBack_Goldenrod::
 	.string "KORRINA: Colour! Noise! People! Hi,\n"
-	.string "people! I missed you!\p"
+	.string "people! I missed you!$"
+
+PW_Text_KalosBack_Goldenrod_2::
 	.string "The ring above the crossroads shrank\n"
 	.string "smaller and smaller, until it fell into\l"
 	.string "{PLAYER}'s hand. It's warm, and a tiny\l"
 	.string "bit ticklish.\p"
 	.string "{PLAYER} received the HYPERSPACE\n"
-	.string "RING!\p"
+	.string "RING!$"
+
+PW_Text_KalosBack_Goldenrod_3::
 	.string "{STR_VAR_2}: Hoopa left you a way back.\n"
 	.string "It wants you to visit.\p"
 	.string "{STR_VAR_2}: ...The Gyms will be empty now.\n"
 	.string "But the Cells are still there. And the\l"
 	.string "legends. And Hoopa, at the top of\l"
 	.string "Johto, waiting for somebody to tell it\l"
-	.string "no.\p"
+	.string "no.$"
+
+PW_Text_KalosBack_Goldenrod_4::
 	.string "KORRINA: I'm going to bed for a week.\n"
 	.string "Then I'm telling Grandpa EVERYTHING.\p"
-	.string "{STR_VAR_2}: {PLAYER}.\p"
+	.string "{STR_VAR_2}: {PLAYER}.$"
+
+PW_Text_KalosBack_Goldenrod_5::
 	.string "{STR_VAR_2}: The roof. We still have a\n"
 	.string "battle.\p"
 	.string "{STR_VAR_2}: Not tonight. Tomorrow. I\n"
@@ -2317,11 +2679,17 @@ PW_Text_KalosRing_WrongPlace::
 
 PW_Text_KalosTalk_Hero::
 	.string "{STR_VAR_2}: Floette brought two flowers\n"
-	.string "this morning.\p"
-	.string "{STR_VAR_2}: It's never done that before.\p"
+	.string "this morning.$"
+
+PW_Text_KalosTalk_Hero_2::
+	.string "{STR_VAR_2}: It's never done that before.$"
+
+PW_Text_KalosTalk_Hero_3::
 	.string "{STR_VAR_1}: ...I'm not listening. I'm\n"
 	.string "reading. This graph is very\l"
-	.string "interesting.\p"
+	.string "interesting.$"
+
+PW_Text_KalosTalk_Hero_4::
 	.string "{STR_VAR_2}: {PLAYER}. Can I tell you\n"
 	.string "something? I haven't said it to anyone.\l"
 	.string "Not even {STR_VAR_1}.\p"
@@ -2330,11 +2698,15 @@ PW_Text_KalosTalk_Hero::
 	.string "of us... I was scared to take it. I\l"
 	.string "thought, I'm not old enough, or good\l"
 	.string "enough, or sad enough. He'd waited\l"
-	.string "three thousand years. Who was I?\p"
+	.string "three thousand years. Who was I?$"
+
+PW_Text_KalosTalk_Hero_5::
 	.string "{STR_VAR_2}: So I've been careful. Every\n"
 	.string "day. Holding Floette like it'd break.\l"
 	.string "Ramos saw it. Grant saw it. Valerie saw\l"
-	.string "it. Everyone saw it except me.\p"
+	.string "it. Everyone saw it except me.$"
+
+PW_Text_KalosTalk_Hero_6::
 	.string "{STR_VAR_2}: Last night, in the Hall of\n"
 	.string "Fame, {STR_VAR_3} asked me if AZ was happy\l"
 	.string "at the end.\p"
@@ -2343,7 +2715,9 @@ PW_Text_KalosTalk_Hero::
 	.string "before. Not once.\p"
 	.string "{STR_VAR_2}: He was happy. He let go of\n"
 	.string "everything, at the end. Even Floette.\l"
-	.string "He trusted us to carry it.\p"
+	.string "He trusted us to carry it.$"
+
+PW_Text_KalosTalk_Hero_7::
 	.string "{STR_VAR_2}: ...I don't think I've let go of\n"
 	.string "anything.$"
 
@@ -2353,7 +2727,9 @@ PW_Text_KalosTalk_Floette::
 	.string "{STR_VAR_2}: I think Floette wants to see\n"
 	.string "more than one city. More than one\l"
 	.string "window. AZ kept it in one place for so\l"
-	.string "long. For his own sake. He knew it, too.\p"
+	.string "long. For his own sake. He knew it, too.$"
+
+PW_Text_KalosTalk_Floette_2::
 	.string "{STR_VAR_2}: So. The roof. Our battle.\p"
 	.string "{STR_VAR_2}: If you win, Floette goes with\n"
 	.string "you. If I win... it still goes with you.\l"
@@ -2361,16 +2737,26 @@ PW_Text_KalosTalk_Floette::
 	.string "with Floette one last time. Properly.\l"
 	.string "Everything.\p"
 	.string "{STR_VAR_2}: I want Floette to see what\n"
-	.string "it's choosing.\p"
+	.string "it's choosing.$"
+
+PW_Text_KalosTalk_Floette_3::
 	.string "{STR_VAR_1}: ...{STR_VAR_2}. Are you sure?\p"
 	.string "{STR_VAR_2}: No. That's how I know I\n"
-	.string "should.\p"
+	.string "should.$"
+
+PW_Text_KalosTalk_Floette_4::
 	.string "{STR_VAR_1}: ...Okay. Okay! Then I'm coming\n"
 	.string "to watch. Everyone is. Lida! Wake up!\l"
-	.string "We're going to the roof!\p"
-	.string "LIDA: Mmf... croissant...?\p"
+	.string "We're going to the roof!$"
+
+PW_Text_KalosTalk_Floette_5::
+	.string "LIDA: Mmf... croissant...?$"
+
+PW_Text_KalosTalk_Floette_6::
 	.string "NAVEEN: Let her sleep. I'll carry her if\n"
-	.string "I have to. I'm not missing this.\p"
+	.string "I have to. I'm not missing this.$"
+
+PW_Text_KalosTalk_Floette_7::
 	.string "{STR_VAR_2}: Whenever you're ready,\n"
 	.string "{PLAYER}. I'll be up there.$"
 
@@ -2378,13 +2764,19 @@ PW_Text_KalosRoof_Before::
 	.string "{STR_VAR_2}: In Lumiose, I always battled\n"
 	.string "because something was going wrong. A\l"
 	.string "Rogue Mega. A falling tower. Somebody\l"
-	.string "in trouble.\p"
+	.string "in trouble.$"
+
+PW_Text_KalosRoof_Before_2::
 	.string "{STR_VAR_2}: Nothing's going wrong now.\n"
 	.string "Nobody's in danger. It's just you, and\l"
-	.string "me, and a sunset.\p"
+	.string "me, and a sunset.$"
+
+PW_Text_KalosRoof_Before_3::
 	.string "{STR_VAR_2}: I didn't know a battle could\n"
 	.string "feel like this. Thank you for showing\l"
-	.string "me.\p"
+	.string "me.$"
+
+PW_Text_KalosRoof_Before_4::
 	.string "{STR_VAR_2}: Floette. Let's show them\n"
 	.string "everything. One more time.\p"
 	.string "Floette glows. Not softly this time.\n"
@@ -2403,12 +2795,16 @@ PW_Text_KalosHeroBattle_After::
 	.string "Thank you.$"
 
 PW_Text_KalosRoof_After::
-	.string "{STR_VAR_2}: Floette. Go on.\p"
+	.string "{STR_VAR_2}: Floette. Go on.$"
+
+PW_Text_KalosRoof_After_2::
 	.string "Floette drifted over to {PLAYER}, and\n"
 	.string "looked back once at {STR_VAR_2}.\p"
 	.string "{STR_VAR_2}: I'll be right here. In\n"
 	.string "Goldenrod, or Lumiose, or wherever. You\l"
-	.string "can always come back to visit.\p"
+	.string "can always come back to visit.$"
+
+PW_Text_KalosRoof_After_3::
 	.string "{STR_VAR_2}: But go see things. Lots of\n"
 	.string "things. He'd have wanted you to.\p"
 	.string "{STR_VAR_2} held out a small stone,\n"
@@ -2425,29 +2821,41 @@ PW_Text_KalosRoof_Team::
 	.string "for a year! Lucario, tell them!\p"
 	.string "LIDA: I was awake for the whole thing!\n"
 	.string "Mostly! The last half! That ending was\l"
-	.string "SO good!\p"
+	.string "SO good!$"
+
+PW_Text_KalosRoof_Team_2::
 	.string "NAVEEN: ...I drew it. All of it. Don't look\n"
 	.string "yet. It's not finished.\p"
 	.string "NAVEEN: It'll never be finished. That's\n"
-	.string "the good kind.\p"
+	.string "the good kind.$"
+
+PW_Text_KalosRoof_Team_3::
 	.string "{STR_VAR_1}: {PLAYER}. You know what AZ\n"
-	.string "would have said?\p"
+	.string "would have said?$"
+
+PW_Text_KalosRoof_Team_4::
 	.string "{STR_VAR_1}: ...Nothing, probably. He'd have\n"
 	.string "nodded. Very slowly. Like this.\p"
 	.string "{STR_VAR_1}: And then he'd have said thank\n"
-	.string "you. By name. So... thank you, {PLAYER}.\p"
+	.string "you. By name. So... thank you, {PLAYER}.$"
+
+PW_Text_KalosRoof_Team_5::
 	.string "{STR_VAR_1}: From all of Team MZ. And from\n"
 	.string "him.$"
 
 PW_Text_KalosRoof_Night::
 	.string "Floette is turning slowly in the night\n"
-	.string "air, looking at the lights of Goldenrod.\p"
+	.string "air, looking at the lights of Goldenrod.$"
+
+PW_Text_KalosRoof_Night_2::
 	.string "It seems to like them.$"
 
 PW_Text_KalosWindow_Floette::
 	.string "Floette came out to place a fresh\n"
 	.string "white flower beside the old one on the\l"
-	.string "windowsill.\p"
+	.string "windowsill.$"
+
+PW_Text_KalosWindow_Floette_2::
 	.string "Then it came back to {PLAYER}'s side, as\n"
 	.string "if to say: that's done. Where next?$"
 

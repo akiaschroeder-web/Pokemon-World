@@ -103,7 +103,19 @@ def all_messages():
             for b in scene.beats:
                 kind = type(b).__name__
                 if kind == "T":
-                    yield b.label, list(b.lines)
+                    # a stage direction N inside a message splits it: <label>, <label>_2, ... (the
+                    # movement runs between the text boxes)
+                    segs, cur = [], []
+                    for line in b.lines:
+                        if type(line).__name__ == "N":
+                            segs.append(cur)
+                            cur = []
+                        else:
+                            cur.append(line)
+                    segs.append(cur)
+                    segs = [x for x in segs if x]
+                    for i, seg in enumerate(segs):
+                        yield (b.label if i == 0 else f"{b.label}_{i + 1}"), seg
                 elif kind == "B":
                     yield b.name + "_Intro", [(None, b.intro)]
                     yield b.name + "_Defeat", [(None, b.defeat)]
@@ -132,7 +144,11 @@ def doc_markdown(part):
             if kind == "N":
                 md += [f"*{b.text}*", ""]
             elif kind == "T":
-                for speaker, text in b.lines:
+                for line in b.lines:
+                    if type(line).__name__ == "N":
+                        md += [f"*{line.text}*", ""]
+                        continue
+                    speaker, text = line
                     md += [f"**{speaker}:** {text}" if speaker else f"*{text}*", ""]
             elif kind == "B":
                 md += [f"**Battle: {b.who}**", "", f"- *Before:* {b.intro}", f"- *Beaten:* {b.defeat}",

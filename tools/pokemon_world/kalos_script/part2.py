@@ -13,6 +13,7 @@ INTRO = ("Fifty one-time Royale Trainers, two per rank from Z to B, levels 45 to
 RANKUP = [
     N("After the second Trainer of a rank: the Royale Card buzzes [ShakeScreen, 1 frame, tiny] and a jingle "
       "plays [music: Z-A's rank-up fanfare, when the owner sends it]. {RANK} is the new rank."),
+    N("The player pulls out the Card and looks at it [walk in place, facing down]."),
     T("KalosRoyale_RankUp",
       (None, "The Royale Card is buzzing!"),
       (None, "Congratulations! {PLAYER} is now Rank {RANK}!")),
@@ -32,6 +33,10 @@ Scene("Ranks Z to S — Goldenrod's streets", "GoldenrodCity_Hns", [
     N("Sixteen Trainers on the streets. Each one turns to face the player with [emote !] on sight, like any "
       "Trainer, but the Royale Trainers also strike a short pose first: one step back, one step forward "
       "(NEW movement script, shared)."),
+    N("Shared Royale staging: street Trainers stroll a 2-tile range between battles [wander]; "
+      "Underground and warehouse Trainers stand still but look around [face changes]. After a battle "
+      "each Trainer takes a step back and gives a short bow [step back, walk in place] before the After"
+      " line."),
     B("RoyaleZ1", "TRAINER_PW_ROYALE_Z_1", "Youngster Tobin (Rank Z, 34,9)",
       "Rank Z! Day one! Me too! Everybody's Rank Z on day one, that's what the flyer said!",
       "Day one's over, I guess.",
@@ -69,6 +74,8 @@ Scene("Ranks Z to S — Goldenrod's streets", "GoldenrodCity_Hns", [
       "Splendid. Absolutely splendid.",
       "I watched the Radio Tower from my window the week Team Rocket held it. A whole city holding its "
       "breath. It is very good to hear people shouting about battles again instead."),
+    N("Mae and Bea step forward together and hop [walk 1, jump in place, both], one finishing the "
+      "other's line."),
     B("RoyaleW2", "TRAINER_PW_ROYALE_W_2", "Twins Mae & Bea (Rank W, 46,23)",
       "We're Rank W! W for... We! We're a team! That's two of us!",
       "W is also for Whoops.",
@@ -218,6 +225,8 @@ Scene("Rank K — the Game Corner", "GoldenrodCity_GameCorner_Hns", [
       "Rigged! ...No, it wasn't. That's the problem.",
       "At the slots, you lose because the machine's built that way. In a battle, you lose because "
       "the other person was better. I don't know which one feels worse. I keep checking."),
+    N("Bibi tumbles in: a fast spin on the spot [face left, up, right, down, fast] and a bow [walk in "
+      "place]."),
     B("RoyaleK2", "TRAINER_PW_ROYALE_K_2", "Clown Bibi (Rank K, 8,11)",
       "Ta-da! Every battle is a performance! Today's performance: a terrible tragedy! For you!",
       "A tragedy! For me! The audience weeps!",
@@ -234,6 +243,8 @@ Scene("Ranks J to F — the switch room and the warehouse", "GoldenrodCity_Under
       "Blinked. Lost. Lesson learned.",
       "My Mega Stone came from Shalour. Korrina's grandfather blessed it himself. I'm not sure I deserve it "
       "yet. I keep battling until I'm sure."),
+    N("Pell is standing exactly where a Rocket guard used to stand. On seeing the player he snaps to "
+      "attention out of habit [jump in place], then catches himself [emote ...]."),
     B("RoyaleJ2", "TRAINER_PW_ROYALE_J_2", "Ex-Grunt Pell (Rank J, switches 15,3)",
       "I used to guard this room. Team Rocket. Uniform and everything. Now I'm guarding it for the Royale.",
       "Lost here twice now. Different reasons.",
@@ -292,6 +303,8 @@ Scene("Ranks G to B — the warehouse and the Radio Tower", "GoldenrodCity_Under
       "You beat the Rockets in the Radio Tower, didn't you? I was upstairs. I heard you coming.",
       "Same result as last time. I'm almost relieved.",
       "I don't ask anyone to forgive me. I ask to battle. That's all I'm good for. It's a start."),
+    N("Rafferty hurries out from behind the booth [walk] with a microphone, turns to an imaginary "
+      "audience [face down], then to the player."),
     B("RoyaleF2", "TRAINER_PW_ROYALE_F_2", "DJ Rafferty (Rank F, Radio Tower 2F 7,7)",
       "Live on air from the Radio Tower: the Goldenrod Royale! And the Champion's here! Folks, turn it up!",
       "And THAT'S the Champion, folks! Wow!",
@@ -332,6 +345,7 @@ Scene("Ranks G to B — the warehouse and the Radio Tower", "GoldenrodCity_Under
       "Rank B. The last two Royale Trainers in Goldenrod. We drew lots for these spots. I won. Lucky me.",
       "...Lucky you.",
       "One more. And then they're coming for you. Team MZ. Every one of them. Enjoy it. It's an honour."),
+    N("Maximilien walks out to the middle of the floor [walk 2] to meet the player halfway."),
     B("RoyaleB2", "TRAINER_PW_ROYALE_B_2", "Ace Trainer Maximilien (Rank B, 5F 25,12)",
       "Last Royale Trainer in Goldenrod. If you beat me, you're Rank A. If you don't, I am.",
       "...That's it, then. Rank A. Congratulations. Really.",
@@ -355,23 +369,35 @@ Scene("Rank A", "Pokégear, then Team MZ's room", [
     N("The room. Everyone stands; Naveen holds a folded jacket. Lida claps the second the player appears "
       "[emote !!] [emote heart]."),
     T("KalosRankA_Room",
+      N("Lida rushes the player [walk, fast] and spins them round (both [face left, up, right, down])."),
       ("LIDA", "Rank A! Rank A! I brought croissants! I ate two on the way! There are still four!"),
+      N("Naveen steps up [walk], holds the jacket against the player's shoulders [walk in place], then "
+        "pulls it back [step back]."),
       ("NAVEEN", "Here. Try it on. ...No. Don't. Not yet. Keep it for when it matters."),
       (None, "Naveen handed over a jacket in Lumiose gold and Goldenrod blue. The left sleeve is cut slightly "
              "looser than the right."),
+      N("Naveen taps the left sleeve [walk in place, slow]."),
       ("NAVEEN", "Throwing arm."),
+      N("Korrina skates a lap of the room [walk, fast, round the table] and stops by the player [emote "
+        "!!]."),
       ("KORRINA", "Z to A without a single Mega of your own! That's insane! That's amazing! I'm so proud and I "
                   "didn't even do anything!"),
+      N("{FRIEND} steps into the middle of the room [walk]; everyone turns to face {FRIEND} [face, "
+        "all]."),
       ("{FRIEND}", "In Lumiose, the Royale ends one way. Every Rank A gets one more battle."),
       ("{FRIEND}", "{HERO}?")),
     N("{HERO} steps away from the wall. Floette rises from the windowsill and settles on {HERO}'s shoulder. "
       "The room goes quiet. [music: fade]"),
     T("KalosRankA_Hero",
       ("{HERO}", "I've been watching your battles. All fifty."),
+      N("{HERO} walks slowly across the room [walk, slow, 3 tiles] and stops in front of the player."),
       ("{HERO}", "In Lumiose, I battled Rogue Megas because nobody else could. I never got to battle someone "
                  "just because I wanted to see who'd win."),
       ("{HERO}", "I want to. With you."),
+      N("{HERO} turns to the window, towards the Department Store [face the window], then back to the "
+        "player [face player]."),
       ("{HERO}", "The Department Store roof. Tonight. Bring everything."),
+      N("{FRIEND} fans their face with the report [walk in place, fast]."),
       ("{FRIEND}", "That's the most words {HERO} has said in a month. You should be honoured. I'm honoured. "
                    "I'm emotional.")),
     N("{HERO} leaves first. When the player leaves the house, it's night in the scene's light "
@@ -379,9 +405,12 @@ Scene("Rank A", "Pokégear, then Team MZ's room", [
 ]),
 
 Scene("The room after Rank A", "Team MZ's room, idle lines once Rank P / H / A is reached", [
+    N("Lida finishes a spin at the mirror before answering [face left, up, right, down]."),
     T("KalosRoom_LidaRankP",
       ("LIDA", "Croissant report: the bakery near the Underground is the one. Don't look at me. I'm a "
                "professional.")),
+    N("Naveen gets up when spoken to and steers the player one tile into the window's light [player: "
+      "walk 1], then sits again [walk]."),
     T("KalosRoom_NaveenRankH",
       ("NAVEEN", "Stand there. No, there. In the light. ...Thank you. That's the sleeve sorted.")),
     T("KalosRoom_KorrinaRankJ",

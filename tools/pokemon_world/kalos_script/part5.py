@@ -17,17 +17,25 @@ Scene("The talk", "Team MZ's room", [
       "in, {HERO} doesn't turn."),
     T("KalosTalk_Hero",
       ("{HERO}", "Floette brought two flowers this morning."),
+      N("{HERO} turns from the window at last [face down]."),
       ("{HERO}", "It's never done that before."),
+      N("{FRIEND} lifts the report higher, in front of their face [walk in place, slow]."),
       ("{FRIEND}", "...I'm not listening. I'm reading. This graph is very interesting."),
+      N("{HERO} walks across from the window and stops beside the player [walk, slow]; both face the "
+        "window [face]."),
       ("{HERO}", "{PLAYER}. Can I tell you something? I haven't said it to anyone. Not even {FRIEND}."),
       ("{FRIEND}", "I'm still reading."),
       ("{HERO}", "When AZ left Floette to all of us... I was scared to take it. I thought, I'm not old enough, "
                  "or good enough, or sad enough. He'd waited three thousand years. Who was I?"),
+      N("{HERO} walks back to the sill [walk 2, slow] and touches the glass [walk in place]."),
       ("{HERO}", "So I've been careful. Every day. Holding Floette like it'd break. Ramos saw it. Grant saw "
                  "it. Valerie saw it. Everyone saw it except me."),
+      N("Lida stirs in her sleep [walk in place]; Naveen gets up and tucks the jacket back over her "
+        "[walk 1] [walk in place] [step back]."),
       ("{HERO}", "Last night, in the Hall of Fame, {CHAMP} asked me if AZ was happy at the end."),
       ("{HERO}", "And I said yes. And I realised I'd never said it out loud before. Not once."),
       ("{HERO}", "He was happy. He let go of everything, at the end. Even Floette. He trusted us to carry it."),
+      N("{HERO} turns to face the room [face down]."),
       ("{HERO}", "...I don't think I've let go of anything.")),
     N("Floette leaves the window and floats to the player. It stays there. It doesn't go back. "
       "[FLDEFF_SPARKLE] [emote heart, from Floette]. {FRIEND} quietly puts the report down."),
@@ -35,16 +43,24 @@ Scene("The talk", "Team MZ's room", [
       ("{HERO}", "It keeps doing that. Since the first day you came into this room."),
       ("{HERO}", "I think Floette wants to see more than one city. More than one window. AZ kept it in one "
                  "place for so long. For his own sake. He knew it, too."),
+      N("{HERO} walks to the player [walk] and stops a tile away."),
       ("{HERO}", "So. The roof. Our battle."),
       ("{HERO}", "If you win, Floette goes with you. If I win... it still goes with you. I've decided. "
                  "But I want to battle you with Floette one last time. Properly. Everything."),
       ("{HERO}", "I want Floette to see what it's choosing."),
+      N("{FRIEND} stands up [jump in place, small] and comes round the table [walk]."),
       ("{FRIEND}", "...{HERO}. Are you sure?"),
       ("{HERO}", "No. That's how I know I should."),
+      N("{FRIEND} looks at {HERO} a long moment, then nods [walk in place, slow]."),
       ("{FRIEND}", "...Okay. Okay! Then I'm coming to watch. Everyone is. Lida! Wake up! We're going to the "
                    "roof!"),
+      N("{FRIEND} shakes Lida's chair [walk in place, fast] [ShakeCamera, tiny]. Lida doesn't move."),
       ("LIDA", "Mmf... croissant...?"),
+      N("Naveen stands [walk 1] and gathers up his sketchbook."),
       ("NAVEEN", "Let her sleep. I'll carry her if I have to. I'm not missing this."),
+      N("Everyone starts to move: Naveen steers a sleepy Lida to the door [walk, slow, weaving]; "
+        "{FRIEND} follows them out [walk]. {HERO} goes last, stops at the door, and looks back [face "
+        "player]."),
       ("{HERO}", "Whenever you're ready, {PLAYER}. I'll be up there.")),
 ]),
 
@@ -57,8 +73,12 @@ Scene("The roof", "GoldenrodCity_DepartmentStore_7F_Hns, {HERO} at 16,9, the pla
     T("KalosRoof_Before",
       ("{HERO}", "In Lumiose, I always battled because something was going wrong. A Rogue Mega. A falling "
                  "tower. Somebody in trouble."),
+      N("{HERO} walks to the railing and looks out over the city [walk right 2, face up]."),
       ("{HERO}", "Nothing's going wrong now. Nobody's in danger. It's just you, and me, and a sunset."),
+      N("{HERO} walks back to (16,9) [walk] and faces the player."),
       ("{HERO}", "I didn't know a battle could feel like this. Thank you for showing me."),
+      N("Floette rises between them [walk up, slow]; along the railing, Team MZ lean in [walk in place,"
+        " all]."),
       ("{HERO}", "Floette. Let's show them everything. One more time."),
       (None, "Floette glows. Not softly this time. Brilliantly.")),
     B("KalosHeroBattle", "TRAINER_PW_KALOS_HERO", "Team MZ's {HERO} (Chikorita's, Tepig's, Totodile's lines; two "
@@ -70,8 +90,11 @@ Scene("The roof", "GoldenrodCity_DepartmentStore_7F_Hns, {HERO} at 16,9, the pla
       "[FLDEFF_SPARKLE, many, rising, white and red]. It floats to the player and stays."),
     T("KalosRoof_After",
       ("{HERO}", "Floette. Go on."),
+      N("Floette floats halfway [walk down 1, slow], stops, and turns back [face up]. {HERO} nods [walk"
+        " in place]."),
       (None, "Floette drifted over to {PLAYER}, and looked back once at {HERO}."),
       ("{HERO}", "I'll be right here. In Goldenrod, or Lumiose, or wherever. You can always come back to visit."),
+      N("{HERO} walks up to the player [walk 1]."),
       ("{HERO}", "But go see things. Lots of things. He'd have wanted you to."),
       (None, "{HERO} held out a small stone, glowing faintly pink and white."),
       ("{HERO}", "Floette's Floettite. For Mega Evolution. Korrina says you're ready. I think so too."),
@@ -80,20 +103,28 @@ Scene("The roof", "GoldenrodCity_DepartmentStore_7F_Hns, {HERO} at 16,9, the pla
     N("Floette is added to the party (or the PC). It is AZ's Floette: Eternal Flower form, with an "
       "original-trainer name that says AZ and a ribbon or mark the owner chooses."),
     T("KalosRoof_Team",
+      N("Team MZ come away from the railing in a rush [walk, fast]: Korrina first, skating, Lucario "
+        "behind; Lida half awake and weaving [walk, weaving]."),
       ("KORRINA", "That was the best thing I've ever seen! I'm going to talk about it for a year! Lucario, "
                   "tell them!"),
       ("LIDA", "I was awake for the whole thing! Mostly! The last half! That ending was SO good!"),
+      N("Naveen hugs the sketchbook to his chest [walk in place, slow] and turns it away when Lida "
+        "tries to look [face away]."),
       ("NAVEEN", "...I drew it. All of it. Don't look yet. It's not finished."),
       ("NAVEEN", "It'll never be finished. That's the good kind."),
+      N("{FRIEND} walks up to the player [walk]."),
       ("{FRIEND}", "{PLAYER}. You know what AZ would have said?"),
+      N("{FRIEND} nods. Very slowly [walk in place, slow, x2]."),
       ("{FRIEND}", "...Nothing, probably. He'd have nodded. Very slowly. Like this."),
       ("{FRIEND}", "And then he'd have said thank you. By name. So... thank you, {PLAYER}."),
+      N("Everyone lines up behind {FRIEND} [walk, all] and, together, they bow [walk in place, all]."),
       ("{FRIEND}", "From all of Team MZ. And from him.")),
     N("A last beat: the sun sets [palette tint: deepen to dusk]. One white petal drifts across the roof and out "
       "over the city. The camera follows it, then holds on Goldenrod's lights coming on [camera pan]. "
       "[fade to black, slow]. Fade back in on the roof, night, Team MZ gone, only the player."),
     T("KalosRoof_Night",
       (None, "Floette is turning slowly in the night air, looking at the lights of Goldenrod."),
+      N("Floette drifts to the railing [walk]; the player comes to stand beside it [player: walk]."),
       (None, "It seems to like them.")),
 ]),
 
@@ -102,11 +133,16 @@ Scene("Floette and the window", "Team MZ's room, the window, after the roof", [
       "[FLDEFF_POKEBALL_TRAIL] and lays a new flower on the sill, beside the old one [FLDEFF_SPARKLE]."),
     T("KalosWindow_Floette",
       (None, "Floette came out to place a fresh white flower beside the old one on the windowsill."),
+      N("Floette floats back to the player [walk 1] and spins once [face left, up, right, down]."),
       (None, "Then it came back to {PLAYER}'s side, as if to say: that's done. Where next?")),
 ]),
 
 Scene("Team MZ in Goldenrod", "Team MZ's room, daily rematches", [
     N("Each member offers a battle once a day (talk; YES/NO). Levels about 75-80. If refused, their idle line."),
+    N("Staging: the room stays lively after the roof: Lida practises at the mirror (spins), Naveen "
+      "sketches, Korrina paces with Lucario, {FRIEND} carries the report between the table and the "
+      "window, {HERO} sits by the window with Florges. For a rematch, the member walks to the middle of"
+      " the room to face the player [walk] and goes back afterwards [walk]."),
     B("KalosRematchFriendBattle", "TRAINER_PW_KALOS_FRIEND_REMATCH", "Team MZ's {FRIEND}",
       "The board can wait! Battle time! I need this. Please. I've been reading graphs since breakfast.",
       "Lost again! Totally worth it. Back to the graphs.",
