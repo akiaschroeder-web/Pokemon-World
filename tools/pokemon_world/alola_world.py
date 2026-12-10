@@ -191,7 +191,7 @@ obj('OneIsland_House2_Frlg', 'DARK_BOY', 'OBJ_EVENT_GFX_LITTLE_BOY_FRLG', 3, 5, 
 obj('OneIsland_PokemonCenter_1F_Frlg', 'DARK_CELIO', 'OBJ_EVENT_GFX_CELIO', 15, 6, 'FACE_DOWN', S + 'DarkCelio', 'DARK')
 obj('OneIsland_PokemonCenter_1F_Frlg', 'DARK_NURSE_AIDE', 'OBJ_EVENT_GFX_NURSE_FRLG', 4, 3, 'FACE_DOWN', S + 'DarkNurse',
     'DARK')
-trig('OneIsland_Frlg', 'TO_CLEARING', [(23, 12), (23, 13)], S + 'ToClearing', 'DARK')
+trig('OneIsland_Frlg', 'TO_CLEARING', [(9, 2), (10, 2)], S + 'ToClearing', 'DARK')   # the break in the trees
 DARKEND = 'FINALE == FINALE_DONE && !FlagGet(FLAG_PW_ALOLA_DARK_DONE)'
 for name, gfx, x, y in [('LUSAMINE', 'LUSAMINE', 12, 12), ('LILLIE', 'LILLIE', 11, 12), ('GLADION', 'GLADION', 13, 12),
                         ('HAU', 'HAU', 14, 12)]:

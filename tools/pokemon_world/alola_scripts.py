@@ -731,6 +731,10 @@ emit(f"""
 @ One Island after the last wormhole (OneIsland_OnTransition -> VAR_TEMP_1 = 1)
 {P}OneIslandTransition::
 	specialvar VAR_TEMP_1, PW_AlolaOneIslandScene
+	call_if_eq VAR_TEMP_1, 2, {P}OneIslandDarkLayout
+	return
+{P}OneIslandDarkLayout:
+	setmaplayoutindex LAYOUT_PW_ALOLA_ONE_ISLAND_DARK
 	return
 
 {P}WormholesDone::
@@ -818,13 +822,19 @@ emit(f"""
 	releaseall
 	end
 
+@ back down the path to One Island, below the break in the trees
+{P}ClearingExit::
+	lockall
+	playse SE_EXIT
+	warp MAP_ONE_ISLAND, 10, 4
+	waitstate
+	releaseall
+	end
+
 @ the clearing: VAR_PW_ALOLA_STEPS is its stage (0 arrived, 1-3 waves, 4 the legends, 5 Necrozma, 6 into the portal)
+@ (the scene starts when the player reaches the end of the narrow path: a trigger at (11,13), src: alola_maps.py)
 PwAlola_Clearing_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, {P}ClearingOnFrame
 	.byte 0
-{P}ClearingOnFrame:
-	map_script_2 VAR_TEMP_0, 0, {P}ClearingArrive
-	.2byte 0
 
 {P}ClearingTalk::
 	lock
@@ -833,7 +843,7 @@ PwAlola_Clearing_MapScripts::
 	release
 	end
 
-{P}ClearingArrive:
+{P}ClearingArrive::
 	lockall
 	setvar VAR_TEMP_0, 1
 	special PW_AlolaBufferStrings

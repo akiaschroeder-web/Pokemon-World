@@ -597,3 +597,20 @@ u16 PW_AlolaOtherLegendCrystal(void)
 {
     return OtherLegend() == SPECIES_SOLGALEO ? ITEM_SOLGANIUM_Z : ITEM_LUNALIUM_Z;
 }
+
+// The warp arrow (src/field_player_avatar.c HideShowWarpArrow): the way into the clearing on dark One Island,
+// and back out at the foot of the clearing's path. x, y are map coordinates; returns the direction or 0.
+u8 PW_AlolaWarpArrowDir(s16 x, s16 y)
+{
+    if (!DARK)
+        return 0;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ONE_ISLAND)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ONE_ISLAND)
+     && (x == 9 || x == 10) && y == 3)
+        return DIR_NORTH;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PW_ALOLA_CLEARING)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PW_ALOLA_CLEARING)
+     && x >= 10 && x <= 12 && y == 19)
+        return DIR_SOUTH;
+    return 0;
+}

@@ -256,8 +256,8 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 23,
-      "y": 12,
+      "x": 9,
+      "y": 2,
       "elevation": 0,
       "var": "FLAG_ALOLA_TRIG_TO_CLEARING",
       "var_value": "1",
@@ -265,8 +265,8 @@
     },
     {
       "type": "trigger",
-      "x": 23,
-      "y": 13,
+      "x": 10,
+      "y": 2,
       "elevation": 0,
       "var": "FLAG_ALOLA_TRIG_TO_CLEARING",
       "var_value": "1",

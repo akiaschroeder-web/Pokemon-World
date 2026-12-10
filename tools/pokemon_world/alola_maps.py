@@ -138,16 +138,52 @@ def obj(local, gfx, x, y, script, face='FACE_DOWN', flag='0'):
             'flag': flag}
 
 
+# scenes that start when the player walks up to them: the clearing's starts at the end of the narrow path
+COORDS = {
+    'Clearing': [{'type': 'trigger', 'x': 11, 'y': 13, 'elevation': 0, 'var': 'VAR_TEMP_0', 'var_value': '0',
+                  'script': 'PW_Alola_EventScript_ClearingArrive'}]
+               + [{'type': 'trigger', 'x': x, 'y': 20, 'elevation': 0, 'var': 'VAR_TEMP_F', 'var_value': '0',
+                   'script': 'PW_Alola_EventScript_ClearingExit'} for x in (10, 11, 12)],
+}
+
+
 def make_map(name, layout_id, music, mapsec, objects):
     mid = f'MAP_PW_ALOLA_{snake(name)}'
     j = {'id': mid, 'name': f'PwAlola_{name}', 'layout': layout_id, 'music': music, 'region': 'REGION_KANTO',
          'region_map_section': mapsec, 'requires_flash': False, 'weather': 'WEATHER_NONE',
          'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False, 'allow_escaping': False, 'allow_running': True,
          'show_map_name': False, 'floor_number': 0, 'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': 0,
-         'object_events': objects, 'warp_events': [], 'coord_events': [], 'bg_events': []}
+         'object_events': objects, 'warp_events': [], 'coord_events': COORDS.get(name, []), 'bg_events': []}
     os.makedirs(os.path.join(ROOT, 'data/maps', f'PwAlola_{name}'), exist_ok=True)
     save_json(f'data/maps/PwAlola_{name}/map.json', j)
     return mid
+
+
+# One Island in the darkness: a break in the trees west of Celio's Network Center (behind it, from the plaza),
+# leading north to the clearing (the trigger at the top, an arrow on the way in: src/pw_alola.c)
+GRASS = 0x3010                    # the plaza's grass (elevation 3, walkable)
+DARK_ONE_ISLAND_EDITS = {
+    (11, 6): GRASS, (10, 6): GRASS,                                   # through the cliff edge by the plaza
+    (9, 2): GRASS, (10, 2): GRASS, (9, 3): GRASS, (10, 3): GRASS,     # the tree column 9-10, cleared
+    (9, 4): GRASS, (10, 4): GRASS, (9, 5): GRASS, (10, 5): GRASS,
+    (8, 3): 0x0417, (8, 4): 0x041F, (8, 5): 0x0427,                   # the trees left standing: their right edge
+}
+
+
+def make_dark_one_island(layouts):
+    src = next(l for l in layouts['layouts'] if l.get('id') == 'LAYOUT_ONE_ISLAND')
+    W = src['width']
+    blk = bytearray(open(os.path.join(ROOT, src['blockdata_filepath']), 'rb').read())
+    for (x, y), v in DARK_ONE_ISLAND_EDITS.items():
+        struct.pack_into('<H', blk, (y * W + x) * 2, v)
+    d = 'data/layouts/PwAlola_OneIslandDark'
+    os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+    open(os.path.join(ROOT, d, 'map.bin'), 'wb').write(blk)
+    shutil.copy(os.path.join(ROOT, src['border_filepath']), os.path.join(ROOT, d, 'border.bin'))
+    entry = dict(src)
+    entry.update({'id': 'LAYOUT_PW_ALOLA_ONE_ISLAND_DARK', 'name': 'PwAlola_OneIslandDark_Layout',
+                  'border_filepath': f'{d}/border.bin', 'blockdata_filepath': f'{d}/map.bin'})
+    layouts['layouts'] = [l for l in layouts['layouts'] if l.get('id') != entry['id']] + [entry]
 
 
 def main():
@@ -172,6 +208,7 @@ def main():
                        flag=f'FLAG_ALOLA_VIS_{pre}{o[0]}') for o in objs]
         make_map(name, lid, music, mapsec, objects)
         names.append(f'PwAlola_{name}')
+    make_dark_one_island(layouts)
     groups.pop('gMapGroup_PwAlola', None)
     if 'gMapGroup_PwAlola' in groups['group_order']:
         groups['group_order'].remove('gMapGroup_PwAlola')

@@ -1808,6 +1808,8 @@ void SetPlayerAvatarWatering(enum Direction direction)
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFaceDirectionAnimNum(direction));
 }
 
+u8 PW_AlolaWarpArrowDir(s16 x, s16 y);
+
 static void HideShowWarpArrow(struct ObjectEvent *objectEvent)
 {
     s16 x;
@@ -1826,6 +1828,16 @@ static void HideShowWarpArrow(struct ObjectEvent *objectEvent)
             ShowWarpArrowSprite(objectEvent->warpArrowSpriteId, direction, x, y);
             return;
         }
+    }
+    // Pokémon World: the Alola finale's ways in and out of the clearing (src/pw_alola.c)
+    x = objectEvent->currentCoords.x;
+    y = objectEvent->currentCoords.y;
+    direction = PW_AlolaWarpArrowDir(x - MAP_OFFSET, y - MAP_OFFSET);
+    if (direction != 0 && direction == objectEvent->movementDirection)
+    {
+        MoveCoords(direction, &x, &y);
+        ShowWarpArrowSprite(objectEvent->warpArrowSpriteId, direction, x, y);
+        return;
     }
     SetSpriteInvisible(objectEvent->warpArrowSpriteId);
 }

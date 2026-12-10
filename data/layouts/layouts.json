@@ -31150,6 +31150,19 @@
       "border_filepath": "data/layouts/PwAlola_Arena/border.bin",
       "blockdata_filepath": "data/layouts/PwAlola_Arena/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PW_ALOLA_ONE_ISLAND_DARK",
+      "name": "PwAlola_OneIslandDark_Layout",
+      "width": 24,
+      "height": 20,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/PwAlola_OneIslandDark/border.bin",
+      "blockdata_filepath": "data/layouts/PwAlola_OneIslandDark/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }
