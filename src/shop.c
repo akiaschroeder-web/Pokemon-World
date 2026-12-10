@@ -1407,8 +1407,35 @@ void CreatePricedMartBuyMenu(const u16 *itemsForSale, const u16 *prices, bool32 
     sMartInfo.bp = bp;
 }
 
+// Pokémon World: every Poké Mart (a list with Poké Balls and Potions) also sells the Poké Toy
+static EWRAM_DATA u16 sPwMartItems[96] = {0};
+static const u16 *PW_MartWithPokeToy(const u16 *items)
+{
+    u32 n = 0;
+    bool32 ball = FALSE, potion = FALSE;
+
+    if (items == NULL)
+        return items;
+    for (n = 0; items[n] != ITEM_NONE; n++)
+    {
+        if (items[n] == ITEM_POKE_TOY || n >= ARRAY_COUNT(sPwMartItems) - 2)
+            return items;
+        if (items[n] == ITEM_POKE_BALL)
+            ball = TRUE;
+        if (items[n] == ITEM_POTION)
+            potion = TRUE;
+    }
+    if (!ball || !potion)
+        return items;
+    memcpy(sPwMartItems, items, n * sizeof(u16));
+    sPwMartItems[n] = ITEM_POKE_TOY;
+    sPwMartItems[n + 1] = ITEM_NONE;
+    return sPwMartItems;
+}
+
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
+    itemsForSale = PW_MartWithPokeToy(itemsForSale);
     sMartInfo.buyOnly = FALSE;
     CreateShopMenu(MART_TYPE_NORMAL);
     SetShopItemsForSale(itemsForSale);

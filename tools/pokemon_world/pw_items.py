@@ -210,7 +210,9 @@ CLERKS = [
 ]
 STORE_ITEMS = ['ITEM_ADRENALINE_ORB', 'ITEM_ELECTRIC_SEED', 'ITEM_PSYCHIC_SEED', 'ITEM_MISTY_SEED', 'ITEM_GRASSY_SEED',
                'ITEM_PROTECTIVE_PADS', 'ITEM_TERRAIN_EXTENDER',
-               'ITEM_RED_NECTAR', 'ITEM_YELLOW_NECTAR', 'ITEM_PINK_NECTAR', 'ITEM_PURPLE_NECTAR']
+               'ITEM_RED_NECTAR', 'ITEM_YELLOW_NECTAR', 'ITEM_PINK_NECTAR', 'ITEM_PURPLE_NECTAR'] + \
+              [f'ITEM_{t}_GEM' for t in ('NORMAL', 'FIRE', 'WATER', 'ELECTRIC', 'GRASS', 'ICE', 'FIGHTING', 'POISON',
+                                         'GROUND', 'FLYING', 'PSYCHIC', 'BUG', 'ROCK', 'GHOST', 'DRAGON', 'DARK', 'STEEL')]
 
 ICE_FLAG0 = 0x16          # FLAG_ALOLA_START + 0x16.. : the Ice Stone item balls
 HIDDEN_FLAG0 = 0x20       # FLAG_ALOLA_START + 0x20.. : the hidden items (up to 0x7F)
@@ -307,8 +309,8 @@ PW_Items_AlolaStoreItems::
 	end
 
 PW_Items_Text_AlolaClerk:
-	.string "Welcome! New from the ALOLA region:\\n"
-	.string "battle items and flower NECTARS!$"
+	.string "Welcome! Battle items from ALOLA,\\n"
+	.string "flower NECTARS and type GEMS!$"
 ''')
 
     for m, mj in maps.items():
