@@ -41,7 +41,14 @@ struct MemBlock
     u8 data[0];
 };
 
+#ifdef PORTABLE
+// Pokémon World web/PC build: a bigger heap (no EWRAM limit). A battle uses most of the GBA's 0x1C500, and
+// once the party menu has been opened mid-battle the rest is too broken up for a move's background
+// (a terrain or a Max Move): the battle stopped. A block's size is 18 bits, so the heap stays under 256 KB.
+#define HEAP_SIZE 0x3C000
+#else
 #define HEAP_SIZE 0x1C500
+#endif
 extern u8 gHeap[HEAP_SIZE];
 
 #if TESTING || !defined(NDEBUG)
