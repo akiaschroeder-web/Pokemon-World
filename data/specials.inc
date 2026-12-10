@@ -736,6 +736,7 @@ gSpecials::
 	def_special PW_AlolaAddNecrozmaRoamer
 	def_special PW_AlolaEggOpening
 	def_special PW_AlolaOnOneIsland
+	def_special PW_AlolaLoneWildMon
 	def_special PW_AlolaGiveCosmogEgg
 	def_special PW_AlolaOtherLegendCrystal
 	def_special PW_PushOutfitChoices

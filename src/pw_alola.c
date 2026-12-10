@@ -621,3 +621,12 @@ bool8 PW_AlolaOnOneIsland(void)
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ONE_ISLAND)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ONE_ISLAND);
 }
+
+// special (after setwildbattle with two Pokémon): the second one is fainted before the battle, so the battle is
+// the first Pokémon alone against the player and a partner. (A partner battle with a single wild Pokémon
+// crashes the engine; a fainted second one is simply absent from the start.)
+void PW_AlolaLoneWildMon(void)
+{
+    u16 hp = 0;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_HP, &hp);
+}

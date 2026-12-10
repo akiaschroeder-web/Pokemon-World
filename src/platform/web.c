@@ -1068,6 +1068,11 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugPartnerWild(int packed)
         CreateScriptedDoubleWildMon(species, 72, ITEM_NONE, species2, 72, ITEM_NONE);
     else
         CreateScriptedWildMon(species, 72, ITEM_NONE);
+    if (species2 && species2 == species)   // the same species twice: the second one fainted (the fused Necrozma)
+    {
+        extern void PW_AlolaLoneWildMon(void);
+        PW_AlolaLoneWildMon();
+    }
     gSpecialVar_0x8008 = PARTNER_PW_ALOLA_HAU;
     emscripten_log(1, "[alola] partner battle: %d and %d", species, species2);
     BattleSetup_StartPwPartnerWildBattle();

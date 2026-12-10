@@ -1909,7 +1909,8 @@ PW_Alola_EventScript_NecrozmaFusing:
 	waitmovement 0
 PW_Alola_EventScript_NecrozmaFight:
 	specialvar VAR_0x8004, PW_AlolaFusedNecrozma
-	setwildbattle VAR_0x8004, 72
+	setwildbattle VAR_0x8004, 72, ITEM_NONE, VAR_0x8004, 72, ITEM_NONE
+	special PW_AlolaLoneWildMon
 	setvar VAR_0x8008, PARTNER_PW_ALOLA_HAU
 	setflag FLAG_PW_NO_CATCHING
 	special BattleSetup_StartPwPartnerWildBattle
