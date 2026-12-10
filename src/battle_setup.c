@@ -1191,6 +1191,8 @@ u16 GetTrainerFlagId(u16 trainerId)
         return FLAG_UNOVA_TRAINERS_START + trainerId - UNOVA_TRAINERS_START;
     if (trainerId >= DELTA_TRAINERS_START && trainerId <= DELTA_TRAINERS_END)
         return 0;   // Pokémon World: Hoenn's Delta Episode: story battles, no flag (FlagSet(0) does nothing)
+    if (trainerId == TRAINER_PW_PLASMA_LIBERTY)
+        return FLAG_ALOLA_START + 0x1B;   // Pokémon World: the Liberty Pass grunt (tools/pokemon_world/pw_items.py)
     if (trainerId >= ALOLA_TRAINERS_START && trainerId <= ALOLA_TRAINERS_END)
         return FLAG_ALOLA_TRAINERS_START + trainerId - ALOLA_TRAINERS_START;   // Pokémon World: the Alola story
     if (trainerId >= GALAR_TRAINERS_START && trainerId <= GALAR_TRAINERS_END) // Pokémon World: Galar (flags_swsh.h)

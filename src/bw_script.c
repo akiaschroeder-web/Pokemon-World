@@ -3449,7 +3449,21 @@ again:
         case 0x42: ChangeAmountInMoneyBox(GetMoney(&gSaveBlock1Ptr->money)); break;                // MoneyWinUpdate (0x021b0730)
 
         // --- clock (BW: day parts 0 morning, 1 day, 2 evening, 3 night, 4 late night)
-        case 0xCF: BwVarSet(Read16(), GetDayOfWeek()); break;
+        case 0xCF:   // RTCGetWeekDay (Black: Sunday 0 .. Saturday 6)
+        {
+            u16 dest = Read16();
+            // Pokémon World: Castelia's Casteliacone vendor (zone 33, Tuesdays in Black) sells every other day
+            if (BwScript_CurrentZone() == 33)
+            {
+                RtcCalcLocalTime();
+                BwVarSet(dest, (gLocalTime.days % 2) == 0 ? 2 : 3);
+            }
+            else
+            {
+                BwVarSet(dest, GetDayOfWeek());
+            }
+            break;
+        }
         case 0xD2: BwVarSet(Read16(), (GetMonth() - MONTH_JAN) % 4); break;
         case 0xCD: // RTCGetDayPart (Black 0x0215ab18 -> 0x021690b4): BwScript_DayPart
             BwVarSet(Read16(), BwScript_DayPart());

@@ -121,3 +121,164 @@ PW_Items_Text_Waiter:
 PW_Items_Text_Malasada:
 	.string "Welcome! Have you tried our newest\n"
 	.string "treat? The BIG MALASADA, from ALOLA!$"
+
+@ the Liberty Pass: a Team Plasma Grunt shaking down a rich man on a Castelia office floor
+.set LOCALID_LIBERTY_GRUNT, 1
+.set LOCALID_LIBERTY_RICH, 2
+
+PW_Items_EventScript_LibertyScene::
+	setvar VAR_TEMP_1, 1
+	goto_if_set (FLAG_ALOLA_START + 0x1B), PW_Items_EventScript_LibertyEnd
+	lockall
+	msgbox PW_Items_Text_LibertyGrunt1, MSGBOX_DEFAULT
+	applymovement LOCALID_LIBERTY_RICH, PW_Items_Movement_Cower
+	waitmovement 0
+	msgbox PW_Items_Text_LibertyRich1, MSGBOX_DEFAULT
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 10, PW_Items_EventScript_LibertyStepRight
+	call_if_eq VAR_0x8004, 12, PW_Items_EventScript_LibertyStepLeft
+	playse SE_PIN
+	applymovement LOCALID_LIBERTY_GRUNT, PW_Items_Movement_GruntNotice
+	waitmovement 0
+	msgbox PW_Items_Text_LibertyGrunt2, MSGBOX_DEFAULT
+	applymovement LOCALID_LIBERTY_GRUNT, PW_Items_Movement_GruntApproach
+	applymovement OBJ_EVENT_ID_PLAYER, PW_Items_Movement_PlayerStepUp
+	waitmovement 0
+	msgbox PW_Items_Text_LibertyGrunt3, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_PW_PLASMA_LIBERTY, PW_Items_Text_LibertyGruntDefeat
+	msgbox PW_Items_Text_LibertyGrunt4, MSGBOX_DEFAULT
+	applymovement LOCALID_LIBERTY_GRUNT, PW_Items_Movement_GruntFlee
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_LIBERTY_GRUNT
+	applymovement LOCALID_LIBERTY_RICH, PW_Items_Movement_RichApproach
+	waitmovement 0
+	call PW_Items_EventScript_LibertyGive
+	releaseall
+PW_Items_EventScript_LibertyEnd:
+	end
+
+PW_Items_EventScript_LibertyStepRight:
+	applymovement OBJ_EVENT_ID_PLAYER, PW_Items_Movement_StepRight
+	waitmovement 0
+	return
+PW_Items_EventScript_LibertyStepLeft:
+	applymovement OBJ_EVENT_ID_PLAYER, PW_Items_Movement_StepLeft
+	waitmovement 0
+	return
+
+PW_Items_EventScript_LibertyGive:
+	msgbox PW_Items_Text_LibertyRich2, MSGBOX_DEFAULT
+	giveitem ITEM_LIBERTY_PASS
+	goto_if_eq VAR_RESULT, FALSE, PW_Items_EventScript_LibertyNoRoom
+	setflag (FLAG_ALOLA_START + 0x1C)
+	msgbox PW_Items_Text_LibertyRich3, MSGBOX_DEFAULT
+	return
+PW_Items_EventScript_LibertyNoRoom:
+	msgbox PW_Items_Text_LibertyNoRoom, MSGBOX_DEFAULT
+	return
+
+@ talking to the grunt before the scene plays (he's busy) or the rich man
+PW_Items_EventScript_LibertyGrunt::
+	lock
+	msgbox PW_Items_Text_LibertyGrunt1, MSGBOX_DEFAULT
+	release
+	end
+PW_Items_EventScript_LibertyRichMan::
+	lock
+	faceplayer
+	goto_if_unset (FLAG_ALOLA_START + 0x1B), PW_Items_EventScript_LibertyRichHelp
+	goto_if_unset (FLAG_ALOLA_START + 0x1C), PW_Items_EventScript_LibertyRichRetry
+	msgbox PW_Items_Text_LibertyRichAfter, MSGBOX_DEFAULT
+	release
+	end
+PW_Items_EventScript_LibertyRichHelp:
+	msgbox PW_Items_Text_LibertyRich1, MSGBOX_DEFAULT
+	release
+	end
+PW_Items_EventScript_LibertyRichRetry:
+	call PW_Items_EventScript_LibertyGive
+	release
+	end
+
+PW_Items_Movement_Cower:
+	walk_in_place_faster_left
+	walk_in_place_faster_left
+	step_end
+PW_Items_Movement_GruntNotice:
+	face_down
+	emote_exclamation_mark
+	delay_16
+	step_end
+PW_Items_Movement_GruntApproach:
+	walk_down
+	walk_down
+	step_end
+PW_Items_Movement_PlayerStepUp:
+	delay_16
+	walk_up
+	step_end
+PW_Items_Movement_StepRight:
+	walk_right
+	face_up
+	step_end
+PW_Items_Movement_StepLeft:
+	walk_left
+	face_up
+	step_end
+PW_Items_Movement_GruntFlee:
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+PW_Items_Movement_RichApproach:
+	walk_left
+	walk_down
+	face_down
+	step_end
+
+PW_Items_Text_LibertyGrunt1:
+	.string "GRUNT: Come on, old man! TEAM PLASMA\n"
+	.string "is freeing POKéMON from rich folks\p"
+	.string "like you! So hand over that fancy\n"
+	.string "ticket of yours, too!$"
+PW_Items_Text_LibertyRich1:
+	.string "RICH MAN: P-please! That's my\n"
+	.string "LIBERTY PASS! Someone, help!$"
+PW_Items_Text_LibertyGrunt2:
+	.string "GRUNT: Huh? Who let a kid up here?\n"
+	.string "This floor's closed for business!$"
+PW_Items_Text_LibertyGrunt3:
+	.string "GRUNT: You want to play hero? Fine!\n"
+	.string "I'll liberate your POKéMON first!$"
+PW_Items_Text_LibertyGruntDefeat:
+	.string "No way! My POKéMON didn't want\n"
+	.string "to be liberated from you…$"
+PW_Items_Text_LibertyGrunt4:
+	.string "GRUNT: Grr… Keep your stupid ticket!\n"
+	.string "TEAM PLASMA won't forget this!$"
+PW_Items_Text_LibertyRich2:
+	.string "RICH MAN: Oh, thank goodness!\n"
+	.string "You were magnificent, young one!\p"
+	.string "That pass takes a boat from\n"
+	.string "CASTELIA's LIBERTY PIER to\l"
+	.string "LIBERTY GARDEN, a little island.\p"
+	.string "After today, I don't think I'll be\n"
+	.string "sailing anywhere for a while…\p"
+	.string "Please, take it! You've earned it\n"
+	.string "far more than I have.$"
+PW_Items_Text_LibertyRich3:
+	.string "RICH MAN: Show it to the sailor on\n"
+	.string "LIBERTY PIER, at the end of the\l"
+	.string "street by the harbor.\p"
+	.string "They say a rare POKéMON lives on\n"
+	.string "that island. Who knows what you'll\l"
+	.string "find there!$"
+PW_Items_Text_LibertyNoRoom:
+	.string "RICH MAN: Oh dear, your BAG is full.\n"
+	.string "Come back once you've made room!$"
+PW_Items_Text_LibertyRichAfter:
+	.string "RICH MAN: The sailor on LIBERTY PIER\n"
+	.string "will take you to LIBERTY GARDEN.\p"
+	.string "Thank you again, young one!$"

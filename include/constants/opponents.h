@@ -1667,11 +1667,13 @@
 #define ALOLA_TRAINERS_END         (ALOLA_TRAINERS_START + ALOLA_TRAINERS_COUNT - 1)
 // END PW_ALOLA_TRAINERS
 
-#define TRAINERS_COUNT_EMERALD     (ALOLA_TRAINERS_END + 1)
+// Pokémon World: the Team Plasma Grunt on a Castelia office floor (the Liberty Pass; tools/pokemon_world/pw_items.py)
+#define TRAINER_PW_PLASMA_LIBERTY  (ALOLA_TRAINERS_END + 1)
+#define TRAINERS_COUNT_EMERALD     (ALOLA_TRAINERS_END + 2)
 // Pokémon World: the Battle Subway's opponents (Pokémon Black's subway trainers, built for each battle
 // by src/bw_cmds_b.inc; GetTrainerStructFromId returns those). Not in gTrainers: no trainer flags.
-#define TRAINER_BW_SUBWAY_A        (ALOLA_TRAINERS_END + 1)
-#define TRAINER_BW_SUBWAY_B        (ALOLA_TRAINERS_END + 2)
+#define TRAINER_BW_SUBWAY_A        (ALOLA_TRAINERS_END + 2)
+#define TRAINER_BW_SUBWAY_B        (ALOLA_TRAINERS_END + 3)
 #define MAX_TRAINERS_COUNT_EMERALD 4096
 
 #if IS_FRLG

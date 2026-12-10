@@ -33207,3 +33207,36 @@ Dynamax Level: 10
 - MOVE_FLAMETHROWER
 
 /* END PW_ALOLA_TRAINERS */
+
+=== TRAINER_PW_PLASMA_LIBERTY ===
+Name: Grunt
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_BW_39
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_RICH
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Watchog
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Hyper Fang
+- Crunch
+- Confuse Ray
+- Detect
+
+Scraggy
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Brick Break
+- Faint Attack
+- Headbutt
+- Swagger
+
+Liepard
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Night Slash
+- Fake Out
+- Assist
+- Attract
