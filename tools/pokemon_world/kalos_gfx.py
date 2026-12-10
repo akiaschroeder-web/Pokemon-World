@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""Pokémon World: the Kalos update's character art, converted from the owner's sheets in
+graphics/kalos_wip/source/ (see its README for what each file is and who drew it).
+
+Trainer front pics (64x64, 15 colours + transparent): the owner's battle sprites brought to their
+true pixel size (the sheets are 10x, 4x or AI-upscaled), keyed, and shrunk to fit only if taller
+than 64 (new_design_pics.downscale: each pixel takes the colour covering most of it, outline first).
+
+Overworlds (9 walking frames, Gen 3 style, 32 wide for their hair): Team MZ only have Gen 5
+(Taunie, Urbain, Naveen) or Gen 4 (Lida) overworlds. Each keeps a Gen 3 NPC's body and face
+(cooltrainer_f for the women, cooltrainer_m for the men); their own hair is cut off their sheet
+(everything in the head that isn't the face, which starts just above the eyes), sized and centred
+to the Gen 3 head by its crown, gaps filled with their main hair colour, and the body recoloured
+into their clothes. Korrina's Gym sheet is already Gen 3 (16x24 frames).
+
+    PYTHONPATH=~/pylib python3 tools/pokemon_world/kalos_gfx.py [preview.png]
+writes graphics/trainers/front_pics/pw_kalos_*.png, graphics/object_events/pics/people/pw_kalos/*.png
+and graphics/object_events/palettes/pw_kalos_*.pal (and, given a path, a preview sheet).
+"""
+import os
+import sys
+from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.expanduser('~/pylib'))
+from PIL import Image, ImageDraw  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import new_designs as nd  # noqa: E402
+import new_design_pics as ndp  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SRC = os.path.join(ROOT, 'graphics/kalos_wip/source')
+FRONT = os.path.join(ROOT, 'graphics/trainers/front_pics')
+OW = os.path.join(ROOT, 'graphics/object_events/pics/people/pw_kalos')
+PALS = os.path.join(ROOT, 'graphics/object_events/palettes')
+T = (0, 0, 0, 0)
+
+
+# ---------------------------------------------------------------- helpers
+
+def src(name):
+    return Image.open(os.path.join(SRC, name)).convert('RGBA')
+
+
+def native(im, f, phase=None):
+    """Undo an f-times upscale by sampling each block's centre."""
+    if f == 1:
+        return im
+    ph = f // 2 if phase is None else phase
+    w, h = im.width // f, im.height // f
+    out = Image.new('RGBA', (w, h))
+    s, d = im.load(), out.load()
+    for y in range(h):
+        for x in range(w):
+            d[x, y] = s[min(im.width - 1, x * f + ph), min(im.height - 1, y * f + ph)]
+    return out
+
+
+def figures(im, n):
+    """The n biggest separate figures (8-connected opaque blobs, small bits joined to the nearest),
+    left to right, each cropped."""
+    w, h = im.size
+    px = im.load()
+    mask = [1 if px[x, y][3] >= 128 else 0 for y in range(h) for x in range(w)]
+    comps = sorted(ndp.components(mask, w, h), key=len, reverse=True)
+    big = comps[:n]
+    groups = [list(c) for c in big]
+    for c in comps[n:]:
+        cx = sum(p[0] for p in c) / len(c)
+        k = min(range(n), key=lambda i: abs(cx - sum(p[0] for p in big[i]) / len(big[i])))
+        groups[k] += c
+    out = []
+    for g in groups:
+        x0 = min(p[0] for p in g); x1 = max(p[0] for p in g) + 1
+        y0 = min(p[1] for p in g); y1 = max(p[1] for p in g) + 1
+        im2 = Image.new('RGBA', (x1 - x0, y1 - y0))
+        q = im2.load()
+        for x, y in g:
+            q[x - x0, y - y0] = px[x, y]
+        out.append((x0, im2))
+    return [im2 for x0, im2 in sorted(out, key=lambda t: t[0])]
+
+
+def key_rows(im, tol=48):
+    """Key out a background that changes only from row to row (a vertical gradient), flood-filled
+    from the edges."""
+    w, h = im.size
+    px = im.load()
+    bg = [px[0, y][:3] for y in range(h)]
+    close = lambda x, y: sum(abs(px[x, y][i] - bg[y][i]) for i in range(3)) <= tol
+    seen = set()
+    todo = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in seen or not (0 <= x < w and 0 <= y < h) or not close(x, y):
+            continue
+        seen.add((x, y))
+        px[x, y] = T
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return im
+
+
+def strip_ring(im, light=215):
+    """Remove a light sticker outline: near-white pixels touching the transparent outside."""
+    w, h = im.size
+    px = im.load()
+    kill = []
+    for y in range(h):
+        for x in range(w):
+            p = px[x, y]
+            if p[3] >= 128 and min(p[:3]) >= light:
+                if any(not (0 <= x + a < w and 0 <= y + b < h) or px[x + a, y + b][3] < 128
+                       for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    kill.append((x, y))
+    for x, y in kill:
+        px[x, y] = T
+    return im
+
+
+def solid(im):
+    """Alpha to 0/255."""
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            p = px[x, y]
+            px[x, y] = p[:3] + (255,) if p[3] >= 128 else T
+    return im
+
+
+# ---------------------------------------------------------------- trainer front pics
+
+def front_taunie_urbain():
+    t, u = figures(native(src('taunie_urbain_fronts.png'), 10), 2)
+    return {'taunie': t, 'urbain': u}
+
+
+def front_lida_naveen():
+    im = key_rows(native(src('lida_naveen_fronts.webp'), 4, phase=2))
+    l, n = figures(strip_ring(im), 2)
+    return {'lida': l, 'naveen': n}
+
+
+def front_korrina_gym():
+    return {'korrina_gym': figures(src('korrina_gym_front.png'), 1)[0]}
+
+
+def front_korrina_modern():
+    im = solid(src('korrina_modern_front.png'))
+    fig = im.crop(im.getbbox())
+    s = 64 / fig.height
+    return {'korrina': ndp.downscale(fig, s)}
+
+
+def make_fronts():
+    figs = {}
+    for f in (front_taunie_urbain, front_lida_naveen, front_korrina_gym, front_korrina_modern):
+        figs.update(f())
+    out = {}
+    for name, fig in figs.items():
+        fr = ndp.fit64(fig)
+        pal = ndp.palette_of([fr])
+        ndp.save_indexed(os.path.join(FRONT, 'pw_kalos_%s.png' % name), [fr], 64, 64, pal)
+        out[name] = (fig.size, fr)
+    return out
+
+
+# ---------------------------------------------------------------- overworlds
+
+# Team MZ only have Gen 5 (Taunie, Urbain, Naveen) or Gen 4 (Lida) overworlds. Their Gen 3 ones
+# are a Gen 3 NPC's body and face with the character's own hair cut off their sheet and pasted
+# on (full size, chin on chin), the gaps between their bigger hair and the smaller Gen 3 face
+# filled with hair, and the body recoloured into their clothes.
+
+ROW = {'down': 0, 'left': 1, 'right': 2, 'up': 3}     # rows of the source sheets
+STAND = {'down': 0, 'up': 1, 'left': 2}               # standing frames of a Gen 3 walk sheet
+FACING = ['down', 'up', 'left', 'down', 'down', 'up', 'up', 'left', 'left']
+NECK = 23                                             # first body row of the bases
+W = 32                                                # their hair is wider than 16
+SHIFT = (W - 16) // 2
+
+# the cooltrainers' hair ramp and hair tie (removed) and skin ramp (kept)
+HAIR = {(164, 139, 238), (106, 82, 189), (65, 57, 98), (172, 65, 57)}
+SKIN = [(255, 213, 180), (246, 189, 148), (222, 148, 115), (123, 65, 65), (74, 49, 49)]
+
+# colours in a source's head rows that are clothes, not hair (Lida's hood), and where the pasted
+# hair stops (Lida's long hair would otherwise cover her whole back)
+NOT_HAIR = {'lida': {(39, 84, 143), (68, 141, 188), (98, 185, 219)}}
+HAIR_END = {'lida': NECK}
+
+EYES = {'taunie': (74, 138, 202), 'urbain': (74, 138, 202), 'naveen': (104, 54, 143), 'lida': (168, 160, 200)}
+
+DESIGNS = {
+    # name: (source sheet, base, neck row in the source frame, face colours (skin first), skin ramp or None)
+    'taunie': ('taunie_overworld_gen5.png', 'cooltrainer_f', 20,
+               [(243, 202, 190), (178, 128, 127), (134, 103, 101), (248, 248, 248), (74, 138, 202), (22, 18, 22)],
+               [(243, 202, 190), (226, 178, 168), (178, 128, 127), (134, 103, 101), (90, 60, 62)]),
+    'urbain': ('urbain_overworld_gen5.png', 'cooltrainer_m', 20,
+               [(243, 202, 190), (178, 128, 127), (134, 103, 101), (248, 248, 248), (74, 138, 202), (22, 18, 22)],
+               [(243, 202, 190), (226, 178, 168), (178, 128, 127), (134, 103, 101), (90, 60, 62)]),
+    'naveen': ('naveen_overworld_gen5.png', 'cooltrainer_m', 19,
+               [(157, 114, 95), (124, 86, 74), (109, 77, 74), (111, 89, 85), (248, 248, 248), (104, 54, 143)],
+               [(157, 114, 95), (140, 100, 84), (124, 86, 74), (84, 53, 50), (60, 40, 38)]),
+    'lida':   ('lida_overworld_gen4_and_art.png', 'cooltrainer_f', 21,
+               [(248, 208, 184), (216, 152, 112), (120, 64, 64), (232, 232, 248), (168, 160, 200)], None),
+}
+
+
+def pad(frame, w=W):
+    out = Image.new('RGBA', (w, 32), T)
+    out.alpha_composite(frame, ((w - frame.width) // 2, 0))
+    return out
+
+
+def standing(name):
+    """The source's standing frames (32x32 at their true size), feet on row 30, and their necks."""
+    f, base, neck = DESIGNS[name][:3]
+    im = native(src(f), 2)
+    out = {}
+    for d, r in ROW.items():
+        c = im.crop((0, r * 32, 32, r * 32 + 32))
+        b = c.getbbox()
+        fr = Image.new('RGBA', (32, 32), T)
+        fr.alpha_composite(c, (0, nd.FEET + 1 - b[3]))
+        out[d] = (fr, neck + (nd.FEET + 1 - b[3]))
+    return out
+
+
+def cut_hair(name, frame, neck):
+    """(hair pixels {(x, y): colour}, face box or None) of a source standing frame: every head pixel
+    that isn't the face. The face is its face colours from the first skin row down, plus the dark
+    pixels (eyes) between them."""
+    face_cols = set(DESIGNS[name][3])
+    skin = DESIGNS[name][3][0]
+    px = frame.load()
+    head = {(x, y): px[x, y][:3] for y in range(neck) for x in range(32) if nd.opaque(px[x, y])}
+    eyes = [y for (x, y), c in head.items() if c == EYES[name]]
+    face = set()
+    top = min(eyes) - 3 if eyes else None             # their hair can share the skin colour:
+    if top is not None:                               # the face starts just above the eyes
+        for (x, y), c in head.items():
+            if y >= top and c in face_cols:
+                face.add((x, y))
+        for (x, y), c in head.items():
+            if y >= top and (x, y) not in face and sum(c) < 120:
+                if any((x - k, y) in face for k in (1, 2)) and any((x + k, y) in face for k in (1, 2)):
+                    face.add((x, y))
+    hair = {p: c for p, c in head.items() if p not in face and c not in NOT_HAIR.get(name, ())}
+    sk = [p for p in face if head[p] == skin]
+    box = None
+    if sk:
+        xs = [p[0] for p in sk]; ys = [p[1] for p in sk]
+        box = ((min(xs) + max(xs) + 1) / 2, max(ys))       # face centre x, chin row
+    return hair, box, (min(eyes) if eyes else None)
+
+
+def base_face(frame):
+    """(pixels kept from a base head: everything but its hair, face centre x and chin row or None)."""
+    px = frame.load()
+    keep = {}
+    for y in range(NECK):
+        for x in range(W):
+            p = px[x, y]
+            if nd.opaque(p) and p[:3] not in HAIR:
+                keep[(x, y)] = p[:3]
+    sk = [p for p, c in keep.items() if c in SKIN[:3]]
+    if len(sk) < 6:
+        return keep, None
+    xs = [p[0] for p in sk]; ys = [p[1] for p in sk]
+    return keep, ((min(xs) + max(xs) + 1) / 2, max(ys))
+
+
+def scaled_colour_map(base_walk, new_stand):
+    """Base body colour -> the character's colour at the same place on their body: each base body
+    (below the neck, standing frames) is stretched over the character's body and the colours that
+    land on each base colour are counted."""
+    co = defaultdict(Counter)
+    for d, i in STAND.items():
+        a = pad(base_walk[i])
+        b, nneck = new_stand[d]
+        ab, bb = a.getbbox(), b.getbbox()
+        pa, pb = a.load(), b.load()
+        ay0, ay1 = NECK, ab[3]
+        by0, by1 = nneck, bb[3]
+        for y in range(ay0, ay1):
+            Y = by0 + int((y - ay0 + 0.5) * (by1 - by0) / (ay1 - ay0))
+            for x in range(ab[0], ab[2]):
+                p = pa[x, y]
+                if not nd.opaque(p):
+                    continue
+                X = bb[0] + int((x - ab[0] + 0.5) * (bb[2] - bb[0]) / (ab[2] - ab[0]))
+                q = pb[min(X, 31), min(Y, 31)]
+                if nd.opaque(q):
+                    co[p[:3]][q[:3]] += 1
+    out = {}
+    for c, cnt in co.items():
+        # outlines land everywhere on a stretched body: a base colour that isn't itself dark
+        # takes the commonest colour that isn't
+        dark = lambda k: sum(k) < 90
+        pick = [k for k, n in cnt.most_common() if not dark(k)] if not dark(c) else []
+        out[c] = pick[0] if pick else cnt.most_common(1)[0][0]
+    return out
+
+
+def head_offset(frame, stand):
+    """(dx, dy) of the head in a walking frame relative to its standing frame."""
+    best = None
+    sp, fp = stand.load(), frame.load()
+    for dy in (-2, -1, 0, 1, 2):
+        for dx in (-1, 0, 1):
+            hit = 0
+            for y in range(NECK):
+                for x in range(16):
+                    X, Y = x + dx, y + dy
+                    if nd.opaque(sp[x, y]) and 0 <= X < 16 and 0 <= Y < 32 and nd.opaque(fp[X, Y]) and fp[X, Y][:3] == sp[x, y][:3]:
+                        hit += 1
+            if best is None or hit > best[0]:
+                best = (hit, dx, dy)
+    return best[1], best[2]
+
+
+def new_head(name, d, base_stand, src_stand):
+    """The character's head for one facing, in a 32-wide frame aligned with the padded base's
+    standing frame: the base face, their hair around it, gaps filled."""
+    fr, neck = src_stand
+    hair, sbox, eye_y = cut_hair(name, fr, neck)
+    keep, bbox_ = base_face(pad(base_stand))
+    # the base head's box (its hair included), which their hair is sized and centred to
+    bp = pad(base_stand).load()
+    bh = [(x, y) for y in range(NECK) for x in range(W) if nd.opaque(bp[x, y])]
+    bx0 = min(p[0] for p in bh); bx1 = max(p[0] for p in bh) + 1; by0 = min(p[1] for p in bh)
+    hx0 = min(p[0] for p in hair); hx1 = max(p[0] for p in hair) + 1
+    hy0 = min(p[1] for p in hair); hy1 = max(p[1] for p in hair) + 1
+    # size and centre by the crown (down to the eyes, or the top 60% from behind), so locs and
+    # long side hair don't pull it off centre
+    crown_end = eye_y if eye_y is not None else hy0 + round(0.6 * (hy1 - hy0))
+    crown = [p[0] for p in hair if p[1] < crown_end]
+    cx0 = min(crown); cx1 = max(crown) + 1
+    im = Image.new('RGBA', (hx1 - hx0, hy1 - hy0), T)
+    q = im.load()
+    for (x, y), c in hair.items():
+        q[x - hx0, y - hy0] = c + (255,)
+    k = min(1.0, (bx1 - bx0) / (cx1 - cx0))
+    sm = ndp.downscale(im, k)
+    ox = round((bx0 + bx1) / 2 - ((cx0 + cx1) / 2 - hx0) * k); oy = by0
+    sp = sm.load()
+    hair = {(x + ox, y + oy): sp[x, y][:3] for y in range(sm.height) for x in range(sm.width)
+            if sp[x, y][3] >= 128 and y + oy < HAIR_END.get(name, 32)}
+    ox = oy = 0
+    head = dict(keep) if bbox_ else {p: c for p, c in keep.items() if p[1] >= NECK - 2}
+    for (x, y), c in hair.items():
+        X, Y = x + ox, y + oy
+        if 0 <= X < W and 0 <= Y < 32 and (X, Y) not in head:
+            head[(X, Y)] = c
+    hair_at = {(x + ox, y + oy) for (x, y) in hair}
+    # fill holes between their hair and the smaller face, row by row, with that row's main hair
+    # colour (not a shading line), and shade the hair just above the face like bangs
+    light = Counter(c for c in hair.values() if sum(c) >= 150)
+    shade = [c for c, n in light.most_common() if 150 <= sum(c) < 480]
+    main = Counter(c for c in hair.values() if sum(c) >= 40).most_common(1)[0][0]   # their main hair colour
+    rows = defaultdict(list)
+    for (x, y) in head:
+        rows[y].append(x)
+    filled = set()
+    for y, xs in rows.items():
+        if y >= NECK:
+            continue
+        row = Counter(head[(X, y)] for X in xs if (X, y) in hair_at and sum(head[(X, y)]) >= sum(main) - 60)
+        fill = row.most_common(1)[0][0] if row else main
+        for x in range(min(xs), max(xs) + 1):
+            if (x, y) not in head and fill:
+                head[(x, y)] = fill
+                filled.add((x, y))
+    skin_now = {p for p, c in keep.items() if c in SKIN[:3]}
+    if shade and bbox_:
+        for (x, y) in skin_now:
+            if (x, y - 1) in filled or ((x, y - 1) in hair_at and (x, y - 1) not in keep):
+                head[(x, y - 1)] = shade[0]
+    return head
+
+
+def make_overworld(name):
+    f, base, neck, face_cols, skin = DESIGNS[name]
+    walk = nd.frames(nd.load_idx(os.path.join(nd.PEOPLE, base + '.png')), 16)[:9]
+    stand = standing(name)
+    body = scaled_colour_map(walk, stand)
+    skin_map = dict(zip(SKIN, skin)) if skin else {}
+    for c in SKIN:                                          # hands and arms stay skin
+        body[c] = skin_map.get(c, c)
+    heads = {d: new_head(name, d, walk[i], stand[d]) for d, i in STAND.items()}
+    out = []
+    for i, fr in enumerate(walk):
+        d = FACING[i]
+        dx, dy = (0, 0) if i < 3 else head_offset(fr, walk[STAND[d]])
+        im = Image.new('RGBA', (W, 32), T)
+        s, o = pad(fr).load(), im.load()
+        for y in range(NECK + dy, 32):                      # body
+            for x in range(W):
+                p = s[x, y]
+                if nd.opaque(p):
+                    o[x, y] = body.get(p[:3], p[:3]) + (255,)
+        for (x, y), c in heads[d].items():                  # head (and hair hanging over the body)
+            X, Y = x + dx, y + dy
+            if 0 <= X < W and 0 <= Y < 32:
+                o[X, Y] = skin_map.get(c, c) + (255,)
+        out.append(im)
+    return save_walk(name, out, w=W), []
+
+
+def korrina_gym_walk():
+    """Korrina's Gym sheet (2x, 4x4 cells of 16x24, rows down/left/right/up) as 9 walking frames."""
+    im = native(src('korrina_gym_overworld.png'), 2)
+    out = []
+    for r, c in nd.WALK_ORDER:
+        cell = im.crop((c * 16, r * 24, c * 16 + 16, r * 24 + 24))
+        b = cell.getbbox()
+        fr = Image.new('RGBA', (16, 32), T)
+        fr.alpha_composite(cell, (0, nd.FEET + 1 - b[3]))
+        out.append(fr)
+    return out
+
+
+def save_walk(name, frames, w=16, recolour=None):
+    sheet = Image.new('RGBA', (w * 9, 32), T)
+    for i, im in enumerate(frames):
+        sheet.alpha_composite(im, (i * w, 0))
+    if recolour:
+        px = sheet.load()
+        for y in range(sheet.height):
+            for x in range(sheet.width):
+                p = px[x, y]
+                if nd.opaque(p) and p[:3] in recolour:
+                    px[x, y] = recolour[p[:3]] + (255,)
+    hist = Counter(nd.gba(p[:3]) for p in sheet.getdata() if nd.opaque(p))
+    pal = [(115, 197, 164)] + nd.quantize(hist)
+    while len(pal) < 16:
+        pal.append((0, 0, 0))
+    os.makedirs(OW, exist_ok=True)
+    nd.save_indexed(os.path.join(OW, name + '.png'), sheet, pal)
+    nd.write_pal(os.path.join(PALS, 'pw_kalos_%s.pal' % name), pal)
+    return sheet
+
+
+# Korrina's modern look on her Gym sheet: helmet -> visor cap, red suit -> white top and
+# blue/green shorts (filled in by korrina_colours() once the Gym sheet's colours are known)
+KORRINA_MODERN = {}
+
+
+def make_korrina():
+    walk = korrina_gym_walk()
+    gym = save_walk('korrina_gym', walk)
+    modern = save_walk('korrina', walk, recolour=KORRINA_MODERN) if KORRINA_MODERN else None
+    return gym, modern
+
+
+# ---------------------------------------------------------------- preview
+
+def preview(path, fronts, ows):
+    Z = 3
+    fw = len(fronts) * (64 * Z + 8)
+    ow_h = len(ows) * (32 * Z + 6)
+    img = Image.new('RGB', (max(fw, 9 * 32 * Z + 80), 64 * Z + 30 + ow_h), (115, 197, 164))
+    d = ImageDraw.Draw(img)
+    x = 0
+    for name, (size, fr) in fronts.items():
+        img.paste(fr.resize((64 * Z, 64 * Z), Image.NEAREST), (x, 14), fr.resize((64 * Z, 64 * Z), Image.NEAREST))
+        d.text((x + 2, 1), '%s (from %dx%d)' % (name, size[0], size[1]), fill=(0, 0, 0))
+        x += 64 * Z + 8
+    y = 64 * Z + 30
+    for name, sheet in ows.items():
+        b = sheet.resize((sheet.width * Z, 32 * Z), Image.NEAREST)
+        img.paste(b, (80, y), b)
+        d.text((2, y + 10), name, fill=(0, 0, 0))
+        y += 32 * Z + 6
+    img.save(path)
+
+
+def main():
+    fronts = make_fronts()
+    ows = {}
+    for n in DESIGNS:
+        sheet, log = make_overworld(n)
+        ows[n] = sheet
+        print(n, 'overworld done')
+    gym, modern = make_korrina()
+    ows['korrina_gym'] = gym
+    if modern is not None:
+        ows['korrina'] = modern
+    if len(sys.argv) > 1:
+        preview(sys.argv[1], fronts, ows)
+    print('fronts:', ', '.join('%s %dx%d' % (n, s[0], s[1]) for n, (s, fr) in fronts.items()))
+
+
+if __name__ == '__main__':
+    main()
