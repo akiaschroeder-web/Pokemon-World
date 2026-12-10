@@ -2122,6 +2122,8 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elem
     s32 maxHp = GetMonData(mon, MON_DATA_MAX_HP);
     s32 currHp = GetMonData(mon, MON_DATA_HP);
 
+    if (maxHp == 0)   // Pokémon World: an empty slot (one wild Pokémon in a double battle) has nothing to show
+        return;
     if (elementId == HEALTHBOX_ALL)
         ResetShadowHealthbox(battler, FALSE);   // Pokémon World: its Shadow look is put (back) on next frame
 
