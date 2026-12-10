@@ -818,6 +818,10 @@ void LoadBattleBarGfx(u8 unused)
 bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
 {
     bool8 retVal = FALSE;
+#ifdef PLATFORM_WEB
+    if (gWebTrace & 4)   // Web build, debugging: the battle's sprite setup, step by step
+        printf("[init] sprites state %u battler %u\n", *state1, *battler);
+#endif
 
     switch (*state1)
     {

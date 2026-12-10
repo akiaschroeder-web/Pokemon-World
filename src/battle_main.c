@@ -1101,6 +1101,10 @@ static void CB2_HandleStartMultiPartnerBattle(void)
     gBattleScripting.multiplayerId = playerMultiplayerId;
     partnerMultiplayerId = playerMultiplayerId ^ BIT_SIDE;
 
+#ifdef PLATFORM_WEB
+    if (gWebTrace & 4)
+        printf("[init] multi partner start state %u\n", gBattleCommunication[MULTIUSE_STATE]);
+#endif
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
@@ -3126,6 +3130,10 @@ static void DoBattleIntro(void)
     s32 i;
     enum BattlerId battler;
 
+#ifdef PLATFORM_WEB
+    if (gWebTrace & 4)
+        printf("[init] intro state %u\n", gBattleStruct->eventState.battleIntro);
+#endif
     switch ((enum BattleIntroStates)gBattleStruct->eventState.battleIntro)
     {
     case BATTLE_INTRO_STATE_GET_MON_DATA:
