@@ -12,7 +12,17 @@ editing its output.
 | `taunie_overworld_gen5.png`, `urbain_overworld_gen5.png`, `naveen_overworld_gen5.png` | Gen 5 style overworlds, 2x, 4x4 grid of 32x32 frames (rows down/left/right/up) |
 | `lida_overworld_gen4_and_art.png` | Lida's Gen 4 style overworld (left column, 2x) and a large throw-pose drawing |
 | `korrina_gym_overworld.png` | Korrina (Gym outfit) Gen 3 style overworld, 2x, 4x4 grid of 16x24 frames |
+| `diantha_front.png` | Diantha battle sprite, 10x on white |
+| `viola_front.jpg` | Viola battle sprite, about 5.2x on white, JPEG |
+| `valerie_credit_sheet.jpg` | Valerie: her Gen 3 style overworld (left) and battle sprite (right), 1x, JPEG |
+| `clemont_front.png`, `wulfric_front.png`, `drasna_front.png` | Clemont, Wulfric and Drasna battle sprites, 1x |
+| `clemont_overworld_gen5.png` | Clemont's Gen 5 style overworld, 2x, 4x4 grid of 32x32 frames |
+| `diantha_overworld.png`, `viola_overworld.png`, `valerie_overworld.png`, `wulfric_overworld.png`, `grant_overworld.png`, `ramos_overworld.png`, `olympia_overworld.png` | Gen 3 style overworlds, 2x, 4x4 grid of 16x24 frames |
 
 ## Credits
 
 Supplied by the project owner as free-use art. The original artists aren't known yet; add them here if found.
+
+Known so far:
+- Valerie's overworld: PokemonTrainerFermin (named on `valerie_credit_sheet.jpg`, which also says
+  her battle sprite there is not theirs).

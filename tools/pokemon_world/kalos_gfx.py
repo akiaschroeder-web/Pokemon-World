@@ -176,9 +176,43 @@ def front_korrina_modern():
 RIBBON_TRIM = 16                                         # owner's pick of 12/16/20
 
 
+def key_white(im, tol=60):
+    """Key out a white background flood-filled from the edges (white inside the outline stays)."""
+    im = im.convert('RGBA')
+    w, h = im.size
+    px = im.load()
+    seen = set()
+    todo = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in seen or not (0 <= x < w and 0 <= y < h):
+            continue
+        seen.add((x, y))
+        p = px[x, y]
+        if p[3] >= 128 and 765 - sum(p[:3]) > tol:
+            continue
+        px[x, y] = T
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return im
+
+
+def front_leaders():
+    """The Kalos leaders' and Elite Four's battle sprites."""
+    out = {}
+    # Diantha: a 10x enlargement on white
+    out['diantha'] = figures(key_white(native(src('diantha_front.png'), 10)), 1)[0]
+    # Viola: a 96x96 sprite enlarged 5.21x, smoothed and saved as a JPEG, on white
+    out['viola'] = figures(key_white(resample(src('viola_front.jpg'), (500 / 96, 500 / 96), (3, 4))), 1)[0]
+    # Valerie: the right-hand panel of her overworld's credit sheet, true size, JPEG on white
+    out['valerie'] = figures(key_white(src('valerie_credit_sheet.jpg').crop((123, 1, 283, 96)), 90), 1)[0]
+    for n in ('clemont', 'wulfric', 'drasna'):
+        out[n] = figures(src(n + '_front.png'), 1)[0]
+    return out
+
+
 def make_fronts():
     figs = {}
-    for f in (front_taunie_urbain, front_lida_naveen, front_korrina_gym, front_korrina_modern):
+    for f in (front_taunie_urbain, front_lida_naveen, front_korrina_gym, front_korrina_modern, front_leaders):
         figs.update(f())
     out = {}
     for name, fig in figs.items():
@@ -211,8 +245,9 @@ SKIN = [(255, 213, 180), (246, 189, 148), (222, 148, 115), (123, 65, 65), (74, 4
 # hair stops (Lida's long hair would otherwise cover her whole back)
 NOT_HAIR = {'lida': {(39, 84, 143), (68, 141, 188), (98, 185, 219)}}
 HAIR_END = {'lida': NECK}
+FIT_HEIGHT = {'clemont'}                 # hair sized to the head's height as well as its width
 
-EYES = {'taunie': (74, 138, 202), 'urbain': (74, 138, 202), 'naveen': (104, 54, 143), 'lida': (168, 160, 200)}
+EYES = {'clemont': (248, 248, 248), 'taunie': (74, 138, 202), 'urbain': (74, 138, 202), 'naveen': (104, 54, 143), 'lida': (168, 160, 200)}
 
 DESIGNS = {
     # name: (source sheet, base, neck row in the source frame, face colours (skin first), skin ramp or None)
@@ -225,6 +260,9 @@ DESIGNS = {
     'naveen': ('naveen_overworld_gen5.png', 'cooltrainer_m', 19,
                [(157, 114, 95), (124, 86, 74), (109, 77, 74), (111, 89, 85), (248, 248, 248), (104, 54, 143)],
                [(157, 114, 95), (140, 100, 84), (124, 86, 74), (84, 53, 50), (60, 40, 38)]),
+    'clemont': ('clemont_overworld_gen5.png', 'cooltrainer_m', 18,
+                [(243, 202, 190), (248, 208, 184), (196, 142, 141), (248, 248, 248), (208, 208, 224),
+                 (122, 66, 66), (96, 104, 120), (145, 84, 72), (142, 77, 65)], None),
     'lida':   ('lida_overworld_gen4_and_art.png', 'cooltrainer_f', 21,
                [(248, 208, 184), (216, 152, 112), (120, 64, 64), (232, 232, 248), (168, 160, 200)], None),
 }
@@ -365,6 +403,8 @@ def new_head(name, d, base_stand, src_stand):
     for (x, y), c in hair.items():
         q[x - hx0, y - hy0] = c + (255,)
     k = min(1.0, (bx1 - bx0) / (cx1 - cx0))
+    if name in FIT_HEIGHT:                                  # nor taller than the head (+2 rows)
+        k = min(k, (NECK + 2 - by0) / (hy1 - hy0))
     sm = ndp.downscale(im, k)
     ox = round((bx0 + bx1) / 2 - ((cx0 + cx1) / 2 - hx0) * k); oy = by0
     sp = sm.load()
@@ -403,6 +443,17 @@ def new_head(name, d, base_stand, src_stand):
     return head
 
 
+# details the Gen 3 face needs drawing on: Clemont's glasses (white lenses beside his eyes, a grey
+# rim above), in the 32-wide head coordinates of the cooltrainer_m base
+LENS, RIM = (248, 248, 248), (96, 104, 120)
+FACE_DETAILS = {
+    'clemont': {
+        'down': [(13, 20, LENS), (18, 20, LENS), (13, 19, RIM), (14, 19, RIM), (17, 19, RIM), (18, 19, RIM)],
+        'left': [(11, 20, LENS), (11, 19, RIM), (12, 19, RIM)],
+    },
+}
+
+
 def make_overworld(name):
     f, base, neck, face_cols, skin = DESIGNS[name]
     walk = nd.frames(nd.load_idx(os.path.join(nd.PEOPLE, base + '.png')), 16)[:9]
@@ -412,6 +463,9 @@ def make_overworld(name):
     for c in SKIN:                                          # hands and arms stay skin
         body[c] = skin_map.get(c, c)
     heads = {d: new_head(name, d, walk[i], stand[d]) for d, i in STAND.items()}
+    for d, pts in FACE_DETAILS.get(name, {}).items():
+        for x, y, c in pts:
+            heads[d][(x, y)] = c
     out = []
     for i, fr in enumerate(walk):
         d = FACING[i]
@@ -431,17 +485,25 @@ def make_overworld(name):
     return save_walk(name, out, w=W), []
 
 
-def korrina_gym_walk():
-    """Korrina's Gym sheet (2x, 4x4 cells of 16x24, rows down/left/right/up) as 9 walking frames."""
-    im = native(src('korrina_gym_overworld.png'), 2)
+def gen3_walk(sheet):
+    """A Gen 3 style sheet (2x, 4x4 cells of 16x24, rows down/left/right/up) as 9 walking frames."""
+    im = native(src(sheet), 2)
     out = []
     for r, c in nd.WALK_ORDER:
         cell = im.crop((c * 16, r * 24, c * 16 + 16, r * 24 + 24))
         b = cell.getbbox()
         fr = Image.new('RGBA', (16, 32), T)
         fr.alpha_composite(cell, (0, nd.FEET + 1 - b[3]))
-        out.append(fr)
+        out.append(solid(fr))
     return out
+
+
+def korrina_gym_walk():
+    return gen3_walk('korrina_gym_overworld.png')
+
+
+# leaders and Elite Four with Gen 3 style overworld sheets already
+GEN3_OVERWORLDS = ['diantha', 'viola', 'grant', 'ramos', 'valerie', 'wulfric', 'olympia']
 
 
 def save_walk(name, frames, w=16, recolour=None):
@@ -547,6 +609,8 @@ def main():
         sheet, log = make_overworld(n)
         ows[n] = sheet
         print(n, 'overworld done')
+    for n in GEN3_OVERWORLDS:
+        ows[n] = save_walk(n, gen3_walk(n + '_overworld.png'))
     gym, modern = make_korrina()
     ows['korrina_gym'] = gym
     if modern is not None:
