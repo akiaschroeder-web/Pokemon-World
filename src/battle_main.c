@@ -5549,7 +5549,18 @@ void RunBattleScriptCommands_PopCallbacksStack(void)
 void RunBattleScriptCommands(void)
 {
     if (gBattleControllerExecFlags == 0)
+    {
+#ifdef PLATFORM_WEB
+        // Web build, debugging (Web_SetTrace(2)): each battle script command as it runs
+        static const u8 *sLastInstr;
+        if ((gWebTrace & 2) && gBattlescriptCurrInstr != sLastInstr)
+        {
+            sLastInstr = gBattlescriptCurrInstr;
+            printf("[t] bscmd %u\n", (unsigned)(uintptr_t)gBattleScriptingCommandsTable[gBattlescriptCurrInstr[0]]);
+        }
+#endif
         gBattleScriptingCommandsTable[gBattlescriptCurrInstr[0]]();
+    }
 }
 
 enum Type TrySetAteType(enum Move move, enum BattlerId battlerAtk, enum Ability attackerAbility)

@@ -980,3 +980,74 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
     CalculateEnemyPartyCount();
     BattleSetup_StartTrainerBattle_Debug();
 }
+
+// The harness: the battle's state, to find where a battle stops ("[t]" lines name the functions)
+#include "battle.h"
+#include "battle_controllers.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugBattle(int unused)
+{
+    u32 i;
+    printf("[battle] execFlags=%x instr=%u cmd=%u terrain=%u timer=%u turn=%u fieldStatuses=%x\n",
+           (u32)gBattleControllerExecFlags, (u32)(uintptr_t)gBattlescriptCurrInstr, gBattlescriptCurrInstr ? gBattlescriptCurrInstr[0] : 0,
+           gFieldTimers.terrain, gFieldTimers.terrainTimer, gBattleTurnCounter, (u32)gFieldStatuses);
+    printf("[t] mainfunc %u\n", (unsigned)(uintptr_t)gBattleMainFunc);
+    if (gBattlescriptCurrInstr)
+        printf("[t] bscmd %u\n", (unsigned)(uintptr_t)gBattleScriptingCommandsTable[gBattlescriptCurrInstr[0]]);
+    for (i = 0; i < gBattlersCount; i++)
+    {
+        printf("[battle] battler %u species %u hp %u\n", i, gBattleMons[i].species, gBattleMons[i].hp);
+        printf("[t] controller%u %u\n", i, (unsigned)(uintptr_t)gBattlerControllerFuncs[i]);
+    }
+}
+
+// The harness: a Hoenn post-game save made ready for the Alola finale (Darkness over One Island): the
+// Island Challenge won, the wormholes closed, Popplio's line as the Alola partner, the Z-Crystals, the
+// party at level 68, and one step left before Gladion's call
+#include "constants/vars.h"
+#include "constants/opponents.h"
+#include "constants/flags.h"
+#include "event_data.h"
+#include "pokemon_storage_system.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugAlolaPreFinale(int unused)
+{
+    static const u16 sItems[] = {
+        ITEM_Z_POWER_RING, ITEM_NORMALIUM_Z, ITEM_FIRIUM_Z, ITEM_ELECTRIUM_Z, ITEM_WATERIUM_Z, ITEM_GRASSIUM_Z,
+        ITEM_FAIRIUM_Z, ITEM_GHOSTIUM_Z, ITEM_FIGHTINIUM_Z, ITEM_ROCKIUM_Z, ITEM_DARKINIUM_Z, ITEM_GROUNDIUM_Z,
+        ITEM_POISONIUM_Z, ITEM_BUGINIUM_Z, ITEM_STEELIUM_Z, ITEM_FLYINIUM_Z, ITEM_PSYCHIUM_Z, ITEM_ICIUM_Z,
+        ITEM_DRAGONIUM_Z, ITEM_PRIMARIUM_Z, ITEM_ALORAICHIUM_Z, ITEM_TAPUNIUM_Z,
+    };
+    u32 i, t;
+
+    VarSet(VAR_PW_ALOLA, ALOLA_CHAMPION);
+    VarSet(VAR_PW_ALOLA_STARTER, SPECIES_POPPLIO);
+    VarSet(VAR_PW_ALOLA_HOLES, (1 << ALOLA_HOLE_COUNT) - 1);
+    VarSet(VAR_PW_ALOLA_HOLE, 0);
+    VarSet(VAR_PW_ALOLA_FINALE, FINALE_COUNTING);
+    VarSet(VAR_PW_ALOLA_STEPS, 499);
+    VarSet(VAR_PW_ALOLA_LEGEND, 0);
+    VarSet(VAR_PW_ALOLA_EGG, EGG_NONE);
+    for (i = FLAG_PW_ALOLA_HAU_1_DONE; i <= FLAG_PW_ALOLA_GLADION_GIFT; i++)
+        FlagSet(i);
+    FlagSet(FLAG_PW_ALOLA_TAPUNIUM);
+    for (t = ALOLA_TRAINERS_START; t <= ALOLA_TRAINERS_END; t++)
+        FlagSet(GetTrainerFlagId(t));
+    for (i = 0; i < ARRAY_COUNT(sItems); i++)
+        if (!CheckBagHasItem(sItems[i], 1))
+            AddBagItem(sItems[i], 1);
+
+    // Popplio's line in Manectric's place, everyone at level 68
+    ZeroMonData(&gPlayerParty[4]);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    ScriptGiveMon(SPECIES_PRIMARINA, 68, ITEM_NONE);
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        u16 species = GetMonData(mon, MON_DATA_SPECIES);
+        u32 exp = gExperienceTables[gSpeciesInfo[species].growthRate][68];
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+    }
+    HealPlayerParty();
+    emscripten_log(1, "[alola] ready for the finale: party %d, steps %d", gPlayerPartyCount, VarGet(VAR_PW_ALOLA_STEPS));
+}
