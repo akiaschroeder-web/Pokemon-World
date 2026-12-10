@@ -415,9 +415,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -507,6 +505,15 @@
       "elevation": 3,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_114_REVIVE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 27,
+      "y": 61,
+      "elevation": 0,
+      "item": "ITEM_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 14)",
+      "pw_items": true
     }
   ]
 }

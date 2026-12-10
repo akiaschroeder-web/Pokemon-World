@@ -90,5 +90,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 17,
+      "y": 9,
+      "elevation": 0,
+      "item": "ITEM_ICE_MEMORY",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 48)",
+      "pw_items": true
+    }
+  ]
 }

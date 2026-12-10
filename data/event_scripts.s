@@ -1049,6 +1049,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_delta_episode.inc"
 	.include "data/scripts/pw_alola.inc"
 	.include "data/scripts/pw_alola_text.inc"
+	.include "data/scripts/pw_items.inc"
 	.include "data/scripts/pw_debug_postgame.inc"
 	.include "data/scripts/static_pokemon.inc"
 	.include "data/scripts/aide.inc"

@@ -671,6 +671,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route32_Hns_EventScript_Sign3"
+    },
+    {
+      "type": "hidden_item",
+      "x": 34,
+      "y": 47,
+      "elevation": 0,
+      "item": "ITEM_GOLD_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 7)",
+      "pw_items": true
     }
   ]
 }

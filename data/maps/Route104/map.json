@@ -625,6 +625,15 @@
       "elevation": 3,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 37,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 12)",
+      "pw_items": true
     }
   ],
   "region": "REGION_HOENN"

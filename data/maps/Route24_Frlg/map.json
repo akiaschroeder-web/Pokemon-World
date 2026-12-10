@@ -141,9 +141,7 @@
       "flag": "FLAG_HIDE_ROUTE24_TM45"
     }
   ],
-  "warp_events": [
-
-  ],
+  "warp_events": [],
   "coord_events": [
     {
       "type": "trigger",
@@ -174,6 +172,15 @@
       "flag": "FLAG_HIDDEN_ITEM_ROUTE24_PECHA_BERRY",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 31,
+      "elevation": 0,
+      "item": "ITEM_GOLD_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 5)",
+      "pw_items": true
     }
   ]
 }

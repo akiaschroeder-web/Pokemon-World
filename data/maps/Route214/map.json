@@ -382,6 +382,15 @@
       "y": 53,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_YELLOW_CAVE1_2"
+    },
+    {
+      "type": "hidden_item",
+      "x": 22,
+      "y": 53,
+      "elevation": 0,
+      "item": "ITEM_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 20)",
+      "pw_items": true
     }
   ]
 }

@@ -413,6 +413,15 @@
       "flag": "FLAG_PW_ALOLA_HIDDEN_KOMMONIUM",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 40,
+      "elevation": 0,
+      "item": "ITEM_GROUND_MEMORY",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 51)",
+      "pw_items": true
     }
   ]
 }

@@ -696,5 +696,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 34,
+      "y": 94,
+      "elevation": 0,
+      "item": "ITEM_GOLD_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 35)",
+      "pw_items": true
+    }
+  ]
 }

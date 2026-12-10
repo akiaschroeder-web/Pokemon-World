@@ -310,6 +310,24 @@
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SixIsland_RuinValley_EventScript_DottedHoleDoor"
+    },
+    {
+      "type": "hidden_item",
+      "x": 37,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_PURPLE_NECTAR",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 40)",
+      "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 7,
+      "y": 34,
+      "elevation": 0,
+      "item": "ITEM_ROCK_MEMORY",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 55)",
+      "pw_items": true
     }
   ]
 }

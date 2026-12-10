@@ -197,12 +197,8 @@
       "flag": "FLAG_HIDE_ROUTE9_BURN_HEAL"
     }
   ],
-  "warp_events": [
-
-  ],
-  "coord_events": [
-
-  ],
+  "warp_events": [],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -241,6 +237,15 @@
       "flag": "FLAG_HIDDEN_ITEM_ROUTE9_CHESTO_BERRY",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 11,
+      "elevation": 0,
+      "item": "ITEM_GOLD_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 1)",
+      "pw_items": true
     }
   ]
 }

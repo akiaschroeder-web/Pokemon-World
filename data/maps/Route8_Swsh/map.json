@@ -293,6 +293,15 @@
       "flag": "FLAG_SWSH_0469",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 62,
+      "y": 13,
+      "elevation": 0,
+      "item": "ITEM_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 34)",
+      "pw_items": true
     }
   ]
 }

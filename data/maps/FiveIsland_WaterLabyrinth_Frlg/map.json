@@ -73,5 +73,15 @@
   ],
   "warp_events": [],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_WATER_MEMORY",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 45)",
+      "pw_items": true
+    }
+  ]
 }

@@ -185,6 +185,15 @@
       "flag": "FLAG_PW_ALOLA_HIDDEN_LYCANIUM",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "item": "ITEM_PINK_NECTAR",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 38)",
+      "pw_items": true
     }
   ]
 }

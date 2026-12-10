@@ -270,6 +270,15 @@
       "elevation": 4,
       "item": "ITEM_PP_UP",
       "flag": "FLAG_SN_HIDDEN_ITEM_JAGGED_PASS_FULL_HEAL"
+    },
+    {
+      "type": "hidden_item",
+      "x": 56,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_GOLD_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 21)",
+      "pw_items": true
     }
   ]
 }

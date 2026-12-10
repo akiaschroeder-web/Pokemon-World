@@ -558,5 +558,15 @@
       "script": "Swsh_EventScript_88E5558"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 43,
+      "y": 38,
+      "elevation": 0,
+      "item": "ITEM_GOLD_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 31)",
+      "pw_items": true
+    }
+  ]
 }

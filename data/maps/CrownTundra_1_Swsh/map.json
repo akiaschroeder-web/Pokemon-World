@@ -85,6 +85,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Swsh_EventScript_89229A0",
       "flag": "FLAG_SWSH_0090"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 19,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Items_EventScript_IceStone4",
+      "flag": "(FLAG_ALOLA_START + 0x1A)",
+      "pw_items": true
     }
   ],
   "warp_events": [

@@ -221,6 +221,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH",
       "script": "Unova_Route2_1_EventScript_Sign2"
+    },
+    {
+      "type": "hidden_item",
+      "x": 44,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_GOLD_BOTTLE_CAP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 25)",
+      "pw_items": true
     }
   ]
 }

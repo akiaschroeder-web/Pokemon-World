@@ -272,6 +272,21 @@
       "trainer_sight_or_berry_tree_id": "ITEM_TM07",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE217_TM07"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 16,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Items_EventScript_IceStone3",
+      "flag": "(FLAG_ALOLA_START + 0x19)",
+      "pw_items": true
     }
   ],
   "warp_events": [
