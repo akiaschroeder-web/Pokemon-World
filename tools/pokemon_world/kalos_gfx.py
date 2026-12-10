@@ -594,7 +594,7 @@ def make_korrina():
 
 # Malva, Siebold, Wikstrom and Drasna exist only as one front-facing pose each, in the Pokémon
 # World Summit sheet (row 4; by Horo). Facing down they are that pose; their back and side views
-# are drawn here (E4_ART) to match it; the walking frames move each view with a cooltrainer's step.
+# are the cooltrainer's, recoloured (E4_BODY) and edited (E4_EDITS) to match it.
 
 PWS = 'pws_public_sprites.png'
 ELITE4 = {

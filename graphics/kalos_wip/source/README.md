@@ -30,5 +30,5 @@ Known so far:
   her battle sprite there is not theirs).- Malva's, Siebold's, Wikstrom's and Drasna's overworlds are built from `pws_public_sprites.png`,
   whose terms require this credit: **Horo** (https://twitter.com/Miguel_Horo/) and the
   **Pokémon World Summit Team** (made for Relic Castle Game Jam #8).- Grant's, Ramos's and Olympia's battle sprites: **tebited15** ("Give credit please.").
-- The Elite Four's back and side overworld views are drawn in `tools/pokemon_world/kalos_gfx.py`
-  (E4_ART) to match Horo's front poses.
+- The Elite Four's back and side overworld views are the base cooltrainers', recoloured and edited
+  in `tools/pokemon_world/kalos_gfx.py` (E4_BODY, E4_EDITS) to match Horo's front poses.
