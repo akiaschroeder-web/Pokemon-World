@@ -16747,6 +16747,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_ShadowiumZ,
     },
 
+    [ITEM_AZURE_FLUTE] =
+    {
+        .name = ITEM_NAME("Azure Flute"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A flute that gives\n"
+            "off a sound no one\n"
+            "can hear."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PokeFlute,
+        .iconPalette = gItemIconPalette_AzureFlute,
+    },
+
     [ITEM_SHADOW_BALL] =
     {
         .name = ITEM_NAME("Shadow Ball"),

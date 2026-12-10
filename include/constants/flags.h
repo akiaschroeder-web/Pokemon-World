@@ -1819,6 +1819,10 @@
 // tiles use computed flags (FLAG_ALOLA_VIS_START on: FlagGet asks src/pw_alola.c, FlagSet does nothing).
 #define FLAG_ALOLA_START                        0x3400
 #define FLAG_ALOLA_COUNT                        0x100
+// Pokémon World: other items around the world (tools/pokemon_world/pw_items.py), in the Alola range's spare slots
+#define PW_FLAG_LIBERTY_GRUNT_BEATEN            (FLAG_ALOLA_START + 0x1B)   // also the grunt's trainer flag (battle_setup.c)
+#define PW_FLAG_LIBERTY_PASS_GIVEN              (FLAG_ALOLA_START + 0x1C)
+#define PW_FLAG_AZURE_FLUTE                     (FLAG_ALOLA_START + 0x1D)   // Cynthia's grandmother gave it
 #define FLAG_ALOLA_TRAINERS_START               (FLAG_ALOLA_START + 0x80)   // one per Alola trainer (ALOLA_TRAINERS_START on)
 #define FLAG_ALOLA_VIS_START                    0x3500
 #define FLAG_ALOLA_VIS_COUNT                    0x100

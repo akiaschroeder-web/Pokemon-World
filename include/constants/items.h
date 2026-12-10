@@ -1189,7 +1189,8 @@ enum __attribute__((packed)) Item
     ITEM_SHADOW_CANDY = 987,  // Pokémon World: a Rare Candy for Shadow Pokémon
     ITEM_SHADOWIUM_Z = 988,   // Pokémon World: Shadow Burst, and Heartless Cataclysm
 
-    ITEMS_COUNT = ITEM_SHADOWIUM_Z + 1,
+    ITEM_AZURE_FLUTE = 989,   // Pokémon World: Platinum's event flute; at Spear Pillar's summit it opens the way to the Hall of Origin
+    ITEMS_COUNT = ITEM_AZURE_FLUTE + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

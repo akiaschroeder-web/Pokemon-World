@@ -71,8 +71,46 @@ CelesticTown_House2_Text_PtNpc2:
 	.string "of time and space.$"
 
 CelesticTown_House2_EventScript_PtNpc2::
+	@ Pokémon World: once you've beaten Sinnoh's Elite Four, Cynthia's grandmother gives you the Azure Flute
+	goto_if_unset FLAG_SN_GAME_CLEAR, CelesticTown_House2_EventScript_PtNpc2_Book
+	goto_if_set PW_FLAG_AZURE_FLUTE, CelesticTown_House2_EventScript_PtNpc2_After
+	lock
+	faceplayer
+	msgbox CelesticTown_House2_Text_AzureFlute1, MSGBOX_DEFAULT
+	giveitem ITEM_AZURE_FLUTE
+	goto_if_eq VAR_RESULT, FALSE, CelesticTown_House2_EventScript_PtNpc2_Release
+	setflag PW_FLAG_AZURE_FLUTE
+	msgbox CelesticTown_House2_Text_AzureFlute2, MSGBOX_DEFAULT
+CelesticTown_House2_EventScript_PtNpc2_Release:
+	release
+	end
+CelesticTown_House2_EventScript_PtNpc2_After:
+	msgbox CelesticTown_House2_Text_AzureFlute2, MSGBOX_NPC
+	end
+CelesticTown_House2_EventScript_PtNpc2_Book:
 	msgbox CelesticTown_House2_Text_PtNpc2, MSGBOX_NPC
 	end
+
+CelesticTown_House2_Text_AzureFlute1:
+	.string "Oh, my! The new CHAMPION, here in\n"
+	.string "my little house!\p"
+	.string "My granddaughter told me all about\n"
+	.string "your battle. She hasn't smiled like\l"
+	.string "that in a long while.\p"
+	.string "Then you may be the one to carry\n"
+	.string "this. It has been kept in our\l"
+	.string "family since the days of myth.\p"
+	.string "The legends say it gives off a sound\n"
+	.string "no one can hear… except the one\l"
+	.string "who made this world.$"
+
+CelesticTown_House2_Text_AzureFlute2:
+	.string "That is the AZURE FLUTE.\p"
+	.string "The old book says to play it at the\n"
+	.string "very top of the SPEAR PILLAR, where\l"
+	.string "the sky meets the mountain.\p"
+	.string "What answers… I couldn't say.\n"
+	.string "Perhaps you'll tell me someday.$"
 
 CelesticTown_House2_Text_PtNpc3_0:
 	.string "My big sister is studying the myths of\n"

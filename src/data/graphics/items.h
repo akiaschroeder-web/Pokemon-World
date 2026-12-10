@@ -1876,6 +1876,7 @@ const u16 gItemIconPalette_SootSack[] = INCGFX_U16("graphics/items/icon_palettes
 
 const u32 gItemIcon_PokeFlute[] = INCGFX_U32("graphics/items/icons/poke_flute.png", ".4bpp.smol");
 const u16 gItemIconPalette_PokeFlute[] = INCGFX_U16("graphics/items/icon_palettes/poke_flute.pal", ".gbapal");
+const u16 gItemIconPalette_AzureFlute[] = INCGFX_U16("graphics/items/icon_palettes/azure_flute.pal", ".gbapal");   // Pokémon World: the Poké Flute in sky blue
 
 const u32 gItemIcon_FameChecker[] = INCGFX_U32("graphics/items/icons/fame_checker.png", ".4bpp.smol");
 const u16 gItemIconPalette_FameChecker[] = INCGFX_U16("graphics/items/icon_palettes/fame_checker.pal", ".gbapal");

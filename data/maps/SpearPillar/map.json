@@ -187,6 +187,36 @@
       "var": "VAR_TEMP_F",
       "var_value": "0",
       "script": "SpearPillar_EventScript_SNSPCommanders"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "PW_Items_EventScript_AzureFlute",
+      "pw_items": true
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "PW_Items_EventScript_AzureFlute",
+      "pw_items": true
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "PW_Items_EventScript_AzureFlute",
+      "pw_items": true
     }
   ],
   "bg_events": []
