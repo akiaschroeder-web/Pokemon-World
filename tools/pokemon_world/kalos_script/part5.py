@@ -69,7 +69,7 @@ Scene("The roof", "GoldenrodCity_DepartmentStore_7F_Hns, {HERO} at 16,9, the pla
       "the roof from the left, looping, slow]. Team MZ stands along the railing: {FRIEND}, Naveen holding a "
       "sleepy Lida upright, Korrina and Lucario. {HERO} faces the player; Floette floats between them. When "
       "the player reaches (16,11) the camera pulls back to show the city [camera pan, up]. [music: Z-A's final "
-      "battle theme (MUS_STREAM_ZA_VS_MZ_FINAL), from here through the battle]."),
+      "battle theme (MUS_STREAM_ZA_VS_TAUNIE_FINAL), from here through the battle]."),
     T("KalosRoof_Before",
       ("{HERO}", "In Lumiose, I always battled because something was going wrong. A Rogue Mega. A falling "
                  "tower. Somebody in trouble."),
