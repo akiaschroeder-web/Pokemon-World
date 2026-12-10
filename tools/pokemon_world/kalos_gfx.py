@@ -761,43 +761,31 @@ E4_KEYS = {
 }
 
 E4_EDITS = {
-    'malva': {           # fuller, rounder hair instead of the bun; her glasses from the side
-        'up': [(11, [
-            "....KKqqqqKK....",
-            "...KqpPPPPpqK...",
-            "..KqpPPppPPpqK..",
-            "..qpPPpppPPPpq..",
-            ".KpPPppppPPppqK.",
-            ".qpPpppqpPppppq.",
-            ".qppppqppppqppq.",
-            "KqpqppqpppqppqpK",
-            "KqpqpqqppqqpqpqK",
-            "   qqpqKKqpqq   ",
-            "  KqqqqppqqqqK  ",
-            "   KqqqqqqqqK   ",
-        ])],
-        'left': [(11, [
-            "......KKqqKK....",
-            "....KqpPPPPpqK..",
-            "...KpPPpppPPpqK.",
-            "..KpPPpppppPPpqK",
-            "..qpPppppppppppq",
-            ".KpPpppqpppqpppq",
-            ".KqpppqppppqppqK",
-            ".KqqsqqpppqpqpqK",
-            "  rsooqpppqpqqK.",
-            "  rsKosqqpqqqK..",
+    'malva': {           # the base's ponytail is hers; her glasses from the side
+        'left': [(20, [
+            "    ooo         ",
+            "    oKo         ",
         ])],
     },
-    'siebold': {},
-    'wikstrom': {        # spikes at the sides of his hair, the gold band of his circlet, armour trim
+    'siebold': {         # curls inside his hair
+        'up': [(14, [
+            "    hj    jh    ",
+            "                ",
+            "  hj   hj   jh  ",
+            "                ",
+            "     jh   hj    ",
+        ])],
+        'left': [(14, [
+            "     hj   jh    ",
+            "                ",
+            "       hj   jh  ",
+        ])],
+    },
+    'wikstrom': {        # spikes at the sides of his hair; his crest and scowl from the side
         'up': [(12, [
             " K            K ",
             "KhK          KhK",
             " Km          mK ",
-            "                ",
-            "                ",
-            "  KYYYYYYYYYYK  ",
         ]), (26, [
             "      YyyY      ",
         ])],
@@ -805,22 +793,46 @@ E4_EDITS = {
             "              K ",
             "             KhK",
             "              K ",
-            "                ",
+            "  Y             ",
             "  YYY           ",
-            "  KyY           ",
+            "  Ky            ",
+            "     KK         ",
+            "                ",
+            "    kk          ",
         ])],
     },
-    'drasna': {          # her white ribbons; the dress down to her ankles
-        'up': [(16, [
-            "  WW        WW  ",
-            "  WW        WW  ",
+    'drasna': {          # medium-length wavy hair (no ponytail), her white ribbons
+        'up': [(11, [
+            "......nnnn......",
+            "....nnlLLlnn....",
+            "...nlLLllLLln...",
+            "..nlLllllllLln..",
+            "..nlllllllllln..",
+            ".nWWllllllllWWn.",
+            ".nWWllllllllWWn.",
+            ".nlllmllllmllln.",
+            ".KnlmllllllmlnK.",
+            "   nmlmllmlmn   ",
+            "  KnmnmmmmnmnK  ",
+            "   KnnKnnKnnK   ",
         ]), (27, [
             "   KdDDDDDDdK   ",
             "    KdDDDDdK    ",
         ])],
-        'left': [(16, [
-            "            WW  ",
-            "            WW  ",
+        'left': [(11, [
+            "................",
+            "......nnnnn.....",
+            "....nnlLLLlnn...",
+            "...nlLLllllLln..",
+            "...nlLllllllLln.",
+            "..nlllllllllWWn.",
+            "..nnllllllllWWn.",
+            "..nlnlnllllllln.",
+            "..kssnnlllmllln.",
+            "..ksssnlmlllmln.",
+            "..kssKsnmllmlmn.",
+            "...kskSSnmmlmn..",
+            "....kSSSKnKnK...",
         ]), (27, [
             "     KdDDdK     ",
         ])],
