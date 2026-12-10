@@ -376,6 +376,15 @@
       "elevation": 3,
       "item": "ITEM_GREEN_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_MTCORONET_B1F_GREEN_SHARD"
+    },
+    {
+      "type": "hidden_item",
+      "x": 28,
+      "y": 33,
+      "elevation": 0,
+      "item": "ITEM_EVIOLITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 62)",
+      "pw_items": true
     }
   ]
 }

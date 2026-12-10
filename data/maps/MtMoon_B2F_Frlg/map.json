@@ -235,6 +235,15 @@
       "flag": "FLAG_HIDDEN_ITEM_MT_MOON_B2F_ETHER",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 16,
+      "elevation": 0,
+      "item": "ITEM_EVIOLITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 61)",
+      "pw_items": true
     }
   ]
 }

@@ -321,5 +321,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 13,
+      "y": 43,
+      "elevation": 0,
+      "item": "ITEM_FLOAT_STONE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 64)",
+      "pw_items": true
+    }
+  ]
 }

@@ -54,6 +54,9 @@ static const enum Item sFrontierExchangeCorner_HoldItems[] =
     ITEM_MARSHADIUM_Z,
     ITEM_BOTTLE_CAP,
     ITEM_GOLD_BOTTLE_CAP,
+    ITEM_EVIOLITE,
+    ITEM_FLOAT_STONE,
+    ITEM_ROCKY_HELMET,
     ITEM_LIST_END
 };
 
@@ -113,5 +116,8 @@ static const u8 *const sFrontierExchangeCorner_HoldItemsDescriptions[] =
     COMPOUND_STRING("A Z-Crystal for Marshadow.\nIt upgrades its signature move."),
     COMPOUND_STRING("A cap that raises one stat\nof a Pokémon to its best."),
     COMPOUND_STRING("A cap that raises every stat\nof a Pokémon to its best."),
+    COMPOUND_STRING("Boosts the defenses of a Pokémon\nthat can still evolve."),
+    COMPOUND_STRING("Halves the weight of the\nPokémon holding it."),
+    COMPOUND_STRING("Hurts a foe that makes direct\ncontact with the holder."),
     gText_Exit
 };

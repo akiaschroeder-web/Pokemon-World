@@ -149,6 +149,15 @@
       "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA_HIDDEN_ITEM_ID_BASE+150)",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 35,
+      "elevation": 0,
+      "item": "ITEM_ROCKY_HELMET",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 66)",
+      "pw_items": true
     }
   ]
 }

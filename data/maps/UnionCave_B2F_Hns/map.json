@@ -183,5 +183,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 35,
+      "y": 18,
+      "elevation": 0,
+      "item": "ITEM_ROCKY_HELMET",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 65)",
+      "pw_items": true
+    }
+  ]
 }

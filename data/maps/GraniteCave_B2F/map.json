@@ -170,9 +170,7 @@
       "dest_warp_id": "6"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",
@@ -189,6 +187,15 @@
       "elevation": 3,
       "item": "ITEM_EVERSTONE",
       "flag": "FLAG_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_2"
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 22,
+      "elevation": 0,
+      "item": "ITEM_FLOAT_STONE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 63)",
+      "pw_items": true
     }
   ]
 }

@@ -2415,7 +2415,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 19;
+        task->tNumItems = 22;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2598,6 +2598,9 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         COMPOUND_STRING("MARSHADIUM Z{CLEAR_TO 94}64BP"),
         COMPOUND_STRING("BOTTLE CAP{CLEAR_TO 94}48BP"),
         COMPOUND_STRING("GOLD BOTTLE CAP{CLEAR_TO 94}96BP"),
+        COMPOUND_STRING("EVIOLITE{CLEAR_TO 94}48BP"),
+        COMPOUND_STRING("FLOAT STONE{CLEAR_TO 94}16BP"),
+        COMPOUND_STRING("ROCKY HELMET{CLEAR_TO 94}48BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BERRY_POWDER_VENDOR] =

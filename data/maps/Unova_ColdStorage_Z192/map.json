@@ -239,5 +239,15 @@
       "script": "Unova_ColdStorage_Z192_EventScript_Trigger0"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 22,
+      "y": 2,
+      "elevation": 0,
+      "item": "ITEM_CHILL_DRIVE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 70)",
+      "pw_items": true
+    }
+  ]
 }

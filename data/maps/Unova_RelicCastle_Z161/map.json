@@ -359,6 +359,15 @@
       "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA_HIDDEN_ITEM_ID_BASE+151)",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 18,
+      "elevation": 0,
+      "item": "ITEM_BURN_DRIVE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 69)",
+      "pw_items": true
     }
   ]
 }
