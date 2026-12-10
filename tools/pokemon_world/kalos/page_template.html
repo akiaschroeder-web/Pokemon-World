@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalos update: tile plan</title>
+<meta name="claude:search" content="A review sheet for a fan game's Kalos update: map pictures with every planned trainer, story spot and legendary marked on its tile, plus tables of coordinates. The reader checks each placement and approves or asks for changes. Plain white document with map screenshots and coordinate tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear planning memo for one approver; plain, exact, easy to check on a phone
+   IDEA: a surveyor's plan sheet: each map with its stakes in the ground
+   PICTURE: the rendered maps themselves, each spot boxed on its tile with a label
+   COLOUR and TYPE: white sheet, ink text, one hyperspace cyan for links; Figtree
+   LAYOUT: one column of sections; big map first, then tables; section links on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191d,#e9ebee);--mute:light-dark(#5b616b,#a3a9b3);--line:light-dark(#dde1e6,#2b3038);--acc:light-dark(#0a6f8f,#5fd3f0);--card:light-dark(#f4f6f8,#1a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;margin:40px 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:24px 0 6px}
+p,li{max-width:70ch}
+a{color:var(--acc)}
+.scroll{overflow-x:auto;display:flex;gap:16px;padding:10px 0;border-block:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:900px){.scroll{position:static}}
+figure{margin:16px 0}
+figure img{display:block;max-width:100%;height:auto;image-rendering:pixelated;border-radius:6px;border:1px solid var(--line)}
+figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px 24px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 0}
+.sw{display:inline-block;width:12px;height:12px;border:3px solid;margin-right:6px;vertical-align:-1px}
+.ask{background:var(--card);border-radius:8px;padding:14px 18px;margin:12px 0}
+.ask li{margin:4px 0}
+html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="band">
+<h1>Kalos update: where everything goes</h1>
+<p>Every spot below is boxed on its tile in the game's own maps (coordinates are <b>(x, y)</b> in tiles, with a grid line every tile and a yellow number every 5). A checker confirmed each spot is open floor, not on a door or another person, except where a table says it reuses a Team Rocket spot. Nothing here is built yet.</p>
+<div class="key"><span><i class="sw" style="color:#ff4646"></i>Royale trainer (its rank)</span><span><i class="sw" style="color:#ff6edc"></i>story scene</span><span><i class="sw" style="color:#00e6ff"></i>portal</span><span><i class="sw" style="color:#ffc800"></i>legendary</span><span>grey dots: people already there; cyan outlines: doors</span></div>
+<div class="ask"><b>Decisions for you</b><ul>
+<li>Team MZ's room: upstairs in house 2 (below) rather than a new door on the street. OK?</li>
+<li>Which Kalos leader takes which Johto Gym (table under Hyperspace Gyms).</li>
+<li>Royale trainers reuse 15 of Team Rocket's old spots in the basement and the Radio Tower.</li>
+</ul></div>
+</div>
+<nav class="scroll band" style="padding-block:10px"><a href="#royale">Royale trainers</a><a href="#mz">Team MZ's room</a><a href="#portal">Portal</a><a href="#gyms">Hyperspace Gyms</a><a href="#league">League</a><a href="#legends">Legendaries</a><a href="#cells">Zygarde Cells</a></nav>
+<div class="band">
+
+<h2 id="royale">Goldenrod Royale: 50 trainers, ranks Z to A</h2>
+<p>Two trainers per rank. Beat both to be promoted; there are 25 promotions (Z → A). They fight once each and then stand aside, chatting. Levels rise from 45 at rank Z to 60 at rank B. The streets hold the low ranks, then the Underground, the Department Store, the Game Corner, the basement under the Radio Tower, and the Radio Tower itself for the top ranks. Team MZ call you around rank P (Lida) and rank H (Naveen); Taunie challenges you at rank A once no trainers are left.</p>
+<figure><img src="GoldenrodCity_Hns.png" alt="Goldenrod City, marked" loading="lazy"><figcaption>Goldenrod City: 16 street trainers (ranks Z to S), Taunie's scene and the portal.</figcaption></figure>
+<div class="grid">{{ROYALE_FIGS}}</div>
+<h3>Every trainer</h3>
+<table class="stack"><thead><tr><th>Rank</th><th>Level</th><th>Where</th><th>Tile</th><th>Facing</th><th>Note</th></tr></thead><tbody>{{ROYALE_ROWS}}</tbody></table>
+
+<h2 id="mz">Story spots and Team MZ's room</h2>
+<ul>
+<li><b>Taunie</b> (Urbain if you play as Paxton) waits on the south avenue at <b>(33,33)</b>, between the Pokémon Center and the crossroads, after Johto's Indigo League. She walks up to you.</li>
+<li><b>Team MZ's room</b> is upstairs in house 2, the house at (48,15) on the east street (a man and a woman with flavour lines live downstairs). New stairs go in its top-right corner at <b>(10,2)</b>; the upstairs is a new room the size of the house (11×7 floor). Inside: Taunie (3,3), Naveen (5,3), Lida (7,3), Korrina (9,4), and Urbain at (4,5) (Paxton or Harmony there if you play as Paxton). AZ's moment happens by the window at (9,2). Their daily rematches happen here too.</li>
+<li><b>Paxton's battle</b> is on the Department Store roof: he stands at <b>(16,9)</b> and you face him from (16,11).</li>
+</ul>
+<div class="grid"><figure><img src="GoldenrodCity_House2_Hns.png" alt="House 2, marked" loading="lazy"><figcaption>House 2: the new stairs up to Team MZ's room at (10,2).</figcaption></figure>
+<figure><img src="GoldenrodCity_DepartmentStore_7F_Hns.png" alt="Department Store roof, marked" loading="lazy"><figcaption>Department Store roof: Paxton at (16,9), plus a rank-L trainer at (10,7).</figcaption></figure></div>
+
+<h2 id="portal">The portal and arriving in Hyperspace</h2>
+<ul>
+<li>The <b>Hyperspace ring</b> opens over the central crossroads at <b>(33,24)</b> (the cyan box on the Goldenrod map). Walk into it to go. It stays open until you come back.</li>
+<li>You arrive in <b>Hyperspace Goldenrod</b> one tile south, at (33,25). The <b>Zygarde Cube</b> lies on the ground beside you at (34,25).</li>
+<li>Hyperspace Johto is a copy of every Johto map with inverted colours and the Ultra Space ripple: Kalos wild Pokémon, nobody else around. Paxton and Korrina follow you.</li>
+</ul>
+
+<h2 id="gyms">Hyperspace Gyms</h2>
+<p>Each Gym door in Hyperspace leads to a small room instead of the full Gym: a copy of the Elite Four's 13×13 room (no new tiles needed). The leader stands at <b>(6,6)</b>, you come in at (6,12), and Paxton and Korrina stop behind you at (5,11) and (7,11) to react. Levels follow Johto's Gym order.</p>
+<table class="stack"><thead><tr><th>Johto Gym</th><th>Kalos leader</th><th>Type</th><th>Ace level</th><th>Why there</th></tr></thead><tbody>{{GYM_ROWS}}</tbody></table>
+
+<h2 id="league">Hyperspace Indigo Plateau</h2>
+<p>The League rooms keep their layouts; the Kalos Elite Four (about level 70) stand where Johto's do. Diantha gives the Kalos Champion Ribbon. Then Calem waits in the Hall of Fame, before the way home to Goldenrod and the Hyperspace Ring.</p>
+<table class="stack"><thead><tr><th>Room</th><th>Who</th><th>Type</th><th>Tile</th></tr></thead><tbody>{{LEAGUE_ROWS}}</tbody></table>
+
+<h2 id="legends">Legendaries (in Hyperspace only)</h2>
+<p>In the real Johto these tiles have Celebi, Red and others on them; in Hyperspace nobody is there, so the legendary takes the spot.</p>
+<div class="grid">{{LEGEND_FIGS}}</div>
+
+<h2 id="cells">100 Zygarde Cells</h2>
+<p>Green twinkles you collect by stepping on them, with no text box. A script spread them over {{CELL_MAPS}} of Hyperspace Johto's towns, routes and caves: more on big maps, at least 6 tiles apart, only on plain ground that you can walk to from a door or the map's edge (no Surf needed), and never next to a door, sign or person. Mt. Silver's summit is left for Hoopa, and night/low-tide copies of a place are skipped so each place counts once. It's seeded, so the list stays the same unless we change it.</p>
+<table class="stack"><thead><tr><th>Map</th><th>Cells</th><th>Tiles</th></tr></thead><tbody>{{CELL_ROWS}}</tbody></table>
+<p style="color:var(--mute);font-size:14px;margin-top:24px">Generated from the tile plan in the Pokémon World repo (scratch tools: mapdump, maprender, cells, plan). Map art: Heart &amp; Soul's Johto maps.</p>
+</div>
+</body>
+</html>
