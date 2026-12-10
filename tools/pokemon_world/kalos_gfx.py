@@ -217,6 +217,9 @@ def front_leaders():
                 px[x, y] = T
     figs = figures(sheet, 9)
     out['grant'], out['ramos'], out['olympia'] = figs[1], figs[3], figs[7]
+    # Gnomowladny's Elite Four battle sprites, true size on transparent 100x100 canvases
+    for n in ('malva', 'siebold', 'wikstrom'):
+        out[n] = figures(src('gnomowladny_' + n + '.png'), 1)[0]
     return out
 
 
