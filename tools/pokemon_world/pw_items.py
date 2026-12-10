@@ -607,14 +607,14 @@ PW_Items_EventScript_AzureFlute::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
-	fadescreenspeed FADE_TO_WHITE, 0
-	fadescreenspeed FADE_FROM_WHITE, 2
+	fadescreen FADE_TO_WHITE
+	fadescreen FADE_FROM_WHITE
 	msgbox PW_Items_Text_AzureFlute2, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, PW_Items_Movement_ClimbStairs
 	waitmovement 0
 	playse SE_WARP_IN
-	fadescreenspeed FADE_TO_WHITE, 1
+	fadescreen FADE_TO_WHITE
 	warpsilent MAP_HALL_OF_ORIGIN, 8, 30
 	waitstate
 	releaseall
