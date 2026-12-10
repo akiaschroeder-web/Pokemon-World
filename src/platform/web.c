@@ -1057,3 +1057,18 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugAlolaPreFinale(int unused)
     HealPlayerParty();
     emscripten_log(1, "[alola] ready for the finale: party %d, steps %d", gPlayerPartyCount, VarGet(VAR_PW_ALOLA_STEPS));
 }
+
+// The harness: a scripted wild battle beside an Alola partner: species | (species2 << 16) (species2 0 = one
+// wild Pokémon), level 72, Hau as the partner (as the fused Necrozma battle)
+#include "constants/battle_partner.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugPartnerWild(int packed)
+{
+    u16 species = packed & 0xFFFF, species2 = (packed >> 16) & 0xFFFF;
+    if (species2)
+        CreateScriptedDoubleWildMon(species, 72, ITEM_NONE, species2, 72, ITEM_NONE);
+    else
+        CreateScriptedWildMon(species, 72, ITEM_NONE);
+    gSpecialVar_0x8008 = PARTNER_PW_ALOLA_HAU;
+    emscripten_log(1, "[alola] partner battle: %d and %d", species, species2);
+    BattleSetup_StartPwPartnerWildBattle();
+}
