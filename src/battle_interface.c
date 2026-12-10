@@ -1002,7 +1002,7 @@ static void PrintHPPercentageOnHealthbox(u32 spriteId, s16 currHp, s16 maxHp, u3
 {
     u32 width;
     u8 text[HP_MAX_DIGITS + 2], *txtPtr;
-    s32 percent = max((currHp * 100) / maxHp, 1);
+    s32 percent = maxHp ? max((currHp * 100) / maxHp, 1) : 0;   // Pokémon World: an empty slot (one wild Pokémon in a double battle)
     if (currHp == 0)
         percent = 0;
 
@@ -2457,6 +2457,8 @@ static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8
     scale *= (B_FAST_EXP_GROW) ? 2 : 8;
     newVal = SubtractClamped(HP_EMPTY, maxValue, oldValue, receivedValue);
 
+    if (maxValue == 0)
+        return 0;
     oldToMax = oldValue * scale / maxValue;
     newToMax = newVal * scale / maxValue;
     result = oldToMax - newToMax;
@@ -2466,7 +2468,11 @@ static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8
 
 u8 GetScaledHPFraction(s16 hp, s16 maxhp, u8 scale)
 {
-    u8 result = hp * scale / maxhp;
+    u8 result;
+
+    if (maxhp == 0)   // Pokémon World: an empty slot
+        return 0;
+    result = hp * scale / maxhp;
 
     if (result == 0 && hp > 0)
         return 1;
