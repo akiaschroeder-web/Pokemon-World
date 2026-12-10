@@ -237,6 +237,8 @@ u8 *GetFlagPointer(u16 id)
         return GetPwExtraFlagPointer(id);   // Pokémon World: the Alola story's flags
     else if (id >= FLAG_PW_ITEMS_START && id < FLAG_PW_ITEMS_START + FLAG_PW_ITEMS_COUNT)
         return GetPwExtraFlagPointer(id);   // Pokémon World: items placed around the world
+    else if (id >= FLAG_KALOS_START && id < FLAG_KALOS_START + FLAG_KALOS_COUNT)
+        return GetPwExtraFlagPointer(id);   // Pokémon World: the Kalos update's flags
     else if (id >= FLAG_GALAR_EXTRA_START && id < FLAG_GALAR_EXTRA_START + GALAR_EXTRA_FLAGS_COUNT)
         // Pokémon World: Galar's flags that didn't fit the spare flag ids live in its last spare
         // Johto vars (constants/flags_swsh.h)

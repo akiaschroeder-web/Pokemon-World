@@ -1782,6 +1782,14 @@
 // 0x00-0x7F: item balls and gifts; 0x80-0xFF: hidden items, ids PW_HIDDEN_ITEM_ID_BASE_2 on.
 #define FLAG_PW_ITEMS_START                     0x3600
 #define FLAG_PW_ITEMS_COUNT                     0x100
+// Pokémon World: the Kalos update in Johto (tools/pokemon_world/kalos_trainers.py, kalos_script). Its flags live in
+// the extra save sector (struct PwExtraSave.kalosFlags, include/pw_extra_save.h): story flags from 0, one per
+// Kalos trainer from FLAG_KALOS_TRAINERS_START (KALOS_TRAINERS_START on), one per Zygarde Cell from
+// FLAG_KALOS_CELLS_START (tools/pokemon_world/kalos/cells.json).
+#define FLAG_KALOS_START                        0x3700
+#define FLAG_KALOS_COUNT                        0x200
+#define FLAG_KALOS_TRAINERS_START               (FLAG_KALOS_START + 0x80)
+#define FLAG_KALOS_CELLS_START                  (FLAG_KALOS_START + 0x100)
 #define PW_HIDDEN_ITEM_ID_BASE_2                0x1C00
 #define HIDDEN_ITEM_FLAG(id)                    ((id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
 #define FLAG_UNOVA_TRAINERS_START               (FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)

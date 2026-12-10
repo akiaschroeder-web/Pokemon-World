@@ -26,6 +26,8 @@ u8 *GetPwExtraFlagPointer(u16 id)
         return &gPwExtraSave.alolaFlags[(id - FLAG_ALOLA_START) / 8];
     if (id >= FLAG_PW_ITEMS_START && id < FLAG_PW_ITEMS_START + FLAG_PW_ITEMS_COUNT)
         return &gPwExtraSave.pwItemFlags[(id - FLAG_PW_ITEMS_START) / 8];
+    if (id >= FLAG_KALOS_START && id < FLAG_KALOS_START + FLAG_KALOS_COUNT)
+        return &gPwExtraSave.kalosFlags[(id - FLAG_KALOS_START) / 8];
     return NULL;
 }
 

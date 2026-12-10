@@ -319,7 +319,7 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   rest (other aides, gifts, salesmen, hidden stones, Liberty Pass scene).
 - Harness additions: Web_DebugRemoveItem, Web_DebugSetFlag (call2), Web_DebugGiveItem.
 
-## Kalos update (planned, not built; waiting on the user's art and music)
+## Kalos update (being built: script, art, music and trainers are in; maps and scripts next)
 - After Johto's Indigo League: Taunie (Urbain if the player is Paxton) in a Goldenrod street, Team MZ's room
   (Paxton/Harmony if player is Paxton, Naveen, Lida, Korrina), honorary membership, a moment for AZ.
 - Goldenrod Royale: ~50 one-time trainers (streets, buildings, Underground, Radio Tower basement), Johto+Kalos
@@ -346,8 +346,16 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   once that trainer exists; Xerneas, Yveltal and the mythicals play from `GetPwLegendaryBGM` already (scripted
   legendary battles skip GetBattleBGM).
   The music is handled in the cloud chat (the user sends the rips there); the PC chat pulls the converted pieces.
-- Art/music the user will send: Taunie, Urbain, Naveen, Lida, Korrina, the 8 Kalos leaders, the E4, Diantha;
-  Z-A and X/Y tracks.
+- Art: tools/pokemon_world/kalos_gfx.py (graphics/kalos_wip/source, credits in its README). Paxton, Harmony,
+  Calem and Serena use their player-design pics (TRAINER_PIC_PW_PAXTON etc.).
+- **Trainers: tools/pokemon_world/kalos_trainers.py** (78): the 50 Royale trainers (names and classes read from
+  kalos_script/part2.py; Z-S 3 Pokémon, R-K 4, J-B 5 with a Mega; Lv. 45->60), the 8 Hyperspace leaders, the
+  Kalos E4, Diantha, {CHAMP} (CHAMP Calem / CHAMP_ALT Serena), the roof battle (HERO Paxton / HERO_ALT Harmony),
+  and Team MZ's rematches ({HERO}'s has one team per starter that Mega Evolves: HERO[_ALT]_REMATCH_MEGANIUM /
+  _EMBOAR / _FERALIGATR; {FRIEND}'s FRIEND / FRIEND_ALT). Ids from KALOS_TRAINERS_START (after
+  TRAINER_PW_PLASMA_LIBERTY); TRAINER_PIC_PW_KALOS_*; story trainers' battle music in src/data/pw_kalos_trainers.h.
+  Flags: FLAG_KALOS_START 0x3700 (0x200, PwExtraSave.kalosFlags): story 0x00-0x7F, trainers 0x80-0xFF
+  (GetTrainerFlagId), Zygarde Cells 0x100-0x163. Daily rematches must clear their trainer flags themselves.
 - **Tile layout: approved Dec 10, 2026.** Source of truth: tools/pokemon_world/kalos/plan.py (ROYALE, SPECIAL)
   and cells.json; `python3 tools/pokemon_world/kalos/page.py` re-checks every spot and writes the review page
   with marked maps to build/kalos_plan/ (also published as the "Kalos update: tile plan" artifact).

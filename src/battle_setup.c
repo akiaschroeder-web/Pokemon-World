@@ -1195,6 +1195,8 @@ u16 GetTrainerFlagId(u16 trainerId)
         return FLAG_ALOLA_START + 0x1B;   // Pokémon World: the Liberty Pass grunt (tools/pokemon_world/pw_items.py)
     if (trainerId >= ALOLA_TRAINERS_START && trainerId <= ALOLA_TRAINERS_END)
         return FLAG_ALOLA_TRAINERS_START + trainerId - ALOLA_TRAINERS_START;   // Pokémon World: the Alola story
+    if (trainerId >= KALOS_TRAINERS_START && trainerId <= KALOS_TRAINERS_END)
+        return FLAG_KALOS_TRAINERS_START + trainerId - KALOS_TRAINERS_START;   // Pokémon World: the Kalos update
     if (trainerId >= GALAR_TRAINERS_START && trainerId <= GALAR_TRAINERS_END) // Pokémon World: Galar (flags_swsh.h)
         return sGalarTrainerFlags[trainerId - GALAR_TRAINERS_START];
     if (trainerId < SAVEBLOCK1_TRAINER_FLAGS_COUNT)
