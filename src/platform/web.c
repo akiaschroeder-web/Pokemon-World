@@ -993,6 +993,10 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattle(int unused)
     printf("[t] mainfunc %u\n", (unsigned)(uintptr_t)gBattleMainFunc);
     if (gBattlescriptCurrInstr)
         printf("[t] bscmd %u\n", (unsigned)(uintptr_t)gBattleScriptingCommandsTable[gBattlescriptCurrInstr[0]]);
+    {
+        extern void Web_DebugTextPrinters(void);
+        Web_DebugTextPrinters();
+    }
     for (i = 0; i < gBattlersCount; i++)
     {
         printf("[battle] battler %u species %u hp %u\n", i, gBattleMons[i].species, gBattleMons[i].hp);

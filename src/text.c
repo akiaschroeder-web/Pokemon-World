@@ -2878,3 +2878,23 @@ void DeactivateSingleTextPrinter(u32 id, enum TextPrinterType type)
     if (foundPrinter)
         FreeFinishedTextPrinters();
 }
+
+#ifdef PLATFORM_WEB
+#include <stdio.h>
+// Web build, debugging (Web_DebugBattle): the text printers that are running
+void Web_DebugTextPrinters(void)
+{
+    struct TextPrinter *p = sFirstTextPrinter;
+    u32 n = 0;
+    while (p != NULL && n < 32)
+    {
+        printf("[printer] %u: type %u window %u active %u inUse %u state %u delay %u speed %u char %u next %u\n",
+                  n, p->printerTemplate.type, p->printerTemplate.windowId, p->active, p->isInUse, p->state,
+                  p->delayCounter, p->textSpeed, p->printerTemplate.currentChar ? p->printerTemplate.currentChar[0] : 0xFFFF,
+                  (u32)(uintptr_t)p->nextPrinter);
+        p = p->nextPrinter;
+        n++;
+    }
+    printf("[printer] %u in all\n", n);
+}
+#endif
