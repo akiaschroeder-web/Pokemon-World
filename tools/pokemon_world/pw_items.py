@@ -253,13 +253,24 @@ HIDDEN_ID_BASE = 0x1D00   # their hidden-item ids (HIDDEN_ITEM_FLAG maps them to
 NEWLINE = {}
 
 
+KEPT = {}   # map -> pw_megas.py's entries, set aside while this picks its spots (so neither moves the other's)
+
+
 def save(m, mj):
-    open(f'data/maps/{m}/map.json', 'w').write(json.dumps(mj, indent=2, ensure_ascii=False) + ('\n' if NEWLINE[m] else ''))
+    out = dict(mj)
+    for k, extra in KEPT.get(m, {}).items():
+        out[k] = mj.get(k, []) + extra
+    open(f'data/maps/{m}/map.json', 'w').write(json.dumps(out, indent=2, ensure_ascii=False) + ('\n' if NEWLINE[m] else ''))
 
 
-def strip(mj):
-    for k in ('object_events', 'bg_events'):
-        mj[k] = [o for o in mj.get(k, []) if not o.get('pw_items')]
+def strip(mj, m=None):
+    for k in ('object_events', 'bg_events', 'coord_events'):
+        if k not in mj:
+            continue
+        if m is not None and __name__ == '__main__':
+            KEPT.setdefault(m, {})[k] = [o for o in mj[k] if o.get('pw_megas')]
+            mj[k] = [o for o in mj[k] if not o.get('pw_megas')]
+        mj[k] = [o for o in mj[k] if not o.get('pw_items')]
 
 
 def main():
@@ -270,8 +281,11 @@ def main():
             raw = open(f'data/maps/{m}/map.json').read()
             NEWLINE[m] = raw.endswith('\n')
             mj = json.loads(raw)
-            strip(mj)
+            strip(mj, m)
+            KEPT_SAVED = KEPT.pop(m, None)
             save(m, mj)   # so grid() sees it clean
+            if KEPT_SAVED is not None:
+                KEPT[m] = KEPT_SAVED
             maps[m] = mj
         return maps[m]
 
@@ -607,8 +621,7 @@ PW_Items_EventScript_AzureFlute::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	playse SE_M_HEAL_BELL
 	msgbox PW_Items_Text_AzureFlute2, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, PW_Items_Movement_ClimbStairs

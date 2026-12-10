@@ -315,8 +315,7 @@ PW_Items_EventScript_AzureFlute::
 	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	playse SE_M_HEAL_BELL
 	msgbox PW_Items_Text_AzureFlute2, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, PW_Items_Movement_ClimbStairs
