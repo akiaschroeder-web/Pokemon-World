@@ -852,6 +852,106 @@ PwAlola_Clearing_MapScripts::
 	walk_up
 	walk_up
 	walk_up
+	walk_up
+	walk_up
+	step_end
+
+@ --- the clearing's effects: a white flash, the ground shaking, the cast reacting
+{P}Flash:
+	fadescreenspeed FADE_TO_WHITE, 0
+	fadescreenspeed FADE_FROM_WHITE, 1
+	return
+{P}Shake:
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 3
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	delay 30
+	return
+{P}BigShake:
+	setvar VAR_0x8004, 4
+	setvar VAR_0x8005, 5
+	setvar VAR_0x8006, 14
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	delay 50
+	return
+{P}CastStartled:
+	applymovement {CL}LUSAMINE, Common_Movement_ExclamationMark
+	applymovement {CL}LILLIE, Common_Movement_ExclamationMark
+	applymovement {CL}GLADION, Common_Movement_ExclamationMark
+	applymovement {CL}HAU, Common_Movement_ExclamationMark
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	return
+{P}CastBraceUp:
+	applymovement {CL}LUSAMINE, {P}Movement_Brace
+	applymovement {CL}LILLIE, {P}Movement_Brace
+	applymovement {CL}GLADION, {P}Movement_Brace
+	applymovement {CL}HAU, {P}Movement_Brace
+	waitmovement 0
+	return
+{P}Movement_Brace:
+	walk_in_place_fast_up
+	walk_in_place_fast_up
+	step_end
+{P}Movement_SpillLeft:
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	jump_in_place_down
+	step_end
+{P}Movement_SpillRight:
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	jump_in_place_down
+	step_end
+{P}Movement_Lunge:
+	walk_fast_down
+	delay_4
+	walk_fast_up
+	jump_in_place_down
+	step_end
+{P}Movement_FleeLeft:
+	walk_faster_right
+	walk_faster_up
+	walk_faster_up
+	step_end
+{P}Movement_FleeRight:
+	walk_faster_left
+	walk_faster_up
+	walk_faster_up
+	step_end
+{P}Movement_Rear:
+	jump_in_place_down
+	walk_in_place_fast_down
+	jump_in_place_down
+	step_end
+{P}Movement_NecrozmaOut:
+	walk_slow_down
+	jump_in_place_down
+	step_end
+{P}Movement_NecrozmaToSolgaleo:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	face_left
+	step_end
+{P}Movement_NecrozmaToLunala:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_right
+	step_end
+{P}Movement_NecrozmaFlee:
+	jump_in_place_down
+	walk_faster_up
+	step_end
+{P}Movement_PlayerToPortal:
+	walk_up
+	walk_up
 	step_end
 
 {P}ClearingTalk::
@@ -872,9 +972,15 @@ PwAlola_Clearing_MapScripts::
 	goto_if_eq VAR_PW_ALOLA_STEPS, 5, {P}NecrozmaBattle
 	goto_if_ge VAR_PW_ALOLA_STEPS, 1, {P}Waves
 	msgbox PW_Text_AlolaClearing_1, MSGBOX_DEFAULT
+	closemessage
+	@ the giant wormhole pulses
+	playse SE_M_PSYBEAM
+	call {P}Shake
+	call {P}Flash
 	msgbox PW_Text_AlolaClearing_2, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaClearing_3, MSGBOX_DEFAULT
 	closemessage
+	call {P}CastBraceUp
 {P}Waves:
 	call_if_lt VAR_PW_ALOLA_STEPS, 2, {P}Wave1
 	call_if_lt VAR_PW_ALOLA_STEPS, 3, {P}Wave2
@@ -891,15 +997,34 @@ PW_Alola_Text_WaveLost:
 """)
 for n, partner, a, b in WAVES:
     emit(f"""
+@ wave {n}: two Ultra Beasts burst out of the wormhole, spill to either side and lunge at the line
 {P}Wave{n}:
 	setvar VAR_PW_ALOLA_STEPS, {n}
+	playse SE_M_TELEPORT
+	call {P}Shake
+	call {P}Flash
+	setobjectxyperm {CL}WAVE{n}_A, 11, 5
+	setobjectxyperm {CL}WAVE{n}_B, 11, 5
 	addobject {CL}WAVE{n}_A
 	addobject {CL}WAVE{n}_B
+	applymovement {CL}WAVE{n}_A, {P}Movement_SpillLeft
+	applymovement {CL}WAVE{n}_B, {P}Movement_SpillRight
+	waitmovement 0
 	playmoncry SPECIES_{a}, CRY_MODE_ENCOUNTER
+	applymovement {CL}WAVE{n}_A, {P}Movement_Lunge
+	waitmovement 0
 	waitmoncry
+	playmoncry SPECIES_{b}, CRY_MODE_ENCOUNTER
+	applymovement {CL}WAVE{n}_B, {P}Movement_Lunge
+	waitmovement 0
+	waitmoncry
+	call {P}CastStartled
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaWave{n}_Before, MSGBOX_DEFAULT
 	closemessage
+	applymovement {CL}{partner}, {P}Movement_Brace
+	applymovement LOCALID_PLAYER, {P}Movement_Brace
+	waitmovement 0
 {P}Wave{n}Battle:
 	setwildbattle SPECIES_{a}, 70, ITEM_NONE, SPECIES_{b}, 70, ITEM_NONE
 	setvar VAR_0x8008, PARTNER_PW_ALOLA_{partner}
@@ -909,6 +1034,12 @@ for n, partner, a, b in WAVES:
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, {P}Wave{n}Lost
 	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, {P}Wave{n}Lost
+	@ beaten, they flee back into the wormhole
+	applymovement {CL}WAVE{n}_A, {P}Movement_FleeLeft
+	applymovement {CL}WAVE{n}_B, {P}Movement_FleeRight
+	waitmovement 0
+	playse SE_M_TELEPORT
+	call {P}Flash
 	removeobject {CL}WAVE{n}_A
 	removeobject {CL}WAVE{n}_B
 	special PW_AlolaBufferStrings
@@ -923,12 +1054,25 @@ for n, partner, a, b in WAVES:
 	goto {P}Wave{n}Battle
 """)
 emit(f"""
-@ Solgaleo and Lunala
+@ Solgaleo and Lunala: two new portals tear open, one on each side
 {P}Legends:
 	setvar VAR_PW_ALOLA_STEPS, 4
+	call {P}BigShake
+	playse SE_M_DETECT
+	call {P}Flash
 	playbgm MUS_STREAM_ALOLA_SOLGALEO_LUNALA, FALSE
 	addobject {CL}SOLGALEO
+	call {P}Flash
 	addobject {CL}LUNALA
+	playmoncry SPECIES_SOLGALEO, CRY_MODE_ENCOUNTER
+	applymovement {CL}SOLGALEO, {P}Movement_Rear
+	waitmovement 0
+	waitmoncry
+	playmoncry SPECIES_LUNALA, CRY_MODE_ENCOUNTER
+	applymovement {CL}LUNALA, {P}Movement_Rear
+	waitmovement 0
+	waitmoncry
+	call {P}CastStartled
 	msgbox PW_Text_AlolaLegends_Arrive, MSGBOX_DEFAULT
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaLegends_Talk, MSGBOX_DEFAULT
@@ -965,12 +1109,30 @@ emit(f"""
 	msgbox PW_Text_AlolaLegends_Joined, MSGBOX_DEFAULT
 	waitfanfare
 	closemessage
+	@ the claimed legend goes into its Poké Ball; the other stays out
+	playse SE_BALL
+	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, {P}ClaimedLunala
 	removeobject {CL}SOLGALEO
+	goto {P}ClaimedDone
+{P}ClaimedLunala:
 	removeobject {CL}LUNALA
+{P}ClaimedDone:
 	setvar VAR_PW_ALOLA_STEPS, 5
-	addobject {CL}NECROZMA
 	release
-	goto {P}NecrozmaBattle
+	lockall
+	@ Necrozma drops out of the giant wormhole
+	call {P}BigShake
+	playse SE_M_HYPER_BEAM
+	call {P}Flash
+	call {P}Flash
+	addobject {CL}NECROZMA
+	applymovement {CL}NECROZMA, {P}Movement_NecrozmaOut
+	waitmovement 0
+	playmoncry SPECIES_NECROZMA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	call {P}CastStartled
+	goto {P}NecrozmaFuse
+
 {P}ClaimNo:
 	release
 	end
@@ -978,11 +1140,43 @@ emit(f"""
 @ Necrozma takes the other legend; the player and Hau against it
 {P}NecrozmaBattle:
 	lockall
+	addobject {CL}NECROZMA
+	applymovement {CL}NECROZMA, {P}Movement_NecrozmaOut
+	waitmovement 0
+{P}NecrozmaFuse:
 	playbgm MUS_STREAM_ALOLA_VS_NECROZMA, FALSE
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Arrive, MSGBOX_DEFAULT
+	closemessage
+	@ it lunges at the legend that's left, and the two become one in a blinding light
+	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, {P}NecrozmaGoesSolgaleo
+	applymovement {CL}NECROZMA, {P}Movement_NecrozmaToLunala
+	waitmovement 0
+	playmoncry SPECIES_LUNALA, CRY_MODE_FAINT
+	goto {P}NecrozmaFusing
+{P}NecrozmaGoesSolgaleo:
+	applymovement {CL}NECROZMA, {P}Movement_NecrozmaToSolgaleo
+	waitmovement 0
+	playmoncry SPECIES_SOLGALEO, CRY_MODE_FAINT
+{P}NecrozmaFusing:
+	playse SE_M_PSYBEAM
+	call {P}Flash
+	call {P}Shake
+	call {P}Flash
+	removeobject {CL}SOLGALEO
+	removeobject {CL}LUNALA
+	call {P}Flash
+	waitmoncry
+	playmoncry SPECIES_NECROZMA, CRY_MODE_ENCOUNTER
+	applymovement {CL}NECROZMA, {P}Movement_Rear
+	waitmovement 0
+	waitmoncry
+	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Fuse, MSGBOX_DEFAULT
 	closemessage
+	applymovement {CL}HAU, {P}Movement_Brace
+	applymovement LOCALID_PLAYER, {P}Movement_Brace
+	waitmovement 0
 {P}NecrozmaFight:
 	specialvar VAR_0x8004, PW_AlolaFusedNecrozma
 	setwildbattle VAR_0x8004, 72
@@ -993,15 +1187,24 @@ emit(f"""
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, {P}NecrozmaLost
 	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, {P}NecrozmaLost
+	@ beaten, it flees up into the giant wormhole
+	applymovement {CL}NECROZMA, {P}Movement_NecrozmaFlee
+	waitmovement 0
+	playse SE_M_TELEPORT
+	call {P}Flash
+	removeobject {CL}NECROZMA
+	call {P}Shake
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Flee, MSGBOX_DEFAULT
-	removeobject {CL}NECROZMA
 	msgbox PW_Text_AlolaNecrozma_Choice, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_PW_ALOLA_STEPS, 6
 	setvar VAR_PW_ALOLA_FINALE, FINALE_FUSED
 {P}IntoThePortal:
+	applymovement LOCALID_PLAYER, {P}Movement_PlayerToPortal
+	waitmovement 0
 	playse SE_WARP_IN
+	call {P}Flash
 	warp MAP_PW_ALOLA_ARENA, 13, 15
 	waitstate
 	releaseall

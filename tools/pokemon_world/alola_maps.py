@@ -54,23 +54,27 @@ WORLDS = [
 # 6 Necrozma fled into the portal).
 STAGE = 'VarGet(VAR_PW_ALOLA_STEPS)'
 CLEARING_OBJS = [
-    # local suffix, gfx, x, y, facing, script, shown when
+    # local suffix, gfx, x, y, facing (or movement), script, shown when   (x, y before the crop: crop + 4)
+    # the cast stands two rows below the giant wormhole's mouth, so it stays on screen; the player joins at (11, 7)
     ('GIANT_WORMHOLE', 'OBJ_EVENT_GFX_PW_ALOLA_GIANT_WORMHOLE', 15, 8, 'FACE_DOWN', '0x0', 'DARK'),
-    ('LUSAMINE', 'OBJ_EVENT_GFX_PW_ALOLA_LUSAMINE', 12, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
-    ('LILLIE', 'OBJ_EVENT_GFX_PW_ALOLA_LILLIE', 14, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
-    ('GLADION', 'OBJ_EVENT_GFX_PW_ALOLA_GLADION', 16, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
-    ('HAU', 'OBJ_EVENT_GFX_PW_ALOLA_HAU', 18, 13, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
-    ('WAVE1_A', 'OBJ_EVENT_GFX_SPECIES(NIHILEGO)', 13, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 1'),
-    ('WAVE1_B', 'OBJ_EVENT_GFX_SPECIES(PHEROMOSA)', 17, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 1'),
-    ('WAVE2_A', 'OBJ_EVENT_GFX_SPECIES(KARTANA)', 13, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 2'),
-    ('WAVE2_B', 'OBJ_EVENT_GFX_SPECIES(XURKITREE)', 17, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 2'),
-    ('WAVE3_A', 'OBJ_EVENT_GFX_SPECIES(CELESTEELA)', 13, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 3'),
-    ('WAVE3_B', 'OBJ_EVENT_GFX_SPECIES(GUZZLORD)', 17, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 3'),
-    ('SOLGALEO', 'OBJ_EVENT_GFX_SPECIES(SOLGALEO)', 11, 10, 'FACE_DOWN', 'PW_Alola_EventScript_ClaimSolgaleo',
-     f'DARK && {STAGE} == 4'),
-    ('LUNALA', 'OBJ_EVENT_GFX_SPECIES(LUNALA)', 19, 10, 'FACE_DOWN', 'PW_Alola_EventScript_ClaimLunala',
-     f'DARK && {STAGE} == 4'),
-    ('NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 15, 10, 'FACE_DOWN', '0x0', f'DARK && {STAGE} == 5'),
+    ('LUSAMINE', 'OBJ_EVENT_GFX_PW_ALOLA_LUSAMINE', 12, 11, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    ('LILLIE', 'OBJ_EVENT_GFX_PW_ALOLA_LILLIE', 14, 11, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    ('GLADION', 'OBJ_EVENT_GFX_PW_ALOLA_GLADION', 16, 11, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    ('HAU', 'OBJ_EVENT_GFX_PW_ALOLA_HAU', 18, 11, 'FACE_UP', 'PW_Alola_EventScript_ClearingTalk', 'DARK'),
+    # the Ultra Beasts burst out of the wormhole's mouth (the script moves them there first) and land here,
+    # always moving (walking in place)
+    ('WAVE1_A', 'OBJ_EVENT_GFX_SPECIES(NIHILEGO)', 13, 10, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 1'),
+    ('WAVE1_B', 'OBJ_EVENT_GFX_SPECIES(PHEROMOSA)', 17, 10, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 1'),
+    ('WAVE2_A', 'OBJ_EVENT_GFX_SPECIES(KARTANA)', 13, 10, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 2'),
+    ('WAVE2_B', 'OBJ_EVENT_GFX_SPECIES(XURKITREE)', 17, 10, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 2'),
+    ('WAVE3_A', 'OBJ_EVENT_GFX_SPECIES(CELESTEELA)', 13, 10, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 3'),
+    ('WAVE3_B', 'OBJ_EVENT_GFX_SPECIES(GUZZLORD)', 17, 10, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 3'),
+    # Solgaleo and Lunala, one each side; the one not claimed stays until Necrozma takes it
+    ('SOLGALEO', 'OBJ_EVENT_GFX_SPECIES(SOLGALEO)', 11, 10, 'WALK_IN_PLACE_DOWN', 'PW_Alola_EventScript_ClaimSolgaleo',
+     f'DARK && ({STAGE} == 4 || ({STAGE} == 5 && VarGet(VAR_PW_ALOLA_LEGEND) == SPECIES_LUNALA))'),
+    ('LUNALA', 'OBJ_EVENT_GFX_SPECIES(LUNALA)', 19, 10, 'WALK_IN_PLACE_DOWN', 'PW_Alola_EventScript_ClaimLunala',
+     f'DARK && ({STAGE} == 4 || ({STAGE} == 5 && VarGet(VAR_PW_ALOLA_LEGEND) == SPECIES_SOLGALEO))'),
+    ('NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 15, 9, 'WALK_IN_PLACE_DOWN', '0x0', f'DARK && {STAGE} == 5'),
 ]
 ARENA_OBJS = [
     ('ARENA_NECROZMA', 'OBJ_EVENT_GFX_SPECIES(NECROZMA)', 13, 6, 'FACE_DOWN', '0x0', 'DARK && FINALE < FINALE_DONE'),

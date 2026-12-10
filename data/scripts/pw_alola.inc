@@ -1473,6 +1473,106 @@ PW_Alola_EventScript_Movement_JoinTheLine:
 	walk_up
 	walk_up
 	walk_up
+	walk_up
+	walk_up
+	step_end
+
+@ --- the clearing's effects: a white flash, the ground shaking, the cast reacting
+PW_Alola_EventScript_Flash:
+	fadescreenspeed FADE_TO_WHITE, 0
+	fadescreenspeed FADE_FROM_WHITE, 1
+	return
+PW_Alola_EventScript_Shake:
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 3
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	delay 30
+	return
+PW_Alola_EventScript_BigShake:
+	setvar VAR_0x8004, 4
+	setvar VAR_0x8005, 5
+	setvar VAR_0x8006, 14
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	delay 50
+	return
+PW_Alola_EventScript_CastStartled:
+	applymovement LOCALID_PW_ALOLA_CLEARING_LUSAMINE, Common_Movement_ExclamationMark
+	applymovement LOCALID_PW_ALOLA_CLEARING_LILLIE, Common_Movement_ExclamationMark
+	applymovement LOCALID_PW_ALOLA_CLEARING_GLADION, Common_Movement_ExclamationMark
+	applymovement LOCALID_PW_ALOLA_CLEARING_HAU, Common_Movement_ExclamationMark
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	return
+PW_Alola_EventScript_CastBraceUp:
+	applymovement LOCALID_PW_ALOLA_CLEARING_LUSAMINE, PW_Alola_EventScript_Movement_Brace
+	applymovement LOCALID_PW_ALOLA_CLEARING_LILLIE, PW_Alola_EventScript_Movement_Brace
+	applymovement LOCALID_PW_ALOLA_CLEARING_GLADION, PW_Alola_EventScript_Movement_Brace
+	applymovement LOCALID_PW_ALOLA_CLEARING_HAU, PW_Alola_EventScript_Movement_Brace
+	waitmovement 0
+	return
+PW_Alola_EventScript_Movement_Brace:
+	walk_in_place_fast_up
+	walk_in_place_fast_up
+	step_end
+PW_Alola_EventScript_Movement_SpillLeft:
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	jump_in_place_down
+	step_end
+PW_Alola_EventScript_Movement_SpillRight:
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	jump_in_place_down
+	step_end
+PW_Alola_EventScript_Movement_Lunge:
+	walk_fast_down
+	delay_4
+	walk_fast_up
+	jump_in_place_down
+	step_end
+PW_Alola_EventScript_Movement_FleeLeft:
+	walk_faster_right
+	walk_faster_up
+	walk_faster_up
+	step_end
+PW_Alola_EventScript_Movement_FleeRight:
+	walk_faster_left
+	walk_faster_up
+	walk_faster_up
+	step_end
+PW_Alola_EventScript_Movement_Rear:
+	jump_in_place_down
+	walk_in_place_fast_down
+	jump_in_place_down
+	step_end
+PW_Alola_EventScript_Movement_NecrozmaOut:
+	walk_slow_down
+	jump_in_place_down
+	step_end
+PW_Alola_EventScript_Movement_NecrozmaToSolgaleo:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	face_left
+	step_end
+PW_Alola_EventScript_Movement_NecrozmaToLunala:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_right
+	step_end
+PW_Alola_EventScript_Movement_NecrozmaFlee:
+	jump_in_place_down
+	walk_faster_up
+	step_end
+PW_Alola_EventScript_Movement_PlayerToPortal:
+	walk_up
+	walk_up
 	step_end
 
 PW_Alola_EventScript_ClearingTalk::
@@ -1493,9 +1593,15 @@ PW_Alola_EventScript_ClearingArrive::
 	goto_if_eq VAR_PW_ALOLA_STEPS, 5, PW_Alola_EventScript_NecrozmaBattle
 	goto_if_ge VAR_PW_ALOLA_STEPS, 1, PW_Alola_EventScript_Waves
 	msgbox PW_Text_AlolaClearing_1, MSGBOX_DEFAULT
+	closemessage
+	@ the giant wormhole pulses
+	playse SE_M_PSYBEAM
+	call PW_Alola_EventScript_Shake
+	call PW_Alola_EventScript_Flash
 	msgbox PW_Text_AlolaClearing_2, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaClearing_3, MSGBOX_DEFAULT
 	closemessage
+	call PW_Alola_EventScript_CastBraceUp
 PW_Alola_EventScript_Waves:
 	call_if_lt VAR_PW_ALOLA_STEPS, 2, PW_Alola_EventScript_Wave1
 	call_if_lt VAR_PW_ALOLA_STEPS, 3, PW_Alola_EventScript_Wave2
@@ -1510,15 +1616,34 @@ PW_Alola_Text_WaveLost:
 	.string "...There. Your Pokémon are healed.\p"
 	.string "Again. They are still coming!$"
 
+@ wave 1: two Ultra Beasts burst out of the wormhole, spill to either side and lunge at the line
 PW_Alola_EventScript_Wave1:
 	setvar VAR_PW_ALOLA_STEPS, 1
+	playse SE_M_TELEPORT
+	call PW_Alola_EventScript_Shake
+	call PW_Alola_EventScript_Flash
+	setobjectxyperm LOCALID_PW_ALOLA_CLEARING_WAVE1_A, 11, 5
+	setobjectxyperm LOCALID_PW_ALOLA_CLEARING_WAVE1_B, 11, 5
 	addobject LOCALID_PW_ALOLA_CLEARING_WAVE1_A
 	addobject LOCALID_PW_ALOLA_CLEARING_WAVE1_B
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE1_A, PW_Alola_EventScript_Movement_SpillLeft
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE1_B, PW_Alola_EventScript_Movement_SpillRight
+	waitmovement 0
 	playmoncry SPECIES_NIHILEGO, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE1_A, PW_Alola_EventScript_Movement_Lunge
+	waitmovement 0
 	waitmoncry
+	playmoncry SPECIES_PHEROMOSA, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE1_B, PW_Alola_EventScript_Movement_Lunge
+	waitmovement 0
+	waitmoncry
+	call PW_Alola_EventScript_CastStartled
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaWave1_Before, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_PW_ALOLA_CLEARING_GLADION, PW_Alola_EventScript_Movement_Brace
+	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_Brace
+	waitmovement 0
 PW_Alola_EventScript_Wave1Battle:
 	setwildbattle SPECIES_NIHILEGO, 70, ITEM_NONE, SPECIES_PHEROMOSA, 70, ITEM_NONE
 	setvar VAR_0x8008, PARTNER_PW_ALOLA_GLADION
@@ -1528,6 +1653,12 @@ PW_Alola_EventScript_Wave1Battle:
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Alola_EventScript_Wave1Lost
 	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, PW_Alola_EventScript_Wave1Lost
+	@ beaten, they flee back into the wormhole
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE1_A, PW_Alola_EventScript_Movement_FleeLeft
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE1_B, PW_Alola_EventScript_Movement_FleeRight
+	waitmovement 0
+	playse SE_M_TELEPORT
+	call PW_Alola_EventScript_Flash
 	removeobject LOCALID_PW_ALOLA_CLEARING_WAVE1_A
 	removeobject LOCALID_PW_ALOLA_CLEARING_WAVE1_B
 	special PW_AlolaBufferStrings
@@ -1541,15 +1672,34 @@ PW_Alola_EventScript_Wave1Lost:
 	closemessage
 	goto PW_Alola_EventScript_Wave1Battle
 
+@ wave 2: two Ultra Beasts burst out of the wormhole, spill to either side and lunge at the line
 PW_Alola_EventScript_Wave2:
 	setvar VAR_PW_ALOLA_STEPS, 2
+	playse SE_M_TELEPORT
+	call PW_Alola_EventScript_Shake
+	call PW_Alola_EventScript_Flash
+	setobjectxyperm LOCALID_PW_ALOLA_CLEARING_WAVE2_A, 11, 5
+	setobjectxyperm LOCALID_PW_ALOLA_CLEARING_WAVE2_B, 11, 5
 	addobject LOCALID_PW_ALOLA_CLEARING_WAVE2_A
 	addobject LOCALID_PW_ALOLA_CLEARING_WAVE2_B
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE2_A, PW_Alola_EventScript_Movement_SpillLeft
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE2_B, PW_Alola_EventScript_Movement_SpillRight
+	waitmovement 0
 	playmoncry SPECIES_KARTANA, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE2_A, PW_Alola_EventScript_Movement_Lunge
+	waitmovement 0
 	waitmoncry
+	playmoncry SPECIES_XURKITREE, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE2_B, PW_Alola_EventScript_Movement_Lunge
+	waitmovement 0
+	waitmoncry
+	call PW_Alola_EventScript_CastStartled
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaWave2_Before, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_PW_ALOLA_CLEARING_LILLIE, PW_Alola_EventScript_Movement_Brace
+	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_Brace
+	waitmovement 0
 PW_Alola_EventScript_Wave2Battle:
 	setwildbattle SPECIES_KARTANA, 70, ITEM_NONE, SPECIES_XURKITREE, 70, ITEM_NONE
 	setvar VAR_0x8008, PARTNER_PW_ALOLA_LILLIE
@@ -1559,6 +1709,12 @@ PW_Alola_EventScript_Wave2Battle:
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Alola_EventScript_Wave2Lost
 	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, PW_Alola_EventScript_Wave2Lost
+	@ beaten, they flee back into the wormhole
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE2_A, PW_Alola_EventScript_Movement_FleeLeft
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE2_B, PW_Alola_EventScript_Movement_FleeRight
+	waitmovement 0
+	playse SE_M_TELEPORT
+	call PW_Alola_EventScript_Flash
 	removeobject LOCALID_PW_ALOLA_CLEARING_WAVE2_A
 	removeobject LOCALID_PW_ALOLA_CLEARING_WAVE2_B
 	special PW_AlolaBufferStrings
@@ -1572,15 +1728,34 @@ PW_Alola_EventScript_Wave2Lost:
 	closemessage
 	goto PW_Alola_EventScript_Wave2Battle
 
+@ wave 3: two Ultra Beasts burst out of the wormhole, spill to either side and lunge at the line
 PW_Alola_EventScript_Wave3:
 	setvar VAR_PW_ALOLA_STEPS, 3
+	playse SE_M_TELEPORT
+	call PW_Alola_EventScript_Shake
+	call PW_Alola_EventScript_Flash
+	setobjectxyperm LOCALID_PW_ALOLA_CLEARING_WAVE3_A, 11, 5
+	setobjectxyperm LOCALID_PW_ALOLA_CLEARING_WAVE3_B, 11, 5
 	addobject LOCALID_PW_ALOLA_CLEARING_WAVE3_A
 	addobject LOCALID_PW_ALOLA_CLEARING_WAVE3_B
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE3_A, PW_Alola_EventScript_Movement_SpillLeft
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE3_B, PW_Alola_EventScript_Movement_SpillRight
+	waitmovement 0
 	playmoncry SPECIES_CELESTEELA, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE3_A, PW_Alola_EventScript_Movement_Lunge
+	waitmovement 0
 	waitmoncry
+	playmoncry SPECIES_GUZZLORD, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE3_B, PW_Alola_EventScript_Movement_Lunge
+	waitmovement 0
+	waitmoncry
+	call PW_Alola_EventScript_CastStartled
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaWave3_Before, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_PW_ALOLA_CLEARING_HAU, PW_Alola_EventScript_Movement_Brace
+	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_Brace
+	waitmovement 0
 PW_Alola_EventScript_Wave3Battle:
 	setwildbattle SPECIES_CELESTEELA, 70, ITEM_NONE, SPECIES_GUZZLORD, 70, ITEM_NONE
 	setvar VAR_0x8008, PARTNER_PW_ALOLA_HAU
@@ -1590,6 +1765,12 @@ PW_Alola_EventScript_Wave3Battle:
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Alola_EventScript_Wave3Lost
 	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, PW_Alola_EventScript_Wave3Lost
+	@ beaten, they flee back into the wormhole
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE3_A, PW_Alola_EventScript_Movement_FleeLeft
+	applymovement LOCALID_PW_ALOLA_CLEARING_WAVE3_B, PW_Alola_EventScript_Movement_FleeRight
+	waitmovement 0
+	playse SE_M_TELEPORT
+	call PW_Alola_EventScript_Flash
 	removeobject LOCALID_PW_ALOLA_CLEARING_WAVE3_A
 	removeobject LOCALID_PW_ALOLA_CLEARING_WAVE3_B
 	special PW_AlolaBufferStrings
@@ -1603,12 +1784,25 @@ PW_Alola_EventScript_Wave3Lost:
 	closemessage
 	goto PW_Alola_EventScript_Wave3Battle
 
-@ Solgaleo and Lunala
+@ Solgaleo and Lunala: two new portals tear open, one on each side
 PW_Alola_EventScript_Legends:
 	setvar VAR_PW_ALOLA_STEPS, 4
+	call PW_Alola_EventScript_BigShake
+	playse SE_M_DETECT
+	call PW_Alola_EventScript_Flash
 	playbgm MUS_STREAM_ALOLA_SOLGALEO_LUNALA, FALSE
 	addobject LOCALID_PW_ALOLA_CLEARING_SOLGALEO
+	call PW_Alola_EventScript_Flash
 	addobject LOCALID_PW_ALOLA_CLEARING_LUNALA
+	playmoncry SPECIES_SOLGALEO, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_SOLGALEO, PW_Alola_EventScript_Movement_Rear
+	waitmovement 0
+	waitmoncry
+	playmoncry SPECIES_LUNALA, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_LUNALA, PW_Alola_EventScript_Movement_Rear
+	waitmovement 0
+	waitmoncry
+	call PW_Alola_EventScript_CastStartled
 	msgbox PW_Text_AlolaLegends_Arrive, MSGBOX_DEFAULT
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaLegends_Talk, MSGBOX_DEFAULT
@@ -1645,12 +1839,30 @@ PW_Alola_EventScript_Claimed:
 	msgbox PW_Text_AlolaLegends_Joined, MSGBOX_DEFAULT
 	waitfanfare
 	closemessage
+	@ the claimed legend goes into its Poké Ball; the other stays out
+	playse SE_BALL
+	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, PW_Alola_EventScript_ClaimedLunala
 	removeobject LOCALID_PW_ALOLA_CLEARING_SOLGALEO
+	goto PW_Alola_EventScript_ClaimedDone
+PW_Alola_EventScript_ClaimedLunala:
 	removeobject LOCALID_PW_ALOLA_CLEARING_LUNALA
+PW_Alola_EventScript_ClaimedDone:
 	setvar VAR_PW_ALOLA_STEPS, 5
-	addobject LOCALID_PW_ALOLA_CLEARING_NECROZMA
 	release
-	goto PW_Alola_EventScript_NecrozmaBattle
+	lockall
+	@ Necrozma drops out of the giant wormhole
+	call PW_Alola_EventScript_BigShake
+	playse SE_M_HYPER_BEAM
+	call PW_Alola_EventScript_Flash
+	call PW_Alola_EventScript_Flash
+	addobject LOCALID_PW_ALOLA_CLEARING_NECROZMA
+	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_NecrozmaOut
+	waitmovement 0
+	playmoncry SPECIES_NECROZMA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	call PW_Alola_EventScript_CastStartled
+	goto PW_Alola_EventScript_NecrozmaFuse
+
 PW_Alola_EventScript_ClaimNo:
 	release
 	end
@@ -1658,11 +1870,43 @@ PW_Alola_EventScript_ClaimNo:
 @ Necrozma takes the other legend; the player and Hau against it
 PW_Alola_EventScript_NecrozmaBattle:
 	lockall
+	addobject LOCALID_PW_ALOLA_CLEARING_NECROZMA
+	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_NecrozmaOut
+	waitmovement 0
+PW_Alola_EventScript_NecrozmaFuse:
 	playbgm MUS_STREAM_ALOLA_VS_NECROZMA, FALSE
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Arrive, MSGBOX_DEFAULT
+	closemessage
+	@ it lunges at the legend that's left, and the two become one in a blinding light
+	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, PW_Alola_EventScript_NecrozmaGoesSolgaleo
+	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_NecrozmaToLunala
+	waitmovement 0
+	playmoncry SPECIES_LUNALA, CRY_MODE_FAINT
+	goto PW_Alola_EventScript_NecrozmaFusing
+PW_Alola_EventScript_NecrozmaGoesSolgaleo:
+	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_NecrozmaToSolgaleo
+	waitmovement 0
+	playmoncry SPECIES_SOLGALEO, CRY_MODE_FAINT
+PW_Alola_EventScript_NecrozmaFusing:
+	playse SE_M_PSYBEAM
+	call PW_Alola_EventScript_Flash
+	call PW_Alola_EventScript_Shake
+	call PW_Alola_EventScript_Flash
+	removeobject LOCALID_PW_ALOLA_CLEARING_SOLGALEO
+	removeobject LOCALID_PW_ALOLA_CLEARING_LUNALA
+	call PW_Alola_EventScript_Flash
+	waitmoncry
+	playmoncry SPECIES_NECROZMA, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_Rear
+	waitmovement 0
+	waitmoncry
+	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Fuse, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_PW_ALOLA_CLEARING_HAU, PW_Alola_EventScript_Movement_Brace
+	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_Brace
+	waitmovement 0
 PW_Alola_EventScript_NecrozmaFight:
 	specialvar VAR_0x8004, PW_AlolaFusedNecrozma
 	setwildbattle VAR_0x8004, 72
@@ -1673,15 +1917,24 @@ PW_Alola_EventScript_NecrozmaFight:
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Alola_EventScript_NecrozmaLost
 	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, PW_Alola_EventScript_NecrozmaLost
+	@ beaten, it flees up into the giant wormhole
+	applymovement LOCALID_PW_ALOLA_CLEARING_NECROZMA, PW_Alola_EventScript_Movement_NecrozmaFlee
+	waitmovement 0
+	playse SE_M_TELEPORT
+	call PW_Alola_EventScript_Flash
+	removeobject LOCALID_PW_ALOLA_CLEARING_NECROZMA
+	call PW_Alola_EventScript_Shake
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaNecrozma_Flee, MSGBOX_DEFAULT
-	removeobject LOCALID_PW_ALOLA_CLEARING_NECROZMA
 	msgbox PW_Text_AlolaNecrozma_Choice, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_PW_ALOLA_STEPS, 6
 	setvar VAR_PW_ALOLA_FINALE, FINALE_FUSED
 PW_Alola_EventScript_IntoThePortal:
+	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_PlayerToPortal
+	waitmovement 0
 	playse SE_WARP_IN
+	call PW_Alola_EventScript_Flash
 	warp MAP_PW_ALOLA_ARENA, 13, 15
 	waitstate
 	releaseall
