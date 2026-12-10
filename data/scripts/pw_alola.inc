@@ -1407,6 +1407,16 @@ PW_Alola_EventScript_GladionCallDone:
 	closemessage
 	setvar VAR_PW_ALOLA_FINALE, FINALE_CALLED
 	setvar VAR_PW_ALOLA_STEPS, 0
+	specialvar VAR_RESULT, PW_AlolaOnOneIsland
+	goto_if_eq VAR_RESULT, TRUE, PW_Alola_EventScript_GladionCallHere
+	releaseall
+	end
+@ the call came on One Island itself: the darkness falls around the player
+PW_Alola_EventScript_GladionCallHere:
+	getplayerxy VAR_0x8004, VAR_0x8005
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_ONE_ISLAND, VAR_0x8004, VAR_0x8005
+	waitstate
 	releaseall
 	end
 

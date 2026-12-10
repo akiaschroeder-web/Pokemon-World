@@ -614,3 +614,10 @@ u8 PW_AlolaWarpArrowDir(s16 x, s16 y)
         return DIR_SOUTH;
     return 0;
 }
+
+// specialvar: the player is on One Island (Gladion's call there reloads it, in darkness)
+bool8 PW_AlolaOnOneIsland(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ONE_ISLAND)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ONE_ISLAND);
+}
