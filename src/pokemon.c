@@ -5218,6 +5218,20 @@ u16 GetPwLegendaryBGM(enum Species species)
     case SPECIES_GLASTRIER:
     case SPECIES_SPECTRIER:
         return MUS_STREAM_SWSH_VS_GLASTRIER_SPECTRIER;
+    case SPECIES_XERNEAS_NEUTRAL:
+    case SPECIES_XERNEAS_ACTIVE:
+    case SPECIES_YVELTAL:
+        return MUS_STREAM_KALOS_VS_XERNEAS_YVELTAL;
+    case SPECIES_DIANCIE:       // X/Y's mythical theme: the Kalos update's Hyperspace encounters
+    case SPECIES_DIANCIE_MEGA:
+    case SPECIES_HOOPA_CONFINED:
+    case SPECIES_HOOPA_UNBOUND:
+    case SPECIES_VOLCANION:
+    case SPECIES_MAGEARNA:
+    case SPECIES_MAGEARNA_ORIGINAL:
+    case SPECIES_MAGEARNA_MEGA:
+    case SPECIES_MAGEARNA_ORIGINAL_MEGA:
+        return MUS_STREAM_KALOS_VS_MYTHICAL;
     default:
         return 0;
     }
@@ -5348,6 +5362,13 @@ u16 GetBattleBGM(void)
         u16 alola = PW_AlolaBattleMusic();
         if (alola != 0)
             return alola;
+    }
+
+    // Pokémon World: the Kalos update's battles (src/pw_kalos.c)
+    {
+        u16 kalos = PW_KalosBattleMusic();
+        if (kalos != 0)
+            return kalos;
     }
 
     // Pokémon World: every Giovanni battle (FireRed's Kanto and Johto) plays his Ultra Sun/Ultra Moon theme

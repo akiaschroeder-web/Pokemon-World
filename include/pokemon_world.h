@@ -76,6 +76,8 @@ void PW_DeltaUpdateObjects(void);
 // src/pw_alola.c: the Alola story on the Sevii Islands
 bool8 PW_AlolaVisFlag(u16 id);
 u16 PW_AlolaBattleMusic(void);
+// src/pw_kalos.c: the Kalos update in Johto
+u16 PW_KalosBattleMusic(void);
 bool32 PW_AlolaOnStep(void);
 bool32 PW_AlolaCosmoemBecomes(u16 species);
 void PW_AlolaTintMapPalettes(void);

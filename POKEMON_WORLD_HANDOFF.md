@@ -341,8 +341,10 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   Paxton/Harmony on the roof), ZA_VS_WILD (Hyperspace wild battles), ZA_HYPERSPACE (Hyperspace maps), ZA_LUMIOSE_CITY
   (Team MZ's room), ZA_RANK_UP (jingle, plays once), KALOS_VS_GYM_LEADER, KALOS_VS_ELITE_FOUR, KALOS_VS_CHAMPION
   (Diantha and Calem/Serena), KALOS_VS_XERNEAS_YVELTAL, KALOS_VS_MYTHICAL (Volcanion, Diancie, Magearna, Hoopa),
-  KALOS_AZ (the AZ moment). The Royale's ordinary trainers keep Johto's normal trainer music. Battle music: add a
-  `PW_KalosBattleMusic` like `PW_AlolaBattleMusic`, called from GetBattleBGM.
+  KALOS_AZ (the AZ moment). The Royale's ordinary trainers keep Johto's normal trainer music. Battle music: `PW_KalosBattleMusic`
+  (src/pw_kalos.c, called from GetBattleBGM) lists the story's trainers, one row per `TRAINER_PW_KALOS_*` that turns on
+  once that trainer exists; Xerneas, Yveltal and the mythicals play from `GetPwLegendaryBGM` already (scripted
+  legendary battles skip GetBattleBGM).
   The music is handled in the cloud chat (the user sends the rips there); the PC chat pulls the converted pieces.
 - Art/music the user will send: Taunie, Urbain, Naveen, Lida, Korrina, the 8 Kalos leaders, the E4, Diantha;
   Z-A and X/Y tracks.
