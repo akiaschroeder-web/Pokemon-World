@@ -1467,6 +1467,14 @@ PW_Alola_EventScript_ClearingExit::
 PwAlola_Clearing_MapScripts::
 	.byte 0
 
+@ from the end of the narrow path up into the line, between Lillie and Gladion
+PW_Alola_EventScript_Movement_JoinTheLine:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
 PW_Alola_EventScript_ClearingTalk::
 	lock
 	faceplayer
@@ -1477,6 +1485,8 @@ PW_Alola_EventScript_ClearingTalk::
 PW_Alola_EventScript_ClearingArrive::
 	lockall
 	setvar VAR_TEMP_0, 1
+	applymovement LOCALID_PLAYER, PW_Alola_EventScript_Movement_JoinTheLine
+	waitmovement 0
 	special PW_AlolaBufferStrings
 	goto_if_eq VAR_PW_ALOLA_STEPS, 4, PW_Alola_EventScript_LegendsWaiting
 	goto_if_ge VAR_PW_ALOLA_STEPS, 6, PW_Alola_EventScript_IntoThePortal
