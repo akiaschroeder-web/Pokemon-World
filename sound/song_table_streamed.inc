@@ -62,6 +62,18 @@
 	song mus_stream_alola_vs_kukui, MUSIC_PLAYER_BGM, 0
 	song mus_stream_alola_solgaleo_lunala, MUSIC_PLAYER_BGM, 0
 	song mus_stream_alola_z_crystal, MUSIC_PLAYER_BGM, 0
+	song mus_stream_za_vs_team_mz, MUSIC_PLAYER_BGM, 0
+	song mus_stream_za_vs_taunie_final, MUSIC_PLAYER_BGM, 0
+	song mus_stream_za_vs_wild, MUSIC_PLAYER_BGM, 0
+	song mus_stream_za_hyperspace, MUSIC_PLAYER_BGM, 0
+	song mus_stream_za_lumiose_city, MUSIC_PLAYER_BGM, 0
+	song mus_stream_za_rank_up, MUSIC_PLAYER_BGM, 0
+	song mus_stream_kalos_vs_gym_leader, MUSIC_PLAYER_BGM, 0
+	song mus_stream_kalos_vs_elite_four, MUSIC_PLAYER_BGM, 0
+	song mus_stream_kalos_vs_champion, MUSIC_PLAYER_BGM, 0
+	song mus_stream_kalos_vs_xerneas_yveltal, MUSIC_PLAYER_BGM, 0
+	song mus_stream_kalos_vs_mythical, MUSIC_PLAYER_BGM, 0
+	song mus_stream_kalos_az, MUSIC_PLAYER_BGM, 0
 .else
 	song mus_swsh_vs_wild, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_WILD
 	song mus_swsh_vs_trainer, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_TRAINER
@@ -124,4 +136,16 @@
 	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ ALOLA_VS_KUKUI
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ ALOLA_SOLGALEO_LUNALA
 	song mus_obtain_item, MUSIC_PLAYER_BGM, 0  @ ALOLA_Z_CRYSTAL
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ ZA_VS_TEAM_MZ
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ ZA_VS_TAUNIE_FINAL
+	song mus_vs_wild, MUSIC_PLAYER_BGM, 0  @ ZA_VS_WILD
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ ZA_HYPERSPACE
+	song mus_lilycove, MUSIC_PLAYER_BGM, 0  @ ZA_LUMIOSE_CITY
+	song mus_obtain_badge, MUSIC_PLAYER_BGM, 0  @ ZA_RANK_UP
+	song mus_vs_gym_leader, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_GYM_LEADER
+	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_ELITE_FOUR
+	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_CHAMPION
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_XERNEAS_YVELTAL
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_MYTHICAL
+	song mus_mt_pyre, MUSIC_PLAYER_BGM, 0  @ KALOS_AZ
 .endif

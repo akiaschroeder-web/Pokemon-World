@@ -68,7 +68,19 @@
 #define MUS_STREAM_ALOLA_VS_KUKUI                 (STREAMED_SONGS_START + 58) // Kukui (the Battle Royal theme)
 #define MUS_STREAM_ALOLA_SOLGALEO_LUNALA          (STREAMED_SONGS_START + 59) // Solgaleo and Lunala burst out of the portals
 #define MUS_STREAM_ALOLA_Z_CRYSTAL                (STREAMED_SONGS_START + 60) // the jingle for a Z-Crystal (plays once, then silence)
-#define STREAMED_SONGS_COUNT 61
+#define MUS_STREAM_ZA_VS_TEAM_MZ                  (STREAMED_SONGS_START + 61) // Team MZ (Lida, Naveen, Korrina) and their rematches
+#define MUS_STREAM_ZA_VS_TAUNIE_FINAL             (STREAMED_SONGS_START + 62) // Taunie / Urbain at rank A, and Paxton / Harmony's battle on the Department Store roof
+#define MUS_STREAM_ZA_VS_WILD                     (STREAMED_SONGS_START + 63) // wild Pokémon in Hyperspace Johto
+#define MUS_STREAM_ZA_HYPERSPACE                  (STREAMED_SONGS_START + 64) // Hyperspace Johto (every map)
+#define MUS_STREAM_ZA_LUMIOSE_CITY                (STREAMED_SONGS_START + 65) // Team MZ's room in Goldenrod
+#define MUS_STREAM_ZA_RANK_UP                     (STREAMED_SONGS_START + 66) // the jingle for a Royale rank up (plays once)
+#define MUS_STREAM_KALOS_VS_GYM_LEADER            (STREAMED_SONGS_START + 67) // the Kalos Gym Leaders in Hyperspace
+#define MUS_STREAM_KALOS_VS_ELITE_FOUR            (STREAMED_SONGS_START + 68) // the Kalos Elite Four in Hyperspace
+#define MUS_STREAM_KALOS_VS_CHAMPION              (STREAMED_SONGS_START + 69) // Diantha, and Calem / Serena in the Hall of Fame
+#define MUS_STREAM_KALOS_VS_XERNEAS_YVELTAL       (STREAMED_SONGS_START + 70) // Xerneas and Yveltal
+#define MUS_STREAM_KALOS_VS_MYTHICAL              (STREAMED_SONGS_START + 71) // Volcanion, Diancie, Magearna and Hoopa
+#define MUS_STREAM_KALOS_AZ                       (STREAMED_SONGS_START + 72) // the moment of remembrance for AZ (Team MZ's welcome scene)
+#define STREAMED_SONGS_COUNT 73
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

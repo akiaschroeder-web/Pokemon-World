@@ -336,6 +336,14 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
 - After: Paxton's talk, battle on the Department Store roof (3 Z-A starters, 2 Lumiose mons, Mega Floette
   Eternal), gives Floette. Team MZ daily rematches in their room (Florges replaces Floette; a random starter
   gets the Mega).
+- Music is in (converted Dec 10, `MUS_STREAM_*`, see streamed_music.py's TRACKS notes); hook them up when the story
+  is built: ZA_VS_TEAM_MZ (Lida, Naveen, Korrina, rematches), ZA_VS_TAUNIE_FINAL (Taunie/Urbain at rank A and
+  Paxton/Harmony on the roof), ZA_VS_WILD (Hyperspace wild battles), ZA_HYPERSPACE (Hyperspace maps), ZA_LUMIOSE_CITY
+  (Team MZ's room), ZA_RANK_UP (jingle, plays once), KALOS_VS_GYM_LEADER, KALOS_VS_ELITE_FOUR, KALOS_VS_CHAMPION
+  (Diantha and Calem/Serena), KALOS_VS_XERNEAS_YVELTAL, KALOS_VS_MYTHICAL (Volcanion, Diancie, Magearna, Hoopa),
+  KALOS_AZ (the AZ moment). The Royale's ordinary trainers keep Johto's normal trainer music. Battle music: add a
+  `PW_KalosBattleMusic` like `PW_AlolaBattleMusic`, called from GetBattleBGM.
+  The music is handled in the cloud chat (the user sends the rips there); the PC chat pulls the converted pieces.
 - Art/music the user will send: Taunie, Urbain, Naveen, Lida, Korrina, the 8 Kalos leaders, the E4, Diantha;
   Z-A and X/Y tracks.
 - **Tile layout: approved Dec 10, 2026.** Source of truth: tools/pokemon_world/kalos/plan.py (ROYALE, SPECIAL)

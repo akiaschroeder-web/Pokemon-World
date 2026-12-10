@@ -608,5 +608,125 @@
   "chunk": 261824,
   "overlap": 1636,
   "chunks": 1
+ },
+ {
+  "name": "ZA_VS_TEAM_MZ",
+  "dir": "za_vs_team_mz",
+  "rate": 44100,
+  "samples": 4568478,
+  "loopStart": 788480,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 13
+ },
+ {
+  "name": "ZA_VS_TAUNIE_FINAL",
+  "dir": "za_vs_taunie_final",
+  "rate": 44100,
+  "samples": 5651722,
+  "loopStart": 143360,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 17
+ },
+ {
+  "name": "ZA_VS_WILD",
+  "dir": "za_vs_wild",
+  "rate": 48000,
+  "samples": 5724603,
+  "loopStart": 215040,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 15
+ },
+ {
+  "name": "ZA_HYPERSPACE",
+  "dir": "za_hyperspace",
+  "rate": 44100,
+  "samples": 4244659,
+  "loopStart": 143360,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 13
+ },
+ {
+  "name": "ZA_LUMIOSE_CITY",
+  "dir": "za_lumiose_city",
+  "rate": 44100,
+  "samples": 11407808,
+  "loopStart": 989184,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 33
+ },
+ {
+  "name": "ZA_RANK_UP",
+  "dir": "za_rank_up",
+  "rate": 48000,
+  "samples": 291328,
+  "loopStart": 195328,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 1
+ },
+ {
+  "name": "KALOS_VS_GYM_LEADER",
+  "dir": "kalos_vs_gym_leader",
+  "rate": 44100,
+  "samples": 6494207,
+  "loopStart": 1978368,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 19
+ },
+ {
+  "name": "KALOS_VS_ELITE_FOUR",
+  "dir": "kalos_vs_elite_four",
+  "rate": 44100,
+  "samples": 6160895,
+  "loopStart": 516096,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 18
+ },
+ {
+  "name": "KALOS_VS_CHAMPION",
+  "dir": "kalos_vs_champion",
+  "rate": 44100,
+  "samples": 3991751,
+  "loopStart": 559104,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 12
+ },
+ {
+  "name": "KALOS_VS_XERNEAS_YVELTAL",
+  "dir": "kalos_vs_xerneas_yveltal",
+  "rate": 44100,
+  "samples": 4925190,
+  "loopStart": 2179072,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 14
+ },
+ {
+  "name": "KALOS_VS_MYTHICAL",
+  "dir": "kalos_vs_mythical",
+  "rate": 48000,
+  "samples": 5261311,
+  "loopStart": 1677312,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 14
+ },
+ {
+  "name": "KALOS_AZ",
+  "dir": "kalos_az",
+  "rate": 48000,
+  "samples": 1660304,
+  "loopStart": 157696,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 5
  }
 ]

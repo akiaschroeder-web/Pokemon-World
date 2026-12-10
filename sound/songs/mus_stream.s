@@ -438,3 +438,87 @@ mus_stream_alola_z_crystal:
 	.byte	1, 0, 0, 0x00
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
+
+	.global	mus_stream_za_vs_team_mz
+	.align	2
+mus_stream_za_vs_team_mz:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_za_vs_taunie_final
+	.align	2
+mus_stream_za_vs_taunie_final:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_za_vs_wild
+	.align	2
+mus_stream_za_vs_wild:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_za_hyperspace
+	.align	2
+mus_stream_za_hyperspace:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_za_lumiose_city
+	.align	2
+mus_stream_za_lumiose_city:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_za_rank_up
+	.align	2
+mus_stream_za_rank_up:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_kalos_vs_gym_leader
+	.align	2
+mus_stream_kalos_vs_gym_leader:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_kalos_vs_elite_four
+	.align	2
+mus_stream_kalos_vs_elite_four:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_kalos_vs_champion
+	.align	2
+mus_stream_kalos_vs_champion:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_kalos_vs_xerneas_yveltal
+	.align	2
+mus_stream_kalos_vs_xerneas_yveltal:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_kalos_vs_mythical
+	.align	2
+mus_stream_kalos_vs_mythical:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_kalos_az
+	.align	2
+mus_stream_kalos_az:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data

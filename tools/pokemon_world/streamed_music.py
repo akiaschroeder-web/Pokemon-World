@@ -76,7 +76,7 @@ TRACKS = [
     ("HOENN_VS_ZINNIA", "battlelorekeeperzinniagbaremixpokemonomegarubyalphasapphire", "MUS_VS_ELITE_FOUR",
      "Lorekeeper Zinnia (Hoenn's Delta Episode), Zame's GBA remix"),
     # Sun/Moon rips (BCSTM, loop points from the file) for the Alola story on the Sevii Islands - not used yet
-    ("ALOLA_VS_ELITE_FOUR", "battleelitefour", "MUS_VS_ELITE_FOUR", "Alola's Elite Four (Trainer Tower)"),
+    ("ALOLA_VS_ELITE_FOUR", "sunmoonbattleelitefour", "MUS_VS_ELITE_FOUR", "Alola's Elite Four (Trainer Tower)"),
     ("ALOLA_VS_HAU", "battlehau", "MUS_VS_RIVAL", "Hau"),
     ("ALOLA_ENCOUNTER_HAU", "encounterhau", "MUS_ENCOUNTER_BRENDAN", "Hau appears"),
     ("ALOLA_LILLIE", "lilliestheme", "MUS_ENCOUNTER_GIRL", "Lillie's theme (scenes with Lillie)"),
@@ -111,9 +111,24 @@ TRACKS = [
     ("ALOLA_VS_KUKUI", "battlebattleroyal", "MUS_VS_CHAMPION", "Kukui (the Battle Royal theme)"),
     ("ALOLA_SOLGALEO_LUNALA", "battlesolgaleolunala", "MUS_VS_REGI", "Solgaleo and Lunala burst out of the portals"),
     ("ALOLA_Z_CRYSTAL", "obtainedazcrystal", "MUS_OBTAIN_ITEM", "the jingle for a Z-Crystal (plays once, then silence)"),
+    # X/Y and Legends Z-A rips (BCSTM) for the Kalos update (Goldenrod's Royale, Hyperspace Johto) - not hooked up
+    # yet; the story should use them as noted (the Royale's ordinary trainers keep Johto's trainer music)
+    ("ZA_VS_TEAM_MZ", "legendszabattleteammz", "MUS_VS_RIVAL", "Team MZ (Lida, Naveen, Korrina) and their rematches"),
+    ("ZA_VS_TAUNIE_FINAL", "legendszabattleurbaintauniefinal", "MUS_VS_RIVAL",
+     "Taunie / Urbain at rank A, and Paxton / Harmony's battle on the Department Store roof"),
+    ("ZA_VS_WILD", "legendszabattlewildpokemon", "MUS_VS_WILD", "wild Pokémon in Hyperspace Johto"),
+    ("ZA_HYPERSPACE", "legendszahyperspacelumiose", "MUS_ABNORMAL_WEATHER", "Hyperspace Johto (every map)"),
+    ("ZA_LUMIOSE_CITY", "legendszalumiosecity", "MUS_LILYCOVE", "Team MZ's room in Goldenrod"),
+    ("ZA_RANK_UP", "legendszarankup", "MUS_OBTAIN_BADGE", "the jingle for a Royale rank up (plays once)"),
+    ("KALOS_VS_GYM_LEADER", "xybattlegymleader", "MUS_VS_GYM_LEADER", "the Kalos Gym Leaders in Hyperspace"),
+    ("KALOS_VS_ELITE_FOUR", "xybattleelitefour", "MUS_VS_ELITE_FOUR", "the Kalos Elite Four in Hyperspace"),
+    ("KALOS_VS_CHAMPION", "xybattlechampion", "MUS_VS_CHAMPION", "Diantha, and Calem / Serena in the Hall of Fame"),
+    ("KALOS_VS_XERNEAS_YVELTAL", "xybattlexerneasyveltal", "MUS_VS_REGI", "Xerneas and Yveltal"),
+    ("KALOS_VS_MYTHICAL", "xybattlemythicalpokemon", "MUS_VS_REGI", "Volcanion, Diancie, Magearna and Hoopa"),
+    ("KALOS_AZ", "xyaz", "MUS_MT_PYRE", "the moment of remembrance for AZ (Team MZ's welcome scene)"),
 ]
 
-JINGLES = {"ALOLA_Z_CRYSTAL"}   # short tunes that play once
+JINGLES = {"ALOLA_Z_CRYSTAL", "ZA_RANK_UP"}   # short tunes that play once
 
 # Tracks from other audio files: the file's end (as in TRACKS) -> (loop start, loop end) in samples at RATE.
 # The loop points were found by matching the track against itself (the body repeats; the end fades out).
@@ -206,9 +221,16 @@ def find_sources(src_dir):
         stem = os.path.splitext(f)[0]
         return norm(stem).endswith(key) or norm(re.sub(r"_\d+$", "", stem)).endswith(key)
 
+    # a file goes only to the track with the longest key it matches ("...xybattlechampion" is Kalos's, not
+    # Sword/Shield's "battlechampion")
+    best = {}
+    for f in digests:
+        keys = [k for _, k, _, _ in TRACKS if matches(f, k)]
+        if keys:
+            best[f] = max(keys, key=len)
     found, used = {}, set()
     for name, key, _, _ in TRACKS:
-        hits = [f for f in digests if matches(f, key)]
+        hits = [f for f in digests if best.get(f) == key]
         if len({digests[f] for f in hits}) > 1:    # the same file sent more than once is fine
             sys.exit(f"{name}: different files match: {hits}")
         if hits:
