@@ -1,0 +1,33 @@
+# Building blocks of the Kalos script (see part1.py).
+from dataclasses import dataclass, field
+
+
+@dataclass
+class N:            # stage direction (and effects): doc only
+    text: str
+
+
+@dataclass
+class T:            # one message: T("Label", ("SPEAKER", "text"), ...); speaker None = narration
+    label: str
+    lines: tuple
+
+    def __init__(self, label, *lines):
+        self.label, self.lines = label, lines
+
+
+@dataclass
+class B:            # a battle: who (class and name, doc only) and three messages, labels <name>_Intro/_Defeat/_After
+    name: str
+    trainer: str
+    who: str
+    intro: str
+    defeat: str
+    after: str
+
+
+@dataclass
+class Scene:
+    title: str
+    where: str
+    beats: list = field(default_factory=list)
