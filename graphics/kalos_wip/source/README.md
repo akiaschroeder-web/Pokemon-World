@@ -19,6 +19,7 @@ editing its output.
 | `clemont_overworld_gen5.png` | Clemont's Gen 5 style overworld, 2x, 4x4 grid of 32x32 frames |
 | `diantha_overworld.png`, `viola_overworld.png`, `valerie_overworld.png`, `wulfric_overworld.png`, `grant_overworld.png`, `ramos_overworld.png`, `olympia_overworld.png` | Gen 3 style overworlds, 2x, 4x4 grid of 16x24 frames |
 | `pws_public_sprites.png` | Pokémon World Summit Overworlds (`PublicSprites.png`, from https://eeveeexpo.com/resources/996/): one front-facing FRLG-style pose per character; row 4 is the Kalos Elite Four (Malva, Siebold, Wikstrom, Drasna) |
+| `tebited15_kalos_leaders.png` | tebited15's "Kalos Gym Leaders Battle Sprites" (https://www.deviantart.com/tebited15/art/Kalos-Gym-Leaders-Battle-Sprites-414237427), Black/White style, 1x on orange: Viola, Grant, Korrina, Ramos, Clemont and Bonnie, Valerie, Olympia, Wulfric |
 
 ## Credits
 
@@ -28,4 +29,6 @@ Known so far:
 - Valerie's overworld: PokemonTrainerFermin (named on `valerie_credit_sheet.jpg`, which also says
   her battle sprite there is not theirs).- Malva's, Siebold's, Wikstrom's and Drasna's overworlds are built from `pws_public_sprites.png`,
   whose terms require this credit: **Horo** (https://twitter.com/Miguel_Horo/) and the
-  **Pokémon World Summit Team** (made for Relic Castle Game Jam #8).
+  **Pokémon World Summit Team** (made for Relic Castle Game Jam #8).- Grant's, Ramos's and Olympia's battle sprites: **tebited15** ("Give credit please.").
+- The Elite Four's back and side overworld views are drawn in `tools/pokemon_world/kalos_gfx.py`
+  (E4_ART) to match Horo's front poses.

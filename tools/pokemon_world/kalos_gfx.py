@@ -207,6 +207,16 @@ def front_leaders():
     out['valerie'] = figures(key_white(src('valerie_credit_sheet.jpg').crop((123, 1, 283, 96)), 90), 1)[0]
     for n in ('clemont', 'wulfric', 'drasna'):
         out[n] = figures(src(n + '_front.png'), 1)[0]
+    # tebited15's Black/White-style Kalos leaders, true size on flat orange, left to right:
+    # Viola, Grant, Korrina, Ramos, Clemont, Bonnie, Valerie, Olympia, Wulfric
+    sheet = src('tebited15_kalos_leaders.png')
+    px = sheet.load()
+    for y in range(sheet.height):
+        for x in range(sheet.width):
+            if sum(abs(a - b) for a, b in zip(px[x, y][:3], (250, 138, 71))) < 40:
+                px[x, y] = T
+    figs = figures(sheet, 9)
+    out['grant'], out['ramos'], out['olympia'] = figs[1], figs[3], figs[7]
     return out
 
 
@@ -583,10 +593,8 @@ def make_korrina():
 # ---------------------------------------------------------------- Elite Four from front poses
 
 # Malva, Siebold, Wikstrom and Drasna exist only as one front-facing pose each, in the Pokémon
-# World Summit sheet (row 4; by Horo). Their full sets: facing down, their own pose (the walking
-# frames take the base's moving legs); facing up, the back of their own head (their hair with the
-# face filled in) on the base body; facing left, the base head with its hair and skin in their
-# colours. The bodies are the base's, recoloured into their outfit.
+# World Summit sheet (row 4; by Horo). Facing down they are that pose; their back and side views
+# are drawn here (E4_ART) to match it; the walking frames move each view with a cooltrainer's step.
 
 PWS = 'pws_public_sprites.png'
 ELITE4 = {
@@ -601,9 +609,7 @@ ELITE4 = {
                  {(248, 216, 184), (216, 152, 112), (120, 64, 64), (72, 48, 48)}),
 }
 PWS_ROW_Y = 96
-BASE_HAIR_RAMP = [(164, 139, 238), (106, 82, 189), (65, 57, 98)]        # cooltrainers' L/M/D
-PWS_SKIN = [(248, 216, 184), (248, 216, 184), (216, 152, 112), (120, 64, 64), (72, 48, 48)]
-LEGS_FROM = 25                     # rows from here down move with the base's walking legs
+LEGS_FROM = 27                     # the feet (bottom four rows) step with the base
 
 
 def pws_pose(name):
@@ -640,17 +646,255 @@ def body_map_down(base_down, pose, pose_neck):
     return out
 
 
-def back_of_head(name, pose, neck):
-    """Their head from behind: the front pose's head with the face filled in with hair."""
-    hair, face = ELITE4[name][3], ELITE4[name][4]
-    px = pose.load()
-    head = {(x, y): px[x, y][:3] for y in range(neck) for x in range(16) if nd.opaque(px[x, y])}
-    out = {}
-    for (x, y), c in head.items():
-        inside = all((x + a, y + b) in head for a, b in ((1, 0), (-1, 0), (0, -1)))
-        if c in face or (c == (0, 0, 0) and inside):
-            c = hair[1]                                  # the face (and eyes) become hair
-        out[(x, y)] = c
+# Hand-drawn back ('up') and side ('left') standing views for the Kalos Elite Four, in Gen 3
+# proportions (16 wide, feet on row 30), from their front poses in the Pokémon World Summit sheet.
+# Rows start at E4_ART_TOP. Keys: '.' clear, K outline, s/S/k skin light/mid/dark, the rest per
+# character (E4_KEYS). The walking frames move these with the base's step (see make_elite4).
+
+E4_ART_TOP = 10
+E4_SKIN = {'K': (0, 0, 0), 's': (248, 216, 184), 'S': (216, 152, 112), 'k': (120, 64, 64)}
+E4_KEYS = {
+    'malva':    {'P': (247, 163, 204), 'p': (228, 111, 166), 'q': (166, 73, 127), 'r': (120, 64, 64),
+                 'g': (66, 64, 63), 'G': (87, 83, 82), 'R': (230, 78, 64), 'o': (255, 133, 80)},
+    'siebold':  {'H': (245, 236, 176), 'h': (205, 166, 131), 'j': (120, 89, 61), 'd': (72, 48, 48),
+                 'W': (255, 255, 255), 'w': (192, 200, 216), 'g': (136, 144, 144), 'B': (72, 94, 148),
+                 'b': (162, 197, 242)},
+    'wikstrom': {'h': (87, 83, 82), 'm': (66, 64, 63), 'n': (46, 41, 40), 'Y': (240, 198, 84),
+                 'y': (204, 145, 61), 'A': (213, 215, 219), 'a': (147, 141, 138), 'W': (252, 252, 252)},
+    'drasna':   {'L': (132, 133, 140), 'l': (107, 108, 115), 'm': (84, 85, 89), 'n': (62, 62, 74),
+                 'W': (252, 252, 252), 'D': (110, 76, 80), 'd': (72, 48, 48), 'w': (192, 200, 216)},
+}
+
+E4_ART = {
+    'malva': {
+        'up': [
+            ".....rrrrrr.....",
+            "...rrpPPPPprr...",
+            "..rpPPpPPpPPpr..",
+            ".rpPPpppppPPppr.",
+            ".rpPpppPPpppPpr.",
+            "rppppPpppPpppppr",
+            "rqppppppppppppqr",
+            "rqpppqppppqpppqr",
+            ".rqppqppppqppqr.",
+            ".rqqpqqppqqpqqr.",
+            ".KrqqrqqqqrqqrK.",
+            "KsSKrrKggKrrKSsK",
+            "KsSKgGgggggGKSsK",
+            ".KKgGgggggggGKK.",
+            "..KgggGGGGgggK..",
+            "..KRRRRRRRRRRK..",
+            "...KRRRRRRRRK...",
+            "....KsSKKSsK....",
+            "....KsK..KsK....",
+            "....KRK..KRK....",
+            "....KKK..KKK....",
+        ],
+        'left': [
+            "......rrrrr.....",
+            "....rrpPPPprr...",
+            "...rpPPPPpPPpr..",
+            "..rpPPpppPPPppr.",
+            "..rpPppppppPppr.",
+            ".rppppPpppppppqr",
+            ".rpqsssqppppppqr",
+            ".rqsoosKspppqqr.",
+            "..KoKossspqqqr..",
+            "..KssssSsqqqr...",
+            "...KSSSKkrqr....",
+            "....KkKgGrr.....",
+            "...KgSsggGK.....",
+            "...KgSsgGgK.....",
+            "...KggKgggK.....",
+            "....KRRRRRK.....",
+            "....KRRRRK......",
+            ".....KsSK.......",
+            ".....KsSK.......",
+            ".....KRRK.......",
+            "......KK........",
+        ],
+    },
+    'siebold': {
+        'up': [
+            "......dddd......",
+            "....ddHHHHdd....",
+            "...dHHHHHHHHd...",
+            "..dHHHhHHHHHHd..",
+            "..dHhHHHhHHHhd..",
+            ".dhHhhHHhhHHhhd.",
+            ".dhhhhhhhhhhhhd.",
+            ".djhhjhhhhjhhjd.",
+            "..djjhhjjhhjjd..",
+            "..KdjjjjjjjjdK..",
+            "..KSKwwwwwwKSK..",
+            ".KsSKWWWWWWKSsK.",
+            ".KsKWWwWWwWWKsK.",
+            ".KKWWWwWWwWWWKK.",
+            "..KwWWWWWWWWwK..",
+            "..KgwWWWWWWwgK..",
+            "...KBBBBBBBBK...",
+            "...KBBBKKBBBK...",
+            "...KbBK..KBbK...",
+            "...KggK..KggK...",
+            "....KK....KK....",
+        ],
+        'left': [
+            ".......dddd.....",
+            ".....ddHHHHdd...",
+            "....dHHHHHHHHd..",
+            "...dHHHhHHHHhd..",
+            "..dHHhHHHHhHhjd.",
+            "..dhHHhhHhhhhjd.",
+            "..dhhhshhhhhjjd.",
+            "..KsssshhhhjjdK.",
+            "..KsKsssShjjdK..",
+            "..KssssSSkjdK...",
+            "...KSSSKkddK....",
+            "....KkKwwWK.....",
+            "...KWSsWWwK.....",
+            "...KWSsWwWK.....",
+            "...KWWKBWwK.....",
+            "....KgwWWgK.....",
+            "....KBBBBK......",
+            ".....KBbK.......",
+            ".....KbBK.......",
+            ".....KggK.......",
+            "......KK........",
+        ],
+    },
+    'wikstrom': {
+        'up': [
+            "......KKKK......",
+            ".K..KKhhhhKK..K.",
+            "KhKKhhhhhhhhKKhK",
+            "KhhhhhhmhhhhhhhK",
+            ".KhhhmhhhhmhhhK.",
+            "KhmhhhhhhhhhhmhK",
+            ".KhmmhhhhhhmmhK.",
+            ".KmhmmhhhhmmhmK.",
+            "..KmmmmmmmmmmK..",
+            "..KYYYYYYYYYYK..",
+            ".aAKmmnnnnmmKAa.",
+            "aAAKAAaaaaAAKAAa",
+            "KaAAKAAAAAAKAAaK",
+            "KyaAKaAAAAaKAayK",
+            ".KyKAAAAAAAAKyK.",
+            "..KaAAyYYyAAaK..",
+            "...KaAAAAAAaK...",
+            "...KAAaKKaAAK...",
+            "...KaaK..KaaK...",
+            "...KKKK..KKKK...",
+            "................",
+        ],
+        'left': [
+            ".......KKKK.....",
+            ".....KKhhhhKK.K.",
+            "....KhhhhhhhhKhK",
+            "...KhhhmhhhhhhhK",
+            "..KYYhhhhhmhhhK.",
+            "..KsYYYhhhhhmhhK",
+            "..KssssYmhhhmhK.",
+            "..KsKsssmhhmmK..",
+            "..KsssSSmmmmK...",
+            "...KkSSKnmmK....",
+            "...KAAKkAAaK....",
+            "..KaAAAAAAAaK...",
+            "..KyaAAsAAaayK..",
+            "...KyKSsAaAyK...",
+            "....KAAAAAAK....",
+            "....KAyYyAaK....",
+            ".....KAAAAK.....",
+            ".....KaAaK......",
+            ".....KaAK.......",
+            ".....KKKK.......",
+            "................",
+        ],
+    },
+    'drasna': {
+        'up': [
+            "......nnnn......",
+            "....nnllllnn....",
+            "...nLlllllllLn..",
+            "..nLllllLllllLn.",
+            "..nlLlllllllLln.",
+            "..WWlllLLlllWW..",
+            ".KWWmlllllllWWK.",
+            ".nmmllmllmllmmn.",
+            ".nmmmmmmmmmmmmn.",
+            "..nmmmmmmmmmmn..",
+            "..KnnmmmmmmnnK..",
+            ".KsKDDnnnnDDKsK.",
+            ".KsKDDDDDDDDKsK.",
+            "..KDDdDDDDdDDK..",
+            "..KDDDDDDDDDDK..",
+            "..KdDDDDDDDDdK..",
+            "...KdDDDDDDdK...",
+            "...KdDddddDdK...",
+            "....KdK..KdK....",
+            "....KwK..KwK....",
+            "....KKK..KKK....",
+        ],
+        'left': [
+            ".......nnnn.....",
+            ".....nnllllnn...",
+            "....nLlllllllLn.",
+            "...nLllllLllllLn",
+            "..nlLllllllllLln",
+            "..nsllllLLllWWn.",
+            "..KsssslllllWWK.",
+            "..KsKssmlllmmmn.",
+            "..KssssSmmmmmn..",
+            "...KSSSKmmmmn...",
+            "....KkKDDnnK....",
+            "...KDSsDDDDK....",
+            "...KDSsDdDDK....",
+            "...KDDKDDDDK....",
+            "...KdDDDDDdK....",
+            "...KdDDDDDdK....",
+            "....KdDDDdK.....",
+            "....KddddK......",
+            ".....KdK........",
+            ".....KwK........",
+            ".....KKK........",
+        ],
+    },
+}
+
+
+def art_frame(name, d):
+    """A hand-drawn standing view as a 16x32 frame."""
+    keys = dict(E4_SKIN, **E4_KEYS[name])
+    im = Image.new('RGBA', (16, 32), T)
+    px = im.load()
+    for r, row in enumerate(E4_ART[name][d]):
+        assert len(row) == 16, (name, d, r)
+        for x, ch in enumerate(row):
+            if ch != '.':
+                px[x, E4_ART_TOP + r] = keys[ch] + (255,)
+    return im
+
+
+def step_frame(stand, base_stand, base_step, dy, fallback):
+    """A walking frame: the standing view bobbed by dy, its legs in the base step's shape, each leg
+    pixel coloured like the standing view's pixel where the base's standing frame has that colour."""
+    sp, bs, bt = stand.load(), base_stand.load(), base_step.load()
+    co = defaultdict(Counter)
+    for y in range(LEGS_FROM, 32):
+        for x in range(16):
+            if nd.opaque(bs[x, y]) and nd.opaque(sp[x, y]):
+                co[bs[x, y][:3]][sp[x, y][:3]] += 1
+    legs = {c: n.most_common(1)[0][0] for c, n in co.items()}
+    out = Image.new('RGBA', (16, 32), T)
+    o = out.load()
+    for y in range(32):
+        for x in range(16):
+            if y + dy < LEGS_FROM and 0 <= y + dy < 32 and nd.opaque(sp[x, y]):
+                o[x, y + dy] = sp[x, y]
+    for y in range(LEGS_FROM, 32):
+        for x in range(16):
+            if nd.opaque(bt[x, y]):
+                c = bt[x, y][:3]
+                o[x, y] = legs.get(c, fallback.get(c, c)) + (255,)
     return out
 
 
@@ -659,49 +903,15 @@ def make_elite4(name):
     walk = nd.frames(nd.load_idx(os.path.join(nd.PEOPLE, base + '.png')), 16)[:9]
     pose, neck = pws_pose(name)
     body = body_map_down(walk[0], pose, neck)
-    skin = dict(zip(SKIN, PWS_SKIN))
-    for c in SKIN:
-        body[c] = skin[c]
-    hair_map = dict(zip(BASE_HAIR_RAMP, hair))
-    hair_map[(172, 65, 57)] = hair[2]                    # the cooltrainer_f hair tie
-    back = back_of_head(name, pose, neck)
+    stand = {'down': pose, 'up': art_frame(name, 'up'), 'left': art_frame(name, 'left')}
     out = []
     for i, fr in enumerate(walk):
         d = FACING[i]
-        dx, dy = (0, 0) if i < 3 else head_offset(fr, walk[STAND[d]])
-        im = Image.new('RGBA', (16, 32), T)
-        s, o = fr.load(), im.load()
-        if d == 'down':
-            # their own pose, bobbing with the base; legs from the base's step
-            pp = pose.load()
-            for y in range(32):
-                for xx in range(16):
-                    if y + dy < LEGS_FROM and 0 <= y + dy < 32 and nd.opaque(pp[xx, y]):
-                        o[xx, y + dy] = pp[xx, y][:3] + (255,)
-            for y in range(LEGS_FROM, 32):
-                for xx in range(16):
-                    if nd.opaque(s[xx, y]):
-                        o[xx, y] = body.get(s[xx, y][:3], s[xx, y][:3]) + (255,)
-        else:
-            for y in range(32):
-                for xx in range(16):
-                    p = s[xx, y]
-                    if not nd.opaque(p):
-                        continue
-                    c = p[:3]
-                    if y < NECK + dy:
-                        if d == 'up':
-                            continue                     # replaced by the back of their head
-                        c = hair_map.get(c, skin.get(c, c))
-                    else:
-                        c = body.get(c, c)
-                    o[xx, y] = c + (255,)
-            if d == 'up':
-                oy = NECK + dy - neck                        # their neck on the base's
-                for (xx, y), c in back.items():
-                    if 0 <= y + oy < 32:
-                        o[xx, y + oy] = c + (255,)
-        out.append(im)
+        if i < 3:
+            out.append(stand[d])
+            continue
+        dx, dy = head_offset(fr, walk[STAND[d]])
+        out.append(step_frame(stand[d], walk[STAND[d]], fr, dy, body))
     return save_walk(name, out)
 
 
