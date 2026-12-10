@@ -223,6 +223,20 @@ def front_leaders():
     return out
 
 
+# Fitting to 64x64 drops pixels from features only a pixel or two across. Their eyes are put back
+# from the true-size sprites (each source pixel at its spot in the fitted front): (x, y, colour).
+BLACK, WHITE = (0, 0, 0), (255, 255, 255)
+FRONT_FIXES = {
+    # Gnomowladny's Siebold: each eye a blue iris over a black pupil; the near eye's white
+    # highlight left of it (inside the face's outline), the far eye's below-right of it.
+    'siebold': [(28, 9, BLACK), (29, 9, WHITE), (30, 10, BLACK), (34, 10, BLACK), (35, 10, WHITE)],
+    # Gnomowladny's Wikstrom: the near eye's white highlight; his scowling brow back above it
+    # (two pixels flat, then two lower toward his nose), off the top of the eye.
+    'wikstrom': [(22, 8, WHITE), (20, 6, (216, 160, 120)), (21, 6, BLACK), (22, 6, BLACK),
+                 (19, 7, BLACK), (20, 7, BLACK), (21, 7, (240, 208, 184)), (22, 7, (216, 160, 120))],
+}
+
+
 def make_fronts():
     figs = {}
     for f in (front_taunie_urbain, front_lida_naveen, front_korrina_gym, front_korrina_modern, front_leaders):
@@ -230,6 +244,8 @@ def make_fronts():
     out = {}
     for name, fig in figs.items():
         fr = ndp.fit64(fig)
+        for x, y, c in FRONT_FIXES.get(name, []):
+            fr.putpixel((x, y), c + (255,))
         pal = ndp.palette_of([fr])
         ndp.save_indexed(os.path.join(FRONT, 'pw_kalos_%s.png' % name), [fr], 64, 64, pal)
         out[name] = (fig.size, fr)
