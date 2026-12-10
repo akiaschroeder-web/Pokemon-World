@@ -995,7 +995,9 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattle(int unused)
         printf("[t] bscmd %u\n", (unsigned)(uintptr_t)gBattleScriptingCommandsTable[gBattlescriptCurrInstr[0]]);
     {
         extern void Web_DebugTextPrinters(void);
+        extern void Web_PrintHeap(void);
         Web_DebugTextPrinters();
+        Web_PrintHeap();
     }
     for (i = 0; i < gBattlersCount; i++)
     {

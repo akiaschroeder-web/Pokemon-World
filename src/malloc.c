@@ -173,11 +173,42 @@ void PrintHeap(void)
     while (block != head);
 }
 
+#ifdef PLATFORM_WEB
+#include <stdio.h>
+// Web build, debugging: what's on the heap (printed before an out-of-memory stop)
+void Web_PrintHeap(void)
+{
+    const struct MemBlock *head = HeapHead();
+    const struct MemBlock *block = head;
+    u32 used = 0, freeBytes = 0, n = 0;
+    do
+    {
+        if (block->allocated)
+        {
+            const char *location = (const char *)(uintptr_t)((block->locationHi << 14) | block->locationLo);
+            printf("[heap] %6u bytes  %s\n", (unsigned)block->size, location);
+            used += block->size;
+        }
+        else
+        {
+            freeBytes += block->size;
+        }
+        n++;
+        block = block->next;
+    }
+    while (block != head && n < 2000);
+    printf("[heap] %u used, %u free, %u blocks\n", used, freeBytes, n);
+}
+#endif
+
 void *Alloc_(u32 size, const char *location)
 {
     void *p = AllocInternal(sHeapStart, size, location);
     if (!p)
     {
+#ifdef PLATFORM_WEB
+        Web_PrintHeap();
+#endif
         if (TESTING)
             PrintHeap();
         fatalf("%s: out of memory trying to allocate %d bytes", location, size);
@@ -195,6 +226,9 @@ void *AllocZeroed_(u32 size, const char *location)
     void *p = AllocZeroedInternal(sHeapStart, size, location);
     if (!p)
     {
+#ifdef PLATFORM_WEB
+        Web_PrintHeap();
+#endif
         if (TESTING)
             PrintHeap();
         fatalf("%s: out of memory trying to allocate %d bytes", location, size);
