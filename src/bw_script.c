@@ -3106,7 +3106,7 @@ again:
         }
         case 0xE0: BwVarSet(Read16(), 21); break;              // GameGetVersion (Black 0x0215aa50 writes 21; White is 20)
         case 0xE1: BwVarSet(Read16(), gSaveBlock2Ptr->playerGender); break;
-        case 0x104: HealPlayerParty(); break;
+        case 0x104: HealPlayerParty(); PW_MegaAideOnHeal(TRUE); break;   // Pokémon World: the Mega Ring aide (pw_mega_gifts.c)
         case 0x10C: // PokePartyAdd(-> given, species, form, level) (Black 0x0215bb50 -> 0x0215c510): nothing if the party is full
         {
             u16 dest = Read16(), sp = Species(Read16()), level;

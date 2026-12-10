@@ -279,6 +279,15 @@
       "item": "ITEM_GOLD_BOTTLE_CAP",
       "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 21)",
       "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 41,
+      "y": 17,
+      "elevation": 0,
+      "item": "ITEM_ABOMASITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 10)",
+      "pw_megas": true
     }
   ]
 }

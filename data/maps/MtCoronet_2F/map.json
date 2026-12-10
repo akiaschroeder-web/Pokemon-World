@@ -168,6 +168,15 @@
       "elevation": 3,
       "item": "ITEM_RED_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_MTCORONET_2F_RED_SHARD"
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 34,
+      "elevation": 0,
+      "item": "ITEM_GALLADITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 12)",
+      "pw_megas": true
     }
   ]
 }

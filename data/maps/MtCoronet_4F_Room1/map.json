@@ -239,6 +239,15 @@
       "elevation": 3,
       "item": "ITEM_STONE_PLATE",
       "flag": "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_STONE_PLATE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "item": "ITEM_CHIMECHITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 13)",
+      "pw_megas": true
     }
   ]
 }

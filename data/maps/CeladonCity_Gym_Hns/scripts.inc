@@ -4,6 +4,8 @@ CeladonCity_Gym_Hns_MapScripts::
 
 
 CeladonCity_Gym_Hns_EventScript_Erika::
+	call PW_Megas_EventScript_Gift25   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_CELADON_GYM, CeladonCity_Gym_Hns_EventScript_Erika_Defeated

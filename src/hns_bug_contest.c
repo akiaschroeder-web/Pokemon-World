@@ -135,12 +135,13 @@ void Hns_CB2_EndBugContestBattle(void)
     gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
 }
 
-// The contest's Park Balls are Safari Balls in Heart & Soul; take any left over.
+// The contest's balls: Sport Balls (Pokémon World, as in Heart Gold / Soul Silver; Heart & Soul used
+// Safari Balls). Any left over go back at the end; having had them lets Two Island's ball merchant sell them.
 void Hns_RemoveSafariBalls(void)
 {
-    u16 count = CountTotalItemQuantityInBag(ITEM_SAFARI_BALL);
+    u16 count = CountTotalItemQuantityInBag(ITEM_SPORT_BALL);
     if (count > 0)
-        RemoveBagItem(ITEM_SAFARI_BALL, count);
+        RemoveBagItem(ITEM_SPORT_BALL, count);
 }
 
 // The judging scene: VAR_RESULT = local id of the map's object showing the chosen bug,

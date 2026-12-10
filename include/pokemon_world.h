@@ -124,6 +124,8 @@ u32 PW_DexPageCount(u32 mode, u32 caseId);               // FLAG_GET_SEEN / FLAG
 #define PW_BADGES_PER_REGION 8
 bool32 PW_HasBadge(enum Region region, u32 badgeIndex);
 u32 PW_CountBadges(enum Region region);
+void PW_MegaAideOnHeal(bool8 fromBw);       // src/pw_mega_gifts.c
+bool8 PW_MegaAideOnFieldInput(void);
 u32 PW_GetObedienceBadgeCount(void);
 bool32 PW_HasFieldMoveBadge(u32 fieldMove);
 

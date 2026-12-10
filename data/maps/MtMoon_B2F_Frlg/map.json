@@ -244,6 +244,15 @@
       "item": "ITEM_EVIOLITE",
       "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 61)",
       "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 18,
+      "y": 16,
+      "elevation": 0,
+      "item": "ITEM_CLEFABLITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 0)",
+      "pw_megas": true
     }
   ]
 }

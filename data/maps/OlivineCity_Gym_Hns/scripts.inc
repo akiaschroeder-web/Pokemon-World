@@ -223,6 +223,8 @@ OlivineCity_Gym_Hns_Text_GymGuidePreText:
 	.string "compassionate.$"
 
 OlivineCity_Gym_Hns_EventScript_Jasmine::
+	call PW_Megas_EventScript_Gift27   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_OLIVINE_CITY_GYM, OlivineCity_Gym_Hns_EventScript_Jasmine_Defeated

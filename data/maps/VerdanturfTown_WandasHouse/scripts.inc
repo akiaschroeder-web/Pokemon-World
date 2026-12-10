@@ -39,6 +39,8 @@ VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend::
 	end
 
 VerdanturfTown_WandasHouse_EventScript_Wanda::
+	call PW_Megas_EventScript_Gift20   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, VerdanturfTown_WandasHouse_EventScript_WandaDontWorry

@@ -13,6 +13,7 @@ MossdeepCity_StevensHouse_EventScript_HideStevensNote::
 	return
 
 MossdeepCity_StevensHouse_OnTransition:
+	call_if_eq VAR_PW_DELTA_EPISODE, DELTA_DONE, PW_Megas_EventScript_ShowSteven   @ pw_megas
 	call_if_eq VAR_STEVENS_HOUSE_STATE, 2, MossdeepCity_StevensHouse_EventScript_SetStevenPos
 	end
 
@@ -132,6 +133,8 @@ MossdeepCity_StevensHouse_EventScript_RockDisplay::
 	end
 
 MossdeepCity_StevensHouse_EventScript_Steven::
+	call PW_Megas_EventScript_Gift22   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	msgbox MossdeepCity_StevensHouse_Text_UnderwateCavernBetweenMossdeepSootopolis, MSGBOX_NPC
 	end
 

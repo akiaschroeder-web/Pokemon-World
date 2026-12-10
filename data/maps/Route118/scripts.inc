@@ -97,7 +97,9 @@ Route118_EventScript_StevenTrigger::
 	delay 30
 	msgbox Route118_Text_StevenQuestions, MSGBOX_DEFAULT
 	closemessage
-	goto PW_EventScript_Route118LatiArrives   @ Pokémon World: off to Southern Island for the Mega Ring
+	@ Pokémon World: off to Southern Island for the Mega Ring, unless the player already has one (another region's)
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, FALSE, PW_EventScript_Route118LatiArrives
 	call_if_eq VAR_0x8008, 0, Route118_EventScript_StevenExit0
 	call_if_eq VAR_0x8008, 1, Route118_EventScript_StevenExit1
 	call_if_eq VAR_0x8008, 2, Route118_EventScript_StevenExit2

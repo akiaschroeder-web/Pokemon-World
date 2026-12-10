@@ -140,6 +140,8 @@ SnowpointCity_Gym_1F_Text_JuanRematchNeedTwoMons:
 	.string "two, perhaps more, POKéMON, please.$"
 
 SnowpointCity_Gym_1F_EventScript_Leader::
+	call PW_Megas_EventScript_Gift2B   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	goto_if_set FLAG_SN_GAME_CLEAR, SnowpointCity_Gym_1F_EventScript_SNRematch
 	trainerbattle_single TRAINER_SN_CANDICE_1, SnowpointCity_Gym_1F_Text_LeaderIntro, SnowpointCity_Gym_1F_Text_LeaderDefeat, SnowpointCity_Gym_1F_EventScript_LeaderDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_ITEM_TM72_FROM_CANDICE, SnowpointCity_Gym_1F_EventScript_GiveTM

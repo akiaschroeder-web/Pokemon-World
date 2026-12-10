@@ -1778,7 +1778,12 @@
 // PW_HIDDEN_ITEM_ID_BASE; their flags are FLAG_ALOLA_START + 0x20 on (saved with the Alola flags, up to 0x7F)
 #define PW_HIDDEN_ITEM_ID_BASE                  0x1D00
 #define PW_HIDDEN_ITEM_FLAG_BASE                (FLAG_ALOLA_START + 0x20)
-#define HIDDEN_ITEM_FLAG(id)                    ((id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
+// Pokémon World: the Mega Stones and other items placed around the world (tools/pokemon_world/pw_megas.py).
+// 0x00-0x7F: item balls and gifts; 0x80-0xFF: hidden items, ids PW_HIDDEN_ITEM_ID_BASE_2 on.
+#define FLAG_PW_ITEMS_START                     0x3600
+#define FLAG_PW_ITEMS_COUNT                     0x100
+#define PW_HIDDEN_ITEM_ID_BASE_2                0x1C00
+#define HIDDEN_ITEM_FLAG(id)                    ((id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
 #define FLAG_UNOVA_TRAINERS_START               (FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)
 #define UNOVA_TRAINER_FLAGS_COUNT               0x300
 #define FLAG_UNOVA_END                          (FLAG_UNOVA_TRAINERS_START + UNOVA_TRAINER_FLAGS_COUNT - 1)

@@ -123,6 +123,8 @@ MtPyre_Summit_Movement_ArchieFacePlayer2:
 	step_end
 
 MtPyre_Summit_EventScript_OldMan::
+	call PW_Megas_EventScript_Gift23   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_set FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, MtPyre_Summit_EventScript_OldManAfterRayquaza
@@ -152,6 +154,8 @@ MtPyre_Summit_EventScript_OldManNewTale::
 	return
 
 MtPyre_Summit_EventScript_OldLady::
+	call PW_Megas_EventScript_Gift23   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_set FLAG_RETURNED_RED_OR_BLUE_ORB, MtPyre_Summit_EventScript_OldLadyAfterOrbsReturned

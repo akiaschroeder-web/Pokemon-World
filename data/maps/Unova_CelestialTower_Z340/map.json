@@ -124,5 +124,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 21,
+      "y": 22,
+      "elevation": 0,
+      "item": "ITEM_CHANDELURITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 19)",
+      "pw_megas": true
+    }
+  ]
 }

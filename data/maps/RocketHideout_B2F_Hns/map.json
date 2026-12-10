@@ -435,5 +435,15 @@
       "script": "RocketHideout_B2F_Hns_Trigger_Electrode"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "item": "ITEM_HOUNDOOMINITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 6)",
+      "pw_megas": true
+    }
+  ]
 }

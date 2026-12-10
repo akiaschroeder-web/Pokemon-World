@@ -28,7 +28,7 @@ Gate_NationalPark_Hns_EventScript_AttendantStart::
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerGiveParkBalls_Hns, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SAFARI_BALL, 30
+	giveitem ITEM_SPORT_BALL, 20
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules_Hns, MSGBOX_DEFAULT
 	closemessage
@@ -46,7 +46,7 @@ Gate_NationalPark_Hns_EventScript_OnlyOneMon::
 	special SavePlayerParty
 	msgbox Route35NationalParkGate_Text_OfficerGiveParkBalls_Hns, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SAFARI_BALL, 30
+	giveitem ITEM_SPORT_BALL, 20
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules_Hns, MSGBOX_DEFAULT
 	closemessage
@@ -139,7 +139,7 @@ Gate_NationalPark_Hns_EventScript_BAttendantStart::
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerGiveParkBalls_Hns, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SAFARI_BALL, 30
+	giveitem ITEM_SPORT_BALL, 20
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules_Hns, MSGBOX_DEFAULT
 	closemessage
@@ -157,7 +157,7 @@ Gate_NationalPark_Hns_EventScript_OnlyOneMonB::
 	special SavePlayerParty
 	msgbox Route35NationalParkGate_Text_OfficerGiveParkBalls_Hns, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SAFARI_BALL, 30
+	giveitem ITEM_SPORT_BALL, 20
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules_Hns, MSGBOX_DEFAULT
 	closemessage
@@ -217,16 +217,16 @@ Route35NationalParkGate_Text_OfficerGiveParkBalls_Hns:
 	.string "Any EXP your POKéMON gains during\n"
 	.string "the contest will be reverted when\l"
 	.string "you leave.\p"
-	.string "Here are the SAFARI BALLS for the\n"
+	.string "Here are the SPORT BALLS for the\n"
 	.string "Contest.$"
 
 Route35NationalParkGate_Text_ReceivedParkBalls_Hns:
-	.string "{PLAYER} received SAFARI BALLS.$"
+	.string "{PLAYER} received SPORT BALLS.$"
 
 Route35NationalParkGate_Text_OfficerExplainRules_Hns:
 	.string "The person who gets the strongest\n"
 	.string "bug POKéMON is the winner.\p"
-	.string "If you run out of SAFARI BALLS,\n"
+	.string "If you run out of SPORT BALLS,\n"
 	.string "you're done.\p"
 	.string "You can catch up to 5 POKéMON. The\n"
 	.string "last one caught will be the only\l"

@@ -532,6 +532,8 @@ AzaleaTown_Gym_Hns_EventScript_May::
 	end
 
 AzaleaTown_Gym_Hns_EventScript_Bugsy::
+	call PW_Megas_EventScript_Gift29   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_AZALEA_TOWN_GYM, AzaleaTown_Gym_Hns_EventScript_Bugsy_Defeated

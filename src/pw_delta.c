@@ -39,6 +39,7 @@ static const struct DeltaObjects sDeltaObjects[] =
     {MAP_MOSSDEEP_CITY_SPACE_CENTER_2F, FLAG_TEMP_1E, DELTA_SPACE_CENTER_ATTACK, DELTA_SPACE_CENTER_ATTACK, 0},
     {MAP_MOSSDEEP_CITY_SPACE_CENTER_1F, FLAG_TEMP_1F, DELTA_SPACE_CENTER_ATTACK, DELTA_SPACE_CENTER_ATTACK, 0, 1},
     {MAP_METEOR_FALLS_1F_1R,          FLAG_TEMP_1F, DELTA_METEOR_FALLS,        DELTA_METEOR_FALLS,        0},
+    {MAP_METEOR_FALLS_1F_1R,          FLAG_TEMP_1E, DELTA_DONE,                DELTA_DONE,                0},  // the elder, with Salamencite (tools/pokemon_world/pw_megas.py)
     // the grunts (one flag each; their scripts add their bit to VAR_PW_DELTA_STEP when beaten)
     {MAP_RUSTBORO_CITY_DEVON_CORP_1F, FLAG_TEMP_1D, DELTA_DEVON_RAID,          DELTA_DEVON_RAID,          0, 1},
     {MAP_RUSTBORO_CITY_DEVON_CORP_2F, FLAG_TEMP_1D, DELTA_DEVON_RAID,          DELTA_DEVON_RAID,          0, 2},

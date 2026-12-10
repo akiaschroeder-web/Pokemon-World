@@ -182,6 +182,8 @@ CeruleanGym_Text_Note_Hns:
 
 
 CeruleanCity_Gym_Hns_EventScript_Misty::
+	call PW_Megas_EventScript_Gift26   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_CERULEAN_GYM, CeruleanCity_Gym_Hns_EventScript_Misty_Defeated

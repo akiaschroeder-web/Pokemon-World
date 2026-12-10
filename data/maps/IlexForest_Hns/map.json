@@ -585,6 +585,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "IlexForest_Hns_EventScript_Sign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 32,
+      "y": 39,
+      "elevation": 0,
+      "item": "ITEM_HERACRONITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 5)",
+      "pw_megas": true
     }
   ]
 }

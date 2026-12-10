@@ -28,6 +28,8 @@ Route123_BerryMastersHouse_EventScript_ReceivedBerryToday::
 	end
 
 Route123_BerryMastersHouse_EventScript_BerryMastersWife::
+	call PW_Megas_EventScript_Gift24   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	dotimebasedevents

@@ -166,9 +166,7 @@
       "dest_warp_id": "2"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",
@@ -189,6 +187,24 @@
       "flag": "FLAG_HIDDEN_ITEM_POWER_PLANT_THUNDER_STONE",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 36,
+      "y": 34,
+      "elevation": 0,
+      "item": "ITEM_RAICHUNITE_X",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 1)",
+      "pw_megas": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 24,
+      "y": 21,
+      "elevation": 0,
+      "item": "ITEM_RAICHUNITE_Y",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 2)",
+      "pw_megas": true
     }
   ]
 }

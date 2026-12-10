@@ -802,3 +802,8 @@ gSpecials::
 	def_special PW_VisitorStarterSceneReady
 	def_special PW_AfterVisitorStarter
 	def_special PW_CheckMet
+	def_special PW_MegaAideSpawn
+	def_special PW_MegaAideDoor
+	def_special PW_MegaStarterStones
+	def_special PW_CheckBadge
+	def_special PW_PartyHasSpecies

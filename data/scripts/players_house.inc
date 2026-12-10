@@ -297,6 +297,8 @@ PlayersHouse_1F_Movement_MomReturnToSeatFemale:
 	step_end
 
 PlayersHouse_1F_EventScript_Mom::
+	call PW_Megas_EventScript_Gift21   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, PlayersHouse_1F_EventScript_DontPushYourselfTooHard

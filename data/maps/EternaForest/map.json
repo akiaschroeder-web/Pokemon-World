@@ -446,6 +446,15 @@
       "elevation": 3,
       "item": "ITEM_INSECT_PLATE",
       "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_124_GREEN_SHARD"
+    },
+    {
+      "type": "hidden_item",
+      "x": 65,
+      "y": 8,
+      "elevation": 0,
+      "item": "ITEM_LOPUNNITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 11)",
+      "pw_megas": true
     }
   ]
 }

@@ -376,6 +376,15 @@
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_110_GREAT_BALL"
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 59,
+      "elevation": 0,
+      "item": "ITEM_STARAPTITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 14)",
+      "pw_megas": true
     }
   ]
 }

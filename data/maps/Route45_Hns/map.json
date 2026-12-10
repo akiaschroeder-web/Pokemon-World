@@ -393,6 +393,15 @@
       "item": "ITEM_GOLD_BOTTLE_CAP",
       "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 11)",
       "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 89,
+      "elevation": 0,
+      "item": "ITEM_SKARMORITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 8)",
+      "pw_megas": true
     }
   ]
 }

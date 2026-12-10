@@ -89,6 +89,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Unova_DesertResort_EventScript_Sign0"
+    },
+    {
+      "type": "hidden_item",
+      "x": 40,
+      "y": 8,
+      "elevation": 0,
+      "item": "ITEM_SCRAFTINITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 17)",
+      "pw_megas": true
     }
   ]
 }

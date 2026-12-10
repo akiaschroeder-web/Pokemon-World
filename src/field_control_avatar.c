@@ -190,6 +190,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (TryRunOnFrameMapScript() == TRUE)
         return TRUE;
 
+    if (PW_MegaAideOnFieldInput())   // Pokémon World: the Mega Ring aide, after a Pokémon Center heal (src/pw_mega_gifts.c)
+        return TRUE;
+
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
     if (input->tookStep)

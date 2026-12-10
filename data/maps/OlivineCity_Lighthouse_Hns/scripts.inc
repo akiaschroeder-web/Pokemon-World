@@ -243,6 +243,8 @@ OlivineLighthouse_EventScript_JasmineGoGetPotion_Hns::
 
 
 OlivineLighthouse_EventScript_Ampharos_Hns::
+	call PW_Megas_EventScript_Gift28   @ pw_megas
+	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
 	faceplayer
 	goto_if_lt VAR_OLIVINE_CITY_STATE, 5, OlivineLighthouse_EventScript_AmpharosSick_Hns

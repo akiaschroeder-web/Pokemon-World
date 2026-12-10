@@ -289,6 +289,7 @@ IronIsland_B2F_Left_EventScript_SNRiley_GiveEgg:
 	waitfanfare
 	waitmessage
 	setflag FLAG_SN_RECEIVED_RIOLU_EGG
+	call PW_Megas_EventScript_Scene30   @ pw_megas
 	msgbox IronIsland_B2F_Left_EventScript_SNRiley_Places, MSGBOX_DEFAULT
 	msgbox IronIsland_B2F_Left_EventScript_SNRiley_Bye, MSGBOX_DEFAULT
 	closemessage

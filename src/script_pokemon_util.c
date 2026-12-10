@@ -20,6 +20,7 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "pokemon_world.h"
 #include "random.h"
 #include "random_mon_generation.h"
 #include "script.h"
@@ -46,6 +47,7 @@ void HealPlayerParty(void)
     // Recharge Tera Orb, if possible.
     if (!IsTeraOrbCharged() && CheckBagHasItem(ITEM_TERA_ORB, 1))
         FlagSet(B_FLAG_TERA_ORB_CHARGED);
+    PW_MegaAideOnHeal(FALSE);   // Pokémon World: a professor's aide brings the Mega Ring (src/pw_mega_gifts.c)
 }
 
 static void HealPlayerBoxes(void)

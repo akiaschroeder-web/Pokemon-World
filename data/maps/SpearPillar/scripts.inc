@@ -49,6 +49,8 @@ SpearPillar_EventScript_PtNpc4::
 	end
 
 SpearPillar_OnTransitionSN:
+	call PW_Megas_EventScript_SpearVis33   @ pw_megas
+	call PW_Megas_EventScript_SpearVis34   @ pw_megas
 	call SpearPillar_EventScript_SNVis_SP_BARRY
 	call SpearPillar_EventScript_SNVis_SP_GRUNT1
 	call SpearPillar_EventScript_SNVis_SP_GRUNT2

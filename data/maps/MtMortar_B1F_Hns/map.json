@@ -177,5 +177,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 34,
+      "y": 4,
+      "elevation": 0,
+      "item": "ITEM_TYRANITARITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 7)",
+      "pw_megas": true
+    }
+  ]
 }

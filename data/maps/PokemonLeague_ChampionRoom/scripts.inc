@@ -51,6 +51,7 @@ PokemonLeague_ChampionRoom_EventScript_Defeated::
 	setmetatile 6, 2, METATILE_EliteFour_OpenDoorChampion_Opening, FALSE
 	special DrawWholeMapView
 	msgbox PokemonLeague_ChampionRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
+	call PW_Megas_EventScript_Scene31   @ pw_megas
 	closemessage
 	delay 30
 	applymovement LOCALID_POKEMON_LEAGUE_CHAMPION_ROOM_CHAMPIONS_ROOM_WALLACE, PokemonLeague_ChampionRoom_Movement_WallaceExitStart

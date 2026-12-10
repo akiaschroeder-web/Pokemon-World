@@ -1,0 +1,64 @@
+MAWILITE: item ball, VerdanturfTown (7,13)
+AGGRONITE: item ball, RusturfTunnel (3,2)
+MANECTITE: item ball, Route110 (3,40)
+MEDICHAMITE: item ball, MtPyre_Exterior (23,29)
+BANETTITE: item ball, MtPyre_6F (5,8)
+SABLENITE: item ball, SootopolisCity (26,3)
+ABSOLITE: item ball, SafariZone_Northeast (10,6)
+GLALITITE: item ball, ShoalCave_LowTideIceRoom (11,14)
+DRAGONINITE: item ball, SafariZone_North_Frlg (9,5)
+MEWTWONITE X: item ball, CeruleanCave_B1F_Frlg (33,2)
+MEWTWONITE X: item ball, CeruleanCave_B1F_Hns (34,19)
+MEWTWONITE Y: item ball, CeruleanCave_B1F_Frlg (19,20)
+MEWTWONITE Y: item ball, CeruleanCave_B1F_Hns (14,21)
+DARKRANITE: item ball, NewmoonIsland_Forest (4,5)
+HEATRANITE: item ball, StarkMountain_Room3 (7,15)
+GRISEOUS CORE: item ball, TurnbackCave_GiratinaRoom (3,3)
+PIXIE PLATE: item ball, FullmoonIsland_Forest (15,5)
+CLEFABLITE: hidden, MtMoon_B2F_Frlg (18,16)
+RAICHUNITE X: hidden, PowerPlant_Frlg (36,34)
+RAICHUNITE Y: hidden, PowerPlant_Frlg (24,21)
+THICK CLUB: hidden, PokemonTower_5F_Frlg (6,4)
+BERSERK GENE: hidden, CeruleanCave_1F_Frlg (10,9)
+BERSERK GENE: hidden, CeruleanCave_1F_Hns (20,14)
+HERACRONITE: hidden, IlexForest_Hns (32,39)
+HOUNDOOMINITE: hidden, RocketHideout_B2F_Hns (6,2)
+TYRANITARITE: hidden, MtMortar_B1F_Hns (34,4)
+SKARMORITE: hidden, Route45_Hns (19,89)
+GARCHOMPITE: hidden, WaywardCave_B1F (4,9)
+ABOMASITE: hidden, Route216 (41,17)
+LOPUNNITE: hidden, EternaForest (65,8)
+GALLADITE: hidden, MtCoronet_2F (4,34)
+CHIMECHITE: hidden, MtCoronet_4F_Room1 (5,9)
+STARAPTITE: hidden, Route212_North (4,59)
+AUDINITE: hidden, Unova_PinwheelForest_1 (14,42)
+SCOLIPITE: hidden, Unova_PinwheelForest_2 (10,19)
+SCRAFTINITE: hidden, Unova_DesertResort (40,8)
+EELEKTROSSITE: hidden, Unova_ChargestoneCave_Z196 (52,32)
+CHANDELURITE: hidden, Unova_CelestialTower_Z340 (21,22)
+GOLURKITE: hidden, Unova_DragonspiralTower_Z207 (21,10)
+GARDEVOIRITE: gift, VerdanturfTown_WandasHouse_EventScript_Wanda
+LATIASITE, LATIOSITE: gift, PlayersHouse_1F_EventScript_Mom
+METAGROSSITE: gift, MossdeepCity_StevensHouse_EventScript_Steven
+RED ORB, BLUE ORB: gift, MtPyre_Summit_EventScript_OldMan, MtPyre_Summit_EventScript_OldLady
+ENIGMA BERRY: gift, Route123_BerryMastersHouse_EventScript_BerryMastersWife
+VICTREEBELITE: gift, CeladonCity_Gym_EventScript_Erika, CeladonCity_Gym_Hns_EventScript_Erika
+STARMINITE: gift, CeruleanCity_Gym_EventScript_Misty, CeruleanCity_Gym_Hns_EventScript_Misty
+STEELIXITE: gift, OlivineCity_Gym_Hns_EventScript_Jasmine
+AMPHAROSITE: gift, OlivineLighthouse_EventScript_Ampharos_Hns
+SCIZORITE: gift, AzaleaTown_Gym_Hns_EventScript_Bugsy
+LUCARIONITE: gift, VeilstoneCity_Gym_EventScript_Leader
+FROSLASSITE: gift, SnowpointCity_Gym_1F_EventScript_Leader
+EXCADRITE: gift, new
+LUCARIONITE Z: scene gift, data/maps/IronIsland_B2F_Left/scripts.inc
+GARCHOMPITE Z: scene gift, data/maps/PokemonLeague_ChampionRoom/scripts.inc
+Starter stone (Hoenn): Steven, Route 120 with the Devon Scope
+ADAMANT CRYSTAL: Spear Pillar (12,6) once _DIALGA
+LUSTROUS GLOBE: Spear Pillar (16,6) once _PALKIA
+Stone Salesman: Route114 (27,65): SCEPTILITE, BLAZIKENITE, SWAMPERTITE
+Stone Salesman: CeladonCity_DepartmentStore_4F_Frlg (10,10): VENUSAURITE, CHARIZARDITE X, CHARIZARDITE Y, BLASTOISINITE, BEEDRILLITE, PIDGEOTITE, ALAKAZITE, SLOWBRONITE, GENGARITE, KANGASKHANITE, PINSIRITE, GYARADOSITE, AERODACTYLITE
+Stone Salesman: CeladonCity_DepartmentStore_4F_Hns (6,11): VENUSAURITE, CHARIZARDITE X, CHARIZARDITE Y, BLASTOISINITE, BEEDRILLITE, PIDGEOTITE, ALAKAZITE, SLOWBRONITE, GENGARITE, KANGASKHANITE, PINSIRITE, GYARADOSITE, AERODACTYLITE
+Stone Salesman: GoldenrodCity_DepartmentStore_4F_Hns (10,5): MEGANIUMITE, FERALIGITE
+Altarianite: collector, LilycoveCity_House2 (2,2), shown an Altaria
+Salamencite: Meteor Falls elder, MeteorFalls_1F_1R (16,20), after the Delta Episode
+Excadrite: Driftveil Gym worker, Unova_DriftveilCity_Z97 (16,21), after the Quake Badge

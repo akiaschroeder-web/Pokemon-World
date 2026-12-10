@@ -87,6 +87,15 @@
       "elevation": 3,
       "item": "ITEM_DUSK_STONE",
       "flag": "FLAG_HIDDEN_ITEM_WAYWARDCAVE_B1F_DUSK_STONE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "item": "ITEM_GARCHOMPITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 9)",
+      "pw_megas": true
     }
   ]
 }

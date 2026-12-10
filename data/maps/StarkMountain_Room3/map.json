@@ -152,6 +152,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "StarkMountain_Room3_EventScript_SNCharon",
       "flag": "FLAG_SN_HIDE_STARK_R3_HIDDEN"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 7,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Megas_EventScript_Ball0C",
+      "flag": "(FLAG_PW_ITEMS_START + 0x0C)",
+      "pw_megas": true
     }
   ],
   "warp_events": [
