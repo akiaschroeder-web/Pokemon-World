@@ -2892,6 +2892,13 @@ void Web_DebugTextPrinters(void)
                   n, p->printerTemplate.type, p->printerTemplate.windowId, p->active, p->isInUse, p->state,
                   p->delayCounter, p->textSpeed, p->printerTemplate.currentChar ? p->printerTemplate.currentChar[0] : 0xFFFF,
                   (u32)(uintptr_t)p->nextPrinter);
+        if (p->printerTemplate.currentChar)
+        {
+            extern u8 gDisplayedStringBattle[];
+            const u8 *c = p->printerTemplate.currentChar;
+            printf("[printer]   at %d from gDisplayedStringBattle; next bytes %02x %02x %02x %02x %02x %02x %02x %02x\n",
+                   (int)(c - gDisplayedStringBattle), c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
+        }
         p = p->nextPrinter;
         n++;
     }
