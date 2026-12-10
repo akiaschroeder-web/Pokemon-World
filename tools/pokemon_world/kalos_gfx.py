@@ -580,6 +580,131 @@ def make_korrina():
     return gym, modern
 
 
+# ---------------------------------------------------------------- Elite Four from front poses
+
+# Malva, Siebold, Wikstrom and Drasna exist only as one front-facing pose each, in the Pokémon
+# World Summit sheet (row 4; by Horo). Their full sets: facing down, their own pose (the walking
+# frames take the base's moving legs); facing up, the back of their own head (their hair with the
+# face filled in) on the base body; facing left, the base head with its hair and skin in their
+# colours. The bodies are the base's, recoloured into their outfit.
+
+PWS = 'pws_public_sprites.png'
+ELITE4 = {
+    # name: (x in the sheet, base, first body row of the pose, hair light/mid/dark, face colours)
+    'malva':    (0, 'cooltrainer_f', 14, [(247, 163, 204), (228, 111, 166), (166, 73, 127)],
+                 {(248, 216, 184), (216, 152, 112), (120, 64, 64), (230, 78, 64), (255, 133, 80)}),
+    'siebold':  (32, 'cooltrainer_m', 12, [(245, 236, 176), (245, 236, 176), (205, 166, 131)],   # mostly pale blond
+                 {(248, 216, 184), (216, 152, 112), (120, 64, 64)}),
+    'wikstrom': (64, 'cooltrainer_m', 12, [(87, 83, 82), (66, 64, 63), (46, 41, 40)],
+                 {(248, 216, 184), (216, 152, 112), (120, 64, 64), (240, 198, 84), (204, 145, 61)}),
+    'drasna':   (96, 'cooltrainer_f', 13, [(132, 133, 140), (107, 108, 115), (62, 62, 74)],
+                 {(248, 216, 184), (216, 152, 112), (120, 64, 64), (72, 48, 48)}),
+}
+PWS_ROW_Y = 96
+BASE_HAIR_RAMP = [(164, 139, 238), (106, 82, 189), (65, 57, 98)]        # cooltrainers' L/M/D
+PWS_SKIN = [(248, 216, 184), (248, 216, 184), (216, 152, 112), (120, 64, 64), (72, 48, 48)]
+LEGS_FROM = 25                     # rows from here down move with the base's walking legs
+
+
+def pws_pose(name):
+    """(their front pose as a 16x32 frame, feet on row 30; its first body row)."""
+    x = ELITE4[name][0]
+    cell = src(PWS).crop((x, PWS_ROW_Y, x + 16, PWS_ROW_Y + 30))   # (the next row starts at +31)
+    b = cell.getbbox()
+    fr = Image.new('RGBA', (16, 32), T)
+    off = nd.FEET + 1 - b[3]
+    fr.alpha_composite(cell, (0, off))
+    return solid(fr), ELITE4[name][2] + off
+
+
+def body_map_down(base_down, pose, pose_neck):
+    """Base body colour -> theirs, the base's down-facing body stretched over their pose's body."""
+    co = defaultdict(Counter)
+    ab, bb = base_down.getbbox(), pose.getbbox()
+    pa, pb = base_down.load(), pose.load()
+    for y in range(NECK, ab[3]):
+        Y = pose_neck + int((y - NECK + 0.5) * (bb[3] - pose_neck) / (ab[3] - NECK))
+        for x in range(ab[0], ab[2]):
+            p = pa[x, y]
+            if not nd.opaque(p):
+                continue
+            X = bb[0] + int((x - ab[0] + 0.5) * (bb[2] - bb[0]) / (ab[2] - ab[0]))
+            q = pb[min(X, 15), min(Y, 31)]
+            if nd.opaque(q):
+                co[p[:3]][q[:3]] += 1
+    out = {}
+    for c, cnt in co.items():
+        dark = lambda k: sum(k) < 90
+        pick = [k for k, n in cnt.most_common() if not dark(k)] if not dark(c) else []
+        out[c] = pick[0] if pick else cnt.most_common(1)[0][0]
+    return out
+
+
+def back_of_head(name, pose, neck):
+    """Their head from behind: the front pose's head with the face filled in with hair."""
+    hair, face = ELITE4[name][3], ELITE4[name][4]
+    px = pose.load()
+    head = {(x, y): px[x, y][:3] for y in range(neck) for x in range(16) if nd.opaque(px[x, y])}
+    out = {}
+    for (x, y), c in head.items():
+        inside = all((x + a, y + b) in head for a, b in ((1, 0), (-1, 0), (0, -1)))
+        if c in face or (c == (0, 0, 0) and inside):
+            c = hair[1]                                  # the face (and eyes) become hair
+        out[(x, y)] = c
+    return out
+
+
+def make_elite4(name):
+    x, base, _, hair, face = ELITE4[name]
+    walk = nd.frames(nd.load_idx(os.path.join(nd.PEOPLE, base + '.png')), 16)[:9]
+    pose, neck = pws_pose(name)
+    body = body_map_down(walk[0], pose, neck)
+    skin = dict(zip(SKIN, PWS_SKIN))
+    for c in SKIN:
+        body[c] = skin[c]
+    hair_map = dict(zip(BASE_HAIR_RAMP, hair))
+    hair_map[(172, 65, 57)] = hair[2]                    # the cooltrainer_f hair tie
+    back = back_of_head(name, pose, neck)
+    out = []
+    for i, fr in enumerate(walk):
+        d = FACING[i]
+        dx, dy = (0, 0) if i < 3 else head_offset(fr, walk[STAND[d]])
+        im = Image.new('RGBA', (16, 32), T)
+        s, o = fr.load(), im.load()
+        if d == 'down':
+            # their own pose, bobbing with the base; legs from the base's step
+            pp = pose.load()
+            for y in range(32):
+                for xx in range(16):
+                    if y + dy < LEGS_FROM and 0 <= y + dy < 32 and nd.opaque(pp[xx, y]):
+                        o[xx, y + dy] = pp[xx, y][:3] + (255,)
+            for y in range(LEGS_FROM, 32):
+                for xx in range(16):
+                    if nd.opaque(s[xx, y]):
+                        o[xx, y] = body.get(s[xx, y][:3], s[xx, y][:3]) + (255,)
+        else:
+            for y in range(32):
+                for xx in range(16):
+                    p = s[xx, y]
+                    if not nd.opaque(p):
+                        continue
+                    c = p[:3]
+                    if y < NECK + dy:
+                        if d == 'up':
+                            continue                     # replaced by the back of their head
+                        c = hair_map.get(c, skin.get(c, c))
+                    else:
+                        c = body.get(c, c)
+                    o[xx, y] = c + (255,)
+            if d == 'up':
+                oy = NECK + dy - neck                        # their neck on the base's
+                for (xx, y), c in back.items():
+                    if 0 <= y + oy < 32:
+                        o[xx, y + oy] = c + (255,)
+        out.append(im)
+    return save_walk(name, out)
+
+
 # ---------------------------------------------------------------- preview
 
 def preview(path, fronts, ows):
@@ -611,6 +736,8 @@ def main():
         print(n, 'overworld done')
     for n in GEN3_OVERWORLDS:
         ows[n] = save_walk(n, gen3_walk(n + '_overworld.png'))
+    for n in ELITE4:
+        ows[n] = make_elite4(n)
     gym, modern = make_korrina()
     ows['korrina_gym'] = gym
     if modern is not None:
