@@ -588,6 +588,9 @@ emit(f"""
 	msgbox PW_Text_AlolaReveal_4, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaReveal_5, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaReveal_6, MSGBOX_DEFAULT
+	@ the Aether Foundation's Beast Balls, for the creatures beyond the wormholes
+	msgbox {P}Text_BeastBalls, MSGBOX_DEFAULT
+	giveitem ITEM_BEAST_BALL, 10
 	closemessage
 	setflag FLAG_PW_ALOLA_REVEAL
 	fadescreen FADE_TO_BLACK
@@ -601,6 +604,13 @@ emit(f"""
 	fadescreen FADE_FROM_BLACK
 	releaseall
 	end
+
+{P}Text_BeastBalls:
+	.string "LUSAMINE: One more thing. Ordinary\\n"
+	.string "Poké Balls struggle with Ultra Beasts.\\p"
+	.string "These are BEAST BALLS, made by the\\n"
+	.string "Aether Foundation for exactly them.\\l"
+	.string "Take ten.$"
 
 {P}Movement_HauRunsUp2:
 	walk_fast_up

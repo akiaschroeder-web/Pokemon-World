@@ -30,6 +30,7 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_world.h"
+#include "pw_extra_save.h"
 #include "random.h"
 #include "rtc.h"
 #include "script.h"
@@ -709,4 +710,25 @@ u16 PW_AlolaSendPartyMonToPC(void)
     CompactPartySlots();
     CalculatePlayerPartyCount();
     return MON_GIVEN_TO_PC;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Two Island's ball merchant (data/maps/TwoIsland_Frlg/scripts.inc): every kind of Poké Ball the player has had
+// (gPwExtraSave.ballsSeen, kept by AddBagItem, or in the bag now), but the Master Ball. special + waitstate.
+#include "shop.h"
+static EWRAM_DATA u16 sBallMerchantItems[ITEM_CHERISH_BALL + 2] = {0};
+void PW_BallMerchantShop(void)
+{
+    u32 n = 0;
+    u16 ball;
+
+    for (ball = ITEM_POKE_BALL; ball <= ITEM_CHERISH_BALL; ball++)
+    {
+        if (ball == ITEM_MASTER_BALL)
+            continue;
+        if ((gPwExtraSave.ballsSeen[ball / 8] & (1 << (ball % 8))) || CheckBagHasItem(ball, 1) || ball == ITEM_POKE_BALL)
+            sBallMerchantItems[n++] = ball;
+    }
+    sBallMerchantItems[n] = ITEM_NONE;
+    CreatePokemartMenu(sBallMerchantItems);
 }

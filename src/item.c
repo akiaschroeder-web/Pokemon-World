@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item.h"
+#include "pw_extra_save.h"
 #include "berry.h"
 #include "pokeball.h"
 #include "string_util.h"
@@ -358,6 +359,9 @@ bool32 AddBagItem(enum Item itemId, u16 count)
     itemId = SanitizeBagItemId(itemId);
     if (itemId == ITEM_NONE)
         return FALSE;
+    // Pokémon World: remember each kind of Poké Ball the player has had (Two Island's ball merchant)
+    if (itemId <= ITEM_CHERISH_BALL)
+        gPwExtraSave.ballsSeen[itemId / 8] |= 1 << (itemId % 8);
 
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)

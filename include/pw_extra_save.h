@@ -16,7 +16,8 @@ struct PwExtraSave
     u8 sinnohFlags[FLAG_SINNOH_COUNT / 8];
     u8 conversions;                      // the one-time save conversions done (PW_EXTRA_CONVERTED_*)
     u8 alolaFlags[FLAG_ALOLA_COUNT / 8]; // the Alola story's flags (FLAG_ALOLA_START on)
-    u8 reserved[1023 - FLAG_ALOLA_COUNT / 8];   // room for more (each region's met flags, ...)
+    u8 ballsSeen[4];                     // each kind of Poké Ball the player has had (bit = item id), for Two Island's ball merchant
+    u8 reserved[1019 - FLAG_ALOLA_COUNT / 8];   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;

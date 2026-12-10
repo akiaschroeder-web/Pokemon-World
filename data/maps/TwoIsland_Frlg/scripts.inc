@@ -60,6 +60,9 @@ TwoIsland_EventScript_SetShopExpanded3::
 TwoIsland_EventScript_Clerk::
 	lock
 	faceplayer
+	@ Pokémon World: the shop is a Poké Ball merchant now, with every kind of ball the player has had (but the
+	@ Master Ball): src/pw_alola.c PW_BallMerchantShop
+	goto TwoIsland_EventScript_BallMerchant
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND, 4, TwoIsland_EventScript_ClerkShopExpanded3
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND, 3, TwoIsland_EventScript_ClerkShopExpanded2
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND, 2, TwoIsland_EventScript_ClerkShopExpanded1
@@ -301,3 +304,33 @@ TwoIsland_Text_HaveYouTriedJumpingGame::
 	.string "Did you know that?\n"
 	.string "Boing!$"
 
+
+TwoIsland_EventScript_BallMerchant::
+	goto_if_set FLAG_TWO_ISLAND_SHOP_INTRODUCED, TwoIsland_EventScript_BallMerchantShop
+	setflag FLAG_TWO_ISLAND_SHOP_INTRODUCED
+	msgbox TwoIsland_Text_BallMerchantIntro, MSGBOX_DEFAULT
+TwoIsland_EventScript_BallMerchantShop::
+	message TwoIsland_Text_BallMerchantWelcome
+	waitmessage
+	special PW_BallMerchantShop
+	waitstate
+	msgbox gText_PleaseComeAgain
+	release
+	end
+
+TwoIsland_Text_BallMerchantIntro::
+	.string "Oh! Hello, hello! Welcome!\p"
+	.string "We used to not have much at all…\n"
+	.string "But look at it now! Poké Balls!\l"
+	.string "Every kind you could want!\p"
+	.string "Trainers come through here from\n"
+	.string "every region, so I stock whatever\l"
+	.string "they've been using!\p"
+	.string "Any ball you've ever had in your\n"
+	.string "BAG, I'll have it for you.\p"
+	.string "…Well. Not the MASTER BALL.\n"
+	.string "Nobody has those to spare!$"
+
+TwoIsland_Text_BallMerchantWelcome::
+	.string "Welcome! Poké Balls of every kind!\n"
+	.string "What'll it be?$"
