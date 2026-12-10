@@ -646,232 +646,49 @@ def body_map_down(base_down, pose, pose_neck):
     return out
 
 
-# Hand-drawn back ('up') and side ('left') standing views for the Kalos Elite Four, in Gen 3
-# proportions (16 wide, feet on row 30), from their front poses in the Pokémon World Summit sheet.
-# Rows start at E4_ART_TOP. Keys: '.' clear, K outline, s/S/k skin light/mid/dark, the rest per
-# character (E4_KEYS). The walking frames move these with the base's step (see make_elite4).
+# Their back and side views are the cooltrainer's (so the Gen 3 shapes and walk animation stay),
+# recoloured part by part into their outfit (E4_BODY: the base colour -> theirs) and hair and skin,
+# then edited where they differ (E4_EDITS: hair shape, glasses, circlet, armour, ribbons...).
+# Facing down they are their own front pose, its feet stepping with the base.
 
-E4_ART_TOP = 10
-E4_SKIN = {'K': (0, 0, 0), 's': (248, 216, 184), 'S': (216, 152, 112), 'k': (120, 64, 64)}
-E4_KEYS = {
-    'malva':    {'P': (247, 163, 204), 'p': (228, 111, 166), 'q': (166, 73, 127), 'r': (120, 64, 64),
-                 'g': (66, 64, 63), 'G': (87, 83, 82), 'R': (230, 78, 64), 'o': (255, 133, 80)},
-    'siebold':  {'H': (245, 236, 176), 'h': (205, 166, 131), 'j': (120, 89, 61), 'd': (72, 48, 48),
-                 'W': (255, 255, 255), 'w': (192, 200, 216), 'g': (136, 144, 144), 'B': (72, 94, 148),
-                 'b': (162, 197, 242)},
-    'wikstrom': {'h': (87, 83, 82), 'm': (66, 64, 63), 'n': (46, 41, 40), 'Y': (240, 198, 84),
-                 'y': (204, 145, 61), 'A': (213, 215, 219), 'a': (147, 141, 138), 'W': (252, 252, 252)},
-    'drasna':   {'L': (132, 133, 140), 'l': (107, 108, 115), 'm': (84, 85, 89), 'n': (62, 62, 74),
-                 'W': (252, 252, 252), 'D': (110, 76, 80), 'd': (72, 48, 48), 'w': (192, 200, 216)},
-}
-
-E4_ART = {
-    'malva': {
-        'up': [
-            ".....rrrrrr.....",
-            "...rrpPPPPprr...",
-            "..rpPPpPPpPPpr..",
-            ".rpPPpppppPPppr.",
-            ".rpPpppPPpppPpr.",
-            "rppppPpppPpppppr",
-            "rqppppppppppppqr",
-            "rqpppqppppqpppqr",
-            ".rqppqppppqppqr.",
-            ".rqqpqqppqqpqqr.",
-            ".KrqqrqqqqrqqrK.",
-            "KsSKrrKggKrrKSsK",
-            "KsSKgGgggggGKSsK",
-            ".KKgGgggggggGKK.",
-            "..KgggGGGGgggK..",
-            "..KRRRRRRRRRRK..",
-            "...KRRRRRRRRK...",
-            "....KsSKKSsK....",
-            "....KsK..KsK....",
-            "....KRK..KRK....",
-            "....KKK..KKK....",
-        ],
-        'left': [
-            "......rrrrr.....",
-            "....rrpPPPprr...",
-            "...rpPPPPpPPpr..",
-            "..rpPPpppPPPppr.",
-            "..rpPppppppPppr.",
-            ".rppppPpppppppqr",
-            ".rpqsssqppppppqr",
-            ".rqsoosKspppqqr.",
-            "..KoKossspqqqr..",
-            "..KssssSsqqqr...",
-            "...KSSSKkrqr....",
-            "....KkKgGrr.....",
-            "...KgSsggGK.....",
-            "...KgSsgGgK.....",
-            "...KggKgggK.....",
-            "....KRRRRRK.....",
-            "....KRRRRK......",
-            ".....KsSK.......",
-            ".....KsSK.......",
-            ".....KRRK.......",
-            "......KK........",
-        ],
-    },
-    'siebold': {
-        'up': [
-            "......dddd......",
-            "....ddHHHHdd....",
-            "...dHHHHHHHHd...",
-            "..dHHHhHHHHHHd..",
-            "..dHhHHHhHHHhd..",
-            ".dhHhhHHhhHHhhd.",
-            ".dhhhhhhhhhhhhd.",
-            ".djhhjhhhhjhhjd.",
-            "..djjhhjjhhjjd..",
-            "..KdjjjjjjjjdK..",
-            "..KSKwwwwwwKSK..",
-            ".KsSKWWWWWWKSsK.",
-            ".KsKWWwWWwWWKsK.",
-            ".KKWWWwWWwWWWKK.",
-            "..KwWWWWWWWWwK..",
-            "..KgwWWWWWWwgK..",
-            "...KBBBBBBBBK...",
-            "...KBBBKKBBBK...",
-            "...KbBK..KBbK...",
-            "...KggK..KggK...",
-            "....KK....KK....",
-        ],
-        'left': [
-            ".......dddd.....",
-            ".....ddHHHHdd...",
-            "....dHHHHHHHHd..",
-            "...dHHHhHHHHhd..",
-            "..dHHhHHHHhHhjd.",
-            "..dhHHhhHhhhhjd.",
-            "..dhhhshhhhhjjd.",
-            "..KsssshhhhjjdK.",
-            "..KsKsssShjjdK..",
-            "..KssssSSkjdK...",
-            "...KSSSKkddK....",
-            "....KkKwwWK.....",
-            "...KWSsWWwK.....",
-            "...KWSsWwWK.....",
-            "...KWWKBWwK.....",
-            "....KgwWWgK.....",
-            "....KBBBBK......",
-            ".....KBbK.......",
-            ".....KbBK.......",
-            ".....KggK.......",
-            "......KK........",
-        ],
-    },
-    'wikstrom': {
-        'up': [
-            "......KKKK......",
-            ".K..KKhhhhKK..K.",
-            "KhKKhhhhhhhhKKhK",
-            "KhhhhhhmhhhhhhhK",
-            ".KhhhmhhhhmhhhK.",
-            "KhmhhhhhhhhhhmhK",
-            ".KhmmhhhhhhmmhK.",
-            ".KmhmmhhhhmmhmK.",
-            "..KmmmmmmmmmmK..",
-            "..KYYYYYYYYYYK..",
-            ".aAKmmnnnnmmKAa.",
-            "aAAKAAaaaaAAKAAa",
-            "KaAAKAAAAAAKAAaK",
-            "KyaAKaAAAAaKAayK",
-            ".KyKAAAAAAAAKyK.",
-            "..KaAAyYYyAAaK..",
-            "...KaAAAAAAaK...",
-            "...KAAaKKaAAK...",
-            "...KaaK..KaaK...",
-            "...KKKK..KKKK...",
-            "................",
-        ],
-        'left': [
-            ".......KKKK.....",
-            ".....KKhhhhKK.K.",
-            "....KhhhhhhhhKhK",
-            "...KhhhmhhhhhhhK",
-            "..KYYhhhhhmhhhK.",
-            "..KsYYYhhhhhmhhK",
-            "..KssssYmhhhmhK.",
-            "..KsKsssmhhmmK..",
-            "..KsssSSmmmmK...",
-            "...KkSSKnmmK....",
-            "...KAAKkAAaK....",
-            "..KaAAAAAAAaK...",
-            "..KyaAAsAAaayK..",
-            "...KyKSsAaAyK...",
-            "....KAAAAAAK....",
-            "....KAyYyAaK....",
-            ".....KAAAAK.....",
-            ".....KaAaK......",
-            ".....KaAK.......",
-            ".....KKKK.......",
-            "................",
-        ],
-    },
-    'drasna': {
-        'up': [
-            "......nnnn......",
-            "....nnllllnn....",
-            "...nLlllllllLn..",
-            "..nLllllLllllLn.",
-            "..nlLlllllllLln.",
-            "..WWlllLLlllWW..",
-            ".KWWmlllllllWWK.",
-            ".nmmllmllmllmmn.",
-            ".nmmmmmmmmmmmmn.",
-            "..nmmmmmmmmmmn..",
-            "..KnnmmmmmmnnK..",
-            ".KsKDDnnnnDDKsK.",
-            ".KsKDDDDDDDDKsK.",
-            "..KDDdDDDDdDDK..",
-            "..KDDDDDDDDDDK..",
-            "..KdDDDDDDDDdK..",
-            "...KdDDDDDDdK...",
-            "...KdDddddDdK...",
-            "....KdK..KdK....",
-            "....KwK..KwK....",
-            "....KKK..KKK....",
-        ],
-        'left': [
-            ".......nnnn.....",
-            ".....nnllllnn...",
-            "....nLlllllllLn.",
-            "...nLllllLllllLn",
-            "..nlLllllllllLln",
-            "..nsllllLLllWWn.",
-            "..KsssslllllWWK.",
-            "..KsKssmlllmmmn.",
-            "..KssssSmmmmmn..",
-            "...KSSSKmmmmn...",
-            "....KkKDDnnK....",
-            "...KDSsDDDDK....",
-            "...KDSsDdDDK....",
-            "...KDDKDDDDK....",
-            "...KdDDDDDdK....",
-            "...KdDDDDDdK....",
-            "....KdDDDdK.....",
-            "....KddddK......",
-            ".....KdK........",
-            ".....KwK........",
-            ".....KKK........",
-        ],
-    },
+BASE_HAIR_RAMP = [(164, 139, 238), (106, 82, 189), (65, 57, 98)]        # cooltrainers' L/M/D
+TIE = (172, 65, 57)                                                      # (also the jacket's red)
+PWS_SKIN = {(255, 213, 180): (248, 216, 184), (246, 189, 148): (248, 216, 184),
+            (222, 148, 115): (216, 152, 112), (123, 65, 65): (120, 64, 64), (74, 49, 49): (72, 48, 48)}
+# cooltrainer body colours: (238, 115, 65) jacket, (172, 65, 57) jacket shade, (65, 57, 98) and
+# (106, 82, 189) trousers, (164, 139, 238) trouser light
+E4_BODY = {
+    'malva':    {(238, 115, 65): (87, 83, 82), (172, 65, 57): (66, 64, 63), (106, 82, 189): (230, 78, 64),
+                 (65, 57, 98): (166, 50, 44), (164, 139, 238): (230, 78, 64)},
+    'siebold':  {(238, 115, 65): (255, 255, 255), (172, 65, 57): (192, 200, 216), (106, 82, 189): (192, 200, 216),
+                 (65, 57, 98): (136, 144, 144), (164, 139, 238): (255, 255, 255)},
+    'wikstrom': {(238, 115, 65): (213, 215, 219), (172, 65, 57): (147, 141, 138), (106, 82, 189): (147, 141, 138),
+                 (65, 57, 98): (87, 83, 82), (164, 139, 238): (213, 215, 219)},
+    'drasna':   {(238, 115, 65): (110, 76, 80), (172, 65, 57): (72, 48, 48), (106, 82, 189): (110, 76, 80),
+                 (65, 57, 98): (72, 48, 48), (164, 139, 238): (192, 200, 216)},
 }
 
 
-def art_frame(name, d):
-    """A hand-drawn standing view as a 16x32 frame."""
-    keys = dict(E4_SKIN, **E4_KEYS[name])
-    im = Image.new('RGBA', (16, 32), T)
-    px = im.load()
-    for r, row in enumerate(E4_ART[name][d]):
-        assert len(row) == 16, (name, d, r)
-        for x, ch in enumerate(row):
-            if ch != '.':
-                px[x, E4_ART_TOP + r] = keys[ch] + (255,)
-    return im
+def generic_view(name, frame, dy=0):
+    """A base frame in their colours: head rows hair/skin, body rows outfit."""
+    hair = ELITE4[name][3]
+    hair_map = dict(zip(BASE_HAIR_RAMP, hair))
+    out = Image.new('RGBA', (16, 32), T)
+    s, o = frame.load(), out.load()
+    for y in range(32):
+        for x in range(16):
+            p = s[x, y]
+            if not nd.opaque(p):
+                continue
+            c = p[:3]
+            if c in PWS_SKIN:
+                c = PWS_SKIN[c]
+            elif y < NECK + dy:
+                c = hair[2] if c == TIE else hair_map.get(c, c)
+            else:
+                c = E4_BODY[name].get(c, c)
+            o[x, y] = c + (255,)
+    return out
 
 
 def step_frame(stand, base_stand, base_step, dy, fallback):
@@ -903,16 +720,112 @@ def make_elite4(name):
     walk = nd.frames(nd.load_idx(os.path.join(nd.PEOPLE, base + '.png')), 16)[:9]
     pose, neck = pws_pose(name)
     body = body_map_down(walk[0], pose, neck)
-    stand = {'down': pose, 'up': art_frame(name, 'up'), 'left': art_frame(name, 'left')}
     out = []
     for i, fr in enumerate(walk):
         d = FACING[i]
-        if i < 3:
-            out.append(stand[d])
-            continue
-        dx, dy = head_offset(fr, walk[STAND[d]])
-        out.append(step_frame(stand[d], walk[STAND[d]], fr, dy, body))
+        dx, dy = (0, 0) if i < 3 else head_offset(fr, walk[STAND[d]])
+        if d == 'down':
+            out.append(pose if i == 0 else step_frame(pose, walk[0], fr, dy, body))
+        else:
+            out.append(edit(name, d, generic_view(name, fr, dy), dx, dy))
     return save_walk(name, out)
+
+
+def edit(name, d, im, dx, dy):
+    """Their edits (E4_EDITS) on a view, moved with the head's bob."""
+    keys = dict(E4_SKIN, **E4_KEYS[name])
+    px = im.load()
+    for y0, rows in E4_EDITS.get(name, {}).get(d, []):
+        for r, row in enumerate(rows):
+            assert len(row) == 16, (name, d, y0 + r)
+            for x, ch in enumerate(row):
+                X, Y = x + dx, y0 + r + dy
+                if ch == ' ' or not (0 <= X < 16 and 0 <= Y < 32):
+                    continue
+                px[X, Y] = T if ch == '.' else keys[ch] + (255,)
+    return im
+
+
+# edit pixels: ' ' keep, '.' clear, K outline, s/S/k skin, the rest per character
+E4_SKIN = {'K': (0, 0, 0), 's': (248, 216, 184), 'S': (216, 152, 112), 'k': (120, 64, 64)}
+E4_KEYS = {
+    'malva':    {'P': (247, 163, 204), 'p': (228, 111, 166), 'q': (166, 73, 127), 'r': (120, 64, 64),
+                 'g': (66, 64, 63), 'G': (87, 83, 82), 'R': (230, 78, 64), 'o': (255, 133, 80)},
+    'siebold':  {'H': (245, 236, 176), 'h': (205, 166, 131), 'j': (120, 89, 61), 'd': (72, 48, 48),
+                 'W': (255, 255, 255), 'w': (192, 200, 216), 'g': (136, 144, 144), 'B': (72, 94, 148),
+                 'b': (162, 197, 242)},
+    'wikstrom': {'h': (87, 83, 82), 'm': (66, 64, 63), 'n': (46, 41, 40), 'Y': (240, 198, 84),
+                 'y': (204, 145, 61), 'A': (213, 215, 219), 'a': (147, 141, 138), 'W': (252, 252, 252)},
+    'drasna':   {'L': (132, 133, 140), 'l': (107, 108, 115), 'm': (84, 85, 89), 'n': (62, 62, 74),
+                 'W': (252, 252, 252), 'D': (110, 76, 80), 'd': (72, 48, 48), 'w': (192, 200, 216)},
+}
+
+E4_EDITS = {
+    'malva': {           # fuller, rounder hair instead of the bun; her glasses from the side
+        'up': [(11, [
+            "....KKqqqqKK....",
+            "...KqpPPPPpqK...",
+            "..KqpPPppPPpqK..",
+            "..qpPPpppPPPpq..",
+            ".KpPPppppPPppqK.",
+            ".qpPpppqpPppppq.",
+            ".qppppqppppqppq.",
+            "KqpqppqpppqppqpK",
+            "KqpqpqqppqqpqpqK",
+            "   qqpqKKqpqq   ",
+            "  KqqqqppqqqqK  ",
+            "   KqqqqqqqqK   ",
+        ])],
+        'left': [(11, [
+            "......KKqqKK....",
+            "....KqpPPPPpqK..",
+            "...KpPPpppPPpqK.",
+            "..KpPPpppppPPpqK",
+            "..qpPppppppppppq",
+            ".KpPpppqpppqpppq",
+            ".KqpppqppppqppqK",
+            ".KqqsqqpppqpqpqK",
+            "  rsooqpppqpqqK.",
+            "  rsKosqqpqqqK..",
+        ])],
+    },
+    'siebold': {},
+    'wikstrom': {        # spikes at the sides of his hair, the gold band of his circlet, armour trim
+        'up': [(12, [
+            " K            K ",
+            "KhK          KhK",
+            " Km          mK ",
+            "                ",
+            "                ",
+            "  KYYYYYYYYYYK  ",
+        ]), (26, [
+            "      YyyY      ",
+        ])],
+        'left': [(13, [
+            "              K ",
+            "             KhK",
+            "              K ",
+            "                ",
+            "  YYY           ",
+            "  KyY           ",
+        ])],
+    },
+    'drasna': {          # her white ribbons; the dress down to her ankles
+        'up': [(16, [
+            "  WW        WW  ",
+            "  WW        WW  ",
+        ]), (27, [
+            "   KdDDDDDDdK   ",
+            "    KdDDDDdK    ",
+        ])],
+        'left': [(16, [
+            "            WW  ",
+            "            WW  ",
+        ]), (27, [
+            "     KdDDdK     ",
+        ])],
+    },
+}
 
 
 # ---------------------------------------------------------------- preview
