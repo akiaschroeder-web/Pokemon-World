@@ -21,6 +21,9 @@ editing its output.
 | `pws_public_sprites.png` | Pokémon World Summit Overworlds (`PublicSprites.png`, from https://eeveeexpo.com/resources/996/): one front-facing FRLG-style pose per character; row 4 is the Kalos Elite Four (Malva, Siebold, Wikstrom, Drasna) |
 | `tebited15_kalos_leaders.png` | tebited15's "Kalos Gym Leaders Battle Sprites" (https://www.deviantart.com/tebited15/art/Kalos-Gym-Leaders-Battle-Sprites-414237427), Black/White style, 1x on orange: Viola, Grant, Korrina, Ramos, Clemont and Bonnie, Valerie, Olympia, Wulfric |
 | `gnomowladny_malva.png`, `gnomowladny_siebold.png`, `gnomowladny_wikstrom.png` | Gnomowladny's "Malva Sprite", "Siebold Sprite" and "Wikstrom Sprite" (https://www.deviantart.com/gnomowladny), battle sprites on 100x100 transparent canvases |
+| `emma_mable_fronts.jpg` | Emma (left) and Mable (right) battle sprites, about 4x, JPEG with a white outline |
+| `emma_back.png` | Emma's back sprite: 5 throw frames on 2172x724 (frame 2's ball is moved to her near hand in conversion, as with Harmony and Calem) |
+| `mable_overworld_gen5.png` | Mable's Gen 5 style overworld, 2x, 4x4 grid of 32x32 frames |
 
 ## Credits
 
@@ -34,3 +37,6 @@ Known so far:
 - The Elite Four's back and side overworld views are the base cooltrainers', recoloured and edited
   in `tools/pokemon_world/kalos_gfx.py` (E4_BODY, E4_EDITS) to match Horo's front poses.
 - Malva's, Siebold's and Wikstrom's battle sprites: **Gnomowladny** ("Feel free to use it if you like, but don't forget to give me credit").
+- Emma's and Mable's battle sprites, Emma's back sprite and Mable's Gen 5 overworld: supplied by the owner.
+  Mable's Gen 3 overworld is her Gen 5 hair, shrunk, on the Sinnoh project's female scientist body
+  (`tools/pokemon_world/kalos_gfx.py`, DESIGNS['mable']).

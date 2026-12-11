@@ -100,17 +100,19 @@ def key_rows(im, tol=48):
     return im
 
 
-def strip_ring(im, light=215):
-    """Remove a light sticker outline: near-white pixels touching the transparent outside."""
+def strip_ring(im, light=215, corners=False):
+    """Remove a light sticker outline: near-white pixels touching the transparent outside (with
+    corners, also those touching it only diagonally)."""
     w, h = im.size
     px = im.load()
     kill = []
+    nbrs = ((1, 0), (-1, 0), (0, 1), (0, -1)) + (((1, 1), (1, -1), (-1, 1), (-1, -1)) if corners else ())
     for y in range(h):
         for x in range(w):
             p = px[x, y]
             if p[3] >= 128 and min(p[:3]) >= light:
                 if any(not (0 <= x + a < w and 0 <= y + b < h) or px[x + a, y + b][3] < 128
-                       for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                       for a, b in nbrs):
                     kill.append((x, y))
     for x, y in kill:
         px[x, y] = T
@@ -223,10 +225,72 @@ def front_leaders():
     return out
 
 
+def block_median(im, f):
+    """Undo an f-times upscale saved as a JPEG: each block's per-channel median (the compression
+    smears colour across a block's edges; its middle holds)."""
+    w, h = im.width // f, im.height // f
+    out = Image.new('RGBA', (w, h))
+    s, d = im.load(), out.load()
+    for y in range(h):
+        for x in range(w):
+            ps = [s[x * f + i, y * f + j] for j in range(f) for i in range(f)]
+            d[x, y] = tuple(sorted(p[c] for p in ps)[len(ps) // 2] for c in range(4))
+    return out
+
+
+def clean_jpeg(im, tol=34):
+    """Merge a JPEG figure's near-duplicate shades: commonest colours first, each colour joins the
+    first cluster within tol (sum of channel differences), and every cluster becomes its average."""
+    px = im.load()
+    count = Counter(px[x, y][:3] for y in range(im.height) for x in range(im.width) if px[x, y][3] >= 128)
+    clusters = []                    # [seed, total weight, [sum r, g, b]]
+    member = {}
+    for c, n in count.most_common():
+        for k in clusters:
+            if sum(abs(a - b) for a, b in zip(c, k[0])) <= tol:
+                k[1] += n
+                k[2] = [t + v * n for t, v in zip(k[2], c)]
+                member[c] = k
+                break
+        else:
+            k = [c, n, [v * n for v in c]]
+            clusters.append(k)
+            member[c] = k
+    out = im.copy()
+    op = out.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if px[x, y][3] >= 128:
+                k = member[px[x, y][:3]]
+                op[x, y] = tuple(round(t / k[1]) for t in k[2]) + (255,)
+            else:
+                op[x, y] = T
+    return out
+
+
+def front_emma_mable():
+    """Emma (Legends: Z-A) and Mable: their battle sprites, 4x on a vertical gradient, each in a
+    white sticker outline, JPEG."""
+    im = key_rows(block_median(src('emma_mable_fronts.jpg'), 4))
+    emma, mable = (clean_jpeg(solid(strip_ring(f, 200, corners=True))) for f in figures(im, 2))
+    # the outline also rings the small gap between Emma's thighs, which the outside never reaches:
+    # she has no white below her waist, so any there is that gap
+    px = emma.load()
+    for y in range(emma.height // 2, emma.height):
+        for x in range(emma.width):
+            if px[x, y][3] >= 128 and min(px[x, y][:3]) >= 200:
+                px[x, y] = T
+    return {'emma': emma, 'mable': mable}
+
+
 # Fitting to 64x64 drops pixels from features only a pixel or two across. Their eyes are put back
 # from the true-size sprites (each source pixel at its spot in the fitted front): (x, y, colour).
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 FRONT_FIXES = {
+    # Emma: her hair clip's gold ring (gold, the hair through its hole, gold; two gold below) falls on
+    # a row and a column the fit drops, so only one gold pixel was left beside its white glint
+    'emma': [(38, 6, (224, 183, 95)), (39, 6, (57, 58, 64)), (40, 6, (224, 183, 95)),
+             (39, 7, (224, 183, 95)), (40, 7, (224, 183, 95))],
     # Gnomowladny's Siebold: each eye a blue iris over a black pupil; the near eye's white
     # highlight left of it (inside the face's outline), the far eye's below-right of it.
     'siebold': [(28, 9, BLACK), (29, 9, WHITE), (30, 10, BLACK), (34, 10, BLACK), (35, 10, WHITE)],
@@ -237,16 +301,57 @@ FRONT_FIXES = {
 }
 
 
+# Faces copied pixel for pixel when fitted, not voted on (the vote drops one-pixel eyes, glints and
+# teeth): the box in the figure's own (cropped) coordinates, each fitted pixel its nearest source pixel.
+# Emma's face: her covered eye's glint, her other eye, her grin.
+FACE_NEAREST = {'emma': (16, 3, 37, 19), 'mable': (14, 0, 42, 22)}
+
+# Palettes picked by hand where the 15-colour cut merges what matters: Mable's pale skin went
+# grey-brown, her glasses took the coat's shade and her skirt's pink pattern vanished
+FRONT_PALETTES = {
+    'mable': [(3, 2, 5), (34, 35, 38), (58, 58, 64), (94, 88, 98), (196, 196, 218), (253, 254, 254),
+              (23, 75, 106), (21, 121, 157), (67, 171, 211),                  # hair
+              (241, 211, 191), (213, 161, 127), (122, 80, 67),                # skin
+              (169, 178, 176), (227, 213, 113), (205, 93, 116)],              # glasses, skirt
+}
+# source colours sent to a palette colour by hand (nearest-colour would send Mable's mid skin shade
+# to her skirt's pink)
+FRONT_REMAP = {'mable': {(179, 122, 99): (213, 161, 127), (197, 167, 150): (213, 161, 127)}}
+
+
+def nearest_face(fig, fr, box):
+    """Redo the fitted front's face box by nearest-pixel sampling (the same placement as ndp.fit64)."""
+    a = fig.crop(fig.getbbox())
+    k = min(1.0, 64 / a.width, 64 / a.height)
+    ox, oy = (64 - round(a.width * k)) // 2, 64 - round(a.height * k)
+    x0, y0, x1, y1 = box
+    for Y in range(oy + int(y0 * k), oy + int(y1 * k) + 1):
+        for X in range(ox + int(x0 * k), ox + int(x1 * k) + 1):
+            sx, sy = int((X - ox + 0.5) / k), int((Y - oy + 0.5) / k)
+            if 0 <= sx < a.width and 0 <= sy < a.height:
+                fr.putpixel((X, Y), a.getpixel((sx, sy)))
+
+
 def make_fronts():
     figs = {}
-    for f in (front_taunie_urbain, front_lida_naveen, front_korrina_gym, front_korrina_modern, front_leaders):
+    for f in (front_taunie_urbain, front_lida_naveen, front_korrina_gym, front_korrina_modern, front_leaders,
+              front_emma_mable):
         figs.update(f())
     out = {}
     for name, fig in figs.items():
         fr = ndp.fit64(fig)
+        if name in FACE_NEAREST:
+            nearest_face(fig, fr, FACE_NEAREST[name])
         for x, y, c in FRONT_FIXES.get(name, []):
             fr.putpixel((x, y), c + (255,))
-        pal = ndp.palette_of([fr])
+        remap = FRONT_REMAP.get(name, {})
+        if remap:
+            px = fr.load()
+            for y in range(64):
+                for x in range(64):
+                    if px[x, y][3] >= 128 and px[x, y][:3] in remap:
+                        px[x, y] = remap[px[x, y][:3]] + (255,)
+        pal = [ndp.gba(c) for c in FRONT_PALETTES[name]] if name in FRONT_PALETTES else ndp.palette_of([fr])
         ndp.save_indexed(os.path.join(FRONT, 'pw_kalos_%s.png' % name), [fr], 64, 64, pal)
         out[name] = (fig.size, fr)
     return out
@@ -266,9 +371,25 @@ NECK = 23                                             # first body row of the ba
 W = 32                                                # their hair is wider than 16
 SHIFT = (W - 16) // 2
 
-# the cooltrainers' hair ramp and hair tie (removed) and skin ramp (kept)
+# the cooltrainers' hair ramp and hair tie (removed) and skin ramp (kept); make_overworld swaps in
+# another base's (BASE_COLOURS) while it builds a design on that base
 HAIR = {(164, 139, 238), (106, 82, 189), (65, 57, 98), (172, 65, 57)}
 SKIN = [(255, 213, 180), (246, 189, 148), (222, 148, 115), (123, 65, 65), (74, 49, 49)]
+COOLTRAINER_COLOURS = (HAIR, SKIN)
+BASE_COLOURS = {
+    # the Sinnoh project's female scientist (lab coat and glasses): navy hair, Emerald's skin ramp
+    'sinnoh/scientist_f': ({(40, 40, 72), (72, 72, 96), (136, 136, 168)},
+                           [(248, 208, 184), (240, 192, 152), (216, 152, 112), (120, 64, 64)]),
+}
+# body colours set by hand where the automatic match goes wrong (Mable's hair hangs over her coat):
+# the base's own hair below the neck (the scientist's hangs down her back) takes their hair colours
+BODY_FIX = {
+    'mable': {(40, 40, 72): (5, 66, 81), (72, 72, 96): (12, 85, 114), (136, 136, 168): (17, 121, 159),
+              (232, 232, 248): (248, 248, 248), (184, 184, 216): (206, 206, 206),    # the white lab coat
+              (96, 104, 120): (112, 112, 122),
+              (144, 48, 72): (226, 80, 109), (80, 24, 32): (49, 51, 65),             # her pink-patterned skirt
+              (8, 8, 16): (24, 35, 44)},                                             # dark top and tights
+}
 
 # colours in a source's head rows that are clothes, not hair (Lida's hood), and where the pasted
 # hair stops (Lida's long hair would otherwise cover her whole back)
@@ -276,7 +397,7 @@ NOT_HAIR = {'lida': {(39, 84, 143), (68, 141, 188), (98, 185, 219)}}
 HAIR_END = {'lida': NECK}
 FIT_HEIGHT = {'clemont'}                 # hair sized to the head's height as well as its width
 
-EYES = {'clemont': (248, 248, 248), 'taunie': (74, 138, 202), 'urbain': (74, 138, 202), 'naveen': (104, 54, 143), 'lida': (168, 160, 200)}
+EYES = {'mable': (166, 190, 192), 'clemont': (248, 248, 248), 'taunie': (74, 138, 202), 'urbain': (74, 138, 202), 'naveen': (104, 54, 143), 'lida': (168, 160, 200)}
 
 DESIGNS = {
     # name: (source sheet, base, neck row in the source frame, face colours (skin first), skin ramp or None)
@@ -294,6 +415,12 @@ DESIGNS = {
                  (122, 66, 66), (96, 104, 120), (145, 84, 72), (142, 77, 65)], None),
     'lida':   ('lida_overworld_gen4_and_art.png', 'cooltrainer_f', 21,
                [(248, 208, 184), (216, 152, 112), (120, 64, 64), (232, 232, 248), (168, 160, 200)], None),
+    # Mable (Team Flare's scientist, in her Legends: Z-A look): her teal hair on a lab-coated scientist;
+    # her glasses are the base's own
+    'mable':  ('mable_overworld_gen5.png', 'sinnoh/scientist_f', 19,
+               [(242, 212, 189), (192, 154, 147), (178, 128, 127), (122, 86, 86), (166, 202, 212),
+                (166, 190, 192), (156, 179, 176), (189, 201, 197)],
+               [(242, 212, 189), (214, 180, 166), (192, 154, 147), (122, 86, 86)]),
 }
 
 
@@ -484,10 +611,21 @@ FACE_DETAILS = {
 
 
 def make_overworld(name):
+    global HAIR, SKIN
+    f, base, neck, face_cols, skin = DESIGNS[name]
+    HAIR, SKIN = BASE_COLOURS.get(base, COOLTRAINER_COLOURS)
+    try:
+        return build_overworld(name)
+    finally:
+        HAIR, SKIN = COOLTRAINER_COLOURS
+
+
+def build_overworld(name):
     f, base, neck, face_cols, skin = DESIGNS[name]
     walk = nd.frames(nd.load_idx(os.path.join(nd.PEOPLE, base + '.png')), 16)[:9]
     stand = standing(name)
     body = scaled_colour_map(walk, stand)
+    body.update(BODY_FIX.get(name, {}))
     skin_map = dict(zip(SKIN, skin)) if skin else {}
     for c in SKIN:                                          # hands and arms stay skin
         body[c] = skin_map.get(c, c)
