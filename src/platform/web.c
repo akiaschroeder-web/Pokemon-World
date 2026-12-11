@@ -923,6 +923,16 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugHoennPostgame(int unused)
     ScriptContext_SetupScript(PW_Debug_EventScript_HoennPostgame);
 }
 
+// The harness: turn a game that started in Johto into one whose player has just become Johto's Champion,
+// before the Kalos update (data/scripts/pw_debug_johto_postgame.inc), with the player named ETHAN
+EMSCRIPTEN_KEEPALIVE void Web_DebugJohtoPostgame(int unused)
+{
+    extern const u8 PW_Debug_EventScript_JohtoPostgame[];
+    static const u8 sName[] = _("ETHAN");
+    StringCopy(gSaveBlock2Ptr->playerName, sName);
+    ScriptContext_SetupScript(PW_Debug_EventScript_JohtoPostgame);
+}
+
 // The harness: win the current battle (it ends after the next action is chosen)
 EMSCRIPTEN_KEEPALIVE void Web_DebugWinBattle(int unused)
 {
