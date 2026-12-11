@@ -485,6 +485,114 @@ def emma_overworld_save():
     nd.write_pal(PALS + 'pw_shadow_emma.pal', pal)
 
 
+# ---------------------------------------------------------------------------------------------
+# The Shadow story's battle partners' back sprites (the owner's sheets in source/backs/): five 80x80 frames each,
+# either smoothly enlarged in a strip on black or transparency (Lorelei, Blaine, Janine, Koga: shrunk straight to
+# 64x64) or 2x in a purple-lined grid (Blue, Lt. Surge, Erika; Red's row isn't used: rebuilt at 80x80, then shrunk
+# to 64x64 by dropping the rows and columns most like their neighbour, the same ones in all five frames, so nothing
+# jumps). 15 colours shared by the five frames. Written to graphics/trainers/back_pics/pw_shadow_<name>.png (64x320).
+BACKS = SRC + 'backs/'
+BACK_OUT = 'graphics/trainers/back_pics/'
+STRIP_BACKS = {'lorelei': 'lorelei_back.png', 'blaine': 'blaine_back.png', 'janine': 'janine_back.png',
+               'koga': 'koga_back.png'}
+GRID_BACKS = {'blue': ('red_blue_back.png', 1), 'surge': ('surge_erika_back.png', 0),
+              'erika': ('surge_erika_back.png', 1)}
+
+
+def _bg(p):
+    # the background is transparent or black; the outlines are very dark reds and browns, so only (almost)
+    # pure black counts
+    return p[3] < 128 or max(p[:3]) <= 8
+
+
+def strip_frames(path):
+    """Five 64x64 frames from a strip. Its art is finer than a sprite's pixels (smoothly enlarged, no clean
+    pixel grid), so the five figures are shrunk straight down (area-averaged, the background kept out of the
+    edges): one scale and one placement for all five (nothing jumps), the figures as tall as the frame allows
+    and standing on its bottom edge like the other back sprites."""
+    im = Image.open(path).convert('RGBA')
+    w, h = im.size
+    side = w / 5
+    px = im.load()
+    for y in range(h):
+        for x in range(w):
+            if _bg(px[x, y]):
+                px[x, y] = (0, 0, 0, 0)
+    slots = [im.crop((round(f * side), 0, round((f + 1) * side), h)) for f in range(5)]
+    boxes = [sl.getbbox() for sl in slots]
+    x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+    x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+    k = min(62 / (y1 - y0), 68 / (x1 - x0))
+    W, H = round((x1 - x0) * k), round((y1 - y0) * k)
+    frames = []
+    for sl in slots:
+        sq = sl.crop((x0, y0, x1, y1))
+        r, g, b, a = sq.split()
+        pm = Image.merge('RGB', [Image.composite(c, Image.new('L', sq.size, 0), a) for c in (r, g, b)])
+        small, sa = pm.resize((W, H), Image.BOX), a.resize((W, H), Image.BOX)
+        fr = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+        ox, oy = (64 - W) // 2, 64 - H
+        for y in range(H):
+            for x in range(W):
+                al = sa.getpixel((x, y))
+                if al >= 110 and 0 <= ox + x < 64:
+                    c = small.getpixel((x, y))
+                    fr.putpixel((ox + x, oy + y), tuple(min(255, v * 255 // al) for v in c) + (255,))
+        frames.append(fr)
+    return frames
+
+
+def grid_frames(path, row):
+    im = Image.open(path).convert('RGBA')
+    frames = []
+    for f in range(5):
+        cell = im.crop((2 + 162 * f, 2 + 162 * row, 162 + 162 * f, 162 + 162 * row))
+        fr = cell.resize((80, 80), Image.NEAREST)
+        fr = Image.eval(fr, lambda v: v)
+        out = Image.new('RGBA', (80, 80), (0, 0, 0, 0))
+        for y in range(80):
+            for x in range(80):
+                p = fr.getpixel((x, y))
+                if p[3] >= 128:
+                    out.putpixel((x, y), p[:3] + (255,))
+        frames.append(out)
+    return frames
+
+
+def back64(frames):
+    """The five 80x80 frames shrunk to 64x64 with the same rows and columns dropped in each."""
+    rows = [sum(([fr.getpixel((x, y)) for x in range(80)] for fr in frames), []) for y in range(80)]
+    keep_y = _keep(rows, 64)
+    cols = [sum(([fr.getpixel((x, y)) for y in keep_y] for fr in frames), []) for x in range(80)]
+    keep_x = _keep(cols, 64)
+    out = []
+    for fr in frames:
+        o = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+        for j, y in enumerate(keep_y):
+            for i, x in enumerate(keep_x):
+                o.putpixel((i, j), fr.getpixel((x, y)))
+        out.append(o)
+    return out
+
+
+def save_back(name, frames):
+    sheet = Image.new('RGBA', (64, 64 * 5), (0, 0, 0, 0))
+    for k, fr in enumerate(frames):
+        sheet.alpha_composite(fr, (0, 64 * k))
+    hist = Counter(nd.gba(p[:3]) for p in sheet.get_flattened_data() if p[3] >= 128)
+    pal = [(115, 197, 164)] + nd.quantize(hist)
+    while len(pal) < 16:
+        pal.append((0, 0, 0))
+    nd.save_indexed(BACK_OUT + 'pw_shadow_%s.png' % name, sheet, pal)
+
+
+def partner_backs():
+    for name, f in STRIP_BACKS.items():
+        save_back(name, strip_frames(BACKS + f))
+    for name, (f, row) in GRID_BACKS.items():
+        save_back(name, back64(grid_frames(BACKS + f, row)))
+
+
 if __name__ == '__main__':
     cipher_grunts()
     vesper_front()
@@ -492,3 +600,4 @@ if __name__ == '__main__':
     cipher_overworlds()
     vesper_overworld_save()
     emma_overworld_save()
+    partner_backs()
