@@ -11,7 +11,7 @@ Team Rocket Cipher grunts (cipher_grunt_fronts.png): a 160x104 pixel-art picture
   5. 15 colours picked by hand (the automatic cut lost the skin, hair and red).
 
 Their overworlds are Emerald's Rocket grunt walk sheets (rocket_m.png, rocket_f.png) redrawn: the
-cap darkened with the grey blade fin on its side, the jacket made the black suit with grey shoulder
+cap darkened, grey guards over the ears sweeping back, the jacket made the black suit with grey shoulder
 pads, the orange R shirt a grey chest plate with a red R, grey forearm and shin armour with purple
 trim, and the female's red hair pink with dark stockings in place of bare legs. Rows are counted
 from the top of the cap (it bobs when walking).
@@ -177,15 +177,19 @@ def cipher_overworld(g):
                 else:                                           # legs, boots
                     c = {0xc: AR_M, 0xd: AR_M if r >= 17 else SUIT, 7: SUIT, 6: SUIT, 8: AR_L, 9: RED, 0xa: AR_D, 0xb: AR_L, 0xe: AR_L}.get(i, OUTL)
                 op[f * 16 + x, y] = c + (255,)
-        # the grey fin on the cap's side: a solid blade, outlined
-        ax = {**{k: 10 for k in DOWN}, **{k: 5 for k in UP}, **{k: 10 for k in LEFT}}[f]
-        s = 1 if ax >= 8 else -1
-        shape = ((1, -3, AR_L), (1, -2, AR_L), (2, -2, AR_M), (0, -1, AR_L), (1, -1, AR_L), (2, -1, AR_M),
-                 (0, 0, AR_L), (1, 0, AR_M), (2, 0, AR_D), (1, 1, AR_D))
+        # the grey guards over the ears, sweeping back: on both sides from the front and back, one
+        # pointing back past the head from the side
+        if f in LEFT:
+            parts = [(9, t + 8, 1, ((0, 0, AR_L), (1, 0, AR_L), (2, -1, AR_L), (3, -2, AR_L),
+                                    (0, 1, AR_M), (1, 1, AR_M), (2, 0, AR_M), (3, -1, AR_D)))]
+        else:
+            ear = ((0, -1, AR_L), (0, 0, AR_L), (0, 1, AR_M), (-1, -2, AR_L), (-1, -1, AR_M))
+            parts = [(2, t + 6, 1, ear), (13, t + 6, -1, ear)]
         pts = set()
-        for dx, dy, c in shape:
-            X, Y = f * 16 + ax + s * dx, t + dy
-            op[X, Y] = c + (255,); pts.add((X, Y))
+        for ex, ey, s_, shape in parts:
+            for dx, dy, c in shape:
+                X, Y = f * 16 + ex + (dx if s_ == 1 or f in LEFT else -dx), ey + dy
+                op[X, Y] = c + (255,); pts.add((X, Y))
         for X, Y in pts:
             for u, v in ((X + 1, Y), (X - 1, Y), (X, Y + 1), (X, Y - 1)):
                 if (u, v) not in pts and 0 <= v < 32 and f * 16 <= u < f * 16 + 16 and op[u, v][3] == 0:
