@@ -8,6 +8,7 @@
 #include "move.h"
 #include "sprite.h"
 #include "constants/items.h"
+const u32 *PW_KalosRoyaleCardIcon(void);   // Pokémon World (src/pw_kalos.c)
 
 // EWRAM vars
 EWRAM_DATA u8 *gItemIconDecompressionBuffer = NULL;
@@ -166,6 +167,8 @@ const void *GetItemIconPic(enum Item itemId)
             return gItemIcon_HM;
         return gItemIcon_TM;
     }
+    if (itemId == ITEM_ROYALE_CARD)
+        return PW_KalosRoyaleCardIcon();   // Pokémon World: the card shows your rank (src/pw_kalos.c)
 
     return gItemsInfo[itemId].iconPic;
 }

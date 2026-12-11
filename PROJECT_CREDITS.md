@@ -120,5 +120,5 @@ projects above and the people they credit. Update both together.
 - The Badge Case's Alola Trial Symbols and Team MZ badge, and the Team MZ Badge item icon: the owner's pictures
   (`tools/pokemon_world/badge_art/alola_*.jpg`, `team_mz_logo.png`); the symbols are placed by hand at 14x14 from
   that design with each captain's colour, the logo is shrunk (`tools/pokemon_world/badge_art/make.py`, which also
-  draws the plain Royale Card item icon)
+  draws the Royale Card item icons: its rank's letter, or a crown at Rank A)
 - <YOUR TEAM HERE>

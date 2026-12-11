@@ -109,6 +109,15 @@ u16 PW_KalosRank(void)
     return Rank();
 }
 
+// The Royale Card's item icon: its rank's letter, or a crown at Rank A (tools/pokemon_world/badge_art/make.py)
+#include "data/pw_royale_card_icons.h"
+
+const u32 *PW_KalosRoyaleCardIcon(void)
+{
+    u32 rank = FlagGet(FLAG_KALOS_RANK_A) ? ROYALE_RANKS : min(Rank(), ROYALE_RANKS);
+    return sRoyaleCardIcons[rank];
+}
+
 // special: STR_VAR_3 the player's rank (the Royale Card)
 void PW_KalosBufferRank(void)
 {

@@ -225,16 +225,96 @@ def mz_logo():
 
 
 def royale_card():
-    """A plain card: navy, a gold band and chip, a white name line (22x15 art in a 24x24 icon)."""
+    """The bare card (22x16): navy, a gold band and chip; the rank goes on the right (royale_card_rank)."""
     im = Image.new('RGBA', (22, 16), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, 21, 15), 2, fill=(24, 32, 64), outline=(8, 8, 16))
-    d.rectangle((1, 3, 20, 5), fill=(232, 184, 64))
-    d.rectangle((3, 8, 7, 12), fill=(248, 216, 96), outline=(176, 128, 40))
-    d.line((5, 8, 5, 12), fill=(176, 128, 40))
-    d.line((10, 9, 18, 9), fill=(232, 232, 240))
-    d.line((10, 12, 15, 12), fill=(144, 152, 184))
+    d.rounded_rectangle((0, 0, 21, 15), 2, fill=CARD['navy'], outline=CARD['edge'])
+    d.rectangle((1, 3, 20, 5), fill=CARD['gold'])
+    d.rectangle((3, 8, 7, 12), fill=CARD['chip'], outline=CARD['chip_edge'])
+    d.line((5, 8, 5, 12), fill=CARD['chip_edge'])
     return im
+
+
+# The Royale Card's colours: every rank's icon shares this one palette (src/pw_kalos.c picks the icon by rank)
+CARD = {'navy': (24, 32, 64), 'edge': (8, 8, 16), 'gold': (232, 184, 64), 'chip': (248, 216, 96),
+        'chip_edge': (176, 128, 40), 'white': (240, 240, 248), 'box': (48, 64, 120)}
+
+# A 5x7 capital font for the rank letters
+FONT = {
+    'A': ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+    'B': ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'],
+    'C': ['.###.', '#...#', '#....', '#....', '#....', '#...#', '.###.'],
+    'D': ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+    'E': ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+    'F': ['#####', '#....', '#....', '####.', '#....', '#....', '#....'],
+    'G': ['.###.', '#...#', '#....', '#.###', '#...#', '#...#', '.####'],
+    'H': ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+    'I': ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'],
+    'J': ['..###', '...#.', '...#.', '...#.', '...#.', '#..#.', '.##..'],
+    'K': ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
+    'L': ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+    'M': ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
+    'N': ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
+    'O': ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+    'P': ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
+    'Q': ['.###.', '#...#', '#...#', '#...#', '#.#.#', '#..#.', '.##.#'],
+    'R': ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+    'S': ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+    'T': ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+    'U': ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+    'V': ['#...#', '#...#', '#...#', '#...#', '#...#', '.#.#.', '..#..'],
+    'W': ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '##.##', '#...#'],
+    'X': ['#...#', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '#...#'],
+    'Y': ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'],
+    'Z': ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
+}
+# Rank A, the Royale's top: a small crown instead of the letter
+CROWN = ['#.#.#', '#.#.#', '#####', '#####', '#####', '.....', '#####']
+RANKS = 'ZYXWVUTSRQPONMLKJIHGFEDCB'   # (0 = Z ... 24 = B; 25, Rank A, is the crown)
+
+
+def royale_card_rank(glyph, colour):
+    """The card with a rank on it: the glyph in a lighter box on the right."""
+    im = royale_card()
+    d = ImageDraw.Draw(im)
+    d.rectangle((11, 7, 19, 15 - 1), fill=CARD['box'])
+    for y, row in enumerate(glyph):
+        for x, c in enumerate(row):
+            if c == '#':
+                im.putpixel((13 + x, 7 + y), colour + (255,))
+    return im
+
+
+def royale_card_icons():
+    """graphics/items/icons/royale_card/<rank>.png (one palette, royale_card.pal) and the C table of them."""
+    pal = [T] + list(CARD.values())
+    pal += [(0, 0, 0)] * (16 - len(pal))
+    flat = [c for rgb in pal for c in rgb]
+    os.makedirs(R + 'graphics/items/icons/royale_card', exist_ok=True)
+    names = list(RANKS.lower()) + ['crown']
+    for name in names:
+        art = (royale_card_rank(CROWN, CARD['gold']) if name == 'crown'
+               else royale_card_rank(FONT[name.upper()], CARD['white']))
+        out = Image.new('P', (24, 24), 0)
+        out.putpalette(flat + [0] * (768 - len(flat)))
+        for y in range(art.height):
+            for x in range(art.width):
+                p = art.getpixel((x, y))
+                if p[3] >= 128:
+                    out.putpixel((x + 1, y + 4), pal.index(p[:3]))
+        out.save(R + f'graphics/items/icons/royale_card/{name}.png')
+    with open(R + 'graphics/items/icon_palettes/royale_card.pal', 'w', newline='\r\n') as fh:
+        fh.write('JASC-PAL\n0100\n16\n' + ''.join(f'{r} {g} {b}\n' for r, g, b in pal))
+    hdr = ['// Generated by tools/pokemon_world/badge_art/make.py - edit that script, not this file.',
+           '// The Royale Card item icon for each rank (0 = Z ... 24 = B), then Rank A\'s crown (src/pw_kalos.c).']
+    for name in names:
+        hdr.append(f'static const u32 sRoyaleCardIcon_{name}[] = '
+                   f'INCGFX_U32("graphics/items/icons/royale_card/{name}.png", ".4bpp.smol");')
+    hdr.append('static const u32 *const sRoyaleCardIcons[] = {')
+    hdr += [f'    sRoyaleCardIcon_{name},' for name in names]
+    hdr.append('};')
+    with open(R + 'src/data/pw_royale_card_icons.h', 'w', newline='\n') as fh:
+        fh.write('\n'.join(hdr) + '\n')
 
 
 if __name__ == '__main__':
@@ -242,5 +322,5 @@ if __name__ == '__main__':
     sheet([trial_symbol_pixels(t) for t in ALOLA], 'alola', SYMBOL_FRAME + [drop_colour(t) for t in ALOLA])
     sheet([fit(mz_logo(), 14)], 'mz')
     icon(fit(mz_logo(), 22), 'team_mz_badge')
-    icon(royale_card(), 'royale_card')
-    print('badge sheets: kalos, alola, mz; icons: team_mz_badge, royale_card')
+    royale_card_icons()
+    print('badge sheets: kalos, alola, mz; icons: team_mz_badge, royale_card (25 ranks)')

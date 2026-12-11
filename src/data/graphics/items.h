@@ -1879,7 +1879,7 @@ const u16 gItemIconPalette_PokeFlute[] = INCGFX_U16("graphics/items/icon_palette
 const u32 gItemIcon_HyperspaceRing[] = INCGFX_U32("graphics/items/icons/hyperspace_ring.png", ".4bpp.smol");   // Pokémon World: the owner's ring picture
 const u16 gItemIconPalette_HyperspaceRing[] = INCGFX_U16("graphics/items/icon_palettes/hyperspace_ring.pal", ".gbapal");
 // Pokémon World: tools/pokemon_world/badge_art/make.py (a plain card; Team MZ's logo, the owner's picture)
-const u32 gItemIcon_RoyaleCard[] = INCGFX_U32("graphics/items/icons/royale_card.png", ".4bpp.smol");
+const u32 gItemIcon_RoyaleCard[] = INCGFX_U32("graphics/items/icons/royale_card/z.png", ".4bpp.smol");   // (Rank Z: src/pw_kalos.c shows the rank)
 const u16 gItemIconPalette_RoyaleCard[] = INCGFX_U16("graphics/items/icon_palettes/royale_card.pal", ".gbapal");
 const u32 gItemIcon_TeamMZBadge[] = INCGFX_U32("graphics/items/icons/team_mz_badge.png", ".4bpp.smol");
 const u16 gItemIconPalette_TeamMZBadge[] = INCGFX_U16("graphics/items/icon_palettes/team_mz_badge.pal", ".gbapal");
