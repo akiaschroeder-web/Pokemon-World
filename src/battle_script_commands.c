@@ -8353,6 +8353,7 @@ static void Cmd_givecaughtmon(void)
         if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
+            HandleBattleWindow(YESNOBOX_X_Y, WINDOW_CLEAR);   // Pokémon World: after a snag the battle goes on
             if (gBattleCommunication[CURSOR_POSITION] == 0)
             {
                 gBattleCommunication[MULTIUSE_STATE] = GIVECAUGHTMON_DO_CHOOSE_MON;
@@ -8365,6 +8366,7 @@ static void Cmd_givecaughtmon(void)
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
+            HandleBattleWindow(YESNOBOX_X_Y, WINDOW_CLEAR);
             gBattleCommunication[MULTIUSE_STATE] = GIVECAUGHTMON_GIVE_AND_SHOW_MSG;
         }
         break;
@@ -9187,6 +9189,7 @@ void BS_FinishSnag(void)
     gBattleMons[battler].hp = 0;
     SetMonData(GetBattlerMon(battler), MON_DATA_HP, &zero);
     gBattleStruct->givenExpMons[GetBattlerTrainer(battler) & BIT_FLANK] |= 1u << gBattlerPartyIndexes[battler];
+    gBattleStruct->gimmick.toActivate &= ~(1u << battler);   // a Mega Evolution / Dynamax / Tera it chose this turn doesn't happen
     SetHealthboxSpriteInvisible(gHealthboxSpriteIds[battler]);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

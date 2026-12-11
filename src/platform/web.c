@@ -1114,6 +1114,37 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
     BattleSetup_StartTrainerBattle_Debug();
 }
 
+// The harness: the debug menu's "Battle: Teddiursa+2" (three of XD's Shadow Pokémon), with the Snag Arm
+// and Master Balls in the Bag, to snag one while the trainer has more
+#include "shadow_pokemon.h"
+#include "debug.h"
+#include "constants/shadow_pokemon.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugShadowBattle(int count)
+{
+    static const u16 ids[] = {SHADOW_XD_TEDDIURSA, SHADOW_XD_SPHEAL, SHADOW_XD_MAKUHITA};
+    int i;
+
+    if (count < 1 || count > 3)
+        count = 3;
+    ZeroEnemyPartyMons();
+    ClearBattleShadowInfo();
+    for (i = 0; i < count; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+        CreateXDShadowMon(mon, ids[i], OTID_STRUCT_RANDOM_NO_SHINY);
+        SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), gShadowPokemonInfo[ids[i]].heartMax, ids[i]);
+    }
+    if (!CheckBagHasItem(ITEM_SNAG_ARM, 1))
+        AddBagItem(ITEM_SNAG_ARM, 1);
+    AddBagItem(ITEM_MASTER_BALL, 5);
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    gDebugAIFlags = 0;
+    gIsDebugBattle = TRUE;
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
+    CalculateEnemyPartyCount();
+    BattleSetup_StartTrainerBattle_Debug();
+}
+
 // The harness: the battle's state, to find where a battle stops ("[t]" lines name the functions)
 #include "battle.h"
 #include "battle_controllers.h"

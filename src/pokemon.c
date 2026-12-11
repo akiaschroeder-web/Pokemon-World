@@ -3033,9 +3033,20 @@ u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
 {
     s32 i;
 
+    u32 otId = gSaveBlock2Ptr->playerTrainerId[0] | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
+             | (gSaveBlock2Ptr->playerTrainerId[2] << 16) | (gSaveBlock2Ptr->playerTrainerId[3] << 24);
+
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
-    SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
+    // Pokémon World: the OT ID is half the key its secure data is encrypted with, and setting it is a plain
+    // write. A wild Pokémon already has the player's, but a snagged Shadow Pokémon has its trainer's:
+    // re-encrypt with the new key, or the Pokémon turns into a Bad Egg (and the battle reads garbage)
+    if (GetMonData(mon, MON_DATA_OT_ID) != otId)
+    {
+        DecryptBoxMon(&mon->box);
+        SetMonData(mon, MON_DATA_OT_ID, &otId);
+        EncryptBoxMon(&mon->box);
+    }
 
     for (i = 0; i < PARTY_SIZE; i++)
     {

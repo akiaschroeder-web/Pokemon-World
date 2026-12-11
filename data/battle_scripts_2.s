@@ -220,9 +220,8 @@ BattleScript_SuccessSnag::
 	jumpifbattletype BATTLE_TYPE_RECORDED, BattleScript_SnagGive
 	trysetcaughtmondexflags BattleScript_SnagGive
 	printstring STRINGID_PKMNDATAADDEDTODEX
-	waitstate
-	setbyte gBattleCommunication, 0
-	displaydexinfo
+	waitmessage B_WAIT_TIME_LONG
+@ (no Pokedex page: it closes the battle screen, which a wild battle never needs back, but a trainer's goes on)
 BattleScript_SnagGive:
 	setbyte gBattleCommunication, 0
 	givecaughtmon BattleScript_SnagGiven
