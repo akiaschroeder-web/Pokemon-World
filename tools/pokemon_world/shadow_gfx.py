@@ -203,6 +203,51 @@ def vesper_front():
     ndp.save_indexed(FRONT + 'pw_cipher_admin_vesper.png', [kg.solid(fr)], 64, 64, [ndp.gba(c) for c in VESPER_PAL])
 
 
+# Her second battle sprite, the front-facing design (the sheet's left figure), for alternating with
+# the first in her battles. Both hands are left out of the shrink and put back at its scale, each joined
+# to where its arm's kept columns end: the raised hand holding the ball (the ball redrawn round, as in
+# the first) and the open lowered hand.
+VESPER_ALT_BOXES = [((0, 15, 10, 27), 'right', 'bottom'),   # raised hand and ball: her arm joins on the right
+                    ((45, 44, 57, 53), 'left', 'top')]       # open lowered hand: hangs off her wrist on the left
+
+
+def vesper_front_alt():
+    fig = kg.figures(cut(Image.open(SRC + 'vesper.png').convert('RGBA'), VESPER_GRID), 2)[0]
+    fig = fig.crop(fig.getbbox())
+    W, H = fig.size
+    k = min(64 / W, 64 / H); w, h = round(W * k), round(H * k); ox, oy = (64 - w) // 2, 64 - h
+    work = fig.copy(); wp = work.load()
+    for (x0, y0, x1, y1), _, _ in VESPER_ALT_BOXES:
+        for x in range(x0, x1):
+            for y in range(y0, y1):
+                wp[x, y] = (0, 0, 0, 0)
+    rows = _keep([[work.getpixel((x, y)) for x in range(W)] for y in range(H)], h)
+    cols = _keep([[work.getpixel((x, y)) for y in rows] for x in range(W)], w)
+    fr = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    for X, sx in enumerate(cols):
+        for Y, sy in enumerate(rows):
+            fr.putpixel((ox + X, oy + Y), work.getpixel((sx, sy)))
+    mx = lambda x: ox + sum(1 for c in cols if c < x)
+    my = lambda y: oy + sum(1 for r in rows if r < y)
+    placed = []
+    for (x0, y0, x1, y1), ax, ay in VESPER_ALT_BOXES:
+        bw, bh = round((x1 - x0) * k), round((y1 - y0) * k)
+        X0 = mx(x0) if ax == 'left' else mx(x1) - bw
+        Y0 = my(y0) if ay == 'top' else my(y1) - bh
+        placed.append((X0, Y0))
+        for Y in range(bh):
+            for X in range(bw):
+                p = fig.getpixel((x0 + int((X + 0.5) / k), y0 + int((Y + 0.5) / k)))
+                if p[3] >= 128:
+                    fr.putpixel((X0 + X, Y0 + Y), p)
+    bx, by = placed[0][0] + round(1 * k), placed[0][1]          # the ball sits 1 pixel into the box, at its top
+    for Y, row in enumerate(VESPER_BALL_PIX):
+        for X, ch in enumerate(row):
+            if ch != '.':
+                fr.putpixel((bx + X, by + Y), VESPER_BALL_COLOURS[ch] + (255,))
+    ndp.save_indexed(FRONT + 'pw_cipher_admin_vesper_alt.png', [kg.solid(fr)], 64, 64, [ndp.gba(c) for c in VESPER_PAL])
+
+
 OUTL = (16, 14, 18)
 SK = [(255, 213, 180), (246, 189, 148), (222, 148, 115)]
 CAP_HI, CAP, CAP_DK = (109, 97, 120), (72, 62, 80), (52, 46, 59)
@@ -416,5 +461,6 @@ def vesper_overworld_save():
 if __name__ == '__main__':
     cipher_grunts()
     vesper_front()
+    vesper_front_alt()
     cipher_overworlds()
     vesper_overworld_save()
