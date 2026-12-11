@@ -716,6 +716,11 @@ gSpecials::
 	def_special PW_IsPlayerEthan
 	def_special PW_DeltaTeachDragonAscent
 	def_special PW_DeltaDoRayquazaFlight, waitstate=1
+	@ Pokémon World: the Kalos update (src/pw_kalos.c)
+	def_special PW_KalosBufferNames
+	def_special PW_KalosRank
+	def_special PW_KalosRoyaleState
+	def_special PW_KalosRoyaleAfterWin
 	@ Pokémon World: the Alola story (src/pw_alola.c)
 	def_special PW_AlolaBufferStrings
 	def_special PW_AlolaHasCallDevice

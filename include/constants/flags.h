@@ -1790,6 +1790,26 @@
 #define FLAG_KALOS_COUNT                        0x200
 #define FLAG_KALOS_TRAINERS_START               (FLAG_KALOS_START + 0x80)
 #define FLAG_KALOS_CELLS_START                  (FLAG_KALOS_START + 0x100)
+// the story (data/scripts/pw_kalos.inc)
+#define FLAG_KALOS_MET_FRIEND                   (FLAG_KALOS_START + 0x00)   // {FRIEND} met in the street; House2's stairs
+#define FLAG_KALOS_ROOM_INTRO                   (FLAG_KALOS_START + 0x01)   // Team MZ's room: everyone introduced
+#define FLAG_KALOS_JOINED                       (FLAG_KALOS_START + 0x02)   // honorary member: the Royale Card
+#define FLAG_KALOS_AZ_HEARD                     (FLAG_KALOS_START + 0x03)   // AZ's story at the window
+#define FLAG_KALOS_CALL_LIDA                    (FLAG_KALOS_START + 0x04)
+#define FLAG_KALOS_CALL_NAVEEN                  (FLAG_KALOS_START + 0x05)
+#define FLAG_KALOS_RANK_A                       (FLAG_KALOS_START + 0x06)   // Rank A: {FRIEND}'s call
+#define FLAG_KALOS_RANK_A_ROOM                  (FLAG_KALOS_START + 0x07)   // {HERO}'s invitation to the roof
+#define FLAG_KALOS_ROOF_DONE                    (FLAG_KALOS_START + 0x08)   // {HERO} beaten on the roof (Part 3)
+#define FLAG_KALOS_STREET_SCENE                 (FLAG_KALOS_START + 0x09)   // the street scene is running: {FRIEND} shown
+#define FLAG_KALOS_RANK_SHOWN                   (FLAG_KALOS_START + 0x20)   // + rank (1 Y .. 25 A): its rank-up shown
+// computed (FlagGet asks src/pw_kalos.c; FlagSet does nothing): people's visibility ("hidden") and triggers ("fires")
+#define FLAG_KALOS_VIS_START                    0x3900
+#define FLAG_KALOS_VIS_COUNT                    0x40
+#define FLAG_KALOS_VIS_ROYALE                   (FLAG_KALOS_VIS_START + 0)  // the Royale's Trainers: until joined
+#define FLAG_KALOS_VIS_STREET_FRIEND            (FLAG_KALOS_VIS_START + 1)  // {FRIEND} in the street, while the scene runs
+#define FLAG_KALOS_TRIG_MEET                    (FLAG_KALOS_VIS_START + 2)  // the street scene can start
+#define FLAG_KALOS_VIS_ROOM_KORRINA             (FLAG_KALOS_VIS_START + 3)  // Korrina comes in during the room's intro
+#define FLAG_KALOS_VIS_ROOM_HERO                (FLAG_KALOS_VIS_START + 4)  // {HERO} and Floette: on the roof (Part 3)
 #define PW_HIDDEN_ITEM_ID_BASE_2                0x1C00
 #define HIDDEN_ITEM_FLAG(id)                    ((id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
 #define FLAG_UNOVA_TRAINERS_START               (FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)

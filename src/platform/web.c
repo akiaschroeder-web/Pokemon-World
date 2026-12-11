@@ -278,6 +278,8 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugWarp(int packed)
 // sound effect at the next frame, to check that a converted sound plays (its "audio" capture)
 #include "sound.h"
 #include "constants/songs.h"
+#include "constants/pw_kalos.h"
+#include "constants/flags.h"
 #include "gba/m4a_internal.h"
 #include "m4a.h"
 static u16 sSongRequest, sSongPlayed;
@@ -931,6 +933,59 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugJohtoPostgame(int unused)
     static const u8 sName[] = _("ETHAN");
     StringCopy(gSaveBlock2Ptr->playerName, sName);
     ScriptContext_SetupScript(PW_Debug_EventScript_JohtoPostgame);
+}
+
+// The harness: the Johto Champion above, then the Kalos update up to Rank A: Team MZ met and joined, AZ's story
+// heard, all 50 Royale Trainers beaten, Lida's and Naveen's calls and {FRIEND}'s Rank A call done. The Rank A
+// scene in Team MZ's room comes next (data/scripts/pw_debug_johto_postgame.inc).
+EMSCRIPTEN_KEEPALIVE void Web_DebugKalosRankA(int unused)
+{
+    extern const u8 PW_Debug_EventScript_KalosRankA[];
+    static const u8 sName[] = _("ETHAN");
+    u32 i;
+
+    StringCopy(gSaveBlock2Ptr->playerName, sName);
+    FlagSet(FLAG_KALOS_MET_FRIEND);
+    FlagSet(FLAG_KALOS_ROOM_INTRO);
+    FlagSet(FLAG_KALOS_JOINED);
+    FlagSet(FLAG_KALOS_AZ_HEARD);
+    FlagSet(FLAG_KALOS_CALL_LIDA);
+    FlagSet(FLAG_KALOS_CALL_NAVEEN);
+    FlagSet(FLAG_KALOS_RANK_A);
+    for (i = 0; i < ROYALE_TRAINERS; i++)
+        FlagSet(FLAG_KALOS_TRAINERS_START + i);
+    for (i = 1; i <= ROYALE_RANKS; i++)
+        FlagSet(FLAG_KALOS_RANK_SHOWN + i);
+    gSaveBlock2Ptr->frontier.battlePoints = 200;   // what the 50 wins pay (2 BP at Rank Z ... 6 at B)
+    ScriptContext_SetupScript(PW_Debug_EventScript_KalosRankA);
+}
+
+// The harness: where the global script is, as an offset into PW_Kalos_EventScript_Meet / RoomIntro
+EMSCRIPTEN_KEEPALIVE void Web_DebugScript(int unused)
+{
+    extern void PW_DebugScriptContext(const u8 **ptr, u8 *mode, void **native);
+    extern const u8 PW_Kalos_EventScript_Meet[], PW_Kalos_EventScript_RoomIntro[];
+    const u8 *ptr; u8 mode; void *native;
+    PW_DebugScriptContext(&ptr, &mode, &native);
+    printf("[script] mode %u ptr %u native %u meet+%d room+%d\n", mode, (u32)(uintptr_t)ptr, (u32)(uintptr_t)native,
+           (int)(ptr - PW_Kalos_EventScript_Meet), (int)(ptr - PW_Kalos_EventScript_RoomIntro));
+}
+
+// The harness: list the active object events (local id, graphics, position, hidden)
+EMSCRIPTEN_KEEPALIVE void Web_DebugObjects(int unused)
+{
+    u32 i, n = 0;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *o = &gObjectEvents[i];
+        if (!o->active)
+            continue;
+        n++;
+        printf("[obj] %u: local %u gfx %u at %d,%d inv %u sprite %u act %u held %u/%u frozen %u single %u\n", i, o->localId, o->graphicsId,
+               o->currentCoords.x - MAP_OFFSET, o->currentCoords.y - MAP_OFFSET, o->invisible, o->spriteId,
+               o->movementActionId, o->heldMovementActive, o->heldMovementFinished, o->frozen, o->singleMovementActive);
+    }
+    printf("[obj] %u active\n", n);
 }
 
 // The harness: win the current battle (it ends after the next action is chosen)

@@ -766,3 +766,11 @@ void SetWalkingIntoSignVars(void)
     // gWalkAwayFromSignInhibitTimer = 6;
     // sMsgBoxIsCancelable = TRUE;
 }
+
+// Pokémon World, the web harness: where the global script is (src/platform/web.c, Web_DebugScript)
+void PW_DebugScriptContext(const u8 **ptr, u8 *mode, void **native)
+{
+    *ptr = sGlobalScriptContext.scriptPtr;
+    *mode = sGlobalScriptContext.mode;
+    *native = (void *)sGlobalScriptContext.nativePtr;
+}

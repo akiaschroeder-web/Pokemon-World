@@ -1,0 +1,146 @@
+{
+  "id": "MAP_PW_KALOS_TEAM_MZ_ROOM",
+  "name": "PwKalos_TeamMzRoom",
+  "layout": "LAYOUT_PW_KALOS_TEAM_MZ_ROOM",
+  "music": "MUS_STREAM_ZA_LUMIOSE_CITY",
+  "region": "REGION_JOHTO",
+  "region_map_section": "MAPSEC_GOLDENROD_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": 0,
+  "object_events": [
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_FRIEND",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_FRIEND",
+      "x": 3,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomFriend",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_NAVEEN",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_NAVEEN",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomNaveen",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_LIDA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_LIDA",
+      "x": 7,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomLida",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_KORRINA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_KORRINA",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomKorrina",
+      "flag": "FLAG_KALOS_VIS_ROOM_KORRINA"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_LUCARIO",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUCARIO)",
+      "x": 8,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomLucario",
+      "flag": "FLAG_KALOS_VIS_ROOM_KORRINA"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_HERO",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_HERO",
+      "x": 4,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomHero",
+      "flag": "FLAG_KALOS_VIS_ROOM_HERO"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_FLOETTE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(FLOETTE_ETERNAL)",
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomFloette",
+      "flag": "FLAG_KALOS_VIS_ROOM_HERO"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_CITY_HOUSE2_HNS",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PW_Kalos_EventScript_RoomWindow"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PW_Kalos_EventScript_RoomWindow"
+    }
+  ]
+}

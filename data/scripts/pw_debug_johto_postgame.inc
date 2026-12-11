@@ -7,6 +7,23 @@
 @ at the Tin Tower; Kanto (FireRed's, the time-skip question unanswered) is left as it was.
 
 PW_Debug_EventScript_JohtoPostgame::
+	call PW_Debug_EventScript_JohtoPostgameState
+	@ Goldenrod, outside the Pokémon Center, the crossroads (and Taunie's scene) a few steps away
+	setrespawn HEAL_LOCATION_GOLDENROD_CITY_HNS
+	warp MAP_GOLDENROD_CITY_HNS, 28, 37
+	waitstate
+	end
+
+@ The Kalos update at Rank A (Web_DebugKalosRankA has set its flags): just inside the house by the Bike Shop,
+@ below the stairs up to Team MZ's room, where the Rank A scene waits
+PW_Debug_EventScript_KalosRankA::
+	call PW_Debug_EventScript_JohtoPostgameState
+	setrespawn HEAL_LOCATION_GOLDENROD_CITY_HNS
+	warp MAP_GOLDENROD_CITY_HOUSE2_HNS, 8, 3
+	waitstate
+	end
+
+PW_Debug_EventScript_JohtoPostgameState:
 	@ the opening, the Pokédex and the Pokégear
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_SYS_POKEDEX_GET
@@ -227,9 +244,4 @@ PW_Debug_EventScript_JohtoPostgame::
 	additem ITEM_MAX_REVIVE, 10
 	addmoney 80000
 	special HealPlayerParty
-
-	@ Goldenrod, outside the Pokémon Center, the crossroads (and Taunie's scene) a few steps away
-	setrespawn HEAL_LOCATION_GOLDENROD_CITY_HNS
-	warp MAP_GOLDENROD_CITY_HNS, 28, 37
-	waitstate
-	end
+	return

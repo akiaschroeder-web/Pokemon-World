@@ -106,6 +106,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GoldenrodCity_Hns_RadioTower_4F4_EventScript_Meowth",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROYALE_D_2",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_COOLTRAINER_F",
+      "x": 15,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Royale_D_2",
+      "flag": "FLAG_KALOS_VIS_ROYALE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROYALE_C_1",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_COOLTRAINER_M",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Royale_C_1",
+      "flag": "FLAG_KALOS_VIS_ROYALE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROYALE_C_2",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 28,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Royale_C_2",
+      "flag": "FLAG_KALOS_VIS_ROYALE"
     }
   ],
   "warp_events": [

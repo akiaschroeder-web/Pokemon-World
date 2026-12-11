@@ -283,6 +283,8 @@ bool8 FlagGet(u16 id)
 
     if (id >= FLAG_ALOLA_VIS_START && id < FLAG_ALOLA_VIS_START + FLAG_ALOLA_VIS_COUNT)
         return PW_AlolaVisFlag(id);   // Pokémon World: computed (the Alola story's people and triggers)
+    if (id >= FLAG_KALOS_VIS_START && id < FLAG_KALOS_VIS_START + FLAG_KALOS_VIS_COUNT)
+        return PW_KalosVisFlag(id);   // Pokémon World: computed (the Kalos update's people and triggers)
     ptr = GetFlagPointer(id);
 
     if (!ptr)

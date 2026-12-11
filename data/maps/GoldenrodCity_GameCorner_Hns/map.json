@@ -158,6 +158,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GoldenrodCity_GameCorner_Hns_EventScript_Hiker",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROYALE_K_1",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Royale_K_1",
+      "flag": "FLAG_KALOS_VIS_ROYALE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROYALE_K_2",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_CLOWN",
+      "x": 8,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Royale_K_2",
+      "flag": "FLAG_KALOS_VIS_ROYALE"
     }
   ],
   "warp_events": [

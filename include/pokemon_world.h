@@ -75,6 +75,8 @@ struct Trainer;
 void PW_DeltaUpdateObjects(void);
 // src/pw_alola.c: the Alola story on the Sevii Islands
 bool8 PW_AlolaVisFlag(u16 id);
+bool8 PW_KalosVisFlag(u16 id);       // src/pw_kalos.c
+u16 PW_KalosGfxId(u16 graphicsId);   // OBJ_EVENT_GFX_PW_KALOS_FRIEND / _HERO / _CHAMP -> the right person
 u16 PW_AlolaBattleMusic(void);
 // src/pw_kalos.c: the Kalos update in Johto
 u16 PW_KalosBattleMusic(void);

@@ -31163,6 +31163,17 @@
       "border_filepath": "data/layouts/PwAlola_OneIslandDark/border.bin",
       "blockdata_filepath": "data/layouts/PwAlola_OneIslandDark/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_PlayersHouse_Hns",
+      "layout_version": "hns",
+      "id": "LAYOUT_PW_KALOS_TEAM_MZ_ROOM",
+      "name": "PwKalos_TeamMzRoom_Layout",
+      "width": 15,
+      "height": 9,
+      "border_filepath": "data/layouts/PwKalos_TeamMzRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PwKalos_TeamMzRoom/map.bin"
     }
   ]
 }
