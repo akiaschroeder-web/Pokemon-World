@@ -20,6 +20,7 @@
 #include "constants/rgb.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
+#include "metatile_behavior.h"
 #include "wild_encounter.h"
 #include "field_effect.h"
 #include "fieldmap.h"
@@ -454,6 +455,9 @@ u16 PW_KalosCellCount(void)
     return CellCount();
 }
 
+static bool32 ZygardeDue(void);
+static bool32 FindZygardeSpot(void);
+
 bool32 PW_KalosBump(s16 x, s16 y)
 {
     u8 id = GetObjectEventIdByXY(x, y);
@@ -479,7 +483,7 @@ bool32 PW_KalosBump(s16 x, s16 y)
     FlagSet(flag);
     PlaySE(SE_SHINY);
     n = CellCount();
-    if ((n >= 10 && !FlagGet(FLAG_KALOS_CELLS_10)) || (n >= 50 && !FlagGet(FLAG_KALOS_CELLS_50))
+    if ((n >= 10 && !FlagGet(FLAG_KALOS_CELLS_10) && FindZygardeSpot()) || (n >= 50 && !FlagGet(FLAG_KALOS_CELLS_50))
      || (n >= KALOS_CELLS && !FlagGet(FLAG_KALOS_CELLS_100)))
         sCellMilestone = TRUE;
     return TRUE;
@@ -488,6 +492,8 @@ bool32 PW_KalosBump(s16 x, s16 y)
 // src/field_control_avatar.c, after each step: the Cube's milestones
 bool32 PW_KalosOnStep(void)
 {
+    if (!sCellMilestone && ZygardeDue() && FindZygardeSpot())
+        sCellMilestone = TRUE;   // (10 Cells, and now there's room for Zygarde to appear)
     if (!sCellMilestone)
         return FALSE;
     sCellMilestone = FALSE;
@@ -495,12 +501,81 @@ bool32 PW_KalosOnStep(void)
     return TRUE;
 }
 
-// specialvar: the Cube's next milestone (0 none, 10, 50, 100), its flag set
+// The 10-Cell scene: Zygarde 10% forms on a free tile next to the player (the one they face first). With
+// none free (or surfing), it waits: every step looks again (PW_KalosOnStep).
+#define LOCALID_PW_KALOS_ZYGARDE 224
+static s16 sZygardeX, sZygardeY;
+static u8 sZygardeDir;
+
+static bool32 FindZygardeSpot(void)
+{
+    static const u8 sOrder[][4] = {
+        [DIR_SOUTH] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH},
+        [DIR_NORTH] = {DIR_NORTH, DIR_EAST, DIR_WEST, DIR_SOUTH},
+        [DIR_WEST]  = {DIR_WEST, DIR_NORTH, DIR_SOUTH, DIR_EAST},
+        [DIR_EAST]  = {DIR_EAST, DIR_SOUTH, DIR_NORTH, DIR_WEST},
+    };
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 i, facing = player->facingDirection;
+    s16 x, y;
+
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER) || facing < DIR_SOUTH || facing > DIR_EAST)
+        return FALSE;
+    for (i = 0; i < 4; i++)
+    {
+        u8 dir = sOrder[facing][i];
+        x = player->currentCoords.x;
+        y = player->currentCoords.y;
+        MoveCoords(dir, &x, &y);
+        if (GetCollisionAtCoords(player, x, y, dir) == COLLISION_NONE
+         && !MetatileBehavior_IsWarpDoor(MapGridGetMetatileBehaviorAt(x, y)))
+        {
+            sZygardeX = x;
+            sZygardeY = y;
+            sZygardeDir = dir;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static bool32 ZygardeDue(void)
+{
+    return FlagGet(FLAG_KALOS_CUBE) && !FlagGet(FLAG_KALOS_CELLS_10) && CellCount() >= 10;
+}
+
+// special: Zygarde 10% appears on the tile found, facing the player, who turns to it
+void PW_KalosZygardeAppear(void)
+{
+    static const u8 sFace[] = {
+        [DIR_SOUTH] = MOVEMENT_TYPE_FACE_UP, [DIR_NORTH] = MOVEMENT_TYPE_FACE_DOWN,
+        [DIR_WEST] = MOVEMENT_TYPE_FACE_RIGHT, [DIR_EAST] = MOVEMENT_TYPE_FACE_LEFT,
+    };
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    ObjectEventTurn(player, sZygardeDir);
+    gSpecialVar_0x8004 = GetOppositeDirection(sZygardeDir);   // (Zygarde's facing, for its movements)
+    SpawnSpecialObjectEventParameterized(OBJ_EVENT_GFX_SPECIES(ZYGARDE_10_AURA_BREAK), sFace[sZygardeDir],
+                                         LOCALID_PW_KALOS_ZYGARDE, sZygardeX, sZygardeY, player->currentElevation);
+}
+
+// special: ... and goes into the Cube
+void PW_KalosZygardeHide(void)
+{
+    u8 id;
+
+    if (!TryGetObjectEventIdByLocalIdAndMap(LOCALID_PW_KALOS_ZYGARDE, gSaveBlock1Ptr->location.mapNum,
+                                            gSaveBlock1Ptr->location.mapGroup, &id))
+        RemoveObjectEvent(&gObjectEvents[id]);
+}
+
+// specialvar: the Cube's next milestone (0 none, 10, 50, 100), its flag set (10: only with a free tile for
+// Zygarde to appear on)
 u16 PW_KalosCellMilestone(void)
 {
     u32 n = CellCount();
 
-    if (n >= 10 && !FlagGet(FLAG_KALOS_CELLS_10))
+    if (ZygardeDue() && FindZygardeSpot())
     {
         FlagSet(FLAG_KALOS_CELLS_10);
         return 10;

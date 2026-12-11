@@ -1406,16 +1406,112 @@ PW_Kalos_EventScript_CellMilestoneNext:
 	releaseall
 	end
 
+@ Zygarde 10% forms on a free tile next to the player (src/pw_kalos.c PW_KalosCellMilestone found it)
+.set LOCALID_PW_KALOS_ZYGARDE, 224
 PW_Kalos_EventScript_Cells10:
 	playse SE_SHINY
 	call PW_Kalos_EventScript_ShakeSmall
+	msgbox PW_Text_KalosCells_10, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	special PW_KalosZygardeAppear
+	waitse
+	msgbox PW_Text_KalosCells_10_Form, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_ZYGARDE_10_AURA_BREAK, CRY_MODE_NORMAL
+	setvar VAR_0x8005, 0
+	call PW_Kalos_EventScript_ZygardeMove
+	waitmoncry
+	applymovement LOCALID_PW_KALOS_ZYGARDE, Common_Movement_QuestionMark
+	waitmovement 0
+	msgbox PW_Text_KalosCells_10_Look, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8005, 1
+	call PW_Kalos_EventScript_ZygardeMove
+	msgbox PW_Text_KalosCells_10_Stay, MSGBOX_DEFAULT
+	closemessage
+	playse SE_BALL_OPEN
+	special PW_KalosZygardeHide
+	waitse
 	givemon SPECIES_ZYGARDE_10_AURA_BREAK, 50
 	playfanfare MUS_OBTAIN_ITEM
-	msgbox PW_Text_KalosCells_10, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosCells_10_Got, MSGBOX_DEFAULT
 	waitfanfare
-	playmoncry SPECIES_ZYGARDE_10_AURA_BREAK, CRY_MODE_NORMAL
-	waitmoncry
 	goto PW_Kalos_EventScript_CellMilestoneNext
+
+@ Zygarde sniffs (VAR_0x8005 0) or hops (1), facing the player (VAR_0x8004, a DIR_)
+PW_Kalos_EventScript_ZygardeMove:
+	goto_if_eq VAR_0x8005, 1, PW_Kalos_EventScript_ZygardeHop
+	call_if_eq VAR_0x8004, DIR_SOUTH, PW_Kalos_EventScript_ZygardeSniffDown
+	call_if_eq VAR_0x8004, DIR_NORTH, PW_Kalos_EventScript_ZygardeSniffUp
+	call_if_eq VAR_0x8004, DIR_WEST, PW_Kalos_EventScript_ZygardeSniffLeft
+	call_if_eq VAR_0x8004, DIR_EAST, PW_Kalos_EventScript_ZygardeSniffRight
+	waitmovement 0
+	return
+PW_Kalos_EventScript_ZygardeHop:
+	call_if_eq VAR_0x8004, DIR_SOUTH, PW_Kalos_EventScript_ZygardeHopDown
+	call_if_eq VAR_0x8004, DIR_NORTH, PW_Kalos_EventScript_ZygardeHopUp
+	call_if_eq VAR_0x8004, DIR_WEST, PW_Kalos_EventScript_ZygardeHopLeft
+	call_if_eq VAR_0x8004, DIR_EAST, PW_Kalos_EventScript_ZygardeHopRight
+	waitmovement 0
+	return
+PW_Kalos_EventScript_ZygardeSniffDown:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeSniffDown
+	return
+PW_Kalos_EventScript_ZygardeSniffUp:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeSniffUp
+	return
+PW_Kalos_EventScript_ZygardeSniffLeft:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeSniffLeft
+	return
+PW_Kalos_EventScript_ZygardeSniffRight:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeSniffRight
+	return
+PW_Kalos_EventScript_ZygardeHopDown:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeHopDown
+	return
+PW_Kalos_EventScript_ZygardeHopUp:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeHopUp
+	return
+PW_Kalos_EventScript_ZygardeHopLeft:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeHopLeft
+	return
+PW_Kalos_EventScript_ZygardeHopRight:
+	applymovement LOCALID_PW_KALOS_ZYGARDE, PW_Kalos_Movement_ZygardeHopRight
+	return
+
+PW_Kalos_Movement_ZygardeSniffDown:
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	step_end
+PW_Kalos_Movement_ZygardeSniffUp:
+	walk_in_place_faster_up
+	walk_in_place_faster_up
+	step_end
+PW_Kalos_Movement_ZygardeSniffLeft:
+	walk_in_place_faster_left
+	walk_in_place_faster_left
+	step_end
+PW_Kalos_Movement_ZygardeSniffRight:
+	walk_in_place_faster_right
+	walk_in_place_faster_right
+	step_end
+PW_Kalos_Movement_ZygardeHopDown:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+PW_Kalos_Movement_ZygardeHopUp:
+	jump_in_place_up
+	jump_in_place_up
+	step_end
+PW_Kalos_Movement_ZygardeHopLeft:
+	jump_in_place_left
+	jump_in_place_left
+	step_end
+PW_Kalos_Movement_ZygardeHopRight:
+	jump_in_place_right
+	jump_in_place_right
+	step_end
 
 PW_Kalos_EventScript_Cells50:
 	playse SE_SHINY

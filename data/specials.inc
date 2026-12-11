@@ -724,6 +724,8 @@ gSpecials::
 	def_special PW_KalosCellCount
 	def_special PW_KalosChampIsSerena
 	def_special PW_KalosRingPlaceOk
+	def_special PW_KalosZygardeAppear
+	def_special PW_KalosZygardeHide
 	def_special PW_KalosCellMilestone
 	def_special PW_KalosZygardePowerConstruct
 	@ Pokémon World: the Alola story (src/pw_alola.c)

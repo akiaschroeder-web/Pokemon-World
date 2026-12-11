@@ -116,13 +116,23 @@ Scene("Zygarde's Cells", "everywhere in Hyperspace Johto", [
     N("100 Cells across 84 maps (cells.json). A Cell is a small green twinkle on the ground (NEW: looping "
       "sparkle sprite, recoloured [FLDEFF_SPARKLE]). Stepping on one collects it silently: a soft chime and "
       "a brief green flash at the player's feet, no text box. Milestones show a message."),
+    N("At 10, once there's a free tile next to the player (checked again at every step until there is): the "
+      "Cube shakes [ShakeCamera, small], green light spills out onto that tile, and Zygarde 10% Forme forms "
+      "there, facing the player."),
     T("KalosCells_10",
       (None, "The Zygarde Cube is shaking!"),
-      (None, "Ten Cells came together into a small, quick shape. It sniffed the air, looked at {PLAYER}, and "
-             "decided to stay."),
+      (None, "Green light is spilling out of it!")),
+    T("KalosCells_10_Form",
+      (None, "Ten Cells came together into a small, quick shape.")),
+    N("[cry: Zygarde 10%] It sniffs the air [walk in place, fast] and looks up at the player [emote ?]."),
+    T("KalosCells_10_Look",
+      (None, "It sniffed the air, looked at {PLAYER}...")),
+    N("[jump in place]"),
+    T("KalosCells_10_Stay",
+      (None, "...and decided to stay.")),
+    N("[the Cube draws it in; fanfare] Zygarde joins the party (or the PC)."),
+    T("KalosCells_10_Got",
       (None, "{PLAYER} received Zygarde, 10% Forme!")),
-    N("[FLDEFF_SPARKLE, green, x5, circling the player] [cry: Zygarde 10%] [FLDEFF_POKEBALL_TRAIL] Zygarde "
-      "joins the party (or the PC)."),
     T("KalosCells_50",
       (None, "The Zygarde Cube is glowing brightly!"),
       (None, "Zygarde can now take its 50% Forme. Choose its Forme at the Cube.")),

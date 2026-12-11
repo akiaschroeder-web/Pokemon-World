@@ -1421,9 +1421,19 @@ PW_Text_KalosHyper_Gyms_3::
 
 PW_Text_KalosCells_10::
 	.string "The Zygarde Cube is shaking!\p"
+	.string "Green light is spilling out of it!$"
+
+PW_Text_KalosCells_10_Form::
 	.string "Ten Cells came together into a small,\n"
-	.string "quick shape. It sniffed the air, looked\l"
-	.string "at {PLAYER}, and decided to stay.\p"
+	.string "quick shape.$"
+
+PW_Text_KalosCells_10_Look::
+	.string "It sniffed the air, looked at {PLAYER}...$"
+
+PW_Text_KalosCells_10_Stay::
+	.string "...and decided to stay.$"
+
+PW_Text_KalosCells_10_Got::
 	.string "{PLAYER} received Zygarde, 10% Forme!$"
 
 PW_Text_KalosCells_50::
