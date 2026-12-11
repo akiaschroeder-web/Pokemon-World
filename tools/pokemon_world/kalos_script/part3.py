@@ -618,4 +618,23 @@ Scene("Hoopa", "Hyperspace MtSilver_SummitDay_Hns, 10,6 (where Red stands)", [
     N("If Hoopa is caught, it holds the Prison Bottle (or the bottle is found where it sat). The summit "
       "returns to its ordinary inverted stillness."),
 ]),
+Scene("Kalos Gym Badges", "each Hyperspace Gym, after the leader's battle line", [
+    N("The leader hands over their Badge (its fanfare plays); it shows in the Badge Case's Kalos row."),
+    T("KalosBadge_Viola",
+      (None, "{PLAYER} received the BUG BADGE!")),
+    T("KalosBadge_Ramos",
+      (None, "{PLAYER} received the PLANT BADGE!")),
+    T("KalosBadge_Clemont",
+      (None, "{PLAYER} received the VOLTAGE BADGE!")),
+    T("KalosBadge_Korrina",
+      (None, "{PLAYER} received the RUMBLE BADGE!")),
+    T("KalosBadge_Grant",
+      (None, "{PLAYER} received the CLIFF BADGE!")),
+    T("KalosBadge_Olympia",
+      (None, "{PLAYER} received the PSYCHIC BADGE!")),
+    T("KalosBadge_Wulfric",
+      (None, "{PLAYER} received the ICEBERG BADGE!")),
+    T("KalosBadge_Valerie",
+      (None, "{PLAYER} received the FAIRY BADGE!")),
+]),
 ]

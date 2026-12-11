@@ -512,7 +512,9 @@ def gyms(groups, lines):
                   f'\tgoto {L}Won', '',
                   f'{L}Idle:', f'\tmsgbox PW_Text_Kalos{name}_Idle, MSGBOX_DEFAULT', '\treleaseall', '\tend', '',
                   f'{L}Won:', '\tspecial PW_KalosBufferNames', f'\tsetflag FLAG_KALOS_GYM_AFTER + {i}',
-                  f'\tmsgbox PW_Text_Kalos{bat}Battle_After, MSGBOX_DEFAULT']
+                  f'\tmsgbox PW_Text_Kalos{bat}Battle_After, MSGBOX_DEFAULT',
+                  # the Badge (the Badge Case's Kalos row follows FLAG_KALOS_GYM_AFTER, src/pokemon_world.c)
+                  '\tplayfanfare MUS_OBTAIN_BADGE', f'\tmsgbox PW_Text_KalosBadge_{name}, MSGBOX_DEFAULT', '\twaitfanfare']
         for lab, who in text_labels(f'Kalos{name}_After') + (text_labels('KalosKorrina_End') if name == 'Korrina' else []):
             say(lines, lab, who)
         lines += ['\treleaseall', '\tend', '']

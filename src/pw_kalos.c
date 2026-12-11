@@ -7,6 +7,7 @@
 #include "battle.h"
 #include "battle_setup.h"
 #include "event_data.h"
+#include "item.h"
 #include "pokemon.h"
 #include "pokemon_world.h"
 #include "string_util.h"
@@ -106,6 +107,12 @@ static void BufferRank(u32 rank)
 u16 PW_KalosRank(void)
 {
     return Rank();
+}
+
+// special: STR_VAR_3 the player's rank (the Royale Card)
+void PW_KalosBufferRank(void)
+{
+    BufferRank(Rank());
 }
 
 // specialvar (VAR_0x8004 = the Trainer): ROYALE_NOT_YET (STR_VAR_3 their rank), _READY or _BEATEN
@@ -382,6 +389,14 @@ void PW_KalosOnEnterMap(void)
 {
     if (FlagGet(FLAG_KALOS_IN_HYPER) && !IsHyperPlace(gMapHeader.regionMapSectionId, gSaveBlock1Ptr->location.mapGroup))
         FlagClear(FLAG_KALOS_IN_HYPER);
+    // the membership's Royale Card and Team MZ Badge became key items later: saves that joined before get them
+    if (FlagGet(FLAG_KALOS_JOINED))
+    {
+        if (!CheckBagHasItem(ITEM_ROYALE_CARD, 1))
+            AddBagItem(ITEM_ROYALE_CARD, 1);
+        if (!CheckBagHasItem(ITEM_TEAM_MZ_BADGE, 1))
+            AddBagItem(ITEM_TEAM_MZ_BADGE, 1);
+    }
 }
 
 // The Gym rooms (tools/pokemon_world/kalos_world.py)

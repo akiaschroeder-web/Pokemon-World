@@ -183,8 +183,12 @@ PW_Alola_Text_HauPartnerInBox:
 ''')
 
 # ---------------------------------------------------------------- Captains and Kahunas
-def trial(name, trainer, item, meet, before=None, gate=None, notyet=None, extra_after=''):
-    """talk -> (gate) -> meet text -> intro -> battle -> reward text -> item"""
+def trial(name, trainer, item, meet, before=None, gate=None, notyet=None, extra_after='', symbol=False):
+    """talk -> (gate) -> meet text -> intro -> battle -> reward text -> item (-> a captain's Trial Symbol: it shows
+    in the Badge Case, src/badge_case.c, which counts the captains beaten)"""
+    if symbol:
+        extra_after = (f'\tplayfanfare MUS_OBTAIN_BADGE\n\tmsgbox PW_Text_Alola{name}_Symbol, MSGBOX_DEFAULT\n'
+                       f'\twaitfanfare\n') + extra_after
     g = ''
     if gate:
         g = ''.join(f'\tgoto_if_not_defeated TRAINER_PW_ALOLA_{t}, {P}{name}NotYet\n' for t in gate[0])
@@ -220,13 +224,13 @@ def trial(name, trainer, item, meet, before=None, gate=None, notyet=None, extra_
 ''' if gate else ''))
 
 
-trial('Ilima', 'ILIMA', 'NORMALIUM_Z', 'Meet')
-trial('Kiawe', 'KIAWE', 'FIRIUM_Z', 'Meet')
-trial('Sophocles', 'SOPHOCLES', 'ELECTRIUM_Z', 'Meet')
-trial('Lana', 'LANA', 'WATERIUM_Z', 'Meet')
-trial('Mallow', 'MALLOW', 'GRASSIUM_Z', 'Meet')
-trial('Mina', 'MINA', 'FAIRIUM_Z', 'Meet')
-trial('Acerola', 'ACEROLA', 'GHOSTIUM_Z', 'Meet')
+trial('Ilima', 'ILIMA', 'NORMALIUM_Z', 'Meet', symbol=True)
+trial('Kiawe', 'KIAWE', 'FIRIUM_Z', 'Meet', symbol=True)
+trial('Sophocles', 'SOPHOCLES', 'ELECTRIUM_Z', 'Meet', symbol=True)
+trial('Lana', 'LANA', 'WATERIUM_Z', 'Meet', symbol=True)
+trial('Mallow', 'MALLOW', 'GRASSIUM_Z', 'Meet', symbol=True)
+trial('Mina', 'MINA', 'FAIRIUM_Z', 'Meet', symbol=True)
+trial('Acerola', 'ACEROLA', 'GHOSTIUM_Z', 'Meet', symbol=True)
 trial('Hala', 'HALA', 'FIGHTINIUM_Z', 'Ready', gate=(['ILIMA', 'KIAWE'], []))
 trial('Olivia', 'OLIVIA', 'ROCKIUM_Z', 'Meet', gate=(['KIAWE', 'LANA', 'MALLOW'], []))
 trial('Nanu', 'NANU', 'DARKINIUM_Z', 'Meet', gate=(['SOPHOCLES', 'ACEROLA', 'PLUMERIA'], []))

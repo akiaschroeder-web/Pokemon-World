@@ -828,6 +828,21 @@ void ItemUseOutOfBattle_HyperspaceRing(u8 taskId)
     SetUpItemUseOnFieldCallback(taskId);
 }
 
+// Pokémon World: the Royale Card shows your rank (data/scripts/pw_kalos.inc)
+static void ItemUseOnFieldCB_RoyaleCard(u8 taskId)
+{
+    extern const u8 PW_Kalos_EventScript_RoyaleCardItem[];
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(PW_Kalos_EventScript_RoyaleCardItem);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_RoyaleCard(u8 taskId)
+{
+    sItemUseOnFieldCB = ItemUseOnFieldCB_RoyaleCard;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_BadgeCase(u8 taskId)
 {
     if (!gTasks[taskId].tUsingRegisteredKeyItem)

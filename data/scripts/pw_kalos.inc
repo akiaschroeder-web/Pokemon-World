@@ -333,6 +333,7 @@ PW_Kalos_EventScript_RoomMembershipYes::
 	applymovement LOCALID_PW_KALOS_ROOM_NAVEEN, PW_Kalos_Movement_NaveenBadge
 	waitmovement 0
 	msgbox PW_Text_KalosRoom_MembershipYes_2, MSGBOX_DEFAULT
+	call PW_Kalos_EventScript_GiveMZBadge
 	closemessage
 	applymovement LOCALID_PW_KALOS_ROOM_NAVEEN, PW_Kalos_Movement_StepBackFromPlayer
 	applymovement LOCALID_PW_KALOS_ROOM_LIDA, PW_Kalos_Movement_LidaRushes
@@ -350,6 +351,7 @@ PW_Kalos_EventScript_RoomMembershipYes::
 	waitmovement 0
 	msgbox PW_Text_KalosRoom_MembershipYes_5, MSGBOX_DEFAULT
 	setflag FLAG_KALOS_JOINED
+	additem ITEM_ROYALE_CARD
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
 	closemessage
@@ -761,12 +763,14 @@ PW_Kalos_EventScript_RoomFriendAsk:
 	applymovement LOCALID_PW_KALOS_ROOM_NAVEEN, PW_Kalos_Movement_WalkInPlaceSlowDown
 	waitmovement 0
 	msgbox PW_Text_KalosRoom_MembershipYes_2, MSGBOX_DEFAULT
+	call PW_Kalos_EventScript_GiveMZBadge
 	applymovement LOCALID_PW_KALOS_ROOM_LIDA, PW_Kalos_Movement_Heart
 	waitmovement 0
 	msgbox PW_Text_KalosRoom_MembershipYes_3, MSGBOX_DEFAULT
 	msgbox PW_Text_KalosRoom_MembershipYes_4, MSGBOX_DEFAULT
 	msgbox PW_Text_KalosRoom_MembershipYes_5, MSGBOX_DEFAULT
 	setflag FLAG_KALOS_JOINED
+	additem ITEM_ROYALE_CARD
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
 	msgbox PW_Text_KalosRoom_MembershipYes_6, MSGBOX_DEFAULT
@@ -2060,3 +2064,19 @@ PW_Kalos_Movement_TalkWalkIn:
 PW_Kalos_EventScript_RoofFloetteToPC:
 	msgbox PW_Text_KalosRoof_FloetteToPC, MSGBOX_DEFAULT
 	return
+
+@ the membership: Naveen's badge (a key item; its Badge Case slot follows FLAG_KALOS_JOINED)
+PW_Kalos_EventScript_GiveMZBadge::
+	additem ITEM_TEAM_MZ_BADGE
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox PW_Text_KalosRoom_GotMZBadge, MSGBOX_DEFAULT
+	waitfanfare
+	return
+
+@ the Royale Card, used from the Bag (src/item_use.c): the player's rank
+PW_Kalos_EventScript_RoyaleCardItem::
+	lockall
+	special PW_KalosBufferRank
+	msgbox PW_Text_KalosRoyale_CardCheck, MSGBOX_DEFAULT
+	releaseall
+	end

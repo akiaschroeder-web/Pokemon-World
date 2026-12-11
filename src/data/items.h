@@ -16779,6 +16779,38 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_HyperspaceRing,
     },
 
+    [ITEM_ROYALE_CARD] =
+    {
+        .name = ITEM_NAME("Royale Card"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "The Goldenrod\n"
+            "Royale's card. It\n"
+            "shows your rank."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_RoyaleCard,
+        .iconPic = gItemIcon_RoyaleCard,
+        .iconPalette = gItemIconPalette_RoyaleCard,
+    },
+
+    [ITEM_TEAM_MZ_BADGE] =
+    {
+        .name = ITEM_NAME("Team MZ Badge"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Team MZ's enamel\n"
+            "badge. It marks an\n"
+            "honorary member."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_TeamMZBadge,
+        .iconPalette = gItemIconPalette_TeamMZBadge,
+    },
+
     [ITEM_SHADOW_BALL] =
     {
         .name = ITEM_NAME("Shadow Ball"),

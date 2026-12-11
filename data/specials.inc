@@ -730,6 +730,7 @@ gSpecials::
 	def_special PW_KalosHeroRematchTrainer
 	def_special PW_KalosGiveFloette
 	def_special PW_KalosHasFloette
+	def_special PW_KalosBufferRank
 	def_special PW_KalosCellMilestone
 	def_special PW_KalosZygardePowerConstruct
 	@ Pokémon World: the Alola story (src/pw_alola.c)

@@ -1298,6 +1298,9 @@ PW_Kalos_EventScript_HyperGymViolaWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 0
 	msgbox PW_Text_KalosViolaBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Viola, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0
@@ -1378,6 +1381,9 @@ PW_Kalos_EventScript_HyperGymRamosWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 1
 	msgbox PW_Text_KalosRamosBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Ramos, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0
@@ -1458,6 +1464,9 @@ PW_Kalos_EventScript_HyperGymClemontWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 2
 	msgbox PW_Text_KalosClemontBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Clemont, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0
@@ -1562,6 +1571,9 @@ PW_Kalos_EventScript_HyperGymKorrinaWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 3
 	msgbox PW_Text_KalosKorrinaMemoryBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Korrina, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0
@@ -1654,6 +1666,9 @@ PW_Kalos_EventScript_HyperGymGrantWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 4
 	msgbox PW_Text_KalosGrantBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Grant, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0
@@ -1738,6 +1753,9 @@ PW_Kalos_EventScript_HyperGymOlympiaWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 5
 	msgbox PW_Text_KalosOlympiaBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Olympia, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0
@@ -1826,6 +1844,9 @@ PW_Kalos_EventScript_HyperGymWulfricWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 6
 	msgbox PW_Text_KalosWulfricBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Wulfric, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0
@@ -1906,6 +1927,9 @@ PW_Kalos_EventScript_HyperGymValerieWon:
 	special PW_KalosBufferNames
 	setflag FLAG_KALOS_GYM_AFTER + 7
 	msgbox PW_Text_KalosValerieBattle_After, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_KalosBadge_Valerie, MSGBOX_DEFAULT
+	waitfanfare
 	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
 	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
 	waitmovement 0

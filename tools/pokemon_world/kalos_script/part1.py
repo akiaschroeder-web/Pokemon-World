@@ -157,6 +157,9 @@ Scene("Team MZ's room", "the new room above GoldenrodCity_House2_Hns", [
                    "It's a huge deal. Please say yes.")),
     N("YES/NO. NO: {FRIEND} deflates [emote ...], then rallies: the offer stands, ask again any time (talking "
       "to {FRIEND} repeats the question)."),
+    N("After Naveen's badge line: the badge is a key item (it also has a slot in the Badge Case)."),
+    T("KalosRoom_GotMZBadge",
+      (None, "{PLAYER} received the TEAM MZ BADGE!")),
     T("KalosRoom_MembershipNo",
       ("{FRIEND}", "That's... fine! Totally fine. Think it over. Sleep on it. Sleep on it in Goldenrod, ideally."),
       N("{FRIEND} points at the door [face down]. It creaks on its own [ShakeCamera, tiny]."),
@@ -167,7 +170,8 @@ Scene("Team MZ's room", "the new room above GoldenrodCity_House2_Hns", [
       N("Naveen walks over from the table [walk] with something small in his hand and stops in front of"
         " the player."),
       ("NAVEEN", "I made it last night. I didn't know who it was for yet. Now I do."),
-      (None, "Naveen pinned a small enamel badge to {PLAYER}'s collar. A Z and an A, crossed, in Lumiose gold."),
+      (None, "Naveen pinned a small enamel badge to {PLAYER}'s collar: Team MZ's M and Z, swept together in "
+             "bright colors."),
       ("NAVEEN", "Gold thread wouldn't hold up on the road. Enamel will."),
       N("Naveen steps back to look at the badge [step back]. Lida rushes in beside the player [walk, "
         "fast] [emote heart]."),

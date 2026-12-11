@@ -15,6 +15,8 @@
 #include "malloc.h"
 #include "script_menu.h"
 #include "constants/trainers.h"
+#include "constants/opponents.h"
+#include "battle_setup.h"
 #include "constants/characters.h"
 
 // Pokémon World: starting region and character designs.
@@ -747,11 +749,36 @@ static const u8 sFieldMoveBadges[][REGION_UNOVA + 1] =
     [FIELD_MOVE_WATERFALL] = { [REGION_KANTO] = 7, [REGION_JOHTO] = 8, [REGION_HOENN] = 8, [REGION_SINNOH] = 8 },
 };
 
+// Kalos: the Hyperspace Gyms (the Kalos update, src/pw_kalos.c), in the Kalos order (Bug, Cliff, Rumble, Plant,
+// Voltage, Fairy, Psychic, Iceberg): each is the flag set when its leader is beaten (FLAG_KALOS_GYM_AFTER + the
+// Gym's place in tools/pokemon_world/kalos_world.py GYMS: Viola, Ramos, Clemont, Korrina, Grant, Olympia,
+// Wulfric, Valerie).
+static const u8 sKalosBadgeGyms[PW_BADGES_PER_REGION] = {0, 4, 3, 1, 2, 7, 5, 6};
+
+// Alola: the seven Trial Symbols, one per captain beaten (Normal, Water, Fire, Grass, Electric, Ghost, Fairy)
+static const u16 sAlolaCaptains[] =
+{
+    TRAINER_PW_ALOLA_ILIMA, TRAINER_PW_ALOLA_LANA, TRAINER_PW_ALOLA_KIAWE, TRAINER_PW_ALOLA_MALLOW,
+    TRAINER_PW_ALOLA_SOPHOCLES, TRAINER_PW_ALOLA_ACEROLA, TRAINER_PW_ALOLA_MINA,
+};
+
 bool32 PW_HasBadge(enum Region region, u32 badgeIndex)
 {
-    if (region >= ARRAY_COUNT(sBadgeFlags) || sBadgeFlags[region][0] == 0 || badgeIndex >= PW_BADGES_PER_REGION)
+    if (badgeIndex >= PW_BADGES_PER_REGION)
+        return FALSE;
+    if (region == REGION_KALOS)
+        return FlagGet(FLAG_KALOS_GYM_AFTER + sKalosBadgeGyms[badgeIndex]);
+    if (region == REGION_ALOLA)
+        return badgeIndex < ARRAY_COUNT(sAlolaCaptains) && HasTrainerBeenFought(sAlolaCaptains[badgeIndex]);
+    if (region >= ARRAY_COUNT(sBadgeFlags) || sBadgeFlags[region][0] == 0)
         return FALSE;
     return FlagGet(sBadgeFlags[region][badgeIndex]);
+}
+
+// How many badges a region has: 8, but Alola's 7 Trial Symbols
+u32 PW_BadgesInRegion(enum Region region)
+{
+    return region == REGION_ALOLA ? ARRAY_COUNT(sAlolaCaptains) : PW_BADGES_PER_REGION;
 }
 
 u32 PW_CountBadges(enum Region region)

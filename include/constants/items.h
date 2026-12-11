@@ -1191,7 +1191,9 @@ enum __attribute__((packed)) Item
 
     ITEM_AZURE_FLUTE = 989,   // Pokémon World: Platinum's event flute; at Spear Pillar's summit it opens the way to the Hall of Origin
     ITEM_HYPERSPACE_RING = 990, // Pokémon World: the Kalos update's way back to Hyperspace Johto (held up at Goldenrod's crossroads)
-    ITEMS_COUNT = ITEM_HYPERSPACE_RING + 1,
+    ITEM_ROYALE_CARD = 991,     // Pokémon World: the Goldenrod Royale's card (shows your rank)
+    ITEM_TEAM_MZ_BADGE = 992,   // Pokémon World: Team MZ's honorary-member badge (also in the Badge Case)
+    ITEMS_COUNT = ITEM_TEAM_MZ_BADGE + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

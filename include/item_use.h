@@ -11,6 +11,7 @@ void ItemUseOutOfBattle_CoinCase(u8 taskId);
 void ItemUseOutOfBattle_BadgeCase(u8 taskId);
 void ItemUseOutOfBattle_OutfitCase(u8 taskId);
 void ItemUseOutOfBattle_HyperspaceRing(u8 taskId);
+void ItemUseOutOfBattle_RoyaleCard(u8 taskId);
 void ItemUseOutOfBattle_HnsRadio(u8 taskId); // Pokémon World: Johto Radio (Heart & Soul)
 void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId);
 void ItemUseOutOfBattle_PowderJar(u8 taskId);

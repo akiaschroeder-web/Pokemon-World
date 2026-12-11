@@ -201,6 +201,6 @@ Scene("Key items", "descriptions", [
       (None, "A small golden ring left by Hoopa. Hold it up at Goldenrod's crossroads to open the way to "
              "Hyperspace Johto.")),
     T("KalosItem_TeamMZBadge",
-      (None, "A Team MZ badge, a Z and an A crossed in gold enamel. It marks an honorary member.")),
+      (None, "Team MZ's badge: an M and a Z swept together in bright enamel. It marks an honorary member.")),
 ]),
 ]

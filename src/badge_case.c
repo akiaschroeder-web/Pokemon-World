@@ -16,20 +16,37 @@
 #include "task.h"
 #include "text.h"
 #include "window.h"
+#include "event_data.h"
+#include "constants/flags.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-// Pokémon World: the Badge Case. One row per region with its 8 badges;
-// badges you haven't earned yet show as dark outlines.
+// Pokémon World: the Badge Case. One row per region with its badges; badges you haven't earned yet
+// show as dark outlines. Two pages (Left/Right or L/R): Kanto to Unova, then Kalos, Alola's Trial Symbols
+// and Team MZ's badge.
 //
 // Badge art: Hoenn from Emerald, Kanto from FireRed, Sinnoh from the Sinnoh
 // project, Johto from Pokémon Heart & Soul (see PROJECT_CREDITS.md), Unova from
 // Pokémon Black's Trainer Card (a/0/4/0: cells 0-7 of file 45, graphics 27, palette 2),
-// shrunk from up to 32x64 to fit 14x14 with a 1px outline.
+// shrunk from up to 32x64 to fit 14x14 with a 1px outline. Kalos, Alola and Team MZ:
+// tools/pokemon_world/badge_art/make.py.
 
-enum { BADGE_ROW_KANTO, BADGE_ROW_JOHTO, BADGE_ROW_HOENN, BADGE_ROW_SINNOH, BADGE_ROW_UNOVA, BADGE_ROW_COUNT };
+enum
+{
+    BADGE_ROW_KANTO, BADGE_ROW_JOHTO, BADGE_ROW_HOENN, BADGE_ROW_SINNOH, BADGE_ROW_UNOVA,
+    BADGE_ROW_KALOS, BADGE_ROW_ALOLA, BADGE_ROW_MZ,
+    BADGE_ROW_COUNT
+};
 
-static const u8 sRowRegions[BADGE_ROW_COUNT] = {REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH, REGION_UNOVA};
+#define ROWS_PER_PAGE   5
+#define PAGE_COUNT      2
+#define PAGE_OF(row)    ((row) / ROWS_PER_PAGE)
+
+// (Team MZ's row is no region: its one badge is the membership)
+static const u8 sRowRegions[BADGE_ROW_COUNT] =
+{
+    REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH, REGION_UNOVA, REGION_KALOS, REGION_ALOLA, REGION_NONE
+};
 
 static const u8 *const sRowNames[BADGE_ROW_COUNT] =
 {
@@ -38,6 +55,9 @@ static const u8 *const sRowNames[BADGE_ROW_COUNT] =
     COMPOUND_STRING("HOENN"),
     COMPOUND_STRING("SINNOH"),
     COMPOUND_STRING("UNOVA"),
+    COMPOUND_STRING("KALOS"),
+    COMPOUND_STRING("ALOLA"),
+    COMPOUND_STRING("TEAM MZ"),
 };
 
 // Each sheet is 128x16: eight 16x16 badges side by side.
@@ -46,14 +66,28 @@ static const u32 sBadgeTiles_Johto[]  = INCGFX_U32("graphics/badge_case/johto.pn
 static const u32 sBadgeTiles_Hoenn[]  = INCGFX_U32("graphics/badge_case/hoenn.png", ".4bpp");
 static const u32 sBadgeTiles_Sinnoh[] = INCGFX_U32("graphics/badge_case/sinnoh.png", ".4bpp");
 static const u32 sBadgeTiles_Unova[]  = INCGFX_U32("graphics/badge_case/unova.png", ".4bpp");
+static const u32 sBadgeTiles_Kalos[]  = INCGFX_U32("graphics/badge_case/kalos.png", ".4bpp");
+static const u32 sBadgeTiles_Alola[]  = INCGFX_U32("graphics/badge_case/alola.png", ".4bpp");
+static const u32 sBadgeTiles_MZ[]     = INCGFX_U32("graphics/badge_case/mz.png", ".4bpp");
 static const u16 sBadgePal_Kanto[]  = INCGFX_U16("graphics/badge_case/kanto.png", ".gbapal");
 static const u16 sBadgePal_Johto[]  = INCGFX_U16("graphics/badge_case/johto.png", ".gbapal");
 static const u16 sBadgePal_Hoenn[]  = INCGFX_U16("graphics/badge_case/hoenn.png", ".gbapal");
 static const u16 sBadgePal_Sinnoh[] = INCGFX_U16("graphics/badge_case/sinnoh.png", ".gbapal");
 static const u16 sBadgePal_Unova[]  = INCGFX_U16("graphics/badge_case/unova.png", ".gbapal");
+static const u16 sBadgePal_Kalos[]  = INCGFX_U16("graphics/badge_case/kalos.png", ".gbapal");
+static const u16 sBadgePal_Alola[]  = INCGFX_U16("graphics/badge_case/alola.png", ".gbapal");
+static const u16 sBadgePal_MZ[]     = INCGFX_U16("graphics/badge_case/mz.png", ".gbapal");
 
-static const u32 *const sBadgeTiles[BADGE_ROW_COUNT] = {sBadgeTiles_Kanto, sBadgeTiles_Johto, sBadgeTiles_Hoenn, sBadgeTiles_Sinnoh, sBadgeTiles_Unova};
-static const u16 *const sBadgePals[BADGE_ROW_COUNT] = {sBadgePal_Kanto, sBadgePal_Johto, sBadgePal_Hoenn, sBadgePal_Sinnoh, sBadgePal_Unova};
+static const u32 *const sBadgeTiles[BADGE_ROW_COUNT] =
+{
+    sBadgeTiles_Kanto, sBadgeTiles_Johto, sBadgeTiles_Hoenn, sBadgeTiles_Sinnoh, sBadgeTiles_Unova,
+    sBadgeTiles_Kalos, sBadgeTiles_Alola, sBadgeTiles_MZ,
+};
+static const u16 *const sBadgePals[BADGE_ROW_COUNT] =
+{
+    sBadgePal_Kanto, sBadgePal_Johto, sBadgePal_Hoenn, sBadgePal_Sinnoh, sBadgePal_Unova,
+    sBadgePal_Kalos, sBadgePal_Alola, sBadgePal_MZ,
+};
 
 #define TILES_PER_SHEET   32        // 16 tiles wide x 2 tiles tall
 #define SHEET_SIZE        (TILES_PER_SHEET * TILE_SIZE_4BPP)
@@ -61,13 +95,13 @@ static const u16 *const sBadgePals[BADGE_ROW_COUNT] = {sBadgePal_Kanto, sBadgePa
 // would repeat over the whole background.
 #define SHEET_TILE(row)   (1 + (row) * TILES_PER_SHEET)
 #define PAL_EARNED(row)   (1 + (row))
-#define PAL_MISSING(row)  (1 + BADGE_ROW_COUNT + (row))
+#define PAL_MISSING       (1 + BADGE_ROW_COUNT)   // one flat color for every badge not yet earned
 #define PAL_TEXT          15
 
 // Layout, in 8x8 tiles.
 #define BADGE_X           6         // first badge column
 #define BADGE_STEP_X      3         // 16px badge + 8px gap
-#define ROW_Y(row)        (4 + (row) * 3)   // five rows: 4, 7, 10, 13, 16
+#define ROW_Y(row)        (4 + ((row) % ROWS_PER_PAGE) * 3)   // five rows a page: 4, 7, 10, 13, 16
 
 #define BG_COLOR          RGB(4, 6, 12)
 #define MISSING_COLOR     RGB(9, 11, 17)
@@ -88,6 +122,7 @@ static const struct WindowTemplate sWindowTemplates[] =
 
 static EWRAM_DATA MainCallback sExitCallback = NULL;
 static EWRAM_DATA u16 *sTilemap = NULL;
+static EWRAM_DATA u8 sPage = 0;
 
 static void MainCB2(void);
 static void VBlankCB(void);
@@ -98,7 +133,18 @@ static void Task_WaitFadeOut(u8 taskId);
 void ShowBadgeCase(MainCallback exitCallback)
 {
     sExitCallback = exitCallback;
+    sPage = 0;
     SetMainCallback2(CB2_ShowBadgeCase);
+}
+
+static u32 RowBadges(u32 row)
+{
+    return row == BADGE_ROW_MZ ? 1 : PW_BadgesInRegion(sRowRegions[row]);
+}
+
+static bool32 RowHasBadge(u32 row, u32 badge)
+{
+    return row == BADGE_ROW_MZ ? FlagGet(FLAG_KALOS_JOINED) : PW_HasBadge(sRowRegions[row], badge);
 }
 
 static void LoadBadgeGraphics(void)
@@ -110,27 +156,29 @@ static void LoadBadgeGraphics(void)
     {
         LoadBgTiles(1, sBadgeTiles[row], SHEET_SIZE, SHEET_TILE(row));
         LoadPalette(sBadgePals[row], BG_PLTT_ID(PAL_EARNED(row)), PLTT_SIZE_4BPP);
-
-        // Badges not yet earned: the same shape in one flat color.
-        missing[0] = 0;
-        for (i = 1; i < 16; i++)
-            missing[i] = MISSING_COLOR;
-        LoadPalette(missing, BG_PLTT_ID(PAL_MISSING(row)), PLTT_SIZE_4BPP);
     }
+    // Badges not yet earned: the same shape in one flat color.
+    missing[0] = 0;
+    for (i = 1; i < 16; i++)
+        missing[i] = MISSING_COLOR;
+    LoadPalette(missing, BG_PLTT_ID(PAL_MISSING), PLTT_SIZE_4BPP);
 }
 
 static void DrawBadges(void)
 {
     u32 row, badge;
 
+    memset(sTilemap, 0, BG_SCREEN_SIZE);
     for (row = 0; row < BADGE_ROW_COUNT; row++)
     {
-        for (badge = 0; badge < PW_BADGES_PER_REGION; badge++)
+        if (PAGE_OF(row) != sPage)
+            continue;
+        for (badge = 0; badge < RowBadges(row); badge++)
         {
             u32 x = BADGE_X + badge * BADGE_STEP_X;
             u32 y = ROW_Y(row);
             u32 firstTile = SHEET_TILE(row) + badge * 2;
-            u32 pal = PW_HasBadge(sRowRegions[row], badge) ? PAL_EARNED(row) : PAL_MISSING(row);
+            u32 pal = RowHasBadge(row, badge) ? PAL_EARNED(row) : PAL_MISSING;
 
             sTilemap[y * 32 + x]           = (firstTile)      | (pal << 12);
             sTilemap[y * 32 + x + 1]       = (firstTile + 1)  | (pal << 12);
@@ -149,13 +197,26 @@ static void DrawText(void)
 
     FillWindowPixelBuffer(WIN_TEXT, PIXEL_FILL(0));
     AddTextPrinterParameterized4(WIN_TEXT, FONT_NORMAL, 8, 4, 0, 0, sColor, TEXT_SKIP_DRAW, COMPOUND_STRING("BADGE CASE"));
+    // the page, and which way the other one is
+    end = StringCopy(gStringVar1, sPage > 0 ? COMPOUND_STRING("{LEFT_ARROW} ") : COMPOUND_STRING("  "));
+    end = ConvertIntToDecimalStringN(end, sPage + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    end = StringCopy(end, COMPOUND_STRING("/"));
+    end = ConvertIntToDecimalStringN(end, PAGE_COUNT, STR_CONV_MODE_LEFT_ALIGN, 1);
+    if (sPage + 1 < PAGE_COUNT)
+        StringCopy(end, COMPOUND_STRING(" {RIGHT_ARROW}"));
+    AddTextPrinterParameterized4(WIN_TEXT, FONT_NORMAL, 184, 4, 0, 0, sColor, TEXT_SKIP_DRAW, gStringVar1);
     for (row = 0; row < BADGE_ROW_COUNT; row++)
     {
-        u32 y = ROW_Y(row) * 8 - 3;
+        u32 y = ROW_Y(row) * 8 - 3, i, count = 0;
 
+        if (PAGE_OF(row) != sPage)
+            continue;
+        for (i = 0; i < RowBadges(row); i++)
+            count += RowHasBadge(row, i);
         AddTextPrinterParameterized4(WIN_TEXT, FONT_NORMAL, 4, y, 0, 0, sColor, TEXT_SKIP_DRAW, sRowNames[row]);
-        end = ConvertIntToDecimalStringN(gStringVar1, PW_CountBadges(sRowRegions[row]), STR_CONV_MODE_LEFT_ALIGN, 1);
-        StringCopy(end, COMPOUND_STRING("/8"));
+        end = ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 1);
+        end = StringCopy(end, COMPOUND_STRING("/"));
+        ConvertIntToDecimalStringN(end, RowBadges(row), STR_CONV_MODE_LEFT_ALIGN, 1);
         AddTextPrinterParameterized4(WIN_TEXT, FONT_SMALL, 4, y + 11, 0, 0, sColor, TEXT_SKIP_DRAW, gStringVar1);
     }
     PutWindowTilemap(WIN_TEXT);
@@ -235,6 +296,14 @@ static void Task_WaitFadeIn(u8 taskId)
 
 static void Task_WaitForInput(u8 taskId)
 {
+    if ((JOY_NEW(DPAD_RIGHT | R_BUTTON) && sPage + 1 < PAGE_COUNT) || (JOY_NEW(DPAD_LEFT | L_BUTTON) && sPage > 0))
+    {
+        PlaySE(SE_SELECT);
+        sPage += JOY_NEW(DPAD_RIGHT | R_BUTTON) ? 1 : -1;
+        DrawBadges();
+        DrawText();
+        return;
+    }
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
         PlaySE(SE_SELECT);

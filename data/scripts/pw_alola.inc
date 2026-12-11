@@ -170,6 +170,9 @@ PW_Alola_EventScript_Ilima::
 	msgbox PW_Text_AlolaIlima_Reward, MSGBOX_DEFAULT
 	setvar VAR_0x8007, ITEM_NORMALIUM_Z
 	call PW_Alola_EventScript_ObtainZ
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_AlolaIlima_Symbol, MSGBOX_DEFAULT
+	waitfanfare
 	release
 	end
 PW_Alola_EventScript_IlimaAfter:
@@ -194,6 +197,9 @@ PW_Alola_EventScript_Kiawe::
 	msgbox PW_Text_AlolaKiawe_Reward, MSGBOX_DEFAULT
 	setvar VAR_0x8007, ITEM_FIRIUM_Z
 	call PW_Alola_EventScript_ObtainZ
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_AlolaKiawe_Symbol, MSGBOX_DEFAULT
+	waitfanfare
 	release
 	end
 PW_Alola_EventScript_KiaweAfter:
@@ -218,6 +224,9 @@ PW_Alola_EventScript_Sophocles::
 	msgbox PW_Text_AlolaSophocles_Reward, MSGBOX_DEFAULT
 	setvar VAR_0x8007, ITEM_ELECTRIUM_Z
 	call PW_Alola_EventScript_ObtainZ
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_AlolaSophocles_Symbol, MSGBOX_DEFAULT
+	waitfanfare
 	release
 	end
 PW_Alola_EventScript_SophoclesAfter:
@@ -242,6 +251,9 @@ PW_Alola_EventScript_Lana::
 	msgbox PW_Text_AlolaLana_Reward, MSGBOX_DEFAULT
 	setvar VAR_0x8007, ITEM_WATERIUM_Z
 	call PW_Alola_EventScript_ObtainZ
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_AlolaLana_Symbol, MSGBOX_DEFAULT
+	waitfanfare
 	release
 	end
 PW_Alola_EventScript_LanaAfter:
@@ -266,6 +278,9 @@ PW_Alola_EventScript_Mallow::
 	msgbox PW_Text_AlolaMallow_Reward, MSGBOX_DEFAULT
 	setvar VAR_0x8007, ITEM_GRASSIUM_Z
 	call PW_Alola_EventScript_ObtainZ
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_AlolaMallow_Symbol, MSGBOX_DEFAULT
+	waitfanfare
 	release
 	end
 PW_Alola_EventScript_MallowAfter:
@@ -290,6 +305,9 @@ PW_Alola_EventScript_Mina::
 	msgbox PW_Text_AlolaMina_Reward, MSGBOX_DEFAULT
 	setvar VAR_0x8007, ITEM_FAIRIUM_Z
 	call PW_Alola_EventScript_ObtainZ
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_AlolaMina_Symbol, MSGBOX_DEFAULT
+	waitfanfare
 	release
 	end
 PW_Alola_EventScript_MinaAfter:
@@ -314,6 +332,9 @@ PW_Alola_EventScript_Acerola::
 	msgbox PW_Text_AlolaAcerola_Reward, MSGBOX_DEFAULT
 	setvar VAR_0x8007, ITEM_GHOSTIUM_Z
 	call PW_Alola_EventScript_ObtainZ
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox PW_Text_AlolaAcerola_Symbol, MSGBOX_DEFAULT
+	waitfanfare
 	release
 	end
 PW_Alola_EventScript_AcerolaAfter:

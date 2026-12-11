@@ -168,6 +168,9 @@ PW_Text_KalosRoom_Membership_2::
 	.string "big deal! It's a huge deal. Please say\l"
 	.string "yes.$"
 
+PW_Text_KalosRoom_GotMZBadge::
+	.string "{PLAYER} received the TEAM MZ BADGE!$"
+
 PW_Text_KalosRoom_MembershipNo::
 	.string "{STR_VAR_1}: That's... fine! Totally fine.\n"
 	.string "Think it over. Sleep on it. Sleep on it in\l"
@@ -184,8 +187,8 @@ PW_Text_KalosRoom_MembershipYes_2::
 	.string "NAVEEN: I made it last night. I didn't\n"
 	.string "know who it was for yet. Now I do.\p"
 	.string "Naveen pinned a small enamel badge to\n"
-	.string "{PLAYER}'s collar. A Z and an A, crossed,\l"
-	.string "in Lumiose gold.\p"
+	.string "{PLAYER}'s collar: Team MZ's M and Z,\l"
+	.string "swept together in bright colors.\p"
 	.string "NAVEEN: Gold thread wouldn't hold up on\n"
 	.string "the road. Enamel will.$"
 
@@ -2175,6 +2178,30 @@ PW_Text_KalosHoopa_After_3::
 	.string "{STR_VAR_2}: That's most of what anybody\n"
 	.string "learns.$"
 
+PW_Text_KalosBadge_Viola::
+	.string "{PLAYER} received the BUG BADGE!$"
+
+PW_Text_KalosBadge_Ramos::
+	.string "{PLAYER} received the PLANT BADGE!$"
+
+PW_Text_KalosBadge_Clemont::
+	.string "{PLAYER} received the VOLTAGE BADGE!$"
+
+PW_Text_KalosBadge_Korrina::
+	.string "{PLAYER} received the RUMBLE BADGE!$"
+
+PW_Text_KalosBadge_Grant::
+	.string "{PLAYER} received the CLIFF BADGE!$"
+
+PW_Text_KalosBadge_Olympia::
+	.string "{PLAYER} received the PSYCHIC BADGE!$"
+
+PW_Text_KalosBadge_Wulfric::
+	.string "{PLAYER} received the ICEBERG BADGE!$"
+
+PW_Text_KalosBadge_Valerie::
+	.string "{PLAYER} received the FAIRY BADGE!$"
+
 PW_Text_KalosPlateau_Lobby::
 	.string "KORRINA: Malva, Siebold, Wikstrom,\n"
 	.string "Drasna. Lucario can feel all four of\l"
@@ -2999,6 +3026,6 @@ PW_Text_KalosItem_HyperspaceRing::
 	.string "open the way to Hyperspace Johto.$"
 
 PW_Text_KalosItem_TeamMZBadge::
-	.string "A Team MZ badge, a Z and an A crossed in\n"
-	.string "gold enamel. It marks an honorary\l"
-	.string "member.$"
+	.string "Team MZ's badge: an M and a Z swept\n"
+	.string "together in bright enamel. It marks an\l"
+	.string "honorary member.$"

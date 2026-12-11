@@ -1699,6 +1699,10 @@ extern const u16 gItemIconPalette_PokeFlute[];
 extern const u16 gItemIconPalette_AzureFlute[];   // Pokémon World
 extern const u32 gItemIcon_HyperspaceRing[];       // Pokémon World
 extern const u16 gItemIconPalette_HyperspaceRing[];
+extern const u32 gItemIcon_RoyaleCard[];            // Pokémon World
+extern const u16 gItemIconPalette_RoyaleCard[];
+extern const u32 gItemIcon_TeamMZBadge[];           // Pokémon World
+extern const u16 gItemIconPalette_TeamMZBadge[];
 extern const u32 gItemIcon_FameChecker[];
 extern const u16 gItemIconPalette_FameChecker[];
 extern const u32 gItemIcon_TeachyTV[];

@@ -186,6 +186,10 @@ PW_Text_AlolaIlima_After::
 	.string "Captain Kiawe is waiting up the\n"
 	.string "mountain. Do take care; he burns hot.$"
 
+PW_Text_AlolaIlima_Symbol::
+	.string "{PLAYER} received the NORMAL TRIAL\n"
+	.string "SYMBOL!$"
+
 PW_Text_AlolaIlima_Reward::
 	.string "ILIMA: You have cleared my Trial! As\n"
 	.string "proof, please accept this Normalium Z.\p"
@@ -216,6 +220,10 @@ PW_Text_AlolaKiawe_Defeat::
 PW_Text_AlolaKiawe_After::
 	.string "Go see Kahuna Hala. Tell him I said you\n"
 	.string "burn like a volcano.$"
+
+PW_Text_AlolaKiawe_Symbol::
+	.string "{PLAYER} received the FIRE TRIAL\n"
+	.string "SYMBOL!$"
 
 PW_Text_AlolaKiawe_Reward::
 	.string "KIAWE: This is the Firium Z. Put\n"
@@ -281,6 +289,10 @@ PW_Text_AlolaSophocles_After::
 	.string "cousin. He's on the Elite Four. It's a\l"
 	.string "whole thing.$"
 
+PW_Text_AlolaSophocles_Symbol::
+	.string "{PLAYER} received the ELECTRIC TRIAL\n"
+	.string "SYMBOL!$"
+
 PW_Text_AlolaSophocles_Reward::
 	.string "SOPHOCLES: You cleared my Trial! Here's\n"
 	.string "the Electrium Z.\p"
@@ -320,6 +332,10 @@ PW_Text_AlolaLana_After::
 	.string "Mallow's cooking something in Berry\n"
 	.string "Forest. If you smell it, it's already too\l"
 	.string "late.$"
+
+PW_Text_AlolaLana_Symbol::
+	.string "{PLAYER} received the WATER TRIAL\n"
+	.string "SYMBOL!$"
 
 PW_Text_AlolaLana_Reward::
 	.string "LANA: Here. The Waterium Z.\p"
@@ -362,6 +378,10 @@ PW_Text_AlolaMallow_Defeat::
 PW_Text_AlolaMallow_After::
 	.string "Lana keeps saying she caught a\n"
 	.string "Wailord. I keep saying she didn't.$"
+
+PW_Text_AlolaMallow_Symbol::
+	.string "{PLAYER} received the GRASS TRIAL\n"
+	.string "SYMBOL!$"
 
 PW_Text_AlolaMallow_Reward::
 	.string "MALLOW: The Grassium Z is yours! And\n"
@@ -498,6 +518,10 @@ PW_Text_AlolaMina_After::
 	.string "The cave by the house is spooky.\n"
 	.string "Acerola loves it. Of course she does.$"
 
+PW_Text_AlolaMina_Symbol::
+	.string "{PLAYER} received the FAIRY TRIAL\n"
+	.string "SYMBOL!$"
+
 PW_Text_AlolaMina_Reward::
 	.string "MINA: Here, the Fairium Z. It goes\n"
 	.string "nicely with your outfit.$"
@@ -536,6 +560,10 @@ PW_Text_AlolaAcerola_Defeat::
 PW_Text_AlolaAcerola_After::
 	.string "Don't mind the Mimikyu following you\n"
 	.string "out. It's friendly. Probably.$"
+
+PW_Text_AlolaAcerola_Symbol::
+	.string "{PLAYER} received the GHOST TRIAL\n"
+	.string "SYMBOL!$"
 
 PW_Text_AlolaAcerola_Reward::
 	.string "ACEROLA: Here's the Ghostium Z! Use it\n"
