@@ -1607,11 +1607,11 @@
 #define FLAG_DAILY_SN_BG_MIRA                       (DAILY_FLAGS_START + 0x1D) // Proyecto Sinnoh: Batallódromo
 #define FLAG_DAILY_SN_TROPHY                        (DAILY_FLAGS_START + 0x1E) // Proyecto Sinnoh: Jardín Trofeo
 #define FLAG_DAILY_SN_SWARM                         (DAILY_FLAGS_START + 0x1F) // Proyecto Sinnoh: enjambre del día
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
-#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Unused Flag
+#define FLAG_DAILY_KALOS_FRIEND                    (DAILY_FLAGS_START + 0x20) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
+#define FLAG_DAILY_KALOS_LIDA                      (DAILY_FLAGS_START + 0x21) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
+#define FLAG_DAILY_KALOS_NAVEEN                    (DAILY_FLAGS_START + 0x22) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
+#define FLAG_DAILY_KALOS_KORRINA                   (DAILY_FLAGS_START + 0x23) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
+#define FLAG_DAILY_KALOS_HERO                      (DAILY_FLAGS_START + 0x24) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
 #define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
 #define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
 #define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
@@ -1819,6 +1819,8 @@
 #define FLAG_KALOS_LEAGUE_DONE                  (FLAG_KALOS_START + 0x5F)   // {CHAMP} beaten: the Kalos League is cleared
 #define FLAG_KALOS_BACK_SCENE                   (FLAG_KALOS_START + 0x60)   // the way back: Goldenrod's scene is next
 #define FLAG_KALOS_BACK_DONE                    (FLAG_KALOS_START + 0x61)   // ... seen (the Hyperspace Ring given)
+// Part 5, the roof
+#define FLAG_KALOS_TALK_DONE                    (FLAG_KALOS_START + 0x62)   // {HERO}'s talk in the room: everyone's on the roof
 // computed (FlagGet asks src/pw_kalos.c; FlagSet does nothing): people's visibility ("hidden") and triggers ("fires")
 #define FLAG_KALOS_VIS_START                    0x3900
 #define FLAG_KALOS_VIS_COUNT                    0x40
@@ -1830,6 +1832,10 @@
 #define FLAG_KALOS_VIS_RING                     (FLAG_KALOS_VIS_START + 5)  // the ring (both sides)
 #define FLAG_KALOS_VIS_RING_SCENE               (FLAG_KALOS_VIS_START + 6)  // Korrina, Lucario, {HERO}: the ring scene, the arrival
 #define FLAG_KALOS_TRIG_RING                    (FLAG_KALOS_VIS_START + 7)  // the ring scene can start
+#define FLAG_KALOS_VIS_ROOM_TEAM                (FLAG_KALOS_VIS_START + 8)  // {FRIEND}, Naveen, Lida in the room (not while on the roof)
+#define FLAG_KALOS_VIS_ROOF_TEAM                (FLAG_KALOS_VIS_START + 9)  // Team MZ on the roof: after the talk, until the battle
+#define FLAG_KALOS_VIS_ROOM_FLOETTE             (FLAG_KALOS_VIS_START + 10) // Floette at the room's window: with {HERO}, until the roof
+#define FLAG_KALOS_VIS_ROOM_FLORGES             (FLAG_KALOS_VIS_START + 11) // {HERO}'s Florges: after the roof
 // From here on, Hyperspace's own people (shown only there; everything else is hidden there)
 #define FLAG_KALOS_VIS_HS_START                 (FLAG_KALOS_VIS_START + 0x20)
 #define FLAG_KALOS_VIS_HS_CUBE                  (FLAG_KALOS_VIS_START + 0x21) // the Zygarde Cube until taken

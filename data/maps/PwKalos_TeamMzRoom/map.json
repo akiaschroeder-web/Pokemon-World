@@ -28,7 +28,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_RoomFriend",
-      "flag": "0"
+      "flag": "FLAG_KALOS_VIS_ROOM_TEAM"
     },
     {
       "local_id": "LOCALID_PW_KALOS_ROOM_NAVEEN",
@@ -42,7 +42,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_RoomNaveen",
-      "flag": "0"
+      "flag": "FLAG_KALOS_VIS_ROOM_TEAM"
     },
     {
       "local_id": "LOCALID_PW_KALOS_ROOM_LIDA",
@@ -56,7 +56,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_RoomLida",
-      "flag": "0"
+      "flag": "FLAG_KALOS_VIS_ROOM_TEAM"
     },
     {
       "local_id": "LOCALID_PW_KALOS_ROOM_KORRINA",
@@ -112,7 +112,21 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_RoomFloette",
-      "flag": "FLAG_KALOS_VIS_ROOM_HERO"
+      "flag": "FLAG_KALOS_VIS_ROOM_FLOETTE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_ROOM_FLORGES",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(FLORGES_WHITE)",
+      "x": 5,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RoomFlorges",
+      "flag": "FLAG_KALOS_VIS_ROOM_FLORGES"
     }
   ],
   "warp_events": [

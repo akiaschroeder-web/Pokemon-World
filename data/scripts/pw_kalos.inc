@@ -577,6 +577,10 @@ PW_Kalos_Movement_WalkInPlaceFastLeft:
 PW_Kalos_EventScript_RoomWindow::
 	lockall
 	special PW_KalosBufferNames
+	goto_if_unset FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomWindowAZ
+	specialvar VAR_RESULT, PW_KalosHasFloette
+	goto_if_eq VAR_RESULT, TRUE, PW_Kalos_EventScript_RoomWindowFloette
+PW_Kalos_EventScript_RoomWindowAZ:
 	goto_if_unset FLAG_KALOS_JOINED, PW_Kalos_EventScript_RoomWindowFlower
 	goto_if_set FLAG_KALOS_AZ_HEARD, PW_Kalos_EventScript_RoomWindowFlower
 	fadeoutbgm 1
@@ -740,6 +744,7 @@ PW_Kalos_EventScript_RoomFriend::
 	lock
 	faceplayer
 	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomFriendPost
 	goto_if_unset FLAG_KALOS_JOINED, PW_Kalos_EventScript_RoomFriendAsk
 	goto_if_set FLAG_KALOS_RANK_A, PW_Kalos_EventScript_RoomFriendRankA
 	msgbox PW_Text_KalosRoom_FriendIdle, MSGBOX_DEFAULT
@@ -776,6 +781,7 @@ PW_Kalos_EventScript_RoomLida::
 	lock
 	faceplayer
 	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomLidaPost
 	specialvar VAR_RESULT, PW_KalosRank
 	goto_if_ge VAR_RESULT, ROYALE_RANK_P, PW_Kalos_EventScript_RoomLidaP
 	msgbox PW_Text_KalosRoom_LidaIdle, MSGBOX_DEFAULT
@@ -793,6 +799,7 @@ PW_Kalos_EventScript_RoomNaveen::
 	lock
 	faceplayer
 	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomNaveenPost
 	specialvar VAR_RESULT, PW_KalosRank
 	goto_if_ge VAR_RESULT, ROYALE_RANK_H, PW_Kalos_EventScript_RoomNaveenH
 	msgbox PW_Text_KalosRoom_NaveenIdle, MSGBOX_DEFAULT
@@ -810,6 +817,7 @@ PW_Kalos_EventScript_RoomKorrina::
 	lock
 	faceplayer
 	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomKorrinaPost
 	specialvar VAR_RESULT, PW_KalosRank
 	goto_if_ge VAR_RESULT, ROYALE_RANK_J, PW_Kalos_EventScript_RoomKorrinaJ
 	msgbox PW_Text_KalosRoom_KorrinaIdle, MSGBOX_DEFAULT
@@ -824,6 +832,7 @@ PW_Kalos_EventScript_RoomHero::
 	lock
 	faceplayer
 	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomHeroPost
 	msgbox PW_Text_KalosRoom_HeroIdle, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, PW_Kalos_Movement_FaceRight
@@ -1724,3 +1733,330 @@ PW_Kalos_EventScript_RingItemNo:
 	msgbox PW_Text_KalosRing_WrongPlace, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ ---------------------------------------------------------------- Part 5: the roof
+@ The talk (src/pw_kalos.c PW_KalosFrameScript: the room, back from the League). Then everyone goes up.
+PW_Kalos_EventScript_TalkScene::
+	lockall
+	special PW_KalosBufferNames
+	@ the player walks in to (10,4), where everyone's in view
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8005, 2, PW_Kalos_EventScript_TalkStepDown
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_TalkWalkIn
+	waitmovement 0
+	@ ({FRIEND} spawns in during the walk, after the lock: lock again, or their movements never finish)
+	releaseall
+	lockall
+	msgbox PW_Text_KalosTalk_Hero, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_HERO, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Hero_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_FRIEND, PW_Kalos_Movement_WalkInPlaceSlowDown
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Hero_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_HERO, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Hero_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_HERO, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Hero_5, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_NAVEEN, PW_Kalos_Movement_WalkInPlaceSlowDown
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Hero_6, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_HERO, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Hero_7, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SHINY
+	playmoncry SPECIES_FLOETTE_ETERNAL, CRY_MODE_NORMAL
+	applymovement LOCALID_PW_KALOS_ROOM_FLOETTE, PW_Kalos_Movement_Heart
+	waitmovement 0
+	waitmoncry
+	msgbox PW_Text_KalosTalk_Floette, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_HERO, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Floette_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_FRIEND, PW_Kalos_Movement_JumpInPlaceDown
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Floette_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_FRIEND, PW_Kalos_Movement_WalkInPlaceSlowDown
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Floette_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_LIDA, PW_Kalos_Movement_WalkInPlaceSlowDown
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Floette_5, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_NAVEEN, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Floette_6, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOM_HERO, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PW_Text_KalosTalk_Floette_7, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	@ (set here, not first: the room's people spawn as the camera moves, and this hides them)
+	setflag FLAG_KALOS_TALK_DONE
+	removeobject LOCALID_PW_KALOS_ROOM_FRIEND
+	removeobject LOCALID_PW_KALOS_ROOM_NAVEEN
+	removeobject LOCALID_PW_KALOS_ROOM_LIDA
+	removeobject LOCALID_PW_KALOS_ROOM_KORRINA
+	removeobject LOCALID_PW_KALOS_ROOM_LUCARIO
+	removeobject LOCALID_PW_KALOS_ROOM_HERO
+	removeobject LOCALID_PW_KALOS_ROOM_FLOETTE
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+PW_Kalos_Movement_JumpInPlaceDown:
+	jump_in_place_down
+	step_end
+
+@ The roof: {HERO} (kalos_world.py roof()); the battle, Floette, Team MZ, the night
+PW_Kalos_EventScript_RoofHero::
+	lock
+	faceplayer
+	special PW_KalosBufferNames
+	playbgm MUS_STREAM_ZA_VS_TAUNIE_FINAL, FALSE
+	msgbox PW_Text_KalosRoof_Before, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRoof_Before_2, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRoof_Before_3, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SHINY
+	playmoncry SPECIES_FLOETTE_ETERNAL, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_KALOS_ROOF_FLOETTE, PW_Kalos_Movement_FloetteGlow
+	waitmovement 0
+	waitmoncry
+	msgbox PW_Text_KalosRoof_Before_4, MSGBOX_DEFAULT
+	closemessage
+	specialvar VAR_RESULT, PW_KalosPlayerIsPaxton
+	goto_if_eq VAR_RESULT, TRUE, PW_Kalos_EventScript_RoofHeroAlt
+	trainerbattle_single TRAINER_PW_KALOS_HERO, PW_Text_KalosHeroBattle_Intro, PW_Text_KalosHeroBattle_Defeat, PW_Kalos_EventScript_RoofWon
+	goto PW_Kalos_EventScript_RoofWon
+PW_Kalos_EventScript_RoofHeroAlt:
+	trainerbattle_single TRAINER_PW_KALOS_HERO_ALT, PW_Text_KalosHeroBattle_Intro, PW_Text_KalosHeroBattle_Defeat, PW_Kalos_EventScript_RoofWon
+PW_Kalos_EventScript_RoofWon:
+	lockall
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosHeroBattle_After, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SHINY
+	applymovement LOCALID_PW_KALOS_ROOF_FLOETTE, PW_Kalos_Movement_FloetteGlow
+	waitmovement 0
+	msgbox PW_Text_KalosRoof_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOF_FLOETTE, PW_Kalos_Movement_Heart
+	waitmovement 0
+	msgbox PW_Text_KalosRoof_After_2, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRoof_After_3, MSGBOX_DEFAULT
+	closemessage
+	specialvar VAR_0x8006, PW_KalosGiveFloette
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox PW_Text_KalosRoof_GotFloette, MSGBOX_DEFAULT
+	waitfanfare
+	call_if_eq VAR_0x8006, MON_GIVEN_TO_PC, PW_Kalos_EventScript_RoofFloetteToPC
+	additem ITEM_FLOETTITE
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox PW_Text_KalosRoof_GotFloettite, MSGBOX_DEFAULT
+	waitfanfare
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosRoof_Team, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOF_NAVEEN, PW_Kalos_Movement_WalkInPlaceSlowDown
+	waitmovement 0
+	msgbox PW_Text_KalosRoof_Team_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOF_FRIEND, PW_Kalos_Movement_WalkInPlaceSlowDown
+	waitmovement 0
+	msgbox PW_Text_KalosRoof_Team_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_ROOF_FRIEND, PW_Kalos_Movement_WalkInPlaceSlowDown
+	waitmovement 0
+	msgbox PW_Text_KalosRoof_Team_4, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRoof_Team_5, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_KALOS_ROOF_DONE
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_KALOS_ROOF_HERO
+	removeobject LOCALID_PW_KALOS_ROOF_FRIEND
+	removeobject LOCALID_PW_KALOS_ROOF_NAVEEN
+	removeobject LOCALID_PW_KALOS_ROOF_LIDA
+	removeobject LOCALID_PW_KALOS_ROOF_KORRINA
+	removeobject LOCALID_PW_KALOS_ROOF_LUCARIO
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_KalosRoof_Night, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRoof_Night_2, MSGBOX_DEFAULT
+	closemessage
+	playse SE_BALL_OPEN
+	removeobject LOCALID_PW_KALOS_ROOF_FLOETTE
+	waitse
+	releaseall
+	end
+
+PW_Kalos_EventScript_RoofPeople::
+	end
+
+PW_Kalos_Movement_FloetteGlow:
+	jump_in_place_down
+	emote_exclamation_mark
+	step_end
+
+PW_Kalos_EventScript_RoomWindowFloette:
+	playse SE_BALL_OPEN
+	playmoncry SPECIES_FLOETTE_ETERNAL, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox PW_Text_KalosWindow_Floette, MSGBOX_DEFAULT
+	playse SE_SHINY
+	msgbox PW_Text_KalosWindow_Floette_2, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_RoomFriendPost:
+	goto_if_set FLAG_DAILY_KALOS_FRIEND, PW_Kalos_EventScript_RoomFriendIdle
+	msgbox PW_Text_KalosRoom_RematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Kalos_EventScript_RoomFriendIdle
+	special PW_KalosBufferNames
+	specialvar VAR_RESULT, PW_KalosPlayerIsPaxton
+	goto_if_eq VAR_RESULT, TRUE, PW_Kalos_EventScript_RoomFriendAlt
+	cleartrainerflag TRAINER_PW_KALOS_FRIEND_REMATCH
+	trainerbattle_single TRAINER_PW_KALOS_FRIEND_REMATCH, PW_Text_KalosRematchFriendBattle_Intro, PW_Text_KalosRematchFriendBattle_Defeat, PW_Kalos_EventScript_RoomFriendWon
+	goto PW_Kalos_EventScript_RoomFriendWon
+PW_Kalos_EventScript_RoomFriendAlt:
+	cleartrainerflag TRAINER_PW_KALOS_FRIEND_ALT_REMATCH
+	trainerbattle_single TRAINER_PW_KALOS_FRIEND_ALT_REMATCH, PW_Text_KalosRematchFriendBattle_Intro, PW_Text_KalosRematchFriendBattle_Defeat, PW_Kalos_EventScript_RoomFriendWon
+	goto PW_Kalos_EventScript_RoomFriendWon
+PW_Kalos_EventScript_RoomFriendWon:
+	setflag FLAG_DAILY_KALOS_FRIEND
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosRematchFriendBattle_After, MSGBOX_DEFAULT
+	release
+	end
+PW_Kalos_EventScript_RoomFriendIdle:
+	msgbox PW_Text_KalosRoom_FriendAfter, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Kalos_EventScript_RoomLidaPost:
+	goto_if_set FLAG_DAILY_KALOS_LIDA, PW_Kalos_EventScript_RoomLidaIdle
+	msgbox PW_Text_KalosRoom_RematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Kalos_EventScript_RoomLidaIdle
+	special PW_KalosBufferNames
+	cleartrainerflag TRAINER_PW_KALOS_LIDA_REMATCH
+	trainerbattle_single TRAINER_PW_KALOS_LIDA_REMATCH, PW_Text_KalosRematchLidaBattle_Intro, PW_Text_KalosRematchLidaBattle_Defeat, PW_Kalos_EventScript_RoomLidaWon
+	goto PW_Kalos_EventScript_RoomLidaWon
+PW_Kalos_EventScript_RoomLidaWon:
+	setflag FLAG_DAILY_KALOS_LIDA
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosRematchLidaBattle_After, MSGBOX_DEFAULT
+	release
+	end
+PW_Kalos_EventScript_RoomLidaIdle:
+	msgbox PW_Text_KalosRoom_LidaAfter, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Kalos_EventScript_RoomNaveenPost:
+	goto_if_set FLAG_DAILY_KALOS_NAVEEN, PW_Kalos_EventScript_RoomNaveenIdle
+	msgbox PW_Text_KalosRoom_RematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Kalos_EventScript_RoomNaveenIdle
+	special PW_KalosBufferNames
+	cleartrainerflag TRAINER_PW_KALOS_NAVEEN_REMATCH
+	trainerbattle_single TRAINER_PW_KALOS_NAVEEN_REMATCH, PW_Text_KalosRematchNaveenBattle_Intro, PW_Text_KalosRematchNaveenBattle_Defeat, PW_Kalos_EventScript_RoomNaveenWon
+	goto PW_Kalos_EventScript_RoomNaveenWon
+PW_Kalos_EventScript_RoomNaveenWon:
+	setflag FLAG_DAILY_KALOS_NAVEEN
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosRematchNaveenBattle_After, MSGBOX_DEFAULT
+	release
+	end
+PW_Kalos_EventScript_RoomNaveenIdle:
+	msgbox PW_Text_KalosRoom_NaveenAfter, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Kalos_EventScript_RoomKorrinaPost:
+	goto_if_set FLAG_DAILY_KALOS_KORRINA, PW_Kalos_EventScript_RoomKorrinaIdle
+	msgbox PW_Text_KalosRoom_RematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Kalos_EventScript_RoomKorrinaIdle
+	special PW_KalosBufferNames
+	cleartrainerflag TRAINER_PW_KALOS_KORRINA_REMATCH
+	trainerbattle_single TRAINER_PW_KALOS_KORRINA_REMATCH, PW_Text_KalosRematchKorrinaBattle_Intro, PW_Text_KalosRematchKorrinaBattle_Defeat, PW_Kalos_EventScript_RoomKorrinaWon
+	goto PW_Kalos_EventScript_RoomKorrinaWon
+PW_Kalos_EventScript_RoomKorrinaWon:
+	setflag FLAG_DAILY_KALOS_KORRINA
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosRematchKorrinaBattle_After, MSGBOX_DEFAULT
+	release
+	end
+PW_Kalos_EventScript_RoomKorrinaIdle:
+	msgbox PW_Text_KalosRoom_KorrinaAfter, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Kalos_EventScript_RoomHeroPost:
+	goto_if_set FLAG_DAILY_KALOS_HERO, PW_Kalos_EventScript_RoomHeroIdle
+	msgbox PW_Text_KalosRoom_RematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Kalos_EventScript_RoomHeroIdle
+	special PW_KalosBufferNames
+	specialvar VAR_RESULT, PW_KalosHeroRematchTrainer
+	goto_if_eq VAR_RESULT, TRAINER_PW_KALOS_HERO_REMATCH_MEGANIUM, PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_REMATCH_MEGANIUM
+	goto_if_eq VAR_RESULT, TRAINER_PW_KALOS_HERO_REMATCH_EMBOAR, PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_REMATCH_EMBOAR
+	goto_if_eq VAR_RESULT, TRAINER_PW_KALOS_HERO_REMATCH_FERALIGATR, PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_REMATCH_FERALIGATR
+	goto_if_eq VAR_RESULT, TRAINER_PW_KALOS_HERO_ALT_REMATCH_MEGANIUM, PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_ALT_REMATCH_MEGANIUM
+	goto_if_eq VAR_RESULT, TRAINER_PW_KALOS_HERO_ALT_REMATCH_EMBOAR, PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_ALT_REMATCH_EMBOAR
+	goto_if_eq VAR_RESULT, TRAINER_PW_KALOS_HERO_ALT_REMATCH_FERALIGATR, PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_ALT_REMATCH_FERALIGATR
+	goto PW_Kalos_EventScript_RoomHeroIdle
+PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_REMATCH_MEGANIUM:
+	cleartrainerflag TRAINER_PW_KALOS_HERO_REMATCH_MEGANIUM
+	trainerbattle_single TRAINER_PW_KALOS_HERO_REMATCH_MEGANIUM, PW_Text_KalosRematchHeroBattle_Intro, PW_Text_KalosRematchHeroBattle_Defeat, PW_Kalos_EventScript_RoomHeroWon
+	goto PW_Kalos_EventScript_RoomHeroWon
+PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_REMATCH_EMBOAR:
+	cleartrainerflag TRAINER_PW_KALOS_HERO_REMATCH_EMBOAR
+	trainerbattle_single TRAINER_PW_KALOS_HERO_REMATCH_EMBOAR, PW_Text_KalosRematchHeroBattle_Intro, PW_Text_KalosRematchHeroBattle_Defeat, PW_Kalos_EventScript_RoomHeroWon
+	goto PW_Kalos_EventScript_RoomHeroWon
+PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_REMATCH_FERALIGATR:
+	cleartrainerflag TRAINER_PW_KALOS_HERO_REMATCH_FERALIGATR
+	trainerbattle_single TRAINER_PW_KALOS_HERO_REMATCH_FERALIGATR, PW_Text_KalosRematchHeroBattle_Intro, PW_Text_KalosRematchHeroBattle_Defeat, PW_Kalos_EventScript_RoomHeroWon
+	goto PW_Kalos_EventScript_RoomHeroWon
+PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_ALT_REMATCH_MEGANIUM:
+	cleartrainerflag TRAINER_PW_KALOS_HERO_ALT_REMATCH_MEGANIUM
+	trainerbattle_single TRAINER_PW_KALOS_HERO_ALT_REMATCH_MEGANIUM, PW_Text_KalosRematchHeroBattle_Intro, PW_Text_KalosRematchHeroBattle_Defeat, PW_Kalos_EventScript_RoomHeroWon
+	goto PW_Kalos_EventScript_RoomHeroWon
+PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_ALT_REMATCH_EMBOAR:
+	cleartrainerflag TRAINER_PW_KALOS_HERO_ALT_REMATCH_EMBOAR
+	trainerbattle_single TRAINER_PW_KALOS_HERO_ALT_REMATCH_EMBOAR, PW_Text_KalosRematchHeroBattle_Intro, PW_Text_KalosRematchHeroBattle_Defeat, PW_Kalos_EventScript_RoomHeroWon
+	goto PW_Kalos_EventScript_RoomHeroWon
+PW_Kalos_EventScript_RoomHero_TRAINER_PW_KALOS_HERO_ALT_REMATCH_FERALIGATR:
+	cleartrainerflag TRAINER_PW_KALOS_HERO_ALT_REMATCH_FERALIGATR
+	trainerbattle_single TRAINER_PW_KALOS_HERO_ALT_REMATCH_FERALIGATR, PW_Text_KalosRematchHeroBattle_Intro, PW_Text_KalosRematchHeroBattle_Defeat, PW_Kalos_EventScript_RoomHeroWon
+	goto PW_Kalos_EventScript_RoomHeroWon
+PW_Kalos_EventScript_RoomHeroWon:
+	setflag FLAG_DAILY_KALOS_HERO
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosRematchHeroBattle_After, MSGBOX_DEFAULT
+	release
+	end
+PW_Kalos_EventScript_RoomHeroIdle:
+	msgbox PW_Text_KalosRoom_HeroAfter, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Kalos_EventScript_RoomFlorges::
+	lock
+	faceplayer
+	playmoncry SPECIES_FLORGES_WHITE, CRY_MODE_NORMAL
+	waitmoncry
+	release
+	end
+
+PW_Kalos_EventScript_TalkStepDown:
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	return
+
+PW_Kalos_Movement_TalkWalkIn:
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+PW_Kalos_EventScript_RoofFloetteToPC:
+	msgbox PW_Text_KalosRoof_FloetteToPC, MSGBOX_DEFAULT
+	return

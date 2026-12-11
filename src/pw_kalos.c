@@ -48,6 +48,12 @@ static bool32 PlayerIsCalem(void)
     return PW_GetPlayerDesign() == PW_DESIGN_CALEM;
 }
 
+// Part 5: after {HERO}'s talk, until the battle on the roof, Team MZ is up there
+static bool32 OnTheRoof(void)
+{
+    return FlagGet(FLAG_KALOS_TALK_DONE) && !FlagGet(FLAG_KALOS_ROOF_DONE);
+}
+
 u16 PW_KalosGfxId(u16 graphicsId)
 {
     switch (graphicsId)
@@ -165,9 +171,20 @@ bool8 PW_KalosVisFlag(u16 id)
         return FlagGet(FLAG_HNS_IS_CHAMPION) && VarGet(VAR_GOLDENROD_CITY_STATE) >= 10
             && !FlagGet(FLAG_KALOS_MET_FRIEND);
     case FLAG_KALOS_VIS_ROOM_KORRINA:
-        return !FlagGet(FLAG_KALOS_ROOM_INTRO);
+        // (away in Hyperspace with the player, and on the roof)
+        return !FlagGet(FLAG_KALOS_ROOM_INTRO) || OnTheRoof()
+            || (FlagGet(FLAG_KALOS_HYPER_ARRIVED) && !FlagGet(FLAG_KALOS_BACK_DONE));
     case FLAG_KALOS_VIS_ROOM_HERO:
-        return FlagGet(FLAG_KALOS_RANK_A_ROOM) && !FlagGet(FLAG_KALOS_ROOF_DONE);
+        // (from Rank A away to the ring and Hyperspace, back after the League; on the roof)
+        return (FlagGet(FLAG_KALOS_RANK_A_ROOM) && !FlagGet(FLAG_KALOS_BACK_DONE)) || OnTheRoof();
+    case FLAG_KALOS_VIS_ROOM_TEAM:
+        return OnTheRoof();
+    case FLAG_KALOS_VIS_ROOF_TEAM:
+        return !OnTheRoof();
+    case FLAG_KALOS_VIS_ROOM_FLOETTE:
+        return (FlagGet(FLAG_KALOS_RANK_A_ROOM) && !FlagGet(FLAG_KALOS_BACK_DONE)) || FlagGet(FLAG_KALOS_TALK_DONE);
+    case FLAG_KALOS_VIS_ROOM_FLORGES:
+        return !FlagGet(FLAG_KALOS_ROOF_DONE);
     case FLAG_KALOS_VIS_RING:
         return !FlagGet(FLAG_KALOS_RING_OPEN);
     case FLAG_KALOS_VIS_RING_SCENE:
@@ -261,6 +278,7 @@ bool32 PW_KalosHyperSkipsTrigger(u16 var)
 extern const u8 PW_Kalos_EventScript_HyperArrive[];
 extern const u8 PW_Kalos_EventScript_LobbyScene[];
 extern const u8 PW_Kalos_EventScript_BackScene[];
+extern const u8 PW_Kalos_EventScript_TalkScene[];
 static bool32 AtMap(u16 map)
 {
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map);
@@ -273,6 +291,8 @@ const u8 *PW_KalosFrameScript(bool8 *skip)
     {
         if (AtMap(MAP_GOLDENROD_CITY_HNS) && FlagGet(FLAG_KALOS_BACK_SCENE))
             return PW_Kalos_EventScript_BackScene;   // home from the League
+        if (AtMap(MAP_PW_KALOS_TEAM_MZ_ROOM) && FlagGet(FLAG_KALOS_BACK_DONE) && !FlagGet(FLAG_KALOS_TALK_DONE))
+            return PW_Kalos_EventScript_TalkScene;   // Part 5: {HERO}'s talk
         return NULL;
     }
     if (AtMap(MAP_GOLDENROD_CITY_HNS) && !FlagGet(FLAG_KALOS_HYPER_ARRIVED))
@@ -281,6 +301,54 @@ const u8 *PW_KalosFrameScript(bool8 *skip)
         return PW_Kalos_EventScript_LobbyScene;
     *skip = !PW_KalosIsOwnMap();
     return NULL;
+}
+
+// Part 5 -----------------------------------------------------------------------------------------
+// specialvar: the player is Paxton ({FRIEND} is Urbain, {HERO} Harmony: their _ALT trainers)
+bool8 PW_KalosPlayerIsPaxton(void)
+{
+    return PlayerIsPaxton();
+}
+
+// specialvar: {HERO}'s rematch: one of the three starters holds its Mega Stone, at random
+u16 PW_KalosHeroRematchTrainer(void)
+{
+    static const u16 sTrainers[2][3] = {
+        {TRAINER_PW_KALOS_HERO_REMATCH_MEGANIUM, TRAINER_PW_KALOS_HERO_REMATCH_EMBOAR, TRAINER_PW_KALOS_HERO_REMATCH_FERALIGATR},
+        {TRAINER_PW_KALOS_HERO_ALT_REMATCH_MEGANIUM, TRAINER_PW_KALOS_HERO_ALT_REMATCH_EMBOAR,
+         TRAINER_PW_KALOS_HERO_ALT_REMATCH_FERALIGATR},
+    };
+    return sTrainers[PlayerIsPaxton() ? 1 : 0][Random() % 3];
+}
+
+// specialvar: the roof's gift: AZ's Floette (Eternal Flower, its original trainer AZ), to the party or the
+// PC; the result is givemon's (MON_GIVEN_TO_PARTY, MON_GIVEN_TO_PC, MON_CANT_GIVE)
+u16 PW_KalosGiveFloette(void)
+{
+    static const u8 sAZ[] = _("AZ");
+    struct Pokemon mon;
+    u32 otId = 0x0B1A3000;   // (no one's: not the player's)
+    u16 move = MOVE_LIGHT_OF_RUIN;
+    u8 slot = 0;
+
+    CreateMon(&mon, SPECIES_FLOETTE_ETERNAL, 72, Random32(), OTID_STRUCT_PRESET(otId));
+    SetMonData(&mon, MON_DATA_OT_NAME, sAZ);
+    SetMonData(&mon, MON_DATA_OT_GENDER, &slot);   // (male)
+    SetMonMoveSlot(&mon, move, 0);
+    return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+}
+
+// specialvar: a Floette (Eternal Flower) in the party (the window: it lays a flower on the sill)
+bool8 PW_KalosHasFloette(void)
+{
+    u32 i;
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_FLOETTE_ETERNAL && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            return TRUE;
+    }
+    return FALSE;
 }
 
 // special: {CHAMP} is Serena (the player is Calem)

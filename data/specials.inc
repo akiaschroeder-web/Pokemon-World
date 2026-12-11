@@ -726,6 +726,10 @@ gSpecials::
 	def_special PW_KalosRingPlaceOk
 	def_special PW_KalosZygardeAppear
 	def_special PW_KalosZygardeHide
+	def_special PW_KalosPlayerIsPaxton
+	def_special PW_KalosHeroRematchTrainer
+	def_special PW_KalosGiveFloette
+	def_special PW_KalosHasFloette
 	def_special PW_KalosCellMilestone
 	def_special PW_KalosZygardePowerConstruct
 	@ Pokémon World: the Alola story (src/pw_alola.c)

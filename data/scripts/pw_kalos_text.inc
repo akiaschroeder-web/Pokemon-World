@@ -2821,8 +2821,16 @@ PW_Text_KalosRoof_After_3::
 	.string "glowing faintly pink and white.\p"
 	.string "{STR_VAR_2}: Floette's Floettite. For\n"
 	.string "Mega Evolution. Korrina says you're\l"
-	.string "ready. I think so too.\p"
-	.string "{PLAYER} received FLOETTE!\p"
+	.string "ready. I think so too.$"
+
+PW_Text_KalosRoof_GotFloette::
+	.string "{PLAYER} received FLOETTE!$"
+
+PW_Text_KalosRoof_FloetteToPC::
+	.string "There's no room in the party, so\n"
+	.string "Floette was sent to the PC.$"
+
+PW_Text_KalosRoof_GotFloettite::
 	.string "{PLAYER} received the FLOETTITE!$"
 
 PW_Text_KalosRoof_Team::
@@ -2935,6 +2943,9 @@ PW_Text_KalosRematchHeroBattle_After::
 	.string "market. I picked one up after you left\l"
 	.string "with Floette. It's... different. It's\l"
 	.string "mine. That's nice too.$"
+
+PW_Text_KalosRoom_RematchAsk::
+	.string "Battle with them today?$"
 
 PW_Text_KalosRoom_HeroAfter::
 	.string "{STR_VAR_2}: How's Floette? ...Good. Good.\p"

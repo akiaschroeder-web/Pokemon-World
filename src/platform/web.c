@@ -976,6 +976,16 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugKalosHyper(int stage)
         FlagSet(FLAG_KALOS_RING_OPEN);
         FlagSet(FLAG_KALOS_IN_HYPER);
     }
+    if (stage == 5)   // (5: home after the League, the Ring in hand: Part 5's talk next)
+    {
+        FlagSet(FLAG_KALOS_LOBBY_SCENE);
+        FlagSet(FLAG_KALOS_LEAGUE_DONE);
+        FlagSet(FLAG_KALOS_BACK_DONE);
+        FlagSet(FLAG_KALOS_HYPER_ARRIVED);
+        FlagSet(FLAG_KALOS_CUBE);
+        FlagClear(FLAG_KALOS_RING_OPEN);
+        FlagClear(FLAG_KALOS_IN_HYPER);
+    }
     if (stage == 4)   // (4: in Hyperspace after the League: Hoopa at Mt. Silver)
     {
         FlagSet(FLAG_KALOS_LOBBY_SCENE);
@@ -1001,11 +1011,11 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugKalosHyper(int stage)
 EMSCRIPTEN_KEEPALIVE void Web_DebugScript(int unused)
 {
     extern void PW_DebugScriptContext(const u8 **ptr, u8 *mode, void **native);
-    extern const u8 PW_Kalos_EventScript_Meet[], PW_Kalos_EventScript_RoomIntro[];
+    extern const u8 PW_Kalos_EventScript_Meet[], PW_Kalos_EventScript_RoomIntro[], PW_Kalos_EventScript_TalkScene[];
     const u8 *ptr; u8 mode; void *native;
     PW_DebugScriptContext(&ptr, &mode, &native);
-    printf("[script] mode %u ptr %u native %u meet+%d room+%d\n", mode, (u32)(uintptr_t)ptr, (u32)(uintptr_t)native,
-           (int)(ptr - PW_Kalos_EventScript_Meet), (int)(ptr - PW_Kalos_EventScript_RoomIntro));
+    printf("[script] mode %u ptr %u native %u meet+%d room+%d talk+%d\n", mode, (u32)(uintptr_t)ptr, (u32)(uintptr_t)native,
+           (int)(ptr - PW_Kalos_EventScript_Meet), (int)(ptr - PW_Kalos_EventScript_RoomIntro), (int)(ptr - PW_Kalos_EventScript_TalkScene));
 }
 
 // The harness: list the active object events (local id, graphics, position, hidden)

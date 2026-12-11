@@ -205,11 +205,16 @@ def make_room():
     return out
 
 
-# Korrina and Lucario come in during the introductions; {HERO} and Floette leave for the roof at Rank A
+# Korrina and Lucario come in during the introductions; {HERO} and Floette leave at Rank A (the ring, Hyperspace),
+# come back after the League, and after the talk everyone's on the roof (Part 5) until the battle there. Then
+# Floette is the player's, and {HERO} has Florges.
 ROOM_PEOPLE = [   # local id, gfx, x, y, movement, script, flag
-    ('FRIEND', 'OBJ_EVENT_GFX_PW_KALOS_FRIEND', 3, 3, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Kalos_EventScript_RoomFriend', '0'),
-    ('NAVEEN', 'OBJ_EVENT_GFX_PW_KALOS_NAVEEN', 5, 3, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Kalos_EventScript_RoomNaveen', '0'),
-    ('LIDA', 'OBJ_EVENT_GFX_PW_KALOS_LIDA', 7, 3, 'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Kalos_EventScript_RoomLida', '0'),
+    ('FRIEND', 'OBJ_EVENT_GFX_PW_KALOS_FRIEND', 3, 3, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Kalos_EventScript_RoomFriend',
+     'FLAG_KALOS_VIS_ROOM_TEAM'),
+    ('NAVEEN', 'OBJ_EVENT_GFX_PW_KALOS_NAVEEN', 5, 3, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Kalos_EventScript_RoomNaveen',
+     'FLAG_KALOS_VIS_ROOM_TEAM'),
+    ('LIDA', 'OBJ_EVENT_GFX_PW_KALOS_LIDA', 7, 3, 'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Kalos_EventScript_RoomLida',
+     'FLAG_KALOS_VIS_ROOM_TEAM'),
     ('KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', 9, 4, 'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Kalos_EventScript_RoomKorrina',
      'FLAG_KALOS_VIS_ROOM_KORRINA'),
     ('LUCARIO', 'OBJ_EVENT_GFX_SPECIES(LUCARIO)', 8, 4, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Kalos_EventScript_RoomLucario',
@@ -217,8 +222,29 @@ ROOM_PEOPLE = [   # local id, gfx, x, y, movement, script, flag
     ('HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', 4, 5, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Kalos_EventScript_RoomHero',
      'FLAG_KALOS_VIS_ROOM_HERO'),
     ('FLOETTE', 'OBJ_EVENT_GFX_SPECIES(FLOETTE_ETERNAL)', 10, 2, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Kalos_EventScript_RoomFloette',
-     'FLAG_KALOS_VIS_ROOM_HERO'),
+     'FLAG_KALOS_VIS_ROOM_FLOETTE'),
+    ('FLORGES', 'OBJ_EVENT_GFX_SPECIES(FLORGES_WHITE)', 5, 5, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Kalos_EventScript_RoomFlorges',
+     'FLAG_KALOS_VIS_ROOM_FLORGES'),
 ]
+
+# Part 5: the Department Store roof, after the talk ({HERO} at (16,9), Floette beside them; Team MZ at the railing)
+ROOF = 'GoldenrodCity_DepartmentStore_7F_Hns'
+ROOF_PEOPLE = [   # local id, gfx, x, y, movement
+    ('HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', 16, 9, 'MOVEMENT_TYPE_FACE_DOWN'),
+    ('FLOETTE', 'OBJ_EVENT_GFX_SPECIES(FLOETTE_ETERNAL)', 15, 9, 'MOVEMENT_TYPE_FACE_DOWN'),
+    ('FRIEND', 'OBJ_EVENT_GFX_PW_KALOS_FRIEND', 18, 11, 'MOVEMENT_TYPE_FACE_LEFT'),
+    ('NAVEEN', 'OBJ_EVENT_GFX_PW_KALOS_NAVEEN', 19, 11, 'MOVEMENT_TYPE_FACE_LEFT'),
+    ('LIDA', 'OBJ_EVENT_GFX_PW_KALOS_LIDA', 20, 11, 'MOVEMENT_TYPE_FACE_LEFT'),
+    ('KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', 12, 11, 'MOVEMENT_TYPE_FACE_RIGHT'),
+    ('LUCARIO', 'OBJ_EVENT_GFX_SPECIES(LUCARIO)', 11, 11, 'MOVEMENT_TYPE_FACE_RIGHT'),
+]
+
+
+def roof(per_map):
+    for local, gfx, x, y, move in ROOF_PEOPLE:
+        script = 'PW_Kalos_EventScript_RoofHero' if local == 'HERO' else 'PW_Kalos_EventScript_RoofPeople'
+        per_map.setdefault(ROOF, []).append(obj(f'LOCALID_PW_KALOS_ROOF_{local}', gfx, x, y, script,
+                                                elevation(ROOF, x, y), move, flag='FLAG_KALOS_VIS_ROOF_TEAM'))
 
 
 def make_room_map(groups, room):
@@ -702,6 +728,7 @@ def main():
     league(groups, lines, gyms(groups, lines))
     legends(per_map, lines)
     hoopa(per_map, lines)
+    roof(per_map)
     for x in (32, 33, 34, 35):
         lines += [f'PW_Kalos_EventScript_Meet{x}::', f'\tsetvar VAR_0x8004, {x}', '\tgoto PW_Kalos_EventScript_Meet', '']
     write('data/scripts/pw_kalos_world.inc', '\n'.join(lines))
