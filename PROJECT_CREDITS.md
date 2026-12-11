@@ -118,7 +118,7 @@ projects above and the people they credit. Update both together.
 - The custom Unova ribbons (Unova Champion, the four Subway Master ribbons, Black and White Ribbons): designed by the owner (`graphics/ribbons/unova/art/`); the 32x32 icons are those designs shrunk to 16 colours
 - The Kalos update's Hyperspace ring: the owner's picture (`tools/pokemon_world/kalos/ring_source.png`), turned and shrunk to the 32x32 overworld sprite and the Hyperspace Ring item icon (graphics/items/icons/hyperspace_ring.png) by `tools/pokemon_world/kalos/props.py`; the Zygarde Cube and Cell overworlds are drawn by the same script
 - The Badge Case's Alola Trial Symbols and Team MZ badge: the owner's pictures
-- The Team Rocket Cipher grunts' battle sprites: the owner's art (`graphics/shadow_wip/source/`), converted by `tools/pokemon_world/shadow_gfx.py`, which also redraws Emerald's Team Rocket grunt overworlds in their uniform
+- The Team Rocket Cipher grunts' and Admin Vesper's battle sprites: the owner's art (`graphics/shadow_wip/source/`), converted by `tools/pokemon_world/shadow_gfx.py`, which also redraws Emerald's Team Rocket grunt overworlds in their uniform
 - Emma's and Mable's battle sprites, Emma's back sprite and Mable's overworld: the owner's art (`graphics/kalos_wip/source/`), converted by `tools/pokemon_world/kalos_gfx.py`; Mable's Gen 3 overworld puts her hair on the Sinnoh project's female scientist
   (`tools/pokemon_world/badge_art/alola_*.jpg`, `team_mz_logo.png`); the symbols are placed by hand at 14x14 from
   that design with each captain's colour, the logo is shrunk (`tools/pokemon_world/badge_art/make.py`, which also

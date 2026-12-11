@@ -6,6 +6,7 @@ editing its output.
 | File | What it is |
 |---|---|
 | `cipher_grunt_fronts.png` | Team Rocket Cipher grunts' battle sprites, female (left) and male (right, facing left; mirrored in conversion with his R turned back), 160x104 pixel art stretched to 1536x1024 on a glowing black background |
+| `vesper.png` | Vesper, the Kanto Cipher Admin: her design (left) and her battle sprite (right, the one converted), 159x106 pixel art stretched to 1536x1024 on a glowing black background |
 
 Their overworlds (`graphics/object_events/pics/people/pw_shadow/cipher_grunt_m.png`, `_f.png`) have no source art: the tool redraws Emerald's Team Rocket grunt walk sheets in the uniform.
 

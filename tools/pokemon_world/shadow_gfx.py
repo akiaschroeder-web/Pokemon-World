@@ -47,18 +47,24 @@ PAL = {
 }
 
 
-def native(im):
-    px = im.load(); sx, sy = im.width / NX, im.height / NY
-    out = Image.new('RGBA', (NX, NY)); op = out.load()
-    for j in range(NY):
-        for i in range(NX):
-            cx, cy = (i + 0.5) * sx, (j + 0.5) * sy
-            cs = [px[int(cx + dx), int(cy + dy)] for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)]
+# Each sheet's pixel grid: (width of a pixel, left offset, height, top offset, columns, rows).
+GRUNT_GRID = (1536 / NX, 0, 1024 / NY, 0, NX, NY)
+VESPER_GRID = (9.64, 3.1, 9.54, 8.3, 159, 106)
+
+
+def native(im, grid=GRUNT_GRID):
+    PX, PHX, PY, PHY, nx, ny = grid
+    px = im.load(); W, H = im.size
+    out = Image.new('RGBA', (nx, ny)); op = out.load()
+    for j in range(ny):
+        for i in range(nx):
+            cx, cy = PHX + (i + 0.5) * PX, PHY + (j + 0.5) * PY
+            cs = [px[min(W - 1, int(cx + dx)), min(H - 1, int(cy + dy))] for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)]
             op[i, j] = tuple(sorted(c[k] for c in cs)[12] for k in range(3)) + (255,)
     return out
 
 
-def background(im, tol=14):
+def background(im, grid=GRUNT_GRID, tol=14):
     small = kg.block_median(im, 3)
     w, h = small.size; px = small.load()
     d = lambda a, b: sum(abs(a[i] - b[i]) for i in range(3))
@@ -72,9 +78,20 @@ def background(im, tol=14):
             u, v = x + dx, y + dy
             if 0 <= u < w and 0 <= v < h and not bg[v][u] and d(px[u, v], px[x, y]) <= tol and max(px[u, v][:3]) < 140:
                 bg[v][u] = True; st.append((u, v))
-    sx, sy = w / NX, h / NY
-    return lambda i, j: sum(bg[min(h - 1, int((j + fy) * sy))][min(w - 1, int((i + fx) * sx))]
+    PX, PHX, PY, PHY = grid[:4]
+    rx, ry = w / im.width, h / im.height           # full size to the reduced picture
+    return lambda i, j: sum(bg[min(h - 1, int((PHY + (j + fy) * PY) * ry))][min(w - 1, int((PHX + (i + fx) * PX) * rx))]
                             for fx in (0.3, 0.5, 0.7) for fy in (0.3, 0.5, 0.7)) > 4
+
+
+def cut(im, grid=GRUNT_GRID):
+    """The sheet's native picture with the glowing background keyed out."""
+    nat = native(im, grid); is_bg = background(im, grid); px = nat.load()
+    for j in range(grid[5]):
+        for i in range(grid[4]):
+            if is_bg(i, j):
+                px[i, j] = (0, 0, 0, 0)
+    return nat
 
 
 def unmirror_r(m):
@@ -94,7 +111,8 @@ def _cost(a, b):
     return sum(abs(a[i] - b[i]) for i in range(3))
 
 
-def _drop(lines, n):
+def _keep(lines, n):
+    """Indices of the n lines kept when the lines most like their neighbour are dropped."""
     keep = list(range(len(lines)))
     while len(keep) > n:
         best = None
@@ -107,7 +125,11 @@ def _drop(lines, n):
             if best is None or c < best[0]:
                 best = (c, j + 1)
         keep.pop(best[1])
-    return [lines[k] for k in keep]
+    return keep
+
+
+def _drop(lines, n):
+    return [lines[k] for k in _keep(lines, n)]
 
 
 def carve64(fig):
@@ -125,17 +147,60 @@ def carve64(fig):
 
 
 def cipher_grunts():
-    src = Image.open(SRC + 'cipher_grunt_fronts.png').convert('RGBA')
-    nat = native(src); is_bg = background(src); px = nat.load()
-    for j in range(NY):
-        for i in range(NX):
-            if is_bg(i, j):
-                px[i, j] = (0, 0, 0, 0)
-    f, m = kg.figures(nat, 2)
+    f, m = kg.figures(cut(Image.open(SRC + 'cipher_grunt_fronts.png').convert('RGBA')), 2)
     m = unmirror_r(ImageOps.mirror(m))
     for g, fig in (('f', f), ('m', m)):
         fr = kg.solid(carve64(fig))
         ndp.save_indexed(FRONT + 'pw_cipher_grunt_%s.png' % g, [fr], 64, 64, [ndp.gba(c) for c in PAL[g]])
+
+
+# Vesper, the Kanto Cipher Admin (vesper.png: her design on the left, her battle sprite on the right).
+# She is 91 pixels tall, so the shrink drops nearly a third of the rows; her raised open hand and the
+# ball floating over it sit in columns that are mostly empty, so they are left out of the shrink and put
+# back at its scale: the hand nearest-sampled, its wrist where her arm's kept columns end; the ball
+# (8 pixels, chopped flat by any sampling) redrawn as a clean 6x6 one the same height above the hand.
+VESPER_HAND = (46, 21, 59, 31)
+VESPER_BALL = (49, 13, 57, 21)
+VESPER_BALL_PIX = ('.OOOO.', 'OLPPPO', 'OPPPPO', 'OKKRKO', 'OWWWGO', '.OOOO.')
+VESPER_BALL_COLOURS = {'O': (32, 26, 31), 'L': (228, 186, 248), 'P': (180, 92, 220), 'K': (48, 37, 47),
+                       'R': (153, 48, 57), 'W': (243, 228, 233), 'G': (175, 152, 173)}
+VESPER_PAL = [(32, 26, 31), (48, 37, 47), (66, 52, 65), (91, 78, 91),                  # outline, black suit
+              (139, 118, 139), (175, 152, 173), (211, 192, 205), (243, 228, 233),      # coat shades, white
+              (96, 49, 107), (144, 72, 160), (192, 102, 230), (228, 186, 248),         # purples
+              (153, 48, 57), (252, 218, 198), (208, 168, 48)]                          # R red, skin, eye gold
+
+
+def vesper_front():
+    fig = kg.figures(cut(Image.open(SRC + 'vesper.png').convert('RGBA'), VESPER_GRID), 2)[1]
+    fig = fig.crop(fig.getbbox())
+    W, H = fig.size
+    k = min(64 / W, 64 / H); w, h = round(W * k), round(H * k); ox, oy = (64 - w) // 2, 64 - h
+    work = fig.copy(); wp = work.load()
+    for x0, y0, x1, y1 in (VESPER_BALL, VESPER_HAND):
+        for x in range(x0, x1):
+            for y in range(y0, y1):
+                wp[x, y] = (0, 0, 0, 0)
+    rows = _keep([[work.getpixel((x, y)) for x in range(W)] for y in range(H)], h)
+    cols = _keep([[work.getpixel((x, y)) for y in rows] for x in range(W)], w)
+    fr = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    for X, sx in enumerate(cols):
+        for Y, sy in enumerate(rows):
+            fr.putpixel((ox + X, oy + Y), work.getpixel((sx, sy)))
+    hx0, hy0, hx1, hy1 = VESPER_HAND
+    ax = ox + sum(1 for c in cols if c < hx0)
+    ay = oy + sum(1 for r in rows if r < hy1) - round((hy1 - hy0) * k)
+    for Y in range(round((hy1 - hy0) * k)):
+        for X in range(round((hx1 - hx0) * k)):
+            p = fig.getpixel((hx0 + int((X + 0.5) / k), hy0 + int((Y + 0.5) / k)))
+            if p[3] >= 128:
+                fr.putpixel((ax + X, ay + Y), p)
+    bx = ax + round((VESPER_BALL[0] - hx0) * k)
+    by = ay + round((hy1 - hy0) * k) - round((hy1 - VESPER_BALL[1]) * k)
+    for Y, row in enumerate(VESPER_BALL_PIX):
+        for X, ch in enumerate(row):
+            if ch != '.':
+                fr.putpixel((bx + X, by + Y), VESPER_BALL_COLOURS[ch] + (255,))
+    ndp.save_indexed(FRONT + 'pw_cipher_admin_vesper.png', [kg.solid(fr)], 64, 64, [ndp.gba(c) for c in VESPER_PAL])
 
 
 OUTL = (16, 14, 18)
@@ -237,4 +302,5 @@ def cipher_overworlds():
 
 if __name__ == '__main__':
     cipher_grunts()
+    vesper_front()
     cipher_overworlds()
