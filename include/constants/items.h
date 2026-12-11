@@ -1190,7 +1190,8 @@ enum __attribute__((packed)) Item
     ITEM_SHADOWIUM_Z = 988,   // Pokémon World: Shadow Burst, and Heartless Cataclysm
 
     ITEM_AZURE_FLUTE = 989,   // Pokémon World: Platinum's event flute; at Spear Pillar's summit it opens the way to the Hall of Origin
-    ITEMS_COUNT = ITEM_AZURE_FLUTE + 1,
+    ITEM_HYPERSPACE_RING = 990, // Pokémon World: the Kalos update's way back to Hyperspace Johto (held up at Goldenrod's crossroads)
+    ITEMS_COUNT = ITEM_HYPERSPACE_RING + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

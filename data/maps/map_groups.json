@@ -2540,7 +2540,13 @@
     "PwKalos_HyperGymGrant",
     "PwKalos_HyperGymOlympia",
     "PwKalos_HyperGymWulfric",
-    "PwKalos_HyperGymValerie"
+    "PwKalos_HyperGymValerie",
+    "PwKalos_LeagueMalva",
+    "PwKalos_LeagueSiebold",
+    "PwKalos_LeagueWikstrom",
+    "PwKalos_LeagueDrasna",
+    "PwKalos_LeagueDiantha",
+    "PwKalos_LeagueChamp"
   ],
   "gMapGroup_IndoorEcruteak_Hns": [
     "EcruteakCity_PokemonCenter_Hns",

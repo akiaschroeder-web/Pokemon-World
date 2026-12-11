@@ -115,5 +115,5 @@ projects above and the people they credit. Update both together.
 
 ## Original Work
 - The custom Unova ribbons (Unova Champion, the four Subway Master ribbons, Black and White Ribbons): designed by the owner (`graphics/ribbons/unova/art/`); the 32x32 icons are those designs shrunk to 16 colours
-- The Kalos update's Hyperspace ring: the owner's picture (`tools/pokemon_world/kalos/ring_source.png`), turned and shrunk to the 32x32 overworld sprite by `tools/pokemon_world/kalos/props.py`; the Zygarde Cube and Cell overworlds are drawn by the same script
+- The Kalos update's Hyperspace ring: the owner's picture (`tools/pokemon_world/kalos/ring_source.png`), turned and shrunk to the 32x32 overworld sprite and the Hyperspace Ring item icon (graphics/items/icons/hyperspace_ring.png) by `tools/pokemon_world/kalos/props.py`; the Zygarde Cube and Cell overworlds are drawn by the same script
 - <YOUR TEAM HERE>

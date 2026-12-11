@@ -1814,6 +1814,11 @@
 #define FLAG_KALOS_GYM_INTRO                    (FLAG_KALOS_START + 0x48)   // + gym (0-7): its leader's scene before the battle
 #define FLAG_KALOS_GYM_AFTER                    (FLAG_KALOS_START + 0x50)   // + gym (0-7): the scene after
 #define FLAG_KALOS_LEGEND                       (FLAG_KALOS_START + 0x58)   // + legend (0-5): met (Xerneas .. Hoopa)
+// Part 4, the Hyperspace League
+#define FLAG_KALOS_LOBBY_SCENE                  (FLAG_KALOS_START + 0x5E)   // the Plateau lobby's scene seen
+#define FLAG_KALOS_LEAGUE_DONE                  (FLAG_KALOS_START + 0x5F)   // {CHAMP} beaten: the Kalos League is cleared
+#define FLAG_KALOS_BACK_SCENE                   (FLAG_KALOS_START + 0x60)   // the way back: Goldenrod's scene is next
+#define FLAG_KALOS_BACK_DONE                    (FLAG_KALOS_START + 0x61)   // ... seen (the Hyperspace Ring given)
 // computed (FlagGet asks src/pw_kalos.c; FlagSet does nothing): people's visibility ("hidden") and triggers ("fires")
 #define FLAG_KALOS_VIS_START                    0x3900
 #define FLAG_KALOS_VIS_COUNT                    0x40
@@ -1829,7 +1834,11 @@
 #define FLAG_KALOS_VIS_HS_START                 (FLAG_KALOS_VIS_START + 0x20)
 #define FLAG_KALOS_VIS_HS_CUBE                  (FLAG_KALOS_VIS_START + 0x21) // the Zygarde Cube until taken
 #define FLAG_KALOS_VIS_HS_ALWAYS                (FLAG_KALOS_VIS_START + 0x22) // always there (the Gym rooms' people)
-#define FLAG_KALOS_VIS_HS_LEGEND                (FLAG_KALOS_VIS_START + 0x28) // + legend (0-5): until met
+#define FLAG_KALOS_VIS_HS_GYM                   (FLAG_KALOS_VIS_START + 0x23) // the Gym rooms' people: until the League
+#define FLAG_KALOS_VIS_HS_LOBBY                 (FLAG_KALOS_VIS_START + 0x24) // Korrina, Lucario, {HERO} in the Plateau's lobby: until the League
+#define FLAG_KALOS_VIS_HS_SUMMIT                (FLAG_KALOS_VIS_START + 0x25) // {HERO} and Korrina at Mt. Silver's summit: after the League, until Hoopa
+#define FLAG_KALOS_VIS_HS_LEAGUE_RING           (FLAG_KALOS_VIS_START + 0x26) // the ring home in the Hall of Fame (added by the script)
+#define FLAG_KALOS_VIS_HS_LEGEND                (FLAG_KALOS_VIS_START + 0x28) // + legend (0-5): until met (Hoopa: after the League)
 #define PW_HIDDEN_ITEM_ID_BASE_2                0x1C00
 #define HIDDEN_ITEM_FLAG(id)                    ((id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
 #define FLAG_UNOVA_TRAINERS_START               (FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)

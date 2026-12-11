@@ -813,6 +813,21 @@ void ItemUseOutOfBattle_OutfitCase(u8 taskId)
     SetUpItemUseOnFieldCallback(taskId);
 }
 
+// Pokémon World: the Hyperspace Ring (the Kalos update, data/scripts/pw_kalos.inc) opens the ring again
+static void ItemUseOnFieldCB_HyperspaceRing(u8 taskId)
+{
+    extern const u8 PW_Kalos_EventScript_RingItem[];
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(PW_Kalos_EventScript_RingItem);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_HyperspaceRing(u8 taskId)
+{
+    sItemUseOnFieldCB = ItemUseOnFieldCB_HyperspaceRing;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_BadgeCase(u8 taskId)
 {
     if (!gTasks[taskId].tUsingRegisteredKeyItem)

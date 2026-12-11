@@ -1515,3 +1515,116 @@ PW_Kalos_Movement_SkateBack:
 	walk_fast_down
 	jump_in_place_up
 	step_end
+
+@ ---------------------------------------------------------------- Part 4: the Hyperspace League
+@ The Plateau's lobby, the first time (src/pw_kalos.c PW_KalosFrameScript)
+PW_Kalos_EventScript_LobbyScene::
+	lockall
+	setflag FLAG_KALOS_LOBBY_SCENE
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosPlateau_Lobby, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosPlateau_Lobby_2, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosPlateau_Lobby_3, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosPlateau_Lobby_4, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	msgbox PW_Text_KalosPlateau_Heal, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ The Hall of Fame, {CHAMP} beaten (generated: kalos_world.py league()); then the ring home
+PW_Kalos_EventScript_LeagueDone::
+	setflag FLAG_KALOS_LEAGUE_DONE
+	playfanfare MUS_OBTAIN_ITEM
+	message PW_Text_KalosChamp_Ribbon
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	closemessage
+	call PW_Kalos_EventScript_ShakeSmall
+	playse SE_M_TELEPORT
+	addobject LOCALID_PW_KALOS_LEAGUE_RING
+	waitse
+	playmoncry SPECIES_HOOPA, CRY_MODE_NORMAL
+	waitmoncry
+	special PW_KalosBufferNames
+	msgbox PW_Text_KalosBack_Ring, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosBack_Ring_2, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosBack_Ring_3, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosBack_Ring_4, MSGBOX_DEFAULT
+	closemessage
+	@ {CHAMP} goes home through a ring of their own
+	playse SE_WARP_OUT
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	removeobject LOCALID_PW_KALOS_GYM_LEADER
+	waitse
+	clearflag FLAG_KALOS_IN_HYPER
+	setflag FLAG_KALOS_BACK_SCENE
+	playse SE_WARP_IN
+	warpwhitefade MAP_GOLDENROD_CITY_HNS, 33, 25
+	waitstate
+	end
+
+@ Goldenrod, home (src/pw_kalos.c PW_KalosFrameScript): the ring comes down as the Hyperspace Ring
+PW_Kalos_EventScript_BackScene::
+	lockall
+	special PW_KalosBufferNames
+	setobjectxy LOCALID_PW_KALOS_RING_KORRINA, 32, 26
+	setobjectxy LOCALID_PW_KALOS_RING_LUCARIO, 31, 26
+	setobjectxy LOCALID_PW_KALOS_RING_HERO, 34, 26
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_KalosBack_Goldenrod, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosBack_Goldenrod_2, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	removeobject LOCALID_PW_KALOS_RING
+	clearflag FLAG_KALOS_RING_OPEN
+	waitse
+	giveitem ITEM_HYPERSPACE_RING
+	special PW_KalosBufferNames   @ (giveitem used STR_VAR_2)
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox PW_Text_KalosBack_Goldenrod_3, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosBack_Goldenrod_4, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosBack_Goldenrod_5, MSGBOX_DEFAULT
+	closemessage
+	@ {HERO} and Korrina head back to the room
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_KALOS_BACK_SCENE
+	setflag FLAG_KALOS_BACK_DONE
+	removeobject LOCALID_PW_KALOS_RING_KORRINA
+	removeobject LOCALID_PW_KALOS_RING_LUCARIO
+	removeobject LOCALID_PW_KALOS_RING_HERO
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ The Hyperspace Ring, used from the bag (src/item_use.c)
+PW_Kalos_EventScript_RingItem::
+	lockall
+	specialvar VAR_RESULT, PW_KalosRingPlaceOk
+	goto_if_eq VAR_RESULT, FALSE, PW_Kalos_EventScript_RingItemNo
+	msgbox PW_Text_KalosRing_Use, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_KALOS_RING_OPEN
+	playse SE_M_TELEPORT
+	addobject LOCALID_PW_KALOS_RING
+	waitse
+	playmoncry SPECIES_HOOPA, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+PW_Kalos_EventScript_RingItemNo:
+	msgbox PW_Text_KalosRing_WrongPlace, MSGBOX_DEFAULT
+	releaseall
+	end

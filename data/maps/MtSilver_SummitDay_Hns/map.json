@@ -28,6 +28,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtSilver_SummitDay_Hns_EventScript_Red",
       "flag": "FLAG_HIDE_MTSILVER_RED"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_LEGEND_HOOPA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HOOPA)",
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_LegendHoopa",
+      "flag": "FLAG_KALOS_VIS_HS_LEGEND + 5"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_SUMMIT_HERO",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_HERO",
+      "x": 9,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Return",
+      "flag": "FLAG_KALOS_VIS_HS_SUMMIT"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_SUMMIT_KORRINA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_KORRINA",
+      "x": 11,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Return",
+      "flag": "FLAG_KALOS_VIS_HS_SUMMIT"
     }
   ],
   "warp_events": [

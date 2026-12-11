@@ -70,6 +70,43 @@ def ring_frames():
 rf, rpal = ring_frames()
 save('ring', rf, 32, rpal)
 
+
+# the Hyperspace Ring's bag icon: the same picture, 22 px in a 24x24 icon (graphics/items/)
+def ring_icon():
+    src = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ring_source.png')).convert('RGBA')
+    w, h = src.size
+    px = src.load()
+    todo = [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
+    seen = set(todo)
+    while todo:
+        x, y = todo.pop()
+        r, g, b, _ = px[x, y]
+        if min(r, g, b) < 225:
+            continue
+        px[x, y] = (0, 0, 0, 0)
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in seen:
+                seen.add((nx, ny))
+                todo.append((nx, ny))
+    f = src.crop(src.getbbox()).resize((22, 22), Image.LANCZOS)
+    q = f.convert('RGB').quantize(15, method=Image.MEDIANCUT)
+    qp = q.getpalette()[:45]
+    pal = [T] + [tuple(qp[i:i + 3]) for i in range(0, 45, 3)]
+    icon = Image.new('P', (24, 24), 0)
+    flat = []
+    for c in pal:
+        flat += list(c)
+    icon.putpalette(flat + [0] * (768 - len(flat)))
+    a = f.split()[3]
+    for y in range(22):
+        for x in range(22):
+            if a.getpixel((x, y)) >= 128:
+                icon.putpixel((x + 1, y + 1), q.getpixel((x, y)) + 1)
+    icon.save(R + 'graphics/items/icons/hyperspace_ring.png')
+    with open(R + 'graphics/items/icon_palettes/hyperspace_ring.pal', 'w', newline='\r\n') as fh:
+        fh.write('JASC-PAL\n0100\n16\n' + ''.join(f'{r} {g} {b}\n' for r, g, b in pal))
+ring_icon()
+
 # cube: 1 near-black, 2 dark green, 3 green, 4 light green, 5 white
 def hexagon(d, cx, cy, r, col):
     pts = [(cx + r * math.cos(math.pi / 3 * i + math.pi / 6), cy + r * math.sin(math.pi / 3 * i + math.pi / 6)) for i in range(6)]

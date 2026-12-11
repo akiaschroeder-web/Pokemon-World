@@ -417,14 +417,14 @@ def text_labels(prefix):
     return out
 
 
-def say(lines, lab, who):
-    # whoever isn't speaking looks at whoever is
-    face = {'KORRINA': ('Common_Movement_FaceRight', 'Common_Movement_FaceUp'),
-            '{STR_VAR_2}': ('Common_Movement_FaceUp', 'Common_Movement_FaceLeft')}.get(
-        who, ('Common_Movement_FaceUp', 'Common_Movement_FaceUp'))
-    lines += [f'\tapplymovement LOCALID_PW_KALOS_GYM_HERO, {face[0]}',
-              f'\tapplymovement LOCALID_PW_KALOS_GYM_KORRINA, {face[1]}', '\twaitmovement 0',
-              f'\tmsgbox {lab}, MSGBOX_DEFAULT']
+def say(lines, lab, who, pair=('LOCALID_PW_KALOS_GYM_HERO', 'LOCALID_PW_KALOS_GYM_KORRINA')):
+    """A line; {HERO} (on the left) and Korrina (on the right), if there, look at whoever is speaking."""
+    if pair:
+        face = {'KORRINA': ('Common_Movement_FaceRight', 'Common_Movement_FaceUp'),
+                '{STR_VAR_2}': ('Common_Movement_FaceUp', 'Common_Movement_FaceLeft')}.get(
+            who, ('Common_Movement_FaceUp', 'Common_Movement_FaceUp'))
+        lines += [f'\tapplymovement {pair[0]}, {face[0]}', f'\tapplymovement {pair[1]}, {face[1]}', '\twaitmovement 0']
+    lines += [f'\tmsgbox {lab}, MSGBOX_DEFAULT']
 
 
 def gyms(groups, lines):
@@ -438,13 +438,13 @@ def gyms(groups, lines):
         town, town_warp = g['warp_events'][0]['dest_map'], g['warp_events'][0]['dest_warp_id']
         hdr.append(f'    {{{g["id"]}, {mapid}, RGB({tint[0]}, {tint[1]}, {tint[2]})}},')
         objs = [obj('LOCALID_PW_KALOS_GYM_LEADER', f'OBJ_EVENT_GFX_PW_KALOS_{gfx}', 6, 6,
-                    f'PW_Kalos_EventScript_HyperGym{name}Leader', 0, flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                    f'PW_Kalos_EventScript_HyperGym{name}Leader', 0, flag='FLAG_KALOS_VIS_HS_GYM'),
                 obj('LOCALID_PW_KALOS_GYM_HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', 5, 9, 'PW_Kalos_EventScript_Return', 0,
-                    'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                    'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_GYM'),
                 obj('LOCALID_PW_KALOS_GYM_KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', 7, 9, 'PW_Kalos_EventScript_Return',
-                    0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                    0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_GYM'),
                 obj('LOCALID_PW_KALOS_GYM_LUCARIO', 'OBJ_EVENT_GFX_SPECIES(LUCARIO)', 8, 9, 'PW_Kalos_EventScript_Return',
-                    0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS')]
+                    0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_GYM')]
         j = {'id': mapid, 'name': mapname, 'layout': GYM_LAYOUT, 'music': 'MUS_STREAM_ZA_HYPERSPACE',
              'region': 'REGION_JOHTO', 'region_map_section': g['region_map_section'], 'requires_flash': False,
              'weather': 'WEATHER_NONE', 'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False, 'allow_escaping': False,
@@ -491,11 +491,177 @@ def gyms(groups, lines):
             say(lines, lab, who)
         lines += ['\treleaseall', '\tend', '']
     hdr.append('};')
-    write('src/data/pw_kalos_gyms.h', '\n'.join(hdr) + '\n')
     lines += ['PW_Kalos_EventScript_ReleaseAll:', '\treleaseall', '\tend', '',
               'PW_Kalos_Movement_GymWalkIn:', '\twalk_up', '\twalk_up', '\twalk_up', '\tstep_end', '',
               'PW_Kalos_Movement_GymLeaderDown:', '\twalk_down', '\twalk_down', '\tstep_end', '',
               'PW_Kalos_Movement_GymLeaderBack:', '\twalk_up', '\twalk_up', '\tface_down', '\tstep_end', '']
+    return hdr
+
+
+# ---------------------------------------------------------------- Part 3: Hyperspace's legendaries
+# One each (flags FLAG_KALOS_LEGEND + n, shown in Hyperspace until met: FLAG_KALOS_VIS_HS_LEGEND + n), Lv. 70.
+# Talking to it: its lines (kalos_script's Kalos<Name>...), its cry, the battle; running away leaves it there.
+# Hoopa (the 6th) is Part 4's, at Mt. Silver's summit after the League.
+LEGENDS = [  # name, species, map, x, y
+    ('Xerneas', 'XERNEAS', 'IlexForest_Hns', 32, 37),
+    ('Yveltal', 'YVELTAL', 'BurnedTower_1F_Hns', 12, 7),
+    ('Volcanion', 'VOLCANION', 'MtMortar_B1F_Hns', 34, 26),
+    ('Diancie', 'DIANCIE', 'UnionCave_B2F_Hns', 35, 24),
+    ('Magearna', 'MAGEARNA', 'GoldenrodCity_RadioTower_5F_Hns', 27, 7),
+]
+LEGEND_LEVEL = 70
+
+
+def legends(per_map, lines):
+    for i, (name, sp, mp, x, y) in enumerate(LEGENDS):
+        L = f'PW_Kalos_EventScript_Legend{name}'
+        per_map.setdefault(mp, []).append(
+            obj(f'LOCALID_PW_KALOS_LEGEND_{sp}', f'OBJ_EVENT_GFX_SPECIES({sp})', x, y, L, elevation(mp, x, y),
+                flag=f'FLAG_KALOS_VIS_HS_LEGEND + {i}'))
+        lines += [f'{L}::', '\tlockall', '\tspecial PW_KalosBufferNames']
+        for lab, _ in text_labels(f'Kalos{name}'):
+            lines += [f'\tmsgbox {lab}, MSGBOX_DEFAULT']
+        lines += ['\tclosemessage', f'\tplaymoncry SPECIES_{sp}, CRY_MODE_ENCOUNTER', '\twaitmoncry',
+                  f'\tsetwildbattle SPECIES_{sp}, {LEGEND_LEVEL}', '\tdowildbattle',
+                  '\tspecialvar VAR_RESULT, GetBattleOutcome',
+                  '\tgoto_if_eq VAR_RESULT, B_OUTCOME_RAN, PW_Kalos_EventScript_ReleaseAll',
+                  '\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PW_Kalos_EventScript_ReleaseAll',
+                  '\tgoto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Kalos_EventScript_ReleaseAll',
+                  f'\tsetflag FLAG_KALOS_LEGEND + {i}', f'\tremoveobject LOCALID_PW_KALOS_LEGEND_{sp}',
+                  f'\tmsgbox PW_Text_Kalos{name}_After, MSGBOX_DEFAULT', '\treleaseall', '\tend', '']
+
+
+# ---------------------------------------------------------------- Part 4: the Hyperspace League
+# The Plateau's lobby: Korrina, Lucario and {HERO} wait there (a scene the first time, and the machine heals).
+# Its door to the Elite Four leads (in Hyperspace) to Malva's room instead of Will's; each room's leader walks
+# down to talk, battles, and the room's win warps on to the next: Siebold, Wikstrom, Drasna, then Diantha (the
+# Champion's room; {HERO} and Korrina come in) and {CHAMP} (the Hall of Fame), then home to Goldenrod.
+LEAGUE = [  # leader, trainer, gfx, room, layout, entry (x, y), steps in, leader's (x, y), companions (x, y), tint
+    ('Malva', 'MALVA', 'MALVA', 'LAYOUT_POKEMON_LEAGUE_WILLS_ROOM_HNS', (6, 12), 3, (6, 6), None, (31, 6, 2)),
+    ('Siebold', 'SIEBOLD', 'SIEBOLD', 'LAYOUT_POKEMON_LEAGUE_KOGAS_ROOM_HNS', (6, 12), 3, (6, 6), None, (6, 14, 31)),
+    ('Wikstrom', 'WIKSTROM', 'WIKSTROM', 'LAYOUT_POKEMON_LEAGUE_BRUNOS_ROOM_HNS', (6, 12), 3, (6, 6), None, (20, 22, 24)),
+    ('Drasna', 'DRASNA', 'DRASNA', 'LAYOUT_POKEMON_LEAGUE_KARENS_ROOM_HNS', (6, 12), 3, (6, 6), None, (16, 8, 31)),
+    ('Diantha', 'DIANTHA', 'DIANTHA', 'LAYOUT_POKEMON_LEAGUE_CHAMPIONS_ROOM_HNS', (6, 19), 8, (6, 8), (6, 13), (31, 26, 14)),
+    ('Champ', 'CHAMP', 'CHAMP', 'LAYOUT_POKEMON_LEAGUE_HALL_OF_FAME_HNS', (5, 12), 4, (5, 5), (5, 9), (24, 26, 31)),
+]
+LOBBY = 'IndigoPlateau_PokemonCenter_Hns'
+SUMMIT = 'MtSilver_SummitDay_Hns'
+
+
+def league(groups, lines, hdr):
+    hdr.append('')
+    hdr.append('// The League: its rooms in order (the lobby\'s door leads to the first), each with its tint')
+    hdr.append('static const struct { u16 room, tint; } sKalosLeague[] = {')
+    for k, (name, tr, gfx, layout, entry, steps, lead, comp, tint) in enumerate(LEAGUE):
+        mapname = f'PwKalos_League{name}'
+        mapid = f'MAP_PW_KALOS_LEAGUE_{name.upper()}'
+        hdr.append(f'    {{{mapid}, RGB({tint[0]}, {tint[1]}, {tint[2]})}},')
+        face = 'MOVEMENT_TYPE_FACE_UP' if name == 'Champ' else 'MOVEMENT_TYPE_FACE_DOWN'
+        objs = [obj('LOCALID_PW_KALOS_GYM_LEADER', f'OBJ_EVENT_GFX_PW_KALOS_{gfx}', lead[0], lead[1],
+                    'PW_Kalos_EventScript_Return', 0, face, flag='FLAG_KALOS_VIS_HS_ALWAYS')]
+        if comp:
+            cx, cy = comp
+            objs += [obj('LOCALID_PW_KALOS_GYM_HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', cx - 1, cy, 'PW_Kalos_EventScript_Return',
+                         0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                     obj('LOCALID_PW_KALOS_GYM_KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', cx + 1, cy,
+                         'PW_Kalos_EventScript_Return', 0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                     obj('LOCALID_PW_KALOS_GYM_LUCARIO', 'OBJ_EVENT_GFX_SPECIES(LUCARIO)', cx + 2, cy,
+                         'PW_Kalos_EventScript_Return', 0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS')]
+        if name == 'Champ':   # the ring home (data/scripts/pw_kalos.inc PW_Kalos_EventScript_LeagueDone adds it)
+            objs.append(obj('LOCALID_PW_KALOS_LEAGUE_RING', 'OBJ_EVENT_GFX_PW_KALOS_RING', lead[0], lead[1] + 1,
+                            'PW_Kalos_EventScript_Return', 0, 'MOVEMENT_TYPE_WALK_IN_PLACE_DOWN',
+                            flag='FLAG_KALOS_VIS_HS_LEAGUE_RING'))
+        j = {'id': mapid, 'name': mapname, 'layout': layout, 'music': 'MUS_STREAM_ZA_HYPERSPACE',
+             'region': 'REGION_JOHTO', 'region_map_section': 'MAPSEC_INDIGO_PLATEAU', 'requires_flash': False,
+             'weather': 'WEATHER_NONE', 'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False, 'allow_escaping': False,
+             'allow_running': False, 'show_map_name': False, 'floor_number': 0,
+             'battle_scene': 'MAP_BATTLE_SCENE_GYM', 'connections': 0, 'object_events': objs,
+             'warp_events': [], 'coord_events': [], 'bg_events': []}   # (no way out but on)
+        os.makedirs(os.path.join(ROOT, f'data/maps/{mapname}'), exist_ok=True)
+        save_json(f'data/maps/{mapname}/map.json', j)
+        if mapname not in groups['gMapGroup_IndoorGoldenrod_Hns']:
+            groups['gMapGroup_IndoorGoldenrod_Hns'].append(mapname)
+        pair = ('LOCALID_PW_KALOS_GYM_HERO', 'LOCALID_PW_KALOS_GYM_KORRINA') if comp else None
+        L = f'PW_Kalos_EventScript_League{name}'
+        lines += [f'{mapname}_MapScripts::', f'\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, {L}Frame', '\t.byte 0', '',
+                  f'{L}Frame:', f'\tmap_script_2 VAR_TEMP_1, 0, {L}Enter', '\t.2byte 0', '',
+                  f'{L}Enter:', '\tlockall', '\tsetvar VAR_TEMP_1, 1', '\tspecial PW_KalosBufferNames',
+                  f'\tapplymovement LOCALID_PLAYER, PW_Kalos_Movement_LeagueWalkIn{steps}', '\twaitmovement 0']
+        if name != 'Champ':
+            lines += ['\tapplymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark', '\twaitmovement 0']
+        before = text_labels(f'Kalos{name}_Before') + (text_labels('KalosChamp_Answer') if name == 'Champ' else [])
+        for n, (lab, who) in enumerate(before):
+            if n == 1:   # the leader comes to meet them, and goes back for the battle
+                lines += ['\tclosemessage', f'\tapplymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_LeagueLeaderDown',
+                          '\twaitmovement 0']
+            say(lines, lab, who, pair)
+        lines += ['\tclosemessage', '\tapplymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_LeagueLeaderBack',
+                  '\twaitmovement 0']
+        battle = (f'PW_Text_Kalos{name}Battle_Intro, PW_Text_Kalos{name}Battle_Defeat, {L}Won, LOCALID_NONE, TRAINER_NONE, '
+                  'NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE')
+        if name == 'Champ':   # {CHAMP}: Calem, or Serena if the player is Calem
+            lines += ['\tspecialvar VAR_RESULT, PW_KalosChampIsSerena', f'\tgoto_if_eq VAR_RESULT, TRUE, {L}Alt',
+                      f'\ttrainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_CHAMP, {battle}', f'\tgoto {L}Won',
+                      f'{L}Alt:', f'\ttrainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_CHAMP_ALT, {battle}',
+                      f'\tgoto {L}Won', '']
+        else:
+            lines += [f'\ttrainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_{tr}, {battle}', f'\tgoto {L}Won', '']
+        lines += [f'{L}Won:', '\tspecial PW_KalosBufferNames', f'\tmsgbox PW_Text_Kalos{name}Battle_After, MSGBOX_DEFAULT']
+        for lab, who in text_labels(f'Kalos{name}_After'):
+            say(lines, lab, who, pair)
+        lines += ['\tclosemessage']
+        if k + 1 < len(LEAGUE):
+            nxt = LEAGUE[k + 1]
+            lines += [f'\twarp MAP_PW_KALOS_LEAGUE_{nxt[0].upper()}, {nxt[4][0]}, {nxt[4][1]}', '\twaitstate', '\treleaseall',
+                      '\tend', '']
+        else:
+            lines += ['\tgoto PW_Kalos_EventScript_LeagueDone', '']
+    hdr.append('};')
+    write('src/data/pw_kalos_gyms.h', '\n'.join(hdr) + '\n')
+    for steps in sorted({e[5] for e in LEAGUE}):
+        lines += [f'PW_Kalos_Movement_LeagueWalkIn{steps}:'] + ['\twalk_up'] * steps + ['\tstep_end', '']
+    lines += ['PW_Kalos_Movement_LeagueLeaderDown:', '\twalk_down', '\twalk_down', '\tstep_end', '',
+              'PW_Kalos_Movement_LeagueLeaderBack:', '\twalk_up', '\twalk_up', '\tface_down', '\tstep_end', '']
+    # the lobby's people, and the summit's (Hoopa's scene, after the League)
+    lob = load_json(f'data/maps/{LOBBY}/map.json')
+    lob['object_events'] = [e for e in lob['object_events'] if not ours(e)] + [
+        obj('LOCALID_PW_KALOS_LOBBY_KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', 28, 12, 'PW_Kalos_EventScript_LobbyKorrina',
+            elevation(LOBBY, 28, 12), flag='FLAG_KALOS_VIS_HS_LOBBY'),
+        obj('LOCALID_PW_KALOS_LOBBY_LUCARIO', 'OBJ_EVENT_GFX_SPECIES(LUCARIO)', 27, 13, 'PW_Kalos_EventScript_RoomLucario',
+            elevation(LOBBY, 27, 13), flag='FLAG_KALOS_VIS_HS_LOBBY'),
+        obj('LOCALID_PW_KALOS_LOBBY_HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', 31, 9, 'PW_Kalos_EventScript_LobbyHero',
+            elevation(LOBBY, 31, 9), flag='FLAG_KALOS_VIS_HS_LOBBY')]
+    save_json(f'data/maps/{LOBBY}/map.json', lob)
+    lines += ['PW_Kalos_EventScript_LobbyKorrina::', '\tlock', '\tfaceplayer', '\tspecial PW_KalosBufferNames',
+              '\tmsgbox PW_Text_KalosPlateau_Lobby_4, MSGBOX_DEFAULT', '\trelease', '\tend', '',
+              'PW_Kalos_EventScript_LobbyHero::', '\tlock', '\tfaceplayer', '\tspecial PW_KalosBufferNames',
+              '\tmsgbox PW_Text_KalosPlateau_Lobby_3, MSGBOX_DEFAULT', '\trelease', '\tend', '']
+
+
+def hoopa(per_map, lines):
+    """Hoopa at Mt. Silver's summit, where Red stands (10,6), after the League; {HERO} and Korrina come up."""
+    sm = per_map.setdefault(SUMMIT, [])
+    sm += [obj('LOCALID_PW_KALOS_LEGEND_HOOPA', 'OBJ_EVENT_GFX_SPECIES(HOOPA)', 10, 6, 'PW_Kalos_EventScript_LegendHoopa',
+               elevation(SUMMIT, 10, 6), flag=f'FLAG_KALOS_VIS_HS_LEGEND + {len(LEGENDS)}'),
+           obj('LOCALID_PW_KALOS_SUMMIT_HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', 9, 9, 'PW_Kalos_EventScript_Return',
+               elevation(SUMMIT, 9, 9), 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_SUMMIT'),
+           obj('LOCALID_PW_KALOS_SUMMIT_KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', 11, 9, 'PW_Kalos_EventScript_Return',
+               elevation(SUMMIT, 11, 9), 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_SUMMIT')]
+    pair = ('LOCALID_PW_KALOS_SUMMIT_HERO', 'LOCALID_PW_KALOS_SUMMIT_KORRINA')
+    lines += ['PW_Kalos_EventScript_LegendHoopa::', '\tlockall', '\tspecial PW_KalosBufferNames',
+              '\tplaymoncry SPECIES_HOOPA, CRY_MODE_NORMAL', '\twaitmoncry']
+    for lab, who in text_labels('KalosHoopa'):
+        say(lines, lab, who, pair)
+    lines += ['\tclosemessage', '\tcall PW_Kalos_EventScript_ShakeSmall', '\tplaymoncry SPECIES_HOOPA_UNBOUND, CRY_MODE_ENCOUNTER',
+              '\twaitmoncry', '\tsetwildbattle SPECIES_HOOPA_UNBOUND, 75', '\tdowildbattle',
+              '\tspecialvar VAR_RESULT, GetBattleOutcome',
+              '\tgoto_if_eq VAR_RESULT, B_OUTCOME_RAN, PW_Kalos_EventScript_ReleaseAll',
+              '\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PW_Kalos_EventScript_ReleaseAll',
+              '\tgoto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Kalos_EventScript_ReleaseAll',
+              f'\tsetflag FLAG_KALOS_LEGEND + {len(LEGENDS)}', '\tremoveobject LOCALID_PW_KALOS_LEGEND_HOOPA']
+    for lab, who in text_labels('KalosHoopa_After'):
+        say(lines, lab, who, pair)
+    lines += ['\treleaseall', '\tend', '']
 
 
 def place(per_map):
@@ -533,7 +699,9 @@ def main():
     house2(lines)
     per_map = royale(lines)
     hyperspace(per_map, lines)
-    gyms(groups, lines)
+    league(groups, lines, gyms(groups, lines))
+    legends(per_map, lines)
+    hoopa(per_map, lines)
     for x in (32, 33, 34, 35):
         lines += [f'PW_Kalos_EventScript_Meet{x}::', f'\tsetvar VAR_0x8004, {x}', '\tgoto PW_Kalos_EventScript_Meet', '']
     write('data/scripts/pw_kalos_world.inc', '\n'.join(lines))

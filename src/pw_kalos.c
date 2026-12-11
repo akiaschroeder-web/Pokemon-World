@@ -19,6 +19,8 @@
 #include "constants/characters.h"
 #include "constants/rgb.h"
 #include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "wild_encounter.h"
 #include "field_effect.h"
 #include "fieldmap.h"
 #include "overworld.h"
@@ -168,17 +170,32 @@ bool8 PW_KalosVisFlag(u16 id)
     case FLAG_KALOS_VIS_RING:
         return !FlagGet(FLAG_KALOS_RING_OPEN);
     case FLAG_KALOS_VIS_RING_SCENE:
-        return !FlagGet(FLAG_KALOS_RING_SCENE) && !(PW_KalosHyperActive() && !FlagGet(FLAG_KALOS_HYPER_ARRIVED));
+        // (the ring scene; Hyperspace's arrival; back home after the League)
+        return !FlagGet(FLAG_KALOS_RING_SCENE) && !(PW_KalosHyperActive() && !FlagGet(FLAG_KALOS_HYPER_ARRIVED))
+            && !(!PW_KalosHyperActive() && FlagGet(FLAG_KALOS_BACK_SCENE));
     case FLAG_KALOS_TRIG_RING:
         // on the way to {HERO}'s battle on the roof
-        return FlagGet(FLAG_KALOS_RANK_A_ROOM) && !FlagGet(FLAG_KALOS_RING_OPEN) && !PW_KalosHyperActive();
+        return FlagGet(FLAG_KALOS_RANK_A_ROOM) && !FlagGet(FLAG_KALOS_RING_OPEN) && !PW_KalosHyperActive()
+            && !FlagGet(FLAG_KALOS_LEAGUE_DONE);
     }
     if (id >= FLAG_KALOS_VIS_HS_START)
     {
         if (!PW_KalosHyperActive())
             return TRUE;
-        if (id == FLAG_KALOS_VIS_HS_CUBE)
+        switch (id)
+        {
+        case FLAG_KALOS_VIS_HS_CUBE:
             return FlagGet(FLAG_KALOS_CUBE);
+        case FLAG_KALOS_VIS_HS_GYM:
+        case FLAG_KALOS_VIS_HS_LOBBY:
+            return FlagGet(FLAG_KALOS_LEAGUE_DONE);
+        case FLAG_KALOS_VIS_HS_SUMMIT:
+            return !FlagGet(FLAG_KALOS_LEAGUE_DONE) || FlagGet(FLAG_KALOS_LEGEND + KALOS_LEGEND_HOOPA);
+        case FLAG_KALOS_VIS_HS_LEAGUE_RING:
+            return TRUE;
+        case FLAG_KALOS_VIS_HS_LEGEND + KALOS_LEGEND_HOOPA:
+            return !FlagGet(FLAG_KALOS_LEAGUE_DONE) || FlagGet(FLAG_KALOS_LEGEND + KALOS_LEGEND_HOOPA);
+        }
         if (id >= FLAG_KALOS_VIS_HS_LEGEND && id < FLAG_KALOS_VIS_HS_LEGEND + KALOS_LEGENDS)
             return FlagGet(FLAG_KALOS_LEGEND + id - FLAG_KALOS_VIS_HS_LEGEND);
         return FALSE;
@@ -192,20 +209,25 @@ bool8 PW_KalosVisFlag(u16 id)
 // there but Hyperspace's own (the Nurses stay, so the Pokémon Centers still heal). Johto's own triggers
 // and scenes are off. Landing anywhere outside Johto ends it.
 
-static bool32 IsJohtoSection(u32 mapsec)
+// Hyperspace Johto is Johto, plus (Heart & Soul's maps of) the way to the League and Mt. Silver
+static bool32 IsHyperPlace(u32 mapsec, u32 mapGroup)
 {
-    return GetRegionForSectionId(mapsec) == REGION_JOHTO;
+    if (GetRegionForSectionId(mapsec) == REGION_JOHTO)
+        return TRUE;
+    return IsHnsMapGroup(mapGroup) && (mapsec == MAPSEC_INDIGO_PLATEAU || mapsec == MAPSEC_KANTO_VICTORY_ROAD
+                                    || mapsec == MAPSEC_ROUTE_23 || mapsec == MAPSEC_MT_SILVER
+                                    || mapsec == MAPSEC_ROUTE_28);
 }
 
 bool32 PW_KalosHyperActive(void)
 {
-    return FlagGet(FLAG_KALOS_IN_HYPER) && IsJohtoSection(gMapHeader.regionMapSectionId);
+    return FlagGet(FLAG_KALOS_IN_HYPER) && IsHyperPlace(gMapHeader.regionMapSectionId, gSaveBlock1Ptr->location.mapGroup);
 }
 
 bool32 PW_KalosHyperAt(u8 mapGroup, u8 mapNum)
 {
     return FlagGet(FLAG_KALOS_IN_HYPER)
-        && IsJohtoSection(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
+        && IsHyperPlace(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId, mapGroup);
 }
 
 static bool32 IsCellFlag(u16 flag)
@@ -236,17 +258,47 @@ bool32 PW_KalosHyperSkipsTrigger(u16 var)
 // src/script.c: the frame scripts. Hyperspace's own first (the arrival in Goldenrod); a Johto map's own
 // frame and warp-in scripts don't run there. *skip: don't look at the map's own.
 extern const u8 PW_Kalos_EventScript_HyperArrive[];
+extern const u8 PW_Kalos_EventScript_LobbyScene[];
+extern const u8 PW_Kalos_EventScript_BackScene[];
+static bool32 AtMap(u16 map)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map);
+}
+
 const u8 *PW_KalosFrameScript(bool8 *skip)
 {
     *skip = FALSE;
     if (!PW_KalosHyperActive())
+    {
+        if (AtMap(MAP_GOLDENROD_CITY_HNS) && FlagGet(FLAG_KALOS_BACK_SCENE))
+            return PW_Kalos_EventScript_BackScene;   // home from the League
         return NULL;
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GOLDENROD_CITY_HNS)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GOLDENROD_CITY_HNS)
-     && !FlagGet(FLAG_KALOS_HYPER_ARRIVED))
+    }
+    if (AtMap(MAP_GOLDENROD_CITY_HNS) && !FlagGet(FLAG_KALOS_HYPER_ARRIVED))
         return PW_Kalos_EventScript_HyperArrive;
+    if (AtMap(MAP_INDIGO_PLATEAU_POKEMON_CENTER_HNS) && !FlagGet(FLAG_KALOS_LOBBY_SCENE) && !FlagGet(FLAG_KALOS_LEAGUE_DONE))
+        return PW_Kalos_EventScript_LobbyScene;
     *skip = !PW_KalosIsOwnMap();
     return NULL;
+}
+
+// special: {CHAMP} is Serena (the player is Calem)
+bool8 PW_KalosChampIsSerena(void)
+{
+    return PlayerIsCalem();
+}
+
+// special: the Hyperspace Ring opens at Goldenrod's crossroads (outside Hyperspace)
+bool8 PW_KalosRingPlaceOk(void)
+{
+    s16 x, y;
+
+    if (PW_KalosHyperActive() || !AtMap(MAP_GOLDENROD_CITY_HNS) || FlagGet(FLAG_KALOS_RING_OPEN))
+        return FALSE;
+    PlayerGetDestCoords(&x, &y);
+    x -= MAP_OFFSET;
+    y -= MAP_OFFSET;
+    return x >= 30 && x <= 36 && y >= 24 && y <= 29;
 }
 
 // The Kalos update's own maps (Team MZ's room, the Hyperspace Gym rooms): their scripts always run
@@ -259,14 +311,15 @@ bool32 PW_KalosIsOwnMap(void)
 // src/overworld.c (a map is entered): Hyperspace ends outside Johto
 void PW_KalosOnEnterMap(void)
 {
-    if (FlagGet(FLAG_KALOS_IN_HYPER) && !IsJohtoSection(gMapHeader.regionMapSectionId))
+    if (FlagGet(FLAG_KALOS_IN_HYPER) && !IsHyperPlace(gMapHeader.regionMapSectionId, gSaveBlock1Ptr->location.mapGroup))
         FlagClear(FLAG_KALOS_IN_HYPER);
 }
 
 // The Gym rooms (tools/pokemon_world/kalos_world.py)
 #include "data/pw_kalos_gyms.h"
 
-static s32 CurrentGymRoom(void)
+// A Gym room's or League room's tint (FALSE: not one)
+static bool32 CurrentRoomTint(u16 *tint)
 {
     u32 i;
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
@@ -274,12 +327,24 @@ static s32 CurrentGymRoom(void)
     for (i = 0; i < KALOS_GYMS; i++)
     {
         if (sKalosGyms[i].room == map)
-            return i;
+        {
+            *tint = sKalosGyms[i].tint;
+            return TRUE;
+        }
     }
-    return -1;
+    for (i = 0; i < ARRAY_COUNT(sKalosLeague); i++)
+    {
+        if (sKalosLeague[i].room == map)
+        {
+            *tint = sKalosLeague[i].tint;
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
-// src/overworld.c SetWarpDestination: in Hyperspace, a Johto Gym's door leads to its room instead
+// src/overworld.c SetWarpDestination: in Hyperspace, a Johto Gym's door leads to its room instead, and
+// (until it's cleared) the Plateau's door to the Elite Four to the Kalos League's first room
 void PW_KalosRedirectWarp(s8 *mapGroup, s8 *mapNum, s8 *warpId, s8 *x, s8 *y)
 {
     u32 i;
@@ -287,6 +352,15 @@ void PW_KalosRedirectWarp(s8 *mapGroup, s8 *mapNum, s8 *warpId, s8 *x, s8 *y)
 
     if (!PW_KalosHyperActive())
         return;
+    if (map == MAP_POKEMON_LEAGUE_WILLS_ROOM_HNS && !FlagGet(FLAG_KALOS_LEAGUE_DONE))
+    {
+        *mapGroup = sKalosLeague[0].room >> 8;
+        *mapNum = sKalosLeague[0].room & 0xFF;
+        *warpId = WARP_ID_NONE;
+        *x = 6;
+        *y = 12;
+        return;
+    }
     for (i = 0; i < KALOS_GYMS; i++)
     {
         if (sKalosGyms[i].gym == map)
@@ -306,20 +380,19 @@ void PW_KalosRedirectWarp(s8 *mapGroup, s8 *mapNum, s8 *warpId, s8 *x, s8 *y)
 void PW_KalosTintMapPalettes(void)
 {
     u32 i, r, g, b;
-    u16 c, t;
-    s32 gym;
+    u16 c, t = 0;
+    bool32 gym;
 
     if (!PW_KalosHyperActive())
         return;
-    gym = CurrentGymRoom();
-    t = gym >= 0 ? sKalosGyms[gym].tint : 0;
+    gym = CurrentRoomTint(&t);
     for (i = 0; i < BG_PLTT_SIZE / 2 - 3 * 16; i++)
     {
         if (i % 16 == 0)
             continue;   // (the backdrop/transparent colour)
         c = gPlttBufferUnfaded[i];
         c = (c & 0x8000) | (~c & 0x7FFF);   // (each of R, G, B: 31 - it)
-        if (gym >= 0)
+        if (gym)
         {
             r = ((c & 0x1F) + (t & 0x1F)) / 2;
             g = (((c >> 5) & 0x1F) + ((t >> 5) & 0x1F)) / 2;
@@ -331,7 +404,8 @@ void PW_KalosTintMapPalettes(void)
     CpuCopy16(gPlttBufferUnfaded, gPlttBufferFaded, BG_PLTT_SIZE - 3 * 16 * 2);
 }
 
-// src/wild_encounter.c CreateWildMon: Hyperspace's wild Pokémon are Kalos's (by where: water, caves, else)
+// src/wild_encounter.c CreateWildMon: Hyperspace's wild Pokémon are Kalos's (by where: on the water, in caves,
+// else)
 static const u16 sHyperLand[] = {
     SPECIES_DIGGERSBY, SPECIES_FLETCHINDER, SPECIES_TALONFLAME, SPECIES_VIVILLON, SPECIES_PYROAR, SPECIES_GOGOAT,
     SPECIES_PANGORO, SPECIES_FURFROU, SPECIES_MEOWSTIC_M, SPECIES_AROMATISSE, SPECIES_SLURPUFF, SPECIES_HELIOLISK,
@@ -350,7 +424,7 @@ u16 PW_KalosHyperWild(u16 species, u8 *level)
     if (!PW_KalosHyperActive())
         return species;
     *level = 48 + Random() % 9;
-    if (gSpeciesInfo[species].types[0] == TYPE_WATER || gSpeciesInfo[species].types[1] == TYPE_WATER)
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) || gIsFishingEncounter)
         return sHyperWater[Random() % ARRAY_COUNT(sHyperWater)];
     if (gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return sHyperCave[Random() % ARRAY_COUNT(sHyperCave)];

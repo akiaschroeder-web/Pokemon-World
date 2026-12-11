@@ -16763,6 +16763,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AzureFlute,
     },
 
+    [ITEM_HYPERSPACE_RING] =
+    {
+        .name = ITEM_NAME("Hyperspace Ring"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Hoopa's golden ring.\n"
+            "Hold it up at Golden-\n"
+            "rod's crossroads."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_HyperspaceRing,
+        .iconPic = gItemIcon_HyperspaceRing,
+        .iconPalette = gItemIconPalette_HyperspaceRing,
+    },
+
     [ITEM_SHADOW_BALL] =
     {
         .name = ITEM_NAME("Shadow Ball"),

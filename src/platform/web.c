@@ -976,10 +976,23 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugKalosHyper(int stage)
         FlagSet(FLAG_KALOS_RING_OPEN);
         FlagSet(FLAG_KALOS_IN_HYPER);
     }
-    if (stage == 1)   // (2: just through the ring, the arrival scene next)
+    if (stage == 4)   // (4: in Hyperspace after the League: Hoopa at Mt. Silver)
+    {
+        FlagSet(FLAG_KALOS_LOBBY_SCENE);
+        FlagSet(FLAG_KALOS_LEAGUE_DONE);
+        FlagSet(FLAG_KALOS_BACK_DONE);
+    }
+    if (stage == 1 || stage == 3 || stage == 4)   // (2: just through the ring, the arrival scene next)
     {
         FlagSet(FLAG_KALOS_HYPER_ARRIVED);
         FlagSet(FLAG_KALOS_CUBE);
+    }
+    if (stage == 3)   // (3: home from the League, Goldenrod's scene next)
+    {
+        FlagSet(FLAG_KALOS_LOBBY_SCENE);
+        FlagSet(FLAG_KALOS_LEAGUE_DONE);
+        FlagSet(FLAG_KALOS_BACK_SCENE);
+        FlagClear(FLAG_KALOS_IN_HYPER);
     }
     ScriptContext_SetupScript(stage >= 1 ? PW_Debug_EventScript_KalosHyper : PW_Debug_EventScript_KalosRing);
 }

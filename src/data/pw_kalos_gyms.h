@@ -10,3 +10,13 @@ static const struct { u16 gym, room, tint; } sKalosGyms[KALOS_GYMS] = {
     {MAP_MAHOGANY_TOWN_GYM_HNS, MAP_PW_KALOS_HYPER_GYM_WULFRIC, RGB(14, 26, 31)},
     {MAP_BLACKTHORN_CITY_GYM_HNS, MAP_PW_KALOS_HYPER_GYM_VALERIE, RGB(31, 16, 26)},
 };
+
+// The League: its rooms in order (the lobby's door leads to the first), each with its tint
+static const struct { u16 room, tint; } sKalosLeague[] = {
+    {MAP_PW_KALOS_LEAGUE_MALVA, RGB(31, 6, 2)},
+    {MAP_PW_KALOS_LEAGUE_SIEBOLD, RGB(6, 14, 31)},
+    {MAP_PW_KALOS_LEAGUE_WIKSTROM, RGB(20, 22, 24)},
+    {MAP_PW_KALOS_LEAGUE_DRASNA, RGB(16, 8, 31)},
+    {MAP_PW_KALOS_LEAGUE_DIANTHA, RGB(31, 26, 14)},
+    {MAP_PW_KALOS_LEAGUE_CHAMP, RGB(24, 26, 31)},
+};

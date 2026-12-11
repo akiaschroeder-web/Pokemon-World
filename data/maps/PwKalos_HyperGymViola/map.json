@@ -28,7 +28,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_HyperGymViolaLeader",
-      "flag": "FLAG_KALOS_VIS_HS_ALWAYS"
+      "flag": "FLAG_KALOS_VIS_HS_GYM"
     },
     {
       "local_id": "LOCALID_PW_KALOS_GYM_HERO",
@@ -42,7 +42,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_Return",
-      "flag": "FLAG_KALOS_VIS_HS_ALWAYS"
+      "flag": "FLAG_KALOS_VIS_HS_GYM"
     },
     {
       "local_id": "LOCALID_PW_KALOS_GYM_KORRINA",
@@ -56,7 +56,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_Return",
-      "flag": "FLAG_KALOS_VIS_HS_ALWAYS"
+      "flag": "FLAG_KALOS_VIS_HS_GYM"
     },
     {
       "local_id": "LOCALID_PW_KALOS_GYM_LUCARIO",
@@ -70,7 +70,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_Return",
-      "flag": "FLAG_KALOS_VIS_HS_ALWAYS"
+      "flag": "FLAG_KALOS_VIS_HS_GYM"
     }
   ],
   "warp_events": [

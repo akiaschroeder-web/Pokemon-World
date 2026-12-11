@@ -26,6 +26,7 @@
 // Hyperspace Johto
 #define KALOS_CELLS         100
 #define KALOS_GYMS          8   // Violet, Azalea, Goldenrod, Ecruteak, Olivine, Cianwood, Mahogany, Blackthorn
+#define KALOS_LEGEND_HOOPA 5   // (the last; met at Mt. Silver after the League)
 #define KALOS_LEGENDS       6   // Xerneas, Yveltal, Volcanion, Diancie, Magearna, Hoopa
 
 #endif // GUARD_CONSTANTS_PW_KALOS_H
