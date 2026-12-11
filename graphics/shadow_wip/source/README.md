@@ -7,6 +7,8 @@ editing its output.
 |---|---|
 | `cipher_grunt_fronts.png` | Team Rocket Cipher grunts' battle sprites, female (left) and male (right, facing left; mirrored in conversion with his R turned back), 160x104 pixel art stretched to 1536x1024 on a glowing black background |
 
+Their overworlds (`graphics/object_events/pics/people/pw_shadow/cipher_grunt_m.png`, `_f.png`) have no source art: the tool redraws Emerald's Team Rocket grunt walk sheets in the uniform.
+
 ## Credits
 
 Supplied by the project owner as free-use art. The original artists aren't known yet; add them here if found.

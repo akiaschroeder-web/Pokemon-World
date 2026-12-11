@@ -10,6 +10,12 @@ Team Rocket Cipher grunts (cipher_grunt_fronts.png): a 160x104 pixel-art picture
      which keeps one-pixel lines such as the R and the eyes; a plain 0.77 nearest shrink loses them.
   5. 15 colours picked by hand (the automatic cut lost the skin, hair and red).
 
+Their overworlds are Emerald's Rocket grunt walk sheets (rocket_m.png, rocket_f.png) redrawn: the
+cap darkened with the grey blade fin on its side, the jacket made the black suit with grey shoulder
+pads, the orange R shirt a grey chest plate with a red R, grey forearm and shin armour with purple
+trim, and the female's red hair pink with dark stockings in place of bare legs. Rows are counted
+from the top of the cap (it bobs when walking).
+
 Run from the repo root: python3 tools/pokemon_world/shadow_gfx.py
 """
 import os
@@ -19,9 +25,14 @@ from PIL import Image, ImageOps
 sys.path.insert(0, os.path.dirname(__file__))
 import kalos_gfx as kg          # noqa: E402
 import new_design_pics as ndp  # noqa: E402
+import new_designs as nd  # noqa: E402
+from collections import Counter  # noqa: E402
 
 SRC = 'graphics/shadow_wip/source/'
 FRONT = 'graphics/trainers/front_pics/'
+PEOPLE = 'graphics/object_events/pics/people/'
+OW = PEOPLE + 'pw_shadow/'
+PALS = 'graphics/object_events/palettes/'
 NX, NY = 160, 104
 
 PAL = {
@@ -127,5 +138,95 @@ def cipher_grunts():
         ndp.save_indexed(FRONT + 'pw_cipher_grunt_%s.png' % g, [fr], 64, 64, [ndp.gba(c) for c in PAL[g]])
 
 
+OUTL = (16, 14, 18)
+SK = [(255, 213, 180), (246, 189, 148), (222, 148, 115)]
+CAP_HI, CAP, CAP_DK = (109, 97, 120), (72, 62, 80), (52, 46, 59)
+SUIT = (34, 28, 35)
+AR_L, AR_M, AR_D = (229, 218, 226), (180, 168, 183), (142, 132, 147)
+RED, PURPLE = (169, 54, 50), (165, 89, 206)
+PINK, PINK_DK = (205, 96, 150), (130, 69, 102)
+DOWN, UP, LEFT = (0, 3, 4), (1, 5, 6), (2, 7, 8)
+
+def cipher_overworld(g):
+    """The Rocket grunt's walk sheet (rocket_m/f) redrawn in the Cipher uniform."""
+    src = Image.open(PEOPLE + 'rocket_%s.png' % g)
+    out = Image.new('RGBA', src.size, (0, 0, 0, 0)); op = out.load()
+    for f in range(9):
+        t = 11 if f < 3 else 12
+        for y in range(32):
+            for x in range(16):
+                i = src.getpixel((f * 16 + x, y))
+                if i == 0: continue
+                r = y - t
+                c = None
+                if i == 0xf: c = OUTL
+                elif i in (1, 2, 3): c = SK[i - 1] if r < 16 or g == 'm' else (SUIT if r == 16 else AR_M)
+                elif i == 4: c = PINK_DK if r < 11 else SUIT
+                hair = g == 'f' and i in (8, 9, 0xa) and r <= 12 and (f in UP or x <= 3 or x >= 12 or (f in LEFT and x >= 8))
+                if c: pass
+                elif hair: c = {8: PINK, 9: PINK_DK, 0xa: PINK_DK}[i]
+                elif r < 7 or (r == 7 and f in LEFT):          # cap
+                    c = {0xc: CAP_HI, 0xd: CAP, 7: CAP_DK, 6: CAP_DK}.get(i, OUTL)
+                elif r <= 10:                                   # hair under the cap / around the face
+                    if g == 'f': c = {0xc: PINK, 0xd: PINK, 7: PINK_DK, 6: PINK}.get(i, OUTL)
+                    else: c = {0xc: CAP_DK, 0xd: CAP_DK, 7: SUIT, 6: CAP_DK}.get(i, OUTL)
+                elif r <= 12:                                   # shoulders
+                    c = {0xc: AR_L, 0xd: AR_M, 7: SUIT, 6: SUIT, 8: AR_L, 9: RED, 0xa: AR_D, 0xb: AR_M, 0xe: AR_L}.get(i, OUTL)
+                elif r <= 15:                                   # torso, arms
+                    c = {0xc: CAP_DK, 0xd: SUIT, 7: SUIT, 6: SUIT, 8: AR_L, 9: RED, 0xa: AR_D, 0xb: AR_M, 0xe: AR_L}.get(i, OUTL)
+                else:                                           # legs, boots
+                    c = {0xc: AR_M, 0xd: AR_M if r >= 17 else SUIT, 7: SUIT, 6: SUIT, 8: AR_L, 9: RED, 0xa: AR_D, 0xb: AR_L, 0xe: AR_L}.get(i, OUTL)
+                op[f * 16 + x, y] = c + (255,)
+        # the grey fin on the cap's side: a solid blade, outlined
+        ax = {**{k: 10 for k in DOWN}, **{k: 5 for k in UP}, **{k: 10 for k in LEFT}}[f]
+        s = 1 if ax >= 8 else -1
+        shape = ((1, -3, AR_L), (1, -2, AR_L), (2, -2, AR_M), (0, -1, AR_L), (1, -1, AR_L), (2, -1, AR_M),
+                 (0, 0, AR_L), (1, 0, AR_M), (2, 0, AR_D), (1, 1, AR_D))
+        pts = set()
+        for dx, dy, c in shape:
+            X, Y = f * 16 + ax + s * dx, t + dy
+            op[X, Y] = c + (255,); pts.add((X, Y))
+        for X, Y in pts:
+            for u, v in ((X + 1, Y), (X - 1, Y), (X, Y + 1), (X, Y - 1)):
+                if (u, v) not in pts and 0 <= v < 32 and f * 16 <= u < f * 16 + 16 and op[u, v][3] == 0:
+                    op[u, v] = OUTL + (255,)
+        # the chest plate: light, with a red R mark
+        for y in range(32):
+            for x in range(16):
+                i = src.getpixel((f * 16 + x, y))
+                if i in (8, 9) and y - t >= 11 and not (g == 'f' and (f in UP or x <= 3 or x >= 12 or (f in LEFT and x >= 8)) and y - t <= 12):
+                    op[f * 16 + x, y] = AR_L + (255,)
+        if f in DOWN:
+            ys = [y for y in range(32) for x in range(16) if src.getpixel((f * 16 + x, y)) in (8, 9) and y - t >= 12 and 5 <= x <= 10]
+            cx = 7 if f == 0 else (6 if f == 3 else 8) if g == 'm' else 7
+            cxs = sorted({x for y in range(32) for x in range(5, 11) if src.getpixel((f * 16 + x, y)) in (8, 9) and y - t >= 12})
+            x0 = cxs[0] + 1; y0 = min(ys)
+            for x in range(cxs[0], cxs[-1] + 1):
+                op[f * 16 + x, y0 - 1] = AR_L + (255,)
+            for dx, dy in ((0, 0), (1, 0), (0, 1)):
+                op[f * 16 + x0 + dx, y0 + dy] = RED + (255,)
+        # purple trim: the shin armour's top row
+        for x in range(16):
+            for y in range(t + 16, 32):
+                if op[f * 16 + x, y][:3] == AR_M:
+                    if y > 0 and op[f * 16 + x, y - 1][:3] != AR_M:
+                        op[f * 16 + x, y] = PURPLE + (255,)
+                    break
+    return out
+
+
+def cipher_overworlds():
+    os.makedirs(OW, exist_ok=True)
+    for g in 'mf':
+        sheet = cipher_overworld(g)
+        hist = Counter(nd.gba(p[:3]) for p in sheet.get_flattened_data() if nd.opaque(p))
+        pal = [(115, 197, 164)] + nd.quantize(hist)
+        while len(pal) < 16:
+            pal.append((0, 0, 0))
+        nd.save_indexed(OW + 'cipher_grunt_%s.png' % g, sheet, pal)
+        nd.write_pal(PALS + 'pw_shadow_cipher_grunt_%s.pal' % g, pal)
+
+
 if __name__ == '__main__':
     cipher_grunts()
+    cipher_overworlds()
