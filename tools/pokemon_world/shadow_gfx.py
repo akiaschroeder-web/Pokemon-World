@@ -300,7 +300,121 @@ def cipher_overworlds():
         nd.write_pal(PALS + 'pw_shadow_cipher_grunt_%s.pal' % g, pal)
 
 
+# Vesper's overworld is Ariana's (HGSS's Rocket Executive: white uniform, R on the chest, short swept
+# hair) redrawn: her spiky top tuft cut for a smooth bob, the red hair white with a purple streak,
+# a purple eyepiece over her left eye, the uniform an open white coat with purple lining over a black
+# suit with the red R (the R on the coat's back from behind), long coat tails, dark gloves, white boots.
+V_OUTL = (32, 26, 31)
+V_HAIR_D, V_HAIR = (139, 118, 139), (211, 192, 205)
+V_STREAK = (144, 72, 160)
+V_COAT_L, V_COAT, V_COAT_D = (243, 228, 233), (211, 192, 205), (175, 152, 173)
+V_HAIR_L = V_COAT_L
+V_SUIT, V_SUIT_M, V_SUIT_L = (48, 37, 47), (66, 52, 65), (91, 78, 91)
+V_PURPLE, V_PURPLE_L, V_RED, V_GOLD = (144, 72, 160), (192, 102, 230), (153, 48, 57), (208, 168, 48)
+V_SK = {4: (222, 153, 115), 6: (246, 194, 156), 7: (123, 64, 65)}
+V_MAP = {1: V_HAIR_D, 2: V_HAIR, 3: V_HAIR_L, 5: V_OUTL, 8: V_GOLD, 9: V_SUIT_M, 0xa: V_COAT_D, 0xb: V_COAT_L,
+       0xc: V_SUIT, 0xd: V_PURPLE_L, 0xe: V_SUIT_L, 0xf: V_COAT}
+V_DOWN, V_UP, V_LEFT = (0, 3, 4), (1, 5, 6), (2, 7, 8)
+
+def vesper_overworld():
+    """Ariana's walk sheet (hns/ariana.png) redrawn as Vesper."""
+    src = Image.open('graphics/object_events/pics/hns/ariana.png')
+    out = Image.new('RGBA', src.size, (0, 0, 0, 0)); op = out.load()
+    for f in range(9):
+        top = min(y for y in range(32) for x in range(16) if src.getpixel((f * 16 + x, y)))
+        for y in range(32):
+            for x in range(16):
+                i = src.getpixel((f * 16 + x, y))
+                if not i or y < top + 2: continue          # the spiky tuft goes: a smooth bob
+                op[f * 16 + x, y] = (V_SK.get(i) or V_MAP[i]) + (255,)
+        # the hair's darkest shade is its outline where it meets the outside (the tuft's gone too)
+        for y in range(32):
+            for x in range(16):
+                if src.getpixel((f * 16 + x, y)) == 1 and op[f * 16 + x, y][3]:
+                    edge = any(not (0 <= x + dx < 16) or op[f * 16 + x + dx, y + dy][3] == 0
+                               for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                    if edge:
+                        op[f * 16 + x, y] = V_OUTL + (255,)
+        t = top + 2
+        for x in range(16):
+            if op[f * 16 + x, t][3]:
+                op[f * 16 + x, t] = V_OUTL + (255,)
+        T = top                                  # rows below are counted from the base's own head top
+        for y in range(top + 14, 32):            # dark gloves on her hands
+            for x in range(16):
+                if src.getpixel((f * 16 + x, y)) in V_SK and op[f * 16 + x, y][3]:
+                    op[f * 16 + x, y] = (V_SUIT_L if src.getpixel((f * 16 + x, y)) != 7 else V_SUIT_M) + (255,)
+        def put(x, y, c):
+            op[f * 16 + x, y] = c + (255,)
+        def opq(x, y):
+            return 0 <= x < 16 and 0 <= y < 32 and op[f * 16 + x, y][3] > 0
+        def hairy(x, y):
+            return opq(x, y) and op[f * 16 + x, y][:3] in (V_HAIR_D, V_HAIR, V_HAIR_L)
+        last = max(y for y in range(32) for x in range(16) if opq(x, y))
+        if f in V_DOWN:
+            for y in range(T + 14, last + 1):
+                for x in range(16):
+                    if not opq(x, y) or op[f * 16 + x, y][:3] in (V_OUTL,) or src.getpixel((f * 16 + x, y)) in V_SK:
+                        continue
+                    if y >= last - 1 and src.getpixel((f * 16 + x, y)) in (0xa, 0xb, 0xf):
+                        put(x, y, V_COAT_L)                                     # white boots
+                    elif 6 <= x <= 9: put(x, y, V_SUIT)                         # black top and leggings
+                    elif x in (5, 10) and y >= T + 16: put(x, y, V_PURPLE)       # the coat's purple lining
+            for dy, row in enumerate(('XX.', 'X.X', 'XX.', 'X.X')):          # the red R
+                for dx, ch in enumerate(row):
+                    if ch == 'X': put(6 + dx + (1 if f == 0 else 0), T + 14 + dy, V_RED)
+            for y in range(T + 17, T + 20):                                 # long coat tails, both sides
+                for x, ox in ((3, 2), (12, 13)):
+                    if not opq(x, y): put(x, y, V_COAT_L if y < T + 19 else V_PURPLE)
+                    if not opq(ox, y): put(ox, y, V_OUTL)
+            for x in (2, 3, 12, 13):
+                if not opq(x, T + 20): put(x, T + 20, V_OUTL)
+            put(9, T + 10, V_PURPLE_L); put(10, T + 10, V_PURPLE); put(9, T + 11, V_PURPLE); put(10, T + 11, V_PURPLE_L)  # eyepiece
+            for y in range(T + 5, T + 9):                                     # the purple streak in her fringe
+                if hairy(4, y): put(4, y, V_PURPLE)
+        elif f in V_UP:
+            for y in range(T + 14, last + 1):
+                for x in range(16):
+                    if opq(x, y) and op[f * 16 + x, y][:3] in (V_SUIT_M, V_SUIT_L, V_SUIT) and 5 <= x <= 10 and y <= T + 17:
+                        put(x, y, V_COAT_L)                                     # the coat's back
+            for dy, row in enumerate(('XX.', 'X.X', 'XX.', 'X.X')):          # the R on her coat's back
+                for dx, ch in enumerate(row):
+                    if ch == 'X': put(6 + dx + (1 if f == 1 else 0), T + 14 + dy, V_RED)
+            for y in range(T + 17, T + 20):
+                for x, ox in ((3, 2), (12, 13)):
+                    if not opq(x, y): put(x, y, V_COAT_L if y < T + 19 else V_PURPLE)
+                    if not opq(ox, y): put(ox, y, V_OUTL)
+            for x in (2, 3, 12, 13):
+                if not opq(x, T + 20): put(x, T + 20, V_OUTL)
+            for y in range(T + 5, T + 10):
+                if hairy(11, y): put(11, y, V_PURPLE)
+        else:
+            put(5, T + 10, V_PURPLE_L); put(5, T + 11, V_PURPLE)                 # eyepiece
+            right = {y: max([x for x in range(16) if opq(x, y)] or [8]) for y in range(T + 15, T + 20)}
+            for y in range(T + 16, T + 20):                                 # the coat tail trailing behind
+                reach = right[T + 15] + (y - T - 15)                         # flaring out towards the hem
+                for x in range(right[y] + 1, min(15, reach + 1)):
+                    put(x, y, V_COAT_L if y < T + 19 else V_PURPLE)
+                if reach + 1 < 16 and not opq(reach + 1, y): put(min(15, reach + 1), y, V_OUTL)
+            for x in range(right[T + 15], 16):
+                if opq(x, T + 19) and not opq(x, T + 20): put(x, T + 20, V_OUTL)
+    return out
+
+
+def vesper_overworld_save():
+    sheet = vesper_overworld()
+    hist = Counter(nd.gba(p[:3]) for p in sheet.get_flattened_data() if nd.opaque(p))
+    assert len(hist) <= 15, len(hist)
+    pal = [(115, 197, 164)] + nd.quantize(hist)
+    while len(pal) < 16:
+        pal.append((0, 0, 0))
+    os.makedirs(OW, exist_ok=True)
+    nd.save_indexed(OW + 'vesper.png', sheet, pal)
+    nd.write_pal(PALS + 'pw_shadow_vesper.pal', pal)
+
+
 if __name__ == '__main__':
     cipher_grunts()
     vesper_front()
     cipher_overworlds()
+    vesper_overworld_save()
