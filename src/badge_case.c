@@ -17,24 +17,26 @@
 #include "text.h"
 #include "window.h"
 #include "event_data.h"
+#include "battle_setup.h"
+#include "constants/opponents.h"
 #include "constants/flags.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
 // Pokémon World: the Badge Case. One row per region with its badges; badges you haven't earned yet
-// show as dark outlines. Two pages (Left/Right or L/R): Kanto to Unova, then Kalos, Alola's Trial Symbols
-// and Team MZ's badge.
+// show as dark outlines. Two pages (Left/Right or L/R): Kanto to Unova, then Kalos, Alola's Trial Symbols,
+// Galar and Team MZ's badge.
 //
 // Badge art: Hoenn from Emerald, Kanto from FireRed, Sinnoh from the Sinnoh
 // project, Johto from Pokémon Heart & Soul (see PROJECT_CREDITS.md), Unova from
 // Pokémon Black's Trainer Card (a/0/4/0: cells 0-7 of file 45, graphics 27, palette 2),
-// shrunk from up to 32x64 to fit 14x14 with a 1px outline. Kalos, Alola and Team MZ:
+// shrunk from up to 32x64 to fit 14x14 with a 1px outline. Kalos, Alola, Galar and Team MZ:
 // tools/pokemon_world/badge_art/make.py.
 
 enum
 {
     BADGE_ROW_KANTO, BADGE_ROW_JOHTO, BADGE_ROW_HOENN, BADGE_ROW_SINNOH, BADGE_ROW_UNOVA,
-    BADGE_ROW_KALOS, BADGE_ROW_ALOLA, BADGE_ROW_MZ,
+    BADGE_ROW_KALOS, BADGE_ROW_ALOLA, BADGE_ROW_GALAR, BADGE_ROW_MZ,
     BADGE_ROW_COUNT
 };
 
@@ -45,7 +47,8 @@ enum
 // (Team MZ's row is no region: its one badge is the membership)
 static const u8 sRowRegions[BADGE_ROW_COUNT] =
 {
-    REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH, REGION_UNOVA, REGION_KALOS, REGION_ALOLA, REGION_NONE
+    REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH, REGION_UNOVA, REGION_KALOS, REGION_ALOLA, REGION_GALAR,
+    REGION_NONE
 };
 
 static const u8 *const sRowNames[BADGE_ROW_COUNT] =
@@ -57,6 +60,7 @@ static const u8 *const sRowNames[BADGE_ROW_COUNT] =
     COMPOUND_STRING("UNOVA"),
     COMPOUND_STRING("KALOS"),
     COMPOUND_STRING("ALOLA"),
+    COMPOUND_STRING("GALAR"),
     COMPOUND_STRING("TEAM MZ"),
 };
 
@@ -68,7 +72,11 @@ static const u32 sBadgeTiles_Sinnoh[] = INCGFX_U32("graphics/badge_case/sinnoh.p
 static const u32 sBadgeTiles_Unova[]  = INCGFX_U32("graphics/badge_case/unova.png", ".4bpp");
 static const u32 sBadgeTiles_Kalos[]  = INCGFX_U32("graphics/badge_case/kalos.png", ".4bpp");
 static const u32 sBadgeTiles_Alola[]  = INCGFX_U32("graphics/badge_case/alola.png", ".4bpp");
+static const u32 sBadgeTiles_Galar[]  = INCGFX_U32("graphics/badge_case/galar.png", ".4bpp");
 static const u32 sBadgeTiles_MZ[]     = INCGFX_U32("graphics/badge_case/mz.png", ".4bpp");
+// Galar's 4th and 6th Gyms have a leader per version: galar.png has Bea's Fighting and Gordie's Rock Badges,
+// galar_alt.png (same palette) Allister's Ghost and Melony's Ice in the same places
+static const u32 sBadgeTiles_GalarAlt[] = INCGFX_U32("graphics/badge_case/galar_alt.png", ".4bpp");
 static const u16 sBadgePal_Kanto[]  = INCGFX_U16("graphics/badge_case/kanto.png", ".gbapal");
 static const u16 sBadgePal_Johto[]  = INCGFX_U16("graphics/badge_case/johto.png", ".gbapal");
 static const u16 sBadgePal_Hoenn[]  = INCGFX_U16("graphics/badge_case/hoenn.png", ".gbapal");
@@ -76,17 +84,18 @@ static const u16 sBadgePal_Sinnoh[] = INCGFX_U16("graphics/badge_case/sinnoh.png
 static const u16 sBadgePal_Unova[]  = INCGFX_U16("graphics/badge_case/unova.png", ".gbapal");
 static const u16 sBadgePal_Kalos[]  = INCGFX_U16("graphics/badge_case/kalos.png", ".gbapal");
 static const u16 sBadgePal_Alola[]  = INCGFX_U16("graphics/badge_case/alola.png", ".gbapal");
+static const u16 sBadgePal_Galar[]  = INCGFX_U16("graphics/badge_case/galar.png", ".gbapal");
 static const u16 sBadgePal_MZ[]     = INCGFX_U16("graphics/badge_case/mz.png", ".gbapal");
 
 static const u32 *const sBadgeTiles[BADGE_ROW_COUNT] =
 {
     sBadgeTiles_Kanto, sBadgeTiles_Johto, sBadgeTiles_Hoenn, sBadgeTiles_Sinnoh, sBadgeTiles_Unova,
-    sBadgeTiles_Kalos, sBadgeTiles_Alola, sBadgeTiles_MZ,
+    sBadgeTiles_Kalos, sBadgeTiles_Alola, sBadgeTiles_Galar, sBadgeTiles_MZ,
 };
 static const u16 *const sBadgePals[BADGE_ROW_COUNT] =
 {
     sBadgePal_Kanto, sBadgePal_Johto, sBadgePal_Hoenn, sBadgePal_Sinnoh, sBadgePal_Unova,
-    sBadgePal_Kalos, sBadgePal_Alola, sBadgePal_MZ,
+    sBadgePal_Kalos, sBadgePal_Alola, sBadgePal_Galar, sBadgePal_MZ,
 };
 
 #define TILES_PER_SHEET   32        // 16 tiles wide x 2 tiles tall
@@ -94,6 +103,7 @@ static const u16 *const sBadgePals[BADGE_ROW_COUNT] =
 // Tile 0 stays blank: every empty spot of the tilemap is tile 0, so a badge there
 // would repeat over the whole background.
 #define SHEET_TILE(row)   (1 + (row) * TILES_PER_SHEET)
+#define GALAR_ALT_TILE    SHEET_TILE(BADGE_ROW_COUNT)   // galar_alt.png, after the last row's sheet
 #define PAL_EARNED(row)   (1 + (row))
 #define PAL_MISSING       (1 + BADGE_ROW_COUNT)   // one flat color for every badge not yet earned
 #define PAL_TEXT          15
@@ -147,6 +157,18 @@ static bool32 RowHasBadge(u32 row, u32 badge)
     return row == BADGE_ROW_MZ ? FlagGet(FLAG_KALOS_JOINED) : PW_HasBadge(sRowRegions[row], badge);
 }
 
+// Galar's Stow-on-Side and Circhester: Shield's badge when that leader (Allister, Melony) is the one you beat
+static bool32 GalarAltBadge(u32 row, u32 badge)
+{
+    if (row != BADGE_ROW_GALAR)
+        return FALSE;
+    if (badge == 3)
+        return HasTrainerBeenFought(TRAINER_SWSH_417) && !HasTrainerBeenFought(TRAINER_SWSH_27);   // Allister, Bea
+    if (badge == 5)
+        return HasTrainerBeenFought(TRAINER_SWSH_420) && !HasTrainerBeenFought(TRAINER_SWSH_49);   // Melony, Gordie
+    return FALSE;
+}
+
 static void LoadBadgeGraphics(void)
 {
     u32 row, i;
@@ -157,6 +179,7 @@ static void LoadBadgeGraphics(void)
         LoadBgTiles(1, sBadgeTiles[row], SHEET_SIZE, SHEET_TILE(row));
         LoadPalette(sBadgePals[row], BG_PLTT_ID(PAL_EARNED(row)), PLTT_SIZE_4BPP);
     }
+    LoadBgTiles(1, sBadgeTiles_GalarAlt, SHEET_SIZE, GALAR_ALT_TILE);
     // Badges not yet earned: the same shape in one flat color.
     missing[0] = 0;
     for (i = 1; i < 16; i++)
@@ -177,7 +200,7 @@ static void DrawBadges(void)
         {
             u32 x = BADGE_X + badge * BADGE_STEP_X;
             u32 y = ROW_Y(row);
-            u32 firstTile = SHEET_TILE(row) + badge * 2;
+            u32 firstTile = (GalarAltBadge(row, badge) ? GALAR_ALT_TILE : SHEET_TILE(row)) + badge * 2;
             u32 pal = RowHasBadge(row, badge) ? PAL_EARNED(row) : PAL_MISSING;
 
             sTilemap[y * 32 + x]           = (firstTile)      | (pal << 12);

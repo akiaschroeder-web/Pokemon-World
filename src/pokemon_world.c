@@ -755,6 +755,14 @@ static const u8 sFieldMoveBadges[][REGION_UNOVA + 1] =
 // Wulfric, Valerie).
 static const u8 sKalosBadgeGyms[PW_BADGES_PER_REGION] = {0, 4, 3, 1, 2, 7, 5, 6};
 
+// Galar (the SwSh hack's Gyms set FireRed's badge flags, 0x820-0x827, which aren't in a row here): Milo, Nessa,
+// Kabu, Bea or Allister, Opal, Gordie or Melony, Piers, Raihan
+static const u16 sGalarBadgeFlags[PW_BADGES_PER_REGION] =
+{
+    FLAG_SWSH_0820, FLAG_SWSH_0821, FLAG_SWSH_0822, FLAG_SWSH_0823,
+    FLAG_SWSH_0824, FLAG_SWSH_0825, FLAG_SWSH_0826, FLAG_SWSH_0827,
+};
+
 // Alola: the seven Trial Symbols, one per captain beaten (Normal, Water, Fire, Grass, Electric, Ghost, Fairy)
 static const u16 sAlolaCaptains[] =
 {
@@ -770,6 +778,8 @@ bool32 PW_HasBadge(enum Region region, u32 badgeIndex)
         return FlagGet(FLAG_KALOS_GYM_AFTER + sKalosBadgeGyms[badgeIndex]);
     if (region == REGION_ALOLA)
         return badgeIndex < ARRAY_COUNT(sAlolaCaptains) && HasTrainerBeenFought(sAlolaCaptains[badgeIndex]);
+    if (region == REGION_GALAR)
+        return FlagGet(sGalarBadgeFlags[badgeIndex]);
     if (region >= ARRAY_COUNT(sBadgeFlags) || sBadgeFlags[region][0] == 0)
         return FALSE;
     return FlagGet(sBadgeFlags[region][badgeIndex]);

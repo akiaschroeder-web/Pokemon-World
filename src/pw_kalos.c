@@ -403,8 +403,9 @@ void PW_KalosOnEnterMap(void)
     {
         if (!CheckBagHasItem(ITEM_ROYALE_CARD, 1))
             AddBagItem(ITEM_ROYALE_CARD, 1);
-        if (!CheckBagHasItem(ITEM_TEAM_MZ_BADGE, 1))
-            AddBagItem(ITEM_TEAM_MZ_BADGE, 1);
+        // the Team MZ Badge is in the Badge Case, not the Bag (saves from before kept it as a key item)
+        if (CheckBagHasItem(ITEM_TEAM_MZ_BADGE, 1))
+            RemoveBagItem(ITEM_TEAM_MZ_BADGE, 1);
     }
 }
 

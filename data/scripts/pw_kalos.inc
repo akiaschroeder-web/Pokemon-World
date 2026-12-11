@@ -2066,9 +2066,9 @@ PW_Kalos_EventScript_RoofFloetteToPC:
 	return
 
 @ the membership: Naveen's badge (a key item; its Badge Case slot follows FLAG_KALOS_JOINED)
+@ (the badge goes in the Badge Case: src/badge_case.c follows FLAG_KALOS_JOINED)
 PW_Kalos_EventScript_GiveMZBadge::
-	additem ITEM_TEAM_MZ_BADGE
-	playfanfare MUS_OBTAIN_ITEM
+	playfanfare MUS_OBTAIN_BADGE
 	msgbox PW_Text_KalosRoom_GotMZBadge, MSGBOX_DEFAULT
 	waitfanfare
 	return

@@ -107,8 +107,8 @@ and `graphics/object_events/pics/people/pw_alola/` (sources kept in `graphics/al
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
 (Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Mostly
-not in the game yet; see `graphics/modern/README.md`. The eight Kalos Gym Badges are now the Badge Case's Kalos
-row, shrunk to 16x16 by `tools/pokemon_world/badge_art/make.py`.
+not in the game yet; see `graphics/modern/README.md`. The eight Kalos Gym Badges and the ten Galar ones are now the Badge Case's Kalos and Galar
+rows, shrunk to 16x16 by `tools/pokemon_world/badge_art/make.py`.
 
 ## In-game credits
 The credits roll (`src/data/credits.h`, the `PAGE_PW_*` pages before Emerald's own credits) lists the
@@ -117,7 +117,7 @@ projects above and the people they credit. Update both together.
 ## Original Work
 - The custom Unova ribbons (Unova Champion, the four Subway Master ribbons, Black and White Ribbons): designed by the owner (`graphics/ribbons/unova/art/`); the 32x32 icons are those designs shrunk to 16 colours
 - The Kalos update's Hyperspace ring: the owner's picture (`tools/pokemon_world/kalos/ring_source.png`), turned and shrunk to the 32x32 overworld sprite and the Hyperspace Ring item icon (graphics/items/icons/hyperspace_ring.png) by `tools/pokemon_world/kalos/props.py`; the Zygarde Cube and Cell overworlds are drawn by the same script
-- The Badge Case's Alola Trial Symbols and Team MZ badge, and the Team MZ Badge item icon: the owner's pictures
+- The Badge Case's Alola Trial Symbols and Team MZ badge: the owner's pictures
   (`tools/pokemon_world/badge_art/alola_*.jpg`, `team_mz_logo.png`); the symbols are placed by hand at 14x14 from
   that design with each captain's colour, the logo is shrunk (`tools/pokemon_world/badge_art/make.py`, which also
   draws the Royale Card item icons: its rank's letter, or a crown at Rank A)

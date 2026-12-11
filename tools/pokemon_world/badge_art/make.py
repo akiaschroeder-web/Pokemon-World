@@ -19,6 +19,8 @@ T = (255, 0, 255)          # transparent (index 0)
 OUTLINE = (16, 16, 24)     # every badge's 1px outline (as the Unova row)
 
 KALOS = ['Bug', 'Cliff', 'Rumble', 'Plant', 'Voltage', 'Fairy', 'Psychic', 'Iceberg']   # Badge Case order
+# Galar's eight Gyms, then the other version's Stow-on-Side and Circhester badges (Allister's Ghost, Melony's Ice)
+GALAR = ['Grass', 'Water', 'Fire', 'Fighting', 'GalarFairy', 'Rock', 'Dark', 'Dragon', 'Ghost', 'Ice']
 ALOLA = ['normal', 'water', 'fire', 'grass', 'electric', 'ghost', 'fairy']              # Ilima ... Mina
 
 
@@ -107,13 +109,14 @@ def palettize(img, n, fixed=None):
 
 
 def sheet(badges, name, fixed=None):
-    """Eight 14x14 badges (RGBA) -> one 128x16 indexed sheet, each with a 1px outline, one shared palette."""
+    """14x14 badges (RGBA) -> one indexed sheet, 16px a badge (at least 128x16), each with a 1px outline, one
+    shared palette; saved as graphics/badge_case/<name>.png when name is given, and returned."""
     strip = Image.new('RGBA', (14 * len(badges), 14), (0, 0, 0, 0))
     for i, b in enumerate(badges):
         strip.paste(b, (14 * i, 0))
     idx, cols = palettize(strip, 14, fixed)
     pal = [T] + cols + [(0, 0, 0)] * (14 - len(cols)) + [OUTLINE]
-    out = Image.new('P', (128, 16), 0)
+    out = Image.new('P', (max(128, 16 * len(badges)), 16), 0)
     flat = [c for rgb in pal for c in rgb]
     out.putpalette(flat + [0] * (768 - len(flat)))
     W = strip.width
@@ -132,7 +135,22 @@ def sheet(badges, name, fixed=None):
                         and out.getpixel((x + dx, y + dy)) not in (0, 15)
                         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                     out.putpixel((x, y), 15)
-    out.save(R + f'graphics/badge_case/{name}.png')
+    if name:
+        out.save(R + f'graphics/badge_case/{name}.png')
+    return out
+
+
+def galar_sheets():
+    """galar.png: the eight Gyms' badges (Sword's Fighting and Rock); galar_alt.png: Shield's Ghost and Ice in the
+    same places (4th and 6th), on the same palette, for whoever beat Allister or Melony."""
+    big = sheet([fit(Image.open(R + f'graphics/modern/badges/galar/{n}_Badge.png').convert('RGBA'), 14)
+                 for n in GALAR], None)
+    big.crop((0, 0, 128, 16)).save(R + 'graphics/badge_case/galar.png')
+    alt = Image.new('P', (128, 16), 0)
+    alt.putpalette(big.getpalette())
+    alt.paste(big.crop((128, 0, 144, 16)), (48, 0))
+    alt.paste(big.crop((144, 0, 160, 16)), (80, 0))
+    alt.save(R + 'graphics/badge_case/galar_alt.png')
 
 
 def icon(img, name):
@@ -320,7 +338,8 @@ def royale_card_icons():
 if __name__ == '__main__':
     sheet([fit(Image.open(R + f'graphics/modern/badges/kalos/{n}_Badge.png').convert('RGBA'), 14) for n in KALOS], 'kalos')
     sheet([trial_symbol_pixels(t) for t in ALOLA], 'alola', SYMBOL_FRAME + [drop_colour(t) for t in ALOLA])
+    galar_sheets()
     sheet([fit(mz_logo(), 14)], 'mz')
     icon(fit(mz_logo(), 22), 'team_mz_badge')
     royale_card_icons()
-    print('badge sheets: kalos, alola, mz; icons: team_mz_badge, royale_card (25 ranks)')
+    print('badge sheets: kalos, alola, galar (+alt), mz; icons: team_mz_badge, royale_card (25 ranks)')

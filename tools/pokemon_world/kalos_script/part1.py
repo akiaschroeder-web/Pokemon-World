@@ -157,9 +157,9 @@ Scene("Team MZ's room", "the new room above GoldenrodCity_House2_Hns", [
                    "It's a huge deal. Please say yes.")),
     N("YES/NO. NO: {FRIEND} deflates [emote ...], then rallies: the offer stands, ask again any time (talking "
       "to {FRIEND} repeats the question)."),
-    N("After Naveen's badge line: the badge is a key item (it also has a slot in the Badge Case)."),
+    N("After Naveen's badge line: the badge goes in the Badge Case (its own slot, after Galar), not the Bag."),
     T("KalosRoom_GotMZBadge",
-      (None, "{PLAYER} received the TEAM MZ BADGE!")),
+      (None, "{PLAYER} received the TEAM MZ BADGE!\n{PLAYER} put it in the BADGE CASE.")),
     T("KalosRoom_MembershipNo",
       ("{FRIEND}", "That's... fine! Totally fine. Think it over. Sleep on it. Sleep on it in Goldenrod, ideally."),
       N("{FRIEND} points at the door [face down]. It creaks on its own [ShakeCamera, tiny]."),

@@ -169,7 +169,8 @@ PW_Text_KalosRoom_Membership_2::
 	.string "yes.$"
 
 PW_Text_KalosRoom_GotMZBadge::
-	.string "{PLAYER} received the TEAM MZ BADGE!$"
+	.string "{PLAYER} received the TEAM MZ BADGE!\n"
+	.string "{PLAYER} put it in the BADGE CASE.$"
 
 PW_Text_KalosRoom_MembershipNo::
 	.string "{STR_VAR_1}: That's... fine! Totally fine.\n"
