@@ -207,8 +207,12 @@ def cipher_overworld(g):
             x0 = cxs[0] + 1; y0 = min(ys)
             for x in range(cxs[0], cxs[-1] + 1):
                 op[f * 16 + x, y0 - 1] = AR_L + (255,)
-            for dx, dy in ((0, 0), (1, 0), (0, 1)):
-                op[f * 16 + x0 + dx, y0 + dy] = RED + (255,)
+            R = ('XX.', 'X.X', 'XX.', 'X.X')            # a 3x4 R filling the plate's height
+            rx = cxs[0] + (len(cxs) - 3 + 1) // 2
+            for dy, row in enumerate(R):
+                for dx, ch in enumerate(row):
+                    if ch == 'X':
+                        op[f * 16 + rx + dx, y0 - 1 + dy] = RED + (255,)
         # purple trim: the shin armour's top row
         for x in range(16):
             for y in range(t + 16, 32):
