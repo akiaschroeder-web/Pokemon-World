@@ -1875,10 +1875,10 @@ PW_Alola_EventScript_Claim:
 PW_Alola_EventScript_ClaimGive:
 	bufferspeciesname STR_VAR_1, VAR_PW_ALOLA_LEGEND
 	goto_if_eq VAR_PW_ALOLA_LEGEND, SPECIES_LUNALA, PW_Alola_EventScript_ClaimGiveLunala
-	givemon SPECIES_SOLGALEO, 70, ITEM_SOLGANIUM_Z
+	givemon SPECIES_SOLGALEO, 70, ITEM_SOLGANIUM_Z, move1=MOVE_SUNSTEEL_STRIKE, move2=MOVE_WILD_CHARGE, move3=MOVE_SOLAR_BEAM, move4=MOVE_FLARE_BLITZ
 	goto PW_Alola_EventScript_Claimed
 PW_Alola_EventScript_ClaimGiveLunala:
-	givemon SPECIES_LUNALA, 70, ITEM_LUNALIUM_Z
+	givemon SPECIES_LUNALA, 70, ITEM_LUNALIUM_Z, move1=MOVE_MOONGEIST_BEAM, move2=MOVE_MOONBLAST, move3=MOVE_PHANTOM_FORCE, move4=MOVE_DREAM_EATER
 PW_Alola_EventScript_Claimed:
 	playfanfare MUS_OBTAIN_ITEM
 	special PW_AlolaBufferStrings
