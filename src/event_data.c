@@ -239,6 +239,8 @@ u8 *GetFlagPointer(u16 id)
         return GetPwExtraFlagPointer(id);   // Pokémon World: items placed around the world
     else if (id >= FLAG_KALOS_START && id < FLAG_KALOS_START + FLAG_KALOS_COUNT)
         return GetPwExtraFlagPointer(id);   // Pokémon World: the Kalos update's flags
+    else if (id >= FLAG_SHADOW_START && id < FLAG_SHADOW_START + FLAG_SHADOW_COUNT)
+        return GetPwExtraFlagPointer(id);   // Pokémon World: the Shadow Pokémon story's flags
     else if (id >= FLAG_GALAR_EXTRA_START && id < FLAG_GALAR_EXTRA_START + GALAR_EXTRA_FLAGS_COUNT)
         // Pokémon World: Galar's flags that didn't fit the spare flag ids live in its last spare
         // Johto vars (constants/flags_swsh.h)
@@ -285,6 +287,8 @@ bool8 FlagGet(u16 id)
         return PW_AlolaVisFlag(id);   // Pokémon World: computed (the Alola story's people and triggers)
     if (id >= FLAG_KALOS_VIS_START && id < FLAG_KALOS_VIS_START + FLAG_KALOS_VIS_COUNT)
         return PW_KalosVisFlag(id);   // Pokémon World: computed (the Kalos update's people and triggers)
+    if (id >= FLAG_SHADOW_VIS_START && id < FLAG_SHADOW_VIS_START + FLAG_SHADOW_VIS_COUNT)
+        return PW_ShadowVisFlag(id);  // Pokémon World: computed (the Shadow Pokémon story's people and triggers)
     ptr = GetFlagPointer(id);
 
     if (!ptr)

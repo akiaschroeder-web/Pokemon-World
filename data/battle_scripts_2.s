@@ -229,7 +229,19 @@ BattleScript_SnagGive:
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_SnagGiven:
 	callnative BS_FinishSnag
+	callnative BS_PwShadowAfterSnag
 	finishaction
+
+@ Pokémon World: someone talking in a Shadow story battle (src/pw_shadow.c; gBattleStruct->trainerSlideMsg)
+BattleScript_PwShadowTalkRet::
+	printstring STRINGID_TRAINERSLIDE
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_PwShadowTalkNext
+	return
+
+BattleScript_PwShadowTalkEnd::
+	call BattleScript_PwShadowTalkRet
+	end
 
 BattleScript_WallyBallThrow::
 	printstring STRINGID_GOTCHAPKMNCAUGHTWALLY

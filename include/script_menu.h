@@ -47,4 +47,12 @@ int ScriptMenu_AdjustLeftCoordFromWidth(int left, int width);
 bool16 ScriptMenu_CreatePCMultichoice(void);
 void ScriptMenu_DisplayPCStartupPrompt(void);
 
+// the dynamic multichoice's callbacks' argument (Pokémon World: here so src/pw_shadow.c can use it)
+struct DynamicListMenuEventArgs
+{
+    struct ListMenuTemplate *list;
+    u16 selectedItem;
+    u8 windowId;
+};
+
 #endif //GUARD_SCRIPT_MENU_H

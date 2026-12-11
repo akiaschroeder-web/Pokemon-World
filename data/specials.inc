@@ -720,6 +720,15 @@ gSpecials::
 	def_special PW_KalosBufferNames
 	def_special PW_KalosRank
 	def_special PW_KalosRoyaleState
+	def_special PW_ShadowMissionState
+	def_special PW_ShadowBufferStrings
+	def_special PW_ShadowMetLooker
+	def_special PW_ShadowIsPlayerWes
+	def_special PW_ShadowFinishMission
+	def_special PW_ShadowBoardBuild
+	def_special PW_ShadowBoardSelect
+	def_special PW_ShadowRewardInfo
+	def_special PW_ShadowRewardCollected
 	def_special PW_KalosRoyaleAfterWin
 	def_special PW_KalosCellCount
 	def_special PW_KalosChampIsSerena

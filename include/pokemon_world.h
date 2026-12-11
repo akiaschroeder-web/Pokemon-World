@@ -76,6 +76,15 @@ void PW_DeltaUpdateObjects(void);
 // src/pw_alola.c: the Alola story on the Sevii Islands
 bool8 PW_AlolaVisFlag(u16 id);
 bool8 PW_KalosVisFlag(u16 id);       // src/pw_kalos.c
+bool8 PW_ShadowVisFlag(u16 id);      // src/pw_shadow.c
+struct DynamicListMenuEventArgs;
+void PW_ShadowBoard_OnInit(struct DynamicListMenuEventArgs *eventArgs);
+void PW_ShadowBoard_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
+void PW_ShadowBoard_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
+bool32 PW_ShadowBattleFirstTurn(void);
+bool32 PW_ShadowBattleEndTurn(void);
+bool32 PW_ShadowBattleAfterSnag(void);
+bool32 PW_ShadowBattleTalkNext(void);
 u16 PW_KalosGfxId(u16 graphicsId);
 struct ObjectEventTemplate;
 bool32 PW_KalosHyperActive(void);

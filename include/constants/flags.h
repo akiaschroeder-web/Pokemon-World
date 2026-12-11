@@ -1822,6 +1822,26 @@
 // Part 5, the roof
 #define FLAG_KALOS_TALK_DONE                    (FLAG_KALOS_START + 0x62)   // {HERO}'s talk in the room: everyone's on the roof
 // computed (FlagGet asks src/pw_kalos.c; FlagSet does nothing): people's visibility ("hidden") and triggers ("fires")
+// Pokémon World: the Shadow Pokémon story (data/scripts/pw_shadow.inc, src/pw_shadow.c). Saved in the extra save
+// sector (struct PwExtraSave.shadowFlags). Missions are numbered region * 16 + (mission - 1), regions in Mable's
+// board's order (SHADOW_REGION_*, constants/pw_shadow.h).
+#define FLAG_SHADOW_START                       0x3A00
+#define FLAG_SHADOW_COUNT                       0x200
+#define FLAG_SHADOW_DONE_START                  (FLAG_SHADOW_START + 0x40)    // + mission: finished
+#define FLAG_SHADOW_REWARD_START                (FLAG_SHADOW_START + 0xC0)    // + mission: reward collected
+#define FLAG_SHADOW_TRAINERS_START              (FLAG_SHADOW_START + 0x140)   // the story's trainers' defeat flags
+#define FLAG_SHADOW_INTRO_DONE                  (FLAG_SHADOW_START + 0x00)    // Emma and Mable's intro at One Island
+#define FLAG_SHADOW_GOT_SNAG_ARM                (FLAG_SHADOW_START + 0x01)    // Wes or Michael gave the Snag Arm
+#define FLAG_SHADOW_K1_AMBUSH                   (FLAG_SHADOW_START + 0x02)    // Mission 1: the ambush has played
+// computed (src/pw_shadow.c, PW_ShadowVisFlag): "hidden" for a person, "fires" for a trigger
+#define FLAG_SHADOW_VIS_START                   0x3C00
+#define FLAG_SHADOW_VIS_COUNT                   0x40
+#define FLAG_SHADOW_VIS_PC_EMMA                 (FLAG_SHADOW_VIS_START + 0)   // One Island Center: Emma, until the intro
+#define FLAG_SHADOW_VIS_PC_MABLE                (FLAG_SHADOW_VIS_START + 1)   // One Island Center: Mable
+#define FLAG_SHADOW_VIS_K1_EMMA                 (FLAG_SHADOW_VIS_START + 2)   // Three Island: Emma waiting
+#define FLAG_SHADOW_TRIG_K1_AMBUSH              (FLAG_SHADOW_VIS_START + 3)   // Three Island: the ambush
+#define FLAG_SHADOW_VIS_SCENE                   (FLAG_SHADOW_VIS_START + 0x3F) // always hidden: added by a scene
+
 #define FLAG_KALOS_VIS_START                    0x3900
 #define FLAG_KALOS_VIS_COUNT                    0x40
 #define FLAG_KALOS_VIS_ROYALE                   (FLAG_KALOS_VIS_START + 0)  // the Royale's Trainers: until joined

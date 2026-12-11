@@ -354,6 +354,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PW_CAPTAIN] = { _("CAPTAIN"), 40, BALL_ULTRA },   // Pokémon World: the Alola story
     [TRAINER_CLASS_PW_KAHUNA] = { _("KAHUNA"), 50, BALL_ULTRA },
     [TRAINER_CLASS_PW_TEAM_SKULL] = { _("TEAM SKULL"), 15 },
+    [TRAINER_CLASS_PW_ROCKET_CIPHER] = { _("CIPHER GRUNT"), 20 },   // Pokémon World: the Shadow story's Rocket Cipher (12 letters at most)
     [TRAINER_CLASS_BUG_CATCHER] = { _("BUG CATCHER"), 4 },
     [TRAINER_CLASS_PKMN_RANGER] = { _("{PKMN} RANGER"), 12 },
     [TRAINER_CLASS_MAGMA_LEADER] = { _("MAGMA LEADER"), 20, BALL_MASTER },
@@ -3565,6 +3566,8 @@ static void TryDoEventsBeforeFirstTurn(void)
     case FIRST_TURN_EVENTS_TRAINER_SLIDE_A:
         if (ShouldDoTrainerSlide(B_BATTLER_1, TRAINER_SLIDE_BEFORE_FIRST_TURN))
             BattleScriptExecute(BattleScript_TrainerASlideMsgEnd);
+        else if (PW_ShadowBattleFirstTurn())   // Pokémon World: the Shadow story's battle talk
+            BattleScriptExecute(BattleScript_PwShadowTalkEnd);
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_EVENTS_TRAINER_SLIDE_B:

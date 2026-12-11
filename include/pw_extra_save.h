@@ -19,7 +19,8 @@ struct PwExtraSave
     u8 ballsSeen[4];                     // each kind of Poké Ball the player has had (bit = item id), for Two Island's ball merchant
     u8 pwItemFlags[FLAG_PW_ITEMS_COUNT / 8];   // the items and gifts placed around the world (FLAG_PW_ITEMS_START on)
     u8 kalosFlags[FLAG_KALOS_COUNT / 8]; // the Kalos update's flags (FLAG_KALOS_START on)
-    u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8];   // room for more (each region's met flags, ...)
+    u8 shadowFlags[FLAG_SHADOW_COUNT / 8]; // the Shadow Pokémon story's flags (FLAG_SHADOW_START on)
+    u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8];   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;

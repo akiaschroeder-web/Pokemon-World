@@ -382,9 +382,12 @@ def main():
               '#define TRAINER_PW_PLASMA_LIBERTY  (ALOLA_TRAINERS_END + 1)\n', 'PW_KALOS_TRAINERS')
     p = os.path.join(ROOT, 'include/constants/opponents.h')
     s = open(p, encoding='utf-8').read()
-    s = re.sub(r'#define TRAINERS_COUNT_EMERALD     \(\w+ \+ \d\)', '#define TRAINERS_COUNT_EMERALD     (KALOS_TRAINERS_END + 1)', s)
-    s = re.sub(r'#define TRAINER_BW_SUBWAY_A        \(\w+ \+ \d\)', '#define TRAINER_BW_SUBWAY_A        (KALOS_TRAINERS_END + 1)', s)
-    s = re.sub(r'#define TRAINER_BW_SUBWAY_B        \(\w+ \+ \d\)', '#define TRAINER_BW_SUBWAY_B        (KALOS_TRAINERS_END + 2)', s)
+    if 'SHADOW_TRAINERS_END' in s:   # the Shadow story's trainers come after ours (shadow_trainers.py)
+        s = s.replace('(KALOS_TRAINERS_END + 1)', '(KALOS_TRAINERS_END + 1)')
+    else:
+        s = re.sub(r'#define TRAINERS_COUNT_EMERALD     \(\w+ \+ \d\)', '#define TRAINERS_COUNT_EMERALD     (KALOS_TRAINERS_END + 1)', s)
+        s = re.sub(r'#define TRAINER_BW_SUBWAY_A        \(\w+ \+ \d\)', '#define TRAINER_BW_SUBWAY_A        (KALOS_TRAINERS_END + 1)', s)
+        s = re.sub(r'#define TRAINER_BW_SUBWAY_B        \(\w+ \+ \d\)', '#define TRAINER_BW_SUBWAY_B        (KALOS_TRAINERS_END + 2)', s)
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
     # parties, after the Liberty Pass grunt's (the party file is read in id order)

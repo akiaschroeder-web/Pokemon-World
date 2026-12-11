@@ -6,6 +6,8 @@ editing its output.
 | File | What it is |
 |---|---|
 | `cipher_grunt_fronts.png` | Team Rocket Cipher grunts' battle sprites, female (left) and male (right, facing left; mirrored in conversion with his R turned back), 160x104 pixel art stretched to 1536x1024 on a glowing black background |
+| `emma_overworld_gen3.png`, `emma_overworld_gen5.png` | Emma's old Gen 3-style walk sheet and her Gen 5 overworld; `tools/pokemon_world/emma_overworld.py` puts the Gen 5 bob on the Gen 3 body (`pw_shadow/emma.png`) |
+| `backs/` | Back sprites for the Shadow story's battle partners, from the owner: Lorelei, Blue (with Red's, not used), Erika and Lt. Surge (Surge kept for later), Blaine, Janine, Koga; not converted yet |
 | `vesper.png` | Vesper, the Kanto Cipher Admin: her front-facing design (left, converted as her second battle sprite, `pw_cipher_admin_vesper_alt.png`) and her battle sprite (right, `pw_cipher_admin_vesper.png`), 159x106 pixel art stretched to 1536x1024 on a glowing black background |
 
 Their overworlds (`graphics/object_events/pics/people/pw_shadow/cipher_grunt_m.png`, `_f.png`) have no source art: the tool redraws Emerald's Team Rocket grunt walk sheets in the uniform.

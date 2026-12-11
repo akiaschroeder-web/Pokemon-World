@@ -133,6 +133,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Alola_EventScript_DarkNurse",
       "flag": "FLAG_ALOLA_VIS_DARK_NURSE_AIDE"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_PC_MABLE",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_MABLE",
+      "x": 1,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_PcMable",
+      "flag": "FLAG_SHADOW_VIS_PC_MABLE"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_PC_EMMA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 4,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_PcEmma",
+      "flag": "FLAG_SHADOW_VIS_PC_EMMA"
     }
   ],
   "warp_events": [

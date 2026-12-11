@@ -9197,6 +9197,24 @@ void BS_FinishSnag(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// Pokémon World: the Shadow story's battle talk (src/pw_shadow.c)
+void BS_PwShadowAfterSnag(void)
+{
+    NATIVE_ARGS();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+    if (PW_ShadowBattleAfterSnag())
+        BattleScriptCall(BattleScript_PwShadowTalkRet);
+}
+
+void BS_PwShadowTalkNext(void)
+{
+    NATIVE_ARGS();
+    if (PW_ShadowBattleTalkNext())
+        gBattlescriptCurrInstr = BattleScript_PwShadowTalkRet;
+    else
+        gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_ShadowHalfDamage(void)
 {
     NATIVE_ARGS();
@@ -12184,6 +12202,8 @@ void BS_EndTurnEvents(void)
         BattleScriptCall(BattleScript_PalacePrintFlavorTextRet);
     else if (gBattleTypeFlags & BATTLE_TYPE_ARENA && gBattleStruct->eventState.arenaTurn == 0)
         BattleScriptCall(BattleScript_ArenaTurnBeginningRet);
+    else if (PW_ShadowBattleEndTurn())   // Pokémon World: the Shadow story's battle talk
+        BattleScriptCall(BattleScript_PwShadowTalkRet);
 }
 
 void BS_TryWakeBattlersUproar(void)

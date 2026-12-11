@@ -300,6 +300,9 @@
 #define VAR_PW_ALOLA_LEGEND           (PW_VARS_START + 0x7) // the species of the legend the player claimed
 #define VAR_PW_ALOLA_EGG              (PW_VARS_START + 0x8) // EGG_* below: the Cosmog Egg
 #define VAR_PW_ALOLA_HOLE             (PW_VARS_START + 0x9) // the wormhole being visited (ALOLA_HOLE_*), to return through
+// The Shadow Pokémon story (data/scripts/pw_shadow.inc, src/pw_shadow.c)
+#define VAR_PW_SHADOW_MISSION         (PW_VARS_START + 0xA) // the mission in progress, region * 16 + (n - 1), + 1 (0: none)
+#define VAR_PW_SHADOW_STEP            (PW_VARS_START + 0xB) // a step within it (SHADOW_STEP_*, constants/pw_shadow.h)
 #define ALOLA_NONE            0
 #define ALOLA_CHALLENGE       1   // the partner received: the Island Challenge is on
 #define ALOLA_CHAMPION        2   // Kukui and Hau beaten: Champion of the festival

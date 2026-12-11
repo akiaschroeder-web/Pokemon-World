@@ -28,13 +28,6 @@
 
 #include "data/script_menu.h"
 
-struct DynamicListMenuEventArgs
-{
-    struct ListMenuTemplate *list;
-    u16 selectedItem;
-    u8 windowId;
-};
-
 typedef void (*DynamicListCallback)(struct DynamicListMenuEventArgs *eventArgs);
 
 struct DynamicListMenuEventCollection
@@ -92,7 +85,13 @@ static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollecti
         .OnInit = MultichoiceDynamicEventShowSprite_OnInit,
         .OnSelectionChanged = MultichoiceDynamicEventShowPkmn_OnSelectionChanged,
         .OnDestroy = MultichoiceDynamicEventShowSprite_OnDestroy
-    }
+    },
+    [DYN_MULTICHOICE_CB_SHADOW_BOARD] =     // Pokémon World
+    {
+        .OnInit = PW_ShadowBoard_OnInit,
+        .OnSelectionChanged = PW_ShadowBoard_OnSelectionChanged,
+        .OnDestroy = PW_ShadowBoard_OnDestroy
+    },
 };
 
 static const struct ListMenuTemplate sScriptableListMenuTemplate =

@@ -16,6 +16,9 @@ pads, the orange R shirt a grey chest plate with a red R, grey forearm and shin 
 trim, and the female's red hair pink with dark stockings in place of bare legs. Rows are counted
 from the top of the cap (it bobs when walking).
 
+Emma's overworld: emma_overworld.py (her old Gen 3 sheet, emma_overworld_gen3.png, with her Gen 5 bob from
+emma_overworld_gen5.png shrunk onto the head), cut into the 9 walking frames.
+
 Run from the repo root: python3 tools/pokemon_world/shadow_gfx.py
 """
 import os
@@ -458,9 +461,34 @@ def vesper_overworld_save():
     nd.write_pal(PALS + 'pw_shadow_vesper.pal', pal)
 
 
+
+def emma_overworld_save():
+    """Emma's modern overworld (emma_overworld.py: her old Gen 3 sheet with her Gen 5 bob) as 9 walking frames."""
+    import emma_overworld
+    sheet = emma_overworld.build()                      # 4x4 cells of 32x32, the old 16x24 cell at (8, 4)
+    frames = []
+    for r, c in nd.WALK_ORDER:
+        cell = sheet.crop((c * 32 + 8, r * 32 + 4, c * 32 + 24, r * 32 + 28))
+        fr = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
+        fr.alpha_composite(cell, (0, nd.FEET + 1 - 24))
+        frames.append(fr)
+    out = Image.new('RGBA', (16 * 9, 32), (0, 0, 0, 0))
+    for i, fr in enumerate(frames):
+        out.alpha_composite(fr, (i * 16, 0))
+    # 16 colours: the two near-blacks (16,16,16) and (16,24,24) merge
+    hist = Counter(nd.gba(p[:3]) for p in out.get_flattened_data() if nd.opaque(p))
+    pal = [(115, 197, 164)] + nd.quantize(hist)
+    while len(pal) < 16:
+        pal.append((0, 0, 0))
+    os.makedirs(OW, exist_ok=True)
+    nd.save_indexed(OW + 'emma.png', out, pal)
+    nd.write_pal(PALS + 'pw_shadow_emma.pal', pal)
+
+
 if __name__ == '__main__':
     cipher_grunts()
     vesper_front()
     vesper_front_alt()
     cipher_overworlds()
     vesper_overworld_save()
+    emma_overworld_save()
