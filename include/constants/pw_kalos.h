@@ -23,4 +23,9 @@
 #define ROYALE_RANK_J       16
 #define ROYALE_RANK_H       17
 
+// Hyperspace Johto
+#define KALOS_CELLS         100
+#define KALOS_GYMS          8   // Violet, Azalea, Goldenrod, Ecruteak, Olivine, Cianwood, Mahogany, Blackthorn
+#define KALOS_LEGENDS       6   // Xerneas, Yveltal, Volcanion, Diancie, Magearna, Hoopa
+
 #endif // GUARD_CONSTANTS_PW_KALOS_H

@@ -520,7 +520,7 @@ void PW_AlolaWaveVBlank(void)
 {
     s16 x, y;
 
-    if (CurrentWorld() >= 0 || PW_AlolaIsArenaMap())
+    if (CurrentWorld() >= 0 || PW_AlolaIsArenaMap() || PW_KalosHyperActive())   // (and Hyperspace Johto)
     {
         GetCameraOffsetWithPan(&x, &y);
         sWaveBaseX = x;

@@ -2532,7 +2532,15 @@
     "GoldenrodCity_DepartmentStore_7F_Hns",
     "GoldenrodCity_DepartmentStore_7FNight_Hns",
     "GoldenrodCity_DepartmentStoreElevator_Hns",
-    "PwKalos_TeamMzRoom"
+    "PwKalos_TeamMzRoom",
+    "PwKalos_HyperGymViola",
+    "PwKalos_HyperGymRamos",
+    "PwKalos_HyperGymClemont",
+    "PwKalos_HyperGymKorrina",
+    "PwKalos_HyperGymGrant",
+    "PwKalos_HyperGymOlympia",
+    "PwKalos_HyperGymWulfric",
+    "PwKalos_HyperGymValerie"
   ],
   "gMapGroup_IndoorEcruteak_Hns": [
     "EcruteakCity_PokemonCenter_Hns",

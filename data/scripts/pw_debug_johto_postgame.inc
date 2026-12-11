@@ -23,6 +23,24 @@ PW_Debug_EventScript_KalosRankA::
 	waitstate
 	end
 
+@ Part 3 (Web_DebugKalosHyper): south of the crossroads, the ring scene a step north; or in Hyperspace
+PW_Debug_EventScript_KalosRing::
+	call PW_Debug_EventScript_JohtoPostgameState
+	setrespawn HEAL_LOCATION_GOLDENROD_CITY_HNS
+	warp MAP_GOLDENROD_CITY_HNS, 33, 27
+	waitstate
+	end
+
+PW_Debug_EventScript_KalosHyper::
+	call PW_Debug_EventScript_JohtoPostgameState
+	setrespawn HEAL_LOCATION_GOLDENROD_CITY_HNS
+	goto_if_unset FLAG_KALOS_CUBE, PW_Debug_EventScript_KalosHyperWarp
+	additem ITEM_ZYGARDE_CUBE
+PW_Debug_EventScript_KalosHyperWarp:
+	warp MAP_GOLDENROD_CITY_HNS, 33, 25
+	waitstate
+	end
+
 PW_Debug_EventScript_JohtoPostgameState:
 	@ the opening, the Pokédex and the Pokégear
 	setflag FLAG_SYS_POKEMON_GET

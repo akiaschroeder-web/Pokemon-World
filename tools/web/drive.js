@@ -12,6 +12,7 @@
 //   ["shot", "name"]                       screenshot of the game screen
 //   ["call", "Web_SetTrace", 1]            call an exported debugging function (one number argument)
 //   ["call2", "Web_DebugSetVar", v, x]     the same with two
+//   ["eval", "Module.pwMusicInfo().want"]    print a page expression (JSON)
 //   ["trace"]                              log callbacks and tasks every frame
 //   ["state"]                              print the running tasks and callbacks
 //   ["audio", "name", frames, "KeyZ"]      record the game's sound for a while: name.wav, plus its loudness
@@ -119,6 +120,7 @@ fs.mkdirSync(out, { recursive: true });
         if (!b64) console.log('savefile: no save stored');
         else { fs.writeFileSync(path.join(out, a), Buffer.from(b64, 'base64')); console.log('savefile: ' + a); }
       }
+      else if (op === 'eval') console.log('eval: ' + JSON.stringify(await page.evaluate(a))); // e.g. "Module.pwMusicInfo().want"
       else if (op === 'call2') await page.evaluate(([f, x, y]) => Module['_' + f](x, y), [a, b, c]); // e.g. Web_DebugSetVar, var, value
       else if (op === 'trace') await page.evaluate((tbl) => { // log callbacks and tasks every frame from now on
         const w = Module.pwWaitForNextFrame;

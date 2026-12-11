@@ -772,6 +772,90 @@
       "flag": "FLAG_KALOS_VIS_ROYALE"
     },
     {
+      "local_id": "LOCALID_PW_KALOS_RING",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_RING",
+      "x": 33,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RingTalk",
+      "flag": "FLAG_KALOS_VIS_RING"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_RING_KORRINA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_KORRINA",
+      "x": 32,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RingPeople",
+      "flag": "FLAG_KALOS_VIS_RING_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_RING_LUCARIO",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUCARIO)",
+      "x": 32,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RingPeople",
+      "flag": "FLAG_KALOS_VIS_RING_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_RING_HERO",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_HERO",
+      "x": 33,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_RingPeople",
+      "flag": "FLAG_KALOS_VIS_RING_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_HS_CUBE",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_CUBE",
+      "x": 34,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Cube",
+      "flag": "FLAG_KALOS_VIS_HS_CUBE"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_CELL_13",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_CELL",
+      "x": 48,
+      "y": 38,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Cell",
+      "flag": "FLAG_KALOS_CELLS_START + 13"
+    },
+    {
       "local_id": "LOCALID_PW_KALOS_STREET_FRIEND",
       "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_FRIEND",
       "x": 33,
@@ -990,6 +1074,42 @@
       "var": "FLAG_KALOS_TRIG_MEET",
       "var_value": "1",
       "script": "PW_Kalos_EventScript_Meet35"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 25,
+      "elevation": 0,
+      "var": "FLAG_KALOS_TRIG_RING",
+      "var_value": "1",
+      "script": "PW_Kalos_EventScript_Ring32"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 25,
+      "elevation": 0,
+      "var": "FLAG_KALOS_TRIG_RING",
+      "var_value": "1",
+      "script": "PW_Kalos_EventScript_Ring33"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 25,
+      "elevation": 0,
+      "var": "FLAG_KALOS_TRIG_RING",
+      "var_value": "1",
+      "script": "PW_Kalos_EventScript_Ring34"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 25,
+      "elevation": 0,
+      "var": "FLAG_KALOS_TRIG_RING",
+      "var_value": "1",
+      "script": "PW_Kalos_EventScript_Ring35"
     }
   ],
   "bg_events": [

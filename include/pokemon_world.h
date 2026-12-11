@@ -76,7 +76,20 @@ void PW_DeltaUpdateObjects(void);
 // src/pw_alola.c: the Alola story on the Sevii Islands
 bool8 PW_AlolaVisFlag(u16 id);
 bool8 PW_KalosVisFlag(u16 id);       // src/pw_kalos.c
-u16 PW_KalosGfxId(u16 graphicsId);   // OBJ_EVENT_GFX_PW_KALOS_FRIEND / _HERO / _CHAMP -> the right person
+u16 PW_KalosGfxId(u16 graphicsId);
+struct ObjectEventTemplate;
+bool32 PW_KalosHyperActive(void);
+bool32 PW_KalosHyperAt(u8 mapGroup, u8 mapNum);
+bool32 PW_KalosHyperHides(const struct ObjectEventTemplate *template);
+bool32 PW_KalosHyperSkipsTrigger(u16 var);
+const u8 *PW_KalosFrameScript(bool8 *skip);
+bool32 PW_KalosIsOwnMap(void);
+void PW_KalosOnEnterMap(void);
+void PW_KalosTintMapPalettes(void);
+u16 PW_KalosHyperWild(u16 species, u8 *level);
+bool32 PW_KalosBump(s16 x, s16 y);
+bool32 PW_KalosOnStep(void);
+void PW_KalosRedirectWarp(s8 *mapGroup, s8 *mapNum, s8 *warpId, s8 *x, s8 *y);   // OBJ_EVENT_GFX_PW_KALOS_FRIEND / _HERO / _CHAMP -> the right person
 u16 PW_AlolaBattleMusic(void);
 // src/pw_kalos.c: the Kalos update in Johto
 u16 PW_KalosBattleMusic(void);

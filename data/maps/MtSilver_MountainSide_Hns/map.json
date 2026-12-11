@@ -301,6 +301,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_CELL_30",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_CELL",
+      "x": 52,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Cell",
+      "flag": "FLAG_KALOS_CELLS_START + 30"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_CELL_31",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_CELL",
+      "x": 40,
+      "y": 48,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Cell",
+      "flag": "FLAG_KALOS_CELLS_START + 31"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_CELL_32",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_CELL",
+      "x": 13,
+      "y": 53,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Cell",
+      "flag": "FLAG_KALOS_CELLS_START + 32"
     }
   ],
   "warp_events": [

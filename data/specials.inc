@@ -721,6 +721,9 @@ gSpecials::
 	def_special PW_KalosRank
 	def_special PW_KalosRoyaleState
 	def_special PW_KalosRoyaleAfterWin
+	def_special PW_KalosCellCount
+	def_special PW_KalosCellMilestone
+	def_special PW_KalosZygardePowerConstruct
 	@ Pokémon World: the Alola story (src/pw_alola.c)
 	def_special PW_AlolaBufferStrings
 	def_special PW_AlolaHasCallDevice

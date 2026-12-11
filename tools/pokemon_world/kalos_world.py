@@ -91,7 +91,11 @@ def ow_glue():
         tables += ''.join(f'    overworld_frame(gObjectEventPic_PwKalos{camel(n)}, {w // 8}, 4, {k}),\n' for k in range(9))
         tables += '};\n\n'
     put_block('src/data/object_events/object_event_pic_tables.h', tables, '// END PW_ALOLA_GFX \n', 'PW_KALOS_OW')
-    infos = ''
+    # the Hyperspace ring turns all the time, whichever way it "faces" (frames 0-7, kalos/props.py)
+    infos = ('static const union AnimCmd sAnim_PwKalosRingSpin[] = {\n'
+             + ''.join(f'    ANIMCMD_FRAME({k}, 6),\n' for k in range(8)) + '    ANIMCMD_JUMP(0),\n};\n\n'
+             'static const union AnimCmd *const sAnimTable_PwKalosRing[] = {\n'
+             '    [0 ... ANIM_STD_COUNT - 1] = sAnim_PwKalosRingSpin,\n};\n\n')
     for n in OW_NAMES:
         w = widths[n]
         infos += (f'const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalos{camel(n)} = {{\n'
@@ -100,7 +104,7 @@ def ow_glue():
                   f'    .width = {w},\n    .height = 32,\n    .paletteSlot = PALSLOT_NPC_SPECIAL,\n'
                   f'    .shadowSize = SHADOW_SIZE_M,\n    .inanimate = FALSE,\n    .compressed = FALSE,\n'
                   f'    .tracks = TRACKS_FOOT,\n    .oam = &gObjectEventBaseOam_{w}x32,\n'
-                  f'    .subspriteTables = sOamTables_{w}x32,\n    .anims = sAnimTable_Standard,\n'
+                  f'    .subspriteTables = sOamTables_{w}x32,\n    .anims = {'sAnimTable_PwKalosRing' if n == 'ring' else 'sAnimTable_Standard'},\n'
                   f'    .images = sPicTable_PwKalos{camel(n)},\n}};\n\n')
     for d in NPC_DESIGNS:   # the player's own sheet (its running frames too), with an NPC's palette slot
         infos += (f'const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalos{camel(d)}Npc = {{\n'
@@ -336,6 +340,164 @@ def royale(script_lines):
     return per_map
 
 
+# ---------------------------------------------------------------- Part 3: the ring and Hyperspace Johto
+CELLS = os.path.join(ROOT, 'tools/pokemon_world/kalos/cells.json')
+
+
+def hyperspace(per_map, lines):
+    """The ring at Goldenrod's crossroads (33,24) and its scene's people, Hyperspace Goldenrod's arrival
+    (Korrina, Lucario, {HERO}, the Zygarde Cube), and the 100 Zygarde Cells (kalos/cells.json, flags
+    FLAG_KALOS_CELLS_START + n in the file's order, maps sorted)."""
+    gold = per_map.setdefault('GoldenrodCity_Hns', [])
+    E = lambda x, y: elevation('GoldenrodCity_Hns', x, y)   # noqa: E731
+    gold.append(obj('LOCALID_PW_KALOS_RING', 'OBJ_EVENT_GFX_PW_KALOS_RING', 33, 24, 'PW_Kalos_EventScript_RingTalk',
+                    E(33, 24), 'MOVEMENT_TYPE_WALK_IN_PLACE_DOWN', flag='FLAG_KALOS_VIS_RING'))
+    # Korrina, Lucario and {HERO}: at the ring scene (moved there by it) and, where they stand here, at
+    # Hyperspace Goldenrod's arrival (the player comes out at (33,25); Lucario at (32,27): (31,26) is under a roof); one set, for the map's 64 at most
+    for local, gfx, x, y in (('KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', 32, 26),
+                             ('LUCARIO', 'OBJ_EVENT_GFX_SPECIES(LUCARIO)', 32, 27),
+                             ('HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', 33, 26)):
+        gold.append(obj(f'LOCALID_PW_KALOS_RING_{local}', gfx, x, y, 'PW_Kalos_EventScript_RingPeople', E(x, y),
+                        'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_RING_SCENE'))
+    gold.append(obj('LOCALID_PW_KALOS_HS_CUBE', 'OBJ_EVENT_GFX_PW_KALOS_CUBE', 34, 25, 'PW_Kalos_EventScript_Cube',
+                    E(34, 25), 'MOVEMENT_TYPE_WALK_IN_PLACE_DOWN', flag='FLAG_KALOS_VIS_HS_CUBE'))
+    cells = json.load(open(CELLS))
+    n = 0
+    for mp in sorted(cells):
+        for x, y in cells[mp]:
+            per_map.setdefault(mp, []).append(
+                obj(f'LOCALID_PW_KALOS_CELL_{n}', 'OBJ_EVENT_GFX_PW_KALOS_CELL', x, y, 'PW_Kalos_EventScript_Cell',
+                    elevation(mp, x, y), 'MOVEMENT_TYPE_WALK_IN_PLACE_DOWN', flag=f'FLAG_KALOS_CELLS_START + {n}'))
+            n += 1
+    assert n == 100, n
+    for x in (32, 33, 34, 35):
+        lines += [f'PW_Kalos_EventScript_Ring{x}::', f'	setvar VAR_0x8004, {x}', '	goto PW_Kalos_EventScript_RingScene', '']
+
+
+# ---------------------------------------------------------------- Part 3: Hyperspace's Gym rooms
+# In Hyperspace, each Johto Gym's door leads to a room of its own (Will's room's layout, the town's map
+# section so it's still Hyperspace Johto), tinted by the leader's type. Leader at (6,6); the player comes in
+# at the door (6,12) and walks up to (6,9) between {HERO} (5,9) and Korrina (7,9), Lucario at (8,9) (row 10
+# is under the wall's edge).
+# The scene's lines are kalos_script's (Kalos<Leader>_Before..., Battle_*, _After..., _Idle).
+GYMS = [  # leader, trainer, gfx, Johto Gym map, type tint (RGB 0-31)
+    ('Viola', 'VIOLA', 'VIOLA', 'VioletCity_Gym_Hns', (20, 27, 6)),
+    ('Ramos', 'RAMOS', 'RAMOS', 'AzaleaTown_Gym_Hns', (8, 24, 8)),
+    ('Clemont', 'CLEMONT', 'CLEMONT', 'GoldenrodCity_Gym_Hns', (31, 27, 4)),
+    ('Korrina', 'KORRINA_MEMORY', 'KORRINA_GYM', 'EcruteakCity_Gym_Hns', (25, 8, 6)),
+    ('Grant', 'GRANT', 'GRANT', 'OlivineCity_Gym_Hns', (21, 16, 8)),
+    ('Olympia', 'OLYMPIA', 'OLYMPIA', 'CianwoodGym_Hns', (31, 10, 20)),
+    ('Wulfric', 'WULFRIC', 'WULFRIC', 'MahoganyTown_Gym_Hns', (14, 26, 31)),
+    ('Valerie', 'VALERIE', 'VALERIE', 'BlackthornCity_Gym_Hns', (31, 16, 26)),
+]
+GYM_LAYOUT = 'LAYOUT_POKEMON_LEAGUE_WILLS_ROOM_HNS'
+_TEXT = None
+
+
+def text_labels(prefix):
+    """The kalos_script labels PW_Text_<prefix>, _2, _3 ... in order, each with its speaker ('' narration)."""
+    global _TEXT
+    if _TEXT is None:
+        _TEXT = {}
+        cur = None
+        for line in open(os.path.join(ROOT, 'data/scripts/pw_kalos_text.inc'), encoding='utf-8'):
+            if line.startswith('PW_Text_') and line.rstrip().endswith('::'):
+                cur = line.strip()[:-2]
+            elif cur and '.string' in line:
+                first = line.split('"', 1)[1]
+                head = first.split(' ', 1)[0]
+                _TEXT[cur] = head[:-1] if head.endswith(':') else ''
+                cur = None
+    out = []
+    for k in range(1, 20):
+        lab = f'PW_Text_{prefix}' + ('' if k == 1 else f'_{k}')
+        if lab not in _TEXT:
+            break
+        out.append((lab, _TEXT[lab]))
+    return out
+
+
+def say(lines, lab, who):
+    # whoever isn't speaking looks at whoever is
+    face = {'KORRINA': ('Common_Movement_FaceRight', 'Common_Movement_FaceUp'),
+            '{STR_VAR_2}': ('Common_Movement_FaceUp', 'Common_Movement_FaceLeft')}.get(
+        who, ('Common_Movement_FaceUp', 'Common_Movement_FaceUp'))
+    lines += [f'\tapplymovement LOCALID_PW_KALOS_GYM_HERO, {face[0]}',
+              f'\tapplymovement LOCALID_PW_KALOS_GYM_KORRINA, {face[1]}', '\twaitmovement 0',
+              f'\tmsgbox {lab}, MSGBOX_DEFAULT']
+
+
+def gyms(groups, lines):
+    hdr = ['// Generated by tools/pokemon_world/kalos_world.py - edit that script, not this file.',
+           "// Hyperspace Johto: each Johto Gym, its room, and the room's tint (src/pw_kalos.c).",
+           'static const struct { u16 gym, room, tint; } sKalosGyms[KALOS_GYMS] = {']
+    for i, (name, tr, gfx, gym, tint) in enumerate(GYMS):
+        mapname = f'PwKalos_HyperGym{name}'
+        mapid = f'MAP_PW_KALOS_HYPER_GYM_{name.upper()}'
+        g = load_json(f'data/maps/{gym}/map.json')
+        town, town_warp = g['warp_events'][0]['dest_map'], g['warp_events'][0]['dest_warp_id']
+        hdr.append(f'    {{{g["id"]}, {mapid}, RGB({tint[0]}, {tint[1]}, {tint[2]})}},')
+        objs = [obj('LOCALID_PW_KALOS_GYM_LEADER', f'OBJ_EVENT_GFX_PW_KALOS_{gfx}', 6, 6,
+                    f'PW_Kalos_EventScript_HyperGym{name}Leader', 0, flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                obj('LOCALID_PW_KALOS_GYM_HERO', 'OBJ_EVENT_GFX_PW_KALOS_HERO', 5, 9, 'PW_Kalos_EventScript_Return', 0,
+                    'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                obj('LOCALID_PW_KALOS_GYM_KORRINA', 'OBJ_EVENT_GFX_PW_KALOS_KORRINA', 7, 9, 'PW_Kalos_EventScript_Return',
+                    0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS'),
+                obj('LOCALID_PW_KALOS_GYM_LUCARIO', 'OBJ_EVENT_GFX_SPECIES(LUCARIO)', 8, 9, 'PW_Kalos_EventScript_Return',
+                    0, 'MOVEMENT_TYPE_FACE_UP', flag='FLAG_KALOS_VIS_HS_ALWAYS')]
+        j = {'id': mapid, 'name': mapname, 'layout': GYM_LAYOUT, 'music': 'MUS_STREAM_ZA_HYPERSPACE',
+             'region': 'REGION_JOHTO', 'region_map_section': g['region_map_section'], 'requires_flash': False,
+             'weather': 'WEATHER_NONE', 'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False, 'allow_escaping': False,
+             'allow_running': False, 'show_map_name': False, 'floor_number': 0,
+             'battle_scene': 'MAP_BATTLE_SCENE_GYM', 'connections': 0, 'object_events': objs,
+             'warp_events': [{'x': 6, 'y': 12, 'elevation': 0, 'dest_map': town, 'dest_warp_id': town_warp}],
+             'coord_events': [], 'bg_events': []}
+        os.makedirs(os.path.join(ROOT, f'data/maps/{mapname}'), exist_ok=True)
+        save_json(f'data/maps/{mapname}/map.json', j)
+        grp = 'gMapGroup_IndoorGoldenrod_Hns'
+        if mapname not in groups[grp]:
+            groups[grp].append(mapname)
+        # its scripts: the scene on the way in (once), the leader
+        L = f'PW_Kalos_EventScript_HyperGym{name}'
+        trainer = f'TRAINER_PW_KALOS_{tr}'
+        bat = 'KorrinaMemory' if name == 'Korrina' else name
+        lines += [f'{mapname}_MapScripts::', f'\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, {L}Frame', '\t.byte 0', '',
+                  f'{L}Frame:', f'\tmap_script_2 VAR_TEMP_1, 0, {L}Enter', '\t.2byte 0', '',
+                  f'{L}Enter:', '\tlockall', '\tsetvar VAR_TEMP_1, 1', '\tspecial PW_KalosBufferNames',
+                  '\tapplymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn', '\twaitmovement 0',
+                  f'\tgoto_if_set FLAG_KALOS_GYM_INTRO + {i}, PW_Kalos_EventScript_ReleaseAll',
+                  f'\tsetflag FLAG_KALOS_GYM_INTRO + {i}',
+                  '\tapplymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark', '\twaitmovement 0']
+        for k, (lab, who) in enumerate(text_labels(f'Kalos{name}_Before')):
+            if k == 1:   # the leader comes to meet them, and goes back for the battle
+                lines += ['\tclosemessage', '\tapplymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown',
+                          '\twaitmovement 0']
+            say(lines, lab, who)
+        lines += ['\tclosemessage', '\tapplymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack',
+                  '\twaitmovement 0', f'\tgoto {L}Battle', '',
+                  f'{L}Leader::', '\tlockall', '\tapplymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer',
+                  '\twaitmovement 0', '\tspecial PW_KalosBufferNames',
+                  f'\tgoto_if_set FLAG_KALOS_GYM_AFTER + {i}, {L}Idle',
+                  f'{L}Battle:',
+                  # (with the leader's local id: the scene's battle isn't started by talking to them)
+                  f'\ttrainerbattle LOCALID_PW_KALOS_GYM_LEADER, {trainer}, PW_Text_Kalos{bat}Battle_Intro, '
+                  f'PW_Text_Kalos{bat}Battle_Defeat, {L}Won, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, '
+                  'FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE',
+                  f'\tgoto {L}Won', '',
+                  f'{L}Idle:', f'\tmsgbox PW_Text_Kalos{name}_Idle, MSGBOX_DEFAULT', '\treleaseall', '\tend', '',
+                  f'{L}Won:', '\tspecial PW_KalosBufferNames', f'\tsetflag FLAG_KALOS_GYM_AFTER + {i}',
+                  f'\tmsgbox PW_Text_Kalos{bat}Battle_After, MSGBOX_DEFAULT']
+        for lab, who in text_labels(f'Kalos{name}_After') + (text_labels('KalosKorrina_End') if name == 'Korrina' else []):
+            say(lines, lab, who)
+        lines += ['\treleaseall', '\tend', '']
+    hdr.append('};')
+    write('src/data/pw_kalos_gyms.h', '\n'.join(hdr) + '\n')
+    lines += ['PW_Kalos_EventScript_ReleaseAll:', '\treleaseall', '\tend', '',
+              'PW_Kalos_Movement_GymWalkIn:', '\twalk_up', '\twalk_up', '\twalk_up', '\tstep_end', '',
+              'PW_Kalos_Movement_GymLeaderDown:', '\twalk_down', '\twalk_down', '\tstep_end', '',
+              'PW_Kalos_Movement_GymLeaderBack:', '\twalk_up', '\twalk_up', '\tface_down', '\tstep_end', '']
+
+
 def place(per_map):
     """Puts the Royale's people and the street scene's into their maps (the earlier run's first removed)."""
     extra = dict(per_map)
@@ -352,7 +514,9 @@ def place(per_map):
             # the crossroads south of the Radio Tower: {FRIEND} comes up the lane below the player
             m['coord_events'] = [e for e in m['coord_events'] if not ours(e)] + [
                 {'type': 'trigger', 'x': x, 'y': 33, 'elevation': 0, 'var': 'FLAG_KALOS_TRIG_MEET', 'var_value': '1',
-                 'script': f'PW_Kalos_EventScript_Meet{x}'} for x in (32, 33, 34, 35)]
+                 'script': f'PW_Kalos_EventScript_Meet{x}'} for x in (32, 33, 34, 35)] + [
+                {'type': 'trigger', 'x': x, 'y': 25, 'elevation': 0, 'var': 'FLAG_KALOS_TRIG_RING', 'var_value': '1',
+                 'script': f'PW_Kalos_EventScript_Ring{x}'} for x in (32, 33, 34, 35)]
         if len(m['object_events']) > 64:
             sys.exit(f'{mp}: {len(m["object_events"])} objects (64 at most)')
         save_json(f'data/maps/{mp}/map.json', m)
@@ -363,17 +527,19 @@ def main():
     groups = load_json('data/maps/map_groups.json')
     make_room_map(groups, make_room())
     save_json('data/layouts/layouts.json', LAYOUTS)
-    save_json('data/maps/map_groups.json', groups)
     lines = ['@ Generated by tools/pokemon_world/kalos_world.py - edit that script, not this file.',
              '@ The Royale\'s Trainers (kalos/plan.py ROYALE; their lines: kalos_script/part2.py) and Bike Shop house\'s',
              '@ stairs. The story\'s scripts are in pw_kalos.inc.', '']
     house2(lines)
     per_map = royale(lines)
+    hyperspace(per_map, lines)
+    gyms(groups, lines)
     for x in (32, 33, 34, 35):
         lines += [f'PW_Kalos_EventScript_Meet{x}::', f'\tsetvar VAR_0x8004, {x}', '\tgoto PW_Kalos_EventScript_Meet', '']
     write('data/scripts/pw_kalos_world.inc', '\n'.join(lines))
     place(per_map)
-    print('overworlds', len(OW_NAMES), '+', len(NPC_DESIGNS), '; Royale', sum(len(v) for v in per_map.values()),
+    save_json('data/maps/map_groups.json', groups)
+    print('overworlds', len(OW_NAMES), '+', len(NPC_DESIGNS), '; objects', sum(len(v) for v in per_map.values()),
           'in', len(per_map), 'maps')
 
 

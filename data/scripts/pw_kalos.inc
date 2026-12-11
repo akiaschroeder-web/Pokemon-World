@@ -170,7 +170,7 @@ PW_Kalos_Movement_RunsOffWest:
 PW_Kalos_EventScript_House2OnLoad::
 	goto_if_unset FLAG_KALOS_MET_FRIEND, PW_Kalos_EventScript_Return
 	call PW_Kalos_EventScript_House2Stairs
-PW_Kalos_EventScript_Return:
+PW_Kalos_EventScript_Return::
 	end
 
 @ =============================================================================================
@@ -662,7 +662,8 @@ PW_Kalos_EventScript_AZLater:
 	call PW_Kalos_EventScript_RoomPlaces
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	fadescreen FADE_FROM_BLACK
-	fadedefaultbgm
+	@ (fadedefaultbgm would leave it silent: the room's own song is the one faded out)
+	playbgm MUS_STREAM_ZA_LUMIOSE_CITY, FALSE
 	releaseall
 	end
 
@@ -1088,7 +1089,8 @@ PW_Kalos_EventScript_RankARoom::
 	fadescreen FADE_TO_BLACK
 	call PW_Kalos_EventScript_RoomPlaces
 	fadescreen FADE_FROM_BLACK
-	fadedefaultbgm
+	@ (fadedefaultbgm would leave it silent: the room's own song is the one faded out)
+	playbgm MUS_STREAM_ZA_LUMIOSE_CITY, FALSE
 	setvar VAR_TEMP_0, 0
 	releaseall
 	end
@@ -1187,4 +1189,329 @@ PW_Kalos_Movement_WatchHeroGo:
 	delay_16
 	delay_16
 	face_up
+	step_end
+
+@ ============================================================================================
+@ Part 3: the ring at Goldenrod's crossroads (33,24) and Hyperspace Johto (src/pw_kalos.c).
+@ The ring scene: on the way to {HERO}'s roof, the player steps onto row 25 (x 32-35, VAR_0x8004).
+
+PW_Kalos_EventScript_RingScene::
+	lockall
+	special PW_KalosBufferNames
+	fadeoutbgm 1
+	call_if_eq VAR_0x8004, 32, PW_Kalos_EventScript_RingStepRight
+	call_if_eq VAR_0x8004, 34, PW_Kalos_EventScript_RingStepLeft
+	call_if_eq VAR_0x8004, 35, PW_Kalos_EventScript_RingStepLeft2
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	playmoncry SPECIES_HOOPA, CRY_MODE_NORMAL
+	waitmoncry
+	applymovement LOCALID_PLAYER, Common_Movement_QuestionMark
+	waitmovement 0
+	@ the ring opens
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 10
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	setflag FLAG_KALOS_RING_OPEN
+	playse SE_M_TELEPORT
+	addobject LOCALID_PW_KALOS_RING
+	playbgm MUS_STREAM_ZA_HYPERSPACE, FALSE
+	waitse
+	msgbox PW_Text_KalosRing_Open, MSGBOX_DEFAULT
+	closemessage
+	@ Korrina and Lucario from the west, {HERO} from the Department Store
+	setflag FLAG_KALOS_RING_SCENE
+	setobjectxyperm LOCALID_PW_KALOS_RING_KORRINA, 26, 25
+	setobjectxyperm LOCALID_PW_KALOS_RING_LUCARIO, 25, 25
+	setobjectxyperm LOCALID_PW_KALOS_RING_HERO, 34, 19
+	addobject LOCALID_PW_KALOS_RING_KORRINA
+	addobject LOCALID_PW_KALOS_RING_LUCARIO
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, PW_Kalos_Movement_RingKorrinaIn
+	applymovement LOCALID_PW_KALOS_RING_LUCARIO, PW_Kalos_Movement_RingLucarioIn
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox PW_Text_KalosRing_Korrina, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRing_Korrina_2, MSGBOX_DEFAULT
+	closemessage
+	addobject LOCALID_PW_KALOS_RING_HERO
+	applymovement LOCALID_PW_KALOS_RING_HERO, PW_Kalos_Movement_RingHeroIn
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PW_Text_KalosRing_Korrina_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_RING_HERO, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRing_Korrina_4, MSGBOX_DEFAULT
+	closemessage
+	@ the little ring: an invitation
+	playmoncry SPECIES_HOOPA, CRY_MODE_NORMAL
+	waitmoncry
+	call PW_Kalos_EventScript_ShakeSmall
+	call PW_Kalos_EventScript_ShakeSmall
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, Common_Movement_FaceDown
+	applymovement LOCALID_PW_KALOS_RING_LUCARIO, Common_Movement_FaceDown
+	applymovement LOCALID_PW_KALOS_RING_HERO, Common_Movement_FaceDown
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox PW_Text_KalosRing_Invite, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRing_Invite_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_RING_HERO, Common_Movement_FaceLeft
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PW_Text_KalosRing_Invite_3, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosRing_Invite_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, PW_Kalos_Movement_StampRight
+	waitmovement 0
+	playmoncry SPECIES_LUCARIO, CRY_MODE_WEAK
+	msgbox PW_Text_KalosRing_Invite_5, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_RING_LUCARIO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_RING_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	@ (they wait at the ring; it stays open: walk into it to go through, any time)
+	clearflag FLAG_KALOS_RING_SCENE
+	fadedefaultbgm
+	releaseall
+	end
+
+PW_Kalos_EventScript_RingStepRight:
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_StepRight
+	waitmovement 0
+	return
+
+PW_Kalos_EventScript_RingStepLeft:
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_StepLeft
+	waitmovement 0
+	return
+
+PW_Kalos_EventScript_RingStepLeft2:
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_StepLeft2
+	waitmovement 0
+	return
+
+@ Through the ring (src/pw_kalos.c PW_KalosBump: walking into it), either way
+PW_Kalos_EventScript_RingEnter::
+	lockall
+	goto_if_set FLAG_KALOS_IN_HYPER, PW_Kalos_EventScript_RingLeave
+	setflag FLAG_KALOS_IN_HYPER
+	playse SE_WARP_IN
+	warpwhitefade MAP_GOLDENROD_CITY_HNS, 33, 25
+	waitstate
+	end
+
+PW_Kalos_EventScript_RingLeave:
+	clearflag FLAG_KALOS_IN_HYPER
+	playse SE_WARP_OUT
+	warpwhitefade MAP_GOLDENROD_CITY_HNS, 33, 25
+	waitstate
+	end
+
+PW_Kalos_EventScript_RingTalk::
+	msgbox PW_Kalos_Text_RingAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PW_Kalos_EventScript_RingEnter
+	end
+
+PW_Kalos_Text_RingAsk:
+	.string "The golden ring hangs over the\n"
+	.string "crossroads. Go through it?$"
+
+PW_Kalos_EventScript_RingPeople::
+PW_Kalos_EventScript_Cube::
+PW_Kalos_EventScript_Cell::
+	end
+
+@ Hyperspace Goldenrod, the first time (a frame script: src/pw_kalos.c PW_KalosFrameScript). The player
+@ is at (33,25); Korrina (32,26), Lucario (32,27), {HERO} (33,26) behind, the Cube at (34,25).
+PW_Kalos_EventScript_HyperArrive::
+	lockall
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_Arrive, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosHyper_Arrive_2, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, PW_Kalos_Movement_LookAround
+	applymovement LOCALID_PW_KALOS_RING_HERO, PW_Kalos_Movement_LookAround
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_LookAround
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_Arrive_3, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, PW_Kalos_Movement_SkateUpAndBack
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_Arrive_4, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosHyper_Arrive_5, MSGBOX_DEFAULT
+	closemessage
+	@ the Cube
+	playse SE_SHINY
+	applymovement LOCALID_PW_KALOS_RING_HERO, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_Cube, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_RING_HERO, PW_Kalos_Movement_HeroToCube
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_Cube_2, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosHyper_Cube_3, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosHyper_Cube_4, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SHINY
+	removeobject LOCALID_PW_KALOS_HS_CUBE
+	setflag FLAG_KALOS_CUBE
+	msgbox PW_Text_KalosHyper_CubeTake, MSGBOX_DEFAULT
+	giveitem ITEM_ZYGARDE_CUBE
+	applymovement LOCALID_PW_KALOS_RING_HERO, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_CubeTake_2, MSGBOX_DEFAULT
+	closemessage
+	@ Korrina, up the street: the Gyms
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, PW_Kalos_Movement_DriftUp
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_RING_HERO, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_CubeTake_3, MSGBOX_DEFAULT
+	msgbox PW_Text_KalosHyper_Gyms, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, PW_Kalos_Movement_LookAround
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_Gyms_2, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_RING_KORRINA, PW_Kalos_Movement_SkateBack
+	waitmovement 0
+	msgbox PW_Text_KalosHyper_Gyms_3, MSGBOX_DEFAULT
+	closemessage
+	@ (they're at every Gym from here on)
+	setflag FLAG_KALOS_HYPER_ARRIVED
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_KALOS_RING_KORRINA
+	removeobject LOCALID_PW_KALOS_RING_LUCARIO
+	removeobject LOCALID_PW_KALOS_RING_HERO
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ After the step that took a milestone's Cell (src/pw_kalos.c PW_KalosOnStep)
+PW_Kalos_EventScript_CellMilestone::
+	lockall
+PW_Kalos_EventScript_CellMilestoneNext:
+	specialvar VAR_RESULT, PW_KalosCellMilestone
+	goto_if_eq VAR_RESULT, 10, PW_Kalos_EventScript_Cells10
+	goto_if_eq VAR_RESULT, 50, PW_Kalos_EventScript_Cells50
+	goto_if_eq VAR_RESULT, 100, PW_Kalos_EventScript_Cells100
+	releaseall
+	end
+
+PW_Kalos_EventScript_Cells10:
+	playse SE_SHINY
+	call PW_Kalos_EventScript_ShakeSmall
+	givemon SPECIES_ZYGARDE_10_AURA_BREAK, 50
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox PW_Text_KalosCells_10, MSGBOX_DEFAULT
+	waitfanfare
+	playmoncry SPECIES_ZYGARDE_10_AURA_BREAK, CRY_MODE_NORMAL
+	waitmoncry
+	goto PW_Kalos_EventScript_CellMilestoneNext
+
+PW_Kalos_EventScript_Cells50:
+	playse SE_SHINY
+	msgbox PW_Text_KalosCells_50, MSGBOX_DEFAULT
+	goto PW_Kalos_EventScript_CellMilestoneNext
+
+PW_Kalos_EventScript_Cells100:
+	playse SE_SHINY
+	call PW_Kalos_EventScript_ShakeSmall
+	special PW_KalosZygardePowerConstruct
+	msgbox PW_Text_KalosCells_100, MSGBOX_DEFAULT
+	goto PW_Kalos_EventScript_CellMilestoneNext
+
+PW_Kalos_Movement_StepRight:
+	walk_right
+	step_end
+
+PW_Kalos_Movement_StepLeft:
+	walk_left
+	step_end
+
+PW_Kalos_Movement_StepLeft2:
+	walk_left
+	walk_left
+	step_end
+
+PW_Kalos_Movement_RingKorrinaIn:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	emote_exclamation_mark
+	step_end
+
+PW_Kalos_Movement_RingLucarioIn:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_up
+	step_end
+
+PW_Kalos_Movement_RingHeroIn:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	face_left
+	walk_in_place_faster_left
+	walk_in_place_faster_left
+	step_end
+
+PW_Kalos_Movement_StampRight:
+	jump_in_place_right
+	step_end
+
+PW_Kalos_Movement_LookAround:
+	face_left
+	delay_16
+	face_right
+	delay_16
+	face_up
+	step_end
+
+PW_Kalos_Movement_SkateUpAndBack:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	face_up
+	step_end
+
+PW_Kalos_Movement_HeroToCube:
+	walk_right
+	face_up
+	walk_in_place_slow_up
+	step_end
+
+PW_Kalos_Movement_DriftUp:
+	walk_up
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+PW_Kalos_Movement_SkateBack:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	jump_in_place_up
 	step_end

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "bw_script.h"
 #include "script.h"
 #include "event_data.h"
@@ -443,6 +444,7 @@ void RunOnLoadMapScript(void)
 
 void RunOnTransitionMapScript(void)
 {
+    PW_KalosOnEnterMap(); // Pokémon World: Hyperspace Johto ends outside Johto (src/pw_kalos.c)
     BwScript_OnEnterMap(); // Pokémon World: Unova's story starts with later characters hidden
     MapHeaderRunScriptType(MAP_SCRIPT_ON_TRANSITION);
 }
@@ -465,7 +467,17 @@ void RunOnDiveWarpMapScript(void)
 
 bool8 TryRunOnFrameMapScript(void)
 {
-    const u8 *ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE);
+    bool8 skip;
+    const u8 *ptr = PW_KalosFrameScript(&skip);   // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
+
+    if (ptr)
+    {
+        ScriptContext_SetupScript(ptr);
+        return TRUE;
+    }
+    if (skip)
+        return FALSE;
+    ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE);
 
     if (!ptr)
         return FALSE;
@@ -476,6 +488,8 @@ bool8 TryRunOnFrameMapScript(void)
 
 void TryRunOnWarpIntoMapScript(void)
 {
+    if (PW_KalosHyperActive() && !PW_KalosIsOwnMap())
+        return;   // Pokémon World: Johto's own scenes don't play in Hyperspace Johto (src/pw_kalos.c)
     const u8 *ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE);
     if (ptr)
         RunScriptImmediately(ptr);

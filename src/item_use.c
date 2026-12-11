@@ -1515,6 +1515,14 @@ void ItemUseOutOfBattle_RotomCatalog(u8 taskId)
 
 void ItemUseOutOfBattle_ZygardeCube(u8 taskId)
 {
+    // Pokémon World: the Kalos update's Cube changes Formes once 50 Cells are in (src/pw_kalos.c)
+    extern bool32 PW_KalosCubeReady(void);
+    extern const u8 PW_Text_KalosCells_Check[];
+    if (!PW_KalosCubeReady())
+    {
+        DisplayCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem, PW_Text_KalosCells_Check);
+        return;
+    }
     gItemUseCB = ItemUseCB_ZygardeCube;
     SetUpItemUseCallback(taskId);
 }

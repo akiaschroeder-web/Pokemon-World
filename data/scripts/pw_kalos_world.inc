@@ -1217,6 +1217,735 @@ PW_Kalos_EventScript_Royale_B_2_Won:
 	setvar VAR_0x8004, 49
 	goto PW_Kalos_EventScript_RoyaleWon
 
+PW_Kalos_EventScript_Ring32::
+	setvar VAR_0x8004, 32
+	goto PW_Kalos_EventScript_RingScene
+
+PW_Kalos_EventScript_Ring33::
+	setvar VAR_0x8004, 33
+	goto PW_Kalos_EventScript_RingScene
+
+PW_Kalos_EventScript_Ring34::
+	setvar VAR_0x8004, 34
+	goto PW_Kalos_EventScript_RingScene
+
+PW_Kalos_EventScript_Ring35::
+	setvar VAR_0x8004, 35
+	goto PW_Kalos_EventScript_RingScene
+
+PwKalos_HyperGymViola_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymViolaFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymViolaFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymViolaEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymViolaEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 0, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 0
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_Before_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_Before_5, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymViolaBattle
+
+PW_Kalos_EventScript_HyperGymViolaLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 0, PW_Kalos_EventScript_HyperGymViolaIdle
+PW_Kalos_EventScript_HyperGymViolaBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_VIOLA, PW_Text_KalosViolaBattle_Intro, PW_Text_KalosViolaBattle_Defeat, PW_Kalos_EventScript_HyperGymViolaWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymViolaWon
+
+PW_Kalos_EventScript_HyperGymViolaIdle:
+	msgbox PW_Text_KalosViola_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymViolaWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 0
+	msgbox PW_Text_KalosViolaBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox PW_Text_KalosViola_After_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosViola_After_4, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PwKalos_HyperGymRamos_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymRamosFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymRamosFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymRamosEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymRamosEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 1, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 1
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRamos_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRamos_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRamos_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRamos_Before_4, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymRamosBattle
+
+PW_Kalos_EventScript_HyperGymRamosLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 1, PW_Kalos_EventScript_HyperGymRamosIdle
+PW_Kalos_EventScript_HyperGymRamosBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_RAMOS, PW_Text_KalosRamosBattle_Intro, PW_Text_KalosRamosBattle_Defeat, PW_Kalos_EventScript_HyperGymRamosWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymRamosWon
+
+PW_Kalos_EventScript_HyperGymRamosIdle:
+	msgbox PW_Text_KalosRamos_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymRamosWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 1
+	msgbox PW_Text_KalosRamosBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRamos_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRamos_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosRamos_After_3, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PwKalos_HyperGymClemont_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymClemontFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymClemontFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymClemontEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymClemontEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 2, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 2
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_Before_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_Before_5, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymClemontBattle
+
+PW_Kalos_EventScript_HyperGymClemontLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 2, PW_Kalos_EventScript_HyperGymClemontIdle
+PW_Kalos_EventScript_HyperGymClemontBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_CLEMONT, PW_Text_KalosClemontBattle_Intro, PW_Text_KalosClemontBattle_Defeat, PW_Kalos_EventScript_HyperGymClemontWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymClemontWon
+
+PW_Kalos_EventScript_HyperGymClemontIdle:
+	msgbox PW_Text_KalosClemont_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymClemontWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 2
+	msgbox PW_Text_KalosClemontBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_After_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_After_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosClemont_After_5, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PwKalos_HyperGymKorrina_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymKorrinaFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymKorrinaFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymKorrinaEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymKorrinaEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 3, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 3
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_5, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_6, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_7, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_8, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_Before_9, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymKorrinaBattle
+
+PW_Kalos_EventScript_HyperGymKorrinaLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 3, PW_Kalos_EventScript_HyperGymKorrinaIdle
+PW_Kalos_EventScript_HyperGymKorrinaBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_KORRINA_MEMORY, PW_Text_KalosKorrinaMemoryBattle_Intro, PW_Text_KalosKorrinaMemoryBattle_Defeat, PW_Kalos_EventScript_HyperGymKorrinaWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymKorrinaWon
+
+PW_Kalos_EventScript_HyperGymKorrinaIdle:
+	msgbox PW_Text_KalosKorrina_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymKorrinaWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 3
+	msgbox PW_Text_KalosKorrinaMemoryBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_After_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_After_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_End, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_End_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosKorrina_End_3, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PwKalos_HyperGymGrant_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymGrantFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymGrantFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymGrantEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymGrantEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 4, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 4
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosGrant_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosGrant_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosGrant_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosGrant_Before_4, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymGrantBattle
+
+PW_Kalos_EventScript_HyperGymGrantLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 4, PW_Kalos_EventScript_HyperGymGrantIdle
+PW_Kalos_EventScript_HyperGymGrantBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_GRANT, PW_Text_KalosGrantBattle_Intro, PW_Text_KalosGrantBattle_Defeat, PW_Kalos_EventScript_HyperGymGrantWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymGrantWon
+
+PW_Kalos_EventScript_HyperGymGrantIdle:
+	msgbox PW_Text_KalosGrant_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymGrantWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 4
+	msgbox PW_Text_KalosGrantBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosGrant_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosGrant_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosGrant_After_3, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PwKalos_HyperGymOlympia_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymOlympiaFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymOlympiaFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymOlympiaEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymOlympiaEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 5, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 5
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_Before_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_Before_5, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_Before_6, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymOlympiaBattle
+
+PW_Kalos_EventScript_HyperGymOlympiaLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 5, PW_Kalos_EventScript_HyperGymOlympiaIdle
+PW_Kalos_EventScript_HyperGymOlympiaBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_OLYMPIA, PW_Text_KalosOlympiaBattle_Intro, PW_Text_KalosOlympiaBattle_Defeat, PW_Kalos_EventScript_HyperGymOlympiaWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymOlympiaWon
+
+PW_Kalos_EventScript_HyperGymOlympiaIdle:
+	msgbox PW_Text_KalosOlympia_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymOlympiaWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 5
+	msgbox PW_Text_KalosOlympiaBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_After_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_After_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosOlympia_After_5, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PwKalos_HyperGymWulfric_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymWulfricFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymWulfricFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymWulfricEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymWulfricEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 6, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 6
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceRight
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_Before_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_Before_5, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymWulfricBattle
+
+PW_Kalos_EventScript_HyperGymWulfricLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 6, PW_Kalos_EventScript_HyperGymWulfricIdle
+PW_Kalos_EventScript_HyperGymWulfricBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_WULFRIC, PW_Text_KalosWulfricBattle_Intro, PW_Text_KalosWulfricBattle_Defeat, PW_Kalos_EventScript_HyperGymWulfricWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymWulfricWon
+
+PW_Kalos_EventScript_HyperGymWulfricIdle:
+	msgbox PW_Text_KalosWulfric_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymWulfricWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 6
+	msgbox PW_Text_KalosWulfricBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosWulfric_After_3, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PwKalos_HyperGymValerie_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PW_Kalos_EventScript_HyperGymValerieFrame
+	.byte 0
+
+PW_Kalos_EventScript_HyperGymValerieFrame:
+	map_script_2 VAR_TEMP_1, 0, PW_Kalos_EventScript_HyperGymValerieEnter
+	.2byte 0
+
+PW_Kalos_EventScript_HyperGymValerieEnter:
+	lockall
+	setvar VAR_TEMP_1, 1
+	special PW_KalosBufferNames
+	applymovement LOCALID_PLAYER, PW_Kalos_Movement_GymWalkIn
+	waitmovement 0
+	goto_if_set FLAG_KALOS_GYM_INTRO + 7, PW_Kalos_EventScript_ReleaseAll
+	setflag FLAG_KALOS_GYM_INTRO + 7
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_Before, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderDown
+	waitmovement 0
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_Before_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_Before_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_Before_4, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_Before_5, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, PW_Kalos_Movement_GymLeaderBack
+	waitmovement 0
+	goto PW_Kalos_EventScript_HyperGymValerieBattle
+
+PW_Kalos_EventScript_HyperGymValerieLeader::
+	lockall
+	applymovement LOCALID_PW_KALOS_GYM_LEADER, Common_Movement_FacePlayer
+	waitmovement 0
+	special PW_KalosBufferNames
+	goto_if_set FLAG_KALOS_GYM_AFTER + 7, PW_Kalos_EventScript_HyperGymValerieIdle
+PW_Kalos_EventScript_HyperGymValerieBattle:
+	trainerbattle LOCALID_PW_KALOS_GYM_LEADER, TRAINER_PW_KALOS_VALERIE, PW_Text_KalosValerieBattle_Intro, PW_Text_KalosValerieBattle_Defeat, PW_Kalos_EventScript_HyperGymValerieWon, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto PW_Kalos_EventScript_HyperGymValerieWon
+
+PW_Kalos_EventScript_HyperGymValerieIdle:
+	msgbox PW_Text_KalosValerie_Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_HyperGymValerieWon:
+	special PW_KalosBufferNames
+	setflag FLAG_KALOS_GYM_AFTER + 7
+	msgbox PW_Text_KalosValerieBattle_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_After, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_After_2, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_After_3, MSGBOX_DEFAULT
+	applymovement LOCALID_PW_KALOS_GYM_HERO, Common_Movement_FaceUp
+	applymovement LOCALID_PW_KALOS_GYM_KORRINA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox PW_Text_KalosValerie_After_4, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PW_Kalos_EventScript_ReleaseAll:
+	releaseall
+	end
+
+PW_Kalos_Movement_GymWalkIn:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PW_Kalos_Movement_GymLeaderDown:
+	walk_down
+	walk_down
+	step_end
+
+PW_Kalos_Movement_GymLeaderBack:
+	walk_up
+	walk_up
+	face_down
+	step_end
+
 PW_Kalos_EventScript_Meet32::
 	setvar VAR_0x8004, 32
 	goto PW_Kalos_EventScript_Meet

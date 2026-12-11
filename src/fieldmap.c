@@ -1058,6 +1058,7 @@ void LoadMapTilesetPalettes(struct MapLayout const *mapLayout)
         LoadPrimaryTilesetPalette(mapLayout);
         LoadSecondaryTilesetPalette(mapLayout, FALSE);
         PW_AlolaTintMapPalettes();   // Pokémon World: the Alola story's Ultra Space worlds and darkness
+        PW_KalosTintMapPalettes();   // Pokémon World: Hyperspace Johto's inverted colours
     }
 }
 

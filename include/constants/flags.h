@@ -1802,6 +1802,18 @@
 #define FLAG_KALOS_ROOF_DONE                    (FLAG_KALOS_START + 0x08)   // {HERO} beaten on the roof (Part 3)
 #define FLAG_KALOS_STREET_SCENE                 (FLAG_KALOS_START + 0x09)   // the street scene is running: {FRIEND} shown
 #define FLAG_KALOS_RANK_SHOWN                   (FLAG_KALOS_START + 0x20)   // + rank (1 Y .. 25 A): its rank-up shown
+// Part 3, Hyperspace Johto
+#define FLAG_KALOS_RING_OPEN                    (FLAG_KALOS_START + 0x40)   // the ring at the crossroads (scene seen)
+#define FLAG_KALOS_IN_HYPER                     (FLAG_KALOS_START + 0x41)   // through the ring: Johto's maps are Hyperspace
+#define FLAG_KALOS_HYPER_ARRIVED                (FLAG_KALOS_START + 0x42)   // Hyperspace Goldenrod's first scene
+#define FLAG_KALOS_CUBE                         (FLAG_KALOS_START + 0x43)   // the Zygarde Cube taken
+#define FLAG_KALOS_CELLS_10                     (FLAG_KALOS_START + 0x44)   // Zygarde 10% given
+#define FLAG_KALOS_CELLS_50                     (FLAG_KALOS_START + 0x45)
+#define FLAG_KALOS_CELLS_100                    (FLAG_KALOS_START + 0x46)
+#define FLAG_KALOS_RING_SCENE                   (FLAG_KALOS_START + 0x47)   // the ring scene is running: Korrina, {HERO} shown
+#define FLAG_KALOS_GYM_INTRO                    (FLAG_KALOS_START + 0x48)   // + gym (0-7): its leader's scene before the battle
+#define FLAG_KALOS_GYM_AFTER                    (FLAG_KALOS_START + 0x50)   // + gym (0-7): the scene after
+#define FLAG_KALOS_LEGEND                       (FLAG_KALOS_START + 0x58)   // + legend (0-5): met (Xerneas .. Hoopa)
 // computed (FlagGet asks src/pw_kalos.c; FlagSet does nothing): people's visibility ("hidden") and triggers ("fires")
 #define FLAG_KALOS_VIS_START                    0x3900
 #define FLAG_KALOS_VIS_COUNT                    0x40
@@ -1810,6 +1822,14 @@
 #define FLAG_KALOS_TRIG_MEET                    (FLAG_KALOS_VIS_START + 2)  // the street scene can start
 #define FLAG_KALOS_VIS_ROOM_KORRINA             (FLAG_KALOS_VIS_START + 3)  // Korrina comes in during the room's intro
 #define FLAG_KALOS_VIS_ROOM_HERO                (FLAG_KALOS_VIS_START + 4)  // {HERO} and Floette: on the roof (Part 3)
+#define FLAG_KALOS_VIS_RING                     (FLAG_KALOS_VIS_START + 5)  // the ring (both sides)
+#define FLAG_KALOS_VIS_RING_SCENE               (FLAG_KALOS_VIS_START + 6)  // Korrina, Lucario, {HERO}: the ring scene, the arrival
+#define FLAG_KALOS_TRIG_RING                    (FLAG_KALOS_VIS_START + 7)  // the ring scene can start
+// From here on, Hyperspace's own people (shown only there; everything else is hidden there)
+#define FLAG_KALOS_VIS_HS_START                 (FLAG_KALOS_VIS_START + 0x20)
+#define FLAG_KALOS_VIS_HS_CUBE                  (FLAG_KALOS_VIS_START + 0x21) // the Zygarde Cube until taken
+#define FLAG_KALOS_VIS_HS_ALWAYS                (FLAG_KALOS_VIS_START + 0x22) // always there (the Gym rooms' people)
+#define FLAG_KALOS_VIS_HS_LEGEND                (FLAG_KALOS_VIS_START + 0x28) // + legend (0-5): until met
 #define PW_HIDDEN_ITEM_ID_BASE_2                0x1C00
 #define HIDDEN_ITEM_FLAG(id)                    ((id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
 #define FLAG_UNOVA_TRAINERS_START               (FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)

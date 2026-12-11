@@ -280,6 +280,8 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugWarp(int packed)
 #include "constants/songs.h"
 #include "constants/pw_kalos.h"
 #include "constants/flags.h"
+#include "palette.h"
+#include "sprite.h"
 #include "gba/m4a_internal.h"
 #include "m4a.h"
 static u16 sSongRequest, sSongPlayed;
@@ -960,6 +962,28 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugKalosRankA(int unused)
     ScriptContext_SetupScript(PW_Debug_EventScript_KalosRankA);
 }
 
+// The Kalos update, Part 3 (Web_DebugKalosRankA's state first, then this): 0 = {HERO}'s invitation to the
+// roof heard, just south of Goldenrod's crossroads (the ring scene is a step north); 1 = through the ring,
+// in Hyperspace Goldenrod with the Zygarde Cube (no Cells yet), its Gyms next.
+EMSCRIPTEN_KEEPALIVE void Web_DebugKalosHyper(int stage)
+{
+    extern const u8 PW_Debug_EventScript_KalosRing[], PW_Debug_EventScript_KalosHyper[];
+
+    Web_DebugKalosRankA(0);
+    FlagSet(FLAG_KALOS_RANK_A_ROOM);
+    if (stage >= 1)
+    {
+        FlagSet(FLAG_KALOS_RING_OPEN);
+        FlagSet(FLAG_KALOS_IN_HYPER);
+    }
+    if (stage == 1)   // (2: just through the ring, the arrival scene next)
+    {
+        FlagSet(FLAG_KALOS_HYPER_ARRIVED);
+        FlagSet(FLAG_KALOS_CUBE);
+    }
+    ScriptContext_SetupScript(stage >= 1 ? PW_Debug_EventScript_KalosHyper : PW_Debug_EventScript_KalosRing);
+}
+
 // The harness: where the global script is, as an offset into PW_Kalos_EventScript_Meet / RoomIntro
 EMSCRIPTEN_KEEPALIVE void Web_DebugScript(int unused)
 {
@@ -984,6 +1008,18 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugObjects(int unused)
         printf("[obj] %u: local %u gfx %u at %d,%d inv %u sprite %u act %u held %u/%u frozen %u single %u\n", i, o->localId, o->graphicsId,
                o->currentCoords.x - MAP_OFFSET, o->currentCoords.y - MAP_OFFSET, o->invisible, o->spriteId,
                o->movementActionId, o->heldMovementActive, o->heldMovementFinished, o->frozen, o->singleMovementActive);
+        if (o->spriteId < MAX_SPRITES)
+        {
+            struct Sprite *s = &gSprites[o->spriteId];
+            printf("[spr]   inUse %u inv %u at %d,%d off %d,%d pal %u tile %u prio %u anim %u/%u paused %u%s", s->inUse, s->invisible,
+                   s->x, s->y, s->x2, s->y2, s->oam.paletteNum, s->oam.tileNum, s->oam.priority, s->animNum, s->animCmdIndex,
+                   s->animPaused, "\n");
+            printf("[pal]   tag %04X faded %04X %04X %04X %04X unfaded %04X %04X %04X %04X\n", GetSpritePaletteTagByPaletteNum(s->oam.paletteNum),
+                   gPlttBufferFaded[OBJ_PLTT_ID(s->oam.paletteNum) + 1], gPlttBufferFaded[OBJ_PLTT_ID(s->oam.paletteNum) + 2],
+                   gPlttBufferFaded[OBJ_PLTT_ID(s->oam.paletteNum) + 3], gPlttBufferFaded[OBJ_PLTT_ID(s->oam.paletteNum) + 4],
+                   gPlttBufferUnfaded[OBJ_PLTT_ID(s->oam.paletteNum) + 1], gPlttBufferUnfaded[OBJ_PLTT_ID(s->oam.paletteNum) + 2],
+                   gPlttBufferUnfaded[OBJ_PLTT_ID(s->oam.paletteNum) + 3], gPlttBufferUnfaded[OBJ_PLTT_ID(s->oam.paletteNum) + 4]);
+        }
     }
     printf("[obj] %u active\n", n);
 }

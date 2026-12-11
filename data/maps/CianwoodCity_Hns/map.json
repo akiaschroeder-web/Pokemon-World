@@ -294,6 +294,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CianwoodCity_Hns_EventScript_Engineer",
       "flag": "FLAG_AMPHAROS_HEALED"
+    },
+    {
+      "local_id": "LOCALID_PW_KALOS_CELL_5",
+      "graphics_id": "OBJ_EVENT_GFX_PW_KALOS_CELL",
+      "x": 8,
+      "y": 38,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Kalos_EventScript_Cell",
+      "flag": "FLAG_KALOS_CELLS_START + 5"
     }
   ],
   "warp_events": [

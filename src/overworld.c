@@ -732,6 +732,7 @@ void WarpIntoMap(void)
 
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 {
+    PW_KalosRedirectWarp(&mapGroup, &mapNum, &warpId, &x, &y);   // Pokémon World: Hyperspace's Gym rooms
     SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
 }
 
@@ -1266,6 +1267,8 @@ u16 GetLocationMusic(struct WarpData *warp)
         return MUS_MT_CHIMNEY;
     else if (PW_AlolaIsDarkLocation(warp->mapGroup, warp->mapNum))
         return MUS_STREAM_ALOLA_DARKNESS;   // Pokémon World: One Island in the Alola story's darkness
+    else if (PW_KalosHyperAt(warp->mapGroup, warp->mapNum))
+        return MUS_STREAM_ZA_HYPERSPACE;    // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
 
     const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
     if (mapHeader->nightMusic != MUS_NONE && GetTimeOfDay() == TIME_NIGHT)

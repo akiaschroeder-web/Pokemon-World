@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -966,6 +967,9 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
 
+    // Pokémon World: Hyperspace's ring and Zygarde Cells are walked into (src/pw_kalos.c)
+    if (collision == COLLISION_OBJECT_EVENT && objectEvent->isPlayer && PW_KalosBump(x, y))
+        collision = GetCollisionAtCoords(objectEvent, x, y, direction);
     if (collision == COLLISION_ELEVATION_MISMATCH && CanStopSurfing(x, y, direction))
         return COLLISION_STOP_SURFING;
 

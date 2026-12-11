@@ -871,6 +871,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         }
         if (PW_AlolaOnStep())   // Pokémon World: the Alola story's calls (src/pw_alola.c)
             return TRUE;
+        if (PW_KalosOnStep())   // Pokémon World: the Zygarde Cube's milestones (src/pw_kalos.c)
+            return TRUE;
     }
 
     if (SafariZoneTakeStep() == TRUE)
@@ -1265,7 +1267,8 @@ static const u8 *GetCoordEventScriptAtPosition(struct MapHeader *mapHeader, u16 
 
     for (i = 0; i < coordEventCount; i++)
     {
-        if ((u16)coordEvents[i].x == x && (u16)coordEvents[i].y == y)
+        if ((u16)coordEvents[i].x == x && (u16)coordEvents[i].y == y
+         && !PW_KalosHyperSkipsTrigger(coordEvents[i].trigger))   // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
         {
             if (coordEvents[i].elevation == elevation || coordEvents[i].elevation == ELEVATION_TRANSITION)
             {
