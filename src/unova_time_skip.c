@@ -20,6 +20,7 @@
 #define UNOVA_SKIP_LEAGUES 3
 
 extern const u8 PW_Unova2_EventScript_BiancaCall[];
+extern const u8 PW_Unova2_EventScript_HughMeets[];
 bool32 BwScript_IsB2(void);
 
 // Black 2's work values (VAR_UNOVA2_START + n - 0x4000)
@@ -130,11 +131,18 @@ void UnovaTimeSkip_Begin(void)
 // Bianca's call, the first time the player is out in Virbank after the boat
 const u8 *UnovaTimeSkip_FrameScript(void)
 {
-    if (!UnovaTimeSkip_IsActive() || FlagGet(FLAG_PW_UNOVA2_BIANCA_CALL))
+    if (!UnovaTimeSkip_IsActive())
         return NULL;
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNOVA2_VIRBANK_CITY)
+    if (!FlagGet(FLAG_PW_UNOVA2_BIANCA_CALL)
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNOVA2_VIRBANK_CITY)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNOVA2_VIRBANK_CITY))
         return PW_Unova2_EventScript_BiancaCall;
+    // into Aspertia from Route 19: Hugh meets the visitor at the town's entrance (Black 2's own meeting is
+    // at the player's front door, zone 427 script 18, for a player who lives here)
+    if (B2_WORK(B2_ASPERTIA_STORY) == 0
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNOVA2_ASPERTIA_CITY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNOVA2_ASPERTIA_CITY))
+        return PW_Unova2_EventScript_HughMeets;
     return NULL;
 }
 

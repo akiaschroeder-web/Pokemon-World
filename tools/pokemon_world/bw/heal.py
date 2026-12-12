@@ -128,7 +128,7 @@ def write_time_skip():
         f.write('};\n')
     # the road from Virbank to Aspertia: its story waits until Black 2's opening in Aspertia is done
     road = sorted(json.load(open('data/maps/%s/map.json' % d))['id'] for d in os.listdir('data/maps')
-                  if re.match(r'Unova2_(VirbankCity|VirbankComplex|VirbankGate|Route20|FloccesyTown|FloccesyRanch|Route19)(_|$)', d))
+                  if re.match(r'Unova2_(VirbankCity|VirbankComplex|VirbankGate|Route20|FloccesyTown|FloccesyRanch|Route19|AspertiaGate)(_|$)', d))
     with open('src/data/unova_time_skip.h', 'a') as f:
         f.write('\n// The road from Virbank to Aspertia (the ship\'s arrival to Black 2\'s opening)\n')
         f.write('static const u16 sUnova2OpeningRoad[] =\n{\n')

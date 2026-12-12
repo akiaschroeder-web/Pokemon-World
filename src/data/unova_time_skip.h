@@ -457,6 +457,7 @@ static const struct UnovaTimeSkipMap { u16 black, b2; u8 heal; } sUnovaTimeSkipM
 // The road from Virbank to Aspertia (the ship's arrival to Black 2's opening)
 static const u16 sUnova2OpeningRoad[] =
 {
+    MAP_UNOVA2_ASPERTIA_GATE_Z438,
     MAP_UNOVA2_FLOCCESY_RANCH,
     MAP_UNOVA2_FLOCCESY_RANCH_Z445,
     MAP_UNOVA2_FLOCCESY_TOWN,

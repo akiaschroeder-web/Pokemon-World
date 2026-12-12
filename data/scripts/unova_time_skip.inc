@@ -84,3 +84,51 @@ PW_Unova2_Text_SailToOneIsland:
 PW_Unova2_Text_AllAboardOneIsland:
 	.string "All right! All aboard for\n"
 	.string "ONE ISLAND!$"
+
+@ Into Aspertia from Route 19 before Black 2's opening: Hugh (Aspertia's object 1) meets the visitor at
+@ the gate, then Black 2's own search for Bianca goes on (its zone 427 script 18 leaves work 0x40A1 at 1
+@ and its flags 744 and 745 set)
+PW_Unova2_EventScript_HughMeets::
+	lockall
+	removeobject 1
+	setobjectxyperm 1, 21, 11
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_UP
+	addobject 1
+	applymovement 1, PW_Unova2_Movement_HughWalksUp
+	waitmovement 0
+	playse SE_PIN
+	applymovement 1, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Unova2_Text_HughMeets, MSGBOX_DEFAULT
+	closemessage
+	applymovement 1, PW_Unova2_Movement_HughRunsOff
+	waitmovement 0
+	removeobject 1
+	setvar VAR_UNOVA2_START + 0xA1, 1
+	setflag FLAG_UNOVA2_START + 744
+	setflag FLAG_UNOVA2_START + 745
+	releaseall
+	end
+
+PW_Unova2_Movement_HughWalksUp:
+	walk_up
+	walk_up
+	step_end
+
+PW_Unova2_Movement_HughRunsOff:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+PW_Unova2_Text_HughMeets:
+	.string "Hey! You there!\n"
+	.string "You just came in from ROUTE 19, right?\p"
+	.string "Are you the Trainer BIANCA called?\n"
+	.string "She said someone strong was coming!\p"
+	.string "I'm HUGH. I live here in ASPERTIA.\p"
+	.string "BIANCA's somewhere in town, giving\n"
+	.string "Pokémon to new Trainers. And I'm\l"
+	.string "getting one too!\p"
+	.string "C'mon, let's find her!$"
