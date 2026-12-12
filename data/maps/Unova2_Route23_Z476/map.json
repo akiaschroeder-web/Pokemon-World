@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE23_Z476",
   "name": "Unova2_Route23_Z476",
   "layout": "LAYOUT_UNOVA2_ROUTE23_Z476",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_R_23",
   "region_map_section": "MAPSEC_UNOVA2_ROUTE_23",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

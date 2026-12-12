@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_OPELUCID_CITY_Z121",
   "name": "Unova2_OpelucidCity_Z121",
   "layout": "LAYOUT_UNOVA2_OPELUCID_CITY_Z121",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_DRAGON_GYM_01",
   "region_map_section": "MAPSEC_UNOVA_OPELUCID_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

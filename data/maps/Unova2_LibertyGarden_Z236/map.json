@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_LIBERTY_GARDEN_Z236",
   "name": "Unova2_LibertyGarden_Z236",
   "layout": "LAYOUT_UNOVA2_LIBERTY_GARDEN_Z236",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_03",
   "region_map_section": "MAPSEC_UNOVA_LIBERTY_GARDEN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

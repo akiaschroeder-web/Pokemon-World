@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_NACRENE_CITY",
   "name": "Unova2_NacreneCity",
   "layout": "LAYOUT_UNOVA2_NACRENE_CITY",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_C_02",
   "region_map_section": "MAPSEC_UNOVA_NACRENE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -299,6 +299,16 @@
     }
   ],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 1,
+      "y": 25,
+      "elevation": 0,
+      "item": "ITEM_PP_UP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+1)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 59,

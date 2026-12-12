@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_UNDELLA_TOWN_Z316",
   "name": "Unova2_UndellaTown_Z316",
   "layout": "LAYOUT_UNOVA2_UNDELLA_TOWN_Z316",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_GATE",
   "region_map_section": "MAPSEC_UNOVA_UNDELLA_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -106,5 +106,26 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 56,
+      "y": 12,
+      "elevation": 0,
+      "item": "ITEM_PASS_ORB",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+15)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 44,
+      "y": 12,
+      "elevation": 0,
+      "item": "ITEM_PASS_ORB",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+25)",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
 }

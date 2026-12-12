@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_WHITE_TREEHOLLOW_Z478",
   "name": "Unova2_WhiteTreehollow_Z478",
   "layout": "LAYOUT_UNOVA2_WHITE_TREEHOLLOW_Z478",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_MUGEN_lobby_W",
   "region_map_section": "MAPSEC_UNOVA2_WHITE_TREEHOLLOW",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

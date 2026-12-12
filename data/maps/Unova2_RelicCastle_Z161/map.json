@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_RELIC_CASTLE_Z161",
   "name": "Unova2_RelicCastle_Z161",
   "layout": "LAYOUT_UNOVA2_RELIC_CASTLE_Z161",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_04",
   "region_map_section": "MAPSEC_UNOVA_RELIC_CASTLE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -72,6 +72,16 @@
   ],
   "coord_events": [],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 10,
+      "elevation": 0,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+57)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 17,

@@ -1774,6 +1774,9 @@
 // field in the map events, so their ids start at UNOVA_HIDDEN_ITEM_ID_BASE instead (HIDDEN_ITEM_FLAG()).
 #define UNOVA_HIDDEN_ITEM_ID_BASE               0x1E00
 #define UNOVA_HIDDEN_ITEM_FLAG_BASE             900
+// later Unova's (Black 2's): its hidden item flags 2820-3075, ids from UNOVA2_HIDDEN_ITEM_ID_BASE
+#define UNOVA2_HIDDEN_ITEM_ID_BASE              0x1B00
+#define UNOVA2_HIDDEN_ITEM_FLAG_BASE            2820
 // Pokémon World's own hidden items (tools/pokemon_world/pw_items.py: Bottle Caps, Nectars, Memories) take ids from
 // PW_HIDDEN_ITEM_ID_BASE; their flags are FLAG_ALOLA_START + 0x20 on (saved with the Alola flags, up to 0x7F)
 #define PW_HIDDEN_ITEM_ID_BASE                  0x1D00
@@ -1957,7 +1960,7 @@
 #define FLAG_KALOS_VIS_HS_LEAGUE_RING           (FLAG_KALOS_VIS_START + 0x26) // the ring home in the Hall of Fame (added by the script)
 #define FLAG_KALOS_VIS_HS_LEGEND                (FLAG_KALOS_VIS_START + 0x28) // + legend (0-5): until met (Hoopa: after the League)
 #define PW_HIDDEN_ITEM_ID_BASE_2                0x1C00
-#define HIDDEN_ITEM_FLAG(id)                    ((id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
+#define HIDDEN_ITEM_FLAG(id)                    ((id) >= UNOVA2_HIDDEN_ITEM_ID_BASE && (id) < PW_HIDDEN_ITEM_ID_BASE_2 ? FLAG_UNOVA2_START + UNOVA2_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA2_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
 #define FLAG_UNOVA_TRAINERS_START               (FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)
 #define UNOVA_TRAINER_FLAGS_COUNT               0x300
 #define FLAG_UNOVA_END                          (FLAG_UNOVA_TRAINERS_START + UNOVA_TRAINER_FLAGS_COUNT - 1)

@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE17_2",
   "name": "Unova2_Route17_2",
   "layout": "LAYOUT_UNOVA2_ROUTE17_2",
-  "music": "MUS_ROUTE101",
+  "music": "MUS_BW_R_D_SP",
   "region_map_section": "MAPSEC_UNOVA_ROUTE_17",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -95,6 +95,26 @@
   ],
   "coord_events": [],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 8,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_BLUE_SHARD",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+205)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "item": "ITEM_SHOAL_SHELL",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+207)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 26,

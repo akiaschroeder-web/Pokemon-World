@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_MARVELOUS_BRIDGE_Z263",
   "name": "Unova2_MarvelousBridge_Z263",
   "layout": "LAYOUT_UNOVA2_MARVELOUS_BRIDGE_Z263",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_H_05",
   "region_map_section": "MAPSEC_UNOVA_MARVELOUS_BRIDGE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

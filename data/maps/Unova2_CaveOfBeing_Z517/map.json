@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_CAVE_OF_BEING_Z517",
   "name": "Unova2_CaveOfBeing_Z517",
   "layout": "LAYOUT_UNOVA2_CAVE_OF_BEING_Z517",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_D_UMA",
   "region_map_section": "MAPSEC_UNOVA2_CAVE_OF_BEING",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

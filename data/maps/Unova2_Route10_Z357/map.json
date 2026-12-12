@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE10_Z357",
   "name": "Unova2_Route10_Z357",
   "layout": "LAYOUT_UNOVA2_ROUTE10_Z357",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_D_CHAMPROAD",
   "region_map_section": "MAPSEC_UNOVA_ROUTE_10",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

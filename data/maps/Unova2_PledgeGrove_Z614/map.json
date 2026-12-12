@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_PLEDGE_GROVE_Z614",
   "name": "Unova2_PledgeGrove_Z614",
   "layout": "LAYOUT_UNOVA2_PLEDGE_GROVE_Z614",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_01",
   "region_map_section": "MAPSEC_UNOVA2_PLEDGE_GROVE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

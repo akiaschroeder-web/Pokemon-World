@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_OPELUCID_GATE_Z133",
   "name": "Unova2_OpelucidGate_Z133",
   "layout": "LAYOUT_UNOVA2_OPELUCID_GATE_Z133",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_GATE",
   "region_map_section": "MAPSEC_UNOVA_OPELUCID_GATE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

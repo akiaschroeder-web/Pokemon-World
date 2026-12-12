@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROYAL_UNOVA_Z52",
   "name": "Unova2_RoyalUnova_Z52",
   "layout": "LAYOUT_UNOVA2_ROYAL_UNOVA_Z52",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_PLEASURE_BOAT",
   "region_map_section": "MAPSEC_UNOVA_ROYAL_UNOVA",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

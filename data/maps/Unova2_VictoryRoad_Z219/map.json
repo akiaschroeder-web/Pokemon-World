@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_VICTORY_ROAD_Z219",
   "name": "Unova2_VictoryRoad_Z219",
   "layout": "LAYOUT_UNOVA2_VICTORY_ROAD_Z219",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_D_CHAMPROAD",
   "region_map_section": "MAPSEC_UNOVA_VICTORY_ROAD",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

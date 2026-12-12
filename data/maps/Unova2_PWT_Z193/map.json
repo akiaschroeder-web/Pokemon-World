@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_PWT_Z193",
   "name": "Unova2_PWT_Z193",
   "layout": "LAYOUT_UNOVA2_PWT_Z193",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_WBT_GROUND",
   "region_map_section": "MAPSEC_UNOVA2_PWT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

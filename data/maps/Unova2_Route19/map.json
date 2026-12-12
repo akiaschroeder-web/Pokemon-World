@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE19",
   "name": "Unova2_Route19",
   "layout": "LAYOUT_UNOVA2_ROUTE19",
-  "music": "MUS_ROUTE101",
+  "music": "MUS_B2_SW_R_19_SP",
   "region_map_section": "MAPSEC_UNOVA2_ROUTE_19",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -452,6 +452,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_Route19_EventScript_Sign17"
+    },
+    {
+      "type": "hidden_item",
+      "x": 61,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_EXPERT_BELT",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+192)",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

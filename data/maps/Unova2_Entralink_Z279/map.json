@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ENTRALINK_Z279",
   "name": "Unova2_Entralink_Z279",
   "layout": "LAYOUT_UNOVA2_ENTRALINK_Z279",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_PALACE",
   "region_map_section": "MAPSEC_UNOVA_ENTRALINK",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

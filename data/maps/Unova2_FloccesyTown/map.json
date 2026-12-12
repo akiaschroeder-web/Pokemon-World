@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_FLOCCESY_TOWN",
   "name": "Unova2_FloccesyTown",
   "layout": "LAYOUT_UNOVA2_FLOCCESY_TOWN",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_T_06",
   "region_map_section": "MAPSEC_UNOVA2_FLOCCESY_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -522,6 +522,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_FloccesyTown_EventScript_Sign17"
+    },
+    {
+      "type": "hidden_item",
+      "x": 31,
+      "y": 15,
+      "elevation": 0,
+      "item": "ITEM_POTION",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+212)",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

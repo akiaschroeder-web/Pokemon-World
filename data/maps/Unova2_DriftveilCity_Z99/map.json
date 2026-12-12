@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_DRIFTVEIL_CITY_Z99",
   "name": "Unova2_DriftveilCity_Z99",
   "layout": "LAYOUT_UNOVA2_DRIFTVEIL_CITY_Z99",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_POKECEN",
   "region_map_section": "MAPSEC_UNOVA_DRIFTVEIL_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

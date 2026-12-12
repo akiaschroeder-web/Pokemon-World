@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_FLOCCESY_RANCH_Z445",
   "name": "Unova2_FloccesyRanch_Z445",
   "layout": "LAYOUT_UNOVA2_FLOCCESY_RANCH_Z445",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_D_22",
   "region_map_section": "MAPSEC_UNOVA2_FLOCCESY_RANCH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ASPERTIA_CITY_Z432",
   "name": "Unova2_AspertiaCity_Z432",
   "layout": "LAYOUT_UNOVA2_ASPERTIA_CITY_Z432",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_C_12",
   "region_map_section": "MAPSEC_UNOVA2_ASPERTIA_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

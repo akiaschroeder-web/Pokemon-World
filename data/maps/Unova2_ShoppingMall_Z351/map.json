@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_SHOPPING_MALL_Z351",
   "name": "Unova2_ShoppingMall_Z351",
   "layout": "LAYOUT_UNOVA2_SHOPPING_MALL_Z351",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_FS",
   "region_map_section": "MAPSEC_UNOVA_SHOPPING_MALL",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

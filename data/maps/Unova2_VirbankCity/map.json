@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_VIRBANK_CITY",
   "name": "Unova2_VirbankCity",
   "layout": "LAYOUT_UNOVA2_VIRBANK_CITY",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_C_13",
   "region_map_section": "MAPSEC_UNOVA2_VIRBANK_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -649,6 +649,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_VirbankCity_EventScript_Sign17"
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 24,
+      "elevation": 0,
+      "item": "ITEM_ANTIDOTE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+40)",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

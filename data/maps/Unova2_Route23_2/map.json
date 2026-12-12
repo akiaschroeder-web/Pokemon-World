@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE23_2",
   "name": "Unova2_Route23_2",
   "layout": "LAYOUT_UNOVA2_ROUTE23_2",
-  "music": "MUS_ROUTE101",
+  "music": "MUS_B2_SW_R_23",
   "region_map_section": "MAPSEC_UNOVA2_ROUTE_23",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -297,6 +297,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_Route23_2_EventScript_Sign24"
+    },
+    {
+      "type": "hidden_item",
+      "x": 24,
+      "y": 20,
+      "elevation": 0,
+      "item": "ITEM_STAR_PIECE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+197)",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

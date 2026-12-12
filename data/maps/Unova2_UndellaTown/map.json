@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_UNDELLA_TOWN",
   "name": "Unova2_UndellaTown",
   "layout": "LAYOUT_UNOVA2_UNDELLA_TOWN",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_T_05_SP",
   "region_map_section": "MAPSEC_UNOVA_UNDELLA_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -509,6 +509,46 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_UndellaTown_EventScript_Sign10"
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 2,
+      "elevation": 0,
+      "item": "ITEM_SHINY_STONE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+201)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+202)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 49,
+      "y": 17,
+      "elevation": 0,
+      "item": "ITEM_PEARL",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+203)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 29,
+      "elevation": 0,
+      "item": "ITEM_PEARL",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+204)",
+      "quantity": 1,
+      "underfoot": false
     },
     {
       "type": "sign",

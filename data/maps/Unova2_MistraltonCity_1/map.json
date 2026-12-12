@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_MISTRALTON_CITY_1",
   "name": "Unova2_MistraltonCity_1",
   "layout": "LAYOUT_UNOVA2_MISTRALTON_CITY_1",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_C_06",
   "region_map_section": "MAPSEC_UNOVA_MISTRALTON_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -357,6 +357,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_MistraltonCity_1_EventScript_Sign14"
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 29,
+      "elevation": 0,
+      "item": "ITEM_FLYING_GEM",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+6)",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

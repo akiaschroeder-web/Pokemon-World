@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_PINWHEEL_FOREST_1",
   "name": "Unova2_PinwheelForest_1",
   "layout": "LAYOUT_UNOVA2_PINWHEEL_FOREST_1",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_R_B_SP",
   "region_map_section": "MAPSEC_UNOVA_PINWHEEL_FOREST",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -188,6 +188,36 @@
   ],
   "coord_events": [],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 21,
+      "y": 59,
+      "elevation": 0,
+      "item": "ITEM_MAX_ELIXIR",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+43)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 27,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_ULTRA_BALL",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+44)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 28,
+      "y": 39,
+      "elevation": 0,
+      "item": "ITEM_FIGHTING_GEM",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+45)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 12,

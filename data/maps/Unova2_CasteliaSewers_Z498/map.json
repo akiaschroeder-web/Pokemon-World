@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_CASTELIA_SEWERS_Z498",
   "name": "Unova2_CasteliaSewers_Z498",
   "layout": "LAYOUT_UNOVA2_CASTELIA_SEWERS_Z498",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_D_GESUI",
   "region_map_section": "MAPSEC_UNOVA2_CASTELIA_SEWERS",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

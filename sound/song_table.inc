@@ -668,6 +668,7 @@ gSongTable::
 	.include "sound/song_table_bw.inc"
 	.include "sound/song_table_swsh.inc"
 	.include "sound/song_table_streamed.inc"
+	.include "sound/song_table_b2.inc"   @ Pokémon World: Black 2's own songs, after the recorded music
 
 	.align 2
 dummy_song_header:

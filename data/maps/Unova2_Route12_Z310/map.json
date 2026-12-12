@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE12_Z310",
   "name": "Unova2_Route12_Z310",
   "layout": "LAYOUT_UNOVA2_ROUTE12_Z310",
-  "music": "MUS_ROUTE101",
+  "music": "MUS_BW_GATE",
   "region_map_section": "MAPSEC_UNOVA_ROUTE_12",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -44,5 +44,16 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 16,
+      "y": 14,
+      "elevation": 0,
+      "item": "ITEM_PASS_ORB",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+34)",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
 }

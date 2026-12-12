@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z208",
   "name": "Unova2_DragonspiralTower_Z208",
   "layout": "LAYOUT_UNOVA2_DRAGONSPIRAL_TOWER_Z208",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_05",
   "region_map_section": "MAPSEC_UNOVA_DRAGONSPIRAL_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -65,6 +65,16 @@
   ],
   "coord_events": [],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 2,
+      "elevation": 0,
+      "item": "ITEM_RED_SHARD",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+71)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 5,

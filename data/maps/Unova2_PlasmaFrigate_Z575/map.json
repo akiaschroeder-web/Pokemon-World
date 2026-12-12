@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_PLASMA_FRIGATE_Z575",
   "name": "Unova2_PlasmaFrigate_Z575",
   "layout": "LAYOUT_UNOVA2_PLASMA_FRIGATE_Z575",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_D_27_F_AJITO",
   "region_map_section": "MAPSEC_UNOVA2_PLASMA_FRIGATE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

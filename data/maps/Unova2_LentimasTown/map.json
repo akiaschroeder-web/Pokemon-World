@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_LENTIMAS_TOWN",
   "name": "Unova2_LentimasTown",
   "layout": "LAYOUT_UNOVA2_LENTIMAS_TOWN",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_T_07",
   "region_map_section": "MAPSEC_UNOVA2_LENTIMAS_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

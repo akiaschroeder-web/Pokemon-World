@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ANVILLE_TOWN_Z418",
   "name": "Unova2_AnvilleTown_Z418",
   "layout": "LAYOUT_UNOVA2_ANVILLE_TOWN_Z418",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_T_03",
   "region_map_section": "MAPSEC_UNOVA_ANVILLE_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

@@ -1303,6 +1303,7 @@ bool32 MapHasNoEncounterData(void)
 #include "constants/field_effects.h"
 #include "pokemon_world.h"
 #include "data/bw_wild.h"
+#include "data/b2_wild.h"   // later Unova's (Black 2's), same format
 
 extern const u8 EventScript_BwPhenomenonItem[];
 
@@ -1372,6 +1373,9 @@ static const struct BwWildTable *BwWildCurrentTable(void)
     for (i = 0; i < ARRAY_COUNT(sBwWildTables); i++)
         if (sBwWildTables[i].map == map && (sBwWildTables[i].season == 0xFF || sBwWildTables[i].season == season))
             return &sBwWildTables[i];
+    for (i = 0; i < ARRAY_COUNT(sB2WildTables); i++)
+        if (sB2WildTables[i].map == map && (sB2WildTables[i].season == 0xFF || sB2WildTables[i].season == season))
+            return &sB2WildTables[i];
     return NULL;
 }
 

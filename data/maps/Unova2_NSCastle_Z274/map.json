@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_NSCASTLE_Z274",
   "name": "Unova2_NSCastle_Z274",
   "layout": "LAYOUT_UNOVA2_NSCASTLE_Z274",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_D_N_ROOM",
   "region_map_section": "MAPSEC_UNOVA_N_S_CASTLE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

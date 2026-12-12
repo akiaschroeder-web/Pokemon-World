@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_TWIST_MOUNTAIN",
   "name": "Unova2_TwistMountain",
   "layout": "LAYOUT_UNOVA2_TWIST_MOUNTAIN",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_R_D_SP",
   "region_map_section": "MAPSEC_UNOVA_TWIST_MOUNTAIN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

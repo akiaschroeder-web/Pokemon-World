@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE21",
   "name": "Unova2_Route21",
   "layout": "LAYOUT_UNOVA2_ROUTE21",
-  "music": "MUS_ROUTE101",
+  "music": "MUS_B2_SW_R_22_SP",
   "region_map_section": "MAPSEC_UNOVA2_ROUTE_21",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

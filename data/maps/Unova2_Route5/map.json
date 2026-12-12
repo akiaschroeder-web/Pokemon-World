@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE5",
   "name": "Unova2_Route5",
   "layout": "LAYOUT_UNOVA2_ROUTE5",
-  "music": "MUS_ROUTE101",
+  "music": "MUS_BW_R_C_SP",
   "region_map_section": "MAPSEC_UNOVA_ROUTE_5",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -612,6 +612,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_Route5_EventScript_Sign16"
+    },
+    {
+      "type": "hidden_item",
+      "x": 36,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_HYPER_POTION",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+147)",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_CASTELIA_CITY_Z488",
   "name": "Unova2_CasteliaCity_Z488",
   "layout": "LAYOUT_UNOVA2_CASTELIA_CITY_Z488",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_INSECT_GYM_01",
   "region_map_section": "MAPSEC_UNOVA_CASTELIA_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

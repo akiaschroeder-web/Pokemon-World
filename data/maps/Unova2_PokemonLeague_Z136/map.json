@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_POKEMON_LEAGUE_Z136",
   "name": "Unova2_PokemonLeague_Z136",
   "layout": "LAYOUT_UNOVA2_POKEMON_LEAGUE_Z136",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_POKEMON_LEAGUE",
   "region_map_section": "MAPSEC_UNOVA_POKEMON_LEAGUE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

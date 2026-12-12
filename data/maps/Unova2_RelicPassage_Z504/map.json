@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_RELIC_PASSAGE_Z504",
   "name": "Unova2_RelicPassage_Z504",
   "layout": "LAYOUT_UNOVA2_RELIC_PASSAGE_Z504",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_02",
   "region_map_section": "MAPSEC_UNOVA2_RELIC_PASSAGE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -177,6 +177,66 @@
   ],
   "coord_events": [],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 39,
+      "y": 25,
+      "elevation": 0,
+      "item": "ITEM_MAX_REPEL",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+111)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 25,
+      "elevation": 0,
+      "item": "ITEM_BLUE_SHARD",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+112)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 58,
+      "y": 24,
+      "elevation": 0,
+      "item": "ITEM_GREEN_SHARD",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+113)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 82,
+      "y": 12,
+      "elevation": 0,
+      "item": "ITEM_RED_SHARD",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+114)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 70,
+      "y": 47,
+      "elevation": 0,
+      "item": "ITEM_YELLOW_SHARD",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+115)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 90,
+      "y": 40,
+      "elevation": 0,
+      "item": "ITEM_ROCK_GEM",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+116)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 72,

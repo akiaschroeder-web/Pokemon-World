@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_DRIFTVEIL_CITY_Z549",
   "name": "Unova2_DriftveilCity_Z549",
   "layout": "LAYOUT_UNOVA2_DRIFTVEIL_CITY_Z549",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_C_5_NEW",
   "region_map_section": "MAPSEC_UNOVA_DRIFTVEIL_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

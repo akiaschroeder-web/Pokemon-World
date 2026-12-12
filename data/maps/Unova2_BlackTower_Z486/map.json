@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_BLACK_TOWER_Z486",
   "name": "Unova2_BlackTower_Z486",
   "layout": "LAYOUT_UNOVA2_BLACK_TOWER_Z486",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_MUGEN_D_B",
   "region_map_section": "MAPSEC_UNOVA2_BLACK_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

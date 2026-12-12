@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_SEASIDE_CAVE_Z515",
   "name": "Unova2_SeasideCave_Z515",
   "layout": "LAYOUT_UNOVA2_SEASIDE_CAVE_Z515",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_02",
   "region_map_section": "MAPSEC_UNOVA2_SEASIDE_CAVE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -233,6 +233,26 @@
     }
   ],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 3,
+      "elevation": 0,
+      "item": "ITEM_CALCIUM",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+123)",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 30,
+      "elevation": 0,
+      "item": "ITEM_BLUE_SHARD",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+124)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 14,

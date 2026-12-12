@@ -76,6 +76,7 @@ static const struct Fanfare sFanfaresHGSS[ARRAY_COUNT(sFanfares)] = {
 
 // Pokémon World: Pokémon Black's in Unova (lengths from bw/music.py)
 #include "data/bw_fanfares.h"
+#include "data/b2_fanfares.h"   // Black 2's own (later Unova)
 
 // Pokémon World: a BW script's MEPlay: any of Black's fanfares (sFanfaresBWAll, bw/music.py), played
 // like ours: the map's song pauses under it and carries on afterwards (Task_Fanfare)
@@ -84,12 +85,13 @@ bool32 PlayBwFanfare(u16 songNum)
     u32 i;
     if (songNum == MUS_NONE)
         return FALSE;
-    for (i = 0; i < ARRAY_COUNT(sFanfaresBWAll); i++)
+    for (i = 0; i < ARRAY_COUNT(sFanfaresBWAll) + ARRAY_COUNT(sFanfaresB2All); i++)
     {
-        if (sFanfaresBWAll[i].songNum == songNum)
+        const struct Fanfare *f = i < ARRAY_COUNT(sFanfaresBWAll) ? &sFanfaresBWAll[i] : &sFanfaresB2All[i - ARRAY_COUNT(sFanfaresBWAll)];
+        if (f->songNum == songNum)
         {
             m4aMPlayStop(&gMPlayInfo_BGM);
-            sFanfareCounter = sFanfaresBWAll[i].duration;
+            sFanfareCounter = f->duration;
             m4aSongNumStart(songNum);
             CreateFanfareTask();
             return TRUE;

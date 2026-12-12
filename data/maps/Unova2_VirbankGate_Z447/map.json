@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_VIRBANK_GATE_Z447",
   "name": "Unova2_VirbankGate_Z447",
   "layout": "LAYOUT_UNOVA2_VIRBANK_GATE_Z447",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_GATE",
   "region_map_section": "MAPSEC_UNOVA2_VIRBANK_GATE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

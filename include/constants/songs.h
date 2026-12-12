@@ -614,5 +614,7 @@
 #include "constants/songs_swsh.h"
 // Pokémon World: then recorded music (silent songs the web page plays recordings for; stand-ins on the GBA)
 #include "constants/songs_streamed.h"
+// Pokémon World: then Pokémon Black 2's own (later Unova), after the recorded music
+#include "constants/songs_b2.h"
 
 #endif  // GUARD_CONSTANTS_SONGS_H

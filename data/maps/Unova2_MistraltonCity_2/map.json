@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_MISTRALTON_CITY_2",
   "name": "Unova2_MistraltonCity_2",
   "layout": "LAYOUT_UNOVA2_MISTRALTON_CITY_2",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_C_06",
   "region_map_section": "MAPSEC_UNOVA_MISTRALTON_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

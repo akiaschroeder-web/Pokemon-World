@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_VIRBANK_CITY_Z450",
   "name": "Unova2_VirbankCity_Z450",
   "layout": "LAYOUT_UNOVA2_VIRBANK_CITY_Z450",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_C_13",
   "region_map_section": "MAPSEC_UNOVA2_VIRBANK_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

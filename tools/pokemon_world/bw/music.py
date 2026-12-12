@@ -20,12 +20,24 @@ ticks at 48 per beat; tempo in BPM; volume, expression and velocity are decibel 
 import math
 import os
 import random
+import re
 import struct
 
 import ndspy.soundArchive
 import ndspy.soundBank
 import ndspy.soundSequence as sq
 import ndspy.soundWave
+
+import game
+
+
+def tag():
+    """This game's song prefix: 'bw' (Black, MUS_BW_*) or 'b2' (Black 2, MUS_B2_*)."""
+    return 'b2' if game.is_b2() else 'bw'
+
+
+def sdat_name():
+    return 'swan_sound_data.sdat' if game.is_b2() else 'wb_sound_data.sdat'
 
 SAMPLE_DIR = 'sound/direct_sound_samples/bw'
 MAX_RATE = 22050         # samples above this rate are resampled down to it
@@ -507,10 +519,13 @@ class Samples:
         return self.done[key]
 
     def add(self, key, name, s, rate, loop, base):
-        os.makedirs(SAMPLE_DIR, exist_ok=True)
-        write_wav('%s/%s.wav' % (SAMPLE_DIR, name), s, rate, loop, base)
+        sdir = 'sound/direct_sound_samples/' + tag()
+        if name.startswith('bw_') and tag() != 'bw':
+            name = tag() + name[2:]
+        os.makedirs(sdir, exist_ok=True)
+        write_wav('%s/%s.wav' % (sdir, name), s, rate, loop, base)
         label = 'DirectSoundWaveData_' + name
-        self.asm.append('\t.align 2\n%s::\n\t.incbin "%s/%s.bin"\n\n' % (label, SAMPLE_DIR, name))
+        self.asm.append('\t.align 2\n%s::\n\t.incbin "%s/%s.bin"\n\n' % (label, sdir, name))
         self.done[key] = label
 
 
@@ -567,17 +582,54 @@ def voicegroup(name, bank, progs, samples):
 
 def names(rom):
     """SDAT sequence id -> name."""
-    sdat = ndspy.soundArchive.SDAT(rom.getFileByName('wb_sound_data.sdat'))
+    sdat = ndspy.soundArchive.SDAT(rom.getFileByName(sdat_name()))
     return [n for n, _ in sdat.sequences]
 
 
 def song_const(name):
-    return 'MUS_BW_' + name[len('SEQ_BGM_'):] if name.startswith('SEQ_BGM_') else 'MUS_BW_' + name[len('SEQ_'):]
+    p = 'MUS_%s_' % tag().upper()
+    return p + name[len('SEQ_BGM_'):] if name.startswith('SEQ_BGM_') else p + name[len('SEQ_'):]
 
 
-def write(rom, seq_names, first_id):
-    """Converts the named sequences (SEQ_BGM_*, SEQ_ME_*). Returns {sequence name: MUS_BW_ constant}."""
-    sdat = ndspy.soundArchive.SDAT(rom.getFileByName('wb_sound_data.sdat'))
+def _fingerprint(sdat, name):
+    """A song's sequence, its bank and every sample its bank can reach, hashed: equal = the same song."""
+    import hashlib
+    seqs = {n: s for n, s in sdat.sequences if n}
+    s = seqs.get(name)
+    if s is None or s.bankID >= len(sdat.banks) or sdat.banks[s.bankID][1] is None:
+        return None
+    raw = lambda x: bytes(x[0]) if isinstance(x, tuple) else bytes(x)
+    h = hashlib.md5(raw(s.save()))
+    b = sdat.banks[s.bankID][1]
+    h.update(raw(b.save()))
+    for wa in b.waveArchiveIDs:
+        if 0 <= wa < len(sdat.waveArchives) and sdat.waveArchives[wa][1] is not None:
+            for w in sdat.waveArchives[wa][1].waves:
+                h.update(raw(w.save()))
+    return h.hexdigest()
+
+
+def same_as_black(rom, names_, black_rom_path):
+    """Black 2: {sequence name: MUS_BW_ constant} of the songs that are exactly Black's (sequence,
+    bank and samples), so later Unova plays Black's conversion instead of a second copy."""
+    import ndspy.rom
+    b1 = ndspy.soundArchive.SDAT(ndspy.rom.NintendoDSRom.fromFile(black_rom_path).getFileByName('wb_sound_data.sdat'))
+    b2 = ndspy.soundArchive.SDAT(rom.getFileByName('swan_sound_data.sdat'))
+    have = set(re.findall(r'#define (MUS_BW_\w+)', open('include/constants/songs_bw.h', encoding='utf-8').read()))
+    out = {}
+    for n in names_:
+        c = 'MUS_BW_' + (n[len('SEQ_BGM_'):] if n.startswith('SEQ_BGM_') else n[len('SEQ_'):])
+        if c in have and _fingerprint(b1, n) is not None and _fingerprint(b1, n) == _fingerprint(b2, n):
+            out[n] = c
+    return out
+
+
+def write(rom, seq_names, first_id, reuse=None):
+    """Converts the named sequences (SEQ_BGM_*, SEQ_ME_*). Returns {sequence name: MUS_ constant}.
+    reuse (Black 2): {sequence name: MUS_BW_ constant} of songs taken as they are from Black's."""
+    reuse = reuse or {}
+    T = tag()
+    sdat = ndspy.soundArchive.SDAT(rom.getFileByName(sdat_name()))
     by_name = {n: (i, s) for i, (n, s) in enumerate(sdat.sequences) if n}
     samples = Samples(sdat)
     vg, cfg, table, consts, lengths = [], [], [], {}, {}
@@ -591,6 +643,9 @@ def write(rom, seq_names, first_id):
     while k < len(order):
         name = order[k]
         k += 1
+        if name in reuse:
+            consts[name] = reuse[name]
+            continue
         if name not in by_name or by_name[name][1] is None:
             continue
         sid, sseq = by_name[name]
@@ -620,7 +675,7 @@ def write(rom, seq_names, first_id):
             continue
         const = song_const(name)
         label = const.lower()
-        group = 'bw_' + label[len('mus_bw_'):]
+        group = T + '_' + label[len('mus_xx_'):]
         progs = [p for p, _ in sorted(prog_map.items(), key=lambda kv: kv[1])]
         vg.append('@ %s (bank %d)\n' % (name, sseq.bankID) + voicegroup(group, bank, progs, samples))
         with open('%s/%s.mid' % (MIDI_DIR, label), 'wb') as f:
@@ -636,6 +691,8 @@ def write(rom, seq_names, first_id):
             table.append('\tsong %s, %s, 0\n' % (label, 'MUSIC_PLAYER_SE2' if name.startswith('SEQ_SE_') else 'MUSIC_PLAYER_BGM'))
         consts[name] = const
         lengths[const] = frames
+    if T == 'b2':
+        return _write_b2(consts, reuse, vg, samples, cfg, table, lengths)
     with open('sound/voicegroups/bw.inc', 'w') as f:
         f.write('@ ' + GEN + '\n@ Pokémon Black\'s instruments: one voicegroup per song.\n\n' + ''.join(vg))
     with open('sound/direct_sound_data_bw.inc', 'w') as f:
@@ -671,11 +728,43 @@ def write(rom, seq_names, first_id):
     return consts
 
 
+def _write_b2(consts, reuse, vg, samples, cfg, table, lengths):
+    """Black 2's own songs (the ones not exactly Black's): MUS_B2_*, numbered after the recorded music."""
+    own = [c for n, c in consts.items() if n not in reuse]
+    with open('sound/voicegroups/b2.inc', 'w') as f:
+        f.write('@ ' + GEN + '\n@ Pokémon Black 2\'s instruments: one voicegroup per song.\n\n' + ''.join(vg))
+    with open('sound/direct_sound_data_b2.inc', 'w') as f:
+        f.write('@ ' + GEN + '\n@ Pokémon Black 2\'s samples (sound/voicegroups/b2.inc).\n\n' + ''.join(samples.asm))
+    with open('%s/midi_b2.cfg' % MIDI_DIR, 'w') as f:
+        f.write(''.join(cfg))
+    with open('sound/song_table_b2.inc', 'w') as f:
+        f.write('@ ' + GEN + '\n@ Pokémon Black 2\'s songs (ids in include/constants/songs_b2.h)\n' + ''.join(table))
+    with open('include/constants/songs_b2.h', 'w') as f:
+        f.write('// ' + GEN + '\n#ifndef GUARD_CONSTANTS_SONGS_B2_H\n#define GUARD_CONSTANTS_SONGS_B2_H\n\n'
+                '// Pokémon Black 2\'s own songs (later Unova; the ones exactly like Black\'s play MUS_BW_*),\n'
+                '// numbered after the recorded music: sound/song_table_b2.inc comes after song_table_streamed.inc.\n\n'
+                '#define B2_SONGS_START (STREAMED_SONGS_END + 1)\n')
+        for k, c in enumerate(own):
+            f.write('#define %-32s (B2_SONGS_START + %d)\n' % (c, k))
+        f.write('#define B2_SONGS_END (B2_SONGS_START + %d)\n\n' % (len(own) - 1))
+        f.write('// For the debug menu\'s sound test\n#define B2_SOUND_LIST_BGM \\\n' + ''.join('    X(%s) \\\n' % c for c in own) + '\n\n#endif\n')
+    with open('src/data/b2_fanfares.h', 'w') as f:
+        f.write('// ' + GEN + '\n// Black 2\'s own fanfares (MEPlay in later Unova): song, length in frames.\n'
+                'static const struct Fanfare sFanfaresB2All[] = {\n')
+        for seq, c in consts.items():
+            if seq.startswith('SEQ_ME_') and seq not in reuse:
+                f.write('    { %s, %d },\n' % (c, min(lengths[c], 420)))
+        f.write('    { MUS_NONE, 0 },\n};\n')
+    print('music: Black 2: %d songs (%d its own, %d exactly Black\'s), %d samples'
+          % (len(consts), len(own), len(reuse), len(samples.done)))
+    return consts
+
+
 def write_seasons(consts, seasonal):
     """src/data/bw_season_music.h: songs with spring/summer/autumn/winter versions (BW zones whose
     four BGM numbers differ). seasonal: [(spring, summer, autumn, winter) sequence names]."""
     rows = sorted({tuple(consts.get(n, 'MUS_NONE') for n in four) for four in seasonal if all(n in consts for n in four)})
-    with open('src/data/bw_season_music.h', 'w') as f:
+    with game.open_out('src/data/bw_season_music.h', 'w') as f:
         f.write('// ' + GEN + '\n// Unova songs that change with the season: spring, summer, autumn, winter.\n'
                 'static const u16 sBwSeasonMusic[][4] =\n{\n')
         for r in rows:

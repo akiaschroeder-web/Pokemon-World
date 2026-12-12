@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROCK_PEAK_CHAMBER_Z611",
   "name": "Unova2_RockPeakChamber_Z611",
   "layout": "LAYOUT_UNOVA2_ROCK_PEAK_CHAMBER_Z611",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_D_REGI",
   "region_map_section": "MAPSEC_UNOVA2_ROCK_PEAK_CHAMBER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

@@ -206,5 +206,6 @@
 .include "sound/voicegroups/hgss.inc"
 @ Pokemon World: Pokemon Black's instruments (tools/pokemon_world/bw/music.py)
 .include "sound/voicegroups/bw.inc"
+.include "sound/voicegroups/b2.inc"
 @ Pokemon World: Heart & Soul instruments for its non-HGSS songs (same generator)
 .include "sound/voicegroups/hns_other.inc"

@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_FLOCCESY_TOWN_Z442",
   "name": "Unova2_FloccesyTown_Z442",
   "layout": "LAYOUT_UNOVA2_FLOCCESY_TOWN_Z442",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_T_06",
   "region_map_section": "MAPSEC_UNOVA2_FLOCCESY_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ICIRRUS_CITY_Z115",
   "name": "Unova2_IcirrusCity_Z115",
   "layout": "LAYOUT_UNOVA2_ICIRRUS_CITY_Z115",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_POKECEN",
   "region_map_section": "MAPSEC_UNOVA_ICIRRUS_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

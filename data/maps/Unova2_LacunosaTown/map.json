@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_LACUNOSA_TOWN",
   "name": "Unova2_LacunosaTown",
   "layout": "LAYOUT_UNOVA2_LACUNOSA_TOWN",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_T_04",
   "region_map_section": "MAPSEC_UNOVA_LACUNOSA_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

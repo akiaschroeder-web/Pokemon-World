@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_DRAGONSPIRAL_TOWER",
   "name": "Unova2_DragonspiralTower",
   "layout": "LAYOUT_UNOVA2_DRAGONSPIRAL_TOWER",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_R_D_SP",
   "region_map_section": "MAPSEC_UNOVA_DRAGONSPIRAL_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

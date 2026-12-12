@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_NUVEMA_TOWN_Z392",
   "name": "Unova2_NuvemaTown_Z392",
   "layout": "LAYOUT_UNOVA2_NUVEMA_TOWN_Z392",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_T_01",
   "region_map_section": "MAPSEC_UNOVA_NUVEMA_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

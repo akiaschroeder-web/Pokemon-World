@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_LENTIMAS_TOWN_Z460",
   "name": "Unova2_LentimasTown_Z460",
   "layout": "LAYOUT_UNOVA2_LENTIMAS_TOWN_Z460",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_POKECEN",
   "region_map_section": "MAPSEC_UNOVA2_LENTIMAS_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

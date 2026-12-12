@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_NATURE_PRESERVE_Z584",
   "name": "Unova2_NaturePreserve_Z584",
   "layout": "LAYOUT_UNOVA2_NATURE_PRESERVE_Z584",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_06",
   "region_map_section": "MAPSEC_UNOVA2_NATURE_PRESERVE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

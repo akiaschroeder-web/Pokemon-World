@@ -1620,16 +1620,17 @@ static bool32 OpenShopMenu(u32 n, bool32 priced, bool32 bp)
 }
 
 #include "data/bw_songs.h"
+#include "data/b2_songs.h"   // sB2Songs: Black 2's sound id -> MUS_B2_* or Black's MUS_BW_*
 #include "data/bw_item_pockets.h"   // sBwItemPocket: BW item -> its pocket (bw/items.py)
 #include "data/bw_demos.h"   // sBwDemoFrames: cutscene id -> its length (bw/demos.py)   // sBwSongs: BW sound id -> MUS_BW_* (import_bw.py)
 
 static u16 BwSong(u16 id)
 {
     u32 i;
-    for (i = 0; i < ARRAY_COUNT(sBwSongs); i++)
+    for (i = 0; i < BW_COUNT(Songs); i++)
     {
-        if (sBwSongs[i][0] == id)
-            return sBwSongs[i][1];
+        if (BW_TAB(Songs)[i][0] == id)
+            return BW_TAB(Songs)[i][1];
     }
     return 0;
 }
@@ -5044,6 +5045,7 @@ void BwScript_OnResumeMap(void)
 
 #include "data/bw_start_flags.h"
 #include "data/bw_season_music.h"   // sBwSeasonMusic: spring, summer, autumn, winter (bw/music.py)
+#include "data/b2_season_music.h"   // sB2SeasonMusic: Black 2's
 
 // A Unova song with seasonal versions -> this month's (BW's seasons: Jan/May/Sep spring, and so on).
 u16 BwSeasonMusic(u16 song)
@@ -5053,6 +5055,11 @@ u16 BwSeasonMusic(u16 song)
     {
         if (sBwSeasonMusic[i][0] == song)
             return sBwSeasonMusic[i][(GetMonth() - MONTH_JAN) % 4];
+    }
+    for (i = 0; i < ARRAY_COUNT(sB2SeasonMusic); i++)
+    {
+        if (sB2SeasonMusic[i][0] == song)
+            return sB2SeasonMusic[i][(GetMonth() - MONTH_JAN) % 4];
     }
     return song;
 }

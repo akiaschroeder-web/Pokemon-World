@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_UNITY_TOWER_Z149",
   "name": "Unova2_UnityTower_Z149",
   "layout": "LAYOUT_UNOVA2_UNITY_TOWER_Z149",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_UNITED_NATIONS",
   "region_map_section": "MAPSEC_UNOVA_UNITY_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

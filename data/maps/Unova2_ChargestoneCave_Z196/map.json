@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_CHARGESTONE_CAVE_Z196",
   "name": "Unova2_ChargestoneCave_Z196",
   "layout": "LAYOUT_UNOVA2_CHARGESTONE_CAVE_Z196",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_D_02",
   "region_map_section": "MAPSEC_UNOVA_CHARGESTONE_CAVE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -151,6 +151,16 @@
   ],
   "coord_events": [],
   "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 42,
+      "y": 40,
+      "elevation": 0,
+      "item": "ITEM_ULTRA_BALL",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+64)",
+      "quantity": 1,
+      "underfoot": false
+    },
     {
       "type": "sign",
       "x": 28,

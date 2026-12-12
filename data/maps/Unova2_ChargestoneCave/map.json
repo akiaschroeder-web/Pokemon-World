@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_CHARGESTONE_CAVE",
   "name": "Unova2_ChargestoneCave",
   "layout": "LAYOUT_UNOVA2_CHARGESTONE_CAVE",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_R_D_SP",
   "region_map_section": "MAPSEC_UNOVA_CHARGESTONE_CAVE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_STRANGE_HOUSE_Z570",
   "name": "Unova2_StrangeHouse_Z570",
   "layout": "LAYOUT_UNOVA2_STRANGE_HOUSE_Z570",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_D_25",
   "region_map_section": "MAPSEC_UNOVA2_STRANGE_HOUSE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_ROUTE10_Z355",
   "name": "Unova2_Route10_Z355",
   "layout": "LAYOUT_UNOVA2_ROUTE10_Z355",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_BW_R_D_SP",
   "region_map_section": "MAPSEC_UNOVA_ROUTE_10",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

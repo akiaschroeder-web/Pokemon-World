@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_DRIFTVEIL_CITY_2",
   "name": "Unova2_DriftveilCity_2",
   "layout": "LAYOUT_UNOVA2_DRIFTVEIL_CITY_2",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_C_5_NEW",
   "region_map_section": "MAPSEC_UNOVA_DRIFTVEIL_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -132,6 +132,16 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_DriftveilCity_2_EventScript_Sign9"
+    },
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 20,
+      "elevation": 0,
+      "item": "ITEM_ULTRA_BALL",
+      "flag": "(FLAG_HIDDEN_ITEMS_START+UNOVA2_HIDDEN_ITEM_ID_BASE+4)",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

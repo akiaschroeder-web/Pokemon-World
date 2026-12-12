@@ -2,7 +2,7 @@
   "id": "MAP_UNOVA2_MARINE_TUBE_Z464",
   "name": "Unova2_MarineTube_Z464",
   "layout": "LAYOUT_UNOVA2_MARINE_TUBE_Z464",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_B2_SW_H_06",
   "region_map_section": "MAPSEC_UNOVA2_MARINE_TUBE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
