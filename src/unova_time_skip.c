@@ -196,6 +196,13 @@ bool32 UnovaTimeSkip_BlocksFly(void)
 }
 
 #ifdef PLATFORM_WEB
+// the test harness: the next BW scene started (talking to someone) plays Black's intro flight first
+extern bool8 gBwIntroDemoPending;
+EMSCRIPTEN_KEEPALIVE void Web_DebugIntroDemo(int on)
+{
+    gBwIntroDemoPending = on != 0;
+}
+
 // the test harness: the ship's switch to later Unova without the trip
 EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaSkip(int on)
 {

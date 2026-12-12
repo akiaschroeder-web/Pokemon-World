@@ -519,6 +519,14 @@ def write(rom):
             for magic, d in u['anims']:
                 anims.setdefault(magic, d)
             curves, nf = load_bca(anims[b'BCA0']) if b'BCA0' in anims else ({}, 0)
+            if curves and max(curves) >= len(md.nodes):
+                # the joint animation was made for another node tree than this model's: Black's
+                # intro_town03 (one node) has one for two - node 0 scaled 0.1, node 1 by 10 - so only
+                # the 0.1 would land and the town drew at a tenth, far below the people. Its joints
+                # stay as the model has them (its frame count still sets the clip's length).
+                print('demos: %d model %d (%s): its joint animation has %d nodes, the model %d - not applied'
+                      % (demo, k, md.name, max(curves) + 1, len(md.nodes)))
+                curves = {}
             vis = load_bva(anims[b'BVA0']) if b'BVA0' in anims else (0, 0, None)
             pats = load_btp(anims[b'BTP0']) if b'BTP0' in anims else {}
             srt = load_bta(anims[b'BTA0']) if b'BTA0' in anims else {}
