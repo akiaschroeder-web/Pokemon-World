@@ -31,6 +31,8 @@
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
+#include "field_effect.h"
+#include "constants/field_effects.h"
 #include "event_scripts.h"
 #include "egg_hatch.h"
 #include "field_message_box.h"

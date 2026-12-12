@@ -14,6 +14,7 @@
 #endif
 
 #ifdef BW_CMDS_HELPERS
+static EWRAM_DATA u8 sBwFlyPhase = 0;         // 0x1A1: Alder's flight, before / after he goes
 
 // Black's gimmick work, per gym (in Black one union; kept apart here). unverified: our copy is
 // not saved, Black's is (Castelia's doors are the only part no init command rebuilds from vars).
@@ -3529,10 +3530,27 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             break;
         }
         case 0x1A1: // PlayAlderFlyEffect(actor) (Black 0x021c81b4 -> 0x021c30b8, effect 17): Alder flies off; the
-        {           // effect deletes the actor (0x021c1f26: 0x0216de94 -> 0x0216cf2c). unverified: the flight itself
-            u16 a = BwFlex(Read16());   // (a 3D model, its length) - not shown here
+        {           // effect deletes the actor (0x021c1f26: 0x0216de94 -> 0x0216cf2c). Black's flight is a 3D
+                    // model; ours is the expansion's flying bird (FLDEFF_NPCFLY_OUT, as Lilycove's rival):
+                    // the bird crosses, Alder goes 15 frames in, the script waits for the bird (32 frames).
+                    // The command runs again for its second part (pc stays on it), as 0x1BB.
+            u16 a = BwFlex(Read16());
+            f->pc -= 4;
+            if (!sBwFlyPhase)
+            {
+                gFieldEffectArguments[0] = 1;
+                FieldEffectStart(FLDEFF_NPCFLY_OUT);
+                sBwFlyPhase = 1;
+                sVm.waitFrames = 15;
+                sVm.wait = BW_WAIT_FRAMES;
+                break;
+            }
+            sBwFlyPhase = 0;
+            f->pc += 4;
             SetActorVisible(a, FALSE);
             DropCompanion(a);
+            sVm.waitFrames = 20;
+            sVm.wait = BW_WAIT_FRAMES;
             break;
         }
 
