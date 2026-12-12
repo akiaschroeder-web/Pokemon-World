@@ -1,0 +1,44 @@
+{
+  "id": "MAP_UNOVA2_GIANT_CHASM",
+  "name": "Unova2_GiantChasm",
+  "layout": "LAYOUT_UNOVA2_GIANT_CHASM",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_GIANT_CHASM",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE13_1",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE22",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE23_2",
+      "offset": -32,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_GIANT_CHASM_Z231",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -1,0 +1,88 @@
+{
+  "id": "MAP_UNOVA2_HUMILAU_CITY",
+  "name": "Unova2_HumilauCity",
+  "layout": "LAYOUT_UNOVA2_HUMILAU_CITY",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_HUMILAU_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE21",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE22",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_HUMILAU_CITY_Z472",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_HUMILAU_CITY_Z473",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_HUMILAU_CITY_Z466",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_HUMILAU_CITY_Z467",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_HUMILAU_CITY_Z468",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_HUMILAU_CITY_Z469",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_HUMILAU_CITY_Z470",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_BRIDGE_GATE_Z471",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

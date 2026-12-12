@@ -26,10 +26,12 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, os.path.expanduser('~/pylib'))
 
 import import_bw as I          # noqa: E402
+import game                    # noqa: E402
 
 ROM = sys.argv[1] if len(sys.argv) > 1 else \
     '/mnt/d/Games/DS Files/roms/nds/Pokemon - Black Version (USA, Europe) (NDSi Enhanced).nds'
 VERSION_BLACK = 21
+VERSION_BLACK2 = 23
 
 
 def main():
@@ -69,13 +71,14 @@ def main():
     seen = set()
     for f in rom.narc('a/1/7/4'):
         zone, ver = struct.unpack_from('<II', f, 0)
-        if ver not in (0, VERSION_BLACK) or zone in seen:
+        if ver not in (0, VERSION_BLACK2 if game.is_b2() else VERSION_BLACK) or zone in seen:
             continue
         seen.add(zone)
         lines.append('    { %d, %d },' % (zone, f[20]))
     lines += ['};', '']
-    out = os.path.join(REPO, 'src/data/bw_camera.h')
-    open(out, 'w', encoding='utf-8').write('\n'.join(lines))
+    out = os.path.join(REPO, game.out_path('src/data/bw_camera.h'))     # Black 2: src/data/b2_camera.h
+    text = '\n'.join(lines)
+    open(out, 'w', encoding='utf-8').write(game.rename_symbols(text) if game.is_b2() else text)
     print('zone cameras %d (used %d), presets, gates %d -> %s' % (max(used) + 1, len(used), len(seen), out))
 
 

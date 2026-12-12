@@ -57,6 +57,7 @@ import param_sizes as bw_param_sizes  # noqa: E402
 import tables as bw_tables  # noqa: E402
 import movecodes as bw_movecodes  # noqa: E402
 import export3d    # noqa: E402
+import game as bw_game  # noqa: E402
 import nitro       # noqa: E402
 
 OUT = 'graphics/unova'
@@ -77,17 +78,18 @@ def s32(b, o): return struct.unpack_from('<i', b, o)[0]
 class Rom:
     def __init__(self, path):
         self.rom = ndspy.rom.NintendoDSRom.fromFile(path)
-        if bytes(self.rom.idCode[:3]) != b'IRB':
-            sys.exit('expected Pokémon Black (game code IRB*), got %s' % bytes(self.rom.idCode))
+        self.game = bw_game.setup(self.rom.idCode)     # Black or Black 2 (bw/game.py)
         self.cache = {}
 
+    # paths are Black's; bw/game.py gives Black 2's archive with the same contents
     def narc(self, path):
+        path = bw_game.path(path)
         if path not in self.cache:
             self.cache[path] = [bytes(f) for f in ndspy.narc.NARC(self.rom.getFileByName(path)).files]
         return self.cache[path]
 
     def file(self, path):
-        return bytes(self.rom.getFileByName(path))
+        return bytes(self.rom.getFileByName(bw_game.path(path)))
 
 
 def container(data):
@@ -189,6 +191,12 @@ class Zone:
         self.seasonal = 2 <= self.area < 210
         rec = rom.file('a/0/1/3')[self.area * 10:self.area * 10 + 10]
         self.exterior = rec[6] == 1
+        self.pack = None
+        if bw_game.is_b2():
+            # Black 2's area record names its building pack (+0) and whether it has seasons (+8 == 0);
+            # checked against the buildings its chunks place (all but 4 zones' are all in that pack)
+            self.seasonal = rec[8] == 0
+            self.pack = u16(rec, 0)
         m = rom.narc('a/0/0/9')[self.matrix]
         has_zones, w, h = u32(m, 0), u16(m, 4), u16(m, 6)
         cells = struct.unpack_from('<%di' % (w * h), m, 8)
@@ -206,6 +214,8 @@ class Zone:
         return u16(rom.file('a/0/1/3'), area * 10 + 2)
 
     def building_pack(self):
+        if self.pack is not None:
+            return self.pack
         area = self.area
         return area - 210 if area >= 210 else (area - 2) // 4 if area >= 2 else 0
 
@@ -546,7 +556,7 @@ def zone_warps(rom, zone):
             # and to arrive at (src/bw_rail.c puts the player on the rail); transition 'rail' marks it
             global RAIL_OF
             if RAIL_OF is None:
-                RAIL_OF = bw_rails.zone_rails(rom)
+                RAIL_OF = {} if bw_game.is_b2() else bw_rails.zone_rails(rom)   # Black 2's rails: not yet
             t = bw_rails.tile_of(RAIL_OF[zone.id], u16(r, 8), u16(r, 10), s16(r, 12)) if zone.id in RAIL_OF else None
             out.append(([t] if t else [], tz, tw, face, 'rail'))
             continue
@@ -617,10 +627,37 @@ class GameMap:
         return tx - self.rect[0] * 32, ty - self.rect[1] * 32
 
 
+MAP_PREFIX = 'Unova_'
+B2_SKIPPED = []      # Black 2: stages not converted yet (printed at the end)
+
+
+def apply_game_names():
+    """Black 2 (bw/game.py): its own output folder, map names and groups, flag and variable blocks."""
+    global OUT, FLAG_UNOVA_START, VAR_UNOVA_START, UNOVA_VARS_COUNT, PLACE_NAMES, GROUP_OUTDOORS, GROUP_INDOORS
+    global NAMES, MAP_PREFIX
+    OUT = bw_game.name('gfx')
+    FLAG_UNOVA_START = bw_game.name('flag_start')
+    VAR_UNOVA_START = bw_game.name('var_start')
+    UNOVA_VARS_COUNT = bw_game.name('vars_count')
+    PLACE_NAMES = bw_game.name('place_names')
+    GROUP_OUTDOORS = bw_game.name('group')
+    GROUP_INDOORS = bw_game.name('group_indoor')
+    MAP_PREFIX = bw_game.name('map_prefix')
+    if bw_game.is_b2():
+        NAMES = {}
+    # the modules' own output folders (graphics/unova/... -> graphics/unova2/...)
+    for mod in (bw_props, bw_demos, bw_gimmicks, bw_intro):
+        mod.OUT = bw_game.out_path(mod.OUT)
+    import battlebg
+    battlebg.OUT = bw_game.out_path(battlebg.OUT)
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     rom = Rom(sys.argv[1])
+    apply_game_names()
+    b2 = bw_game.is_b2()
     conv = Converter(rom)
     places = [text_plain(s) for s in decode_text(rom.narc('a/0/0/2')[PLACE_NAMES])]
     nz = len(rom.narc('a/0/1/2')[0]) // 0x30
@@ -678,9 +715,9 @@ def main():
             if base and len(rects) == 1:
                 name = base
             elif z.matrix == OVERWORLD:
-                name = 'Unova_%s' % place + ('_%d' % (i + 1) if len(rects) > 1 else '')
+                name = MAP_PREFIX + place + ('_%d' % (i + 1) if len(rects) > 1 else '')
             else:
-                name = 'Unova_%s_Z%d' % (place, z.id) + ('_%d' % (i + 1) if len(rects) > 1 else '')
+                name = '%s%s_Z%d' % (MAP_PREFIX, place, z.id) + ('_%d' % (i + 1) if len(rects) > 1 else '')
             while name in used_names:
                 name += 'B'
             used_names.add(name)
@@ -784,6 +821,15 @@ def main():
             if by + bh == ay and bx < ax + aw and bx + bw > ax:
                 a.connections.append({'map': b.const, 'offset': (bx - ax) * 32, 'direction': 'up'})
 
+    if b2:
+        # Black 2, first pass: its 3D maps, walkable grids and warps. People, scripts, trainers, wild
+        # Pokémon, music, cutscenes and rails come in later passes (their code tables are Black's).
+        for z in zones:
+            z.npc_uids, z.bg_count = [], 0
+        write_game_maps(rom, maps, warp_event, places)
+        print('Black 2: not converted yet: people, scripts, trainers, wild Pokémon, music, rails, cutscenes')
+        print('%d zones, %d maps' % (len(zones), len(maps)))
+        return
     # Black's own key items first (so items.h knows them), then trainers, then the people on the maps
     vmdata.load_tm_remap(rom)                         # Black's TMs by the move they teach (bw/vmdata.py)
     bw_items.write(rom, decode_text, text_plain)
@@ -859,7 +905,7 @@ def write_music(rom, zones):
     want = list(dict.fromkeys(want + [seq_names[i] for i in bw_music.FIELD_SES if i < len(seq_names) and seq_names[i]]))
     songs = bw_music.write(rom.rom, want, 0)
     bw_music.write_seasons(songs, seasonal)
-    with open('src/data/bw_songs.h', 'w') as f:    # for BW's BGMPlay commands (src/bw_script.c)
+    with bw_game.open_out('src/data/bw_songs.h', 'w') as f:    # for BW's BGMPlay commands (src/bw_script.c)
         f.write('// Generated by tools/pokemon_world/import_bw.py: BW sound id -> our song.\n'
                 'static const u16 sBwSongs[][2] =\n{\n')
         f.write(''.join('    {%d, %s},\n' % (i, songs[n]) for i, n in enumerate(seq_names) if n in songs))
@@ -1070,7 +1116,7 @@ def add_people(rom, zones, by_zone, people):
     objs |= scripts.actor_new_objs(rom)      # characters cutscenes bring in
     objs |= {row[2] for row in bw_tables.trainer_table(rom)}   # the looks 0x1F7 gives the trainer table's NPCs
     gfx = sprites.write(rom, objs)
-    with open('src/data/bw_obj_gfx.h', 'w') as f:  # for ActorNew (src/bw_script.c)
+    with bw_game.open_out('src/data/bw_obj_gfx.h', 'w') as f:  # for ActorNew (src/bw_script.c)
         f.write('// Generated by tools/pokemon_world/import_bw.py: BW objCode -> our object graphics.\n'
                 'static const u16 sBwObjGfx[][2] =\n{\n'
                 + ''.join('    {%d, %s},\n' % (o, g) for o, g in sorted(gfx.items()) if 'GFX_VAR_' not in g) + '};\n')
@@ -1310,7 +1356,7 @@ def add_people(rom, zones, by_zone, people):
     start_vars = [(a[0], a[1]) for op, a in init if op == 0x28 and 0x4000 <= a[0] < 0x8000]
     if len(start_flags) < 100:
         sys.exit('new-game script: only %d flags - not the script it should be' % len(start_flags))
-    with open('src/data/bw_start_flags.h', 'w') as f:
+    with bw_game.open_out('src/data/bw_start_flags.h', 'w') as f:
         f.write('// Generated by tools/pokemon_world/import_bw.py: what Pokémon Black\'s new-game script (global\n'
                 '// script file %d, script 1) sets - applied the first time the player enters Unova.\n' % NEW_GAME_SCRIPT_FILE)
         f.write('static const u16 sBwStartFlags[] = {%s};\n' % ', '.join(str(x) for x in start_flags))
@@ -1380,7 +1426,7 @@ def season_tiles(rom, gm, grid):
 
 def write_dir_triggers(maps):
     rows = [(gm.const,) + t for gm in maps for t in gm.dir_triggers]
-    with open('src/data/bw_dir_triggers.h', 'w') as f:
+    with bw_game.open_out('src/data/bw_dir_triggers.h', 'w') as f:
         f.write('// Generated by tools/pokemon_world/import_bw.py: Black\'s triggers of types 1-4 (up, down, left,\n'
                 '// right), which run while the player is on them moving or pressing that way (src/bw_script.c).\n')
         for s in sorted({r[6] for r in rows}):
@@ -1398,7 +1444,7 @@ def write_season_grid(season_grid):
         for s in sorted(seasons):
             maps.append((const, s, len(rows), len(seasons[s])))
             rows += seasons[s]
-    with open('src/data/bw_season_grid.h', 'w') as f:
+    with bw_game.open_out('src/data/bw_season_grid.h', 'w') as f:
         f.write('// Generated by tools/pokemon_world/import_bw.py: the map grid tiles Black\'s season swaps change\n'
                 '// (a/0/1/0 condition 0; the chunk it draws in that season brings its own grid). Spring is the\n'
                 '// maps\' own; src/bw_script.c applies the others when a map loads.\n')
@@ -1418,7 +1464,13 @@ def mapsec_for(z, places, zones_by_id):
         name = places[p.place] if p and p.place < len(places) else 'Unova'
     if '－' in name:
         name = 'Unova'
-    return 'MAPSEC_UNOVA_' + re.sub(r'[^A-Z0-9]+', '_', name.upper().replace('É', 'E')).strip('_'), name
+    sec = 'MAPSEC_UNOVA_' + re.sub(r'[^A-Z0-9]+', '_', name.upper().replace('É', 'E')).strip('_')
+    if bw_game.is_b2() and sec not in BLACK_MAPSECS:
+        sec = 'MAPSEC_UNOVA2_' + sec[len('MAPSEC_UNOVA_'):]   # a place only Black 2 has
+    return sec, name
+
+
+BLACK_MAPSECS = set()   # Black's Unova map sections (Black 2 uses them for the places both have)
 
 
 def map_scripts(gm):
@@ -1468,10 +1520,13 @@ def warp_indices(maps, warp_event):
 
 def write_game_maps(rom, maps, warp_event, places):
     zones_by_id = {gm.zone.id: gm.zone for gm in maps}
+    BLACK_MAPSECS.update(s['id'] for s in json.load(open('src/data/region_map/region_map_sections.json'))['map_sections']
+                         if s['id'].startswith('MAPSEC_UNOVA_'))
     layouts = json.load(open('data/layouts/layouts.json'))
     groups = json.load(open('data/maps/map_groups.json'))
-    layouts['layouts'] = [l for l in layouts['layouts'] if not l.get('id', '').startswith('LAYOUT_UNOVA_')]
-    for g in [g for g in groups['group_order'] if g.startswith('gMapGroup_Unova')]:
+    lay_prefix = 'LAYOUT_' + map_const(MAP_PREFIX + 'X')[4:-1]          # LAYOUT_UNOVA_ / LAYOUT_UNOVA2_
+    layouts['layouts'] = [l for l in layouts['layouts'] if not l.get('id', '').startswith(lay_prefix)]
+    for g in [g for g in groups['group_order'] if g == GROUP_OUTDOORS or re.fullmatch(GROUP_INDOORS.replace('%d', r'\d+'), g)]:
         groups['group_order'].remove(g)
         del groups[g]
     for gm in maps:
@@ -1481,7 +1536,7 @@ def write_game_maps(rom, maps, warp_event, places):
     # old maps' folders are removed so renamed ones don't linger
     for d in ('data/maps', 'data/layouts'):
         for n in os.listdir(d):
-            if n.startswith('Unova_') and n not in {gm.name for gm in maps}:
+            if n.startswith(MAP_PREFIX) and n not in {gm.name for gm in maps}:
                 import shutil
                 shutil.rmtree(os.path.join(d, n))
     mapsecs = [('MAPSEC_UNOVA_NUVEMA_TOWN', 'Nuvema Town')]   # first: regions.h's UNOVA_MAPSEC_START
@@ -1553,15 +1608,24 @@ def write_game_maps(rom, maps, warp_event, places):
         json.dump(groups, f, indent=2, ensure_ascii=False); f.write('\n')
 
     # place names, in a block at the end (regions.h: UNOVA_MAPSEC_START)
+    # Unova's block (regions.h: UNOVA_MAPSEC_START to Galar's): Black's sections, then Black 2's new places
+    # (MAPSEC_UNOVA2_*; Black 2 uses Black's own for the places both games have). Kept in place, before Galar's.
     rms = json.load(open('src/data/region_map/region_map_sections.json'))
-    rms['map_sections'] = [s for s in rms['map_sections'] if not s['id'].startswith('MAPSEC_UNOVA_')
-                           and s['id'] != 'MAPSEC_NUVEMA_TOWN']
-    for sec, name in mapsecs:
-        rms['map_sections'].append({'id': sec, 'name': name.upper().replace('É', 'é')})   # like POKéMON
+    secs = rms['map_sections']
+    own = 'MAPSEC_UNOVA2_' if bw_game.is_b2() else 'MAPSEC_UNOVA_'
+    at = next((i for i, s in enumerate(secs) if s['id'].startswith(('MAPSEC_UNOVA_', 'MAPSEC_UNOVA2_'))), len(secs))
+    if bw_game.is_b2():
+        at = max([i + 1 for i, s in enumerate(secs) if s['id'].startswith('MAPSEC_UNOVA_')] or [at])
+    kept = [s for s in secs if not s['id'].startswith(own) and s['id'] != 'MAPSEC_NUVEMA_TOWN']
+    at -= sum(1 for s in secs[:at] if s['id'].startswith(own) or s['id'] == 'MAPSEC_NUVEMA_TOWN')
+    black = {s['id'] for s in kept if s['id'].startswith('MAPSEC_UNOVA_')}
+    new = [{'id': sec, 'name': name.upper().replace('É', 'é')} for sec, name in mapsecs   # like POKéMON
+           if not (bw_game.is_b2() and sec in black)]
+    rms['map_sections'] = kept[:at] + new + kept[at:]
     with open('src/data/region_map/region_map_sections.json', 'w', encoding='utf-8') as f:
         json.dump(rms, f, indent=2, ensure_ascii=False); f.write('\n')
 
-    with open('src/data/unova_zones.h', 'w') as f:
+    with bw_game.open_out('src/data/unova_zones.h', 'w') as f:
         f.write('// Generated by tools/pokemon_world/import_bw.py: the BW zone each Unova map shows in 3D,\n'
                 '// its BW map matrix and where the map\'s top-left chunk is in that matrix.\n')
         f.write('static const struct { u16 map; u16 zone; u16 matrix; u8 chunkX; u8 chunkY; } sUnovaZones[] =\n{\n')
@@ -1574,10 +1638,18 @@ def write_game_maps(rom, maps, warp_event, places):
     es = open('data/event_scripts.s').read()
     inc = '\t.include "%s"\n' % TABLE_TRAINERS_INC
     inc += ''.join('\t.include "data/maps/%s/scripts.inc"\n' % gm.name for gm in maps)
-    marker = '@ Pokémon World: Unova (tools/pokemon_world/import_bw.py)\n'
+    if bw_game.is_b2():
+        # Black 2's maps: a block of their own after Black's
+        inc = ''.join('\t.include "data/maps/%s/scripts.inc"\n' % gm.name for gm in maps)
+        marker, endm = '@ Pokémon World: later Unova, Black 2 (tools/pokemon_world/import_bw.py)\n', '@ end of later Unova\n'
+        if marker not in es:
+            at = es.index('@ end of Unova\n') + len('@ end of Unova\n')
+            es = es[:at] + marker + endm + es[at:]
+    else:
+        marker, endm = '@ Pokémon World: Unova (tools/pokemon_world/import_bw.py)\n', '@ end of Unova\n'
     start = es.index(marker)
-    end = es.index('@ end of Unova\n', start) + len('@ end of Unova\n')
-    es = es[:start] + marker + inc + '@ end of Unova\n' + es[end:]
+    end = es.index(endm, start) + len(endm)
+    es = es[:start] + marker + inc + endm + es[end:]
     with open('data/event_scripts.s', 'w') as f:
         f.write(es)
 
@@ -1604,6 +1676,8 @@ def write_zone_events(maps):
     for z in zones:
         if z.npc_uids:
             c.append('    { %d, %d, sBwZoneNpcs_%d },\n' % (z.id, len(z.npc_uids), z.id))
+    if not any(z.npc_uids for z in zones):
+        c.append('    { 0xFFFF, 0, NULL },\n')
     c.append('};\n\n')
     rows = []
     for gm in maps:
@@ -1629,8 +1703,8 @@ def write_zone_events(maps):
                 gm.const, len(warps), len(bgs),
                 'sBwWarps_' + gm.name if any(w[0] != 0xFF for w in warps) else 'NULL',
                 'sBwBgs_' + gm.name if any(b != 0xFF for b in bgs) else 'NULL'))
-    c.append('\nstatic const struct BwMapEvents sBwMapEvents[] =\n{\n' + ''.join(rows) + '};\n')
-    with open('src/data/bw_zone_events.h', 'w', encoding='utf-8') as f:
+    c.append('\nstatic const struct BwMapEvents sBwMapEvents[] =\n{\n' + (''.join(rows) or '    { 0xFFFF },\n') + '};\n')
+    with bw_game.open_out('src/data/bw_zone_events.h', 'w', encoding='utf-8') as f:
         f.write(''.join(c))
 
 

@@ -100,19 +100,21 @@ var Module = typeof Module !== 'undefined' ? Module : {};
   function draw3D() {
     if (!Module._Web_Get3DScene || !window.PW3D) return;
     var p = Module._Web_Get3DScene() >> 2, u = HEAPU32, s = HEAP32;
-    var zone = u[p];
+    var raw = u[p], zone = raw & 0xFFFF;
+    // the zone's bit 16: Black 2's later Unova (its own files, unova2/), else Black's (src/platform/web3d.c)
+    if (PW3D.setGame && (raw || u[p + 31])) PW3D.setGame((raw || u[p + 35]) & 0x10000 ? 2 : 1);
     if (!stack3D) stack3D = document.getElementById('screen-stack');
     // a battle in Unova: Black's battle background and platforms (words 31-35: background + 1,
     // platform, flags (1 seasonal, 2 outdoor), frame, zone), behind the battle's picture (src/platform/web3d.c)
-    if (!zone && u[p + 31]) {
+    if (!raw && u[p + 31]) {
       if (ok3D === null) ok3D = PW3D.init(document.getElementById('screen3d'));
       if (!ok3D) return;
       if (!on3D) { stack3D.classList.add('three-d'); on3D = true; }
       stack3D.classList.remove('demo');
-      PW3D.drawBattle(u[p + 31] - 1, u[p + 32], u[p + 33], u[p + 34], u[p + 35], u[p + 3], u[p + 4]);
+      PW3D.drawBattle(u[p + 31] - 1, u[p + 32], u[p + 33], u[p + 34], u[p + 35] & 0xFFFF, u[p + 3], u[p + 4]);
       return;
     }
-    if (!zone) {
+    if (!raw) {
       if (on3D) { stack3D.classList.remove('three-d'); on3D = false; }
       return;
     }
@@ -257,12 +259,12 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     var r = new FileReader();
     r.onload = function () {
       var bytes = new Uint8Array(r.result);
-      // 0x25000: this game's save (0x22000-0x24000: before the Shadow/Purify Chamber/extra sectors, read as they are); 0x20000 (or a
+      // 0x26000: this game's save (0x22000-0x25000: before the Shadow/Purify Chamber/extra sectors, read as they are); 0x20000 (or a
       // shorter GBA .sav): the old layout, converted on load
       if (bytes.length < 0x20000) {
         var full = new Uint8Array(0x20000); full.fill(0xFF); full.set(bytes); bytes = full;
       }
-      localStorage.setItem(SAVE_KEY, toBase64(bytes.subarray(0, Math.min(bytes.length, 0x25000))));
+      localStorage.setItem(SAVE_KEY, toBase64(bytes.subarray(0, Math.min(bytes.length, 0x26000))));
       location.reload();
     };
     r.readAsArrayBuffer(file);

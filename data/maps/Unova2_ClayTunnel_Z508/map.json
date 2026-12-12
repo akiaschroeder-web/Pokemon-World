@@ -1,0 +1,84 @@
+{
+  "id": "MAP_UNOVA2_CLAY_TUNNEL_Z508",
+  "name": "Unova2_ClayTunnel_Z508",
+  "layout": "LAYOUT_UNOVA2_CLAY_TUNNEL_Z508",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_CLAY_TUNNEL",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 15,
+      "y": 93,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z507",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 16,
+      "y": 93,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z507",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 17,
+      "y": 93,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z507",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 28,
+      "y": 56,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z508",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 36,
+      "y": 88,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z508",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 28,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_UNDERGROUND_RUINS_Z565",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_TWIST_MOUNTAIN_Z203",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 10,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_TWIST_MOUNTAIN_Z203",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_TWIST_MOUNTAIN_Z203",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

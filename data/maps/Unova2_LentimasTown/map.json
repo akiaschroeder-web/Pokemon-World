@@ -1,0 +1,48 @@
+{
+  "id": "MAP_UNOVA2_LENTIMAS_TOWN",
+  "name": "Unova2_LentimasTown",
+  "layout": "LAYOUT_UNOVA2_LENTIMAS_TOWN",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_LENTIMAS_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_REVERSAL_MOUNTAIN",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 18,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_LENTIMAS_TOWN_Z459",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_LENTIMAS_TOWN_Z460",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_LENTIMAS_TOWN_Z608",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

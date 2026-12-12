@@ -112,6 +112,7 @@ $(WEB_SITE)/index.html: $(WEB_OBJS) platform/web/shell.html platform/web/pokewor
 	$(WEB_CC) $(WEB_LDFLAGS) --pre-js platform/web/pokeworld.js $(WEB_OBJS) -o $@
 	cp platform/web/unova3d.js $(WEB_SITE)/
 	rm -rf $(WEB_SITE)/unova && cp -r graphics/unova $(WEB_SITE)/unova
+	rm -rf $(WEB_SITE)/unova2 && if [ -d graphics/unova2 ]; then cp -r graphics/unova2 $(WEB_SITE)/unova2; fi   # Black 2's later Unova
 	rm -rf $(WEB_SITE)/music && cp -r platform/web/music $(WEB_SITE)/music
 	@echo "Web build: $(WEB_SITE)/"
 

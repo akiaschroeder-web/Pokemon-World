@@ -1,0 +1,20 @@
+{
+  "id": "MAP_UNOVA2_WHITE_TREEHOLLOW_Z478",
+  "name": "Unova2_WhiteTreehollow_Z478",
+  "layout": "LAYOUT_UNOVA2_WHITE_TREEHOLLOW_Z478",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_WHITE_TREEHOLLOW",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

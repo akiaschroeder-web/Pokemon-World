@@ -1,0 +1,48 @@
+{
+  "id": "MAP_UNOVA2_FLOCCESY_RANCH",
+  "name": "Unova2_FloccesyRanch",
+  "layout": "LAYOUT_UNOVA2_FLOCCESY_RANCH",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_FLOCCESY_RANCH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE20",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_FLOCCESY_RANCH_Z445",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_FLOCCESY_RANCH_Z445",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_FLOCCESY_RANCH_Z445",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "pw_extra_save.h"
+#include "unova2_save.h"
 #include "bw_script.h"
 #include "event_data.h"
 #include "pokemon_world.h"
@@ -175,6 +176,8 @@ u16 *GetVarPointer(u16 id)
         return &gSaveBlock3Ptr->regionVars[id - REGION_VARS_START];
     else if (id >= VAR_UNOVA_START && id <= VAR_UNOVA_END) // Pokémon World: Unova
         return &gSaveBlock1Ptr->unovaVars[id - VAR_UNOVA_START];
+    else if (id >= VAR_UNOVA2_START && id <= VAR_UNOVA2_END) // Pokémon World: later Unova
+        return GetUnova2VarPointer(id);
     else if (id < SPECIAL_VARS_START)
         return NULL;
 #if TESTING
@@ -231,6 +234,8 @@ u8 *GetFlagPointer(u16 id)
         return &gSaveBlock1Ptr->unovaFlags[(id - FLAG_UNOVA_START) / 8];
     else if (id >= FLAG_UNOVA_TRAINERS_START && id <= FLAG_UNOVA_END)
         return &gSaveBlock1Ptr->unovaTrainerFlags[(id - FLAG_UNOVA_TRAINERS_START) / 8];
+    else if (id >= FLAG_UNOVA2_START && id <= FLAG_UNOVA2_END)   // Pokémon World: later Unova (include/unova2_save.h)
+        return GetUnova2FlagPointer(id);
     else if (id >= FLAG_SINNOH_START && id < FLAG_SINNOH_START + FLAG_SINNOH_COUNT)
         return GetPwExtraFlagPointer(id);   // Pokémon World: Sinnoh's own flags (include/pw_extra_save.h)
     else if (id >= FLAG_ALOLA_START && id < FLAG_ALOLA_START + FLAG_ALOLA_COUNT)

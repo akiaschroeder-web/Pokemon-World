@@ -1,0 +1,70 @@
+{
+  "id": "MAP_UNOVA2_VICTORY_ROAD_Z592",
+  "name": "Unova2_VictoryRoad_Z592",
+  "layout": "LAYOUT_UNOVA2_VICTORY_ROAD_Z592",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_VICTORY_ROAD",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VICTORY_ROAD_Z590",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VICTORY_ROAD_Z590",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 29,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VICTORY_ROAD_Z591",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 44,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VICTORY_ROAD_Z593",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VICTORY_ROAD_Z593",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VICTORY_ROAD_Z228",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 35,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VICTORY_ROAD_Z596",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

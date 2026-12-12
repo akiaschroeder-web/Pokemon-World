@@ -24,6 +24,7 @@ import struct
 
 import ndspy.narc
 from PIL import Image
+import game
 
 OUT = 'graphics/unova/intro'
 SHAPES = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64), (1, 0): (16, 8), (1, 1): (32, 8),
@@ -292,7 +293,7 @@ def write_text(rom):
 
 
 def write(rom):
-    fs = [dec(f) for f in ndspy.narc.NARC(rom.rom.getFileByName('a/1/7/0')).files]
+    fs = [dec(f) for f in ndspy.narc.NARC(rom.rom.getFileByName(game.path('a/1/7/0'))).files]
     os.makedirs(OUT, exist_ok=True)
     j = Juniper(fs)
     S = 256

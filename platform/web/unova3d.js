@@ -20,6 +20,7 @@
   var images = {};       // url -> Promise<Image>
   var uintIndices = null;
   PW3D.base = 'unova/';
+  PW3D.game = 1;         // 1 Black's Unova (unova/), 2 Black 2's later Unova (unova2/): the game says which
   PW3D.spriteTilt = 40;  // degrees the map sprites lean back (0 = upright; 40 keeps their GBA proportions)
 
   var VS = [
@@ -107,6 +108,18 @@
     });
     return textures[k];
   }
+
+  // the game moved between Black's and Black 2's Unova: their files (and their zone, matrix and chunk
+  // numbers) are separate, so what was loaded for the other one is let go
+  PW3D.setGame = function (g) {
+    if (g === PW3D.game) return;
+    PW3D.game = g;
+    PW3D.base = g === 2 ? 'unova2/' : 'unova/';
+    zones = null; chunks = {}; scene.matrix = -1; scene.cells = null;
+    propModels = {}; propState = {}; gimSets = null; gimSet = {}; demos = {};
+    battle = { state: 'none', models: {} };
+    fetch(PW3D.base + 'zones.json').then(function (r) { return r.json(); }).then(function (z) { if (PW3D.game === g) zones = z; });
+  };
 
   PW3D.setScene = function (zid, matrix, season) {
     scene.zone = zid;

@@ -1,0 +1,41 @@
+{
+  "id": "MAP_UNOVA2_ROUTE5_Z304",
+  "name": "Unova2_Route5_Z304",
+  "layout": "LAYOUT_UNOVA2_ROUTE5_Z304",
+  "music": "MUS_ROUTE101",
+  "region_map_section": "MAPSEC_UNOVA_ROUTE_5",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_NIMBASA_CITY_Z289",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 54,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z289",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_DRIFTVEIL_DRAWBRIDGE_Z301",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

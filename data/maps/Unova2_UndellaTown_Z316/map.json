@@ -1,0 +1,44 @@
+{
+  "id": "MAP_UNOVA2_UNDELLA_TOWN_Z316",
+  "name": "Unova2_UndellaTown_Z316",
+  "layout": "LAYOUT_UNOVA2_UNDELLA_TOWN_Z316",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_UNDELLA_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE13_Z311_3",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE13_Z311_4",
+      "offset": 32,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE14_Z312_1",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 49,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE13_Z311_4",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

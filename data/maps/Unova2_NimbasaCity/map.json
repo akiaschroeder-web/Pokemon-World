@@ -1,0 +1,189 @@
+{
+  "id": "MAP_UNOVA2_NIMBASA_CITY",
+  "name": "Unova2_NimbasaCity",
+  "layout": "LAYOUT_UNOVA2_NIMBASA_CITY",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_NIMBASA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_DESERT_RESORT",
+      "offset": -32,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE4_1",
+      "offset": 32,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE5",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE16",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 45,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_JOIN_AVENUE_Z490",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 46,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_JOIN_AVENUE_Z490",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 47,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_JOIN_AVENUE_Z490",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 0,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_GATE_Z91",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 0,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_GATE_Z91",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 0,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_GATE_Z91",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_GATE_Z92",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 63,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_GATE_Z92",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 63,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_GATE_Z92",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 27,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z79",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z64",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z64",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 46,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z64",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z64",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z64",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z65",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 49,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_MUSICAL_THEATER_Z77",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z88",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z84",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z94",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_NIMBASA_CITY_Z93",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

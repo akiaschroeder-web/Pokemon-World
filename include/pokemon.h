@@ -164,7 +164,7 @@ struct PokemonSubstruct1
     enum Move move3:11; // 2047 moves.
     u16 superSmartRibbon:3;   // Pokémon World: Gen IV Super Contest (highest rank)
     u16 unovaRibbons3:1;      // Pokémon World: Unova ribbon 6 (see ribbons_unova.c)
-    u16 unused_04:1;
+    u16 metLocationTop:1;     // Pokémon World: 10th bit of the met location (src/pokemon.c, MON_DATA_MET_LOCATION)
     enum Move move4:11; // 2047 moves.
     u16 superToughRibbon:3;   // Pokémon World: Gen IV Super Contest (highest rank)
     u16 hyperTrainedHP:1;

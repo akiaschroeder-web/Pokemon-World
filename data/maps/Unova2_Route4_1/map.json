@@ -1,0 +1,107 @@
+{
+  "id": "MAP_UNOVA2_ROUTE4_1",
+  "name": "Unova2_Route4_1",
+  "layout": "LAYOUT_UNOVA2_ROUTE4_1",
+  "music": "MUS_ROUTE101",
+  "region_map_section": "MAPSEC_UNOVA_ROUTE_4",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_NIMBASA_CITY",
+      "offset": -32,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_UNOVA2_DESERT_RESORT",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE4_2",
+      "offset": 32,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 18,
+      "y": 87,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE4_Z327",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 18,
+      "y": 78,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE4_Z520",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 18,
+      "y": 57,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE4_Z524",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 10,
+      "y": 68,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE4_Z522",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 119,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 14,
+      "y": 119,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 15,
+      "y": 119,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 13,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_JOIN_AVENUE_Z490",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_JOIN_AVENUE_Z490",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_JOIN_AVENUE_Z490",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

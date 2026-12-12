@@ -1,0 +1,74 @@
+{
+  "id": "MAP_UNOVA2_FLOCCESY_TOWN",
+  "name": "Unova2_FloccesyTown",
+  "layout": "LAYOUT_UNOVA2_FLOCCESY_TOWN",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_FLOCCESY_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE19",
+      "offset": 32,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE20",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_FLOCCESY_TOWN_Z443",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_FLOCCESY_TOWN_Z441",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_FLOCCESY_TOWN_Z442",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_FLOCCESY_TOWN_Z440",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_PLEDGE_GROVE_Z614",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_PLEDGE_GROVE_Z614",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

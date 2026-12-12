@@ -1,0 +1,42 @@
+{
+  "id": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z541",
+  "name": "Unova2_ReversalMountain_Z541",
+  "layout": "LAYOUT_UNOVA2_REVERSAL_MOUNTAIN_Z541",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_REVERSAL_MOUNTAIN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z539",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 8,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

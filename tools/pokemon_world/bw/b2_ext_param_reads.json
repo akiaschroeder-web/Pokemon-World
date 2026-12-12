@@ -1,0 +1,1871 @@
+{
+ "1": {
+  "table": "0x021E76B0",
+  "zones": [
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76
+  ],
+  "overlays": [
+   50
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5839",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "VALUE"
+     ]
+    ]
+   },
+   "1002": {
+    "handler": "0x021E5855",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1003": {
+    "handler": "0x021E5881",
+    "notes": [
+     "021e5992: switch bound not a plain cmp; read 114 table entries",
+     "021e5df8: switch bound not a plain cmp; read 17 table entries"
+    ],
+    "reads": [
+     [
+      "READ16",
+      "VALUE",
+      "VALUE",
+      "READ16"
+     ]
+    ]
+   }
+  }
+ },
+ "2": {
+  "table": "0x021E5984",
+  "zones": [
+   52
+  ],
+  "overlays": [
+   51
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5849",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1002": {
+    "handler": "0x021E5869",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "VARREF"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E58AD",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "READ16"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E58ED",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "READ16",
+      "READ16",
+      "VALUE"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E5961",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   }
+  }
+ },
+ "3": {
+  "table": "0x021E5B54",
+  "zones": [
+   140,
+   141,
+   142,
+   143,
+   144
+  ],
+  "overlays": [
+   52
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5835",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1002": {
+    "handler": "0x021E58AD",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E58CD",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E58ED",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1005": {
+    "handler": "0x021E590D",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1006": {
+    "handler": "0x021E592D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1007": {
+    "handler": "0x021E5955",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1008": {
+    "handler": "0x021E5965",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "READ16"
+     ]
+    ]
+   },
+   "1009": {
+    "handler": "0x021E598D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1010": {
+    "handler": "0x021E59B5",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1011": {
+    "handler": "0x021E59DD",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1012": {
+    "handler": "0x021E5A15",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1013": {
+    "handler": "0x021E5A3D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1014": {
+    "handler": "0x021E5A4D",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1015": {
+    "handler": "0x021E5A6D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1016": {
+    "handler": "0x021E5A7D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1017": {
+    "handler": "0x021E5AA5",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1018": {
+    "handler": "0x021E5ACD",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1019": {
+    "handler": "0x021E5AF5",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1020": {
+    "handler": "0x021E5B15",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1021": {
+    "handler": "0x021E5B35",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   }
+  }
+ },
+ "4": {
+  "table": "0x021E58A4",
+  "zones": [
+   381
+  ],
+  "overlays": [
+   53
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5869",
+    "notes": [],
+    "reads": [
+     [
+      "BYTE",
+      "VARREF"
+     ]
+    ]
+   }
+  }
+ },
+ "5": {
+  "table": "0x021E5868",
+  "zones": [
+   241,
+   242,
+   243,
+   244,
+   245
+  ],
+  "overlays": [
+   54
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5831",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   }
+  }
+ },
+ "6": {
+  "table": "0x021E7264",
+  "zones": [
+   192
+  ],
+  "overlays": [
+   55,
+   56
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E58A9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E58E1",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1002": {
+    "handler": "0x021E58FD",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E5929",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E5945",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E5961",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1006": {
+    "handler": "0x021E7621",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1007": {
+    "handler": "0x021E7675",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1008": {
+    "handler": "0x021E76B5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1009": {
+    "handler": "0x021E5989",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1010": {
+    "handler": "0x021E59A5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1011": {
+    "handler": "0x021E59C1",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1012": {
+    "handler": "0x021E59DD",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1013": {
+    "handler": "0x021E59F9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1014": {
+    "handler": "0x021E5A15",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1015": {
+    "handler": "0x021E5A31",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1016": {
+    "handler": "0x021E5A4D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1017": {
+    "handler": "0x021E5A69",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1018": {
+    "handler": "0x021E5A85",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1019": {
+    "handler": "0x021E7815",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1020": {
+    "handler": "0x021E75D5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   }
+  }
+ },
+ "7": {
+  "table": "0x021E7264",
+  "zones": [
+   193
+  ],
+  "overlays": [
+   55,
+   57
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E58A9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E58E1",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1002": {
+    "handler": "0x021E58FD",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E5929",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E5945",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E5961",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1006": {
+    "handler": "0x021E7621",
+    "notes": [
+     "021e7620: unknown instruction f963"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1007": {
+    "handler": "0x021E7675",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1008": {
+    "handler": "0x021E76B5",
+    "notes": [
+     "021e76b4: unknown instruction fd67"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1009": {
+    "handler": "0x021E5989",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1010": {
+    "handler": "0x021E59A5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1011": {
+    "handler": "0x021E59C1",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1012": {
+    "handler": "0x021E59DD",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1013": {
+    "handler": "0x021E59F9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1014": {
+    "handler": "0x021E5A15",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1015": {
+    "handler": "0x021E5A31",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1016": {
+    "handler": "0x021E5A4D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1017": {
+    "handler": "0x021E5A69",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1018": {
+    "handler": "0x021E5A85",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1019": {
+    "handler": "0x021E7815",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1020": {
+    "handler": "0x021E75D5",
+    "notes": [
+     "021e75d4: unknown instruction f8ff"
+    ],
+    "reads": [
+     []
+    ]
+   }
+  }
+ },
+ "8": {
+  "table": "0x021E5800",
+  "zones": [
+   490,
+   491
+  ],
+  "overlays": [
+   58,
+   59
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E58C1",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E591D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1002": {
+    "handler": "0x021E5951",
+    "notes": [
+     "021e59f2: switch bound not a plain cmp; read 65 table entries"
+    ],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E5EB1",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E79A5",
+    "notes": [
+     "021e7894: switch bound not a plain cmp; read 6 table entries"
+    ],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E5F39",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "VARREF"
+     ]
+    ]
+   },
+   "1006": {
+    "handler": "0x021E7AD9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1007": {
+    "handler": "0x021E6015",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "VALUE",
+      "VALUE",
+      "READ16"
+     ]
+    ]
+   },
+   "1008": {
+    "handler": "0x021E60A5",
+    "notes": [
+     "021e6116: switch bound not a plain cmp; read 4 table entries"
+    ],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1009": {
+    "handler": "0x021E6779",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1010": {
+    "handler": "0x021E67F9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1011": {
+    "handler": "0x021E58C1",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1012": {
+    "handler": "0x021E619D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1013": {
+    "handler": "0x021E6869",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1014": {
+    "handler": "0x021E689D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1015": {
+    "handler": "0x021E61D9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1016": {
+    "handler": "0x021E62A9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1017": {
+    "handler": "0x021E6319",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1018": {
+    "handler": "0x021E63D5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "READ16",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1019": {
+    "handler": "0x021E64A1",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1020": {
+    "handler": "0x021E65FD",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1021": {
+    "handler": "0x021E6631",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1022": {
+    "handler": "0x021E66D9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF",
+      "VARREF",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1023": {
+    "handler": "0x021E6BD5",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "READ16"
+     ]
+    ]
+   },
+   "1024": {
+    "handler": "0x021E6935",
+    "notes": [
+     "021e69e8: switch bound not a plain cmp; read 6 table entries"
+    ],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1025": {
+    "handler": "0x021E6B69",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1026": {
+    "handler": "0x021E6C11",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1027": {
+    "handler": "0x021E7A29",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1028": {
+    "handler": "0x021E77C5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1029": {
+    "handler": "0x021E6C49",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1030": {
+    "handler": "0x021E74CD",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1031": {
+    "handler": "0x021E7609",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1032": {
+    "handler": "0x021E6D51",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1033": {
+    "handler": "0x021E6F15",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "READ16"
+     ]
+    ]
+   },
+   "1034": {
+    "handler": "0x021E742D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1035": {
+    "handler": "0x021E6FC9",
+    "notes": [
+     "021e7050: switch bound not a plain cmp; read 21 table entries"
+    ],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1036": {
+    "handler": "0x021E7C71",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1037": {
+    "handler": "0x021E7711",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1038": {
+    "handler": "0x021E7749",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1039": {
+    "handler": "0x021E778D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   }
+  }
+ },
+ "9": {
+  "table": "0x021E6230",
+  "zones": [
+   478,
+   479,
+   480,
+   481,
+   482,
+   483,
+   484,
+   485,
+   486,
+   487,
+   492,
+   493
+  ],
+  "overlays": [
+   61
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5829",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   }
+  }
+ },
+ "10": {
+  "table": "0x021E6944",
+  "zones": [
+   566,
+   567,
+   568,
+   574
+  ],
+  "overlays": [
+   62
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5915",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5A01",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1002": {
+    "handler": "0x021E5AA9",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E5B15",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E5FB1",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E5CBD",
+    "notes": [],
+    "reads": [
+     [
+      "BYTE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1006": {
+    "handler": "0x021E5D31",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1007": {
+    "handler": "0x021E5D6D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1008": {
+    "handler": "0x021E5DCD",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1009": {
+    "handler": "0x021E5C59",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1010": {
+    "handler": "0x021E5C7D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1011": {
+    "handler": "0x021E58AD",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1012": {
+    "handler": "0x021E58F9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1013": {
+    "handler": "0x021E597D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1014": {
+    "handler": "0x021E59CD",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1015": {
+    "handler": "0x021E5DE5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1016": {
+    "handler": "0x021E5E95",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1017": {
+    "handler": "0x021E5EC9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1018": {
+    "handler": "0x021E5F1D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1019": {
+    "handler": "0x021E5F51",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1020": {
+    "handler": "0x021E5FED",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1021": {
+    "handler": "0x021E6011",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1022": {
+    "handler": "0x021E5EF9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1023": {
+    "handler": "0x021E6041",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1024": {
+    "handler": "0x021E60A9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1025": {
+    "handler": "0x021E5D9D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1026": {
+    "handler": "0x021E5A61",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   }
+  }
+ },
+ "11": {
+  "table": "0x021E5864",
+  "zones": [
+   573
+  ],
+  "overlays": [
+   63
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E583D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   }
+  }
+ },
+ "12": {
+  "table": "0x021E5ACC",
+  "zones": [
+   561,
+   564,
+   553,
+   563,
+   558,
+   579,
+   580,
+   581,
+   582,
+   583
+  ],
+  "overlays": [
+   64
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5839",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "VALUE"
+     ]
+    ]
+   },
+   "1002": {
+    "handler": "0x021E586D",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E588D",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E58AD",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E58E5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1006": {
+    "handler": "0x021E5911",
+    "notes": [],
+    "reads": [
+     [
+      "READ16",
+      "VALUE"
+     ]
+    ]
+   },
+   "1007": {
+    "handler": "0x021E5945",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1008": {
+    "handler": "0x021E5965",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   }
+  }
+ },
+ "13": {
+  "table": "0x021E6684",
+  "zones": [
+   1,
+   8,
+   20,
+   41,
+   65,
+   99,
+   109,
+   115,
+   122,
+   398,
+   407,
+   413,
+   425,
+   435,
+   443,
+   454,
+   460,
+   472,
+   602,
+   146
+  ],
+  "overlays": [
+   65
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E58F1",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   }
+  }
+ },
+ "14": {
+  "table": "0x021E5BA0",
+  "zones": [
+   604,
+   427,
+   139,
+   213
+  ],
+  "overlays": [
+   66
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E597D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1002": {
+    "handler": "0x021E5821",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E5841",
+    "notes": [],
+    "reads": [
+     [
+      "READ16"
+     ]
+    ]
+   },
+   "1004": {
+    "handler": "0x021E5861",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E5889",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1006": {
+    "handler": "0x021E5899",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1007": {
+    "handler": "0x021E5911",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   }
+  }
+ },
+ "15": {
+  "table": "0x021E58A4",
+  "zones": [
+   465,
+   463,
+   474
+  ],
+  "overlays": [
+   67
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E5841",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   }
+  }
+ },
+ "16": {
+  "table": "0x021E595C",
+  "zones": [
+   565,
+   614,
+   53
+  ],
+  "overlays": [
+   68
+  ],
+  "ops": {
+   "1000": {
+    "handler": "0x021E5801",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1001": {
+    "handler": "0x021E582D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1002": {
+    "handler": "0x021E5855",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1003": {
+    "handler": "0x021E587D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1004": {
+    "handler": "0x021E58A5",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1005": {
+    "handler": "0x021E58B5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1006": {
+    "handler": "0x021E58F9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1007": {
+    "handler": "0x021E5941",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   }
+  }
+ }
+}

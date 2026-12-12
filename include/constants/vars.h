@@ -354,6 +354,11 @@
 #define VAR_UNOVA_START               0x4A00
 #define UNOVA_VARS_COUNT              0x140
 #define VAR_UNOVA_END                 (VAR_UNOVA_START + UNOVA_VARS_COUNT - 1)
+// Pokémon World: later Unova (Pokémon Black 2): its saved work variables 0x4000+n are VAR_UNOVA2_START + n
+// (include/unova2_save.h)
+#define VAR_UNOVA2_START              0x4C00
+#define UNOVA2_VARS_COUNT             0x200
+#define VAR_UNOVA2_END                (VAR_UNOVA2_START + UNOVA2_VARS_COUNT - 1)
 #define REGION_VARS_COUNT             (REGION_VARS_END - REGION_VARS_START + 1)
 
 #include "constants/vars_hns.h" // Pokémon World: Heart & Soul's Johto and later-Kanto vars (generated)

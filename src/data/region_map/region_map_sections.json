@@ -3112,6 +3112,150 @@
       "name": "ROUTE 17"
     },
     {
+      "id": "MAPSEC_UNOVA2_MEDAL_OFFICE",
+      "name": "MEDAL OFFICE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_PWT",
+      "name": "PWT"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ASPERTIA_CITY",
+      "name": "ASPERTIA CITY"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ROUTE_19",
+      "name": "ROUTE 19"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ASPERTIA_GATE",
+      "name": "ASPERTIA GATE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_FLOCCESY_TOWN",
+      "name": "FLOCCESY TOWN"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_FLOCCESY_RANCH",
+      "name": "FLOCCESY RANCH"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ROUTE_20",
+      "name": "ROUTE 20"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_VIRBANK_GATE",
+      "name": "VIRBANK GATE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_VIRBANK_CITY",
+      "name": "VIRBANK CITY"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_VIRBANK_COMPLEX",
+      "name": "VIRBANK COMPLEX"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_LENTIMAS_TOWN",
+      "name": "LENTIMAS TOWN"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_REVERSAL_MOUNTAIN",
+      "name": "REVERSAL MOUNTAIN"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_STRANGE_HOUSE",
+      "name": "STRANGE HOUSE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ROUTE_21",
+      "name": "ROUTE 21"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_MARINE_TUBE",
+      "name": "MARINE TUBE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_HUMILAU_CITY",
+      "name": "HUMILAU CITY"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ROUTE_22",
+      "name": "ROUTE 22"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ROUTE_23",
+      "name": "ROUTE 23"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_WHITE_TREEHOLLOW",
+      "name": "WHITE TREEHOLLOW"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_BLACK_TOWER",
+      "name": "BLACK TOWER"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_JOIN_AVENUE",
+      "name": "JOIN AVENUE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_CASTELIA_SEWERS",
+      "name": "CASTELIA SEWERS"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_RELIC_PASSAGE",
+      "name": "RELIC PASSAGE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_CLAY_TUNNEL",
+      "name": "CLAY TUNNEL"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_SEASIDE_CAVE",
+      "name": "SEASIDE CAVE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_CAVE_OF_BEING",
+      "name": "CAVE OF BEING"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_HIDDEN_GROTTO",
+      "name": "HIDDEN GROTTO"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_PLASMA_FRIGATE",
+      "name": "PLASMA FRIGATE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_UNDERGROUND_RUINS",
+      "name": "UNDERGROUND RUINS"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_POKESTAR_STUDIOS",
+      "name": "POKéSTAR STUDIOS"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_NATURE_PRESERVE",
+      "name": "NATURE PRESERVE"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ROCK_PEAK_CHAMBER",
+      "name": "ROCK PEAK CHAMBER"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_ICEBERG_CHAMBER",
+      "name": "ICEBERG CHAMBER"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_IRON_CHAMBER",
+      "name": "IRON CHAMBER"
+    },
+    {
+      "id": "MAPSEC_UNOVA2_PLEDGE_GROVE",
+      "name": "PLEDGE GROVE"
+    },
+    {
       "id": "MAPSEC_POSTWICK_SWSH",
       "name": "POSTWICK"
     },

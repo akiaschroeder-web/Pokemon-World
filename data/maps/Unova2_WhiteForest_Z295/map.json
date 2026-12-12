@@ -1,0 +1,35 @@
+{
+  "id": "MAP_UNOVA2_WHITE_FOREST_Z295",
+  "name": "Unova2_WhiteForest_Z295",
+  "layout": "LAYOUT_UNOVA2_WHITE_FOREST_Z295",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_WHITE_FOREST",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE15_Z313",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 51,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE14_Z312_2",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

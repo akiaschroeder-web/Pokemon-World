@@ -1,0 +1,140 @@
+{
+  "id": "MAP_UNOVA2_CASTELIA_CITY_Z32",
+  "name": "Unova2_CasteliaCity_Z32",
+  "layout": "LAYOUT_UNOVA2_CASTELIA_CITY_Z32",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_CASTELIA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_GATE_Z51",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 42,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z49",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z58",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z60",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

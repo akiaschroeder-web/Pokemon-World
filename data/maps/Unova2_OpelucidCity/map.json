@@ -1,0 +1,123 @@
+{
+  "id": "MAP_UNOVA2_OPELUCID_CITY",
+  "name": "Unova2_OpelucidCity",
+  "layout": "LAYOUT_UNOVA2_OPELUCID_CITY",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_OPELUCID_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE9",
+      "offset": 32,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE11",
+      "offset": 32,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 0,
+      "y": 46,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_GATE_Z131",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 0,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_GATE_Z131",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 0,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_GATE_Z131",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 41,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_CITY_Z122",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_CITY_Z121",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_CITY_Z123",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_CITY_Z125",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_CITY_Z127",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 41,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_CITY_Z129",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 46,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_GATE_Z133",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_GATE_Z133",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 63,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_GATE_Z133",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 31,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_OPELUCID_CITY_Z134",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

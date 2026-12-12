@@ -1,0 +1,107 @@
+{
+  "id": "MAP_UNOVA2_STRIATON_CITY",
+  "name": "Unova2_StriatonCity",
+  "layout": "LAYOUT_UNOVA2_STRIATON_CITY",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_STRIATON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE2_1",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE3_1",
+      "offset": -64,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE3_2",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 45,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_STRIATON_CITY_Z8",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 53,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_STRIATON_CITY_Z9",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 53,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_STRIATON_CITY_Z11",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 38,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_STRIATON_CITY_Z13",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 38,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_STRIATON_CITY_Z15",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_STRIATON_CITY_Z7",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 69,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_DREAMYARD_Z152",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 69,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_DREAMYARD_Z152",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 69,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_DREAMYARD_Z152",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 69,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_DREAMYARD_Z152",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

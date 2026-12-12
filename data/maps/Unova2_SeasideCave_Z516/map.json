@@ -1,0 +1,35 @@
+{
+  "id": "MAP_UNOVA2_SEASIDE_CAVE_Z516",
+  "name": "Unova2_SeasideCave_Z516",
+  "layout": "LAYOUT_UNOVA2_SEASIDE_CAVE_Z516",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_SEASIDE_CAVE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_SEASIDE_CAVE_Z515",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 19,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_SEASIDE_CAVE_Z515",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -11,9 +11,11 @@ enum {
 };
 
 // Special location IDs that use the same value space as MAPSECs.
-#define METLOC_SPECIAL_EGG         0x1FD // Pokémon World: above all map sections (9-bit met location)
-#define METLOC_IN_GAME_TRADE       0x1FE
-#define METLOC_FATEFUL_ENCOUNTER   0x1FF
+// Pokémon World: above all map sections. A Pokémon stores its met location in 10 bits: these three as 0x1FD-0x1FF
+// (where 9-bit saves have them), map sections from 0x1FD on 3 higher (src/pokemon.c, MON_DATA_MET_LOCATION).
+#define METLOC_SPECIAL_EGG         0x3FD
+#define METLOC_IN_GAME_TRADE       0x3FE
+#define METLOC_FATEFUL_ENCOUNTER   0x3FF
 
 // Pokémon World: Kanto's map sections are back (map sections are 16-bit now).
 #define KANTO_MAPSEC_START  MAPSEC_PALLET_TOWN

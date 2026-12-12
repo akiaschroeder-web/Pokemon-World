@@ -1,0 +1,44 @@
+{
+  "id": "MAP_UNOVA2_CHARGESTONE_CAVE_Z297",
+  "name": "Unova2_ChargestoneCave_Z297",
+  "layout": "LAYOUT_UNOVA2_CHARGESTONE_CAVE_Z297",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_CHARGESTONE_CAVE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_MISTRALTON_CITY_Z291_1",
+      "offset": -64,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_UNOVA2_MISTRALTON_CITY_Z291_2",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE6_Z305_1",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_MISTRALTON_CITY_Z291_2",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

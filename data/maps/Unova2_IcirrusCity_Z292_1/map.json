@@ -1,0 +1,49 @@
+{
+  "id": "MAP_UNOVA2_ICIRRUS_CITY_Z292_1",
+  "name": "Unova2_IcirrusCity_Z292_1",
+  "layout": "LAYOUT_UNOVA2_ICIRRUS_CITY_Z292_1",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA_ICIRRUS_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ICIRRUS_CITY_Z292_2",
+      "offset": 32,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_UNOVA2_TWIST_MOUNTAIN_Z298",
+      "offset": 32,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z299",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE8_Z307",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_TWIST_MOUNTAIN_Z298",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

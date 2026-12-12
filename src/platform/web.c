@@ -28,7 +28,7 @@ extern unsigned char gPlatformFlash[];
 void AgbMain(void);
 
 #include "save_upgrade.h"
-#define FLASH_SIZE 0x25000   // 37 save sectors (include/save.h); saves of 0x20000 are the old layout,
+#define FLASH_SIZE 0x26000   // 38 save sectors (include/save.h); saves of 0x20000 are the old layout,
                              // of 0x22000-0x24000 from before the Shadow/Purify Chamber/extra sectors (read as they are)
 
 
@@ -182,6 +182,17 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugSetFlag(int flag, int on)
 EMSCRIPTEN_KEEPALIVE void Web_DebugFlagOn(int flag)
 {
     FlagSet(flag);
+}
+
+// The harness's "call": print a flag's or a var's value ("[flag] n = v"), e.g. to check one survives a save
+EMSCRIPTEN_KEEPALIVE void Web_DebugFlagGet(int flag)
+{
+    printf("[flag] 0x%X = %d\n", flag, FlagGet(flag) ? 1 : 0);
+}
+
+EMSCRIPTEN_KEEPALIVE void Web_DebugVarGet(int var)
+{
+    printf("[var] 0x%X = %d\n", var, VarGet(var));
 }
 
 // The harness's "call": empty the player's party (the PC with no Pokémon in the party); 1: into the boxes

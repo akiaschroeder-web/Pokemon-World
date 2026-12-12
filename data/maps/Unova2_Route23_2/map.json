@@ -1,0 +1,58 @@
+{
+  "id": "MAP_UNOVA2_ROUTE23_2",
+  "name": "Unova2_Route23_2",
+  "layout": "LAYOUT_UNOVA2_ROUTE23_2",
+  "music": "MUS_ROUTE101",
+  "region_map_section": "MAPSEC_UNOVA2_ROUTE_23",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_GIANT_CHASM",
+      "offset": 32,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_UNOVA2_LACUNOSA_TOWN",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_ROUTE23_1",
+      "offset": -96,
+      "direction": "up"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 24,
+      "y": 42,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_GIANT_CHASM_Z231",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 24,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_GIANT_CHASM_Z231",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 22,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ROUTE23_Z476",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

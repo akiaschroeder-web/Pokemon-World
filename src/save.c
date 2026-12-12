@@ -15,6 +15,7 @@
 #include "shadow_pokemon.h"
 #include "purify_chamber.h"
 #include "pw_extra_save.h"
+#include "unova2_save.h"
 
 static u16 CalculateChecksum(void *, u16);
 static bool8 ReadFlashSector(u8, struct SaveSector *);
@@ -722,6 +723,7 @@ static void WriteShadowSector(void)
     HandleWriteSectorNBytes(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData));
     HandleWriteSectorNBytes(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber));
     HandleWriteSectorNBytes(SECTOR_ID_PW_EXTRA, (u8 *)&gPwExtraSave, sizeof(gPwExtraSave));
+    HandleWriteSectorNBytes(SECTOR_ID_UNOVA2, (u8 *)&gUnova2Save, sizeof(gUnova2Save));
 }
 
 u8 HandleSavingData(u8 saveType)
@@ -913,6 +915,7 @@ u8 LoadGameSave(u8 saveType)
         ShadowSaveData_Loaded(TryLoadSaveSector(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData)) == SAVE_STATUS_OK);
         PurifyChamber_Loaded(TryLoadSaveSector(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber)) == SAVE_STATUS_OK);
         PwExtraSave_Loaded(TryLoadSaveSector(SECTOR_ID_PW_EXTRA, (u8 *)&gPwExtraSave, sizeof(gPwExtraSave)) == SAVE_STATUS_OK);
+        Unova2Save_Loaded(TryLoadSaveSector(SECTOR_ID_UNOVA2, (u8 *)&gUnova2Save, sizeof(gUnova2Save)) == SAVE_STATUS_OK);
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;
         break;

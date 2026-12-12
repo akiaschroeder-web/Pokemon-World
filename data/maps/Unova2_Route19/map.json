@@ -1,0 +1,53 @@
+{
+  "id": "MAP_UNOVA2_ROUTE19",
+  "name": "Unova2_Route19",
+  "layout": "LAYOUT_UNOVA2_ROUTE19",
+  "music": "MUS_ROUTE101",
+  "region_map_section": "MAPSEC_UNOVA2_ROUTE_19",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ASPERTIA_CITY",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_FLOCCESY_TOWN",
+      "offset": -32,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 20,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_GATE_Z438",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 21,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_GATE_Z438",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 22,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_GATE_Z438",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

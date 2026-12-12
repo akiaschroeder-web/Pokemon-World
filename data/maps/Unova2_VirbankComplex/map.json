@@ -1,0 +1,67 @@
+{
+  "id": "MAP_UNOVA2_VIRBANK_COMPLEX",
+  "name": "Unova2_VirbankComplex",
+  "layout": "LAYOUT_UNOVA2_VIRBANK_COMPLEX",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_VIRBANK_COMPLEX",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_ROUTE20",
+      "offset": -32,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_UNOVA2_VIRBANK_CITY",
+      "offset": 0,
+      "direction": "up"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VIRBANK_COMPLEX_Z457",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VIRBANK_COMPLEX_Z457",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VIRBANK_COMPLEX_Z457",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VIRBANK_COMPLEX_Z457",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_VIRBANK_COMPLEX_Z457",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

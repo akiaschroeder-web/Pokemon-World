@@ -1,0 +1,70 @@
+{
+  "id": "MAP_UNOVA2_CLAY_TUNNEL_Z507",
+  "name": "Unova2_ClayTunnel_Z507",
+  "layout": "LAYOUT_UNOVA2_CLAY_TUNNEL_Z507",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_CLAY_TUNNEL",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 24,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z506",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 24,
+      "y": 46,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z506",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 24,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z506",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z508",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z508",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CLAY_TUNNEL_Z508",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_MISTRALTON_CAVE_Z333",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

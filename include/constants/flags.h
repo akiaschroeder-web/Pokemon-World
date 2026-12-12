@@ -1967,6 +1967,14 @@
 #include "constants/flags_hns.h" // Pokémon World: Heart & Soul's Johto and later-Kanto flags (generated)
 #include "constants/flags_swsh.h" // Pokémon World: Galar's flags, in spare ids of the ranges above (generated)
 
+// Pokémon World: later Unova (Pokémon Black 2): its own flags n are FLAG_UNOVA2_START + n and its trainers'
+// flags follow, in a save sector of their own (include/unova2_save.h). Past the special flags' ids.
+#define FLAG_UNOVA2_START                       0x6000
+#define UNOVA2_FLAGS_COUNT                      0x1000
+#define FLAG_UNOVA2_TRAINERS_START              (FLAG_UNOVA2_START + UNOVA2_FLAGS_COUNT)
+#define UNOVA2_TRAINER_FLAGS_COUNT              0x400
+#define FLAG_UNOVA2_END                         (FLAG_UNOVA2_TRAINERS_START + UNOVA2_TRAINER_FLAGS_COUNT - 1)
+
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
 #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)

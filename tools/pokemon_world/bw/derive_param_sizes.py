@@ -45,6 +45,57 @@ SET_WAIT = 0x020113D0          # VM set wait callback (vm, callback)
 VM_CONTROL = {0x020113B0: 'jump', 0x020113B4: 'call', 0x020113C4: 'return', 0x02011290: 'end'}
 SIZE = {'READ16': 2, 'READ32': 4, 'VALUE': 2, 'VARREF': 2, 'BYTE': 1}
 FIELD_OVS = (10, 21)           # loaded with the script VM; a handler outside them names its own overlay
+PC_OFF = 20                    # vm->pc's offset in the VM
+
+# Black 2 (--game b2): the same VM code with a bigger VM struct (vm->pc at +32). Its table is in overlay 12
+# (755 entries; the count is the word 0x54 before it, as in Black) and overlay 36 is its field overlay
+# (Black's 21). The helpers were found by matching Black's handlers to Black 2's (bw_b2_match.json)
+# and comparing the functions they call.
+B2 = {
+    'CMD_TABLE': 0x0216B538, 'CMD_COUNT': 0x0216B4E4,
+    'READERS': {0x020159E8: ('READ16', 2), 0x02015A04: ('READ32', 4), 0x02154910: ('VALUE', 2),
+                0x021548E8: ('VARREF', 2)},
+    'SET_WAIT': 0x02015A88,
+    'VM_CONTROL': {0x02015A68: 'jump', 0x02015A6C: 'call', 0x02015A7C: 'return', 0x02015924: 'end'},
+    'FIELD_OVS': (12, 36), 'PC_OFF': 32,
+    'OUT': os.path.join(HERE, 'b2_param_reads.json'),
+}
+# Black 2's area commands: opcodes from 1000 come from one of these sets, picked by zone (overlay 12,
+# 0x02154948: the set whose zone list has the zone; the VM keeps the set's table at vm+0xC, its count at
+# +0x10 and 1000 at +0x14, 0x0202592C's dispatch). 20-byte records: table, zone list (u16), zone count,
+# overlay, second overlay (-1 none). Set 0 is "none".
+B2_EXT_SETS = 0x0216C1AC
+B2_EXT_OUT = os.path.join(HERE, 'b2_ext_param_reads.json')
+
+
+def derive_b2_ext(rom_path):
+    """{set: {'zones': [...], 'overlays': [...], 'ops': {op: entry}}} for Black 2's area command sets."""
+    code = Code(rom_path)
+    out = {}
+    i = 1
+    while True:
+        rec = [code.u32(B2_EXT_SETS + 20 * i + 4 * j) for j in range(5)]
+        if rec[0] is None or not 0x02000000 <= rec[0] < 0x02400000:
+            break
+        ovs = [rec[3]] + ([rec[4]] if rec[4] != 0xFFFFFFFF else [])
+        zones = [code.u16(rec[1] + 2 * j) for j in range(rec[2])]
+        code.use(None, ovs[::-1])   # the second overlay first: it may cover part of the first
+        ops = {}
+        a = rec[0]
+        while True:
+            h = code.u32(a)
+            if h is None or not (h & 1) or not code.mapped(h & ~1):
+                break
+            w = Walker(code)
+            notes = set()
+            seqs = w.summarize(h & ~1, (0,), notes)
+            ops[1000 + len(ops)] = {'handler': '0x%08X' % h, 'notes': sorted(notes),
+                                    'reads': sorted([list(x) for x in seqs], key=lambda x: (sum(size(y) for y in x), x))}
+            a += 4
+        out[i] = {'table': '0x%08X' % rec[0], 'zones': zones, 'overlays': ovs, 'ops': ops}
+        i += 1
+    return out
+GAME = 'bw'
 MAX_READS = 24
 MAX_STATES = 100000
 
@@ -53,7 +104,7 @@ MAX_STATES = 100000
 
 class Code:
     def __init__(self, rom_path):
-        cache = '/tmp/bw_derive_code.pkl'
+        cache = '/tmp/%s_derive_code.pkl' % GAME
         if os.path.exists(cache):
             c = pickle.load(open(cache, 'rb'))
         else:
@@ -73,8 +124,8 @@ class Code:
         self.base = [self.arm9] + [self.ovs[k] for k in FIELD_OVS]
         self.segs = list(self.base)
 
-    def use(self, extra_ov):
-        self.segs = ([self.ovs[extra_ov]] if extra_ov is not None else []) + self.base
+    def use(self, extra_ov, more=()):
+        self.segs = ([self.ovs[extra_ov]] if extra_ov is not None else []) + [self.ovs[k] for k in more] + self.base
 
     def mapped(self, a, n=2):
         return any(b <= a and a + n <= b + len(d) for b, d in self.segs)
@@ -377,7 +428,7 @@ class Walker:
                 rd, rb = h & 7, h >> 3 & 7
                 base = regs[rb]
                 if l:
-                    if base == VM and off == 20 and word:
+                    if base == VM and off == PC_OFF and word:
                         regs[rd] = ('PC', 0)
                     elif base and base[0] == 'SP' and word:
                         regs[rd] = stack.get(base[1] + off)
@@ -385,7 +436,7 @@ class Walker:
                         regs[rd] = None
                 else:
                     val = regs[rd]
-                    if base == VM and off == 20 and word:
+                    if base == VM and off == PC_OFF and word:
                         if val and val[0] == 'PC':
                             if val[1] > 0:
                                 reads = reads + (('BYTE',) * val[1] if val[1] == 1 else ('INLINE%d' % val[1],))
@@ -598,11 +649,28 @@ def decode_check(files, sizes, count=0x261):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rom', default=ROM)
+    ap.add_argument('--game', default='bw', choices=('bw', 'b2'))
     ap.add_argument('--op', nargs='*')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--ext', action='store_true', help="Black 2's area command sets (opcodes 1000 on)")
     ap.add_argument('--validate', action='store_true',
                     help='decode every Black script with the current table and with param_sizes.py')
     a = ap.parse_args()
+    if a.game == 'b2':
+        global GAME
+        GAME = 'b2'
+        globals().update(B2)
+    if a.ext:
+        res = derive_b2_ext(a.rom)
+        for k, st in res.items():
+            print('set %d table %s overlays %s zones %d ops %d' % (k, st['table'], st['overlays'], len(st['zones']), len(st['ops'])))
+            for op, ent in st['ops'].items():
+                ts = total_sizes(ent)
+                if len(ts) != 1 or ent['notes']:
+                    print('   %d %s sizes %s %s' % (op, ent['handler'], ts, ent['notes'][:2]))
+        json.dump({str(k): v for k, v in res.items()}, open(B2_EXT_OUT, 'w'), indent=1)
+        print('wrote', B2_EXT_OUT)
+        return
     if a.validate:
         import param_sizes as P
         files = script_files(a.rom)

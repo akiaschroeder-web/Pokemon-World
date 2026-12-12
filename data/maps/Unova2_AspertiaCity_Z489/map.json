@@ -1,0 +1,56 @@
+{
+  "id": "MAP_UNOVA2_ASPERTIA_CITY_Z489",
+  "name": "Unova2_AspertiaCity_Z489",
+  "layout": "LAYOUT_UNOVA2_ASPERTIA_CITY_Z489",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_ASPERTIA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_CITY_Z436",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 14,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_CITY_Z436",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 15,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_CITY_Z436",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 16,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_CITY_Z436",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 17,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_ASPERTIA_CITY_Z436",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

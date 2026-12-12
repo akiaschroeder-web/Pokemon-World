@@ -709,7 +709,27 @@ static const struct SpriteTemplate sSpriteTemplate_64x64 =
 
 // NOTE: Reordering this array will break compatibility with existing
 // saves.
-STATIC_ASSERT(MAPSEC_COUNT <= METLOC_SPECIAL_EGG, PokemonWorldMetLocationFitsNineBits);
+// Pokémon World: a Pokémon's met location is 10 bits. 0x1FD-0x1FF are the three special met locations
+// (METLOC_SPECIAL_EGG...), where 9-bit saves have them; the map sections from 0x1FD on are kept 3 higher.
+STATIC_ASSERT(MAPSEC_COUNT <= METLOC_SPECIAL_EGG && MAPSEC_COUNT + 3 <= 0x3FD, PokemonWorldMetLocationFitsTenBits);
+
+static u16 EncodeMetLocation(u16 location)
+{
+    if (location >= METLOC_SPECIAL_EGG)
+        return 0x1FD + (location - METLOC_SPECIAL_EGG);   // the specials, as 9-bit saves have them
+    if (location >= 0x1FD)
+        return location + 3;
+    return location;
+}
+
+static u16 DecodeMetLocation(u16 stored)
+{
+    if (stored >= 0x1FD && stored <= 0x1FF)
+        return METLOC_SPECIAL_EGG + (stored - 0x1FD);
+    if (stored >= 0x200)
+        return stored - 3;
+    return stored;
+}
 
 static const u32 sCompressedStatuses[] =
 {
@@ -777,7 +797,7 @@ UNUSED static const struct BoxPokemon sBoxPokemonConstantsFit =
         .spDefenseEV = MAX_PER_STAT_EVS,
     },
     .secure.substructs[3].type3 = {
-        // Pokémon World: met location is 9 bits (metLocation + metLocationHigh).
+        // Pokémon World: met location is 10 bits (metLocation + metLocationHigh + substruct 1's metLocationTop).
         .metLocation = 0xFF,
         .metLocationHigh = 1,
         .metLevel = MAX_LEVEL,
@@ -2225,7 +2245,8 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             retVal = (GetSubstruct3(boxMon)->pokerus & 0x0F);
             break;
         case MON_DATA_MET_LOCATION:
-            retVal = GetSubstruct3(boxMon)->metLocation | (GetSubstruct3(boxMon)->metLocationHigh << 8);
+            retVal = DecodeMetLocation(GetSubstruct3(boxMon)->metLocation | (GetSubstruct3(boxMon)->metLocationHigh << 8)
+                                       | (GetSubstruct1(boxMon)->metLocationTop << 9));
             break;
         case MON_DATA_MET_LEVEL:
             retVal = GetSubstruct3(boxMon)->metLevel;
@@ -2771,10 +2792,11 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             break;
         case MON_DATA_MET_LOCATION:
         {
-            // Pokémon World: 9-bit met location, read from a u16.
-            u16 location = data[0] + (data[1] << 8);
+            // Pokémon World: 10-bit met location, read from a u16.
+            u16 location = EncodeMetLocation(data[0] + (data[1] << 8));
             GetSubstruct3(boxMon)->metLocation = location & 0xFF;
             GetSubstruct3(boxMon)->metLocationHigh = (location >> 8) & 1;
+            GetSubstruct1(boxMon)->metLocationTop = (location >> 9) & 1;
             break;
         }
             break;

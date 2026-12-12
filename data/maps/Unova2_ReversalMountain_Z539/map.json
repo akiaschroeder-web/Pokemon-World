@@ -1,0 +1,56 @@
+{
+  "id": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z539",
+  "name": "Unova2_ReversalMountain_Z539",
+  "layout": "LAYOUT_UNOVA2_REVERSAL_MOUNTAIN_Z539",
+  "music": "MUS_LITTLEROOT",
+  "region_map_section": "MAPSEC_UNOVA2_REVERSAL_MOUNTAIN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z537",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 57,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z541",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z540",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 61,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z538",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 91,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_REVERSAL_MOUNTAIN_Z542",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

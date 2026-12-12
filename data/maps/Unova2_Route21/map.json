@@ -1,0 +1,67 @@
+{
+  "id": "MAP_UNOVA2_ROUTE21",
+  "name": "Unova2_Route21",
+  "layout": "LAYOUT_UNOVA2_ROUTE21",
+  "music": "MUS_ROUTE101",
+  "region_map_section": "MAPSEC_UNOVA2_ROUTE_21",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_UNOVA2_UNDELLA_BAY",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_UNOVA2_HUMILAU_CITY",
+      "offset": 0,
+      "direction": "up"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 14,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_SEASIDE_CAVE_Z515",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_SEASIDE_CAVE_Z515",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 23,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_SEASIDE_CAVE_Z515",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 23,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_SEASIDE_CAVE_Z515",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 32,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_PLASMA_FRIGATE_Z552",
+      "dest_warp_id": "13"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}
