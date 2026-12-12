@@ -67,6 +67,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LavenderTownSoulHouse_EventScript_Granny_Hns",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K6_SOUL_EMMA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 12,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
     }
   ],
   "warp_events": [

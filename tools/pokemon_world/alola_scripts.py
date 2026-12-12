@@ -1403,6 +1403,7 @@ emit(f"""
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	specialvar VAR_RESULT, PW_AlolaEggOpening
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, {P}EggNoOak   @ the Shadow story: Professor Oak is missing
 	goto_if_eq VAR_RESULT, 2, {P}EggMetBoth
 	goto_if_eq VAR_RESULT, 1, {P}EggMetOak
 	msgbox PW_Text_AlolaEgg_MetNeither, MSGBOX_DEFAULT
@@ -1410,12 +1411,24 @@ emit(f"""
 {P}EggMetBoth:
 	msgbox PW_Text_AlolaEgg_MetBoth, MSGBOX_DEFAULT
 	goto {P}EggRest
+{P}EggNoOak:
+	goto_if_ne VAR_RESULT, 2, {P}EggNoOakNew
+	msgbox PW_Text_ShadowOak_EggMet, MSGBOX_DEFAULT
+	goto {P}EggNoOakRest
+{P}EggNoOakNew:
+	msgbox PW_Text_ShadowOak_EggNeither, MSGBOX_DEFAULT
+{P}EggNoOakRest:
+	special PW_AlolaBufferStrings
+	msgbox PW_Text_AlolaEgg_Reveal, MSGBOX_DEFAULT
+	msgbox PW_Text_ShadowOak_EggExperts, MSGBOX_DEFAULT
+	goto {P}EggGive
 {P}EggMetOak:
 	msgbox PW_Text_AlolaEgg_MetOak, MSGBOX_DEFAULT
 {P}EggRest:
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaEgg_Reveal, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaEgg_Experts, MSGBOX_DEFAULT
+{P}EggGive:
 	msgbox PW_Text_AlolaEgg_Give, MSGBOX_DEFAULT
 	special PW_AlolaGiveCosmogEgg
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, {P}EggNoRoom

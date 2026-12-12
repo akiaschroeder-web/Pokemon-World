@@ -86,9 +86,10 @@ PokemonLeague_WillsRoom_Hns_EventScript_LanceOnDefeatJohto::
 	waitmovement OBJ_EVENT_ID_PLAYER
 	waitmovement LOCALID_HNS_LEAGUE_LANCE
 	addobject LOCALID_HNS_LEAGUE_MARY
-	addobject LOCALID_HNS_LEAGUE_OAK
+	call_if_unset FLAG_PW_OAK_KIDNAPPED, PokemonLeague_ChampionsRoom_Hns_EventScript_PwAddOak @ Pokémon World: the Shadow story (Professor Oak is missing)
 	applymovement LOCALID_HNS_LEAGUE_MARY, PokemonLeague_ChampionsRoom_Hns_Movement_MaryEnter
 	waitmovement 0
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PokemonLeague_ChampionsRoom_Hns_EventScript_PwMaryAloneJ @ Pokémon World: the Shadow story (Professor Oak is missing)
 	msgbox PokemonLeague_ChampionsRoom_Hns_Text_MaryOhNoOak, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_HNS_LEAGUE_OAK, PokemonLeague_ChampionsRoom_Hns_Movement_OakEnter
@@ -101,6 +102,7 @@ PokemonLeague_WillsRoom_Hns_EventScript_LanceOnDefeatJohto::
 	waitmovement 0
 	msgbox PokemonLeague_ChampionsRoom_Hns_Text_MaryInterview, MSGBOX_DEFAULT
 	closemessage
+PokemonLeague_ChampionsRoom_Hns_EventScript_PwLanceLeadsJ:
 	applymovement LOCALID_HNS_LEAGUE_LANCE, PokemonLeague_ChampionsRoom_Hns_Movement_LanceAnxious
 	waitmovement 0
 	msgbox PokemonLeague_ChampionsRoom_Hns_Text_Noisy, MSGBOX_DEFAULT
@@ -130,6 +132,17 @@ PokemonLeague_WillsRoom_Hns_EventScript_LanceOnDefeatJohto::
 	releaseall
 	end
 
+@ Pokémon World: the Shadow story (Professor Oak is missing): Mary comes in alone
+PokemonLeague_ChampionsRoom_Hns_EventScript_PwMaryAloneJ:
+	applymovement LOCALID_HNS_LEAGUE_MARY, PokemonLeague_ChampionsRoom_Hns_Movement_MaryMoveOver
+	waitmovement 0
+	msgbox PW_Text_ShadowOak_Mary, MSGBOX_DEFAULT
+	applymovement LOCALID_HNS_LEAGUE_LANCE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox PW_Text_ShadowOak_Lance, MSGBOX_DEFAULT
+	closemessage
+	goto PokemonLeague_ChampionsRoom_Hns_EventScript_PwLanceLeadsJ
+
 PokemonLeague_WillsRoom_Hns_EventScript_LanceOnDefeatKanto::
 	clearflag FLAG_TEMP_5
 	msgbox PokemonLeague_ChampionsRoom_Hns_Text_BattleAfter, MSGBOX_DEFAULT
@@ -153,9 +166,10 @@ PokemonLeague_WillsRoom_Hns_EventScript_LanceOnDefeatKanto::
 	waitmovement OBJ_EVENT_ID_PLAYER
 	waitmovement LOCALID_HNS_LEAGUE_LANCE
 	addobject LOCALID_HNS_LEAGUE_MARY
-	addobject LOCALID_HNS_LEAGUE_OAK
+	call_if_unset FLAG_PW_OAK_KIDNAPPED, PokemonLeague_ChampionsRoom_Hns_EventScript_PwAddOak @ Pokémon World: the Shadow story (Professor Oak is missing)
 	applymovement LOCALID_HNS_LEAGUE_MARY, PokemonLeague_ChampionsRoom_Hns_Movement_MaryEnter
 	waitmovement 0
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PokemonLeague_ChampionsRoom_Hns_EventScript_PwMaryAloneK @ Pokémon World: the Shadow story (Professor Oak is missing)
 	msgbox PokemonLeague_ChampionsRoom_Hns_Text_MaryOhNoOak, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_HNS_LEAGUE_OAK, PokemonLeague_ChampionsRoom_Hns_Movement_OakEnter
@@ -168,6 +182,7 @@ PokemonLeague_WillsRoom_Hns_EventScript_LanceOnDefeatKanto::
 	waitmovement 0
 	msgbox PokemonLeague_ChampionsRoom_Hns_Text_RematchMaryInterview, MSGBOX_DEFAULT
 	closemessage
+PokemonLeague_ChampionsRoom_Hns_EventScript_PwLanceLeadsK:
 	applymovement LOCALID_HNS_LEAGUE_LANCE, PokemonLeague_ChampionsRoom_Hns_Movement_LanceAnxious
 	waitmovement 0
 	msgbox PokemonLeague_ChampionsRoom_Hns_Text_Noisy, MSGBOX_DEFAULT
@@ -196,6 +211,17 @@ PokemonLeague_WillsRoom_Hns_EventScript_LanceOnDefeatKanto::
 	warpsilent MAP_POKEMON_LEAGUE_HALL_OF_FAME_HNS, 0
 	releaseall
 	end
+
+@ Pokémon World: the Shadow story (Professor Oak is missing): Mary comes in alone
+PokemonLeague_ChampionsRoom_Hns_EventScript_PwMaryAloneK:
+	applymovement LOCALID_HNS_LEAGUE_MARY, PokemonLeague_ChampionsRoom_Hns_Movement_MaryMoveOver
+	waitmovement 0
+	msgbox PW_Text_ShadowOak_Mary, MSGBOX_DEFAULT
+	applymovement LOCALID_HNS_LEAGUE_LANCE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox PW_Text_ShadowOak_Lance, MSGBOX_DEFAULT
+	closemessage
+	goto PokemonLeague_ChampionsRoom_Hns_EventScript_PwLanceLeadsK
 
 PokemonLeague_ChampionsRoom_Hns_EventScript_AdjustPlayerFacingEast::
 	applymovement OBJ_EVENT_ID_PLAYER, PokemonLeague_ChampionsRoom_Hns_Movement_AdjustPlayerFacingEast
@@ -416,3 +442,8 @@ PokemonLeague_ChampionsRoom_Hns_Text_MaryNoInterview:
 PokemonLeague_ChampionsRoom_Hns_Text_RematchMaryNoInterview:
     .string "MARY: Come on! You can't blow off\n"
     .string "the interview AGAIN!$"
+
+@ Pokémon World: the Shadow story (Professor Oak is missing)
+PokemonLeague_ChampionsRoom_Hns_EventScript_PwAddOak:
+	addobject LOCALID_HNS_LEAGUE_OAK
+	return

@@ -729,6 +729,18 @@ gSpecials::
 	def_special PW_ShadowBoardSelect
 	def_special PW_ShadowRewardInfo
 	def_special PW_ShadowRewardCollected
+	def_special PW_ShadowMeetText
+	def_special PW_ShadowStartMission
+	def_special PW_ShadowHoldsMapScenes
+	def_special PW_ShadowIsLaterKanto
+	def_special PW_ShadowEmmaToScene
+	def_special PW_ShadowSceneFace
+	def_special PW_ShadowPlaceBeside
+	def_special PW_ShadowSafariFree
+	def_special PW_ShadowSeenWormhole
+	def_special PW_ShadowDexCounts
+	def_special PW_ShadowAuraTint
+	def_special PW_ShadowGiveShadowMon
 	def_special PW_KalosRoyaleAfterWin
 	def_special PW_KalosCellCount
 	def_special PW_KalosChampIsSerena

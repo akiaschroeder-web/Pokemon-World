@@ -19,6 +19,7 @@ OUT = "data/scripts/pw_shadow_text.inc"
 BOX_WIDTH = 204          # pixels in the standard message box
 PLACEHOLDER = {"{PLAYER}": ("{PLAYER}", 7 * 6), "{RIVAL}": ("{RIVAL}", 7 * 6), "{HOME}": ("{STR_VAR_1}", 40),
                "{WES}": ("{STR_VAR_2}", 42),
+               "{STR_VAR_1}": ("{STR_VAR_1}", 24), "{STR_VAR_2}": ("{STR_VAR_2}", 24),   # numbers (Daisy's count)
                "{STR_VAR_3}": ("{STR_VAR_3}", 18), "{B_PLAYER_NAME}": ("{B_PLAYER_NAME}", 7 * 6)}
 
 

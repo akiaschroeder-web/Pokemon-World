@@ -47,6 +47,142 @@ def T(const, name, who, party, items='', double=False, ivs=15):
 T('PW_SHADOW_K1_R07', 'R-07', GRUNT, [mon('TEDDIURSA', 38, shadow=True), mon('GOLBAT', 38)])
 T('PW_SHADOW_K1_R12', 'R-12', GRUNT, [mon('ARBOK', 38), mon('MANKEY', 39, shadow=True), mon('KOFFING', 38)])
 
+SCI = ('TRAINER_CLASS_PW_CIPHER_RND', 'TRAINER_PIC_SCIENTIST_FRLG', 'Male', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+ADMIN = ('TRAINER_CLASS_PW_CIPHER_ADMIN', 'TRAINER_PIC_PW_SHADOW_CIPHER_ADMIN_VESPER', 'Female',
+         'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+
+
+def S(species, level):
+    return mon(species, level, shadow=True)
+
+
+# Mission 2, Two Island: the gift-giver at Cape Brink
+T('PW_SHADOW_K2_R21', 'R-21', GRUNT, [S('HYPNO', 62), S('MR_MIME', 62), mon('NINETALES', 63)])
+# Mission 3, Icefall Cave: the scientist and R-33 (a multi battle with Lorelei)
+T('PW_SHADOW_K3_SCIENTIST', 'S-01', SCI, [S('JYNX', 64), mon('MAGNETON', 64), S('GLALIE', 65)])
+T('PW_SHADOW_K3_R33', 'R-33', GRUNT, [S('PILOSWINE', 64), mon('GOLBAT', 63), S('SNEASEL', 64)])
+# Mission 4, Five Island: the meadow's three guards, the warehouse's patrols, the back office
+T('PW_SHADOW_K4_R41', 'R-41', GRUNT_F, [S('SANDSLASH', 65), mon('WEEZING', 65)])
+T('PW_SHADOW_K4_R42', 'R-42', GRUNT, [S('DODRIO', 65), mon('RATICATE', 65)])
+T('PW_SHADOW_K4_R43', 'R-43', GRUNT, [S('PRIMEAPE', 66), mon('MUK', 65)])
+T('PW_SHADOW_K4_R44', 'R-44', GRUNT, [S('ELECTABUZZ', 66), mon('ELECTRODE', 65)])
+T('PW_SHADOW_K4_R45', 'R-45', GRUNT_F, [S('MAGMAR', 66), mon('ARBOK', 65)])
+T('PW_SHADOW_K4_SCIENTIST', 'S-01', SCI, [S('PORYGON', 67), mon('MAGNETON', 66), S('KANGASKHAN', 67), mon('HYPNO', 66)])
+# Mission 5, the Rocket Hideout (R-53 and R-54: a multi battle with Erika)
+T('PW_SHADOW_K5_R51', 'R-51', GRUNT, [S('GOLDUCK', 67), mon('PERSIAN', 67)])
+T('PW_SHADOW_K5_R52', 'R-52', GRUNT_F, [S('TAUROS', 67), mon('WEEZING', 67)])
+T('PW_SHADOW_K5_R53', 'R-53', GRUNT, [S('SCYTHER', 68), mon('GOLBAT', 67), S('PINSIR', 68)])
+T('PW_SHADOW_K5_R54', 'R-54', GRUNT_F, [S('EXEGGUTOR', 68), mon('ARBOK', 67), S('ELECTABUZZ', 68)])
+# Mission 6: Pokémon Tower (FireRed era) / the Lavender Radio Tower (later Kanto)
+T('PW_SHADOW_K6_R61', 'R-61', GRUNT_F, [S('HAUNTER', 68), mon('GOLBAT', 67)])
+T('PW_SHADOW_K6_R62', 'R-62', GRUNT_F, [S('GASTLY', 68), S('HAUNTER', 68), mon('MUK', 67)])
+T('PW_SHADOW_K6_R63', 'R-63', GRUNT, [S('MAROWAK', 69), mon('ARBOK', 68)])
+T('PW_SHADOW_K6_H61', 'R-61', GRUNT, [S('HOUNDOUR', 68), mon('WEEZING', 67)])
+T('PW_SHADOW_K6_H62', 'R-62', GRUNT_F, [S('MISDREAVUS', 68), mon('GOLBAT', 67), S('MURKROW', 68)])
+T('PW_SHADOW_K6_H63', 'DJ R-63', GRUNT, [S('HAUNTER', 69), S('MISMAGIUS', 69), mon('ELECTRODE', 68)])
+# Mission 7, the Safari Zone (R-74 and R-75: a multi battle with Koga or Janine)
+T('PW_SHADOW_K7_R71', 'R-71', GRUNT, [S('RHYHORN', 69), S('VENOMOTH', 69), mon('ARBOK', 68)])
+T('PW_SHADOW_K7_R72', 'R-72', GRUNT_F, [S('EXEGGCUTE', 69), S('PARASECT', 69), mon('GOLBAT', 68)])
+T('PW_SHADOW_K7_R73', 'R-73', GRUNT, [S('TAUROS', 70), S('KANGASKHAN', 70), mon('WEEZING', 69)])
+T('PW_SHADOW_K7_R74', 'R-74', GRUNT, [S('CHANSEY', 71), S('SCYTHER', 71), mon('MUK', 70)])
+T('PW_SHADOW_K7_R75', 'R-75', GRUNT_F, [S('DRATINI', 70), S('DRAGONAIR', 71), mon('RATICATE', 70)])
+# Mission 8: Silph Co. (FireRed era) / the Magnet Train (later Kanto)
+T('PW_SHADOW_K8_R81', 'R-81', GRUNT, [S('PORYGON2', 72), S('MAGNETON', 72), S('ELECTABUZZ', 72), mon('WEEZING', 71)])
+T('PW_SHADOW_K8_H81', 'R-81', GRUNT, [S('MAGNEZONE', 72), S('PORYGON2', 72), S('ELECTIVIRE', 72), mon('WEEZING', 71)])
+# Mission 9, Cinnabar (the scientist and R-94: a multi battle with Blaine)
+T('PW_SHADOW_K9_R91', 'R-91', GRUNT, [S('OMASTAR', 73), mon('WEEZING', 72)])
+T('PW_SHADOW_K9_R92', 'R-92', GRUNT_F, [S('KABUTOPS', 73), mon('GOLBAT', 72)])
+T('PW_SHADOW_K9_R93', 'R-93', GRUNT, [S('AERODACTYL', 73), mon('ARBOK', 72)])
+T('PW_SHADOW_K9_SCIENTIST', 'S-01', SCI, [S('AERODACTYL', 74), S('KABUTOPS', 74), mon('PORYGON2', 73)])
+T('PW_SHADOW_K9_R94', 'R-94', GRUNT, [S('OMASTAR', 74), S('LAPRAS', 74), mon('MUK', 73)])
+# Mission 10, Pallet Town: the town's guards, the doubles with {WES} and with Emma, then Vesper (a 2-vs-1 with Blue)
+T('PW_SHADOW_K10_R101', 'R-101', GRUNT, [S('PIDGEOT', 74), S('RATICATE', 74), mon('GOLBAT', 73)])
+T('PW_SHADOW_K10_R102', 'R-102', GRUNT, [S('NIDOKING', 74), S('NIDOQUEEN', 74), mon('WEEZING', 73)])
+T('PW_SHADOW_K10_R103', 'R-103', GRUNT_F, [S('ARCANINE', 75), S('STARMIE', 75), mon('MUK', 74)])
+T('PW_SHADOW_K10_R104', 'R-104', GRUNT, [S('SNORLAX', 75), S('LAPRAS', 75), mon('ARBOK', 74)])
+T('PW_SHADOW_K10_R105', 'R-105', GRUNT, [S('GYARADOS', 75), S('HITMONLEE', 75), mon('WEEZING', 74)])
+T('PW_SHADOW_K10_R106', 'R-106', GRUNT_F, [S('HITMONCHAN', 75), S('DRAGONITE', 76), mon('GOLBAT', 74)])
+NAGANADEL = dict(species='NAGANADEL', level=80, shadow=False, item='POISONIUM_Z', ability=None,
+                 moves=['SLUDGE_WAVE', 'DRAGON_PULSE', 'FLAMETHROWER', 'NASTY_PLOT'])
+for bird in ('ZAPDOS', 'ARTICUNO', 'MOLTRES'):      # her Boss: picked at random when the mission starts
+    T(f'PW_SHADOW_K10_VESPER_{bird}', 'VESPER', ADMIN,
+      [S('GENGAR', 76), S('ALAKAZAM', 76), S('GYARADOS', 77), S('RHYDON', 77), dict(NAGANADEL), S(bird, 78)], ivs=31)
+
+
+# ---------------------------------------------------------------- battle partners
+# Their back sprites are the owner's (graphics/trainers/back_pics/pw_shadow_<name>.png, shadow_gfx.py); each gets a
+# trainer pic: (pic name, front png, back png)
+PARTNER_PICS = [
+    ('partner_lorelei', 'front_pics/elite_four_lorelei_frlg.png', 'back_pics/pw_shadow_lorelei.png'),
+    ('partner_erika', 'front_pics/leader_erika_frlg.png', 'back_pics/pw_shadow_erika.png'),
+    ('partner_koga', 'front_pics/leader_koga_frlg.png', 'back_pics/pw_shadow_koga.png'),
+    ('partner_janine', 'front_pics/hns/leader_janine.png', 'back_pics/pw_shadow_janine.png'),
+    ('partner_blaine', 'front_pics/leader_blaine_frlg.png', 'back_pics/pw_shadow_blaine.png'),
+    ('partner_blue', 'front_pics/champion_rival_frlg.png', 'back_pics/pw_shadow_blue.png'),
+    ('partner_emma', 'front_pics/pw_kalos_emma.png', 'back_pics/pw_kalos_emma.png'),
+]
+P_IVS = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
+# PARTNER_PW_SHADOW_<id>: (name, pic, gender, [(species, level)])
+PARTNERS = [
+    ('LORELEI', 'LORELEI', 'TRAINER_PIC_PW_SHADOW_PARTNER_LORELEI', 'Female', [('LAPRAS', 64), ('CLOYSTER', 63), ('JYNX', 63)]),
+    ('ERIKA', 'ERIKA', 'TRAINER_PIC_PW_SHADOW_PARTNER_ERIKA', 'Female', [('VILEPLUME', 68), ('VICTREEBEL', 67), ('TANGELA', 67)]),
+    ('KOGA', 'KOGA', 'TRAINER_PIC_PW_SHADOW_PARTNER_KOGA', 'Male', [('CROBAT', 71), ('WEEZING', 71), ('VENOMOTH', 70)]),
+    ('JANINE', 'JANINE', 'TRAINER_PIC_PW_SHADOW_PARTNER_JANINE', 'Female', [('ARIADOS', 71), ('CROBAT', 71), ('VENOMOTH', 70)]),
+    ('BLAINE', 'BLAINE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BLAINE', 'Male', [('ARCANINE', 74), ('MAGMAR', 73), ('RAPIDASH', 73)]),
+    ('WES', 'WES', 'TRAINER_PIC_PW_WES', 'Male', [('ESPEON', 77), ('UMBREON', 77), ('TYRANITAR', 76)]),
+    ('MICHAEL', 'MICHAEL', 'TRAINER_PIC_PW_MICHAEL', 'Male', [('JOLTEON', 77), ('SALAMENCE', 76), ('METAGROSS', 76)]),
+    ('EMMA', 'EMMA', 'TRAINER_PIC_PW_SHADOW_PARTNER_EMMA', 'Female', [('LUCARIO', 76), ('TALONFLAME', 75), ('PANGORO', 75)]),
+    # Blue, with the starter strong against the player's (src/pw_shadow.c picks one; his name is the player's
+    # choice, filled in at runtime)
+    ('BLUE_VENUSAUR', 'BLUE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BLUE', 'Male', [('PIDGEOT', 76), ('ALAKAZAM', 77), ('VENUSAUR', 78)]),
+    ('BLUE_CHARIZARD', 'BLUE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BLUE', 'Male', [('PIDGEOT', 76), ('ALAKAZAM', 77), ('CHARIZARD', 78)]),
+    ('BLUE_BLASTOISE', 'BLUE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BLUE', 'Male', [('PIDGEOT', 76), ('ALAKAZAM', 77), ('BLASTOISE', 78)]),
+]
+
+
+def partners():
+    camel = kt.camel
+    put = kt.put_block
+    TR = 'graphics/trainers/'
+    put('include/constants/trainers.h', ''.join(f'    TRAINER_PIC_PW_SHADOW_{p.upper()},\n' for p, _, _ in PARTNER_PICS),
+        '// END PW_SHADOW_GFX\n', 'PW_SHADOW_PARTNER_GFX')
+    put('src/data/graphics/trainers.h',
+        ''.join(f'const u32 gTrainerFrontPic_PwShadow{camel(p)}[] = INCGFX_U32("{TR}{f}", ".4bpp.smol");\n'
+                f'const u16 gTrainerPalette_PwShadow{camel(p)}[] = INCGFX_U16("{TR}{f}", ".gbapal");\n'
+                f'const u8 gTrainerBackPic_PwShadow{camel(p)}[] = INCGFX_U8("{TR}{b}", ".4bpp");\n'
+                f'const u16 gTrainerBackPicPalette_PwShadow{camel(p)}[] = INCGFX_U16("{TR}{b}", ".gbapal");\n'
+                for p, f, b in PARTNER_PICS),
+        '// END PW_SHADOW_GFX PICS\n', 'PW_SHADOW_PARTNER_GFX PICS')
+    put('src/data/graphics/trainers.h',
+        ''.join(f'    [TRAINER_PIC_PW_SHADOW_{p.upper()}] =\n    {{\n'
+                f'        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwShadow{camel(p)}, gTrainerPalette_PwShadow{camel(p)}),\n'
+                f'        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwShadow{camel(p)}, gTrainerBackPicPalette_PwShadow{camel(p)}, sBackAnims_Kanto),\n'
+                f'    }},\n' for p, _, _ in PARTNER_PICS),
+        '// END PW_SHADOW_GFX TABLE\n', 'PW_SHADOW_PARTNER_GFX TABLE')
+    # the partner ids, after the Alola story's
+    p = os.path.join(ROOT, 'include/constants/battle_partner.h')
+    s = open(p, encoding='utf-8').read()
+    first = 28
+    defs = ''.join(f'#define PARTNER_PW_SHADOW_{c} {first + i}\n' for i, (c, *_r) in enumerate(PARTNERS))
+    s = re.sub(r'\n?// BEGIN PW_SHADOW_PARTNERS.*?// END PW_SHADOW_PARTNERS\n', '\n', s, flags=re.S)
+    s = s.replace('#define PARTNER_COUNT', f'// BEGIN PW_SHADOW_PARTNERS ({TAG}): the Shadow story\'s multi battles\n'
+                  f'{defs}// END PW_SHADOW_PARTNERS\n#define PARTNER_COUNT', 1)
+    s = re.sub(r'#define PARTNER_COUNT \d+', f'#define PARTNER_COUNT {first + len(PARTNERS)}', s)
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = os.path.join(ROOT, 'src/data/battle_partners.party')
+    s = open(p, encoding='utf-8').read()
+    begin, end = '/* BEGIN PW_SHADOW_PARTNERS', '/* END PW_SHADOW_PARTNERS */'
+    s = re.sub(r'\n?' + re.escape(begin) + r'.*?' + re.escape(end) + r'\n', '', s, flags=re.S)
+    out = [f'{begin} ({TAG}) */']
+    for c, name, pic, gender, party in PARTNERS:
+        out += ['', f'=== PARTNER_PW_SHADOW_{c} ===', f'Name: {name}', 'Class: Pkmn Trainer 1', f'Pic: {pic}',
+                f'Gender: {gender}', f'Music: {gender}', 'AI: Basic Trainer', '']
+        for sp, lv in party:
+            out += [f'SPECIES_{sp}', f'Level: {lv}', P_IVS, '']
+    out.append(end)
+    s = s.rstrip('\n') + '\n\n' + '\n'.join(out) + '\n'
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+
 
 def party_text(const, t):
     s = kt.party_text(const, t)
@@ -91,12 +227,14 @@ def main():
     p = os.path.join(ROOT, 'src/data/trainers.party')
     s = open(p, encoding='utf-8').read()
     begin, end = '/* BEGIN PW_SHADOW_TRAINERS', '/* END PW_SHADOW_TRAINERS */'
-    s = re.sub(r'\n?' + re.escape(begin) + r'.*?' + re.escape(end) + r'\n', '', s, flags=re.S)
+    # (the block sits right after the Kalos update's; removing it must leave that one's end line whole)
+    s = re.sub(r'\n*' + re.escape(begin) + r'.*?' + re.escape(end) + r'\n', '\n', s, flags=re.S)
     j = s.index('/* END PW_KALOS_TRAINERS */\n') + len('/* END PW_KALOS_TRAINERS */\n')
     block = f'{begin} ({TAG}) */\n' + '\n'.join(party_text(c, t) for c, t in TRAINERS) + f'{end}\n'
-    s = s[:j] + '\n' + block + s[j:]
+    s = s[:j] + block + s[j:].lstrip('\n')
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
-    print(len(TRAINERS), 'trainers,', len(PICS), 'pics')
+    partners()
+    print(len(TRAINERS), 'trainers,', len(PICS), 'pics,', len(PARTNERS), 'partners')
 
 
 if __name__ == '__main__':

@@ -22,15 +22,62 @@ PalletTown_ProfessorOaksLab_OnTransition::
 
 @ Pokémon World: a visitor (arrived mid-story) meets Oak here and gets a starter (data/scripts/pw_visitor.inc)
 PalletTown_ProfessorOaksLab_EventScript_CheckVisitor::
+	specialvar VAR_RESULT, PW_ShadowHoldsMapScenes   @ (not while Mission 10 is under way here)
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PalletTown_ProfessorOaksLab_EventScript_CheckVisitorDaisy
 	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
 	setflag FLAG_HIDE_RIVAL_IN_LAB
 	setobjectxyperm LOCALID_OAKS_LAB_PROF_OAK, 6, 5
 	setvar VAR_TEMP_E, 1
 	return
 
+@ Oak taken by Vesper (the Shadow story): Daisy gives the Kanto partner in his place
+PalletTown_ProfessorOaksLab_EventScript_CheckVisitorDaisy::
+	setflag FLAG_HIDE_RIVAL_IN_LAB
+	setobjectxyperm LOCALID_PW_SHADOW_DAISY_LAB_FR, 6, 5
+	setvar VAR_TEMP_E, 1
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorDaisy::
+	lockall
+	setvar VAR_TEMP_E, 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	call PW_EventScript_VisitorAlignPlayer
+	applymovement LOCALID_PW_SHADOW_DAISY_LAB_FR, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PW_SHADOW_DAISY_LAB_FR, PW_Movement_ProfWalkDown5
+	waitmovement 0
+	checkmet CHAR_OAK
+	call_if_eq VAR_RESULT, TRUE, PalletTown_ProfessorOaksLab_EventScript_VisitorDaisyMet
+	call_if_eq VAR_RESULT, FALSE, PalletTown_ProfessorOaksLab_EventScript_VisitorDaisyNew
+	closemessage
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	call PW_EventScript_VisitorStarter
+	call_if_eq VAR_KT_STARTER_MON, 0, PalletTown_ProfessorOaksLab_EventScript_VisitorTookBulbasaur
+	call_if_eq VAR_KT_STARTER_MON, 1, PalletTown_ProfessorOaksLab_EventScript_VisitorTookSquirtle
+	call_if_eq VAR_KT_STARTER_MON, 2, PalletTown_ProfessorOaksLab_EventScript_VisitorTookCharmander
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox PalletTown_ProfessorOaksLab_Text_VisitorDaisyFarewell, MSGBOX_DEFAULT
+	setobjectxyperm LOCALID_PW_SHADOW_DAISY_LAB_FR, 6, 3   @ back to Oak's desk next time
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorDaisyNew::
+	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
+	msgbox PalletTown_ProfessorOaksLab_Text_VisitorDaisyGreeting, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_VisitorDaisyMet::
+	msgbox PalletTown_ProfessorOaksLab_Text_VisitorDaisyGreetingMet, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+
 PalletTown_ProfessorOaksLab_EventScript_VisitorScene::
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PalletTown_ProfessorOaksLab_EventScript_VisitorDaisy
 	lockall
 	setvar VAR_TEMP_E, 0
 	textcolor NPC_TEXT_COLOR_MALE
@@ -1738,6 +1785,36 @@ PalletTown_ProfessorOaksLab_Text_VisitorGreeting:
 	.string "every TRAINER who travels KANTO\l"
 	.string "deserves a KANTO partner.\p"
 	.string "Here, choose one!$"
+
+PalletTown_ProfessorOaksLab_Text_VisitorDaisyGreeting:
+	.string "DAISY: Oh! You must be the TRAINER\n"
+	.string "who came all the way from {STR_VAR_1}!\p"
+	.string "I'm DAISY, PROF. OAK's granddaughter.\n"
+	.string "Grandpa… isn't here right now.\p"
+	.string "He always gave TRAINERS who came\n"
+	.string "through here a POKéMON to start\l"
+	.string "them on their way.\p"
+	.string "He'd never forgive me if that\n"
+	.string "stopped while he's gone.\p"
+	.string "Every TRAINER who travels KANTO\n"
+	.string "deserves a KANTO partner.\l"
+	.string "Here, choose one!$"
+
+PalletTown_ProfessorOaksLab_Text_VisitorDaisyGreetingMet:
+	.string "DAISY: Oh! You're {PLAYER}, aren't you?\n"
+	.string "Grandpa told me you met in JOHTO.\p"
+	.string "He… isn't here right now.\p"
+	.string "But he always said every TRAINER\n"
+	.string "who travels KANTO deserves a\l"
+	.string "KANTO partner.\p"
+	.string "He'd want you to have one.\n"
+	.string "Here, choose one!$"
+
+PalletTown_ProfessorOaksLab_Text_VisitorDaisyFarewell:
+	.string "DAISY: A fine choice! That's what\n"
+	.string "Grandpa would say, anyway.\p"
+	.string "Take good care of it. When he's back,\n"
+	.string "I want him to see you two together.$"
 
 PalletTown_ProfessorOaksLab_Text_VisitorFarewell:
 	.string "OAK: Ah, a fine choice!\p"

@@ -28,6 +28,7 @@ GoldenrodCity_RadioTower_2F_Hns_EventScript_Sign1::
 
 GoldenrodCity_RadioTower_2F_Hns_EventScript_Sign2::
 	lock
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakTalkSign @ Pokémon World: the Shadow story (Professor Oak is missing)
 	msgbox GoldenrodCity_RadioTower_2F_Hns_Text_OakTalkSign, MSGBOX_SIGN
 	closemessage
 	release

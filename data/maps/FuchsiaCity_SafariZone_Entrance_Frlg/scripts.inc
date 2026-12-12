@@ -98,6 +98,8 @@ FuchsiaCity_SafariZone_Entrance_EventScript_EntryTriggerLeft::
 	end
 
 FuchsiaCity_SafariZone_Entrance_EventScript_AskEnterSafariZone::
+	specialvar VAR_RESULT, PW_ShadowSafariFree   @ Pokémon World: the Shadow story (pw_shadow.inc)
+	goto_if_eq VAR_RESULT, TRUE, PW_Shadow_EventScript_K7Enter
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FuchsiaCity_SafariZone_Entrance_Text_WelcomeToSafariZone
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight

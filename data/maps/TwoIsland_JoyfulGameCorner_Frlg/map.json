@@ -81,7 +81,7 @@
       "graphics_id": "OBJ_EVENT_GFX_PW_ALOLA_SOPHOCLES",
       "x": 10,
       "y": 6,
-      "elevation": 1,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -89,6 +89,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Alola_EventScript_Sophocles",
       "flag": "FLAG_ALOLA_VIS_GAME_CORNER_SOPHOCLES"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K2_SNUBBULL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SNUBBULL)",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_K2Snubbull",
+      "flag": "FLAG_SHADOW_VIS_K2_SNUBBULL"
     }
   ],
   "warp_events": [

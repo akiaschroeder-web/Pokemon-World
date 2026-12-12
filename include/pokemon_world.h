@@ -85,6 +85,11 @@ bool32 PW_ShadowBattleFirstTurn(void);
 bool32 PW_ShadowBattleEndTurn(void);
 bool32 PW_ShadowBattleAfterSnag(void);
 bool32 PW_ShadowBattleTalkNext(void);
+bool32 PW_ShadowBattleSwitchIn(u32 battler);   // a line when Vesper sends out Naganadel, then her Boss bird
+bool8 PW_ShadowHoldsMapScenes(void);           // Mission 10 is under way in Oak's Lab: its own scenes wait
+const u8 *PW_ShadowFrameScript(void);          // a Shadow story scene waiting on this map (TryRunOnFrameMapScript)
+void PW_ShadowWildMon(void);                   // CreateWildMon: Mission 3's wild Shadow Pokémon
+bool32 PW_ShadowKeepFireRedMap(u32 group, u32 num);   // the time skip leaves Mission 5's hideout alone
 u16 PW_KalosGfxId(u16 graphicsId);
 struct ObjectEventTemplate;
 bool32 PW_KalosHyperActive(void);

@@ -17,6 +17,15 @@
 #define SHADOW_MISSIONS         10   // per region; the 10th is the Boss Encounter
 #define SHADOW_MISSION(region, n)   ((region) * 16 + (n) - 1)
 #define SHADOW_K1               SHADOW_MISSION(SHADOW_REGION_KANTO, 1)
+#define SHADOW_K2               SHADOW_MISSION(SHADOW_REGION_KANTO, 2)
+#define SHADOW_K3               SHADOW_MISSION(SHADOW_REGION_KANTO, 3)
+#define SHADOW_K4               SHADOW_MISSION(SHADOW_REGION_KANTO, 4)
+#define SHADOW_K5               SHADOW_MISSION(SHADOW_REGION_KANTO, 5)
+#define SHADOW_K6               SHADOW_MISSION(SHADOW_REGION_KANTO, 6)
+#define SHADOW_K7               SHADOW_MISSION(SHADOW_REGION_KANTO, 7)
+#define SHADOW_K8               SHADOW_MISSION(SHADOW_REGION_KANTO, 8)
+#define SHADOW_K9               SHADOW_MISSION(SHADOW_REGION_KANTO, 9)
+#define SHADOW_K10              SHADOW_MISSION(SHADOW_REGION_KANTO, 10)
 
 // a mission's state (specialvar PW_ShadowMissionState, VAR_0x8004 = the mission)
 #define SHADOW_STATE_NO_LEADS   0   // its prerequisites aren't done (or it isn't written yet)
@@ -30,6 +39,13 @@
 // VAR_PW_SHADOW_STEP within Mission 1
 #define SHADOW_STEP_NONE        0
 #define SHADOW_STEP_JOINED      1   // Emma is following
+#define SHADOW_STEP_K2_HOME     2   // Mission 2: warped back to Two Island for the ending
+#define SHADOW_STEP_K4_BACK     3   // Mission 4: caught by a patrol, sent back to the door
+#define SHADOW_STEP_K5_OUT      4   // Mission 5: warped out to the Game Corner for the ending
+#define SHADOW_STEP_K6_SOUL     5   // Mission 6 (later Kanto): to the Soul House
+#define SHADOW_STEP_K10_DAISY   6   // Mission 10: the lab after Vesper leaves
+#define SHADOW_STEP_K7_GATE     7   // Mission 7: back at the gate for the ending
+#define SHADOW_STEP_K10_ADMIN   8   // Mission 10: the lab, staged around Vesper at its far end
 
 // Mable's board (special PW_ShadowBoardBuild / PW_ShadowBoardSelect): the list's ids
 #define SHADOW_BOARD_HEADER     0x100   // + region

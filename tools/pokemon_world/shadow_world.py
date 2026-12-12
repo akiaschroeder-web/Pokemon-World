@@ -88,6 +88,8 @@ def ow_glue():
 # ---------------------------------------------------------------- the people and triggers
 SCENE = 'FLAG_SHADOW_VIS_SCENE'
 GRUNT_M = 'OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M'
+GRUNT_F = 'OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F'
+EMMA = 'OBJ_EVENT_GFX_PW_SHADOW_EMMA'
 # map -> [(local id suffix, gfx, x, y, movement, script, flag)]
 PEOPLE = {
     'OneIsland_PokemonCenter_1F_Frlg': [
@@ -114,8 +116,279 @@ PEOPLE = {
         ('K1_WES', 'OBJ_EVENT_GFX_PW_SHADOW_WES_NPC', 5, 5, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
         ('K1_MICHAEL', 'OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC', 5, 5, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
     ],
+    # Mission 2: Emma by Lostelle's house; two kids with their "gift" Pokémon; the ending's Emma and Lostelle
+    'TwoIsland_Frlg': [
+        ('K2_EMMA', EMMA, 38, 10, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K2Emma', 'FLAG_SHADOW_VIS_K2_EMMA'),
+        ('K2_BOY', 'OBJ_EVENT_GFX_LITTLE_BOY_FRLG', 35, 12, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K2Boy',
+         'FLAG_SHADOW_VIS_K2_KIDS'),
+        ('K2_POOCHYENA', 'OBJ_EVENT_GFX_SPECIES(POOCHYENA)', 34, 12, 'MOVEMENT_TYPE_FACE_RIGHT',
+         'PW_Shadow_EventScript_K2Poochyena', 'FLAG_SHADOW_VIS_K2_KIDS'),
+        ('K2_GIRL', 'OBJ_EVENT_GFX_LASS_FRLG', 19, 11, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K2Girl',
+         'FLAG_SHADOW_VIS_K2_KIDS'),
+        ('K2_SHELLDER', 'OBJ_EVENT_GFX_SPECIES(SHELLDER)', 20, 11, 'MOVEMENT_TYPE_FACE_LEFT',
+         'PW_Shadow_EventScript_K2Shellder', 'FLAG_SHADOW_VIS_K2_KIDS'),
+        ('K2_END_EMMA', EMMA, 40, 11, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', SCENE),
+        ('K2_END_LOSTELLE', 'OBJ_EVENT_GFX_LITTLE_GIRL_FRLG', 39, 9, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ],
+    'TwoIsland_JoyfulGameCorner_Frlg': [
+        ('K2_SNUBBULL', 'OBJ_EVENT_GFX_SPECIES(SNUBBULL)', 7, 5, 'MOVEMENT_TYPE_FACE_LEFT',
+         'PW_Shadow_EventScript_K2Snubbull', 'FLAG_SHADOW_VIS_K2_SNUBBULL'),
+    ],
+    # the gift-giver below the house on Cape Brink; he turns out to be R-21
+    'TwoIsland_CapeBrink_Frlg': [
+        ('K2_OLDMAN', 'OBJ_EVENT_GFX_OLD_MAN_1', 12, 17, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K2OldMan',
+         'FLAG_SHADOW_VIS_K2_OLDMAN'),
+        ('K2_R21', GRUNT_M, 12, 17, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+        ('K2_SCENE_EMMA', EMMA, 12, 19, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 3: Emma outside Lorelei's house; the back cavern of Icefall Cave
+    'FourIsland_Frlg': [
+        ('K3_EMMA', EMMA, 34, 24, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K3Emma', 'FLAG_SHADOW_VIS_K3_EMMA'),
+    ],
+    'FourIsland_IcefallCave_Back_Frlg': [
+        ('K3_SCI', 'OBJ_EVENT_GFX_SCIENTIST', 12, 14, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_SHADOW_VIS_K3_CAVERN'),
+        ('K3_R33', GRUNT_M, 11, 14, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K3_CAVERN'),
+        ('K3_SNORUNT', 'OBJ_EVENT_GFX_SPECIES(SNORUNT)', 13, 14, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K3_LORELEI', 'OBJ_EVENT_GFX_LORELEI', 12, 22, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K3_SCENE_EMMA', EMMA, 11, 20, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 4: Emma by the warehouse; three guards in the meadow; inside, two patrols and the back office
+    'FiveIsland_Meadow_Frlg': [
+        ('K4_EMMA', EMMA, 13, 23, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K4Emma', 'FLAG_SHADOW_VIS_K4_EMMA'),
+        ('K4_R41', GRUNT_F, 17, 5, 'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Shadow_EventScript_K4R41', 'FLAG_SHADOW_VIS_K4_GUARDS', 3),
+        ('K4_R42', GRUNT_M, 11, 27, 'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Shadow_EventScript_K4R42', 'FLAG_SHADOW_VIS_K4_GUARDS', 3),
+        ('K4_R43', GRUNT_M, 18, 18, 'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Shadow_EventScript_K4R43', 'FLAG_SHADOW_VIS_K4_GUARDS', 3),
+    ],
+    'FiveIsland_RocketWarehouse_Frlg': [
+        ('K4_R44', GRUNT_M, 23, 19, 'MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT', 'PW_Shadow_EventScript_K4R44',
+         'FLAG_SHADOW_VIS_K4_INSIDE', 4),
+        ('K4_R45', GRUNT_F, 26, 16, 'MOVEMENT_TYPE_WALK_UP_AND_DOWN', 'PW_Shadow_EventScript_K4R45',
+         'FLAG_SHADOW_VIS_K4_INSIDE', 4),
+        ('K4_SCI', 'OBJ_EVENT_GFX_SCIENTIST', 25, 11, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K4Sci',
+         'FLAG_SHADOW_VIS_K4_INSIDE'),
+        ('K4_SCENE_EMMA', EMMA, 24, 25, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K4_END_EMMA', EMMA, 24, 13, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 5: Emma at a slot machine (each era's Game Corner); the hideout under it
+    'CeladonCity_GameCorner_Frlg': [
+        ('K5_EMMA_FR', EMMA, 4, 9, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K5EmmaFR', 'FLAG_SHADOW_VIS_K5_EMMA_FR'),
+    ],
+    'CeladonCity_GameCorner_Hns': [
+        ('K5_EMMA_HG', EMMA, 4, 7, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K5EmmaHG', 'FLAG_SHADOW_VIS_K5_EMMA_HG'),
+        ('K5_GUARD', 'OBJ_EVENT_GFX_WORKER_M', 10, 3, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K5_GUARD'),
+    ],
+    'RocketHideout_B1F_Frlg': [
+        ('K5_ERIKA', 'OBJ_EVENT_GFX_ERIKA', 15, 5, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K5_R51', GRUNT_M, 16, 3, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K5R51', 'FLAG_SHADOW_VIS_K5_HIDEOUT', 2),
+    ],
+    'RocketHideout_B2F_Frlg': [
+        ('K5_R52', GRUNT_F, 28, 5, 'MOVEMENT_TYPE_FACE_UP', 'PW_Shadow_EventScript_K5R52', 'FLAG_SHADOW_VIS_K5_HIDEOUT', 2),
+    ],
+    'RocketHideout_B3F_Frlg': [
+        ('K5_R53', GRUNT_M, 15, 19, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K5_HIDEOUT'),
+        ('K5_R54', GRUNT_F, 16, 19, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K5_HIDEOUT'),
+        ('K5_ERIKA3', 'OBJ_EVENT_GFX_ERIKA', 16, 24, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K5_SCENE_EMMA', EMMA, 15, 21, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K5_MON1', 'OBJ_EVENT_GFX_SPECIES(GROWLITHE)', 10, 19, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+        ('K5_MON2', 'OBJ_EVENT_GFX_SPECIES(PONYTA)', 11, 19, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+        ('K5_MON3', 'OBJ_EVENT_GFX_SPECIES(EEVEE)', 12, 19, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ],
+    # Mission 6, FireRed era: Emma inside Pokémon Tower; grunts in Channeler robes on 3F-5F; Mr. Fuji on 7F
+    'PokemonTower_1F_Frlg': [
+        ('K6_EMMA_FR', EMMA, 13, 16, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K6EmmaFR', 'FLAG_SHADOW_VIS_K6_EMMA_FR'),
+    ],
+    'PokemonTower_3F_Frlg': [
+        ('K6_D61', 'OBJ_EVENT_GFX_CHANNELER', 19, 6, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K6D61', 'FLAG_SHADOW_VIS_K6_D61'),
+        ('K6_R61', GRUNT_F, 19, 6, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', SCENE),
+    ],
+    'PokemonTower_4F_Frlg': [
+        ('K6_D62', 'OBJ_EVENT_GFX_CHANNELER', 10, 13, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K6D62', 'FLAG_SHADOW_VIS_K6_D62'),
+        ('K6_R62', GRUNT_F, 10, 13, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ],
+    'PokemonTower_5F_Frlg': [
+        ('K6_D63', 'OBJ_EVENT_GFX_CHANNELER', 12, 6, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K6D63', 'FLAG_SHADOW_VIS_K6_D63'),
+        ('K6_R63', GRUNT_M, 12, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ],
+    'PokemonTower_7F_Frlg': [
+        ('K6_FUJI', 'OBJ_EVENT_GFX_MR_FUJI', 12, 5, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K6_TOWER'),
+        ('K6_GENGAR', 'OBJ_EVENT_GFX_SPECIES(GENGAR)', 13, 5, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', 'FLAG_SHADOW_VIS_K6_TOWER'),
+        ('K6_SCENE_EMMA', EMMA, 11, 9, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 6, later Kanto: Emma outside the Radio Tower; its grunts and "DJ"; Mr. Fuji's Soul House
+    'LavenderTown_Hns': [
+        ('K6_EMMA_HG', EMMA, 23, 7, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K6EmmaHG', 'FLAG_SHADOW_VIS_K6_EMMA_HG'),
+    ],
+    'LavenderTown_RadioStation_Hns': [
+        ('K6_H61', GRUNT_M, 3, 6, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K6H61', 'FLAG_SHADOW_VIS_K6_STATION', 2),
+        ('K6_H62', GRUNT_F, 10, 5, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K6H62', 'FLAG_SHADOW_VIS_K6_STATION', 4),
+        ('K6_DJ', GRUNT_M, 11, 2, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K6DJ', 'FLAG_SHADOW_VIS_K6_STATION'),
+    ],
+    'LavenderTown_SoulHouse_Hns': [
+        ('K6_SOUL_EMMA', EMMA, 12, 16, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 7, FireRed era: Emma at the gate; the trail's poachers in the Center, East and North; the camp in the North
+    'FuchsiaCity_SafariZone_Entrance_Frlg': [
+        ('K7F_EMMA', EMMA, 3, 5, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K7EmmaFR', 'FLAG_SHADOW_VIS_K7_EMMA_FR'),
+    ],
+    'SafariZone_Center_Frlg': [
+        ('K7F_R71', GRUNT_M, 20, 22, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K7R71', 'FLAG_SHADOW_VIS_K7_ZONE', 5),
+    ],
+    'SafariZone_East_Frlg': [
+        ('K7F_R72', GRUNT_F, 14, 28, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K7R72', 'FLAG_SHADOW_VIS_K7_ZONE', 5),
+    ],
+    'SafariZone_North_Frlg': [
+        ('K7F_R73', GRUNT_M, 44, 31, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K7R73', 'FLAG_SHADOW_VIS_K7_ZONE', 3),
+        ('K7F_R74', GRUNT_M, 36, 22, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7F_R75', GRUNT_F, 37, 22, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7F_MON1', 'OBJ_EVENT_GFX_SPECIES(TAUROS)', 34, 20, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7F_MON2', 'OBJ_EVENT_GFX_SPECIES(KANGASKHAN)', 36, 20, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7F_MON3', 'OBJ_EVENT_GFX_SPECIES(CHANSEY)', 38, 20, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7F_NINJA', 'OBJ_EVENT_GFX_KOGA', 37, 27, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K7F_SCENE_EMMA', EMMA, 37, 28, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 7, later Kanto: Emma at the gate; the trail and the camp on the Beach
+    'FuchsiaCity_SafariZoneEntrance_Hns': [
+        ('K7H_EMMA', EMMA, 8, 8, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K7EmmaHG', 'FLAG_SHADOW_VIS_K7_EMMA_HG'),
+    ],
+    'FuchsiaCity_SafariZoneBeach_Hns': [
+        ('K7H_R71', GRUNT_M, 17, 35, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_K7R71', 'FLAG_SHADOW_VIS_K7_ZONE', 4),
+        ('K7H_R72', GRUNT_F, 24, 30, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K7R72', 'FLAG_SHADOW_VIS_K7_ZONE', 4),
+        ('K7H_R73', GRUNT_M, 27, 27, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K7R73', 'FLAG_SHADOW_VIS_K7_ZONE', 5),
+        ('K7H_R74', GRUNT_M, 15, 23, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7H_R75', GRUNT_F, 15, 22, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7H_MON1', 'OBJ_EVENT_GFX_SPECIES(TAUROS)', 12, 22, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7H_MON2', 'OBJ_EVENT_GFX_SPECIES(KANGASKHAN)', 12, 23, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7H_MON3', 'OBJ_EVENT_GFX_SPECIES(CHANSEY)', 11, 24, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K7_ZONE'),
+        ('K7H_NINJA', 'OBJ_EVENT_GFX_HNS_JANINE', 20, 24, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', SCENE),
+        ('K7H_SCENE_EMMA', EMMA, 20, 26, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 8, FireRed era: Emma in Silph Co.'s lobby; the three new hires on 7F
+    'SilphCo_1F_Frlg': [
+        ('K8_EMMA_FR', EMMA, 8, 18, 'MOVEMENT_TYPE_FACE_UP', 'PW_Shadow_EventScript_K8EmmaFR', 'FLAG_SHADOW_VIS_K8_EMMA_FR'),
+    ],
+    'SilphCo_7F_Frlg': [
+        ('K8_SCI_A', 'OBJ_EVENT_GFX_SCIENTIST', 23, 10, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K8SciA', 'FLAG_SHADOW_VIS_K8_SILPH'),
+        ('K8_SCI_B', 'OBJ_EVENT_GFX_SCIENTIST', 25, 10, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K8SciB', 'FLAG_SHADOW_VIS_K8_SILPH'),
+        ('K8_SCI_C', 'OBJ_EVENT_GFX_SCIENTIST', 27, 10, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K8SciC', 'FLAG_SHADOW_VIS_K8_SILPH'),
+        ('K8_R81', GRUNT_M, 25, 10, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+        ('K8_R82', GRUNT_F, 27, 10, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+        ('K8_PRESIDENT', 'OBJ_EVENT_GFX_OLD_MAN_2', 22, 12, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+        ('K8_SCENE_EMMA', EMMA, 24, 12, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 8, later Kanto: the Magnet Train station's lobby, its "freight" being loaded
+    'SaffronCity_TrainStation_Hns': [
+        ('K8_EMMA_HG', EMMA, 142, 24, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K8EmmaHG', 'FLAG_SHADOW_VIS_K8_EMMA_HG'),
+        ('K8_H81', GRUNT_M, 138, 21, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K8_PLATFORM'),
+        ('K8_H82', GRUNT_F, 136, 21, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K8_PLATFORM'),
+        ('K8_CRATE1', 'OBJ_EVENT_GFX_MOVING_BOX', 136, 22, 'MOVEMENT_TYPE_NONE', '0x0', 'FLAG_SHADOW_VIS_K8_PLATFORM'),
+        ('K8_CRATE2', 'OBJ_EVENT_GFX_MOVING_BOX', 138, 22, 'MOVEMENT_TYPE_NONE', '0x0', 'FLAG_SHADOW_VIS_K8_PLATFORM'),
+        ('K8_MON1', 'OBJ_EVENT_GFX_SPECIES(MAGNEMITE)', 136, 22, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+        ('K8_MON2', 'OBJ_EVENT_GFX_SPECIES(ELEKID)', 138, 22, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+        ('K8_WORKER', 'OBJ_EVENT_GFX_WORKER_M', 141, 22, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', SCENE),
+        ('K8_SCENE_EMMA_HG', EMMA, 139, 25, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 9, FireRed era: Emma outside the lab; Blaine; the quiz door's guards; the testing room
+    'CinnabarIsland_Frlg': [
+        ('K9_EMMA_FR', EMMA, 10, 10, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K9EmmaFR', 'FLAG_SHADOW_VIS_K9_EMMA_FR'),
+        ('K9_BLAINE_FR', 'OBJ_EVENT_GFX_BLAINE', 12, 14, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    'CinnabarIsland_PokemonLab_Entrance_Frlg': [
+        ('K9_BLAINE_IN', 'OBJ_EVENT_GFX_BLAINE', 23, 7, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_SHADOW_VIS_K9_LAB'),
+        ('K9_R91', GRUNT_M, 24, 6, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+        ('K9_R92', GRUNT_F, 24, 6, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+        ('K9_R93', GRUNT_M, 24, 6, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+    ],
+    'CinnabarIsland_PokemonLab_ExperimentRoom_Frlg': [
+        ('K9L_SCI', 'OBJ_EVENT_GFX_SCIENTIST', 6, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K9_LAB'),
+        ('K9L_R94', GRUNT_M, 5, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K9_LAB'),
+        ('K9L_BLAINE', 'OBJ_EVENT_GFX_BLAINE', 8, 8, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K9L_SCENE_EMMA', EMMA, 7, 9, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 9, later Kanto: Emma by the Pokémon Center; the dig through the ruins
+    'CinnabarIsland_Hns': [
+        ('K9_EMMA_HG', EMMA, 43, 31, 'MOVEMENT_TYPE_FACE_UP', 'PW_Shadow_EventScript_K9EmmaHG', 'FLAG_SHADOW_VIS_K9_EMMA_HG'),
+        ('K9_BLAINE_HG', 'OBJ_EVENT_GFX_BLAINE', 40, 33, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K9_H91', GRUNT_M, 39, 23, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K9H91', 'FLAG_SHADOW_VIS_K9_RUINS', 3),
+        ('K9_H92', GRUNT_F, 32, 18, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K9H92', 'FLAG_SHADOW_VIS_K9_RUINS', 4),
+        ('K9_H93', GRUNT_M, 47, 16, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K9H93', 'FLAG_SHADOW_VIS_K9_RUINS', 4),
+        ('K9R_SCI', 'OBJ_EVENT_GFX_SCIENTIST', 39, 11, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K9_RUINS'),
+        ('K9R_R94', GRUNT_M, 41, 11, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K9_RUINS'),
+        ('K9R_BLAINE', 'OBJ_EVENT_GFX_BLAINE', 41, 14, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K9R_SCENE_EMMA', EMMA, 40, 14, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    # Mission 10: Emma at the bottom of Route 1; Pallet Town held by Cipher; the boss in Oak's Lab
+    'Route1_Frlg': [
+        ('K10_EMMA_FR', EMMA, 12, 33, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K10EmmaFR', 'FLAG_SHADOW_VIS_K10_EMMA_FR'),
+    ],
+    'Route1_Hns': [
+        ('K10_EMMA_HG', EMMA, 12, 33, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_K10EmmaHG', 'FLAG_SHADOW_VIS_K10_EMMA_HG'),
+    ],
+    'PalletTown_Frlg': [
+        ('K10TF_R101', GRUNT_M, 13, 3, 'MOVEMENT_TYPE_FACE_UP', 'PW_Shadow_EventScript_K10R101', 'FLAG_SHADOW_VIS_K10_TOWN', 2),
+        ('K10TF_R102', GRUNT_F, 7, 8, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K10R102', 'FLAG_SHADOW_VIS_K10_TOWN', 2),
+        ('K10TF_WES', 'OBJ_EVENT_GFX_PW_SHADOW_WES_NPC', 16, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_WES'),
+        ('K10TF_MICHAEL', 'OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC', 16, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_MICHAEL'),
+        ('K10TF_UMBREON', 'OBJ_EVENT_GFX_SPECIES(UMBREON)', 15, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_WES'),
+        ('K10TF_ESPEON', 'OBJ_EVENT_GFX_SPECIES(ESPEON)', 17, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_WES'),
+        ('K10TF_R103', GRUNT_M, 15, 15, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_SHADOW_VIS_K10_TOWN'),
+        ('K10TF_R104', GRUNT_F, 17, 15, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_SHADOW_VIS_K10_TOWN'),
+        ('K10TF_SCENE_EMMA', EMMA, 12, 13, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ],
+    'PalletTown_Hns': [
+        ('K10TH_R101', GRUNT_M, 13, 3, 'MOVEMENT_TYPE_FACE_UP', 'PW_Shadow_EventScript_K10R101', 'FLAG_SHADOW_VIS_K10_TOWN', 2),
+        ('K10TH_R102', GRUNT_F, 7, 8, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_K10R102', 'FLAG_SHADOW_VIS_K10_TOWN', 2),
+        ('K10TH_WES', 'OBJ_EVENT_GFX_PW_SHADOW_WES_NPC', 16, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_WES'),
+        ('K10TH_MICHAEL', 'OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC', 16, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_MICHAEL'),
+        ('K10TH_UMBREON', 'OBJ_EVENT_GFX_SPECIES(UMBREON)', 15, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_WES'),
+        ('K10TH_ESPEON', 'OBJ_EVENT_GFX_SPECIES(ESPEON)', 17, 14, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_WES'),
+        ('K10TH_R103', GRUNT_M, 15, 15, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_SHADOW_VIS_K10_TOWN'),
+        ('K10TH_R104', GRUNT_F, 17, 15, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_SHADOW_VIS_K10_TOWN'),
+        ('K10TH_SCENE_EMMA', EMMA, 12, 13, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ],
+    'PalletTown_ProfessorOaksLab_Frlg': [
+        ('DAISY_LAB_FR', 'OBJ_EVENT_GFX_DAISY', 6, 3, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_DaisyLab', 'FLAG_SHADOW_VIS_DAISY_LAB'),
+        ('K10F_R105', GRUNT_M, 6, 9, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_FRONT'),
+        ('K10F_R106', GRUNT_F, 7, 9, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_FRONT'),
+        ('K10F_R105B', GRUNT_M, 4, 5, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_BACK'),
+        ('K10F_R106B', GRUNT_F, 9, 5, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_BACK'),
+        ('K10F_VESPER', 'OBJ_EVENT_GFX_PW_SHADOW_VESPER', 7, 3, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_SHADOW_VIS_K10_LAB'),
+        ('K10F_OAK', 'OBJ_EVENT_GFX_PROF_OAK', 6, 3, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_LAB'),
+        ('K10F_NAGANADEL', 'OBJ_EVENT_GFX_SPECIES(NAGANADEL)', 4, 2, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+        ('K10F_BLUE', 'OBJ_EVENT_GFX_BLUE', 6, 12, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10F_WES_IN', 'OBJ_EVENT_GFX_PW_SHADOW_WES_NPC', 6, 12, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10F_MICHAEL_IN', 'OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC', 6, 12, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10F_DAISY', 'OBJ_EVENT_GFX_DAISY', 6, 12, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10F_SCENE_EMMA', EMMA, 6, 11, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10F_SCENE_EMMA2', EMMA, 5, 7, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
+    'PalletTown_Lab_Hns': [
+        ('DAISY_LAB_HG', 'OBJ_EVENT_GFX_DAISY', 13, 11, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Shadow_EventScript_DaisyLab', 'FLAG_SHADOW_VIS_DAISY_LAB'),
+        ('K10H_R105', GRUNT_M, 13, 17, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_FRONT'),
+        ('K10H_R106', GRUNT_F, 14, 17, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_FRONT'),
+        ('K10H_R105B', GRUNT_M, 10, 11, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_BACK'),
+        ('K10H_R106B', GRUNT_F, 17, 11, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_BACK'),
+        ('K10H_VESPER', 'OBJ_EVENT_GFX_PW_SHADOW_VESPER', 14, 11, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_SHADOW_VIS_K10_LAB'),
+        ('K10H_OAK', 'OBJ_EVENT_GFX_PROF_OAK', 13, 11, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_SHADOW_VIS_K10_LAB'),
+        ('K10H_NAGANADEL', 'OBJ_EVENT_GFX_SPECIES(NAGANADEL)', 11, 10, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+        ('K10H_BLUE', 'OBJ_EVENT_GFX_BLUE', 13, 20, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10H_WES_IN', 'OBJ_EVENT_GFX_PW_SHADOW_WES_NPC', 13, 20, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10H_MICHAEL_IN', 'OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC', 13, 20, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10H_DAISY', 'OBJ_EVENT_GFX_DAISY', 13, 20, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10H_SCENE_EMMA', EMMA, 13, 19, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+        ('K10H_SCENE_EMMA2', EMMA, 12, 13, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ],
 }
 # map -> [(x, y, flag, script)]: the ambush from the east (x 11) or the south (y 11)
+# Professor Oak is missing: the people standing in for him
+PEOPLE.setdefault('PokemonLeague_HallOfFame_Frlg', []).append(
+    ('HOF_BLUE', 'OBJ_EVENT_GFX_BLUE', 6, 4, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', 'FLAG_SHADOW_VIS_HOF_BLUE'))
+PEOPLE.setdefault('OlivineCity_PortInside_Hns', []).append(
+    ('OLIVINE_AIDE', 'OBJ_EVENT_GFX_SCIENTIST', 8, 16, 'MOVEMENT_TYPE_FACE_UP', 'PW_Shadow_EventScript_OakOlivine',
+     'FLAG_SHADOW_VIS_AIDE_OLIVINE'))
+PEOPLE.setdefault('Route224', []).append(
+    ('R224_ROWAN', 'OBJ_EVENT_GFX_SINNOH_ROWAN', 37, 13, 'MOVEMENT_TYPE_FACE_UP', 'PW_Shadow_EventScript_OakRowan',
+     'FLAG_SHADOW_VIS_ROWAN_R224'))
+
 TRIGGERS = {
     'ThreeIsland_Frlg': [(11, 7, 'FLAG_SHADOW_TRIG_K1_AMBUSH', 'PW_Shadow_EventScript_K1AmbushE7'),
                          (11, 8, 'FLAG_SHADOW_TRIG_K1_AMBUSH', 'PW_Shadow_EventScript_K1AmbushE8'),
@@ -124,7 +397,57 @@ TRIGGERS = {
                          (8, 11, 'FLAG_SHADOW_TRIG_K1_AMBUSH', 'PW_Shadow_EventScript_K1AmbushS8'),
                          (9, 11, 'FLAG_SHADOW_TRIG_K1_AMBUSH', 'PW_Shadow_EventScript_K1AmbushS9'),
                          (10, 11, 'FLAG_SHADOW_TRIG_K1_AMBUSH', 'PW_Shadow_EventScript_K1AmbushS10')],
+    # Mission 3: the way into the back cavern (live while the scientist is there)
+    'FourIsland_IcefallCave_Back_Frlg': [(11, 19, 'FLAG_SHADOW_VIS_K3_CAVERN', 'PW_Shadow_EventScript_K3CaveL', 0),
+                                         (12, 19, 'FLAG_SHADOW_VIS_K3_CAVERN', 'PW_Shadow_EventScript_K3CaveR', 0)],
+    # Mission 4: the step in front of the warehouse door; just inside the door
+    'FiveIsland_Meadow_Frlg': [(12, 22, 'FLAG_SHADOW_TRIG_K4_DOOR', 'PW_Shadow_EventScript_K4Door')],
+    'FiveIsland_RocketWarehouse_Frlg': [(24, 24, 'FLAG_SHADOW_VIS_K4_INSIDE', 'PW_Shadow_EventScript_K4Inside', 0)],
+    # Mission 5: the foot of the stairs (Erika); in front of R-53 and R-54
+    'RocketHideout_B1F_Frlg': [(13, 2, 'FLAG_SHADOW_TRIG_K5_ERIKA', 'PW_Shadow_EventScript_K5Erika'),
+                               (12, 3, 'FLAG_SHADOW_TRIG_K5_ERIKA', 'PW_Shadow_EventScript_K5Erika')],
+    # Mission 10: walking up to the lab's fence; stepping into the lab
+    'PalletTown_Frlg': [(x, y, 'FLAG_SHADOW_TRIG_K10_FENCE', 'PW_Shadow_EventScript_K10FenceTF') for x in (12, 20) for y in (14, 15)],
+    'PalletTown_Hns': [(x, y, 'FLAG_SHADOW_TRIG_K10_FENCE', 'PW_Shadow_EventScript_K10FenceTH') for x in (12, 20) for y in (14, 15)],
+    'PalletTown_ProfessorOaksLab_Frlg': [(x, 11, 'FLAG_SHADOW_TRIG_K10_LAB', 'PW_Shadow_EventScript_K10LabF') for x in (5, 6, 7)],
+    'PalletTown_Lab_Hns': [(13, 19, 'FLAG_SHADOW_TRIG_K10_LAB', 'PW_Shadow_EventScript_K10LabH')],
+    # Mission 9: the testing room's quiz door (FireRed era); the fossil machine (both eras)
+    'CinnabarIsland_PokemonLab_Entrance_Frlg': [(25, 6, 'FLAG_SHADOW_TRIG_K9_BLAINE', 'PW_Shadow_EventScript_K9Quiz')],
+    'CinnabarIsland_PokemonLab_ExperimentRoom_Frlg': [(x, 8, 'FLAG_SHADOW_TRIG_K9_DIG', 'PW_Shadow_EventScript_K9DigL') for x in (6, 7, 8)],
+    'CinnabarIsland_Hns': [(x, 13, 'FLAG_SHADOW_TRIG_K9_DIG', 'PW_Shadow_EventScript_K9DigR') for x in range(37, 46)],
+    # Mission 8 (later Kanto): walking up to the crates
+    'SaffronCity_TrainStation_Hns': [(x, 24, 'FLAG_SHADOW_TRIG_K8_PLATFORM', 'PW_Shadow_EventScript_K8Platform') for x in range(135, 140)],
+    # Mission 7: the camp comes into view (FireRed: both ways north; later Kanto: up from the beach)
+    'SafariZone_North_Frlg': [(x, y, 'FLAG_SHADOW_TRIG_K7_CAMP', 'PW_Shadow_EventScript_K7CampF')
+                              for x, y in [(37, 27), (38, 27), (29, 26), (30, 26), (31, 26), (32, 26), (33, 26)]],
+    'FuchsiaCity_SafariZoneBeach_Hns': [(x, 25, 'FLAG_SHADOW_TRIG_K7_CAMP', 'PW_Shadow_EventScript_K7CampH') for x in (19, 20, 21)],
+    # Mission 6: next to a robed grunt (live until he's beaten); in front of Mr. Fuji on 7F
+    'PokemonTower_3F_Frlg': [(19, 5, 'FLAG_SHADOW_VIS_K6_D61', 'PW_Shadow_EventScript_K6Near61', 0),
+                             (19, 7, 'FLAG_SHADOW_VIS_K6_D61', 'PW_Shadow_EventScript_K6Near61', 0)],
+    'PokemonTower_4F_Frlg': [(9, 13, 'FLAG_SHADOW_VIS_K6_D62', 'PW_Shadow_EventScript_K6Near62', 0),
+                             (11, 13, 'FLAG_SHADOW_VIS_K6_D62', 'PW_Shadow_EventScript_K6Near62', 0),
+                             (10, 12, 'FLAG_SHADOW_VIS_K6_D62', 'PW_Shadow_EventScript_K6Near62', 0),
+                             (10, 14, 'FLAG_SHADOW_VIS_K6_D62', 'PW_Shadow_EventScript_K6Near62', 0)],
+    'PokemonTower_5F_Frlg': [(11, 6, 'FLAG_SHADOW_VIS_K6_D63', 'PW_Shadow_EventScript_K6Near63', 0),
+                             (13, 6, 'FLAG_SHADOW_VIS_K6_D63', 'PW_Shadow_EventScript_K6Near63', 0),
+                             (12, 5, 'FLAG_SHADOW_VIS_K6_D63', 'PW_Shadow_EventScript_K6Near63', 0)],
+    'PokemonTower_7F_Frlg': [(x, 8, 'FLAG_SHADOW_TRIG_K6_TOP', 'PW_Shadow_EventScript_K6Top') for x in range(9, 14)],
+    'RocketHideout_B3F_Frlg': [(15, 20, 'FLAG_SHADOW_VIS_K5_HIDEOUT', 'PW_Shadow_EventScript_K5Block', 0),
+                               (16, 20, 'FLAG_SHADOW_VIS_K5_HIDEOUT', 'PW_Shadow_EventScript_K5Block', 0)],
 }
+
+
+# existing objects given a computed flag: map -> [(x, y, graphics, flag)]
+REFLAG = {
+    'PalletTown_ProfessorOaksLab_Frlg': [(6, 3, 'OBJ_EVENT_GFX_PROF_OAK', 'FLAG_SHADOW_VIS_OAK_LAB_FR')],
+    'PalletTown_Lab_Hns': [(13, 11, 'OBJ_EVENT_GFX_PROF_OAK', 'FLAG_SHADOW_VIS_OAK_LAB_HG')],
+    # Daisy moves to the lab while Oak's missing
+    'PalletTown_RivalsHouse_Frlg': [(10, 6, 'OBJ_EVENT_GFX_DAISY', 'FLAG_SHADOW_VIS_DAISY_HOME')],
+    'PalletTown_House2_Hns': [(5, 4, 'OBJ_EVENT_GFX_GIRL_1', 'FLAG_SHADOW_VIS_DAISY_HOME')],
+}
+# Professor Oak is missing: Oak's own objects, hidden
+REFLAG['PokemonLeague_HallOfFame_Frlg'] = [(6, 4, 'OBJ_EVENT_GFX_PROF_OAK', 'FLAG_SHADOW_VIS_OAK_HOF')]
+REFLAG['OlivineCity_PortInside_Hns'] = [(8, 16, 'OBJ_EVENT_GFX_PROF_OAK', 'FLAG_SHADOW_VIS_OAK_OLIVINE')]
 
 
 def ours(e):
@@ -132,9 +455,13 @@ def ours(e):
 
 
 def place():
-    for m in sorted(set(PEOPLE) | set(TRIGGERS)):
+    for m in sorted(set(PEOPLE) | set(TRIGGERS) | set(REFLAG)):
         p = f'data/maps/{m}/map.json'
         j = kw.load_json(p)
+        for x, y, gfx, flag in REFLAG.get(m, []):
+            hits = [o for o in j['object_events'] if o['x'] == x and o['y'] == y and o['graphics_id'] == gfx and not ours(o)]
+            assert len(hits) == 1, (m, x, y)
+            hits[0]['flag'] = flag
         w, h, cells, _ = kw.blocks(m)
 
         def elev(x, y):
@@ -142,14 +469,21 @@ def place():
             return cells[y * w + x] >> 12
 
         j['object_events'] = [o for o in j['object_events'] if not ours(o)]
-        for local, gfx, x, y, move, script, flag in PEOPLE.get(m, []):
+        for person in PEOPLE.get(m, []):
+            local, gfx, x, y, move, script, flag = person[:7]
             # scene actors placed off the walkable ground take the elevation of where they land
-            j['object_events'].append(kw.obj(f'LOCALID_PW_SHADOW_{local}', gfx, x, y, script,
-                                             elev(x, y if y >= 7 or m != 'ThreeIsland_Frlg' else 8), move, flag=flag))
+            o = kw.obj(f'LOCALID_PW_SHADOW_{local}', gfx, x, y, script,
+                       elev(x, y if y >= 7 or m != 'ThreeIsland_Frlg' else 8), move, flag=flag)
+            if len(person) > 7:    # a Trainer who sees the player: (sight)
+                o['trainer_type'] = 'TRAINER_TYPE_NORMAL'
+                o['trainer_sight_or_berry_tree_id'] = str(person[7])
+            j['object_events'].append(o)
         j['coord_events'] = [c for c in j.get('coord_events', []) if not ours(c)]
-        for x, y, flag, script in TRIGGERS.get(m, []):
+        for trig in TRIGGERS.get(m, []):
+            x, y, flag, script = trig[:4]
+            value = trig[4] if len(trig) > 4 else 1     # computed flags: 1 = the trigger is live
             j['coord_events'].append({'type': 'trigger', 'x': x, 'y': y, 'elevation': elev(x, y), 'var': flag,
-                                      'var_value': '1', 'script': script})
+                                      'var_value': str(value), 'script': script})
         kw.save_json(p, j)
 
 

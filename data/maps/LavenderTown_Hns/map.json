@@ -265,6 +265,20 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "NULL",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K6_EMMA_HG",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 23,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_K6EmmaHG",
+      "flag": "FLAG_SHADOW_VIS_K6_EMMA_HG"
     }
   ],
   "warp_events": [

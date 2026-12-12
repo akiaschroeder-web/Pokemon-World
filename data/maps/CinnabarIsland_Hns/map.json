@@ -182,6 +182,132 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CinnabarIsland_Hns_EventScript_Blaine",
       "flag": "FLAG_HIDE_CINNABAR_BLAINE"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9_EMMA_HG",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 43,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_K9EmmaHG",
+      "flag": "FLAG_SHADOW_VIS_K9_EMMA_HG"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9_BLAINE_HG",
+      "graphics_id": "OBJ_EVENT_GFX_BLAINE",
+      "x": 40,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9_H91",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 39,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_Shadow_EventScript_K9H91",
+      "flag": "FLAG_SHADOW_VIS_K9_RUINS"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9_H92",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 32,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "PW_Shadow_EventScript_K9H92",
+      "flag": "FLAG_SHADOW_VIS_K9_RUINS"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9_H93",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 47,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "PW_Shadow_EventScript_K9H93",
+      "flag": "FLAG_SHADOW_VIS_K9_RUINS"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9R_SCI",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 39,
+      "y": 11,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K9_RUINS"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9R_R94",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 41,
+      "y": 11,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K9_RUINS"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9R_BLAINE",
+      "graphics_id": "OBJ_EVENT_GFX_BLAINE",
+      "x": 41,
+      "y": 14,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K9R_SCENE_EMMA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 40,
+      "y": 14,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
     }
   ],
   "warp_events": [
@@ -200,7 +326,89 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 40,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 44,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    },
+    {
+      "type": "trigger",
+      "x": 45,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K9_DIG",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K9DigR"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

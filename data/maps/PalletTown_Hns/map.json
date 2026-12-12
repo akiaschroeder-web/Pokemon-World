@@ -130,6 +130,132 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_R101",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 13,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "PW_Shadow_EventScript_K10R101",
+      "flag": "FLAG_SHADOW_VIS_K10_TOWN"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_R102",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "PW_Shadow_EventScript_K10R102",
+      "flag": "FLAG_SHADOW_VIS_K10_TOWN"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_WES",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_WES_NPC",
+      "x": 16,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K10_WES"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_MICHAEL",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC",
+      "x": 16,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K10_MICHAEL"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_UMBREON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(UMBREON)",
+      "x": 15,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K10_WES"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_ESPEON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ESPEON)",
+      "x": 17,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K10_WES"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_R103",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 15,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K10_TOWN"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_R104",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 17,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K10_TOWN"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K10TH_SCENE_EMMA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 12,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
     }
   ],
   "warp_events": [
@@ -155,7 +281,44 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 14,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K10_FENCE",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K10FenceTH"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 15,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K10_FENCE",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K10FenceTH"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 14,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K10_FENCE",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K10FenceTH"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 15,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K10_FENCE",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K10FenceTH"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

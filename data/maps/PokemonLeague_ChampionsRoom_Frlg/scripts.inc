@@ -62,6 +62,7 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	setflag FLAG_DEFEATED_CHAMP
 	setflag FLAG_TEMP_4
 	msgbox PokemonLeague_ChampionsRoom_Text_PostBattle
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakChampWin @ Pokémon World: the Shadow story (Professor Oak is missing)
 	playbgm MUS_RG_SLOW_PALLET, 0
 	addobject LOCALID_CHAMPIONS_ROOM_PROF_OAK
 	msgbox PokemonLeague_ChampionsRoom_Text_OakPlayer
@@ -88,6 +89,7 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	applymovement LOCALID_CHAMPIONS_ROOM_PROF_OAK, PokemonLeague_ChampionsRoom_Movement_OakExit
 	applymovement LOCALID_PLAYER, PokemonLeague_ChampionsRoom_Movement_PlayerExit
 	waitmovement 0
+PokemonLeague_ChampionsRoom_EventScript_PwToHallOfFame:: @ Pokémon World: the Shadow story (Professor Oak is missing)
 	setvar VAR_TEMP_1, 1
 	warp MAP_POKEMON_LEAGUE_HALL_OF_FAME, 5, 12
 	waitstate
@@ -116,6 +118,7 @@ PokemonLeague_ChampionsRoom_EventScript_Intro::
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_RematchIntro::
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakChampIntro @ Pokémon World: the Shadow story (Professor Oak is missing)
 	msgbox PokemonLeague_ChampionsRoom_Text_RematchIntro
 	return
 

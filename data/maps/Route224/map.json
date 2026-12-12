@@ -326,6 +326,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_SN_HIDE_R224_MARLEY"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_R224_ROWAN",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_ROWAN",
+      "x": 37,
+      "y": 13,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_OakRowan",
+      "flag": "FLAG_SHADOW_VIS_ROWAN_R224"
     }
   ],
   "warp_events": [

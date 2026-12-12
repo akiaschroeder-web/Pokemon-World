@@ -106,6 +106,8 @@ FuchsiaCity_SafariZoneEntrance_Hns_Text_StevenChamp:
 
 FuchsiaCity_SafariZoneEntrance_Hns_EventScript_EntranceCounterTrigger::
 	lockall
+	specialvar VAR_RESULT, PW_ShadowSafariFree   @ Pokémon World: the Shadow story (pw_shadow.inc)
+	goto_if_eq VAR_RESULT, TRUE, PW_Shadow_EventScript_K7Enter
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
 	showmoneybox 0, 0
 	msgbox Route121_SafariZoneGate_SafariZoneEntrance_Text_WouldYouLikeToPlay_Hns, MSGBOX_YESNO

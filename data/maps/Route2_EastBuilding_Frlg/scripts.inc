@@ -6,6 +6,7 @@ Route2_EastBuilding_Frlg_MapScripts::
 Route2_EastBuilding_EventScript_Aide::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakAide @ Pokémon World: the Shadow story (Professor Oak is missing)
 	call Route2_EastBuilding_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_HM05, Route2_EastBuilding_EventScript_AlreadyGotHM05
 	msgbox Route2_EastBuilding_Text_GiveHM05IfSeen10Mons, MSGBOX_YESNO

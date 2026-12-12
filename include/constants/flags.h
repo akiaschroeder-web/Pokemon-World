@@ -1833,6 +1833,39 @@
 #define FLAG_SHADOW_INTRO_DONE                  (FLAG_SHADOW_START + 0x00)    // Emma and Mable's intro at One Island
 #define FLAG_SHADOW_GOT_SNAG_ARM                (FLAG_SHADOW_START + 0x01)    // Wes or Michael gave the Snag Arm
 #define FLAG_SHADOW_K1_AMBUSH                   (FLAG_SHADOW_START + 0x02)    // Mission 1: the ambush has played
+#define FLAG_SHADOW_K2_BOY                      (FLAG_SHADOW_START + 0x03)    // Mission 2: talked to the boy
+#define FLAG_SHADOW_K2_GIRL                     (FLAG_SHADOW_START + 0x04)    // the girl on the beach
+#define FLAG_SHADOW_K2_LOSTELLE                 (FLAG_SHADOW_START + 0x05)    // Lostelle
+#define FLAG_SHADOW_K2_LEAD                     (FLAG_SHADOW_START + 0x06)    // Lostelle's dad pointed to Cape Brink
+#define FLAG_SHADOW_K2_OLDMAN                   (FLAG_SHADOW_START + 0x07)    // the gift-giver unmasked and beaten
+#define FLAG_SHADOW_K3_WILD_LINE                (FLAG_SHADOW_START + 0x08)    // Mission 3: Emma's line after the first wild Shadow Pokémon
+#define FLAG_SHADOW_K3_SCENE                    (FLAG_SHADOW_START + 0x09)    // the back cavern scene
+#define FLAG_SHADOW_K3_WILD_SEEN                (FLAG_SHADOW_START + 0x0A)    // a wild Shadow Pokémon was met (Emma speaks after the battle)
+#define FLAG_SHADOW_K4_DOOR                     (FLAG_SHADOW_START + 0x0B)    // Mission 4: the warehouse door's password entered
+#define FLAG_SHADOW_K4_OFFICE                   (FLAG_SHADOW_START + 0x0C)    // the back office scientist beaten
+#define FLAG_SHADOW_K4_COMPUTER                 (FLAG_SHADOW_START + 0x0D)    // the computer checked
+#define FLAG_SHADOW_K4_DESK                     (FLAG_SHADOW_START + 0x0E)    // the manifest found
+#define FLAG_SHADOW_K4_INSIDE                   (FLAG_SHADOW_START + 0x0F)    // Emma has gone to distract the patrols
+#define FLAG_SHADOW_K5_OPEN                     (FLAG_SHADOW_START + 0x10)    // Mission 5: the hideout's stairs opened
+#define FLAG_SHADOW_K5_ERIKA                    (FLAG_SHADOW_START + 0x11)    // Erika joined
+#define FLAG_SHADOW_K5_DOUBLE                   (FLAG_SHADOW_START + 0x12)    // R-53 and R-54 beaten
+#define FLAG_SHADOW_K6_TOP                      (FLAG_SHADOW_START + 0x13)    // Mission 6: the top of the tower / the transmitter switched off
+#define FLAG_SHADOW_K7_CAMP                     (FLAG_SHADOW_START + 0x14)    // Mission 7: the poachers' camp
+#define FLAG_SHADOW_K8_PRESIDENT                (FLAG_SHADOW_START + 0x15)    // Mission 8: the president's briefing
+#define FLAG_SHADOW_K8_SCI_A                    (FLAG_SHADOW_START + 0x16)    // talked to scientist A
+#define FLAG_SHADOW_K8_SCI_B                    (FLAG_SHADOW_START + 0x17)    // B
+#define FLAG_SHADOW_K8_SCI_C                    (FLAG_SHADOW_START + 0x18)    // C
+#define FLAG_SHADOW_K8_CAUGHT                   (FLAG_SHADOW_START + 0x19)    // the impostor caught
+#define FLAG_SHADOW_K9_BLAINE                   (FLAG_SHADOW_START + 0x1A)    // Mission 9: Blaine joined
+#define FLAG_SHADOW_K9_Q1                       (FLAG_SHADOW_START + 0x1B)    // quiz door 1
+#define FLAG_SHADOW_K9_Q2                       (FLAG_SHADOW_START + 0x1C)    // quiz door 2
+#define FLAG_SHADOW_K9_Q3                       (FLAG_SHADOW_START + 0x1D)    // quiz door 3
+#define FLAG_SHADOW_K10_BIRD_1                  (FLAG_SHADOW_START + 0x1E)    // Mission 10: Vesper's Boss bird (two bits: 0 Zapdos, 1 Articuno, 2 Moltres)
+#define FLAG_SHADOW_K10_BIRD_2                  (FLAG_SHADOW_START + 0x1F)    // (the second bit)
+#define FLAG_SHADOW_K10_WES                     (FLAG_SHADOW_START + 0x20)    // the double with {WES} won
+#define FLAG_SHADOW_K10_EMMA                    (FLAG_SHADOW_START + 0x21)    // the double with Emma won
+#define FLAG_PW_OAK_KIDNAPPED                   (FLAG_SHADOW_START + 0x22)    // Professor Oak taken by Vesper (Mission 10); cleared when he is rescued (the end game)
+#define FLAG_SHADOW_DAISY_MET                   (FLAG_SHADOW_START + 0x23)    // Daisy's first talk at Oak's desk
 // computed (src/pw_shadow.c, PW_ShadowVisFlag): "hidden" for a person, "fires" for a trigger
 #define FLAG_SHADOW_VIS_START                   0x3C00
 #define FLAG_SHADOW_VIS_COUNT                   0x40
@@ -1840,6 +1873,64 @@
 #define FLAG_SHADOW_VIS_PC_MABLE                (FLAG_SHADOW_VIS_START + 1)   // One Island Center: Mable
 #define FLAG_SHADOW_VIS_K1_EMMA                 (FLAG_SHADOW_VIS_START + 2)   // Three Island: Emma waiting
 #define FLAG_SHADOW_TRIG_K1_AMBUSH              (FLAG_SHADOW_VIS_START + 3)   // Three Island: the ambush
+#define FLAG_SHADOW_VIS_K2_EMMA                 (FLAG_SHADOW_VIS_START + 4)
+#define FLAG_SHADOW_VIS_K2_KIDS                 (FLAG_SHADOW_VIS_START + 5)
+#define FLAG_SHADOW_VIS_K2_SNUBBULL             (FLAG_SHADOW_VIS_START + 6)
+#define FLAG_SHADOW_VIS_K2_OLDMAN               (FLAG_SHADOW_VIS_START + 7)
+#define FLAG_SHADOW_VIS_K3_EMMA                 (FLAG_SHADOW_VIS_START + 8)
+#define FLAG_SHADOW_VIS_K3_CAVERN               (FLAG_SHADOW_VIS_START + 9)
+#define FLAG_SHADOW_VIS_K4_EMMA                 (FLAG_SHADOW_VIS_START + 10)
+#define FLAG_SHADOW_VIS_K4_GUARDS               (FLAG_SHADOW_VIS_START + 11)
+#define FLAG_SHADOW_TRIG_K4_DOOR                (FLAG_SHADOW_VIS_START + 12)
+#define FLAG_SHADOW_VIS_K4_INSIDE               (FLAG_SHADOW_VIS_START + 13)
+#define FLAG_SHADOW_VIS_K5_EMMA_FR              (FLAG_SHADOW_VIS_START + 14)
+#define FLAG_SHADOW_VIS_K5_EMMA_HG              (FLAG_SHADOW_VIS_START + 15)
+#define FLAG_SHADOW_VIS_K5_GUARD                (FLAG_SHADOW_VIS_START + 16)
+#define FLAG_SHADOW_VIS_K5_HIDEOUT              (FLAG_SHADOW_VIS_START + 17)
+#define FLAG_SHADOW_TRIG_K5_ERIKA               (FLAG_SHADOW_VIS_START + 18)
+#define FLAG_SHADOW_VIS_K6_EMMA_FR              (FLAG_SHADOW_VIS_START + 19)
+#define FLAG_SHADOW_VIS_K6_EMMA_HG              (FLAG_SHADOW_VIS_START + 20)
+#define FLAG_SHADOW_VIS_K6_TOWER                (FLAG_SHADOW_VIS_START + 21)
+#define FLAG_SHADOW_VIS_K6_STATION              (FLAG_SHADOW_VIS_START + 22)
+#define FLAG_SHADOW_VIS_K7_EMMA_FR              (FLAG_SHADOW_VIS_START + 23)
+#define FLAG_SHADOW_VIS_K7_EMMA_HG              (FLAG_SHADOW_VIS_START + 24)
+#define FLAG_SHADOW_VIS_K7_ZONE                 (FLAG_SHADOW_VIS_START + 25)
+#define FLAG_SHADOW_VIS_K8_EMMA_FR              (FLAG_SHADOW_VIS_START + 26)
+#define FLAG_SHADOW_VIS_K8_EMMA_HG              (FLAG_SHADOW_VIS_START + 27)
+#define FLAG_SHADOW_VIS_K8_SILPH                (FLAG_SHADOW_VIS_START + 28)
+#define FLAG_SHADOW_VIS_K8_PLATFORM             (FLAG_SHADOW_VIS_START + 29)
+#define FLAG_SHADOW_VIS_K9_EMMA_FR              (FLAG_SHADOW_VIS_START + 30)
+#define FLAG_SHADOW_VIS_K9_EMMA_HG              (FLAG_SHADOW_VIS_START + 31)
+#define FLAG_SHADOW_VIS_K9_LAB                  (FLAG_SHADOW_VIS_START + 32)
+#define FLAG_SHADOW_VIS_K9_RUINS                (FLAG_SHADOW_VIS_START + 33)
+#define FLAG_SHADOW_TRIG_K9_BLAINE              (FLAG_SHADOW_VIS_START + 34)
+#define FLAG_SHADOW_VIS_K10_EMMA_FR             (FLAG_SHADOW_VIS_START + 35)
+#define FLAG_SHADOW_VIS_K10_EMMA_HG             (FLAG_SHADOW_VIS_START + 36)
+#define FLAG_SHADOW_VIS_K10_TOWN                (FLAG_SHADOW_VIS_START + 37)
+#define FLAG_SHADOW_VIS_K10_LAB                 (FLAG_SHADOW_VIS_START + 38)
+#define FLAG_SHADOW_VIS_OAK_HOME                (FLAG_SHADOW_VIS_START + 39)
+#define FLAG_SHADOW_VIS_DAISY_LAB               (FLAG_SHADOW_VIS_START + 40)
+#define FLAG_SHADOW_TRIG_K7_CAMP                (FLAG_SHADOW_VIS_START + 41)
+#define FLAG_SHADOW_TRIG_K6_TOP                 (FLAG_SHADOW_VIS_START + 42)
+#define FLAG_SHADOW_TRIG_K10_FENCE              (FLAG_SHADOW_VIS_START + 43)
+#define FLAG_SHADOW_TRIG_K10_LAB                (FLAG_SHADOW_VIS_START + 44)
+#define FLAG_SHADOW_TRIG_K8_PLATFORM            (FLAG_SHADOW_VIS_START + 45)
+#define FLAG_SHADOW_TRIG_K9_DIG                 (FLAG_SHADOW_VIS_START + 46)
+#define FLAG_SHADOW_VIS_K6_D61                       (FLAG_SHADOW_VIS_START + 47)   // Pokémon Tower: a grunt in a Channeler's robe
+#define FLAG_SHADOW_VIS_K6_D62                       (FLAG_SHADOW_VIS_START + 48)   // Pokémon Tower: a grunt in a Channeler's robe
+#define FLAG_SHADOW_VIS_K6_D63                       (FLAG_SHADOW_VIS_START + 49)   // Pokémon Tower: a grunt in a Channeler's robe
+#define FLAG_SHADOW_VIS_OAK_LAB_FR                   (FLAG_SHADOW_VIS_START + 50)   // FireRed's Oak in his lab (hidden as before, and while he's missing or Mission 10's on)
+#define FLAG_SHADOW_VIS_OAK_LAB_HG                   (FLAG_SHADOW_VIS_START + 51)   // Heart & Soul's Oak in his lab (the same)
+#define FLAG_SHADOW_VIS_K10_WES                      (FLAG_SHADOW_VIS_START + 52)   // Mission 10: Wes (and Umbreon, Espeon) at the lab's fence
+#define FLAG_SHADOW_VIS_K10_MICHAEL                  (FLAG_SHADOW_VIS_START + 53)   // Mission 10: Michael there instead (the player is Wes)
+#define FLAG_SHADOW_VIS_K10_FRONT                    (FLAG_SHADOW_VIS_START + 54)   // Mission 10: the two grunts at the bottom of the lab
+#define FLAG_SHADOW_VIS_K10_BACK                     (FLAG_SHADOW_VIS_START + 55)   // Mission 10: the same two, fallen back behind Vesper
+#define FLAG_SHADOW_VIS_DAISY_HOME                   (FLAG_SHADOW_VIS_START + 56)   // Daisy at home (hidden while she's at the lab)
+#define FLAG_SHADOW_VIS_ROWAN_R224                   (FLAG_SHADOW_VIS_START + 61)   // Rowan on Route 224 in Oak's place
+#define FLAG_SHADOW_VIS_AIDE_OLIVINE                 (FLAG_SHADOW_VIS_START + 60)   // his aide there instead
+#define FLAG_SHADOW_VIS_OAK_OLIVINE                  (FLAG_SHADOW_VIS_START + 59)   // Oak at Olivine port
+#define FLAG_SHADOW_VIS_HOF_BLUE                     (FLAG_SHADOW_VIS_START + 58)   // Blue there instead
+#define FLAG_SHADOW_VIS_OAK_HOF                      (FLAG_SHADOW_VIS_START + 57)   // Oak in FireRed's Hall of Fame
 #define FLAG_SHADOW_VIS_SCENE                   (FLAG_SHADOW_VIS_START + 0x3F) // always hidden: added by a scene
 
 #define FLAG_KALOS_VIS_START                    0x3900

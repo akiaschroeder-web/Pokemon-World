@@ -170,6 +170,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CeladonCity_GameCorner_EventScript_RocketGrunt",
       "flag": "FLAG_HIDE_GAME_CORNER_ROCKET"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K5_EMMA_FR",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_K5EmmaFR",
+      "flag": "FLAG_SHADOW_VIS_K5_EMMA_FR"
     }
   ],
   "warp_events": [

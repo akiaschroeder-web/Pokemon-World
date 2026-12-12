@@ -54,6 +54,7 @@ GoldenrodCity_Hns_RadioTower_4F4_EventScript_Mary::
 	goto_if_eq VAR_GOLDENROD_CITY_STATE, 8, GoldenrodCity_Hns_RadioTower_4F4_EventScript_Mary2
 	goto_if_eq VAR_GOLDENROD_CITY_STATE, 9, GoldenrodCity_Hns_RadioTower_4F4_EventScript_Mary2
 	goto_if_unset FLAG_GOT_MARY_BRIGHT_POWDER, GoldenrodCity_Hns_RadioTower_4F4_EventScript_Mary3
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakMary4F @ Pokémon World: the Shadow story (Professor Oak is missing)
 	msgbox GoldenrodCity_Hns_RadioTower_4F4_Text_DJMaryAfter, MSGBOX_DEFAULT
 	closemessage
 	release

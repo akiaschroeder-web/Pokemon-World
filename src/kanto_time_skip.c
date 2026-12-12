@@ -4,6 +4,7 @@
 #include "heal_location.h"
 #include "kanto_time_skip.h"
 #include "overworld.h"
+#include "pokemon_world.h"
 #include "constants/heal_locations.h"
 #include "constants/maps.h"
 
@@ -129,6 +130,8 @@ bool32 KantoTimeSkip_RedirectWarp(struct WarpData *warp)
     u32 nearestDist = 0xFFFF;
 
     if (!KantoTimeSkip_IsActive() || (map = FindMap((u8)warp->mapGroup, (u8)warp->mapNum)) == NULL)
+        return FALSE;
+    if (PW_ShadowKeepFireRedMap(warp->mapGroup, warp->mapNum))   // Pokémon World: the Shadow story (src/pw_shadow.c)
         return FALSE;
 
     fr = GetHeader(map->frGroup, map->frNum);

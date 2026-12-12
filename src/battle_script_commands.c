@@ -11656,6 +11656,14 @@ void BS_TryTrainerSlideMsgLastOn(void)
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     enum BattlerId tempBattler = gBattleScripting.battler;
 
+    // Pokémon World: the Shadow story's lines when a Pokémon is sent out (src/pw_shadow.c)
+    if (PW_ShadowBattleSwitchIn(gBattleScripting.battler))
+    {
+        BattleScriptPush(cmd->nextInstr);
+        gBattlescriptCurrInstr = BattleScript_PwShadowTalkRet;
+        return;
+    }
+
     // Pokémon World: a triple battle's middles as the sides' left battlers
     switch (IsBattlerCenter(gBattleScripting.battler) ? (enum BattlerId)(gBattleScripting.battler & BIT_SIDE) : gBattleScripting.battler)
     {

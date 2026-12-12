@@ -8,13 +8,13 @@ ViridianCity_Gym_Hns_EventScript_Blue::
 	goto_if_unset FLAG_HIDE_DOJO_BLUE, ViridianCity_Gym_Hns_EventScript_BlueAtDojo
 	goto_if_set FLAG_DEFEATED_VIRIDIAN_GYM, ViridianCity_Gym_Hns_EventScript_BlueGotoDojo
 	goto_if_set FLAG_DEFEATED_VIRIDIAN_GYM, ViridianCity_Gym_Hns_EventScript_Blue_Defeated
-	msgbox ViridianCity_Gym_Hns_Text_LeaderBlue_Before, MSGBOX_DEFAULT
+	call PW_Shadow_EventScript_OakGymBefore @ Pokémon World: the Shadow story (Professor Oak is missing)
 	trainerbattle_no_intro TRAINER_BLUE, ViridianCity_Gym_Hns_Text_LeaderBlue_Win
 	goto_if_set FLAG_KANTO_BADGE08_GET, ViridianCity_Gym_Hns_EventScript_Blue_PwRematch @ Pokémon World: badge already won in FireRed's Kanto
 	message ViridianCity_Gym_Hns_Text_ReceivedEarthBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox ViridianCity_Gym_Hns_Text_LeaderBlue_After, MSGBOX_DEFAULT
+	call PW_Shadow_EventScript_OakGymAfter @ Pokémon World: the Shadow story (Professor Oak is missing)
 	giveitem ITEM_TM_BULK_UP
 	setflag FLAG_KANTO_BADGE08_GET
 	setflag FLAG_DEFEATED_VIRIDIAN_GYM

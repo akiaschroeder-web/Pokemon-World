@@ -22,6 +22,7 @@ Route15_WestEntrance_2F_EventScript_RightBinoculars::
 Route15_WestEntrance_2F_EventScript_Aide::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakAide @ Pokémon World: the Shadow story (Professor Oak is missing)
 	call Route15_WestEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_EXP_SHARE_FROM_OAKS_AIDE, Route15_WestEntrance_2F_EventScript_AlreadyGotExpShare
 	msgbox Route15_WestEntrance_2F_Text_GiveItemIfCaughtEnough, MSGBOX_YESNO

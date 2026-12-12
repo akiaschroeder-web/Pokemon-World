@@ -56,6 +56,7 @@ Route11_EastEntrance_2F_EventScript_AlreadyTraded::
 Route11_EastEntrance_2F_EventScript_Aide::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakAide @ Pokémon World: the Shadow story (Professor Oak is missing)
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_ITEMFINDER, Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder
 	msgbox Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30, MSGBOX_YESNO

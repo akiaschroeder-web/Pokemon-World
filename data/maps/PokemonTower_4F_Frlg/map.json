@@ -99,6 +99,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonTower_4F_EventScript_ItemGreatBall",
       "flag": "FLAG_HIDE_POKEMON_TOWER_4F_GREAT_BALL"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K6_D62",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 10,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Shadow_EventScript_K6D62",
+      "flag": "FLAG_SHADOW_VIS_K6_D62"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K6_R62",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 10,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
     }
   ],
   "warp_events": [
@@ -117,6 +145,43 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_VIS_K6_D62",
+      "var_value": "0",
+      "script": "PW_Shadow_EventScript_K6Near62"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 13,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_VIS_K6_D62",
+      "var_value": "0",
+      "script": "PW_Shadow_EventScript_K6Near62"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 12,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_VIS_K6_D62",
+      "var_value": "0",
+      "script": "PW_Shadow_EventScript_K6Near62"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 14,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_VIS_K6_D62",
+      "var_value": "0",
+      "script": "PW_Shadow_EventScript_K6Near62"
+    }
+  ],
   "bg_events": []
 }

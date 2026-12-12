@@ -468,14 +468,21 @@ void RunOnDiveWarpMapScript(void)
 bool8 TryRunOnFrameMapScript(void)
 {
     bool8 skip;
-    const u8 *ptr = PW_KalosFrameScript(&skip);   // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
+    const u8 *ptr = PW_ShadowFrameScript();   // Pokémon World: a Shadow story scene (src/pw_shadow.c)
 
     if (ptr)
     {
         ScriptContext_SetupScript(ptr);
         return TRUE;
     }
-    if (skip)
+    ptr = PW_KalosFrameScript(&skip);   // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
+
+    if (ptr)
+    {
+        ScriptContext_SetupScript(ptr);
+        return TRUE;
+    }
+    if (skip || PW_ShadowHoldsMapScenes())
         return FALSE;
     ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE);
 
@@ -490,6 +497,8 @@ void TryRunOnWarpIntoMapScript(void)
 {
     if (PW_KalosHyperActive() && !PW_KalosIsOwnMap())
         return;   // Pokémon World: Johto's own scenes don't play in Hyperspace Johto (src/pw_kalos.c)
+    if (PW_ShadowHoldsMapScenes())
+        return;   // Pokémon World: Mission 10 in Oak's Lab (src/pw_shadow.c)
     const u8 *ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE);
     if (ptr)
         RunScriptImmediately(ptr);

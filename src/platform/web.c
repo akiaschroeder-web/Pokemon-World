@@ -1241,3 +1241,18 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugPartnerWild(int packed)
     emscripten_log(1, "[alola] partner battle: %d and %d", species, species2);
     BattleSetup_StartPwPartnerWildBattle();
 }
+
+// The harness: mark a trainer beaten (trainer flags past the old range live elsewhere: GetTrainerFlagId)
+EMSCRIPTEN_KEEPALIVE void Web_DebugBeatTrainer(int trainerId)
+{
+    extern void SetTrainerFlag(u16 trainerId);
+    SetTrainerFlag(trainerId);
+}
+
+// The harness: the Shadow story's state (mission, step, follower)
+EMSCRIPTEN_KEEPALIVE void Web_DebugShadowState(int unused)
+{
+    extern bool32 PlayerHasFollowerNPC(void);
+    printf("[shadow] mission %u step %u follower %u blaine %u\n", VarGet(VAR_PW_SHADOW_MISSION), VarGet(VAR_PW_SHADOW_STEP),
+           PlayerHasFollowerNPC(), FlagGet(FLAG_SHADOW_K9_BLAINE));
+}

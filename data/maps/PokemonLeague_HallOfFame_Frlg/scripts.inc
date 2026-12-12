@@ -20,6 +20,7 @@ PokemonLeague_HallOfFame_EventScript_EnterRoom::
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_PLAYER, PokemonLeague_HallOfFame_Movement_EnterRoom
 	waitmovement 0
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakHallOfFame @ Pokémon World: the Shadow story (Professor Oak is missing)
 	applymovement LOCALID_HALL_OF_FAME_PROF_OAK, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
@@ -29,6 +30,7 @@ PokemonLeague_HallOfFame_EventScript_EnterRoom::
 	applymovement LOCALID_HALL_OF_FAME_PROF_OAK, Common_Movement_WalkInPlaceFasterUp
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+PokemonLeague_HallOfFame_EventScript_PwRecord:: @ Pokémon World: the Shadow story (Professor Oak is missing)
 	delay 20
 	dofieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG
 	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG

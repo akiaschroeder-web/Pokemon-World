@@ -29,6 +29,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SafariZone_Center_EventScript_ItemNugget",
       "flag": "FLAG_HIDE_SAFARI_ZONE_CENTER_NUGGET"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K7F_R71",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 20,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "PW_Shadow_EventScript_K7R71",
+      "flag": "FLAG_SHADOW_VIS_K7_ZONE"
     }
   ],
   "warp_events": [
@@ -124,9 +138,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",

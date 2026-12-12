@@ -9,6 +9,7 @@ SilphCo_11F_OnLoad::
 SilphCo_11F_EventScript_President::
 	lock
 	faceplayer
+	goto_if_eq VAR_PW_SHADOW_MISSION, SHADOW_K8 + 1, PW_Shadow_EventScript_K8President   @ Pokémon World: the Shadow story (pw_shadow.inc)
 	goto_if_set FLAG_GOT_MASTER_BALL_FROM_SILPH, SilphCo_11F_EventScript_AlreadyGotMasterBall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, SilphCo_11F_EventScript_PresidentThanksMale

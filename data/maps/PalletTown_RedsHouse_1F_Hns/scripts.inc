@@ -5,6 +5,7 @@ PalletTown_RedsHouse_1F_Hns_MapScripts::
 PalletTown_RedsHouse_1F_Hns_EventScript_Mom::
 	lock
 	faceplayer
+	goto_if_eq VAR_PW_SHADOW_MISSION, SHADOW_K10 + 1, PW_Shadow_EventScript_K10Mom   @ Pokémon World: the Shadow story (pw_shadow.inc)
 	goto_if_ge VAR_TEMP_0, 1, PalletTown_RedsHouse_1F_Hns_EventScript_MomAfter
 	msgbox RedsHouse_Text_Mom1_Hns, MSGBOX_DEFAULT
 	closemessage

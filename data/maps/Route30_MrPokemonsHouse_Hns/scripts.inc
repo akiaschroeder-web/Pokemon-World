@@ -24,6 +24,7 @@ MrPokemonHouse_EventScript_GiveEgg_Hns::
 	msgbox MrPokemonHouse_Text_Intro2_Hns, MSGBOX_DEFAULT
 
 	giveitem ITEM_MYSTERY_EGG
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakMrPokemon @ Pokémon World: the Shadow story (Professor Oak is missing)
 
 	msgbox MrPokemonHouse_Text_Intro3_Hns, MSGBOX_DEFAULT
 	msgbox MrPokemonHouse_Text_Intro4_Hns, MSGBOX_DEFAULT
@@ -49,6 +50,7 @@ MrPokemonHouse_EventScript_GiveEgg_Hns::
 	waitmovement 0
 	playse SE_EXIT
 	removeobject LOCALID_HNS_ROUTE30_OAK
+MrPokemonHouse_EventScript_PwAfterOak_Hns:: @ Pokémon World: the Shadow story (Professor Oak is missing)
 	setflag FLAG_DELIVERED_EGG
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	fadedefaultbgm

@@ -215,6 +215,7 @@ Route224_EventScript_SNShaymin_Ran:
 
 Route224_EventScript_SNVis_R224_OAK:
 	setflag FLAG_SN_HIDE_R224_OAK
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, Route224_EventScript_SNVis_R224_OAK_End @ Pokémon World: the Shadow story (Professor Oak is missing)
 	goto_if_unset FLAG_SYS_NATIONAL_DEX, Route224_EventScript_SNVis_R224_OAK_End
 	goto_if_set FLAG_SN_ROUTE224_TABLET, Route224_EventScript_SNVis_R224_OAK_End
 	clearflag FLAG_SN_HIDE_R224_OAK

@@ -259,6 +259,9 @@ const u8 *GetTrainerNameFromId(u16 trainerId)
      && trainer->trainerClass == TRAINER_CLASS_RIVAL
      && !StringCompare(trainer->trainerName, COMPOUND_STRING("SILVER")))
         return GetJohtoRivalName();
+    // Pokémon World: Blue as the Shadow story's partner has the name the player gave him
+    if (trainer->trainerPic == TRAINER_PIC_PW_SHADOW_PARTNER_BLUE)
+        return gSaveBlock1Ptr->rivalName;
     return trainer->trainerName;
 }
 

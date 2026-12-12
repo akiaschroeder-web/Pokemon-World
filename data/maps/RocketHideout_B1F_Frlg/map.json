@@ -113,6 +113,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "RocketHideout_B1F_EventScript_ItemHyperPotion",
       "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B1F_HYPER_POTION"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K5_ERIKA",
+      "graphics_id": "OBJ_EVENT_GFX_ERIKA",
+      "x": 15,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K5_R51",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 16,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "PW_Shadow_EventScript_K5R51",
+      "flag": "FLAG_SHADOW_VIS_K5_HIDEOUT"
     }
   ],
   "warp_events": [
@@ -160,7 +188,24 @@
     }
   ],
   "coord_events": [
-
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 2,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K5_ERIKA",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K5Erika"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 3,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K5_ERIKA",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K5Erika"
+    }
   ],
   "bg_events": [
     {

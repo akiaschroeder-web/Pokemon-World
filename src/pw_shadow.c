@@ -7,6 +7,19 @@
 #include "battle_util.h"
 #include "event_data.h"
 #include "follower_npc.h"
+#include "field_weather.h"
+#include "fieldmap.h"
+#include "kanto_time_skip.h"
+#include "event_object_movement.h"
+#include "overworld.h"
+#include "palette.h"
+#include "constants/rgb.h"
+#include "pokemon.h"
+#include "pokedex.h"
+#include "random.h"
+#include "constants/battle_partner.h"
+#include "constants/maps.h"
+#include "constants/species.h"
 #include "item.h"
 #include "list_menu.h"
 #include "malloc.h"
@@ -57,23 +70,23 @@ static const struct ShadowMission sMissions[SHADOW_REGIONS][SHADOW_MISSIONS] =
         {COMPOUND_STRING("Three Island"), COMPOUND_STRING("Strange Pokémon near\nthe island. Probably\nnothing."),
          COMPOUND_STRING("North of town"), 5, ITEM_SHADOW_BALL, 3, TRUE},
         {COMPOUND_STRING("Two Island"), COMPOUND_STRING("Kids were given free\nPokémon, and they've\nturned mean."),
-         COMPOUND_STRING("Lostelle's house"), 8, ITEM_SOOTHE_BELL, 1, FALSE},
+         COMPOUND_STRING("Lostelle's house"), 8, ITEM_SOOTHE_BELL, 1, TRUE},
         {COMPOUND_STRING("Four Island"), COMPOUND_STRING("Shadow Pokémon among\nIcefall Cave's wild\nPokémon."),
-         COMPOUND_STRING("Lorelei's house"), 10, ITEM_NEVER_MELT_ICE, 1, FALSE},
+         COMPOUND_STRING("Lorelei's house"), 10, ITEM_NEVER_MELT_ICE, 1, TRUE},
         {COMPOUND_STRING("Five Island"), COMPOUND_STRING("The old Rocket\nWarehouse has its\nlights on again."),
-         COMPOUND_STRING("Five Isle Meadow"), 12, ITEM_MAX_REVIVE, 2, FALSE},
+         COMPOUND_STRING("Five Isle Meadow"), 12, ITEM_MAX_REVIVE, 2, TRUE},
         {COMPOUND_STRING("Celadon City"), COMPOUND_STRING("The Game Corner's\nhideout has been\nreopened."),
-         COMPOUND_STRING("The Game Corner"), 15, ITEM_AMULET_COIN, 1, FALSE},
+         COMPOUND_STRING("The Game Corner"), 15, ITEM_AMULET_COIN, 1, TRUE},
         {COMPOUND_STRING("Lavender Town"), COMPOUND_STRING("Something dark is\nstirring around\nLavender."),
-         COMPOUND_STRING("Lavender Town"), 15, ITEM_CLEANSE_TAG, 1, FALSE},
+         COMPOUND_STRING("Lavender Town"), 15, ITEM_CLEANSE_TAG, 1, TRUE},
         {COMPOUND_STRING("Fuchsia City"), COMPOUND_STRING("Pokémon are vanishing\nfrom the Safari Zone."),
-         COMPOUND_STRING("Safari Zone gate"), 18, ITEM_ABILITY_CAPSULE, 1, FALSE},
+         COMPOUND_STRING("Safari Zone gate"), 18, ITEM_ABILITY_CAPSULE, 1, TRUE},
         {COMPOUND_STRING("Saffron City"), COMPOUND_STRING("Someone is moving\nShadow Pokémon\nthrough Saffron."),
-         COMPOUND_STRING("Saffron City"), 20, ITEM_ABILITY_PATCH, 1, FALSE},
+         COMPOUND_STRING("Saffron City"), 20, ITEM_ABILITY_PATCH, 1, TRUE},
         {COMPOUND_STRING("Cinnabar Island"), COMPOUND_STRING("Revived fossils are\nbeing made into\nShadow Pokémon."),
-         COMPOUND_STRING("Cinnabar Island"), 25, ITEM_GOLD_BOTTLE_CAP, 1, FALSE},
+         COMPOUND_STRING("Cinnabar Island"), 25, ITEM_GOLD_BOTTLE_CAP, 1, TRUE},
         {COMPOUND_STRING("Pallet Town"), COMPOUND_STRING("Cipher is going\nafter Professor Oak."),
-         COMPOUND_STRING("Route 1"), 50, ITEM_MASTER_BALL, 1, FALSE},
+         COMPOUND_STRING("Route 1"), 50, ITEM_MASTER_BALL, 1, TRUE},
     },
 };
 
@@ -122,6 +135,18 @@ static bool32 PrerequisitesDone(u32 mission)
     {
     case SHADOW_K1:
         return VarGet(VAR_MAP_SCENE_THREE_ISLAND) >= 4;     // the bikers driven out
+    case SHADOW_K2:
+        return FlagGet(FLAG_RESCUED_LOSTELLE);
+    case SHADOW_K3:
+        return VarGet(VAR_MAP_SCENE_ICEFALL_CAVE_BACK) >= 1;   // Lorelei's Icefall Cave scene
+    case SHADOW_K4:
+        return FlagGet(FLAG_DEFEATED_ROCKETS_IN_WAREHOUSE);
+    case SHADOW_K5:
+        return IsClosed(SHADOW_K4);                          // the manifest pointed to Celadon
+    case SHADOW_K6:
+        return KantoTimeSkip_IsActive() || FlagGet(FLAG_RESCUED_MR_FUJI);
+    case SHADOW_K8:
+        return !KantoTimeSkip_IsActive() || FlagGet(FLAG_RETURNED_MACHINE_PART);   // the Magnet Train running
     }
     return TRUE;
 }
@@ -158,6 +183,8 @@ static bool32 IsIntroAvailable(void)
     return VarGet(VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F) >= 1;   // after meeting Celio
 }
 
+static bool8 PW_ShadowVisFlagKanto(u16 id);
+
 bool8 PW_ShadowVisFlag(u16 id)
 {
     switch (id)
@@ -176,7 +203,7 @@ bool8 PW_ShadowVisFlag(u16 id)
         return VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_K1 + 1 && !FlagGet(FLAG_SHADOW_K1_AMBUSH)
             && PlayerHasFollowerNPC();
     }
-    return TRUE;    // FLAG_SHADOW_VIS_SCENE and the rest: hidden
+    return PW_ShadowVisFlagKanto(id);    // FLAG_SHADOW_VIS_SCENE and the rest: hidden
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -427,6 +454,7 @@ void PW_ShadowBoard_OnDestroy(struct DynamicListMenuEventArgs *eventArgs)
 static EWRAM_DATA const u8 *sTalk[5] = {NULL};
 static EWRAM_DATA u8 sTalkPos = 0;
 static EWRAM_DATA bool8 sGaveArm = FALSE;
+static EWRAM_DATA u8 sVesperSaid = 0;   // Mission 10: bit 0 Naganadel's line said, bit 1 the bird's
 
 static bool32 IsTutorialBattle(void)
 {
@@ -446,6 +474,7 @@ static bool32 StartTalk(void)
 bool32 PW_ShadowBattleFirstTurn(void)
 {
     sGaveArm = FALSE;
+    sVesperSaid = 0;
     memset(sTalk, 0, sizeof(sTalk));
     if (!IsTutorialBattle())
         return FALSE;
@@ -501,4 +530,497 @@ bool32 PW_ShadowBattleTalkNext(void)
         return FALSE;
     gBattleStruct->trainerSlideMsg = sTalk[sTalkPos];
     return TRUE;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Kanto's missions 2-10: who's where, Emma's lines at each meeting place, and the scenes' helpers
+
+extern const u8 PW_Text_ShadowK2_Ask[], PW_Text_ShadowK2_No[], PW_Text_ShadowK2_Brief[];
+extern const u8 PW_Text_ShadowK3_Ask[], PW_Text_ShadowK3_No[], PW_Text_ShadowK3_Brief[];
+extern const u8 PW_Text_ShadowK4_Ask[], PW_Text_ShadowK4_No[], PW_Text_ShadowK4_Brief[];
+extern const u8 PW_Text_ShadowK5_Ask[], PW_Text_ShadowK5_No[], PW_Text_ShadowK5_Brief[];
+extern const u8 PW_Text_ShadowK6_AskFR[], PW_Text_ShadowK6_BriefFR[], PW_Text_ShadowK6_BriefHG[];
+extern const u8 PW_Text_ShadowK7_Ask[], PW_Text_ShadowK7_No[], PW_Text_ShadowK7_Brief[];
+extern const u8 PW_Text_ShadowK10_Go[], PW_Text_ShadowK10_Ready[];
+extern const u8 PW_Text_ShadowK8_Ask[], PW_Text_ShadowK8_No[], PW_Text_ShadowK8_BriefFR[], PW_Text_ShadowK8_BriefHG[];
+extern const u8 PW_Text_ShadowK9_Ask[], PW_Text_ShadowK9_No[], PW_Text_ShadowK9_BriefFR[], PW_Text_ShadowK9_BriefHG[];
+extern const u8 PW_Text_ShadowK10_Ask[], PW_Text_ShadowK10_No[];
+extern const u8 PW_Text_ShadowK10_Naganadel[], PW_Text_ShadowK10_Bird[];
+extern const u8 PW_Shadow_EventScript_K2Home[], PW_Shadow_EventScript_K4Back[], PW_Shadow_EventScript_K5Out[];
+extern const u8 PW_Shadow_EventScript_K6Soul[], PW_Shadow_EventScript_K7Gate[], PW_Shadow_EventScript_K3WildLine[];
+extern const u8 PW_Shadow_EventScript_K9BlaineFR[], PW_Shadow_EventScript_K9BlaineHG[];
+extern const u8 PW_Shadow_EventScript_K10AdminF[], PW_Shadow_EventScript_K10AdminH[];
+
+static bool32 IsActive(u32 mission)
+{
+    return VarGet(VAR_PW_SHADOW_MISSION) == mission + 1;
+}
+
+static bool32 IsLaterKanto(void)
+{
+    return KantoTimeSkip_IsActive();
+}
+
+// Emma waits at the meeting place while the mission is open (or another is in progress: she says so), and while
+// it's in progress but she isn't following (she waits where she was met); `before` = the mission's first scene
+// hasn't played
+static bool32 MeetEmmaVisible(u32 mission, bool32 before)
+{
+    u32 state = GetMissionState(mission);
+    return (state == SHADOW_STATE_OPEN || state == SHADOW_STATE_BUSY || state == SHADOW_STATE_ACTIVE)
+        && before && !PlayerHasFollowerNPC();
+}
+
+static bool32 OnMap(u32 group, u32 num)
+{
+    return gSaveBlock1Ptr->location.mapGroup == group && gSaveBlock1Ptr->location.mapNum == num;
+}
+
+#define ON_MAP(map) OnMap(MAP_GROUP(map), MAP_NUM(map))
+
+// FALSE: shown
+static bool8 PW_ShadowVisFlagKanto(u16 id)
+{
+    bool32 later = IsLaterKanto();
+
+    switch (id)
+    {
+    // Mission 2, Two Island
+    case FLAG_SHADOW_VIS_K2_EMMA:
+        return !MeetEmmaVisible(SHADOW_K2, !FlagGet(FLAG_SHADOW_K2_OLDMAN));
+    case FLAG_SHADOW_VIS_K2_KIDS:
+    case FLAG_SHADOW_VIS_K2_SNUBBULL:
+        return !(IsActive(SHADOW_K2) && !FlagGet(FLAG_SHADOW_K2_OLDMAN));
+    case FLAG_SHADOW_VIS_K2_OLDMAN:
+        return !(IsActive(SHADOW_K2) && FlagGet(FLAG_SHADOW_K2_LEAD) && !FlagGet(FLAG_SHADOW_K2_OLDMAN));
+    // Mission 3, Four Island
+    case FLAG_SHADOW_VIS_K3_EMMA:
+        return !MeetEmmaVisible(SHADOW_K3, !FlagGet(FLAG_SHADOW_K3_SCENE));
+    case FLAG_SHADOW_VIS_K3_CAVERN:
+        return !(IsActive(SHADOW_K3) && !FlagGet(FLAG_SHADOW_K3_SCENE));
+    // Mission 4, Five Island
+    case FLAG_SHADOW_VIS_K4_EMMA:
+        return !MeetEmmaVisible(SHADOW_K4, !FlagGet(FLAG_SHADOW_K4_INSIDE));
+    case FLAG_SHADOW_VIS_K4_GUARDS:
+        return !(IsActive(SHADOW_K4) && !FlagGet(FLAG_SHADOW_K4_DOOR));
+    case FLAG_SHADOW_TRIG_K4_DOOR:
+        return IsActive(SHADOW_K4) && !FlagGet(FLAG_SHADOW_K4_DOOR);
+    case FLAG_SHADOW_VIS_K4_INSIDE:
+        return !(IsActive(SHADOW_K4) && !FlagGet(FLAG_SHADOW_K4_OFFICE));
+    // Mission 5, Celadon
+    case FLAG_SHADOW_VIS_K5_EMMA_FR:
+        return later || !MeetEmmaVisible(SHADOW_K5, !FlagGet(FLAG_SHADOW_K5_OPEN));
+    case FLAG_SHADOW_VIS_K5_EMMA_HG:
+        return !later || !MeetEmmaVisible(SHADOW_K5, !FlagGet(FLAG_SHADOW_K5_OPEN));
+    case FLAG_SHADOW_VIS_K5_GUARD:
+        return !(later && IsActive(SHADOW_K5) && !FlagGet(FLAG_SHADOW_K5_OPEN));
+    case FLAG_SHADOW_VIS_K5_HIDEOUT:
+        return !(IsActive(SHADOW_K5) && !FlagGet(FLAG_SHADOW_K5_DOUBLE));
+    case FLAG_SHADOW_TRIG_K5_ERIKA:
+        return IsActive(SHADOW_K5) && !FlagGet(FLAG_SHADOW_K5_ERIKA);
+    // Mission 6, Lavender
+    case FLAG_SHADOW_VIS_K6_EMMA_FR:
+        return later || !MeetEmmaVisible(SHADOW_K6, !FlagGet(FLAG_SHADOW_K6_TOP));
+    case FLAG_SHADOW_VIS_K6_EMMA_HG:
+        return !later || !MeetEmmaVisible(SHADOW_K6, !FlagGet(FLAG_SHADOW_K6_TOP));
+    case FLAG_SHADOW_VIS_K6_TOWER:
+    case FLAG_SHADOW_VIS_K6_STATION:
+        return !(IsActive(SHADOW_K6) && !FlagGet(FLAG_SHADOW_K6_TOP));
+    case FLAG_SHADOW_TRIG_K6_TOP:
+        return IsActive(SHADOW_K6) && !FlagGet(FLAG_SHADOW_K6_TOP);
+    case FLAG_SHADOW_VIS_K6_D61:
+        return !(IsActive(SHADOW_K6) && !HasTrainerBeenFought(TRAINER_PW_SHADOW_K6_R61));
+    case FLAG_SHADOW_VIS_K6_D62:
+        return !(IsActive(SHADOW_K6) && !HasTrainerBeenFought(TRAINER_PW_SHADOW_K6_R62));
+    case FLAG_SHADOW_VIS_K6_D63:
+        return !(IsActive(SHADOW_K6) && !HasTrainerBeenFought(TRAINER_PW_SHADOW_K6_R63));
+    // Mission 7, the Safari Zone
+    case FLAG_SHADOW_VIS_K7_EMMA_FR:
+        return later || !MeetEmmaVisible(SHADOW_K7, !FlagGet(FLAG_SHADOW_K7_CAMP));
+    case FLAG_SHADOW_VIS_K7_EMMA_HG:
+        return !later || !MeetEmmaVisible(SHADOW_K7, !FlagGet(FLAG_SHADOW_K7_CAMP));
+    case FLAG_SHADOW_VIS_K7_ZONE:
+        return !(IsActive(SHADOW_K7) && !FlagGet(FLAG_SHADOW_K7_CAMP));
+    case FLAG_SHADOW_TRIG_K7_CAMP:
+        return IsActive(SHADOW_K7) && !FlagGet(FLAG_SHADOW_K7_CAMP);
+    // Mission 8, Saffron
+    case FLAG_SHADOW_VIS_K8_EMMA_FR:
+        return later || !MeetEmmaVisible(SHADOW_K8, !FlagGet(FLAG_SHADOW_K8_PRESIDENT));
+    case FLAG_SHADOW_VIS_K8_EMMA_HG:
+        return !later || !MeetEmmaVisible(SHADOW_K8, !FlagGet(FLAG_SHADOW_K8_CAUGHT));
+    case FLAG_SHADOW_VIS_K8_SILPH:
+    case FLAG_SHADOW_VIS_K8_PLATFORM:
+        return !(IsActive(SHADOW_K8) && !FlagGet(FLAG_SHADOW_K8_CAUGHT));
+    case FLAG_SHADOW_TRIG_K8_PLATFORM:
+        return IsActive(SHADOW_K8) && !FlagGet(FLAG_SHADOW_K8_CAUGHT);
+    // Mission 9, Cinnabar
+    case FLAG_SHADOW_VIS_K9_EMMA_FR:
+        return later || !MeetEmmaVisible(SHADOW_K9, !FlagGet(FLAG_SHADOW_K9_BLAINE));
+    case FLAG_SHADOW_VIS_K9_EMMA_HG:
+        return !later || !MeetEmmaVisible(SHADOW_K9, !FlagGet(FLAG_SHADOW_K9_BLAINE));
+    case FLAG_SHADOW_VIS_K9_LAB:
+    case FLAG_SHADOW_VIS_K9_RUINS:
+        return !(IsActive(SHADOW_K9) && FlagGet(FLAG_SHADOW_K9_BLAINE));
+    case FLAG_SHADOW_TRIG_K9_BLAINE:   // the lab's quiz door (FireRed era)
+        return IsActive(SHADOW_K9) && FlagGet(FLAG_SHADOW_K9_BLAINE) && !FlagGet(FLAG_SHADOW_K9_Q3);
+    case FLAG_SHADOW_TRIG_K9_DIG:
+        return IsActive(SHADOW_K9) && FlagGet(FLAG_SHADOW_K9_BLAINE);
+    // Mission 10, Pallet Town
+    case FLAG_SHADOW_VIS_K10_EMMA_FR:
+        return later || !MeetEmmaVisible(SHADOW_K10, !FlagGet(FLAG_SHADOW_K10_WES));
+    case FLAG_SHADOW_VIS_K10_EMMA_HG:
+        return !later || !MeetEmmaVisible(SHADOW_K10, !FlagGet(FLAG_SHADOW_K10_WES));
+    case FLAG_SHADOW_VIS_K10_TOWN:
+        return !(IsActive(SHADOW_K10) && !FlagGet(FLAG_SHADOW_K10_WES));
+    case FLAG_SHADOW_TRIG_K10_FENCE:
+        return IsActive(SHADOW_K10) && !FlagGet(FLAG_SHADOW_K10_WES);
+    case FLAG_SHADOW_VIS_K10_LAB:
+        return !(IsActive(SHADOW_K10) && !FlagGet(FLAG_PW_OAK_KIDNAPPED));
+    case FLAG_SHADOW_VIS_K10_WES:
+        return !(IsActive(SHADOW_K10) && !FlagGet(FLAG_SHADOW_K10_WES) && !IsPlayerWes());
+    case FLAG_SHADOW_VIS_K10_MICHAEL:
+        return !(IsActive(SHADOW_K10) && !FlagGet(FLAG_SHADOW_K10_WES) && IsPlayerWes());
+    case FLAG_SHADOW_VIS_K10_FRONT:
+        return !(IsActive(SHADOW_K10) && !FlagGet(FLAG_SHADOW_K10_EMMA));
+    case FLAG_SHADOW_VIS_K10_BACK:
+        return !(IsActive(SHADOW_K10) && FlagGet(FLAG_SHADOW_K10_EMMA) && !FlagGet(FLAG_PW_OAK_KIDNAPPED));
+    case FLAG_SHADOW_VIS_OAK_LAB_FR:
+        return FlagGet(FLAG_HIDE_OAK_IN_HIS_LAB) || FlagGet(FLAG_PW_OAK_KIDNAPPED) || IsActive(SHADOW_K10);
+    case FLAG_SHADOW_VIS_OAK_LAB_HG:
+        return FlagGet(FLAG_PW_OAK_KIDNAPPED) || IsActive(SHADOW_K10);
+    case FLAG_SHADOW_TRIG_K10_LAB:
+        return IsActive(SHADOW_K10) && FlagGet(FLAG_SHADOW_K10_WES) && !FlagGet(FLAG_PW_OAK_KIDNAPPED);
+    // Professor Oak at home (hidden while he's missing, and during the boss scene); Daisy at his desk
+    case FLAG_SHADOW_VIS_OAK_HOME:
+        return FlagGet(FLAG_PW_OAK_KIDNAPPED) || IsActive(SHADOW_K10);
+    case FLAG_SHADOW_VIS_OAK_HOF:
+        return FlagGet(FLAG_PW_OAK_KIDNAPPED);
+    case FLAG_SHADOW_VIS_HOF_BLUE:
+        return !FlagGet(FLAG_PW_OAK_KIDNAPPED);
+    case FLAG_SHADOW_VIS_OAK_OLIVINE:
+        return FlagGet(FLAG_HIDE_OLIVINE_PORT_OAK) || FlagGet(FLAG_PW_OAK_KIDNAPPED);
+    case FLAG_SHADOW_VIS_AIDE_OLIVINE:
+        return FlagGet(FLAG_HIDE_OLIVINE_PORT_OAK) || !FlagGet(FLAG_PW_OAK_KIDNAPPED);
+    case FLAG_SHADOW_VIS_ROWAN_R224:
+        return !FlagGet(FLAG_PW_OAK_KIDNAPPED) || !FlagGet(FLAG_SYS_NATIONAL_DEX) || FlagGet(FLAG_SN_ROUTE224_TABLET);
+    case FLAG_SHADOW_VIS_DAISY_HOME:
+        return FlagGet(FLAG_PW_OAK_KIDNAPPED);
+    case FLAG_SHADOW_VIS_DAISY_LAB:
+        return !FlagGet(FLAG_PW_OAK_KIDNAPPED);
+    }
+    return TRUE;
+}
+
+// special: VAR_0x8004 = the mission, VAR_0x8005 = 0 the question / 1 the answer to No / 2 the briefing ->
+// gStringVar4 (its placeholders filled in)
+void PW_ShadowMeetText(void)
+{
+    bool32 later = IsLaterKanto();
+    const u8 *ask = NULL, *no = NULL, *brief = NULL;
+
+    switch (gSpecialVar_0x8004)
+    {
+    case SHADOW_K2: ask = PW_Text_ShadowK2_Ask; no = PW_Text_ShadowK2_No; brief = PW_Text_ShadowK2_Brief; break;
+    case SHADOW_K3: ask = PW_Text_ShadowK3_Ask; no = PW_Text_ShadowK3_No; brief = PW_Text_ShadowK3_Brief; break;
+    case SHADOW_K4: ask = PW_Text_ShadowK4_Ask; no = PW_Text_ShadowK4_No; brief = PW_Text_ShadowK4_Brief; break;
+    case SHADOW_K5: ask = PW_Text_ShadowK5_Ask; no = PW_Text_ShadowK5_No; brief = PW_Text_ShadowK5_Brief; break;
+    case SHADOW_K6:
+        ask = later ? PW_Text_ShadowK2_Ask : PW_Text_ShadowK6_AskFR;
+        no = PW_Text_ShadowK2_No;
+        brief = later ? PW_Text_ShadowK6_BriefHG : PW_Text_ShadowK6_BriefFR;
+        break;
+    case SHADOW_K7: ask = PW_Text_ShadowK7_Ask; no = PW_Text_ShadowK7_No; brief = PW_Text_ShadowK7_Brief; break;
+    case SHADOW_K8:
+        ask = PW_Text_ShadowK8_Ask; no = PW_Text_ShadowK8_No;
+        brief = later ? PW_Text_ShadowK8_BriefHG : PW_Text_ShadowK8_BriefFR;
+        break;
+    case SHADOW_K9:
+        ask = PW_Text_ShadowK9_Ask; no = PW_Text_ShadowK9_No;
+        brief = later ? PW_Text_ShadowK9_BriefHG : PW_Text_ShadowK9_BriefFR;
+        break;
+    case SHADOW_K10: ask = PW_Text_ShadowK10_Ask; no = PW_Text_ShadowK10_No; brief = PW_Text_ShadowK10_Go; break;
+    }
+    if (gSpecialVar_0x8005 == 0 && gSpecialVar_0x8004 == SHADOW_K10)
+    {
+        u8 *end = StringExpandPlaceholders(gStringVar4, ask);   // Mission 10: the news, then the question
+        *end++ = CHAR_PROMPT_CLEAR;
+        StringExpandPlaceholders(end, PW_Text_ShadowK10_Ready);
+    }
+    else if (gSpecialVar_0x8005 == 0)
+        StringExpandPlaceholders(gStringVar4, ask);
+    else if (gSpecialVar_0x8005 == 1)
+        StringExpandPlaceholders(gStringVar4, no);
+    else
+        StringExpandPlaceholders(gStringVar4, brief);
+}
+
+// special: VAR_0x8004 = the mission: it starts (Emma follows)
+void PW_ShadowStartMission(void)
+{
+    VarSet(VAR_PW_SHADOW_MISSION, gSpecialVar_0x8004 + 1);
+    VarSet(VAR_PW_SHADOW_STEP, SHADOW_STEP_JOINED);
+    if (gSpecialVar_0x8004 == SHADOW_K10)   // Vesper's Boss: one of the three birds, at random
+    {
+        u32 bird = Random() % 3;
+        if (bird & 1) FlagSet(FLAG_SHADOW_K10_BIRD_1); else FlagClear(FLAG_SHADOW_K10_BIRD_1);
+        if (bird & 2) FlagSet(FLAG_SHADOW_K10_BIRD_2); else FlagClear(FLAG_SHADOW_K10_BIRD_2);
+    }
+}
+
+// specialvar: is it later Kanto (after the time skip)?
+u16 PW_ShadowIsLaterKanto(void)
+{
+    return IsLaterKanto();
+}
+
+// special: before a scene, the following Emma becomes the scene's Emma (VAR_0x8004 = her local id), where she
+// stands (or behind the player). VAR_0x8005 = the way she faces (for PW_ShadowSceneFace). The script then does
+// destroyfollowernpc and addobject.
+void PW_ShadowEmmaToScene(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x = player->currentCoords.x, y = player->currentCoords.y;
+    u32 dir = player->facingDirection;
+
+    if (PlayerHasFollowerNPC())
+    {
+        struct ObjectEvent *follower = &gObjectEvents[GetFollowerNPCObjectId()];
+        if (follower->currentCoords.x != x || follower->currentCoords.y != y)
+        {
+            x = follower->currentCoords.x;
+            y = follower->currentCoords.y;
+            dir = follower->facingDirection;
+            SetObjEventTemplateCoords(gSpecialVar_0x8004, x - MAP_OFFSET, y - MAP_OFFSET);
+            gSpecialVar_0x8005 = dir;
+            return;
+        }
+    }
+    MoveCoords(GetOppositeDirection(dir), &x, &y);
+    SetObjEventTemplateCoords(gSpecialVar_0x8004, x - MAP_OFFSET, y - MAP_OFFSET);
+    gSpecialVar_0x8005 = dir;
+}
+
+// special: puts local id VAR_0x8004's template on the tile beside the player (right if it's open, else left), for an
+// entrance in a flash
+void PW_ShadowPlaceBeside(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x = player->currentCoords.x, y = player->currentCoords.y;
+
+    if (MapGridGetCollisionAt(x + 1, y) == 0)
+        x++;
+    else if (MapGridGetCollisionAt(x - 1, y) == 0)
+        x--;
+    else
+        y++;
+    SetObjEventTemplateCoords(gSpecialVar_0x8004, x - MAP_OFFSET, y - MAP_OFFSET);
+}
+
+// specialvar (Daisy's Pokédex check): STR_VAR_1 = seen, STR_VAR_2 = caught (the National Pokédex once it's
+// on, else Kanto's); TRUE when it's complete
+bool8 PW_ShadowDexCounts(void)
+{
+    bool32 national = IsNationalPokedexEnabled();
+    u32 seen = national ? GetNationalPokedexCount(FLAG_GET_SEEN) : GetKantoPokedexCount(FLAG_GET_SEEN);
+    u32 caught = national ? GetNationalPokedexCount(FLAG_GET_CAUGHT) : GetKantoPokedexCount(FLAG_GET_CAUGHT);
+
+    ConvertIntToDecimalStringN(gStringVar1, seen, STR_CONV_MODE_LEFT_ALIGN, 4);
+    ConvertIntToDecimalStringN(gStringVar2, caught, STR_CONV_MODE_LEFT_ALIGN, 4);
+    return caught >= (national ? NATIONAL_DEX_COUNT : KANTO_DEX_COUNT);
+}
+
+// specialvar: the player has seen an Ultra Wormhole (closed one in Alola's story)
+bool8 PW_ShadowSeenWormhole(void)
+{
+    return VarGet(VAR_PW_ALOLA_HOLES) != 0;
+}
+
+// specialvar: the Safari Zone's gate lets the player straight in (Mission 7, with Emma along)
+bool8 PW_ShadowSafariFree(void)
+{
+    return IsActive(SHADOW_K7) && PlayerHasFollowerNPC() && !FlagGet(FLAG_SHADOW_K7_CAMP);
+}
+
+// special: VAR_0x8004 = a local id, VAR_0x8005 = a direction: it turns that way
+void PW_ShadowSceneFace(void)
+{
+    u8 objId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum,
+                                               gSaveBlock1Ptr->location.mapGroup);
+    if (objId < OBJECT_EVENTS_COUNT)
+        ObjectEventTurn(&gObjectEvents[objId], gSpecialVar_0x8005);
+}
+
+// special: the Snag Arm reacts to a Shadow Pokémon nearby: VAR_0x8004 = 1 the screen tints purple, 0 back
+// The true colours are kept while it's on: a screen flash in between (fadescreen) saves the tinted
+// palettes as the normal ones, so turning it off puts these back first.
+#define AURA_COLOUR RGB(18, 3, 26)
+static EWRAM_DATA u16 sAuraSavedPltt[PLTT_BUFFER_SIZE] = {0};
+static EWRAM_DATA bool8 sAuraOn = FALSE;
+void PW_ShadowAuraTint(void)
+{
+    if (gSpecialVar_0x8004)
+    {
+        CpuCopy16(gPlttBufferUnfaded, sAuraSavedPltt, sizeof(sAuraSavedPltt));
+        sAuraOn = TRUE;
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 0, 9, AURA_COLOUR);
+    }
+    else
+    {
+        if (sAuraOn)
+            CpuCopy16(sAuraSavedPltt, gPlttBufferUnfaded, sizeof(sAuraSavedPltt));
+        sAuraOn = FALSE;
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 9, 0, AURA_COLOUR);
+    }
+}
+
+// TRUE while Mission 10 is under way in Oak's Lab: the lab's own scenes (Oak's welcome and the like) wait
+bool8 PW_ShadowHoldsMapScenes(void)
+{
+    return IsActive(SHADOW_K10) && (ON_MAP(MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB) || ON_MAP(MAP_PALLET_TOWN_LAB_HNS));
+}
+
+// TryRunOnFrameMapScript: a scene waiting for the player on this map (after a warp)
+const u8 *PW_ShadowFrameScript(void)
+{
+    u32 step = VarGet(VAR_PW_SHADOW_STEP);
+
+    if (VarGet(VAR_PW_SHADOW_MISSION) == 0)
+        return NULL;
+    if (step == SHADOW_STEP_K2_HOME && ON_MAP(MAP_TWO_ISLAND))
+        return PW_Shadow_EventScript_K2Home;
+    if (step == SHADOW_STEP_K4_BACK && ON_MAP(MAP_FIVE_ISLAND_ROCKET_WAREHOUSE))
+        return PW_Shadow_EventScript_K4Back;
+    if (step == SHADOW_STEP_K5_OUT && (ON_MAP(MAP_CELADON_CITY_GAME_CORNER) || ON_MAP(MAP_CELADON_CITY_GAME_CORNER_HNS)))
+        return PW_Shadow_EventScript_K5Out;
+    if (step == SHADOW_STEP_K6_SOUL && ON_MAP(MAP_LAVENDER_TOWN_SOUL_HOUSE_HNS))
+        return PW_Shadow_EventScript_K6Soul;
+    if (step == SHADOW_STEP_K7_GATE && (ON_MAP(MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE) || ON_MAP(MAP_SAFARI_ZONE_GATE_HNS)))
+        return PW_Shadow_EventScript_K7Gate;
+    if (step == SHADOW_STEP_K10_ADMIN && ON_MAP(MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB))
+        return PW_Shadow_EventScript_K10AdminF;
+    if (step == SHADOW_STEP_K10_ADMIN && ON_MAP(MAP_PALLET_TOWN_LAB_HNS))
+        return PW_Shadow_EventScript_K10AdminH;
+    if (IsActive(SHADOW_K9) && !FlagGet(FLAG_SHADOW_K9_BLAINE) && PlayerHasFollowerNPC())
+    {
+        if (ON_MAP(MAP_CINNABAR_ISLAND))
+            return PW_Shadow_EventScript_K9BlaineFR;
+        if (ON_MAP(MAP_CINNABAR_ISLAND_HNS))
+            return PW_Shadow_EventScript_K9BlaineHG;
+    }
+    if (IsActive(SHADOW_K3) && FlagGet(FLAG_SHADOW_K3_WILD_SEEN) && !FlagGet(FLAG_SHADOW_K3_WILD_LINE)
+     && PlayerHasFollowerNPC())
+        return PW_Shadow_EventScript_K3WildLine;
+    return NULL;
+}
+
+// special: VAR_0x8004 = species, VAR_0x8005 = level: a Shadow Pokémon for the player (heart gauge full), to the
+// party or the PC. VAR_RESULT = MON_GIVEN_TO_PARTY / MON_GIVEN_TO_PC / MON_CANT_GIVE
+void PW_ShadowGiveShadowMon(void)
+{
+    struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
+    u32 species = gSpecialVar_0x8004;
+
+    CreateMon(mon, species, gSpecialVar_0x8005, Random32(), OTID_STRUCT_PLAYER_ID);
+    GiveMonInitialMoveset(mon);
+    RegisterPlayerShadowMon(mon, MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+    CalculateMonStats(mon);
+    gSpecialVar_Result = GiveCapturedMonToPlayer(mon);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+    Free(mon);
+}
+
+// CreateWildMon: during Mission 3, one in four of Icefall Cave's wild Pokémon is a Shadow Pokémon
+void PW_ShadowWildMon(void)
+{
+    static const u16 sIcefall[] = {SPECIES_SWINUB, SPECIES_SNEASEL, SPECIES_DELIBIRD, SPECIES_JYNX, SPECIES_SEEL};
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 species, level;
+
+    if (!IsActive(SHADOW_K3) || FlagGet(FLAG_SHADOW_K3_SCENE) || (Random() % 4) != 0)
+        return;
+    if (!ON_MAP(MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE) && !ON_MAP(MAP_FOUR_ISLAND_ICEFALL_CAVE_1F)
+     && !ON_MAP(MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F) && !ON_MAP(MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK))
+        return;
+    species = sIcefall[Random() % ARRAY_COUNT(sIcefall)];
+    level = 58 + Random() % 5;
+    ZeroEnemyPartyMons();
+    CreateMon(mon, species, level, Random32(), OTID_STRUCT_PLAYER_ID);
+    GiveMonInitialMoveset(mon);
+    ClearBattleShadowInfo();
+    SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+    CalculateMonStats(mon);
+    FlagSet(FLAG_SHADOW_K3_WILD_SEEN);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Mission 10: Vesper, with Blue beside the player
+
+static u32 VesperBird(void)
+{
+    return (FlagGet(FLAG_SHADOW_K10_BIRD_1) ? 1 : 0) + (FlagGet(FLAG_SHADOW_K10_BIRD_2) ? 2 : 0);
+}
+
+// Blue's starter: the one strong against the player's (Kanto's choice; a player who started elsewhere: Charizard)
+static u32 BluePartner(void)
+{
+    switch (VarGet(VAR_KT_STARTER_MON))
+    {
+    case 1:  return PARTNER_PW_SHADOW_BLUE_VENUSAUR;    // the player took Squirtle
+    case 2:  return PARTNER_PW_SHADOW_BLUE_BLASTOISE;   // Charmander
+    default: return PARTNER_PW_SHADOW_BLUE_CHARIZARD;   // Bulbasaur
+    }
+}
+
+// callnative (like setmultitrainerbattle): Vesper (her Boss bird's version) against the player and Blue.
+// .4byte her defeat text
+void PW_ShadowSetVesperBattle(struct ScriptContext *ctx)
+{
+    InitTrainerBattleParameter();
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_PW_SHADOW_K10_VESPER_ZAPDOS + min(VesperBird(), 2);
+    TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)ScriptReadWord(ctx);
+    TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+    TRAINER_BATTLE_PARAM.defeatTextB = NULL;
+    gPartnerTrainerId = TRAINER_PARTNER(BluePartner());
+}
+
+static bool32 IsVesperBattle(void)
+{
+    u32 a = TRAINER_BATTLE_PARAM.opponentA;
+    return (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        && a >= TRAINER_PW_SHADOW_K10_VESPER_ZAPDOS && a <= TRAINER_PW_SHADOW_K10_VESPER_MOLTRES;
+}
+
+// BS_TryTrainerSlideMsgLastOn: when Vesper sends out Naganadel, then her Boss bird
+bool32 PW_ShadowBattleSwitchIn(u32 battler)
+{
+    u32 species;
+
+    if (!IsVesperBattle() || GetBattlerSide(battler) != B_SIDE_OPPONENT)
+        return FALSE;
+    species = gBattleMons[battler].species;
+    memset(sTalk, 0, sizeof(sTalk));
+    if (species == SPECIES_NAGANADEL && !(sVesperSaid & 1))
+    {
+        sVesperSaid |= 1;
+        sTalk[0] = PW_Text_ShadowK10_Naganadel;
+        return StartTalk();
+    }
+    if ((species == SPECIES_ZAPDOS || species == SPECIES_ARTICUNO || species == SPECIES_MOLTRES) && !(sVesperSaid & 2))
+    {
+        sVesperSaid |= 2;
+        sTalk[0] = PW_Text_ShadowK10_Bird;
+        return StartTalk();
+    }
+    return FALSE;
+}
+
+// KantoTimeSkip_RedirectWarp: in later Kanto, Mission 5 still goes down into FireRed's Rocket Hideout (sealed for
+// three years; Cipher broke the seal)
+bool32 PW_ShadowKeepFireRedMap(u32 group, u32 num)
+{
+    if (!IsActive(SHADOW_K5) || group != MAP_GROUP(MAP_ROCKET_HIDEOUT_B1F))
+        return FALSE;
+    return num == MAP_NUM(MAP_ROCKET_HIDEOUT_B1F) || num == MAP_NUM(MAP_ROCKET_HIDEOUT_B2F)
+        || num == MAP_NUM(MAP_ROCKET_HIDEOUT_B3F) || num == MAP_NUM(MAP_ROCKET_HIDEOUT_B4F);
 }

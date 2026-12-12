@@ -200,11 +200,13 @@ for name, gfx, x, y in [('LUSAMINE', 'LUSAMINE', 12, 12), ('LILLIE', 'LILLIE', 1
 
 # ------------------------------------------------------------------ Part 4: the Cosmog Egg
 EGGSCENE = 'EGG == EGG_CALLED'
-for script in ['MrPokemonHouse_EventScript_MrPokemon_Hns', 'NULL']:
-    patch('Route30_MrPokemonsHouse_Hns', script, f'!({EGGSCENE})')
+patch('Route30_MrPokemonsHouse_Hns', 'MrPokemonHouse_EventScript_MrPokemon_Hns', f'!({EGGSCENE})')
+# Oak (the object with no script) is hidden while he's kidnapped (the Shadow story)
+patch('Route30_MrPokemonsHouse_Hns', 'NULL', f'!({EGGSCENE}) && !FlagGet(FLAG_PW_OAK_KIDNAPPED)')
 obj('Route30_MrPokemonsHouse_Hns', 'EGG_KUKUI', GFX + 'KUKUI', 6, 6, 'FACE_DOWN', S + 'EggTalk', EGGSCENE)
 obj('Route30_MrPokemonsHouse_Hns', 'EGG_MR_POKEMON', 'OBJ_EVENT_GFX_GENTLEMAN', 5, 4, 'FACE_DOWN', S + 'EggTalk', EGGSCENE)
-obj('Route30_MrPokemonsHouse_Hns', 'EGG_OAK', 'OBJ_EVENT_GFX_PROF_OAK', 8, 5, 'FACE_LEFT', S + 'EggTalk', EGGSCENE)
+obj('Route30_MrPokemonsHouse_Hns', 'EGG_OAK', 'OBJ_EVENT_GFX_PROF_OAK', 8, 5, 'FACE_LEFT', S + 'EggTalk',
+    f'{EGGSCENE} && !FlagGet(FLAG_PW_OAK_KIDNAPPED)')
 trig('Route30_MrPokemonsHouse_Hns', 'EGG_SCENE', [(4, 7), (5, 7), (6, 7), (4, 8), (6, 8)], S + 'EggScene', EGGSCENE)
 obj('OneIsland_Harbor_Frlg', 'HARBOR_SAILOR', 'OBJ_EVENT_GFX_SAILOR_FRLG', 7, 4, 'FACE_DOWN', S + 'EggSailor',
     f'{EGGSCENE} && !FlagGet(FLAG_SYS_POKENAV_GET)')

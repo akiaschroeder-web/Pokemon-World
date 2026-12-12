@@ -76,7 +76,7 @@ static bool32 AlolaVis(u32 index)
     case 67: return !(FINALE == FINALE_DONE && !FlagGet(FLAG_PW_ALOLA_DARK_DONE));   // FLAG_ALOLA_VIS_ONE_ISLAND_DARKEND_HAU
     case 68: return !(EGG == EGG_CALLED);   // FLAG_ALOLA_VIS_EGG_KUKUI
     case 69: return !(EGG == EGG_CALLED);   // FLAG_ALOLA_VIS_EGG_MR_POKEMON
-    case 70: return !(EGG == EGG_CALLED);   // FLAG_ALOLA_VIS_EGG_OAK
+    case 70: return !(EGG == EGG_CALLED && !FlagGet(FLAG_PW_OAK_KIDNAPPED));   // FLAG_ALOLA_VIS_EGG_OAK
     case 71: return !(EGG == EGG_CALLED && !FlagGet(FLAG_SYS_POKENAV_GET));   // FLAG_ALOLA_VIS_HARBOR_SAILOR
     case 72: return !(!DARK);   // FLAG_ALOLA_VIS_PATCH_ONEISLAND_FRLG_16_12
     case 73: return !(!DARK);   // FLAG_ALOLA_VIS_PATCH_ONEISLAND_FRLG_13_9
@@ -84,7 +84,7 @@ static bool32 AlolaVis(u32 index)
     case 75: return !(!FlagGet(FLAG_HIDE_ONE_ISLAND_POKECENTER_CELIO) && (!DARK));   // FLAG_ALOLA_VIS_PATCH_ONEISLAND_POKEMONCENTER__15_6
     case 76: return !(!FlagGet(FLAG_HIDE_MRPOKEMON) && (!(EGG == EGG_CALLED)));   // FLAG_ALOLA_VIS_PATCH_ROUTE30_MRPOKEMONSHOUSE__5_4
     case 77: return !(!FlagGet(FLAG_DELIVERED_EGG) && (!(EGG == EGG_CALLED)));   // FLAG_ALOLA_VIS_PATCH_ROUTE30_MRPOKEMONSHOUSE__7_5
-    case 78: return !(!FlagGet(FLAG_DELIVERED_EGG) && (!(EGG == EGG_CALLED)));   // FLAG_ALOLA_VIS_PATCH_ROUTE30_MRPOKEMONSHOUSE__8_5
+    case 78: return !(!FlagGet(FLAG_DELIVERED_EGG) && (!(EGG == EGG_CALLED) && !FlagGet(FLAG_PW_OAK_KIDNAPPED)));   // FLAG_ALOLA_VIS_PATCH_ROUTE30_MRPOKEMONSHOUSE__8_5
     case 79: return !(!HOLE(0));   // FLAG_ALOLA_VIS_HOLE_BEAST_0
     case 80: return !(!HOLE(1));   // FLAG_ALOLA_VIS_HOLE_BEAST_1
     case 81: return !(!HOLE(2));   // FLAG_ALOLA_VIS_HOLE_BEAST_2

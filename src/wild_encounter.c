@@ -534,11 +534,13 @@ static u8 PickWildMonNature(enum Species species)
 void CreateWildMon(enum Species species, u8 level)
 {
     extern u16 PW_KalosHyperWild(u16 species, u8 *level);
+    extern void PW_ShadowWildMon(void);
     species = PW_KalosHyperWild(species, &level);   // Pokémon World: Hyperspace Johto's Kalos Pokémon
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
+    PW_ShadowWildMon();   // Pokémon World: Mission 3's wild Shadow Pokémon (src/pw_shadow.c)
 }
 
 #ifdef BUGFIX

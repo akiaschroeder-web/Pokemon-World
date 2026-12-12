@@ -139,6 +139,7 @@ TwoIsland_JoyfulGameCorner_EventScript_GetGamesGoingSoon::
 TwoIsland_JoyfulGameCorner_EventScript_LostellesDaddy::
 	lock
 	faceplayer
+	goto_if_eq VAR_PW_SHADOW_MISSION, SHADOW_K2 + 1, PW_Shadow_EventScript_K2Dad   @ Pokémon World: the Shadow story (pw_shadow.inc)
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 4, JoyfulGameCorner_EventScript_MinigameAttendant_Frlg
 	goto_if_set FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_GetGameCornerRunning
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 3, TwoIsland_JoyfulGameCorner_EventScript_GiveDaddyMeteorite
@@ -184,6 +185,7 @@ TwoIsland_JoyfulGameCorner_EventScript_NoRoomForMoonStone::
 TwoIsland_JoyfulGameCorner_EventScript_Lostelle::
 	lock
 	faceplayer
+	goto_if_eq VAR_PW_SHADOW_MISSION, SHADOW_K2 + 1, PW_Shadow_EventScript_K2Lostelle   @ Pokémon World: the Shadow story (pw_shadow.inc)
 	msgbox TwoIsland_JoyfulGameCorner_Text_PleaseShowMeYouBeingCool
 	release
 	end

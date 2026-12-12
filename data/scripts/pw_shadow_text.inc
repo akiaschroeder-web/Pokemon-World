@@ -333,3 +333,1564 @@ PW_Text_ShadowK1_Bye::
 	.string "going to write this up.\p"
 	.string "Emma: Go tell Mable how it went. She'll\n"
 	.string "have something for you!$"
+
+PW_Text_ShadowK2_Ask::
+	.string "Emma: {PLAYER}! Here to help\n"
+	.string "investigate?$"
+
+PW_Text_ShadowK2_No::
+	.string "Emma: Okay! I'll be right here.$"
+
+PW_Text_ShadowK2_Brief::
+	.string "Emma: Okay, this one's weird.\p"
+	.string "Emma: A kind old man has been giving\n"
+	.string "kids here free Pokémon. Just walking\l"
+	.string "up and handing them out.\p"
+	.string "Emma: And now those Pokémon won't\n"
+	.string "play, won't eat, and bite anyone who\l"
+	.string "gets close.\p"
+	.string "Emma: That sounds an awful lot like a\n"
+	.string "closed heart. Let's talk to the kids.$"
+
+PW_Text_ShadowK2_Boy::
+	.string "Boy: Grandpa Nice gave me Poochyena!\n"
+	.string "He said it was a reward for being good.\p"
+	.string "Boy: But it growls at me all the time\n"
+	.string "now…$"
+
+PW_Text_ShadowK2_Aura::
+	.string "Emma: That aura… {PLAYER}, your Snag\n"
+	.string "Arm felt it too, right?$"
+
+PW_Text_ShadowK2_Girl::
+	.string "Girl: He had a big hat and a long beard.\n"
+	.string "He said, “Don't tell your mom!”\p"
+	.string "Emma: …Yeah, that's not suspicious at\n"
+	.string "all.$"
+
+PW_Text_ShadowK2_Lostelle::
+	.string "Lostelle: {PLAYER}! The old man gave me\n"
+	.string "a Snubbull. He said it'd protect me from\l"
+	.string "bad people.\p"
+	.string "Lostelle: But it scares me. It doesn't\n"
+	.string "feel like a Pokémon anymore.$"
+
+PW_Text_ShadowK2_Dad::
+	.string "Dad: The old man went toward Cape\n"
+	.string "Brink. I saw him on the path this\l"
+	.string "morning.\p"
+	.string "Emma: Cape Brink. Thanks! We'll handle\n"
+	.string "it.$"
+
+PW_Text_ShadowK2_NotYet::
+	.string "Emma: Let's hear from all three kids\n"
+	.string "first. Somebody saw where he went.$"
+
+PW_Text_ShadowK2_OldMan::
+	.string "Old man: Hm? Oh, hello, young ones!\n"
+	.string "Would you like a nice Pokémon?\p"
+	.string "Old man: Free! Absolutely free. No\n"
+	.string "catch at all.\p"
+	.string "Emma: Funny. The kids said you told\n"
+	.string "them not to tell their parents.\p"
+	.string "Old man: …$"
+
+PW_Text_ShadowK2_Reveal::
+	.string "R-21: Tch. These islands are full of\n"
+	.string "brats who can't keep a secret.\p"
+	.string "R-21: The Admin wanted to see how\n"
+	.string "Shadow Pokémon act in a home. Kids\l"
+	.string "were the perfect test.\p"
+	.string "Emma: You used CHILDREN?!$"
+
+PW_Text_ShadowK2_R21_Intro::
+	.string "Test subjects. And so are you!$"
+
+PW_Text_ShadowK2_R21_Defeat::
+	.string "My disguise… it was perfect…$"
+
+PW_Text_ShadowK2_R21_After::
+	.string "…$"
+
+PW_Text_ShadowK2_Flee::
+	.string "R-21: Cipher will remember this!$"
+
+PW_Text_ShadowK2_Cipher::
+	.string "Emma: …Cipher. He said Cipher. Like\n"
+	.string "{STR_VAR_2}'s group.\p"
+	.string "Emma: Okay. I'm taking the kids'\n"
+	.string "Pokémon to Celio's. Mable knows a few\l"
+	.string "ways to start opening a heart.$"
+
+PW_Text_ShadowK2_End::
+	.string "Lostelle: Is Snubbull going to be okay?\p"
+	.string "Emma: It's going to take a while. But\n"
+	.string "yes. I promise.\p"
+	.string "Lostelle: Thank you, {PLAYER}! You\n"
+	.string "saved me twice now!\p"
+	.string "Emma: Twice?\p"
+	.string "Lostelle: It's a long story!\p"
+	.string "Emma: Ha! Thanks again, {PLAYER}. Go see\n"
+	.string "Mable!$"
+
+PW_Text_ShadowK3_Ask::
+	.string "Emma: {PLAYER}! Here to help\n"
+	.string "investigate?$"
+
+PW_Text_ShadowK3_No::
+	.string "Emma: Okay! I'll be right here.$"
+
+PW_Text_ShadowK3_Brief::
+	.string "Emma: A Swinub attacked a surfer near\n"
+	.string "Icefall Cave yesterday. Wild. With a\l"
+	.string "black aura.\p"
+	.string "Emma: A wild Shadow Pokémon. That\n"
+	.string "shouldn't even be possible.\p"
+	.string "Emma: Someone had to put it there.\n"
+	.string "Let's find out who.$"
+
+PW_Text_ShadowK3_Wild::
+	.string "Emma: Another one. These aren't strays,\n"
+	.string "{PLAYER}. Someone's letting them loose.$"
+
+PW_Text_ShadowK3_Release::
+	.string "Scientist: Subject 31: released.\n"
+	.string "Behaviour in the wild: to be observed.\p"
+	.string "R-33: Doc, these are the duds, right?\n"
+	.string "Why not just get rid of them?\p"
+	.string "Scientist: Because a failed experiment\n"
+	.string "is still data. The Admin wants to know\l"
+	.string "how they behave out here.$"
+
+PW_Text_ShadowK3_Company::
+	.string "R-33: Doc! Company!\p"
+	.string "Emma: You're dumping Shadow Pokémon in\n"
+	.string "the wild?!\p"
+	.string "Scientist: “Dumping.” Such an ugly\n"
+	.string "word. I prefer “field study.”$"
+
+PW_Text_ShadowK3_Lorelei::
+	.string "Lorelei: And I prefer my home without\n"
+	.string "strangers in it.$"
+
+PW_Text_ShadowK3_LoreleiFR::
+	.string "Lorelei: I came home from the League\n"
+	.string "for a week of peace. Instead, I find\l"
+	.string "this.$"
+
+PW_Text_ShadowK3_LoreleiHG::
+	.string "Lorelei: I retired here for the quiet.\n"
+	.string "And now the cave's Pokémon are\l"
+	.string "terrified.$"
+
+PW_Text_ShadowK3_Shall::
+	.string "Lorelei: {PLAYER}. Shall we?$"
+
+PW_Text_ShadowK3_Sci_Intro::
+	.string "Two more subjects. How generous.$"
+
+PW_Text_ShadowK3_Sci_Defeat::
+	.string "Fascinating. And extremely\n"
+	.string "inconvenient.$"
+
+PW_Text_ShadowK3_Sci_After::
+	.string "…$"
+
+PW_Text_ShadowK3_R33_Intro::
+	.string "Doc, I'm on it!$"
+
+PW_Text_ShadowK3_R33_Defeat::
+	.string "I'm not on it.$"
+
+PW_Text_ShadowK3_R33_After::
+	.string "…$"
+
+PW_Text_ShadowK3_Noted::
+	.string "Scientist: Your data has been noted.\n"
+	.string "Goodbye.$"
+
+PW_Text_ShadowK3_After::
+	.string "Lorelei: How many did they let loose?\p"
+	.string "Emma: Too many. But the cave's Shadow\n"
+	.string "Pokémon can be caught. {PLAYER}\l"
+	.string "already has a head start.\p"
+	.string "Lorelei: Then I'll catch the rest\n"
+	.string "myself. Nobody turns my island's\l"
+	.string "Pokémon into weapons.\p"
+	.string "Lorelei: Thank you, {PLAYER}. Take care\n"
+	.string "of the ones you caught.$"
+
+PW_Text_ShadowK3_End::
+	.string "Emma: “The Admin.” That's twice now\n"
+	.string "someone's said that.\p"
+	.string "Emma: Whoever's running this, they're\n"
+	.string "organized. Let's not let them get\l"
+	.string "comfortable.\p"
+	.string "Emma: Thanks, {PLAYER}. Go see Mable!$"
+
+PW_Text_ShadowK3_Ready::
+	.string "Emma: Hold on, {PLAYER}. Let's get our\n"
+	.string "teams ready first. Three Pokémon each!$"
+
+PW_Text_ShadowK4_Ask::
+	.string "Emma: {PLAYER}! Here to help\n"
+	.string "investigate?$"
+
+PW_Text_ShadowK4_No::
+	.string "Emma: Okay! I'll be right here.$"
+
+PW_Text_ShadowK4_Brief::
+	.string "Emma: You cleared Team Rocket out of\n"
+	.string "this warehouse, right? Well, somebody\l"
+	.string "moved back in.\p"
+	.string "Emma: Lights at night. Trucks at the\n"
+	.string "dock. And the door's got a new lock.\p"
+	.string "Emma: The guards out here keep\n"
+	.string "chatting about a password. Let's get\l"
+	.string "it out of them.$"
+
+PW_Text_ShadowK4_R41_Intro::
+	.string "Lost? The meadow's closed. Forever.$"
+
+PW_Text_ShadowK4_R41_Defeat::
+	.string "Fine! The first word's “SHADOW.”\n"
+	.string "Happy?$"
+
+PW_Text_ShadowK4_R41_After::
+	.string "Don't tell the others I told you.$"
+
+PW_Text_ShadowK4_R42_Intro::
+	.string "Password? I'll give you a password.\n"
+	.string "It's “get lost.”$"
+
+PW_Text_ShadowK4_R42_Defeat::
+	.string "Okay, okay! The second word's\n"
+	.string "“HEARTS.”$"
+
+PW_Text_ShadowK4_R42_After::
+	.string "Ugh. I'm going to get demoted.$"
+
+PW_Text_ShadowK4_R43_Intro::
+	.string "Nobody gets through this door. Nobody!$"
+
+PW_Text_ShadowK4_R43_Defeat::
+	.string "…The last word's “SLEEP.” Don't laugh.\n"
+	.string "The Admin picked it.$"
+
+PW_Text_ShadowK4_R43_After::
+	.string "It IS kind of poetic, though.$"
+
+PW_Text_ShadowK4_AllWords::
+	.string "Emma: “Shadow hearts sleep.” …That's\n"
+	.string "grim. Let's go.$"
+
+PW_Text_ShadowK4_Keypad::
+	.string "There's a keypad on the door. It asks\n"
+	.string "for three words.$"
+
+PW_Text_ShadowK4_Word1::
+	.string "Enter the first word.$"
+
+PW_Text_ShadowK4_Word2::
+	.string "Enter the second word.$"
+
+PW_Text_ShadowK4_Word3::
+	.string "Enter the third word.$"
+
+PW_Text_ShadowK4_Buzz::
+	.string "The keypad buzzes.$"
+
+PW_Text_ShadowK4_Opened::
+	.string "The lock clicked open!$"
+
+PW_Text_ShadowK4_Locked::
+	.string "The door is locked. A keypad asks for a\n"
+	.string "password.$"
+
+PW_Text_ShadowK4_NeedWords::
+	.string "Emma: We don't have the whole password\n"
+	.string "yet. Those guards know it.$"
+
+PW_Text_ShadowK4_Distract::
+	.string "Emma: Two patrols. I'll keep them busy.\n"
+	.string "Get to the back office!$"
+
+PW_Text_ShadowK4_Shout::
+	.string "Emma: Hey! Is this the line for the\n"
+	.string "Shadow Pokémon giveaway?!$"
+
+PW_Text_ShadowK4_R44_Intro::
+	.string "Intruder! Halt!$"
+
+PW_Text_ShadowK4_R44_Defeat::
+	.string "You don't halt very well.$"
+
+PW_Text_ShadowK4_R44_After::
+	.string "Back to the door with you!$"
+
+PW_Text_ShadowK4_R45_Intro::
+	.string "Who let you in?!$"
+
+PW_Text_ShadowK4_R45_Defeat::
+	.string "Ow! Fine, keep walking!$"
+
+PW_Text_ShadowK4_R45_After::
+	.string "I didn't see anything.$"
+
+PW_Text_ShadowK4_Caught::
+	.string "R-44: And stay out!$"
+
+PW_Text_ShadowK4_Office::
+	.string "Scientist: Who let you in?! The\n"
+	.string "password changes every… oh. Every\l"
+	.string "week. Right.\p"
+	.string "Scientist: Fine. You won't get far\n"
+	.string "enough to tell anyone.$"
+
+PW_Text_ShadowK4_Sci_Intro::
+	.string "You won't get far enough to tell\n"
+	.string "anyone.$"
+
+PW_Text_ShadowK4_Sci_Defeat::
+	.string "The data… at least I wiped the data…$"
+
+PW_Text_ShadowK4_Sci_After::
+	.string "…$"
+
+PW_Text_ShadowK4_EmmaBack::
+	.string "Emma: Those guards chased me twice\n"
+	.string "around the meadow! I'm fine. Totally\l"
+	.string "fine.\p"
+	.string "Emma: What've we got?$"
+
+PW_Text_ShadowK4_Computer::
+	.string "The files are deleted.$"
+
+PW_Text_ShadowK4_Desk::
+	.string "There's a shipping manifest on the\n"
+	.string "desk!$"
+
+PW_Text_ShadowK4_Manifest::
+	.string "Emma: “Cargo: 12 capsules. Destination:\n"
+	.string "Celadon City. Receiver: Game Corner,\l"
+	.string "back room.”\p"
+	.string "Emma: The Game Corner? In Celadon?\n"
+	.string "What would they want with…$"
+
+PW_Text_ShadowK4_End::
+	.string "Emma: That R. On the uniforms. Team\n"
+	.string "ROCKET had a hideout under the\l"
+	.string "Celadon Game Corner, didn't they?\p"
+	.string "Emma: This isn't some new group.\n"
+	.string "Somebody's wearing Cipher's armour\l"
+	.string "over Rocket's uniform.\p"
+	.string "Emma: I'll free these capsules and call\n"
+	.string "it in. Tell Mable the next lead's in\l"
+	.string "Celadon!$"
+
+PW_Text_ShadowK4_LookFirst::
+	.string "Emma: Check the computer and the desk,\n"
+	.string "{PLAYER}. There has to be something.$"
+
+PW_Text_ShadowK5_Ask::
+	.string "Emma: I'm undercover! …I've lost 300\n"
+	.string "coins.\p"
+	.string "Emma: Here to help investigate?$"
+
+PW_Text_ShadowK5_No::
+	.string "Emma: Okay! I'll be right here. Losing\n"
+	.string "coins. Undercover.$"
+
+PW_Text_ShadowK5_Brief::
+	.string "Emma: The manifest said “back room.”\n"
+	.string "Watch.$"
+
+PW_Text_ShadowK5_Switch::
+	.string "Emma pressed the switch behind the\n"
+	.string "poster!$"
+
+PW_Text_ShadowK5_Guard::
+	.string "Guard: Staff only.\p"
+	.string "Emma: International Police. And you're\n"
+	.string "standing in front of a door that's been\l"
+	.string "welded shut since Team Rocket left.\p"
+	.string "Emma: Except the weld's been cut.$"
+
+PW_Text_ShadowK5_Stairs::
+	.string "Emma: Stairs. Of course there are\n"
+	.string "stairs. Come on!$"
+
+PW_Text_ShadowK5_Erika::
+	.string "Erika: Oh my. I didn't expect company.$"
+
+PW_Text_ShadowK5_ErikaFR::
+	.string "Erika: The flowers in my Gym's garden\n"
+	.string "began wilting near the Game Corner.\l"
+	.string "Something below is poisoning the soil.$"
+
+PW_Text_ShadowK5_ErikaHG::
+	.string "Erika: My Gym's garden has been wilting\n"
+	.string "for weeks. The old hideout runs right\l"
+	.string "beneath it.$"
+
+PW_Text_ShadowK5_ErikaJoin::
+	.string "Erika: I'll come with you. I would like a\n"
+	.string "word with whoever is responsible.\p"
+	.string "Emma: The more the merrier! Er, the more\n"
+	.string "the safer.$"
+
+PW_Text_ShadowK5_R51_Intro::
+	.string "Back for more, Rocket-buster? We've\n"
+	.string "redecorated.$"
+
+PW_Text_ShadowK5_R51_Defeat::
+	.string "We were supposed to be done hiding\n"
+	.string "down here…$"
+
+PW_Text_ShadowK5_R51_After::
+	.string "The new boss says this is only\n"
+	.string "temporary.$"
+
+PW_Text_ShadowK5_R52_Intro::
+	.string "You're trespassing on Rocket\n"
+	.string "property!$"
+
+PW_Text_ShadowK5_R52_Defeat::
+	.string "Okay, technically it's Cipher property\n"
+	.string "now.$"
+
+PW_Text_ShadowK5_R52_After::
+	.string "It's confusing for us too, honestly.$"
+
+PW_Text_ShadowK5_Block::
+	.string "R-53: Not one more step!\p"
+	.string "Erika: {PLAYER}, shall we do this\n"
+	.string "together?$"
+
+PW_Text_ShadowK5_R53_Intro::
+	.string "Not one more step!$"
+
+PW_Text_ShadowK5_R53_Defeat::
+	.string "That was more than one step…$"
+
+PW_Text_ShadowK5_R53_After::
+	.string "…$"
+
+PW_Text_ShadowK5_R54_Intro::
+	.string "Two against two. Fair's fair.$"
+
+PW_Text_ShadowK5_R54_Defeat::
+	.string "Nothing about this was fair.$"
+
+PW_Text_ShadowK5_R54_After::
+	.string "…$"
+
+PW_Text_ShadowK5_Cages::
+	.string "{PLAYER} pressed the switch on the\n"
+	.string "wall. The cage doors opened!$"
+
+PW_Text_ShadowK5_InTime::
+	.string "Erika: They weren't Shadow Pokémon\n"
+	.string "yet. We were in time.\p"
+	.string "R-53: You think that matters? We're\n"
+	.string "under new management.\p"
+	.string "R-53: Rocket's not gone. It's just\n"
+	.string "learned a new trick.$"
+
+PW_Text_ShadowK5_End::
+	.string "Emma: “Under new management.” Team\n"
+	.string "Rocket and Cipher, working together.\l"
+	.string "Or one swallowed the other.\p"
+	.string "Emma: And whoever's in charge is the\n"
+	.string "Admin they keep talking about.\p"
+	.string "Erika: Then I hope you find them soon.\n"
+	.string "Thank you, {PLAYER}. Please come by my\l"
+	.string "Gym for tea when this is over.$"
+
+PW_Text_ShadowK5_Out::
+	.string "Emma: Tea sounds amazing. Okay! Let's\n"
+	.string "get out of here. Go see Mable!$"
+
+PW_Text_ShadowK6_AskFR::
+	.string "Emma: I'm not scared. It's just cold in\n"
+	.string "here. Very cold.\p"
+	.string "Emma: Here to help investigate?$"
+
+PW_Text_ShadowK6_BriefFR::
+	.string "Emma: The Channelers say there's\n"
+	.string "something upstairs that feels like a\l"
+	.string "ghost but isn't one.\p"
+	.string "Emma: And a Shadow Pokémon's aura is\n"
+	.string "easy to hide in a place full of spirits.\p"
+	.string "Emma: …That's a smart hiding spot. I\n"
+	.string "hate it.$"
+
+PW_Text_ShadowK6_R61_Intro::
+	.string "Boo. Ha! Got you.$"
+
+PW_Text_ShadowK6_R61_Defeat::
+	.string "The robe was itchy anyway.$"
+
+PW_Text_ShadowK6_R61_After::
+	.string "These Channelers are seriously creepy.$"
+
+PW_Text_ShadowK6_R62_Intro::
+	.string "Nobody notices one more ghost around\n"
+	.string "here.$"
+
+PW_Text_ShadowK6_R62_Defeat::
+	.string "I noticed THAT.$"
+
+PW_Text_ShadowK6_R62_After::
+	.string "Okay, I'm noticed.$"
+
+PW_Text_ShadowK6_R63_Intro::
+	.string "This Marowak's mother isn't the only\n"
+	.string "one in this tower.$"
+
+PW_Text_ShadowK6_R63_Defeat::
+	.string "…$"
+
+PW_Text_ShadowK6_R63_After::
+	.string "I didn't sign up to hide in graveyards.$"
+
+PW_Text_ShadowK6_Fuji::
+	.string "Mr. Fuji: Shh. Don't come too close. It's\n"
+	.string "frightened.\p"
+	.string "Mr. Fuji: They left it here to hide. It's\n"
+	.string "been crying, but there's no sound.\p"
+	.string "Emma: Can you help it?\p"
+	.string "Mr. Fuji: I've spent my life helping\n"
+	.string "Pokémon whose hearts were hurt. A\l"
+	.string "closed heart is no different.\p"
+	.string "Mr. Fuji: {PLAYER}. Would you stay\n"
+	.string "beside it with me?$"
+
+PW_Text_ShadowK6_Listening::
+	.string "Mr. Fuji: It isn't healed. But it's\n"
+	.string "listening now. That's where every heart\l"
+	.string "starts.\p"
+	.string "Mr. Fuji: Please take it with you. It'll\n"
+	.string "need a Trainer to open the rest of the\l"
+	.string "way.$"
+
+PW_Text_ShadowK6_GotGengar::
+	.string "{PLAYER} received a Shadow Gengar!$"
+
+PW_Text_ShadowK6_HowKnew::
+	.string "Emma: …Mr. Fuji, how did you know it'd be\n"
+	.string "here?\p"
+	.string "Mr. Fuji: The spirits are restless. They\n"
+	.string "told me something didn't belong.\p"
+	.string "Emma: …Okay. I'm choosing to not think\n"
+	.string "about that.$"
+
+PW_Text_ShadowK6_BriefHG::
+	.string "Emma: Pokémon around here keep losing\n"
+	.string "it. Biting, running, attacking Trainers.\p"
+	.string "Emma: And every time, the radio's\n"
+	.string "playing this weird static song.\p"
+	.string "Emma: Team Rocket tried something like\n"
+	.string "this once in Johto, right? Let's check\l"
+	.string "the station.$"
+
+PW_Text_ShadowK6_H61_Intro::
+	.string "No tours today!$"
+
+PW_Text_ShadowK6_H61_Defeat::
+	.string "Okay, small tour.$"
+
+PW_Text_ShadowK6_H61_After::
+	.string "The DJ's upstairs. Not the real one.$"
+
+PW_Text_ShadowK6_H62_Intro::
+	.string "You're interrupting our broadcast!$"
+
+PW_Text_ShadowK6_H62_Defeat::
+	.string "We're experiencing technical\n"
+	.string "difficulties.$"
+
+PW_Text_ShadowK6_H62_After::
+	.string "The signal only bothers Pokémon.\n"
+	.string "Probably.$"
+
+PW_Text_ShadowK6_DJ::
+	.string "DJ R-63: Gooood afternoon, Lavender!\n"
+	.string "This is DJ R-63 with your favourite\l"
+	.string "signal!\p"
+	.string "DJ R-63: It's a Shadow frequency. It\n"
+	.string "closes hearts a little at a time, all\l"
+	.string "over town.$"
+
+PW_Text_ShadowK6_H63_Intro::
+	.string "And you're interrupting my show.$"
+
+PW_Text_ShadowK6_H63_Defeat::
+	.string "And we're… off the air…$"
+
+PW_Text_ShadowK6_H63_After::
+	.string "…$"
+
+PW_Text_ShadowK6_Transmitter::
+	.string "{PLAYER} switched off the transmitter.\n"
+	.string "The static stopped.$"
+
+PW_Text_ShadowK6_SoulHouse::
+	.string "Mr. Fuji: The spirits were restless all\n"
+	.string "week. Now they're quiet again. That was\l"
+	.string "you, wasn't it?\p"
+	.string "Mr. Fuji: One of the Pokémon from the\n"
+	.string "signal came here to hide. Would you\l"
+	.string "take it?$"
+
+PW_Text_ShadowK6_ThanksFuji::
+	.string "Emma: Thank you, Mr. Fuji.$"
+
+PW_Text_ShadowK6_ToSoulHouse::
+	.string "Emma: Mr. Fuji sent word. Something\n"
+	.string "came to the Soul House to hide. Come\l"
+	.string "on!$"
+
+PW_Text_ShadowK6_End::
+	.string "Emma: They're getting creative. Kids,\n"
+	.string "wild Pokémon, ghosts… it's like they're\l"
+	.string "testing everything.\p"
+	.string "Emma: Testing for what, though?\p"
+	.string "Emma: Thanks, {PLAYER}. Go see Mable!$"
+
+PW_Text_ShadowK7_Ask::
+	.string "Emma: {PLAYER}! Here to help\n"
+	.string "investigate?$"
+
+PW_Text_ShadowK7_No::
+	.string "Emma: Okay! I'll be right here.$"
+
+PW_Text_ShadowK7_Brief::
+	.string "Emma: The Warden says Pokémon have\n"
+	.string "been disappearing from the zone. Whole\l"
+	.string "herds.\p"
+	.string "Emma: Poachers. And I bet I know what\n"
+	.string "they want them for.\p"
+	.string "Warden: Go on in, both of you. No fee, no\n"
+	.string "Safari Balls, no rules. Use your own\l"
+	.string "Pokémon.\p"
+	.string "Warden: Just get them back.$"
+
+PW_Text_ShadowK7_GoIn::
+	.string "Warden: There you are! The zone's\n"
+	.string "yours. Go on in, both of you!$"
+
+PW_Text_ShadowK7_Tracks::
+	.string "Emma: Footprints! Big ones, and boot\n"
+	.string "prints beside them. They lead further\l"
+	.string "in.$"
+
+PW_Text_ShadowK7_R71_Intro::
+	.string "Safari's closed. Poaching hours only.$"
+
+PW_Text_ShadowK7_R71_Defeat::
+	.string "My Rhyhorn! I mean, my stolen Rhyhorn!$"
+
+PW_Text_ShadowK7_R71_After::
+	.string "The camp's further in. Not that I said\n"
+	.string "that.$"
+
+PW_Text_ShadowK7_R72_Intro::
+	.string "You'll scare off the merchandise!$"
+
+PW_Text_ShadowK7_R72_Defeat::
+	.string "I'm the one who's scared now.$"
+
+PW_Text_ShadowK7_R72_After::
+	.string "The Admin's paying by the head. Bad\n"
+	.string "choice of words.$"
+
+PW_Text_ShadowK7_R73_Intro::
+	.string "This Tauros used to run free. Now it\n"
+	.string "runs for us.$"
+
+PW_Text_ShadowK7_R73_Defeat::
+	.string "…And now it's running away.$"
+
+PW_Text_ShadowK7_R73_After::
+	.string "…$"
+
+PW_Text_ShadowK7_Camp::
+	.string "R-74: Last batch! Then we-\p"
+	.string "R-75: We've got company!$"
+
+PW_Text_ShadowK7_Koga::
+	.string "Koga: Fwahahaha! Poachers in MY city's\n"
+	.string "Safari Zone?\p"
+	.string "Koga: A ninja hears everything. Even\n"
+	.string "your footsteps, child.$"
+
+PW_Text_ShadowK7_Janine::
+	.string "Janine: Hah! You thought nobody\n"
+	.string "watches the Safari Zone?\p"
+	.string "Janine: Fuchsia's Gym Leader does.\n"
+	.string "Father taught me well.$"
+
+PW_Text_ShadowK7_WhereFrom::
+	.string "Emma: Where did you come FROM?!$"
+
+PW_Text_ShadowK7_KogaFight::
+	.string "Koga: A ninja never tells. {PLAYER},\n"
+	.string "fight beside me!$"
+
+PW_Text_ShadowK7_JanineFight::
+	.string "Janine: A ninja never tells. {PLAYER},\n"
+	.string "fight beside me!$"
+
+PW_Text_ShadowK7_R74_Intro::
+	.string "We're not leaving empty-handed!$"
+
+PW_Text_ShadowK7_R74_Defeat::
+	.string "We're leaving empty-handed.$"
+
+PW_Text_ShadowK7_R74_After::
+	.string "…$"
+
+PW_Text_ShadowK7_R75_Intro::
+	.string "The Dragonair's the prize. You can't\n"
+	.string "have it!$"
+
+PW_Text_ShadowK7_R75_Defeat::
+	.string "You took it…$"
+
+PW_Text_ShadowK7_R75_After::
+	.string "…$"
+
+PW_Text_ShadowK7_Cages::
+	.string "{PLAYER} opened the cages. The Pokémon\n"
+	.string "ran back into the grass!$"
+
+PW_Text_ShadowK7_KogaBye::
+	.string "Koga: Hmph. They'll not set foot in\n"
+	.string "Fuchsia again. I'll make sure of it.$"
+
+PW_Text_ShadowK7_JanineBye::
+	.string "Janine: I'll set traps along every path.\n"
+	.string "If they come back, they'll regret it!$"
+
+PW_Text_ShadowK7_End::
+	.string "Emma: …Ninjas. Okay. Kanto is so cool.\p"
+	.string "Emma: They were catching Pokémon here\n"
+	.string "so they wouldn't have to steal them\l"
+	.string "from Trainers. Whole herds at once.\p"
+	.string "Emma: This is way bigger than a few\n"
+	.string "grunts. Let's go. Go see Mable!$"
+
+PW_Text_ShadowK8_Ask::
+	.string "Emma: {PLAYER}! Here to help\n"
+	.string "investigate?$"
+
+PW_Text_ShadowK8_No::
+	.string "Emma: Okay! I'll be right here.$"
+
+PW_Text_ShadowK8_BriefFR::
+	.string "Emma: The president called the\n"
+	.string "International Police himself. Let's go\l"
+	.string "up.$"
+
+PW_Text_ShadowK8_President::
+	.string "President: Ah, {PLAYER}! You saved this\n"
+	.string "company once already. I'm sorry to\l"
+	.string "need you again.\p"
+	.string "President: Our Master Ball research\n"
+	.string "has been copied. Not stolen. Copied,\l"
+	.string "quietly, from inside.\p"
+	.string "President: The ball's catching system\n"
+	.string "is the heart of a Snag Machine.\l"
+	.string "Someone is building them.\p"
+	.string "President: Three new hires started on\n"
+	.string "the R&D floor last month. I fear one of\l"
+	.string "them isn't who they say.\p"
+	.string "Emma: Then let's meet the new hires.\n"
+	.string "Seventh floor!$"
+
+PW_Text_ShadowK8_PresAgain::
+	.string "President: The new hires are on the\n"
+	.string "seventh floor. Please, be careful.$"
+
+PW_Text_ShadowK8_SciA::
+	.string "Scientist: I've worked on the Poké Ball\n"
+	.string "team for years. Well, at my last\l"
+	.string "company. Devon, in Hoenn.$"
+
+PW_Text_ShadowK8_SciB::
+	.string "Scientist: Master Balls? Never touched\n"
+	.string "one. I'm in the Repel department.$"
+
+PW_Text_ShadowK8_SciC::
+	.string "Scientist: I came from Orre! Lovely\n"
+	.string "place. Very dry. I studied machines\l"
+	.string "there.$"
+
+PW_Text_ShadowK8_Hmm::
+	.string "Emma: Hmm. The Repel department's on\n"
+	.string "4F. So what's somebody from Repels\l"
+	.string "doing on 7F?\p"
+	.string "Emma: {PLAYER}, who's lying?$"
+
+PW_Text_ShadowK8_TalkFirst::
+	.string "Emma: Let's hear from all three new\n"
+	.string "hires first.$"
+
+PW_Text_ShadowK8_Wrong::
+	.string "That's not right…$"
+
+PW_Text_ShadowK8_Again::
+	.string "Emma: Think again. Who's lying?$"
+
+PW_Text_ShadowK8_Caught::
+	.string "Scientist: …Tch. I was so close.$"
+
+PW_Text_ShadowK8_TwoOfUs::
+	.string "R-81: Okay, so there were two of us.\p"
+	.string "Emma: I'll take that one! {PLAYER}, get\n"
+	.string "him!$"
+
+PW_Text_ShadowK8_R81_Intro::
+	.string "Okay, so there were two of us.$"
+
+PW_Text_ShadowK8_R81_Defeat::
+	.string "My cover was so good…$"
+
+PW_Text_ShadowK8_R81_After::
+	.string "…$"
+
+PW_Text_ShadowK8_GotDisk::
+	.string "Emma handed {PLAYER} a data disk!$"
+
+PW_Text_ShadowK8_Disk::
+	.string "Emma: The stolen data! Your copy, Mr.\n"
+	.string "President.\p"
+	.string "President: Thank you, both of you. And…\n"
+	.string "Orre. Snag Machines. That's Cipher's\l"
+	.string "work.\p"
+	.string "Emma: It's Cipher's armour, but\n"
+	.string "Rocket's people. And Rocket knows this\l"
+	.string "building better than anyone.$"
+
+PW_Text_ShadowK8_BriefHG::
+	.string "Emma: Johto's police found Shadow\n"
+	.string "Pokémon in a Goldenrod warehouse. All\l"
+	.string "the crates came on the Magnet Train.\p"
+	.string "Emma: The next freight run leaves in\n"
+	.string "ten minutes. Let's check the cargo\l"
+	.string "before it goes.$"
+
+PW_Text_ShadowK8_Crates::
+	.string "Emma: Excuse me, what's in the crates?\p"
+	.string "R-81: Uh. Poké Dolls.$"
+
+PW_Text_ShadowK8_Dolls::
+	.string "R-81: …Very realistic Poké Dolls.$"
+
+PW_Text_ShadowK8_H81_Intro::
+	.string "…Very realistic Poké Dolls.$"
+
+PW_Text_ShadowK8_H81_Defeat::
+	.string "Okay, they're not dolls.$"
+
+PW_Text_ShadowK8_H81_After::
+	.string "…$"
+
+PW_Text_ShadowK8_Opened::
+	.string "{PLAYER} opened the crates. There were\n"
+	.string "Pokémon inside!$"
+
+PW_Text_ShadowK8_Worker::
+	.string "Worker: Freight's been stopped. Every\n"
+	.string "crate gets checked from now on. Thank\l"
+	.string "you!$"
+
+PW_Text_ShadowK8_End::
+	.string "R-81: You think catching me changes\n"
+	.string "anything?\p"
+	.string "R-81: The Admin's already got what she\n"
+	.string "needs. She's going after the big one\l"
+	.string "next.\p"
+	.string "Emma: “She.” The Admin is a she. And the\n"
+	.string "“big one”?\p"
+	.string "R-81: …I've said too much.\p"
+	.string "Emma: You really have! Thanks, {PLAYER}.\n"
+	.string "Go see Mable!$"
+
+PW_Text_ShadowK9_Ask::
+	.string "Emma: {PLAYER}! Here to help\n"
+	.string "investigate?$"
+
+PW_Text_ShadowK9_No::
+	.string "Emma: Okay! I'll be right here.$"
+
+PW_Text_ShadowK9_BriefFR::
+	.string "Emma: The lab's fossil machine has been\n"
+	.string "running at night. Nobody's signed\l"
+	.string "anything out.\p"
+	.string "Emma: And Blaine says the lab's doors\n"
+	.string "have been locked with his OWN quiz\l"
+	.string "system.$"
+
+PW_Text_ShadowK9_BlaineFR::
+	.string "Blaine: Hah! Somebody thinks they can\n"
+	.string "lock me out with my own quizzes!\p"
+	.string "Blaine: Well, I wrote them. But I want to\n"
+	.string "see YOU answer them. I'm coming in with\l"
+	.string "you.$"
+
+PW_Text_ShadowK9_Q1::
+	.string "A quiz panel! “Which fossil revives\n"
+	.string "into Omanyte?”$"
+
+PW_Text_ShadowK9_Q2::
+	.string "A quiz panel! “Aerodactyl is which\n"
+	.string "type?”$"
+
+PW_Text_ShadowK9_Q3::
+	.string "A quiz panel! “A Shadow Pokémon's\n"
+	.string "heart can be opened again.”$"
+
+PW_Text_ShadowK9_Right::
+	.string "Ding ding! The door unlocked!$"
+
+PW_Text_ShadowK9_WrongQ::
+	.string "Bzzt! Wrong! A guard jumped out!$"
+
+PW_Text_ShadowK9_BlaineQ3::
+	.string "Blaine: Hah! Even they know it. That's\n"
+	.string "the one question they can't change.$"
+
+PW_Text_ShadowK9_Locked::
+	.string "The door is locked. Answer the quiz\n"
+	.string "panel first.$"
+
+PW_Text_ShadowK9_R91_Intro::
+	.string "No digging permits for you!$"
+
+PW_Text_ShadowK9_R91_Defeat::
+	.string "We didn't have one either.$"
+
+PW_Text_ShadowK9_R91_After::
+	.string "…$"
+
+PW_Text_ShadowK9_R92_Intro::
+	.string "This is a hard-hat area!$"
+
+PW_Text_ShadowK9_R92_Defeat::
+	.string "My hat didn't help.$"
+
+PW_Text_ShadowK9_R92_After::
+	.string "…$"
+
+PW_Text_ShadowK9_R93_Intro::
+	.string "The fossils are ours!$"
+
+PW_Text_ShadowK9_R93_Defeat::
+	.string "They're nobody's. They're Pokémon.$"
+
+PW_Text_ShadowK9_R93_After::
+	.string "…$"
+
+PW_Text_ShadowK9_Persistent::
+	.string "Scientist: You again. My most\n"
+	.string "persistent subject.\p"
+	.string "Scientist: A revived Pokémon has no\n"
+	.string "memories. No past. No bond to break. It\l"
+	.string "closes so cleanly.\p"
+	.string "Blaine: You're using my island's lab to\n"
+	.string "make weapons out of fossils?!\l"
+	.string "Hot-headed doesn't cover how I feel!$"
+
+PW_Text_ShadowK9_Sci_Intro::
+	.string "Let's see how the ancients do against\n"
+	.string "you.$"
+
+PW_Text_ShadowK9_Sci_Defeat::
+	.string "Millions of years old, and still not\n"
+	.string "enough.$"
+
+PW_Text_ShadowK9_Sci_After::
+	.string "…$"
+
+PW_Text_ShadowK9_R94_Intro::
+	.string "For the Admin!$"
+
+PW_Text_ShadowK9_R94_Defeat::
+	.string "Sorry, Admin…$"
+
+PW_Text_ShadowK9_R94_After::
+	.string "…$"
+
+PW_Text_ShadowK9_BriefHG::
+	.string "Emma: Somebody's been digging in the\n"
+	.string "ruins of the old lab. Blaine spotted\l"
+	.string "lights from his Gym on Seafoam.\p"
+	.string "Emma: He's meeting us here.$"
+
+PW_Text_ShadowK9_BlaineHG::
+	.string "Blaine: My old lab's under all that rock.\n"
+	.string "And someone's digging up the fossils\l"
+	.string "buried with it.\p"
+	.string "Blaine: I lost my Gym and my lab to that\n"
+	.string "volcano. I'm not losing what's left to\l"
+	.string "thieves.$"
+
+PW_Text_ShadowK9_Notebook::
+	.string "The scientist dropped a notebook.\n"
+	.string "{PLAYER} picked it up.$"
+
+PW_Text_ShadowK9_Read::
+	.string "Emma: Let me see. “Subject notes…\n"
+	.string "failure rate… purification risk…”\p"
+	.string "Emma: And here, underlined three times:\n"
+	.string "“Prof. Oak's research on the bond\l"
+	.string "between Trainer and Pokémon is the\l"
+	.string "key.”\p"
+	.string "Emma: “Acquire the research. Or acquire\n"
+	.string "the professor.”$"
+
+PW_Text_ShadowK9_Oak::
+	.string "Blaine: Oak?! That old fool and I go\n"
+	.string "back fifty years!\p"
+	.string "Emma: That's the “big one.” They're\n"
+	.string "going after Professor Oak.\p"
+	.string "Emma: If they learn how bonds form,\n"
+	.string "they'll learn how to break them for\l"
+	.string "good. Shadow Pokémon nobody could\l"
+	.string "ever save.\p"
+	.string "Emma: {PLAYER}, I'm telling Mable to put\n"
+	.string "a watch on Pallet Town right now. Go!$"
+
+PW_Text_ShadowK10_Ask::
+	.string "Emma: {PLAYER}! You came! It's\n"
+	.string "happening, right now!\p"
+	.string "Emma: Mable's watch spotted grunts\n"
+	.string "heading into Pallet Town an hour ago.\l"
+	.string "They're at Oak's Lab.\p"
+	.string "Emma: {STR_VAR_2} is already there. Got\n"
+	.string "here before me. Of course.$"
+
+PW_Text_ShadowK10_Ready::
+	.string "Emma: This is it. Are you ready?$"
+
+PW_Text_ShadowK10_Go::
+	.string "Emma: Then let's go. Stay close to me!$"
+
+PW_Text_ShadowK10_No::
+	.string "Emma: Hurry! I'll wait, but they won't!$"
+
+PW_Text_ShadowK10_R101_Intro::
+	.string "Pallet Town's closed for a private\n"
+	.string "event.$"
+
+PW_Text_ShadowK10_R101_Defeat::
+	.string "The event's going badly.$"
+
+PW_Text_ShadowK10_R101_After::
+	.string "The Admin's inside. You won't like her.$"
+
+PW_Text_ShadowK10_R102_Intro::
+	.string "Nice house. Shame if we had to wait in\n"
+	.string "it.$"
+
+PW_Text_ShadowK10_R102_Defeat::
+	.string "Okay, okay! We'll wait outside.$"
+
+PW_Text_ShadowK10_R102_After::
+	.string "…$"
+
+PW_Text_ShadowK10_Mom::
+	.string "Mom: {PLAYER}! There are strange people\n"
+	.string "all over town! Please be careful!$"
+
+PW_Text_ShadowK10_WesLate::
+	.string "Wes: …You're late.\p"
+	.string "Wes: Two here. Then the door. Let's go.$"
+
+PW_Text_ShadowK10_MichaelLate::
+	.string "Michael: {PLAYER}! Perfect timing! I\n"
+	.string "could use a hand here!\p"
+	.string "Michael: Two of them. We take them\n"
+	.string "together, okay?$"
+
+PW_Text_ShadowK10_R103_Intro::
+	.string "Two Snag Machines. The Admin's going to\n"
+	.string "want those.$"
+
+PW_Text_ShadowK10_R103_Defeat::
+	.string "She's not getting them from me…$"
+
+PW_Text_ShadowK10_R103_After::
+	.string "…$"
+
+PW_Text_ShadowK10_R104_Intro::
+	.string "The Admin said nobody gets in. Nobody!$"
+
+PW_Text_ShadowK10_R104_Defeat::
+	.string "Somebody got in.$"
+
+PW_Text_ShadowK10_R104_After::
+	.string "…$"
+
+PW_Text_ShadowK10_WesBack::
+	.string "Wes: I'll hold the back. Don't let her\n"
+	.string "leave.$"
+
+PW_Text_ShadowK10_MichaelBack::
+	.string "Michael: I'll watch the back door so\n"
+	.string "nobody slips out. Go get her!$"
+
+PW_Text_ShadowK10_EmmaTurn::
+	.string "Emma: My turn. I've been waiting all day\n"
+	.string "to hit something.$"
+
+PW_Text_ShadowK10_R105_Intro::
+	.string "Admin! Intruders!$"
+
+PW_Text_ShadowK10_R105_Defeat::
+	.string "Admin, I tried!$"
+
+PW_Text_ShadowK10_R105_After::
+	.string "…$"
+
+PW_Text_ShadowK10_R106_Intro::
+	.string "You won't get anywhere near her.$"
+
+PW_Text_ShadowK10_R106_Defeat::
+	.string "…Anywhere near her. Got it.$"
+
+PW_Text_ShadowK10_R106_After::
+	.string "…$"
+
+PW_Text_ShadowK10_Vesper::
+	.string "Vesper: You must be the one who's been\n"
+	.string "tearing up my research all over Kanto.\p"
+	.string "Vesper: I'm Vesper. Cipher's Admin for\n"
+	.string "this region.\p"
+	.string "Emma: …That R. Team Rocket's R. With\n"
+	.string "Cipher's armour.\p"
+	.string "Vesper: Cipher had the science. Rocket\n"
+	.string "had the people. Both lost.\p"
+	.string "Vesper: I simply took what was left and\n"
+	.string "put it together.\p"
+	.string "Prof. Oak: {PLAYER}! Don't worry about\n"
+	.string "me! Whatever she wants, don't give it\l"
+	.string "to her!\p"
+	.string "Vesper: What I want is in your head,\n"
+	.string "Professor.\p"
+	.string "Vesper: Your research on the bond\n"
+	.string "between Trainer and Pokémon. How it\l"
+	.string "forms. Why it holds.\p"
+	.string "Vesper: Learn how a bond is made, and\n"
+	.string "you learn how to unmake it. Forever.\p"
+	.string "Vesper: No more purification. No more\n"
+	.string "“open hearts.” Just perfect, obedient\l"
+	.string "Pokémon.\p"
+	.string "Emma: That's monstrous!\p"
+	.string "Vesper: That's efficient. Now step\n"
+	.string "aside, or-$"
+
+PW_Text_ShadowK10_BlueFR::
+	.string "{RIVAL}: GET your hands off my\n"
+	.string "GRANDPA!\p"
+	.string "{RIVAL}: I turn my back for ONE day\n"
+	.string "and some clown in a lab coat walks in\l"
+	.string "here?!$"
+
+PW_Text_ShadowK10_BlueHG::
+	.string "{RIVAL}: I closed my Gym the second I\n"
+	.string "heard. Nobody touches Gramps. NOBODY.$"
+
+PW_Text_ShadowK10_Together::
+	.string "{RIVAL}: {PLAYER}. You and me. We're\n"
+	.string "taking her down together.\p"
+	.string "{RIVAL}: And for the record? I'd have\n"
+	.string "been fine on my own.\p"
+	.string "Prof. Oak: {RIVAL}! Language!\p"
+	.string "{RIVAL}: Not now, Gramps!\p"
+	.string "Vesper: …How touching. A bond. Let me\n"
+	.string "show you what I think of those.$"
+
+PW_Text_ShadowK10_Vesper_Intro::
+	.string "Let me show you what I think of those.$"
+
+PW_Text_ShadowK10_Vesper_Defeat::
+	.string "…Interesting. The bond held. I'll have\n"
+	.string "to try harder.$"
+
+PW_Text_ShadowK10_Vesper_After::
+	.string "…$"
+
+PW_Text_ShadowK10_Naganadel::
+	.string "Vesper: Meet my partner. You won't find\n"
+	.string "it in any Pokédex in this world.\p"
+	.string "Emma: Wh-what IS that?! I've never\n"
+	.string "seen anything like it!$"
+
+PW_Text_ShadowK10_Bird::
+	.string "Vesper: The legends of Kanto bow to\n"
+	.string "Cipher. Look how calm it is. No fear. No\l"
+	.string "will. Perfect.\p"
+	.string "{RIVAL}: That's one of the legendary\n"
+	.string "birds! She closed its heart?! {PLAYER},\l"
+	.string "snag it!$"
+
+PW_Text_ShadowK10_Win::
+	.string "Vesper: …Interesting. The bond held.\p"
+	.string "Vesper: But you've misunderstood\n"
+	.string "something, children. I never came here\l"
+	.string "to win a battle.$"
+
+PW_Text_ShadowK10_ForProf::
+	.string "Vesper: I came for the professor.$"
+
+PW_Text_ShadowK10_Hole::
+	.string "Emma: What- a hole?! In the AIR?!\p"
+	.string "{RIVAL}: GRANDPA!$"
+
+PW_Text_ShadowK10_OakShout::
+	.string "Prof. Oak: {RIVAL}! {PLAYER}! Don't you\n"
+	.string "dare come after me alone!\p"
+	.string "Prof. Oak: Look after the lab! Look\n"
+	.string "after each other!\p"
+	.string "Vesper: There are more worlds than this\n"
+	.string "one, Officer. And more places for me to\l"
+	.string "work.\p"
+	.string "Vesper: Thank the professor for his\n"
+	.string "cooperation in advance.$"
+
+PW_Text_ShadowK10_SeenOne::
+	.string "Emma: {PLAYER}… you've seen one of\n"
+	.string "those before, haven't you? You're\l"
+	.string "telling me everything. Later.$"
+
+PW_Text_ShadowK10_BlueNo::
+	.string "{RIVAL}: No. No, no, no.\p"
+	.string "{RIVAL}: We WON. We beat her! And she\n"
+	.string "just… walked out with him!$"
+
+PW_Text_ShadowK10_Sorry::
+	.string "Emma: {RIVAL}, I'm so sorry. This is my\n"
+	.string "case. I should've seen it coming.\p"
+	.string "{RIVAL}: Save it. I don't care whose\n"
+	.string "case it is.\p"
+	.string "{RIVAL}: I'm going to find him.\n"
+	.string "Wherever that hole goes, I'll find it.$"
+
+PW_Text_ShadowK10_Thanks::
+	.string "{RIVAL}: {PLAYER}. …Thanks for having\n"
+	.string "my back. Seriously.\p"
+	.string "{RIVAL}: If you hear anything,\n"
+	.string "ANYTHING, you tell me first.$"
+
+PW_Text_ShadowK10_WesGone::
+	.string "Wes: She went through. With him. …I\n"
+	.string "couldn't stop it.\p"
+	.string "Wes: I've never seen a Pokémon like\n"
+	.string "that. Not in Orre. Not anywhere.\p"
+	.string "Wes: I'll look for her. My own way.$"
+
+PW_Text_ShadowK10_MichaelGone::
+	.string "Michael: I saw it from the window. She\n"
+	.string "took the professor? Through the AIR?\p"
+	.string "Michael: That's… that's really bad.\n"
+	.string "Okay. I'm going to ask around. Someone\l"
+	.string "has to know something.\p"
+	.string "Michael: Hang in there, {PLAYER}. We'll\n"
+	.string "get him back.$"
+
+PW_Text_ShadowK10_Daisy::
+	.string "Daisy: I heard shouting from the\n"
+	.string "house… where's Grandpa? Where's\l"
+	.string "{RIVAL}?\p"
+	.string "Emma: …Miss, you should sit down.$"
+
+PW_Text_ShadowK10_DaisyAfter::
+	.string "Daisy: Taken. Through a… hole.\p"
+	.string "Daisy: …And {RIVAL} ran off after him,\n"
+	.string "didn't he. Of course he did.\p"
+	.string "Daisy: Then somebody has to keep the\n"
+	.string "lab running until they're both back. I\l"
+	.string "suppose that's me.$"
+
+PW_Text_ShadowK10_End::
+	.string "Emma: Vesper. Cipher's Admin “for this\n"
+	.string "region.” So there are more of them.\p"
+	.string "Emma: She's not just making Shadow\n"
+	.string "Pokémon anymore. She's taking people.\p"
+	.string "Emma: I'm going to find out where that\n"
+	.string "hole leads. And I'm getting the\l"
+	.string "professor back. I promise.\p"
+	.string "Emma: Go see Mable, {PLAYER}. I need… a\n"
+	.string "minute.$"
+
+PW_Text_ShadowK10_Mable::
+	.string "Mable: I heard. The professor.\p"
+	.string "Mable: …I'm not going to say anything\n"
+	.string "clever. Not this time.\p"
+	.string "Mable: Here. A Master Ball. Emma\n"
+	.string "insisted. I agreed, which should tell\l"
+	.string "you how serious this is.$"
+
+PW_Text_ShadowK10_MableAfter::
+	.string "Mable: Vesper won't stop at Kanto. The\n"
+	.string "other regions' leads open as you\l"
+	.string "become Champion there.\p"
+	.string "Mable: Wherever she took him, she'll\n"
+	.string "have to show up again. And when she\l"
+	.string "does, we'll be waiting.\p"
+	.string "Mable: Not begrudgingly. Not this time.$"
+
+PW_Text_ShadowDaisy_First::
+	.string "Daisy: Oh! {PLAYER}. Sorry, I didn't see\n"
+	.string "you behind all this paper.\p"
+	.string "Daisy: I'm trying to keep the lab\n"
+	.string "running until Grandpa's back. The aides\l"
+	.string "help, but…\p"
+	.string "Daisy: There are forms for everything.\n"
+	.string "Forms for the forms. I'm a groomer, not\l"
+	.string "a scientist!\p"
+	.string "Daisy: And {RIVAL}'s off chasing every\n"
+	.string "rumour in the region. He calls every\l"
+	.string "night. He never says much.\p"
+	.string "Daisy: …Anyway! Grandpa always\n"
+	.string "checked your Pokédex when you came\l"
+	.string "by. Should I do it for you?$"
+
+PW_Text_ShadowDaisy_Again::
+	.string "Daisy: Hi, {PLAYER}. Still no news. …Want\n"
+	.string "me to look at your Pokédex?$"
+
+PW_Text_ShadowDaisy_No::
+	.string "Daisy: Okay. Come by anytime. I'm not\n"
+	.string "going anywhere.$"
+
+PW_Text_ShadowDaisy_Count::
+	.string "Daisy: Let's see. You've seen {STR_VAR_1}\n"
+	.string "kinds of Pokémon and caught {STR_VAR_2}.\p"
+	.string "Daisy: …Is that good? I honestly don't\n"
+	.string "know. Grandpa had a whole speech for\l"
+	.string "every number.\p"
+	.string "Daisy: It sounds like a lot! I'd be\n"
+	.string "proud of it. I think Grandpa would be\l"
+	.string "too.$"
+
+PW_Text_ShadowDaisy_Complete::
+	.string "Daisy: Wait. Every single one?! Even I\n"
+	.string "know that's good!\p"
+	.string "Daisy: Grandpa would cry. He really\n"
+	.string "would. You have to show him the moment\l"
+	.string "he's back.$"
+
+PW_Text_ShadowDaisy_Note::
+	.string "Daisy: Oh, and Grandpa left a note for\n"
+	.string "you. “For {PLAYER}, about Mt. Silver.”$"
+
+PW_Text_ShadowDaisy_NoteFew::
+	.string "Daisy: It says, “Collect all sixteen\n"
+	.string "badges, Johto's and Kanto's, and I'll\l"
+	.string "open the way to Mt. Silver.”\p"
+	.string "Daisy: He thought of everything, didn't\n"
+	.string "he.$"
+
+PW_Text_ShadowDaisy_Note16::
+	.string "Daisy: Sixteen badges! Then the note\n"
+	.string "says I'm to tell the guards to let you\l"
+	.string "through to Mt. Silver.\p"
+	.string "Daisy: There. Done. I'll call them right\n"
+	.string "now. Grandpa would want you to go.$"
+
+PW_Text_ShadowDaisy_Tea::
+	.string "Daisy: Oh, it's tea time. I'm taking a\n"
+	.string "break whether the paperwork likes it\l"
+	.string "or not.\p"
+	.string "Daisy: Your Pokémon look like they've\n"
+	.string "been through a lot. Grooming one will\l"
+	.string "help me think about something else.$"
+
+PW_Text_ShadowOak_Aide::
+	.string "Aide: You heard about the Professor?\n"
+	.string "…We're still working. It's what he'd\l"
+	.string "want. Daisy's keeping us on.$"
+
+PW_Text_ShadowOak_ChampIntro::
+	.string "{RIVAL}: I came back from looking for\n"
+	.string "Gramps for this. So you'd better make\l"
+	.string "it worth it.$"
+
+PW_Text_ShadowOak_ChampWin::
+	.string "{RIVAL}: …Yeah. You're still the best.\n"
+	.string "Figures.\p"
+	.string "{RIVAL}: Gramps would've walked in\n"
+	.string "right about now with some big speech\l"
+	.string "about trusting your Pokémon.\p"
+	.string "{RIVAL}: …He'd be right, too. Don't tell\n"
+	.string "him I said that.\p"
+	.string "{RIVAL}: Come on. I'll walk you in.$"
+
+PW_Text_ShadowOak_HallOfFame::
+	.string "{RIVAL}: Go on. Record it. Gramps\n"
+	.string "checks this when he's home. He'll see\l"
+	.string "it.$"
+
+PW_Text_ShadowOak_GymBefore::
+	.string "Blue: You caught me between searches.\n"
+	.string "I've been everywhere. Cerulean Cave,\l"
+	.string "the Seafoam caves, Sevii. Nothing.\p"
+	.string "Blue: Fine. A battle's what I need right\n"
+	.string "now. Don't hold back.$"
+
+PW_Text_ShadowOak_GymAfter::
+	.string "Blue: Here. The Earth Badge. …Now I'm\n"
+	.string "getting back out there.$"
+
+PW_Text_ShadowOak_MrPkmnEgg::
+	.string "Mr. Pokémon: My old friend Prof. Oak\n"
+	.string "would've recognized it in a heartbeat.$"
+
+PW_Text_ShadowOak_MrPkmnChair::
+	.string "Mr. Pokémon: …You're wondering about\n"
+	.string "the empty chair. Prof. Oak was meant to\l"
+	.string "be here today.\p"
+	.string "Mr. Pokémon: He wrote to me that he\n"
+	.string "wanted to meet the Trainer running\l"
+	.string "Elm's errand. Then… well. I expect\l"
+	.string "you've heard. Taken, right out of his\l"
+	.string "own lab.\p"
+	.string "Mr. Pokémon: But he sent this ahead of\n"
+	.string "him, a few days before.$"
+
+PW_Text_ShadowOak_MrPkmnNote::
+	.string "Mr. Pokémon: His note says: “For the\n"
+	.string "young Trainer Elm trusts. The latest\l"
+	.string "Pokédex.”\p"
+	.string "Mr. Pokémon: “It records every Pokémon\n"
+	.string "you see or catch. Habitats, evolutions,\l"
+	.string "moves. Go meet many kinds of Pokémon\l"
+	.string "and complete it.”$"
+
+PW_Text_ShadowOak_MrPkmnHaveDex::
+	.string "Mr. Pokémon: Ah, you've got one already!\n"
+	.string "Then this is his update for Johto.$"
+
+PW_Text_ShadowOak_MrPkmnRadio::
+	.string "Mr. Pokémon: He'd usually be rushing\n"
+	.string "off to Goldenrod now for his radio\l"
+	.string "show.\p"
+	.string "Mr. Pokémon: Fill that Pokédex for him,\n"
+	.string "{PLAYER}. When he's home, I'd like him to\l"
+	.string "have something to smile about.$"
+
+PW_Text_ShadowOak_ElmDex::
+	.string "Elm: But… is it a Pokémon Egg? If it is,\n"
+	.string "it's a great discovery!\p"
+	.string "Elm: …Wait. That's… that's Prof. Oak's\n"
+	.string "newest Pokédex. He left it for you?\p"
+	.string "Elm: Even now, he's thinking about\n"
+	.string "Trainers. Then you'd better use it well,\l"
+	.string "{PLAYER}.\p"
+	.string "Elm: You should take the Pokémon Gym\n"
+	.string "challenge. The closest Gym would be\l"
+	.string "the one in Violet City.\p"
+	.string "Elm: …{PLAYER}. The road to the\n"
+	.string "championship will be a long one.\p"
+	.string "Elm: Before you leave, make sure that\n"
+	.string "you talk to your mom.$"
+
+PW_Text_ShadowOak_ElmTicket::
+	.string "Elm: The ship departs from Olivine City.\n"
+	.string "But you knew that already, {PLAYER}.\p"
+	.string "Elm: After all, you've traveled all over\n"
+	.string "with your Pokémon.\p"
+	.string "Elm: If you're going to Kanto, check in\n"
+	.string "on Daisy at Oak's lab, would you? She's\l"
+	.string "carrying a lot right now.$"
+
+PW_Text_ShadowOak_PortAide::
+	.string "Aide: {PLAYER}! The Professor asked us\n"
+	.string "to give this to you, before he… before.\p"
+	.string "Aide: It's the National Pokédex. He\n"
+	.string "finished the update himself.$"
+
+PW_Text_ShadowOak_PortGot::
+	.string "{PLAYER}'s Pokédex was upgraded to the\n"
+	.string "National Pokédex!$"
+
+PW_Text_ShadowOak_PortBye::
+	.string "Aide: Fill it for him, okay? I'd better\n"
+	.string "get back to the lab.$"
+
+PW_Text_ShadowOak_Mary::
+	.string "Mary: Oh no, did I miss it?! I wanted to\n"
+	.string "interview the new Champion!\p"
+	.string "Mary: Prof. Oak was supposed to come\n"
+	.string "with me. He never misses these. …I\l"
+	.string "guess you heard.$"
+
+PW_Text_ShadowOak_Lance::
+	.string "Lance: We all heard. The League's\n"
+	.string "searching too.$"
+
+PW_Text_ShadowOak_TalkSign::
+	.string "PROF. OAK'S POKéMON TALK: On hiatus.\n"
+	.string "Mary's hosting reruns. Get well soon,\l"
+	.string "Professor!$"
+
+PW_Text_ShadowOak_Mary4F::
+	.string "Mary: I'm doing Prof. Oak's Pokémon Talk\n"
+	.string "by myself for now. Reruns, mostly. Keep\l"
+	.string "listening for him, okay?$"
+
+PW_Text_ShadowOak_Rowan::
+	.string "Prof. Rowan: Hm. You. I came out here\n"
+	.string "because Oak asked me to, months ago.\l"
+	.string "To look at this tablet with him.\p"
+	.string "Prof. Rowan: He isn't coming. I'm aware\n"
+	.string "of what happened. Samuel was… is a\l"
+	.string "good friend.\p"
+	.string "Prof. Rowan: We'll look at it ourselves,\n"
+	.string "then. He'd want the research finished.\p"
+	.string "Prof. Rowan: The engravings say a\n"
+	.string "Trainer should carve their thanks\l"
+	.string "here, after growing on an adventure.\l"
+	.string "That would be you.\p"
+	.string "Prof. Rowan: Tell me, to whom do you\n"
+	.string "most want to say your thanks?$"
+
+PW_Text_ShadowOak_Rowan4::
+	.string "Prof. Rowan: ?! What was that Pokémon?\p"
+	.string "Prof. Rowan: Is it somehow connected\n"
+	.string "to the tablet? …Where did it go? I'll\l"
+	.string "have to write to Oak about it. When\l"
+	.string "he's back.$"
+
+PW_Text_ShadowOak_EggMet::
+	.string "Mr. Pokémon: {PLAYER}! Welcome back!\n"
+	.string "Oak would've loved to see you. Kukui\l"
+	.string "writes that the Sevii Islands are\l"
+	.string "lovely this time of year.$"
+
+PW_Text_ShadowOak_EggNeither::
+	.string "Mr. Pokémon: You must be {PLAYER}! I'm\n"
+	.string "Mr. Pokémon. I collect the rare and\l"
+	.string "unusual.\p"
+	.string "Mr. Pokémon: My old friend Professor\n"
+	.string "Oak should have been here to meet you.\l"
+	.string "…You've heard, I expect.\p"
+	.string "Mr. Pokémon: Still! Kukui says you've\n"
+	.string "brought quite a story with you. Let's\l"
+	.string "hear it.$"
+
+PW_Text_ShadowOak_EggExperts::
+	.string "Mr. Pokémon: In all my years, I've never\n"
+	.string "seen an Egg quite like it. It almost\l"
+	.string "seems to have stars inside!\p"
+	.string "Mr. Pokémon: Oak would have called it\n"
+	.string "remarkable. And then he'd have said it\l"
+	.string "doesn't belong on a shelf.\p"
+	.string "Mr. Pokémon: It belongs with the\n"
+	.string "Trainer who fought for those islands.\p"
+	.string "Kukui: Couldn't have said it better\n"
+	.string "myself!$"

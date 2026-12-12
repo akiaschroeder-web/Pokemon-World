@@ -22,6 +22,7 @@ Route16_NorthEntrance_2F_EventScript_RightBinoculars::
 Route16_NorthEntrance_2F_EventScript_Aide::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakAide @ Pokémon World: the Shadow story (Professor Oak is missing)
 	call Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_AMULET_COIN_FROM_OAKS_AIDE, Route16_NorthEntrance_2F_EventScript_AlreadyGotAmuletCoin
 	msgbox Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40, MSGBOX_YESNO

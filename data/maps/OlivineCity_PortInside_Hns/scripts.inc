@@ -8,6 +8,7 @@ OlivineCity_PortInside_Hns_MapScripts::
 
 
 OlivineCity_PortInside_Hns_EventScript_Oak::
+	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakOlivine @ Pokémon World: the Shadow story (Professor Oak is missing)
 	lock
 	playbgm MUS_HG_OAK, TRUE
 	playse SE_PIN

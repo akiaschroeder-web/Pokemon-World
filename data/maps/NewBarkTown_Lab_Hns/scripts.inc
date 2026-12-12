@@ -478,7 +478,7 @@ NewBarkTown_Lab_Hns_EventScript_PoliceYes::
 	closemessage
 	applymovement LOCALID_HNS_ELM, NewBarkTown_Lab_Hns_Movement_ElmStepForward
 	waitmovement 0
-	msgbox NewBarkTown_Lab_Hns_Text_ElmAfterTheft4, MSGBOX_DEFAULT
+	call PW_Shadow_EventScript_OakElmDex @ Pokémon World: the Shadow story (Professor Oak is missing)
 	closemessage
 	setvar VAR_NEWBARKTOWN_LABSTATE, 5
 	setvar VAR_NEWBARK_TOWN_STATE, 4
@@ -538,7 +538,7 @@ NewBarkTown_Lab_Hns_EventScript_ElmLeague::
 NewBarkTown_Lab_Hns_EventScript_ElmSSTicket::
 	msgbox NewBarkTown_Lab_Hns_Text_ElmGiveTicket1, MSGBOX_DEFAULT
 	giveitem ITEM_SS_TICKET
-	msgbox NewBarkTown_Lab_Hns_Text_ElmGiveTicket2, MSGBOX_DEFAULT
+	call PW_Shadow_EventScript_OakElmTicket @ Pokémon World: the Shadow story (Professor Oak is missing)
 	closemessage
 	clearflag FLAG_HIDE_SSAQUA_1F_GRANDPA
 	setvar VAR_NEWBARKTOWN_LABSTATE, 11

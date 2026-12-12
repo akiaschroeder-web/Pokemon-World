@@ -74,6 +74,48 @@
       "trainer_sight_or_berry_tree_id": "4",
       "script": "PokemonTower_7F_EventScript_Grunt3",
       "flag": "FLAG_HIDE_TOWER_ROCKET_3"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K6_FUJI",
+      "graphics_id": "OBJ_EVENT_GFX_MR_FUJI",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K6_TOWER"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K6_GENGAR",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GENGAR)",
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_K6_TOWER"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_K6_SCENE_EMMA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 11,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_VIS_SCENE"
     }
   ],
   "warp_events": [
@@ -85,7 +127,53 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 8,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K6_TOP",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K6Top"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 8,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K6_TOP",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K6Top"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K6_TOP",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K6Top"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 8,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K6_TOP",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K6Top"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 8,
+      "elevation": 3,
+      "var": "FLAG_SHADOW_TRIG_K6_TOP",
+      "var_value": "1",
+      "script": "PW_Shadow_EventScript_K6Top"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

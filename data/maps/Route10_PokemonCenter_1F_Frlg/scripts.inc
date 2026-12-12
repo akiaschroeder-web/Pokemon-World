@@ -32,6 +32,7 @@ Route10_PokemonCenter_1F_EventScript_Youngster::
 Route10_PokemonCenter_1F_EventScript_Aide::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakAide @ Pokémon World: the Shadow story (Professor Oak is missing)
 	call Route10_PokemonCenter_1F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_EVERSTONE_FROM_OAKS_AIDE, Route10_PokemonCenter_1F_EventScript_AlreadyGotEverstone
 	msgbox Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaught20Mons, MSGBOX_YESNO
