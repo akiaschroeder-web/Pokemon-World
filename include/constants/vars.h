@@ -303,6 +303,7 @@
 // The Shadow Pokémon story (data/scripts/pw_shadow.inc, src/pw_shadow.c)
 #define VAR_PW_SHADOW_MISSION         (PW_VARS_START + 0xA) // the mission in progress, region * 16 + (n - 1), + 1 (0: none)
 #define VAR_PW_SHADOW_STEP            (PW_VARS_START + 0xB) // a step within it (SHADOW_STEP_*, constants/pw_shadow.h)
+#define VAR_PW_UNOVA2_FOLLOWER        (PW_VARS_START + 0xC) // Black 2's companion (its actor 0xFE, our NPC follower): its talk script
 #define ALOLA_NONE            0
 #define ALOLA_CHALLENGE       1   // the partner received: the Island Challenge is on
 #define ALOLA_CHAMPION        2   // Kukui and Hau beaten: Champion of the festival

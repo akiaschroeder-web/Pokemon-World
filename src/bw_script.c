@@ -543,6 +543,11 @@ static u8 *Buffer(u8 index)
 
 // --- actors
 
+// Black 2's companion, the one walking with you (Hugh around Aspertia): its actor id. Ours is the NPC
+// follower (follower_npc.c), made by command 0x250.
+#define B2_COMPANION_ACTOR 0xFE
+extern const u8 PW_Unova2_EventScript_FollowerTalk[];
+
 static u8 LocalIdOf(u16 actor)
 {
     u32 i, j;
@@ -550,6 +555,8 @@ static u8 LocalIdOf(u16 actor)
     actor = BwFlex(actor);
     if (actor == BW_PLAYER_ACTOR)
         return LOCALID_PLAYER;
+    if (BW_B2 && actor == B2_COMPANION_ACTOR && PlayerHasFollowerNPC())
+        return OBJ_EVENT_ID_NPC_FOLLOWER;
     for (i = 0; i < BW_DYN_ACTORS; i++)
         if (sDynActors[i] == actor + 1)
             return BW_DYN_LOCALID_FIRST + i;
@@ -871,6 +878,8 @@ static u8 OurDir(u16 bwDir)
 static struct ObjectEvent *ActorObject(u16 actor)
 {
     u8 id, localId = LocalIdOf(actor), mapNum, mapGroup;
+    if (localId == OBJ_EVENT_ID_NPC_FOLLOWER)
+        return PlayerHasFollowerNPC() ? &gObjectEvents[GetFollowerNPCObjectId()] : NULL;
     if (!localId)
         return NULL;
     if (localId == LOCALID_PLAYER)
@@ -1260,6 +1269,39 @@ static void SkipSizes(const u8 *p)
     }
 }
 
+// Black 2's companion (0x250): the object becomes our NPC follower, where it stood, with its look;
+// talking to it runs Black 2's script `script` (0: none)
+static void B2MakeCompanion(struct ObjectEvent *obj, u16 script)
+{
+    s16 x, y;
+    u16 gfx;
+    u8 dir;
+    if (!obj || PlayerHasFollowerNPC())
+        return;
+    VarSet(VAR_PW_UNOVA2_FOLLOWER, script ? script : 0xFFFF);
+    x = obj->currentCoords.x;
+    y = obj->currentCoords.y;
+    gfx = obj->graphicsId;
+    dir = obj->facingDirection;
+    RemoveObjectEvent(obj);
+    CreateFollowerNPC(gfx, FNPC_ALL_LAND, PW_Unova2_EventScript_FollowerTalk);
+    if (PlayerHasFollowerNPC())
+    {
+        struct ObjectEvent *f = &gObjectEvents[GetFollowerNPCObjectId()];
+        MoveObjectEventToMapCoords(f, x - MAP_OFFSET, y - MAP_OFFSET);
+        SetObjectEventDirection(f, dir);
+    }
+}
+
+// callnative Script_B2Companion, localId, script: the same from one of our scripts (Hugh at Aspertia's gate)
+void Script_B2Companion(struct ScriptContext *ctx)
+{
+    u8 localId = ScriptReadByte(ctx), id;
+    u16 script = ScriptReadHalfword(ctx);
+    if (!TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &id))
+        B2MakeCompanion(&gObjectEvents[id], script);
+}
+
 // Black 2's own commands we do handle (worked out from how its scripts use them): TRUE when done
 static bool32 B2OwnOp(u16 op)
 {
@@ -1269,6 +1311,80 @@ static bool32 B2OwnOp(u16 op)
                 // just after it ("{buffer}: ..."). Black 2's rival is always Hugh here.
         StringCopy(Buffer(Read8()), COMPOUND_STRING("Hugh"));
         return TRUE;
+    case 0x250: // (actor, ?, ?, ?, script) (Black 2 0x0216a53c): the actor becomes the companion walking
+    {           // with you (its id becomes 0xFE: 0x02167d4c), talking to it runs the script (0: its own).
+                // Ours: the NPC follower with the actor's look, where the actor stood; the actor goes.
+                // unverified: the three middle values (bytes passed to 0x0216a288; a movement setting?)
+        u16 actor = BwFlex(Read16()), script;
+        struct ObjectEvent *obj;
+        BwFlex(Read16());
+        BwFlex(Read16());
+        BwFlex(Read16());
+        script = BwFlex(Read16());
+        obj = ActorObject(actor);
+        B2MakeCompanion(obj, script);
+        return TRUE;
+    }
+    case 0x253: // (byte) (Black 2 0x0216a670): pause (1) or resume (0) the companion's following
+                // (0x021675f4 / 0x021675e8 on actor 0xFE) while a scene moves it. Ours follows only
+                // as the player walks, so a scene's movements already have it to themselves.
+        Read8();
+        return TRUE;
+    case 0x24F: // (actor, x, z, flags, speed, order) (Black 2 0x021a9edc): the actor walks to tile (x, z)
+    {           // (BW matrix tiles, as PlayerGetGPos gives them): along x then z (order 0) or z then x
+                // (0x021a9e70 -> 0x021a9d90 twice), steps of Black's move code for the speed
+                // (0x021a9938: 8 -> 0x0C, 4 -> 0x10, 2 -> 0x14, 32 -> 0x04, others 0x08) plus the
+                // direction; ActorCmdWait (0x65) waits for it as for ActorCmdExec's lists.
+                // unverified: flags (bits 1, 2, 4: 0x021a9a18's collision checks, which can cut the
+                // walk short) - the walk here doesn't stop for what's in the way
+        u16 actor = BwFlex(Read16());
+        s32 tx = BwFlex(Read16()), tz = BwFlex(Read16());
+        u16 speed, order;
+        u8 list[3 * 4];
+        u32 n = 0, pass, base;
+        s32 cx, cz;
+        struct ObjectEvent *obj;
+        BwFlex(Read16());
+        speed = BwFlex(Read16());
+        order = BwFlex(Read16());
+        obj = ActorObject(actor);
+        if (!obj)
+            return TRUE;
+        base = speed == 8 ? 0x0C : speed == 4 ? 0x10 : speed == 2 ? 0x14 : speed == 32 ? 0x04 : 0x08;
+        cx = obj->currentCoords.x - MAP_OFFSET;
+        cz = obj->currentCoords.y - MAP_OFFSET;
+        {
+            u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+            u32 i;
+            for (i = 0; i < BW_COUNT(ZoneMaps); i++)
+                if (BW_TAB(ZoneMaps)[i].map == map)
+                {
+                    cx += BW_TAB(ZoneMaps)[i].x;
+                    cz += BW_TAB(ZoneMaps)[i].y;
+                    break;
+                }
+        }
+        for (pass = 0; pass < 2; pass++)
+        {
+            bool32 alongX = (pass == 0) == (order == 0);
+            s32 d = alongX ? tx - cx : tz - cz;
+            u8 dir = alongX ? (d > 0 ? 3 : 2) : (d > 0 ? 1 : 0);   // BW: 0 up, 1 down, 2 left, 3 right
+            if (d == 0)
+                continue;
+            if (d < 0)
+                d = -d;
+            list[n++] = base + dir;
+            list[n++] = 0;
+            list[n++] = d;
+            list[n++] = d >> 8;
+        }
+        list[n++] = 0xFE;
+        list[n++] = 0;
+        list[n++] = 0;
+        list[n++] = 0;
+        StartMovement(actor, list, n);
+        return TRUE;
+    }
     }
     return FALSE;
 }
@@ -3005,7 +3121,19 @@ again:
             break;
         }
         case 0x6B: SetActorVisible(Read16(), TRUE); break;      // ActorAdd
-        case 0x6C: { u16 a = BwFlex(Read16()); SetActorVisible(a, FALSE); DropCompanion(a); break; }  // ActorDelete
+        case 0x6C: // ActorDelete
+        {
+            u16 a = BwFlex(Read16());
+            if (BW_B2 && a == B2_COMPANION_ACTOR && PlayerHasFollowerNPC())
+            {
+                DestroyFollowerNPC();
+                VarSet(VAR_PW_UNOVA2_FOLLOWER, 0);
+                break;
+            }
+            SetActorVisible(a, FALSE);
+            DropCompanion(a);
+            break;
+        }
         // unverified: Black's 0x241 (0x021b1a20) only sets status bit 0x20 on the actor (0x0216db80 ->
         // 0x0216d548); what that bit does was not traced. Ours: the friends walk with you (AddCompanion)
         case 0x241: AddCompanion(BwFlex(Read16())); break;
@@ -4954,10 +5082,8 @@ static void StartIntroDemo(void)
     }
 }
 
-static bool32 Start(struct ScriptContext *ctx, bool32 immediate)
+static bool32 StartScript(u16 zone, u16 scrid, bool32 immediate)
 {
-    u16 zone = ScriptReadHalfword(ctx);
-    u16 scrid = ScriptReadHalfword(ctx);
     memset(&sVm, 0, offsetof(typeof(sVm), temps));
     if (zone >= BW_COUNT(Zones))
         return FALSE;
@@ -4971,6 +5097,23 @@ static bool32 Start(struct ScriptContext *ctx, bool32 immediate)
     if (!immediate && gBwIntroDemoPending)
         StartIntroDemo();
     return TRUE;
+}
+
+static bool32 Start(struct ScriptContext *ctx, bool32 immediate)
+{
+    u16 zone = ScriptReadHalfword(ctx);
+    return StartScript(zone, ScriptReadHalfword(ctx), immediate);
+}
+
+// Talking to Black 2's companion (command 0x250): its talk script, run in the zone you're in
+void Script_BwFollowerTalk(struct ScriptContext *ctx)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    u16 scrid = VarGet(VAR_PW_UNOVA2_FOLLOWER);
+    if (!m || scrid == 0 || scrid == 0xFFFF || !StartScript(m->zone, scrid, FALSE))
+        return;
+    SetupNativeScript(ctx, BwScript_Native);
+    ctx->waitAfterCallNative = TRUE;
 }
 
 // bwscript <zone>, <script id>: runs BW script `id` of BW zone `zone` (asm/macros/event.inc).

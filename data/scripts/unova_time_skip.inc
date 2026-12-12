@@ -88,6 +88,14 @@ PW_Unova2_Text_AllAboardOneIsland:
 @ Into Aspertia from Route 19 before Black 2's opening: Hugh (Aspertia's object 1) meets the visitor at
 @ the gate, then Black 2's own search for Bianca goes on (its zone 427 script 18 leaves work 0x40A1 at 1
 @ and its flags 744 and 745 set)
+@ Talking to Black 2's companion (Hugh around Aspertia): its own talk script (src/bw_script.c, 0x250)
+PW_Unova2_EventScript_FollowerTalk::
+	lock
+	faceplayer
+	callnative Script_BwFollowerTalk
+	release
+	end
+
 PW_Unova2_EventScript_HughMeets::
 	lockall
 	removeobject 1
@@ -101,9 +109,11 @@ PW_Unova2_EventScript_HughMeets::
 	waitmovement 0
 	msgbox PW_Unova2_Text_HughMeets, MSGBOX_DEFAULT
 	closemessage
-	applymovement 1, PW_Unova2_Movement_HughRunsOff
-	waitmovement 0
-	removeobject 1
+	@ he walks with you while you look for BIANCA, as in Black 2 (its scene at your door: global
+	@ script 10535 makes him the companion, 10539 is what he says when you talk to him)
+	callnative Script_B2Companion
+	.byte 1
+	.2byte 10539
 	setvar VAR_UNOVA2_START + 0xA1, 1
 	setflag FLAG_UNOVA2_START + 744
 	setflag FLAG_UNOVA2_START + 745
@@ -113,13 +123,6 @@ PW_Unova2_EventScript_HughMeets::
 PW_Unova2_Movement_HughWalksUp:
 	walk_up
 	walk_up
-	step_end
-
-PW_Unova2_Movement_HughRunsOff:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
 	step_end
 
 PW_Unova2_Text_HughMeets:
