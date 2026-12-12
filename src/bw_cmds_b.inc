@@ -144,6 +144,23 @@ static const u8 sBwIcirrusTriggers[8][2] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}, {2, 
 // 0x021be580: each valid, running animation goes one frame on (GFL's IncAnimeFrame: frame + 1 while
 // it is below the count - else it stays and the result is 0; looping: round to 0).
 #include "data/bw_gimmicks.h"
+#include "data/b2_gimmicks.h"   // Black 2's sets: keyed BW_GIM_SETS + n here, the page gets n (its own sets.json)
+#define B2_GIM(x) (BW_GIM_SETS + B2_GIM_##x)
+#if B2_GIM_MAX_ANIMS != BW_GIM_MAX_ANIMS
+#error "the games' gimmick sets differ in animations per object"
+#endif
+#if B2_GIM_MAX_OBJS > BW_GIM_MAX_OBJS
+#define BW_G3D_MAX_OBJS B2_GIM_MAX_OBJS
+#else
+#define BW_G3D_MAX_OBJS BW_GIM_MAX_OBJS
+#endif
+
+static u16 BwGimFrames(u32 key, u32 obj, u32 anim)   // a set's animation's frame count (0: none)
+{
+    if (key > BW_GIM_SETS)
+        return sB2GimFrames[key - BW_GIM_SETS][obj][anim];
+    return sBwGimFrames[key][obj][anim];
+}
 
 struct BwG3dObj
 {
@@ -155,26 +172,27 @@ struct BwG3dObj
 static EWRAM_DATA struct
 {
     u32 set, objs, maxAnims;              // the layout platform/web/pokeworld.js reads
-    struct BwG3dObj o[BW_GIM_MAX_OBJS];
+    struct BwG3dObj o[BW_G3D_MAX_OBJS];
 } sBwG3d = {0};
-static EWRAM_DATA struct { u8 stop, loop, result; } sBwG3dAnm[BW_GIM_MAX_OBJS][BW_GIM_MAX_ANIMS] = {0};
+static EWRAM_DATA u32 sBwG3dKey = 0;     // the set's key (Black 2's: BW_GIM_SETS + its id); sBwG3d.set is the page's id
+static EWRAM_DATA struct { u8 stop, loop, result; } sBwG3dAnm[BW_G3D_MAX_OBJS][BW_GIM_MAX_ANIMS] = {0};
 static EWRAM_DATA u16 sBwG3dZone = 0;    // zone + 1 the models are set up for (0: set them up again)
 static EWRAM_DATA u32 sBwG3dTickFrame = 0;   // the frame of the last field tick (vblank counter + 1)
 
 static bool32 BwG3dHas(u32 obj, u32 anim)
 {
-    return sBwG3d.set && obj < sBwG3d.objs && anim < BW_GIM_MAX_ANIMS && sBwGimFrames[sBwG3d.set][obj][anim];
+    return sBwG3dKey && obj < sBwG3d.objs && anim < BW_GIM_MAX_ANIMS && BwGimFrames(sBwG3dKey, obj, anim);
 }
 
 static void BwG3dShow(u32 obj, bool32 shown)          // 0x021be4b4(cnt, 0, obj, !shown)
 {
-    if (sBwG3d.set && obj < sBwG3d.objs)
+    if (sBwG3dKey && obj < sBwG3d.objs)
         sBwG3d.o[obj].hidden = !shown;
 }
 
 static void BwG3dSetPos(u32 obj, const s32 *pos)      // *0x021be480(cnt, 0, obj) = pos
 {
-    if (sBwG3d.set && obj < sBwG3d.objs)
+    if (sBwG3dKey && obj < sBwG3d.objs)
         memcpy(sBwG3d.o[obj].pos, pos, sizeof(sBwG3d.o[obj].pos));
 }
 
@@ -209,7 +227,7 @@ static s32 BwG3dFrame(u32 obj, u32 anim)                    // 0x021be6e8
 
 static s32 BwG3dLastFrame(u32 obj, u32 anim)                // 0x021be748: (count << 12) - 0x1000
 {
-    return BwG3dHas(obj, anim) ? ((s32)sBwGimFrames[sBwG3d.set][obj][anim] << 12) - 0x1000 : 0;
+    return BwG3dHas(obj, anim) ? ((s32)BwGimFrames(sBwG3dKey, obj, anim) << 12) - 0x1000 : 0;
 }
 
 static bool32 BwG3dEnded(u32 obj, u32 anim)                 // 0x021be6bc
@@ -230,12 +248,14 @@ static void BwG3dSetup(u32 set)     // 0x021be760: the unit's objects at 0, show
     u32 i, j;
     memset(&sBwG3d, 0, sizeof(sBwG3d));
     memset(sBwG3dAnm, 0, sizeof(sBwG3dAnm));
-    if (set == 0 || set > BW_GIM_SETS)
+    sBwG3dKey = 0;
+    if (set == 0 || set > BW_GIM_SETS + B2_GIM_SETS)
         return;
-    sBwG3d.set = set;
-    sBwG3d.objs = sBwGimObjCount[set];
+    sBwG3dKey = set;
+    sBwG3d.set = set > BW_GIM_SETS ? set - BW_GIM_SETS : set;
+    sBwG3d.objs = set > BW_GIM_SETS ? sB2GimObjCount[set - BW_GIM_SETS] : sBwGimObjCount[set];
     sBwG3d.maxAnims = BW_GIM_MAX_ANIMS;
-    for (i = 0; i < BW_GIM_MAX_OBJS; i++)
+    for (i = 0; i < BW_G3D_MAX_OBJS; i++)
         for (j = 0; j < BW_GIM_MAX_ANIMS; j++)
             sBwG3dAnm[i][j].loop = 1;
 }
@@ -247,7 +267,7 @@ static void BwG3dTick(void)         // 0x021be580
     {
         for (j = 0; j < BW_GIM_MAX_ANIMS; j++)
         {
-            s32 n = (s32)sBwGimFrames[sBwG3d.set][i][j] << 12, *f = &sBwG3d.o[i].anim[j][1];
+            s32 n = (s32)BwGimFrames(sBwG3dKey, i, j) << 12, *f = &sBwG3d.o[i].anim[j][1];
             if (!n || !sBwG3d.o[i].anim[j][0] || sBwG3dAnm[i][j].stop)
                 continue;
             if (sBwG3dAnm[i][j].loop)                // 0x02047910
@@ -302,6 +322,7 @@ enum
     BW_G3D_NUVEMA,       // 0x250: until Nuvema's birds are done
     BW_G3D_TICKS,        // `ticks` field ticks (an event that ends on its own tick count)
     BW_G3D_LIFT,         // Driftveil's lifts and elevators (sBwLift)
+    BW_G3D_ELESA,        // Black 2's 0x25D: until Elesa's runway has lit up (sB2Elesa.runStep)
 };
 static EWRAM_DATA struct
 {
@@ -333,6 +354,208 @@ static const u16 sBwG3dZones[][2] =
     {97, BW_GIM_DRIFTVEIL}, {98, BW_GIM_DRIFTVEIL_ENTRANCE}, {114, BW_GIM_ICIRRUS}, {121, BW_GIM_OPELUCID},
     {278, BW_GIM_NCASTLE}, {47, BW_GIM_BALL_ZORUA}, {53, BW_GIM_BALL}, {346, BW_GIM_BALL}, {389, BW_GIM_NUVEMA_DAY},
 };
+
+// Black 2's (its zone -> gimmick id table, a/1/0/2: Nimbasa Gym's zone 63 has id 2, whose overlay is 92 -
+// its models are Elesa's runway). Only the sets whose code is here are listed: the other gyms' models
+// are converted (graphics/unova2/gimmicks) but not placed or driven yet.
+static const u16 sB2G3dZones[][2] =
+{
+    {63, B2_GIM(ELESA)},
+};
+
+// --- Black 2: Nimbasa Gym, Elesa's runway (overlay 92; its models a/1/0/8, B2_GIM_ELESA). Objects: 0-3
+// the spotlights (0x021effc8), 4-6 the stage lights, 7-9 the displays (Elesa, the boy, the girl), 10-15
+// the cameras' flashes, 16-18 the window lights, 19-20 the fans (the crowd), 21 a light it never shows.
+// The scripts drive it with Black 2's own commands 0x25B-0x25F (B2GimmickOp). Not done: the fog that
+// darkens the runway ahead (0x021ef470: DS fog by the player's z), the field lights' sets
+// (0x020324f8 / 0x02032540), the lights' alpha fade-in (0x021ef7f4: ours just plays them), the cameras'
+// flashes in the crowd (0x021efaa8) and 0x25F 7/8's master brightness.
+static const u8 sB2ElesaLight[7] = {4, 5, 6, 16, 17, 18, 21};      // 0x021f00a8: the lights' objects
+static const s32 sB2ElesaFar[3] = {0x100000, 0, 0x300000};         // the tables' two places (fx32)
+static const s32 sB2ElesaNear[3] = {0x100000, 0, 0x100000};
+static EWRAM_DATA u8 sB2ElesaProgress = 0;   // the gym's save work (0x021eeef8, u16): the last 0x25D. unverified:
+                                             // ours lives until the game is reloaded, Black 2's is saved
+static EWRAM_DATA struct
+{
+    u16 spot[4];          // spotlight n's actor + 1 (0: off; 0x021ef6dc's records)
+    u8 runKind, runStep;  // 0x25D's task (0x021efeb8): its kind (0-2), step (0: none running)
+    u16 runTimer;
+} sB2Elesa = {0};
+
+static void B2ElesaLightStatic(u32 i)        // 0x021ef7c4 -> 0x021ef3d8: shown, at its animations' ends
+{
+    u32 o = sB2ElesaLight[i], a;
+    BwG3dShow(o, TRUE);
+    for (a = 0; a < BW_GIM_MAX_ANIMS; a++)
+        if (BwG3dHas(o, a))
+            BwG3dPlay(o, a, TRUE, BwG3dLastFrame(o, a));
+}
+
+static void B2ElesaLightPlay(u32 i)          // 0x021ef7dc -> 0x021ef29c: shown, its animations from the start
+{
+    u32 o = sB2ElesaLight[i], a;
+    BwG3dShow(o, TRUE);
+    for (a = 0; a < BW_GIM_MAX_ANIMS; a++)
+        if (BwG3dHas(o, a))
+            BwG3dPlay(o, a, FALSE, 0);
+}
+
+static void B2ElesaDisplay(u32 k)            // 0x021ef928: display k alone, playing
+{
+    u32 i, a;
+    for (i = 0; i < 3; i++)
+        BwG3dShow(7 + i, FALSE);
+    BwG3dShow(7 + k, TRUE);
+    for (a = 0; a < BW_GIM_MAX_ANIMS; a++)
+        if (BwG3dHas(7 + k, a))
+            BwG3dPlay(7 + k, a, FALSE, 0);
+}
+
+static void B2ElesaFans(u32 mode)            // 0x021efa5c: the crowd's clip (0 idle, 1 cheering, 2 wild)
+{
+    u32 i, a;
+    for (i = 19; i <= 20; i++)
+    {
+        for (a = 0; a < 3; a++)
+            BwG3dValid(i, a, FALSE);
+        BwG3dPlay(i, mode, FALSE, 0);
+    }
+    if (mode == 1)
+        PlayBwSE(0x80E, 0);
+    else if (mode == 2)
+        PlayBwSE(0x811, 0);
+}
+
+static void B2ElesaRestore(u32 p)            // 0x021eef10: the runway lit as far as the progress says
+{
+    u32 i;
+    if (p == 0 || p > 4)
+        return;
+    for (i = 0; i < 3 && i < p; i++)        // the stage lights of the parts done, the window lights
+        B2ElesaLightStatic(i);
+    for (i = 3; i < 5 && i - 3 < p; i++)
+        B2ElesaLightPlay(i);
+    if (p == 3)
+        B2ElesaDisplay(0);
+    if (p == 4)
+    {
+        B2ElesaLightPlay(5);
+        B2ElesaDisplay(gSaveBlock2Ptr->playerGender == MALE ? 1 : 2);   // 0x021eee64(1): the player
+    }
+}
+
+static void B2ElesaInit(void)
+{
+    u32 i, a;
+    memset(&sB2Elesa, 0, sizeof(sB2Elesa));
+    for (i = 0; i < 22; i++)                                   // 0x021ef08c: all hidden
+        BwG3dShow(i, FALSE);
+    for (i = 0; i < 7; i++)                                     // 0x021ef738: the lights placed; the stage
+    {                                                           // lights play once, the others loop
+        BwG3dSetPos(sB2ElesaLight[i], i == 0 ? sB2ElesaFar : sB2ElesaNear);
+        for (a = 0; a < BW_GIM_MAX_ANIMS; a++)
+            BwG3dLoop(sB2ElesaLight[i], a, i >= 3);
+    }
+    for (i = 7; i < 10; i++)                                    // 0x021ef8c0: the displays; Elesa's shown,
+        BwG3dSetPos(i, sB2ElesaNear);                           // still
+    BwG3dShow(7, TRUE);
+    BwG3dSetPos(19, sB2ElesaFar);                               // 0x021ef954: the fans, idle
+    BwG3dSetPos(20, sB2ElesaNear);
+    BwG3dShow(19, TRUE);
+    BwG3dShow(20, TRUE);
+    for (i = 19; i <= 20; i++)
+    {
+        for (a = 0; a < 3; a++)
+            BwG3dValid(i, a, FALSE);
+        BwG3dPlay(i, 0, FALSE, 0);
+    }
+    B2ElesaRestore(sB2ElesaProgress);
+}
+
+static void B2ElesaTick(void)
+{
+    u32 n;
+    s32 pos[3];
+    for (n = 0; n < 4; n++)                                     // 0x021ef6f0: on its actor
+        if (sB2Elesa.spot[n] && BwG3dActorPos(sB2Elesa.spot[n] - 1, pos))
+            BwG3dSetPos(n, pos);
+    switch (sB2Elesa.runStep)                                  // 0x021efeb8
+    {
+    case 1:     // a window light fades in (kinds 0, 1), the fog moves on (60 ticks)
+        if (sB2Elesa.runKind < 2)
+            B2ElesaLightPlay(3 + sB2Elesa.runKind);
+        sB2Elesa.runTimer = 60;
+        sB2Elesa.runStep++;
+        break;
+    case 2:
+        if (--sB2Elesa.runTimer == 0)
+            sB2Elesa.runStep++;
+        break;
+    case 3:     // the part's stage light
+        B2ElesaLightPlay(sB2Elesa.runKind);
+        sB2Elesa.runStep = 0;
+        break;
+    }
+}
+
+// Black 2's own commands for its gyms' gimmicks (bw_script.c's B2OwnOp); FALSE: not one of them
+static bool32 B2GimmickOp(u16 op)
+{
+    bool32 elesa = sBwG3dKey == B2_GIM(ELESA);
+    switch (op)
+    {
+    case 0x25B: // () 0x021aad44 -> ov92 0x021eeed4: the runway lit as the progress says (Nimbasa's enter script)
+        if (elesa)
+            B2ElesaRestore(sB2ElesaProgress);
+        return TRUE;
+    case 0x25C: // (on, spotlight, actor) 0x021aad58 -> 0x021eee1c: a spotlight on an actor, or off
+    {
+        u16 on = BwFlex(Read16()), n = BwFlex(Read16()), actor = BwFlex(Read16());
+        if (!elesa || n >= 4)
+            return TRUE;
+        if (on && !sB2Elesa.spot[n])                            // 0x021ef68c: unless it's on already
+        {
+            PlayBwSE(0x810, 0);
+            sB2Elesa.spot[n] = actor + 1;
+            BwG3dShow(n, TRUE);
+        }
+        else if (!on)                                           // 0x021ef6b4 -> 0x021ef720
+        {
+            sB2Elesa.spot[n] = 0;
+            BwG3dShow(n, FALSE);
+        }
+        return TRUE;
+    }
+    case 0x25D: // (n) 0x021aad90 -> 0x021eed9c: the progress = n; 1-3 light that part of the runway (waits)
+    {
+        u16 n = BwFlex(Read16());
+        sB2ElesaProgress = n;
+        if (elesa && n >= 1 && n <= 3)
+        {
+            sB2Elesa.runKind = n - 1;
+            sB2Elesa.runStep = 1;
+            BwG3dWaitFor(BW_G3D_ELESA, 0, 0, 0);
+        }
+        return TRUE;
+    }
+    case 0x25F: // (k) 0x021aadc8: 0-2 the crowd's clip, 3 Elesa's display, 4 the player's, 5 / 6 the last
+    {           // window light (fading in / at once), 7 / 8 the screen dimmed / back (not done)
+        u16 k = BwFlex(Read16());
+        if (!elesa)
+            return TRUE;
+        if (k <= 2)
+            B2ElesaFans(k);
+        else if (k == 3)
+            B2ElesaDisplay(0);
+        else if (k == 4)
+            B2ElesaDisplay(gSaveBlock2Ptr->playerGender == MALE ? 1 : 2);
+        else if (k == 5 || k == 6)
+            B2ElesaLightPlay(5);
+        return TRUE;
+    }
+    }
+    return FALSE;
+}
 
 // overlay 42's tables: the switches (0x021f3ad4) and curtains (0x021f3a68), fx32 world positions
 static const s32 sBwStriatonSwitchPos[9][3] =
@@ -419,7 +642,7 @@ static const u8 sBwDriftveilLiftClip[6] = {1, 0, 1, 0, 0, 1};
 static void BwG3dDriftveilLift(u32 i);
 static void BwG3dDriftveilLiftEnd(u32 i)
 {
-    if (sBwG3d.set == BW_GIM_DRIFTVEIL)
+    if (sBwG3dKey == BW_GIM_DRIFTVEIL)
         BwG3dDriftveilLift(i);
 }
 
@@ -773,11 +996,17 @@ static void BwG3dGymInit(u32 set)
     }
 }
 
+static void B2ElesaInit(void);
+static void B2ElesaTick(void);
+
 static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each overlay's 0x021f36c0)
 {
     u32 i, j;
     switch (set)
     {
+    case B2_GIM(ELESA):              // Black 2's overlay 92 0x021ef060 / 0x021eec80
+        B2ElesaInit();
+        break;
     case BW_GIM_STRIATON:            // overlay 42 0x021f36c0
         for (i = 0; i < 9; i++)
             BwG3dSetPos(i, sBwStriatonSwitchPos[i]);
@@ -1414,7 +1643,7 @@ bool32 BwScript_GimmickTalk(void)
     s16 ox, oy;
     if (BwScript_CurrentZone() == 108)
         return BwMistraltonTalk();
-    if (sBwG3d.set != BW_GIM_NIMBASA || sBwNimbasa.riding)
+    if (sBwG3dKey != BW_GIM_NIMBASA || sBwNimbasa.riding)
         return FALSE;
     BwScript_ZoneOrigin(&ox, &oy);
     for (s = 0; s < ARRAY_COUNT(sBwNimbasaStation); s++)
@@ -1448,7 +1677,7 @@ bool32 BwScript_GimmickTalk(void)
 // the riding player's place for the 3D camera (src/platform/web3d.c)
 bool32 BwScript_GimmickPlayerPos(s32 *pos)
 {
-    if (sBwG3d.set != BW_GIM_NIMBASA || !sBwNimbasa.riding)
+    if (sBwG3dKey != BW_GIM_NIMBASA || !sBwNimbasa.riding)
         return FALSE;
     memcpy(pos, sBwNimbasa.pos, sizeof(sBwNimbasa.pos));
     return TRUE;
@@ -1875,7 +2104,7 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
 {
     u32 i, k;
     const struct ObjectEvent *o = NULL;
-    if (sBwG3d.set != BW_GIM_DRIFTVEIL && sBwG3d.set != BW_GIM_DRIFTVEIL_ENTRANCE)
+    if (sBwG3dKey != BW_GIM_DRIFTVEIL && sBwG3dKey != BW_GIM_DRIFTVEIL_ENTRANCE)
         return FALSE;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         if (gObjectEvents[i].active && &gSprites[gObjectEvents[i].spriteId] == sprite)
@@ -1888,7 +2117,7 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
         *y = sBwLift.cur;
         return TRUE;
     }
-    if (sBwG3d.set != BW_GIM_DRIFTVEIL)
+    if (sBwG3dKey != BW_GIM_DRIFTVEIL)
         return FALSE;
     if (sBwLift.kind == BW_LIFT_LIFT)
         for (k = 0; k < sBwLift.nRiders; k++)
@@ -1922,6 +2151,8 @@ static EWRAM_DATA bool8 sBwNuvemaBirds = FALSE;   // overlay 65's work +0: the b
 
 static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x021be580)
 {
+    if (set == B2_GIM(ELESA))
+        B2ElesaTick();
     if (set == BW_GIM_NIMBASA)
         BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc
@@ -2198,17 +2429,22 @@ void BwScript_GimmickFrame(void)
 {
     u16 zone = BwScript_CurrentZone();
     u32 set = 0, i;
-    for (i = 0; i < ARRAY_COUNT(sBwG3dZones); i++)
+    // Black's sets are Black's zones: Black 2 numbers its zones differently (its zone 63 is Elesa's runway,
+    // not Black's coaster) and has its own gimmick overlays
+    for (i = 0; i < ARRAY_COUNT(sBwG3dZones) && !BW_B2; i++)
         if (sBwG3dZones[i][0] == zone)
             set = sBwG3dZones[i][1];
+    for (i = 0; i < ARRAY_COUNT(sB2G3dZones) && BW_B2; i++)
+        if (sB2G3dZones[i][0] == zone)
+            set = sB2G3dZones[i][1];
     // overlay 65 0x021f36c0: Black's time zones 3 and 4 (night, late night) have the other birds
     if (set == BW_GIM_NUVEMA_DAY && GetTimeOfDay() == TIME_NIGHT)
         set = BW_GIM_NUVEMA_NIGHT;
-    if (zone + 1 != sBwG3dZone || set != sBwG3d.set)
+    if (zone + 1 != sBwG3dZone || set != sBwG3dKey)
     {
         if (zone + 1 != sBwG3dZone)
             sBwNuvemaBirds = FALSE;
-        if (sBwG3d.set == BW_GIM_NIMBASA)       // the Gym's gimmick ends (overlay 39 0x021f3cd8): the
+        if (sBwG3dKey == BW_GIM_NIMBASA)       // the Gym's gimmick ends (overlay 39 0x021f3cd8): the
             BwNimbasaLoopStop();                // rolling loop off
         sBwG3dZone = zone + 1;
         BwG3dSetup(set);
@@ -2969,6 +3205,10 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             break;
         case BW_G3D_LIFT:
             if (BwLiftStep())
+                return TRUE;
+            break;
+        case BW_G3D_ELESA:
+            if (sB2Elesa.runStep)
                 return TRUE;
             break;
         default:                   // N's Castle, Castelia, Nuvema (src/bw_cmds_d.inc)

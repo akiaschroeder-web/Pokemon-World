@@ -160,6 +160,8 @@ def match():
 NOT_BLACKS = {
     0x250,  # (actor, ?, ?, ?, script) 0x0216a53c: the actor becomes the one walking with you (actor 0xFE),
             # its talk script the given one - not Black's ActorSetGPos (0x6D), which reads the same sizes
+    0x25B,  # () 0x021aad44: Nimbasa Gym (overlay 92 0x021eeed4) lights the runway as far as the save's
+            # progress says - not Black's 0x24F (Nuvema's birds), which reads the same (nothing)
 }
 
 

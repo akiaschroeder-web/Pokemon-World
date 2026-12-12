@@ -185,7 +185,7 @@ def load_bca(buf):
                 rot = ('const', fetch(u16(buf, p))); p += 4
             else:
                 info, off = u32(buf, p), base + u32(buf, p + 4); p += 8
-                cv = _curve(buf, info & 0x0FFFFFFF | 0x10000000, off)          # u16 entries
+                cv = _curve(buf, info & ~0x30000000 | 0x10000000, off)         # u16 entries, its step kept
                 start, end = cv[1], cv[2]
                 n = len(cv[3])
                 rot = ('samples', start, end, [fetch(u16(buf, off + 2 * k)) for k in range(n)])

@@ -1488,8 +1488,12 @@ static bool32 B2HasBadge(u32 b, bool32 inItsGym)
     return !inItsGym && sB2BadgeEquiv[b] >= 0 && FlagGet(FLAG_UNOVA_BADGE01_GET + sB2BadgeEquiv[b]);
 }
 
+static bool32 B2GimmickOp(u16 op);    // the gyms' gimmicks (bw_cmds_b.inc)
+
 static bool32 B2OwnOp(u16 op)
 {
+    if (B2GimmickOp(op))
+        return TRUE;
     switch (op)
     {
     case 0x2B5: // (record, buffer) (Black 2 0x0216aa1c): a name from Black 2's Memory Link record (save
