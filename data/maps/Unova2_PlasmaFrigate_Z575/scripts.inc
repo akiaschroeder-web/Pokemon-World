@@ -3,12 +3,32 @@ Unova2_PlasmaFrigate_Z575_MapScripts::
 	.byte 0
 
 Unova2_PlasmaFrigate_Z575_EventScript_Npc0::
-	bwscript 575, 3343
+	trainerbattle_single TRAINER_B2_GRUNT_343, Unova2_PlasmaFrigate_Z575_EventScript_Npc0_Intro, Unova2_PlasmaFrigate_Z575_EventScript_Npc0_Defeat
+	msgbox Unova2_PlasmaFrigate_Z575_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PlasmaFrigate_Z575_EventScript_Npc0_Intro:
+	.string "Intruder sighted!\pI'll have you know that the Pokémon\nI'm about to use was stolen from a\lchild!$"
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc0_Defeat:
+	.string "...What a weak Pokémon. I'll just have to\ngo steal some better ones!$"
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc0_Post:
+	.string "If we steal Pokémon, the number of\nTrainers in the world will go down.\lThen we won't have any more enemies!$"
+
 Unova2_PlasmaFrigate_Z575_EventScript_Npc1::
-	bwscript 575, 3436
+	trainerbattle_single TRAINER_B2_GRUNT_436, Unova2_PlasmaFrigate_Z575_EventScript_Npc1_Intro, Unova2_PlasmaFrigate_Z575_EventScript_Npc1_Defeat
+	msgbox Unova2_PlasmaFrigate_Z575_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc1_Intro:
+	.string "In my own way, I'm a strong part of this\nTeam Plasma group!\lPeople call me the Bisharp woman!$"
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc1_Defeat:
+	.string "Great plans are\nalways interrupted.$"
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc1_Post:
+	.string "You getting in our way means that you\nfind us worth the time, doesn't it?\p...Being ignored would make us feel\nawfully lonely.\pEr, no, I mean even if you get in the\nway, we'll take over the world this time!$"
 
 Unova2_PlasmaFrigate_Z575_EventScript_Npc2::
 	bwscript 575, 1

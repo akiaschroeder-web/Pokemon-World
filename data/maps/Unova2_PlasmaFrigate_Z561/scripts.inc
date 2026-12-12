@@ -31,8 +31,18 @@ Unova2_PlasmaFrigate_Z561_EventScript_Npc2::
 	end
 
 Unova2_PlasmaFrigate_Z561_EventScript_Npc3::
-	bwscript 561, 3431
+	trainerbattle_single TRAINER_B2_GRUNT_431, Unova2_PlasmaFrigate_Z561_EventScript_Npc3_Intro, Unova2_PlasmaFrigate_Z561_EventScript_Npc3_Defeat
+	msgbox Unova2_PlasmaFrigate_Z561_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc3_Intro:
+	.string "...I trained myself endlessly for two\nyears to get justice for Team Plasma!\pI won't lose to anyone anymore!$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc3_Defeat:
+	.string "...But if I lose, I won't be able to carry\nout my justice!$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc3_Post:
+	.string "My plan for justice!\pI will carry it out no matter what\nanyone says! No matter what!\pNot that you'd know anything about\nthat!$"
 
 Unova2_PlasmaFrigate_Z561_EventScript_Npc4::
 	bwscript 561, 10886
@@ -95,16 +105,60 @@ Unova2_PlasmaFrigate_Z561_EventScript_Npc18::
 	end
 
 Unova2_PlasmaFrigate_Z561_EventScript_Npc19::
-	bwscript 561, 3808
+	trainerbattle_single TRAINER_B2_GRUNT_808, Unova2_PlasmaFrigate_Z561_EventScript_Npc19_Intro, Unova2_PlasmaFrigate_Z561_EventScript_Npc19_Defeat
+	msgbox Unova2_PlasmaFrigate_Z561_EventScript_Npc19_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc19_Intro:
+	.string "Stupid intruders!\nI'm gonna blast you into space!$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc19_Defeat:
+	.string "But...aren't I one of Team Plasma's\nstars?$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc19_Post:
+	.string "First Team Galactic fell apart...\pThen I come all the way to Unova to join\nTeam Plasma, and now you!$"
 
 Unova2_PlasmaFrigate_Z561_EventScript_Npc20::
-	bwscript 561, 3810
+	trainerbattle_single TRAINER_B2_GRUNT_810, Unova2_PlasmaFrigate_Z561_EventScript_Npc20_Intro, Unova2_PlasmaFrigate_Z561_EventScript_Npc20_Defeat
+	msgbox Unova2_PlasmaFrigate_Z561_EventScript_Npc20_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PlasmaFrigate_Z561_EventScript_Npc20_Intro:
+	.string "What's this? You think you can beat me,\nthe one they call queen of Team Plasma?$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc20_Defeat:
+	.string "Your face...it really drives me mad!$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc20_Post:
+	.string "See, I'm going to take over the world\nand then make that idiot N pay!\pThat traitor...\nJust his face makes me so mad!$"
+
 Unova2_PlasmaFrigate_Z561_EventScript_Npc21::
-	bwscript 561, 3811
+	trainerbattle_single TRAINER_B2_JULIUS_811, Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Intro, Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Defeat, Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Heal
+Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Heal:
+	msgbox Unova2_PlasmaFrigate_Z561_EventScript_Npc21_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Intro:
+	.string "If Team Plasma takes over the world,\nthere should be fewer Pokémon injured.$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Defeat:
+	.string "Grr... Tell me! Please!\nJust what is a Pokémon battle?!$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Post:
+	.string "Grr... Tell me! Please!\nJust what is a Pokémon battle?!$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc21_HealOffer:
+	.string "Injured Pokémon have both enemies\nand friends!$"
+
+Unova2_PlasmaFrigate_Z561_EventScript_Npc21_Healed:
+	.string "Don't you think there will be less war if\nTeam Plasma takes over the world?$"
 
 Unova2_PlasmaFrigate_Z561_EventScript_Sign0::
 	bwscript 561, 12

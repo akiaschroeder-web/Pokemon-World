@@ -3,12 +3,32 @@ Unova2_ClayTunnel_Z506_MapScripts::
 	.byte 0
 
 Unova2_ClayTunnel_Z506_EventScript_Npc0::
-	bwscript 506, 3487
+	trainerbattle_single TRAINER_B2_TEPPEI_487, Unova2_ClayTunnel_Z506_EventScript_Npc0_Intro, Unova2_ClayTunnel_Z506_EventScript_Npc0_Defeat
+	msgbox Unova2_ClayTunnel_Z506_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ClayTunnel_Z506_EventScript_Npc0_Intro:
+	.string "Cute Pokémon or tough Pokémon...\pWhich kind do you go for?$"
+
+Unova2_ClayTunnel_Z506_EventScript_Npc0_Defeat:
+	.string "See, I like the cutely tough ones!$"
+
+Unova2_ClayTunnel_Z506_EventScript_Npc0_Post:
+	.string "Most people think that Rock- and\nSteel- type Pokémon are all tough\llooking.\pBut there are some cute little round\nones as well, you see!$"
+
 Unova2_ClayTunnel_Z506_EventScript_Npc1::
-	bwscript 506, 3489
+	trainerbattle_single TRAINER_B2_MORGANN_489, Unova2_ClayTunnel_Z506_EventScript_Npc1_Intro, Unova2_ClayTunnel_Z506_EventScript_Npc1_Defeat
+	msgbox Unova2_ClayTunnel_Z506_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc1_Intro:
+	.string "Ex! Ca! Vate!$"
+
+Unova2_ClayTunnel_Z506_EventScript_Npc1_Defeat:
+	.string "Jack! Ham! Merrrr!$"
+
+Unova2_ClayTunnel_Z506_EventScript_Npc1_Post:
+	.string "Excavate! Jackhammer!\nThey're manly sounding words, right!$"
 
 Unova2_ClayTunnel_Z506_EventScript_Npc2::
 	bwscript 506, 10000

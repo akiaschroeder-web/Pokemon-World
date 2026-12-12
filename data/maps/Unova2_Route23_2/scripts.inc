@@ -12,16 +12,36 @@ Unova2_Route23_2_EventScript_Npc24::
 	end
 
 Unova2_Route23_2_EventScript_Npc26::
-	bwscript 475, 3477
+	trainerbattle_single TRAINER_B2_LUKE_477, Unova2_Route23_2_EventScript_Npc26_Intro, Unova2_Route23_2_EventScript_Npc26_Defeat
+	msgbox Unova2_Route23_2_EventScript_Npc26_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_2_EventScript_Npc26_Intro:
+	.string "I just won a battle back there, so I'm\nfeeling good!$"
+
+Unova2_Route23_2_EventScript_Npc26_Defeat:
+	.string "Oh, whatever!\nI'm in a terrible mood now!$"
+
+Unova2_Route23_2_EventScript_Npc26_Post:
+	.string "I think I'm gonna go to bed...\pI'm not enough of a man to be able\nto get right back up and try again.$"
 
 Unova2_Route23_2_EventScript_Npc27::
 	finditem ITEM_TM05, 1
 	end
 
 Unova2_Route23_2_EventScript_Npc28::
-	bwscript 475, 3480
+	trainerbattle_single TRAINER_B2_GRANT_480, Unova2_Route23_2_EventScript_Npc28_Intro, Unova2_Route23_2_EventScript_Npc28_Defeat
+	msgbox Unova2_Route23_2_EventScript_Npc28_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_2_EventScript_Npc28_Intro:
+	.string "I keep a tally of all of the times that I\nhave won or lost up until today.\pIf I battle against you, I wonder which\nnumber will be increased.$"
+
+Unova2_Route23_2_EventScript_Npc28_Defeat:
+	.string "So my number of losses went up...$"
+
+Unova2_Route23_2_EventScript_Npc28_Post:
+	.string "I'm not interested in anything\nbut Pokémon!\pIt may not be balanced, but I'm\nsatisfied living like this!$"
 
 Unova2_Route23_2_EventScript_Npc29::
 	finditem ITEM_STAR_PIECE, 1
@@ -32,8 +52,18 @@ Unova2_Route23_2_EventScript_Npc30::
 	end
 
 Unova2_Route23_2_EventScript_Npc31::
-	bwscript 475, 3478
+	trainerbattle_single TRAINER_B2_BRENDA_478, Unova2_Route23_2_EventScript_Npc31_Intro, Unova2_Route23_2_EventScript_Npc31_Defeat
+	msgbox Unova2_Route23_2_EventScript_Npc31_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_2_EventScript_Npc31_Intro:
+	.string "Your Pokémon must be really something\nif you're here on Route 23!$"
+
+Unova2_Route23_2_EventScript_Npc31_Defeat:
+	.string "Hahaha! Pokémon are so much fun!$"
+
+Unova2_Route23_2_EventScript_Npc31_Post:
+	.string "It's lots of fun here, 'cause there're\nonly awesome Pokémon. I'm so pumped!$"
 
 Unova2_Route23_2_EventScript_Npc32::
 	bwscript 475, 10004
@@ -44,8 +74,30 @@ Unova2_Route23_2_EventScript_Npc33::
 	end
 
 Unova2_Route23_2_EventScript_Npc34::
-	bwscript 475, 3484
+	trainerbattle_single TRAINER_B2_STEVE_484, Unova2_Route23_2_EventScript_Npc34_Intro, Unova2_Route23_2_EventScript_Npc34_Defeat, Unova2_Route23_2_EventScript_Npc34_Prize
+	msgbox Unova2_Route23_2_EventScript_Npc34_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_2_EventScript_Npc34_Prize:
+	msgbox Unova2_Route23_2_EventScript_Npc34_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_Route23_2_EventScript_Npc34_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route23_2_EventScript_Npc34_Intro:
+	.string "I've been waiting for this!\nWaiting for this very moment!$"
+
+Unova2_Route23_2_EventScript_Npc34_Defeat:
+	.string "I had been waiting for such a strong\nTrainer as yourself!$"
+
+Unova2_Route23_2_EventScript_Npc34_Post:
+	.string "I had been waiting for such a strong\nTrainer as yourself!$"
+
+Unova2_Route23_2_EventScript_Npc34_PrizeOffer:
+	.string "I've been waiting for this!\nWaiting to give a gift to someone!$"
+
+Unova2_Route23_2_EventScript_Npc34_After:
+	.string "I've been lying in wait for ages beside\na hidden item.\pAn Amoonguss couldn't have pulled off\na better ambush...right?$"
 
 Unova2_Route23_2_EventScript_Sign7::
 	bwscript 475, 10806

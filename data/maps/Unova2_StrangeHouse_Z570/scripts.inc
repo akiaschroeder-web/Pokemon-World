@@ -3,6 +3,16 @@ Unova2_StrangeHouse_Z570_MapScripts::
 	.byte 0
 
 Unova2_StrangeHouse_Z570_EventScript_Npc0::
-	bwscript 570, 3390
+	trainerbattle_single TRAINER_B2_BOONE_390, Unova2_StrangeHouse_Z570_EventScript_Npc0_Intro, Unova2_StrangeHouse_Z570_EventScript_Npc0_Defeat
+	msgbox Unova2_StrangeHouse_Z570_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_StrangeHouse_Z570_EventScript_Npc0_Intro:
+	.string "What's this? A visitor? Ooh, I'm so\nhappy to meet someone else here!\pCould I ask you to be my opponent in a\nlong-awaited Pokémon battle?$"
+
+Unova2_StrangeHouse_Z570_EventScript_Npc0_Defeat:
+	.string "It's all well and good fighting wild\nPokémon, but there is a certain thrill\lto be found in battling against another\lTrainer!$"
+
+Unova2_StrangeHouse_Z570_EventScript_Npc0_Post:
+	.string "This house... Doesn't it seem like the\nfurniture just moves itself?\pNo! It's not me! I'm seriously not\nmoving it!$"
 

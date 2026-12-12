@@ -7,16 +7,46 @@ Unova2_TwistMountain_Z200_EventScript_Npc0::
 	end
 
 Unova2_TwistMountain_Z200_EventScript_Npc1::
-	bwscript 200, 3525
+	trainerbattle_single TRAINER_B2_CAIRN_525, Unova2_TwistMountain_Z200_EventScript_Npc1_Intro, Unova2_TwistMountain_Z200_EventScript_Npc1_Defeat
+	msgbox Unova2_TwistMountain_Z200_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z200_EventScript_Npc1_Intro:
+	.string "Let's see you take a powerful attack\nfrom veteran Workers like us!$"
+
+Unova2_TwistMountain_Z200_EventScript_Npc1_Defeat:
+	.string "We've trained by doing physical work.\nSo even when we lose, we're powerful!$"
+
+Unova2_TwistMountain_Z200_EventScript_Npc1_Post:
+	.string "This Worker is happy to have a job that\nlets him be with his favorite Pokémon!$"
 
 Unova2_TwistMountain_Z200_EventScript_Npc2::
-	bwscript 200, 3533
+	trainerbattle_single TRAINER_B2_JULIA_533, Unova2_TwistMountain_Z200_EventScript_Npc2_Intro, Unova2_TwistMountain_Z200_EventScript_Npc2_Defeat
+	msgbox Unova2_TwistMountain_Z200_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_TwistMountain_Z200_EventScript_Npc2_Intro:
+	.string "Twist Mountain's number one tactician!\nThat's me!$"
+
+Unova2_TwistMountain_Z200_EventScript_Npc2_Defeat:
+	.string "Maybe I shouldn't have been satisfied\nwith just being number one in Twist\lMountain...?$"
+
+Unova2_TwistMountain_Z200_EventScript_Npc2_Post:
+	.string "Thank you...\nWith our battle, my eyes have\lbeen opened.\pBeing number one of Twist Mountain\nis only a stepping-stone on my journey!$"
+
 Unova2_TwistMountain_Z200_EventScript_Npc3::
-	bwscript 200, 3526
+	trainerbattle_single TRAINER_B2_GUS_526, Unova2_TwistMountain_Z200_EventScript_Npc3_Intro, Unova2_TwistMountain_Z200_EventScript_Npc3_Defeat
+	msgbox Unova2_TwistMountain_Z200_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z200_EventScript_Npc3_Intro:
+	.string "Twist Mountain changes in every\nseason, and this old man changes in\levery battle!$"
+
+Unova2_TwistMountain_Z200_EventScript_Npc3_Defeat:
+	.string "Go easy on...\na grown-up?!$"
+
+Unova2_TwistMountain_Z200_EventScript_Npc3_Post:
+	.string "This old man likes winter.\pSnow on Twist Mountain...\nhas an indescribable beauty.$"
 
 Unova2_TwistMountain_Z200_EventScript_Sign0::
 	bwscript 200, 0

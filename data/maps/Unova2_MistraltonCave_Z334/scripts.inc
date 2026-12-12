@@ -15,12 +15,32 @@ Unova2_MistraltonCave_Z334_EventScript_Npc2::
 	end
 
 Unova2_MistraltonCave_Z334_EventScript_Npc3::
-	bwscript 334, 3682
+	trainerbattle_single TRAINER_B2_GEOFF_682, Unova2_MistraltonCave_Z334_EventScript_Npc3_Intro, Unova2_MistraltonCave_Z334_EventScript_Npc3_Defeat
+	msgbox Unova2_MistraltonCave_Z334_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_MistraltonCave_Z334_EventScript_Npc3_Intro:
+	.string "If there is a steep cave in the east,\nI go there and train my Pokémon, and\lif there is a strong Trainer in the west,\lI go there and challenge that Trainer!$"
+
+Unova2_MistraltonCave_Z334_EventScript_Npc3_Defeat:
+	.string "My Pokémon clearly lack\nproper training!!$"
+
+Unova2_MistraltonCave_Z334_EventScript_Npc3_Post:
+	.string "Pokémon training Pokémon...\pIf they live in rugged wilderness,\nthat can happen naturally.$"
+
 Unova2_MistraltonCave_Z334_EventScript_Npc4::
-	bwscript 334, 3683
+	trainerbattle_single TRAINER_B2_BELLE_683, Unova2_MistraltonCave_Z334_EventScript_Npc4_Intro, Unova2_MistraltonCave_Z334_EventScript_Npc4_Defeat
+	msgbox Unova2_MistraltonCave_Z334_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MistraltonCave_Z334_EventScript_Npc4_Intro:
+	.string "Wait a sec!\pLet me grip my Poké Ball a little\nbit tighter.\p...Yeah, like that! Now I'm good!$"
+
+Unova2_MistraltonCave_Z334_EventScript_Npc4_Defeat:
+	.string "Squeeze!$"
+
+Unova2_MistraltonCave_Z334_EventScript_Npc4_Post:
+	.string "If you hold your Poké Ball tight when\nyou're feeling unsure, your Pokémon\lwill cheer you on! That's why I'm OK!$"
 
 Unova2_MistraltonCave_Z334_EventScript_Npc5::
 	finditem ITEM_HYPER_POTION, 1

@@ -23,24 +23,77 @@ Unova2_Route8_EventScript_Npc4::
 	end
 
 Unova2_Route8_EventScript_Npc5::
-	bwscript 345, 3571
+	trainerbattle_single TRAINER_B2_ASTOR_571, Unova2_Route8_EventScript_Npc5_Intro, Unova2_Route8_EventScript_Npc5_Defeat
+	msgbox Unova2_Route8_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route8_EventScript_Npc5_Intro:
+	.string "My Pokémon are gonna steam you out!$"
+
+Unova2_Route8_EventScript_Npc5_Defeat:
+	.string "We haven't lost in terms of dampness...\nI'm gonna keep believing that!$"
+
+Unova2_Route8_EventScript_Npc5_Post:
+	.string "It sure is great to be all sodden.\pWho was the one who got to decide that\nbright, airy places are best?$"
 
 Unova2_Route8_EventScript_Npc6::
-	bwscript 345, 3572
+	trainerbattle_single TRAINER_B2_MAI_572, Unova2_Route8_EventScript_Npc6_Intro, Unova2_Route8_EventScript_Npc6_Defeat
+	msgbox Unova2_Route8_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route8_EventScript_Npc6_Intro:
+	.string "Is that a Pokédex?!\pI'd love it if you would show me\nlots of different kinds of Pokémon!$"
+
+Unova2_Route8_EventScript_Npc6_Defeat:
+	.string "...!\nI've never seen a Pokémon like that.$"
+
+Unova2_Route8_EventScript_Npc6_Post:
+	.string "Hmm... I wonder if I would meet some new\nPokémon if I went to the swamp?$"
 
 Unova2_Route8_EventScript_Npc7::
-	bwscript 345, 3574
+	trainerbattle_double TRAINER_B2_TYRA_574, Unova2_Route8_EventScript_Npc7_Intro, Unova2_Route8_EventScript_Npc7_Defeat, Unova2_Route8_EventScript_Npc7_NotEnough
+	msgbox Unova2_Route8_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route8_EventScript_Npc7_Intro:
+	.string "If you turn a parasol around, it's like a\nflower blossoming in the rain!$"
+
+Unova2_Route8_EventScript_Npc7_Defeat:
+	.string "Whee! I'll spin around my parasol and\nsend some water droplets flying your\lway!$"
+
+Unova2_Route8_EventScript_Npc7_Post:
+	.string "On rainy days, use a parasol,\nwear a coat, or get wet.\lDo as you like!$"
+
+Unova2_Route8_EventScript_Npc7_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route8_EventScript_Npc8::
-	bwscript 345, 3575
+	trainerbattle_single TRAINER_B2_RYDER_575, Unova2_Route8_EventScript_Npc8_Intro, Unova2_Route8_EventScript_Npc8_Defeat
+	msgbox Unova2_Route8_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route8_EventScript_Npc8_Intro:
+	.string "Real Fishermen are impatient!\nSo we must battle immediately!$"
+
+Unova2_Route8_EventScript_Npc8_Defeat:
+	.string "I lost!\nIt's the end!!$"
+
+Unova2_Route8_EventScript_Npc8_Post:
+	.string "How do I know that real Fishermen\nare so impatient?\pBecause we change places frantically\nif we cannot catch Pokémon!$"
+
 Unova2_Route8_EventScript_Npc9::
-	bwscript 345, 3573
+	trainerbattle_single TRAINER_B2_INGRID_573, Unova2_Route8_EventScript_Npc9_Intro, Unova2_Route8_EventScript_Npc9_Defeat
+	msgbox Unova2_Route8_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route8_EventScript_Npc9_Intro:
+	.string "The splish-splosh sounds! Those were\nyour footsteps, weren't they?\lSo cute!$"
+
+Unova2_Route8_EventScript_Npc9_Defeat:
+	.string "You are so strong--too strong to be\ncute!$"
+
+Unova2_Route8_EventScript_Npc9_Post:
+	.string "According to footstep\nfortune-telling...\pThose whose footsteps make a splish\nand a splosh are Trainers that Pokémon\llike.$"
 
 Unova2_Route8_EventScript_Sign0::
 	bwscript 345, 1

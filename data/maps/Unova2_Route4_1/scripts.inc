@@ -8,8 +8,18 @@ Unova2_Route4_1_OnTransition:
 	end
 
 Unova2_Route4_1_EventScript_Npc11::
-	bwscript 326, 3296
+	trainerbattle_single TRAINER_B2_IRENE_296, Unova2_Route4_1_EventScript_Npc11_Intro, Unova2_Route4_1_EventScript_Npc11_Defeat
+	msgbox Unova2_Route4_1_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_1_EventScript_Npc11_Intro:
+	.string "Having lots of battles is the best\nway to train a Pokémon quickly!$"
+
+Unova2_Route4_1_EventScript_Npc11_Defeat:
+	.string "Your training method is great!\nI'm going to copy it!$"
+
+Unova2_Route4_1_EventScript_Npc11_Post:
+	.string "I want to battle you each time\nyou come here! Got it?$"
 
 Unova2_Route4_1_EventScript_Npc12::
 	bwscript 326, 4

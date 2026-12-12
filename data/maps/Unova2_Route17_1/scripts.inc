@@ -3,24 +3,74 @@ Unova2_Route17_1_MapScripts::
 	.byte 0
 
 Unova2_Route17_1_EventScript_Npc0::
-	bwscript 423, 3414
+	trainerbattle_single TRAINER_B2_BUCKY_414, Unova2_Route17_1_EventScript_Npc0_Intro, Unova2_Route17_1_EventScript_Npc0_Defeat
+	msgbox Unova2_Route17_1_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route17_1_EventScript_Npc0_Intro:
+	.string "If I just dangle this fishing line here,\nit looks like I'm doing something,\lright?\pTruth is, I'm not doing a single thing!$"
+
+Unova2_Route17_1_EventScript_Npc0_Defeat:
+	.string "I got caught up in it...\nCaught by my own bait...$"
+
+Unova2_Route17_1_EventScript_Npc0_Post:
+	.string "In fishing, you'll have good days and\nyou'll have bad days.\pBut hey, losing is the mother of\nall invention!$"
 
 Unova2_Route17_1_EventScript_Npc2::
-	bwscript 423, 3417
+	trainerbattle_single TRAINER_B2_RUTH_417, Unova2_Route17_1_EventScript_Npc2_Intro, Unova2_Route17_1_EventScript_Npc2_Defeat
+	msgbox Unova2_Route17_1_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route17_1_EventScript_Npc2_Intro:
+	.string "I learned all the good points of my\nClamperl and Shellder by swimming\lwith Pokémon!$"
+
+Unova2_Route17_1_EventScript_Npc2_Defeat:
+	.string "What a fresh Trainer!\nReally fresh, fresh!$"
+
+Unova2_Route17_1_EventScript_Npc2_Post:
+	.string "I'm a girl with everything...\pWell, everything but a place to\nput my Poké Balls!$"
 
 Unova2_Route17_1_EventScript_Npc3::
-	bwscript 423, 3415
+	trainerbattle_single TRAINER_B2_WRIGHT_415, Unova2_Route17_1_EventScript_Npc3_Intro, Unova2_Route17_1_EventScript_Npc3_Defeat
+	msgbox Unova2_Route17_1_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route17_1_EventScript_Npc3_Intro:
+	.string "I am good at backstroke,\nfreestyle, butterfly...\lAnd, of course, Pokémon battles!$"
+
+Unova2_Route17_1_EventScript_Npc3_Defeat:
+	.string "Did I just lose a Pokémon battle,\neven though I'm so good at them??$"
+
+Unova2_Route17_1_EventScript_Npc3_Post:
+	.string "Shall I practice my swimming?\nOr shall I train my Pokémon?\pHmmmm, it's hard to decide,\nso I will swim with my Pokémon!$"
 
 Unova2_Route17_1_EventScript_Npc4::
-	bwscript 423, 3416
+	trainerbattle_single TRAINER_B2_JEFFERY_416, Unova2_Route17_1_EventScript_Npc4_Intro, Unova2_Route17_1_EventScript_Npc4_Defeat
+	msgbox Unova2_Route17_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route17_1_EventScript_Npc4_Intro:
+	.string "Grrrmmm... All I do lately is grumble...$"
+
+Unova2_Route17_1_EventScript_Npc4_Defeat:
+	.string "Mrrr... Mmmrrr...\nShould I try to mumble “I lost“?$"
+
+Unova2_Route17_1_EventScript_Npc4_Post:
+	.string "I wonder what is left after all my\ngrumbling and mumbling?$"
+
 Unova2_Route17_1_EventScript_Npc5::
-	bwscript 423, 3418
+	trainerbattle_single TRAINER_B2_DARA_418, Unova2_Route17_1_EventScript_Npc5_Intro, Unova2_Route17_1_EventScript_Npc5_Defeat
+	msgbox Unova2_Route17_1_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route17_1_EventScript_Npc5_Intro:
+	.string "I was taking a little break, but hey,\nI always have time for Pokémon battles!\lLet's enjoy it as much as possible!$"
+
+Unova2_Route17_1_EventScript_Npc5_Defeat:
+	.string "Wooosh!\nSsshhhh!!$"
+
+Unova2_Route17_1_EventScript_Npc5_Post:
+	.string "I'll tell you why I was taking a break.\pI have trouble with my bikini.\nIt could be washed away...$"
 
 Unova2_Route17_1_EventScript_Npc7::
 	finditem ITEM_DIVE_BALL, 1

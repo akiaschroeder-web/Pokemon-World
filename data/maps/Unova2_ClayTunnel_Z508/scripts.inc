@@ -3,20 +3,84 @@ Unova2_ClayTunnel_Z508_MapScripts::
 	.byte 0
 
 Unova2_ClayTunnel_Z508_EventScript_Npc0::
-	bwscript 508, 3508
+	trainerbattle_single TRAINER_B2_MAXWELL_508, Unova2_ClayTunnel_Z508_EventScript_Npc0_Intro, Unova2_ClayTunnel_Z508_EventScript_Npc0_Defeat, Unova2_ClayTunnel_Z508_EventScript_Npc0_Prize
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ClayTunnel_Z508_EventScript_Npc0_Prize:
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc0_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_ClayTunnel_Z508_EventScript_Npc0_Intro:
+	.string "We step now into a new world...\nWhat kind of dangers await?\pWill you be able to make it through?$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc0_Defeat:
+	.string "Well, shoot!\nKeep going then!$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc0_Post:
+	.string "Well, shoot!\nKeep going then!$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc0_PrizeOffer:
+	.string "You, who have the strength to move on...\nTake these with you.$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc0_After:
+	.string "I wonder if order is being preserved\nbetween Pokémon and humans.$"
 
 Unova2_ClayTunnel_Z508_EventScript_Npc1::
-	bwscript 508, 3506
+	trainerbattle_single TRAINER_B2_LEO_506, Unova2_ClayTunnel_Z508_EventScript_Npc1_Intro, Unova2_ClayTunnel_Z508_EventScript_Npc1_Defeat
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ClayTunnel_Z508_EventScript_Npc1_Intro:
+	.string "You may not find treasure by digging,\nbut you've still made a new road in the\lend.\pAugh, you caught me saying something\nmushy! Battle will hide my shame!$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc1_Defeat:
+	.string "Phew...\nThat was enough for me to overlook it.$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc1_Post:
+	.string "I've been thinking... If we dig too much,\nwill the whole Unova region collapse?$"
 
 Unova2_ClayTunnel_Z508_EventScript_Npc2::
-	bwscript 508, 3507
+	trainerbattle_single TRAINER_B2_BRAND_507, Unova2_ClayTunnel_Z508_EventScript_Npc2_Intro, Unova2_ClayTunnel_Z508_EventScript_Npc2_Defeat
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ClayTunnel_Z508_EventScript_Npc2_Intro:
+	.string "Keep on digging! We'll keep digging\nuntil we reach the underworld!\pHey, you! If I beat you in battle,\nyou've got to help with the digging!$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc2_Defeat:
+	.string "Urk!\nYou don't pull your punches!$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc2_Post:
+	.string "If we keep expanding down here, Clay\nwill literally be an underground boss!$"
+
 Unova2_ClayTunnel_Z508_EventScript_Npc3::
-	bwscript 508, 3509
+	trainerbattle_single TRAINER_B2_KATIE_509, Unova2_ClayTunnel_Z508_EventScript_Npc3_Intro, Unova2_ClayTunnel_Z508_EventScript_Npc3_Defeat, Unova2_ClayTunnel_Z508_EventScript_Npc3_Prize
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ClayTunnel_Z508_EventScript_Npc3_Prize:
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc3_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_ClayTunnel_Z508_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_ClayTunnel_Z508_EventScript_Npc3_Intro:
+	.string "You will keep moving forward to\nwherever your curiosity leads, won't\lyou?$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc3_Defeat:
+	.string "You've got an inexhaustible supply of\ncuriosity, haven't you!$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc3_Post:
+	.string "You've got an inexhaustible supply of\ncuriosity, haven't you!$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc3_PrizeOffer:
+	.string "To curiosity without end!\nHere's your reward. Wonderful.$"
+
+Unova2_ClayTunnel_Z508_EventScript_Npc3_After:
+	.string "Surprise! Excitement! Awe!\pCan you even imagine what must be\nwaiting for you up ahead?$"
 
 Unova2_ClayTunnel_Z508_EventScript_Npc4::
 	bwscript 508, 10000

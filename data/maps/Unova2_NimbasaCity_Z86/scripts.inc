@@ -8,36 +8,194 @@ Unova2_NimbasaCity_Z86_OnTransition:
 	end
 
 Unova2_NimbasaCity_Z86_EventScript_Npc0::
-	bwscript 86, 3051
+	trainerbattle_single TRAINER_B2_ELENA_51, Unova2_NimbasaCity_Z86_EventScript_Npc0_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc0_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc0_Prize
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc0_Prize:
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc0_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ZINC
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc0_Intro:
+	.string "I am a lady. I will challenge others\nto battle elegantly!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc0_Defeat:
+	.string "You should...\nGo easy on me!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc0_Post:
+	.string "You should...\nGo easy on me!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc0_PrizeOffer:
+	.string "I even give gifts in an elegant fashion!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc0_After:
+	.string "B-b-b-because I am a lady...\nwaaaah...\lI will admit my defeat gracefully...$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc1::
-	bwscript 86, 3052
+	trainerbattle_single TRAINER_B2_ASPEN_52, Unova2_NimbasaCity_Z86_EventScript_Npc1_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc1_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc1_Prize
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc1_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc1_Prize:
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc1_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ZINC
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc1_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc1_Intro:
+	.string "The world championships are coming\nsoon! I will practice volleys by using\lyou as a wall!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc1_Defeat:
+	.string "Oh, whew! Must...catch...my breath.\nThat was some good training...$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc1_Post:
+	.string "Oh, whew! Must...catch...my breath.\nThat was some good training...$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc1_PrizeOffer:
+	.string "Huh huh huh...\nLemme...catch...my breath...$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc1_After:
+	.string "You and I have just met. Let's start\nthe game from the beginning!$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc2::
-	bwscript 86, 3048
+	trainerbattle_single TRAINER_B2_MARI_48, Unova2_NimbasaCity_Z86_EventScript_Npc2_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc2_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc2_Prize
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc2_Prize:
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ZINC
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc2_Intro:
+	.string "I will show you a powerful serve! Watch\nthis burn in at 120 miles per hour!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc2_Defeat:
+	.string "Your attack just now...\nMore powerful!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc2_Post:
+	.string "Your attack just now...\nMore powerful!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc2_PrizeOffer:
+	.string "How about a powerful present?$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc2_After:
+	.string "Pokémon are sending over\nsome powerful serves so I can practice.$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc3::
-	bwscript 86, 3076
+	trainerbattle_double TRAINER_B2_JOE_ROSS_76, Unova2_NimbasaCity_Z86_EventScript_Npc3_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc3_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc3_NotEnough
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc3_Intro:
+	.string "Whoosh! Whoosh!\nI can fight like that!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc3_Defeat:
+	.string "Joe: Fffffft...\nFffffft, fffffft... The ball needs air.\pRoss: Faaaault!\nI missed a serve!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc3_Post:
+	.string "They can keep moving\nfor such a long time.\pSmashers are really great!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc3_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc4::
-	bwscript 86, 3086
+	trainerbattle_double TRAINER_B2_AI_CIEL_86, Unova2_NimbasaCity_Z86_EventScript_Npc4_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc4_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc4_NotEnough
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc4_Intro:
+	.string "I love to watch professionals play!\nYaaaay! I won't lose, either!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc4_Defeat:
+	.string "Ai: What?\nDid we lose...?\pCiel: Ouch... I knew watching a game and\nplaying it are different!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc4_Post:
+	.string "Watching a professional game\nmakes me strangely confident!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc4_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc5::
-	bwscript 86, 3097
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z86_EventScript_Npc5_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc5_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc5_Prize
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc5_Prize:
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc5_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc5_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc5_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc5_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc5_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc6::
-	bwscript 86, 3097
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z86_EventScript_Npc6_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc6_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc6_Prize
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_NimbasaCity_Z86_EventScript_Npc7::
-	bwscript 86, 3097
+Unova2_NimbasaCity_Z86_EventScript_Npc6_Prize:
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc6_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc6_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc6_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc6_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc6_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc6_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc7::
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z86_EventScript_Npc7_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc7_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc7_Prize
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc7_Prize:
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc7_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc7_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc7_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc7_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc7_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc8::
 	bwscript 86, 2
@@ -56,12 +214,38 @@ Unova2_NimbasaCity_Z86_EventScript_Npc11::
 	end
 
 Unova2_NimbasaCity_Z86_EventScript_Npc12::
-	bwscript 86, 5076
+	trainerbattle_double TRAINER_B2_JOE_ROSS_76, Unova2_NimbasaCity_Z86_EventScript_Npc12_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc12_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc12_NotEnough
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_NimbasaCity_Z86_EventScript_Npc12_Intro:
+	.string "Whoosh! Whoosh!\nI can fight like that!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc12_Defeat:
+	.string "Joe: Fffffft...\nFffffft, fffffft... The ball needs air.\pRoss: Faaaault!\nI missed a serve!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc12_Post:
+	.string "They can keep moving\nfor such a long time.\pSmashers are really great!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc12_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_NimbasaCity_Z86_EventScript_Npc13::
-	bwscript 86, 5086
+	trainerbattle_double TRAINER_B2_AI_CIEL_86, Unova2_NimbasaCity_Z86_EventScript_Npc13_Intro, Unova2_NimbasaCity_Z86_EventScript_Npc13_Defeat, Unova2_NimbasaCity_Z86_EventScript_Npc13_NotEnough
+	msgbox Unova2_NimbasaCity_Z86_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z86_EventScript_Npc13_Intro:
+	.string "I love to watch professionals play!\nYaaaay! I won't lose, either!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc13_Defeat:
+	.string "Ai: What?\nDid we lose...?\pCiel: Ouch... I knew watching a game and\nplaying it are different!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc13_Post:
+	.string "Watching a professional game\nmakes me strangely confident!$"
+
+Unova2_NimbasaCity_Z86_EventScript_Npc13_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z86_EventScript_Npc14::
 	bwscript 86, 6

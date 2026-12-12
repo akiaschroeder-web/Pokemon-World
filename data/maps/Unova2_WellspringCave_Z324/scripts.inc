@@ -11,12 +11,32 @@ Unova2_WellspringCave_Z324_EventScript_Npc1::
 	end
 
 Unova2_WellspringCave_Z324_EventScript_Npc2::
-	bwscript 324, 3674
+	trainerbattle_single TRAINER_B2_ZAIEM_674, Unova2_WellspringCave_Z324_EventScript_Npc2_Intro, Unova2_WellspringCave_Z324_EventScript_Npc2_Defeat
+	msgbox Unova2_WellspringCave_Z324_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_WellspringCave_Z324_EventScript_Npc2_Intro:
+	.string "We feel filled with power when we're\nsurrounded by our beloved stone!$"
+
+Unova2_WellspringCave_Z324_EventScript_Npc2_Defeat:
+	.string "Oh stones!\nThis can't be stooone!$"
+
+Unova2_WellspringCave_Z324_EventScript_Npc2_Post:
+	.string "I'm not the only one who gets excited\nby all this stone--my Pokémon do, too!$"
+
 Unova2_WellspringCave_Z324_EventScript_Npc3::
-	bwscript 324, 3675
+	trainerbattle_single TRAINER_B2_MAGGIE_675, Unova2_WellspringCave_Z324_EventScript_Npc3_Intro, Unova2_WellspringCave_Z324_EventScript_Npc3_Defeat
+	msgbox Unova2_WellspringCave_Z324_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_WellspringCave_Z324_EventScript_Npc3_Intro:
+	.string "Oh! Trainer!\nDo you want to learn a bitter lesson?$"
+
+Unova2_WellspringCave_Z324_EventScript_Npc3_Defeat:
+	.string "Training complete!\nI think I may've improved a bit.$"
+
+Unova2_WellspringCave_Z324_EventScript_Npc3_Post:
+	.string "No need to rush!\pI'm just a normal person, so there's no\nway I can become the best all at once!$"
 
 Unova2_WellspringCave_Z324_EventScript_Sign0::
 	bwscript 324, 0

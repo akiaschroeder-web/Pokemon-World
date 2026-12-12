@@ -20,8 +20,18 @@ Unova2_Route2_2_EventScript_Npc8::
 	end
 
 Unova2_Route2_2_EventScript_Npc11::
-	bwscript 319, 3403
+	trainerbattle_single TRAINER_B2_ORIANA_403, Unova2_Route2_2_EventScript_Npc11_Intro, Unova2_Route2_2_EventScript_Npc11_Defeat
+	msgbox Unova2_Route2_2_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route2_2_EventScript_Npc11_Intro:
+	.string "Two years ago I parted ways with\nmy Pokémon...\pYet in my heart, I've never stopped\nbeing a Pokémon Trainer!$"
+
+Unova2_Route2_2_EventScript_Npc11_Defeat:
+	.string "This is the type of defeat that only a\nPokémon Trainer can experience!$"
+
+Unova2_Route2_2_EventScript_Npc11_Post:
+	.string "Those lives that come into our world\nas Pokémon...\pFor me, being unsure if they really\nwanted to live with humans, I parted\lways with my Pokémon.\pBut as it turns out, the time we spent\ntogether seems to be the best of all.$"
 
 Unova2_Route2_2_EventScript_Npc14::
 	finditem ITEM_CALCIUM, 1

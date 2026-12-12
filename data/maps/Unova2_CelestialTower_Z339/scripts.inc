@@ -24,12 +24,32 @@ Unova2_CelestialTower_Z339_EventScript_Npc3::
 	end
 
 Unova2_CelestialTower_Z339_EventScript_Npc4::
-	bwscript 339, 3554
+	trainerbattle_single TRAINER_B2_JOYCE_554, Unova2_CelestialTower_Z339_EventScript_Npc4_Intro, Unova2_CelestialTower_Z339_EventScript_Npc4_Defeat
+	msgbox Unova2_CelestialTower_Z339_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_CelestialTower_Z339_EventScript_Npc4_Intro:
+	.string "Indescribable energy\nis flowing to me!$"
+
+Unova2_CelestialTower_Z339_EventScript_Npc4_Defeat:
+	.string "The energy is escaping...\nAww...$"
+
+Unova2_CelestialTower_Z339_EventScript_Npc4_Post:
+	.string "The thoughts and wishes of the Pokémon\nthat rest here also provide energy!$"
+
 Unova2_CelestialTower_Z339_EventScript_Npc5::
-	bwscript 339, 3549
+	trainerbattle_single TRAINER_B2_JUDE_549, Unova2_CelestialTower_Z339_EventScript_Npc5_Intro, Unova2_CelestialTower_Z339_EventScript_Npc5_Defeat
+	msgbox Unova2_CelestialTower_Z339_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CelestialTower_Z339_EventScript_Npc5_Intro:
+	.string "When Pokémon Trainers meet,\nwhat we do is, of course,\lengage in a Pokémon battle, don't we?$"
+
+Unova2_CelestialTower_Z339_EventScript_Npc5_Defeat:
+	.string "Oh no...\nI'm pathetic...$"
+
+Unova2_CelestialTower_Z339_EventScript_Npc5_Post:
+	.string "Perhaps I meet people here because of\nguidance from my Pokémon.$"
 
 Unova2_CelestialTower_Z339_EventScript_Sign0::
 	bwscript 339, 0

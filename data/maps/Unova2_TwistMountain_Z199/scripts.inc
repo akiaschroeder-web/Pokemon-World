@@ -28,20 +28,77 @@ Unova2_TwistMountain_Z199_EventScript_Npc4::
 	end
 
 Unova2_TwistMountain_Z199_EventScript_Npc5::
-	bwscript 199, 3492
+	trainerbattle_single TRAINER_B2_CLIFF_492, Unova2_TwistMountain_Z199_EventScript_Npc5_Intro, Unova2_TwistMountain_Z199_EventScript_Npc5_Defeat
+	msgbox Unova2_TwistMountain_Z199_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z199_EventScript_Npc5_Intro:
+	.string "I've found a strong-looking Trainer\nduring my patrol!\lGo, Sigilyph!$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc5_Defeat:
+	.string "It is just as I had thought!\nA monstrously strong Trainer!$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc5_Post:
+	.string "You see my Sigilyph?\pIt always seems to want to take the\nsame exact route, but why is that?$"
 
 Unova2_TwistMountain_Z199_EventScript_Npc6::
-	bwscript 199, 3534
+	trainerbattle_double TRAINER_B2_CARTER_534, Unova2_TwistMountain_Z199_EventScript_Npc6_Intro, Unova2_TwistMountain_Z199_EventScript_Npc6_Defeat, Unova2_TwistMountain_Z199_EventScript_Npc6_NotEnough
+	msgbox Unova2_TwistMountain_Z199_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z199_EventScript_Npc6_Intro:
+	.string "OK! I will show you the results\nof my daily workouts!$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc6_Defeat:
+	.string "The result of my daily workout...\ndidn't really show up.$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc6_Post:
+	.string "I'm going to train my Pokémon properly\nand make sure they grow balanced.\pBwahaha! It's the challenges that make\nlife worth living, whatever your age!$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc6_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_TwistMountain_Z199_EventScript_Npc7::
-	bwscript 199, 3531
+	trainerbattle_single TRAINER_B2_WADE_531, Unova2_TwistMountain_Z199_EventScript_Npc7_Intro, Unova2_TwistMountain_Z199_EventScript_Npc7_Defeat
+	msgbox Unova2_TwistMountain_Z199_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_TwistMountain_Z199_EventScript_Npc7_Intro:
+	.string "Why do I dig?\nWhy do you fight?$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc7_Defeat:
+	.string "Your past experience...\nIs that the source of your strength?$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc7_Post:
+	.string "The more you fight,\nthe stronger you'll be.\pThe more you dig,\nthe bigger the hole will be...\pIf you have a purpose,\nthere's no wasted effort!$"
+
 Unova2_TwistMountain_Z199_EventScript_Npc8::
-	bwscript 199, 3725
+	trainerbattle_single TRAINER_B2_CAROL_725, Unova2_TwistMountain_Z199_EventScript_Npc8_Intro, Unova2_TwistMountain_Z199_EventScript_Npc8_Defeat, Unova2_TwistMountain_Z199_EventScript_Npc8_Heal
+Unova2_TwistMountain_Z199_EventScript_Npc8_Heal:
+	msgbox Unova2_TwistMountain_Z199_EventScript_Npc8_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_TwistMountain_Z199_EventScript_Npc8_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z199_EventScript_Npc8_Intro:
+	.string "I fight for my love of Pokémon!$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc8_Defeat:
+	.string "Your love of Pokémon really came\nthrough...$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc8_Post:
+	.string "Your love of Pokémon really came\nthrough...$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc8_HealOffer:
+	.string "That's your love of Pokémon!\nHere's my love of Pokémon!$"
+
+Unova2_TwistMountain_Z199_EventScript_Npc8_Healed:
+	.string "My love of Pokémon will always make\nthem feel better.$"
 
 Unova2_TwistMountain_Z199_EventScript_Npc9::
 	bwscript 199, 3

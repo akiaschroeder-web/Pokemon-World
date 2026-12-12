@@ -19,20 +19,60 @@ Unova2_RelicPassage_Z504_EventScript_Npc3::
 	end
 
 Unova2_RelicPassage_Z504_EventScript_Npc4::
-	bwscript 504, 3565
+	trainerbattle_single TRAINER_B2_ANNIE_565, Unova2_RelicPassage_Z504_EventScript_Npc4_Intro, Unova2_RelicPassage_Z504_EventScript_Npc4_Defeat
+	msgbox Unova2_RelicPassage_Z504_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc4_Intro:
+	.string "Hello, lo, lo!$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc4_Defeat:
+	.string "I, I, I...\nLost, lost, lost!$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc4_Post:
+	.string "Echo, oh, oh!\p...\pYour voice really echoes in a path like\nthis one, huh?$"
 
 Unova2_RelicPassage_Z504_EventScript_Npc5::
-	bwscript 504, 3570
+	trainerbattle_single TRAINER_B2_ENA_570, Unova2_RelicPassage_Z504_EventScript_Npc5_Intro, Unova2_RelicPassage_Z504_EventScript_Npc5_Defeat
+	msgbox Unova2_RelicPassage_Z504_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc5_Intro:
+	.string "It's coming... It's coming!\nThe ancient spiritual power!$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc5_Defeat:
+	.string "The ancient power!\nThe sacred power!$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc5_Post:
+	.string "I feel an extraordinary power\nemanating from up ahead!\pYes! It is a power that burns as warm\nand bright as the sun!$"
 
 Unova2_RelicPassage_Z504_EventScript_Npc6::
-	bwscript 504, 3569
+	trainerbattle_single TRAINER_B2_TULLY_569, Unova2_RelicPassage_Z504_EventScript_Npc6_Intro, Unova2_RelicPassage_Z504_EventScript_Npc6_Defeat
+	msgbox Unova2_RelicPassage_Z504_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_RelicPassage_Z504_EventScript_Npc6_Intro:
+	.string "I'll borrow this ruin's power to...power\nup my own psychic...powers!$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc6_Defeat:
+	.string "So I couldn't just expect that to make\nmy Pokémon more powerful, too...$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc6_Post:
+	.string "The one thing you CAN borrow to get\nstronger is a Rental Pokémon!\pOops. Did I just say something I\nshouldn't have?$"
+
 Unova2_RelicPassage_Z504_EventScript_Npc7::
-	bwscript 504, 3561
+	trainerbattle_single TRAINER_B2_TOBIAS_561, Unova2_RelicPassage_Z504_EventScript_Npc7_Intro, Unova2_RelicPassage_Z504_EventScript_Npc7_Defeat
+	msgbox Unova2_RelicPassage_Z504_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc7_Intro:
+	.string "A lake that spreads beneath the\nearth... And the Hiker who waits beside\lit!$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc7_Defeat:
+	.string "You have seized victory with ease,\nyoung Trainer...$"
+
+Unova2_RelicPassage_Z504_EventScript_Npc7_Post:
+	.string "This lake was formed by the water from\nunderground rivers...\pSuch a clear, flawless blue...$"
 
 Unova2_RelicPassage_Z504_EventScript_Npc8::
 	bwscript 504, 10000

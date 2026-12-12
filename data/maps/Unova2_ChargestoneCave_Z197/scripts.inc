@@ -15,20 +15,60 @@ Unova2_ChargestoneCave_Z197_EventScript_Npc2::
 	end
 
 Unova2_ChargestoneCave_Z197_EventScript_Npc3::
-	bwscript 197, 3540
+	trainerbattle_single TRAINER_B2_JEREMY_540, Unova2_ChargestoneCave_Z197_EventScript_Npc3_Intro, Unova2_ChargestoneCave_Z197_EventScript_Npc3_Defeat
+	msgbox Unova2_ChargestoneCave_Z197_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc3_Intro:
+	.string "It is the way of greeting high in the\nmountains and down in the caves.\pThat's right! We each get out our\nPokémon, and then we begin!$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc3_Defeat:
+	.string "Farewell...\nFarewell, my victory...$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc3_Post:
+	.string "Long ago, Pokémon and people\nlived separately.\pAnd now we live all together like this...\pI don't know if it is a good thing or\nnot, but it will surely lead to many\lchanges.$"
 
 Unova2_ChargestoneCave_Z197_EventScript_Npc4::
-	bwscript 197, 3545
+	trainerbattle_single TRAINER_B2_VICKI_545, Unova2_ChargestoneCave_Z197_EventScript_Npc4_Intro, Unova2_ChargestoneCave_Z197_EventScript_Npc4_Defeat
+	msgbox Unova2_ChargestoneCave_Z197_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc4_Intro:
+	.string "My three beloved Pokémon will make\ntheir debut in a perfect, weaving\ltriangle.$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc4_Defeat:
+	.string "You were the one who had the stronger\ncombined power as a team?!$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc4_Post:
+	.string "With Rotation Battles, do you think\nthat maybe you need some Pokémon that\lcan take attacks, not just deal them\lout?$"
 
 Unova2_ChargestoneCave_Z197_EventScript_Npc5::
-	bwscript 197, 3538
+	trainerbattle_single TRAINER_B2_BEVERLY_538, Unova2_ChargestoneCave_Z197_EventScript_Npc5_Intro, Unova2_ChargestoneCave_Z197_EventScript_Npc5_Defeat
+	msgbox Unova2_ChargestoneCave_Z197_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ChargestoneCave_Z197_EventScript_Npc5_Intro:
+	.string "Here I go!$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc5_Defeat:
+	.string "Your style is electrifying!$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc5_Post:
+	.string "You know what? At first I would\npractice real quiet so I wouldn't be a\lbother to the Pokémon living here...\pBut then guess what happened! Lately\nthe Pokémon come and listen to me play!$"
+
 Unova2_ChargestoneCave_Z197_EventScript_Npc6::
-	bwscript 197, 3547
+	trainerbattle_single TRAINER_B2_SHAYE_547, Unova2_ChargestoneCave_Z197_EventScript_Npc6_Intro, Unova2_ChargestoneCave_Z197_EventScript_Npc6_Defeat
+	msgbox Unova2_ChargestoneCave_Z197_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc6_Intro:
+	.string "I researched on the PC the best way\nto battle, and now I'm sure to win!$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc6_Defeat:
+	.string "Seriously?$"
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc6_Post:
+	.string "What I found on the PC was just\nsomeone else's idea and not an answer\lthat I had come up with myself...$"
 
 Unova2_ChargestoneCave_Z197_EventScript_Sign1::
 	bwscript 197, 0

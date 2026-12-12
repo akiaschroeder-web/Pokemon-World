@@ -3,16 +3,46 @@ Unova2_Route14_1_MapScripts::
 	.byte 0
 
 Unova2_Route14_1_EventScript_Npc0::
-	bwscript 374, 3282
+	trainerbattle_single TRAINER_B2_GLINDA_282, Unova2_Route14_1_EventScript_Npc0_Intro, Unova2_Route14_1_EventScript_Npc0_Defeat
+	msgbox Unova2_Route14_1_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route14_1_EventScript_Npc0_Intro:
+	.string "Number! Four! Teen!$"
+
+Unova2_Route14_1_EventScript_Npc0_Defeat:
+	.string "OK!\nThank you very much!$"
+
+Unova2_Route14_1_EventScript_Npc0_Post:
+	.string "Whether they win or lose, Pokémon can\nbecome just a little bit stronger after\leach and every battle.$"
 
 Unova2_Route14_1_EventScript_Npc3::
-	bwscript 374, 3277
+	trainerbattle_single TRAINER_B2_SHELDON_277, Unova2_Route14_1_EventScript_Npc3_Intro, Unova2_Route14_1_EventScript_Npc3_Defeat
+	msgbox Unova2_Route14_1_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route14_1_EventScript_Npc3_Intro:
+	.string "The sounds of gently crashing waves...\nThe smell of salt in the air...\lAnd a battle with a Trainer\lin the prime of youth!$"
+
+Unova2_Route14_1_EventScript_Npc3_Defeat:
+	.string "Simply excellent!\nThat's what being young is all about!$"
+
+Unova2_Route14_1_EventScript_Npc3_Post:
+	.string "I feel rejuvenated whenever I get the\nchance to have a Pokémon battle with\lsomeone younger than myself.\pIt's like I'm taking in that\nperson's youthfulness!$"
+
 Unova2_Route14_1_EventScript_Npc4::
-	bwscript 374, 3278
+	trainerbattle_single TRAINER_B2_MARIAN_278, Unova2_Route14_1_EventScript_Npc4_Intro, Unova2_Route14_1_EventScript_Npc4_Defeat
+	msgbox Unova2_Route14_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route14_1_EventScript_Npc4_Intro:
+	.string "Hello there, young Trainer.\nPlease, battle with me for a spell.$"
+
+Unova2_Route14_1_EventScript_Npc4_Defeat:
+	.string "My oh my...\nToo bad. Looks like I lost.$"
+
+Unova2_Route14_1_EventScript_Npc4_Post:
+	.string "When I was young, I traveled all\naround, together with my Pokémon.\pOh, I was such a tomboy! Ah ha ha!$"
 
 Unova2_Route14_1_EventScript_Npc8::
 	finditem ITEM_BIG_PEARL, 1

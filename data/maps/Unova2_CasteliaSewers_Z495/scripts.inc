@@ -57,32 +57,116 @@ Unova2_CasteliaSewers_Z495_EventScript_Npc11::
 	end
 
 Unova2_CasteliaSewers_Z495_EventScript_Npc12::
-	bwscript 495, 3679
+	trainerbattle_single TRAINER_B2_HEATH_679, Unova2_CasteliaSewers_Z495_EventScript_Npc12_Intro, Unova2_CasteliaSewers_Z495_EventScript_Npc12_Defeat, Unova2_CasteliaSewers_Z495_EventScript_Npc12_Heal
+Unova2_CasteliaSewers_Z495_EventScript_Npc12_Heal:
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc12_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc12_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc12_Intro:
+	.string "As a Doctor, I will be examining your\nPokémon's strength!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc12_Defeat:
+	.string "Oh! What's this?\nIt is the very picture of health!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc12_Post:
+	.string "Oh! What's this?\nIt is the very picture of health!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc12_HealOffer:
+	.string "Before you go, let me give your Pokémon\na little booster shot!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc12_Healed:
+	.string "Feel free to drop by anytime your\nPokémon need a little TLC!$"
 
 Unova2_CasteliaSewers_Z495_EventScript_Npc13::
-	bwscript 495, 3461
+	trainerbattle_single TRAINER_B2_FELIX_461, Unova2_CasteliaSewers_Z495_EventScript_Npc13_Intro, Unova2_CasteliaSewers_Z495_EventScript_Npc13_Defeat
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc13_Intro:
+	.string "Cleaning actually takes a lot\nof strength...\pIn other words, I've been training real\nhard by doing all this cleaning!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc13_Defeat:
+	.string "Oops! Who cares about winning or losing!\nThat spot over there is what's on my\lmind!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc13_Post:
+	.string "When you clean, do you ever feel like\nit's never going to end?\pWorks for me! That means I can clean\nforever, and I sure love cleaning.$"
 
 Unova2_CasteliaSewers_Z495_EventScript_Npc14::
-	bwscript 495, 3465
+	trainerbattle_single TRAINER_B2_ZACK_465, Unova2_CasteliaSewers_Z495_EventScript_Npc14_Intro, Unova2_CasteliaSewers_Z495_EventScript_Npc14_Defeat
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc14_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc14_Intro:
+	.string "Whooooa!!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc14_Defeat:
+	.string "I loooost!!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc14_Post:
+	.string "Isn't it fun how shouting out in a\nsewer or a tunnel makes your voice\lecho?$"
 
 Unova2_CasteliaSewers_Z495_EventScript_Npc15::
-	bwscript 495, 3464
+	trainerbattle_single TRAINER_B2_CAROLINE_464, Unova2_CasteliaSewers_Z495_EventScript_Npc15_Intro, Unova2_CasteliaSewers_Z495_EventScript_Npc15_Defeat
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc15_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc15_Intro:
+	.string "I'm a researcher studying about the\nsmell here!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc15_Defeat:
+	.string "If I were to express this\ndisappointment in scent, I'd put it on\lpar with a Gloom.$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc15_Post:
+	.string "Even odors that might seem awful to\nhumans might be perfume to a Pokémon.$"
 
 Unova2_CasteliaSewers_Z495_EventScript_Npc16::
-	bwscript 495, 3466
+	trainerbattle_single TRAINER_B2_SCOTT_466, Unova2_CasteliaSewers_Z495_EventScript_Npc16_Intro, Unova2_CasteliaSewers_Z495_EventScript_Npc16_Defeat
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc16_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc16_Intro:
+	.string "Humans need sewers, but what\nabout Pokémon?\pTake that question, and take this\nbattle challenge with it!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc16_Defeat:
+	.string "There appears to be no barrier between\nyou and your Pokémon!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc16_Post:
+	.string "Since we built this sewer, all kinds of\nPokémon have gathered here.\pIt's like there's no boundary between\nPokémon and people, right?$"
 
 Unova2_CasteliaSewers_Z495_EventScript_Npc17::
-	bwscript 495, 3463
+	trainerbattle_single TRAINER_B2_CLARKE_463, Unova2_CasteliaSewers_Z495_EventScript_Npc17_Intro, Unova2_CasteliaSewers_Z495_EventScript_Npc17_Defeat
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc17_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_CasteliaSewers_Z495_EventScript_Npc17_Intro:
+	.string "Sine, cosine, tangent!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc17_Defeat:
+	.string "Hmm. A tautology.$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc17_Post:
+	.string "What a catastrophic theorem!$"
+
 Unova2_CasteliaSewers_Z495_EventScript_Npc18::
-	bwscript 495, 3462
+	trainerbattle_single TRAINER_B2_BRADY_462, Unova2_CasteliaSewers_Z495_EventScript_Npc18_Intro, Unova2_CasteliaSewers_Z495_EventScript_Npc18_Defeat
+	msgbox Unova2_CasteliaSewers_Z495_EventScript_Npc18_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc18_Intro:
+	.string "Hey! Trainer!\nI'm cleaning here, so out of the way!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc18_Defeat:
+	.string "Why, I'll be!$"
+
+Unova2_CasteliaSewers_Z495_EventScript_Npc18_Post:
+	.string "As long as folks live, they make messes.\nAs soon as they do, I clean 'em up!$"
 
 Unova2_CasteliaSewers_Z495_EventScript_Npc19::
 	bwscript 495, 2000

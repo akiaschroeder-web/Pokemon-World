@@ -19,12 +19,32 @@ Unova2_CasteliaCity_Z45_EventScript_Npc3::
 	end
 
 Unova2_CasteliaCity_Z45_EventScript_Npc4::
-	bwscript 45, 3692
+	trainerbattle_single TRAINER_B2_GILLIGAN_692, Unova2_CasteliaCity_Z45_EventScript_Npc4_Intro, Unova2_CasteliaCity_Z45_EventScript_Npc4_Defeat
+	msgbox Unova2_CasteliaCity_Z45_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_CasteliaCity_Z45_EventScript_Npc4_Intro:
+	.string "I've got to reach my quota.\nThat's why I'm challenging you.$"
+
+Unova2_CasteliaCity_Z45_EventScript_Npc4_Defeat:
+	.string "Ohhh... I lost, but I've also come up\nwith a brilliant proposal!$"
+
+Unova2_CasteliaCity_Z45_EventScript_Npc4_Post:
+	.string "As part of the Battle Company, we\noffice workers have to complete many\lPokémon battles and fulfill our quotas!$"
+
 Unova2_CasteliaCity_Z45_EventScript_Npc5::
-	bwscript 45, 3691
+	trainerbattle_single TRAINER_B2_BRITNEY_691, Unova2_CasteliaCity_Z45_EventScript_Npc5_Intro, Unova2_CasteliaCity_Z45_EventScript_Npc5_Defeat
+	msgbox Unova2_CasteliaCity_Z45_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaCity_Z45_EventScript_Npc5_Intro:
+	.string "I may look like a regular Clerk ?, but\nin fact I am a glamorous female spy!\lCan you feel it? How strong I am?$"
+
+Unova2_CasteliaCity_Z45_EventScript_Npc5_Defeat:
+	.string "Oh! This spy has failed her mission!$"
+
+Unova2_CasteliaCity_Z45_EventScript_Npc5_Post:
+	.string "I am investigating the new CEO as part\nof my work as a female spy. I'll find out\lwhat he's hiding!\pBut he couldn't really be a child,\ncould he? That's just ridiculous!$"
 
 Unova2_CasteliaCity_Z45_EventScript_Sign0::
 	bwscript 45, 10405

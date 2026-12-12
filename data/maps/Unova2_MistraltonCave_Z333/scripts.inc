@@ -20,12 +20,32 @@ Unova2_MistraltonCave_Z333_EventScript_Npc2::
 	end
 
 Unova2_MistraltonCave_Z333_EventScript_Npc3::
-	bwscript 333, 3680
+	trainerbattle_single TRAINER_B2_JEBEDIAH_680, Unova2_MistraltonCave_Z333_EventScript_Npc3_Intro, Unova2_MistraltonCave_Z333_EventScript_Npc3_Defeat
+	msgbox Unova2_MistraltonCave_Z333_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_MistraltonCave_Z333_EventScript_Npc3_Intro:
+	.string "My great loves in life are...\nMountains! Food! Pokémon!\lBut food deserves to go in there twice!$"
+
+Unova2_MistraltonCave_Z333_EventScript_Npc3_Defeat:
+	.string "Oh, ho ho!\nYou got me!$"
+
+Unova2_MistraltonCave_Z333_EventScript_Npc3_Post:
+	.string "When you pick the simplest-looking\npath, it often turns out to be a dead\lend.$"
+
 Unova2_MistraltonCave_Z333_EventScript_Npc4::
-	bwscript 333, 3681
+	trainerbattle_single TRAINER_B2_SHELBY_681, Unova2_MistraltonCave_Z333_EventScript_Npc4_Intro, Unova2_MistraltonCave_Z333_EventScript_Npc4_Defeat
+	msgbox Unova2_MistraltonCave_Z333_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MistraltonCave_Z333_EventScript_Npc4_Intro:
+	.string "I'm chasing my dream,\nand I'm fighting for a victory!$"
+
+Unova2_MistraltonCave_Z333_EventScript_Npc4_Defeat:
+	.string "I can't catch that dream!$"
+
+Unova2_MistraltonCave_Z333_EventScript_Npc4_Post:
+	.string "There was once a legendary Pokémon\nhidden away in this cave.\pWhat do you think it felt?\nWhat do you think it was hoping for?$"
 
 Unova2_MistraltonCave_Z333_EventScript_Npc5::
 	finditem ITEM_YELLOW_SHARD, 1

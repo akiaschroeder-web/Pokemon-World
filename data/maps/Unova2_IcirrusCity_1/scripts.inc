@@ -48,8 +48,18 @@ Unova2_IcirrusCity_1_EventScript_Npc9::
 	end
 
 Unova2_IcirrusCity_1_EventScript_Npc13::
-	bwscript 113, 3571
+	trainerbattle_single TRAINER_B2_ASTOR_571, Unova2_IcirrusCity_1_EventScript_Npc13_Intro, Unova2_IcirrusCity_1_EventScript_Npc13_Defeat
+	msgbox Unova2_IcirrusCity_1_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_IcirrusCity_1_EventScript_Npc13_Intro:
+	.string "My Pokémon are gonna steam you out!$"
+
+Unova2_IcirrusCity_1_EventScript_Npc13_Defeat:
+	.string "We haven't lost in terms of dampness...\nI'm gonna keep believing that!$"
+
+Unova2_IcirrusCity_1_EventScript_Npc13_Post:
+	.string "It sure is great to be all sodden.\pWho was the one who got to decide that\nbright, airy places are best?$"
 
 Unova2_IcirrusCity_1_EventScript_Npc14::
 	finditem ITEM_TM36, 1

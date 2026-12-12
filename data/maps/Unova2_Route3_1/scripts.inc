@@ -7,20 +7,60 @@ Unova2_Route3_1_EventScript_Npc0::
 	end
 
 Unova2_Route3_1_EventScript_Npc4::
-	bwscript 321, 3396
+	trainerbattle_single TRAINER_B2_BUSTER_396, Unova2_Route3_1_EventScript_Npc4_Intro, Unova2_Route3_1_EventScript_Npc4_Defeat
+	msgbox Unova2_Route3_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_1_EventScript_Npc4_Intro:
+	.string "Hey! Trainer!\nHave a battle with me!$"
+
+Unova2_Route3_1_EventScript_Npc4_Defeat:
+	.string "Oops. I have no healthy Pokémon\nleft to fight...$"
+
+Unova2_Route3_1_EventScript_Npc4_Post:
+	.string "Argh! You went all out against a kid!\n...Actually, that's a good thing. Thanks!$"
 
 Unova2_Route3_1_EventScript_Npc5::
-	bwscript 321, 3398
+	trainerbattle_single TRAINER_B2_TYRONE_398, Unova2_Route3_1_EventScript_Npc5_Intro, Unova2_Route3_1_EventScript_Npc5_Defeat
+	msgbox Unova2_Route3_1_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_1_EventScript_Npc5_Intro:
+	.string "Take this!\nHyper Beam!$"
+
+Unova2_Route3_1_EventScript_Npc5_Defeat:
+	.string "Whoops...$"
+
+Unova2_Route3_1_EventScript_Npc5_Post:
+	.string "A Hyper Beam? Hmm...no.\nMaybe I want to do a Giga Impact now?$"
 
 Unova2_Route3_1_EventScript_Npc6::
-	bwscript 321, 3397
+	trainerbattle_single TRAINER_B2_EVA_397, Unova2_Route3_1_EventScript_Npc6_Intro, Unova2_Route3_1_EventScript_Npc6_Defeat
+	msgbox Unova2_Route3_1_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route3_1_EventScript_Npc6_Intro:
+	.string "Trainer!\nI wanna play with you.$"
+
+Unova2_Route3_1_EventScript_Npc6_Defeat:
+	.string "Trainer!\nYou too strong!$"
+
+Unova2_Route3_1_EventScript_Npc6_Post:
+	.string "Guess what! Guess what! When I grow up,\nI'm gonna ride on Reshiram or Zekrom!$"
+
 Unova2_Route3_1_EventScript_Npc7::
-	bwscript 321, 3395
+	trainerbattle_single TRAINER_B2_AUTUMN_395, Unova2_Route3_1_EventScript_Npc7_Intro, Unova2_Route3_1_EventScript_Npc7_Defeat
+	msgbox Unova2_Route3_1_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_1_EventScript_Npc7_Intro:
+	.string "I feel invincible because I am\nsurrounded by the smiles of children\land Pokémon!$"
+
+Unova2_Route3_1_EventScript_Npc7_Defeat:
+	.string "Wow! Great, great!\nYou are very strong!$"
+
+Unova2_Route3_1_EventScript_Npc7_Post:
+	.string "Speak while making eye contact, and\nexpress your feelings to each other...\lIt's the same for people and Pokémon.$"
 
 Unova2_Route3_1_EventScript_Npc11::
 	finditem ITEM_FULL_RESTORE, 1
@@ -63,16 +103,52 @@ Unova2_Route3_1_EventScript_Npc21::
 	end
 
 Unova2_Route3_1_EventScript_Npc22::
-	bwscript 321, 3753
+	trainerbattle_double TRAINER_B2_MAY_MAL_753, Unova2_Route3_1_EventScript_Npc22_Intro, Unova2_Route3_1_EventScript_Npc22_Defeat, Unova2_Route3_1_EventScript_Npc22_NotEnough
+	msgbox Unova2_Route3_1_EventScript_Npc22_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_1_EventScript_Npc22_Intro:
+	.string "L-E-T-S-G-O! Let's go! Let's go!\pWe cheer on any Trainer who tries\nhis or her best!$"
+
+Unova2_Route3_1_EventScript_Npc22_Defeat:
+	.string "May: Go, go, Pokémon!\nMal: Fight, fight, Trainer!$"
+
+Unova2_Route3_1_EventScript_Npc22_Post:
+	.string "The Trainer's commands call out!\nThe Pokémon's moves are decided!$"
+
+Unova2_Route3_1_EventScript_Npc22_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route3_1_EventScript_Npc23::
-	bwscript 321, 5753
+	trainerbattle_double TRAINER_B2_MAY_MAL_753, Unova2_Route3_1_EventScript_Npc23_Intro, Unova2_Route3_1_EventScript_Npc23_Defeat, Unova2_Route3_1_EventScript_Npc23_NotEnough
+	msgbox Unova2_Route3_1_EventScript_Npc23_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route3_1_EventScript_Npc23_Intro:
+	.string "L-E-T-S-G-O! Let's go! Let's go!\pWe cheer on any Trainer who tries\nhis or her best!$"
+
+Unova2_Route3_1_EventScript_Npc23_Defeat:
+	.string "May: Go, go, Pokémon!\nMal: Fight, fight, Trainer!$"
+
+Unova2_Route3_1_EventScript_Npc23_Post:
+	.string "The Trainer's commands call out!\nThe Pokémon's moves are decided!$"
+
+Unova2_Route3_1_EventScript_Npc23_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_Route3_1_EventScript_Npc24::
-	bwscript 321, 3337
+	trainerbattle_single TRAINER_B2_SHANNON_337, Unova2_Route3_1_EventScript_Npc24_Intro, Unova2_Route3_1_EventScript_Npc24_Defeat
+	msgbox Unova2_Route3_1_EventScript_Npc24_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_1_EventScript_Npc24_Intro:
+	.string "See my extraordinarily pretty Pokémon!$"
+
+Unova2_Route3_1_EventScript_Npc24_Defeat:
+	.string "Ahh! Its fire has been weakened?!$"
+
+Unova2_Route3_1_EventScript_Npc24_Post:
+	.string "When you feel a Pokémon breathing, you\ncan really feel how alive they are!$"
 
 Unova2_Route3_1_EventScript_Npc25::
 	bwscript 321, 10

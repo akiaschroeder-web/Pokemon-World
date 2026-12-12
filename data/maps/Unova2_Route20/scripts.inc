@@ -13,52 +13,226 @@ Unova2_Route20_EventScript_Npc0::
 	end
 
 Unova2_Route20_EventScript_Npc1::
-	bwscript 446, 3392
+	trainerbattle_single TRAINER_B2_PETEY_392, Unova2_Route20_EventScript_Npc1_Intro, Unova2_Route20_EventScript_Npc1_Defeat
+	msgbox Unova2_Route20_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc1_Intro:
+	.string "Feel this boiling spirit!\nMy Patrat is gonna amaze you!$"
+
+Unova2_Route20_EventScript_Npc1_Defeat:
+	.string "Oh, this wilting spirit...\nIt wasn't supposed to end this way...$"
+
+Unova2_Route20_EventScript_Npc1_Post:
+	.string "This indomitable spirit!\nI won't be brought down by losing!\lMoving forward is all that matters!$"
 
 Unova2_Route20_EventScript_Npc2::
-	bwscript 446, 3175
+	trainerbattle_double TRAINER_B2_LIA_LILY_175, Unova2_Route20_EventScript_Npc2_Intro, Unova2_Route20_EventScript_Npc2_Defeat, Unova2_Route20_EventScript_Npc2_NotEnough
+	msgbox Unova2_Route20_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc2_Intro:
+	.string "Two Pokémon!\pStrong and strong come together\nto become...very strong!$"
+
+Unova2_Route20_EventScript_Npc2_Defeat:
+	.string "Lia: Wahh! My Pokémon can't fight\nany longer?\pLily: Uh oh... My Pokémon isn't\nlooking so well...$"
+
+Unova2_Route20_EventScript_Npc2_Post:
+	.string "I don't know when I'm supposed\nto use Potions and stuff...$"
+
+Unova2_Route20_EventScript_Npc2_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route20_EventScript_Npc3::
-	bwscript 446, 5175
+	trainerbattle_double TRAINER_B2_LIA_LILY_175, Unova2_Route20_EventScript_Npc3_Intro, Unova2_Route20_EventScript_Npc3_Defeat, Unova2_Route20_EventScript_Npc3_NotEnough
+	msgbox Unova2_Route20_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc3_Intro:
+	.string "Two Pokémon!\pStrong and strong come together\nto become...very strong!$"
+
+Unova2_Route20_EventScript_Npc3_Defeat:
+	.string "Lia: Wahh! My Pokémon can't fight\nany longer?\pLily: Uh oh... My Pokémon isn't\nlooking so well...$"
+
+Unova2_Route20_EventScript_Npc3_Post:
+	.string "I don't know when I'm supposed\nto use Potions and stuff...$"
+
+Unova2_Route20_EventScript_Npc3_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route20_EventScript_Npc4::
-	bwscript 446, 3173
+	trainerbattle_single TRAINER_B2_ALBERT_173, Unova2_Route20_EventScript_Npc4_Intro, Unova2_Route20_EventScript_Npc4_Defeat
+	msgbox Unova2_Route20_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc4_Intro:
+	.string "I'm the strongest Trainer in\nVirbank City's preschool!$"
+
+Unova2_Route20_EventScript_Npc4_Defeat:
+	.string "I guess I'm not the strongest in the\nworld!$"
+
+Unova2_Route20_EventScript_Npc4_Post:
+	.string "I know! I'll go home and take a nap!\nMom always says that I need to get lots\lof sleep if I want to be a big kid!$"
 
 Unova2_Route20_EventScript_Npc5::
-	bwscript 446, 3174
+	trainerbattle_single TRAINER_B2_LIN_174, Unova2_Route20_EventScript_Npc5_Intro, Unova2_Route20_EventScript_Npc5_Defeat
+	msgbox Unova2_Route20_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc5_Intro:
+	.string "Hi there! Look at my awesome Pokémon.$"
+
+Unova2_Route20_EventScript_Npc5_Defeat:
+	.string "I...I'm not mad!$"
+
+Unova2_Route20_EventScript_Npc5_Post:
+	.string "My Pokémon will always be with me,\neven if we lose!$"
 
 Unova2_Route20_EventScript_Npc6::
-	bwscript 446, 3176
+	trainerbattle_single TRAINER_B2_KIMYA_176, Unova2_Route20_EventScript_Npc6_Intro, Unova2_Route20_EventScript_Npc6_Defeat
+	msgbox Unova2_Route20_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc6_Intro:
+	.string "I always give it my best when I'm\naround kids and Pokémon!$"
+
+Unova2_Route20_EventScript_Npc6_Defeat:
+	.string "Oh no! I'm not being a very good\nexample to the kids, am I?$"
+
+Unova2_Route20_EventScript_Npc6_Post:
+	.string "Every day is full of amazing, new\ndiscoveries when I'm with children\land Pokémon!$"
 
 Unova2_Route20_EventScript_Npc7::
-	bwscript 446, 3164
+	trainerbattle_single TRAINER_B2_TERRELL_164, Unova2_Route20_EventScript_Npc7_Intro, Unova2_Route20_EventScript_Npc7_Defeat
+	msgbox Unova2_Route20_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc7_Intro:
+	.string "You can tell how much your opponent\nwants to fight by looking into his or\lher eyes, don't you think?$"
+
+Unova2_Route20_EventScript_Npc7_Defeat:
+	.string "Wow! I could really tell\nthat you wanted to win!$"
+
+Unova2_Route20_EventScript_Npc7_Post:
+	.string "I'm gonna keep battling to make\nmy Pokémon stronger!$"
 
 Unova2_Route20_EventScript_Npc8::
-	bwscript 446, 3387
+	trainerbattle_single TRAINER_B2_NAOKO_387, Unova2_Route20_EventScript_Npc8_Intro, Unova2_Route20_EventScript_Npc8_Defeat, Unova2_Route20_EventScript_Npc8_Prize
+	msgbox Unova2_Route20_EventScript_Npc8_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc8_Prize:
+	msgbox Unova2_Route20_EventScript_Npc8_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_Route20_EventScript_Npc8_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route20_EventScript_Npc8_Intro:
+	.string "Surprised? That's when I'll make my\nmove!$"
+
+Unova2_Route20_EventScript_Npc8_Defeat:
+	.string "Just as I'd expect!\nYou're ready for anything, aren't you?$"
+
+Unova2_Route20_EventScript_Npc8_Post:
+	.string "Just as I'd expect!\nYou're ready for anything, aren't you?$"
+
+Unova2_Route20_EventScript_Npc8_PrizeOffer:
+	.string "If you are prepared,\nyou don't have to worry!$"
+
+Unova2_Route20_EventScript_Npc8_After:
+	.string "I burrowed under the fallen leaves\nto become one with nature!$"
 
 Unova2_Route20_EventScript_Npc9::
-	bwscript 446, 3388
+	trainerbattle_single TRAINER_B2_BRET_388, Unova2_Route20_EventScript_Npc9_Intro, Unova2_Route20_EventScript_Npc9_Defeat, Unova2_Route20_EventScript_Npc9_Prize
+	msgbox Unova2_Route20_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc9_Prize:
+	msgbox Unova2_Route20_EventScript_Npc9_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LEPPA_BERRY
+	msgbox Unova2_Route20_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route20_EventScript_Npc9_Intro:
+	.string "Keep going with the momentum!\nReady, set...fight!$"
+
+Unova2_Route20_EventScript_Npc9_Defeat:
+	.string "What's with this still calm?\nI couldn't win with just momentum?$"
+
+Unova2_Route20_EventScript_Npc9_Post:
+	.string "What's with this still calm?\nI couldn't win with just momentum?$"
+
+Unova2_Route20_EventScript_Npc9_PrizeOffer:
+	.string "I found some Berries among the fallen\nleaves, so... Here.$"
+
+Unova2_Route20_EventScript_Npc9_After:
+	.string "I wanted to know how Pokémon must feel\nwhen they bury themselves underground,\lso I buried myself, too!$"
 
 Unova2_Route20_EventScript_Npc10::
-	bwscript 446, 3389
+	trainerbattle_single TRAINER_B2_MALORY_389, Unova2_Route20_EventScript_Npc10_Intro, Unova2_Route20_EventScript_Npc10_Defeat, Unova2_Route20_EventScript_Npc10_Prize
+	msgbox Unova2_Route20_EventScript_Npc10_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc10_Prize:
+	msgbox Unova2_Route20_EventScript_Npc10_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LEPPA_BERRY
+	msgbox Unova2_Route20_EventScript_Npc10_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route20_EventScript_Npc10_Intro:
+	.string "I'll show you the Ranger spirit that\nburns with a crimson flame!$"
+
+Unova2_Route20_EventScript_Npc10_Defeat:
+	.string "Oh! I see your Trainer spirit also burns\nwith a crimson flame!$"
+
+Unova2_Route20_EventScript_Npc10_Post:
+	.string "Oh! I see your Trainer spirit also burns\nwith a crimson flame!$"
+
+Unova2_Route20_EventScript_Npc10_PrizeOffer:
+	.string "I'll offer you this in recognition of\nyour spirit.$"
+
+Unova2_Route20_EventScript_Npc10_After:
+	.string "My red costume really goes with the\nleaves over here!$"
 
 Unova2_Route20_EventScript_Npc11::
-	bwscript 446, 3386
+	trainerbattle_single TRAINER_B2_LEAF_386, Unova2_Route20_EventScript_Npc11_Intro, Unova2_Route20_EventScript_Npc11_Defeat, Unova2_Route20_EventScript_Npc11_Prize
+	msgbox Unova2_Route20_EventScript_Npc11_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_Route20_EventScript_Npc12::
-	bwscript 446, 3165
+Unova2_Route20_EventScript_Npc11_Prize:
+	msgbox Unova2_Route20_EventScript_Npc11_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_Route20_EventScript_Npc11_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route20_EventScript_Npc11_Intro:
+	.string "Those footsteps I have heard drawing\nnear... I have been waiting for you!$"
+
+Unova2_Route20_EventScript_Npc11_Defeat:
+	.string "I knew as soon as I heard your\nfootfalls that you were a force to be\lreckoned with!$"
+
+Unova2_Route20_EventScript_Npc11_Post:
+	.string "I knew as soon as I heard your\nfootfalls that you were a force to be\lreckoned with!$"
+
+Unova2_Route20_EventScript_Npc11_PrizeOffer:
+	.string "I had actually been meaning to\ngive you something.$"
+
+Unova2_Route20_EventScript_Npc11_After:
+	.string "I was imagining how a Burmy must feel\nwrapped in a cloak of fallen leaves!$"
+
+Unova2_Route20_EventScript_Npc12::
+	trainerbattle_single TRAINER_B2_ISABEL_165, Unova2_Route20_EventScript_Npc12_Intro, Unova2_Route20_EventScript_Npc12_Defeat
+	msgbox Unova2_Route20_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route20_EventScript_Npc12_Intro:
+	.string "Hey, you! Have you seen my cute\nPokémon? Take a look!$"
+
+Unova2_Route20_EventScript_Npc12_Defeat:
+	.string "My Purrloin is cute even if it loses!$"
+
+Unova2_Route20_EventScript_Npc12_Post:
+	.string "Maybe I'll try a wild Pokémon next time\nso that I can win...$"
 
 Unova2_Route20_EventScript_Npc13::
 	finditem ITEM_PARALYZE_HEAL, 1

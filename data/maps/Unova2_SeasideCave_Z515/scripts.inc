@@ -19,20 +19,84 @@ Unova2_SeasideCave_Z515_EventScript_Npc3::
 	end
 
 Unova2_SeasideCave_Z515_EventScript_Npc4::
-	bwscript 515, 3473
+	trainerbattle_single TRAINER_B2_JOHAN_473, Unova2_SeasideCave_Z515_EventScript_Npc4_Intro, Unova2_SeasideCave_Z515_EventScript_Npc4_Defeat, Unova2_SeasideCave_Z515_EventScript_Npc4_Prize
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc4_Prize:
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PERSIM_BERRY
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc4_Intro:
+	.string "Hey, hey, hey!\nIt's all because of havin' love for\lPokémon, right?\pYeah, you know what I mean.\nCome on! I'm gonna have you battle!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc4_Defeat:
+	.string "Man, your love for your Pokémon hit me\nlike a ton of bricks!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc4_Post:
+	.string "Man, your love for your Pokémon hit me\nlike a ton of bricks!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc4_PrizeOffer:
+	.string "Wouldn't it be nice to give your\nPokémon a little something?$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc4_After:
+	.string "Pokémon are always standing by their\nTrainers, right?\lYou have no idea how lucky we are!$"
 
 Unova2_SeasideCave_Z515_EventScript_Npc5::
-	bwscript 515, 3470
+	trainerbattle_single TRAINER_B2_TIA_470, Unova2_SeasideCave_Z515_EventScript_Npc5_Intro, Unova2_SeasideCave_Z515_EventScript_Npc5_Defeat
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc5_Intro:
+	.string "Greetings!\nSo...shall we do this?$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc5_Defeat:
+	.string "What an upset!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc5_Post:
+	.string "Hmm... I just can't act naturally when I\nfocus on winning!$"
 
 Unova2_SeasideCave_Z515_EventScript_Npc6::
-	bwscript 515, 3474
+	trainerbattle_single TRAINER_B2_MIKIKO_474, Unova2_SeasideCave_Z515_EventScript_Npc6_Intro, Unova2_SeasideCave_Z515_EventScript_Npc6_Defeat, Unova2_SeasideCave_Z515_EventScript_Npc6_Prize
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_SeasideCave_Z515_EventScript_Npc7::
-	bwscript 515, 3469
+Unova2_SeasideCave_Z515_EventScript_Npc6_Prize:
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc6_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PERSIM_BERRY
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc6_Intro:
+	.string "I hold no grudge, whether I win or lose.\pThe point of battle is to train\nmy Pokémon, after all.$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc6_Defeat:
+	.string "...Awww!\nBut I really wanted to win!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc6_Post:
+	.string "...Awww!\nBut I really wanted to win!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc6_PrizeOffer:
+	.string "Gimme a Berry, gimme a Berry!\nGimme a Persim Berry!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc6_After:
+	.string "My Pokémon really go into a funk when\nwe don't win, though.$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc7::
+	trainerbattle_single TRAINER_B2_DRAGO_469, Unova2_SeasideCave_Z515_EventScript_Npc7_Intro, Unova2_SeasideCave_Z515_EventScript_Npc7_Defeat
+	msgbox Unova2_SeasideCave_Z515_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc7_Intro:
+	.string "The path of karate is the path of\nhumanity...and the path of Pokémon!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc7_Defeat:
+	.string "Oof! It is not by chance that you have\nwon!$"
+
+Unova2_SeasideCave_Z515_EventScript_Npc7_Post:
+	.string "Winners win because they deserve to\nwin!$"
 
 Unova2_SeasideCave_Z515_EventScript_Npc8::
 	bwscript 515, 3

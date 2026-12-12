@@ -3,28 +3,102 @@ Unova2_VictoryRoad_Z589_MapScripts::
 	.byte 0
 
 Unova2_VictoryRoad_Z589_EventScript_Npc0::
-	bwscript 589, 3613
+	trainerbattle_single TRAINER_B2_MAE_613, Unova2_VictoryRoad_Z589_EventScript_Npc0_Intro, Unova2_VictoryRoad_Z589_EventScript_Npc0_Defeat
+	msgbox Unova2_VictoryRoad_Z589_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc0_Intro:
+	.string "I am...\pEx-Team Plasma!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc0_Defeat:
+	.string "Eek! You are like that Trainer from two\nyears ago!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc0_Post:
+	.string "There are some people who don't love\nPokémon even if they're strong.\pAnd there are some people who love even\nthe weakest Pokémon.$"
 
 Unova2_VictoryRoad_Z589_EventScript_Npc1::
-	bwscript 589, 3601
+	trainerbattle_single TRAINER_B2_LOGAN_601, Unova2_VictoryRoad_Z589_EventScript_Npc1_Intro, Unova2_VictoryRoad_Z589_EventScript_Npc1_Defeat, Unova2_VictoryRoad_Z589_EventScript_Npc1_Heal
+Unova2_VictoryRoad_Z589_EventScript_Npc1_Heal:
+	msgbox Unova2_VictoryRoad_Z589_EventScript_Npc1_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_VictoryRoad_Z589_EventScript_Npc1_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc1_Intro:
+	.string "I am a Doctor!\pIf you have Pokémon in bad shape...\nLet me see your Pokémon in battle!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc1_Defeat:
+	.string "Your strength is fathomless!\nI am deeply impressed.$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc1_Post:
+	.string "Your strength is fathomless!\nI am deeply impressed.$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc1_HealOffer:
+	.string "Whether your Pokémon are healthy\nor not, I'll restore them to full health!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc1_Healed:
+	.string "I aim to be the best Doctor in the\nworld!\pBut my first step will be to become the\nbest Doctor in Unova.$"
 
 Unova2_VictoryRoad_Z589_EventScript_Npc2::
-	bwscript 589, 3599
+	trainerbattle_single TRAINER_B2_SHELLY_599, Unova2_VictoryRoad_Z589_EventScript_Npc2_Intro, Unova2_VictoryRoad_Z589_EventScript_Npc2_Defeat
+	msgbox Unova2_VictoryRoad_Z589_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc2_Intro:
+	.string "Our unity won't be bested by anyone!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc2_Defeat:
+	.string "We couldn't win...\nBut that's all right.$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc2_Post:
+	.string "My Pokémon was once stolen by\nTeam Plasma.\pI'm just so grateful that we can be\ntogether like this now.$"
 
 Unova2_VictoryRoad_Z589_EventScript_Npc3::
-	bwscript 589, 3598
+	trainerbattle_single TRAINER_B2_BECKETT_598, Unova2_VictoryRoad_Z589_EventScript_Npc3_Intro, Unova2_VictoryRoad_Z589_EventScript_Npc3_Defeat
+	msgbox Unova2_VictoryRoad_Z589_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc3_Intro:
+	.string "It's not enough for me just to be\ntogether with Pokémon!\pI want to win!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc3_Defeat:
+	.string "Ugh! How... How...\nHow could you defeat me this utterly?!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc3_Post:
+	.string "It's not enough for me just to be\ntogether with Pokémon! I want to win!\pBut I do know that some people feel at\nease just by being with their Pokémon...$"
 
 Unova2_VictoryRoad_Z589_EventScript_Npc4::
-	bwscript 589, 3600
+	trainerbattle_single TRAINER_B2_CATHY_600, Unova2_VictoryRoad_Z589_EventScript_Npc4_Intro, Unova2_VictoryRoad_Z589_EventScript_Npc4_Defeat
+	msgbox Unova2_VictoryRoad_Z589_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VictoryRoad_Z589_EventScript_Npc4_Intro:
+	.string "Wait!\nYou, young Trainer over there!\pLook at my Pokémon.$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc4_Defeat:
+	.string "Not bad!\nI like your strength.$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc4_Post:
+	.string "I'd love to brag about my Pokémon, but\nit would take too long, so I'll resist!$"
+
 Unova2_VictoryRoad_Z589_EventScript_Npc5::
-	bwscript 589, 3610
+	trainerbattle_single TRAINER_B2_PIERCE_610, Unova2_VictoryRoad_Z589_EventScript_Npc5_Intro, Unova2_VictoryRoad_Z589_EventScript_Npc5_Defeat
+	msgbox Unova2_VictoryRoad_Z589_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc5_Intro:
+	.string "One, you are a Pokémon Trainer.\nTwo, I am an Ace Trainer.\pPut them together, and it's obvious\nthat we are going to battle!$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc5_Defeat:
+	.string "One, you won!\nTwo, I lost...$"
+
+Unova2_VictoryRoad_Z589_EventScript_Npc5_Post:
+	.string "One, I'm strong.\nTwo, you're stronger.\pPut them together, and you are clearly\na stronger Pokémon Trainer than I am!$"
 
 Unova2_VictoryRoad_Z589_EventScript_Npc6::
 	finditem ITEM_MAX_REPEL, 1

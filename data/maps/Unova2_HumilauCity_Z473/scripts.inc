@@ -7,28 +7,88 @@ Unova2_HumilauCity_Z473_EventScript_Npc0::
 	end
 
 Unova2_HumilauCity_Z473_EventScript_Npc1::
-	bwscript 473, 3350
+	trainerbattle_single TRAINER_B2_DOYLE_350, Unova2_HumilauCity_Z473_EventScript_Npc1_Intro, Unova2_HumilauCity_Z473_EventScript_Npc1_Defeat
+	msgbox Unova2_HumilauCity_Z473_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc1_Intro:
+	.string "How do you like riding on leaves?\pIf you manage to beat me, I'll teach\nyou something good. You'll see!$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc1_Defeat:
+	.string "I lost? Now I just want to climb aboard\na leaf and be swept away somewhere...$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc1_Post:
+	.string "When two leaves collide, the leaf that\nwas moving is stopped and the leaf\lthat was struck begins moving...$"
 
 Unova2_HumilauCity_Z473_EventScript_Npc2::
-	bwscript 473, 3351
+	trainerbattle_single TRAINER_B2_MELINA_351, Unova2_HumilauCity_Z473_EventScript_Npc2_Intro, Unova2_HumilauCity_Z473_EventScript_Npc2_Defeat
+	msgbox Unova2_HumilauCity_Z473_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc2_Intro:
+	.string "It is said that water will not grow\nstagnant as long as it keeps flowing...\lSo as long as I keep moving onward...$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc2_Defeat:
+	.string "I won't give up, even if I am defeated!\nThat toughness is the pride of an\lAce Trainer!$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc2_Post:
+	.string "When riding leaves, the direction they\nfloat in will depend on which side you\lgot on from.\pDon't worry! If you keep trying, you'll\nfind our Leader sooner or later!$"
 
 Unova2_HumilauCity_Z473_EventScript_Npc3::
-	bwscript 473, 3354
+	trainerbattle_single TRAINER_B2_SANTINO_354, Unova2_HumilauCity_Z473_EventScript_Npc3_Intro, Unova2_HumilauCity_Z473_EventScript_Npc3_Defeat
+	msgbox Unova2_HumilauCity_Z473_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc3_Intro:
+	.string "Oh! To think that you would\ndeliberately seek me out for a battle!\pI'm so tickled that I won't hold\nanything back as a reward!$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc3_Defeat:
+	.string "What oppressive force...\nWhat a Trainer!$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc3_Post:
+	.string "Losing will only make me stronger.\pI will use this frustration as a\nstepping-stone to rise again!\lFor that I thank you.$"
 
 Unova2_HumilauCity_Z473_EventScript_Npc4::
-	bwscript 473, 3352
+	trainerbattle_single TRAINER_B2_ENZIO_352, Unova2_HumilauCity_Z473_EventScript_Npc4_Intro, Unova2_HumilauCity_Z473_EventScript_Npc4_Defeat
+	msgbox Unova2_HumilauCity_Z473_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc4_Intro:
+	.string "To be as clear as water...\nThat is the style that I seek!$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc4_Defeat:
+	.string "When I lose, I feel as if I\nmight just disappear...$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc4_Post:
+	.string "I may have been the one to lose, but\nI'm still going to go ahead and say it...\pYou should definitely seek a style,\nbut everyone has his or her own style!$"
 
 Unova2_HumilauCity_Z473_EventScript_Npc5::
-	bwscript 473, 3355
+	trainerbattle_single TRAINER_B2_SABLE_355, Unova2_HumilauCity_Z473_EventScript_Npc5_Intro, Unova2_HumilauCity_Z473_EventScript_Npc5_Defeat
+	msgbox Unova2_HumilauCity_Z473_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_HumilauCity_Z473_EventScript_Npc5_Intro:
+	.string "The thing about water is that it's\nalways changing...\pFrom the piercing strength of a jet,\nto the crushing power of a wave...\lThat's what I'm about to show you!$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc5_Defeat:
+	.string "What strength...\pYou're just as strong as Marlon...or\nperhaps even stronger...?!$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc5_Post:
+	.string "You know... Each Trainer has different\nPokémon, and Pokémon all have their\lown strengths.\pI've got to learn more about the\nstrengths of my own Pokémon!$"
+
 Unova2_HumilauCity_Z473_EventScript_Npc6::
-	bwscript 473, 3353
+	trainerbattle_single TRAINER_B2_JEANNE_353, Unova2_HumilauCity_Z473_EventScript_Npc6_Intro, Unova2_HumilauCity_Z473_EventScript_Npc6_Defeat
+	msgbox Unova2_HumilauCity_Z473_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc6_Intro:
+	.string "When I win, and even when the impossible\nhappens and I lose, I analyze every one\lof my battles to grow stronger.\pDo you really think you can beat\nsomeone like me?$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc6_Defeat:
+	.string "I want to ride away on my Pokémon\nso that I might ponder why I lost...$"
+
+Unova2_HumilauCity_Z473_EventScript_Npc6_Post:
+	.string "Riding on a beloved Pokémon and\nthinking about things is so nice that\lyou'll find you come up with all kinds of\lgood ideas.$"
 
 Unova2_HumilauCity_Z473_EventScript_Npc7::
 	bwscript 473, 2

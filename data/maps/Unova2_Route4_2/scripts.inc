@@ -8,48 +8,164 @@ Unova2_Route4_2_OnTransition:
 	end
 
 Unova2_Route4_2_EventScript_Npc0::
-	bwscript 326, 3211
+	trainerbattle_single TRAINER_B2_ANDREW_211, Unova2_Route4_2_EventScript_Npc0_Intro, Unova2_Route4_2_EventScript_Npc0_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc0_Intro:
+	.string "OK! Good catch! Good catch!\nMy next catch will be called victory!$"
+
+Unova2_Route4_2_EventScript_Npc0_Defeat:
+	.string "The victory that got away\nwas thiiiiiiiiiis big!$"
+
+Unova2_Route4_2_EventScript_Npc0_Post:
+	.string "Life is just like fishing.\pYou can't catch what you don't aim for,\nbut even if you aim for something, you\lstill can't catch it!$"
 
 Unova2_Route4_2_EventScript_Npc1::
-	bwscript 326, 3210
+	trainerbattle_single TRAINER_B2_HUBERT_210, Unova2_Route4_2_EventScript_Npc1_Intro, Unova2_Route4_2_EventScript_Npc1_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc1_Intro:
+	.string "You've been caught by a powerful hook,\nwhich is me!\pI'll have a battle with you using\nmy freshly caught Pokémon!$"
+
+Unova2_Route4_2_EventScript_Npc1_Defeat:
+	.string "I just can't help but flop about!\nFlip flop flip flop flip!$"
+
+Unova2_Route4_2_EventScript_Npc1_Post:
+	.string "I like to think that I'm not catching\nPokémon against their will, but that\lthey cling to my hook because they\lwant to battle me!$"
 
 Unova2_Route4_2_EventScript_Npc2::
-	bwscript 326, 3212
+	trainerbattle_single TRAINER_B2_BRAVEN_212, Unova2_Route4_2_EventScript_Npc2_Intro, Unova2_Route4_2_EventScript_Npc2_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc2_Intro:
+	.string "Ah, that smell?\pMy Herdier here seems to say that\nyou've got a dangerous smell about\lyou!$"
+
+Unova2_Route4_2_EventScript_Npc2_Defeat:
+	.string "I see... Your strength is\ncertainly quite dangerous...$"
+
+Unova2_Route4_2_EventScript_Npc2_Post:
+	.string "Just because you're strong doesn't\nmean you can look down on those who\laren't!$"
 
 Unova2_Route4_2_EventScript_Npc3::
-	bwscript 326, 3220
+	trainerbattle_double TRAINER_B2_ROB_SAL_220, Unova2_Route4_2_EventScript_Npc3_Intro, Unova2_Route4_2_EventScript_Npc3_Defeat, Unova2_Route4_2_EventScript_Npc3_NotEnough
+	msgbox Unova2_Route4_2_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc3_Intro:
+	.string "Hey, hey!\nWe'll take care of you!$"
+
+Unova2_Route4_2_EventScript_Npc3_Defeat:
+	.string "Rob: My...my cute little Pokémon!\pSal: My baby lost!$"
+
+Unova2_Route4_2_EventScript_Npc3_Post:
+	.string "Some cute Pokémon you've got there!\pYou aren't too shabby\nof a Trainer, either!$"
+
+Unova2_Route4_2_EventScript_Npc3_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route4_2_EventScript_Npc4::
-	bwscript 326, 5220
+	trainerbattle_double TRAINER_B2_ROB_SAL_220, Unova2_Route4_2_EventScript_Npc4_Intro, Unova2_Route4_2_EventScript_Npc4_Defeat, Unova2_Route4_2_EventScript_Npc4_NotEnough
+	msgbox Unova2_Route4_2_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc4_Intro:
+	.string "Hey, hey!\nWe'll take care of you!$"
+
+Unova2_Route4_2_EventScript_Npc4_Defeat:
+	.string "Rob: My...my cute little Pokémon!\pSal: My baby lost!$"
+
+Unova2_Route4_2_EventScript_Npc4_Post:
+	.string "Some cute Pokémon you've got there!\pYou aren't too shabby\nof a Trainer, either!$"
+
+Unova2_Route4_2_EventScript_Npc4_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route4_2_EventScript_Npc5::
-	bwscript 326, 3218
+	trainerbattle_single TRAINER_B2_STANLEY_218, Unova2_Route4_2_EventScript_Npc5_Intro, Unova2_Route4_2_EventScript_Npc5_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc5_Intro:
+	.string "A motorcycle in the desert! Doesn't get\nmuch more wild than this, eh?$"
+
+Unova2_Route4_2_EventScript_Npc5_Defeat:
+	.string "Motorcycles aren't compatible with\nsand. I'm not compatible with you!$"
+
+Unova2_Route4_2_EventScript_Npc5_Post:
+	.string "Both bicycles and motorcycles get\ntheir tires stuck in the sand!$"
 
 Unova2_Route4_2_EventScript_Npc6::
-	bwscript 326, 3284
+	trainerbattle_single TRAINER_B2_SINCLAIR_284, Unova2_Route4_2_EventScript_Npc6_Intro, Unova2_Route4_2_EventScript_Npc6_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc6_Intro:
+	.string "Starting yesterday, I decided\nto become a bad dude!\lNow people will know I'm strong!$"
+
+Unova2_Route4_2_EventScript_Npc6_Defeat:
+	.string "I guess I can't just up and decide to\nbe a bad dude... It's tougher than I\lthought!$"
+
+Unova2_Route4_2_EventScript_Npc6_Post:
+	.string "I want to be like my big bro\nand have a shiny head!\pYou don't have to waste time\ndrying your hair after a shower!$"
 
 Unova2_Route4_2_EventScript_Npc7::
-	bwscript 326, 3216
+	trainerbattle_single TRAINER_B2_JOEY_216, Unova2_Route4_2_EventScript_Npc7_Intro, Unova2_Route4_2_EventScript_Npc7_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc7_Intro:
+	.string "This ain't no place for\nkids like you!$"
+
+Unova2_Route4_2_EventScript_Npc7_Defeat:
+	.string "Just who are you?\nYou looked pretty timid...$"
+
+Unova2_Route4_2_EventScript_Npc7_Post:
+	.string "All I know is that if you're a Trainer,\nyou're gonna get challenged!$"
 
 Unova2_Route4_2_EventScript_Npc8::
-	bwscript 326, 3217
+	trainerbattle_single TRAINER_B2_SILVESTER_217, Unova2_Route4_2_EventScript_Npc8_Intro, Unova2_Route4_2_EventScript_Npc8_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc8_Intro:
+	.string "My shiny head is a reflection\nof my fighting spirit!$"
+
+Unova2_Route4_2_EventScript_Npc8_Defeat:
+	.string "My shine is set to blind!$"
+
+Unova2_Route4_2_EventScript_Npc8_Post:
+	.string "My dumb little brother decided to follow\nin my footsteps and become a bad dude.\pI really wanted him to grow up\nand live respectably, though...$"
 
 Unova2_Route4_2_EventScript_Npc9::
-	bwscript 326, 3214
+	trainerbattle_single TRAINER_B2_DELL_214, Unova2_Route4_2_EventScript_Npc9_Intro, Unova2_Route4_2_EventScript_Npc9_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route4_2_EventScript_Npc9_Intro:
+	.string "Hey, you!\nStop right there!$"
+
+Unova2_Route4_2_EventScript_Npc9_Defeat:
+	.string "There's no stopping you!\nOne might call you unstoppable!$"
+
+Unova2_Route4_2_EventScript_Npc9_Post:
+	.string "Go all out while you're still young!$"
+
 Unova2_Route4_2_EventScript_Npc10::
-	bwscript 326, 3215
+	trainerbattle_single TRAINER_B2_NEAGLE_215, Unova2_Route4_2_EventScript_Npc10_Intro, Unova2_Route4_2_EventScript_Npc10_Defeat
+	msgbox Unova2_Route4_2_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route4_2_EventScript_Npc10_Intro:
+	.string "What's a kid like you doing\nwandering around these parts?$"
+
+Unova2_Route4_2_EventScript_Npc10_Defeat:
+	.string "To have bested an officer like me...\nWhat kind of kid are you?!$"
+
+Unova2_Route4_2_EventScript_Npc10_Post:
+	.string "An officer's job is to keep patrolling\neven when nothing's going on!$"
 
 Unova2_Route4_2_EventScript_Npc25::
 	bwscript 326, 8

@@ -15,32 +15,105 @@ Unova2_Route18_EventScript_Npc2::
 	end
 
 Unova2_Route18_EventScript_Npc3::
-	bwscript 387, 3423
+	trainerbattle_double TRAINER_B2_GINA_423, Unova2_Route18_EventScript_Npc3_Intro, Unova2_Route18_EventScript_Npc3_Defeat, Unova2_Route18_EventScript_Npc3_NotEnough
+	msgbox Unova2_Route18_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route18_EventScript_Npc3_Intro:
+	.string "I may have been a Trainer for a very\nlong time, but I haven't gotten rusty!$"
+
+Unova2_Route18_EventScript_Npc3_Defeat:
+	.string "I couldn't battle the way I pictured it\nin my head...$"
+
+Unova2_Route18_EventScript_Npc3_Post:
+	.string "My skills may not be rusty, but it seems\nmy spirit might not be up to snuff...\lGetting too used to things is\lfrightening.$"
+
+Unova2_Route18_EventScript_Npc3_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route18_EventScript_Npc4::
-	bwscript 387, 3420
+	trainerbattle_single TRAINER_B2_VINCENT_420, Unova2_Route18_EventScript_Npc4_Intro, Unova2_Route18_EventScript_Npc4_Defeat
+	msgbox Unova2_Route18_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route18_EventScript_Npc4_Intro:
+	.string "Down in a valley...\nyou and I face each other...$"
+
+Unova2_Route18_EventScript_Npc4_Defeat:
+	.string "If you were the challenger, I'm sure\neven Team Plasma would fall before you!$"
+
+Unova2_Route18_EventScript_Npc4_Post:
+	.string "Even if Team Plasma had succeeded in\nreleasing all of the Pokémon...\pI'm sure that people would have just\nfound other ways to fight.$"
 
 Unova2_Route18_EventScript_Npc5::
-	bwscript 387, 3424
+	trainerbattle_single TRAINER_B2_ZACHARY_424, Unova2_Route18_EventScript_Npc5_Intro, Unova2_Route18_EventScript_Npc5_Defeat
+	msgbox Unova2_Route18_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route18_EventScript_Npc5_Intro:
+	.string "Oh no, I won't let a precious training\npartner get away that easily!$"
+
+Unova2_Route18_EventScript_Npc5_Defeat:
+	.string "A battle against a Trainer really is the\nbest training!$"
+
+Unova2_Route18_EventScript_Npc5_Post:
+	.string "Looking for training partners over\nhere!\pI wouldn't say no to a girlfriend,\neither!$"
 
 Unova2_Route18_EventScript_Npc6::
-	bwscript 387, 3419
+	trainerbattle_single TRAINER_B2_STEPHEN_419, Unova2_Route18_EventScript_Npc6_Intro, Unova2_Route18_EventScript_Npc6_Defeat
+	msgbox Unova2_Route18_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route18_EventScript_Npc6_Intro:
+	.string "When I look down from a high place,\nI feel very good!\pPokémon battles are the same! I will\nfight looking down from the heights!$"
+
+Unova2_Route18_EventScript_Npc6_Defeat:
+	.string "You're great!\nI can't help but look up to you!$"
+
+Unova2_Route18_EventScript_Npc6_Post:
+	.string "We climb mountains because,\nno matter how hard it is,\lthe higher we climb,\lthe closer we get to the sky!$"
 
 Unova2_Route18_EventScript_Npc7::
-	bwscript 387, 3421
+	trainerbattle_single TRAINER_B2_CHESTER_421, Unova2_Route18_EventScript_Npc7_Intro, Unova2_Route18_EventScript_Npc7_Defeat
+	msgbox Unova2_Route18_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route18_EventScript_Npc7_Intro:
+	.string "Your Pokémon and your strategy!\nI'll be taking notes on both!$"
+
+Unova2_Route18_EventScript_Npc7_Defeat:
+	.string "Now that I am a Veteran, I find there is\nso much more to learn...$"
+
+Unova2_Route18_EventScript_Npc7_Post:
+	.string "Stronger Pokémon than anyone else...\nAn unbeatable strategy...\pThere are no such certitudes in\nPokémon battle...and that is why it is so\ldeep!$"
 
 Unova2_Route18_EventScript_Npc8::
-	bwscript 387, 3425
+	trainerbattle_single TRAINER_B2_WENDY_425, Unova2_Route18_EventScript_Npc8_Intro, Unova2_Route18_EventScript_Npc8_Defeat
+	msgbox Unova2_Route18_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route18_EventScript_Npc8_Intro:
+	.string "Fights have their own rhythms!\pI wonder whose Pokémon\ncan fight rhythmically.$"
+
+Unova2_Route18_EventScript_Npc8_Defeat:
+	.string "Your Pokémon!\nTheir movements are right on the beat!$"
+
+Unova2_Route18_EventScript_Npc8_Post:
+	.string "If my rhythm and the Pokémon's rhythm\nare in sync, then I'm plenty happy!$"
+
 Unova2_Route18_EventScript_Npc9::
-	bwscript 387, 3422
+	trainerbattle_single TRAINER_B2_MAYA_422, Unova2_Route18_EventScript_Npc9_Intro, Unova2_Route18_EventScript_Npc9_Defeat
+	msgbox Unova2_Route18_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route18_EventScript_Npc9_Intro:
+	.string "I come to bear upon you now like a\ndragon from above...!$"
+
+Unova2_Route18_EventScript_Npc9_Defeat:
+	.string "Salamence... Even in defeat, you are the\nmost noble of Pokémon.$"
+
+Unova2_Route18_EventScript_Npc9_Post:
+	.string "A lone island in a distant sea...\nA steep and treacherous ravine...\pYes, this is what the noble and powerful\nDragon-type Pokémon is like.$"
 
 Unova2_Route18_EventScript_Npc10::
 	bwscript 387, 2

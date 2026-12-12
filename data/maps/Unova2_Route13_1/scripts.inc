@@ -23,28 +23,93 @@ Unova2_Route13_1_EventScript_Npc4::
 	end
 
 Unova2_Route13_1_EventScript_Npc5::
-	bwscript 370, 3133
+	trainerbattle_single TRAINER_B2_ANGI_133, Unova2_Route13_1_EventScript_Npc5_Intro, Unova2_Route13_1_EventScript_Npc5_Defeat
+	msgbox Unova2_Route13_1_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_1_EventScript_Npc5_Intro:
+	.string "To battle in a high-up place...\pThis is the perfect situation for\nan Ace Trainer such as I!$"
+
+Unova2_Route13_1_EventScript_Npc5_Defeat:
+	.string "To tell the truth...\nI'm actually afraid of heights...$"
+
+Unova2_Route13_1_EventScript_Npc5_Post:
+	.string "Overcoming one's fears is an important\npart of being an Ace Trainer!\pBut still, I hate being up so high...$"
 
 Unova2_Route13_1_EventScript_Npc6::
-	bwscript 370, 3286
+	trainerbattle_single TRAINER_B2_JONES_286, Unova2_Route13_1_EventScript_Npc6_Intro, Unova2_Route13_1_EventScript_Npc6_Defeat
+	msgbox Unova2_Route13_1_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_1_EventScript_Npc6_Intro:
+	.string "Check out my Alomomola! It took\nme 100 Poké Balls to catch it!$"
+
+Unova2_Route13_1_EventScript_Npc6_Defeat:
+	.string "I guess the number of Poké Balls I used\nto catch my Pokémon doesn't mean much\lin a battle...$"
+
+Unova2_Route13_1_EventScript_Npc6_Post:
+	.string "There are other Alomomola, but I feel\nlike I was destined to be with this one!$"
 
 Unova2_Route13_1_EventScript_Npc7::
-	bwscript 370, 3287
+	trainerbattle_single TRAINER_B2_DAMON_287, Unova2_Route13_1_EventScript_Npc7_Intro, Unova2_Route13_1_EventScript_Npc7_Defeat
+	msgbox Unova2_Route13_1_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route13_1_EventScript_Npc7_Intro:
+	.string "Argh! It got away! I almost caught it,\ntoo! Times like this call for a Pokémon\lbattle!$"
+
+Unova2_Route13_1_EventScript_Npc7_Defeat:
+	.string "Phew! I lost again, but it was nice\nto take my mind off fishing for a bit!$"
+
+Unova2_Route13_1_EventScript_Npc7_Post:
+	.string "You've got to remain optimistic if\nyou want to be a good Fisherman!\lEven if your catch gets away,\lthere's no use crying about it!$"
+
 Unova2_Route13_1_EventScript_Npc12::
-	bwscript 370, 3290
+	trainerbattle_single TRAINER_B2_LAURA_290, Unova2_Route13_1_EventScript_Npc12_Intro, Unova2_Route13_1_EventScript_Npc12_Defeat
+	msgbox Unova2_Route13_1_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_1_EventScript_Npc12_Intro:
+	.string "A woman standing alone with a parasol\nin one hand at the beach...\lHi... Please have a battle with me.$"
+
+Unova2_Route13_1_EventScript_Npc12_Defeat:
+	.string "The parasol can block ultraviolet rays,\nbut it can't block moves...$"
+
+Unova2_Route13_1_EventScript_Npc12_Post:
+	.string "I heard a parasol is a must\non the beach...\lBut I'm the only one who has one?$"
 
 Unova2_Route13_1_EventScript_Npc13::
 	bwscript 370, 6
 	end
 
 Unova2_Route13_1_EventScript_Npc14::
-	bwscript 370, 3295
+	trainerbattle_double TRAINER_B2_DIANNE_295, Unova2_Route13_1_EventScript_Npc14_Intro, Unova2_Route13_1_EventScript_Npc14_Defeat, Unova2_Route13_1_EventScript_Npc14_NotEnough, Unova2_Route13_1_EventScript_Npc14_Prize
+	msgbox Unova2_Route13_1_EventScript_Npc14_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_1_EventScript_Npc14_Prize:
+	msgbox Unova2_Route13_1_EventScript_Npc14_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_Route13_1_EventScript_Npc14_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route13_1_EventScript_Npc14_Intro:
+	.string "The power of three come together as\none! Let's have a Triple Battle!$"
+
+Unova2_Route13_1_EventScript_Npc14_Defeat:
+	.string "Everyone coming together as one...\nWhat great teamwork that was!$"
+
+Unova2_Route13_1_EventScript_Npc14_Post:
+	.string "Everyone coming together as one...\nWhat great teamwork that was!$"
+
+Unova2_Route13_1_EventScript_Npc14_PrizeOffer:
+	.string "Your great display of teamwork\nimpressed me, so I'd like to give you\lthis!$"
+
+Unova2_Route13_1_EventScript_Npc14_After:
+	.string "In a Triple Battle, your Pokémon have\nmore than triple the power!\lIt's a true test of a Trainer's skill!$"
+
+Unova2_Route13_1_EventScript_Npc14_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route13_1_EventScript_Npc15::
 	finditem ITEM_MAX_REPEL, 1

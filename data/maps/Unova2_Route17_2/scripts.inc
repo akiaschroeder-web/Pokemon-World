@@ -3,8 +3,18 @@ Unova2_Route17_2_MapScripts::
 	.byte 0
 
 Unova2_Route17_2_EventScript_Npc1::
-	bwscript 423, 3413
+	trainerbattle_single TRAINER_B2_LYDON_413, Unova2_Route17_2_EventScript_Npc1_Intro, Unova2_Route17_2_EventScript_Npc1_Defeat
+	msgbox Unova2_Route17_2_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route17_2_EventScript_Npc1_Intro:
+	.string "Fishermen read the flow of water\nor the flow of a battle!$"
+
+Unova2_Route17_2_EventScript_Npc1_Defeat:
+	.string "The flow of the battle...\nIt's too wild to follow!$"
+
+Unova2_Route17_2_EventScript_Npc1_Post:
+	.string "The flow of water here on Route 17\nis very wild.\pIf you don't tap into it well,\nyou cannot go where you want!$"
 
 Unova2_Route17_2_EventScript_Npc6::
 	finditem ITEM_BLUE_SHARD, 1

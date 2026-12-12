@@ -3,8 +3,18 @@ Unova2_VictoryRoad_Z593_MapScripts::
 	.byte 0
 
 Unova2_VictoryRoad_Z593_EventScript_Npc0::
-	bwscript 593, 3612
+	trainerbattle_single TRAINER_B2_HUGO_612, Unova2_VictoryRoad_Z593_EventScript_Npc0_Intro, Unova2_VictoryRoad_Z593_EventScript_Npc0_Defeat
+	msgbox Unova2_VictoryRoad_Z593_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z593_EventScript_Npc0_Intro:
+	.string "The endless cycle of wins and losses...\nWill it always continue?$"
+
+Unova2_VictoryRoad_Z593_EventScript_Npc0_Defeat:
+	.string "Every win and loss is a precious memory.$"
+
+Unova2_VictoryRoad_Z593_EventScript_Npc0_Post:
+	.string "Fighting together with a young kid like\nyou makes me feel young again myself.$"
 
 Unova2_VictoryRoad_Z593_EventScript_Npc1::
 	finditem ITEM_DRAGON_SCALE, 1

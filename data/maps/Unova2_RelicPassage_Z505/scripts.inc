@@ -7,16 +7,46 @@ Unova2_RelicPassage_Z505_EventScript_Npc0::
 	end
 
 Unova2_RelicPassage_Z505_EventScript_Npc1::
-	bwscript 505, 3566
+	trainerbattle_single TRAINER_B2_EILEEN_566, Unova2_RelicPassage_Z505_EventScript_Npc1_Intro, Unova2_RelicPassage_Z505_EventScript_Npc1_Defeat
+	msgbox Unova2_RelicPassage_Z505_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicPassage_Z505_EventScript_Npc1_Intro:
+	.string "My path and yours...\nThey cross here and now...$"
+
+Unova2_RelicPassage_Z505_EventScript_Npc1_Defeat:
+	.string "Now that I think about it, I've come\nquite far...$"
+
+Unova2_RelicPassage_Z505_EventScript_Npc1_Post:
+	.string "I am going wherever I can have glorious\nbattles against new people...\pIt sounds quite daring, doesn't it?$"
 
 Unova2_RelicPassage_Z505_EventScript_Npc2::
-	bwscript 505, 3564
+	trainerbattle_single TRAINER_B2_RANDALL_564, Unova2_RelicPassage_Z505_EventScript_Npc2_Intro, Unova2_RelicPassage_Z505_EventScript_Npc2_Defeat
+	msgbox Unova2_RelicPassage_Z505_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_RelicPassage_Z505_EventScript_Npc2_Intro:
+	.string "First, one big last gulp...\pHold your breath!$"
+
+Unova2_RelicPassage_Z505_EventScript_Npc2_Defeat:
+	.string "Puaaahhh!\n...Holding your breath is really tough!$"
+
+Unova2_RelicPassage_Z505_EventScript_Npc2_Post:
+	.string "The air that I just breathed in...\pIt could actually be really ancient air\nthat hasn't changed for ages, you\lknow?$"
+
 Unova2_RelicPassage_Z505_EventScript_Npc3::
-	bwscript 505, 3562
+	trainerbattle_single TRAINER_B2_KEITH_562, Unova2_RelicPassage_Z505_EventScript_Npc3_Intro, Unova2_RelicPassage_Z505_EventScript_Npc3_Defeat
+	msgbox Unova2_RelicPassage_Z505_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicPassage_Z505_EventScript_Npc3_Intro:
+	.string "Hold up! Did you know this path was\nsupposedly made ages and ages ago?$"
+
+Unova2_RelicPassage_Z505_EventScript_Npc3_Defeat:
+	.string "S-sorry...\nI just got so excited...$"
+
+Unova2_RelicPassage_Z505_EventScript_Npc3_Post:
+	.string "Did people really make a tunnel this\nlong all those ages ago?\pNo, they must have had many Pokémon\nhelping them with the work.\pOr they might have been forcing the\nPokémon to help...$"
 
 Unova2_RelicPassage_Z505_EventScript_Npc4::
 	bwscript 505, 10000

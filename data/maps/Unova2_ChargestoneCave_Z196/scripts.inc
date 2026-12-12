@@ -23,16 +23,72 @@ Unova2_ChargestoneCave_Z196_EventScript_Npc4::
 	end
 
 Unova2_ChargestoneCave_Z196_EventScript_Npc5::
-	bwscript 196, 3543
+	trainerbattle_single TRAINER_B2_BRIANA_543, Unova2_ChargestoneCave_Z196_EventScript_Npc5_Intro, Unova2_ChargestoneCave_Z196_EventScript_Npc5_Defeat, Unova2_ChargestoneCave_Z196_EventScript_Npc5_Prize
+	msgbox Unova2_ChargestoneCave_Z196_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc5_Prize:
+	msgbox Unova2_ChargestoneCave_Z196_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHESTO_BERRY
+	msgbox Unova2_ChargestoneCave_Z196_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc5_Intro:
+	.string "There was a whisper on the wind that\ntold me of your coming!$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc5_Defeat:
+	.string "I will become the wind and blow...$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc5_Post:
+	.string "I will become the wind and blow...$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc5_PrizeOffer:
+	.string "Oh! I almost forgot!\nI found some Chesto Berries, so...$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc5_After:
+	.string "Wind blows into caves when you're\nclose to an entrance or exit.$"
 
 Unova2_ChargestoneCave_Z196_EventScript_Npc6::
-	bwscript 196, 3542
+	trainerbattle_single TRAINER_B2_LUMI_542, Unova2_ChargestoneCave_Z196_EventScript_Npc6_Intro, Unova2_ChargestoneCave_Z196_EventScript_Npc6_Defeat
+	msgbox Unova2_ChargestoneCave_Z196_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ChargestoneCave_Z196_EventScript_Npc6_Intro:
+	.string "I love this place! The electricity\ncharges up my inspiration!$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc6_Defeat:
+	.string "Aha!\nThat made a lightbulb go on in my head!$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc6_Post:
+	.string "When a person moves,\nelectric signals travel in the body!\pAlso, when a person has an inspiration,\nelectric signals travel to the brain!$"
+
 Unova2_ChargestoneCave_Z196_EventScript_Npc7::
-	bwscript 196, 3671
+	trainerbattle_single TRAINER_B2_KIT_671, Unova2_ChargestoneCave_Z196_EventScript_Npc7_Intro, Unova2_ChargestoneCave_Z196_EventScript_Npc7_Defeat, Unova2_ChargestoneCave_Z196_EventScript_Npc7_Heal
+Unova2_ChargestoneCave_Z196_EventScript_Npc7_Heal:
+	msgbox Unova2_ChargestoneCave_Z196_EventScript_Npc7_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_ChargestoneCave_Z196_EventScript_Npc7_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc7_Intro:
+	.string "I'll battle Pokémon even if I can't\nfind a pulse!$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc7_Defeat:
+	.string "It wasn't just a pulse I couldn't\nfind... I couldn't get the prize either...$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc7_Post:
+	.string "It wasn't just a pulse I couldn't\nfind... I couldn't get the prize either...$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc7_HealOffer:
+	.string "I may have lost the prize, but I'll still\nmake your Pokémon healthy and hearty!$"
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc7_Healed:
+	.string "To make people healthy,\nDoctors go where they are needed.$"
 
 Unova2_ChargestoneCave_Z196_EventScript_Sign1::
 	bwscript 196, 0

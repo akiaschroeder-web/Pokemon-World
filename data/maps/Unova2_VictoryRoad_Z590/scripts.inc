@@ -30,32 +30,126 @@ Unova2_VictoryRoad_Z590_EventScript_Npc3::
 	end
 
 Unova2_VictoryRoad_Z590_EventScript_Npc4::
-	bwscript 590, 3602
+	trainerbattle_single TRAINER_B2_WEBSTER_602, Unova2_VictoryRoad_Z590_EventScript_Npc4_Intro, Unova2_VictoryRoad_Z590_EventScript_Npc4_Defeat
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc4_Intro:
+	.string "Behold the blinding brilliance of my\nmany Gym Badges!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc4_Defeat:
+	.string "Your skill is too brilliant to behold!\nIt's so bright that I can't see\lanything!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc4_Post:
+	.string "That Badge you have there...\pNo, it is your skill and the Pokémon with\nyou that are so brilliantly shining!$"
 
 Unova2_VictoryRoad_Z590_EventScript_Npc5::
-	bwscript 590, 3603
+	trainerbattle_single TRAINER_B2_SHANTA_603, Unova2_VictoryRoad_Z590_EventScript_Npc5_Intro, Unova2_VictoryRoad_Z590_EventScript_Npc5_Defeat
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc5_Intro:
+	.string "Something about you reminds me of that\nTrainer from two years ago...$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc5_Defeat:
+	.string "Yes, that mix of kindness and power is\njust like that Trainer!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc5_Post:
+	.string "I wonder where that Trainer is now...$"
 
 Unova2_VictoryRoad_Z590_EventScript_Npc6::
-	bwscript 590, 3657
+	trainerbattle_single TRAINER_B2_ABRAHAM_657, Unova2_VictoryRoad_Z590_EventScript_Npc6_Intro, Unova2_VictoryRoad_Z590_EventScript_Npc6_Defeat
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc6_Intro:
+	.string "I just felt a great wind...\nAre you the one who kicked it up?$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc6_Defeat:
+	.string "This defeat will also be blown far\naway...$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc6_Post:
+	.string "You are the wind.\pA supple and comforting wind blowing\nthrough Victory Road!$"
 
 Unova2_VictoryRoad_Z590_EventScript_Npc7::
-	bwscript 590, 3659
+	trainerbattle_single TRAINER_B2_ELLE_659, Unova2_VictoryRoad_Z590_EventScript_Npc7_Intro, Unova2_VictoryRoad_Z590_EventScript_Npc7_Defeat, Unova2_VictoryRoad_Z590_EventScript_Npc7_Prize
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc7_Prize:
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RAWST_BERRY
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc7_Intro:
+	.string "A heated battle is good, but get too\nhot and you might end up getting\lburned!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc7_Defeat:
+	.string "Amazing...\nI think I got a bit singed.$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc7_Post:
+	.string "Amazing...\nI think I got a bit singed.$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc7_PrizeOffer:
+	.string "If you get burned, be sure to use this!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc7_After:
+	.string "Burning competitiveness and cool\nlogic...\pYou'll need both if you're going to go\nup against the Pokémon League.$"
 
 Unova2_VictoryRoad_Z590_EventScript_Npc8::
-	bwscript 590, 3658
+	trainerbattle_single TRAINER_B2_EDDIE_658, Unova2_VictoryRoad_Z590_EventScript_Npc8_Intro, Unova2_VictoryRoad_Z590_EventScript_Npc8_Defeat, Unova2_VictoryRoad_Z590_EventScript_Npc8_Prize
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc8_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc8_Prize:
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc8_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHERI_BERRY
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc8_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc8_Intro:
+	.string "I'm gonna numb you and your Pokémon!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc8_Defeat:
+	.string "Unbelievable!\nI was the one struck numb...?$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc8_Post:
+	.string "Unbelievable!\nI was the one struck numb...?$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc8_PrizeOffer:
+	.string "This is the best thing for when you're\nreally numb.$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc8_After:
+	.string "A fighting style overflowing with power\nor a strategy that excels technically...\lIt depends on the Pokémon, see!$"
 
 Unova2_VictoryRoad_Z590_EventScript_Npc9::
-	bwscript 590, 3603
+	trainerbattle_single TRAINER_B2_SHANTA_603, Unova2_VictoryRoad_Z590_EventScript_Npc9_Intro, Unova2_VictoryRoad_Z590_EventScript_Npc9_Defeat
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VictoryRoad_Z590_EventScript_Npc9_Intro:
+	.string "Something about you reminds me of that\nTrainer from two years ago...$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc9_Defeat:
+	.string "Yes, that mix of kindness and power is\njust like that Trainer!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc9_Post:
+	.string "I wonder where that Trainer is now...$"
+
 Unova2_VictoryRoad_Z590_EventScript_Npc10::
-	bwscript 590, 3602
+	trainerbattle_single TRAINER_B2_WEBSTER_602, Unova2_VictoryRoad_Z590_EventScript_Npc10_Intro, Unova2_VictoryRoad_Z590_EventScript_Npc10_Defeat
+	msgbox Unova2_VictoryRoad_Z590_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z590_EventScript_Npc10_Intro:
+	.string "Behold the blinding brilliance of my\nmany Gym Badges!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc10_Defeat:
+	.string "Your skill is too brilliant to behold!\nIt's so bright that I can't see\lanything!$"
+
+Unova2_VictoryRoad_Z590_EventScript_Npc10_Post:
+	.string "That Badge you have there...\pNo, it is your skill and the Pokémon with\nyou that are so brilliantly shining!$"
 
 Unova2_VictoryRoad_Z590_EventScript_Sign0::
 	bwscript 590, 0

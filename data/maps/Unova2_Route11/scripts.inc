@@ -25,16 +25,70 @@ Unova2_Route11_EventScript_Npc3::
 	end
 
 Unova2_Route11_EventScript_Npc4::
-	bwscript 365, 3303
+	trainerbattle_single TRAINER_B2_MAGNOLIA_303, Unova2_Route11_EventScript_Npc4_Intro, Unova2_Route11_EventScript_Npc4_Defeat
+	msgbox Unova2_Route11_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route11_EventScript_Npc4_Intro:
+	.string "I'm proud of my Pokémon, which\nI raised with love and care!$"
+
+Unova2_Route11_EventScript_Npc4_Defeat:
+	.string "Looks like I lost to you in the\nlove-and-care department... You're\lamazing!$"
+
+Unova2_Route11_EventScript_Npc4_Post:
+	.string "If you don't raise your Pokémon with\nlove and care, they'll grow up to be\lsad Pokémon that don't want to battle!$"
 
 Unova2_Route11_EventScript_Npc5::
-	bwscript 365, 3305
+	trainerbattle_single TRAINER_B2_CROFTON_305, Unova2_Route11_EventScript_Npc5_Intro, Unova2_Route11_EventScript_Npc5_Defeat, Unova2_Route11_EventScript_Npc5_Prize
+	msgbox Unova2_Route11_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_Route11_EventScript_Npc6::
-	bwscript 365, 3304
+Unova2_Route11_EventScript_Npc5_Prize:
+	msgbox Unova2_Route11_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ASPEAR_BERRY
+	msgbox Unova2_Route11_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route11_EventScript_Npc5_Intro:
+	.string "I trained my body and mind\nby standing under a waterfall!\lNothing will faze me now!$"
+
+Unova2_Route11_EventScript_Npc5_Defeat:
+	.string "What...\nI mean, how?$"
+
+Unova2_Route11_EventScript_Npc5_Post:
+	.string "What...\nI mean, how?$"
+
+Unova2_Route11_EventScript_Npc5_PrizeOffer:
+	.string "I admit your strength\nand give you this gift!$"
+
+Unova2_Route11_EventScript_Npc5_After:
+	.string "Maybe I should train my body and mind\nby standing under a waterfall!\pI can get clean while I'm at it!$"
+
+Unova2_Route11_EventScript_Npc6::
+	trainerbattle_single TRAINER_B2_THALIA_304, Unova2_Route11_EventScript_Npc6_Intro, Unova2_Route11_EventScript_Npc6_Defeat, Unova2_Route11_EventScript_Npc6_Prize
+	msgbox Unova2_Route11_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route11_EventScript_Npc6_Prize:
+	msgbox Unova2_Route11_EventScript_Npc6_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_ASPEAR_BERRY
+	msgbox Unova2_Route11_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route11_EventScript_Npc6_Intro:
+	.string "My Pokémon and I spend so much time\ntogether, we don't need words\lto understand one another.\pDo you think you can win against us?$"
+
+Unova2_Route11_EventScript_Npc6_Defeat:
+	.string "You can understand each other\nvery well, too!$"
+
+Unova2_Route11_EventScript_Npc6_Post:
+	.string "You can understand each other\nvery well, too!$"
+
+Unova2_Route11_EventScript_Npc6_PrizeOffer:
+	.string "When you see this Berry,\nplease remember us!$"
+
+Unova2_Route11_EventScript_Npc6_After:
+	.string "The best part about being a\nPokémon Ranger is that you get\lto spend time with Pokémon!$"
 
 Unova2_Route11_EventScript_Npc7::
 	bwscript 365, 10521

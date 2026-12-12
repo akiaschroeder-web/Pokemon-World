@@ -3,16 +3,46 @@ Unova2_ClayTunnel_Z507_MapScripts::
 	.byte 0
 
 Unova2_ClayTunnel_Z507_EventScript_Npc0::
-	bwscript 507, 3488
+	trainerbattle_single TRAINER_B2_MANUEL_488, Unova2_ClayTunnel_Z507_EventScript_Npc0_Intro, Unova2_ClayTunnel_Z507_EventScript_Npc0_Defeat
+	msgbox Unova2_ClayTunnel_Z507_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc0_Intro:
+	.string "The tunnel to Twist Mountain is\ncomplete! I heard that and came\lrunning!$"
+
+Unova2_ClayTunnel_Z507_EventScript_Npc0_Defeat:
+	.string "I never heard that there were Trainers\nthis strong, though...$"
+
+Unova2_ClayTunnel_Z507_EventScript_Npc0_Post:
+	.string "Apparently the soil here in this tunnel\nis quite like that in the ruins in\lHoenn...$"
 
 Unova2_ClayTunnel_Z507_EventScript_Npc1::
-	bwscript 507, 3490
+	trainerbattle_single TRAINER_B2_HERMAN_490, Unova2_ClayTunnel_Z507_EventScript_Npc1_Intro, Unova2_ClayTunnel_Z507_EventScript_Npc1_Defeat
+	msgbox Unova2_ClayTunnel_Z507_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ClayTunnel_Z507_EventScript_Npc1_Intro:
+	.string "We dig and we dig until we break\nthrough! What could be waiting on the\lother side?$"
+
+Unova2_ClayTunnel_Z507_EventScript_Npc1_Defeat:
+	.string "You broke through!$"
+
+Unova2_ClayTunnel_Z507_EventScript_Npc1_Post:
+	.string "Sweat dripping, chips flying,\ncrushing through rock and stone!\lThis is when I really feel alive!$"
+
 Unova2_ClayTunnel_Z507_EventScript_Npc2::
-	bwscript 507, 3491
+	trainerbattle_single TRAINER_B2_PAUL_491, Unova2_ClayTunnel_Z507_EventScript_Npc2_Intro, Unova2_ClayTunnel_Z507_EventScript_Npc2_Defeat
+	msgbox Unova2_ClayTunnel_Z507_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc2_Intro:
+	.string "Even after we finish constructing this\ntunnel, my Drill Pokémon won't ever\lstop! They can't be stopped!$"
+
+Unova2_ClayTunnel_Z507_EventScript_Npc2_Defeat:
+	.string "You stopped my Drill Pokémon?!$"
+
+Unova2_ClayTunnel_Z507_EventScript_Npc2_Post:
+	.string "Watch our Pokémon's dynamic forms as\nthey crush through the bedrock!\pI can't imagine ever building another\ntunnel without the help of Pokémon!$"
 
 Unova2_ClayTunnel_Z507_EventScript_Npc3::
 	bwscript 507, 10000

@@ -19,36 +19,116 @@ Unova2_PlasmaFrigate_Z564_OnFrameTable:
 	.2byte 0
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc0::
-	bwscript 564, 3445
+	trainerbattle_single TRAINER_B2_GRUNT_445, Unova2_PlasmaFrigate_Z564_EventScript_Npc0_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc0_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc0_Intro:
+	.string "...I trained myself endlessly for two\nyears to get justice for Team Plasma!\pI won't lose to anyone anymore!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc0_Defeat:
+	.string "...But if I lose, I won't be able to carry\nout my justice!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc0_Post:
+	.string "My plan for justice!\pI will carry it out no matter what\nanyone says! No matter what!\pNot that you'd know anything about\nthat!$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc1::
-	bwscript 564, 3446
+	trainerbattle_single TRAINER_B2_GRUNT_446, Unova2_PlasmaFrigate_Z564_EventScript_Npc1_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc1_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc1_Intro:
+	.string "The fighting furies:\nwe are Team Plasma!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc1_Defeat:
+	.string "What's a strong Trainer, huh?\nJust someone who uses their Pokémon?!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc1_Post:
+	.string "Strong Trainers don't care anything\nabout their Pokémon!\pThey're just bullies who force them to\nget stronger no matter how hard it is!$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc2::
-	bwscript 564, 3447
+	trainerbattle_single TRAINER_B2_GRUNT_447, Unova2_PlasmaFrigate_Z564_EventScript_Npc2_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc2_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc2_Intro:
+	.string "I will use Team Plasma's science to\nbring out my Pokémon's greatest power!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc2_Defeat:
+	.string "Why are you strong? You're just a\nnormal person...not even that! You're\ljust a kid!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc2_Post:
+	.string "We in Team Plasma force our Pokémon to\nuse their powers to the max!\pRelease Pokémon? Why would we do\nsomething so bothersome as that?$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc3::
-	bwscript 564, 3448
+	trainerbattle_single TRAINER_B2_GRUNT_448, Unova2_PlasmaFrigate_Z564_EventScript_Npc3_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc3_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc3_Intro:
+	.string "Pokémon Trainers are nothing more than\nrestraints on the legs of their\lPokémon!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc3_Defeat:
+	.string "What?! You can actually draw out the\npower of your Pokémon?!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc3_Post:
+	.string "...If Pokémon stay with Trainers,\nthey'll be soft and won't ever be able\lto draw on their true power.\p...Do you think that is true?$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc4::
-	bwscript 564, 3452
+	trainerbattle_single TRAINER_B2_GRUNT_452, Unova2_PlasmaFrigate_Z564_EventScript_Npc4_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc4_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc4_Intro:
+	.string "Even if we don't have our hero anymore,\nwe still won't lose!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc4_Defeat:
+	.string "Plasmaaaa!\nGlory to Team Plasma!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc4_Post:
+	.string "Maybe if Team Plasma can take over the\nUnova region, our king will come back...$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc5::
-	bwscript 564, 3453
+	trainerbattle_single TRAINER_B2_GRUNT_453, Unova2_PlasmaFrigate_Z564_EventScript_Npc5_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc5_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc5_Intro:
+	.string "We won't tolerate people\nwho have different ideas!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc5_Defeat:
+	.string "Argh...\nI won't forgive you!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc5_Post:
+	.string "I repeat! We won't tolerate people\nwho have different ideas!\pIf Team Plasma takes over the world,\nthen everyone will think the same way!$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc6::
-	bwscript 564, 3454
+	trainerbattle_single TRAINER_B2_GRUNT_454, Unova2_PlasmaFrigate_Z564_EventScript_Npc6_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc6_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PlasmaFrigate_Z564_EventScript_Npc6_Intro:
+	.string "It's not just our outfits that have\nchanged around here!\pWe're not living for the Pokémon\nanymore, but for ourselves!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc6_Defeat:
+	.string "Whyyyy...?$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc6_Post:
+	.string "Our king abandoned us...\pWe couldn't survive unless we changed\nthe way we thought...$"
+
 Unova2_PlasmaFrigate_Z564_EventScript_Npc7::
-	bwscript 564, 3449
+	trainerbattle_single TRAINER_B2_GRUNT_449, Unova2_PlasmaFrigate_Z564_EventScript_Npc7_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc7_Defeat
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc7_Intro:
+	.string "Everyone who isn't in Team Plasma is\nan enemy!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc7_Defeat:
+	.string "...I hate you!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc7_Post:
+	.string "I hate the world! I don't need a world\nthat doesn't recognize me!\pThat's why I'll mess with you all as a\nmember of Team Plasma!$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc8::
 	bwscript 564, 2000
@@ -95,8 +175,32 @@ Unova2_PlasmaFrigate_Z564_EventScript_Npc18::
 	end
 
 Unova2_PlasmaFrigate_Z564_EventScript_Npc19::
-	bwscript 564, 3811
+	trainerbattle_single TRAINER_B2_JULIUS_811, Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Intro, Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Defeat, Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Heal
+Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Heal:
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc19_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Intro:
+	.string "If Team Plasma takes over the world,\nthere should be fewer Pokémon injured.$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Defeat:
+	.string "Grr... Tell me! Please!\nJust what is a Pokémon battle?!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Post:
+	.string "Grr... Tell me! Please!\nJust what is a Pokémon battle?!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc19_HealOffer:
+	.string "Injured Pokémon have both enemies\nand friends!$"
+
+Unova2_PlasmaFrigate_Z564_EventScript_Npc19_Healed:
+	.string "Don't you think there will be less war if\nTeam Plasma takes over the world?$"
 
 Unova2_PlasmaFrigate_Z564_EventScript_Sign0::
 	bwscript 564, 19

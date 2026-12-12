@@ -8,28 +8,88 @@ Unova2_UndellaBay_OnTransition:
 	end
 
 Unova2_UndellaBay_EventScript_Npc0::
-	bwscript 240, 3313
+	trainerbattle_single TRAINER_B2_SUMMER_313, Unova2_UndellaBay_EventScript_Npc0_Intro, Unova2_UndellaBay_EventScript_Npc0_Defeat
+	msgbox Unova2_UndellaBay_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_UndellaBay_EventScript_Npc0_Intro:
+	.string "I'm showing off the sea\nto my beloved Pokémon...$"
+
+Unova2_UndellaBay_EventScript_Npc0_Defeat:
+	.string "Wow!\nHow powerful!$"
+
+Unova2_UndellaBay_EventScript_Npc0_Post:
+	.string "I want to see all kinds of scenery!\pYou can only truly have hope for\ntomorrow when you learn how big\lthe world is and how small you are!$"
 
 Unova2_UndellaBay_EventScript_Npc1::
-	bwscript 240, 3317
+	trainerbattle_single TRAINER_B2_ARISSA_317, Unova2_UndellaBay_EventScript_Npc1_Intro, Unova2_UndellaBay_EventScript_Npc1_Defeat
+	msgbox Unova2_UndellaBay_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_UndellaBay_EventScript_Npc1_Intro:
+	.string "Seeing a Pokémon use its best moves\nagainst another Pokémon\lis really an adventure!$"
+
+Unova2_UndellaBay_EventScript_Npc1_Defeat:
+	.string "The adventure is over already.$"
+
+Unova2_UndellaBay_EventScript_Npc1_Post:
+	.string "It appears that my vacation\nshall never end.\pI wonder if that's OK...$"
 
 Unova2_UndellaBay_EventScript_Npc2::
-	bwscript 240, 3314
+	trainerbattle_single TRAINER_B2_MATT_314, Unova2_UndellaBay_EventScript_Npc2_Intro, Unova2_UndellaBay_EventScript_Npc2_Defeat
+	msgbox Unova2_UndellaBay_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_UndellaBay_EventScript_Npc2_Intro:
+	.string "If you have the move Dive,\nyou can dive and sink!$"
+
+Unova2_UndellaBay_EventScript_Npc2_Defeat:
+	.string "Blub, blub, blub...\n...I am sinking.$"
+
+Unova2_UndellaBay_EventScript_Npc2_Post:
+	.string "Have your Pokémon\nlearned the move Dive?\pDive is good! Great!\n'Cause it's Dive!$"
 
 Unova2_UndellaBay_EventScript_Npc3::
-	bwscript 240, 3315
+	trainerbattle_single TRAINER_B2_BART_315, Unova2_UndellaBay_EventScript_Npc3_Intro, Unova2_UndellaBay_EventScript_Npc3_Defeat
+	msgbox Unova2_UndellaBay_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_UndellaBay_EventScript_Npc3_Intro:
+	.string "I've been challenging the Pokémon Gyms\nall across the world!$"
+
+Unova2_UndellaBay_EventScript_Npc3_Defeat:
+	.string "I couldn't defeat them all, but I\nlearned a lot at the Gyms and became\lstronger!$"
+
+Unova2_UndellaBay_EventScript_Npc3_Post:
+	.string "It's fine! I just want to have fun\nwith Pokémon battles!\pPeople who want nothing but to win\nshould keep trying until they are\lsatisfied.$"
 
 Unova2_UndellaBay_EventScript_Npc4::
-	bwscript 240, 3318
+	trainerbattle_single TRAINER_B2_MITZI_318, Unova2_UndellaBay_EventScript_Npc4_Intro, Unova2_UndellaBay_EventScript_Npc4_Defeat
+	msgbox Unova2_UndellaBay_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_UndellaBay_EventScript_Npc4_Intro:
+	.string "Time for an aquatic battle in\nthe sea near Undella Town!$"
+
+Unova2_UndellaBay_EventScript_Npc4_Defeat:
+	.string "I'm going to just float on by...$"
+
+Unova2_UndellaBay_EventScript_Npc4_Post:
+	.string "Sometimes Jellyfish Pokémon are\nfloating in the water around here!$"
+
 Unova2_UndellaBay_EventScript_Npc5::
-	bwscript 240, 3316
+	trainerbattle_single TRAINER_B2_TIM_316, Unova2_UndellaBay_EventScript_Npc5_Intro, Unova2_UndellaBay_EventScript_Npc5_Defeat
+	msgbox Unova2_UndellaBay_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_UndellaBay_EventScript_Npc5_Intro:
+	.string "We spend our lives swimming!\nOf course we battle while swimming, too!$"
+
+Unova2_UndellaBay_EventScript_Npc5_Defeat:
+	.string "I lost. But I'm still cool, because not\nmany people can say they battled while\lswimming!$"
+
+Unova2_UndellaBay_EventScript_Npc5_Post:
+	.string "My Pokémon and I saw it\nwith our own eyes!\pI'm talking about the ancient ruins at\nthe bottom of the sea near Undella\lTown!$"
 
 Unova2_UndellaBay_EventScript_Npc6::
 	finditem ITEM_SPLASH_PLATE, 1

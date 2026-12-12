@@ -3,12 +3,32 @@ Unova2_RelicCastle_Z161_MapScripts::
 	.byte 0
 
 Unova2_RelicCastle_Z161_EventScript_Npc0::
-	bwscript 161, 3510
+	trainerbattle_single TRAINER_B2_DUA_510, Unova2_RelicCastle_Z161_EventScript_Npc0_Intro, Unova2_RelicCastle_Z161_EventScript_Npc0_Defeat
+	msgbox Unova2_RelicCastle_Z161_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_RelicCastle_Z161_EventScript_Npc0_Intro:
+	.string "Just being here fills me\nwith magical power...$"
+
+Unova2_RelicCastle_Z161_EventScript_Npc0_Defeat:
+	.string "You seem to be\nfull of magical power, too...$"
+
+Unova2_RelicCastle_Z161_EventScript_Npc0_Post:
+	.string "In ancient places, magical\nenergy remains...\pI can understand it.\nSo much sorrow and joy...$"
+
 Unova2_RelicCastle_Z161_EventScript_Npc1::
-	bwscript 161, 3512
+	trainerbattle_single TRAINER_B2_LOW_512, Unova2_RelicCastle_Z161_EventScript_Npc1_Intro, Unova2_RelicCastle_Z161_EventScript_Npc1_Defeat
+	msgbox Unova2_RelicCastle_Z161_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicCastle_Z161_EventScript_Npc1_Intro:
+	.string "...When I am here, I feel like I might\nbe crushed by sorrow.\pYou there...\nLet us have a bout!$"
+
+Unova2_RelicCastle_Z161_EventScript_Npc1_Defeat:
+	.string "This bout...\nI will not forget it...$"
+
+Unova2_RelicCastle_Z161_EventScript_Npc1_Post:
+	.string "This castle will be buried by the sands\nand forgotten in time...\pWhenever that sad fact strikes me,\ntears naturally course down my face...$"
 
 Unova2_RelicCastle_Z161_EventScript_Npc2::
 	finditem ITEM_TM39, 1

@@ -1174,6 +1174,7 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
 // Unova's (Pokémon Black's) have their own, from FLAG_UNOVA_TRAINERS_START.
 STATIC_ASSERT(JOHTO_TRAINERS_END < SAVEBLOCK1_TRAINER_FLAGS_COUNT + REGION_TRAINER_FLAGS_COUNT, RegionTrainerFlagsFit);
 STATIC_ASSERT(UNOVA_TRAINERS_END - UNOVA_TRAINERS_START < UNOVA_TRAINER_FLAGS_COUNT, UnovaTrainerFlagsFit);
+STATIC_ASSERT(UNOVA2_TRAINERS_COUNT <= UNOVA2_TRAINER_FLAGS_COUNT, Unova2TrainerFlagsFit);
 // Pokémon World: Galar's trainers' flags are spare ids in other regions' ranges (constants/flags_swsh.h).
 #include "data/trainer_flags_swsh.h"
 STATIC_ASSERT(GALAR_TRAINER_FLAGS_A + GALAR_TRAINER_FLAGS_A_USED - 1 <= REGION_FLAGS_END, GalarTrainerFlagsFit);
@@ -1189,6 +1190,8 @@ u16 GetTrainerFlagId(u16 trainerId)
 #endif
     if (trainerId >= UNOVA_TRAINERS_START && trainerId <= UNOVA_TRAINERS_END)
         return FLAG_UNOVA_TRAINERS_START + trainerId - UNOVA_TRAINERS_START;
+    if (trainerId >= UNOVA2_TRAINERS_START && trainerId <= UNOVA2_TRAINERS_END)
+        return FLAG_UNOVA2_TRAINERS_START + trainerId - UNOVA2_TRAINERS_START;   // later Unova (Black 2)
     if (trainerId >= DELTA_TRAINERS_START && trainerId <= DELTA_TRAINERS_END)
         return 0;   // Pokémon World: Hoenn's Delta Episode: story battles, no flag (FlagSet(0) does nothing)
     if (trainerId == TRAINER_PW_PLASMA_LIBERTY)
@@ -1915,7 +1918,8 @@ void PlayTrainerEncounterMusic(void)
 
     enum TrainerApproachMusic musicStyle = GetTrainerEncounterMusicId(trainerId);
     music = gTrainerApproachMusicStyles[musicStyle];
-    if (trainerId >= UNOVA_TRAINERS_START && trainerId <= UNOVA_TRAINERS_END)
+    if ((trainerId >= UNOVA_TRAINERS_START && trainerId <= UNOVA_TRAINERS_END)
+     || (trainerId >= UNOVA2_TRAINERS_START && trainerId <= UNOVA2_TRAINERS_END))
         music = GetUnovaTrainerEyeMusic(trainerId);
     // Pokémon World: Sinnoh's villains (marked with Aqua's style) get Team Galactic's encounter theme.
     if (musicStyle == TRAINER_ENCOUNTER_MUSIC_AQUA && GetCurrentRegion() == REGION_SINNOH)

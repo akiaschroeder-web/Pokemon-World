@@ -44,36 +44,194 @@ Unova2_NimbasaCity_Z83_EventScript_Npc8::
 	end
 
 Unova2_NimbasaCity_Z83_EventScript_Npc9::
-	bwscript 83, 3061
+	trainerbattle_single TRAINER_B2_TONY_61, Unova2_NimbasaCity_Z83_EventScript_Npc9_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc9_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc9_Prize
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc9_Prize:
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc9_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CARBOS
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc9_Intro:
+	.string "Pokémon and Poké Balls\nare my real friends!\pJoin the training of\nour Pokémon Eleven!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc9_Defeat:
+	.string "Aghhhhh! I am such a rookie!\nI've got more guts, though!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc9_Post:
+	.string "Aghhhhh! I am such a rookie!\nI've got more guts, though!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc9_PrizeOffer:
+	.string "I've got enough of the strongest kind\nof guts. I'll share them with you again!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc9_After:
+	.string "My Pokémon and I still\nhaven't practiced enough...\lTo put it in levels, we're maybe a 50...$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc10::
-	bwscript 83, 3062
+	trainerbattle_single TRAINER_B2_ROBERTO_62, Unova2_NimbasaCity_Z83_EventScript_Npc10_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc10_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc10_Prize
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc10_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc10_Prize:
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc10_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CARBOS
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc10_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc10_Intro:
+	.string "Let me tell you about the strength\nof the team you create when\lyou put a strong Pokémon at the core.$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc10_Defeat:
+	.string "...You taught me!\nYou are great!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc10_Post:
+	.string "...You taught me!\nYou are great!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc10_PrizeOffer:
+	.string "I can give a pretty\ngreat lecture, too!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc10_After:
+	.string "It looks like a team built around\na strong Pokémon--that is, an ace--\lhas advantages and disadvantages.$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc11::
-	bwscript 83, 3058
+	trainerbattle_single TRAINER_B2_MARCO_58, Unova2_NimbasaCity_Z83_EventScript_Npc11_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc11_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc11_Prize
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc11_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc11_Prize:
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc11_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CARBOS
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc11_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc11_Intro:
+	.string "I have great footwork with the ball.\nPoké Balls, too. See?$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc11_Defeat:
+	.string "After I let Pokémon out of\nPoké Balls... Well, I am still practicing...$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc11_Post:
+	.string "After I let Pokémon out of\nPoké Balls... Well, I am still practicing...$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc11_PrizeOffer:
+	.string "Handling items is a piece of cake!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc11_After:
+	.string "I should practice more\non Pokémon handling, too.$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc12::
-	bwscript 83, 3082
+	trainerbattle_double TRAINER_B2_KAY_ALI_82, Unova2_NimbasaCity_Z83_EventScript_Npc12_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc12_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc12_NotEnough
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc12_Intro:
+	.string "Hey, you!\nDo you know what offside means?$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc12_Defeat:
+	.string "Kay: What we just saw is offside!\nI bet it's offside!\pAli: B... Baaaaah!\nI won't tell you anymore!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc12_Post:
+	.string "What? What is offside?\nEr... The girl next to me knows!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc12_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc13::
-	bwscript 83, 3079
+	trainerbattle_double TRAINER_B2_LES_WEB_79, Unova2_NimbasaCity_Z83_EventScript_Npc13_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc13_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc13_NotEnough
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc13_Intro:
+	.string "Boom-boom-badum! Ha!\nBoom-boom-badum! Listen to the fans'\ldrumbeat!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc13_Defeat:
+	.string "Les: Thank you for listening to the\nbeat of our spirit!\pWeb: Thank you for listening to the yell\nof our spirit!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc13_Post:
+	.string "Ha, pan-pan-papan, hey-hoo!!\nNext, we will use this rhythm!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc13_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc14::
-	bwscript 83, 3097
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z83_EventScript_Npc14_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc14_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc14_Prize
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc14_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc14_Prize:
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc14_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc14_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc14_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc14_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc14_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc14_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc14_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc15::
-	bwscript 83, 3097
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z83_EventScript_Npc15_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc15_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc15_Prize
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc15_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_NimbasaCity_Z83_EventScript_Npc16::
-	bwscript 83, 3097
+Unova2_NimbasaCity_Z83_EventScript_Npc15_Prize:
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc15_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc15_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc15_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc15_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc15_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc15_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc15_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc16::
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z83_EventScript_Npc16_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc16_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc16_Prize
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc16_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc16_Prize:
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc16_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc16_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc16_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc16_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc16_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc16_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc16_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc17::
 	bwscript 83, 2000
@@ -96,12 +254,38 @@ Unova2_NimbasaCity_Z83_EventScript_Npc21::
 	end
 
 Unova2_NimbasaCity_Z83_EventScript_Npc22::
-	bwscript 83, 5082
+	trainerbattle_double TRAINER_B2_KAY_ALI_82, Unova2_NimbasaCity_Z83_EventScript_Npc22_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc22_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc22_NotEnough
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc22_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_NimbasaCity_Z83_EventScript_Npc22_Intro:
+	.string "Hey, you!\nDo you know what offside means?$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc22_Defeat:
+	.string "Kay: What we just saw is offside!\nI bet it's offside!\pAli: B... Baaaaah!\nI won't tell you anymore!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc22_Post:
+	.string "What? What is offside?\nEr... The girl next to me knows!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc22_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_NimbasaCity_Z83_EventScript_Npc23::
-	bwscript 83, 5079
+	trainerbattle_double TRAINER_B2_LES_WEB_79, Unova2_NimbasaCity_Z83_EventScript_Npc23_Intro, Unova2_NimbasaCity_Z83_EventScript_Npc23_Defeat, Unova2_NimbasaCity_Z83_EventScript_Npc23_NotEnough
+	msgbox Unova2_NimbasaCity_Z83_EventScript_Npc23_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z83_EventScript_Npc23_Intro:
+	.string "Boom-boom-badum! Ha!\nBoom-boom-badum! Listen to the fans'\ldrumbeat!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc23_Defeat:
+	.string "Les: Thank you for listening to the\nbeat of our spirit!\pWeb: Thank you for listening to the yell\nof our spirit!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc23_Post:
+	.string "Ha, pan-pan-papan, hey-hoo!!\nNext, we will use this rhythm!$"
+
+Unova2_NimbasaCity_Z83_EventScript_Npc23_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z83_EventScript_Npc24::
 	bwscript 83, 9

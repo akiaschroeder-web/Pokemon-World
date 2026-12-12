@@ -14,32 +14,116 @@ Unova2_Route21_OnResume:
 	end
 
 Unova2_Route21_EventScript_Npc0::
-	bwscript 463, 3309
+	trainerbattle_single TRAINER_B2_KAORU_309, Unova2_Route21_EventScript_Npc0_Intro, Unova2_Route21_EventScript_Npc0_Defeat
+	msgbox Unova2_Route21_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route21_EventScript_Npc0_Intro:
+	.string "What?! You're a Trainer?\nAwesome! Come on, my Remoraid!$"
+
+Unova2_Route21_EventScript_Npc0_Defeat:
+	.string "Oh well... Time for my Remoraid to\nreturn to their Poké Balls...$"
+
+Unova2_Route21_EventScript_Npc0_Post:
+	.string "Pokémon just wait inside their\nPoké Balls until they are needed...\pPokémon sure are convenient\nfor us humans.$"
 
 Unova2_Route21_EventScript_Npc1::
-	bwscript 463, 3308
+	trainerbattle_single TRAINER_B2_KYLE_308, Unova2_Route21_EventScript_Npc1_Intro, Unova2_Route21_EventScript_Npc1_Defeat
+	msgbox Unova2_Route21_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route21_EventScript_Npc1_Intro:
+	.string "You see this enormous puddle?\nThey call it an ocean!$"
+
+Unova2_Route21_EventScript_Npc1_Defeat:
+	.string "Whoa!\nYou're enormous, too!$"
+
+Unova2_Route21_EventScript_Npc1_Post:
+	.string "Big things are awesome! Why?\nBecause they're big!$"
 
 Unova2_Route21_EventScript_Npc2::
-	bwscript 463, 3310
+	trainerbattle_single TRAINER_B2_HAROLD_310, Unova2_Route21_EventScript_Npc2_Intro, Unova2_Route21_EventScript_Npc2_Defeat
+	msgbox Unova2_Route21_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route21_EventScript_Npc2_Intro:
+	.string "I trained with Marlon,\nthe Gym Leader of Humilau City!$"
+
+Unova2_Route21_EventScript_Npc2_Defeat:
+	.string "I still have room to improve!\nThanks for teaching me a lesson!$"
+
+Unova2_Route21_EventScript_Npc2_Post:
+	.string "They say that Marlon, the Gym Leader\nof Humilau City, can stay in the ocean\lfor seven days and seven nights!$"
 
 Unova2_Route21_EventScript_Npc3::
-	bwscript 463, 3311
+	trainerbattle_single TRAINER_B2_DESIREE_311, Unova2_Route21_EventScript_Npc3_Intro, Unova2_Route21_EventScript_Npc3_Defeat
+	msgbox Unova2_Route21_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route21_EventScript_Npc3_Intro:
+	.string "Catch this! My Pokémon is huge!$"
+
+Unova2_Route21_EventScript_Npc3_Defeat:
+	.string "Wow! Impressive Pokémon!\nEven more so than I expected!$"
+
+Unova2_Route21_EventScript_Npc3_Post:
+	.string "Wailord is over 47 feet long,\nbut it still fits inside a Poké Ball!\lThe power of science sure is incredible!$"
 
 Unova2_Route21_EventScript_Npc4::
-	bwscript 463, 3312
+	trainerbattle_single TRAINER_B2_KENZO_312, Unova2_Route21_EventScript_Npc4_Intro, Unova2_Route21_EventScript_Npc4_Defeat
+	msgbox Unova2_Route21_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route21_EventScript_Npc4_Intro:
+	.string "I'll have a battle with you using\nmy freshly caught Pokémon!$"
+
+Unova2_Route21_EventScript_Npc4_Defeat:
+	.string "I had no idea how my Pokémon would\nfight. I mean, I caught them just a\lmoment ago!$"
+
+Unova2_Route21_EventScript_Npc4_Post:
+	.string "I may have just caught them, but\nI'll raise them to be strong!\pOur time together has just begun!$"
 
 Unova2_Route21_EventScript_Npc5::
-	bwscript 463, 3327
+	trainerbattle_single TRAINER_B2_BRAID_327, Unova2_Route21_EventScript_Npc5_Intro, Unova2_Route21_EventScript_Npc5_Defeat, Unova2_Route21_EventScript_Npc5_Heal
+Unova2_Route21_EventScript_Npc5_Heal:
+	msgbox Unova2_Route21_EventScript_Npc5_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_Route21_EventScript_Npc5_Healed, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route21_EventScript_Npc5_Intro:
+	.string "It takes a lot of strength to\nswim in the ocean.\lAre your Pokémon OK?$"
+
+Unova2_Route21_EventScript_Npc5_Defeat:
+	.string "I see!\nWhat energetic Pokémon!$"
+
+Unova2_Route21_EventScript_Npc5_Post:
+	.string "I see!\nWhat energetic Pokémon!$"
+
+Unova2_Route21_EventScript_Npc5_HealOffer:
+	.string "OK! I'll replenish your\nPokémon's energy!$"
+
+Unova2_Route21_EventScript_Npc5_Healed:
+	.string "Everything's OK now!\nCome back anytime!$"
+
 Unova2_Route21_EventScript_Npc6::
-	bwscript 463, 3326
+	trainerbattle_single TRAINER_B2_KENNETH_326, Unova2_Route21_EventScript_Npc6_Intro, Unova2_Route21_EventScript_Npc6_Defeat
+	msgbox Unova2_Route21_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route21_EventScript_Npc6_Intro:
+	.string "Hi-yah! Hi-yah!\pI'm practicing my punching technique\nin front of the sea! Give it a try!$"
+
+Unova2_Route21_EventScript_Npc6_Defeat:
+	.string "Hi-yah! Hi-yah! I won't stop punching\njust because I lost!$"
+
+Unova2_Route21_EventScript_Npc6_Post:
+	.string "I'm training to not be fooled by\nthe swimming ladies...\pI'm not just looking at them!$"
 
 Unova2_Route21_EventScript_Npc7::
 	finditem ITEM_BIG_PEARL, 1

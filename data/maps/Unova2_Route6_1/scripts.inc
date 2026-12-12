@@ -3,28 +3,100 @@ Unova2_Route6_1_MapScripts::
 	.byte 0
 
 Unova2_Route6_1_EventScript_Npc2::
-	bwscript 331, 3266
+	trainerbattle_single TRAINER_B2_MARA_266, Unova2_Route6_1_EventScript_Npc2_Intro, Unova2_Route6_1_EventScript_Npc2_Defeat
+	msgbox Unova2_Route6_1_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route6_1_EventScript_Npc2_Intro:
+	.string "I need to research the Exp. Points of\nPokémon for my homework assignment!$"
+
+Unova2_Route6_1_EventScript_Npc2_Defeat:
+	.string "It's not fair to use moves\nI wasn't expecting!$"
+
+Unova2_Route6_1_EventScript_Npc2_Post:
+	.string "Hmm! I see! If a high-level Pokémon\ndefeats a lower-level Pokémon, they\ldon't receive very many Exp. Points!$"
 
 Unova2_Route6_1_EventScript_Npc3::
-	bwscript 331, 3263
+	trainerbattle_single TRAINER_B2_JACQUES_263, Unova2_Route6_1_EventScript_Npc3_Intro, Unova2_Route6_1_EventScript_Npc3_Defeat
+	msgbox Unova2_Route6_1_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route6_1_EventScript_Npc3_Intro:
+	.string "Testing out one's theory is all\na part of science!$"
+
+Unova2_Route6_1_EventScript_Npc3_Defeat:
+	.string "Analyzing the current situation\nis also a part of science!$"
+
+Unova2_Route6_1_EventScript_Npc3_Post:
+	.string "Just because a previous method worked\nbefore, doesn't mean it will again!\pThe process of trial and error!\nIs that what science is all about?$"
 
 Unova2_Route6_1_EventScript_Npc4::
-	bwscript 331, 3264
+	trainerbattle_single TRAINER_B2_MARISSA_264, Unova2_Route6_1_EventScript_Npc4_Intro, Unova2_Route6_1_EventScript_Npc4_Defeat
+	msgbox Unova2_Route6_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route6_1_EventScript_Npc4_Intro:
+	.string "I shall uncover the mechanism behind\nTrainer and Pokémon relationships!$"
+
+Unova2_Route6_1_EventScript_Npc4_Defeat:
+	.string "Why are Pokémon able to understand\ntheir Trainer's orders?$"
+
+Unova2_Route6_1_EventScript_Npc4_Post:
+	.string "I wonder if Professor Rowan of the\nSinnoh region has managed to unlock\lthe mystery of how Pokémon evolve.$"
 
 Unova2_Route6_1_EventScript_Npc5::
-	bwscript 331, 3268
+	trainerbattle_single TRAINER_B2_TIHANA_268, Unova2_Route6_1_EventScript_Npc5_Intro, Unova2_Route6_1_EventScript_Npc5_Defeat
+	msgbox Unova2_Route6_1_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route6_1_EventScript_Npc5_Intro:
+	.string "Water fun with Pokémon!\nDo you want to play with us?$"
+
+Unova2_Route6_1_EventScript_Npc5_Defeat:
+	.string "My oh my...\nI lost!$"
+
+Unova2_Route6_1_EventScript_Npc5_Post:
+	.string "I'll go home and get my boyfriend to...\nNo, I'll get my Pokémon to cheer me up!$"
 
 Unova2_Route6_1_EventScript_Npc6::
-	bwscript 331, 3265
+	trainerbattle_single TRAINER_B2_ALVIN_265, Unova2_Route6_1_EventScript_Npc6_Intro, Unova2_Route6_1_EventScript_Npc6_Defeat
+	msgbox Unova2_Route6_1_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route6_1_EventScript_Npc6_Intro:
+	.string "To me, the battlefield is a\nplace for learning!$"
+
+Unova2_Route6_1_EventScript_Npc6_Defeat:
+	.string "W-wait!\nI've got to analyze this defeat!$"
+
+Unova2_Route6_1_EventScript_Npc6_Post:
+	.string "By losing, you can discover\nwhat your true strength is! Heh!$"
+
 Unova2_Route6_1_EventScript_Npc7::
-	bwscript 331, 3292
+	trainerbattle_single TRAINER_B2_RICHARD_292, Unova2_Route6_1_EventScript_Npc7_Intro, Unova2_Route6_1_EventScript_Npc7_Defeat, Unova2_Route6_1_EventScript_Npc7_Prize
+	msgbox Unova2_Route6_1_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route6_1_EventScript_Npc7_Prize:
+	msgbox Unova2_Route6_1_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PECHA_BERRY
+	msgbox Unova2_Route6_1_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route6_1_EventScript_Npc7_Intro:
+	.string "Nature!$"
+
+Unova2_Route6_1_EventScript_Npc7_Defeat:
+	.string "Naaatuuure!$"
+
+Unova2_Route6_1_EventScript_Npc7_Post:
+	.string "Naaatuuure!$"
+
+Unova2_Route6_1_EventScript_Npc7_PrizeOffer:
+	.string "If I use this, will my Pokémon\nalso become energetic?$"
+
+Unova2_Route6_1_EventScript_Npc7_After:
+	.string "When we are surrounded by green, we\nfeel more energetic. Don't you think?\lThank you, Mother Nature! I love you!$"
 
 Unova2_Route6_1_EventScript_Npc8::
 	bwscript 331, 2000

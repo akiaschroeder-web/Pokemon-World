@@ -7,12 +7,32 @@ Unova2_PinwheelForest_2_EventScript_Npc0::
 	end
 
 Unova2_PinwheelForest_2_EventScript_Npc5::
-	bwscript 154, 3637
+	trainerbattle_single TRAINER_B2_KENTARO_637, Unova2_PinwheelForest_2_EventScript_Npc5_Intro, Unova2_PinwheelForest_2_EventScript_Npc5_Defeat
+	msgbox Unova2_PinwheelForest_2_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PinwheelForest_2_EventScript_Npc5_Intro:
+	.string "I trained and trained like a madman,\nand my Pokémon trained even more!$"
+
+Unova2_PinwheelForest_2_EventScript_Npc5_Defeat:
+	.string "Yeah! Yeah!\nEven though I lost, I'm energetic!$"
+
+Unova2_PinwheelForest_2_EventScript_Npc5_Post:
+	.string "My Fighting-type Pokémon!\nI train it to smash the challenge rock!$"
+
 Unova2_PinwheelForest_2_EventScript_Npc6::
-	bwscript 154, 3638
+	trainerbattle_single TRAINER_B2_LEE_638, Unova2_PinwheelForest_2_EventScript_Npc6_Intro, Unova2_PinwheelForest_2_EventScript_Npc6_Defeat
+	msgbox Unova2_PinwheelForest_2_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_2_EventScript_Npc6_Intro:
+	.string "I test the challenge rock\nwith my fist every day!\pIt is important to make steady\nprogress, little by little.$"
+
+Unova2_PinwheelForest_2_EventScript_Npc6_Defeat:
+	.string "I still have not\ntried hard enough!$"
+
+Unova2_PinwheelForest_2_EventScript_Npc6_Post:
+	.string "I test the challenge rock every day\nwith my Pokémon!\pWhy don't you check out\nthe challenge rock\lwith a Fighting-type Pokémon?$"
 
 Unova2_PinwheelForest_2_EventScript_Sign0::
 	bwscript 154, 1

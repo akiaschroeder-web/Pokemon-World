@@ -28,12 +28,32 @@ Unova2_TwistMountain_Z202_EventScript_Npc4::
 	end
 
 Unova2_TwistMountain_Z202_EventScript_Npc5::
-	bwscript 202, 3527
+	trainerbattle_single TRAINER_B2_VICTOR_527, Unova2_TwistMountain_Z202_EventScript_Npc5_Intro, Unova2_TwistMountain_Z202_EventScript_Npc5_Defeat
+	msgbox Unova2_TwistMountain_Z202_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_TwistMountain_Z202_EventScript_Npc5_Intro:
+	.string "See the combination of my cool\nIce-type Pokémon and my hot fighting\lspirit!$"
+
+Unova2_TwistMountain_Z202_EventScript_Npc5_Defeat:
+	.string "It looks like you can also make an\nice-and-heat combination!$"
+
+Unova2_TwistMountain_Z202_EventScript_Npc5_Post:
+	.string "Twist Mountain is cold all year round!\pIt's a great place for Ice-type\nPokémon that are happy in the depths\lof winter!$"
+
 Unova2_TwistMountain_Z202_EventScript_Npc6::
-	bwscript 202, 3532
+	trainerbattle_single TRAINER_B2_ZACH_532, Unova2_TwistMountain_Z202_EventScript_Npc6_Intro, Unova2_TwistMountain_Z202_EventScript_Npc6_Defeat
+	msgbox Unova2_TwistMountain_Z202_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z202_EventScript_Npc6_Intro:
+	.string "It has been two years since I secluded\nmyself here on Twist Mountain...\pNow I will take this chance to test the\nresults of my training!$"
+
+Unova2_TwistMountain_Z202_EventScript_Npc6_Defeat:
+	.string "Even the most intense training does\nnot necessarily guarantee victory...$"
+
+Unova2_TwistMountain_Z202_EventScript_Npc6_Post:
+	.string "If there are those like myself who\ndedicate their lives only to training...\pThen there are those like you who\ngrow through your journey?$"
 
 Unova2_TwistMountain_Z202_EventScript_Npc7::
 	bwscript 202, 3

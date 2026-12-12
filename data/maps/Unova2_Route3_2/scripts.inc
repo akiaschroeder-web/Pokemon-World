@@ -3,20 +3,63 @@ Unova2_Route3_2_MapScripts::
 	.byte 0
 
 Unova2_Route3_2_EventScript_Npc1::
-	bwscript 321, 3394
+	trainerbattle_single TRAINER_B2_MARSHA_394, Unova2_Route3_2_EventScript_Npc1_Intro, Unova2_Route3_2_EventScript_Npc1_Defeat
+	msgbox Unova2_Route3_2_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_2_EventScript_Npc1_Intro:
+	.string "It's a Rotation Battle!\nWill you go right? Will you go left?$"
+
+Unova2_Route3_2_EventScript_Npc1_Defeat:
+	.string "Is it just a lack of experience that\nmakes me unsure which way to rotate?$"
+
+Unova2_Route3_2_EventScript_Npc1_Post:
+	.string "You have to make up for your lack of\nexperience with intellect and\lreasoning.\pIf you don't, you will never be able to\nwin against more experienced Trainers.$"
 
 Unova2_Route3_2_EventScript_Npc2::
-	bwscript 321, 3399
+	trainerbattle_single TRAINER_B2_BRUCE_399, Unova2_Route3_2_EventScript_Npc2_Intro, Unova2_Route3_2_EventScript_Npc2_Defeat
+	msgbox Unova2_Route3_2_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_2_EventScript_Npc2_Intro:
+	.string "When it comes to fishing, I'll do\nanything and go anywhere to learn more!\pThat's why I'll be asking you for\nthis battle!$"
+
+Unova2_Route3_2_EventScript_Npc2_Defeat:
+	.string "You and your Pokémon make a pretty\nstrong team, huh?$"
+
+Unova2_Route3_2_EventScript_Npc2_Post:
+	.string "That's right! I'd check behind every\nsign in the city if it was for fishing!$"
 
 Unova2_Route3_2_EventScript_Npc3::
-	bwscript 321, 3400
+	trainerbattle_single TRAINER_B2_MACK_400, Unova2_Route3_2_EventScript_Npc3_Intro, Unova2_Route3_2_EventScript_Npc3_Defeat
+	msgbox Unova2_Route3_2_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route3_2_EventScript_Npc3_Intro:
+	.string "If I don't live with my Pokémon, a\nFisherman like me won't be able to fish.\lI won't be able to battle either!$"
+
+Unova2_Route3_2_EventScript_Npc3_Defeat:
+	.string "Right now I just feel like we're so\nlucky to have Pokémon!$"
+
+Unova2_Route3_2_EventScript_Npc3_Post:
+	.string "Team Plasma...\pThey reminded me how important the time\nis that I have with my Pokémon. I'd\lalmost begun to take it for granted.$"
+
 Unova2_Route3_2_EventScript_Npc8::
-	bwscript 321, 3393
+	trainerbattle_double TRAINER_B2_EDGAR_393, Unova2_Route3_2_EventScript_Npc8_Intro, Unova2_Route3_2_EventScript_Npc8_Defeat, Unova2_Route3_2_EventScript_Npc8_NotEnough
+	msgbox Unova2_Route3_2_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route3_2_EventScript_Npc8_Intro:
+	.string "Behold the strength I have perfected\nthrough Triple Battle!$"
+
+Unova2_Route3_2_EventScript_Npc8_Defeat:
+	.string "How could this be...\nI thought I'd perfected it...$"
+
+Unova2_Route3_2_EventScript_Npc8_Post:
+	.string "If you want to be the best, you need to\nknow the best moves and tricks for\lTriple Battles!$"
+
+Unova2_Route3_2_EventScript_Npc8_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route3_2_EventScript_Npc9::
 	finditem ITEM_BIG_NUGGET, 1

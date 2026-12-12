@@ -8,36 +8,194 @@ Unova2_NimbasaCity_Z81_OnTransition:
 	end
 
 Unova2_NimbasaCity_Z81_EventScript_Npc0::
-	bwscript 81, 3097
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z81_EventScript_Npc0_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc0_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc0_Prize
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc0_Prize:
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc0_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc0_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc0_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc0_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc0_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc0_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc1::
-	bwscript 81, 3097
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z81_EventScript_Npc1_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc1_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc1_Prize
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc1_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc1_Prize:
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc1_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc1_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc1_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc1_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc1_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc1_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc1_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc2::
-	bwscript 81, 3097
+	trainerbattle_single TRAINER_B2_CLINT_97, Unova2_NimbasaCity_Z81_EventScript_Npc2_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc2_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc2_Prize
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc2_Prize:
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_MOOMOO_MILK
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc2_Intro:
+	.string "Cheering makes us\nthirsty. Right?\pIf you can win against me,\nI'll give you a drink!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc2_Defeat:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc2_Post:
+	.string "The battle made me\neven thirstier!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc2_PrizeOffer:
+	.string "Here you are.\nI will give you something good!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc2_After:
+	.string "At a place like this,\nit's good to drink a lot of water!$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc3::
-	bwscript 81, 3074
+	trainerbattle_double TRAINER_B2_HAWK_DAR_74, Unova2_NimbasaCity_Z81_EventScript_Npc3_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc3_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc3_NotEnough
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc3_Intro:
+	.string "The bond of football fans\nis stronger than any tackle!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc3_Defeat:
+	.string "Hawk: The bond between you and\nyour Pokémon is strong, too!\pDar: This feeling will go well past\nthe goal line...$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc3_Post:
+	.string "Football is knockdown amazing because\nyou can feel the excitement--the bond\lbetween players and the crowd!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc3_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc4::
-	bwscript 81, 5085
+	trainerbattle_double TRAINER_B2_CAM_ABBY_85, Unova2_NimbasaCity_Z81_EventScript_Npc4_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc4_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc4_NotEnough
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc4_Intro:
+	.string "I mainly play on offense.\nMy friend is mainly defense.\pI will show you the teamwork\nof football fans!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc4_Defeat:
+	.string "Cam: The teamwork of your Pokémon\nis outstanding!\pAbby: I'm super impressed!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc4_Post:
+	.string "If what you want to do is different\nfrom what your partner wants to do,\lit's hard to win a Double Battle!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc4_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc5::
-	bwscript 81, 3066
+	trainerbattle_single TRAINER_B2_DAN_66, Unova2_NimbasaCity_Z81_EventScript_Npc5_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc5_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc5_Prize
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc5_Prize:
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc5_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PROTEIN
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc5_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc5_Intro:
+	.string "POWER!!!!\pI will win! My superior power\ncan blaze any trail!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc5_Defeat:
+	.string "Is it possible that just having power\nis not enough...?$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc5_Post:
+	.string "Is it possible that just having power\nis not enough...?$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc5_PrizeOffer:
+	.string "I may not have enough power...\nBut I'm not lacking in kindness!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc5_After:
+	.string "Football games and Pokémon battles\nboth require power and technique.$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc6::
-	bwscript 81, 3067
+	trainerbattle_single TRAINER_B2_BOB_67, Unova2_NimbasaCity_Z81_EventScript_Npc6_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc6_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc6_Prize
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_NimbasaCity_Z81_EventScript_Npc7::
-	bwscript 81, 3063
+Unova2_NimbasaCity_Z81_EventScript_Npc6_Prize:
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc6_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PROTEIN
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc6_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc6_Intro:
+	.string "Kids! Please cooperate with the\nspecial training for my Pokémon!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc6_Defeat:
+	.string "My block was supposed to guard\nagainst even Steel-type Pokémon...$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc6_Post:
+	.string "My block was supposed to guard\nagainst even Steel-type Pokémon...$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc6_PrizeOffer:
+	.string "This gift might be more effective\nthan my block!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc6_After:
+	.string "Physical therapy is over,\nso we're doing some special training.$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc7::
+	trainerbattle_single TRAINER_B2_JONAH_63, Unova2_NimbasaCity_Z81_EventScript_Npc7_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc7_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc7_Prize
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc7_Prize:
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PROTEIN
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc7_Intro:
+	.string "I, I...\nI'm not fat, am I?$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc7_Defeat:
+	.string "Ripped!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc7_Post:
+	.string "Ripped!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc7_PrizeOffer:
+	.string "Ripped, I tell you!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc7_After:
+	.string "I am ripped!\nI am not fat.$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc8::
 	bwscript 81, 15
@@ -100,12 +258,38 @@ Unova2_NimbasaCity_Z81_EventScript_Npc22::
 	end
 
 Unova2_NimbasaCity_Z81_EventScript_Npc23::
-	bwscript 81, 5074
+	trainerbattle_double TRAINER_B2_HAWK_DAR_74, Unova2_NimbasaCity_Z81_EventScript_Npc23_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc23_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc23_NotEnough
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc23_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_NimbasaCity_Z81_EventScript_Npc23_Intro:
+	.string "The bond of football fans\nis stronger than any tackle!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc23_Defeat:
+	.string "Hawk: The bond between you and\nyour Pokémon is strong, too!\pDar: This feeling will go well past\nthe goal line...$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc23_Post:
+	.string "Football is knockdown amazing because\nyou can feel the excitement--the bond\lbetween players and the crowd!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc23_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_NimbasaCity_Z81_EventScript_Npc24::
-	bwscript 81, 3085
+	trainerbattle_double TRAINER_B2_CAM_ABBY_85, Unova2_NimbasaCity_Z81_EventScript_Npc24_Intro, Unova2_NimbasaCity_Z81_EventScript_Npc24_Defeat, Unova2_NimbasaCity_Z81_EventScript_Npc24_NotEnough
+	msgbox Unova2_NimbasaCity_Z81_EventScript_Npc24_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_NimbasaCity_Z81_EventScript_Npc24_Intro:
+	.string "I mainly play on offense.\nMy friend is mainly defense.\pI will show you the teamwork\nof football fans!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc24_Defeat:
+	.string "Cam: The teamwork of your Pokémon\nis outstanding!\pAbby: I'm super impressed!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc24_Post:
+	.string "If what you want to do is different\nfrom what your partner wants to do,\lit's hard to win a Double Battle!$"
+
+Unova2_NimbasaCity_Z81_EventScript_Npc24_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_NimbasaCity_Z81_EventScript_Npc25::
 	bwscript 81, 2000

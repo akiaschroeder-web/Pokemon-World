@@ -17,32 +17,110 @@ Unova2_Route5_EventScript_Npc0::
 	end
 
 Unova2_Route5_EventScript_Npc1::
-	bwscript 329, 3253
+	trainerbattle_single TRAINER_B2_JENN_253, Unova2_Route5_EventScript_Npc1_Intro, Unova2_Route5_EventScript_Npc1_Defeat
+	msgbox Unova2_Route5_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route5_EventScript_Npc1_Intro:
+	.string "These Pokémon usually help me bake.\nToday, they'll help me battle you!$"
+
+Unova2_Route5_EventScript_Npc1_Defeat:
+	.string "Oh, my! Battling sure is much\nmore difficult than baking!$"
+
+Unova2_Route5_EventScript_Npc1_Post:
+	.string "I get on well with my Pokémon, and we\nbake bread together. It's so much fun!\lI don't mind getting up early every day.$"
 
 Unova2_Route5_EventScript_Npc2::
 	bwscript 329, 19
 	end
 
 Unova2_Route5_EventScript_Npc3::
-	bwscript 329, 3255
+	trainerbattle_single TRAINER_B2_BRIAN_255, Unova2_Route5_EventScript_Npc3_Intro, Unova2_Route5_EventScript_Npc3_Defeat
+	msgbox Unova2_Route5_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route5_EventScript_Npc3_Intro:
+	.string "Turn around, and it's my turn. ?\nTurn around, and it's your turn.$"
+
+Unova2_Route5_EventScript_Npc3_Defeat:
+	.string "Turn around, turn around, turn around...\nThen turn around some more!$"
+
+Unova2_Route5_EventScript_Npc3_Post:
+	.string "My Pokémon just love participating\nin musicals! They are masters of dance!$"
 
 Unova2_Route5_EventScript_Npc4::
-	bwscript 329, 3252
+	trainerbattle_double TRAINER_B2_AVA_AYA_252, Unova2_Route5_EventScript_Npc4_Intro, Unova2_Route5_EventScript_Npc4_Defeat, Unova2_Route5_EventScript_Npc4_NotEnough
+	msgbox Unova2_Route5_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route5_EventScript_Npc4_Intro:
+	.string "After watching a football game, we want\nto get rowdy ourselves!$"
+
+Unova2_Route5_EventScript_Npc4_Defeat:
+	.string "Ava: You defeated us so soundly\nthat even I feel refreshed!\pAya: I cheered as best I could...$"
+
+Unova2_Route5_EventScript_Npc4_Post:
+	.string "Keeping track of wins and losses is\nimportant, but don't lose sight of\leverything else as a result!$"
+
+Unova2_Route5_EventScript_Npc4_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route5_EventScript_Npc5::
-	bwscript 329, 5252
+	trainerbattle_double TRAINER_B2_AVA_AYA_252, Unova2_Route5_EventScript_Npc5_Intro, Unova2_Route5_EventScript_Npc5_Defeat, Unova2_Route5_EventScript_Npc5_NotEnough
+	msgbox Unova2_Route5_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route5_EventScript_Npc5_Intro:
+	.string "After watching a football game, we want\nto get rowdy ourselves!$"
+
+Unova2_Route5_EventScript_Npc5_Defeat:
+	.string "Ava: You defeated us so soundly\nthat even I feel refreshed!\pAya: I cheered as best I could...$"
+
+Unova2_Route5_EventScript_Npc5_Post:
+	.string "Keeping track of wins and losses is\nimportant, but don't lose sight of\leverything else as a result!$"
+
+Unova2_Route5_EventScript_Npc5_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route5_EventScript_Npc6::
-	bwscript 329, 3254
+	trainerbattle_single TRAINER_B2_HORTON_254, Unova2_Route5_EventScript_Npc6_Intro, Unova2_Route5_EventScript_Npc6_Defeat
+	msgbox Unova2_Route5_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route5_EventScript_Npc6_Intro:
+	.string "Art is explosions! Life forces\ncolliding together!$"
+
+Unova2_Route5_EventScript_Npc6_Defeat:
+	.string "Oh, I just got whitewashed!$"
+
+Unova2_Route5_EventScript_Npc6_Post:
+	.string "Boom!\pColors collide to form new colors!$"
+
 Unova2_Route5_EventScript_Npc7::
-	bwscript 329, 3293
+	trainerbattle_single TRAINER_B2_LOIS_293, Unova2_Route5_EventScript_Npc7_Intro, Unova2_Route5_EventScript_Npc7_Defeat, Unova2_Route5_EventScript_Npc7_Prize
+	msgbox Unova2_Route5_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route5_EventScript_Npc7_Prize:
+	msgbox Unova2_Route5_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHERI_BERRY
+	msgbox Unova2_Route5_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route5_EventScript_Npc7_Intro:
+	.string "I can feel it in the air...\nThis battle will be electrifying!$"
+
+Unova2_Route5_EventScript_Npc7_Defeat:
+	.string "What electrifying strength!\nYou shocked me good!$"
+
+Unova2_Route5_EventScript_Npc7_Post:
+	.string "What electrifying strength!\nYou shocked me good!$"
+
+Unova2_Route5_EventScript_Npc7_PrizeOffer:
+	.string "Give this Berry to your Pokémon!$"
+
+Unova2_Route5_EventScript_Npc7_After:
+	.string "If a Pokémon holding a Cheri Berry gets\nhit with paralysis, it will eat the Berry\land recover!$"
 
 Unova2_Route5_EventScript_Npc8::
 	bwscript 329, 5

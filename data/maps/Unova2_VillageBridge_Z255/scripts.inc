@@ -20,20 +20,60 @@ Unova2_VillageBridge_Z255_EventScript_Npc2::
 	end
 
 Unova2_VillageBridge_Z255_EventScript_Npc4::
-	bwscript 255, 3727
+	trainerbattle_single TRAINER_B2_LIZZY_727, Unova2_VillageBridge_Z255_EventScript_Npc4_Intro, Unova2_VillageBridge_Z255_EventScript_Npc4_Defeat
+	msgbox Unova2_VillageBridge_Z255_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VillageBridge_Z255_EventScript_Npc4_Intro:
+	.string "My serve is 120 miles per hour!\pThat's the kind of killer attack I'm\nabout to show you!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc4_Defeat:
+	.string "Ohhh, I wanted to continue the rally\njust a little bit longer!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc4_Post:
+	.string "A rally that goes on for ages--it's\ntough but still so fulfilling!$"
 
 Unova2_VillageBridge_Z255_EventScript_Npc5::
-	bwscript 255, 3336
+	trainerbattle_single TRAINER_B2_KARL_336, Unova2_VillageBridge_Z255_EventScript_Npc5_Intro, Unova2_VillageBridge_Z255_EventScript_Npc5_Defeat
+	msgbox Unova2_VillageBridge_Z255_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VillageBridge_Z255_EventScript_Npc5_Intro:
+	.string "I just keep running around!\nI've got the whole field to myself!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc5_Defeat:
+	.string "I know... I know...\nI shouldn't take it all for myself.$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc5_Post:
+	.string "I ran around a ton and got the\nHeavy Walker Medal!$"
 
 Unova2_VillageBridge_Z255_EventScript_Npc6::
-	bwscript 255, 3349
+	trainerbattle_single TRAINER_B2_DEAN_349, Unova2_VillageBridge_Z255_EventScript_Npc6_Intro, Unova2_VillageBridge_Z255_EventScript_Npc6_Defeat
+	msgbox Unova2_VillageBridge_Z255_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VillageBridge_Z255_EventScript_Npc6_Intro:
+	.string "You can learn all sorts of things from\na long day spent fishing.$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc6_Defeat:
+	.string "No matter what the outcome of a battle,\nyour Pokémon will never leave your side.$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc6_Post:
+	.string "Thinking that people and Pokémon will\nrespect you if you're strong is\ljust a bunch of baloney, really.\pThe moment you lose, all those people\nwho were cheering for you will\ldisappear.$"
+
 Unova2_VillageBridge_Z255_EventScript_Npc7::
-	bwscript 255, 3338
+	trainerbattle_single TRAINER_B2_GOUGH_338, Unova2_VillageBridge_Z255_EventScript_Npc7_Intro, Unova2_VillageBridge_Z255_EventScript_Npc7_Defeat
+	msgbox Unova2_VillageBridge_Z255_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VillageBridge_Z255_EventScript_Npc7_Intro:
+	.string "A high-level battling technique\nis art in its own way!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc7_Defeat:
+	.string "Your strength cannot be\nput into words!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc7_Post:
+	.string "I'll draw how I want to draw!\nI'll live how I want to live!\lThat's the best way!$"
 
 Unova2_VillageBridge_Z255_EventScript_Npc9::
 	bwscript 255, 11
@@ -68,16 +108,52 @@ Unova2_VillageBridge_Z255_EventScript_Npc17::
 	end
 
 Unova2_VillageBridge_Z255_EventScript_Npc19::
-	bwscript 255, 3726
+	trainerbattle_double TRAINER_B2_DERRICK_726, Unova2_VillageBridge_Z255_EventScript_Npc19_Intro, Unova2_VillageBridge_Z255_EventScript_Npc19_Defeat, Unova2_VillageBridge_Z255_EventScript_Npc19_NotEnough
+	msgbox Unova2_VillageBridge_Z255_EventScript_Npc19_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VillageBridge_Z255_EventScript_Npc19_Intro:
+	.string "Oh! You look pretty good!\nLet's play some pickup!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc19_Defeat:
+	.string "That's game!\nYou totally crushed me.$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc19_Post:
+	.string "I wanna play at Small Court in\nNimbasa City someday...$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc19_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_VillageBridge_Z255_EventScript_Npc20::
-	bwscript 255, 3729
+	trainerbattle_double TRAINER_B2_NICOLAS_729, Unova2_VillageBridge_Z255_EventScript_Npc20_Intro, Unova2_VillageBridge_Z255_EventScript_Npc20_Defeat, Unova2_VillageBridge_Z255_EventScript_Npc20_NotEnough
+	msgbox Unova2_VillageBridge_Z255_EventScript_Npc20_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VillageBridge_Z255_EventScript_Npc20_Intro:
+	.string "Fooling you fair and square!\nThat's what we call a trick play!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc20_Defeat:
+	.string "What the hoops?\nI was the one who was tricked!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc20_Post:
+	.string "How are you gonna get past an\nopponent? That's vital for battles and\lbasketball.$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc20_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_VillageBridge_Z255_EventScript_Npc21::
-	bwscript 255, 3728
+	trainerbattle_single TRAINER_B2_AMY_728, Unova2_VillageBridge_Z255_EventScript_Npc21_Intro, Unova2_VillageBridge_Z255_EventScript_Npc21_Defeat
+	msgbox Unova2_VillageBridge_Z255_EventScript_Npc21_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VillageBridge_Z255_EventScript_Npc21_Intro:
+	.string "Watch my furious tennis footwork!\nYou get it now? We're really tough!$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc21_Defeat:
+	.string "But...but I'm tough enough to go all day\nand all night...$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc21_Post:
+	.string "Someday I want to play a doubles match\nwith pairs of people and Pokémon.$"
 
 Unova2_VillageBridge_Z255_EventScript_Npc23::
 	bwscript 255, 16

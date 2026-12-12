@@ -3,8 +3,30 @@ Unova2_ReversalMountain_Z538_MapScripts::
 	.byte 0
 
 Unova2_ReversalMountain_Z538_EventScript_Npc0::
-	bwscript 538, 3518
+	trainerbattle_single TRAINER_B2_ELIZA_518, Unova2_ReversalMountain_Z538_EventScript_Npc0_Intro, Unova2_ReversalMountain_Z538_EventScript_Npc0_Defeat, Unova2_ReversalMountain_Z538_EventScript_Npc0_Prize
+	msgbox Unova2_ReversalMountain_Z538_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z538_EventScript_Npc0_Prize:
+	msgbox Unova2_ReversalMountain_Z538_EventScript_Npc0_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RAWST_BERRY
+	msgbox Unova2_ReversalMountain_Z538_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Npc0_Intro:
+	.string "Battle in a volcano!$"
+
+Unova2_ReversalMountain_Z538_EventScript_Npc0_Defeat:
+	.string "You're super strong!$"
+
+Unova2_ReversalMountain_Z538_EventScript_Npc0_Post:
+	.string "You're super strong!$"
+
+Unova2_ReversalMountain_Z538_EventScript_Npc0_PrizeOffer:
+	.string "Here! For you!$"
+
+Unova2_ReversalMountain_Z538_EventScript_Npc0_After:
+	.string "Volcanoes are called “kazan“\nin my language!$"
 
 Unova2_ReversalMountain_Z538_EventScript_Npc1::
 	finditem ITEM_FLAME_ORB, 1

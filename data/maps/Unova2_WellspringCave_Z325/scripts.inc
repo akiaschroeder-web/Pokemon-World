@@ -19,20 +19,60 @@ Unova2_WellspringCave_Z325_EventScript_Npc3::
 	end
 
 Unova2_WellspringCave_Z325_EventScript_Npc4::
-	bwscript 325, 3676
+	trainerbattle_single TRAINER_B2_XIAO_676, Unova2_WellspringCave_Z325_EventScript_Npc4_Intro, Unova2_WellspringCave_Z325_EventScript_Npc4_Defeat
+	msgbox Unova2_WellspringCave_Z325_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc4_Intro:
+	.string "...Are you sure you want someone like\nme? One moping around in a place like\lthis?$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc4_Defeat:
+	.string "If only he was also as strong as you\nare...$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc4_Post:
+	.string "When you like someone, you try to show\nthem your good points, don't you?\pWell, I went and thoroughly beat the\nguy that I liked in a Pokémon battle...$"
 
 Unova2_WellspringCave_Z325_EventScript_Npc5::
-	bwscript 325, 3677
+	trainerbattle_single TRAINER_B2_EDWARD_677, Unova2_WellspringCave_Z325_EventScript_Npc5_Intro, Unova2_WellspringCave_Z325_EventScript_Npc5_Defeat
+	msgbox Unova2_WellspringCave_Z325_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc5_Intro:
+	.string "I've overcome my fear of Pokémon!$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc5_Defeat:
+	.string "Mm-hmm! You really love Pokémon, don't\nyou?$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc5_Post:
+	.string "There are people who are afraid of\nPokémon, too.\lThough everyone seems to forget that.$"
 
 Unova2_WellspringCave_Z325_EventScript_Npc6::
-	bwscript 325, 3678
+	trainerbattle_single TRAINER_B2_THOMAS_678, Unova2_WellspringCave_Z325_EventScript_Npc6_Intro, Unova2_WellspringCave_Z325_EventScript_Npc6_Defeat
+	msgbox Unova2_WellspringCave_Z325_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_WellspringCave_Z325_EventScript_Npc6_Intro:
+	.string "Just three more people!\pI won't leave this spot till I win\nagainst three more people!$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc6_Defeat:
+	.string "Whoa!\nYour Pokémon were amazing!!$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc6_Post:
+	.string "Heh! If beating an opponent is also a\nkind of strength then...\pI guess sticking to something you've\ndecided to do is also a kind of\lstrength!$"
+
 Unova2_WellspringCave_Z325_EventScript_Npc7::
-	bwscript 325, 3042
+	trainerbattle_single TRAINER_B2_SHAUN_42, Unova2_WellspringCave_Z325_EventScript_Npc7_Intro, Unova2_WellspringCave_Z325_EventScript_Npc7_Defeat
+	msgbox Unova2_WellspringCave_Z325_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc7_Intro:
+	.string "These Pokémon were born\non the same day and raised together!$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc7_Defeat:
+	.string "Oh!\nYou're pretty good!$"
+
+Unova2_WellspringCave_Z325_EventScript_Npc7_Post:
+	.string "Our days with Pokémon\nare full of happiness, and\lour joys will grow as we live together!$"
 
 Unova2_WellspringCave_Z325_EventScript_Sign3::
 	bwscript 325, 0

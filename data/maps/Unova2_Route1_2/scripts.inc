@@ -13,20 +13,84 @@ Unova2_Route1_2_OnResume:
 	end
 
 Unova2_Route1_2_EventScript_Npc2::
-	bwscript 317, 3410
+	trainerbattle_single TRAINER_B2_AUDRA_410, Unova2_Route1_2_EventScript_Npc2_Intro, Unova2_Route1_2_EventScript_Npc2_Defeat, Unova2_Route1_2_EventScript_Npc2_Prize
+	msgbox Unova2_Route1_2_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route1_2_EventScript_Npc2_Prize:
+	msgbox Unova2_Route1_2_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_Route1_2_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route1_2_EventScript_Npc2_Intro:
+	.string "I choose a move, and\nmy Pokémon will do the move.\pIn a moment, that move will\nreach your Pokémon!$"
+
+Unova2_Route1_2_EventScript_Npc2_Defeat:
+	.string "I lost, but during the battle,\nwe were connected. Right?$"
+
+Unova2_Route1_2_EventScript_Npc2_Post:
+	.string "I lost, but during the battle,\nwe were connected. Right?$"
+
+Unova2_Route1_2_EventScript_Npc2_PrizeOffer:
+	.string "This Berry may connect\nyou and your Pokémon.$"
+
+Unova2_Route1_2_EventScript_Npc2_After:
+	.string "From today to tomorrow...\npeople, Pokémon, and the world...\pThey're all connected, you know?$"
 
 Unova2_Route1_2_EventScript_Npc3::
-	bwscript 317, 3409
+	trainerbattle_single TRAINER_B2_RICK_409, Unova2_Route1_2_EventScript_Npc3_Intro, Unova2_Route1_2_EventScript_Npc3_Defeat, Unova2_Route1_2_EventScript_Npc3_Prize
+	msgbox Unova2_Route1_2_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route1_2_EventScript_Npc3_Prize:
+	msgbox Unova2_Route1_2_EventScript_Npc3_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_Route1_2_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route1_2_EventScript_Npc3_Intro:
+	.string "I am not running now,\nbut I usually barrel through\las quickly as I can!$"
+
+Unova2_Route1_2_EventScript_Npc3_Defeat:
+	.string "I have not crossed\nthe finish line of victory!$"
+
+Unova2_Route1_2_EventScript_Npc3_Post:
+	.string "I have not crossed\nthe finish line of victory!$"
+
+Unova2_Route1_2_EventScript_Npc3_PrizeOffer:
+	.string "I'm going to use this little rest\nto give you this present!$"
+
+Unova2_Route1_2_EventScript_Npc3_After:
+	.string "Run and run in cities\nand on mountain paths!\pRun, and feel the world around you\nwith your whole being!$"
 
 Unova2_Route1_2_EventScript_Npc4::
-	bwscript 317, 3411
+	trainerbattle_single TRAINER_B2_SEAN_411, Unova2_Route1_2_EventScript_Npc4_Intro, Unova2_Route1_2_EventScript_Npc4_Defeat
+	msgbox Unova2_Route1_2_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route1_2_EventScript_Npc4_Intro:
+	.string "I wanna be like the Trainers on Route 1!$"
+
+Unova2_Route1_2_EventScript_Npc4_Defeat:
+	.string "S-so...this is Route 1!$"
+
+Unova2_Route1_2_EventScript_Npc4_Post:
+	.string "Pop quiz! What's so good about Route\n1?\pEverything! It's number one, after all!\nGet it?$"
+
 Unova2_Route1_2_EventScript_Npc5::
-	bwscript 317, 3412
+	trainerbattle_single TRAINER_B2_CHEYENNE_412, Unova2_Route1_2_EventScript_Npc5_Intro, Unova2_Route1_2_EventScript_Npc5_Defeat
+	msgbox Unova2_Route1_2_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route1_2_EventScript_Npc5_Intro:
+	.string "Pokémon and people...\nAnd now you and I...$"
+
+Unova2_Route1_2_EventScript_Npc5_Defeat:
+	.string "Pokémon and people...\nThat's what this world is made up of.$"
+
+Unova2_Route1_2_EventScript_Npc5_Post:
+	.string "A world without Pokémon?\nI can't even imagine such a thing!$"
 
 Unova2_Route1_2_EventScript_Npc6::
 	finditem ITEM_PRISM_SCALE, 1

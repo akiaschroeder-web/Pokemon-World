@@ -14,12 +14,32 @@ Unova2_PlasmaFrigate_Z554_OnResume:
 	end
 
 Unova2_PlasmaFrigate_Z554_EventScript_Npc0::
-	bwscript 554, 3807
+	trainerbattle_single TRAINER_B2_GRUNT_807, Unova2_PlasmaFrigate_Z554_EventScript_Npc0_Intro, Unova2_PlasmaFrigate_Z554_EventScript_Npc0_Defeat
+	msgbox Unova2_PlasmaFrigate_Z554_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PlasmaFrigate_Z554_EventScript_Npc0_Intro:
+	.string "Knave!\nI do ambush thee!$"
+
+Unova2_PlasmaFrigate_Z554_EventScript_Npc0_Defeat:
+	.string "W-woe is me...$"
+
+Unova2_PlasmaFrigate_Z554_EventScript_Npc0_Post:
+	.string "If that be the case then... Farewell!\nForgive me!$"
+
 Unova2_PlasmaFrigate_Z554_EventScript_Npc1::
-	bwscript 554, 3809
+	trainerbattle_single TRAINER_B2_GRUNT_809, Unova2_PlasmaFrigate_Z554_EventScript_Npc1_Intro, Unova2_PlasmaFrigate_Z554_EventScript_Npc1_Defeat
+	msgbox Unova2_PlasmaFrigate_Z554_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z554_EventScript_Npc1_Intro:
+	.string "Oh-ho-ho!\nYou've been ambushed!$"
+
+Unova2_PlasmaFrigate_Z554_EventScript_Npc1_Defeat:
+	.string "I lost!\nNo! Plasmaaaa!$"
+
+Unova2_PlasmaFrigate_Z554_EventScript_Npc1_Post:
+	.string "Lose! J-just go and lose already!\nA kid like you should definitely lose!$"
 
 Unova2_PlasmaFrigate_Z554_EventScript_Trigger0::
 	bwscript 554, 1

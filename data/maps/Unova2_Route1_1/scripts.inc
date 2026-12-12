@@ -13,12 +13,32 @@ Unova2_Route1_1_OnResume:
 	end
 
 Unova2_Route1_1_EventScript_Npc0::
-	bwscript 317, 3406
+	trainerbattle_single TRAINER_B2_JILL_406, Unova2_Route1_1_EventScript_Npc0_Intro, Unova2_Route1_1_EventScript_Npc0_Defeat
+	msgbox Unova2_Route1_1_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route1_1_EventScript_Npc0_Intro:
+	.string "Hm? You're headed for the Juniper\nPokémon Lab, are you?\pWon't you have a bit of fun first?$"
+
+Unova2_Route1_1_EventScript_Npc0_Defeat:
+	.string "You were not an opponent one could\ndefeat without trying!$"
+
+Unova2_Route1_1_EventScript_Npc0_Post:
+	.string "I came all the way here wanting to hear\nProfessor Juniper talk!\pShe was also a Backpacker once, so I\nbet we'd have a great time swapping\ltales!$"
+
 Unova2_Route1_1_EventScript_Npc1::
-	bwscript 317, 3405
+	trainerbattle_single TRAINER_B2_SHANE_405, Unova2_Route1_1_EventScript_Npc1_Intro, Unova2_Route1_1_EventScript_Npc1_Defeat
+	msgbox Unova2_Route1_1_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route1_1_EventScript_Npc1_Intro:
+	.string "Backpackers are exactly what they\nsound like.\pThey set out on the road with only the\npacks on their backs and the Pokémon in\ltheir Poké Balls!$"
+
+Unova2_Route1_1_EventScript_Npc1_Defeat:
+	.string "I wish I could pack some wins in my\nbackpack, too...$"
+
+Unova2_Route1_1_EventScript_Npc1_Post:
+	.string "The purpose of the journey is found in\nthose that I meet!\pIsn't it great to encounter all the\ndifferent Pokémon there are in the\lworld?$"
 
 Unova2_Route1_1_EventScript_Npc8::
 	bwscript 317, 5

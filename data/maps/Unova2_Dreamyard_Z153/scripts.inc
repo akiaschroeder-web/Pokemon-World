@@ -15,20 +15,60 @@ Unova2_Dreamyard_Z153_EventScript_Npc2::
 	end
 
 Unova2_Dreamyard_Z153_EventScript_Npc3::
-	bwscript 153, 3743
+	trainerbattle_single TRAINER_B2_ATHENA_743, Unova2_Dreamyard_Z153_EventScript_Npc3_Intro, Unova2_Dreamyard_Z153_EventScript_Npc3_Defeat
+	msgbox Unova2_Dreamyard_Z153_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Dreamyard_Z153_EventScript_Npc3_Intro:
+	.string "The mysterious psychic power! You\ncannot see it, yet it is definitely\lthere!$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc3_Defeat:
+	.string "Argh! It's always like this!\nI cannot see what really matters!$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc3_Post:
+	.string "The hole in a donut... There is nothing\nthere, and yet it exists. I love that!$"
 
 Unova2_Dreamyard_Z153_EventScript_Npc4::
-	bwscript 153, 3744
+	trainerbattle_single TRAINER_B2_FRANKLIN_744, Unova2_Dreamyard_Z153_EventScript_Npc4_Intro, Unova2_Dreamyard_Z153_EventScript_Npc4_Defeat
+	msgbox Unova2_Dreamyard_Z153_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Dreamyard_Z153_EventScript_Npc4_Intro:
+	.string "Let us conduct some Pokémon research.\nYes, let us show each other our\lPokémon.$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc4_Defeat:
+	.string "Mm, mm! A new discovery and an\never-deepening mystery...$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc4_Post:
+	.string "The more you research, the more you\ncan discover.\pBut with Pokémon, you can become\nfriends even without understanding\leverything.$"
 
 Unova2_Dreamyard_Z153_EventScript_Npc5::
-	bwscript 153, 3741
+	trainerbattle_single TRAINER_B2_OLESIA_741, Unova2_Dreamyard_Z153_EventScript_Npc5_Intro, Unova2_Dreamyard_Z153_EventScript_Npc5_Defeat
+	msgbox Unova2_Dreamyard_Z153_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Dreamyard_Z153_EventScript_Npc5_Intro:
+	.string "Eeek! Why? I foresaw your move,\nand I was running away from you.$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc5_Defeat:
+	.string "Eeek! I foresaw your thoughts,\nbut I lost!$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc5_Post:
+	.string "You can't help but to chase after what\nruns and to want what you can't have!$"
+
 Unova2_Dreamyard_Z153_EventScript_Npc6::
-	bwscript 153, 3742
+	trainerbattle_single TRAINER_B2_NANDOR_742, Unova2_Dreamyard_Z153_EventScript_Npc6_Intro, Unova2_Dreamyard_Z153_EventScript_Npc6_Defeat
+	msgbox Unova2_Dreamyard_Z153_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Dreamyard_Z153_EventScript_Npc6_Intro:
+	.string "This is a power spot!\nIt awakens your dormant power!$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc6_Defeat:
+	.string "Did you spot my weakness?$"
+
+Unova2_Dreamyard_Z153_EventScript_Npc6_Post:
+	.string "Long ago there was this Pokémon called\nMusharna here that could eat dreams...\land even make dreams real, or so\lpeople say.$"
 
 Unova2_Dreamyard_Z153_EventScript_Sign1::
 	bwscript 153, 0

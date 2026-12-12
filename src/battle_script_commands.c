@@ -80,6 +80,7 @@
 #include "follower_npc.h"
 #include "load_save.h"
 #include "data/bw_trainer_money.h" // Pokémon World: Unova trainers' prize money
+#include "data/b2_trainer_money.h" // Pokémon World: later Unova's (Black 2's)
 #include "pokemon_world.h"
 
 // Helper for accessing command arguments and advancing gBattlescriptCurrInstr.
@@ -4118,6 +4119,9 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
         if (trainerId >= UNOVA_TRAINERS_START && trainerId - UNOVA_TRAINERS_START < ARRAY_COUNT(sBwTrainerMoney)
          && sBwTrainerMoney[trainerId - UNOVA_TRAINERS_START] != 0)
             trainerMoney = sBwTrainerMoney[trainerId - UNOVA_TRAINERS_START];
+        else if (trainerId >= UNOVA2_TRAINERS_START && trainerId - UNOVA2_TRAINERS_START < ARRAY_COUNT(sB2TrainerMoney)
+         && sB2TrainerMoney[trainerId - UNOVA2_TRAINERS_START] != 0)
+            trainerMoney = sB2TrainerMoney[trainerId - UNOVA2_TRAINERS_START];
 
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * trainerMoney;

@@ -33,24 +33,80 @@ Unova2_AbundantShrine_Z376_EventScript_Npc4::
 	end
 
 Unova2_AbundantShrine_Z376_EventScript_Npc5::
-	bwscript 376, 3557
+	trainerbattle_single TRAINER_B2_JAYE_557, Unova2_AbundantShrine_Z376_EventScript_Npc5_Intro, Unova2_AbundantShrine_Z376_EventScript_Npc5_Defeat
+	msgbox Unova2_AbundantShrine_Z376_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_AbundantShrine_Z376_EventScript_Npc5_Intro:
+	.string "I love Bug-type Pokémon, and I love\nbug catching!\pOf course I looove Pokémon battles,\ntoo!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc5_Defeat:
+	.string "I won't lose to anyone when it comes to\nbug catching, yet I...$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc5_Post:
+	.string "If I catch all of the Bug-type Pokémon\nin the Unova region, I can get a\lBug-type Catcher Medal!\pThat's what I'm aiming for!$"
 
 Unova2_AbundantShrine_Z376_EventScript_Npc6::
-	bwscript 376, 3558
+	trainerbattle_single TRAINER_B2_LURLEEN_558, Unova2_AbundantShrine_Z376_EventScript_Npc6_Intro, Unova2_AbundantShrine_Z376_EventScript_Npc6_Defeat
+	msgbox Unova2_AbundantShrine_Z376_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_AbundantShrine_Z376_EventScript_Npc6_Intro:
+	.string "I was taught by Master Cheren himself\nhow to battle with Pokémon!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc6_Defeat:
+	.string "Nooo way!\nYou're stronger than Master Cheren?!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc6_Post:
+	.string "The more that you study Pokémon, the\nmore you'll understand them.\lIt's, like, way too much fun!$"
 
 Unova2_AbundantShrine_Z376_EventScript_Npc7::
-	bwscript 376, 3560
+	trainerbattle_double TRAINER_B2_RAE_ULA_560, Unova2_AbundantShrine_Z376_EventScript_Npc7_Intro, Unova2_AbundantShrine_Z376_EventScript_Npc7_Defeat, Unova2_AbundantShrine_Z376_EventScript_Npc7_NotEnough
+	msgbox Unova2_AbundantShrine_Z376_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_AbundantShrine_Z376_EventScript_Npc7_Intro:
+	.string "We'll put together our power to fight!\nTwo is better than one!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc7_Defeat:
+	.string "Rae: You're even more in sync than we\nare!\pUla: Boo-hoo-hooo! We lost!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc7_Post:
+	.string "I have to watch out for my sister's\nPokémon when we battle.\lI'm the big sister, after all!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc7_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_AbundantShrine_Z376_EventScript_Npc8::
-	bwscript 376, 5560
+	trainerbattle_double TRAINER_B2_RAE_ULA_560, Unova2_AbundantShrine_Z376_EventScript_Npc8_Intro, Unova2_AbundantShrine_Z376_EventScript_Npc8_Defeat, Unova2_AbundantShrine_Z376_EventScript_Npc8_NotEnough
+	msgbox Unova2_AbundantShrine_Z376_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_AbundantShrine_Z376_EventScript_Npc8_Intro:
+	.string "We'll put together our power to fight!\nTwo is better than one!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc8_Defeat:
+	.string "Rae: You're even more in sync than we\nare!\pUla: Boo-hoo-hooo! We lost!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc8_Post:
+	.string "I have to watch out for my sister's\nPokémon when we battle.\lI'm the big sister, after all!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc8_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_AbundantShrine_Z376_EventScript_Npc9::
-	bwscript 376, 3559
+	trainerbattle_single TRAINER_B2_WES_559, Unova2_AbundantShrine_Z376_EventScript_Npc9_Intro, Unova2_AbundantShrine_Z376_EventScript_Npc9_Defeat
+	msgbox Unova2_AbundantShrine_Z376_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_AbundantShrine_Z376_EventScript_Npc9_Intro:
+	.string "My Pokémon's poison really stings!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc9_Defeat:
+	.string "What a defeat!\nI guess I got a taste of my own poison!$"
+
+Unova2_AbundantShrine_Z376_EventScript_Npc9_Post:
+	.string "A little sting, and then the slow\ndrain begins...\pThe super-technical way that\nPoison-type Pokémon attack is so cool!$"
 
 Unova2_AbundantShrine_Z376_EventScript_Npc10::
 	bwscript 376, 1

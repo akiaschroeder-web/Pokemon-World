@@ -24,20 +24,60 @@ Unova2_TwistMountain_Z201_EventScript_Npc3::
 	end
 
 Unova2_TwistMountain_Z201_EventScript_Npc4::
-	bwscript 201, 3535
+	trainerbattle_single TRAINER_B2_CHLORIS_535, Unova2_TwistMountain_Z201_EventScript_Npc4_Intro, Unova2_TwistMountain_Z201_EventScript_Npc4_Defeat
+	msgbox Unova2_TwistMountain_Z201_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z201_EventScript_Npc4_Intro:
+	.string "In Rotation Battles, it's also\nimportant to know when NOT to rotate.$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc4_Defeat:
+	.string "I've been training for Rotation\nBattles for two years now, but it's\lstill not enough...$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc4_Post:
+	.string "I'm sure that Grimsley would've\nknown when to rotate...$"
 
 Unova2_TwistMountain_Z201_EventScript_Npc5::
-	bwscript 201, 3528
+	trainerbattle_single TRAINER_B2_PATTON_528, Unova2_TwistMountain_Z201_EventScript_Npc5_Intro, Unova2_TwistMountain_Z201_EventScript_Npc5_Defeat
+	msgbox Unova2_TwistMountain_Z201_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z201_EventScript_Npc5_Intro:
+	.string "Hold up, youngster!\nA battle will help you warm up!$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc5_Defeat:
+	.string "Hah! Battling gets me so warm that I'm\neven sweating!$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc5_Post:
+	.string "You can feel my face if you don't\nbelieve me. See? Dripping with sweat!$"
 
 Unova2_TwistMountain_Z201_EventScript_Npc6::
-	bwscript 201, 3529
+	trainerbattle_single TRAINER_B2_RYAN_529, Unova2_TwistMountain_Z201_EventScript_Npc6_Intro, Unova2_TwistMountain_Z201_EventScript_Npc6_Defeat
+	msgbox Unova2_TwistMountain_Z201_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_TwistMountain_Z201_EventScript_Npc6_Intro:
+	.string "Heavy labor is a breeze when you let a\nPsychic-type Pokémon take care of it!\pNow I can slack off and take it easy!$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc6_Defeat:
+	.string "Oh, I see... If a Trainer starts slacking,\nit'll be his or her Pokémon that suffer.$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc6_Post:
+	.string "A real Worker works together with their\nPokémon!\pYou cannot just make Pokémon do all the\nwork while you slack off!$"
+
 Unova2_TwistMountain_Z201_EventScript_Npc7::
-	bwscript 201, 3530
+	trainerbattle_single TRAINER_B2_HUNTER_530, Unova2_TwistMountain_Z201_EventScript_Npc7_Intro, Unova2_TwistMountain_Z201_EventScript_Npc7_Defeat
+	msgbox Unova2_TwistMountain_Z201_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_TwistMountain_Z201_EventScript_Npc7_Intro:
+	.string "When I am surrounded by rocks,\nmy spirit goes up!!$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc7_Defeat:
+	.string "When I lose,\nmy spirits sink...$"
+
+Unova2_TwistMountain_Z201_EventScript_Npc7_Post:
+	.string "My spirits rise and fall.\nI'm just charmingly unpredictable!$"
 
 Unova2_TwistMountain_Z201_EventScript_Sign3::
 	bwscript 201, 0

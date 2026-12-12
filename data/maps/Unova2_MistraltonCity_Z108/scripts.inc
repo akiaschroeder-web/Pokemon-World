@@ -14,32 +14,82 @@ Unova2_MistraltonCity_Z108_OnResume:
 	end
 
 Unova2_MistraltonCity_Z108_EventScript_Npc0::
-	bwscript 108, 3149
+	trainerbattle_single TRAINER_B2_FLYNN_149, Unova2_MistraltonCity_Z108_EventScript_Npc0_Intro, Unova2_MistraltonCity_Z108_EventScript_Npc0_Defeat
+	msgbox Unova2_MistraltonCity_Z108_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MistraltonCity_Z108_EventScript_Npc0_Intro:
+	.string "Strong winds, right?\pIt represents the strength of us\nand our Gym Leader!\pThis is a Pokémon Gym! Let's have\nus a Pokémon battle!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc0_Defeat:
+	.string "I felt some intense pressure coming\nfrom you and your Pokémon!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc0_Post:
+	.string "I'll give you some advice.\pIf the floor is colored differently and\nyou're surrounded by walls, you\lprobably won't get blown away by the\lwind.$"
 
 Unova2_MistraltonCity_Z108_EventScript_Npc1::
-	bwscript 108, 3150
+	trainerbattle_single TRAINER_B2_WINSLOW_150, Unova2_MistraltonCity_Z108_EventScript_Npc1_Intro, Unova2_MistraltonCity_Z108_EventScript_Npc1_Defeat
+	msgbox Unova2_MistraltonCity_Z108_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_MistraltonCity_Z108_EventScript_Npc1_Intro:
+	.string "My Pokémon is stronger than the wind.\nIt's my pride and joy!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc1_Defeat:
+	.string "It may be stronger than the wind, but\nmy Pokémon isn't as strong as yours.$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc1_Post:
+	.string "I became a Pilot so I could soar through\nthe skies alongside my flying Pokémon!$"
+
 Unova2_MistraltonCity_Z108_EventScript_Npc2::
-	bwscript 108, 3151
+	trainerbattle_single TRAINER_B2_EWING_151, Unova2_MistraltonCity_Z108_EventScript_Npc2_Intro, Unova2_MistraltonCity_Z108_EventScript_Npc2_Defeat
+	msgbox Unova2_MistraltonCity_Z108_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MistraltonCity_Z108_EventScript_Npc2_Intro:
+	.string "Sometimes you need to be bold, while\nother times you need to be careful.\pYou'll have to react accordingly if you\ndon't want to be blocked by the traps\lin this Gym!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc2_Defeat:
+	.string "I couldn't block your path...\nYou're an impressive Trainer!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc2_Post:
+	.string "If you see the devices around you\nstart to spin quickly, you should hurry\land find a place to hide from the wind!$"
 
 Unova2_MistraltonCity_Z108_EventScript_Npc3::
 	bwscript 108, 1
 	end
 
 Unova2_MistraltonCity_Z108_EventScript_Npc4::
-	bwscript 108, 3152
+	trainerbattle_single TRAINER_B2_CHASE_152, Unova2_MistraltonCity_Z108_EventScript_Npc4_Intro, Unova2_MistraltonCity_Z108_EventScript_Npc4_Defeat
+	msgbox Unova2_MistraltonCity_Z108_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MistraltonCity_Z108_EventScript_Npc4_Intro:
+	.string "If you can beat me, you'll be able\nto face the Gym Leader...\pYou're too careless if you think that!\nDon't let your guard down yet!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc4_Defeat:
+	.string "How could this be?!\nI wasn't being careless at all!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc4_Post:
+	.string "Landing is the hardest part about\npiloting a plane. You'd better stay\lalert until the very end!$"
 
 Unova2_MistraltonCity_Z108_EventScript_Npc5::
 	bwscript 108, 6
 	end
 
 Unova2_MistraltonCity_Z108_EventScript_Npc6::
-	bwscript 108, 3332
+	trainerbattle_single TRAINER_B2_ELRON_332, Unova2_MistraltonCity_Z108_EventScript_Npc6_Intro, Unova2_MistraltonCity_Z108_EventScript_Npc6_Defeat
+	msgbox Unova2_MistraltonCity_Z108_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MistraltonCity_Z108_EventScript_Npc6_Intro:
+	.string "Right side clear! Left side clear!\pBattle flight is ready for takeout!\pErr... I mean takeoff!$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc6_Defeat:
+	.string "Unfortunately...we are forced to land.$"
+
+Unova2_MistraltonCity_Z108_EventScript_Npc6_Post:
+	.string "How far can you fly in the\nface of strong winds?\pHigh performance is important for\nplanes, but perhaps feelings are what's\limportant for people and Pokémon.$"
 
 Unova2_MistraltonCity_Z108_EventScript_Sign0::
 	bwscript 108, 7

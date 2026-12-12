@@ -8,20 +8,53 @@ Unova2_Route7_2_OnTransition:
 	end
 
 Unova2_Route7_2_EventScript_Npc0::
-	bwscript 337, 3269
+	trainerbattle_double TRAINER_B2_FLO_269, Unova2_Route7_2_EventScript_Npc0_Intro, Unova2_Route7_2_EventScript_Npc0_Defeat, Unova2_Route7_2_EventScript_Npc0_NotEnough
+	msgbox Unova2_Route7_2_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route7_2_EventScript_Npc0_Intro:
+	.string "We go three against three in\nTriple Battles...\pAre you ready?\nI am! Let's go!$"
+
+Unova2_Route7_2_EventScript_Npc0_Defeat:
+	.string "What?! I never even considered\nlosing before going into battle!$"
+
+Unova2_Route7_2_EventScript_Npc0_Post:
+	.string "If you don't have many Pokémon with\nyou, you can't enjoy Triple Battles and\lit's easy to get into trouble!$"
+
+Unova2_Route7_2_EventScript_Npc0_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_Route7_2_EventScript_Npc1::
-	bwscript 337, 3302
+	trainerbattle_single TRAINER_B2_MARCUS_302, Unova2_Route7_2_EventScript_Npc1_Intro, Unova2_Route7_2_EventScript_Npc1_Defeat
+	msgbox Unova2_Route7_2_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_2_EventScript_Npc1_Intro:
+	.string "I have a request for you!\nPlease battle me!$"
+
+Unova2_Route7_2_EventScript_Npc1_Defeat:
+	.string "I'm mad that I lost, but I'm happy that\nmy Pokémon got some good experience!$"
+
+Unova2_Route7_2_EventScript_Npc1_Post:
+	.string "Battling with you is a truly\nmeaningful experience!\lPlease be my opponent again sometime!$"
 
 Unova2_Route7_2_EventScript_Npc9::
 	finditem ITEM_ZINC, 1
 	end
 
 Unova2_Route7_2_EventScript_Npc13::
-	bwscript 337, 3270
+	trainerbattle_single TRAINER_B2_CODY_270, Unova2_Route7_2_EventScript_Npc13_Intro, Unova2_Route7_2_EventScript_Npc13_Defeat
+	msgbox Unova2_Route7_2_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_2_EventScript_Npc13_Intro:
+	.string "Round and round the rotation goes!\pCan you keep up without having your\nhead spin? Rotation Battle, begin!$"
+
+Unova2_Route7_2_EventScript_Npc13_Defeat:
+	.string "Ohhh... My head is spinning!$"
+
+Unova2_Route7_2_EventScript_Npc13_Post:
+	.string "To have so easily emerged victorious\nfrom a sudden Rotation Battle...\lYou are cool! Too cool, in fact!$"
 
 Unova2_Route7_2_EventScript_Npc14::
 	bwscript 337, 10520

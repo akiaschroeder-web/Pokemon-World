@@ -3,16 +3,36 @@ Unova2_Route13_4_MapScripts::
 	.byte 0
 
 Unova2_Route13_4_EventScript_Npc11::
-	bwscript 370, 3288
+	trainerbattle_single TRAINER_B2_LEROY_288, Unova2_Route13_4_EventScript_Npc11_Intro, Unova2_Route13_4_EventScript_Npc11_Defeat
+	msgbox Unova2_Route13_4_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_4_EventScript_Npc11_Intro:
+	.string "I am a wonderful Fisherman\nwho loves everything!$"
+
+Unova2_Route13_4_EventScript_Npc11_Defeat:
+	.string "I even love a disappointing result!$"
+
+Unova2_Route13_4_EventScript_Npc11_Post:
+	.string "I want to go deep-sea fishing\nusing the Royal Unova\lthat leaves from Castelia City!$"
 
 Unova2_Route13_4_EventScript_Npc22::
 	finditem ITEM_ULTRA_BALL, 1
 	end
 
 Unova2_Route13_4_EventScript_Npc25::
-	bwscript 370, 3730
+	trainerbattle_single TRAINER_B2_WESLEY_730, Unova2_Route13_4_EventScript_Npc25_Intro, Unova2_Route13_4_EventScript_Npc25_Defeat
+	msgbox Unova2_Route13_4_EventScript_Npc25_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_4_EventScript_Npc25_Intro:
+	.string "This is my path!$"
+
+Unova2_Route13_4_EventScript_Npc25_Defeat:
+	.string "This is everyone's path!$"
+
+Unova2_Route13_4_EventScript_Npc25_Post:
+	.string "Go forth on your path!$"
 
 Unova2_Route13_4_EventScript_Sign6::
 	bwscript 370, 0

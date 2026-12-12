@@ -26,12 +26,32 @@ Unova2_ReversalMountain_EventScript_Npc2::
 	end
 
 Unova2_ReversalMountain_EventScript_Npc3::
-	bwscript 461, 3468
+	trainerbattle_single TRAINER_B2_JEREMIAH_468, Unova2_ReversalMountain_EventScript_Npc3_Intro, Unova2_ReversalMountain_EventScript_Npc3_Defeat
+	msgbox Unova2_ReversalMountain_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ReversalMountain_EventScript_Npc3_Intro:
+	.string "Yahoooo!\nIf you call, I'll come right away!$"
+
+Unova2_ReversalMountain_EventScript_Npc3_Defeat:
+	.string "I'm on fire, baby! On fire!$"
+
+Unova2_ReversalMountain_EventScript_Npc3_Post:
+	.string "Riding a Bicycle is fine, but I want\nto ride away on a Pokémon!$"
+
 Unova2_ReversalMountain_EventScript_Npc4::
-	bwscript 461, 3467
+	trainerbattle_single TRAINER_B2_ADELAIDE_467, Unova2_ReversalMountain_EventScript_Npc4_Intro, Unova2_ReversalMountain_EventScript_Npc4_Defeat
+	msgbox Unova2_ReversalMountain_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_EventScript_Npc4_Intro:
+	.string "Shift gears and Bob's your uncle!\nYou'll be going full speed in no time!$"
+
+Unova2_ReversalMountain_EventScript_Npc4_Defeat:
+	.string "No matter how I shift gears, it looks\nlike I'll never be able to match your\lspeed!$"
+
+Unova2_ReversalMountain_EventScript_Npc4_Post:
+	.string "Whee! Mountain biking is tough--but\nthat's why it's so fun!$"
 
 Unova2_ReversalMountain_EventScript_Npc5::
 	finditem ITEM_FIRE_STONE, 1

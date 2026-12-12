@@ -11425,7 +11425,7 @@
             },
             {
 #line 4135
-            .species = SPECIES_BISHARP,
+            .species = SPECIES_KINGAMBIT,
             .gender = TRAINER_MON_RANDOM_GENDER,
 #line 4137
             .iv = TRAINER_PARTY_IVS(30, 30, 30, 30, 30, 30),
@@ -11436,7 +11436,7 @@
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 4138
-                MOVE_NIGHT_SLASH,
+                MOVE_KOWTOW_CLEAVE,
                 MOVE_X_SCISSOR,
                 MOVE_STONE_EDGE,
                 MOVE_METAL_BURST,

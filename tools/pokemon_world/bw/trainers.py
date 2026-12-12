@@ -25,10 +25,24 @@ import sys
 
 import ndspy.codeCompression
 
+import game
 import scripts
 
 PIC_DIR = 'graphics/trainers/front_pics/unova'
 CLASS_PIC_MAGIC = bytes(range(47)) + bytes([40, 47])     # the start of BW's class -> picture table
+# Black 2's class table: 236 rows of 4 bytes (picture, gender 1 = female, ?, 4) in ARM9 (0x02092394),
+# read by the class -> picture getter at 0x02030790
+B2_CLASS_MAGIC = bytes.fromhex('00005a0401015a0402005a04')
+# a/0/0/2 files: trainer names, class names, trainer dialogue
+TEXT_FILES = {'b1': (190, 191, 189), 'b2': (382, 383, 381)}
+# the word lists WordSet* reads (bw_cmds_a.inc): Black's file -> Black 2's with the same list
+B2_WORD_FILES = {0: 0, 43: 49, 160: 263, 191: 383, 231: 438}
+B2_FEMALE_CLASSES = set()
+
+
+def tag():
+    """What this game's trainer output is called: (constant prefix, region, file suffix)."""
+    return ('B2', 'UNOVA2', 'unova2') if game.is_b2() else ('BW', 'UNOVA', 'unova')
 
 # BW class names -> ours where we have the same class
 OUR_CLASSES = {
@@ -274,6 +288,14 @@ def class_pictures(rom):
         arm9 = ndspy.codeCompression.decompress(arm9)
     except Exception:
         pass
+    if game.is_b2():
+        i = arm9.find(B2_CLASS_MAGIC)
+        if i < 0:
+            raise SystemExit('Black 2 trainer class -> picture table not found')
+        rows = [arm9[i + 4 * k:i + 4 * k + 4] for k in range(236)]
+        B2_FEMALE_CLASSES.clear()
+        B2_FEMALE_CLASSES.update(k for k, r in enumerate(rows) if r[1] == 1)
+        return [r[0] for r in rows]
     i = arm9.find(CLASS_PIC_MAGIC)
     if i < 0:
         raise SystemExit('BW trainer class -> picture table not found')
@@ -307,11 +329,15 @@ def class_eye_music(rom):
         arm9 = ndspy.codeCompression.decompress(arm9)
     except Exception:
         pass
-    i = arm9.find(struct.pack('<4H', 2, 1114, 3, 1115))
+    # Black 2's pairs mark women's classes with 0x100
+    b2 = game.is_b2()
+    i = arm9.find(struct.pack('<4H', 2, 1114, 259, 1115) if b2 else struct.pack('<4H', 2, 1114, 3, 1115))
     out = {}
     while i >= 0 and i + 4 <= len(arm9):
         c, m = struct.unpack_from('<2H', arm9, i)
-        if not EYE_FIRST <= m <= EYE_LAST or c > 200:
+        if b2:
+            c &= 0xFF
+        if not EYE_FIRST <= m <= EYE_LAST or c > (240 if b2 else 200):
             break
         out.setdefault(c, m - EYE_FIRST)
         i += 4
@@ -348,8 +374,12 @@ LAST = {}   # write()'s class and picture constants, for bw/subway.py
 def write(rom, decode_text, item_of, species_of):
     """Converts every trainer. item_of(bw item) -> ITEM_ constant or None; species_of(dex, form) -> SPECIES_."""
     sys_text = rom.narc('a/0/0/2')
-    names = [plain(unpack9(n)) for n in decode_text(sys_text[190])]
-    cls_names = [class_name(unpack9(c)) for c in decode_text(sys_text[191])]
+    f_names, f_classes, _ = TEXT_FILES[game.GAME]
+    P, REGION, SUF = tag()
+    b2 = game.is_b2()
+    pic_dir = PIC_DIR + ('2' if b2 else '')
+    names = [plain(unpack9(n)) for n in decode_text(sys_text[f_names])]
+    cls_names = [class_name(unpack9(c)) for c in decode_text(sys_text[f_classes])]
     tdata, tparty = rom.narc('a/0/9/2'), rom.narc('a/0/9/3')
     pics_of_class = class_pictures(rom)
     eye = class_eye_music(rom)
@@ -361,6 +391,8 @@ def write(rom, decode_text, item_of, species_of):
     money = {}
     for t in tdata[1:]:
         money.setdefault(t[1], []).append(t[0x11])
+    # Black 2 adds no classes (TRAINER_CLASS_COUNT is at its 256): Black's, ours, or a Pokémon Trainer
+    known = set(re.findall(r'^\s*(TRAINER_CLASS_\w+),', open('include/constants/trainers.h', encoding='utf-8').read(), re.M))
     for i, n in enumerate(cls_names):
         key = n.upper().replace('POKé', 'POKE').replace('É', 'E')
         if key in OUR_CLASSES:
@@ -368,6 +400,10 @@ def write(rom, decode_text, item_of, species_of):
             continue
         base = re.sub(r' [MF]$', '', key)
         const = 'TRAINER_CLASS_%s_BW' % ident(base)
+        if b2:
+            own = 'TRAINER_CLASS_%s' % ident(base)
+            our_class[i] = const if const in known else own if own in known else 'TRAINER_CLASS_PKMN_TRAINER_1'
+            continue
         our_class[i] = const
         if const not in new_classes:
             m = money.get(i, [5])
@@ -375,14 +411,15 @@ def write(rom, decode_text, item_of, species_of):
 
     # pictures
     pic_files = rom.narc('a/0/7/2')
-    os.makedirs(PIC_DIR, exist_ok=True)
+    os.makedirs(pic_dir, exist_ok=True)
     used_pics = sorted({pics_of_class[t[1]] if t[1] < len(pics_of_class) else 0 for t in tdata[1:]}
                        # and the classes of the Battle Subway trainers Black's draw can pick (a/2/1/5 file
                        # t + 1, u16 class first; ids 0-299 and the bosses 306-313: bw/subway.py)
-                       | {pics_of_class[u16(d, 0)] for t, d in enumerate(rom.narc('a/2/1/5')[1:])
-                          if (t < 300 or 306 <= t <= 313) and len(d) >= 2 and u16(d, 0) < len(pics_of_class)})
+                       | (set() if b2 else
+                          {pics_of_class[u16(d, 0)] for t, d in enumerate(rom.narc('a/2/1/5')[1:])
+                           if (t < 300 or 306 <= t <= 313) and len(d) >= 2 and u16(d, 0) < len(pics_of_class)}))
     pic_const = {}
-    gfx = ['// Generated by tools/pokemon_world/bw/trainers.py: Pokémon Black\'s battle pictures.\n']
+    gfx = ['// Generated by tools/pokemon_world/bw/trainers.py: Pokémon Black%s\'s battle pictures.\n' % (' 2' if b2 else '')]
     tab = ['// Generated by tools/pokemon_world/bw/trainers.py. Included inside gTrainerPicInfo.\n']
     enum = []
     pic_name = {}
@@ -393,34 +430,45 @@ def write(rom, decode_text, item_of, species_of):
         idx, pal = picture(pic_files, p)
         small = fit_to_64(idx, pal)
         name = '%d_%s' % (p, pic_name.get(p, 'p').lower())
-        path = '%s/%s.png' % (PIC_DIR, name)
+        path = '%s/%s.png' % (pic_dir, name)
         sprites.png_indexed(path, 64, 64, [small], pal)
-        const = 'TRAINER_PIC_BW_%d' % p
+        const = 'TRAINER_PIC_%s_%d' % (P, p)
         pic_const[p] = const
-        camel = 'Bw%d' % p
+        camel = '%s%d' % (P.capitalize(), p)
         enum.append('    %s,\n' % const)
         gfx.append('const u32 gTrainerFrontPic_%s[] = INCGFX_U32("%s", ".4bpp.smol");\n'
                    'const u16 gTrainerPalette_%s[] = INCGFX_U16("%s", ".gbapal");\n' % (camel, path, camel, path))
         tab.append('    [%s] =\n    {\n        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_%s, gTrainerPalette_%s),\n    },\n'
                    % (const, camel, camel))
-    with open('src/data/graphics/trainers_unova_gfx.h', 'w') as f:
+    with open('src/data/graphics/trainers_%s_gfx.h' % SUF, 'w') as f:
         f.write(''.join(gfx))
-    with open('src/data/graphics/trainers_unova_table.h', 'w') as f:
+    with open('src/data/graphics/trainers_%s_table.h' % SUF, 'w') as f:
         f.write(''.join(tab))
-    splice('include/constants/trainers.h', 'UNOVA_TRAINER_PICS', ''.join(enum),
-           '    TRAINER_PIC_COUNT,', "Pokémon Black's battle pictures")
+    splice('include/constants/trainers.h', '%s_TRAINER_PICS' % REGION, ''.join(enum),
+           '    TRAINER_PIC_COUNT,', "Pokémon Black%s's battle pictures" % (' 2' if b2 else ''))
+    if b2:
+        return _write_parties(rom, tdata, tparty, names, our_class, pics_of_class, pic_const, eye, moves,
+                              item_of, species_of, used_pics, new_classes)
     splice('include/constants/trainers.h', 'UNOVA_TRAINER_CLASSES', ''.join('    %s,\n' % c for c in new_classes),
            '\n    TRAINER_CLASS_COUNT,', "Pokémon Black's classes")
     with open('src/data/trainer_classes_unova.h', 'w') as f:
         f.write('// Generated by tools/pokemon_world/bw/trainers.py. Pokémon Black\'s classes (included inside gTrainerClasses).\n')
         for c, (n, m) in new_classes.items():
             f.write('    [%s] = { _("%s"), %d },\n' % (c, n, m))
+    return _write_parties(rom, tdata, tparty, names, our_class, pics_of_class, pic_const, eye, moves,
+                          item_of, species_of, used_pics, new_classes)
 
+
+def _write_parties(rom, tdata, tparty, names, our_class, pics_of_class, pic_const, eye, moves,
+                   item_of, species_of, used_pics, new_classes):
+    P, REGION, SUF = tag()
+    b2 = game.is_b2()
+    game_name = 'Pokémon Black 2' if b2 else 'Pokémon Black'
     # parties
     consts = {}
     out = ['/* Generated by tools/pokemon_world/bw/trainers.py - edit that script, not this file.\n'
-           '   Pokémon Black\'s trainers: parties, items and AI as in Black; classes are ours where we have\n'
-           '   the same one; pictures are Black\'s (TRAINER_PIC_BW_*). */\n\n']
+           '   %s\'s trainers: parties, items and AI as in the game; classes are ours where we have\n'
+           '   the same one; pictures are the game\'s (TRAINER_PIC_%s_*). */\n\n' % (game_name, P)]
     for tid in range(1, len(tdata)):
         t = tdata[tid]
         flags, cls, btype, count = t[0], t[1], t[2], t[3]
@@ -428,16 +476,16 @@ def write(rom, decode_text, item_of, species_of):
         items = [i for i in items if i]
         ai = u32(t, 0xC)
         name = names[tid] if tid < len(names) else ''
-        const = 'TRAINER_BW_%s_%d' % (ident(name) if name else 'X', tid)
+        const = 'TRAINER_%s_%s_%d' % (P, ident(name) if name else 'X', tid)
         consts[tid] = const
         pic = pics_of_class[cls] if cls < len(pics_of_class) else 0
-        female = pic in FEMALE_PICS
+        female = cls in B2_FEMALE_CLASSES if b2 else pic in FEMALE_PICS
         # Black's battle type: 1 double, 2 triple (Battle Type: Triples), 3 rotation: a triple battle here
         # (the expansion has no rotation battles)
         battle = ('Battle Type: Triples' if btype in (2, 3) and count >= 3
                   else 'Double Battle: %s' % ('Yes' if btype in (1, 2) and count >= 2 else 'No'))
         out.append('=== %s ===\nName: %s\nClass: %s\nPic: %s\nGender: %s\nMusic: %s\n%s\nAI: %s\n'
-                   % (const, safe_name(name), our_class.get(cls, 'TRAINER_CLASS_PKMN_TRAINER_1'), pic_const.get(pic, 'TRAINER_PIC_BW_0'),
+                   % (const, safe_name(name), our_class.get(cls, 'TRAINER_CLASS_PKMN_TRAINER_1'), pic_const.get(pic, 'TRAINER_PIC_%s_0' % P),
                       'Female' if female else 'Male', MUSIC_ENUM[eye.get(cls, 0)],
                       battle,
                       'Check Bad Move / Try To Faint / Check Viability' if ai & 6 else 'Check Bad Move'))
@@ -474,16 +522,17 @@ def write(rom, decode_text, item_of, species_of):
             mons += 1
         if not mons:
             out.append('SPECIES_PATRAT\nLevel: 2\n\n')
-    text = pw_party_patches(''.join(out))
-    with open('src/data/trainers_unova.party', 'w', encoding='utf-8') as f:
+    text = ''.join(out) if b2 else pw_party_patches(''.join(out))
+    with open('src/data/trainers_%s.party' % SUF, 'w', encoding='utf-8') as f:
         f.write(text)
-    with open('include/constants/opponents_unova.h', 'w') as f:
-        f.write('// Generated by tools/pokemon_world/bw/trainers.py: Pokémon Black\'s trainers, from UNOVA_TRAINERS_START\n'
-                '// (BW trainer n is UNOVA_TRAINERS_START + n).\n#ifndef GUARD_CONSTANTS_OPPONENTS_UNOVA_H\n'
-                '#define GUARD_CONSTANTS_OPPONENTS_UNOVA_H\n\n')
+    G = 'GUARD_CONSTANTS_OPPONENTS_%s_H' % REGION
+    with open('include/constants/opponents_%s.h' % SUF, 'w') as f:
+        f.write('// Generated by tools/pokemon_world/bw/trainers.py: %s\'s trainers, from %s_TRAINERS_START\n'
+                '// (the game\'s trainer n is %s_TRAINERS_START + n).\n#ifndef %s\n#define %s\n\n'
+                % (game_name, REGION, REGION, G, G))
         for tid, c in consts.items():
-            f.write('#define %s (UNOVA_TRAINERS_START + %d)\n' % (c, tid))
-        f.write('\n#define UNOVA_TRAINERS_COUNT %d\n\n#endif // GUARD_CONSTANTS_OPPONENTS_UNOVA_H\n' % len(tdata))
+            f.write('#define %s (%s_TRAINERS_START + %d)\n' % (c, REGION, tid))
+        f.write('\n#define %s_TRAINERS_COUNT %d\n\n#endif // %s\n' % (REGION, len(tdata), G))
     print('trainers: %d (%d new classes, %d pictures, %d classes with eye music)' % (len(consts), len(new_classes), len(used_pics), len(eye)))
     LAST.update(our_class=our_class, pic_const=pic_const, pics_of_class=pics_of_class)   # for bw/subway.py
     return consts, btypes(tdata)
@@ -508,7 +557,7 @@ def write_money(rom):
     tdata = rom.narc('a/0/9/2')
     vals = [t[0x11] if len(t) > 0x11 else 0 for t in tdata]
     rows = [', '.join('%d' % v for v in vals[i:i + 20]) for i in range(0, len(vals), 20)]
-    with open('src/data/bw_trainer_money.h', 'w') as f:
+    with game.open_out('src/data/bw_trainer_money.h', 'w') as f:
         f.write('// Generated by tools/pokemon_world/bw/trainers.py (write_money): Pok\u00e9mon Black\'s prize money\n'
                 '// multiplier per trainer (a/0/9/2 byte 0x11), BW trainer n at [n]. 0: the class\'s.\n'
                 'static const u8 sBwTrainerMoney[%d] =\n{\n%s\n};\n' % (len(vals), ',\n'.join('    ' + r for r in rows)))
@@ -529,7 +578,7 @@ def safe_name(n):
 def texts(rom, decode_text):
     """{trainer id: {message type: decoded text}} from a/0/0/2 file 189 and its index a/0/9/0."""
     idx = rom.narc('a/0/9/0')[0]
-    lines = decode_text(rom.narc('a/0/0/2')[189])
+    lines = decode_text(rom.narc('a/0/0/2')[TEXT_FILES[game.GAME][2]])
     out = {}
     for k in range(len(idx) // 4):
         tid, typ = struct.unpack_from('<2H', idx, 4 * k)
@@ -569,8 +618,17 @@ def write_defeat_texts(texts):
         t = texts.get(tid, {})
         out.append("\t.4byte %s\n" % ("BwTrainerDefeat_%d" % tid if (t.get(1) or t.get(4)) else "0"))
     out.append("\t.global gBwTrainerDefeatTextCount\ngBwTrainerDefeatTextCount:\n\t.4byte %d\n" % n)
-    with open("data/unova_trainer_text.s", "w", encoding="utf-8") as f:
-        f.write("".join(out))
+    with open("data/unova2_trainer_text.s" if game.is_b2() else "data/unova_trainer_text.s", "w", encoding="utf-8") as f:
+        f.write(_b2_symbols("".join(out)))
+
+
+def _b2_symbols(text):
+    """Black 2's copies of the trainer data symbols: gBwX -> gB2X, BwX_ labels -> B2X_."""
+    if not game.is_b2():
+        return text
+    import re as _re
+    text = text.replace("Pokémon Black\'s", "Pokémon Black 2\'s")
+    return _re.sub(r'\b(g?)Bw(Trainer|Word|Second|Npc)', r'\1B2\2', text)
 
 
 def write_eye_data(rom, decode_text, zones):
@@ -582,7 +640,7 @@ def write_eye_data(rom, decode_text, zones):
                           prize item (u16 at 18, Black's item id) - Black 0x0202a230 fields 2, 9, 11
       gBwSecondTrainerNpcs (zone, NPC id) of each NPC whose script is 5000 + trainer (a pair's second)"""
     idx = rom.narc('a/0/9/0')[0]
-    lines = decode_text(rom.narc('a/0/0/2')[189])
+    lines = decode_text(rom.narc('a/0/0/2')[TEXT_FILES[game.GAME][2]])
     tdata = rom.narc('a/0/9/2')
     out = ["@ Generated by tools/pokemon_world/bw/trainers.py (write_eye_data): Pokémon Black\x27s trainer\n"
            "@ lines, trainer data fields and pair NPCs for its global trainer scripts (src/bw_cmds_a.inc).\n",
@@ -638,15 +696,15 @@ def write_eye_data(rom, decode_text, zones):
     # the WordSet commands' text files (a/0/0/2): 0 survey answers, 43 hobbies, 160 Pass Powers,
     # 191 trainer classes, 231 countries (Black 0x0201edd0 / 0x0201f048)
     for n in (0, 43, 160, 191, 231):
-        lines = decode_text(rom.narc('a/0/0/2')[n])
+        lines = decode_text(rom.narc('a/0/0/2')[B2_WORD_FILES[n] if game.is_b2() else n])
         for k, t in enumerate(lines):
             out.append("BwWord_%d_%d:\n\t.string \"%s$\"\n" % (n, k, scripts.to_script_string(unpack9(t))))
         out.append("\t.align 2\n\t.global gBwWordFile%d\ngBwWordFile%d:\n" % (n, n))
         for k in range(len(lines)):
             out.append("\t.4byte BwWord_%d_%d\n" % (n, k))
         out.append("\t.global gBwWordFile%dCount\ngBwWordFile%dCount:\n\t.4byte %d\n" % (n, n, len(lines)))
-    with open("data/unova_trainer_eye.s", "w", encoding="utf-8") as f:
-        f.write("".join(out))
+    with open("data/unova2_trainer_eye.s" if game.is_b2() else "data/unova_trainer_eye.s", "w", encoding="utf-8") as f:
+        f.write(_b2_symbols("".join(out)))
 
 
 if __name__ == '__main__':

@@ -43,12 +43,32 @@ Unova2_ShoppingMall_Z350_EventScript_Npc9::
 	end
 
 Unova2_ShoppingMall_Z350_EventScript_Npc10::
-	bwscript 350, 3012
+	trainerbattle_single TRAINER_B2_OLWEN_12, Unova2_ShoppingMall_Z350_EventScript_Npc10_Intro, Unova2_ShoppingMall_Z350_EventScript_Npc10_Defeat
+	msgbox Unova2_ShoppingMall_Z350_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ShoppingMall_Z350_EventScript_Npc10_Intro:
+	.string "Welcome!\pWould you like a cold drink\nwith your Pokémon battle?$"
+
+Unova2_ShoppingMall_Z350_EventScript_Npc10_Defeat:
+	.string "That was a wonderful battle.\nBravo!$"
+
+Unova2_ShoppingMall_Z350_EventScript_Npc10_Post:
+	.string "Invigorating Soda Pop for exhausted\nPokémon after a battle!\lAvailable in any vending machine!$"
+
 Unova2_ShoppingMall_Z350_EventScript_Npc11::
-	bwscript 350, 3011
+	trainerbattle_single TRAINER_B2_LOU_11, Unova2_ShoppingMall_Z350_EventScript_Npc11_Intro, Unova2_ShoppingMall_Z350_EventScript_Npc11_Defeat
+	msgbox Unova2_ShoppingMall_Z350_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc11_Intro:
+	.string "I am a Waiter who is good\nat Pokémon battles.$"
+
+Unova2_ShoppingMall_Z350_EventScript_Npc11_Defeat:
+	.string "Wonderful battle! A learning\nexperience. ...Thanks for the tip!$"
+
+Unova2_ShoppingMall_Z350_EventScript_Npc11_Post:
+	.string "Our specialty is the best\nPokémon battles.$"
 
 Unova2_ShoppingMall_Z350_EventScript_Npc12::
 	bwscript 350, 12

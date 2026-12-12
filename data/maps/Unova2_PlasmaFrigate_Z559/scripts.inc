@@ -3,10 +3,30 @@ Unova2_PlasmaFrigate_Z559_MapScripts::
 	.byte 0
 
 Unova2_PlasmaFrigate_Z559_EventScript_Npc0::
-	bwscript 559, 3426
+	trainerbattle_single TRAINER_B2_GRUNT_426, Unova2_PlasmaFrigate_Z559_EventScript_Npc0_Intro, Unova2_PlasmaFrigate_Z559_EventScript_Npc0_Defeat
+	msgbox Unova2_PlasmaFrigate_Z559_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PlasmaFrigate_Z559_EventScript_Npc0_Intro:
+	.string "Target acquired!\nTermination will now begin!$"
+
+Unova2_PlasmaFrigate_Z559_EventScript_Npc0_Defeat:
+	.string "I was terminated...?\nWhat a Trainer!$"
+
+Unova2_PlasmaFrigate_Z559_EventScript_Npc0_Post:
+	.string "We in Team Plasma are trying to keep all\nthe world's Pokémon for ourselves!\pIf we succeed in doing that, then world\ndomination wouldn't be a stretch!$"
+
 Unova2_PlasmaFrigate_Z559_EventScript_Npc1::
-	bwscript 559, 3427
+	trainerbattle_single TRAINER_B2_GRUNT_427, Unova2_PlasmaFrigate_Z559_EventScript_Npc1_Intro, Unova2_PlasmaFrigate_Z559_EventScript_Npc1_Defeat
+	msgbox Unova2_PlasmaFrigate_Z559_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z559_EventScript_Npc1_Intro:
+	.string "Our king is gone...\nBut we are still here!$"
+
+Unova2_PlasmaFrigate_Z559_EventScript_Npc1_Defeat:
+	.string "...Ugh.\nSeasickness is the worst...$"
+
+Unova2_PlasmaFrigate_Z559_EventScript_Npc1_Post:
+	.string "We changed our uniforms so if the king\ncame back, he would know without\la doubt that he didn't belong here!\lThat traitorous little punk!$"
 

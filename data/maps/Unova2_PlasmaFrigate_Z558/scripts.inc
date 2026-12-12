@@ -31,20 +31,60 @@ Unova2_PlasmaFrigate_Z558_EventScript_Npc2::
 	end
 
 Unova2_PlasmaFrigate_Z558_EventScript_Npc3::
-	bwscript 558, 3800
+	trainerbattle_single TRAINER_B2_GRUNT_800, Unova2_PlasmaFrigate_Z558_EventScript_Npc3_Intro, Unova2_PlasmaFrigate_Z558_EventScript_Npc3_Defeat
+	msgbox Unova2_PlasmaFrigate_Z558_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc3_Intro:
+	.string "I'm the fighting sweeper!\nI'll clean up garbage like you!$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc3_Defeat:
+	.string "Oops...$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc3_Post:
+	.string "The fact that I let you sneak in here\nmeans I'll probably lose my Pokémon,\lhuh?\pThe Pokémon we stole with that plan two\nyears ago are running out, after all.$"
 
 Unova2_PlasmaFrigate_Z558_EventScript_Npc4::
-	bwscript 558, 3801
+	trainerbattle_single TRAINER_B2_GRUNT_801, Unova2_PlasmaFrigate_Z558_EventScript_Npc4_Intro, Unova2_PlasmaFrigate_Z558_EventScript_Npc4_Defeat
+	msgbox Unova2_PlasmaFrigate_Z558_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc4_Intro:
+	.string "I'm going to go ahead and say it:\nPlasmaaaa!!$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc4_Defeat:
+	.string "Do-over!\nCome on, let me have a do-over!$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc4_Post:
+	.string "Pokémon are like our puppets!\pThey are bound by their Poké Balls and\ncontrolled by our orders!$"
 
 Unova2_PlasmaFrigate_Z558_EventScript_Npc5::
-	bwscript 558, 3812
+	trainerbattle_single TRAINER_B2_GRUNT_812, Unova2_PlasmaFrigate_Z558_EventScript_Npc5_Intro, Unova2_PlasmaFrigate_Z558_EventScript_Npc5_Defeat
+	msgbox Unova2_PlasmaFrigate_Z558_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PlasmaFrigate_Z558_EventScript_Npc5_Intro:
+	.string "Hey there!\nHave you seen any intruders?\pWait, you're not...?!$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc5_Defeat:
+	.string "What an audacious Trainer you are, to\nwaltz right into our Plasma Frigate!$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc5_Post:
+	.string "Tremble in the face of the skill that\nmade this Plasma Frigate! Then leave!$"
+
 Unova2_PlasmaFrigate_Z558_EventScript_Npc6::
-	bwscript 558, 3802
+	trainerbattle_single TRAINER_B2_GRUNT_802, Unova2_PlasmaFrigate_Z558_EventScript_Npc6_Intro, Unova2_PlasmaFrigate_Z558_EventScript_Npc6_Defeat
+	msgbox Unova2_PlasmaFrigate_Z558_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc6_Intro:
+	.string "This is our place! We aren't going to\nlet anyone mess with it!$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc6_Defeat:
+	.string "Ahhhh! The floor is covered in mud after\nall that fighting!$"
+
+Unova2_PlasmaFrigate_Z558_EventScript_Npc6_Post:
+	.string "There are people who can't live\nanywhere but here! You got a problem\lwith that?!$"
 
 Unova2_PlasmaFrigate_Z558_EventScript_Npc7::
 	bwscript 558, 2000

@@ -11,16 +11,48 @@ Unova2_MoorOfIcirrus_Z346_EventScript_Npc1::
 	end
 
 Unova2_MoorOfIcirrus_Z346_EventScript_Npc2::
-	bwscript 346, 3576
+	trainerbattle_single TRAINER_B2_EUSTACE_576, Unova2_MoorOfIcirrus_Z346_EventScript_Npc2_Intro, Unova2_MoorOfIcirrus_Z346_EventScript_Npc2_Defeat
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc2_Intro:
+	.string "If there are Trainers,\nI just have battles with them.$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc2_Defeat:
+	.string "I've never seen\nsuch a strong Trainer!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc2_Post:
+	.string "I'll battle with anyone.\pBecause they may show me Water-type\nPokémon I've never seen.$"
 
 Unova2_MoorOfIcirrus_Z346_EventScript_Npc3::
 	finditem ITEM_RARE_CANDY, 1
 	end
 
 Unova2_MoorOfIcirrus_Z346_EventScript_Npc4::
-	bwscript 346, 3578
+	trainerbattle_single TRAINER_B2_PARKER_578, Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_Intro, Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_Defeat, Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_Prize
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_Prize:
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_Intro:
+	.string "Knowing oneself, knowing the other,\nand knowing the surroundings...\lThat's a Ranger!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_Defeat:
+	.string "Knowing your opponent is a difficult\nfeat!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_Post:
+	.string "Knowing your opponent is a difficult\nfeat!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_PrizeOffer:
+	.string "Do you know about this?$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc4_After:
+	.string "If you know what kind of wild Pokémon\ninhabit an area, you can bring along\lPokémon who are strong against them\land will have no problem moving ahead.$"
 
 Unova2_MoorOfIcirrus_Z346_EventScript_Npc5::
 	finditem ITEM_TM84, 1
@@ -39,12 +71,44 @@ Unova2_MoorOfIcirrus_Z346_EventScript_Npc8::
 	end
 
 Unova2_MoorOfIcirrus_Z346_EventScript_Npc9::
-	bwscript 346, 3579
+	trainerbattle_single TRAINER_B2_ELAINE_579, Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_Intro, Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_Defeat, Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_Prize
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_MoorOfIcirrus_Z346_EventScript_Npc10::
-	bwscript 346, 3577
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_Prize:
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_Intro:
+	.string "Pokémon Trainers nurture friendship\nwith their battles!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_Defeat:
+	.string "This feeling of defeat...\nis like a bottomless swamp...$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_Post:
+	.string "This feeling of defeat...\nis like a bottomless swamp...$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_PrizeOffer:
+	.string "Lum Berries make a great token\nof friendship!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc9_After:
+	.string "Stay still and listen carefully!\nHear the sounds of nearby Pokémon...\lthe breath of trees and swamps.$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc10::
+	trainerbattle_single TRAINER_B2_ARNOLD_577, Unova2_MoorOfIcirrus_Z346_EventScript_Npc10_Intro, Unova2_MoorOfIcirrus_Z346_EventScript_Npc10_Defeat
+	msgbox Unova2_MoorOfIcirrus_Z346_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc10_Intro:
+	.string "Just a little bit more...\nI just need that spark!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc10_Defeat:
+	.string "...I've done it!\nThis haiku will be my magnum opus!$"
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc10_Post:
+	.string "I see myself there,\nreflected in the still lake.\lA silent defeat...$"
 
 Unova2_MoorOfIcirrus_Z346_EventScript_Sign3::
 	bwscript 346, 0

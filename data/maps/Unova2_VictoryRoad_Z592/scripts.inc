@@ -9,28 +9,88 @@ Unova2_VictoryRoad_Z592_OnTransition:
 	end
 
 Unova2_VictoryRoad_Z592_EventScript_Npc0::
-	bwscript 592, 3604
+	trainerbattle_single TRAINER_B2_STERLING_604, Unova2_VictoryRoad_Z592_EventScript_Npc0_Intro, Unova2_VictoryRoad_Z592_EventScript_Npc0_Defeat
+	msgbox Unova2_VictoryRoad_Z592_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z592_EventScript_Npc0_Intro:
+	.string "The people who pass by here\nhave such different moods!\pIt's fun to watch, and even more fun\nto fight against them!$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc0_Defeat:
+	.string "Mwa haha!\nIt's fun!$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc0_Post:
+	.string "Your Pokémon was in a really good mood\nthe moment that you won!$"
 
 Unova2_VictoryRoad_Z592_EventScript_Npc1::
-	bwscript 592, 3606
+	trainerbattle_single TRAINER_B2_CAROLL_606, Unova2_VictoryRoad_Z592_EventScript_Npc1_Intro, Unova2_VictoryRoad_Z592_EventScript_Npc1_Defeat
+	msgbox Unova2_VictoryRoad_Z592_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z592_EventScript_Npc1_Intro:
+	.string "Are you sure you want to seriously take\non someone like me, who seriously fights\lwith her Pokémon?$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc1_Defeat:
+	.string "This is the pain that comes from\nseriously facing someone head-on...$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc1_Post:
+	.string "I battle seriously, because I am after\nserious strength.\pThere's nothing worse than a\nhalfhearted opponent.$"
 
 Unova2_VictoryRoad_Z592_EventScript_Npc2::
-	bwscript 592, 3607
+	trainerbattle_single TRAINER_B2_MARTELL_607, Unova2_VictoryRoad_Z592_EventScript_Npc2_Intro, Unova2_VictoryRoad_Z592_EventScript_Npc2_Defeat
+	msgbox Unova2_VictoryRoad_Z592_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z592_EventScript_Npc2_Intro:
+	.string "All right! You look like an opponent who\nwill really highlight my weaknesses!$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc2_Defeat:
+	.string "Now I see my faults clearly! If I can\nwork on them, I'll be even stronger!$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc2_Post:
+	.string "Accept your own weaknesses. That\nis the first step to getting stronger.$"
 
 Unova2_VictoryRoad_Z592_EventScript_Npc3::
-	bwscript 592, 3608
+	trainerbattle_single TRAINER_B2_ELMER_608, Unova2_VictoryRoad_Z592_EventScript_Npc3_Intro, Unova2_VictoryRoad_Z592_EventScript_Npc3_Defeat
+	msgbox Unova2_VictoryRoad_Z592_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z592_EventScript_Npc3_Intro:
+	.string "All I want are powerful Pokémon!$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc3_Defeat:
+	.string "I can't comprehend this!\nHow could my partner lose?!$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc3_Post:
+	.string "All I want are powerful Pokémon!\pOnly a Pokémon that understands that\ncan become one of my partners!$"
 
 Unova2_VictoryRoad_Z592_EventScript_Npc4::
-	bwscript 592, 3609
+	trainerbattle_single TRAINER_B2_CHALINA_609, Unova2_VictoryRoad_Z592_EventScript_Npc4_Intro, Unova2_VictoryRoad_Z592_EventScript_Npc4_Defeat
+	msgbox Unova2_VictoryRoad_Z592_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VictoryRoad_Z592_EventScript_Npc4_Intro:
+	.string "Life is all about overcoming hurdles!\nCould you be a hurdle for me?$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc4_Defeat:
+	.string "I couldn't overcome the hurdle you\npresented to me...$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc4_Post:
+	.string "If you can't overcome a hurdle, you can\nalways just go around it.\pHead up here, and you'll find the\ngreatest hurdle for Trainers:\lthe Pokémon League.$"
+
 Unova2_VictoryRoad_Z592_EventScript_Npc5::
-	bwscript 592, 3605
+	trainerbattle_single TRAINER_B2_PORTIA_605, Unova2_VictoryRoad_Z592_EventScript_Npc5_Intro, Unova2_VictoryRoad_Z592_EventScript_Npc5_Defeat
+	msgbox Unova2_VictoryRoad_Z592_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z592_EventScript_Npc5_Intro:
+	.string "Are you sure? I'm strong, you know.\nYou still want to take me on?$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc5_Defeat:
+	.string "Yes, I'm sure... I'm weak, you know.\nWhy did you want to take me on?$"
+
+Unova2_VictoryRoad_Z592_EventScript_Npc5_Post:
+	.string "Not wanting to admit my own limits,\nI am continuing to battle on...\lThat's right! At least I'm persistent!$"
 
 Unova2_VictoryRoad_Z592_EventScript_Npc6::
 	finditem ITEM_DRAGON_FANG, 1

@@ -19,20 +19,60 @@ Unova2_PinwheelForest_1_EventScript_Npc4::
 	end
 
 Unova2_PinwheelForest_1_EventScript_Npc7::
-	bwscript 154, 3635
+	trainerbattle_single TRAINER_B2_KELSEY_635, Unova2_PinwheelForest_1_EventScript_Npc7_Intro, Unova2_PinwheelForest_1_EventScript_Npc7_Defeat
+	msgbox Unova2_PinwheelForest_1_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_1_EventScript_Npc7_Intro:
+	.string "Hey, Trainer! Let's have a refreshing\nbattle and blow away all my troubles!$"
+
+Unova2_PinwheelForest_1_EventScript_Npc7_Defeat:
+	.string "You guys... You feel like an unbeatable\ncombination.$"
+
+Unova2_PinwheelForest_1_EventScript_Npc7_Post:
+	.string "I've been thinking lately.\pEven if I were somehow separated from\nmy Pokémon, would they choose me as\ltheir Trainer again...?$"
 
 Unova2_PinwheelForest_1_EventScript_Npc8::
-	bwscript 154, 3636
+	trainerbattle_single TRAINER_B2_KATHRINE_636, Unova2_PinwheelForest_1_EventScript_Npc8_Intro, Unova2_PinwheelForest_1_EventScript_Npc8_Defeat
+	msgbox Unova2_PinwheelForest_1_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_1_EventScript_Npc8_Intro:
+	.string "Oh my! My Pokémon really seem raring\nto go today!\pSo I guess that means I'll be asking\nyou for a battle!$"
+
+Unova2_PinwheelForest_1_EventScript_Npc8_Defeat:
+	.string "It seems my Pokémon weren't\nas ready as I thought!$"
+
+Unova2_PinwheelForest_1_EventScript_Npc8_Post:
+	.string "Pokémon are alive, just like you or me,\nso it's no wonder that they might feel\ldown. When that happens, just let them\ltake it easy.$"
 
 Unova2_PinwheelForest_1_EventScript_Npc9::
-	bwscript 154, 3633
+	trainerbattle_single TRAINER_B2_KESTON_633, Unova2_PinwheelForest_1_EventScript_Npc9_Intro, Unova2_PinwheelForest_1_EventScript_Npc9_Defeat
+	msgbox Unova2_PinwheelForest_1_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PinwheelForest_1_EventScript_Npc9_Intro:
+	.string "Hi, hi! Trainer!\pI will let you see\nwhat kind of Pokémon I have!$"
+
+Unova2_PinwheelForest_1_EventScript_Npc9_Defeat:
+	.string "Oooh, quit bugging me!$"
+
+Unova2_PinwheelForest_1_EventScript_Npc9_Post:
+	.string "I'll bring out all the great sides of\nBug- type Pokémon for everyone to\lsee... I'm gonna be just like Burgh\lsomeday!$"
+
 Unova2_PinwheelForest_1_EventScript_Npc10::
-	bwscript 154, 3634
+	trainerbattle_single TRAINER_B2_MILLIE_634, Unova2_PinwheelForest_1_EventScript_Npc10_Intro, Unova2_PinwheelForest_1_EventScript_Npc10_Defeat
+	msgbox Unova2_PinwheelForest_1_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_1_EventScript_Npc10_Intro:
+	.string "Hi, hi! Trainer!\pPlease show me what kinds of Pokémon\nyou are training!$"
+
+Unova2_PinwheelForest_1_EventScript_Npc10_Defeat:
+	.string "Great, great! I didn't know\nthat way to raise Pokémon!$"
+
+Unova2_PinwheelForest_1_EventScript_Npc10_Post:
+	.string "When you let a Pokémon evolve, it will be\nstronger, but if you don't let it\levolve, it will learn moves quicker.$"
 
 Unova2_PinwheelForest_1_EventScript_Npc11::
 	bwscript 154, 3

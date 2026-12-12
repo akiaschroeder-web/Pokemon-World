@@ -21,24 +21,89 @@ Unova2_ChargestoneCave_Z195_EventScript_Npc2::
 	end
 
 Unova2_ChargestoneCave_Z195_EventScript_Npc3::
-	bwscript 195, 3541
+	trainerbattle_single TRAINER_B2_RONALD_541, Unova2_ChargestoneCave_Z195_EventScript_Npc3_Intro, Unova2_ChargestoneCave_Z195_EventScript_Npc3_Defeat
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc3_Intro:
+	.string "This cave is full of rocks\ngenerating electricity!\lThe electricity is charging me up!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc3_Defeat:
+	.string "Yowch, a lightning spark!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc3_Post:
+	.string "The sources of my energy are\nmy precious Pokémon!\lThis has been scientifically proven!!$"
 
 Unova2_ChargestoneCave_Z195_EventScript_Npc4::
-	bwscript 195, 3537
+	trainerbattle_single TRAINER_B2_ANNA_537, Unova2_ChargestoneCave_Z195_EventScript_Npc4_Intro, Unova2_ChargestoneCave_Z195_EventScript_Npc4_Defeat
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc4_Intro:
+	.string "All right, let me introduce you\nto the other super-cool and cute\lmember of my band!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc4_Defeat:
+	.string "If we don't recruit more members,\nthe sound won't have enough depth.$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc4_Post:
+	.string "You're a strange kid!\pEven though we lost, I think my Pokémon\nhad fun. Look, it's even smiling!$"
 
 Unova2_ChargestoneCave_Z195_EventScript_Npc5::
-	bwscript 195, 3546
+	trainerbattle_double TRAINER_B2_CORKY_546, Unova2_ChargestoneCave_Z195_EventScript_Npc5_Intro, Unova2_ChargestoneCave_Z195_EventScript_Npc5_Defeat, Unova2_ChargestoneCave_Z195_EventScript_Npc5_NotEnough
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc5_Intro:
+	.string "Behold the destructive force created\nby my three prized Pokémon!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc5_Defeat:
+	.string "Your combined force as a team is\ngreater than ours!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc5_Post:
+	.string "Perhaps I need to meet my Pokémon\nhead- on... Then we could be a stronger\lteam!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc5_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_ChargestoneCave_Z195_EventScript_Npc6::
-	bwscript 195, 3548
+	trainerbattle_single TRAINER_B2_MARY_548, Unova2_ChargestoneCave_Z195_EventScript_Npc6_Intro, Unova2_ChargestoneCave_Z195_EventScript_Npc6_Defeat
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ChargestoneCave_Z195_EventScript_Npc6_Intro:
+	.string "Hey! My Pokémon are great.\nLook, look!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc6_Defeat:
+	.string "Argh!!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc6_Post:
+	.string "I am called an Ace Trainer, but\nthat doesn't sit well with me.\p'Cause I just love Pokémon,\nand I just want to be strong!$"
+
 Unova2_ChargestoneCave_Z195_EventScript_Npc7::
-	bwscript 195, 3544
+	trainerbattle_single TRAINER_B2_LOUIS_544, Unova2_ChargestoneCave_Z195_EventScript_Npc7_Intro, Unova2_ChargestoneCave_Z195_EventScript_Npc7_Defeat, Unova2_ChargestoneCave_Z195_EventScript_Npc7_Prize
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc7_Prize:
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc7_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHESTO_BERRY
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc7_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc7_Intro:
+	.string "I am a Pokémon Ranger, here to gather\nup some electric power!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc7_Defeat:
+	.string "Whoa! Can I still not draw forth my\nelectrifying powers?!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc7_Post:
+	.string "Whoa! Can I still not draw forth my\nelectrifying powers?!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc7_PrizeOffer:
+	.string "Take this.$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc7_After:
+	.string "I don't know if it's unfair or just\nplain cool when Pokémon use\lelectricity!$"
 
 Unova2_ChargestoneCave_Z195_EventScript_Npc8::
 	finditem ITEM_CARBOS, 1
@@ -49,8 +114,18 @@ Unova2_ChargestoneCave_Z195_EventScript_Npc9::
 	end
 
 Unova2_ChargestoneCave_Z195_EventScript_Npc10::
-	bwscript 195, 3539
+	trainerbattle_single TRAINER_B2_OTTO_539, Unova2_ChargestoneCave_Z195_EventScript_Npc10_Intro, Unova2_ChargestoneCave_Z195_EventScript_Npc10_Defeat
+	msgbox Unova2_ChargestoneCave_Z195_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc10_Intro:
+	.string "This Hiker wandering the expanses of\nthe world will teach a child like you the\lharshness of life and the difficulty of\lPokémon battles!$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc10_Defeat:
+	.string "The teacher was schooled...\nYou're very strict, aren't you?$"
+
+Unova2_ChargestoneCave_Z195_EventScript_Npc10_Post:
+	.string "Sometimes Pokémon are inside dust\nclouds!$"
 
 Unova2_ChargestoneCave_Z195_EventScript_Npc11::
 	bwscript 195, 2000

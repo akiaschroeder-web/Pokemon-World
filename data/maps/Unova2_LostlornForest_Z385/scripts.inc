@@ -3,20 +3,84 @@ Unova2_LostlornForest_Z385_MapScripts::
 	.byte 0
 
 Unova2_LostlornForest_Z385_EventScript_Npc0::
-	bwscript 385, 3299
+	trainerbattle_single TRAINER_B2_GALEN_299, Unova2_LostlornForest_Z385_EventScript_Npc0_Intro, Unova2_LostlornForest_Z385_EventScript_Npc0_Defeat
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_LostlornForest_Z385_EventScript_Npc0_Intro:
+	.string "I need to practice more as a\nPokémon Breeder.\lPlease, be my opponent!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc0_Defeat:
+	.string "I've still got a long way to go...\nI'll be raising my Pokémon!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc0_Post:
+	.string "Thank you so much!\pI learned a lot from our battle.\nBe my opponent again sometime!$"
 
 Unova2_LostlornForest_Z385_EventScript_Npc1::
-	bwscript 385, 3297
+	trainerbattle_single TRAINER_B2_SERENITY_297, Unova2_LostlornForest_Z385_EventScript_Npc1_Intro, Unova2_LostlornForest_Z385_EventScript_Npc1_Defeat, Unova2_LostlornForest_Z385_EventScript_Npc1_Prize
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc1_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_LostlornForest_Z385_EventScript_Npc1_Prize:
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc1_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PECHA_BERRY
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc1_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_LostlornForest_Z385_EventScript_Npc1_Intro:
+	.string "We are totally in sync!\pUsing our amazing connection,\nI will teach you all about Rangers!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc1_Defeat:
+	.string "In fact, we learned\nall about you!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc1_Post:
+	.string "In fact, we learned\nall about you!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc1_PrizeOffer:
+	.string "Do you know this Berry?$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc1_After:
+	.string "Listen carefully...\pYou may hear the sound\nof breathing Pokémon and plants.$"
 
 Unova2_LostlornForest_Z385_EventScript_Npc2::
-	bwscript 385, 3298
+	trainerbattle_single TRAINER_B2_FORREST_298, Unova2_LostlornForest_Z385_EventScript_Npc2_Intro, Unova2_LostlornForest_Z385_EventScript_Npc2_Defeat, Unova2_LostlornForest_Z385_EventScript_Npc2_Prize
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
 
-Unova2_LostlornForest_Z385_EventScript_Npc3::
-	bwscript 385, 3142
+Unova2_LostlornForest_Z385_EventScript_Npc2_Prize:
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc2_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_CHERI_BERRY
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc2_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_LostlornForest_Z385_EventScript_Npc2_Intro:
+	.string "I'm always patrolling this area!\pI'll show you a Pokémon battle that\ntakes advantage of the terrain!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc2_Defeat:
+	.string "Argh! I couldn't take advantage of\nthe terrain... What went wrong?!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc2_Post:
+	.string "Argh! I couldn't take advantage of\nthe terrain... What went wrong?!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc2_PrizeOffer:
+	.string "A Ranger always has one of these.\nI'll give it to you!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc2_After:
+	.string "The forest and the Pokémon\nthat live inside are alive...\pSomething changes every day,\nso it's fun to patrol!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc3::
+	trainerbattle_single TRAINER_B2_MURPHY_142, Unova2_LostlornForest_Z385_EventScript_Npc3_Intro, Unova2_LostlornForest_Z385_EventScript_Npc3_Defeat
+	msgbox Unova2_LostlornForest_Z385_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_LostlornForest_Z385_EventScript_Npc3_Intro:
+	.string "Hey there, young Trainer!\pIf you're unsure about something,\nI'll happily act as your opponent!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc3_Defeat:
+	.string "Excellent! This was a defeat I can't\ndisagree with!$"
+
+Unova2_LostlornForest_Z385_EventScript_Npc3_Post:
+	.string "I'm ashamed to admit it, but\nI'm actually lost right now...\pNow, which way did I come from again?$"
 
 Unova2_LostlornForest_Z385_EventScript_Npc4::
 	finditem ITEM_ULTRA_BALL, 1

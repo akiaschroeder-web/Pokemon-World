@@ -36,60 +36,254 @@ Unova2_PinwheelForest_Z155_EventScript_Npc6::
 	end
 
 Unova2_PinwheelForest_Z155_EventScript_Npc7::
-	bwscript 155, 3651
+	trainerbattle_double TRAINER_B2_ALLY_AMY_651, Unova2_PinwheelForest_Z155_EventScript_Npc7_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc7_Defeat, Unova2_PinwheelForest_Z155_EventScript_Npc7_NotEnough
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc7_Intro:
+	.string "We're best friends!\nOur Pokémon are best friends, too!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc7_Defeat:
+	.string "Ally: Even if we lose...\pAmy: ...We'll still be best friends!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc7_Post:
+	.string "We're gonna be best friends forever\nand ever, right?$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc7_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc8::
-	bwscript 155, 5651
+	trainerbattle_double TRAINER_B2_ALLY_AMY_651, Unova2_PinwheelForest_Z155_EventScript_Npc8_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc8_Defeat, Unova2_PinwheelForest_Z155_EventScript_Npc8_NotEnough
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc8_Intro:
+	.string "We're best friends!\nOur Pokémon are best friends, too!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc8_Defeat:
+	.string "Ally: Even if we lose...\pAmy: ...We'll still be best friends!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc8_Post:
+	.string "We're gonna be best friends forever\nand ever, right?$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc8_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc9::
-	bwscript 155, 3648
+	trainerbattle_single TRAINER_B2_JOJO_648, Unova2_PinwheelForest_Z155_EventScript_Npc9_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc9_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc9_Intro:
+	.string "The forest is full of little hollows and\nhillocks, and walking in it is so fun!\pAnd you know, having Pokémon battles is\neven more fun!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc9_Defeat:
+	.string "Your Pokémon are soooo cool!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc9_Post:
+	.string "I want to ride through the forest on a\nPokémon!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc10::
-	bwscript 155, 3647
+	trainerbattle_single TRAINER_B2_ETHEL_647, Unova2_PinwheelForest_Z155_EventScript_Npc10_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc10_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc10_Intro:
+	.string "You...are a rather adult-looking kid...\nA kiddish adult... Oh, jeez!\lI'll just find out when we battle!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc10_Defeat:
+	.string "You are a childish and adult and\naltogether mysterious Trainer!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc10_Post:
+	.string "A precocious child or a childish adult...\pBoth can be hard to deal with, but both\nare also cute in their way!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc11::
-	bwscript 155, 3650
+	trainerbattle_single TRAINER_B2_SAMANTHA_650, Unova2_PinwheelForest_Z155_EventScript_Npc11_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc11_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc11_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc11_Intro:
+	.string "Instead of a Dragon-type Pokémon,\nI've found myself a spectacular\lTrainer!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc11_Defeat:
+	.string "You were spectacular and, more than\nthat, so strong!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc11_Post:
+	.string "I'm going to like Dragon-type Pokémon\nbecause I want to talk to Drayden!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc12::
-	bwscript 155, 3649
+	trainerbattle_single TRAINER_B2_JOSE_649, Unova2_PinwheelForest_Z155_EventScript_Npc12_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc12_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc12_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc12_Intro:
+	.string "Oh! And I just heard a Pokémon, too!\nOh, boo...$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc12_Defeat:
+	.string "Your Pokémon seemed kinda happy,\nTrainer!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc12_Post:
+	.string "There are Pokémon hiding beyond\nthose bushes!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc13::
-	bwscript 155, 3645
+	trainerbattle_single TRAINER_B2_KEITA_645, Unova2_PinwheelForest_Z155_EventScript_Npc13_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc13_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc13_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc13_Intro:
+	.string "Shorts and Pokémon!\nThis is the ultimate combination!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc13_Defeat:
+	.string "It's not my Pokémon's fault!\nIt's not my shorts' fault either!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc13_Post:
+	.string "I'm wearing shorts to help toughen up\nmy kneecaps! Do you want to feel them?$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc14::
-	bwscript 155, 3642
+	trainerbattle_single TRAINER_B2_HILLARY_642, Unova2_PinwheelForest_Z155_EventScript_Npc14_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc14_Defeat, Unova2_PinwheelForest_Z155_EventScript_Npc14_Prize
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc14_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc14_Prize:
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc14_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc14_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc14_Intro:
+	.string "Get great powers drawn from nature\nwithout opposing it.\lThat is the strength of Rangers!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc14_Defeat:
+	.string "What great power!\nYour Pokémon are marvelous!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc14_Post:
+	.string "What great power!\nYour Pokémon are marvelous!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc14_PrizeOffer:
+	.string "This is one of the powers\nI got from nature.$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc14_After:
+	.string "Pokémon are just too amazing, so we end\nup depending on them for everything.\lGreat power can be dangerous.$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc15::
-	bwscript 155, 3640
+	trainerbattle_single TRAINER_B2_DWAYNE_640, Unova2_PinwheelForest_Z155_EventScript_Npc15_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc15_Defeat, Unova2_PinwheelForest_Z155_EventScript_Npc15_Prize
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc15_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc15_Prize:
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc15_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc15_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc15_Intro:
+	.string "Melding into the wild landscape...\nThat's what a Pokémon Ranger does!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc15_Defeat:
+	.string "I am such a weakling! I will disappear\nback into the wilderness!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc15_Post:
+	.string "I am such a weakling! I will disappear\nback into the wilderness!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc15_PrizeOffer:
+	.string "I'm sure you can fully\nutilize this.$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc15_After:
+	.string "If you blend into the wilderness too\nwell, you won't be noticed by Pokémon,\llet alone by people.$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc16::
-	bwscript 155, 3643
+	trainerbattle_single TRAINER_B2_SINAN_643, Unova2_PinwheelForest_Z155_EventScript_Npc16_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc16_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc16_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc16_Intro:
+	.string "I came here because this place feels\nquite nostalgic to me...\pBut now I'd rather battle with you than\nstroll down memory lane!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc16_Defeat:
+	.string "I see... So that's it. I used to also be\nthat focused long ago.$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc16_Post:
+	.string "I am reminded of my childhood and\nchasing innocently after Bug-type\lPokémon...\pIt was that day, in this very place,\nthat I started on the path to\l“Trainerhood.“$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc17::
-	bwscript 155, 3639
+	trainerbattle_single TRAINER_B2_RALPH_639, Unova2_PinwheelForest_Z155_EventScript_Npc17_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc17_Defeat, Unova2_PinwheelForest_Z155_EventScript_Npc17_Prize
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc17_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc17_Prize:
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc17_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc17_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc17_Intro:
+	.string "I'm the one who patrols Pinwheel Forest\nfrom one end to the other!\lA battle here is a piece of cake!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc17_Defeat:
+	.string "What a huge mistake to lose\na battle in Pinwheel Forest!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc17_Post:
+	.string "What a huge mistake to lose\na battle in Pinwheel Forest!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc17_PrizeOffer:
+	.string "A Ranger always has one of these.\nI'll give it to you!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc17_After:
+	.string "The forest is alive...\pSomething changes every day,\nso it's fun to patrol!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc18::
-	bwscript 155, 3644
+	trainerbattle_single TRAINER_B2_ROSALINE_644, Unova2_PinwheelForest_Z155_EventScript_Npc18_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc18_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc18_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc18_Intro:
+	.string "Let me show you the Pokémon that I\nmet by fate!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc18_Defeat:
+	.string "The Pokémon that you've met are quite\nformidable, aren't they?$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc18_Post:
+	.string "Young kids sure have it good.\nThey get to meet all kinds of Pokémon!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc19::
-	bwscript 155, 3646
+	trainerbattle_single TRAINER_B2_NICHOLAS_646, Unova2_PinwheelForest_Z155_EventScript_Npc19_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc19_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc19_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PinwheelForest_Z155_EventScript_Npc19_Intro:
+	.string "My Pokémon's strong points!\nYou'll see them if you fight!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc19_Defeat:
+	.string "Hey! Did you see\nmy Pokémon's strong points?!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc19_Post:
+	.string "My Pokémon's strong points?\pHmmm...\pI don't know, 'cause there are too\nmany!$"
+
 Unova2_PinwheelForest_Z155_EventScript_Npc20::
-	bwscript 155, 3641
+	trainerbattle_single TRAINER_B2_MELITA_641, Unova2_PinwheelForest_Z155_EventScript_Npc20_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc20_Defeat, Unova2_PinwheelForest_Z155_EventScript_Npc20_Prize
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc20_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc20_Prize:
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc20_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_LUM_BERRY
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc20_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc20_Intro:
+	.string "Haaah... Whoooosh...\nHaaah... Whoooosh...\pOK! After deep-breathing exercises\ncomes the time for a Pokémon battle!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc20_Defeat:
+	.string "All that I can do now is sigh in sorrow...$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc20_Post:
+	.string "All that I can do now is sigh in sorrow...$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc20_PrizeOffer:
+	.string "But I can also do this!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc20_After:
+	.string "Different Pokémon can be found\nin different places.\pDoes that mean there is\na perfect place for everyone?$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc21::
 	bwscript 155, 2000
@@ -108,20 +302,60 @@ Unova2_PinwheelForest_Z155_EventScript_Npc24::
 	end
 
 Unova2_PinwheelForest_Z155_EventScript_Npc25::
-	bwscript 155, 3790
+	trainerbattle_single TRAINER_B2_ROSALYN_790, Unova2_PinwheelForest_Z155_EventScript_Npc25_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc25_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc25_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc25_Intro:
+	.string "Hear the cry of my heart!\p“Everyone, SIT DOWN and SHUT UP!“$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc25_Defeat:
+	.string "Hah... Hah... Hah... I feel a bit better now\nthat I've let that out.$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc25_Post:
+	.string "I like kids and Pokémon both, but I'm\njust not that nice!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc26::
-	bwscript 155, 3791
+	trainerbattle_single TRAINER_B2_IKE_791, Unova2_PinwheelForest_Z155_EventScript_Npc26_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc26_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc26_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc26_Intro:
+	.string "Hey, you!\nYou're gonna lose and cry!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc26_Defeat:
+	.string "...Grrr!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc26_Post:
+	.string "That's it! I'm gonna become Champion,\nand then I'll blow you outta the water!$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc27::
-	bwscript 155, 3793
+	trainerbattle_single TRAINER_B2_HELIA_793, Unova2_PinwheelForest_Z155_EventScript_Npc27_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc27_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc27_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PinwheelForest_Z155_EventScript_Npc27_Intro:
+	.string "Ta-da!\nHere's my cute Pokémon!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc27_Defeat:
+	.string "Oh maaan!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc27_Post:
+	.string "...It's OK. My precious Pokémon will\nmake me feel better when we get home.$"
+
 Unova2_PinwheelForest_Z155_EventScript_Npc28::
-	bwscript 155, 3792
+	trainerbattle_single TRAINER_B2_HENLEY_792, Unova2_PinwheelForest_Z155_EventScript_Npc28_Intro, Unova2_PinwheelForest_Z155_EventScript_Npc28_Defeat
+	msgbox Unova2_PinwheelForest_Z155_EventScript_Npc28_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PinwheelForest_Z155_EventScript_Npc28_Intro:
+	.string "...You look tough.\pAll right! My Pokémon are burning for\na fight against a tough opponent!$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc28_Defeat:
+	.string "Arg!\nI wasn't able to give good orders.$"
+
+Unova2_PinwheelForest_Z155_EventScript_Npc28_Post:
+	.string "What do you think would happen if we\nhad our Pokémon fight without any\lorders?$"
 
 Unova2_PinwheelForest_Z155_EventScript_Npc29::
 	bwscript 155, 8

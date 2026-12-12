@@ -8,28 +8,100 @@ Unova2_Route23_1_OnTransition:
 	end
 
 Unova2_Route23_1_EventScript_Npc0::
-	bwscript 475, 3483
+	trainerbattle_single TRAINER_B2_LENA_483, Unova2_Route23_1_EventScript_Npc0_Intro, Unova2_Route23_1_EventScript_Npc0_Defeat, Unova2_Route23_1_EventScript_Npc0_Prize
+	msgbox Unova2_Route23_1_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_1_EventScript_Npc0_Prize:
+	msgbox Unova2_Route23_1_EventScript_Npc0_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_Route23_1_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route23_1_EventScript_Npc0_Intro:
+	.string "O Trainer, embarking on the path to\nVictory Road!\pWon't you show me your true power?!$"
+
+Unova2_Route23_1_EventScript_Npc0_Defeat:
+	.string "You didn't have to show me quite that\nmuch power...$"
+
+Unova2_Route23_1_EventScript_Npc0_Post:
+	.string "You didn't have to show me quite that\nmuch power...$"
+
+Unova2_Route23_1_EventScript_Npc0_PrizeOffer:
+	.string "If you have that much power, though,\nI'm sure that you can use one of these!$"
+
+Unova2_Route23_1_EventScript_Npc0_After:
+	.string "If you climb the stairs, you'll reach\nthe Badge Check Gates... Victory Road\llies right before you.$"
 
 Unova2_Route23_1_EventScript_Npc1::
-	bwscript 475, 3476
+	trainerbattle_single TRAINER_B2_DOUG_476, Unova2_Route23_1_EventScript_Npc1_Intro, Unova2_Route23_1_EventScript_Npc1_Defeat
+	msgbox Unova2_Route23_1_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_1_EventScript_Npc1_Intro:
+	.string "Hey there, future Champion!$"
+
+Unova2_Route23_1_EventScript_Npc1_Defeat:
+	.string "Gwahaha! When someone wins, their\nopponent has to lose. Isn't that right?$"
+
+Unova2_Route23_1_EventScript_Npc1_Post:
+	.string "If there were no Pokémon, we wouldn't\nworry about who's strong or who's\lweak.\pBut we also wouldn't have had the\nchance to meet and battle like this, I\lsuppose.$"
 
 Unova2_Route23_1_EventScript_Npc2::
-	bwscript 475, 3485
+	trainerbattle_single TRAINER_B2_TOM_485, Unova2_Route23_1_EventScript_Npc2_Intro, Unova2_Route23_1_EventScript_Npc2_Defeat
+	msgbox Unova2_Route23_1_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_1_EventScript_Npc2_Intro:
+	.string "An Ace Trainer like me has pride,\nso I won't lose!$"
+
+Unova2_Route23_1_EventScript_Npc2_Defeat:
+	.string "I could not protect my pride.\nI'm mortified!$"
+
+Unova2_Route23_1_EventScript_Npc2_Post:
+	.string "Pride does not mean acting arrogantly!\pI'm really proud of what\nI have achieved in my life!$"
 
 Unova2_Route23_1_EventScript_Npc3::
-	bwscript 475, 3486
+	trainerbattle_single TRAINER_B2_MIKI_486, Unova2_Route23_1_EventScript_Npc3_Intro, Unova2_Route23_1_EventScript_Npc3_Defeat
+	msgbox Unova2_Route23_1_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_1_EventScript_Npc3_Intro:
+	.string "Challenging the Pokémon League, huh?\pIt's no wonder you might feel a bit\nnervous, but you've just got to believe\lin your Pokémon and do it!$"
+
+Unova2_Route23_1_EventScript_Npc3_Defeat:
+	.string "Am I really going to be all right with\nonly this trifling power...?$"
+
+Unova2_Route23_1_EventScript_Npc3_Post:
+	.string "When you feel uneasy or afraid, just\nhug your Pokémon real tight!\pIf you do that, you'll be fine.\nIt'll just melt away all of your worries!$"
 
 Unova2_Route23_1_EventScript_Npc4::
-	bwscript 475, 3481
+	trainerbattle_single TRAINER_B2_BENJAMIN_481, Unova2_Route23_1_EventScript_Npc4_Intro, Unova2_Route23_1_EventScript_Npc4_Defeat
+	msgbox Unova2_Route23_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route23_1_EventScript_Npc4_Intro:
+	.string "Let's fight!$"
+
+Unova2_Route23_1_EventScript_Npc4_Defeat:
+	.string "You took a win from me!\nArrrgh! It's so frustrating!$"
+
+Unova2_Route23_1_EventScript_Npc4_Post:
+	.string "I'll use the bitterness of this defeat\nto reach even greater heights!\pThat's right! There'd be no progress\nin the world without loss!$"
+
 Unova2_Route23_1_EventScript_Npc5::
-	bwscript 475, 3482
+	trainerbattle_single TRAINER_B2_TIFFANY_482, Unova2_Route23_1_EventScript_Npc5_Intro, Unova2_Route23_1_EventScript_Npc5_Defeat
+	msgbox Unova2_Route23_1_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_1_EventScript_Npc5_Intro:
+	.string "Oh! A person! I haven't met another\nperson in so long!\pYou're a Trainer, aren't you?!\nThen let's battle!$"
+
+Unova2_Route23_1_EventScript_Npc5_Defeat:
+	.string "Huh? Maybe my instincts have grown dull\nafter so long...?$"
+
+Unova2_Route23_1_EventScript_Npc5_Post:
+	.string "The roads around here are really very\ncomplicated, so hardly anyone ever\lcomes this way.$"
 
 Unova2_Route23_1_EventScript_Npc6::
 	bwscript 475, 10004
@@ -100,12 +172,32 @@ Unova2_Route23_1_EventScript_Npc22::
 	end
 
 Unova2_Route23_1_EventScript_Npc23::
-	bwscript 475, 3479
+	trainerbattle_single TRAINER_B2_JULIET_479, Unova2_Route23_1_EventScript_Npc23_Intro, Unova2_Route23_1_EventScript_Npc23_Defeat
+	msgbox Unova2_Route23_1_EventScript_Npc23_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route23_1_EventScript_Npc23_Intro:
+	.string "This is the concerto I perform with my\nmost beloved Pokémon!$"
+
+Unova2_Route23_1_EventScript_Npc23_Defeat:
+	.string "Your side is much more in harmony!$"
+
+Unova2_Route23_1_EventScript_Npc23_Post:
+	.string "I have been together with Pokémon\nsince I was born, and I've battled my\lwhole life.\pI hope we're together even at the end\nof all things.$"
+
 Unova2_Route23_1_EventScript_Npc25::
-	bwscript 475, 3475
+	trainerbattle_single TRAINER_B2_DON_475, Unova2_Route23_1_EventScript_Npc25_Intro, Unova2_Route23_1_EventScript_Npc25_Defeat
+	msgbox Unova2_Route23_1_EventScript_Npc25_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route23_1_EventScript_Npc25_Intro:
+	.string "Hi-ho!$"
+
+Unova2_Route23_1_EventScript_Npc25_Defeat:
+	.string "Hi-ho...$"
+
+Unova2_Route23_1_EventScript_Npc25_Post:
+	.string "Once you've reached the top of a peak,\nthere's no place to go but down.\pLife is full of ups and downs.$"
 
 Unova2_Route23_1_EventScript_Npc35::
 	finditem ITEM_GREEN_SHARD, 1

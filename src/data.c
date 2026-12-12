@@ -241,6 +241,7 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #include "data/trainers_hns.h"  // Pokémon World: Heart & Soul's trainers, from JOHTO_TRAINERS_START
 #include "data/trainers_unova.h" // Pokémon World: Pokémon Black's trainers, from UNOVA_TRAINERS_START
 #include "data/trainers_swsh.h" // Pokémon World: Galar's trainers, from GALAR_TRAINERS_START
+#include "data/trainers_unova2.h" // Pokémon World: Pokémon Black 2's trainers, from UNOVA2_TRAINERS_START
 #endif
 };
 #endif

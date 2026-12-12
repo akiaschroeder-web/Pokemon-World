@@ -3,6 +3,16 @@ Unova2_StrangeHouse_Z571_MapScripts::
 	.byte 0
 
 Unova2_StrangeHouse_Z571_EventScript_Npc0::
-	bwscript 571, 3391
+	trainerbattle_single TRAINER_B2_LYNETTE_391, Unova2_StrangeHouse_Z571_EventScript_Npc0_Intro, Unova2_StrangeHouse_Z571_EventScript_Npc0_Defeat
+	msgbox Unova2_StrangeHouse_Z571_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_StrangeHouse_Z571_EventScript_Npc0_Intro:
+	.string "You... Who are you?\pThere is another person here besides\nme? We don't need any Trainers here!$"
+
+Unova2_StrangeHouse_Z571_EventScript_Npc0_Defeat:
+	.string "So you are a normal person...\nA normal ?? Trainer...$"
+
+Unova2_StrangeHouse_Z571_EventScript_Npc0_Post:
+	.string "This house...\nIt brims with fear, sorrow, defeat...\pSo many feelings fill these walls, giving\nrise to a mysterious energy.$"
 

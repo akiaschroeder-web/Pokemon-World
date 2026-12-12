@@ -12,40 +12,168 @@ Unova2_DesertResort_Z158_EventScript_Npc0::
 	end
 
 Unova2_DesertResort_Z158_EventScript_Npc1::
-	bwscript 158, 3668
+	trainerbattle_single TRAINER_B2_TOMMY_668, Unova2_DesertResort_Z158_EventScript_Npc1_Intro, Unova2_DesertResort_Z158_EventScript_Npc1_Defeat
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc1_Intro:
+	.string "I will use my supernatural powers to\nhelp my Pokémon!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc1_Defeat:
+	.string "Wow! That's amazing!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc1_Post:
+	.string "Drawing out your Pokémon's power\nlike that...\pI think that is a real\nsupernatural power.$"
 
 Unova2_DesertResort_Z158_EventScript_Npc2::
-	bwscript 158, 3664
+	trainerbattle_single TRAINER_B2_TAMI_664, Unova2_DesertResort_Z158_EventScript_Npc2_Intro, Unova2_DesertResort_Z158_EventScript_Npc2_Defeat
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc2_Intro:
+	.string "A desert is like one giant sandbox,\nright? So come on, let's let our Pokémon\lplay!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc2_Defeat:
+	.string "Since this is for play, whoever has the\nmost fun is the winner!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc2_Post:
+	.string "How about I just make a huge\nsandcastle in the place of that old\lRelic Castle that's getting buried?$"
 
 Unova2_DesertResort_Z158_EventScript_Npc3::
-	bwscript 158, 3667
+	trainerbattle_single TRAINER_B2_ANJA_667, Unova2_DesertResort_Z158_EventScript_Npc3_Intro, Unova2_DesertResort_Z158_EventScript_Npc3_Defeat, Unova2_DesertResort_Z158_EventScript_Npc3_Prize
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc3_Prize:
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc3_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RAWST_BERRY
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc3_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_DesertResort_Z158_EventScript_Npc3_Intro:
+	.string "Scorching desert!\nA passion for adventure!\lAnd a heated battle!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc3_Defeat:
+	.string "Hot! Hot! Hot! Hot!!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc3_Post:
+	.string "Hot! Hot! Hot! Hot!!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc3_PrizeOffer:
+	.string "Speed is crucial\nto treat a burn!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc3_After:
+	.string "Whether it is hot or cold,\nthere is no problem if you have passion!$"
 
 Unova2_DesertResort_Z158_EventScript_Npc4::
-	bwscript 158, 3666
+	trainerbattle_single TRAINER_B2_JADEN_666, Unova2_DesertResort_Z158_EventScript_Npc4_Intro, Unova2_DesertResort_Z158_EventScript_Npc4_Defeat, Unova2_DesertResort_Z158_EventScript_Npc4_Prize
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc4_Prize:
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RAWST_BERRY
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_DesertResort_Z158_EventScript_Npc4_Intro:
+	.string "I will show you the harshness\nof the desert through a battle!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc4_Defeat:
+	.string "Desert...hot... Mouth...dry... Grfrrrfl...$"
+
+Unova2_DesertResort_Z158_EventScript_Npc4_Post:
+	.string "Desert...hot... Mouth...dry... Grfrrrfl...$"
+
+Unova2_DesertResort_Z158_EventScript_Npc4_PrizeOffer:
+	.string "Be careful of burns!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc4_After:
+	.string "If a Pokémon gets a burn,\nit also weakens physical attacks.\lThis works quite well!$"
 
 Unova2_DesertResort_Z158_EventScript_Npc5::
-	bwscript 158, 3670
+	trainerbattle_single TRAINER_B2_MARIAH_670, Unova2_DesertResort_Z158_EventScript_Npc5_Intro, Unova2_DesertResort_Z158_EventScript_Npc5_Defeat, Unova2_DesertResort_Z158_EventScript_Npc5_Heal
+Unova2_DesertResort_Z158_EventScript_Npc5_Heal:
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc5_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc5_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc5_Intro:
+	.string "I am a Trainer before I'm a Nurse!\pI am itching for a Pokémon battle!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc5_Defeat:
+	.string "I was so itchy that I couldn't\nfight properly!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc5_Post:
+	.string "I was so itchy that I couldn't\nfight properly!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc5_HealOffer:
+	.string "OK, let's get you all fixed up!\nJust leave it up to me!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc5_Healed:
+	.string "Be careful of sandstorms as you\nexplore the Desert Resort!$"
 
 Unova2_DesertResort_Z158_EventScript_Npc6::
-	bwscript 158, 3669
+	trainerbattle_single TRAINER_B2_FUTURE_669, Unova2_DesertResort_Z158_EventScript_Npc6_Intro, Unova2_DesertResort_Z158_EventScript_Npc6_Defeat
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc6_Intro:
+	.string "Hrmm... You're strong, aren't you?\pIt's kind of tough when you know that\nbefore you even start to fight.$"
+
+Unova2_DesertResort_Z158_EventScript_Npc6_Defeat:
+	.string "Urk! It's almost as if I didn't have\nESP... I can't do anything against you.$"
+
+Unova2_DesertResort_Z158_EventScript_Npc6_Post:
+	.string "I like to play tag with my Pokémon\nwhen they use Teleport.$"
 
 Unova2_DesertResort_Z158_EventScript_Npc7::
-	bwscript 158, 3662
+	trainerbattle_single TRAINER_B2_WALT_662, Unova2_DesertResort_Z158_EventScript_Npc7_Intro, Unova2_DesertResort_Z158_EventScript_Npc7_Defeat
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc7_Intro:
+	.string "I'm wandering the world trying to find a\nplace where I belong...\lHow about you?$"
+
+Unova2_DesertResort_Z158_EventScript_Npc7_Defeat:
+	.string "I lost...\nSo this isn't where I belong either...$"
+
+Unova2_DesertResort_Z158_EventScript_Npc7_Post:
+	.string "You don't just find your place in\nthe world. You've got to make it!$"
 
 Unova2_DesertResort_Z158_EventScript_Npc8::
-	bwscript 158, 3663
+	trainerbattle_single TRAINER_B2_SAM_663, Unova2_DesertResort_Z158_EventScript_Npc8_Intro, Unova2_DesertResort_Z158_EventScript_Npc8_Defeat
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_DesertResort_Z158_EventScript_Npc8_Intro:
+	.string "If you want to know what I've got in my\nbackpack, why don't you try to beat me!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc8_Defeat:
+	.string "Whoaaa!\nI'm going to be buried!$"
+
+Unova2_DesertResort_Z158_EventScript_Npc8_Post:
+	.string "My backpack is full of sand from\nthe desert.\pIt's my job to dig out Relic Castle\nbefore it gets completely buried!$"
+
 Unova2_DesertResort_Z158_EventScript_Npc9::
-	bwscript 158, 3665
+	trainerbattle_single TRAINER_B2_CLARA_665, Unova2_DesertResort_Z158_EventScript_Npc9_Intro, Unova2_DesertResort_Z158_EventScript_Npc9_Defeat
+	msgbox Unova2_DesertResort_Z158_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_DesertResort_Z158_EventScript_Npc9_Intro:
+	.string "No matter how desperately I try to\nscoop up the sand, it flows through my\lfingers. It's kind of sad somehow...$"
+
+Unova2_DesertResort_Z158_EventScript_Npc9_Defeat:
+	.string "Victory slips away...\nYes, just like the sand...$"
+
+Unova2_DesertResort_Z158_EventScript_Npc9_Post:
+	.string "These words are meant for you...\pBe careful, but never be afraid of\nthe journey.$"
 
 Unova2_DesertResort_Z158_EventScript_Npc10::
 	finditem ITEM_RED_SHARD, 1

@@ -3,28 +3,94 @@ Unova2_Route9_MapScripts::
 	.byte 0
 
 Unova2_Route9_EventScript_Npc0::
-	bwscript 348, 3329
+	trainerbattle_single TRAINER_B2_CHANCE_329, Unova2_Route9_EventScript_Npc0_Intro, Unova2_Route9_EventScript_Npc0_Defeat
+	msgbox Unova2_Route9_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route9_EventScript_Npc0_Intro:
+	.string "Join our team!\pActually, I will force you\nto join our team!$"
+
+Unova2_Route9_EventScript_Npc0_Defeat:
+	.string "Our team doesn't need a Trainer\nwho is quite that strong!$"
+
+Unova2_Route9_EventScript_Npc0_Post:
+	.string "We hang out here every day!\nEvery day until the end of time!$"
 
 Unova2_Route9_EventScript_Npc1::
-	bwscript 348, 3219
+	trainerbattle_single TRAINER_B2_ZEKE_219, Unova2_Route9_EventScript_Npc1_Intro, Unova2_Route9_EventScript_Npc1_Defeat
+	msgbox Unova2_Route9_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route9_EventScript_Npc1_Intro:
+	.string "Do you want to pass through here?\pThen, you must greet me!$"
+
+Unova2_Route9_EventScript_Npc1_Defeat:
+	.string "You!!\nWhat great strength you have!$"
+
+Unova2_Route9_EventScript_Npc1_Post:
+	.string "Chase the sun during the day,\nand sleep all night...\lThat might be a good life for me.$"
 
 Unova2_Route9_EventScript_Npc2::
-	bwscript 348, 3331
+	trainerbattle_single TRAINER_B2_PHILLIP_331, Unova2_Route9_EventScript_Npc2_Intro, Unova2_Route9_EventScript_Npc2_Defeat
+	msgbox Unova2_Route9_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route9_EventScript_Npc2_Intro:
+	.string "Heheh!\nNobody can beat my speed and fury!$"
+
+Unova2_Route9_EventScript_Npc2_Defeat:
+	.string "I have lost!\nI am such a loser!$"
+
+Unova2_Route9_EventScript_Npc2_Post:
+	.string "Ahh! Maybe I should just pick up\nmy bike and charge outta here!\lNo one would doubt how wild I am then!$"
 
 Unova2_Route9_EventScript_Npc3::
-	bwscript 348, 3330
+	trainerbattle_single TRAINER_B2_REESE_330, Unova2_Route9_EventScript_Npc3_Intro, Unova2_Route9_EventScript_Npc3_Defeat
+	msgbox Unova2_Route9_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route9_EventScript_Npc3_Intro:
+	.string "If I win, give me your Pokémon!$"
+
+Unova2_Route9_EventScript_Npc3_Defeat:
+	.string "That was just a joke.\nEveryone's taking it so seriously!$"
+
+Unova2_Route9_EventScript_Npc3_Post:
+	.string "Hmph! I take weak Pokémon and raise\nthem with tender care until they're\lgood and strong! That's my policy!$"
 
 Unova2_Route9_EventScript_Npc4::
-	bwscript 348, 3328
+	trainerbattle_double TRAINER_B2_JIM_CAS_328, Unova2_Route9_EventScript_Npc4_Intro, Unova2_Route9_EventScript_Npc4_Defeat, Unova2_Route9_EventScript_Npc4_NotEnough
+	msgbox Unova2_Route9_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route9_EventScript_Npc4_Intro:
+	.string "Hey, hey, what have we here, boys?\pYou have good Pokémon.\nLet me see!$"
+
+Unova2_Route9_EventScript_Npc4_Defeat:
+	.string "Jim: Ah, I get it!\nThat's what you call friendship, huh?\pCas: Huh? You're saying the friendship\nbetween us bad dudes isn't good\lenough?$"
+
+Unova2_Route9_EventScript_Npc4_Post:
+	.string "There are good Pokémon,\nbut there are no bad Pokémon.\pEverything is up to the Trainer.\nThat's what I think!$"
+
+Unova2_Route9_EventScript_Npc4_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_Route9_EventScript_Npc5::
-	bwscript 348, 5328
+	trainerbattle_double TRAINER_B2_JIM_CAS_328, Unova2_Route9_EventScript_Npc5_Intro, Unova2_Route9_EventScript_Npc5_Defeat, Unova2_Route9_EventScript_Npc5_NotEnough
+	msgbox Unova2_Route9_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route9_EventScript_Npc5_Intro:
+	.string "Hey, hey, what have we here, boys?\pYou have good Pokémon.\nLet me see!$"
+
+Unova2_Route9_EventScript_Npc5_Defeat:
+	.string "Jim: Ah, I get it!\nThat's what you call friendship, huh?\pCas: Huh? You're saying the friendship\nbetween us bad dudes isn't good\lenough?$"
+
+Unova2_Route9_EventScript_Npc5_Post:
+	.string "There are good Pokémon,\nbut there are no bad Pokémon.\pEverything is up to the Trainer.\nThat's what I think!$"
+
+Unova2_Route9_EventScript_Npc5_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route9_EventScript_Npc6::
 	finditem ITEM_IRON, 1

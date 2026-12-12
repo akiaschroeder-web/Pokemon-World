@@ -161,6 +161,11 @@ static void SyncGame(void)
 // Our own helper flags (map replace, National Dex, roamers...) sit past each game's own: Black's
 // end at 2764, Black 2's at 2793, so Black 2's helpers are moved up by 0x400.
 #define BW_HELPER_FLAG(n) ((BW_B2 ? FLAG_UNOVA2_START + 0x400 : FLAG_UNOVA_START) + (n))
+// the game's trainers (Black's from UNOVA_TRAINERS_START, Black 2's from UNOVA2_TRAINERS_START) and
+// its trainer tables (data/unova_trainer_*.s, data/unova2_trainer_*.s)
+#define BW_TR_START (BW_B2 ? UNOVA2_TRAINERS_START : UNOVA_TRAINERS_START)
+#define BW_TR_COUNT (BW_B2 ? UNOVA2_TRAINERS_COUNT : UNOVA_TRAINERS_COUNT)
+#define BW_G(n) (BW_B2 ? gB2##n : gBw##n)
 #include "easy_chat.h"
 #include "data/bw_easy_chat.h"   // gBwEasyChatWords: Black's easy chat words as ours (bw/easychat.py)
 #include "data/bw_param_sizes.h"     // sBwParamSizes[opcode]: parameter sizes (1, 2, 4), 0-terminated
@@ -1504,14 +1509,16 @@ static u16 BwHiddenPowerType(struct Pokemon *mon)
 // sets it non-zero in Black; nothing does here, so it stays 0
 static EWRAM_DATA u16 sBwGameData28 = 0;
 
-extern const u8 *const gBwTrainerDefeatTexts[];   // data/unova_trainer_text.s (bw/trainers.py)
+extern const u8 *const gBwTrainerDefeatTexts[];
+extern const u8 *const gB2TrainerDefeatTexts[];   // data/unova_trainer_text.s (bw/trainers.py)
 extern const u32 gBwTrainerDefeatTextCount;
+extern const u32 gB2TrainerDefeatTextCount;
 static const u8 sBwDefeatFallback[] = _("…$");
 
 static u8 *DefeatText(u16 tr)
 {
-    if (tr < gBwTrainerDefeatTextCount && gBwTrainerDefeatTexts[tr])
-        return (u8 *)gBwTrainerDefeatTexts[tr];
+    if (tr < BW_G(TrainerDefeatTextCount) && BW_G(TrainerDefeatTexts)[tr])
+        return (u8 *)BW_G(TrainerDefeatTexts)[tr];
     return (u8 *)sBwDefeatFallback;
 }
 
@@ -1628,23 +1635,23 @@ static u16 BwSong(u16 id)
 }
 
 // A battle BW's own script starts (rivals, gym leaders, Team Plasma): BW trainer ids are
-// UNOVA_TRAINERS_START + n. Like our trainerbattle with "continue script": the field comes back
+// BW_TR_START + n. Like our trainerbattle with "continue script": the field comes back
 // to this script afterwards. canLose: a story battle BW lets you lose (you're healed and it goes on).
 static bool32 StartTrainerBattle(u16 tr1, u16 tr2, bool32 canLose)
 {
-    if (!tr1 || tr1 >= UNOVA_TRAINERS_COUNT)
+    if (!tr1 || tr1 >= BW_TR_COUNT)
         return FALSE;
     // Black's CallTrainerBattle (0x021aeabd) passes a double trainer as its own second trainer (the
     // sight script's pair does too): ours is one trainer with a double battle
-    if (tr2 >= UNOVA_TRAINERS_COUNT || tr2 == tr1)
+    if (tr2 >= BW_TR_COUNT || tr2 == tr1)
         tr2 = 0;
     InitTrainerBattleParameter();
-    TRAINER_BATTLE_PARAM.opponentA = UNOVA_TRAINERS_START + tr1;
+    TRAINER_BATTLE_PARAM.opponentA = BW_TR_START + tr1;
     TRAINER_BATTLE_PARAM.defeatTextA = DefeatText(tr1);
     TRAINER_BATTLE_PARAM.continueScript = TRUE;
     if (tr2)
     {
-        TRAINER_BATTLE_PARAM.opponentB = UNOVA_TRAINERS_START + tr2;
+        TRAINER_BATTLE_PARAM.opponentB = BW_TR_START + tr2;
         TRAINER_BATTLE_PARAM.defeatTextB = DefeatText(tr2);
         gNoOfApproachingTrainers = 2;
     }
@@ -3067,8 +3074,8 @@ again:
         case 0x8B: // TrainerBGMPlayPush: the trainer's eye-contact theme
         {
             u16 t = BwFlex(Read16());
-            if (t && t < UNOVA_TRAINERS_COUNT)
-                PlayNewMapMusic(GetUnovaTrainerEyeMusic(UNOVA_TRAINERS_START + t));
+            if (t && t < BW_TR_COUNT)
+                PlayNewMapMusic(GetUnovaTrainerEyeMusic(BW_TR_START + t));
             break;
         }
         case 0x8C: // CallTrainerLose (Black 0x0215b3ac): white out and end the script
@@ -3088,12 +3095,12 @@ again:
             }
             break;
         }
-        case 0x95: { u16 t = BwFlex(Read16()); if (t && t < UNOVA_TRAINERS_COUNT) FlagSet(GetTrainerFlagId(UNOVA_TRAINERS_START + t)); break; }
-        case 0x96: { u16 t = BwFlex(Read16()); if (t && t < UNOVA_TRAINERS_COUNT) FlagClear(GetTrainerFlagId(UNOVA_TRAINERS_START + t)); break; }
+        case 0x95: { u16 t = BwFlex(Read16()); if (t && t < BW_TR_COUNT) FlagSet(GetTrainerFlagId(BW_TR_START + t)); break; }
+        case 0x96: { u16 t = BwFlex(Read16()); if (t && t < BW_TR_COUNT) FlagClear(GetTrainerFlagId(BW_TR_START + t)); break; }
         case 0x97: // TrainerFlagGet
         {
             u16 t = BwFlex(Read16()), dest = Read16();
-            BwVarSet(dest, t && t < UNOVA_TRAINERS_COUNT && FlagGet(GetTrainerFlagId(UNOVA_TRAINERS_START + t)));
+            BwVarSet(dest, t && t < BW_TR_COUNT && FlagGet(GetTrainerFlagId(BW_TR_START + t)));
             break;
         }
         case 0xA9: // MEPlay: BW's own fanfare where we converted it (bw/music.py), else ours
@@ -4347,8 +4354,8 @@ again:
                 u16 id = sBwTrainerTable[k][3], f = BwFlagId(0x58C + id);
                 if (f)
                     FlagClear(f);
-                if (id < UNOVA_TRAINERS_COUNT)          // ours: the trainerbattle scripts' own flag
-                    ClearTrainerFlag(UNOVA_TRAINERS_START + id);
+                if (id < BW_TR_COUNT)          // ours: the trainerbattle scripts' own flag
+                    ClearTrainerFlag(BW_TR_START + id);
             }
             break;
         }

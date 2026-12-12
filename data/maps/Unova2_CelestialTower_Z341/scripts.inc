@@ -20,16 +20,46 @@ Unova2_CelestialTower_Z341_EventScript_Npc2::
 	end
 
 Unova2_CelestialTower_Z341_EventScript_Npc3::
-	bwscript 341, 3552
+	trainerbattle_single TRAINER_B2_GRACE_552, Unova2_CelestialTower_Z341_EventScript_Npc3_Intro, Unova2_CelestialTower_Z341_EventScript_Npc3_Defeat
+	msgbox Unova2_CelestialTower_Z341_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CelestialTower_Z341_EventScript_Npc3_Intro:
+	.string "Oh my, what a young Trainer.\nIf it's all right, why don't we battle?$"
+
+Unova2_CelestialTower_Z341_EventScript_Npc3_Defeat:
+	.string "There at the end, I nearly called out my\nlate Pokémon's name...$"
+
+Unova2_CelestialTower_Z341_EventScript_Npc3_Post:
+	.string "Is it a good thing to forget your\nPokémon after they are gone? Or is it\lbetter when you cannot forget?$"
 
 Unova2_CelestialTower_Z341_EventScript_Npc4::
-	bwscript 341, 3551
+	trainerbattle_single TRAINER_B2_DANIEL_551, Unova2_CelestialTower_Z341_EventScript_Npc4_Intro, Unova2_CelestialTower_Z341_EventScript_Npc4_Defeat
+	msgbox Unova2_CelestialTower_Z341_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_CelestialTower_Z341_EventScript_Npc4_Intro:
+	.string "Let us have our Pokémon battle with\ngentlemanly reserve!$"
+
+Unova2_CelestialTower_Z341_EventScript_Npc4_Defeat:
+	.string "Ho, ho, ho! Quite the affront!$"
+
+Unova2_CelestialTower_Z341_EventScript_Npc4_Post:
+	.string "I have enjoyed every day I spend with\nmy Pokémon.\pIf only my Pokémon feel the same way,\nthen I can die happy!$"
+
 Unova2_CelestialTower_Z341_EventScript_Npc5::
-	bwscript 341, 3556
+	trainerbattle_single TRAINER_B2_SARAH_556, Unova2_CelestialTower_Z341_EventScript_Npc5_Intro, Unova2_CelestialTower_Z341_EventScript_Npc5_Defeat
+	msgbox Unova2_CelestialTower_Z341_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CelestialTower_Z341_EventScript_Npc5_Intro:
+	.string "...I still want to fight!\pThe wandering spirits are\nstill commanding me!$"
+
+Unova2_CelestialTower_Z341_EventScript_Npc5_Defeat:
+	.string "Hah... Hah...\nThe spirit just left me.$"
+
+Unova2_CelestialTower_Z341_EventScript_Npc5_Post:
+	.string "So many voices fill this tower,\neternally silenced...\lIf only someone would just listen...$"
 
 Unova2_CelestialTower_Z341_EventScript_Sign0::
 	bwscript 341, 0

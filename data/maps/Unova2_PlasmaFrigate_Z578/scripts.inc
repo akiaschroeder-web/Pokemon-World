@@ -8,8 +8,18 @@ Unova2_PlasmaFrigate_Z578_OnFrameTable:
 	.2byte 0
 
 Unova2_PlasmaFrigate_Z578_EventScript_Npc0::
-	bwscript 578, 3437
+	trainerbattle_single TRAINER_B2_GRUNT_437, Unova2_PlasmaFrigate_Z578_EventScript_Npc0_Intro, Unova2_PlasmaFrigate_Z578_EventScript_Npc0_Defeat
+	msgbox Unova2_PlasmaFrigate_Z578_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z578_EventScript_Npc0_Intro:
+	.string "Even if we don't have our hero anymore,\nwe still won't lose!$"
+
+Unova2_PlasmaFrigate_Z578_EventScript_Npc0_Defeat:
+	.string "Plasmaaaa!\nGlory to Team Plasma!$"
+
+Unova2_PlasmaFrigate_Z578_EventScript_Npc0_Post:
+	.string "Maybe if Team Plasma can take over the\nUnova region, our king will come back...$"
 
 Unova2_PlasmaFrigate_Z578_OnFrame_1::
 	bwscript 578, 1

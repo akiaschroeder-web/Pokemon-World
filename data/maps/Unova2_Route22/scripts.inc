@@ -3,28 +3,88 @@ Unova2_Route22_MapScripts::
 	.byte 0
 
 Unova2_Route22_EventScript_Npc0::
-	bwscript 474, 3044
+	trainerbattle_single TRAINER_B2_SHEL_44, Unova2_Route22_EventScript_Npc0_Intro, Unova2_Route22_EventScript_Npc0_Defeat
+	msgbox Unova2_Route22_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route22_EventScript_Npc0_Intro:
+	.string "Our battle will surely be worth a\npage in the book of your journey!$"
+
+Unova2_Route22_EventScript_Npc0_Defeat:
+	.string "If only I could have won, I would have\nbeen able to make an impression on you!$"
+
+Unova2_Route22_EventScript_Npc0_Post:
+	.string "To be remembered by someone...\nThat may be what it means to be alive.$"
 
 Unova2_Route22_EventScript_Npc1::
-	bwscript 474, 3306
+	trainerbattle_single TRAINER_B2_MYRA_306, Unova2_Route22_EventScript_Npc1_Intro, Unova2_Route22_EventScript_Npc1_Defeat
+	msgbox Unova2_Route22_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route22_EventScript_Npc1_Intro:
+	.string "I might be lost right now,\nbut I'll battle you anyway!$"
+
+Unova2_Route22_EventScript_Npc1_Defeat:
+	.string "I don't stand a chance if I\nfight while I'm lost.$"
+
+Unova2_Route22_EventScript_Npc1_Post:
+	.string "I still have no idea what this\nplace is like!\pI never carry a map with me!$"
 
 Unova2_Route22_EventScript_Npc2::
-	bwscript 474, 3333
+	trainerbattle_single TRAINER_B2_ADDISON_333, Unova2_Route22_EventScript_Npc2_Intro, Unova2_Route22_EventScript_Npc2_Defeat
+	msgbox Unova2_Route22_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route22_EventScript_Npc2_Intro:
+	.string "We've just got to do what we can!$"
+
+Unova2_Route22_EventScript_Npc2_Defeat:
+	.string "I feel like I understood what I could\ndo and what I couldn't.$"
+
+Unova2_Route22_EventScript_Npc2_Post:
+	.string "I'll try to increase the things I can\ndo and challenge you again!$"
 
 Unova2_Route22_EventScript_Npc3::
-	bwscript 474, 3043
+	trainerbattle_single TRAINER_B2_LUCCA_43, Unova2_Route22_EventScript_Npc3_Intro, Unova2_Route22_EventScript_Npc3_Defeat
+	msgbox Unova2_Route22_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route22_EventScript_Npc3_Intro:
+	.string "I can see the plea in my Pokémon's\neyes. To fight! And to win!$"
+
+Unova2_Route22_EventScript_Npc3_Defeat:
+	.string "The eyes of your Pokémon\nare glimmering with strength!$"
+
+Unova2_Route22_EventScript_Npc3_Post:
+	.string "I can see the plea in my Pokémon's\neyes. They're saying, “Get back up! I'm\lOK!“\pYep! I can understand my Pokémon's\nfeelings by looking into their eyes.$"
 
 Unova2_Route22_EventScript_Npc4::
-	bwscript 474, 3307
+	trainerbattle_single TRAINER_B2_LOWELL_307, Unova2_Route22_EventScript_Npc4_Intro, Unova2_Route22_EventScript_Npc4_Defeat
+	msgbox Unova2_Route22_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route22_EventScript_Npc4_Intro:
+	.string "I travel the world because\nI'm looking for danger!\lAre you dangerous, Trainer?$"
+
+Unova2_Route22_EventScript_Npc4_Defeat:
+	.string "You're so dangerous that I was in\ndanger of giving up the match!$"
+
+Unova2_Route22_EventScript_Npc4_Post:
+	.string "Why do I seek out danger?\pBecause it's exciting, that's why!\nIt makes me feel alive!$"
+
 Unova2_Route22_EventScript_Npc5::
-	bwscript 474, 3334
+	trainerbattle_single TRAINER_B2_JUSTIN_334, Unova2_Route22_EventScript_Npc5_Intro, Unova2_Route22_EventScript_Npc5_Defeat
+	msgbox Unova2_Route22_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route22_EventScript_Npc5_Intro:
+	.string "Shut up and battle with me!$"
+
+Unova2_Route22_EventScript_Npc5_Defeat:
+	.string "...!$"
+
+Unova2_Route22_EventScript_Npc5_Post:
+	.string "You're strong!$"
 
 Unova2_Route22_EventScript_Npc6::
 	bwscript 474, 2

@@ -3,8 +3,18 @@ Unova2_RelicCastle_Z160_MapScripts::
 	.byte 0
 
 Unova2_RelicCastle_Z160_EventScript_Npc0::
-	bwscript 160, 3511
+	trainerbattle_single TRAINER_B2_PERRY_511, Unova2_RelicCastle_Z160_EventScript_Npc0_Intro, Unova2_RelicCastle_Z160_EventScript_Npc0_Defeat
+	msgbox Unova2_RelicCastle_Z160_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicCastle_Z160_EventScript_Npc0_Intro:
+	.string "My Psychic-type Pokémon\njust started making noises.\pIs that because we're in the ruins...\nor is it because of you?$"
+
+Unova2_RelicCastle_Z160_EventScript_Npc0_Defeat:
+	.string "So...strong!\nWho are you?!$"
+
+Unova2_RelicCastle_Z160_EventScript_Npc0_Post:
+	.string "Relic Castle...\pApparently people and Pokémon came\ntogether here to create Unova.$"
 
 Unova2_RelicCastle_Z160_EventScript_Npc1::
 	bwscript 160, 3

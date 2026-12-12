@@ -3,10 +3,30 @@ Unova2_PlasmaFrigate_Z577_MapScripts::
 	.byte 0
 
 Unova2_PlasmaFrigate_Z577_EventScript_Npc0::
-	bwscript 577, 3429
+	trainerbattle_single TRAINER_B2_GRUNT_429, Unova2_PlasmaFrigate_Z577_EventScript_Npc0_Intro, Unova2_PlasmaFrigate_Z577_EventScript_Npc0_Defeat
+	msgbox Unova2_PlasmaFrigate_Z577_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_PlasmaFrigate_Z577_EventScript_Npc0_Intro:
+	.string "Aren't you pretty confident, waltzing\nright into the enemy's stronghold!$"
+
+Unova2_PlasmaFrigate_Z577_EventScript_Npc0_Defeat:
+	.string "Argh! No wonder you're so confident\nwith that kind of strength!$"
+
+Unova2_PlasmaFrigate_Z577_EventScript_Npc0_Post:
+	.string "Those idealistic fools who thought\nthey were saving Pokémon are all gone.\pAll of us left here are real thugs\nwanting to take over the world!$"
+
 Unova2_PlasmaFrigate_Z577_EventScript_Npc1::
-	bwscript 577, 3428
+	trainerbattle_single TRAINER_B2_GRUNT_428, Unova2_PlasmaFrigate_Z577_EventScript_Npc1_Intro, Unova2_PlasmaFrigate_Z577_EventScript_Npc1_Defeat
+	msgbox Unova2_PlasmaFrigate_Z577_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_PlasmaFrigate_Z577_EventScript_Npc1_Intro:
+	.string "How about we see how well I can use this\nPokémon I got!$"
+
+Unova2_PlasmaFrigate_Z577_EventScript_Npc1_Defeat:
+	.string "Plasmaaaa!\n...Hmph! No good, huh?$"
+
+Unova2_PlasmaFrigate_Z577_EventScript_Npc1_Post:
+	.string "They said that if I joined Team Plasma,\nI could get powerful Pokémon and do\lwhatever I liked!\pBut this Pokémon I got...\nIt's useless!$"
 

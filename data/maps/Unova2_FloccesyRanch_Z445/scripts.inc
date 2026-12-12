@@ -25,16 +25,46 @@ Unova2_FloccesyRanch_Z445_EventScript_Npc3::
 	end
 
 Unova2_FloccesyRanch_Z445_EventScript_Npc4::
-	bwscript 445, 3181
+	trainerbattle_single TRAINER_B2_MOLLY_181, Unova2_FloccesyRanch_Z445_EventScript_Npc4_Intro, Unova2_FloccesyRanch_Z445_EventScript_Npc4_Defeat
+	msgbox Unova2_FloccesyRanch_Z445_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc4_Intro:
+	.string "Let's see who has the\nmost admirable Pokémon!$"
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc4_Defeat:
+	.string "Even though we lost, my Pokémon\nare still pretty admirable...$"
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc4_Post:
+	.string "If we can't win with these numbers,\nmaybe I should find my Pokémon\lsome more friends!$"
 
 Unova2_FloccesyRanch_Z445_EventScript_Npc5::
-	bwscript 445, 3182
+	trainerbattle_single TRAINER_B2_ORVILLE_182, Unova2_FloccesyRanch_Z445_EventScript_Npc5_Intro, Unova2_FloccesyRanch_Z445_EventScript_Npc5_Defeat
+	msgbox Unova2_FloccesyRanch_Z445_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_FloccesyRanch_Z445_EventScript_Npc5_Intro:
+	.string "Oh! I haven't seen you before!\nWould you mind sparring with me?$"
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc5_Defeat:
+	.string "Wow! Astounding! For one so young,\nyou're quite impressive, indeed!$"
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc5_Post:
+	.string "Look carefully around the ranch and on\nthe roads, and you might find items on\lthe ground!$"
+
 Unova2_FloccesyRanch_Z445_EventScript_Npc6::
-	bwscript 445, 3180
+	trainerbattle_single TRAINER_B2_KENNY_180, Unova2_FloccesyRanch_Z445_EventScript_Npc6_Intro, Unova2_FloccesyRanch_Z445_EventScript_Npc6_Defeat
+	msgbox Unova2_FloccesyRanch_Z445_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc6_Intro:
+	.string "You sure are unlucky to have\nrun into someone as strong as me!$"
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc6_Defeat:
+	.string "I guess it was I who was unlucky\nto have run into you!$"
+
+Unova2_FloccesyRanch_Z445_EventScript_Npc6_Post:
+	.string "Turning bad luck into good luck...\nI wish I knew how to do that.$"
 
 Unova2_FloccesyRanch_Z445_EventScript_Npc7::
 	finditem ITEM_POKE_BALL, 1

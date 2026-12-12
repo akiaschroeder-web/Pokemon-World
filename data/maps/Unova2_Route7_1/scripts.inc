@@ -8,32 +8,108 @@ Unova2_Route7_1_OnTransition:
 	end
 
 Unova2_Route7_1_EventScript_Npc2::
-	bwscript 337, 3272
+	trainerbattle_single TRAINER_B2_GREG_272, Unova2_Route7_1_EventScript_Npc2_Intro, Unova2_Route7_1_EventScript_Npc2_Defeat
+	msgbox Unova2_Route7_1_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_1_EventScript_Npc2_Intro:
+	.string "Teacher?\pOh, you're not Teacher!\nYou're a Trainer!$"
+
+Unova2_Route7_1_EventScript_Npc2_Defeat:
+	.string "The tall grass is too...tall!$"
+
+Unova2_Route7_1_EventScript_Npc2_Post:
+	.string "There's a weird Pokémon hiding in the\nrustling grass!$"
 
 Unova2_Route7_1_EventScript_Npc3::
-	bwscript 337, 3273
+	trainerbattle_single TRAINER_B2_CHRISSY_273, Unova2_Route7_1_EventScript_Npc3_Intro, Unova2_Route7_1_EventScript_Npc3_Defeat
+	msgbox Unova2_Route7_1_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_1_EventScript_Npc3_Intro:
+	.string "Roar!\pI'm a Pokémon!$"
+
+Unova2_Route7_1_EventScript_Npc3_Defeat:
+	.string "Quit it!\pI'm not really a Pokémon!$"
+
+Unova2_Route7_1_EventScript_Npc3_Post:
+	.string "I hide in the tall grass and pretend\nto be a Pokémon.\pI'm what you might call a\nmethod actress!$"
 
 Unova2_Route7_1_EventScript_Npc4::
-	bwscript 337, 3274
+	trainerbattle_double TRAINER_B2_SOLA_ANA_274, Unova2_Route7_1_EventScript_Npc4_Intro, Unova2_Route7_1_EventScript_Npc4_Defeat, Unova2_Route7_1_EventScript_Npc4_NotEnough
+	msgbox Unova2_Route7_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_1_EventScript_Npc4_Intro:
+	.string "The two of us make an amazing\ncombination! Let's battle!$"
+
+Unova2_Route7_1_EventScript_Npc4_Defeat:
+	.string "Sola: Our amazing combination\nhad no impact on you!\pAna: I can't believe it! We should\nhave been perfect, but we lost!$"
+
+Unova2_Route7_1_EventScript_Npc4_Post:
+	.string "If my sister is full of energy,\nthen I'm full of energy, too!\pIt's kind of like we have the\nPokémon Ability called Synchronize!$"
+
+Unova2_Route7_1_EventScript_Npc4_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route7_1_EventScript_Npc5::
-	bwscript 337, 5274
+	trainerbattle_double TRAINER_B2_SOLA_ANA_274, Unova2_Route7_1_EventScript_Npc5_Intro, Unova2_Route7_1_EventScript_Npc5_Defeat, Unova2_Route7_1_EventScript_Npc5_NotEnough
+	msgbox Unova2_Route7_1_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_1_EventScript_Npc5_Intro:
+	.string "The two of us make an amazing\ncombination! Let's battle!$"
+
+Unova2_Route7_1_EventScript_Npc5_Defeat:
+	.string "Sola: Our amazing combination\nhad no impact on you!\pAna: I can't believe it! We should\nhave been perfect, but we lost!$"
+
+Unova2_Route7_1_EventScript_Npc5_Post:
+	.string "If my sister is full of energy,\nthen I'm full of energy, too!\pIt's kind of like we have the\nPokémon Ability called Synchronize!$"
+
+Unova2_Route7_1_EventScript_Npc5_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route7_1_EventScript_Npc6::
-	bwscript 337, 3275
+	trainerbattle_single TRAINER_B2_PAT_275, Unova2_Route7_1_EventScript_Npc6_Intro, Unova2_Route7_1_EventScript_Npc6_Defeat
+	msgbox Unova2_Route7_1_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_1_EventScript_Npc6_Intro:
+	.string "A battle on a raised walkway!\nThat's kind of cool.$"
+
+Unova2_Route7_1_EventScript_Npc6_Defeat:
+	.string "Losing is uncool.\nNo, no, you are cool.$"
+
+Unova2_Route7_1_EventScript_Npc6_Post:
+	.string "Stand still on a raised walkway, and\nyou'll lose your balance and fall!$"
 
 Unova2_Route7_1_EventScript_Npc7::
-	bwscript 337, 3276
+	trainerbattle_single TRAINER_B2_IAN_276, Unova2_Route7_1_EventScript_Npc7_Intro, Unova2_Route7_1_EventScript_Npc7_Defeat
+	msgbox Unova2_Route7_1_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route7_1_EventScript_Npc7_Intro:
+	.string "I love raised walkways!\pBalancing is fun,\nso I often come here to play.$"
+
+Unova2_Route7_1_EventScript_Npc7_Defeat:
+	.string "I lost,\nbut I won't stop!$"
+
+Unova2_Route7_1_EventScript_Npc7_Post:
+	.string "If you walk on a raised walkway, you can\nmove without encountering wild\lPokémon.$"
+
 Unova2_Route7_1_EventScript_Npc8::
-	bwscript 337, 3271
+	trainerbattle_single TRAINER_B2_HOLLIE_271, Unova2_Route7_1_EventScript_Npc8_Intro, Unova2_Route7_1_EventScript_Npc8_Defeat
+	msgbox Unova2_Route7_1_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route7_1_EventScript_Npc8_Intro:
+	.string "Well, well, well...\nIf it isn't a lost Pokémon!$"
+
+Unova2_Route7_1_EventScript_Npc8_Defeat:
+	.string "Sorry! I mistook you for a Pokémon!$"
+
+Unova2_Route7_1_EventScript_Npc8_Post:
+	.string "Everyone loves playing hide-and-seek...\nI have trouble finding them!$"
 
 Unova2_Route7_1_EventScript_Npc10::
 	finditem ITEM_TM81, 1

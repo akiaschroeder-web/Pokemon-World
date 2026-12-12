@@ -11,16 +11,46 @@ Unova2_RelicPassage_Z503_EventScript_Npc1::
 	end
 
 Unova2_RelicPassage_Z503_EventScript_Npc2::
-	bwscript 503, 3567
+	trainerbattle_single TRAINER_B2_TERRANCE_567, Unova2_RelicPassage_Z503_EventScript_Npc2_Intro, Unova2_RelicPassage_Z503_EventScript_Npc2_Defeat
+	msgbox Unova2_RelicPassage_Z503_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc2_Intro:
+	.string "The fact that you are here means...\nthat you are also part of the sewer?!\lAll right! Then I will survey you, too!$"
+
+Unova2_RelicPassage_Z503_EventScript_Npc2_Defeat:
+	.string "Huh...? Where am I?\nWho are you?$"
+
+Unova2_RelicPassage_Z503_EventScript_Npc2_Post:
+	.string "What?! You mean that I got so\ncaught up in my survey of the sewer\lthat I ended up in the Relic Passage?!$"
 
 Unova2_RelicPassage_Z503_EventScript_Npc3::
-	bwscript 503, 3563
+	trainerbattle_single TRAINER_B2_KENDALL_563, Unova2_RelicPassage_Z503_EventScript_Npc3_Intro, Unova2_RelicPassage_Z503_EventScript_Npc3_Defeat
+	msgbox Unova2_RelicPassage_Z503_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_RelicPassage_Z503_EventScript_Npc3_Intro:
+	.string "It's “The Waving Weaving Walk“--\nWawalk for short!\pI wonder what kind of Pokémon\nwe'll meet today?$"
+
+Unova2_RelicPassage_Z503_EventScript_Npc3_Defeat:
+	.string "Your Pokémon have good Abilities,\ndon't they?$"
+
+Unova2_RelicPassage_Z503_EventScript_Npc3_Post:
+	.string "I totally loved the Wawalk TV show, but\nthey took it off the air.$"
+
 Unova2_RelicPassage_Z503_EventScript_Npc4::
-	bwscript 503, 3568
+	trainerbattle_single TRAINER_B2_LUMINA_568, Unova2_RelicPassage_Z503_EventScript_Npc4_Intro, Unova2_RelicPassage_Z503_EventScript_Npc4_Defeat
+	msgbox Unova2_RelicPassage_Z503_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc4_Intro:
+	.string "The sewer and this Relic Passage...\pIs it really simple coincidence that\nthey exist so close to each other?$"
+
+Unova2_RelicPassage_Z503_EventScript_Npc4_Defeat:
+	.string "No, there must be a reason why...\nOh! When did I lose?$"
+
+Unova2_RelicPassage_Z503_EventScript_Npc4_Post:
+	.string "Modern men make sewers,\nancient man made these paths...\pHave there always been people who just\ncouldn't get enough of digging holes?$"
 
 Unova2_RelicPassage_Z503_EventScript_Npc5::
 	bwscript 503, 10000

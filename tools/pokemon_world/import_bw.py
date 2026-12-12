@@ -830,11 +830,21 @@ def main():
 
         def item_of(bw):
             return vmdata.item_const(item_names[bw], known_items) if 0 < bw < len(item_names) and item_names[bw] else None
-        people = People(rom, {}, {}, {}, item_of)   # trainers: a later pass
+        dex = encounters.species_names()
+
+        def species_of(n, form):
+            if n in encounters.FORMS and form < len(encounters.FORMS[n]):
+                return encounters.FORMS[n][form]
+            return dex.get(n)
+        tr_consts, btypes = trainers.write(rom, decode_text, item_of, species_of)
+        people = People(rom, tr_consts, btypes, trainers.texts(rom, decode_text), item_of)
+        trainers.write_defeat_texts(people.texts)
+        trainers.write_money(rom)
+        trainers.write_eye_data(rom, decode_text, zones)
         add_people(rom, zones, by_zone, people)
         write_game_maps(rom, maps, warp_event, places)
         vmdata.write(rom, sys.argv[1], zones, maps, places, decode_text, encounters.species_names())
-        print('Black 2: not converted yet: trainers, hidden items, wild Pokémon, music, rails, cutscenes')
+        print('Black 2: not converted yet: hidden items, wild Pokémon, music, rails, cutscenes')
         print('%d zones, %d maps' % (len(zones), len(maps)))
         return
     # Black's own key items first (so items.h knows them), then trainers, then the people on the maps

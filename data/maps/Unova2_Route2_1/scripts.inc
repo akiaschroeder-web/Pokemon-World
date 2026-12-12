@@ -12,20 +12,60 @@ Unova2_Route2_1_EventScript_Npc1::
 	end
 
 Unova2_Route2_1_EventScript_Npc2::
-	bwscript 319, 3404
+	trainerbattle_single TRAINER_B2_RAYNE_404, Unova2_Route2_1_EventScript_Npc2_Intro, Unova2_Route2_1_EventScript_Npc2_Defeat
+	msgbox Unova2_Route2_1_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route2_1_EventScript_Npc2_Intro:
+	.string "I've asked myself if it really is\nnatural for Pokémon to live with people.\pI still haven't come up with an answer.\pBut we can still battle together!$"
+
+Unova2_Route2_1_EventScript_Npc2_Defeat:
+	.string "All sorts of feelings are stirred up\nby battling.$"
+
+Unova2_Route2_1_EventScript_Npc2_Post:
+	.string "Lose...and then accept all of the sorrow\nand frustration that comes with the\lloss.\pThat's what it means to be a Trainer--\nwhat it means to live with Pokémon.$"
 
 Unova2_Route2_1_EventScript_Npc3::
-	bwscript 319, 3401
+	trainerbattle_single TRAINER_B2_JIMMY_401, Unova2_Route2_1_EventScript_Npc3_Intro, Unova2_Route2_1_EventScript_Npc3_Defeat
+	msgbox Unova2_Route2_1_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route2_1_EventScript_Npc3_Intro:
+	.string "A Trainer catches another Trainer's\neye. That is the start of a Pokémon\lbattle!$"
+
+Unova2_Route2_1_EventScript_Npc3_Defeat:
+	.string "What?!\nYou are too strong!$"
+
+Unova2_Route2_1_EventScript_Npc3_Post:
+	.string "And I've done nothing but train my\nPokémon ever since I lost to that\lTrainer from Nuvema Town two years ago!$"
 
 Unova2_Route2_1_EventScript_Npc4::
-	bwscript 319, 3408
+	trainerbattle_single TRAINER_B2_HENRIETTA_408, Unova2_Route2_1_EventScript_Npc4_Intro, Unova2_Route2_1_EventScript_Npc4_Defeat
+	msgbox Unova2_Route2_1_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route2_1_EventScript_Npc4_Intro:
+	.string "I always lose...\pBut I just want to see my Pokémon use\ntheir moves and do their best!$"
+
+Unova2_Route2_1_EventScript_Npc4_Defeat:
+	.string "Phew...\nYour Pokémon... That was amazing!$"
+
+Unova2_Route2_1_EventScript_Npc4_Post:
+	.string "I always lose...\pBut after battling so many times, I\nseem to have become a little stronger!$"
+
 Unova2_Route2_1_EventScript_Npc5::
-	bwscript 319, 3402
+	trainerbattle_single TRAINER_B2_MALI_402, Unova2_Route2_1_EventScript_Npc5_Intro, Unova2_Route2_1_EventScript_Npc5_Defeat
+	msgbox Unova2_Route2_1_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route2_1_EventScript_Npc5_Intro:
+	.string "Now dance gracefully!\nBring forth your beautiful moves!\lLet us perform, my lovely Pokémon!$"
+
+Unova2_Route2_1_EventScript_Npc5_Defeat:
+	.string "Even though they lost,\nmy Pokémon are still cute!$"
+
+Unova2_Route2_1_EventScript_Npc5_Post:
+	.string "I'll make my cute Pokémon even\nstronger by having battles with lots of\lTrainers!$"
 
 Unova2_Route2_1_EventScript_Npc7::
 	bwscript 319, 7
@@ -36,8 +76,18 @@ Unova2_Route2_1_EventScript_Npc9::
 	end
 
 Unova2_Route2_1_EventScript_Npc10::
-	bwscript 319, 3407
+	trainerbattle_single TRAINER_B2_MIKEY_407, Unova2_Route2_1_EventScript_Npc10_Intro, Unova2_Route2_1_EventScript_Npc10_Defeat
+	msgbox Unova2_Route2_1_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route2_1_EventScript_Npc10_Intro:
+	.string "Beedrill! Volbeat!\nGo, my beastly Bug-type Pokémon!$"
+
+Unova2_Route2_1_EventScript_Npc10_Defeat:
+	.string "Your Pokémon uses those kinds of\nmoves?!$"
+
+Unova2_Route2_1_EventScript_Npc10_Post:
+	.string "Different Trainers use\ndifferent kinds of Pokémon!\lThat's fun to see, isn't it?$"
 
 Unova2_Route2_1_EventScript_Npc12::
 	finditem ITEM_FULL_HEAL, 1

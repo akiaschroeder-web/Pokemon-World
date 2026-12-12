@@ -3,20 +3,66 @@ Unova2_Route12_MapScripts::
 	.byte 0
 
 Unova2_Route12_EventScript_Npc0::
-	bwscript 368, 3291
+	trainerbattle_double TRAINER_B2_CLEO_RIO_291, Unova2_Route12_EventScript_Npc0_Intro, Unova2_Route12_EventScript_Npc0_Defeat, Unova2_Route12_EventScript_Npc0_NotEnough
+	msgbox Unova2_Route12_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route12_EventScript_Npc0_Intro:
+	.string "Rio and I are of one mind!\pThat's why you're going to have to\nuse two Pokémon against us!$"
+
+Unova2_Route12_EventScript_Npc0_Defeat:
+	.string "Cleo: Wow, what a surprise!\nRio: Wow, what a surprise!$"
+
+Unova2_Route12_EventScript_Npc0_Post:
+	.string "I've got to get stronger so\nI can take care of Rio!$"
+
+Unova2_Route12_EventScript_Npc0_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route12_EventScript_Npc1::
-	bwscript 368, 5291
+	trainerbattle_double TRAINER_B2_CLEO_RIO_291, Unova2_Route12_EventScript_Npc1_Intro, Unova2_Route12_EventScript_Npc1_Defeat, Unova2_Route12_EventScript_Npc1_NotEnough
+	msgbox Unova2_Route12_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route12_EventScript_Npc1_Intro:
+	.string "Rio and I are of one mind!\pThat's why you're going to have to\nuse two Pokémon against us!$"
+
+Unova2_Route12_EventScript_Npc1_Defeat:
+	.string "Cleo: Wow, what a surprise!\nRio: Wow, what a surprise!$"
+
+Unova2_Route12_EventScript_Npc1_Post:
+	.string "I've got to get stronger so\nI can take care of Rio!$"
+
+Unova2_Route12_EventScript_Npc1_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route12_EventScript_Npc2::
-	bwscript 368, 3300
+	trainerbattle_single TRAINER_B2_JERIEL_300, Unova2_Route12_EventScript_Npc2_Intro, Unova2_Route12_EventScript_Npc2_Defeat
+	msgbox Unova2_Route12_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route12_EventScript_Npc2_Intro:
+	.string "Travel the uneven road to hone\nyourself! You've got to train your\lguts!$"
+
+Unova2_Route12_EventScript_Npc2_Defeat:
+	.string "You can't win just with guts!\nThat's the truth of it...$"
+
+Unova2_Route12_EventScript_Npc2_Post:
+	.string "You can't win just with guts, but that\ndoesn't mean you don't need them!\lIsn't that right, Heracross?$"
+
 Unova2_Route12_EventScript_Npc3::
-	bwscript 368, 3301
+	trainerbattle_single TRAINER_B2_AZRA_301, Unova2_Route12_EventScript_Npc3_Intro, Unova2_Route12_EventScript_Npc3_Defeat
+	msgbox Unova2_Route12_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route12_EventScript_Npc3_Intro:
+	.string "You gotta have stamina!\pBurn the flames of life,\nand never stop moving forward!$"
+
+Unova2_Route12_EventScript_Npc3_Defeat:
+	.string "I'm out of stamina!$"
+
+Unova2_Route12_EventScript_Npc3_Post:
+	.string "I was just joking about never stopping!\pYou need to take a break every once\nin a while to rest your mind and body!$"
 
 Unova2_Route12_EventScript_Npc4::
 	finditem ITEM_TIMER_BALL, 1

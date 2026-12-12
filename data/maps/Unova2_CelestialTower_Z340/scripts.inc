@@ -16,20 +16,74 @@ Unova2_CelestialTower_Z340_EventScript_Npc1::
 	end
 
 Unova2_CelestialTower_Z340_EventScript_Npc2::
-	bwscript 340, 3553
+	trainerbattle_single TRAINER_B2_MICKI_553, Unova2_CelestialTower_Z340_EventScript_Npc2_Intro, Unova2_CelestialTower_Z340_EventScript_Npc2_Defeat
+	msgbox Unova2_CelestialTower_Z340_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CelestialTower_Z340_EventScript_Npc2_Intro:
+	.string "Let's show the resting spirits\nthe dazzling splendor of life!$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc2_Defeat:
+	.string "Hm...?\nWas that a spirit just now?$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc2_Post:
+	.string "When I come to Celestial Tower,\nstrangely, I feel the urge to fight.\pDoes it broadcast some sort of signal\nthat makes me want to fight?$"
 
 Unova2_CelestialTower_Z340_EventScript_Npc3::
-	bwscript 340, 3555
+	trainerbattle_single TRAINER_B2_BRYCE_555, Unova2_CelestialTower_Z340_EventScript_Npc3_Intro, Unova2_CelestialTower_Z340_EventScript_Npc3_Defeat
+	msgbox Unova2_CelestialTower_Z340_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CelestialTower_Z340_EventScript_Npc3_Intro:
+	.string "I'm here to understand the end\nof the world, but I don't quite get it.\pIf I have a battle,\nwill I be enlightened...?$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc3_Defeat:
+	.string "The end...\nIs that it?$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc3_Post:
+	.string "People, Pokémon...\nEven if the world is gone,\lthat is not the end.$"
 
 Unova2_CelestialTower_Z340_EventScript_Npc4::
-	bwscript 340, 3550
+	trainerbattle_single TRAINER_B2_GEORGIA_550, Unova2_CelestialTower_Z340_EventScript_Npc4_Intro, Unova2_CelestialTower_Z340_EventScript_Npc4_Defeat
+	msgbox Unova2_CelestialTower_Z340_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_CelestialTower_Z340_EventScript_Npc4_Intro:
+	.string "Oh?\nYou want to have a battle with me?\pAll right!\nI have a strong Pokémon.$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc4_Defeat:
+	.string "That's right.\nThe Pokémon is no longer with me.$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc4_Post:
+	.string "...That's not true.\nAs long as I remember,\lit will be with me forever.$"
+
 Unova2_CelestialTower_Z340_EventScript_Npc5::
-	bwscript 340, 3673
+	trainerbattle_single TRAINER_B2_DIXIE_673, Unova2_CelestialTower_Z340_EventScript_Npc5_Intro, Unova2_CelestialTower_Z340_EventScript_Npc5_Defeat, Unova2_CelestialTower_Z340_EventScript_Npc5_Heal
+Unova2_CelestialTower_Z340_EventScript_Npc5_Heal:
+	msgbox Unova2_CelestialTower_Z340_EventScript_Npc5_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_CelestialTower_Z340_EventScript_Npc5_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CelestialTower_Z340_EventScript_Npc5_Intro:
+	.string "You need a Nurse's help?\pSure, if you can win against me,\nI'll make your Pokémon healthy!$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc5_Defeat:
+	.string "Come on!\nYour team is really healthy!$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc5_Post:
+	.string "Come on!\nYour team is really healthy!$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc5_HealOffer:
+	.string "OK! Then...\nTime to give your Pokémon some energy!$"
+
+Unova2_CelestialTower_Z340_EventScript_Npc5_Healed:
+	.string "Making Pokémon feel better--that's\nwhat I am here for!$"
 
 Unova2_CelestialTower_Z340_EventScript_Sign0::
 	bwscript 340, 0

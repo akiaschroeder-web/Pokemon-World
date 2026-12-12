@@ -8,16 +8,46 @@ Unova2_VirbankComplex_Z457_OnTransition:
 	end
 
 Unova2_VirbankComplex_Z457_EventScript_Npc0::
-	bwscript 457, 3745
+	trainerbattle_single TRAINER_B2_MASAHIRO_745, Unova2_VirbankComplex_Z457_EventScript_Npc0_Intro, Unova2_VirbankComplex_Z457_EventScript_Npc0_Defeat
+	msgbox Unova2_VirbankComplex_Z457_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VirbankComplex_Z457_EventScript_Npc0_Intro:
+	.string "All right! Time for a Pokémon battle!\nLet's begin!$"
+
+Unova2_VirbankComplex_Z457_EventScript_Npc0_Defeat:
+	.string "Whew!\nYou're way too strong!$"
+
+Unova2_VirbankComplex_Z457_EventScript_Npc0_Post:
+	.string "Time for some special Pokémon\ntraining in the dark tall grass!$"
 
 Unova2_VirbankComplex_Z457_EventScript_Npc1::
-	bwscript 457, 3738
+	trainerbattle_single TRAINER_B2_DAYA_738, Unova2_VirbankComplex_Z457_EventScript_Npc1_Intro, Unova2_VirbankComplex_Z457_EventScript_Npc1_Defeat
+	msgbox Unova2_VirbankComplex_Z457_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VirbankComplex_Z457_EventScript_Npc1_Intro:
+	.string "Sure, I'll be your opponent!\nRight alongside my trusty Woobat!$"
+
+Unova2_VirbankComplex_Z457_EventScript_Npc1_Defeat:
+	.string "Wow!\nHow powerful!$"
+
+Unova2_VirbankComplex_Z457_EventScript_Npc1_Post:
+	.string "This is one of my favorite places!$"
+
 Unova2_VirbankComplex_Z457_EventScript_Npc2::
-	bwscript 457, 3746
+	trainerbattle_single TRAINER_B2_WAYLON_746, Unova2_VirbankComplex_Z457_EventScript_Npc2_Intro, Unova2_VirbankComplex_Z457_EventScript_Npc2_Defeat
+	msgbox Unova2_VirbankComplex_Z457_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VirbankComplex_Z457_EventScript_Npc2_Intro:
+	.string "I'm gonna get a lot stronger\nso I can impress Roxie!$"
+
+Unova2_VirbankComplex_Z457_EventScript_Npc2_Defeat:
+	.string "Ah haha...\nIt can't be true...$"
+
+Unova2_VirbankComplex_Z457_EventScript_Npc2_Post:
+	.string "I want to get a lot stronger\nso I can impress Roxie!$"
 
 Unova2_VirbankComplex_Z457_EventScript_Npc3::
 	bwscript 457, 1

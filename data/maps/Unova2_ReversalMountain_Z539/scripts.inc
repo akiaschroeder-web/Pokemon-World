@@ -14,36 +14,145 @@ Unova2_ReversalMountain_Z539_OnFrameTable:
 	.2byte 0
 
 Unova2_ReversalMountain_Z539_EventScript_Npc0::
-	bwscript 539, 3524
+	trainerbattle_double TRAINER_B2_CHAN_524, Unova2_ReversalMountain_Z539_EventScript_Npc0_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc0_Defeat, Unova2_ReversalMountain_Z539_EventScript_Npc0_NotEnough
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc0_Intro:
+	.string "Heh heh! I wonder what would happen if\nI had all three Pokémon attack at once?$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc0_Defeat:
+	.string "I couldn't pick a target to focus on...\nOr, rather, you never let me pick one!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc0_Post:
+	.string "A flood of attacks from three\nPokémon...\pI know! “Jetstream“ attack!\nLet's call it that.$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc0_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc1::
-	bwscript 539, 3788
+	trainerbattle_single TRAINER_B2_KIYO_788, Unova2_ReversalMountain_Z539_EventScript_Npc1_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc1_Defeat
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc1_Intro:
+	.string "I'm the Treasure Hunter pretending to\nbe a Backpacker!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc1_Defeat:
+	.string "I missed my chance for that elusive\ntreasure called “victory“!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc1_Post:
+	.string "Have you heard of the Magma Stone?\pThey say it lies in a volcano somewhere\nand has something to do with Pokémon.\pYou put it somewhere...or remove it from\nsomewhere...and it'll summon\lsome Pokémon.\lNo one's that clear on the details.$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc2::
-	bwscript 539, 3523
+	trainerbattle_single TRAINER_B2_COREY_523, Unova2_ReversalMountain_Z539_EventScript_Npc2_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc2_Defeat
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc2_Intro:
+	.string "I will read your mind and predict your\nevery move!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc2_Defeat:
+	.string "Your moves...\nThey are entirely unpredictable!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc2_Post:
+	.string "I am a Trainer who fights as freely as\nthe clouds drift in the sky! Do not\lstiffen up on me!$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc3::
-	bwscript 539, 3522
+	trainerbattle_single TRAINER_B2_MARKUS_522, Unova2_ReversalMountain_Z539_EventScript_Npc3_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc3_Defeat
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc3_Intro:
+	.string "Whooo!\nMoun-TAAAIIIN!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc3_Defeat:
+	.string "Let the scales fall from your eyes!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc3_Post:
+	.string "Mountains are sacred places.\nI am here to purify my heart and mind.$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc4::
-	bwscript 539, 3516
+	trainerbattle_single TRAINER_B2_LEWIS_516, Unova2_ReversalMountain_Z539_EventScript_Npc4_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc4_Defeat, Unova2_ReversalMountain_Z539_EventScript_Npc4_Prize
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc4_Prize:
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc4_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_RAWST_BERRY
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc4_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc4_Intro:
+	.string "I can feel the energy that overflows\nfrom the earth!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc4_Defeat:
+	.string "I really felt the energy that\noverflowed from your Pokémon!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc4_Post:
+	.string "I really felt the energy that\noverflowed from your Pokémon!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc4_PrizeOffer:
+	.string "Take this!\nEarth's energyyyy!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc4_After:
+	.string "Geothermal heat and abundant\nminerals... Yes, volcanoes hold the\lplanet's energy!$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc5::
-	bwscript 539, 3787
+	trainerbattle_single TRAINER_B2_CORA_787, Unova2_ReversalMountain_Z539_EventScript_Npc5_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc5_Defeat
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc5_Intro:
+	.string "Let's train!\nWe'll get stronger with our Pokémon!\pThen we can challenge the Gyms in\nplaces like Opelucid City and Humilau\lCity!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc5_Defeat:
+	.string "Not yet! I still haven't shared my true\nstrength with you!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc5_Post:
+	.string "My Pokémon are like my really important\nbrothers and sisters.\pEver since I was born, they've been\nwith me, sharing my smiles and tears!$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc6::
-	bwscript 539, 3519
+	trainerbattle_single TRAINER_B2_RAY_519, Unova2_ReversalMountain_Z539_EventScript_Npc6_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc6_Defeat
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ReversalMountain_Z539_EventScript_Npc6_Intro:
+	.string "How is magma created?\nCan you answer that?!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc6_Defeat:
+	.string "That power! That pressure!\nThat is the answer!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc6_Post:
+	.string "So strong pressure deep underground\nliquefies stone and turns it into\lmagma...$"
+
 Unova2_ReversalMountain_Z539_EventScript_Npc7::
-	bwscript 539, 3672
+	trainerbattle_single TRAINER_B2_DEREK_672, Unova2_ReversalMountain_Z539_EventScript_Npc7_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc7_Defeat, Unova2_ReversalMountain_Z539_EventScript_Npc7_Heal
+Unova2_ReversalMountain_Z539_EventScript_Npc7_Heal:
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc7_HealOffer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc7_Healed, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc7_Intro:
+	.string "People with a strong life force look so\nvibrant and alive!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc7_Defeat:
+	.string "Your life force is positively blinding!\nUgh! What is this?!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc7_Post:
+	.string "Your life force is positively blinding!\nUgh! What is this?!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc7_HealOffer:
+	.string "All right, here I go!\nLife force to the max!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc7_Healed:
+	.string "You guys push your life force to the\nmax! Just keep on pushing boundaries!$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc8::
 	finditem ITEM_REVIVE, 1
@@ -70,12 +179,32 @@ Unova2_ReversalMountain_Z539_EventScript_Npc13::
 	end
 
 Unova2_ReversalMountain_Z539_EventScript_Npc14::
-	bwscript 539, 3514
+	trainerbattle_single TRAINER_B2_KUMIKO_514, Unova2_ReversalMountain_Z539_EventScript_Npc14_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc14_Defeat
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc14_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_ReversalMountain_Z539_EventScript_Npc14_Intro:
+	.string "Hold on. You there...\nAre you looking for the Magma Stone?$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc14_Defeat:
+	.string "How about I tell you everything I know\nabout the Magma Stone?$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc14_Post:
+	.string "Well, there's this Magma Stone in\nStark Mountain, yeah?\pYou move that, yeah? Then if you put\nit back where it belongs, they say the\llegendary Pokémon Heatran will appear.$"
+
 Unova2_ReversalMountain_Z539_EventScript_Npc15::
-	bwscript 539, 3521
+	trainerbattle_single TRAINER_B2_JARED_521, Unova2_ReversalMountain_Z539_EventScript_Npc15_Intro, Unova2_ReversalMountain_Z539_EventScript_Npc15_Defeat
+	msgbox Unova2_ReversalMountain_Z539_EventScript_Npc15_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z539_EventScript_Npc15_Intro:
+	.string "I'll knock you down with mountain\npower!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc15_Defeat:
+	.string "Your power is off the charts!$"
+
+Unova2_ReversalMountain_Z539_EventScript_Npc15_Post:
+	.string "As great as a mountain... That's right!\nI'll become a mountain man!\pOh, wait, I suppose I already am!$"
 
 Unova2_ReversalMountain_Z539_EventScript_Npc16::
 	bwscript 539, 7

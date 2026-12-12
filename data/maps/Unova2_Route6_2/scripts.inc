@@ -3,12 +3,32 @@ Unova2_Route6_2_MapScripts::
 	.byte 0
 
 Unova2_Route6_2_EventScript_Npc0::
-	bwscript 331, 3752
+	trainerbattle_single TRAINER_B2_APRIL_752, Unova2_Route6_2_EventScript_Npc0_Intro, Unova2_Route6_2_EventScript_Npc0_Defeat
+	msgbox Unova2_Route6_2_EventScript_Npc0_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route6_2_EventScript_Npc0_Intro:
+	.string "Going through trials is the best for\ngrowing stronger!$"
+
+Unova2_Route6_2_EventScript_Npc0_Defeat:
+	.string "You were the perfect trial!\nI mean, come on, you're so strong!$"
+
+Unova2_Route6_2_EventScript_Npc0_Post:
+	.string "We raise our Pokémon by having\nthem battle!\pThat's why I'll be asking you for a\nPokémon battle every time you come\lhere!$"
+
 Unova2_Route6_2_EventScript_Npc1::
-	bwscript 331, 3267
+	trainerbattle_single TRAINER_B2_NICOLE_267, Unova2_Route6_2_EventScript_Npc1_Intro, Unova2_Route6_2_EventScript_Npc1_Defeat
+	msgbox Unova2_Route6_2_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route6_2_EventScript_Npc1_Intro:
+	.string "Pouring rain... ?\nFighting Pokémon... ?$"
+
+Unova2_Route6_2_EventScript_Npc1_Defeat:
+	.string "Ah, hear the sad melody\nof a total defeat...$"
+
+Unova2_Route6_2_EventScript_Npc1_Post:
+	.string "Rain, rain! I love rain! ?\nIf I'm crying, I can hide my tears with\lmy parasol!$"
 
 Unova2_Route6_2_EventScript_Npc15::
 	finditem ITEM_HEART_SCALE, 1

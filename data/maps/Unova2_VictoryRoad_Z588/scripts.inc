@@ -21,12 +21,32 @@ Unova2_VictoryRoad_Z588_EventScript_Npc1::
 	end
 
 Unova2_VictoryRoad_Z588_EventScript_Npc2::
-	bwscript 588, 3598
+	trainerbattle_single TRAINER_B2_BECKETT_598, Unova2_VictoryRoad_Z588_EventScript_Npc2_Intro, Unova2_VictoryRoad_Z588_EventScript_Npc2_Defeat
+	msgbox Unova2_VictoryRoad_Z588_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VictoryRoad_Z588_EventScript_Npc2_Intro:
+	.string "It's not enough for me just to be\ntogether with Pokémon!\pI want to win!$"
+
+Unova2_VictoryRoad_Z588_EventScript_Npc2_Defeat:
+	.string "Ugh! How... How...\nHow could you defeat me this utterly?!$"
+
+Unova2_VictoryRoad_Z588_EventScript_Npc2_Post:
+	.string "It's not enough for me just to be\ntogether with Pokémon! I want to win!\pBut I do know that some people feel at\nease just by being with their Pokémon...$"
+
 Unova2_VictoryRoad_Z588_EventScript_Npc3::
-	bwscript 588, 3599
+	trainerbattle_single TRAINER_B2_SHELLY_599, Unova2_VictoryRoad_Z588_EventScript_Npc3_Intro, Unova2_VictoryRoad_Z588_EventScript_Npc3_Defeat
+	msgbox Unova2_VictoryRoad_Z588_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z588_EventScript_Npc3_Intro:
+	.string "Our unity won't be bested by anyone!$"
+
+Unova2_VictoryRoad_Z588_EventScript_Npc3_Defeat:
+	.string "We couldn't win...\nBut that's all right.$"
+
+Unova2_VictoryRoad_Z588_EventScript_Npc3_Post:
+	.string "My Pokémon was once stolen by\nTeam Plasma.\pI'm just so grateful that we can be\ntogether like this now.$"
 
 Unova2_VictoryRoad_Z588_EventScript_Npc4::
 	finditem ITEM_FULL_RESTORE, 1
@@ -37,8 +57,18 @@ Unova2_VictoryRoad_Z588_EventScript_Npc5::
 	end
 
 Unova2_VictoryRoad_Z588_EventScript_Npc6::
-	bwscript 588, 3611
+	trainerbattle_single TRAINER_B2_CHANDRA_611, Unova2_VictoryRoad_Z588_EventScript_Npc6_Intro, Unova2_VictoryRoad_Z588_EventScript_Npc6_Defeat
+	msgbox Unova2_VictoryRoad_Z588_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z588_EventScript_Npc6_Intro:
+	.string "I want to show how much I love Pokémon\nby winning!$"
+
+Unova2_VictoryRoad_Z588_EventScript_Npc6_Defeat:
+	.string "I can't show my love for Pokémon if I go\nand lose!$"
+
+Unova2_VictoryRoad_Z588_EventScript_Npc6_Post:
+	.string "I-I can't express my gratitude toward\nmy Pokémon except by winning.\pWhat should I do?$"
 
 Unova2_VictoryRoad_Z588_EventScript_Sign0::
 	bwscript 588, 0

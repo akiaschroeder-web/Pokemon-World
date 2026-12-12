@@ -3,8 +3,30 @@ Unova2_ReversalMountain_Z532_MapScripts::
 	.byte 0
 
 Unova2_ReversalMountain_Z532_EventScript_Npc0::
-	bwscript 532, 3515
+	trainerbattle_single TRAINER_B2_LEWIS_515, Unova2_ReversalMountain_Z532_EventScript_Npc0_Intro, Unova2_ReversalMountain_Z532_EventScript_Npc0_Defeat, Unova2_ReversalMountain_Z532_EventScript_Npc0_Prize
+	msgbox Unova2_ReversalMountain_Z532_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_ReversalMountain_Z532_EventScript_Npc0_Prize:
+	msgbox Unova2_ReversalMountain_Z532_EventScript_Npc0_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_PERSIM_BERRY
+	msgbox Unova2_ReversalMountain_Z532_EventScript_Npc0_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Npc0_Intro:
+	.string "I can feel the energy that overflows\nfrom the earth!$"
+
+Unova2_ReversalMountain_Z532_EventScript_Npc0_Defeat:
+	.string "I felt the energy that overflowed\nfrom your Pokémon!$"
+
+Unova2_ReversalMountain_Z532_EventScript_Npc0_Post:
+	.string "I felt the energy that overflowed\nfrom your Pokémon!$"
+
+Unova2_ReversalMountain_Z532_EventScript_Npc0_PrizeOffer:
+	.string "Take this!\nEarth's energyyyy!$"
+
+Unova2_ReversalMountain_Z532_EventScript_Npc0_After:
+	.string "Geothermal heat and abundant\nminerals... Yes, volcanoes hold the\lplanet's energy!$"
 
 Unova2_ReversalMountain_Z532_EventScript_Npc1::
 	finditem ITEM_TOXIC_ORB, 1

@@ -12,16 +12,46 @@ Unova2_CasteliaCity_Z29_EventScript_Npc0::
 	end
 
 Unova2_CasteliaCity_Z29_EventScript_Npc1::
-	bwscript 29, 3734
+	trainerbattle_single TRAINER_B2_CLARENCE_734, Unova2_CasteliaCity_Z29_EventScript_Npc1_Intro, Unova2_CasteliaCity_Z29_EventScript_Npc1_Defeat
+	msgbox Unova2_CasteliaCity_Z29_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaCity_Z29_EventScript_Npc1_Intro:
+	.string "What do you think? This Pokémon Gym...\nHow should I say? Isn't it full of...\loutrageous and mysterious charms?$"
+
+Unova2_CasteliaCity_Z29_EventScript_Npc1_Defeat:
+	.string "You've got quite a bit of charm\nyourself, don't you?$"
+
+Unova2_CasteliaCity_Z29_EventScript_Npc1_Post:
+	.string "Look carefully at the direction in which\nthe string extends from the cocoon.\pFind the end of the string, and\nproceed in that direction!$"
 
 Unova2_CasteliaCity_Z29_EventScript_Npc2::
-	bwscript 29, 3736
+	trainerbattle_single TRAINER_B2_GARY_736, Unova2_CasteliaCity_Z29_EventScript_Npc2_Intro, Unova2_CasteliaCity_Z29_EventScript_Npc2_Defeat
+	msgbox Unova2_CasteliaCity_Z29_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_CasteliaCity_Z29_EventScript_Npc2_Intro:
+	.string "You thought you could get\nthrough here? Think again!\pOr so you thought!\nI'm just blocking your way!$"
+
+Unova2_CasteliaCity_Z29_EventScript_Npc2_Defeat:
+	.string "My, my...\nAren't you a bit too strong?$"
+
+Unova2_CasteliaCity_Z29_EventScript_Npc2_Post:
+	.string "Keep this a secret between you and me...\pDepending on which side you enter\nthe cocoon, you will come out somewhere\ldifferent on the other end.$"
+
 Unova2_CasteliaCity_Z29_EventScript_Npc3::
-	bwscript 29, 3737
+	trainerbattle_single TRAINER_B2_ANDERS_737, Unova2_CasteliaCity_Z29_EventScript_Npc3_Intro, Unova2_CasteliaCity_Z29_EventScript_Npc3_Defeat
+	msgbox Unova2_CasteliaCity_Z29_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_CasteliaCity_Z29_EventScript_Npc3_Intro:
+	.string "You're just one step away from\nbeing able to challenge Burgh!\pBut, before that, I have to\ntry to stop you!$"
+
+Unova2_CasteliaCity_Z29_EventScript_Npc3_Defeat:
+	.string "Your battling style is almost\nas artistic as Burgh!$"
+
+Unova2_CasteliaCity_Z29_EventScript_Npc3_Post:
+	.string "Burgh remodeled this Gym in order to\nbetter understand the feelings\lPokémon that wrap themselves in\lcocoons have.\p...Unfortunately, we can never seem to\nfind our way around as a result.$"
 
 Unova2_CasteliaCity_Z29_EventScript_Npc4::
 	bwscript 29, 8

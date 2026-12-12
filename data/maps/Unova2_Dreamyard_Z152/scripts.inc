@@ -46,16 +46,46 @@ Unova2_Dreamyard_Z152_EventScript_Npc7::
 	end
 
 Unova2_Dreamyard_Z152_EventScript_Npc8::
-	bwscript 152, 3739
+	trainerbattle_single TRAINER_B2_WILLIAM_739, Unova2_Dreamyard_Z152_EventScript_Npc8_Intro, Unova2_Dreamyard_Z152_EventScript_Npc8_Defeat
+	msgbox Unova2_Dreamyard_Z152_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Dreamyard_Z152_EventScript_Npc8_Intro:
+	.string "Real battle is the best way to learn!$"
+
+Unova2_Dreamyard_Z152_EventScript_Npc8_Defeat:
+	.string "I'll learn from losing, as well!$"
+
+Unova2_Dreamyard_Z152_EventScript_Npc8_Post:
+	.string "If you're working toward a goal, then\nanything can be a chance to learn!\p...That's what Cheren said before he\nbecame the Gym Leader.$"
 
 Unova2_Dreamyard_Z152_EventScript_Npc9::
-	bwscript 152, 3740
+	trainerbattle_single TRAINER_B2_RITA_740, Unova2_Dreamyard_Z152_EventScript_Npc9_Intro, Unova2_Dreamyard_Z152_EventScript_Npc9_Defeat
+	msgbox Unova2_Dreamyard_Z152_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Dreamyard_Z152_EventScript_Npc9_Intro:
+	.string "I'm going to review everything I\nlearned in the Trainers' School!$"
+
+Unova2_Dreamyard_Z152_EventScript_Npc9_Defeat:
+	.string "I'll have to work on that move some\nmore...$"
+
+Unova2_Dreamyard_Z152_EventScript_Npc9_Post:
+	.string "What kind of person is that Cheren guy\nat Aspertia City's Trainers' School?$"
+
 Unova2_Dreamyard_Z152_EventScript_Npc10::
-	bwscript 152, 3593
+	trainerbattle_single TRAINER_B2_KEITA_593, Unova2_Dreamyard_Z152_EventScript_Npc10_Intro, Unova2_Dreamyard_Z152_EventScript_Npc10_Defeat
+	msgbox Unova2_Dreamyard_Z152_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Dreamyard_Z152_EventScript_Npc10_Intro:
+	.string "My goal is to outperform Gym Leaders!$"
+
+Unova2_Dreamyard_Z152_EventScript_Npc10_Defeat:
+	.string "My Pokémon fought well, didn't they?$"
+
+Unova2_Dreamyard_Z152_EventScript_Npc10_Post:
+	.string "When those triplets at Striaton\nRestaurant go back to being Gym\lLeaders, I'll be the first in line to\lchallenge 'em!$"
 
 Unova2_Dreamyard_Z152_EventScript_Npc11::
 	bwscript 152, 10

@@ -11,12 +11,32 @@ Unova2_SeasideCave_Z516_EventScript_Npc1::
 	end
 
 Unova2_SeasideCave_Z516_EventScript_Npc2::
-	bwscript 516, 3472
+	trainerbattle_single TRAINER_B2_MAKI_472, Unova2_SeasideCave_Z516_EventScript_Npc2_Intro, Unova2_SeasideCave_Z516_EventScript_Npc2_Defeat
+	msgbox Unova2_SeasideCave_Z516_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_SeasideCave_Z516_EventScript_Npc2_Intro:
+	.string "My training will never betray me. After\ntraining this much, I am certain to win!$"
+
+Unova2_SeasideCave_Z516_EventScript_Npc2_Defeat:
+	.string "...How can that be?\nEven after I trained so much!$"
+
+Unova2_SeasideCave_Z516_EventScript_Npc2_Post:
+	.string "Defeat leads to enlightenment.\nI realize now my own deficiency...\pBut I will not make excuses! I will use\nthis knowledge as fuel for tomorrow!$"
+
 Unova2_SeasideCave_Z516_EventScript_Npc3::
-	bwscript 516, 3471
+	trainerbattle_single TRAINER_B2_RICH_471, Unova2_SeasideCave_Z516_EventScript_Npc3_Intro, Unova2_SeasideCave_Z516_EventScript_Npc3_Defeat
+	msgbox Unova2_SeasideCave_Z516_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc3_Intro:
+	.string "I, Black Belt Rich, will never turn my\nback and run!$"
+
+Unova2_SeasideCave_Z516_EventScript_Npc3_Defeat:
+	.string "...Ugh!\nSometimes you must retreat to win!$"
+
+Unova2_SeasideCave_Z516_EventScript_Npc3_Post:
+	.string "I will reexamine my own weaknesses.\pAt times I may hate myself for doing so,\nbut I cannot run from myself!$"
 
 Unova2_SeasideCave_Z516_EventScript_Npc4::
 	bwscript 516, 10000

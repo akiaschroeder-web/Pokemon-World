@@ -19,24 +19,74 @@ Unova2_Route15_EventScript_Npc3::
 	end
 
 Unova2_Route15_EventScript_Npc4::
-	bwscript 378, 3652
+	trainerbattle_single TRAINER_B2_ELLIOT_652, Unova2_Route15_EventScript_Npc4_Intro, Unova2_Route15_EventScript_Npc4_Defeat
+	msgbox Unova2_Route15_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route15_EventScript_Npc4_Intro:
+	.string "I will unveil my Pokémon to you!\nThey are the best in the world!$"
+
+Unova2_Route15_EventScript_Npc4_Defeat:
+	.string "Your Pokémon are also cute,\nbut my Pokémon are charming!$"
+
+Unova2_Route15_EventScript_Npc4_Post:
+	.string "Listen. My love for my Pokémon\nis the best in the world.\lNobody can beat it.$"
 
 Unova2_Route15_EventScript_Npc5::
-	bwscript 378, 3654
+	trainerbattle_single TRAINER_B2_MARIE_654, Unova2_Route15_EventScript_Npc5_Intro, Unova2_Route15_EventScript_Npc5_Defeat
+	msgbox Unova2_Route15_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route15_EventScript_Npc5_Intro:
+	.string "Huh? Your Pokémon...\nThey escaped from Poké Transfer?!$"
+
+Unova2_Route15_EventScript_Npc5_Defeat:
+	.string "Sooorry!\nI took you for someone else!$"
+
+Unova2_Route15_EventScript_Npc5_Post:
+	.string "The Poké Transfer is an amazing device\nthat allows you to transport Pokémon.$"
 
 Unova2_Route15_EventScript_Npc6::
-	bwscript 378, 3653
+	trainerbattle_single TRAINER_B2_LYDIA_653, Unova2_Route15_EventScript_Npc6_Intro, Unova2_Route15_EventScript_Npc6_Defeat
+	msgbox Unova2_Route15_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route15_EventScript_Npc6_Intro:
+	.string "I'm planning on transferring a Pokémon\nusing Poké Transfer.\lBut before I do...$"
+
+Unova2_Route15_EventScript_Npc6_Defeat:
+	.string "Phew... I should have just transferred\nmy Pokémon after all, huh?$"
+
+Unova2_Route15_EventScript_Npc6_Post:
+	.string "To meet your Pokémon beyond the\nconstraints of time and distance...\pThe desire to meet like that has sure\nled to some amazing inventions, huh?$"
 
 Unova2_Route15_EventScript_Npc7::
-	bwscript 378, 3655
+	trainerbattle_single TRAINER_B2_TALON_655, Unova2_Route15_EventScript_Npc7_Intro, Unova2_Route15_EventScript_Npc7_Defeat
+	msgbox Unova2_Route15_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route15_EventScript_Npc7_Intro:
+	.string "When you embark on a journey, you\ndiscover many joys...\lWhat will I discover fighting you?$"
+
+Unova2_Route15_EventScript_Npc7_Defeat:
+	.string "The joy of victory and sorrow of\ndefeat-- both gone in an instant...$"
+
+Unova2_Route15_EventScript_Npc7_Post:
+	.string "I learned this lesson when I got to the\nend of my journey.\pJoy can be fleeting.\nBut true happiness never ends...\lJust as your Pokémon will never leave.$"
+
 Unova2_Route15_EventScript_Npc8::
-	bwscript 378, 3656
+	trainerbattle_single TRAINER_B2_CORIN_656, Unova2_Route15_EventScript_Npc8_Intro, Unova2_Route15_EventScript_Npc8_Defeat
+	msgbox Unova2_Route15_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route15_EventScript_Npc8_Intro:
+	.string "I've got lots of items in my backpack!\nI'll use them well to secure victory!$"
+
+Unova2_Route15_EventScript_Npc8_Defeat:
+	.string "When you have too many moves and items,\nyou can actually end up a bit\loverwhelmed...$"
+
+Unova2_Route15_EventScript_Npc8_Post:
+	.string "If you're overwhelmed, throw 'em away!\nYou don't want to be weighed down when\lyou're traveling.\lAll you really need is your Pokémon.$"
 
 Unova2_Route15_EventScript_Sign0::
 	bwscript 378, 1

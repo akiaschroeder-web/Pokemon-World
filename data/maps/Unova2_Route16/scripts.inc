@@ -11,32 +11,108 @@ Unova2_Route16_EventScript_Npc1::
 	end
 
 Unova2_Route16_EventScript_Npc2::
-	bwscript 383, 3257
+	trainerbattle_double TRAINER_B2_STU_ART_257, Unova2_Route16_EventScript_Npc2_Intro, Unova2_Route16_EventScript_Npc2_Defeat, Unova2_Route16_EventScript_Npc2_NotEnough
+	msgbox Unova2_Route16_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route16_EventScript_Npc2_Intro:
+	.string "OK!\nTomorrow will be a home run!$"
+
+Unova2_Route16_EventScript_Npc2_Defeat:
+	.string "Stu: We lost! Time to walk off...\pArt: Farewell! You won...$"
+
+Unova2_Route16_EventScript_Npc2_Post:
+	.string "Your Pokémon certainly have\nwhat it takes!$"
+
+Unova2_Route16_EventScript_Npc2_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route16_EventScript_Npc3::
-	bwscript 383, 5257
+	trainerbattle_double TRAINER_B2_STU_ART_257, Unova2_Route16_EventScript_Npc3_Intro, Unova2_Route16_EventScript_Npc3_Defeat, Unova2_Route16_EventScript_Npc3_NotEnough
+	msgbox Unova2_Route16_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route16_EventScript_Npc3_Intro:
+	.string "OK!\nTomorrow will be a home run!$"
+
+Unova2_Route16_EventScript_Npc3_Defeat:
+	.string "Stu: We lost! Time to walk off...\pArt: Farewell! You won...$"
+
+Unova2_Route16_EventScript_Npc3_Post:
+	.string "Your Pokémon certainly have\nwhat it takes!$"
+
+Unova2_Route16_EventScript_Npc3_NotEnough:
+	.string "You need two Pokémon to battle us!$"
 
 Unova2_Route16_EventScript_Npc4::
-	bwscript 383, 3261
+	trainerbattle_single TRAINER_B2_KRISSA_261, Unova2_Route16_EventScript_Npc4_Intro, Unova2_Route16_EventScript_Npc4_Defeat
+	msgbox Unova2_Route16_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route16_EventScript_Npc4_Intro:
+	.string "Ting-a-ling-ling. ?\nFull-speed attack, coming your way!$"
+
+Unova2_Route16_EventScript_Npc4_Defeat:
+	.string "Ting-a-ling-ling. ?\nTing.? Ting-a-ling-ling. ?$"
+
+Unova2_Route16_EventScript_Npc4_Post:
+	.string "When people are running by, you\ncan't help but stop and look at them.$"
 
 Unova2_Route16_EventScript_Npc5::
-	bwscript 383, 3260
+	trainerbattle_single TRAINER_B2_HECTOR_260, Unova2_Route16_EventScript_Npc5_Intro, Unova2_Route16_EventScript_Npc5_Defeat
+	msgbox Unova2_Route16_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route16_EventScript_Npc5_Intro:
+	.string "When I'm riding my Bicycle, don't\nyou think I look stronger?$"
+
+Unova2_Route16_EventScript_Npc5_Defeat:
+	.string "The cool breeze in my face stopped!\nSo did my Bicycle!$"
+
+Unova2_Route16_EventScript_Npc5_Post:
+	.string "Cycling is a sport, too!\nFollow the rules and ride safely!$"
 
 Unova2_Route16_EventScript_Npc6::
-	bwscript 383, 3259
+	trainerbattle_single TRAINER_B2_BLOSSOM_259, Unova2_Route16_EventScript_Npc6_Intro, Unova2_Route16_EventScript_Npc6_Defeat
+	msgbox Unova2_Route16_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route16_EventScript_Npc6_Intro:
+	.string "City Pokémon or\nPokémon that live in the forest...\lWhich do you prefer?$"
+
+Unova2_Route16_EventScript_Npc6_Defeat:
+	.string "I love both kinds of Pokémon,\nbut I don't like losing!$"
+
+Unova2_Route16_EventScript_Npc6_Post:
+	.string "The best place for humans to live isn't\nnecessarily the best place for Pokémon.\pOf course, the best place for me to\nlive is in my bed!$"
 
 Unova2_Route16_EventScript_Npc7::
-	bwscript 383, 3258
+	trainerbattle_single TRAINER_B2_IVAN_258, Unova2_Route16_EventScript_Npc7_Intro, Unova2_Route16_EventScript_Npc7_Defeat
+	msgbox Unova2_Route16_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route16_EventScript_Npc7_Intro:
+	.string "A spot of greenery growing right next\nto a big city!\pTruly an oasis! I feel so refreshed...\nAnd now I'd like to battle!$"
+
+Unova2_Route16_EventScript_Npc7_Defeat:
+	.string "Oh... It no longer feels like an\noasis if I lose!$"
+
+Unova2_Route16_EventScript_Npc7_Post:
+	.string "I think the big boulders in this oasis\ncan be moved using the Strength hidden\lmove!$"
+
 Unova2_Route16_EventScript_Npc8::
-	bwscript 383, 3262
+	trainerbattle_single TRAINER_B2_HANK_262, Unova2_Route16_EventScript_Npc8_Intro, Unova2_Route16_EventScript_Npc8_Defeat
+	msgbox Unova2_Route16_EventScript_Npc8_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route16_EventScript_Npc8_Intro:
+	.string "This is called the battle train!\nAll aboard!$"
+
+Unova2_Route16_EventScript_Npc8_Defeat:
+	.string "You're the nonstop express line! I'm\nthe local line that stops at every\lstation...$"
+
+Unova2_Route16_EventScript_Npc8_Post:
+	.string "Did you try out the Battle Subway?\nIt's in Nimbasa City.\pThere are a lot of unique Trainers\nyou can battle. It's very exciting!$"
 
 Unova2_Route16_EventScript_Npc9::
 	finditem ITEM_TM66, 1

@@ -3,24 +3,77 @@ Unova2_Route14_2_MapScripts::
 	.byte 0
 
 Unova2_Route14_2_EventScript_Npc1::
-	bwscript 374, 3283
+	trainerbattle_single TRAINER_B2_SID_283, Unova2_Route14_2_EventScript_Npc1_Intro, Unova2_Route14_2_EventScript_Npc1_Defeat
+	msgbox Unova2_Route14_2_EventScript_Npc1_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route14_2_EventScript_Npc1_Intro:
+	.string "Check out my lively Pokémon, which\nI've gathered from all around the\lUnova region!$"
+
+Unova2_Route14_2_EventScript_Npc1_Defeat:
+	.string "Mmm hmm! Looks like you are\neven more lively and fresh!$"
+
+Unova2_Route14_2_EventScript_Npc1_Post:
+	.string "As long as you've got momentum, you\ndon't need experience or knowledge!$"
 
 Unova2_Route14_2_EventScript_Npc2::
-	bwscript 374, 3281
+	trainerbattle_single TRAINER_B2_JAY_281, Unova2_Route14_2_EventScript_Npc2_Intro, Unova2_Route14_2_EventScript_Npc2_Defeat
+	msgbox Unova2_Route14_2_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route14_2_EventScript_Npc2_Intro:
+	.string "Hoo!\nHa!$"
+
+Unova2_Route14_2_EventScript_Npc2_Defeat:
+	.string "Gah!$"
+
+Unova2_Route14_2_EventScript_Npc2_Post:
+	.string "...I lost! I'm sorry,\nmy precious Pokémon!$"
 
 Unova2_Route14_2_EventScript_Npc5::
-	bwscript 374, 3279
+	trainerbattle_single TRAINER_B2_KIPP_279, Unova2_Route14_2_EventScript_Npc5_Intro, Unova2_Route14_2_EventScript_Npc5_Defeat
+	msgbox Unova2_Route14_2_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route14_2_EventScript_Npc5_Intro:
+	.string "Let me test what fighting style\nis more effective!$"
+
+Unova2_Route14_2_EventScript_Npc5_Defeat:
+	.string "What are you, some kind\nof Rotation Battle genius?$"
+
+Unova2_Route14_2_EventScript_Npc5_Post:
+	.string "You should try having Rotation Battles\nwith your friends, too.$"
 
 Unova2_Route14_2_EventScript_Npc6::
-	bwscript 374, 3280
+	trainerbattle_double TRAINER_B2_JUNKO_280, Unova2_Route14_2_EventScript_Npc6_Intro, Unova2_Route14_2_EventScript_Npc6_Defeat, Unova2_Route14_2_EventScript_Npc6_NotEnough
+	msgbox Unova2_Route14_2_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route14_2_EventScript_Npc6_Intro:
+	.string "Let me test what fighting style\nis more effective!$"
+
+Unova2_Route14_2_EventScript_Npc6_Defeat:
+	.string "By any chance, are you a\nTriple Battle genius?!$"
+
+Unova2_Route14_2_EventScript_Npc6_Post:
+	.string "If you'd like, please have\nTriple Battles with your friends.$"
+
+Unova2_Route14_2_EventScript_Npc6_NotEnough:
+	.string "You need two Pokémon to battle us!$"
+
 Unova2_Route14_2_EventScript_Npc7::
-	bwscript 374, 3285
+	trainerbattle_single TRAINER_B2_REECE_285, Unova2_Route14_2_EventScript_Npc7_Intro, Unova2_Route14_2_EventScript_Npc7_Defeat
+	msgbox Unova2_Route14_2_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route14_2_EventScript_Npc7_Intro:
+	.string "Onward, my friends!\nMy Bug-type Pokémon swarm!$"
+
+Unova2_Route14_2_EventScript_Npc7_Defeat:
+	.string "Pretty cool, huh?\nMy Bug-type Pokémon are the best!$"
+
+Unova2_Route14_2_EventScript_Npc7_Post:
+	.string "It's not like I'm collecting them, but\nwhen I'm with lots of Bug-type\lPokémon, my lust for adventure is\lfulfilled!$"
 
 Unova2_Route14_2_EventScript_Npc10::
 	finditem ITEM_MAX_POTION, 1

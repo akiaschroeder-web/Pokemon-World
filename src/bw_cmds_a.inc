@@ -26,11 +26,17 @@
 struct BwTrainerMsg { u16 tid, type; const u8 *text; };
 struct BwTrainerEyeInfo { u8 btype, heal; u16 prize; };
 extern const struct BwTrainerMsg gBwTrainerMsgs[];
+extern const struct BwTrainerMsg gB2TrainerMsgs[];
 extern const u32 gBwTrainerMsgCount;
+extern const u32 gB2TrainerMsgCount;
 extern const struct BwTrainerEyeInfo gBwTrainerEyeInfo[];
+extern const struct BwTrainerEyeInfo gB2TrainerEyeInfo[];
 extern const u32 gBwTrainerEyeInfoCount;
-extern const u16 gBwSecondTrainerNpcs[][2];   // (zone, NPC id): script 5000 + trainer
+extern const u32 gB2TrainerEyeInfoCount;
+extern const u16 gBwSecondTrainerNpcs[][2];
+extern const u16 gB2SecondTrainerNpcs[][2];   // (zone, NPC id): script 5000 + trainer
 extern const u32 gBwSecondTrainerNpcCount;
+extern const u32 gB2SecondTrainerNpcCount;
 
 u8 BwNpc_MoveCode(struct ObjectEvent *obj);              // src/bw_npc.c
 void BwNpc_SetMoveCode(struct ObjectEvent *obj, u8 code);
@@ -44,7 +50,7 @@ void BwNpc_Reveal(struct ObjectEvent *obj);                  // a hidden NPC (51
 static const struct BwTrainerEyeInfo *BwTrainerInfo(u16 tid)
 {
     static const struct BwTrainerEyeInfo sNone = {0};
-    return tid < gBwTrainerEyeInfoCount ? &gBwTrainerEyeInfo[tid] : &sNone;
+    return tid < BW_G(TrainerEyeInfoCount) ? &BW_G(TrainerEyeInfo)[tid] : &sNone;
 }
 
 // TrainerGetFieldAction (0x021aecc1): 1 heals you, 2 gives an item, else 0
@@ -60,9 +66,9 @@ static const u8 *BwTrainerMsg(u16 tid, u16 type)
 {
     static const u8 sEmpty[] = _("");
     u32 i;
-    for (i = 0; i < gBwTrainerMsgCount; i++)
-        if (gBwTrainerMsgs[i].tid == tid && gBwTrainerMsgs[i].type == type)
-            return gBwTrainerMsgs[i].text;
+    for (i = 0; i < BW_G(TrainerMsgCount); i++)
+        if (BW_G(TrainerMsgs)[i].tid == tid && BW_G(TrainerMsgs)[i].type == type)
+            return BW_G(TrainerMsgs)[i].text;
     return sEmpty;
 }
 
@@ -100,9 +106,9 @@ static u16 BwTrainerOfScriptPtr(const u8 *script)
     if (!script || script[0] != SCR_OP_TRAINERBATTLE)
         return 0;
     opp = ((const TrainerBattleParameter *)(script + TRAINERBATTLE_OPCODE_OFFSET))->params.opponentA;
-    if (opp <= UNOVA_TRAINERS_START || opp >= UNOVA_TRAINERS_START + UNOVA_TRAINERS_COUNT)
+    if (opp <= BW_TR_START || opp >= BW_TR_START + BW_TR_COUNT)
         return 0;
-    return opp - UNOVA_TRAINERS_START;
+    return opp - BW_TR_START;
 }
 
 static u16 BwTrainerOfObject(u8 objId)
@@ -116,8 +122,8 @@ static u16 BwTrainerScriptOfObject(u8 objId, u16 tid, u16 zone)
 {
     u16 actor = BwActorOfLocalId(gObjectEvents[objId].localId);
     u32 i;
-    for (i = 0; i < gBwSecondTrainerNpcCount; i++)
-        if (gBwSecondTrainerNpcs[i][0] == zone && gBwSecondTrainerNpcs[i][1] == actor)
+    for (i = 0; i < BW_G(SecondTrainerNpcCount); i++)
+        if (BW_G(SecondTrainerNpcs)[i][0] == zone && BW_G(SecondTrainerNpcs)[i][1] == actor)
             return 5000 + tid;
     for (i = 0; i < ARRAY_COUNT(sBwSecondNpcsSet); i++)
         if (sBwSecondNpcsSet[i][0] == zone + 1 && sBwSecondNpcsSet[i][1] == actor)
@@ -366,7 +372,7 @@ static bool32 BwFindEye(u8 skip, struct BwEye *e, u16 zone)
         if (obj->trainerType != TRAINER_TYPE_NORMAL && obj->trainerType != TRAINER_TYPE_SEE_ALL_DIRECTIONS)
             continue;
         tid = BwTrainerOfObject(i);
-        if (!tid || FlagGet(GetTrainerFlagId(UNOVA_TRAINERS_START + tid)))
+        if (!tid || FlagGet(GetTrainerFlagId(BW_TR_START + tid)))
             continue;
         dist = TrainerSee_ApproachDistance(obj);
         if (!dist)
@@ -444,8 +450,12 @@ s32 BwScript_TrainerEye(void)
 // leaves the buffer empty, 0x0201ed64)
 extern const u8 *const gBwWordFile0[], *const gBwWordFile43[], *const gBwWordFile160[],
     *const gBwWordFile191[], *const gBwWordFile231[];
+extern const u8 *const gB2WordFile0[], *const gB2WordFile43[], *const gB2WordFile160[],
+    *const gB2WordFile191[], *const gB2WordFile231[];
 extern const u32 gBwWordFile0Count, gBwWordFile43Count, gBwWordFile160Count, gBwWordFile191Count,
     gBwWordFile231Count;
+extern const u32 gB2WordFile0Count, gB2WordFile43Count, gB2WordFile160Count, gB2WordFile191Count,
+    gB2WordFile231Count;
 
 static void BwWordSet(u8 buf, const u8 *const *file, u32 count, u32 line)
 {
@@ -458,7 +468,9 @@ static void BwWordSet(u8 buf, const u8 *const *file, u32 count, u32 line)
 // --- ActorGetUserParam: an NPC's entity params (data/unova_trainer_eye.s)
 struct BwNpcUserParams { u16 zone, uid, param[3]; };
 extern const struct BwNpcUserParams gBwNpcUserParams[];
+extern const struct BwNpcUserParams gB2NpcUserParams[];
 extern const u32 gBwNpcUserParamCount;
+extern const u32 gB2NpcUserParamCount;
 
 // --- FieldSetTeleportZone / FieldSetNextZone(Here): Black's game data +0x15C (+112: the teleport
 // point, 1..17) and +0x168 (a location: zone, dir, x, y, z), here for this session only
@@ -728,27 +740,27 @@ static const u8 sBwWeatherIds[] =
                 CopyEasyChatWord(Buffer(b), gBwEasyChatWords[w & 0x7FF]);
             break;
         }
-        case 0x5E: { u8 b = Read8(); BwWordSet(b, gBwWordFile231, gBwWordFile231Count, BwFlex(Read16())); break; }   // WordSetCountry (0x0201f048: file 231)
+        case 0x5E: { u8 b = Read8(); BwWordSet(b, BW_G(WordFile231), BW_G(WordFile231Count), BwFlex(Read16())); break; }   // WordSetCountry (0x0201f048: file 231)
         case 0x5F: // WordSetHobbyName (0x0201f198): file 43, lines 0-8; else empty
         {
             u8 b = Read8();
             u8 v = BwFlex(Read16());
-            BwWordSet(b, gBwWordFile43, v <= 8 ? gBwWordFile43Count : 0, v);
+            BwWordSet(b, BW_G(WordFile43), v <= 8 ? BW_G(WordFile43Count) : 0, v);
             break;
         }
         case 0x60: // WordSetPassPowerName (0x0201f184): file 160; 48 and up: line 0
         {
             u8 b = Read8();
             u16 v = BwFlex(Read16());
-            BwWordSet(b, gBwWordFile160, gBwWordFile160Count, (s16)v < 48 ? v : 0);
+            BwWordSet(b, BW_G(WordFile160), BW_G(WordFile160Count), (s16)v < 48 ? v : 0);
             break;
         }
-        case 0x61: { u8 b = Read8(); BwWordSet(b, gBwWordFile191, gBwWordFile191Count, (u8)BwFlex(Read16())); break; }   // WordSetTrainerClassName (0x0201f0f8: file 191)
+        case 0x61: { u8 b = Read8(); BwWordSet(b, BW_G(WordFile191), BW_G(WordFile191Count), (u8)BwFlex(Read16())); break; }   // WordSetTrainerClassName (0x0201f0f8: file 191)
         case 0x63: // WordSetSurveyAnswer (0x0201f1b0): file 0, lines 0-145; else empty
         {
             u8 b = Read8();
             u8 v = BwFlex(Read16());
-            BwWordSet(b, gBwWordFile0, v <= 145 ? gBwWordFile0Count : 0, v);
+            BwWordSet(b, BW_G(WordFile0), v <= 145 ? BW_G(WordFile0Count) : 0, v);
             break;
         }
 
@@ -769,9 +781,9 @@ static const u8 sBwWeatherIds[] =
             if (n > 2 || !ActorObject(actor))
                 break;
             BwVarSet(dest, 0);
-            for (i = 0; i < gBwNpcUserParamCount; i++)
-                if (gBwNpcUserParams[i].zone == sVm.zone && gBwNpcUserParams[i].uid == actor)
-                    BwVarSet(dest, gBwNpcUserParams[i].param[n]);
+            for (i = 0; i < BW_G(NpcUserParamCount); i++)
+                if (BW_G(NpcUserParams)[i].zone == sVm.zone && BW_G(NpcUserParams)[i].uid == actor)
+                    BwVarSet(dest, BW_G(NpcUserParams)[i].param[n]);
             break;
         }
         case 0x7E: // ActorPlayTeleportSeq(actor) (Black 0x021b2219): SE 1654 (0x676) and the actor rises

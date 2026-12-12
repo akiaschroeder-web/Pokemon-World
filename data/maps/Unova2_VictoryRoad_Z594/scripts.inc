@@ -11,28 +11,88 @@ Unova2_VictoryRoad_Z594_EventScript_Npc1::
 	end
 
 Unova2_VictoryRoad_Z594_EventScript_Npc2::
-	bwscript 594, 3614
+	trainerbattle_single TRAINER_B2_CLAUDE_614, Unova2_VictoryRoad_Z594_EventScript_Npc2_Intro, Unova2_VictoryRoad_Z594_EventScript_Npc2_Defeat
+	msgbox Unova2_VictoryRoad_Z594_EventScript_Npc2_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc2_Intro:
+	.string "You bothered to come all the way here?\pGood! I will reward your hard work by\nbattling with all of my strength!$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc2_Defeat:
+	.string "A battle with a good Trainer fills my\nheart with warmth.$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc2_Post:
+	.string "The fact that you made it out here...\pThat's it! It must have been thanks to\na Pokémon carrying you with a hidden\lmove!$"
 
 Unova2_VictoryRoad_Z594_EventScript_Npc3::
-	bwscript 594, 3615
+	trainerbattle_single TRAINER_B2_CECILE_615, Unova2_VictoryRoad_Z594_EventScript_Npc3_Intro, Unova2_VictoryRoad_Z594_EventScript_Npc3_Defeat
+	msgbox Unova2_VictoryRoad_Z594_EventScript_Npc3_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc3_Intro:
+	.string "Hey, since you worked so hard to get\nhere, how about I be your opponent?$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc3_Defeat:
+	.string "Thanks a bunch.\nIt was a lot of fun!$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc3_Post:
+	.string "My Pokémon lets me ride on its back as\nit uses Surf or Waterfall.\lI really feel its love at those times!$"
 
 Unova2_VictoryRoad_Z594_EventScript_Npc4::
-	bwscript 594, 3596
+	trainerbattle_single TRAINER_B2_JAMIE_596, Unova2_VictoryRoad_Z594_EventScript_Npc4_Intro, Unova2_VictoryRoad_Z594_EventScript_Npc4_Defeat
+	msgbox Unova2_VictoryRoad_Z594_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc4_Intro:
+	.string "You... Who's brought you this far?$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc4_Defeat:
+	.string "It's your reliable Pokémon who brought\nyou this far, isn't it?$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc4_Post:
+	.string "You know what I think? All people know\nwhat they can do alone, but...\pThere are a lot of things you can only\ndo with Pokémon, too!$"
 
 Unova2_VictoryRoad_Z594_EventScript_Npc5::
-	bwscript 594, 3597
+	trainerbattle_single TRAINER_B2_AL_597, Unova2_VictoryRoad_Z594_EventScript_Npc5_Intro, Unova2_VictoryRoad_Z594_EventScript_Npc5_Defeat
+	msgbox Unova2_VictoryRoad_Z594_EventScript_Npc5_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc5_Intro:
+	.string "You are no ordinary opponent...\pThat is what my Ghost-type Pokémon is\nwhispering to me.$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc5_Defeat:
+	.string "My premonition was spot on!\nI knew you were no ordinary opponent!$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc5_Post:
+	.string "Could it be that you and your Pokémon\nare the ones emitting that strong\laura?!$"
 
 Unova2_VictoryRoad_Z594_EventScript_Npc6::
-	bwscript 594, 3595
+	trainerbattle_single TRAINER_B2_ALIA_595, Unova2_VictoryRoad_Z594_EventScript_Npc6_Intro, Unova2_VictoryRoad_Z594_EventScript_Npc6_Defeat
+	msgbox Unova2_VictoryRoad_Z594_EventScript_Npc6_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_VictoryRoad_Z594_EventScript_Npc6_Intro:
+	.string "I'll use my psychic powers to release\nmy Pokémon from its Poké Ball!$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc6_Defeat:
+	.string "Well, that didn't go the way I wanted it\nto!$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc6_Post:
+	.string "I hear that Caitlin of the Elite Four is\nan amazing Psychic.\lI'd sure love to face her head-on...$"
+
 Unova2_VictoryRoad_Z594_EventScript_Npc7::
-	bwscript 594, 3594
+	trainerbattle_single TRAINER_B2_BILLY_594, Unova2_VictoryRoad_Z594_EventScript_Npc7_Intro, Unova2_VictoryRoad_Z594_EventScript_Npc7_Defeat
+	msgbox Unova2_VictoryRoad_Z594_EventScript_Npc7_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc7_Intro:
+	.string "Why don't you prove to me how much you\nand your Pokémon are capable of!$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc7_Defeat:
+	.string "You are capable of far more than we are!\nThat has certainly been proven!$"
+
+Unova2_VictoryRoad_Z594_EventScript_Npc7_Post:
+	.string "There actually wasn't any need to\nprove how strong we are.\pI already know how capable my Pokémon\nand I are!$"
 
 Unova2_VictoryRoad_Z594_EventScript_Npc8::
 	finditem ITEM_TM116, 1

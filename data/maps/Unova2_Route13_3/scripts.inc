@@ -3,12 +3,32 @@ Unova2_Route13_3_MapScripts::
 	.byte 0
 
 Unova2_Route13_3_EventScript_Npc9::
-	bwscript 370, 3289
+	trainerbattle_single TRAINER_B2_VINCE_289, Unova2_Route13_3_EventScript_Npc9_Intro, Unova2_Route13_3_EventScript_Npc9_Defeat
+	msgbox Unova2_Route13_3_EventScript_Npc9_Post, MSGBOX_AUTOCLOSE
 	end
 
+Unova2_Route13_3_EventScript_Npc9_Intro:
+	.string "Hey! What kinds of great Pokémon\nhave you caught?$"
+
+Unova2_Route13_3_EventScript_Npc9_Defeat:
+	.string "Ho ho!\nThese are some impressive Pokémon!$"
+
+Unova2_Route13_3_EventScript_Npc9_Post:
+	.string "My own Pokémon are the best ones\nfor me! I won't compare them with\lanyone else's!$"
+
 Unova2_Route13_3_EventScript_Npc10::
-	bwscript 370, 3134
+	trainerbattle_single TRAINER_B2_MIGUEL_134, Unova2_Route13_3_EventScript_Npc10_Intro, Unova2_Route13_3_EventScript_Npc10_Defeat
+	msgbox Unova2_Route13_3_EventScript_Npc10_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_3_EventScript_Npc10_Intro:
+	.string "Behold my impressive physique.\nIt's fitting of an Ace Trainer!$"
+
+Unova2_Route13_3_EventScript_Npc10_Defeat:
+	.string "My Pokémon couldn't do my\nimpressive physique justice!$"
+
+Unova2_Route13_3_EventScript_Npc10_Post:
+	.string "You can do all sorts of crazy stuff as\nlong as you've got energy!$"
 
 Unova2_Route13_3_EventScript_Npc20::
 	finditem ITEM_TM29, 1
@@ -19,8 +39,18 @@ Unova2_Route13_3_EventScript_Npc23::
 	end
 
 Unova2_Route13_3_EventScript_Npc24::
-	bwscript 370, 3731
+	trainerbattle_single TRAINER_B2_ALIZE_731, Unova2_Route13_3_EventScript_Npc24_Intro, Unova2_Route13_3_EventScript_Npc24_Defeat
+	msgbox Unova2_Route13_3_EventScript_Npc24_Post, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_3_EventScript_Npc24_Intro:
+	.string "Ai! Ai! Ai!\nHi-yaaah!$"
+
+Unova2_Route13_3_EventScript_Npc24_Defeat:
+	.string "Aww...\nIt was my turn next...$"
+
+Unova2_Route13_3_EventScript_Npc24_Post:
+	.string "If you like sparring with Pokémon,\nyou've got to see Drayden in Opelucid\lCity! He's my idol!$"
 
 Unova2_Route13_3_EventScript_Sign0::
 	bwscript 370, 2

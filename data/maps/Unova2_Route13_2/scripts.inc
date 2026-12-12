@@ -3,8 +3,30 @@ Unova2_Route13_2_MapScripts::
 	.byte 0
 
 Unova2_Route13_2_EventScript_Npc8::
-	bwscript 370, 3294
+	trainerbattle_single TRAINER_B2_DARYL_294, Unova2_Route13_2_EventScript_Npc8_Intro, Unova2_Route13_2_EventScript_Npc8_Defeat, Unova2_Route13_2_EventScript_Npc8_Prize
+	msgbox Unova2_Route13_2_EventScript_Npc8_After, MSGBOX_AUTOCLOSE
 	end
+
+Unova2_Route13_2_EventScript_Npc8_Prize:
+	msgbox Unova2_Route13_2_EventScript_Npc8_PrizeOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY
+	msgbox Unova2_Route13_2_EventScript_Npc8_After, MSGBOX_AUTOCLOSE
+	end
+
+Unova2_Route13_2_EventScript_Npc8_Intro:
+	.string "Forming a team of three Pokémon that\ncan work well together is key in a\lRotation Battle! Let's begin!$"
+
+Unova2_Route13_2_EventScript_Npc8_Defeat:
+	.string "Oh no! The way I positioned my\nPokémon was terrible!$"
+
+Unova2_Route13_2_EventScript_Npc8_Post:
+	.string "Oh no! The way I positioned my\nPokémon was terrible!$"
+
+Unova2_Route13_2_EventScript_Npc8_PrizeOffer:
+	.string "In honor of your great teamwork,\nplease accept this Berry!$"
+
+Unova2_Route13_2_EventScript_Npc8_After:
+	.string "You really need to be able to\npredict your opponent's moves\lin a Rotation Battle! It's a true\ltest of a Trainer's skill!$"
 
 Unova2_Route13_2_EventScript_Sign19::
 	bwscript 370, 0
