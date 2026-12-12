@@ -6950,7 +6950,7 @@ gB2Text_22_8:
 gB2Text_22_9:
 	.string "How many houses could a warehouse\nwear if a warehouse could wear houses?$"
 gB2Text_22_10:
-	.string "I heard there's a café in {STR_VAR_1}\nwhere Pokémon can eat!\pMaybe I should go try it and see how it\ncompares to Café Warehouse!$"
+	.string "I heard there's a café in Join Avenue\nwhere Pokémon can eat!\pMaybe I should go try it and see how it\ncompares to Café Warehouse!$"
 gB2Text_22_11:
 	.string "Nacrene City\nA Pearl of a Place$"
 gB2Text_22_12:
@@ -10793,7 +10793,7 @@ gB2Text_72_44:
 gB2Text_72_45:
 	.string "I want to go to Anville Town.\nWhere is Gear Station?$"
 gB2Text_72_46:
-	.string "When I pass by people, I eagerly\nawait the opening of a new store\lin {STR_VAR_1}!$"
+	.string "When I pass by people, I eagerly\nawait the opening of a new store\lin Join Avenue!$"
 gB2Text_72_47:
 	.string "You have to have three Pokémon for\nTriple Battles and Rotation Battles!\pWhat should I do? I still only have\ntwo partners right now!$"
 gB2Text_72_48:
@@ -13301,7 +13301,7 @@ gB2Text_126_38:
 gB2Text_126_39:
 	.string "My Pokémon's favorite\nBerry is the Leppa Berry!\pIt restores PP!\nIsn't it a useful Berry?$"
 gB2Text_126_40:
-	.string "Do you know the big street\ncalled {STR_VAR_1}?\pThere are a lot of unique shops there!\nIt's so cool!$"
+	.string "Do you know the big street\ncalled Join Avenue?\pThere are a lot of unique shops there!\nIt's so cool!$"
 gB2Text_126_41:
 	.string "Mistralton City\nStrewn with Windblown Leaves$"
 gB2Text_126_42:
@@ -18268,9 +18268,9 @@ gB2Text_203_24:
 gB2Text_203_25:
 	.string "Sir!\pIt's almost time for\nyour next appointment...\p$"
 gB2Text_203_26:
-	.string "{STR_VAR_1}\n{STR_VAR_2}'s office\p$"
+	.string "Join Avenue\n{STR_VAR_2}'s office\p$"
 gB2Text_203_27:
-	.string "{STR_VAR_1}\pAn avenue that grows as you deepen\nexchanges with other people.\p$"
+	.string "Join Avenue\pAn avenue that grows as you deepen\nexchanges with other people.\p$"
 gB2Text_203_28:
 	.string "                                           $"
 gB2Text_203_29:
@@ -18282,45 +18282,45 @@ gB2Text_203_31:
 gB2Text_203_32:
 	.string "{STR_VAR_3}\nRank {STR_VAR_3}$"
 gB2Text_203_33:
-	.string "{STR_VAR_3}'s {STR_VAR_1}\nRank {STR_VAR_2}$"
+	.string "{STR_VAR_3}'s Join Avenue\nRank {STR_VAR_2}$"
 gB2Text_203_34:
 	.string "People recommended: {STR_VAR_1}\nPeople invited: {STR_VAR_2}\pPopularity of the avenue:\n“{STR_VAR_3}“\p$"
 gB2Text_203_35:
 	.string "Assistant {STR_VAR_3}: {STR_VAR_1} Met\non\l{STR_VAR_3}/{STR_VAR_3}/20{STR_VAR_2}$"
 gB2Text_203_36:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_37:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_38:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_39:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_40:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_41:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_42:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_43:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_44:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_45:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_46:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_47:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_48:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_49:
-	.string "Congratulations!\p{STR_VAR_1}'s popularity has reached\nthe four corners of the Unova region!\p$"
+	.string "Congratulations!\pJoin Avenue's popularity has reached\nthe four corners of the Unova region!\p$"
 gB2Text_203_50:
-	.string "Congratulations!\p{STR_VAR_1}'s awesomeness has\nreached the four corners of the world!\p$"
+	.string "Congratulations!\pJoin Avenue's awesomeness has\nreached the four corners of the world!\p$"
 gB2Text_203_51:
-	.string "Congratulations!\p{STR_VAR_1}'s awesomeness has\nreached the four corners of the world!\p$"
+	.string "Congratulations!\pJoin Avenue's awesomeness has\nreached the four corners of the world!\p$"
 gB2Text_203_52:
-	.string "Congratulations!\p{STR_VAR_1}'s awesomeness has\nreached the four corners of the world!\p$"
+	.string "Congratulations!\pJoin Avenue's awesomeness has\nreached the four corners of the world!\p$"
 gB2Text_203_53:
 	.string "Warning!\pThe words you are about to enter\nmay be sent to other players.\pPlease consider them carefully\nbefore you register them.\p$"
 gB2Text_203_54:
@@ -18389,7 +18389,7 @@ gB2TextCount_203:
 gB2Text_204_0:
 	.string "{STR_VAR_1}!\nDo you have any questions?$"
 gB2Text_204_1:
-	.string "This is the brand-new avenue in the\nUnova region, {STR_VAR_2}!\pIt is still under major development\nto create an avenue that's perfect for\lmeeting people, making discoveries,\land having fun. Good times!\p$"
+	.string "This is the brand-new avenue in the\nUnova region, Join Avenue!\pIt is still under major development\nto create an avenue that's perfect for\lmeeting people, making discoveries,\land having fun. Good times!\p$"
 gB2Text_204_2:
 	.string "{STR_VAR_1}, you've been signed up\nby the owner to manage the avenue.\pYour goal is simple:\ncreate a dazzling, delightful avenue!\pDesign an avenue that will fill all\nvisitors with joy and the desire to\lvisit often.\pYou'll have assistants, so please let\nus know how we can help you.\p$"
 gB2Text_204_3:
@@ -18401,7 +18401,7 @@ gB2Text_204_5:
 gB2Text_204_6:
 	.string "“Recommend“ a shop to a visitor.\pIf the visitor is happy with the shop,\nthe popularity of the shop and\lthis avenue will go up.\pAs their popularity goes up, shops and\nthis avenue reach higher ranks.\pThe higher the shop rank goes up,\nthe more items and services it'll have.\pWhen the current avenue rank goes up,\nitem prices will become slightly\lmore reasonable.\pTry to recommend shops that your\nvisitors will be delighted with so the\lpopularity of the shops goes up!\p$"
 gB2Text_204_7:
-	.string "{STR_VAR_1}, this is your office.\pYour assistants and I will support you\nin developing {STR_VAR_2}.\pAs the avenue grows bigger and bigger,\nthere will be more and more visitors.\pYou may enjoy hearing what they have\nto say, so please drop by from time to\ltime.\p$"
+	.string "{STR_VAR_1}, this is your office.\pYour assistants and I will support you\nin developing Join Avenue.\pAs the avenue grows bigger and bigger,\nthere will be more and more visitors.\pYou may enjoy hearing what they have\nto say, so please drop by from time to\ltime.\p$"
 gB2Text_204_8:
 	.string "At Markets, you'll be able to purchase\nvarious items useful for your\ladventure.\pSometimes they carry items not\navailable at Poké Marts, or so I've\lheard.\p$"
 gB2Text_204_9:
@@ -18419,9 +18419,9 @@ gB2Text_204_14:
 gB2Text_204_15:
 	.string "Beauty Salons keep Pokémon tidy.\pHaircuts and cosmetics make Pokémon\nhappy, and they grow friendlier faster.\p$"
 gB2Text_204_16:
-	.string "There are seven different kinds of\nshops that can be built in {STR_VAR_1}.\pWhen someone is invited to build a shop,\nthe type of shop they open is based\lon that person's hopes and dreams.\pWhen you recommend shops to visitors,\nthe shops get more popular and their\lrank improves.\pTalk to assistant 2 for advice on what\nkinds of shops will grow the fastest.\p$"
+	.string "There are seven different kinds of\nshops that can be built in Join Avenue.\pWhen someone is invited to build a shop,\nthe type of shop they open is based\lon that person's hopes and dreams.\pWhen you recommend shops to visitors,\nthe shops get more popular and their\lrank improves.\pTalk to assistant 2 for advice on what\nkinds of shops will grow the fastest.\p$"
 gB2Text_204_17:
-	.string "There are eight different kinds of\nshops you can build in {STR_VAR_1}.\pWhen someone is invited to build a shop,\nthe type of shop they open is based\lon that person's hopes and dreams.\pWhen you recommend shops to visitors,\nthe shops get more popular and their\lrank improves.\pTalk to assistant 2 for advice on what\nkinds of shops will grow the fastest.\p$"
+	.string "There are eight different kinds of\nshops you can build in Join Avenue.\pWhen someone is invited to build a shop,\nthe type of shop they open is based\lon that person's hopes and dreams.\pWhen you recommend shops to visitors,\nthe shops get more popular and their\lrank improves.\pTalk to assistant 2 for advice on what\nkinds of shops will grow the fastest.\p$"
 gB2Text_204_18:
 	.string "Is there anything you'd like to know\nabout shops?$"
 gB2Text_204_19:
@@ -18491,7 +18491,7 @@ gB2Text_204_50:
 gB2Text_204_51:
 	.string "Today, I want to say how grateful I am.\pThank you for doing so much to\ndevelop this avenue!\pYou're a truly deserving “{STR_VAR_2}“!\nI'd say you've made the avenue your\lown!\pBecause of that, you have earned\nthe privilege of renaming the avenue.\pPlease consider a new name for Join\nAvenue that describes its character.\p$"
 gB2Text_204_52:
-	.string "Wonderful!\p{STR_VAR_2},\n{STR_VAR_3} belongs to you now!\lI'll leave everything to you.\pContinue developing the avenue\nso visitors will be even more delighted.\p$"
+	.string "Wonderful!\p{STR_VAR_2},\nJoin Avenue belongs to you now!\lI'll leave everything to you.\pContinue developing the avenue\nso visitors will be even more delighted.\p$"
 gB2Text_204_53:
 	.string "Today, I have a present for you.\pNow you can change the avenue's\nneon arch as you wish.\pIt will give a fresh look to the avenue.\nWon't it delight our visitors even\lmore?!\p$"
 gB2Text_204_54:
@@ -35376,17 +35376,17 @@ gB2Text_609_37:
 gB2Text_609_38:
 	.string "{STR_VAR_1}: {STR_VAR_3}\pI'm surprised to find a new avenue!\p$"
 gB2Text_609_39:
-	.string "I came to {STR_VAR_1} because I got\ncurious about the avenue.\p$"
+	.string "I came to Join Avenue because I got\ncurious about the avenue.\p$"
 gB2Text_609_40:
-	.string "I got curious about {STR_VAR_1}\nand came from\l{STR_VAR_3}\lin {STR_VAR_2}.\p$"
+	.string "I got curious about Join Avenue\nand came from\l{STR_VAR_3}\lin {STR_VAR_2}.\p$"
 gB2Text_609_41:
-	.string "I got curious about {STR_VAR_1}\nand came from\l{STR_VAR_2}.\p$"
+	.string "I got curious about Join Avenue\nand came from\l{STR_VAR_2}.\p$"
 gB2Text_609_42:
-	.string "I came to {STR_VAR_1} because I got\ncurious about the avenue.\p$"
+	.string "I came to Join Avenue because I got\ncurious about the avenue.\p$"
 gB2Text_609_43:
-	.string "I got curious about {STR_VAR_1}\nand came from\l{STR_VAR_3}\lin {STR_VAR_2}.\p$"
+	.string "I got curious about Join Avenue\nand came from\l{STR_VAR_3}\lin {STR_VAR_2}.\p$"
 gB2Text_609_44:
-	.string "I got curious about {STR_VAR_1}\nand came from\l{STR_VAR_2}.\p$"
+	.string "I got curious about Join Avenue\nand came from\l{STR_VAR_2}.\p$"
 gB2Text_609_45:
 	.string "{STR_VAR_1}: Thank you!\n{STR_VAR_2}\p$"
 gB2Text_609_46:
@@ -35452,9 +35452,9 @@ gB2Text_609_75:
 gB2Text_609_76:
 	.string "{STR_VAR_1}: {STR_VAR_2}\nI'm off!\p$"
 gB2Text_609_77:
-	.string "There's a big promotion at\n{STR_VAR_1} right now.\pIt lasts this many more days:\n{STR_VAR_2}. Don't miss it!\p$"
+	.string "There's a big promotion at\nJoin Avenue right now.\pIt lasts this many more days:\n{STR_VAR_2}. Don't miss it!\p$"
 gB2Text_609_78:
-	.string "There's a big promotion at\n{STR_VAR_1} right now.\pIt lasts this many more days:\n{STR_VAR_2}. Don't miss it!\p$"
+	.string "There's a big promotion at\nJoin Avenue right now.\pIt lasts this many more days:\n{STR_VAR_2}. Don't miss it!\p$"
 gB2Text_609_79:
 	.string "{STR_VAR_2}'s current rank\nis {STR_VAR_3}.\pIf the popularity goes up by\n{STR_VAR_1}, it will reach the next rank,\land I'll say {STR_VAR_3}\p{STR_VAR_3},\nthanks for your help in advance!\p$"
 gB2Text_609_80:
@@ -35576,9 +35576,9 @@ gB2Text_609_137:
 gB2Text_609_138:
 	.string "The current rank is {STR_VAR_1}. Its\nname is {STR_VAR_3}.\pYou need {STR_VAR_2} more points\nto reach the next rank.\p$"
 gB2Text_609_139:
-	.string "Oh, I have a great idea!\nIf you open a nice {STR_VAR_1}\lin {STR_VAR_2},\lit'll be a popular shop\lthat a lot of customers rush into!\p$"
+	.string "Oh, I have a great idea!\nIf you open a nice {STR_VAR_1}\lin Join Avenue,\lit'll be a popular shop\lthat a lot of customers rush into!\p$"
 gB2Text_609_140:
-	.string "Oh, this would be great!\pIf you open a nice {STR_VAR_1}\nin {STR_VAR_2},\lit'll be a popular shop\lthat a lot of customers rush into!\p$"
+	.string "Oh, this would be great!\pIf you open a nice {STR_VAR_1}\nin Join Avenue,\lit'll be a popular shop\lthat a lot of customers rush into!\p$"
 gB2Text_609_141:
 	.string "I can see a lot of great futures.\pWhich one of these will you choose?$"
 gB2Text_609_142:
@@ -35592,7 +35592,7 @@ gB2Text_609_145:
 gB2Text_609_146:
 	.string "Which ranking do you want to see?$"
 gB2Text_609_147:
-	.string "There's a big promotion at {STR_VAR_3}\nright now. It lasts this many more days:\l{STR_VAR_3}. Don't miss it!\p$"
+	.string "There's a big promotion at Join Avenue\nright now. It lasts this many more days:\l{STR_VAR_3}. Don't miss it!\p$"
 gB2Text_609_148:
 	.string "Currently, the rank is {STR_VAR_1}. It's\n{STR_VAR_3}.\p$"
 gB2Text_609_149:
@@ -35610,9 +35610,9 @@ gB2Text_609_154:
 gB2Text_609_155:
 	.string "The current rank is {STR_VAR_1}. Its\nname is {STR_VAR_3}.\pYou need {STR_VAR_2} more points\nto reach the next rank.\p$"
 gB2Text_609_156:
-	.string "Oh, I have a great idea!\nIf you open a nice {STR_VAR_1}\lin {STR_VAR_2},\lcustomers will come here\lto visit the shop.\p$"
+	.string "Oh, I have a great idea!\nIf you open a nice {STR_VAR_1}\lin Join Avenue,\lcustomers will come here\lto visit the shop.\p$"
 gB2Text_609_157:
-	.string "Oh, this would be great!\nIf you open a nice {STR_VAR_1}\lin {STR_VAR_2},\lcustomers will come here\lto visit the shop.\p$"
+	.string "Oh, this would be great!\nIf you open a nice {STR_VAR_1}\lin Join Avenue,\lcustomers will come here\lto visit the shop.\p$"
 gB2Text_609_158:
 	.string "I can see a lot of great futures.\pWhich of these shops do you want\nto open?$"
 gB2Text_609_159:
@@ -35626,7 +35626,7 @@ gB2Text_609_162:
 gB2Text_609_163:
 	.string "Which ranking do you want to see?$"
 gB2Text_609_164:
-	.string "There's a big promotion at {STR_VAR_3}\nright now. It lasts this many more days:\l{STR_VAR_3}. Don't miss it.\p$"
+	.string "There's a big promotion at Join Avenue\nright now. It lasts this many more days:\l{STR_VAR_3}. Don't miss it.\p$"
 gB2Text_609_165:
 	.string "Currently, the rank is {STR_VAR_1}. It's\n{STR_VAR_3}.\p$"
 gB2Text_609_166:
@@ -35838,11 +35838,11 @@ gB2Text_609_268:
 gB2Text_609_269:
 	.string "{STR_VAR_2}'s popularity went up by\n{STR_VAR_3} points!\p$"
 gB2Text_609_270:
-	.string "{STR_VAR_1}'s popularity went up by\n{STR_VAR_3} points!\p$"
+	.string "Join Avenue's popularity went up by\n{STR_VAR_3} points!\p$"
 gB2Text_609_271:
 	.string "...!!$"
 gB2Text_609_272:
-	.string "{STR_VAR_1} reached\nRank {STR_VAR_3}!$"
+	.string "Join Avenue reached\nRank {STR_VAR_3}!$"
 gB2Text_609_273:
 	.string "    $"
 gB2Text_609_274:
@@ -38742,7 +38742,7 @@ gB2Text_609_1720:
 gB2Text_609_1721:
 	.string "Cancel$"
 gB2Text_609_1722:
-	.string "I love {STR_VAR_1}!\pI love people in this avenue, too!\pThat's why I'm checking\neveryone's history.\pWhose history do you want to know?$"
+	.string "I love Join Avenue!\pI love people in this avenue, too!\pThat's why I'm checking\neveryone's history.\pWhose history do you want to know?$"
 gB2Text_609_1723:
 	.string "Then, I'll tell\nas much of {STR_VAR_1}'s history\las I know.\p$"
 gB2Text_609_1724:
@@ -38796,7 +38796,7 @@ gB2Text_609_1747:
 gB2Text_609_1748:
 	.string "I don't know what kind of shops\nthey are...\p$"
 gB2Text_609_1749:
-	.string "I love {STR_VAR_1}!\pI love people in this avenue, too!\pI'll keep watching this avenue forever.\pPlease speak to me again!$"
+	.string "I love Join Avenue!\pI love people in this avenue, too!\pI'll keep watching this avenue forever.\pPlease speak to me again!$"
 gB2Text_609_1750:
 	.string "I'll tell you the rest of\n{STR_VAR_1}'s history.\p$"
 gB2Text_609_1751:
@@ -39386,25 +39386,25 @@ gB2Text_609_2042:
 gB2Text_609_2043:
 	.string "????$"
 gB2Text_609_2044:
-	.string "Cheren: I heard about {STR_VAR_2}\nand decided to visit.\p$"
+	.string "Cheren: I heard about Join Avenue\nand decided to visit.\p$"
 gB2Text_609_2045:
-	.string "Roxie: Yo! This is\n{STR_VAR_2}, right?\p$"
+	.string "Roxie: Yo! This is\nJoin Avenue, right?\p$"
 gB2Text_609_2046:
-	.string "Burgh: Huh...\nWhat is this place?\pHmm. I see. This is\n{STR_VAR_2}.\p$"
+	.string "Burgh: Huh...\nWhat is this place?\pHmm. I see. This is\nJoin Avenue.\p$"
 gB2Text_609_2047:
-	.string "Elesa: Here!\nThis {STR_VAR_2} sure is\ldazzling!\p$"
+	.string "Elesa: Here!\nThis Join Avenue sure is\ldazzling!\p$"
 gB2Text_609_2048:
-	.string "Clay: I went outta my way to check\nthis place out!\p{STR_VAR_2} is gettin'\npretty famous!\p$"
+	.string "Clay: I went outta my way to check\nthis place out!\pJoin Avenue is gettin'\npretty famous!\p$"
 gB2Text_609_2049:
-	.string "Skyla: Wow! Good! Great!\p{STR_VAR_2} is even cooler\nthan I heard!\p$"
+	.string "Skyla: Wow! Good! Great!\pJoin Avenue is even cooler\nthan I heard!\p$"
 gB2Text_609_2050:
-	.string "Drayden: As the mayor of Opelucid City,\nI'm very curious about development\lof new avenues.\pYour {STR_VAR_2}\nis really great!\p$"
+	.string "Drayden: As the mayor of Opelucid City,\nI'm very curious about development\lof new avenues.\pYour Join Avenue\nis really great!\p$"
 gB2Text_609_2051:
-	.string "Marlon: Wow! This is\n{STR_VAR_2}!\pI can't say it well, but it's great!\p$"
+	.string "Marlon: Wow! This is\nJoin Avenue!\pI can't say it well, but it's great!\p$"
 gB2Text_609_2052:
-	.string "Hilbert: I heard about {STR_VAR_2}\nand decided to visit.\p$"
+	.string "Hilbert: I heard about Join Avenue\nand decided to visit.\p$"
 gB2Text_609_2053:
-	.string "Hilda: I heard about {STR_VAR_2}\nand decided to visit.\p$"
+	.string "Hilda: I heard about Join Avenue\nand decided to visit.\p$"
 gB2Text_609_2054:
 	.string "Well.\pI'm curious about places\nto help Pokémon grow.\p$"
 gB2Text_609_2055:
@@ -43535,7 +43535,7 @@ gB2TextCount_643:
 gB2Text_644_0:
 	.string "I wonder why only the father\nfrom The Riches stayed here...$"
 gB2Text_644_1:
-	.string "I hear that the shops in\n{STR_VAR_1} are run by amazing\lPokémon Trainers.\pOK! I can't lose to them!\nI'm getting excited about this!$"
+	.string "I hear that the shops in\nJoin Avenue are run by amazing\lPokémon Trainers.\pOK! I can't lose to them!\nI'm getting excited about this!$"
 	.align 2
 	.global gB2TextTable_644
 gB2TextTable_644:
