@@ -108,18 +108,192 @@ Kept. Hugh's lines [52]–[57] fit. Bianca's [58] "two years ago" fits.
 
 [111] "A Pokémon called Zoroark. It was calling your name, {PLAYER}!" is kept.
 
-[113] "Congrats on becoming the Champion!": if the player beat Black's League, Hugh says "Champion again! I called it!" instead.
+[113] "Congrats on becoming the Champion! I called it!" Hugh never knew the player before Aspertia, so he doesn't say "again" even for Black's hero. For the hero he says: "Congrats on becoming the Champion! ...Bianca says it's not even your first time? Figures. I called it the day we met!"
 
-## Still to write (later towns)
+## How the rest of this doc reads
 
-These scenes need the same treatment. Each will get a section here before anything is built:
+From here on, scenes are listed in story order. Each gives Black 2's zone and script (`z440 s4`) and text line numbers (`[17]`). Anything not listed is kept as it is: most of Black 2's lines already fit a strong visitor. Three rules cover many lines at once:
 
-- **Floccesy:** Alder's Ranch scenes. Alder knows the hero; Iris is Champion now.
-- **Virbank:** Roxie's Gym. If the player already has the Toxic Badge's equivalent, she can still be battled.
-- **Castelia:** Burgh; Iris at the Gym.
-- **Driftveil:** Rood, Zorua and N's message (the "former Plasma" scenes). For the hero, Rood says "you are the one who stopped us".
-- **The Plasma Frigate, Opelucid, the Giant Chasm:**
-  - N, Ghetsis and Colress. N's lines to Black's hero.
-  - If the player skipped Black, Hilbert or Hilda is the hero instead.
-- **The Pokémon League:** Iris as Champion. Alder's and Cheren's reunions.
-- **Hidden Grottoes, PWT, Join Avenue, Pokéstar:** these are the side features. Join Avenue's "{player}'s Avenue" name lines are already written as "Join Avenue" for now.
+- **Black's hero by name.** Wherever Black 2 inserts the name of Black's hero (Cheren on Route 5, Bianca on Route 1, N at the Giant Chasm, the Musical's fan), it uses: the player if `FLAG_PW_UNOVA_CLEAR` is set, otherwise Hilbert, or Hilda if the player is Hilbert. When that name is the player, the line is reworded to say "you" (given per scene below).
+- **"That Trainer from two years ago."** Plasma's lines that compare the player to Black's hero become recognition for the hero ("It's YOU!"). For everyone else they're kept.
+- **"Aspertia" and "your mom".** Lines that take the player for an Aspertia kid, or talk about their mother, are reworded. Lines about Hugh being from Aspertia are kept: he is.
+
+## Route 19 and Floccesy Town
+
+**Bianca's catching lesson (Route 19, z437 s1).**
+- Stranger: kept.
+- Known: [2] "This kinda reminds me of that day on Route 1... Oh! Not that you need a lesson! But watch me, I've gotten really good!" [3]–[4] are kept as her demonstration.
+- Hero: [2] "This is just like that day on Route 1, isn't it? Except now I'm the one with the Pokédex lecture! Ahem!"
+
+**Alder meets you (Route 19, z437 s2).**
+- Stranger: [10] "And you are? ... Hmph! So you're {PLAYER}, from far away!" [11] "Your {STR_VAR_1} is a fine-looking Pokémon! You've clearly walked a long road... but humour an old man. Follow me!"
+- Known: [9]–[10] "Ha! {PLAYER}! I didn't expect to find you in this corner of Unova!" [11] "You don't need training from me. But there are some youngsters I'd like you to meet. Follow me!"
+- Hero: [9]–[11] "{PLAYER}! The Trainer who stood up to N! Ha ha! Unova is lucky to have you back. Come, there are some youngsters who should see a real Trainer battle!"
+- [29] "Aspertia's Gym Leader is a very strong Pokémon Trainer!" is kept; Known/Hero add: "...as you well know, it's Cheren!"
+
+**Alder after the Town Map (Floccesy, z439 s6/s7).** [8] "I could almost mistake you for someone else!" is kept for everyone; for the hero Alder adds "...no, I know exactly who you are."
+
+**Alder and Benga (Floccesy, z440 s4), after the League.** Kept: by then the player is Champion.
+
+## Floccesy Ranch, Route 20
+
+Hugh's lines all fit. One addition for the hero, after [12] (Route 20, z446 s3): Hugh: "...Wait. Bianca said YOU fought Team Plasma too? Then you've definitely got my back!"
+
+## Virbank City
+
+**Roxie's Gym** is covered by the badge rule (Black's Toxic Badge doesn't exist, so she's always required). The Plasma grunts' [9] "betrayed by the man we respected as our king and hero" is kept.
+
+## Castelia City
+
+**Iris at Burgh's Gym (z31 s2).** Iris met Black's hero.
+- Stranger: kept ([4] "Hi there! Who are you?").
+- Known: [4] "Hi there! Hey, I know you! You're {PLAYER}! Looking for Team Plasma? But they disbanded two years ago! ... Whatever! You're having problems, so I'll help you out!"
+- Hero: [4] "Hiya, {PLAYER}! Grandpa said you might come back! Looking for Team Plasma... again? OK! I'll help!"
+
+**"Where are you from?" (z60 s1 [8]).** "Where are you from? Really? You came all the way from {START_REGION}? Welcome to Castelia!" (`PW_GetStartRegion` gives the name.)
+
+**Burgh in the sewers (z495 s3).**
+- Known/Hero: after [22] Burgh adds: "Oh! And {PLAYER}! It's been an age. Still painting your own picture with Pokémon, I see."
+- [25] Hugh: "Didn't you and the other Gym Leaders fight Team Plasma two years ago?" Hero version: "...Didn't you all fight Team Plasma two years ago?" Burgh: "We did. {PLAYER} did most of the fighting, though."
+
+**Burgh's Gym (z488 s3).**
+- Known: [0] "Good work in the sewers. It's been a while since our last battle! My Bug-type Pokémon remember you..."
+- If the player has Black's Insect Badge, the badge is still given (Black 2's own Insect Badge).
+
+## Route 4, Nimbasa City
+
+**Colress** never met anyone from Black: kept.
+
+**Elesa's Gym (z63 s1).**
+- Known: [0] "Welcome back to the main stage! It's been two years, hasn't it? Let's see whose star shines brightest now!" [1] "...you're even more wonderful than I remembered."
+
+**Plasma grunts with Hugh (z62 s15/s16).** [12] "If we keep going like this, it'll end up like it did two years ago!" Hero: "Wait, that's... It's THAT Trainer! It's going to be just like two years ago!"
+
+**Route 5, Cheren's memory-link battle (z329 s16).** Black's hero by name:
+- Hero: [63] "Battling you reminds me of when we left Nuvema together." [65] "We talked here before, remember? We all have our own brand of strength..." [66] "...N also saw what we saw. Thank you, {PLAYER}."
+- Otherwise: kept, with Hilbert/Hilda as the name.
+
+## Driftveil City
+
+**Rood (z96 s8/s29, z104 s1).** Rood was one of the Seven Sages in Black.
+- Stranger/Known: kept.
+- Hero: [18]/[21] "My guest... no. You. You are the Trainer who stood before Lord N and Ghetsis two years ago. Forgive me, but I must still see who you are now. In a Pokémon battle." [23] "...Being former members of Team Plasma, we must deal with a lot. You, of all people, know why."
+- Zorua [11] Hero: "Could you please look after this Zorua? It was my lord N's friend. I believe he would want it to travel with you."
+
+**The woman who asks about your mother (z549 s1).** "Was your mother a Pokémon Center receptionist?" is replaced: "Oh? You're not from around here, are you? Welcome to Driftveil!"
+
+**Clay's Gym (z97 s1).**
+- Known: [0] "Harrumph! You again, kid? Two years and ya still got that look in yer eye! Let's see what ya can do!"
+
+## Route 6, Chargestone Cave, Mistralton City
+
+**Cheren at the weather station (z332 s3)** and **Bianca in Chargestone (z195, z196)**: kept.
+
+**Professor Juniper (Mistralton, z107 s5).**
+- Stranger: [1] "It's nice to finally meet you in person! I'm Professor Juniper! Bianca told me all about the Trainer from far away!" [2] "You took on the Pokédex and came all the way out here..."
+- Known: [1] "{PLAYER}! It's been ages! Thank you for helping with the Pokédex again!"
+- Hero: [1] "{PLAYER}! My very first Pokédex holder, back in Unova! I'm so happy!" [2] "Let's see how this Pokédex is coming along..."
+- [3] the Master Ball gift is kept. ("Master Ball" is the expansion item.)
+
+**Skyla's Gym (z108 s1).**
+- Known: [1] "...for the first time since our battle two years ago, we could fight with our full strength!"
+
+**Celestial Tower, Lentimas Town:** kept.
+
+## Undella Town, Route 21, Route 22
+
+**Hugh's battle (z412 s10).** [7] "Let's see who are Aspertia's strongest Pokémon!" becomes "Let's see whose Pokémon are stronger!"
+
+**Zinzolin and the Abyssal Ruins (z412 s10/s11).** Kept. Hero adds to [32]: "You were my enemy two years ago, and you still are..."
+
+**Marlon, Cheren, Colress:** kept. ([3] Colress "It's been a long time" refers to Route 4.)
+
+## Lacunosa Town, Opelucid City
+
+**Zinzolin with Hugh (z406 s5/s6/s16).** [37] "These Trainers remind me of that one from two years ago." Hero: "You... You're THAT Trainer from two years ago! I should have known."
+
+**Iris in Opelucid (z120 s8).** Kept for everyone: she met you in Castelia.
+
+**Drayden's Gym (z121 s12).**
+- Known: [13] "Welcome back, {PLAYER}. Two years ago you showed me your strength here. Let me see how far you've come."
+- If the player has Black's Legend Badge, Black 2's Legend Badge is still given (the equivalent only skips requirements).
+
+**Drayden and the DNA Splicers (z120 s12–s14).** Kept. Hero adds to [52]: "...It's not your fault, {PLAYER}. Once again you've done more than anyone could ask."
+
+## Humilau, the Plasma Frigate, the Giant Chasm
+
+**Plasma grunts on the Frigate (z552 s9/s22).** [14]/[15] "This reminds me of that Trainer who messed with us two years ago..." Hero: "Wait... It IS that Trainer from two years ago! Plasmaaaa! Retreat!" (The battle still happens.)
+
+**Ghetsis at the Giant Chasm (z604 s3).** Ghetsis is the main reunion for Black's hero.
+- Hero: [3] "YOU! The child who ruined everything two years ago! I have not forgotten that look in your eyes. As a token of my... respect, I'll freeze you solid right here!"
+- Hero: [43] "How can this be?! I've lost to YOU not once, but TWICE?!"
+- Otherwise: kept.
+
+**N at the Giant Chasm (z604 s6/s10).** Black 2 picks [56] ("{hero} and Alder taught me") or [55] ("a certain Trainer").
+- Hero: [56] "On that day two years ago, you and Alder taught me something..."
+- Otherwise: [56] with Hilbert/Hilda.
+
+**Hugh after Kyurem (z604 s6 [74]).** "...now you're the strongest in Unova, right? Go prove it!" Kept.
+
+## Victory Road, the Pokémon League
+
+**The Elite Four.** Black's hero battled all four of them in Black.
+- Hero, Marshal [0]: "We meet again, challenger. Two years ago you passed through this room. I have trained without rest since. Kiai!"
+- Hero, Shauntal [9]/[12]: "...I wrote about you, you know! Two years ago. Shall we write the sequel?"
+- Hero, Caitlin [0]: "It's me who appeared when the flower opened up. Ah... You, again. I've been waiting two years for this."
+- Hero, Grimsley: "Ah, it's you. The odds are better this time, I hope."
+- Known/Stranger: kept. (Marshal's [1] "I met you at Twist Mountain" stays, it's Black 2's.)
+
+**Iris as Champion (z144 s2, z145 s1).** Kept. (She's Champion; the hero version of [1] "You've made it here again!" already fits a second visit.)
+
+## After the League
+
+**N's Castle (z273, z274, z278).**
+- Hero: [18] "Battling you again... It's just like two years ago. But this time, I know you a little better."
+- Hero: [32] "Go to Dragonspiral Tower. ...I was going to search for the Trainer I battled two years ago. But I've found them. Thank you, {PLAYER}." [37] "...And there was a Trainer I wanted to thank. Now I have."
+- Otherwise: kept.
+
+**N at Dragonspiral Tower (z213 s3).**
+- Hero: [10]/[13] "Zekrom remembers you. It has recognized you as a hero once again!" (Reshiram for [13].)
+
+**Nuvema Town.** These follow the start-region rule.
+- Black's hero's mother (z390 s1/s4):
+  - Hero who started in Unova: [0] "Welcome home, dear! You're really home!" [1]–[6] become: "Look at you! Off to a far-away region, and back with a Champion's look in your eye! Rest here as long as you like." [11] is dropped.
+  - Otherwise: [0] "Welcome home, dear. Did you find... Oh! Excuse me! I mistook you for my child, {HERO}." [4]–[6] are replaced with: "{HERO} went on a journey two years ago... It's nice to see Trainers here again. Rest your Pokémon anytime!"
+- Bianca's mom (z392 s2), Known/Hero: [1] "Oh, {PLAYER}! Bianca told me you were back! That daughter of mine looks at her Pokédex every chance she gets!"
+- Cheren's mom (z394 s2): Black 2 picks [2] ("You resemble {hero}") or [3].
+  - Hero who started in Unova: "Oh my! {PLAYER}! Welcome back! Cheren's a Gym Leader now, did you hear?"
+  - Hero who didn't: "Oh! {PLAYER}! Cheren told me you'd come back to Unova!"
+  - Otherwise: kept.
+- Professor Juniper (z396 s6): [0] "It's surprising how far Nuvema Town is from Aspertia City" becomes "...from Aspertia City, isn't it?" for everyone. The hero who started in Unova gets: "Welcome home, {PLAYER}! How's my Pokédex holder?"
+
+**Accumula Town (z399 s3).** [2] "Just like the Trainer from Nuvema I met two years ago!" Hero: "Hey! It's you! The Trainer from Nuvema! I'm a Pokémon Trainer now, just like you!"
+
+**Nacrene City, Lenora (z17 s3).**
+- Known: [5] "Why, it's {PLAYER}! It's been ages! You came all the way out here! Now, which do you like better..."
+
+**Route 1, Bianca's memory-link battle (z317 s7).**
+- Hero: [11] "One day... you, Cheren, and I all gathered right here and took the first step of our adventure." [14] "...Talking about it put me in the mood for a Pokémon battle!" [15] "Tee-hee! You haven't changed a bit! Still so tough!"
+- Otherwise: kept with Hilbert/Hilda.
+
+**The Musical's fan (z77 s16).**
+- Hero: [51]/[52] "Oh! You're the superstar from back then! I'm still your biggest fan!"
+- Otherwise: kept with Hilbert/Hilda.
+
+**Icirrus, the Shadow Triad (z113 s13).** Kept.
+
+## Side features
+
+PWT, Hidden Grottoes, Join Avenue and Pokéstar Studios have no lines that assume who the player is.
+- **PWT:** Cheren's [2] "different from when we battled in Aspertia City" fits.
+- **Join Avenue:** "{player}'s Avenue" stays written as "Join Avenue" until the avenue itself is built.
+- **Pokéstar:** Stu Deeoh's "that kid sounds promising" fits.
+
+## Not changed
+
+These were checked and fit as they are:
+- every Hugh line about his sister, Purrloin and Aspertia;
+- Roxie, Marlon and Colress;
+- the "two years ago" lines of townspeople;
+- Striaton's triplets, Nacrene's Lenora and Burgh scene, and Floccesy's Alder, Marshal and Brycen scene;
+- Opelucid's Iris and Drayden scene.
