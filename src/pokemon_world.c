@@ -785,6 +785,14 @@ bool32 PW_HasBadge(enum Region region, u32 badgeIndex)
         return FlagGet(sGalarBadgeFlags[badgeIndex]);
     if (region >= ARRAY_COUNT(sBadgeFlags) || sBadgeFlags[region][0] == 0)
         return FALSE;
+    // Unova: Black 2's badge of the same name counts as Black's (Basic, Insect, Bolt, Quake, Jet, Legend; by
+    // Black 2's numbers 0, 2, 3, 4, 5, 6 - src/bw_script.c's B2HasBadge)
+    if (region == REGION_UNOVA)
+    {
+        static const s8 sB2OfBlack[PW_BADGES_PER_REGION] = {-1, 0, 2, 3, 4, 5, -1, 6};
+        if (sB2OfBlack[badgeIndex] >= 0 && FlagGet(FLAG_UNOVA2_BADGE01_GET + sB2OfBlack[badgeIndex]))
+            return TRUE;
+    }
     return FlagGet(sBadgeFlags[region][badgeIndex]);
 }
 

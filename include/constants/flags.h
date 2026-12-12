@@ -1979,6 +1979,9 @@
 // flags follow, in a save sector of their own (include/unova2_save.h). Past the special flags' ids.
 #define FLAG_UNOVA2_START                       0x6000
 #define UNOVA2_FLAGS_COUNT                      0x1000
+// Black 2's badges, by its badge numbers (Basic, Toxic, Insect, Bolt, Quake, Jet, Legend, Wave; src/bw_script.c's
+// TrainerCardAddBadge), past its own flags (they end below 0xC20)
+#define FLAG_UNOVA2_BADGE01_GET                 (FLAG_UNOVA2_START + 0xFF0)
 #define FLAG_UNOVA2_TRAINERS_START              (FLAG_UNOVA2_START + UNOVA2_FLAGS_COUNT)
 #define UNOVA2_TRAINER_FLAGS_COUNT              0x400
 #define FLAG_UNOVA2_END                         (FLAG_UNOVA2_TRAINERS_START + UNOVA2_TRAINER_FLAGS_COUNT - 1)

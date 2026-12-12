@@ -1449,6 +1449,27 @@ static void B2WalkTo(u16 actor, s32 tx, s32 tz, u32 base, u16 order)
     StartMovement(actor, list, n);
 }
 
+// Black 2's badges (its numbers, as its Gyms' TrainerCardAddBadge give them: 0 Basic (Cheren), 1 Toxic, 2 Insect,
+// 3 Bolt, 4 Quake, 5 Jet, 6 Legend (Drayden), 7 Wave (Marlon)) and the Black badge each is the same as (Black's
+// 1 Basic, 2 Insect, 3 Bolt, 4 Quake, 5 Jet, 7 Legend; Toxic and Wave are new). An equivalent skips a Gym's
+// requirement (the routes', the League's checks), but not in the Gym itself, whose leader (and Gym guide) are
+// still there to battle and talk to as before: its zones, by badge (where TrainerCardAddBadge is, and Castelia's
+// Gym guide's zone 29 for Burgh's)
+static const s8 sB2BadgeEquiv[8] = {1, -1, 2, 3, 4, 5, 7, -1};
+static const u16 sB2GymZones[8][2] = {{489}, {502}, {488, 29}, {63}, {97}, {108}, {121}, {473}};
+
+static bool32 B2InGymOf(u32 b, u16 zone)
+{
+    return zone && (sB2GymZones[b][0] == zone || sB2GymZones[b][1] == zone);
+}
+
+static bool32 B2HasBadge(u32 b, bool32 inItsGym)
+{
+    if (FlagGet(FLAG_UNOVA2_BADGE01_GET + b))
+        return TRUE;
+    return !inItsGym && sB2BadgeEquiv[b] >= 0 && FlagGet(FLAG_UNOVA_BADGE01_GET + sB2BadgeEquiv[b]);
+}
+
 static bool32 B2OwnOp(u16 op)
 {
     switch (op)
@@ -3522,9 +3543,33 @@ again:
         case 0xB8: { u16 it = Item(Read16()), n = BwFlex(Read16()), dest = Read16(); BwVarSet(dest, it && CheckBagHasItem(it, n)); break; }
         case 0xB9: { u16 it = Item(Read16()), dest = Read16(); BwVarSet(dest, it ? CountTotalItemQuantityInBag(it) : 0); break; }
         case 0xCB: { u16 v = Read16(); u16 b = BwFlex(Read16()); BwVarSet(v, b ? Random() % b : 0); break; }
-        case 0xD5: { u16 dest = Read16(), b = BwFlex(Read16()); BwVarSet(dest, b < 8 && PW_HasBadge(REGION_UNOVA, b)); break; } // TrainerCardHasBadge
-        case 0xD6: { u16 b = BwFlex(Read16()); if (b < 8) FlagSet(FLAG_UNOVA_BADGE01_GET + b); break; }     // TrainerCardAddBadge
-        case 0xD7: BwVarSet(Read16(), PW_CountBadges(REGION_UNOVA)); break;                                 // TrainerCardGetBadgeCount
+        case 0xD5: // TrainerCardHasBadge(-> has, badge): Black 2's with its own badges, or Black's equivalent
+        {          // except in that badge's own Gym (B2HasBadge), whose leader can still be battled
+            u16 dest = Read16(), b = BwFlex(Read16());
+            if (BW_B2)
+                BwVarSet(dest, b < 8 && B2HasBadge(b, B2InGymOf(b, sVm.zone)));
+            else
+                BwVarSet(dest, b < 8 && PW_HasBadge(REGION_UNOVA, b));
+            break;
+        }
+        case 0xD6: // TrainerCardAddBadge(badge)
+        {
+            u16 b = BwFlex(Read16());
+            if (b < 8)
+                FlagSet((BW_B2 ? FLAG_UNOVA2_BADGE01_GET : FLAG_UNOVA_BADGE01_GET) + b);
+            break;
+        }
+        case 0xD7: // TrainerCardGetBadgeCount: Black 2's counts equivalents too (the League's gates)
+        {
+            u16 dest = Read16(), n = 0, b;
+            if (BW_B2)
+                for (b = 0; b < 8; b++)
+                    n += B2HasBadge(b, FALSE);
+            else
+                n = PW_CountBadges(REGION_UNOVA);
+            BwVarSet(dest, n);
+            break;
+        }
         case 0x153: // CallPoke3Select: the starters' gift box -> 0, 1, 2 (Snivy, Tepig, Oshawott)
             sVm.battleDest = Read16();
             if (sVm.messageOpen)
