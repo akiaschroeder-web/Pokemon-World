@@ -175,7 +175,7 @@ static EWRAM_DATA struct
     struct BwG3dObj o[BW_G3D_MAX_OBJS];
 } sBwG3d = {0};
 static EWRAM_DATA u32 sBwG3dKey = 0;     // the set's key (Black 2's: BW_GIM_SETS + its id); sBwG3d.set is the page's id
-static EWRAM_DATA struct { u8 stop, loop, result; } sBwG3dAnm[BW_G3D_MAX_OBJS][BW_GIM_MAX_ANIMS] = {0};
+static EWRAM_DATA struct { u8 stop, loop, result; s32 speed; } sBwG3dAnm[BW_G3D_MAX_OBJS][BW_GIM_MAX_ANIMS] = {0};   // speed: frames a tick (fx32)
 static EWRAM_DATA u16 sBwG3dZone = 0;    // zone + 1 the models are set up for (0: set them up again)
 static EWRAM_DATA u32 sBwG3dTickFrame = 0;   // the frame of the last field tick (vblank counter + 1)
 
@@ -257,7 +257,13 @@ static void BwG3dSetup(u32 set)     // 0x021be760: the unit's objects at 0, show
     sBwG3d.maxAnims = BW_GIM_MAX_ANIMS;
     for (i = 0; i < BW_G3D_MAX_OBJS; i++)
         for (j = 0; j < BW_GIM_MAX_ANIMS; j++)
-            sBwG3dAnm[i][j].loop = 1;
+            sBwG3dAnm[i][j].loop = 1, sBwG3dAnm[i][j].speed = 0x1000;
+}
+
+static void BwG3dSpeed(u32 obj, u32 anim, s32 speed)       // Black 2's 0x021b84e4
+{
+    if (BwG3dHas(obj, anim))
+        sBwG3dAnm[obj][anim].speed = speed;
 }
 
 static void BwG3dTick(void)         // 0x021be580
@@ -267,19 +273,19 @@ static void BwG3dTick(void)         // 0x021be580
     {
         for (j = 0; j < BW_GIM_MAX_ANIMS; j++)
         {
-            s32 n = (s32)BwGimFrames(sBwG3dKey, i, j) << 12, *f = &sBwG3d.o[i].anim[j][1];
+            s32 n = (s32)BwGimFrames(sBwG3dKey, i, j) << 12, *f = &sBwG3d.o[i].anim[j][1], step = sBwG3dAnm[i][j].speed;
             if (!n || !sBwG3d.o[i].anim[j][0] || sBwG3dAnm[i][j].stop)
                 continue;
             if (sBwG3dAnm[i][j].loop)                // 0x02047910
             {
-                *f += 0x1000;
-                if (*f >= n)
+                *f += step;
+                while (*f >= n)
                     *f -= n;
                 sBwG3dAnm[i][j].result = 1;
             }
-            else if (*f + 0x1000 < n)                // 0x020478b8
+            else if (*f + step < n)                  // 0x020478b8
             {
-                *f += 0x1000;
+                *f += step;
                 sBwG3dAnm[i][j].result = 1;
             }
             else
@@ -362,6 +368,7 @@ static const u16 sB2G3dZones[][2] =
 {
     {63, B2_GIM(ELESA)},
     {29, B2_GIM(BURGH)},
+    {108, B2_GIM(SKYLA)},
     {488, B2_GIM(BURGH)},
     {455, B2_GIM(ROXIE)},
     {502, B2_GIM(ROXIE)},
@@ -591,6 +598,25 @@ static bool32 B2GimmickOp(u16 op)
         u16 n = BwFlex(Read16());
         if (sBwG3dKey == B2_GIM(ROXIE) && n < 3)
             B2RoxieStop(n);
+        return TRUE;
+    }
+    case 0x28E: // (actor) 0x021aafa8 -> ov94 0x021efa94: Mistralton's wind blows the actor back (south):
+    {           // 10 tiles in 30 ticks, then one more (states 4-8); ours walks it fast, facing the fans
+        struct ObjectEvent *o = ActorObject(BwFlex(Read16()));
+        if (o)
+        {
+            u8 *moves = MoveListFor(o->localId);
+            u32 n = 0, i;
+            moves[n++] = MOVEMENT_ACTION_FACE_UP;
+            moves[n++] = MOVEMENT_ACTION_LOCK_FACING_DIRECTION;
+            for (i = 0; i < 11; i++)
+                moves[n++] = MOVEMENT_ACTION_WALK_FAST_DOWN;
+            moves[n++] = MOVEMENT_ACTION_UNLOCK_FACING_DIRECTION;
+            moves[n] = MOVEMENT_ACTION_STEP_END;
+            PlaySE(SE_M_GUST);
+            ScriptMovement_StartObjectMovementScript(o->localId, o->mapNum, o->mapGroup, moves);
+            sVm.wait = BW_WAIT_MOVEMENT;
+        }
         return TRUE;
     }
     case 0x292: // (actor) 0x021ab158 -> ov100 0x021eed64: the actor's animation code 0x10 (0x02166fc8;
@@ -1059,6 +1085,8 @@ static void B2ElesaTick(void);
 static void B2RoxieInit(void);
 static void B2BurghInit(void);
 static void B2BurghTick(void);
+static void B2SkylaInit(void);
+static void B2SkylaTick(void);
 
 static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each overlay's 0x021f36c0)
 {
@@ -1073,6 +1101,9 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
         break;
     case B2_GIM(BURGH):              // Black 2's overlay 91 0x021eec80 -> 0x021ef5d0
         B2BurghInit();
+        break;
+    case B2_GIM(SKYLA):              // Black 2's overlay 94 0x021eec80
+        B2SkylaInit();
         break;
     case BW_GIM_STRIATON:            // overlay 42 0x021f36c0
         for (i = 0; i < 9; i++)
@@ -2079,6 +2110,295 @@ bool32 BwScript_GimmickPush(u8 dir)
     return FALSE;
 }
 
+// --- Black 2: Mistralton Gym, Skyla's wind (overlay 94; a/1/2/2, B2_GIM_SKYLA). Objects: 0 the wind,
+// 1-17 the fans, 18-19 the chute's gates, 20-22 the gusts' layers (20 calm, 21 rising, 22 the gust).
+// Past the start line (wind tile 2) a clock counts the ticks the player is free and off Skyla's floor
+// (0x021eee2c): 60 the wind rises (level 1), 120 a gust (level 2, the clock back to 0) - standing on an
+// open tile it blows the player south until a barrier (wind tile not 0) or a wall (0x021efcf0); with
+// one just south the player only braces (0x021ef294). The chute below Skyla's floor (tile 3) blows the
+// player out of the gym (0x021ef754). The clock and the start are kept (Black 2: a gamedata record).
+// Not done: the layers' fades are drawn as shown / hidden (their timing is the ROM's), the wind's
+// sounds (0x818-0x81F), the brace's actor animation (0x4B; ours faces the fans and struggles).
+#define B2_SKYLA_ZONE 108
+static EWRAM_DATA struct
+{
+    u8 started, level, event, state, fade[2], fadeOut, stop;
+    s8 alpha[2];
+    u16 count;
+    s32 wind, windTo, fan, fanTo;
+    s16 bumpX, bumpZ;
+} sB2Skyla = {0};
+
+static u32 B2SkylaWindAt(s32 x, s32 z)
+{
+    if (x < 0 || z < 0 || x >= 23 || z >= 51)
+        return 1;
+    return sB2SkylaWind[z][x];
+}
+
+static void B2SkylaPlayerTile(s32 *x, s32 *z)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 ox, oy;
+    BwScript_ZoneOrigin(&ox, &oy);
+    *x = pl->currentCoords.x - MAP_OFFSET + ox;
+    *z = pl->currentCoords.y - MAP_OFFSET + oy;
+}
+
+static void B2SkylaLevel(u32 level)     // 0x021ef198: the speeds' targets, the layers
+{
+    u32 first = 0, n = 0, i;
+    sB2Skyla.level = level;
+    sB2Skyla.windTo = sB2SkylaWindSpeed[level];
+    sB2Skyla.fanTo = sB2SkylaFanSpeed[level];
+    switch (level)
+    {
+    case 0: sB2Skyla.fadeOut = TRUE; break;
+    case 1: first = 21, n = 1; break;
+    case 2: sB2Skyla.count = 0; BwG3dShow(20, FALSE); first = 22, n = 1; break;
+    case 3: first = 21, n = 2; break;
+    }
+    for (i = 0; i < n; i++)
+    {
+        BwG3dShow(first + i, TRUE);
+        if (sBwG3dAnm[first + i][0].stop)
+        {
+            BwG3dSetFrame(first + i, 0, 0);
+            BwG3dStop(first + i, 0, FALSE);
+        }
+        sB2Skyla.fade[first + i - 21] = TRUE;
+    }
+}
+
+static void B2SkylaInit(void)          // 0x021eec80 -> 0x021ef124, 0x021efdb8
+{
+    static const s32 zero[3] = {0};
+    u32 i, c = sB2Skyla.count;
+    sB2Skyla.level = c >= 120 ? 2 : c >= 60 ? 1 : 0;
+    sB2Skyla.wind = sB2Skyla.windTo = sB2SkylaWindSpeed[sB2Skyla.level];
+    sB2Skyla.fan = sB2Skyla.fanTo = sB2SkylaFanSpeed[sB2Skyla.level];
+    sB2Skyla.event = sB2Skyla.state = 0;
+    sB2Skyla.fade[0] = sB2Skyla.fade[1] = sB2Skyla.fadeOut = 0;
+    sB2Skyla.alpha[0] = sB2Skyla.alpha[1] = 0;
+    BwG3dSetPos(0, zero);
+    BwG3dShow(0, TRUE);
+    BwG3dPlay(0, 0, FALSE, 0);
+    BwG3dSpeed(0, 0, sB2Skyla.wind);
+    for (i = 0; i < 17; i++)
+    {
+        s32 pos[3] = {sB2SkylaFan[i][0] << 16, 0, sB2SkylaFan[i][1] << 16};
+        BwG3dSetPos(1 + i, pos);
+        BwG3dShow(1 + i, TRUE);
+        BwG3dPlay(1 + i, 0, FALSE, 0);
+        BwG3dSpeed(1 + i, 0, sB2Skyla.fan);
+    }
+    for (i = 0; i < 2; i++)
+    {
+        s32 pos[3] = {sB2SkylaGate[i][0] << 16, 0, sB2SkylaGate[i][1] << 16};
+        BwG3dSetPos(18 + i, pos);
+        BwG3dShow(18 + i, TRUE);
+        BwG3dPlay(18 + i, 0, TRUE, 0);
+        BwG3dLoop(18 + i, 0, FALSE);
+    }
+    for (i = 20; i <= 22; i++)
+    {
+        BwG3dSetPos(i, zero);
+        BwG3dShow(i, i == 20 || (i == 21 && sB2Skyla.level == 1));
+        BwG3dPlay(i, 0, FALSE, 0);
+    }
+}
+
+static s32 B2SkylaEase(s32 v, s32 to, s32 step)   // 0x021f010c / 0x021f015c
+{
+    if (v < to)
+        return v + step > to ? to : v + step;
+    return v - step < to ? to : v - step;
+}
+
+static void B2SkylaTick(void)          // 0x021eed34: the layers fade, the speeds ease
+{
+    u32 k, i;
+    s32 x, z;
+    for (k = 0; k < 2; k++)
+    {
+        if (sB2Skyla.fade[k])
+        {
+            sB2Skyla.alpha[k] += 2;
+            if (sB2Skyla.alpha[k] > 31)
+                sB2Skyla.alpha[k] = 31, sB2Skyla.fade[k] = FALSE;
+        }
+        if (!sB2Skyla.fadeOut)
+            continue;
+        if (k == 1)
+        {
+            if (sB2Skyla.alpha[1] > 0)
+                sB2Skyla.alpha[1] -= 2;
+            if (sB2Skyla.alpha[1] < 0)
+                BwG3dShow(20, TRUE);
+        }
+        if (k == 0 && sB2Skyla.alpha[1] == 0 && sB2Skyla.alpha[0] > 0)
+            sB2Skyla.alpha[0] -= 4;
+        if (sB2Skyla.alpha[k] < 0)
+        {
+            sB2Skyla.alpha[k] = 0;
+            BwG3dShow(21 + k, FALSE);
+            BwG3dStop(21 + k, 0, TRUE);
+            if (k == 0)
+                sB2Skyla.fadeOut = FALSE;
+        }
+    }
+    sB2Skyla.wind = B2SkylaEase(sB2Skyla.wind, sB2Skyla.windTo, 0x260);
+    sB2Skyla.fan = B2SkylaEase(sB2Skyla.fan, sB2Skyla.fanTo, 0x300);
+    BwG3dSpeed(0, 0, sB2Skyla.wind);
+    for (i = 1; i <= 17; i++)
+        BwG3dSpeed(i, 0, sB2Skyla.fan);
+
+    // 0x021eee2c, the field's event check: only while the player is free
+    if (BwScript_CurrentZone() != B2_SKYLA_ZONE || sB2Skyla.event || ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled())
+        return;
+    B2SkylaPlayerTile(&x, &z);
+    k = B2SkylaWindAt(x, z);
+    if (!sB2Skyla.started)
+    {
+        if (k == 2)
+        {
+            BW_GIM_LOG("[gim] mistralton: the wind starts (%d,%d)", x, z);
+            sB2Skyla.started = TRUE;
+        }
+        return;
+    }
+    if (k == 4)
+        return;
+    if (k == 3)
+    {
+        sB2Skyla.event = 2;
+        return;
+    }
+    sB2Skyla.count++;
+    k = sB2Skyla.count >= 120 ? 2 : sB2Skyla.count >= 60 ? 1 : 0;
+    if (k != sB2Skyla.level)
+    {
+        BW_GIM_LOG("[gim] mistralton: wind level %d at %d,%d", k, x, z);
+        B2SkylaLevel(k);
+        if (k == 2)
+            sB2Skyla.event = 1;
+    }
+}
+
+// how far the wind blows the player from (x, z) (0x021efcf0): south until a barrier or a wall
+static u32 B2SkylaBlowTiles(s32 x, s32 z, bool32 *bump)
+{
+    s16 ox, oy;
+    u32 n = 0;
+    BwScript_ZoneOrigin(&ox, &oy);
+    *bump = FALSE;
+    while (z < 50)
+    {
+        s32 mx = x - ox + MAP_OFFSET, my = z + 1 - oy + MAP_OFFSET;
+        z++;
+        if (B2SkylaWindAt(x, z))
+            break;
+        if (MapGridGetCollisionAt(mx, my) || GetObjectEventIdByXY(mx, my) != OBJECT_EVENTS_COUNT)
+        {
+            *bump = TRUE;
+            break;
+        }
+        n++;
+    }
+    return n;
+}
+
+static bool8 B2SkylaNative(void)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    static u8 sMoves[64];
+    s32 x, z;
+    switch (sB2Skyla.state)
+    {
+    case 0:
+    {
+        u32 n = 0, i, blow = 0;
+        bool32 bump = FALSE;
+        B2SkylaPlayerTile(&x, &z);
+        if (sB2Skyla.event == 1 && !B2SkylaWindAt(x, z))
+            blow = B2SkylaBlowTiles(x, z, &bump);
+        sB2Skyla.bumpX = bump ? x : -1;
+        sB2Skyla.bumpZ = z + blow + 1;
+        sMoves[n++] = MOVEMENT_ACTION_FACE_UP;
+        for (i = 0; i < 4; i++)
+            sMoves[n++] = MOVEMENT_ACTION_WALK_IN_PLACE_FAST_UP;
+        if (blow)
+        {
+            sMoves[n++] = MOVEMENT_ACTION_LOCK_FACING_DIRECTION;
+            for (i = 0; i < blow && n < 60; i++)
+                sMoves[n++] = MOVEMENT_ACTION_WALK_FAST_DOWN;
+            sMoves[n++] = MOVEMENT_ACTION_UNLOCK_FACING_DIRECTION;
+        }
+        sMoves[n] = MOVEMENT_ACTION_STEP_END;
+        BW_GIM_LOG("[gim] mistralton: %s at %d,%d, blown %d", sB2Skyla.event == 2 ? "chute" : "gust", x, z, blow);
+        PlaySE(SE_M_GUST);
+        ScriptMovement_StartObjectMovementScript(LOCALID_PLAYER, pl->mapNum, pl->mapGroup, sMoves);
+        sB2Skyla.state = 1;
+        return FALSE;
+    }
+    case 1:
+        if (!ScriptMovement_IsObjectMovementFinished(LOCALID_PLAYER, pl->mapNum, pl->mapGroup))
+            return FALSE;
+        if (sB2Skyla.event == 2)
+        {
+            // the chute: the gates open as the wind carries the player down it, out of the gym
+            // (0x021ef799 states 4-9); ours fades out to the gym's door
+            const struct WarpEvent *w = &gMapHeader.events->warps[0];
+            BwG3dPlay(18, 0, FALSE, 0);
+            BwG3dPlay(19, 0, FALSE, 0);
+            PlaySE(SE_M_GUST2);
+            SetWarpDestination(w->mapGroup, w->mapNum, w->warpId, -1, -1);
+            DoWarp();
+            ResetInitialPlayerAvatarState();
+            sB2Skyla.event = 0;
+            sB2Skyla.state = 2;
+            return FALSE;
+        }
+        if (sB2Skyla.bumpX >= 0)        // 0x021efd4c: blown into a trainer, it turns to the player
+        {
+            s16 ox, oy;
+            u8 id;
+            BwScript_ZoneOrigin(&ox, &oy);
+            id = GetObjectEventIdByXY(sB2Skyla.bumpX - ox + MAP_OFFSET, sB2Skyla.bumpZ - oy + MAP_OFFSET);
+            if (id != OBJECT_EVENTS_COUNT && gObjectEvents[id].trainerType != TRAINER_TYPE_NONE)
+                ObjectEventTurn(&gObjectEvents[id], DIR_NORTH);
+        }
+        sB2Skyla.event = 0;
+        return TRUE;
+    }
+    return FALSE;   // 2: the warp's map load ends the script
+}
+
+static void Script_B2Skyla(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, B2SkylaNative);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+// the field's input (field_control_avatar.c): a gust or the chute waiting, the player at a tile
+bool32 BwScript_GimmickEvent(void)
+{
+    static u8 sBuf[6];
+    u32 fn = (u32)(uintptr_t)Script_B2Skyla;
+    if (sBwG3dKey != B2_GIM(SKYLA) || !sB2Skyla.event || sB2Skyla.state == 1
+     || gPlayerAvatar.tileTransitionState == T_TILE_TRANSITION)
+        return FALSE;
+    sB2Skyla.state = 0;
+    sBuf[0] = SCR_OP_CALLNATIVE;
+    sBuf[1] = fn;
+    sBuf[2] = fn >> 8;
+    sBuf[3] = fn >> 16;
+    sBuf[4] = fn >> 24;
+    sBuf[5] = SCR_OP_END;
+    ScriptContext_SetupScript(sBuf);
+    return TRUE;
+}
+
 bool32 BwScript_GimmickPlayerPos(s32 *pos)
 {
     if (sBwG3dKey != BW_GIM_NIMBASA || !sBwNimbasa.riding)
@@ -2561,6 +2881,8 @@ static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x02
         B2ElesaTick();
     if (set == B2_GIM(BURGH))
         B2BurghTick();
+    if (set == B2_GIM(SKYLA))
+        B2SkylaTick();
     if (set == BW_GIM_NIMBASA)
         BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc

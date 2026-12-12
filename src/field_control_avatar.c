@@ -238,6 +238,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->heldDirection && (input->dpadDirection == playerDirection) && (TrySetUpWalkIntoSignpostScript(&position, metatileBehavior, playerDirection) == TRUE))
         return TRUE;
+    if (BwScript_GimmickEvent())
+        return TRUE;    // Pokémon World: a Unova gym's gimmick (src/bw_cmds_b.inc)
     if (input->heldDirection && input->dpadDirection == playerDirection && BwScript_GimmickPush(playerDirection))
         return TRUE;    // Pokémon World: walking at a Unova gym's gimmick (src/bw_cmds_b.inc)
 

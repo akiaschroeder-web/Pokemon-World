@@ -37,6 +37,7 @@ struct ObjectEvent;
 struct Sprite;
 void BwScript_MovementHook(struct ObjectEvent *obj, struct Sprite *sprite);   // MOVEMENT_ACTION_BW_HOOK
 void BwScript_GimmickFrame(void);                  // every overworld frame: the zone gimmicks' 3D models (src/bw_cmds_b.inc)
+bool32 BwScript_GimmickEvent(void);               // the field's input: a zone gimmick's event waiting (Black 2's Mistralton wind); TRUE: started
 bool32 BwScript_GimmickPush(u8 dir);               // holding the way faced: a zone gimmick's event (Black 2's Castelia pods); TRUE: started
 bool32 BwScript_GimmickTalk(void);                 // A on the field: a zone gimmick's event (Nimbasa's carts); TRUE: started
 bool32 BwScript_GimmickPlayerPos(s32 *pos);        // a gimmick carries the player (Nimbasa's ride): where (fx32 world)

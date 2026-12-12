@@ -313,6 +313,40 @@ def burgh(rom, game):
     return out
 
 
+B2_SKYLA_WIND = 0x021f05a4     # ov94: u32 [51][23] - the gym's tiles for the wind (0x021eee2c, 0x021efcf0)
+B2_SKYLA_FANS = 0x021f0368     # ov94: 17 x {s32 x, y, z} tiles - objects 1-17, the fans (0x021efdb8)
+B2_SKYLA_PROPS = 0x021f02b4    # ov94: 2 x {s32 x, y, z} tiles - objects 18-19, the chute's gates
+B2_SKYLA_WIND_SPEED = 0x021f0294   # ov94: s32 [4] by wind level - object 0's animation speed (fx32)
+B2_SKYLA_FAN_SPEED = 0x021f02a4    # ov94: s32 [4] by wind level - the fans' speed (fx32)
+
+
+def skyla(rom):
+    """Black 2's Mistralton Gym (overlay 94): the wind's tiles (0 open, 1 a barrier, 2 the start line,
+    3 the chute out, 4 Skyla's floor), the fans' and gates' places, the speeds by wind level, as C
+    (src/bw_cmds_b.inc's B2Skyla*)."""
+    ov = rom.loadArm9Overlays()[94]
+    d, lo = bytes(ov.data), ov.ramAddress
+
+    def words(a, n):
+        return struct.unpack_from('<%di' % n, d, a - lo)
+    out = ['', '// Mistralton Gym (overlay 94): its tiles for the wind by z, x (0x021f05a4: 0 open, 1 a barrier the',
+           '// wind stops at, 2 the start line, 3 the chute out, 4 Skyla\'s floor)',
+           'static const u8 sB2SkylaWind[51][23] =', '{']
+    for z in range(51):
+        out.append('    {%s},' % ', '.join(str(v) for v in words(B2_SKYLA_WIND + 0x5C * z, 23)))
+    out.append('};')
+    fans = words(B2_SKYLA_FANS, 51)
+    assert all(fans[3 * i + 1] == 0 for i in range(17))
+    out.append('static const u8 sB2SkylaFan[17][2] = {%s};   // objects 1-17: x, z tiles (0x021f0368)'
+               % ', '.join('{%d, %d}' % (fans[3 * i], fans[3 * i + 2]) for i in range(17)))
+    props = words(B2_SKYLA_PROPS, 6)
+    out.append('static const u8 sB2SkylaGate[2][2] = {%s};   // objects 18-19: x, z tiles (0x021f02b4)'
+               % ', '.join('{%d, %d}' % (props[3 * i], props[3 * i + 2]) for i in range(2)))
+    out.append('static const s32 sB2SkylaWindSpeed[4] = {%s};   // by level (0x021f0294)' % ', '.join('%#x' % v for v in words(B2_SKYLA_WIND_SPEED, 4)))
+    out.append('static const s32 sB2SkylaFanSpeed[4] = {%s};   // by level (0x021f02a4)' % ', '.join('%#x' % v for v in words(B2_SKYLA_FAN_SPEED, 4)))
+    return out
+
+
 def write(rom):
     """rom: an ndspy NintendoDSRom of Black or Black 2 (its sets, graphics/unova2/gimmicks, b2_gimmicks.h)."""
     import ndspy.narc
@@ -362,6 +396,7 @@ def write(rom):
     header.append('};')
     if b2:
         header += burgh(rom, game)
+        header += skyla(rom)
         with open('src/data/b2_gimmicks.h', 'w') as f:
             f.write('\n'.join(header) + '\n')
         return
