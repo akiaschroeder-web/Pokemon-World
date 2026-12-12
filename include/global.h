@@ -748,8 +748,8 @@ struct SecretBase
 
 struct WarpData
 {
-    s8 mapGroup;
-    s8 mapNum;
+    u8 mapGroup;   // Pokémon World: unsigned, for more than 128 map groups (MAP_GROUP(MAP_UNDEFINED) is 0xFF)
+    u8 mapNum;
     s8 warpId;
     //u8 padding;
     s16 x, y;
