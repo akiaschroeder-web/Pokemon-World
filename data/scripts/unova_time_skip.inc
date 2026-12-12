@@ -17,7 +17,7 @@ PW_Unova2_EventScript_BiancaCallKnown:
 	msgbox PW_Unova2_Text_BiancaCallKnown, MSGBOX_DEFAULT
 PW_Unova2_EventScript_BiancaCallEnd:
 	msgbox PW_Unova2_Text_CallEnded, MSGBOX_DEFAULT
-	setmet CHAR_BIANCA
+	@ not setmet: a call isn't meeting her (Aspertia's scene picks her stranger or known lines)
 	releaseall
 	end
 

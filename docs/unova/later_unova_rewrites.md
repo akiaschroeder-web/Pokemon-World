@@ -1,6 +1,6 @@
 # Later Unova: scene rewrites for review
 
-Black 2's scenes are written for a new Trainer who grew up in Aspertia. In Pokémon World the player arrives as a visitor: off the boat in Virbank, after three Leagues. So the player has a team, a Pokédex and Running Shoes. This doc proposes what changes, scene by scene, **for review before any of it is built**. Nothing here is in the game yet, except what's marked *built*.
+Black 2's scenes are written for a new Trainer who grew up in Aspertia. In Pokémon World the player arrives as a visitor: off the boat in Virbank, after three Leagues. So the player has a team, a Pokédex and Running Shoes. This doc says what changes, scene by scene. **All of it is built**: the lines are in `tools/pokemon_world/bw/b2_rewrites.py` (which writes `src/data/b2_rewrites.h`; `src/pw_met.c` picks the version), and the two skipped gifts are `sB2Skips` in `src/bw_script.c`. Edit the script and re-run it to change a line.
 
 Each scene can have up to three versions, picked by checks layered as in the agreed design:
 
@@ -12,9 +12,9 @@ The family and hometown lines of Black 2's player (Mom, the house in Aspertia) n
 
 Script numbers are Black 2's zone 427 (Aspertia City) scripts. Text numbers are its message file's lines.
 
-## Already built
+## Built first
 
-- **The call in Virbank** (`PW_Unova2_EventScript_BiancaCall`): Bianca calls and asks the player to come to Aspertia. There are stranger and known versions.
+- **The call in Virbank** (`PW_Unova2_EventScript_BiancaCall`): Bianca calls and asks the player to come to Aspertia. There are stranger and known versions. The call doesn't count as meeting her: her Aspertia scene does.
 - **Hugh at the town's entrance** (`PW_Unova2_EventScript_HughMeets`, which replaces script 18, Hugh at the player's front door). He asks "Are you the Trainer Bianca called?" and walks with you while you look for her (Black 2's scripts 19 to 22).
 
 ## Who is Mom?

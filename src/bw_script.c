@@ -437,6 +437,23 @@ static bool32 PushScript(u16 scrid, u16 zoneScripts, u16 zoneText, bool8 global)
     return TRUE;
 }
 
+// Pokémon World: Black 2 commands our visitor skips - (script file, from, to): reaching `from`, the
+// script goes on at `to`. Aspertia (zone 427, file 854): Mom's Running Shoes (script 4) and the
+// Pokédex fanfare (script 7, after its flag) - the visitor has both already.
+static const struct { u16 file; u16 from, to; } sB2Skips[] =
+{
+    {854, 0x0f2c, 0x0f6d},
+    {854, 0x0676, 0x06ae},
+};
+
+static void B2Skip(struct BwFrame *f)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sB2Skips); i++)
+        if (f->pc == sB2Skips[i].from && f->code == BW_TAB(ScriptFiles)[sB2Skips[i].file].data)
+            f->pc = sB2Skips[i].to;
+}
+
 // --- text
 
 static const u8 *Message(u16 textFile, u16 msgId)
@@ -446,7 +463,8 @@ static const u8 *Message(u16 textFile, u16 msgId)
     if (file >= BW_COUNT(TextFiles) || !BW_TAB(TextFiles)[file].strings || msgId >= *BW_TAB(TextFiles)[file].count)
         return NULL;
     {
-        const u8 *visitorLine = PW_BwTextOverride(file, msgId);   // Pokémon World: a visitor's first meetings (src/pw_met.c)
+        // Pokémon World: a visitor's first meetings in Black, later Unova's rewrites in Black 2 (src/pw_met.c)
+        const u8 *visitorLine = BW_B2 ? PW_B2TextOverride(file, msgId) : PW_BwTextOverride(file, msgId);
         if (visitorLine)
             return visitorLine;
     }
@@ -3089,6 +3107,8 @@ again:
             sVm.depth--;
             continue;
         }
+        if (BW_B2)
+            B2Skip(f);
         op = Read16();
         if (BW_B2 && (op = B2Op(op)) == 0xFFFF)
             continue;   // a Black 2 command with no handler here yet: its parameters skipped
