@@ -1824,6 +1824,13 @@
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #endif
-#define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
+// Pokémon World: the partners' ids start above every trainer (later Unova's go past 4096, and
+// TRAINER_PARTNER used to start at MAX_TRAINERS_COUNT, which also sizes the save's trainer flags)
+#if IS_FRLG
+#define PARTNER_TRAINERS_START             MAX_TRAINERS_COUNT
+#else
+#define PARTNER_TRAINERS_START             0x2000
+#endif
+#define TRAINER_PARTNER(partner)           (PARTNER_TRAINERS_START + partner)
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

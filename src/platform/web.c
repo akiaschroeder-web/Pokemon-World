@@ -901,6 +901,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattleSprites(void)
            gBattlescriptCurrInstr ? gBattlescriptCurrInstr[0] : 0, gBattlescriptCurrInstr ? gBattlescriptCurrInstr[1] : 0,
            gBattlescriptCurrInstr ? gBattlescriptCurrInstr[2] : 0, gBattlescriptCurrInstr ? gBattlescriptCurrInstr[3] : 0,
            gCurrentActionFuncId, gBattlerAttacker, gBattlerTarget, gBattlerFainted, gBattlerAbility, gBattleCommunication[MULTIUSE_STATE], gBattleScripting.moveendState);
+    printf("opponent %u %u flags %#x\n", gTrainerBattleParameter.params.opponentA, gTrainerBattleParameter.params.opponentB, gBattleTypeFlags);
     printf("exp %u %u %u %u | sent %#x %#x %#x\n", GetMonData(&gPlayerParty[0], MON_DATA_EXP), GetMonData(&gPlayerParty[1], MON_DATA_EXP),
            GetMonData(&gPlayerParty[2], MON_DATA_EXP), GetMonData(&gPlayerParty[3], MON_DATA_EXP),
            gSentPokesToOpponent[0], gSentPokesToOpponent[1], gSentPokesToOpponent[2]);

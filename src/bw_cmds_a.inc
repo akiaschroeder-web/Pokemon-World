@@ -1,7 +1,7 @@
 // Black's script commands, part a (see bw_cmds_parts.inc).
 //
 // Most of this part is Black's global trainer scripts (script file 863): 3000 + trainer id is the
-// script of a trainer NPC you talk to (5000 + id for a pair's second NPC, 0x0215a460), 3616 the one
+// script of a trainer NPC you talk to (5000 + id for a pair's second NPC, 0x0215a460), 3616 (Black 2: 3816) the one
 // the field starts when trainers see you (0x021ae930). Both run here: a Unova trainer NPC's talk
 // (BwScript_TrainerTalkScript, from field_control_avatar.c) and Black's sight check
 // (BwScript_TrainerEye, from trainer_see.c) start them on our VM. Their data (lines, battle type,
@@ -42,7 +42,9 @@ u8 BwNpc_MoveCode(struct ObjectEvent *obj);              // src/bw_npc.c
 void BwNpc_SetMoveCode(struct ObjectEvent *obj, u8 code);
 void BwNpc_Reveal(struct ObjectEvent *obj);                  // a hidden NPC (51-54) jumps out of its cover
 
-#define BW_TRAINER_EYE_SCRIPT 3616   // 0x021ae930: 0xE2 << 4
+// Black 0x021ae930: 0xE2 << 4 - the script after the trainers' (3000 + trainer); Black 2's is after
+// its 815 (its trainer script file 1239: 0-814 the trainers', 815 the talk, 816 the sight script)
+#define BW_TRAINER_EYE_SCRIPT (BW_B2 ? 3816 : 3616)
 
 // Black's trainer data a/0/9/2 through 0x0202a230: field 2 (byte 2) the battle type (0 single,
 // 1 double, 2 triple, 3 rotation), field 9 (byte 16 bit 0) "heals you", field 11 (u16 at 18) the
