@@ -1117,9 +1117,22 @@ bool32 Web3D_CameraBusy(u32 what)
 // (0x021a30c8 -> 0x021ab580, the pairs at 0x021d8ea0); the battle view (overlay 94, 0x021f7668)
 // looks both up in a/1/5/2 file 0: [2 + attr] the background, [19 + attr] the platform, [1] seasonal.
 // tools/pokemon_world/bw/battlebg.py writes those tables; the page draws the models (unova3d.js).
+struct BwBattleAttrCell { u16 matrix; u8 x, y; const u8 *attr; };
 #include "../data/bw_battle_bg.h"
 
 static bool8 sBattleSceneSet;
+
+// The palette fade's darkness for the 3D view, when the fade covers the map (BG palette 0). The fade's
+// palette mask is used up as it runs (UpdateNormalPaletteFade leaves 0 when it's done), so the last one
+// seen while it ran decides: a scene's fade to black stays black on the 3D map too, as on the sprites
+// (it went back to full light while the people stayed black - after Hugh's battle in Aspertia).
+static u32 SceneFadeY(void)
+{
+    static bool8 sFadeCoversMap;
+    if (gPaletteFade.multipurpose1)
+        sFadeCoversMap = gPaletteFade.multipurpose1 & 1;
+    return sFadeCoversMap ? gPaletteFade.y : 0;
+}
 
 static u32 BwBattleAttrAt(u32 matrix, s32 tx, s32 ty)
 {
@@ -1215,14 +1228,14 @@ void Web3D_EndFrame(void)
     {
         if (sScene.battleBg)
         {
-            sScene.fadeY = (gPaletteFade.multipurpose1 & 1) ? gPaletteFade.y : 0;
+            sScene.fadeY = SceneFadeY();
             sScene.fadeColor = gPaletteFade.blendColor;
         }
         return;
     }
     sScene.cameraX = sCameraX;
     sScene.cameraY = sCameraY;
-    sScene.fadeY = (gPaletteFade.multipurpose1 & 1) ? gPaletteFade.y : 0;
+    sScene.fadeY = SceneFadeY();
     sScene.fadeColor = gPaletteFade.blendColor;
     for (i = 0; i < 128 && n < MAX_3D_SPRITES; i++)
     {

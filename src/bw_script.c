@@ -250,6 +250,7 @@ static struct
     u8 menuX, menuY, menuCount;
     bool8 menuCancel;
     u16 partyDest;
+    u8 gift;                  // the Pokémon this script gave: party slot + 1, 0xFF in the PC (BW_GIFT_PC)
     u16 demoFrames;
     u8 callId, callLine;
     u32 demoWaited;
@@ -1303,10 +1304,54 @@ void Script_B2Companion(struct ScriptContext *ctx)
 }
 
 // Black 2's own commands we do handle (worked out from how its scripts use them): TRUE when done
+// Black's hero, as Black 2 names them ("Two years ago, {hero}, a Trainer from Nuvema..."): the player when
+// they cleared Black's League themselves; otherwise the other Unova hero - Hilbert, or Hilda when the
+// player is Hilbert
+static const u8 *B2HeroName(void)
+{
+    if (FlagGet(FLAG_PW_UNOVA_CLEAR))
+        return gSaveBlock2Ptr->playerName;
+    if (VarGet(VAR_PW_PLAYER_DESIGN) == PW_DESIGN_HILBERT)
+        return COMPOUND_STRING("Hilda");
+    return COMPOUND_STRING("Hilbert");
+}
+
+// A Pokémon a script gave (ScriptGiveMon's result): where it went, for the nickname screen (0x105)
+#define BW_GIFT_PC 0xFF
+static bool32 NoteGift(u32 result)
+{
+    if (result == MON_GIVEN_TO_PARTY)
+        sVm.gift = gPlayerPartyCount;
+    else if (result == MON_GIVEN_TO_PC)
+        sVm.gift = BW_GIFT_PC;
+    else
+        return FALSE;
+    return TRUE;
+}
+
 static bool32 B2OwnOp(u16 op)
 {
     switch (op)
     {
+    case 0x2B5: // (record, buffer) (Black 2 0x0216aa1c): a name from Black 2's Memory Link record (save
+                // 0x020074d8 -> 0x02010be4) into a word buffer: 0 Black's hero (Bianca on Route 1, Cheren
+                // on Route 5, N in Chargestone Cave, Drayden), 1 the Musical's superstar (also Black's
+                // hero), 2 Nuvema. Ours: Black's hero for all of them (B2HeroName).
+    {
+        u16 record = BwFlex(Read16()), buf = BwFlex(Read16());
+        (void)record;
+        StringCopy(Buffer(buf), B2HeroName());
+        return TRUE;
+    }
+    case 0x2AF: // (-> var) (0x0216a85c): the difficulty (save 0x020104a4 -> 0x02010528); Gym Leaders battle
+                // their Challenge Mode team when it's 2. Ours has no difficulty modes: 0, the usual team.
+        BwVarSet(Read16(), 0);
+        return TRUE;
+    // Read and skipped on purpose (Black 2's own systems, nothing in its story reads them back):
+    //   0x262 (index, value), 0x263 (index), 0x264, 0x266, 0x2D3: a progress record (save 0x0200ff40);
+    //     only a global script reads it (0x2D3)
+    //   0x275 (byte, mission, ?): a Funfest Mission added to the Entralink (0x02024868)
+    //   0x29F (id): a Medal Rally entry, set once (save 0x0200fb40: 0x0200f978 / 0x0200f9ac)
     case 0x290: // (byte buffer): the rival's name into a word buffer; every one of Hugh's lines comes
                 // just after it ("{buffer}: ..."). Black 2's rival is always Hugh here.
         StringCopy(Buffer(Read8()), COMPOUND_STRING("Hugh"));
@@ -3299,9 +3344,16 @@ again:
         case 0xAC: sVm.wait = BW_WAIT_CRY; break;              // PVWait
         case 0xB3: // FadeEx: mode (1/2 black, 4/8 white), start, end, slowness
         {   // unverified: Black 0x021b2830 passes all four to ARM code 0x0204e720 (not disassembled); the mapping is ours
-            u16 mode = Read16(), from = Read16(), to = Read16();
-            Read16();
-            BeginNormalPaletteFade(PALETTES_ALL, 0, from ? 16 : 0, to ? 16 : 0, (mode & 0xC) ? RGB_WHITE : RGB_BLACK);
+            u16 mode = Read16(), from = Read16(), to = Read16(), slow = Read16();
+            bool32 white = (mode & 0xC) != 0;
+            // the field's own fade, as the other fades (a raw palette fade isn't followed by the weather's
+            // palettes or the 3D view: the people went black on a lit map after Hugh's battle)
+            if (!from && to)
+                FadeScreen(white ? FADE_TO_WHITE : FADE_TO_BLACK, slow > 2 ? 2 : 0);
+            else if (from && !to)
+                FadeScreen(white ? FADE_FROM_WHITE : FADE_FROM_BLACK, slow > 2 ? 2 : 0);
+            else
+                BeginNormalPaletteFade(PALETTES_ALL, 0, from ? 16 : 0, to ? 16 : 0, white ? RGB_WHITE : RGB_BLACK);
             break;
         }
         case 0xB4: sVm.wait = BW_WAIT_FADE; break;             // FadeExWait
@@ -3356,12 +3408,13 @@ again:
         case 0xE0: BwVarSet(Read16(), 21); break;              // GameGetVersion (Black 0x0215aa50 writes 21; White is 20)
         case 0xE1: BwVarSet(Read16(), gSaveBlock2Ptr->playerGender); break;
         case 0x104: HealPlayerParty(); PW_MegaAideOnHeal(TRUE); break;   // Pokémon World: the Mega Ring aide (pw_mega_gifts.c)
-        case 0x10C: // PokePartyAdd(-> given, species, form, level) (Black 0x0215bb50 -> 0x0215c510): nothing if the party is full
-        {
+        case 0x10C: // PokePartyAdd(-> given, species, form, level) (Black 0x0215bb50 -> 0x0215c510): Black gives
+        {           // nothing when the party is full - its story gifts (the starters) count on an empty party.
+                    // Ours arrives with a team, so a full party sends it to the PC, as the expansion's givemon.
             u16 dest = Read16(), sp = Species(Read16()), level;
             BwFlex(Read16());               // unverified: Black's form numbers vs our form species (not applied)
             level = BwFlex(Read16());
-            BwVarSet(dest, sp && gPlayerPartyCount < PARTY_SIZE && ScriptGiveMon(sp, level, ITEM_NONE) != MON_CANT_GIVE);
+            BwVarSet(dest, sp && NoteGift(ScriptGiveMon(sp, level, ITEM_NONE)));
             if (gPlayerPartyCount)
                 FlagSet(FLAG_SYS_POKEMON_GET);
             break;
@@ -3374,12 +3427,15 @@ again:
             BwFlex(Read16()); BwFlex(Read16()); BwFlex(Read16());   // unverified: the personality options (0x020186c8 not read)
             item = Item(Read16());
             ball = Item(Read16());
-            if (sp && gPlayerPartyCount < PARTY_SIZE && ScriptGiveMon(sp, level, item) != MON_CANT_GIVE)
+            if (sp && NoteGift(ScriptGiveMon(sp, level, item)))   // a full party: the PC (as 0x10C)
             {
                 if (ball && GetItemPocket(ball) == POCKET_POKE_BALLS)   // Black: when the ball item's class (field 15) is 4
                 {
                     u32 b = ItemIdToBallId(ball);
-                    SetMonData(&gPlayerParty[gPlayerPartyCount - 1], MON_DATA_POKEBALL, &b);
+                    if (sVm.gift == BW_GIFT_PC)
+                        SetBoxMonData(GetBoxedMonPtr(gSpecialVar_MonBoxId, gSpecialVar_MonBoxPos), MON_DATA_POKEBALL, &b);
+                    else
+                        SetMonData(&gPlayerParty[sVm.gift - 1], MON_DATA_POKEBALL, &b);
                 }
                 BwVarSet(dest, 1);
             }
@@ -4612,10 +4668,13 @@ again:
         // --- CallPokeNameInput(-> done, party slot, transition): the nickname screen for that Pokémon
         // (Black's handler reads them in that order)
         case 0x105:
-        {
+        {           // The slot is Black's party with only the gift in it (its starters: slot 0); ours has a team, so
+                    // a Pokémon this script just gave is the one named - in the party or the PC
             u16 dest = Read16(), slot = BwFlex(Read16());
             Read16();
-            if (slot >= gPlayerPartyCount || sVm.immediate)
+            if (sVm.gift)
+                slot = sVm.gift == BW_GIFT_PC ? PC_MON_CHOSEN : sVm.gift - 1;
+            if ((slot >= gPlayerPartyCount && slot != PC_MON_CHOSEN) || sVm.immediate)
             {
                 BwVarSet(dest, 0);
                 break;
@@ -5098,6 +5157,7 @@ static void StartIntroDemo(void)
 static bool32 StartScript(u16 zone, u16 scrid, bool32 immediate)
 {
     memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    sVm.gift = 0;
     if (zone >= BW_COUNT(Zones))
         return FALSE;
     sVm.zone = zone;

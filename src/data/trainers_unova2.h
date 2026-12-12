@@ -9006,7 +9006,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_161] =
     {
 #line 3304
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 3305
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 3306
@@ -9042,7 +9042,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_162] =
     {
 #line 3317
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 3318
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 3319
@@ -9078,7 +9078,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_163] =
     {
 #line 3330
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 3331
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 3332
@@ -9186,7 +9186,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_166] =
     {
 #line 3369
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 3370
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 3371
@@ -9227,7 +9227,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_167] =
     {
 #line 3384
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 3385
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 3386
@@ -9268,7 +9268,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_168] =
     {
 #line 3399
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 3400
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 3401
@@ -19391,7 +19391,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_368] =
     {
 #line 7089
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 7090
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 7091
@@ -19451,7 +19451,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_369] =
     {
 #line 7110
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 7111
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 7112
@@ -19511,7 +19511,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_370] =
     {
 #line 7131
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 7132
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 7133
@@ -19916,7 +19916,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_378] =
     {
 #line 7279
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 7280
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 7281
@@ -19984,7 +19984,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_379] =
     {
 #line 7301
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 7302
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 7303
@@ -20052,7 +20052,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_380] =
     {
 #line 7323
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 7324
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 7325
@@ -31659,7 +31659,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_588] =
     {
 #line 11576
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 11577
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 11578
@@ -31709,7 +31709,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_589] =
     {
 #line 11593
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 11594
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 11595
@@ -31759,7 +31759,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_590] =
     {
 #line 11610
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 11611
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 11612
@@ -36879,7 +36879,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_684] =
     {
 #line 13519
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 13520
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 13521
@@ -36987,7 +36987,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_685] =
     {
 #line 13561
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 13562
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 13563
@@ -37095,7 +37095,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_686] =
     {
 #line 13603
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 13604
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 13605
@@ -37554,7 +37554,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_693] =
     {
 #line 13783
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 13784
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 13785
@@ -37706,7 +37706,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_694] =
     {
 #line 13841
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 13842
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 13843
@@ -37858,7 +37858,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_695] =
     {
 #line 13899
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 13900
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 13901
@@ -38010,7 +38010,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_696] =
     {
 #line 13957
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 13958
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 13959
@@ -38162,7 +38162,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_697] =
     {
 #line 14015
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 14016
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 14017
@@ -38314,7 +38314,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_698] =
     {
 #line 14073
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 14074
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 14075
@@ -38583,7 +38583,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_701] =
     {
 #line 14177
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 14178
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 14179
@@ -38651,7 +38651,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_702] =
     {
 #line 14199
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 14200
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 14201
@@ -38719,7 +38719,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_703] =
     {
 #line 14221
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 14222
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 14223
@@ -45159,7 +45159,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_794] =
     {
 #line 16642
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 16643
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 16644
@@ -45227,7 +45227,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_795] =
     {
 #line 16664
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 16665
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 16666
@@ -45295,7 +45295,7 @@
     [DIFFICULTY_NORMAL][TRAINER_B2_RIVAL_796] =
     {
 #line 16686
-        .trainerName = _("Rival"),
+        .trainerName = _("Hugh"),
 #line 16687
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 16688

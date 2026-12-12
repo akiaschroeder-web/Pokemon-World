@@ -478,6 +478,8 @@ def _write_parties(rom, tdata, tparty, names, our_class, pics_of_class, pic_cons
         name = names[tid] if tid < len(names) else ''
         const = 'TRAINER_%s_%s_%d' % (P, ident(name) if name else 'X', tid)
         consts[tid] = const
+        if b2 and name == 'Rival':
+            name = 'Hugh'          # Black 2 lets you rename him ("Rival" stands in for that name); ours is Hugh
         pic = pics_of_class[cls] if cls < len(pics_of_class) else 0
         female = cls in B2_FEMALE_CLASSES if b2 else pic in FEMALE_PICS
         # Black's battle type: 1 double, 2 triple (Battle Type: Triples), 3 rotation: a triple battle here

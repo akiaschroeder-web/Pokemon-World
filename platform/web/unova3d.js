@@ -620,10 +620,12 @@
   // src/platform/web3d.c's Web3D battle piece). unova/battle/battle.json: bgs / stages [per season a
   // model key], models {key: model}, camera: Black's default battle camera and the platforms' places.
   var battle = { state: 'none', models: {} };
+  // Black 2's own backgrounds aren't converted yet (bw/battlebg.py): later Unova's battles use Black's
+  PW3D.battleBase = 'unova/';
   function loadBattle() {
     if (battle.state !== 'none') return battle;
     battle.state = 'loading';
-    fetch(PW3D.base + 'battle/battle.json').then(function (r) { return r.json(); })
+    fetch(PW3D.battleBase + 'battle/battle.json').then(function (r) { return r.json(); })
       .then(function (j) { battle.info = j; battle.state = 'ready'; })
       .catch(function (e) { battle.state = 'failed'; console.log('[battle] ' + e); });
     return battle;
@@ -632,7 +634,7 @@
     var m = battle.models[key];
     if (!m) {
       m = battle.models[key] = { state: 'loading' };
-      loadModel(PW3D.base + 'battle/', battle.info.models[key]).then(function (mm) { m.model = mm; m.state = 'ready'; })
+      loadModel(PW3D.battleBase + 'battle/', battle.info.models[key]).then(function (mm) { m.model = mm; m.state = 'ready'; })
         .catch(function (e) { m.state = 'failed'; console.log('[battle] ' + key + ' ' + e); });
     }
     return m.state === 'ready' ? m.model : null;

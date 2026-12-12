@@ -201,5 +201,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaSkip(int on)
 {
     if (on)
         UnovaTimeSkip_Begin();
+    if (on == 2)   // and instant text, for long scenes
+        gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT;
 }
 #endif

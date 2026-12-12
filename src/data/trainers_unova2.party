@@ -3301,7 +3301,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_RECOVER
 
 === TRAINER_B2_RIVAL_161 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -3314,7 +3314,7 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_B2_RIVAL_162 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -3327,7 +3327,7 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_B2_RIVAL_163 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -3366,7 +3366,7 @@ Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_B2_RIVAL_166 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -3381,7 +3381,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - MOVE_TAIL_WHIP
 
 === TRAINER_B2_RIVAL_167 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -3396,7 +3396,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - MOVE_TAIL_WHIP
 
 === TRAINER_B2_RIVAL_168 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -7086,7 +7086,7 @@ Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_B2_RIVAL_368 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -7107,7 +7107,7 @@ Level: 31
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_369 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -7128,7 +7128,7 @@ Level: 31
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_370 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -7276,7 +7276,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_B2_RIVAL_378 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -7298,7 +7298,7 @@ Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_B2_RIVAL_379 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -7320,7 +7320,7 @@ Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_B2_RIVAL_380 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -11573,7 +11573,7 @@ Level: 44
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_B2_RIVAL_588 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -11590,7 +11590,7 @@ Level: 18
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_589 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -11607,7 +11607,7 @@ Level: 18
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_590 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -13516,7 +13516,7 @@ Level: 33
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_B2_RIVAL_684 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -13558,7 +13558,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SCALD
 
 === TRAINER_B2_RIVAL_685 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -13600,7 +13600,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_REVENGE
 
 === TRAINER_B2_RIVAL_686 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -13780,7 +13780,7 @@ Level: 17
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_B2_RIVAL_693 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -13838,7 +13838,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SCALD
 
 === TRAINER_B2_RIVAL_694 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -13896,7 +13896,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_GRASS_KNOT
 
 === TRAINER_B2_RIVAL_695 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -13954,7 +13954,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_COIL
 
 === TRAINER_B2_RIVAL_696 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -14012,7 +14012,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SCALD
 
 === TRAINER_B2_RIVAL_697 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -14070,7 +14070,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_GRASS_KNOT
 
 === TRAINER_B2_RIVAL_698 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -14174,7 +14174,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - MOVE_FOCUS_BLAST
 
 === TRAINER_B2_RIVAL_701 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -14196,7 +14196,7 @@ Level: 41
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_702 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -14218,7 +14218,7 @@ Level: 41
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_703 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -16639,7 +16639,7 @@ Level: 60
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_B2_RIVAL_794 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -16661,7 +16661,7 @@ Level: 48
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_795 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
@@ -16683,7 +16683,7 @@ Level: 48
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_B2_RIVAL_796 ===
-Name: Rival
+Name: Hugh
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_B2_127
 Gender: Male
