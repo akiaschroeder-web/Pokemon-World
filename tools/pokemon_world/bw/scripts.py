@@ -45,10 +45,23 @@ def _b2_tables():
         opmap = {int(k, 16): int(v, 16) for k, v in json.load(open(os.path.join(here, 'b2_opmap.json'))).items()}
         sz = json.load(open(os.path.join(here, 'b2_sizes.json')))
         own = {int(k, 16): [_TYPE_OF_SIZE[n] for n in v] for k, v in sz['own'].items()}
-        # area commands (1000 on) differ per zone; the scanners don't know the zone: the longest variant
+        # area commands (1000 on) differ per zone (its command set: set_zone); unknown zone: the longest
         area = {int(k): [_TYPE_OF_SIZE[n] for n in max(v.values(), key=sum)] for k, v in sz['area'].items()}
-        _B2 = (opmap, own, area)
+        per_set = {int(k): {int(s): [_TYPE_OF_SIZE[n] for n in v2] for s, v2 in v.items()} for k, v in sz['area'].items()}
+        zone_set = {int(z): s for z, s in sz.get('zone_set', {}).items()}
+        _B2 = (opmap, own, area, per_set, zone_set)
     return _B2
+
+
+_ZONE = None
+
+
+def set_zone(zone):
+    """Black 2: the zone whose scripts are decoded next (its area commands' parameters; None: unknown).
+    Aspertia's 0x3E8 reads nothing, another set's 0x3E8 three values - decoding Aspertia's with those
+    swallowed the next command."""
+    global _ZONE
+    _ZONE = zone
 
 
 def decode(d, pc):
@@ -57,12 +70,15 @@ def decode(d, pc):
     import game
     op = struct.unpack_from('<H', d, pc)[0]
     if game.is_b2():
-        opmap, own, area = _b2_tables()
+        opmap, own, area, per_set, zone_set = _b2_tables()
         if op in opmap:
             op = opmap[op]
         elif op in own:
             return 0x10000 + op, own[op]
         elif op in area:
+            st = zone_set.get(_ZONE) if _ZONE is not None else None
+            if st is not None and st in per_set[op]:
+                return 0x10000 + op, per_set[op][st]
             return 0x10000 + op, area[op]
         else:
             return None
@@ -255,6 +271,8 @@ def to_script_string(codes, buffers=False, end_wait=False):
                 out += '\\l'
                 line += 1
                 scrolled = True
+            elif code == 0x0139:                # Black 2: the Join Avenue's name (the player names it there;
+                out += 'Join Avenue'            # ours keeps its own name until Join Avenue is reworked)
             elif buffers and 0x0100 <= code < 0x0300 and n:
                 out += '{STR_VAR_%d}' % min(3, codes[i + 3] + 1)   # word buffer (name, item, number...)
             elif code in (0x0100, 0x0101):      # trainer (player) name

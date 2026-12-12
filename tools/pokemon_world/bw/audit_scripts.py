@@ -87,6 +87,7 @@ F = collections.defaultdict(lambda: collections.defaultdict(list))   # kind -> k
 def note(kind, key, where):
     F[kind][key].append(where)
 for f, d in enumerate(narc):
+    scripts.set_zone(byfile[f]['zones'][0] if f in byfile and byfile[f]['zones'] else None)
     try: es = scripts.entries(d)
     except Exception: continue
     if len(es) > 3000: continue

@@ -6,13 +6,13 @@ the player starting where the scene starts (a step trigger's tiles, or beside th
 people where the zone's entities put them, and the moves of bw/movement.py (the table the game uses).
 It reports what our engine (src/bw_script.c) would do differently from Black:
 
-  player not moved   ActorSetGPos / ActorJumpToGPos on the player: ours leaves the player standing
-                     (SetActorPos), so the rest of the scene is played from the wrong tile
   actor missing      a person the scene moves isn't among our map's actors (LocalIdOf finds nothing,
-                     so they don't move): not converted (rail, map's limit) or on another of our maps
+                     so they don't move): not converted (rail, map's limit) or made by another scene
   start tile         a person's tile in our map.json isn't the one Black's entities give
   blocked / outside  a step, placement or walk ends on a blocked tile or off our maps of the zone
                      (a hint, not proof: Black lets scenes walk through furniture now and then)
+  camera             a scene camera move (EVCamera MoveTo) aiming off our maps of the zone, or more
+                     than 12 tiles from the player
   move table         a movement code whose action of ours moves a different number of tiles
 
 PYTHONPATH=~/pylib python3 tools/pokemon_world/bw/scene_audit.py [b2|black] [out.txt]
@@ -287,10 +287,6 @@ def replay(d, start, s0, report, zone, actors_here, b2):
             elif op in (0x6D, 0x7B, 0x247):                # ActorSetGPos / JumpToGPos (actor, x, y, z) / (actor, x, z, dir)
                 act = val(s, a[0])
                 x, z = (val(s, a[1]), val(s, a[3])) if op != 0x247 else (val(s, a[1]), val(s, a[2]))
-                if act == PLAYER:
-                    if op != 0x247 and x is not None and z is not None and s.pos.get(PLAYER) != (x, z):
-                        report('player not moved', 'to %s (ours leaves them at %s)' % ((x, z), s.pos.get(PLAYER, '?')), s)
-                    continue                               # ours doesn't move them: keep their tile
                 if act is None:
                     continue
                 need_actor(report, act, s, actors_here)
@@ -321,6 +317,15 @@ def replay(d, start, s0, report, zone, actors_here, b2):
                     if x is not None and z is not None:
                         s.pos[act] = (x, z)
                         check_tile(report, zone, 'walks to', act, (x, z), s)
+            elif op == 0x143:                              # EVCamera MoveTo: pitch, yaw, distance, x, y, z (fx32), frames
+                x, z = val(s, a[3]), val(s, a[5])
+                if x is not None and z is not None:
+                    t = (round(x / 65536.0), round(z / 65536.0))   # fx32 units, 16 to a tile
+                    p = s.pos.get(PLAYER)
+                    if zone.tile(*t) is None:
+                        report('camera', 'looks at %s, off our maps of the zone' % (t,), s)
+                    elif p and max(abs(t[0] - p[0]), abs(t[1] - p[1])) > 12:
+                        report('camera', 'looks at %s, %d tiles from the player at %s' % (t, max(abs(t[0] - p[0]), abs(t[1] - p[1])), p), s)
             elif op == 0x241:                              # companions walk with you (Cheren 250, Bianca 240)
                 s.made.add(val(s, a[0]))
             else:
@@ -338,13 +343,14 @@ def replay(d, start, s0, report, zone, actors_here, b2):
 
 
 def need_actor(report, act, s, actors_here):
-    if act in (PLAYER, COMPANION) or act in s.made or actors_here is None:
+    # (Black's Cheren 250 and Bianca 240 walk with you out of Nuvema: bw_script.c's companions)
+    if act in (PLAYER, COMPANION, 240, 250) or act in s.made or actors_here is None:
         return
     if act not in actors_here:
         n = NPCS.get(act)
         why = (('made by Black 2\'s command 0x%X' % s.skipped[act]) if n is None and act in s.skipped else
                'not one of the zone\'s people, not made in this script (an earlier scene\'s?)' if n is None else
-               'a rail person not converted' if n['rail'] else 'not on the player\'s map of ours (zone split) or not converted')
+               'a rail person not converted' if n['rail'] else 'not converted')
         report('actor missing', 'actor %d (%s)' % (act, why), s)
 
 
@@ -420,11 +426,22 @@ def main():
                     starts.append('%s (zone %d): actor %d starts at %s, ours %s' % (place, zid, uid, (n['x'], n['z']), (ox, oy)))
         if len(zone.rects) > 1:
             stats['split zones'] += 1
+        scripts.set_zone(zid)
         try:
             d = narc[Z.scripts]
             es = scripts.entries(d)
         except Exception:
             continue
+        # people any of the zone's scripts makes (ActorNew): another scene may move them later (our
+        # dynamic actors stay until the map is left: Aspertia's 251, made by script 29, walked by 30)
+        zone_made = set()
+        for e in es:
+            try:
+                for op, a in scripts.every_instruction(d, [e]):
+                    if op == 0x69 and len(a) > 3 and not is_var(a[3]):
+                        zone_made.add(a[3])
+            except Exception:
+                pass
         if len(es) > 3000:
             continue
         # where each script starts the player
@@ -445,16 +462,16 @@ def main():
             starts_here = begin.get(sid) or [(None, 1)]
             for p, facing in starts_here:
                 s = State()
-                s.calls, s.stack, s.cmp, s.vars, s.made, s.steps, s.skipped = [], [], None, {}, set(), 0, {}
+                s.calls, s.stack, s.cmp, s.vars, s.made, s.steps, s.skipped = [], [], None, {}, set(zone_made), 0, {}
                 s.pos = {uid: (n['x'], n['z']) for uid, n in npcs.items() if not n['rail']}
                 s.face = facing
-                here = None
+                # the zone's people on any of our maps of it: one on another map is brought over
+                # (bw_script.c's BorrowActor)
+                here = {}
+                for r in zone.rects:
+                    here.update(actors.get(r[0], {}))
                 if p:
                     s.pos[PLAYER] = p
-                    r = zone.map_at(*p)
-                    here = actors.get(r[0], {}) if r else None
-                elif len(zone.rects) == 1:
-                    here = actors.get(zone.rects[0][0], {})
 
                 def report(kind, detail, st, sid=sid):
                     found[kind][(place, zid, sid)].add(detail)
@@ -470,7 +487,7 @@ def main():
     lines += ['  ' + l for l in mt]
     lines.append('== start tile: %d people start elsewhere on our maps, or aren\'t on them' % len(starts))
     lines += ['  ' + l for l in starts]
-    for kind in ('player not moved', 'actor missing', 'outside', 'blocked'):
+    for kind in ('actor missing', 'camera', 'outside', 'blocked'):
         d = found.get(kind, {})
         lines.append('== %s: %d scripts' % (kind, len(d)))
         for (place, zid, sid), det in sorted(d.items()):
