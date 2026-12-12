@@ -778,7 +778,11 @@ static void BwCamUpdate(void)
         if (sBwCamZoneOverrideZone != sScene.zone)
             sBwCamZoneOverride = 0;
         if (fresh || (!sBwCam.evActive && !sBwCam.moving && !sBwCam.shakeState && !sBwCam.gateState))
+        {
             BwCamZoneDefaults();
+            if (BwRail_CameraAttached())
+                BwRail_CameraRefresh();   // on a rail: its camera, not the zone's (Black 2's Castelia)
+        }
         if (fresh)
         {
             memset(sBwCam.eyeOffset, 0, sizeof(sBwCam.eyeOffset));

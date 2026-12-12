@@ -88,6 +88,13 @@
       "elevation": 0,
       "dest_map": "MAP_UNOVA2_ROUTE7_1",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CELESTIAL_TOWER_Z339",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

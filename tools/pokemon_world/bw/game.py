@@ -20,7 +20,7 @@ B2_PATHS = {
     'a/0/6/2': 'a/0/6/1',   # weather light tables
     'a/0/7/2': 'a/0/7/1',   # trainer pictures, 8 files each
     'a/0/7/3': 'a/0/7/2',   # trainer back pictures, 8 files each
-    'a/0/7/9': 'a/0/7/8',   # rails
+    'a/0/7/9': 'a/0/7/8', 'a/1/0/9': 'a/1/1/0',   # rails
     'a/0/8/0': 'a/0/7/9',   # camera areas
     'a/0/9/0': 'a/0/8/9',   # trainer text index
     'a/0/9/2': 'a/0/9/1',   # trainer data

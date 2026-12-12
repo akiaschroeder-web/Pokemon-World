@@ -30,6 +30,13 @@
   ],
   "warp_events": [
     {
+      "x": 16,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z211",
+      "dest_warp_id": "1"
+    },
+    {
       "x": 8,
       "y": 24,
       "elevation": 0,

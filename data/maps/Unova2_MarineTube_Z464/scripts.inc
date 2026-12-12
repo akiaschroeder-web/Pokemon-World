@@ -7,6 +7,34 @@ Unova2_MarineTube_Z464_OnTransition:
 	call Unova2_MarineTube_Z464_OnLoad_1
 	end
 
+Unova2_MarineTube_Z464_EventScript_Npc0::
+	bwscript 464, 3
+	end
+
+Unova2_MarineTube_Z464_EventScript_Npc1::
+	bwscript 464, 7
+	end
+
+Unova2_MarineTube_Z464_EventScript_Npc2::
+	bwscript 464, 6
+	end
+
+Unova2_MarineTube_Z464_EventScript_Npc3::
+	bwscript 464, 8
+	end
+
+Unova2_MarineTube_Z464_EventScript_Npc4::
+	bwscript 464, 2
+	end
+
+Unova2_MarineTube_Z464_EventScript_Npc5::
+	bwscript 464, 4
+	end
+
+Unova2_MarineTube_Z464_EventScript_Npc6::
+	bwscript 464, 5
+	end
+
 Unova2_MarineTube_Z464_OnLoad_1:
 	bwscript_init 464, 1
 	return

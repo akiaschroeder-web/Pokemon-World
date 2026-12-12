@@ -1030,25 +1030,33 @@ static const u8 sB2Warps_Unova2_NacreneCity_Z25[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NacreneCity_Z26[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NacreneGate_Z27[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_NacreneGate_Z27[] = {0};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z28[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 1, 0, 0}, {11, 1, 0, 0}, {12, 1, 0, 0}, {13, 1, 0, 0}, {14, 1, 0, 0}, {15, 1, 0, 0}, {16, 1, 0, 0}, {17, 1, 0, 0}, {18, 1, 0, 0}, {19, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z29[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z29[] = {0, 1};
-static const u8 sB2Warps_Unova2_CasteliaCity_Z30[][4] = {{0, 6, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z30[][4] = {{0, 6, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z30[] = {0, 255, 255, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-static const u8 sB2Warps_Unova2_CasteliaCity_Z31[][4] = {{255, 0, 0, 0}, {255, 0, 0, 0}, {0, 1, 0, 0}, {1, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z31[][4] = {{0, 14, 0, 0}, {14, 14, 0, 0}, {28, 1, 0, 0}, {29, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z31[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z32[][4] = {{0, 6, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 8, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z32[] = {0};
-static const u8 sB2Warps_Unova2_CasteliaCity_Z33[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z33[][4] = {{0, 4, 0, 0}, {4, 1, 0, 0}, {5, 8, 0, 0}, {13, 4, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z33[] = {0, 1};
-static const u8 sB2Warps_Unova2_CasteliaCity_Z34[][4] = {{255, 0, 0, 0}, {0, 3, 0, 0}, {3, 3, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z34[][4] = {{0, 6, 0, 0}, {6, 3, 0, 0}, {9, 3, 0, 0}, {12, 14, 0, 0}, {26, 8, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z34[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
-static const u8 sB2Warps_Unova2_CasteliaCity_Z35[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z35[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 4, 0, 0}, {8, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z35[] = {0};
-static const u8 sB2Warps_Unova2_CasteliaCity_Z40[][4] = {{255, 0, 0, 0}, {255, 0, 0, 0}, {0, 2, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z36[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z37[][4] = {{0, 1, 0, 0}, {1, 7, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z38[][4] = {{0, 5, 0, 0}, {5, 5, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z39[][4] = {{0, 6, 0, 0}, {6, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z40[][4] = {{0, 3, 0, 0}, {3, 8, 0, 0}, {11, 2, 0, 0}};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z41[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z41[] = {0, 1, 2};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z42[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z42[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z43[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z43[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
+static const u8 sB2Warps_Unova2_CasteliaCity_Z44[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z44[] = {0, 1, 2};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z45[] = {0, 1};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z46[] = {0, 1};
@@ -1074,7 +1082,7 @@ static const u8 sB2Bgs_Unova2_CasteliaCity_Z59[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z60[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z60[] = {0, 1};
 static const u8 sB2Bgs_Unova2_CasteliaCity_Z61[] = {0, 1};
-static const u8 sB2Warps_Unova2_NimbasaCity[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 3, 0, 0}, {9, 1, 0, 0}, {10, 5, 0, 0}, {15, 1, 0, 0}, {16, 1, 0, 0}, {255, 0, 0, 0}, {17, 1, 0, 0}, {18, 1, 0, 0}, {19, 1, 0, 0}, {20, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_NimbasaCity[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 3, 0, 0}, {9, 1, 0, 0}, {10, 5, 0, 0}, {15, 1, 0, 0}, {16, 1, 0, 0}, {17, 1, 0, 0}, {18, 1, 0, 0}, {19, 1, 0, 0}, {20, 1, 0, 0}, {21, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_NimbasaCity[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z63[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_NimbasaCity_Z63[] = {0, 1};
@@ -1082,13 +1090,22 @@ static const u8 sB2Warps_Unova2_NimbasaCity_Z64[][4] = {{0, 4, 0, 0}, {4, 1, 0, 
 static const u8 sB2Bgs_Unova2_NimbasaCity_Z64[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z65[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_NimbasaCity_Z65[] = {0, 1, 2};
+static const u8 sB2Warps_Unova2_GearStation_Z66[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_GearStation_Z67[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z67[] = {0};
+static const u8 sB2Warps_Unova2_GearStation_Z68[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z68[] = {0};
+static const u8 sB2Warps_Unova2_GearStation_Z69[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z69[] = {0};
+static const u8 sB2Warps_Unova2_GearStation_Z70[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z70[] = {0};
+static const u8 sB2Warps_Unova2_GearStation_Z71[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z71[] = {0};
+static const u8 sB2Warps_Unova2_GearStation_Z72[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z72[] = {0};
+static const u8 sB2Warps_Unova2_GearStation_Z73[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z73[] = {0};
+static const u8 sB2Warps_Unova2_GearStation_Z74[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_GearStation_Z74[] = {0};
 static const u8 sB2Bgs_Unova2_BattleSubway_Z76[] = {0};
 static const u8 sB2Warps_Unova2_MusicalTheater_Z77[][4] = {{0, 3, 0, 0}};
@@ -1175,11 +1192,15 @@ static const u8 sB2Warps_Unova2_OpelucidGate_Z133[][4] = {{0, 3, 0, 0}, {3, 3, 0
 static const u8 sB2Bgs_Unova2_OpelucidGate_Z133[] = {0};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z134[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z135[][4] = {{0, 1, 1, 0}};
-static const u8 sB2Warps_Unova2_PokemonLeague_Z136[][4] = {{255, 0, 0, 0}, {0, 3, 0, 0}, {3, 3, 0, 0}};
-static const u8 sB2Warps_Unova2_PokemonLeague_Z137[][4] = {{0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_PokemonLeague_Z136[][4] = {{0, 9, 0, 0}, {9, 3, 0, 0}, {12, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_PokemonLeague_Z137[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_PokemonLeague_Z137[] = {0};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z138[][4] = {{0, 2, 0, 0}};
 static const u8 sB2Bgs_Unova2_PokemonLeague_Z138[] = {0};
+static const u8 sB2Warps_Unova2_PokemonLeague_Z140[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_PokemonLeague_Z141[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_PokemonLeague_Z142[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_PokemonLeague_Z143[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z144[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z146[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_UnityTower[][4] = {{0, 1, 0, 0}};
@@ -1245,14 +1266,18 @@ static const u8 sB2Warps_Unova2_DragonspiralTower_Z206[][4] = {{0, 2, 0, 0}, {2,
 static const u8 sB2Bgs_Unova2_DragonspiralTower_Z206[] = {0, 1, 2, 3, 4};
 static const u8 sB2Warps_Unova2_DragonspiralTower_Z207[][4] = {{0, 1, 0, 0}, {1, 1, 0, 1}};
 static const u8 sB2Bgs_Unova2_DragonspiralTower_Z207[] = {0, 1, 2, 3, 4, 5, 6, 7};
-static const u8 sB2Warps_Unova2_DragonspiralTower_Z208[][4] = {{0, 1, 0, 255}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_DragonspiralTower_Z208[][4] = {{0, 1, 0, 255}, {1, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_DragonspiralTower_Z208[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
+static const u8 sB2Warps_Unova2_DragonspiralTower_Z209[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_DragonspiralTower_Z210[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_DragonspiralTower_Z210[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
-static const u8 sB2Warps_Unova2_DragonspiralTower_Z212[][4] = {{255, 0, 0, 0}, {0, 1, 255, 0}};
+static const u8 sB2Warps_Unova2_DragonspiralTower_Z211[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_DragonspiralTower_Z212[][4] = {{0, 1, 255, 0}, {1, 1, 255, 0}};
 static const u8 sB2Bgs_Unova2_DragonspiralTower_Z212[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
 static const u8 sB2Warps_Unova2_DragonspiralTower_Z213[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Bgs_Unova2_DragonspiralTower_Z213[] = {0};
-static const u8 sB2Warps_Unova2_VictoryRoad_Z228[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_VictoryRoad_Z214[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_VictoryRoad_Z228[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_GiantChasm[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_GiantChasm[] = {0, 1};
 static const u8 sB2Warps_Unova2_GiantChasm_Z231[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
@@ -1270,15 +1295,28 @@ static const u8 sB2Warps_Unova2_P2Laboratory_Z239[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_P2Laboratory_Z239[] = {0};
 static const u8 sB2Warps_Unova2_UndellaBay[][4] = {{0, 2, 0, 0}};
 static const u8 sB2Bgs_Unova2_UndellaBay[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+static const u8 sB2Warps_Unova2_AbyssalRuins_Z241[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_AbyssalRuins_Z242[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_AbyssalRuins_Z243[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_AbyssalRuins_Z244[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_AbyssalRuins_Z245[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 3, 0, 0}, {9, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_SkyarrowBridge_Z249[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_BridgeGate_Z250[][4] = {{0, 3, 0, 0}, {3, 2, 0, 0}};
-static const u8 sB2Warps_Unova2_BridgeGate_Z251[][4] = {{0, 3, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_BridgeGate_Z251[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_BridgeGate_Z251[] = {0};
+static const u8 sB2Warps_Unova2_BridgeGate_Z252[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_BridgeGate_Z252[] = {0};
 static const u8 sB2Warps_Unova2_DriftveilDrawbridge_Z253[][4] = {{0, 7, 0, 0}, {7, 7, 0, 0}};
 static const u8 sB2Bgs_Unova2_DriftveilDrawbridge_Z253[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 static const u8 sB2Warps_Unova2_TubelineBridge_Z254[][4] = {{0, 18, 0, 0}, {18, 18, 0, 0}};
-static const u8 sB2Warps_Unova2_VillageBridge_Z255[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Warps_Unova2_VillageBridge_Z255[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 1, 0, 0}, {11, 1, 0, 0}, {12, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_VillageBridge_Z255[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
+static const u8 sB2Warps_Unova2_VillageBridge_Z256[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_VillageBridge_Z257[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_VillageBridge_Z258[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_VillageBridge_Z259[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_VillageBridge_Z260[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_VillageBridge_Z261[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_MarvelousBridge_Z263[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_MarvelousBridge_Z263[] = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 static const u8 sB2Warps_Unova2_NSCastle_Z273[][4] = {{0, 1, 0, 0}, {1, 4, 1, 0}, {5, 3, 1, 0}};
@@ -1374,11 +1412,15 @@ static const u8 sB2Warps_Unova2_Route7_1[][4] = {{0, 1, 0, 0}, {255, 0, 0, 0}, {
 static const u8 sB2Bgs_Unova2_Route7_1[] = {0, 1, 255, 255, 255, 2, 3, 255, 4, 5, 6, 7, 8, 9, 10, 11, 12, 255, 255, 255, 255, 255, 255, 255, 255, 13, 14};
 static const u8 sB2Warps_Unova2_Route7_2[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {255, 0, 0, 0}};
 static const u8 sB2Bgs_Unova2_Route7_2[] = {255, 255, 0, 1, 2, 255, 255, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 4, 5, 6, 7, 8, 9, 10, 11, 255, 255};
-static const u8 sB2Warps_Unova2_CelestialTower_Z338[][4] = {{0, 3, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_CelestialTower_Z338[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_CelestialTower_Z338[] = {0, 1, 2, 3, 4, 5, 6};
+static const u8 sB2Warps_Unova2_CelestialTower_Z339[][4] = {{0, 3, 255, 0}, {3, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_CelestialTower_Z339[] = {0, 1, 2, 3, 4, 5, 6, 7};
+static const u8 sB2Warps_Unova2_CelestialTower_Z340[][4] = {{0, 3, 1, 0}, {3, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_CelestialTower_Z340[] = {0, 1, 2, 3, 4, 5};
+static const u8 sB2Warps_Unova2_CelestialTower_Z341[][4] = {{0, 3, 255, 0}, {3, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_CelestialTower_Z341[] = {0, 1, 2, 3, 4, 255};
+static const u8 sB2Warps_Unova2_CelestialTower_Z342[][4] = {{0, 3, 1, 0}};
 static const u8 sB2Bgs_Unova2_CelestialTower_Z342[] = {0, 1};
 static const u8 sB2Warps_Unova2_Route7_Z343[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route7_Z344[][4] = {{0, 3, 0, 0}};
@@ -1473,7 +1515,7 @@ static const u8 sB2Warps_Unova2_UndellaTown[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, 
 static const u8 sB2Bgs_Unova2_UndellaTown[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26};
 static const u8 sB2Warps_Unova2_UndellaTown_Z413[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_UndellaTown_Z413[] = {0, 1, 2};
-static const u8 sB2Warps_Unova2_BridgeGate_Z414[][4] = {{0, 3, 0, 255}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_BridgeGate_Z414[][4] = {{0, 3, 0, 255}, {3, 3, 0, 1}};
 static const u8 sB2Bgs_Unova2_BridgeGate_Z414[] = {0, 1};
 static const u8 sB2Warps_Unova2_UndellaTown_Z415[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_UndellaTown_Z416[][4] = {{0, 3, 0, 0}};
@@ -1485,7 +1527,7 @@ static const u8 sB2Warps_Unova2_AnvilleTown_Z421[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_Route17_1[] = {255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 1, 255, 2, 3};
 static const u8 sB2Warps_Unova2_Route17_2[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_Route17_2[] = {0, 255, 1, 2, 3, 4, 5, 6, 7, 8, 9, 255, 10, 255, 255};
-static const u8 sB2Warps_Unova2_WhiteForest_Z424[][4] = {{0, 3, 0, 0}, {3, 4, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_WhiteForest_Z424[][4] = {{0, 3, 0, 0}, {3, 4, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_WhiteForest_Z424[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_WhiteForest_Z425[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_WhiteForest_Z425[] = {0, 1, 2};
@@ -1550,6 +1592,7 @@ static const u8 sB2Warps_Unova2_StrangeHouse_Z462[][4] = {{0, 3, 0, 0}, {3, 1, 1
 static const u8 sB2Bgs_Unova2_StrangeHouse_Z462[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_Route21[][4] = {{0, 2, 0, 0}, {2, 2, 0, 0}, {4, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_Route21[] = {0, 1, 2, 3, 4};
+static const u8 sB2Warps_Unova2_MarineTube_Z464[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_HumilauCity[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}};
 static const u8 sB2Bgs_Unova2_HumilauCity[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21};
 static const u8 sB2Warps_Unova2_HumilauCity_Z466[][4] = {{0, 3, 0, 0}};
@@ -1559,7 +1602,7 @@ static const u8 sB2Warps_Unova2_HumilauCity_Z468[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_HumilauCity_Z469[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_HumilauCity_Z470[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_HumilauCity_Z470[] = {0, 1, 2, 3};
-static const u8 sB2Warps_Unova2_BridgeGate_Z471[][4] = {{0, 3, 1, 0}, {255, 0, 0, 0}};
+static const u8 sB2Warps_Unova2_BridgeGate_Z471[][4] = {{0, 3, 1, 0}, {3, 3, 0, 255}};
 static const u8 sB2Bgs_Unova2_BridgeGate_Z471[] = {0, 1};
 static const u8 sB2Warps_Unova2_HumilauCity_Z472[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_HumilauCity_Z472[] = {0, 1, 2};
@@ -1573,6 +1616,7 @@ static const u8 sB2Warps_Unova2_Route23_2[][4] = {{255, 0, 0, 0}, {0, 2, 0, 0}, 
 static const u8 sB2Bgs_Unova2_Route23_2[] = {255, 255, 255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 255, 8, 255, 255, 9, 255, 10, 11, 12, 13, 14, 255};
 static const u8 sB2Warps_Unova2_Route23_Z476[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route23_Z477[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Warps_Unova2_WhiteTreehollow_Z478[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Bgs_Unova2_WhiteTreehollow_Z480[] = {0};
 static const u8 sB2Bgs_Unova2_BlackTower_Z481[] = {0};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z489[][4] = {{0, 5, 0, 0}};
@@ -1754,6 +1798,7 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_NACRENE_CITY_Z25, 1, 0, sB2Warps_Unova2_NacreneCity_Z25, NULL },
     { MAP_UNOVA2_NACRENE_CITY_Z26, 1, 0, sB2Warps_Unova2_NacreneCity_Z26, NULL },
     { MAP_UNOVA2_NACRENE_GATE_Z27, 2, 1, sB2Warps_Unova2_NacreneGate_Z27, sB2Bgs_Unova2_NacreneGate_Z27 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z28, 20, 23, sB2Warps_Unova2_CasteliaCity_Z28, NULL },
     { MAP_UNOVA2_CASTELIA_CITY_Z29, 1, 2, sB2Warps_Unova2_CasteliaCity_Z29, sB2Bgs_Unova2_CasteliaCity_Z29 },
     { MAP_UNOVA2_CASTELIA_CITY_Z30, 5, 13, sB2Warps_Unova2_CasteliaCity_Z30, sB2Bgs_Unova2_CasteliaCity_Z30 },
     { MAP_UNOVA2_CASTELIA_CITY_Z31, 4, 2, sB2Warps_Unova2_CasteliaCity_Z31, sB2Bgs_Unova2_CasteliaCity_Z31 },
@@ -1761,11 +1806,15 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_CASTELIA_CITY_Z33, 4, 2, sB2Warps_Unova2_CasteliaCity_Z33, sB2Bgs_Unova2_CasteliaCity_Z33 },
     { MAP_UNOVA2_CASTELIA_CITY_Z34, 5, 16, sB2Warps_Unova2_CasteliaCity_Z34, sB2Bgs_Unova2_CasteliaCity_Z34 },
     { MAP_UNOVA2_CASTELIA_CITY_Z35, 4, 1, sB2Warps_Unova2_CasteliaCity_Z35, sB2Bgs_Unova2_CasteliaCity_Z35 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z36, 1, 0, sB2Warps_Unova2_CasteliaCity_Z36, NULL },
+    { MAP_UNOVA2_CASTELIA_CITY_Z37, 2, 0, sB2Warps_Unova2_CasteliaCity_Z37, NULL },
+    { MAP_UNOVA2_CASTELIA_CITY_Z38, 2, 0, sB2Warps_Unova2_CasteliaCity_Z38, NULL },
+    { MAP_UNOVA2_CASTELIA_CITY_Z39, 2, 0, sB2Warps_Unova2_CasteliaCity_Z39, NULL },
     { MAP_UNOVA2_CASTELIA_CITY_Z40, 3, 0, sB2Warps_Unova2_CasteliaCity_Z40, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z41, 1, 3, NULL, sB2Bgs_Unova2_CasteliaCity_Z41 },
-    { MAP_UNOVA2_CASTELIA_CITY_Z42, 1, 3, NULL, sB2Bgs_Unova2_CasteliaCity_Z42 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z41, 1, 3, sB2Warps_Unova2_CasteliaCity_Z41, sB2Bgs_Unova2_CasteliaCity_Z41 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z42, 1, 3, sB2Warps_Unova2_CasteliaCity_Z42, sB2Bgs_Unova2_CasteliaCity_Z42 },
     { MAP_UNOVA2_CASTELIA_CITY_Z43, 1, 14, sB2Warps_Unova2_CasteliaCity_Z43, sB2Bgs_Unova2_CasteliaCity_Z43 },
-    { MAP_UNOVA2_CASTELIA_CITY_Z44, 1, 3, NULL, sB2Bgs_Unova2_CasteliaCity_Z44 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z44, 1, 3, sB2Warps_Unova2_CasteliaCity_Z44, sB2Bgs_Unova2_CasteliaCity_Z44 },
     { MAP_UNOVA2_CASTELIA_CITY_Z45, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z45 },
     { MAP_UNOVA2_CASTELIA_CITY_Z46, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z46 },
     { MAP_UNOVA2_CASTELIA_CITY_Z47, 1, 2, sB2Warps_Unova2_CasteliaCity_Z47, sB2Bgs_Unova2_CasteliaCity_Z47 },
@@ -1787,14 +1836,15 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_NIMBASA_CITY_Z63, 1, 2, sB2Warps_Unova2_NimbasaCity_Z63, sB2Bgs_Unova2_NimbasaCity_Z63 },
     { MAP_UNOVA2_NIMBASA_CITY_Z64, 3, 15, sB2Warps_Unova2_NimbasaCity_Z64, sB2Bgs_Unova2_NimbasaCity_Z64 },
     { MAP_UNOVA2_NIMBASA_CITY_Z65, 1, 3, sB2Warps_Unova2_NimbasaCity_Z65, sB2Bgs_Unova2_NimbasaCity_Z65 },
-    { MAP_UNOVA2_GEAR_STATION_Z67, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z67 },
-    { MAP_UNOVA2_GEAR_STATION_Z68, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z68 },
-    { MAP_UNOVA2_GEAR_STATION_Z69, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z69 },
-    { MAP_UNOVA2_GEAR_STATION_Z70, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z70 },
-    { MAP_UNOVA2_GEAR_STATION_Z71, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z71 },
-    { MAP_UNOVA2_GEAR_STATION_Z72, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z72 },
-    { MAP_UNOVA2_GEAR_STATION_Z73, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z73 },
-    { MAP_UNOVA2_GEAR_STATION_Z74, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z74 },
+    { MAP_UNOVA2_GEAR_STATION_Z66, 9, 9, sB2Warps_Unova2_GearStation_Z66, NULL },
+    { MAP_UNOVA2_GEAR_STATION_Z67, 1, 1, sB2Warps_Unova2_GearStation_Z67, sB2Bgs_Unova2_GearStation_Z67 },
+    { MAP_UNOVA2_GEAR_STATION_Z68, 1, 1, sB2Warps_Unova2_GearStation_Z68, sB2Bgs_Unova2_GearStation_Z68 },
+    { MAP_UNOVA2_GEAR_STATION_Z69, 1, 1, sB2Warps_Unova2_GearStation_Z69, sB2Bgs_Unova2_GearStation_Z69 },
+    { MAP_UNOVA2_GEAR_STATION_Z70, 1, 1, sB2Warps_Unova2_GearStation_Z70, sB2Bgs_Unova2_GearStation_Z70 },
+    { MAP_UNOVA2_GEAR_STATION_Z71, 1, 1, sB2Warps_Unova2_GearStation_Z71, sB2Bgs_Unova2_GearStation_Z71 },
+    { MAP_UNOVA2_GEAR_STATION_Z72, 1, 1, sB2Warps_Unova2_GearStation_Z72, sB2Bgs_Unova2_GearStation_Z72 },
+    { MAP_UNOVA2_GEAR_STATION_Z73, 1, 1, sB2Warps_Unova2_GearStation_Z73, sB2Bgs_Unova2_GearStation_Z73 },
+    { MAP_UNOVA2_GEAR_STATION_Z74, 1, 1, sB2Warps_Unova2_GearStation_Z74, sB2Bgs_Unova2_GearStation_Z74 },
     { MAP_UNOVA2_BATTLE_SUBWAY_Z76, 0, 1, NULL, sB2Bgs_Unova2_BattleSubway_Z76 },
     { MAP_UNOVA2_MUSICAL_THEATER_Z77, 1, 5, sB2Warps_Unova2_MusicalTheater_Z77, sB2Bgs_Unova2_MusicalTheater_Z77 },
     { MAP_UNOVA2_NIMBASA_CITY_Z79, 3, 0, sB2Warps_Unova2_NimbasaCity_Z79, NULL },
@@ -1858,6 +1908,10 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_POKEMON_LEAGUE_Z136, 3, 0, sB2Warps_Unova2_PokemonLeague_Z136, NULL },
     { MAP_UNOVA2_POKEMON_LEAGUE_Z137, 5, 1, sB2Warps_Unova2_PokemonLeague_Z137, sB2Bgs_Unova2_PokemonLeague_Z137 },
     { MAP_UNOVA2_POKEMON_LEAGUE_Z138, 1, 1, sB2Warps_Unova2_PokemonLeague_Z138, sB2Bgs_Unova2_PokemonLeague_Z138 },
+    { MAP_UNOVA2_POKEMON_LEAGUE_Z140, 1, 0, sB2Warps_Unova2_PokemonLeague_Z140, NULL },
+    { MAP_UNOVA2_POKEMON_LEAGUE_Z141, 1, 0, sB2Warps_Unova2_PokemonLeague_Z141, NULL },
+    { MAP_UNOVA2_POKEMON_LEAGUE_Z142, 1, 0, sB2Warps_Unova2_PokemonLeague_Z142, NULL },
+    { MAP_UNOVA2_POKEMON_LEAGUE_Z143, 1, 0, sB2Warps_Unova2_PokemonLeague_Z143, NULL },
     { MAP_UNOVA2_POKEMON_LEAGUE_Z144, 1, 0, sB2Warps_Unova2_PokemonLeague_Z144, NULL },
     { MAP_UNOVA2_POKEMON_LEAGUE_Z146, 1, 0, sB2Warps_Unova2_PokemonLeague_Z146, NULL },
     { MAP_UNOVA2_UNITY_TOWER, 1, 0, sB2Warps_Unova2_UnityTower, NULL },
@@ -1898,9 +1952,12 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z206, 2, 5, sB2Warps_Unova2_DragonspiralTower_Z206, sB2Bgs_Unova2_DragonspiralTower_Z206 },
     { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z207, 2, 8, sB2Warps_Unova2_DragonspiralTower_Z207, sB2Bgs_Unova2_DragonspiralTower_Z207 },
     { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z208, 2, 15, sB2Warps_Unova2_DragonspiralTower_Z208, sB2Bgs_Unova2_DragonspiralTower_Z208 },
-    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z210, 2, 14, NULL, sB2Bgs_Unova2_DragonspiralTower_Z210 },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z209, 2, 0, sB2Warps_Unova2_DragonspiralTower_Z209, NULL },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z210, 2, 14, sB2Warps_Unova2_DragonspiralTower_Z210, sB2Bgs_Unova2_DragonspiralTower_Z210 },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z211, 2, 0, sB2Warps_Unova2_DragonspiralTower_Z211, NULL },
     { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z212, 2, 12, sB2Warps_Unova2_DragonspiralTower_Z212, sB2Bgs_Unova2_DragonspiralTower_Z212 },
     { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z213, 1, 1, sB2Warps_Unova2_DragonspiralTower_Z213, sB2Bgs_Unova2_DragonspiralTower_Z213 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z214, 2, 0, sB2Warps_Unova2_VictoryRoad_Z214, NULL },
     { MAP_UNOVA2_VICTORY_ROAD_Z228, 2, 0, sB2Warps_Unova2_VictoryRoad_Z228, NULL },
     { MAP_UNOVA2_GIANT_CHASM, 1, 2, sB2Warps_Unova2_GiantChasm, sB2Bgs_Unova2_GiantChasm },
     { MAP_UNOVA2_GIANT_CHASM_Z231, 5, 23, sB2Warps_Unova2_GiantChasm_Z231, sB2Bgs_Unova2_GiantChasm_Z231 },
@@ -1913,12 +1970,24 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_P2LABORATORY, 2, 0, sB2Warps_Unova2_P2Laboratory, NULL },
     { MAP_UNOVA2_P2LABORATORY_Z239, 1, 1, sB2Warps_Unova2_P2Laboratory_Z239, sB2Bgs_Unova2_P2Laboratory_Z239 },
     { MAP_UNOVA2_UNDELLA_BAY, 1, 11, sB2Warps_Unova2_UndellaBay, sB2Bgs_Unova2_UndellaBay },
+    { MAP_UNOVA2_ABYSSAL_RUINS_Z241, 1, 0, sB2Warps_Unova2_AbyssalRuins_Z241, NULL },
+    { MAP_UNOVA2_ABYSSAL_RUINS_Z242, 1, 0, sB2Warps_Unova2_AbyssalRuins_Z242, NULL },
+    { MAP_UNOVA2_ABYSSAL_RUINS_Z243, 1, 0, sB2Warps_Unova2_AbyssalRuins_Z243, NULL },
+    { MAP_UNOVA2_ABYSSAL_RUINS_Z244, 1, 0, sB2Warps_Unova2_AbyssalRuins_Z244, NULL },
+    { MAP_UNOVA2_ABYSSAL_RUINS_Z245, 4, 0, sB2Warps_Unova2_AbyssalRuins_Z245, NULL },
+    { MAP_UNOVA2_SKYARROW_BRIDGE_Z249, 2, 20, sB2Warps_Unova2_SkyarrowBridge_Z249, NULL },
     { MAP_UNOVA2_BRIDGE_GATE_Z250, 2, 0, sB2Warps_Unova2_BridgeGate_Z250, NULL },
     { MAP_UNOVA2_BRIDGE_GATE_Z251, 2, 1, sB2Warps_Unova2_BridgeGate_Z251, sB2Bgs_Unova2_BridgeGate_Z251 },
-    { MAP_UNOVA2_BRIDGE_GATE_Z252, 2, 1, NULL, sB2Bgs_Unova2_BridgeGate_Z252 },
+    { MAP_UNOVA2_BRIDGE_GATE_Z252, 2, 1, sB2Warps_Unova2_BridgeGate_Z252, sB2Bgs_Unova2_BridgeGate_Z252 },
     { MAP_UNOVA2_DRIFTVEIL_DRAWBRIDGE_Z253, 2, 15, sB2Warps_Unova2_DriftveilDrawbridge_Z253, sB2Bgs_Unova2_DriftveilDrawbridge_Z253 },
     { MAP_UNOVA2_TUBELINE_BRIDGE_Z254, 2, 0, sB2Warps_Unova2_TubelineBridge_Z254, NULL },
     { MAP_UNOVA2_VILLAGE_BRIDGE_Z255, 9, 21, sB2Warps_Unova2_VillageBridge_Z255, sB2Bgs_Unova2_VillageBridge_Z255 },
+    { MAP_UNOVA2_VILLAGE_BRIDGE_Z256, 1, 0, sB2Warps_Unova2_VillageBridge_Z256, NULL },
+    { MAP_UNOVA2_VILLAGE_BRIDGE_Z257, 1, 0, sB2Warps_Unova2_VillageBridge_Z257, NULL },
+    { MAP_UNOVA2_VILLAGE_BRIDGE_Z258, 1, 0, sB2Warps_Unova2_VillageBridge_Z258, NULL },
+    { MAP_UNOVA2_VILLAGE_BRIDGE_Z259, 1, 0, sB2Warps_Unova2_VillageBridge_Z259, NULL },
+    { MAP_UNOVA2_VILLAGE_BRIDGE_Z260, 1, 0, sB2Warps_Unova2_VillageBridge_Z260, NULL },
+    { MAP_UNOVA2_VILLAGE_BRIDGE_Z261, 1, 0, sB2Warps_Unova2_VillageBridge_Z261, NULL },
     { MAP_UNOVA2_MARVELOUS_BRIDGE_Z263, 2, 9, sB2Warps_Unova2_MarvelousBridge_Z263, sB2Bgs_Unova2_MarvelousBridge_Z263 },
     { MAP_UNOVA2_NSCASTLE_Z273, 3, 0, sB2Warps_Unova2_NSCastle_Z273, NULL },
     { MAP_UNOVA2_NSCASTLE_Z274, 1, 44, sB2Warps_Unova2_NSCastle_Z274, sB2Bgs_Unova2_NSCastle_Z274 },
@@ -1981,10 +2050,10 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_ROUTE7_1, 3, 27, sB2Warps_Unova2_Route7_1, sB2Bgs_Unova2_Route7_1 },
     { MAP_UNOVA2_ROUTE7_2, 3, 27, sB2Warps_Unova2_Route7_2, sB2Bgs_Unova2_Route7_2 },
     { MAP_UNOVA2_CELESTIAL_TOWER_Z338, 2, 7, sB2Warps_Unova2_CelestialTower_Z338, sB2Bgs_Unova2_CelestialTower_Z338 },
-    { MAP_UNOVA2_CELESTIAL_TOWER_Z339, 2, 8, NULL, sB2Bgs_Unova2_CelestialTower_Z339 },
-    { MAP_UNOVA2_CELESTIAL_TOWER_Z340, 2, 6, NULL, sB2Bgs_Unova2_CelestialTower_Z340 },
-    { MAP_UNOVA2_CELESTIAL_TOWER_Z341, 2, 6, NULL, sB2Bgs_Unova2_CelestialTower_Z341 },
-    { MAP_UNOVA2_CELESTIAL_TOWER_Z342, 1, 2, NULL, sB2Bgs_Unova2_CelestialTower_Z342 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z339, 2, 8, sB2Warps_Unova2_CelestialTower_Z339, sB2Bgs_Unova2_CelestialTower_Z339 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z340, 2, 6, sB2Warps_Unova2_CelestialTower_Z340, sB2Bgs_Unova2_CelestialTower_Z340 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z341, 2, 6, sB2Warps_Unova2_CelestialTower_Z341, sB2Bgs_Unova2_CelestialTower_Z341 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z342, 1, 2, sB2Warps_Unova2_CelestialTower_Z342, sB2Bgs_Unova2_CelestialTower_Z342 },
     { MAP_UNOVA2_ROUTE7_Z343, 1, 0, sB2Warps_Unova2_Route7_Z343, NULL },
     { MAP_UNOVA2_ROUTE7_Z344, 1, 0, sB2Warps_Unova2_Route7_Z344, NULL },
     { MAP_UNOVA2_ROUTE8, 2, 25, sB2Warps_Unova2_Route8, sB2Bgs_Unova2_Route8 },
@@ -2095,6 +2164,7 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_REVERSAL_MOUNTAIN, 7, 13, sB2Warps_Unova2_ReversalMountain, sB2Bgs_Unova2_ReversalMountain },
     { MAP_UNOVA2_STRANGE_HOUSE_Z462, 2, 4, sB2Warps_Unova2_StrangeHouse_Z462, sB2Bgs_Unova2_StrangeHouse_Z462 },
     { MAP_UNOVA2_ROUTE21, 3, 5, sB2Warps_Unova2_Route21, sB2Bgs_Unova2_Route21 },
+    { MAP_UNOVA2_MARINE_TUBE_Z464, 2, 10, sB2Warps_Unova2_MarineTube_Z464, NULL },
     { MAP_UNOVA2_HUMILAU_CITY, 8, 22, sB2Warps_Unova2_HumilauCity, sB2Bgs_Unova2_HumilauCity },
     { MAP_UNOVA2_HUMILAU_CITY_Z466, 1, 0, sB2Warps_Unova2_HumilauCity_Z466, NULL },
     { MAP_UNOVA2_HUMILAU_CITY_Z467, 1, 1, sB2Warps_Unova2_HumilauCity_Z467, sB2Bgs_Unova2_HumilauCity_Z467 },
@@ -2109,6 +2179,7 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_ROUTE23_2, 4, 27, sB2Warps_Unova2_Route23_2, sB2Bgs_Unova2_Route23_2 },
     { MAP_UNOVA2_ROUTE23_Z476, 1, 0, sB2Warps_Unova2_Route23_Z476, NULL },
     { MAP_UNOVA2_ROUTE23_Z477, 1, 0, sB2Warps_Unova2_Route23_Z477, NULL },
+    { MAP_UNOVA2_WHITE_TREEHOLLOW_Z478, 1, 0, sB2Warps_Unova2_WhiteTreehollow_Z478, NULL },
     { MAP_UNOVA2_WHITE_TREEHOLLOW_Z480, 0, 1, NULL, sB2Bgs_Unova2_WhiteTreehollow_Z480 },
     { MAP_UNOVA2_BLACK_TOWER_Z481, 0, 1, NULL, sB2Bgs_Unova2_BlackTower_Z481 },
     { MAP_UNOVA2_ASPERTIA_CITY_Z489, 1, 0, sB2Warps_Unova2_AspertiaCity_Z489, NULL },

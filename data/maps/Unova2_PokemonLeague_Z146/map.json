@@ -125,21 +125,21 @@
       "y": 19,
       "elevation": 0,
       "dest_map": "MAP_UNOVA2_POKEMON_LEAGUE_Z136",
-      "dest_warp_id": "3"
+      "dest_warp_id": "12"
     },
     {
       "x": 7,
       "y": 19,
       "elevation": 0,
       "dest_map": "MAP_UNOVA2_POKEMON_LEAGUE_Z136",
-      "dest_warp_id": "3"
+      "dest_warp_id": "12"
     },
     {
       "x": 8,
       "y": 19,
       "elevation": 0,
       "dest_map": "MAP_UNOVA2_POKEMON_LEAGUE_Z136",
-      "dest_warp_id": "3"
+      "dest_warp_id": "12"
     }
   ],
   "coord_events": [],

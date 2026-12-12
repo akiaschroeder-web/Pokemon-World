@@ -905,6 +905,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpKantoLater[] =
 };
 
 #include "data/bw_debug_warps.h"   // sDebugMenu_Actions_WarpUnova (tools/pokemon_world/bw/heal.py)
+#include "data/b2_debug_warps.h"   // sDebugMenu_Actions_WarpUnova2: later Unova (bw/heal.py b2)
 
 // Galar (Sword and Shield Ultimate Plus): its heal locations, named by the town they respawn in (the hack's
 // town maps are mostly named Postwick_<n>); the Isle of Armor and the islands as the hack calls them
@@ -936,6 +937,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_WarpRegion[] =
     { COMPOUND_STRING("Hoenn…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpHoenn },
     { COMPOUND_STRING("Sinnoh…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpSinnoh },
     { COMPOUND_STRING("Unova…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpUnova },
+    { COMPOUND_STRING("Unova (2 yrs later)…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpUnova2 },
     { COMPOUND_STRING("Galar…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_WarpGalar },
     { NULL }
 };

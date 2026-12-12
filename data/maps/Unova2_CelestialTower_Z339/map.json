@@ -93,7 +93,36 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CELESTIAL_TOWER_Z338",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 16,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CELESTIAL_TOWER_Z338",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 16,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CELESTIAL_TOWER_Z338",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 19,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CELESTIAL_TOWER_Z340",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [
     {
       "type": "trigger",

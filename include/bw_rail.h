@@ -26,6 +26,7 @@ bool32 BwRail_SpriteWorldY(const struct Sprite *sprite, s32 *y);
 void BwRail_UpdateCamera(void);                     // from the 3D camera's frame (src/platform/web3d.c)
 bool32 BwRail_CameraAttached(void);
 void BwRail_SuspendCamera(bool32 suspend);
+void BwRail_CameraRefresh(void);
 bool32 BwRail_PlayerWorldPos(s32 *pos);             // fx32 x, y, z in Black's world
 // script commands (src/bw_script.c)
 bool32 BwRail_SetObjectRailPos(struct ObjectEvent *obj, u16 line, u16 front, u16 x);   // 0x7C / 0x7D

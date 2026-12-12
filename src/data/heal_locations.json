@@ -1089,6 +1089,206 @@
       "map": "MAP_POSTWICK_71_SWSH",
       "x": 7,
       "y": 32
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_ASPERTIA_CITY",
+      "map": "MAP_UNOVA2_ASPERTIA_CITY",
+      "x": 16,
+      "y": 36,
+      "respawn_map": "MAP_UNOVA2_ASPERTIA_CITY_Z435",
+      "respawn_npc": "7",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_FLOCCESY_TOWN",
+      "map": "MAP_UNOVA2_FLOCCESY_TOWN",
+      "x": 9,
+      "y": 54,
+      "respawn_map": "MAP_UNOVA2_FLOCCESY_TOWN_Z443",
+      "respawn_npc": "5",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_VIRBANK_CITY",
+      "map": "MAP_UNOVA2_VIRBANK_CITY",
+      "x": 18,
+      "y": 9,
+      "respawn_map": "MAP_UNOVA2_VIRBANK_CITY_Z454",
+      "respawn_npc": "3",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_CASTELIA_CITY",
+      "map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "x": 63,
+      "y": 64,
+      "respawn_map": "MAP_UNOVA2_CASTELIA_CITY_Z41",
+      "respawn_npc": "4",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_NIMBASA_CITY",
+      "map": "MAP_UNOVA2_NIMBASA_CITY",
+      "x": 22,
+      "y": 52,
+      "respawn_map": "MAP_UNOVA2_NIMBASA_CITY_Z65",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_DRIFTVEIL_CITY",
+      "map": "MAP_UNOVA2_DRIFTVEIL_CITY_1",
+      "x": 28,
+      "y": 29,
+      "respawn_map": "MAP_UNOVA2_DRIFTVEIL_CITY_Z99",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_MISTRALTON_CITY",
+      "map": "MAP_UNOVA2_MISTRALTON_CITY_2",
+      "x": 12,
+      "y": 17,
+      "respawn_map": "MAP_UNOVA2_MISTRALTON_CITY_Z109",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_LENTIMAS_TOWN",
+      "map": "MAP_UNOVA2_LENTIMAS_TOWN",
+      "x": 26,
+      "y": 17,
+      "respawn_map": "MAP_UNOVA2_LENTIMAS_TOWN_Z460",
+      "respawn_npc": "7",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_UNDELLA_TOWN",
+      "map": "MAP_UNOVA2_UNDELLA_TOWN",
+      "x": 56,
+      "y": 12,
+      "respawn_map": "MAP_UNOVA2_UNDELLA_TOWN_Z413",
+      "respawn_npc": "5",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_LACUNOSA_TOWN",
+      "map": "MAP_UNOVA2_LACUNOSA_TOWN",
+      "x": 20,
+      "y": 25,
+      "respawn_map": "MAP_UNOVA2_LACUNOSA_TOWN_Z407",
+      "respawn_npc": "5",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_OPELUCID_CITY",
+      "map": "MAP_UNOVA2_OPELUCID_CITY",
+      "x": 41,
+      "y": 45,
+      "respawn_map": "MAP_UNOVA2_OPELUCID_CITY_Z122",
+      "respawn_npc": "4",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_HUMILAU_CITY",
+      "map": "MAP_UNOVA2_HUMILAU_CITY",
+      "x": 7,
+      "y": 49,
+      "respawn_map": "MAP_UNOVA2_HUMILAU_CITY_Z472",
+      "respawn_npc": "6",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_POKEMON_LEAGUE",
+      "map": "MAP_UNOVA2_POKEMON_LEAGUE_Z136",
+      "x": 18,
+      "y": 48,
+      "respawn_map": "MAP_UNOVA2_POKEMON_LEAGUE_Z146",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_ICIRRUS_CITY",
+      "map": "MAP_UNOVA2_ICIRRUS_CITY_1",
+      "x": 24,
+      "y": 36,
+      "respawn_map": "MAP_UNOVA2_ICIRRUS_CITY_Z115",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_ACCUMULA_TOWN",
+      "map": "MAP_UNOVA2_ACCUMULA_TOWN",
+      "x": 28,
+      "y": 18,
+      "respawn_map": "MAP_UNOVA2_ACCUMULA_TOWN_Z398",
+      "respawn_npc": "2",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_STRIATON_CITY",
+      "map": "MAP_UNOVA2_STRIATON_CITY",
+      "x": 45,
+      "y": 12,
+      "respawn_map": "MAP_UNOVA2_STRIATON_CITY_Z8",
+      "respawn_npc": "1",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_NACRENE_CITY",
+      "map": "MAP_UNOVA2_NACRENE_CITY",
+      "x": 29,
+      "y": 22,
+      "respawn_map": "MAP_UNOVA2_NACRENE_CITY_Z20",
+      "respawn_npc": "2",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_BLACK_CITY",
+      "map": "MAP_UNOVA2_BLACK_CITY_Z0",
+      "x": 42,
+      "y": 38,
+      "respawn_map": "MAP_UNOVA2_BLACK_CITY_Z1",
+      "respawn_npc": "5",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_WHITE_FOREST",
+      "map": "MAP_UNOVA2_WHITE_FOREST_Z424",
+      "x": 45,
+      "y": 37,
+      "respawn_map": "MAP_UNOVA2_WHITE_FOREST_Z425",
+      "respawn_npc": "5",
+      "respawn_x": 7,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_UNOVA2_VICTORY_ROAD",
+      "map": "MAP_UNOVA2_VICTORY_ROAD_Z573",
+      "x": 43,
+      "y": 17,
+      "respawn_map": "MAP_UNOVA2_VICTORY_ROAD_Z602",
+      "respawn_npc": "2",
+      "respawn_x": 7,
+      "respawn_y": 12
     }
   ]
 }

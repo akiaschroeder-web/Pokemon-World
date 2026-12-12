@@ -299,6 +299,13 @@
       "elevation": 0,
       "dest_map": "MAP_UNOVA2_WHITE_FOREST_Z426",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_WHITE_TREEHOLLOW_Z478",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

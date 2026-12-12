@@ -19,6 +19,10 @@ Unova2_VillageBridge_Z255_EventScript_Npc2::
 	bwscript 255, 5
 	end
 
+Unova2_VillageBridge_Z255_EventScript_Npc3::
+	bwscript 255, 6
+	end
+
 Unova2_VillageBridge_Z255_EventScript_Npc4::
 	trainerbattle_single TRAINER_B2_LIZZY_727, Unova2_VillageBridge_Z255_EventScript_Npc4_Intro, Unova2_VillageBridge_Z255_EventScript_Npc4_Defeat
 	msgbox Unova2_VillageBridge_Z255_EventScript_Npc4_Post, MSGBOX_AUTOCLOSE
@@ -75,12 +79,20 @@ Unova2_VillageBridge_Z255_EventScript_Npc7_Defeat:
 Unova2_VillageBridge_Z255_EventScript_Npc7_Post:
 	.string "I'll draw how I want to draw!\nI'll live how I want to live!\lThat's the best way!$"
 
+Unova2_VillageBridge_Z255_EventScript_Npc8::
+	bwscript 255, 8
+	end
+
 Unova2_VillageBridge_Z255_EventScript_Npc9::
 	bwscript 255, 11
 	end
 
 Unova2_VillageBridge_Z255_EventScript_Npc10::
 	bwscript 255, 10
+	end
+
+Unova2_VillageBridge_Z255_EventScript_Npc11::
+	bwscript 255, 12
 	end
 
 Unova2_VillageBridge_Z255_EventScript_Npc12::
@@ -105,6 +117,10 @@ Unova2_VillageBridge_Z255_EventScript_Npc16::
 
 Unova2_VillageBridge_Z255_EventScript_Npc17::
 	finditem ITEM_BLUE_SHARD, 1
+	end
+
+Unova2_VillageBridge_Z255_EventScript_Npc18::
+	bwscript 255, 13
 	end
 
 Unova2_VillageBridge_Z255_EventScript_Npc19::
@@ -154,6 +170,10 @@ Unova2_VillageBridge_Z255_EventScript_Npc21_Defeat:
 
 Unova2_VillageBridge_Z255_EventScript_Npc21_Post:
 	.string "Someday I want to play a doubles match\nwith pairs of people and Pokémon.$"
+
+Unova2_VillageBridge_Z255_EventScript_Npc22::
+	bwscript 255, 15
+	end
 
 Unova2_VillageBridge_Z255_EventScript_Npc23::
 	bwscript 255, 16

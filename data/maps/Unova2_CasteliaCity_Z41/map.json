@@ -184,7 +184,29 @@
       "flag": "0x63DD"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 7,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 8,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "10"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

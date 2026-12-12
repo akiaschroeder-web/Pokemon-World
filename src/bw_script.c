@@ -156,6 +156,12 @@ static void SyncGame(void)
 }
 
 #define BW_B2 (SyncGame(), sGame)
+
+// is the map we're on one of Black 2's? (src/bw_rail.c picks its tables by it)
+bool32 BwScript_IsB2(void)
+{
+    return BW_B2;
+}
 #define BW_TAB(n) (BW_B2 ? sB2##n : sBw##n)
 #define BW_COUNT(n) (BW_B2 ? ARRAY_COUNT(sB2##n) : ARRAY_COUNT(sBw##n))
 // Our own helper flags (map replace, National Dex, roamers...) sit past each game's own: Black's
@@ -1254,6 +1260,19 @@ static void SkipSizes(const u8 *p)
     }
 }
 
+// Black 2's own commands we do handle (worked out from how its scripts use them): TRUE when done
+static bool32 B2OwnOp(u16 op)
+{
+    switch (op)
+    {
+    case 0x290: // (byte buffer): the rival's name into a word buffer; every one of Hugh's lines comes
+                // just after it ("{buffer}: ..."). Black 2's rival is always Hugh here.
+        StringCopy(Buffer(Read8()), COMPOUND_STRING("Hugh"));
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static u16 B2Op(u16 op)
 {
     if (op < ARRAY_COUNT(sB2OpMap))
@@ -1261,6 +1280,8 @@ static u16 B2Op(u16 op)
         u16 m = sB2OpMap[op];
         if (!(m & 0x8000))
             return m;
+        if (B2OwnOp(op))
+            return 0xFFFF;
         BW_TRACE("[b2] skip own %x at %u", op, Top()->pc - 2);
         SkipSizes(sB2ParamSizes[op]);
         return 0xFFFF;
@@ -1622,6 +1643,7 @@ static bool32 OpenShopMenu(u32 n, bool32 priced, bool32 bp)
 #include "data/bw_songs.h"
 #include "data/b2_songs.h"   // sB2Songs: Black 2's sound id -> MUS_B2_* or Black's MUS_BW_*
 #include "data/bw_item_pockets.h"   // sBwItemPocket: BW item -> its pocket (bw/items.py)
+#include "data/b2_demos.h"   // sB2DemoFrames: Black 2's
 #include "data/bw_demos.h"   // sBwDemoFrames: cutscene id -> its length (bw/demos.py)   // sBwSongs: BW sound id -> MUS_BW_* (import_bw.py)
 
 static u16 BwSong(u16 id)
@@ -3124,12 +3146,12 @@ again:
         {
             u16 id = BwFlex(Read16()), i;
             Read16();
-            for (i = 0; i < ARRAY_COUNT(sBwDemoFrames); i++)
-                if (sBwDemoFrames[i][0] == id)
+            for (i = 0; i < BW_COUNT(DemoFrames); i++)
+                if (BW_TAB(DemoFrames)[i][0] == id)
                     break;
-            if (i == ARRAY_COUNT(sBwDemoFrames))
+            if (i == BW_COUNT(DemoFrames))
                 break;
-            sVm.demoFrames = sBwDemoFrames[i][1];
+            sVm.demoFrames = BW_TAB(DemoFrames)[i][1];
             sVm.demoWaited = 0;
             Web3D_PlayDemo(id);
             sVm.wait = BW_WAIT_DEMO;

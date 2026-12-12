@@ -12,6 +12,58 @@ Unova2_CasteliaCity_Z28_OnFrameTable:
 	map_script_2 0x4CE2, 1, Unova2_CasteliaCity_Z28_OnFrame_20
 	.2byte 0
 
+Unova2_CasteliaCity_Z28_EventScript_Npc0::
+	bwscript 28, 2000
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc1::
+	bwscript 28, 10
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc2::
+	bwscript 28, 17
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc3::
+	bwscript 28, 16
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc4::
+	bwscript 28, 19
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc5::
+	bwscript 28, 11
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc6::
+	bwscript 28, 12
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc7::
+	bwscript 28, 13
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc8::
+	bwscript 28, 18
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc9::
+	bwscript 28, 14
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc10::
+	bwscript 28, 15
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc11::
+	bwscript 28, 21
+	end
+
+Unova2_CasteliaCity_Z28_EventScript_Npc12::
+	bwscript 28, 2000
+	end
+
 Unova2_CasteliaCity_Z28_OnLoad_23:
 	bwscript_init 28, 23
 	return

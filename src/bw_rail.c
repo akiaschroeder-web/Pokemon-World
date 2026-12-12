@@ -101,6 +101,11 @@ struct BwRailZone
 struct BwGridToRailWarp { u16 zone; u8 index, facing; u16 w, h; };
 
 #include "data/bw_rails.h"
+#include "data/b2_rails.h"   // Black 2's (the same format; its sin/cos table is Black's)
+
+bool32 BwScript_IsB2(void);
+#define RAIL_TAB(n) (BwScript_IsB2() ? sB2##n : sBw##n)
+#define RAIL_COUNT(n) (BwScript_IsB2() ? ARRAY_COUNT(sB2##n) : ARRAY_COUNT(sBw##n))
 
 // ---- Black's fixed-point helpers (NitroSDK in Black's ARM9, as disassembled) ----------------
 
@@ -932,9 +937,9 @@ static u16 CurrentMapKey(void)
 static const struct BwRailZone *RailZoneOf(u16 zone)
 {
     u32 i;
-    for (i = 0; i < ARRAY_COUNT(sBwRailZones); i++)
-        if (sBwRailZones[i].zone == zone)
-            return &sBwRailZones[i];
+    for (i = 0; i < RAIL_COUNT(RailZones); i++)
+        if (RAIL_TAB(RailZones)[i].zone == zone)
+            return &RAIL_TAB(RailZones)[i];
     return NULL;
 }
 
@@ -942,7 +947,7 @@ static bool32 SelectRailHere(void)
 {
     u16 zone = BwScript_CurrentZone();
     sRailZone = RailZoneOf(zone);
-    sRail = (sRailZone && sRailZone->rail < ARRAY_COUNT(sBwRails)) ? &sBwRails[sRailZone->rail] : NULL;
+    sRail = (sRailZone && sRailZone->rail < RAIL_COUNT(Rails)) ? &RAIL_TAB(Rails)[sRailZone->rail] : NULL;
     if (!sRail)
         sRailZone = NULL;
     return sRail != NULL;
@@ -2212,6 +2217,14 @@ void BwRail_SuspendCamera(bool32 suspend)       // 0x021bb260
     sCameraSuspended = suspend;
 }
 
+// the field camera went back to the zone's (a new zone id reached the page): the rail camera again
+// on the next tick, as when the player moves
+void BwRail_CameraRefresh(void)
+{
+    sCameraDirty = TRUE;
+    sCameraPending = TRUE;
+}
+
 #ifdef PLATFORM_WEB
 static s32 LerpFD(s32 v1, s32 v2, s32 front, s32 len)
 {
@@ -2750,9 +2763,9 @@ void BwRail_NoteWarp(s8 warpEventId, s16 x, s16 y)
     sEntryCode = 0;
     if (bw < 0)
         return;
-    for (i = 0; i < ARRAY_COUNT(sBwGridToRailWarps); i++)
+    for (i = 0; i < RAIL_COUNT(GridToRailWarps); i++)
     {
-        const struct BwGridToRailWarp *g = &sBwGridToRailWarps[i];
+        const struct BwGridToRailWarp *g = &RAIL_TAB(GridToRailWarps)[i];
         if (g->zone == zone && g->index == bw)
         {
             s32 k = warpEventId - BwScript_WarpEventOf(bw);

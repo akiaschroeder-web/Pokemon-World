@@ -56,11 +56,81 @@
   ],
   "warp_events": [
     {
+      "x": 13,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "18"
+    },
+    {
+      "x": 14,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "18"
+    },
+    {
+      "x": 15,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "18"
+    },
+    {
       "x": 20,
       "y": 46,
       "elevation": 0,
       "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z53",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 16,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 17,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 18,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z30",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 16,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 17,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 18,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_CASTELIA_CITY_Z28",
+      "dest_warp_id": "5"
     }
   ],
   "coord_events": [

@@ -75,6 +75,27 @@
       "elevation": 0,
       "dest_map": "MAP_UNOVA2_HUMILAU_CITY",
       "dest_warp_id": "7"
+    },
+    {
+      "x": 21,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_MARINE_TUBE_Z464",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 22,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_MARINE_TUBE_Z464",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 23,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_UNOVA2_MARINE_TUBE_Z464",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

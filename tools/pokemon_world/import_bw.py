@@ -556,7 +556,7 @@ def zone_warps(rom, zone):
             # and to arrive at (src/bw_rail.c puts the player on the rail); transition 'rail' marks it
             global RAIL_OF
             if RAIL_OF is None:
-                RAIL_OF = {} if bw_game.is_b2() else bw_rails.zone_rails(rom)   # Black 2's rails: not yet
+                RAIL_OF = bw_rails.zone_rails(rom)
             t = bw_rails.tile_of(RAIL_OF[zone.id], u16(r, 8), u16(r, 10), s16(r, 12)) if zone.id in RAIL_OF else None
             out.append(([t] if t else [], tz, tw, face, 'rail'))
             continue
@@ -844,10 +844,13 @@ def main():
         add_people(rom, zones, by_zone, people)
         write_music(rom, zones)
         write_game_maps(rom, maps, warp_event, places)
+        bw_rails.write_c(rom)                            # Black 2's rails (src/data/b2_rails.h)
+        bw_demos.write(rom)                              # Black 2's 3D cutscenes (graphics/unova2/demos)
+        bw_heal.main_b2()                                # Black 2's heal locations + debug warp list
         label = {gm.const: 'g' + gm.name for gm in maps}
         print('%d wild encounter tables' % encounters.write(rom, [(gm.const, gm.zone) for gm in maps], label.get, BASE_METATILES))
         vmdata.write(rom, sys.argv[1], zones, maps, places, decode_text, encounters.species_names())
-        print('Black 2: not converted yet: rails, cutscenes')
+        pass
         print('%d zones, %d maps' % (len(zones), len(maps)))
         return
     # Black's own key items first (so items.h knows them), then trainers, then the people on the maps

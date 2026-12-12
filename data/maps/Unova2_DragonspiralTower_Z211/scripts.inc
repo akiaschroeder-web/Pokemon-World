@@ -2,3 +2,15 @@
 Unova2_DragonspiralTower_Z211_MapScripts::
 	.byte 0
 
+Unova2_DragonspiralTower_Z211_EventScript_Npc0::
+	finditem ITEM_PP_MAX, 1
+	end
+
+Unova2_DragonspiralTower_Z211_EventScript_Npc1::
+	finditem ITEM_MAX_REVIVE, 1
+	end
+
+Unova2_DragonspiralTower_Z211_EventScript_Npc2::
+	finditem ITEM_TM02, 1
+	end
+
