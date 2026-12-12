@@ -162,6 +162,9 @@ NOT_BLACKS = {
             # its talk script the given one - not Black's ActorSetGPos (0x6D), which reads the same sizes
     0x25B,  # () 0x021aad44: Nimbasa Gym (overlay 92 0x021eeed4) lights the runway as far as the save's
             # progress says - not Black's 0x24F (Nuvema's birds), which reads the same (nothing)
+    0x269,  # () 0x021aae74: Castelia Gym (overlay 91), the vacuum at the player - not Black's 0x24F
+    0x291,  # (speaker) 0x021ab134: Virbank Gym (overlay 100) stops a speaker - not Black's 0x195
+    0x292,  # (actor) 0x021ab158: an actor's animation code 0x10 (Virbank Gym) - not Black's 0x195
 }
 
 

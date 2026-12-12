@@ -220,6 +220,99 @@ def zone_actors(arc, zone):
     return out
 
 
+B2_BURGH_ZONE = 29          # Castelia Gym's hall (zone 488: Burgh's room, overlay 91 too)
+B2_BURGH_REGIONS = 0x021ef8b0   # ov91: 9 x {u8 x, z, w, d; u32 kind; fx32 height} (0x021ef58c -> 0x021ba624)
+B2_BURGH_PODS = 0x021ef91c      # ov91: 16 x 9 bytes (0x021eedb4)
+B2_BURGH_COCOONS = 0x021ef7cc   # ov91: 2 x {u8 x, y, z} tiles (0x021ef5d0)
+B2_BURGH_POD_KIND = 0x1810001   # a region of this kind is a pod (the others are walkways)
+
+
+def burgh(rom, game):
+    """Black 2's Castelia Gym (overlay 91): its three floors, the pods' launches, the cocoons and the
+    launches' paths, as C (src/bw_cmds_b.inc's B2Burgh*)."""
+    import ndspy.narc
+
+    def files(p):
+        return [bytes(f) for f in ndspy.narc.NARC(rom.getFileByName(game.path(p))).files]
+    ov = rom.loadArm9Overlays()[91]
+    d, lo = bytes(ov.data), ov.ramAddress
+    # the hall's map chunk: zone -> matrix -> its one chunk; a GC container's two tile layers are the
+    # ground (height 0) and the floor above it (height 10); a tile {u16, u16, u16 behaviour, u16 flags}
+    zt = files('a/0/1/2')[0]
+    mat = files('a/0/0/9')[struct.unpack_from('<H', zt, B2_BURGH_ZONE * 0x30 + 4)[0]]
+    assert struct.unpack_from('<HH', mat, 4) == (1, 1)
+    chunk = files('a/0/0/8')[struct.unpack_from('<I', mat, 8)[0]]
+    assert chunk[:2] == b'GC'
+    offs = struct.unpack_from('<5I', chunk, 4)
+    floors = []
+    for layer in (1, 2):
+        t = chunk[offs[layer]:offs[layer + 1]]
+        w, h = struct.unpack_from('<HH', t, 0)
+        assert w == 32
+        rows = []
+        for z in range(h):
+            m = 0
+            for x in range(w):
+                beh, fl = struct.unpack_from('<HH', t, 4 + 8 * (z * w + x) + 4)
+                if not (beh == 0xFF or fl & 1):
+                    m |= 1 << x
+            rows.append(m)
+        floors.append(rows)
+    # height 20: the walkways (regions), less the pods standing on them
+    regions = [struct.unpack_from('<4BIi', d, B2_BURGH_REGIONS + 12 * k - lo) for k in range(9)]
+    assert all(r[5] == 20 << 16 for r in regions)
+    top = [0] * len(floors[0])
+    for want in (True, False):
+        for x0, z0, w, h, kind, _ in regions:
+            if (kind != B2_BURGH_POD_KIND) != want:
+                continue
+            for z in range(z0, z0 + h):
+                for x in range(x0, x0 + w):
+                    top[z] = top[z] | 1 << x if want else top[z] & ~(1 << x)
+    floors.append(top)
+    pods = [struct.unpack_from('<9B', d, B2_BURGH_PODS + 9 * k - lo) for k in range(16)]
+    cocoons = [struct.unpack_from('<3B', d, B2_BURGH_COCOONS + 3 * k - lo) for k in range(2)]
+    # the paths (a/1/3/5, loaded by 0x02015b88): u32 frames, u8 x 4, then per frame 9 floats - scale,
+    # rotation (degrees), translation; 0x021ef274 puts the ball (and the player) at the translation +
+    # (16, 0, 16) tiles, shown while the scale isn't 0
+    paths = []
+    for f in files('a/1/3/5')[:max(pd[0] for pd in pods) + 1]:
+        n = struct.unpack_from('<I', f, 0)[0]
+        pts = []
+        for k in range(n):
+            v = struct.unpack_from('<9f', f, 8 + 36 * k)
+            pts.append((int(round(v[6] * 4096)) + 0x100000, int(round(v[7] * 4096)), int(round(v[8] * 4096)) + 0x100000,
+                        int(v[0] + v[1] + v[2] > 0)))
+        paths.append(pts)
+    actors = []
+    e = files('a/1/2/5')[struct.unpack_from('<H', zt, B2_BURGH_ZONE * 0x30 + 0x16)[0]]
+    nf, nn = e[4], e[5]
+    for i in range(nn):
+        r = e[8 + 0x14 * nf + 0x24 * i:8 + 0x14 * nf + 0x24 * (i + 1)]
+        actors.append((struct.unpack_from('<H', r, 0)[0], struct.unpack_from('<i', r, 0x20)[0] >> 16))
+    out = ['', '// Castelia Gym (Black 2, zone %d; overlay 91): per floor (heights 0, 10, 20 tiles) the tiles one walks' % B2_BURGH_ZONE,
+           '// on, a row a word (bit x): the map chunk\'s two tile layers, and the walkways less the pods (0x%08x)' % B2_BURGH_REGIONS,
+           'static const u32 sB2BurghFloor[3][%d] =' % len(top), '{']
+    for fl in floors:
+        out.append('    {%s},' % ', '.join('0x%08X' % m for m in fl))
+    out += ['};', '// the pods (0x%08x): path file, way in (low) and out (high), flags (bit 0: from zone 488, bit 1:' % B2_BURGH_PODS,
+            '// backwards, >> 2: to the other zone), the pod, where it lands (x, height, z in tiles)',
+            'static const u8 sB2BurghPod[%d][9] =' % len(pods), '{']
+    out += ['    {%s},' % ', '.join(str(v) for v in pd) for pd in pods]
+    out += ['};', '// the cocoons (0x%08x): x, height, z in tiles' % B2_BURGH_COCOONS,
+            'static const u8 sB2BurghCocoon[2][3] = {%s};' % ', '.join('{%d, %d, %d}' % c for c in cocoons),
+            '// the hall\'s actors: actor, height (tiles)',
+            'static const s8 sB2BurghActor[%d][2] = {%s};' % (len(actors), ', '.join('{%d, %d}' % a for a in actors)),
+            '// the launches\' paths (a/1/3/5): per frame the ball\'s place (fx32) and whether it is shown',
+            'static const u16 sB2BurghPathStart[%d] = {%s};' % (len(paths) + 1, ', '.join(str(sum(len(q) for q in paths[:k])) for k in range(len(paths) + 1))),
+            'static const s32 sB2BurghPath[][4] =', '{']
+    for pts in paths:
+        out += ['    {%d, %d, %d, %d},' % v for v in pts]
+    out.append('};')
+    print('gimmicks: castelia (Black 2): %d pods, %d path frames' % (len(pods), sum(len(q) for q in paths)))
+    return out
+
+
 def write(rom):
     """rom: an ndspy NintendoDSRom of Black or Black 2 (its sets, graphics/unova2/gimmicks, b2_gimmicks.h)."""
     import ndspy.narc
@@ -268,6 +361,7 @@ def write(rom):
         header.append('    [%s_GIM_%s] = {%s},' % (pre, sets[i][0], ', '.join('{%s}' % ', '.join(str(x) for x in o) if o else '{0}' for o in fr)))
     header.append('};')
     if b2:
+        header += burgh(rom, game)
         with open('src/data/b2_gimmicks.h', 'w') as f:
             f.write('\n'.join(header) + '\n')
         return

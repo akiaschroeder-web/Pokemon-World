@@ -361,7 +361,41 @@ static const u16 sBwG3dZones[][2] =
 static const u16 sB2G3dZones[][2] =
 {
     {63, B2_GIM(ELESA)},
+    {29, B2_GIM(BURGH)},
+    {488, B2_GIM(BURGH)},
+    {455, B2_GIM(ROXIE)},
+    {502, B2_GIM(ROXIE)},
 };
+
+// --- Black 2: Virbank Gym, Roxie's stage (overlay 100; a/2/6/4). Three speakers, shown in the gym
+// (zone 502; the overlay loads in zone 455 too, hidden there), throbbing until 0x291 stops one.
+static const s32 sB2RoxieSpeaker[3][3] = {{118784, 0, 319488}, {995328, 0, 319488}, {929792, 73728, 102400}};
+
+static void B2RoxieStop(u32 n)               // 0x021eed10: both clips off, stopped, not looping
+{
+    u32 a;
+    for (a = 0; a < 2; a++)
+    {
+        BwG3dValid(n, a, FALSE);
+        BwG3dStop(n, a, TRUE);
+        BwG3dLoop(n, a, FALSE);
+    }
+}
+
+static void B2RoxieInit(void)                // 0x021eec80 -> 0x021eed80, 0x021eee4c
+{
+    u32 n, a;
+    for (n = 0; n < 3; n++)
+    {
+        BwG3dSetPos(n, sB2RoxieSpeaker[n]);
+        BwG3dShow(n, BwScript_CurrentZone() == 502);
+        for (a = 0; a < 2; a++)
+            BwG3dPlay(n, a, FALSE, 0);
+    }
+    if (BwVarGet(0x4002) == 1)               // the show is over: all three still
+        for (n = 0; n < 3; n++)
+            B2RoxieStop(n);
+}
 
 // --- Black 2: Nimbasa Gym, Elesa's runway (overlay 92; its models a/1/0/8, B2_GIM_ELESA). Objects: 0-3
 // the spotlights (0x021effc8), 4-6 the stage lights, 7-9 the displays (Elesa, the boy, the girl), 10-15
@@ -499,6 +533,8 @@ static void B2ElesaTick(void)
 }
 
 // Black 2's own commands for its gyms' gimmicks (bw_script.c's B2OwnOp); FALSE: not one of them
+static void B2BurghVacuum(void);
+
 static bool32 B2GimmickOp(u16 op)
 {
     bool32 elesa = sBwG3dKey == B2_GIM(ELESA);
@@ -538,6 +574,28 @@ static bool32 B2GimmickOp(u16 op)
         }
         return TRUE;
     }
+    case 0x268: // (cocoon) 0x021aae48 -> ov91 0x021eeedc: Castelia's cocoon n opens (its three clips run)
+    {
+        u32 n = Read8(), a;
+        if (sBwG3dKey == B2_GIM(BURGH) && n < 2)
+            for (a = 0; a < 3; a++)
+                BwG3dStop(n, a, FALSE);
+        return TRUE;
+    }
+    case 0x269: // () 0x021aae74 -> ov91 0x021ef3e4: the vacuum two tiles ahead of the player, SE 0x812
+        if (sBwG3dKey == B2_GIM(BURGH))
+            B2BurghVacuum();
+        return TRUE;
+    case 0x291: // (speaker) 0x021ab134 -> ov100 0x021eed10: Roxie's speaker stops
+    {
+        u16 n = BwFlex(Read16());
+        if (sBwG3dKey == B2_GIM(ROXIE) && n < 3)
+            B2RoxieStop(n);
+        return TRUE;
+    }
+    case 0x292: // (actor) 0x021ab158 -> ov100 0x021eed64: the actor's animation code 0x10 (0x02166fc8;
+        BwFlex(Read16());   // not done: ours has no such animation)
+        return TRUE;
     case 0x25F: // (k) 0x021aadc8: 0-2 the crowd's clip, 3 Elesa's display, 4 the player's, 5 / 6 the last
     {           // window light (fading in / at once), 7 / 8 the screen dimmed / back (not done)
         u16 k = BwFlex(Read16());
@@ -998,6 +1056,9 @@ static void BwG3dGymInit(u32 set)
 
 static void B2ElesaInit(void);
 static void B2ElesaTick(void);
+static void B2RoxieInit(void);
+static void B2BurghInit(void);
+static void B2BurghTick(void);
 
 static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each overlay's 0x021f36c0)
 {
@@ -1006,6 +1067,12 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
     {
     case B2_GIM(ELESA):              // Black 2's overlay 92 0x021ef060 / 0x021eec80
         B2ElesaInit();
+        break;
+    case B2_GIM(ROXIE):              // Black 2's overlay 100 0x021eec80
+        B2RoxieInit();
+        break;
+    case B2_GIM(BURGH):              // Black 2's overlay 91 0x021eec80 -> 0x021ef5d0
+        B2BurghInit();
         break;
     case BW_GIM_STRIATON:            // overlay 42 0x021f36c0
         for (i = 0; i < 9; i++)
@@ -1108,20 +1175,25 @@ static void BwNimbasaRiderPos(s32 *pos)
 // ours: the 2D camera (the people near it are spawned and drawn) to the tile of Black's world point, a
 // tile at a time (the 3D camera takes the exact point, BwScript_GimmickPlayerPos). Whole tiles: objects
 // spawned while our camera is between tiles would be put a few pixels off (GetMapCoordsFromSpritePos)
-static void BwNimbasaCameraTo(const s32 *pos)
+static void BwFieldCameraTo(const s32 *pos, s32 *camX, s32 *camY)
 {
     s16 ox, oy;
     s32 x, y;
     BwScript_ZoneOrigin(&ox, &oy);
     x = (pos[0] >> 16) - ox;
     y = (pos[2] >> 16) - oy;
-    while (x != sBwNimbasa.camX || y != sBwNimbasa.camY)
+    while (x != *camX || y != *camY)
     {
-        s32 sx = x > sBwNimbasa.camX ? 1 : x < sBwNimbasa.camX ? -1 : 0, sy = y > sBwNimbasa.camY ? 1 : y < sBwNimbasa.camY ? -1 : 0;
+        s32 sx = x > *camX ? 1 : x < *camX ? -1 : 0, sy = y > *camY ? 1 : y < *camY ? -1 : 0;
         MoveFieldCameraByPixels(sx * 16, sy * 16);
-        sBwNimbasa.camX += sx;
-        sBwNimbasa.camY += sy;
+        *camX += sx;
+        *camY += sy;
     }
+}
+
+static void BwNimbasaCameraTo(const s32 *pos)
+{
+    BwFieldCameraTo(pos, &sBwNimbasa.camX, &sBwNimbasa.camY);
 }
 
 static void BwNimbasaDebug(const char *what)   // the harness: where the camera and the people are
@@ -1675,6 +1747,338 @@ bool32 BwScript_GimmickTalk(void)
 }
 
 // the riding player's place for the 3D camera (src/platform/web3d.c)
+// --- Black 2: Castelia Gym, Burgh's honey pods (overlay 91; models a/1/3/5 8.., paths a/1/3/5 0-7).
+// The hall (zone 29) has three floors: the ground, the floor above it (10 tiles up: the map chunk's
+// second tile layer) and the walkways at 20 (height regions 0x021ef8b0). Walking at a pod - facing it,
+// its middle two tiles ahead on your floor (0x021eedb4) - fires you along the pod's path in the honey
+// ball (object 2; the vacuum, object 3, at the pod) to another pod, out of which you walk two tiles
+// (0x2153fa8: the way the pod's entry names). Two pods lead up into Burgh's room (zone 488: the change
+// at the path's frame 20, 0x021b9494), and in the room you walk into a pod to go back down (the map
+// changes first, 0x021ef06c, then the ride). Black's field tick is two of our frames: a path frame a tick.
+// The camera stays where it is for the flight (0x0216740c lets it go, 0x02167450 binds it to you again).
+// Ours: the player's floor (sB2Burgh.h) picks the walls every frame, as Driftveil's lifts do; the people
+// on a floor stand at its height and are in the way on it only; the ball and the player in it are drawn
+// without the path's rotation and scale (shown while the scale isn't 0); where you come out in Burgh's
+// room (a tile north of its pod, facing north) is ours - unverified.
+#define B2_BURGH_HALL 29
+#define B2_BURGH_ROOM 488
+static const s8 sB2BurghStep[4][2] = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};   // Black's ways: up, down, left, right
+static EWRAM_DATA struct
+{
+    u16 zone;            // zone + 1 h belongs to
+    s8 h;                // the player's floor (tiles)
+    u8 pod;              // the launch running (its pod + 1), or waiting for the hall to load
+    u8 state;
+    s16 frame;
+    s32 camX, camY;      // the 2D camera's tile (it moves to where you come out)
+} sB2Burgh = {0};
+
+static bool32 B2BurghGround(s32 x, s32 z, s32 h)
+{
+    u32 f = h >= 20 ? 2 : h >= 10 ? 1 : 0;
+    return x >= 0 && x < 32 && z >= 0 && z < (s32)ARRAY_COUNT(sB2BurghFloor[0]) && ((sB2BurghFloor[f][z] >> x) & 1);
+}
+
+static s32 B2BurghPlayerH(void)
+{
+    u16 zone = BwScript_CurrentZone();
+    if (sB2Burgh.zone != zone + 1)       // coming in (from the city, the room, a reload): the ground
+    {
+        sB2Burgh.zone = zone + 1;
+        sB2Burgh.h = 0;
+    }
+    return sB2Burgh.h;
+}
+
+static void B2BurghInit(void)           // 0x021ef5d0 (the hall only: the room has no models)
+{
+    u32 k, a;
+    for (k = 0; k < 4; k++)
+        BwG3dShow(k, FALSE);
+    if (BwScript_CurrentZone() != B2_BURGH_HALL)
+        return;
+    for (k = 0; k < 2; k++)             // the cocoons, open (their clips' last frames) with flags 0x109 / 0x10A
+    {
+        s32 pos[3];
+        pos[0] = (sB2BurghCocoon[k][0] << 16) + 0x8000;
+        pos[1] = sB2BurghCocoon[k][1] << 16;
+        pos[2] = (sB2BurghCocoon[k][2] << 16) + 0x8000;
+        BwG3dSetPos(k, pos);
+        BwG3dShow(k, TRUE);
+        for (a = 0; a < 3; a++)
+        {
+            BwG3dValid(k, a, TRUE);
+            BwG3dLoop(k, a, FALSE);
+            BwG3dStop(k, a, TRUE);
+            BwG3dSetFrame(k, a, BwFlagGet(0x109 + k) ? BwG3dLastFrame(k, a) : 0);
+        }
+    }
+    BwG3dValid(3, 0, TRUE);             // the vacuum: its clip once, then hidden (0x021ef524)
+    BwG3dLoop(3, 0, FALSE);
+    BwG3dStop(3, 0, TRUE);
+}
+
+static void B2BurghTick(void)
+{
+    if (!sBwG3d.o[3].hidden && BwG3dEnded(3, 0))
+        BwG3dShow(3, FALSE);
+}
+
+static void B2BurghCollision(void)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 h, x, z;
+    s16 ox, oy;
+    u32 i;
+    if (BwScript_CurrentZone() != B2_BURGH_HALL)
+        return;
+    h = B2BurghPlayerH();
+    BwScript_ZoneOrigin(&ox, &oy);
+    for (z = 0; z < 32; z++)
+        for (x = 0; x < 32; x++)
+            MapGridSetMetatileImpassabilityAt(x - ox + MAP_OFFSET, z - oy + MAP_OFFSET, !B2BurghGround(x, z, h));
+    for (i = 0; i < ARRAY_COUNT(sB2BurghActor); i++)
+    {
+        struct ObjectEvent *o = ActorObject(sB2BurghActor[i][0]);
+        if (o && o != pl)
+            o->currentElevation = o->previousElevation = sB2BurghActor[i][1] == h ? 3 : 14;
+    }
+}
+
+// the height a sprite stands at in the hall: the player's floor, a person's own
+static bool32 B2BurghSpriteY(const struct Sprite *sprite, s32 *y)
+{
+    u32 i;
+    if (BwScript_CurrentZone() != B2_BURGH_HALL)
+        return FALSE;
+    if (sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
+    {
+        *y = B2BurghPlayerH() << 16;
+        return TRUE;
+    }
+    for (i = 0; i < ARRAY_COUNT(sB2BurghActor); i++)
+    {
+        struct ObjectEvent *o = ActorObject(sB2BurghActor[i][0]);
+        if (o && &gSprites[o->spriteId] == sprite)
+        {
+            *y = sB2BurghActor[i][1] << 16;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static void FieldCB_B2BurghRoom(void)   // in Burgh's room: facing north
+{
+    ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], DIR_NORTH);
+    FieldCB_DefaultWarpExit();
+}
+
+static void B2BurghStartScript(void);
+
+static void FieldCB_B2BurghHall(void)   // down in the hall from the room: the ride goes on, hidden
+{
+    gObjectEvents[gPlayerAvatar.objectEventId].invisible = TRUE;
+    B2BurghStartScript();
+    ScriptContext_Stop();               // until the fade-in is over
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+// where a launch leaves you: two tiles out of the pod the way its entry names (from the room: back
+// where the way in stood), facing that way
+static void B2BurghExit(const u8 *p, u32 pod, s32 *x, s32 *z, u8 *way)
+{
+    if (p[2] & 1)
+    {
+        const u8 *q = sB2BurghPod[pod ^ 1];
+        u32 w = q[1] & 15;
+        *x = p[6] - 2 * sB2BurghStep[w][0];
+        *z = p[8] - 2 * sB2BurghStep[w][1];
+        *way = w ^ 1;
+    }
+    else
+    {
+        *way = (p[1] >> 4) & 3;
+        *x = p[6] + 2 * sB2BurghStep[*way][0];
+        *z = p[8] + 2 * sB2BurghStep[*way][1];
+    }
+}
+
+static void B2BurghVacuumAt(s32 x, s32 h, s32 z)   // 0x021ef3e4 (without its turn to the player's way)
+{
+    s32 pos[3];
+    pos[0] = (x << 16) + 0x8000;
+    pos[1] = h << 16;
+    pos[2] = (z << 16) + 0x8000;
+    BwG3dSetPos(3, pos);
+    BwG3dShow(3, TRUE);
+    BwG3dPlay(3, 0, FALSE, 0);
+    PlayBwSE(0x812, 0);
+}
+
+static void B2BurghVacuum(void)
+{
+    static const s8 sAhead[5][2] = {{0, 0}, {0, 2}, {0, -2}, {-2, 0}, {2, 0}};   // ours: S, N, W, E
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 ox, oy;
+    u32 d = pl->facingDirection <= DIR_EAST ? pl->facingDirection : 0;
+    BwScript_ZoneOrigin(&ox, &oy);
+    B2BurghVacuumAt(pl->currentCoords.x - MAP_OFFSET + ox + sAhead[d][0], B2BurghPlayerH(), pl->currentCoords.y - MAP_OFFSET + oy + sAhead[d][1]);
+}
+
+static bool8 B2BurghRideNative(void)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 pod = sB2Burgh.pod - 1;
+    const u8 *p = sB2BurghPod[pod];
+    s32 first = sB2BurghPathStart[p[0]], count = sB2BurghPathStart[p[0] + 1] - first;
+    bool32 back = (p[2] >> 1) & 1, from = p[2] & 1, cross = p[2] >> 2;
+    s32 x, z;
+    u8 way;
+    if (sB2Burgh.state == 3)            // warping: the map's load ends the script (ScriptContext_Init)
+        return FALSE;
+    if (!sB2Burgh.pod)
+        return TRUE;
+    switch (sB2Burgh.state)
+    {
+    case 0:
+        if (from && BwScript_CurrentZone() != B2_BURGH_HALL)
+        {
+            // the room's pods: down to the hall first (0x021ef0d4 0x021b9494), where you will come out
+            B2BurghExit(p, pod, &x, &z, &way);
+            sB2Burgh.zone = B2_BURGH_HALL + 1;
+            sB2Burgh.h = p[7];
+            if (!BwSetZoneWarp(B2_BURGH_HALL, x, z))
+            {
+                sB2Burgh.pod = 0;
+                return TRUE;
+            }
+            DoWarp();
+            gFieldCallback = FieldCB_B2BurghHall;
+            ResetInitialPlayerAvatarState();
+            sB2Burgh.state = 3;         // the script waits: the new map starts it again
+            break;
+        }
+        pl->invisible = TRUE;
+        if (!from)                      // the vacuum at the pod (the pod's zone script 1 does 0x269: not run here)
+            B2BurghVacuumAt(p[3], p[4], p[5]);
+        PlayBwSE(0x813, 0);             // 0x021ef1fa: the flight's SE
+        sB2Burgh.frame = back ? count - 1 : 0;
+        sB2Burgh.camX = gSaveBlock1Ptr->pos.x;
+        sB2Burgh.camY = gSaveBlock1Ptr->pos.y;
+        sB2Burgh.state = 1;
+        break;
+    case 1:                             // 0x021ef3b4: a path frame a tick
+    {
+        const s32 *pt;
+        if (gMain.vblankCounter1 & 1)
+            break;
+        pt = sB2BurghPath[first + sB2Burgh.frame];
+        BwG3dSetPos(2, pt);
+        BwG3dShow(2, pt[3]);
+        sB2Burgh.frame += back ? -1 : 1;
+        if (cross && !from && sB2Burgh.frame == 20)
+        {
+            // up into Burgh's room (0x021eefba: at frame 20): out by the room's pod for the way back
+            const u8 *q = sB2BurghPod[pod ^ 1];
+            sB2Burgh.pod = 0;
+            BwG3dShow(2, FALSE);
+            if (!BwSetZoneWarp(B2_BURGH_ROOM, q[3], q[5] - 1))
+                return TRUE;
+            DoWarp();
+            gFieldCallback = FieldCB_B2BurghRoom;
+            ResetInitialPlayerAvatarState();
+            sB2Burgh.state = 3;
+            break;
+        }
+        if (sB2Burgh.frame < 0 || sB2Burgh.frame >= count)
+            sB2Burgh.state = 2;
+        break;
+    }
+    case 2:                             // 0x021ef22c: landed - the ball goes, you walk out of the pod
+    {
+        s32 pos[3];
+        BwG3dShow(2, FALSE);
+        B2BurghExit(p, pod, &x, &z, &way);
+        pos[0] = x << 16;
+        pos[1] = 0;
+        pos[2] = z << 16;
+        BwFieldCameraTo(pos, &sB2Burgh.camX, &sB2Burgh.camY);
+        {
+            s16 ox, oy;
+            BwScript_ZoneOrigin(&ox, &oy);
+            MoveObjectEventToMapCoords(pl, x - ox + MAP_OFFSET, z - oy + MAP_OFFSET);
+        }
+        sB2Burgh.zone = BwScript_CurrentZone() + 1;
+        sB2Burgh.h = p[7];
+        ObjectEventTurn(pl, OurDir(way));
+        pl->invisible = FALSE;
+        BW_GIM_LOG("[gim] castelia: pod %d landed, out at %d,%d height %d", pod, x, z, p[7]);
+        sB2Burgh.pod = 0;
+        return TRUE;
+    }
+    }
+    return FALSE;
+}
+
+static void Script_B2BurghRide(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, B2BurghRideNative);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+static void B2BurghStartScript(void)
+{
+    static u8 sBuf[6];
+    u32 fn = (u32)(uintptr_t)Script_B2BurghRide;
+    sB2Burgh.state = 0;
+    sBuf[0] = SCR_OP_CALLNATIVE;
+    sBuf[1] = fn;
+    sBuf[2] = fn >> 8;
+    sBuf[3] = fn >> 16;
+    sBuf[4] = fn >> 24;
+    sBuf[5] = SCR_OP_END;
+    ScriptContext_SetupScript(sBuf);
+}
+
+// Walking at a pod (field_control_avatar.c: holding the way you face): 0x021eedb4's test - in the
+// hall the pod's middle two tiles ahead that way, on your floor; in the room the pod a tile ahead
+bool32 BwScript_GimmickPush(u8 dir)
+{
+    static const u8 sWay[5] = {0xFF, 1, 0, 2, 3};   // ours (DIR_SOUTH, NORTH, WEST, EAST) -> Black's
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 i, w, zone, from, n;
+    s32 x, z, h;
+    s16 ox, oy;
+    if (sBwG3dKey != B2_GIM(BURGH) || dir > DIR_EAST || sWay[dir] == 0xFF || sB2Burgh.pod)
+        return FALSE;
+    zone = BwScript_CurrentZone();
+    if (zone != B2_BURGH_HALL && zone != B2_BURGH_ROOM)
+        return FALSE;
+    from = zone == B2_BURGH_ROOM;
+    w = sWay[dir];
+    n = from ? 1 : 2;
+    h = from ? 0 : B2BurghPlayerH();
+    BwScript_ZoneOrigin(&ox, &oy);
+    x = pl->currentCoords.x - MAP_OFFSET + ox + n * sB2BurghStep[w][0];
+    z = pl->currentCoords.y - MAP_OFFSET + oy + n * sB2BurghStep[w][1];
+    for (i = 0; i < ARRAY_COUNT(sB2BurghPod); i++)
+    {
+        const u8 *p = sB2BurghPod[i];
+        if ((p[2] & 1) != from || p[3] != x || p[4] != h || p[5] != z)
+            continue;
+        if (!from && (p[1] & 15) != w)
+            continue;
+        if (i == 8 && !BwFlagGet(0x109))    // 0x021eee0a: the cocoon's pod opens with flag 0x109
+            continue;
+        BW_GIM_LOG("[gim] castelia: pod %d from %d,%d height %d way %d", i, x, z, h, w);
+        sB2Burgh.pod = i + 1;
+        B2BurghStartScript();
+        return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 BwScript_GimmickPlayerPos(s32 *pos)
 {
     if (sBwG3dKey != BW_GIM_NIMBASA || !sBwNimbasa.riding)
@@ -2104,6 +2508,8 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
 {
     u32 i, k;
     const struct ObjectEvent *o = NULL;
+    if (sBwG3dKey == B2_GIM(BURGH))
+        return B2BurghSpriteY(sprite, y);
     if (sBwG3dKey != BW_GIM_DRIFTVEIL && sBwG3dKey != BW_GIM_DRIFTVEIL_ENTRANCE)
         return FALSE;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -2153,6 +2559,8 @@ static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x02
 {
     if (set == B2_GIM(ELESA))
         B2ElesaTick();
+    if (set == B2_GIM(BURGH))
+        B2BurghTick();
     if (set == BW_GIM_NIMBASA)
         BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc
@@ -2174,6 +2582,8 @@ static void BwG3dCollision(u32 set)
     u32 i, x;
     if (set == BW_GIM_DRIFTVEIL)
         BwDriftveilCollision();
+    if (set == B2_GIM(BURGH))
+        B2BurghCollision();
     if (set != BW_GIM_STRIATON)
         return;
     for (i = 0; i < 3; i++)
