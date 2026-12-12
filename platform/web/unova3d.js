@@ -475,6 +475,7 @@
       props.forEach(function (pr, i) {
         var p = loadProp(pr.key);
         if (p.state !== 'ready') return;
+        if (PW3D.propHidden.length && propHiddenAt(pr, n)) return;
         var st = propState[n.name + ':' + i], clip = 0, f = 0;
         if (p.kind === 1 || (p.kind === 3 && !st)) {
           var len = Math.max(1, p.frames[0]); f = now % len;
@@ -492,8 +493,23 @@
     drawModels(list);
     propFrame++;
   }
+  // the kind the scripts name a building by: its resource type through Black's table (Black 2 0x0218357c,
+  // table 0x021ca920; Black's the same at 0x021d3dc4) - the League's lift, type 11, is kind 8, the PC's
+  // type 7 kind 4, doors (1, 2, 3, 13-15) kind 1
+  var PROP_KIND = [0, 1, 1, 1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1];
+  function propKind(t) { return t < 16 ? PROP_KIND[t] : 0; }
+  // hidden props (Black's BMSetVisible): the game's rules by type and matrix tile (pokeworld.js reads
+  // them from Web_GetPropVis each frame into PW3D.propHidden: [type, x, z, ...])
+  PW3D.propHidden = [];
+  function propHiddenAt(pr, n) {
+    var h = PW3D.propHidden, tx = (n.ox + pr.m[3]) / 16, tz = (n.oz + pr.m[11]) / 16;
+    for (var k = 0; k + 2 < h.length; k += 3)
+      if (h[k] === propKind(pr.type) && Math.abs(tx - h[k + 1] - 0.5) < 1.5 && Math.abs(tz - h[k + 2] - 0.5) < 1.5) return true;
+    return false;
+  }
   // the game asks for a prop's animation (src/bw_script.c): op 1 play clip `anim`, 2 the same backwards,
-  // 3 pause, 4 play it looping; the prop of BW type `type` (0xFFFF: any) standing on matrix tile (x, z)
+  // 3 pause, 4 play it looping; the prop of the scripts' kind `type` (propKind; 0xFFFF: any, 0xFFFE: a
+  // door of type 1 or 2) standing on matrix tile (x, z)
   var propSeq = -1, nearNow = [];
   PW3D.propCommand = function (seq, op, type, x, z, anim) {
     if (seq === propSeq) return propBusy;
@@ -502,7 +518,7 @@
     nearNow.forEach(function (n) {
       (n.chunk.info.props || []).forEach(function (pr, i) {
         var p = propModels[pr.key];
-        if (type === 0xFFFE ? (pr.type !== 1 && pr.type !== 2) : (type !== 0xFFFF && pr.type !== type)) return;
+        if (type === 0xFFFE ? (pr.type !== 1 && pr.type !== 2) : (type !== 0xFFFF && propKind(pr.type) !== type)) return;
         var tx = (n.ox + pr.m[3]) / 16, tz = (n.oz + pr.m[11]) / 16;
         var d = Math.max(Math.abs(tx - x - 0.5), Math.abs(tz - z - 0.5));
         if (d < bestD) { bestD = d; best = n.name + ':' + i; }
@@ -514,6 +530,15 @@
     return op === 4 ? propBusy : propBusy + 1;
   };
   PW3D.propBusy = function () { return propBusy; };
+  PW3D.debugProps = function () {   // testing: the near props, type @ matrix tile and whether hidden
+    var out = [];
+    nearNow.forEach(function (n) {
+      (n.chunk.info.props || []).forEach(function (pr) {
+        out.push(pr.key + ' t' + pr.type + ' @' + ((n.ox + pr.m[3]) / 16).toFixed(1) + ',' + ((n.oz + pr.m[11]) / 16).toFixed(1) + (propHiddenAt(pr, n) ? ' hidden' : ''));
+      });
+    });
+    return out;
+  };
 
   // --- Black's zone gimmick models (bw/gimmicks.py): the gyms' curtains and switches, N's Castle's Light
   // Stone, the Poke Balls of the scenes... The game keeps their state as Black's FLD_EXP_OBJ does

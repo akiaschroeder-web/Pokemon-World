@@ -162,6 +162,10 @@ var Module = typeof Module !== 'undefined' ? Module : {};
                              at: [s[p + 15] / 4096, s[p + 16] / 4096, s[p + 17] / 4096], halfFov: u[p + 18] } : null;
     // BW's animated buildings: words 24-29 a request from the scripts, word 30 back: how many play
     u[p + 30] = PW3D.propCommand(u[p + 24], u[p + 25], u[p + 26], s[p + 27], s[p + 28], u[p + 29]);
+    // hidden buildings (BMSetVisible): count, then type, x, z each
+    var hp = Module._Web_GetPropVis ? Module._Web_GetPropVis() >> 2 : 0, hid = [];
+    for (var hk = 0; hp && hk < s[hp] * 3; hk++) hid.push(s[hp + 1 + hk]);
+    PW3D.propHidden = hid;
     // Black's zone gimmick models (src/bw_cmds_b.inc's BwG3d state: set, count, anims per object, then per
     // object hidden, x, y, z, yaw and per animation valid, frame)
     PW3D.gimmicks = null;

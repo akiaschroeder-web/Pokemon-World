@@ -1272,8 +1272,49 @@ void Web3D_EndFrame(void)
     BwCamUpdate();   // Black's camera (event camera piece), after the sprites (it looks for the player's)
 }
 
+// shown / hidden buildings (Black's BMSetVisible: Web3D_PropCommand op 5), kept as rules by type and
+// matrix tile for the page (Web_GetPropVis: count, then type, x, z per hidden one) - several can come
+// in one frame (a map's on-load script), more than the one request word 24 carries
+#define MAX_PROP_HIDDEN 16
+static s32 sPropHidden[1 + MAX_PROP_HIDDEN * 3];
+
+EMSCRIPTEN_KEEPALIVE const void *Web_GetPropVis(void)
+{
+    return sPropHidden;
+}
+
+static void SetPropShown(u32 type, s32 x, s32 z, bool32 shown)
+{
+    s32 i, n = sPropHidden[0];
+    for (i = 0; i < n; i++)
+        if (sPropHidden[1 + i * 3] == (s32)type && sPropHidden[2 + i * 3] == x && sPropHidden[3 + i * 3] == z)
+        {
+            memmove(&sPropHidden[1 + i * 3], &sPropHidden[4 + i * 3], (n - i - 1) * 3 * sizeof(s32));
+            n--;
+            break;
+        }
+    if (!shown)
+    {
+        if (n == MAX_PROP_HIDDEN)   // full: the oldest goes
+        {
+            memmove(&sPropHidden[1], &sPropHidden[4], (n - 1) * 3 * sizeof(s32));
+            n--;
+        }
+        sPropHidden[1 + n * 3] = type;
+        sPropHidden[2 + n * 3] = x;
+        sPropHidden[3 + n * 3] = z;
+        n++;
+    }
+    sPropHidden[0] = n;
+}
+
 void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim)
 {
+    if (op == 5)
+    {
+        SetPropShown(type, x, z, anim);
+        return;
+    }
     sScene.propOp = op;
     sScene.propType = type;
     sScene.propX = x;

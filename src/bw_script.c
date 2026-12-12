@@ -2900,8 +2900,9 @@ static void BalloonOpenSE(u16 kind)
 }
 
 // The PC's screen: Black's sub-events find the building of resource type 7 (0x0218bcb0 maps it to the
-// PC kind 4 they ask 0x0218c638 for) within a tile of the player, and play one of its clips
-#define BW_BUILDING_PC 7
+// PC kind 4 they ask 0x0218c638 for) within a tile of the player, and play one of its clips (the page
+// takes the kind, as the scripts' BM commands give it)
+#define BW_BUILDING_PC 4
 static void PokecenPCAnim(u32 op, u32 clip)
 {
     s16 x = gSaveBlock1Ptr->pos.x, z = gSaveBlock1Ptr->pos.y;
@@ -4652,7 +4653,12 @@ again:
             Web3D_PropCommand(op == 0x12B ? 2 : 1, type, x, z, 0);
             break;
         }
-        case 0x12D: Read16(); Read16(); Read16(); Read16(); break;                       // SetVisible (not yet)
+        case 0x12D: // BMSetVisible(type, x, z, shown): the building on that tile shown or hidden (the page
+        {           // keeps it until told otherwise; Driftveil's, Castelia's, the Plasma Frigate's...)
+            u16 type = BwFlex(Read16()), x = BwFlex(Read16()), z = BwFlex(Read16()), on = BwFlex(Read16());
+            Web3D_PropCommand(5, type, x, z, on != 0);
+            break;
+        }
         case 0x126: Read16(); Read16(); Read16(); Read16(); break;                       // ChangeMdlID (not yet)
         case 0x125: break;                                                               // PlayHOFMachineSeq
 
