@@ -30,6 +30,7 @@
 #include "event_data.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
+#include "field_camera.h"
 #include "event_scripts.h"
 #include "egg_hatch.h"
 #include "field_message_box.h"
@@ -549,6 +550,8 @@ static u8 *Buffer(u8 index)
 #define B2_COMPANION_ACTOR 0xFE
 extern const u8 PW_Unova2_EventScript_FollowerTalk[];
 
+static u8 BorrowActor(u16 actor);
+
 static u8 LocalIdOf(u16 actor)
 {
     u32 i, j;
@@ -569,7 +572,7 @@ static u8 LocalIdOf(u16 actor)
             if (BW_TAB(MapActors)[i].ids[j][0] == actor)
                 return BW_TAB(MapActors)[i].ids[j][1];
     }
-    return 0;
+    return BorrowActor(actor);
 }
 
 #include "data/bw_movement.h"   // sBwMoveCodes: BW movement code -> ours (bw/movement.py)
@@ -1055,6 +1058,62 @@ static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
     }
 }
 
+// A zone we split over several maps (Driftveil, Mistralton...): a scene on one of them naming one of
+// the zone's people who stands on another is given a copy of them here, at the same zone position and
+// looking the same (a dynamic actor: the scene can walk them, turn them, remove them). Not while a map
+// loads, and not someone their flag hides.
+static u8 BorrowActor(u16 actor)
+{
+    const struct BwZoneMap *cur = CurrentZoneMap();
+    u32 i, j, k, n;
+    if (!cur || sVm.immediate)
+        return 0;
+    for (i = 0; i < BW_COUNT(ZoneMaps); i++)
+    {
+        const struct BwZoneMap *zm = &BW_TAB(ZoneMaps)[i];
+        const struct MapHeader *h;
+        if (zm->zone != cur->zone || zm->map == cur->map)
+            continue;
+        for (j = 0; j < BW_COUNT(MapActors); j++)
+        {
+            if (BW_TAB(MapActors)[j].map != zm->map)
+                continue;
+            for (k = 0; k < BW_TAB(MapActors)[j].count; k++)
+            {
+                u8 localId;
+                if (BW_TAB(MapActors)[j].ids[k][0] != actor)
+                    continue;
+                localId = BW_TAB(MapActors)[j].ids[k][1];
+                h = Overworld_GetMapHeaderByGroupAndId(zm->map >> 8, zm->map & 0xFF);
+                if (!h || !h->events)
+                    return 0;
+                for (n = 0; n < h->events->objectEventCount; n++)
+                {
+                    const struct ObjectEventTemplate *t = &h->events->objectEvents[n];
+                    u32 d;
+                    if (t->localId != localId)
+                        continue;
+                    if (t->flagId && FlagGet(t->flagId))
+                        return 0;
+                    for (d = 0; d < BW_DYN_ACTORS; d++)
+                        if (sDynActors[d] == 0)
+                            break;
+                    if (d == BW_DYN_ACTORS)
+                        return 0;
+                    sDynActors[d] = actor + 1;
+                    SpawnSpecialObjectEventParameterized(t->graphicsId, t->movementType, BW_DYN_LOCALID_FIRST + d,
+                                                         t->x + zm->x - cur->x + MAP_OFFSET,
+                                                         t->y + zm->y - cur->y + MAP_OFFSET, t->elevation);
+                    BW_TRACE("[bw] actor %d borrowed from map %d.%d", actor, zm->map >> 8, zm->map & 0xFF);
+                    return BW_DYN_LOCALID_FIRST + d;
+                }
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+
 static void SetActorPos(u16 actor, u16 x, u16 z, u16 dir, bool32 turn)
 {
     struct ObjectEvent *o;
@@ -1062,9 +1121,24 @@ static void SetActorPos(u16 actor, u16 x, u16 z, u16 dir, bool32 turn)
     if (BwPend(BW_PENDING_POS, actor, x, z, dir, 0, turn))
         return;
     o = ActorObject(actor);
-    if (!o || LocalIdOf(actor) == LOCALID_PLAYER)
-        return;            // the player stays where they are (moving them would leave the camera behind)
+    if (!o)
+        return;
     ToLocal(x, z, &lx, &ly);
+    if (LocalIdOf(actor) == LOCALID_PLAYER)
+    {
+        // the player (warp pads, a scene putting them somewhere): the field camera jumps along
+        // with them, then the camera object starts over on their sprite (no glide back)
+        s32 dx = lx + MAP_OFFSET - o->currentCoords.x, dy = ly + MAP_OFFSET - o->currentCoords.y;
+        if (dx || dy)
+        {
+            MoveFieldCameraByPixels(dx * 16, dy * 16);
+            MoveObjectEventToMapCoords(o, lx + MAP_OFFSET, ly + MAP_OFFSET);
+            CameraObjectReset();
+        }
+        if (turn)
+            ActorTurn(o, dir);
+        return;
+    }
     MoveObjectEventToMapCoords(o, lx + MAP_OFFSET, ly + MAP_OFFSET);
     if (turn)
         ActorTurn(o, dir);
@@ -1341,6 +1415,13 @@ static bool32 B2OwnOp(u16 op)
         u16 record = BwFlex(Read16()), buf = BwFlex(Read16());
         (void)record;
         StringCopy(Buffer(buf), B2HeroName());
+        return TRUE;
+    }
+    case 0x29A: // (buffer, party slot): that Pokémon's Nature into a word buffer (Aspertia's Nature reader:
+    {           // "Its Nature is {buffer}!")
+        u16 b = BwFlex(Read16()), slot = BwFlex(Read16());
+        if (slot < gPlayerPartyCount)
+            StringCopy(Buffer(b), gNaturesInfo[GetNature(&gPlayerParty[slot])].name);
         return TRUE;
     }
     case 0x2AF: // (-> var) (0x0216a85c): the difficulty (save 0x020104a4 -> 0x02010528); Gym Leaders battle
@@ -5163,6 +5244,10 @@ static bool32 StartScript(u16 zone, u16 scrid, bool32 immediate)
         return FALSE;
     sVm.zone = zone;
     sVm.immediate = immediate;
+    // BW's trainer-name text code shows word buffer 0; a scene whose filling command we skip (Black 2's
+    // area commands: Aspertia's "Hi, {name}!") would show nothing - so it starts as the player's name
+    if (!immediate)
+        StringCopy(gStringVar1, gSaveBlock2Ptr->playerName);
     BW_TRACE("[bw] start zone %d script %d%s", zone, scrid, immediate ? " (load)" : "");
     if (!immediate)
         SpawnCompanionsHere();

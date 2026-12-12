@@ -544,7 +544,21 @@ def write(rom):
             for si, suf in enumerate(('sp', 'su', 'au', 'wi')):
                 if md.name.endswith(suf):
                     mi['season'] = si
+            mi['_name'] = (md.name, len(md.nodes))     # (the same model's seasons: same tree)
             models.append(mi)
+        # model names are cut at 16 letters: Black 2's "plane_take_off_f..." seasons lost their suffix.
+        # Fours in a row with one name are the seasons, in the files' (alphabetical) order au sp su wi.
+        k = 0
+        while k < len(models):
+            n = 1
+            while k + n < len(models) and models[k + n]['_name'] == models[k]['_name']:
+                n += 1
+            if n % 4 == 0 and len(models[k]['_name'][0]) == 16 and all('season' not in m for m in models[k:k + n]):
+                for j, m in enumerate(models[k:k + n]):     # (its two seasonal sets: hangar, airfield)
+                    m['season'] = (2, 0, 1, 3)[j % 4]
+            k += n
+        for m in models:
+            del m['_name']
         with open('%s/d%d.json' % (OUT, demo), 'w') as f:
             json.dump({'frames': frames, 'camera': [[round(v, 3) for v in c] for c in camera], 'models': models}, f,
                       separators=(',', ':'))

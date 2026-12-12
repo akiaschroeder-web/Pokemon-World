@@ -610,7 +610,9 @@
     var cams = d.info.camera, f = Math.max(0, Math.min(cams.length - 1, frame));
     var c0 = cams[Math.floor(f)], c1 = cams[Math.min(cams.length - 1, Math.floor(f) + 1)], t = f - Math.floor(f);
     var cam = c0.map(function (v, i) { return v + (c1[i] - v) * t; });
-    var vp = mul(perspective(PW3D.demoFov * Math.PI / 180, canvas.width / canvas.height, 4, 40000), demoCamera(cam));
+    // near plane: a person is ~3 units tall here - at 4 a low camera (Black 2's cargo plane on the
+    // runway) lost the ground in front of it; far: the largest scenes reach ~3000 units
+    var vp = mul(perspective(PW3D.demoFov * Math.PI / 180, canvas.width / canvas.height, 0.5, 12000), demoCamera(cam));
     var season = new Date().getMonth() % 4;     // like BW: January is spring
     drawModels(d.models.filter(function (m) { return m.info.season === undefined || m.info.season === season; })
       .map(function (m) { return { model: m, frame: f, vp: vp }; }));
