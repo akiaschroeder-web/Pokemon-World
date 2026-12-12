@@ -2,3 +2,139 @@
 Unova2_Route6_1_MapScripts::
 	.byte 0
 
+Unova2_Route6_1_EventScript_Npc2::
+	bwscript 331, 3266
+	end
+
+Unova2_Route6_1_EventScript_Npc3::
+	bwscript 331, 3263
+	end
+
+Unova2_Route6_1_EventScript_Npc4::
+	bwscript 331, 3264
+	end
+
+Unova2_Route6_1_EventScript_Npc5::
+	bwscript 331, 3268
+	end
+
+Unova2_Route6_1_EventScript_Npc6::
+	bwscript 331, 3265
+	end
+
+Unova2_Route6_1_EventScript_Npc7::
+	bwscript 331, 3292
+	end
+
+Unova2_Route6_1_EventScript_Npc8::
+	bwscript 331, 2000
+	end
+
+Unova2_Route6_1_EventScript_Npc9::
+	bwscript 331, 6
+	end
+
+Unova2_Route6_1_EventScript_Npc10::
+	bwscript 331, 7
+	end
+
+Unova2_Route6_1_EventScript_Npc11::
+	finditem ITEM_MOON_STONE, 1
+	end
+
+Unova2_Route6_1_EventScript_Npc12::
+	finditem ITEM_ELIXIR, 1
+	end
+
+Unova2_Route6_1_EventScript_Npc13::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
+Unova2_Route6_1_EventScript_Npc14::
+	finditem ITEM_TM56, 1
+	end
+
+Unova2_Route6_1_EventScript_Npc16::
+	finditem ITEM_PP_UP, 1
+	end
+
+Unova2_Route6_1_EventScript_Npc17::
+	bwscript 331, 10520
+	end
+
+Unova2_Route6_1_EventScript_Npc18::
+	bwscript 331, 10520
+	end
+
+Unova2_Route6_1_EventScript_Npc19::
+	bwscript 331, 10520
+	end
+
+Unova2_Route6_1_EventScript_Npc20::
+	bwscript 331, 8
+	end
+
+Unova2_Route6_1_EventScript_Npc21::
+	bwscript 331, 9
+	end
+
+Unova2_Route6_1_EventScript_Sign1::
+	bwscript 331, 2
+	end
+
+Unova2_Route6_1_EventScript_Sign2::
+	bwscript 331, 3
+	end
+
+Unova2_Route6_1_EventScript_Sign5::
+	bwscript 331, 10799
+	end
+
+Unova2_Route6_1_EventScript_Sign6::
+	bwscript 331, 10799
+	end
+
+Unova2_Route6_1_EventScript_Sign13::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign14::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign15::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign16::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign17::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign18::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign19::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign20::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Sign21::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_1_EventScript_Trigger0::
+	bwscript 331, 4
+	end
+
+Unova2_Route6_1_EventScript_Trigger1::
+	bwscript 331, 5
+	end
+

@@ -2,3 +2,19 @@
 Unova2_StriatonCity_Z13_MapScripts::
 	.byte 0
 
+Unova2_StriatonCity_Z13_EventScript_Npc0::
+	bwscript 13, 2
+	end
+
+Unova2_StriatonCity_Z13_EventScript_Npc1::
+	bwscript 13, 1
+	end
+
+Unova2_StriatonCity_Z13_EventScript_Npc2::
+	bwscript 13, 3
+	end
+
+Unova2_StriatonCity_Z13_EventScript_Npc3::
+	bwscript 13, 4
+	end
+

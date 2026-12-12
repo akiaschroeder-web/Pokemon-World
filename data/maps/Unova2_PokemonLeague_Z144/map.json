@@ -13,7 +13,21 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ298",
+      "x": 16,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_PokemonLeague_Z144_EventScript_Npc0",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 15,
@@ -37,6 +51,34 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 43,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_PokemonLeague_Z144_EventScript_Trigger3"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 43,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_PokemonLeague_Z144_EventScript_Trigger4"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 43,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_PokemonLeague_Z144_EventScript_Trigger5"
+    }
+  ],
   "bg_events": []
 }

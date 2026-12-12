@@ -2,3 +2,55 @@
 Unova2_StriatonCity_Z15_MapScripts::
 	.byte 0
 
+Unova2_StriatonCity_Z15_EventScript_Npc0::
+	bwscript 15, 2
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Npc1::
+	bwscript 15, 3
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Npc2::
+	bwscript 15, 4
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Npc3::
+	bwscript 15, 5
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Npc4::
+	bwscript 15, 6
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign0::
+	bwscript 15, 1
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign1::
+	bwscript 15, 1
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign2::
+	bwscript 15, 1
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign3::
+	bwscript 15, 1
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign4::
+	bwscript 15, 1
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign5::
+	bwscript 15, 1
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign6::
+	bwscript 15, 1
+	end
+
+Unova2_StriatonCity_Z15_EventScript_Sign7::
+	bwscript 15, 1
+	end
+

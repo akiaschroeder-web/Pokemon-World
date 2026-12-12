@@ -2,3 +2,51 @@
 Unova2_RelicCastle_Z180_MapScripts::
 	.byte 0
 
+Unova2_RelicCastle_Z180_EventScript_Sign0::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign1::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign2::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign3::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign4::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign5::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign6::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign7::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign8::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign9::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign10::
+	bwscript 180, 0
+	end
+
+Unova2_RelicCastle_Z180_EventScript_Sign11::
+	bwscript 180, 0
+	end
+

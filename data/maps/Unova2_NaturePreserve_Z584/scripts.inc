@@ -2,3 +2,23 @@
 Unova2_NaturePreserve_Z584_MapScripts::
 	.byte 0
 
+Unova2_NaturePreserve_Z584_EventScript_Npc0::
+	bwscript 584, 2
+	end
+
+Unova2_NaturePreserve_Z584_EventScript_Npc1::
+	bwscript 584, 1
+	end
+
+Unova2_NaturePreserve_Z584_EventScript_Npc2::
+	finditem ITEM_MAX_POTION, 1
+	end
+
+Unova2_NaturePreserve_Z584_EventScript_Npc3::
+	finditem ITEM_BIG_NUGGET, 1
+	end
+
+Unova2_NaturePreserve_Z584_EventScript_Npc4::
+	finditem ITEM_RARE_CANDY, 1
+	end
+

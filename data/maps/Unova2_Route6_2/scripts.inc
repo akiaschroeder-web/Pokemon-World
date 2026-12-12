@@ -2,3 +2,55 @@
 Unova2_Route6_2_MapScripts::
 	.byte 0
 
+Unova2_Route6_2_EventScript_Npc0::
+	bwscript 331, 3752
+	end
+
+Unova2_Route6_2_EventScript_Npc1::
+	bwscript 331, 3267
+	end
+
+Unova2_Route6_2_EventScript_Npc15::
+	finditem ITEM_HEART_SCALE, 1
+	end
+
+Unova2_Route6_2_EventScript_Sign0::
+	bwscript 331, 1
+	end
+
+Unova2_Route6_2_EventScript_Sign3::
+	bwscript 331, 10798
+	end
+
+Unova2_Route6_2_EventScript_Sign4::
+	bwscript 331, 10798
+	end
+
+Unova2_Route6_2_EventScript_Sign7::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_2_EventScript_Sign8::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_2_EventScript_Sign9::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_2_EventScript_Sign10::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_2_EventScript_Sign11::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_2_EventScript_Sign12::
+	bwscript 331, 0
+	end
+
+Unova2_Route6_2_EventScript_Trigger2::
+	bwscript 331, 10860
+	end
+

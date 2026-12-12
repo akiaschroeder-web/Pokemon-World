@@ -13,7 +13,60 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ67",
+      "x": 12,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ355",
+      "x": 10,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Npc1",
+      "flag": "0x62F1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "x": 2,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Npc2",
+      "flag": "0x62F2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ61",
+      "x": 15,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Npc3",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 18,
@@ -30,6 +83,124 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 19,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 19,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 19,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 10,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 11,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 12,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 13,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 14,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 15,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 16,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 17,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 18,
+      "elevation": 0,
+      "var": "0x4CB2",
+      "var_value": "3",
+      "script": "Unova2_CasteliaCity_Z40_EventScript_Trigger1"
+    }
+  ],
   "bg_events": []
 }

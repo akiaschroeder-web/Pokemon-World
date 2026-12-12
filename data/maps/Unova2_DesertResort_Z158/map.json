@@ -13,7 +13,281 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ83",
+      "x": 75,
+      "y": 48,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ183",
+      "x": 64,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ49",
+      "x": 16,
+      "y": 63,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ37",
+      "x": 77,
+      "y": 53,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ36",
+      "x": 63,
+      "y": 75,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ51",
+      "x": 81,
+      "y": 74,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ184",
+      "x": 23,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc6",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ48",
+      "x": 45,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc7",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ48",
+      "x": 28,
+      "y": 58,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc8",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ49",
+      "x": 56,
+      "y": 57,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc9",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 24,
+      "y": 56,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc10",
+      "flag": "0x6482"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 44,
+      "y": 55,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc11",
+      "flag": "0x6483"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 85,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc12",
+      "flag": "0x6484"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 9,
+      "y": 82,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc13",
+      "flag": "0x6485"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 44,
+      "y": 86,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc14",
+      "flag": "0x6486"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 57,
+      "y": 77,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc15",
+      "flag": "0x6487"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 59,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc16",
+      "flag": "0x6488"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 22,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc17",
+      "flag": "0x6489"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ46",
+      "x": 77,
+      "y": 79,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc18",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ48",
+      "x": 33,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc19",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ36",
+      "x": 37,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DesertResort_Z158_EventScript_Npc20",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 82,
@@ -45,5 +319,166 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 84,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign6"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 72,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign7"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 72,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign8"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 79,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign9"
+    },
+    {
+      "type": "sign",
+      "x": 42,
+      "y": 84,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign10"
+    },
+    {
+      "type": "sign",
+      "x": 39,
+      "y": 83,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign11"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 79,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign12"
+    },
+    {
+      "type": "sign",
+      "x": 72,
+      "y": 72,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign13"
+    },
+    {
+      "type": "sign",
+      "x": 52,
+      "y": 76,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign14"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 58,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign15"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 67,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign16"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 56,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign17"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign18"
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 48,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign19"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 43,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign20"
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 72,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign21"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 72,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign22"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign23"
+    },
+    {
+      "type": "sign",
+      "x": 60,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign24"
+    },
+    {
+      "type": "sign",
+      "x": 49,
+      "y": 51,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DesertResort_Z158_EventScript_Sign25"
+    }
+  ]
 }

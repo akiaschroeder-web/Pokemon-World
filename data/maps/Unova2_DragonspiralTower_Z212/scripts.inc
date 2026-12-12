@@ -2,3 +2,55 @@
 Unova2_DragonspiralTower_Z212_MapScripts::
 	.byte 0
 
+Unova2_DragonspiralTower_Z212_EventScript_Npc0::
+	finditem ITEM_COMET_SHARD, 1
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign0::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign1::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign2::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign3::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign4::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign5::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign6::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign7::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign8::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign9::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign10::
+	bwscript 212, 0
+	end
+
+Unova2_DragonspiralTower_Z212_EventScript_Sign11::
+	bwscript 212, 0
+	end
+

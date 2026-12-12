@@ -2,3 +2,59 @@
 Unova2_VictoryRoad_Z591_MapScripts::
 	.byte 0
 
+Unova2_VictoryRoad_Z591_EventScript_Npc0::
+	finditem ITEM_RARE_CANDY, 1
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Npc1::
+	finditem ITEM_PP_MAX, 1
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign0::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign1::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign2::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign3::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign4::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign5::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign6::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign7::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign10::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign11::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign12::
+	bwscript 591, 0
+	end
+
+Unova2_VictoryRoad_Z591_EventScript_Sign13::
+	bwscript 591, 0
+	end
+

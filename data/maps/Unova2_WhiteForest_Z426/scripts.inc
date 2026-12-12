@@ -2,3 +2,19 @@
 Unova2_WhiteForest_Z426_MapScripts::
 	.byte 0
 
+Unova2_WhiteForest_Z426_EventScript_Npc0::
+	bwscript 426, 1
+	end
+
+Unova2_WhiteForest_Z426_EventScript_Npc1::
+	bwscript 426, 2
+	end
+
+Unova2_WhiteForest_Z426_EventScript_Npc2::
+	bwscript 426, 3
+	end
+
+Unova2_WhiteForest_Z426_EventScript_Npc3::
+	bwscript 426, 4
+	end
+

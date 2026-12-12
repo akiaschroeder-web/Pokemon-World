@@ -2,3 +2,15 @@
 Unova2_BridgeGate_Z347_MapScripts::
 	.byte 0
 
+Unova2_BridgeGate_Z347_EventScript_Npc0::
+	bwscript 347, 2
+	end
+
+Unova2_BridgeGate_Z347_EventScript_Npc1::
+	bwscript 347, 3
+	end
+
+Unova2_BridgeGate_Z347_EventScript_Npc2::
+	bwscript 347, 1
+	end
+

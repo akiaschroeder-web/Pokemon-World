@@ -2,3 +2,27 @@
 Unova2_CaveOfBeing_Z517_MapScripts::
 	.byte 0
 
+Unova2_CaveOfBeing_Z517_EventScript_Npc0::
+	bwscript 517, 3
+	end
+
+Unova2_CaveOfBeing_Z517_EventScript_Npc1::
+	bwscript 517, 2000
+	end
+
+Unova2_CaveOfBeing_Z517_EventScript_Npc2::
+	bwscript 517, 2000
+	end
+
+Unova2_CaveOfBeing_Z517_EventScript_Npc3::
+	bwscript 517, 2000
+	end
+
+Unova2_CaveOfBeing_Z517_EventScript_Trigger0::
+	bwscript 517, 1
+	end
+
+Unova2_CaveOfBeing_Z517_EventScript_Trigger1::
+	bwscript 517, 2
+	end
+

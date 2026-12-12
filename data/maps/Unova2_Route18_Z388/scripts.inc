@@ -2,3 +2,11 @@
 Unova2_Route18_Z388_MapScripts::
 	.byte 0
 
+Unova2_Route18_Z388_EventScript_Npc0::
+	bwscript 388, 10483
+	end
+
+Unova2_Route18_Z388_EventScript_Npc1::
+	bwscript 388, 1
+	end
+

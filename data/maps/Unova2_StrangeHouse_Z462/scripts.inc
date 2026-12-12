@@ -2,3 +2,19 @@
 Unova2_StrangeHouse_Z462_MapScripts::
 	.byte 0
 
+Unova2_StrangeHouse_Z462_EventScript_Sign0::
+	bwscript 462, 1
+	end
+
+Unova2_StrangeHouse_Z462_EventScript_Sign1::
+	bwscript 462, 2
+	end
+
+Unova2_StrangeHouse_Z462_EventScript_Sign2::
+	bwscript 462, 2
+	end
+
+Unova2_StrangeHouse_Z462_EventScript_Sign3::
+	bwscript 462, 1
+	end
+

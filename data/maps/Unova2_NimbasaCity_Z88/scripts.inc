@@ -2,3 +2,23 @@
 Unova2_NimbasaCity_Z88_MapScripts::
 	.byte 0
 
+Unova2_NimbasaCity_Z88_EventScript_Npc0::
+	bwscript 88, 1
+	end
+
+Unova2_NimbasaCity_Z88_EventScript_Npc1::
+	bwscript 88, 2
+	end
+
+Unova2_NimbasaCity_Z88_EventScript_Npc2::
+	bwscript 88, 4
+	end
+
+Unova2_NimbasaCity_Z88_EventScript_Npc3::
+	bwscript 88, 3
+	end
+
+Unova2_NimbasaCity_Z88_EventScript_Npc4::
+	bwscript 88, 5
+	end
+

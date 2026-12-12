@@ -2,3 +2,23 @@
 Unova2_BridgeGate_Z369_MapScripts::
 	.byte 0
 
+Unova2_BridgeGate_Z369_EventScript_Npc0::
+	bwscript 369, 4
+	end
+
+Unova2_BridgeGate_Z369_EventScript_Npc1::
+	bwscript 369, 3
+	end
+
+Unova2_BridgeGate_Z369_EventScript_Npc2::
+	bwscript 369, 5
+	end
+
+Unova2_BridgeGate_Z369_EventScript_Npc3::
+	bwscript 369, 2
+	end
+
+Unova2_BridgeGate_Z369_EventScript_Sign0::
+	bwscript 369, 1
+	end
+

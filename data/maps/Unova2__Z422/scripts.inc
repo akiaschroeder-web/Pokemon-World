@@ -2,3 +2,7 @@
 Unova2__Z422_MapScripts::
 	.byte 0
 
+Unova2__Z422_EventScript_Npc0::
+	bwscript 422, 2
+	end
+

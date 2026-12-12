@@ -2,3 +2,23 @@
 Unova2_GuidanceChamber_Z335_MapScripts::
 	.byte 0
 
+Unova2_GuidanceChamber_Z335_EventScript_Npc0::
+	bwscript 335, 10000
+	end
+
+Unova2_GuidanceChamber_Z335_EventScript_Npc1::
+	bwscript 335, 10000
+	end
+
+Unova2_GuidanceChamber_Z335_EventScript_Npc2::
+	bwscript 335, 1
+	end
+
+Unova2_GuidanceChamber_Z335_EventScript_Npc3::
+	finditem ITEM_TM80, 1
+	end
+
+Unova2_GuidanceChamber_Z335_EventScript_Npc4::
+	finditem ITEM_ESCAPE_ROPE, 1
+	end
+

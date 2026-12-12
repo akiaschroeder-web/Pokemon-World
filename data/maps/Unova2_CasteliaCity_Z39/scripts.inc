@@ -2,3 +2,7 @@
 Unova2_CasteliaCity_Z39_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z39_EventScript_Npc0::
+	bwscript 39, 2
+	end
+

@@ -13,7 +13,112 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ181",
+      "x": 7,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc0",
+      "flag": "0x62B2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 4,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc1",
+      "flag": "0x653E"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 14,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc2",
+      "flag": "0x6543"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 30,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc3",
+      "flag": "0x6544"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ33",
+      "x": 7,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ67",
+      "x": 58,
+      "y": 53,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ67",
+      "x": 42,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc6",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ64",
+      "x": 7,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Npc7",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 46,
@@ -87,5 +192,110 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign4"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign5"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign6"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign7"
+    },
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign8"
+    },
+    {
+      "type": "sign",
+      "x": 51,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign9"
+    },
+    {
+      "type": "sign",
+      "x": 60,
+      "y": 60,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign10"
+    },
+    {
+      "type": "sign",
+      "x": 59,
+      "y": 59,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign11"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 60,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign12"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 52,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign13"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 42,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign14"
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 57,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_TwistMountain_Z201_EventScript_Sign15"
+    }
+  ]
 }

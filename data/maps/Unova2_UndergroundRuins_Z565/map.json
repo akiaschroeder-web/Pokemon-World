@@ -13,7 +13,21 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ183",
+      "x": 13,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Npc0",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 11,
@@ -23,6 +37,85 @@
       "dest_warp_id": "5"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 2,
+      "elevation": 0,
+      "var": "TRIGGER_ALWAYS",
+      "var_value": "0",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 2,
+      "elevation": 0,
+      "var": "TRIGGER_ALWAYS",
+      "var_value": "0",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 2,
+      "elevation": 0,
+      "var": "TRIGGER_ALWAYS",
+      "var_value": "0",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 2,
+      "elevation": 0,
+      "var": "TRIGGER_ALWAYS",
+      "var_value": "0",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 2,
+      "elevation": 0,
+      "var": "TRIGGER_ALWAYS",
+      "var_value": "0",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Trigger0"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Sign0"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "Unova2_UndergroundRuins_Z565_EventScript_Sign3"
+    }
+  ]
 }

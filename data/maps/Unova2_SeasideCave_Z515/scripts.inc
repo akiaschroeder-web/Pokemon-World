@@ -2,3 +2,135 @@
 Unova2_SeasideCave_Z515_MapScripts::
 	.byte 0
 
+Unova2_SeasideCave_Z515_EventScript_Npc0::
+	finditem ITEM_DIVE_BALL, 1
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc1::
+	finditem ITEM_FULL_RESTORE, 1
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc2::
+	finditem ITEM_HEART_SCALE, 1
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc3::
+	finditem ITEM_TM06, 1
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc4::
+	bwscript 515, 3473
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc5::
+	bwscript 515, 3470
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc6::
+	bwscript 515, 3474
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc7::
+	bwscript 515, 3469
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc8::
+	bwscript 515, 3
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc9::
+	bwscript 515, 6
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc10::
+	bwscript 515, 4
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc11::
+	bwscript 515, 5
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Npc12::
+	bwscript 515, 1
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign2::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign3::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign4::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign5::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign6::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign7::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign8::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign9::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign10::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign11::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign12::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign13::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign14::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign15::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign16::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign17::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign18::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign19::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Sign20::
+	bwscript 515, 0
+	end
+
+Unova2_SeasideCave_Z515_EventScript_Trigger0::
+	bwscript 515, 2
+	end
+

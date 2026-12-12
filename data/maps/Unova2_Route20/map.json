@@ -34,7 +34,333 @@
       "direction": "right"
     }
   ],
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ64",
+      "x": 31,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ11",
+      "x": 26,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ9",
+      "x": 50,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ9",
+      "x": 51,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ153",
+      "x": 37,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ154",
+      "x": 44,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ23",
+      "x": 40,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc6",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ11",
+      "x": 13,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc7",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ37",
+      "x": 21,
+      "y": 59,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc8",
+      "flag": "0x638E"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ36",
+      "x": 36,
+      "y": 49,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc9",
+      "flag": "0x638E"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ37",
+      "x": 43,
+      "y": 54,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc10",
+      "flag": "0x638E"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ36",
+      "x": 46,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc11",
+      "flag": "0x638E"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ15",
+      "x": 29,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc12",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 29,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc13",
+      "flag": "0x644F"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 15,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc14",
+      "flag": "0x6450"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ210",
+      "x": 50,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc15",
+      "flag": "0x6451"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 42,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc16",
+      "flag": "0x6452"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 45,
+      "y": 53,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc17",
+      "flag": "0x6453"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 47,
+      "y": 54,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc18",
+      "flag": "0x6454"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ216",
+      "x": 34,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc19",
+      "flag": "0x6455"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 25,
+      "y": 60,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc20",
+      "flag": "0x6456"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "x": 45,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc21",
+      "flag": "0x62BD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ294",
+      "x": 27,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc22",
+      "flag": "0x62BE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ223",
+      "x": 45,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc23",
+      "flag": "0x62BF"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ14",
+      "x": 12,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_Route20_EventScript_Npc24",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 57,
@@ -72,6 +398,298 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 20,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "2",
+      "script": "Unova2_Route20_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 20,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "2",
+      "script": "Unova2_Route20_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 20,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "2",
+      "script": "Unova2_Route20_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 20,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "2",
+      "script": "Unova2_Route20_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 20,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "2",
+      "script": "Unova2_Route20_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 20,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "2",
+      "script": "Unova2_Route20_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 4,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 5,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 6,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 4,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "1",
+      "script": "Unova2_Route20_EventScript_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 5,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "1",
+      "script": "Unova2_Route20_EventScript_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 6,
+      "elevation": 0,
+      "var": "0x4CAB",
+      "var_value": "1",
+      "script": "Unova2_Route20_EventScript_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 28,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger3"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 8,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger4"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 57,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger5"
+    },
+    {
+      "type": "trigger",
+      "x": 40,
+      "y": 49,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger6"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 47,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger7"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 54,
+      "elevation": 0,
+      "var": "0x4C00",
+      "var_value": "0",
+      "script": "Unova2_Route20_EventScript_Trigger8"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH_OR_SOUTH",
+      "script": "Unova2_Route20_EventScript_Sign0"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign4"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign5"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign6"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign7"
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 28,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign8"
+    },
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign9"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 28,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign10"
+    },
+    {
+      "type": "sign",
+      "x": 50,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign11"
+    },
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign12"
+    },
+    {
+      "type": "sign",
+      "x": 49,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign13"
+    },
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 28,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign14"
+    },
+    {
+      "type": "sign",
+      "x": 43,
+      "y": 29,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_Route20_EventScript_Sign15"
+    }
+  ]
 }

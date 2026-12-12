@@ -14,7 +14,7 @@
 // BW's script format (bw/scripts.py): a table of s32 offsets ended by 0xFD13; script id n is entry
 // n-1. An instruction is a u16 opcode then its parameters, unpadded (parameter sizes from
 // PokeScriptSDK5's BW command list, here as sBwParamSizes). Global script ids (2000+) are looked
-// up in BW's range table (sBwGlobalRanges): each range has its own script and text file.
+// up in BW's range table (BW_TAB(GlobalRanges)): each range has its own script and text file.
 //
 // Story state: BW's flags are FLAG_UNOVA_START + n, its saved work variables 0x4000+n are
 // VAR_UNOVA_START + n (both in SaveBlock1's Unova block); its temporary work variables
@@ -129,6 +129,38 @@ struct BwZoneMap { u16 zone, map, x, y, w, h; };
 struct BwMapActors { u16 map; const u8 (*ids)[2]; u8 count; };
 
 #include "data/bw_vm_tables.h"
+#include "data/b2_vm_tables.h"   // Black 2's (later Unova): the same tables as sB2* (bw/vmdata.py, game b2)
+#include "data/b2_ops.h"         // Black 2's commands as Black's (bw/b2_opmap.py)
+
+// Which game's scripts run: Black 2's on its maps (later Unova, Unova2_*), Black's everywhere else.
+// Black 2's tables, flags (FLAG_UNOVA2_START) and variables (VAR_UNOVA2_START) are its own.
+static u8 sGame;                 // 0: Black, 1: Black 2
+static u16 sGameMap = 0xFFFF;    // the map sGame was worked out for
+
+static void SyncGame(void)
+{
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    u32 i;
+    if (map == sGameMap)
+        return;
+    sGameMap = map;
+    sGame = 0;
+    for (i = 0; i < ARRAY_COUNT(sB2ZoneMaps); i++)
+    {
+        if (sB2ZoneMaps[i].map == map)
+        {
+            sGame = 1;
+            break;
+        }
+    }
+}
+
+#define BW_B2 (SyncGame(), sGame)
+#define BW_TAB(n) (BW_B2 ? sB2##n : sBw##n)
+#define BW_COUNT(n) (BW_B2 ? ARRAY_COUNT(sB2##n) : ARRAY_COUNT(sBw##n))
+// Our own helper flags (map replace, National Dex, roamers...) sit past each game's own: Black's
+// end at 2764, Black 2's at 2793, so Black 2's helpers are moved up by 0x400.
+#define BW_HELPER_FLAG(n) ((BW_B2 ? FLAG_UNOVA2_START + 0x400 : FLAG_UNOVA_START) + (n))
 #include "easy_chat.h"
 #include "data/bw_easy_chat.h"   // gBwEasyChatWords: Black's easy chat words as ours (bw/easychat.py)
 #include "data/bw_param_sizes.h"     // sBwParamSizes[opcode]: parameter sizes (1, 2, 4), 0-terminated
@@ -246,13 +278,19 @@ static u8 *MoveListFor(u8 localId)
 #define BW_DYN_LOCALID_FIRST 0xE0
 static u16 sDynActors[BW_DYN_ACTORS];   // BW actor id + 1 (0 = free)
 
-#include "data/bw_obj_gfx.h"   // sBwObjGfx: BW objCode -> our graphics id (bw/sprites.py)
+#include "data/bw_obj_gfx.h"   // BW_TAB(ObjGfx): BW objCode -> our graphics id (bw/sprites.py)
+#include "data/b2_obj_gfx.h"   // Black 2's
 
 // --- variables and flags
 
 static u16 *BwVarPtr(u16 id)
 {
-    if (id >= 0x4000 && id < 0x4000 + UNOVA_VARS_COUNT)
+    if (BW_B2)
+    {
+        if (id >= 0x4000 && id < 0x4000 + UNOVA2_VARS_COUNT)
+            return GetVarPointer(VAR_UNOVA2_START + (id - 0x4000));
+    }
+    else if (id >= 0x4000 && id < 0x4000 + UNOVA_VARS_COUNT)
         return GetVarPointer(VAR_UNOVA_START + (id - 0x4000));
     if (id >= 0x8000 && id < 0x8000 + BW_TEMP_VARS)
         return &sVm.temps[id - 0x8000];
@@ -287,6 +325,8 @@ static u16 BwFlex(u16 v)
 static u16 BwFlagId(u16 flag)
 {
     flag = BwFlex(flag);
+    if (BW_B2)   // Black 2's Strength flag not checked yet: all its flags are its own
+        return (flag == 0 || flag >= UNOVA2_FLAGS_COUNT) ? 0 : FLAG_UNOVA2_START + flag;
     if (flag == BW_FLAG_STRENGTH)
         return FLAG_SYS_USE_STRENGTH;
     if (flag == 0 || flag >= UNOVA_FLAGS_COUNT)   // Black 0x02014388: flag 0 has no storage
@@ -329,10 +369,10 @@ static const u8 *ScriptFileEntry(u16 file, u16 index, u32 *pcOut)
 {
     const u8 *d;
     u32 size, n = 0, pos = 0;
-    if (file >= ARRAY_COUNT(sBwScriptFiles) || !sBwScriptFiles[file].data)
+    if (file >= BW_COUNT(ScriptFiles) || !BW_TAB(ScriptFiles)[file].data)
         return NULL;
-    d = sBwScriptFiles[file].data;
-    size = sBwScriptFiles[file].size;
+    d = BW_TAB(ScriptFiles)[file].data;
+    size = BW_TAB(ScriptFiles)[file].size;
     while (pos + 2 <= size && (d[pos] | (d[pos + 1] << 8)) != 0xFD13)
     {
         if (n == index)
@@ -358,23 +398,23 @@ static bool32 PushScript(u16 scrid, u16 zoneScripts, u16 zoneText, bool8 global)
     index = scrid - 1;
     if (scrid >= 2000)
     {
-        for (i = 0; i < ARRAY_COUNT(sBwGlobalRanges); i++)
+        for (i = 0; i < BW_COUNT(GlobalRanges); i++)
         {
-            if (scrid >= sBwGlobalRanges[i].first && scrid <= sBwGlobalRanges[i].last)
+            if (scrid >= BW_TAB(GlobalRanges)[i].first && scrid <= BW_TAB(GlobalRanges)[i].last)
                 break;
         }
-        if (i == ARRAY_COUNT(sBwGlobalRanges))
+        if (i == BW_COUNT(GlobalRanges))
             return FALSE;
-        file = sBwGlobalRanges[i].file;
-        text = sBwGlobalRanges[i].text;
-        index = scrid - sBwGlobalRanges[i].first;
+        file = BW_TAB(GlobalRanges)[i].file;
+        text = BW_TAB(GlobalRanges)[i].text;
+        index = scrid - BW_TAB(GlobalRanges)[i].first;
         global = TRUE;
     }
     d = ScriptFileEntry(file, index, &pc);
     if (!d)
         return FALSE;
     sVm.frames[sVm.depth].code = d;
-    sVm.frames[sVm.depth].size = sBwScriptFiles[file].size;
+    sVm.frames[sVm.depth].size = BW_TAB(ScriptFiles)[file].size;
     sVm.frames[sVm.depth].pc = pc;
     sVm.frames[sVm.depth].text = text;
     sVm.frames[sVm.depth].global = global;
@@ -388,14 +428,14 @@ static const u8 *Message(u16 textFile, u16 msgId)
 {
     u16 file = (textFile == BW_ZONE_TEXT) ? Top()->text : textFile;
     msgId = BwFlex(msgId);
-    if (file >= ARRAY_COUNT(sBwTextFiles) || !sBwTextFiles[file].strings || msgId >= *sBwTextFiles[file].count)
+    if (file >= BW_COUNT(TextFiles) || !BW_TAB(TextFiles)[file].strings || msgId >= *BW_TAB(TextFiles)[file].count)
         return NULL;
     {
         const u8 *visitorLine = PW_BwTextOverride(file, msgId);   // Pokémon World: a visitor's first meetings (src/pw_met.c)
         if (visitorLine)
             return visitorLine;
     }
-    return sBwTextFiles[file].strings[msgId];
+    return BW_TAB(TextFiles)[file].strings[msgId];
 }
 
 // BW's lines are laid out for the DS's wider text box: a page with a line too wide for ours is
@@ -502,13 +542,13 @@ static u8 LocalIdOf(u16 actor)
     for (i = 0; i < BW_DYN_ACTORS; i++)
         if (sDynActors[i] == actor + 1)
             return BW_DYN_LOCALID_FIRST + i;
-    for (i = 0; i < ARRAY_COUNT(sBwMapActors); i++)
+    for (i = 0; i < BW_COUNT(MapActors); i++)
     {
-        if (sBwMapActors[i].map != map)
+        if (BW_TAB(MapActors)[i].map != map)
             continue;
-        for (j = 0; j < sBwMapActors[i].count; j++)
-            if (sBwMapActors[i].ids[j][0] == actor)
-                return sBwMapActors[i].ids[j][1];
+        for (j = 0; j < BW_TAB(MapActors)[i].count; j++)
+            if (BW_TAB(MapActors)[i].ids[j][0] == actor)
+                return BW_TAB(MapActors)[i].ids[j][1];
     }
     return 0;
 }
@@ -557,24 +597,25 @@ static u8 OurDir(u16 bwDir);
 static struct ObjectEvent *ActorObject(u16 actor);
 static void PlayBwSE(u16 id, u16 fallback);
 
-#include "data/bw_obj_poses.h"   // sBwPoseObjs: objects whose anim tables carry the poses (bw/sprites.py)
+#include "data/bw_obj_poses.h"   // BW_TAB(PoseObjs): objects whose anim tables carry the poses (bw/sprites.py)
+#include "data/b2_obj_poses.h"   // Black 2's
 
-// Black's object code of one of our object events (our graphics id back through sBwObjGfx); 0xFFFF: none
+// Black's object code of one of our object events (our graphics id back through BW_TAB(ObjGfx)); 0xFFFF: none
 static u16 BwObjCodeOf(const struct ObjectEvent *obj)
 {
     u32 i;
     if (obj)
-        for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
-            if (sBwObjGfx[i][1] == obj->graphicsId)
-                return sBwObjGfx[i][0];
+        for (i = 0; i < BW_COUNT(ObjGfx); i++)
+            if (BW_TAB(ObjGfx)[i][1] == obj->graphicsId)
+                return BW_TAB(ObjGfx)[i][0];
     return 0xFFFF;
 }
 
 static bool32 BwHasPoses(u16 objCode)
 {
     u32 i;
-    for (i = 0; i < ARRAY_COUNT(sBwPoseObjs); i++)
-        if (sBwPoseObjs[i] == objCode)
+    for (i = 0; i < BW_COUNT(PoseObjs); i++)
+        if (BW_TAB(PoseObjs)[i] == objCode)
             return TRUE;
     return FALSE;
 }
@@ -797,9 +838,9 @@ static const struct BwZoneMap *CurrentZoneMap(void)
 {
     u32 i;
     u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
-    for (i = 0; i < ARRAY_COUNT(sBwZoneMaps); i++)
-        if (sBwZoneMaps[i].map == map)
-            return &sBwZoneMaps[i];
+    for (i = 0; i < BW_COUNT(ZoneMaps); i++)
+        if (BW_TAB(ZoneMaps)[i].map == map)
+            return &BW_TAB(ZoneMaps)[i];
     return NULL;
 }
 
@@ -847,7 +888,7 @@ static void SpawnCompanion(u32 k)
     const struct BwZoneMap *m = CurrentZoneMap();
     s16 px = gSaveBlock1Ptr->pos.x + (m ? m->x : 0), py = gSaveBlock1Ptr->pos.y + (m ? m->y : 0);
     u16 actor = sCompanionObj[k][0];
-    if (sVm.zone == 389)      // Nuvema's exit scene first walks the player to (788, 737), x = 786 + 2
+    if (!BW_B2 && sVm.zone == 389)      // Nuvema's exit scene first walks the player to (788, 737), x = 786 + 2
     {
         px = 788;
         py = 737;
@@ -955,9 +996,9 @@ void BwScript_ObjectsPending(void)
 static u32 BwObjCodeGfx(u16 objCode)
 {
     u32 i, gfx = OBJ_EVENT_GFX_BOY_1;
-    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
-        if (sBwObjGfx[i][0] == objCode)
-            gfx = sBwObjGfx[i][1];
+    for (i = 0; i < BW_COUNT(ObjGfx); i++)
+        if (BW_TAB(ObjGfx)[i][0] == objCode)
+            gfx = BW_TAB(ObjGfx)[i][1];
     if (BwPwObjGfx(objCode) != 0xFFFF)      // the Battle Subway's stand-in for the player, its Multi partner
         gfx = BwPwObjGfx(objCode);
     else if (objCode >= 0xA2 && objCode <= 0xB1 && BwScript_VarLook(objCode - 0xA2) != 0xFFFF)
@@ -1048,20 +1089,20 @@ static bool32 MenuShow(void)
 static bool32 BwSetZoneWarp(u16 zone, u16 x, u16 z)
 {
     u32 i;
-    for (i = 0; i < ARRAY_COUNT(sBwZoneMaps); i++)
+    for (i = 0; i < BW_COUNT(ZoneMaps); i++)
     {
-        const struct BwZoneMap *m = &sBwZoneMaps[i];
+        const struct BwZoneMap *m = &BW_TAB(ZoneMaps)[i];
         if (m->zone == zone && x >= m->x && x < m->x + m->w && z >= m->y && z < m->y + m->h)
         {
             SetWarpDestination(m->map >> 8, m->map & 0xFF, WARP_ID_NONE, x - m->x, z - m->y);
             return TRUE;
         }
     }
-    for (i = 0; i < ARRAY_COUNT(sBwZoneMaps); i++)
+    for (i = 0; i < BW_COUNT(ZoneMaps); i++)
     {
-        if (sBwZoneMaps[i].zone == zone)
+        if (BW_TAB(ZoneMaps)[i].zone == zone)
         {
-            SetWarpDestination(sBwZoneMaps[i].map >> 8, sBwZoneMaps[i].map & 0xFF, WARP_ID_NONE, x % 32, z % 32);
+            SetWarpDestination(BW_TAB(ZoneMaps)[i].map >> 8, BW_TAB(ZoneMaps)[i].map & 0xFF, WARP_ID_NONE, x % 32, z % 32);
             return TRUE;
         }
     }
@@ -1172,13 +1213,13 @@ static s32 StackCompare(u16 op, u32 a, u32 b)
 static u16 Item(u16 bw)
 {
     bw = BwFlex(bw);
-    return bw < ARRAY_COUNT(sBwItems) ? sBwItems[bw] : ITEM_NONE;
+    return bw < BW_COUNT(Items) ? BW_TAB(Items)[bw] : ITEM_NONE;
 }
 
 static u16 Species(u16 dex)
 {
     dex = BwFlex(dex);
-    return dex < ARRAY_COUNT(sBwSpecies) ? sBwSpecies[dex] : SPECIES_NONE;
+    return dex < BW_COUNT(Species) ? BW_TAB(Species)[dex] : SPECIES_NONE;
 }
 
 // --- running
@@ -1195,6 +1236,42 @@ static void SkipParams(u16 op)
 }
 
 
+// Black 2's command -> Black's (same handler, same parameters). Black 2's own commands and its
+// area commands (1000 on, per zone's command set) have no handler yet: their parameters are
+// skipped and 0xFFFF returned.
+static void SkipSizes(const u8 *p)
+{
+    while (*p)
+    {
+        u8 n = *p++;
+        while (n--)
+            Read8();
+    }
+}
+
+static u16 B2Op(u16 op)
+{
+    if (op < ARRAY_COUNT(sB2OpMap))
+    {
+        u16 m = sB2OpMap[op];
+        if (!(m & 0x8000))
+            return m;
+        BW_TRACE("[b2] skip own %x at %u", op, Top()->pc - 2);
+        SkipSizes(sB2ParamSizes[op]);
+        return 0xFFFF;
+    }
+    if (op >= 1000 && op - 1000 < ARRAY_COUNT(sB2AreaParamSizes[0]) && sVm.zone < ARRAY_COUNT(sB2ZoneCmdSet))
+    {
+        BW_TRACE("[b2] skip area %u at %u", op, Top()->pc - 2);
+        SkipSizes(sB2AreaParamSizes[sB2ZoneCmdSet[sVm.zone]][op - 1000]);
+    }
+    else
+    {
+        BW_TRACE("[b2] unknown op %x at %u", op, Top()->pc - 2);
+    }
+    return 0xFFFF;
+}
+
 // --- support for the commands checked against Black's handlers (below)
 
 // MapReplace: BW swaps parts of a map for other versions (the player's room after the first
@@ -1210,7 +1287,7 @@ u32 BwMapReplaceBits(void)
 {
     u32 i, bits = 0;
     for (i = 0; i < BW_MAP_REPLACE_COUNT; i++)
-        if (FlagGet(FLAG_UNOVA_START + BW_MAP_REPLACE_FLAG + i))
+        if (FlagGet(BW_HELPER_FLAG(BW_MAP_REPLACE_FLAG) + i))
             bits |= 1u << i;
     return bits;
 }   // BGMPush / BGMPop
@@ -1439,7 +1516,7 @@ static u8 *DefeatText(u16 tr)
 }
 
 // BW's Poké Mart: the counter's list grows with your badges (BW's "primary" lists), the other
-// clerks have fixed lists. sBwShops / sBwShopOffsets come from overlay 21 (bw/vmdata.py).
+// clerks have fixed lists. BW_TAB(Shops) / BW_TAB(ShopOffsets) come from overlay 21 (bw/vmdata.py).
 static u16 sBwShopItems[40];
 static u16 sBwShopPrices[40];
 
@@ -1458,14 +1535,14 @@ static bool32 OpenShop(u16 shop)
 {
     u32 i, n, start;
     // field-data piece: Black's shop app 0x021b325c / 0x021b38e0 (ids from global script 10110's 0x8000).
-    // sBwShops is in Black's table order (0x021de1a8): lists 0-5 the Poke Mart counter's, n + 6 shop n.
+    // BW_TAB(Shops) is in Black's table order (0x021de1a8): lists 0-5 the Poke Mart counter's, n + 6 shop n.
     if (shop == 255)
     {
         // 0x021d946c: badge count (0x0200c258, the badge bits counted) -> list 0..5
         static const u8 sByBadges[] = {0, 1, 1, 2, 2, 3, 3, 4, 5};
         shop = sByBadges[min(PW_CountBadges(REGION_UNOVA), 8)];
     }
-    else if (shop < ARRAY_COUNT(sBwShopOffsets) - 1 - 6)
+    else if (shop < BW_COUNT(ShopOffsets) - 1 - 6)
     {
         shop += 6;
     }
@@ -1473,12 +1550,12 @@ static bool32 OpenShop(u16 shop)
     {
         // the Battle Subway's BP exchange (0x021de164 lists): priced in the Battle Frontier's BP
         shop -= 253;
-        start = sBwBpShopOffsets[shop];
-        n = min(sBwBpShopOffsets[shop + 1] - start, ARRAY_COUNT(sBwShopItems) - 1);
+        start = BW_TAB(BpShopOffsets)[shop];
+        n = min(BW_TAB(BpShopOffsets)[shop + 1] - start, ARRAY_COUNT(sBwShopItems) - 1);
         for (i = 0; i < n; i++)
         {
-            sBwShopItems[i] = sBwBpShops[start + i];
-            sBwShopPrices[i] = sBwBpPrices[start + i];
+            sBwShopItems[i] = BW_TAB(BpShops)[start + i];
+            sBwShopPrices[i] = BW_TAB(BpPrices)[start + i];
         }
         sBwShopItems[n] = ITEM_NONE;
         return OpenShopMenu(n, TRUE, TRUE);
@@ -1487,7 +1564,7 @@ static bool32 OpenShop(u16 shop)
     {
         // Black City's market (overlay 20 0x02186670): stall k (shop 247 + k) sells what residents 2k and
         // 2k + 1 brought, each one item at its own price (a/1/5/4 file = the resident's type: u16 +40
-        // item, +42 price; sBwResidentGoods, bw/vmdata.py). Black's residents are Entralink visitors who
+        // item, +42 price; BW_TAB(ResidentGoods), bw/vmdata.py). Black's residents are Entralink visitors who
         // moved in (overlay 20 0x0218739c -> 0x02161f90); ours has no Entralink yet, so BwCityResident
         // finds none and the stall has nothing (Black: an empty stall).
         shop -= 247;
@@ -1495,10 +1572,10 @@ static bool32 OpenShop(u16 shop)
         for (i = shop * 2; i < shop * 2 + 2; i++)
         {
             u32 type = BwCityResident(i);
-            if (type < ARRAY_COUNT(sBwResidentGoods) && sBwResidentGoods[type][0] != ITEM_NONE)
+            if (type < BW_COUNT(ResidentGoods) && BW_TAB(ResidentGoods)[type][0] != ITEM_NONE)
             {
-                sBwShopItems[n] = sBwResidentGoods[type][0];
-                sBwShopPrices[n++] = sBwResidentGoods[type][1];
+                sBwShopItems[n] = BW_TAB(ResidentGoods)[type][0];
+                sBwShopPrices[n++] = BW_TAB(ResidentGoods)[type][1];
             }
         }
         sBwShopItems[n] = ITEM_NONE;
@@ -1508,10 +1585,10 @@ static bool32 OpenShop(u16 shop)
     {
         return FALSE;
     }
-    start = sBwShopOffsets[shop];
-    n = min(sBwShopOffsets[shop + 1] - start, ARRAY_COUNT(sBwShopItems) - 1);
+    start = BW_TAB(ShopOffsets)[shop];
+    n = min(BW_TAB(ShopOffsets)[shop + 1] - start, ARRAY_COUNT(sBwShopItems) - 1);
     for (i = 0; i < n; i++)
-        sBwShopItems[i] = sBwShops[start + i];
+        sBwShopItems[i] = BW_TAB(Shops)[start + i];
     sBwShopItems[n] = ITEM_NONE;
     return OpenShopMenu(n, FALSE, FALSE);
 }
@@ -1593,6 +1670,7 @@ static bool32 StartTrainerBattle(u16 tr1, u16 tr2, bool32 canLose)
 // 0x1F3-0x1F8, 0x20C, 0x20E, 0x20F, 0x249, 0x24A). Data: src/data/bw_zone_events.h (import_bw.py),
 // bw_data_tables.h and bw_trades.h (bw/tables.py), data/scripts/unova_bw_table_trainers.inc.
 #include "data/bw_zone_events.h"
+#include "data/b2_zone_events.h"   // Black 2's
 #include "data/bw_data_tables.h"
 #include "data/bw_trades.h"
 
@@ -1610,9 +1688,9 @@ static u16 BwCurrentMap(void)
 static u16 BwNpcAt(u16 index)
 {
     u32 i;
-    for (i = 0; i < ARRAY_COUNT(sBwZoneNpcs); i++)
-        if (sBwZoneNpcs[i].zone == sVm.zone)
-            return index < sBwZoneNpcs[i].count ? sBwZoneNpcs[i].uid[index] : 0xFFFF;
+    for (i = 0; i < BW_COUNT(ZoneNpcs); i++)
+        if (BW_TAB(ZoneNpcs)[i].zone == sVm.zone)
+            return index < BW_TAB(ZoneNpcs)[i].count ? BW_TAB(ZoneNpcs)[i].uid[index] : 0xFFFF;
     return 0xFFFF;
 }
 
@@ -1685,9 +1763,9 @@ u16 BwScript_VarLook(u8 n)
     code = BwVarGet(0x4020 + n);
     if (BwPwObjGfx(code) != 0xFFFF)   // the Battle Subway's stand-in for the player (sub 0x0C), Multi partner (0x1F)
         return BwPwObjGfx(code);
-    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
-        if (sBwObjGfx[i][0] == code)
-            return sBwObjGfx[i][1];
+    for (i = 0; i < BW_COUNT(ObjGfx); i++)
+        if (BW_TAB(ObjGfx)[i][0] == code)
+            return BW_TAB(ObjGfx)[i][1];
     return OBJ_EVENT_GFX_UNOVA_NONE;
 }
 
@@ -1698,11 +1776,11 @@ static void BwSetNpcGfx(u16 index, u16 objCode)
     u32 i;
     if (!t)
         return;
-    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
+    for (i = 0; i < BW_COUNT(ObjGfx); i++)
     {
-        if (sBwObjGfx[i][0] == objCode)
+        if (BW_TAB(ObjGfx)[i][0] == objCode)
         {
-            t->graphicsId = sBwObjGfx[i][1];
+            t->graphicsId = BW_TAB(ObjGfx)[i][1];
             return;
         }
     }
@@ -1735,9 +1813,9 @@ static const struct BwMapEvents *BwMapEventsHere(void)
 {
     u32 i;
     u16 map = BwCurrentMap();
-    for (i = 0; i < ARRAY_COUNT(sBwMapEvents); i++)
-        if (sBwMapEvents[i].map == map)
-            return &sBwMapEvents[i];
+    for (i = 0; i < BW_COUNT(MapEvents); i++)
+        if (BW_TAB(MapEvents)[i].map == map)
+            return &BW_TAB(MapEvents)[i];
     return NULL;
 }
 
@@ -1874,7 +1952,8 @@ static void BwApplySeasonGrid(void)
     }
 }
 
-#include "data/bw_dir_triggers.h"   // sBwDirTriggers (import_bw.py write_dir_triggers)
+#include "data/bw_dir_triggers.h"   // BW_TAB(DirTriggers) (import_bw.py write_dir_triggers)
+#include "data/b2_dir_triggers.h"   // Black 2's
 
 // Black's triggers of types 1-4 (0x0218a784 -> 0x021627c8, the direction -> type at 0x0216279c: up 1,
 // down 2, left 3, right 4): the first one, in Black's order, on the player's tile with that type whose
@@ -1897,9 +1976,9 @@ bool32 BwScript_DirTrigger(u8 dir)
     PlayerGetDestCoords(&x, &y);
     x -= MAP_OFFSET;
     y -= MAP_OFFSET;
-    for (i = 0; i < ARRAY_COUNT(sBwDirTriggers); i++)
+    for (i = 0; i < BW_COUNT(DirTriggers); i++)
     {
-        const struct BwDirTrigger *t = &sBwDirTriggers[i];
+        const struct BwDirTrigger *t = &BW_TAB(DirTriggers)[i];
         if (t->map != map || t->type != type || t->x != x || t->y != y)
             continue;
         if (t->var && VarGet(t->var) != t->value)
@@ -2336,9 +2415,9 @@ static bool32 Waiting(void)
     case BW_WAIT_CALL:
         if (RunTextPrintersAndIsPrinter0Active() || !JOY_NEW(A_BUTTON | B_BUTTON))
             return TRUE;
-        if (++sVm.callLine < *sBwCalls[sVm.callId].count)
+        if (++sVm.callLine < *BW_TAB(Calls)[sVm.callId].count)
         {
-            ShowMessage(sBwCalls[sVm.callId].strings[sVm.callLine]);
+            ShowMessage(BW_TAB(Calls)[sVm.callId].strings[sVm.callLine]);
             sVm.wait = BW_WAIT_CALL;
             return TRUE;
         }
@@ -2501,8 +2580,8 @@ static EWRAM_DATA u16 sBwAppDest[2] = {0};
 static u16 BwItemId(u16 ours)
 {
     u32 i;
-    for (i = 1; i < ARRAY_COUNT(sBwItems); i++)
-        if (sBwItems[i] == ours)
+    for (i = 1; i < BW_COUNT(Items); i++)
+        if (BW_TAB(Items)[i] == ours)
             return i;
     return 0;
 }
@@ -2571,16 +2650,16 @@ static bool32 BwFindObjCode(u16 objCode, bool32 onField, u16 *uid)
 {
     u32 i, j, k;
     u16 gfx = 0xFFFF, map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
-    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
-        if (sBwObjGfx[i][0] == objCode)
-            gfx = sBwObjGfx[i][1];
-    for (i = 0; i < ARRAY_COUNT(sBwMapActors) && gfx != 0xFFFF; i++)
+    for (i = 0; i < BW_COUNT(ObjGfx); i++)
+        if (BW_TAB(ObjGfx)[i][0] == objCode)
+            gfx = BW_TAB(ObjGfx)[i][1];
+    for (i = 0; i < BW_COUNT(MapActors) && gfx != 0xFFFF; i++)
     {
-        if (sBwMapActors[i].map != map)
+        if (BW_TAB(MapActors)[i].map != map)
             continue;
-        for (j = 0; j < sBwMapActors[i].count; j++)
+        for (j = 0; j < BW_TAB(MapActors)[i].count; j++)
         {
-            u8 localId = sBwMapActors[i].ids[j][1];
+            u8 localId = BW_TAB(MapActors)[i].ids[j][1];
             if (onField)
             {
                 for (k = 0; k < OBJECT_EVENTS_COUNT; k++)
@@ -2600,7 +2679,7 @@ static bool32 BwFindObjCode(u16 objCode, bool32 onField, u16 *uid)
                 if (k == gMapHeader.events->objectEventCount)
                     continue;
             }
-            *uid = sBwMapActors[i].ids[j][0];
+            *uid = BW_TAB(MapActors)[i].ids[j][0];
             return TRUE;
         }
     }
@@ -2613,13 +2692,13 @@ void Script_BwFieldScript(struct ScriptContext *ctx)
 {
     u16 scrid = ScriptReadHalfword(ctx);
     const struct BwZoneMap *m = CurrentZoneMap();
-    if (!m || m->zone >= ARRAY_COUNT(sBwZones))
+    if (!m || m->zone >= BW_COUNT(Zones))
         return;
     memset(&sVm, 0, offsetof(typeof(sVm), temps));
     sVm.zone = m->zone;
     BW_TRACE("[bw] start zone %d script %d (field)", sVm.zone, scrid);
     SpawnCompanionsHere();
-    if (!PushScript(scrid, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE))
+    if (!PushScript(scrid, BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, FALSE))
         return;
     SetupNativeScript(ctx, BwScript_Native);
     ctx->waitAfterCallNative = TRUE;
@@ -2644,6 +2723,8 @@ again:
             continue;
         }
         op = Read16();
+        if (BW_B2 && (op = B2Op(op)) == 0xFFFF)
+            continue;   // a Black 2 command with no handler here yet: its parameters skipped
 #ifdef PLATFORM_WEB
         if (gBwRefTrace)
             RefTrace(op, f->code + f->pc, f->size - f->pc);
@@ -2694,7 +2775,7 @@ again:
         case 0x1A: { u16 a = Read16(); Compare(BwVarGet(a), BwVarGet(Read16())); break; }
         case 0x1B: // RTCallGlobalAsync
         case 0x1C: // RTCallGlobal
-            PushScript(Read16(), sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, TRUE);
+            PushScript(Read16(), BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, TRUE);
             break;
         case 0x1E: // VMJump
         {
@@ -2882,11 +2963,11 @@ again:
             s16 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
             u32 i;
             u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
-            for (i = 0; i < ARRAY_COUNT(sBwZoneMaps); i++)
-                if (sBwZoneMaps[i].map == map)
+            for (i = 0; i < BW_COUNT(ZoneMaps); i++)
+                if (BW_TAB(ZoneMaps)[i].map == map)
                 {
-                    x += sBwZoneMaps[i].x;
-                    y += sBwZoneMaps[i].y;
+                    x += BW_TAB(ZoneMaps)[i].x;
+                    y += BW_TAB(ZoneMaps)[i].y;
                     break;
                 }
             BwVarSet(vx, x);
@@ -2914,8 +2995,9 @@ again:
                 u16 flag;
                 ActorMap(localId, &mapNum, &mapGroup);
                 flag = GetObjectEventFlagIdByLocalIdAndMap(localId, mapNum, mapGroup);
-                if (flag >= FLAG_UNOVA_START && flag < FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)
-                    BwVarSet(dest, flag - FLAG_UNOVA_START);
+                u16 base = BW_B2 ? FLAG_UNOVA2_START : FLAG_UNOVA_START;
+                if (flag >= base && flag < base + (BW_B2 ? UNOVA2_FLAGS_COUNT : UNOVA_FLAGS_COUNT))
+                    BwVarSet(dest, flag - base);
             }
             break;
         }
@@ -3849,7 +3931,7 @@ again:
         case 0xD8: // MapReplaceIsEventSet(id, -> set)
         {
             u16 id = BwFlex(Read16()), dest = Read16();
-            BwVarSet(dest, id < BW_MAP_REPLACE_COUNT && FlagGet(FLAG_UNOVA_START + BW_MAP_REPLACE_FLAG + id));
+            BwVarSet(dest, id < BW_MAP_REPLACE_COUNT && FlagGet(BW_HELPER_FLAG(BW_MAP_REPLACE_FLAG) + id));
             break;
         }
         case 0xDA: // MapReplaceSetEvent(id, on, reload): the room after the battle, and so on
@@ -3859,9 +3941,9 @@ again:
             if (id < BW_MAP_REPLACE_COUNT)
             {
                 if (on)
-                    FlagSet(FLAG_UNOVA_START + BW_MAP_REPLACE_FLAG + id);
+                    FlagSet(BW_HELPER_FLAG(BW_MAP_REPLACE_FLAG) + id);
                 else
-                    FlagClear(FLAG_UNOVA_START + BW_MAP_REPLACE_FLAG + id);
+                    FlagClear(BW_HELPER_FLAG(BW_MAP_REPLACE_FLAG) + id);
                 Web3D_MapReplace(id, on);
             }
             break;
@@ -4388,12 +4470,12 @@ again:
         case 0x155:
         {
             u16 id = BwFlex(Read16());
-            if (id < ARRAY_COUNT(sBwCalls) && sBwCalls[id].strings && *sBwCalls[id].count && !sVm.immediate)
+            if (id < BW_COUNT(Calls) && BW_TAB(Calls)[id].strings && *BW_TAB(Calls)[id].count && !sVm.immediate)
             {
                 sVm.callId = id;
                 sVm.callLine = 0;
                 PlaySE(SE_POKENAV_CALL);
-                ShowMessage(sBwCalls[id].strings[0]);
+                ShowMessage(BW_TAB(Calls)[id].strings[0]);
                 sVm.wait = BW_WAIT_CALL;
             }
             break;
@@ -4453,7 +4535,7 @@ again:
             BwVarSet(countDest, 0);
             if (mode == 1)
             {
-                count = BwDexCountEx(FlagGet(FLAG_UNOVA_START + BW_NATIONAL_DEX_FLAG) ? BW_DEX_NATIONAL_CAUGHT : BW_DEX_UNOVA_CAUGHT, FALSE);
+                count = BwDexCountEx(FlagGet(BW_HELPER_FLAG(BW_NATIONAL_DEX_FLAG)) ? BW_DEX_NATIONAL_CAUGHT : BW_DEX_UNOVA_CAUGHT, FALSE);
                 t = sNational;
                 msg = BwDexComplete(1) ? 50 : 0xFFFF;
             }
@@ -4484,10 +4566,10 @@ again:
             BwVarSet(countDest, count);
             break;
         }
-        case 0x1D0: FlagSet(FLAG_UNOVA_START + BW_NATIONAL_DEX_FLAG); break;     // PokeDex.GiveNational (Black 0x0215afe0)
-        case 0x1D1: BwVarSet(Read16(), FlagGet(FLAG_UNOVA_START + BW_NATIONAL_DEX_FLAG)); break;   // PokeDex.HasNational (0x0215aff4)
+        case 0x1D0: FlagSet(BW_HELPER_FLAG(BW_NATIONAL_DEX_FLAG)); break;     // PokeDex.GiveNational (Black 0x0215afe0)
+        case 0x1D1: BwVarSet(Read16(), FlagGet(BW_HELPER_FLAG(BW_NATIONAL_DEX_FLAG))); break;   // PokeDex.HasNational (0x0215aff4)
         // PokeDex.SetMode (Black 0x0215b014): Black's dex bits 1..10 := 1; unverified: what they switch in its Pokédex app
-        case 0x1D2: FlagSet(FLAG_UNOVA_START + BW_DEX_MODE1_FLAG); break;
+        case 0x1D2: FlagSet(BW_HELPER_FLAG(BW_DEX_MODE1_FLAG)); break;
         case 0x1DA: // Block29.SlotHas(slot, -> result) (Black 0x021cff78): 0 first, 1 only for a slot record ours never has
             BwFlex(Read16());
             BwVarSet(Read16(), 0);
@@ -4801,13 +4883,13 @@ again:
     // you onto Route 1 and reserves script 1: Route 1's, Juniper's catching lesson
     if (sVm.reserved && CurrentZoneMap())
         sVm.zone = CurrentZoneMap()->zone;
-    if (sVm.reserved && sBwZones[sVm.zone].scripts)
+    if (sVm.reserved && BW_TAB(Zones)[sVm.zone].scripts)
     {
         u16 r = sVm.reserved;
         sVm.reserved = 0;
         sVm.sp = 0;
         BW_TRACE("[bw] reserved: zone %d script %d", sVm.zone, r);
-        if (PushScript(r, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE))
+        if (PushScript(r, BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, FALSE))
             goto again;
     }
     EndScript();
@@ -4846,14 +4928,14 @@ static bool32 Start(struct ScriptContext *ctx, bool32 immediate)
     u16 zone = ScriptReadHalfword(ctx);
     u16 scrid = ScriptReadHalfword(ctx);
     memset(&sVm, 0, offsetof(typeof(sVm), temps));
-    if (zone >= ARRAY_COUNT(sBwZones))
+    if (zone >= BW_COUNT(Zones))
         return FALSE;
     sVm.zone = zone;
     sVm.immediate = immediate;
     BW_TRACE("[bw] start zone %d script %d%s", zone, scrid, immediate ? " (load)" : "");
     if (!immediate)
         SpawnCompanionsHere();
-    if (!PushScript(scrid, sBwZones[zone].scripts, sBwZones[zone].text, FALSE))
+    if (!PushScript(scrid, BW_TAB(Zones)[zone].scripts, BW_TAB(Zones)[zone].text, FALSE))
         return FALSE;
     if (!immediate && gBwIntroDemoPending)
         StartIntroDemo();
@@ -5066,9 +5148,9 @@ u16 BwScript_CurrentZone(void)
 s32 BwScript_ZoneAllowsFly(void)
 {
     u16 zone = BwScript_CurrentZone();
-    if (zone == 0xFFFF || zone / 8 >= ARRAY_COUNT(sBwZoneFlyFrom))
+    if (zone == 0xFFFF || zone / 8 >= BW_COUNT(ZoneFlyFrom))
         return -1;
-    return (sBwZoneFlyFrom[zone / 8] >> (zone % 8)) & 1;
+    return (BW_TAB(ZoneFlyFrom)[zone / 8] >> (zone % 8)) & 1;
 }
 
 // field-data piece: Black's weather ids -> ours. Black has 15 (0x021d8868: effect, overlay per id). Their
@@ -5125,17 +5207,17 @@ s32 BwScript_ZoneWeather(void)
     i = UnovaRoamerWeather(zone);
     if (i != (u32)-1)
         return sBwWeatherToOurs[i];
-    if (zone == 337 && BwFlagGet(0x96F))
+    if (!BW_B2 && zone == 337 && BwFlagGet(0x96F))
         return sBwWeatherToOurs[7];
-    if (zone == 374 || zone == 378)
+    if (!BW_B2 && (zone == 374 || zone == 378))
     {
         u8 bm, bd;
         if (PW_GetBirthday(&bm, &bd) && bm == GetMonth() - MONTH_JAN + 1 && bd == GetDay())
             return sBwWeatherToOurs[0];
     }
-    for (i = 0; i < ARRAY_COUNT(sBwWeatherZones); i++)
+    for (i = 0; i < BW_COUNT(WeatherZones); i++)
     {
-        if (sBwWeatherZones[i][0] != zone)
+        if (BW_TAB(WeatherZones)[i][0] != zone)
             continue;
         month = GetMonth() - MONTH_JAN + 1;     // 1..12
         day = GetDay();
@@ -5145,9 +5227,9 @@ s32 BwScript_ZoneWeather(void)
             u32 k, index = day - 1, w;
             for (k = 0; k < month; k++)
                 index += sMonthDays[k];
-            if (index >= 366 || sBwWeatherZones[i][1] + index >= ARRAY_COUNT(sBwWeatherDays))
+            if (index >= 366 || BW_TAB(WeatherZones)[i][1] + index >= BW_COUNT(WeatherDays))
                 return -1;
-            w = sBwWeatherDays[sBwWeatherZones[i][1] + index];
+            w = BW_TAB(WeatherDays)[BW_TAB(WeatherZones)[i][1] + index];
             return w < ARRAY_COUNT(sBwWeatherToOurs) ? sBwWeatherToOurs[w] : WEATHER_NONE;
         }
     }

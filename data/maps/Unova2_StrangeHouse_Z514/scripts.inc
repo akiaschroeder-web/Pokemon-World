@@ -2,3 +2,27 @@
 Unova2_StrangeHouse_Z514_MapScripts::
 	.byte 0
 
+Unova2_StrangeHouse_Z514_EventScript_Npc0::
+	bwscript 514, 2000
+	end
+
+Unova2_StrangeHouse_Z514_EventScript_Sign0::
+	bwscript 514, 2
+	end
+
+Unova2_StrangeHouse_Z514_EventScript_Sign1::
+	bwscript 514, 2
+	end
+
+Unova2_StrangeHouse_Z514_EventScript_Sign2::
+	bwscript 514, 3
+	end
+
+Unova2_StrangeHouse_Z514_EventScript_Sign3::
+	bwscript 514, 3
+	end
+
+Unova2_StrangeHouse_Z514_EventScript_Trigger0::
+	bwscript 514, 1
+	end
+

@@ -23,6 +23,34 @@
       "dest_warp_id": "5"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "var": "0x4D24",
+      "var_value": "0",
+      "script": "Unova2_VictoryRoad_Z228_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 7,
+      "elevation": 0,
+      "var": "0x4D24",
+      "var_value": "0",
+      "script": "Unova2_VictoryRoad_Z228_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "var": "0x4D24",
+      "var_value": "0",
+      "script": "Unova2_VictoryRoad_Z228_EventScript_Trigger0"
+    }
+  ],
   "bg_events": []
 }

@@ -2,3 +2,123 @@
 Unova2_PlasmaFrigate_Z581_MapScripts::
 	.byte 0
 
+Unova2_PlasmaFrigate_Z581_EventScript_Npc0::
+	bwscript 581, 10889
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Npc1::
+	bwscript 581, 1
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign0::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign1::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign2::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign3::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign4::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign5::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign6::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign7::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign8::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign9::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign10::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign11::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign12::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign13::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign14::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign15::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign16::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign17::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign18::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign19::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign20::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign21::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign22::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign23::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign24::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign25::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign26::
+	bwscript 581, 2
+	end
+
+Unova2_PlasmaFrigate_Z581_EventScript_Sign27::
+	bwscript 581, 2
+	end
+

@@ -2,3 +2,15 @@
 Unova2_FloccesyTown_Z442_MapScripts::
 	.byte 0
 
+Unova2_FloccesyTown_Z442_EventScript_Npc0::
+	bwscript 442, 1
+	end
+
+Unova2_FloccesyTown_Z442_EventScript_Npc1::
+	bwscript 442, 2
+	end
+
+Unova2_FloccesyTown_Z442_EventScript_Npc2::
+	bwscript 442, 3
+	end
+

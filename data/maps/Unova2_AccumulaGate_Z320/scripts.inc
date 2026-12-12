@@ -2,3 +2,15 @@
 Unova2_AccumulaGate_Z320_MapScripts::
 	.byte 0
 
+Unova2_AccumulaGate_Z320_EventScript_Npc0::
+	bwscript 320, 2
+	end
+
+Unova2_AccumulaGate_Z320_EventScript_Npc1::
+	bwscript 320, 3
+	end
+
+Unova2_AccumulaGate_Z320_EventScript_Sign0::
+	bwscript 320, 1
+	end
+

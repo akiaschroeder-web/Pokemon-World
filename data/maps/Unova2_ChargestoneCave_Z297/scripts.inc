@@ -2,3 +2,7 @@
 Unova2_ChargestoneCave_Z297_MapScripts::
 	.byte 0
 
+Unova2_ChargestoneCave_Z297_EventScript_Npc0::
+	bwscript 297, 2000
+	end
+

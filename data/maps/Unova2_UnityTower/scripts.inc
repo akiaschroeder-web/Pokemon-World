@@ -2,3 +2,7 @@
 Unova2_UnityTower_MapScripts::
 	.byte 0
 
+Unova2_UnityTower_EventScript_Npc0::
+	bwscript 147, 2
+	end
+

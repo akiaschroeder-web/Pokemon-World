@@ -2,3 +2,99 @@
 Unova2_ChargestoneCave_Z196_MapScripts::
 	.byte 0
 
+Unova2_ChargestoneCave_Z196_EventScript_Npc0::
+	bwscript 196, 1
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc1::
+	bwscript 196, 3
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc2::
+	bwscript 196, 2
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc3::
+	finditem ITEM_REVIVE, 1
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc4::
+	finditem ITEM_IRON, 1
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc5::
+	bwscript 196, 3543
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc6::
+	bwscript 196, 3542
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Npc7::
+	bwscript 196, 3671
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign1::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign2::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign3::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign4::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign5::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign6::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign7::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign8::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign9::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign10::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign11::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign12::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign13::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign14::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign15::
+	bwscript 196, 0
+	end
+
+Unova2_ChargestoneCave_Z196_EventScript_Sign16::
+	bwscript 196, 0
+	end
+

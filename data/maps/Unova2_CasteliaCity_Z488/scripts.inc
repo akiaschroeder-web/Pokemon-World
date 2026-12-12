@@ -2,3 +2,7 @@
 Unova2_CasteliaCity_Z488_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z488_EventScript_Npc0::
+	bwscript 488, 3
+	end
+

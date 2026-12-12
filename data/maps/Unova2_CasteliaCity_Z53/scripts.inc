@@ -2,3 +2,27 @@
 Unova2_CasteliaCity_Z53_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z53_EventScript_Npc0::
+	bwscript 53, 1
+	end
+
+Unova2_CasteliaCity_Z53_EventScript_Npc1::
+	bwscript 53, 2
+	end
+
+Unova2_CasteliaCity_Z53_EventScript_Npc2::
+	bwscript 53, 4
+	end
+
+Unova2_CasteliaCity_Z53_EventScript_Npc3::
+	bwscript 53, 3
+	end
+
+Unova2_CasteliaCity_Z53_EventScript_Npc4::
+	bwscript 53, 5
+	end
+
+Unova2_CasteliaCity_Z53_EventScript_Trigger0::
+	bwscript 53, 6
+	end
+

@@ -2,3 +2,15 @@
 Unova2_NimbasaCity_Z93_MapScripts::
 	.byte 0
 
+Unova2_NimbasaCity_Z93_EventScript_Npc0::
+	bwscript 93, 10440
+	end
+
+Unova2_NimbasaCity_Z93_EventScript_Npc1::
+	bwscript 93, 1
+	end
+
+Unova2_NimbasaCity_Z93_EventScript_Sign0::
+	bwscript 93, 10441
+	end
+

@@ -2,3 +2,27 @@
 Unova2_CasteliaCity_Z500_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z500_EventScript_Npc0::
+	finditem ITEM_MIRACLE_SEED, 1
+	end
+
+Unova2_CasteliaCity_Z500_EventScript_Npc1::
+	bwscript 500, 1
+	end
+
+Unova2_CasteliaCity_Z500_EventScript_Sign0::
+	bwscript 500, 0
+	end
+
+Unova2_CasteliaCity_Z500_EventScript_Sign1::
+	bwscript 500, 0
+	end
+
+Unova2_CasteliaCity_Z500_EventScript_Sign2::
+	bwscript 500, 0
+	end
+
+Unova2_CasteliaCity_Z500_EventScript_Sign3::
+	bwscript 500, 0
+	end
+

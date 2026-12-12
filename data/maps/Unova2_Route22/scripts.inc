@@ -2,3 +2,163 @@
 Unova2_Route22_MapScripts::
 	.byte 0
 
+Unova2_Route22_EventScript_Npc0::
+	bwscript 474, 3044
+	end
+
+Unova2_Route22_EventScript_Npc1::
+	bwscript 474, 3306
+	end
+
+Unova2_Route22_EventScript_Npc2::
+	bwscript 474, 3333
+	end
+
+Unova2_Route22_EventScript_Npc3::
+	bwscript 474, 3043
+	end
+
+Unova2_Route22_EventScript_Npc4::
+	bwscript 474, 3307
+	end
+
+Unova2_Route22_EventScript_Npc5::
+	bwscript 474, 3334
+	end
+
+Unova2_Route22_EventScript_Npc6::
+	bwscript 474, 2
+	end
+
+Unova2_Route22_EventScript_Npc7::
+	bwscript 474, 2000
+	end
+
+Unova2_Route22_EventScript_Npc8::
+	finditem ITEM_MAX_POTION, 1
+	end
+
+Unova2_Route22_EventScript_Npc9::
+	finditem ITEM_CALCIUM, 1
+	end
+
+Unova2_Route22_EventScript_Npc10::
+	finditem ITEM_RARE_CANDY, 1
+	end
+
+Unova2_Route22_EventScript_Npc11::
+	finditem ITEM_POISON_BARB, 1
+	end
+
+Unova2_Route22_EventScript_Npc12::
+	bwscript 474, 10000
+	end
+
+Unova2_Route22_EventScript_Npc13::
+	finditem ITEM_PP_UP, 1
+	end
+
+Unova2_Route22_EventScript_Npc14::
+	finditem ITEM_RED_SHARD, 1
+	end
+
+Unova2_Route22_EventScript_Npc15::
+	bwscript 474, 10521
+	end
+
+Unova2_Route22_EventScript_Npc16::
+	bwscript 474, 10521
+	end
+
+Unova2_Route22_EventScript_Sign0::
+	bwscript 474, 10805
+	end
+
+Unova2_Route22_EventScript_Sign1::
+	bwscript 474, 10805
+	end
+
+Unova2_Route22_EventScript_Sign2::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign3::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign4::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign5::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign6::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign7::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign8::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign9::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign10::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign11::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign12::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign13::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign14::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign15::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign16::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign17::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign18::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign19::
+	bwscript 474, 0
+	end
+
+Unova2_Route22_EventScript_Sign22::
+	bwscript 474, 3
+	end
+
+Unova2_Route22_EventScript_Trigger0::
+	bwscript 474, 1
+	end
+
+Unova2_Route22_EventScript_Trigger1::
+	bwscript 474, 1
+	end
+

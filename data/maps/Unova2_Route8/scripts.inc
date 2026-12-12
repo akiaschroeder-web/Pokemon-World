@@ -2,3 +2,135 @@
 Unova2_Route8_MapScripts::
 	.byte 0
 
+Unova2_Route8_EventScript_Npc0::
+	bwscript 345, 4
+	end
+
+Unova2_Route8_EventScript_Npc1::
+	bwscript 345, 5
+	end
+
+Unova2_Route8_EventScript_Npc2::
+	finditem ITEM_TM36, 1
+	end
+
+Unova2_Route8_EventScript_Npc3::
+	finditem ITEM_BIG_PEARL, 1
+	end
+
+Unova2_Route8_EventScript_Npc4::
+	finditem ITEM_NEST_BALL, 1
+	end
+
+Unova2_Route8_EventScript_Npc5::
+	bwscript 345, 3571
+	end
+
+Unova2_Route8_EventScript_Npc6::
+	bwscript 345, 3572
+	end
+
+Unova2_Route8_EventScript_Npc7::
+	bwscript 345, 3574
+	end
+
+Unova2_Route8_EventScript_Npc8::
+	bwscript 345, 3575
+	end
+
+Unova2_Route8_EventScript_Npc9::
+	bwscript 345, 3573
+	end
+
+Unova2_Route8_EventScript_Sign0::
+	bwscript 345, 1
+	end
+
+Unova2_Route8_EventScript_Sign1::
+	bwscript 345, 3
+	end
+
+Unova2_Route8_EventScript_Sign2::
+	bwscript 345, 2
+	end
+
+Unova2_Route8_EventScript_Sign5::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign6::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign7::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign8::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign9::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign10::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign11::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign12::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign13::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign14::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign15::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign16::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign17::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign18::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign19::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign20::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign21::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign22::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign23::
+	bwscript 345, 0
+	end
+
+Unova2_Route8_EventScript_Sign24::
+	bwscript 345, 0
+	end
+

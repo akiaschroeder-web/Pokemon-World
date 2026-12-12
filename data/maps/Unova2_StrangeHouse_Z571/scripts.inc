@@ -2,3 +2,7 @@
 Unova2_StrangeHouse_Z571_MapScripts::
 	.byte 0
 
+Unova2_StrangeHouse_Z571_EventScript_Npc0::
+	bwscript 571, 3391
+	end
+

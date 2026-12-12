@@ -2,3 +2,71 @@
 Unova2_DragonspiralTower_Z210_MapScripts::
 	.byte 0
 
+Unova2_DragonspiralTower_Z210_EventScript_Npc0::
+	finditem ITEM_ADAMANT_ORB, 1
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Npc1::
+	finditem ITEM_GRISEOUS_ORB, 1
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Npc2::
+	finditem ITEM_LUSTROUS_ORB, 1
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign0::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign1::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign2::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign3::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign4::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign5::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign6::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign7::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign8::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign9::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign10::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign11::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign12::
+	bwscript 210, 0
+	end
+
+Unova2_DragonspiralTower_Z210_EventScript_Sign13::
+	bwscript 210, 0
+	end
+

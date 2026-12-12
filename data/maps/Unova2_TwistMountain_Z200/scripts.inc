@@ -2,3 +2,47 @@
 Unova2_TwistMountain_Z200_MapScripts::
 	.byte 0
 
+Unova2_TwistMountain_Z200_EventScript_Npc0::
+	finditem ITEM_DUSK_STONE, 1
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Npc1::
+	bwscript 200, 3525
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Npc2::
+	bwscript 200, 3533
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Npc3::
+	bwscript 200, 3526
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Sign0::
+	bwscript 200, 0
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Sign1::
+	bwscript 200, 0
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Sign2::
+	bwscript 200, 0
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Sign3::
+	bwscript 200, 0
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Sign4::
+	bwscript 200, 0
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Sign5::
+	bwscript 200, 0
+	end
+
+Unova2_TwistMountain_Z200_EventScript_Sign6::
+	bwscript 200, 0
+	end
+

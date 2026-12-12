@@ -2,3 +2,19 @@
 Unova2_NimbasaGate_Z92_MapScripts::
 	.byte 0
 
+Unova2_NimbasaGate_Z92_EventScript_Npc0::
+	bwscript 92, 2
+	end
+
+Unova2_NimbasaGate_Z92_EventScript_Npc1::
+	bwscript 92, 3
+	end
+
+Unova2_NimbasaGate_Z92_EventScript_Npc2::
+	bwscript 92, 4
+	end
+
+Unova2_NimbasaGate_Z92_EventScript_Sign0::
+	bwscript 92, 1
+	end
+

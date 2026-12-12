@@ -2,3 +2,47 @@
 Unova2_HumilauCity_Z473_MapScripts::
 	.byte 0
 
+Unova2_HumilauCity_Z473_EventScript_Npc0::
+	bwscript 473, 1
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc1::
+	bwscript 473, 3350
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc2::
+	bwscript 473, 3351
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc3::
+	bwscript 473, 3354
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc4::
+	bwscript 473, 3352
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc5::
+	bwscript 473, 3355
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc6::
+	bwscript 473, 3353
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Npc7::
+	bwscript 473, 2
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Sign0::
+	bwscript 473, 3
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Sign1::
+	bwscript 473, 3
+	end
+
+Unova2_HumilauCity_Z473_EventScript_Trigger0::
+	bwscript 473, 4
+	end
+

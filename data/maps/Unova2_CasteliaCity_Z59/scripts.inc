@@ -2,3 +2,27 @@
 Unova2_CasteliaCity_Z59_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z59_EventScript_Npc0::
+	finditem ITEM_CHARCOAL, 1
+	end
+
+Unova2_CasteliaCity_Z59_EventScript_Npc1::
+	bwscript 59, 1
+	end
+
+Unova2_CasteliaCity_Z59_EventScript_Npc2::
+	bwscript 59, 2
+	end
+
+Unova2_CasteliaCity_Z59_EventScript_Npc3::
+	bwscript 59, 3
+	end
+
+Unova2_CasteliaCity_Z59_EventScript_Sign0::
+	bwscript 59, 10410
+	end
+
+Unova2_CasteliaCity_Z59_EventScript_Sign1::
+	bwscript 59, 10417
+	end
+

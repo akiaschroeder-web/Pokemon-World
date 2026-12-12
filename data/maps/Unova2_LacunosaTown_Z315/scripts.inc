@@ -2,3 +2,15 @@
 Unova2_LacunosaTown_Z315_MapScripts::
 	.byte 0
 
+Unova2_LacunosaTown_Z315_EventScript_Npc0::
+	bwscript 315, 3
+	end
+
+Unova2_LacunosaTown_Z315_EventScript_Npc1::
+	bwscript 315, 4
+	end
+
+Unova2_LacunosaTown_Z315_EventScript_Npc2::
+	bwscript 315, 2000
+	end
+

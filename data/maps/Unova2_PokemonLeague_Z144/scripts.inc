@@ -2,3 +2,19 @@
 Unova2_PokemonLeague_Z144_MapScripts::
 	.byte 0
 
+Unova2_PokemonLeague_Z144_EventScript_Npc0::
+	bwscript 144, 2
+	end
+
+Unova2_PokemonLeague_Z144_EventScript_Trigger3::
+	bwscript 144, 1
+	end
+
+Unova2_PokemonLeague_Z144_EventScript_Trigger4::
+	bwscript 144, 1
+	end
+
+Unova2_PokemonLeague_Z144_EventScript_Trigger5::
+	bwscript 144, 1
+	end
+

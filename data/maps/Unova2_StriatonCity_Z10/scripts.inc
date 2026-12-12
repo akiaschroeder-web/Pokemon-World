@@ -2,3 +2,19 @@
 Unova2_StriatonCity_Z10_MapScripts::
 	.byte 0
 
+Unova2_StriatonCity_Z10_EventScript_Npc0::
+	finditem ITEM_UP_GRADE, 1
+	end
+
+Unova2_StriatonCity_Z10_EventScript_Npc1::
+	bwscript 10, 1
+	end
+
+Unova2_StriatonCity_Z10_EventScript_Npc2::
+	bwscript 10, 2
+	end
+
+Unova2_StriatonCity_Z10_EventScript_Npc3::
+	bwscript 10, 3
+	end
+

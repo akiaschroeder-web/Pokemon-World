@@ -2,3 +2,95 @@
 Unova2_MistraltonCave_Z334_MapScripts::
 	.byte 0
 
+Unova2_MistraltonCave_Z334_EventScript_Npc0::
+	bwscript 334, 10000
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Npc1::
+	bwscript 334, 10000
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Npc2::
+	bwscript 334, 10000
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Npc3::
+	bwscript 334, 3682
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Npc4::
+	bwscript 334, 3683
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Npc5::
+	finditem ITEM_HYPER_POTION, 1
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Npc6::
+	finditem ITEM_BLUE_SHARD, 1
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign2::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign3::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign4::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign5::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign6::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign7::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign8::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign9::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign10::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign11::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign12::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign13::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign14::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign15::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign16::
+	bwscript 334, 0
+	end
+
+Unova2_MistraltonCave_Z334_EventScript_Sign17::
+	bwscript 334, 0
+	end
+

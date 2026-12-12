@@ -2,3 +2,51 @@
 Unova2_PinwheelForest_2_MapScripts::
 	.byte 0
 
+Unova2_PinwheelForest_2_EventScript_Npc0::
+	finditem ITEM_PP_MAX, 1
+	end
+
+Unova2_PinwheelForest_2_EventScript_Npc5::
+	bwscript 154, 3637
+	end
+
+Unova2_PinwheelForest_2_EventScript_Npc6::
+	bwscript 154, 3638
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign0::
+	bwscript 154, 1
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign1::
+	bwscript 154, 1
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign2::
+	bwscript 154, 1
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign3::
+	bwscript 154, 1
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign4::
+	bwscript 154, 10810
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign5::
+	bwscript 154, 10810
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign19::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign20::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_2_EventScript_Sign21::
+	bwscript 154, 0
+	end
+

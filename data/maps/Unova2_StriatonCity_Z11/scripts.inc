@@ -2,3 +2,15 @@
 Unova2_StriatonCity_Z11_MapScripts::
 	.byte 0
 
+Unova2_StriatonCity_Z11_EventScript_Npc0::
+	bwscript 11, 2
+	end
+
+Unova2_StriatonCity_Z11_EventScript_Npc1::
+	bwscript 11, 3
+	end
+
+Unova2_StriatonCity_Z11_EventScript_Npc2::
+	bwscript 11, 1
+	end
+

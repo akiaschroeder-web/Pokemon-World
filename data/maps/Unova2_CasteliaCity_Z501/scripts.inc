@@ -2,3 +2,83 @@
 Unova2_CasteliaCity_Z501_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z501_EventScript_Npc0::
+	finditem ITEM_BLACK_GLASSES, 1
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Npc1::
+	finditem ITEM_REPEL, 1
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Npc2::
+	bwscript 501, 3
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Npc3::
+	bwscript 501, 2
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Npc4::
+	bwscript 501, 1
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign0::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign1::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign2::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign3::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign4::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign5::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign6::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign7::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign8::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign9::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign10::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign11::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign12::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Sign13::
+	bwscript 501, 0
+	end
+
+Unova2_CasteliaCity_Z501_EventScript_Trigger0::
+	bwscript 501, 4
+	end
+

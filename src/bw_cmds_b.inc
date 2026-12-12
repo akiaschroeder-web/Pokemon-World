@@ -1065,8 +1065,8 @@ static void BwNimbasaScript(u16 id, bool32 last)
     memset(&sVm, 0, offsetof(typeof(sVm), temps));
     sVm.zone = BwScript_CurrentZone();
     BW_GIM_LOG("[gim] nimbasa: zone script %d", id);
-    sBwNimbasa.script = sVm.zone < ARRAY_COUNT(sBwZones)
-                     && PushScript(id, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE);
+    sBwNimbasa.script = sVm.zone < BW_COUNT(Zones)
+                     && PushScript(id, BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, FALSE);
     sBwNimbasa.endInScript = last;
 }
 
@@ -1311,7 +1311,7 @@ static bool8 BwCannonEventNative(void)
             break;
         memset(&sVm, 0, offsetof(typeof(sVm), temps));   // zone script 2: you hop in
         sVm.zone = BwScript_CurrentZone();
-        sBwCannon.script = sVm.zone < ARRAY_COUNT(sBwZones) && PushScript(2, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE);
+        sBwCannon.script = sVm.zone < BW_COUNT(Zones) && PushScript(2, BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, FALSE);
         sBwCannon.state++;
         break;
     case 1:                                       // hidden; the clip on (SE 0x699)
@@ -2015,7 +2015,7 @@ static void BwBlockerCollision(void)
                 o->invisible = TRUE;
         }
     }
-    if (zone == 7)
+    if (!BW_B2 && zone == 7)
         return;
     for (i = 0; i < ARRAY_COUNT(sBwBlockers); i++)
     {
@@ -2030,7 +2030,7 @@ static void BwBlockerCollision(void)
             o->invisible = TRUE;
             x = o->currentCoords.x;
             y = o->currentCoords.y;
-            if (zone == 97)      // Driftveil Gym's stand at one height: BwDriftveilCollision's walls, so
+            if (!BW_B2 && zone == 97)      // Driftveil Gym's stand at one height: BwDriftveilCollision's walls, so
             {                    // not in the way as objects (an elevation the player is never at)
                 o->currentElevation = o->previousElevation = 14;
                 continue;
@@ -2475,16 +2475,16 @@ static void BwSubwayKeepForRest(void)
     u16 mode = BW_SUB_MODE();
     u32 i;
     sBwSubwayPlay.flags |= 2;
-    for (i = 0; mode < 9 && i < ARRAY_COUNT(sBwZoneMaps); i++)
+    for (i = 0; mode < 9 && i < BW_COUNT(ZoneMaps); i++)
     {
-        if (sBwZoneMaps[i].zone == sZone[mode])
+        if (BW_TAB(ZoneMaps)[i].zone == sZone[mode])
         {
             struct WarpData *w = &gSaveBlock1Ptr->continueGameWarp;
-            w->mapGroup = sBwZoneMaps[i].map >> 8;
-            w->mapNum = sBwZoneMaps[i].map & 0xFF;
+            w->mapGroup = BW_TAB(ZoneMaps)[i].map >> 8;
+            w->mapNum = BW_TAB(ZoneMaps)[i].map & 0xFF;
             w->warpId = WARP_ID_NONE;
-            w->x = 11 - sBwZoneMaps[i].x;
-            w->y = 15 - sBwZoneMaps[i].y;
+            w->x = 11 - BW_TAB(ZoneMaps)[i].x;
+            w->y = 15 - BW_TAB(ZoneMaps)[i].y;
             SetContinueGameWarpStatus();
             break;
         }
@@ -3154,7 +3154,7 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             case 1:
                 sBwGymCocoon = 2;
                 Top()->pc -= 4;
-                PushScript(3 + (n != 0), sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, TRUE);
+                PushScript(3 + (n != 0), BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, TRUE);
                 break;
             case 2:                        // until the cocoon's animation 0 has ended
                 sBwGymCocoon = 3;
@@ -3164,7 +3164,7 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
                 break;
             default:
                 sBwGymCocoon = 0;
-                PushScript(5 + (n != 0), sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, TRUE);
+                PushScript(5 + (n != 0), BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, TRUE);
                 break;
             }
             break;
@@ -3712,10 +3712,10 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
                 if (o)
                 {
                     u32 i;
-                    for (i = 0; i < ARRAY_COUNT(sBwObjGfx); i++)
-                        if (sBwObjGfx[i][1] == o->graphicsId)
+                    for (i = 0; i < BW_COUNT(ObjGfx); i++)
+                        if (BW_TAB(ObjGfx)[i][1] == o->graphicsId)
                         {
-                            r = sBwObjGfx[i][0];
+                            r = BW_TAB(ObjGfx)[i][0];
                             break;
                         }
                 }

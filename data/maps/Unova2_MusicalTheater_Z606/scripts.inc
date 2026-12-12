@@ -2,3 +2,7 @@
 Unova2_MusicalTheater_Z606_MapScripts::
 	.byte 0
 
+Unova2_MusicalTheater_Z606_EventScript_Npc0::
+	bwscript 606, 2000
+	end
+

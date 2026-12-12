@@ -2,3 +2,19 @@
 Unova2_BlackGate_Z379_MapScripts::
 	.byte 0
 
+Unova2_BlackGate_Z379_EventScript_Npc0::
+	bwscript 379, 2
+	end
+
+Unova2_BlackGate_Z379_EventScript_Npc1::
+	bwscript 379, 3
+	end
+
+Unova2_BlackGate_Z379_EventScript_Npc2::
+	bwscript 379, 4
+	end
+
+Unova2_BlackGate_Z379_EventScript_Sign0::
+	bwscript 379, 1
+	end
+

@@ -2,3 +2,51 @@
 Unova2_CasteliaCity_Z48_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z48_EventScript_Npc0::
+	finditem ITEM_REVIVE, 1
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc1::
+	bwscript 48, 1
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc2::
+	bwscript 48, 2
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc3::
+	bwscript 48, 3
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc4::
+	bwscript 48, 4
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc5::
+	bwscript 48, 5
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc6::
+	bwscript 48, 6
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc7::
+	bwscript 48, 7
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc8::
+	bwscript 48, 8
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Npc9::
+	bwscript 48, 9
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Sign0::
+	bwscript 48, 10406
+	end
+
+Unova2_CasteliaCity_Z48_EventScript_Sign1::
+	bwscript 48, 10413
+	end
+

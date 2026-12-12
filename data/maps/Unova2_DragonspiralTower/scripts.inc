@@ -2,3 +2,7 @@
 Unova2_DragonspiralTower_MapScripts::
 	.byte 0
 
+Unova2_DragonspiralTower_EventScript_Npc0::
+	finditem ITEM_NEVER_MELT_ICE, 1
+	end
+

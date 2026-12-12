@@ -2,3 +2,75 @@
 Unova2_RelicCastle_Z160_MapScripts::
 	.byte 0
 
+Unova2_RelicCastle_Z160_EventScript_Npc0::
+	bwscript 160, 3511
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Npc1::
+	bwscript 160, 3
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign0::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign1::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign2::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign3::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign4::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign5::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign6::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign7::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign8::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign9::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign10::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign11::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign12::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Sign13::
+	bwscript 160, 0
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Trigger0::
+	bwscript 160, 2
+	end
+
+Unova2_RelicCastle_Z160_EventScript_Trigger1::
+	bwscript 160, 1
+	end
+

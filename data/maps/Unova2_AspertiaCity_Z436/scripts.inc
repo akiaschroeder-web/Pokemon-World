@@ -2,3 +2,71 @@
 Unova2_AspertiaCity_Z436_MapScripts::
 	.byte 0
 
+Unova2_AspertiaCity_Z436_EventScript_Npc0::
+	bwscript 436, 3
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Npc1::
+	bwscript 436, 1
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Npc2::
+	bwscript 436, 4
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Npc3::
+	bwscript 436, 2
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Npc4::
+	bwscript 436, 6
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Npc5::
+	bwscript 436, 8
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign0::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign1::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign2::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign3::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign4::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign5::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign6::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign7::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign8::
+	bwscript 436, 5
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign9::
+	bwscript 436, 7
+	end
+
+Unova2_AspertiaCity_Z436_EventScript_Sign10::
+	bwscript 436, 7
+	end
+

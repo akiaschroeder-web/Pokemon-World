@@ -93,5 +93,6 @@ def write_table(rows, path='src/data/bw_npc_moves.h'):
     if not rows:
         out.append('    {0},\n')
     out.append('};\n')
-    with open(path, 'w', encoding='utf-8') as f:
+    import game
+    with game.open_out(path, 'w', encoding='utf-8') as f:
         f.write(''.join(out))

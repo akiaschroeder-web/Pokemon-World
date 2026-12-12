@@ -2,3 +2,87 @@
 Unova2_NacreneCity_Z19_MapScripts::
 	.byte 0
 
+Unova2_NacreneCity_Z19_EventScript_Npc0::
+	bwscript 19, 3
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign0::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign1::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign2::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign3::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign4::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign5::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign6::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign7::
+	bwscript 19, 2
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign8::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign9::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign10::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign11::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign12::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign13::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign14::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign15::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign16::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign17::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign18::
+	bwscript 19, 1
+	end
+
+Unova2_NacreneCity_Z19_EventScript_Sign19::
+	bwscript 19, 1
+	end
+

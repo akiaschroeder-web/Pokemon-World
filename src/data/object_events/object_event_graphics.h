@@ -1305,3 +1305,4 @@ const u16 gObjectEventPal_PwRosaReflection[] = INCGFX_U16("graphics/object_event
 #include "object_event_graphics_hns.h" // Pokémon World: Heart & Soul's sprites (generated)
 #include "object_event_graphics_swsh.h" // Pokémon World: Galar's sprites (generated)
 #include "object_event_graphics_unova.h" // Pokémon World: Pokémon Black's Unova characters (generated)
+#include "object_event_graphics_unova2.h" // Pokémon World: Pokémon Black 2's later Unova characters (generated)

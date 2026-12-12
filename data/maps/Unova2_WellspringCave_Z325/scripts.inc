@@ -2,3 +2,55 @@
 Unova2_WellspringCave_Z325_MapScripts::
 	.byte 0
 
+Unova2_WellspringCave_Z325_EventScript_Npc0::
+	finditem ITEM_PROTECTOR, 1
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc1::
+	finditem ITEM_MAX_REVIVE, 1
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc2::
+	finditem ITEM_TM52, 1
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc3::
+	finditem ITEM_TM100, 1
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc4::
+	bwscript 325, 3676
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc5::
+	bwscript 325, 3677
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc6::
+	bwscript 325, 3678
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Npc7::
+	bwscript 325, 3042
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Sign3::
+	bwscript 325, 0
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Sign4::
+	bwscript 325, 0
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Sign5::
+	bwscript 325, 0
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Sign6::
+	bwscript 325, 0
+	end
+
+Unova2_WellspringCave_Z325_EventScript_Sign7::
+	bwscript 325, 0
+	end
+

@@ -2,3 +2,19 @@
 Unova2_PlasmaFrigate_Z575_MapScripts::
 	.byte 0
 
+Unova2_PlasmaFrigate_Z575_EventScript_Npc0::
+	bwscript 575, 3343
+	end
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc1::
+	bwscript 575, 3436
+	end
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc2::
+	bwscript 575, 1
+	end
+
+Unova2_PlasmaFrigate_Z575_EventScript_Npc3::
+	bwscript 575, 2
+	end
+

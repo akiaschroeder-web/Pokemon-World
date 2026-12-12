@@ -2,3 +2,123 @@
 Unova2_RelicPassage_Z504_MapScripts::
 	.byte 0
 
+Unova2_RelicPassage_Z504_EventScript_Npc0::
+	finditem ITEM_ROCKY_HELMET, 1
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc1::
+	finditem ITEM_RARE_CANDY, 1
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc2::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc3::
+	finditem ITEM_BIG_PEARL, 1
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc4::
+	bwscript 504, 3565
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc5::
+	bwscript 504, 3570
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc6::
+	bwscript 504, 3569
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc7::
+	bwscript 504, 3561
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc8::
+	bwscript 504, 10000
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Npc9::
+	bwscript 504, 10000
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign6::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign7::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign8::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign9::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign10::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign11::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign12::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign13::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign14::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign15::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign16::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign17::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign18::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign19::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign20::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign21::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign22::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign23::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign24::
+	bwscript 504, 0
+	end
+
+Unova2_RelicPassage_Z504_EventScript_Sign25::
+	bwscript 504, 0
+	end
+

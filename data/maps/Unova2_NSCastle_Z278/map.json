@@ -13,7 +13,47 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ103",
+      "x": 16,
+      "y": 56,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_NSCastle_Z278_EventScript_Npc0",
+      "flag": "0x6390"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 18,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_NSCastle_Z278_EventScript_Npc1",
+      "flag": "0x6391"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
+      "x": 16,
+      "y": 38,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_NSCastle_Z278_EventScript_Npc2",
+      "flag": "0x640B"
+    }
+  ],
   "warp_events": [
     {
       "x": 15,
@@ -37,6 +77,52 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 42,
+      "elevation": 0,
+      "var": "0x4D14",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z278_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 42,
+      "elevation": 0,
+      "var": "0x4D14",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z278_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 42,
+      "elevation": 0,
+      "var": "0x4D14",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z278_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 42,
+      "elevation": 0,
+      "var": "0x4D14",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z278_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 42,
+      "elevation": 0,
+      "var": "0x4D14",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z278_EventScript_Trigger0"
+    }
+  ],
   "bg_events": []
 }

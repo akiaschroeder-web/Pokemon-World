@@ -2,3 +2,7 @@
 Unova2_StrangeHouse_Z570_MapScripts::
 	.byte 0
 
+Unova2_StrangeHouse_Z570_EventScript_Npc0::
+	bwscript 570, 3390
+	end
+

@@ -2,3 +2,7 @@
 Unova2_VictoryRoad_Z216_MapScripts::
 	.byte 0
 
+Unova2_VictoryRoad_Z216_EventScript_Npc0::
+	bwscript 216, 10000
+	end
+

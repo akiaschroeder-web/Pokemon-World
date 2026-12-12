@@ -2,3 +2,15 @@
 Unova2_RelicCastle_Z181_MapScripts::
 	.byte 0
 
+Unova2_RelicCastle_Z181_EventScript_Sign1::
+	bwscript 181, 0
+	end
+
+Unova2_RelicCastle_Z181_EventScript_Sign2::
+	bwscript 181, 0
+	end
+
+Unova2_RelicCastle_Z181_EventScript_Sign3::
+	bwscript 181, 0
+	end
+

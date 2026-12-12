@@ -2,3 +2,19 @@
 Unova2_Route13_Z371_MapScripts::
 	.byte 0
 
+Unova2_Route13_Z371_EventScript_Npc0::
+	bwscript 371, 1
+	end
+
+Unova2_Route13_Z371_EventScript_Npc1::
+	bwscript 371, 3
+	end
+
+Unova2_Route13_Z371_EventScript_Npc2::
+	bwscript 371, 2
+	end
+
+Unova2_Route13_Z371_EventScript_Npc3::
+	bwscript 371, 4
+	end
+

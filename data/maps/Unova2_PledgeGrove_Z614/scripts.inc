@@ -2,3 +2,7 @@
 Unova2_PledgeGrove_Z614_MapScripts::
 	.byte 0
 
+Unova2_PledgeGrove_Z614_EventScript_Sign0::
+	bwscript 614, 1
+	end
+

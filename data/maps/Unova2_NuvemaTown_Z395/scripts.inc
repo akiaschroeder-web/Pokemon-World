@@ -2,3 +2,7 @@
 Unova2_NuvemaTown_Z395_MapScripts::
 	.byte 0
 
+Unova2_NuvemaTown_Z395_EventScript_Sign0::
+	bwscript 395, 1
+	end
+

@@ -2,3 +2,31 @@
 Unova2_CasteliaCity_Z494_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z494_EventScript_Npc0::
+	bwscript 494, 4
+	end
+
+Unova2_CasteliaCity_Z494_EventScript_Npc1::
+	bwscript 494, 5
+	end
+
+Unova2_CasteliaCity_Z494_EventScript_Npc2::
+	bwscript 494, 1
+	end
+
+Unova2_CasteliaCity_Z494_EventScript_Sign0::
+	bwscript 494, 2
+	end
+
+Unova2_CasteliaCity_Z494_EventScript_Sign1::
+	bwscript 494, 3
+	end
+
+Unova2_CasteliaCity_Z494_EventScript_Sign2::
+	bwscript 494, 10416
+	end
+
+Unova2_CasteliaCity_Z494_EventScript_Sign3::
+	bwscript 494, 10409
+	end
+

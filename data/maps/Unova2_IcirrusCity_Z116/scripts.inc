@@ -2,3 +2,19 @@
 Unova2_IcirrusCity_Z116_MapScripts::
 	.byte 0
 
+Unova2_IcirrusCity_Z116_EventScript_Npc0::
+	bwscript 116, 3
+	end
+
+Unova2_IcirrusCity_Z116_EventScript_Npc1::
+	bwscript 116, 4
+	end
+
+Unova2_IcirrusCity_Z116_EventScript_Npc2::
+	bwscript 116, 2
+	end
+
+Unova2_IcirrusCity_Z116_EventScript_Npc3::
+	bwscript 116, 1
+	end
+

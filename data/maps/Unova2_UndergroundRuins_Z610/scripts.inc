@@ -2,3 +2,23 @@
 Unova2_UndergroundRuins_Z610_MapScripts::
 	.byte 0
 
+Unova2_UndergroundRuins_Z610_EventScript_Sign0::
+	bwscript 610, 3
+	end
+
+Unova2_UndergroundRuins_Z610_EventScript_Sign1::
+	bwscript 610, 4
+	end
+
+Unova2_UndergroundRuins_Z610_EventScript_Sign2::
+	bwscript 610, 5
+	end
+
+Unova2_UndergroundRuins_Z610_EventScript_Sign3::
+	bwscript 610, 6
+	end
+
+Unova2_UndergroundRuins_Z610_EventScript_Trigger0::
+	bwscript 610, 1
+	end
+

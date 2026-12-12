@@ -2,3 +2,19 @@
 Unova2_AccumulaTown_Z403_MapScripts::
 	.byte 0
 
+Unova2_AccumulaTown_Z403_EventScript_Npc0::
+	bwscript 403, 1
+	end
+
+Unova2_AccumulaTown_Z403_EventScript_Npc1::
+	bwscript 403, 2
+	end
+
+Unova2_AccumulaTown_Z403_EventScript_Npc2::
+	bwscript 403, 3
+	end
+
+Unova2_AccumulaTown_Z403_EventScript_Npc3::
+	bwscript 403, 4
+	end
+

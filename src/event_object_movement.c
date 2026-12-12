@@ -823,6 +823,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #include "data/object_events/object_event_palettes_hns.h" // Pokémon World: Heart & Soul's sprite palettes (generated)
 #include "data/object_events/object_event_palettes_swsh.h" // Pokémon World: Galar's sprite palettes (generated)
 #include "data/object_events/object_event_palettes_unova.h" // Pokémon World: Pokémon Black's Unova characters (generated)
+#include "data/object_events/object_event_palettes_unova2.h" // Pokémon World: Pokémon Black 2's later Unova characters (generated)
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.

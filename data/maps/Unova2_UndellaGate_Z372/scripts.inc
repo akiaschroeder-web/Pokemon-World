@@ -2,3 +2,15 @@
 Unova2_UndellaGate_Z372_MapScripts::
 	.byte 0
 
+Unova2_UndellaGate_Z372_EventScript_Npc0::
+	bwscript 372, 2
+	end
+
+Unova2_UndellaGate_Z372_EventScript_Npc1::
+	bwscript 372, 3
+	end
+
+Unova2_UndellaGate_Z372_EventScript_Sign0::
+	bwscript 372, 1
+	end
+

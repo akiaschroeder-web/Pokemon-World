@@ -2,3 +2,111 @@
 Unova2_Route12_MapScripts::
 	.byte 0
 
+Unova2_Route12_EventScript_Npc0::
+	bwscript 368, 3291
+	end
+
+Unova2_Route12_EventScript_Npc1::
+	bwscript 368, 5291
+	end
+
+Unova2_Route12_EventScript_Npc2::
+	bwscript 368, 3300
+	end
+
+Unova2_Route12_EventScript_Npc3::
+	bwscript 368, 3301
+	end
+
+Unova2_Route12_EventScript_Npc4::
+	finditem ITEM_TIMER_BALL, 1
+	end
+
+Unova2_Route12_EventScript_Npc5::
+	finditem ITEM_PP_UP, 1
+	end
+
+Unova2_Route12_EventScript_Npc6::
+	finditem ITEM_MAX_POTION, 1
+	end
+
+Unova2_Route12_EventScript_Npc7::
+	finditem ITEM_GREEN_SHARD, 1
+	end
+
+Unova2_Route12_EventScript_Npc8::
+	finditem ITEM_YELLOW_SHARD, 1
+	end
+
+Unova2_Route12_EventScript_Sign0::
+	bwscript 368, 1
+	end
+
+Unova2_Route12_EventScript_Sign1::
+	bwscript 368, 2
+	end
+
+Unova2_Route12_EventScript_Sign2::
+	bwscript 368, 3
+	end
+
+Unova2_Route12_EventScript_Sign4::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign5::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign6::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign7::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign8::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign9::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign10::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign11::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign12::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign13::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign14::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign17::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign18::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Sign19::
+	bwscript 368, 0
+	end
+
+Unova2_Route12_EventScript_Trigger0::
+	bwscript 368, 10860
+	end
+

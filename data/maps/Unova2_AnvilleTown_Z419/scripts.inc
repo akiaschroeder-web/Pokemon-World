@@ -2,3 +2,15 @@
 Unova2_AnvilleTown_Z419_MapScripts::
 	.byte 0
 
+Unova2_AnvilleTown_Z419_EventScript_Npc0::
+	bwscript 419, 2
+	end
+
+Unova2_AnvilleTown_Z419_EventScript_Npc1::
+	bwscript 419, 3
+	end
+
+Unova2_AnvilleTown_Z419_EventScript_Npc2::
+	bwscript 419, 1
+	end
+

@@ -2,3 +2,43 @@
 Unova2_PokestarStudios_Z567_MapScripts::
 	.byte 0
 
+Unova2_PokestarStudios_Z567_EventScript_Npc0::
+	bwscript 567, 2000
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc1::
+	bwscript 567, 2000
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc2::
+	bwscript 567, 10822
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc3::
+	bwscript 567, 1
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc4::
+	bwscript 567, 2
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc5::
+	bwscript 567, 3
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc6::
+	bwscript 567, 6
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc7::
+	bwscript 567, 4
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc8::
+	bwscript 567, 5
+	end
+
+Unova2_PokestarStudios_Z567_EventScript_Npc9::
+	bwscript 567, 7
+	end
+

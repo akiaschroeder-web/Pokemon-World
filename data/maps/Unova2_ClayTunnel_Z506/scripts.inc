@@ -2,3 +2,135 @@
 Unova2_ClayTunnel_Z506_MapScripts::
 	.byte 0
 
+Unova2_ClayTunnel_Z506_EventScript_Npc0::
+	bwscript 506, 3487
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc1::
+	bwscript 506, 3489
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc2::
+	bwscript 506, 10000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc3::
+	bwscript 506, 10000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc4::
+	finditem ITEM_RARE_BONE, 1
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc5::
+	finditem ITEM_GREEN_SHARD, 1
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc6::
+	bwscript 506, 3
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc7::
+	bwscript 506, 2
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc8::
+	bwscript 506, 1
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc9::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc10::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc11::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc12::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc13::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc14::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc15::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc16::
+	bwscript 506, 4
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc17::
+	bwscript 506, 6
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc18::
+	bwscript 506, 5
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc19::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc20::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Npc21::
+	bwscript 506, 2000
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign2::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign3::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign4::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign5::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign6::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign7::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign8::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign9::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign10::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign11::
+	bwscript 506, 0
+	end
+
+Unova2_ClayTunnel_Z506_EventScript_Sign12::
+	bwscript 506, 0
+	end
+

@@ -76,18 +76,18 @@ def check(rom, zones, blocked, npc_starts, trigger_scripts, names):
 
 def walk_with_lists(d, start):
     """scripts.walk, with ActorCmdExec (0x64 actor, list offset) resolved to its [(code, count)]."""
-    cmds = scripts.commands()
     pc, seen, stack, n = start, set(), [], 0
     while 0 <= pc < len(d) - 1 and n < 600:
         if pc in seen:
             return
         seen.add(pc)
         n += 1
-        op = struct.unpack_from('<H', d, pc)[0]
-        if op not in cmds:
+        dec = scripts.decode(d, pc)
+        if dec is None:
             return
+        op, types = dec
         p, args = pc + 2, []
-        for t in cmds[op]:
+        for t in types:
             k = scripts.SIZES[t]
             if p + k > len(d):
                 return

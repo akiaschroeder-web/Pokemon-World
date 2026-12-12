@@ -2,3 +2,11 @@
 Unova2_UndellaTown_Z599_MapScripts::
 	.byte 0
 
+Unova2_UndellaTown_Z599_EventScript_Npc0::
+	bwscript 599, 2000
+	end
+
+Unova2_UndellaTown_Z599_EventScript_Npc1::
+	bwscript 599, 2000
+	end
+

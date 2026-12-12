@@ -2,3 +2,151 @@
 Unova2_Route18_MapScripts::
 	.byte 0
 
+Unova2_Route18_EventScript_Npc0::
+	bwscript 387, 10000
+	end
+
+Unova2_Route18_EventScript_Npc1::
+	bwscript 387, 10000
+	end
+
+Unova2_Route18_EventScript_Npc2::
+	bwscript 387, 1
+	end
+
+Unova2_Route18_EventScript_Npc3::
+	bwscript 387, 3423
+	end
+
+Unova2_Route18_EventScript_Npc4::
+	bwscript 387, 3420
+	end
+
+Unova2_Route18_EventScript_Npc5::
+	bwscript 387, 3424
+	end
+
+Unova2_Route18_EventScript_Npc6::
+	bwscript 387, 3419
+	end
+
+Unova2_Route18_EventScript_Npc7::
+	bwscript 387, 3421
+	end
+
+Unova2_Route18_EventScript_Npc8::
+	bwscript 387, 3425
+	end
+
+Unova2_Route18_EventScript_Npc9::
+	bwscript 387, 3422
+	end
+
+Unova2_Route18_EventScript_Npc10::
+	bwscript 387, 2
+	end
+
+Unova2_Route18_EventScript_Npc11::
+	finditem ITEM_IRON, 1
+	end
+
+Unova2_Route18_EventScript_Npc12::
+	finditem ITEM_STAR_PIECE, 1
+	end
+
+Unova2_Route18_EventScript_Npc13::
+	finditem ITEM_ZINC, 1
+	end
+
+Unova2_Route18_EventScript_Npc14::
+	finditem ITEM_TM96, 1
+	end
+
+Unova2_Route18_EventScript_Npc15::
+	finditem ITEM_PP_MAX, 1
+	end
+
+Unova2_Route18_EventScript_Sign4::
+	bwscript 387, 10814
+	end
+
+Unova2_Route18_EventScript_Sign7::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign8::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign9::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign10::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign11::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign12::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign13::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign14::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign15::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign16::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign17::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign18::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign19::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign20::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign21::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign22::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign23::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign24::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign25::
+	bwscript 387, 0
+	end
+
+Unova2_Route18_EventScript_Sign26::
+	bwscript 387, 0
+	end
+

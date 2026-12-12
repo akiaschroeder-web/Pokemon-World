@@ -2,3 +2,19 @@
 Unova2_MistraltonCity_Z110_MapScripts::
 	.byte 0
 
+Unova2_MistraltonCity_Z110_EventScript_Npc0::
+	bwscript 110, 1
+	end
+
+Unova2_MistraltonCity_Z110_EventScript_Npc1::
+	bwscript 110, 3
+	end
+
+Unova2_MistraltonCity_Z110_EventScript_Npc2::
+	bwscript 110, 4
+	end
+
+Unova2_MistraltonCity_Z110_EventScript_Npc3::
+	bwscript 110, 2
+	end
+

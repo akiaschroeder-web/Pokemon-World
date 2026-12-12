@@ -81,6 +81,7 @@ struct BwNpcMove
 };
 
 #include "data/bw_npc_moves.h"   // sBwNpcMoves (tools/pokemon_world/bw/movecodes.py)
+#include "data/b2_npc_moves.h"   // sB2NpcMoves: Black 2's (later Unova)
 
 void BwNpc_SetSingleMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 action);   // event_object_movement.c
 bool8 BwNpc_ExecSingleMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -652,6 +653,9 @@ static const struct BwNpcMove *FindMove(struct ObjectEvent *obj)
     for (i = 0; i < ARRAY_COUNT(sBwNpcMoves); i++)
         if (sBwNpcMoves[i].map == map && sBwNpcMoves[i].localId == obj->localId)
             return &sBwNpcMoves[i];
+    for (i = 0; i < ARRAY_COUNT(sB2NpcMoves); i++)   // the maps are each game's own
+        if (sB2NpcMoves[i].map == map && sB2NpcMoves[i].localId == obj->localId)
+            return &sB2NpcMoves[i];
     return NULL;
 }
 

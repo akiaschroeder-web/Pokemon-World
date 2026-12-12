@@ -2,3 +2,35 @@
 Unova2_VictoryRoad_Z593_MapScripts::
 	.byte 0
 
+Unova2_VictoryRoad_Z593_EventScript_Npc0::
+	bwscript 593, 3612
+	end
+
+Unova2_VictoryRoad_Z593_EventScript_Npc1::
+	finditem ITEM_DRAGON_SCALE, 1
+	end
+
+Unova2_VictoryRoad_Z593_EventScript_Sign0::
+	bwscript 593, 0
+	end
+
+Unova2_VictoryRoad_Z593_EventScript_Sign1::
+	bwscript 593, 0
+	end
+
+Unova2_VictoryRoad_Z593_EventScript_Sign2::
+	bwscript 593, 0
+	end
+
+Unova2_VictoryRoad_Z593_EventScript_Sign3::
+	bwscript 593, 0
+	end
+
+Unova2_VictoryRoad_Z593_EventScript_Sign4::
+	bwscript 593, 0
+	end
+
+Unova2_VictoryRoad_Z593_EventScript_Sign5::
+	bwscript 593, 0
+	end
+

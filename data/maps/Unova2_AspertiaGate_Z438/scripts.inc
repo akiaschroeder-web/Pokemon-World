@@ -2,3 +2,19 @@
 Unova2_AspertiaGate_Z438_MapScripts::
 	.byte 0
 
+Unova2_AspertiaGate_Z438_EventScript_Npc0::
+	bwscript 438, 3
+	end
+
+Unova2_AspertiaGate_Z438_EventScript_Npc1::
+	bwscript 438, 4
+	end
+
+Unova2_AspertiaGate_Z438_EventScript_Sign0::
+	bwscript 438, 1
+	end
+
+Unova2_AspertiaGate_Z438_EventScript_Trigger0::
+	bwscript 438, 2
+	end
+

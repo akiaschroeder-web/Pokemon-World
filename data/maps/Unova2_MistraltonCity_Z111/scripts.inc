@@ -2,3 +2,47 @@
 Unova2_MistraltonCity_Z111_MapScripts::
 	.byte 0
 
+Unova2_MistraltonCity_Z111_EventScript_Npc0::
+	bwscript 111, 2
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc1::
+	bwscript 111, 1
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc2::
+	bwscript 111, 4
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc3::
+	bwscript 111, 2000
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc4::
+	bwscript 111, 3
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc5::
+	bwscript 111, 5
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc6::
+	bwscript 111, 6
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc7::
+	bwscript 111, 7
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc8::
+	bwscript 111, 8
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc9::
+	bwscript 111, 9
+	end
+
+Unova2_MistraltonCity_Z111_EventScript_Npc10::
+	bwscript 111, 10
+	end
+

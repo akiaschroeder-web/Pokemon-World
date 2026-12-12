@@ -2,3 +2,11 @@
 Unova2_VirbankGate_Z453_MapScripts::
 	.byte 0
 
+Unova2_VirbankGate_Z453_EventScript_Npc0::
+	bwscript 453, 1
+	end
+
+Unova2_VirbankGate_Z453_EventScript_Npc1::
+	bwscript 453, 2
+	end
+

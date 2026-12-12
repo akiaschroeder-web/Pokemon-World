@@ -2,3 +2,11 @@
 Unova2_Route16_Z314_MapScripts::
 	.byte 0
 
+Unova2_Route16_Z314_EventScript_Npc0::
+	bwscript 314, 2000
+	end
+
+Unova2_Route16_Z314_EventScript_Npc1::
+	bwscript 314, 2000
+	end
+

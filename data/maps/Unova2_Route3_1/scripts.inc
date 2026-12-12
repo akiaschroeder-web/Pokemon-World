@@ -2,3 +2,151 @@
 Unova2_Route3_1_MapScripts::
 	.byte 0
 
+Unova2_Route3_1_EventScript_Npc0::
+	bwscript 321, 2200
+	end
+
+Unova2_Route3_1_EventScript_Npc4::
+	bwscript 321, 3396
+	end
+
+Unova2_Route3_1_EventScript_Npc5::
+	bwscript 321, 3398
+	end
+
+Unova2_Route3_1_EventScript_Npc6::
+	bwscript 321, 3397
+	end
+
+Unova2_Route3_1_EventScript_Npc7::
+	bwscript 321, 3395
+	end
+
+Unova2_Route3_1_EventScript_Npc11::
+	finditem ITEM_FULL_RESTORE, 1
+	end
+
+Unova2_Route3_1_EventScript_Npc12::
+	finditem ITEM_CALCIUM, 1
+	end
+
+Unova2_Route3_1_EventScript_Npc14::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
+Unova2_Route3_1_EventScript_Npc15::
+	bwscript 321, 5
+	end
+
+Unova2_Route3_1_EventScript_Npc16::
+	bwscript 321, 6
+	end
+
+Unova2_Route3_1_EventScript_Npc17::
+	bwscript 321, 7
+	end
+
+Unova2_Route3_1_EventScript_Npc18::
+	bwscript 321, 9
+	end
+
+Unova2_Route3_1_EventScript_Npc19::
+	bwscript 321, 8
+	end
+
+Unova2_Route3_1_EventScript_Npc20::
+	bwscript 321, 2000
+	end
+
+Unova2_Route3_1_EventScript_Npc21::
+	bwscript 321, 2000
+	end
+
+Unova2_Route3_1_EventScript_Npc22::
+	bwscript 321, 3753
+	end
+
+Unova2_Route3_1_EventScript_Npc23::
+	bwscript 321, 5753
+	end
+
+Unova2_Route3_1_EventScript_Npc24::
+	bwscript 321, 3337
+	end
+
+Unova2_Route3_1_EventScript_Npc25::
+	bwscript 321, 10
+	end
+
+Unova2_Route3_1_EventScript_Sign0::
+	bwscript 321, 1
+	end
+
+Unova2_Route3_1_EventScript_Sign1::
+	bwscript 321, 3
+	end
+
+Unova2_Route3_1_EventScript_Sign2::
+	bwscript 321, 2
+	end
+
+Unova2_Route3_1_EventScript_Sign5::
+	bwscript 321, 10812
+	end
+
+Unova2_Route3_1_EventScript_Sign9::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign10::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign11::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign12::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign13::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign14::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign15::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign16::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign17::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign18::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign19::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign20::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Sign21::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_1_EventScript_Trigger0::
+	bwscript 321, 4
+	end
+

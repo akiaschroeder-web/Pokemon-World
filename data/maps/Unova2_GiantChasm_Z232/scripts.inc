@@ -2,3 +2,127 @@
 Unova2_GiantChasm_Z232_MapScripts::
 	.byte 0
 
+Unova2_GiantChasm_Z232_EventScript_Npc0::
+	finditem ITEM_CARBOS, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc1::
+	finditem ITEM_SUN_STONE, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc2::
+	finditem ITEM_PP_UP, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc3::
+	finditem ITEM_TM94, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc4::
+	finditem ITEM_MOON_STONE, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc5::
+	finditem ITEM_RAZOR_CLAW, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc6::
+	finditem ITEM_STAR_PIECE, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc7::
+	bwscript 232, 1
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc8::
+	bwscript 232, 2
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Npc9::
+	bwscript 232, 3
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign0::
+	bwscript 232, 10804
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign1::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign2::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign3::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign4::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign5::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign6::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign7::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign8::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign9::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign10::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign11::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign12::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign13::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign14::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign15::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign16::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign17::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign18::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign19::
+	bwscript 232, 0
+	end
+
+Unova2_GiantChasm_Z232_EventScript_Sign20::
+	bwscript 232, 0
+	end
+

@@ -2,3 +2,19 @@
 Unova2_VirbankCity_Z449_MapScripts::
 	.byte 0
 
+Unova2_VirbankCity_Z449_EventScript_Npc0::
+	bwscript 449, 1
+	end
+
+Unova2_VirbankCity_Z449_EventScript_Npc1::
+	bwscript 449, 2
+	end
+
+Unova2_VirbankCity_Z449_EventScript_Npc2::
+	bwscript 449, 3
+	end
+
+Unova2_VirbankCity_Z449_EventScript_Npc3::
+	finditem ITEM_POKE_TOY, 1
+	end
+

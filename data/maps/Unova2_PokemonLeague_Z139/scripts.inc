@@ -2,3 +2,23 @@
 Unova2_PokemonLeague_Z139_MapScripts::
 	.byte 0
 
+Unova2_PokemonLeague_Z139_EventScript_Npc0::
+	bwscript 139, 2000
+	end
+
+Unova2_PokemonLeague_Z139_EventScript_Npc1::
+	bwscript 139, 2000
+	end
+
+Unova2_PokemonLeague_Z139_EventScript_Npc2::
+	bwscript 139, 2000
+	end
+
+Unova2_PokemonLeague_Z139_EventScript_Npc3::
+	bwscript 139, 2000
+	end
+
+Unova2_PokemonLeague_Z139_EventScript_Npc4::
+	bwscript 139, 2000
+	end
+

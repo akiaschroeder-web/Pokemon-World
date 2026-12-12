@@ -37,6 +37,34 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
+      "var": "0x4C0A",
+      "var_value": "1",
+      "script": "Unova2_LibertyGarden_Z237_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "var": "0x4C0A",
+      "var_value": "1",
+      "script": "Unova2_LibertyGarden_Z237_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "var": "0x4C0A",
+      "var_value": "1",
+      "script": "Unova2_LibertyGarden_Z237_EventScript_Trigger0"
+    }
+  ],
   "bg_events": []
 }

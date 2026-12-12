@@ -2,3 +2,119 @@
 Unova2_Route19_MapScripts::
 	.byte 0
 
+Unova2_Route19_EventScript_Npc0::
+	bwscript 437, 3
+	end
+
+Unova2_Route19_EventScript_Npc1::
+	bwscript 437, 2000
+	end
+
+Unova2_Route19_EventScript_Npc2::
+	finditem ITEM_WATER_STONE, 1
+	end
+
+Unova2_Route19_EventScript_Npc3::
+	finditem ITEM_NEST_BALL, 1
+	end
+
+Unova2_Route19_EventScript_Npc4::
+	bwscript 437, 9
+	end
+
+Unova2_Route19_EventScript_Npc5::
+	bwscript 437, 2000
+	end
+
+Unova2_Route19_EventScript_Npc6::
+	finditem ITEM_POTION, 1
+	end
+
+Unova2_Route19_EventScript_Npc7::
+	bwscript 437, 10
+	end
+
+Unova2_Route19_EventScript_Sign0::
+	bwscript 437, 4
+	end
+
+Unova2_Route19_EventScript_Sign1::
+	bwscript 437, 6
+	end
+
+Unova2_Route19_EventScript_Sign2::
+	bwscript 437, 5
+	end
+
+Unova2_Route19_EventScript_Sign3::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign4::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign5::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign6::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign7::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign8::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign9::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign10::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign11::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign12::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign13::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign14::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign15::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign16::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Sign17::
+	bwscript 437, 0
+	end
+
+Unova2_Route19_EventScript_Trigger0::
+	bwscript 437, 1
+	end
+
+Unova2_Route19_EventScript_Trigger1::
+	bwscript 437, 2
+	end
+
+Unova2_Route19_EventScript_Trigger2::
+	bwscript 437, 7
+	end
+

@@ -2,3 +2,91 @@
 Unova2_ShoppingMall_Z351_MapScripts::
 	.byte 0
 
+Unova2_ShoppingMall_Z351_EventScript_Npc0::
+	bwscript 351, 1
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Npc1::
+	finditem ITEM_POKE_DOLL, 1
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign0::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign1::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign2::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign3::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign4::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign5::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign6::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign7::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign8::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign9::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign10::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign11::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign12::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign13::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign14::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign15::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign16::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign17::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign18::
+	bwscript 351, 10315
+	end
+
+Unova2_ShoppingMall_Z351_EventScript_Sign19::
+	bwscript 351, 10315
+	end
+

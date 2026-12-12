@@ -2,3 +2,103 @@
 Unova2_Route14_2_MapScripts::
 	.byte 0
 
+Unova2_Route14_2_EventScript_Npc1::
+	bwscript 374, 3283
+	end
+
+Unova2_Route14_2_EventScript_Npc2::
+	bwscript 374, 3281
+	end
+
+Unova2_Route14_2_EventScript_Npc5::
+	bwscript 374, 3279
+	end
+
+Unova2_Route14_2_EventScript_Npc6::
+	bwscript 374, 3280
+	end
+
+Unova2_Route14_2_EventScript_Npc7::
+	bwscript 374, 3285
+	end
+
+Unova2_Route14_2_EventScript_Npc10::
+	finditem ITEM_MAX_POTION, 1
+	end
+
+Unova2_Route14_2_EventScript_Npc11::
+	finditem ITEM_NUGGET, 1
+	end
+
+Unova2_Route14_2_EventScript_Sign1::
+	bwscript 374, 2
+	end
+
+Unova2_Route14_2_EventScript_Sign2::
+	bwscript 374, 3
+	end
+
+Unova2_Route14_2_EventScript_Sign3::
+	bwscript 374, 1
+	end
+
+Unova2_Route14_2_EventScript_Sign8::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign9::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign11::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign12::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign14::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign15::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign16::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign17::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign19::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign20::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign21::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign22::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign23::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Sign24::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_2_EventScript_Trigger0::
+	bwscript 374, 10860
+	end
+

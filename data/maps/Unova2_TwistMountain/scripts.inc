@@ -2,3 +2,35 @@
 Unova2_TwistMountain_MapScripts::
 	.byte 0
 
+Unova2_TwistMountain_EventScript_Npc0::
+	bwscript 198, 2
+	end
+
+Unova2_TwistMountain_EventScript_Sign0::
+	bwscript 198, 1
+	end
+
+Unova2_TwistMountain_EventScript_Sign1::
+	bwscript 198, 0
+	end
+
+Unova2_TwistMountain_EventScript_Sign2::
+	bwscript 198, 0
+	end
+
+Unova2_TwistMountain_EventScript_Sign3::
+	bwscript 198, 0
+	end
+
+Unova2_TwistMountain_EventScript_Sign4::
+	bwscript 198, 0
+	end
+
+Unova2_TwistMountain_EventScript_Sign5::
+	bwscript 198, 0
+	end
+
+Unova2_TwistMountain_EventScript_Trigger0::
+	bwscript 198, 3
+	end
+

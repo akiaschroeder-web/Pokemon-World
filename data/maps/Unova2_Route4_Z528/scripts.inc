@@ -2,3 +2,19 @@
 Unova2_Route4_Z528_MapScripts::
 	.byte 0
 
+Unova2_Route4_Z528_EventScript_Npc0::
+	bwscript 528, 1
+	end
+
+Unova2_Route4_Z528_EventScript_Npc1::
+	bwscript 528, 2
+	end
+
+Unova2_Route4_Z528_EventScript_Npc2::
+	bwscript 528, 3
+	end
+
+Unova2_Route4_Z528_EventScript_Npc3::
+	finditem ITEM_BRIGHT_POWDER, 1
+	end
+

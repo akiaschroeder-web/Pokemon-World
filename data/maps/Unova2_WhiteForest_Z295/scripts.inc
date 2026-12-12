@@ -2,3 +2,15 @@
 Unova2_WhiteForest_Z295_MapScripts::
 	.byte 0
 
+Unova2_WhiteForest_Z295_EventScript_Npc0::
+	bwscript 295, 2000
+	end
+
+Unova2_WhiteForest_Z295_EventScript_Npc1::
+	bwscript 295, 2000
+	end
+
+Unova2_WhiteForest_Z295_EventScript_Npc2::
+	bwscript 295, 2000
+	end
+

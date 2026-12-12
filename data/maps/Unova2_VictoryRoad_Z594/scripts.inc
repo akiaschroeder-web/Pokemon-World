@@ -2,3 +2,115 @@
 Unova2_VictoryRoad_Z594_MapScripts::
 	.byte 0
 
+Unova2_VictoryRoad_Z594_EventScript_Npc0::
+	bwscript 594, 10000
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc1::
+	bwscript 594, 10000
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc2::
+	bwscript 594, 3614
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc3::
+	bwscript 594, 3615
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc4::
+	bwscript 594, 3596
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc5::
+	bwscript 594, 3597
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc6::
+	bwscript 594, 3595
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc7::
+	bwscript 594, 3594
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Npc8::
+	finditem ITEM_TM116, 1
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign0::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign1::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign2::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign3::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign4::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign5::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign6::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign7::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign8::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign9::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign10::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign11::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign12::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign13::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign14::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign15::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign16::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign17::
+	bwscript 594, 0
+	end
+
+Unova2_VictoryRoad_Z594_EventScript_Sign18::
+	bwscript 594, 0
+	end
+

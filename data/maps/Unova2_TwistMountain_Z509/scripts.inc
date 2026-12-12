@@ -2,3 +2,31 @@
 Unova2_TwistMountain_Z509_MapScripts::
 	.byte 0
 
+Unova2_TwistMountain_Z509_EventScript_Npc0::
+	bwscript 509, 10000
+	end
+
+Unova2_TwistMountain_Z509_EventScript_Npc1::
+	bwscript 509, 10000
+	end
+
+Unova2_TwistMountain_Z509_EventScript_Npc2::
+	bwscript 509, 10000
+	end
+
+Unova2_TwistMountain_Z509_EventScript_Npc3::
+	bwscript 509, 1
+	end
+
+Unova2_TwistMountain_Z509_EventScript_Sign0::
+	bwscript 509, 2
+	end
+
+Unova2_TwistMountain_Z509_EventScript_Sign1::
+	bwscript 509, 3
+	end
+
+Unova2_TwistMountain_Z509_EventScript_Sign2::
+	bwscript 509, 4
+	end
+

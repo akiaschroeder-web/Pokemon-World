@@ -13,7 +13,60 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ24",
+      "x": 200,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ22",
+      "x": 184,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ11",
+      "x": 110,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ20",
+      "x": 89,
+      "y": 49,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Npc3",
+      "flag": "0x635B"
+    }
+  ],
   "warp_events": [
     {
       "x": 43,
@@ -115,5 +168,126 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 192,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign0"
+    },
+    {
+      "type": "sign",
+      "x": 67,
+      "y": 48,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 77,
+      "y": 45,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 132,
+      "y": 48,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 178,
+      "y": 50,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign4"
+    },
+    {
+      "type": "sign",
+      "x": 69,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign5"
+    },
+    {
+      "type": "sign",
+      "x": 112,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign6"
+    },
+    {
+      "type": "sign",
+      "x": 62,
+      "y": 47,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign7"
+    },
+    {
+      "type": "sign",
+      "x": 179,
+      "y": 46,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign8"
+    },
+    {
+      "type": "sign",
+      "x": 188,
+      "y": 49,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign9"
+    },
+    {
+      "type": "sign",
+      "x": 77,
+      "y": 49,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign10"
+    },
+    {
+      "type": "sign",
+      "x": 150,
+      "y": 45,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign11"
+    },
+    {
+      "type": "sign",
+      "x": 90,
+      "y": 47,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign12"
+    },
+    {
+      "type": "sign",
+      "x": 187,
+      "y": 45,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign13"
+    },
+    {
+      "type": "sign",
+      "x": 74,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DriftveilDrawbridge_Z253_EventScript_Sign14"
+    }
+  ]
 }

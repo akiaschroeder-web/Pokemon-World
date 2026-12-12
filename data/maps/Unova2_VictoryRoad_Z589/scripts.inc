@@ -2,3 +2,119 @@
 Unova2_VictoryRoad_Z589_MapScripts::
 	.byte 0
 
+Unova2_VictoryRoad_Z589_EventScript_Npc0::
+	bwscript 589, 3613
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc1::
+	bwscript 589, 3601
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc2::
+	bwscript 589, 3599
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc3::
+	bwscript 589, 3598
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc4::
+	bwscript 589, 3600
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc5::
+	bwscript 589, 3610
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc6::
+	finditem ITEM_MAX_REPEL, 1
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc7::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc8::
+	finditem ITEM_ESCAPE_ROPE, 1
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc9::
+	finditem ITEM_MAX_REPEL, 1
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Npc10::
+	finditem ITEM_FULL_RESTORE, 1
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign0::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign1::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign2::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign3::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign4::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign5::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign6::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign7::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign8::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign9::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign10::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign11::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign12::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign13::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign14::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign15::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign16::
+	bwscript 589, 0
+	end
+
+Unova2_VictoryRoad_Z589_EventScript_Sign17::
+	bwscript 589, 0
+	end
+

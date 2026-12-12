@@ -2,3 +2,103 @@
 Unova2_AccumulaTown_MapScripts::
 	.byte 0
 
+Unova2_AccumulaTown_EventScript_Npc0::
+	bwscript 397, 8
+	end
+
+Unova2_AccumulaTown_EventScript_Npc1::
+	bwscript 397, 3
+	end
+
+Unova2_AccumulaTown_EventScript_Npc2::
+	bwscript 397, 4
+	end
+
+Unova2_AccumulaTown_EventScript_Npc3::
+	bwscript 397, 6
+	end
+
+Unova2_AccumulaTown_EventScript_Npc4::
+	bwscript 397, 7
+	end
+
+Unova2_AccumulaTown_EventScript_Npc5::
+	bwscript 397, 5
+	end
+
+Unova2_AccumulaTown_EventScript_Npc6::
+	bwscript 397, 9
+	end
+
+Unova2_AccumulaTown_EventScript_Npc7::
+	finditem ITEM_FULL_HEAL, 1
+	end
+
+Unova2_AccumulaTown_EventScript_Npc8::
+	finditem ITEM_REPEAT_BALL, 1
+	end
+
+Unova2_AccumulaTown_EventScript_Npc9::
+	bwscript 397, 10
+	end
+
+Unova2_AccumulaTown_EventScript_Npc10::
+	bwscript 397, 11
+	end
+
+Unova2_AccumulaTown_EventScript_Sign0::
+	bwscript 397, 1
+	end
+
+Unova2_AccumulaTown_EventScript_Sign2::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign3::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign4::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign5::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign6::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign7::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign8::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign9::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign10::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign11::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign12::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign13::
+	bwscript 397, 0
+	end
+
+Unova2_AccumulaTown_EventScript_Sign14::
+	bwscript 397, 0
+	end
+

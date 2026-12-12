@@ -2,3 +2,15 @@
 Unova2_BlackCity_Z294_MapScripts::
 	.byte 0
 
+Unova2_BlackCity_Z294_EventScript_Npc0::
+	bwscript 294, 2000
+	end
+
+Unova2_BlackCity_Z294_EventScript_Npc1::
+	bwscript 294, 2000
+	end
+
+Unova2_BlackCity_Z294_EventScript_Npc2::
+	bwscript 294, 2000
+	end
+

@@ -2,3 +2,7 @@
 Unova2_CasteliaSewers_Z498_MapScripts::
 	.byte 0
 
+Unova2_CasteliaSewers_Z498_EventScript_Npc0::
+	bwscript 498, 1
+	end
+

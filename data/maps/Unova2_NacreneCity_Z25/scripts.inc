@@ -2,3 +2,11 @@
 Unova2_NacreneCity_Z25_MapScripts::
 	.byte 0
 
+Unova2_NacreneCity_Z25_EventScript_Npc0::
+	bwscript 25, 1
+	end
+
+Unova2_NacreneCity_Z25_EventScript_Npc1::
+	bwscript 25, 2
+	end
+

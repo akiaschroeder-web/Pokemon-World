@@ -2,3 +2,11 @@
 Unova2_Route23_Z477_MapScripts::
 	.byte 0
 
+Unova2_Route23_Z477_EventScript_Npc0::
+	bwscript 477, 1
+	end
+
+Unova2_Route23_Z477_EventScript_Npc1::
+	bwscript 477, 2
+	end
+

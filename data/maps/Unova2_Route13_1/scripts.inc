@@ -2,3 +2,135 @@
 Unova2_Route13_1_MapScripts::
 	.byte 0
 
+Unova2_Route13_1_EventScript_Npc0::
+	bwscript 370, 10000
+	end
+
+Unova2_Route13_1_EventScript_Npc1::
+	bwscript 370, 10000
+	end
+
+Unova2_Route13_1_EventScript_Npc2::
+	bwscript 370, 10004
+	end
+
+Unova2_Route13_1_EventScript_Npc3::
+	bwscript 370, 10004
+	end
+
+Unova2_Route13_1_EventScript_Npc4::
+	bwscript 370, 10004
+	end
+
+Unova2_Route13_1_EventScript_Npc5::
+	bwscript 370, 3133
+	end
+
+Unova2_Route13_1_EventScript_Npc6::
+	bwscript 370, 3286
+	end
+
+Unova2_Route13_1_EventScript_Npc7::
+	bwscript 370, 3287
+	end
+
+Unova2_Route13_1_EventScript_Npc12::
+	bwscript 370, 3290
+	end
+
+Unova2_Route13_1_EventScript_Npc13::
+	bwscript 370, 6
+	end
+
+Unova2_Route13_1_EventScript_Npc14::
+	bwscript 370, 3295
+	end
+
+Unova2_Route13_1_EventScript_Npc15::
+	finditem ITEM_MAX_REPEL, 1
+	end
+
+Unova2_Route13_1_EventScript_Npc16::
+	finditem ITEM_RED_SHARD, 1
+	end
+
+Unova2_Route13_1_EventScript_Npc17::
+	finditem ITEM_STAR_PIECE, 1
+	end
+
+Unova2_Route13_1_EventScript_Npc18::
+	finditem ITEM_MAX_ETHER, 1
+	end
+
+Unova2_Route13_1_EventScript_Npc19::
+	finditem ITEM_HYPER_POTION, 1
+	end
+
+Unova2_Route13_1_EventScript_Npc21::
+	bwscript 370, 5
+	end
+
+Unova2_Route13_1_EventScript_Npc26::
+	finditem ITEM_BLUE_SHARD, 1
+	end
+
+Unova2_Route13_1_EventScript_Sign1::
+	bwscript 370, 1
+	end
+
+Unova2_Route13_1_EventScript_Sign3::
+	bwscript 370, 10801
+	end
+
+Unova2_Route13_1_EventScript_Sign4::
+	bwscript 370, 10801
+	end
+
+Unova2_Route13_1_EventScript_Sign5::
+	bwscript 370, 10802
+	end
+
+Unova2_Route13_1_EventScript_Sign12::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign13::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign14::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign15::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign16::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign17::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign18::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign20::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Sign28::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_1_EventScript_Trigger1::
+	bwscript 370, 4
+	end
+
+Unova2_Route13_1_EventScript_Trigger2::
+	bwscript 370, 4
+	end
+

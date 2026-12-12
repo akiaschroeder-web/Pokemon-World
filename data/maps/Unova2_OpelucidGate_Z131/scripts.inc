@@ -2,3 +2,15 @@
 Unova2_OpelucidGate_Z131_MapScripts::
 	.byte 0
 
+Unova2_OpelucidGate_Z131_EventScript_Npc0::
+	bwscript 131, 2
+	end
+
+Unova2_OpelucidGate_Z131_EventScript_Npc1::
+	bwscript 131, 3
+	end
+
+Unova2_OpelucidGate_Z131_EventScript_Sign0::
+	bwscript 131, 1
+	end
+

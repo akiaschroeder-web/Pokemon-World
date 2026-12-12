@@ -2,3 +2,7 @@
 Unova2_OpelucidCity_Z601_MapScripts::
 	.byte 0
 
+Unova2_OpelucidCity_Z601_EventScript_Npc0::
+	bwscript 601, 2000
+	end
+

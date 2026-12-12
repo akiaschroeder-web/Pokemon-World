@@ -2,3 +2,15 @@
 Unova2_LentimasTown_Z459_MapScripts::
 	.byte 0
 
+Unova2_LentimasTown_Z459_EventScript_Npc0::
+	bwscript 459, 2284
+	end
+
+Unova2_LentimasTown_Z459_EventScript_Npc1::
+	bwscript 459, 1
+	end
+
+Unova2_LentimasTown_Z459_EventScript_Npc2::
+	bwscript 459, 2
+	end
+

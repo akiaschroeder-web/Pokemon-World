@@ -2,3 +2,7 @@
 Unova2_Route8_Z307_MapScripts::
 	.byte 0
 
+Unova2_Route8_Z307_EventScript_Npc0::
+	bwscript 307, 2000
+	end
+

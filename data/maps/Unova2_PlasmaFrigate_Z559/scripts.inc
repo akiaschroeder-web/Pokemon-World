@@ -2,3 +2,11 @@
 Unova2_PlasmaFrigate_Z559_MapScripts::
 	.byte 0
 
+Unova2_PlasmaFrigate_Z559_EventScript_Npc0::
+	bwscript 559, 3426
+	end
+
+Unova2_PlasmaFrigate_Z559_EventScript_Npc1::
+	bwscript 559, 3427
+	end
+

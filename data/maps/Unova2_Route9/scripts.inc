@@ -2,3 +2,119 @@
 Unova2_Route9_MapScripts::
 	.byte 0
 
+Unova2_Route9_EventScript_Npc0::
+	bwscript 348, 3329
+	end
+
+Unova2_Route9_EventScript_Npc1::
+	bwscript 348, 3219
+	end
+
+Unova2_Route9_EventScript_Npc2::
+	bwscript 348, 3331
+	end
+
+Unova2_Route9_EventScript_Npc3::
+	bwscript 348, 3330
+	end
+
+Unova2_Route9_EventScript_Npc4::
+	bwscript 348, 3328
+	end
+
+Unova2_Route9_EventScript_Npc5::
+	bwscript 348, 5328
+	end
+
+Unova2_Route9_EventScript_Npc6::
+	finditem ITEM_IRON, 1
+	end
+
+Unova2_Route9_EventScript_Npc7::
+	finditem ITEM_HP_UP, 1
+	end
+
+Unova2_Route9_EventScript_Npc8::
+	finditem ITEM_QUICK_BALL, 1
+	end
+
+Unova2_Route9_EventScript_Npc9::
+	finditem ITEM_NUGGET, 1
+	end
+
+Unova2_Route9_EventScript_Npc10::
+	finditem ITEM_ELIXIR, 1
+	end
+
+Unova2_Route9_EventScript_Sign0::
+	bwscript 348, 2
+	end
+
+Unova2_Route9_EventScript_Sign1::
+	bwscript 348, 1
+	end
+
+Unova2_Route9_EventScript_Sign2::
+	bwscript 348, 3
+	end
+
+Unova2_Route9_EventScript_Sign3::
+	bwscript 348, 4
+	end
+
+Unova2_Route9_EventScript_Sign4::
+	bwscript 348, 10803
+	end
+
+Unova2_Route9_EventScript_Sign6::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign7::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign8::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign9::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign10::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign11::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign12::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign13::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign14::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign15::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign16::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Sign17::
+	bwscript 348, 0
+	end
+
+Unova2_Route9_EventScript_Trigger0::
+	bwscript 348, 10860
+	end
+

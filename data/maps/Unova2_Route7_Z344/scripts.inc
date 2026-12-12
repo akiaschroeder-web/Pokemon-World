@@ -2,3 +2,19 @@
 Unova2_Route7_Z344_MapScripts::
 	.byte 0
 
+Unova2_Route7_Z344_EventScript_Npc0::
+	bwscript 344, 3
+	end
+
+Unova2_Route7_Z344_EventScript_Npc1::
+	bwscript 344, 1
+	end
+
+Unova2_Route7_Z344_EventScript_Npc2::
+	bwscript 344, 2
+	end
+
+Unova2_Route7_Z344_EventScript_Npc3::
+	bwscript 344, 4
+	end
+

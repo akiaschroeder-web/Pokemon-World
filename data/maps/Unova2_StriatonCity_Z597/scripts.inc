@@ -2,3 +2,27 @@
 Unova2_StriatonCity_Z597_MapScripts::
 	.byte 0
 
+Unova2_StriatonCity_Z597_EventScript_Npc0::
+	bwscript 597, 2000
+	end
+
+Unova2_StriatonCity_Z597_EventScript_Npc1::
+	bwscript 597, 2000
+	end
+
+Unova2_StriatonCity_Z597_EventScript_Npc2::
+	bwscript 597, 2000
+	end
+
+Unova2_StriatonCity_Z597_EventScript_Npc3::
+	bwscript 597, 2000
+	end
+
+Unova2_StriatonCity_Z597_EventScript_Npc4::
+	bwscript 597, 2000
+	end
+
+Unova2_StriatonCity_Z597_EventScript_Npc5::
+	bwscript 597, 2000
+	end
+

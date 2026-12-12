@@ -2,3 +2,15 @@
 Unova2_NacreneCity_Z598_MapScripts::
 	.byte 0
 
+Unova2_NacreneCity_Z598_EventScript_Npc0::
+	bwscript 598, 2000
+	end
+
+Unova2_NacreneCity_Z598_EventScript_Npc1::
+	bwscript 598, 2000
+	end
+
+Unova2_NacreneCity_Z598_EventScript_Npc2::
+	bwscript 598, 2000
+	end
+

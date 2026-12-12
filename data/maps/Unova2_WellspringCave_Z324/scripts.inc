@@ -2,3 +2,75 @@
 Unova2_WellspringCave_Z324_MapScripts::
 	.byte 0
 
+Unova2_WellspringCave_Z324_EventScript_Npc0::
+	finditem ITEM_ESCAPE_ROPE, 1
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Npc1::
+	finditem ITEM_MAX_REPEL, 1
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Npc2::
+	bwscript 324, 3674
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Npc3::
+	bwscript 324, 3675
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign0::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign1::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign2::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign3::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign4::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign5::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign6::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign7::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign8::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign9::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign10::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign11::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign12::
+	bwscript 324, 0
+	end
+
+Unova2_WellspringCave_Z324_EventScript_Sign13::
+	bwscript 324, 0
+	end
+

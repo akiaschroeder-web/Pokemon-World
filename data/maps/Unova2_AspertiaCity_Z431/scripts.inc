@@ -2,3 +2,11 @@
 Unova2_AspertiaCity_Z431_MapScripts::
 	.byte 0
 
+Unova2_AspertiaCity_Z431_EventScript_Npc0::
+	bwscript 431, 1
+	end
+
+Unova2_AspertiaCity_Z431_EventScript_Npc1::
+	bwscript 431, 2
+	end
+

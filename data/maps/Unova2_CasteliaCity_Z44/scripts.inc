@@ -2,3 +2,39 @@
 Unova2_CasteliaCity_Z44_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z44_EventScript_Npc0::
+	bwscript 44, 3
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Npc1::
+	bwscript 44, 4
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Npc2::
+	bwscript 44, 5
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Npc3::
+	bwscript 44, 6
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Npc4::
+	bwscript 44, 8
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Sign0::
+	bwscript 44, 10405
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Sign1::
+	bwscript 44, 1
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Sign2::
+	bwscript 44, 10412
+	end
+
+Unova2_CasteliaCity_Z44_EventScript_Trigger0::
+	bwscript 44, 7
+	end
+

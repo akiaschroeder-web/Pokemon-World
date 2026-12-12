@@ -2,3 +2,11 @@
 Unova2_Route13_2_MapScripts::
 	.byte 0
 
+Unova2_Route13_2_EventScript_Npc8::
+	bwscript 370, 3294
+	end
+
+Unova2_Route13_2_EventScript_Sign19::
+	bwscript 370, 0
+	end
+

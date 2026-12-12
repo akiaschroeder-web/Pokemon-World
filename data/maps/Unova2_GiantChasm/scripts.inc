@@ -2,3 +2,7 @@
 Unova2_GiantChasm_MapScripts::
 	.byte 0
 
+Unova2_GiantChasm_EventScript_Npc0::
+	finditem ITEM_YELLOW_SHARD, 1
+	end
+

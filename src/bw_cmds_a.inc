@@ -81,13 +81,13 @@ static u16 BwActorOfLocalId(u8 localId)
         return BW_PLAYER_ACTOR;
     if (localId >= BW_DYN_LOCALID_FIRST && localId < BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS)
         return sDynActors[localId - BW_DYN_LOCALID_FIRST] ? sDynActors[localId - BW_DYN_LOCALID_FIRST] - 1 : 0;
-    for (i = 0; i < ARRAY_COUNT(sBwMapActors); i++)
+    for (i = 0; i < BW_COUNT(MapActors); i++)
     {
-        if (sBwMapActors[i].map != map)
+        if (BW_TAB(MapActors)[i].map != map)
             continue;
-        for (j = 0; j < sBwMapActors[i].count; j++)
-            if (sBwMapActors[i].ids[j][1] == localId)
-                return sBwMapActors[i].ids[j][0];
+        for (j = 0; j < BW_TAB(MapActors)[i].count; j++)
+            if (BW_TAB(MapActors)[i].ids[j][1] == localId)
+                return BW_TAB(MapActors)[i].ids[j][0];
     }
     return 0;
 }
@@ -288,13 +288,13 @@ static bool32 BwEyeStep(struct BwEye *e, u32 index)
 static bool32 BwStartFieldScript(struct ScriptContext *ctx, u16 scrid)
 {
     const struct BwZoneMap *m = CurrentZoneMap();
-    if (!m || m->zone >= ARRAY_COUNT(sBwZones))
+    if (!m || m->zone >= BW_COUNT(Zones))
         return FALSE;
     memset(&sVm, 0, offsetof(typeof(sVm), temps));
     sVm.zone = m->zone;
     BW_TRACE("[bw] start zone %d script %d (field)", sVm.zone, scrid);
     SpawnCompanionsHere();
-    if (!PushScript(scrid, sBwZones[sVm.zone].scripts, sBwZones[sVm.zone].text, FALSE))
+    if (!PushScript(scrid, BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, FALSE))
         return FALSE;
     SetupNativeScript(ctx, BwScript_Native);
     ctx->waitAfterCallNative = TRUE;
@@ -391,7 +391,7 @@ s32 BwScript_TrainerEye(void)
     const struct BwZoneMap *m = CurrentZoneMap();
     struct BwEye e0, e1;
     u32 count, btype;
-    if (!m || m->zone >= ARRAY_COUNT(sBwZones))
+    if (!m || m->zone >= BW_COUNT(Zones))
         return -1;
     if (!BwFindEye(0xFF, &e0, m->zone))
         return 0;
@@ -968,8 +968,8 @@ static const u8 sBwWeatherIds[] =
                 case 6:                                                                               // held item (Black's id)
                 {
                     u16 it = GetMonData(mon, MON_DATA_HELD_ITEM), k;
-                    for (k = 1; it && k < ARRAY_COUNT(sBwItems); k++)
-                        if (sBwItems[k] == it)
+                    for (k = 1; it && k < BW_COUNT(Items); k++)
+                        if (BW_TAB(Items)[k] == it)
                         {
                             v = k;
                             break;

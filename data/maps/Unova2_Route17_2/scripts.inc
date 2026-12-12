@@ -2,3 +2,51 @@
 Unova2_Route17_2_MapScripts::
 	.byte 0
 
+Unova2_Route17_2_EventScript_Npc1::
+	bwscript 423, 3413
+	end
+
+Unova2_Route17_2_EventScript_Npc6::
+	finditem ITEM_BLUE_SHARD, 1
+	end
+
+Unova2_Route17_2_EventScript_Npc8::
+	finditem ITEM_PEARL_STRING, 1
+	end
+
+Unova2_Route17_2_EventScript_Sign3::
+	bwscript 423, 1
+	end
+
+Unova2_Route17_2_EventScript_Sign4::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_2_EventScript_Sign5::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_2_EventScript_Sign6::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_2_EventScript_Sign7::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_2_EventScript_Sign8::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_2_EventScript_Sign9::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_2_EventScript_Sign10::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_2_EventScript_Sign12::
+	bwscript 423, 0
+	end
+

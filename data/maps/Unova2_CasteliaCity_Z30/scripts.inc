@@ -2,3 +2,63 @@
 Unova2_CasteliaCity_Z30_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z30_EventScript_Npc0::
+	bwscript 30, 2000
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Npc1::
+	bwscript 30, 4
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign0::
+	bwscript 30, 1
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign3::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign4::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign5::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign6::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign7::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign8::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign9::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign10::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign11::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Sign12::
+	bwscript 30, 0
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Trigger0::
+	bwscript 30, 3
+	end
+
+Unova2_CasteliaCity_Z30_EventScript_Trigger1::
+	bwscript 30, 3
+	end
+

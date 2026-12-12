@@ -2,3 +2,11 @@
 Unova2_OpelucidCity_Z129_MapScripts::
 	.byte 0
 
+Unova2_OpelucidCity_Z129_EventScript_Npc0::
+	bwscript 129, 1
+	end
+
+Unova2_OpelucidCity_Z129_EventScript_Npc1::
+	bwscript 129, 2
+	end
+

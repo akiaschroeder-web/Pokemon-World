@@ -2,3 +2,51 @@
 Unova2_Route13_3_MapScripts::
 	.byte 0
 
+Unova2_Route13_3_EventScript_Npc9::
+	bwscript 370, 3289
+	end
+
+Unova2_Route13_3_EventScript_Npc10::
+	bwscript 370, 3134
+	end
+
+Unova2_Route13_3_EventScript_Npc20::
+	finditem ITEM_TM29, 1
+	end
+
+Unova2_Route13_3_EventScript_Npc23::
+	finditem ITEM_LUXURY_BALL, 1
+	end
+
+Unova2_Route13_3_EventScript_Npc24::
+	bwscript 370, 3731
+	end
+
+Unova2_Route13_3_EventScript_Sign0::
+	bwscript 370, 2
+	end
+
+Unova2_Route13_3_EventScript_Sign2::
+	bwscript 370, 3
+	end
+
+Unova2_Route13_3_EventScript_Sign7::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_3_EventScript_Sign9::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_3_EventScript_Sign11::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_3_EventScript_Sign26::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_3_EventScript_Sign27::
+	bwscript 370, 0
+	end
+

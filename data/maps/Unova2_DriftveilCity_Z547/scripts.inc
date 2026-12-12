@@ -2,3 +2,23 @@
 Unova2_DriftveilCity_Z547_MapScripts::
 	.byte 0
 
+Unova2_DriftveilCity_Z547_EventScript_Npc0::
+	bwscript 547, 1
+	end
+
+Unova2_DriftveilCity_Z547_EventScript_Npc1::
+	bwscript 547, 2
+	end
+
+Unova2_DriftveilCity_Z547_EventScript_Npc2::
+	bwscript 547, 3
+	end
+
+Unova2_DriftveilCity_Z547_EventScript_Sign0::
+	bwscript 547, 10425
+	end
+
+Unova2_DriftveilCity_Z547_EventScript_Sign1::
+	bwscript 547, 10421
+	end
+

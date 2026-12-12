@@ -2,3 +2,7 @@
 Unova2_P2Laboratory_MapScripts::
 	.byte 0
 
+Unova2_P2Laboratory_EventScript_Npc0::
+	bwscript 238, 1
+	end
+

@@ -2,3 +2,7 @@
 Unova2_AbundantShrine_Z377_MapScripts::
 	.byte 0
 
+Unova2_AbundantShrine_Z377_EventScript_Npc0::
+	bwscript 377, 1
+	end
+

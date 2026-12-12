@@ -2,3 +2,55 @@
 Unova2_RelicCastle_Z178_MapScripts::
 	.byte 0
 
+Unova2_RelicCastle_Z178_EventScript_Npc0::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign0::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign1::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign2::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign3::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign4::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign5::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign6::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign7::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign8::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign9::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign10::
+	bwscript 178, 0
+	end
+
+Unova2_RelicCastle_Z178_EventScript_Sign11::
+	bwscript 178, 0
+	end
+

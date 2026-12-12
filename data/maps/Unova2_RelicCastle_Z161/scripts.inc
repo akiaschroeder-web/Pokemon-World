@@ -2,3 +2,95 @@
 Unova2_RelicCastle_Z161_MapScripts::
 	.byte 0
 
+Unova2_RelicCastle_Z161_EventScript_Npc0::
+	bwscript 161, 3510
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Npc1::
+	bwscript 161, 3512
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Npc2::
+	finditem ITEM_TM39, 1
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign1::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign2::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign3::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign4::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign5::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign6::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign7::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign8::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign9::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign10::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign11::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign12::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign13::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign14::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign15::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign16::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign17::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign18::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign19::
+	bwscript 161, 0
+	end
+
+Unova2_RelicCastle_Z161_EventScript_Sign20::
+	bwscript 161, 0
+	end
+

@@ -2,3 +2,15 @@
 Unova2_AccumulaTown_Z405_MapScripts::
 	.byte 0
 
+Unova2_AccumulaTown_Z405_EventScript_Npc0::
+	bwscript 405, 1
+	end
+
+Unova2_AccumulaTown_Z405_EventScript_Npc1::
+	bwscript 405, 2
+	end
+
+Unova2_AccumulaTown_Z405_EventScript_Npc2::
+	bwscript 405, 3
+	end
+

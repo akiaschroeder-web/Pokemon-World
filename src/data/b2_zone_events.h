@@ -6,19 +6,1004 @@
 // per map: Black's warp index -> {our first warp event, how many (one per tile), x and y (s8) of
 // the first one from the warp's origin tile}, 0xFF = none here; BG index -> our bg event, 0xFF = none
 
+static const u16 sB2ZoneNpcs_0[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_1[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_2[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_5[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_6[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17};
+static const u16 sB2ZoneNpcs_7[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD};
+static const u16 sB2ZoneNpcs_8[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_9[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_10[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_11[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_12[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_13[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_14[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_15[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_16[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_17[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_18[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_19[] = {0x0};
+static const u16 sB2ZoneNpcs_20[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_21[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_22[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_23[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_24[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_25[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_26[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_27[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_28[] = {0x8000, 0x8001, 0x8002, 0x8003, 0x8004, 0x8005, 0x8006, 0x8007, 0x8008, 0x8009, 0x800A, 0x800B, 0x800C};
+static const u16 sB2ZoneNpcs_29[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_30[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_31[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_32[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_33[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_35[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_36[] = {0x8000, 0x8001, 0x8002};
+static const u16 sB2ZoneNpcs_37[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_38[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_39[] = {0x0};
+static const u16 sB2ZoneNpcs_40[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_41[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_42[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_43[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_44[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_45[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_46[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_47[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_48[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_49[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_50[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_51[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_52[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+static const u16 sB2ZoneNpcs_53[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_54[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_55[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_56[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_57[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_58[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_59[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_60[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_61[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_62[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13};
+static const u16 sB2ZoneNpcs_63[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_64[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD};
+static const u16 sB2ZoneNpcs_65[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_66[] = {0x8000, 0x8001, 0x8002, 0x8003, 0x8004};
+static const u16 sB2ZoneNpcs_67[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_68[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_69[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_70[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_71[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_72[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_73[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_74[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_76[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_77[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+static const u16 sB2ZoneNpcs_78[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_79[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_80[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_81[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F};
+static const u16 sB2ZoneNpcs_82[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11};
+static const u16 sB2ZoneNpcs_83[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+static const u16 sB2ZoneNpcs_84[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_85[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_86[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF};
+static const u16 sB2ZoneNpcs_87[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_88[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_89[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_91[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_92[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_93[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_94[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_95[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_96[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14};
+static const u16 sB2ZoneNpcs_97[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_98[] = {0x0};
+static const u16 sB2ZoneNpcs_99[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_100[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_101[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_102[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_103[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_104[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD};
+static const u16 sB2ZoneNpcs_105[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_106[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_107[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11};
+static const u16 sB2ZoneNpcs_108[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_109[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_110[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_111[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_112[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_113[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF};
+static const u16 sB2ZoneNpcs_114[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_115[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_116[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_117[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_118[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_119[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_120[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13};
+static const u16 sB2ZoneNpcs_121[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_122[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_123[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_124[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_125[] = {0x0};
+static const u16 sB2ZoneNpcs_126[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_127[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_128[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_129[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_130[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_131[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_133[] = {0x0};
+static const u16 sB2ZoneNpcs_134[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_135[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_136[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_139[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_140[] = {0x0};
+static const u16 sB2ZoneNpcs_141[] = {0x0};
+static const u16 sB2ZoneNpcs_142[] = {0x0};
+static const u16 sB2ZoneNpcs_143[] = {0x0};
+static const u16 sB2ZoneNpcs_144[] = {0x0};
+static const u16 sB2ZoneNpcs_146[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_147[] = {0x0};
+static const u16 sB2ZoneNpcs_148[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_149[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_150[] = {0x0};
+static const u16 sB2ZoneNpcs_151[] = {0x0};
+static const u16 sB2ZoneNpcs_152[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_153[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_154[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_155[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F};
+static const u16 sB2ZoneNpcs_156[] = {0x0};
+static const u16 sB2ZoneNpcs_157[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_158[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14};
+static const u16 sB2ZoneNpcs_159[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_160[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_161[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_178[] = {0x0};
+static const u16 sB2ZoneNpcs_182[] = {0x0};
+static const u16 sB2ZoneNpcs_191[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12};
+static const u16 sB2ZoneNpcs_192[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14};
+static const u16 sB2ZoneNpcs_195[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF};
+static const u16 sB2ZoneNpcs_196[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_197[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_198[] = {0x0};
+static const u16 sB2ZoneNpcs_199[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_200[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_201[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_202[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_203[] = {0x0};
+static const u16 sB2ZoneNpcs_205[] = {0x0};
+static const u16 sB2ZoneNpcs_206[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_208[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_209[] = {0x8000, 0x8001};
+static const u16 sB2ZoneNpcs_210[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_211[] = {0x8000, 0x8001, 0x8002};
+static const u16 sB2ZoneNpcs_212[] = {0x0};
+static const u16 sB2ZoneNpcs_213[] = {0x0};
+static const u16 sB2ZoneNpcs_216[] = {0x0};
+static const u16 sB2ZoneNpcs_224[] = {0x0};
+static const u16 sB2ZoneNpcs_226[] = {0x0};
+static const u16 sB2ZoneNpcs_230[] = {0x0};
+static const u16 sB2ZoneNpcs_231[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_232[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_233[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD};
+static const u16 sB2ZoneNpcs_235[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_238[] = {0x0};
+static const u16 sB2ZoneNpcs_239[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_240[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_245[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B};
+static const u16 sB2ZoneNpcs_246[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_247[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_248[] = {0x0};
+static const u16 sB2ZoneNpcs_249[] = {0x8000, 0x8001, 0x8002, 0x8003, 0x8004};
+static const u16 sB2ZoneNpcs_251[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_252[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_253[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_254[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_255[] = {0x0, 0x1, 0x2, 0x8003, 0x4, 0x5, 0x6, 0x7, 0x8008, 0x9, 0xA, 0x800B, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x8012, 0x13, 0x14, 0x15, 0x8016, 0x17};
+static const u16 sB2ZoneNpcs_256[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_257[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_258[] = {0x0};
+static const u16 sB2ZoneNpcs_259[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_260[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_261[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_263[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_273[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_274[] = {0x0};
+static const u16 sB2ZoneNpcs_277[] = {0x0};
+static const u16 sB2ZoneNpcs_278[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_279[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_289[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_290[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_291[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_292[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_293[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_294[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_295[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_297[] = {0x0};
+static const u16 sB2ZoneNpcs_304[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_306[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_307[] = {0x0};
+static const u16 sB2ZoneNpcs_308[] = {0x0};
+static const u16 sB2ZoneNpcs_309[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_310[] = {0x0};
+static const u16 sB2ZoneNpcs_311[] = {0x0};
+static const u16 sB2ZoneNpcs_312[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_313[] = {0x0};
+static const u16 sB2ZoneNpcs_314[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_315[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_316[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_317[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_318[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_319[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11};
+static const u16 sB2ZoneNpcs_320[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_321[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+static const u16 sB2ZoneNpcs_322[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_323[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_324[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_325[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_326[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20};
+static const u16 sB2ZoneNpcs_327[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_328[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_329[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17};
+static const u16 sB2ZoneNpcs_330[] = {0x0};
+static const u16 sB2ZoneNpcs_331[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
+static const u16 sB2ZoneNpcs_332[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_333[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_334[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_335[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_336[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_337[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_338[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_339[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_340[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_341[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_342[] = {0x0};
+static const u16 sB2ZoneNpcs_343[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_344[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_345[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_346[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_347[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_348[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_349[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_350[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_351[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_365[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_366[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_367[] = {0x0};
+static const u16 sB2ZoneNpcs_368[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_369[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_370[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A};
+static const u16 sB2ZoneNpcs_371[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_372[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_373[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_374[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_375[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_376[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE};
+static const u16 sB2ZoneNpcs_377[] = {0x0};
+static const u16 sB2ZoneNpcs_378[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_379[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_380[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_381[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_382[] = {0x0};
+static const u16 sB2ZoneNpcs_383[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_384[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_385[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_387[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF};
+static const u16 sB2ZoneNpcs_388[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_389[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_390[] = {0x0};
+static const u16 sB2ZoneNpcs_391[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_392[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_394[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_396[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_397[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_398[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_399[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_400[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_401[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_402[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_403[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_404[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_405[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_406[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE};
+static const u16 sB2ZoneNpcs_407[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_408[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_409[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_410[] = {0x0};
+static const u16 sB2ZoneNpcs_411[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_412[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_413[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_414[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_415[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_416[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_418[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_419[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_420[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_421[] = {0x0};
+static const u16 sB2ZoneNpcs_422[] = {0x0};
+static const u16 sB2ZoneNpcs_423[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_424[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_425[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_426[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_427[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD};
+static const u16 sB2ZoneNpcs_428[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_429[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_430[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_431[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_432[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_433[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_434[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_435[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_436[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_437[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_438[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_439[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_440[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_441[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_442[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_443[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_445[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_446[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+static const u16 sB2ZoneNpcs_447[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_448[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12};
+static const u16 sB2ZoneNpcs_449[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_450[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_451[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_452[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_453[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_454[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_455[] = {0x0};
+static const u16 sB2ZoneNpcs_456[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_457[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_458[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_459[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_460[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_461[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_463[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_464[] = {0x8000, 0x8001, 0x8002, 0x8003, 0x8004, 0x8005, 0x8006};
+static const u16 sB2ZoneNpcs_465[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF};
+static const u16 sB2ZoneNpcs_466[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_467[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_468[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_469[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_470[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_471[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_472[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_473[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_474[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_475[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26};
+static const u16 sB2ZoneNpcs_476[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_477[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_478[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_479[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_482[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_483[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_485[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_487[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_488[] = {0x0};
+static const u16 sB2ZoneNpcs_489[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_490[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_491[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_494[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_495[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16};
+static const u16 sB2ZoneNpcs_498[] = {0x0};
+static const u16 sB2ZoneNpcs_499[] = {0x0};
+static const u16 sB2ZoneNpcs_500[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_501[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_502[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_503[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_504[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_505[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_506[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
+static const u16 sB2ZoneNpcs_507[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11};
+static const u16 sB2ZoneNpcs_508[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD};
+static const u16 sB2ZoneNpcs_509[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_510[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_511[] = {0x0};
+static const u16 sB2ZoneNpcs_512[] = {0x0};
+static const u16 sB2ZoneNpcs_513[] = {0x0};
+static const u16 sB2ZoneNpcs_514[] = {0x0};
+static const u16 sB2ZoneNpcs_515[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC};
+static const u16 sB2ZoneNpcs_516[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_517[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_519[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_520[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_521[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_522[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_523[] = {0x0};
+static const u16 sB2ZoneNpcs_524[] = {0x0};
+static const u16 sB2ZoneNpcs_525[] = {0x0};
+static const u16 sB2ZoneNpcs_526[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_527[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_528[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_529[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_530[] = {0x0};
+static const u16 sB2ZoneNpcs_531[] = {0x0};
+static const u16 sB2ZoneNpcs_532[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_533[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_534[] = {0x0};
+static const u16 sB2ZoneNpcs_536[] = {0x0};
+static const u16 sB2ZoneNpcs_537[] = {0x0};
+static const u16 sB2ZoneNpcs_538[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_539[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10};
+static const u16 sB2ZoneNpcs_540[] = {0x0};
+static const u16 sB2ZoneNpcs_542[] = {0x0};
+static const u16 sB2ZoneNpcs_543[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_544[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_545[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_546[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_547[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_548[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_549[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_550[] = {0x0};
+static const u16 sB2ZoneNpcs_552[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B};
+static const u16 sB2ZoneNpcs_553[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_554[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_555[] = {0x0};
+static const u16 sB2ZoneNpcs_556[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_557[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_558[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_559[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_560[] = {0x0};
+static const u16 sB2ZoneNpcs_561[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
+static const u16 sB2ZoneNpcs_562[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_563[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_564[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13};
+static const u16 sB2ZoneNpcs_565[] = {0x0};
+static const u16 sB2ZoneNpcs_566[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25};
+static const u16 sB2ZoneNpcs_567[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_568[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_569[] = {0x0};
+static const u16 sB2ZoneNpcs_570[] = {0x0};
+static const u16 sB2ZoneNpcs_571[] = {0x0};
+static const u16 sB2ZoneNpcs_572[] = {0x0};
+static const u16 sB2ZoneNpcs_573[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_574[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A};
+static const u16 sB2ZoneNpcs_575[] = {0x0, 0x1, 0x2, 0x3};
+static const u16 sB2ZoneNpcs_576[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_577[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_578[] = {0x0};
+static const u16 sB2ZoneNpcs_579[] = {0x0};
+static const u16 sB2ZoneNpcs_580[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_581[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_582[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_583[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_584[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_585[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_586[] = {0x0, 0x1, 0x2, 0x3, 0x4};
+static const u16 sB2ZoneNpcs_587[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_588[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6};
+static const u16 sB2ZoneNpcs_589[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_590[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA};
+static const u16 sB2ZoneNpcs_591[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_592[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_593[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_594[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8};
+static const u16 sB2ZoneNpcs_595[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
+static const u16 sB2ZoneNpcs_596[] = {0x0};
+static const u16 sB2ZoneNpcs_597[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5};
+static const u16 sB2ZoneNpcs_598[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_599[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_600[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_601[] = {0x0};
+static const u16 sB2ZoneNpcs_602[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
+static const u16 sB2ZoneNpcs_603[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_604[] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB};
+static const u16 sB2ZoneNpcs_605[] = {0x0};
+static const u16 sB2ZoneNpcs_606[] = {0x0};
+static const u16 sB2ZoneNpcs_607[] = {0x0, 0x1};
+static const u16 sB2ZoneNpcs_608[] = {0x0, 0x1, 0x2};
+static const u16 sB2ZoneNpcs_611[] = {0x0};
+static const u16 sB2ZoneNpcs_612[] = {0x0};
+static const u16 sB2ZoneNpcs_613[] = {0x0};
 
 static const struct BwZoneNpcs sB2ZoneNpcs[] =
 {
-    { 0xFFFF, 0, NULL },
+    { 0, 8, sB2ZoneNpcs_0 },
+    { 1, 10, sB2ZoneNpcs_1 },
+    { 2, 2, sB2ZoneNpcs_2 },
+    { 5, 13, sB2ZoneNpcs_5 },
+    { 6, 24, sB2ZoneNpcs_6 },
+    { 7, 14, sB2ZoneNpcs_7 },
+    { 8, 12, sB2ZoneNpcs_8 },
+    { 9, 3, sB2ZoneNpcs_9 },
+    { 10, 4, sB2ZoneNpcs_10 },
+    { 11, 3, sB2ZoneNpcs_11 },
+    { 12, 3, sB2ZoneNpcs_12 },
+    { 13, 4, sB2ZoneNpcs_13 },
+    { 14, 4, sB2ZoneNpcs_14 },
+    { 15, 5, sB2ZoneNpcs_15 },
+    { 16, 12, sB2ZoneNpcs_16 },
+    { 17, 11, sB2ZoneNpcs_17 },
+    { 18, 3, sB2ZoneNpcs_18 },
+    { 19, 1, sB2ZoneNpcs_19 },
+    { 20, 12, sB2ZoneNpcs_20 },
+    { 21, 5, sB2ZoneNpcs_21 },
+    { 22, 3, sB2ZoneNpcs_22 },
+    { 23, 3, sB2ZoneNpcs_23 },
+    { 24, 4, sB2ZoneNpcs_24 },
+    { 25, 2, sB2ZoneNpcs_25 },
+    { 26, 7, sB2ZoneNpcs_26 },
+    { 27, 4, sB2ZoneNpcs_27 },
+    { 28, 13, sB2ZoneNpcs_28 },
+    { 29, 5, sB2ZoneNpcs_29 },
+    { 30, 2, sB2ZoneNpcs_30 },
+    { 31, 6, sB2ZoneNpcs_31 },
+    { 32, 2, sB2ZoneNpcs_32 },
+    { 33, 7, sB2ZoneNpcs_33 },
+    { 35, 3, sB2ZoneNpcs_35 },
+    { 36, 3, sB2ZoneNpcs_36 },
+    { 37, 2, sB2ZoneNpcs_37 },
+    { 38, 5, sB2ZoneNpcs_38 },
+    { 39, 1, sB2ZoneNpcs_39 },
+    { 40, 4, sB2ZoneNpcs_40 },
+    { 41, 13, sB2ZoneNpcs_41 },
+    { 42, 13, sB2ZoneNpcs_42 },
+    { 43, 3, sB2ZoneNpcs_43 },
+    { 44, 5, sB2ZoneNpcs_44 },
+    { 45, 6, sB2ZoneNpcs_45 },
+    { 46, 3, sB2ZoneNpcs_46 },
+    { 47, 4, sB2ZoneNpcs_47 },
+    { 48, 10, sB2ZoneNpcs_48 },
+    { 49, 4, sB2ZoneNpcs_49 },
+    { 50, 4, sB2ZoneNpcs_50 },
+    { 51, 4, sB2ZoneNpcs_51 },
+    { 52, 25, sB2ZoneNpcs_52 },
+    { 53, 5, sB2ZoneNpcs_53 },
+    { 54, 5, sB2ZoneNpcs_54 },
+    { 55, 3, sB2ZoneNpcs_55 },
+    { 56, 6, sB2ZoneNpcs_56 },
+    { 57, 5, sB2ZoneNpcs_57 },
+    { 58, 7, sB2ZoneNpcs_58 },
+    { 59, 4, sB2ZoneNpcs_59 },
+    { 60, 4, sB2ZoneNpcs_60 },
+    { 61, 12, sB2ZoneNpcs_61 },
+    { 62, 20, sB2ZoneNpcs_62 },
+    { 63, 5, sB2ZoneNpcs_63 },
+    { 64, 14, sB2ZoneNpcs_64 },
+    { 65, 12, sB2ZoneNpcs_65 },
+    { 66, 5, sB2ZoneNpcs_66 },
+    { 67, 3, sB2ZoneNpcs_67 },
+    { 68, 3, sB2ZoneNpcs_68 },
+    { 69, 3, sB2ZoneNpcs_69 },
+    { 70, 3, sB2ZoneNpcs_70 },
+    { 71, 4, sB2ZoneNpcs_71 },
+    { 72, 4, sB2ZoneNpcs_72 },
+    { 73, 3, sB2ZoneNpcs_73 },
+    { 74, 2, sB2ZoneNpcs_74 },
+    { 76, 3, sB2ZoneNpcs_76 },
+    { 77, 25, sB2ZoneNpcs_77 },
+    { 78, 5, sB2ZoneNpcs_78 },
+    { 79, 8, sB2ZoneNpcs_79 },
+    { 80, 8, sB2ZoneNpcs_80 },
+    { 81, 32, sB2ZoneNpcs_81 },
+    { 82, 18, sB2ZoneNpcs_82 },
+    { 83, 26, sB2ZoneNpcs_83 },
+    { 84, 8, sB2ZoneNpcs_84 },
+    { 85, 8, sB2ZoneNpcs_85 },
+    { 86, 16, sB2ZoneNpcs_86 },
+    { 87, 13, sB2ZoneNpcs_87 },
+    { 88, 5, sB2ZoneNpcs_88 },
+    { 89, 3, sB2ZoneNpcs_89 },
+    { 91, 2, sB2ZoneNpcs_91 },
+    { 92, 3, sB2ZoneNpcs_92 },
+    { 93, 2, sB2ZoneNpcs_93 },
+    { 94, 3, sB2ZoneNpcs_94 },
+    { 95, 3, sB2ZoneNpcs_95 },
+    { 96, 21, sB2ZoneNpcs_96 },
+    { 97, 9, sB2ZoneNpcs_97 },
+    { 98, 1, sB2ZoneNpcs_98 },
+    { 99, 11, sB2ZoneNpcs_99 },
+    { 100, 3, sB2ZoneNpcs_100 },
+    { 101, 4, sB2ZoneNpcs_101 },
+    { 102, 3, sB2ZoneNpcs_102 },
+    { 103, 5, sB2ZoneNpcs_103 },
+    { 104, 14, sB2ZoneNpcs_104 },
+    { 105, 10, sB2ZoneNpcs_105 },
+    { 106, 3, sB2ZoneNpcs_106 },
+    { 107, 18, sB2ZoneNpcs_107 },
+    { 108, 7, sB2ZoneNpcs_108 },
+    { 109, 12, sB2ZoneNpcs_109 },
+    { 110, 4, sB2ZoneNpcs_110 },
+    { 111, 11, sB2ZoneNpcs_111 },
+    { 112, 2, sB2ZoneNpcs_112 },
+    { 113, 16, sB2ZoneNpcs_113 },
+    { 114, 11, sB2ZoneNpcs_114 },
+    { 115, 12, sB2ZoneNpcs_115 },
+    { 116, 4, sB2ZoneNpcs_116 },
+    { 117, 3, sB2ZoneNpcs_117 },
+    { 118, 3, sB2ZoneNpcs_118 },
+    { 119, 7, sB2ZoneNpcs_119 },
+    { 120, 20, sB2ZoneNpcs_120 },
+    { 121, 7, sB2ZoneNpcs_121 },
+    { 122, 13, sB2ZoneNpcs_122 },
+    { 123, 2, sB2ZoneNpcs_123 },
+    { 124, 4, sB2ZoneNpcs_124 },
+    { 125, 1, sB2ZoneNpcs_125 },
+    { 126, 6, sB2ZoneNpcs_126 },
+    { 127, 3, sB2ZoneNpcs_127 },
+    { 128, 2, sB2ZoneNpcs_128 },
+    { 129, 2, sB2ZoneNpcs_129 },
+    { 130, 6, sB2ZoneNpcs_130 },
+    { 131, 2, sB2ZoneNpcs_131 },
+    { 133, 1, sB2ZoneNpcs_133 },
+    { 134, 2, sB2ZoneNpcs_134 },
+    { 135, 3, sB2ZoneNpcs_135 },
+    { 136, 2, sB2ZoneNpcs_136 },
+    { 139, 5, sB2ZoneNpcs_139 },
+    { 140, 1, sB2ZoneNpcs_140 },
+    { 141, 1, sB2ZoneNpcs_141 },
+    { 142, 1, sB2ZoneNpcs_142 },
+    { 143, 1, sB2ZoneNpcs_143 },
+    { 144, 1, sB2ZoneNpcs_144 },
+    { 146, 8, sB2ZoneNpcs_146 },
+    { 147, 1, sB2ZoneNpcs_147 },
+    { 148, 7, sB2ZoneNpcs_148 },
+    { 149, 7, sB2ZoneNpcs_149 },
+    { 150, 1, sB2ZoneNpcs_150 },
+    { 151, 1, sB2ZoneNpcs_151 },
+    { 152, 12, sB2ZoneNpcs_152 },
+    { 153, 7, sB2ZoneNpcs_153 },
+    { 154, 13, sB2ZoneNpcs_154 },
+    { 155, 32, sB2ZoneNpcs_155 },
+    { 156, 1, sB2ZoneNpcs_156 },
+    { 157, 2, sB2ZoneNpcs_157 },
+    { 158, 21, sB2ZoneNpcs_158 },
+    { 159, 2, sB2ZoneNpcs_159 },
+    { 160, 2, sB2ZoneNpcs_160 },
+    { 161, 3, sB2ZoneNpcs_161 },
+    { 178, 1, sB2ZoneNpcs_178 },
+    { 182, 1, sB2ZoneNpcs_182 },
+    { 191, 19, sB2ZoneNpcs_191 },
+    { 192, 21, sB2ZoneNpcs_192 },
+    { 195, 16, sB2ZoneNpcs_195 },
+    { 196, 8, sB2ZoneNpcs_196 },
+    { 197, 7, sB2ZoneNpcs_197 },
+    { 198, 1, sB2ZoneNpcs_198 },
+    { 199, 11, sB2ZoneNpcs_199 },
+    { 200, 4, sB2ZoneNpcs_200 },
+    { 201, 8, sB2ZoneNpcs_201 },
+    { 202, 8, sB2ZoneNpcs_202 },
+    { 203, 1, sB2ZoneNpcs_203 },
+    { 205, 1, sB2ZoneNpcs_205 },
+    { 206, 2, sB2ZoneNpcs_206 },
+    { 208, 3, sB2ZoneNpcs_208 },
+    { 209, 2, sB2ZoneNpcs_209 },
+    { 210, 3, sB2ZoneNpcs_210 },
+    { 211, 3, sB2ZoneNpcs_211 },
+    { 212, 1, sB2ZoneNpcs_212 },
+    { 213, 1, sB2ZoneNpcs_213 },
+    { 216, 1, sB2ZoneNpcs_216 },
+    { 224, 1, sB2ZoneNpcs_224 },
+    { 226, 1, sB2ZoneNpcs_226 },
+    { 230, 1, sB2ZoneNpcs_230 },
+    { 231, 13, sB2ZoneNpcs_231 },
+    { 232, 10, sB2ZoneNpcs_232 },
+    { 233, 14, sB2ZoneNpcs_233 },
+    { 235, 7, sB2ZoneNpcs_235 },
+    { 238, 1, sB2ZoneNpcs_238 },
+    { 239, 2, sB2ZoneNpcs_239 },
+    { 240, 9, sB2ZoneNpcs_240 },
+    { 245, 28, sB2ZoneNpcs_245 },
+    { 246, 13, sB2ZoneNpcs_246 },
+    { 247, 10, sB2ZoneNpcs_247 },
+    { 248, 1, sB2ZoneNpcs_248 },
+    { 249, 5, sB2ZoneNpcs_249 },
+    { 251, 3, sB2ZoneNpcs_251 },
+    { 252, 5, sB2ZoneNpcs_252 },
+    { 253, 4, sB2ZoneNpcs_253 },
+    { 254, 5, sB2ZoneNpcs_254 },
+    { 255, 24, sB2ZoneNpcs_255 },
+    { 256, 3, sB2ZoneNpcs_256 },
+    { 257, 7, sB2ZoneNpcs_257 },
+    { 258, 1, sB2ZoneNpcs_258 },
+    { 259, 5, sB2ZoneNpcs_259 },
+    { 260, 2, sB2ZoneNpcs_260 },
+    { 261, 2, sB2ZoneNpcs_261 },
+    { 263, 5, sB2ZoneNpcs_263 },
+    { 273, 3, sB2ZoneNpcs_273 },
+    { 274, 1, sB2ZoneNpcs_274 },
+    { 277, 1, sB2ZoneNpcs_277 },
+    { 278, 3, sB2ZoneNpcs_278 },
+    { 279, 6, sB2ZoneNpcs_279 },
+    { 289, 10, sB2ZoneNpcs_289 },
+    { 290, 5, sB2ZoneNpcs_290 },
+    { 291, 3, sB2ZoneNpcs_291 },
+    { 292, 5, sB2ZoneNpcs_292 },
+    { 293, 6, sB2ZoneNpcs_293 },
+    { 294, 3, sB2ZoneNpcs_294 },
+    { 295, 3, sB2ZoneNpcs_295 },
+    { 297, 1, sB2ZoneNpcs_297 },
+    { 304, 2, sB2ZoneNpcs_304 },
+    { 306, 9, sB2ZoneNpcs_306 },
+    { 307, 1, sB2ZoneNpcs_307 },
+    { 308, 1, sB2ZoneNpcs_308 },
+    { 309, 2, sB2ZoneNpcs_309 },
+    { 310, 1, sB2ZoneNpcs_310 },
+    { 311, 1, sB2ZoneNpcs_311 },
+    { 312, 2, sB2ZoneNpcs_312 },
+    { 313, 1, sB2ZoneNpcs_313 },
+    { 314, 2, sB2ZoneNpcs_314 },
+    { 315, 3, sB2ZoneNpcs_315 },
+    { 316, 5, sB2ZoneNpcs_316 },
+    { 317, 11, sB2ZoneNpcs_317 },
+    { 318, 3, sB2ZoneNpcs_318 },
+    { 319, 18, sB2ZoneNpcs_319 },
+    { 320, 2, sB2ZoneNpcs_320 },
+    { 321, 26, sB2ZoneNpcs_321 },
+    { 322, 10, sB2ZoneNpcs_322 },
+    { 323, 3, sB2ZoneNpcs_323 },
+    { 324, 4, sB2ZoneNpcs_324 },
+    { 325, 8, sB2ZoneNpcs_325 },
+    { 326, 33, sB2ZoneNpcs_326 },
+    { 327, 2, sB2ZoneNpcs_327 },
+    { 328, 2, sB2ZoneNpcs_328 },
+    { 329, 24, sB2ZoneNpcs_329 },
+    { 330, 1, sB2ZoneNpcs_330 },
+    { 331, 22, sB2ZoneNpcs_331 },
+    { 332, 10, sB2ZoneNpcs_332 },
+    { 333, 8, sB2ZoneNpcs_333 },
+    { 334, 7, sB2ZoneNpcs_334 },
+    { 335, 5, sB2ZoneNpcs_335 },
+    { 336, 3, sB2ZoneNpcs_336 },
+    { 337, 17, sB2ZoneNpcs_337 },
+    { 338, 4, sB2ZoneNpcs_338 },
+    { 339, 6, sB2ZoneNpcs_339 },
+    { 340, 6, sB2ZoneNpcs_340 },
+    { 341, 6, sB2ZoneNpcs_341 },
+    { 342, 1, sB2ZoneNpcs_342 },
+    { 343, 4, sB2ZoneNpcs_343 },
+    { 344, 4, sB2ZoneNpcs_344 },
+    { 345, 10, sB2ZoneNpcs_345 },
+    { 346, 11, sB2ZoneNpcs_346 },
+    { 347, 3, sB2ZoneNpcs_347 },
+    { 348, 11, sB2ZoneNpcs_348 },
+    { 349, 3, sB2ZoneNpcs_349 },
+    { 350, 17, sB2ZoneNpcs_350 },
+    { 351, 2, sB2ZoneNpcs_351 },
+    { 365, 9, sB2ZoneNpcs_365 },
+    { 366, 2, sB2ZoneNpcs_366 },
+    { 367, 1, sB2ZoneNpcs_367 },
+    { 368, 9, sB2ZoneNpcs_368 },
+    { 369, 4, sB2ZoneNpcs_369 },
+    { 370, 27, sB2ZoneNpcs_370 },
+    { 371, 4, sB2ZoneNpcs_371 },
+    { 372, 2, sB2ZoneNpcs_372 },
+    { 373, 3, sB2ZoneNpcs_373 },
+    { 374, 12, sB2ZoneNpcs_374 },
+    { 375, 9, sB2ZoneNpcs_375 },
+    { 376, 15, sB2ZoneNpcs_376 },
+    { 377, 1, sB2ZoneNpcs_377 },
+    { 378, 9, sB2ZoneNpcs_378 },
+    { 379, 3, sB2ZoneNpcs_379 },
+    { 380, 3, sB2ZoneNpcs_380 },
+    { 381, 4, sB2ZoneNpcs_381 },
+    { 382, 1, sB2ZoneNpcs_382 },
+    { 383, 11, sB2ZoneNpcs_383 },
+    { 384, 3, sB2ZoneNpcs_384 },
+    { 385, 8, sB2ZoneNpcs_385 },
+    { 387, 16, sB2ZoneNpcs_387 },
+    { 388, 2, sB2ZoneNpcs_388 },
+    { 389, 3, sB2ZoneNpcs_389 },
+    { 390, 1, sB2ZoneNpcs_390 },
+    { 391, 6, sB2ZoneNpcs_391 },
+    { 392, 2, sB2ZoneNpcs_392 },
+    { 394, 2, sB2ZoneNpcs_394 },
+    { 396, 4, sB2ZoneNpcs_396 },
+    { 397, 11, sB2ZoneNpcs_397 },
+    { 398, 11, sB2ZoneNpcs_398 },
+    { 399, 5, sB2ZoneNpcs_399 },
+    { 400, 3, sB2ZoneNpcs_400 },
+    { 401, 3, sB2ZoneNpcs_401 },
+    { 402, 4, sB2ZoneNpcs_402 },
+    { 403, 4, sB2ZoneNpcs_403 },
+    { 404, 4, sB2ZoneNpcs_404 },
+    { 405, 3, sB2ZoneNpcs_405 },
+    { 406, 15, sB2ZoneNpcs_406 },
+    { 407, 11, sB2ZoneNpcs_407 },
+    { 408, 4, sB2ZoneNpcs_408 },
+    { 409, 4, sB2ZoneNpcs_409 },
+    { 410, 1, sB2ZoneNpcs_410 },
+    { 411, 3, sB2ZoneNpcs_411 },
+    { 412, 10, sB2ZoneNpcs_412 },
+    { 413, 13, sB2ZoneNpcs_413 },
+    { 414, 4, sB2ZoneNpcs_414 },
+    { 415, 3, sB2ZoneNpcs_415 },
+    { 416, 7, sB2ZoneNpcs_416 },
+    { 418, 17, sB2ZoneNpcs_418 },
+    { 419, 3, sB2ZoneNpcs_419 },
+    { 420, 3, sB2ZoneNpcs_420 },
+    { 421, 1, sB2ZoneNpcs_421 },
+    { 422, 1, sB2ZoneNpcs_422 },
+    { 423, 9, sB2ZoneNpcs_423 },
+    { 424, 17, sB2ZoneNpcs_424 },
+    { 425, 10, sB2ZoneNpcs_425 },
+    { 426, 4, sB2ZoneNpcs_426 },
+    { 427, 14, sB2ZoneNpcs_427 },
+    { 428, 7, sB2ZoneNpcs_428 },
+    { 429, 2, sB2ZoneNpcs_429 },
+    { 430, 2, sB2ZoneNpcs_430 },
+    { 431, 2, sB2ZoneNpcs_431 },
+    { 432, 2, sB2ZoneNpcs_432 },
+    { 433, 3, sB2ZoneNpcs_433 },
+    { 434, 2, sB2ZoneNpcs_434 },
+    { 435, 12, sB2ZoneNpcs_435 },
+    { 436, 6, sB2ZoneNpcs_436 },
+    { 437, 8, sB2ZoneNpcs_437 },
+    { 438, 2, sB2ZoneNpcs_438 },
+    { 439, 9, sB2ZoneNpcs_439 },
+    { 440, 4, sB2ZoneNpcs_440 },
+    { 441, 4, sB2ZoneNpcs_441 },
+    { 442, 3, sB2ZoneNpcs_442 },
+    { 443, 12, sB2ZoneNpcs_443 },
+    { 445, 17, sB2ZoneNpcs_445 },
+    { 446, 25, sB2ZoneNpcs_446 },
+    { 447, 3, sB2ZoneNpcs_447 },
+    { 448, 19, sB2ZoneNpcs_448 },
+    { 449, 4, sB2ZoneNpcs_449 },
+    { 450, 6, sB2ZoneNpcs_450 },
+    { 451, 3, sB2ZoneNpcs_451 },
+    { 452, 4, sB2ZoneNpcs_452 },
+    { 453, 2, sB2ZoneNpcs_453 },
+    { 454, 12, sB2ZoneNpcs_454 },
+    { 455, 1, sB2ZoneNpcs_455 },
+    { 456, 3, sB2ZoneNpcs_456 },
+    { 457, 12, sB2ZoneNpcs_457 },
+    { 458, 8, sB2ZoneNpcs_458 },
+    { 459, 3, sB2ZoneNpcs_459 },
+    { 460, 12, sB2ZoneNpcs_460 },
+    { 461, 7, sB2ZoneNpcs_461 },
+    { 463, 12, sB2ZoneNpcs_463 },
+    { 464, 7, sB2ZoneNpcs_464 },
+    { 465, 16, sB2ZoneNpcs_465 },
+    { 466, 2, sB2ZoneNpcs_466 },
+    { 467, 2, sB2ZoneNpcs_467 },
+    { 468, 3, sB2ZoneNpcs_468 },
+    { 469, 3, sB2ZoneNpcs_469 },
+    { 470, 2, sB2ZoneNpcs_470 },
+    { 471, 3, sB2ZoneNpcs_471 },
+    { 472, 11, sB2ZoneNpcs_472 },
+    { 473, 8, sB2ZoneNpcs_473 },
+    { 474, 17, sB2ZoneNpcs_474 },
+    { 475, 39, sB2ZoneNpcs_475 },
+    { 476, 3, sB2ZoneNpcs_476 },
+    { 477, 2, sB2ZoneNpcs_477 },
+    { 478, 4, sB2ZoneNpcs_478 },
+    { 479, 4, sB2ZoneNpcs_479 },
+    { 482, 2, sB2ZoneNpcs_482 },
+    { 483, 2, sB2ZoneNpcs_483 },
+    { 485, 4, sB2ZoneNpcs_485 },
+    { 487, 4, sB2ZoneNpcs_487 },
+    { 488, 1, sB2ZoneNpcs_488 },
+    { 489, 4, sB2ZoneNpcs_489 },
+    { 490, 5, sB2ZoneNpcs_490 },
+    { 491, 4, sB2ZoneNpcs_491 },
+    { 494, 3, sB2ZoneNpcs_494 },
+    { 495, 23, sB2ZoneNpcs_495 },
+    { 498, 1, sB2ZoneNpcs_498 },
+    { 499, 1, sB2ZoneNpcs_499 },
+    { 500, 2, sB2ZoneNpcs_500 },
+    { 501, 5, sB2ZoneNpcs_501 },
+    { 502, 6, sB2ZoneNpcs_502 },
+    { 503, 7, sB2ZoneNpcs_503 },
+    { 504, 10, sB2ZoneNpcs_504 },
+    { 505, 6, sB2ZoneNpcs_505 },
+    { 506, 22, sB2ZoneNpcs_506 },
+    { 507, 18, sB2ZoneNpcs_507 },
+    { 508, 14, sB2ZoneNpcs_508 },
+    { 509, 4, sB2ZoneNpcs_509 },
+    { 510, 2, sB2ZoneNpcs_510 },
+    { 511, 1, sB2ZoneNpcs_511 },
+    { 512, 1, sB2ZoneNpcs_512 },
+    { 513, 1, sB2ZoneNpcs_513 },
+    { 514, 1, sB2ZoneNpcs_514 },
+    { 515, 13, sB2ZoneNpcs_515 },
+    { 516, 11, sB2ZoneNpcs_516 },
+    { 517, 4, sB2ZoneNpcs_517 },
+    { 519, 3, sB2ZoneNpcs_519 },
+    { 520, 3, sB2ZoneNpcs_520 },
+    { 521, 3, sB2ZoneNpcs_521 },
+    { 522, 3, sB2ZoneNpcs_522 },
+    { 523, 1, sB2ZoneNpcs_523 },
+    { 524, 1, sB2ZoneNpcs_524 },
+    { 525, 1, sB2ZoneNpcs_525 },
+    { 526, 3, sB2ZoneNpcs_526 },
+    { 527, 2, sB2ZoneNpcs_527 },
+    { 528, 4, sB2ZoneNpcs_528 },
+    { 529, 2, sB2ZoneNpcs_529 },
+    { 530, 1, sB2ZoneNpcs_530 },
+    { 531, 1, sB2ZoneNpcs_531 },
+    { 532, 2, sB2ZoneNpcs_532 },
+    { 533, 17, sB2ZoneNpcs_533 },
+    { 534, 1, sB2ZoneNpcs_534 },
+    { 536, 1, sB2ZoneNpcs_536 },
+    { 537, 1, sB2ZoneNpcs_537 },
+    { 538, 2, sB2ZoneNpcs_538 },
+    { 539, 17, sB2ZoneNpcs_539 },
+    { 540, 1, sB2ZoneNpcs_540 },
+    { 542, 1, sB2ZoneNpcs_542 },
+    { 543, 4, sB2ZoneNpcs_543 },
+    { 544, 2, sB2ZoneNpcs_544 },
+    { 545, 3, sB2ZoneNpcs_545 },
+    { 546, 3, sB2ZoneNpcs_546 },
+    { 547, 3, sB2ZoneNpcs_547 },
+    { 548, 4, sB2ZoneNpcs_548 },
+    { 549, 4, sB2ZoneNpcs_549 },
+    { 550, 1, sB2ZoneNpcs_550 },
+    { 552, 28, sB2ZoneNpcs_552 },
+    { 553, 3, sB2ZoneNpcs_553 },
+    { 554, 2, sB2ZoneNpcs_554 },
+    { 555, 1, sB2ZoneNpcs_555 },
+    { 556, 5, sB2ZoneNpcs_556 },
+    { 557, 6, sB2ZoneNpcs_557 },
+    { 558, 8, sB2ZoneNpcs_558 },
+    { 559, 2, sB2ZoneNpcs_559 },
+    { 560, 1, sB2ZoneNpcs_560 },
+    { 561, 22, sB2ZoneNpcs_561 },
+    { 562, 5, sB2ZoneNpcs_562 },
+    { 563, 3, sB2ZoneNpcs_563 },
+    { 564, 20, sB2ZoneNpcs_564 },
+    { 565, 1, sB2ZoneNpcs_565 },
+    { 566, 38, sB2ZoneNpcs_566 },
+    { 567, 10, sB2ZoneNpcs_567 },
+    { 568, 12, sB2ZoneNpcs_568 },
+    { 569, 1, sB2ZoneNpcs_569 },
+    { 570, 1, sB2ZoneNpcs_570 },
+    { 571, 1, sB2ZoneNpcs_571 },
+    { 572, 1, sB2ZoneNpcs_572 },
+    { 573, 4, sB2ZoneNpcs_573 },
+    { 574, 27, sB2ZoneNpcs_574 },
+    { 575, 4, sB2ZoneNpcs_575 },
+    { 576, 3, sB2ZoneNpcs_576 },
+    { 577, 2, sB2ZoneNpcs_577 },
+    { 578, 1, sB2ZoneNpcs_578 },
+    { 579, 1, sB2ZoneNpcs_579 },
+    { 580, 2, sB2ZoneNpcs_580 },
+    { 581, 2, sB2ZoneNpcs_581 },
+    { 582, 2, sB2ZoneNpcs_582 },
+    { 583, 9, sB2ZoneNpcs_583 },
+    { 584, 5, sB2ZoneNpcs_584 },
+    { 585, 6, sB2ZoneNpcs_585 },
+    { 586, 5, sB2ZoneNpcs_586 },
+    { 587, 9, sB2ZoneNpcs_587 },
+    { 588, 7, sB2ZoneNpcs_588 },
+    { 589, 11, sB2ZoneNpcs_589 },
+    { 590, 11, sB2ZoneNpcs_590 },
+    { 591, 2, sB2ZoneNpcs_591 },
+    { 592, 10, sB2ZoneNpcs_592 },
+    { 593, 2, sB2ZoneNpcs_593 },
+    { 594, 9, sB2ZoneNpcs_594 },
+    { 595, 10, sB2ZoneNpcs_595 },
+    { 596, 1, sB2ZoneNpcs_596 },
+    { 597, 6, sB2ZoneNpcs_597 },
+    { 598, 3, sB2ZoneNpcs_598 },
+    { 599, 2, sB2ZoneNpcs_599 },
+    { 600, 3, sB2ZoneNpcs_600 },
+    { 601, 1, sB2ZoneNpcs_601 },
+    { 602, 8, sB2ZoneNpcs_602 },
+    { 603, 3, sB2ZoneNpcs_603 },
+    { 604, 12, sB2ZoneNpcs_604 },
+    { 605, 1, sB2ZoneNpcs_605 },
+    { 606, 1, sB2ZoneNpcs_606 },
+    { 607, 2, sB2ZoneNpcs_607 },
+    { 608, 3, sB2ZoneNpcs_608 },
+    { 611, 1, sB2ZoneNpcs_611 },
+    { 612, 1, sB2ZoneNpcs_612 },
+    { 613, 1, sB2ZoneNpcs_613 },
 };
 
 static const u8 sB2Warps_Unova2_BlackCity_Z0[][4] = {{0, 4, 0, 0}, {4, 4, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 1, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_BlackCity_Z0[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_BlackCity_Z1[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_BlackCity_Z1[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_BlackCity_Z2[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_BlackCity_Z5[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_StriatonCity[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 4, 0, 0}};
+static const u8 sB2Bgs_Unova2_StriatonCity[] = {0, 1, 2, 3, 4, 255, 255, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22};
 static const u8 sB2Warps_Unova2_StriatonCity_Z7[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_StriatonCity_Z8[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_StriatonCity_Z8[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_StriatonCity_Z9[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_StriatonCity_Z10[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_StriatonCity_Z11[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
@@ -26,11 +1011,17 @@ static const u8 sB2Warps_Unova2_StriatonCity_Z12[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_StriatonCity_Z13[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_StriatonCity_Z14[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_StriatonCity_Z15[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_StriatonCity_Z15[] = {0, 1, 2, 3, 4, 5, 6, 7};
 static const u8 sB2Warps_Unova2_NacreneCity[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 3, 0, 0}, {13, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_NacreneCity[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21};
 static const u8 sB2Warps_Unova2_NacreneCity_Z17[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NacreneCity_Z17[] = {0, 1, 2, 3, 4, 5, 6, 7};
 static const u8 sB2Warps_Unova2_NacreneCity_Z18[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
+static const u8 sB2Bgs_Unova2_NacreneCity_Z18[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_NacreneCity_Z19[][4] = {{0, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_NacreneCity_Z19[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_NacreneCity_Z20[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NacreneCity_Z20[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_NacreneCity_Z21[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NacreneCity_Z22[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_NacreneCity_Z23[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
@@ -38,29 +1029,70 @@ static const u8 sB2Warps_Unova2_NacreneCity_Z24[][4] = {{0, 3, 0, 0}, {3, 1, 0, 
 static const u8 sB2Warps_Unova2_NacreneCity_Z25[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NacreneCity_Z26[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NacreneGate_Z27[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NacreneGate_Z27[] = {0};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z29[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z29[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z30[][4] = {{0, 6, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z30[] = {0, 255, 255, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z31[][4] = {{255, 0, 0, 0}, {255, 0, 0, 0}, {0, 1, 0, 0}, {1, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z31[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z32[][4] = {{0, 6, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 8, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z32[] = {0};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z33[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z33[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z34[][4] = {{255, 0, 0, 0}, {0, 3, 0, 0}, {3, 3, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z34[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z35[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z35[] = {0};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z40[][4] = {{255, 0, 0, 0}, {255, 0, 0, 0}, {0, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z41[] = {0, 1, 2};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z42[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z43[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z43[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z44[] = {0, 1, 2};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z45[] = {0, 1};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z46[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z47[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z47[] = {0, 1};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z48[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z49[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z49[] = {0, 1};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z50[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaGate_Z51[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaGate_Z51[] = {0};
 static const u8 sB2Warps_Unova2_RoyalUnova_Z52[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 1, 0, 0}, {11, 1, 0, 0}, {12, 1, 0, 0}, {13, 1, 0, 0}, {14, 3, 0, 0}, {17, 3, 0, 0}, {20, 3, 0, 0}, {23, 3, 0, 0}, {26, 3, 0, 0}, {29, 3, 0, 0}, {32, 3, 0, 0}, {35, 3, 0, 0}, {38, 3, 0, 0}, {41, 3, 0, 0}, {44, 3, 0, 0}, {47, 3, 0, 0}, {50, 3, 0, 0}, {53, 3, 0, 0}, {56, 1, 0, 0}, {57, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z53[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z54[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z54[] = {0, 1};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z55[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z56[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z56[] = {0, 1};
+static const u8 sB2Bgs_Unova2_MedalOffice_Z57[] = {0, 1, 2, 3, 4, 5, 6, 7};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z58[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z58[] = {0, 1};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z59[] = {0, 1};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z60[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z60[] = {0, 1};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z61[] = {0, 1};
 static const u8 sB2Warps_Unova2_NimbasaCity[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 3, 0, 0}, {9, 1, 0, 0}, {10, 5, 0, 0}, {15, 1, 0, 0}, {16, 1, 0, 0}, {255, 0, 0, 0}, {17, 1, 0, 0}, {18, 1, 0, 0}, {19, 1, 0, 0}, {20, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_NimbasaCity[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 255};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z63[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NimbasaCity_Z63[] = {0, 1};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z64[][4] = {{0, 4, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_NimbasaCity_Z64[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 255, 13};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z65[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NimbasaCity_Z65[] = {0, 1, 2};
+static const u8 sB2Bgs_Unova2_GearStation_Z67[] = {0};
+static const u8 sB2Bgs_Unova2_GearStation_Z68[] = {0};
+static const u8 sB2Bgs_Unova2_GearStation_Z69[] = {0};
+static const u8 sB2Bgs_Unova2_GearStation_Z70[] = {0};
+static const u8 sB2Bgs_Unova2_GearStation_Z71[] = {0};
+static const u8 sB2Bgs_Unova2_GearStation_Z72[] = {0};
+static const u8 sB2Bgs_Unova2_GearStation_Z73[] = {0};
+static const u8 sB2Bgs_Unova2_GearStation_Z74[] = {0};
+static const u8 sB2Bgs_Unova2_BattleSubway_Z76[] = {0};
 static const u8 sB2Warps_Unova2_MusicalTheater_Z77[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_MusicalTheater_Z77[] = {0, 1, 2, 3, 4};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z79[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z80[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z81[][4] = {{0, 1, 0, 0}};
@@ -73,39 +1105,61 @@ static const u8 sB2Warps_Unova2_NimbasaCity_Z87[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z88[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z89[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_NimbasaGate_Z91[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NimbasaGate_Z91[] = {0};
 static const u8 sB2Warps_Unova2_NimbasaGate_Z92[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NimbasaGate_Z92[] = {0};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z93[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NimbasaCity_Z93[] = {0};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z94[][4] = {{0, 1, 255, 0}, {1, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z95[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_DriftveilCity_1[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 1, 0, 0}, {11, 3, 0, 0}, {14, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_1[] = {255, 255, 0, 1, 2, 3, 255, 255, 255, 255, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 255, 255, 20};
 static const u8 sB2Warps_Unova2_DriftveilCity_2[][4] = {{0, 3, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_2[] = {0, 1, 255, 255, 255, 255, 2, 3, 4, 5, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z97[] = {0, 1, 2, 3, 4};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z98[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z98[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z99[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z99[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z100[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z100[] = {0, 1};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z101[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z101[] = {0, 1};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z102[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z102[] = {0, 1};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z103[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z103[] = {0, 1};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z104[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z105[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 3, 0, 0}, {9, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z106[][4] = {{0, 5, 0, 0}, {5, 5, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z106[] = {0, 1};
 static const u8 sB2Warps_Unova2_MistraltonCity_1[][4] = {{255, 0, 0, 0}, {255, 0, 0, 0}, {0, 1, 0, 0}, {1, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_MistraltonCity_1[] = {255, 0, 1, 2, 3, 4, 255, 5, 6, 7, 8, 9, 10, 11, 12, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_MistraltonCity_2[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_MistraltonCity_2[] = {0, 255, 255, 255, 255, 255, 1, 255, 255, 255, 255, 255, 255, 255, 255, 2, 3, 4, 255};
 static const u8 sB2Warps_Unova2_MistraltonCity_Z108[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_MistraltonCity_Z108[] = {0, 1};
 static const u8 sB2Warps_Unova2_MistraltonCity_Z109[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_MistraltonCity_Z109[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_MistraltonCity_Z110[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_MistraltonCity_Z111[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_MistraltonCity_Z112[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_IcirrusCity_1[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 3, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_IcirrusCity_1[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21};
 static const u8 sB2Warps_Unova2_IcirrusCity_2[][4] = {{255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_IcirrusCity_Z114[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_IcirrusCity_Z115[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_IcirrusCity_Z115[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_IcirrusCity_Z116[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_IcirrusCity_Z117[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_IcirrusCity_Z118[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_IcirrusCity_Z119[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_OpelucidCity[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 3, 0, 0}, {12, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_OpelucidCity[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z121[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_OpelucidCity_Z121[] = {0, 1};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z122[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_OpelucidCity_Z122[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z123[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z124[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z125[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
@@ -115,74 +1169,121 @@ static const u8 sB2Warps_Unova2_OpelucidCity_Z128[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z129[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z130[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_OpelucidGate_Z131[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_OpelucidGate_Z131[] = {0};
 static const u8 sB2Warps_Unova2_OpelucidGate_Z133[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_OpelucidGate_Z133[] = {0};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z134[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_OpelucidCity_Z135[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z136[][4] = {{255, 0, 0, 0}, {0, 3, 0, 0}, {3, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z137[][4] = {{0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_PokemonLeague_Z137[] = {0};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z138[][4] = {{0, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_PokemonLeague_Z138[] = {0};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z144[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_PokemonLeague_Z146[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_UnityTower[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_UnityTower_Z148[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_UnityTower_Z149[] = {0};
 static const u8 sB2Warps_Unova2_Dreamyard_Z152[][4] = {{0, 3, 1, 0}, {3, 3, 1, 0}, {6, 4, 0, 0}, {10, 3, 255, 0}};
+static const u8 sB2Bgs_Unova2_Dreamyard_Z152[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_Dreamyard_Z153[][4] = {{0, 1, 255, 0}, {1, 1, 255, 0}, {2, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_Dreamyard_Z153[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 static const u8 sB2Warps_Unova2_PinwheelForest_1[][4] = {{0, 4, 0, 0}};
+static const u8 sB2Bgs_Unova2_PinwheelForest_1[] = {255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 255, 255, 255, 10, 11, 12, 13, 14};
+static const u8 sB2Bgs_Unova2_PinwheelForest_2[] = {0, 1, 2, 3, 4, 5, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 6, 7, 8, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_PinwheelForest_Z155[][4] = {{0, 5, 0, 0}, {5, 4, 0, 0}, {9, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_PinwheelForest_Z155[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 255, 255, 255, 255, 255, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29};
 static const u8 sB2Warps_Unova2_RuminationField_Z156[][4] = {{0, 2, 0, 0}};
 static const u8 sB2Warps_Unova2_DesertResort[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_DesertResort[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
 static const u8 sB2Warps_Unova2_DesertResort_Z158[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_DesertResort_Z158[] = {255, 255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_RouteGate_Z159[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_RouteGate_Z159[] = {0};
 static const u8 sB2Warps_Unova2_RelicCastle_Z160[][4] = {{0, 1, 255, 0}, {1, 1, 1, 0}, {2, 1, 0, 255}};
+static const u8 sB2Bgs_Unova2_RelicCastle_Z160[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const u8 sB2Warps_Unova2_RelicCastle_Z161[][4] = {{0, 1, 255, 0}, {1, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_RelicCastle_Z161[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_RelicCastle_Z175[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_RelicCastle_Z176[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_RelicCastle_Z178[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_RelicCastle_Z178[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
 static const u8 sB2Warps_Unova2_RelicCastle_Z180[][4] = {{0, 1, 0, 0}, {1, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_RelicCastle_Z180[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
 static const u8 sB2Warps_Unova2_RelicCastle_Z181[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_RelicCastle_Z181[] = {255, 0, 1, 2};
 static const u8 sB2Warps_Unova2_RelicCastle_Z182[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PWT[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 3, 0, 0}, {5, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_PWT[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 static const u8 sB2Warps_Unova2_PWT_Z192[][4] = {{0, 3, 0, 0}, {3, 5, 0, 0}};
+static const u8 sB2Bgs_Unova2_PWT_Z192[] = {0};
 static const u8 sB2Warps_Unova2_PWT_Z193[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_ChargestoneCave[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_ChargestoneCave[] = {0};
 static const u8 sB2Warps_Unova2_ChargestoneCave_Z195[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 1, 0}, {3, 1, 255, 0}, {4, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_ChargestoneCave_Z195[] = {0, 255, 255, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 255};
 static const u8 sB2Warps_Unova2_ChargestoneCave_Z196[][4] = {{0, 1, 1, 0}, {1, 1, 255, 0}, {2, 1, 255, 0}, {3, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_ChargestoneCave_Z196[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 static const u8 sB2Warps_Unova2_ChargestoneCave_Z197[][4] = {{0, 1, 255, 0}};
+static const u8 sB2Bgs_Unova2_ChargestoneCave_Z197[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8};
 static const u8 sB2Warps_Unova2_TwistMountain[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_TwistMountain[] = {0, 1, 2, 3, 4, 5};
 static const u8 sB2Warps_Unova2_TwistMountain_Z199[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 1, 0, 0}, {11, 1, 0, 0}, {12, 1, 0, 0}, {13, 1, 0, 0}, {14, 1, 0, 0}, {15, 1, 0, 0}, {16, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_TwistMountain_Z199[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 static const u8 sB2Warps_Unova2_TwistMountain_Z200[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_TwistMountain_Z200[] = {0, 1, 2, 3, 4, 5, 6};
 static const u8 sB2Warps_Unova2_TwistMountain_Z201[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_TwistMountain_Z201[] = {255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
 static const u8 sB2Warps_Unova2_TwistMountain_Z202[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_TwistMountain_Z202[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_TwistMountain_Z203[][4] = {{0, 1, 0, 0}, {1, 3, 0, 0}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_TwistMountain_Z203[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25};
 static const u8 sB2Warps_Unova2_TwistMountain_Z204[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_DragonspiralTower[][4] = {{0, 2, 0, 0}};
 static const u8 sB2Warps_Unova2_DragonspiralTower_Z206[][4] = {{0, 2, 0, 0}, {2, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_DragonspiralTower_Z206[] = {0, 1, 2, 3, 4};
 static const u8 sB2Warps_Unova2_DragonspiralTower_Z207[][4] = {{0, 1, 0, 0}, {1, 1, 0, 1}};
+static const u8 sB2Bgs_Unova2_DragonspiralTower_Z207[] = {0, 1, 2, 3, 4, 5, 6, 7};
 static const u8 sB2Warps_Unova2_DragonspiralTower_Z208[][4] = {{0, 1, 0, 255}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_DragonspiralTower_Z208[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
+static const u8 sB2Bgs_Unova2_DragonspiralTower_Z210[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const u8 sB2Warps_Unova2_DragonspiralTower_Z212[][4] = {{255, 0, 0, 0}, {0, 1, 255, 0}};
+static const u8 sB2Bgs_Unova2_DragonspiralTower_Z212[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
 static const u8 sB2Warps_Unova2_DragonspiralTower_Z213[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z228[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_GiantChasm[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_GiantChasm_Z231[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_GiantChasm_Z231[] = {255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_GiantChasm_Z232[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_GiantChasm_Z232[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
 static const u8 sB2Warps_Unova2_GiantChasm_Z233[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 255, 0}, {3, 1, 0, 1}};
 static const u8 sB2Warps_Unova2_GiantChasm_Z234[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_LibertyGarden[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_LibertyGarden[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_LibertyGarden_Z236[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_LibertyGarden_Z237[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_P2Laboratory[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_P2Laboratory_Z239[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_P2Laboratory_Z239[] = {0};
 static const u8 sB2Warps_Unova2_UndellaBay[][4] = {{0, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_UndellaBay[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 static const u8 sB2Warps_Unova2_BridgeGate_Z250[][4] = {{0, 3, 0, 0}, {3, 2, 0, 0}};
 static const u8 sB2Warps_Unova2_BridgeGate_Z251[][4] = {{0, 3, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_BridgeGate_Z251[] = {0};
+static const u8 sB2Bgs_Unova2_BridgeGate_Z252[] = {0};
 static const u8 sB2Warps_Unova2_DriftveilDrawbridge_Z253[][4] = {{0, 7, 0, 0}, {7, 7, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilDrawbridge_Z253[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 static const u8 sB2Warps_Unova2_TubelineBridge_Z254[][4] = {{0, 18, 0, 0}, {18, 18, 0, 0}};
 static const u8 sB2Warps_Unova2_VillageBridge_Z255[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VillageBridge_Z255[] = {0, 1, 255, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 255, 255};
 static const u8 sB2Warps_Unova2_MarvelousBridge_Z263[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_MarvelousBridge_Z263[] = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 static const u8 sB2Warps_Unova2_NSCastle_Z273[][4] = {{0, 1, 0, 0}, {1, 4, 1, 0}, {5, 3, 1, 0}};
 static const u8 sB2Warps_Unova2_NSCastle_Z274[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NSCastle_Z274[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43};
 static const u8 sB2Warps_Unova2_NSCastle_Z277[][4] = {{0, 3, 255, 0}, {3, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NSCastle_Z278[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Entralink_Z279[] = {0};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z289[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_DriftveilCity_Z290_2[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_MistraltonCity_Z291_2[][4] = {{0, 1, 0, 0}};
@@ -205,75 +1306,130 @@ static const u8 sB2Warps_Unova2_Route14_Z312_2[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_Route15_Z313[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_Route16_Z314[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_UndellaTown_Z316[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route1_1[] = {0, 1, 2, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 3, 4, 5, 6, 7, 8, 9, 10, 255};
 static const u8 sB2Warps_Unova2_Route1_2[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route1_2[] = {255, 255, 255, 0, 255, 1, 2, 3, 4, 5, 6, 7, 8, 9, 255, 255, 255, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_RouteGate_Z318[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_RouteGate_Z318[] = {0};
+static const u8 sB2Bgs_Unova2_Route2_1[] = {255, 0, 1, 2, 3, 255, 255, 255, 255, 255, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
 static const u8 sB2Warps_Unova2_Route2_2[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route2_2[] = {0, 255, 255, 255, 255, 255, 255, 1, 2, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_AccumulaGate_Z320[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_AccumulaGate_Z320[] = {0};
 static const u8 sB2Warps_Unova2_Route3_1[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {1, 1, 0, 0}, {2, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route3_1[] = {0, 1, 2, 255, 255, 3, 255, 255, 255, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 255, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_Route3_2[][4] = {{0, 3, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route3_2[] = {255, 255, 255, 0, 1, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 2, 3, 4, 5, 6, 7, 8};
 static const u8 sB2Warps_Unova2_Route3_Z322[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_Route3_Z323[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_WellspringCave_Z324[][4] = {{0, 1, 0, 0}, {1, 1, 255, 0}};
+static const u8 sB2Bgs_Unova2_WellspringCave_Z324[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const u8 sB2Warps_Unova2_WellspringCave_Z325[][4] = {{0, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_WellspringCave_Z325[] = {255, 255, 255, 0, 1, 2, 3, 4};
 static const u8 sB2Warps_Unova2_Route4_1[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 3, 0, 0}, {7, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route4_1[] = {0, 255, 1, 255, 255, 255, 255, 255, 2, 255, 3, 255, 255, 255, 4, 5, 6, 7, 8, 9};
 static const u8 sB2Warps_Unova2_Route4_2[][4] = {{0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route4_2[] = {255, 0, 255, 255, 255, 255, 255, 255, 255, 1, 255, 2, 3, 4, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_Route4_Z327[][4] = {{0, 1, 255, 0}, {1, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route4_Z328[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route5[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route5[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 255};
 static const u8 sB2Warps_Unova2_Route5_Z330[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route6_1[][4] = {{0, 1, 0, 0}, {1, 2, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route6_1[] = {255, 0, 1, 255, 255, 2, 3, 255, 255, 255, 255, 255, 255, 4, 5, 6, 7, 8, 9, 10, 11, 12, 255, 255, 255};
+static const u8 sB2Bgs_Unova2_Route6_2[] = {0, 255, 255, 1, 2, 255, 255, 3, 4, 5, 6, 7, 8, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_Route6_Z332[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route6_Z332[] = {0, 1, 2, 3, 4, 5, 6};
 static const u8 sB2Warps_Unova2_MistraltonCave_Z333[][4] = {{0, 1, 0, 0}, {1, 1, 255, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_MistraltonCave_Z333[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 static const u8 sB2Warps_Unova2_MistraltonCave_Z334[][4] = {{0, 1, 1, 0}, {1, 3, 0, 1}};
+static const u8 sB2Bgs_Unova2_MistraltonCave_Z334[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 static const u8 sB2Warps_Unova2_GuidanceChamber_Z335[][4] = {{0, 1, 0, 255}};
 static const u8 sB2Warps_Unova2_Route6_Z336[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route7_1[][4] = {{0, 1, 0, 0}, {255, 0, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route7_1[] = {0, 1, 255, 255, 255, 255, 255, 255, 2, 3, 4, 5, 6, 7, 8, 9, 10, 255, 255, 255, 255, 255, 255, 255, 255, 11, 12};
 static const u8 sB2Warps_Unova2_Route7_2[][4] = {{255, 0, 0, 0}, {0, 1, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route7_2[] = {255, 255, 0, 1, 2, 255, 255, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 4, 5, 6, 7, 8, 9, 10, 11, 255, 255};
 static const u8 sB2Warps_Unova2_CelestialTower_Z338[][4] = {{0, 3, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_CelestialTower_Z338[] = {0, 1, 2, 3, 4, 5, 6};
+static const u8 sB2Bgs_Unova2_CelestialTower_Z339[] = {0, 1, 2, 3, 4, 5, 6, 7};
+static const u8 sB2Bgs_Unova2_CelestialTower_Z340[] = {0, 1, 2, 3, 4, 5};
+static const u8 sB2Bgs_Unova2_CelestialTower_Z341[] = {0, 1, 2, 3, 4, 255};
+static const u8 sB2Bgs_Unova2_CelestialTower_Z342[] = {0, 255};
 static const u8 sB2Warps_Unova2_Route7_Z343[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route7_Z344[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route8[][4] = {{0, 1, 0, 0}, {1, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route8[] = {0, 1, 2, 255, 255, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22};
 static const u8 sB2Warps_Unova2_MoorOfIcirrus_Z346[][4] = {{0, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_MoorOfIcirrus_Z346[] = {255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_BridgeGate_Z347[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_Route9[][4] = {{0, 1, 0, 0}, {1, 3, 0, 0}, {4, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route9[] = {0, 1, 2, 3, 4, 255, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
 static const u8 sB2Warps_Unova2_BridgeGate_Z349[][4] = {{0, 1, 0, 0}, {1, 3, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_ShoppingMall_Z350[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_ShoppingMall_Z350[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_ShoppingMall_Z351[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_ShoppingMall_Z351[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_Route11[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route11[] = {0, 1, 255, 255, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21};
 static const u8 sB2Warps_Unova2_BridgeGate_Z366[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_BridgeGate_Z366[] = {0};
 static const u8 sB2Warps_Unova2_Route11_Z367[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route12[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route12[] = {0, 1, 2, 255, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 255, 255, 14, 15, 16};
 static const u8 sB2Warps_Unova2_BridgeGate_Z369[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_BridgeGate_Z369[] = {0};
 static const u8 sB2Warps_Unova2_Route13_1[][4] = {{255, 0, 0, 0}, {255, 0, 0, 0}, {0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route13_1[] = {255, 0, 255, 1, 2, 3, 255, 255, 255, 255, 255, 255, 4, 5, 6, 7, 8, 9, 10, 255, 11, 255, 255, 255, 255, 255, 255, 255, 12};
 static const u8 sB2Warps_Unova2_Route13_2[][4] = {{0, 1, 0, 0}, {255, 0, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route13_2[] = {255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255};
+static const u8 sB2Bgs_Unova2_Route13_3[] = {0, 255, 1, 255, 255, 255, 255, 2, 255, 3, 255, 4, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 5, 6, 255};
 static const u8 sB2Warps_Unova2_Route13_4[][4] = {{255, 0, 0, 0}, {0, 3, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route13_4[] = {255, 255, 255, 255, 255, 255, 0, 255, 1, 255, 2, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_Route13_Z371[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_UndellaGate_Z372[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_UndellaGate_Z372[] = {0};
 static const u8 sB2Warps_Unova2_Route13_Z373[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route14_1[] = {0, 255, 255, 255, 255, 255, 1, 2, 255, 255, 3, 255, 255, 4, 255, 255, 255, 255, 5, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_Route14_2[][4] = {{0, 2, 0, 0}, {2, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route14_2[] = {255, 0, 1, 2, 255, 255, 255, 255, 3, 4, 255, 5, 6, 255, 7, 8, 9, 10, 255, 11, 12, 13, 14, 15, 16};
 static const u8 sB2Warps_Unova2_BlackGate_Z375[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_BlackGate_Z375[] = {0};
 static const u8 sB2Warps_Unova2_AbundantShrine_Z376[][4] = {{0, 2, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_AbundantShrine_Z376[] = {0, 1, 2, 255, 255, 255, 255, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 static const u8 sB2Warps_Unova2_AbundantShrine_Z377[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route15[][4] = {{0, 3, 0, 0}, {3, 2, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route15[] = {0, 1, 2, 3, 255, 255, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_BlackGate_Z379[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_BlackGate_Z379[] = {0};
 static const u8 sB2Warps_Unova2_BridgeGate_Z380[][4] = {{0, 1, 0, 0}, {1, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_PokeTransferLab_Z381[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route15_Z382[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route16[][4] = {{0, 2, 0, 0}, {2, 3, 0, 0}, {5, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route16[] = {0, 1, 255, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const u8 sB2Warps_Unova2_BridgeGate_Z384[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_LostlornForest_Z385[][4] = {{0, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_LostlornForest_Z385[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21};
 static const u8 sB2Warps_Unova2_Route18[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route18[] = {255, 255, 255, 255, 0, 255, 255, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
 static const u8 sB2Warps_Unova2_Route18_Z388[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_NuvemaTown[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_NuvemaTown[] = {0, 1, 2, 3, 4, 255, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_NuvemaTown_Z390[][4] = {{0, 3, 0, 0}, {3, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_NuvemaTown_Z391[][4] = {{0, 1, 255, 0}};
+static const u8 sB2Bgs_Unova2_NuvemaTown_Z391[] = {0, 1, 2, 3, 4, 5, 6, 7};
 static const u8 sB2Warps_Unova2_NuvemaTown_Z392[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_NuvemaTown_Z393[][4] = {{0, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_NuvemaTown_Z393[] = {0};
 static const u8 sB2Warps_Unova2_NuvemaTown_Z394[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_NuvemaTown_Z395[][4] = {{0, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_NuvemaTown_Z395[] = {0};
 static const u8 sB2Warps_Unova2_NuvemaTown_Z396[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_NuvemaTown_Z396[] = {0, 1, 2, 3, 4};
 static const u8 sB2Warps_Unova2_AccumulaTown[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_AccumulaTown[] = {0, 255, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const u8 sB2Warps_Unova2_AccumulaTown_Z398[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_AccumulaTown_Z398[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_AccumulaTown_Z399[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_AccumulaTown_Z400[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_AccumulaTown_Z401[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
@@ -282,101 +1438,163 @@ static const u8 sB2Warps_Unova2_AccumulaTown_Z403[][4] = {{0, 3, 0, 0}, {3, 1, 2
 static const u8 sB2Warps_Unova2_AccumulaTown_Z404[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_AccumulaTown_Z405[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_LacunosaTown[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_LacunosaTown[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 static const u8 sB2Warps_Unova2_LacunosaTown_Z407[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_LacunosaTown_Z407[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_LacunosaTown_Z408[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_LacunosaTown_Z409[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_LacunosaTown_Z410[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_LacunosaTown_Z411[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_UndellaTown[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 2, 0, 0}, {4, 3, 0, 0}, {7, 1, 0, 0}, {8, 2, 0, 0}, {10, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_UndellaTown[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 255, 255, 255, 255, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22};
 static const u8 sB2Warps_Unova2_UndellaTown_Z413[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_UndellaTown_Z413[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_BridgeGate_Z414[][4] = {{0, 3, 0, 255}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_BridgeGate_Z414[] = {0, 1};
 static const u8 sB2Warps_Unova2_UndellaTown_Z415[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_UndellaTown_Z416[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_AnvilleTown_Z418[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_AnvilleTown_Z418[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_AnvilleTown_Z419[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_AnvilleTown_Z420[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_AnvilleTown_Z421[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route17_1[] = {255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 255, 1, 2};
 static const u8 sB2Warps_Unova2_Route17_2[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route17_2[] = {255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 255, 8, 255, 255};
 static const u8 sB2Warps_Unova2_WhiteForest_Z424[][4] = {{0, 3, 0, 0}, {3, 4, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_WhiteForest_Z424[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_WhiteForest_Z425[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_WhiteForest_Z425[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_WhiteForest_Z426[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_AspertiaCity[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_AspertiaCity[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z428[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_AspertiaCity_Z428[] = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z429[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z430[][4] = {{0, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_AspertiaCity_Z430[] = {0};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z431[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z432[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z433[][4] = {{0, 3, 0, 0}, {3, 1, 255, 0}};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z434[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z435[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_AspertiaCity_Z435[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z436[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_AspertiaCity_Z436[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 static const u8 sB2Warps_Unova2_Route19[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route19[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 255};
 static const u8 sB2Warps_Unova2_AspertiaGate_Z438[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_AspertiaGate_Z438[] = {0};
 static const u8 sB2Warps_Unova2_FloccesyTown[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_FloccesyTown[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 255};
 static const u8 sB2Warps_Unova2_FloccesyTown_Z440[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_FloccesyTown_Z441[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_FloccesyTown_Z442[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_FloccesyTown_Z443[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_FloccesyTown_Z443[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_FloccesyRanch[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_FloccesyRanch[] = {0};
 static const u8 sB2Warps_Unova2_FloccesyRanch_Z445[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_FloccesyRanch_Z445[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21};
 static const u8 sB2Warps_Unova2_Route20[][4] = {{0, 3, 0, 0}, {3, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route20[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 255, 255, 255};
 static const u8 sB2Warps_Unova2_VirbankGate_Z447[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_VirbankGate_Z447[] = {0};
 static const u8 sB2Warps_Unova2_VirbankCity[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_VirbankCity[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 255};
 static const u8 sB2Warps_Unova2_VirbankCity_Z449[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_VirbankCity_Z450[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_VirbankCity_Z451[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_VirbankCity_Z452[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_VirbankGate_Z453[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_VirbankCity_Z454[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_VirbankCity_Z454[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_VirbankCity_Z455[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VirbankCity_Z455[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_VirbankComplex[][4] = {{0, 5, 0, 0}};
+static const u8 sB2Bgs_Unova2_VirbankComplex[] = {0, 1, 2, 3, 4, 255, 5};
 static const u8 sB2Warps_Unova2_VirbankComplex_Z457[][4] = {{0, 5, 0, 0}};
+static const u8 sB2Bgs_Unova2_VirbankComplex_Z457[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 255, 255};
 static const u8 sB2Warps_Unova2_LentimasTown[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_LentimasTown[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
 static const u8 sB2Warps_Unova2_LentimasTown_Z459[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_LentimasTown_Z460[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_LentimasTown_Z460[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_ReversalMountain[][4] = {{0, 2, 0, 0}, {2, 2, 0, 0}, {4, 2, 0, 0}, {6, 2, 0, 0}, {8, 2, 0, 0}, {10, 2, 0, 0}, {12, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_ReversalMountain[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z462[][4] = {{0, 3, 0, 0}, {3, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_StrangeHouse_Z462[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_Route21[][4] = {{0, 2, 0, 0}, {2, 2, 0, 0}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route21[] = {0, 1, 2, 3, 4};
 static const u8 sB2Warps_Unova2_HumilauCity[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_HumilauCity[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 255, 17, 18, 19, 20};
 static const u8 sB2Warps_Unova2_HumilauCity_Z466[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_HumilauCity_Z467[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_HumilauCity_Z468[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_HumilauCity_Z469[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_HumilauCity_Z470[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_HumilauCity_Z470[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_BridgeGate_Z471[][4] = {{0, 3, 1, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_BridgeGate_Z471[] = {0, 1};
 static const u8 sB2Warps_Unova2_HumilauCity_Z472[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_HumilauCity_Z472[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_HumilauCity_Z473[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_HumilauCity_Z473[] = {0, 1};
 static const u8 sB2Warps_Unova2_Route22[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route22[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 255, 255, 20};
 static const u8 sB2Warps_Unova2_Route23_1[][4] = {{0, 3, 0, 1}, {255, 0, 0, 0}, {255, 0, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route23_1[] = {0, 1, 2, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 4, 255, 5, 6, 255, 7, 255, 255, 255, 255, 255, 255};
 static const u8 sB2Warps_Unova2_Route23_2[][4] = {{255, 0, 0, 0}, {0, 2, 0, 0}, {2, 1, 0, 0}, {255, 0, 0, 0}};
+static const u8 sB2Bgs_Unova2_Route23_2[] = {255, 255, 255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 255, 8, 255, 255, 9, 255, 10, 11, 12, 13, 255, 255};
 static const u8 sB2Warps_Unova2_Route23_Z476[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route23_Z477[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_WhiteTreehollow_Z480[] = {0};
+static const u8 sB2Bgs_Unova2_BlackTower_Z481[] = {0};
 static const u8 sB2Warps_Unova2_AspertiaCity_Z489[][4] = {{0, 5, 0, 0}};
 static const u8 sB2Warps_Unova2_JoinAvenue_Z490[][4] = {{0, 9, 0, 0}, {255, 0, 0, 0}, {9, 7, 0, 0}, {16, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_JoinAvenue_Z490[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24};
 static const u8 sB2Warps_Unova2_JoinAvenue_Z491[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z494[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_CasteliaSewers_Z495[][4] = {{0, 2, 255, 0}, {2, 2, 1, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 2, 0, 1}};
+static const u8 sB2Bgs_Unova2_CasteliaSewers_Z495[] = {255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 static const u8 sB2Warps_Unova2_CasteliaSewers_Z496[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_CasteliaSewers_Z497[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_CasteliaSewers_Z498[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_CasteliaSewers_Z499[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z500[][4] = {{0, 3, 255, 0}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z500[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_CasteliaCity_Z501[][4] = {{0, 3, 0, 255}};
+static const u8 sB2Bgs_Unova2_CasteliaCity_Z501[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const u8 sB2Warps_Unova2_VirbankCity_Z502[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_RelicPassage_Z503[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_RelicPassage_Z503[] = {255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_RelicPassage_Z504[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_RelicPassage_Z504[] = {255, 255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_RelicPassage_Z505[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_RelicPassage_Z505[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_ClayTunnel_Z506[][4] = {{0, 1, 0, 0}, {1, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_ClayTunnel_Z506[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 static const u8 sB2Warps_Unova2_ClayTunnel_Z507[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_ClayTunnel_Z507[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 static const u8 sB2Warps_Unova2_ClayTunnel_Z508[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_ClayTunnel_Z508[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_TwistMountain_Z509[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_TwistMountain_Z509[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z510[][4] = {{0, 1, 255, 0}, {1, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_StrangeHouse_Z510[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z511[][4] = {{0, 3, 0, 0}, {3, 1, 1, 0}, {4, 1, 255, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_StrangeHouse_Z511[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z512[][4] = {{0, 1, 255, 0}, {1, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_StrangeHouse_Z512[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z513[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z514[][4] = {{0, 1, 255, 0}, {1, 3, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_StrangeHouse_Z514[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_SeasideCave_Z515[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 255, 0}, {3, 1, 0, 255}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_SeasideCave_Z515[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_SeasideCave_Z516[][4] = {{0, 1, 0, 1}, {1, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_SeasideCave_Z516[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 static const u8 sB2Warps_Unova2_CaveOfBeing_Z517[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_HiddenGrotto_Z518[] = {0};
 static const u8 sB2Warps_Unova2_Route4_Z519[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_Route4_Z520[][4] = {{0, 1, 255, 0}, {1, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_Route4_Z521[][4] = {{0, 1, 1, 0}};
@@ -386,114 +1604,174 @@ static const u8 sB2Warps_Unova2_Route4_Z524[][4] = {{0, 1, 255, 0}, {1, 3, 0, 0}
 static const u8 sB2Warps_Unova2_Route4_Z525[][4] = {{0, 1, 1, 0}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z531[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z532[][4] = {{0, 1, 0, 1}};
+static const u8 sB2Bgs_Unova2_ReversalMountain_Z532[] = {255, 0, 1, 2, 3, 4, 5, 6, 7};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z533[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 255}, {3, 1, 0, 1}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_ReversalMountain_Z533[] = {255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z534[][4] = {{0, 1, 0, 255}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z535[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z536[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z537[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z538[][4] = {{0, 1, 1, 0}};
+static const u8 sB2Bgs_Unova2_ReversalMountain_Z538[] = {255, 0, 1, 2, 3, 4, 5, 6, 7};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z539[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 1}, {3, 1, 255, 0}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_ReversalMountain_Z539[] = {255, 255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z540[][4] = {{0, 1, 0, 255}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z541[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_ReversalMountain_Z542[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z543[] = {0, 1};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z544[] = {0, 1};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z545[] = {0, 1};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z546[] = {0, 1};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z547[] = {0, 1};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z548[] = {0, 1};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z549[] = {0, 1};
+static const u8 sB2Bgs_Unova2_DriftveilCity_Z550[] = {0, 1};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z552[][4] = {{0, 1, 0, 0}, {1, 3, 0, 255}, {4, 3, 0, 1}, {7, 1, 0, 0}, {8, 4, 0, 0}, {12, 1, 0, 0}, {13, 4, 0, 0}, {17, 4, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z553[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z554[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z556[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z557[][4] = {{0, 3, 0, 255}};
+static const u8 sB2Bgs_Unova2_PlasmaFrigate_Z557[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z558[][4] = {{0, 1, 0, 1}, {1, 1, 0, 255}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}, {9, 1, 0, 0}, {10, 1, 0, 0}, {11, 1, 0, 0}, {12, 1, 0, 0}, {13, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z559[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z560[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_PlasmaFrigate_Z561[] = {0, 1, 2};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z562[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 3, 0, 0}, {5, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z563[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_PlasmaFrigate_Z563[] = {0};
+static const u8 sB2Bgs_Unova2_PlasmaFrigate_Z564[] = {0, 1};
 static const u8 sB2Warps_Unova2_UndergroundRuins_Z565[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_UndergroundRuins_Z565[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_PokestarStudios_Z566[][4] = {{0, 3, 0, 0}, {3, 3, 0, 0}, {6, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_PokestarStudios_Z566[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45};
 static const u8 sB2Warps_Unova2_PokestarStudios_Z567[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_PokestarStudios_Z568[][4] = {{0, 3, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z569[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_StrangeHouse_Z569[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z570[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z571[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_StrangeHouse_Z572[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_StrangeHouse_Z572[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z573[][4] = {{0, 7, 0, 1}, {7, 7, 0, 0}, {14, 3, 0, 255}, {17, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z573[] = {0, 1, 2, 3, 4, 5, 6, 7, 255, 255, 8, 9};
 static const u8 sB2Warps_Unova2_PokestarStudios_Z574[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_PokestarStudios_Z574[] = {0, 1, 2, 3};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z575[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z576[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_PlasmaFrigate_Z576[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z577[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z578[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z579[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z580[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z581[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_PlasmaFrigate_Z581[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z582[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_PlasmaFrigate_Z583[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_NimbasaCity_Z585[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_PokestarStudios_Z586[][4] = {{0, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_PokestarStudios_Z586[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z587[][4] = {{0, 7, 0, 0}, {7, 7, 0, 0}, {14, 1, 0, 0}, {15, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z587[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z588[][4] = {{0, 7, 0, 255}, {7, 2, 0, 0}, {9, 2, 0, 0}, {11, 7, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z588[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z589[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 3, 0, 0}, {7, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z589[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z590[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}, {8, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z590[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 255, 255, 9, 10, 11, 12, 13, 14};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z591[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z591[] = {0, 1, 2, 3, 4, 5, 6, 7, 255, 255, 8, 9, 10, 11};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z592[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {2, 1, 0, 0}, {3, 1, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z592[] = {255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z593[][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z593[] = {0, 1, 2, 3, 4, 5};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z594[][4] = {{0, 7, 0, 255}, {7, 3, 0, 1}, {10, 1, 0, 0}, {11, 7, 0, 1}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z594[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z595[][4] = {{0, 1, 0, 0}, {1, 3, 0, 0}, {4, 1, 0, 0}, {5, 1, 0, 0}, {6, 1, 0, 0}, {7, 1, 0, 0}};
+static const u8 sB2Bgs_Unova2_VictoryRoad_Z595[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z596[][4] = {{0, 1, 0, 0}, {1, 3, 255, 0}};
 static const u8 sB2Warps_Unova2_VictoryRoad_Z602[][4] = {{0, 3, 0, 0}};
 static const u8 sB2Warps_Unova2_GiantChasm_Z604[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_VillageBridge_Z605[][4] = {{0, 1, 0, 0}};
 static const u8 sB2Warps_Unova2_LentimasTown_Z608[][4] = {{0, 3, 0, 0}};
+static const u8 sB2Bgs_Unova2_UndergroundRuins_Z609[] = {0, 1, 2, 3};
+static const u8 sB2Bgs_Unova2_UndergroundRuins_Z610[] = {0, 1, 2, 3};
+static const u8 sB2Bgs_Unova2_RockPeakChamber_Z611[] = {0, 1};
+static const u8 sB2Bgs_Unova2_IcebergChamber_Z612[] = {0, 1};
+static const u8 sB2Bgs_Unova2_IronChamber_Z613[] = {0, 1};
 static const u8 sB2Warps_Unova2_PledgeGrove_Z614[][4] = {{0, 2, 0, 0}};
+static const u8 sB2Bgs_Unova2_PledgeGrove_Z614[] = {0};
 
 static const struct BwMapEvents sB2MapEvents[] =
 {
-    { MAP_UNOVA2_BLACK_CITY_Z0, 6, 0, sB2Warps_Unova2_BlackCity_Z0, NULL },
-    { MAP_UNOVA2_BLACK_CITY_Z1, 1, 0, sB2Warps_Unova2_BlackCity_Z1, NULL },
+    { MAP_UNOVA2_BLACK_CITY_Z0, 6, 19, sB2Warps_Unova2_BlackCity_Z0, sB2Bgs_Unova2_BlackCity_Z0 },
+    { MAP_UNOVA2_BLACK_CITY_Z1, 1, 3, sB2Warps_Unova2_BlackCity_Z1, sB2Bgs_Unova2_BlackCity_Z1 },
     { MAP_UNOVA2_BLACK_CITY_Z2, 1, 0, sB2Warps_Unova2_BlackCity_Z2, NULL },
     { MAP_UNOVA2_BLACK_CITY_Z5, 1, 0, sB2Warps_Unova2_BlackCity_Z5, NULL },
-    { MAP_UNOVA2_STRIATON_CITY, 7, 0, sB2Warps_Unova2_StriatonCity, NULL },
+    { MAP_UNOVA2_STRIATON_CITY, 7, 25, sB2Warps_Unova2_StriatonCity, sB2Bgs_Unova2_StriatonCity },
     { MAP_UNOVA2_STRIATON_CITY_Z7, 1, 0, sB2Warps_Unova2_StriatonCity_Z7, NULL },
-    { MAP_UNOVA2_STRIATON_CITY_Z8, 1, 0, sB2Warps_Unova2_StriatonCity_Z8, NULL },
+    { MAP_UNOVA2_STRIATON_CITY_Z8, 1, 3, sB2Warps_Unova2_StriatonCity_Z8, sB2Bgs_Unova2_StriatonCity_Z8 },
     { MAP_UNOVA2_STRIATON_CITY_Z9, 2, 0, sB2Warps_Unova2_StriatonCity_Z9, NULL },
     { MAP_UNOVA2_STRIATON_CITY_Z10, 1, 0, sB2Warps_Unova2_StriatonCity_Z10, NULL },
     { MAP_UNOVA2_STRIATON_CITY_Z11, 2, 0, sB2Warps_Unova2_StriatonCity_Z11, NULL },
     { MAP_UNOVA2_STRIATON_CITY_Z12, 1, 0, sB2Warps_Unova2_StriatonCity_Z12, NULL },
     { MAP_UNOVA2_STRIATON_CITY_Z13, 2, 0, sB2Warps_Unova2_StriatonCity_Z13, NULL },
     { MAP_UNOVA2_STRIATON_CITY_Z14, 1, 0, sB2Warps_Unova2_StriatonCity_Z14, NULL },
-    { MAP_UNOVA2_STRIATON_CITY_Z15, 1, 0, sB2Warps_Unova2_StriatonCity_Z15, NULL },
-    { MAP_UNOVA2_NACRENE_CITY, 12, 0, sB2Warps_Unova2_NacreneCity, NULL },
-    { MAP_UNOVA2_NACRENE_CITY_Z17, 2, 0, sB2Warps_Unova2_NacreneCity_Z17, NULL },
-    { MAP_UNOVA2_NACRENE_CITY_Z18, 2, 0, sB2Warps_Unova2_NacreneCity_Z18, NULL },
-    { MAP_UNOVA2_NACRENE_CITY_Z19, 1, 0, sB2Warps_Unova2_NacreneCity_Z19, NULL },
-    { MAP_UNOVA2_NACRENE_CITY_Z20, 1, 0, sB2Warps_Unova2_NacreneCity_Z20, NULL },
+    { MAP_UNOVA2_STRIATON_CITY_Z15, 1, 8, sB2Warps_Unova2_StriatonCity_Z15, sB2Bgs_Unova2_StriatonCity_Z15 },
+    { MAP_UNOVA2_NACRENE_CITY, 12, 23, sB2Warps_Unova2_NacreneCity, sB2Bgs_Unova2_NacreneCity },
+    { MAP_UNOVA2_NACRENE_CITY_Z17, 2, 8, sB2Warps_Unova2_NacreneCity_Z17, sB2Bgs_Unova2_NacreneCity_Z17 },
+    { MAP_UNOVA2_NACRENE_CITY_Z18, 2, 20, sB2Warps_Unova2_NacreneCity_Z18, sB2Bgs_Unova2_NacreneCity_Z18 },
+    { MAP_UNOVA2_NACRENE_CITY_Z19, 1, 20, sB2Warps_Unova2_NacreneCity_Z19, sB2Bgs_Unova2_NacreneCity_Z19 },
+    { MAP_UNOVA2_NACRENE_CITY_Z20, 1, 3, sB2Warps_Unova2_NacreneCity_Z20, sB2Bgs_Unova2_NacreneCity_Z20 },
     { MAP_UNOVA2_NACRENE_CITY_Z21, 1, 0, sB2Warps_Unova2_NacreneCity_Z21, NULL },
     { MAP_UNOVA2_NACRENE_CITY_Z22, 2, 0, sB2Warps_Unova2_NacreneCity_Z22, NULL },
     { MAP_UNOVA2_NACRENE_CITY_Z23, 2, 0, sB2Warps_Unova2_NacreneCity_Z23, NULL },
     { MAP_UNOVA2_NACRENE_CITY_Z24, 2, 0, sB2Warps_Unova2_NacreneCity_Z24, NULL },
     { MAP_UNOVA2_NACRENE_CITY_Z25, 1, 0, sB2Warps_Unova2_NacreneCity_Z25, NULL },
     { MAP_UNOVA2_NACRENE_CITY_Z26, 1, 0, sB2Warps_Unova2_NacreneCity_Z26, NULL },
-    { MAP_UNOVA2_NACRENE_GATE_Z27, 2, 0, sB2Warps_Unova2_NacreneGate_Z27, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z29, 1, 0, sB2Warps_Unova2_CasteliaCity_Z29, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z30, 5, 0, sB2Warps_Unova2_CasteliaCity_Z30, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z31, 4, 0, sB2Warps_Unova2_CasteliaCity_Z31, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z32, 5, 0, sB2Warps_Unova2_CasteliaCity_Z32, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z33, 4, 0, sB2Warps_Unova2_CasteliaCity_Z33, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z34, 5, 0, sB2Warps_Unova2_CasteliaCity_Z34, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z35, 4, 0, sB2Warps_Unova2_CasteliaCity_Z35, NULL },
+    { MAP_UNOVA2_NACRENE_GATE_Z27, 2, 1, sB2Warps_Unova2_NacreneGate_Z27, sB2Bgs_Unova2_NacreneGate_Z27 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z29, 1, 2, sB2Warps_Unova2_CasteliaCity_Z29, sB2Bgs_Unova2_CasteliaCity_Z29 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z30, 5, 13, sB2Warps_Unova2_CasteliaCity_Z30, sB2Bgs_Unova2_CasteliaCity_Z30 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z31, 4, 2, sB2Warps_Unova2_CasteliaCity_Z31, sB2Bgs_Unova2_CasteliaCity_Z31 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z32, 5, 1, sB2Warps_Unova2_CasteliaCity_Z32, sB2Bgs_Unova2_CasteliaCity_Z32 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z33, 4, 2, sB2Warps_Unova2_CasteliaCity_Z33, sB2Bgs_Unova2_CasteliaCity_Z33 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z34, 5, 16, sB2Warps_Unova2_CasteliaCity_Z34, sB2Bgs_Unova2_CasteliaCity_Z34 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z35, 4, 1, sB2Warps_Unova2_CasteliaCity_Z35, sB2Bgs_Unova2_CasteliaCity_Z35 },
     { MAP_UNOVA2_CASTELIA_CITY_Z40, 3, 0, sB2Warps_Unova2_CasteliaCity_Z40, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z43, 1, 0, sB2Warps_Unova2_CasteliaCity_Z43, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z47, 1, 0, sB2Warps_Unova2_CasteliaCity_Z47, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z49, 1, 0, sB2Warps_Unova2_CasteliaCity_Z49, NULL },
-    { MAP_UNOVA2_CASTELIA_GATE_Z51, 3, 0, sB2Warps_Unova2_CasteliaGate_Z51, NULL },
+    { MAP_UNOVA2_CASTELIA_CITY_Z41, 1, 3, NULL, sB2Bgs_Unova2_CasteliaCity_Z41 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z42, 1, 3, NULL, sB2Bgs_Unova2_CasteliaCity_Z42 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z43, 1, 14, sB2Warps_Unova2_CasteliaCity_Z43, sB2Bgs_Unova2_CasteliaCity_Z43 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z44, 1, 3, NULL, sB2Bgs_Unova2_CasteliaCity_Z44 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z45, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z45 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z46, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z46 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z47, 1, 2, sB2Warps_Unova2_CasteliaCity_Z47, sB2Bgs_Unova2_CasteliaCity_Z47 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z48, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z48 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z49, 1, 2, sB2Warps_Unova2_CasteliaCity_Z49, sB2Bgs_Unova2_CasteliaCity_Z49 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z50, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z50 },
+    { MAP_UNOVA2_CASTELIA_GATE_Z51, 3, 1, sB2Warps_Unova2_CasteliaGate_Z51, sB2Bgs_Unova2_CasteliaGate_Z51 },
     { MAP_UNOVA2_ROYAL_UNOVA_Z52, 30, 0, sB2Warps_Unova2_RoyalUnova_Z52, NULL },
     { MAP_UNOVA2_CASTELIA_CITY_Z53, 1, 0, sB2Warps_Unova2_CasteliaCity_Z53, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z54, 1, 0, sB2Warps_Unova2_CasteliaCity_Z54, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z56, 1, 0, sB2Warps_Unova2_CasteliaCity_Z56, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z58, 1, 0, sB2Warps_Unova2_CasteliaCity_Z58, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z60, 1, 0, sB2Warps_Unova2_CasteliaCity_Z60, NULL },
-    { MAP_UNOVA2_NIMBASA_CITY, 12, 0, sB2Warps_Unova2_NimbasaCity, NULL },
-    { MAP_UNOVA2_NIMBASA_CITY_Z63, 1, 0, sB2Warps_Unova2_NimbasaCity_Z63, NULL },
-    { MAP_UNOVA2_NIMBASA_CITY_Z64, 3, 0, sB2Warps_Unova2_NimbasaCity_Z64, NULL },
-    { MAP_UNOVA2_NIMBASA_CITY_Z65, 1, 0, sB2Warps_Unova2_NimbasaCity_Z65, NULL },
-    { MAP_UNOVA2_MUSICAL_THEATER_Z77, 1, 0, sB2Warps_Unova2_MusicalTheater_Z77, NULL },
+    { MAP_UNOVA2_CASTELIA_CITY_Z54, 1, 2, sB2Warps_Unova2_CasteliaCity_Z54, sB2Bgs_Unova2_CasteliaCity_Z54 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z55, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z55 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z56, 1, 2, sB2Warps_Unova2_CasteliaCity_Z56, sB2Bgs_Unova2_CasteliaCity_Z56 },
+    { MAP_UNOVA2_MEDAL_OFFICE_Z57, 0, 8, NULL, sB2Bgs_Unova2_MedalOffice_Z57 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z58, 1, 2, sB2Warps_Unova2_CasteliaCity_Z58, sB2Bgs_Unova2_CasteliaCity_Z58 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z59, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z59 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z60, 1, 2, sB2Warps_Unova2_CasteliaCity_Z60, sB2Bgs_Unova2_CasteliaCity_Z60 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z61, 0, 2, NULL, sB2Bgs_Unova2_CasteliaCity_Z61 },
+    { MAP_UNOVA2_NIMBASA_CITY, 12, 24, sB2Warps_Unova2_NimbasaCity, sB2Bgs_Unova2_NimbasaCity },
+    { MAP_UNOVA2_NIMBASA_CITY_Z63, 1, 2, sB2Warps_Unova2_NimbasaCity_Z63, sB2Bgs_Unova2_NimbasaCity_Z63 },
+    { MAP_UNOVA2_NIMBASA_CITY_Z64, 3, 15, sB2Warps_Unova2_NimbasaCity_Z64, sB2Bgs_Unova2_NimbasaCity_Z64 },
+    { MAP_UNOVA2_NIMBASA_CITY_Z65, 1, 3, sB2Warps_Unova2_NimbasaCity_Z65, sB2Bgs_Unova2_NimbasaCity_Z65 },
+    { MAP_UNOVA2_GEAR_STATION_Z67, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z67 },
+    { MAP_UNOVA2_GEAR_STATION_Z68, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z68 },
+    { MAP_UNOVA2_GEAR_STATION_Z69, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z69 },
+    { MAP_UNOVA2_GEAR_STATION_Z70, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z70 },
+    { MAP_UNOVA2_GEAR_STATION_Z71, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z71 },
+    { MAP_UNOVA2_GEAR_STATION_Z72, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z72 },
+    { MAP_UNOVA2_GEAR_STATION_Z73, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z73 },
+    { MAP_UNOVA2_GEAR_STATION_Z74, 1, 1, NULL, sB2Bgs_Unova2_GearStation_Z74 },
+    { MAP_UNOVA2_BATTLE_SUBWAY_Z76, 0, 1, NULL, sB2Bgs_Unova2_BattleSubway_Z76 },
+    { MAP_UNOVA2_MUSICAL_THEATER_Z77, 1, 5, sB2Warps_Unova2_MusicalTheater_Z77, sB2Bgs_Unova2_MusicalTheater_Z77 },
     { MAP_UNOVA2_NIMBASA_CITY_Z79, 3, 0, sB2Warps_Unova2_NimbasaCity_Z79, NULL },
     { MAP_UNOVA2_NIMBASA_CITY_Z80, 1, 0, sB2Warps_Unova2_NimbasaCity_Z80, NULL },
     { MAP_UNOVA2_NIMBASA_CITY_Z81, 1, 0, sB2Warps_Unova2_NimbasaCity_Z81, NULL },
@@ -505,40 +1783,41 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_NIMBASA_CITY_Z87, 1, 0, sB2Warps_Unova2_NimbasaCity_Z87, NULL },
     { MAP_UNOVA2_NIMBASA_CITY_Z88, 2, 0, sB2Warps_Unova2_NimbasaCity_Z88, NULL },
     { MAP_UNOVA2_NIMBASA_CITY_Z89, 1, 0, sB2Warps_Unova2_NimbasaCity_Z89, NULL },
-    { MAP_UNOVA2_NIMBASA_GATE_Z91, 2, 0, sB2Warps_Unova2_NimbasaGate_Z91, NULL },
-    { MAP_UNOVA2_NIMBASA_GATE_Z92, 2, 0, sB2Warps_Unova2_NimbasaGate_Z92, NULL },
-    { MAP_UNOVA2_NIMBASA_CITY_Z93, 1, 0, sB2Warps_Unova2_NimbasaCity_Z93, NULL },
+    { MAP_UNOVA2_NIMBASA_GATE_Z91, 2, 1, sB2Warps_Unova2_NimbasaGate_Z91, sB2Bgs_Unova2_NimbasaGate_Z91 },
+    { MAP_UNOVA2_NIMBASA_GATE_Z92, 2, 1, sB2Warps_Unova2_NimbasaGate_Z92, sB2Bgs_Unova2_NimbasaGate_Z92 },
+    { MAP_UNOVA2_NIMBASA_CITY_Z93, 1, 1, sB2Warps_Unova2_NimbasaCity_Z93, sB2Bgs_Unova2_NimbasaCity_Z93 },
     { MAP_UNOVA2_NIMBASA_CITY_Z94, 2, 0, sB2Warps_Unova2_NimbasaCity_Z94, NULL },
     { MAP_UNOVA2_NIMBASA_CITY_Z95, 1, 0, sB2Warps_Unova2_NimbasaCity_Z95, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_1, 14, 0, sB2Warps_Unova2_DriftveilCity_1, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_2, 14, 0, sB2Warps_Unova2_DriftveilCity_2, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z98, 1, 0, sB2Warps_Unova2_DriftveilCity_Z98, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z99, 1, 0, sB2Warps_Unova2_DriftveilCity_Z99, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z100, 1, 0, sB2Warps_Unova2_DriftveilCity_Z100, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z101, 1, 0, sB2Warps_Unova2_DriftveilCity_Z101, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z102, 1, 0, sB2Warps_Unova2_DriftveilCity_Z102, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z103, 1, 0, sB2Warps_Unova2_DriftveilCity_Z103, NULL },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_1, 14, 29, sB2Warps_Unova2_DriftveilCity_1, sB2Bgs_Unova2_DriftveilCity_1 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_2, 14, 29, sB2Warps_Unova2_DriftveilCity_2, sB2Bgs_Unova2_DriftveilCity_2 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z97, 0, 5, NULL, sB2Bgs_Unova2_DriftveilCity_Z97 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z98, 1, 3, sB2Warps_Unova2_DriftveilCity_Z98, sB2Bgs_Unova2_DriftveilCity_Z98 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z99, 1, 3, sB2Warps_Unova2_DriftveilCity_Z99, sB2Bgs_Unova2_DriftveilCity_Z99 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z100, 1, 2, sB2Warps_Unova2_DriftveilCity_Z100, sB2Bgs_Unova2_DriftveilCity_Z100 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z101, 1, 2, sB2Warps_Unova2_DriftveilCity_Z101, sB2Bgs_Unova2_DriftveilCity_Z101 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z102, 1, 2, sB2Warps_Unova2_DriftveilCity_Z102, sB2Bgs_Unova2_DriftveilCity_Z102 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z103, 1, 2, sB2Warps_Unova2_DriftveilCity_Z103, sB2Bgs_Unova2_DriftveilCity_Z103 },
     { MAP_UNOVA2_DRIFTVEIL_CITY_Z104, 1, 0, sB2Warps_Unova2_DriftveilCity_Z104, NULL },
     { MAP_UNOVA2_DRIFTVEIL_CITY_Z105, 4, 0, sB2Warps_Unova2_DriftveilCity_Z105, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z106, 2, 0, sB2Warps_Unova2_DriftveilCity_Z106, NULL },
-    { MAP_UNOVA2_MISTRALTON_CITY_1, 6, 0, sB2Warps_Unova2_MistraltonCity_1, NULL },
-    { MAP_UNOVA2_MISTRALTON_CITY_2, 6, 0, sB2Warps_Unova2_MistraltonCity_2, NULL },
-    { MAP_UNOVA2_MISTRALTON_CITY_Z108, 1, 0, sB2Warps_Unova2_MistraltonCity_Z108, NULL },
-    { MAP_UNOVA2_MISTRALTON_CITY_Z109, 3, 0, sB2Warps_Unova2_MistraltonCity_Z109, NULL },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z106, 2, 2, sB2Warps_Unova2_DriftveilCity_Z106, sB2Bgs_Unova2_DriftveilCity_Z106 },
+    { MAP_UNOVA2_MISTRALTON_CITY_1, 6, 19, sB2Warps_Unova2_MistraltonCity_1, sB2Bgs_Unova2_MistraltonCity_1 },
+    { MAP_UNOVA2_MISTRALTON_CITY_2, 6, 19, sB2Warps_Unova2_MistraltonCity_2, sB2Bgs_Unova2_MistraltonCity_2 },
+    { MAP_UNOVA2_MISTRALTON_CITY_Z108, 1, 2, sB2Warps_Unova2_MistraltonCity_Z108, sB2Bgs_Unova2_MistraltonCity_Z108 },
+    { MAP_UNOVA2_MISTRALTON_CITY_Z109, 3, 3, sB2Warps_Unova2_MistraltonCity_Z109, sB2Bgs_Unova2_MistraltonCity_Z109 },
     { MAP_UNOVA2_MISTRALTON_CITY_Z110, 3, 0, sB2Warps_Unova2_MistraltonCity_Z110, NULL },
     { MAP_UNOVA2_MISTRALTON_CITY_Z111, 3, 0, sB2Warps_Unova2_MistraltonCity_Z111, NULL },
-    { MAP_UNOVA2_MISTRALTON_CITY_Z112, 1, 0, sB2Warps_Unova2_MistraltonCity_Z112, NULL },
-    { MAP_UNOVA2_ICIRRUS_CITY_1, 7, 0, sB2Warps_Unova2_IcirrusCity_1, NULL },
-    { MAP_UNOVA2_ICIRRUS_CITY_2, 7, 0, sB2Warps_Unova2_IcirrusCity_2, NULL },
+    { MAP_UNOVA2_MISTRALTON_CITY_Z112, 1, 1, sB2Warps_Unova2_MistraltonCity_Z112, NULL },
+    { MAP_UNOVA2_ICIRRUS_CITY_1, 7, 22, sB2Warps_Unova2_IcirrusCity_1, sB2Bgs_Unova2_IcirrusCity_1 },
+    { MAP_UNOVA2_ICIRRUS_CITY_2, 7, 22, sB2Warps_Unova2_IcirrusCity_2, NULL },
     { MAP_UNOVA2_ICIRRUS_CITY_Z114, 1, 0, sB2Warps_Unova2_IcirrusCity_Z114, NULL },
-    { MAP_UNOVA2_ICIRRUS_CITY_Z115, 3, 0, sB2Warps_Unova2_IcirrusCity_Z115, NULL },
+    { MAP_UNOVA2_ICIRRUS_CITY_Z115, 3, 3, sB2Warps_Unova2_IcirrusCity_Z115, sB2Bgs_Unova2_IcirrusCity_Z115 },
     { MAP_UNOVA2_ICIRRUS_CITY_Z116, 1, 0, sB2Warps_Unova2_IcirrusCity_Z116, NULL },
     { MAP_UNOVA2_ICIRRUS_CITY_Z117, 3, 0, sB2Warps_Unova2_IcirrusCity_Z117, NULL },
     { MAP_UNOVA2_ICIRRUS_CITY_Z118, 3, 0, sB2Warps_Unova2_IcirrusCity_Z118, NULL },
     { MAP_UNOVA2_ICIRRUS_CITY_Z119, 1, 0, sB2Warps_Unova2_IcirrusCity_Z119, NULL },
-    { MAP_UNOVA2_OPELUCID_CITY, 9, 0, sB2Warps_Unova2_OpelucidCity, NULL },
-    { MAP_UNOVA2_OPELUCID_CITY_Z121, 1, 0, sB2Warps_Unova2_OpelucidCity_Z121, NULL },
-    { MAP_UNOVA2_OPELUCID_CITY_Z122, 1, 0, sB2Warps_Unova2_OpelucidCity_Z122, NULL },
+    { MAP_UNOVA2_OPELUCID_CITY, 9, 24, sB2Warps_Unova2_OpelucidCity, sB2Bgs_Unova2_OpelucidCity },
+    { MAP_UNOVA2_OPELUCID_CITY_Z121, 1, 2, sB2Warps_Unova2_OpelucidCity_Z121, sB2Bgs_Unova2_OpelucidCity_Z121 },
+    { MAP_UNOVA2_OPELUCID_CITY_Z122, 1, 3, sB2Warps_Unova2_OpelucidCity_Z122, sB2Bgs_Unova2_OpelucidCity_Z122 },
     { MAP_UNOVA2_OPELUCID_CITY_Z123, 2, 0, sB2Warps_Unova2_OpelucidCity_Z123, NULL },
     { MAP_UNOVA2_OPELUCID_CITY_Z124, 1, 0, sB2Warps_Unova2_OpelucidCity_Z124, NULL },
     { MAP_UNOVA2_OPELUCID_CITY_Z125, 2, 0, sB2Warps_Unova2_OpelucidCity_Z125, NULL },
@@ -547,166 +1826,180 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_OPELUCID_CITY_Z128, 1, 0, sB2Warps_Unova2_OpelucidCity_Z128, NULL },
     { MAP_UNOVA2_OPELUCID_CITY_Z129, 2, 0, sB2Warps_Unova2_OpelucidCity_Z129, NULL },
     { MAP_UNOVA2_OPELUCID_CITY_Z130, 1, 0, sB2Warps_Unova2_OpelucidCity_Z130, NULL },
-    { MAP_UNOVA2_OPELUCID_GATE_Z131, 2, 0, sB2Warps_Unova2_OpelucidGate_Z131, NULL },
-    { MAP_UNOVA2_OPELUCID_GATE_Z133, 2, 0, sB2Warps_Unova2_OpelucidGate_Z133, NULL },
+    { MAP_UNOVA2_OPELUCID_GATE_Z131, 2, 1, sB2Warps_Unova2_OpelucidGate_Z131, sB2Bgs_Unova2_OpelucidGate_Z131 },
+    { MAP_UNOVA2_OPELUCID_GATE_Z133, 2, 1, sB2Warps_Unova2_OpelucidGate_Z133, sB2Bgs_Unova2_OpelucidGate_Z133 },
     { MAP_UNOVA2_OPELUCID_CITY_Z134, 2, 0, sB2Warps_Unova2_OpelucidCity_Z134, NULL },
     { MAP_UNOVA2_OPELUCID_CITY_Z135, 1, 0, sB2Warps_Unova2_OpelucidCity_Z135, NULL },
     { MAP_UNOVA2_POKEMON_LEAGUE_Z136, 3, 0, sB2Warps_Unova2_PokemonLeague_Z136, NULL },
-    { MAP_UNOVA2_POKEMON_LEAGUE_Z137, 5, 0, sB2Warps_Unova2_PokemonLeague_Z137, NULL },
-    { MAP_UNOVA2_POKEMON_LEAGUE_Z138, 1, 0, sB2Warps_Unova2_PokemonLeague_Z138, NULL },
+    { MAP_UNOVA2_POKEMON_LEAGUE_Z137, 5, 1, sB2Warps_Unova2_PokemonLeague_Z137, sB2Bgs_Unova2_PokemonLeague_Z137 },
+    { MAP_UNOVA2_POKEMON_LEAGUE_Z138, 1, 1, sB2Warps_Unova2_PokemonLeague_Z138, sB2Bgs_Unova2_PokemonLeague_Z138 },
     { MAP_UNOVA2_POKEMON_LEAGUE_Z144, 1, 0, sB2Warps_Unova2_PokemonLeague_Z144, NULL },
     { MAP_UNOVA2_POKEMON_LEAGUE_Z146, 1, 0, sB2Warps_Unova2_PokemonLeague_Z146, NULL },
     { MAP_UNOVA2_UNITY_TOWER, 1, 0, sB2Warps_Unova2_UnityTower, NULL },
     { MAP_UNOVA2_UNITY_TOWER_Z148, 1, 0, sB2Warps_Unova2_UnityTower_Z148, NULL },
-    { MAP_UNOVA2_DREAMYARD_Z152, 4, 0, sB2Warps_Unova2_Dreamyard_Z152, NULL },
-    { MAP_UNOVA2_DREAMYARD_Z153, 3, 0, sB2Warps_Unova2_Dreamyard_Z153, NULL },
-    { MAP_UNOVA2_PINWHEEL_FOREST_1, 1, 0, sB2Warps_Unova2_PinwheelForest_1, NULL },
-    { MAP_UNOVA2_PINWHEEL_FOREST_Z155, 3, 0, sB2Warps_Unova2_PinwheelForest_Z155, NULL },
+    { MAP_UNOVA2_UNITY_TOWER_Z149, 0, 1, NULL, sB2Bgs_Unova2_UnityTower_Z149 },
+    { MAP_UNOVA2_DREAMYARD_Z152, 4, 21, sB2Warps_Unova2_Dreamyard_Z152, sB2Bgs_Unova2_Dreamyard_Z152 },
+    { MAP_UNOVA2_DREAMYARD_Z153, 3, 19, sB2Warps_Unova2_Dreamyard_Z153, sB2Bgs_Unova2_Dreamyard_Z153 },
+    { MAP_UNOVA2_PINWHEEL_FOREST_1, 1, 27, sB2Warps_Unova2_PinwheelForest_1, sB2Bgs_Unova2_PinwheelForest_1 },
+    { MAP_UNOVA2_PINWHEEL_FOREST_2, 1, 27, NULL, sB2Bgs_Unova2_PinwheelForest_2 },
+    { MAP_UNOVA2_PINWHEEL_FOREST_Z155, 3, 35, sB2Warps_Unova2_PinwheelForest_Z155, sB2Bgs_Unova2_PinwheelForest_Z155 },
     { MAP_UNOVA2_RUMINATION_FIELD_Z156, 1, 0, sB2Warps_Unova2_RuminationField_Z156, NULL },
-    { MAP_UNOVA2_DESERT_RESORT, 1, 0, sB2Warps_Unova2_DesertResort, NULL },
-    { MAP_UNOVA2_DESERT_RESORT_Z158, 2, 0, sB2Warps_Unova2_DesertResort_Z158, NULL },
-    { MAP_UNOVA2_ROUTE_GATE_Z159, 2, 0, sB2Warps_Unova2_RouteGate_Z159, NULL },
-    { MAP_UNOVA2_RELIC_CASTLE_Z160, 3, 0, sB2Warps_Unova2_RelicCastle_Z160, NULL },
-    { MAP_UNOVA2_RELIC_CASTLE_Z161, 2, 0, sB2Warps_Unova2_RelicCastle_Z161, NULL },
+    { MAP_UNOVA2_DESERT_RESORT, 1, 13, sB2Warps_Unova2_DesertResort, sB2Bgs_Unova2_DesertResort },
+    { MAP_UNOVA2_DESERT_RESORT_Z158, 2, 26, sB2Warps_Unova2_DesertResort_Z158, sB2Bgs_Unova2_DesertResort_Z158 },
+    { MAP_UNOVA2_ROUTE_GATE_Z159, 2, 1, sB2Warps_Unova2_RouteGate_Z159, sB2Bgs_Unova2_RouteGate_Z159 },
+    { MAP_UNOVA2_RELIC_CASTLE_Z160, 3, 14, sB2Warps_Unova2_RelicCastle_Z160, sB2Bgs_Unova2_RelicCastle_Z160 },
+    { MAP_UNOVA2_RELIC_CASTLE_Z161, 2, 21, sB2Warps_Unova2_RelicCastle_Z161, sB2Bgs_Unova2_RelicCastle_Z161 },
     { MAP_UNOVA2_RELIC_CASTLE_Z175, 2, 0, sB2Warps_Unova2_RelicCastle_Z175, NULL },
     { MAP_UNOVA2_RELIC_CASTLE_Z176, 2, 0, sB2Warps_Unova2_RelicCastle_Z176, NULL },
-    { MAP_UNOVA2_RELIC_CASTLE_Z178, 1, 0, sB2Warps_Unova2_RelicCastle_Z178, NULL },
-    { MAP_UNOVA2_RELIC_CASTLE_Z180, 2, 0, sB2Warps_Unova2_RelicCastle_Z180, NULL },
-    { MAP_UNOVA2_RELIC_CASTLE_Z181, 3, 0, sB2Warps_Unova2_RelicCastle_Z181, NULL },
+    { MAP_UNOVA2_RELIC_CASTLE_Z178, 1, 12, sB2Warps_Unova2_RelicCastle_Z178, sB2Bgs_Unova2_RelicCastle_Z178 },
+    { MAP_UNOVA2_RELIC_CASTLE_Z180, 2, 12, sB2Warps_Unova2_RelicCastle_Z180, sB2Bgs_Unova2_RelicCastle_Z180 },
+    { MAP_UNOVA2_RELIC_CASTLE_Z181, 3, 4, sB2Warps_Unova2_RelicCastle_Z181, sB2Bgs_Unova2_RelicCastle_Z181 },
     { MAP_UNOVA2_RELIC_CASTLE_Z182, 1, 0, sB2Warps_Unova2_RelicCastle_Z182, NULL },
-    { MAP_UNOVA2_PWT, 4, 0, sB2Warps_Unova2_PWT, NULL },
-    { MAP_UNOVA2_PWT_Z192, 2, 0, sB2Warps_Unova2_PWT_Z192, NULL },
+    { MAP_UNOVA2_PWT, 4, 18, sB2Warps_Unova2_PWT, sB2Bgs_Unova2_PWT },
+    { MAP_UNOVA2_PWT_Z192, 2, 1, sB2Warps_Unova2_PWT_Z192, sB2Bgs_Unova2_PWT_Z192 },
     { MAP_UNOVA2_PWT_Z193, 1, 0, sB2Warps_Unova2_PWT_Z193, NULL },
-    { MAP_UNOVA2_CHARGESTONE_CAVE, 1, 0, sB2Warps_Unova2_ChargestoneCave, NULL },
-    { MAP_UNOVA2_CHARGESTONE_CAVE_Z195, 5, 0, sB2Warps_Unova2_ChargestoneCave_Z195, NULL },
-    { MAP_UNOVA2_CHARGESTONE_CAVE_Z196, 4, 0, sB2Warps_Unova2_ChargestoneCave_Z196, NULL },
-    { MAP_UNOVA2_CHARGESTONE_CAVE_Z197, 1, 0, sB2Warps_Unova2_ChargestoneCave_Z197, NULL },
-    { MAP_UNOVA2_TWIST_MOUNTAIN, 1, 0, sB2Warps_Unova2_TwistMountain, NULL },
-    { MAP_UNOVA2_TWIST_MOUNTAIN_Z199, 17, 0, sB2Warps_Unova2_TwistMountain_Z199, NULL },
-    { MAP_UNOVA2_TWIST_MOUNTAIN_Z200, 9, 0, sB2Warps_Unova2_TwistMountain_Z200, NULL },
-    { MAP_UNOVA2_TWIST_MOUNTAIN_Z201, 10, 0, sB2Warps_Unova2_TwistMountain_Z201, NULL },
-    { MAP_UNOVA2_TWIST_MOUNTAIN_Z202, 8, 0, sB2Warps_Unova2_TwistMountain_Z202, NULL },
-    { MAP_UNOVA2_TWIST_MOUNTAIN_Z203, 3, 0, sB2Warps_Unova2_TwistMountain_Z203, NULL },
+    { MAP_UNOVA2_CHARGESTONE_CAVE, 1, 1, sB2Warps_Unova2_ChargestoneCave, sB2Bgs_Unova2_ChargestoneCave },
+    { MAP_UNOVA2_CHARGESTONE_CAVE_Z195, 5, 23, sB2Warps_Unova2_ChargestoneCave_Z195, sB2Bgs_Unova2_ChargestoneCave_Z195 },
+    { MAP_UNOVA2_CHARGESTONE_CAVE_Z196, 4, 17, sB2Warps_Unova2_ChargestoneCave_Z196, sB2Bgs_Unova2_ChargestoneCave_Z196 },
+    { MAP_UNOVA2_CHARGESTONE_CAVE_Z197, 1, 10, sB2Warps_Unova2_ChargestoneCave_Z197, sB2Bgs_Unova2_ChargestoneCave_Z197 },
+    { MAP_UNOVA2_TWIST_MOUNTAIN, 1, 6, sB2Warps_Unova2_TwistMountain, sB2Bgs_Unova2_TwistMountain },
+    { MAP_UNOVA2_TWIST_MOUNTAIN_Z199, 17, 17, sB2Warps_Unova2_TwistMountain_Z199, sB2Bgs_Unova2_TwistMountain_Z199 },
+    { MAP_UNOVA2_TWIST_MOUNTAIN_Z200, 9, 7, sB2Warps_Unova2_TwistMountain_Z200, sB2Bgs_Unova2_TwistMountain_Z200 },
+    { MAP_UNOVA2_TWIST_MOUNTAIN_Z201, 10, 16, sB2Warps_Unova2_TwistMountain_Z201, sB2Bgs_Unova2_TwistMountain_Z201 },
+    { MAP_UNOVA2_TWIST_MOUNTAIN_Z202, 8, 21, sB2Warps_Unova2_TwistMountain_Z202, sB2Bgs_Unova2_TwistMountain_Z202 },
+    { MAP_UNOVA2_TWIST_MOUNTAIN_Z203, 3, 26, sB2Warps_Unova2_TwistMountain_Z203, sB2Bgs_Unova2_TwistMountain_Z203 },
     { MAP_UNOVA2_TWIST_MOUNTAIN_Z204, 1, 0, sB2Warps_Unova2_TwistMountain_Z204, NULL },
     { MAP_UNOVA2_DRAGONSPIRAL_TOWER, 1, 0, sB2Warps_Unova2_DragonspiralTower, NULL },
-    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z206, 2, 0, sB2Warps_Unova2_DragonspiralTower_Z206, NULL },
-    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z207, 2, 0, sB2Warps_Unova2_DragonspiralTower_Z207, NULL },
-    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z208, 2, 0, sB2Warps_Unova2_DragonspiralTower_Z208, NULL },
-    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z212, 2, 0, sB2Warps_Unova2_DragonspiralTower_Z212, NULL },
-    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z213, 1, 0, sB2Warps_Unova2_DragonspiralTower_Z213, NULL },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z206, 2, 5, sB2Warps_Unova2_DragonspiralTower_Z206, sB2Bgs_Unova2_DragonspiralTower_Z206 },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z207, 2, 8, sB2Warps_Unova2_DragonspiralTower_Z207, sB2Bgs_Unova2_DragonspiralTower_Z207 },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z208, 2, 15, sB2Warps_Unova2_DragonspiralTower_Z208, sB2Bgs_Unova2_DragonspiralTower_Z208 },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z210, 2, 14, NULL, sB2Bgs_Unova2_DragonspiralTower_Z210 },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z212, 2, 12, sB2Warps_Unova2_DragonspiralTower_Z212, sB2Bgs_Unova2_DragonspiralTower_Z212 },
+    { MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z213, 1, 1, sB2Warps_Unova2_DragonspiralTower_Z213, NULL },
     { MAP_UNOVA2_VICTORY_ROAD_Z228, 2, 0, sB2Warps_Unova2_VictoryRoad_Z228, NULL },
-    { MAP_UNOVA2_GIANT_CHASM, 1, 0, sB2Warps_Unova2_GiantChasm, NULL },
-    { MAP_UNOVA2_GIANT_CHASM_Z231, 5, 0, sB2Warps_Unova2_GiantChasm_Z231, NULL },
-    { MAP_UNOVA2_GIANT_CHASM_Z232, 2, 0, sB2Warps_Unova2_GiantChasm_Z232, NULL },
+    { MAP_UNOVA2_GIANT_CHASM, 1, 2, sB2Warps_Unova2_GiantChasm, NULL },
+    { MAP_UNOVA2_GIANT_CHASM_Z231, 5, 23, sB2Warps_Unova2_GiantChasm_Z231, sB2Bgs_Unova2_GiantChasm_Z231 },
+    { MAP_UNOVA2_GIANT_CHASM_Z232, 2, 21, sB2Warps_Unova2_GiantChasm_Z232, sB2Bgs_Unova2_GiantChasm_Z232 },
     { MAP_UNOVA2_GIANT_CHASM_Z233, 4, 0, sB2Warps_Unova2_GiantChasm_Z233, NULL },
     { MAP_UNOVA2_GIANT_CHASM_Z234, 3, 0, sB2Warps_Unova2_GiantChasm_Z234, NULL },
-    { MAP_UNOVA2_LIBERTY_GARDEN, 1, 0, sB2Warps_Unova2_LibertyGarden, NULL },
+    { MAP_UNOVA2_LIBERTY_GARDEN, 1, 3, sB2Warps_Unova2_LibertyGarden, sB2Bgs_Unova2_LibertyGarden },
     { MAP_UNOVA2_LIBERTY_GARDEN_Z236, 2, 0, sB2Warps_Unova2_LibertyGarden_Z236, NULL },
     { MAP_UNOVA2_LIBERTY_GARDEN_Z237, 1, 0, sB2Warps_Unova2_LibertyGarden_Z237, NULL },
     { MAP_UNOVA2_P2LABORATORY, 2, 0, sB2Warps_Unova2_P2Laboratory, NULL },
-    { MAP_UNOVA2_P2LABORATORY_Z239, 1, 0, sB2Warps_Unova2_P2Laboratory_Z239, NULL },
-    { MAP_UNOVA2_UNDELLA_BAY, 1, 0, sB2Warps_Unova2_UndellaBay, NULL },
+    { MAP_UNOVA2_P2LABORATORY_Z239, 1, 1, sB2Warps_Unova2_P2Laboratory_Z239, sB2Bgs_Unova2_P2Laboratory_Z239 },
+    { MAP_UNOVA2_UNDELLA_BAY, 1, 11, sB2Warps_Unova2_UndellaBay, sB2Bgs_Unova2_UndellaBay },
     { MAP_UNOVA2_BRIDGE_GATE_Z250, 2, 0, sB2Warps_Unova2_BridgeGate_Z250, NULL },
-    { MAP_UNOVA2_BRIDGE_GATE_Z251, 2, 0, sB2Warps_Unova2_BridgeGate_Z251, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_DRAWBRIDGE_Z253, 2, 0, sB2Warps_Unova2_DriftveilDrawbridge_Z253, NULL },
+    { MAP_UNOVA2_BRIDGE_GATE_Z251, 2, 1, sB2Warps_Unova2_BridgeGate_Z251, sB2Bgs_Unova2_BridgeGate_Z251 },
+    { MAP_UNOVA2_BRIDGE_GATE_Z252, 2, 1, NULL, sB2Bgs_Unova2_BridgeGate_Z252 },
+    { MAP_UNOVA2_DRIFTVEIL_DRAWBRIDGE_Z253, 2, 15, sB2Warps_Unova2_DriftveilDrawbridge_Z253, sB2Bgs_Unova2_DriftveilDrawbridge_Z253 },
     { MAP_UNOVA2_TUBELINE_BRIDGE_Z254, 2, 0, sB2Warps_Unova2_TubelineBridge_Z254, NULL },
-    { MAP_UNOVA2_VILLAGE_BRIDGE_Z255, 9, 0, sB2Warps_Unova2_VillageBridge_Z255, NULL },
-    { MAP_UNOVA2_MARVELOUS_BRIDGE_Z263, 2, 0, sB2Warps_Unova2_MarvelousBridge_Z263, NULL },
+    { MAP_UNOVA2_VILLAGE_BRIDGE_Z255, 9, 21, sB2Warps_Unova2_VillageBridge_Z255, sB2Bgs_Unova2_VillageBridge_Z255 },
+    { MAP_UNOVA2_MARVELOUS_BRIDGE_Z263, 2, 9, sB2Warps_Unova2_MarvelousBridge_Z263, sB2Bgs_Unova2_MarvelousBridge_Z263 },
     { MAP_UNOVA2_NSCASTLE_Z273, 3, 0, sB2Warps_Unova2_NSCastle_Z273, NULL },
-    { MAP_UNOVA2_NSCASTLE_Z274, 1, 0, sB2Warps_Unova2_NSCastle_Z274, NULL },
+    { MAP_UNOVA2_NSCASTLE_Z274, 1, 44, sB2Warps_Unova2_NSCastle_Z274, sB2Bgs_Unova2_NSCastle_Z274 },
     { MAP_UNOVA2_NSCASTLE_Z277, 2, 0, sB2Warps_Unova2_NSCastle_Z277, NULL },
     { MAP_UNOVA2_NSCASTLE_Z278, 1, 0, sB2Warps_Unova2_NSCastle_Z278, NULL },
-    { MAP_UNOVA2_NIMBASA_CITY_Z289, 2, 0, sB2Warps_Unova2_NimbasaCity_Z289, NULL },
-    { MAP_UNOVA2_DRIFTVEIL_CITY_Z290_2, 1, 0, sB2Warps_Unova2_DriftveilCity_Z290_2, NULL },
-    { MAP_UNOVA2_MISTRALTON_CITY_Z291_2, 1, 0, sB2Warps_Unova2_MistraltonCity_Z291_2, NULL },
-    { MAP_UNOVA2_ICIRRUS_CITY_Z292_1, 1, 0, sB2Warps_Unova2_IcirrusCity_Z292_1, NULL },
-    { MAP_UNOVA2_OPELUCID_CITY_Z293, 2, 0, sB2Warps_Unova2_OpelucidCity_Z293, NULL },
-    { MAP_UNOVA2_BLACK_CITY_Z294, 2, 0, sB2Warps_Unova2_BlackCity_Z294, NULL },
-    { MAP_UNOVA2_WHITE_FOREST_Z295, 2, 0, sB2Warps_Unova2_WhiteForest_Z295, NULL },
+    { MAP_UNOVA2_ENTRALINK_Z279, 0, 1, NULL, sB2Bgs_Unova2_Entralink_Z279 },
+    { MAP_UNOVA2_NIMBASA_CITY_Z289, 2, 2, sB2Warps_Unova2_NimbasaCity_Z289, NULL },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z290_2, 1, 2, sB2Warps_Unova2_DriftveilCity_Z290_2, NULL },
+    { MAP_UNOVA2_MISTRALTON_CITY_Z291_2, 1, 2, sB2Warps_Unova2_MistraltonCity_Z291_2, NULL },
+    { MAP_UNOVA2_ICIRRUS_CITY_Z292_1, 1, 2, sB2Warps_Unova2_IcirrusCity_Z292_1, NULL },
+    { MAP_UNOVA2_OPELUCID_CITY_Z293, 2, 3, sB2Warps_Unova2_OpelucidCity_Z293, NULL },
+    { MAP_UNOVA2_BLACK_CITY_Z294, 2, 2, sB2Warps_Unova2_BlackCity_Z294, NULL },
+    { MAP_UNOVA2_WHITE_FOREST_Z295, 2, 2, sB2Warps_Unova2_WhiteForest_Z295, NULL },
     { MAP_UNOVA2_CHARGESTONE_CAVE_Z297, 1, 0, sB2Warps_Unova2_ChargestoneCave_Z297, NULL },
     { MAP_UNOVA2_TWIST_MOUNTAIN_Z298, 1, 0, sB2Warps_Unova2_TwistMountain_Z298, NULL },
     { MAP_UNOVA2_DRIFTVEIL_DRAWBRIDGE_Z301, 2, 0, sB2Warps_Unova2_DriftveilDrawbridge_Z301, NULL },
     { MAP_UNOVA2_TUBELINE_BRIDGE_Z302, 2, 0, sB2Warps_Unova2_TubelineBridge_Z302, NULL },
     { MAP_UNOVA2_MARVELOUS_BRIDGE_Z303, 2, 0, sB2Warps_Unova2_MarvelousBridge_Z303, NULL },
-    { MAP_UNOVA2_ROUTE5_Z304, 2, 0, sB2Warps_Unova2_Route5_Z304, NULL },
-    { MAP_UNOVA2_ROUTE8_Z307, 1, 0, sB2Warps_Unova2_Route8_Z307, NULL },
-    { MAP_UNOVA2_ROUTE9_Z308, 2, 0, sB2Warps_Unova2_Route9_Z308, NULL },
-    { MAP_UNOVA2_ROUTE11_Z309, 2, 0, sB2Warps_Unova2_Route11_Z309, NULL },
-    { MAP_UNOVA2_ROUTE12_Z310, 1, 0, sB2Warps_Unova2_Route12_Z310, NULL },
-    { MAP_UNOVA2_ROUTE13_Z311_4, 1, 0, sB2Warps_Unova2_Route13_Z311_4, NULL },
-    { MAP_UNOVA2_ROUTE14_Z312_2, 1, 0, sB2Warps_Unova2_Route14_Z312_2, NULL },
-    { MAP_UNOVA2_ROUTE15_Z313, 2, 0, sB2Warps_Unova2_Route15_Z313, NULL },
-    { MAP_UNOVA2_ROUTE16_Z314, 2, 0, sB2Warps_Unova2_Route16_Z314, NULL },
-    { MAP_UNOVA2_UNDELLA_TOWN_Z316, 1, 0, sB2Warps_Unova2_UndellaTown_Z316, NULL },
-    { MAP_UNOVA2_ROUTE1_2, 1, 0, sB2Warps_Unova2_Route1_2, NULL },
-    { MAP_UNOVA2_ROUTE_GATE_Z318, 2, 0, sB2Warps_Unova2_RouteGate_Z318, NULL },
-    { MAP_UNOVA2_ROUTE2_2, 1, 0, sB2Warps_Unova2_Route2_2, NULL },
-    { MAP_UNOVA2_ACCUMULA_GATE_Z320, 2, 0, sB2Warps_Unova2_AccumulaGate_Z320, NULL },
-    { MAP_UNOVA2_ROUTE3_1, 4, 0, sB2Warps_Unova2_Route3_1, NULL },
-    { MAP_UNOVA2_ROUTE3_2, 4, 0, sB2Warps_Unova2_Route3_2, NULL },
+    { MAP_UNOVA2_ROUTE5_Z304, 2, 1, sB2Warps_Unova2_Route5_Z304, NULL },
+    { MAP_UNOVA2_ROUTE8_Z307, 1, 1, sB2Warps_Unova2_Route8_Z307, NULL },
+    { MAP_UNOVA2_ROUTE9_Z308, 2, 1, sB2Warps_Unova2_Route9_Z308, NULL },
+    { MAP_UNOVA2_ROUTE11_Z309, 2, 1, sB2Warps_Unova2_Route11_Z309, NULL },
+    { MAP_UNOVA2_ROUTE12_Z310, 1, 1, sB2Warps_Unova2_Route12_Z310, NULL },
+    { MAP_UNOVA2_ROUTE13_Z311_4, 1, 1, sB2Warps_Unova2_Route13_Z311_4, NULL },
+    { MAP_UNOVA2_ROUTE14_Z312_2, 1, 1, sB2Warps_Unova2_Route14_Z312_2, NULL },
+    { MAP_UNOVA2_ROUTE15_Z313, 2, 2, sB2Warps_Unova2_Route15_Z313, NULL },
+    { MAP_UNOVA2_ROUTE16_Z314, 2, 1, sB2Warps_Unova2_Route16_Z314, NULL },
+    { MAP_UNOVA2_UNDELLA_TOWN_Z316, 1, 2, sB2Warps_Unova2_UndellaTown_Z316, NULL },
+    { MAP_UNOVA2_ROUTE1_1, 1, 23, NULL, sB2Bgs_Unova2_Route1_1 },
+    { MAP_UNOVA2_ROUTE1_2, 1, 23, sB2Warps_Unova2_Route1_2, sB2Bgs_Unova2_Route1_2 },
+    { MAP_UNOVA2_ROUTE_GATE_Z318, 2, 1, sB2Warps_Unova2_RouteGate_Z318, sB2Bgs_Unova2_RouteGate_Z318 },
+    { MAP_UNOVA2_ROUTE2_1, 1, 27, NULL, sB2Bgs_Unova2_Route2_1 },
+    { MAP_UNOVA2_ROUTE2_2, 1, 27, sB2Warps_Unova2_Route2_2, sB2Bgs_Unova2_Route2_2 },
+    { MAP_UNOVA2_ACCUMULA_GATE_Z320, 2, 1, sB2Warps_Unova2_AccumulaGate_Z320, sB2Bgs_Unova2_AccumulaGate_Z320 },
+    { MAP_UNOVA2_ROUTE3_1, 4, 29, sB2Warps_Unova2_Route3_1, sB2Bgs_Unova2_Route3_1 },
+    { MAP_UNOVA2_ROUTE3_2, 4, 29, sB2Warps_Unova2_Route3_2, sB2Bgs_Unova2_Route3_2 },
     { MAP_UNOVA2_ROUTE3_Z322, 3, 0, sB2Warps_Unova2_Route3_Z322, NULL },
     { MAP_UNOVA2_ROUTE3_Z323, 3, 0, sB2Warps_Unova2_Route3_Z323, NULL },
-    { MAP_UNOVA2_WELLSPRING_CAVE_Z324, 2, 0, sB2Warps_Unova2_WellspringCave_Z324, NULL },
-    { MAP_UNOVA2_WELLSPRING_CAVE_Z325, 1, 0, sB2Warps_Unova2_WellspringCave_Z325, NULL },
-    { MAP_UNOVA2_ROUTE4_1, 7, 0, sB2Warps_Unova2_Route4_1, NULL },
-    { MAP_UNOVA2_ROUTE4_2, 7, 0, sB2Warps_Unova2_Route4_2, NULL },
+    { MAP_UNOVA2_WELLSPRING_CAVE_Z324, 2, 14, sB2Warps_Unova2_WellspringCave_Z324, sB2Bgs_Unova2_WellspringCave_Z324 },
+    { MAP_UNOVA2_WELLSPRING_CAVE_Z325, 1, 8, sB2Warps_Unova2_WellspringCave_Z325, sB2Bgs_Unova2_WellspringCave_Z325 },
+    { MAP_UNOVA2_ROUTE4_1, 7, 20, sB2Warps_Unova2_Route4_1, sB2Bgs_Unova2_Route4_1 },
+    { MAP_UNOVA2_ROUTE4_2, 7, 20, sB2Warps_Unova2_Route4_2, sB2Bgs_Unova2_Route4_2 },
     { MAP_UNOVA2_ROUTE4_Z327, 2, 0, sB2Warps_Unova2_Route4_Z327, NULL },
     { MAP_UNOVA2_ROUTE4_Z328, 1, 0, sB2Warps_Unova2_Route4_Z328, NULL },
-    { MAP_UNOVA2_ROUTE5, 3, 0, sB2Warps_Unova2_Route5, NULL },
+    { MAP_UNOVA2_ROUTE5, 3, 18, sB2Warps_Unova2_Route5, sB2Bgs_Unova2_Route5 },
     { MAP_UNOVA2_ROUTE5_Z330, 1, 0, sB2Warps_Unova2_Route5_Z330, NULL },
-    { MAP_UNOVA2_ROUTE6_1, 3, 0, sB2Warps_Unova2_Route6_1, NULL },
-    { MAP_UNOVA2_ROUTE6_Z332, 1, 0, sB2Warps_Unova2_Route6_Z332, NULL },
-    { MAP_UNOVA2_MISTRALTON_CAVE_Z333, 3, 0, sB2Warps_Unova2_MistraltonCave_Z333, NULL },
-    { MAP_UNOVA2_MISTRALTON_CAVE_Z334, 2, 0, sB2Warps_Unova2_MistraltonCave_Z334, NULL },
-    { MAP_UNOVA2_GUIDANCE_CHAMBER_Z335, 1, 0, sB2Warps_Unova2_GuidanceChamber_Z335, NULL },
+    { MAP_UNOVA2_ROUTE6_1, 3, 25, sB2Warps_Unova2_Route6_1, sB2Bgs_Unova2_Route6_1 },
+    { MAP_UNOVA2_ROUTE6_2, 3, 25, NULL, sB2Bgs_Unova2_Route6_2 },
+    { MAP_UNOVA2_ROUTE6_Z332, 1, 7, sB2Warps_Unova2_Route6_Z332, sB2Bgs_Unova2_Route6_Z332 },
+    { MAP_UNOVA2_MISTRALTON_CAVE_Z333, 3, 19, sB2Warps_Unova2_MistraltonCave_Z333, sB2Bgs_Unova2_MistraltonCave_Z333 },
+    { MAP_UNOVA2_MISTRALTON_CAVE_Z334, 2, 18, sB2Warps_Unova2_MistraltonCave_Z334, sB2Bgs_Unova2_MistraltonCave_Z334 },
+    { MAP_UNOVA2_GUIDANCE_CHAMBER_Z335, 1, 2, sB2Warps_Unova2_GuidanceChamber_Z335, NULL },
     { MAP_UNOVA2_ROUTE6_Z336, 1, 0, sB2Warps_Unova2_Route6_Z336, NULL },
-    { MAP_UNOVA2_ROUTE7_1, 3, 0, sB2Warps_Unova2_Route7_1, NULL },
-    { MAP_UNOVA2_ROUTE7_2, 3, 0, sB2Warps_Unova2_Route7_2, NULL },
-    { MAP_UNOVA2_CELESTIAL_TOWER_Z338, 2, 0, sB2Warps_Unova2_CelestialTower_Z338, NULL },
+    { MAP_UNOVA2_ROUTE7_1, 3, 27, sB2Warps_Unova2_Route7_1, sB2Bgs_Unova2_Route7_1 },
+    { MAP_UNOVA2_ROUTE7_2, 3, 27, sB2Warps_Unova2_Route7_2, sB2Bgs_Unova2_Route7_2 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z338, 2, 7, sB2Warps_Unova2_CelestialTower_Z338, sB2Bgs_Unova2_CelestialTower_Z338 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z339, 2, 8, NULL, sB2Bgs_Unova2_CelestialTower_Z339 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z340, 2, 6, NULL, sB2Bgs_Unova2_CelestialTower_Z340 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z341, 2, 6, NULL, sB2Bgs_Unova2_CelestialTower_Z341 },
+    { MAP_UNOVA2_CELESTIAL_TOWER_Z342, 1, 2, NULL, sB2Bgs_Unova2_CelestialTower_Z342 },
     { MAP_UNOVA2_ROUTE7_Z343, 1, 0, sB2Warps_Unova2_Route7_Z343, NULL },
     { MAP_UNOVA2_ROUTE7_Z344, 1, 0, sB2Warps_Unova2_Route7_Z344, NULL },
-    { MAP_UNOVA2_ROUTE8, 2, 0, sB2Warps_Unova2_Route8, NULL },
-    { MAP_UNOVA2_MOOR_OF_ICIRRUS_Z346, 1, 0, sB2Warps_Unova2_MoorOfIcirrus_Z346, NULL },
+    { MAP_UNOVA2_ROUTE8, 2, 25, sB2Warps_Unova2_Route8, sB2Bgs_Unova2_Route8 },
+    { MAP_UNOVA2_MOOR_OF_ICIRRUS_Z346, 1, 22, sB2Warps_Unova2_MoorOfIcirrus_Z346, sB2Bgs_Unova2_MoorOfIcirrus_Z346 },
     { MAP_UNOVA2_BRIDGE_GATE_Z347, 4, 0, sB2Warps_Unova2_BridgeGate_Z347, NULL },
-    { MAP_UNOVA2_ROUTE9, 3, 0, sB2Warps_Unova2_Route9, NULL },
+    { MAP_UNOVA2_ROUTE9, 3, 18, sB2Warps_Unova2_Route9, sB2Bgs_Unova2_Route9 },
     { MAP_UNOVA2_BRIDGE_GATE_Z349, 4, 0, sB2Warps_Unova2_BridgeGate_Z349, NULL },
-    { MAP_UNOVA2_SHOPPING_MALL_Z350, 2, 0, sB2Warps_Unova2_ShoppingMall_Z350, NULL },
-    { MAP_UNOVA2_SHOPPING_MALL_Z351, 1, 0, sB2Warps_Unova2_ShoppingMall_Z351, NULL },
-    { MAP_UNOVA2_ROUTE11, 3, 0, sB2Warps_Unova2_Route11, NULL },
-    { MAP_UNOVA2_BRIDGE_GATE_Z366, 2, 0, sB2Warps_Unova2_BridgeGate_Z366, NULL },
+    { MAP_UNOVA2_SHOPPING_MALL_Z350, 2, 4, sB2Warps_Unova2_ShoppingMall_Z350, sB2Bgs_Unova2_ShoppingMall_Z350 },
+    { MAP_UNOVA2_SHOPPING_MALL_Z351, 1, 20, sB2Warps_Unova2_ShoppingMall_Z351, sB2Bgs_Unova2_ShoppingMall_Z351 },
+    { MAP_UNOVA2_ROUTE11, 3, 24, sB2Warps_Unova2_Route11, sB2Bgs_Unova2_Route11 },
+    { MAP_UNOVA2_BRIDGE_GATE_Z366, 2, 1, sB2Warps_Unova2_BridgeGate_Z366, sB2Bgs_Unova2_BridgeGate_Z366 },
     { MAP_UNOVA2_ROUTE11_Z367, 1, 0, sB2Warps_Unova2_Route11_Z367, NULL },
-    { MAP_UNOVA2_ROUTE12, 1, 0, sB2Warps_Unova2_Route12, NULL },
-    { MAP_UNOVA2_BRIDGE_GATE_Z369, 2, 0, sB2Warps_Unova2_BridgeGate_Z369, NULL },
-    { MAP_UNOVA2_ROUTE13_1, 3, 0, sB2Warps_Unova2_Route13_1, NULL },
-    { MAP_UNOVA2_ROUTE13_2, 3, 0, sB2Warps_Unova2_Route13_2, NULL },
-    { MAP_UNOVA2_ROUTE13_4, 3, 0, sB2Warps_Unova2_Route13_4, NULL },
+    { MAP_UNOVA2_ROUTE12, 1, 20, sB2Warps_Unova2_Route12, sB2Bgs_Unova2_Route12 },
+    { MAP_UNOVA2_BRIDGE_GATE_Z369, 2, 1, sB2Warps_Unova2_BridgeGate_Z369, sB2Bgs_Unova2_BridgeGate_Z369 },
+    { MAP_UNOVA2_ROUTE13_1, 3, 29, sB2Warps_Unova2_Route13_1, sB2Bgs_Unova2_Route13_1 },
+    { MAP_UNOVA2_ROUTE13_2, 3, 29, sB2Warps_Unova2_Route13_2, sB2Bgs_Unova2_Route13_2 },
+    { MAP_UNOVA2_ROUTE13_3, 3, 29, NULL, sB2Bgs_Unova2_Route13_3 },
+    { MAP_UNOVA2_ROUTE13_4, 3, 29, sB2Warps_Unova2_Route13_4, sB2Bgs_Unova2_Route13_4 },
     { MAP_UNOVA2_ROUTE13_Z371, 1, 0, sB2Warps_Unova2_Route13_Z371, NULL },
-    { MAP_UNOVA2_UNDELLA_GATE_Z372, 2, 0, sB2Warps_Unova2_UndellaGate_Z372, NULL },
+    { MAP_UNOVA2_UNDELLA_GATE_Z372, 2, 1, sB2Warps_Unova2_UndellaGate_Z372, sB2Bgs_Unova2_UndellaGate_Z372 },
     { MAP_UNOVA2_ROUTE13_Z373, 1, 0, sB2Warps_Unova2_Route13_Z373, NULL },
-    { MAP_UNOVA2_ROUTE14_2, 2, 0, sB2Warps_Unova2_Route14_2, NULL },
-    { MAP_UNOVA2_BLACK_GATE_Z375, 2, 0, sB2Warps_Unova2_BlackGate_Z375, NULL },
-    { MAP_UNOVA2_ABUNDANT_SHRINE_Z376, 2, 0, sB2Warps_Unova2_AbundantShrine_Z376, NULL },
+    { MAP_UNOVA2_ROUTE14_1, 2, 25, NULL, sB2Bgs_Unova2_Route14_1 },
+    { MAP_UNOVA2_ROUTE14_2, 2, 25, sB2Warps_Unova2_Route14_2, sB2Bgs_Unova2_Route14_2 },
+    { MAP_UNOVA2_BLACK_GATE_Z375, 2, 1, sB2Warps_Unova2_BlackGate_Z375, sB2Bgs_Unova2_BlackGate_Z375 },
+    { MAP_UNOVA2_ABUNDANT_SHRINE_Z376, 2, 20, sB2Warps_Unova2_AbundantShrine_Z376, sB2Bgs_Unova2_AbundantShrine_Z376 },
     { MAP_UNOVA2_ABUNDANT_SHRINE_Z377, 1, 0, sB2Warps_Unova2_AbundantShrine_Z377, NULL },
-    { MAP_UNOVA2_ROUTE15, 4, 0, sB2Warps_Unova2_Route15, NULL },
-    { MAP_UNOVA2_BLACK_GATE_Z379, 2, 0, sB2Warps_Unova2_BlackGate_Z379, NULL },
+    { MAP_UNOVA2_ROUTE15, 4, 22, sB2Warps_Unova2_Route15, sB2Bgs_Unova2_Route15 },
+    { MAP_UNOVA2_BLACK_GATE_Z379, 2, 1, sB2Warps_Unova2_BlackGate_Z379, sB2Bgs_Unova2_BlackGate_Z379 },
     { MAP_UNOVA2_BRIDGE_GATE_Z380, 2, 0, sB2Warps_Unova2_BridgeGate_Z380, NULL },
     { MAP_UNOVA2_POKE_TRANSFER_LAB_Z381, 1, 0, sB2Warps_Unova2_PokeTransferLab_Z381, NULL },
     { MAP_UNOVA2_ROUTE15_Z382, 1, 0, sB2Warps_Unova2_Route15_Z382, NULL },
-    { MAP_UNOVA2_ROUTE16, 3, 0, sB2Warps_Unova2_Route16, NULL },
+    { MAP_UNOVA2_ROUTE16, 3, 15, sB2Warps_Unova2_Route16, sB2Bgs_Unova2_Route16 },
     { MAP_UNOVA2_BRIDGE_GATE_Z384, 2, 0, sB2Warps_Unova2_BridgeGate_Z384, NULL },
-    { MAP_UNOVA2_LOSTLORN_FOREST_Z385, 1, 0, sB2Warps_Unova2_LostlornForest_Z385, NULL },
-    { MAP_UNOVA2_ROUTE18, 1, 0, sB2Warps_Unova2_Route18, NULL },
+    { MAP_UNOVA2_LOSTLORN_FOREST_Z385, 1, 24, sB2Warps_Unova2_LostlornForest_Z385, sB2Bgs_Unova2_LostlornForest_Z385 },
+    { MAP_UNOVA2_ROUTE18, 1, 27, sB2Warps_Unova2_Route18, sB2Bgs_Unova2_Route18 },
     { MAP_UNOVA2_ROUTE18_Z388, 1, 0, sB2Warps_Unova2_Route18_Z388, NULL },
-    { MAP_UNOVA2_NUVEMA_TOWN, 4, 0, sB2Warps_Unova2_NuvemaTown, NULL },
+    { MAP_UNOVA2_NUVEMA_TOWN, 4, 20, sB2Warps_Unova2_NuvemaTown, sB2Bgs_Unova2_NuvemaTown },
     { MAP_UNOVA2_NUVEMA_TOWN_Z390, 2, 0, sB2Warps_Unova2_NuvemaTown_Z390, NULL },
-    { MAP_UNOVA2_NUVEMA_TOWN_Z391, 1, 0, sB2Warps_Unova2_NuvemaTown_Z391, NULL },
+    { MAP_UNOVA2_NUVEMA_TOWN_Z391, 1, 8, sB2Warps_Unova2_NuvemaTown_Z391, sB2Bgs_Unova2_NuvemaTown_Z391 },
     { MAP_UNOVA2_NUVEMA_TOWN_Z392, 2, 0, sB2Warps_Unova2_NuvemaTown_Z392, NULL },
-    { MAP_UNOVA2_NUVEMA_TOWN_Z393, 1, 0, sB2Warps_Unova2_NuvemaTown_Z393, NULL },
+    { MAP_UNOVA2_NUVEMA_TOWN_Z393, 1, 1, sB2Warps_Unova2_NuvemaTown_Z393, sB2Bgs_Unova2_NuvemaTown_Z393 },
     { MAP_UNOVA2_NUVEMA_TOWN_Z394, 2, 0, sB2Warps_Unova2_NuvemaTown_Z394, NULL },
-    { MAP_UNOVA2_NUVEMA_TOWN_Z395, 1, 0, sB2Warps_Unova2_NuvemaTown_Z395, NULL },
-    { MAP_UNOVA2_NUVEMA_TOWN_Z396, 1, 0, sB2Warps_Unova2_NuvemaTown_Z396, NULL },
-    { MAP_UNOVA2_ACCUMULA_TOWN, 6, 0, sB2Warps_Unova2_AccumulaTown, NULL },
-    { MAP_UNOVA2_ACCUMULA_TOWN_Z398, 1, 0, sB2Warps_Unova2_AccumulaTown_Z398, NULL },
+    { MAP_UNOVA2_NUVEMA_TOWN_Z395, 1, 1, sB2Warps_Unova2_NuvemaTown_Z395, sB2Bgs_Unova2_NuvemaTown_Z395 },
+    { MAP_UNOVA2_NUVEMA_TOWN_Z396, 1, 5, sB2Warps_Unova2_NuvemaTown_Z396, sB2Bgs_Unova2_NuvemaTown_Z396 },
+    { MAP_UNOVA2_ACCUMULA_TOWN, 6, 15, sB2Warps_Unova2_AccumulaTown, sB2Bgs_Unova2_AccumulaTown },
+    { MAP_UNOVA2_ACCUMULA_TOWN_Z398, 1, 3, sB2Warps_Unova2_AccumulaTown_Z398, sB2Bgs_Unova2_AccumulaTown_Z398 },
     { MAP_UNOVA2_ACCUMULA_TOWN_Z399, 2, 0, sB2Warps_Unova2_AccumulaTown_Z399, NULL },
     { MAP_UNOVA2_ACCUMULA_TOWN_Z400, 1, 0, sB2Warps_Unova2_AccumulaTown_Z400, NULL },
     { MAP_UNOVA2_ACCUMULA_TOWN_Z401, 2, 0, sB2Warps_Unova2_AccumulaTown_Z401, NULL },
@@ -714,102 +2007,107 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_ACCUMULA_TOWN_Z403, 2, 0, sB2Warps_Unova2_AccumulaTown_Z403, NULL },
     { MAP_UNOVA2_ACCUMULA_TOWN_Z404, 1, 0, sB2Warps_Unova2_AccumulaTown_Z404, NULL },
     { MAP_UNOVA2_ACCUMULA_TOWN_Z405, 1, 0, sB2Warps_Unova2_AccumulaTown_Z405, NULL },
-    { MAP_UNOVA2_LACUNOSA_TOWN, 5, 0, sB2Warps_Unova2_LacunosaTown, NULL },
-    { MAP_UNOVA2_LACUNOSA_TOWN_Z407, 1, 0, sB2Warps_Unova2_LacunosaTown_Z407, NULL },
+    { MAP_UNOVA2_LACUNOSA_TOWN, 5, 15, sB2Warps_Unova2_LacunosaTown, sB2Bgs_Unova2_LacunosaTown },
+    { MAP_UNOVA2_LACUNOSA_TOWN_Z407, 1, 3, sB2Warps_Unova2_LacunosaTown_Z407, sB2Bgs_Unova2_LacunosaTown_Z407 },
     { MAP_UNOVA2_LACUNOSA_TOWN_Z408, 1, 0, sB2Warps_Unova2_LacunosaTown_Z408, NULL },
     { MAP_UNOVA2_LACUNOSA_TOWN_Z409, 1, 0, sB2Warps_Unova2_LacunosaTown_Z409, NULL },
     { MAP_UNOVA2_LACUNOSA_TOWN_Z410, 1, 0, sB2Warps_Unova2_LacunosaTown_Z410, NULL },
     { MAP_UNOVA2_LACUNOSA_TOWN_Z411, 1, 0, sB2Warps_Unova2_LacunosaTown_Z411, NULL },
-    { MAP_UNOVA2_UNDELLA_TOWN, 7, 0, sB2Warps_Unova2_UndellaTown, NULL },
-    { MAP_UNOVA2_UNDELLA_TOWN_Z413, 1, 0, sB2Warps_Unova2_UndellaTown_Z413, NULL },
-    { MAP_UNOVA2_BRIDGE_GATE_Z414, 2, 0, sB2Warps_Unova2_BridgeGate_Z414, NULL },
+    { MAP_UNOVA2_UNDELLA_TOWN, 7, 27, sB2Warps_Unova2_UndellaTown, sB2Bgs_Unova2_UndellaTown },
+    { MAP_UNOVA2_UNDELLA_TOWN_Z413, 1, 3, sB2Warps_Unova2_UndellaTown_Z413, sB2Bgs_Unova2_UndellaTown_Z413 },
+    { MAP_UNOVA2_BRIDGE_GATE_Z414, 2, 2, sB2Warps_Unova2_BridgeGate_Z414, sB2Bgs_Unova2_BridgeGate_Z414 },
     { MAP_UNOVA2_UNDELLA_TOWN_Z415, 1, 0, sB2Warps_Unova2_UndellaTown_Z415, NULL },
     { MAP_UNOVA2_UNDELLA_TOWN_Z416, 1, 0, sB2Warps_Unova2_UndellaTown_Z416, NULL },
-    { MAP_UNOVA2_ANVILLE_TOWN_Z418, 3, 0, sB2Warps_Unova2_AnvilleTown_Z418, NULL },
+    { MAP_UNOVA2_ANVILLE_TOWN_Z418, 3, 20, sB2Warps_Unova2_AnvilleTown_Z418, sB2Bgs_Unova2_AnvilleTown_Z418 },
     { MAP_UNOVA2_ANVILLE_TOWN_Z419, 1, 0, sB2Warps_Unova2_AnvilleTown_Z419, NULL },
     { MAP_UNOVA2_ANVILLE_TOWN_Z420, 1, 0, sB2Warps_Unova2_AnvilleTown_Z420, NULL },
     { MAP_UNOVA2_ANVILLE_TOWN_Z421, 1, 0, sB2Warps_Unova2_AnvilleTown_Z421, NULL },
-    { MAP_UNOVA2_ROUTE17_2, 1, 0, sB2Warps_Unova2_Route17_2, NULL },
-    { MAP_UNOVA2_WHITE_FOREST_Z424, 5, 0, sB2Warps_Unova2_WhiteForest_Z424, NULL },
-    { MAP_UNOVA2_WHITE_FOREST_Z425, 1, 0, sB2Warps_Unova2_WhiteForest_Z425, NULL },
+    { MAP_UNOVA2_ROUTE17_1, 1, 15, NULL, sB2Bgs_Unova2_Route17_1 },
+    { MAP_UNOVA2_ROUTE17_2, 1, 15, sB2Warps_Unova2_Route17_2, sB2Bgs_Unova2_Route17_2 },
+    { MAP_UNOVA2_WHITE_FOREST_Z424, 5, 19, sB2Warps_Unova2_WhiteForest_Z424, sB2Bgs_Unova2_WhiteForest_Z424 },
+    { MAP_UNOVA2_WHITE_FOREST_Z425, 1, 3, sB2Warps_Unova2_WhiteForest_Z425, sB2Bgs_Unova2_WhiteForest_Z425 },
     { MAP_UNOVA2_WHITE_FOREST_Z426, 1, 0, sB2Warps_Unova2_WhiteForest_Z426, NULL },
-    { MAP_UNOVA2_ASPERTIA_CITY, 7, 0, sB2Warps_Unova2_AspertiaCity, NULL },
-    { MAP_UNOVA2_ASPERTIA_CITY_Z428, 1, 0, sB2Warps_Unova2_AspertiaCity_Z428, NULL },
+    { MAP_UNOVA2_ASPERTIA_CITY, 7, 21, sB2Warps_Unova2_AspertiaCity, sB2Bgs_Unova2_AspertiaCity },
+    { MAP_UNOVA2_ASPERTIA_CITY_Z428, 1, 9, sB2Warps_Unova2_AspertiaCity_Z428, sB2Bgs_Unova2_AspertiaCity_Z428 },
     { MAP_UNOVA2_ASPERTIA_CITY_Z429, 2, 0, sB2Warps_Unova2_AspertiaCity_Z429, NULL },
-    { MAP_UNOVA2_ASPERTIA_CITY_Z430, 1, 0, sB2Warps_Unova2_AspertiaCity_Z430, NULL },
+    { MAP_UNOVA2_ASPERTIA_CITY_Z430, 1, 1, sB2Warps_Unova2_AspertiaCity_Z430, sB2Bgs_Unova2_AspertiaCity_Z430 },
     { MAP_UNOVA2_ASPERTIA_CITY_Z431, 2, 0, sB2Warps_Unova2_AspertiaCity_Z431, NULL },
     { MAP_UNOVA2_ASPERTIA_CITY_Z432, 1, 0, sB2Warps_Unova2_AspertiaCity_Z432, NULL },
     { MAP_UNOVA2_ASPERTIA_CITY_Z433, 2, 0, sB2Warps_Unova2_AspertiaCity_Z433, NULL },
     { MAP_UNOVA2_ASPERTIA_CITY_Z434, 1, 0, sB2Warps_Unova2_AspertiaCity_Z434, NULL },
-    { MAP_UNOVA2_ASPERTIA_CITY_Z435, 1, 0, sB2Warps_Unova2_AspertiaCity_Z435, NULL },
-    { MAP_UNOVA2_ASPERTIA_CITY_Z436, 2, 0, sB2Warps_Unova2_AspertiaCity_Z436, NULL },
-    { MAP_UNOVA2_ROUTE19, 1, 0, sB2Warps_Unova2_Route19, NULL },
-    { MAP_UNOVA2_ASPERTIA_GATE_Z438, 2, 0, sB2Warps_Unova2_AspertiaGate_Z438, NULL },
-    { MAP_UNOVA2_FLOCCESY_TOWN, 5, 0, sB2Warps_Unova2_FloccesyTown, NULL },
+    { MAP_UNOVA2_ASPERTIA_CITY_Z435, 1, 3, sB2Warps_Unova2_AspertiaCity_Z435, sB2Bgs_Unova2_AspertiaCity_Z435 },
+    { MAP_UNOVA2_ASPERTIA_CITY_Z436, 2, 11, sB2Warps_Unova2_AspertiaCity_Z436, sB2Bgs_Unova2_AspertiaCity_Z436 },
+    { MAP_UNOVA2_ROUTE19, 1, 19, sB2Warps_Unova2_Route19, sB2Bgs_Unova2_Route19 },
+    { MAP_UNOVA2_ASPERTIA_GATE_Z438, 2, 1, sB2Warps_Unova2_AspertiaGate_Z438, sB2Bgs_Unova2_AspertiaGate_Z438 },
+    { MAP_UNOVA2_FLOCCESY_TOWN, 5, 19, sB2Warps_Unova2_FloccesyTown, sB2Bgs_Unova2_FloccesyTown },
     { MAP_UNOVA2_FLOCCESY_TOWN_Z440, 1, 0, sB2Warps_Unova2_FloccesyTown_Z440, NULL },
     { MAP_UNOVA2_FLOCCESY_TOWN_Z441, 1, 0, sB2Warps_Unova2_FloccesyTown_Z441, NULL },
     { MAP_UNOVA2_FLOCCESY_TOWN_Z442, 1, 0, sB2Warps_Unova2_FloccesyTown_Z442, NULL },
-    { MAP_UNOVA2_FLOCCESY_TOWN_Z443, 1, 0, sB2Warps_Unova2_FloccesyTown_Z443, NULL },
-    { MAP_UNOVA2_FLOCCESY_RANCH, 1, 0, sB2Warps_Unova2_FloccesyRanch, NULL },
-    { MAP_UNOVA2_FLOCCESY_RANCH_Z445, 1, 0, sB2Warps_Unova2_FloccesyRanch_Z445, NULL },
-    { MAP_UNOVA2_ROUTE20, 2, 0, sB2Warps_Unova2_Route20, NULL },
-    { MAP_UNOVA2_VIRBANK_GATE_Z447, 2, 0, sB2Warps_Unova2_VirbankGate_Z447, NULL },
-    { MAP_UNOVA2_VIRBANK_CITY, 8, 0, sB2Warps_Unova2_VirbankCity, NULL },
+    { MAP_UNOVA2_FLOCCESY_TOWN_Z443, 1, 3, sB2Warps_Unova2_FloccesyTown_Z443, sB2Bgs_Unova2_FloccesyTown_Z443 },
+    { MAP_UNOVA2_FLOCCESY_RANCH, 1, 1, sB2Warps_Unova2_FloccesyRanch, sB2Bgs_Unova2_FloccesyRanch },
+    { MAP_UNOVA2_FLOCCESY_RANCH_Z445, 1, 22, sB2Warps_Unova2_FloccesyRanch_Z445, sB2Bgs_Unova2_FloccesyRanch_Z445 },
+    { MAP_UNOVA2_ROUTE20, 2, 19, sB2Warps_Unova2_Route20, sB2Bgs_Unova2_Route20 },
+    { MAP_UNOVA2_VIRBANK_GATE_Z447, 2, 1, sB2Warps_Unova2_VirbankGate_Z447, sB2Bgs_Unova2_VirbankGate_Z447 },
+    { MAP_UNOVA2_VIRBANK_CITY, 8, 19, sB2Warps_Unova2_VirbankCity, sB2Bgs_Unova2_VirbankCity },
     { MAP_UNOVA2_VIRBANK_CITY_Z449, 1, 0, sB2Warps_Unova2_VirbankCity_Z449, NULL },
     { MAP_UNOVA2_VIRBANK_CITY_Z450, 1, 0, sB2Warps_Unova2_VirbankCity_Z450, NULL },
     { MAP_UNOVA2_VIRBANK_CITY_Z451, 1, 0, sB2Warps_Unova2_VirbankCity_Z451, NULL },
     { MAP_UNOVA2_VIRBANK_CITY_Z452, 1, 0, sB2Warps_Unova2_VirbankCity_Z452, NULL },
     { MAP_UNOVA2_VIRBANK_GATE_Z453, 2, 0, sB2Warps_Unova2_VirbankGate_Z453, NULL },
-    { MAP_UNOVA2_VIRBANK_CITY_Z454, 1, 0, sB2Warps_Unova2_VirbankCity_Z454, NULL },
-    { MAP_UNOVA2_VIRBANK_CITY_Z455, 2, 0, sB2Warps_Unova2_VirbankCity_Z455, NULL },
-    { MAP_UNOVA2_VIRBANK_COMPLEX, 1, 0, sB2Warps_Unova2_VirbankComplex, NULL },
-    { MAP_UNOVA2_VIRBANK_COMPLEX_Z457, 1, 0, sB2Warps_Unova2_VirbankComplex_Z457, NULL },
-    { MAP_UNOVA2_LENTIMAS_TOWN, 3, 0, sB2Warps_Unova2_LentimasTown, NULL },
+    { MAP_UNOVA2_VIRBANK_CITY_Z454, 1, 3, sB2Warps_Unova2_VirbankCity_Z454, sB2Bgs_Unova2_VirbankCity_Z454 },
+    { MAP_UNOVA2_VIRBANK_CITY_Z455, 2, 3, sB2Warps_Unova2_VirbankCity_Z455, sB2Bgs_Unova2_VirbankCity_Z455 },
+    { MAP_UNOVA2_VIRBANK_COMPLEX, 1, 7, sB2Warps_Unova2_VirbankComplex, sB2Bgs_Unova2_VirbankComplex },
+    { MAP_UNOVA2_VIRBANK_COMPLEX_Z457, 1, 19, sB2Warps_Unova2_VirbankComplex_Z457, sB2Bgs_Unova2_VirbankComplex_Z457 },
+    { MAP_UNOVA2_LENTIMAS_TOWN, 3, 17, sB2Warps_Unova2_LentimasTown, sB2Bgs_Unova2_LentimasTown },
     { MAP_UNOVA2_LENTIMAS_TOWN_Z459, 1, 0, sB2Warps_Unova2_LentimasTown_Z459, NULL },
-    { MAP_UNOVA2_LENTIMAS_TOWN_Z460, 1, 0, sB2Warps_Unova2_LentimasTown_Z460, NULL },
-    { MAP_UNOVA2_REVERSAL_MOUNTAIN, 7, 0, sB2Warps_Unova2_ReversalMountain, NULL },
-    { MAP_UNOVA2_STRANGE_HOUSE_Z462, 2, 0, sB2Warps_Unova2_StrangeHouse_Z462, NULL },
-    { MAP_UNOVA2_ROUTE21, 3, 0, sB2Warps_Unova2_Route21, NULL },
-    { MAP_UNOVA2_HUMILAU_CITY, 8, 0, sB2Warps_Unova2_HumilauCity, NULL },
+    { MAP_UNOVA2_LENTIMAS_TOWN_Z460, 1, 3, sB2Warps_Unova2_LentimasTown_Z460, sB2Bgs_Unova2_LentimasTown_Z460 },
+    { MAP_UNOVA2_REVERSAL_MOUNTAIN, 7, 13, sB2Warps_Unova2_ReversalMountain, sB2Bgs_Unova2_ReversalMountain },
+    { MAP_UNOVA2_STRANGE_HOUSE_Z462, 2, 4, sB2Warps_Unova2_StrangeHouse_Z462, sB2Bgs_Unova2_StrangeHouse_Z462 },
+    { MAP_UNOVA2_ROUTE21, 3, 5, sB2Warps_Unova2_Route21, sB2Bgs_Unova2_Route21 },
+    { MAP_UNOVA2_HUMILAU_CITY, 8, 22, sB2Warps_Unova2_HumilauCity, sB2Bgs_Unova2_HumilauCity },
     { MAP_UNOVA2_HUMILAU_CITY_Z466, 1, 0, sB2Warps_Unova2_HumilauCity_Z466, NULL },
-    { MAP_UNOVA2_HUMILAU_CITY_Z467, 1, 0, sB2Warps_Unova2_HumilauCity_Z467, NULL },
+    { MAP_UNOVA2_HUMILAU_CITY_Z467, 1, 1, sB2Warps_Unova2_HumilauCity_Z467, NULL },
     { MAP_UNOVA2_HUMILAU_CITY_Z468, 1, 0, sB2Warps_Unova2_HumilauCity_Z468, NULL },
     { MAP_UNOVA2_HUMILAU_CITY_Z469, 1, 0, sB2Warps_Unova2_HumilauCity_Z469, NULL },
-    { MAP_UNOVA2_HUMILAU_CITY_Z470, 1, 0, sB2Warps_Unova2_HumilauCity_Z470, NULL },
-    { MAP_UNOVA2_BRIDGE_GATE_Z471, 2, 0, sB2Warps_Unova2_BridgeGate_Z471, NULL },
-    { MAP_UNOVA2_HUMILAU_CITY_Z472, 1, 0, sB2Warps_Unova2_HumilauCity_Z472, NULL },
-    { MAP_UNOVA2_HUMILAU_CITY_Z473, 1, 0, sB2Warps_Unova2_HumilauCity_Z473, NULL },
-    { MAP_UNOVA2_ROUTE22, 1, 0, sB2Warps_Unova2_Route22, NULL },
-    { MAP_UNOVA2_ROUTE23_1, 4, 0, sB2Warps_Unova2_Route23_1, NULL },
-    { MAP_UNOVA2_ROUTE23_2, 4, 0, sB2Warps_Unova2_Route23_2, NULL },
+    { MAP_UNOVA2_HUMILAU_CITY_Z470, 1, 4, sB2Warps_Unova2_HumilauCity_Z470, sB2Bgs_Unova2_HumilauCity_Z470 },
+    { MAP_UNOVA2_BRIDGE_GATE_Z471, 2, 2, sB2Warps_Unova2_BridgeGate_Z471, sB2Bgs_Unova2_BridgeGate_Z471 },
+    { MAP_UNOVA2_HUMILAU_CITY_Z472, 1, 3, sB2Warps_Unova2_HumilauCity_Z472, sB2Bgs_Unova2_HumilauCity_Z472 },
+    { MAP_UNOVA2_HUMILAU_CITY_Z473, 1, 2, sB2Warps_Unova2_HumilauCity_Z473, sB2Bgs_Unova2_HumilauCity_Z473 },
+    { MAP_UNOVA2_ROUTE22, 1, 23, sB2Warps_Unova2_Route22, sB2Bgs_Unova2_Route22 },
+    { MAP_UNOVA2_ROUTE23_1, 4, 27, sB2Warps_Unova2_Route23_1, sB2Bgs_Unova2_Route23_1 },
+    { MAP_UNOVA2_ROUTE23_2, 4, 27, sB2Warps_Unova2_Route23_2, sB2Bgs_Unova2_Route23_2 },
     { MAP_UNOVA2_ROUTE23_Z476, 1, 0, sB2Warps_Unova2_Route23_Z476, NULL },
     { MAP_UNOVA2_ROUTE23_Z477, 1, 0, sB2Warps_Unova2_Route23_Z477, NULL },
+    { MAP_UNOVA2_WHITE_TREEHOLLOW_Z480, 0, 1, NULL, sB2Bgs_Unova2_WhiteTreehollow_Z480 },
+    { MAP_UNOVA2_BLACK_TOWER_Z481, 0, 1, NULL, sB2Bgs_Unova2_BlackTower_Z481 },
     { MAP_UNOVA2_ASPERTIA_CITY_Z489, 1, 0, sB2Warps_Unova2_AspertiaCity_Z489, NULL },
-    { MAP_UNOVA2_JOIN_AVENUE_Z490, 4, 0, sB2Warps_Unova2_JoinAvenue_Z490, NULL },
+    { MAP_UNOVA2_JOIN_AVENUE_Z490, 4, 25, sB2Warps_Unova2_JoinAvenue_Z490, sB2Bgs_Unova2_JoinAvenue_Z490 },
     { MAP_UNOVA2_JOIN_AVENUE_Z491, 1, 0, sB2Warps_Unova2_JoinAvenue_Z491, NULL },
-    { MAP_UNOVA2_CASTELIA_SEWERS_Z495, 8, 0, sB2Warps_Unova2_CasteliaSewers_Z495, NULL },
+    { MAP_UNOVA2_CASTELIA_CITY_Z494, 0, 4, NULL, sB2Bgs_Unova2_CasteliaCity_Z494 },
+    { MAP_UNOVA2_CASTELIA_SEWERS_Z495, 8, 21, sB2Warps_Unova2_CasteliaSewers_Z495, sB2Bgs_Unova2_CasteliaSewers_Z495 },
     { MAP_UNOVA2_CASTELIA_SEWERS_Z496, 1, 0, sB2Warps_Unova2_CasteliaSewers_Z496, NULL },
     { MAP_UNOVA2_CASTELIA_SEWERS_Z497, 1, 0, sB2Warps_Unova2_CasteliaSewers_Z497, NULL },
     { MAP_UNOVA2_CASTELIA_SEWERS_Z498, 1, 0, sB2Warps_Unova2_CasteliaSewers_Z498, NULL },
     { MAP_UNOVA2_CASTELIA_SEWERS_Z499, 1, 0, sB2Warps_Unova2_CasteliaSewers_Z499, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z500, 1, 0, sB2Warps_Unova2_CasteliaCity_Z500, NULL },
-    { MAP_UNOVA2_CASTELIA_CITY_Z501, 1, 0, sB2Warps_Unova2_CasteliaCity_Z501, NULL },
+    { MAP_UNOVA2_CASTELIA_CITY_Z500, 1, 4, sB2Warps_Unova2_CasteliaCity_Z500, sB2Bgs_Unova2_CasteliaCity_Z500 },
+    { MAP_UNOVA2_CASTELIA_CITY_Z501, 1, 14, sB2Warps_Unova2_CasteliaCity_Z501, sB2Bgs_Unova2_CasteliaCity_Z501 },
     { MAP_UNOVA2_VIRBANK_CITY_Z502, 1, 0, sB2Warps_Unova2_VirbankCity_Z502, NULL },
-    { MAP_UNOVA2_RELIC_PASSAGE_Z503, 3, 0, sB2Warps_Unova2_RelicPassage_Z503, NULL },
-    { MAP_UNOVA2_RELIC_PASSAGE_Z504, 4, 0, sB2Warps_Unova2_RelicPassage_Z504, NULL },
-    { MAP_UNOVA2_RELIC_PASSAGE_Z505, 2, 0, sB2Warps_Unova2_RelicPassage_Z505, NULL },
-    { MAP_UNOVA2_CLAY_TUNNEL_Z506, 2, 0, sB2Warps_Unova2_ClayTunnel_Z506, NULL },
-    { MAP_UNOVA2_CLAY_TUNNEL_Z507, 3, 0, sB2Warps_Unova2_ClayTunnel_Z507, NULL },
-    { MAP_UNOVA2_CLAY_TUNNEL_Z508, 5, 0, sB2Warps_Unova2_ClayTunnel_Z508, NULL },
-    { MAP_UNOVA2_TWIST_MOUNTAIN_Z509, 1, 0, sB2Warps_Unova2_TwistMountain_Z509, NULL },
-    { MAP_UNOVA2_STRANGE_HOUSE_Z510, 2, 0, sB2Warps_Unova2_StrangeHouse_Z510, NULL },
-    { MAP_UNOVA2_STRANGE_HOUSE_Z511, 5, 0, sB2Warps_Unova2_StrangeHouse_Z511, NULL },
-    { MAP_UNOVA2_STRANGE_HOUSE_Z512, 2, 0, sB2Warps_Unova2_StrangeHouse_Z512, NULL },
+    { MAP_UNOVA2_RELIC_PASSAGE_Z503, 3, 20, sB2Warps_Unova2_RelicPassage_Z503, sB2Bgs_Unova2_RelicPassage_Z503 },
+    { MAP_UNOVA2_RELIC_PASSAGE_Z504, 4, 26, sB2Warps_Unova2_RelicPassage_Z504, sB2Bgs_Unova2_RelicPassage_Z504 },
+    { MAP_UNOVA2_RELIC_PASSAGE_Z505, 2, 19, sB2Warps_Unova2_RelicPassage_Z505, sB2Bgs_Unova2_RelicPassage_Z505 },
+    { MAP_UNOVA2_CLAY_TUNNEL_Z506, 2, 13, sB2Warps_Unova2_ClayTunnel_Z506, sB2Bgs_Unova2_ClayTunnel_Z506 },
+    { MAP_UNOVA2_CLAY_TUNNEL_Z507, 3, 20, sB2Warps_Unova2_ClayTunnel_Z507, sB2Bgs_Unova2_ClayTunnel_Z507 },
+    { MAP_UNOVA2_CLAY_TUNNEL_Z508, 5, 22, sB2Warps_Unova2_ClayTunnel_Z508, sB2Bgs_Unova2_ClayTunnel_Z508 },
+    { MAP_UNOVA2_TWIST_MOUNTAIN_Z509, 1, 3, sB2Warps_Unova2_TwistMountain_Z509, sB2Bgs_Unova2_TwistMountain_Z509 },
+    { MAP_UNOVA2_STRANGE_HOUSE_Z510, 2, 50, sB2Warps_Unova2_StrangeHouse_Z510, sB2Bgs_Unova2_StrangeHouse_Z510 },
+    { MAP_UNOVA2_STRANGE_HOUSE_Z511, 5, 4, sB2Warps_Unova2_StrangeHouse_Z511, sB2Bgs_Unova2_StrangeHouse_Z511 },
+    { MAP_UNOVA2_STRANGE_HOUSE_Z512, 2, 50, sB2Warps_Unova2_StrangeHouse_Z512, sB2Bgs_Unova2_StrangeHouse_Z512 },
     { MAP_UNOVA2_STRANGE_HOUSE_Z513, 1, 0, sB2Warps_Unova2_StrangeHouse_Z513, NULL },
-    { MAP_UNOVA2_STRANGE_HOUSE_Z514, 5, 0, sB2Warps_Unova2_StrangeHouse_Z514, NULL },
-    { MAP_UNOVA2_SEASIDE_CAVE_Z515, 5, 0, sB2Warps_Unova2_SeasideCave_Z515, NULL },
-    { MAP_UNOVA2_SEASIDE_CAVE_Z516, 2, 0, sB2Warps_Unova2_SeasideCave_Z516, NULL },
+    { MAP_UNOVA2_STRANGE_HOUSE_Z514, 5, 4, sB2Warps_Unova2_StrangeHouse_Z514, sB2Bgs_Unova2_StrangeHouse_Z514 },
+    { MAP_UNOVA2_SEASIDE_CAVE_Z515, 5, 21, sB2Warps_Unova2_SeasideCave_Z515, sB2Bgs_Unova2_SeasideCave_Z515 },
+    { MAP_UNOVA2_SEASIDE_CAVE_Z516, 2, 10, sB2Warps_Unova2_SeasideCave_Z516, sB2Bgs_Unova2_SeasideCave_Z516 },
     { MAP_UNOVA2_CAVE_OF_BEING_Z517, 1, 0, sB2Warps_Unova2_CaveOfBeing_Z517, NULL },
+    { MAP_UNOVA2_HIDDEN_GROTTO_Z518, 0, 1, NULL, sB2Bgs_Unova2_HiddenGrotto_Z518 },
     { MAP_UNOVA2_ROUTE4_Z519, 1, 0, sB2Warps_Unova2_Route4_Z519, NULL },
     { MAP_UNOVA2_ROUTE4_Z520, 2, 0, sB2Warps_Unova2_Route4_Z520, NULL },
     { MAP_UNOVA2_ROUTE4_Z521, 1, 0, sB2Warps_Unova2_Route4_Z521, NULL },
@@ -818,61 +2116,76 @@ static const struct BwMapEvents sB2MapEvents[] =
     { MAP_UNOVA2_ROUTE4_Z524, 2, 0, sB2Warps_Unova2_Route4_Z524, NULL },
     { MAP_UNOVA2_ROUTE4_Z525, 1, 0, sB2Warps_Unova2_Route4_Z525, NULL },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z531, 2, 0, sB2Warps_Unova2_ReversalMountain_Z531, NULL },
-    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z532, 1, 0, sB2Warps_Unova2_ReversalMountain_Z532, NULL },
-    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z533, 5, 0, sB2Warps_Unova2_ReversalMountain_Z533, NULL },
+    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z532, 1, 9, sB2Warps_Unova2_ReversalMountain_Z532, sB2Bgs_Unova2_ReversalMountain_Z532 },
+    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z533, 5, 25, sB2Warps_Unova2_ReversalMountain_Z533, sB2Bgs_Unova2_ReversalMountain_Z533 },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z534, 1, 0, sB2Warps_Unova2_ReversalMountain_Z534, NULL },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z535, 3, 0, sB2Warps_Unova2_ReversalMountain_Z535, NULL },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z536, 2, 0, sB2Warps_Unova2_ReversalMountain_Z536, NULL },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z537, 2, 0, sB2Warps_Unova2_ReversalMountain_Z537, NULL },
-    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z538, 1, 0, sB2Warps_Unova2_ReversalMountain_Z538, NULL },
-    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z539, 5, 0, sB2Warps_Unova2_ReversalMountain_Z539, NULL },
+    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z538, 1, 9, sB2Warps_Unova2_ReversalMountain_Z538, sB2Bgs_Unova2_ReversalMountain_Z538 },
+    { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z539, 5, 25, sB2Warps_Unova2_ReversalMountain_Z539, sB2Bgs_Unova2_ReversalMountain_Z539 },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z540, 1, 0, sB2Warps_Unova2_ReversalMountain_Z540, NULL },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z541, 3, 0, sB2Warps_Unova2_ReversalMountain_Z541, NULL },
     { MAP_UNOVA2_REVERSAL_MOUNTAIN_Z542, 2, 0, sB2Warps_Unova2_ReversalMountain_Z542, NULL },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z543, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z543 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z544, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z544 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z545, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z545 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z546, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z546 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z547, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z547 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z548, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z548 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z549, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z549 },
+    { MAP_UNOVA2_DRIFTVEIL_CITY_Z550, 0, 2, NULL, sB2Bgs_Unova2_DriftveilCity_Z550 },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z552, 8, 0, sB2Warps_Unova2_PlasmaFrigate_Z552, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z553, 7, 0, sB2Warps_Unova2_PlasmaFrigate_Z553, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z554, 2, 0, sB2Warps_Unova2_PlasmaFrigate_Z554, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z556, 2, 0, sB2Warps_Unova2_PlasmaFrigate_Z556, NULL },
-    { MAP_UNOVA2_PLASMA_FRIGATE_Z557, 1, 0, sB2Warps_Unova2_PlasmaFrigate_Z557, NULL },
+    { MAP_UNOVA2_PLASMA_FRIGATE_Z557, 1, 12, sB2Warps_Unova2_PlasmaFrigate_Z557, sB2Bgs_Unova2_PlasmaFrigate_Z557 },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z558, 14, 0, sB2Warps_Unova2_PlasmaFrigate_Z558, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z559, 3, 0, sB2Warps_Unova2_PlasmaFrigate_Z559, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z560, 5, 0, sB2Warps_Unova2_PlasmaFrigate_Z560, NULL },
+    { MAP_UNOVA2_PLASMA_FRIGATE_Z561, 0, 3, NULL, sB2Bgs_Unova2_PlasmaFrigate_Z561 },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z562, 4, 0, sB2Warps_Unova2_PlasmaFrigate_Z562, NULL },
-    { MAP_UNOVA2_PLASMA_FRIGATE_Z563, 3, 0, sB2Warps_Unova2_PlasmaFrigate_Z563, NULL },
-    { MAP_UNOVA2_UNDERGROUND_RUINS_Z565, 1, 0, sB2Warps_Unova2_UndergroundRuins_Z565, NULL },
-    { MAP_UNOVA2_POKESTAR_STUDIOS_Z566, 3, 0, sB2Warps_Unova2_PokestarStudios_Z566, NULL },
+    { MAP_UNOVA2_PLASMA_FRIGATE_Z563, 3, 1, sB2Warps_Unova2_PlasmaFrigate_Z563, sB2Bgs_Unova2_PlasmaFrigate_Z563 },
+    { MAP_UNOVA2_PLASMA_FRIGATE_Z564, 0, 2, NULL, sB2Bgs_Unova2_PlasmaFrigate_Z564 },
+    { MAP_UNOVA2_UNDERGROUND_RUINS_Z565, 1, 4, sB2Warps_Unova2_UndergroundRuins_Z565, sB2Bgs_Unova2_UndergroundRuins_Z565 },
+    { MAP_UNOVA2_POKESTAR_STUDIOS_Z566, 3, 46, sB2Warps_Unova2_PokestarStudios_Z566, sB2Bgs_Unova2_PokestarStudios_Z566 },
     { MAP_UNOVA2_POKESTAR_STUDIOS_Z567, 1, 0, sB2Warps_Unova2_PokestarStudios_Z567, NULL },
     { MAP_UNOVA2_POKESTAR_STUDIOS_Z568, 3, 0, sB2Warps_Unova2_PokestarStudios_Z568, NULL },
-    { MAP_UNOVA2_STRANGE_HOUSE_Z569, 1, 0, sB2Warps_Unova2_StrangeHouse_Z569, NULL },
+    { MAP_UNOVA2_STRANGE_HOUSE_Z569, 1, 20, sB2Warps_Unova2_StrangeHouse_Z569, sB2Bgs_Unova2_StrangeHouse_Z569 },
     { MAP_UNOVA2_STRANGE_HOUSE_Z570, 1, 0, sB2Warps_Unova2_StrangeHouse_Z570, NULL },
     { MAP_UNOVA2_STRANGE_HOUSE_Z571, 1, 0, sB2Warps_Unova2_StrangeHouse_Z571, NULL },
-    { MAP_UNOVA2_STRANGE_HOUSE_Z572, 1, 0, sB2Warps_Unova2_StrangeHouse_Z572, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z573, 4, 0, sB2Warps_Unova2_VictoryRoad_Z573, NULL },
-    { MAP_UNOVA2_POKESTAR_STUDIOS_Z574, 1, 0, sB2Warps_Unova2_PokestarStudios_Z574, NULL },
+    { MAP_UNOVA2_STRANGE_HOUSE_Z572, 1, 20, sB2Warps_Unova2_StrangeHouse_Z572, sB2Bgs_Unova2_StrangeHouse_Z572 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z573, 4, 12, sB2Warps_Unova2_VictoryRoad_Z573, sB2Bgs_Unova2_VictoryRoad_Z573 },
+    { MAP_UNOVA2_POKESTAR_STUDIOS_Z574, 1, 4, sB2Warps_Unova2_PokestarStudios_Z574, sB2Bgs_Unova2_PokestarStudios_Z574 },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z575, 4, 0, sB2Warps_Unova2_PlasmaFrigate_Z575, NULL },
-    { MAP_UNOVA2_PLASMA_FRIGATE_Z576, 3, 0, sB2Warps_Unova2_PlasmaFrigate_Z576, NULL },
+    { MAP_UNOVA2_PLASMA_FRIGATE_Z576, 3, 28, sB2Warps_Unova2_PlasmaFrigate_Z576, sB2Bgs_Unova2_PlasmaFrigate_Z576 },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z577, 5, 0, sB2Warps_Unova2_PlasmaFrigate_Z577, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z578, 4, 0, sB2Warps_Unova2_PlasmaFrigate_Z578, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z579, 1, 0, sB2Warps_Unova2_PlasmaFrigate_Z579, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z580, 1, 0, sB2Warps_Unova2_PlasmaFrigate_Z580, NULL },
-    { MAP_UNOVA2_PLASMA_FRIGATE_Z581, 1, 0, sB2Warps_Unova2_PlasmaFrigate_Z581, NULL },
+    { MAP_UNOVA2_PLASMA_FRIGATE_Z581, 1, 28, sB2Warps_Unova2_PlasmaFrigate_Z581, sB2Bgs_Unova2_PlasmaFrigate_Z581 },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z582, 1, 0, sB2Warps_Unova2_PlasmaFrigate_Z582, NULL },
     { MAP_UNOVA2_PLASMA_FRIGATE_Z583, 2, 0, sB2Warps_Unova2_PlasmaFrigate_Z583, NULL },
     { MAP_UNOVA2_NIMBASA_CITY_Z585, 1, 0, sB2Warps_Unova2_NimbasaCity_Z585, NULL },
-    { MAP_UNOVA2_POKESTAR_STUDIOS_Z586, 1, 0, sB2Warps_Unova2_PokestarStudios_Z586, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z587, 4, 0, sB2Warps_Unova2_VictoryRoad_Z587, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z588, 4, 0, sB2Warps_Unova2_VictoryRoad_Z588, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z589, 6, 0, sB2Warps_Unova2_VictoryRoad_Z589, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z590, 9, 0, sB2Warps_Unova2_VictoryRoad_Z590, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z591, 2, 0, sB2Warps_Unova2_VictoryRoad_Z591, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z592, 7, 0, sB2Warps_Unova2_VictoryRoad_Z592, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z593, 2, 0, sB2Warps_Unova2_VictoryRoad_Z593, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z594, 4, 0, sB2Warps_Unova2_VictoryRoad_Z594, NULL },
-    { MAP_UNOVA2_VICTORY_ROAD_Z595, 6, 0, sB2Warps_Unova2_VictoryRoad_Z595, NULL },
+    { MAP_UNOVA2_POKESTAR_STUDIOS_Z586, 1, 15, sB2Warps_Unova2_PokestarStudios_Z586, sB2Bgs_Unova2_PokestarStudios_Z586 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z587, 4, 19, sB2Warps_Unova2_VictoryRoad_Z587, sB2Bgs_Unova2_VictoryRoad_Z587 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z588, 4, 11, sB2Warps_Unova2_VictoryRoad_Z588, sB2Bgs_Unova2_VictoryRoad_Z588 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z589, 6, 18, sB2Warps_Unova2_VictoryRoad_Z589, sB2Bgs_Unova2_VictoryRoad_Z589 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z590, 9, 17, sB2Warps_Unova2_VictoryRoad_Z590, sB2Bgs_Unova2_VictoryRoad_Z590 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z591, 2, 14, sB2Warps_Unova2_VictoryRoad_Z591, sB2Bgs_Unova2_VictoryRoad_Z591 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z592, 7, 22, sB2Warps_Unova2_VictoryRoad_Z592, sB2Bgs_Unova2_VictoryRoad_Z592 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z593, 2, 6, sB2Warps_Unova2_VictoryRoad_Z593, sB2Bgs_Unova2_VictoryRoad_Z593 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z594, 4, 19, sB2Warps_Unova2_VictoryRoad_Z594, sB2Bgs_Unova2_VictoryRoad_Z594 },
+    { MAP_UNOVA2_VICTORY_ROAD_Z595, 6, 18, sB2Warps_Unova2_VictoryRoad_Z595, sB2Bgs_Unova2_VictoryRoad_Z595 },
     { MAP_UNOVA2_VICTORY_ROAD_Z596, 2, 0, sB2Warps_Unova2_VictoryRoad_Z596, NULL },
     { MAP_UNOVA2_VICTORY_ROAD_Z602, 1, 0, sB2Warps_Unova2_VictoryRoad_Z602, NULL },
     { MAP_UNOVA2_GIANT_CHASM_Z604, 1, 0, sB2Warps_Unova2_GiantChasm_Z604, NULL },
     { MAP_UNOVA2_VILLAGE_BRIDGE_Z605, 1, 0, sB2Warps_Unova2_VillageBridge_Z605, NULL },
     { MAP_UNOVA2_LENTIMAS_TOWN_Z608, 1, 0, sB2Warps_Unova2_LentimasTown_Z608, NULL },
-    { MAP_UNOVA2_PLEDGE_GROVE_Z614, 1, 0, sB2Warps_Unova2_PledgeGrove_Z614, NULL },
+    { MAP_UNOVA2_UNDERGROUND_RUINS_Z609, 0, 4, NULL, sB2Bgs_Unova2_UndergroundRuins_Z609 },
+    { MAP_UNOVA2_UNDERGROUND_RUINS_Z610, 0, 4, NULL, sB2Bgs_Unova2_UndergroundRuins_Z610 },
+    { MAP_UNOVA2_ROCK_PEAK_CHAMBER_Z611, 0, 2, NULL, sB2Bgs_Unova2_RockPeakChamber_Z611 },
+    { MAP_UNOVA2_ICEBERG_CHAMBER_Z612, 0, 2, NULL, sB2Bgs_Unova2_IcebergChamber_Z612 },
+    { MAP_UNOVA2_IRON_CHAMBER_Z613, 0, 2, NULL, sB2Bgs_Unova2_IronChamber_Z613 },
+    { MAP_UNOVA2_PLEDGE_GROVE_Z614, 1, 1, sB2Warps_Unova2_PledgeGrove_Z614, sB2Bgs_Unova2_PledgeGrove_Z614 },
 };

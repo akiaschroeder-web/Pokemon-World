@@ -2,3 +2,43 @@
 Unova2_Route3_Z322_MapScripts::
 	.byte 0
 
+Unova2_Route3_Z322_EventScript_Npc0::
+	bwscript 322, 1
+	end
+
+Unova2_Route3_Z322_EventScript_Npc1::
+	finditem ITEM_RARE_CANDY, 1
+	end
+
+Unova2_Route3_Z322_EventScript_Npc2::
+	bwscript 322, 5
+	end
+
+Unova2_Route3_Z322_EventScript_Npc3::
+	bwscript 322, 6
+	end
+
+Unova2_Route3_Z322_EventScript_Npc4::
+	bwscript 322, 2
+	end
+
+Unova2_Route3_Z322_EventScript_Npc5::
+	bwscript 322, 4
+	end
+
+Unova2_Route3_Z322_EventScript_Npc6::
+	bwscript 322, 7
+	end
+
+Unova2_Route3_Z322_EventScript_Npc7::
+	bwscript 322, 8
+	end
+
+Unova2_Route3_Z322_EventScript_Npc8::
+	bwscript 322, 9
+	end
+
+Unova2_Route3_Z322_EventScript_Npc9::
+	bwscript 322, 3
+	end
+

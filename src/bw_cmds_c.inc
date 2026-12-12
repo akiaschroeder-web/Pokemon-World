@@ -22,7 +22,7 @@ static u32 BwFlagBits(u32 first, u32 n)
 {
     u32 i, v = 0;
     for (i = 0; i < n; i++)
-        if (FlagGet(FLAG_UNOVA_START + first + i))
+        if (FlagGet(BW_HELPER_FLAG(first + i)))
             v |= 1 << i;
     return v;
 }
@@ -33,9 +33,9 @@ static void BwSetFlagBits(u32 first, u32 n, u32 v)
     for (i = 0; i < n; i++)
     {
         if (v & (1 << i))
-            FlagSet(FLAG_UNOVA_START + first + i);
+            FlagSet(BW_HELPER_FLAG(first + i));
         else
-            FlagClear(FLAG_UNOVA_START + first + i);
+            FlagClear(BW_HELPER_FLAG(first + i));
     }
 }
 

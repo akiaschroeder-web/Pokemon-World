@@ -2,3 +2,15 @@
 Unova2_RouteGate_Z159_MapScripts::
 	.byte 0
 
+Unova2_RouteGate_Z159_EventScript_Npc0::
+	bwscript 159, 2
+	end
+
+Unova2_RouteGate_Z159_EventScript_Npc1::
+	bwscript 159, 3
+	end
+
+Unova2_RouteGate_Z159_EventScript_Sign0::
+	bwscript 159, 1
+	end
+

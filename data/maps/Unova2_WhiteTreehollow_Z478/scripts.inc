@@ -2,3 +2,19 @@
 Unova2_WhiteTreehollow_Z478_MapScripts::
 	.byte 0
 
+Unova2_WhiteTreehollow_Z478_EventScript_Npc0::
+	bwscript 478, 10740
+	end
+
+Unova2_WhiteTreehollow_Z478_EventScript_Npc1::
+	bwscript 478, 1
+	end
+
+Unova2_WhiteTreehollow_Z478_EventScript_Npc2::
+	bwscript 478, 2
+	end
+
+Unova2_WhiteTreehollow_Z478_EventScript_Npc3::
+	bwscript 478, 3
+	end
+

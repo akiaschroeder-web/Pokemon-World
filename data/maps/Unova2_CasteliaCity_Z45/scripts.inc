@@ -2,3 +2,35 @@
 Unova2_CasteliaCity_Z45_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z45_EventScript_Npc0::
+	bwscript 45, 1
+	end
+
+Unova2_CasteliaCity_Z45_EventScript_Npc1::
+	bwscript 45, 2
+	end
+
+Unova2_CasteliaCity_Z45_EventScript_Npc2::
+	finditem ITEM_GUARD_SPEC, 1
+	end
+
+Unova2_CasteliaCity_Z45_EventScript_Npc3::
+	bwscript 45, 3
+	end
+
+Unova2_CasteliaCity_Z45_EventScript_Npc4::
+	bwscript 45, 3692
+	end
+
+Unova2_CasteliaCity_Z45_EventScript_Npc5::
+	bwscript 45, 3691
+	end
+
+Unova2_CasteliaCity_Z45_EventScript_Sign0::
+	bwscript 45, 10405
+	end
+
+Unova2_CasteliaCity_Z45_EventScript_Sign1::
+	bwscript 45, 10412
+	end
+

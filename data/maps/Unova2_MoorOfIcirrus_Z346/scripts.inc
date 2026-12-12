@@ -2,3 +2,123 @@
 Unova2_MoorOfIcirrus_Z346_MapScripts::
 	.byte 0
 
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc0::
+	bwscript 346, 3
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc1::
+	bwscript 346, 10000
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc2::
+	bwscript 346, 3576
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc3::
+	finditem ITEM_RARE_CANDY, 1
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc4::
+	bwscript 346, 3578
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc5::
+	finditem ITEM_TM84, 1
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc6::
+	finditem ITEM_GREEN_SHARD, 1
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc7::
+	finditem ITEM_HEART_SCALE, 1
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc8::
+	finditem ITEM_FULL_HEAL, 1
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc9::
+	bwscript 346, 3579
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Npc10::
+	bwscript 346, 3577
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign3::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign4::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign5::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign6::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign7::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign8::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign9::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign10::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign11::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign12::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign13::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign14::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign15::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign16::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign17::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign18::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign19::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign20::
+	bwscript 346, 0
+	end
+
+Unova2_MoorOfIcirrus_Z346_EventScript_Sign21::
+	bwscript 346, 0
+	end
+

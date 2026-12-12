@@ -2,3 +2,31 @@
 Unova2_VillageBridge_Z257_MapScripts::
 	.byte 0
 
+Unova2_VillageBridge_Z257_EventScript_Npc0::
+	bwscript 257, 1
+	end
+
+Unova2_VillageBridge_Z257_EventScript_Npc1::
+	bwscript 257, 2
+	end
+
+Unova2_VillageBridge_Z257_EventScript_Npc2::
+	bwscript 257, 6
+	end
+
+Unova2_VillageBridge_Z257_EventScript_Npc3::
+	bwscript 257, 4
+	end
+
+Unova2_VillageBridge_Z257_EventScript_Npc4::
+	bwscript 257, 5
+	end
+
+Unova2_VillageBridge_Z257_EventScript_Npc5::
+	bwscript 257, 3
+	end
+
+Unova2_VillageBridge_Z257_EventScript_Npc6::
+	bwscript 257, 7
+	end
+

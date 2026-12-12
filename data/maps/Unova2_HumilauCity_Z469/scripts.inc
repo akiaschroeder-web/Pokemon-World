@@ -2,3 +2,15 @@
 Unova2_HumilauCity_Z469_MapScripts::
 	.byte 0
 
+Unova2_HumilauCity_Z469_EventScript_Npc0::
+	bwscript 469, 1
+	end
+
+Unova2_HumilauCity_Z469_EventScript_Npc1::
+	bwscript 469, 2
+	end
+
+Unova2_HumilauCity_Z469_EventScript_Npc2::
+	bwscript 469, 3
+	end
+

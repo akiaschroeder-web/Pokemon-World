@@ -2,3 +2,79 @@
 Unova2_DriftveilDrawbridge_Z253_MapScripts::
 	.byte 0
 
+Unova2_DriftveilDrawbridge_Z253_EventScript_Npc0::
+	bwscript 253, 1
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Npc1::
+	bwscript 253, 2
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Npc2::
+	bwscript 253, 3
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Npc3::
+	bwscript 253, 4
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign0::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign1::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign2::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign3::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign4::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign5::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign6::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign7::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign8::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign9::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign10::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign11::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign12::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign13::
+	bwscript 253, 0
+	end
+
+Unova2_DriftveilDrawbridge_Z253_EventScript_Sign14::
+	bwscript 253, 0
+	end
+

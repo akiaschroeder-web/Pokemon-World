@@ -2,3 +2,7 @@
 Unova2_FloccesyRanch_MapScripts::
 	.byte 0
 
+Unova2_FloccesyRanch_EventScript_Sign0::
+	bwscript 444, 1
+	end
+

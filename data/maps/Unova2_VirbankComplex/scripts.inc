@@ -2,3 +2,39 @@
 Unova2_VirbankComplex_MapScripts::
 	.byte 0
 
+Unova2_VirbankComplex_EventScript_Npc0::
+	finditem ITEM_SILK_SCARF, 1
+	end
+
+Unova2_VirbankComplex_EventScript_Npc1::
+	finditem ITEM_X_ACCURACY, 1
+	end
+
+Unova2_VirbankComplex_EventScript_Npc2::
+	bwscript 456, 2
+	end
+
+Unova2_VirbankComplex_EventScript_Sign0::
+	bwscript 456, 0
+	end
+
+Unova2_VirbankComplex_EventScript_Sign1::
+	bwscript 456, 0
+	end
+
+Unova2_VirbankComplex_EventScript_Sign2::
+	bwscript 456, 0
+	end
+
+Unova2_VirbankComplex_EventScript_Sign3::
+	bwscript 456, 0
+	end
+
+Unova2_VirbankComplex_EventScript_Sign4::
+	bwscript 456, 0
+	end
+
+Unova2_VirbankComplex_EventScript_Sign6::
+	bwscript 456, 1
+	end
+

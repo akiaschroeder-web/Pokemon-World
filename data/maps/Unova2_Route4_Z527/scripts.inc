@@ -2,3 +2,11 @@
 Unova2_Route4_Z527_MapScripts::
 	.byte 0
 
+Unova2_Route4_Z527_EventScript_Npc0::
+	bwscript 527, 1
+	end
+
+Unova2_Route4_Z527_EventScript_Npc1::
+	bwscript 527, 2
+	end
+

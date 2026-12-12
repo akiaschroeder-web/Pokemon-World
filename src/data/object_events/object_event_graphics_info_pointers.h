@@ -513,6 +513,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohChery
 #include "object_event_graphics_info_pointers_hns_extern.h" // Pokémon World: Heart & Soul's sprites (generated)
 #include "object_event_graphics_info_pointers_swsh_extern.h" // Pokémon World: Galar's sprites (generated)
 #include "object_event_graphics_info_pointers_unova_extern.h" // Pokémon World: Pokémon Black's Unova characters (generated)
+#include "object_event_graphics_info_pointers_unova2_extern.h" // Pokémon World: Pokémon Black 2's later Unova characters (generated)
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalPwHilbertNormal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalPwHildaNormal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorNpc;
@@ -1093,6 +1094,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
 #include "object_event_graphics_info_pointers_hns.h" // Pokémon World: Heart & Soul's sprites (generated)
 #include "object_event_graphics_info_pointers_swsh.h" // Pokémon World: Galar's sprites (generated)
 #include "object_event_graphics_info_pointers_unova.h" // Pokémon World: Pokémon Black's Unova characters (generated)
+#include "object_event_graphics_info_pointers_unova2.h" // Pokémon World: Pokémon Black 2's later Unova characters (generated)
     [OBJ_EVENT_GFX_PW_HILBERT_NPC] = &gObjectEventGraphicsInfo_RivalPwHilbertNormal,
     [OBJ_EVENT_GFX_PW_HILDA_NPC] = &gObjectEventGraphicsInfo_RivalPwHildaNormal,
     [OBJ_EVENT_GFX_PW_VICTOR_NPC] = &gObjectEventGraphicsInfo_PwVictorNpc,

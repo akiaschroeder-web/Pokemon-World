@@ -33,6 +33,43 @@ def commands():
     return _CMDS
 
 
+_B2 = None
+_TYPE_OF_SIZE = {1: 'byte', 2: 'ushort', 4: 'int'}
+
+
+def _b2_tables():
+    """Black 2: (its opcode -> Black's, its own commands' types, its area commands' types)."""
+    global _B2
+    if _B2 is None:
+        here = os.path.dirname(os.path.abspath(__file__))
+        opmap = {int(k, 16): int(v, 16) for k, v in json.load(open(os.path.join(here, 'b2_opmap.json'))).items()}
+        sz = json.load(open(os.path.join(here, 'b2_sizes.json')))
+        own = {int(k, 16): [_TYPE_OF_SIZE[n] for n in v] for k, v in sz['own'].items()}
+        # area commands (1000 on) differ per zone; the scanners don't know the zone: the longest variant
+        area = {int(k): [_TYPE_OF_SIZE[n] for n in max(v.values(), key=sum)] for k, v in sz['area'].items()}
+        _B2 = (opmap, own, area)
+    return _B2
+
+
+def decode(d, pc):
+    """(opcode, parameter types) of the instruction at pc, or None. Black 2's commands come back as
+    Black's opcode when they're Black's, else as 0x10000 + Black 2's (no scanner looks at those)."""
+    import game
+    op = struct.unpack_from('<H', d, pc)[0]
+    if game.is_b2():
+        opmap, own, area = _b2_tables()
+        if op in opmap:
+            op = opmap[op]
+        elif op in own:
+            return 0x10000 + op, own[op]
+        elif op in area:
+            return 0x10000 + op, area[op]
+        else:
+            return None
+    cmds = commands()
+    return (op, cmds[op]) if op in cmds else None
+
+
 def entries(d):
     out, pos = [], 0
     while pos + 2 <= len(d) and struct.unpack_from('<H', d, pos)[0] != 0xFD13:
@@ -44,18 +81,18 @@ def entries(d):
 def walk(d, start, limit=400):
     """The instructions along a script's main path from start: [(opcode, args)]. Follows unconditional
     jumps and local calls; stops at the end, a return or anything it can't read."""
-    cmds = commands()
     out, pc, seen, stack = [], start, set(), []
     while 0 <= pc < len(d) - 1 and len(out) < limit:
         if pc in seen:
             break
         seen.add(pc)
-        op = struct.unpack_from('<H', d, pc)[0]
-        if op not in cmds:
+        dec = decode(d, pc)
+        if dec is None:
             break
+        op, types = dec
         p = pc + 2
         args = []
-        for t in cmds[op]:
+        for t in types:
             n = SIZES[t]
             if p + n > len(d):
                 return out
@@ -106,24 +143,24 @@ def script_messages(rom, zone, scrid, female=False):
 
 def every_instruction(d, starts):
     """All instructions reachable from the start offsets, following every branch: [(opcode, args)]."""
-    cmds = commands()
     out, todo, seen = [], list(starts), set()
     while todo:
         pc = todo.pop()
         while 0 <= pc < len(d) - 1 and pc not in seen:
             seen.add(pc)
-            op = struct.unpack_from('<H', d, pc)[0]
-            if op not in cmds:
+            dec = decode(d, pc)
+            if dec is None:
                 break
+            op, types = dec
             p, args = pc + 2, []
-            for t in cmds[op]:
+            for t in types:
                 n = SIZES[t]
                 if p + n > len(d):
                     break
                 args.append(d[p] if n == 1 else struct.unpack_from('<H' if t != 'fx16' else '<h', d, p)[0] if n == 2
                             else struct.unpack_from('<i', d, p)[0])
                 p += n
-            if len(args) != len(cmds[op]):
+            if len(args) != len(types):
                 break
             out.append((op, args))
             if op in (0x02, 0x05, 0x1D):
@@ -172,7 +209,7 @@ def actor_new_objs(rom):
 
 # --- text -> our script strings ---
 
-ALLOWED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;/()&%+=~<>$#*@"
+ALLOWED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;/()&%+=~<>$#"
               "ÀÁÂÄÇÈÉÊËÌÍÎÏÑÒÓÔÖÙÚÛÜßàáâäçèéêëìíîïñòóôöùúûüŒœ‘’“”…♀♂×¡¿")
 
 
@@ -239,6 +276,8 @@ def to_script_string(codes, buffers=False, end_wait=False):
                 ch = '...'
             elif ch == '　':
                 ch = ' '
+            elif ch == '*':                     # no * in our font (Black 2's "*cough*")
+                ch = '-'
             if len(ch) == 1 and ch not in ALLOWED:
                 ch = '?'
             out += ch

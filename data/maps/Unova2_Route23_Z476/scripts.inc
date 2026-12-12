@@ -2,3 +2,15 @@
 Unova2_Route23_Z476_MapScripts::
 	.byte 0
 
+Unova2_Route23_Z476_EventScript_Npc0::
+	bwscript 476, 2
+	end
+
+Unova2_Route23_Z476_EventScript_Npc1::
+	bwscript 476, 1
+	end
+
+Unova2_Route23_Z476_EventScript_Npc2::
+	bwscript 476, 3
+	end
+

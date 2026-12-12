@@ -13,7 +13,34 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ110",
+      "x": 43,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Npc0",
+      "flag": "0x6531"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ104",
+      "x": 22,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Npc1",
+      "flag": "0x63F4"
+    }
+  ],
   "warp_events": [
     {
       "x": 21,
@@ -44,6 +71,84 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 47,
+      "elevation": 0,
+      "var": "0x4D48",
+      "var_value": "1",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 47,
+      "elevation": 0,
+      "var": "0x4D48",
+      "var_value": "1",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 47,
+      "elevation": 0,
+      "var": "0x4D48",
+      "var_value": "1",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 47,
+      "elevation": 0,
+      "var": "0x4D48",
+      "var_value": "1",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Trigger0"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 42,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Sign0"
+    },
+    {
+      "type": "sign",
+      "x": 42,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 41,
+      "y": 35,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_DragonspiralTower_Z206_EventScript_Sign4"
+    }
+  ]
 }

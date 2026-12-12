@@ -2,3 +2,67 @@
 Unova2_ChargestoneCave_Z197_MapScripts::
 	.byte 0
 
+Unova2_ChargestoneCave_Z197_EventScript_Npc0::
+	finditem ITEM_THUNDER_STONE, 1
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc1::
+	finditem ITEM_ESCAPE_ROPE, 1
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc2::
+	finditem ITEM_METAL_COAT, 1
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc3::
+	bwscript 197, 3540
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc4::
+	bwscript 197, 3545
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc5::
+	bwscript 197, 3538
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Npc6::
+	bwscript 197, 3547
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign1::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign2::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign3::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign4::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign5::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign6::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign7::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign8::
+	bwscript 197, 0
+	end
+
+Unova2_ChargestoneCave_Z197_EventScript_Sign9::
+	bwscript 197, 0
+	end
+

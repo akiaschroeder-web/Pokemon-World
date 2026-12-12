@@ -2,3 +2,27 @@
 Unova2_VirbankCity_Z450_MapScripts::
 	.byte 0
 
+Unova2_VirbankCity_Z450_EventScript_Npc0::
+	bwscript 450, 1
+	end
+
+Unova2_VirbankCity_Z450_EventScript_Npc1::
+	bwscript 450, 2
+	end
+
+Unova2_VirbankCity_Z450_EventScript_Npc2::
+	bwscript 450, 4
+	end
+
+Unova2_VirbankCity_Z450_EventScript_Npc3::
+	bwscript 450, 5
+	end
+
+Unova2_VirbankCity_Z450_EventScript_Npc4::
+	bwscript 450, 6
+	end
+
+Unova2_VirbankCity_Z450_EventScript_Npc5::
+	bwscript 450, 3
+	end
+

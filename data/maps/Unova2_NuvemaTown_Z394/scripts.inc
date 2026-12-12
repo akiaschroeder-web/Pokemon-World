@@ -2,3 +2,11 @@
 Unova2_NuvemaTown_Z394_MapScripts::
 	.byte 0
 
+Unova2_NuvemaTown_Z394_EventScript_Npc0::
+	bwscript 394, 2
+	end
+
+Unova2_NuvemaTown_Z394_EventScript_Npc1::
+	bwscript 394, 1
+	end
+

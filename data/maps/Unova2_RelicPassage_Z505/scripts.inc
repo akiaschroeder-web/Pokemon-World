@@ -2,3 +2,103 @@
 Unova2_RelicPassage_Z505_MapScripts::
 	.byte 0
 
+Unova2_RelicPassage_Z505_EventScript_Npc0::
+	finditem ITEM_PROTEIN, 1
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Npc1::
+	bwscript 505, 3566
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Npc2::
+	bwscript 505, 3564
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Npc3::
+	bwscript 505, 3562
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Npc4::
+	bwscript 505, 10000
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Npc5::
+	bwscript 505, 1
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign0::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign1::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign2::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign3::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign4::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign5::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign6::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign7::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign8::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign9::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign10::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign11::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign12::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign13::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign14::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign15::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign16::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign17::
+	bwscript 505, 0
+	end
+
+Unova2_RelicPassage_Z505_EventScript_Sign18::
+	bwscript 505, 0
+	end
+

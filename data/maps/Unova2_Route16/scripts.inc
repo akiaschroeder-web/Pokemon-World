@@ -2,3 +2,107 @@
 Unova2_Route16_MapScripts::
 	.byte 0
 
+Unova2_Route16_EventScript_Npc0::
+	bwscript 383, 10004
+	end
+
+Unova2_Route16_EventScript_Npc1::
+	bwscript 383, 10000
+	end
+
+Unova2_Route16_EventScript_Npc2::
+	bwscript 383, 3257
+	end
+
+Unova2_Route16_EventScript_Npc3::
+	bwscript 383, 5257
+	end
+
+Unova2_Route16_EventScript_Npc4::
+	bwscript 383, 3261
+	end
+
+Unova2_Route16_EventScript_Npc5::
+	bwscript 383, 3260
+	end
+
+Unova2_Route16_EventScript_Npc6::
+	bwscript 383, 3259
+	end
+
+Unova2_Route16_EventScript_Npc7::
+	bwscript 383, 3258
+	end
+
+Unova2_Route16_EventScript_Npc8::
+	bwscript 383, 3262
+	end
+
+Unova2_Route16_EventScript_Npc9::
+	finditem ITEM_TM66, 1
+	end
+
+Unova2_Route16_EventScript_Npc10::
+	finditem ITEM_HEAL_BALL, 1
+	end
+
+Unova2_Route16_EventScript_Sign0::
+	bwscript 383, 1
+	end
+
+Unova2_Route16_EventScript_Sign1::
+	bwscript 383, 2
+	end
+
+Unova2_Route16_EventScript_Sign3::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign4::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign5::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign6::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign7::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign8::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign9::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign10::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign11::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign12::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign13::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Sign14::
+	bwscript 383, 0
+	end
+
+Unova2_Route16_EventScript_Trigger0::
+	bwscript 383, 10860
+	end
+

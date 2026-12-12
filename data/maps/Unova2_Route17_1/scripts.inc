@@ -2,3 +2,39 @@
 Unova2_Route17_1_MapScripts::
 	.byte 0
 
+Unova2_Route17_1_EventScript_Npc0::
+	bwscript 423, 3414
+	end
+
+Unova2_Route17_1_EventScript_Npc2::
+	bwscript 423, 3417
+	end
+
+Unova2_Route17_1_EventScript_Npc3::
+	bwscript 423, 3415
+	end
+
+Unova2_Route17_1_EventScript_Npc4::
+	bwscript 423, 3416
+	end
+
+Unova2_Route17_1_EventScript_Npc5::
+	bwscript 423, 3418
+	end
+
+Unova2_Route17_1_EventScript_Npc7::
+	finditem ITEM_DIVE_BALL, 1
+	end
+
+Unova2_Route17_1_EventScript_Sign11::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_1_EventScript_Sign13::
+	bwscript 423, 0
+	end
+
+Unova2_Route17_1_EventScript_Sign14::
+	bwscript 423, 0
+	end
+

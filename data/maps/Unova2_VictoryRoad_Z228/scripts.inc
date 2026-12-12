@@ -2,3 +2,7 @@
 Unova2_VictoryRoad_Z228_MapScripts::
 	.byte 0
 
+Unova2_VictoryRoad_Z228_EventScript_Trigger0::
+	bwscript 228, 1
+	end
+

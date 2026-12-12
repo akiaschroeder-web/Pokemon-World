@@ -2,3 +2,107 @@
 Unova2_RelicPassage_Z503_MapScripts::
 	.byte 0
 
+Unova2_RelicPassage_Z503_EventScript_Npc0::
+	finditem ITEM_HARD_STONE, 1
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc1::
+	finditem ITEM_MAX_REPEL, 1
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc2::
+	bwscript 503, 3567
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc3::
+	bwscript 503, 3563
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc4::
+	bwscript 503, 3568
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc5::
+	bwscript 503, 10000
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Npc6::
+	finditem ITEM_ESCAPE_ROPE, 1
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign1::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign2::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign3::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign4::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign5::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign6::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign7::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign8::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign9::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign10::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign11::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign12::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign13::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign14::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign15::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign16::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign17::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign18::
+	bwscript 503, 0
+	end
+
+Unova2_RelicPassage_Z503_EventScript_Sign19::
+	bwscript 503, 0
+	end
+

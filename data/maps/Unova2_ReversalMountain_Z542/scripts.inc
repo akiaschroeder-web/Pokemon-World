@@ -2,3 +2,11 @@
 Unova2_ReversalMountain_Z542_MapScripts::
 	.byte 0
 
+Unova2_ReversalMountain_Z542_EventScript_Npc0::
+	bwscript 542, 2
+	end
+
+Unova2_ReversalMountain_Z542_EventScript_Trigger0::
+	bwscript 542, 1
+	end
+

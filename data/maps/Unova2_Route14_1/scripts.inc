@@ -2,3 +2,47 @@
 Unova2_Route14_1_MapScripts::
 	.byte 0
 
+Unova2_Route14_1_EventScript_Npc0::
+	bwscript 374, 3282
+	end
+
+Unova2_Route14_1_EventScript_Npc3::
+	bwscript 374, 3277
+	end
+
+Unova2_Route14_1_EventScript_Npc4::
+	bwscript 374, 3278
+	end
+
+Unova2_Route14_1_EventScript_Npc8::
+	finditem ITEM_BIG_PEARL, 1
+	end
+
+Unova2_Route14_1_EventScript_Npc9::
+	finditem ITEM_HEART_SCALE, 1
+	end
+
+Unova2_Route14_1_EventScript_Sign0::
+	bwscript 374, 1
+	end
+
+Unova2_Route14_1_EventScript_Sign6::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_1_EventScript_Sign7::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_1_EventScript_Sign10::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_1_EventScript_Sign13::
+	bwscript 374, 0
+	end
+
+Unova2_Route14_1_EventScript_Sign18::
+	bwscript 374, 0
+	end
+

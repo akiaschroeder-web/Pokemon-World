@@ -2,3 +2,19 @@
 Unova2_BlackTower_Z479_MapScripts::
 	.byte 0
 
+Unova2_BlackTower_Z479_EventScript_Npc0::
+	bwscript 479, 10740
+	end
+
+Unova2_BlackTower_Z479_EventScript_Npc1::
+	bwscript 479, 1
+	end
+
+Unova2_BlackTower_Z479_EventScript_Npc2::
+	bwscript 479, 2
+	end
+
+Unova2_BlackTower_Z479_EventScript_Npc3::
+	bwscript 479, 3
+	end
+

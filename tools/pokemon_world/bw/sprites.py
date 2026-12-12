@@ -24,7 +24,23 @@ PIC_DIR = 'graphics/object_events/pics/unova'
 PAL_TAG_START = 0x2200     # OBJ_EVENT_PAL_TAG_UNOVA_*: after Heart & Soul's 0x1Fxx tags and Galar's 0x21xx
 
 
-def registry_index(obj):
+_B2_IDS = []
+
+
+def _flip7(layout):
+    """Black's 7-frame walkers ("...flip"); Black 2 calls the same layout t4x4x7."""
+    return (layout.endswith('flip') and not layout.endswith('nflip')) or layout == 't4x4x7'
+
+
+def registry_index(obj, rom=None):
+    import game
+    if game.is_b2():   # Black 2's registry: entries sorted by their object code (+0)
+        if not _B2_IDS:
+            reg = rom.narc('a/0/4/8')[0]
+            _B2_IDS.extend(struct.unpack_from('<H', reg, 4 + 0x1C * i)[0] for i in range(struct.unpack_from('<I', reg, 0)[0]))
+        import bisect
+        i = bisect.bisect_left(_B2_IDS, obj)
+        return i if i < len(_B2_IDS) and _B2_IDS[i] == obj else 0xFFFF
     if obj < 223:
         return obj
     if 4096 <= obj < 4662:
@@ -44,7 +60,7 @@ BLANK = 'OBJ_EVENT_GFX_UNOVA_NONE'
 def is_blank(rom, obj):
     """A registry entry with no look (byte +2, its kind, 0; the rest zero): Black draws nothing."""
     reg = rom.narc('a/0/4/8')[0]
-    i = registry_index(obj)
+    i = registry_index(obj, rom)
     if i >= struct.unpack_from('<I', reg, 0)[0]:
         return False
     return reg[4 + 0x1C * i + 2] == 0
@@ -53,7 +69,7 @@ def is_blank(rom, obj):
 def model_res(rom, obj):
     """The registry entry's resource when it is a 3D model (a/0/4/9 files 0-5), else None."""
     reg = rom.narc('a/0/4/8')[0]
-    i = registry_index(obj)
+    i = registry_index(obj, rom)
     if i >= struct.unpack_from('<I', reg, 0)[0] or reg[4 + 0x1C * i + 2] == 0:
         return None
     res = struct.unpack_from('<H', reg, 4 + 0x1C * i + 0x10)[0]
@@ -63,7 +79,7 @@ def model_res(rom, obj):
 def frames_of(rom, obj):
     """(frames [RGBA bytes 32x32], palette [16 RGB555], size, layout) for objCode, or None."""
     reg = rom.narc('a/0/4/8')[0]
-    i = registry_index(obj)
+    i = registry_index(obj, rom)
     if i >= struct.unpack_from('<I', reg, 0)[0]:
         return None
     e = reg[4 + 0x1C * i:4 + 0x1C * (i + 1)]
@@ -108,7 +124,7 @@ def mirror(frame, w, h):
 def emerald_frames(frames, w, h, layout):
     """The 9 Emerald frames (or 1 for a still object)."""
     n = len(frames)
-    if layout.endswith('flip') and not layout.endswith('nflip') and n >= 7:
+    if _flip7(layout) and n >= 7:
         f = frames
         return [f[2], f[0], f[4], f[3], mirror(f[3], w, h), f[1], mirror(f[1], w, h), f[5], f[6]]
     if n >= 12:
@@ -140,8 +156,11 @@ def _mem(rom, addr, n):
 
 def special_anims(rom, obj):
     """The three animations codes 10 / 11 / 12 play for obj: [[(code, arg)...] x3], or None."""
+    import game
+    if game.is_b2():   # Black 2's animation sets (its overlay's table): not read yet
+        return None
     reg = rom.narc('a/0/4/8')[0]
-    i = registry_index(obj)
+    i = registry_index(obj, rom)
     if i >= struct.unpack_from('<I', reg, 0)[0]:
         return None
     e = reg[4 + 0x1C * i:4 + 0x1C * (i + 1)]
@@ -169,7 +188,7 @@ def special_anims(rom, obj):
 
 def frame_map(layout, n, own=False):
     """Black texture frame -> (our sheet frame, h-flip), and the first Black frame that is an extra."""
-    if layout.endswith('flip') and not layout.endswith('nflip') and n >= 7:
+    if _flip7(layout) and n >= 7:
         return {2: (0, 0), 0: (1, 0), 4: (2, 0), 3: (3, 0), 1: (5, 0), 5: (7, 0), 6: (8, 0)}, 7, 9
     if n >= 12 and own:      # proc 18 draws its own frames, not a walking set: 9-11 are its frames too
         return {3: (0, 0), 0: (1, 0), 6: (2, 0), 4: (3, 0), 5: (4, 0), 1: (5, 0), 2: (6, 0), 7: (7, 0), 8: (8, 0)}, 9, 9
@@ -227,8 +246,33 @@ def png_indexed(path, w, h, frames, pal):
                 + chunk(b'PLTE', plte) + chunk(b'IDAT', zlib.compress(b''.join(rows), 9)) + chunk(b'IEND', b''))
 
 
+def _include_next_to(d, fn):
+    """Black 2's new header: included right after Black's in the file that includes Black's."""
+    b1 = fn.replace('_unova2', '_unova')
+    for host in os.listdir(d) + ['../../event_object_movement.c']:
+        path = os.path.normpath(os.path.join(d, host))
+        if not os.path.isfile(path) or 'unova' in os.path.basename(path):
+            continue
+        t = open(path, encoding='utf-8').read()
+        m = re.search(r'^#include "(?:data/object_events/)?%s"[^\n]*\n' % re.escape(b1), t, re.M)
+        if m and fn not in t:
+            line = m.group(0)
+            new = line.replace(b1, fn).replace('Pokémon Black\'s Unova', 'Pokémon Black 2\'s later Unova')
+            open(path, 'w', encoding='utf-8').write(t.replace(line, line + new, 1))
+
+
 def write(rom, objs):
-    """Converts the given objCodes; returns {objCode: OBJ_EVENT_GFX_ constant}."""
+    """Converts the given objCodes; returns {objCode: OBJ_EVENT_GFX_ constant}. Black 2's are a set
+    of their own (OBJ_EVENT_GFX_UNOVA2_*, graphics/object_events/pics/unova2, *_unova2.h, palette
+    tags from 0x2400), next to Black's."""
+    import game
+    b2 = game.is_b2()
+    U = 'UNOVA2' if b2 else 'UNOVA'              # constants
+    C = 'Unova2' if b2 else 'Unova'              # symbols
+    sfx = '_unova2' if b2 else '_unova'          # header files
+    PIC_DIR = 'graphics/object_events/pics/unova2' if b2 else globals()['PIC_DIR']
+    PAL_TAG_START = 0x2400 if b2 else globals()['PAL_TAG_START']
+    BLANK = 'OBJ_EVENT_GFX_UNOVA2_NONE' if b2 else globals()['BLANK']
     os.makedirs(PIC_DIR, exist_ok=True)
     done = {}
     gfx, pics, infos, pals, ptrs, externs, consts, tags, poses = [], [], [], [], [], [], [], [], []
@@ -252,9 +296,9 @@ def write(rom, objs):
         frames, pal, (w, h), layout = r
         em = list(frames) if model else emerald_frames(frames, w, h, layout)
         name = 'obj%d%s' % (obj, suffix.lower())
-        camel = 'UnovaObj%d%s' % (obj, suffix.title().replace('_', ''))
-        const = 'OBJ_EVENT_GFX_UNOVA_OBJ%d%s' % (obj, suffix)
-        tag = 'OBJ_EVENT_PAL_TAG_UNOVA_OBJ%d%s' % (obj, suffix)
+        camel = '%sObj%d%s' % (C, obj, suffix.title().replace('_', ''))
+        const = 'OBJ_EVENT_GFX_%s_OBJ%d%s' % (U, obj, suffix)
+        tag = 'OBJ_EVENT_PAL_TAG_%s_OBJ%d%s' % (U, obj, suffix)
         inanimate = len(em) == 1
         anims, proc = (None, None) if model else (special_anims(rom, obj) or (None, None))
         anim_table = 'sAnimTable_Inanimate' if inanimate else 'sAnimTable_Standard'
@@ -305,7 +349,7 @@ def write(rom, objs):
     # objects Black draws nothing for (blank registry entries: the cutscene anchors with codes 0 and 185):
     # one blank 16x16 look, no shadow, no tracks
     if any(is_blank(rom, o) and o not in VAR_LOOKS for o in objs):
-        camel, tag = 'UnovaNone', 'OBJ_EVENT_PAL_TAG_UNOVA_NONE'
+        camel, tag = C + 'None', 'OBJ_EVENT_PAL_TAG_%s_NONE' % U
         png_indexed('%s/none.png' % PIC_DIR, 16, 16, [bytes(256)], [0] * 16)
         gfx.append('const u32 gObjectEventPic_%s[] = INCGFX_U32("%s/none.png", ".4bpp", "-mwidth 2 -mheight 2");\n' % (camel, PIC_DIR))
         gfx.append('const u16 gObjectEventPal_%s[] = INCGFX_U16("%s/none.png", ".gbapal");\n' % (camel, PIC_DIR))
@@ -345,26 +389,38 @@ def write(rom, objs):
     head = '// Generated by tools/pokemon_world/import_bw.py (bw/sprites.py) - edit that script, not this file.\n' \
            '// Pokémon Black\'s overworld characters (graphics/object_events/pics/unova).\n'
     d = 'src/data/object_events/'
-    for fn, body, note in (('object_event_graphics_unova.h', gfx, 'object_event_graphics.h'),
-                           ('object_event_pic_tables_unova.h', pics, 'object_event_pic_tables.h'),
-                           ('object_event_graphics_info_unova.h', infos, 'object_event_graphics_info.h'),
-                           ('object_event_palettes_unova.h', pals, 'sObjectEventSpritePalettes'),
-                           ('object_event_graphics_info_pointers_unova.h', ptrs, 'gObjectEventGraphicsInfoPointers'),
-                           ('object_event_graphics_info_pointers_unova_extern.h', externs, 'event_objects.h users')):
+    for fn, body, note in (('object_event_graphics%s.h', gfx, 'object_event_graphics.h'),
+                           ('object_event_pic_tables%s.h', pics, 'object_event_pic_tables.h'),
+                           ('object_event_graphics_info%s.h', infos, 'object_event_graphics_info.h'),
+                           ('object_event_palettes%s.h', pals, 'sObjectEventSpritePalettes'),
+                           ('object_event_graphics_info_pointers%s.h', ptrs, 'gObjectEventGraphicsInfoPointers'),
+                           ('object_event_graphics_info_pointers%s_extern.h', externs, 'event_objects.h users')):
+        fn = fn % sfx
+        if b2 and not os.path.exists(d + fn):
+            _include_next_to(d, fn)
         with open(d + fn, 'w') as f:
             f.write(head + '// Included from %s.\n' % note + ''.join(body))
     # constants: the UNOVA block after Heart & Soul's
     p = 'include/constants/event_objects.h'
     s = open(p).read()
-    s = re.sub(r'    // BEGIN UNOVA_OBJ_EVENT_GFX.*?    // END UNOVA_OBJ_EVENT_GFX\n', '', s, flags=re.S)
-    s = s.replace('    // END HNS_OBJ_EVENT_GFX\n', '    // END HNS_OBJ_EVENT_GFX\n'
-                  '    // BEGIN UNOVA_OBJ_EVENT_GFX: Pokémon World, Pokémon Black\'s overworld characters (tools/pokemon_world/bw/sprites.py)\n'
-                  + ''.join(consts) + '    // END UNOVA_OBJ_EVENT_GFX\n', 1)
-    s = re.sub(r'// BEGIN UNOVA_PAL_TAGS\n.*?// END UNOVA_PAL_TAGS\n', '', s, flags=re.S)
-    s = s.replace('#define OBJ_EVENT_PAL_TAG_HNS_BUGSY', '// BEGIN UNOVA_PAL_TAGS\n' + ''.join(tags)
-                  + '// END UNOVA_PAL_TAGS\n#define OBJ_EVENT_PAL_TAG_HNS_BUGSY', 1)
+    if b2:   # Black 2's block right after Black's
+        s = re.sub(r'    // BEGIN UNOVA2_OBJ_EVENT_GFX.*?    // END UNOVA2_OBJ_EVENT_GFX\n', '', s, flags=re.S)
+        s = s.replace('    // END UNOVA_OBJ_EVENT_GFX\n', '    // END UNOVA_OBJ_EVENT_GFX\n'
+                      '    // BEGIN UNOVA2_OBJ_EVENT_GFX: Pokémon World, Pokémon Black 2\'s overworld characters (tools/pokemon_world/bw/sprites.py)\n'
+                      + ''.join(consts) + '    // END UNOVA2_OBJ_EVENT_GFX\n', 1)
+        s = re.sub(r'// BEGIN UNOVA2_PAL_TAGS\n.*?// END UNOVA2_PAL_TAGS\n', '', s, flags=re.S)
+        s = s.replace('// END UNOVA_PAL_TAGS\n', '// END UNOVA_PAL_TAGS\n// BEGIN UNOVA2_PAL_TAGS\n' + ''.join(tags)
+                      + '// END UNOVA2_PAL_TAGS\n', 1)
+    else:
+        s = re.sub(r'    // BEGIN UNOVA_OBJ_EVENT_GFX.*?    // END UNOVA_OBJ_EVENT_GFX\n', '', s, flags=re.S)
+        s = s.replace('    // END HNS_OBJ_EVENT_GFX\n', '    // END HNS_OBJ_EVENT_GFX\n'
+                      '    // BEGIN UNOVA_OBJ_EVENT_GFX: Pokémon World, Pokémon Black\'s overworld characters (tools/pokemon_world/bw/sprites.py)\n'
+                      + ''.join(consts) + '    // END UNOVA_OBJ_EVENT_GFX\n', 1)
+        s = re.sub(r'// BEGIN UNOVA_PAL_TAGS\n.*?// END UNOVA_PAL_TAGS\n', '', s, flags=re.S)
+        s = s.replace('#define OBJ_EVENT_PAL_TAG_HNS_BUGSY', '// BEGIN UNOVA_PAL_TAGS\n' + ''.join(tags)
+                      + '// END UNOVA_PAL_TAGS\n#define OBJ_EVENT_PAL_TAG_HNS_BUGSY', 1)
     open(p, 'w').write(s)
-    with open('src/data/bw_obj_poses.h', 'w') as f:    # src/bw_script.c: whose anim table has the poses
+    with game.open_out('src/data/bw_obj_poses.h', 'w') as f:    # src/bw_script.c: whose anim table has the poses
         f.write(head + '// Black objects whose sheets carry the special animations 10/11/12 (anims %d-%d).\n'
                 'static const u16 sBwPoseObjs[] = {%s};\n' % (POSE_ANIM, POSE_ANIM + 2, ', '.join(str(o) for o in poses)))
     return done

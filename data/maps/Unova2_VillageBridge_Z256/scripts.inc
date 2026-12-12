@@ -2,3 +2,15 @@
 Unova2_VillageBridge_Z256_MapScripts::
 	.byte 0
 
+Unova2_VillageBridge_Z256_EventScript_Npc0::
+	bwscript 256, 1
+	end
+
+Unova2_VillageBridge_Z256_EventScript_Npc1::
+	bwscript 256, 2
+	end
+
+Unova2_VillageBridge_Z256_EventScript_Npc2::
+	bwscript 256, 3
+	end
+

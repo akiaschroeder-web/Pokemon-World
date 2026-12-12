@@ -2,3 +2,7 @@
 Unova2_Route12_Z310_MapScripts::
 	.byte 0
 
+Unova2_Route12_Z310_EventScript_Npc0::
+	bwscript 310, 2000
+	end
+

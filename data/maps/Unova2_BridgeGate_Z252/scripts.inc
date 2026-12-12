@@ -2,3 +2,31 @@
 Unova2_BridgeGate_Z252_MapScripts::
 	.byte 0
 
+Unova2_BridgeGate_Z252_EventScript_Npc0::
+	bwscript 252, 2
+	end
+
+Unova2_BridgeGate_Z252_EventScript_Npc1::
+	bwscript 252, 4
+	end
+
+Unova2_BridgeGate_Z252_EventScript_Npc2::
+	bwscript 252, 3
+	end
+
+Unova2_BridgeGate_Z252_EventScript_Npc3::
+	bwscript 252, 6
+	end
+
+Unova2_BridgeGate_Z252_EventScript_Npc4::
+	bwscript 252, 7
+	end
+
+Unova2_BridgeGate_Z252_EventScript_Sign0::
+	bwscript 252, 1
+	end
+
+Unova2_BridgeGate_Z252_EventScript_Trigger0::
+	bwscript 252, 5
+	end
+

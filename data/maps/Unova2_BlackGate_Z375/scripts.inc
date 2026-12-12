@@ -2,3 +2,43 @@
 Unova2_BlackGate_Z375_MapScripts::
 	.byte 0
 
+Unova2_BlackGate_Z375_EventScript_Npc0::
+	bwscript 375, 2
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc1::
+	bwscript 375, 4
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc2::
+	bwscript 375, 3
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc3::
+	bwscript 375, 4
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc4::
+	bwscript 375, 4
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc5::
+	bwscript 375, 4
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc6::
+	bwscript 375, 4
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc7::
+	bwscript 375, 4
+	end
+
+Unova2_BlackGate_Z375_EventScript_Npc8::
+	bwscript 375, 4
+	end
+
+Unova2_BlackGate_Z375_EventScript_Sign0::
+	bwscript 375, 1
+	end
+

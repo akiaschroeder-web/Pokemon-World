@@ -2,3 +2,19 @@
 Unova2_NacreneCity_Z24_MapScripts::
 	.byte 0
 
+Unova2_NacreneCity_Z24_EventScript_Npc0::
+	bwscript 24, 2286
+	end
+
+Unova2_NacreneCity_Z24_EventScript_Npc1::
+	bwscript 24, 1
+	end
+
+Unova2_NacreneCity_Z24_EventScript_Npc2::
+	bwscript 24, 3
+	end
+
+Unova2_NacreneCity_Z24_EventScript_Npc3::
+	bwscript 24, 2
+	end
+

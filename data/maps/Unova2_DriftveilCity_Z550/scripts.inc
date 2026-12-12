@@ -2,3 +2,15 @@
 Unova2_DriftveilCity_Z550_MapScripts::
 	.byte 0
 
+Unova2_DriftveilCity_Z550_EventScript_Npc0::
+	bwscript 550, 1
+	end
+
+Unova2_DriftveilCity_Z550_EventScript_Sign0::
+	bwscript 550, 10426
+	end
+
+Unova2_DriftveilCity_Z550_EventScript_Sign1::
+	bwscript 550, 10422
+	end
+

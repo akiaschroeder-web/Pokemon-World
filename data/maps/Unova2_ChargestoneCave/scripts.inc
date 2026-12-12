@@ -2,3 +2,7 @@
 Unova2_ChargestoneCave_MapScripts::
 	.byte 0
 
+Unova2_ChargestoneCave_EventScript_Sign0::
+	bwscript 194, 1
+	end
+

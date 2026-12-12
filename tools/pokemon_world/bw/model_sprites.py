@@ -162,7 +162,7 @@ def offset(rom, obj):
     """(x, z) of the model from its tile's centre: registry entry bytes 0x0D and 0x0F (s8)."""
     import sprites
     reg = rom.narc('a/0/4/8')[0]
-    e = 4 + 0x1C * sprites.registry_index(obj)
+    e = 4 + 0x1C * sprites.registry_index(obj, rom)
     return struct.unpack_from('<b', reg, e + 0x0D)[0], struct.unpack_from('<b', reg, e + 0x0F)[0]
 
 

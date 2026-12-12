@@ -13,7 +13,21 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ103",
+      "x": 42,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_NSCastle_Z277_EventScript_Npc0",
+      "flag": "0x63AD"
+    }
+  ],
   "warp_events": [
     {
       "x": 41,
@@ -58,6 +72,34 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 17,
+      "elevation": 0,
+      "var": "0x4D1D",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z277_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 18,
+      "elevation": 0,
+      "var": "0x4D1D",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z277_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 19,
+      "elevation": 0,
+      "var": "0x4D1D",
+      "var_value": "1",
+      "script": "Unova2_NSCastle_Z277_EventScript_Trigger0"
+    }
+  ],
   "bg_events": []
 }

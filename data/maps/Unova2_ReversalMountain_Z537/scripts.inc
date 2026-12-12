@@ -2,3 +2,7 @@
 Unova2_ReversalMountain_Z537_MapScripts::
 	.byte 0
 
+Unova2_ReversalMountain_Z537_EventScript_Npc0::
+	finditem ITEM_MAX_REPEL, 1
+	end
+

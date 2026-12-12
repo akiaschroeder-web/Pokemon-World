@@ -2,3 +2,87 @@
 Unova2_SeasideCave_Z516_MapScripts::
 	.byte 0
 
+Unova2_SeasideCave_Z516_EventScript_Npc0::
+	finditem ITEM_MAX_REPEL, 1
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc1::
+	finditem ITEM_RARE_CANDY, 1
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc2::
+	bwscript 516, 3472
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc3::
+	bwscript 516, 3471
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc4::
+	bwscript 516, 10000
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc5::
+	bwscript 516, 10000
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc6::
+	bwscript 516, 10000
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc7::
+	bwscript 516, 10000
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc8::
+	bwscript 516, 10000
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc9::
+	bwscript 516, 10000
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Npc10::
+	bwscript 516, 10000
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign0::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign1::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign2::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign3::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign4::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign5::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign6::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign7::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign8::
+	bwscript 516, 0
+	end
+
+Unova2_SeasideCave_Z516_EventScript_Sign9::
+	bwscript 516, 0
+	end
+

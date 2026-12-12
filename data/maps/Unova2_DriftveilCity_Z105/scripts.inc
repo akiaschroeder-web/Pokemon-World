@@ -2,3 +2,43 @@
 Unova2_DriftveilCity_Z105_MapScripts::
 	.byte 0
 
+Unova2_DriftveilCity_Z105_EventScript_Npc0::
+	bwscript 105, 1
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc1::
+	bwscript 105, 2
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc2::
+	finditem ITEM_TM63, 1
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc3::
+	bwscript 105, 3
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc4::
+	bwscript 105, 4
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc5::
+	bwscript 105, 5
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc6::
+	bwscript 105, 6
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc7::
+	bwscript 105, 7
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc8::
+	bwscript 105, 8
+	end
+
+Unova2_DriftveilCity_Z105_EventScript_Npc9::
+	bwscript 105, 9
+	end
+

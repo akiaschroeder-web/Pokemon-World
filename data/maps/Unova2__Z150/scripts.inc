@@ -2,3 +2,7 @@
 Unova2__Z150_MapScripts::
 	.byte 0
 
+Unova2__Z150_EventScript_Npc0::
+	bwscript 150, 1
+	end
+

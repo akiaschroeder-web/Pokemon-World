@@ -2,3 +2,71 @@
 Unova2_CasteliaCity_Z43_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z43_EventScript_Npc0::
+	bwscript 43, 9
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Npc1::
+	bwscript 43, 7
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Npc2::
+	bwscript 43, 8
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign0::
+	bwscript 43, 1
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign1::
+	bwscript 43, 1
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign2::
+	bwscript 43, 2
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign3::
+	bwscript 43, 3
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign4::
+	bwscript 43, 3
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign5::
+	bwscript 43, 4
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign6::
+	bwscript 43, 5
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign7::
+	bwscript 43, 5
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign8::
+	bwscript 43, 6
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign9::
+	bwscript 43, 6
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign10::
+	bwscript 43, 6
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign11::
+	bwscript 43, 10
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign12::
+	bwscript 43, 11
+	end
+
+Unova2_CasteliaCity_Z43_EventScript_Sign13::
+	bwscript 43, 12
+	end
+

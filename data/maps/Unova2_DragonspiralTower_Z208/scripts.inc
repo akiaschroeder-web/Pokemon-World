@@ -2,3 +2,71 @@
 Unova2_DragonspiralTower_Z208_MapScripts::
 	.byte 0
 
+Unova2_DragonspiralTower_Z208_EventScript_Npc0::
+	bwscript 208, 10000
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Npc1::
+	finditem ITEM_ELIXIR, 1
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Npc2::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign1::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign2::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign3::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign4::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign5::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign6::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign7::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign8::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign9::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign10::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign11::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign12::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign13::
+	bwscript 208, 0
+	end
+
+Unova2_DragonspiralTower_Z208_EventScript_Sign14::
+	bwscript 208, 0
+	end
+

@@ -2,3 +2,31 @@
 Unova2_Route13_4_MapScripts::
 	.byte 0
 
+Unova2_Route13_4_EventScript_Npc11::
+	bwscript 370, 3288
+	end
+
+Unova2_Route13_4_EventScript_Npc22::
+	finditem ITEM_ULTRA_BALL, 1
+	end
+
+Unova2_Route13_4_EventScript_Npc25::
+	bwscript 370, 3730
+	end
+
+Unova2_Route13_4_EventScript_Sign6::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_4_EventScript_Sign8::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_4_EventScript_Sign10::
+	bwscript 370, 0
+	end
+
+Unova2_Route13_4_EventScript_Trigger0::
+	bwscript 370, 10860
+	end
+

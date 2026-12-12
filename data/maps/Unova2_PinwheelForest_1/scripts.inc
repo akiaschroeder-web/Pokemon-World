@@ -2,3 +2,103 @@
 Unova2_PinwheelForest_1_MapScripts::
 	.byte 0
 
+Unova2_PinwheelForest_1_EventScript_Npc1::
+	finditem ITEM_PROTEIN, 1
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc2::
+	finditem ITEM_HP_UP, 1
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc3::
+	finditem ITEM_NUGGET, 1
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc4::
+	finditem ITEM_FULL_HEAL, 1
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc7::
+	bwscript 154, 3635
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc8::
+	bwscript 154, 3636
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc9::
+	bwscript 154, 3633
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc10::
+	bwscript 154, 3634
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc11::
+	bwscript 154, 3
+	end
+
+Unova2_PinwheelForest_1_EventScript_Npc12::
+	bwscript 154, 4
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign9::
+	bwscript 154, 2
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign10::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign11::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign12::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign13::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign14::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign15::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign16::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign17::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign18::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign22::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign23::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign24::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign25::
+	bwscript 154, 0
+	end
+
+Unova2_PinwheelForest_1_EventScript_Sign26::
+	bwscript 154, 0
+	end
+

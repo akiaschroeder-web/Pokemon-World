@@ -2,3 +2,43 @@
 Unova2_ReversalMountain_Z532_MapScripts::
 	.byte 0
 
+Unova2_ReversalMountain_Z532_EventScript_Npc0::
+	bwscript 532, 3515
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Npc1::
+	finditem ITEM_TOXIC_ORB, 1
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign1::
+	bwscript 532, 0
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign2::
+	bwscript 532, 0
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign3::
+	bwscript 532, 0
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign4::
+	bwscript 532, 0
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign5::
+	bwscript 532, 0
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign6::
+	bwscript 532, 0
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign7::
+	bwscript 532, 0
+	end
+
+Unova2_ReversalMountain_Z532_EventScript_Sign8::
+	bwscript 532, 0
+	end
+

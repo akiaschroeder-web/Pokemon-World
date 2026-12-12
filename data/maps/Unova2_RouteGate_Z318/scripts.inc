@@ -2,3 +2,19 @@
 Unova2_RouteGate_Z318_MapScripts::
 	.byte 0
 
+Unova2_RouteGate_Z318_EventScript_Npc0::
+	bwscript 318, 2
+	end
+
+Unova2_RouteGate_Z318_EventScript_Npc1::
+	bwscript 318, 3
+	end
+
+Unova2_RouteGate_Z318_EventScript_Npc2::
+	bwscript 318, 4
+	end
+
+Unova2_RouteGate_Z318_EventScript_Sign0::
+	bwscript 318, 1
+	end
+

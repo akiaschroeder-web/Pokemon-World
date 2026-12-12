@@ -2,3 +2,7 @@
 Unova2_RelicCastle_Z182_MapScripts::
 	.byte 0
 
+Unova2_RelicCastle_Z182_EventScript_Npc0::
+	bwscript 182, 1
+	end
+

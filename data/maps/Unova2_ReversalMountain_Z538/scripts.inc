@@ -2,3 +2,43 @@
 Unova2_ReversalMountain_Z538_MapScripts::
 	.byte 0
 
+Unova2_ReversalMountain_Z538_EventScript_Npc0::
+	bwscript 538, 3518
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Npc1::
+	finditem ITEM_FLAME_ORB, 1
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign1::
+	bwscript 538, 0
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign2::
+	bwscript 538, 0
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign3::
+	bwscript 538, 0
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign4::
+	bwscript 538, 0
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign5::
+	bwscript 538, 0
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign6::
+	bwscript 538, 0
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign7::
+	bwscript 538, 0
+	end
+
+Unova2_ReversalMountain_Z538_EventScript_Sign8::
+	bwscript 538, 0
+	end
+

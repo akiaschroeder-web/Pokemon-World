@@ -2,3 +2,15 @@
 Unova2_Route4_Z521_MapScripts::
 	.byte 0
 
+Unova2_Route4_Z521_EventScript_Npc0::
+	bwscript 521, 1
+	end
+
+Unova2_Route4_Z521_EventScript_Npc1::
+	bwscript 521, 2
+	end
+
+Unova2_Route4_Z521_EventScript_Npc2::
+	finditem ITEM_WIDE_LENS, 1
+	end
+

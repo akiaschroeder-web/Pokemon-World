@@ -2,3 +2,87 @@
 Unova2_ShoppingMall_Z350_MapScripts::
 	.byte 0
 
+Unova2_ShoppingMall_Z350_EventScript_Npc0::
+	bwscript 350, 9
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc1::
+	bwscript 350, 2
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc2::
+	bwscript 350, 4
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc3::
+	bwscript 350, 6
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc4::
+	bwscript 350, 5
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc5::
+	bwscript 350, 7
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc6::
+	bwscript 350, 8
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc7::
+	bwscript 350, 10
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc8::
+	bwscript 350, 11
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc9::
+	bwscript 350, 3
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc10::
+	bwscript 350, 3012
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc11::
+	bwscript 350, 3011
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc12::
+	bwscript 350, 12
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc13::
+	bwscript 350, 13
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc14::
+	bwscript 350, 14
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc15::
+	bwscript 350, 15
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Npc16::
+	bwscript 350, 16
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Sign0::
+	bwscript 350, 1
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Sign1::
+	bwscript 350, 1
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Sign2::
+	bwscript 350, 1
+	end
+
+Unova2_ShoppingMall_Z350_EventScript_Sign3::
+	bwscript 350, 1
+	end
+

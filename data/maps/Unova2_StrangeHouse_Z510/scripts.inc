@@ -2,3 +2,211 @@
 Unova2_StrangeHouse_Z510_MapScripts::
 	.byte 0
 
+Unova2_StrangeHouse_Z510_EventScript_Npc0::
+	finditem ITEM_SPELL_TAG, 1
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Npc1::
+	finditem ITEM_DUSK_STONE, 1
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign0::
+	bwscript 510, 1
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign1::
+	bwscript 510, 1
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign2::
+	bwscript 510, 1
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign3::
+	bwscript 510, 1
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign4::
+	bwscript 510, 2
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign5::
+	bwscript 510, 2
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign6::
+	bwscript 510, 2
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign7::
+	bwscript 510, 2
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign8::
+	bwscript 510, 3
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign9::
+	bwscript 510, 3
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign10::
+	bwscript 510, 3
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign11::
+	bwscript 510, 3
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign12::
+	bwscript 510, 4
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign13::
+	bwscript 510, 4
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign14::
+	bwscript 510, 4
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign15::
+	bwscript 510, 4
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign16::
+	bwscript 510, 5
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign17::
+	bwscript 510, 5
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign18::
+	bwscript 510, 5
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign19::
+	bwscript 510, 5
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign20::
+	bwscript 510, 6
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign21::
+	bwscript 510, 6
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign22::
+	bwscript 510, 6
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign23::
+	bwscript 510, 6
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign24::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign25::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign26::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign27::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign28::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign29::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign30::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign31::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign32::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign33::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign34::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign35::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign36::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign37::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign38::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign39::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign40::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign41::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign42::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign43::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign44::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign45::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign46::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign47::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign48::
+	bwscript 510, 7
+	end
+
+Unova2_StrangeHouse_Z510_EventScript_Sign49::
+	bwscript 510, 7
+	end
+

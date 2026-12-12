@@ -13903,6 +13903,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalPwRosaFieldMo
 #include "object_event_graphics_info_hns.h" // Pokémon World: Heart & Soul's sprites (generated)
 #include "object_event_graphics_info_swsh.h" // Pokémon World: Galar's sprites (generated)
 #include "object_event_graphics_info_unova.h" // Pokémon World: Pokémon Black's Unova characters (generated)
+#include "object_event_graphics_info_unova2.h" // Pokémon World: Pokémon Black 2's later Unova characters (generated)
 
 // Pokémon World: Victor as a character other than the player (the rival; Galar's maps)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwVictorNpc = {

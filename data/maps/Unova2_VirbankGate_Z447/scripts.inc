@@ -2,3 +2,23 @@
 Unova2_VirbankGate_Z447_MapScripts::
 	.byte 0
 
+Unova2_VirbankGate_Z447_EventScript_Npc0::
+	bwscript 447, 2
+	end
+
+Unova2_VirbankGate_Z447_EventScript_Npc1::
+	bwscript 447, 3
+	end
+
+Unova2_VirbankGate_Z447_EventScript_Npc2::
+	bwscript 447, 4
+	end
+
+Unova2_VirbankGate_Z447_EventScript_Sign0::
+	bwscript 447, 1
+	end
+
+Unova2_VirbankGate_Z447_EventScript_Trigger0::
+	bwscript 447, 5
+	end
+

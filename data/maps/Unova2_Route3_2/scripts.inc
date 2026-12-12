@@ -2,3 +2,67 @@
 Unova2_Route3_2_MapScripts::
 	.byte 0
 
+Unova2_Route3_2_EventScript_Npc1::
+	bwscript 321, 3394
+	end
+
+Unova2_Route3_2_EventScript_Npc2::
+	bwscript 321, 3399
+	end
+
+Unova2_Route3_2_EventScript_Npc3::
+	bwscript 321, 3400
+	end
+
+Unova2_Route3_2_EventScript_Npc8::
+	bwscript 321, 3393
+	end
+
+Unova2_Route3_2_EventScript_Npc9::
+	finditem ITEM_BIG_NUGGET, 1
+	end
+
+Unova2_Route3_2_EventScript_Npc10::
+	finditem ITEM_QUICK_BALL, 1
+	end
+
+Unova2_Route3_2_EventScript_Npc13::
+	finditem ITEM_ZINC, 1
+	end
+
+Unova2_Route3_2_EventScript_Sign3::
+	bwscript 321, 10811
+	end
+
+Unova2_Route3_2_EventScript_Sign4::
+	bwscript 321, 10811
+	end
+
+Unova2_Route3_2_EventScript_Sign22::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_2_EventScript_Sign23::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_2_EventScript_Sign24::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_2_EventScript_Sign25::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_2_EventScript_Sign26::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_2_EventScript_Sign27::
+	bwscript 321, 0
+	end
+
+Unova2_Route3_2_EventScript_Sign28::
+	bwscript 321, 0
+	end
+

@@ -2,3 +2,147 @@
 Unova2_ClayTunnel_Z507_MapScripts::
 	.byte 0
 
+Unova2_ClayTunnel_Z507_EventScript_Npc0::
+	bwscript 507, 3488
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc1::
+	bwscript 507, 3490
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc2::
+	bwscript 507, 3491
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc3::
+	bwscript 507, 10000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc4::
+	bwscript 507, 10000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc5::
+	finditem ITEM_RED_SHARD, 1
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc6::
+	finditem ITEM_NUGGET, 1
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc7::
+	bwscript 507, 1
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc8::
+	finditem ITEM_HP_UP, 1
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc9::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc10::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc11::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc12::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc13::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc14::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc15::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc16::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Npc17::
+	bwscript 507, 2000
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign2::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign3::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign4::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign5::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign6::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign7::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign8::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign9::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign10::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign11::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign12::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign13::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign14::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign15::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign16::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign17::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign18::
+	bwscript 507, 0
+	end
+
+Unova2_ClayTunnel_Z507_EventScript_Sign19::
+	bwscript 507, 0
+	end
+

@@ -2,3 +2,11 @@
 Unova2_HumilauCity_Z466_MapScripts::
 	.byte 0
 
+Unova2_HumilauCity_Z466_EventScript_Npc0::
+	bwscript 466, 2285
+	end
+
+Unova2_HumilauCity_Z466_EventScript_Npc1::
+	bwscript 466, 1
+	end
+

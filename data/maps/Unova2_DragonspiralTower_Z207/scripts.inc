@@ -2,3 +2,35 @@
 Unova2_DragonspiralTower_Z207_MapScripts::
 	.byte 0
 
+Unova2_DragonspiralTower_Z207_EventScript_Sign0::
+	bwscript 207, 0
+	end
+
+Unova2_DragonspiralTower_Z207_EventScript_Sign1::
+	bwscript 207, 0
+	end
+
+Unova2_DragonspiralTower_Z207_EventScript_Sign2::
+	bwscript 207, 0
+	end
+
+Unova2_DragonspiralTower_Z207_EventScript_Sign3::
+	bwscript 207, 0
+	end
+
+Unova2_DragonspiralTower_Z207_EventScript_Sign4::
+	bwscript 207, 0
+	end
+
+Unova2_DragonspiralTower_Z207_EventScript_Sign5::
+	bwscript 207, 0
+	end
+
+Unova2_DragonspiralTower_Z207_EventScript_Sign6::
+	bwscript 207, 0
+	end
+
+Unova2_DragonspiralTower_Z207_EventScript_Sign7::
+	bwscript 207, 0
+	end
+

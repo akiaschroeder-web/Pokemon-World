@@ -13,7 +13,73 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ24",
+      "x": 38,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ20",
+      "x": 145,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BW_NPC",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Npc1",
+      "flag": "0x635E"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ347",
+      "x": 130,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Npc2",
+      "flag": "0x6381"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ15",
+      "x": 148,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Npc3",
+      "flag": "0x6403"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ20",
+      "x": 146,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Npc4",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 14,
@@ -30,6 +96,170 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 128,
+      "y": 31,
+      "elevation": 0,
+      "var": "0x4C73",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 128,
+      "y": 32,
+      "elevation": 0,
+      "var": "0x4C73",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 128,
+      "y": 33,
+      "elevation": 0,
+      "var": "0x4C73",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 128,
+      "y": 34,
+      "elevation": 0,
+      "var": "0x4C73",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 128,
+      "y": 35,
+      "elevation": 0,
+      "var": "0x4C73",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 128,
+      "y": 36,
+      "elevation": 0,
+      "var": "0x4C73",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 147,
+      "y": 36,
+      "elevation": 0,
+      "var": "0x4D4F",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 148,
+      "y": 36,
+      "elevation": 0,
+      "var": "0x4D4F",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 149,
+      "y": 36,
+      "elevation": 0,
+      "var": "0x4D4F",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 148,
+      "y": 35,
+      "elevation": 0,
+      "var": "0x4D4F",
+      "var_value": "1",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Trigger2"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 161,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign0"
+    },
+    {
+      "type": "sign",
+      "x": 143,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 115,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 106,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 85,
+      "y": 33,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign4"
+    },
+    {
+      "type": "sign",
+      "x": 69,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign5"
+    },
+    {
+      "type": "sign",
+      "x": 56,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign6"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign7"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Unova2_MarvelousBridge_Z263_EventScript_Sign8"
+    }
+  ]
 }

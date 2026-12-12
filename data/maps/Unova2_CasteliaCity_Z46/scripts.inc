@@ -2,3 +2,27 @@
 Unova2_CasteliaCity_Z46_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z46_EventScript_Npc0::
+	finditem ITEM_ETHER, 1
+	end
+
+Unova2_CasteliaCity_Z46_EventScript_Npc1::
+	bwscript 46, 3
+	end
+
+Unova2_CasteliaCity_Z46_EventScript_Npc2::
+	bwscript 46, 2
+	end
+
+Unova2_CasteliaCity_Z46_EventScript_Sign0::
+	bwscript 46, 10405
+	end
+
+Unova2_CasteliaCity_Z46_EventScript_Sign1::
+	bwscript 46, 10412
+	end
+
+Unova2_CasteliaCity_Z46_EventScript_Trigger0::
+	bwscript 46, 1
+	end
+

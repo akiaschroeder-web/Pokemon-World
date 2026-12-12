@@ -2,3 +2,59 @@
 Unova2_CasteliaCity_Z61_MapScripts::
 	.byte 0
 
+Unova2_CasteliaCity_Z61_EventScript_Npc0::
+	bwscript 61, 1
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc1::
+	bwscript 61, 2
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc2::
+	bwscript 61, 3
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc3::
+	bwscript 61, 4
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc4::
+	bwscript 61, 5
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc5::
+	bwscript 61, 6
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc6::
+	bwscript 61, 6
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc7::
+	bwscript 61, 7
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc8::
+	bwscript 61, 11
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc9::
+	bwscript 61, 9
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc10::
+	bwscript 61, 10
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Npc11::
+	bwscript 61, 8
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Sign0::
+	bwscript 61, 10411
+	end
+
+Unova2_CasteliaCity_Z61_EventScript_Sign1::
+	bwscript 61, 10418
+	end
+
