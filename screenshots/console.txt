@@ -1,0 +1,30 @@
+--- 01-start: frame 65
+--- 02-intro: frame 476
+[warning] Could not load swsh_vs_trainer/0 EncodingError: Unable to decode audio data
+[warning] Could not load swsh_vs_wild/0 EncodingError: Unable to decode audio data
+[pageerror] Unable to decode audio data
+[pageerror] Unable to decode audio data
+[warning] Could not load swsh_vs_wild/0 EncodingError: Unable to decode audio data
+[warning] Could not load swsh_vs_trainer/0 EncodingError: Unable to decode audio data
+[pageerror] Unable to decode audio data
+[pageerror] Unable to decode audio data
+--- 03-title: frame 737
+[warning] Could not load swsh_vs_wild/0 EncodingError: Unable to decode audio data
+[warning] Could not load swsh_vs_trainer/0 EncodingError: Unable to decode audio data
+[pageerror] Unable to decode audio data
+[pageerror] Unable to decode audio data
+--- 04-menu: frame 876
+[warning] Could not load swsh_vs_wild/0 EncodingError: Unable to decode audio data
+[warning] Could not load swsh_vs_trainer/0 EncodingError: Unable to decode audio data
+[pageerror] Unable to decode audio data
+[pageerror] Unable to decode audio data
+[warning] Could not load swsh_vs_wild/0 EncodingError: Unable to decode audio data
+[warning] Could not load swsh_vs_trainer/0 EncodingError: Unable to decode audio data
+[pageerror] Unable to decode audio data
+[pageerror] Unable to decode audio data
+[warning] Could not load swsh_vs_trainer/0 EncodingError: Unable to decode audio data
+[warning] Could not load swsh_vs_wild/0 EncodingError: Unable to decode audio data
+[pageerror] Unable to decode audio data
+[pageerror] Unable to decode audio data
+--- 05-after-A: frame 1172
+frames run: 1178

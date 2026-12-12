@@ -1,0 +1,732 @@
+[
+ {
+  "name": "SWSH_VS_WILD",
+  "dir": "swsh_vs_wild",
+  "rate": 44100,
+  "samples": 3864681,
+  "loopStart": 1204224,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 11
+ },
+ {
+  "name": "SWSH_VS_TRAINER",
+  "dir": "swsh_vs_trainer",
+  "rate": 48000,
+  "samples": 4850091,
+  "loopStart": 831488,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 13
+ },
+ {
+  "name": "SWSH_VS_HOP",
+  "dir": "swsh_vs_hop",
+  "rate": 48000,
+  "samples": 8694295,
+  "loopStart": 186368,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 23
+ },
+ {
+  "name": "SWSH_VS_MARNIE",
+  "dir": "swsh_vs_marnie",
+  "rate": 48000,
+  "samples": 6796175,
+  "loopStart": 3340288,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 18
+ },
+ {
+  "name": "SWSH_SHOWDOWN_MARNIE",
+  "dir": "swsh_showdown_marnie",
+  "rate": 44100,
+  "samples": 7604927,
+  "loopStart": 4429824,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 22
+ },
+ {
+  "name": "SWSH_SHOWDOWN_HOP",
+  "dir": "swsh_showdown_hop",
+  "rate": 44100,
+  "samples": 4899639,
+  "loopStart": 974848,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 14
+ },
+ {
+  "name": "SWSH_VS_BEDE",
+  "dir": "swsh_vs_bede",
+  "rate": 48000,
+  "samples": 6448282,
+  "loopStart": 2809856,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 17
+ },
+ {
+  "name": "SWSH_VS_KLARA",
+  "dir": "swsh_vs_klara",
+  "rate": 48000,
+  "samples": 3643703,
+  "loopStart": 1218560,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 10
+ },
+ {
+  "name": "SWSH_VS_AVERY",
+  "dir": "swsh_vs_avery",
+  "rate": 48000,
+  "samples": 4858692,
+  "loopStart": 2938880,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 13
+ },
+ {
+  "name": "SWSH_VS_PEONY",
+  "dir": "swsh_vs_peony",
+  "rate": 48000,
+  "samples": 4121760,
+  "loopStart": 172032,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 11
+ },
+ {
+  "name": "SWSH_VS_PIERS",
+  "dir": "swsh_vs_piers",
+  "rate": 44100,
+  "samples": 5540989,
+  "loopStart": 1748992,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 16
+ },
+ {
+  "name": "SWSH_VS_TEAM_YELL",
+  "dir": "swsh_vs_team_yell",
+  "rate": 44100,
+  "samples": 3927329,
+  "loopStart": 774144,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 12
+ },
+ {
+  "name": "SWSH_VS_CHAMPION",
+  "dir": "swsh_vs_champion",
+  "rate": 44100,
+  "samples": 8156808,
+  "loopStart": 2738176,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 24
+ },
+ {
+  "name": "SWSH_VS_TOWER_BOSS",
+  "dir": "swsh_vs_tower_boss",
+  "rate": 44100,
+  "samples": 6604436,
+  "loopStart": 172032,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 19
+ },
+ {
+  "name": "SWSH_VS_MAX_RAID",
+  "dir": "swsh_vs_max_raid",
+  "rate": 44100,
+  "samples": 5965610,
+  "loopStart": 1347584,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 17
+ },
+ {
+  "name": "SWSH_VS_MYSTERIOUS_BEING",
+  "dir": "swsh_vs_mysterious_being",
+  "rate": 44100,
+  "samples": 4301556,
+  "loopStart": 1591296,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 13
+ },
+ {
+  "name": "SWSH_VS_ZACIAN_ZAMAZENTA",
+  "dir": "swsh_vs_zacian_zamazenta",
+  "rate": 48000,
+  "samples": 11411918,
+  "loopStart": 5691392,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 30
+ },
+ {
+  "name": "SWSH_VS_CALYREX",
+  "dir": "swsh_vs_calyrex",
+  "rate": 48000,
+  "samples": 8364637,
+  "loopStart": 4960256,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 22
+ },
+ {
+  "name": "SWSH_VS_CALYREX_RIDER",
+  "dir": "swsh_vs_calyrex_rider",
+  "rate": 48000,
+  "samples": 7108846,
+  "loopStart": 874496,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 19
+ },
+ {
+  "name": "SWSH_VS_GLASTRIER_SPECTRIER",
+  "dir": "swsh_vs_glastrier_spectrier",
+  "rate": 48000,
+  "samples": 4348806,
+  "loopStart": 1705984,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 12
+ },
+ {
+  "name": "SWSH_VS_GYM_LEADER",
+  "dir": "swsh_vs_gym_leader",
+  "rate": 48000,
+  "samples": 16047350,
+  "loopStart": 616448,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 42
+ },
+ {
+  "name": "SWSH_VS_ROSE",
+  "dir": "swsh_vs_rose",
+  "rate": 44100,
+  "samples": 5700970,
+  "loopStart": 2164736,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 17
+ },
+ {
+  "name": "SWSH_VS_OLEANA",
+  "dir": "swsh_vs_oleana",
+  "rate": 44100,
+  "samples": 4120963,
+  "loopStart": 1132544,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 12
+ },
+ {
+  "name": "SWSH_VS_MUSTARD_FINAL",
+  "dir": "swsh_vs_mustard_final",
+  "rate": 48000,
+  "samples": 4704336,
+  "loopStart": 1103872,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 13
+ },
+ {
+  "name": "SWSH_VS_ETERNATUS_1",
+  "dir": "swsh_vs_eternatus_1",
+  "rate": 44100,
+  "samples": 6427968,
+  "loopStart": 2150400,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 19
+ },
+ {
+  "name": "SWSH_VS_ETERNATUS_2",
+  "dir": "swsh_vs_eternatus_2",
+  "rate": 44100,
+  "samples": 4729864,
+  "loopStart": 1347584,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 14
+ },
+ {
+  "name": "SWSH_VS_ETERNATUS_3",
+  "dir": "swsh_vs_eternatus_3",
+  "rate": 48000,
+  "samples": 12509582,
+  "loopStart": 6608896,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 33
+ },
+ {
+  "name": "SWSH_VS_LEGENDARY_BIRDS",
+  "dir": "swsh_vs_legendary_birds",
+  "rate": 48000,
+  "samples": 8215140,
+  "loopStart": 2222080,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 22
+ },
+ {
+  "name": "HOENN_VS_ZINNIA",
+  "dir": "hoenn_vs_zinnia",
+  "rate": 48000,
+  "samples": 8432432,
+  "loopStart": 960000,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 22
+ },
+ {
+  "name": "ALOLA_VS_ELITE_FOUR",
+  "dir": "alola_vs_elite_four",
+  "rate": 32728,
+  "samples": 2201621,
+  "loopStart": 630784,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_VS_HAU",
+  "dir": "alola_vs_hau",
+  "rate": 32728,
+  "samples": 2206343,
+  "loopStart": 544768,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_ENCOUNTER_HAU",
+  "dir": "alola_encounter_hau",
+  "rate": 32728,
+  "samples": 1913438,
+  "loopStart": 143360,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 8
+ },
+ {
+  "name": "ALOLA_LILLIE",
+  "dir": "alola_lillie",
+  "rate": 32728,
+  "samples": 2175992,
+  "loopStart": 372736,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_VS_GLADION",
+  "dir": "alola_vs_gladion",
+  "rate": 32728,
+  "samples": 2359842,
+  "loopStart": 14336,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 10
+ },
+ {
+  "name": "ALOLA_VS_LUSAMINE",
+  "dir": "alola_vs_lusamine",
+  "rate": 32728,
+  "samples": 3144914,
+  "loopStart": 458752,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
+ },
+ {
+  "name": "ALOLA_VS_SKULL",
+  "dir": "alola_vs_skull",
+  "rate": 32728,
+  "samples": 3106763,
+  "loopStart": 774144,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 12
+ },
+ {
+  "name": "ALOLA_ENCOUNTER_SKULL",
+  "dir": "alola_encounter_skull",
+  "rate": 32728,
+  "samples": 204762,
+  "loopStart": 14336,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 1
+ },
+ {
+  "name": "ALOLA_VS_SKULL_ADMIN",
+  "dir": "alola_vs_skull_admin",
+  "rate": 32728,
+  "samples": 2846161,
+  "loopStart": 616448,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 11
+ },
+ {
+  "name": "ALOLA_VS_SKULL_BOSS",
+  "dir": "alola_vs_skull_boss",
+  "rate": 32728,
+  "samples": 2858177,
+  "loopStart": 501760,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 11
+ },
+ {
+  "name": "ALOLA_GUZMA",
+  "dir": "alola_guzma",
+  "rate": 32728,
+  "samples": 1929345,
+  "loopStart": 358400,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 8
+ },
+ {
+  "name": "ALOLA_VS_ULTRA_BEAST",
+  "dir": "alola_vs_ultra_beast",
+  "rate": 32728,
+  "samples": 2746564,
+  "loopStart": 329728,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 11
+ },
+ {
+  "name": "ALOLA_VS_TAPU",
+  "dir": "alola_vs_tapu",
+  "rate": 32728,
+  "samples": 2722861,
+  "loopStart": 14336,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 11
+ },
+ {
+  "name": "ALOLA_ULTRA_SPACE",
+  "dir": "alola_ultra_space",
+  "rate": 32728,
+  "samples": 3049718,
+  "loopStart": 28672,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 12
+ },
+ {
+  "name": "ALOLA_DARKNESS",
+  "dir": "alola_darkness",
+  "rate": 32728,
+  "samples": 1422345,
+  "loopStart": 286720,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 6
+ },
+ {
+  "name": "ALOLA_VS_HAU_CHAMPION",
+  "dir": "alola_vs_hau_champion",
+  "rate": 32728,
+  "samples": 3334779,
+  "loopStart": 487424,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
+ },
+ {
+  "name": "ALOLA_VS_NECROZMA",
+  "dir": "alola_vs_necrozma",
+  "rate": 32728,
+  "samples": 2732000,
+  "loopStart": 14336,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 11
+ },
+ {
+  "name": "ALOLA_VS_ULTRA_NECROZMA",
+  "dir": "alola_vs_ultra_necrozma",
+  "rate": 32728,
+  "samples": 3233405,
+  "loopStart": 516096,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
+ },
+ {
+  "name": "ALOLA_ULTRA_MEGALOPOLIS",
+  "dir": "alola_ultra_megalopolis",
+  "rate": 32728,
+  "samples": 2306012,
+  "loopStart": 372736,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_ULTRA_SPACE_WILDS",
+  "dir": "alola_ultra_space_wilds",
+  "rate": 32728,
+  "samples": 787905,
+  "loopStart": 329728,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 4
+ },
+ {
+  "name": "ALOLA_ULTRA_JUNGLE",
+  "dir": "alola_ultra_jungle",
+  "rate": 32728,
+  "samples": 1924904,
+  "loopStart": 200704,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 8
+ },
+ {
+  "name": "ALOLA_ULTRA_DESERT",
+  "dir": "alola_ultra_desert",
+  "rate": 32728,
+  "samples": 2553495,
+  "loopStart": 172032,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 10
+ },
+ {
+  "name": "ALOLA_ULTRA_PLANT",
+  "dir": "alola_ultra_plant",
+  "rate": 32728,
+  "samples": 2312146,
+  "loopStart": 372736,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_ULTRA_CRATER",
+  "dir": "alola_ultra_crater",
+  "rate": 32728,
+  "samples": 2209282,
+  "loopStart": 114688,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "ALOLA_ULTRA_FOREST",
+  "dir": "alola_ultra_forest",
+  "rate": 32728,
+  "samples": 2447434,
+  "loopStart": 215040,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 10
+ },
+ {
+  "name": "ALOLA_ULTRA_RUIN",
+  "dir": "alola_ultra_ruin",
+  "rate": 32728,
+  "samples": 2257392,
+  "loopStart": 86016,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 9
+ },
+ {
+  "name": "USUM_VS_GIOVANNI",
+  "dir": "usum_vs_giovanni",
+  "rate": 32728,
+  "samples": 3334821,
+  "loopStart": 286720,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
+ },
+ {
+  "name": "ALOLA_VS_TRAINER",
+  "dir": "alola_vs_trainer",
+  "rate": 32728,
+  "samples": 2920317,
+  "loopStart": 272384,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 12
+ },
+ {
+  "name": "ALOLA_VS_KAHUNA",
+  "dir": "alola_vs_kahuna",
+  "rate": 48000,
+  "samples": 6201255,
+  "loopStart": 1361920,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 17
+ },
+ {
+  "name": "ALOLA_VS_KUKUI",
+  "dir": "alola_vs_kukui",
+  "rate": 32728,
+  "samples": 2549917,
+  "loopStart": 616448,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 10
+ },
+ {
+  "name": "ALOLA_SOLGALEO_LUNALA",
+  "dir": "alola_solgaleo_lunala",
+  "rate": 32728,
+  "samples": 3323635,
+  "loopStart": 530432,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 13
+ },
+ {
+  "name": "ALOLA_Z_CRYSTAL",
+  "dir": "alola_z_crystal",
+  "rate": 32728,
+  "samples": 119355,
+  "loopStart": 53899,
+  "chunk": 261824,
+  "overlap": 1636,
+  "chunks": 1
+ },
+ {
+  "name": "ZA_VS_TEAM_MZ",
+  "dir": "za_vs_team_mz",
+  "rate": 44100,
+  "samples": 4568478,
+  "loopStart": 788480,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 13
+ },
+ {
+  "name": "ZA_VS_TAUNIE_FINAL",
+  "dir": "za_vs_taunie_final",
+  "rate": 44100,
+  "samples": 5651722,
+  "loopStart": 143360,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 17
+ },
+ {
+  "name": "ZA_VS_WILD",
+  "dir": "za_vs_wild",
+  "rate": 48000,
+  "samples": 5724603,
+  "loopStart": 215040,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 15
+ },
+ {
+  "name": "ZA_HYPERSPACE",
+  "dir": "za_hyperspace",
+  "rate": 44100,
+  "samples": 4244659,
+  "loopStart": 143360,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 13
+ },
+ {
+  "name": "ZA_LUMIOSE_CITY",
+  "dir": "za_lumiose_city",
+  "rate": 44100,
+  "samples": 11407808,
+  "loopStart": 989184,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 33
+ },
+ {
+  "name": "ZA_RANK_UP",
+  "dir": "za_rank_up",
+  "rate": 48000,
+  "samples": 291328,
+  "loopStart": 195328,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 1
+ },
+ {
+  "name": "KALOS_VS_GYM_LEADER",
+  "dir": "kalos_vs_gym_leader",
+  "rate": 44100,
+  "samples": 6494207,
+  "loopStart": 1978368,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 19
+ },
+ {
+  "name": "KALOS_VS_ELITE_FOUR",
+  "dir": "kalos_vs_elite_four",
+  "rate": 44100,
+  "samples": 6160895,
+  "loopStart": 516096,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 18
+ },
+ {
+  "name": "KALOS_VS_CHAMPION",
+  "dir": "kalos_vs_champion",
+  "rate": 44100,
+  "samples": 3991751,
+  "loopStart": 559104,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 12
+ },
+ {
+  "name": "KALOS_VS_XERNEAS_YVELTAL",
+  "dir": "kalos_vs_xerneas_yveltal",
+  "rate": 44100,
+  "samples": 4925190,
+  "loopStart": 2179072,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 14
+ },
+ {
+  "name": "KALOS_VS_MYTHICAL",
+  "dir": "kalos_vs_mythical",
+  "rate": 48000,
+  "samples": 5261311,
+  "loopStart": 1677312,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 14
+ },
+ {
+  "name": "KALOS_AZ",
+  "dir": "kalos_az",
+  "rate": 48000,
+  "samples": 1660304,
+  "loopStart": 157696,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 5
+ }
+]
