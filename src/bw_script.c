@@ -1403,6 +1403,50 @@ static bool32 NoteGift(u32 result)
     return TRUE;
 }
 
+// walks an actor to zone tile (tx, tz): along x then z (order 0) or z then x, steps of Black's move
+// code base + direction (0x04 slowest .. 0x14 fastest); for Black 2's 0x24F and 0x2BE
+static void B2WalkTo(u16 actor, s32 tx, s32 tz, u32 base, u16 order)
+{
+    u8 list[3 * 4];
+    u32 n = 0, pass;
+    s32 cx, cz;
+    struct ObjectEvent *obj = ActorObject(actor);
+    if (!obj)
+        return;
+    cx = obj->currentCoords.x - MAP_OFFSET;
+    cz = obj->currentCoords.y - MAP_OFFSET;
+    {
+        u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+        u32 i;
+        for (i = 0; i < BW_COUNT(ZoneMaps); i++)
+            if (BW_TAB(ZoneMaps)[i].map == map)
+            {
+                cx += BW_TAB(ZoneMaps)[i].x;
+                cz += BW_TAB(ZoneMaps)[i].y;
+                break;
+            }
+    }
+    for (pass = 0; pass < 2; pass++)
+    {
+        bool32 alongX = (pass == 0) == (order == 0);
+        s32 d = alongX ? tx - cx : tz - cz;
+        u8 dir = alongX ? (d > 0 ? 3 : 2) : (d > 0 ? 1 : 0);   // BW: 0 up, 1 down, 2 left, 3 right
+        if (d == 0)
+            continue;
+        if (d < 0)
+            d = -d;
+        list[n++] = base + dir;
+        list[n++] = 0;
+        list[n++] = d;
+        list[n++] = d >> 8;
+    }
+    list[n++] = 0xFE;
+    list[n++] = 0;
+    list[n++] = 0;
+    list[n++] = 0;
+    StartMovement(actor, list, n);
+}
+
 static bool32 B2OwnOp(u16 op)
 {
     switch (op)
@@ -1466,49 +1510,75 @@ static bool32 B2OwnOp(u16 op)
         u16 actor = BwFlex(Read16());
         s32 tx = BwFlex(Read16()), tz = BwFlex(Read16());
         u16 speed, order;
-        u8 list[3 * 4];
-        u32 n = 0, pass, base;
-        s32 cx, cz;
-        struct ObjectEvent *obj;
         BwFlex(Read16());
         speed = BwFlex(Read16());
         order = BwFlex(Read16());
+        B2WalkTo(actor, tx, tz, speed == 8 ? 0x0C : speed == 4 ? 0x10 : speed == 2 ? 0x14 : speed == 32 ? 0x04 : 0x08, order);
+        return TRUE;
+    }
+    case 0x2BE: // (actor, x, y, z, frames): the actor goes to (x, z) over that many frames, the script
+    {           // carrying on (Dreamyard, Celestial Tower, Nacrene...). Ours: a walk at the pace nearest
+                // the frames per tile (Black's move codes: 32 frames a tile 0x04 .. 2 frames 0x14)
+                // unverified: whether Black 2 walks it or glides it (no walking animation)
+        u16 actor = BwFlex(Read16());
+        s32 tx = BwFlex(Read16()), tz, tiles, fpt;
+        struct ObjectEvent *obj;
+        BwFlex(Read16());
+        tz = BwFlex(Read16());
+        fpt = BwFlex(Read16());
         obj = ActorObject(actor);
         if (!obj)
             return TRUE;
-        base = speed == 8 ? 0x0C : speed == 4 ? 0x10 : speed == 2 ? 0x14 : speed == 32 ? 0x04 : 0x08;
-        cx = obj->currentCoords.x - MAP_OFFSET;
-        cz = obj->currentCoords.y - MAP_OFFSET;
         {
-            u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
-            u32 i;
-            for (i = 0; i < BW_COUNT(ZoneMaps); i++)
-                if (BW_TAB(ZoneMaps)[i].map == map)
-                {
-                    cx += BW_TAB(ZoneMaps)[i].x;
-                    cz += BW_TAB(ZoneMaps)[i].y;
-                    break;
-                }
+            const struct BwZoneMap *m = CurrentZoneMap();
+            s32 cx = obj->currentCoords.x - MAP_OFFSET + (m ? m->x : 0), cz = obj->currentCoords.y - MAP_OFFSET + (m ? m->y : 0);
+            tiles = (tx > cx ? tx - cx : cx - tx) + (tz > cz ? tz - cz : cz - tz);
         }
-        for (pass = 0; pass < 2; pass++)
+        if (tiles)
+            fpt /= tiles;
+        B2WalkTo(actor, tx, tz, fpt >= 24 ? 0x04 : fpt >= 12 ? 0x08 : fpt >= 6 ? 0x0C : fpt >= 3 ? 0x10 : 0x14, 0);
+        return TRUE;
+    }
+    case 0x2EA: // (-> given, species, level, nature, ?, ?) (Black 2 0x02156a30): a set Pokémon - N's Zorua
+    {           // in Driftveil. Black 2 fills an 8-byte setting (+2 species, +4 level, +5 the 4th value,
+                // +6/+7 the last two) for 0x021a0f70 and writes the owner from message 0x3BD (N's).
+                // Ours: species, level and the 4th value as the nature (unverified: that it is the
+                // nature; the last two, 0 in its one use, and N as owner not kept); a full party: the PC
+        struct PokemonTemplate t = {0};
+        u32 i;
+        u16 dest = Read16();
+        t.species = Species(BwFlex(Read16()));
+        t.level = BwFlex(Read16());
+        t.nature = BwFlex(Read16());
+        BwFlex(Read16());
+        BwFlex(Read16());
+        if (t.nature >= NUM_NATURES)
+            t.nature = NATURE_RANDOM;
+        t.gender = MON_GENDER_RANDOM;
+        for (i = 0; i < NUM_STATS; i++)
+            t.ivs[i] = USE_RANDOM_IVS;
+        for (i = 0; i < MAX_MON_MOVES; i++)
+            t.moves[i] = MOVE_DEFAULT;
+        t.origin = GIFTMON_ORIGIN;
+        BwVarSet(dest, t.species && NoteGift(ScriptGiveMonParameterized(B_SIDE_PLAYER, PARTY_SIZE, &t)));
+        if (gPlayerPartyCount)
+            FlagSet(FLAG_SYS_POKEMON_GET);
+        return TRUE;
+    }
+    case 0x107: // (?, -> chose one, -> slot, ?): Black's CallPokeSelect with a value before ("Please show
+    {           // me a Pokémon that's ... type!"); the first and last read and kept out (unverified)
+        BwFlex(Read16());
+        sVm.battleDest = Read16();
+        sVm.partyDest = Read16();
+        Read16();
+        if (sVm.messageOpen)
         {
-            bool32 alongX = (pass == 0) == (order == 0);
-            s32 d = alongX ? tx - cx : tz - cz;
-            u8 dir = alongX ? (d > 0 ? 3 : 2) : (d > 0 ? 1 : 0);   // BW: 0 up, 1 down, 2 left, 3 right
-            if (d == 0)
-                continue;
-            if (d < 0)
-                d = -d;
-            list[n++] = base + dir;
-            list[n++] = 0;
-            list[n++] = d;
-            list[n++] = d >> 8;
+            HideFieldMessageBox();
+            sVm.messageOpen = FALSE;
         }
-        list[n++] = 0xFE;
-        list[n++] = 0;
-        list[n++] = 0;
-        list[n++] = 0;
-        StartMovement(actor, list, n);
+        ChoosePartyMon();
+        ScriptContext_Stop();
+        sVm.wait = BW_WAIT_PARTY;
         return TRUE;
     }
     }

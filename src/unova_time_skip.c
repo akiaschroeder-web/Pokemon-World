@@ -7,7 +7,9 @@
 #include "fieldmap.h"
 #include "heal_location.h"
 #include "overworld.h"
+#include "script.h"
 #include "task.h"
+#include "constants/script_commands.h"
 #include "platform/web3d.h"
 #include "pokemon_world.h"
 #include "unova_time_skip.h"
@@ -231,6 +233,22 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugShowDemo(int id)
 }
 
 // the test harness: the ship's switch to later Unova without the trip
+void Script_BwScript(struct ScriptContext *ctx);
+// debug: runs BW zone script (packed: zone << 8 | script) as a field script, wherever the player stands
+EMSCRIPTEN_KEEPALIVE void Web_DebugBwStart(int packed)
+{
+    static u8 sScript[16];
+    u32 f = (u32)(uintptr_t)Script_BwScript, n = 0;
+    sScript[n++] = SCR_OP_CALLNATIVE;
+    sScript[n++] = f; sScript[n++] = f >> 8; sScript[n++] = f >> 16; sScript[n++] = f >> 24;
+    sScript[n++] = packed >> 8; sScript[n++] = packed >> 16;
+    sScript[n++] = packed & 0xFF; sScript[n++] = 0;
+    sScript[n++] = SCR_OP_RELEASEALL;
+    sScript[n++] = SCR_OP_END;
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(sScript);
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaSkip(int on)
 {
     if (on)
