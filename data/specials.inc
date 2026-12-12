@@ -831,6 +831,7 @@ gSpecials::
 @ END SWSH_SPECIALS
 	@ Pokémon World: World Travel (src/world_travel.c)
 	def_special WorldTravel_ModeOpen
+	def_special WorldTravel_UnovaClosed
 	def_special WorldTravel_PushDestinations
 	def_special WorldTravel_Depart
 	def_special WorldTravel_SailToOneIsland

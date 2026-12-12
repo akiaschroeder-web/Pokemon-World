@@ -7,6 +7,7 @@
 // A destination menu never lists the region you're in. Until the story's unlocks are designed, every
 // route needs the debug "all open" switch (FLAG_WORLD_TRAVEL_DEBUG; Debug menu > Utilities).
 #include "global.h"
+#include "unova_time_skip.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "item.h"
@@ -39,7 +40,7 @@ static const struct WorldStop sStops[WT_STOP_COUNT] =
     [WT_SHIP_OLIVINE]     = {WT_MODE_SHIP,  REGION_JOHTO,  COMPOUND_STRING("JOHTO: OLIVINE"),     MAP_OLIVINE_CITY_PORT_INSIDE_HNS, 8, 16},
     [WT_SHIP_LILYCOVE]    = {WT_MODE_SHIP,  REGION_HOENN,  COMPOUND_STRING("HOENN: LILYCOVE"),    MAP_LILYCOVE_CITY_HARBOR, 8, 11},
     [WT_SHIP_CANALAVE]    = {WT_MODE_SHIP,  REGION_SINNOH, COMPOUND_STRING("SINNOH: CANALAVE"),   MAP_CANALAVE_CITY, 14, 46},
-    [WT_SHIP_CASTELIA]    = {WT_MODE_SHIP,  REGION_UNOVA,  COMPOUND_STRING("UNOVA: CASTELIA"),    0, 0, 0},
+    [WT_SHIP_CASTELIA]    = {WT_MODE_SHIP,  REGION_UNOVA,  COMPOUND_STRING("UNOVA: VIRBANK"),     MAP_UNOVA2_VIRBANK_CITY_Z452, 6, 8},
     [WT_SHIP_HULBURY]     = {WT_MODE_SHIP,  REGION_GALAR,  COMPOUND_STRING("GALAR: HULBURY"),     MAP_HULBURY_5_SWSH, 52, 46},
     [WT_TRAIN_GOLDENROD]  = {WT_MODE_TRAIN, REGION_JOHTO,  COMPOUND_STRING("JOHTO: GOLDENROD"),   0, 0, 0},
     [WT_TRAIN_SAFFRON]    = {WT_MODE_TRAIN, REGION_KANTO,  COMPOUND_STRING("KANTO: SAFFRON"),     0, 0, 0},
@@ -77,8 +78,8 @@ static bool32 IsStopAvailable(u32 stop)
     {
     case WT_TRAIN_SAFFRON:  // Saffron's station is Heart & Soul's: Kanto after the time skip
         return KantoTimeSkip_IsActive();
-    case WT_SHIP_CASTELIA:  // not placed yet
-        return FALSE;
+    case WT_SHIP_CASTELIA:  // Virbank: the way into later Unova (src/unova_time_skip.c)
+        return UnovaTimeSkip_IsReady();
     }
     return TRUE;
 }
@@ -122,6 +123,17 @@ void WorldTravel_SetStopWarp(u32 stop)
     y = sStops[stop].y;
     switch (stop)
     {
+    case WT_SHIP_CASTELIA:      // the ship to Virbank: Unova is Black 2's from here on
+        UnovaTimeSkip_Begin();
+        break;
+    case WT_PLANE_MISTRALTON:   // later Unova: Black 2's Mistralton
+        if (UnovaTimeSkip_IsActive())
+            map = MAP_UNOVA2_MISTRALTON_CITY_1;
+        break;
+    case WT_TRAIN_ANVILLE:
+        if (UnovaTimeSkip_IsActive())
+            map = MAP_UNOVA2_ANVILLE_TOWN_Z418;
+        break;
     case WT_TRAIN_GOLDENROD:    // the Magnet Train's own arrival (its ExitTrain script, VAR_TRAIN)
         VarSet(VAR_TRAIN, 1);
         SetWarpDestination(MAP_GROUP(MAP_GOLDENROD_CITY_TRAIN_STATION_HNS), MAP_NUM(MAP_GOLDENROD_CITY_TRAIN_STATION_HNS), WARP_ID_NONE, 19, 16);
@@ -135,6 +147,14 @@ void WorldTravel_SetStopWarp(u32 stop)
         break;
     }
     SetWarpDestination(map >> 8, map & 0xFF, WARP_ID_NONE, x, y);
+}
+
+// specialvar: the stop picked (VAR_0x8005) is Unova's, by plane or train, while Unova waits for its
+// time skip (only the ship from One Island goes there then)
+bool8 WorldTravel_UnovaClosed(void)
+{
+    u32 stop = gSpecialVar_0x8005;
+    return (stop == WT_PLANE_MISTRALTON || stop == WT_TRAIN_ANVILLE) && UnovaTimeSkip_IsPending();
 }
 
 u32 WorldTravel_GetStopMode(u32 stop)

@@ -1754,6 +1754,11 @@
 #define FLAG_PW_ALOLA_HIDDEN_EEVIUM                       (PW_FLAGS_START + 0xDD)   // Five Island house
 #define FLAG_PW_ALOLA_ITEM_ICIUM                          (PW_FLAGS_START + 0xDE)   // Icefall Cave
 #define FLAG_PW_ALOLA_ITEM_DRAGONIUM                      (PW_FLAGS_START + 0xDF)   // Sevault Canyon
+// Later Unova (src/unova_time_skip.c)
+#define FLAG_PW_UNOVA_CLEAR                         (PW_FLAGS_START + 0xE0)   // Black's League beaten
+#define FLAG_PW_UNOVA_TIME_SKIP                     (PW_FLAGS_START + 0xE1)   // Unova is Black 2's from now on
+#define FLAG_PW_UNOVA2_BIANCA_CALL                  (PW_FLAGS_START + 0xE2)   // Bianca called you to Aspertia
+#define FLAG_PW_UNOVA2_CLEAR                        (PW_FLAGS_START + 0xE3)   // Black 2's League beaten
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

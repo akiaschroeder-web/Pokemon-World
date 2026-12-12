@@ -107,6 +107,8 @@ WorldTravel_EventScript_TrainAttendant::
 	call WorldTravel_EventScript_TrainMenu
 	goto_if_eq VAR_RESULT, WT_CANCEL, WorldTravel_EventScript_Goodbye
 	copyvar VAR_0x8005, VAR_RESULT
+	specialvar VAR_RESULT, WorldTravel_UnovaClosed
+	goto_if_eq VAR_RESULT, TRUE, WorldTravel_EventScript_UnovaNoTrains
 	msgbox WorldTravel_Text_AllAboard, MSGBOX_DEFAULT
 	closemessage
 	playse SE_EXIT
@@ -141,11 +143,26 @@ WorldTravel_EventScript_PlaneAttendant::
 	goto_if_eq VAR_RESULT, WT_CANCEL, WorldTravel_EventScript_Goodbye
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, WorldTravel_EventScript_Goodbye
 	copyvar VAR_0x8005, VAR_RESULT
+	specialvar VAR_RESULT, WorldTravel_UnovaClosed
+	goto_if_eq VAR_RESULT, TRUE, WorldTravel_EventScript_UnovaNoFlights
 	msgbox WorldTravel_Text_PlaneBoard, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
 	special WorldTravel_Depart
 	waitstate
+	release
+	end
+
+@ Pokémon World: Unova waits for its time skip (src/unova_time_skip.c): only the ship goes there
+WorldTravel_EventScript_UnovaNoFlights::
+	msgbox WorldTravel_Text_UnovaNoFlights, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+WorldTravel_EventScript_UnovaNoTrains::
+	msgbox WorldTravel_Text_UnovaNoTrains, MSGBOX_DEFAULT
+	closemessage
 	release
 	end
 
@@ -215,6 +232,19 @@ WorldTravel_Text_PlaneWhereTo::
 WorldTravel_Text_PlaneBoard::
 	.string "Climb aboard! We'll be taking off\n"
 	.string "right away!$"
+
+WorldTravel_Text_UnovaNoFlights::
+	.string "Oh, sorry! UNOVA isn't taking any\n"
+	.string "flights right now.\p"
+	.string "If you need to get there, the ships\n"
+	.string "from ONE ISLAND still sail to\l"
+	.string "VIRBANK CITY.$"
+
+WorldTravel_Text_UnovaNoTrains::
+	.string "Sorry! The line to UNOVA is closed\n"
+	.string "right now.\p"
+	.string "The ships from ONE ISLAND still sail\n"
+	.string "to VIRBANK CITY, though.$"
 
 WorldTravel_Text_PlaneClosed::
 	.string "SKYLA's CARGO SERVICE is only flying\n"

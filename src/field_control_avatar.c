@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unova_time_skip.h"
 #include "pokemon_world.h"
 #include "purify_chamber.h"
 #include "shadow_pokemon.h"
@@ -1268,7 +1269,8 @@ static const u8 *GetCoordEventScriptAtPosition(struct MapHeader *mapHeader, u16 
     for (i = 0; i < coordEventCount; i++)
     {
         if ((u16)coordEvents[i].x == x && (u16)coordEvents[i].y == y
-         && !PW_KalosHyperSkipsTrigger(coordEvents[i].trigger))   // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
+         && !PW_KalosHyperSkipsTrigger(coordEvents[i].trigger)   // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
+         && !UnovaTimeSkip_HoldsRoadScenes())   // Pokémon World: later Unova's road before its opening
         {
             if (coordEvents[i].elevation == elevation || coordEvents[i].elevation == ELEVATION_TRANSITION)
             {

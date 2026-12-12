@@ -174,6 +174,8 @@ bool32 PW_IsRegionClear(enum Region region)
     case REGION_JOHTO:  return FlagGet(FLAG_HNS_SYS_GAME_CLEAR);
     case REGION_HOENN:  return FlagGet(FLAG_SYS_GAME_CLEAR);
     case REGION_SINNOH: return FlagGet(FLAG_SN_GAME_CLEAR);
+    case REGION_UNOVA:  return FlagGet(FLAG_PW_UNOVA_CLEAR) || FlagGet(FLAG_PW_UNOVA2_CLEAR);
+    case REGION_KALOS:  return FlagGet(FLAG_KALOS_LEAGUE_DONE);
     case REGION_GALAR:  return FlagGet(FLAG_SWSH_082C);
     default:            return FALSE;
     }
@@ -182,7 +184,8 @@ bool32 PW_IsRegionClear(enum Region region)
 bool8 PW_IsAnyGameClear(void)
 {
     return FlagGet(FLAG_SYS_GAME_CLEAR) || FlagGet(FLAG_SN_GAME_CLEAR) || FlagGet(FLAG_HNS_SYS_GAME_CLEAR)
-        || FlagGet(FLAG_KT_SYS_GAME_CLEAR) || FlagGet(FLAG_SWSH_082C);
+        || FlagGet(FLAG_KT_SYS_GAME_CLEAR) || FlagGet(FLAG_SWSH_082C)
+        || FlagGet(FLAG_PW_UNOVA_CLEAR) || FlagGet(FLAG_PW_UNOVA2_CLEAR) || FlagGet(FLAG_KALOS_LEAGUE_DONE);
 }
 
 enum Region PW_GetStartRegion(void)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unova_time_skip.h"
 #include "shadow_pokemon.h"
 #include "malloc.h"
 #include "battle.h"
@@ -4308,6 +4309,8 @@ static void DisplayCantUseSurfMessage(void)
 bool32 SetUpFieldMove_Fly(void)
 {
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
+        return FALSE;
+    if (UnovaTimeSkip_BlocksFly())   // Pokémon World: later Unova, before Black 2's story gives Fly
         return FALSE;
 
     if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)

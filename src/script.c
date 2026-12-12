@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unova_time_skip.h"
 #include "pokemon_world.h"
 #include "bw_script.h"
 #include "script.h"
@@ -475,6 +476,12 @@ bool8 TryRunOnFrameMapScript(void)
         ScriptContext_SetupScript(ptr);
         return TRUE;
     }
+    ptr = UnovaTimeSkip_FrameScript();   // Pokémon World: Bianca's call in later Unova (src/unova_time_skip.c)
+    if (ptr)
+    {
+        ScriptContext_SetupScript(ptr);
+        return TRUE;
+    }
     ptr = PW_KalosFrameScript(&skip);   // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
 
     if (ptr)
@@ -482,7 +489,7 @@ bool8 TryRunOnFrameMapScript(void)
         ScriptContext_SetupScript(ptr);
         return TRUE;
     }
-    if (skip || PW_ShadowHoldsMapScenes())
+    if (skip || PW_ShadowHoldsMapScenes() || UnovaTimeSkip_HoldsRoadScenes())
         return FALSE;
     ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE);
 

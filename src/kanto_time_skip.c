@@ -3,6 +3,7 @@
 #include "fieldmap.h"
 #include "heal_location.h"
 #include "kanto_time_skip.h"
+#include "unova_time_skip.h"
 #include "overworld.h"
 #include "pokemon_world.h"
 #include "constants/heal_locations.h"
@@ -129,6 +130,8 @@ bool32 KantoTimeSkip_RedirectWarp(struct WarpData *warp)
     s32 i, nearest = -1, hnsWarp = -1;
     u32 nearestDist = 0xFFFF;
 
+    if (UnovaTimeSkip_RedirectWarp(warp))   // Pokémon World: Unova's time skip (src/unova_time_skip.c)
+        return TRUE;
     if (!KantoTimeSkip_IsActive() || (map = FindMap((u8)warp->mapGroup, (u8)warp->mapNum)) == NULL)
         return FALSE;
     if (PW_ShadowKeepFireRedMap(warp->mapGroup, warp->mapNum))   // Pokémon World: the Shadow story (src/pw_shadow.c)

@@ -3661,6 +3661,7 @@ again:
         case 0x156: // CallGameClear(v) (Black 0x021b4ee0): the game-clear event replaces the script, which ends here
             // unverified: the game-clear sequence itself (event 0x0215f735) and what v selects: not played here
             BwFlex(Read16());
+            FlagSet(BW_B2 ? FLAG_PW_UNOVA2_CLEAR : FLAG_PW_UNOVA_CLEAR);   // Pokémon World: Unova's League is cleared
             sVm.depth = 0;
             break;
         case 0x167: // CMD_167(slot, byte b) (Black 0x0215d34c): b <= 1 hands over to event 0x02155a98 and ends the script

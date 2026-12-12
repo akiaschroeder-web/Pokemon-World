@@ -3,7 +3,7 @@ Unova2_VirbankCity_Z452_MapScripts::
 	.byte 0
 
 Unova2_VirbankCity_Z452_EventScript_Npc0::
-	bwscript 452, 1
+	goto PW_Unova2_EventScript_VirbankSailor
 	end
 
 Unova2_VirbankCity_Z452_EventScript_Npc1::

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unova_time_skip.h"
 #include "shadow_pokemon.h"
 #include "pokemon_world.h"
 #include "malloc.h"
@@ -3466,7 +3467,8 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
             s16 npcY = template->y + MAP_OFFSET;
 
             if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX && !FlagGet(template->flagId)
-             && !PW_KalosHyperHides(template))   // Pokémon World: Hyperspace Johto's empty streets (src/pw_kalos.c)
+             && !PW_KalosHyperHides(template)   // Pokémon World: Hyperspace Johto's empty streets (src/pw_kalos.c)
+             && !UnovaTimeSkip_HidesObject(template))   // Pokémon World: later Unova's road before its opening
             {
                 if (template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)
                     SpawnLightSprite(npcX, npcY, cameraX, cameraY, template->trainerRange_berryTreeId); // light sprite instead

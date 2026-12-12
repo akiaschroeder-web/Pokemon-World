@@ -1079,6 +1079,7 @@ gStdScripts_End::
 	.include "data/scripts/hns_maps.inc"
 @ Pokémon World: Kanto's time skip (FireRed's Kanto -> the Gold/Silver-era one)
 	.include "data/scripts/kanto_time_skip.inc"
+	.include "data/scripts/unova_time_skip.inc"
 
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"
