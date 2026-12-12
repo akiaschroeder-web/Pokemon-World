@@ -43,6 +43,7 @@ EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 
 #include "data/pokemon/item_effects.h"
 #include "items_unova_icons.h"
+#include "items_unova2_icons.h"
 #include "items_galar_icons.h"
 #include "data/items.h"
 #include "overworld.h"

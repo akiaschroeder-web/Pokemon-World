@@ -845,6 +845,7 @@ def main():
         # Black 2, first pass: its 3D maps, walkable grids and warps. People, scripts, trainers, wild
         # Pokémon, music, cutscenes and rails come in later passes (their code tables are Black's).
         vmdata.load_tm_remap(rom)
+        bw_items.write_b2(rom, decode_text, text_plain)   # its own key items, which items.h then knows
         item_names = [vmdata.scripts_plain(s) for s in decode_text(rom.narc('a/0/0/2')[64])]
         known_items = vmdata.const_names('include/constants/items.h', 'ITEM_')
 

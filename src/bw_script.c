@@ -1487,6 +1487,7 @@ static u8 BwBattleCode(void)
 // --- Black's Pokédex state (0x1CE-0x1D2): its save keeps a National Dex bit ([dex+4] bit 0, 0x0200ca28 /
 // 0x0200ca38) and a field at bits 1..10 (0x0200ca40). Ours: BW flags past Black's own (2765-2778 unused).
 #define BW_NATIONAL_DEX_FLAG  2777
+#define BW_POKEDEX_FLAG       2402   // set just before "obtained the Pokédex!" in both games (zones 396 / 427)
 #define BW_DEX_MODE1_FLAG     2776
 
 enum { BW_DEX_NATIONAL_CAUGHT, BW_DEX_UNOVA_SEEN, BW_DEX_UNOVA_CAUGHT };
@@ -2950,7 +2951,15 @@ again:
             }
             break;
         }
-        case 0x23: { u16 id = BwFlagId(Read16()); if (id) FlagSet(id); break; }
+        case 0x23: // FlagSet
+        {
+            u16 fl = Read16(), id = BwFlagId(fl);
+            if (id)
+                FlagSet(id);
+            if (fl == BW_POKEDEX_FLAG)   // the Pokédex given (Black: Juniper; Black 2: Bianca): ours, the
+                FlagSet(FLAG_SYS_POKEDEX_GET);   // expansion's, the one every region shares
+            break;
+        }
         case 0x24: { u16 id = BwFlagId(Read16()); if (id) FlagClear(id); break; }
         case 0x25: { u16 fl = Read16(); BwVarSet(Read16(), BwFlagGet(fl)); break; }
         case 0x26: { u16 v = Read16(); BwVarSet(v, BwVarGet(v) + BwFlex(Read16())); break; }
@@ -4725,7 +4734,11 @@ again:
             BwVarSet(countDest, count);
             break;
         }
-        case 0x1D0: FlagSet(BW_HELPER_FLAG(BW_NATIONAL_DEX_FLAG)); break;     // PokeDex.GiveNational (Black 0x0215afe0)
+        case 0x1D0: // PokeDex.GiveNational (Black 0x0215afe0): Unova's own record, and ours goes National
+            FlagSet(BW_HELPER_FLAG(BW_NATIONAL_DEX_FLAG));
+            FlagSet(FLAG_SYS_POKEDEX_GET);
+            EnableNationalPokedex();
+            break;
         case 0x1D1: BwVarSet(Read16(), FlagGet(BW_HELPER_FLAG(BW_NATIONAL_DEX_FLAG))); break;   // PokeDex.HasNational (0x0215aff4)
         // PokeDex.SetMode (Black 0x0215b014): Black's dex bits 1..10 := 1; unverified: what they switch in its Pokédex app
         case 0x1D2: FlagSet(BW_HELPER_FLAG(BW_DEX_MODE1_FLAG)); break;

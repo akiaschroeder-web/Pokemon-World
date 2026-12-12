@@ -16915,6 +16915,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_MYSTERY_EGG]  = HNS_KEY_ITEM("Mystery Egg", "Obtained from MR.\nPOKéMON. Who knows\nwhat's inside?", MysteryEgg),
 #undef HNS_KEY_ITEM
 #include "items_unova.h" // Pokémon World: Pokémon Black's key items (generated)
+#include "items_unova2.h" // Pokémon World: Pokémon Black 2's own key items (generated)
 #include "items_galar.h" // Pokémon World: Sword and Shield Ultimate Plus's own items (generated)
 
     // Pokémon World: each region's Town Map. ITEM_TOWN_MAP is Kanto's; using one opens its
