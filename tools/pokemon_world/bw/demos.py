@@ -169,7 +169,11 @@ def load_bca(buf):
         p = c + 4
         if flags & 1:
             continue
-        trans, rot, scale = [None] * 3, None, [None] * 3
+        # absent parts: identity (flags 0x2 / 0x40 / 0x200) or the model's own value (0x4 / 0x80 / 0x400:
+        # None, anim_node takes it from the bind matrix)
+        trans = [('const', 0.0)] * 3 if flags & 2 else [None] * 3
+        rot = ('const', [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) if flags & 0x40 else None
+        scale = [('const', 1.0)] * 3 if flags & 0x200 else [None] * 3
         if not flags & 6:
             for k in range(3):
                 if flags & (8 << k):
@@ -199,9 +203,13 @@ def anim_node(curves, node, frame, bind):
     if node not in curves:
         return bind
     trans, rot, scale = curves[node]
+    # the bind matrix is T * R * S: its columns' lengths are the model's scale, divided out they are its
+    # rotation (before, a part without a rotation track took the whole 3x3, so its scale landed twice:
+    # Black's intro town shrank 0.1 twice and its houses drew at 1/100)
+    bs = [max(1e-9, sum(bind[r][c] ** 2 for r in range(3)) ** 0.5) for c in range(3)]
     t = [_sample(trans[k], bind[k][3], frame) for k in range(3)]
-    r = _sample(rot, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], frame) if rot else [[bind[r][c] for c in range(3)] for r in range(3)]
-    s = [_sample(scale[k], 1.0, frame) for k in range(3)]
+    r = _sample(rot, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], frame) if rot else [[bind[r][c] / bs[c] for c in range(3)] for r in range(3)]
+    s = [_sample(scale[k], bs[k], frame) for k in range(3)]
     m = nitro.ident()
     for i in range(3):
         for j in range(3):

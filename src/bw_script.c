@@ -5136,6 +5136,7 @@ static bool8 BwScript_Native(void)
 // a new game in Unova plays it before the room's first scene (new_game.c sets this).
 #define BW_INTRO_DEMO 100
 EWRAM_DATA bool8 gBwIntroDemoPending = FALSE;
+EWRAM_DATA u16 gBwDebugDemo = 0;    // the test harness: a 3D cutscene to play before the next scene
 
 static void StartIntroDemo(void)
 {
@@ -5169,6 +5170,21 @@ static bool32 StartScript(u16 zone, u16 scrid, bool32 immediate)
         return FALSE;
     if (!immediate && gBwIntroDemoPending)
         StartIntroDemo();
+    else if (!immediate && gBwDebugDemo)
+    {
+        u32 i;
+        for (i = 0; i < BW_COUNT(DemoFrames); i++)
+        {
+            if (BW_TAB(DemoFrames)[i][0] == gBwDebugDemo)
+            {
+                sVm.demoFrames = BW_TAB(DemoFrames)[i][1];
+                sVm.demoWaited = 0;
+                Web3D_PlayDemo(gBwDebugDemo);
+                sVm.wait = BW_WAIT_DEMO;
+            }
+        }
+        gBwDebugDemo = 0;
+    }
     return TRUE;
 }
 

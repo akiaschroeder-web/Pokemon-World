@@ -7,6 +7,8 @@
 #include "fieldmap.h"
 #include "heal_location.h"
 #include "overworld.h"
+#include "task.h"
+#include "platform/web3d.h"
 #include "pokemon_world.h"
 #include "unova_time_skip.h"
 #include "constants/heal_locations.h"
@@ -201,6 +203,31 @@ extern bool8 gBwIntroDemoPending;
 EMSCRIPTEN_KEEPALIVE void Web_DebugIntroDemo(int on)
 {
     gBwIntroDemoPending = on != 0;
+}
+
+// the same for any 3D cutscene of the current Unova's (bw/demos.py's ids)
+extern u16 gBwDebugDemo;
+EMSCRIPTEN_KEEPALIVE void Web_DebugPlayDemo(int id)
+{
+    gBwDebugDemo = id;
+}
+
+// or right away, over the field (just to look at it: a task runs its frames, nothing waits for it)
+static void Task_DebugDemo(u8 taskId)
+{
+    u32 waited = gTasks[taskId].data[1];
+    if (!Web3D_StepDemo(gTasks[taskId].data[0], &waited))
+        DestroyTask(taskId);
+    else
+        gTasks[taskId].data[1] = waited;
+}
+
+EMSCRIPTEN_KEEPALIVE void Web_DebugShowDemo(int id)
+{
+    u8 taskId = CreateTask(Task_DebugDemo, 80);
+    gTasks[taskId].data[0] = 1600;      // longer than any; the page stops at the clip's end
+    gTasks[taskId].data[1] = 0;
+    Web3D_PlayDemo(id);
 }
 
 // the test harness: the ship's switch to later Unova without the trip
