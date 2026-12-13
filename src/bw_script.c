@@ -292,6 +292,50 @@ static u8 *MoveListFor(u8 localId)
 #define BW_DYN_ACTORS 8
 #define BW_DYN_LOCALID_FIRST 0xE0
 static u16 sDynActors[BW_DYN_ACTORS];   // BW actor id + 1 (0 = free)
+// Actors a Black 2 command made talkable (the grotto's Pokémon or item ball, 0x2E6): {actor + 1, script id}.
+// Reset with the map, like sDynActors.
+static u16 sActorTalk[4][2];
+static u16 sActorTalkScript;
+
+static void ActorTalkSet(u16 actor, u16 scrid)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sActorTalk); i++)
+    {
+        if (sActorTalk[i][0] == 0 || sActorTalk[i][0] == actor + 1)
+        {
+            sActorTalk[i][0] = actor + 1;
+            sActorTalk[i][1] = scrid;
+            return;
+        }
+    }
+}
+
+// event_object_movement.c: an actor a script added (ActorNew, NewActorGfx), kept when off screen
+bool32 BwScript_IsDynActor(u8 localId)
+{
+    return localId >= BW_DYN_LOCALID_FIRST && localId < BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS
+        && sDynActors[localId - BW_DYN_LOCALID_FIRST] != 0;
+}
+
+// event_object_movement.c: talking to one of them runs its script; NULL for any other object
+extern const u8 PW_Unova_EventScript_ActorTalk[];
+const u8 *BwScript_ActorTalkScript(u8 localId)
+{
+    u32 i, actor;
+    if (localId < BW_DYN_LOCALID_FIRST || localId >= BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS)
+        return NULL;
+    actor = sDynActors[localId - BW_DYN_LOCALID_FIRST];
+    for (i = 0; actor && i < ARRAY_COUNT(sActorTalk); i++)
+    {
+        if (sActorTalk[i][0] == actor)
+        {
+            sActorTalkScript = sActorTalk[i][1];
+            return PW_Unova_EventScript_ActorTalk;
+        }
+    }
+    return NULL;
+}
 
 #include "data/bw_obj_gfx.h"   // BW_TAB(ObjGfx): BW objCode -> our graphics id (bw/sprites.py)
 #include "data/b2_obj_gfx.h"   // Black 2's
@@ -1040,6 +1084,8 @@ void BwScript_ObjectsPending(void)
 static u32 BwObjCodeGfx(u16 objCode)
 {
     u32 i, gfx = OBJ_EVENT_GFX_BOY_1;
+    if (objCode & 0x8000)                   // NewActorGfx: our graphics id itself
+        return objCode & 0x7FFF;
     for (i = 0; i < BW_COUNT(ObjGfx); i++)
         if (BW_TAB(ObjGfx)[i][0] == objCode)
             gfx = BW_TAB(ObjGfx)[i][1];
@@ -1076,6 +1122,12 @@ static void NewActor(u16 x, u16 z, u16 dir, u16 actor, u16 objCode)
         if (o)
             ActorTurn(o, dir);
     }
+}
+
+// an actor with our graphics id (a Pokémon's look: OBJ_EVENT_MON + species), not one of Black's OBJ codes
+static void NewActorGfx(u16 x, u16 z, u16 dir, u16 actor, u16 gfx)
+{
+    NewActor(x, z, dir, actor, 0x8000 | gfx);
 }
 
 // A zone we split over several maps (Driftveil, Mistralton...): a scene on one of them naming one of
@@ -1489,10 +1541,14 @@ static bool32 B2HasBadge(u32 b, bool32 inItsGym)
 }
 
 static bool32 B2GimmickOp(u16 op);    // the gyms' gimmicks (bw_cmds_b.inc)
+static bool32 B2SideOp(u16 op);       // the grottoes... (bw_cmds_f.inc)
+// a Black 2 command of ours has started a map change or a battle: the script stops for now (as Black's
+// commands' `return TRUE` in Run)
+static bool8 sB2Yield;
 
 static bool32 B2OwnOp(u16 op)
 {
-    if (B2GimmickOp(op))
+    if (B2GimmickOp(op) || B2SideOp(op))
         return TRUE;
     switch (op)
     {
@@ -3115,7 +3171,14 @@ again:
             B2Skip(f);
         op = Read16();
         if (BW_B2 && (op = B2Op(op)) == 0xFFFF)
-            continue;   // a Black 2 command with no handler here yet: its parameters skipped
+        {
+            if (sB2Yield)
+            {
+                sB2Yield = FALSE;
+                return TRUE;
+            }
+            continue;   // done by B2OwnOp, or a Black 2 command with no handler here yet: its parameters skipped
+        }
 #ifdef PLATFORM_WEB
         if (gBwRefTrace)
             RefTrace(op, f->code + f->pc, f->size - f->pc);
@@ -5437,6 +5500,23 @@ void Script_BwFollowerTalk(struct ScriptContext *ctx)
     ctx->waitAfterCallNative = TRUE;
 }
 
+// Talking to an actor a Black 2 command made talkable (BwScript_ActorTalkScript): its script, in the zone you're in
+void Script_BwActorTalk(struct ScriptContext *ctx)
+{
+    const struct BwZoneMap *m = CurrentZoneMap();
+    if (!m || !sActorTalkScript || !StartScript(m->zone, sActorTalkScript, FALSE))
+        return;
+    SetupNativeScript(ctx, BwScript_Native);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+// field_control_avatar.c: a step in Unova - later Unova's grottoes (bw_cmds_f.inc)
+void BwScript_B2Step(void)
+{
+    if (BW_B2)
+        B2GrottoStep();
+}
+
 // bwscript <zone>, <script id>: runs BW script `id` of BW zone `zone` (asm/macros/event.inc).
 void Script_BwScript(struct ScriptContext *ctx)
 {
@@ -5568,6 +5648,7 @@ void BwScript_OnEnterMap(void)
     if (!gBwCameraTransition)
     {
         memset(sDynActors, 0, sizeof(sDynActors));
+        memset(sActorTalk, 0, sizeof(sActorTalk));
         memset(sMoveOwner, 0, sizeof(sMoveOwner));
         sCompanionsSpawned = FALSE;
         sBwMovedCount = 0;          // 0x1EA / 0x1EB's moves: Black reloads the zone's records

@@ -821,6 +821,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             if (BwScript_RuinsStep())
                 return TRUE;
             BwDaycare_OnStep();
+            BwScript_B2Step();
             if (BwDaycare_EggCycleStep())
             {
                 IncrementGameStat(GAME_STAT_HATCHED_EGGS);

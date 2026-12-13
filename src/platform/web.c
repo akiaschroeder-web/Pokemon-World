@@ -124,6 +124,12 @@ EMSCRIPTEN_KEEPALIVE const u32 *Web_DebugAddresses(void)
 // Debugging (the test harness): log every Unova script command in the same form as the reference
 // trace of Pokémon Black (see bw_script.c, gBwRefTrace).
 #include "bw_script.h"
+void BwScript_DebugGrotto(int v);
+EMSCRIPTEN_KEEPALIVE void Web_DebugGrotto(int v)
+{
+    BwScript_DebugGrotto(v);
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_BwRefTrace(void)
 {
     gBwRefTrace = TRUE;

@@ -15,6 +15,8 @@ Black 2's area commands (opcodes 1000 on) depend on the zone: b2_ext_param_reads
 
 python3 tools/pokemon_world/bw/b2_opmap.py   (needs /tmp/bw_derive_code.pkl and /tmp/b2_derive_code.pkl:
     derive_param_sizes.py makes them, --game b2 for Black 2's)
+python3 tools/pokemon_world/bw/b2_opmap.py --saved   (no code match: the last match, b2_opmap.json, with
+    NOT_BLACKS and IS_BLACKS applied again - for a change to those two lists)
 """
 
 import collections
@@ -171,6 +173,8 @@ NOT_BLACKS = {
     0x18F,  # (n) 0x021ab004: Driftveil Gym (overlay 102) - not Black's 0x18E
     0x2A2,  # Humilau Gym (overlay 101) - not Black's 0x24F
     0x2A3,  # Humilau Gym (overlay 101) - not Black's 0x24F
+    0x297,  # (species, level, form, flags) 0x021ae3f0: the Hidden Grotto's wild battle (0x021a18d4) -
+            # not Black's 0x86 (a multi trainer battle), which reads the same sizes
 }
 
 
@@ -249,5 +253,10 @@ def write(opmap, r2):
 
 
 if __name__ == '__main__':
-    m, r2 = match()
-    write(m, r2)
+    import sys
+    if sys.argv[1:] == ['--saved']:
+        saved = {int(k, 16): int(v, 16) for k, v in json.load(open(os.path.join(HERE, 'b2_opmap.json'))).items()}
+        write(saved, json.load(open(os.path.join(HERE, 'b2_param_reads.json'))))
+    else:
+        m, r2 = match()
+        write(m, r2)

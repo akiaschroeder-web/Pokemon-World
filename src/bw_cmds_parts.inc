@@ -7,3 +7,4 @@
 #include "bw_cmds_c.inc"
 #include "bw_cmds_d.inc"
 #include "bw_cmds_e.inc"
+#include "bw_cmds_f.inc"

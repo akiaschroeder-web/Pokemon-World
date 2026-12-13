@@ -13,6 +13,17 @@ struct Unova2Save
     u8 flags[UNOVA2_FLAGS_COUNT / 8];
     u8 trainerFlags[UNOVA2_TRAINER_FLAGS_COUNT / 8];
     u16 vars[UNOVA2_VARS_COUNT];
+    // Black 2's Hidden Grottoes (its save block 0x42 +0xCC; src/bw_cmds_f.inc). After the rest so older
+    // saves still load: their sector holds zeros here (no grotto set up yet).
+    struct
+    {
+        u16 state[20];       // bit 0 something there, bits 1-4 its slot (0-2 Pokémon, 3-6 item, 7-10 hidden item), bits 5-6 the variant
+        u8 femaleRoll[20];   // rand(100) at filling: the Pokémon is female when it's under its female %
+        u8 current;          // the grotto the player went into
+        u8 ready;            // stocked once
+        u8 steps;            // steps; each 256th is a refill chance
+        u8 spare;
+    } grotto;
 };
 
 extern struct Unova2Save gUnova2Save;

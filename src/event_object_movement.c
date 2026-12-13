@@ -3505,6 +3505,10 @@ void RemoveObjectEventsOutsideView(void)
                 continue;
             if (IsOWEDespawnExempt(objectEvent))
                 continue;
+            // Pokémon World: an actor one of Black's scripts added has no template to come back from
+            // (Black's field never drops its actors): kept while off screen
+            if (BwScript_IsDynActor(objectEvent->localId))
+                continue;
 
             RemoveObjectEventIfOutsideView(objectEvent);
         }
@@ -4230,6 +4234,10 @@ static const u8 *GetObjectEventScriptPointerByLocalIdAndMap(u8 localId, u8 mapNu
 
 const u8 *GetObjectEventScriptPointerByObjectEventId(u8 objectEventId)
 {
+    // Pokémon World: an actor one of Black 2's scripts added and made talkable (src/bw_script.c)
+    const u8 *bw = BwScript_ActorTalkScript(gObjectEvents[objectEventId].localId);
+    if (bw)
+        return bw;
     return GetObjectEventScriptPointerByLocalIdAndMap(gObjectEvents[objectEventId].localId, gObjectEvents[objectEventId].mapNum, gObjectEvents[objectEventId].mapGroup);
 }
 

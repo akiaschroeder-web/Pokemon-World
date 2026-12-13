@@ -89,6 +89,11 @@ PW_Unova2_Text_AllAboardOneIsland:
 @ the gate, then Black 2's own search for Bianca goes on (its zone 427 script 18 leaves work 0x40A1 at 1
 @ and its flags 744 and 745 set)
 @ Talking to Black 2's companion (Hugh around Aspertia): its own talk script (src/bw_script.c, 0x250)
+@ Talking to an actor a Black 2 command made talkable (the Hidden Grotto's Pokémon or item ball): its script
+PW_Unova_EventScript_ActorTalk::
+	callnative Script_BwActorTalk
+	end
+
 PW_Unova2_EventScript_FollowerTalk::
 	lock
 	faceplayer
