@@ -382,6 +382,7 @@ static const u16 sB2G3dZones[][2] =
     {98, B2_GIM(CLAY_ENTRANCE)},
     {97, B2_GIM(CLAY)},
     {121, B2_GIM(DRAYDEN)},
+    {473, B2_GIM(MARLON)},
     {488, B2_GIM(BURGH)},
     {455, B2_GIM(ROXIE)},
     {502, B2_GIM(ROXIE)},
@@ -563,6 +564,7 @@ static void B2ClayElevator(u16 n);
 static void B2DraydenArrowsSet(void);
 static void B2DraydenRide(u16 way);
 static void B2DraydenRoar(u16 n);
+static void B2MarlonSplash(u32 obj);
 static bool32 B2GimmickOp(u16 op)
 {
     bool32 elesa = sBwG3dKey == B2_GIM(ELESA);
@@ -644,6 +646,14 @@ static bool32 B2GimmickOp(u16 op)
         B2ClayLookout(k, BwFlex(Read16()));
         return TRUE;
     }
+    case 0x2A2: // () 0x021ab178 -> ov101 0x021eee48: Marlon's splash where the player is (object 21, SE 0x8D7)
+        if (sBwG3dKey == B2_GIM(MARLON))
+            B2MarlonSplash(21);
+        return TRUE;
+    case 0x2A3: // () 0x021ab190 -> ov101 0x021eeee0: the spray after it (object 22)
+        if (sBwG3dKey == B2_GIM(MARLON))
+            B2MarlonSplash(22);
+        return TRUE;
     case 0x2A4: // () 0x02157bb4 -> ov99 0x021eec98: Opelucid Gym's dragon made (ours: with the zone) - its
     case 0x2A8: // fog (0x2A9 on, 0x2A8 off: ov99 0x021efb8c / 0x021efb70; ours draws none)
     case 0x2A9:
@@ -1161,6 +1171,7 @@ static void B2SkylaTick(void);
 static void B2ClayEntranceInit(void);
 static void B2ClayInit(void);
 static void B2DraydenInit(void);
+static void B2MarlonInit(void);
 
 static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each overlay's 0x021f36c0)
 {
@@ -1187,6 +1198,9 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
         break;
     case B2_GIM(DRAYDEN):            // Black 2's overlay 99 0x021eec98 (0x2A4)
         B2DraydenInit();
+        break;
+    case B2_GIM(MARLON):             // Black 2's overlay 101 0x021eec80 -> 0x021eef6c
+        B2MarlonInit();
         break;
     case BW_GIM_STRIATON:            // overlay 42 0x021f36c0
         for (i = 0; i < 9; i++)
@@ -2158,6 +2172,7 @@ static void B2BurghStartScript(void)
 // Walking at a pod (field_control_avatar.c: holding the way you face): 0x021eedb4's test - in the
 // hall the pod's middle two tiles ahead that way, on your floor; in the room the pod a tile ahead
 static bool32 B2ClayBeltPush(u32 w);
+static bool32 B2MarlonPush(u32 w);
 
 bool32 BwScript_GimmickPush(u8 dir)
 {
@@ -2168,6 +2183,8 @@ bool32 BwScript_GimmickPush(u8 dir)
     s16 ox, oy;
     if (sBwG3dKey == B2_GIM(CLAY) && dir <= DIR_EAST && sWay[dir] != 0xFF)
         return B2ClayBeltPush(sWay[dir]);
+    if (sBwG3dKey == B2_GIM(MARLON) && dir <= DIR_EAST && sWay[dir] != 0xFF)
+        return B2MarlonPush(sWay[dir]);
     if (sBwG3dKey != B2_GIM(BURGH) || dir > DIR_EAST || sWay[dir] == 0xFF || sB2Burgh.pod)
         return FALSE;
     zone = BwScript_CurrentZone();
@@ -3187,6 +3204,332 @@ static bool32 B2DraydenSpriteY(const struct Sprite *sprite, s32 *y)
     return FALSE;
 }
 
+// --- Black 2: Humilau Gym, Marlon's lily pads (overlay 101; a/2/7/6, B2_GIM_MARLON). Objects 0-10 the pads
+// (3 by 3 tiles, floating a quarter tile down), 11-20 the water, 21 / 22 Marlon's splash (0x2A2 / 0x2A3).
+// Walking from a pad's boarding place (sB2MarlonEntry: a dock tile beside a pad's edge) the way it floats,
+// you step on and it floats on until its reach (0x021ef7bc: the middle goes reach - 3 tiles) or a pad in the
+// way, which it bumps and pushes on to where it would have stopped (0x021efa04). Only the pad you're on can
+// be walked on (Black 2 adds its ground as a plus, 0x021f01d4 / 0x021f0254, and takes it away once you're
+// off, 0x021eed00 -> 0x021f0194). The pads' places are the Gym's work (Black 2's gimmick work 0x26; ours
+// BwGimmickWork(), both kept until you leave); once you've ridden back from Marlon's pad (entry 3) the Gym
+// starts with the second set (save 0x26 -> ours B2 var 0x41EF, which Black 2 never uses).
+// Not done: the pad's sway as you cross it (0x021efcb4) and its bob as it floats (0x021ef8ac's arc).
+#define B2_MARLON_RODE_BACK 0x41EF
+static EWRAM_DATA struct
+{
+    u8 state, entry, pad, other, way;
+    u8 left, otherLeft, sub;
+    s8 dx, dz;
+    s32 from[3], ofrom[3];
+} sB2Mar = {0};
+
+static u32 *B2MarlonWork(void)       // [0-10] the pads' middles (x | z << 8 | set), [11] the pad you're on + 1
+{
+    u32 *w = BwGimmickWork();
+    if (!w[0])
+    {
+        u32 i, set = BwVarGet(B2_MARLON_RODE_BACK) == 1;
+        for (i = 0; i < 11; i++)
+            w[i] = sB2MarlonPad[set][i][0] | sB2MarlonPad[set][i][1] << 8 | 0x10000;
+        w[11] = 0;
+    }
+    return w;
+}
+
+static void B2MarlonPadPos(u32 pad, s32 *pos)
+{
+    u32 v = B2MarlonWork()[pad];
+    pos[0] = ((v & 0xFF) << 16) + 0x8000;
+    pos[1] = -0x4000;
+    pos[2] = (((v >> 8) & 0xFF) << 16) + 0x8000;
+}
+
+static s32 B2MarlonPadAt(s32 x, s32 z)   // 0x021ef630: the pad whose middle is there, or -1
+{
+    u32 i, *w = B2MarlonWork();
+    for (i = 0; i < 11; i++)
+        if ((s32)(w[i] & 0xFF) == x && (s32)((w[i] >> 8) & 0xFF) == z)
+            return i;
+    return -1;
+}
+
+static bool32 B2MarlonOnPad(u32 pad, s32 x, s32 z)   // its plus
+{
+    u32 v = B2MarlonWork()[pad];
+    s32 cx = v & 0xFF, cz = (v >> 8) & 0xFF;
+    return (x == cx && abs(z - cz) <= 1) || (z == cz && abs(x - cx) <= 1);
+}
+
+static void B2MarlonGround(u32 pad, bool32 on)   // 0x021f0254 / 0x021f0194
+{
+    u32 v = B2MarlonWork()[pad];
+    s32 cx = v & 0xFF, cz = (v >> 8) & 0xFF, k;
+    s16 ox, oy;
+    static const s8 sPlus[5][2] = {{0, 0}, {0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+    BwScript_ZoneOrigin(&ox, &oy);
+    for (k = 0; k < 5; k++)
+        MapGridSetMetatileImpassabilityAt(cx + sPlus[k][0] - ox + MAP_OFFSET, cz + sPlus[k][1] - oy + MAP_OFFSET, !on);
+}
+
+static void B2MarlonPlayerTile(s32 *x, s32 *z)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 ox, oy;
+    BwScript_ZoneOrigin(&ox, &oy);
+    *x = pl->currentCoords.x - MAP_OFFSET + ox;
+    *z = pl->currentCoords.y - MAP_OFFSET + oy;
+}
+
+static void B2MarlonInit(void)       // 0x021eef6c
+{
+    u32 i;
+    s32 pos[3] = {0, -0x4000, 0};
+    for (i = 0; i < 11; i++)
+    {
+        s32 p[3];
+        B2MarlonPadPos(i, p);
+        BwG3dSetPos(i, p);
+        BwG3dPlay(i, 0, FALSE, 0);   // swaying, looped
+        BwG3dLoop(i, 0, TRUE);
+        if (BwG3dHas(i, 1))
+            BwG3dValid(i, 1, FALSE);
+    }
+    for (i = 11; i < 21; i++)        // the water, at the pads' height
+    {
+        u32 j;
+        BwG3dSetPos(i, pos);
+        for (j = 0; j < 2; j++)
+            if (BwG3dHas(i, j))
+            {
+                BwG3dPlay(i, j, FALSE, 0);
+                BwG3dLoop(i, j, TRUE);
+            }
+    }
+    BwG3dShow(21, FALSE);
+    BwG3dShow(22, FALSE);
+    if (B2MarlonWork()[11])          // back from a battle on a pad: its ground again
+        B2MarlonGround(B2MarlonWork()[11] - 1, TRUE);
+}
+
+static void B2MarlonTick(void)       // 0x021eed00: off the pad, its ground goes
+{
+    u32 *w;
+    s32 x, z;
+    if (BwScript_CurrentZone() != 473 || sB2Mar.state)
+        return;
+    w = B2MarlonWork();
+    if (!w[11])
+        return;
+    B2MarlonPlayerTile(&x, &z);
+    if (!B2MarlonOnPad(w[11] - 1, x, z))
+    {
+        B2MarlonGround(w[11] - 1, FALSE);
+        w[11] = 0;
+    }
+}
+
+static void B2MarlonSplash(u32 obj)  // 0x021eee48 / 0x021eeee0
+{
+    s32 pos[3], x, z;
+    u32 j;
+    B2MarlonPlayerTile(&x, &z);
+    pos[0] = (x << 16) + 0x8000;
+    pos[1] = 0;
+    pos[2] = (z << 16) + 0x8000;
+    BwG3dSetPos(obj, pos);
+    BwG3dShow(obj, TRUE);
+    for (j = 0; j < 3; j++)
+        if (BwG3dHas(obj, j))
+        {
+            BwG3dPlay(obj, j, FALSE, 0);
+            BwG3dLoop(obj, j, FALSE);
+        }
+    if (obj == 21)
+        PlayBwSE(0x8D7, 0);
+}
+
+static bool8 B2MarlonRideNative(void)   // 0x021ef300
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 *w = B2MarlonWork();
+    s32 pos[3];
+    switch (sB2Mar.state)
+    {
+    case 1:                          // 0x021f01d4: its ground; you step on
+        B2MarlonGround(sB2Mar.pad, TRUE);
+        w[11] = sB2Mar.pad + 1;
+        if (pl->heldMovementActive && !ObjectEventClearHeldMovementIfFinished(pl))
+            break;                   // (a turn first)
+        if (ObjectEventSetHeldMovement(pl, GetWalkNormalMovementAction(OurDir(sB2Mar.way))))
+            break;
+        sB2Mar.sub = 0;
+        sB2Mar.state = 2;
+        break;
+    case 2:
+        if (pl->heldMovementActive && !ObjectEventClearHeldMovementIfFinished(pl))
+            break;
+        if (++sB2Mar.sub < 15)       // 0x021ef398: 15 frames
+            break;
+        PlayBwSE(0x87C, 0);
+        B2MarlonGround(sB2Mar.pad, FALSE);
+        B2MarlonPadPos(sB2Mar.pad, sB2Mar.from);
+        sB2Mar.sub = 0;
+        pl->disableAnim = TRUE;
+        sB2Mar.state = 3;
+        // fall through
+    case 3:                          // it floats, carrying you (Black 2: 6 frames a tile; ours a fast step's 8)
+        if (sB2Mar.sub == 0)
+        {
+            if (pl->heldMovementActive && !ObjectEventClearHeldMovementIfFinished(pl))
+                break;
+            if (!sB2Mar.left)
+            {
+                s32 x, z;
+                s16 ox, oy;
+                BwScript_ZoneOrigin(&ox, &oy);     // where the pad has you: a tile in from its edge
+                x = (sB2Mar.from[0] >> 16) - sB2Mar.dx;
+                z = (sB2Mar.from[2] >> 16) - sB2Mar.dz;
+                if (pl->currentCoords.x != x - ox + MAP_OFFSET || pl->currentCoords.y != z - oy + MAP_OFFSET)
+                    MoveObjectEventToMapCoords(pl, x - ox + MAP_OFFSET, z - oy + MAP_OFFSET);
+                pl->disableAnim = FALSE;
+                pl->enableAnim = TRUE;
+                sB2Mar.state = 4;
+                break;
+            }
+            if (ObjectEventSetHeldMovement(pl, GetWalkFastMovementAction(OurDir(sB2Mar.way))))
+                break;
+            sB2Mar.left--;
+        }
+        sB2Mar.sub = (sB2Mar.sub + 1) & 7;
+        memcpy(pos, sB2Mar.from, sizeof(pos));
+        pos[0] += sB2Mar.dx * 0x2000;
+        pos[2] += sB2Mar.dz * 0x2000;
+        memcpy(sB2Mar.from, pos, sizeof(pos));
+        BwG3dSetPos(sB2Mar.pad, pos);
+        break;
+    case 4:                          // there: the pad's new place; a pad bumped floats on (0x021efa04)
+    {
+        u32 v = w[sB2Mar.pad];
+        s32 cx = (sB2Mar.from[0] >> 16), cz = (sB2Mar.from[2] >> 16);
+        w[sB2Mar.pad] = (v & ~0xFFFF) | cx | cz << 8;
+        BwG3dSetPos(sB2Mar.pad, sB2Mar.from);
+        B2MarlonGround(sB2Mar.pad, TRUE);
+        BW_GIM_LOG("[gim] humilau: pad %d now at %d,%d", sB2Mar.pad, cx, cz);
+        if (sB2Mar.other != 0xFF && sB2Mar.otherLeft)
+        {
+            PlayBwSE(0x55A, 0);
+            B2MarlonPadPos(sB2Mar.other, sB2Mar.ofrom);
+            sB2Mar.sub = 0;
+            sB2Mar.state = 5;
+            break;
+        }
+        sB2Mar.state = 6;
+        break;
+    }
+    case 5:
+        sB2Mar.ofrom[0] += sB2Mar.dx * 0x2000;
+        sB2Mar.ofrom[2] += sB2Mar.dz * 0x2000;
+        BwG3dSetPos(sB2Mar.other, sB2Mar.ofrom);
+        if (++sB2Mar.sub < 8)
+            break;
+        sB2Mar.sub = 0;
+        if (--sB2Mar.otherLeft)
+            break;
+        {
+            u32 v = w[sB2Mar.other];
+            w[sB2Mar.other] = (v & ~0xFFFF) | (sB2Mar.ofrom[0] >> 16) | (sB2Mar.ofrom[2] >> 16) << 8;
+            BW_GIM_LOG("[gim] humilau: pad %d pushed to %d,%d", sB2Mar.other, sB2Mar.ofrom[0] >> 16, sB2Mar.ofrom[2] >> 16);
+        }
+        PlayBwSE(0x55A, 0);
+        sB2Mar.state = 6;
+        break;
+    case 6:                          // 0x021ef594: the end (from Marlon's pad: the Gym's second set from now on)
+        if (sB2Mar.entry == 3)
+            BwVarSet(B2_MARLON_RODE_BACK, 1);
+        sB2Mar.state = 0;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void Script_B2MarlonRide(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, B2MarlonRideNative);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+static bool32 B2MarlonPush(u32 way)  // 0x021eedb0: on a boarding place, walking the way its pad floats
+{
+    static const s8 sStep[4][2] = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+    static u8 sBuf[6];
+    u32 i, fn = (u32)(uintptr_t)Script_B2MarlonRide, reach, d;
+    s32 x, z, cx, cz, pad;
+    if (BwScript_CurrentZone() != 473 || sB2Mar.state)
+        return FALSE;
+    B2MarlonPlayerTile(&x, &z);
+    for (i = 0; i < ARRAY_COUNT(sB2MarlonEntry); i++)
+        if (sB2MarlonEntry[i][0] == x && sB2MarlonEntry[i][1] == z && sB2MarlonEntry[i][2] == way)
+            break;
+    if (i == ARRAY_COUNT(sB2MarlonEntry))
+        return FALSE;
+    cx = x + 2 * sStep[way][0];      // 0x021ef668: its middle two tiles on
+    cz = z + 2 * sStep[way][1];
+    pad = B2MarlonPadAt(cx, cz);
+    if (pad < 0)
+        return FALSE;
+    reach = sB2MarlonEntry[i][3];
+    sB2Mar.other = 0xFF;
+    sB2Mar.otherLeft = 0;
+    for (d = 1; d < reach; d++)      // 0x021ef7bc: a pad in the way stops it
+    {
+        s32 o = B2MarlonPadAt(cx + d * sStep[way][0], cz + d * sStep[way][1]);
+        if (o >= 0)
+        {
+            sB2Mar.other = o;
+            sB2Mar.otherLeft = reach > d + 3 ? reach - d - 3 : 0;
+            reach = d;
+            break;
+        }
+    }
+    sB2Mar.entry = i;
+    sB2Mar.pad = pad;
+    sB2Mar.way = way;
+    sB2Mar.dx = sStep[way][0];
+    sB2Mar.dz = sStep[way][1];
+    sB2Mar.left = reach > 3 ? reach - 3 : 0;
+    sB2Mar.state = 1;
+    BW_GIM_LOG("[gim] humilau: entry %d, pad %d floats %d (bumps %d, which goes %d)", i, pad, sB2Mar.left, sB2Mar.other, sB2Mar.otherLeft);
+    sBuf[0] = SCR_OP_CALLNATIVE;
+    sBuf[1] = fn;
+    sBuf[2] = fn >> 8;
+    sBuf[3] = fn >> 16;
+    sBuf[4] = fn >> 24;
+    sBuf[5] = SCR_OP_END;
+    ScriptContext_SetupScript(sBuf);
+    return TRUE;
+}
+
+static bool32 B2MarlonSpriteY(const struct Sprite *sprite, s32 *y)   // on a pad: a quarter tile down
+{
+    u32 *w;
+    s32 x, z;
+    if (sprite != &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
+        return FALSE;
+    w = B2MarlonWork();
+    if (sB2Mar.state >= 3 && sB2Mar.state <= 5)
+    {
+        *y = -0x4000;
+        return TRUE;
+    }
+    if (!w[11])
+        return FALSE;
+    B2MarlonPlayerTile(&x, &z);
+    if (!B2MarlonOnPad(w[11] - 1, x, z))
+        return FALSE;
+    *y = -0x4000;
+    return TRUE;
+}
+
 // --- Black 2: Driftveil Gym, Clay's belts (overlay 96; a/1/3/8, B2_GIM_CLAY). Objects: 0-40 the belts,
 // 41-76 the platforms' lights (a 6 x 6 grid: x 6.5 + 10 c, z 7.5 + 11 r), 77-80 the lookouts' lifts,
 // 81 Clay's elevator, 82 the entrance's elevator, 83-87 Black 2's stand-ins for the riders (the player's
@@ -3738,6 +4081,8 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
         return B2BurghSpriteY(sprite, y);
     if (sBwG3dKey == B2_GIM(DRAYDEN))
         return B2DraydenSpriteY(sprite, y);
+    if (sBwG3dKey == B2_GIM(MARLON))
+        return B2MarlonSpriteY(sprite, y);
     if (sBwG3dKey != BW_GIM_DRIFTVEIL && sBwG3dKey != BW_GIM_DRIFTVEIL_ENTRANCE && sBwG3dKey != B2_GIM(CLAY_ENTRANCE)
      && sBwG3dKey != B2_GIM(CLAY))
         return FALSE;
@@ -3806,6 +4151,8 @@ static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x02
         B2ClayTick();
     if (set == B2_GIM(DRAYDEN))
         B2DraydenTick();
+    if (set == B2_GIM(MARLON))
+        B2MarlonTick();
     if (set == BW_GIM_NIMBASA)
         BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc

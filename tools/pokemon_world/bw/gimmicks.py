@@ -449,6 +449,32 @@ def drayden(rom):
     return out
 
 
+B2_MARLON_ENTRIES = 0x021f05c0  # ov101: 37 x {u8 x, z, way, reach} - where you board a pad (0x021eedb0, 0x021ef7bc)
+B2_MARLON_PADS = (0x021f04b8, 0x021f053c)   # ov101: 11 x {s32 x, y, z} - the pads, first / once ridden back (0x021eef6c)
+
+
+def marlon(rom):
+    """Black 2's Humilau Gym (overlay 101): the lily pads - where you board one (your tile, the way it floats,
+    how far its middle can go plus 3) and the pads' places (tiles of their middles), as C
+    (src/bw_cmds_b.inc's B2Marlon*)."""
+    ov = rom.loadArm9Overlays()[101]
+    d, lo = bytes(ov.data), ov.ramAddress
+    ent = [tuple(d[B2_MARLON_ENTRIES - lo + 4 * i:B2_MARLON_ENTRIES - lo + 4 * i + 4]) for i in range(37)]
+    out = ['', '// Humilau Gym (overlay 101): where you board a pad - your tile, the way it floats (0 up, 1 down, 2 left,',
+           '// 3 right), its reach (0x021f05c0); the pads\' middles, first and once ridden back from Marlon (0x021f04b8, 0x021f053c)',
+           'static const u8 sB2MarlonEntry[37][4] = {%s};' % ', '.join('{%d, %d, %d, %d}' % e for e in ent)]
+    sets = []
+    for t in B2_MARLON_PADS:
+        ps = []
+        for i in range(11):
+            x, y, z = struct.unpack_from('<3i', d, t - lo + 12 * i)
+            assert x & 0xFFFF == 0x8000 and z & 0xFFFF == 0x8000
+            ps.append('{%d, %d}' % (x >> 16, z >> 16))
+        sets.append('{%s}' % ', '.join(ps))
+    out.append('static const u8 sB2MarlonPad[2][11][2] = {%s};' % ', '.join(sets))
+    return out
+
+
 def write(rom):
     """rom: an ndspy NintendoDSRom of Black or Black 2 (its sets, graphics/unova2/gimmicks, b2_gimmicks.h)."""
     import ndspy.narc
@@ -501,6 +527,7 @@ def write(rom):
         header += skyla(rom)
         header += clay(rom)
         header += drayden(rom)
+        header += marlon(rom)
         with open('src/data/b2_gimmicks.h', 'w') as f:
             f.write('\n'.join(header) + '\n')
         return
