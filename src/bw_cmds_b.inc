@@ -180,6 +180,10 @@ static EWRAM_DATA u32 sBwG3dKey = 0;     // the set's key (Black 2's: BW_GIM_SET
 static EWRAM_DATA bool8 sBwAbyssalOn = FALSE;   // 0x135 has run (BwAbyssalScenery)
 static void BwAbyssalScenery(void);
 static void B2SkylaWindStop(void);
+// the Battle Subway platform's train (0x15A subs 0x12-0x14, overlay 21 0x021d0218): kept here so the
+// zone's load script, which runs before the setup, still has it shown (BwSubwayTrainShow)
+static EWRAM_DATA struct { bool8 on, hidden; u8 obj, pos, anim; } sBwSubwayTrain = {0};
+static void BwSubwayTrainShow(void);
 static EWRAM_DATA struct { u8 stop, loop, result; s32 speed; } sBwG3dAnm[BW_G3D_MAX_OBJS][BW_GIM_MAX_ANIMS] = {0};   // speed: frames a tick (fx32)
 static EWRAM_DATA u16 sBwG3dZone = 0;    // zone + 1 the models are set up for (0: set them up again)
 static EWRAM_DATA u32 sBwG3dTickFrame = 0;   // the frame of the last field tick (vblank counter + 1)
@@ -258,6 +262,8 @@ static void BwG3dSetup(u32 set)     // 0x021be760: the unit's objects at 0, show
     sBwG3dKey = 0;
     if (set != BW_GIM_ABYSSAL)
         sBwAbyssalOn = FALSE;
+    if (set != BW_GIM_SUBWAY)
+        sBwSubwayTrain.on = FALSE;
     if (set == 0 || set > BW_GIM_SETS + B2_GIM_SETS)
         return;
     sBwG3dKey = set;
@@ -379,6 +385,7 @@ static const u16 sBwG3dZones[][2] =
     {97, BW_GIM_DRIFTVEIL}, {98, BW_GIM_DRIFTVEIL_ENTRANCE}, {114, BW_GIM_ICIRRUS}, {121, BW_GIM_OPELUCID},
     {278, BW_GIM_NCASTLE}, {47, BW_GIM_BALL_ZORUA}, {53, BW_GIM_BALL}, {346, BW_GIM_BALL}, {389, BW_GIM_NUVEMA_DAY},
     {241, BW_GIM_ABYSSAL}, {242, BW_GIM_ABYSSAL}, {243, BW_GIM_ABYSSAL}, {244, BW_GIM_ABYSSAL},
+    {76, BW_GIM_SUBWAY},
 };
 
 // Black 2's (its zone -> gimmick id table, a/1/0/2: Nimbasa Gym's zone 63 has id 2, whose overlay is 92 -
@@ -1253,6 +1260,9 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
     }
     case BW_GIM_ABYSSAL:             // shown once the zone's script has run 0x135 (its load / resume script,
         BwAbyssalScenery();          // which runs before this setup)
+        break;
+    case BW_GIM_SUBWAY:
+        BwSubwayTrainShow();
         break;
     case BW_GIM_NCASTLE:             // overlay 64 0x021f36c0: both hidden, their animations off
     case BW_GIM_BALL_ZORUA:          // overlay 59 0x021f3868 / 0x021f3794 / 0x021f36c0
@@ -4399,6 +4409,52 @@ static void BwAbyssalScenery(void)
     }
 }
 
+// the train's place (overlay 21 0x021dad70: two, fx32) and which model a play mode's line uses (0x021dad88)
+static void BwSubwayTrainShow(void)
+{
+    static const s32 sPos[2][3] = {{0x2D0000, -0x20000, 0xB6000}, {0x2F0000, -0x30000, 0x97000}};
+    u32 i, j;
+    if (sBwG3dKey != BW_GIM_SUBWAY)
+        return;
+    for (i = 0; i < sBwG3d.objs; i++)
+    {
+        BwG3dShow(i, sBwSubwayTrain.on && !sBwSubwayTrain.hidden && i == sBwSubwayTrain.obj);
+        if (i != sBwSubwayTrain.obj)
+            continue;
+        BwG3dSetPos(i, sPos[sBwSubwayTrain.pos & 1]);
+        for (j = 0; j < 4; j++)              // 0x021d024c: the one animation from its start, the rest off
+        {                                    // (4, as 0x021d029c leaves it: none - the closed pose)
+            BwG3dValid(i, j, j == sBwSubwayTrain.anim);
+            BwG3dLoop(i, j, FALSE);
+            if (j == sBwSubwayTrain.anim)
+                BwG3dPlay(i, j, FALSE, 0);
+        }
+    }
+}
+
+static void BwSubwayTrain(u32 sub, u32 a, u32 b)   // 0x15A's subs 0x12 (line a, place b), 0x13 (animation a),
+{                                                  // 0x14 (hidden a)
+    static const u8 sModel[9] = {0, 2, 4, 4, 6, 1, 3, 5, 5};
+    if (sub == 0x12)
+    {
+        sBwSubwayTrain.on = TRUE;
+        sBwSubwayTrain.hidden = FALSE;
+        sBwSubwayTrain.obj = sModel[a < 9 ? a : 0];
+        sBwSubwayTrain.pos = b;
+        sBwSubwayTrain.anim = 4;
+    }
+    else if (sub == 0x13)
+        sBwSubwayTrain.anim = a < 4 ? a : 4;
+    else
+    {
+        sBwSubwayTrain.hidden = (a != 0);   // 0x021d034c draws it while +1 is 0
+        if (sBwG3dKey == BW_GIM_SUBWAY)
+            BwG3dShow(sBwSubwayTrain.obj, sBwSubwayTrain.on && !sBwSubwayTrain.hidden);
+        return;
+    }
+    BwSubwayTrainShow();
+}
+
 // a sprite a gimmick lifts (Driftveil's lifts and elevators), or an actor on its flight path: the
 // height it stands at (web3d.c)
 bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y)
@@ -6259,9 +6315,11 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             case SUBWAY_SUB(0x18):  // actor a's flag 0x200 cleared
             case SUBWAY_SUB(0x23):  // actor a: 0x0216d5e0(b)
             case SUBWAY_SUB(0x24):  // actor a: 0x0216daf8
-            case SUBWAY_SUB(0x12):  // the zone overlay's platform models (0x021f37c0): not drawn here
-            case SUBWAY_SUB(0x13):  // the trains' doors (0x021f380c -> 0x021d024c / 0x021d028c): not drawn here
-            case SUBWAY_SUB(0x14):
+            case SUBWAY_SUB(0x12):  // the platform's train (overlay 52 0x021f37c0): line a's model at place b
+            case SUBWAY_SUB(0x13):  // its doors' animation a (0x021f380c -> 0x021d024c)
+            case SUBWAY_SUB(0x14):  // hidden a (0x021d028c) - BwSubwayTrain
+                if (!BW_B2)
+                    BwSubwayTrain(sub, a, b);
                 break;
             case SUBWAY_SUB(0x0E):  // the train beaten (block 58 bit 0x021dad36[mode]: 4 5 6 6 - 7 8 9 9; Wi-Fi: 1)
             case SUBWAY_SUB(0x0F):  // set it

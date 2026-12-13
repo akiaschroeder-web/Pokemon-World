@@ -47,12 +47,18 @@ SETS = [
     ('NUVEMA_DAY', 65, 0x021f38f8, "Nuvema Town: the birds (day, a/2/2/8)"),
     ('NUVEMA_NIGHT', 65, 0x021f3918, "Nuvema Town: the birds (evening and night, a/2/2/8)"),
     ('ABYSSAL', None, None, "Abyssal Ruins (zones 241-244): the sea floor's scenery (a/1/9/0)"),
+    ('SUBWAY', None, None, "Battle Subway platform (zone 76): the trains and their doors (a/0/7/5)"),
 ]
 
 # sets whose overlay makes its models without a GFL_G3D_UTIL_SETUP: (resources, objects) as read_setup
 # gives them. ABYSSAL: overlay 57's 0x135 (init 0x021f36c1) loads a/1/9/0 files 0x021f38a8 {1, 3, 5, 2,
 # 4, 6, 0}: models from resources 0-2 (0x021f387c), animations from 3-6 on models 0x021f3888 {0, 1, 2, 0}
+# SUBWAY: the Battle Subway's tool 0x15A subs 0x12-0x14 (overlay 52 0x021f37c0 -> overlay 21 0x021d0218,
+# a field effect of resource set 14, a/0/7/5): train model 0x55 + k (0x021db8cc, b_train01-08), its
+# four door animations 0x7C-0x7F (0x021db8c4, b_train_a1-a4) - one object per train
 MANUAL = {
+    'SUBWAY': ([(75, 0x55 + k) for k in range(8)] + [(75, 0x7C + k) for k in range(4)],
+               [(k, k, [8, 9, 10, 11]) for k in range(8)]),
     'ABYSSAL': ([(190, 1), (190, 3), (190, 5), (190, 2), (190, 4), (190, 6), (190, 0)],
                 [(0, 0, [3, 6]), (1, 1, [4]), (2, 2, [5])]),
 }
