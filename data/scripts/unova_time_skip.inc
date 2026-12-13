@@ -774,3 +774,195 @@ PW_Unova2_Text_JoinOfficeTip:
 	.string "I'll be able to heal your Pokémon.\p"
 	.string "Recommend shops that your visitors\n"
 	.string "will be delighted with!$"
+
+@ ---- Pokéstar Studios (src/bw_cmds_i.inc; Black 2's lines: data/unova2_pokestar.s gB2StarDesk_* and
+@ gB2StarTheater_*, a/0/0/3 files 513 and 514). The soundstage desk (zone 568, script 10817)
+PW_Unova2_EventScript_StarDesk::
+	lock
+	faceplayer
+	callnative B2Star_Pending
+	goto_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_StarRelease
+	callnative B2Star_DebutDue
+	goto_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_StarDebutDue
+	msgbox gB2StarDesk_0, MSGBOX_DEFAULT
+PW_Unova2_EventScript_StarMenu::
+	message gB2StarDesk_2
+	waitmessage
+	dynmultipush gB2StarDesk_25, 0
+	dynmultipush gB2StarDesk_26, 1
+	dynmultipush gB2StarDesk_27, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_StarPick
+	goto_if_eq VAR_RESULT, 1, PW_Unova2_EventScript_StarExplain
+	goto PW_Unova2_EventScript_StarBye
+PW_Unova2_EventScript_StarExplain::
+	msgbox gB2StarDesk_3, MSGBOX_DEFAULT
+	goto PW_Unova2_EventScript_StarMenu
+PW_Unova2_EventScript_StarBye::
+	msgbox gB2StarDesk_10, MSGBOX_DEFAULT
+	release
+	end
+PW_Unova2_EventScript_StarDebutDue::
+	msgbox gB2StarDesk_22, MSGBOX_DEFAULT
+	release
+	end
+PW_Unova2_EventScript_StarPick::
+	message gB2StarDesk_6
+	waitmessage
+	callnative B2Star_PushMovies
+	dynmultipush PW_Unova2_Text_PwtCancel, 127
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 127, PW_Unova2_EventScript_StarBye
+	copyvar VAR_0x8004, VAR_RESULT
+	setvar VAR_0x8005, 0
+	callnative B2Star_MovieText
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	setvar VAR_0x8005, 1
+	callnative B2Star_MovieText
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	msgbox PW_Unova2_Text_StarShootThis, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, PW_Unova2_EventScript_StarPick
+	callnative B2Star_MovieText
+	goto_if_eq VAR_RESULT, FALSE, PW_Unova2_EventScript_StarRental
+	message gB2StarDesk_7
+	waitmessage
+	dynmultipush gB2StarDesk_28, 0
+	dynmultipush gB2StarDesk_29, 1
+	dynmultistack 0, 0, FALSE, 2, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 1, PW_Unova2_EventScript_StarRental
+	goto_if_ne VAR_RESULT, 0, PW_Unova2_EventScript_StarBye
+	msgbox gB2StarDesk_8, MSGBOX_DEFAULT
+	closemessage
+	copyvar VAR_0x8007, VAR_0x8004
+	callnative B2Star_ChooseOwn
+	waitstate
+	callnative B2Star_CheckOwn
+	copyvar VAR_0x8004, VAR_0x8007
+	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_StarBye
+	goto_if_eq VAR_RESULT, 2, PW_Unova2_EventScript_StarBanned
+	setvar VAR_0x8005, 1
+	goto PW_Unova2_EventScript_StarShoot
+PW_Unova2_EventScript_StarBanned::
+	msgbox gB2StarDesk_15, MSGBOX_DEFAULT
+	goto PW_Unova2_EventScript_StarBye
+PW_Unova2_EventScript_StarRental::
+	msgbox gB2StarDesk_9, MSGBOX_DEFAULT
+	setvar VAR_0x8005, 0
+PW_Unova2_EventScript_StarShoot::
+	msgbox gB2StarDesk_11, MSGBOX_DEFAULT
+	setvar VAR_0x8006, 0
+	callnative B2Star_Film
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8006, 1
+	callnative B2Star_Film
+	waitstate
+	callnative B2Star_AfterFilm
+	msgbox gStringVar4, MSGBOX_DEFAULT
+PW_Unova2_EventScript_StarRelease::
+	msgbox gB2StarDesk_12, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PW_Unova2_EventScript_StarReleaseYes
+	msgbox gB2StarDesk_16, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, PW_Unova2_EventScript_StarRelease
+	setvar VAR_0x8004, 0xFE
+	callnative B2Star_Release
+	goto PW_Unova2_EventScript_StarBye
+PW_Unova2_EventScript_StarReleaseYes::
+	setvar VAR_0x8004, 0
+	callnative B2Star_PushScreens
+	goto_if_lt VAR_RESULT, 8, PW_Unova2_EventScript_StarReleaseFree
+	msgbox gB2StarDesk_4, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, PW_Unova2_EventScript_StarRelease
+	message gB2StarDesk_5
+	waitmessage
+	setvar VAR_0x8004, 1
+	callnative B2Star_PushScreens
+	dynmultipush PW_Unova2_Text_PwtCancel, 127
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 127, PW_Unova2_EventScript_StarRelease
+	copyvar VAR_0x8004, VAR_RESULT
+	goto PW_Unova2_EventScript_StarReleaseDo
+PW_Unova2_EventScript_StarReleaseFree::
+	setvar VAR_0x8004, 0xFF
+PW_Unova2_EventScript_StarReleaseDo::
+	callnative B2Star_Release
+	msgbox gB2StarDesk_17, MSGBOX_YESNO
+	release
+	end
+
+@ the theater's reception (zone 574, script 10865): the eight screens' films, Stu Deeoh's first-viewing review
+PW_Unova2_EventScript_StarTheater::
+	lock
+	faceplayer
+	msgbox gB2StarTheater_3, MSGBOX_DEFAULT
+PW_Unova2_EventScript_StarTheaterMenu::
+	message PW_Unova2_Text_StarTheaterHelp
+	waitmessage
+	dynmultipush gB2StarTheater_0, 0
+	dynmultipush gB2StarTheater_1, 1
+	dynmultipush gB2StarTheater_2, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_StarWatch
+	goto_if_ne VAR_RESULT, 1, PW_Unova2_EventScript_StarTheaterBye
+	msgbox gB2StarTheater_4, MSGBOX_DEFAULT
+	goto PW_Unova2_EventScript_StarTheaterMenu
+PW_Unova2_EventScript_StarWatch::
+	setvar VAR_0x8004, 0
+	callnative B2Star_PushScreens
+	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_StarNoFilms
+	message gB2StarTheater_5
+	waitmessage
+	setvar VAR_0x8004, 1
+	callnative B2Star_PushScreens
+	dynmultipush PW_Unova2_Text_PwtCancel, 127
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 127, PW_Unova2_EventScript_StarTheaterBye
+	copyvar VAR_0x8007, VAR_RESULT
+	msgbox gB2StarTheater_7, MSGBOX_DEFAULT
+	closemessage
+	copyvar VAR_0x8004, VAR_0x8007
+	setvar VAR_0x8005, 0
+	callnative B2Star_ReplayLine
+	msgbox PW_Unova2_Text_StarNowShowing, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8006, SPECIES_NONE, PW_Unova2_EventScript_StarReplay
+	showmonpic VAR_0x8006, 10, 3
+PW_Unova2_EventScript_StarReplay::
+	callnative B2Star_ReplayLine
+	goto_if_eq VAR_RESULT, FALSE, PW_Unova2_EventScript_StarReplayEnd
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	addvar VAR_0x8005, 1
+	goto PW_Unova2_EventScript_StarReplay
+PW_Unova2_EventScript_StarReplayEnd::
+	hidemonpic
+	msgbox PW_Unova2_Text_StarTheEnd, MSGBOX_DEFAULT
+	callnative B2Star_Review
+	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_StarTheaterBye
+	msgbox gB2StarTheater_10, MSGBOX_DEFAULT
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	call_if_eq VAR_0x8005, 1, PW_Unova2_EventScript_StarLevelUp
+	msgbox gB2StarTheater_15, MSGBOX_DEFAULT
+	release
+	end
+PW_Unova2_EventScript_StarLevelUp::
+	playfanfare MUS_LEVEL_UP
+	msgbox PW_Unova2_Text_StarLevelUp, MSGBOX_DEFAULT
+	waitfanfare
+	return
+PW_Unova2_EventScript_StarNoFilms::
+	msgbox gB2StarTheater_6, MSGBOX_DEFAULT
+PW_Unova2_EventScript_StarTheaterBye::
+	msgbox gB2StarTheater_8, MSGBOX_DEFAULT
+	release
+	end
+
+@ ours
+PW_Unova2_Text_StarShootThis:
+	.string "Shall we shoot\n“{STR_VAR_1}”?$"
+PW_Unova2_Text_StarTheaterHelp:
+	.string "How may I help you?$"
+PW_Unova2_Text_StarNowShowing:
+	.string "Now showing:\n“{STR_VAR_1}”!$"
+PW_Unova2_Text_StarTheEnd:
+	.string "THE END\pBox office: {STR_VAR_2} billion!$"
+PW_Unova2_Text_StarLevelUp:
+	.string "{PLAYER}'s star power went up!$"

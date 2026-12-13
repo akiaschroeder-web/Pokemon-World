@@ -134,6 +134,12 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugJoin(int v)   // Join Avenue: 1 open + a new 
     BwScript_DebugJoin(v);
 }
 
+void BwScript_DebugStar(int v);
+EMSCRIPTEN_KEEPALIVE void Web_DebugStar(int v)   // Pokéstar Studios: 1 every movie unlocked, 2 + n star points (bw_cmds_i.inc)
+{
+    BwScript_DebugStar(v);
+}
+
 void BwScript_DebugGrotto(int v);
 EMSCRIPTEN_KEEPALIVE void Web_DebugGrotto(int v)
 {

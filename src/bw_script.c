@@ -25,6 +25,7 @@
 #include "bw_rail.h"   // piece "Black's rail system"
 #include "battle.h"
 #include "battle_setup.h"
+#include "battle_controllers.h"
 #include "load_save.h"
 #include "daycare.h"
 #include "event_data.h"
@@ -615,6 +616,7 @@ static u8 *Buffer(u8 index)
 extern const u8 PW_Unova2_EventScript_FollowerTalk[];
 extern const u8 PW_Unova2_EventScript_PwtLeft[], PW_Unova2_EventScript_PwtRight[];   // the PWT's desks (bw_cmds_g.inc)
 extern const u8 PW_Unova2_EventScript_JoinIntro[], PW_Unova2_EventScript_JoinLot[], PW_Unova2_EventScript_JoinOffice[];   // Join Avenue (bw_cmds_h.inc)
+extern const u8 PW_Unova2_EventScript_StarDesk[], PW_Unova2_EventScript_StarTheater[];   // Pokéstar Studios (bw_cmds_i.inc)
 
 static u8 BorrowActor(u16 actor);
 
@@ -5534,6 +5536,12 @@ void Script_BwScript(struct ScriptContext *ctx)
     if (BW_B2 && zone == 490 && (scrid == 3 || scrid == 10696))
     {
         ScriptJump(ctx, scrid == 3 ? PW_Unova2_EventScript_JoinIntro : PW_Unova2_EventScript_JoinLot);
+        return;
+    }
+    // Pokéstar Studios (bw_cmds_i.inc): the soundstage desk, the theater's reception
+    if (BW_B2 && ((zone == 568 && scrid == 10817) || (zone == 574 && scrid == 10865)))
+    {
+        ScriptJump(ctx, zone == 568 ? PW_Unova2_EventScript_StarDesk : PW_Unova2_EventScript_StarTheater);
         return;
     }
     if (BW_B2 && zone == 491 && (scrid == 2 || scrid == 2000))

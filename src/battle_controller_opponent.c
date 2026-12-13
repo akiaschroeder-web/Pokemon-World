@@ -38,6 +38,7 @@
 #include "constants/party_menu.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "pokemon_world.h"
 #include "trainer_hill.h"
 #include "trainer_tower.h"
 #include "test_runner.h"
@@ -463,6 +464,7 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
         }
         else
         {
+            PW_StarBattleForceMove(battler);   // Pokémon World: Pokéstar Studios: the move the player's line called for
             SetFinalChosenTarget(battler, FALSE);
         }
         BtlController_Complete(battler);

@@ -3568,6 +3568,8 @@ static void TryDoEventsBeforeFirstTurn(void)
             BattleScriptExecute(BattleScript_TrainerASlideMsgEnd);
         else if (PW_ShadowBattleFirstTurn())   // Pokémon World: the Shadow story's battle talk
             BattleScriptExecute(BattleScript_PwShadowTalkEnd);
+        else if (PW_StarBattlePreTurn())       // Pokémon World: a Pokéstar Studios scene
+            BattleScriptExecute(BattleScript_PwStarTalkEnd);
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_EVENTS_TRAINER_SLIDE_B:
@@ -3668,6 +3670,9 @@ bool32 EndTurnEvents(void) // Called from Battle Script
 
     for (u32 i = 0; i < 5; i++)
         gBattleCommunication[i] = 0;
+
+    if (gBattleOutcome == 0 && PW_StarBattleCheckEnd())   // Pokémon World: a Pokéstar Studios movie's over
+        gBattleOutcome = B_OUTCOME_WON;
 
     if (gBattleOutcome != 0)
     {
@@ -5172,6 +5177,13 @@ static void HandleEndTurn_BattleWon(void)
 {
     gCurrentActionFuncId = 0;
 
+    if (PW_StarBattleOver())   // Pokémon World: a Pokéstar Studios movie's ending
+    {
+        gBattlescriptCurrInstr = BattleScript_PwStarWrap;
+        gBattleMainFunc = HandleEndTurn_FinishBattle;
+        return;
+    }
+
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
         gSpecialVar_Result = gBattleOutcome;
@@ -5210,6 +5222,13 @@ static void HandleEndTurn_BattleWon(void)
 static void HandleEndTurn_BattleLost(void)
 {
     gCurrentActionFuncId = 0;
+
+    if (PW_StarBattleOver())   // Pokémon World: a Pokéstar Studios movie's ending
+    {
+        gBattlescriptCurrInstr = BattleScript_PwStarWrap;
+        gBattleMainFunc = HandleEndTurn_FinishBattle;
+        return;
+    }
 
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {

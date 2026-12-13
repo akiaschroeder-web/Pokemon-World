@@ -6,6 +6,17 @@
 // Black's own are in SaveBlock1 (unovaFlags); the two games' numbers are separate.
 
 #define UNOVA2_SAVE_MAGIC 0x55325331   // "U2S1"
+// a Pokéstar Studios film (src/bw_cmds_i.inc): what the theater replays
+struct B2StarFilm
+{
+    u8 movie;        // + 1 (0 none)
+    u8 rating;       // 0 bad, 1 good, 2 strange
+    u8 male, own, count, reviewed, bonus, spare;
+    u16 species;     // the starring Pokémon
+    u16 gross;       // box office, billions
+    s16 score;
+    u16 lines[56];   // its lines (src/data/b2_pokestar.h sB2StarText) in order
+};
 
 struct Unova2Save
 {
@@ -47,6 +58,17 @@ struct Unova2Save
         u8 visitorFan[8];      // today's visitors on the road: fan + 1
         u8 visitorPhrase[8];   // what they want
     } join;
+    // Pokéstar Studios (src/bw_cmds_i.inc): star points, per movie (bits) filmed / good ending / own Pokémon
+    // allowed, the best box office, the theater's eight screens and the film waiting for release
+    struct
+    {
+        u16 points;
+        u16 bestGross;
+        u8 filmed[6], good[6], ownOk[6];
+        u8 spare[2];
+        struct B2StarFilm screens[8];
+        struct B2StarFilm pending;
+    } star;
 };
 
 extern struct Unova2Save gUnova2Save;

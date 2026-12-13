@@ -82,5 +82,19 @@ void B2Join_Pick(struct ScriptContext *ctx);
 void B2Join_Do(struct ScriptContext *ctx);
 void B2Join_Status(struct ScriptContext *ctx);
 void B2Pwt_SceneWarp(struct ScriptContext *ctx);
+// Pokéstar Studios (src/bw_cmds_i.inc)
+void BwScript_DebugStar(int v);
+void B2Star_PushMovies(struct ScriptContext *ctx);
+void B2Star_MovieText(struct ScriptContext *ctx);
+void B2Star_ChooseOwn(struct ScriptContext *ctx);
+void B2Star_CheckOwn(struct ScriptContext *ctx);
+void B2Star_Film(struct ScriptContext *ctx);
+void B2Star_AfterFilm(struct ScriptContext *ctx);
+void B2Star_PushScreens(struct ScriptContext *ctx);
+void B2Star_Release(struct ScriptContext *ctx);
+void B2Star_Pending(struct ScriptContext *ctx);
+void B2Star_ReplayLine(struct ScriptContext *ctx);
+void B2Star_Review(struct ScriptContext *ctx);
+void B2Star_DebutDue(struct ScriptContext *ctx);
 
 #endif // GUARD_BW_SCRIPT_H

@@ -9210,6 +9210,13 @@ void BS_PwShadowAfterSnag(void)
         BattleScriptCall(BattleScript_PwShadowTalkRet);
 }
 
+// Pokémon World: a Pokéstar Studios scene's talk (src/bw_cmds_i.inc): the next line, a choice (waits), or done
+void BS_PwStarStep(void)
+{
+    NATIVE_ARGS();
+    PW_StarBattleTalkStep(cmd->nextInstr);
+}
+
 void BS_PwShadowTalkNext(void)
 {
     NATIVE_ARGS();
@@ -12216,6 +12223,8 @@ void BS_EndTurnEvents(void)
         BattleScriptCall(BattleScript_ArenaTurnBeginningRet);
     else if (PW_ShadowBattleEndTurn())   // Pokémon World: the Shadow story's battle talk
         BattleScriptCall(BattleScript_PwShadowTalkRet);
+    else if (PW_StarBattlePreTurn())     // Pokémon World: a Pokéstar Studios scene
+        BattleScriptCall(BattleScript_PwStarTalkRet);
 }
 
 void BS_TryWakeBattlersUproar(void)

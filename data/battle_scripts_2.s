@@ -243,6 +243,22 @@ BattleScript_PwShadowTalkEnd::
 	call BattleScript_PwShadowTalkRet
 	end
 
+@ Pokémon World: a Pokéstar Studios scene (src/bw_cmds_i.inc): its lines, a choice (BS_PwStarStep waits for
+@ it), and at the movie's end its ending
+BattleScript_PwStarTalkRet::
+	callnative BS_PwStarStep
+	printstring STRINGID_TRAINERSLIDE
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_PwStarTalkRet
+BattleScript_PwStarTalkDone::
+	return
+BattleScript_PwStarTalkEnd::
+	call BattleScript_PwStarTalkRet
+	end
+BattleScript_PwStarWrap::
+	call BattleScript_PwStarTalkRet
+	end
+
 BattleScript_WallyBallThrow::
 	printstring STRINGID_GOTCHAPKMNCAUGHTWALLY
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT

@@ -86,6 +86,13 @@ bool32 PW_ShadowBattleFirstTurn(void);
 bool32 PW_ShadowBattleEndTurn(void);
 bool32 PW_ShadowBattleAfterSnag(void);
 bool32 PW_ShadowBattleTalkNext(void);
+bool32 PW_StarBattleActive(void);          // Pokéstar Studios' shoots (src/bw_cmds_i.inc)
+bool32 PW_StarBattlePreTurn(void);
+bool32 PW_StarBattleCheckEnd(void);
+bool32 PW_StarBattleOver(void);
+void PW_StarBattleFaint(u32 battler);
+void PW_StarBattleForceMove(u32 battler);
+void PW_StarBattleTalkStep(const u8 *next);
 bool32 PW_ShadowBattleSwitchIn(u32 battler);   // a line when Vesper sends out Naganadel, then her Boss bird
 bool8 PW_ShadowHoldsMapScenes(void);           // Mission 10 is under way in Oak's Lab: its own scenes wait
 const u8 *PW_ShadowFrameScript(void);          // a Shadow story scene waiting on this map (TryRunOnFrameMapScript)
