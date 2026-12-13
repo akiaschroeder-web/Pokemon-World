@@ -12,6 +12,7 @@
     BW_WAIT_SUBWAY_PARTY, // 0x15A sub 0x12C: the Battle Subway's members chosen (Emerald's frontier choice)
     BW_WAIT_SUBWAY_TALK,  // 0x15A sub 0x135: the subway trainer's line, then its battle
     BW_WAIT_ACTOR_PATH,  // 0x15E: until the actor's flight path has played (BwActorPathStep)
+    BW_WAIT_LIFT_RIDE,   // 0x1BB: until the League lift's ride has played (BwLiftRideStep)
 #endif
 
 #ifdef BW_CMDS_HELPERS
@@ -178,6 +179,7 @@ static EWRAM_DATA struct
 static EWRAM_DATA u32 sBwG3dKey = 0;     // the set's key (Black 2's: BW_GIM_SETS + its id); sBwG3d.set is the page's id
 static EWRAM_DATA bool8 sBwAbyssalOn = FALSE;   // 0x135 has run (BwAbyssalScenery)
 static void BwAbyssalScenery(void);
+static void B2SkylaWindStop(void);
 static EWRAM_DATA struct { u8 stop, loop, result; s32 speed; } sBwG3dAnm[BW_G3D_MAX_OBJS][BW_GIM_MAX_ANIMS] = {0};   // speed: frames a tick (fx32)
 static EWRAM_DATA u16 sBwG3dZone = 0;    // zone + 1 the models are set up for (0: set them up again)
 static EWRAM_DATA u32 sBwG3dTickFrame = 0;   // the frame of the last field tick (vblank counter + 1)
@@ -251,6 +253,8 @@ static void BwG3dSetup(u32 set)     // 0x021be760: the unit's objects at 0, show
     u32 i, j;
     memset(&sBwG3d, 0, sizeof(sBwG3d));
     memset(sBwG3dAnm, 0, sizeof(sBwG3dAnm));
+    if (sBwG3dKey == B2_GIM(SKYLA) && set != sBwG3dKey)
+        B2SkylaWindStop();
     sBwG3dKey = 0;
     if (set != BW_GIM_ABYSSAL)
         sBwAbyssalOn = FALSE;
@@ -430,7 +434,7 @@ static void B2RoxieInit(void)                // 0x021eec80 -> 0x021eed80, 0x021e
 // The scripts drive it with Black 2's own commands 0x25B-0x25F (B2GimmickOp). Not done: the fog that
 // darkens the runway ahead (0x021ef470: DS fog by the player's z), the field lights' sets
 // (0x020324f8 / 0x02032540), the lights' alpha fade-in (0x021ef7f4: ours just plays them), the cameras'
-// flashes in the crowd (0x021efaa8) and 0x25F 7/8's master brightness.
+// flashes in the crowd (0x021efaa8: their sound is played, B2ElesaTick) and 0x25F 7/8's master brightness.
 static const u8 sB2ElesaLight[7] = {4, 5, 6, 16, 17, 18, 21};      // 0x021f00a8: the lights' objects
 static const s32 sB2ElesaFar[3] = {0x100000, 0, 0x300000};         // the tables' two places (fx32)
 static const s32 sB2ElesaNear[3] = {0x100000, 0, 0x100000};
@@ -441,6 +445,7 @@ static EWRAM_DATA struct
     u16 spot[4];          // spotlight n's actor + 1 (0: off; 0x021ef6dc's records)
     u8 runKind, runStep;  // 0x25D's task (0x021efeb8): its kind (0-2), step (0: none running)
     u16 runTimer;
+    u8 cheer, flashTimer; // the crowd's cheering (B2ElesaFans' mode) and the next camera flash's wait
 } sB2Elesa = {0};
 
 static void B2ElesaLightStatic(u32 i)        // 0x021ef7c4 -> 0x021ef3d8: shown, at its animations' ends
@@ -485,6 +490,8 @@ static void B2ElesaFans(u32 mode)            // 0x021efa5c: the crowd's clip (0 
         PlayBwSE(0x80E, 0);
     else if (mode == 2)
         PlayBwSE(0x811, 0);
+    sB2Elesa.cheer = mode;
+    sB2Elesa.flashTimer = 0;
 }
 
 static void B2ElesaRestore(u32 p)            // 0x021eef10: the runway lit as far as the progress says
@@ -540,6 +547,14 @@ static void B2ElesaTick(void)
     for (n = 0; n < 4; n++)                                     // 0x021ef6f0: on its actor
         if (sB2Elesa.spot[n] && BwG3dActorPos(sB2Elesa.spot[n] - 1, pos))
             BwG3dSetPos(n, pos);
+    // the cheering crowd's cameras (0x021efc3c / 0x021efcb8 states 1-2): a flash every 5-8 ticks (4-7 when
+    // wild), 0x021efaa8 -> 0x021efd5c's SE 0x80F. Not done: the flashes themselves (objects 10-15, 1-3 at
+    // random places in front of Black 2's camera, 0x021efafe-0x021efbde)
+    if (sB2Elesa.cheer && sB2Elesa.flashTimer-- == 0)
+    {
+        PlayBwSE(0x80F, 0);
+        sB2Elesa.flashTimer = 2 * ((Random() % 4) + (sB2Elesa.cheer == 1 ? 5 : 4)) - 1;
+    }
     switch (sB2Elesa.runStep)                                  // 0x021efeb8
     {
     case 1:     // a window light fades in (kinds 0, 1), the fog moves on (60 ticks)
@@ -2234,9 +2249,12 @@ bool32 BwScript_GimmickPush(u8 dir)
 // player out of the gym (0x021ef754). The clock and the start are kept (Black 2: a gamedata record).
 // The sounds (0x021ef358, 0x021ef798, 0x021efaf0): the gust's rush (0x81E) as the player braces, its
 // blast (0x81C), and if it blows the player away the camera shakes (0x021c19f4) with 0x818, ending in
-// 0x81F / 0x81A; the chute's gates each 0x81D. Not done: the layers' fades are drawn as shown / hidden
-// (their timing is the ROM's), the brace's actor animation (0x4B; ours faces the fans and struggles),
-// the wind's loop (0x819, stopped at 0x021f01c0; where it starts wasn't found), the shake's exact values.
+// 0x81F / 0x81A; the chute's gates each 0x81D. The wind's loop 0x819 is the zone's ambient sound (the
+// field's sound work, released at 0x021eed1c): each tick 0x021f01c0 eases its pitch 16 (a quarter
+// semitone) toward the level's (0x021f0284: -256, 128, 256, 768 in 1/64 semitones) - B2SkylaWindSound;
+// ours restarts it when its player is free again (other sounds share it). Not done: the layers' fades
+// are drawn as shown / hidden (their timing is the ROM's), the brace's actor animation (0x4B; ours faces
+// the fans and struggles), the shake's exact values.
 #define B2_SKYLA_ZONE 108
 static EWRAM_DATA struct
 {
@@ -2245,7 +2263,40 @@ static EWRAM_DATA struct
     u16 count;
     s32 wind, windTo, fan, fanTo;
     s16 bumpX, bumpZ;
+    s16 pitch;                          // the wind loop's (0x021f01c0's work +0, 1/64 semitones)
 } sB2Skyla = {0};
+
+static struct MusicPlayerInfo *B2SkylaWindPlayer(u16 *song)
+{
+    *song = BwEngineSong(0x819);
+    return *song ? gMPlayTable[gSongTable[*song].ms].info : NULL;
+}
+
+static void B2SkylaWindSound(void)      // 0x021f01c0: the loop on, its pitch eased to the level's
+{
+    static const s16 sPitch[4] = {-256, 128, 256, 768};
+    u16 song;
+    struct MusicPlayerInfo *mp = B2SkylaWindPlayer(&song);
+    s16 to = sPitch[sB2Skyla.level & 3];
+    if (!mp)
+        return;
+    if (sB2Skyla.pitch < to)
+        sB2Skyla.pitch = sB2Skyla.pitch + 8 > to ? to : sB2Skyla.pitch + 8;     // 16 a Black tick: 8 a frame
+    else if (sB2Skyla.pitch > to)
+        sB2Skyla.pitch = sB2Skyla.pitch - 8 < to ? to : sB2Skyla.pitch - 8;
+    if (!(mp->status & MUSICPLAYER_STATUS_TRACK))
+        PlaySE(song);
+    if (mp->songHeader == gSongTable[song].header)
+        m4aMPlayPitchControl(mp, TRACKS_ALL, sB2Skyla.pitch * 4);   // ours: 1/256 semitones
+}
+
+static void B2SkylaWindStop(void)       // 0x021eed1c: the zone's sound let go
+{
+    u16 song;
+    struct MusicPlayerInfo *mp = B2SkylaWindPlayer(&song);
+    if (mp && mp->songHeader == gSongTable[song].header)
+        m4aMPlayStop(mp);
+}
 
 static u32 B2SkylaWindAt(s32 x, s32 z)
 {
@@ -2296,6 +2347,7 @@ static void B2SkylaInit(void)          // 0x021eec80 -> 0x021ef124, 0x021efdb8
     sB2Skyla.wind = sB2Skyla.windTo = sB2SkylaWindSpeed[sB2Skyla.level];
     sB2Skyla.fan = sB2Skyla.fanTo = sB2SkylaFanSpeed[sB2Skyla.level];
     sB2Skyla.event = sB2Skyla.state = 0;
+    sB2Skyla.pitch = 0;
     sB2Skyla.fade[0] = sB2Skyla.fade[1] = sB2Skyla.fadeOut = 0;
     sB2Skyla.alpha[0] = sB2Skyla.alpha[1] = 0;
     BwG3dSetPos(0, zero);
@@ -2365,6 +2417,7 @@ static void B2SkylaTick(void)          // 0x021eed34: the layers fade, the speed
                 sB2Skyla.fadeOut = FALSE;
         }
     }
+    B2SkylaWindSound();
     sB2Skyla.wind = B2SkylaEase(sB2Skyla.wind, sB2Skyla.windTo, 0x260);
     sB2Skyla.fan = B2SkylaEase(sB2Skyla.fan, sB2Skyla.fanTo, 0x300);
     BwG3dSpeed(0, 0, sB2Skyla.wind);
@@ -4245,9 +4298,54 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
 // 0x021d1988) plays a path of a/2/0/3 on it a frame a tick (bw/actorpaths.py), 0x15E waits for its end
 // (the last frame stays), 0x15C (0x021d1884) takes the transform away. Ours moves the actor's sprite by
 // the path's offset: across and along the ground (x2, y2), up through its height (web3d.c's
-// WEB3D_SPRITE_HEIGHT). Not done: the path's turn (our actors are sprites); 0x15D's actor flag 0x8000
+// WEB3D_SPRITE_HEIGHT), and turns it as Black does when the path's turn about y is a whole quarter
+// (0x021d19b4). Not done: the rest of the turn (our actors are sprites); 0x15D's actor flag 0x8000
 #include "data/bw_actor_paths.h"
 static EWRAM_DATA struct { u16 actor, t; u8 on, path, playing; s16 off[3]; } sBwActorPath = {0};
+
+// the League lift's ride (0x1BB, src/bw_cmds_c.inc): ride 0 or 1 of sBwLiftRides, one height a Black
+// tick (2 frames); ride 2 holds the lift at ride 0's end. The platform moves through the page's prop op 9
+// (kind 8, where zone 137 has it), the player's sprite through BwScript_GimmickSpriteWorldY
+static EWRAM_DATA struct { bool8 on; u8 ride; u16 t; s16 y; } sBwLiftRide = {0};
+
+static void BwLiftRideSet(s16 y)
+{
+    s16 x = gSaveBlock1Ptr->pos.x, z = gSaveBlock1Ptr->pos.y;
+    const struct BwZoneMap *m = CurrentZoneMap();
+    if (m)
+    {
+        x += m->x;
+        z += m->y;
+    }
+    sBwLiftRide.y = y;
+    Web3D_PropCommand(9, 8, x, z, (u16)y);
+}
+
+static void BwLiftRideStart(u32 ride)
+{
+    sBwLiftRide.on = TRUE;
+    sBwLiftRide.ride = ride;
+    sBwLiftRide.t = 0;
+    BwLiftRideSet(ride == 2 ? sBwLiftRides[0].y[sBwLiftRides[0].count - 1] : sBwLiftRides[ride].y[0]);
+}
+
+static bool32 BwLiftRideStep(void)      // TRUE while it rides
+{
+    u32 i;
+    if (!sBwLiftRide.on || sBwLiftRide.ride > 1)
+        return FALSE;
+    i = ++sBwLiftRide.t / 2;
+    if (i >= sBwLiftRides[sBwLiftRide.ride].count)
+        return FALSE;
+    BwLiftRideSet(sBwLiftRides[sBwLiftRide.ride].y[i]);
+    return TRUE;
+}
+
+static void BwLiftRideStop(void)
+{
+    sBwLiftRide.on = FALSE;
+    Web3D_PropCommand(10, 0, 0, 0, 0);
+}
 
 static void BwActorPathSet(const s16 *off)
 {
@@ -4259,6 +4357,8 @@ static void BwActorPathSet(const s16 *off)
     {
         gSprites[o->spriteId].x2 = off[0];
         gSprites[o->spriteId].y2 = off[2];
+        if (off[3] >= 0)
+            ObjectEventTurn(o, OurDir(off[3]));
     }
 }
 
@@ -4303,6 +4403,16 @@ static void BwAbyssalScenery(void)
 // height it stands at (web3d.c)
 bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y)
 {
+    if (sBwLiftRide.on && sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
+    {
+        s32 pos[3];
+        s16 ox, oy;
+        BwScript_ZoneOrigin(&ox, &oy);
+        pos[0] = ((gSaveBlock1Ptr->pos.x + ox) << 16) + 0x8000;
+        pos[2] = ((gSaveBlock1Ptr->pos.y + oy) << 16) + 0x8000;
+        *y = Web3D_GroundHeight(pos[0], pos[2]) + (sBwLiftRide.y << 12);
+        return TRUE;
+    }
     if (sBwActorPath.on)
     {
         struct ObjectEvent *o = ActorObject(sBwActorPath.actor);
@@ -5284,6 +5394,10 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
         if (BwActorPathStep())
             return TRUE;
         break;
+    case BW_WAIT_LIFT_RIDE:
+        if (BwLiftRideStep())
+            return TRUE;
+        break;
     case BW_WAIT_SUBWAY_PARTY:   // back on the field: the chosen slots (gSelectedOrderFromParty, 1-based)
         if (gMain.callback2 != CB2_Overworld)
             return TRUE;
@@ -5997,7 +6111,7 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
         // --- an actor's 3D model animation (Route 7's storm Pokémon zone 337, the Abundant Shrine zone 376)
         case 0x15B: // (actor) (Black 0x021d1a04 -> 0x021d182c): a transform on the actor (BwActorPathStep)
         {
-            static const s16 zero[3] = {0};
+            static const s16 zero[4] = {0, 0, 0, -1};
             sBwActorPath.actor = BwFlex(Read16());
             sBwActorPath.on = TRUE;
             sBwActorPath.playing = FALSE;
@@ -6022,7 +6136,7 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             break;
         case 0x15C: // (Black 0x021d1a54 -> 0x021d1884): the transform taken away
         {
-            static const s16 zero[3] = {0};
+            static const s16 zero[4] = {0, 0, 0, -1};
             BwActorPathSet(zero);
             sBwActorPath.on = sBwActorPath.playing = FALSE;
             break;

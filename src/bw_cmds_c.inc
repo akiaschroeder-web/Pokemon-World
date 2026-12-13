@@ -81,8 +81,11 @@ void BwScript_SetRoamerStatus(u8 idx, u8 status)
             // a/1/5/7 file 24 (0x0216c16c), the map-change fade-out (0x021be8d4), then 0x021854b0: zone 138
             // facing north (020142a4(1) = 2). There event 0x0216c2fd fades in (0x021be92c kind 0), rides
             // the 181 ticks of a/1/5/7 file 25, stops 0x7A1 and plays SE 0x6EF (0x0216c382..0x0216c3b2).
-            // Ours: the same sounds and times, the ride itself not drawn (our props don't move the
-            // player). Where Black puts the player: 0x0216c2a4 takes the lift model's x and its z + 2 tiles,
+            // Black moves the lift and the player each tick to the path's height (0x0216c16c: 0x02011610's
+            // y, a/1/5/7's 3-float frames, bw/liftpaths.py): down 179 units in zone 137, from 360 down to its
+            // floor in zone 138. Ours: the same sounds, times and heights - the platform through the page's
+            // prop op 9 (zone 138 has no platform to move, as said below), the player through
+            // BwScript_GimmickSpriteWorldY (sBwLiftRide). Where Black puts the player: 0x0216c2a4 takes the lift model's x and its z + 2 tiles,
             // but zone 138's chunks place no building (its lift isn't in the map data we read), so the
             // tile is from the map: zone 138's own statue (bg event at 30,82, "you can't go back until you
             // win") stands where zone 137's does (31,44, read from 31,45 on the lift), so the player
@@ -94,11 +97,12 @@ void BwScript_SetRoamerStatus(u8 idx, u8 status)
             case 0:
                 PlayBwSE(0x7A1, 0);
                 sBwLiftPhase = 1;
-                sVm.waitFrames = 61 * 2;
-                sVm.wait = BW_WAIT_FRAMES;
+                BwLiftRideStart(0);
+                sVm.wait = BW_WAIT_LIFT_RIDE;
                 break;
             case 1:
                 sBwLiftPhase = 2;
+                BwLiftRideStart(2);         // stays at the bottom through the fade (ours: until zone 138's ride)
                 if (BwMapChange(138, 30, 83))
                     return TRUE;
                 sBwLiftPhase = 0;          // no map (or an on-load script): nothing more
@@ -106,11 +110,12 @@ void BwScript_SetRoamerStatus(u8 idx, u8 status)
                 break;
             case 2:
                 sBwLiftPhase = 3;
-                sVm.waitFrames = 181 * 2;
-                sVm.wait = BW_WAIT_FRAMES;
+                BwLiftRideStart(1);
+                sVm.wait = BW_WAIT_LIFT_RIDE;
                 break;
             default:
                 sBwLiftPhase = 0;
+                BwLiftRideStop();
                 f->pc += 2;
                 if (BwEngineSong(0x7A1))
                     m4aSongNumStop(BwEngineSong(0x7A1));
