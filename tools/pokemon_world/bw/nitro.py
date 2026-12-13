@@ -194,8 +194,22 @@ def parse_model(buf, m, name):
         r = ss + u32(buf, it)
         md.shapes.append((r + u32(buf, r + 8), u32(buf, r + 0x0C)))
     md.sbc = (m + sbc_off, m + mat_off)
+    md.inv_bind_off = m + u32(buf, m + 0x10)   # per node its inverse bind matrix (4x3) and its normals' (3x3)
     md.buf = buf
     return md
+
+
+def inv_bind(md, i):
+    """Node i's inverse bind matrix (the skinning command NODEMIX's), as ours (column vectors): the file's
+    4x3 is the DS's row-vector form, 3 rows of the 3x3 part then the translation."""
+    o = md.inv_bind_off + 84 * i
+    v = [fx32(md.buf, o + 4 * k) for k in range(12)]
+    m = ident()
+    for r in range(3):
+        for c in range(3):
+            m[r][c] = v[3 * c + r]
+        m[r][3] = v[9 + r]
+    return m
 
 
 def load_bmd(buf):

@@ -233,6 +233,7 @@
     var cam = zones && zones[scene.zone] && zones[scene.zone].camera;
     if (!cam) return;
     var view = cam3 || viewOf(cam, target);
+    if (PW3D.debugView) view = PW3D.debugView;   // testing: {eye, at} in world units
     var at = view.at, eye = view.eye;
     var fovy = cam3 && PW3D.blackFov ? cam3.halfFov * 2 * 360 / 65536 : cam.fov;
     var proj = perspective(fovy * Math.PI / 180, canvas.width / canvas.height, Math.max(cam.near, 1), cam.far);
@@ -397,6 +398,9 @@
         var A = it.anim || m.anim, fj = it.anim ? it.animFrame : f;
         if (it.anim) step = it.animStep || 1;
         var nfr = A.length / (12 * nb), fk = Math.max(0, Math.min(nfr - 1, fj / step)), k0 = Math.floor(fk), k1 = Math.min(nfr - 1, k0 + 1), g = fk - k0;
+        // a visibility animation (BVA0, baked as matrices: a hidden node's bones have zero scale): which bones it hides now
+        var V = it.vis, vk = -1;
+        if (V) vk = Math.max(0, Math.min(V.length / (12 * nb) - 1, Math.floor(it.visFrame / (it.visStep || 1))));
         gl.bindBuffer(gl.ARRAY_BUFFER, m.vbuf);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibuf);
         gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 28, 0);
@@ -410,6 +414,11 @@
           for (var b = 0; b < bones.length && b < 60; b++) {
             var a0 = (k0 * nb + bones[b]) * 12, a1 = (k1 * nb + bones[b]) * 12;
             for (var q = 0; q < 12; q++) palette[b * 12 + q] = A[a0 + q] + (A[a1 + q] - A[a0 + q]) * g;
+            if (vk >= 0) {
+              var v0 = (vk * nb + bones[b]) * 12, lin = 0;   // rows of 4: the 3 x 3 part all zero
+              for (var q2 = 0; q2 < 12; q2++) if ((q2 & 3) !== 3) lin += Math.abs(V[v0 + q2]);
+              if (lin < 1e-6) for (var q3 = 0; q3 < 12; q3++) palette[b * 12 + q3] = 0;
+            }
           }
           gl.uniform4fv(uBones, palette);
           var ti = grp.tex, pat = info.patterns[gi];
@@ -582,6 +591,7 @@
         if (!st || !st[0]) return;
         var f = st[1] / 4096;
         if (a.kind === 'jnt' && mk.joints[j] && !it.anim) { it.anim = mk.joints[j]; it.animStep = a.step || 1; it.animFrame = f; }
+        else if (a.kind === 'vis' && mk.joints[j] && !it.vis) { it.vis = mk.joints[j]; it.visStep = a.step || 1; it.visFrame = f; }
         else if (a.kind === 'pat' && a.patterns) it.pats.push([a.patterns, f]);
         else if (a.kind === 'srt' && a.scroll) it.scrolls.push([a.scroll, f]);
       });

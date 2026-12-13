@@ -330,9 +330,12 @@ def run_sbc_bones(md):
             if opt & 0x40: rs = buf[p]; p += 1
             if rs is not None: cur = stack[rs]
             if st is not None: stack[st] = cur
-        elif cmd == 0x09:
-            dst, n = buf[p], buf[p + 1]; p += 2 + 3 * n
-            stack[dst] = cur
+        elif cmd == 0x09:            # NODEMIX: the stack slot gets the weighted sum of matrices * inverse binds
+            dst, n = buf[p], buf[p + 1]
+            terms = tuple((stack[buf[p + 2 + 3 * i]], tuple(map(tuple, nitro.inv_bind(md, buf[p + 3 + 3 * i]))),
+                           buf[p + 4 + 3 * i] / 256.0) for i in range(n))
+            p += 2 + 3 * n
+            stack[dst] = mesh.sym(('blend', terms))
         elif cmd == 0x0A:
             rel, size = u32(buf, p), u32(buf, p + 4)
             dl_bones(md, p - 1 + rel, size, cur, stack, mat, mesh); p += 8
@@ -453,6 +456,14 @@ def bone_matrices(md, mesh, curves, vis, frame):
     for i, s in enumerate(mesh.symbols):
         if s[0] == 'root':
             out[i] = nitro.ident()
+        elif s[0] == 'blend':
+            acc = [[0.0] * 4 for _ in range(4)]
+            for src, ib, w in s[1]:
+                t = nitro.mul(out[src], [list(r) for r in ib])
+                for r in range(4):
+                    for c in range(4):
+                        acc[r][c] += w * t[r][c]
+            out[i] = acc
         elif s[0] == 'node':
             _, parent, node = s
             m = anim_node(curves, node, frame, md.nodes[node]) if node < len(md.nodes) else nitro.ident()
