@@ -276,7 +276,16 @@ static void BwG3dTick(void)         // 0x021be580
             s32 n = (s32)BwGimFrames(sBwG3dKey, i, j) << 12, *f = &sBwG3d.o[i].anim[j][1], step = sBwG3dAnm[i][j].speed;
             if (!n || !sBwG3d.o[i].anim[j][0] || sBwG3dAnm[i][j].stop)
                 continue;
-            if (sBwG3dAnm[i][j].loop)                // 0x02047910
+            if (sBwG3dAnm[i][j].loop && sBwG3dKey > BW_GIM_SETS)   // Black 2's 0x02049a64: past the end it
+            {                                                     // starts again at 0, and that tick it ended
+                *f += step;
+                sBwG3dAnm[i][j].result = *f < n && *f >= 0;
+                if (*f >= n)
+                    *f = 0;
+                else if (*f < 0)                // running backwards (Driftveil's belts)
+                    *f = n - 0x1000;
+            }
+            else if (sBwG3dAnm[i][j].loop)           // 0x02047910
             {
                 *f += step;
                 while (*f >= n)
@@ -369,6 +378,8 @@ static const u16 sB2G3dZones[][2] =
     {63, B2_GIM(ELESA)},
     {29, B2_GIM(BURGH)},
     {108, B2_GIM(SKYLA)},
+    {98, B2_GIM(CLAY_ENTRANCE)},
+    {97, B2_GIM(CLAY)},
     {488, B2_GIM(BURGH)},
     {455, B2_GIM(ROXIE)},
     {502, B2_GIM(ROXIE)},
@@ -542,6 +553,11 @@ static void B2ElesaTick(void)
 // Black 2's own commands for its gyms' gimmicks (bw_script.c's B2OwnOp); FALSE: not one of them
 static void B2BurghVacuum(void);
 
+static void B2ClayLiftHold(u32 obj);
+static void B2ClayLiftRide(u16 n);
+static void B2ClayGymHold(void);
+static void B2ClayLookout(u16 k, u16 down);
+static void B2ClayElevator(u16 n);
 static bool32 B2GimmickOp(u16 op)
 {
     bool32 elesa = sBwG3dKey == B2_GIM(ELESA);
@@ -600,6 +616,34 @@ static bool32 B2GimmickOp(u16 op)
             B2RoxieStop(n);
         return TRUE;
     }
+    case 0x187: // (n) 0x021aaf88 -> ov97 0x021eefe4: Driftveil Gym's entrance, arriving from below: the camera
+    {           // lets go, lift n (1: the second, shown in the first's place) and the player at height -5;
+        u16 n = BwFlex(Read16());       // with the second the actor at (7, 4) too (0x02167914). No wait
+        B2ClayLiftHold(n == 1);
+        return TRUE;
+    }
+    case 0x18E: // (n) 0x021aaf1c -> ov97 0x021eede4 (event 0x021eee81): a lift rides - n 0: the first up from
+    {           // -5 to 0 (arriving), 1: the first down from 0 to -5 (leaving: the player stays down there,
+                // the script warps), 2: the second up, with the actor at (7, 4). 1/8 tile a tick; arriving
+                // its clip plays once at the top. Waits
+        B2ClayLiftRide(BwFlex(Read16()));
+        return TRUE;
+    }
+    case 0x186: // () 0x021aaf78 -> ov96 0x021eee04: Driftveil Gym, coming down from the entrance: the camera
+                // lets go, the elevator (object 82) and the player at height 5. No wait
+        B2ClayGymHold();
+        return TRUE;
+    case 0x18C: // (k, down) 0x021aae88 -> ov96 0x021eeddc (event 0x021ef599): lookout k's lift (objects 77-80)
+    {           // takes the player up 5 tiles (down 0) or back down, 3/16 tile a tick; its clip runs up there
+        u16 k = BwFlex(Read16());
+        B2ClayLookout(k, BwFlex(Read16()));
+        return TRUE;
+    }
+    case 0x18D: // (n) 0x021aaec8 -> ov96 0x021eedf0 (event 0x021ef831): an elevator - n 0: the entrance's
+                // (object 82) down from 5 to 0 (arriving), 1: it up again (leaving: the script warps), 2:
+                // Clay's (object 81) up with him and the player. 1/8 tile a tick. Waits
+        B2ClayElevator(BwFlex(Read16()));
+        return TRUE;
     case 0x28E: // (actor) 0x021aafa8 -> ov94 0x021efa94: Mistralton's wind blows the actor back (south):
     {           // 10 tiles in 30 ticks, then one more (states 4-8); ours walks it fast, facing the fans
         struct ObjectEvent *o = ActorObject(BwFlex(Read16()));
@@ -1087,6 +1131,8 @@ static void B2BurghInit(void);
 static void B2BurghTick(void);
 static void B2SkylaInit(void);
 static void B2SkylaTick(void);
+static void B2ClayEntranceInit(void);
+static void B2ClayInit(void);
 
 static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each overlay's 0x021f36c0)
 {
@@ -1104,6 +1150,12 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
         break;
     case B2_GIM(SKYLA):              // Black 2's overlay 94 0x021eec80
         B2SkylaInit();
+        break;
+    case B2_GIM(CLAY_ENTRANCE):      // Black 2's overlay 97 0x021eec80
+        B2ClayEntranceInit();
+        break;
+    case B2_GIM(CLAY):               // Black 2's overlay 96 0x021eec80 -> 0x021eee64
+        B2ClayInit();
         break;
     case BW_GIM_STRIATON:            // overlay 42 0x021f36c0
         for (i = 0; i < 9; i++)
@@ -2074,6 +2126,8 @@ static void B2BurghStartScript(void)
 
 // Walking at a pod (field_control_avatar.c: holding the way you face): 0x021eedb4's test - in the
 // hall the pod's middle two tiles ahead that way, on your floor; in the room the pod a tile ahead
+static bool32 B2ClayBeltPush(u32 w);
+
 bool32 BwScript_GimmickPush(u8 dir)
 {
     static const u8 sWay[5] = {0xFF, 1, 0, 2, 3};   // ours (DIR_SOUTH, NORTH, WEST, EAST) -> Black's
@@ -2081,6 +2135,8 @@ bool32 BwScript_GimmickPush(u8 dir)
     u32 i, w, zone, from, n;
     s32 x, z, h;
     s16 ox, oy;
+    if (sBwG3dKey == B2_GIM(CLAY) && dir <= DIR_EAST && sWay[dir] != 0xFF)
+        return B2ClayBeltPush(sWay[dir]);
     if (sBwG3dKey != B2_GIM(BURGH) || dir > DIR_EAST || sWay[dir] == 0xFF || sB2Burgh.pod)
         return FALSE;
     zone = BwScript_CurrentZone();
@@ -2416,7 +2472,7 @@ bool32 BwScript_GimmickPlayerPos(s32 *pos)
 // overlay 43 0x021f4480: per lift its area, x, z, width, depth in tiles (its heights A / B: sBwDriftveilLiftY)
 static const u8 sBwDriftveilLiftRect[6][4] = {{18, 24, 5, 3}, {18, 20, 5, 3}, {8, 24, 5, 3}, {13, 24, 5, 3}, {8, 20, 5, 3}, {14, 20, 3, 3}};
 
-enum { BW_LIFT_NONE, BW_LIFT_LIFT, BW_LIFT_ELEVATOR, BW_LIFT_ENTRANCE };
+enum { BW_LIFT_NONE, BW_LIFT_LIFT, BW_LIFT_ELEVATOR, BW_LIFT_ENTRANCE, BW_LIFT_LOOKOUT };
 
 static EWRAM_DATA struct
 {
@@ -2575,6 +2631,313 @@ static void BwLiftHold(u32 obj, s32 y)   // 0x18A / 0x18B
     sBwLift.cur = y;
     sBwLift.held = TRUE;
     sBwLift.zone = BwScript_CurrentZone() + 1;
+}
+
+// Black 2's Driftveil entrance (overlay 97): lift obj held at the bottom (-5), the player on it; the
+// second lift carries the actor standing at (7, 4) (0x021eee0c / 0x021ef064)
+static void B2ClayLiftHold(u32 obj)
+{
+    s16 ox, oy;
+    u8 id;
+    BwLiftHold(obj, -5 << 16);
+    sBwLift.n = obj;
+    if (sBwG3dKey == B2_GIM(CLAY_ENTRANCE))
+    {
+        BwG3dShow(0, obj == 0);
+        BwG3dShow(1, obj == 1);
+    }
+    if (obj != 1)
+        return;
+    BwScript_ZoneOrigin(&ox, &oy);
+    id = GetObjectEventIdByXY(7 - ox + MAP_OFFSET, 4 - oy + MAP_OFFSET);
+    if (id != OBJECT_EVENTS_COUNT)
+        sBwLift.riders[sBwLift.nRiders++] = id;
+}
+
+// Black 2's Driftveil entrance (overlay 97 0x021eec80): two lifts at (7.5, 0, 4.5) tiles (0x021ef178,
+// 0x021ef184), the second hidden; their clip looping, stopped at frame 0 (0x021ef0cc). Var 0x4000 1: the
+// second shown, its clip running
+static void B2ClayEntranceInit(void)
+{
+    static const s32 sPos[3] = {0x78000, 0, 0x48000};
+    u32 j, held = sBwLift.held && sBwLift.zone == BwScript_CurrentZone() + 1 ? sBwLift.n : 0;
+    for (j = 0; j < 2; j++)
+    {
+        BwG3dSetPos(j, sPos);
+        BwG3dPlay(j, 0, TRUE, 0);
+    }
+    BwG3dShow(1, FALSE);
+    if (BwVarGet(0x4000) == 1)
+    {
+        BwG3dShow(0, FALSE);
+        BwG3dShow(1, TRUE);
+        BwG3dStop(1, 0, FALSE);
+    }
+    if (held == 1)                    // 0x187(1) before the models were made
+    {
+        BwG3dShow(0, FALSE);
+        BwG3dShow(1, TRUE);
+    }
+    BwLiftHeldModel(held);
+}
+
+static void B2ClayLiftRide(u16 n)   // 0x18E
+{
+    bool32 leave = n == 1;
+    u32 obj = n == 2;
+    if (!leave && !(sBwLift.held && sBwLift.zone == BwScript_CurrentZone() + 1 && sBwLift.n == obj))
+        B2ClayLiftHold(obj);          // (0x187 normally held it already)
+    {
+        bool8 bound = sBwLift.camBound;
+        u8 riders[5], nRiders = sBwLift.nRiders;
+        memcpy(riders, sBwLift.riders, sizeof(riders));
+        memset(&sBwLift, 0, sizeof(sBwLift));
+        sBwLift.kind = BW_LIFT_ENTRANCE;
+        sBwLift.n = obj;
+        sBwLift.up = leave;
+        sBwLift.camBound = bound;
+        if (!leave)
+        {
+            memcpy(sBwLift.riders, riders, sizeof(riders));
+            sBwLift.nRiders = nRiders;
+        }
+        sBwLift.cur = leave ? 0 : -5 << 16;
+        sBwLift.to = leave ? -5 << 16 : 0;
+        sBwLift.speed = leave ? -0x2000 : 0x2000;
+        sBwLift.held = TRUE;
+        sBwLift.zone = BwScript_CurrentZone() + 1;
+        BwG3dWaitFor(BW_G3D_LIFT, obj, 0, 0);
+    }
+}
+
+// --- Black 2: Driftveil Gym, Clay's belts (overlay 96; a/1/3/8, B2_GIM_CLAY). Objects: 0-40 the belts,
+// 41-76 the platforms' lights (a 6 x 6 grid: x 6.5 + 10 c, z 7.5 + 11 r), 77-80 the lookouts' lifts,
+// 81 Clay's elevator, 82 the entrance's elevator, 83-87 Black 2's stand-ins for the riders (the player's
+// two models, Clay's): ours raise the sprites instead, so those stay hidden.
+// Walking at a belt's end (0x021eed64: the tile, the way faced; not while var 0x40B7 is 1) the belt runs
+// and carries the player to its other end (0x021ef1b0), lighting the platform there (0x021ef4a4, SE
+// 0x876). The lights are the gimmick's work (Black 2: its gamedata record 7; ours: BwGimmickWork, two
+// words of bits), the first platform's (light 30) lit when the player first stands at (6, 63).
+// Not done: Black 2 moves the camera ahead of the player on the longer belts (0x021c1180); its riders'
+// 3D models (ours: the sprites raised).
+#define B2_CLAY_LIGHT 41
+#define B2_CLAY_LOOKOUT 77
+#define B2_CLAY_ELEVATOR 81
+#define B2_CLAY_ENTRANCE_ELEVATOR 82
+#define B2_CLAY_DECK 0x2000      // ours: the lifts' decks above the floor (B2ClayOnDeck)
+static EWRAM_DATA struct
+{
+    u8 belt, state, left;
+} sB2Clay = {0};
+
+static bool32 B2ClayLit(u32 l)
+{
+    return (BwGimmickWork()[l >> 5] >> (l & 31)) & 1;
+}
+
+static void B2ClayLightShow(u32 l)
+{
+    BwG3dShow(B2_CLAY_LIGHT + l, TRUE);
+    BwG3dPlay(B2_CLAY_LIGHT + l, 0, FALSE, 0);
+}
+
+static void B2ClayLight(u32 l)       // 0x021ef4a4
+{
+    if (l >= 36 || B2ClayLit(l))
+        return;
+    BwGimmickWork()[l >> 5] |= 1u << (l & 31);
+    B2ClayLightShow(l);
+    PlayBwSE(0x876, 0);
+    BW_GIM_LOG("[gim] driftveil (b2): platform %d lit", l);
+}
+
+static void B2ClayInit(void)         // 0x021eee64 (and 0x021ef43c: the lights already on)
+{
+    u32 i;
+    s32 pos[3];
+    for (i = 0; i < 41; i++)         // the belts: stopped, their clip looping at 0x6500 a tick
+    {
+        BwG3dSetPos(i, sB2ClayBeltPos[i]);
+        BwG3dPlay(i, 0, TRUE, 0);
+        BwG3dSpeed(i, 0, 0x6500);
+    }
+    for (i = 0; i < 36; i++)
+    {
+        pos[0] = ((i % 6) * 10 + 6) * 0x10000 + 0x8000;
+        pos[1] = 0;
+        pos[2] = ((i / 6) * 11 + 7) * 0x10000 + 0x8000;
+        BwG3dSetPos(B2_CLAY_LIGHT + i, pos);
+        BwG3dShow(B2_CLAY_LIGHT + i, FALSE);
+        BwG3dPlay(B2_CLAY_LIGHT + i, 0, TRUE, 0);
+        if (B2ClayLit(i))
+            B2ClayLightShow(i);
+    }
+    for (i = 0; i < 4; i++)
+    {
+        BwG3dSetPos(B2_CLAY_LOOKOUT + i, sB2ClayLookoutPos[i]);
+        BwG3dPlay(B2_CLAY_LOOKOUT + i, 0, TRUE, 0);
+    }
+    pos[0] = 0xba << 14, pos[1] = 0, pos[2] = 0x4a << 14;   // Clay's elevator, its clip running
+    BwG3dSetPos(B2_CLAY_ELEVATOR, pos);
+    BwG3dPlay(B2_CLAY_ELEVATOR, 0, FALSE, 0);
+    pos[0] = 0x2e << 14, pos[1] = 0, pos[2] = 0x578000;     // the entrance's
+    BwG3dSetPos(B2_CLAY_ENTRANCE_ELEVATOR, pos);
+    BwG3dPlay(B2_CLAY_ENTRANCE_ELEVATOR, 0, TRUE, 0);
+    for (i = 83; i < 88; i++)
+        BwG3dShow(i, FALSE);
+    if (sBwLift.held && sBwLift.zone == BwScript_CurrentZone() + 1)
+        BwLiftHeldModel(sBwLift.n);  // 0x186 / a lookout before the models were made
+}
+
+static void B2ClayPlayerTile(s32 *x, s32 *z)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 ox, oy;
+    BwScript_ZoneOrigin(&ox, &oy);
+    *x = pl->currentCoords.x - MAP_OFFSET + ox;
+    *z = pl->currentCoords.y - MAP_OFFSET + oy;
+}
+
+static void B2ClayTick(void)         // 0x021eed0c: the first platform lights up as the player reaches it
+{
+    s32 x, z;
+    u32 *w = BwGimmickWork();
+    if (w[2] || BwScript_CurrentZone() != 97)
+        return;
+    B2ClayPlayerTile(&x, &z);
+    if (x == 6 && z == 63)
+    {
+        w[2] = 1;
+        B2ClayLight(30);
+    }
+}
+
+static bool8 B2ClayBeltNative(void)  // 0x021ef1b0
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    const u8 *b = sB2ClayBelt[sB2Clay.belt], *to = sB2ClayBelt[sB2Clay.belt ^ 1];
+    u32 obj = sB2Clay.belt >> 1;
+    switch (sB2Clay.state)
+    {
+    case 0:
+    {
+        s32 x, z;
+        B2ClayPlayerTile(&x, &z);
+        sB2Clay.left = abs(to[0] - x) + abs(to[1] - z);
+        BwG3dSpeed(obj, 0, b[2] == 0 || b[2] == 3 ? 0x6500 : -0x6500);   // 0x021ef3ac
+        BwG3dStop(obj, 0, FALSE);
+        PlayBwSE(0x875, 0);
+        pl->disableAnim = TRUE;      // carried, not walking (as on ice)
+        sB2Clay.state = 1;
+        BW_GIM_LOG("[gim] driftveil (b2): belt %d from %d,%d to %d,%d", obj, x, z, to[0], to[1]);
+        // fall through
+    }
+    case 1:
+        if (pl->heldMovementActive && !ObjectEventClearHeldMovementIfFinished(pl))
+            break;
+        if (sB2Clay.left)
+        {
+            sB2Clay.left--;
+            ObjectEventSetHeldMovement(pl, GetWalkFastMovementAction(OurDir(b[2])));
+            break;
+        }
+        B2ClayLight(b[3]);
+        BwG3dStop(obj, 0, TRUE);     // 0x021ef408
+        BwGimSE(BW_GIM_SE_STOP, 0);  // SE 0x875 stopped
+        pl->disableAnim = FALSE;
+        pl->enableAnim = TRUE;
+        sB2Clay.state = 2;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void Script_B2ClayBelt(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, B2ClayBeltNative);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+static bool32 B2ClayBeltPush(u32 w)  // 0x021eed64: at a belt's end, facing along it
+{
+    static u8 sBuf[6];
+    u32 i, fn = (u32)(uintptr_t)Script_B2ClayBelt;
+    s32 x, z;
+    if (BwScript_CurrentZone() != 97 || BwVarGet(0x40B7) == 1)
+        return FALSE;
+    B2ClayPlayerTile(&x, &z);
+    for (i = 0; i < ARRAY_COUNT(sB2ClayBelt); i++)
+        if (sB2ClayBelt[i][0] == x && sB2ClayBelt[i][1] == z && sB2ClayBelt[i][2] == w)
+            break;
+    if (i == ARRAY_COUNT(sB2ClayBelt))
+        return FALSE;
+    sB2Clay.belt = i;
+    sB2Clay.state = 0;
+    sBuf[0] = SCR_OP_CALLNATIVE;
+    sBuf[1] = fn;
+    sBuf[2] = fn >> 8;
+    sBuf[3] = fn >> 16;
+    sBuf[4] = fn >> 24;
+    sBuf[5] = SCR_OP_END;
+    ScriptContext_SetupScript(sBuf);
+    return TRUE;
+}
+
+static void B2ClayGymHold(void)      // 0x186
+{
+    BwLiftHold(B2_CLAY_ENTRANCE_ELEVATOR, 5 << 16);
+    sBwLift.n = B2_CLAY_ENTRANCE_ELEVATOR;
+}
+
+static void B2ClayLookout(u16 k, u16 down)   // 0x18C
+{
+    bool8 bound;
+    if (k >= 4)
+        return;
+    bound = sBwLift.camBound;
+    memset(&sBwLift, 0, sizeof(sBwLift));
+    sBwLift.kind = BW_LIFT_LOOKOUT;
+    sBwLift.n = B2_CLAY_LOOKOUT + k;
+    sBwLift.up = !down;
+    sBwLift.camBound = bound;
+    sBwLift.cur = down ? 5 << 16 : 0;
+    sBwLift.to = down ? 0 : 5 << 16;
+    sBwLift.speed = down ? -0x3000 : 0x3000;
+    sBwLift.held = TRUE;
+    sBwLift.zone = BwScript_CurrentZone() + 1;
+    BwG3dWaitFor(BW_G3D_LIFT, sBwLift.n, 0, 0);
+}
+
+static void B2ClayElevator(u16 n)    // 0x18D
+{
+    bool32 up = n != 0;
+    u32 obj = n == 2 ? B2_CLAY_ELEVATOR : B2_CLAY_ENTRANCE_ELEVATOR;
+    bool8 bound = sBwLift.held && sBwLift.zone == BwScript_CurrentZone() + 1 ? sBwLift.camBound : Web3D_CameraFollows();
+    memset(&sBwLift, 0, sizeof(sBwLift));
+    sBwLift.kind = BW_LIFT_ELEVATOR;
+    sBwLift.n = obj;
+    sBwLift.up = up;
+    sBwLift.camBound = bound;
+    if (n == 2)                      // Clay rides with the player (0x02167914): whoever stands on it
+    {
+        s32 x, z;
+        s16 ox, oy;
+        BwScript_ZoneOrigin(&ox, &oy);
+        for (z = 17; z <= 19; z++)
+            for (x = 45; x <= 47; x++)
+            {
+                u8 id = GetObjectEventIdByXY(x - ox + MAP_OFFSET, z - oy + MAP_OFFSET);
+                if (id != OBJECT_EVENTS_COUNT && id != gPlayerAvatar.objectEventId && sBwLift.nRiders < 5)
+                    sBwLift.riders[sBwLift.nRiders++] = id;
+            }
+    }
+    sBwLift.cur = up ? 0 : 5 << 16;
+    sBwLift.to = up ? 5 << 16 : 0;
+    sBwLift.speed = up ? 0x2000 : -0x2000;
+    sBwLift.held = TRUE;
+    sBwLift.zone = BwScript_CurrentZone() + 1;
+    BwG3dStop(obj, 0, FALSE);        // its clip runs as it rides
+    BwG3dWaitFor(BW_G3D_LIFT, obj, 0, 0);
 }
 
 // the elevator where 0x18A / 0x18B put it, if they did in this zone (our models are made after the init)
@@ -2803,12 +3166,20 @@ static bool32 BwLiftStep(void)
                 break;
             if (sBwLift.camBound)
                 Web3D_CameraBind(TRUE);
-            BwG3dStop(obj, gym ? 1 : 0, FALSE);   // the doors
+            BwG3dStop(obj, gym && !BW_B2 ? 1 : 0, FALSE);   // the doors (Black 2's: its one clip)
             sBwLift.state++;
             break;
         case 3:
-            if (!BwG3dEnded(obj, gym ? 1 : 0))
+            if (!BwG3dEnded(obj, gym && !BW_B2 ? 1 : 0))
                 break;
+            if (BW_B2)                            // Black 2's ov97 0x021ef0cc: frame 0, stopped
+            {
+                BwG3dPlay(obj, 0, TRUE, 0);
+                sBwLift.held = FALSE;
+                sBwLift.nRiders = 0;
+                sBwLift.kind = BW_LIFT_NONE;
+                return FALSE;
+            }
             BwG3dValid(obj, gym ? 0 : 1, TRUE);   // at rest (0x021f4174 / ov44 0x021f392c)
             BwG3dValid(obj, gym ? 1 : 0, FALSE);
             BwG3dSetFrame(obj, gym ? 0 : 1, 0);
@@ -2819,6 +3190,64 @@ static bool32 BwLiftStep(void)
         }
         return TRUE;
     }
+    if (sBwLift.kind == BW_LIFT_LOOKOUT)          // Black 2's ov96 0x021ef598
+    {
+        switch (sBwLift.state)
+        {
+        case 0:
+            if (sBwLift.up)                       // its clip runs while it goes up and stays up
+                BwG3dStop(sBwLift.n, 0, FALSE);
+            PlayBwSE(0x6CA, 0);
+            sBwLift.state++;
+            break;
+        case 1:
+            sBwLift.cur += sBwLift.speed;
+            if (BwLiftReached())
+            {
+                sBwLift.cur = sBwLift.to;
+                sBwLift.state++;
+            }
+            BwLiftMoveModel();
+            break;
+        case 2:
+            if (!sBwLift.up)                      // down: the clip back at frame 0, stopped
+            {
+                BwG3dPlay(sBwLift.n, 0, TRUE, 0);
+                sBwLift.held = FALSE;
+            }
+            BwGimSE(BW_GIM_SE_STOP, 0);           // SE 0x6CA stopped
+            sBwLift.kind = BW_LIFT_NONE;
+            return FALSE;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// Driftveil (Black 2): the lookouts' lifts are whole platforms (5 x 3 tiles) and the elevators' floors
+// models too, their decks a little above the floor's height: a sprite there stands on the deck (ours
+// draw sprites into the models otherwise; Black 2 draws its riders as 3D models while they ride)
+static bool32 B2ClayOnDeck(const struct ObjectEvent *o, s32 *y)
+{
+    static const s32 sElevator[2][2] = {{0xba << 14, 0x4a << 14}, {0x2e << 14, 0x578000}};
+    s16 ox, oy;
+    s32 x, z;
+    u32 k;
+    BwScript_ZoneOrigin(&ox, &oy);
+    x = ((o->currentCoords.x - MAP_OFFSET + ox) << 16) + 0x8000;
+    z = ((o->currentCoords.y - MAP_OFFSET + oy) << 16) + 0x8000;
+    for (k = 0; k < 4; k++)
+        if (abs(x - sB2ClayLookoutPos[k][0]) < 0x28000 && abs(z - sB2ClayLookoutPos[k][2]) < 0x18000)
+        {
+            *y = B2_CLAY_DECK + (sBwLift.kind == BW_LIFT_LOOKOUT && sBwLift.n == B2_CLAY_LOOKOUT + k ? sBwLift.cur : 0);
+            return TRUE;
+        }
+    for (k = 0; k < 2; k++)
+        if (abs(x - sElevator[k][0]) < 0x18000 && abs(z - sElevator[k][1]) < 0x18000)
+        {
+            *y = B2_CLAY_DECK;
+            return TRUE;
+        }
     return FALSE;
 }
 
@@ -2830,7 +3259,8 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
     const struct ObjectEvent *o = NULL;
     if (sBwG3dKey == B2_GIM(BURGH))
         return B2BurghSpriteY(sprite, y);
-    if (sBwG3dKey != BW_GIM_DRIFTVEIL && sBwG3dKey != BW_GIM_DRIFTVEIL_ENTRANCE)
+    if (sBwG3dKey != BW_GIM_DRIFTVEIL && sBwG3dKey != BW_GIM_DRIFTVEIL_ENTRANCE && sBwG3dKey != B2_GIM(CLAY_ENTRANCE)
+     && sBwG3dKey != B2_GIM(CLAY))
         return FALSE;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         if (gObjectEvents[i].active && &gSprites[gObjectEvents[i].spriteId] == sprite)
@@ -2840,8 +3270,18 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
     o = &gObjectEvents[i];
     if (sBwLift.held && sBwLift.zone == BwScript_CurrentZone() + 1 && i == gPlayerAvatar.objectEventId)
     {
-        *y = sBwLift.cur;
+        *y = sBwLift.cur + (sBwG3dKey == B2_GIM(CLAY) ? B2_CLAY_DECK : 0);
         return TRUE;
+    }
+    if (sBwG3dKey == B2_GIM(CLAY_ENTRANCE) || sBwG3dKey == B2_GIM(CLAY))   // Black 2's lifts carry an actor too
+    {
+        for (k = 0; k < sBwLift.nRiders && sBwLift.held && sBwLift.zone == BwScript_CurrentZone() + 1; k++)
+            if (sBwLift.riders[k] == i)
+            {
+                *y = sBwLift.cur + (sBwG3dKey == B2_GIM(CLAY) ? B2_CLAY_DECK : 0);
+                return TRUE;
+            }
+        return sBwG3dKey == B2_GIM(CLAY) && B2ClayOnDeck(o, y);
     }
     if (sBwG3dKey != BW_GIM_DRIFTVEIL)
         return FALSE;
@@ -2883,6 +3323,8 @@ static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x02
         B2BurghTick();
     if (set == B2_GIM(SKYLA))
         B2SkylaTick();
+    if (set == B2_GIM(CLAY))
+        B2ClayTick();
     if (set == BW_GIM_NIMBASA)
         BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc

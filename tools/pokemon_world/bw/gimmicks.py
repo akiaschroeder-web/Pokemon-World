@@ -49,12 +49,14 @@ SETS = [
 ]
 
 # Black 2's (its zone -> gimmick id table is a/1/0/2's file 0, {u32 zone, u32 id}; which overlay an id
-# loads isn't a plain table in its code, so the gyms' overlays are told apart by their models' names)
+# loads isn't a plain table in its code, so the gyms' overlays are told apart by their models' names -
+# and by the overlay holding the functions the zone's commands call: Driftveil's is 96, not 102, whose
+# four carts on rails with switches (a/2/9/2) are some other place's)
 B2_SETS = [
     ('ELESA', 92, 0x021effd8, "Nimbasa Gym (zone 63): Elesa's runway - lights, fans, the displays (a/1/0/8)"),
     ('BURGH', 91, 0x021ef7e0, 'Castelia Gym (zones 29, 488): the cocoon, its sphere, the vacuum (a/1/3/5)'),
     ('SKYLA', 94, 0x021f0254, 'Mistralton Gym (zone 108): the fans, the boxes, the wind (a/1/2/2)'),
-    ('CLAY', 102, 0x021f01e8, 'Driftveil Gym (zone 97): the carts, their rails and switches (a/2/9/2)'),
+    ('CLAY', 96, 0x021efc94, 'Driftveil Gym (zone 97): the conveyor belts, the platforms\' lights, the elevator (a/1/3/8)'),
     ('CLAY_ENTRANCE', 97, 0x021ef118, "Driftveil Gym's entrance (zone 98): the lift (a/1/3/8)"),
     ('DRAYDEN', 99, 0x021efbd4, 'Opelucid Gym (zone 121): the dragon statues and the ride (a/1/6/0)'),
     ('ROXIE', 100, 0x021ef0a4, 'Virbank Gym (zones 455, 502): the speakers (a/2/6/4)'),
@@ -346,6 +348,33 @@ def skyla(rom):
     out.append('static const s32 sB2SkylaFanSpeed[4] = {%s};   // by level (0x021f02a4)' % ', '.join('%#x' % v for v in words(B2_SKYLA_FAN_SPEED, 4)))
     return out
 
+B2_CLAY_BELTS = 0x021eff98      # ov96: 82 x {u32 kind, u8 x, z, way, light} - a belt's ends (0x021ef374)
+B2_CLAY_BELT_POS = 0x021efdac   # ov96: 41 x {s32 x, y, z} - objects 0-40, the belts (0x021eee64)
+B2_CLAY_LOOKOUTS = 0x021efca4   # ov96: 4 x {s32 x, y, z} - objects 77-80, the lookouts' lifts
+
+
+def clay(rom):
+    """Black 2's Driftveil Gym (overlay 96): its belts' ends (entries 2k and 2k+1 are belt k's two ends:
+    the tile you stand on, the way you face, the platform's light it takes you to), the belts' and the
+    lookouts' places, as C (src/bw_cmds_b.inc's B2Clay*)."""
+    ov = rom.loadArm9Overlays()[96]
+    d, lo = bytes(ov.data), ov.ramAddress
+    out = ['', '// Driftveil Gym (overlay 96 0x021eff98): a belt\'s ends - x, z tiles, the way faced (Black\'s: 0 up, 1',
+           '// down, 2 left, 3 right), the light of the platform it takes you to; entries 2k, 2k+1: belt k (object k)',
+           'static const u8 sB2ClayBelt[82][4] =', '{']
+    for i in range(82):
+        kind, x, z, way, light = struct.unpack_from('<I4B', d, B2_CLAY_BELTS - lo + 8 * i)
+        assert kind < 4 and way < 4 and light < 36
+        out.append('    {%d, %d, %d, %d},' % (x, z, way, light))
+    out.append('};')
+
+    def pos(a, n, name, what):
+        v = struct.unpack_from('<%di' % (3 * n), d, a - lo)
+        out.append('static const s32 %s[%d][3] = {%s};   // %s' % (name, n, ', '.join('{%#x, %#x, %#x}' % v[3 * i:3 * i + 3] for i in range(n)), what))
+    pos(B2_CLAY_BELT_POS, 41, 'sB2ClayBeltPos', 'objects 0-40 (0x021efdac)')
+    pos(B2_CLAY_LOOKOUTS, 4, 'sB2ClayLookoutPos', 'objects 77-80 (0x021efca4)')
+    return out
+
 
 def write(rom):
     """rom: an ndspy NintendoDSRom of Black or Black 2 (its sets, graphics/unova2/gimmicks, b2_gimmicks.h)."""
@@ -397,6 +426,7 @@ def write(rom):
     if b2:
         header += burgh(rom, game)
         header += skyla(rom)
+        header += clay(rom)
         with open('src/data/b2_gimmicks.h', 'w') as f:
             f.write('\n'.join(header) + '\n')
         return

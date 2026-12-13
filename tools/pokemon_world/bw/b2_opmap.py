@@ -165,6 +165,12 @@ NOT_BLACKS = {
     0x269,  # () 0x021aae74: Castelia Gym (overlay 91), the vacuum at the player - not Black's 0x24F
     0x291,  # (speaker) 0x021ab134: Virbank Gym (overlay 100) stops a speaker - not Black's 0x195
     0x292,  # (actor) 0x021ab158: an actor's animation code 0x10 (Virbank Gym) - not Black's 0x195
+    0x187,  # (n) 0x021aaf88: Driftveil Gym's entrance (overlay 97 0x021eefe4), the lift held down - not Black's 0x195
+    0x18C,  # (a, b) 0x021aae88: Driftveil Gym (overlay 102 0x021eeddc), a cart event - not Black's 0x197
+    0x18E,  # (n) 0x021aaf1c: Driftveil Gym's entrance (overlay 97 0x021eede4), the lift rides - not Black's 0x18E
+    0x18F,  # (n) 0x021ab004: Driftveil Gym (overlay 102) - not Black's 0x18E
+    0x2A2,  # Humilau Gym (overlay 101) - not Black's 0x24F
+    0x2A3,  # Humilau Gym (overlay 101) - not Black's 0x24F
 }
 
 
