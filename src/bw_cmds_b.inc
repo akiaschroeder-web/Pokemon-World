@@ -4776,6 +4776,7 @@ void BwScript_GimmickFrame(void)
 {
     u16 zone = BwScript_CurrentZone();
     u32 set = 0, i;
+    BwRushFrame();
     // Black's sets are Black's zones: Black 2 numbers its zones differently (its zone 63 is Elesa's runway,
     // not Black's coaster) and has its own gimmick overlays
     for (i = 0; i < ARRAY_COUNT(sBwG3dZones) && !BW_B2; i++)

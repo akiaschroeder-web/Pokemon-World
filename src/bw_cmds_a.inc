@@ -49,6 +49,292 @@ static void BwMachineProp(u32 op, u32 anim)
     Web3D_PropCommand(op, sBwMachine.kind, x, z, anim);
 }
 
+// --- Castelia's rush (0x134, Black's overlay 55; src/data/bw_rush.h): the people hurrying along the
+// streets of zones 32-34 and the bridge (254). Black: 32 records, each an actor it makes and walks
+// (0x021f3c2c, 0x021f3d0c, step 0x021f4174): a spawner (up to 2 a zone, 0x021f3f30) puts someone at its
+// lane's start every `wait` ticks of the day part (0 when nobody's there yet; at start the lanes are
+// filled as if they'd been running, 0x021f405c); each walks `steps` tiles along the lane, one every
+// `speed` ticks, and goes. Someone on the lane 0-2 tiles ahead (a walker, a person, the player) makes
+// them step aside (0x021f3dd4): across the lane, away from where the other is going (or either way when
+// the other walks the lane too), turned back at the lane's edge, and the same way from then on.
+// Ours: the walkers are kept as Black keeps them, by zone tiles; only the ones near the player are
+// object events (BW_RUSH_LIVE of them, local ids 0xC8 up - our maps have 16 object events, not 32
+// actors). Not done: the chatter bubbles (0x021f43d8: a/1/5/9's sprites over the crowd, +0x16/+0x17), the
+// one-in-ten walkers' other animations (mode 1: a/1/8/6 file 6's, until 0x7D0), Black's 12-frame walk for
+// 6-tick steps (ours walks them at our normal 16).
+#include "data/bw_rush.h"
+#define BW_RUSH_COUNT 32
+#define BW_RUSH_LIVE 8
+#define BW_RUSH_LOCALID 0xC8
+struct BwRushWalker
+{
+    bool8 on;
+    u8 dir, side, look;     // side: the step-aside direction once chosen (0xFF: none yet)
+    u8 sp, t, live;         // its spawner; frames to its next step; live: our object's slot + 1
+    s16 x, z;               // Black's zone tile
+    u16 left;               // steps to go
+};
+static EWRAM_DATA struct
+{
+    u16 zone;               // the zone + 1 that ran 0x134
+    u16 map;                // the map our live objects are on (group << 8 | num)
+    s16 timer[2];
+    const struct BwRushZone *cfg;
+    struct BwRushWalker w[BW_RUSH_COUNT];
+} sBwRush = {0};
+
+static const s8 sBwRushDelta[4][2] = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};   // Black's directions
+
+static u32 BwRushStepFrames(void)       // our walk for Black's ticks a step (0x021f40f4)
+{
+    u32 s = sBwRush.cfg->speed;
+    return s <= 2 ? 4 : s <= 4 ? 8 : s <= 8 ? 16 : 32;
+}
+
+static u8 BwRushWalkAction(u32 dir)
+{
+    u32 s = sBwRush.cfg->speed, d = OurDir(dir);
+    return s <= 2 ? GetWalkFasterMovementAction(d) : s <= 4 ? GetWalkFastMovementAction(d)
+         : s <= 8 ? GetWalkNormalMovementAction(d) : GetWalkSlowMovementAction(d);
+}
+
+static struct ObjectEvent *BwRushObject(const struct BwRushWalker *w)
+{
+    u8 id;
+    if (!w->live || TryGetObjectEventIdByLocalIdAndMap(BW_RUSH_LOCALID + w->live - 1,
+            gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &id))
+        return NULL;
+    return &gObjectEvents[id];
+}
+
+static void BwRushUnlive(struct BwRushWalker *w)
+{
+    struct ObjectEvent *o = BwRushObject(w);
+    if (o)
+        RemoveObjectEvent(o);
+    w->live = 0;
+}
+
+static void BwRushLive(struct BwRushWalker *w)     // near the player: an object event; far: none
+{
+    s16 lx, ly, px = gSaveBlock1Ptr->pos.x, py = gSaveBlock1Ptr->pos.y;
+    bool32 near;
+    ToLocal(w->x, w->z, &lx, &ly);
+    near = lx >= 0 && ly >= 0 && lx < gMapHeader.mapLayout->width && ly < gMapHeader.mapLayout->height
+        && lx >= px - 10 && lx <= px + 10 && ly >= py - 10 && ly <= py + 8;   // past the 3D view's edges
+    if (!near)
+    {
+        if (w->live)
+            BwRushUnlive(w);
+        return;
+    }
+    if (!w->live)
+    {
+        u32 k, i, used = 0;
+        u8 id;
+        for (i = 0; i < BW_RUSH_COUNT; i++)
+            if (sBwRush.w[i].live)
+                used |= 1 << (sBwRush.w[i].live - 1);
+        for (k = 0; k < BW_RUSH_LIVE && (used & (1 << k)); k++)
+            ;
+        if (k == BW_RUSH_LIVE)
+            return;
+        id = SpawnSpecialObjectEventParameterized(BwObjCodeGfx(w->look), MOVEMENT_TYPE_NONE, BW_RUSH_LOCALID + k,
+                                                  lx + MAP_OFFSET, ly + MAP_OFFSET, 3);
+        if (id >= OBJECT_EVENTS_COUNT)
+            return;
+        w->live = k + 1;
+        ObjectEventTurn(&gObjectEvents[id], OurDir(w->dir));
+    }
+}
+
+static bool32 BwRushTaken(s16 x, s16 z, const struct BwRushWalker *self)   // someone on this zone tile
+{
+    u32 i;
+    s16 lx, ly;
+    struct ObjectEvent *p = &gObjectEvents[gPlayerAvatar.objectEventId];
+    for (i = 0; i < BW_RUSH_COUNT; i++)
+        if (sBwRush.w[i].on && &sBwRush.w[i] != self && sBwRush.w[i].x == x && sBwRush.w[i].z == z)
+            return TRUE;
+    ToLocal(x, z, &lx, &ly);
+    lx += MAP_OFFSET;
+    ly += MAP_OFFSET;
+    if ((p->currentCoords.x == lx && p->currentCoords.y == ly) || (p->previousCoords.x == lx && p->previousCoords.y == ly))
+        return TRUE;
+    i = GetObjectEventIdByXY(lx, ly);
+    return i < OBJECT_EVENTS_COUNT && (!self || BwRushObject(self) != &gObjectEvents[i]);
+}
+
+static void BwRushSpawn(u32 sp, u32 off)     // 0x021f3f9c: someone at spawner sp's start, `off` tiles in
+{
+    const u16 *s = sBwRush.cfg->sp[sp];
+    struct BwRushWalker *w = NULL;
+    s16 x, z;
+    u32 i;
+    for (i = 0; i < BW_RUSH_COUNT && !w; i++)       // 0x021f3b20: the first free record
+        if (!sBwRush.w[i].on)
+            w = &sBwRush.w[i];
+    if (!w || off >= s[5])
+        return;
+    if (s[4] <= 1)
+    {
+        x = s[2] + Random() % (s[3] - s[2] + 1);
+        z = s[4] == 0 ? s[0] - off : s[0] + off;
+    }
+    else
+    {
+        x = s[4] == 2 ? s[2] - off : s[2] + off;
+        z = s[0] + Random() % (s[1] - s[0] + 1);
+    }
+    if (BwRushTaken(x, z, NULL))                     // 0x021f3b48: someone's there already
+        return;
+    memset(w, 0, sizeof(*w));
+    w->on = TRUE;
+    w->dir = s[4] & 3;
+    w->side = 0xFF;
+    w->sp = sp;
+    w->look = sBwRush.cfg->looks[Random() % max(1, sBwRush.cfg->lookCount)];
+    w->x = x;
+    w->z = z;
+    w->left = s[5] - off;
+    w->t = 1;
+}
+
+static void BwRushGo(struct BwRushWalker *w)     // 0x021f3dbc: the record free, its actor gone
+{
+    BwRushUnlive(w);
+    w->on = FALSE;
+}
+
+static void BwRushStep(struct BwRushWalker *w)   // 0x021f4174 state 1: one step, or aside, or gone
+{
+    const u16 *s = sBwRush.cfg->sp[w->sp];
+    s16 nx, nz;
+    u32 d, k;
+    bool32 blocked = FALSE;
+    struct ObjectEvent *o;
+    if (w->left == 0)
+    {
+        BwRushGo(w);
+        return;
+    }
+    for (k = 1; k <= 2 && !blocked; k++)         // 0x021f42ac / 0x021f4318: 0-2 tiles ahead, on the lane
+        blocked = BwRushTaken(w->x + sBwRushDelta[w->dir][0] * k, w->z + sBwRushDelta[w->dir][1] * k, w);
+    d = w->dir;
+    if (blocked)                                 // 0x021f3dd4: aside
+    {
+        if (w->side == 0xFF)
+            w->side = (w->dir <= 1 ? 2 : 0) + (Random() & 1);
+        d = w->side;
+        nx = w->x + sBwRushDelta[d][0];
+        nz = w->z + sBwRushDelta[d][1];
+        if (d <= 1 ? (nz < s[0] || nz > s[1]) : (nx < s[2] || nx > s[3]))
+        {
+            d ^= 1;                              // 0x021642a4: the other way
+            w->side = d;
+        }
+    }
+    nx = w->x + sBwRushDelta[d][0];
+    nz = w->z + sBwRushDelta[d][1];
+    if (BwRushTaken(nx, nz, w))                  // ours: someone on the very tile - wait a step
+    {
+        w->t = BwRushStepFrames();
+        return;
+    }
+    w->x = nx;
+    w->z = nz;
+    if (!blocked)
+        w->left--;
+    w->t = BwRushStepFrames();
+    o = BwRushObject(w);
+    if (o)
+    {
+        ObjectEventClearHeldMovement(o);
+        ObjectEventSetHeldMovement(o, BwRushWalkAction(d));
+    }
+}
+
+static void BwRushStop(void)
+{
+    u32 i;
+    for (i = 0; i < BW_RUSH_COUNT; i++)
+        if (sBwRush.w[i].on)
+            BwRushGo(&sBwRush.w[i]);
+    sBwRush.zone = 0;
+}
+
+static void BwRushInit(void)                     // 0x134 (0x021f39c1)
+{
+    u32 i, k, n;
+    u16 zone = BwScript_CurrentZone();
+    const struct BwRushZone *cfg = NULL;
+    if (BW_B2)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sBwRushZones); i++)
+        if (sBwRushZones[i].zone == zone)
+            cfg = &sBwRushZones[i];
+    if (!cfg)
+        return;
+    if (sBwRush.zone == zone + 1)                // already running (the zone's script again)
+        return;
+    BwRushStop();
+    for (i = 0; i < BW_RUSH_LIVE; i++)           // a saved game's: our walkers aren't kept in the save
+        RemoveObjectEventByLocalIdAndMap(BW_RUSH_LOCALID + i, gSaveBlock1Ptr->location.mapNum,
+                                         gSaveBlock1Ptr->location.mapGroup);
+    memset(&sBwRush, 0, sizeof(sBwRush));
+    sBwRush.zone = zone + 1;
+    sBwRush.cfg = cfg;
+    sBwRush.map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    for (k = 0; k < cfg->spawners && k < 2; k++)   // 0x021f405c: the lanes as if running: one every
+    {                                              // wait/6 tiles (Black's 6 ticks a step)
+        s16 wait = cfg->wait[BwScript_DayPart() % 5];
+        if (wait <= 0)
+            continue;
+        n = cfg->sp[k][5] * 6 / wait;
+        for (i = 0; i < n; i++)
+            BwRushSpawn(k, i * wait / 6);
+    }
+}
+
+static void BwRushFrame(void)                    // every overworld frame (0x021f3aa5)
+{
+    u32 i, k;
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    if (!sBwRush.zone)
+        return;
+    if (BwScript_CurrentZone() + 1 != sBwRush.zone)
+    {
+        BwRushStop();
+        return;
+    }
+    if (map != sBwRush.map)                      // a new map: its objects are new ones
+    {
+        sBwRush.map = map;
+        for (i = 0; i < BW_RUSH_COUNT; i++)
+            sBwRush.w[i].live = 0;
+    }
+    if (!(gMain.vblankCounter1 & 1))             // a Black tick: the spawners (0x021f3f30)
+    {
+        s16 wait = sBwRush.cfg->wait[BwScript_DayPart() % 5];
+        for (k = 0; k < sBwRush.cfg->spawners && k < 2; k++)
+            if (wait > 0 && ++sBwRush.timer[k] >= wait)
+            {
+                sBwRush.timer[k] = 0;
+                BwRushSpawn(k, 0);
+            }
+    }
+    for (i = 0; i < BW_RUSH_COUNT; i++)
+    {
+        struct BwRushWalker *w = &sBwRush.w[i];
+        if (!w->on)
+            continue;
+        if (w->t && --w->t == 0)
+            BwRushStep(w);
+        if (w->on)
+            BwRushLive(w);
+    }
+}
+
 static void BwMachineStart(u32 kind, u32 count)
 {
     sBwMachine.kind = kind;
@@ -1147,11 +1433,11 @@ static const u8 sBwWeatherIds[] =
         // 0x134 / 0x135 make a zone effect object (0x021bb990: loads the overlay of its kind, runs the
         // descriptor's init; the field updates and draws it until the zone ends). Neither is drawn here:
         // our 3D scene has no effect objects (platform/web3d.c, unova3d.js) and their models aren't converted
-        case 0x134: break;   // CasteliaRushInit (Black 0x021b69b1, kind 0x37: overlay 55, descriptor 0x021f45f0,
+        case 0x134: BwRushInit(); break;   // CasteliaRushInit (Black 0x021b69b1, kind 0x37: overlay 55, descriptor 0x021f45f0,
                              // init 0x021f39c1, 0x3D8 bytes): Castelia's rush (zones 32-34, 254), 32 records of
                              // 24 bytes tied to actors (0x021f3c2c), registered with the field (0x02189a68)
                              // and stepped each tick (0x021f3aa5); 0x021f3b48 finds one next to a tile.
-                             // Not done: those people's walks (0x021f3cf4, 0x021f3d90) aren't read
+                             // Ours: BwRush (its walkers by Black's code; what isn't done is listed there)
         case 0x135:          // FieldSetWeather (Black 0x021cfa59, kind 0x39: overlay 57, descriptor 0x021f3900,
             sBwAbyssalOn = TRUE; // init 0x021f36c1): the sea floor's scenery (zones 241-244): 7 resources of
             BwAbyssalScenery();
