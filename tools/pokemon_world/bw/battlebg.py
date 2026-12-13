@@ -270,26 +270,49 @@ def main():
     import game as G
     b2 = G.is_b2()
     if b2:      # Black 2 (later Unova): its own files and tables, next to Black's
-        # unverified, so not written yet: Black 2's a/1/5/1 entries are u16s, not u32s - a background
-        # 32 (two models, each [4 seasons] then 3 animation kinds x 4 seasons, seen from which files
-        # are BMD0 / BCA0 / BTA0 / BMA0), a platform 33 after a u16, whose order isn't clear from the
-        # data alone; its battle view's loader (Black's 0x021f6560 / 0x021f6b04) needs reading first.
-        # Until then later Unova's battles draw Black's backgrounds (platform/web/unova3d.js).
-        sys.exit("battlebg: Black 2's background tables aren't converted yet (see the note in main())")
         OUT, HEADER, ATTRS = G.out_path(OUT), 'src/data/b2_battle_bg.h', 20
         tile_attr = TILE_ATTR_B2
         check_tile_attr(rom, TILE_ATTR_B2, TILE_ATTR_ADDR_B2, TILE_ATTR_OVERLAY_B2)
     else:
         tile_attr = TILE_ATTR
         check_tile_attr(rom, TILE_ATTR, TILE_ATTR_ADDR, TILE_ATTR_OVERLAY)
-    row = 2 + 2 * ATTRS
+    # a/1/5/2 file 0's rows: Black 2's are 0x2C bytes (overlay 168 0x021def52: [0] outdoor, [1]
+    # seasonal, [2 + attr] background, [0x16 + attr] platform, 2 bytes unused)
+    row = 2 + 2 * ATTRS + (2 if b2 else 0)
     files = rom.narc('a/0/1/1')
     sel, bgf, stf = rom.narc('a/1/5/2')
     os.makedirs(OUT + '/tex', exist_ok=True)
     done = {}
-    bgs = [season_models(files, e, done) for e in entries(bgf, 64)]
-    stages = [season_models(files, e[1:], done) for e in entries(stf + b'\0' * 4, 68)]
-    vs3 = export_model(files, 86, [87], done)
+    if b2:
+        # Black 2's battle view (overlay 168) has the entries in u16s (-1 = none). A background is 64
+        # bytes (0x021de170): 8 variants of the model, then of its joint, texture-scroll and material
+        # animations (+16 each, 0x021de1a2); the variant is the season (variants 4-7 are asked for by
+        # particular battles, 0x021de12e / 0x021de162: not used here); a variant without a model uses
+        # variant 0's, its animations are its own. Material animations (BMA0) aren't converted (as
+        # elsewhere, bw/demos.py). A platform is 66 bytes - a u16, then per kind (model, 3 animations)
+        # per season a pair, one for each side: 0x021ddcb0 reads kind k, season s, side d at +2 + 16k
+        # + 4s + 2d, side 0 the player's (0x021f2f54: z 0x572F), 1 the foe's - Black 2 can give the
+        # two platforms different models
+        bgs = []
+        for i in range(len(bgf) // 64):
+            h = struct.unpack_from('<32h', bgf, 64 * i)
+            out = []
+            for s in range(4):
+                m = h[s] if h[s] != -1 else h[0]
+                anims = [h[8 * k + s] for k in (1, 2, 3) if h[8 * k + s] != -1]
+                out.append(export_model(files, m, anims, done) if m != -1 else None)
+            bgs.append(out)
+        stages = []
+        for i in range(len(stf) // 66):
+            h = struct.unpack_from('<33h', stf, 66 * i)
+            sides = [season_models(files, [h[1 + 8 * k + 2 * s + d] for k in range(4) for s in range(4)], done)
+                     for d in range(2)]
+            stages.append({'player': sides[0], 'foe': sides[1]})
+        vs3 = None          # Black 2's vs3 mode only moves the platforms (0x021dde10)
+    else:
+        bgs = [season_models(files, e, done) for e in entries(bgf, 64)]
+        stages = [season_models(files, e[1:], done) for e in entries(stf + b'\0' * 4, 68)]
+        vs3 = export_model(files, 86, [87], done)
     camera = {'at': [0, 0x299A / 4096, 0], 'eye': [0x6B33 / 4096, 0x6B33 / 4096, 0x114CD / 4096],
               'sin': 0x399 / 4096, 'cos': 0xF97 / 4096, 'aspect': 0x159A / 4096, 'near': 1, 'far': 512,
               'player': [0, 0, 0x572F / 4096], 'foe': [0, 0, -0xCB7D / 4096],

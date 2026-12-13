@@ -1119,6 +1119,9 @@ bool32 Web3D_CameraBusy(u32 what)
 // tools/pokemon_world/bw/battlebg.py writes those tables; the page draws the models (unova3d.js).
 struct BwBattleAttrCell { u16 matrix; u8 x, y; const u8 *attr; };
 #include "../data/bw_battle_bg.h"
+// Black 2's (later Unova): its battle view, overlay 168, reads the same way with 20 attributes and
+// 0x2C-byte rows ([2 + attr] background, [0x16 + attr] platform; 0x021def52)
+#include "../data/b2_battle_bg.h"
 
 static bool8 sBattleSceneSet;
 
@@ -1136,13 +1139,14 @@ static u32 SceneFadeY(void)
 
 static u32 BwBattleAttrAt(u32 matrix, s32 tx, s32 ty)
 {
-    u32 i, k = 0, pos;
+    u32 i, k = 0, pos, n = sZoneGame == 2 ? ARRAY_COUNT(sB2BattleAttrCells) : ARRAY_COUNT(sBwBattleAttrCells);
+    const struct BwBattleAttrCell *cells = sZoneGame == 2 ? sB2BattleAttrCells : sBwBattleAttrCells;
     const u8 *rle = NULL;
     if (tx < 0 || ty < 0)
         return 0;
-    for (i = 0; i < ARRAY_COUNT(sBwBattleAttrCells); i++)
-        if (sBwBattleAttrCells[i].matrix == matrix && sBwBattleAttrCells[i].x == tx / 32 && sBwBattleAttrCells[i].y == ty / 32)
-            rle = sBwBattleAttrCells[i].attr;
+    for (i = 0; i < n; i++)
+        if (cells[i].matrix == matrix && cells[i].x == tx / 32 && cells[i].y == ty / 32)
+            rle = cells[i].attr;
     if (rle == NULL)
         return 0;
     pos = (ty % 32) * 32 + tx % 32;
@@ -1173,15 +1177,28 @@ static void Web3D_BattleScene(void)
     if (zp)
     {
         const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-        // Black 2's later Unova: its battle backgrounds aren't converted yet (Black's plain one)
-        u32 type = sZoneGame == 2 ? 0 : sBwZoneBattleBg[zp->zone];
-        u32 attr = sZoneGame == 2 ? 0 : BwBattleAttrAt(zp->matrix, zp->chunkX * 32 + player->currentCoords.x - MAP_OFFSET,
-                                                        zp->chunkY * 32 + player->currentCoords.y - MAP_OFFSET);
-        if (type >= ARRAY_COUNT(sBwBattleField) || attr >= 17)
-            type = 0, attr = 0;
-        sScene.battleBg = 1 + sBwBattleField[type][2 + attr];
-        sScene.battleStage = sBwBattleField[type][19 + attr];
-        sScene.battleFlags = (sBwBattleField[type][1] ? 1 : 0) | (sBwBattleField[type][0] ? 2 : 0);
+        u32 attr = BwBattleAttrAt(zp->matrix, zp->chunkX * 32 + player->currentCoords.x - MAP_OFFSET,
+                                  zp->chunkY * 32 + player->currentCoords.y - MAP_OFFSET);
+        const u8 *row;
+        if (sZoneGame == 2)     // Black 2's later Unova: its own tables (and files: the page, unova2/)
+        {
+            u32 type = zp->zone < ARRAY_COUNT(sB2ZoneBattleBg) ? sB2ZoneBattleBg[zp->zone] : 0;
+            if (type >= ARRAY_COUNT(sB2BattleField) || attr >= B2_BATTLE_ATTRS)
+                type = 0, attr = 0;
+            row = sB2BattleField[type];
+            sScene.battleBg = 1 + row[2 + attr];
+            sScene.battleStage = row[2 + B2_BATTLE_ATTRS + attr];
+        }
+        else
+        {
+            u32 type = sBwZoneBattleBg[zp->zone];
+            if (type >= ARRAY_COUNT(sBwBattleField) || attr >= 17)
+                type = 0, attr = 0;
+            row = sBwBattleField[type];
+            sScene.battleBg = 1 + row[2 + attr];
+            sScene.battleStage = row[19 + attr];
+        }
+        sScene.battleFlags = (row[1] ? 1 : 0) | (row[0] ? 2 : 0);
         sScene.battleZone = ZONE_ID(zp);
         sScene.battleFrame = 0;
     }

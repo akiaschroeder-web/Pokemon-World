@@ -111,7 +111,7 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       if (!ok3D) return;
       if (!on3D) { stack3D.classList.add('three-d'); on3D = true; }
       stack3D.classList.remove('demo');
-      PW3D.drawBattle(u[p + 31] - 1, u[p + 32], u[p + 33], u[p + 34], u[p + 35] & 0xFFFF, u[p + 3], u[p + 4]);
+      PW3D.drawBattle(u[p + 31] - 1, u[p + 32], u[p + 33], u[p + 34], u[p + 35] & 0x1FFFF, u[p + 3], u[p + 4]);
       return;
     }
     if (!raw) {

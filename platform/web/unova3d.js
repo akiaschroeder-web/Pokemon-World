@@ -687,22 +687,27 @@
   // --- Black's battle backgrounds and platforms (bw/battlebg.py; the game picks them as Black does,
   // src/platform/web3d.c's Web3D battle piece). unova/battle/battle.json: bgs / stages [per season a
   // model key], models {key: model}, camera: Black's default battle camera and the platforms' places.
-  var battle = { state: 'none', models: {} };
-  // Black 2's own backgrounds aren't converted yet (bw/battlebg.py): later Unova's battles use Black's
+  // Black 2's (later Unova, its zone numbers with bit 16 set) are in unova2/battle/: its platforms are
+  // {player, foe}, each side its own model
+  var battles = {};
+  var battle = null;
   PW3D.battleBase = 'unova/';
-  function loadBattle() {
-    if (battle.state !== 'none') return battle;
-    battle.state = 'loading';
-    fetch(PW3D.battleBase + 'battle/battle.json').then(function (r) { return r.json(); })
-      .then(function (j) { battle.info = j; battle.state = 'ready'; })
-      .catch(function (e) { battle.state = 'failed'; console.log('[battle] ' + e); });
-    return battle;
+  function loadBattle(base) {
+    battle = battles[base] = battles[base] || { state: 'none', models: {}, base: base };
+    PW3D.battleBase = base;
+    var b = battle;
+    if (b.state !== 'none') return b;
+    b.state = 'loading';
+    fetch(base + 'battle/battle.json').then(function (r) { return r.json(); })
+      .then(function (j) { b.info = j; b.state = 'ready'; })
+      .catch(function (e) { b.state = 'failed'; console.log('[battle] ' + e); });
+    return b;
   }
   function battleModel(key) {
     var m = battle.models[key];
     if (!m) {
       m = battle.models[key] = { state: 'loading' };
-      loadModel(PW3D.battleBase + 'battle/', battle.info.models[key]).then(function (mm) { m.model = mm; m.state = 'ready'; })
+      loadModel(battle.base + 'battle/', battle.info.models[key]).then(function (mm) { m.model = mm; m.state = 'ready'; })
         .catch(function (e) { m.state = 'failed'; console.log('[battle] ' + key + ' ' + e); });
     }
     return m.state === 'ready' ? m.model : null;
@@ -764,7 +769,8 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    var b = loadBattle();
+    var b = loadBattle(zone & 0x10000 ? 'unova2/' : 'unova/');
+    zone &= 0xFFFF;
     if (b.state !== 'ready') return;
     var info = b.info, cam = info.camera;
     var realSeason = PW3D.battleSeason !== null ? PW3D.battleSeason : new Date().getMonth() % 4;   // like Black: January is spring
@@ -780,8 +786,13 @@
     }
     var bgs = info.bgs[bg], st = info.stages[stage];
     add(bgs && bgs[season], null);
-    add(st && st[season], cam.foe);
-    add(st && st[season], cam.player);
+    if (st && !Array.isArray(st)) {     // Black 2's: a model per side
+      add(st.foe[season], cam.foe);
+      add(st.player[season], cam.player);
+    } else {
+      add(st && st[season], cam.foe);
+      add(st && st[season], cam.player);
+    }
     drawModels(list);
     if (fadeY) {
       gl.disable(gl.DEPTH_TEST);
