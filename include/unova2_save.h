@@ -24,6 +24,12 @@ struct Unova2Save
         u8 steps;            // steps; each 256th is a refill chance
         u8 spare;
     } grotto;
+    // the Pokémon World Tournament (src/bw_cmds_g.inc): wins per tournament (Driftveil, Unova, Kanto, Johto,
+    // Hoenn, Sinnoh, World, Champions)
+    struct
+    {
+        u8 wins[8];
+    } pwt;
 };
 
 extern struct Unova2Save gUnova2Save;

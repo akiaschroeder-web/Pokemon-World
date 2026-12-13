@@ -63,7 +63,8 @@ B2 = {
 # Black 2's area commands: opcodes from 1000 come from one of these sets, picked by zone (overlay 12,
 # 0x02154948: the set whose zone list has the zone; the VM keeps the set's table at vm+0xC, its count at
 # +0x10 and 1000 at +0x14, 0x0202592C's dispatch). 20-byte records: table, zone list (u16), zone count,
-# overlay, second overlay (-1 none). Set 0 is "none".
+# overlay, second overlay (-1 none). Set 0 is "none". A set's table ends at 0xFFFFFFFF (its count,
+# 0x02154a24); a 0 inside it is a command with no handler (the PWT's 1021).
 B2_EXT_SETS = 0x0216C1AC
 B2_EXT_OUT = os.path.join(HERE, 'b2_ext_param_reads.json')
 
@@ -84,8 +85,20 @@ def derive_b2_ext(rom_path):
         a = rec[0]
         while True:
             h = code.u32(a)
-            if h is None or not (h & 1) or not code.mapped(h & ~1):
+            if h is None or h == 0xFFFFFFFF:
                 break
+            if h == 0:
+                ops[1000 + len(ops)] = {'handler': '0x00000000', 'notes': ['no handler'], 'reads': [[]]}
+                a += 4
+                continue
+            if not (h & 1) or not code.mapped(h & ~1):
+                # in another overlay than the set's (set 6 shares set 7's table, whose last commands
+                # are overlay 57's): not this set's to run
+                ops[1000 + len(ops)] = {'handler': '0x%08X' % h, 'notes': ['not in its overlays'], 'reads': [[]]}
+                a += 4
+                if len(ops) > 200:
+                    break
+                continue
             w = Walker(code)
             notes = set()
             seqs = w.summarize(h & ~1, (0,), notes)

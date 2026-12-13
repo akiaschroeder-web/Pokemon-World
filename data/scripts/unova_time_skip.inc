@@ -94,6 +94,230 @@ PW_Unova_EventScript_ActorTalk::
 	callnative Script_BwActorTalk
 	end
 
+@ The Pokémon World Tournament's desks (zone 192's receptionists, whose scripts 10655 / 10657 these replace:
+@ src/bw_script.c Script_BwScript; the tournaments themselves are src/bw_cmds_g.inc's)
+PW_Unova2_EventScript_PwtLeft::
+	lock
+	faceplayer
+	callnative B2Pwt_FirstVisit
+	goto_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_PwtFirstVisit
+	msgbox PW_Unova2_Text_PwtLeftHello, MSGBOX_DEFAULT
+	dynmultipush PW_Unova2_Text_PwtDriftveil, 0
+	dynmultipush PW_Unova2_Text_PwtCancel, 127
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 127, PW_Unova2_EventScript_PwtBye
+	copyvar VAR_0x8004, VAR_RESULT
+	goto PW_Unova2_EventScript_PwtFormat
+
+PW_Unova2_EventScript_PwtFirstVisit::
+	msgbox PW_Unova2_Text_PwtFirstVisit, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Unova2_EventScript_PwtBye
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, 0
+	goto PW_Unova2_EventScript_PwtChoose
+
+PW_Unova2_EventScript_PwtRight::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 1
+	callnative B2Pwt_Unlocked
+	goto_if_eq VAR_RESULT, FALSE, PW_Unova2_EventScript_PwtRightClosed
+	msgbox PW_Unova2_Text_PwtRightHello, MSGBOX_DEFAULT
+	dynmultipush PW_Unova2_Text_PwtUnova, 1
+	setvar VAR_0x8004, 2
+	callnative B2Pwt_Unlocked
+	call_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_PwtPushRegions
+	setvar VAR_0x8004, 6
+	callnative B2Pwt_Unlocked
+	call_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_PwtPushWorld
+	setvar VAR_0x8004, 7
+	callnative B2Pwt_Unlocked
+	call_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_PwtPushChampions
+	dynmultipush PW_Unova2_Text_PwtCancel, 127
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 127, PW_Unova2_EventScript_PwtBye
+	copyvar VAR_0x8004, VAR_RESULT
+	goto PW_Unova2_EventScript_PwtFormat
+
+PW_Unova2_EventScript_PwtPushRegions::
+	dynmultipush PW_Unova2_Text_PwtKanto, 2
+	dynmultipush PW_Unova2_Text_PwtJohto, 3
+	dynmultipush PW_Unova2_Text_PwtHoenn, 4
+	dynmultipush PW_Unova2_Text_PwtSinnoh, 5
+	return
+
+PW_Unova2_EventScript_PwtPushWorld::
+	dynmultipush PW_Unova2_Text_PwtWorld, 6
+	return
+
+PW_Unova2_EventScript_PwtPushChampions::
+	dynmultipush PW_Unova2_Text_PwtChampions, 7
+	return
+
+PW_Unova2_EventScript_PwtRightClosed::
+	msgbox PW_Unova2_Text_PwtRightClosed, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Unova2_EventScript_PwtFormat::
+	message PW_Unova2_Text_PwtWhichFormat
+	waitmessage
+	copyvar VAR_0x8006, VAR_0x8004
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, PW_Unova2_Text_PwtSingle, PW_Unova2_Text_PwtDouble, PW_Unova2_Text_PwtCancel
+	goto_if_ge VAR_RESULT, 2, PW_Unova2_EventScript_PwtBye
+	copyvar VAR_0x8005, VAR_RESULT
+	copyvar VAR_0x8004, VAR_0x8006
+PW_Unova2_EventScript_PwtChoose::
+	msgbox PW_Unova2_Text_PwtChoose, MSGBOX_DEFAULT
+	closemessage
+	callnative B2Pwt_Choose
+	waitstate
+	callnative B2Pwt_Begin
+	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_PwtBye
+	msgbox PW_Unova2_Text_PwtGoodLuck, MSGBOX_DEFAULT
+PW_Unova2_EventScript_PwtRound::
+	callnative B2Pwt_Round
+	call_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_PwtRound1
+	call_if_eq VAR_RESULT, 1, PW_Unova2_EventScript_PwtRound2
+	call_if_eq VAR_RESULT, 2, PW_Unova2_EventScript_PwtRound3
+	setvar VAR_0x8004, 0
+	callnative B2Pwt_Line
+	call_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_PwtSay
+	setvar VAR_0x8004, 1
+	callnative B2Pwt_Line
+	call_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_PwtSay
+	closemessage
+	callnative B2Pwt_Battle
+	waitstate
+	callnative B2Pwt_AfterBattle
+	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_PwtLost
+	goto_if_eq VAR_RESULT, 1, PW_Unova2_EventScript_PwtRound
+	callnative B2Pwt_Won
+	copyvar VAR_0x8006, VAR_RESULT
+	playfanfare MUS_OBTAIN_SYMBOL
+	msgbox PW_Unova2_Text_PwtWon, MSGBOX_DEFAULT
+	waitfanfare
+	goto_if_eq VAR_0x8006, TRUE, PW_Unova2_EventScript_PwtStory
+	release
+	end
+
+PW_Unova2_EventScript_PwtSay::
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	return
+
+PW_Unova2_EventScript_PwtRound1::
+	msgbox PW_Unova2_Text_PwtRound1, MSGBOX_DEFAULT
+	return
+
+PW_Unova2_EventScript_PwtRound2::
+	msgbox PW_Unova2_Text_PwtRound2, MSGBOX_DEFAULT
+	return
+
+PW_Unova2_EventScript_PwtRound3::
+	msgbox PW_Unova2_Text_PwtRound3, MSGBOX_DEFAULT
+	return
+
+PW_Unova2_EventScript_PwtLost::
+	callnative B2Pwt_Lost
+	msgbox PW_Unova2_Text_PwtLost, MSGBOX_DEFAULT
+	giveitem VAR_0x8004
+	release
+	end
+
+@ the first visit won: back to the lobby (src/bw_cmds_g.inc B2Pwt_SceneWarp), then its scene after the
+@ tournament (Clay, Roxie)
+PW_Unova2_EventScript_PwtStory::
+	callnative B2Pwt_SceneWarp
+	waitstate
+	end
+
+PW_Unova2_EventScript_PwtScene::
+	bwscript 192, 12
+	end
+
+PW_Unova2_EventScript_PwtBye::
+	msgbox PW_Unova2_Text_PwtBye, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Unova2_Text_PwtLeftHello:
+	.string "Welcome to the Pokémon World Tournament!\n"
+	.string "Which tournament would you like to enter?$"
+
+PW_Unova2_Text_PwtRightHello:
+	.string "Welcome to the PWT's specialty tournaments!\n"
+	.string "Which tournament would you like to enter?$"
+
+PW_Unova2_Text_PwtRightClosed:
+	.string "These are the specialty tournaments.\p"
+	.string "They're for Trainers who've entered the\n"
+	.string "Unova League's Hall of Fame.$"
+
+PW_Unova2_Text_PwtFirstVisit:
+	.string "At last, the Driftveil Tournament!\p"
+	.string "In this tournament, anything goes. Any\n"
+	.string "Pokémon with any held item can participate.\p"
+	.string "The winner will be rewarded with BP.\n"
+	.string "Would you like to enter?$"
+
+PW_Unova2_Text_PwtWhichFormat:
+	.string "Which kind of battle?$"
+
+PW_Unova2_Text_PwtChoose:
+	.string "Please choose the Pokémon\n"
+	.string "that will enter.$"
+
+PW_Unova2_Text_PwtGoodLuck:
+	.string "The tournament starts now!\n"
+	.string "Good luck!$"
+
+PW_Unova2_Text_PwtRound1:
+	.string "The first round...\n"
+	.string "{PLAYER} vs. {STR_VAR_1}!$"
+
+PW_Unova2_Text_PwtRound2:
+	.string "The second round...\n"
+	.string "{PLAYER} vs. {STR_VAR_1}!$"
+
+PW_Unova2_Text_PwtRound3:
+	.string "The final round...\n"
+	.string "{PLAYER} vs. {STR_VAR_1}!$"
+
+PW_Unova2_Text_PwtWon:
+	.string "Congratulations, {PLAYER}!\n"
+	.string "You won the tournament!\p"
+	.string "{PLAYER} received {STR_VAR_2} BP!$"
+
+PW_Unova2_Text_PwtLost:
+	.string "That was a fine effort!\n"
+	.string "Please take this for your trouble.$"
+
+PW_Unova2_Text_PwtBye:
+	.string "We hope to see you again!$"
+
+PW_Unova2_Text_PwtDriftveil:
+	.string "Driftveil Tournament$"
+PW_Unova2_Text_PwtUnova:
+	.string "Unova Leaders$"
+PW_Unova2_Text_PwtKanto:
+	.string "Kanto Leaders$"
+PW_Unova2_Text_PwtJohto:
+	.string "Johto Leaders$"
+PW_Unova2_Text_PwtHoenn:
+	.string "Hoenn Leaders$"
+PW_Unova2_Text_PwtSinnoh:
+	.string "Sinnoh Leaders$"
+PW_Unova2_Text_PwtWorld:
+	.string "World Leaders$"
+PW_Unova2_Text_PwtChampions:
+	.string "Champions$"
+PW_Unova2_Text_PwtSingle:
+	.string "Single Battle$"
+PW_Unova2_Text_PwtDouble:
+	.string "Double Battle$"
+PW_Unova2_Text_PwtCancel:
+	.string "Cancel$"
+
 PW_Unova2_EventScript_FollowerTalk::
 	lock
 	faceplayer

@@ -38,6 +38,10 @@ TEXT_FILES = {'b1': (190, 191, 189), 'b2': (382, 383, 381)}
 # the word lists WordSet* reads (bw_cmds_a.inc): Black's file -> Black 2's with the same list
 B2_WORD_FILES = {0: 0, 43: 49, 160: 263, 191: 383, 231: 438}
 B2_FEMALE_CLASSES = set()
+# Black 2's PWT people's classes (bw/b2_pwt.py): their battle pictures are converted with the trainers'
+# (the Kanto, Johto, Hoenn and Sinnoh Leaders, Blue, Lance, Steven, Wallace and Red have no trainer data)
+B2_PWT_CLASSES = sorted(set(range(112, 120)) | {10, 11, 12, 19, 38, 49, 50, 54, 89, 100, 186, 234}
+                        | set(range(120, 146)) | set(range(167, 179)))
 
 
 def tag():
@@ -159,6 +163,26 @@ def picture(files, k):
     pl = files[8 * k + 7]
     pal = [u16(pl, 16 + 0x18 + 2 * i) for i in range(16)]
     return bytes(idx), pal
+
+
+def picture_sheet(files, k):
+    """Black 2's newer pictures (the PWT people, Marlon, ...): put together from many cells (RCMN multi-cells
+    over RNAN sequences), so cell 0 alone is a fragment. File 8k + 1 is the parts' 256x128 sheet (a bitmap, not
+    tiles: RGCN flag 1) and its right-hand 80x80 block (VRAM columns 22-31, where the cells' static frame
+    reads) is the whole standing picture. None when the sheet isn't that layout."""
+    s = files[8 * k + 1]
+    if s[:4] != b'RGCN':
+        s = lz11(s)
+    if s[:4] != b'RGCN' or struct.unpack_from('<HH', s, 24) != (16, 32) or u32(s, 36) != 1:
+        return None
+    pd = s[48:]
+    idx = bytearray(6400)
+    for y in range(80):
+        for x in range(80):
+            b = pd[(y * 256 + 176 + x) // 2]
+            idx[y * 80 + x] = (b >> 4) if x & 1 else (b & 15)
+    pl = files[8 * k + 7]
+    return bytes(idx), [u16(pl, 16 + 0x18 + 2 * i) for i in range(16)]
 
 
 def drop_fragments(idx):
@@ -412,9 +436,11 @@ def write(rom, decode_text, item_of, species_of):
     # pictures
     pic_files = rom.narc('a/0/7/2')
     os.makedirs(pic_dir, exist_ok=True)
-    used_pics = sorted({pics_of_class[t[1]] if t[1] < len(pics_of_class) else 0 for t in tdata[1:]}
+    trainer_pics = {pics_of_class[t[1]] if t[1] < len(pics_of_class) else 0 for t in tdata[1:]}
+    used_pics = sorted(trainer_pics
                        # and the classes of the Battle Subway trainers Black's draw can pick (a/2/1/5 file
                        # t + 1, u16 class first; ids 0-299 and the bosses 306-313: bw/subway.py)
+                       | ({pics_of_class[c] for c in B2_PWT_CLASSES} if b2 else set())
                        | (set() if b2 else
                           {pics_of_class[u16(d, 0)] for t, d in enumerate(rom.narc('a/2/1/5')[1:])
                            if (t < 300 or 306 <= t <= 313) and len(d) >= 2 and u16(d, 0) < len(pics_of_class)}))
@@ -427,7 +453,10 @@ def write(rom, decode_text, item_of, species_of):
         pic_name.setdefault(p, ident(cls_names[ci]) if ci < len(cls_names) else 'P%d' % p)
     import sprites
     for p in used_pics:
-        idx, pal = picture(pic_files, p)
+        # Black 2's multi-cell pictures (the PWT people, Marlon, the Striaton triplets...): the whole picture
+        # from their parts sheet
+        sheet = picture_sheet(pic_files, p) if b2 else None
+        idx, pal = sheet or picture(pic_files, p)
         small = fit_to_64(idx, pal)
         name = '%d_%s' % (p, pic_name.get(p, 'p').lower())
         path = '%s/%s.png' % (pic_dir, name)

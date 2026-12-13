@@ -613,6 +613,7 @@ static u8 *Buffer(u8 index)
 // follower (follower_npc.c), made by command 0x250.
 #define B2_COMPANION_ACTOR 0xFE
 extern const u8 PW_Unova2_EventScript_FollowerTalk[];
+extern const u8 PW_Unova2_EventScript_PwtLeft[], PW_Unova2_EventScript_PwtRight[];   // the PWT's desks (bw_cmds_g.inc)
 
 static u8 BorrowActor(u16 actor);
 
@@ -5517,9 +5518,17 @@ void BwScript_B2Step(void)
         B2GrottoStep();
 }
 
-// bwscript <zone>, <script id>: runs BW script `id` of BW zone `zone` (asm/macros/event.inc).
+// bwscript <zone>, <script id>: runs BW script `id` of BW zone `zone` (asm/macros/event.inc). The PWT
+// lobby's two receptionists (zone 192, scripts 10655 / 10657) run our desk scripts instead (bw_cmds_g.inc)
 void Script_BwScript(struct ScriptContext *ctx)
 {
+    const u8 *pc = ctx->scriptPtr;
+    u16 zone = T1_READ_16(pc), scrid = T1_READ_16(pc + 2);
+    if (BW_B2 && zone == 192 && (scrid == 10655 || scrid == 10657))
+    {
+        ScriptJump(ctx, scrid == 10655 ? PW_Unova2_EventScript_PwtLeft : PW_Unova2_EventScript_PwtRight);
+        return;
+    }
     if (!Start(ctx, FALSE))
         return;
     SetupNativeScript(ctx, BwScript_Native);

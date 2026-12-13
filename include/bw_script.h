@@ -56,4 +56,17 @@ void Script_BwTrainerEye(struct ScriptContext *ctx);
 void BwScript_InitUnovaStory(void);   // Black's new-game flags, once
 void BwScript_SkipUnovaOpening(void);  // a visitor: Black's Nuvema opening counted as done
 
+// the PWT's desk scripts (bw_cmds_g.inc)
+void B2Pwt_Unlocked(struct ScriptContext *ctx);
+void B2Pwt_FirstVisit(struct ScriptContext *ctx);
+void B2Pwt_Choose(struct ScriptContext *ctx);
+void B2Pwt_Begin(struct ScriptContext *ctx);
+void B2Pwt_Round(struct ScriptContext *ctx);
+void B2Pwt_Line(struct ScriptContext *ctx);
+void B2Pwt_Battle(struct ScriptContext *ctx);
+void B2Pwt_AfterBattle(struct ScriptContext *ctx);
+void B2Pwt_Won(struct ScriptContext *ctx);
+void B2Pwt_Lost(struct ScriptContext *ctx);
+void B2Pwt_SceneWarp(struct ScriptContext *ctx);
+
 #endif // GUARD_BW_SCRIPT_H

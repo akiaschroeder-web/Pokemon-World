@@ -568,6 +568,354 @@
       "VARREF"
      ]
     ]
+   },
+   "1021": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1022": {
+    "handler": "0x021E7989",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1023": {
+    "handler": "0x021E7895",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1024": {
+    "handler": "0x021E5AB9",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1025": {
+    "handler": "0x021E79C1",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1026": {
+    "handler": "0x021E79F1",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1027": {
+    "handler": "0x021E7A31",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1028": {
+    "handler": "0x021E7809",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1029": {
+    "handler": "0x021E7851",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1030": {
+    "handler": "0x021E7879",
+    "notes": [
+     "021e7878: unknown instruction f84b"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1031": {
+    "handler": "0x021E7895",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF",
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1032": {
+    "handler": "0x021E78A5",
+    "notes": [
+     "021e78a4: unknown instruction f8a9"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1033": {
+    "handler": "0x021E78C9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1034": {
+    "handler": "0x021E78FD",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1035": {
+    "handler": "0x021E7949",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1036": {
+    "handler": "0x021E79E9",
+    "notes": [
+     "021e79e8: VM pointer stored to memory"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1037": {
+    "handler": "0x021E79ED",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1038": {
+    "handler": "0x021E784D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1039": {
+    "handler": "0x021E77D5",
+    "notes": [
+     "021e77d4: unknown instruction fbb1"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1040": {
+    "handler": "0x021E760D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1041": {
+    "handler": "0x021E7631",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1042": {
+    "handler": "0x021E76A9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1043": {
+    "handler": "0x021E770D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1044": {
+    "handler": "0x021E5ADD",
+    "notes": [],
+    "reads": [
+     [
+      "BYTE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1045": {
+    "handler": "0x021E777D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1046": {
+    "handler": "0x021E7751",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1047": {
+    "handler": "0x021E5B39",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1048": {
+    "handler": "0x021E7A4D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1049": {
+    "handler": "0x021E7A9D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF",
+      "VARREF"
+     ]
+    ]
+   },
+   "1050": {
+    "handler": "0x021E7B01",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1051": {
+    "handler": "0x021E7B59",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1052": {
+    "handler": "0x021E7B21",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1053": {
+    "handler": "0x021E7B61",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1054": {
+    "handler": "0x021E7BA1",
+    "notes": [
+     "021e7ba0: odd BL pair"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1055": {
+    "handler": "0x021E7BB5",
+    "notes": [
+     "021e7bb4: ran into unmapped code at 021e7be0"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1056": {
+    "handler": "0x021E7BED",
+    "notes": [
+     "not in its overlays"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1057": {
+    "handler": "0x021E76F5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1058": {
+    "handler": "0x021E77B1",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1059": {
+    "handler": "0x021E7711",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1060": {
+    "handler": "0x021E79FD",
+    "notes": [
+     "VM passed to unmapped function 021efa2c"
+    ],
+    "reads": [
+     []
+    ]
    }
   }
  },
@@ -760,6 +1108,340 @@
     ],
     "reads": [
      []
+    ]
+   },
+   "1021": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1022": {
+    "handler": "0x021E7989",
+    "notes": [
+     "VM passed to unmapped function 021efdbc"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1023": {
+    "handler": "0x021E7895",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1024": {
+    "handler": "0x021E5AB9",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1025": {
+    "handler": "0x021E79C1",
+    "notes": [
+     "021e79c0: unknown instruction fe11"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1026": {
+    "handler": "0x021E79F1",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1027": {
+    "handler": "0x021E7A31",
+    "notes": [
+     "021e7a30: unknown instruction fee7"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1028": {
+    "handler": "0x021E7809",
+    "notes": [
+     "VM passed to unmapped function 021f03cc"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1029": {
+    "handler": "0x021E7851",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1030": {
+    "handler": "0x021E7879",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1031": {
+    "handler": "0x021E7895",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1032": {
+    "handler": "0x021E78A5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1033": {
+    "handler": "0x021E78C9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1034": {
+    "handler": "0x021E78FD",
+    "notes": [],
+    "reads": [
+     [
+      "BYTE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1035": {
+    "handler": "0x021E7949",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1036": {
+    "handler": "0x021E79E9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1037": {
+    "handler": "0x021E79ED",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1038": {
+    "handler": "0x021E784D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1039": {
+    "handler": "0x021E77D5",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1040": {
+    "handler": "0x021E760D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1041": {
+    "handler": "0x021E7631",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1042": {
+    "handler": "0x021E76A9",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1043": {
+    "handler": "0x021E770D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1044": {
+    "handler": "0x021E5ADD",
+    "notes": [],
+    "reads": [
+     [
+      "BYTE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1045": {
+    "handler": "0x021E777D",
+    "notes": [],
+    "reads": [
+     [
+      "BYTE"
+     ]
+    ]
+   },
+   "1046": {
+    "handler": "0x021E7751",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1047": {
+    "handler": "0x021E5B39",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1048": {
+    "handler": "0x021E7A4D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1049": {
+    "handler": "0x021E7A9D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1050": {
+    "handler": "0x021E7B01",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1051": {
+    "handler": "0x021E7B59",
+    "notes": [
+     "021e7b58: unknown instruction f923"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1052": {
+    "handler": "0x021E7B21",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1053": {
+    "handler": "0x021E7B61",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1054": {
+    "handler": "0x021E7BA1",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1055": {
+    "handler": "0x021E7BB5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1056": {
+    "handler": "0x021E7BED",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1057": {
+    "handler": "0x021E76F5",
+    "notes": [
+     "021e76f4: unknown instruction fbd5"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1058": {
+    "handler": "0x021E77B1",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1059": {
+    "handler": "0x021E7711",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1060": {
+    "handler": "0x021E79FD",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
     ]
    }
   }
@@ -1219,6 +1901,279 @@
       "VALUE"
      ]
     ]
+   },
+   "1002": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1003": {
+    "handler": "0x021E5905",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1004": {
+    "handler": "0x021E594D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1005": {
+    "handler": "0x021E5889",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1006": {
+    "handler": "0x021E597D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1007": {
+    "handler": "0x021E59AD",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1008": {
+    "handler": "0x021E5A91",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1009": {
+    "handler": "0x021E5AA9",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1010": {
+    "handler": "0x021E5BAD",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1011": {
+    "handler": "0x021E5AF5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1012": {
+    "handler": "0x021E5B41",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1013": {
+    "handler": "0x021E5BC5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1014": {
+    "handler": "0x021E5C5D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1015": {
+    "handler": "0x021E5C05",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1016": {
+    "handler": "0x021E59ED",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1017": {
+    "handler": "0x021E5CB9",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1018": {
+    "handler": "0x021E5D59",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1019": {
+    "handler": "0x021E58C5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1020": {
+    "handler": "0x021E5DA5",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1021": {
+    "handler": "0x021E5DD5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1022": {
+    "handler": "0x021E5E09",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1023": {
+    "handler": "0x021E5E61",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1024": {
+    "handler": "0x021E5E99",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1025": {
+    "handler": "0x021E5A39",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1026": {
+    "handler": "0x021E5FE5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1027": {
+    "handler": "0x021E603D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1028": {
+    "handler": "0x021E5D0D",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1029": {
+    "handler": "0x021E60A9",
+    "notes": [],
+    "reads": [
+     [
+      "VARREF"
+     ]
+    ]
+   },
+   "1030": {
+    "handler": "0x021E5A65",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1031": {
+    "handler": "0x021E60F5",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
    }
   }
  },
@@ -1670,6 +2625,103 @@
       "VARREF"
      ]
     ]
+   },
+   "1002": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1003": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1004": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1005": {
+    "handler": "0x021E6509",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VARREF"
+     ]
+    ]
+   },
+   "1006": {
+    "handler": "0x021E658D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1007": {
+    "handler": "0x021E65B9",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1008": {
+    "handler": "0x021E65DD",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1009": {
+    "handler": "0x021E6635",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1010": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1011": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1012": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
    }
   }
  },
@@ -1748,6 +2800,84 @@
    },
    "1007": {
     "handler": "0x021E5911",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1008": {
+    "handler": "0x00000000",
+    "notes": [
+     "no handler"
+    ],
+    "reads": [
+     []
+    ]
+   },
+   "1009": {
+    "handler": "0x021E598D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1010": {
+    "handler": "0x021E599D",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE"
+     ]
+    ]
+   },
+   "1011": {
+    "handler": "0x021E5A1D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1012": {
+    "handler": "0x021E5A2D",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1013": {
+    "handler": "0x021E5A55",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VALUE",
+      "VALUE",
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1014": {
+    "handler": "0x021E5B01",
+    "notes": [],
+    "reads": [
+     [
+      "VALUE",
+      "VALUE",
+      "VALUE"
+     ]
+    ]
+   },
+   "1015": {
+    "handler": "0x021E5B51",
+    "notes": [],
+    "reads": [
+     []
+    ]
+   },
+   "1016": {
+    "handler": "0x021E5B79",
     "notes": [],
     "reads": [
      []

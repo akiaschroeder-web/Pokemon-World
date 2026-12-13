@@ -75,6 +75,10 @@
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B218, gTrainerPalette_B218),
     },
+    [TRAINER_PIC_B2_19] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B219, gTrainerPalette_B219),
+    },
     [TRAINER_PIC_B2_24] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B224, gTrainerPalette_B224),
@@ -182,6 +186,10 @@
     [TRAINER_PIC_B2_52] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B252, gTrainerPalette_B252),
+    },
+    [TRAINER_PIC_B2_53] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B253, gTrainerPalette_B253),
     },
     [TRAINER_PIC_B2_56] =
     {
@@ -355,6 +363,106 @@
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2101, gTrainerPalette_B2101),
     },
+    [TRAINER_PIC_B2_102] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2102, gTrainerPalette_B2102),
+    },
+    [TRAINER_PIC_B2_103] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2103, gTrainerPalette_B2103),
+    },
+    [TRAINER_PIC_B2_104] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2104, gTrainerPalette_B2104),
+    },
+    [TRAINER_PIC_B2_105] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2105, gTrainerPalette_B2105),
+    },
+    [TRAINER_PIC_B2_106] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2106, gTrainerPalette_B2106),
+    },
+    [TRAINER_PIC_B2_107] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2107, gTrainerPalette_B2107),
+    },
+    [TRAINER_PIC_B2_108] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2108, gTrainerPalette_B2108),
+    },
+    [TRAINER_PIC_B2_109] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2109, gTrainerPalette_B2109),
+    },
+    [TRAINER_PIC_B2_110] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2110, gTrainerPalette_B2110),
+    },
+    [TRAINER_PIC_B2_111] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2111, gTrainerPalette_B2111),
+    },
+    [TRAINER_PIC_B2_112] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2112, gTrainerPalette_B2112),
+    },
+    [TRAINER_PIC_B2_113] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2113, gTrainerPalette_B2113),
+    },
+    [TRAINER_PIC_B2_114] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2114, gTrainerPalette_B2114),
+    },
+    [TRAINER_PIC_B2_115] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2115, gTrainerPalette_B2115),
+    },
+    [TRAINER_PIC_B2_116] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2116, gTrainerPalette_B2116),
+    },
+    [TRAINER_PIC_B2_117] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2117, gTrainerPalette_B2117),
+    },
+    [TRAINER_PIC_B2_118] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2118, gTrainerPalette_B2118),
+    },
+    [TRAINER_PIC_B2_119] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2119, gTrainerPalette_B2119),
+    },
+    [TRAINER_PIC_B2_120] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2120, gTrainerPalette_B2120),
+    },
+    [TRAINER_PIC_B2_121] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2121, gTrainerPalette_B2121),
+    },
+    [TRAINER_PIC_B2_122] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2122, gTrainerPalette_B2122),
+    },
+    [TRAINER_PIC_B2_123] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2123, gTrainerPalette_B2123),
+    },
+    [TRAINER_PIC_B2_124] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2124, gTrainerPalette_B2124),
+    },
+    [TRAINER_PIC_B2_125] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2125, gTrainerPalette_B2125),
+    },
+    [TRAINER_PIC_B2_126] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2126, gTrainerPalette_B2126),
+    },
     [TRAINER_PIC_B2_127] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2127, gTrainerPalette_B2127),
@@ -362,6 +470,54 @@
     [TRAINER_PIC_B2_128] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2128, gTrainerPalette_B2128),
+    },
+    [TRAINER_PIC_B2_129] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2129, gTrainerPalette_B2129),
+    },
+    [TRAINER_PIC_B2_130] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2130, gTrainerPalette_B2130),
+    },
+    [TRAINER_PIC_B2_131] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2131, gTrainerPalette_B2131),
+    },
+    [TRAINER_PIC_B2_132] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2132, gTrainerPalette_B2132),
+    },
+    [TRAINER_PIC_B2_133] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2133, gTrainerPalette_B2133),
+    },
+    [TRAINER_PIC_B2_134] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2134, gTrainerPalette_B2134),
+    },
+    [TRAINER_PIC_B2_135] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2135, gTrainerPalette_B2135),
+    },
+    [TRAINER_PIC_B2_136] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2136, gTrainerPalette_B2136),
+    },
+    [TRAINER_PIC_B2_137] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2137, gTrainerPalette_B2137),
+    },
+    [TRAINER_PIC_B2_138] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2138, gTrainerPalette_B2138),
+    },
+    [TRAINER_PIC_B2_139] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2139, gTrainerPalette_B2139),
+    },
+    [TRAINER_PIC_B2_140] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2140, gTrainerPalette_B2140),
     },
     [TRAINER_PIC_B2_141] =
     {
@@ -402,4 +558,8 @@
     [TRAINER_PIC_B2_185] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2185, gTrainerPalette_B2185),
+    },
+    [TRAINER_PIC_B2_187] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_B2187, gTrainerPalette_B2187),
     },

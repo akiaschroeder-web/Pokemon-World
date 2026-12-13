@@ -124,6 +124,12 @@ EMSCRIPTEN_KEEPALIVE const u32 *Web_DebugAddresses(void)
 // Debugging (the test harness): log every Unova script command in the same form as the reference
 // trace of Pokémon Black (see bw_script.c, gBwRefTrace).
 #include "bw_script.h"
+void BwScript_DebugPwtAuto(int on);
+EMSCRIPTEN_KEEPALIVE void Web_DebugPwtAuto(int on)   // the PWT's party choice takes the first members (bw_cmds_g.inc)
+{
+    BwScript_DebugPwtAuto(on);
+}
+
 void BwScript_DebugGrotto(int v);
 EMSCRIPTEN_KEEPALIVE void Web_DebugGrotto(int v)
 {
@@ -148,6 +154,22 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugPlayer(void)
         ArePlayerFieldControlsLocked(), p->frozen, ScriptContext_IsEnabled(),
         GetCollisionInDirection(p, DIR_SOUTH), GetCollisionInDirection(p, DIR_NORTH),
         GetCollisionInDirection(p, DIR_WEST), GetCollisionInDirection(p, DIR_EAST));
+}
+
+#include "pokemon.h"
+// the player's and the opponent's parties: count, then species / level / HP each
+EMSCRIPTEN_KEEPALIVE void Web_DebugParty(void)
+{
+    u32 side, i;
+    for (side = 0; side < 2; side++)
+    {
+        struct Pokemon *party = side ? gEnemyParty : gParties[B_TRAINER_PLAYER];
+        emscripten_log(1, "[party] %s count %d: %d/%d/%d %d/%d/%d %d/%d/%d %d/%d/%d %d/%d/%d %d/%d/%d", side ? "enemy" : "player",
+            side ? CalculateEnemyPartyCount() : CalculatePlayerPartyCount(),
+#define PW_MON(k) GetMonData(&party[k], MON_DATA_SPECIES), GetMonData(&party[k], MON_DATA_LEVEL), GetMonData(&party[k], MON_DATA_HP)
+            PW_MON(0), PW_MON(1), PW_MON(2), PW_MON(3), PW_MON(4), PW_MON(5));
+#undef PW_MON
+    }
 }
 
 // The harness: set a variable / flag (testing story scenes without replaying the story). Only memory
