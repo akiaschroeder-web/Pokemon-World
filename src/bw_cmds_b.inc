@@ -176,6 +176,8 @@ static EWRAM_DATA struct
     struct BwG3dObj o[BW_G3D_MAX_OBJS];
 } sBwG3d = {0};
 static EWRAM_DATA u32 sBwG3dKey = 0;     // the set's key (Black 2's: BW_GIM_SETS + its id); sBwG3d.set is the page's id
+static EWRAM_DATA bool8 sBwAbyssalOn = FALSE;   // 0x135 has run (BwAbyssalScenery)
+static void BwAbyssalScenery(void);
 static EWRAM_DATA struct { u8 stop, loop, result; s32 speed; } sBwG3dAnm[BW_G3D_MAX_OBJS][BW_GIM_MAX_ANIMS] = {0};   // speed: frames a tick (fx32)
 static EWRAM_DATA u16 sBwG3dZone = 0;    // zone + 1 the models are set up for (0: set them up again)
 static EWRAM_DATA u32 sBwG3dTickFrame = 0;   // the frame of the last field tick (vblank counter + 1)
@@ -250,6 +252,8 @@ static void BwG3dSetup(u32 set)     // 0x021be760: the unit's objects at 0, show
     memset(&sBwG3d, 0, sizeof(sBwG3d));
     memset(sBwG3dAnm, 0, sizeof(sBwG3dAnm));
     sBwG3dKey = 0;
+    if (set != BW_GIM_ABYSSAL)
+        sBwAbyssalOn = FALSE;
     if (set == 0 || set > BW_GIM_SETS + B2_GIM_SETS)
         return;
     sBwG3dKey = set;
@@ -370,6 +374,7 @@ static const u16 sBwG3dZones[][2] =
     {7, BW_GIM_STRIATON}, {18, BW_GIM_NACRENE}, {29, BW_GIM_CASTELIA_GYM}, {63, BW_GIM_NIMBASA},
     {97, BW_GIM_DRIFTVEIL}, {98, BW_GIM_DRIFTVEIL_ENTRANCE}, {114, BW_GIM_ICIRRUS}, {121, BW_GIM_OPELUCID},
     {278, BW_GIM_NCASTLE}, {47, BW_GIM_BALL_ZORUA}, {53, BW_GIM_BALL}, {346, BW_GIM_BALL}, {389, BW_GIM_NUVEMA_DAY},
+    {241, BW_GIM_ABYSSAL}, {242, BW_GIM_ABYSSAL}, {243, BW_GIM_ABYSSAL}, {244, BW_GIM_ABYSSAL},
 };
 
 // Black 2's (its zone -> gimmick id table, a/1/0/2: Nimbasa Gym's zone 63 has id 2, whose overlay is 92 -
@@ -1231,6 +1236,9 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
         }
         break;
     }
+    case BW_GIM_ABYSSAL:             // shown once the zone's script has run 0x135 (its load / resume script,
+        BwAbyssalScenery();          // which runs before this setup)
+        break;
     case BW_GIM_NCASTLE:             // overlay 64 0x021f36c0: both hidden, their animations off
     case BW_GIM_BALL_ZORUA:          // overlay 59 0x021f3868 / 0x021f3794 / 0x021f36c0
     case BW_GIM_BALL:
@@ -4267,6 +4275,28 @@ static bool32 BwActorPathStep(void)    // TRUE while the path plays; ours ticks 
     }
     BwActorPathSet(sBwActorPaths[sBwActorPath.path].f[f]);
     return TRUE;
+}
+
+// the Abyssal Ruins' sea floor (0x135, overlay 57: 0x021f36c1 sets it up, 0x021f3859 draws its three
+// models at (256, 0, 256) unturned, 0x021f381d steps its four animations 1.0 a tick, looping). The zones'
+// load scripts run 0x135 before the field (and our model set) is up: sBwAbyssalOn keeps it for the setup
+static void BwAbyssalScenery(void)
+{
+    static const s32 sPos[3] = {256 << 12, 0, 256 << 12};
+    u32 i, j;
+    if (sBwG3dKey != BW_GIM_ABYSSAL)
+        return;
+    for (i = 0; i < sBwG3d.objs; i++)
+    {
+        BwG3dSetPos(i, sPos);
+        BwG3dShow(i, sBwAbyssalOn);
+        for (j = 0; j < BW_GIM_MAX_ANIMS; j++)
+            if (BwG3dHas(i, j))
+            {
+                BwG3dPlay(i, j, FALSE, 0);
+                BwG3dLoop(i, j, TRUE);
+            }
+    }
 }
 
 // a sprite a gimmick lifts (Driftveil's lifts and elevators), or an actor on its flight path: the

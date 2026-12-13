@@ -46,7 +46,16 @@ SETS = [
     ('BALL', 59, 0x021f3e84, 'Castelia (zone 53), Moor of Icirrus: Poke Ball out / in (a/2/0/4)'),
     ('NUVEMA_DAY', 65, 0x021f38f8, "Nuvema Town: the birds (day, a/2/2/8)"),
     ('NUVEMA_NIGHT', 65, 0x021f3918, "Nuvema Town: the birds (evening and night, a/2/2/8)"),
+    ('ABYSSAL', None, None, "Abyssal Ruins (zones 241-244): the sea floor's scenery (a/1/9/0)"),
 ]
+
+# sets whose overlay makes its models without a GFL_G3D_UTIL_SETUP: (resources, objects) as read_setup
+# gives them. ABYSSAL: overlay 57's 0x135 (init 0x021f36c1) loads a/1/9/0 files 0x021f38a8 {1, 3, 5, 2,
+# 4, 6, 0}: models from resources 0-2 (0x021f387c), animations from 3-6 on models 0x021f3888 {0, 1, 2, 0}
+MANUAL = {
+    'ABYSSAL': ([(190, 1), (190, 3), (190, 5), (190, 2), (190, 4), (190, 6), (190, 0)],
+                [(0, 0, [3, 6]), (1, 1, [4]), (2, 2, [5])]),
+}
 
 # Black 2's (its zone -> gimmick id table is a/1/0/2's file 0, {u32 zone, u32 id}; which overlay an id
 # loads isn't a plain table in its code, so the gyms' overlays are told apart by their models' names -
@@ -495,7 +504,7 @@ def write(rom):
               '#define %s_GIM_MAX_ANIMS %d' % (pre, MAX_ANIMS)]
     counts, frames = [], []
     for i, (cname, ovnum, addr, what) in enumerate(sets):
-        res, objs = read_setup(rom, ovnum, addr)
+        res, objs = MANUAL[cname] if ovnum is None else read_setup(rom, ovnum, addr)
         set_name = cname.lower()
         kinds, models, obj_model = {}, [], []
         for mr, tr, an in objs:

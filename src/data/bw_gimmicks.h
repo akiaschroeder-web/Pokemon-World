@@ -16,10 +16,11 @@
 #define BW_GIM_BALL 11   // Castelia (zone 53), Moor of Icirrus: Poke Ball out / in (a/2/0/4)
 #define BW_GIM_NUVEMA_DAY 12   // Nuvema Town: the birds (day, a/2/2/8)
 #define BW_GIM_NUVEMA_NIGHT 13   // Nuvema Town: the birds (evening and night, a/2/2/8)
-#define BW_GIM_SETS 13
+#define BW_GIM_ABYSSAL 14   // Abyssal Ruins (zones 241-244): the sea floor's scenery (a/1/9/0)
+#define BW_GIM_SETS 14
 #define BW_GIM_MAX_OBJS 35
 
-static const u8 sBwGimObjCount[] = {0, 12, 1, 35, 12, 8, 1, 6, 16, 2, 3, 2, 1, 1};
+static const u8 sBwGimObjCount[] = {0, 12, 1, 35, 12, 8, 1, 6, 16, 2, 3, 2, 1, 1, 3};
 static const u16 sBwGimFrames[][BW_GIM_MAX_OBJS][BW_GIM_MAX_ANIMS] =
 {
     {{0}},
@@ -36,6 +37,7 @@ static const u16 sBwGimFrames[][BW_GIM_MAX_OBJS][BW_GIM_MAX_ANIMS] =
     [BW_GIM_BALL] = {{46, 46, 46}, {101, 101, 101}},
     [BW_GIM_NUVEMA_DAY] = {{121, 121}},
     [BW_GIM_NUVEMA_NIGHT] = {{121, 121}},
+    [BW_GIM_ABYSSAL] = {{361, 361}, {361}, {361}},
 };
 
 // Nimbasa Gym's ride (overlay 39): per route its rider's path, the translation from the cart's place at

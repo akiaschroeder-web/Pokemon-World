@@ -1152,9 +1152,10 @@ static const u8 sBwWeatherIds[] =
                              // 24 bytes tied to actors (0x021f3c2c), registered with the field (0x02189a68)
                              // and stepped each tick (0x021f3aa5); 0x021f3b48 finds one next to a tile.
                              // Not done: those people's walks (0x021f3cf4, 0x021f3d90) aren't read
-        case 0x135: break;   // FieldSetWeather (Black 0x021cfa59, kind 0x39: overlay 57, descriptor 0x021f3900,
-                             // init 0x021f36c1): the sea floor's scenery (zones 241-244): 7 resources of
-                             // archive 190, 3 models, 4 animations looping at 1.0 a tick (0x021f381d)
+        case 0x135:          // FieldSetWeather (Black 0x021cfa59, kind 0x39: overlay 57, descriptor 0x021f3900,
+            sBwAbyssalOn = TRUE; // init 0x021f36c1): the sea floor's scenery (zones 241-244): 7 resources of
+            BwAbyssalScenery();
+            break;           // archive 190, 3 models, 4 animations looping at 1.0 a tick (0x021f381d)
         case 0x136: // SaveDataWrite(weather, now) (Black 0x02166f1d) - the field weather: 0xFFFF the zone's
         {           // own (0x0202c794, our BwScript_ZoneWeather); kept at game data +0x1C5 (0x020129a0) and
                     // handed to the weather (0x021a1c34: current +12, next +14). now != 0 also clears its
