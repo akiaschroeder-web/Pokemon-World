@@ -76,8 +76,14 @@ static EWRAM_DATA struct
     u16 queue[B2STAR_QUEUE];
     u8 anyFired[16];        // the "any time" events done (bit per event of the movie)
     struct B2StarFilm film; // what's recorded for the theater
+    u8 playback;            // the theater's showing it (a recorded battle); the choices come from the reel
+    u8 nChoices, timer;
+    u8 choices[B2STAR_REEL_CHOICES];   // the lines chosen (filming: as made; playback: to make)
     u8 buf[1000];
 } sB2Star = {0};
+
+// the shoot's recording, taken as it ends (then the film waiting for release, gB2StarReels[8])
+static EWRAM_DATA struct B2StarReel sB2StarTake = {0};
 
 static const struct B2StarMovie *B2StarMovie(void)
 {
@@ -342,10 +348,43 @@ bool32 PW_StarBattleCheckEnd(void)
 }
 
 // HandleEndTurn_BattleWon / Lost: TRUE: play the ending (BattleScript_PwStarWrap) instead of the usual
+static void B2StarTakeReel(void)
+{
+    struct B2StarReel *r = &sB2StarTake;
+    const struct B2StarMovie *mv = B2StarMovie();
+    const struct Pokemon *pl = RecordedBattle_GetSavedParty(B_TRAINER_PLAYER);
+    const struct Pokemon *op = RecordedBattle_GetSavedParty(B_TRAINER_OPPONENT_A);
+    u32 i, n = 0, size[2];
+    memset(r, 0, sizeof(*r));
+    if (!pl || !op)
+        return;
+    for (i = 0; i < 2; i++)
+    {
+        size[i] = RecordedBattle_GetRecord(i, r->rec[i], B2STAR_REEL_BYTES + 1);
+        if (size[i] > B2STAR_REEL_BYTES)
+            return;   // too long a film to keep (the theater shows its lines instead)
+        r->size[i] = size[i];
+        r->aiFlags[i] = RecordedBattle_GetAiFlags(i);
+    }
+    for (i = 0; i < PARTY_SIZE && i < mv->nPlayer && n < B2STAR_REEL_MONS; i++)
+        if (GetMonData(&pl[i], MON_DATA_SPECIES))
+            r->mons[n++] = pl[i].box, r->nPlayer++;
+    for (i = 0; i < PARTY_SIZE && i < mv->nFoe && n < B2STAR_REEL_MONS; i++)
+        if (GetMonData(&op[i], MON_DATA_SPECIES))
+            r->mons[n++] = op[i].box, r->nFoe++;
+    memcpy(r->seed, &gRecordedBattleRngSeed, sizeof(r->seed));
+    r->battleFlags = RecordedBattle_GetBattleFlags();
+    r->nChoices = sB2Star.nChoices;
+    memcpy(r->choices, sB2Star.choices, sizeof(r->choices));
+    r->magic = B2STAR_REEL_MAGIC;
+}
+
 bool32 PW_StarBattleOver(void)
 {
     if (!PW_StarBattleActive())
         return FALSE;
+    if (!sB2Star.playback)
+        B2StarTakeReel();
     if (!sB2Star.decided)
     {
         u32 judged = B2StarJudge(FALSE, (gBattleOutcome & 0x7F) != B_OUTCOME_WON);
@@ -441,16 +480,35 @@ void PW_StarBattleTalkStep(const u8 *next)
     {
         const struct B2StarEvent *ev = &sB2StarEvents[sB2Star.choiceEvent];
         u32 n = min(ev->choiceCount, 4);
+        bool32 pick;
         if (sB2Star.choiceState == 0)
         {
             sB2Star.cursor = 0;
             sB2Star.choiceState = 1;
+            sB2Star.timer = 0;
             B2StarDrawChoices();
             return;
         }
-        if (JOY_NEW(A_BUTTON))
+        if (sB2Star.playback)
+        {
+            // the film: the line chosen at the shoot, the cursor moving to it as the player did
+            u32 want = sB2Star.nChoices < B2STAR_REEL_CHOICES ? sB2Star.choices[sB2Star.nChoices] : 0;
+            want = want < n ? want : 0;
+            sB2Star.timer++;
+            if (sB2Star.timer == 40 && sB2Star.cursor != want)
+                sB2Star.cursor = want, PlaySE(SE_SELECT), B2StarDrawChoices();
+            pick = sB2Star.timer >= 70;
+        }
+        else
+        {
+            pick = JOY_NEW(A_BUTTON);
+        }
+        if (pick)
         {
             const struct B2StarChoice *c = &sB2StarChoices[ev->choice + sB2Star.cursor];
+            if (sB2Star.nChoices < B2STAR_REEL_CHOICES)
+                sB2Star.choices[sB2Star.nChoices] = sB2Star.cursor;
+            sB2Star.nChoices++;
             PlaySE(SE_SELECT);
             sB2Star.choiceState = 0;
             sB2Star.choiceEvent = -1;
@@ -464,6 +522,8 @@ void PW_StarBattleTalkStep(const u8 *next)
             gBattlescriptCurrInstr = next;
             return;
         }
+        if (sB2Star.playback)
+            return;
         if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && n > 1)
         {
             u32 to = sB2Star.cursor ^ 1;
@@ -744,6 +804,7 @@ void B2Star_AfterFilm(struct ScriptContext *ctx)
         gross = 50 + sB2Star.film.score * 5 + B2StarLevel() * 20;
         sB2Star.film.gross = gross < 1 ? 1 : gross > 9999 ? 9999 : gross;
         B2STAR.pending = sB2Star.film;
+        gB2StarReels[B2STAR_REELS - 1] = sB2StarTake;
         B2StarSetBit(B2STAR.filmed, m);
         if (sB2Star.film.rating == B2STAR_GOOD)
         {
@@ -784,6 +845,7 @@ void B2Star_Release(struct ScriptContext *ctx)
     if (s == 0xFE || !B2STAR.pending.movie)
     {
         memset(&B2STAR.pending, 0, sizeof(B2STAR.pending));
+        memset(&gB2StarReels[B2STAR_REELS - 1], 0, sizeof(gB2StarReels[0]));
         return;
     }
     if (s >= ARRAY_COUNT(B2STAR.screens))
@@ -795,12 +857,81 @@ void B2Star_Release(struct ScriptContext *ctx)
     B2STAR.screens[s] = B2STAR.pending;
     B2STAR.screens[s].reviewed = FALSE;
     memset(&B2STAR.pending, 0, sizeof(B2STAR.pending));
+    gB2StarReels[s] = gB2StarReels[B2STAR_REELS - 1];
+    memset(&gB2StarReels[B2STAR_REELS - 1], 0, sizeof(gB2StarReels[0]));
 }
 
 // VAR_RESULT: a film waits for release
 void B2Star_Pending(struct ScriptContext *ctx)
 {
     gSpecialVar_Result = B2STAR.pending.movie != 0;
+}
+
+// ---- the theater: the film played back (src/recorded_battle.c's VS Replay), the co-star as in the
+// finished film
+
+static EWRAM_DATA u8 sB2StarShowing = 0;
+
+// the film's cast, put in once the battle's begun (the real parties are kept aside first)
+static void B2StarFilmParties(void)
+{
+    const struct B2StarReel *r = &gB2StarReels[sB2StarShowing % B2STAR_REELS];
+    u32 i;
+    ZeroPlayerPartyMons();
+    ZeroEnemyPartyMons();
+    for (i = 0; i < r->nPlayer && i < PARTY_SIZE; i++)
+        BoxMonToMon(&r->mons[i], &gPlayerParty[i]);
+    for (i = 0; i < r->nFoe && i < PARTY_SIZE && r->nPlayer + i < B2STAR_REEL_MONS; i++)
+        BoxMonToMon(&r->mons[r->nPlayer + i], &gEnemyParty[i]);
+    CalculatePlayerPartyCount();
+    CalculateEnemyPartyCount();
+}
+
+// VAR_0x8004 screen (the screen fades out first): VAR_RESULT TRUE: the film's playing (waitstate, then
+// B2Star_FilmDone); FALSE it has no recording (older films: the theater tells its lines)
+void B2Star_PlayFilm(struct ScriptContext *ctx)
+{
+    u32 s = gSpecialVar_0x8004 % ARRAY_COUNT(B2STAR.screens);
+    const struct B2StarFilm *f = &B2STAR.screens[s];
+    const struct B2StarReel *r = &gB2StarReels[s];
+    rng_value_t seed;
+    gSpecialVar_Result = FALSE;
+    if (!f->movie || f->movie > B2STAR_MOVIES || r->magic != B2STAR_REEL_MAGIC || !r->nPlayer || !r->nFoe)
+        return;
+    memset(&sB2Star, 0, sizeof(sB2Star));
+    sB2Star.movie = f->movie - 1;
+    sB2Star.own = f->own;
+    sB2Star.male = f->male;
+    sB2Star.slot = 0xFF;
+    sB2Star.choiceEvent = -1;
+    sB2Star.playback = TRUE;
+    memcpy(sB2Star.choices, r->choices, sizeof(sB2Star.choices));
+    sB2Star.film.species = f->species;
+    B2StarBuildFoe();
+    sBwSubwayFoe[0].trainerPic = B2StarMovie()->rolePic[sB2Star.male];   // in costume, as in the finished film
+    sB2Star.active = TRUE;
+    InitTrainerBattleParameter();
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_BW_SUBWAY_A;
+    TRAINER_BATTLE_PARAM.defeatTextA = gText_EmptyString2;
+    FlagSet(B_FLAG_NO_WHITEOUT);
+    gPwSubwayBattle = TRUE;
+    RecordedBattle_ClearRecords();
+    RecordedBattle_SetRecord(0, r->rec[0], r->size[0], r->aiFlags[0]);
+    RecordedBattle_SetRecord(1, r->rec[1], r->size[1], r->aiFlags[1]);
+    memcpy(&seed, r->seed, sizeof(seed));
+    sB2StarShowing = s;
+    PlayMapChosenOrBattleBGM(0);
+    PlayPokestarFilm(seed, r->battleFlags, B2StarFilmParties, CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    gSpecialVar_Result = TRUE;
+}
+
+// after the showing
+void B2Star_FilmDone(struct ScriptContext *ctx)
+{
+    sB2Star.active = FALSE;
+    sB2Star.playback = FALSE;
+    gPwSubwayBattle = FALSE;
+    FlagClear(B_FLAG_NO_WHITEOUT);
 }
 
 // VAR_0x8004 screen, VAR_0x8005 line: gStringVar4 the film's line (gStringVar1 its title, gStringVar2 its

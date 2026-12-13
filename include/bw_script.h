@@ -94,6 +94,8 @@ void B2Star_PushScreens(struct ScriptContext *ctx);
 void B2Star_Release(struct ScriptContext *ctx);
 void B2Star_Pending(struct ScriptContext *ctx);
 void B2Star_ReplayLine(struct ScriptContext *ctx);
+void B2Star_PlayFilm(struct ScriptContext *ctx);
+void B2Star_FilmDone(struct ScriptContext *ctx);
 void B2Star_Review(struct ScriptContext *ctx);
 void B2Star_DebutDue(struct ScriptContext *ctx);
 

@@ -79,6 +79,14 @@ bool32 MoveRecordedBattleToSaveData(void);
 void SetPartiesFromRecordedSave(struct RecordedBattleSave *src);
 void SetVariablesForRecordedBattle(struct RecordedBattleSave *);
 void PlayRecordedBattle(void (*CB2_After)(void));
+// Pokémon World: Pokéstar Studios' films (src/bw_cmds_i.inc)
+u32 RecordedBattle_GetRecord(u32 battler, u8 *dst, u32 max);
+const struct Pokemon *RecordedBattle_GetSavedParty(u32 trainer);
+u32 RecordedBattle_GetBattleFlags(void);
+u64 RecordedBattle_GetAiFlags(u32 battler);
+void RecordedBattle_SetRecord(u32 battler, const u8 *src, u32 size, u64 aiFlags);
+void RecordedBattle_ClearRecords(void);
+void PlayPokestarFilm(rng_value_t seed, u32 flags, void (*build)(void), void (*CB2_After)(void));
 u8 GetRecordedBattleFrontierFacility(void);
 u8 GetRecordedBattleFronterBrainSymbol(void);
 void RecordedBattle_SaveParties(void);

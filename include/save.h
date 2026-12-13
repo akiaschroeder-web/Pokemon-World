@@ -38,7 +38,10 @@
 #define SECTOR_ID_PURIFY_CHAMBER     35   // Pokémon World: the Purify Chamber's Pokémon (include/purify_chamber.h)
 #define SECTOR_ID_PW_EXTRA           36   // Pokémon World: Sinnoh's own flags and more (include/pw_extra_save.h)
 #define SECTOR_ID_UNOVA2             37   // Pokémon World: later Unova's (Black 2's) flags and variables (include/unova2_save.h)
-#define SECTORS_COUNT                38
+// Pokémon World: Pokéstar Studios' films, as recorded battles (struct B2StarReel), three to a sector
+#define SECTOR_ID_B2STAR_REELS       38   // 38-40
+#define NUM_B2STAR_REEL_SECTORS      3
+#define SECTORS_COUNT                41
 
 #define NUM_HOF_SECTORS 2
 

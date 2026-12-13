@@ -924,6 +924,19 @@ PW_Unova2_EventScript_StarWatch::
 	setvar VAR_0x8005, 0
 	callnative B2Star_ReplayLine
 	msgbox PW_Unova2_Text_StarNowShowing, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	copyvar VAR_0x8004, VAR_0x8007
+	callnative B2Star_PlayFilm
+	goto_if_eq VAR_RESULT, FALSE, PW_Unova2_EventScript_StarTellFilm
+	waitstate
+	callnative B2Star_FilmDone
+	copyvar VAR_0x8004, VAR_0x8007
+	setvar VAR_0x8005, 0
+	callnative B2Star_ReplayLine
+	goto PW_Unova2_EventScript_StarFilmOver
+PW_Unova2_EventScript_StarTellFilm::
+	fadescreen FADE_FROM_BLACK
 	goto_if_eq VAR_0x8006, SPECIES_NONE, PW_Unova2_EventScript_StarReplay
 	showmonpic VAR_0x8006, 10, 3
 PW_Unova2_EventScript_StarReplay::
@@ -934,6 +947,7 @@ PW_Unova2_EventScript_StarReplay::
 	goto PW_Unova2_EventScript_StarReplay
 PW_Unova2_EventScript_StarReplayEnd::
 	hidemonpic
+PW_Unova2_EventScript_StarFilmOver::
 	msgbox PW_Unova2_Text_StarTheEnd, MSGBOX_DEFAULT
 	callnative B2Star_Review
 	goto_if_eq VAR_RESULT, 0, PW_Unova2_EventScript_StarTheaterBye

@@ -724,6 +724,9 @@ static void WriteShadowSector(void)
     HandleWriteSectorNBytes(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber));
     HandleWriteSectorNBytes(SECTOR_ID_PW_EXTRA, (u8 *)&gPwExtraSave, sizeof(gPwExtraSave));
     HandleWriteSectorNBytes(SECTOR_ID_UNOVA2, (u8 *)&gUnova2Save, sizeof(gUnova2Save));
+    for (u32 i = 0; i < NUM_B2STAR_REEL_SECTORS; i++)
+        HandleWriteSectorNBytes(SECTOR_ID_B2STAR_REELS + i, (u8 *)&gB2StarReels[i * 3],
+                                sizeof(struct B2StarReel) * min(3, B2STAR_REELS - i * 3));
 }
 
 u8 HandleSavingData(u8 saveType)
@@ -916,6 +919,9 @@ u8 LoadGameSave(u8 saveType)
         PurifyChamber_Loaded(TryLoadSaveSector(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber)) == SAVE_STATUS_OK);
         PwExtraSave_Loaded(TryLoadSaveSector(SECTOR_ID_PW_EXTRA, (u8 *)&gPwExtraSave, sizeof(gPwExtraSave)) == SAVE_STATUS_OK);
         Unova2Save_Loaded(TryLoadSaveSector(SECTOR_ID_UNOVA2, (u8 *)&gUnova2Save, sizeof(gUnova2Save)) == SAVE_STATUS_OK);
+        for (u32 i = 0; i < NUM_B2STAR_REEL_SECTORS; i++)
+            B2StarReels_Loaded(i, TryLoadSaveSector(SECTOR_ID_B2STAR_REELS + i, (u8 *)&gB2StarReels[i * 3],
+                                                    sizeof(struct B2StarReel) * min(3, B2STAR_REELS - i * 3)) == SAVE_STATUS_OK);
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;
         break;

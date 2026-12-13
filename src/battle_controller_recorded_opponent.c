@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "pokemon_world.h"
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_setup.h"
@@ -315,6 +316,10 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
         if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_UNION_ROOM)
         {
             trainerPicId = GetUnionRoomTrainerPic();
+        }
+        else if (PW_StarBattleActive())   // Pokémon World: a Pokéstar film (src/bw_cmds_i.inc): its co-star
+        {
+            trainerPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA);
         }
         else
         {

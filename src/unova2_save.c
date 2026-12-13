@@ -7,7 +7,19 @@
 
 EWRAM_DATA struct Unova2Save gUnova2Save = {0};
 
+EWRAM_DATA struct B2StarReel gB2StarReels[B2STAR_REELS] = {0};
+
 STATIC_ASSERT(sizeof(struct Unova2Save) <= SECTOR_DATA_SIZE, Unova2SaveFitsItsSector);
+STATIC_ASSERT(sizeof(struct B2StarReel) * 3 <= SECTOR_DATA_SIZE && B2STAR_REELS <= 3 * NUM_B2STAR_REEL_SECTORS, B2StarReelsFitTheirSectors);
+
+// a sector of Pokéstar films (three to a sector): a save from before them has none
+void B2StarReels_Loaded(u32 sector, bool32 ok)
+{
+    u32 i;
+    for (i = sector * 3; i < sector * 3 + 3 && i < B2STAR_REELS; i++)
+        if (!ok || gB2StarReels[i].magic != B2STAR_REEL_MAGIC)
+            memset(&gB2StarReels[i], 0, sizeof(gB2StarReels[i]));
+}
 
 // a new game, or a save from before this sector: nothing of Black 2's done yet
 void Unova2Save_Loaded(bool32 ok)

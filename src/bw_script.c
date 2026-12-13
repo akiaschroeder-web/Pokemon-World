@@ -26,6 +26,8 @@
 #include "battle.h"
 #include "battle_setup.h"
 #include "battle_controllers.h"
+#include "recorded_battle.h"
+#include "unova2_save.h"
 #include "load_save.h"
 #include "daycare.h"
 #include "event_data.h"

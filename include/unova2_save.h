@@ -5,6 +5,8 @@
 // Black 2's flags (FLAG_UNOVA2_START on), its trainers' flags and its saved work variables (VAR_UNOVA2_START on).
 // Black's own are in SaveBlock1 (unovaFlags); the two games' numbers are separate.
 
+#include "pokemon.h"
+
 #define UNOVA2_SAVE_MAGIC 0x55325331   // "U2S1"
 // a Pokéstar Studios film (src/bw_cmds_i.inc): what the theater replays
 struct B2StarFilm
@@ -16,6 +18,26 @@ struct B2StarFilm
     u16 gross;       // box office, billions
     s16 score;
     u16 lines[56];   // its lines (src/data/b2_pokestar.h sB2StarText) in order
+};
+
+// a Pokéstar film's recording (src/bw_cmds_i.inc), for the theater to play back as a recorded battle
+// (src/recorded_battle.c): the RNG seed, both sides' choices, the lines chosen and the cast as filmed
+#define B2STAR_REEL_BYTES   120
+#define B2STAR_REEL_CHOICES 12
+#define B2STAR_REEL_MONS    7    // the most a movie has (player's and foes' together)
+#define B2STAR_REELS        9    // the theater's eight screens, then the film waiting for release
+#define B2STAR_REEL_MAGIC   0x5233   // 3R
+struct B2StarReel
+{
+    u16 magic;
+    u8 size[2];                      // the player's and the co-star's choice bytes
+    u8 nPlayer, nFoe, nChoices, spare;
+    u32 battleFlags;
+    u32 seed[4];                     // rng_value_t
+    u64 aiFlags[2];
+    u8 choices[B2STAR_REEL_CHOICES]; // each choice's place in its list
+    u8 rec[2][B2STAR_REEL_BYTES];
+    struct BoxPokemon mons[B2STAR_REEL_MONS];   // the player's, then the co-star's
 };
 
 struct Unova2Save
@@ -72,8 +94,10 @@ struct Unova2Save
 };
 
 extern struct Unova2Save gUnova2Save;
+extern struct B2StarReel gB2StarReels[B2STAR_REELS];
 
 void Unova2Save_Loaded(bool32 ok);
+void B2StarReels_Loaded(u32 sector, bool32 ok);
 u8 *GetUnova2FlagPointer(u16 id);
 u16 *GetUnova2VarPointer(u16 id);
 

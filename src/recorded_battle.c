@@ -18,6 +18,8 @@
 #include "text.h"
 #include "battle_setup.h"
 #include "frontier_util.h"
+#include "load_save.h"
+#include "overworld.h"
 #include "constants/trainers.h"
 #include "constants/rgb.h"
 
@@ -820,4 +822,87 @@ void RecordedBattle_SaveBattleOutcome(void)
 u16 *GetRecordedBattleEasyChatSpeech(void)
 {
     return sEasyChatSpeech;
+}
+
+// ---- Pokémon World: Pokéstar Studios' films (src/bw_cmds_i.inc). A shoot is recorded like any battle (its
+// RNG seed and every battler's choices); the theater plays it back as a recorded battle.
+
+// battler's recorded choices from the last battle: up to max bytes into dst; their count
+u32 RecordedBattle_GetRecord(u32 battler, u8 *dst, u32 max)
+{
+    u32 n = battler < MAX_BATTLERS_COUNT ? min(sBattlerRecordSizes[battler], max) : 0;
+    memcpy(dst, sBattleRecords[battler % MAX_BATTLERS_COUNT], n);
+    return n;
+}
+
+// the parties as the last battle began (B_TRAINER_PLAYER, B_TRAINER_OPPONENT_A, ...); NULL none
+const struct Pokemon *RecordedBattle_GetSavedParty(u32 trainer)
+{
+    return sSavedParties && trainer < MAX_BATTLE_TRAINERS ? sSavedParties + trainer * PARTY_SIZE : NULL;
+}
+
+u32 RecordedBattle_GetBattleFlags(void)
+{
+    return sBattleFlags;
+}
+
+u64 RecordedBattle_GetAiFlags(u32 battler)
+{
+    return sAI_Scripts[battler % MAX_BATTLERS_COUNT];
+}
+
+// the film to play: a battler's choices (call for each battler first: the others have none)
+void RecordedBattle_SetRecord(u32 battler, const u8 *src, u32 size, u64 aiFlags)
+{
+    if (battler >= MAX_BATTLERS_COUNT)
+        return;
+    size = min(size, BATTLER_RECORD_SIZE);
+    memset(sBattleRecords[battler], 0xFF, BATTLER_RECORD_SIZE);
+    memcpy(sBattleRecords[battler], src, size);
+    sAI_Scripts[battler] = aiFlags;
+}
+
+void RecordedBattle_ClearRecords(void)
+{
+    memset(sBattleRecords, 0xFF, sizeof(sBattleRecords));
+    memset(sAI_Scripts, 0, sizeof(sAI_Scripts));
+}
+
+static void (*sPokestarBuild)(void);
+
+static void Task_StartPokestarFilm(u8 taskId)
+{
+    // as a battle from the field does (CB2_InitBattle doesn't for a recorded one): a fresh heap, then the
+    // player's real parties kept and the film's put in
+    DestroyTask(taskId);
+    CleanupOverworldWindowsAndTilemaps();
+    MoveSaveBlocks_ResetHeap();
+    RecordedBattle_SaveParties();
+    if (sPokestarBuild)
+        sPokestarBuild();
+    gMain.savedCallback = CB2_RecordedBattleEnd;
+    SetMainCallback2(CB2_InitBattle);
+}
+
+// play a film from the field (the screen faded out first, as fadescreen does): seed, battle flags and the records set
+// (RecordedBattle_SetRecord); build makes the parties; then CB2_After
+void PlayPokestarFilm(rng_value_t seed, u32 flags, void (*build)(void), void (*CB2_After)(void))
+{
+    gRecordedBattleRngSeed = seed;
+    gBattleTypeFlags = (flags & ~(BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_LINK)) | BATTLE_TYPE_RECORDED;
+    gPartnerTrainerId = 0;
+    sLvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+    sFrontierFacility = 0;
+    sFrontierBrainSymbol = 0;
+    sBattleScene = gSaveBlock2Ptr->optionsBattleSceneOff;
+    sTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
+    StringCopy(gLinkPlayers[0].name, gSaveBlock2Ptr->playerName);
+    gLinkPlayers[0].gender = gSaveBlock2Ptr->playerGender;
+    gLinkPlayers[0].language = gGameLanguage;
+    gLinkPlayers[0].id = 0;
+    gLinkPlayers[0].trainerId = READ_OTID_FROM_SAVE;
+    sPokestarBuild = build;
+    sCallback2_AfterRecordedBattle = CB2_After;
+    CreateTask(Task_StartPokestarFilm, 1);
+    SetMainCallback2(CB2_RecordedBattle);
 }
