@@ -48,6 +48,8 @@ SETS = [
     ('NUVEMA_NIGHT', 65, 0x021f3918, "Nuvema Town: the birds (evening and night, a/2/2/8)"),
     ('ABYSSAL', None, None, "Abyssal Ruins (zones 241-244): the sea floor's scenery (a/1/9/0)"),
     ('SUBWAY', None, None, "Battle Subway platform (zone 76): the trains and their doors (a/0/7/5)"),
+    ('LEAGUE', 49, 0x021f3894, "Pokemon League (zone 137): the lift, its glow, the Elite Four's lights (a/1/5/7)"),
+    ('LEAGUE_TOP', 50, 0x021f38a4, "Pokemon League (zone 138): the lift at the top, its glow (a/1/5/7)"),
 ]
 
 # sets whose overlay makes its models without a GFL_G3D_UTIL_SETUP: (resources, objects) as read_setup

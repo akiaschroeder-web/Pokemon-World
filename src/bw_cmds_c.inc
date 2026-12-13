@@ -83,13 +83,10 @@ void BwScript_SetRoamerStatus(u8 idx, u8 status)
             // the 181 ticks of a/1/5/7 file 25, stops 0x7A1 and plays SE 0x6EF (0x0216c382..0x0216c3b2).
             // Black moves the lift and the player each tick to the path's height (0x0216c16c: 0x02011610's
             // y, a/1/5/7's 3-float frames, bw/liftpaths.py): down 179 units in zone 137, from 360 down to its
-            // floor in zone 138. Ours: the same sounds, times and heights - the platform through the page's
-            // prop op 9 (zone 138 has no platform to move, as said below), the player through
-            // BwScript_GimmickSpriteWorldY (sBwLiftRide). Where Black puts the player: 0x0216c2a4 takes the lift model's x and its z + 2 tiles,
-            // but zone 138's chunks place no building (its lift isn't in the map data we read), so the
-            // tile is from the map: zone 138's own statue (bg event at 30,82, "you can't go back until you
-            // win") stands where zone 137's does (31,44, read from 31,45 on the lift), so the player
-            // arrives on the tile under it, 30,83 - unverified against real Black.
+            // floor in zone 138. Ours: the same sounds, times and heights - the platform (the League's
+            // gimmick sets, overlays 49 / 50: a/1/5/7's pl_ele_00 / pl_ele_01), the player through
+            // BwScript_GimmickSpriteWorldY (sBwLiftRide). Where Black puts the player: 0x0216c2a4 takes the
+            // lift model's x and its z + 2 tiles - overlay 50 places it at (30, 81) (0x021f38b4), so 30,83.
             // The command runs again for each part (pc stays on it), as Black's event steps do.
             f->pc -= 2;
             switch (sBwLiftPhase)

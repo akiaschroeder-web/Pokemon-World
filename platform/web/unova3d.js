@@ -496,9 +496,7 @@
           if (st.playing && !st.loop) propBusy++;
           f = st.inverse ? len2 - 1 - t : t;
         }
-        var m = pr.m, dy = propLift[n.name + ':' + i];
-        if (dy) { m = m.slice(); m[7] += dy; }
-        list.push({ model: p.clips[clip], frame: f, vp: mul(mvp, propWorld(m, n.ox, n.oz)) });
+        list.push({ model: p.clips[clip], frame: f, vp: mul(mvp, propWorld(pr.m, n.ox, n.oz)) });
       });
     });
     balls.forEach(function (b) {      // the machine's balls (ops 6-8): clip 0's first frame until played
@@ -537,21 +535,17 @@
   // it (0x021da098), unturned - 7 removes the balls, 8 plays their clip 0 and the machine's clip `anim`
   var BALL_AT = [[-4, 14, -3], [4, 14, -3], [9, 14, 4], [4, 14, 8], [-4, 14, 8], [-9, 14, 4]];
   var balls = [], ballHost = null;   // {key, chunk, m, start}; the machine's propState id
-  // ops 9-10, the League's lift (src/bw_cmds_c.inc 0x1BB): 9 puts the prop of kind `type` within 8 tiles
-  // `anim` (signed) world units up from its place, 10 puts every prop back
-  var propLift = {};
   var propSeq = -1, nearNow = [];
   PW3D.propCommand = function (seq, op, type, x, z, anim) {
     if (seq === propSeq) return propBusy;
     propSeq = seq;
     if (op === 7) { balls = []; ballHost = null; return propBusy; }
-    if (op === 10) { propLift = {}; return propBusy; }
     if (op === 8) {
       balls.forEach(function (b) { b.start = propFrame / 2; b.playing = true; });
       if (ballHost) propState[ballHost] = { clip: anim, start: propFrame / 2, inverse: false, playing: true, loop: false };
       return propBusy + 1;
     }
-    var best = null, bestD = op === 6 ? 5.5 : op === 9 ? 8 : 3, bestPr = null, bestN = null;
+    var best = null, bestD = op === 6 ? 5.5 : 3, bestPr = null, bestN = null;
     nearNow.forEach(function (n) {
       (n.chunk.info.props || []).forEach(function (pr, i) {
         var p = propModels[pr.key];
@@ -571,7 +565,6 @@
                    m: [1, 0, 0, bestPr.m[3] + o[0], 0, 1, 0, bestPr.m[7] + o[1], 0, 0, 1, bestPr.m[11] + o[2]] });
       return propBusy;
     }
-    if (op === 9) { propLift[best] = anim << 16 >> 16; return propBusy; }
     if (op === 3) { if (propState[best]) propState[best].playing = false; return propBusy; }
     propState[best] = { clip: anim, start: propFrame / 2, inverse: op === 2, playing: true, loop: op === 4 };
     return op === 4 ? propBusy : propBusy + 1;

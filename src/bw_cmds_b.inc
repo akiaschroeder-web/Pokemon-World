@@ -385,7 +385,7 @@ static const u16 sBwG3dZones[][2] =
     {97, BW_GIM_DRIFTVEIL}, {98, BW_GIM_DRIFTVEIL_ENTRANCE}, {114, BW_GIM_ICIRRUS}, {121, BW_GIM_OPELUCID},
     {278, BW_GIM_NCASTLE}, {47, BW_GIM_BALL_ZORUA}, {53, BW_GIM_BALL}, {346, BW_GIM_BALL}, {389, BW_GIM_NUVEMA_DAY},
     {241, BW_GIM_ABYSSAL}, {242, BW_GIM_ABYSSAL}, {243, BW_GIM_ABYSSAL}, {244, BW_GIM_ABYSSAL},
-    {76, BW_GIM_SUBWAY},
+    {76, BW_GIM_SUBWAY}, {137, BW_GIM_LEAGUE}, {138, BW_GIM_LEAGUE_TOP},
 };
 
 // Black 2's (its zone -> gimmick id table, a/1/0/2: Nimbasa Gym's zone 63 has id 2, whose overlay is 92 -
@@ -1264,6 +1264,37 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
     case BW_GIM_SUBWAY:
         BwSubwayTrainShow();
         break;
+    case BW_GIM_LEAGUE:              // overlay 49 0x021f3714: the lift (0), its glow (1), the lights of the
+    {                                // Elite Four's rooms (2-5); each light's clip 1 once its one is beaten,
+        static const s32 sPos[6][3] = {   // the lift's and the glow's clip 0 once all four are (0x021be700)
+            {0x200000, 0, 0x2A0000}, {0x200000, 0, 0x2A0000}, {0x220000, 0, 0x2C0000},
+            {0x1C0000, 0, 0x270000}, {0x1C0000, 0, 0x2C0000}, {0x220000, 0, 0x270000}};
+        static const u16 sFlag[4] = {0x96B, 0x96A, 0x969, 0x96C};
+        bool32 all = TRUE;
+        for (i = 0; i < 6 && i < sBwG3d.objs; i++)
+            BwG3dSetPos(i, sPos[i]);
+        for (i = 0; i < 4; i++)
+        {
+            bool32 beaten = BwFlagGet(sFlag[i]);
+            all = all && beaten;
+            BwG3dValid(2 + i, beaten ? 1 : 0, TRUE);
+        }
+        BwG3dValid(0, 0, all);
+        BwG3dValid(1, 0, all);
+        break;
+    }
+    case BW_GIM_LEAGUE_TOP:          // overlay 50 0x021f383c: the lift at the top (0), its glow (1) hidden,
+    {                                // no clip bound on either
+        static const s32 sPos[3] = {0x1E0000, 0x2000, 0x510000};
+        for (i = 0; i < 2 && i < sBwG3d.objs; i++)
+        {
+            BwG3dSetPos(i, sPos);
+            for (j = 0; j < BW_GIM_MAX_ANIMS; j++)
+                BwG3dValid(i, j, FALSE);
+        }
+        BwG3dShow(1, FALSE);
+        break;
+    }
     case BW_GIM_NCASTLE:             // overlay 64 0x021f36c0: both hidden, their animations off
     case BW_GIM_BALL_ZORUA:          // overlay 59 0x021f3868 / 0x021f3794 / 0x021f36c0
     case BW_GIM_BALL:
@@ -4314,21 +4345,15 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
 static EWRAM_DATA struct { u16 actor, t; u8 on, path, playing; s16 off[3]; } sBwActorPath = {0};
 
 // the League lift's ride (0x1BB, src/bw_cmds_c.inc): ride 0 or 1 of sBwLiftRides, one height a Black
-// tick (2 frames); ride 2 holds the lift at ride 0's end. The platform moves through the page's prop op 9
-// (kind 8, where zone 137 has it), the player's sprite through BwScript_GimmickSpriteWorldY
+// tick (2 frames); ride 2 holds the lift at ride 0's end. The platform is the League sets' object 0
+// (0x0216c16c: *0x021be480(cnt, 0, 0) y), the player's sprite rides through BwScript_GimmickSpriteWorldY
 static EWRAM_DATA struct { bool8 on; u8 ride; u16 t; s16 y; } sBwLiftRide = {0};
 
 static void BwLiftRideSet(s16 y)
 {
-    s16 x = gSaveBlock1Ptr->pos.x, z = gSaveBlock1Ptr->pos.y;
-    const struct BwZoneMap *m = CurrentZoneMap();
-    if (m)
-    {
-        x += m->x;
-        z += m->y;
-    }
     sBwLiftRide.y = y;
-    Web3D_PropCommand(9, 8, x, z, (u16)y);
+    if (sBwG3dKey == BW_GIM_LEAGUE || sBwG3dKey == BW_GIM_LEAGUE_TOP)
+        sBwG3d.o[0].pos[1] = y << 12;
 }
 
 static void BwLiftRideStart(u32 ride)
@@ -4354,7 +4379,6 @@ static bool32 BwLiftRideStep(void)      // TRUE while it rides
 static void BwLiftRideStop(void)
 {
     sBwLiftRide.on = FALSE;
-    Web3D_PropCommand(10, 0, 0, 0, 0);
 }
 
 static void BwActorPathSet(const s16 *off)
@@ -4461,13 +4485,22 @@ bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y)
 {
     if (sBwLiftRide.on && sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
     {
-        s32 pos[3];
-        s16 ox, oy;
-        BwScript_ZoneOrigin(&ox, &oy);
-        pos[0] = ((gSaveBlock1Ptr->pos.x + ox) << 16) + 0x8000;
-        pos[2] = ((gSaveBlock1Ptr->pos.y + oy) << 16) + 0x8000;
-        *y = Web3D_GroundHeight(pos[0], pos[2]) + (sBwLiftRide.y << 12);
+        *y = sBwLiftRide.y << 12;       // Black's: the path's height itself (0x0216c196), as the lift's
         return TRUE;
+    }
+    if ((sBwG3dKey == BW_GIM_LEAGUE || sBwG3dKey == BW_GIM_LEAGUE_TOP) && sBwG3d.objs
+     && sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
+    {                                   // standing on the lift: its top (Black's map heights have it; ours
+        s16 ox, oy;                     // is the floor under it)
+        s32 dx, dz;
+        BwScript_ZoneOrigin(&ox, &oy);
+        dx = ((gSaveBlock1Ptr->pos.x + ox) << 16) + 0x8000 - sBwG3d.o[0].pos[0];
+        dz = ((gSaveBlock1Ptr->pos.y + oy) << 16) + 0x8000 - sBwG3d.o[0].pos[2];
+        if (dx >= -0x28000 && dx <= 0x28000 && dz >= -0x40000 && dz <= 0x40000)
+        {
+            *y = sBwG3d.o[0].pos[1];
+            return TRUE;
+        }
     }
     if (sBwActorPath.on)
     {
