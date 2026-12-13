@@ -67,6 +67,20 @@ void B2Pwt_Battle(struct ScriptContext *ctx);
 void B2Pwt_AfterBattle(struct ScriptContext *ctx);
 void B2Pwt_Won(struct ScriptContext *ctx);
 void B2Pwt_Lost(struct ScriptContext *ctx);
+// Join Avenue (src/bw_cmds_h.inc)
+void BwScript_AddObjectTemplates(void);
+u32 BwScript_ObjectTemplateCount(void);
+void BwScript_DebugJoin(int v);
+void B2Join_Open(struct ScriptContext *ctx);
+void B2Join_Who(struct ScriptContext *ctx);
+void B2Join_Dream(struct ScriptContext *ctx);
+void B2Join_Invite(struct ScriptContext *ctx);
+void B2Join_PushShops(struct ScriptContext *ctx);
+void B2Join_Recommend(struct ScriptContext *ctx);
+void B2Join_PushServices(struct ScriptContext *ctx);
+void B2Join_Pick(struct ScriptContext *ctx);
+void B2Join_Do(struct ScriptContext *ctx);
+void B2Join_Status(struct ScriptContext *ctx);
 void B2Pwt_SceneWarp(struct ScriptContext *ctx);
 
 #endif // GUARD_BW_SCRIPT_H

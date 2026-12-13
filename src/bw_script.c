@@ -614,6 +614,7 @@ static u8 *Buffer(u8 index)
 #define B2_COMPANION_ACTOR 0xFE
 extern const u8 PW_Unova2_EventScript_FollowerTalk[];
 extern const u8 PW_Unova2_EventScript_PwtLeft[], PW_Unova2_EventScript_PwtRight[];   // the PWT's desks (bw_cmds_g.inc)
+extern const u8 PW_Unova2_EventScript_JoinIntro[], PW_Unova2_EventScript_JoinLot[], PW_Unova2_EventScript_JoinOffice[];   // Join Avenue (bw_cmds_h.inc)
 
 static u8 BorrowActor(u16 actor);
 
@@ -5527,6 +5528,17 @@ void Script_BwScript(struct ScriptContext *ctx)
     if (BW_B2 && zone == 192 && (scrid == 10655 || scrid == 10657))
     {
         ScriptJump(ctx, scrid == 10655 ? PW_Unova2_EventScript_PwtLeft : PW_Unova2_EventScript_PwtRight);
+        return;
+    }
+    // Join Avenue (bw_cmds_h.inc): its intro (the trigger, 3), its empty lots (10696), the office's people
+    if (BW_B2 && zone == 490 && (scrid == 3 || scrid == 10696))
+    {
+        ScriptJump(ctx, scrid == 3 ? PW_Unova2_EventScript_JoinIntro : PW_Unova2_EventScript_JoinLot);
+        return;
+    }
+    if (BW_B2 && zone == 491 && (scrid == 2 || scrid == 2000))
+    {
+        ScriptJump(ctx, PW_Unova2_EventScript_JoinOffice);
         return;
     }
     if (!Start(ctx, FALSE))

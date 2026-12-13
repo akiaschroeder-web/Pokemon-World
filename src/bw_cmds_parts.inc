@@ -9,3 +9,4 @@
 #include "bw_cmds_e.inc"
 #include "bw_cmds_f.inc"
 #include "bw_cmds_g.inc"
+#include "bw_cmds_h.inc"

@@ -30,6 +30,23 @@ struct Unova2Save
     {
         u8 wins[8];
     } pwt;
+    // Join Avenue (src/bw_cmds_h.inc)
+    struct
+    {
+        u8 open;               // the intro's done
+        u8 rank;               // the avenue's rank - 1
+        u16 popularity;        // toward the next rank
+        u16 day;               // the day (RTC) today's visitors came
+        u8 dayStarted;
+        u8 rankedUp;
+        u16 invited, recommended;
+        u8 shopFan[8];         // the fan + 1 running the shop in each lot (0 none)
+        u8 shopRank[8];        // its rank - 1
+        u16 shopPoints[8];     // toward its next rank
+        u64 used[8];           // its services used today (by their place in its type's table)
+        u8 visitorFan[8];      // today's visitors on the road: fan + 1
+        u8 visitorPhrase[8];   // what they want
+    } join;
 };
 
 extern struct Unova2Save gUnova2Save;

@@ -572,6 +572,7 @@ void LoadObjEventTemplatesFromHeader(void)
             gSaveBlock1Ptr->objectEventTemplates[i] = gMapHeader.events->objectEvents[i];
         }
     }
+    BwScript_AddObjectTemplates();   // Pokémon World: later Unova's Join Avenue people (src/bw_cmds_h.inc)
 }
 
 void LoadSaveblockObjEventScripts(void)

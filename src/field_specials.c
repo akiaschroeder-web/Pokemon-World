@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bw_script.h"   // Pokémon World: BwScript_ObjectTemplateCount
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
@@ -4459,7 +4460,7 @@ void GetObjectPosition(u16* xPointer, u16* yPointer, u32 localId, u32 useTemplat
 
     if (useTemplate)
     {
-        const struct ObjectEventTemplate *objTemplate = FindObjectEventTemplateByLocalId(localId, gSaveBlock1Ptr->objectEventTemplates, gMapHeader.events->objectEventCount);
+        const struct ObjectEventTemplate *objTemplate = FindObjectEventTemplateByLocalId(localId, gSaveBlock1Ptr->objectEventTemplates, BwScript_ObjectTemplateCount());
         *xPointer = objTemplate->x;
         *yPointer = objTemplate->y;
         return;

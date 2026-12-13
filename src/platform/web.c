@@ -129,6 +129,10 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugPwtAuto(int on)   // the PWT's party choice t
 {
     BwScript_DebugPwtAuto(on);
 }
+EMSCRIPTEN_KEEPALIVE void Web_DebugJoin(int v)   // Join Avenue: 1 open + a new day, 2 + rank * 16 (bw_cmds_h.inc)
+{
+    BwScript_DebugJoin(v);
+}
 
 void BwScript_DebugGrotto(int v);
 EMSCRIPTEN_KEEPALIVE void Web_DebugGrotto(int v)

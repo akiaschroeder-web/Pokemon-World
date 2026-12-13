@@ -3426,7 +3426,7 @@ void TrySpawnLightSprites(s16 camX, s16 camY)
     else if (InTrainerHill())
         objectCount = 2;
     else
-        objectCount = gMapHeader.events->objectEventCount;
+        objectCount = BwScript_ObjectTemplateCount();   // Pokémon World: with Join Avenue's people
 
     for (i = 0; i < objectCount; i++)
     {
@@ -3458,7 +3458,7 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
         else if (InTrainerHill())
             objectCount = HILL_TRAINERS_PER_FLOOR;
         else
-            objectCount = gMapHeader.events->objectEventCount;
+            objectCount = BwScript_ObjectTemplateCount();   // Pokémon World: with Join Avenue's people
 
         for (i = 0; i < objectCount; i++)
         {
@@ -4286,7 +4286,7 @@ const struct ObjectEventTemplate *GetObjectEventTemplateByLocalIdAndMap(u8 local
     if (gSaveBlock1Ptr->location.mapNum == mapNum && gSaveBlock1Ptr->location.mapGroup == mapGroup)
     {
         templates = gSaveBlock1Ptr->objectEventTemplates;
-        count = gMapHeader.events->objectEventCount;
+        count = BwScript_ObjectTemplateCount();   // Pokémon World: with Join Avenue's people
     }
     else
     {
