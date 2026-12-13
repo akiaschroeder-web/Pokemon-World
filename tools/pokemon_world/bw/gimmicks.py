@@ -375,6 +375,79 @@ def clay(rom):
     pos(B2_CLAY_LOOKOUTS, 4, 'sB2ClayLookoutPos', 'objects 77-80 (0x021efca4)')
     return out
 
+B2_DRAYDEN_POS = 0x021efc34     # ov99: 5 x {s32 x, y, z} - the objects' places (0x021eed44)
+B2_DRAYDEN_RUNS = 0x021efe7c    # ov99: 32 x {u8 path, pad, s32 from, to} - a ride's frames along a path (0x021ef340)
+B2_DRAYDEN_PATHS = 0x021efbfc   # ov99: 6 x u32 - the paths' files in a/1/6/0 (21-26)
+B2_DRAYDEN_STEPS = 0x021efffc   # ov99: [4 levels][3 places][4 ways] x 24 bytes - a ride (0x021ef194)
+B2_DRAYDEN_ARROWS = 0x021efd20  # ov99: [4][3][2] u32 - the arrows' set by place and level opened (0x021eef64)
+B2_DRAYDEN_REGIONS = 0x021efcc0 # ov99: 12 x {u8 x, z, w, d; s32 height} - ground added at 0x021eeee4
+
+
+def drayden(rom):
+    """Black 2's Opelucid Gym (overlay 99): the dragon's rides - the paths (a/1/6/0 files 21-26: per frame
+    scale, rotation, translation as floats; the translation, world units, is where the rider is from the
+    object's place), the rides by level, place and way, the arrows' sets, the added ground, as C
+    (src/bw_cmds_b.inc's B2Drayden*)."""
+    import ndspy.narc
+    ov = rom.loadArm9Overlays()[99]
+    d, lo = bytes(ov.data), ov.ramAddress
+    narc = ndspy.narc.NARC(rom.getFileByName('a/1/6/0'))
+    files = struct.unpack_from('<6I', d, B2_DRAYDEN_PATHS - lo)
+    out = ['', '// Opelucid Gym (overlay 99): the dragon\'s paths (a/1/6/0 files %s): per frame the rider\'s place from' % ', '.join(map(str, files)),
+           '// its object\'s, in 1/8 world units (fx32 >> 9)']
+    lens = []
+    rows = []
+    for fi in files:
+        f = narc.files[fi]
+        n = struct.unpack_from('<I', f, 0)[0]
+        rec = (len(f) - 8) // n
+        assert rec == 36
+        lens.append(n)
+        pts = []
+        for i in range(n):
+            x, y, z = struct.unpack_from('<3f', f, 8 + rec * i + 24)
+            pts.append('{%d,%d,%d}' % (round(x * 8), round(y * 8), round(z * 8)))
+        rows.append(pts)
+    m = max(lens)
+    out.append('static const s16 sB2DraydenPath[6][%d][3] =' % m)
+    out.append('{')
+    for pts in rows:
+        out.append('    {%s},' % ','.join(pts))
+    out.append('};')
+    out.append('static const u16 sB2DraydenPathLen[6] = {%s};' % ', '.join(map(str, lens)))
+    runs = []
+    for i in range(32):
+        p, a, b = struct.unpack_from('<B3xii', d, B2_DRAYDEN_RUNS - lo + 12 * i)
+        runs.append('{%d, %d, %d}' % (p, a, b))
+    out.append('static const s16 sB2DraydenRun[32][3] = {%s};   // path, from frame, to frame (0x021efe7c)' % ', '.join(runs))
+    out.append('// a ride by level, place (0 left, 1 right, 2 middle), way (Black\'s 0 up, 1 down, 2 left, 3 right): the dragon\'s run,')
+    out.append('// the riders\' object, the first rider\'s run and actor, the second\'s, which riders ride, the camera (0x021efffc)')
+    out.append('static const u8 sB2DraydenStep[4][3][4][9] =')
+    out.append('{')
+    for lv in range(4):
+        out.append('    {')
+        for pl in range(3):
+            st = []
+            for k in range(4):
+                v = struct.unpack_from('<6H3I', d, B2_DRAYDEN_STEPS - lo + lv * 0x120 + pl * 0x60 + k * 0x18)
+                assert all(x < 256 for x in v)
+                st.append('{%s}' % ', '.join(map(str, v)))
+            out.append('        {%s},' % ', '.join(st))
+        out.append('    },')
+    out.append('};')
+    ar = struct.unpack_from('<24i', d, B2_DRAYDEN_ARROWS - lo)
+    out.append('static const u8 sB2DraydenArrows[4][3][2] = {%s};   // by level, place, the level opened (0x021efd20)'
+               % ', '.join('{%s}' % ', '.join('{%d, %d}' % (ar[lv * 6 + p * 2], ar[lv * 6 + p * 2 + 1]) for p in range(3)) for lv in range(4)))
+    pos = struct.unpack_from('<15i', d, B2_DRAYDEN_POS - lo)
+    out.append('static const s32 sB2DraydenPos[5][3] = {%s};   // the objects (0x021efc34)'
+               % ', '.join('{%#x, %#x, %#x}' % pos[3 * i:3 * i + 3] for i in range(5)))
+    reg = []
+    for i in range(12):
+        x, z, w, dd, h = struct.unpack_from('<4Bi', d, B2_DRAYDEN_REGIONS - lo + 8 * i)
+        reg.append('{%d, %d, %d, %d, %d}' % (x, z, w, dd, h >> 16))
+    out.append('static const u8 sB2DraydenRegion[12][5] = {%s};   // x, z, w, d, height in tiles (0x021efcc0)' % ', '.join(reg))
+    return out
+
 
 def write(rom):
     """rom: an ndspy NintendoDSRom of Black or Black 2 (its sets, graphics/unova2/gimmicks, b2_gimmicks.h)."""
@@ -427,6 +500,7 @@ def write(rom):
         header += burgh(rom, game)
         header += skyla(rom)
         header += clay(rom)
+        header += drayden(rom)
         with open('src/data/b2_gimmicks.h', 'w') as f:
             f.write('\n'.join(header) + '\n')
         return

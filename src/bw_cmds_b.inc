@@ -338,6 +338,7 @@ enum
     BW_G3D_TICKS,        // `ticks` field ticks (an event that ends on its own tick count)
     BW_G3D_LIFT,         // Driftveil's lifts and elevators (sBwLift)
     BW_G3D_ELESA,        // Black 2's 0x25D: until Elesa's runway has lit up (sB2Elesa.runStep)
+    BW_G3D_DRAGON,       // Black 2's 0x2A5 / 0x2A7: Opelucid's dragon moves or roars (sB2Dr)
 };
 static EWRAM_DATA struct
 {
@@ -380,6 +381,7 @@ static const u16 sB2G3dZones[][2] =
     {108, B2_GIM(SKYLA)},
     {98, B2_GIM(CLAY_ENTRANCE)},
     {97, B2_GIM(CLAY)},
+    {121, B2_GIM(DRAYDEN)},
     {488, B2_GIM(BURGH)},
     {455, B2_GIM(ROXIE)},
     {502, B2_GIM(ROXIE)},
@@ -558,6 +560,9 @@ static void B2ClayLiftRide(u16 n);
 static void B2ClayGymHold(void);
 static void B2ClayLookout(u16 k, u16 down);
 static void B2ClayElevator(u16 n);
+static void B2DraydenArrowsSet(void);
+static void B2DraydenRide(u16 way);
+static void B2DraydenRoar(u16 n);
 static bool32 B2GimmickOp(u16 op)
 {
     bool32 elesa = sBwG3dKey == B2_GIM(ELESA);
@@ -637,6 +642,28 @@ static bool32 B2GimmickOp(u16 op)
     {           // takes the player up 5 tiles (down 0) or back down, 3/16 tile a tick; its clip runs up there
         u16 k = BwFlex(Read16());
         B2ClayLookout(k, BwFlex(Read16()));
+        return TRUE;
+    }
+    case 0x2A4: // () 0x02157bb4 -> ov99 0x021eec98: Opelucid Gym's dragon made (ours: with the zone) - its
+    case 0x2A8: // fog (0x2A9 on, 0x2A8 off: ov99 0x021efb8c / 0x021efb70; ours draws none)
+    case 0x2A9:
+        return TRUE;
+    case 0x2A6: // () 0x021ab104 -> ov99 0x021ef168: the dragon's arrows for its place (vars 0x4000-0x4003)
+        if (sBwG3dKey == B2_GIM(DRAYDEN))
+            B2DraydenArrowsSet();
+        return TRUE;
+    case 0x2A5: // (way) 0x021ab094 -> ov99 0x021ef144 (event 0x021ef259): the dragon carries the player
+    {           // (and the trainers on its hands) the way of the arrow stepped on. Waits
+        u16 w = BwFlex(Read16());
+        if (sBwG3dKey == B2_GIM(DRAYDEN) && w < 4)
+            B2DraydenRide(w);
+        return TRUE;
+    }
+    case 0x2A7: // (n) 0x021ab0cc -> ov99 0x021ef210 (event 0x021efa7d): the dragon roars - the next level opens
+    {           // (var 0x40CF + n to 2). Waits
+        u16 n = BwFlex(Read16());
+        if (sBwG3dKey == B2_GIM(DRAYDEN) && n < 3)
+            B2DraydenRoar(n);
         return TRUE;
     }
     case 0x18D: // (n) 0x021aaec8 -> ov96 0x021eedf0 (event 0x021ef831): an elevator - n 0: the entrance's
@@ -1133,6 +1160,7 @@ static void B2SkylaInit(void);
 static void B2SkylaTick(void);
 static void B2ClayEntranceInit(void);
 static void B2ClayInit(void);
+static void B2DraydenInit(void);
 
 static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each overlay's 0x021f36c0)
 {
@@ -1156,6 +1184,9 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
         break;
     case B2_GIM(CLAY):               // Black 2's overlay 96 0x021eec80 -> 0x021eee64
         B2ClayInit();
+        break;
+    case B2_GIM(DRAYDEN):            // Black 2's overlay 99 0x021eec98 (0x2A4)
+        B2DraydenInit();
         break;
     case BW_GIM_STRIATON:            // overlay 42 0x021f36c0
         for (i = 0; i < 9; i++)
@@ -2455,8 +2486,12 @@ bool32 BwScript_GimmickEvent(void)
     return TRUE;
 }
 
+static bool32 B2DraydenPlayerPos(s32 *pos);
+
 bool32 BwScript_GimmickPlayerPos(s32 *pos)
 {
+    if (sBwG3dKey == B2_GIM(DRAYDEN))
+        return B2DraydenPlayerPos(pos);
     if (sBwG3dKey != BW_GIM_NIMBASA || !sBwNimbasa.riding)
         return FALSE;
     memcpy(pos, sBwNimbasa.pos, sizeof(sBwNimbasa.pos));
@@ -2708,6 +2743,448 @@ static void B2ClayLiftRide(u16 n)   // 0x18E
         sBwLift.zone = BwScript_CurrentZone() + 1;
         BwG3dWaitFor(BW_G3D_LIFT, obj, 0, 0);
     }
+}
+
+// --- Black 2: Opelucid Gym, Drayden's dragon (overlay 99; a/1/6/0, B2_GIM_DRAYDEN). Objects: 0 the dragon
+// (clips 0-3 its body, 4 / 5 its arrows' textures: 4 none lit, 5 a set by frame), 1-4 the parts the
+// trainers ride (2 the lower hands, 3 the upper, 4 Drayden's perch). The dragon's head stops at eight
+// places: level 0 by the rail (15, 28), levels 1 and 2 middle, left, right, level 3 by Drayden; its
+// record (Black 2: gamedata record 10; ours: vars 0x41F0-0x41F5, which Black 2 never uses) keeps the
+// level, the place (0 left, 1 right, 2 middle) and each object's frame. Stepping on an arrow (the
+// zone's triggers, vars 0x4000-0x4003 open them) runs 0x2A5 (way): the dragon's clips run from frame
+// to frame (sB2DraydenRun) and the player rides along its path (a/1/6/0 files 21-26: the rider's place
+// per frame), the trainers on the hands along theirs. Each level up opens once its trainer is beaten
+// and the dragon has roared (0x2A7: var 0x40CF + level to 2).
+// Ours: the player and the riders go tile by tile with their sprites offset between; the stops' ground
+// (the map's for levels 0-1, Black 2's added regions for 2-3, 0x021eeee4) is walkable only at the stop
+// the head is at (Black 2's collision has heights). Not done: the camera's shakes and turns
+// (0x021ef758, 0x021ef81c), the fog (0x2A8 / 0x2A9), SEs 0x888-0x88A's timing.
+#define B2_DR_VAR 0x41F0        // level | place << 8 | 0x8000 once set; 0x41F1 + n: object n's frame
+static EWRAM_DATA struct
+{
+    u8 state, way, lv, pl, roar;
+    bool8 riding, placed;
+    u16 tick;
+    s32 frame[3], to[3];         // the channels: 0 the dragon and the player, 1 / 2 the riders
+    s32 ppos[3];                 // the riding player's place (fx32 world)
+    s32 riderY[7];               // actors 2-6: their height (fx32)
+    u16 lastStop;
+} sB2Dr = {0};
+
+// the stops: level, place -> the head's place (tiles) and height; their ground as rects (x, z, w, d)
+static const u8 sB2DraydenStop[8][2] = {{0, 2}, {1, 0}, {1, 1}, {1, 2}, {2, 0}, {2, 1}, {2, 2}, {3, 2}};
+static const u8 sB2DraydenStopRect[8][3][4] =
+{
+    {{14, 26, 3, 5}},                                   // level 0: the map's
+    {{3, 14, 3, 5}, {4, 13, 1, 1}},                     // level 1 left
+    {{17, 13, 3, 6}, {18, 13, 1, 1}},                   // level 1 right
+    {{10, 18, 3, 5}, {11, 17, 1, 1}},                   // level 1 middle
+};
+static const u8 sB2DraydenStopRegion[8] = {0, 0, 0, 0, 6, 3, 0, 9};   // levels 2-3: their regions (3 each)
+
+static s32 B2DraydenStopOf(u32 lv, u32 pl)
+{
+    u32 i;
+    for (i = 0; i < 8; i++)
+        if (sB2DraydenStop[i][0] == lv && sB2DraydenStop[i][1] == pl)
+            return i;
+    return 0;
+}
+
+static bool32 B2DraydenInStop(u32 stop, s32 x, s32 z)
+{
+    u32 k;
+    if (stop >= 4)
+    {
+        for (k = 0; k < 3; k++)
+        {
+            const u8 *r = sB2DraydenRegion[sB2DraydenStopRegion[stop] + k];
+            if (x >= r[0] && x < r[0] + r[2] && z >= r[1] && z < r[1] + r[3])
+                return TRUE;
+        }
+        return FALSE;
+    }
+    for (k = 0; k < 3; k++)
+    {
+        const u8 *r = sB2DraydenStopRect[stop][k];
+        if (r[2] && x >= r[0] && x < r[0] + r[2] && z >= r[1] && z < r[1] + r[3])
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static u16 B2DraydenRecord(void)
+{
+    u16 v = BwVarGet(B2_DR_VAR);
+    if (!(v & 0x8000))                // a new record: level 0, the middle (the arrows' table has none else)
+    {
+        u32 i;
+        v = 0x8000 | 2 << 8;
+        BwVarSet(B2_DR_VAR, v);
+        for (i = 0; i < 5; i++)
+            BwVarSet(B2_DR_VAR + 1 + i, 0);
+    }
+    return v;
+}
+
+// the rider's place on path p at frame f, from object obj's (fx32 world)
+static void B2DraydenAt(u32 p, s32 f, u32 obj, s32 *pos)
+{
+    u32 i;
+    if (f < 0)
+        f = 0;
+    if (f >= sB2DraydenPathLen[p])
+        f = sB2DraydenPathLen[p] - 1;
+    for (i = 0; i < 3; i++)
+        pos[i] = (sB2DraydenPath[p][f][i] << 9) + sB2DraydenPos[obj][i];
+}
+
+static void B2DraydenSetFrame(u32 obj, s32 f)   // all the object's clips (the dragon: its body's)
+{
+    u32 j, n = obj == 0 ? 4 : BW_GIM_MAX_ANIMS;
+    for (j = 0; j < n; j++)
+        if (BwG3dHas(obj, j))
+            BwG3dPlay(obj, j, TRUE, f << 12);
+}
+
+static bool32 B2DraydenBeaten(u16 t)   // 0x02155038: a trainer beaten (Black 2's trainer flags)
+{
+    return t < BW_TR_COUNT && FlagGet(GetTrainerFlagId(BW_TR_START + t));
+}
+
+static u32 B2DraydenArrowSet(void)     // 0x021eef64
+{
+    u16 v = B2DraydenRecord();
+    u32 lv = v & 0xFF, pl = (v >> 8) & 0x7F, open = 0;
+    if (lv > 3 || pl > 2)
+        return 0;
+    if (lv == 0)                       // 0x021eef98 / 0x021eefc4 / 0x021ef000: roared and its trainer beaten
+        open = BwVarGet(0x40CF) == 2 && B2DraydenBeaten(0x17D);
+    else if (lv == 1)
+        open = BwVarGet(0x40D0) == 2 && (B2DraydenBeaten(0x17E) || B2DraydenBeaten(0x17F));
+    else if (lv == 2)
+        open = BwVarGet(0x40D1) == 2 && (B2DraydenBeaten(0x180) || B2DraydenBeaten(0x181));
+    return sB2DraydenArrows[lv][pl][open];
+}
+
+static void B2DraydenArrowsSet(void)   // 0x021ef04c (and 0x021eee6c: the arrows' texture)
+{
+    static const u8 sOpen[9] = {0, 15, 14, 3, 12, 4, 8, 2, 1};   // bits: up, down, left, right
+    u32 a = B2DraydenArrowSet(), i;
+    for (i = 0; i < 4; i++)
+        BwVarSet(0x4000 + i, (sOpen[a] >> i) & 1);
+    BwG3dValid(0, 4, FALSE);
+    BwG3dPlay(0, 5, TRUE, a << 12);
+}
+
+static void B2DraydenRiderPlace(u32 actor, u32 p, s32 f, u32 obj, bool32 snap)
+{
+    struct ObjectEvent *o = ActorObject(actor);
+    s32 pos[3];
+    s16 ox, oy;
+    if (actor < 2 || actor > 6)
+        return;
+    B2DraydenAt(p, f, obj, pos);
+    sB2Dr.riderY[actor] = pos[1];
+    BwScript_ZoneOrigin(&ox, &oy);
+    if (snap)                          // off screen too: where it's made again (Black 2 keeps its people)
+        SetObjEventTemplateCoords(LocalIdOf(actor), (pos[0] >> 16) - ox, (pos[2] >> 16) - oy);
+    if (!o)
+        return;
+    if (o->currentCoords.x != (pos[0] >> 16) - ox + MAP_OFFSET || o->currentCoords.y != (pos[2] >> 16) - oy + MAP_OFFSET)
+        MoveObjectEventToMapCoords(o, (pos[0] >> 16) - ox + MAP_OFFSET, (pos[2] >> 16) - oy + MAP_OFFSET);
+    gSprites[o->spriteId].x2 = snap ? 0 : ((pos[0] & 0xFFFF) - 0x8000) >> 12;
+    gSprites[o->spriteId].y2 = snap ? 0 : ((pos[2] & 0xFFFF) - 0x8000) >> 12;
+}
+
+// the riders where their objects' frames have them (Black 2 keeps its people's places in the save)
+static void B2DraydenPlaceRiders(void)
+{
+    static const u8 sRider[5][3] = {{2, 1, 2}, {3, 2, 2}, {5, 3, 3}, {4, 4, 3}, {6, 5, 4}};   // actor, path, object
+    u32 i;
+    for (i = 0; i < 5; i++)
+        B2DraydenRiderPlace(sRider[i][0], sRider[i][1], BwVarGet(B2_DR_VAR + 1 + sRider[i][2]), sRider[i][2], TRUE);
+}
+
+static void B2DraydenCollision(void)   // the stops' ground: the rail's (level 0) and the head's
+{
+    u16 v = B2DraydenRecord();
+    u32 stop = B2DraydenStopOf(v & 0xFF, (v >> 8) & 0x7F), s;
+    s16 ox, oy;
+    s32 x, z;
+    BwScript_ZoneOrigin(&ox, &oy);
+    for (s = 1; s < 8; s++)
+        for (z = 10; z < 32; z++)
+            for (x = 0; x < 32; x++)
+                if (B2DraydenInStop(s, x, z) && !B2DraydenInStop(0, x, z))
+                    MapGridSetMetatileImpassabilityAt(x - ox + MAP_OFFSET, z - oy + MAP_OFFSET, !B2DraydenInStop(stop, x, z));
+    sB2Dr.lastStop = stop + 1;
+}
+
+// the head's ground as the map has it now (a warp loads the map again after the zone's first tick)
+static bool32 B2DraydenGroundSet(u32 stop)
+{
+    s16 ox, oy;
+    const u8 *r = stop >= 4 ? sB2DraydenRegion[sB2DraydenStopRegion[stop]] : sB2DraydenStopRect[stop][0];
+    if (stop == 0)
+        return TRUE;
+    BwScript_ZoneOrigin(&ox, &oy);
+    return !MapGridGetCollisionAt(r[0] + 1 - ox + MAP_OFFSET, r[1] + 1 - oy + MAP_OFFSET);
+}
+
+static void B2DraydenInit(void)        // 0x021eec98 -> 0x021eed44, 0x021eee6c
+{
+    u32 i;
+    B2DraydenRecord();
+    for (i = 0; i < 5; i++)
+    {
+        BwG3dSetPos(i, sB2DraydenPos[i]);
+        B2DraydenSetFrame(i, BwVarGet(B2_DR_VAR + 1 + i));
+    }
+    B2DraydenArrowsSet();
+    sB2Dr.riding = FALSE;
+    sB2Dr.placed = FALSE;
+    sB2Dr.lastStop = 0;
+}
+
+static void B2DraydenTick(void)
+{
+    if (BwScript_CurrentZone() != 121)
+        return;
+    if (!sB2Dr.placed)                 // once the people are made
+    {
+        sB2Dr.placed = TRUE;
+        B2DraydenPlaceRiders();
+    }
+    if (!sB2Dr.riding)
+    {
+        u16 v = B2DraydenRecord();
+        u32 stop = B2DraydenStopOf(v & 0xFF, (v >> 8) & 0x7F);
+        if (sB2Dr.lastStop != stop + 1 || !B2DraydenGroundSet(stop))
+            B2DraydenCollision();
+    }
+}
+
+static void B2DraydenRide(u16 way)     // 0x021ef194
+{
+    u16 v = B2DraydenRecord();
+    memset(&sB2Dr.frame, 0, sizeof(sB2Dr.frame));
+    sB2Dr.lv = v & 0xFF;
+    sB2Dr.pl = (v >> 8) & 0x7F;
+    sB2Dr.way = way;
+    sB2Dr.state = 0;
+    sB2Dr.roar = 0;
+    sB2Dr.tick = 0;
+    BW_GIM_LOG("[gim] opelucid: the dragon at level %d place %d goes way %d", sB2Dr.lv, sB2Dr.pl, way);
+    BwG3dWaitFor(BW_G3D_DRAGON, 0, 0, 0);
+}
+
+static void B2DraydenRoar(u16 n)       // 0x021ef210
+{
+    sB2Dr.state = 10;
+    sB2Dr.roar = n;
+    sB2Dr.tick = 0;
+    BwG3dWaitFor(BW_G3D_DRAGON, 0, 0, 0);
+}
+
+static void B2DraydenPlayerAt(const s32 *pos)
+{
+    struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 ox, oy;
+    s32 x, z;
+    BwScript_ZoneOrigin(&ox, &oy);
+    x = (pos[0] >> 16) - ox + MAP_OFFSET;
+    z = (pos[2] >> 16) - oy + MAP_OFFSET;
+    if (pl->currentCoords.x != x || pl->currentCoords.y != z)
+    {
+        s32 cx = gSaveBlock1Ptr->pos.x, cy = gSaveBlock1Ptr->pos.y;
+        BwFieldCameraTo(pos, &cx, &cy);
+        MoveObjectEventToMapCoords(pl, x, z);
+    }
+    memcpy(sB2Dr.ppos, pos, sizeof(sB2Dr.ppos));
+    gSprites[pl->spriteId].x2 = ((pos[0] & 0xFFFF) - 0x8000) >> 12;
+    gSprites[pl->spriteId].y2 = ((pos[2] & 0xFFFF) - 0x8000) >> 12;
+}
+
+// a field tick of the ride (0x021ef258) or the roar (0x021efa7c); TRUE while it runs
+static bool32 B2DraydenStep(void)
+{
+    const u8 *st = sB2DraydenStep[sB2Dr.lv & 3][sB2Dr.pl % 3][sB2Dr.way & 3];
+    u32 c;
+    if (sB2Dr.state >= 10)             // the roar: arrows' clip from frame 9 (29 for the upper levels)
+    {
+        if (sB2Dr.state == 10)
+        {
+            PlayBwSE(0x88C, 0);
+            BwG3dValid(0, 4, FALSE);
+            BwG3dPlay(0, 5, FALSE, (9 << 12) + (sB2Dr.roar ? 5 << 14 : 0));
+            sB2Dr.state = 11;
+            return TRUE;
+        }
+        if (++sB2Dr.tick < (sB2Dr.roar ? 20 : 16))
+            return TRUE;
+        BwG3dStop(0, 5, TRUE);
+        BwVarSet(0x40CF + sB2Dr.roar, 2);
+        B2DraydenArrowsSet();
+        if (sB2Dr.state == 12)         // after a ride: its end
+        {
+            sB2Dr.state = 3;
+            return TRUE;
+        }
+        return FALSE;
+    }
+    switch (sB2Dr.state)
+    {
+    case 0:                            // 0x021ef340: the arrows go dark, the clips at their first frames
+        BwG3dValid(0, 4, TRUE);
+        BwG3dValid(0, 5, FALSE);
+        for (c = 0; c < 3; c++)
+        {
+            const s16 *r = sB2DraydenRun[c == 0 ? st[0] : c == 1 ? st[2] : st[4]];
+            if (c && !st[5 + c])
+                continue;
+            sB2Dr.frame[c] = r[1];
+            sB2Dr.to[c] = r[2];
+        }
+        sB2Dr.riding = TRUE;
+        sB2Dr.state = 1;
+        // fall through
+    case 1:
+    {
+        bool32 more = FALSE;
+        sB2Dr.tick++;
+        if (sB2Dr.tick == 5)           // 0x021ef730
+            PlayBwSE(0x886, 0);
+        if (sB2Dr.tick == 10)
+            PlayBwSE(0x887, 0);
+        for (c = 0; c < 3; c++)
+        {
+            u32 run = c == 0 ? st[0] : c == 1 ? st[2] : st[4], obj = c == 0 ? 0 : st[1];
+            const s16 *r = sB2DraydenRun[run];
+            s32 pos[3], d = r[2] >= r[1] ? 1 : -1;
+            if (c && !st[5 + c])
+                continue;
+            if (sB2Dr.frame[c] == sB2Dr.to[c] + d)
+                continue;
+            B2DraydenSetFrame(obj, sB2Dr.frame[c]);
+            if (c == 0)
+            {
+                B2DraydenAt(r[0], sB2Dr.frame[c] + d, 0, pos);
+                B2DraydenPlayerAt(pos);
+            }
+            else
+            {
+                B2DraydenRiderPlace(c == 1 ? st[3] : st[5], r[0], sB2Dr.frame[c] + d, obj, FALSE);
+            }
+            sB2Dr.frame[c] += d;
+            more = TRUE;
+        }
+        if (more)
+            break;
+        sB2Dr.state = 2;
+        break;
+    }
+    case 2:                            // there: the riders on their tiles; a roar if a hand's trainer is beaten
+    {
+        struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+        gSprites[pl->spriteId].x2 = gSprites[pl->spriteId].y2 = 0;
+        sB2Dr.riding = FALSE;
+        // the record first (0x021efa20 runs at state 3; the roar's arrows need the new place)
+        {
+            u16 v = B2DraydenRecord();
+            u32 lv = v & 0xFF, plc = (v >> 8) & 0x7F;
+            if (sB2Dr.way == 0)
+                lv++;
+            else if (sB2Dr.way == 1)
+                lv--;
+            else if (sB2Dr.way == 2)
+                plc = plc == 2 ? 0 : 2;
+            else
+                plc = plc == 2 ? 1 : 2;
+            BwVarSet(B2_DR_VAR, 0x8000 | (lv & 0xFF) | plc << 8);
+            BwVarSet(B2_DR_VAR + 1, sB2Dr.to[0]);   // 0x021ef614: the objects' frames kept
+            if (st[6] || st[7])
+                BwVarSet(B2_DR_VAR + 1 + st[1], sB2Dr.to[st[6] ? 1 : 2]);
+            BW_GIM_LOG("[gim] opelucid: the dragon now at level %d place %d", lv, plc);
+        }
+        B2DraydenPlaceRiders();
+        B2DraydenCollision();
+        if (BwVarGet(0x40D0) == 1 || BwVarGet(0x40D1) == 1)
+        {
+            sB2Dr.roar = BwVarGet(0x40D0) == 1 ? 1 : 2;
+            sB2Dr.state = 10;
+            sB2Dr.tick = 0;
+            B2DraydenStep();
+            sB2Dr.state = 12;
+            break;
+        }
+        PlayBwSE(0x88C, 0);
+        sB2Dr.state = 3;
+        break;
+    }
+    case 3:
+        B2DraydenArrowsSet();
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static bool32 B2DraydenPlayerPos(s32 *pos)
+{
+    if (!sB2Dr.riding)
+        return FALSE;
+    memcpy(pos, sB2Dr.ppos, sizeof(sB2Dr.ppos));
+    return TRUE;
+}
+
+static bool32 B2DraydenSpriteY(const struct Sprite *sprite, s32 *y)
+{
+    static const u8 sStopH[8] = {6, 22, 22, 22, 46, 46, 46, 57};
+    u32 i;
+    s16 ox, oy;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (gObjectEvents[i].active && &gSprites[gObjectEvents[i].spriteId] == sprite)
+            break;
+    if (i == OBJECT_EVENTS_COUNT)
+        return FALSE;
+    if (i == gPlayerAvatar.objectEventId)
+    {
+        u16 v;
+        s32 x, z;
+        if (sB2Dr.riding)
+        {
+            *y = sB2Dr.ppos[1];
+            return TRUE;
+        }
+        v = B2DraydenRecord();
+        BwScript_ZoneOrigin(&ox, &oy);
+        x = gObjectEvents[i].currentCoords.x - MAP_OFFSET + ox;
+        z = gObjectEvents[i].currentCoords.y - MAP_OFFSET + oy;
+        {
+            u32 stop = B2DraydenStopOf(v & 0xFF, (v >> 8) & 0x7F);
+            if (B2DraydenInStop(stop, x, z))
+            {
+                *y = sStopH[stop] << 16;
+                return TRUE;
+            }
+            if (B2DraydenInStop(0, x, z))
+            {
+                *y = sStopH[0] << 16;
+                return TRUE;
+            }
+        }
+        return FALSE;
+    }
+    for (i = 2; i <= 6; i++)
+    {
+        struct ObjectEvent *o = ActorObject(i);
+        if (o && &gSprites[o->spriteId] == sprite && sB2Dr.placed)
+        {
+            *y = sB2Dr.riderY[i];
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 // --- Black 2: Driftveil Gym, Clay's belts (overlay 96; a/1/3/8, B2_GIM_CLAY). Objects: 0-40 the belts,
@@ -3259,6 +3736,8 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
     const struct ObjectEvent *o = NULL;
     if (sBwG3dKey == B2_GIM(BURGH))
         return B2BurghSpriteY(sprite, y);
+    if (sBwG3dKey == B2_GIM(DRAYDEN))
+        return B2DraydenSpriteY(sprite, y);
     if (sBwG3dKey != BW_GIM_DRIFTVEIL && sBwG3dKey != BW_GIM_DRIFTVEIL_ENTRANCE && sBwG3dKey != B2_GIM(CLAY_ENTRANCE)
      && sBwG3dKey != B2_GIM(CLAY))
         return FALSE;
@@ -3325,6 +3804,8 @@ static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x02
         B2SkylaTick();
     if (set == B2_GIM(CLAY))
         B2ClayTick();
+    if (set == B2_GIM(DRAYDEN))
+        B2DraydenTick();
     if (set == BW_GIM_NIMBASA)
         BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc
@@ -4379,6 +4860,10 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
             break;
         case BW_G3D_LIFT:
             if (BwLiftStep())
+                return TRUE;
+            break;
+        case BW_G3D_DRAGON:
+            if (B2DraydenStep())
                 return TRUE;
             break;
         case BW_G3D_ELESA:
