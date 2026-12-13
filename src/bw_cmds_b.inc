@@ -11,6 +11,7 @@
     BW_WAIT_G3D,         // a zone gimmick model's event (sBwG3dWait: an animation's end or frame, a move...)
     BW_WAIT_SUBWAY_PARTY, // 0x15A sub 0x12C: the Battle Subway's members chosen (Emerald's frontier choice)
     BW_WAIT_SUBWAY_TALK,  // 0x15A sub 0x135: the subway trainer's line, then its battle
+    BW_WAIT_ACTOR_PATH,  // 0x15E: until the actor's flight path has played (BwActorPathStep)
 #endif
 
 #ifdef BW_CMDS_HELPERS
@@ -4231,9 +4232,57 @@ static bool32 BwG3dLiftSpriteY(const struct Sprite *sprite, s32 *y)
     return FALSE;
 }
 
-// a sprite a gimmick lifts (Driftveil's lifts and elevators): the height it stands at (web3d.c)
+// --- an actor's flight path: Route 7's storm Pokémon (zone 337, paths 0-1) and the Abundant Shrine's
+// (zone 376, paths 2-3). 0x15B (Black 0x021d182c) puts a transform on the actor, 0x15D (0x021d1894 ->
+// 0x021d1988) plays a path of a/2/0/3 on it a frame a tick (bw/actorpaths.py), 0x15E waits for its end
+// (the last frame stays), 0x15C (0x021d1884) takes the transform away. Ours moves the actor's sprite by
+// the path's offset: across and along the ground (x2, y2), up through its height (web3d.c's
+// WEB3D_SPRITE_HEIGHT). Not done: the path's turn (our actors are sprites); 0x15D's actor flag 0x8000
+#include "data/bw_actor_paths.h"
+static EWRAM_DATA struct { u16 actor, t; u8 on, path, playing; s16 off[3]; } sBwActorPath = {0};
+
+static void BwActorPathSet(const s16 *off)
+{
+    struct ObjectEvent *o = ActorObject(sBwActorPath.actor);
+    sBwActorPath.off[0] = off[0];
+    sBwActorPath.off[1] = off[1];
+    sBwActorPath.off[2] = off[2];
+    if (o && o->spriteId < MAX_SPRITES)
+    {
+        gSprites[o->spriteId].x2 = off[0];
+        gSprites[o->spriteId].y2 = off[2];
+    }
+}
+
+static bool32 BwActorPathStep(void)    // TRUE while the path plays; ours ticks twice per Black tick
+{
+    u32 n = sBwActorPaths[sBwActorPath.path].count, f;
+    if (!sBwActorPath.playing)
+        return FALSE;
+    f = ++sBwActorPath.t / 2;
+    if (f >= n)
+    {
+        sBwActorPath.playing = FALSE;
+        return FALSE;
+    }
+    BwActorPathSet(sBwActorPaths[sBwActorPath.path].f[f]);
+    return TRUE;
+}
+
+// a sprite a gimmick lifts (Driftveil's lifts and elevators), or an actor on its flight path: the
+// height it stands at (web3d.c)
 bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y)
 {
+    if (sBwActorPath.on)
+    {
+        struct ObjectEvent *o = ActorObject(sBwActorPath.actor);
+        s32 pos[3];
+        if (o && o->spriteId < MAX_SPRITES && sprite == &gSprites[o->spriteId] && BwG3dActorPos(sBwActorPath.actor, pos))
+        {
+            *y = pos[1] + (sBwActorPath.off[1] << 12);
+            return TRUE;
+        }
+    }
     return BwG3dLiftSpriteY(sprite, y);
 }
 
@@ -5201,6 +5250,10 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
 #endif
 
 #ifdef BW_CMDS_WAITS
+    case BW_WAIT_ACTOR_PATH:
+        if (BwActorPathStep())
+            return TRUE;
+        break;
     case BW_WAIT_SUBWAY_PARTY:   // back on the field: the chosen slots (gSelectedOrderFromParty, 1-based)
         if (gMain.callback2 != CB2_Overworld)
             return TRUE;
@@ -5912,15 +5965,38 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
         case 0x19D: break;   // (Black 0x021d1b8c): the bottom screen back to mode 0, status bit 8 cleared
 
         // --- an actor's 3D model animation (Route 7's storm Pokémon zone 337, the Abundant Shrine zone 376)
-        case 0x15B: // (actor) (Black 0x021d1a04 -> 0x021d182c): a model (0x021dd5f0) on the actor, kept by the script
-            BwFlex(Read16());
+        case 0x15B: // (actor) (Black 0x021d1a04 -> 0x021d182c): a transform on the actor (BwActorPathStep)
+        {
+            static const s16 zero[3] = {0};
+            sBwActorPath.actor = BwFlex(Read16());
+            sBwActorPath.on = TRUE;
+            sBwActorPath.playing = FALSE;
+            BwActorPathSet(zero);
             break;
-        case 0x15D: // NetConnectWiFiClub(anim) (Black 0x021d1a74 -> 0x021d1894): the model plays anim (arc 203)
-            BwFlex(Read16());   // and the actor gets flag 0x8000 (0x0216d568)
+        }
+        case 0x15D: // NetConnectWiFiClub(anim) (Black 0x021d1a74 -> 0x021d1894): the actor flies path anim
+        {           // (a/2/0/3) from its first frame
+            u16 path = BwFlex(Read16());
+            if (sBwActorPath.on && path < ARRAY_COUNT(sBwActorPaths))
+            {
+                sBwActorPath.path = path;
+                sBwActorPath.t = 0;
+                sBwActorPath.playing = TRUE;
+                BwActorPathSet(sBwActorPaths[path].f[0]);
+            }
             break;
-        case 0x15E: break;   // NetConnectGTS (Black 0x021d1ab0, event 0x021d1a9d): until the animation ends
-        case 0x15C: break;   // (Black 0x021d1a54 -> 0x021d1884): the model deleted
-        // unverified: the models and their length - not shown here; the scripts wait for their own SE
+        }
+        case 0x15E: // NetConnectGTS (Black 0x021d1ab0, event 0x021d1a9d): until the path has played
+            if (sBwActorPath.playing)
+                sVm.wait = BW_WAIT_ACTOR_PATH;
+            break;
+        case 0x15C: // (Black 0x021d1a54 -> 0x021d1884): the transform taken away
+        {
+            static const s16 zero[3] = {0};
+            BwActorPathSet(zero);
+            sBwActorPath.on = sBwActorPath.playing = FALSE;
+            break;
+        }
 
         // --- the Entralink (zone 279), alone: Black's link work is idle (0x0200fb24 = 0, no comm work)
         case 0x16F: break;   // (Black 0x0217cf68 -> 0x0217bf84): the Entralink's graphics (0x02182b54), not drawn here
