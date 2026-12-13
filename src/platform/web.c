@@ -223,6 +223,12 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugFlagOn(int flag)
 }
 
 // The harness's "call": print a flag's or a var's value ("[flag] n = v"), e.g. to check one survives a save
+// The harness's "jscall": clear a flag (e.g. take badges away to see another version of a scene)
+EMSCRIPTEN_KEEPALIVE void Web_DebugFlagOff(int flag)
+{
+    FlagClear(flag);
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugFlagGet(int flag)
 {
     printf("[flag] 0x%X = %d\n", flag, FlagGet(flag) ? 1 : 0);

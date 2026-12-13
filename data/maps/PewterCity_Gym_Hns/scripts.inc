@@ -51,7 +51,7 @@ PewterCity_Gym_Hns_EventScript_Brock_Defeated::
 	end
 
 
-PewterCity_Gym_Hns_Text_Brock_Intro:
+PewterCity_Gym_Hns_Text_Brock_Intro::
 	.string "BROCK: Wow, it's not often that we get a\n"
 	.string "challenger from JOHTO.\p"
 	.string "I'm BROCK, the PEWTER GYM LEADER.\p"

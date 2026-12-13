@@ -200,7 +200,7 @@ TohjoFalls_GiovanniRoom_Hns_Text_Radio:
 	.string "Where is our boss?\l"
 	.string "Is he listening?$"
 
-TohjoFalls_GiovanniRoom_Hns_Text_GiovanniIntro:
+TohjoFalls_GiovanniRoom_Hns_Text_GiovanniIntro::
 	.string "GIOVANNI: ...\p"
 	.string "I don't know why you have come\n"
 	.string "here.\p"
@@ -224,7 +224,7 @@ TohjoFalls_GiovanniRoom_Hns_Text_GiovanniBeforeBattle:
 TohjoFalls_GiovanniRoom_Hns_Text_GiovanniDefeat:
 	.string "What in the world are you?$"
 
-TohjoFalls_GiovanniRoom_Hns_Text_GiovanniAfter:
+TohjoFalls_GiovanniRoom_Hns_Text_GiovanniAfter::
 	.string "GIOVANNI: How is this possible...?\n"
 	.string "The past three years have been a\l"
 	.string "waste...?\p"

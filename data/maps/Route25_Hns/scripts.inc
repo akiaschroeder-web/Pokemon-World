@@ -372,7 +372,7 @@ Route25_Hns_Movement_MistyWalkToPlayerLeft:
 	face_left
 	step_end
 
-Route25_Hns_Text_MistyDate:
+Route25_Hns_Text_MistyDate::
 	.string "MISTY: Aww! Why did you have to\n"
 	.string "show up and bug us now?\p"
 	.string "Do you know what they call\n"

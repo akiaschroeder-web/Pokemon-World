@@ -355,13 +355,13 @@ SandgemLab_EventScript_SNRowanDex_O2:
 	.string "It’s good to see that hasn’t changed\n"
 	.string "one bit!$"
 
-SandgemLab_EventScript_SNRowanDex_O3:
+SandgemLab_EventScript_SNRowanDex_O3::
 	.string "Professor Oak, let me introduce you to\n"
 	.string "my young assistant.\p"
 	.string "This youngster has filled every page\n"
 	.string "of the Sinnoh POKéDEX for me.$"
 
-SandgemLab_EventScript_SNRowanDex_O4:
+SandgemLab_EventScript_SNRowanDex_O4::
 	.string "Oak: Ah, well, very glad to meet you! As\n"
 	.string "you’ve heard, my name is Oak.\p"
 	.string "I’ve been hearing a great deal about\n"

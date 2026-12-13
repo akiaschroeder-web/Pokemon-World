@@ -109,4 +109,7 @@ static const struct B2Rewrite sB2Rewrites[] =
     {516, 15, B2RW_HERO, CHAR_NONE, COMPOUND_STRING("Tee-hee! You haven't changed a bit! Still so tough! OK! I just have to remember what I felt like back then and work hard, too! Thanks! See you!")},   // zone 317
     {87, 51, B2RW_HERO, CHAR_NONE, COMPOUND_STRING("Oh! You're the superstar from back then! I'm still your biggest fan!")},   // zone 77
     {87, 52, B2RW_HERO, CHAR_NONE, COMPOUND_STRING("Oh! You're the superstar from back then! I'm still your biggest fan!")},   // zone 77
+    {645, 1, B2RW_KNOWN, CHAR_CYNTHIA, COMPOUND_STRING("Oh! {PLAYER}! What a surprise to see you here in Unova!\pI'm still a Pokémon Trainer with an insatiable curiosity for researching Pokémon myths.")},   // zone 416
+    {645, 1, B2RW_STRANGER, CHAR_CYNTHIA, COMPOUND_STRING("What's your name?\p...\pOK. I'll remember that!\p{PLAYER}, nice to meet you.\pI'm Cynthia.\pI'm a Pokémon Trainer, too, like you. I have an insatiable curiosity for researching Pokémon myths.")},   // zone 416
+    {645, 3, B2RW_KNOWN, CHAR_CYNTHIA, COMPOUND_STRING("We've battled before, haven't we?\pLet's see how far we've both come.\pWould you care to be my opponent?")},   // zone 416
 };

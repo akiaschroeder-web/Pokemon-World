@@ -111,7 +111,7 @@ SunyshoreCity_EventScript_SNJasmine::
 	setflag FLAG_SN_HIDE_JASMINE
 	release
 	end
-SunyshoreCity_EventScript_SNJasmine_T1:
+SunyshoreCity_EventScript_SNJasmine_T1::
 	.string "...Er...um... M-my name is Jasmine, and I’m\n"
 	.string "a Gym Leader.\p"
 	.string "Oh, I’m sorry, not the Gym Leader of\n"

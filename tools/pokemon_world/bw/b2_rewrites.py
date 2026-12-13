@@ -298,6 +298,15 @@ R = [
      "Tee-hee! You haven't changed a bit! Still so tough! OK! I just have to remember what I felt like back then and work hard, too! Thanks! See you!"),
     (77, 51, HERO, NONE, 'you seem a bit like', "Oh! You're the superstar from back then! I'm still your biggest fan!"),
     (77, 52, HERO, NONE, 'as wonderful an entertainer', "Oh! You're the superstar from back then! I'm still your biggest fan!"),
+    # ---- Undella Bay, Cynthia's villa (zone 416): she may be met in Sinnoh or Black (docs/pw_cross_region_rewrites.md)
+    (416, 1, KNOWN, 'CHAR_CYNTHIA', 'nice to meet you',
+     "Oh! {PLAYER}! What a surprise to see you here in Unova!|"
+     "I'm still a Pokémon Trainer with an insatiable curiosity for researching Pokémon myths."),
+    (416, 1, STRANGER, 'CHAR_CYNTHIA', 'nice to meet you',
+     "What's your name?|...|OK. I'll remember that!|{PLAYER}, nice to meet you.|I'm Cynthia.|"
+     "I'm a Pokémon Trainer, too, like you. I have an insatiable curiosity for researching Pokémon myths."),
+    (416, 3, KNOWN, 'CHAR_CYNTHIA', 'get to know each other',
+     "We've battled before, haven't we?|Let's see how far we've both come.|Would you care to be my opponent?"),
 ]
 
 

@@ -48,6 +48,7 @@ static const struct MetRule sMetRules[CHAR_COUNT] =
     [CHAR_SABRINA]   = BADGE(REGION_KANTO, 5),
     [CHAR_BLAINE]    = BADGE(REGION_KANTO, 6),
     [CHAR_GIOVANNI]  = BADGE(REGION_KANTO, 7),
+    [CHAR_FUJI]      = STORY(FLAG_RESCUED_MR_FUJI),   // FireRed: rescued from the Pokémon Tower
     [CHAR_LORELEI]   = CLEAR(REGION_KANTO),
     [CHAR_BRUNO]     = CLEAR(REGION_KANTO),
     [CHAR_AGATHA]    = CLEAR(REGION_KANTO),
@@ -181,6 +182,92 @@ bool8 PW_CheckMet(void)
     return PW_HasMet(gSpecialVar_0x8004);
 }
 
+// ---- Characters met in more than one region (docs/pw_cross_region_rewrites.md) --------------------
+// tools/pokemon_world/cross_region_lines.py writes the lines; each replaces one original line when its
+// condition holds, the first that holds winning. An INTRO entry marks the character met (with no text it
+// keeps the original line).
+enum CrossRegionCond
+{
+    PWX_ALWAYS,
+    PWX_INTRO,              // not met yet
+    PWX_MET,
+    PWX_MET_JOHTO,          // met, and has Johto badges
+    PWX_MET_NO_JOHTO,       // met, no Johto badges
+    PWX_NO_JOHTO,           // no Johto badges: didn't come to the later Kanto through Johto
+    PWX_NOT_JOHTO_START,
+    PWX_FR_CHAMP,           // FireRed's League beaten
+    PWX_MET_FR_CHAMP,
+    PWX_FLAG,               // the entry's flag is set
+    PWX_SINNOH_CLEAR,       // Sinnoh's League beaten (Cynthia's Giratina Trainer)
+};
+
+struct CrossRegionLine
+{
+    const u8 *original;
+    const u8 *text;         // NULL: the original line
+    u16 flag;
+    u8 character;
+    u8 cond;
+};
+
+struct CrossRegionBwLine
+{
+    u16 file, msg;
+    const u8 *text;
+    u8 character;
+    u8 cond;
+};
+
+#define CHAR_NONE 0xFF
+#include "data/pw_cross_region_lines.h"
+#undef CHAR_NONE
+
+static bool32 CrossRegionApplies(u32 cond, u32 character, u32 flag)
+{
+    bool32 met = PW_HasMet(character);
+    bool32 johto = PW_CountBadges(REGION_JOHTO) != 0;
+    switch (cond)
+    {
+    case PWX_INTRO:           return !met;
+    case PWX_MET:             return met;
+    case PWX_MET_JOHTO:       return met && johto;
+    case PWX_MET_NO_JOHTO:    return met && !johto;
+    case PWX_NO_JOHTO:        return !johto;
+    case PWX_NOT_JOHTO_START: return PW_GetStartRegion() != REGION_JOHTO;
+    case PWX_FR_CHAMP:        return PW_IsRegionClear(REGION_KANTO);
+    case PWX_MET_FR_CHAMP:    return met && PW_IsRegionClear(REGION_KANTO);
+    case PWX_FLAG:            return FlagGet(flag);
+    case PWX_SINNOH_CLEAR:    return PW_IsRegionClear(REGION_SINNOH);
+    }
+    return TRUE;
+}
+
+// a field line: the version for this player, or NULL if none applies
+static const u8 *CrossRegionFieldLine(const u8 *text)
+{
+    // the line last given out: asking again for the same line (a trainer's intro is fetched more than once)
+    // gets the same version, even though the first ask marked the character met
+    static const u8 *sLastOriginal, *sLastText;
+    u32 i;
+
+    if (text == sLastOriginal)
+        return sLastText;
+    for (i = 0; i < ARRAY_COUNT(sCrossRegionLines); i++)
+    {
+        const struct CrossRegionLine *l = &sCrossRegionLines[i];
+        if (l->original != text || !CrossRegionApplies(l->cond, l->character, l->flag))
+            continue;
+        if (l->cond == PWX_INTRO)
+            PW_SetMet(l->character);
+        if (l->text == NULL)
+            continue;
+        sLastOriginal = text;
+        sLastText = l->text;
+        return l->text;
+    }
+    return NULL;
+}
+
 // ---- Unova: Black's own lines for a visitor (bw_script.c's Message() asks here first) ----------
 // Black's scenes run Black's scripts and text, so a first meeting is a different line of text rather
 // than a different script: (text file, message) -> the visitor's line. NOT_MET lines are the
@@ -208,8 +295,8 @@ static const struct BwTextOverride sBwTextOverrides[] =
     // Nimbasa (Anville and Castelia visitors) and Chargestone Cave (Mistralton visitors): N
     {69, 0, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: You're looking for Team Plasma,\nright?\pMy name is N.\pThey ran into the amusement park.\nCome with me.\p")},
     {203, 2, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: Ah, yes. We haven't met.\nMy name is N.\pThat was the Shadow Triad, just now.\nGhetsis enlisted them in Team Plasma.\pApparently, they were the ones who\nprepared the Galvantula nest\lat the cave entrance.\p")},
-    {56, 0, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Heeey, {STR_VAR_1}!\pIt's me, Bianca! From Castelia,\nremember?\pSo, let's have a Pokémon battle!\p")},
-    {56, 1, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Hello, {STR_VAR_1}!\pIt's me, Bianca! From Castelia,\nremember?\pSo, let's have a Pokémon battle!\p")},
+    {56, 0, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Heeey, {STR_VAR_1}!\pIt's me, Bianca! Remember me?\pSo, let's have a Pokémon battle!\p")},
+    {56, 1, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Hello, {STR_VAR_1}!\pIt's me, Bianca! Remember me?\pSo, let's have a Pokémon battle!\p")},
 };
 
 const u8 *PW_BwTextOverride(u16 file, u16 msg)
@@ -220,10 +307,25 @@ const u8 *PW_BwTextOverride(u16 file, u16 msg)
     static const u8 *sLastText;
     u32 i;
 
-    if (!PW_IsVisitor(REGION_UNOVA))
-        return NULL;
     if (file == sLastFile && msg == sLastMsg)
         return sLastText;
+    // characters met in other regions (anyone, not only visitors)
+    for (i = 0; i < ARRAY_COUNT(sCrossRegionBwLines); i++)
+    {
+        const struct CrossRegionBwLine *o = &sCrossRegionBwLines[i];
+        if (o->file != file || o->msg != msg || !CrossRegionApplies(o->cond, o->character, 0))
+            continue;
+        if (o->cond == PWX_INTRO)
+            PW_SetMet(o->character);
+        if (o->text == NULL)
+            continue;
+        sLastFile = file;
+        sLastMsg = msg;
+        sLastText = o->text;
+        return o->text;
+    }
+    if (!PW_IsVisitor(REGION_UNOVA))
+        return NULL;
     for (i = 0; i < ARRAY_COUNT(sBwTextOverrides); i++)
     {
         const struct BwTextOverride *o = &sBwTextOverrides[i];
@@ -354,6 +456,9 @@ struct VisitorLine
 const u8 *PW_FieldTextOverride(const u8 *text)
 {
     u32 i;
+    const u8 *cross = CrossRegionFieldLine(text);
+    if (cross != NULL)
+        return cross;
     for (i = 0; i < ARRAY_COUNT(sVisitorLines); i++)
     {
         const struct VisitorLine *l = &sVisitorLines[i];

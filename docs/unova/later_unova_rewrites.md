@@ -282,6 +282,10 @@ Hugh's lines all fit. One addition for the hero, after [12] (Route 20, z446 s3):
 
 **Icirrus, the Shadow Triad (z113 s13).** Kept.
 
+**Undella Bay, Cynthia's villa (z416).** She may already know the player from Sinnoh or from Black (`docs/pw_cross_region_rewrites.md`).
+- Known: [1] "Oh! {PLAYER}! What a surprise to see you here in Unova! I'm still a Pokémon Trainer with an insatiable curiosity for researching Pokémon myths." [3] "We've battled before, haven't we? Let's see how far we've both come. Would you care to be my opponent?"
+- Stranger: [1] kept, with the player's name, and marks her met.
+
 ## Side features
 
 PWT, Hidden Grottoes, Join Avenue and Pokéstar Studios have no lines that assume who the player is.

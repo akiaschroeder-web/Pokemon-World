@@ -255,7 +255,7 @@ CeruleanGym_Text_Note1_Hns:
 	.string "Since MISTY's out, we'll be away\n"
 	.string "too. GYM TRAINERS$"
 
-CeruleanGym_Text_MistyIntro_Hns:
+CeruleanGym_Text_MistyIntro_Hns::
 	.string "MISTY: I was expecting you, you\n"
 	.string "pest!\p"
 	.string "You may have a lot of JOHTO GYM\n"
@@ -272,7 +272,7 @@ CeruleanGym_Text_MistyWinLoss_Hns:
 CeruleanGym_Text_ReceivedBadge_Hns:
 	.string "{PLAYER} received CASCADEBADGE.$"
 
-CeruleanGym_Text_MistyFightDone_Hns:
+CeruleanGym_Text_MistyFightDone_Hns::
 	.string "MISTY: Are there many strong\n"
 	.string "trainers in JOHTO? Like you, I\l"
 	.string "mean.\p"

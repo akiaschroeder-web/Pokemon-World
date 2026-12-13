@@ -71,7 +71,7 @@ SaffronCity_Gym_Hns_EventScript_Sabrina_Defeated::
 	release
 	end
 
-SaffronCity_Gym_Hns_Text_SabrinaIntro:
+SaffronCity_Gym_Hns_Text_SabrinaIntro::
 	.string "SABRINA: I knew you were coming…\p"
 	.string "Three years ago I had a vision\n"
 	.string "of your arrival.\p"

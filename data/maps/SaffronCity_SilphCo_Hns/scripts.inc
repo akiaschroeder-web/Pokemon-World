@@ -99,7 +99,7 @@ SaffronCity_SilphCo_Hns_Text_Steven1:
 	.string "I think it depends on my dad.\l"
 	.string "I see...\n"
 	.string "I'll be on my way. See you soon.$"
-SaffronCity_SilphCo_Hns_Text_Steven2:
+SaffronCity_SilphCo_Hns_Text_Steven2::
 	.string "STEVEN: You are... I remember your\n"
 	.string "eyes.\p"
 	.string "When I see a trainer whose eyes\n"

@@ -1946,7 +1946,7 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void)
         if (OW_NAME_BOX_NPC_TRAINER)
             gSpeakerName = GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA);
 
-        return ReturnEmptyStringIfNull(TRAINER_BATTLE_PARAM.introTextA);
+        return PW_FieldTextOverride(ReturnEmptyStringIfNull(TRAINER_BATTLE_PARAM.introTextA));   // Pokémon World (src/pw_met.c)
     }
     else
     {

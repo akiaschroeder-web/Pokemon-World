@@ -301,7 +301,7 @@ VermilionCity_Gym_Hns_EventScript_Surge_Defeated::
 	release
 	end
 
-VermilionGym_Text_LtSurgeIntro_Hns:
+VermilionGym_Text_LtSurgeIntro_Hns::
 	.string "SURGE: Hey, you little tyke!\p"
 	.string "I have to hand it to you.\n"
 	.string "It may not be very smart to\l"

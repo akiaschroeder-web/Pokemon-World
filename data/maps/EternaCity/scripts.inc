@@ -91,7 +91,7 @@ EternaCity_Text_BarryBye:
 	.string "Anyway, go check out the POKéMON\n"
 	.string "statue. See you around!$"
 
-EternaCity_Text_Cynthia:
+EternaCity_Text_Cynthia::
 	.string "???: Oh, that device you have...\p"
 	.string "It is a POKéDEX? Wow, it brings back\n"
 	.string "some memories.\p"

@@ -310,15 +310,7 @@ static const struct VisitorLine sVisitorLines[] =
         "Fancy running into you all the way\n"
         "out in JOHTO!\p"
         "You've come at the right time."), REGION_NONE, CHAR_BILL, 0, TRUE},
-    {ViridianCity_Gym_Hns_Text_LeaderBlue_Before, COMPOUND_STRING(
-        "BLUE: Yo! Finally got here, huh?\p"
-        "Three years, {PLAYER}. Three years\n"
-        "since our battles in KANTO.\p"
-        "And now you've conquered all the\n"
-        "GYMS in JOHTO, too?\p"
-        "Heh! I've gotten a whole lot stronger\n"
-        "since then. This time's different.\p"
-        "Ready, JOHTO CHAMP?"), REGION_NONE, CHAR_BLUE, 0, TRUE},
+    // (Blue at the Viridian Gym: src/data/pw_cross_region_lines.h, with the versions for players who skipped Johto)
 
     // Galar: Leon on Route 2, endorsing a visitor alongside Hop
     {Swsh_Text_882B55C, COMPOUND_STRING(

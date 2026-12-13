@@ -225,7 +225,7 @@ FuchsiaCity_SafariZoneEntrance_Hns_Movement_ReturnToTable:
 	face_right
 	step_end
 
-FuchsiaCity_SafariZoneEntrance_Hns_Text_StevenWelcome:
+FuchsiaCity_SafariZoneEntrance_Hns_Text_StevenWelcome::
 	.string "My name is STEVEN. My family's\n"
 	.string "company recently purchased this\l"
 	.string "SAFARI ZONE, and we've made many\l"

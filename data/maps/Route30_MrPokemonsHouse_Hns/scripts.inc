@@ -198,7 +198,7 @@ MrPokemonHouse_Text_AlwaysNewDiscoveries_Hns:
 	.string "Life is delightful!\n"
 	.string "Always, new discoveries to be made.$"
 
-MrPokemonHouse_Text_OakIntro_Hns:
+MrPokemonHouse_Text_OakIntro_Hns::
 	.string "OAK: Aha! So you're {PLAYER}!\p"
 	.string "I'm OAK! A POKéMON researcher.\p"
 	.string "I was just visiting my old friend\n"

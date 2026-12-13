@@ -15,7 +15,7 @@ LavenderTownSoulHouse_EventScript_Granny_Hns::
 	msgbox SoulHouse_Text_Granny_Hns, MSGBOX_NPC
 	end
 
-MrFuji_Text_Main_Hns:
+MrFuji_Text_Main_Hns::
 	.string "MR.FUJI: Welcome.\p"
 	.string "Hmm… You appear to be raising\n"
 	.string "your POKéMON in a kind and\l"

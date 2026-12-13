@@ -53,7 +53,7 @@ CinnabarIsland_Hns_EventScript_BlueActive::
 	end
 
 
-CinnabarIsland_Hns_Text_BlueBefore:
+CinnabarIsland_Hns_Text_BlueBefore::
 	.string "Who are you?\p"
 	.string "Well, it's plain to see that you're\n"
 	.string "a trainer…\p"
@@ -80,7 +80,7 @@ CinnabarIsland_Hns_Text_BlueBefore:
 	.string "need 15 badges first.\p"
 	.string "I'll take you on then.$"
 
-CinnabarIsland_Hns_Text_Blue:
+CinnabarIsland_Hns_Text_Blue::
 	.string "Who are you?\p"
 	.string "Well, it's plain to see that you're\n"
 	.string "a trainer…\p"

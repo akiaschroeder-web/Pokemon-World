@@ -86,7 +86,7 @@ SeafoamIslands_Gym_Hns_Text_TM:
 	.string "the awesome OVERHEAT.\p"
 	.string "I hope your next opponent has an\n"
 	.string "extra BURN HEAL! Waaah!$"
-SeafoamIslands_Gym_Hns_Text_BlaineIntro:
+SeafoamIslands_Gym_Hns_Text_BlaineIntro::
 	.string "BLAINE: Waaah!\p"
 	.string "My GYM in CINNABAR burned down.\p"
 	.string "My fire-breathing POKéMON and I are\n"

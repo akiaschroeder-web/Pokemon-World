@@ -96,7 +96,7 @@ PalletTown_Lab_Hns_Text_OakOpenMtSilver:
 	.string "Go up to INDIGO PLATEAU. You can\n"
 	.string "reach MT.SILVER from there.$"
 
-PalletTown_Lab_Hns_Text_OakNoKantoBadges:
+PalletTown_Lab_Hns_Text_OakNoKantoBadges::
 	.string "OAK: Hmm? You're not collecting\n"
 	.string "KANTO GYM BADGES?\p"
 	.string "The GYM LEADERS in KANTO are as\n"

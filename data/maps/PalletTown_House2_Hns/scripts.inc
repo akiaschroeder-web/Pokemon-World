@@ -56,7 +56,7 @@ PalletTown_House2_Hns_EventScript_DaisyGrooming::
 	release
 	end
 
-PalletTown_House2_Hns_Text_Hello:
+PalletTown_House2_Hns_Text_Hello::
 	.string "DAISY: Hi! My kid brother is the\n"
 	.string "GYM LEADER in VIRIDIAN CITY.\p"
 	.string "But he goes out of town so\n"

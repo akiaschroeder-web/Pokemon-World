@@ -126,7 +126,7 @@ FuchsiaCity_Gym_Hns_EventScript_Janine_Defeated::
 	release
 	end
 
-FuchsiaCity_Gym_Hns_Text_Janine_DisappointYou:
+FuchsiaCity_Gym_Hns_Text_Janine_DisappointYou::
 	.string "Fufufufu…\p"
 	.string "I'm sorry to disappoint you…\p"
 	.string "I'm only joking!\p"

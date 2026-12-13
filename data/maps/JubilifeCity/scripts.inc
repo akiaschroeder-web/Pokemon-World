@@ -485,7 +485,7 @@ JubilifeCity_Text_SNJIKnowBetter:
 	.string "That is why you spoke to me, is it not?\n"
 	.string "Your power of observation is fearsome!\p"
 	.string "Quite admirable, you are!$"
-JubilifeCity_Text_SNJIsSayingFamiliarToYou:
+JubilifeCity_Text_SNJIsSayingFamiliarToYou::
 	.string "Now that my cover has been blown, let\n"
 	.string "me introduce myself.\p"
 	.string "I am a globe-trotting elite of the\n"

@@ -46,7 +46,7 @@ CeladonCity_Gym_Hns_EventScript_Erika_Defeated::
 	release
 	end
 
-CeladonCity_Gym_Hns_Text_ErikaBeforeBattle:
+CeladonCity_Gym_Hns_Text_ErikaBeforeBattle::
 	.string "ERIKA: Hello… Lovely weather,\n"
 	.string "isn't it? It's so pleasant…\p"
 	.string "…I'm afraid I may doze off…\p"
