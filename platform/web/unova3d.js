@@ -499,6 +499,17 @@
         list.push({ model: p.clips[clip], frame: f, vp: mul(mvp, propWorld(pr.m, n.ox, n.oz)) });
       });
     });
+    balls.forEach(function (b) {      // the machine's balls (ops 6-8): clip 0's first frame until played
+      var p = propModels[b.key], n = near.filter(function (nn) { return nn.name === b.chunk; })[0], f = 0;
+      if (!n || !p || p.state !== 'ready') return;
+      if (b.start >= 0) {
+        var len = Math.max(1, p.frames[0]);
+        f = Math.min(len - 1, now - b.start);
+        if (b.playing && now - b.start >= len - 1) b.playing = false;
+        if (b.playing) propBusy++;
+      }
+      list.push({ model: p.clips[0], frame: f, vp: mul(mvp, propWorld(b.m, n.ox, n.oz)) });
+    });
     drawModels(list);
     propFrame++;
   }
@@ -519,21 +530,41 @@
   // the game asks for a prop's animation (src/bw_script.c): op 1 play clip `anim`, 2 the same backwards,
   // 3 pause, 4 play it looping; the prop of the scripts' kind `type` (propKind; 0xFFFF: any, 0xFFFE: a
   // door of type 1 or 2) standing on matrix tile (x, z)
+  // ops 6-8, the healing / Hall of Fame machines (src/bw_cmds_a.inc BwMachineStep): 6 sets ball `anim` on
+  // the machine of kind `type` within 5 tiles - building 98 of the machine's pack, at Black's offset from
+  // it (0x021da098), unturned - 7 removes the balls, 8 plays their clip 0 and the machine's clip `anim`
+  var BALL_AT = [[-4, 14, -3], [4, 14, -3], [9, 14, 4], [4, 14, 8], [-4, 14, 8], [-9, 14, 4]];
+  var balls = [], ballHost = null;   // {key, chunk, m, start}; the machine's propState id
   var propSeq = -1, nearNow = [];
   PW3D.propCommand = function (seq, op, type, x, z, anim) {
     if (seq === propSeq) return propBusy;
     propSeq = seq;
-    var best = null, bestD = 3;
+    if (op === 7) { balls = []; ballHost = null; return propBusy; }
+    if (op === 8) {
+      balls.forEach(function (b) { b.start = propFrame / 2; b.playing = true; });
+      if (ballHost) propState[ballHost] = { clip: anim, start: propFrame / 2, inverse: false, playing: true, loop: false };
+      return propBusy + 1;
+    }
+    var best = null, bestD = op === 6 ? 5.5 : 3, bestPr = null, bestN = null;
     nearNow.forEach(function (n) {
       (n.chunk.info.props || []).forEach(function (pr, i) {
         var p = propModels[pr.key];
         if (type === 0xFFFE ? (pr.type !== 1 && pr.type !== 2) : (type !== 0xFFFF && propKind(pr.type) !== type)) return;
         var tx = (n.ox + pr.m[3]) / 16, tz = (n.oz + pr.m[11]) / 16;
         var d = Math.max(Math.abs(tx - x - 0.5), Math.abs(tz - z - 0.5));
-        if (d < bestD) { bestD = d; best = n.name + ':' + i; }
+        if (d < bestD) { bestD = d; best = n.name + ':' + i; bestPr = pr; bestN = n; }
       });
     });
     if (!best) return propBusy;
+    if (op === 6) {
+      var o = BALL_AT[anim % 6], key = bestPr.key.replace(/_\d+$/, '_98');
+      if (anim === 0) balls = [];
+      ballHost = best;
+      loadProp(key);
+      balls.push({ key: key, chunk: bestN.name, start: -1, playing: false,
+                   m: [1, 0, 0, bestPr.m[3] + o[0], 0, 1, 0, bestPr.m[7] + o[1], 0, 0, 1, bestPr.m[11] + o[2]] });
+      return propBusy;
+    }
     if (op === 3) { if (propState[best]) propState[best].playing = false; return propBusy; }
     propState[best] = { clip: anim, start: propFrame / 2, inverse: op === 2, playing: true, loop: op === 4 };
     return op === 4 ? propBusy : propBusy + 1;

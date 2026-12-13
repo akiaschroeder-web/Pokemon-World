@@ -240,6 +240,9 @@ class Zone:
         return area - 210 if area >= 210 else (area - 2) // 4 if area >= 2 else 0
 
 
+BALL_UID = 98   # a building pack's Poké Ball (Black 0x021c09ea: model 0x62)
+
+
 def rot_y(deg):
     c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
     m = nitro.ident()
@@ -305,6 +308,9 @@ class Converter:
                      for y in range(th)]
         headers, tex_btx = self.building_info[(zone.building_pack(), zone.exterior)]
         props = []
+        if BALL_UID in headers and BALL_UID in models:
+            # the healing / Hall of Fame machines' ball: the game places it (src/bw_cmds_a.inc BwMachineStep)
+            self.props.export('%s_%d' % (bld_dir, BALL_UID), headers[BALL_UID], models[BALL_UID], tex_btx)
 
         def add_prop(uid, m):
             # an animated building: its own model (bw/buildings.py), placed here

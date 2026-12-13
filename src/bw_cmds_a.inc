@@ -13,6 +13,7 @@
     BW_WAIT_MOVE_REPLACE,  // CallPokeMoveReplace: our summary screen's move choice, until we're back
     BW_WAIT_HM,            // HMCallSurf / HMCallWaterfall: until the field effect is done
     BW_WAIT_DIVE,          // HMCallDiving: Black's dive / surfacing events (0x021d2279 / 0x021d2359)
+    BW_WAIT_MACHINE,       // the healing / Hall of Fame machine's balls (BwMachineStep)
 #endif
 
 #ifdef BW_CMDS_HELPERS
@@ -22,6 +23,72 @@
 #include "constants/trainer_types.h"
 #include "pokemon_summary_screen.h"
 #include "new_game.h"
+
+// The Pokémon Center's healing machine (PokecenPlayHealingSequence: Black 0x021b2adc -> event 0x021c0844)
+// and the Hall of Fame's (PlayHOFMachineSeq: 0x021b2ab0 -> 0x021c0ac0). The machine is the building of
+// kind 3 / 8 within 5 tiles of the player (0x0218c584); a ball (building 98 of its pack, 0x0218c7f0) is
+// set on it per party Pokémon (at most 6), one every 15 / 20 ticks with SE 0x568, at the table's offset
+// from the machine (0x021da098 / 0x021da0e0: the page's BALL_AT). 10 ticks after the last, the balls and
+// the machine play clip 0; the healing machine plays SEQ_ME_ASA (0x514) with it and, once the balls have
+// played, removes them (0x021c0988). The Hall of Fame's waits for the machine and leaves its balls there.
+// The page (unova3d.js propCommand ops 6-8) places and plays the balls. unverified: which party count the
+// Hall of Fame's takes (0x0201aa1c; ours counts eggs too) and what clip mode 3 / 0x02029620(0, 6) do
+#define BW_MACHINE_HEAL 3
+#define BW_MACHINE_HOF 8
+static EWRAM_DATA struct { u8 kind, count, placed, step; u16 t; } sBwMachine = {0};
+
+static void BwMachineProp(u32 op, u32 anim)
+{
+    s16 x = gSaveBlock1Ptr->pos.x, z = gSaveBlock1Ptr->pos.y;
+    const struct BwZoneMap *m = CurrentZoneMap();
+    if (m)
+    {
+        x += m->x;
+        z += m->y;
+    }
+    Web3D_PropCommand(op, sBwMachine.kind, x, z, anim);
+}
+
+static void BwMachineStart(u32 kind, u32 count)
+{
+    sBwMachine.kind = kind;
+    sBwMachine.count = count > PARTY_SIZE ? PARTY_SIZE : count;
+    sBwMachine.placed = sBwMachine.step = 0;
+    sBwMachine.t = 0;
+}
+
+static bool32 BwMachineStep(void)      // TRUE while it runs; ours ticks twice per Black tick
+{
+    u32 period = sBwMachine.kind == BW_MACHINE_HEAL ? 15 : 20, t = sBwMachine.t++;
+    switch (sBwMachine.step)
+    {
+    case 0:     // the balls, one by one
+        if (t % (2 * period) == 0 && sBwMachine.placed < sBwMachine.count)
+        {
+            BwMachineProp(6, sBwMachine.placed++);
+            PlayBwSE(0x568, SE_BALL);
+        }
+        if (sBwMachine.placed >= sBwMachine.count)
+            sBwMachine.step = 1, sBwMachine.t = 0;
+        return TRUE;
+    case 1:
+        if (t <= 2 * 10)
+            return TRUE;
+        BwMachineProp(8, 0);
+        if (sBwMachine.kind == BW_MACHINE_HEAL && !PlayBwFanfare(MUS_BW_ME_ASA))
+            PlayFanfare(MUS_HEAL);
+        sBwMachine.step = 2, sBwMachine.t = 0;
+        return TRUE;
+    case 2:     // until they've played (the page counts the balls and the machine)
+        if (t < 4 || Web3D_PropBusy() || (sBwMachine.kind == BW_MACHINE_HEAL && !IsFanfareTaskInactive()))
+            return TRUE;
+        if (sBwMachine.kind == BW_MACHINE_HEAL)
+            BwMachineProp(7, 0);
+        sBwMachine.step = 3;
+        return FALSE;
+    }
+    return FALSE;
+}
 
 struct BwTrainerMsg { u16 tid, type; const u8 *text; };
 struct BwTrainerEyeInfo { u8 btype, heal; u16 prize; };
@@ -612,6 +679,10 @@ static const u8 sBwWeatherIds[] =
 #endif
 
 #ifdef BW_CMDS_WAITS
+    case BW_WAIT_MACHINE:
+        if (BwMachineStep())
+            return TRUE;
+        break;
     case BW_WAIT_TRAINER_EYE:   // 0x0215897c on 0x021ae430's task: until both walks are done
     {
         bool32 busy = BwEyeStep(&sBwEye[0], 0);

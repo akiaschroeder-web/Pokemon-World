@@ -4824,7 +4824,13 @@ again:
             break;
         }
         case 0x126: Read16(); Read16(); Read16(); Read16(); break;                       // ChangeMdlID (not yet)
-        case 0x125: break;                                                               // PlayHOFMachineSeq
+        case 0x125: // PlayHOFMachineSeq (Black 0x021b2ab0): the Hall of Fame machine's balls (BwMachineStep)
+            if (!sVm.immediate)
+            {
+                BwMachineStart(BW_MACHINE_HOF, gPlayerPartyCount);
+                sVm.wait = BW_WAIT_MACHINE;
+            }
+            break;
 
         case 0xCC: BwVarSet(Read16(), Top()->text); break;      // RTGetTextFile: the running script's text file
         case 0x1EC: // ObjInit.SetNPCGPos(index, dir, x, y, z) (Black 0x0215b2c4 -> 0x02162748): entry `index` of
@@ -5030,12 +5036,20 @@ again:
         }
 
         // --- the Pokémon Center: BW's healing jingle (SEQ_ME_ASA, our heal fanfare), and wait for it
-        case 0x12F:
-            Read16();
-            if (!PlayBwFanfare(MUS_BW_ME_ASA))
-                PlayFanfare(MUS_HEAL);
-            sVm.wait = BW_WAIT_FANFARE;
+        case 0x12F: // PokecenPlayHealingSequence(count) (Black 0x021b2adc): the machine's balls (BwMachineStep)
+        {
+            u16 count = BwFlex(Read16());
+            if (sVm.immediate)
+            {
+                if (!PlayBwFanfare(MUS_BW_ME_ASA))
+                    PlayFanfare(MUS_HEAL);
+                sVm.wait = BW_WAIT_FANFARE;
+                break;
+            }
+            BwMachineStart(BW_MACHINE_HEAL, count);
+            sVm.wait = BW_WAIT_MACHINE;
             break;
+        }
 
         // --- audit batches 4-6 (ops 0x1AD-0x260), checked against Black's handlers (2026-11-27)
 
