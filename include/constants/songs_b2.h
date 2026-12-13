@@ -103,8 +103,31 @@
 #define MUS_B2_VS_NORAPOKE               (B2_SONGS_START + 94)
 #define MUS_B2_VS_TRAINER                (B2_SONGS_START + 95)
 #define MUS_B2_VS_GYMLEADER              (B2_SONGS_START + 96)
-#define MUS_B2_ERECTRIC_GYM_01           (B2_SONGS_START + 97)
-#define B2_SONGS_END (B2_SONGS_START + 97)
+#define MUS_B2_SE_GYM_M01                (B2_SONGS_START + 97)
+#define MUS_B2_SE_GYM_M02                (B2_SONGS_START + 98)
+#define MUS_B2_SE_GYM_E01                (B2_SONGS_START + 99)
+#define MUS_B2_SE_GYM_E03                (B2_SONGS_START + 100)
+#define MUS_B2_SE_GYM_E04                (B2_SONGS_START + 101)
+#define MUS_B2_SE_GYM_H01                (B2_SONGS_START + 102)
+#define MUS_B2_SE_GYM_H02                (B2_SONGS_START + 103)
+#define MUS_B2_SE_GYM_H03                (B2_SONGS_START + 104)
+#define MUS_B2_SE_GYM_H05                (B2_SONGS_START + 105)
+#define MUS_B2_SE_GYM_H06                (B2_SONGS_START + 106)
+#define MUS_B2_SE_GYM_H07                (B2_SONGS_START + 107)
+#define MUS_B2_SE_GYM_H08                (B2_SONGS_START + 108)
+#define MUS_B2_SE_SW_GRGYM_01            (B2_SONGS_START + 109)
+#define MUS_B2_SE_SW_GRGYM_02            (B2_SONGS_START + 110)
+#define MUS_B2_SE_SW_DRGGYM_01           (B2_SONGS_START + 111)
+#define MUS_B2_SE_SW_DRGGYM_02           (B2_SONGS_START + 112)
+#define MUS_B2_SE_SW_DRGGYM_03           (B2_SONGS_START + 113)
+#define MUS_B2_SE_SW_DRGGYM_04           (B2_SONGS_START + 114)
+#define MUS_B2_SE_SW_DRGGYM_05           (B2_SONGS_START + 115)
+#define MUS_B2_SE_SW_DRGGYM_07           (B2_SONGS_START + 116)
+#define MUS_B2_SE_SW_MIZUGYM_01          (B2_SONGS_START + 117)
+#define MUS_B2_SE_SW_MIZUGYM_02          (B2_SONGS_START + 118)
+#define MUS_B2_SE_SW_SHIZUI              (B2_SONGS_START + 119)
+#define MUS_B2_ERECTRIC_GYM_01           (B2_SONGS_START + 120)
+#define B2_SONGS_END (B2_SONGS_START + 120)
 
 // For the debug menu's sound test
 #define B2_SOUND_LIST_BGM \
@@ -205,6 +228,29 @@
     X(MUS_B2_VS_NORAPOKE) \
     X(MUS_B2_VS_TRAINER) \
     X(MUS_B2_VS_GYMLEADER) \
+    X(MUS_B2_SE_GYM_M01) \
+    X(MUS_B2_SE_GYM_M02) \
+    X(MUS_B2_SE_GYM_E01) \
+    X(MUS_B2_SE_GYM_E03) \
+    X(MUS_B2_SE_GYM_E04) \
+    X(MUS_B2_SE_GYM_H01) \
+    X(MUS_B2_SE_GYM_H02) \
+    X(MUS_B2_SE_GYM_H03) \
+    X(MUS_B2_SE_GYM_H05) \
+    X(MUS_B2_SE_GYM_H06) \
+    X(MUS_B2_SE_GYM_H07) \
+    X(MUS_B2_SE_GYM_H08) \
+    X(MUS_B2_SE_SW_GRGYM_01) \
+    X(MUS_B2_SE_SW_GRGYM_02) \
+    X(MUS_B2_SE_SW_DRGGYM_01) \
+    X(MUS_B2_SE_SW_DRGGYM_02) \
+    X(MUS_B2_SE_SW_DRGGYM_03) \
+    X(MUS_B2_SE_SW_DRGGYM_04) \
+    X(MUS_B2_SE_SW_DRGGYM_05) \
+    X(MUS_B2_SE_SW_DRGGYM_07) \
+    X(MUS_B2_SE_SW_MIZUGYM_01) \
+    X(MUS_B2_SE_SW_MIZUGYM_02) \
+    X(MUS_B2_SE_SW_SHIZUI) \
     X(MUS_B2_ERECTRIC_GYM_01) \
 
 

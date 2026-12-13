@@ -120,7 +120,7 @@ static void BwGimSE(u16 id, u16 fallback)
         m4aMPlayStop(&gMPlayInfo_SE2);
         return;
     }
-    song = id ? BwSong(id) : 0;
+    song = id ? BwEngineSong(id) : 0;
     if (!song)
         song = fallback;
     if (song)
@@ -655,7 +655,8 @@ static bool32 B2GimmickOp(u16 op)
             B2MarlonSplash(22);
         return TRUE;
     case 0x2A4: // () 0x02157bb4 -> ov99 0x021eec98: Opelucid Gym's dragon made (ours: with the zone) - its
-    case 0x2A8: // fog (0x2A9 on, 0x2A8 off: ov99 0x021efb8c / 0x021efb70; ours draws none)
+    case 0x2A8: // Opelucid Gym's ambient effect off / on (ov99 0x021efb70 / 0x021efb8c: a9 0x0203a1d0 /
+                // 0x0203a15c(0x15, ...); the scripts stop it for the badge's fanfare). Not done
     case 0x2A9:
         return TRUE;
     case 0x2A6: // () 0x021ab104 -> ov99 0x021ef168: the dragon's arrows for its place (vars 0x4000-0x4003)
@@ -694,7 +695,8 @@ static bool32 B2GimmickOp(u16 op)
                 moves[n++] = MOVEMENT_ACTION_WALK_FAST_DOWN;
             moves[n++] = MOVEMENT_ACTION_UNLOCK_FACING_DIRECTION;
             moves[n] = MOVEMENT_ACTION_STEP_END;
-            PlaySE(SE_M_GUST);
+            PlayBwSE(0x81E, SE_M_GUST);  // 0x021efb34: the rush, then the blast and the push (0x818)
+            PlayBwSE(0x818, 0);
             ScriptMovement_StartObjectMovementScript(o->localId, o->mapNum, o->mapGroup, moves);
             sVm.wait = BW_WAIT_MOVEMENT;
         }
@@ -1349,7 +1351,7 @@ static EWRAM_DATA bool8 sBwNimbasaLoopOn = FALSE;
 
 static const struct SongHeader *BwNimbasaLoopHeader(void)
 {
-    u16 song = BwSong(0x68A);
+    u16 song = BwEngineSong(0x68A);
     return song ? gSongTable[song].header : NULL;
 }
 
@@ -2221,12 +2223,15 @@ bool32 BwScript_GimmickPush(u8 dir)
 // open tile it blows the player south until a barrier (wind tile not 0) or a wall (0x021efcf0); with
 // one just south the player only braces (0x021ef294). The chute below Skyla's floor (tile 3) blows the
 // player out of the gym (0x021ef754). The clock and the start are kept (Black 2: a gamedata record).
-// Not done: the layers' fades are drawn as shown / hidden (their timing is the ROM's), the wind's
-// sounds (0x818-0x81F), the brace's actor animation (0x4B; ours faces the fans and struggles).
+// The sounds (0x021ef358, 0x021ef798, 0x021efaf0): the gust's rush (0x81E) as the player braces, its
+// blast (0x81C), and if it blows the player away the camera shakes (0x021c19f4) with 0x818, ending in
+// 0x81F / 0x81A; the chute's gates each 0x81D. Not done: the layers' fades are drawn as shown / hidden
+// (their timing is the ROM's), the brace's actor animation (0x4B; ours faces the fans and struggles),
+// the wind's loop (0x819, stopped at 0x021f01c0; where it starts wasn't found), the shake's exact values.
 #define B2_SKYLA_ZONE 108
 static EWRAM_DATA struct
 {
-    u8 started, level, event, state, fade[2], fadeOut, stop;
+    u8 started, level, event, state, fade[2], fadeOut, stop, blow;
     s8 alpha[2];
     u16 count;
     s32 wind, windTo, fan, fanTo;
@@ -2428,19 +2433,34 @@ static bool8 B2SkylaNative(void)
             blow = B2SkylaBlowTiles(x, z, &bump);
         sB2Skyla.bumpX = bump ? x : -1;
         sB2Skyla.bumpZ = z + blow + 1;
-        sMoves[n++] = MOVEMENT_ACTION_FACE_UP;
+        sB2Skyla.blow = blow;
+        sMoves[n++] = MOVEMENT_ACTION_FACE_UP;  // the brace (0x021ef394: SE 0x81E with it)
         for (i = 0; i < 4; i++)
             sMoves[n++] = MOVEMENT_ACTION_WALK_IN_PLACE_FAST_UP;
-        if (blow)
+        sMoves[n] = MOVEMENT_ACTION_STEP_END;
+        BW_GIM_LOG("[gim] mistralton: %s at %d,%d, blown %d", sB2Skyla.event == 2 ? "chute" : "gust", x, z, blow);
+        PlayBwSE(0x81E, SE_M_GUST);
+        ScriptMovement_StartObjectMovementScript(LOCALID_PLAYER, pl->mapNum, pl->mapGroup, sMoves);
+        sB2Skyla.state = 3;
+        return FALSE;
+    }
+    case 3:                             // the blast (0x81C); blown away: the camera shakes, SE 0x818
+    {
+        u32 n = 0, i;
+        if (!ScriptMovement_IsObjectMovementFinished(LOCALID_PLAYER, pl->mapNum, pl->mapGroup))
+            return FALSE;
+        PlayBwSE(0x81C, 0);
+        if (sB2Skyla.blow)
         {
+            static const u16 sShake[8] = {2, 1, 2, 6, 0, 0, 0, 0};   // unverified: Black 2's 0x021c19f4 values
+            Web3D_CameraShake(sShake);
+            PlayBwSE(0x818, 0);
             sMoves[n++] = MOVEMENT_ACTION_LOCK_FACING_DIRECTION;
-            for (i = 0; i < blow && n < 60; i++)
+            for (i = 0; i < sB2Skyla.blow && n < 60; i++)
                 sMoves[n++] = MOVEMENT_ACTION_WALK_FAST_DOWN;
             sMoves[n++] = MOVEMENT_ACTION_UNLOCK_FACING_DIRECTION;
         }
         sMoves[n] = MOVEMENT_ACTION_STEP_END;
-        BW_GIM_LOG("[gim] mistralton: %s at %d,%d, blown %d", sB2Skyla.event == 2 ? "chute" : "gust", x, z, blow);
-        PlaySE(SE_M_GUST);
         ScriptMovement_StartObjectMovementScript(LOCALID_PLAYER, pl->mapNum, pl->mapGroup, sMoves);
         sB2Skyla.state = 1;
         return FALSE;
@@ -2455,7 +2475,7 @@ static bool8 B2SkylaNative(void)
             const struct WarpEvent *w = &gMapHeader.events->warps[0];
             BwG3dPlay(18, 0, FALSE, 0);
             BwG3dPlay(19, 0, FALSE, 0);
-            PlaySE(SE_M_GUST2);
+            PlayBwSE(0x81D, SE_M_GUST2);   // 0x021ef9b0 / 0x021ef9ee: each gate as it opens
             SetWarpDestination(w->mapGroup, w->mapNum, w->warpId, -1, -1);
             DoWarp();
             ResetInitialPlayerAvatarState();
@@ -2463,6 +2483,8 @@ static bool8 B2SkylaNative(void)
             sB2Skyla.state = 2;
             return FALSE;
         }
+        if (sB2Skyla.blow)              // 0x021ef51a: where it drops the player (0x81F against something)
+            PlayBwSE(sB2Skyla.bumpX >= 0 ? 0x81F : 0x81A, 0);
         if (sB2Skyla.bumpX >= 0)        // 0x021efd4c: blown into a trainer, it turns to the player
         {
             s16 ox, oy;
@@ -2489,7 +2511,7 @@ bool32 BwScript_GimmickEvent(void)
 {
     static u8 sBuf[6];
     u32 fn = (u32)(uintptr_t)Script_B2Skyla;
-    if (sBwG3dKey != B2_GIM(SKYLA) || !sB2Skyla.event || sB2Skyla.state == 1
+    if (sBwG3dKey != B2_GIM(SKYLA) || !sB2Skyla.event || sB2Skyla.state == 1 || sB2Skyla.state == 3
      || gPlayerAvatar.tileTransitionState == T_TILE_TRANSITION)
         return FALSE;
     sB2Skyla.state = 0;
@@ -2774,8 +2796,10 @@ static void B2ClayLiftRide(u16 n)   // 0x18E
 // and the dragon has roared (0x2A7: var 0x40CF + level to 2).
 // Ours: the player and the riders go tile by tile with their sprites offset between; the stops' ground
 // (the map's for levels 0-1, Black 2's added regions for 2-3, 0x021eeee4) is walkable only at the stop
-// the head is at (Black 2's collision has heights). Not done: the camera's shakes and turns
-// (0x021ef758, 0x021ef81c), the fog (0x2A8 / 0x2A9), SEs 0x888-0x88A's timing.
+// the head is at (Black 2's collision has heights). The ride's sounds and the camera's jolt follow
+// Black 2's timing (B2DraydenRideSounds). Not done: the camera held still on the climb from the middle
+// (0x021ef758 sets the camera's mode 0x2A for a while), and what 0x2A8 / 0x2A9 stop and restart (a9
+// 0x0203a15c(0x15, ...): started with the Gym, stopped for the badge's fanfare - an ambient effect).
 #define B2_DR_VAR 0x41F0        // level | place << 8 | 0x8000 once set; 0x41F1 + n: object n's frame
 static EWRAM_DATA struct
 {
@@ -3023,6 +3047,35 @@ static void B2DraydenPlayerAt(const s32 *pos)
     gSprites[pl->spriteId].y2 = ((pos[2] & 0xFFFF) - 0x8000) >> 12;
 }
 
+// the ride's sounds and jolt, counted back from the dragon's run's end (L ticks: its frames)
+static void B2DraydenRideSounds(const u8 *st)
+{
+    const s16 *r = sB2DraydenRun[st[0]];
+    s32 len = r[2] >= r[1] ? r[2] - r[1] : r[1] - r[2], t = sB2Dr.tick;
+    bool32 upMiddle = sB2Dr.way == 0 && sB2Dr.pl == 2;
+    if (upMiddle)                      // 0x021ef758: up from the middle, the long climb
+    {
+        if (t == len - 90)
+            BwGimSE(BW_GIM_SE_STOP, 0), PlayBwSE(0x888, 0);
+        if (t == len - 70)
+            PlayBwSE(0x889, 0);
+    }
+    if (!st[8])                        // 0x021ef860: a ride without the jolt: it sets down
+    {
+        if (t == len - 5)
+            BwGimSE(BW_GIM_SE_STOP, 0), PlayBwSE(0x888, 0);
+        return;
+    }
+    if (t == len - 12)                 // with it: the thud, then the camera shakes (0x021ef81c)
+        BwGimSE(BW_GIM_SE_STOP, 0), PlayBwSE(0x88A, 0);
+    if (t == len - 15 && !upMiddle)
+    {
+        // Black 2's field camera shake (0x021c19f4: 1, 2, 4 swings, 3 ticks each); ours: EVCameraShake's
+        static const u16 sJolt[8] = {1, 2, 3, 4, 0, 0, 0, 0};
+        Web3D_CameraShake(sJolt);
+    }
+}
+
 // a field tick of the ride (0x021ef258) or the roar (0x021efa7c); TRUE while it runs
 static bool32 B2DraydenStep(void)
 {
@@ -3074,6 +3127,7 @@ static bool32 B2DraydenStep(void)
             PlayBwSE(0x886, 0);
         if (sB2Dr.tick == 10)
             PlayBwSE(0x887, 0);
+        B2DraydenRideSounds(st);
         for (c = 0; c < 3; c++)
         {
             u32 run = c == 0 ? st[0] : c == 1 ? st[2] : st[4], obj = c == 0 ? 0 : st[1];
@@ -3213,7 +3267,8 @@ static bool32 B2DraydenSpriteY(const struct Sprite *sprite, s32 *y)
 // off, 0x021eed00 -> 0x021f0194). The pads' places are the Gym's work (Black 2's gimmick work 0x26; ours
 // BwGimmickWork(), both kept until you leave); once you've ridden back from Marlon's pad (entry 3) the Gym
 // starts with the second set (save 0x26 -> ours B2 var 0x41EF, which Black 2 never uses).
-// Not done: the pad's sway as you cross it (0x021efcb4) and its bob as it floats (0x021ef8ac's arc).
+// Each step on, across or off a pad sways it (its clip 1, 0x021efcb4) with SE 0x87D; floating, it sinks
+// as it sets off and bobs on (0x021ef8ac: half a tile down over 9 ticks, then 3/16 of a tile every 12).
 #define B2_MARLON_RODE_BACK 0x41EF
 static EWRAM_DATA struct
 {
@@ -3221,6 +3276,9 @@ static EWRAM_DATA struct
     u8 left, otherLeft, sub;
     s8 dx, dz;
     s32 from[3], ofrom[3];
+    u16 t;                  // ticks afloat (the bob)
+    u8 swaying;             // the pad + 1 playing its sway
+    s16 lastX, lastZ;       // the player's tile, for the steps on the pad
 } sB2Mar = {0};
 
 static u32 *B2MarlonWork(void)       // [0-10] the pads' middles (x | z << 8 | set), [11] the pad you're on + 1
@@ -3311,21 +3369,55 @@ static void B2MarlonInit(void)       // 0x021eef6c
         B2MarlonGround(B2MarlonWork()[11] - 1, TRUE);
 }
 
-static void B2MarlonTick(void)       // 0x021eed00: off the pad, its ground goes
+static void B2MarlonSway(u32 pad)    // 0x021efcb4: the pad's clip 1 from its start, and its creak
+{
+    if (sB2Mar.swaying && sB2Mar.swaying - 1 != pad)
+        BwG3dValid(sB2Mar.swaying - 1, 1, FALSE);
+    if (BwG3dHas(pad, 1))
+    {
+        BwG3dValid(pad, 1, TRUE);
+        BwG3dPlay(pad, 1, FALSE, 0);
+        BwG3dLoop(pad, 1, FALSE);
+        sB2Mar.swaying = pad + 1;
+    }
+    PlayBwSE(0x87D, 0);
+}
+
+static void B2MarlonTick(void)       // 0x021eed00: a step on the pad sways it; off it, its ground goes
 {
     u32 *w;
     s32 x, z;
-    if (BwScript_CurrentZone() != 473 || sB2Mar.state)
+    if (BwScript_CurrentZone() != 473)
+        return;
+    if (sB2Mar.swaying && BwG3dEnded(sB2Mar.swaying - 1, 1))   // 0x021efd7c / 0x021efda0
+    {
+        BwG3dValid(sB2Mar.swaying - 1, 1, FALSE);
+        sB2Mar.swaying = 0;
+    }
+    if (sB2Mar.state)
         return;
     w = B2MarlonWork();
-    if (!w[11])
-        return;
     B2MarlonPlayerTile(&x, &z);
+    if (!w[11] || (x == sB2Mar.lastX && z == sB2Mar.lastZ))
+    {
+        sB2Mar.lastX = x, sB2Mar.lastZ = z;
+        return;
+    }
+    sB2Mar.lastX = x, sB2Mar.lastZ = z;
+    B2MarlonSway(w[11] - 1);
     if (!B2MarlonOnPad(w[11] - 1, x, z))
     {
         B2MarlonGround(w[11] - 1, FALSE);
         w[11] = 0;
     }
+}
+
+// the pad's bob afloat (0x021ef8ac), in 1/65536 tiles (down is minus)
+static s32 B2MarlonBob(u32 t)
+{
+    if (t < 9)                       // the first half wave, 8 units deep
+        return -(0x8000 * gSineTable[(t * 128 / 9) & 0xFF]) / 256;
+    return -(0x3000 * gSineTable[((t - 9) * 256 / 12) & 0xFF]) / 256;
 }
 
 static void B2MarlonSplash(u32 obj)  // 0x021eee48 / 0x021eeee0
@@ -3362,6 +3454,7 @@ static bool8 B2MarlonRideNative(void)   // 0x021ef300
             break;                   // (a turn first)
         if (ObjectEventSetHeldMovement(pl, GetWalkNormalMovementAction(OurDir(sB2Mar.way))))
             break;
+        B2MarlonSway(sB2Mar.pad);
         sB2Mar.sub = 0;
         sB2Mar.state = 2;
         break;
@@ -3374,6 +3467,7 @@ static bool8 B2MarlonRideNative(void)   // 0x021ef300
         B2MarlonGround(sB2Mar.pad, FALSE);
         B2MarlonPadPos(sB2Mar.pad, sB2Mar.from);
         sB2Mar.sub = 0;
+        sB2Mar.t = 0;
         pl->disableAnim = TRUE;
         sB2Mar.state = 3;
         // fall through
@@ -3393,6 +3487,7 @@ static bool8 B2MarlonRideNative(void)   // 0x021ef300
                     MoveObjectEventToMapCoords(pl, x - ox + MAP_OFFSET, z - oy + MAP_OFFSET);
                 pl->disableAnim = FALSE;
                 pl->enableAnim = TRUE;
+                gSprites[pl->spriteId].y2 = 0;
                 sB2Mar.state = 4;
                 break;
             }
@@ -3405,6 +3500,11 @@ static bool8 B2MarlonRideNative(void)   // 0x021ef300
         pos[0] += sB2Mar.dx * 0x2000;
         pos[2] += sB2Mar.dz * 0x2000;
         memcpy(sB2Mar.from, pos, sizeof(pos));
+        {
+            s32 bob = B2MarlonBob(sB2Mar.t++);
+            pos[1] += bob;
+            gSprites[pl->spriteId].y2 = -bob * 16 / 0x10000;   // you ride it
+        }
         BwG3dSetPos(sB2Mar.pad, pos);
         break;
     case 4:                          // there: the pad's new place; a pad bumped floats on (0x021efa04)
@@ -3415,9 +3515,9 @@ static bool8 B2MarlonRideNative(void)   // 0x021ef300
         BwG3dSetPos(sB2Mar.pad, sB2Mar.from);
         B2MarlonGround(sB2Mar.pad, TRUE);
         BW_GIM_LOG("[gim] humilau: pad %d now at %d,%d", sB2Mar.pad, cx, cz);
+        PlayBwSE(0x55A, 0);          // 0x021ef518: it comes to rest (or bumps the next)
         if (sB2Mar.other != 0xFF && sB2Mar.otherLeft)
         {
-            PlayBwSE(0x55A, 0);
             B2MarlonPadPos(sB2Mar.other, sB2Mar.ofrom);
             sB2Mar.sub = 0;
             sB2Mar.state = 5;

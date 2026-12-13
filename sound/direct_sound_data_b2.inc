@@ -5038,6 +5038,86 @@ DirectSoundWaveData_b2_1116_4_67::
 	.incbin "sound/direct_sound_samples/b2/b2_1116_4_67.bin"
 
 	.align 2
+DirectSoundWaveData_b2_1985_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_1985_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1985_1_48::
+	.incbin "sound/direct_sound_samples/b2/b2_1985_1_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1986_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_1986_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2059_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_2059_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1911_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_1911_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1991_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_1991_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1992_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_1992_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1994_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_1994_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1995_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_1995_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1996_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_1996_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1997_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_1997_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2058_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_2058_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1706_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_1706_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2075_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_2075_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2076_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_2076_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_1612_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_1612_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2065_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_2065_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2066_0_48::
+	.incbin "sound/direct_sound_samples/b2/b2_2066_0_48.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2143_0_60::
+	.incbin "sound/direct_sound_samples/b2/b2_2143_0_60.bin"
+
+	.align 2
+DirectSoundWaveData_b2_2143_1_60::
+	.incbin "sound/direct_sound_samples/b2/b2_2143_1_60.bin"
+
+	.align 2
 DirectSoundWaveData_b2_1209_4_26::
 	.incbin "sound/direct_sound_samples/b2/b2_1209_4_26.bin"
 

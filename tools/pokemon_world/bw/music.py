@@ -94,6 +94,16 @@ FIELD_SES = [
     0x7CB,                               # ov64 0x021f38b8 (needs our SSEQ reader: read_events)
     0x68A, 0x68B, 0x68C, 0x6D2, 0x6DB,   # Nimbasa Gym's coaster (ov39: carts, switches, ride)
 ]
+# Black 2's own: the sounds its Gyms' code plays (overlays 91-101, SEPlay 0x02006254; src/bw_cmds_b.inc)
+B2_FIELD_SES = [
+    0x812, 0x813,                        # ov91 Castelia Gym: the vacuum, the pod's flight (0x021ef1fa)
+    0x80E, 0x80F, 0x810, 0x811,          # ov92 Nimbasa Gym: the runway, the lights, the crowd
+    0x818, 0x819, 0x81A, 0x81C, 0x81D, 0x81E, 0x81F,   # ov94 Mistralton Gym: the fans and the wind
+    0x875, 0x876, 0x6CA, 0x6CB,          # ov96 / ov97 Driftveil Gym: the elevator, the lifts
+    0x6D0, 0x6F0,                        # ov98
+    0x886, 0x887, 0x888, 0x889, 0x88A, 0x88C,   # ov99 Opelucid Gym: the dragon (moves, roar, shakes)
+    0x87C, 0x87D, 0x8D7,                 # ov101 Humilau Gym: the pads, Marlon's splash
+]
 DUMMY_VOICE ='\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0\n'
 NO_DRUM = '\tvoice_keysplit_all voicegroup_dummy @ no drum on this key\n'
 
@@ -607,6 +617,12 @@ def _fingerprint(sdat, name):
             for w in sdat.waveArchives[wa][1].waves:
                 h.update(raw(w.save()))
     return h.hexdigest()
+
+
+def black_names(black_rom_path):
+    """Pokémon Black's sequence names by id (Black 2 numbers the sounds after 0x6FD differently)."""
+    import ndspy.rom
+    return [n for n, _ in ndspy.soundArchive.SDAT(ndspy.rom.NintendoDSRom.fromFile(black_rom_path).getFileByName('wb_sound_data.sdat')).sequences]
 
 
 def same_as_black(rom, names_, black_rom_path):

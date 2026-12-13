@@ -97,4 +97,27 @@
 	song mus_b2_vs_norapoke, MUSIC_PLAYER_BGM, 0
 	song mus_b2_vs_trainer, MUSIC_PLAYER_BGM, 0
 	song mus_b2_vs_gymleader, MUSIC_PLAYER_BGM, 0
+	song mus_b2_se_gym_m01, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_m02, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_e01, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_e03, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_e04, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_h01, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_h02, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_h03, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_h05, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_h06, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_h07, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_gym_h08, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_grgym_01, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_grgym_02, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_drggym_01, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_drggym_02, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_drggym_03, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_drggym_04, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_drggym_05, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_drggym_07, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_mizugym_01, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_mizugym_02, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_shizui, MUSIC_PLAYER_SE2, 0
 	song mus_b2_erectric_gym_01, MUSIC_PLAYER_BGM, 0

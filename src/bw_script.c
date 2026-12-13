@@ -48,6 +48,7 @@
 #include "m4a.h"
 #include "menu.h"
 #include "overworld.h"
+#include "trig.h"
 #include "palette.h"
 #include "constants/party_menu.h"
 #include "constants/script_menu.h"
@@ -688,6 +689,7 @@ static u32 AddDelay(u8 *moves, u32 n, u32 frames)
 static u8 OurDir(u16 bwDir);
 static struct ObjectEvent *ActorObject(u16 actor);
 static void PlayBwSE(u16 id, u16 fallback);
+static u16 BwEngineSong(u16 id);
 
 #include "data/bw_obj_poses.h"   // BW_TAB(PoseObjs): objects whose anim tables carry the poses (bw/sprites.py)
 #include "data/b2_obj_poses.h"   // Black 2's
@@ -2984,12 +2986,34 @@ static void StartCaptureDemo(void)
 // (global script 10090, which Black's field starts for the PC tile: table 0x021d3ce0 pairs the tile test
 // 0x021ab1a0, attribute 0xD6, with script 0x276A), its box app, the bag, and the link commands.
 
-// Black's sound effect `id`. bw/music.py converts what the scripts play with SEPlay and what Black's own
-// code plays in what we converted (music.py FIELD_SES); one it couldn't convert falls back on ours
-// (`fallback`, 0: silent)
+// A sound our code plays (not a script's): Black's numbers (music.py FIELD_SES) or, from 0x800, Black 2's
+// own (B2_FIELD_SES). Black 2 numbers Black's sounds past 0x6FD differently: in later Unova they're found
+// by name (sB2BlackSes); up to 0x6FD both games' numbers are the same sounds
+static u16 BwEngineSong(u16 id)
+{
+    u32 i;
+    u16 song;
+    if (!BW_B2)
+        return BwSong(id);
+    for (i = 0; i < ARRAY_COUNT(sB2BlackSes); i++)
+        if (sB2BlackSes[i][0] == id)
+            return sB2BlackSes[i][1];
+    if (id >= 0x700 && id < 0x800)
+        return 0;
+    song = BwSong(id);
+    if (!song && id < 0x700)
+        for (i = 0; i < ARRAY_COUNT(sBwSongs); i++)
+            if (sBwSongs[i][0] == id)
+                return sBwSongs[i][1];
+    return song;
+}
+
+// Black's sound effect `id` (our code's: BwEngineSong). bw/music.py converts what the scripts play with
+// SEPlay and what Black's own code plays in what we converted (music.py FIELD_SES); one it couldn't
+// convert falls back on ours (`fallback`, 0: silent)
 static void PlayBwSE(u16 id, u16 fallback)
 {
-    u16 song = BwSong(id);
+    u16 song = BwEngineSong(id);
     if (!song)
         song = fallback;
     if (song)
@@ -5883,7 +5907,7 @@ s32 BwScript_BwWarpOfEvent(s32 warpEvent)
 
 u16 BwScript_Song(u16 bwSound)
 {
-    return BwSong(bwSound);
+    return BwEngineSong(bwSound);
 }
 
 u16 BwScript_VarGet(u16 id)

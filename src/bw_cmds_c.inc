@@ -112,8 +112,8 @@ void BwScript_SetRoamerStatus(u8 idx, u8 status)
             default:
                 sBwLiftPhase = 0;
                 f->pc += 2;
-                if (BwSong(0x7A1))
-                    m4aSongNumStop(BwSong(0x7A1));
+                if (BwEngineSong(0x7A1))
+                    m4aSongNumStop(BwEngineSong(0x7A1));
                 PlayBwSE(0x6EF, 0);
                 break;
             }

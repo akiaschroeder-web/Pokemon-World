@@ -9181,6 +9181,127 @@ voice_group b2_vs_gymleader_d14
 	voice_keysplit_all voicegroup_dummy @ no drum on this key
 	voice_keysplit_all voicegroup_dummy @ no drum on this key
 
+@ SEQ_SE_GYM_M01 (bank 1985)
+voice_group b2_se_gym_m01
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1985_0_60, 255, 0, 255, 28
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1985_1_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_M02 (bank 1986)
+voice_group b2_se_gym_m02
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1986_0_60, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_E01 (bank 1573)
+voice_group b2_se_gym_e01
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1573_1_60, 255, 0, 255, 235
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1573_0_48, 255, 0, 255, 177
+
+
+@ SEQ_SE_GYM_E03 (bank 2059)
+voice_group b2_se_gym_e03
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2059_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_E04 (bank 1573)
+voice_group b2_se_gym_e04
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1573_1_60, 255, 0, 255, 235
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1573_0_48, 255, 0, 255, 177
+
+
+@ SEQ_SE_GYM_H01 (bank 1911)
+voice_group b2_se_gym_h01
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1911_0_60, 255, 0, 255, 177
+
+
+@ SEQ_SE_GYM_H02 (bank 1991)
+voice_group b2_se_gym_h02
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1991_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_H03 (bank 1992)
+voice_group b2_se_gym_h03
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1992_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_H05 (bank 1994)
+voice_group b2_se_gym_h05
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1994_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_H06 (bank 1995)
+voice_group b2_se_gym_h06
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1995_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_H07 (bank 1996)
+voice_group b2_se_gym_h07
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1996_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_GYM_H08 (bank 1997)
+voice_group b2_se_gym_h08
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1997_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_SW_GRGYM_01 (bank 2058)
+voice_group b2_se_sw_grgym_01
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2058_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_SW_GRGYM_02 (bank 2059)
+voice_group b2_se_sw_grgym_02
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2059_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_SW_DRGGYM_01 (bank 1706)
+voice_group b2_se_sw_drggym_01
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1706_0_60, 255, 0, 255, 194
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1706_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_SW_DRGGYM_02 (bank 1707)
+voice_group b2_se_sw_drggym_02
+	voice_directsound 60, 0, DirectSoundWaveData_b2_noise, 255, 235, 255, 177
+
+
+@ SEQ_SE_SW_DRGGYM_03 (bank 1706)
+voice_group b2_se_sw_drggym_03
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1706_0_60, 255, 0, 255, 194
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1706_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_SW_DRGGYM_04 (bank 2075)
+voice_group b2_se_sw_drggym_04
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2075_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_DRGGYM_05 (bank 2076)
+voice_group b2_se_sw_drggym_05
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2076_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_DRGGYM_07 (bank 1612)
+voice_group b2_se_sw_drggym_07
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1612_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_SW_MIZUGYM_01 (bank 2065)
+voice_group b2_se_sw_mizugym_01
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2065_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_SW_MIZUGYM_02 (bank 2066)
+voice_group b2_se_sw_mizugym_02
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2066_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_SW_SHIZUI (bank 2143)
+voice_group b2_se_sw_shizui
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2143_0_60, 255, 0, 255, 223
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2143_1_60, 255, 0, 255, 223
+
+
 @ SEQ_BGM_ERECTRIC_GYM_01 (bank 1209)
 voice_group b2_erectric_gym_01
 	voice_directsound 60, 0, DirectSoundWaveData_b2_1209_4_26, 255, 0, 255, 0

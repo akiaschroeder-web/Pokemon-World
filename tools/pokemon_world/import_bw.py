@@ -947,12 +947,20 @@ def write_music(rom, zones):
     # doesn't move the songs before them
     want = list(dict.fromkeys(want + bw_music.ENGINE_SONGS))
     reuse = None
+    engine = []
     if bw_game.is_b2():
         # Black 2: the songs exactly like Black's play Black's conversion (needs Black's ROM:
         # PW_BLACK_ROM=path/to/Black.nds); FIELD_SES are Black's own sound ids, used as Black's
         black = os.environ.get('PW_BLACK_ROM')
         if not black:
             sys.exit('Black 2 music: set PW_BLACK_ROM to Pokémon Black\'s ROM (its songs are shared)')
+        # and the sounds Black 2's own Gym code plays (bw/music.py B2_FIELD_SES), last
+        want = list(dict.fromkeys(want + [seq_names[i] for i in bw_music.B2_FIELD_SES if i < len(seq_names) and seq_names[i]]))
+        # and Black's engine sounds (FIELD_SES, by Black's numbers) - by name: past 0x6FD Black 2 numbers
+        # them differently (sB2BlackSes)
+        black_names = bw_music.black_names(black)
+        engine = [(i, black_names[i]) for i in bw_music.FIELD_SES if i < len(black_names) and black_names[i] in seq_names]
+        want = list(dict.fromkeys(want + [n for _, n in engine]))
         reuse = bw_music.same_as_black(rom.rom, want, black)
     else:
         want = list(dict.fromkeys(want + [seq_names[i] for i in bw_music.FIELD_SES if i < len(seq_names) and seq_names[i]]))
@@ -963,6 +971,11 @@ def write_music(rom, zones):
                 'static const u16 sBwSongs[][2] =\n{\n')
         f.write(''.join('    {%d, %s},\n' % (i, songs[n]) for i, n in enumerate(seq_names) if n in songs))
         f.write('};\n')
+        if bw_game.is_b2():   # Black's engine sounds as our code numbers them -> Black 2's song of that name
+            f.write('// Black\'s engine sounds (bw/music.py FIELD_SES) by Black\'s number -> Black 2\'s song of that name\n'
+                    'static const u16 sB2BlackSes[][2] =\n{\n')
+            f.write(''.join('    {%d, %s},\n' % (i, songs[n]) for i, n in engine if n in songs))
+            f.write('};\n')
     for z in zones:
         n = seq_names[z.bgm[0]] if z.bgm[0] < len(seq_names) else None
         ZONE_MUSIC[z.id] = songs.get(n) or ('MUS_NONE' if n and 'SILENCE' in n else None)
