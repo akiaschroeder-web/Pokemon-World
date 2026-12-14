@@ -1,4 +1,5 @@
 #include "global.h"
+#include "psycho_armor.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -112,6 +113,9 @@ bool32 CanTerastallize(enum BattlerId battler)
 // Returns a battler's Tera type.
 enum Type GetBattlerTeraType(enum BattlerId battler)
 {
+    // Pokémon World: the Tera Shards in the Psycho Armor's head give Armored Mewtwo its Tera Type
+    if (IsBattlerWearingPsychoArmor(battler) && GetPsychoArmorTeraType() != TYPE_NONE)
+        return GetPsychoArmorTeraType();
     return GetMonData(GetBattlerMon(battler), MON_DATA_TERA_TYPE);
 }
 

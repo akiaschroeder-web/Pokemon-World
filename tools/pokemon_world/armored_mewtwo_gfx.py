@@ -56,12 +56,53 @@ def downsample(sheet, box, scale):
     x0, y0, x1, y1 = box
     x0, y0 = x0 + ox, y0 + oy
     px = sheet.load()
+    # the background: the sheet's white reaching in from the box's edge (the sprite's own white highlights, on its
+    # hands, feet and armour, are enclosed by its outline and stay)
+    bx0, by0, bx1, by1 = box
+    bg = set()
+    todo = [(x, y) for x in range(bx0, bx1) for y in (by0, by1 - 1)] + [(x, y) for y in range(by0, by1) for x in (bx0, bx1 - 1)]
+    todo = [q for q in todo if is_bg(px[q])]
+    bg.update(todo)
+    while todo:
+        x, y = todo.pop()
+        for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + u, y + v)
+            if bx0 <= q[0] < bx1 and by0 <= q[1] < by1 and q not in bg and is_bg(px[q]):
+                bg.add(q)
+                todo.append(q)
+    # enclosed white: a gap in the sprite (between an arm and the body, between the legs) is the sheet's own
+    # neutral white; the highlights are bluish (and the light greys darker)
+    left = {(x, y) for y in range(by0, by1) for x in range(bx0, bx1) if is_bg(px[x, y]) and (x, y) not in bg}
+    while left:
+        part = [left.pop()]
+        todo = list(part)
+        while todo:
+            x, y = todo.pop()
+            for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = (x + u, y + v)
+                if q in left:
+                    left.remove(q)
+                    part.append(q)
+                    todo.append(q)
+        r, g, b = (sum(px[q][k] for q in part) / len(part) for k in range(3))
+        if (r + g + b) / 3 >= 246 and b - r < 2.5:
+            # with the JPEG's light speckle inside it
+            todo = list(part)
+            bg.update(part)
+            while todo:
+                x, y = todo.pop()
+                for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    q = (x + u, y + v)
+                    if bx0 <= q[0] < bx1 and by0 <= q[1] < by1 and q not in bg and min(px[q]) > 200                             and max(px[q]) - min(px[q]) < 10:
+                        bg.add(q)
+                        todo.append(q)
     w, h = (x1 - x0) // scale, (y1 - y0) // scale
     out = [[None] * w for _ in range(h)]
     for y in range(h):
         for x in range(w):
             block = [px[x0 + x * scale + i, y0 + y * scale + j] for i in range(scale) for j in range(scale)]
-            solid = [c for c in block if not is_bg(c)]
+            solid = [px[x0 + x * scale + i, y0 + y * scale + j] for i in range(scale) for j in range(scale)
+                     if (x0 + x * scale + i, y0 + y * scale + j) not in bg]
             if len(solid) * 2 > len(block):
                 out[y][x] = tuple(sorted(c[k] for c in solid)[len(solid) // 2] for k in range(3))
     return out

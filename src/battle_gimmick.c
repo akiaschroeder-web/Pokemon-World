@@ -88,7 +88,8 @@ bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmi
 bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
     // Pokémon World: Armored Mewtwo's Mega Evolution comes from the Psycho Armor, apart from the trainer's own
-    if (gimmick == GIMMICK_MEGA && gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED)
+    if (gimmick == GIMMICK_MEGA && (gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED
+                                 || gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED_SHADOW))
         return gBattleStruct->gimmick.activated[battler][gimmick] && GetActiveGimmick(battler) == GIMMICK_MEGA;
 
     if (IsDoubleBattle() && (IsPartnerMonFromSameTrainer(battler) || (gimmick == GIMMICK_DYNAMAX)))
@@ -105,7 +106,8 @@ bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
 // Sets a gimmick as used by a trainer with checks for Multi Battles.
 void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
 {
-    if (gimmick == GIMMICK_MEGA && gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED)
+    if (gimmick == GIMMICK_MEGA && (gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED
+                                 || gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED_SHADOW))
         return;   // Pokémon World: the Psycho Armor's own Mega Evolution (see HasTrainerUsedGimmick)
 
     gBattleStruct->gimmick.activated[battler][gimmick] = TRUE;

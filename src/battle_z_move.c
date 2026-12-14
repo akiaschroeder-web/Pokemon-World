@@ -1,4 +1,5 @@
 #include "global.h"
+#include "psycho_armor.h"
 #include "shadow_pokemon.h"
 #include "malloc.h"
 #include "battle.h"
@@ -132,6 +133,9 @@ bool32 CanUseZMove(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
+    if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Z-Crystal in the Psycho Armor's left hand
+        holdEffect = GetItemHoldEffect(GetPsychoArmorSlot(PSYCHO_ARMOR_LEFT_HAND));
+
     // Check if Player has Z-Power Ring.
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT
         || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
@@ -163,6 +167,12 @@ enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
     enum Item item = gBattleMons[battler].item;
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
 
+    if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Z-Crystal in the Psycho Armor's left hand
+    {
+        item = GetPsychoArmorSlot(PSYCHO_ARMOR_LEFT_HAND);
+        holdEffect = GetItemHoldEffect(item);
+    }
+
     if (holdEffect == HOLD_EFFECT_Z_CRYSTAL)
     {
         enum Move zMove = GetSignatureZMove(move, gBattleMons[battler].species, item);
@@ -188,6 +198,11 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
     int moveSlotIndex;
 
     item = gBattleMons[battler].item;
+    if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Z-Crystal in the Psycho Armor's left hand
+    {
+        item = GetPsychoArmorSlot(PSYCHO_ARMOR_LEFT_HAND);
+        holdEffect = GetItemHoldEffect(item);
+    }
 
     if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE)
         return FALSE;

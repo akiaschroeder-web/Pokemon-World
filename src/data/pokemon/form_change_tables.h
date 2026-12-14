@@ -345,6 +345,7 @@ static const struct FormChange sMewtwoFormChangeTable[] =
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_MEGA_Y, ITEM_MEWTWONITE_Y},
 #endif
     {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO_ARMORED, ITEM_PSYCHO_ARMOR},
+    {FORM_CHANGE_ITEM_USE,                      SPECIES_MEWTWO_SHADOW, ITEM_SHADOW_HEART},   // Pokémon World
     {FORM_CHANGE_FAINT,                         SPECIES_MEWTWO},
     {FORM_CHANGE_END_BATTLE,                    SPECIES_MEWTWO},
     {FORM_CHANGE_TERMINATOR},
@@ -353,8 +354,32 @@ static const struct FormChange sMewtwoFormChangeTable[] =
 // Pokémon World: Armored Mewtwo (src/data/pokemon/species_info/gen_1_families.h): without the Psycho Armor, Mewtwo
 static const struct FormChange sMewtwoArmoredFormChangeTable[] =
 {
-    // Pokémon World: Mewtwonite X held in the armour (the Shadow story: Giovanni's second meeting)
+    // Pokémon World: Mewtwonite X or Y in the armour's chest (the player's: src/psycho_armor.c; a trainer's: held)
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_MEGA_X, ITEM_MEWTWONITE_X},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_MEGA_Y, ITEM_MEWTWONITE_Y},
+    {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO_ARMORED, ITEM_PSYCHO_ARMOR},   // (stays while it's worn)
+    {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO, ITEM_NONE},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+// Pokémon World: Shadow Mewtwo (the Shadow Heart used on Mewtwo; used again, it's Mewtwo again)
+static const struct FormChange sMewtwoShadowFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_SHADOW_MEGA_X, ITEM_MEWTWONITE_X},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_SHADOW_MEGA_Y, ITEM_MEWTWONITE_Y},
+    {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO_ARMORED, ITEM_PSYCHO_ARMOR},
+    {FORM_CHANGE_ITEM_USE,                      SPECIES_MEWTWO, ITEM_SHADOW_HEART},
+    {FORM_CHANGE_FAINT,                         SPECIES_MEWTWO_SHADOW},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_MEWTWO_SHADOW},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+// Pokémon World: Armored Mewtwo with the Shadow Heart in the armour's stomach
+static const struct FormChange sMewtwoArmoredShadowFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X, ITEM_MEWTWONITE_X},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_Y, ITEM_MEWTWONITE_Y},
+    {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO_ARMORED_SHADOW, ITEM_PSYCHO_ARMOR},
     {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO, ITEM_NONE},
     {FORM_CHANGE_TERMINATOR},
 };

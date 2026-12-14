@@ -2694,10 +2694,20 @@ struct ObjectEvent *GetFollowerObject(void)
 }
 
 // Return graphicsInfo for a Pokémon species & form
+// Pokémon World: how the Pokémon following the player looks (a Shadow Pokémon Mewtwo: the Shadow form)
+static enum Species GetFollowerLookSpecies(enum Species species)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+    if (mon == NULL || GetMonData(mon, MON_DATA_SPECIES) != species)
+        return species;
+    return GetShadowLookSpecies(species, GetMonData(mon, MON_DATA_PERSONALITY));
+}
+
 const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(enum Species species, bool32 shiny, bool32 female)
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = NULL;
 #if OW_POKEMON_OBJECT_EVENTS
+    species = GetFollowerLookSpecies(species);
     switch (species)
     {
     case SPECIES_UNOWN: // Deal with Unown forms later
@@ -2747,6 +2757,7 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
             return paletteNum;
         }
     }
+    species = GetFollowerLookSpecies(species);   // Pokémon World: a Shadow Pokémon Mewtwo following the player
     // Use standalone palette, unless entry is OOB or NULL (fallback to front-sprite-based)
 #if OW_POKEMON_OBJECT_EVENTS == TRUE && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     if ((shiny && gSpeciesInfo[species].overworldPalette)

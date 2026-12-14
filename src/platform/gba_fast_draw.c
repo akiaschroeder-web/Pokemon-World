@@ -1743,6 +1743,11 @@ static void DrawSpritesWinMask(struct scanlineData* scanline, uint16_t vcount)
             width = spriteSizes[oam->size][0];
             height = spriteSizes[oam->size][1];
         }
+        else if (oam->shape == 3) // Pokémon World: the port's 96x96 (ST_OAM_SHAPE_BIG; prohibited on the GBA)
+        {
+            width = 96;
+            height = 96;
+        }
         else
         {
             continue; // prohibited, do not draw
@@ -1907,6 +1912,11 @@ static void inline_hack DrawAffineSprite(int SpriteIndex, struct scanlineData* s
     {
         width = spriteSizes[oam->size][0];
         height = spriteSizes[oam->size][1];
+    }
+    else if (oam->shape == 3) // Pokémon World: the port's 96x96 (ST_OAM_SHAPE_BIG; prohibited on the GBA)
+    {
+        width = 96;
+        height = 96;
     }
     else
     {
@@ -2124,6 +2134,11 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
     {
         width = spriteSizes[oam->size][0];
         height = spriteSizes[oam->size][1];
+    }
+    else if (oam->shape == 3) // Pokémon World: the port's 96x96 (ST_OAM_SHAPE_BIG; prohibited on the GBA)
+    {
+        width = 96;
+        height = 96;
     }
     else
     {

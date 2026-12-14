@@ -121,7 +121,7 @@ const union AnimCmd *const gDummySpriteAnimTable[];
 const union AffineAnimCmd *const gDummySpriteAffineAnimTable[];
 const struct SpriteTemplate gDummySpriteTemplate;
 
-static const u8 sCenterToCornerVecTable[3][4][2] =
+static const u8 sCenterToCornerVecTable[4][4][2] =
 {
     {   // square
         {  -4,  -4 },
@@ -140,6 +140,12 @@ static const u8 sCenterToCornerVecTable[3][4][2] =
         {  -4, -16 },
         {  -8, -16 },
         { -16, -32 },
+    },
+    {   // Pokémon World: the port's 96x96 (ST_OAM_SHAPE_BIG)
+        { -48, -48 },
+        { -48, -48 },
+        { -48, -48 },
+        { -48, -48 },
     },
 };
 
@@ -200,7 +206,7 @@ static const AffineAnimCmdFunc sAffineAnimCmdFuncs[] =
     AffineAnimCmd_frame,
 };
 
-static const struct OamDimensions32 sOamDimensions32[3][4] =
+static const struct OamDimensions32 sOamDimensions32[4][4] =
 {
     [ST_OAM_SQUARE] =
     {
@@ -222,10 +228,17 @@ static const struct OamDimensions32 sOamDimensions32[3][4] =
         [SPRITE_SIZE(8x32)]  = {  8, 32 },
         [SPRITE_SIZE(16x32)] = { 16, 32 },
         [SPRITE_SIZE(32x64)] = { 32, 64 },
+    },
+    [ST_OAM_SHAPE_BIG] = // Pokémon World: the port's 96x96
+    {
+        [ST_OAM_SIZE_0] = { 96, 96 },
+        [ST_OAM_SIZE_1] = { 96, 96 },
+        [ST_OAM_SIZE_2] = { 96, 96 },
+        [ST_OAM_SIZE_3] = { 96, 96 },
     },
 };
 
-const struct OamDimensions gOamDimensions[3][4] =
+const struct OamDimensions gOamDimensions[4][4] =
 {
     [ST_OAM_SQUARE] =
     {
@@ -247,6 +260,13 @@ const struct OamDimensions gOamDimensions[3][4] =
         [SPRITE_SIZE(8x32)]  = {  8, 32 },
         [SPRITE_SIZE(16x32)] = { 16, 32 },
         [SPRITE_SIZE(32x64)] = { 32, 64 },
+    },
+    [ST_OAM_SHAPE_BIG] = // Pokémon World: the port's 96x96
+    {
+        [ST_OAM_SIZE_0] = { 96, 96 },
+        [ST_OAM_SIZE_1] = { 96, 96 },
+        [ST_OAM_SIZE_2] = { 96, 96 },
+        [ST_OAM_SIZE_3] = { 96, 96 },
     },
 };
 
@@ -1881,6 +1901,7 @@ static const u8 sSpanPerImage[4][4] =
         [ST_OAM_SIZE_2] = 3, // SPRITE_SIZE_32x16
         [ST_OAM_SIZE_3] = 5  // SPRITE_SIZE_64x32
     },
+    [ST_OAM_SHAPE_BIG] = { 7, 7, 7, 7 }, // Pokémon World: 96x96 (144 tiles; a sheet of them isn't used)
 };
 
 // For a given sprite shape & size, returns

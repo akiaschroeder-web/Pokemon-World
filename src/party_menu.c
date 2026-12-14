@@ -1,4 +1,5 @@
 #include "global.h"
+#include "psycho_armor.h"
 #include "unova_time_skip.h"
 #include "shadow_pokemon.h"
 #include "malloc.h"
@@ -112,6 +113,7 @@ enum {
     MENU_CATALOG_MOWER,
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
+    MENU_PSYCHO_ARMOR,   // Pokémon World: the Psycho Armor's screen, for the Mewtwo wearing it
     MENU_FIELD_MOVES
 };
 
@@ -457,6 +459,7 @@ static void ShiftMoveSlot(struct BoxPokemon *, u8, u8);
 static void BlitBitmapToPartyWindow_LeftColumn(u8, u8, u8, u8, u8, bool8);
 static void BlitBitmapToPartyWindow_RightColumn(u8, u8, u8, u8, u8, bool8);
 static void CursorCb_Summary(u8);
+static void CursorCb_PsychoArmor(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
@@ -2980,6 +2983,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_MAIL);
         else
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_ITEM);
+        if (GetMonData(&mons[slotId], MON_DATA_HELD_ITEM) == ITEM_PSYCHO_ARMOR
+         && IsArmoredMewtwo(GetMonData(&mons[slotId], MON_DATA_SPECIES)))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_PSYCHO_ARMOR);
     }
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);
 }
@@ -3129,6 +3135,24 @@ static void CursorCb_Summary(u8 taskId)
 {
     PlaySE(SE_SELECT);
     sPartyMenuInternal->exitCallback = CB2_ShowPokemonSummaryScreen;
+    Task_ClosePartyMenu(taskId);
+}
+
+// Pokémon World: the Psycho Armor's screen, back to the party menu after
+static void CB2_ReturnToPartyMenuFromPsychoArmor(void)
+{
+    InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_DO_WHAT_WITH_MON, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);
+}
+
+static void CB2_ShowPsychoArmor(void)
+{
+    OpenPsychoArmorMenu(CB2_ReturnToPartyMenuFromPsychoArmor);
+}
+
+static void CursorCb_PsychoArmor(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    sPartyMenuInternal->exitCallback = CB2_ShowPsychoArmor;
     Task_ClosePartyMenu(taskId);
 }
 

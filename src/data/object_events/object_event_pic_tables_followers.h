@@ -1372,6 +1372,16 @@ static const struct SpriteFrameImage sPicTable_Dragonite[] = {
 static const struct SpriteFrameImage sPicTable_Mewtwo[] = {
     overworld_ascending_frames(gObjectEventPic_Mewtwo, 4, 4),
 };
+// Pokémon World: the Shadow story's Armored Mewtwo, and Shadow Mewtwo (and Armored)
+static const struct SpriteFrameImage sPicTable_MewtwoArmored[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoArmored, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MewtwoShadow[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoShadow, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MewtwoArmoredShadow[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoArmoredShadow, 4, 4),
+};
 #if OW_BATTLE_ONLY_FORMS
 #if P_MEGA_EVOLUTIONS
 static const struct SpriteFrameImage sPicTable_MewtwoMegaX[] = {
@@ -1379,6 +1389,25 @@ static const struct SpriteFrameImage sPicTable_MewtwoMegaX[] = {
 };
 static const struct SpriteFrameImage sPicTable_MewtwoMegaY[] = {
     overworld_ascending_frames(gObjectEventPic_MewtwoMegaY, 4, 4),
+};
+// Pokémon World: the Shadow story's Armored Mega X / Y, and the Shadow Megas
+static const struct SpriteFrameImage sPicTable_MewtwoArmoredMegaX[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoArmoredMegaX, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MewtwoArmoredMegaY[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoArmoredMegaY, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MewtwoShadowMegaX[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoShadowMegaX, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MewtwoArmoredShadowMegaX[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoArmoredShadowMegaX, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MewtwoShadowMegaY[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoShadowMegaY, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MewtwoArmoredShadowMegaY[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoArmoredShadowMegaY, 4, 4),
 };
 #endif // P_MEGA_EVOLUTIONS
 #endif // OW_BATTLE_ONLY_FORMS

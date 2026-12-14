@@ -20969,11 +20969,20 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backAnimId = BACK_ANIM_GROW_STUTTER,
         .palette = gMonPalette_MewtwoArmored,
         .shinyPalette = gMonShinyPalette_MewtwoArmored,
-        .iconSprite = gMonIcon_Mewtwo,
+        .iconSprite = gMonIcon_MewtwoArmored,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 14, SHADOW_SIZE_L)
         FOOTPRINT(Mewtwo)
+        OVERWORLD(
+            sPicTable_MewtwoArmored,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoArmored,
+            gShinyOverworldPalette_MewtwoArmored
+        )
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
@@ -21015,7 +21024,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .pokemonOffset = 0,
         .trainerScale = 309,
         .trainerOffset = 4,
-        .frontPic = gMonFrontPic_MewtwoArmored,
+        .frontPic = gMonFrontPic_MewtwoArmoredMegaX,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
@@ -21025,17 +21034,28 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .frontAnimId = ANIM_GROW_VIBRATE,
         .frontAnimDelay = 10,
         .enemyMonElevation = 3,
-        .backPic = gMonBackPic_MewtwoArmored,
+        .backPic = gMonBackPic_MewtwoArmoredMegaX,
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_GROW_STUTTER,
         .palette = gMonPalette_MewtwoArmoredMegaX,
-        .shinyPalette = gMonShinyPalette_MewtwoArmored,
-        .iconSprite = gMonIcon_Mewtwo,
+        .shinyPalette = gMonShinyPalette_MewtwoArmoredMegaX,
+        .iconSprite = gMonIcon_MewtwoArmoredMegaX,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 14, SHADOW_SIZE_L)
         FOOTPRINT(Mewtwo)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_MewtwoArmoredMegaX,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoArmoredMegaX,
+            gShinyOverworldPalette_MewtwoArmoredMegaX
+        )
+    #endif //OW_BATTLE_ONLY_FORMS
         .isRestrictedLegendary = TRUE,
         .isMegaEvolution = TRUE,
         .isFrontierBanned = TRUE,
@@ -21044,6 +21064,535 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sMewtwoTeachableLearnset,
         .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
         .formChangeTable = sMewtwoArmoredFormChangeTable,
+    },
+    // Pokémon World: Armored Mewtwo Mega Evolved through Mewtwonite Y (Mega Y's stats with the armour's +20 Attack,
+    // +30 Defense and +30 Sp. Def)
+    [SPECIES_MEWTWO_ARMORED_MEGA_Y] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 170,
+        .baseDefense   = 100,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 194,
+        .baseSpDefense = 150,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Mewtwo"),
+        .cryId = CRY_MEWTWO,
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 20,
+        .weight = 1220,
+        .description = COMPOUND_STRING(
+            "Mewtwo sealed inside armor built to\n"
+            "restrain its power. Team Rocket made the\n"
+            "armor; it now serves only Giovanni."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoArmoredMegaY,
+        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .frontAnimDelay = 10,
+        .enemyMonElevation = 3,
+        .backPic = gMonBackPic_MewtwoArmoredMegaY,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoArmoredMegaY,
+        .shinyPalette = gMonShinyPalette_MewtwoArmoredMegaY,
+        .iconSprite = gMonIcon_MewtwoArmoredMegaY,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Mewtwo)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_MewtwoArmoredMegaY,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoArmoredMegaY,
+            gShinyOverworldPalette_MewtwoArmoredMegaY
+        )
+    #endif //OW_BATTLE_ONLY_FORMS
+        .isRestrictedLegendary = TRUE,
+        .isMegaEvolution = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoArmoredFormChangeTable,
+    },
+    // Pokémon World: Shadow Mewtwo (the Shadow Heart key item; a Shadow Pokémon Mewtwo looks like these too)
+    [SPECIES_MEWTWO_SHADOW] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 110,
+        .baseDefense   = 90,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 154,
+        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 90 : 154,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+    #if P_UPDATED_EXP_YIELDS >= GEN_8
+        .expYield = 340,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_5
+        .expYield = 306,
+    #else
+        .expYield = 220,
+    #endif
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SHADOW_AURA, ABILITY_SHADOW_AURA, ABILITY_SHADOW_AURA },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Mewtwo"),
+        .cryId = CRY_MEWTWO,
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 20,
+        .weight = 1220,
+        .description = COMPOUND_STRING(
+            "Mewtwo with a Shadow Heart. Its heart is\n"
+            "closed, and a dark aura has made its\n"
+            "psychic power crueler than before."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoShadow,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 20),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_MewtwoShadow,
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 64) : MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 1,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoShadow,
+        .shinyPalette = gMonShinyPalette_MewtwoShadow,
+        .iconSprite = gMonIcon_MewtwoShadow,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(6, 12, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Mewtwo)
+        OVERWORLD(
+            sPicTable_MewtwoShadow,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoShadow,
+            gShinyOverworldPalette_MewtwoShadow
+        )
+        .isRestrictedLegendary = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoShadowFormChangeTable,
+    },
+    [SPECIES_MEWTWO_SHADOW_MEGA_X] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 190,
+        .baseDefense   = 100,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 154,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FIGHTING),
+        .catchRate = 3,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 390 : 351,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SHADOW_AURA, ABILITY_SHADOW_AURA, ABILITY_SHADOW_AURA },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Mewtwo"),
+    #if P_MODIFIED_MEGA_CRIES
+        .cryId = CRY_MEWTWO_MEGA_X,
+    #else
+        .cryId = CRY_MEWTWO,
+    #endif // P_MODIFIED_MEGA_CRIES
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 23,
+        .weight = 1270,
+        .description = COMPOUND_STRING(
+            "Psychic power has augmented its muscles.\n"
+            "It has a grip strength of one ton and can\n"
+            "sprint a hundred meters in two seconds\n"
+            "flat!"),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoShadowMegaX,
+        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 35),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GROW_STUTTER,
+        .frontAnimDelay = 10,
+        .backPic = gMonBackPic_MewtwoShadowMegaX,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 1,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoShadowMegaX,
+        .shinyPalette = gMonShinyPalette_MewtwoShadowMegaX,
+        .iconSprite = gMonIcon_MewtwoShadowMegaX,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 12, SHADOW_SIZE_M)
+        FOOTPRINT(Mewtwo)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_MewtwoShadowMegaX,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoShadowMegaX,
+            gShinyOverworldPalette_MewtwoShadowMegaX
+        )
+    #endif //OW_BATTLE_ONLY_FORMS
+        .isRestrictedLegendary = TRUE,
+        .isMegaEvolution = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoShadowFormChangeTable,
+    },
+    [SPECIES_MEWTWO_SHADOW_MEGA_Y] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 150,
+        .baseDefense   = 70,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 194,
+        .baseSpDefense = 120,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 390 : 351,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SHADOW_AURA, ABILITY_SHADOW_AURA, ABILITY_SHADOW_AURA },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Mewtwo"),
+    #if P_MODIFIED_MEGA_CRIES
+        .cryId = CRY_MEWTWO_MEGA_Y,
+    #else
+        .cryId = CRY_MEWTWO,
+    #endif // P_MODIFIED_MEGA_CRIES
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 15,
+        .weight = 330,
+        .description = COMPOUND_STRING(
+            "Despite its diminished size, its mental\n"
+            "power has grown phenomenally. With a mere\n"
+            "thought, it can smash a skyscraper to\n"
+            "smithereens."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoShadowMegaY,
+        .frontPicSize = MON_COORDS_SIZE(40, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_CIRCULAR_VIBRATE,
+        .frontAnimDelay = 10,
+		.enemyMonElevation = 3,
+        .backPic = gMonBackPic_MewtwoShadowMegaY,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 2,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoShadowMegaY,
+        .shinyPalette = gMonShinyPalette_MewtwoShadowMegaY,
+        .iconSprite = gMonIcon_MewtwoShadowMegaY,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_S)
+        FOOTPRINT(Mewtwo)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_MewtwoShadowMegaY,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoShadowMegaY,
+            gShinyOverworldPalette_MewtwoShadowMegaY
+        )
+    #endif //OW_BATTLE_ONLY_FORMS
+        .isRestrictedLegendary = TRUE,
+        .isMegaEvolution = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoShadowFormChangeTable,
+    },
+    // Pokémon World: Shadow Armored Mewtwo (the Shadow Heart in the Psycho Armor's stomach)
+    [SPECIES_MEWTWO_ARMORED_SHADOW] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 130,
+        .baseDefense   = 120,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 154,
+        .baseSpDefense = 120,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Mewtwo"),
+        .cryId = CRY_MEWTWO,
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 20,
+        .weight = 1220,
+        .description = COMPOUND_STRING(
+            "Mewtwo sealed inside armor built to\n"
+            "restrain its power. Team Rocket made the\n"
+            "armor; it now serves only Giovanni."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoArmoredShadow,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .frontAnimDelay = 10,
+        .enemyMonElevation = 3,
+        .backPic = gMonBackPic_MewtwoArmoredShadow,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoArmoredShadow,
+        .shinyPalette = gMonShinyPalette_MewtwoArmoredShadow,
+        .iconSprite = gMonIcon_MewtwoArmoredShadow,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Mewtwo)
+        OVERWORLD(
+            sPicTable_MewtwoArmoredShadow,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoArmoredShadow,
+            gShinyOverworldPalette_MewtwoArmoredShadow
+        )
+        .isRestrictedLegendary = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoArmoredShadowFormChangeTable,
+    },
+    [SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 210,
+        .baseDefense   = 130,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 154,
+        .baseSpDefense = 130,
+        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FIGHTING),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Mewtwo"),
+        .cryId = CRY_MEWTWO,
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 20,
+        .weight = 1220,
+        .description = COMPOUND_STRING(
+            "Mewtwo sealed inside armor built to\n"
+            "restrain its power. Team Rocket made the\n"
+            "armor; it now serves only Giovanni."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoArmoredShadowMegaX,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .frontAnimDelay = 10,
+        .enemyMonElevation = 3,
+        .backPic = gMonBackPic_MewtwoArmoredShadowMegaX,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoArmoredShadowMegaX,
+        .shinyPalette = gMonShinyPalette_MewtwoArmoredShadowMegaX,
+        .iconSprite = gMonIcon_MewtwoArmoredShadowMegaX,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Mewtwo)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_MewtwoArmoredShadowMegaX,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoArmoredShadowMegaX,
+            gShinyOverworldPalette_MewtwoArmoredShadowMegaX
+        )
+    #endif //OW_BATTLE_ONLY_FORMS
+        .isRestrictedLegendary = TRUE,
+        .isMegaEvolution = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoArmoredShadowFormChangeTable,
+    },
+    [SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_Y] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 170,
+        .baseDefense   = 100,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 194,
+        .baseSpDefense = 150,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Mewtwo"),
+        .cryId = CRY_MEWTWO,
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 20,
+        .weight = 1220,
+        .description = COMPOUND_STRING(
+            "Mewtwo sealed inside armor built to\n"
+            "restrain its power. Team Rocket made the\n"
+            "armor; it now serves only Giovanni."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoArmoredShadowMegaY,
+        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .frontAnimDelay = 10,
+        .enemyMonElevation = 3,
+        .backPic = gMonBackPic_MewtwoArmoredShadowMegaY,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoArmoredShadowMegaY,
+        .shinyPalette = gMonShinyPalette_MewtwoArmoredShadowMegaY,
+        .iconSprite = gMonIcon_MewtwoArmoredShadowMegaY,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Mewtwo)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_MewtwoArmoredShadowMegaY,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoArmoredShadowMegaY,
+            gShinyOverworldPalette_MewtwoArmoredShadowMegaY
+        )
+    #endif //OW_BATTLE_ONLY_FORMS
+        .isRestrictedLegendary = TRUE,
+        .isMegaEvolution = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoArmoredShadowFormChangeTable,
     },
 #endif //P_FAMILY_MEWTWO
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "psycho_armor.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -104,7 +105,10 @@ bool32 CanDynamax(enum BattlerId battler)
         return FALSE;
 
     // Check if battler has another gimmick active.
-    if (GetActiveGimmick(battler) != GIMMICK_NONE)
+    // Pokémon World: the Wishing Star in the Psycho Armor lets Armored Mewtwo Dynamax after its Mega or Z-Move too
+    if (GetActiveGimmick(battler) != GIMMICK_NONE
+     && !(GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_RIGHT_HAND) == ITEM_WISHING_STAR
+          && (GetActiveGimmick(battler) == GIMMICK_MEGA || GetActiveGimmick(battler) == GIMMICK_Z_MOVE)))
         return FALSE;
 
     // Check if battler is holding a Z-Crystal or Mega Stone.

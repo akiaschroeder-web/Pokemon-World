@@ -1,5 +1,6 @@
 #include "global.h"
 #include "shadow_pokemon.h"
+#include "pw_big_mon_pics.h"
 #include "malloc.h"
 #include "data.h"
 #include "decompress.h"
@@ -1150,6 +1151,15 @@ void LoadSpecialPokePicIsEgg(void *dest, enum Species species, u32 personality, 
     if (!isEgg && IsShadowLugiaLook(species, personality))   // Pokémon World
     {
         DecompressDataWithHeaderWram(GetShadowLugiaPic(isFrontPic), dest);
+        return;
+    }
+    if (!isEgg)
+        species = GetShadowLookSpecies(species, personality);   // Pokémon World: a Shadow Pokémon Mewtwo
+    SetBigMonPicAt(dest, FALSE);
+    if (!isEgg && isFrontPic && GetBigMonFrontPic(species) != NULL && IsBigMonPicDestination(dest))
+    {   // Pokémon World: its 96x96 front (src/pw_big_mon_pics.c)
+        DecompressDataWithHeaderWram(GetBigMonFrontPic(species), dest);
+        SetBigMonPicAt(dest, TRUE);
         return;
     }
 

@@ -8697,16 +8697,16 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Psycho Armor"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Armor for Mewtwo.\n"
-            "Mewtwo holding it\n"
-            "becomes Armored."),
+            "Armor for Mewtwo,\n"
+            "with five slots to\n"
+            "fill. Hold to wear."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_PsychoArmor,   // its slots' screen (src/psycho_armor.c)
         .flingPower = 0,
-        .iconPic = gItemIcon_Plate,
-        .iconPalette = gItemIconPalette_IronPlate,
+        .iconPic = gItemIcon_PsychoArmor,
+        .iconPalette = gItemIconPalette_PsychoArmor,
     },
 
     [ITEM_SHADOW_HEART] =
@@ -8720,10 +8720,27 @@ const struct ItemInfo gItemsInfo[] =
             "heartbeat."),
         .pocket = POCKET_KEY_ITEMS,
         .sortType = ITEM_TYPE_UNCATEGORIZED,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_FormChange,   // Mewtwo <-> Shadow Mewtwo (form_change_tables.h)
         .iconPic = gItemIcon_Gem,
         .iconPalette = gItemIconPalette_DarkGem,
+    },
+
+    [ITEM_WISHING_STAR] =   // Pokémon World (its icon: the Wishing Piece's, for now)
+    {
+        .name = ITEM_NAME("Wishing Star"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "A star that grants\n"
+            "Dynamax power, set\n"
+            "in Psycho Armor."),
+        .pocket = POCKET_KEY_ITEMS,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_WishingPiece,
+        .iconPalette = gItemIconPalette_WishingPiece,
     },
 
     [ITEM_GRISEOUS_ORB] =

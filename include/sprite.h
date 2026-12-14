@@ -256,7 +256,7 @@ struct OamDimensions
     s8 height;
 };
 
-extern const struct OamDimensions gOamDimensions[3][4];
+extern const struct OamDimensions gOamDimensions[4][4];
 extern const struct OamData gDummyOamData;
 extern const union AnimCmd *const gDummySpriteAnimTable[];
 extern const union AffineAnimCmd *const gDummySpriteAffineAnimTable[];

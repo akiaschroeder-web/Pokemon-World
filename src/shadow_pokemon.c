@@ -23,6 +23,7 @@ void ClearShadowSaveData(void)
 {
     memset(&gShadowSaveData, 0, sizeof(gShadowSaveData));
     gShadowSaveData.magic = SHADOW_SAVE_MAGIC;
+    PsychoArmor_Loaded();
 }
 
 // "SHD2": the layout before Exp. was banked (no bankedExp, room for 320)
@@ -65,6 +66,7 @@ void ShadowSaveData_Loaded(bool32 ok)
         ConvertShadowSaveDataV2();
     else if (!ok || gShadowSaveData.magic != SHADOW_SAVE_MAGIC)
         ClearShadowSaveData();
+    PsychoArmor_Loaded();
 }
 
 bool32 IsShadowMove(u32 move)
@@ -541,6 +543,37 @@ const u16 *GetShadowLugiaFollowerPalette(bool32 isShiny)
 const u8 *GetShadowLugiaIcon(void)
 {
     return sShadowLugiaIcon;
+}
+
+// --- A Shadow Pokémon Mewtwo (the player's, by its heart gauge, or an opponent's in this battle) looks like the
+// matching Shadow form, the owner's Shadow Mewtwo art (src/data/pokemon/species_info/gen_1_families.h)
+static const u16 sShadowLookSpecies[][2] =
+{
+    {SPECIES_MEWTWO,                SPECIES_MEWTWO_SHADOW},
+    {SPECIES_MEWTWO_MEGA_X,         SPECIES_MEWTWO_SHADOW_MEGA_X},
+    {SPECIES_MEWTWO_MEGA_Y,         SPECIES_MEWTWO_SHADOW_MEGA_Y},
+    {SPECIES_MEWTWO_ARMORED,        SPECIES_MEWTWO_ARMORED_SHADOW},
+    {SPECIES_MEWTWO_ARMORED_MEGA_X, SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X},
+    {SPECIES_MEWTWO_ARMORED_MEGA_Y, SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_Y},
+};
+
+u32 GetShadowLookSpecies(u32 species, u32 personality)
+{
+    struct ShadowState *state;
+    u32 i, heartMax, preset;
+
+    for (i = 0; i < ARRAY_COUNT(sShadowLookSpecies); i++)
+    {
+        if (sShadowLookSpecies[i][0] != species)
+            continue;
+        if (IsPersonalityShadowBurst(personality))
+            return sShadowLookSpecies[i][1];
+        state = FindShadowState(personality);
+        if (state != NULL)
+            return (state->flags & SHADOW_FLAG_PURIFIED) ? species : sShadowLookSpecies[i][1];
+        return GetBattleShadowInfo(personality, &heartMax, &preset) ? sShadowLookSpecies[i][1] : species;
+    }
+    return species;
 }
 
 bool32 IsShadowAttack(u32 move)

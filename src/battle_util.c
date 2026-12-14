@@ -1,4 +1,5 @@
 #include "global.h"
+#include "psycho_armor.h"
 #include "shadow_pokemon.h"
 #include "pokemon_world.h"
 #include "battle.h"
@@ -5511,7 +5512,8 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
             abilityDef = ABILITY_SWEET_VEIL;
             battleScript = BattleScript_ImmunityProtected;
         }
-        else if (abilityDef == ABILITY_VITAL_SPIRIT || abilityDef == ABILITY_INSOMNIA)
+        else if (abilityDef == ABILITY_VITAL_SPIRIT || abilityDef == ABILITY_INSOMNIA
+              || abilityDef == ABILITY_SHADOW_AURA)   // Pokémon World: Shadow Mewtwo's
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_PrintAbilityMadeIneffective;
@@ -5635,7 +5637,8 @@ bool32 CanBeConfused(enum BattlerId battlerAtk, enum BattlerId effectBattler)
     if (gBattleMons[effectBattler].volatiles.confusionTimer > 0
      || IsSafeguardProtected(battlerAtk, effectBattler, GetBattlerAbility(battlerAtk))
      || IsMistyTerrainAffected(effectBattler, effectAbility, GetBattlerHoldEffect(effectBattler), gFieldTimers.terrain)
-     || IsAbilityAndRecord(effectBattler, effectAbility, ABILITY_OWN_TEMPO))
+     || IsAbilityAndRecord(effectBattler, effectAbility, ABILITY_OWN_TEMPO)
+     || IsAbilityAndRecord(effectBattler, effectAbility, ABILITY_SHADOW_AURA))   // Pokémon World: Shadow Mewtwo's
         return FALSE;
 
     return TRUE;
@@ -6704,6 +6707,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case ABILITY_TECHNICIAN:
         if (basePower <= 60)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
+    case ABILITY_SHADOW_AURA:   // Pokémon World: Shadow Mewtwo's Shadow moves are 1.3x as strong
+        if (IsShadowMove(move))
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
         break;
     case ABILITY_FLARE_BOOST:
         if (gBattleMons[battlerAtk].status1 & STATUS1_BURN && IsBattleMoveSpecial(move))
@@ -8803,6 +8810,8 @@ void ActivateMegaEvolution(enum BattlerId battler)
 {
     enum Ability ability = GetBattlerAbility(battler);
     gLastUsedItem = gBattleMons[battler].item;
+    if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Mewtwonite in the Psycho Armor's chest
+        gLastUsedItem = GetPsychoArmorSlot(PSYCHO_ARMOR_CHEST);
     SetActiveGimmick(battler, GIMMICK_MEGA);
     SetGimmickAsActivated(battler, GIMMICK_MEGA);
 
@@ -8877,7 +8886,9 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
     {
         .method = method,
         .currentSpecies = gBattleMons[battler].species,
-        .heldItem = gBattleMons[battler].item,
+        // Pokémon World: the player's Armored Mewtwo Mega Evolves with the stone in the Psycho Armor's chest
+        .heldItem = (method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM && IsBattlerWearingPsychoArmor(battler))
+                  ? GetPsychoArmorSlot(PSYCHO_ARMOR_CHEST) : gBattleMons[battler].item,
         .ability = ability,
         .status = gBattleMons[battler].status1,
         .gmaxFactor = GetMonData(GetBattlerMon(battler), MON_DATA_GIGANTAMAX_FACTOR),
@@ -9139,7 +9150,15 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         }
         break;
     case ABILITY_OWN_TEMPO:
-        if (gBattleMons[battler].volatiles.confusionTimer > 0)
+    case ABILITY_SHADOW_AURA:   // Pokémon World: (it can't be asleep either: below)
+        if (GetBattlerAbilityIgnoreMoldBreaker(battler) == ABILITY_SHADOW_AURA && gBattleMons[battler].status1 & STATUS1_SLEEP)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_SLEEP;
+            TryDeactivateSleepClause(battler, gBattlerPartyIndexes[battler]);
+            gBattleMons[battler].volatiles.nightmare = FALSE;
+            outcome = IMMUNITY_STATUS_CLEARED;
+        }
+        else if (gBattleMons[battler].volatiles.confusionTimer > 0)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CONFUSION;
             outcome = IMMUNITY_CONFUSION_CLEARED;

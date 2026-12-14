@@ -1,5 +1,6 @@
 #ifndef GUARD_SHADOW_POKEMON_H
 #define GUARD_SHADOW_POKEMON_H
+#include "psycho_armor.h"
 
 #include "constants/shadow_pokemon.h"
 
@@ -48,6 +49,7 @@ struct ShadowSaveData
 {
     u32 magic;
     struct ShadowState mons[SHADOW_STATE_COUNT];
+    struct PsychoArmor psychoArmor;   // Pokémon World: the Psycho Armor's slots (include/psycho_armor.h)
 };
 
 extern struct ShadowSaveData gShadowSaveData;
@@ -116,6 +118,10 @@ const u16 *GetShadowLugiaPalette(bool32 isShiny);
 const u8 *GetShadowLugiaIcon(void);
 #define TAG_SHADOW_LUGIA_FOLLOWER 0x5A50   // (+1 shiny)
 const u16 *GetShadowLugiaFollowerPalette(bool32 isShiny);   // for Lugia's own overworld (follower) sprite
+
+// A Shadow Pokémon Mewtwo looks like the matching Shadow form (SPECIES_MEWTWO_SHADOW, ...: the same species, with
+// the Shadow Heart): the species to draw it as, or `species` itself
+u32 GetShadowLookSpecies(u32 species, u32 personality);
 
 // Exp.: a Shadow Pokémon doesn't gain any; it's kept, and given to it when it's purified
 void BankShadowMonExp(struct Pokemon *mon, u32 exp);

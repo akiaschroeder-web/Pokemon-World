@@ -1,5 +1,7 @@
 #include "global.h"
 #include "shadow_pokemon.h"
+#include "psycho_armor.h"
+#include "pw_big_mon_pics.h"
 #include "pokemon_world.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -1903,7 +1905,37 @@ void SetMultiuseSpriteTemplateToPokemon(enum Species speciesTag, enum BattlerPos
             gMultiuseSpriteTemplate.anims = gSpeciesInfo[speciesTag].frontAnimFrames;
         else
             gMultiuseSpriteTemplate.anims = gSpeciesInfo[SPECIES_NONE].frontAnimFrames;
+        UseBigMonPicTemplate(&gMultiuseSpriteTemplate);   // Pokémon World: a 96x96 front in this buffer
     }
+}
+
+// Pokémon World: a buffer with room for a 96x96 front (src/pw_big_mon_pics.c): a battler's, or a sprite manager's
+bool32 IsBigMonPicDestination(const void *dest)
+{
+    u32 i, j;
+
+    if (dest == NULL)
+        return FALSE;
+    if (gMonSpritesGfxPtr != NULL)
+    {
+        for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        {
+            if (gMonSpritesGfxPtr->spritesGfx[i] == dest)
+                return TRUE;
+        }
+    }
+    for (j = 0; j < ARRAY_COUNT(sMonSpritesGfxManagers); j++)
+    {
+        struct MonSpritesGfxManager *gfx = sMonSpritesGfxManagers[j];
+        if (gfx == NULL || gfx->spritePointers == NULL)
+            continue;
+        for (i = 0; i < gfx->numSprites; i++)
+        {
+            if (gfx->spritePointers[i] == dest)
+                return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 void SetMultiuseSpriteTemplateToTrainerBack(enum TrainerPicID trainerPicId, enum BattlerPosition battlerPosition)
@@ -5708,6 +5740,7 @@ const u16 *GetMonSpritePalFromSpeciesAndPersonality(enum Species species, bool32
 {
     if (IsShadowLugiaLook(species, personality))   // Pokémon World
         return GetShadowLugiaPalette(isShiny);
+    species = GetShadowLookSpecies(species, personality);   // Pokémon World: a Shadow Pokémon Mewtwo
     return GetMonSpritePalFromSpeciesIsEgg(species, isShiny, IsPersonalityFemale(species, personality), FALSE);
 }
 
@@ -5715,6 +5748,8 @@ const u16 *GetMonSpritePalFromSpeciesAndPersonalityIsEgg(enum Species species, b
 {
     if (!isEgg && IsShadowLugiaLook(species, personality))   // Pokémon World
         return GetShadowLugiaPalette(isShiny);
+    if (!isEgg)
+        species = GetShadowLookSpecies(species, personality);   // Pokémon World: a Shadow Pokémon Mewtwo
     return GetMonSpritePalFromSpeciesIsEgg(species, isShiny, IsPersonalityFemale(species, personality), isEgg);
 }
 
@@ -6640,6 +6675,9 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
         }
     }
 
+    // Pokémon World: Mewtwo putting on the Psycho Armor is Shadow Armored with the Shadow Heart in it
+    if (ctx.method == FORM_CHANGE_ITEM_HOLD)
+        targetSpecies = GetPsychoArmorWearerSpecies(targetSpecies);
     return targetSpecies;
 }
 

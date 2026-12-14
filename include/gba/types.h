@@ -104,6 +104,7 @@ struct OamData
 #define ST_OAM_SQUARE      0
 #define ST_OAM_H_RECTANGLE 1
 #define ST_OAM_V_RECTANGLE 2
+#define ST_OAM_SHAPE_BIG   3 // Pokémon World (web port only): 96x96 at any size (src/platform/gba_fast_draw.c)
 
 #define ST_OAM_SIZE_0   0
 #define ST_OAM_SIZE_1   1

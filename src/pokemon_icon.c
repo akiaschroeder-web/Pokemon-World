@@ -171,6 +171,8 @@ u8 CreateMonIconIsEgg(enum Species species, void (*callback)(struct Sprite *), s
         iconTemplate.paletteTag = POKE_ICON_BASE_PAL_TAG + gSpeciesInfo[species].iconPalIndexFemale;
     }
 #endif
+    if (!isEgg && species <= NUM_SPECIES)   // Pokémon World: a Shadow Pokémon Mewtwo
+        iconTemplate.paletteTag = POKE_ICON_BASE_PAL_TAG + gSpeciesInfo[GetShadowLookSpecies(species, personality)].iconPalIndex;
 
     spriteId = CreateMonIconSprite(&iconTemplate, x, y, subpriority);
 
@@ -299,6 +301,7 @@ void LoadMonIconPalettePersonality(enum Species species, u32 personality)
     else
 #endif
         palIndex = gSpeciesInfo[species].iconPalIndex;
+    palIndex = gSpeciesInfo[GetShadowLookSpecies(species, personality)].iconPalIndex;   // Pokémon World: a Shadow Pokémon Mewtwo
     if (IndexOfSpritePaletteTag(gMonIconPaletteTable[palIndex].tag) == 0xFF)
         LoadSpritePalette(&gMonIconPaletteTable[palIndex]);
 }
@@ -345,6 +348,10 @@ const u8 *GetMonIconTilesIsEgg(enum Species species, u32 personality, bool32 isE
     if (!isEgg && IsShadowLugiaLook(species, personality))   // Pokémon World
     {
         iconSprite = GetShadowLugiaIcon();
+    }
+    else if (!isEgg && GetShadowLookSpecies(species, personality) != species)   // Pokémon World: a Shadow Pokémon Mewtwo
+    {
+        iconSprite = gSpeciesInfo[GetShadowLookSpecies(species, personality)].iconSprite;
     }
     else if (isEgg)
     {

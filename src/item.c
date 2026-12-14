@@ -1,4 +1,5 @@
 #include "global.h"
+#include "psycho_armor.h"
 #include "item.h"
 #include "pw_extra_save.h"
 #include "berry.h"

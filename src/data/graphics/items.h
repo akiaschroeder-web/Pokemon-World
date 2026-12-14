@@ -642,6 +642,9 @@ const u16 gItemIconPalette_PurpleNectar[] = INCGFX_U16("graphics/items/icon_pale
 // Plates
 
 const u32 gItemIcon_Plate[] = INCGFX_U32("graphics/items/icons/plate.png", ".4bpp.smol");
+// Pokémon World: the Psycho Armor (drawn for Pokémon World)
+const u32 gItemIcon_PsychoArmor[] = INCGFX_U32("graphics/items/icons/psycho_armor.png", ".4bpp.smol");
+const u16 gItemIconPalette_PsychoArmor[] = INCGFX_U16("graphics/items/icon_palettes/psycho_armor.pal", ".gbapal");
 const u16 gItemIconPalette_FlamePlate[] = INCGFX_U16("graphics/items/icon_palettes/flame_plate.pal", ".gbapal");
 const u16 gItemIconPalette_SplashPlate[] = INCGFX_U16("graphics/items/icon_palettes/splash_plate.pal", ".gbapal");
 const u16 gItemIconPalette_ZapPlate[] = INCGFX_U16("graphics/items/icon_palettes/zap_plate.pal", ".gbapal");

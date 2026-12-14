@@ -350,6 +350,7 @@ static void DebugAction_Give_MaxMoney(u8 taskId);
 static void DebugAction_Give_MaxCoins(u8 taskId);
 static void DebugAction_Give_MaxBattlePoints(u8 taskId);
 static void DebugAction_Give_DayCareEgg(u8 taskId);
+static void DebugAction_Give_PsychoArmorKit(u8 taskId);
 static void DebugAction_Shadow_Give(u8 taskId, const void *preset);
 static void DebugAction_Shadow_Battle(u8 taskId, const void *presets);
 static void DebugAction_Shadow_MakeLead(u8 taskId);
@@ -683,6 +684,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Give[] =
     { COMPOUND_STRING("Max Coins"),         DebugAction_Give_MaxCoins },
     { COMPOUND_STRING("Max Battle Points"), DebugAction_Give_MaxBattlePoints },
     { COMPOUND_STRING("Daycare Egg"),       DebugAction_Give_DayCareEgg },
+    { COMPOUND_STRING("Psycho Armor kit"),  DebugAction_Give_PsychoArmorKit },   // Pokémon World
     { NULL }
 };
 
@@ -3816,6 +3818,27 @@ static const struct DebugSelection sGiveDecorationSelection = {
     .steps = {&sDecorationSelectionStep},
     .maxSteps = 1,
 };
+
+// Pokémon World: the Psycho Armor, what fills its five slots, and what lets Mewtwo use them in battle
+static void DebugAction_Give_PsychoArmorKit(u8 taskId)
+{
+    static const u16 sKit[][2] =
+    {
+        {ITEM_PSYCHO_ARMOR, 1}, {ITEM_SHADOW_HEART, 1}, {ITEM_WISHING_STAR, 1},
+        {ITEM_MEWTWONITE_X, 1}, {ITEM_MEWTWONITE_Y, 1}, {ITEM_PSYCHIUM_Z, 1},
+        {ITEM_PSYCHIC_TERA_SHARD, 50}, {ITEM_DARK_TERA_SHARD, 50},
+        {ITEM_MEGA_RING, 1}, {ITEM_Z_POWER_RING, 1}, {ITEM_DYNAMAX_BAND, 1}, {ITEM_TERA_ORB, 1},
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sKit); i++)
+    {
+        if (!CheckBagHasItem(sKit[i][0], sKit[i][0] >= ITEM_BUG_TERA_SHARD && sKit[i][0] <= ITEM_STELLAR_TERA_SHARD ? sKit[i][1] : 1))
+            AddBagItem(sKit[i][0], sKit[i][1]);
+    }
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
 
 static void DebugAction_Give_MaxMoney(u8 taskId)
 {

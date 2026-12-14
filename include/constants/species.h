@@ -1729,6 +1729,13 @@ enum __attribute__((packed)) Species
     // END POKESTAR_SPECIES
     SPECIES_MEWTWO_ARMORED,     // Pokémon World: Mewtwo holding the Psycho Armor (the Shadow story, Johto)
     SPECIES_MEWTWO_ARMORED_MEGA_X, // Pokémon World: Armored Mewtwo Mega Evolved through Mewtwonite X in the armour
+    SPECIES_MEWTWO_ARMORED_MEGA_Y, // Pokémon World: Armored Mewtwo Mega Evolved through Mewtwonite Y in the armour
+    SPECIES_MEWTWO_SHADOW,         // Pokémon World: Mewtwo with the Shadow Heart used on it (and how a Shadow Pokémon Mewtwo looks)
+    SPECIES_MEWTWO_SHADOW_MEGA_X,
+    SPECIES_MEWTWO_SHADOW_MEGA_Y,
+    SPECIES_MEWTWO_ARMORED_SHADOW, // Pokémon World: Armored Mewtwo with the Shadow Heart in the armour
+    SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X,
+    SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_Y,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

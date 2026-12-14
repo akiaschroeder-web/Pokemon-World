@@ -1204,7 +1204,8 @@ enum __attribute__((packed)) Item
     // END UNOVA2_ITEMS
     ITEM_PSYCHO_ARMOR = 1000,   // Pokémon World: the Shadow story (Johto): Mewtwo holding it is Armored Mewtwo
     ITEM_SHADOW_HEART = 1001,   // Pokémon World: the Shadow story (Johto): a key item for Mewtwo (not obtainable yet)
-    ITEMS_COUNT = ITEM_SHADOW_HEART + 1,
+    ITEM_WISHING_STAR = 1002,   // Pokémon World: the Shadow story (Johto): for the Psycho Armor's right hand (not obtainable yet)
+    ITEMS_COUNT = ITEM_WISHING_STAR + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 
