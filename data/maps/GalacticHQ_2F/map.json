@@ -91,6 +91,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_GREEN_SHARD",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_GALACTICHQ_2F_GREEN_SHARD"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_S8_GA15",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_GALAXY_GRUNT_F",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_S8_Trainer_ga15",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 137"
     }
   ],
   "warp_events": [

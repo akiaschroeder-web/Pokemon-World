@@ -1881,6 +1881,7 @@
 #define FLAG_PW_SHADOW_HOENN_MABLE              (FLAG_SHADOW_START + 0x28)    // Mable's first lines on the Hoenn tab
 #define FLAG_PW_SHADOW_HOENN_LATI_SNAGGED       (FLAG_SHADOW_START + 0x29)    // Hoenn Mission 10: Vesper's Shadow Lati snagged
 #define FLAG_PW_SHADOW_HOENN_DONE               (FLAG_SHADOW_START + 0x2A)    // Hoenn Mission 10 finished (forced Mega proven)
+#define FLAG_PW_SHADOW_SINNOH_MABLE             (FLAG_SHADOW_START + 0x2B)    // Mable's first lines on the Sinnoh tab
 // computed (src/pw_shadow.c, PW_ShadowVisFlag): "hidden" for a person, "fires" for a trigger
 #define FLAG_SHADOW_VIS_START                   0x3C00
 #define FLAG_SHADOW_VIS_COUNT                   0x40

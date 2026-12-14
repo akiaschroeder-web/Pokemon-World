@@ -1730,4 +1730,256 @@ SPECIES_SCEPTILE
 Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+
+=== PARTNER_PW_SHADOW_BARRY1_0 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_EMPOLEON
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY1_1 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TORTERRA
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY1_2 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_INFERNAPE
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY7_0 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 81
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_EMPOLEON
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY7_1 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 81
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TORTERRA
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY7_2 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 81
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_INFERNAPE
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY9_0 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_EMPOLEON
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY9_1 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TORTERRA
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BARRY9_2 ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_SINNOH_BARRY
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_STARAPTOR
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HERACROSS
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_INFERNAPE
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_CYNTHIA3 ===
+Name: CYNTHIA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_SPIRITOMB
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUCARIO
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GARCHOMP
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_CYNTHIA10 ===
+Name: CYNTHIA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_SPIRITOMB
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOGEKISS
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GARCHOMP
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_CYNTHIA10G ===
+Name: CYNTHIA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_LUCARIO
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOGEKISS
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GARCHOMP
+Level: 89
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 /* END PW_SHADOW_PARTNERS */

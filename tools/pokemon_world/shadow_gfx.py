@@ -857,6 +857,32 @@ def hoenn_backs():
         im.save(BACK_OUT + 'pw_shadow_%s.png' % name)
 
 
+def sinnoh_backs():
+    """Cynthia's back for the Sinnoh multi battles: Cheryl's (long hair down the back, a long coat), her hair made
+    blonde and her coat black. Cheryl's hair and coat share two shades, so a shared shade below the shoulders goes to
+    whichever it's mostly surrounded by. A recolour placeholder until a redraw."""
+    a = Image.open('graphics/trainers/back_pics/sinnoh/cheryl.png')
+    w, h = a.size
+    b = a.copy()
+    for _ in range(3):
+        px = b.load()
+        out = b.copy()
+        q = out.load()
+        for Y in range(h):
+            for x in range(w):
+                if px[x, Y] in (3, 4) and Y % 64 >= 28:
+                    n = [px[x + dx, Y + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                         if (dx or dy) and 0 <= x + dx < w and 0 <= Y + dy < h and (Y + dy) // 64 == Y // 64]
+                    if sum(v in (9, 10) for v in n) > sum(v in (3, 4) for v in n):
+                        q[x, Y] = 10 if px[x, Y] == 3 else 9
+        b = out
+    pal = a.getpalette()[:48]
+    for i, c in {3: (232, 192, 128), 4: (184, 152, 88), 9: (56, 56, 64), 10: (88, 88, 96)}.items():
+        pal[i * 3:i * 3 + 3] = c
+    b.putpalette(pal + [0] * (768 - 48))
+    b.save('graphics/trainers/back_pics/pw_shadow_cynthia.png')
+
+
 if __name__ == '__main__':
     cipher_grunts()
     vesper_front()
@@ -868,3 +894,4 @@ if __name__ == '__main__':
     johto_backs()
     hoenn_sinnoh_grunts()
     hoenn_backs()
+    sinnoh_backs()

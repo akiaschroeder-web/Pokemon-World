@@ -622,6 +622,7 @@ static const u16 sMewtwoFormSpeciesIdTable[] = {
     SPECIES_MEWTWO_MEGA_Y,
 #endif
     SPECIES_MEWTWO_ARMORED,
+    SPECIES_MEWTWO_ARMORED_MEGA_X,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_MEWTWO

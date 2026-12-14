@@ -39,6 +39,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_S5_GA09",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_GALAXY_GRUNT_F",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_S5_Trainer_ga09",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 123"
     }
   ],
   "warp_events": [

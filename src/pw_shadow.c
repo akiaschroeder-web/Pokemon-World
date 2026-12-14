@@ -128,6 +128,10 @@ static const struct { u8 mission; u16 item; u8 count; } sExtraRewards[] =
     {SHADOW_H8, ITEM_HEAT_ROCK, 1},
     {SHADOW_H8, ITEM_ICY_ROCK, 1},
     {SHADOW_H9, ITEM_ABILITY_PATCH, 1},
+    {SHADOW_S2, ITEM_STAR_PIECE, 1},
+    {SHADOW_S5, ITEM_IRON_BALL, 1},
+    {SHADOW_S6, ITEM_ELECTIRIZER, 1},
+    {SHADOW_S8, ITEM_ABILITY_PATCH, 1},
 };
 
 static const u8 *const sRegionNames[SHADOW_REGIONS] =
@@ -416,6 +420,11 @@ void PW_ShadowBoardSelect(void)
         {
             FlagSet(FLAG_PW_SHADOW_HOENN_MABLE);
             gSpecialVar_Result = SHADOW_BOARD_FIRST_HOENN;
+        }
+        if (r == SHADOW_REGION_SINNOH && !FlagGet(FLAG_PW_SHADOW_SINNOH_MABLE))
+        {
+            FlagSet(FLAG_PW_SHADOW_SINNOH_MABLE);
+            gSpecialVar_Result = SHADOW_BOARD_FIRST_SINNOH;
         }
         return;
     }
@@ -1181,6 +1190,29 @@ u16 PW_ShadowHoennRival(void)
 u16 PW_ShadowVesperLati(void)
 {
     return VarGet(VAR_ROAMER_POKEMON) != 0;
+}
+
+// specialvar: Barry's partner line in the Sinnoh missions (PARTNER_PW_SHADOW_BARRY<tier>_0..2): the player's Sinnoh
+// starter (VAR_SN_STARTER_MON: 0 Chimchar, 1 Piplup, 2 Turtwig); he leads with the one strong against it
+u16 PW_ShadowSinnohBarry(void)
+{
+    u32 st = VarGet(VAR_SN_STARTER_MON);
+    return st <= 2 ? st : 0;
+}
+
+// specialvar: the player has a Pokémon with them that was a Shadow Pokémon and was purified (it carries the
+// National Ribbon, as PurifyShadowMon gives it). Cyrus notices it at Spear Pillar (Sinnoh Mission 10).
+u16 PW_ShadowHasPurifiedMon(void)
+{
+    u32 i;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG)
+         && !IsMonShadow(mon) && GetMonData(mon, MON_DATA_NATIONAL_RIBBON))
+            return TRUE;
+    }
+    return FALSE;
 }
 
 // Vesper's Lati Mega Evolves as it comes out (src/battle_util.c, TryPrimalReversion)

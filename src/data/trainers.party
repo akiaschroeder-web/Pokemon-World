@@ -38346,4 +38346,692 @@ SPECIES_LATIAS @ ITEM_LATIASITE
 Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+
+=== TRAINER_PW_SHADOW_S1_GA01 ===
+Name: GA-01
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLBAT
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_BRONZONG
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 73
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S1_GA02 ===
+Name: GA-02
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PURUGLY
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_HONCHKROW
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_TOXICROAK
+Level: 73
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S2_GA03 ===
+Name: GA-03
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BRONZOR
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_STUNKY
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 74
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S2_GA04 ===
+Name: GA-04
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GLAMEOW
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MURKROW
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_KADABRA
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S3_GA05 ===
+Name: GA-05
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BRONZONG
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_CHATOT
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 75
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S3_GA06 ===
+Name: GA-06
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HIPPOWDON
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_DRAPION
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 75
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S4_GA07 ===
+Name: GA-07
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_FLOATZEL
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GASTRODON
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 76
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S4_GA08 ===
+Name: GA-08
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GALLADE
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_RHYDON
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEAVILE
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S5_GA09 ===
+Name: GA-09
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ABOMASNOW
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_FROSLASS
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 77
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S5_MARS ===
+Name: MARS
+Class: TRAINER_CLASS_GALACTIC_COMMANDER
+Pic: TRAINER_PIC_SINNOH_COMMANDER_MARS
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BRONZONG
+Level: 79
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GOLBAT
+Level: 79
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAMOSWINE
+Level: 79
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PURUGLY
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_S6_GA10 ===
+Name: GA-10
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGMORTAR
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_TORKOAL
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 78
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S6_GA11 ===
+Name: GA-11
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_RHYPERIOR
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_CAMERUPT
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 78
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S6_CHARON ===
+Name: CHARON
+Class: TRAINER_CLASS_PW_CIPHER_RND
+Pic: TRAINER_PIC_SINNOH_SCIENTIST
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ROTOM_HEAT
+Level: 80
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_ELECTIVIRE
+Level: 80
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PORYGON_Z
+Level: 80
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BRONZONG
+Level: 80
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_S7_GA12 ===
+Name: GA-12
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GRUMPIG
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MUSHARNA
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 79
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S7_JUPITER ===
+Name: JUPITER
+Class: TRAINER_CLASS_GALACTIC_COMMANDER
+Pic: TRAINER_PIC_SINNOH_COMMANDER_JUPITER
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BANETTE
+Level: 81
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GENGAR
+Level: 81
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HONCHKROW
+Level: 81
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SKUNTANK
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_S7_GA13 ===
+Name: GA-13
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HYPNO
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MISMAGIUS
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 79
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S8_GA14 ===
+Name: GA-14
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SKUNTANK
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_BRONZONG
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 81
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S8_GA15 ===
+Name: GA-15
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_TOXICROAK
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MAGNEZONE
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_PURUGLY
+Level: 81
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S8_GA16 ===
+Name: GA-16
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PORYGON_Z
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEAVILE
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 81
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S8_CHARON ===
+Name: CHARON
+Class: TRAINER_CLASS_PW_CIPHER_RND
+Pic: TRAINER_PIC_SINNOH_SCIENTIST
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ROTOM_WASH
+Level: 83
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGNEZONE
+Level: 83
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PORYGON_Z
+Level: 83
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_ELECTIVIRE
+Level: 83
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BRONZONG
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_S9_MARS ===
+Name: MARS
+Class: TRAINER_CLASS_GALACTIC_COMMANDER
+Pic: TRAINER_PIC_SINNOH_COMMANDER_MARS
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BRONZONG
+Level: 84
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAMOSWINE
+Level: 84
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GOLBAT
+Level: 84
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PURUGLY
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_S9_JUPITER ===
+Name: JUPITER
+Class: TRAINER_CLASS_GALACTIC_COMMANDER
+Pic: TRAINER_PIC_SINNOH_COMMANDER_JUPITER
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GENGAR
+Level: 84
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BANETTE
+Level: 84
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HONCHKROW
+Level: 84
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SKUNTANK
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_S10_GA18 ===
+Name: GA-18
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GLISCOR
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_TANGROWTH
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 85
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S10_GA19 ===
+Name: GA-19
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GALACTIC_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_DUSKNOIR
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_YANMEGA
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 85
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_S10_GIOVANNI ===
+Name: GIOVANNI
+Class: TRAINER_CLASS_BOSS_FRLG
+Pic: TRAINER_PIC_GIOVANNI_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_NIDOKING
+Level: 87
+Dynamax Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NIDOQUEEN @ ITEM_GROUNDIUM_Z
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KANGASKHAN @ ITEM_KANGASKHANITE
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_RHYPERIOR
+Level: 88
+Tera Type: Steel
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TYRANITAR
+Level: 88
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MEWTWO_ARMORED @ ITEM_PSYCHO_ARMOR
+Level: 90
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_S10_GIOVANNI_MEGA ===
+Name: GIOVANNI
+Class: TRAINER_CLASS_BOSS_FRLG
+Pic: TRAINER_PIC_GIOVANNI_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_NIDOKING
+Level: 87
+Dynamax Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NIDOQUEEN @ ITEM_GROUNDIUM_Z
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KANGASKHAN @ ITEM_KANGASKHANITE
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_RHYPERIOR
+Level: 88
+Tera Type: Steel
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TYRANITAR
+Level: 88
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MEWTWO_ARMORED @ ITEM_MEWTWONITE_X
+Level: 90
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 /* END PW_SHADOW_TRAINERS */

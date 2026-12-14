@@ -46,6 +46,29 @@ extern const u8 PW_ShadowGen_J6_sci[];
 extern const u8 PW_ShadowGen_J7_after[];
 extern const u8 PW_ShadowGen_J8_gyarados[];
 extern const u8 PW_ShadowGen_J9_after[];
+extern const u8 PW_ShadowGen_S10_after[];
+extern const u8 PW_ShadowGen_S10_cave[];
+extern const u8 PW_ShadowGen_S10_cleared[];
+extern const u8 PW_ShadowGen_S10_dawn[];
+extern const u8 PW_ShadowGen_S10_pillar[];
+extern const u8 PW_ShadowGen_S1_after[];
+extern const u8 PW_ShadowGen_S1_shore[];
+extern const u8 PW_ShadowGen_S2_after[];
+extern const u8 PW_ShadowGen_S2_books[];
+extern const u8 PW_ShadowGen_S2_second[];
+extern const u8 PW_ShadowGen_S3_after[];
+extern const u8 PW_ShadowGen_S3_mural[];
+extern const u8 PW_ShadowGen_S4_after[];
+extern const u8 PW_ShadowGen_S5_after[];
+extern const u8 PW_ShadowGen_S5_giant[];
+extern const u8 PW_ShadowGen_S6_after[];
+extern const u8 PW_ShadowGen_S6_chamber[];
+extern const u8 PW_ShadowGen_S7_after[];
+extern const u8 PW_ShadowGen_S7_boat[];
+extern const u8 PW_ShadowGen_S7_newmoon[];
+extern const u8 PW_ShadowGen_S8_after[];
+extern const u8 PW_ShadowGen_S8_lab[];
+extern const u8 PW_ShadowGen_S9_after[];
 
 #define PW_SHADOW_GEN_MISSIONS \
     [SHADOW_REGION_JOHTO] = \
@@ -74,6 +97,19 @@ extern const u8 PW_ShadowGen_J9_after[];
         {COMPOUND_STRING("Sky Pillar"), COMPOUND_STRING("Lights at the top of\nSky Pillar at night.\nZinnia called it in."), COMPOUND_STRING("Sky Pillar"), 34, ITEM_DRAGON_FANG, 1, TRUE}, \
         {COMPOUND_STRING("Southern Island"), COMPOUND_STRING("Vesper has gone\nafter the Eon\nPokémon."), COMPOUND_STRING("Lilycove harbour"), 70, ITEM_MASTER_BALL, 1, TRUE}, \
     }, \
+    [SHADOW_REGION_SINNOH] = \
+    { \
+        {COMPOUND_STRING("Lake Verity"), COMPOUND_STRING("People in armour\nwith a gold “G” at\nLake Verity at night."), COMPOUND_STRING("Lake Verity"), 12, ITEM_SHADOW_BALL, 5, TRUE}, \
+        {COMPOUND_STRING("Canalave City"), COMPOUND_STRING("Galactic grunts are\ncopying books at\nthe library."), COMPOUND_STRING("Canalave Library"), 14, ITEM_TWISTED_SPOON, 1, TRUE}, \
+        {COMPOUND_STRING("Celestic Town"), COMPOUND_STRING("Cynthia's grandmother\nsaw armoured people\nat the ruins."), COMPOUND_STRING("Celestic Town"), 16, ITEM_ODD_KEYSTONE, 1, TRUE}, \
+        {COMPOUND_STRING("Lake Valor"), COMPOUND_STRING("Machines on the\nshores of Lakes\nAcuity and Valor."), COMPOUND_STRING("Lake Valor"), 18, ITEM_RARE_CANDY, 3, TRUE}, \
+        {COMPOUND_STRING("Snowpoint City"), COMPOUND_STRING("The temple's doors\nwere forced open.\nCandice called it in."), COMPOUND_STRING("Snowpoint Temple"), 20, ITEM_NEVER_MELT_ICE, 1, TRUE}, \
+        {COMPOUND_STRING("Stark Mountain"), COMPOUND_STRING("Charon has been\nseen on Stark\nMountain."), COMPOUND_STRING("Stark Mountain"), 22, ITEM_MAGMARIZER, 1, TRUE}, \
+        {COMPOUND_STRING("Fullmoon Island"), COMPOUND_STRING("Canalave's sailors\nall have the same\nbad dream."), COMPOUND_STRING("Fullmoon Island"), 26, ITEM_LUNAR_WING, 1, TRUE}, \
+        {COMPOUND_STRING("Veilstone City"), COMPOUND_STRING("The old Galactic\nbuilding's lights\nare back on."), COMPOUND_STRING("Veilstone City"), 30, ITEM_DUBIOUS_DISC, 1, TRUE}, \
+        {COMPOUND_STRING("Sendoff Spring"), COMPOUND_STRING("Cipher Galactic is\nat Sendoff Spring,\nby Turnback Cave."), COMPOUND_STRING("Sendoff Spring"), 34, ITEM_GRISEOUS_CORE, 1, TRUE}, \
+        {COMPOUND_STRING("Mt. Coronet"), COMPOUND_STRING("Vesper is at Spear\nPillar with every\ntank Cipher filled."), COMPOUND_STRING("Mt. Coronet"), 70, ITEM_MASTER_BALL, 1, TRUE}, \
+    }, \
 
 // a mission's own prerequisites (the region being open aside; Mission 10 waits for the other nine)
 static bool32 GenPrerequisites(u32 mission)
@@ -96,6 +132,14 @@ static bool32 GenPrerequisites(u32 mission)
     case SHADOW_H7: return IsClosed(SHADOW_H5);
     case SHADOW_H8: return IsClosed(SHADOW_H6);
     case SHADOW_H9: return IsClosed(SHADOW_H7) && IsClosed(SHADOW_H8);
+    case SHADOW_S2: return IsClosed(SHADOW_S1);
+    case SHADOW_S3: return IsClosed(SHADOW_S1);
+    case SHADOW_S4: return IsClosed(SHADOW_S2) && IsClosed(SHADOW_S3);
+    case SHADOW_S5: return IsClosed(SHADOW_S4);
+    case SHADOW_S6: return IsClosed(SHADOW_S4);
+    case SHADOW_S7: return IsClosed(SHADOW_S5) && IsClosed(SHADOW_S6);
+    case SHADOW_S8: return IsClosed(SHADOW_S7);
+    case SHADOW_S9: return IsClosed(SHADOW_S8);
     }
     return TRUE;
 }
@@ -206,6 +250,51 @@ static const struct ShadowGenVis sGenVis[] =
     {GEN_VIS_RANGE, SHADOW_H10, 0x14, 0x15},
     {GEN_VIS_RANGE, SHADOW_H10, 0x14, 0x16},
     {GEN_VIS_RANGE, SHADOW_H10, 0x16, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_S1, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S1, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S1, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_S1, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_S2, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S2, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S2, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_S2, 0x11, 0x13},
+    {GEN_VIS_RANGE, SHADOW_S2, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_S3, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S3, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S3, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_S3, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_S4, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S4, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S4, 0x11, 0xFFFF},
+    {GEN_VIS_RANGE, SHADOW_S4, 0x11, 0x12},
+    {GEN_VIS_MEET, SHADOW_S5, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S5, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S5, 0x11, 0xFFFF},
+    {GEN_VIS_RANGE, SHADOW_S5, 0x11, 0x12},
+    {GEN_VIS_MEET, SHADOW_S6, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S6, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S6, 0x11, 0xFFFF},
+    {GEN_VIS_RANGE, SHADOW_S6, 0x11, 0x12},
+    {GEN_VIS_MEET, SHADOW_S7, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S7, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S7, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_S7, 0x11, 0x13},
+    {GEN_VIS_RANGE, SHADOW_S7, 0x13, 0x14},
+    {GEN_VIS_RANGE, SHADOW_S7, 0x13, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_S8, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S8, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S8, 0x11, 0xFFFF},
+    {GEN_VIS_RANGE, SHADOW_S8, 0x11, 0x12},
+    {GEN_VIS_MEET, SHADOW_S9, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S9, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S9, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_S9, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_S10, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_S10, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_S10, 0x11, 0x13},
+    {GEN_VIS_RANGE, SHADOW_S10, 0x13, 0x14},
+    {GEN_VIS_RANGE, SHADOW_S10, 0x13, 0x15},
+    {GEN_VIS_RANGE, SHADOW_S10, 0x15, 0xFFFF},
 };
 
 static const struct ShadowGenFrame sGenFrames[] =
@@ -256,5 +345,28 @@ static const struct ShadowGenFrame sGenFrames[] =
     {SHADOW_H10, 0x14, MAP_GROUP(MAP_SOUTHERN_ISLAND_INTERIOR), MAP_NUM(MAP_SOUTHERN_ISLAND_INTERIOR), PW_ShadowGen_H10_clearing},
     {SHADOW_H10, 0x15, MAP_GROUP(MAP_SOUTHERN_ISLAND_INTERIOR), MAP_NUM(MAP_SOUTHERN_ISLAND_INTERIOR), PW_ShadowGen_H10_after},
     {SHADOW_H10, 0x16, MAP_GROUP(MAP_SOUTHERN_ISLAND_EXTERIOR), MAP_NUM(MAP_SOUTHERN_ISLAND_EXTERIOR), PW_ShadowGen_H10_dawn},
+    {SHADOW_S1, 0x11, MAP_GROUP(MAP_LAKE_VERITY), MAP_NUM(MAP_LAKE_VERITY), PW_ShadowGen_S1_shore},
+    {SHADOW_S1, 0x12, MAP_GROUP(MAP_LAKE_VERITY), MAP_NUM(MAP_LAKE_VERITY), PW_ShadowGen_S1_after},
+    {SHADOW_S2, 0x11, MAP_GROUP(MAP_CANALAVE_CITY_LIBRARY_F3), MAP_NUM(MAP_CANALAVE_CITY_LIBRARY_F3), PW_ShadowGen_S2_books},
+    {SHADOW_S2, 0x12, MAP_GROUP(MAP_CANALAVE_CITY_LIBRARY_F3), MAP_NUM(MAP_CANALAVE_CITY_LIBRARY_F3), PW_ShadowGen_S2_second},
+    {SHADOW_S2, 0x13, MAP_GROUP(MAP_CANALAVE_CITY_LIBRARY_F3), MAP_NUM(MAP_CANALAVE_CITY_LIBRARY_F3), PW_ShadowGen_S2_after},
+    {SHADOW_S3, 0x11, MAP_GROUP(MAP_CELESTIC_TOWN_RUINS), MAP_NUM(MAP_CELESTIC_TOWN_RUINS), PW_ShadowGen_S3_mural},
+    {SHADOW_S3, 0x12, MAP_GROUP(MAP_CELESTIC_TOWN_RUINS), MAP_NUM(MAP_CELESTIC_TOWN_RUINS), PW_ShadowGen_S3_after},
+    {SHADOW_S4, 0x12, MAP_GROUP(MAP_LAKE_VALOR), MAP_NUM(MAP_LAKE_VALOR), PW_ShadowGen_S4_after},
+    {SHADOW_S5, 0x11, MAP_GROUP(MAP_SNOWPOINT_TEMPLE_B5F), MAP_NUM(MAP_SNOWPOINT_TEMPLE_B5F), PW_ShadowGen_S5_giant},
+    {SHADOW_S5, 0x12, MAP_GROUP(MAP_SNOWPOINT_TEMPLE_B5F), MAP_NUM(MAP_SNOWPOINT_TEMPLE_B5F), PW_ShadowGen_S5_after},
+    {SHADOW_S6, 0x11, MAP_GROUP(MAP_STARK_MOUNTAIN_ROOM3), MAP_NUM(MAP_STARK_MOUNTAIN_ROOM3), PW_ShadowGen_S6_chamber},
+    {SHADOW_S6, 0x12, MAP_GROUP(MAP_STARK_MOUNTAIN_ROOM3), MAP_NUM(MAP_STARK_MOUNTAIN_ROOM3), PW_ShadowGen_S6_after},
+    {SHADOW_S7, 0x12, MAP_GROUP(MAP_FULLMOON_ISLAND_FOREST), MAP_NUM(MAP_FULLMOON_ISLAND_FOREST), PW_ShadowGen_S7_boat},
+    {SHADOW_S7, 0x13, MAP_GROUP(MAP_NEWMOON_ISLAND_FOREST), MAP_NUM(MAP_NEWMOON_ISLAND_FOREST), PW_ShadowGen_S7_newmoon},
+    {SHADOW_S7, 0x14, MAP_GROUP(MAP_NEWMOON_ISLAND_FOREST), MAP_NUM(MAP_NEWMOON_ISLAND_FOREST), PW_ShadowGen_S7_after},
+    {SHADOW_S8, 0x11, MAP_GROUP(MAP_GALACTIC_HQ_LABORATORY), MAP_NUM(MAP_GALACTIC_HQ_LABORATORY), PW_ShadowGen_S8_lab},
+    {SHADOW_S8, 0x12, MAP_GROUP(MAP_GALACTIC_HQ_LABORATORY), MAP_NUM(MAP_GALACTIC_HQ_LABORATORY), PW_ShadowGen_S8_after},
+    {SHADOW_S9, 0x12, MAP_GROUP(MAP_SENDOFF_SPRING), MAP_NUM(MAP_SENDOFF_SPRING), PW_ShadowGen_S9_after},
+    {SHADOW_S10, 0x11, MAP_GROUP(MAP_MT_CORONET_6F), MAP_NUM(MAP_MT_CORONET_6F), PW_ShadowGen_S10_cave},
+    {SHADOW_S10, 0x12, MAP_GROUP(MAP_MT_CORONET_6F), MAP_NUM(MAP_MT_CORONET_6F), PW_ShadowGen_S10_cleared},
+    {SHADOW_S10, 0x13, MAP_GROUP(MAP_SPEAR_PILLAR), MAP_NUM(MAP_SPEAR_PILLAR), PW_ShadowGen_S10_pillar},
+    {SHADOW_S10, 0x14, MAP_GROUP(MAP_SPEAR_PILLAR), MAP_NUM(MAP_SPEAR_PILLAR), PW_ShadowGen_S10_after},
+    {SHADOW_S10, 0x15, MAP_GROUP(MAP_MT_CORONET_5F), MAP_NUM(MAP_MT_CORONET_5F), PW_ShadowGen_S10_dawn},
 };
 

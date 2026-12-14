@@ -353,6 +353,8 @@ static const struct FormChange sMewtwoFormChangeTable[] =
 // Pokémon World: Armored Mewtwo (src/data/pokemon/species_info/gen_1_families.h): without the Psycho Armor, Mewtwo
 static const struct FormChange sMewtwoArmoredFormChangeTable[] =
 {
+    // Pokémon World: Mewtwonite X held in the armour (the Shadow story: Giovanni's second meeting)
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_MEGA_X, ITEM_MEWTWONITE_X},
     {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO, ITEM_NONE},
     {FORM_CHANGE_TERMINATOR},
 };

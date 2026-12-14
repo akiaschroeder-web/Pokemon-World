@@ -964,6 +964,10 @@ const u32 gTrainerFrontPic_PwShadowPartnerShelly[] = INCGFX_U32("graphics/traine
 const u16 gTrainerPalette_PwShadowPartnerShelly[] = INCGFX_U16("graphics/trainers/front_pics/aqua_admin_f.png", ".gbapal");
 const u8 gTrainerBackPic_PwShadowPartnerShelly[] = INCGFX_U8("graphics/trainers/back_pics/pw_shadow_shelly.png", ".4bpp");
 const u16 gTrainerBackPicPalette_PwShadowPartnerShelly[] = INCGFX_U16("graphics/trainers/back_pics/pw_shadow_shelly.png", ".gbapal");
+const u32 gTrainerFrontPic_PwShadowPartnerCynthia[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh/champion_cynthia.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwShadowPartnerCynthia[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh/champion_cynthia.png", ".gbapal");
+const u8 gTrainerBackPic_PwShadowPartnerCynthia[] = INCGFX_U8("graphics/trainers/back_pics/pw_shadow_cynthia.png", ".4bpp");
+const u16 gTrainerBackPicPalette_PwShadowPartnerCynthia[] = INCGFX_U16("graphics/trainers/back_pics/pw_shadow_cynthia.png", ".gbapal");
 // END PW_SHADOW_PARTNER_GFX PICS
 const u32 gTrainerFrontPic_PwVictor[] = INCGFX_U32("graphics/trainers/front_pics/victor_swsh.png", ".4bpp.smol");
 const u16 gTrainerPalette_PwVictor[] = INCGFX_U16("graphics/trainers/front_pics/victor_swsh.png", ".gbapal");
@@ -1342,6 +1346,11 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwShadowPartnerShelly, gTrainerPalette_PwShadowPartnerShelly),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_PwShadowPartnerShelly, gTrainerBackPicPalette_PwShadowPartnerShelly, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwShadowPartnerCynthia, gTrainerPalette_PwShadowPartnerCynthia),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_PwShadowPartnerCynthia, gTrainerBackPicPalette_PwShadowPartnerCynthia, sBackAnims_Hoenn),
     },
 // END PW_SHADOW_PARTNER_GFX TABLE
     [TRAINER_PIC_ZINNIA] =

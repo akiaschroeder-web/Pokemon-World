@@ -237,6 +237,61 @@ for lati in ('LATIOS', 'LATIAS'):
       [S('AGGRON', 86), S('MILOTIC', 86), S('FLYGON', 87), S('BANETTE', 87), NAGANADEL_H,
        mon(lati, 90, shadow=True, item=lati + 'ITE')], ivs=31)
 
+# ---------------------------------------------------------------- Sinnoh (tools/pokemon_world/shadow_missions/sinnoh.py)
+GAM, GAF = cipher('GALACTIC', 'Male'), cipher('GALACTIC', 'Female')
+MARS = ('TRAINER_CLASS_GALACTIC_COMMANDER', 'TRAINER_PIC_SINNOH_COMMANDER_MARS', 'Female', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+JUPITER = ('TRAINER_CLASS_GALACTIC_COMMANDER', 'TRAINER_PIC_SINNOH_COMMANDER_JUPITER', 'Female',
+           'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+# Charon has no battle pic in the game yet: the Sinnoh scientist's stands in
+CHARON = ('TRAINER_CLASS_PW_CIPHER_RND', 'TRAINER_PIC_SINNOH_SCIENTIST', 'Male', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+# Mission 1, Lake Verity
+T('PW_SHADOW_S1_GA01', 'GA-01', GAM, [S('GOLBAT', 74), S('BRONZONG', 74), mon('SKUNTANK', 73)])
+T('PW_SHADOW_S1_GA02', 'GA-02', GAF, [S('PURUGLY', 74), S('HONCHKROW', 74), mon('TOXICROAK', 73)])
+# Mission 2, Canalave Library
+T('PW_SHADOW_S2_GA03', 'GA-03', GAM, [S('BRONZOR', 75), S('STUNKY', 75), mon('GOLBAT', 74)])
+T('PW_SHADOW_S2_GA04', 'GA-04', GAF, [S('GLAMEOW', 75), S('MURKROW', 75), S('KADABRA', 75)])
+# Mission 3, the Celestic Town ruins
+T('PW_SHADOW_S3_GA05', 'GA-05', GAM, [S('BRONZONG', 76), S('CHATOT', 76), mon('SKUNTANK', 75)])
+T('PW_SHADOW_S3_GA06', 'GA-06', GAF, [S('HIPPOWDON', 76), S('DRAPION', 76), mon('GOLBAT', 75)])
+# Mission 4, Lake Valor
+T('PW_SHADOW_S4_GA07', 'GA-07', GAM, [S('FLOATZEL', 77), S('GASTRODON', 77), mon('SKUNTANK', 76)])
+T('PW_SHADOW_S4_GA08', 'GA-08', GAF, [S('GALLADE', 77), S('RHYDON', 77), S('WEAVILE', 77)])
+# Mission 5, Snowpoint Temple
+T('PW_SHADOW_S5_GA09', 'GA-09', GAF, [S('ABOMASNOW', 78), S('FROSLASS', 78), mon('GOLBAT', 77)])
+T('PW_SHADOW_S5_MARS', 'MARS', MARS, [S('BRONZONG', 79), S('GOLBAT', 79), S('MAMOSWINE', 79), mon('PURUGLY', 80)],
+  ivs=31)
+# Mission 6, Stark Mountain
+T('PW_SHADOW_S6_GA10', 'GA-10', GAM, [S('MAGMORTAR', 79), S('TORKOAL', 79), mon('SKUNTANK', 78)])
+T('PW_SHADOW_S6_GA11', 'GA-11', GAF, [S('RHYPERIOR', 79), S('CAMERUPT', 79), mon('GOLBAT', 78)])
+T('PW_SHADOW_S6_CHARON', 'CHARON', CHARON, [S('ROTOM_HEAT', 80), S('ELECTIVIRE', 80), S('PORYGON_Z', 80),
+                                            S('BRONZONG', 80)], ivs=31)
+# Mission 7, Fullmoon and Newmoon Islands
+T('PW_SHADOW_S7_GA12', 'GA-12', GAM, [S('GRUMPIG', 80), S('MUSHARNA', 80), mon('SKUNTANK', 79)])
+T('PW_SHADOW_S7_JUPITER', 'JUPITER', JUPITER, [S('BANETTE', 81), S('GENGAR', 81), S('HONCHKROW', 81),
+                                               mon('SKUNTANK', 82)], ivs=31)
+T('PW_SHADOW_S7_GA13', 'GA-13', GAM, [S('HYPNO', 80), S('MISMAGIUS', 80), mon('GOLBAT', 79)])
+# Mission 8, the Galactic HQ
+T('PW_SHADOW_S8_GA14', 'GA-14', GAM, [S('SKUNTANK', 82), S('BRONZONG', 82), mon('GOLBAT', 81)])
+T('PW_SHADOW_S8_GA15', 'GA-15', GAF, [S('TOXICROAK', 82), S('MAGNEZONE', 82), mon('PURUGLY', 81)])
+T('PW_SHADOW_S8_GA16', 'GA-16', GAM, [S('PORYGON_Z', 82), S('WEAVILE', 82), mon('SKUNTANK', 81)])
+T('PW_SHADOW_S8_CHARON', 'CHARON', CHARON, [S('ROTOM_WASH', 83), S('MAGNEZONE', 83), S('PORYGON_Z', 83),
+                                            S('ELECTIVIRE', 83), mon('BRONZONG', 84)], ivs=31)
+# Mission 9, Sendoff Spring
+T('PW_SHADOW_S9_MARS', 'MARS', MARS, [S('BRONZONG', 84), S('MAMOSWINE', 84), S('GOLBAT', 84), mon('PURUGLY', 85)],
+  ivs=31)
+T('PW_SHADOW_S9_JUPITER', 'JUPITER', JUPITER, [S('GENGAR', 84), S('BANETTE', 84), S('HONCHKROW', 84),
+                                               mon('SKUNTANK', 85)], ivs=31)
+# Mission 10, Spear Pillar: Giovanni's second meeting in the Shadow story (the Johto chapter done first) is the one
+# where the armour holds Mewtwonite X
+T('PW_SHADOW_S10_GA18', 'GA-18', GAM, [S('GLISCOR', 86), S('TANGROWTH', 86), mon('SKUNTANK', 85)])
+T('PW_SHADOW_S10_GA19', 'GA-19', GAF, [S('DUSKNOIR', 86), S('YANMEGA', 86), mon('GOLBAT', 85)])
+GIOVANNI_S = [X('NIDOKING', 87, extra=['Dynamax Level: 10']), X('NIDOQUEEN', 87, item='GROUNDIUM_Z'),
+              X('KANGASKHAN', 88, item='KANGASKHANITE'), X('RHYPERIOR', 88, extra=['Tera Type: Steel']),
+              S('TYRANITAR', 88)]
+T('PW_SHADOW_S10_GIOVANNI', 'GIOVANNI', GIO, GIOVANNI_S + [X('MEWTWO_ARMORED', 90, item='PSYCHO_ARMOR')], ivs=31)
+T('PW_SHADOW_S10_GIOVANNI_MEGA', 'GIOVANNI', GIO, GIOVANNI_S + [X('MEWTWO_ARMORED', 90, item='MEWTWONITE_X')],
+  ivs=31)
+
 # ---------------------------------------------------------------- battle partners
 # Their back sprites are the owner's (graphics/trainers/back_pics/pw_shadow_<name>.png, shadow_gfx.py); each gets a
 # trainer pic: (pic name, front png, back png)
@@ -258,6 +313,8 @@ PARTNER_PICS = [
     ('partner_wallace', 'front_pics/champion_wallace.png', 'back_pics/pw_shadow_wallace.png', 'Hoenn'),
     ('partner_zinnia', 'front_pics/zinnia.png', 'back_pics/pw_shadow_zinnia.png', 'Hoenn'),
     ('partner_shelly', 'front_pics/aqua_admin_f.png', 'back_pics/pw_shadow_shelly.png', 'Hoenn'),
+    # Sinnoh: Cynthia recoloured on Cheryl's back (shadow_gfx.py, sinnoh_backs); Barry has his own
+    ('partner_cynthia', 'front_pics/sinnoh/champion_cynthia.png', 'back_pics/pw_shadow_cynthia.png', 'Hoenn'),
 ]
 P_IVS = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
 # PARTNER_PW_SHADOW_<id>: (name, pic, gender, [(species, level)])
@@ -302,6 +359,20 @@ PARTNERS = [
     for g, (name, pic, gender) in enumerate((('MAY', 'TRAINER_PIC_MAY', 'Female'), ('BRENDAN', 'TRAINER_PIC_BRENDAN', 'Male')))
     for st, team in enumerate((('TROPIUS', 'LUDICOLO', 'BLAZIKEN'), ('TROPIUS', 'MAGCARGO', 'SWAMPERT'),
                                ('MAGCARGO', 'PELIPPER', 'SCEPTILE')))
+] + [
+    # Sinnoh: Barry, with the starter strong against the player's (VAR_SN_STARTER_MON: 0 Chimchar, 1 Piplup,
+    # 2 Turtwig, as his own Spear Pillar partner lines have it); a multi partner sends out three
+    (f'BARRY{tier}_{st}', 'BARRY', 'TRAINER_PIC_SINNOH_BARRY', 'Male',
+     [('STARAPTOR', lv0), ('HERACROSS', lv0 + 1), (final, lv0 + 2)])
+    for tier, lv0 in ((1, 74), (7, 80), (9, 83))
+    for st, final in enumerate(('EMPOLEON', 'TORTERRA', 'INFERNAPE'))
+] + [
+    ('CYNTHIA3', 'CYNTHIA', 'TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA', 'Female',
+     [('SPIRITOMB', 76), ('LUCARIO', 76), ('GARCHOMP', 78)]),
+    ('CYNTHIA10', 'CYNTHIA', 'TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA', 'Female',
+     [('SPIRITOMB', 86), ('TOGEKISS', 86), ('GARCHOMP', 88)]),
+    ('CYNTHIA10G', 'CYNTHIA', 'TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA', 'Female',
+     [('LUCARIO', 87), ('TOGEKISS', 87), ('GARCHOMP', 89)]),
 ]
 
 

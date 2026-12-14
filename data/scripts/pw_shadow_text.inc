@@ -4176,3 +4176,1014 @@ PW_Text_ShadowH9_Take::
 	.string "Zinnia: It needs someone. Will you take\n"
 	.string "it, {PLAYER}? If not, I'll carry it to\l"
 	.string "Mable myself.$"
+
+PW_Text_ShadowSM_01::
+	.string "Mable: Sinnoh. People in Galactic\n"
+	.string "colours, back near the lakes.\p"
+	.string "Mable: They call themselves Cipher\n"
+	.string "Galactic now. From what we hear, they\l"
+	.string "joined Cipher to get their old boss\l"
+	.string "back.\p"
+	.string "Mable: They'll need the legendaries for\n"
+	.string "that. Good luck to them. You already\l"
+	.string "sorted that out, didn't you?$"
+
+PW_Text_ShadowSM_02::
+	.string "Mable: Emma's waiting. Looker too,\n"
+	.string "probably. Don't let him cook.$"
+
+PW_Text_ShadowSM_03::
+	.string "Mable: Looker wants to raid the old\n"
+	.string "Galactic building. He sounded… excited.\l"
+	.string "That's never good.$"
+
+PW_Text_ShadowSM_04::
+	.string "Mable: Spear Pillar. I don't know what\n"
+	.string "Cipher wants up there anymore. That's\l"
+	.string "what worries me.$"
+
+PW_Text_ShadowSM_05::
+	.string "Mable: Cyrus, Giovanni and Vesper, all\n"
+	.string "on one mountaintop. And you walked\l"
+	.string "away from it.\p"
+	.string "Mable: I'm buying you dinner. No\n"
+	.string "arguments.$"
+
+PW_Text_ShadowS1_02::
+	.string "Barry: Whoa! {PLAYER}! Sorry! No, wait,\n"
+	.string "not sorry, you were standing there! I'm\l"
+	.string "fining you!\p"
+	.string "Emma: …A friend of yours?\p"
+	.string "Barry: I'm Barry! I heard there's\n"
+	.string "Galactic guys at the lake! At MY lake!\l"
+	.string "Well, our lake! I'm coming!\p"
+	.string "Emma: I'm Emma, International Police.\n"
+	.string "{PLAYER}, ready to start?$"
+
+PW_Text_ShadowS1_03::
+	.string "Emma: The reports say “Cipher\n"
+	.string "Galactic”. Old Team Galactic members\l"
+	.string "who joined Cipher. Let's see what\l"
+	.string "they're after.$"
+
+PW_Text_ShadowS1_04::
+	.string "GA-01: Readings are steady. It's not\n"
+	.string "home, but something's still here.\p"
+	.string "GA-02: Once we control the lake trio,\n"
+	.string "we can open the way. Then the boss\l"
+	.string "comes home.\p"
+	.string "GA-01: Master Cyrus. Back where he\n"
+	.string "belongs.$"
+
+PW_Text_ShadowS1_05::
+	.string "GA-02: You! You're the kid who… who\n"
+	.string "took him from us!\p"
+	.string "Barry: Took him?! He tried to destroy\n"
+	.string "the world! {PLAYER} STOPPED him!$"
+
+PW_Text_ShadowS1_Ga01_Intro::
+	.string "Galactic's not gone. We just changed\n"
+	.string "our clothes.$"
+
+PW_Text_ShadowS1_Ga01_Defeat::
+	.string "It doesn't matter. Cipher will give us\n"
+	.string "what we need.$"
+
+PW_Text_ShadowS1_Ga01_After::
+	.string "The lake trio opened the way once.\n"
+	.string "They'll do it again.$"
+
+PW_Text_ShadowS1_06::
+	.string "Barry: Control the lake trio? Ha! Good\n"
+	.string "luck! Mesprit, Uxie and Azelf don't\l"
+	.string "belong to anybody!\p"
+	.string "Emma: And Cyrus is…?\p"
+	.string "Barry: Gone! Into some weird world!\n"
+	.string "{PLAYER} saw it!$"
+
+PW_Text_ShadowS1_07::
+	.string "Emma: Then there's not much to worry\n"
+	.string "about, is there? The lake trio are free.\l"
+	.string "Their leader's gone. They're chasing a\l"
+	.string "dream.\p"
+	.string "Emma: Still, Cipher doesn't waste its\n"
+	.string "time. Let's keep an eye on them.\p"
+	.string "Barry: I'm in! Every mission! If I'm late,\n"
+	.string "I'll fine myself!\p"
+	.string "Emma: …Okay. {PLAYER}, go tell Mable.$"
+
+PW_Text_ShadowS2_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowS2_03::
+	.string "Looker: Ah! {PLAYER}! My friend! It is I,\n"
+	.string "Looker! You will remember me, yes? From\l"
+	.string "the Galactic case!\p"
+	.string "Emma: Looker is my senior officer. He…\n"
+	.string "asked to come.\p"
+	.string "Looker: Galactic, back again! I could\n"
+	.string "not stay away. I am in disguise. Nobody\l"
+	.string "will know it is me.\p"
+	.string "Emma: You told the librarian your name.\n"
+	.string "Twice.\p"
+	.string "Looker: …Let us go inside.$"
+
+PW_Text_ShadowS2_04::
+	.string "GA-03: “In the beginning, there was\n"
+	.string "only chaos. Then an egg appeared, and\l"
+	.string "from it came the Original One.”\p"
+	.string "GA-04: “The Original One made two\n"
+	.string "beings. Time began to move. Space\l"
+	.string "began to expand.”\p"
+	.string "GA-04: Then it made three more.\n"
+	.string "Emotion, knowledge, willpower.\p"
+	.string "GA-03: Master Cyrus read this exact\n"
+	.string "book. He knew if you control them, you\l"
+	.string "control everything.\p"
+	.string "Looker: And he was wrong! Hold it right\n"
+	.string "there!$"
+
+PW_Text_ShadowS2_BattleGruntGa03_Intro::
+	.string "Looker?! The cop from back then? And\n"
+	.string "the kid?!$"
+
+PW_Text_ShadowS2_BattleGruntGa03_Defeat::
+	.string "Just like old times. We lose.$"
+
+PW_Text_ShadowS2_BattleGruntGa03_After::
+	.string "…$"
+
+PW_Text_ShadowS2_BattleGruntGa04_Intro::
+	.string "I've got the pages. You can't take\n"
+	.string "what's already copied.$"
+
+PW_Text_ShadowS2_BattleGruntGa04_Defeat::
+	.string "…They're already sent anyway.$"
+
+PW_Text_ShadowS2_BattleGruntGa04_After::
+	.string "Cipher's going to help us call them. All\n"
+	.string "of them.$"
+
+PW_Text_ShadowS2_05::
+	.string "Looker: The creation myth. The very\n"
+	.string "same book Team Galactic studied\l"
+	.string "before.\p"
+	.string "Emma: So it's just Galactic doing what\n"
+	.string "Galactic always did? Trying to call\l"
+	.string "Dialga and Palkia?\p"
+	.string "Looker: It seems so. But {PLAYER}\n"
+	.string "stopped that already. Dialga and\l"
+	.string "Palkia answered no one but themselves\l"
+	.string "in the end.\p"
+	.string "Emma: Then they're repeating a plan\n"
+	.string "that already failed. That's… almost\l"
+	.string "sad.\p"
+	.string "Looker: Hmm. Almost. But Cipher is not\n"
+	.string "Galactic. I do not like it.\p"
+	.string "Looker: I will stay in Sinnoh for now.\n"
+	.string "Call me, and Looker will come running!\p"
+	.string "Emma: Thanks, Looker. {PLAYER}, go tell\n"
+	.string "Mable.$"
+
+PW_Text_ShadowS3_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowS3_03::
+	.string "Cynthia: {PLAYER}. Thank you for\n"
+	.string "coming. Grandmother called me this\l"
+	.string "morning.\p"
+	.string "Cynthia: The last time Team Galactic\n"
+	.string "came here, they tried to blow up this\l"
+	.string "shrine. I'd rather not let them have\l"
+	.string "another try.\p"
+	.string "Emma: Cipher Galactic, they're calling\n"
+	.string "themselves now.\p"
+	.string "Cynthia: New name, same people. Let's\n"
+	.string "go.$"
+
+PW_Text_ShadowS3_04::
+	.string "GA-05: The mural's still giving off a\n"
+	.string "signal. Old, but it's there. Time and\l"
+	.string "space, painted in stone.\p"
+	.string "GA-06: Cipher says even a picture can\n"
+	.string "hold an echo. Weird, huh?\p"
+	.string "GA-05: Who cares, as long as it brings\n"
+	.string "him back.\p"
+	.string "Cynthia: That mural is older than this\n"
+	.string "town. Step away from it.\p"
+	.string "GA-06: The Champion! Ugh! Fine, we'll\n"
+	.string "make this quick.$"
+
+PW_Text_ShadowS3_Ga05_Intro::
+	.string "Just let us finish. We're not even\n"
+	.string "taking anything.$"
+
+PW_Text_ShadowS3_Ga05_Defeat::
+	.string "…Fine. The scan's done anyway.$"
+
+PW_Text_ShadowS3_Ga05_After::
+	.string "We're not stealing. We're just\n"
+	.string "listening.$"
+
+PW_Text_ShadowS3_05::
+	.string "Cynthia: “Just listening.” That's an\n"
+	.string "odd thing for a thief to say.\p"
+	.string "Emma: They want to call Dialga and\n"
+	.string "Palkia again, right? To open a way to\l"
+	.string "Cyrus. They said so at the lake.\p"
+	.string "Cynthia: Maybe. But Dialga and Palkia\n"
+	.string "went back to their own dimensions. No\l"
+	.string "one can call them now. Not without the\l"
+	.string "Red Chain, and that was destroyed.\p"
+	.string "Emma: So it can't work.\p"
+	.string "Cynthia: No. It can't.\p"
+	.string "Cynthia: …I just can't shake the\n"
+	.string "feeling that they know that too.$"
+
+PW_Text_ShadowS3_06::
+	.string "Cynthia: I'm probably overthinking it. A\n"
+	.string "historian's habit.\p"
+	.string "Cynthia: If you need me again, {PLAYER},\n"
+	.string "call me. Grandmother's shrine won't\l"
+	.string "protect itself.\p"
+	.string "Emma: Thank you, Cynthia. {PLAYER}, go\n"
+	.string "tell Mable.$"
+
+PW_Text_ShadowS4_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowS4_03::
+	.string "Looker: Two lakes, one night! Cipher is\n"
+	.string "trying to split us up. A classic tactic.\p"
+	.string "Barry: So we split up! Me and Looker\n"
+	.string "take Acuity. You and Emma take Valor.\l"
+	.string "Last one done pays a fine!\p"
+	.string "Looker: I am not paying any fines.\p"
+	.string "Barry: We'll see!$"
+
+PW_Text_ShadowS4_04::
+	.string "GA-08: Azelf's not even here. Doesn't\n"
+	.string "matter. The lake remembers it.\p"
+	.string "Emma: …The lake remembers?$"
+
+PW_Text_ShadowS4_BattleGruntGa08_Intro::
+	.string "Just a few more minutes and the tank's\n"
+	.string "full!$"
+
+PW_Text_ShadowS4_BattleGruntGa08_Defeat::
+	.string "…Take the machine. The tank's already\n"
+	.string "been sent.$"
+
+PW_Text_ShadowS4_BattleGruntGa08_After::
+	.string "We don't need Azelf. We just need what\n"
+	.string "it left behind.$"
+
+PW_Text_ShadowS4_05::
+	.string "Emma: It wasn't trying to catch Azelf.\n"
+	.string "It was draining something out of the\l"
+	.string "water.$"
+
+PW_Text_ShadowS4_06::
+	.string "Barry: {PLAYER}! We won! Acuity's clear!\n"
+	.string "There was this big machine and a tank\l"
+	.string "and…\p"
+	.string "Looker: The label said “ACUITY -\n"
+	.string "KNOWLEDGE”. And it was empty. They had\l"
+	.string "already taken it.\p"
+	.string "Emma: Same here. “Willpower.” Empty.$"
+
+PW_Text_ShadowS4_07::
+	.string "Emma: I don't get it. Azelf and Uxie are\n"
+	.string "fine. Nobody was hurt. Nothing was\l"
+	.string "stolen, really. Just… water?\p"
+	.string "Looker: Strange. Very strange. But no\n"
+	.string "Pokémon is in danger. That is what\l"
+	.string "matters.\p"
+	.string "Barry: Yeah! And {PLAYER} was slower\n"
+	.string "than us! FINE!\p"
+	.string "Emma: …{PLAYER}, go tell Mable.$"
+
+PW_Text_ShadowS5_02::
+	.string "Emma: {PLAYER}! Ready to start? Please.\n"
+	.string "It's so cold.$"
+
+PW_Text_ShadowS5_03::
+	.string "Cynthia: The temple's deepest floor\n"
+	.string "holds Regigigas. Legend says it towed\l"
+	.string "the continents into place.\p"
+	.string "Cynthia: It's been asleep for longer\n"
+	.string "than anyone remembers. I'd like it to\l"
+	.string "stay that way.\p"
+	.string "Emma: Do you think they could wake it?\p"
+	.string "Cynthia: Not without the three Regi.\n"
+	.string "And they aren't here. Let's make sure,\l"
+	.string "though.$"
+
+PW_Text_ShadowS5_04::
+	.string "Mars: Oh. It's you. Of course it's you.\p"
+	.string "Cynthia: Mars. I'd hoped you'd found\n"
+	.string "something better to do.\p"
+	.string "Mars: I did. I found this. Cipher's\n"
+	.string "paying well, and they promised to help\l"
+	.string "us find him.\p"
+	.string "Mars: Master Cyrus left without saying\n"
+	.string "goodbye. I want to ask him why.\p"
+	.string "Emma: You're trying to wake Regigigas?\p"
+	.string "Mars: Wake it? Why would I? It's a big\n"
+	.string "heavy lump. I just need a little of\l"
+	.string "what's inside it.$"
+
+PW_Text_ShadowS5_05::
+	.string "Mars: …And now I have it. Purugly, show\n"
+	.string "these people out.$"
+
+PW_Text_ShadowS5_BattleMars_Intro::
+	.string "You ruined everything once. Don't\n"
+	.string "think I've forgotten.$"
+
+PW_Text_ShadowS5_BattleMars_Defeat::
+	.string "…Still annoying. Still strong. Nothing's\n"
+	.string "changed.$"
+
+PW_Text_ShadowS5_BattleMars_After::
+	.string "Take the machine. Its tank's already\n"
+	.string "gone. I sent it the second it filled.$"
+
+PW_Text_ShadowS5_06::
+	.string "Mars: You know what's funny? We used\n"
+	.string "to want the legendaries. Now we don't\l"
+	.string "even need them.$"
+
+PW_Text_ShadowS5_07::
+	.string "Cynthia: It's still asleep. Unharmed.\p"
+	.string "Emma: Then what did she take? The tank\n"
+	.string "said… “REGIGIGAS - STRENGTH.”\p"
+	.string "Cynthia: Willpower. Knowledge. Now\n"
+	.string "strength. They're labelling them like\l"
+	.string "ingredients.\p"
+	.string "Emma: But no Pokémon's been hurt.\n"
+	.string "Nothing's been caught. Every legendary\l"
+	.string "is right where it should be.\p"
+	.string "Cynthia: …Yes. That's what bothers me.\p"
+	.string "Cynthia: Let's not jump to conclusions.\n"
+	.string "Not yet.\p"
+	.string "Emma: {PLAYER}, go tell Mable.$"
+
+PW_Text_ShadowS6_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowS6_03::
+	.string "Looker: Charon! The slipperiest man in\n"
+	.string "Sinnoh! I arrested him once, at this\l"
+	.string "very mountain, and he still escaped!\p"
+	.string "Emma: You arrested him and he escaped?\p"
+	.string "Looker: …He is very slippery.\p"
+	.string "Looker: He tried to catch Heatran here\n"
+	.string "before. If he has come back, it is for\l"
+	.string "Heatran again. I am certain!$"
+
+PW_Text_ShadowS6_04::
+	.string "Charon: Hehehe… Looker. You always\n"
+	.string "arrive at the most inconvenient\l"
+	.string "moments.\p"
+	.string "Looker: Charon! Back to steal Heatran\n"
+	.string "again!\p"
+	.string "Charon: Heatran? Hehe. Oh, no, no. I'm\n"
+	.string "not foolish enough to try that twice.\p"
+	.string "Charon: Catching a legendary is crude,\n"
+	.string "Looker. You have to feed it, and house\l"
+	.string "it, and it never listens. So\l"
+	.string "inconvenient.\p"
+	.string "Charon: I only need the magma it's been\n"
+	.string "sitting in for a thousand years. It\l"
+	.string "soaks up its power, you see. Like a\l"
+	.string "sponge.\p"
+	.string "Emma: You're draining the lava?\p"
+	.string "Charon: I'm taking a sample. A very\n"
+	.string "concentrated one. Hehe. And it's done.$"
+
+PW_Text_ShadowS6_05::
+	.string "Charon: Now. I'd hate to leave without\n"
+	.string "saying goodbye properly.$"
+
+PW_Text_ShadowS6_BattleCharon_Intro::
+	.string "Science waits for no one. Neither do I.$"
+
+PW_Text_ShadowS6_BattleCharon_Defeat::
+	.string "Hehe… As expected. Ah well. The tank's\n"
+	.string "already gone.$"
+
+PW_Text_ShadowS6_BattleCharon_After::
+	.string "Cyrus wanted to remake the world. I\n"
+	.string "only want to understand it.$"
+
+PW_Text_ShadowS6_06::
+	.string "Charon: Goodbye, Looker. Do try to\n"
+	.string "arrest me properly next time.$"
+
+PW_Text_ShadowS6_07::
+	.string "Looker: CHARON! …Slippery! I told you!$"
+
+PW_Text_ShadowS6_08::
+	.string "Emma: “HEATRAN - MAGMA.” Another tank.\n"
+	.string "Another label.\p"
+	.string "Looker: Hmm. He said he didn't want\n"
+	.string "Heatran. Only what it left in the lava.\l"
+	.string "Like the lakes, and the water.\p"
+	.string "Emma: Then what do they want with all\n"
+	.string "these samples?\p"
+	.string "Looker: I do not know. But I know where\n"
+	.string "Charon used to keep his notes. The old\l"
+	.string "Galactic headquarters in Veilstone.\p"
+	.string "Looker: It is time Looker paid it a\n"
+	.string "visit!\p"
+	.string "Emma: …Let's tell Mable first. {PLAYER},\n"
+	.string "go on.$"
+
+PW_Text_ShadowS7_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowS7_03::
+	.string "Barry: I had the worst dream last\n"
+	.string "night. Some guy in a grey suit, just\l"
+	.string "staring at me. Not saying anything.\l"
+	.string "Creepy!\p"
+	.string "Emma: The sailors have had the same\n"
+	.string "dream. All of them. A man in grey.\p"
+	.string "Barry: …Wait. That's not…\p"
+	.string "Emma: Let's find out. Fullmoon Island\n"
+	.string "first.$"
+
+PW_Text_ShadowS7_04::
+	.string "Barry: Empty again?! These guys are so\n"
+	.string "fast!$"
+
+PW_Text_ShadowS7_05::
+	.string "GA-13: I saw him again. Commander, I\n"
+	.string "saw him. He was just standing there.\p"
+	.string "Jupiter: We all see him. It's the island.\n"
+	.string "Darkrai's nightmares soak into\l"
+	.string "everything here.\p"
+	.string "GA-13: It felt real, though. Like he\n"
+	.string "was… calling us.$"
+
+PW_Text_ShadowS7_06::
+	.string "Jupiter: Oh, look. The brat. Still\n"
+	.string "sticking your nose into Galactic\l"
+	.string "business?\p"
+	.string "Barry: Galactic's GONE! You lost!\p"
+	.string "Jupiter: Galactic lost. Cipher hasn't.\n"
+	.string "And I've got what I came for.$"
+
+PW_Text_ShadowS7_Jupiter_Intro::
+	.string "Let's see how you like nightmares.$"
+
+PW_Text_ShadowS7_Jupiter_Defeat::
+	.string "…Tch. Same as always.$"
+
+PW_Text_ShadowS7_Jupiter_After::
+	.string "You think you've won something? These\n"
+	.string "tanks are just the beginning.$"
+
+PW_Text_ShadowS7_07::
+	.string "Jupiter: That man in grey everyone's\n"
+	.string "dreaming about. You know who it is.\p"
+	.string "Jupiter: He's out there. Somewhere. And\n"
+	.string "soon, he won't have to stay there.$"
+
+PW_Text_ShadowS7_08::
+	.string "Barry: …It's Cyrus. Isn't it. In the\n"
+	.string "dreams.\p"
+	.string "Emma: It can't be. He's in the\n"
+	.string "Distortion World. You both said so.\p"
+	.string "Barry: Yeah! Yeah. And they can't get\n"
+	.string "him out without Giratina, and\l"
+	.string "Giratina's…$"
+
+PW_Text_ShadowS7_09::
+	.string "Barry: …It's fine. Right? Nobody's\n"
+	.string "catching any legendaries. We keep\l"
+	.string "winning.\p"
+	.string "Emma: We keep winning. But they keep\n"
+	.string "getting what they came for.\p"
+	.string "Emma: Looker's been planning something\n"
+	.string "at the old Galactic building. I think\l"
+	.string "it's time.\p"
+	.string "Barry: Count me in! …After I sleep.\n"
+	.string "Without dreams, hopefully.\p"
+	.string "Emma: {PLAYER}, go tell Mable.$"
+
+PW_Text_ShadowS8_02::
+	.string "Emma: {PLAYER}! Ready to start? Get\n"
+	.string "down, he says we're undercover.$"
+
+PW_Text_ShadowS8_03::
+	.string "Looker: Here is the plan. We go in the\n"
+	.string "front door, very quietly, and then we\l"
+	.string "find Charon's laboratory, and then we\l"
+	.string "arrest everyone!\p"
+	.string "Emma: That's not a plan, that's a wish.\p"
+	.string "Looker: It worked last time!$"
+
+PW_Text_ShadowS8_04::
+	.string "Charon: Hehe… Looker sent the child up\n"
+	.string "alone. Typical.$"
+
+PW_Text_ShadowS8_05::
+	.string "Looker: I am here! Charon! I have you\n"
+	.string "now!\p"
+	.string "Charon: Do you? Hehehe. Then let me\n"
+	.string "tell you a secret, since it hardly\l"
+	.string "matters anymore.\p"
+	.string "Charon: You all think we want the\n"
+	.string "legendaries. Even the grunts think so.\l"
+	.string "Poor dears. They think we'll catch\l"
+	.string "Dialga and Palkia and open a door to\l"
+	.string "Cyrus.\p"
+	.string "Charon: But Cipher never wanted the\n"
+	.string "legendaries. Legendaries are hard to\l"
+	.string "catch, hard to hold, hard to control.\p"
+	.string "Charon: We wanted what they DO.\n"
+	.string "Willpower. Knowledge. Emotion.\l"
+	.string "Strength. Dreams. Fire.\p"
+	.string "Charon: Legendary power leaves traces\n"
+	.string "in the places it touches. The lakes,\l"
+	.string "the lava, the islands. We collected\l"
+	.string "them. Refined them.$"
+
+PW_Text_ShadowS8_06::
+	.string "Charon: Essence. The power of a\n"
+	.string "legendary, without the legendary.\l"
+	.string "Ready to pour into any Pokémon we like.\p"
+	.string "Emma: Into a Shadow Pokémon.\p"
+	.string "Charon: Hehe. You catch on quickly. A\n"
+	.string "closed heart has so much room inside\l"
+	.string "it.\p"
+	.string "Looker: You have lied to your own\n"
+	.string "people!\p"
+	.string "Charon: I've told them exactly what\n"
+	.string "they wanted to hear. That's not lying.\l"
+	.string "That's management.$"
+
+PW_Text_ShadowS8_BattleCharon_Intro::
+	.string "One more experiment before I go.$"
+
+PW_Text_ShadowS8_BattleCharon_Defeat::
+	.string "Hehe… As always. Ah well.$"
+
+PW_Text_ShadowS8_BattleCharon_After::
+	.string "The vial was a sample. The real harvest\n"
+	.string "is still to come.$"
+
+PW_Text_ShadowS8_07::
+	.string "Looker: SLIPPERY! Again!$"
+
+PW_Text_ShadowS8_08::
+	.string "Emma: “Final harvest: Spear Pillar. All\n"
+	.string "lines meet there. Time, space and\l"
+	.string "antimatter in one place.”\p"
+	.string "Emma: …We had this all wrong. We kept\n"
+	.string "saying there was nothing to worry\l"
+	.string "about, because the legendaries were\l"
+	.string "safe.\p"
+	.string "Emma: They never needed the\n"
+	.string "legendaries. They needed their power.\l"
+	.string "And we let them collect it, one tank at\l"
+	.string "a time.\p"
+	.string "Looker: We did not let them. We did not\n"
+	.string "know. …But now we do.\p"
+	.string "Emma: The grunts don't know either.\n"
+	.string "They still think this is about bringing\l"
+	.string "Cyrus back.\p"
+	.string "Looker: Then they are being used. Like\n"
+	.string "everyone Cipher touches.\p"
+	.string "Looker: {PLAYER}, tell Mable. And tell\n"
+	.string "Cynthia. Spear Pillar is her mountain\l"
+	.string "too.$"
+
+PW_Text_ShadowS9_02::
+	.string "Emma: {PLAYER}. Ready to start?$"
+
+PW_Text_ShadowS9_03::
+	.string "Cynthia: Emma told me what Charon said.\n"
+	.string "Essence. Legendary power without the\l"
+	.string "legendary.\p"
+	.string "Cynthia: I should have trusted my\n"
+	.string "instincts at the ruins. I'm sorry.\p"
+	.string "Barry: It's not your fault! Nobody\n"
+	.string "knew! …Right?\p"
+	.string "Cynthia: Sendoff Spring is the last\n"
+	.string "place Giratina's power touched our\l"
+	.string "world. If Cipher takes this, they'll\l"
+	.string "have antimatter too.\p"
+	.string "Emma: Then let's not let them.$"
+
+PW_Text_ShadowS9_04::
+	.string "Jupiter: Oh, it's the whole gang. Even\n"
+	.string "the Champion.\p"
+	.string "Mars: You're late. Again. Well, almost.\n"
+	.string "The tank's half full.\p"
+	.string "Cynthia: I'll handle the grunts.\n"
+	.string "{PLAYER}, Barry: the Commanders are\l"
+	.string "yours.\p"
+	.string "Barry: The Commanders?! Both of them?!\n"
+	.string "…YES! LET'S GO!$"
+
+PW_Text_ShadowS9_Mars_Intro::
+	.string "Two kids again. Just like Lake Verity.$"
+
+PW_Text_ShadowS9_Mars_Defeat::
+	.string "…Still. Still not enough.$"
+
+PW_Text_ShadowS9_Mars_After::
+	.string "…$"
+
+PW_Text_ShadowS9_Jupiter_Intro::
+	.string "This time, we're not losing.$"
+
+PW_Text_ShadowS9_Jupiter_Defeat::
+	.string "Ugh. Unbelievable.$"
+
+PW_Text_ShadowS9_Jupiter_After::
+	.string "…$"
+
+PW_Text_ShadowS9_05::
+	.string "GA-17: Commanders! The tank's full! We\n"
+	.string "can bring Master Cyrus back now,\l"
+	.string "right?!$"
+
+PW_Text_ShadowS9_06::
+	.string "GA-17: …Right? That's what Cipher said.\n"
+	.string "That's why we joined.\p"
+	.string "Mars: …Cyrus isn't coming back. Cipher\n"
+	.string "never said they'd bring him. We just…\l"
+	.string "told you that.\p"
+	.string "Jupiter: Mars!\p"
+	.string "Mars: What? It's true. They needed\n"
+	.string "people. People wouldn't come for\l"
+	.string "Cipher. They'd come for Cyrus.\p"
+	.string "Mars: And so would I. That's the stupid\n"
+	.string "part.$"
+
+PW_Text_ShadowS9_07::
+	.string "Jupiter: …Let's go, Mars. Vesper's\n"
+	.string "waiting at the Pillar.$"
+
+PW_Text_ShadowS9_08::
+	.string "Barry: That's… kind of sad. They really\n"
+	.string "miss him, huh.\p"
+	.string "Cynthia: Cyrus never cared for them.\n"
+	.string "And they still followed him. Now Cipher\l"
+	.string "is using that.\p"
+	.string "Emma: Vesper. At Spear Pillar. That's\n"
+	.string "the last harvest.\p"
+	.string "Cynthia: Time, space, antimatter, and\n"
+	.string "everything they've collected. If she\l"
+	.string "combines them at the Pillar… I don't\l"
+	.string "know what will happen. No one does.\p"
+	.string "Barry: Then we go! All of us! Looker\n"
+	.string "too!\p"
+	.string "Emma: All of us. {PLAYER}, go tell Mable.\n"
+	.string "This is it.$"
+
+PW_Text_ShadowS10_02::
+	.string "Emma: {PLAYER}. This is it. Ready?$"
+
+PW_Text_ShadowS10_03::
+	.string "Looker: Grunts on every floor between\n"
+	.string "here and the summit. Barry and I will\l"
+	.string "clear the way!\p"
+	.string "Barry: And you and Cynthia go straight\n"
+	.string "to the top! No stopping! If you stop,\l"
+	.string "I'm fining you DOUBLE!\p"
+	.string "Cynthia: Thank you, both of you.\n"
+	.string "{PLAYER}, let's go.$"
+
+PW_Text_ShadowS10_Ga18_Intro::
+	.string "The Admin said nobody gets up there!$"
+
+PW_Text_ShadowS10_Ga18_Defeat::
+	.string "…Go, then. It's already started.$"
+
+PW_Text_ShadowS10_Ga18_After::
+	.string "…$"
+
+PW_Text_ShadowS10_04::
+	.string "Vesper: {PLAYER}. And the Champion.\n"
+	.string "You're just in time to see the end.\p"
+	.string "Vesper: The lakes, the temple, the\n"
+	.string "mountain, the islands, the spring. All\l"
+	.string "of it, in one place. And now the Pillar\l"
+	.string "itself.\p"
+	.string "Vesper: Time. Space. Antimatter.\n"
+	.string "Everything that made this region,\l"
+	.string "poured into one vial.\p"
+	.string "Cynthia: You don't understand what\n"
+	.string "you're touching. This is where the\l"
+	.string "world began!\p"
+	.string "Vesper: Then it's the perfect place to\n"
+	.string "begin again.$"
+
+PW_Text_ShadowS10_05::
+	.string "Mars: Admin?! What's happening?!\p"
+	.string "Vesper: …That isn't supposed to-$"
+
+PW_Text_ShadowS10_06::
+	.string "Cynthia: The Distortion World! The\n"
+	.string "essence is pulling it open!$"
+
+PW_Text_ShadowS10_07::
+	.string "Jupiter: …M-Master Cyrus?\p"
+	.string "Mars: It's him. It's really him.$"
+
+PW_Text_ShadowS10_08::
+	.string "Cyrus: Someone has been taking pieces\n"
+	.string "of my world. I felt it. Every tank you\l"
+	.string "filled.\p"
+	.string "Vesper: Your world? You're Cyrus.\n"
+	.string "Galactic's lost leader. Your people\l"
+	.string "said they wanted you back. I never\l"
+	.string "planned on it.\p"
+	.string "Cyrus: Then you are as careless as\n"
+	.string "they are.$"
+
+PW_Text_ShadowS10_09::
+	.string "Vesper: Shadow Pokémon. Closed hearts.\n"
+	.string "No fear. No hesitation. Do you see,\l"
+	.string "Cyrus? This is what power looks like.\p"
+	.string "Cyrus: I know exactly what it looks\n"
+	.string "like.\p"
+	.string "Cyrus: A heart closed, so it cannot be\n"
+	.string "hurt. Cannot be moved. Cannot be\l"
+	.string "swayed by anyone.\p"
+	.string "Cyrus: I tried to make myself that. I\n"
+	.string "tried to make the whole world that. A\l"
+	.string "world without spirit.\p"
+	.string "Cyrus: Your Shadow Pokémon are what I\n"
+	.string "wanted to become. And look at them.\l"
+	.string "They are not free. They are only empty.\p"
+	.string "Vesper: Spare me the lecture from a man\n"
+	.string "who lived in a hole.\p"
+	.string "Cyrus: I lived somewhere quiet. It gave\n"
+	.string "me time to think.$"
+
+PW_Text_ShadowS10_10::
+	.string "Emma: {PLAYER}! The machine! While\n"
+	.string "they're fighting, shut it down!$"
+
+PW_Text_ShadowS10_11::
+	.string "Giovanni: And you. I had hoped never to\n"
+	.string "see you again.\p"
+	.string "Giovanni: The child who brought Team\n"
+	.string "Rocket down. You were annoying three\l"
+	.string "years ago, and you're annoying now.\p"
+	.string "Giovanni: But I'll admit it. You have\n"
+	.string "earned some respect. Few people have\l"
+	.string "stood in my way twice.$"
+
+PW_Text_ShadowS10_12::
+	.string "Giovanni: And you. The child from Tohjo\n"
+	.string "Falls, with that Celebi.\p"
+	.string "Giovanni: You stopped me on my way to\n"
+	.string "answer my Executives' call. I've\l"
+	.string "thought about that day more than I'd\l"
+	.string "like.\p"
+	.string "Giovanni: You are a nuisance. But a\n"
+	.string "capable one. I can respect that.$"
+
+PW_Text_ShadowS10_13::
+	.string "Giovanni: And you must be {PLAYER}.$"
+
+PW_Text_ShadowS10_14::
+	.string "Giovanni: My son's rival. The one Team\n"
+	.string "Rocket's Executives keep losing to.$"
+
+PW_Text_ShadowS10_15::
+	.string "Giovanni: The child who ruined Cyrus's\n"
+	.string "grand plan. Cipher keeps a thick file on\l"
+	.string "you.$"
+
+PW_Text_ShadowS10_16::
+	.string "Giovanni: I'm Giovanni. I'd say it's a\n"
+	.string "pleasure, but you've been very\l"
+	.string "inconvenient.\p"
+	.string "Giovanni: Let me show you what Cipher's\n"
+	.string "resources have bought me. My\l"
+	.string "masterpiece.$"
+
+PW_Text_ShadowS10_17::
+	.string "Emma: What… is that?\p"
+	.string "Giovanni: Mewtwo. Made in my\n"
+	.string "laboratories long ago, and lost.\l"
+	.string "Recovered. Improved.\p"
+	.string "Giovanni: This armour amplifies its\n"
+	.string "power and holds anything I choose to\l"
+	.string "give it. Today, I've come to give it\l"
+	.string "something special.$"
+
+PW_Text_ShadowS10_18::
+	.string "Giovanni: {PLAYER}. Again.\p"
+	.string "Giovanni: The last time we met, my son\n"
+	.string "stood beside you. Today, it's the\l"
+	.string "Champion. You do collect allies.$"
+
+PW_Text_ShadowS10_19::
+	.string "Giovanni: You've met Mewtwo. But you\n"
+	.string "haven't seen everything its armour can\l"
+	.string "hold.\p"
+	.string "Giovanni: I've come to give it one more\n"
+	.string "thing.$"
+
+PW_Text_ShadowS10_20::
+	.string "Giovanni: Vesper. You've done well. Your\n"
+	.string "machine has gathered the power of\l"
+	.string "Sinnoh's creators. Cipher Rocket will\l"
+	.string "be taking its share.\p"
+	.string "Vesper: Giovanni! That's not- we\n"
+	.string "agreed-!\p"
+	.string "Giovanni: We agreed I'd have what I\n"
+	.string "needed. I need it now.\p"
+	.string "Cynthia: {PLAYER}. Whatever he wants\n"
+	.string "with that machine, we can't let him\l"
+	.string "have it.\p"
+	.string "Giovanni: The Champion of Sinnoh and\n"
+	.string "the child. Very well. I'll teach you both\l"
+	.string "a lesson.$"
+
+PW_Text_ShadowS10_21::
+	.string "Giovanni: Witness true power.$"
+
+PW_Text_ShadowS10_22::
+	.string "Giovanni: Mewtwo. Show them what the\n"
+	.string "armour was built for.$"
+
+PW_Text_ShadowS10_23::
+	.string "Cynthia: It's still standing! What have\n"
+	.string "they done to it?$"
+
+PW_Text_ShadowS10_BattleGiovanni_Intro::
+	.string "Champion or not, you'll kneel like\n"
+	.string "everyone else.$"
+
+PW_Text_ShadowS10_BattleGiovanni_Defeat::
+	.string "…Hm.$"
+
+PW_Text_ShadowS10_BattleGiovanni_After::
+	.string "…$"
+
+PW_Text_ShadowS10_24::
+	.string "Giovanni: …You fight well together.\n"
+	.string "Better than I expected.\p"
+	.string "Giovanni: But I didn't need to win. I\n"
+	.string "only needed you busy.$"
+
+PW_Text_ShadowS10_25::
+	.string "Giovanni: Remember this armour, child.\n"
+	.string "The next time we meet, it will be\l"
+	.string "holding much more.$"
+
+PW_Text_ShadowS10_26::
+	.string "Giovanni: Twice now. You are becoming a\n"
+	.string "real problem, {PLAYER}. I'll have to\l"
+	.string "think of a proper solution.$"
+
+PW_Text_ShadowS10_27::
+	.string "Vesper: Half. He took half. …It'll have\n"
+	.string "to do.$"
+
+PW_Text_ShadowS10_28::
+	.string "Mars: Master Cyrus… We did all of this\n"
+	.string "to bring you back. We…\p"
+	.string "Cyrus: I know. I heard you. Every time\n"
+	.string "you said my name.\p"
+	.string "Cyrus: You should have found\n"
+	.string "something better to follow.\p"
+	.string "Jupiter: …Are you coming back? With\n"
+	.string "us?$"
+
+PW_Text_ShadowS10_29::
+	.string "Cyrus: This world still disappoints me.\n"
+	.string "It is loud, and messy, and full of\l"
+	.string "hearts that won't stay closed.$"
+
+PW_Text_ShadowS10_30::
+	.string "Cyrus: …But it doesn't need me. And I\n"
+	.string "don't need it. Not yet.$"
+
+PW_Text_ShadowS10_31::
+	.string "Cyrus: That Pokémon of yours. It was\n"
+	.string "Shadow once, wasn't it. I can tell. And\l"
+	.string "it opened again.\p"
+	.string "Cyrus: Interesting.$"
+
+PW_Text_ShadowS10_32::
+	.string "Cynthia: He's alive. And now everyone\n"
+	.string "knows the Distortion World can be\l"
+	.string "opened from this side.\p"
+	.string "Emma: By accident. Vesper didn't mean\n"
+	.string "to do it.\p"
+	.string "Cynthia: That's what frightens me\n"
+	.string "most.$"
+
+PW_Text_ShadowS10_33::
+	.string "Barry: We got every single one! What\n"
+	.string "happened up there?! Tell me\l"
+	.string "everything! Hurry!\p"
+	.string "Looker: Did you arrest anyone?\p"
+	.string "Emma: …It's a long story.$"
+
+PW_Text_ShadowS10_34::
+	.string "Emma: {PLAYER}. Thank you. Giovanni has\n"
+	.string "half of Sinnoh's essence in that\l"
+	.string "armour, and Vesper has the other half.\l"
+	.string "We didn't win this one cleanly.\p"
+	.string "Emma: But nobody fell into the\n"
+	.string "Distortion World. And Mars and Jupiter\l"
+	.string "came down the mountain on their own.$"
+
+PW_Text_ShadowS10_35::
+	.string "Emma: Go tell Mable. She'll want to hear\n"
+	.string "all of it.$"
+
+PW_Text_ShadowS4_Ga07_Intro::
+	.string "Turn around. The lake's busy tonight.$"
+
+PW_Text_ShadowS4_Ga07_Defeat::
+	.string "You can't stop it. It's almost full.$"
+
+PW_Text_ShadowS4_Ga07_After::
+	.string "Go look. There's nothing for you to\n"
+	.string "catch.$"
+
+PW_Text_ShadowS5_Ga09_Intro::
+	.string "The temple's closed. Commander's\n"
+	.string "orders.$"
+
+PW_Text_ShadowS5_Ga09_Defeat::
+	.string "Commander Mars is downstairs. You'll\n"
+	.string "regret this.$"
+
+PW_Text_ShadowS5_Ga09_After::
+	.string "It's cold down there. Colder than up\n"
+	.string "here.$"
+
+PW_Text_ShadowS6_Ga10_Intro::
+	.string "Hot enough for you? Turn back.$"
+
+PW_Text_ShadowS6_Ga10_Defeat::
+	.string "Charon's almost done. You're too late.$"
+
+PW_Text_ShadowS6_Ga10_After::
+	.string "Keep climbing. See what he left you.$"
+
+PW_Text_ShadowS6_Ga11_Intro::
+	.string "This junction's taken.$"
+
+PW_Text_ShadowS6_Ga11_Defeat::
+	.string "Nobody's touching Heatran. Charon's\n"
+	.string "smarter than that.$"
+
+PW_Text_ShadowS6_Ga11_After::
+	.string "He doesn't need it. That's the clever\n"
+	.string "part.$"
+
+PW_Text_ShadowS7_Ga12_Intro::
+	.string "Cresselia's feathers left good dreams\n"
+	.string "here. We're taking them.$"
+
+PW_Text_ShadowS7_Ga12_Defeat::
+	.string "Doesn't matter. The good dreams are\n"
+	.string "the easy part.$"
+
+PW_Text_ShadowS7_Ga12_After::
+	.string "Go on. Sleep well tonight. If you can.$"
+
+PW_Text_ShadowS8_Ga14_Intro::
+	.string "Intruder! Again?!$"
+
+PW_Text_ShadowS8_Ga14_Defeat::
+	.string "Just like before! This building hates\n"
+	.string "us!$"
+
+PW_Text_ShadowS8_Ga14_After::
+	.string "Why does this keep happening here?$"
+
+PW_Text_ShadowS8_Ga15_Intro::
+	.string "Nobody goes upstairs!$"
+
+PW_Text_ShadowS8_Ga15_Defeat::
+	.string "The lab's on the top floor. You won't\n"
+	.string "like it.$"
+
+PW_Text_ShadowS8_Ga15_After::
+	.string "Charon's up there. Good luck.$"
+
+PW_Text_ShadowS8_Ga16_Intro::
+	.string "Back for another raid? Cute.$"
+
+PW_Text_ShadowS8_Ga16_Defeat::
+	.string "Charon's already finished. You're too\n"
+	.string "late. Again.$"
+
+PW_Text_ShadowS8_Ga16_After::
+	.string "Go see for yourself.$"

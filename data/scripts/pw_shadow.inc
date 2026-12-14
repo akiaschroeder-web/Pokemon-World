@@ -97,6 +97,7 @@ PW_Shadow_EventScript_Board:
 	case SHADOW_BOARD_CLOSED, PW_Shadow_EventScript_BoardClosed
 	case SHADOW_BOARD_FIRST_JOHTO, PW_Shadow_EventScript_BoardFirstJohto
 	case SHADOW_BOARD_FIRST_HOENN, PW_Shadow_EventScript_BoardFirstHoenn
+	case SHADOW_BOARD_FIRST_SINNOH, PW_Shadow_EventScript_BoardFirstSinnoh
 	msgbox PW_Text_ShadowMable_Close, MSGBOX_DEFAULT
 	applymovement LOCALID_PW_SHADOW_PC_MABLE, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
@@ -115,7 +116,13 @@ PW_Shadow_EventScript_BoardFirstJohto:
 PW_Shadow_EventScript_BoardFirstHoenn:
 	msgbox PW_Text_ShadowHM_01, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardFirstSinnoh:
+	msgbox PW_Text_ShadowSM_01, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
 PW_Shadow_EventScript_BoardOpen:
+	goto_if_eq VAR_0x8006, SHADOW_S10, PW_Shadow_EventScript_BoardOpenS10
+	goto_if_eq VAR_0x8006, SHADOW_S8, PW_Shadow_EventScript_BoardOpenS8
+	goto_if_ge VAR_0x8006, SHADOW_S1, PW_Shadow_EventScript_BoardOpenSinnoh
 	goto_if_eq VAR_0x8006, SHADOW_H10, PW_Shadow_EventScript_BoardOpenH10
 	goto_if_ge VAR_0x8006, SHADOW_H1, PW_Shadow_EventScript_BoardOpenHoenn
 	goto_if_eq VAR_0x8006, SHADOW_J10, PW_Shadow_EventScript_BoardOpenJ10
@@ -136,6 +143,16 @@ PW_Shadow_EventScript_BoardOpenHoenn:
 PW_Shadow_EventScript_BoardOpenH10:
 	msgbox PW_Text_ShadowHM_03, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenSinnoh:
+	goto_if_gt VAR_0x8006, SHADOW_S10, PW_Shadow_EventScript_BoardOpenOther
+	msgbox PW_Text_ShadowSM_02, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenS8:
+	msgbox PW_Text_ShadowSM_03, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenS10:
+	msgbox PW_Text_ShadowSM_04, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
 PW_Shadow_EventScript_BoardOpenOther:
 	msgbox PW_Text_ShadowMable_Open, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
@@ -151,6 +168,7 @@ PW_Shadow_EventScript_BoardCollect:
 	call_if_eq VAR_0x8008, SHADOW_K10, PW_Shadow_EventScript_CollectK10
 	call_if_eq VAR_0x8006, SHADOW_J10, PW_Shadow_EventScript_CollectJ10
 	call_if_eq VAR_0x8006, SHADOW_H10, PW_Shadow_EventScript_CollectH10
+	call_if_eq VAR_0x8006, SHADOW_S10, PW_Shadow_EventScript_CollectS10
 	special PW_ShadowRewardInfo
 	giveitem VAR_0x8006, VAR_0x8007
 	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_Board
@@ -171,6 +189,9 @@ PW_Shadow_EventScript_CollectExtraDone:
 	call_if_eq VAR_0x8008, SHADOW_K10, PW_Shadow_EventScript_MableAfterK10
 	goto PW_Shadow_EventScript_Board
 
+PW_Shadow_EventScript_CollectS10:
+	msgbox PW_Text_ShadowSM_05, MSGBOX_DEFAULT
+	return
 PW_Shadow_EventScript_CollectH10:
 	special PW_ShadowBufferStrings
 	msgbox PW_Text_ShadowHM_04, MSGBOX_DEFAULT
