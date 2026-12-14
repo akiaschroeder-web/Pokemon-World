@@ -198,6 +198,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_Cell",
       "flag": "FLAG_KALOS_CELLS_START + 98"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_J9_J18",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 57,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_J9_Trainer_j18",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 46"
     }
   ],
   "warp_events": [

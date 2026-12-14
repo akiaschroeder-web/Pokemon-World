@@ -741,6 +741,12 @@ gSpecials::
 	def_special PW_ShadowDexCounts
 	def_special PW_ShadowAuraTint
 	def_special PW_ShadowGiveShadowMon
+	def_special PW_ShadowMakeWildShadow
+	def_special PW_ShadowWildSnagged
+	def_special PW_ShadowSilverStarter
+	def_special PW_ShadowHasShadowSpecies
+	def_special PW_ShadowMetLugia
+	def_special PW_ShadowRewardExtra
 	def_special PW_KalosRoyaleAfterWin
 	def_special PW_KalosCellCount
 	def_special PW_KalosChampIsSerena

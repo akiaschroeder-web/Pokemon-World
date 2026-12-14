@@ -593,6 +593,97 @@ def partner_backs():
         save_back(name, back64(grid_frames(BACKS + f, row)))
 
 
+# The Johto chapter's battle partners' backs, redrawn at Gen 3 scale on the nearest Heart & Soul / Kanto back
+# (each 64x64 frame; their four frames and a fifth, the first again):
+#   Silver: Ethan's back (ethan_hns.png) with the cap and hair made his long red hair, falling over the collar,
+#           the jacket black and the backpack gone.
+#   Whitney: Lyra's back (lyra.png) with the hat and pigtails pink hair, the red top white.
+#   Ariana: Erika's back (pw_shadow_erika.png) with the bob red and grown past the shoulders, the kimono her white
+#           uniform and the obi black.
+HAIR_ROWS = 38    # rows above this in a frame are the head
+
+
+def _remap_frames(src, nframes, head_map, body_map, pal_set):
+    im = Image.open(BACK_OUT + src)
+    pal = im.getpalette()[:48]
+    for i, rgb in pal_set.items():
+        pal[i * 3:i * 3 + 3] = list(rgb)
+    px = im.load()
+    for k in range(nframes):
+        for y in range(64):
+            for x in range(64):
+                v = px[x, y + 64 * k]
+                m = head_map if y < HAIR_ROWS else body_map
+                if v in m:
+                    px[x, y + 64 * k] = m[v]
+    return im, pal
+
+
+def _grow_hair(im, nframes, hair, dark, length, rows=HAIR_ROWS):
+    """long hair: below the head, each column with hair at its foot grows down over the body (not past it)"""
+    px = im.load()
+    hairs = set(hair) | {dark}
+    for k in range(nframes):
+        for x in range(64):
+            foot = None
+            for y in range(rows - 1, -1, -1):
+                if px[x, y + 64 * k] in hairs:
+                    foot = y
+                    break
+            if foot is None or foot < rows - 12:
+                continue
+            n = length + (3 if x % 4 == 1 else 0) - (2 if x % 5 == 3 else 0)
+            for y in range(foot + 1, min(foot + 1 + n, 64)):
+                if px[x, y + 64 * k] == 0:
+                    break
+                px[x, y + 64 * k] = dark if y == foot + n or y == 63 else hair[0]
+        # outline the grown locks where they meet the body
+        for y in range(rows, 64):
+            for x in range(1, 63):
+                v = px[x, y + 64 * k]
+                if v == hair[0] and (px[x - 1, y + 64 * k] not in hairs or px[x + 1, y + 64 * k] not in hairs):
+                    px[x, y + 64 * k] = dark
+
+
+def _save_indexed_back(name, im, pal, nframes):
+    sheet = Image.new('P', (64, 64 * 5), 0)
+    sheet.putpalette(pal + [0] * (768 - len(pal)))
+    for k in range(5):
+        src = k if k < nframes else 0
+        sheet.paste(im.crop((0, 64 * src, 64, 64 * src + 64)), (0, 64 * k))
+    sheet.info['transparency'] = 0
+    sheet.save(BACK_OUT + 'pw_shadow_%s.png' % name)
+
+
+def johto_backs():
+    # Silver, from Ethan: 1/3/4/5 in the head are the cap and hair -> his reds; the jacket black
+    head = {3: 3, 5: 1, 4: 4, 1: 1, 12: 3, 13: 1, 7: 1, 6: 4, 14: 3}
+    body = {7: 7, 6: 6, 14: 14, 13: 7, 5: 14, 4: 6, 3: 14}
+    pal = {1: (200, 48, 48), 3: (120, 24, 32), 4: (240, 104, 88), 7: (52, 52, 64), 6: (96, 96, 112),
+           14: (28, 28, 36), 15: (200, 48, 48)}
+    im, p = _remap_frames('ethan_hns.png', 4, head, body, pal)
+    im.putpalette(p + [0] * (768 - len(p)))
+    _grow_hair(im, 4, [1], 3, 6)
+    _save_indexed_back('silver', im, p, 4)
+    # Whitney, from Lyra: the hat (1, 4) and its red band, and the hair -> pinks; the red top white
+    head = {1: 7, 4: 8, 10: 7, 9: 8, 11: 12, 7: 7, 8: 8, 12: 12}
+    body = {10: 1, 9: 9, 11: 11}
+    pal = {7: (248, 152, 192), 8: (216, 96, 152), 12: (128, 40, 88), 1: (244, 244, 244), 9: (200, 200, 212),
+           11: (128, 128, 140)}
+    im, p = _remap_frames('lyra.png', 4, head, body, pal)
+    im.putpalette(p + [0] * (768 - len(p)))
+    _save_indexed_back('whitney', im, p, 4)
+    # Ariana, from Erika: the hair red and long; the kimono white, the obi and hairband black
+    head = {1: 1, 2: 2, 4: 14}
+    body = {13: 13, 12: 12, 11: 11, 4: 4, 14: 14}
+    pal = {1: (136, 32, 40), 2: (216, 72, 64), 13: (240, 240, 244), 12: (200, 200, 210), 11: (140, 140, 152),
+           4: (56, 56, 64), 14: (24, 24, 32)}
+    im, p = _remap_frames('pw_shadow_erika.png', 5, head, body, pal)
+    im.putpalette(p + [0] * (768 - len(p)))
+    _grow_hair(im, 5, [2], 1, 10, rows=30)
+    _save_indexed_back('ariana', im, p, 5)
+
+
 if __name__ == '__main__':
     cipher_grunts()
     vesper_front()
@@ -601,3 +692,4 @@ if __name__ == '__main__':
     vesper_overworld_save()
     emma_overworld_save()
     partner_backs()
+    johto_backs()

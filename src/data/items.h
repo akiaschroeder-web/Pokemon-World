@@ -8690,6 +8690,42 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LustrousOrb,
     },
 
+    // Pokémon World: the Shadow story (Johto). Not obtainable yet; its five slots (Mega Stone, Wishing Star,
+    // Shadow Heart, ...) come later
+    [ITEM_PSYCHO_ARMOR] =
+    {
+        .name = ITEM_NAME("Psycho Armor"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Armor for Mewtwo.\n"
+            "Mewtwo holding it\n"
+            "becomes Armored."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 0,
+        .iconPic = gItemIcon_Plate,
+        .iconPalette = gItemIconPalette_IronPlate,
+    },
+
+    [ITEM_SHADOW_HEART] =
+    {
+        .name = ITEM_NAME("Shadow Heart"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "A dark crystal that\n"
+            "pulses like a\n"
+            "heartbeat."),
+        .pocket = POCKET_KEY_ITEMS,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Gem,
+        .iconPalette = gItemIconPalette_DarkGem,
+    },
+
     [ITEM_GRISEOUS_ORB] =
     {
         .name = ITEM_NAME("Griseous Orb"),

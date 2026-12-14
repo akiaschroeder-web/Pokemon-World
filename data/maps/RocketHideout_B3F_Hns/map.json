@@ -236,6 +236,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "RocketHideout_B3F_Hns_EventScript_Murkrow",
       "flag": "FLAG_HIDE_ROCKETHIDEOUT3_MURKROWSTAIRS"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_J4_PROTON3",
+      "graphics_id": "OBJ_EVENT_GFX_HNS_PROTON",
+      "x": 3,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_ShadowGen_J4_Talk_proton3",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 24"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_J4_SILVER3",
+      "graphics_id": "OBJ_EVENT_GFX_HNS_SILVER",
+      "x": 2,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 24"
     }
   ],
   "warp_events": [

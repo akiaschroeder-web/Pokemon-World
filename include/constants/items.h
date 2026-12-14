@@ -1202,7 +1202,9 @@ enum __attribute__((packed)) Item
     ITEM_COLRESS_MCHN = 998,
     ITEM_DROPPED_ITEM = 999,
     // END UNOVA2_ITEMS
-    ITEMS_COUNT = ITEM_DROPPED_ITEM + 1,
+    ITEM_PSYCHO_ARMOR = 1000,   // Pokémon World: the Shadow story (Johto): Mewtwo holding it is Armored Mewtwo
+    ITEM_SHADOW_HEART = 1001,   // Pokémon World: the Shadow story (Johto): a key item for Mewtwo (not obtainable yet)
+    ITEMS_COUNT = ITEM_SHADOW_HEART + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

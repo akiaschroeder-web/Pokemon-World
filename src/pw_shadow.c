@@ -16,6 +16,7 @@
 #include "constants/rgb.h"
 #include "pokemon.h"
 #include "pokedex.h"
+#include "pokemon_storage_system.h"
 #include "random.h"
 #include "constants/battle_partner.h"
 #include "constants/maps.h"
@@ -63,6 +64,26 @@ struct ShadowMission
     bool8 built;        // in the game yet (the rest show "No leads yet")
 };
 
+static bool32 IsClosed(u32 mission);
+
+// The missions after Kanto's are generated (tools/pokemon_world/shadow_missions -> src/data/pw_shadow_gen.h):
+// who shows when (a FLAG_SHADOW_GEN_VIS_START flag each) and the scenes that wait on a map for a step
+enum { GEN_VIS_RANGE, GEN_VIS_MEET, GEN_VIS_WAITING, GEN_TRIG };
+struct ShadowGenVis
+{
+    u8 kind;
+    u8 mission;
+    u16 lo, hi;     // GEN_VIS_RANGE / GEN_TRIG: the steps it shows (fires) in; hi 0xFFFF = to the end
+};
+struct ShadowGenFrame
+{
+    u8 mission;
+    u8 step;
+    u8 mapGroup, mapNum;
+    const u8 *script;
+};
+#include "data/pw_shadow_gen.h"
+
 static const struct ShadowMission sMissions[SHADOW_REGIONS][SHADOW_MISSIONS] =
 {
     [SHADOW_REGION_KANTO] =
@@ -88,6 +109,15 @@ static const struct ShadowMission sMissions[SHADOW_REGIONS][SHADOW_MISSIONS] =
         {COMPOUND_STRING("Pallet Town"), COMPOUND_STRING("Cipher is going\nafter Professor Oak."),
          COMPOUND_STRING("Route 1"), 50, ITEM_MASTER_BALL, 1, TRUE},
     },
+    PW_SHADOW_GEN_MISSIONS
+};
+
+// a second reward item (VAR_0x8006 / 0x8007 after PW_ShadowRewardExtra)
+static const struct { u8 mission; u16 item; u8 count; } sExtraRewards[] =
+{
+    {SHADOW_J3, ITEM_SHINY_STONE, 1},
+    {SHADOW_J7, ITEM_FULL_RESTORE, 3},
+    {SHADOW_J8, ITEM_ABILITY_PATCH, 1},
 };
 
 static const u8 *const sRegionNames[SHADOW_REGIONS] =
@@ -148,6 +178,8 @@ static bool32 PrerequisitesDone(u32 mission)
     case SHADOW_K8:
         return !KantoTimeSkip_IsActive() || FlagGet(FLAG_RETURNED_MACHINE_PART);   // the Magnet Train running
     }
+    if (region != SHADOW_REGION_KANTO)
+        return GenPrerequisites(mission);
     return TRUE;
 }
 
@@ -204,6 +236,36 @@ bool8 PW_ShadowVisFlag(u16 id)
             && PlayerHasFollowerNPC();
     }
     return PW_ShadowVisFlagKanto(id);    // FLAG_SHADOW_VIS_SCENE and the rest: hidden
+}
+
+// a generated mission's person ("hidden" unless...) or trigger ("fires" if...)
+bool8 PW_ShadowGenVisFlag(u16 id)
+{
+    const struct ShadowGenVis *v;
+    u32 state, step = VarGet(VAR_PW_SHADOW_STEP);
+    bool32 shown;
+
+    if (id - FLAG_SHADOW_GEN_VIS_START >= ARRAY_COUNT(sGenVis))
+        return TRUE;
+    v = &sGenVis[id - FLAG_SHADOW_GEN_VIS_START];
+    state = GetMissionState(v->mission);
+    switch (v->kind)
+    {
+    case GEN_VIS_MEET:      // Emma waiting (or waiting to be found again)
+        shown = state == SHADOW_STATE_OPEN || state == SHADOW_STATE_BUSY
+             || (state == SHADOW_STATE_ACTIVE && !PlayerHasFollowerNPC());
+        break;
+    case GEN_VIS_WAITING:   // the people with her before the meeting
+        shown = state == SHADOW_STATE_OPEN || state == SHADOW_STATE_BUSY
+             || (state == SHADOW_STATE_ACTIVE && step <= SHADOW_STEP_GEN);
+        break;
+    default:                // in these steps of it
+        shown = state == SHADOW_STATE_ACTIVE && step >= v->lo && step <= v->hi;
+        break;
+    }
+    if (v->kind == GEN_TRIG)
+        return shown;
+    return !shown;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -328,6 +390,11 @@ void PW_ShadowBoardSelect(void)
         }
         BOARD_EXPANDED ^= 1 << r;
         gSpecialVar_Result = SHADOW_BOARD_TOGGLE;
+        if (r == SHADOW_REGION_JOHTO && !FlagGet(FLAG_PW_SHADOW_JOHTO_MABLE))
+        {
+            FlagSet(FLAG_PW_SHADOW_JOHTO_MABLE);
+            gSpecialVar_Result = SHADOW_BOARD_FIRST_JOHTO;
+        }
         return;
     }
     gSpecialVar_0x8006 = row - SHADOW_BOARD_MISSION;
@@ -351,6 +418,23 @@ void PW_ShadowRewardInfo(void)
     gSpecialVar_0x8008 = gSpecialVar_0x8006;
     gSpecialVar_0x8006 = m->item;
     gSpecialVar_0x8007 = m->count;
+}
+
+// special: VAR_0x8008 = the mission -> VAR_RESULT TRUE and VAR_0x8006 / 0x8007 its second item, if it has one
+void PW_ShadowRewardExtra(void)
+{
+    u32 i;
+
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < ARRAY_COUNT(sExtraRewards); i++)
+    {
+        if (sExtraRewards[i].mission == gSpecialVar_0x8008)
+        {
+            gSpecialVar_0x8006 = sExtraRewards[i].item;
+            gSpecialVar_0x8007 = sExtraRewards[i].count;
+            gSpecialVar_Result = TRUE;
+        }
+    }
 }
 
 // special: VAR_0x8008 = the mission, its item given: the BP (STR_VAR_3) and "collected"
@@ -758,7 +842,7 @@ void PW_ShadowMeetText(void)
 void PW_ShadowStartMission(void)
 {
     VarSet(VAR_PW_SHADOW_MISSION, gSpecialVar_0x8004 + 1);
-    VarSet(VAR_PW_SHADOW_STEP, SHADOW_STEP_JOINED);
+    VarSet(VAR_PW_SHADOW_STEP, gSpecialVar_0x8004 / 16 == SHADOW_REGION_KANTO ? SHADOW_STEP_JOINED : SHADOW_STEP_GEN);
     if (gSpecialVar_0x8004 == SHADOW_K10)   // Vesper's Boss: one of the three birds, at random
     {
         u32 bird = Random() % 3;
@@ -886,6 +970,18 @@ const u8 *PW_ShadowFrameScript(void)
 
     if (VarGet(VAR_PW_SHADOW_MISSION) == 0)
         return NULL;
+    if (VarGet(VAR_PW_SHADOW_MISSION) - 1 >= 16)    // a generated mission's scene waiting on this map
+    {
+        u32 i, mission = VarGet(VAR_PW_SHADOW_MISSION) - 1;
+        if (!PlayerHasFollowerNPC())
+            return NULL;
+        for (i = 0; i < ARRAY_COUNT(sGenFrames); i++)
+            if (sGenFrames[i].mission == mission && sGenFrames[i].step == step
+             && gSaveBlock1Ptr->location.mapGroup == sGenFrames[i].mapGroup
+             && gSaveBlock1Ptr->location.mapNum == sGenFrames[i].mapNum)
+                return sGenFrames[i].script;
+        return NULL;
+    }
     if (step == SHADOW_STEP_K2_HOME && ON_MAP(MAP_TWO_ISLAND))
         return PW_Shadow_EventScript_K2Home;
     if (step == SHADOW_STEP_K4_BACK && ON_MAP(MAP_FIVE_ISLAND_ROCKET_WAREHOUSE))
@@ -1023,4 +1119,55 @@ bool32 PW_ShadowKeepFireRedMap(u32 group, u32 num)
         return FALSE;
     return num == MAP_NUM(MAP_ROCKET_HIDEOUT_B1F) || num == MAP_NUM(MAP_ROCKET_HIDEOUT_B2F)
         || num == MAP_NUM(MAP_ROCKET_HIDEOUT_B3F) || num == MAP_NUM(MAP_ROCKET_HIDEOUT_B4F);
+}
+
+// ---------------------------------------------------------------------------------------------
+// The generated missions' specials
+
+// special, after setwildbattle: the wild Pokémon is a Shadow Pokémon (VAR_0x8004 TRUE: shiny)
+void PW_ShadowMakeWildShadow(void)
+{
+    struct Pokemon *mon = &gEnemyParty[0];
+    bool32 shiny = gSpecialVar_0x8004;
+
+    if (shiny)
+        SetMonData(mon, MON_DATA_IS_SHINY, &shiny);
+    ClearBattleShadowInfo();
+    SetBattleShadowInfo(GetMonData(mon, MON_DATA_PERSONALITY), MakeMonShadow(mon, SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+    CalculateMonStats(mon);
+}
+
+// specialvar: was the wild Shadow Pokémon snagged?
+u16 PW_ShadowWildSnagged(void)
+{
+    return gBattleOutcome == B_OUTCOME_CAUGHT;
+}
+
+// specialvar: Silver's starter line, as in his Johto battles (VAR_HNS_STARTER_MON):
+// 0 Typhlosion, 1 Feraligatr, 2 Meganium (PARTNER_PW_SHADOW_SILVER_0..2)
+u16 PW_ShadowSilverStarter(void)
+{
+    u32 v = VarGet(VAR_HNS_STARTER_MON);
+    return v <= 2 ? v : 0;
+}
+
+// specialvar: VAR_0x8004 = a species: does the player have it as a Shadow Pokémon (party or boxes)?
+u16 PW_ShadowHasShadowSpecies(void)
+{
+    u32 i, j, species = gSpecialVar_0x8004;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == species && IsMonShadow(&gPlayerParty[i]))
+            return TRUE;
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+        for (j = 0; j < IN_BOX_COUNT; j++)
+            if (GetBoxMonDataAt(i, j, MON_DATA_SPECIES) == species && IsBoxMonShadow(GetBoxedMonPtr(i, j)))
+                return TRUE;
+    return FALSE;
+}
+
+// specialvar: has the player met Johto's Lugia (caught, or beaten in the Whirl Islands)?
+u16 PW_ShadowMetLugia(void)
+{
+    return FlagGet(FLAG_HNS_CAUGHT_LUGIA) || FlagGet(FLAG_HNS_DEFEATED_LUGIA);
 }

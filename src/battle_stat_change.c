@@ -815,6 +815,7 @@ static bool32 CanAbilityPreventStatLoss(enum Ability ability)
     case ABILITY_CLEAR_BODY:
     case ABILITY_FULL_METAL_BODY:
     case ABILITY_WHITE_SMOKE:
+    case ABILITY_PSYCHO_ARMOR:
         return TRUE;
     default:
         return FALSE;

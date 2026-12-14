@@ -500,6 +500,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_Cell",
       "flag": "FLAG_KALOS_CELLS_START + 40"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_J7_JASMINE",
+      "graphics_id": "OBJ_EVENT_GFX_HNS_JASMINE",
+      "x": 15,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_ShadowGen_J7_Talk_jasmine",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 39"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_J7_ARIANA",
+      "graphics_id": "OBJ_EVENT_GFX_HNS_ARIANA",
+      "x": 15,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 39"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_J7_J15",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 16,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 40"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_J7_J16",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 14,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 40"
     }
   ],
   "warp_events": [

@@ -1874,9 +1874,16 @@
 #define FLAG_SHADOW_K10_EMMA                    (FLAG_SHADOW_START + 0x21)    // the double with Emma won
 #define FLAG_PW_OAK_KIDNAPPED                   (FLAG_SHADOW_START + 0x22)    // Professor Oak taken by Vesper (Mission 10); cleared when he is rescued (the end game)
 #define FLAG_SHADOW_DAISY_MET                   (FLAG_SHADOW_START + 0x23)    // Daisy's first talk at Oak's desk
+#define FLAG_PW_SHADOW_JOHTO_LUGIA_SNAGGED      (FLAG_SHADOW_START + 0x24)    // Johto Mission 10: Shadow Lugia snagged from Vesper
+#define FLAG_PW_SHADOW_JOHTO_DONE               (FLAG_SHADOW_START + 0x25)    // Johto Mission 10 finished (Giovanni met at the Radio Tower)
+#define FLAG_PW_SHADOW_SINNOH_DONE              (FLAG_SHADOW_START + 0x26)    // Sinnoh Mission 10 finished (Giovanni met past the Ultra Wormhole)
+#define FLAG_PW_SHADOW_JOHTO_MABLE              (FLAG_SHADOW_START + 0x27)    // Mable's first lines on the Johto tab
 // computed (src/pw_shadow.c, PW_ShadowVisFlag): "hidden" for a person, "fires" for a trigger
 #define FLAG_SHADOW_VIS_START                   0x3C00
 #define FLAG_SHADOW_VIS_COUNT                   0x40
+// the generated missions' people and triggers (src/data/pw_shadow_gen.h, PW_ShadowGenVisFlag)
+#define FLAG_SHADOW_GEN_VIS_START               0x3C40
+#define FLAG_SHADOW_GEN_VIS_COUNT               0x1C0
 #define FLAG_SHADOW_VIS_PC_EMMA                 (FLAG_SHADOW_VIS_START + 0)   // One Island Center: Emma, until the intro
 #define FLAG_SHADOW_VIS_PC_MABLE                (FLAG_SHADOW_VIS_START + 1)   // One Island Center: Mable
 #define FLAG_SHADOW_VIS_K1_EMMA                 (FLAG_SHADOW_VIS_START + 2)   // Three Island: Emma waiting

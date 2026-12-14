@@ -27,6 +27,17 @@
 #define SHADOW_K9               SHADOW_MISSION(SHADOW_REGION_KANTO, 9)
 #define SHADOW_K10              SHADOW_MISSION(SHADOW_REGION_KANTO, 10)
 
+#define SHADOW_J1               SHADOW_MISSION(SHADOW_REGION_JOHTO, 1)
+#define SHADOW_J2               SHADOW_MISSION(SHADOW_REGION_JOHTO, 2)
+#define SHADOW_J3               SHADOW_MISSION(SHADOW_REGION_JOHTO, 3)
+#define SHADOW_J4               SHADOW_MISSION(SHADOW_REGION_JOHTO, 4)
+#define SHADOW_J5               SHADOW_MISSION(SHADOW_REGION_JOHTO, 5)
+#define SHADOW_J6               SHADOW_MISSION(SHADOW_REGION_JOHTO, 6)
+#define SHADOW_J7               SHADOW_MISSION(SHADOW_REGION_JOHTO, 7)
+#define SHADOW_J8               SHADOW_MISSION(SHADOW_REGION_JOHTO, 8)
+#define SHADOW_J9               SHADOW_MISSION(SHADOW_REGION_JOHTO, 9)
+#define SHADOW_J10              SHADOW_MISSION(SHADOW_REGION_JOHTO, 10)
+
 // a mission's state (specialvar PW_ShadowMissionState, VAR_0x8004 = the mission)
 #define SHADOW_STATE_NO_LEADS   0   // its prerequisites aren't done (or it isn't written yet)
 #define SHADOW_STATE_OPEN       1   // Emma is waiting at the spot
@@ -46,6 +57,8 @@
 #define SHADOW_STEP_K10_DAISY   6   // Mission 10: the lab after Vesper leaves
 #define SHADOW_STEP_K7_GATE     7   // Mission 7: back at the gate for the ending
 #define SHADOW_STEP_K10_ADMIN   8   // Mission 10: the lab, staged around Vesper at its far end
+// the generated missions (Johto on; tools/pokemon_world/shadow_missions): the meeting, then step n at GEN + n
+#define SHADOW_STEP_GEN         0x10
 
 // Mable's board (special PW_ShadowBoardBuild / PW_ShadowBoardSelect): the list's ids
 #define SHADOW_BOARD_HEADER     0x100   // + region
@@ -59,5 +72,6 @@
 #define SHADOW_BOARD_BUSY       5
 #define SHADOW_BOARD_COLLECT    6
 #define SHADOW_BOARD_CLOSED     7
+#define SHADOW_BOARD_FIRST_JOHTO 8  // the Johto tab opened the first time: Mable's word on it
 
 #endif // GUARD_CONSTANTS_PW_SHADOW_H

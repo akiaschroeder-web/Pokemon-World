@@ -20918,6 +20918,70 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formChangeTable = sMewtwoFormChangeTable,
     },
 #endif //P_MEGA_EVOLUTIONS
+    // Pokémon World: the Shadow story (Johto): Mewtwo holding the Psycho Armor. Mewtwo's stats with +20 Attack,
+    // +30 Defense and +30 Sp. Def (the Claude Doc "Shadow Pokémon Story — Johto Script")
+    [SPECIES_MEWTWO_ARMORED] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 130,
+        .baseDefense   = 120,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 154,
+        .baseSpDefense = 120,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR, ABILITY_PSYCHO_ARMOR },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Mewtwo"),
+        .cryId = CRY_MEWTWO,
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 20,
+        .weight = 1220,
+        .description = COMPOUND_STRING(
+            "Mewtwo sealed inside armor built to\n"
+            "restrain its power. Team Rocket made the\n"
+            "armor; it now serves only Giovanni."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoArmored,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .frontAnimDelay = 10,
+        .enemyMonElevation = 3,
+        .backPic = gMonBackPic_MewtwoArmored,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoArmored,
+        .shinyPalette = gMonShinyPalette_MewtwoArmored,
+        .iconSprite = gMonIcon_Mewtwo,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Mewtwo)
+        .isRestrictedLegendary = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoArmoredFormChangeTable,
+    },
 #endif //P_FAMILY_MEWTWO
 
 #if P_FAMILY_MEW

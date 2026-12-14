@@ -342,6 +342,8 @@ enum __attribute__((packed)) Ability
     ABILITY_SPICY_SPRAY = 318,
     ABILITY_AURA_GUARD = 319,
     ABILITY_GALE_OF_DARKNESS = 320,   // Pokémon World: Shadow Lugia's (Shadow Sky)
+    ABILITY_PSYCHO_ARMOR = 321,       // Pokémon World: Armored Mewtwo's
+    ABILITY_SHADOW_AURA = 322,        // Pokémon World: Shadow Mewtwo's
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

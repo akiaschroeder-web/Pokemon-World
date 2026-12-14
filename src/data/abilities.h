@@ -1823,6 +1823,27 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 8,
     },
 
+    [ABILITY_PSYCHO_ARMOR] =
+    {
+        .name = _("Psycho Armor"),
+        .description = COMPOUND_STRING("Armor: blunts hits, no drops."),
+        .aiRating = 8,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+        .breakable = FALSE,
+    },
+
+    [ABILITY_SHADOW_AURA] =
+    {
+        .name = _("Shadow Aura"),
+        .description = COMPOUND_STRING("Ups Shadow moves; no sleep."),
+        .aiRating = 6,
+        .breakable = TRUE,
+    },
+
     [ABILITY_FULL_METAL_BODY] =
     {
         .name = _("Full Metal Body"),

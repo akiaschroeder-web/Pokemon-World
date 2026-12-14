@@ -344,8 +344,16 @@ static const struct FormChange sMewtwoFormChangeTable[] =
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_MEGA_X, ITEM_MEWTWONITE_X},
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_MEGA_Y, ITEM_MEWTWONITE_Y},
 #endif
+    {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO_ARMORED, ITEM_PSYCHO_ARMOR},
     {FORM_CHANGE_FAINT,                         SPECIES_MEWTWO},
     {FORM_CHANGE_END_BATTLE,                    SPECIES_MEWTWO},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+// Pokémon World: Armored Mewtwo (src/data/pokemon/species_info/gen_1_families.h): without the Psycho Armor, Mewtwo
+static const struct FormChange sMewtwoArmoredFormChangeTable[] =
+{
+    {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO, ITEM_NONE},
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_MEWTWO

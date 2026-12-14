@@ -450,6 +450,15 @@ REFLAG['PokemonLeague_HallOfFame_Frlg'] = [(6, 4, 'OBJ_EVENT_GFX_PROF_OAK', 'FLA
 REFLAG['OlivineCity_PortInside_Hns'] = [(8, 16, 'OBJ_EVENT_GFX_PROF_OAK', 'FLAG_SHADOW_VIS_OAK_OLIVINE')]
 
 
+# the generated missions' people and trigger tiles (Johto on; tools/pokemon_world/shadow_missions)
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))
+from tools.pokemon_world.shadow_missions import build as shadow_missions  # noqa: E402
+for _m, _v in shadow_missions.people().items():
+    PEOPLE.setdefault(_m, []).extend(_v)
+for _m, _v in shadow_missions.triggers().items():
+    TRIGGERS.setdefault(_m, []).extend(_v)
+
+
 def ours(e):
     return str(e.get('script', '')).startswith('PW_Shadow_') or str(e.get('local_id', '')).startswith('LOCALID_PW_SHADOW_')
 

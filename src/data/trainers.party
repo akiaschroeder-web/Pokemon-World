@@ -36700,4 +36700,801 @@ Level: 78
 Shadow: Yes
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+
+=== TRAINER_PW_SHADOW_J1_J01 ===
+Name: J-01
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SLOWBRO
+Level: 68
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 67
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J1_J02 ===
+Name: J-02
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SLOWPOKE
+Level: 67
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_KOFFING
+Level: 67
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J1_J03 ===
+Name: J-03
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SHUCKLE
+Level: 67
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_RATICATE
+Level: 67
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J1_PROTON ===
+Name: PROTON
+Class: TRAINER_CLASS_ROCKET_ADMIN_HNS
+Pic: TRAINER_PIC_PROTON_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_WEEZING
+Level: 69
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MUK
+Level: 69
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 69
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKUNTANK
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_DRAPION
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J2_J04 ===
+Name: J-04
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SCYTHER
+Level: 70
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_ARIADOS
+Level: 69
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_PINSIR
+Level: 70
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J3_DALE ===
+Name: DALE
+Class: TRAINER_CLASS_BUG_CATCHER
+Pic: TRAINER_PIC_BUG_CATCHER
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SCYTHER
+Level: 70
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_HERACROSS
+Level: 70
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J3_PETREL ===
+Name: PETREL
+Class: TRAINER_CLASS_ROCKET_ADMIN_HNS
+Pic: TRAINER_PIC_PETREL_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_WEEZING
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_RATICATE
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_KOFFING
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_ARBOK
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_HONCHKROW
+Level: 72
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J4_J05 ===
+Name: J-05
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 71
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J4_J06 ===
+Name: J-06
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_QUAGSIRE
+Level: 71
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J4_J07 ===
+Name: J-07
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HOUNDOUR
+Level: 71
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SNEASEL
+Level: 71
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_ARBOK
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J4_J08 ===
+Name: J-08
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MURKROW
+Level: 71
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GLIGAR
+Level: 71
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MUK
+Level: 70
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J5_ARIANA ===
+Name: ARIANA
+Class: TRAINER_CLASS_ROCKET_ADMIN_HNS
+Pic: TRAINER_PIC_ARIANA_HNS
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ARBOK
+Level: 72
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_VILEPLUME
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MURKROW
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_LIEPARD
+Level: 72
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_TOXICROAK
+Level: 73
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J5_J09 ===
+Name: J-09
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GRANBULL
+Level: 72
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_URSARING
+Level: 72
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J5_J10 ===
+Name: J-10
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GIRAFARIG
+Level: 72
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_DUNSPARCE
+Level: 72
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 71
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J5_J11 ===
+Name: J-11
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_STANTLER
+Level: 73
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_TAUROS
+Level: 73
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MILTANK
+Level: 73
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J6_J12 ===
+Name: J-12
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HOUNDOOM
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MAGMAR
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 73
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J6_J13 ===
+Name: J-13
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MISDREAVUS
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_NOCTOWL
+Level: 74
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 73
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J6_SCI ===
+Name: S-02
+Class: TRAINER_CLASS_PW_CIPHER_RND
+Pic: TRAINER_PIC_SCIENTIST_FRLG
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PORYGON2
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MAGNETON
+Level: 74
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_XATU
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J7_J14 ===
+Name: J-14
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_TENTACRUEL
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_CORSOLA
+Level: 75
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 74
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J7_J15 ===
+Name: J-15
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_LANTURN
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SKARMORY
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 75
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J7_J16 ===
+Name: J-16
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KINGLER
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MANTINE
+Level: 76
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MUK
+Level: 75
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J8_ARCHER ===
+Name: ARCHER
+Class: TRAINER_CLASS_ROCKET_ADMIN_HNS
+Pic: TRAINER_PIC_ARCHER_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MIGHTYENA
+Level: 76
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_CROBAT
+Level: 76
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 76
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_TYRANITAR
+Level: 77
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_HONCHKROW
+Level: 77
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_HOUNDOOM @ ITEM_HOUNDOOMINITE
+Level: 78
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J9_J17 ===
+Name: J-17
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SEAKING
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_OCTILLERY
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 76
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J9_J18 ===
+Name: J-18
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_QWILFISH
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_DEWGONG
+Level: 77
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 76
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J9_J19 ===
+Name: J-19
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_LAPRAS
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_KINGDRA
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MUK
+Level: 77
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J9_J20 ===
+Name: J-20
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SLOWKING
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_AZUMARILL
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 77
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J10_J21 ===
+Name: J-21
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_M
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ELECTABUZZ
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MAGMAR
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 79
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J10_J22 ===
+Name: J-22
+Class: TRAINER_CLASS_PW_ROCKET_CIPHER
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_GRUNT_F
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HITMONTOP
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_JYNX
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLBAT
+Level: 79
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_J10_VESPER ===
+Name: VESPER
+Class: TRAINER_CLASS_PW_CIPHER_ADMIN
+Pic: TRAINER_PIC_PW_SHADOW_CIPHER_ADMIN_VESPER
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HOUNDOOM
+Level: 82
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCIZOR
+Level: 82
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_AMPHAROS
+Level: 82
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KINGDRA
+Level: 82
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NAGANADEL @ ITEM_POISONIUM_Z
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_SLUDGE_WAVE
+- MOVE_DRAGON_PULSE
+- MOVE_FLAMETHROWER
+- MOVE_NASTY_PLOT
+
+SPECIES_LUGIA
+Level: 85
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_J10_GIOVANNI ===
+Name: GIOVANNI
+Class: TRAINER_CLASS_BOSS_FRLG
+Pic: TRAINER_PIC_GIOVANNI_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_NIDOKING
+Level: 85
+Dynamax Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NIDOQUEEN @ ITEM_GROUNDIUM_Z
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KANGASKHAN @ ITEM_KANGASKHANITE
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_RHYPERIOR
+Level: 86
+Tera Type: Steel
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TYRANITAR
+Level: 86
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MEWTWO_ARMORED @ ITEM_PSYCHO_ARMOR
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_J10_GIOVANNI_MEGA ===
+Name: GIOVANNI
+Class: TRAINER_CLASS_BOSS_FRLG
+Pic: TRAINER_PIC_GIOVANNI_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_NIDOKING
+Level: 85
+Dynamax Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NIDOQUEEN @ ITEM_GROUNDIUM_Z
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KANGASKHAN @ ITEM_KANGASKHANITE
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_RHYPERIOR
+Level: 86
+Tera Type: Steel
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TYRANITAR
+Level: 86
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MEWTWO_ARMORED @ ITEM_MEWTWONITE_X
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 /* END PW_SHADOW_TRAINERS */

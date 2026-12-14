@@ -6511,6 +6511,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 
+    // Pokémon World: Armored Mewtwo (artist unknown, free to use; tools/pokemon_world/armored_mewtwo_gfx.py)
+    const u32 gMonFrontPic_MewtwoArmored[] = INCGFX_U32("graphics/pokemon/mewtwo/armored/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_MewtwoArmored[] = INCGFX_U32("graphics/pokemon/mewtwo/armored/back.png", ".4bpp.smol");
+    const u16 gMonPalette_MewtwoArmored[] = INCGFX_U16("graphics/pokemon/mewtwo/armored/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_MewtwoArmored[] = INCGFX_U16("graphics/pokemon/mewtwo/armored/shiny.pal", ".gbapal");
     const u32 gMonFrontPic_MewtwoMegaY[] = INCGFX_U32("graphics/pokemon/mewtwo/mega_y/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_MewtwoMegaY[] = INCGFX_U16("graphics/pokemon/mewtwo/mega_y/normal.pal", ".gbapal");
     const u32 gMonBackPic_MewtwoMegaY[] = INCGFX_U32("graphics/pokemon/mewtwo/mega_y/back.png", ".4bpp.smol");

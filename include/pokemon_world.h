@@ -78,6 +78,7 @@ void PW_DeltaUpdateObjects(void);
 bool8 PW_AlolaVisFlag(u16 id);
 bool8 PW_KalosVisFlag(u16 id);       // src/pw_kalos.c
 bool8 PW_ShadowVisFlag(u16 id);      // src/pw_shadow.c
+bool8 PW_ShadowGenVisFlag(u16 id);   // src/pw_shadow.c
 struct DynamicListMenuEventArgs;
 void PW_ShadowBoard_OnInit(struct DynamicListMenuEventArgs *eventArgs);
 void PW_ShadowBoard_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);

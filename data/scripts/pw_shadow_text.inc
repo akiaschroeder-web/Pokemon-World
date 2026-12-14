@@ -1894,3 +1894,1267 @@ PW_Text_ShadowOak_EggExperts::
 	.string "Trainer who fought for those islands.\p"
 	.string "Kukui: Couldn't have said it better\n"
 	.string "myself!$"
+
+PW_Text_ShadowJM_01::
+	.string "Mable: Johto. Emma's been on the phone\n"
+	.string "with someone there all week.\p"
+	.string "Mable: A boy named {JOHTO_RIVAL}. He called\n"
+	.string "the police about Team Rocket. Again.\p"
+	.string "Mable: He asked for you by name. I don't\n"
+	.string "know what you did to earn that, but\l"
+	.string "don't waste it.$"
+
+PW_Text_ShadowJM_02::
+	.string "Mable: Emma and {JOHTO_RIVAL} will meet you\n"
+	.string "there. Try to keep them from arguing.$"
+
+PW_Text_ShadowJM_03::
+	.string "Mable: This is the big one. Every lead\n"
+	.string "points to the Radio Tower.\p"
+	.string "Mable: Come back in one piece. I'm not\n"
+	.string "training a replacement.$"
+
+PW_Text_ShadowJM_04::
+	.string "Mable: I heard what came out of that\n"
+	.string "wormhole.\p"
+	.string "Mable: Giovanni. And something wearing\n"
+	.string "armour that it shouldn't need.\p"
+	.string "Mable: Get some rest. Then come back.\n"
+	.string "This isn't over.$"
+
+PW_Text_ShadowJ1_02::
+	.string "Emma: {PLAYER}! Over here! Ready to\n"
+	.string "start?$"
+
+PW_Text_ShadowJ1_03::
+	.string "Emma: Great! So, this is the one who\n"
+	.string "called it in.$"
+
+PW_Text_ShadowJ1_04::
+	.string "{JOHTO_RIVAL}: …You.\p"
+	.string "{JOHTO_RIVAL}: Of course they sent you.\p"
+	.string "Emma: You two know each other? Good!\n"
+	.string "That saves time.\p"
+	.string "{JOHTO_RIVAL}: Slowpoke are going missing.\n"
+	.string "Same well, same uniforms. Last time it\l"
+	.string "was Team Rocket, and we stopped them.\p"
+	.string "{JOHTO_RIVAL}: I thought they were finished.\n"
+	.string "They should be finished.\p"
+	.string "Emma: That's what we're here to find\n"
+	.string "out. Let's go in together.\p"
+	.string "{JOHTO_RIVAL}: I'll go first. Try to keep up.$"
+
+PW_Text_ShadowJ1_05::
+	.string "Rocket Grunt: Hurry it up! Tails sell\n"
+	.string "for a fortune in Goldenrod!\p"
+	.string "Rocket Grunt: When the boss sees how\n"
+	.string "much we made, he'll let us back in for\l"
+	.string "sure!\p"
+	.string "{JOHTO_RIVAL}: …“The boss.”$"
+
+PW_Text_ShadowJ1_06::
+	.string "Rocket Grunt: Hey! Who let kids in\n"
+	.string "here?$"
+
+PW_Text_ShadowJ1_07::
+	.string "J-01: Tail-cutting. How quaint.\p"
+	.string "Rocket Grunt: H-hey! You're Rocket\n"
+	.string "too! Help us out here!\p"
+	.string "J-02: “Too.” Ha! You're leftovers. The\n"
+	.string "old model.\p"
+	.string "J-02: The Slowpoke are ours now. We\n"
+	.string "need them whole. Stability tests don't\l"
+	.string "work on Pokémon with no tails.$"
+
+PW_Text_ShadowJ1_08::
+	.string "Emma: …They're both Team Rocket?\p"
+	.string "{JOHTO_RIVAL}: No. Those two in armour aren't\n"
+	.string "any Rocket I know.\p"
+	.string "J-01: Kids. Take them apart.$"
+
+PW_Text_ShadowJ1_Battle1GruntJ01_Intro::
+	.string "Our Pokémon don't hold back. They don't\n"
+	.string "know how anymore.$"
+
+PW_Text_ShadowJ1_Battle1GruntJ01_Defeat::
+	.string "Huh. You're stronger than the reports\n"
+	.string "said.$"
+
+PW_Text_ShadowJ1_Battle1GruntJ01_After::
+	.string "Go home. This isn't your fight.$"
+
+PW_Text_ShadowJ1_J02_Intro::
+	.string "Two little heroes. Lovely.$"
+
+PW_Text_ShadowJ1_J02_Defeat::
+	.string "Fine. The crate's not worth it.$"
+
+PW_Text_ShadowJ1_J02_After::
+	.string "Someone above us will hear about this.$"
+
+PW_Text_ShadowJ1_09::
+	.string "Proton: Well, well. The brat who ruined\n"
+	.string "our comeback.\p"
+	.string "Proton: I never forget a face that\n"
+	.string "cost me my job.\p"
+	.string "Proton: Team Rocket is back. Giovanni\n"
+	.string "has returned. Everyone's talking about\l"
+	.string "it.\p"
+	.string "Proton: And I intend to be standing\n"
+	.string "next to him when he sees what I've\l"
+	.string "earned. You won't get in my way again.\p"
+	.string "{JOHTO_RIVAL}: Giovanni… is back?\p"
+	.string "Proton: Get lost, kid. This is grown-up\n"
+	.string "business.$"
+
+PW_Text_ShadowJ1_Battle3ExecutiveProton_Intro::
+	.string "They call me the scariest guy in Team\n"
+	.string "Rocket. Let me show you why.$"
+
+PW_Text_ShadowJ1_Battle3ExecutiveProton_Defeat::
+	.string "You haven't changed. Still in the way.$"
+
+PW_Text_ShadowJ1_Battle3ExecutiveProton_After::
+	.string "When Giovanni sees me, I'll have the\n"
+	.string "last laugh.$"
+
+PW_Text_ShadowJ1_10::
+	.string "Emma: That man thinks his boss is back.\n"
+	.string "The ones in armour act like they're the\l"
+	.string "new boss.\p"
+	.string "Emma: Two Team Rockets that don't like\n"
+	.string "each other. What a mess.\p"
+	.string "{JOHTO_RIVAL}: …If he's really back, I need\n"
+	.string "to know.$"
+
+PW_Text_ShadowJ1_11::
+	.string "{JOHTO_RIVAL}: Don't look at me like that.\n"
+	.string "This doesn't make us friends.\p"
+	.string "{JOHTO_RIVAL}: But you'll probably need\n"
+	.string "someone who knows how Rocket thinks.\l"
+	.string "Call me when there's another lead.$"
+
+PW_Text_ShadowJ1_12::
+	.string "Emma: …He's prickly. I like him.\p"
+	.string "Emma: The crate said “stability tests”.\n"
+	.string "I'll send that to Mable. Thanks,\l"
+	.string "{PLAYER}! Go tell her we're done here.$"
+
+PW_Text_ShadowJ2_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ2_03::
+	.string "Apprentice: It came out of nowhere! It\n"
+	.string "used to be the gentlest Farfetch'd.\l"
+	.string "Now it slashes anyone who gets near.\p"
+	.string "Emma: And a man in armour has been seen\n"
+	.string "calling for it. It must have got away\l"
+	.string "from Cipher.\p"
+	.string "Emma: If they find it first, we lose it.\n"
+	.string "We have to get to it before they do.$"
+
+PW_Text_ShadowJ2_04::
+	.string "Emma: It's scared. Look how it keeps\n"
+	.string "looking back.$"
+
+PW_Text_ShadowJ2_05::
+	.string "Emma: It's tiring. Keep going!$"
+
+PW_Text_ShadowJ2_06::
+	.string "Emma: There! It's cornered by the big\n"
+	.string "tree!$"
+
+PW_Text_ShadowJ2_07::
+	.string "Emma: Got it! Poor thing. Mable will want\n"
+	.string "to see it.$"
+
+PW_Text_ShadowJ2_08::
+	.string "J-04: That one's mine. Hand it over.\p"
+	.string "Rocket Grunt: P-please, sir. Let me\n"
+	.string "help! I know these woods! I used to\l"
+	.string "work for Giovanni!\p"
+	.string "J-04: Then you know how to get lost.$"
+
+PW_Text_ShadowJ2_09::
+	.string "Rocket Grunt: …Ow.\p"
+	.string "J-04: That Farfetch'd broke its tests.\n"
+	.string "Ran off before we finished. You've\l"
+	.string "saved me the trouble of finding it.$"
+
+PW_Text_ShadowJ2_Battle2GruntJ04_Intro::
+	.string "Take a good look. These ones finished\n"
+	.string "their tests.$"
+
+PW_Text_ShadowJ2_Battle2GruntJ04_Defeat::
+	.string "Keep it. It was a failure anyway.$"
+
+PW_Text_ShadowJ2_Battle2GruntJ04_After::
+	.string "The real ones don't run.$"
+
+PW_Text_ShadowJ2_10::
+	.string "Rocket Grunt: Those guys aren't\n"
+	.string "Rocket. Rocket was… We had rules! Sort\l"
+	.string "of!\p"
+	.string "Emma: Then who are they?\p"
+	.string "Rocket Grunt: Don't know. But they\n"
+	.string "keep saying “the boss” like it means\l"
+	.string "somebody else.$"
+
+PW_Text_ShadowJ2_11::
+	.string "Emma: “Broke its tests.” So Farfetch'd\n"
+	.string "was one of their experiments.\p"
+	.string "Emma: They're testing how long a\n"
+	.string "Shadow Pokémon stays closed off.\l"
+	.string "Farfetch'd started opening up again,\l"
+	.string "so they threw it away.\p"
+	.string "Emma: Thanks, {PLAYER}! Go tell Mable.$"
+
+PW_Text_ShadowJ3_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ3_03::
+	.string "Emma: Same winner, three Contests\n"
+	.string "running. The other kids say his Bugs\l"
+	.string "make theirs freeze up.\p"
+	.string "{JOHTO_RIVAL}: Somebody's rigging it. The\n"
+	.string "judge keeps waving him through.\p"
+	.string "Emma: So we enter, and watch. {PLAYER},\n"
+	.string "you're our contestant. {JOHTO_RIVAL} and I\l"
+	.string "will watch the judge.\p"
+	.string "{JOHTO_RIVAL}: Fine. Just win.$"
+
+PW_Text_ShadowJ3_04::
+	.string "Dale: That's how you catch Bugs. Knock\n"
+	.string "them all out first.$"
+
+PW_Text_ShadowJ3_05::
+	.string "Dale: You're in the Contest too? Not\n"
+	.string "for long.$"
+
+PW_Text_ShadowJ3_Battle1BugCatcherDale_Intro::
+	.string "My friend gave me these. They never\n"
+	.string "lose!$"
+
+PW_Text_ShadowJ3_Battle1BugCatcherDale_Defeat::
+	.string "…They're scary. I don't even like them.$"
+
+PW_Text_ShadowJ3_Battle1BugCatcherDale_After::
+	.string "The judge said I'd win anyway. He\n"
+	.string "promised.$"
+
+PW_Text_ShadowJ3_06::
+	.string "Judge: The winner is… Bug Catcher Dale!\n"
+	.string "Again! What a talent!\p"
+	.string "{JOHTO_RIVAL}: He didn't even finish. {PLAYER}\n"
+	.string "beat him in the park.\p"
+	.string "Judge: Rules are rules, young man! The\n"
+	.string "judge's decision is final!\p"
+	.string "Emma: Then let's see the judge's ID.$"
+
+PW_Text_ShadowJ3_07::
+	.string "Petrel: Ugh. You're no fun.\p"
+	.string "Petrel: You again! Do you know how long\n"
+	.string "it took to get this disguise right?\p"
+	.string "Petrel: Giovanni's new team has elite\n"
+	.string "members. Real power. I've been showing\l"
+	.string "them what I can do.\p"
+	.string "Petrel: A rigged Contest, a kid with\n"
+	.string "their Pokémon, and all the attention\l"
+	.string "from their “experiment”. They'll let me\l"
+	.string "in for sure.\p"
+	.string "{JOHTO_RIVAL}: You're trying to impress them.\p"
+	.string "Petrel: Of course! That's how you get\n"
+	.string "promoted!$"
+
+PW_Text_ShadowJ3_Battle2ExecutivePetrel_Intro::
+	.string "Bet you can't guess which Pokémon I'll\n"
+	.string "send out first!$"
+
+PW_Text_ShadowJ3_Battle2ExecutivePetrel_Defeat::
+	.string "I can impersonate anyone except a\n"
+	.string "winner, apparently.$"
+
+PW_Text_ShadowJ3_Battle2ExecutivePetrel_After::
+	.string "When I'm a big shot in the new Rocket,\n"
+	.string "I'll remember this.$"
+
+PW_Text_ShadowJ3_08::
+	.string "Dale: Can you take these? They scare\n"
+	.string "my Venonat.$"
+
+PW_Text_ShadowJ3_09::
+	.string "Emma: A friend gave them to you?\p"
+	.string "Dale: A man in armour. He wanted to see\n"
+	.string "how they'd act around other Bugs.\p"
+	.string "Emma: Another test. And Petrel was\n"
+	.string "just piggy-backing on it, hoping\l"
+	.string "someone important noticed him.\p"
+	.string "{JOHTO_RIVAL}: He said “Giovanni's new team”.\n"
+	.string "He believes it.\p"
+	.string "{JOHTO_RIVAL}: …I don't know if I do.\p"
+	.string "Emma: Thanks, {PLAYER}! Go tell Mable.$"
+
+PW_Text_ShadowJ4_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ4_03::
+	.string "Emma: We found him like this. Shouting\n"
+	.string "at the shop door.\p"
+	.string "Proton: It's MY base! I ran this\n"
+	.string "hideout! And they changed the locks!\p"
+	.string "{JOHTO_RIVAL}: Who did?\p"
+	.string "Proton: The ones in armour! I went down\n"
+	.string "to report to Giovanni. They laughed\l"
+	.string "and threw me out.\p"
+	.string "Emma: …So you want us to get you back\n"
+	.string "in.\p"
+	.string "Proton: I want to see Giovanni! He'll\n"
+	.string "set them straight. You lot can come or\l"
+	.string "not. I don't care.\p"
+	.string "{JOHTO_RIVAL}: We're coming.$"
+
+PW_Text_ShadowJ4_04::
+	.string "Proton: I know where every one of\n"
+	.string "these is. Step where I step.$"
+
+PW_Text_ShadowJ4_05::
+	.string "Proton: This wasn't here. MY password\n"
+	.string "doesn't work.$"
+
+PW_Text_ShadowJ4_06::
+	.string "J-07: Back again, old man? We told you.\n"
+	.string "No vacancies.\p"
+	.string "Proton: I'm an Executive! I demand to\n"
+	.string "see Giovanni!\p"
+	.string "J-08: “Executive.” Of what? A club for\n"
+	.string "losers in black?\p"
+	.string "J-08: Nobody's asking for you. Nobody's\n"
+	.string "going to.$"
+
+PW_Text_ShadowJ4_07::
+	.string "{JOHTO_RIVAL}: Get out of the way.$"
+
+PW_Text_ShadowJ4_J07_Intro::
+	.string "The old man brought babysitters.$"
+
+PW_Text_ShadowJ4_J07_Defeat::
+	.string "Tch. The code's on the desk. Not that\n"
+	.string "it'll help you.$"
+
+PW_Text_ShadowJ4_J07_After::
+	.string "You're already too late.$"
+
+PW_Text_ShadowJ4_08::
+	.string "Proton: My office…$"
+
+PW_Text_ShadowJ4_09::
+	.string "Proton: …They didn't need me. They\n"
+	.string "didn't need any of us.\p"
+	.string "Proton: They took the base, and the\n"
+	.string "name, and Giovanni never even sent for\l"
+	.string "me.\p"
+	.string "{JOHTO_RIVAL}: Maybe he isn't the one\n"
+	.string "running this.\p"
+	.string "Proton: Then who is?!$"
+
+PW_Text_ShadowJ4_10::
+	.string "Emma: {PLAYER}, look at this. The files\n"
+	.string "are all stamped the same thing.\l"
+	.string "“XD001.”\p"
+	.string "Emma: …I've seen this in the Orre case\n"
+	.string "files. Back in Orre, Cipher made a\l"
+	.string "Shadow Pokémon with that code.\p"
+	.string "Emma: I don't remember what it was. The\n"
+	.string "files were sealed. But it was the one\l"
+	.string "they were proudest of.\p"
+	.string "{JOHTO_RIVAL}: And now they're trying it\n"
+	.string "again. In my father's old base.$"
+
+PW_Text_ShadowJ4_11::
+	.string "Proton: You. Brat.\p"
+	.string "Proton: I'm not doing this for you. But\n"
+	.string "if those clowns think they can wear\l"
+	.string "our name and throw us out…\p"
+	.string "Proton: The others will want to know.\n"
+	.string "Petrel. Ariana. Archer. They all think\l"
+	.string "the same thing I did.$"
+
+PW_Text_ShadowJ4_12::
+	.string "Emma: That's one of them who's figured\n"
+	.string "it out.\p"
+	.string "{JOHTO_RIVAL}: He'll be back. People like him\n"
+	.string "always come back.\p"
+	.string "Emma: I'll get these files to Mable.\n"
+	.string "Thanks, {PLAYER}! Go tell her.$"
+
+PW_Text_ShadowJ5_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ5_03::
+	.string "Whitney: Somebody sold one of my Gym\n"
+	.string "trainers a “super strong” Pokémon\l"
+	.string "down here. It bit him! It bit ME!\p"
+	.string "Emma: There's a stall in the basement\n"
+	.string "warehouse. Run by a woman in Rocket\l"
+	.string "black, from what we've heard.\p"
+	.string "Emma: We need someone to pose as a\n"
+	.string "buyer. You look like you have money,\l"
+	.string "{PLAYER}.\p"
+	.string "Whitney: And I'm comin' too! Nobody\n"
+	.string "bites me and gets away with it!$"
+
+PW_Text_ShadowJ5_04::
+	.string "Rocket Grunt: Welcome, welcome!\n"
+	.string "Looking for something special?$"
+
+PW_Text_ShadowJ5_05::
+	.string "Rocket Grunt: A customer with taste!\n"
+	.string "Right this way.$"
+
+PW_Text_ShadowJ5_06::
+	.string "Rocket Grunt: Shadow what? They're,\n"
+	.string "uh, very loyal. Mostly.$"
+
+PW_Text_ShadowJ5_07::
+	.string "Ariana: Wait. I know that face.\p"
+	.string "Ariana: The kid from the Radio Tower.\n"
+	.string "You've grown. It doesn't suit you.\p"
+	.string "Ariana: These are our new suppliers'\n"
+	.string "Pokémon. Giovanni's elite team sends\l"
+	.string "them. We sell them, and Team Rocket\l"
+	.string "rises again.\p"
+	.string "Ariana: I built this market from\n"
+	.string "nothing. When Giovanni sees the money,\l"
+	.string "he'll know who's worth keeping.$"
+
+PW_Text_ShadowJ5_Battle1ExecutiveAriana_Intro::
+	.string "Customers who make trouble get thrown\n"
+	.string "out. In pieces.$"
+
+PW_Text_ShadowJ5_Battle1ExecutiveAriana_Defeat::
+	.string "Tch. A bad day for business.$"
+
+PW_Text_ShadowJ5_Battle1ExecutiveAriana_After::
+	.string "Fine. Leave. I've got other buyers.$"
+
+PW_Text_ShadowJ5_08::
+	.string "J-09: You're loud, Ariana.\p"
+	.string "Ariana: Good timing! This brat-\p"
+	.string "J-09: We're taking over the stall.\p"
+	.string "Ariana: …What?\p"
+	.string "J-10: You were selling our stock at\n"
+	.string "half price, to people who ask\l"
+	.string "questions. We'll handle sales now.\p"
+	.string "Ariana: It's MY market! Giovanni-\p"
+	.string "J-10: Keeps saying that name. It's\n"
+	.string "cute.$"
+
+PW_Text_ShadowJ5_09::
+	.string "Whitney: There they are! Those are the\n"
+	.string "ones!$"
+
+PW_Text_ShadowJ5_10::
+	.string "Whitney: {PLAYER}, let's take 'em\n"
+	.string "together!$"
+
+PW_Text_ShadowJ5_J09_Intro::
+	.string "Market's closed.$"
+
+PW_Text_ShadowJ5_J09_Defeat::
+	.string "Pack it up. We've got other warehouses.$"
+
+PW_Text_ShadowJ5_J09_After::
+	.string "You can't close all of them.$"
+
+PW_Text_ShadowJ5_Battle3TheDealerGruntJ11_Intro::
+	.string "Every one of these is sold. You're\n"
+	.string "damaging merchandise.$"
+
+PW_Text_ShadowJ5_Battle3TheDealerGruntJ11_Defeat::
+	.string "The buyers'll be furious.$"
+
+PW_Text_ShadowJ5_Battle3TheDealerGruntJ11_After::
+	.string "Ask for a refund. Go on.$"
+
+PW_Text_ShadowJ5_11::
+	.string "Ariana: …Half price. They were selling\n"
+	.string "to me at full price, and calling it half.$"
+
+PW_Text_ShadowJ5_12::
+	.string "Ariana: Don't look at me like that. I\n"
+	.string "know a bad deal when I see one. I'm just\l"
+	.string "not done negotiating.$"
+
+PW_Text_ShadowJ5_13::
+	.string "Whitney: Hmph. She'll be back. That kind\n"
+	.string "always is.\p"
+	.string "Emma: She still thinks Giovanni's on the\n"
+	.string "other end of this. She'll find out.\p"
+	.string "Emma: Thanks, {PLAYER}! I'll send the\n"
+	.string "stall's records to Mable.$"
+
+PW_Text_ShadowJ6_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ6_03::
+	.string "Eusine: Unacceptable! Utterly\n"
+	.string "unacceptable! Strangers poking around\l"
+	.string "the tower, taking samples, with no\l"
+	.string "respect for its history!\p"
+	.string "{JOHTO_RIVAL}: He's been like this for ten\n"
+	.string "minutes.\p"
+	.string "Eusine: Do you know what this tower\n"
+	.string "was? Before the fire, it was the Brass\l"
+	.string "Tower. The home of a great silver bird.\p"
+	.string "Eusine: Lugia.\p"
+	.string "Emma: …Why would Cipher care about\n"
+	.string "Lugia?\p"
+	.string "Eusine: That is exactly what I intend\n"
+	.string "to find out!$"
+
+PW_Text_ShadowJ6_04::
+	.string "Morty: I've been watching them for\n"
+	.string "three nights. They aren't looking for\l"
+	.string "the beasts. They're looking at the\l"
+	.string "walls. The oldest parts.\p"
+	.string "Morty: The carvings down there show\n"
+	.string "the silver bird. Whatever they want,\l"
+	.string "it's to do with Lugia.\p"
+	.string "Morty: Go carefully. The tower doesn't\n"
+	.string "like intruders.$"
+
+PW_Text_ShadowJ6_05::
+	.string "Petrel: …And as you can see, my\n"
+	.string "disguise is flawless. I've been your\l"
+	.string "scientist for a week and nobody\l"
+	.string "noticed!\p"
+	.string "Petrel: So! About my promotion. Take me\n"
+	.string "to Giovanni.\p"
+	.string "Scientist: We noticed on the first day.\p"
+	.string "Petrel: …You did?\p"
+	.string "Scientist: You were useful. You carried\n"
+	.string "things. Now you're asking questions.\p"
+	.string "Petrel: I just want to see the boss!\n"
+	.string "I've earned it!\p"
+	.string "J-12: There is no “seeing the boss”.\n"
+	.string "Not for you.$"
+
+PW_Text_ShadowJ6_06::
+	.string "Petrel: H-hey! That's MY Pokémon!$"
+
+PW_Text_ShadowJ6_07::
+	.string "J-12: More visitors. Handle them.$"
+
+PW_Text_ShadowJ6_J12_Intro::
+	.string "Another one who thinks we're Team\n"
+	.string "Rocket.$"
+
+PW_Text_ShadowJ6_J12_Defeat::
+	.string "We've got the photos. That's all we\n"
+	.string "needed.$"
+
+PW_Text_ShadowJ6_J12_After::
+	.string "You're too late, again.$"
+
+PW_Text_ShadowJ6_BattleCipherScientist_Intro::
+	.string "The carvings agree with the records.\n"
+	.string "Don't interrupt.$"
+
+PW_Text_ShadowJ6_BattleCipherScientist_Defeat::
+	.string "It doesn't matter. The data's already\n"
+	.string "sent.$"
+
+PW_Text_ShadowJ6_BattleCipherScientist_After::
+	.string "The silver bird will come to us.$"
+
+PW_Text_ShadowJ6_08::
+	.string "Petrel: A week. I fetched their coffee\n"
+	.string "for a week.\p"
+	.string "Petrel: They never even pretended I\n"
+	.string "was one of them.\p"
+	.string "{JOHTO_RIVAL}: They don't want any of you.\n"
+	.string "Proton found that out in Mahogany.\p"
+	.string "Petrel: …Proton too?$"
+
+PW_Text_ShadowJ6_09::
+	.string "Petrel: No more disguises, then. If\n"
+	.string "they want to use our name, they can\l"
+	.string "deal with all of us.$"
+
+PW_Text_ShadowJ6_10::
+	.string "Eusine: Photos of the Lugia carvings.\n"
+	.string "Measurements of its nest. They want to\l"
+	.string "know everything about it.\p"
+	.string "Emma: XD001… Eusine, did Cipher ever\n"
+	.string "study Lugia in Orre?\p"
+	.string "Eusine: I'm a Suicune man, not an Orre\n"
+	.string "man! But… there were rumours. A dark\l"
+	.string "Lugia, years ago, near Orre. I never\l"
+	.string "believed them.\p"
+	.string "Emma: I'm starting to.\p"
+	.string "Emma: Thanks, {PLAYER}! Go tell Mable.$"
+
+PW_Text_ShadowJ7_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ7_03::
+	.string "Pharmacist: Every bottle! Gone! And\n"
+	.string "the Olivine lighthouse depends on it\l"
+	.string "for Amphy's medicine!\p"
+	.string "Chuck: I chased them to the beach!\n"
+	.string "They had a boat! I would've swum after\l"
+	.string "them, but my wife said no!\p"
+	.string "Emma: SecretPotion is strong enough to\n"
+	.string "keep a sick Pokémon from collapsing. If\l"
+	.string "Cipher's Shadow Pokémon keep breaking\l"
+	.string "down in their tests…\p"
+	.string "Emma: They'd want something to keep\n"
+	.string "them together.\p"
+	.string "Chuck: The boat went to Olivine! I saw\n"
+	.string "it from the cliff!\p"
+	.string "Emma: Then that's where we go. Thanks,\n"
+	.string "Chuck.$"
+
+PW_Text_ShadowJ7_BattleTheBeachLookoutGruntJ14_Intro::
+	.string "Last crate. Don't make me late.$"
+
+PW_Text_ShadowJ7_BattleTheBeachLookoutGruntJ14_Defeat::
+	.string "The rest are already gone. Olivine\n"
+	.string "Harbor.$"
+
+PW_Text_ShadowJ7_BattleTheBeachLookoutGruntJ14_After::
+	.string "You'll never catch the boat.$"
+
+PW_Text_ShadowJ7_04::
+	.string "Jasmine: …{PLAYER}. That woman\n"
+	.string "arranged the theft. I heard her. She's\l"
+	.string "selling the medicine to them.\p"
+	.string "Ariana: There. Every bottle in\n"
+	.string "Cianwood, as agreed. Now. My price.\p"
+	.string "J-15: Remind us.\p"
+	.string "Ariana: A meeting with Giovanni. And my\n"
+	.string "old position back. That was the deal.\p"
+	.string "J-15: Right. About that.$"
+
+PW_Text_ShadowJ7_05::
+	.string "J-16: You're a loose end. We don't keep\n"
+	.string "those.\p"
+	.string "Ariana: You… You were never going to…\p"
+	.string "Jasmine: …{PLAYER}, please. Help her.\n"
+	.string "Even her.$"
+
+PW_Text_ShadowJ7_06::
+	.string "Ariana: Don't you dare lose this for me,\n"
+	.string "brat.$"
+
+PW_Text_ShadowJ7_J15_Intro::
+	.string "Two for one. Fine.$"
+
+PW_Text_ShadowJ7_J15_Defeat::
+	.string "Take the bottles. We've got enough.$"
+
+PW_Text_ShadowJ7_J15_After::
+	.string "We already have what we need.$"
+
+PW_Text_ShadowJ7_07::
+	.string "Ariana: “Loose end.”\p"
+	.string "Ariana: I've worked for Team Rocket\n"
+	.string "since before you could walk. I made\l"
+	.string "more money for Giovanni than anyone.\p"
+	.string "Ariana: And these people would've\n"
+	.string "thrown me in the harbor.\p"
+	.string "Emma: They said they had enough.\n"
+	.string "Enough of the potion for what?\p"
+	.string "Ariana: Something big. Something that\n"
+	.string "keeps trying to break. I heard them\l"
+	.string "say they had to keep “the subject”\l"
+	.string "from falling apart until it was\l"
+	.string "finished.$"
+
+PW_Text_ShadowJ7_08::
+	.string "Ariana: Proton told me what happened\n"
+	.string "in Mahogany. Petrel too. I didn't\l"
+	.string "believe them.\p"
+	.string "Ariana: I do now. Whoever's running\n"
+	.string "this, it isn't Giovanni. Not the one we\l"
+	.string "knew.$"
+
+PW_Text_ShadowJ7_09::
+	.string "Jasmine: …The medicine. Thank you.\n"
+	.string "Amphy will be all right.$"
+
+PW_Text_ShadowJ7_10::
+	.string "Emma: “The subject.” XD001 again. It's\n"
+	.string "falling apart, and they're holding it\l"
+	.string "together with medicine.\p"
+	.string "Emma: That sounds like it's not\n"
+	.string "finished yet. Good.\p"
+	.string "Emma: Thanks, {PLAYER}! Go tell Mable.$"
+
+PW_Text_ShadowJ8_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ8_03::
+	.string "Lance: {PLAYER}. It's just like when\n"
+	.string "Team Rocket was here. A red Gyarados,\l"
+	.string "forced into a rage.\p"
+	.string "Lance: But this isn't a radio signal.\n"
+	.string "Look at its aura. That Gyarados has\l"
+	.string "been made into a Shadow Pokémon.\p"
+	.string "{JOHTO_RIVAL}: And the man on the far shore.\n"
+	.string "In the white uniform.\p"
+	.string "Lance: Archer. You'll remember him from\n"
+	.string "the Radio Tower. He's been there since\l"
+	.string "dawn.\p"
+	.string "Emma: Then we split up. Lance takes the\n"
+	.string "Gyarados. We take Archer.\p"
+	.string "Lance: Agreed. Be careful.$"
+
+PW_Text_ShadowJ8_04::
+	.string "Archer: Magnificent. Exactly like\n"
+	.string "before. The rage, the colour.\p"
+	.string "Archer: Giovanni always did know how to\n"
+	.string "make an entrance.$"
+
+PW_Text_ShadowJ8_05::
+	.string "Archer: You. Again. You ruined the\n"
+	.string "broadcast that would have brought him\l"
+	.string "home.\p"
+	.string "Archer: This time, he's come back on his\n"
+	.string "own. This Gyarados is his signal. I've\l"
+	.string "come to answer it.\p"
+	.string "{JOHTO_RIVAL}: It's not his signal.\p"
+	.string "Archer: …And who are you to say-$"
+
+PW_Text_ShadowJ8_06::
+	.string "Archer: …Those eyes. You're his son.\p"
+	.string "{JOHTO_RIVAL}: Don't. Don't talk about him\n"
+	.string "like you know where he is. You don't.\l"
+	.string "None of you do.\p"
+	.string "Archer: I know he would never leave his\n"
+	.string "loyal Executives behind.\p"
+	.string "{JOHTO_RIVAL}: He left me behind.$"
+
+PW_Text_ShadowJ8_07::
+	.string "Archer: …Enough. Neither of you will\n"
+	.string "interfere.$"
+
+PW_Text_ShadowJ8_BattleExecutiveArcher_Intro::
+	.string "I am Archer, Team Rocket's commander.\n"
+	.string "In Giovanni's absence, I lead.$"
+
+PW_Text_ShadowJ8_BattleExecutiveArcher_Defeat::
+	.string "…How very disappointing.$"
+
+PW_Text_ShadowJ8_BattleExecutiveArcher_After::
+	.string "When Giovanni comes, he'll see who\n"
+	.string "stayed loyal.$"
+
+PW_Text_ShadowJ8_08::
+	.string "Lance: It's too strong! {PLAYER}, it's\n"
+	.string "yours! Snag it!$"
+
+PW_Text_ShadowJ8_09::
+	.string "Lance: Well done. I'll leave it with you.\n"
+	.string "It'll need someone patient.$"
+
+PW_Text_ShadowJ8_10::
+	.string "Lance: It's sleeping. I'll take it to\n"
+	.string "Mable's people for purification.$"
+
+PW_Text_ShadowJ8_11::
+	.string "Lance: Someone made it like this, and\n"
+	.string "dropped it in the lake to see what it\l"
+	.string "would do.\p"
+	.string "Archer: …That wasn't Giovanni's signal.\p"
+	.string "Archer: There's no radio. No tower. Just\n"
+	.string "a cruel experiment.\p"
+	.string "Emma: A Cipher experiment. The people\n"
+	.string "in armour. They've been testing Shadow\l"
+	.string "Pokémon all over Johto.\p"
+	.string "Archer: They told me to come here. A\n"
+	.string "message. “The boss awaits at the Lake\l"
+	.string "of Rage.”\p"
+	.string "Archer: I came. I waited. And there was\n"
+	.string "nothing but this.\p"
+	.string "{JOHTO_RIVAL}: They wanted you out of the\n"
+	.string "way.$"
+
+PW_Text_ShadowJ8_12::
+	.string "Lance: Archer, the leader of Team\n"
+	.string "Rocket, sent off on an errand.\l"
+	.string "Somebody's very confident.\p"
+	.string "{JOHTO_RIVAL}: …He said my father would\n"
+	.string "never leave his Executives behind.\p"
+	.string "{JOHTO_RIVAL}: He's wrong. And I think he\n"
+	.string "knows it.\p"
+	.string "Emma: Thanks, {PLAYER}. Go tell Mable.$"
+
+PW_Text_ShadowJ9_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowJ9_03::
+	.string "Emma: I finally got the Orre files\n"
+	.string "unsealed. XD001 was a Shadow Lugia.\p"
+	.string "Emma: Cipher made it years ago. It was\n"
+	.string "the strongest Shadow Pokémon they\l"
+	.string "ever made. And it was supposed to be\l"
+	.string "impossible to purify.\p"
+	.string "{JOHTO_RIVAL}: Supposed to be?\p"
+	.string "Emma: It was saved in the end. By a\n"
+	.string "Trainer in Orre, the same way the\l"
+	.string "others were. But it took everything\l"
+	.string "they had.\p"
+	.string "Emma: Now Cipher wants to make another\n"
+	.string "one. One that really can't be saved.\p"
+	.string "{JOHTO_RIVAL}: And the Whirl Islands are\n"
+	.string "where Lugia sleeps.\p"
+	.string "Emma: Let's go.$"
+
+PW_Text_ShadowJ9_04::
+	.string "Archer: I've followed you from the Lake\n"
+	.string "of Rage. I'm done being sent on\l"
+	.string "errands.\p"
+	.string "Archer: Take me to Giovanni. Now.\p"
+	.string "Scientist: You again.\p"
+	.string "Scientist: Listen carefully, because I\n"
+	.string "won't repeat it. Giovanni doesn't need\l"
+	.string "you.\p"
+	.string "Scientist: He doesn't need Proton, or\n"
+	.string "Petrel, or Ariana. He doesn't need any\l"
+	.string "of you old Executives.\p"
+	.string "Archer: …Then he is involved.\p"
+	.string "Scientist: Who said anything about him\n"
+	.string "being involved?$"
+
+PW_Text_ShadowJ9_05::
+	.string "Archer: …I see.\p"
+	.string "Archer: I've been loyal to a ghost. And\n"
+	.string "you've been laughing at us the whole\l"
+	.string "time.$"
+
+PW_Text_ShadowJ9_06::
+	.string "Scientist: The children again. Keep\n"
+	.string "them busy. We're leaving.$"
+
+PW_Text_ShadowJ9_J19_Intro::
+	.string "Down here, nobody hears you lose.$"
+
+PW_Text_ShadowJ9_J19_Defeat::
+	.string "The scientist's already gone. Good\n"
+	.string "luck.$"
+
+PW_Text_ShadowJ9_J19_After::
+	.string "You'll see it soon. Everyone will.$"
+
+PW_Text_ShadowJ9_07::
+	.string "{JOHTO_RIVAL}: Lugia wasn't even here. What\n"
+	.string "were they doing?\p"
+	.string "Emma: Measuring the chamber. The\n"
+	.string "water, the temperature, the readings\l"
+	.string "Lugia leaves behind. They're building a\l"
+	.string "profile of it.\p"
+	.string "Emma: They don't need to catch Lugia.\n"
+	.string "They need to know everything about\l"
+	.string "one.\p"
+	.string "Archer: …Silver.$"
+
+PW_Text_ShadowJ9_08::
+	.string "Archer: I said your father would never\n"
+	.string "leave his Executives behind. You were\l"
+	.string "right. He left us, too.\p"
+	.string "Archer: Whether he's behind this or\n"
+	.string "not, these people aren't Team Rocket.\l"
+	.string "Not the one we built.\p"
+	.string "{JOHTO_RIVAL}: …Then what are you going to\n"
+	.string "do about it?\p"
+	.string "Archer: The others have been calling\n"
+	.string "me. Proton, Petrel and Ariana. They've\l"
+	.string "each found out the same way.\p"
+	.string "Archer: Those divers kept talking\n"
+	.string "about “Goldenrod”. About the tower.\l"
+	.string "Whatever they're planning, it happens\l"
+	.string "there.\p"
+	.string "Archer: If you go, we'll be there too.$"
+
+PW_Text_ShadowJ9_09::
+	.string "Emma: Team Rocket's Executives on our\n"
+	.string "side. Mable is never going to believe\l"
+	.string "this.\p"
+	.string "{JOHTO_RIVAL}: Don't trust them.\p"
+	.string "{JOHTO_RIVAL}: …But don't turn them away,\n"
+	.string "either.\p"
+	.string "Emma: The Radio Tower. That's where\n"
+	.string "this ends. Go tell Mable, {PLAYER}. When\l"
+	.string "you're ready, we'll be waiting.$"
+
+PW_Text_ShadowJ10_02::
+	.string "Emma: {PLAYER}. This is it. Ready?$"
+
+PW_Text_ShadowJ10_03::
+	.string "Emma: They locked the staff in the\n"
+	.string "basement and took over the broadcast\l"
+	.string "floor. Nobody knows what's on 5F.\p"
+	.string "{JOHTO_RIVAL}: There are dozens of them.\n"
+	.string "We'll never fight our way up the stairs.\p"
+	.string "Emma: Then we push through the front\n"
+	.string "and see what happens.$"
+
+PW_Text_ShadowJ10_04::
+	.string "J-21: Look who it is. The kid who keeps\n"
+	.string "breaking our tests.\p"
+	.string "J-22: Not this time. Admin's orders.\n"
+	.string "Nobody goes up.$"
+
+PW_Text_ShadowJ10_J21_Intro::
+	.string "Front door's closed.$"
+
+PW_Text_ShadowJ10_J21_Defeat::
+	.string "Doesn't matter. Look behind you.$"
+
+PW_Text_ShadowJ10_J21_After::
+	.string "There's more of us than you.$"
+
+PW_Text_ShadowJ10_05::
+	.string "J-23: Give up. You can't beat all of us.\p"
+	.string "Proton: No. But we can.$"
+
+PW_Text_ShadowJ10_06::
+	.string "J-23: …The leftovers?\p"
+	.string "Ariana: That's “Executives” to you.\p"
+	.string "Petrel: You threw us out. You took our\n"
+	.string "name. You made us fetch your coffee!\p"
+	.string "Proton: And you changed the locks on\n"
+	.string "my base.\p"
+	.string "Archer: You wear Team Rocket's uniform.\n"
+	.string "Whatever you are, that uniform is ours.\p"
+	.string "Archer: Silver. Go. We'll hold them.\p"
+	.string "{JOHTO_RIVAL}: …Archer.\p"
+	.string "Archer: Your father taught us that\n"
+	.string "Team Rocket protects its own. We\l"
+	.string "forgot that. We remember now.$"
+
+PW_Text_ShadowJ10_07::
+	.string "Proton: Ha! This is more fun than\n"
+	.string "tail-cutting!$"
+
+PW_Text_ShadowJ10_08::
+	.string "Petrel: I'm disguised as someone who's\n"
+	.string "winning!$"
+
+PW_Text_ShadowJ10_09::
+	.string "Ariana: Move it, brat. I'm not doing this\n"
+	.string "twice.$"
+
+PW_Text_ShadowJ10_10::
+	.string "Archer: The top floor. Whatever's up\n"
+	.string "there, end it.$"
+
+PW_Text_ShadowJ10_11::
+	.string "Vesper: You're late. I was almost bored.$"
+
+PW_Text_ShadowJ10_12::
+	.string "Vesper: {PLAYER}. Emma. And… the son.\n"
+	.string "How sentimental.$"
+
+PW_Text_ShadowJ10_13::
+	.string "Vesper: I hope you've been looking\n"
+	.string "after Kanto without the old professor.\l"
+	.string "I'm told it's going well.$"
+
+PW_Text_ShadowJ10_14::
+	.string "Vesper: You've been following my\n"
+	.string "breadcrumbs all over Johto. Slowpoke.\l"
+	.string "Farfetch'd. Bugs. That pathetic\l"
+	.string "Gyarados.\p"
+	.string "Vesper: Every one of them was a test.\n"
+	.string "How long a heart stays closed. What\l"
+	.string "medicine holds it together. What makes\l"
+	.string "it break.\p"
+	.string "Vesper: And all of it was for this.$"
+
+PW_Text_ShadowJ10_15::
+	.string "Emma: That's the same as in Kanto-$"
+
+PW_Text_ShadowJ10_16::
+	.string "{JOHTO_RIVAL}: …That's Lugia. But there\n"
+	.string "should only be one Lugia.\p"
+	.string "{JOHTO_RIVAL}: So what's going on…?$"
+
+PW_Text_ShadowJ10_17::
+	.string "{JOHTO_RIVAL}: Lugia… The guardian of the\n"
+	.string "seas. Here?$"
+
+PW_Text_ShadowJ10_18::
+	.string "Vesper: There are many worlds beyond\n"
+	.string "the wormholes. And many Lugia.\p"
+	.string "Vesper: This one won't be missed where\n"
+	.string "it came from.\p"
+	.string "Vesper: Years ago, Cipher made XD001. A\n"
+	.string "Shadow Lugia. The strongest Shadow\l"
+	.string "Pokémon ever created. They told the\l"
+	.string "world it could never be purified.\p"
+	.string "Vesper: And then one Trainer in Orre\n"
+	.string "purified it anyway. Cipher never\l"
+	.string "recovered from the embarrassment.$"
+
+PW_Text_ShadowJ10_19::
+	.string "Vesper: I've studied every mistake\n"
+	.string "they made. The Slowpoke taught me\l"
+	.string "stability. The potion, how to keep it\l"
+	.string "from breaking down. Your Gyarados, how\l"
+	.string "a closed heart behaves in the wild.\p"
+	.string "Vesper: This time there will be no\n"
+	.string "mistake. A heart closed so completely\l"
+	.string "that nothing can open it again.\p"
+	.string "Vesper: Unpurifiable.$"
+
+PW_Text_ShadowJ10_20::
+	.string "Vesper: Shadow Lugia. Version two.\p"
+	.string "Emma: {PLAYER}! Together, now!$"
+
+PW_Text_ShadowJ10_21::
+	.string "Vesper: Go on. Try to purify it. I'd love\n"
+	.string "to watch.$"
+
+PW_Text_ShadowJ10_BattleAdminVesper_Intro::
+	.string "Let's see how a new heart holds up\n"
+	.string "against an old one.$"
+
+PW_Text_ShadowJ10_BattleAdminVesper_Defeat::
+	.string "…Interesting.$"
+
+PW_Text_ShadowJ10_BattleAdminVesper_After::
+	.string "…$"
+
+PW_Text_ShadowJ10_22::
+	.string "Vesper: You took it. How very brave.\p"
+	.string "Vesper: Keep it. Try your little\n"
+	.string "purifications. Try them all.\p"
+	.string "Vesper: When nothing works, you'll\n"
+	.string "understand what I've made. And I have\l"
+	.string "all the data I need to make another.$"
+
+PW_Text_ShadowJ10_23::
+	.string "Vesper: I'll keep this one, I think. The\n"
+	.string "data was the point. But it's nice to\l"
+	.string "have a souvenir.$"
+
+PW_Text_ShadowJ10_24::
+	.string "Vesper: Cipher wanted a Shadow\n"
+	.string "Pokémon that couldn't be saved. I have\l"
+	.string "one now.\p"
+	.string "Vesper: Soon, even Lugia won't be a\n"
+	.string "threat to us. Nothing will.$"
+
+PW_Text_ShadowJ10_25::
+	.string "Emma: Stop!\p"
+	.string "Vesper: Give my regards to Mable.$"
+
+PW_Text_ShadowJ10_26::
+	.string "Emma: …Gone. Again.\p"
+	.string "{JOHTO_RIVAL}: We beat her, and she still got\n"
+	.string "what she came for.$"
+
+PW_Text_ShadowJ10_27::
+	.string "Emma: Is everyone okay? {PLAYER}?\n"
+	.string "{JOHTO_RIVAL}?\p"
+	.string "{JOHTO_RIVAL}: I'm fine. I'm…$"
+
+PW_Text_ShadowJ10_28::
+	.string "{JOHTO_RIVAL}: …Father.\p"
+	.string "Giovanni: Silver.\p"
+	.string "Giovanni: You've grown. You've been\n"
+	.string "running around after my former\l"
+	.string "Executives, I hear. Chasing rumours of\l"
+	.string "me.\p"
+	.string "{JOHTO_RIVAL}: They said you were back. That\n"
+	.string "you'd rebuilt Team Rocket. Were you the\l"
+	.string "one behind all of this?\p"
+	.string "Giovanni: Cipher Rocket is a\n"
+	.string "partnership. They wanted a name the\l"
+	.string "world already fears. I wanted…\l"
+	.string "resources.\p"
+	.string "{JOHTO_RIVAL}: And Archer? Ariana? The ones\n"
+	.string "downstairs, fighting your new friends\l"
+	.string "for you?\p"
+	.string "Giovanni: I never asked them to.\p"
+	.string "{JOHTO_RIVAL}: No. You never ask anyone for\n"
+	.string "anything. You just leave.$"
+
+PW_Text_ShadowJ10_29::
+	.string "Giovanni: And you. Spear Pillar wasn't\n"
+	.string "enough for you, {PLAYER}?\p"
+	.string "Giovanni: First the Champion of Sinnoh,\n"
+	.string "now my son. You do collect allies.$"
+
+PW_Text_ShadowJ10_30::
+	.string "Giovanni: And you. I had hoped never to\n"
+	.string "see you again.\p"
+	.string "Giovanni: The child who brought Team\n"
+	.string "Rocket down. You were annoying three\l"
+	.string "years ago, and you're annoying now.\p"
+	.string "Giovanni: But I'll admit it. You have\n"
+	.string "earned some respect. Few people have\l"
+	.string "stood in my way twice.$"
+
+PW_Text_ShadowJ10_31::
+	.string "Giovanni: And you. The child from Tohjo\n"
+	.string "Falls, with that Celebi.\p"
+	.string "Giovanni: You stopped me on my way to\n"
+	.string "answer my Executives' call. I've\l"
+	.string "thought about that day more than I'd\l"
+	.string "like.\p"
+	.string "Giovanni: You are a nuisance. But a\n"
+	.string "capable one. I can respect that.$"
+
+PW_Text_ShadowJ10_32::
+	.string "Giovanni: And you must be {PLAYER}. My\n"
+	.string "son's rival. The one Team Rocket's\l"
+	.string "Executives keep losing to.\p"
+	.string "Giovanni: I'm Giovanni. I'd say it's a\n"
+	.string "pleasure, but you've been very\l"
+	.string "inconvenient.$"
+
+PW_Text_ShadowJ10_33::
+	.string "Giovanni: Let me show you what Cipher's\n"
+	.string "resources have bought me.\p"
+	.string "Giovanni: My masterpiece.$"
+
+PW_Text_ShadowJ10_34::
+	.string "Emma: What… is that?\p"
+	.string "Giovanni: Mewtwo. Made in my\n"
+	.string "laboratories long ago, and lost.\l"
+	.string "Recovered. Improved.\p"
+	.string "Giovanni: This armour amplifies its\n"
+	.string "power and holds anything I choose to\l"
+	.string "give it. Nothing in this world can match\l"
+	.string "it.$"
+
+PW_Text_ShadowJ10_35::
+	.string "{JOHTO_RIVAL}: {PLAYER}. With me.\p"
+	.string "Giovanni: Two children against me. Very\n"
+	.string "well. I'll teach you both a lesson.$"
+
+PW_Text_ShadowJ10_36::
+	.string "Giovanni: Witness true power.$"
+
+PW_Text_ShadowJ10_37::
+	.string "Giovanni: Mewtwo. Show them what the\n"
+	.string "armour was built for.$"
+
+PW_Text_ShadowJ10_38::
+	.string "{JOHTO_RIVAL}: It's still standing! What IS\n"
+	.string "that thing?!$"
+
+PW_Text_ShadowJ10_BattleGiovanni_Intro::
+	.string "I won't hold back, even against my own\n"
+	.string "son.$"
+
+PW_Text_ShadowJ10_BattleGiovanni_Defeat::
+	.string "…Hm.$"
+
+PW_Text_ShadowJ10_BattleGiovanni_After::
+	.string "…$"
+
+PW_Text_ShadowJ10_39::
+	.string "Giovanni: …You fight well together.\n"
+	.string "Better than I expected.\p"
+	.string "Giovanni: But today was a test of\n"
+	.string "Mewtwo's armour. Not a battle I needed\l"
+	.string "to win.$"
+
+PW_Text_ShadowJ10_40::
+	.string "{JOHTO_RIVAL}: Wait! You can't just leave\n"
+	.string "again!\p"
+	.string "Giovanni: Silver.\p"
+	.string "Giovanni: …Your Pokémon trust you. I\n"
+	.string "saw it. That is more than I ever\l"
+	.string "managed.$"
+
+PW_Text_ShadowJ10_41::
+	.string "Emma: {JOHTO_RIVAL}…\p"
+	.string "{JOHTO_RIVAL}: Don't. I'm fine.\p"
+	.string "{JOHTO_RIVAL}: …He said they trust me. Since\n"
+	.string "when does he care about that?$"
+
+PW_Text_ShadowJ10_42::
+	.string "Archer: The grunts have scattered.\n"
+	.string "…Where's the Admin?\p"
+	.string "{JOHTO_RIVAL}: Gone. And so is my father. He\n"
+	.string "was here.$"
+
+PW_Text_ShadowJ10_43::
+	.string "Ariana: …Then he's with them.\p"
+	.string "Proton: Without us.\p"
+	.string "Petrel: That's… Huh. That actually\n"
+	.string "hurts.\p"
+	.string "Archer: Then Team Rocket is finished.\n"
+	.string "The real one. Whatever he's building\l"
+	.string "with those people, it isn't ours.\p"
+	.string "Archer: Silver. If you go after him,\n"
+	.string "you'll need help. We owe you that much.$"
+
+PW_Text_ShadowJ10_44::
+	.string "Emma: A Shadow Lugia that can't be\n"
+	.string "purified. Giovanni with Cipher. Mewtwo\l"
+	.string "in armour.\p"
+	.string "Emma: And Vesper going through those\n"
+	.string "wormholes like they're doors.\p"
+	.string "{JOHTO_RIVAL}: Wherever they're going, I'm\n"
+	.string "following.$"
+
+PW_Text_ShadowJ10_45::
+	.string "{JOHTO_RIVAL}: {PLAYER}. …Thanks. For coming\n"
+	.string "every time.\p"
+	.string "{JOHTO_RIVAL}: Don't make it weird.$"
+
+PW_Text_ShadowJ10_46::
+	.string "Emma: Let's go home, {PLAYER}. Mable\n"
+	.string "needs to hear all of this. Every word.$"
+
+PW_Text_ShadowGen_No::
+	.string "Emma: Okay, I'll wait here. Don't take\n"
+	.string "too long!$"
+
+PW_Text_ShadowJ4_J05_Intro::
+	.string "An intruder! The alarms were right!$"
+
+PW_Text_ShadowJ4_J05_Defeat::
+	.string "Tch. The old man knows the way, then.$"
+
+PW_Text_ShadowJ4_J05_After::
+	.string "Go on down. You'll only find a locked\n"
+	.string "door.$"
+
+PW_Text_ShadowJ4_J06_Intro::
+	.string "Nobody comes down here without\n"
+	.string "Cipher's say-so!$"
+
+PW_Text_ShadowJ4_J06_Defeat::
+	.string "Fine! Fine. Pass.$"
+
+PW_Text_ShadowJ4_J06_After::
+	.string "The base was wasted on those old\n"
+	.string "Rockets anyway.$"
+
+PW_Text_ShadowJ9_J17_Intro::
+	.string "Turn back. The islands are closed.$"
+
+PW_Text_ShadowJ9_J17_Defeat::
+	.string "The chamber's mapped. You're too late.$"
+
+PW_Text_ShadowJ9_J17_After::
+	.string "Our scientist has everything he came\n"
+	.string "for.$"
+
+PW_Text_ShadowJ9_J18_Intro::
+	.string "You followed us all the way down here?\n"
+	.string "Persistent.$"
+
+PW_Text_ShadowJ9_J18_Defeat::
+	.string "We've got every reading we need.$"
+
+PW_Text_ShadowJ9_J18_After::
+	.string "Lugia sleeps below. Not that it matters\n"
+	.string "now.$"

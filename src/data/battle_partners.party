@@ -915,4 +915,189 @@ SPECIES_BLASTOISE
 Level: 78
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+
+=== PARTNER_PW_SHADOW_SILVER_0 ===
+Name: SILVER
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_SILVER
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_SNEASEL
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CROBAT
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TYPHLOSION
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_SILVER_1 ===
+Name: SILVER
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_SILVER
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_SNEASEL
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CROBAT
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_FERALIGATR
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_SILVER_2 ===
+Name: SILVER
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_SILVER
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_SNEASEL
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CROBAT
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MEGANIUM
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_SILVER10_0 ===
+Name: SILVER
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_SILVER
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_WEAVILE
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GENGAR
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TYPHLOSION
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_SILVER10_1 ===
+Name: SILVER
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_SILVER
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_WEAVILE
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GENGAR
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_FERALIGATR
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_SILVER10_2 ===
+Name: SILVER
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_SILVER
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_WEAVILE
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GENGAR
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MEGANIUM
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_WHITNEY ===
+Name: WHITNEY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_WHITNEY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_CLEFABLE
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MILTANK
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_ARIANA ===
+Name: ARIANA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_ARIANA
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_ARBOK
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOXICROAK
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LIEPARD
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_EMMA_J10 ===
+Name: EMMA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_EMMA
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_GARDEVOIR
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUCARIO
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOGEKISS
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 /* END PW_SHADOW_PARTNERS */

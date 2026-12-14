@@ -294,6 +294,8 @@ bool8 FlagGet(u16 id)
         return PW_KalosVisFlag(id);   // Pokémon World: computed (the Kalos update's people and triggers)
     if (id >= FLAG_SHADOW_VIS_START && id < FLAG_SHADOW_VIS_START + FLAG_SHADOW_VIS_COUNT)
         return PW_ShadowVisFlag(id);  // Pokémon World: computed (the Shadow Pokémon story's people and triggers)
+    if (id >= FLAG_SHADOW_GEN_VIS_START && id < FLAG_SHADOW_GEN_VIS_START + FLAG_SHADOW_GEN_VIS_COUNT)
+        return PW_ShadowGenVisFlag(id);  // (and its generated missions')
     ptr = GetFlagPointer(id);
 
     if (!ptr)

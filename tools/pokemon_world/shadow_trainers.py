@@ -109,6 +109,75 @@ for bird in ('ZAPDOS', 'ARTICUNO', 'MOLTRES'):      # her Boss: picked at random
       [S('GENGAR', 76), S('ALAKAZAM', 76), S('GYARADOS', 77), S('RHYDON', 77), dict(NAGANADEL), S(bird, 78)], ivs=31)
 
 
+# ---------------------------------------------------------------- Johto (tools/pokemon_world/shadow_missions/johto*.py)
+EXEC = ('TRAINER_CLASS_ROCKET_ADMIN_HNS', 'TRAINER_PIC_{}_HNS', 'Male', 'TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET')
+
+
+def execu(name, gender='Male'):
+    return ('TRAINER_CLASS_ROCKET_ADMIN_HNS', f'TRAINER_PIC_{name}_HNS', gender, 'TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET')
+
+
+def X(species, level, item=None, extra=()):
+    m = mon(species, level, item=item)
+    m['extra'] = list(extra)
+    return m
+
+
+BUG = ('TRAINER_CLASS_BUG_CATCHER', 'TRAINER_PIC_BUG_CATCHER', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE')
+GIO = ('TRAINER_CLASS_BOSS_FRLG', 'TRAINER_PIC_GIOVANNI_HNS', 'Male', 'TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET')
+# Mission 1, the Slowpoke Well
+T('PW_SHADOW_J1_J01', 'J-01', GRUNT, [S('SLOWBRO', 68), mon('GOLBAT', 67)])
+T('PW_SHADOW_J1_J02', 'J-02', GRUNT_F, [S('SLOWPOKE', 67), mon('KOFFING', 67)])
+T('PW_SHADOW_J1_J03', 'J-03', GRUNT, [S('SHUCKLE', 67), mon('RATICATE', 67)])
+T('PW_SHADOW_J1_PROTON', 'PROTON', execu('PROTON'),
+  [mon('WEEZING', 69), mon('MUK', 69), mon('GOLBAT', 69), mon('SKUNTANK', 70), mon('DRAPION', 71)])
+# Mission 2, Ilex Forest
+T('PW_SHADOW_J2_J04', 'J-04', GRUNT, [S('SCYTHER', 70), mon('ARIADOS', 69), S('PINSIR', 70)])
+# Mission 3, the Bug-Catching Contest
+T('PW_SHADOW_J3_DALE', 'DALE', BUG, [S('SCYTHER', 70), S('HERACROSS', 70)])
+T('PW_SHADOW_J3_PETREL', 'PETREL', execu('PETREL'),
+  [mon('WEEZING', 71), mon('GOLBAT', 70), mon('RATICATE', 70), mon('KOFFING', 70), mon('ARBOK', 71), mon('HONCHKROW', 72)])
+# Mission 4, the Rocket Hideout
+T('PW_SHADOW_J4_J05', 'J-05', GRUNT, [S('MAGCARGO', 71), mon('WEEZING', 70)])
+T('PW_SHADOW_J4_J06', 'J-06', GRUNT_F, [S('QUAGSIRE', 71), mon('GOLBAT', 70)])
+T('PW_SHADOW_J4_J07', 'J-07', GRUNT, [S('HOUNDOUR', 71), S('SNEASEL', 71), mon('ARBOK', 70)])
+T('PW_SHADOW_J4_J08', 'J-08', GRUNT_F, [S('MURKROW', 71), S('GLIGAR', 71), mon('MUK', 70)])
+# Mission 5, the Goldenrod Underground
+T('PW_SHADOW_J5_ARIANA', 'ARIANA', execu('ARIANA', 'Female'),
+  [mon('ARBOK', 72), mon('VILEPLUME', 71), mon('MURKROW', 71), mon('GOLBAT', 71), mon('LIEPARD', 72), mon('TOXICROAK', 73)])
+T('PW_SHADOW_J5_J09', 'J-09', GRUNT, [S('GRANBULL', 72), S('URSARING', 72), mon('WEEZING', 71)])
+T('PW_SHADOW_J5_J10', 'J-10', GRUNT_F, [S('GIRAFARIG', 72), S('DUNSPARCE', 72), mon('GOLBAT', 71)])
+T('PW_SHADOW_J5_J11', 'J-11', GRUNT, [S('STANTLER', 73), S('TAUROS', 73), S('MILTANK', 73)])
+# Mission 6, the Burned Tower
+T('PW_SHADOW_J6_J12', 'J-12', GRUNT, [S('HOUNDOOM', 74), S('MAGMAR', 74), mon('WEEZING', 73)])
+T('PW_SHADOW_J6_J13', 'J-13', GRUNT_F, [S('MISDREAVUS', 74), S('NOCTOWL', 74), mon('GOLBAT', 73)])
+T('PW_SHADOW_J6_SCI', 'S-02', SCI, [S('PORYGON2', 75), mon('MAGNETON', 74), S('XATU', 75)])
+# Mission 7, Cianwood and Olivine
+T('PW_SHADOW_J7_J14', 'J-14', GRUNT, [S('TENTACRUEL', 75), S('CORSOLA', 75), mon('GOLBAT', 74)])
+T('PW_SHADOW_J7_J15', 'J-15', GRUNT, [S('LANTURN', 76), S('SKARMORY', 76), mon('WEEZING', 75)])
+T('PW_SHADOW_J7_J16', 'J-16', GRUNT_F, [S('KINGLER', 76), S('MANTINE', 76), mon('MUK', 75)])
+# Mission 8, the Lake of Rage
+T('PW_SHADOW_J8_ARCHER', 'ARCHER', execu('ARCHER'),
+  [mon('MIGHTYENA', 76), mon('CROBAT', 76), mon('WEEZING', 76), mon('TYRANITAR', 77), mon('HONCHKROW', 77),
+   mon('HOUNDOOM', 78, item='HOUNDOOMINITE')])
+# Mission 9, the Whirl Islands
+T('PW_SHADOW_J9_J17', 'J-17', GRUNT, [S('SEAKING', 77), S('OCTILLERY', 77), mon('GOLBAT', 76)])
+T('PW_SHADOW_J9_J18', 'J-18', GRUNT_F, [S('QWILFISH', 77), S('DEWGONG', 77), mon('WEEZING', 76)])
+T('PW_SHADOW_J9_J19', 'J-19', GRUNT, [S('LAPRAS', 78), S('KINGDRA', 78), mon('MUK', 77)])
+T('PW_SHADOW_J9_J20', 'J-20', GRUNT_F, [S('SLOWKING', 78), S('AZUMARILL', 78), mon('GOLBAT', 77)])
+# Mission 10, the Radio Tower
+T('PW_SHADOW_J10_J21', 'J-21', GRUNT, [S('ELECTABUZZ', 80), S('MAGMAR', 80), mon('WEEZING', 79)])
+T('PW_SHADOW_J10_J22', 'J-22', GRUNT_F, [S('HITMONTOP', 80), S('JYNX', 80), mon('GOLBAT', 79)])
+NAGANADEL_J = dict(NAGANADEL, level=84)
+T('PW_SHADOW_J10_VESPER', 'VESPER', ADMIN,
+  [S('HOUNDOOM', 82), S('SCIZOR', 82), S('AMPHAROS', 82), S('KINGDRA', 82), NAGANADEL_J, S('LUGIA', 85)], ivs=31)
+GIOVANNI_J = [X('NIDOKING', 85, extra=['Dynamax Level: 10']), X('NIDOQUEEN', 85, item='GROUNDIUM_Z'),
+              X('KANGASKHAN', 86, item='KANGASKHANITE'), X('RHYPERIOR', 86, extra=['Tera Type: Steel']),
+              S('TYRANITAR', 86)]
+# first meeting: Armored Mewtwo doesn't Mega Evolve; second (the Sinnoh chapter done first): Mewtwonite X in the armour
+T('PW_SHADOW_J10_GIOVANNI', 'GIOVANNI', GIO, GIOVANNI_J + [X('MEWTWO_ARMORED', 88, item='PSYCHO_ARMOR')], ivs=31)
+T('PW_SHADOW_J10_GIOVANNI_MEGA', 'GIOVANNI', GIO, GIOVANNI_J + [X('MEWTWO_ARMORED', 88, item='MEWTWONITE_X')], ivs=31)
+
 # ---------------------------------------------------------------- battle partners
 # Their back sprites are the owner's (graphics/trainers/back_pics/pw_shadow_<name>.png, shadow_gfx.py); each gets a
 # trainer pic: (pic name, front png, back png)
@@ -120,6 +189,10 @@ PARTNER_PICS = [
     ('partner_blaine', 'front_pics/leader_blaine_frlg.png', 'back_pics/pw_shadow_blaine.png'),
     ('partner_blue', 'front_pics/champion_rival_frlg.png', 'back_pics/pw_shadow_blue.png'),
     ('partner_emma', 'front_pics/pw_kalos_emma.png', 'back_pics/pw_kalos_emma.png'),
+    # Johto: the backs are drawn at Gen 3 scale (shadow_gfx.py, johto_backs)
+    ('partner_silver', 'front_pics/hns/silver.png', 'back_pics/pw_shadow_silver.png'),
+    ('partner_whitney', 'front_pics/hns/leader_whitney.png', 'back_pics/pw_shadow_whitney.png'),
+    ('partner_ariana', 'front_pics/hns/ariana.png', 'back_pics/pw_shadow_ariana.png'),
 ]
 P_IVS = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
 # PARTNER_PW_SHADOW_<id>: (name, pic, gender, [(species, level)])
@@ -137,6 +210,15 @@ PARTNERS = [
     ('BLUE_VENUSAUR', 'BLUE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BLUE', 'Male', [('PIDGEOT', 76), ('ALAKAZAM', 77), ('VENUSAUR', 78)]),
     ('BLUE_CHARIZARD', 'BLUE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BLUE', 'Male', [('PIDGEOT', 76), ('ALAKAZAM', 77), ('CHARIZARD', 78)]),
     ('BLUE_BLASTOISE', 'BLUE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BLUE', 'Male', [('PIDGEOT', 76), ('ALAKAZAM', 77), ('BLASTOISE', 78)]),
+    # Johto: Silver, with the starter he took from Elm's lab (src/pw_shadow.c: PW_ShadowSilverStarter picks one; his
+    # name is the one the player gave him); in Missions 1-9, and in Mission 10 against Giovanni
+] + [(f'SILVER_{i}', 'SILVER', 'TRAINER_PIC_PW_SHADOW_PARTNER_SILVER', 'Male', [('SNEASEL', 74), ('CROBAT', 74), (st, 76)])
+     for i, st in enumerate(('TYPHLOSION', 'FERALIGATR', 'MEGANIUM'))] + [
+    (f'SILVER10_{i}', 'SILVER', 'TRAINER_PIC_PW_SHADOW_PARTNER_SILVER', 'Male', [('WEAVILE', 85), ('GENGAR', 85), (st, 87)])
+    for i, st in enumerate(('TYPHLOSION', 'FERALIGATR', 'MEGANIUM'))] + [
+    ('WHITNEY', 'WHITNEY', 'TRAINER_PIC_PW_SHADOW_PARTNER_WHITNEY', 'Female', [('CLEFABLE', 72), ('MILTANK', 73)]),
+    ('ARIANA', 'ARIANA', 'TRAINER_PIC_PW_SHADOW_PARTNER_ARIANA', 'Female', [('ARBOK', 75), ('TOXICROAK', 75), ('LIEPARD', 76)]),
+    ('EMMA_J10', 'EMMA', 'TRAINER_PIC_PW_SHADOW_PARTNER_EMMA', 'Female', [('GARDEVOIR', 82), ('LUCARIO', 82), ('TOGEKISS', 83)]),
 ]
 
 
@@ -186,6 +268,11 @@ def partners():
 
 def party_text(const, t):
     s = kt.party_text(const, t)
+    for m in t['party']:     # Tera Type / Dynamax Level lines after a Pokémon's level
+        if m.get('extra'):
+            s = s.replace(f'SPECIES_{m["species"]}' + (f' @ ITEM_{m["item"]}' if m['item'] else '') + f'\nLevel: {m["level"]}\n',
+                          f'SPECIES_{m["species"]}' + (f' @ ITEM_{m["item"]}' if m['item'] else '') + f'\nLevel: {m["level"]}\n'
+                          + ''.join(e + '\n' for e in m['extra']), 1)
     for m in t['party']:     # "Shadow: Yes" after each Shadow Pokémon's level
         if m['shadow']:
             s = s.replace(f'SPECIES_{m["species"]}\nLevel: {m["level"]}\n',
@@ -219,9 +306,6 @@ def main():
     put('include/constants/opponents.h', consts, '// END PW_KALOS_TRAINERS\n', 'PW_SHADOW_TRAINERS')
     p = os.path.join(ROOT, 'include/constants/opponents.h')
     s = open(p, encoding='utf-8').read()
-    s = re.sub(r'#define TRAINERS_COUNT_EMERALD     \(\w+ \+ \d\)', '#define TRAINERS_COUNT_EMERALD     (SHADOW_TRAINERS_END + 1)', s)
-    s = re.sub(r'#define TRAINER_BW_SUBWAY_A        \(\w+ \+ \d\)', '#define TRAINER_BW_SUBWAY_A        (SHADOW_TRAINERS_END + 1)', s)
-    s = re.sub(r'#define TRAINER_BW_SUBWAY_B        \(\w+ \+ \d\)', '#define TRAINER_BW_SUBWAY_B        (SHADOW_TRAINERS_END + 2)', s)
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
     p = os.path.join(ROOT, 'src/data/trainers.party')
