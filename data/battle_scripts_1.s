@@ -3975,6 +3975,18 @@ BattleScript_PrimalReversion::
 	switchinabilities BS_SCRIPTING
 	return
 
+@ Pokémon World: a Shadow Pokémon forced to Mega Evolve as it comes out (the Shadow story, Hoenn)
+BattleScript_PwShadowForcedMega::
+	flushtextbox
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_MEGA_EVOLUTION
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	printstring STRINGID_MEGAEVOEVOLVED
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
+	return
+
 BattleScript_PowerConstruct::
 	flushtextbox
 	printstring STRINGID_POWERCONSTRUCTPRESENCEOFMANY

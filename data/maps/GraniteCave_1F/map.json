@@ -40,6 +40,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_ESCAPE_ROPE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_H2_EMMA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 36,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_ShadowGen_H2_Emma",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 60"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_H2_STEVEN_MEET",
+      "graphics_id": "OBJ_EVENT_GFX_STEVEN",
+      "x": 36,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 61"
     }
   ],
   "warp_events": [
@@ -72,10 +100,6 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": []
 }

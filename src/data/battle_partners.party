@@ -1100,4 +1100,634 @@ SPECIES_TOGEKISS
 Level: 83
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+
+=== PARTNER_PW_SHADOW_STEVEN ===
+Name: STEVEN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_STEVEN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_SKARMORY
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_AGGRON
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_METAGROSS
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_MAXIE ===
+Name: MAXIE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_MAXIE
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_MIGHTYENA
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CROBAT
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CAMERUPT
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_ARCHIE ===
+Name: ARCHIE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_ARCHIE
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_MIGHTYENA
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CROBAT
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SHARPEDO
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_WALLACE ===
+Name: WALLACE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_WALLACE
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_LUDICOLO
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GYARADOS
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MILOTIC
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_SHELLY ===
+Name: SHELLY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_SHELLY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_CARVANHA
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MIGHTYENA
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SHARPEDO
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_ZINNIA ===
+Name: ZINNIA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_ZINNIA
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_WHISMUR
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NOIVERN
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SALAMENCE
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL1_0 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL1_1 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL1_2 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL1_3 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL1_4 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL1_5 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL5_0 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL5_1 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL5_2 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL5_3 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL5_4 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL5_5 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL7_0 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL7_1 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL7_2 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL7_3 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL7_4 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL7_5 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL10_0 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL10_1 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL10_2 ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL10_3 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUDICOLO
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BLAZIKEN
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL10_4 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGCARGO
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SWAMPERT
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_RIVAL10_5 ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_MAGCARGO
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PELIPPER
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCEPTILE
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 /* END PW_SHADOW_PARTNERS */

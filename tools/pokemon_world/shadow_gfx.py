@@ -684,6 +684,179 @@ def johto_backs():
     _save_indexed_back('ariana', im, p, 5)
 
 
+# The Hoenn and Sinnoh chapters' Cipher grunts (cipher_magma_grunts.png, cipher_aqua_grunts.png,
+# cipher_galactic_grunts.png): each 1312x1199, a male and a female on black, drawn as pixel art about
+# 113 of its pixels tall but on no clean grid. Shrunk whole to 63 rows, the faces are lost, so:
+#   1. Halve the sheet and key out the black from the edges (at most 10 in any channel).
+#   2. The body: each 64x64 pixel is its block's commonest colour (16-step buckets, averaged).
+#   3. The head (above the chin, between GRUNT_HEADS' left and right) 1.45 times the body's scale, as
+#      Gen 3 pictures draw them: first sampled to 120 rows, then shrunk by dropping the rows and columns
+#      most like their neighbour (_keep), which keeps the one-pixel eyes; it covers the small head.
+#   4. A dark outline on the light edge pixels, 15 colours, and the eyes redrawn (GRUNT_EYES).
+#   The Aqua girl is mirrored, and her eyes, looking aside, are turned to the front.
+GRUNT_HEADS = {('magma', 'm'): (.30, .88, .215), ('magma', 'f'): (.18, .74, .215),
+               ('aqua', 'm'): (.25, .86, .245), ('aqua', 'f'): (.22, .88, .235),
+               ('galactic', 'm'): (.28, .74, .21), ('galactic', 'f'): (.18, .74, .20)}
+GRUNT_HEAD_SCALE = 1.45
+GRUNT_OUTLINE = (24, 20, 28)
+# Pixels set after the shrink, (x, y): colour (after the mirror for the Aqua girl).
+GRUNT_EYES = {
+    ('aqua', 'f'): {(34, 12): (24, 16, 24), (34, 13): (128, 48, 72), (37, 12): (24, 16, 24), (37, 13): (128, 48, 72),
+                    (35, 12): (240, 184, 168), (36, 12): (240, 184, 168), (35, 13): (240, 184, 168),
+                    (36, 13): (240, 184, 168), (35, 11): (200, 80, 112), (36, 11): (200, 80, 112),
+                    (36, 15): (192, 128, 120)},
+    ('galactic', 'm'): {(31, 11): (16, 16, 16), (31, 12): (96, 136, 144), (34, 11): (16, 16, 16),
+                        (34, 12): (96, 136, 144), (32, 11): (248, 200, 176), (33, 11): (248, 200, 176),
+                        (30, 11): (248, 200, 176), (35, 11): (248, 200, 176)},
+    ('galactic', 'f'): {(31, 11): (24, 16, 24), (31, 12): (104, 144, 152), (34, 11): (24, 16, 24),
+                        (34, 12): (104, 144, 152), (32, 11): (248, 200, 176), (33, 11): (248, 200, 176),
+                        (32, 12): (248, 200, 176), (33, 12): (248, 200, 176), (30, 11): (248, 200, 176),
+                        (35, 11): (248, 200, 176)},
+}
+
+
+def _key_black(im):
+    W, H = im.size; px = im.load()
+    bg = bytearray(W * H)
+    st = [(x, y) for x in range(W) for y in (0, H - 1)] + [(x, y) for y in range(H) for x in (0, W - 1)]
+    for x, y in st:
+        bg[y * W + x] = 1
+    while st:
+        x, y = st.pop()
+        for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= u < W and 0 <= v < H and not bg[v * W + u] and max(px[u, v]) <= 10:
+                bg[v * W + u] = 1; st.append((u, v))
+    out = im.convert('RGBA'); op = out.load()
+    for y in range(H):
+        for x in range(W):
+            if bg[y * W + x]:
+                op[x, y] = (0, 0, 0, 0)
+    return out
+
+
+def _mode_shrink(a, k):
+    """a shrunk by k: each pixel its block's (middle 70%) commonest colour, if the block is mostly opaque."""
+    W, H = max(1, round(a.width / k)), max(1, round(a.height / k)); px = a.load()
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); op = out.load()
+    for j in range(H):
+        for i in range(W):
+            x0, x1 = i * k, min(a.width, (i + 1) * k); y0, y1 = j * k, min(a.height, (j + 1) * k)
+            mx, my = (x1 - x0) * .15, (y1 - y0) * .15
+            xs = range(int(x0 + mx), max(int(x0 + mx) + 1, int(x1 - mx)))
+            ys = range(int(y0 + my), max(int(y0 + my) + 1, int(y1 - my)))
+            ps = [px[min(a.width - 1, x), min(a.height - 1, y)] for y in ys for x in xs]
+            o = [p for p in ps if p[3]]
+            if len(o) * 2 < len(ps):
+                continue
+            b = Counter((p[0] >> 4, p[1] >> 4, p[2] >> 4) for p in o).most_common(1)[0][0]
+            sel = [p for p in o if (p[0] >> 4, p[1] >> 4, p[2] >> 4) == b]
+            op[i, j] = tuple(sum(p[c] for p in sel) // len(sel) for c in range(3)) + (255,)
+    return out
+
+
+def _carve(im, W, H):
+    rows = [[im.getpixel((x, y)) for x in range(im.width)] for y in range(im.height)]
+    if H < len(rows):
+        rows = _drop(rows, H)
+    cols = [list(c) for c in zip(*rows)]
+    if W < len(cols):
+        cols = _drop(cols, W)
+    out = Image.new('RGBA', (len(cols), len(rows)), (0, 0, 0, 0))
+    for x, col in enumerate(cols):
+        for y, p in enumerate(col):
+            out.putpixel((x, y), p)
+    return out
+
+
+def _grunt64(fig, head_box, H=63):
+    a = fig.crop(fig.getbbox())
+    l, r, chin = head_box; E = GRUNT_HEAD_SCALE
+    hh = chin * a.height
+    k = (a.height - hh + hh * E) / H
+    body = _mode_shrink(a, k)
+    bp = body.load(); hb = round(hh / k)
+    hx0, hx1 = int(l * a.width), int(r * a.width)
+    for y in range(hb):
+        for x in range(int(hx0 / k), min(body.width, int(hx1 / k) + 1)):
+            bp[x, y] = (0, 0, 0, 0)
+    nat = _mode_shrink(a.crop((hx0, 0, hx1, int(hh))), a.height / 120)
+    head = _carve(nat, round((hx1 - hx0) / k * E), round(hh / k * E))
+    c = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    ox = (64 - body.width) // 2; top = 64 - body.height
+    c.alpha_composite(body, (ox, top))
+    cx = ox + (hx0 + hx1) / 2 / k
+    c.alpha_composite(head, (round(cx - head.width / 2), max(0, top + hb - head.height)))
+    px = c.load()
+    edge = [(x, y) for y in range(64) for x in range(64) if px[x, y][3] and any(
+        not (0 <= u < 64 and 0 <= v < 64) or not px[u, v][3] for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
+    for x, y in edge:
+        if sum(px[x, y][:3]) > 150:
+            px[x, y] = GRUNT_OUTLINE + (255,)
+    return c
+
+
+def hoenn_sinnoh_grunts():
+    for team in ('magma', 'aqua', 'galactic'):
+        sheet = Image.open(SRC + 'cipher_%s_grunts.png' % team).convert('RGB')
+        sheet = _key_black(sheet.resize((sheet.width // 2, sheet.height // 2), Image.NEAREST))
+        for g, fig in zip('mf', kg.figures(sheet, 2)):
+            fr = _grunt64(fig, GRUNT_HEADS[(team, g)])
+            if (team, g) == ('aqua', 'f'):
+                fr = ImageOps.mirror(fr)
+            hist = Counter(nd.gba(p[:3]) for p in fr.get_flattened_data() if p[3] >= 128)
+            pal = [tuple(c) for c in nd.quantize(hist)[:15]]
+            px = fr.load()
+            for y in range(64):
+                for x in range(64):
+                    p = px[x, y]
+                    if p[3] >= 128:
+                        px[x, y] = min(pal, key=lambda c: sum((c[i] - p[i]) ** 2 for i in range(3))) + (255,)
+            for (x, y), col in GRUNT_EYES.get((team, g), {}).items():
+                q = min(pal, key=lambda c: sum((c[i] - col[i]) ** 2 for i in range(3)))
+                px[x, y] = q + (255,)
+            ndp.save_indexed(FRONT + 'pw_cipher_%s_grunt_%s.png' % (team, g), [kg.solid(fr)], 64, 64, pal)
+
+
+# The Hoenn chapter's battle partners' backs, recoloured on Emerald's nearest back (64x256, four frames, sBackAnims_Hoenn).
+# Steven's back for the men: his hair (indices 9-11 in the top 25 rows) moved to the unused 5, 6 and 12 so it can
+#   take its own colours. Maxie: red hair, a red coat. Archie: a blue bandana, a navy wetsuit, darker skin.
+#   Wallace: pale teal hair, a white and blue coat.
+# May's back for the women: her bandana (10, 11), brown hair (7, 4, 8) and red top (12, 13).
+#   Zinnia: black hair and bandana, a dark brown top. Shelly: a blue Aqua bandana, orange-red hair, a blue top.
+# Placeholders until they're redrawn by hand.
+HOENN_BACKS = {
+    'maxie': ('steven', {5: (200, 64, 56), 6: (144, 40, 40), 12: (96, 24, 32), 9: (232, 120, 112), 10: (208, 72, 72),
+                         11: (160, 48, 52), 7: (112, 40, 44), 8: (72, 28, 32)}),
+    'archie': ('steven', {5: (80, 120, 208), 6: (48, 80, 160), 12: (32, 48, 104), 9: (96, 104, 150), 10: (64, 72, 112),
+                          11: (48, 56, 88), 7: (36, 40, 64), 8: (24, 28, 44), 1: (232, 184, 144), 2: (200, 148, 108),
+                          3: (160, 112, 80)}),
+    'wallace': ('steven', {5: (220, 236, 244), 6: (168, 200, 220), 12: (112, 144, 176), 9: (255, 255, 255),
+                           10: (224, 232, 248), 11: (168, 184, 224), 7: (88, 112, 184), 8: (56, 72, 136)}),
+    'zinnia': ('may', {10: (72, 64, 72), 11: (40, 36, 44), 7: (88, 80, 88), 4: (56, 48, 56), 8: (32, 28, 36),
+                       12: (128, 112, 96), 13: (88, 72, 64)}),
+    'shelly': ('may', {10: (80, 120, 208), 11: (48, 80, 160), 7: (232, 104, 64), 4: (184, 64, 48), 8: (120, 40, 40),
+                       12: (72, 96, 176), 13: (48, 64, 128)}),
+}
+STEVEN_HAIR = {9: 5, 10: 6, 11: 12}
+
+
+def hoenn_backs():
+    for name, (base, cols) in HOENN_BACKS.items():
+        im = Image.open('graphics/trainers/back_pics/%s.png' % base)
+        if base == 'steven':
+            px = im.load()
+            for f in range(4):
+                for y in range(25):
+                    for x in range(64):
+                        if px[x, 64 * f + y] in STEVEN_HAIR:
+                            px[x, 64 * f + y] = STEVEN_HAIR[px[x, 64 * f + y]]
+        pal = im.getpalette()[:48]
+        for i, c in cols.items():
+            pal[i * 3:i * 3 + 3] = [v & ~7 for v in c]
+        im.putpalette(pal + [0] * (768 - 48))
+        im.save(BACK_OUT + 'pw_shadow_%s.png' % name)
+
+
 if __name__ == '__main__':
     cipher_grunts()
     vesper_front()
@@ -693,3 +866,5 @@ if __name__ == '__main__':
     emma_overworld_save()
     partner_backs()
     johto_backs()
+    hoenn_sinnoh_grunts()
+    hoenn_backs()

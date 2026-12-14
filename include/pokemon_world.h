@@ -170,4 +170,6 @@ bool8 PW_MegaAideOnFieldInput(void);
 u32 PW_GetObedienceBadgeCount(void);
 bool32 PW_HasFieldMoveBadge(u32 fieldMove);
 
+bool32 PW_ShadowForcesMega(u32 trainerId);   // src/pw_shadow.c: Vesper's forced Mega (the Shadow story, Hoenn)
+
 #endif // GUARD_POKEMON_WORLD_H

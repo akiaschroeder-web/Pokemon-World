@@ -32,6 +32,7 @@
 #include "text.h"
 #include "window.h"
 #include "constants/battle_frontier.h"
+#include "constants/event_objects.h"
 #include "constants/items.h"
 #include "constants/opponents.h"
 #include "constants/pw_shadow.h"
@@ -83,6 +84,7 @@ struct ShadowGenFrame
     const u8 *script;
 };
 #include "data/pw_shadow_gen.h"
+u16 PW_ShadowVesperLati(void);
 
 static const struct ShadowMission sMissions[SHADOW_REGIONS][SHADOW_MISSIONS] =
 {
@@ -118,6 +120,14 @@ static const struct { u8 mission; u16 item; u8 count; } sExtraRewards[] =
     {SHADOW_J3, ITEM_SHINY_STONE, 1},
     {SHADOW_J7, ITEM_FULL_RESTORE, 3},
     {SHADOW_J8, ITEM_ABILITY_PATCH, 1},
+    {SHADOW_H2, ITEM_STAR_PIECE, 1},
+    {SHADOW_H3, ITEM_PP_UP, 2},
+    {SHADOW_H4, ITEM_CLEANSE_TAG, 1},
+    {SHADOW_H5, ITEM_DUSK_STONE, 1},
+    {SHADOW_H6, ITEM_CHARCOAL, 1},
+    {SHADOW_H8, ITEM_HEAT_ROCK, 1},
+    {SHADOW_H8, ITEM_ICY_ROCK, 1},
+    {SHADOW_H9, ITEM_ABILITY_PATCH, 1},
 };
 
 static const u8 *const sRegionNames[SHADOW_REGIONS] =
@@ -133,7 +143,7 @@ static bool32 IsRegionOpen(u32 region)
     {
     case SHADOW_REGION_KANTO:  return PW_IsRegionClear(REGION_KANTO) || PW_IsRegionClear(REGION_JOHTO);
     case SHADOW_REGION_JOHTO:  return PW_IsRegionClear(REGION_JOHTO);
-    case SHADOW_REGION_HOENN:  return PW_IsRegionClear(REGION_HOENN);
+    case SHADOW_REGION_HOENN:  return VarGet(VAR_PW_DELTA_EPISODE) >= DELTA_DONE;   // after the Delta Episode
     case SHADOW_REGION_SINNOH: return PW_IsRegionClear(REGION_SINNOH);
     case SHADOW_REGION_KALOS:  return FlagGet(FLAG_KALOS_LEAGUE_DONE);
     case SHADOW_REGION_ALOLA:  return VarGet(VAR_PW_ALOLA) >= ALOLA_CHAMPION;
@@ -249,6 +259,10 @@ bool8 PW_ShadowGenVisFlag(u16 id)
         return TRUE;
     v = &sGenVis[id - FLAG_SHADOW_GEN_VIS_START];
     state = GetMissionState(v->mission);
+    // a Hoenn mission's people: the rival (OBJ_EVENT_GFX_VAR_E) is May, or Brendan if the player is May
+    if (v->mission >= SHADOW_H1 && v->mission <= SHADOW_H10)
+        VarSet(VAR_OBJ_GFX_ID_E, gSaveBlock2Ptr->playerGender == FEMALE ? OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+                                                                         : OBJ_EVENT_GFX_RIVAL_MAY_NORMAL);
     switch (v->kind)
     {
     case GEN_VIS_MEET:      // Emma waiting (or waiting to be found again)
@@ -294,6 +308,9 @@ void PW_ShadowBufferStrings(void)
     }
     StringCopy(gStringVar1, home < SHADOW_REGIONS ? sRegionNames[home] : sRegionNames[SHADOW_REGION_KANTO]);
     StringCopy(gStringVar2, IsPlayerWes() ? COMPOUND_STRING("Michael") : COMPOUND_STRING("Wes"));
+    // {LATI}: in a Hoenn mission, Vesper's Lati (the one the player didn't choose)
+    if (VarGet(VAR_PW_SHADOW_MISSION) > SHADOW_H1 && VarGet(VAR_PW_SHADOW_MISSION) <= SHADOW_H10 + 1)
+        StringCopy(gStringVar3, PW_ShadowVesperLati() ? COMPOUND_STRING("Latias") : COMPOUND_STRING("Latios"));
     gSpecialVar_Result = (home < SHADOW_REGIONS);
 }
 
@@ -395,6 +412,11 @@ void PW_ShadowBoardSelect(void)
             FlagSet(FLAG_PW_SHADOW_JOHTO_MABLE);
             gSpecialVar_Result = SHADOW_BOARD_FIRST_JOHTO;
         }
+        if (r == SHADOW_REGION_HOENN && !FlagGet(FLAG_PW_SHADOW_HOENN_MABLE))
+        {
+            FlagSet(FLAG_PW_SHADOW_HOENN_MABLE);
+            gSpecialVar_Result = SHADOW_BOARD_FIRST_HOENN;
+        }
         return;
     }
     gSpecialVar_0x8006 = row - SHADOW_BOARD_MISSION;
@@ -420,19 +442,21 @@ void PW_ShadowRewardInfo(void)
     gSpecialVar_0x8007 = m->count;
 }
 
-// special: VAR_0x8008 = the mission -> VAR_RESULT TRUE and VAR_0x8006 / 0x8007 its second item, if it has one
+// special: VAR_0x8008 = the mission, VAR_0x8009 = n -> VAR_RESULT TRUE and VAR_0x8006 / 0x8007 its (n+2)th item,
+// if it has one
 void PW_ShadowRewardExtra(void)
 {
-    u32 i;
+    u32 i, n = 0;
 
     gSpecialVar_Result = FALSE;
     for (i = 0; i < ARRAY_COUNT(sExtraRewards); i++)
     {
-        if (sExtraRewards[i].mission == gSpecialVar_0x8008)
+        if (sExtraRewards[i].mission == gSpecialVar_0x8008 && n++ == gSpecialVar_0x8009)
         {
             gSpecialVar_0x8006 = sExtraRewards[i].item;
             gSpecialVar_0x8007 = sExtraRewards[i].count;
             gSpecialVar_Result = TRUE;
+            return;
         }
     }
 }
@@ -1141,6 +1165,28 @@ void PW_ShadowMakeWildShadow(void)
 u16 PW_ShadowWildSnagged(void)
 {
     return gBattleOutcome == B_OUTCOME_CAUGHT;
+}
+
+// specialvar: the Hoenn rival's partner line (PARTNER_PW_SHADOW_RIVAL<tier>_0..5): 3 if the player is May (so the
+// rival is Brendan), plus the player's Hoenn starter (VAR_STARTER_MON: 0 Treecko, 1 Torchic, 2 Mudkip); the rival
+// leads with the one strong against it
+u16 PW_ShadowHoennRival(void)
+{
+    u32 st = VarGet(VAR_STARTER_MON);
+    return (gSaveBlock2Ptr->playerGender == FEMALE ? 3 : 0) + (st <= 2 ? st : 0);
+}
+
+// specialvar: Vesper's Lati in Hoenn's Mission 10: 1 Latias, 0 Latios (the one the player didn't choose:
+// VAR_ROAMER_POKEMON 0 means the player chose Latias)
+u16 PW_ShadowVesperLati(void)
+{
+    return VarGet(VAR_ROAMER_POKEMON) != 0;
+}
+
+// Vesper's Lati Mega Evolves as it comes out (src/battle_util.c, TryPrimalReversion)
+bool32 PW_ShadowForcesMega(u32 trainerId)
+{
+    return trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIOS || trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIAS;
 }
 
 // specialvar: Silver's starter line, as in his Johto battles (VAR_HNS_STARTER_MON):

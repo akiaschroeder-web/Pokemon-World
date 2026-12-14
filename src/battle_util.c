@@ -4984,6 +4984,18 @@ bool32 TryPrimalReversion(enum BattlerId battler)
         BattleScriptCall(BattleScript_PrimalReversion);
         return TRUE;
     }
+    // Pokémon World: the Shadow story's forced Mega Evolution (Hoenn, Mission 10): Vesper's Shadow Lati Mega
+    // Evolves the moment it comes out, with no Key Stone and no bond
+    if (GetBattlerSide(battler) == B_SIDE_OPPONENT && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        && PW_ShadowForcesMega(TRAINER_BATTLE_PARAM.opponentA) && IsMonShadow(GetBattlerMon(battler))
+        && GetActiveGimmick(battler) == GIMMICK_NONE
+        && TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, GetBattlerAbility(battler)))
+    {
+        SetActiveGimmick(battler, GIMMICK_MEGA);
+        gBattleScripting.battler = battler;
+        BattleScriptCall(BattleScript_PwShadowForcedMega);
+        return TRUE;
+    }
     return FALSE;
 }
 
@@ -8730,6 +8742,10 @@ bool32 CanMegaEvolve(enum BattlerId battler)
 
     // Check if battler is holding a Z-Crystal.
     if (holdEffect == HOLD_EFFECT_Z_CRYSTAL)
+        return FALSE;
+
+    // Pokémon World: a Shadow Pokémon's heart is closed, so it can't Mega Evolve (until it's purified)
+    if (IsMonShadow(GetBattlerMon(battler)))
         return FALSE;
 
     enum Ability ability = GetBattlerAbility(battler);

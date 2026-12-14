@@ -302,7 +302,7 @@ def _half_party(c, then):
 
 class Multi(A):
     """the player and a partner against two trainers (b=None: one trainer, sending out two at a time).
-    partner is a PARTNER_PW_SHADOW_ suffix, or 'SILVER' (his starter by the player's)"""
+    partner is a PARTNER_PW_SHADOW_ suffix, 'SILVER' (his starter by the player's) or 'RIVAL<tier>' (Hoenn's)"""
     def __init__(self, a, beat_a, b, beat_b, partner, intro=True):
         self.a, self.beat_a, self.b, self.beat_b, self.partner, self.intro = a, beat_a, b, beat_b, partner, intro
 
@@ -327,6 +327,14 @@ class Multi(A):
                   self.battle(f'{p}_0'), f'goto {k}_Done',
                   f'{k}_S1:', self.battle(f'{p}_1'), f'goto {k}_Done',
                   f'{k}_S2:', self.battle(f'{p}_2'), f'{k}_Done:']
+        elif self.partner.startswith('RIVAL'):          # May or Brendan, with the starter strong against the player's
+            p = self.partner
+            go = ['specialvar VAR_RESULT, PW_ShadowHoennRival']
+            go += [f'goto_if_eq VAR_RESULT, {i}, {k}_R{i}' for i in range(1, 6)]
+            go += [self.battle(f'{p}_0'), f'goto {k}_Done']
+            for i in range(1, 6):
+                go += [f'{k}_R{i}:', self.battle(f'{p}_{i}'), f'goto {k}_Done']
+            go.append(f'{k}_Done:')
         else:
             go = [self.battle(self.partner)]
         out += _half_party(c, go)

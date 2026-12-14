@@ -3158,3 +3158,1021 @@ PW_Text_ShadowJ9_J18_Defeat::
 PW_Text_ShadowJ9_J18_After::
 	.string "Lugia sleeps below. Not that it matters\n"
 	.string "now.$"
+
+PW_Text_ShadowHM_01::
+	.string "Mable: Hoenn. The reports say Team\n"
+	.string "Magma and Team Aqua are back to their\l"
+	.string "old tricks.\p"
+	.string "Mable: Except both teams called the\n"
+	.string "police themselves to say it isn't them.\l"
+	.string "Criminals don't usually do that.\p"
+	.string "Mable: Emma thinks it's Cipher in\n"
+	.string "borrowed colours. So do I.$"
+
+PW_Text_ShadowHM_02::
+	.string "Mable: Emma's waiting. And try not to\n"
+	.string "start a fight between the real Magma\l"
+	.string "and Aqua. They're on our side. For now.$"
+
+PW_Text_ShadowHM_03::
+	.string "Mable: Southern Island. If Vesper\n"
+	.string "wants a Pokémon that Mega Evolves\l"
+	.string "without a bond, that's where she'll find\l"
+	.string "one.\p"
+	.string "Mable: Be careful. I mean it.$"
+
+PW_Text_ShadowHM_04::
+	.string "Mable: A Shadow Pokémon that Mega\n"
+	.string "Evolves. Nobody thought it could be\l"
+	.string "done.\p"
+	.string "Mable: …Get some rest, {PLAYER}. You've\n"
+	.string "earned it.$"
+
+PW_Text_ShadowH1_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH1_03::
+	.string "Emma: This is Tabitha and Courtney. Of\n"
+	.string "Team Magma. They called it in.\p"
+	.string "Tabitha: Before you say anything: yes,\n"
+	.string "we know how it looks. Uhoho…\p"
+	.string "Tabitha: But the ones inside aren't\n"
+	.string "ours. Our people don't steal anymore.\l"
+	.string "Maxie's orders.\p"
+	.string "Courtney: …Red hoods. Wrong shape.\n"
+	.string "Wrong… everything. Fakes.\p"
+	.string "{RIVAL}: {PLAYER}! I heard Magma was\n"
+	.string "back and came running. Guess I'm not\l"
+	.string "the only one.\p"
+	.string "Emma: You know each other? Then you're\n"
+	.string "both coming. Tabitha, Courtney, guard\l"
+	.string "the entrance. Nobody leaves with\l"
+	.string "meteorite.\p"
+	.string "Tabitha: We'll guard it. Gladly.$"
+
+PW_Text_ShadowH1_04::
+	.string "Elder: They came with picks and\n"
+	.string "machines. They're cutting the\l"
+	.string "meteorite out of the walls.\p"
+	.string "Elder: That stone fell from the sky\n"
+	.string "long ago. From it come the Key Stones\l"
+	.string "and Mega Stones. It's sacred to my\l"
+	.string "people.\p"
+	.string "{RIVAL}: Mega Stones? What would they\n"
+	.string "want with…\p"
+	.string "Emma: Let's ask them.$"
+
+PW_Text_ShadowH1_05::
+	.string "MG-01: Come ON. Mega Evolve! You've got\n"
+	.string "the stone! I've got the Key Stone!$"
+
+PW_Text_ShadowH1_06::
+	.string "AQ-01: Told you. It doesn't care about\n"
+	.string "you. They never do once they're\l"
+	.string "Shadow.\p"
+	.string "MG-01: Then what's the point of the\n"
+	.string "stone?!$"
+
+PW_Text_ShadowH1_07::
+	.string "{RIVAL}: Magma AND Aqua? Working\n"
+	.string "together?\p"
+	.string "AQ-01: Surprised? The old teams\n"
+	.string "couldn't stop fighting each other long\l"
+	.string "enough to get anything done. We're the\l"
+	.string "upgrade.$"
+
+PW_Text_ShadowH1_Mg01_Intro::
+	.string "Fine. I'll take it out on you.$"
+
+PW_Text_ShadowH1_Mg01_Defeat::
+	.string "Useless rock. Useless Absol.$"
+
+PW_Text_ShadowH1_Mg01_After::
+	.string "The boss says it'll work once we figure\n"
+	.string "it out.$"
+
+PW_Text_ShadowH1_Aq01_Intro::
+	.string "Two kids. Easy.$"
+
+PW_Text_ShadowH1_Aq01_Defeat::
+	.string "…Not easy.$"
+
+PW_Text_ShadowH1_Aq01_After::
+	.string "…$"
+
+PW_Text_ShadowH1_08::
+	.string "Tabitha: Uhoho! Caught them coming\n"
+	.string "out.\p"
+	.string "Courtney: Hood's fake. Look. Cheap\n"
+	.string "stitching. …Insulting.\p"
+	.string "Emma: A Shadow Pokémon with a Mega\n"
+	.string "Stone that won't Mega Evolve. Why\l"
+	.string "would Cipher even try?\p"
+	.string "{RIVAL}: Mega Evolution needs a bond,\n"
+	.string "right? And a Shadow Pokémon can't\l"
+	.string "bond. So it can't work.\p"
+	.string "Emma: Unless they've found a way\n"
+	.string "around that. That's what scares me.\p"
+	.string "{RIVAL}: I'm in. Whatever this is, I'm\n"
+	.string "helping. Call me when you go next!\p"
+	.string "Tabitha: Team Magma is in too. Maxie\n"
+	.string "will want to know who's wearing our\l"
+	.string "colours.\p"
+	.string "Emma: Thanks, everyone. {PLAYER}, go\n"
+	.string "tell Mable.$"
+
+PW_Text_ShadowH2_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH2_03::
+	.string "Steven: {PLAYER}. Emma told me about\n"
+	.string "Meteor Falls. A Shadow Pokémon holding\l"
+	.string "a Mega Stone.\p"
+	.string "Steven: I came as soon as I heard. Mega\n"
+	.string "Evolution is something I care about a\l"
+	.string "great deal.\p"
+	.string "Emma: And the cave?\p"
+	.string "Steven: The deepest chamber has\n"
+	.string "carvings older than any town in Hoenn.\l"
+	.string "They show the first Mega Evolution. If\l"
+	.string "Cipher is studying them, they're\l"
+	.string "studying where it all began.$"
+
+PW_Text_ShadowH2_04::
+	.string "Scientist: “The stone answers when\n"
+	.string "two hearts are one.” The same line,\l"
+	.string "again and again.\p"
+	.string "AQ-02: That's the problem, isn't it? Our\n"
+	.string "Pokémon don't have hearts anymore.\l"
+	.string "Not ones that open.\p"
+	.string "Scientist: Then we find out what the\n"
+	.string "stone actually answers to. A heart is\l"
+	.string "just a signal. Signals can be faked.$"
+
+PW_Text_ShadowH2_05::
+	.string "AQ-02: Company.$"
+
+PW_Text_ShadowH2_Scientist_Intro::
+	.string "Your Champion's here. Perfect. Show me\n"
+	.string "how a bond is supposed to look.$"
+
+PW_Text_ShadowH2_Scientist_Defeat::
+	.string "I've seen enough. Thank you for the\n"
+	.string "demonstration.$"
+
+PW_Text_ShadowH2_Scientist_After::
+	.string "Your bond is just numbers. We'll copy\n"
+	.string "them.$"
+
+PW_Text_ShadowH2_06::
+	.string "Steven: They're right about one thing.\n"
+	.string "The stone answers to two hearts.\l"
+	.string "That's what Mega Evolution is.\p"
+	.string "Steven: The Trainer's Key Stone and\n"
+	.string "the Pokémon's Mega Stone resonate.\l"
+	.string "That only happens when the two trust\l"
+	.string "each other completely.\p"
+	.string "Emma: And a Shadow Pokémon can't trust\n"
+	.string "anyone.\p"
+	.string "Steven: So it should be impossible. But\n"
+	.string "that scientist said a heart is just a\l"
+	.string "signal.\p"
+	.string "Steven: If they find a way to fake\n"
+	.string "that resonance… they'd have Mega\l"
+	.string "Evolution with none of the trust. A\l"
+	.string "Pokémon pushed to its limit by someone\l"
+	.string "who doesn't care what it costs.$"
+
+PW_Text_ShadowH2_07::
+	.string "Steven: {PLAYER}, I'd like to help. Call\n"
+	.string "on me whenever you need me.\p"
+	.string "Emma: Having the Champion on our side?\n"
+	.string "I'm not saying no to that. Thanks,\l"
+	.string "Steven.\p"
+	.string "Emma: {PLAYER}, go tell Mable.$"
+
+PW_Text_ShadowH3_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH3_03::
+	.string "Wattson: Wahahahah! Well, it's not\n"
+	.string "funny, actually. Every night the whole\l"
+	.string "city flickers. Somebody's running that\l"
+	.string "generator hot.\p"
+	.string "Matt: And somebody in an Aqua bandana\n"
+	.string "was seen going in! Hoo-hah! Not one of\l"
+	.string "ours!\p"
+	.string "Matt: Archie sent me. Team Aqua doesn't\n"
+	.string "steal electricity. We don't even like\l"
+	.string "electricity!\p"
+	.string "Emma: Then let's go see who does.$"
+
+PW_Text_ShadowH3_04::
+	.string "Scientist: The stone answers to\n"
+	.string "resonance. Resonance is a frequency.\l"
+	.string "We'll give it one.\p"
+	.string "Scientist: Full power. Now.$"
+
+PW_Text_ShadowH3_05::
+	.string "Emma: It's… it's Mega Evolving?!$"
+
+PW_Text_ShadowH3_06::
+	.string "Scientist: It held for four seconds.\n"
+	.string "The frequency is right. The subject\l"
+	.string "wasn't strong enough to hold it.\p"
+	.string "Scientist: Write it down. Four seconds\n"
+	.string "is four more than anyone has ever\l"
+	.string "done.$"
+
+PW_Text_ShadowH3_07::
+	.string "Scientist: Ah. The Champion. Deal with\n"
+	.string "them.$"
+
+PW_Text_ShadowH3_BattleTheCipherScientist_Intro::
+	.string "Your interruption costs me nothing.\n"
+	.string "The data's saved.$"
+
+PW_Text_ShadowH3_BattleTheCipherScientist_Defeat::
+	.string "The next subject will be stronger.$"
+
+PW_Text_ShadowH3_BattleTheCipherScientist_After::
+	.string "Four seconds today. Four minutes\n"
+	.string "tomorrow.$"
+
+PW_Text_ShadowH3_08::
+	.string "Wattson: The whole power grid just\n"
+	.string "dropped! What in the world happened in\l"
+	.string "here?\p"
+	.string "Emma: They made a Shadow Pokémon Mega\n"
+	.string "Evolve. For a few seconds. Then it\l"
+	.string "broke apart.\p"
+	.string "Matt: …Poor thing. That's not right.\n"
+	.string "That's not right at all.$"
+
+PW_Text_ShadowH3_09::
+	.string "Emma: They're going to keep trying.\n"
+	.string "They said the subject wasn't strong\l"
+	.string "enough. They're looking for a stronger\l"
+	.string "one.\p"
+	.string "Matt: Then Team Aqua's helping. All the\n"
+	.string "way. Archie'll say the same.\p"
+	.string "Emma: Thanks, Matt. Thanks, Wattson.\n"
+	.string "{PLAYER}, go tell Mable.$"
+
+PW_Text_ShadowH4_02::
+	.string "Emma: {PLAYER}! Ready to start? Please\n"
+	.string "say yes. These two haven't spoken to\l"
+	.string "each other in ten minutes.$"
+
+PW_Text_ShadowH4_03::
+	.string "Maxie: {PLAYER}. Fufufu. We meet again,\n"
+	.string "under strange circumstances.\p"
+	.string "Archie: Bwahahaha! Strange is right.\n"
+	.string "Never thought I'd be on the same side\l"
+	.string "as this stiff.\p"
+	.string "Maxie: Nor I as this brute. But someone\n"
+	.string "is wearing our colours. Both of ours.\l"
+	.string "And they're climbing toward the Orbs.\p"
+	.string "Archie: We gave those Orbs back to the\n"
+	.string "old couple. We learned that lesson the\l"
+	.string "hard way. Groudon and Kyogre nearly\l"
+	.string "ended the world.\p"
+	.string "Maxie: If anyone so much as touches\n"
+	.string "them again…\p"
+	.string "Emma: Then let's make sure nobody does.\n"
+	.string "All of us, together.\p"
+	.string "Archie: Together! Hah! Fine. Just this\n"
+	.string "once.$"
+
+PW_Text_ShadowH4_04::
+	.string "MG-03: Well, look. The old bosses.\n"
+	.string "Together. That's a first.\p"
+	.string "AQ-04: Took you long enough. We've\n"
+	.string "been getting along for months. You two\l"
+	.string "couldn't manage it for a day.\p"
+	.string "Maxie: …You wear my team's emblem as a\n"
+	.string "costume.\p"
+	.string "Archie: And mine. Let's see how well you\n"
+	.string "wear a loss.$"
+
+PW_Text_ShadowH4_Mg03_Intro::
+	.string "Ha! The old man's still got some fight.$"
+
+PW_Text_ShadowH4_Mg03_Defeat::
+	.string "The summit's ours anyway.$"
+
+PW_Text_ShadowH4_Mg03_After::
+	.string "…$"
+
+PW_Text_ShadowH4_05::
+	.string "Old Woman: Please! Leave them be!\p"
+	.string "Scientist: I'm not taking anything. I'm\n"
+	.string "only listening.\p"
+	.string "Scientist: Mega Evolution needs a\n"
+	.string "bond. But Primal Reversion doesn't.\l"
+	.string "Groudon and Kyogre need nothing but\l"
+	.string "the Orbs' energy.\p"
+	.string "Scientist: If we can't force a heart\n"
+	.string "open, we'll skip the heart entirely.\p"
+	.string "Archie: You want Primal power?! Do you\n"
+	.string "even know what happened the last\l"
+	.string "time?!\p"
+	.string "Scientist: I know exactly. Your little\n"
+	.string "war nearly drowned and scorched the\l"
+	.string "world. It was magnificent data.\p"
+	.string "Maxie: …That is enough.$"
+
+PW_Text_ShadowH4_Scientist_Intro::
+	.string "The two leaders of Hoenn's greatest\n"
+	.string "disaster, protecting the Orbs. What a\l"
+	.string "story.$"
+
+PW_Text_ShadowH4_Scientist_Defeat::
+	.string "I've recorded what I needed.$"
+
+PW_Text_ShadowH4_Scientist_After::
+	.string "Primal energy has a pattern. Patterns\n"
+	.string "can be copied.$"
+
+PW_Text_ShadowH4_06::
+	.string "Old Man: Thank you. All of you. Even you\n"
+	.string "two.\p"
+	.string "Maxie: …We owe Mt. Pyre more than that.\p"
+	.string "Archie: Yeah. More than that.$"
+
+PW_Text_ShadowH4_07::
+	.string "Emma: They want Primal power, without\n"
+	.string "Groudon or Kyogre. Just the pattern.\p"
+	.string "Maxie: If they reach the Cave of\n"
+	.string "Origin, where Groudon and Kyogre\l"
+	.string "awoke, they'll find the strongest\l"
+	.string "readings in the world.\p"
+	.string "Archie: Then that's where they'll go\n"
+	.string "next. And I'll be waiting. Bwahaha!\p"
+	.string "Maxie: Team Magma will watch Mt. Pyre.\n"
+	.string "Nobody will touch the Orbs again.\p"
+	.string "Emma: Thank you both. {PLAYER}, go tell\n"
+	.string "Mable.$"
+
+PW_Text_ShadowH5_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH5_03::
+	.string "Shelly: Ahahaha! Don't look at me like\n"
+	.string "that. I'm here to help. Our old\l"
+	.string "hideout's just over there, and we keep\l"
+	.string "an eye on this town.\p"
+	.string "Shelly: A couple of “Aqua” grunts have\n"
+	.string "been hanging around the museum for\l"
+	.string "days. They don't even know the right\l"
+	.string "salute.\p"
+	.string "{RIVAL}: The relic's going on display\n"
+	.string "today. If they're going to steal it,\l"
+	.string "it'll be now.\p"
+	.string "Emma: Then we go in as visitors.\n"
+	.string "{PLAYER} and {RIVAL}, stay near the\l"
+	.string "relic. Shelly and I will watch the doors.$"
+
+PW_Text_ShadowH5_04::
+	.string "Curator: …The oldest Key Stone ever\n"
+	.string "discovered. The Draconids say it's the\l"
+	.string "very stone the first Mega Evolution\l"
+	.string "answered to.$"
+
+PW_Text_ShadowH5_05::
+	.string "Curator: The stone! It's gone!\p"
+	.string "{RIVAL}: There! The window to the\n"
+	.string "roof!$"
+
+PW_Text_ShadowH5_06::
+	.string "Shelly: Going somewhere? Ahahaha! Not\n"
+	.string "in my bay.\p"
+	.string "MG-05: Ugh. The old Aqua lady.\p"
+	.string "Shelly: The old- I'm going to enjoy\n"
+	.string "this.\p"
+	.string "MG-05: Fine. Two kids and a has-been.\n"
+	.string "Come on.$"
+
+PW_Text_ShadowH5_Mg05_Intro::
+	.string "This stone's older than your whole\n"
+	.string "town. You don't deserve it.$"
+
+PW_Text_ShadowH5_Mg05_Defeat::
+	.string "…Keep it, then. The boss already has\n"
+	.string "the readings.$"
+
+PW_Text_ShadowH5_Mg05_After::
+	.string "We scanned it the second we grabbed\n"
+	.string "it. That's all we needed.$"
+
+PW_Text_ShadowH5_07::
+	.string "Curator: Thank goodness! You've saved\n"
+	.string "a piece of history!$"
+
+PW_Text_ShadowH5_08::
+	.string "{RIVAL}: He said they already scanned\n"
+	.string "it. So they didn't even need to keep it?\p"
+	.string "Emma: They're collecting readings. The\n"
+	.string "carvings. The Orbs. Now the oldest Key\l"
+	.string "Stone there is.\p"
+	.string "Emma: It's like they're building a\n"
+	.string "recipe. One piece at a time.\p"
+	.string "Shelly: Then I hope it tastes awful.\n"
+	.string "Ahahaha!\p"
+	.string "Shelly: …Seriously, though. If they\n"
+	.string "want more Mega stuff, the biggest\l"
+	.string "thing in Hoenn is the meteor. The one\l"
+	.string "from the Space Center. Archie's\l"
+	.string "worried.\p"
+	.string "{RIVAL}: The Delta meteor? The one\n"
+	.string "Rayquaza…\p"
+	.string "Emma: We'll warn the Space Center.\n"
+	.string "Thanks, Shelly. {PLAYER}, go tell Mable.$"
+
+PW_Text_ShadowH6_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH6_03::
+	.string "Wallace: {PLAYER}. It's good to see you,\n"
+	.string "though I wish it were for a happier\l"
+	.string "reason.\p"
+	.string "Wallace: I am the guardian of this cave.\n"
+	.string "And last night, someone slipped past\l"
+	.string "me.\p"
+	.string "Archie: Told you they'd come here!\n"
+	.string "Bwahahaha! I've been sitting on this\l"
+	.string "rock all morning.\p"
+	.string "Wallace: …Yes. You were very insistent.\n"
+	.string "And very loud.\p"
+	.string "Archie: Look, I know this place better\n"
+	.string "than anybody. I'm the idiot who woke\l"
+	.string "Kyogre up in there.\p"
+	.string "Wallace: That's… true. Very well. All of\n"
+	.string "us, then.$"
+
+PW_Text_ShadowH6_04::
+	.string "Archie: Hah! Take that!\p"
+	.string "Wallace: Not quite elegant. But\n"
+	.string "effective.$"
+
+PW_Text_ShadowH6_05::
+	.string "Scientist: Incredible. Even now, years\n"
+	.string "later, the Primal energy is still here.\l"
+	.string "Soaked into the stone.\p"
+	.string "Scientist: With these readings, we\n"
+	.string "could force any Pokémon into a Primal\l"
+	.string "state. No bond. No Orbs. Just raw power.\p"
+	.string "Wallace: You would bring that disaster\n"
+	.string "back? For what?\p"
+	.string "Scientist: For science, of course. And\n"
+	.string "for a Shadow Pokémon that can't be\l"
+	.string "stopped.$"
+
+PW_Text_ShadowH6_06::
+	.string "Archie: …I said things just like that\n"
+	.string "once. Years ago. In this exact room.\p"
+	.string "Archie: I was wrong. And so are you.$"
+
+PW_Text_ShadowH6_Mg07_Intro::
+	.string "The Gym Leader? Ha! Your water won't\n"
+	.string "put out this fire.$"
+
+PW_Text_ShadowH6_Mg07_Defeat::
+	.string "The scientist's got what he needs.$"
+
+PW_Text_ShadowH6_Mg07_After::
+	.string "…$"
+
+PW_Text_ShadowH6_BattleTheCipherScientist_Intro::
+	.string "One more reading. Hold still.$"
+
+PW_Text_ShadowH6_BattleTheCipherScientist_Defeat::
+	.string "…The data's uploaded. Do what you like.$"
+
+PW_Text_ShadowH6_BattleTheCipherScientist_After::
+	.string "Primal energy is a pattern. Patterns\n"
+	.string "can be copied.$"
+
+PW_Text_ShadowH6_07::
+	.string "Wallace: Thank you, Archie. I didn't\n"
+	.string "expect to say that today.\p"
+	.string "Archie: Bwahaha! Don't get used to it.\p"
+	.string "Emma: They said they'd force a Pokémon\n"
+	.string "into a Primal state. Do you think they\l"
+	.string "can?\p"
+	.string "Wallace: Primal Reversion belongs to\n"
+	.string "Groudon and Kyogre alone. The ancient\l"
+	.string "power that answers to the Orbs. I don't\l"
+	.string "believe any other Pokémon could\l"
+	.string "survive it.\p"
+	.string "Archie: And if they try anyway, the\n"
+	.string "poor thing gets burned up from the\l"
+	.string "inside. Like that Manectric Matt told\l"
+	.string "me about.\p"
+	.string "Emma: Then we have to stop them before\n"
+	.string "they find a subject that can survive\l"
+	.string "it.\p"
+	.string "Wallace: If you need me again, I'll be\n"
+	.string "here. Sootopolis is always open to you,\l"
+	.string "{PLAYER}.\p"
+	.string "Emma: Thank you both. {PLAYER}, go tell\n"
+	.string "Mable.$"
+
+PW_Text_ShadowH7_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH7_03::
+	.string "Steven: After the meteor, a fragment\n"
+	.string "broke off and fell here. The Space\l"
+	.string "Center has been studying it.\p"
+	.string "Steven: Its energy is the same as the\n"
+	.string "light Rayquaza gave off when it Mega\l"
+	.string "Evolved. If Cipher wants to understand\l"
+	.string "Mega Evolution…\p"
+	.string "{RIVAL}: …They'll want that fragment.\p"
+	.string "Tabitha: Uhoho… I'm here to help guard\n"
+	.string "it. Yes, I know. The last time Team\l"
+	.string "Magma came to the Space Center, we\l"
+	.string "were the ones attacking it.\p"
+	.string "Tabitha: Consider this an apology. A\n"
+	.string "big one.\p"
+	.string "Emma: Then let's get inside before\n"
+	.string "Cipher does.$"
+
+PW_Text_ShadowH7_04::
+	.string "{RIVAL}: Too late!$"
+
+PW_Text_ShadowH7_05::
+	.string "Steven: {PLAYER}, {RIVAL}: the stairs.\n"
+	.string "Tabitha and I will hold the lobby.\p"
+	.string "Tabitha: Uhoho! Just like old times.\n"
+	.string "Except backwards.$"
+
+PW_Text_ShadowH7_06::
+	.string "MG-08: Almost through. The boss is\n"
+	.string "going to love this.\p"
+	.string "AQ-10: The light from Rayquaza's Mega\n"
+	.string "Evolution, in one rock. If anything can\l"
+	.string "force a Mega, this can.$"
+
+PW_Text_ShadowH7_Mg08_Intro::
+	.string "You want this rock? Come take it.$"
+
+PW_Text_ShadowH7_Mg08_Defeat::
+	.string "…It doesn't matter. We already read it.$"
+
+PW_Text_ShadowH7_Mg08_After::
+	.string "The readings are already with the boss.$"
+
+PW_Text_ShadowH7_07::
+	.string "Director: The fragment's safe! Thank\n"
+	.string "you, all of you!\p"
+	.string "Director: But… they ran a scan on it\n"
+	.string "before you got here. I saw it on their\l"
+	.string "screen.\p"
+	.string "Steven: Then they have the energy\n"
+	.string "pattern of Rayquaza's Mega Evolution.\p"
+	.string "{RIVAL}: The carvings, the Key Stone,\n"
+	.string "and now this. That's everything about\l"
+	.string "how Mega Evolution started.\p"
+	.string "Emma: And everything about Primal\n"
+	.string "Reversion, from Mt. Pyre and the Cave.\l"
+	.string "They've got both sets of readings.\p"
+	.string "Tabitha: Uhoho… That's a lot of\n"
+	.string "readings. What are they building?\p"
+	.string "Steven: I don't know. But Rayquaza's\n"
+	.string "Mega Evolution was different from\l"
+	.string "every other. It needed no Mega Stone.\l"
+	.string "Only a bond with the Draconids, and the\l"
+	.string "meteor.\p"
+	.string "Steven: If they found a way to copy\n"
+	.string "that…\p"
+	.string "Emma: Then they could force a Mega\n"
+	.string "with no stone at all. And no bond.$"
+
+PW_Text_ShadowH7_08::
+	.string "Tabitha: I'll tell Maxie. He won't sleep\n"
+	.string "for a week.\p"
+	.string "Emma: Thank you, everyone. {PLAYER}, go\n"
+	.string "tell Mable.$"
+
+PW_Text_ShadowH8_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH8_03::
+	.string "Shelly: Ahahaha… Funny, isn't it? The\n"
+	.string "last time I was here, I was the one\l"
+	.string "breaking in. For Castform.\p"
+	.string "Shelly: This time I got a call from the\n"
+	.string "scientists themselves. They said,\l"
+	.string "“Aqua's back.” I said, “Not the real\l"
+	.string "one.”\p"
+	.string "Emma: The Institute has every\n"
+	.string "measurement of the Primal storms. The\l"
+	.string "drought and the rain from when Groudon\l"
+	.string "and Kyogre woke.\p"
+	.string "Emma: Cipher already has the readings\n"
+	.string "from Mt. Pyre and the Cave of Origin.\l"
+	.string "This would be the last piece.\p"
+	.string "Shelly: Then let's go ruin their day.$"
+
+PW_Text_ShadowH8_04::
+	.string "Scientist: …Useless. All of it.\p"
+	.string "Scientist: The Primal storms only\n"
+	.string "happened because Groudon and Kyogre\l"
+	.string "were there. Without them, there's no\l"
+	.string "pattern. Just weather.\p"
+	.string "AQ-12: So we're done with Primal?\p"
+	.string "Scientist: We're done with Primal. Tell\n"
+	.string "the Admin.\p"
+	.string "Scientist: Mega is the key. We've seen\n"
+	.string "it hold for four seconds. It just needs\l"
+	.string "the right subject. One whose body can\l"
+	.string "survive the strain.\p"
+	.string "Shelly: …That's enough eavesdropping.\n"
+	.string "Ahahaha!$"
+
+PW_Text_ShadowH8_Scientist_Intro::
+	.string "The old Aqua admin. I've read your file.\n"
+	.string "You were better at breaking in than\l"
+	.string "this.$"
+
+PW_Text_ShadowH8_Scientist_Defeat::
+	.string "It doesn't matter. Primal's a dead end\n"
+	.string "anyway.$"
+
+PW_Text_ShadowH8_Scientist_After::
+	.string "The Admin already has her subject in\n"
+	.string "mind.$"
+
+PW_Text_ShadowH8_05::
+	.string "Scientist: Thank you! Thank you! Our\n"
+	.string "records!\p"
+	.string "Scientist: …Oh. They've left most of\n"
+	.string "them. They weren't interested after\l"
+	.string "all?\p"
+	.string "Emma: They've given up on Primal\n"
+	.string "Reversion. Now it's all Mega.\p"
+	.string "Shelly: “One whose body can survive\n"
+	.string "the strain.” They tried it on a\l"
+	.string "Manectric, then on whatever they've\l"
+	.string "been testing since.\p"
+	.string "Shelly: They need something tough.\n"
+	.string "Something that's Mega Evolved before.\l"
+	.string "Something… old.\p"
+	.string "Emma: “Her subject.” Vesper already\n"
+	.string "has something in mind.\p"
+	.string "Shelly: Then you'd better find out\n"
+	.string "what. Before she does.\p"
+	.string "Shelly: I'll tell Archie. He'll want to\n"
+	.string "know the weather's safe, at least.\l"
+	.string "Ahahaha.\p"
+	.string "Emma: Thanks, Shelly. {PLAYER}, go tell\n"
+	.string "Mable.$"
+
+PW_Text_ShadowH9_02::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowH9_03::
+	.string "Zinnia: Hey, {PLAYER}. Long time no see.\n"
+	.string "Not long enough, maybe. Last time we\l"
+	.string "were here, the world almost ended.\p"
+	.string "Zinnia: Someone's up there doing the\n"
+	.string "Draconid ritual. The one my people used\l"
+	.string "to call Rayquaza down. To make it Mega\l"
+	.string "Evolve.\p"
+	.string "Zinnia: They stole the words from the\n"
+	.string "elder's books. And they're using them\l"
+	.string "on something that isn't Rayquaza.\p"
+	.string "Courtney: …Maxie sent me. Said: help\n"
+	.string "Zinnia. …I don't think she likes me.\p"
+	.string "Zinnia: I don't like anybody who wears a\n"
+	.string "hood indoors. But you can come.$"
+
+PW_Text_ShadowH9_04::
+	.string "Zinnia: That's the ritual. Word for word.\n"
+	.string "They're using my people's words to…\p"
+	.string "Scientist: The Draconids called\n"
+	.string "Rayquaza with these words. Rayquaza\l"
+	.string "needed no Mega Stone, only the meteor\l"
+	.string "and the call.\p"
+	.string "Scientist: We've copied the meteor's\n"
+	.string "energy. We've copied the call. Now we'll\l"
+	.string "find out if the heart is optional.$"
+
+PW_Text_ShadowH9_05::
+	.string "Courtney: It's… working.$"
+
+PW_Text_ShadowH9_06::
+	.string "Zinnia: Stop it! You're tearing it\n"
+	.string "apart!\p"
+	.string "Scientist: Forty seconds… forty-one…\n"
+	.string "Hold, hold!$"
+
+PW_Text_ShadowH9_07::
+	.string "Scientist: Forty-four seconds. Ten\n"
+	.string "times longer than the Manectric.\p"
+	.string "Scientist: It wasn't strong enough.\n"
+	.string "The body has to be able to hold Mega\l"
+	.string "energy on its own. Something that has\l"
+	.string "Mega Evolved before, on its own, with\l"
+	.string "no Mega Stone made by people.$"
+
+PW_Text_ShadowH9_08::
+	.string "Zinnia: You're done.$"
+
+PW_Text_ShadowH9_Scientist_Intro::
+	.string "The Lorekeeper. You should thank us.\n"
+	.string "Your ritual works.$"
+
+PW_Text_ShadowH9_Scientist_Defeat::
+	.string "We have what we need. The Admin knows\n"
+	.string "what's next.$"
+
+PW_Text_ShadowH9_Scientist_After::
+	.string "Something that Mega Evolves on its\n"
+	.string "own. You know what I mean, don't you?$"
+
+PW_Text_ShadowH9_09::
+	.string "Zinnia: “Something that has Mega\n"
+	.string "Evolved before, on its own.”\p"
+	.string "Zinnia: There are only a few Pokémon\n"
+	.string "like that. Rayquaza. And…$"
+
+PW_Text_ShadowH9_10::
+	.string "Zinnia: The Eon Pokémon. Latias and\n"
+	.string "Latios. Their Mega Stones were found\l"
+	.string "with them, made by no one. Their bodies\l"
+	.string "remember.\p"
+	.string "Zinnia: You met one, didn't you? After\n"
+	.string "the meteor. And its sibling… is still\l"
+	.string "out there. Alone. Wild.\p"
+	.string "Emma: Southern Island. That's where\n"
+	.string "they nest.\p"
+	.string "Courtney: …That's where they'll go.\n"
+	.string "Next.\p"
+	.string "Zinnia: Then that's where I'm going. And\n"
+	.string "this time I'm not letting anyone hurt\l"
+	.string "one of my world's Pokémon.\p"
+	.string "Emma: {PLAYER}, go tell Mable. Quickly.$"
+
+PW_Text_ShadowH10_02::
+	.string "Emma: {PLAYER}. This is it. Ready?$"
+
+PW_Text_ShadowH10_03::
+	.string "Steven: Cipher's boats were seen\n"
+	.string "heading south an hour ago. Dozens of\l"
+	.string "grunts. Magma and Aqua colours.\p"
+	.string "Archie: Bwahaha! Then they're about to\n"
+	.string "meet the real thing.\p"
+	.string "Maxie: For once, Archie and I agree.\n"
+	.string "Team Magma and Team Aqua will hold the\l"
+	.string "beach together.\p"
+	.string "Wallace: Steven and I will be with them.\n"
+	.string "{PLAYER}, {RIVAL}: you two go straight\l"
+	.string "to the island's heart. Find Vesper.\p"
+	.string "{RIVAL}: We've got this, {PLAYER}. Just\n"
+	.string "like always.$"
+
+PW_Text_ShadowH10_04::
+	.string "Tabitha: Uhoho! Look at all the fakes!\p"
+	.string "Matt: Hoo-hah! Let's show 'em how it's\n"
+	.string "done!\p"
+	.string "Shelly: Ahahaha! Real Aqua, coming\n"
+	.string "through!\p"
+	.string "Courtney: …Real Magma. Coming through.$"
+
+PW_Text_ShadowH10_05::
+	.string "Maxie: Go, {PLAYER}.\p"
+	.string "Archie: We've got your back! Go!$"
+
+PW_Text_ShadowH10_Mg12_Intro::
+	.string "You're too late. She's already got it.$"
+
+PW_Text_ShadowH10_Mg12_Defeat::
+	.string "…Go see for yourself.$"
+
+PW_Text_ShadowH10_Mg12_After::
+	.string "…$"
+
+PW_Text_ShadowH10_06::
+	.string "Vesper: Ah. {PLAYER}. And your little\n"
+	.string "friend. Right on time.\p"
+	.string "Vesper: You've been chasing my\n"
+	.string "research all over Hoenn. Let me show\l"
+	.string "you how it ends.\p"
+	.string "{RIVAL}: Let it go!\p"
+	.string "Vesper: Do you know why Mega Evolution\n"
+	.string "needs a bond? Because the Pokémon's\l"
+	.string "body can't hold that much energy\l"
+	.string "alone. The bond holds it together.\p"
+	.string "Vesper: But the Eon Pokémon have Mega\n"
+	.string "Evolved on their own for thousands of\l"
+	.string "years. Their bodies remember how.\p"
+	.string "Vesper: So we don't need a bond. We\n"
+	.string "just need a body that remembers. And a\l"
+	.string "heart that's closed, so it can't say no.$"
+
+PW_Text_ShadowH10_07::
+	.string "Vesper: This one has been Shadow for\n"
+	.string "six hours. Watch.$"
+
+PW_Text_ShadowH10_08::
+	.string "Emma: …It's holding.\p"
+	.string "Vesper: One minute. Two. It'll hold as\n"
+	.string "long as I need it to.\p"
+	.string "Vesper: Cipher said this was\n"
+	.string "impossible. Cipher was wrong.$"
+
+PW_Text_ShadowH10_09::
+	.string "Vesper: Two Trainers who love their\n"
+	.string "Pokémon so much. Let's see what your\l"
+	.string "bonds can do against a Mega with no\l"
+	.string "heart at all.$"
+
+PW_Text_ShadowH10_BattleAdminVesper_Intro::
+	.string "No bond. No stone in my hand. Just\n"
+	.string "power.$"
+
+PW_Text_ShadowH10_BattleAdminVesper_Defeat::
+	.string "…Even a Mega without a heart. You two\n"
+	.string "beat it.$"
+
+PW_Text_ShadowH10_BattleAdminVesper_After::
+	.string "It held. The whole battle. That's all I\n"
+	.string "came to prove.$"
+
+PW_Text_ShadowH10_10::
+	.string "Vesper: Keep it. I don't need it\n"
+	.string "anymore. I have the data. Every second\l"
+	.string "of that battle.$"
+
+PW_Text_ShadowH10_11::
+	.string "Vesper: I'll be taking this one back.\n"
+	.string "And the data.$"
+
+PW_Text_ShadowH10_12::
+	.string "Zinnia: You! You did it anyway.\p"
+	.string "Vesper: The Lorekeeper. Your ritual was\n"
+	.string "very useful. Your people should be\l"
+	.string "proud.\p"
+	.string "Zinnia: My people called Rayquaza to\n"
+	.string "save the world. You used it to break a\l"
+	.string "Pokémon's heart.$"
+
+PW_Text_ShadowH10_13::
+	.string "Vesper: Not today, Lorekeeper.$"
+
+PW_Text_ShadowH10_14::
+	.string "Archie: Bwahaha! Not a single fake got\n"
+	.string "past us!\p"
+	.string "Maxie: Team Magma and Team Aqua,\n"
+	.string "fighting side by side. If someone had\l"
+	.string "told me that five years ago…\p"
+	.string "Archie: You'd have called the police on\n"
+	.string "them.\p"
+	.string "Maxie: …Fufufu. Yes. I would have.\p"
+	.string "Steven: {PLAYER}, {RIVAL}. What\n"
+	.string "happened?\p"
+	.string "{RIVAL}: She did it. She made a Shadow\n"
+	.string "Pokémon Mega Evolve. And it held.\p"
+	.string "Wallace: Then the world has a new\n"
+	.string "danger. One that doesn't need a bond.\p"
+	.string "Zinnia: She has the data now. Every\n"
+	.string "number. She can do it again.\p"
+	.string "Emma: Then we'll stop her again. That's\n"
+	.string "the job.$"
+
+PW_Text_ShadowH10_15::
+	.string "Emma: {PLAYER}… thank you. And thank\n"
+	.string "you, {RIVAL}. Steven, Wallace, Zinnia.\l"
+	.string "Maxie, Archie, and your people.\p"
+	.string "Emma: It's strange. Cipher dressed up\n"
+	.string "as Magma and Aqua to make everyone\l"
+	.string "hate you again. Instead, it gave you a\l"
+	.string "chance to show who you really are.\p"
+	.string "Shelly: Ahahaha! That's almost sweet.\n"
+	.string "Don't make it weird.$"
+
+PW_Text_ShadowH10_16::
+	.string "Emma: {PLAYER}, go tell Mable. She'll\n"
+	.string "want to hear it from you.$"
+
+PW_Text_ShadowH10_17::
+	.string "Vesper: Hoenn's finished. Forced Mega\n"
+	.string "Evolution is proven. The data is on its\l"
+	.string "way.\p"
+	.string "Voice: Good. And the child?\p"
+	.string "Vesper: Stronger than last time. With\n"
+	.string "friends. The kind who fight for each\l"
+	.string "other.\p"
+	.string "Voice: …Then we'll need something they\n"
+	.string "can't fight together.$"
+
+PW_Text_ShadowH3_Mg02_Intro::
+	.string "Hey! Get away from those cables!$"
+
+PW_Text_ShadowH3_Mg02_Defeat::
+	.string "Don't touch the cables! It's almost\n"
+	.string "ready!$"
+
+PW_Text_ShadowH3_Mg02_After::
+	.string "The generator room is that way. Not\n"
+	.string "that it helps you.$"
+
+PW_Text_ShadowH3_Aq03_Intro::
+	.string "Nobody gets past this junction!$"
+
+PW_Text_ShadowH3_Aq03_Defeat::
+	.string "The test's starting. You'll see.$"
+
+PW_Text_ShadowH3_Aq03_After::
+	.string "Listen to that hum. It's almost time.$"
+
+PW_Text_ShadowH5_Mg04_Intro::
+	.string "You're not getting off this roof!$"
+
+PW_Text_ShadowH5_Mg04_Defeat::
+	.string "Just go! He's getting away!$"
+
+PW_Text_ShadowH5_Mg04_After::
+	.string "Run all you like. He knows these roofs.$"
+
+PW_Text_ShadowH5_Aq06_Intro::
+	.string "End of the line, kid!$"
+
+PW_Text_ShadowH5_Aq06_Defeat::
+	.string "You're too slow. It's already gone.$"
+
+PW_Text_ShadowH5_Aq06_After::
+	.string "The boat's already coming in.$"
+
+PW_Text_ShadowH6_Aq08_Intro::
+	.string "Hands off the machine!$"
+
+PW_Text_ShadowH6_Aq08_Defeat::
+	.string "The readings are pouring in. You can't\n"
+	.string "stop them.$"
+
+PW_Text_ShadowH6_Aq08_After::
+	.string "Smash it if you like. The data's already\n"
+	.string "sent.$"
+
+PW_Text_ShadowH6_Mg06_Intro::
+	.string "Another step and you get burned!$"
+
+PW_Text_ShadowH6_Mg06_Defeat::
+	.string "The deepest chamber. That's where the\n"
+	.string "real numbers are.$"
+
+PW_Text_ShadowH6_Mg06_After::
+	.string "Go on down. He's waiting.$"
+
+PW_Text_ShadowH8_Aq11_Intro::
+	.string "No visitors today. Weather permitting.$"
+
+PW_Text_ShadowH8_Aq11_Defeat::
+	.string "The boss is upstairs. Good luck getting\n"
+	.string "past him.$"
+
+PW_Text_ShadowH8_Aq11_After::
+	.string "The rain never stops in here, does it?$"
+
+PW_Text_ShadowH8_Mg09_Intro::
+	.string "You're getting in the way of science!$"
+
+PW_Text_ShadowH8_Mg09_Defeat::
+	.string "We already have the drought data.\n"
+	.string "You're too late.$"
+
+PW_Text_ShadowH8_Mg09_After::
+	.string "Drought, rain. It all goes in the files.$"
+
+PW_Text_ShadowH9_Mg10_Intro::
+	.string "Nobody climbs past this floor!$"
+
+PW_Text_ShadowH9_Mg10_Defeat::
+	.string "The chant's already started. Can you\n"
+	.string "hear it?$"
+
+PW_Text_ShadowH9_Mg10_After::
+	.string "Keep climbing. It gets louder.$"
+
+PW_Text_ShadowH9_Aq13_Intro::
+	.string "Turn back. The top is ours tonight.$"
+
+PW_Text_ShadowH9_Aq13_Defeat::
+	.string "Go on up. Go watch.$"
+
+PW_Text_ShadowH9_Aq13_After::
+	.string "You'll see it with your own eyes.$"
+
+PW_Text_ShadowH3_Take::
+	.string "Emma: It's still a Shadow Pokémon. Do\n"
+	.string "you want to take it with you, {PLAYER}?\l"
+	.string "If not, I'll bring it to Mable.$"
+
+PW_Text_ShadowH9_Take::
+	.string "Zinnia: It needs someone. Will you take\n"
+	.string "it, {PLAYER}? If not, I'll carry it to\l"
+	.string "Mable myself.$"

@@ -80,6 +80,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route119_WeatherInstitute_1F_EventScript_LittleBoy",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_H8_AQ11",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 9,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_H8_Trainer_aq11",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 92"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_H8_MG09",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_H8_Trainer_mg09",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 92"
     }
   ],
   "warp_events": [

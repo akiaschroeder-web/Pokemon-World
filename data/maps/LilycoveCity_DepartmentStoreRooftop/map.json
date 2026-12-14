@@ -92,6 +92,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "WorldTravel_EventScript_PlaneAttendant",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_H5_MG04",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F",
+      "x": 13,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_H5_Trainer_mg04",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 77"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_H5_AQ06",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_H5_Trainer_aq06",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 77"
     }
   ],
   "warp_events": [

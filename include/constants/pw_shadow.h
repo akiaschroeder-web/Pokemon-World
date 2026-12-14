@@ -38,6 +38,17 @@
 #define SHADOW_J9               SHADOW_MISSION(SHADOW_REGION_JOHTO, 9)
 #define SHADOW_J10              SHADOW_MISSION(SHADOW_REGION_JOHTO, 10)
 
+#define SHADOW_H1              SHADOW_MISSION(SHADOW_REGION_HOENN, 1)
+#define SHADOW_H2              SHADOW_MISSION(SHADOW_REGION_HOENN, 2)
+#define SHADOW_H3              SHADOW_MISSION(SHADOW_REGION_HOENN, 3)
+#define SHADOW_H4              SHADOW_MISSION(SHADOW_REGION_HOENN, 4)
+#define SHADOW_H5              SHADOW_MISSION(SHADOW_REGION_HOENN, 5)
+#define SHADOW_H6              SHADOW_MISSION(SHADOW_REGION_HOENN, 6)
+#define SHADOW_H7              SHADOW_MISSION(SHADOW_REGION_HOENN, 7)
+#define SHADOW_H8              SHADOW_MISSION(SHADOW_REGION_HOENN, 8)
+#define SHADOW_H9              SHADOW_MISSION(SHADOW_REGION_HOENN, 9)
+#define SHADOW_H10             SHADOW_MISSION(SHADOW_REGION_HOENN, 10)
+
 // a mission's state (specialvar PW_ShadowMissionState, VAR_0x8004 = the mission)
 #define SHADOW_STATE_NO_LEADS   0   // its prerequisites aren't done (or it isn't written yet)
 #define SHADOW_STATE_OPEN       1   // Emma is waiting at the spot
@@ -73,5 +84,6 @@
 #define SHADOW_BOARD_COLLECT    6
 #define SHADOW_BOARD_CLOSED     7
 #define SHADOW_BOARD_FIRST_JOHTO 8  // the Johto tab opened the first time: Mable's word on it
+#define SHADOW_BOARD_FIRST_HOENN 9  // the Hoenn tab, the same
 
 #endif // GUARD_CONSTANTS_PW_SHADOW_H

@@ -746,6 +746,8 @@ gSpecials::
 	def_special PW_ShadowSilverStarter
 	def_special PW_ShadowHasShadowSpecies
 	def_special PW_ShadowMetLugia
+	def_special PW_ShadowHoennRival
+	def_special PW_ShadowVesperLati
 	def_special PW_ShadowRewardExtra
 	def_special PW_KalosRoyaleAfterWin
 	def_special PW_KalosCellCount

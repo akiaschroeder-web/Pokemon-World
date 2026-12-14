@@ -28,6 +28,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Delta_EventScript_SkyPillar2F",
       "flag": "FLAG_TEMP_1F"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_H9_MG10",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 10,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PW_ShadowGen_H9_Trainer_mg10",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 96"
     }
   ],
   "warp_events": [
