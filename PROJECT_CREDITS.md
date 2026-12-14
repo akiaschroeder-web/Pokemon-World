@@ -121,6 +121,8 @@ projects above and the people they credit. Update both together.
 - The Team Rocket Cipher grunts' and Admin Vesper's battle sprites: the owner's art (`graphics/shadow_wip/source/`), converted by `tools/pokemon_world/shadow_gfx.py`, which also redraws Emerald's Team Rocket grunt overworlds in their uniform and Heart & Soul's Ariana overworld as Vesper
 - Emma's overworld (`graphics/object_events/pics/people/pw_shadow/emma.png`): from the owner's Gen 3 and Gen 5 Emma sheets (`graphics/shadow_wip/source/`), combined by `tools/pokemon_world/emma_overworld.py`; the Shadow story's partner back sprites (Lorelei, Blue, Erika, Lt. Surge, Blaine, Janine, Koga) are the owner's, in `graphics/shadow_wip/source/backs/`
 - Emma's and Mable's battle sprites, Emma's back sprite and Mable's overworld: the owner's art (`graphics/kalos_wip/source/`), converted by `tools/pokemon_world/kalos_gfx.py`; Mable's Gen 3 overworld puts her hair on the Sinnoh project's female scientist
+- Armored Mewtwo's battle sprites (`graphics/pokemon/mewtwo/armored/`): artist unknown, free to use, given by the owner; brought back to their pixel grid and one palette by `tools/pokemon_world/armored_mewtwo_gfx.py`
+- The Shadow story's Johto partner back sprites (Silver, Whitney, Ariana; `graphics/trainers/back_pics/pw_shadow_*.png`): redrawn by `tools/pokemon_world/shadow_gfx.py` on Heart & Soul's Ethan and Lyra backs and the owner's Erika back
   (`tools/pokemon_world/badge_art/alola_*.jpg`, `team_mz_logo.png`); the symbols are placed by hand at 14x14 from
   that design with each captain's colour, the logo is shrunk (`tools/pokemon_world/badge_art/make.py`, which also
   draws the Royale Card item icons: its rank's letter, or a crown at Rank A)
