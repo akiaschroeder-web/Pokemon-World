@@ -1,7 +1,8 @@
 // Pokémon World: a Terastallized Pokémon looks like a gem in battle. An overlay sprite lies over its own: a
 // copy of its picture, redrawn every frame from what's on screen, in seven shades of its Tera Type's colour
 // (its own light and dark kept, its outline darkest), cut into triangular facets (some lighter, some with a
-// glinting seam), with a thin glint sweeping across it and a few sparkles twinkling on its seams.
+// glinting seam), with a thin glint sweeping across it and a few sparkles twinkling on its seams. A Stellar
+// Tera is a rainbow gem instead: diagonal bands of six colours drifting across it.
 // UpdateTeraCrystal runs every frame in battle (BattleMainCB2). Nothing's tracked: each overlay follows its
 // Pokémon's sprite and goes when it isn't Terastallized (or isn't shown).
 #include "global.h"
@@ -27,6 +28,20 @@
 #define PAL_RAMP     1
 #define SHADES       7
 #define PAL_WHITE    (PAL_RAMP + SHADES)
+
+// a Stellar Tera's palette: 1 its outline, then six colours (each a shade and a lighter one), a near-white
+// for seams and the glint, and white
+#define STELLAR_HUES       6
+#define PAL_STELLAR_HUES   2
+#define PAL_STELLAR_SHINE  (PAL_STELLAR_HUES + STELLAR_HUES * 2)
+#define PAL_STELLAR_WHITE  (PAL_STELLAR_SHINE + 1)
+#define STELLAR_BAND       8   // each colour's band this wide (diagonally)
+#define STELLAR_DRIFT      5   // and they drift a pixel every this many frames
+
+static const u16 sStellarHues[STELLAR_HUES] =
+{
+    RGB(31, 9, 11), RGB(31, 24, 5), RGB(9, 27, 9), RGB(7, 26, 30), RGB(10, 13, 31), RGB(26, 9, 30),
+};
 
 static const u8 sZeroTiles[96 * 96 / 2];   // (to allocate the overlay's tiles; drawn into VRAM after)
 
@@ -66,9 +81,23 @@ static void SetCrystalPalette(u32 battler, u32 paletteNum)
     static const u8 sDark[SHADES]  = {12, 8, 4, 0, 0, 0, 0};    // towards black, /16
     static const u8 sLight[SHADES] = {0, 0, 0, 0, 4, 8, 12};    // towards white
 
-    for (i = 0; i < SHADES; i++)
-        pal[PAL_RAMP + i] = Blend(Blend(tera, RGB_BLACK, sDark[i]), RGB_WHITE, sLight[i]);
-    pal[PAL_WHITE] = RGB_WHITE;
+    if (GetBattlerTeraType(battler) == TYPE_STELLAR)
+    {
+        pal[PAL_RAMP] = RGB(5, 4, 10);
+        for (i = 0; i < STELLAR_HUES; i++)
+        {
+            pal[PAL_STELLAR_HUES + i * 2] = sStellarHues[i];
+            pal[PAL_STELLAR_HUES + i * 2 + 1] = Blend(sStellarHues[i], RGB_WHITE, 8);
+        }
+        pal[PAL_STELLAR_SHINE] = RGB(28, 30, 31);
+        pal[PAL_STELLAR_WHITE] = RGB_WHITE;
+    }
+    else
+    {
+        for (i = 0; i < SHADES; i++)
+            pal[PAL_RAMP + i] = Blend(Blend(tera, RGB_BLACK, sDark[i]), RGB_WHITE, sLight[i]);
+        pal[PAL_WHITE] = RGB_WHITE;
+    }
     for (i = 0; i < 16; i++)
     {
         gPlttBufferUnfaded[OBJ_PLTT_ID(paletteNum) + i] = pal[i];
@@ -119,6 +148,9 @@ static void DrawCrystal(struct Sprite *sprite, struct Sprite *mon, u32 battler)
     s32 glint = (s32)((sCrystalTimer * GLINT_SPEED) % (w + h + GLINT_REST)) - 50;
     u32 i, x, y, tilesW = w / 8, nSparkles = 0;
     u8 shadeOf[16], sparkleX[SPARKLES], sparkleY[SPARKLES];
+    bool32 stellar = (GetBattlerTeraType(battler) == TYPE_STELLAR);
+    u32 white = stellar ? PAL_STELLAR_WHITE : PAL_WHITE;
+    u32 drift = sCrystalTimer / STELLAR_DRIFT;
 
     // each of its colours' brightness, from its colour before the Tera tint (half its Tera colour) was put on it
     for (i = 1; i < 16; i++)
@@ -160,7 +192,12 @@ static void DrawCrystal(struct Sprite *sprite, struct Sprite *mon, u32 battler)
                 else if (u >= -3 && u <= 3)
                     k = min(k + 2, SHADES - 1);
             }
-            SetPixel(dst, tilesW, x, y, PAL_RAMP + k);
+            if (!stellar || k == 0)
+                SetPixel(dst, tilesW, x, y, PAL_RAMP + k);
+            else if (k == SHADES - 1)
+                SetPixel(dst, tilesW, x, y, PAL_STELLAR_SHINE);
+            else   // its colour band, lighter where it's light
+                SetPixel(dst, tilesW, x, y, PAL_STELLAR_HUES + (((x + y + drift) / STELLAR_BAND) % STELLAR_HUES) * 2 + (k >= 4));
         }
     }
     // the sparkles: little crosses growing and shrinking, each in its own time
@@ -170,9 +207,9 @@ static void DrawCrystal(struct Sprite *sprite, struct Sprite *mon, u32 battler)
         for (d = -size + 1; d < size; d++)
         {
             if (sparkleX[i] + d >= 0 && sparkleX[i] + d < (s32)w && GetPixel(src, tilesW, sparkleX[i] + d, sparkleY[i]))
-                SetPixel(dst, tilesW, sparkleX[i] + d, sparkleY[i], PAL_WHITE);
+                SetPixel(dst, tilesW, sparkleX[i] + d, sparkleY[i], white);
             if (sparkleY[i] + d >= 0 && sparkleY[i] + d < (s32)h && GetPixel(src, tilesW, sparkleX[i], sparkleY[i] + d))
-                SetPixel(dst, tilesW, sparkleX[i], sparkleY[i] + d, PAL_WHITE);
+                SetPixel(dst, tilesW, sparkleX[i], sparkleY[i] + d, white);
         }
     }
 }
