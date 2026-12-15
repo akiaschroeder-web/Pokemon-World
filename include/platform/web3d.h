@@ -6,7 +6,7 @@
 
 struct Sprite;
 
-extern bool8 gWeb3DWorldOam[128];   // OAM slots the 3D view draws (the 2D picture skips them)
+extern bool8 gWeb3DWorldOam[OAM_ENTRIES];   // OAM slots the 3D view draws (the 2D picture skips them)
 
 void Web3D_ResetCamera(void);
 void Web3D_ShiftCamera(s32 dx, s32 dy);

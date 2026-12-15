@@ -264,7 +264,7 @@ extern const struct SpriteTemplate gDummySpriteTemplate;
 
 extern u8 gReservedSpritePaletteCount;
 extern struct Sprite gSprites[MAX_SPRITES + 1];
-extern u8 gOamLimit;
+extern u16 gOamLimit;   // Pokémon World: (OAM_ENTRIES can be 256)
 extern u16 gReservedSpriteTileCount;
 extern s16 gSpriteCoordOffsetX;
 extern s16 gSpriteCoordOffsetY;
@@ -325,8 +325,8 @@ u32 IndexOfSpritePaletteTag(u16 tag);
 u16 GetSpritePaletteTagByPaletteNum(u8 paletteNum);
 void FreeSpritePaletteByTag(u16 tag);
 void SetSubspriteTables(struct Sprite *sprite, const struct SubspriteTable *subspriteTables);
-bool8 AddSpriteToOamBuffer(struct Sprite *sprite, u8 *oamIndex);
-bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, u8 *oamIndex);
+bool8 AddSpriteToOamBuffer(struct Sprite *sprite, u16 *oamIndex);
+bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, u16 *oamIndex);
 void CopyToSprites(u8 *src);
 void CopyFromSprites(u8 *dest);
 u8 SpriteTileAllocBitmapOp(u16 bit, u8 op);

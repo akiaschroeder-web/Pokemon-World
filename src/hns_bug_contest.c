@@ -122,7 +122,7 @@ void Hns_JudgeBugContestMon(void)
 void Hns_CB2_EndBugContestBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
-    ResetOamRange(0, 128);
+    ResetOamRange(0, OAM_ENTRIES);
 
     if (gBattleOutcome == B_OUTCOME_LOST || gBattleOutcome == B_OUTCOME_DREW)
     {

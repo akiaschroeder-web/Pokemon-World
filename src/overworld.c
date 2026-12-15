@@ -2601,7 +2601,7 @@ static void ResetScreenForMapLoad(void)
 
     DmaClear16(3, PLTT + 2, PLTT_SIZE - 2);
     DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
-    ResetOamRange(0, 128);
+    ResetOamRange(0, OAM_ENTRIES);
     LoadOam();
 }
 

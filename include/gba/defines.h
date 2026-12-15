@@ -116,7 +116,12 @@ extern unsigned char gPlatformOam[];
 #else
 #define OAM      0x7000000
 #endif
-#define OAM_SIZE 0x400
+#ifdef PORTABLE
+#define OAM_ENTRIES 256   // Pokémon World: the web port's OAM holds 256 sprites (parts of sprites) at once, not 128
+#else
+#define OAM_ENTRIES 128
+#endif
+#define OAM_SIZE (OAM_ENTRIES * 8)
 
 #define ROM_HEADER_SIZE   0xC0
 

@@ -613,7 +613,7 @@ static void DowngradeBadPoison(void);
 static void CB2_EndPwPartnerWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
-    ResetOamRange(0, 128);
+    ResetOamRange(0, OAM_ENTRIES);
     RestorePartyAfterFollowerNPCBattle();
     HealPlayerParty();
     DowngradeBadPoison();
@@ -789,7 +789,7 @@ static void DowngradeBadPoison(void)
 static void CB2_EndWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
-    ResetOamRange(0, 128);
+    ResetOamRange(0, OAM_ENTRIES);
     SinnohRadar_OnWildBattleEnd(gBattleOutcome);
 
     if (IsNPCFollowerWildBattle())
@@ -816,7 +816,7 @@ static void CB2_EndWildBattle(void)
 static void CB2_EndScriptedWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
-    ResetOamRange(0, 128);
+    ResetOamRange(0, OAM_ENTRIES);
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
@@ -835,7 +835,7 @@ static void CB2_EndScriptedWildBattle(void)
 static void CB2_EndMarowakBattle(void)
 {
     CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);
-    ResetOamRange(0, 128);
+    ResetOamRange(0, OAM_ENTRIES);
 
     if (IsPlayerDefeated(gBattleOutcome))
     {

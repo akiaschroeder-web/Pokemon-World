@@ -90,7 +90,7 @@ static void ApplyAffineAnimFrame(u8 matrixNum, struct AffineAnimFrameCmd *frameC
 static void AllocSpriteTileRange(u16 tag, u16 start, u16 count);
 static void DoLoadSpritePalette(const u16 *src, u16 paletteOffset);
 static void UpdateSpriteMatrixAnchorPos(struct Sprite *, s32, s32);
-static bool32 AddToOamBuffer(u8 *oamIndex, const struct OamData *oam, bool32 copyToObjWin);
+static bool32 AddToOamBuffer(u16 *oamIndex, const struct OamData *oam, bool32 copyToObjWin);
 
 typedef void (*AnimFunc)(struct Sprite *);
 typedef void (*AnimCmdFunc)(struct Sprite *);
@@ -285,8 +285,8 @@ EWRAM_DATA static u8 sSpriteOrder[MAX_SPRITES] = {0};
 EWRAM_DATA static bool8 sShouldProcessSpriteCopyRequests = 0;
 EWRAM_DATA static u8 sSpriteCopyRequestCount = 0;
 EWRAM_DATA static struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITE_COPY_REQUESTS] = {0};
-EWRAM_DATA u8 gOamLimit = 0;
-static EWRAM_DATA u8 sOamDummyIndex = 0;
+EWRAM_DATA u16 gOamLimit = 0;   // Pokémon World: u16s, for OAM_ENTRIES 256
+static EWRAM_DATA u16 sOamDummyIndex = 0;
 EWRAM_DATA u16 gReservedSpriteTileCount = 0;
 EWRAM_DATA static u8 sSpriteTileAllocBitmap[128] = {0};
 EWRAM_DATA s16 gSpriteCoordOffsetX = 0;
@@ -296,13 +296,13 @@ EWRAM_DATA bool8 gAffineAnimsDisabled = FALSE;
 
 void ResetSpriteData(void)
 {
-    ResetOamRange(0, 128);
+    ResetOamRange(0, OAM_ENTRIES);
     sOamDummyIndex = 0;
     ResetAllSprites();
     ClearSpriteCopyRequests();
     ResetAffineAnimData();
     FreeSpriteTileRanges();
-    gOamLimit = MAX_SPRITES;   // Pokémon World: (was 64)
+    gOamLimit = OAM_ENTRIES;   // Pokémon World: (was 64)
     gReservedSpriteTileCount = 0;
     AllocSpriteTiles(0);
     gSpriteCoordOffsetX = 0;
@@ -333,7 +333,7 @@ void BuildOamBuffer(void)
 {
     bool32 oamLoadDisabled;
     u32 i;
-    u8 oamIndex;
+    u16 oamIndex;
 
     // All attributes which affect sorting packed into a single u32:
     // { priority:2, subpriority:8, y:9, :5, index:8 }.
@@ -413,7 +413,7 @@ void BuildOamBuffer(void)
     for (i = 0, oamIndex = 0; i < toSort; i++)
     {
 #ifdef PLATFORM_WEB
-        u8 firstOam = oamIndex;
+        u16 firstOam = oamIndex;
 #endif
         if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
             break;
@@ -1779,7 +1779,7 @@ void SetSubspriteTables(struct Sprite *sprite, const struct SubspriteTable *subs
     sprite->subspriteMode = SUBSPRITES_ON;
 }
 
-bool8 AddSpriteToOamBuffer(struct Sprite *sprite, u8 *oamIndex)
+bool8 AddSpriteToOamBuffer(struct Sprite *sprite, u16 *oamIndex)
 {
     if (!sprite->subspriteTables || sprite->subspriteMode == SUBSPRITES_OFF)
         return AddToOamBuffer(oamIndex, &sprite->oam, sprite->copyToObjWin);
@@ -1787,7 +1787,7 @@ bool8 AddSpriteToOamBuffer(struct Sprite *sprite, u8 *oamIndex)
         return AddSubspritesToOamBuffer(sprite, oamIndex);
 }
 
-bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, u8 *oamIndex)
+bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, u16 *oamIndex)
 {
     const struct SubspriteTable *subspriteTable;
     struct OamData *oam;
@@ -1865,7 +1865,7 @@ bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, u8 *oamIndex)
     return FALSE;
 }
 
-static bool32 AddToOamBuffer(u8 *oamIndex, const struct OamData *oam, bool32 copyToObjWin)
+static bool32 AddToOamBuffer(u16 *oamIndex, const struct OamData *oam, bool32 copyToObjWin)
 {
     if (*oamIndex >= gOamLimit)
         return TRUE;

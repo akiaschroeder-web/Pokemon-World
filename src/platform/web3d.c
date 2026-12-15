@@ -101,10 +101,10 @@ static u32 sScenePixels[MAX_3D_SPRITES * MAX_SPRITE_PIXELS];
 
 // OAM slot -> is it a map sprite? Built with the OAM buffer, latched when the buffer is loaded
 // into OAM (the frame drawn next uses that OAM).
-static u8 sBuildWorld[128];   // 0 = not a map sprite, else 1 + WEB3D_SPRITE_* flags
-static u8 sWorld[128];
-static s32 sBuildWorldY[128], sWorldY[128];   // WEB3D_SPRITE_HEIGHT's height
-bool8 gWeb3DWorldOam[128];
+static u8 sBuildWorld[OAM_ENTRIES];   // 0 = not a map sprite, else 1 + WEB3D_SPRITE_* flags
+static u8 sWorld[OAM_ENTRIES];
+static s32 sBuildWorldY[OAM_ENTRIES], sWorldY[OAM_ENTRIES];   // WEB3D_SPRITE_HEIGHT's height
+bool8 gWeb3DWorldOam[OAM_ENTRIES];
 static s32 sBuildCameraX, sBuildCameraY, sCameraX, sCameraY;
 
 // The camera's world position: set when the map's objects are set up, then moved by every camera step.
@@ -217,7 +217,7 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
             y = ((s32)dx << 16) | (u16)dy;
         }
     }
-    for (i = firstOam; i < endOam && i < 128; i++)
+    for (i = firstOam; i < endOam && i < OAM_ENTRIES; i++)
     {
         sBuildWorld[i] = mark;
         sBuildWorldY[i] = y;
@@ -1254,7 +1254,7 @@ void Web3D_EndFrame(void)
     sScene.cameraY = sCameraY;
     sScene.fadeY = SceneFadeY();
     sScene.fadeColor = gPaletteFade.blendColor;
-    for (i = 0; i < 128 && n < MAX_3D_SPRITES; i++)
+    for (i = 0; i < OAM_ENTRIES && n < MAX_3D_SPRITES; i++)
     {
         const struct OamData *oam = &oams[i];
         u32 w, h;

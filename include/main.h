@@ -31,7 +31,7 @@ struct Main
     /*0x034*/ bool16 watchedKeysPressed; // whether one of the watched keys was pressed
     /*0x036*/ u16 watchedKeysMask;       // bit mask for watched keys
 
-    /*0x038*/ struct OamData oamBuffer[128];
+    /*0x038*/ struct OamData oamBuffer[OAM_ENTRIES];   // Pokémon World: (256 on the web port; the offsets below are the GBA's)
 
     /*0x438*/ u8 state;
 

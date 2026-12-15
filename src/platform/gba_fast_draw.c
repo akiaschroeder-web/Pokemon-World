@@ -1711,7 +1711,7 @@ static void DrawSpritesWinMask(struct scanlineData* scanline, uint16_t vcount)
         puts("2-D OBJ Character mapping not supported.");
     }
 
-    for (i = 127; i >= 0; i--)
+    for (i = OAM_ENTRIES - 1; i >= 0; i--)
     {
         struct OamData *oam = &((struct OamData *)OAM)[i];
         if (oam->objMode != 2)
@@ -2461,7 +2461,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
         puts("2-D OBJ Character mapping not supported.");
     }
 
-    for (SpriteIndex = 127; SpriteIndex >= 0; SpriteIndex--)
+    for (SpriteIndex = OAM_ENTRIES - 1; SpriteIndex >= 0; SpriteIndex--)
     {
         struct OamData *oam = &((struct OamData *)OAM)[SpriteIndex];
         
