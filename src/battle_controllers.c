@@ -5,6 +5,7 @@
 #include "battle_anim.h"
 #include "battle_arena.h"
 #include "battle_controllers.h"
+#include "decompress.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
 #include "battle_message.h"
@@ -2501,6 +2502,94 @@ void BtlController_HandleReturnMonToBall(enum BattlerId battler)
 // which use the front sprite for both the player and the partner as opposed to any other battles (including the one with Steven)
 // that use an animated back pic.
 
+
+// Pokémon World: a big (96x96) trainer picture is drawn its own number of rows higher, and its colours past
+// the first 15 (overlayData) are a second sprite that follows it (the two never share a pixel).
+#define sLeader     data[0]
+#define sLeaderTile data[1]
+#define sTag        data[2]
+static void SpriteCB_TrainerPicOverlay(struct Sprite *sprite)
+{
+    struct Sprite *leader = &gSprites[sprite->sLeader];
+    if (!leader->inUse || leader->oam.tileNum != (u16)sprite->sLeaderTile)
+    {
+        u16 tag = sprite->sTag;
+        DestroySprite(sprite);
+        FreeSpriteTilesByTag(tag);
+        FreeSpritePaletteByTag(tag);
+        return;
+    }
+    sprite->x = leader->x;
+    sprite->y = leader->y;
+    sprite->x2 = leader->x2;
+    sprite->y2 = leader->y2;
+    sprite->invisible = leader->invisible;
+    sprite->oam.priority = leader->oam.priority;
+    sprite->oam.matrixNum = leader->oam.matrixNum & (ST_OAM_HFLIP | ST_OAM_VFLIP);
+}
+
+static const struct OamData sOamData_TrainerPicOverlay =
+{
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .shape = ST_OAM_SHAPE_BIG,
+    .size = 0,
+    .priority = 0,
+};
+
+void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 position)
+{
+    const struct TrainerFrontPicInfo *info;
+    struct SpriteTemplate template = {0};
+    struct CompressedSpriteSheet sheet;
+    struct SpritePalette palette;
+    u8 overlayId;
+    u16 tag;
+
+    if (!IsTrainerFrontPicBig(trainerPicId))
+        return;
+    gSprites[spriteId].y -= GetTrainerFrontPicBigYOffset(trainerPicId);
+    info = gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPicId)].frontPic;
+    if (info->overlayData == NULL)
+        return;
+    tag = 0xD7A0 + position;
+    if (IndexOfSpritePaletteTag(tag) != 0xFF) // a picture still sliding away in this place: let it go first
+    {
+        u32 i;
+        for (i = 0; i < MAX_SPRITES; i++)      // its layer too, or it would show whatever takes its tiles next
+        {
+            if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_TrainerPicOverlay && gSprites[i].sTag == tag)
+                DestroySprite(&gSprites[i]);
+        }
+        FreeSpriteTilesByTag(tag);
+        FreeSpritePaletteByTag(tag);
+    }
+    sheet.data = info->overlayData; sheet.size = TRAINER_BIG_PIC_SIZE; sheet.tag = tag;
+    palette.data = info->overlayPalette; palette.tag = tag;
+    if (LoadCompressedSpriteSheet(&sheet) == 0xFFFF) // no room for its tiles: the picture shows without it
+        return;
+    if (LoadSpritePalette(&palette) == 0xFF)
+    {
+        FreeSpriteTilesByTag(tag);
+        return;
+    }
+    template.tileTag = tag;
+    template.paletteTag = tag;
+    template.oam = &sOamData_TrainerPicOverlay;
+    template.anims = gDummySpriteAnimTable;
+    template.affineAnims = gDummySpriteAffineAnimTable;
+    template.callback = SpriteCB_TrainerPicOverlay;
+    overlayId = CreateSpriteAtEnd(&template, gSprites[spriteId].x, gSprites[spriteId].y, gSprites[spriteId].subpriority);
+    if (overlayId == MAX_SPRITES)
+        return;
+    gSprites[overlayId].sLeader = spriteId;
+    gSprites[overlayId].sLeaderTile = gSprites[spriteId].oam.tileNum;
+    gSprites[overlayId].sTag = tag;
+    SpriteCB_TrainerPicOverlay(&gSprites[overlayId]);
+}
+#undef sLeader
+#undef sLeaderTile
+#undef sTag
+
 #define sSpeedX data[0]
 
 void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicID trainerPicId, bool32 isFrontPic, s16 xPos, s16 yPos, s32 subpriority)
@@ -2517,6 +2606,7 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
                                                    subpriority);
 
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, TRUE));
+        CreateBigTrainerPicExtras(gBattleStruct->trainerSlideSpriteIds[battler], trainerPicId, GetBattlerPosition(battler));
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = -DISPLAY_WIDTH;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = 2;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam = trainerPicId;
@@ -2594,6 +2684,7 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, TRUE));
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = 96;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x += 32;
+        CreateBigTrainerPicExtras(gBattleStruct->trainerSlideSpriteIds[battler], trainerPicId, GetBattlerPosition(battler));
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = -2;
     }
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;

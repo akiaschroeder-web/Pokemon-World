@@ -14,6 +14,10 @@
 #define TRAINER_PIC_WIDTH 64
 #define TRAINER_PIC_HEIGHT 64
 #define TRAINER_PIC_SIZE (TRAINER_PIC_WIDTH * TRAINER_PIC_HEIGHT / 2)
+// Pokémon World: big trainer pictures (TrainerFrontPicInfo.bigPic), 96x96, drawn bigPicYOffset rows higher
+// (the generators set it from the figure's height: the battle screen has about 74 rows above the platform).
+#define TRAINER_BIG_PIC_WIDTH 96
+#define TRAINER_BIG_PIC_SIZE (TRAINER_BIG_PIC_WIDTH * TRAINER_BIG_PIC_WIDTH / 2)
 
 // Red and Leaf's back pics have 5 frames, but this is presumably irrelevant in the places this is used.
 #define MAX_TRAINER_PIC_FRAMES 4
@@ -39,6 +43,10 @@ struct TrainerFrontPicInfo
     const union AnimCmd *const *const animation;
     const struct Coords16 mugshotCoords;
     s16 mugshotRotation;
+    bool8 bigPic; // Pokémon World: a 96x96 picture (TRAINER_BIG_PIC_SIZE), shown with ST_OAM_SHAPE_BIG
+    s8 bigPicYOffset; // Pokémon World: how many rows higher than a 64x64 picture a big one is drawn
+    const u32 *overlayData;     // Pokémon World: a big picture's colours past its first 15, drawn over it
+    const u16 *overlayPalette;
 };
 
 struct TrainerBackPicInfo
@@ -397,6 +405,17 @@ static inline enum TrainerPicID SanitizeBackTrainerPic(enum TrainerPicID trainer
 static inline const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->imageData;
+}
+
+// Pokémon World: a trainer picture drawn larger than Gen 3's 64x64 (the web port's renderer draws it).
+static inline bool32 IsTrainerFrontPicBig(enum TrainerPicID trainerPic)
+{
+    return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->bigPic;
+}
+
+static inline s32 GetTrainerFrontPicBigYOffset(enum TrainerPicID trainerPic)
+{
+    return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->bigPicYOffset;
 }
 
 static inline const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)

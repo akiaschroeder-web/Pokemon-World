@@ -266,8 +266,16 @@ const u8 *GetTrainerNameFromId(u16 trainerId)
     return trainer->trainerName;
 }
 
+#ifdef PLATFORM_WEB
+u16 gWebDebugTrainerPic = 0xFFFF; // Pokémon World: the web harness's picture for every trainer (Web_DebugTrainerPic)
+#endif
+
 enum TrainerPicID GetTrainerPicFromId(u16 trainerId)
 {
     const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+#ifdef PLATFORM_WEB
+    if (gWebDebugTrainerPic != 0xFFFF)
+        return gWebDebugTrainerPic;
+#endif
     return trainer->trainerPic;
 }

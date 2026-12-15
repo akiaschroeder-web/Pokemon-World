@@ -1406,15 +1406,18 @@ void ClearTemporarySpeciesSpriteData(enum BattlerId battler, bool32 dontClearTra
         ClearBehindSubstituteBit(battler);
 }
 
+// Pokémon World: each battler's picture space also holds a 96x96 trainer picture (TRAINER_BIG_PIC_SIZE)
+#define BATTLER_GFX_STRIDE max(MON_PIC_SIZE * MAX_MON_PIC_FRAMES, TRAINER_BIG_PIC_SIZE)
+
 void AllocateMonSpritesGfx(void)
 {
     gMonSpritesGfxPtr = NULL;
     gMonSpritesGfxPtr = AllocZeroed(sizeof(*gMonSpritesGfxPtr));
-    gMonSpritesGfxPtr->firstDecompressed = AllocZeroed(MON_PIC_SIZE * MAX_MON_PIC_FRAMES * MAX_BATTLERS_COUNT);
+    gMonSpritesGfxPtr->firstDecompressed = AllocZeroed(BATTLER_GFX_STRIDE * MAX_BATTLERS_COUNT);
 
     for (u32 i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
-        gMonSpritesGfxPtr->spritesGfx[i] = gMonSpritesGfxPtr->firstDecompressed + (i * MON_PIC_SIZE * MAX_MON_PIC_FRAMES);
+        gMonSpritesGfxPtr->spritesGfx[i] = gMonSpritesGfxPtr->firstDecompressed + (i * BATTLER_GFX_STRIDE);
         gMonSpritesGfxPtr->templates[i] = gBattlerSpriteTemplates[i];
 
         for (u32 j = 0; j < MAX_MON_PIC_FRAMES; j++)

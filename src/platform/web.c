@@ -1153,6 +1153,13 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugEnemyParty(int unused)
     }
 }
 
+// The harness: show every trainer with this picture (-1: their own), to see pictures in battle
+extern u16 gWebDebugTrainerPic;
+EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerPic(int pic)
+{
+    gWebDebugTrainerPic = pic < 0 ? 0xFFFF : pic;
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerBattle(int trainerId, int type)
 {
     if (type == 0)

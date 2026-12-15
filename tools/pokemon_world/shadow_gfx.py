@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import kalos_gfx as kg          # noqa: E402
 import new_design_pics as ndp  # noqa: E402
 import new_designs as nd  # noqa: E402
+import big_pics  # noqa: E402
 from collections import Counter  # noqa: E402
 
 SRC = 'graphics/shadow_wip/source/'
@@ -685,46 +686,102 @@ def johto_backs():
 
 
 # The Hoenn and Sinnoh chapters' Cipher grunts (cipher_magma_grunts.png, cipher_aqua_grunts.png,
-# cipher_galactic_grunts.png): each 1312x1199, a male and a female on black, drawn as pixel art about
-# 113 of its pixels tall but on no clean grid. Shrunk whole to 63 rows, the faces are lost, so:
-#   1. Halve the sheet and key out the black from the edges (at most 10 in any channel).
-#   2. The body: each 64x64 pixel is its block's commonest colour (16-step buckets, averaged).
-#   3. The head (above the chin, between GRUNT_HEADS' left and right) 1.45 times the body's scale, as
-#      Gen 3 pictures draw them: first sampled to 120 rows, then shrunk by dropping the rows and columns
-#      most like their neighbour (_keep), which keeps the one-pixel eyes; it covers the small head.
-#   4. A dark outline on the light edge pixels, 15 colours, and the eyes redrawn (GRUNT_EYES).
-#   The Aqua girl is mirrored, and her eyes, looking aside, are turned to the front.
-GRUNT_HEADS = {('magma', 'm'): (.30, .88, .215), ('magma', 'f'): (.18, .74, .215),
-               ('aqua', 'm'): (.25, .86, .245), ('aqua', 'f'): (.22, .88, .235),
-               ('galactic', 'm'): (.28, .74, .21), ('galactic', 'f'): (.18, .74, .20)}
-GRUNT_HEAD_SCALE = 1.45
+# cipher_galactic_grunts.png): each 1312x1199, a male and a female on black, pixel art enlarged 4 times
+# (each figure about 285 of its own pixels tall). Kept to the art's own proportions:
+#   1. Back to its own pixels (a quarter size, each 4x4 block's corner), the black keyed out from the edges.
+#   2. 15 colours chosen from the figure's own pixels (the head counted five times, so the hair, skin and
+#      eyes keep theirs); every pixel matched to them.
+#   3. Shrunk to 72 rows: each pixel its block's commonest colour (dark pixels counted at 0.85, so thin
+#      lines don't swallow the fills), then lone specks given their neighbours'
+#      colour when it's of a like brightness (so emblems and lines stay), so flat areas stay flat; then a dark outline around the figure.
+#   4. The head, too small to survive the shrink, is Gen 3's own: the same team's grunt head (Emerald's
+#      Magma and Aqua grunts, the Sinnoh import's Galactic grunts) put on the new body at its chin, and the
+#      Cipher uniform's details added (GRUNT_HEADS). The Aqua girl's body is mirrored first, so she faces the player.
+#   Saved 96x96 (GRUNT_PIC), the figure about 72 rows tall: Gen 3's 64x64 pictures hold about 60; 15 colours.
 GRUNT_OUTLINE = (24, 20, 28)
-# Pixels set after the shrink, (x, y): colour (after the mirror for the Aqua girl).
-GRUNT_EYES = {
-    ('aqua', 'f'): {(34, 12): (24, 16, 24), (34, 13): (128, 48, 72), (37, 12): (24, 16, 24), (37, 13): (128, 48, 72),
-                    (35, 12): (240, 184, 168), (36, 12): (240, 184, 168), (35, 13): (240, 184, 168),
-                    (36, 13): (240, 184, 168), (35, 11): (200, 80, 112), (36, 11): (200, 80, 112),
-                    (36, 15): (192, 128, 120)},
-    ('galactic', 'm'): {(31, 11): (16, 16, 16), (31, 12): (96, 136, 144), (34, 11): (16, 16, 16),
-                        (34, 12): (96, 136, 144), (32, 11): (248, 200, 176), (33, 11): (248, 200, 176),
-                        (30, 11): (248, 200, 176), (35, 11): (248, 200, 176)},
-    ('galactic', 'f'): {(31, 11): (24, 16, 24), (31, 12): (104, 144, 152), (34, 11): (24, 16, 24),
-                        (34, 12): (104, 144, 152), (32, 11): (248, 200, 176), (33, 11): (248, 200, 176),
-                        (32, 12): (248, 200, 176), (33, 12): (248, 200, 176), (30, 11): (248, 200, 176),
-                        (35, 11): (248, 200, 176)},
+GRUNT_ROWS = 72        # the most the battle screen has room for above the opponents' platform
+GRUNT_PIC = 96          # drawn larger than Gen 3's 64x64, so the art keeps its detail (TRAINER_FRONT_PIC_BIG)
+GRUNT_DARK_WEIGHT = .85
+# The heads: (old picture, its head's box (left, top, right, bottom; the bottom row the chin), the chin's
+# middle column there, the new body's chin (column, row), the new body's columns cleared above its chin,
+# the earpiece (side, and the ear unit's top inner corner, in the old picture's place), the details).
+GRUNT_HEADS = {
+    ('magma', 'm'): ('magma_grunt_m', (20, 7, 40, 24), 30, (49, 36), (41, 61), ('r', 37, 17), ('horns', (24, 12), (36, 12))),
+    ('magma', 'f'): ('magma_grunt_f', (28, 3, 44, 19), 33, (44, 36), (36, 55), ('r', 39, 12), ('horns', (30, 7), (39, 7))),
+    ('aqua', 'm'): ('aqua_grunt_m', (25, 6, 46, 21), 33, (48, 36), (42, 63), ('r', 38, 14), ('mask',)),
+    ('aqua', 'f'): ('aqua_grunt_f', (20, 3, 45, 19), 33, (47, 37), (36, 58), ('l', 28, 13), ('pink',)),
+    ('galactic', 'm'): ('aqua_grunt_m', (25, 15, 40, 20), 33, (49, 35), (40, 59), ('r', 38, 14), ('galactic', (27, 37), (6, 2))),
+    ('galactic', 'f'): ('magma_grunt_f', (27, 10, 42, 19), 33, (45, 36), (36, 58), ('l', 29, 13, 'up'), ('galactic', (29, 37), (7, 0))),
 }
+# The Cipher headset's earpiece: the art's own, its grey pixels taken from the Magma man in
+# cipher_magma_grunts.png (100-119, 34-58 at its own size) and shrunk 2.6 times (the art's face to Emerald's),
+# each cell its pixels' brightness: W light, S mid, D dark. A wedge from the ear up and out. Drawn for the
+# right side (mirrored for the left), placed by its row at eye level (GRUNT_FIN_TOP) at the head's side (the
+# entry's fin: side, x, y in the old picture's place); outlined after the head is on: black where it borders
+# the background (Gen 3's way: no outline across the head).
+GRUNT_FIN_SHADE = ['.....DS.',
+                   '....SWS.',
+                   '...WWS..',
+                   '.WWWSD..',
+                   'WWSSD...',
+                   'WSDD....',
+                   'DDD.....',
+                   'DD......',
+                   'D.......']
+GRUNT_FIN = [''.join('#' if c != '.' else '.' for c in r) for r in GRUNT_FIN_SHADE]
+GRUNT_FIN_TOP = 5      # the row at eye level
+# A head facing the player (not turned) shows its earpiece edge-on: the same wedge stood upright along the side
+# of the head, leaning out only at its tip ('up' in the entry's fin).
+GRUNT_FIN_UP_SHADE = ['..WS',
+                      '.WWS',
+                      '.WSD',
+                      'WWSD',
+                      'WSD.',
+                      'WSD.',
+                      'SDD.',
+                      'DD..',
+                      'D...']
+# The Magma hood's horns (the art's), dark grey: the left one (mirrored for the right), placed by its
+# bottom inner corner.
+GRUNT_HORN = ['K...',
+              'KK..',
+              'KHK.',
+              'KHHK',
+              'KHHK']
+GRUNT_FIN_COLS = {'K': (16, 16, 24), 'W': (224, 224, 232), 'S': (160, 160, 176), 'D': (104, 104, 120),
+                  'H': (80, 72, 88)}
+# The Aqua man's domino mask (the art's): the skin across his eyes' row and the one below, darkened; his
+# grin's teeth. (row, columns) in the old picture's place.
+GRUNT_MASK = ((15, 16), (27, 37), (56, 52, 72))
+GRUNT_TEETH = ((18, (31, 32, 33)), (255, 255, 255))
+GRUNT_NECK = 3        # rows of the old picture's neck and collar taken below the chin, so the head joins the body
+GRUNT_NECK_HALF = 5
+GRUNT_SKIN = {(255, 222, 205), (238, 180, 148), (197, 139, 106)}
+# The Galactic grunts: the Sinnoh import's Galactic heads hide the man's eyes under his fringe and turn the
+# woman's away, so their faces are Emerald's (the Aqua man's, the Magma woman's) under the Galactic man's
+# bowl cut (GRUNT_GALACTIC_HAIR, moved by the entry's offset). Outside the face's columns, the face picture's
+# bandana, hood and collar are left out and its hair turned teal (the woman's long hair, her bob).
+GRUNT_GALACTIC_HAIR = ('sinnoh/galactic_grunt_m', (19, 5, 34, 12))
+GRUNT_BOB = ((72, 104, 120), (72, 160, 168))   # the woman's bob: its outer and inner columns
+GRUNT_GALACTIC_DROP = {(57, 57, 57), (90, 131, 189), (65, 90, 139), (139, 172, 213),
+                       (139, 49, 65), (222, 82, 98), (189, 57, 74)}
+GRUNT_GALACTIC_TEAL = {(106, 74, 74): (72, 104, 120), (57, 57, 65): (72, 104, 120),
+                       (65, 74, 115): (72, 160, 168), (82, 98, 148): (104, 208, 200)}
+# The Aqua woman's hair, red in Emerald, the art's pinker red.
+GRUNT_PINK = {(255, 106, 98): (240, 104, 140), (205, 82, 74): (208, 72, 112), (164, 74, 65): (152, 48, 84)}
 
 
-def _key_black(im):
+def _key_black(im, thr=24):
     W, H = im.size; px = im.load()
     bg = bytearray(W * H)
     st = [(x, y) for x in range(W) for y in (0, H - 1)] + [(x, y) for y in range(H) for x in (0, W - 1)]
+    st = [(x, y) for x, y in st if max(px[x, y][:3]) <= thr]
     for x, y in st:
         bg[y * W + x] = 1
     while st:
         x, y = st.pop()
         for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if 0 <= u < W and 0 <= v < H and not bg[v * W + u] and max(px[u, v]) <= 10:
+            if 0 <= u < W and 0 <= v < H and not bg[v * W + u] and max(px[u, v][:3]) <= thr:
                 bg[v * W + u] = 1; st.append((u, v))
     out = im.convert('RGBA'); op = out.load()
     for y in range(H):
@@ -734,87 +791,176 @@ def _key_black(im):
     return out
 
 
-def _mode_shrink(a, k):
-    """a shrunk by k: each pixel its block's (middle 70%) commonest colour, if the block is mostly opaque."""
-    W, H = max(1, round(a.width / k)), max(1, round(a.height / k)); px = a.load()
-    out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); op = out.load()
-    for j in range(H):
-        for i in range(W):
-            x0, x1 = i * k, min(a.width, (i + 1) * k); y0, y1 = j * k, min(a.height, (j + 1) * k)
-            mx, my = (x1 - x0) * .15, (y1 - y0) * .15
-            xs = range(int(x0 + mx), max(int(x0 + mx) + 1, int(x1 - mx)))
-            ys = range(int(y0 + my), max(int(y0 + my) + 1, int(y1 - my)))
-            ps = [px[min(a.width - 1, x), min(a.height - 1, y)] for y in ys for x in xs]
-            o = [p for p in ps if p[3]]
-            if len(o) * 2 < len(ps):
+def _grunt_shrink(fig, H=GRUNT_ROWS, ncol=15, dark=GRUNT_DARK_WEIGHT):
+    Wd = round(fig.width * H / fig.height)
+    a = fig.split()[3]
+    rgb = Image.new('RGB', fig.size, (0, 0, 0)); rgb.paste(fig, mask=a)
+    data, al = list(rgb.get_flattened_data()), list(a.get_flattened_data())
+    hh = int(fig.height * .2)
+    body = [c for c, t in zip(data, al) if t > 128]
+    head = [data[i] for i in range(fig.width * hh) if al[i] > 128]
+    samp = Image.new('RGB', (len(body) + 4 * len(head), 1)); samp.putdata(body + head * 4)
+    q = samp.quantize(ncol, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    qi = rgb.quantize(palette=q, dither=Image.Dither.NONE)
+    pal = q.getpalette()
+    qp, ap = qi.load(), a.load()
+    out = Image.new('RGBA', (Wd, H)); op = out.load()
+    sx, sy = fig.width / Wd, fig.height / H
+    for y in range(H):
+        for x in range(Wd):
+            x0, x1 = int(x * sx), max(int(x * sx) + 1, int((x + 1) * sx))
+            y0, y1 = int(y * sy), max(int(y * sy) + 1, int((y + 1) * sy))
+            cnt = Counter(); tot = opaque = 0
+            for yy in range(y0, min(y1, fig.height)):
+                for xx in range(x0, min(x1, fig.width)):
+                    tot += 1
+                    if ap[xx, yy] > 128:
+                        opaque += 1
+                        i = qp[xx, yy]
+                        cnt[i] += dark if sum(pal[i * 3:i * 3 + 3]) < 150 else 1.
+            if opaque * 2 >= tot and cnt:
+                i = cnt.most_common(1)[0][0]
+                op[x, y] = tuple(pal[i * 3:i * 3 + 3]) + (255,)
+    # specks: a pixel whose four neighbours are at least three of one other colour takes that colour (twice)
+    for _ in range(3):
+        src = out.copy(); sp = src.load()
+        for y in range(1, H - 1):
+            for x in range(1, Wd - 1):
+                if not sp[x, y][3]:
+                    continue
+                nb = Counter(sp[u, v] for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+                c, n = nb.most_common(1)[0]
+                if n >= 3 and c != sp[x, y] and c[3] and abs(sum(c[:3]) - sum(sp[x, y][:3])) < 150:
+                    op[x, y] = c
+    fr = Image.new('RGBA', (GRUNT_PIC, GRUNT_PIC), (0, 0, 0, 0)); fr.alpha_composite(out, ((GRUNT_PIC - Wd) // 2, GRUNT_PIC - 1 - H))
+    fp = fr.load()
+    add = [(x, y) for y in range(GRUNT_PIC) for x in range(GRUNT_PIC) if not fp[x, y][3] and any(
+        0 <= u < GRUNT_PIC and 0 <= v < GRUNT_PIC and fp[u, v][3] and fp[u, v][:3] != GRUNT_OUTLINE
+        for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
+    for x, y in add:
+        fp[x, y] = GRUNT_OUTLINE + (255,)
+    return fr
+
+
+def _grunt_head(fr, key):
+    """Puts the old grunt head (with the Cipher details) on the shrunk body fr."""
+    src, (hx0, hy0, hx1, chin), mid, (nx, ny), (cx0, cx1), fin, extra = GRUNT_HEADS[key]
+    side, fx, fy = fin[:3]
+    raw = Image.open(FRONT + src + '.png').convert('RGB')
+    bg = raw.getpixel((0, 0)); op = raw.load()
+    head = {}
+    for y in range(hy0, chin + GRUNT_NECK + 1):
+        for x in range(hx0, hx1 + 1):
+            # below the chin, only the neck and collar (GRUNT_NECK_HALF either side of the chin's middle)
+            if op[x, y] != bg and (y <= chin or abs(x - mid) <= GRUNT_NECK_HALF):
+                head[x, y] = op[x, y]
+    # no outline under the chin: the neck carries on below it
+    for x in range(hx0, hx1 + 1):
+        if head.get((x, chin)) == (0, 0, 0) and head.get((x, chin + 1)) not in (None, (0, 0, 0)):
+            head[x, chin] = head[x, chin + 1]
+    if 'mask' in extra:
+        rows, (m0, m1), col = GRUNT_MASK
+        for y in rows:
+            for x in range(m0, m1 + 1):
+                if head.get((x, y)) in GRUNT_SKIN:
+                    head[x, y] = col
+        (ty, cols), tc = GRUNT_TEETH
+        for x in cols:
+            head[x, ty] = tc
+    if extra and extra[0] == 'galactic':
+        _, (f0, f1), (ox, oy) = extra
+        out = {}
+        for (x, y), c in head.items():
+            if f0 <= x <= f1:
+                out[x, y] = c if c == (106, 74, 74) else GRUNT_GALACTIC_TEAL.get(c, c)   # brown: lashes, mouth
+            elif f0 - 2 <= x <= f1 + 2 and c not in GRUNT_GALACTIC_DROP and c != (0, 0, 0):
+                out[x, y] = GRUNT_GALACTIC_TEAL.get(c, c)
+        head = out
+        if key[1] == 'f':   # her bob: two columns of hair each side of the face, down to the chin
+            for y in range(hy0 + 2, chin):
+                for x, c in ((f0 - 2, GRUNT_BOB[0]), (f0 - 1, GRUNT_BOB[1]), (f1 + 1, GRUNT_BOB[1]), (f1 + 2, GRUNT_BOB[0])):
+                    head[x, y] = c
+        hsrc, (a0, b0, a1, b1) = GRUNT_GALACTIC_HAIR
+        hr = Image.open(FRONT + hsrc + '.png').convert('RGB'); hp = hr.load(); hbg = hp[0, 0]
+        for y in range(b0, b1 + 1):
+            for x in range(a0, a1 + 1):
+                if hp[x, y] != hbg:
+                    head[x + ox, y + oy] = hp[x, y]
+        # the outline, redrawn around the new head (not below the chin, where the neck goes)
+        for (x, y) in list(head):
+            for u, v in ((x + 1, y), (x - 1, y), (x, y - 1), (x, y + 1)):
+                if (u, v) not in head and v <= chin and head[x, y] != (0, 0, 0):
+                    head[u, v] = (0, 0, 0)
+    if 'pink' in extra:
+        head = {k: GRUNT_PINK.get(c, c) for k, c in head.items()}
+    if extra and extra[0] == 'horns':
+        (lx, ly), (rx, ry) = extra[1:]
+        hh, hw = len(GRUNT_HORN), len(GRUNT_HORN[0])
+        for j, row in enumerate(GRUNT_HORN):
+            for i, ch in enumerate(row):
+                if ch != '.':
+                    head[lx - hw + 1 + i, ly - hh + 1 + j] = GRUNT_FIN_COLS[ch]
+                    head[rx + hw - 1 - i, ry - hh + 1 + j] = GRUNT_FIN_COLS[ch]
+    px = fr.load()
+    for y in range(ny + 1):
+        for x in range(cx0, cx1 + 1):
+            px[x, y] = (0, 0, 0, 0)
+    dx, dy = nx - mid, ny - chin
+    for (x, y) in head:   # the body's own collar, where the old neck goes
+        if y > chin:
+            px[x + dx, y + dy] = (0, 0, 0, 0)
+    for (x, y), c in head.items():
+        px[x + dx, y + dy] = c + (255,)
+    drawn = {(x + dx, y + dy) for x, y in head}
+    # the earpiece, over the head; its outline black against the background, dark silver against the head
+    shade = GRUNT_FIN_UP_SHADE if 'up' in fin[3:] else GRUNT_FIN_SHADE
+    fw = len(shade[0])
+    ox = fx + dx if side == 'r' else fx + dx - fw + 1
+    oy = fy + dy - GRUNT_FIN_TOP
+    cells = {}
+    for j, row in enumerate(shade):
+        sh = row if side == 'r' else row[::-1]
+        for i, ch in enumerate(sh):
+            if ch != '.':
+                cells[ox + i, oy + j] = GRUNT_FIN_COLS[ch]
+    for (x, y), c in cells.items():
+        px[x, y] = c + (255,); drawn.add((x, y))
+    for (x, y) in list(cells):
+        for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if (u, v) in cells or not (0 <= u < GRUNT_PIC and 0 <= v < GRUNT_PIC):
                 continue
-            b = Counter((p[0] >> 4, p[1] >> 4, p[2] >> 4) for p in o).most_common(1)[0][0]
-            sel = [p for p in o if (p[0] >> 4, p[1] >> 4, p[2] >> 4) == b]
-            op[i, j] = tuple(sum(p[c] for p in sel) // len(sel) for c in range(3)) + (255,)
-    return out
-
-
-def _carve(im, W, H):
-    rows = [[im.getpixel((x, y)) for x in range(im.width)] for y in range(im.height)]
-    if H < len(rows):
-        rows = _drop(rows, H)
-    cols = [list(c) for c in zip(*rows)]
-    if W < len(cols):
-        cols = _drop(cols, W)
-    out = Image.new('RGBA', (len(cols), len(rows)), (0, 0, 0, 0))
-    for x, col in enumerate(cols):
-        for y, p in enumerate(col):
-            out.putpixel((x, y), p)
-    return out
-
-
-def _grunt64(fig, head_box, H=63):
-    a = fig.crop(fig.getbbox())
-    l, r, chin = head_box; E = GRUNT_HEAD_SCALE
-    hh = chin * a.height
-    k = (a.height - hh + hh * E) / H
-    body = _mode_shrink(a, k)
-    bp = body.load(); hb = round(hh / k)
-    hx0, hx1 = int(l * a.width), int(r * a.width)
-    for y in range(hb):
-        for x in range(int(hx0 / k), min(body.width, int(hx1 / k) + 1)):
-            bp[x, y] = (0, 0, 0, 0)
-    nat = _mode_shrink(a.crop((hx0, 0, hx1, int(hh))), a.height / 120)
-    head = _carve(nat, round((hx1 - hx0) / k * E), round(hh / k * E))
-    c = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
-    ox = (64 - body.width) // 2; top = 64 - body.height
-    c.alpha_composite(body, (ox, top))
-    cx = ox + (hx0 + hx1) / 2 / k
-    c.alpha_composite(head, (round(cx - head.width / 2), max(0, top + hb - head.height)))
-    px = c.load()
-    edge = [(x, y) for y in range(64) for x in range(64) if px[x, y][3] and any(
-        not (0 <= u < 64 and 0 <= v < 64) or not px[u, v][3] for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
-    for x, y in edge:
-        if sum(px[x, y][:3]) > 150:
-            px[x, y] = GRUNT_OUTLINE + (255,)
-    return c
+            if px[u, v][3] == 0:
+                px[u, v] = GRUNT_FIN_COLS['K'] + (255,); drawn.add((u, v))
+    return fr, drawn
 
 
 def hoenn_sinnoh_grunts():
     for team in ('magma', 'aqua', 'galactic'):
         sheet = Image.open(SRC + 'cipher_%s_grunts.png' % team).convert('RGB')
-        sheet = _key_black(sheet.resize((sheet.width // 2, sheet.height // 2), Image.NEAREST))
-        for g, fig in zip('mf', kg.figures(sheet, 2)):
-            fr = _grunt64(fig, GRUNT_HEADS[(team, g)])
+        w, h = sheet.size
+        nat = _key_black(sheet.resize((w // 4, h // 4), Image.NEAREST, box=(0, 0, w - w % 4, h - h % 4)))
+        half = nat.width // 2
+        for n, g in enumerate('mf'):
+            fig = nat.crop((n * half, 0, n * half + half, nat.height))
+            fig = fig.crop(fig.getbbox())
             if (team, g) == ('aqua', 'f'):
-                fr = ImageOps.mirror(fr)
-            hist = Counter(nd.gba(p[:3]) for p in fr.get_flattened_data() if p[3] >= 128)
+                fig = ImageOps.mirror(fig)
+            fr, head = _grunt_head(_grunt_shrink(fig), (team, g))
+            fr = kg.solid(fr); px = fr.load()
+            # one 15-colour picture (a doubles battle has no room for two overlays): the head's pixels counted
+            # 40 times, so the faces keep Gen 3's colours
+            hist = Counter()
+            for y in range(GRUNT_PIC):
+                for x in range(GRUNT_PIC):
+                    if px[x, y][3] >= 128:
+                        hist[nd.gba(px[x, y][:3])] += 40 if (x, y) in head else 1
             pal = [tuple(c) for c in nd.quantize(hist)[:15]]
-            px = fr.load()
-            for y in range(64):
-                for x in range(64):
+            for y in range(GRUNT_PIC):
+                for x in range(GRUNT_PIC):
                     p = px[x, y]
                     if p[3] >= 128:
                         px[x, y] = min(pal, key=lambda c: sum((c[i] - p[i]) ** 2 for i in range(3))) + (255,)
-            for (x, y), col in GRUNT_EYES.get((team, g), {}).items():
-                q = min(pal, key=lambda c: sum((c[i] - col[i]) ** 2 for i in range(3)))
-                px[x, y] = q + (255,)
-            ndp.save_indexed(FRONT + 'pw_cipher_%s_grunt_%s.png' % (team, g), [kg.solid(fr)], 64, 64, pal)
+            big_pics.save_layered(fr, FRONT + 'pw_cipher_%s_grunt_%s.png' % (team, g))   # one layer: no overlay
 
 
 # The Hoenn chapter's battle partners' backs, recoloured on Emerald's nearest back (64x256, four frames, sBackAnims_Hoenn).

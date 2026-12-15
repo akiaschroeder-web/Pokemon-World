@@ -18,6 +18,7 @@ enum
     PAGE_PW_WEB,
     PAGE_PW_SPRITES,
     PAGE_PW_ALOLA_SPRITES,
+    PAGE_PW_PALDEA_SPRITES,
     PAGE_TITLE,
     PAGE_DIRECTOR,
     PAGE_ART_DIRECTOR,
@@ -302,6 +303,8 @@ static const struct CreditsEntry sCreditsEntry_PwAlolaMid117      = { 0, FALSE, 
 static const struct CreditsEntry sCreditsEntry_PwAlolaSilentninja = { 0, FALSE, COMPOUND_STRING("Silentninja, Previous for TSR")};
 static const struct CreditsEntry sCreditsEntry_PwAlolaFurs        = { 0, FALSE, COMPOUND_STRING("Furs the Fox")};
 static const struct CreditsEntry sCreditsEntry_PwAlolaRecolour    = { 0, FALSE, COMPOUND_STRING("Recolours: ShiningStar5022")};
+static const struct CreditsEntry sCreditsEntry_PwPaldeaArt       = { 0,  TRUE, COMPOUND_STRING("Paldea sprites")};
+static const struct CreditsEntry sCreditsEntry_PwPaldeaHoro      = { 0, FALSE, COMPOUND_STRING("HORO")};
 static const struct CreditsEntry sCreditsEntry_PwMultiplatform    = { 0, FALSE, COMPOUND_STRING("pokeemerald-multiplatform")};
 static const struct CreditsEntry sCreditsEntry_PwGradenGnostic    = { 0, FALSE, COMPOUND_STRING("gradenGnostic")};
 static const struct CreditsEntry sCreditsEntry_PwPretPortable     = { 0, FALSE, COMPOUND_STRING("and the pret community")};
@@ -585,6 +588,13 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_PwAlolaSilentninja,
         &sCreditsEntry_PwAlolaFurs,
         &sCreditsEntry_PwAlolaRecolour,
+    },
+    [PAGE_PW_PALDEA_SPRITES] = {
+        _,
+        &sCreditsEntry_PwPaldeaArt,
+        &sCreditsEntry_PwPaldeaHoro,
+        &sCreditsEntry_PwAlolaMid117,
+        _,
     },
     [PAGE_TITLE] = {
         _,

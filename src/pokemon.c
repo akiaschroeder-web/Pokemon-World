@@ -1966,6 +1966,20 @@ void SetMultiuseSpriteTemplateToTrainerFront(enum TrainerPicID trainerPicId, enu
 
     gMultiuseSpriteTemplate.paletteTag = GetTrainerPicTag(trainerPicId, TRUE);
     gMultiuseSpriteTemplate.anims = gAnims_Trainer;
+
+    // Pokémon World: a 96x96 picture gets the port's big shape and one frame of its whole size
+    if (IsTrainerFrontPicBig(trainerPicId) && gMonSpritesGfxPtr != NULL)
+    {
+        static struct OamData sBigOam[MAX_BATTLERS_COUNT];
+        static struct SpriteFrameImage sBigFrames[MAX_BATTLERS_COUNT][1];
+        sBigOam[battlerPosition] = *gMultiuseSpriteTemplate.oam;
+        sBigOam[battlerPosition].shape = ST_OAM_SHAPE_BIG;
+        sBigOam[battlerPosition].size = 0;
+        sBigFrames[battlerPosition][0].data = gMonSpritesGfxPtr->spritesGfx[battlerPosition];
+        sBigFrames[battlerPosition][0].size = TRAINER_BIG_PIC_SIZE;
+        gMultiuseSpriteTemplate.oam = &sBigOam[battlerPosition];
+        gMultiuseSpriteTemplate.images = sBigFrames[battlerPosition];
+    }
 }
 
 static void EncryptBoxMon(struct BoxPokemon *boxMon)

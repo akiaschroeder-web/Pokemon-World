@@ -4831,8 +4831,18 @@ static void CreatePartyMonsSprites(bool8 visible)
     bool32 isEgg = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_IS_EGG);
     u32 personality = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_PERSONALITY);
 
-    sStorage->partySprites[0] = CreateMonIconSprite(species, personality, 104, 64, 1, 12, isEgg);
-    count = 1;
+    // Pokémon World: the party can be empty here (a region started before its first Pokémon): no
+    // icon for an empty first slot (it showed a "?" / stale icon the cursor could act on)
+    if (species != SPECIES_NONE)
+    {
+        sStorage->partySprites[0] = CreateMonIconSprite(species, personality, 104, 64, 1, 12, isEgg);
+        count = 1;
+    }
+    else
+    {
+        sStorage->partySprites[0] = NULL;
+        count = 0;
+    }
     for (i = 1; i < PARTY_SIZE; i++)
     {
         species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
@@ -4853,6 +4863,8 @@ static void CreatePartyMonsSprites(bool8 visible)
     {
         for (i = 0; i < count; i++)
         {
+            if (sStorage->partySprites[i] == NULL)
+                continue;
             sStorage->partySprites[i]->y -= DISPLAY_HEIGHT;
             sStorage->partySprites[i]->invisible = TRUE;
         }

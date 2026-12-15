@@ -104,6 +104,20 @@ and `graphics/object_events/pics/people/pw_alola/` (sources kept in `graphics/al
   the overworlds, the Ultra Wormhole) were shared as free to use; their artists are not known yet. Hau's and
   Sophocles' overworlds were adapted for this project from the game's own NPC sprites.
 
+### The Paldea story's characters (later Unova)
+Trainer sprites in `graphics/trainers/front_pics/pw_paldea_*.png` (sources in `graphics/paldea_wip/source/`, used pixel
+for pixel by `tools/pokemon_world/paldea_gfx.py`):
+- **HORO**: Penny's trainer sprite.
+- **Mid117**: Professor Sada's trainer sprite (from Mid117's sheet, marked "give credit if used").
+- Nemona's trainer sprite: given by the owner; its artist is not marked.
+- Arven's trainer sprite: given by the owner (Gen 4 style); its artist is not marked.
+- Back sprites (`graphics/trainers/back_pics/pw_paldea_*.png`): Nemona's, Arven's and Penny's throws, from HD sheets
+  given by the owner (artists not marked), brought to the Scarlet/Violet players' back sprites' size by
+  `paldea_gfx.py`, with the faces touched up by hand.
+- Overworlds (`graphics/object_events/pics/people/pw_paldea/`): Nemona's and Penny's from sheets given by the owner
+  (artists not marked), halved pixel for pixel; Arven's built on Steven's Gen 3 overworld (Game Freak) with his hair
+  and backpack redrawn from a Gen 4 style sprite given by the owner (artist not marked).
+
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
 (Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Mostly
