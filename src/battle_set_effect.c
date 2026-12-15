@@ -945,6 +945,10 @@ static void HandleSetEffectWeather(struct BattleCalcValues *cv, struct SetEffect
             msg = B_MSG_STARTED_HAIL;
         }
         break;
+    case MOVE_EFFECT_SHADOW_SKY:   // Pokémon World
+        weather = BATTLE_WEATHER_SHADOW_SKY;
+        msg = B_MSG_STARTED_SHADOW_SKY;
+        break;
     default:
         break;
     }
@@ -1374,6 +1378,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_SEA_OF_FIRE] = HandleSetEffectSeaOfFire,
     [MOVE_EFFECT_SWAMP] = HandleSetEffectSwamp,
     [MOVE_EFFECT_SUN] = HandleSetEffectWeather,
+    [MOVE_EFFECT_SHADOW_SKY] = HandleSetEffectWeather,   // Pokémon World
     [MOVE_EFFECT_RAIN] = HandleSetEffectWeather,
     [MOVE_EFFECT_SANDSTORM] = HandleSetEffectWeather,
     [MOVE_EFFECT_HAIL] = HandleSetEffectWeather,
@@ -1490,6 +1495,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_RAIN:
     case MOVE_EFFECT_SANDSTORM:
     case MOVE_EFFECT_HAIL:
+    case MOVE_EFFECT_SHADOW_SKY:   // Pokémon World
     case MOVE_EFFECT_MISTY_TERRAIN:
     case MOVE_EFFECT_GRASSY_TERRAIN:
     case MOVE_EFFECT_ELECTRIC_TERRAIN:

@@ -125,7 +125,7 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
     case BATTLE_WEATHER_STRONG_WINDS:
         break;
     case BATTLE_WEATHER_SHADOW_SKY:   // Pokémon World: XD's Shadow Sky hurts all but Shadow Pokémon
-        if (!IsMonShadow(GetBattlerMon(battler))
+        if (!IsMonShadow(GetBattlerMon(battler)) && !IsShadowFormSpecies(gBattleMons[battler].species)
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
          && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))

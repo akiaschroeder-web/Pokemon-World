@@ -1,4 +1,5 @@
 #include "global.h"
+#include "shadow_pokemon.h"
 #include "psycho_armor.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -256,6 +257,12 @@ enum Move GetMaxMove(enum BattlerId battler, enum Move baseMove)
     if (GetMoveCategory(baseMove) == DAMAGE_CATEGORY_STATUS)
         return MOVE_MAX_GUARD;
 
+    // Pokémon World: Shadow moves' own Max Move, and Shadow Psystrike's stronger one
+    if (baseMove == MOVE_SHADOW_PSYSTRIKE)
+        return MOVE_BIRTH_OF_SHADOW;
+    if (IsShadowMove(baseMove))
+        return MOVE_MAX_SHADOW;
+
     return GetTypeBasedMaxMove(battler, moveType);
 }
 
@@ -277,6 +284,8 @@ u32 GetMaxMovePower(enum Move baseMove, enum Move move)
 {
     // G-Max Drum Solo, G-Max Hydrosnipe, and G-Max Fireball always have 160 base power.
     if (MoveHasAdditionalEffect(move, MOVE_EFFECT_FIXED_POWER))
+        return 160;
+    if (move == MOVE_BIRTH_OF_SHADOW)   // Pokémon World: always as strong as the strongest G-Max Moves
         return 160;
 
     // Exceptions to all other rules below:

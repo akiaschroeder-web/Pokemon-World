@@ -6884,6 +6884,7 @@ bool32 TryBoxMonFormChange(struct BoxPokemon *boxMon, enum FormChanges method)
      || GetBoxMonData(boxMon, MON_DATA_SPECIES_OR_EGG, 0) == SPECIES_EGG)
         return FALSE;
 
+        SyncShadowFormMoves(&mon->box);   // Pokémon World: Shadow Mewtwo's Shadow Psystrike
     enum Species currentSpecies = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
     enum Species targetSpecies = GetFormChangeTargetSpeciesBoxMon(boxMon, method);
 
@@ -6909,6 +6910,7 @@ enum Species SanitizeSpeciesId(enum Species species)
 
     assertf(species == SPECIES_NONE || IsSpeciesEnabled(species), "disabled species: %d", species)
     {
+        SyncShadowFormMoves(boxMon);   // Pokémon World: Shadow Mewtwo's Shadow Psystrike
         return SPECIES_NONE;
     }
 

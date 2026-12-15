@@ -103,6 +103,7 @@ static void UpdateWearers(void)
         if (newSpecies != species && GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_PSYCHO_ARMOR)
         {
             SetMonData(mon, MON_DATA_SPECIES, &newSpecies);
+            SyncShadowFormMoves(&mon->box);   // (Shadow Psystrike)
             CalculateMonStats(mon);
         }
     }
@@ -114,7 +115,10 @@ static void UpdateWearers(void)
             species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
             newSpecies = GetPsychoArmorWearerSpecies(species);
             if (newSpecies != species && GetBoxMonData(boxMon, MON_DATA_HELD_ITEM) == ITEM_PSYCHO_ARMOR)
+            {
                 SetBoxMonData(boxMon, MON_DATA_SPECIES, &newSpecies);
+                SyncShadowFormMoves(boxMon);
+            }
         }
     }
 }

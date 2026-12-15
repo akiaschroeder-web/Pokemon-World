@@ -1002,8 +1002,10 @@ void HandleInputChooseMove(enum BattlerId battler)
     }
     else if (JOY_NEW(START_BUTTON))
     {
-        if (TryCycleDynamaxTera(battler))
+        if (TryCycleGimmicks(battler))   // Pokémon World: every gimmick it can use, in turn
         {
+            // The Z-Move shows the Z move's name; any other shows the normal (or Max) names
+            gBattleStruct->zmove.viewing = !IsGimmickSelected(battler, GIMMICK_Z_MOVE);
             ReloadMoveNames(battler);
             PlaySE(SE_SELECT);
         }
@@ -2270,7 +2272,7 @@ void PlayerHandleChooseMove(enum BattlerId battler)
             gBattleStruct->gimmick.triggerSpriteId = 0xFF;
         else if (!IsGimmickTriggerSpriteMatchingBattler(battler))
             DestroyGimmickTriggerSprite();
-        if (ResetDynamaxTeraChoice(battler)) // Pokémon World: back to Dynamax first; redraw the trigger
+        if (ResetGimmickChoice(battler)) // Pokémon World: back to the first usable gimmick; redraw the trigger
             DestroyGimmickTriggerSprite();
         if (!(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE && !gBattleStruct->zmove.viable))
             CreateGimmickTriggerSprite(battler);

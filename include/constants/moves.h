@@ -926,8 +926,9 @@ enum __attribute__((packed)) Move
     MOVE_SHADOW_SKY,
     MOVE_SHADOW_HALF,
     MOVE_SHADOW_DOWN,
+    MOVE_SHADOW_PSYSTRIKE,   // Pokémon World: Psystrike as Shadow Mewtwo knows it
     FIRST_SHADOW_MOVE = MOVE_SHADOW_BLITZ,
-    LAST_SHADOW_MOVE = MOVE_SHADOW_DOWN,
+    LAST_SHADOW_MOVE = MOVE_SHADOW_PSYSTRIKE,
 
     MOVES_COUNT,
 
@@ -1029,7 +1030,9 @@ enum __attribute__((packed)) Move
     MOVE_G_MAX_DEPLETION,
     MOVE_G_MAX_ONE_BLOW,
     MOVE_G_MAX_RAPID_FLOW,
-    LAST_MAX_MOVE = MOVE_G_MAX_RAPID_FLOW,
+    MOVE_MAX_SHADOW,         // Pokémon World: Shadow moves' Max Move
+    MOVE_BIRTH_OF_SHADOW,    // Pokémon World: Shadow Psystrike's
+    LAST_MAX_MOVE = MOVE_BIRTH_OF_SHADOW,
     MOVES_COUNT_DYNAMAX,
     MOVES_COUNT_ALL = MOVES_COUNT_DYNAMAX,
 };

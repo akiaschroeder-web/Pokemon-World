@@ -1,5 +1,6 @@
 // Pokémon World: Shadow Pokémon, with Pokémon XD's rules. See include/shadow_pokemon.h.
 #include "global.h"
+#include "constants/abilities.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_util.h"
@@ -578,7 +579,50 @@ u32 GetShadowLookSpecies(u32 species, u32 personality)
 
 bool32 IsShadowAttack(u32 move)
 {
-    return IsShadowMove(move) || move == MOVE_HEARTLESS_CATACLYSM;
+    return IsShadowMove(move) || move == MOVE_HEARTLESS_CATACLYSM
+        || move == MOVE_MAX_SHADOW || move == MOVE_BIRTH_OF_SHADOW;
+}
+
+// Shadow Mewtwo's forms (the Shadow Heart's): treated as Shadow Pokémon in battle (wisps, Shadow damage, Shadow
+// Sky) though their hearts aren't closed (no gauge, no purifying)
+bool32 IsShadowFormSpecies(u32 species)
+{
+    switch (species)
+    {
+    case SPECIES_MEWTWO_SHADOW:
+    case SPECIES_MEWTWO_SHADOW_MEGA_X:
+    case SPECIES_MEWTWO_SHADOW_MEGA_Y:
+    case SPECIES_MEWTWO_ARMORED_SHADOW:
+    case SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X:
+    case SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_Y:
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// Shadow Armored Mewtwo: its Psycho Armor ability works as Shadow Aura too
+bool32 IsShadowArmoredSpecies(u32 species)
+{
+    return species == SPECIES_MEWTWO_ARMORED_SHADOW || species == SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X
+        || species == SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_Y;
+}
+
+bool32 HasShadowAura(u32 ability, u32 species)
+{
+    return ability == ABILITY_SHADOW_AURA || (ability == ABILITY_PSYCHO_ARMOR && IsShadowArmoredSpecies(species));
+}
+
+// After a Mewtwo changes form: in a Shadow form it knows Shadow Psystrike in place of Psystrike, and back
+void SyncShadowFormMoves(struct BoxPokemon *boxMon)
+{
+    bool32 shadow = IsShadowFormSpecies(GetBoxMonData(boxMon, MON_DATA_SPECIES));
+    u32 i, from = shadow ? MOVE_PSYSTRIKE : MOVE_SHADOW_PSYSTRIKE, to = shadow ? MOVE_SHADOW_PSYSTRIKE : MOVE_PSYSTRIKE;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetBoxMonData(boxMon, MON_DATA_MOVE1 + i) == from)
+            SetBoxMonData(boxMon, MON_DATA_MOVE1 + i, &to);
+    }
 }
 
 u32 GetShadowiumZMove(u32 move)

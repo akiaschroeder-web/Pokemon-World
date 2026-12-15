@@ -24313,4 +24313,72 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .ignoresProtect = TRUE,
         .battleAnimScript = gBattleAnimMove_GMaxRapidFlow,
     },
+
+    // Pokémon World: Psystrike as Shadow Mewtwo knows it (a Shadow move), and the Shadow Max Moves
+    [MOVE_SHADOW_PSYSTRIKE] =
+    {
+        .name = COMPOUND_STRING("Shadow Psystrike"),
+        .description = COMPOUND_STRING(
+            "A Shadow psychic wave that\n"
+            "deals physical damage."),
+        .effect = EFFECT_PSYSHOCK,
+        .power = 100,
+        .type = TYPE_MYSTERY,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .ignoresKingsRock = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .instructBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Psystrike,
+    },
+
+    [MOVE_MAX_SHADOW] =
+    {
+        .name = COMPOUND_STRING("Max Shadow"),
+        .description = COMPOUND_STRING(
+            "Shadow Dynamax attack.\n"
+            "Darkens the sky."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 1,
+        .type = TYPE_MYSTERY,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_MaxPhantasm,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_SHADOW_SKY,
+        }),
+    },
+
+    [MOVE_BIRTH_OF_SHADOW] =
+    {
+        .name = COMPOUND_STRING("Birth of Shadow"),
+        .description = COMPOUND_STRING(
+            "Shadow Psystrike's Max Move.\n"
+            "Darkens the sky."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 1,
+        .type = TYPE_MYSTERY,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .battleAnimScript = gBattleAnimMove_MaxMindstorm,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_SHADOW_SKY,
+        }),
+    },
 };

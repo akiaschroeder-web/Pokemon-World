@@ -1318,7 +1318,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         else if (gBattleMons[cv->battlerAtk].hp == gBattleMons[cv->battlerAtk].maxHP)
             battleScript = BattleScript_AlreadyAtFullHp;
         else if (cv->abilities[cv->battlerAtk] == ABILITY_INSOMNIA
-              || cv->abilities[cv->battlerAtk] == ABILITY_SHADOW_AURA   // Pokémon World
+              || HasShadowAura(cv->abilities[cv->battlerAtk], gBattleMons[cv->battlerAtk].species)   // Pokémon World
               || cv->abilities[cv->battlerAtk] == ABILITY_VITAL_SPIRIT
               || cv->abilities[cv->battlerAtk] == ABILITY_PURIFYING_SALT)
             battleScript = BattleScript_InsomniaProtects;

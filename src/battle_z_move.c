@@ -9,6 +9,7 @@
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_z_move.h"
+#include "battle_gimmick.h"
 #include "battle_scripts.h"
 #include "battle_stat_change.h"
 #include "graphics.h"
@@ -204,7 +205,8 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
         holdEffect = GetItemHoldEffect(item);
     }
 
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE)
+    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE
+     && !CanActivateGimmick(battler, GIMMICK_Z_MOVE))   // Pokémon World: (Armored Mewtwo cycles its gimmicks)
         return FALSE;
 
     for (moveSlotIndex = 0; moveSlotIndex < MAX_MON_MOVES; moveSlotIndex++)
@@ -249,6 +251,20 @@ void AssignUsableZMoves(enum BattlerId battler, enum Move *moves)
 bool32 TryChangeZTrigger(enum BattlerId battler, u32 moveIndex)
 {
     bool32 viableZMove = (gBattleStruct->zmove.possibleZMoves[battler] & (1u << moveIndex)) != 0;
+
+    // Pokémon World: with another gimmick usable too, the trigger stays and shows the first one usable with
+    // this move (the Z-Move only on a move that has one)
+    if (HasNonZGimmick(battler))
+    {
+        gBattleStruct->zmove.viable = viableZMove;
+        if (!gBattleStruct->gimmick.playerSelect && ResetGimmickChoice(battler))
+        {
+            SwapGimmickTriggerGfx(battler);
+            if (gBattleStruct->gimmick.triggerSpriteId != 0xFF)
+                ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, FALSE);
+        }
+        return viableZMove;
+    }
 
     if (gBattleStruct->zmove.viable && !viableZMove)
         HideGimmickTriggerSprite();   // Was a viable z move, now is not -> slide out

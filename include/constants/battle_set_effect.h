@@ -67,6 +67,7 @@ enum __attribute__((packed)) MoveEffect
     MOVE_EFFECT_RAIN,
     MOVE_EFFECT_SANDSTORM,
     MOVE_EFFECT_HAIL,
+    MOVE_EFFECT_SHADOW_SKY,   // Pokémon World: the Shadow Max Moves
     MOVE_EFFECT_MISTY_TERRAIN,
     MOVE_EFFECT_GRASSY_TERRAIN,
     MOVE_EFFECT_ELECTRIC_TERRAIN,

@@ -4,6 +4,7 @@
 // are solid. Drawn in code, so there are no Shadow sprites to make. UpdateShadowAura runs every frame in
 // battle (BattleMainCB2).
 #include "global.h"
+#include "battle_dynamax.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "event_object_movement.h"
@@ -419,7 +420,7 @@ static void UpdateAura(struct Sprite *monSprite, struct Pokemon *mon, u32 owner,
 {
     u32 inUse;
 
-    if (CountWisps(owner, &inUse) < style->maxWisps && inUse < MAX_SPRITES - AURA_SPARE_SPRITES)
+    if (CountWisps(owner, &inUse) < style->maxWisps && inUse + GetDynamaxCloudSpritesNeeded() < MAX_SPRITES - AURA_SPARE_SPRITES)   // (room for Dynamax clouds)
         SpawnWisp(monSprite, owner, style, GetAuraMode(mon));
     UpdateReadyPalette();
 }
@@ -433,7 +434,7 @@ static bool32 ShouldShowAura(u32 battler)
     return gBattleSpritesDataPtr != NULL
         && spriteId < MAX_SPRITES
         && IsBattlerAlive(battler)
-        && IsMonShadow(GetBattlerMon(battler))
+        && (IsMonShadow(GetBattlerMon(battler)) || IsShadowFormSpecies(gBattleMons[battler].species))   // (Shadow Mewtwo's forms too)
         && gSprites[spriteId].inUse
         && !gSprites[spriteId].invisible
         && !gBattleSpritesDataPtr->battlerData[battler].invisible
@@ -459,7 +460,8 @@ void UpdateShadowAura(void)
 // --- the summary screen (its Pokémon's picture), every frame there
 void UpdateSummaryShadowAura(u32 spriteId, struct Pokemon *mon)
 {
-    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && !gSprites[spriteId].invisible && IsMonShadow(mon))
+    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && !gSprites[spriteId].invisible
+     && (IsMonShadow(mon) || IsShadowFormSpecies(GetMonData(mon, MON_DATA_SPECIES))))
         UpdateAura(&gSprites[spriteId], mon, OWNER_SUMMARY, &sSummaryAura);
     else
         DestroyWisps(OWNER_SUMMARY);   // another Pokémon now, or none
@@ -472,7 +474,8 @@ void UpdateFollowerShadowAura(void)
     struct Pokemon *mon = GetFirstLiveMon();
 
     if (follower != NULL && mon != NULL && !follower->invisible && follower->spriteId < MAX_SPRITES
-     && gSprites[follower->spriteId].inUse && !gSprites[follower->spriteId].invisible && IsMonShadow(mon))
+     && gSprites[follower->spriteId].inUse && !gSprites[follower->spriteId].invisible
+     && (IsMonShadow(mon) || IsShadowFormSpecies(GetMonData(mon, MON_DATA_SPECIES))))
         UpdateAura(&gSprites[follower->spriteId], mon, OWNER_FOLLOWER, &sFollowerAura);
     else
         DestroyWisps(OWNER_FOLLOWER);

@@ -3410,6 +3410,23 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
+        case ABILITY_PSYCHO_ARMOR:   // Pokémon World: Armored Mewtwo's (with Shadow Aura too, Shadow Armored)
+            if (shouldAbilityTrigger)
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = IsShadowArmoredSpecies(gBattleMons[battler].species)
+                                                          ? B_MSG_SWITCHIN_PSYCHOARMOR_SHADOW : B_MSG_SWITCHIN_PSYCHOARMOR;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
+        case ABILITY_SHADOW_AURA:    // Pokémon World: Shadow Mewtwo's
+            if (shouldAbilityTrigger)
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SHADOWAURA;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
         case ABILITY_PRESSURE:
             if (shouldAbilityTrigger)
             {
@@ -5513,7 +5530,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
             battleScript = BattleScript_ImmunityProtected;
         }
         else if (abilityDef == ABILITY_VITAL_SPIRIT || abilityDef == ABILITY_INSOMNIA
-              || abilityDef == ABILITY_SHADOW_AURA)   // Pokémon World: Shadow Mewtwo's
+              || HasShadowAura(abilityDef, gBattleMons[battlerDef].species))   // Pokémon World: Shadow Mewtwo's
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_PrintAbilityMadeIneffective;
@@ -5638,7 +5655,7 @@ bool32 CanBeConfused(enum BattlerId battlerAtk, enum BattlerId effectBattler)
      || IsSafeguardProtected(battlerAtk, effectBattler, GetBattlerAbility(battlerAtk))
      || IsMistyTerrainAffected(effectBattler, effectAbility, GetBattlerHoldEffect(effectBattler), gFieldTimers.terrain)
      || IsAbilityAndRecord(effectBattler, effectAbility, ABILITY_OWN_TEMPO)
-     || IsAbilityAndRecord(effectBattler, effectAbility, ABILITY_SHADOW_AURA))   // Pokémon World: Shadow Mewtwo's
+     || HasShadowAura(effectAbility, gBattleMons[effectBattler].species))   // Pokémon World: Shadow Mewtwo's
         return FALSE;
 
     return TRUE;
@@ -6709,7 +6726,11 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
     case ABILITY_SHADOW_AURA:   // Pokémon World: Shadow Mewtwo's Shadow moves are 1.3x as strong
-        if (IsShadowMove(move))
+        if (IsShadowAttack(move))
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        break;
+    case ABILITY_PSYCHO_ARMOR:  // Pokémon World: so are Shadow Armored Mewtwo's
+        if (IsShadowArmoredSpecies(gBattleMons[battlerAtk].species) && IsShadowAttack(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
         break;
     case ABILITY_FLARE_BOOST:
@@ -8537,7 +8558,7 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
     // Pokémon World: XD's Shadow moves are super effective on everything but Shadow Pokémon, and not
     // very effective on those (include/shadow_pokemon.h)
     if (IsShadowAttack(ctx->move) && !IsBattleMoveStatus(ctx->move))
-        modifier = IsMonShadow(GetBattlerMon(ctx->battlerDef)) ? UQ_4_12(0.5) : UQ_4_12(2.0);
+        modifier = (IsMonShadow(GetBattlerMon(ctx->battlerDef)) || IsShadowFormSpecies(gBattleMons[ctx->battlerDef].species)) ? UQ_4_12(0.5) : UQ_4_12(2.0);
     else if (!MoveIgnoresType(ctx))
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
@@ -9149,9 +9170,13 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;
+    case ABILITY_PSYCHO_ARMOR:   // Pokémon World: Shadow Armored Mewtwo's works as Shadow Aura too
+        if (!IsShadowArmoredSpecies(gBattleMons[battler].species))
+            break;
+        // fallthrough
     case ABILITY_OWN_TEMPO:
     case ABILITY_SHADOW_AURA:   // Pokémon World: (it can't be asleep either: below)
-        if (GetBattlerAbilityIgnoreMoldBreaker(battler) == ABILITY_SHADOW_AURA && gBattleMons[battler].status1 & STATUS1_SLEEP)
+        if (GetBattlerAbilityIgnoreMoldBreaker(battler) != ABILITY_OWN_TEMPO && gBattleMons[battler].status1 & STATUS1_SLEEP)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_SLEEP;
             TryDeactivateSleepClause(battler, gBattlerPartyIndexes[battler]);

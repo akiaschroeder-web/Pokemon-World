@@ -60,6 +60,10 @@ void ShadowSaveData_Loaded(bool32 ok);   // after the save's Shadow sector was r
 bool32 IsShadowMove(u32 move);
 bool32 IsShadowAttack(u32 move);   // a Shadow move or Heartless Cataclysm (Shadow damage: x2, x0.5 on Shadow Pokémon)
 bool32 IsMonShadow(struct Pokemon *mon);
+bool32 IsShadowFormSpecies(u32 species);       // Shadow Mewtwo's forms: Shadow in battle (src/shadow_pokemon.c)
+bool32 IsShadowArmoredSpecies(u32 species);    // Shadow Armored Mewtwo: Psycho Armor works as Shadow Aura too
+bool32 HasShadowAura(u32 ability, u32 species);
+void SyncShadowFormMoves(struct BoxPokemon *boxMon);   // Psystrike <-> Shadow Psystrike after a form change
 bool32 IsBoxMonShadow(struct BoxPokemon *boxMon);
 struct ShadowState *GetBoxMonShadowState(struct BoxPokemon *boxMon);   // NULL: not one of the player's
 u32 GetDefaultShadowHeartMax(u32 species, u32 level);

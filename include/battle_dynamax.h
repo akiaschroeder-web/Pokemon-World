@@ -24,5 +24,7 @@ void BS_JumpIfDynamaxed(void);
 
 // Pokémon World: a Dynamaxed Pokémon's clouds circling its head (src/dynamax_clouds.c), every frame in battle
 void UpdateDynamaxClouds(void);
+u32 GetDynamaxCloudSpritesNeeded(void);   // (src/dynamax_clouds.c)
+void NoteDynamaxGrowth(u32 battler);
 
 #endif

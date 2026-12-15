@@ -115,31 +115,50 @@ void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;
 }
 
-// Pokémon World: a battler that can both Dynamax and Terastallize cycles Dynamax -> Tera -> off with
-// Start. usableGimmick[battler] holds the one shown on the trigger; playerSelect says whether it's on.
+// Pokémon World: a battler that can use more than one gimmick (Armored Mewtwo: Mega, Z-Move, Dynamax and
+// Tera; or any Pokémon that can Dynamax and Terastallize) cycles off -> each in turn -> off with Start.
+// usableGimmick[battler] holds the one shown on the trigger; playerSelect says whether it's on. The Z-Move
+// is in the cycle only while the cursor's move has one.
 
-static bool32 CanDynamaxAndTera(enum BattlerId battler)
+static u32 GetUsableGimmickList(enum BattlerId battler, enum Gimmick *list)
 {
-    return CanActivateGimmick(battler, GIMMICK_DYNAMAX) && CanActivateGimmick(battler, GIMMICK_TERA);
+    u32 n = 0;
+    for (enum Gimmick gimmick = GIMMICK_NONE + 1; gimmick < GIMMICKS_COUNT; gimmick++)
+    {
+        if (gimmick == GIMMICK_Z_MOVE && !gBattleStruct->zmove.viable)
+            continue;
+        if (CanActivateGimmick(battler, gimmick))
+            list[n++] = gimmick;
+    }
+    return n;
 }
 
-// Called when the move menu opens (playerSelect is off): show Dynamax first when both can be used, or
-// whichever one is still possible (in doubles the partner may have just taken the other one).
-// Returns TRUE if it changed, so a trigger already on screen shows the wrong icon.
-bool32 ResetDynamaxTeraChoice(enum BattlerId battler)
+// Whether a gimmick other than the Z-Move can be used (so the trigger stays when the cursor leaves a Z move)
+bool32 HasNonZGimmick(enum BattlerId battler)
 {
+    for (enum Gimmick gimmick = GIMMICK_NONE + 1; gimmick < GIMMICKS_COUNT; gimmick++)
+    {
+        if (gimmick != GIMMICK_Z_MOVE && CanActivateGimmick(battler, gimmick))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Called when the move menu opens or (gimmick off) the cursor moves: show the first gimmick usable with
+// this move (in doubles the partner may have just taken one). Returns TRUE if it changed, so a trigger
+// already on screen shows the wrong icon.
+bool32 ResetGimmickChoice(enum BattlerId battler)
+{
+    enum Gimmick list[GIMMICKS_COUNT];
     enum Gimmick current = gBattleStruct->gimmick.usableGimmick[battler];
 
-    if (current != GIMMICK_DYNAMAX && current != GIMMICK_TERA)
+    if (GetUsableGimmickList(battler, list) == 0)
         return FALSE;
-    if (CanActivateGimmick(battler, GIMMICK_DYNAMAX))
-        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_DYNAMAX;
-    else if (CanActivateGimmick(battler, GIMMICK_TERA))
-        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_TERA;
-    return gBattleStruct->gimmick.usableGimmick[battler] != current;
+    gBattleStruct->gimmick.usableGimmick[battler] = list[0];
+    return list[0] != current;
 }
 
-static void SwapGimmickTriggerGfx(enum BattlerId battler)
+void SwapGimmickTriggerGfx(enum BattlerId battler)
 {
     s16 x = 0;
     u8 priority = 1;
@@ -160,34 +179,38 @@ static void SwapGimmickTriggerGfx(enum BattlerId battler)
     }
 }
 
-// Handles Start in the move menu when both are usable. Returns FALSE to leave it to the normal toggle.
-bool32 TryCycleDynamaxTera(enum BattlerId battler)
+// Handles Start in the move menu when two or more are usable. Returns FALSE to leave it to the normal toggle.
+bool32 TryCycleGimmicks(enum BattlerId battler)
 {
-    enum Gimmick current = gBattleStruct->gimmick.usableGimmick[battler];
+    enum Gimmick list[GIMMICKS_COUNT];
+    enum Gimmick current = gBattleStruct->gimmick.usableGimmick[battler], next;
+    u32 n = GetUsableGimmickList(battler, list), i;
 
-    if ((current != GIMMICK_DYNAMAX && current != GIMMICK_TERA) || !CanDynamaxAndTera(battler))
+    if (n < 2)
         return FALSE;
 
     if (!gBattleStruct->gimmick.playerSelect)
     {
-        gBattleStruct->gimmick.playerSelect = TRUE;          // off -> Dynamax
-        if (current != GIMMICK_DYNAMAX)
-        {
-            gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_DYNAMAX;
-            SwapGimmickTriggerGfx(battler);
-        }
-    }
-    else if (current == GIMMICK_DYNAMAX)
-    {
-        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_TERA;  // Dynamax -> Tera
-        SwapGimmickTriggerGfx(battler);
+        gBattleStruct->gimmick.playerSelect = TRUE;          // off -> the first
+        next = list[0];
     }
     else
     {
-        gBattleStruct->gimmick.playerSelect = FALSE;         // Tera -> off
-        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_DYNAMAX;
-        SwapGimmickTriggerGfx(battler);
+        for (i = 0; i < n && list[i] != current; i++)
+            ;
+        if (i + 1 < n)
+        {
+            next = list[i + 1];                              // -> the next one
+        }
+        else
+        {
+            gBattleStruct->gimmick.playerSelect = FALSE;     // the last -> off
+            next = list[0];
+        }
     }
+    gBattleStruct->gimmick.usableGimmick[battler] = next;
+    if (next != current || gBattleStruct->gimmick.triggerSpriteId == 0xFF)
+        SwapGimmickTriggerGfx(battler);
 
     if (gBattleStruct->gimmick.triggerSpriteId != 0xFF)
         ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, gBattleStruct->gimmick.playerSelect);

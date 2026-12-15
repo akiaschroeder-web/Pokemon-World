@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_dynamax.h"
 #include "battle_anim.h"
 #include "item_menu_icons.h"
 #include "sprite.h"
@@ -8756,6 +8757,8 @@ void AnimTask_DynamaxGrowth(u8 taskId) // from CFRU
     struct Task* task = &gTasks[taskId];
     u8 spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
 
+    if (gBattleAnimArgs[1] == 0)   // Pokémon World: its Dynamax growth (Max Moves pass 1): its clouds come after
+        NoteDynamaxGrowth(gBattleAnimAttacker);
     if (gBattleAnimArgs[0] == 0)
         PrepareAffineAnimInTaskData(task, spriteId, sDynamaxGrowthAffineAnimCmds);
     else
