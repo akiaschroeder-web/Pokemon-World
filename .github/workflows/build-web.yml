@@ -101,6 +101,7 @@ jobs:
 
       - name: Save screenshots (and the built site) to the web-screenshots branch
         if: always()
+        continue-on-error: true   # a copy for checking: it mustn't stop the site being published
         run: |
           sha=$(git rev-parse --short HEAD)
           rm -rf /tmp/shots && mkdir -p /tmp/shots && cd /tmp/shots
@@ -108,6 +109,8 @@ jobs:
           cp -r "$GITHUB_WORKSPACE/screenshots" . 2>/dev/null || mkdir screenshots
           grep -E "error|warning: incompatible|undefined symbol" "$GITHUB_WORKSPACE/build.log" | head -300 > build-errors.txt || true
           if [ -d "$GITHUB_WORKSPACE/build/web/site" ]; then cp -r "$GITHUB_WORKSPACE/build/web/site" site; fi
+          # GitHub refuses files over 100 MB in a branch (the game's index.wasm has grown past it); Pages has the site
+          find site -type f -size +95M -print -delete 2>/dev/null || true
           git add -A
           git -c user.name="web build" -c user.email="actions@users.noreply.github.com" commit -qm "Screenshots of ${sha}"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" web-screenshots
