@@ -3493,9 +3493,15 @@ static bool32 HasGaugeSprite(u32 battler)   // an opponent's singles healthbox
     return !IsOnPlayerSide(battler) && GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES && !B_HP_PERCENTAGE_DISPLAY;
 }
 
+// Shadow Pokémon, and Mewtwo's Shadow forms (the Shadow Heart's: always Shadow, its gauge always full)
+static bool32 HasShadowHealthbox(struct Pokemon *mon)
+{
+    return IsMonShadow(mon) || IsShadowFormSpecies(GetMonData(mon, MON_DATA_SPECIES));
+}
+
 bool32 IsShadowHealthboxGaugeShown(u32 battler)
 {
-    return battler < MAX_BATTLERS_COUNT && IsMonShadow(GetBattlerMon(battler)) && HasExpStrip(battler);
+    return battler < MAX_BATTLERS_COUNT && HasShadowHealthbox(GetBattlerMon(battler)) && HasExpStrip(battler);
 }
 
 void ResetShadowHealthbox(u32 battler, bool32 newHealthbox)
@@ -3562,6 +3568,8 @@ static u32 GetGaugeFilled(u32 battler, u32 width)
 {
     u32 heartMax, heart = GetMonShadowHeart(GetBattlerMon(battler), &heartMax);
 
+    if (!IsMonShadow(GetBattlerMon(battler)))   // a Shadow form's (see HasShadowHealthbox)
+        return width;
     if (heart == 0)
         return 0;
     return max(1, heart * width / heartMax);
@@ -3751,7 +3759,7 @@ void UpdateShadowHealthboxes(void)
         if (!IsHealthboxReady(battler))
             continue;
         mon = GetBattlerMon(battler);
-        if (!IsMonShadow(mon) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        if (!HasShadowHealthbox(mon) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
             look = SHADOW_HB_NONE;
         else if (IsMonInReverseMode(mon))
             look = SHADOW_HB_REVERSE;

@@ -328,7 +328,7 @@ static enum CancelerResult CancelerFlinch(struct BattleCalcValues *cv)
 
 static enum CancelerResult CancelerDisabled(struct BattleCalcValues *cv)
 {
-    if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE
+    if (!IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE)
      && gBattleMons[cv->battlerAtk].volatiles.disabledMove == cv->move
      && gBattleMons[cv->battlerAtk].volatiles.disabledMove != MOVE_NONE)
     {
@@ -344,7 +344,7 @@ static enum CancelerResult CancelerVolatileBlocked(struct BattleCalcValues *cv)
 {
     enum CancelerResult result = CANCELER_RESULT_SUCCESS;
 
-    if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE
+    if (!IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE)
      && IsHealBlockPreventingMove(cv->battlerAtk, cv->move))
     {
         gBattleScripting.battler = cv->battlerAtk;
@@ -352,14 +352,14 @@ static enum CancelerResult CancelerVolatileBlocked(struct BattleCalcValues *cv)
         gBattlescriptCurrInstr = BattleScript_MoveUsedHealBlockPrevents;
         result = CANCELER_RESULT_FAILURE;
     }
-    else if (IsGravityPreventingMove(GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE ? gBattleStruct->baseMove : cv->move))
+    else if (IsGravityPreventingMove(IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE) ? gBattleStruct->baseMove : cv->move))
     {
         gBattleScripting.battler = cv->battlerAtk;
         CancelMultiTurnMoves(cv->battlerAtk);
         gBattlescriptCurrInstr = BattleScript_MoveUsedGravityPrevents;
         result = CANCELER_RESULT_FAILURE;
     }
-    else if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE && gBattleMons[cv->battlerAtk].volatiles.throatChopTimer > 0 && IsSoundMove(cv->move))
+    else if (!IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE) && gBattleMons[cv->battlerAtk].volatiles.throatChopTimer > 0 && IsSoundMove(cv->move))
     {
         CancelMultiTurnMoves(cv->battlerAtk);
         gBattlescriptCurrInstr = BattleScript_MoveUsedIsThroatChopPrevented;
@@ -374,7 +374,7 @@ static enum CancelerResult CancelerVolatileBlocked(struct BattleCalcValues *cv)
 
 static enum CancelerResult CancelerTaunted(struct BattleCalcValues *cv)
 {
-    if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE
+    if (!IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE)
      && gBattleMons[cv->battlerAtk].volatiles.tauntTimer
      && IsBattleMoveStatus(cv->move)
      && (GetConfig(B_TAUNT_ME_FIRST) < GEN_5 || cv->moveEffect != EFFECT_ME_FIRST))
@@ -388,7 +388,7 @@ static enum CancelerResult CancelerTaunted(struct BattleCalcValues *cv)
 
 static enum CancelerResult CancelerImprisoned(struct BattleCalcValues *cv)
 {
-    if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE && GetImprisonedMovesCount(cv->battlerAtk, cv->move))
+    if (!IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE) && GetImprisonedMovesCount(cv->battlerAtk, cv->move))
     {
         CancelMultiTurnMoves(cv->battlerAtk);
         gBattlescriptCurrInstr = BattleScript_MoveUsedIsImprisoned;
@@ -494,7 +494,7 @@ static enum CancelerResult CancelerInfatuation(struct BattleCalcValues *cv)
 
 static enum CancelerResult CancelerZMoves(struct BattleCalcValues *cv)
 {
-    if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE)
+    if (IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE))
     {
         // attacker has a queued z move
         RecordItemEffectBattle(cv->battlerAtk, HOLD_EFFECT_Z_CRYSTAL);
@@ -580,7 +580,7 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
 
     if (calledMove != MOVE_NONE)
     {
-        if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(calledMove))
+        if (IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE) && !IsBattleMoveStatus(calledMove))
             calledMove = GetTypeBasedZMove(calledMove);
         if (cv->moveEffect == EFFECT_COPYCAT && IsMaxMove(calledMove))
             calledMove = gBattleStruct->dynamax.lastUsedBaseMove;
@@ -1453,7 +1453,7 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
         }
         case EFFECT_LOW_KICK:
         case EFFECT_HEAT_CRASH:
-            if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+            if (IsGimmickActive(battlerDef, GIMMICK_DYNAMAX))
             {
                 battleScript = BattleScript_MoveBlockedByDynamax;
             }
@@ -1549,7 +1549,7 @@ static enum CancelerResult CancelerPowderStatus(struct BattleCalcValues *cv)
             SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 4);
 
         // This might be incorrect
-        if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE
+        if (!IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE)
          || HasTrainerUsedGimmick(cv->battlerAtk, GIMMICK_Z_MOVE))
             gBattlescriptCurrInstr = BattleScript_MoveUsedPowder;
         return CANCELER_RESULT_FAILURE;
@@ -2328,7 +2328,7 @@ static bool32 IsMoveParentalBondAffected(struct BattleCalcValues *cv)
      || IsBattleMoveStatus(cv->move)
      || gBattleMoveEffects[cv->moveEffect].twoTurnEffect
      || cv->moveEffect == EFFECT_OHKO
-     || GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE
+     || IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE)
      || cv->move == MOVE_STRUGGLE)
         return FALSE;
     return TRUE;
@@ -3764,7 +3764,7 @@ static enum MoveEndResult MoveEndFaintBlock(struct BattleCalcValues *cv)
             if (gBattleMons[cv->battlerDef].volatiles.destinyBond
              && IsBattlerTurnDamaged(cv->battlerDef, EXCLUDING_SUBSTITUTES)
              && IsBattlerAlive(cv->battlerAtk)
-             && GetActiveGimmick(cv->battlerAtk) != GIMMICK_DYNAMAX
+             && !IsGimmickActive(cv->battlerAtk, GIMMICK_DYNAMAX)
              && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef))
             {
                 gBattleStruct->passiveHpUpdate[cv->battlerAtk] = gBattleMons[cv->battlerAtk].hp;
@@ -4419,7 +4419,7 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                 {
                     BattleScriptCall(BattleScript_PrintMonIsRootedRet);
                 }
-                else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                else if (IsGimmickActive(battlerDef, GIMMICK_DYNAMAX))
                 {
                     BattleScriptCall(BattleScript_HitSwitchTargetDynamaxed);
                 }
@@ -4672,7 +4672,7 @@ static bool32 TryRedCard(enum BattlerId battlerAtk, enum BattlerId redCardBattle
     gEffectBattler = battlerAtk;
     if (gBattleStruct->battlerState[battlerAtk].commanderSpecies != SPECIES_NONE
      || GetBattlerAbility(battlerAtk) == ABILITY_GUARD_DOG
-     || GetActiveGimmick(battlerAtk) == GIMMICK_DYNAMAX)
+     || IsGimmickActive(battlerAtk, GIMMICK_DYNAMAX))
         BattleScriptCall(BattleScript_RedCardActivationNoSwitch);
     else
         BattleScriptCall(BattleScript_RedCardActivates);
@@ -5296,14 +5296,14 @@ static enum MoveEndResult MoveEndClearBits(struct BattleCalcValues *cv)
     if (gBattleStruct->pledgeState == PLEDGE_COMBO_ATTACK)
         gBattleStruct->pledgeState = PLEDGE_COMBO_NONE;
 
-    if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE)
-        SetActiveGimmick(cv->battlerAtk, GIMMICK_NONE);
+    if (IsGimmickActive(cv->battlerAtk, GIMMICK_Z_MOVE))
+        ClearActiveGimmick(cv->battlerAtk, GIMMICK_Z_MOVE);
 
     if (gBattleMons[cv->battlerAtk].volatiles.destinyBond > 0)
         gBattleMons[cv->battlerAtk].volatiles.destinyBond--;
 
     // check if Stellar type boost should be used up
-    if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_TERA
+    if (IsGimmickActive(cv->battlerAtk, GIMMICK_TERA)
      && GetBattlerTeraType(cv->battlerAtk) == TYPE_STELLAR
      && !IsBattleMoveStatus(cv->move)
      && IsTypeStellarBoosted(cv->battlerAtk, moveType))
@@ -6027,7 +6027,7 @@ static enum Move GetMirrorMoveMove(void)
     if ((move == MOVE_NONE || move == MOVE_UNAVAILABLE) && validMovesCount != 0)
         move = validMoves[Random() % validMovesCount];
 
-    if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(move))
+    if (IsGimmickActive(gBattlerAttacker, GIMMICK_Z_MOVE) && !IsBattleMoveStatus(move))
         move = GetTypeBasedZMove(move);
 
     return move;

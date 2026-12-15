@@ -777,7 +777,7 @@ void HandleInputChooseMove(enum BattlerId battler)
         }
 
         // Status moves turn into Max Guard when Dynamaxed, targets user.
-        if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
+        if ((IsGimmickActive(battler, GIMMICK_DYNAMAX) || IsGimmickSelected(battler, GIMMICK_DYNAMAX)) && !IsGimmickSelected(battler, GIMMICK_Z_MOVE))
             moveTarget = GetMoveTarget(GetMaxMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]));
 
         gMultiUsePlayerCursor = GetDefaultSelectionTarget(battler, moveTarget);
@@ -1536,7 +1536,7 @@ static void Task_GiveExpToMon(u8 taskId)
             CalculateMonStats(mon);
 
             // Reapply Dynamax HP multiplier after stats are recalculated.
-            if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && monId == gBattlerPartyIndexes[battler])
+            if (IsGimmickActive(battler, GIMMICK_DYNAMAX) && monId == gBattlerPartyIndexes[battler])
                 DynamaxModifyHPLevelUp(mon, battler, oldMaxHP);
 
             gainedExp -= nextLvlExp - currExp;
@@ -1623,7 +1623,7 @@ static void Task_GiveExpWithExpBar(u8 taskId)
                 CalculateMonStats(mon);
 
                 // Reapply Dynamax HP multiplier after stats are recalculated.
-                if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && monId == gBattlerPartyIndexes[battler])
+                if (IsGimmickActive(battler, GIMMICK_DYNAMAX) && monId == gBattlerPartyIndexes[battler])
                     DynamaxModifyHPLevelUp(mon, battler, oldMaxHP);
 
                 gainedExp -= expOnNextLvl - currExp;
@@ -1804,7 +1804,7 @@ static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         MoveSelectionDestroyCursorAt(i);
-        if (IsGimmickSelected(battler, GIMMICK_DYNAMAX) || GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+        if ((IsGimmickSelected(battler, GIMMICK_DYNAMAX) || IsGimmickActive(battler, GIMMICK_DYNAMAX)) && !IsGimmickSelected(battler, GIMMICK_Z_MOVE))
             StringCopy(gDisplayedStringBattle, GetMoveName(GetMaxMove(battler, moveInfo->moves[i])));
         else
             StringCopy(gDisplayedStringBattle, GetMoveName(GetDisplayedMove(battler, i)));
@@ -1859,7 +1859,7 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
 
     if (effect == EFFECT_TERA_BLAST)
     {
-        if (IsGimmickSelected(battler, GIMMICK_TERA) || GetActiveGimmick(battler) == GIMMICK_TERA)
+        if (IsGimmickSelected(battler, GIMMICK_TERA) || IsGimmickActive(battler, GIMMICK_TERA))
             type = GetBattlerTeraType(battler);
     }
     else if (effect == EFFECT_IVY_CUDGEL)
@@ -1870,7 +1870,7 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
             type = GetSpeciesType(speciesId, 1);
     }
     else if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS
-             && (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX)))
+             && (IsGimmickActive(battler, GIMMICK_DYNAMAX) || IsGimmickSelected(battler, GIMMICK_DYNAMAX)))
     {
         type = TYPE_NORMAL; // Max Guard is always a Normal-type move
     }
@@ -1908,7 +1908,7 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
     u16 acc = GetMoveAccuracy(move);
     enum DamageCategory cat = GetBattleMoveCategory(move);
 
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
+    if ((IsGimmickActive(battler, GIMMICK_DYNAMAX) || IsGimmickSelected(battler, GIMMICK_DYNAMAX)) && !IsGimmickSelected(battler, GIMMICK_Z_MOVE))
     {
         pwr = GetMaxMovePower(move, move);
         move = GetMaxMove(battler, move);
@@ -2261,8 +2261,8 @@ void PlayerHandleChooseMove(enum BattlerId battler)
     {
         struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
 
+        gBattleStruct->gimmick.playerSelect = FALSE;   // Pokémon World: (before the names: last turn's choice is over)
         InitMoveSelectionsVarsAndStrings(battler);
-        gBattleStruct->gimmick.playerSelect = FALSE;
         TryToAddMoveInfoWindow();
 
         AssignUsableZMoves(battler, moveInfo->moves);

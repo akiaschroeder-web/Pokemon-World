@@ -89,7 +89,7 @@ static void HandleSetEffectFlinch(struct BattleCalcValues *cv, struct SetEffect 
         gBattlescriptCurrInstr = se->script;
     }
     else if (!HasBattlerActedThisTurn(se->effectBattler)
-          && GetActiveGimmick(se->effectBattler) != GIMMICK_DYNAMAX)
+          && !IsGimmickActive(se->effectBattler, GIMMICK_DYNAMAX))
     {
         gBattleMons[se->effectBattler].volatiles.flinched = TRUE;
         gBattlescriptCurrInstr = se->script;
@@ -663,7 +663,7 @@ static void HandleSetEffectPsychicNoise(struct BattleCalcValues *cv, struct SetE
 
 static void HandleSetEffectTeraBlast(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (GetActiveGimmick(se->effectBattler) == GIMMICK_TERA
+    if (IsGimmickActive(se->effectBattler, GIMMICK_TERA)
      && GetBattlerTeraType(se->effectBattler) == TYPE_STELLAR
      && !NoAliveMonsForEitherParty())
     {

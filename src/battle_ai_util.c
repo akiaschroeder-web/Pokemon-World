@@ -641,7 +641,7 @@ bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
         break;
     case EFFECT_LOW_KICK:
     case EFFECT_HEAT_CRASH:
-        if (GetActiveGimmick(ctx->battlerDef) == GIMMICK_DYNAMAX)
+        if (IsGimmickActive(ctx->battlerDef, GIMMICK_DYNAMAX))
             return TRUE;
         break;
     case EFFECT_FAIL_IF_NOT_ARG_TYPE:
@@ -898,13 +898,13 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
     }
 
     // Temporarily enable gimmicks for damage calcs if planned
-    if (aiCalc->gimmickAtk != GIMMICK_NONE && GetActiveGimmick(battlerAtk) == GIMMICK_NONE)
+    if (aiCalc->gimmickAtk != GIMMICK_NONE && !IsGimmickActive(battlerAtk, aiCalc->gimmickAtk))
     {
         toggledGimmickAtk = TRUE;
         SetActiveGimmick(battlerAtk, aiCalc->gimmickAtk);
     }
 
-    if (aiCalc->gimmickDef != GIMMICK_NONE && GetActiveGimmick(battlerDef) == GIMMICK_NONE)
+    if (aiCalc->gimmickDef != GIMMICK_NONE && !IsGimmickActive(battlerDef, aiCalc->gimmickDef))
     {
         toggledGimmickDef = TRUE;
         SetActiveGimmick(battlerDef, aiCalc->gimmickDef);
@@ -995,7 +995,7 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
             simDamage.random = AI_ApplyModifiersAfterDmgRoll(&ctx, simDamage.random);
         }
 
-        if (GetActiveGimmick(battlerAtk) != GIMMICK_Z_MOVE)
+        if (!IsGimmickActive(battlerAtk, GIMMICK_Z_MOVE))
             CalcDynamicMoveDamage(&ctx, &simDamage);
 
         AI_RestoreBattlerTypes(battlerAtk, types);
@@ -1010,9 +1010,9 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
 
     // Undo temporary settings
     if (toggledGimmickAtk)
-        SetActiveGimmick(battlerAtk, GIMMICK_NONE);
+        ClearActiveGimmick(battlerAtk, aiCalc->gimmickAtk);
     if (toggledGimmickDef)
-        SetActiveGimmick(battlerDef, GIMMICK_NONE);
+        ClearActiveGimmick(battlerDef, aiCalc->gimmickDef);
 
     gBattleStruct->dynamicMoveType = TYPE_NONE;
     gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
@@ -2403,7 +2403,7 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
         case ABILITY_FULL_METAL_BODY:
             return FALSE;
         case ABILITY_SHIELD_DUST:
-            if (!IsBattleMoveStatus(move) && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
+            if (!IsBattleMoveStatus(move) && !IsGimmickActive(battlerAtk, GIMMICK_DYNAMAX))
                 return FALSE;
             break;
         default:
@@ -5848,7 +5848,7 @@ bool32 CanEffectChangeAbility(enum BattlerId battlerAtk, enum BattlerId battlerD
     enum BattleMoveEffects effect = GetMoveEffect(move);
 
     // Dynamaxed Pokemon are immune to some ability-changing effects.
-    if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+    if (IsGimmickActive(battlerDef, GIMMICK_DYNAMAX))
     {
         switch (effect)
         {

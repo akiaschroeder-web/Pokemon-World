@@ -152,7 +152,9 @@ bool32 CanUseZMove(enum BattlerId battler)
         return FALSE;
 
     // Check if battler has another gimmick active.
-    if (GetActiveGimmick(battler) != GIMMICK_NONE && GetActiveGimmick(battler) != GIMMICK_ULTRA_BURST)
+    // Pokémon World: the Z-Crystal in the Psycho Armor works with Armored Mewtwo's other gimmicks too
+    if (HasActiveGimmick(battler) && !IsGimmickActive(battler, GIMMICK_ULTRA_BURST)
+     && !(IsBattlerWearingPsychoArmor(battler) && !IsGimmickActive(battler, GIMMICK_Z_MOVE)))
         return FALSE;
 
     // Check if battler isn't holding a Z-Crystal.

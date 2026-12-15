@@ -921,7 +921,7 @@ bool32 ProteanTryChangeType(enum BattlerId battler, enum Ability ability, enum M
          && (gBattleMons[battler].types[0] != moveType || gBattleMons[battler].types[1] != moveType
              || (gBattleMons[battler].types[2] != moveType && gBattleMons[battler].types[2] != TYPE_MYSTERY))
          && move != MOVE_STRUGGLE
-         && GetActiveGimmick(battler) != GIMMICK_TERA)
+         && !IsGimmickActive(battler, GIMMICK_TERA))
     {
         SET_BATTLER_TYPE(battler, moveType);
         return TRUE;
@@ -5677,7 +5677,7 @@ static void Cmd_tryconversiontypechange(void)
     u8 moveChecked = 0;
     u8 moveType = 0;
 
-    if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_TERA)
+    if (IsGimmickActive(gBattlerAttacker, GIMMICK_TERA))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
         return;
@@ -6151,7 +6151,7 @@ static void Cmd_trysetencore(void)
 
     s32 i;
 
-    if (IsMaxMove(gLastMoves[gBattlerTarget]) && !(GetActiveGimmick(gBattlerTarget) == GIMMICK_DYNAMAX))
+    if (IsMaxMove(gLastMoves[gBattlerTarget]) && !(IsGimmickActive(gBattlerTarget, GIMMICK_DYNAMAX)))
     {
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
@@ -6258,7 +6258,7 @@ static void Cmd_settypetorandomresistance(void)
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
-    else if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_TERA)
+    else if (IsGimmickActive(gBattlerAttacker, GIMMICK_TERA))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
@@ -6987,7 +6987,7 @@ static void Cmd_settorment(void)
     CMD_ARGS(const u8 *failInstr);
 
     if (gBattleMons[gBattlerTarget].volatiles.torment == TRUE
-        || (GetActiveGimmick(gBattlerTarget) == GIMMICK_DYNAMAX))
+        || (IsGimmickActive(gBattlerTarget, GIMMICK_DYNAMAX)))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
@@ -7368,7 +7368,7 @@ static void Cmd_tryswapabilities(void)
     }
     else
     {
-        if (IsBattlerUnaffectedByMove(gBattlerTarget) || (GetActiveGimmick(gBattlerTarget) == GIMMICK_DYNAMAX))
+        if (IsBattlerUnaffectedByMove(gBattlerTarget) || (IsGimmickActive(gBattlerTarget, GIMMICK_DYNAMAX)))
         {
             gBattlescriptCurrInstr = cmd->failInstr;
         }
@@ -7504,8 +7504,8 @@ static void Cmd_switchoutabilities(void)
 
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
 
-    if (GetActiveGimmick(battler) == GIMMICK_Z_MOVE)
-        SetActiveGimmick(battler, GIMMICK_NONE);
+    if (IsGimmickActive(battler, GIMMICK_Z_MOVE))
+        ClearActiveGimmick(battler, GIMMICK_Z_MOVE);
 
     if (gBattleMons[battler].volatiles.neutralizingGas)
     {
@@ -7797,7 +7797,7 @@ static void Cmd_settypetoenvironment(void)
     else
         environmentType = gBattleEnvironmentInfo[gBattleEnvironment].camouflageType;
 
-    if (!IS_BATTLER_OF_TYPE(gBattlerAttacker, environmentType) && GetActiveGimmick(gBattlerAttacker) != GIMMICK_TERA)
+    if (!IS_BATTLER_OF_TYPE(gBattlerAttacker, environmentType) && !IsGimmickActive(gBattlerAttacker, GIMMICK_TERA))
     {
         SET_BATTLER_TYPE(gBattlerAttacker, environmentType);
         PREPARE_TYPE_BUFFER(gBattleTextBuff1, environmentType);
@@ -9696,7 +9696,7 @@ void BS_TryReflectType(void)
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
-    else if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_TERA)
+    else if (IsGimmickActive(gBattlerAttacker, GIMMICK_TERA))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
@@ -11233,7 +11233,7 @@ void BS_TryEntrainment(void)
     else
     {
         if (gBattleMons[gBattlerTarget].ability == gBattleMons[gBattlerAttacker].ability
-            || (GetActiveGimmick(gBattlerTarget) == GIMMICK_DYNAMAX))
+            || (IsGimmickActive(gBattlerTarget, GIMMICK_DYNAMAX)))
         {
             gBattlescriptCurrInstr = cmd->failInstr;
         }
@@ -11287,7 +11287,7 @@ void BS_TrySoak(void)
     GetBattlerTypes(gBattlerTarget, FALSE, types);
     enum Type typeToSet = GetMoveArgType(gCurrentMove);
     if ((types[0] == typeToSet && types[1] == typeToSet)
-     || GetActiveGimmick(gBattlerTarget) == GIMMICK_TERA)
+     || IsGimmickActive(gBattlerTarget, GIMMICK_TERA))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
@@ -11343,7 +11343,7 @@ void BS_TryInstruct(void)
         || gBattleMons[gBattlerTarget].volatiles.bideTurns != 0
         || gBattleMons[gBattlerTarget].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET
         || gBattleMoveEffects[GetMoveEffect(move)].twoTurnEffect
-        || (GetActiveGimmick(gBattlerTarget) == GIMMICK_DYNAMAX)
+        || (IsGimmickActive(gBattlerTarget, GIMMICK_DYNAMAX))
         || IsZMove(move)
         || IsMaxMove(move))
     {
@@ -11826,7 +11826,7 @@ void BS_TryThirdType(void)
 {
     NATIVE_ARGS(const u8 *failInstr);
     enum Type type = GetMoveArgType(gCurrentMove);
-    if (IS_BATTLER_OF_TYPE(gBattlerTarget, type) || GetActiveGimmick(gBattlerTarget) == GIMMICK_TERA)
+    if (IS_BATTLER_OF_TYPE(gBattlerTarget, type) || IsGimmickActive(gBattlerTarget, GIMMICK_TERA))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
@@ -12171,7 +12171,7 @@ void BS_UpdateDynamax(void)
     struct Pokemon *mon = GetBattlerMon(battler);
 
     if (!IsGigantamaxed(battler)) // RecalcBattlerStats will get called on form change.
-        RecalcBattlerStats(battler, mon, GetActiveGimmick(battler) == GIMMICK_DYNAMAX);
+        RecalcBattlerStats(battler, mon, IsGimmickActive(battler, GIMMICK_DYNAMAX));
 
     UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_ALL);
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -12181,7 +12181,7 @@ void BS_UpdateDynamax(void)
 void BS_JumpIfDynamaxed(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);
-    if ((GetActiveGimmick(gBattlerTarget) == GIMMICK_DYNAMAX))
+    if ((IsGimmickActive(gBattlerTarget, GIMMICK_DYNAMAX)))
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;
@@ -12192,7 +12192,7 @@ void BS_UndoDynamax(void)
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
 
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+    if (IsGimmickActive(battler, GIMMICK_DYNAMAX))
     {
         UndoDynamax(battler);
         gBattleScripting.battler = battler;

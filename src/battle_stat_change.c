@@ -162,7 +162,7 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
         }
         break;
     case EFFECT_TAR_SHOT:
-        if (!gBattleMons[cv->battlerDef].volatiles.tarShot && GetActiveGimmick(cv->battlerDef) != GIMMICK_TERA)
+        if (!gBattleMons[cv->battlerDef].volatiles.tarShot && !IsGimmickActive(cv->battlerDef, GIMMICK_TERA))
         {
             st->additionalEffectTriggers = TRUE;
             if (!st->onlyChecking)

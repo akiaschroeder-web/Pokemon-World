@@ -59,7 +59,7 @@ static bool32 ShouldShowCrystal(u32 battler)
         && battler < gBattlersCount
         && spriteId < MAX_SPRITES
         && IsBattlerAlive(battler)
-        && GetActiveGimmick(battler) == GIMMICK_TERA
+        && IsGimmickActive(battler, GIMMICK_TERA)
         && gSprites[spriteId].inUse
         && !gBattleSpritesDataPtr->battlerData[battler].invisible
         // its own Pokémon's sprite, not one that's taken over a sprite slot it no longer uses

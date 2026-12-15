@@ -51,15 +51,48 @@ bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick)
 }
 
 // Sets a battler as having a gimmick active using their party index.
+// Pokémon World: gimmicks add up (Armored Mewtwo can be Mega, Dynamaxed and Terastallized at once);
+// GIMMICK_NONE clears them all.
 void SetActiveGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
-    gBattleStruct->gimmick.activeGimmick[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]] = gimmick;
+    u16 *gimmicks = &gBattleStruct->gimmick.activeGimmicks[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]];
+    if (gimmick == GIMMICK_NONE)
+        *gimmicks = 0;
+    else
+        *gimmicks |= 1u << gimmick;
 }
 
-// Returns a battler's active gimmick, if any.
+void ClearActiveGimmick(enum BattlerId battler, enum Gimmick gimmick)
+{
+    gBattleStruct->gimmick.activeGimmicks[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]] &= ~(1u << gimmick);
+}
+
+u32 GetActiveGimmicks(enum BattlerId battler)
+{
+    return gBattleStruct->gimmick.activeGimmicks[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]];
+}
+
+bool32 IsGimmickActive(enum BattlerId battler, enum Gimmick gimmick)
+{
+    if (gimmick == GIMMICK_NONE)
+        return GetActiveGimmicks(battler) == 0;
+    return (GetActiveGimmicks(battler) >> gimmick) & 1;
+}
+
+bool32 HasActiveGimmick(enum BattlerId battler)
+{
+    return GetActiveGimmicks(battler) != 0;
+}
+
+// Returns a battler's active gimmick, if any (Pokémon World: with several, the one shown on its healthbox)
 enum Gimmick GetActiveGimmick(enum BattlerId battler)
 {
-    return gBattleStruct->gimmick.activeGimmick[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]];
+    static const u8 sOrder[] = {GIMMICK_DYNAMAX, GIMMICK_TERA, GIMMICK_Z_MOVE, GIMMICK_ULTRA_BURST, GIMMICK_MEGA};
+    u32 gimmicks = GetActiveGimmicks(battler);
+    for (u32 i = 0; i < ARRAY_COUNT(sOrder); i++)
+        if (gimmicks & (1u << sOrder[i]))
+            return sOrder[i];
+    return GIMMICK_NONE;
 }
 
 bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmick)
@@ -90,7 +123,7 @@ bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
     // Pokémon World: Armored Mewtwo's Mega Evolution comes from the Psycho Armor, apart from the trainer's own
     if (gimmick == GIMMICK_MEGA && (gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED
                                  || gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED_SHADOW))
-        return gBattleStruct->gimmick.activated[battler][gimmick] && GetActiveGimmick(battler) == GIMMICK_MEGA;
+        return gBattleStruct->gimmick.activated[battler][gimmick] && IsGimmickActive(battler, GIMMICK_MEGA);
 
     if (IsDoubleBattle() && (IsPartnerMonFromSameTrainer(battler) || (gimmick == GIMMICK_DYNAMAX)))
     {

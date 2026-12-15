@@ -1565,7 +1565,7 @@ static bool32 HandleEndTurnDynamax(enum BattlerId battler)
 
     gBattleStruct->eventState.endTurnBattler++;
 
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
+    if (IsGimmickActive(battler, GIMMICK_DYNAMAX)
      && gBattleStruct->dynamax.dynamaxTurns[battler] > 0)
     {
         if (--gBattleStruct->dynamax.dynamaxTurns[battler] == 0

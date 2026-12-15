@@ -22,7 +22,6 @@
 
 #define TAG_DYNAMAX_CLOUD        0x5A70   // (the palette; each battler's tiles are TAG_DYNAMAX_CLOUD_TILES + it)
 #define TAG_DYNAMAX_CLOUD_TILES  0x5A72   // 0x5A72-0x5A75
-#define TAG_DYNAMAX_CLOUD_FAR    0x5A71   // (a palette only: a little darker, for the far side)
 
 #define CLOUD_WISPS      3
 #define CLOUD_PIECES     5     // a head, three trail lumps and the tail end
@@ -40,10 +39,6 @@ static const u16 sCloudPal[16] =
 {
     RGB(0, 0, 0), RGB(29, 18, 26), RGB(16, 2, 5), RGB(27, 4, 9), RGB(28, 14, 17),
 };
-static const u16 sCloudPal_Far[16] =
-{
-    RGB(0, 0, 0), RGB(23, 13, 21), RGB(12, 1, 4), RGB(21, 3, 7), RGB(23, 10, 13),
-};
 
 #define CLOUD_FADE_STEPS  4    // a quarter, a half, three quarters, all
 #define CLOUD_FADE_FRAMES 7    // frames a step
@@ -53,7 +48,6 @@ static const u8 sPieceTile[CLOUD_PIECES] = {DYNAMAX_CLOUD_TILE_HEAD, DYNAMAX_CLO
                                             DYNAMAX_CLOUD_TILE_TRAIL3, DYNAMAX_CLOUD_TILE_TAIL};
 static const u8 sBayer4[4][4] = {{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
 static const struct SpritePalette sCloudPalette = {sCloudPal, TAG_DYNAMAX_CLOUD};
-static const struct SpritePalette sCloudPalette_Far = {sCloudPal_Far, TAG_DYNAMAX_CLOUD_FAR};
 
 static const struct OamData sCloudOam_Head =
 {
@@ -125,7 +119,7 @@ static bool32 ShouldShowClouds(u32 battler)
         && battler < gBattlersCount
         && spriteId < MAX_SPRITES
         && IsBattlerAlive(battler)
-        && GetActiveGimmick(battler) == GIMMICK_DYNAMAX
+        && IsGimmickActive(battler, GIMMICK_DYNAMAX)
         && gSprites[spriteId].inUse
         && !gSprites[spriteId].invisible
         && !gBattleSpritesDataPtr->battlerData[battler].invisible
@@ -174,7 +168,7 @@ static void SpriteCB_DynamaxCloud(struct Sprite *sprite)
     else
         sprite->subpriority = min(mon->subpriority + 1 + sprite->sPiece, 255);
     sprite->oam.priority = mon->oam.priority;
-    slot = IndexOfSpritePaletteTag(nearSide ? TAG_DYNAMAX_CLOUD : TAG_DYNAMAX_CLOUD_FAR);
+    slot = IndexOfSpritePaletteTag(TAG_DYNAMAX_CLOUD);   // (one palette for both sides: the battle has few to spare)
     if (slot != 0xFF)
         sprite->oam.paletteNum = slot;
 }
@@ -236,8 +230,6 @@ static void MakeClouds(u32 battler)
     sCloudTemplates[battler][0].tileTag = sCloudTemplates[battler][1].tileTag = TAG_DYNAMAX_CLOUD_TILES + battler;
     if (IndexOfSpritePaletteTag(TAG_DYNAMAX_CLOUD) == 0xFF && LoadSpritePalette(&sCloudPalette) == 0xFF)
         return;
-    if (IndexOfSpritePaletteTag(TAG_DYNAMAX_CLOUD_FAR) == 0xFF)
-        LoadSpritePalette(&sCloudPalette_Far);   // (if there's no room, the far side just isn't darker)
 
     for (wisp = 0; wisp < CLOUD_WISPS; wisp++)
     {
@@ -273,7 +265,7 @@ u32 GetDynamaxCloudSpritesNeeded(void)
         return 0;
     for (battler = 0; battler < gBattlersCount; battler++)
     {
-        if (IsBattlerAlive(battler) && GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+        if (IsBattlerAlive(battler) && IsGimmickActive(battler, GIMMICK_DYNAMAX))
             n += CLOUD_WISPS * CLOUD_PIECES;
     }
     return n;
@@ -289,7 +281,7 @@ void UpdateDynamaxClouds(void)
         bool32 shown;
 
         if (gBattleSpritesDataPtr == NULL || battler >= gBattlersCount || !IsBattlerAlive(battler)
-         || GetActiveGimmick(battler) != GIMMICK_DYNAMAX)
+         || !IsGimmickActive(battler, GIMMICK_DYNAMAX))
         {
             sCloudState[battler] = CLOUDS_WAIT_GROWTH;
             sCloudWait[battler] = 0;

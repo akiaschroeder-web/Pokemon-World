@@ -101,9 +101,9 @@ bool32 CanTerastallize(enum BattlerId battler)
     // Check if battler has another gimmick active.
     // Pokémon World: Tera Shards in the Psycho Armor's head let Armored Mewtwo Terastallize after its Mega or
     // Z-Move too (as the Wishing Star does for Dynamax)
-    if (GetActiveGimmick(battler) != GIMMICK_NONE
+    if (HasActiveGimmick(battler)
      && !(IsBattlerWearingPsychoArmor(battler) && GetPsychoArmorTeraType() != TYPE_NONE
-          && (GetActiveGimmick(battler) == GIMMICK_MEGA || GetActiveGimmick(battler) == GIMMICK_Z_MOVE)))
+          && !IsGimmickActive(battler, GIMMICK_TERA)))   // (with any of its others: Mega, Z-Move, Dynamax)
         return FALSE;
 
     // Check if battler is holding a Z-Crystal or Mega Stone.
@@ -146,7 +146,7 @@ uq4_12_t GetTeraMultiplier(struct DamageContext *ctx)
     enum Type teraType = GetBattlerTeraType(ctx->battlerAtk);
 
     // Safety check.
-    if (GetActiveGimmick(ctx->battlerAtk) != GIMMICK_TERA)
+    if (!IsGimmickActive(ctx->battlerAtk, GIMMICK_TERA))
         return UQ_4_12(1.0);
 
     // Stellar-type checks.

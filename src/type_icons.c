@@ -314,7 +314,7 @@ static enum Type GetMonPublicType(enum BattlerId battlerId, u32 typeNum)
     monIllusion = GetIllusionMonPtr(battlerId);
     illusionSpecies = GetMonData(monIllusion,MON_DATA_SPECIES,NULL);
 
-    if (GetActiveGimmick(battlerId) == GIMMICK_TERA)
+    if (IsGimmickActive(battlerId, GIMMICK_TERA))
         return GetMonDefensiveTeraType(mon,monIllusion,battlerId,typeNum,illusionSpecies,monSpecies);
 
     if (IsIllusionActiveAndTypeUnchanged(monIllusion,monSpecies, battlerId))

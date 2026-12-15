@@ -107,9 +107,9 @@ bool32 CanDynamax(enum BattlerId battler)
 
     // Check if battler has another gimmick active.
     // Pokémon World: the Wishing Star in the Psycho Armor lets Armored Mewtwo Dynamax after its Mega or Z-Move too
-    if (GetActiveGimmick(battler) != GIMMICK_NONE
+    if (HasActiveGimmick(battler)
      && !(GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_RIGHT_HAND) == ITEM_WISHING_STAR
-          && (GetActiveGimmick(battler) == GIMMICK_MEGA || GetActiveGimmick(battler) == GIMMICK_Z_MOVE)))
+          && !IsGimmickActive(battler, GIMMICK_DYNAMAX)))   // (with any of its others: Mega, Z-Move, Tera)
         return FALSE;
 
     // Check if battler is holding a Z-Crystal or Mega Stone.
@@ -149,7 +149,7 @@ void ApplyDynamaxHPMultiplier(struct Pokemon* mon)
 // Returns the non-Dynamax HP of a Pokemon.
 u32 GetNonDynamaxHP(enum BattlerId battler)
 {
-    if (GetActiveGimmick(battler) != GIMMICK_DYNAMAX || HasShedinjaHPHandling(gBattleMons[battler].species))
+    if (!IsGimmickActive(battler, GIMMICK_DYNAMAX) || HasShedinjaHPHandling(gBattleMons[battler].species))
         return gBattleMons[battler].hp;
 
     struct Pokemon *mon = GetBattlerMon(battler);
@@ -161,7 +161,7 @@ u32 GetNonDynamaxHP(enum BattlerId battler)
 // Returns the non-Dynamax Max HP of a Pokemon.
 u32 GetNonDynamaxMaxHP(enum BattlerId battler)
 {
-    if (GetActiveGimmick(battler) != GIMMICK_DYNAMAX || HasShedinjaHPHandling(gBattleMons[battler].species))
+    if (!IsGimmickActive(battler, GIMMICK_DYNAMAX) || HasShedinjaHPHandling(gBattleMons[battler].species))
         return gBattleMons[battler].maxHP;
 
     struct Pokemon *mon = GetBattlerMon(battler);
@@ -196,7 +196,7 @@ void ActivateDynamax(enum BattlerId battler)
 void UndoDynamax(enum BattlerId battler)
 {
     // Revert HP if battler is still Dynamaxed.
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+    if (IsGimmickActive(battler, GIMMICK_DYNAMAX))
     {
         struct Pokemon *mon = GetBattlerMon(battler);
         uq4_12_t mult = GetDynamaxLevelHPMultiplier(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), TRUE);
@@ -206,7 +206,7 @@ void UndoDynamax(enum BattlerId battler)
     }
 
     // Makes sure there are no Dynamax flags set, including on switch / faint.
-    SetActiveGimmick(battler, GIMMICK_NONE);
+    ClearActiveGimmick(battler, GIMMICK_DYNAMAX);   // Pokémon World: (its other gimmicks stay)
 
     // Undo form change if needed.
     if (IsGigantamaxed(battler))

@@ -32,6 +32,11 @@ bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick);
 bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick);
 void SetActiveGimmick(enum BattlerId battler, enum Gimmick gimmick);
 enum Gimmick GetActiveGimmick(enum BattlerId battler);
+// Pokémon World: a battler can have more than one gimmick active (Armored Mewtwo: Mega, Z-Move, Dynamax and Tera)
+bool32 IsGimmickActive(enum BattlerId battler, enum Gimmick gimmick);
+bool32 HasActiveGimmick(enum BattlerId battler);
+u32 GetActiveGimmicks(enum BattlerId battler);
+void ClearActiveGimmick(enum BattlerId battler, enum Gimmick gimmick);
 bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmick);
 bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick);
 void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick);
