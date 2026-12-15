@@ -10,6 +10,8 @@
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "battle_dynamax.h"
+#include "battle_terastal.h"
 #include "pokemon_world.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
@@ -1764,6 +1766,8 @@ static void CB2_HandleStartMultiBattle(void)
 void BattleMainCB2(void)
 {
     UpdateShadowAura();   // Pokémon World: Shadow Pokémon's wisps (src/shadow_aura.c)
+    UpdateDynamaxClouds();   // Pokémon World: a Dynamaxed Pokémon's clouds (src/dynamax_clouds.c)
+    UpdateTeraCrystal();     // Pokémon World: a Terastallized Pokémon's crystal look (src/tera_crystal.c)
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();

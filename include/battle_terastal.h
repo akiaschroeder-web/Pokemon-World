@@ -12,4 +12,7 @@ uq4_12_t GetTeraMultiplier(struct DamageContext *ctx);
 
 u16 GetTeraTypeRGB(enum Type type);
 
+// Pokémon World: a Terastallized Pokémon looks made of crystal (src/tera_crystal.c), every frame in battle
+void UpdateTeraCrystal(void);
+
 #endif

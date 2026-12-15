@@ -22,4 +22,7 @@ void BS_HealOneSixth(void);
 void BS_TryRecycleBerry(void);
 void BS_JumpIfDynamaxed(void);
 
+// Pokémon World: a Dynamaxed Pokémon's clouds circling its head (src/dynamax_clouds.c), every frame in battle
+void UpdateDynamaxClouds(void);
+
 #endif
