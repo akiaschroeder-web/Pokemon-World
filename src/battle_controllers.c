@@ -2598,6 +2598,17 @@ void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 
 #undef sLeaderTile
 #undef sTag
 
+// Pokémon World: a big back picture's 64x64 part where a 64x64 one would be (its 32 more columns go right, its
+// 32 more rows up)
+void AdjustBigTrainerBackPic(u8 spriteId, enum TrainerPicID trainerPicId)
+{
+    if (spriteId < MAX_SPRITES && IsTrainerBackPicBig(trainerPicId))
+    {
+        gSprites[spriteId].x += 16;
+        gSprites[spriteId].y -= 16;
+    }
+}
+
 #define sSpeedX data[0]
 
 void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicID trainerPicId, bool32 isFrontPic, s16 xPos, s16 yPos, s32 subpriority)
@@ -2653,6 +2664,7 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
             // Sets sprite priority to 1 so mons don't remain in foreground
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, FALSE));
+            AdjustBigTrainerBackPic(gBattleStruct->trainerSlideSpriteIds[battler], trainerPicId);
         }
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = DISPLAY_WIDTH;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = -2;
@@ -2680,6 +2692,7 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
         // Sets sprite priority to 1 so mons don't remain in foreground
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, FALSE));
+        AdjustBigTrainerBackPic(gBattleStruct->trainerSlideSpriteIds[battler], trainerPicId);
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = -96;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = 2;
     }

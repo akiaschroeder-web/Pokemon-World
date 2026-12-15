@@ -380,6 +380,7 @@ void BtlController_HandleSwitchInAnim(enum BattlerId battler);
 void BtlController_HandleReturnMonToBall(enum BattlerId battler);
 void BtlController_HandleDrawTrainerPic(enum BattlerId battlerId, enum TrainerPicID trainerPicId, bool32 isFrontPic, s16 xPos, s16 yPos, s32 subpriority);
 void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 position); // Pokémon World: big pictures
+void AdjustBigTrainerBackPic(u8 spriteId, enum TrainerPicID trainerPicId); // Pokémon World: big back pictures
 void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID trainerPicId);
 void BtlController_HandleTrainerSlideBack(enum BattlerId battlerId, s16 data0, bool32 startAnim);
 void BtlController_HandleFaintAnimation(enum BattlerId battler);

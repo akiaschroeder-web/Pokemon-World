@@ -55,6 +55,7 @@ struct TrainerBackPicInfo
     const struct SpriteFrameImage image;
     const u16 *paletteData;
     const union AnimCmd *const *const animation;
+    bool8 bigPic; // Pokémon World: 96x96 frames (ST_OAM_SHAPE_BIG): the 64x64 one with 32 more columns on the right and rows on top
 };
 
 struct TrainerPicInfo
@@ -441,6 +442,12 @@ static inline const struct MonCoords *GetTrainerBackPicCoords(enum TrainerPicID 
 static inline const struct SpriteFrameImage *GetTrainerBackPicImage(enum TrainerPicID trainerPic)
 {
     return &gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->image;
+}
+
+// Pokémon World: a back picture with 96x96 frames (TRAINER_BACK_PIC_BIG)
+static inline bool32 IsTrainerBackPicBig(enum TrainerPicID trainerPic)
+{
+    return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->bigPic;
 }
 
 static inline const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPicID trainerPic)

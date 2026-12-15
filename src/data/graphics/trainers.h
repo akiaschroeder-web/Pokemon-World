@@ -598,6 +598,18 @@ const union AnimCmd *const sBackAnims_OldManPokedude[] = {
         .overlayPalette = overlayPal,                                          \
     }}
 
+// Pokémon World: 96x96 frames, drawn with the web port's big shape: Gen 3's 64x64 frame with 32 more columns on
+// the right and rows on top (an outstretched arm, a kick)
+#define TRAINER_BACK_PIC_BIG(yOffset, sprite, pal, anim)                                     \
+    (const struct TrainerBackPicInfo[])                                                      \
+    {{                                                                                       \
+        .coordinates = {.size = 8, .y_offset = yOffset},                                     \
+        .image = {.data = sprite, .size = TRAINER_BIG_PIC_SIZE, .relativeFrames = TRUE},     \
+        .paletteData = pal,                                                                  \
+        .animation = anim,                                                                   \
+        .bigPic = TRUE,                                                                      \
+    }}
+
 #define TRAINER_BACK_PIC(yOffset, sprite, pal, anim)                                         \
     (const struct TrainerBackPicInfo[])                                                      \
     {{                                                                                       \
@@ -1405,12 +1417,12 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PW_PALDEA_NEMONA] =
     {
         .frontPic = TRAINER_FRONT_PIC_BIG_LAYERED(gTrainerFrontPic_PwPaldeaNemona, gTrainerPalette_PwPaldeaNemona, 13, gTrainerFrontPic_PwPaldeaNemonaOverlay, gTrainerPalette_PwPaldeaNemonaOverlay),
-        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwPaldeaNemona, gTrainerBackPicPalette_PwPaldeaNemona, sBackAnims_Kanto),
+        .backPic = TRAINER_BACK_PIC_BIG(5, gTrainerBackPic_PwPaldeaNemona, gTrainerBackPicPalette_PwPaldeaNemona, sBackAnims_Kanto),
     },
     [TRAINER_PIC_PW_PALDEA_PENNY] =
     {
         .frontPic = TRAINER_FRONT_PIC_BIG_LAYERED(gTrainerFrontPic_PwPaldeaPenny, gTrainerPalette_PwPaldeaPenny, 13, gTrainerFrontPic_PwPaldeaPennyOverlay, gTrainerPalette_PwPaldeaPennyOverlay),
-        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwPaldeaPenny, gTrainerBackPicPalette_PwPaldeaPenny, sBackAnims_Kanto),
+        .backPic = TRAINER_BACK_PIC_BIG(5, gTrainerBackPic_PwPaldeaPenny, gTrainerBackPicPalette_PwPaldeaPenny, sBackAnims_Kanto),
     },
     [TRAINER_PIC_PW_PALDEA_SADA] =
     {
@@ -1419,7 +1431,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PW_PALDEA_ARVEN] =
     {
         .frontPic = TRAINER_FRONT_PIC_BIG_LAYERED(gTrainerFrontPic_PwPaldeaArven, gTrainerPalette_PwPaldeaArven, 11, gTrainerFrontPic_PwPaldeaArvenOverlay, gTrainerPalette_PwPaldeaArvenOverlay),
-        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwPaldeaArven, gTrainerBackPicPalette_PwPaldeaArven, sBackAnims_Kanto),
+        .backPic = TRAINER_BACK_PIC_BIG(5, gTrainerBackPic_PwPaldeaArven, gTrainerBackPicPalette_PwPaldeaArven, sBackAnims_Kanto),
     },
 // END PW_PALDEA_GFX TABLE
     [TRAINER_PIC_ZINNIA] =

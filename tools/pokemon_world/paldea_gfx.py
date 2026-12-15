@@ -116,32 +116,31 @@ def save(name):
 #      the background, as the GBA backs have.
 #   5. The faces touched up by hand (BACK_FACES): Nemona's eyes and profile, Penny's round glasses, Arven's face in
 #      a skin of its own (his skin and hair are one colour in the sheet) with an eye and brow.
-# Written to graphics/trainers/back_pics/pw_paldea_<name>.png (64x320, sBackAnims_Kanto's five frames).
+# Written to graphics/trainers/back_pics/pw_paldea_<name>.png (96x480: five 96x96 frames for sBackAnims_Kanto,
+# TRAINER_BACK_PIC_BIG).
 BACK_OUT = os.path.join(ROOT, 'graphics/trainers/back_pics/')
 BACK_NAMES = ('nemona', 'arven', 'penny')
-BACK_SCALE = {'nemona': 0.15, 'arven': 0.14, 'penny': 0.155}
-BACK_HEAD_TOP = 4
+BACK_SCALE = {'nemona': 0.195, 'arven': 0.185, 'penny': 0.2}   # heads as large as Red's back sprite's
+BACK_HEAD_TOP = 8
+BACK_W = 96           # the frames are 96x96 (the web port's big sprite shape): Red's 64x64 with BACK_EXTRA columns
+BACK_EXTRA = 32       # more on the right and rows more on top, so outstretched arms and Nemona's kick fit
+BACK_LINE = 0.18      # the share of dark samples that makes a pixel part of a dark line
+BACK_SATURATE = {'nemona': 1.1, 'arven': 1.35, 'penny': 1.35}   # more colour than the averaged art's
+BACK_LINE_REL = 0.6   # ... or a sample this much darker than the pixel's middle shade (lines that aren't black)
+BACK_FACE_X = 50      # the column the face's front sits on
+BACK_SHIFT = {('nemona', 2): 25}   # frames whose head rows also hold something further forward (Nemona's kick)
+BACK_HEAD_ROWS = 18   # the head's rows below its top, for that
 # per frame: (frame, x, y, rows); keys are the converted sprite's colours sorted dark to light ('0'...'e'),
 # 'h' its second-darkest hair shade, S/s a skin added for Arven; '.' keeps the pixel
 BACK_FACES = {
-    'nemona': [
-        (0, 31, 14, ["h9ccc0.", "hcc0c0.", "7cc0cc0", "9cccc0.", "9ccc00.", "7ccc00.", "9ccc0..", "99cc0.."]),
-        (1, 48, 19, ["hccc0", "hc0c0", "7c0c0", "7ccc0", "9c900", "9cc0."]),
-        (2, 26, 21, ["9ccc0", "cc0c0", "cc0c0", "cccc0", "cc00.", "ccc0."]),
-        (3, 26, 20, ["cc0c0", "cc0c0", "c9900", "ccc0."]),
-        (4, 50, 22, ["cc0c0", "cc0c0", "ccc0.", "cc00."]),
-    ],
-    'penny': [
-        (0, 31, 15, ["111", "1e1", "111"]),
-        (1, 46, 17, ["111", "1e1", "111"]),
-        (4, 45, 19, ["111", "1e1", "111"]),
-    ],
+    # Arven: his skin and hair are one colour in the sheet, so his face (in front of his dark hair streak) is
+    # painted in his skin ('b', his neck's colour) with an eye and a mouth notch ('0')
     'arven': [
-        (0, 31, 8, ["6SSS0.", "6S440.", "6S1S0.", "4S1SS0", "4SSs0.", "44S00.", "44sS0."]),
-        (1, 43, 9, ["4SS0.", "6S1S0", "9S1S0", "6SSs0", "6SS00", "4Ss0."]),
-        (2, 35, 8, ["SSs0.", "S440.", "S1S0.", "S1SS0", "SSS0.", "Ss00.", "sS0.."]),
-        (3, 28, 9, ["Ss0", "1S0", "1S0", "SS0", "s00"]),
-        (4, 54, 12, ["6SS0.", "4S1S0", "6S1S0", "6SS0.", "6Ss0."]),
+        (0, 46, 12, ["5bbb0", "5b0b0", "5b0bb0", "5bbbb0", "5bbb0", "5bb00", "5bbb0", "5bbb0", "5bb0"]),
+        (1, 47, 14, ["bbb0", "b0b0", "b0b0", "bbb0", "bbb0", "bbbb0", "bbbb0", "bbb00"]),
+        (2, 45, 12, ["bbbbb0", "b00bbb0", "bb0bbb0", "bbbbbb0", "bbbbbb0", "bbbb00", "bb0"]),
+        (3, 45, 14, ["bbbbb0", "b00bb0", "bb0bb0", "bbbbb0", "bbbbb0", "bbbbbb0", "bbbb000", "bbbbb0", "bbbb0"]),
+        (4, 46, 19, ["bbbb0", "b0bb0", "b0bb0", "bbbb0", "bbbb0", "bbb00", "bbbb0", "bbb0"]),
     ],
 }
 BACK_FACE_SKIN = {'S': (238, 196, 166), 's': (204, 150, 128)}
@@ -216,12 +215,12 @@ def _back_figures(name):
     return out
 
 
-def _back_convert(figs, k):
+def _back_convert(figs, k, name=''):
     tops = sorted(fr.getbbox()[1] for fr in figs)
     y0 = tops[2]
     PAD = 64
     frames = []
-    for fr in figs:
+    for fi, fr in enumerate(figs):
         w, h = fr.size
         fp = fr.load()
         out = Image.new('RGBA', (64 + 2 * PAD, 64 + PAD), (0, 0, 0, 0))
@@ -239,36 +238,71 @@ def _back_convert(figs, k):
                 fig = [p for p in ps if p[3] >= 128]
                 if len(fig) < N * N // 2:
                     continue
-                dark = [p for p in fig if 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] < 50]
+                lum = sorted(0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] for p in fig)
+                cut = max(50, BACK_LINE_REL * lum[len(lum) // 2])   # a line: far darker than what's around it
+                dark = [p for p in fig if 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] < cut]
                 rest = [p for p in fig if p not in dark] or fig
                 skin = [p for p in rest if p[0] > 120 and p[0] > p[1] > p[2] and p[0] - p[2] > 40]
                 feature = len(skin) > len(rest) // 2 and len(dark) >= 3
-                use = dark if (len(dark) >= 0.3 * len(fig) or feature) else rest
-                out.putpixel((tx + PAD, ty + PAD), tuple(sum(p[i] for p in use) // len(use) for i in range(3)) + (255,))
+                use = dark if (len(dark) >= BACK_LINE * len(fig) or feature) else rest
+                c = [sum(p[i] for p in use) / len(use) for i in range(3)]
+                if use is dark:         # a line: darker, not more coloured
+                    c = [v * 0.8 for v in c]
+                else:                   # a little more colour than the shrunk art's (it greys as it averages)
+                    g = sum(c) / 3
+                    c = [g + (v - g) * BACK_SATURATE.get(name, 1.0) for v in c]
+                c = [min(255, max(0, round(v))) for v in c]
+                out.putpixel((tx + PAD, ty + PAD), tuple(c) + (255,))
+        # each frame is placed by its face: the front of the head (the furthest right across its rows, past a hair's
+        # width) sits on BACK_FACE_X, where Red's nose is (an outstretched hand may leave the frame on the right,
+        # as the GBA backs' do)
+        op = out.load()
+        rights = [max((x for x in range(out.width) if op[x, y][3]), default=None)
+                  for y in range(PAD + BACK_HEAD_TOP + 4, PAD + BACK_HEAD_TOP + BACK_HEAD_ROWS)]
+        rights = sorted(r for r in rights if r is not None)
+        dx = BACK_FACE_X - (rights[len(rights) // 2] - PAD) if rights else 0
+        dx += BACK_SHIFT.get((name, fi), 0)
         b = out.crop((0, 0, out.width, PAD + 64)).getbbox()
-        dx = 0
-        if b[2] > PAD + 63:
-            dx = PAD + 63 - b[2]
-        elif b[0] < PAD + 1:
-            dx = min(PAD + 1 - b[0], PAD + 63 - b[2])
-        dy = max(0, PAD + 1 - b[1])
-        frames.append(out.crop((PAD - dx, PAD - dy, PAD - dx + 64, PAD - dy + 64)))
-    strip = Image.new('RGB', (64, 320), (0, 0, 0))
-    am = Image.new('L', (64, 320), 0)
+        # the 96x96 frame: the 64x64 one with BACK_EXTRA more columns on the right and rows on top (for an arm, a
+        # leg); a raised fist may reach into the rows on top
+        dy = max(0, PAD + 1 - BACK_EXTRA - b[1])
+        frames.append(out.crop((PAD - dx, PAD - dy - BACK_EXTRA, PAD - dx + BACK_W, PAD - dy + 64)))
+    W, FH = BACK_W, BACK_W
+    strip = Image.new('RGB', (W, 5 * FH), (0, 0, 0))
+    am = Image.new('L', (W, 5 * FH), 0)
     for i, f in enumerate(frames):
-        strip.paste(f.convert('RGB'), (0, 64 * i))
-        am.paste(f.getchannel('A'), (0, 64 * i))
+        strip.paste(f.convert('RGB'), (0, FH * i))
+        am.paste(f.getchannel('A'), (0, FH * i))
     opaque = [p for p, a in zip(strip.get_flattened_data(), am.get_flattened_data()) if a]
     sample = Image.new('RGB', (len(opaque), 1))
     sample.putdata(opaque)
     q = sample.quantize(15, method=Image.Quantize.MEDIANCUT, kmeans=4)
     pal = q.getpalette()[:45]
-    res = Image.new('RGBA', (64, 320), (0, 0, 0, 0))
+    res = Image.new('RGBA', (W, 5 * FH), (0, 0, 0, 0))
     res.paste(strip.quantize(palette=q, dither=Image.Dither.NONE).convert('RGB'), (0, 0), am)
     darkest = min({tuple(pal[i:i + 3]) for i in range(0, 45, 3)}, key=sum)
     px = res.load()
-    edge = [(x, y) for y in range(320) for x in range(64)
-            if px[x, y][3] and any(not (0 <= x + u < 64) or y + v < 0 or (y + v) // 64 != y // 64
+    # stray pixels (the shrunk art's speckle): a pixel none of whose four neighbours shares its colour takes its
+    # neighbours' commonest colour, twice over (the dark lines are kept)
+    from collections import Counter as _C
+    for _ in range(2):
+        fix = []
+        for y in range(5 * FH):
+            for x in range(W):
+                c = px[x, y]
+                if not c[3] or c[:3] == darkest:
+                    continue
+                nb = [px[x + u, y + v] for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                      if 0 <= x + u < W and 0 <= y + v < 5 * FH and (y + v) // FH == y // FH]
+                nb = [n for n in nb if n[3]]
+                if nb and all(n != c for n in nb):
+                    best, cnt = _C(nb).most_common(1)[0]
+                    if cnt >= 2:
+                        fix.append((x, y, best))
+        for x, y, c in fix:
+            px[x, y] = c
+    edge = [(x, y) for y in range(5 * FH) for x in range(W)
+            if px[x, y][3] and any(not (0 <= x + u < W) or y + v < 0 or (y + v) // FH != y // FH
                                    or not px[x + u, y + v][3] for u, v in ((1, 0), (-1, 0), (0, -1)))]
     for x, y in edge:
         px[x, y] = darkest + (255,)
@@ -286,7 +320,7 @@ def _back_faces(name, im):
                 if ch == '.':
                     continue
                 c = BACK_FACE_SKIN.get(ch) or cols[key.index('2' if ch == 'h' else ch)]
-                im.putpixel((x0 + dx, 64 * f + y0 + dy), c + (255,))
+                im.putpixel((x0 + dx, BACK_W * f + BACK_EXTRA + y0 + dy), c + (255,))
     while True:            # back to 15 colours: the rarest joins its nearest (never the face's own skin)
         cnt = Counter(p[:3] for p in im.get_flattened_data() if p[3])
         if len(cnt) <= 15:
@@ -297,14 +331,14 @@ def _back_faces(name, im):
 
 
 def save_back(name):
-    im = _back_faces(name, _back_convert(_back_figures(name), BACK_SCALE[name]))
+    im = _back_faces(name, _back_convert(_back_figures(name), BACK_SCALE[name], name))
     cols = [c for c, _ in sorted(Counter(p[:3] for p in im.get_flattened_data() if p[3]).items(), key=lambda t: -t[1])]
     pal = [OW_BG] + cols + [(0, 0, 0)] * (15 - len(cols))
-    out = Image.new('P', (64, 320), 0)
+    out = Image.new('P', im.size, 0)
     out.putpalette([v for c in pal for v in c])
     op, ip = out.load(), im.load()
-    for y in range(320):
-        for x in range(64):
+    for y in range(im.height):
+        for x in range(im.width):
             if ip[x, y][3]:
                 op[x, y] = 1 + cols.index(ip[x, y][:3])
     out.save(BACK_OUT + 'pw_paldea_%s.png' % name)
@@ -565,7 +599,7 @@ def _back_entry(n):
     if n not in BACK_NAMES:
         return ''
     c = kt.camel(n)
-    return (f'        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwPaldea{c}, gTrainerBackPicPalette_PwPaldea{c}, '
+    return (f'        .backPic = TRAINER_BACK_PIC_BIG(5, gTrainerBackPic_PwPaldea{c}, gTrainerBackPicPalette_PwPaldea{c}, '
             'sBackAnims_Kanto),\n')
 
 

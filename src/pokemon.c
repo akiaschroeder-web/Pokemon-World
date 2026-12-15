@@ -1946,6 +1946,15 @@ void SetMultiuseSpriteTemplateToTrainerBack(enum TrainerPicID trainerPicId, enum
         gMultiuseSpriteTemplate = sTrainerBackSpriteTemplate;
         gMultiuseSpriteTemplate.images = GetTrainerBackPicImage(trainerPicId);
         gMultiuseSpriteTemplate.anims = GetTrainerBackPicAnims(trainerPicId);
+        // Pokémon World: a big back picture's 96x96 frames (placed by AdjustBigTrainerBackPic)
+        if (IsTrainerBackPicBig(trainerPicId))
+        {
+            static struct OamData sBigBackOam[MAX_BATTLERS_COUNT];
+            sBigBackOam[battlerPosition] = *gMultiuseSpriteTemplate.oam;
+            sBigBackOam[battlerPosition].shape = ST_OAM_SHAPE_BIG;
+            sBigBackOam[battlerPosition].size = 0;
+            gMultiuseSpriteTemplate.oam = &sBigBackOam[battlerPosition];
+        }
     }
     else
     {
