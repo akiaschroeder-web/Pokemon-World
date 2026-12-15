@@ -1,8 +1,9 @@
-// Pokémon World: a Terastallized Pokémon looks made of crystal in battle. An overlay sprite lies over its
-// own: a copy of its picture, redrawn every frame from what's on screen, keeping its light and dark but in
-// its Tera Type's colours, cut into triangular facets, some with a bright seam, and a glint that sweeps across the
-// facets band by band. UpdateTeraCrystal runs every frame in battle (BattleMainCB2). Nothing's tracked:
-// each overlay follows its Pokémon's sprite and goes when it isn't Terastallized (or isn't shown).
+// Pokémon World: a Terastallized Pokémon looks like a gem in battle. An overlay sprite lies over its own: a
+// copy of its picture, redrawn every frame from what's on screen, in seven shades of its Tera Type's colour
+// (its own light and dark kept, its outline darkest), cut into triangular facets (some lighter, some with a
+// glinting seam), with a thin glint sweeping across it and a few sparkles twinkling on its seams.
+// UpdateTeraCrystal runs every frame in battle (BattleMainCB2). Nothing's tracked: each overlay follows its
+// Pokémon's sprite and goes when it isn't Terastallized (or isn't shown).
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -18,14 +19,14 @@
 
 #define FACET_W      16   // the facets: a lattice of triangles this wide and tall
 #define FACET_H      12
-#define GLINT_SPEED  3    // the glint's sweep (1/256 of a turn a frame)
-#define GLINT_GAP    40   // how far behind each band of facets lights up after the one before it
+#define GLINT_SPEED  3    // the glint (a diagonal line) moves this many pixels a frame
+#define GLINT_REST   92   // and travels this much further off the picture before it comes round again
+#define SPARKLES     6
 
-// its palette: 0 clear, 1 outline, then three bands of facets (for the glint) of four shades each
-#define PAL_OUTLINE  1
-#define PAL_FACETS   2
-#define SHADES       4
-#define BANDS        3
+// its palette: 0 clear, 1-7 the gem's shades from dark (its outline) to light (seams and the glint), 8 white
+#define PAL_RAMP     1
+#define SHADES       7
+#define PAL_WHITE    (PAL_RAMP + SHADES)
 
 static const u8 sZeroTiles[96 * 96 / 2];   // (to allocate the overlay's tiles; drawn into VRAM after)
 
@@ -61,32 +62,23 @@ static u32 Blend(u32 c, u32 to, u32 n)   // c moved n/16 of the way to `to`
 
 static void SetCrystalPalette(u32 battler, u32 paletteNum)
 {
-    u32 tera = GetTeraTypeRGB(GetBattlerTeraType(battler)), band, shade, pal[16] = {0};
-    static const u8 sShadeDark[SHADES] = {7, 3, 0, 0};    // towards black, /16
-    static const u8 sShadeLight[SHADES] = {0, 0, 4, 10};  // then towards white
+    u32 tera = GetTeraTypeRGB(GetBattlerTeraType(battler)), i, pal[16] = {0};
+    static const u8 sDark[SHADES]  = {12, 8, 4, 0, 0, 0, 0};    // towards black, /16
+    static const u8 sLight[SHADES] = {0, 0, 0, 0, 4, 8, 12};    // towards white
 
-    pal[PAL_OUTLINE] = Blend(tera, RGB_BLACK, 12);
-    for (band = 0; band < BANDS; band++)
+    for (i = 0; i < SHADES; i++)
+        pal[PAL_RAMP + i] = Blend(Blend(tera, RGB_BLACK, sDark[i]), RGB_WHITE, sLight[i]);
+    pal[PAL_WHITE] = RGB_WHITE;
+    for (i = 0; i < 16; i++)
     {
-        s32 glint = Sin((sCrystalTimer * GLINT_SPEED - band * GLINT_GAP) & 0xFF, 16);   // -16..16; lit when > 0
-        for (shade = 0; shade < SHADES; shade++)
-        {
-            u32 c = Blend(Blend(tera, RGB_BLACK, sShadeDark[shade]), RGB_WHITE, sShadeLight[shade]);
-            if (glint > 8)
-                c = Blend(c, RGB_WHITE, (glint - 8) * 3 / 2);   // up to 12/16 white at the glint's peak
-            pal[PAL_FACETS + band * SHADES + shade] = c;
-        }
-    }
-    for (shade = 0; shade < 16; shade++)
-    {
-        gPlttBufferUnfaded[OBJ_PLTT_ID(paletteNum) + shade] = pal[shade];
+        gPlttBufferUnfaded[OBJ_PLTT_ID(paletteNum) + i] = pal[i];
         if (!gPaletteFade.active)
-            gPlttBufferFaded[OBJ_PLTT_ID(paletteNum) + shade] = pal[shade];
+            gPlttBufferFaded[OBJ_PLTT_ID(paletteNum) + i] = pal[i];
     }
 }
 
-// the facet a pixel's in: its shade (0 or 1 on the picture's own), its band, and whether it's on an edge
-static void GetFacet(s32 x, s32 y, s32 *shade, u32 *band, bool32 *edge)
+// the facet a pixel's in: whether it's a lighter one, and whether the pixel's on a glinting seam
+static void GetFacet(s32 x, s32 y, bool32 *lighter, bool32 *seam)
 {
     s32 row = y / FACET_H, shift = (row & 1) * (FACET_W / 2);
     s32 col = (x + shift) / FACET_W, lx = (x + shift) % FACET_W, ly = y % FACET_H;
@@ -94,53 +86,93 @@ static void GetFacet(s32 x, s32 y, s32 *shade, u32 *band, bool32 *edge)
     s32 d = flip ? (FACET_W - lx) * FACET_H - ly * FACET_W : lx * FACET_H - ly * FACET_W;   // which side of its diagonal
     u32 id = (row * 32 + col) * 2 + (d > 0), hash = (id * 2654435761u) >> 24;
 
-    *shade = (hash % 3 == 0);   // a third of them a little lighter: the rest keep the picture's own shading
-    *band = ((col + row) / 2) % BANDS;
-    *edge = (hash & 8) && d > -FACET_H / 2 && d < FACET_H / 2;   // a glinting seam along half their diagonals
+    *lighter = (hash % 3 == 0);
+    *seam = (hash & 8) && d > -FACET_H / 2 && d < FACET_H / 2;   // along half their diagonals
+}
+
+// (a 4bpp picture's pixel, its tiles in rows of tilesW)
+static inline u8 *PixelByte(u8 *tiles, u32 tilesW, u32 x, u32 y)
+{
+    return &tiles[((y / 8) * tilesW + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
+}
+
+static u32 GetPixel(const u8 *tiles, u32 tilesW, u32 x, u32 y)
+{
+    return (*PixelByte((u8 *)tiles, tilesW, x, y) >> ((x & 1) * 4)) & 0xF;
+}
+
+static void SetPixel(u8 *tiles, u32 tilesW, u32 x, u32 y, u32 c)
+{
+    u8 *b = PixelByte(tiles, tilesW, x, y);
+    *b = (*b & ~(0xF << ((x & 1) * 4))) | (c << ((x & 1) * 4));
 }
 
 // redraw the overlay's tiles from its Pokémon's picture as it is in VRAM now
-static void DrawCrystal(struct Sprite *sprite, struct Sprite *mon)
+static void DrawCrystal(struct Sprite *sprite, struct Sprite *mon, u32 battler)
 {
     u32 w = gOamDimensions[mon->oam.shape][mon->oam.size].width;
     u32 h = gOamDimensions[mon->oam.shape][mon->oam.size].height;
     const u8 *src = (const u8 *)(OBJ_VRAM0 + mon->oam.tileNum * TILE_SIZE_4BPP);
     u8 *dst = (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP);
-    u8 map[16];
-    u32 i, t, tilesW = w / 8;
     const u16 *monPal = &gPlttBufferUnfaded[OBJ_PLTT_ID(mon->oam.paletteNum)];
+    u32 tera = GetTeraTypeRGB(GetBattlerTeraType(battler));
+    s32 glint = (s32)((sCrystalTimer * GLINT_SPEED) % (w + h + GLINT_REST)) - 50;
+    u32 i, x, y, tilesW = w / 8, nSparkles = 0;
+    u8 shadeOf[16], sparkleX[SPARKLES], sparkleY[SPARKLES];
 
-    // each of its colours' brightness: 0..3, or its outline
+    // each of its colours' brightness, from its colour before the Tera tint (half its Tera colour) was put on it
     for (i = 1; i < 16; i++)
     {
-        u32 lum = (GET_R(monPal[i]) * 3 + GET_G(monPal[i]) * 6 + GET_B(monPal[i])) / 10;   // 0..31
-        map[i] = lum < 5 ? 0xFF : min(lum * SHADES / 26, SHADES - 1);
+        s32 r = min(max(2 * (s32)GET_R(monPal[i]) - (s32)GET_R(tera), 0), 31);
+        s32 g = min(max(2 * (s32)GET_G(monPal[i]) - (s32)GET_G(tera), 0), 31);
+        s32 b = min(max(2 * (s32)GET_B(monPal[i]) - (s32)GET_B(tera), 0), 31);
+        u32 lum = (r * 3 + g * 6 + b) / 10;   // 0..31
+        shadeOf[i] = lum < 5 ? 0 : 1 + min(lum * 5 / 28, 4);   // 0 its outline, 1-5 its shading
     }
-    for (t = 0; t < tilesW * (h / 8); t++)
+    for (y = 0; y < h; y++)
     {
-        u32 tx = (t % tilesW) * 8, ty = (t / tilesW) * 8;
-        for (i = 0; i < TILE_SIZE_4BPP; i++)
+        for (x = 0; x < w; x++)
         {
-            u32 b = src[t * TILE_SIZE_4BPP + i], out = 0, half;
-            for (half = 0; half < 2; half++)
+            u32 p = GetPixel(src, tilesW, x, y), k;
+            bool32 lighter, seam;
+            s32 u;
+
+            if (p == 0)
             {
-                u32 p = (b >> (half * 4)) & 0xF, q;
-                if (p == 0)
-                    q = 0;
-                else if (map[p] == 0xFF)
-                    q = PAL_OUTLINE;
-                else
-                {
-                    s32 shade;
-                    u32 band;
-                    bool32 edge;
-                    GetFacet(tx + (i % 4) * 2 + half, ty + i / 4, &shade, &band, &edge);
-                    shade = edge ? SHADES - 1 : min(max((s32)map[p] + shade, 0), SHADES - 2);
-                    q = PAL_FACETS + band * SHADES + shade;
-                }
-                out |= q << (half * 4);
+                SetPixel(dst, tilesW, x, y, 0);
+                continue;
             }
-            dst[t * TILE_SIZE_4BPP + i] = out;
+            GetFacet(x, y, &lighter, &seam);
+            if (seam && nSparkles < SPARKLES && (x * 7 + y * 13) % 41 == 0)
+            {
+                sparkleX[nSparkles] = x;
+                sparkleY[nSparkles++] = y;
+            }
+            k = shadeOf[p];
+            if (k != 0)
+            {
+                k = min(k + lighter, 5);
+                if (seam)
+                    k = SHADES - 1;
+                u = (s32)(x + y) - glint;
+                if (u >= -1 && u <= 1)
+                    k = SHADES - 1;
+                else if (u >= -3 && u <= 3)
+                    k = min(k + 2, SHADES - 1);
+            }
+            SetPixel(dst, tilesW, x, y, PAL_RAMP + k);
+        }
+    }
+    // the sparkles: little crosses growing and shrinking, each in its own time
+    for (i = 0; i < nSparkles; i++)
+    {
+        s32 size = Sin((sCrystalTimer * 4 + i * 43) & 0xFF, 3), d;
+        for (d = -size + 1; d < size; d++)
+        {
+            if (sparkleX[i] + d >= 0 && sparkleX[i] + d < (s32)w && GetPixel(src, tilesW, sparkleX[i] + d, sparkleY[i]))
+                SetPixel(dst, tilesW, sparkleX[i] + d, sparkleY[i], PAL_WHITE);
+            if (sparkleY[i] + d >= 0 && sparkleY[i] + d < (s32)h && GetPixel(src, tilesW, sparkleX[i], sparkleY[i] + d))
+                SetPixel(dst, tilesW, sparkleX[i], sparkleY[i] + d, PAL_WHITE);
         }
     }
 }
@@ -180,7 +212,7 @@ static void SpriteCB_TeraCrystal(struct Sprite *sprite)
     sprite->oam.priority = mon->oam.priority;
     sprite->subpriority = max(mon->subpriority, 1) - 1;
     sprite->coordOffsetEnabled = mon->coordOffsetEnabled;
-    DrawCrystal(sprite, mon);
+    DrawCrystal(sprite, mon, battler);
     SetCrystalPalette(battler, sprite->oam.paletteNum);
 }
 
