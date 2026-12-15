@@ -3,11 +3,11 @@
 
 // Pokémon World: the Psycho Armor (the Shadow story, Johto). Mewtwo holding it is Armored Mewtwo; it has five slots,
 // filled from the Bag on its screen (src/psycho_armor.c):
-//   chest      Mewtwonite X or Y      Armored Mewtwo Mega Evolves with it
+//   chest      the Shadow Heart       it's Shadow Armored Mewtwo
 //   left hand  a Z-Crystal            its Z-Move
 //   right hand the Wishing Star       it can Dynamax too, even after Mega Evolving or using its Z-Move
 //   head       50 Tera Shards of one type: its Tera Type
-//   stomach    the Shadow Heart       it's Shadow Armored Mewtwo
+//   stomach    Mewtwonite X or Y      Armored Mewtwo Mega Evolves with it
 enum
 {
     PSYCHO_ARMOR_CHEST,

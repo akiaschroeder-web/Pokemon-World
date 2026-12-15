@@ -8810,8 +8810,8 @@ void ActivateMegaEvolution(enum BattlerId battler)
 {
     enum Ability ability = GetBattlerAbility(battler);
     gLastUsedItem = gBattleMons[battler].item;
-    if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Mewtwonite in the Psycho Armor's chest
-        gLastUsedItem = GetPsychoArmorSlot(PSYCHO_ARMOR_CHEST);
+    if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Mewtwonite in the Psycho Armor's stomach
+        gLastUsedItem = GetPsychoArmorSlot(PSYCHO_ARMOR_STOMACH);
     SetActiveGimmick(battler, GIMMICK_MEGA);
     SetGimmickAsActivated(battler, GIMMICK_MEGA);
 
@@ -8886,9 +8886,9 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
     {
         .method = method,
         .currentSpecies = gBattleMons[battler].species,
-        // Pokémon World: the player's Armored Mewtwo Mega Evolves with the stone in the Psycho Armor's chest
+        // Pokémon World: the player's Armored Mewtwo Mega Evolves with the stone in the Psycho Armor's stomach
         .heldItem = (method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM && IsBattlerWearingPsychoArmor(battler))
-                  ? GetPsychoArmorSlot(PSYCHO_ARMOR_CHEST) : gBattleMons[battler].item,
+                  ? GetPsychoArmorSlot(PSYCHO_ARMOR_STOMACH) : gBattleMons[battler].item,
         .ability = ability,
         .status = gBattleMons[battler].status1,
         .gmaxFactor = GetMonData(GetBattlerMon(battler), MON_DATA_GIGANTAMAX_FACTOR),

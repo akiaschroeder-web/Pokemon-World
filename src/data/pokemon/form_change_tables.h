@@ -354,7 +354,7 @@ static const struct FormChange sMewtwoFormChangeTable[] =
 // Pokémon World: Armored Mewtwo (src/data/pokemon/species_info/gen_1_families.h): without the Psycho Armor, Mewtwo
 static const struct FormChange sMewtwoArmoredFormChangeTable[] =
 {
-    // Pokémon World: Mewtwonite X or Y in the armour's chest (the player's: src/psycho_armor.c; a trainer's: held)
+    // Pokémon World: Mewtwonite X or Y in the armour's stomach (the player's: src/psycho_armor.c; a trainer's: held)
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_MEGA_X, ITEM_MEWTWONITE_X},
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_MEGA_Y, ITEM_MEWTWONITE_Y},
     {FORM_CHANGE_ITEM_HOLD,                     SPECIES_MEWTWO_ARMORED, ITEM_PSYCHO_ARMOR},   // (stays while it's worn)
@@ -374,7 +374,7 @@ static const struct FormChange sMewtwoShadowFormChangeTable[] =
     {FORM_CHANGE_TERMINATOR},
 };
 
-// Pokémon World: Armored Mewtwo with the Shadow Heart in the armour's stomach
+// Pokémon World: Armored Mewtwo with the Shadow Heart in the armour's chest
 static const struct FormChange sMewtwoArmoredShadowFormChangeTable[] =
 {
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X, ITEM_MEWTWONITE_X},

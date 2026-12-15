@@ -67,7 +67,7 @@ bool32 IsArmoredMewtwo(u32 species)
 
 u32 GetPsychoArmorWearerSpecies(u32 species)
 {
-    bool32 heart = GetPsychoArmorSlot(PSYCHO_ARMOR_STOMACH) != ITEM_NONE;
+    bool32 heart = GetPsychoArmorSlot(PSYCHO_ARMOR_CHEST) != ITEM_NONE;
 
     if (species == SPECIES_MEWTWO_ARMORED && heart)
         return SPECIES_MEWTWO_ARMORED_SHADOW;
@@ -166,7 +166,7 @@ static bool32 SlotTakesItem(u32 slot, u32 item)
     switch (slot)
     {
     case PSYCHO_ARMOR_CHEST:
-        return item == ITEM_MEWTWONITE_X || item == ITEM_MEWTWONITE_Y;
+        return item == ITEM_SHADOW_HEART;
     case PSYCHO_ARMOR_LEFT_HAND:
         return GetItemHoldEffect(item) == HOLD_EFFECT_Z_CRYSTAL;
     case PSYCHO_ARMOR_RIGHT_HAND:
@@ -179,7 +179,7 @@ static bool32 SlotTakesItem(u32 slot, u32 item)
         }
         return FALSE;
     case PSYCHO_ARMOR_STOMACH:
-        return item == ITEM_SHADOW_HEART;
+        return item == ITEM_MEWTWONITE_X || item == ITEM_MEWTWONITE_Y;
     }
     return FALSE;
 }
@@ -212,6 +212,7 @@ u32 GetPsychoArmorTeraType(void)
 
 #define TAG_CURSOR  0x5A60
 #define TAG_ITEM    0x5A62   // + slot
+#define TAG_SOCKET  0x5A68
 
 enum
 {
@@ -252,26 +253,27 @@ static const struct WindowTemplate sWindowTemplates[] =
     DUMMY_WIN_TEMPLATE,
 };
 
-// where each slot is on Armored Mewtwo (its picture: 64x64 around MON_X, MON_Y); its hands are on its sides, the
-// left one on the screen's right
+// Armored Mewtwo's picture, shown at twice its size (128x128) around MON_X, MON_Y, and where each slot is on it:
+// SLOT_AT(x, y) is a point of the 64x64 picture. Its hands are on its sides, the left one on the screen's right.
 #define MON_X 72
-#define MON_Y 76
+#define MON_Y 84
+#define SLOT_AT(x, y) {MON_X + ((x) - 32) * 2, MON_Y + ((y) - 32) * 2}
 static const s16 sSlotPos[PSYCHO_ARMOR_SLOTS][2] =
 {
-    [PSYCHO_ARMOR_CHEST]      = {MON_X, MON_Y - 4},
-    [PSYCHO_ARMOR_LEFT_HAND]  = {MON_X + 46, MON_Y + 8},
-    [PSYCHO_ARMOR_RIGHT_HAND] = {MON_X - 46, MON_Y + 8},
-    [PSYCHO_ARMOR_HEAD]       = {MON_X, MON_Y - 46},
-    [PSYCHO_ARMOR_STOMACH]    = {MON_X, MON_Y + 36},
+    [PSYCHO_ARMOR_HEAD]       = SLOT_AT(42, 8),    // the helmet
+    [PSYCHO_ARMOR_CHEST]      = SLOT_AT(40, 27),   // the chest plate
+    [PSYCHO_ARMOR_STOMACH]    = SLOT_AT(40, 41),   // the waist
+    [PSYCHO_ARMOR_RIGHT_HAND] = SLOT_AT(24, 43),
+    [PSYCHO_ARMOR_LEFT_HAND]  = SLOT_AT(54, 43),
 };
 // moving the cursor: [slot][up, down, left, right]
 static const u8 sSlotMoves[PSYCHO_ARMOR_SLOTS][4] =
 {
-    [PSYCHO_ARMOR_CHEST]      = {PSYCHO_ARMOR_HEAD, PSYCHO_ARMOR_STOMACH, PSYCHO_ARMOR_RIGHT_HAND, PSYCHO_ARMOR_LEFT_HAND},
-    [PSYCHO_ARMOR_LEFT_HAND]  = {PSYCHO_ARMOR_HEAD, PSYCHO_ARMOR_STOMACH, PSYCHO_ARMOR_CHEST, PSYCHO_ARMOR_LEFT_HAND},
-    [PSYCHO_ARMOR_RIGHT_HAND] = {PSYCHO_ARMOR_HEAD, PSYCHO_ARMOR_STOMACH, PSYCHO_ARMOR_RIGHT_HAND, PSYCHO_ARMOR_CHEST},
     [PSYCHO_ARMOR_HEAD]       = {PSYCHO_ARMOR_HEAD, PSYCHO_ARMOR_CHEST, PSYCHO_ARMOR_RIGHT_HAND, PSYCHO_ARMOR_LEFT_HAND},
+    [PSYCHO_ARMOR_CHEST]      = {PSYCHO_ARMOR_HEAD, PSYCHO_ARMOR_STOMACH, PSYCHO_ARMOR_RIGHT_HAND, PSYCHO_ARMOR_LEFT_HAND},
     [PSYCHO_ARMOR_STOMACH]    = {PSYCHO_ARMOR_CHEST, PSYCHO_ARMOR_STOMACH, PSYCHO_ARMOR_RIGHT_HAND, PSYCHO_ARMOR_LEFT_HAND},
+    [PSYCHO_ARMOR_RIGHT_HAND] = {PSYCHO_ARMOR_CHEST, PSYCHO_ARMOR_RIGHT_HAND, PSYCHO_ARMOR_RIGHT_HAND, PSYCHO_ARMOR_STOMACH},
+    [PSYCHO_ARMOR_LEFT_HAND]  = {PSYCHO_ARMOR_CHEST, PSYCHO_ARMOR_LEFT_HAND, PSYCHO_ARMOR_STOMACH, PSYCHO_ARMOR_LEFT_HAND},
 };
 
 static const u8 *const sSlotNames[PSYCHO_ARMOR_SLOTS] =
@@ -284,11 +286,11 @@ static const u8 *const sSlotNames[PSYCHO_ARMOR_SLOTS] =
 };
 static const u8 *const sSlotTakes[PSYCHO_ARMOR_SLOTS] =
 {
-    [PSYCHO_ARMOR_CHEST]      = COMPOUND_STRING("Takes Mewtwonite\nX or Y. Armored\nMewtwo can Mega\nEvolve with it."),
+    [PSYCHO_ARMOR_CHEST]      = COMPOUND_STRING("Takes the Shadow\nHeart. Armored\nMewtwo becomes\nShadow Armored."),
     [PSYCHO_ARMOR_LEFT_HAND]  = COMPOUND_STRING("Takes a Z-Crystal\nfor Armored\nMewtwo's Z-Move."),
     [PSYCHO_ARMOR_RIGHT_HAND] = COMPOUND_STRING("Takes the Wishing\nStar. Armored\nMewtwo can Dynamax\nafter its Mega or\nZ-Move, too."),
     [PSYCHO_ARMOR_HEAD]       = COMPOUND_STRING("Takes 50 Tera\nShards of one type:\nArmored Mewtwo's\nTera Type."),
-    [PSYCHO_ARMOR_STOMACH]    = COMPOUND_STRING("Takes the Shadow\nHeart. Armored\nMewtwo becomes\nShadow Armored."),
+    [PSYCHO_ARMOR_STOMACH]    = COMPOUND_STRING("Takes Mewtwonite\nX or Y. Armored\nMewtwo can Mega\nEvolve with it."),
 };
 
 enum
@@ -312,6 +314,7 @@ struct ArmorScreen
     u8 listWindowId;
     u16 monSpriteId;
     u8 itemSpriteIds[PSYCHO_ARMOR_SLOTS];
+    u8 socketSpriteIds[PSYCHO_ARMOR_SLOTS];
     void (*exitCallback)(void);
     struct ListMenuItem items[MAX_LIST + 2];
     u8 itemNames[MAX_LIST + 1][ITEM_NAME_LENGTH + 8];
@@ -359,6 +362,33 @@ static void BuildCursorTiles(void)
         SetCursorPixel(30 - i, 1, 2); SetCursorPixel(30, i + 1, 2);
         SetCursorPixel(i + 1, 30, 2); SetCursorPixel(1, 30 - i, 2);
         SetCursorPixel(30 - i, 30, 2); SetCursorPixel(30, 30 - i, 2);
+    }
+}
+
+// an empty slot: a small socket on the armour (16x16, drawn here)
+static u32 sSocketTiles[4 * 8];
+static const u16 sSocketPal[16] = {RGB(0, 0, 0), RGB(4, 5, 9), RGB(14, 24, 31), RGB(8, 12, 20)};
+static const struct OamData sSocketOam = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+static const struct SpriteTemplate sSocketTemplate =
+{
+    .tileTag = TAG_SOCKET, .paletteTag = TAG_SOCKET, .oam = &sSocketOam, .anims = gDummySpriteAnimTable,
+    .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+
+static void BuildSocketTiles(void)
+{
+    s32 x, y;
+
+    memset(sSocketTiles, 0, sizeof(sSocketTiles));
+    for (y = 0; y < 16; y++)
+    {
+        for (x = 0; x < 16; x++)
+        {
+            s32 dx = 2 * x - 15, dy = 2 * y - 15, d = dx * dx + dy * dy;   // (twice the distance from the middle)^2
+            u32 color = d <= 49 ? 3 : d <= 100 ? 2 : d <= 169 ? 1 : 0;
+            u32 tile = (y / 8) * 2 + x / 8;
+            sSocketTiles[tile * 8 + (y % 8)] |= color << ((x % 8) * 4);
+        }
     }
 }
 
@@ -417,6 +447,13 @@ static void CB2_PsychoArmor(void)
     }
 
     BuildCursorTiles();
+    BuildSocketTiles();
+    {
+        struct SpriteSheet sheet = {sSocketTiles, sizeof(sSocketTiles), TAG_SOCKET};
+        struct SpritePalette pal = {sSocketPal, TAG_SOCKET};
+        LoadSpriteSheet(&sheet);
+        LoadSpritePalette(&pal);
+    }
     {
         struct SpriteSheet sheet = {sCursorTiles, sizeof(sCursorTiles), TAG_CURSOR};
         struct SpritePalette pal = {sCursorPal, TAG_CURSOR};
@@ -426,7 +463,10 @@ static void CB2_PsychoArmor(void)
     sArmor->cursorSpriteId = CreateSprite(&sCursorTemplate, sSlotPos[0][0], sSlotPos[0][1], 0);
     sArmor->monSpriteId = 0xFFFF;
     for (i = 0; i < PSYCHO_ARMOR_SLOTS; i++)
+    {
         sArmor->itemSpriteIds[i] = MAX_SPRITES;
+        sArmor->socketSpriteIds[i] = CreateSprite(&sSocketTemplate, sSlotPos[i][0], sSlotPos[i][1], 1);
+    }
     sArmor->listTaskId = TASK_NONE;
     sArmor->listWindowId = WINDOW_NONE;
     RefreshSprites();
@@ -468,7 +508,10 @@ static void RefreshSprites(void)
     bool32 shiny = FALSE;
 
     if (sArmor->monSpriteId != 0xFFFF)
+    {
+        FreeOamMatrix(gSprites[sArmor->monSpriteId].oam.matrixNum);
         FreeAndDestroyMonPicSprite(sArmor->monSpriteId);
+    }
     if (wearer != NULL)
     {
         species = GetBoxMonData(wearer, MON_DATA_SPECIES);
@@ -481,7 +524,15 @@ static void RefreshSprites(void)
     }
     sArmor->monSpriteId = CreateMonPicSprite(species, shiny, personality, TRUE, MON_X, MON_Y, 0, species);   // (its palette's tag: the species)
     if (sArmor->monSpriteId != 0xFFFF)
-        gSprites[sArmor->monSpriteId].oam.priority = 2;
+    {
+        struct Sprite *sprite = &gSprites[sArmor->monSpriteId];
+        sprite->oam.priority = 2;
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;   // twice its size
+        sprite->oam.matrixNum = AllocOamMatrix();
+        sprite->affineAnimPaused = TRUE;
+        SetOamMatrix(sprite->oam.matrixNum, Q_8_8(0.5), 0, 0, Q_8_8(0.5));
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
+    }
 
     for (i = 0; i < PSYCHO_ARMOR_SLOTS; i++)
     {
@@ -492,6 +543,8 @@ static void RefreshSprites(void)
             DestroySprite(&gSprites[sArmor->itemSpriteIds[i]]);
             sArmor->itemSpriteIds[i] = MAX_SPRITES;
         }
+        if (sArmor->socketSpriteIds[i] != MAX_SPRITES)
+            gSprites[sArmor->socketSpriteIds[i]].invisible = (GetPsychoArmorSlot(i) != ITEM_NONE);
         if (GetPsychoArmorSlot(i) != ITEM_NONE)
         {
             sArmor->itemSpriteIds[i] = AddItemIconSprite(TAG_ITEM + i, TAG_ITEM + i, GetPsychoArmorSlot(i));
@@ -522,17 +575,6 @@ static void DrawScreen(void)
 
     FillWindowPixelBuffer(WIN_MAIN, PIXEL_FILL(COL_CLEAR));
     PrintAt(COMPOUND_STRING("PSYCHO ARMOR"), FONT_NORMAL, 8, 2, sTextColors);
-
-    // the slots' frames (behind Armored Mewtwo and the items in them)
-    for (i = 0; i < PSYCHO_ARMOR_SLOTS; i++)
-    {
-        s32 x = sSlotPos[i][0] - 13, y = sSlotPos[i][1] - 13;
-        u32 color = GetPsychoArmorSlot(i) != ITEM_NONE ? COL_STEEL : COL_STEEL_DARK;
-        FillRect(x, y, 26, 1, color);
-        FillRect(x, y + 25, 26, 1, color);
-        FillRect(x, y, 1, 26, color);
-        FillRect(x + 25, y, 1, 26, color);
-    }
 
     // the panel: who wears it, the slot, what's in it
     FillRect(140, 16, 1, 128, COL_STEEL_DARK);
@@ -688,7 +730,7 @@ static void Equip(u32 item)
     RefreshSprites();
     PlaySE(SE_EXP_MAX);
     CopyItemName(item, gStringVar1);
-    if (slot == PSYCHO_ARMOR_STOMACH && FindWearer() != NULL)
+    if (slot == PSYCHO_ARMOR_CHEST && FindWearer() != NULL)
         ShowMessage(COMPOUND_STRING("The {STR_VAR_1} went into the armor.\nIt's Shadow Armored Mewtwo now!"));
     else
         ShowMessage(COMPOUND_STRING("You put the {STR_VAR_1}\ninto the armor."));
@@ -755,7 +797,10 @@ static void Task_Armor(u8 taskId)
             void (*exitCallback)(void) = sArmor->exitCallback;
             CloseWindowOnTop();
             if (sArmor->monSpriteId != 0xFFFF)
+            {
+                FreeOamMatrix(gSprites[sArmor->monSpriteId].oam.matrixNum);
                 FreeAndDestroyMonPicSprite(sArmor->monSpriteId);
+            }
             Free(sArmor);
             sArmor = NULL;
             FreeAllWindowBuffers();
