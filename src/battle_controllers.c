@@ -2539,7 +2539,8 @@ static const struct OamData sOamData_TrainerPicOverlay =
 void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 position)
 {
     const struct TrainerFrontPicInfo *info;
-    struct SpriteTemplate template = {0};
+    static struct SpriteTemplate sTemplates[MAX_BATTLERS_COUNT]; // a sprite keeps its template: not on the stack
+    struct SpriteTemplate *template;
     struct CompressedSpriteSheet sheet;
     struct SpritePalette palette;
     u8 overlayId;
@@ -2565,22 +2566,29 @@ void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 
     }
     sheet.data = info->overlayData; sheet.size = TRAINER_BIG_PIC_SIZE; sheet.tag = tag;
     palette.data = info->overlayPalette; palette.tag = tag;
-    if (LoadCompressedSpriteSheet(&sheet) == 0xFFFF) // no room for its tiles: the picture shows without it
+    LoadCompressedSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(tag) == TAG_NONE) // no room for its tiles: the picture shows without it
         return;
     if (LoadSpritePalette(&palette) == 0xFF)
     {
         FreeSpriteTilesByTag(tag);
         return;
     }
-    template.tileTag = tag;
-    template.paletteTag = tag;
-    template.oam = &sOamData_TrainerPicOverlay;
-    template.anims = gDummySpriteAnimTable;
-    template.affineAnims = gDummySpriteAffineAnimTable;
-    template.callback = SpriteCB_TrainerPicOverlay;
-    overlayId = CreateSpriteAtEnd(&template, gSprites[spriteId].x, gSprites[spriteId].y, gSprites[spriteId].subpriority);
+    template = &sTemplates[position];
+    *template = (struct SpriteTemplate){0};
+    template->tileTag = tag;
+    template->paletteTag = tag;
+    template->oam = &sOamData_TrainerPicOverlay;
+    template->anims = gDummySpriteAnimTable;
+    template->affineAnims = gDummySpriteAffineAnimTable;
+    template->callback = SpriteCB_TrainerPicOverlay;
+    overlayId = CreateSpriteAtEnd(template, gSprites[spriteId].x, gSprites[spriteId].y, gSprites[spriteId].subpriority);
     if (overlayId == MAX_SPRITES)
+    {
+        FreeSpriteTilesByTag(tag);
+        FreeSpritePaletteByTag(tag);
         return;
+    }
     gSprites[overlayId].sLeader = spriteId;
     gSprites[overlayId].sLeaderTile = gSprites[spriteId].oam.tileNum;
     gSprites[overlayId].sTag = tag;
