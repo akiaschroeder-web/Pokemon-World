@@ -376,7 +376,7 @@ PARTNER_PICS = [
     # Sinnoh: Cynthia recoloured on Cheryl's back (shadow_gfx.py, sinnoh_backs); Barry has his own
     ('partner_cynthia', 'front_pics/sinnoh/champion_cynthia.png', 'back_pics/pw_shadow_cynthia.png', 'Hoenn'),
     # Unova: Black 2's fronts; Cheren's, Bianca's and Hugh's backs are Black 2's own (bw/backpics.py, four frames),
-    # N's is made on Hugh's (bw/n_back.py)
+    # N's is cut from the owner's N sheet (side_story_gfx.py save_n_back)
     ('partner_cheren', 'front_pics/unova2/97_leader.png', 'back_pics/pw_shadow_cheren.png', 'Hoenn'),
     ('partner_bianca', 'front_pics/unova2/38_pkmn_trainer.png', 'back_pics/pw_shadow_bianca.png', 'Hoenn'),
     ('partner_hugh', 'front_pics/unova2/127_pkmn_trainer.png', 'back_pics/pw_shadow_hugh.png', 'Hoenn'),

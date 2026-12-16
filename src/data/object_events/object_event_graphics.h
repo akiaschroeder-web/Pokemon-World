@@ -507,6 +507,8 @@ const u32 gObjectEventPic_PwSideIrida[] = INCGFX_U32("graphics/object_events/pic
 const u16 gObjectEventPal_PwSideIrida[] = INCGFX_U16("graphics/object_events/palettes/pw_side_irida.pal", ".gbapal");
 const u32 gObjectEventPic_PwSideKieran[] = INCGFX_U32("graphics/object_events/pics/people/pw_side/kieran.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PwSideKieran[] = INCGFX_U16("graphics/object_events/palettes/pw_side_kieran.pal", ".gbapal");
+const u32 gObjectEventPic_PwSideN[] = INCGFX_U32("graphics/object_events/pics/people/pw_side/n.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_PwSideN[] = INCGFX_U16("graphics/object_events/palettes/pw_side_n.pal", ".gbapal");
 const u32 gObjectEventPic_PwSideWardenIngoUnova[] = INCGFX_U32("graphics/object_events/pics/people/pw_side/warden_ingo_unova.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_PwSideWardenIngoUnova[] = INCGFX_U16("graphics/object_events/palettes/pw_side_warden_ingo_unova.pal", ".gbapal");
 // END PW_SIDE_GFX

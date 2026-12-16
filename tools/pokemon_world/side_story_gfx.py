@@ -1205,8 +1205,63 @@ KIERAN_BODY_TOP = {'8': (146, 165, 225), '9': (56, 56, 120)}          # the shir
 KIERAN_BODY_LEGS = {'b': (56, 56, 120), 'c': (38, 48, 73), 'd': (20, 24, 40)}   # khaki shorts: dark blue
 
 
+
+# N: the owner's Gen 3 style sheet (n_gen3.png, a 2x upscale). Its fourth row of cells (y 128-191) starts with the
+# nine Gen 3 walk frames (down, up, left, two steps of each), used as they are, for N outside Unova.
+# The bottom row is his battle back: five 80x80 frames (standing, then the throw); frames 1, 3, 4 and 5 become the
+# four 64x64 frames of the multi-battle partner back, shrunk 80 -> 64 like Black 2's backs (bw/backpics.py).
+N_SHEET = os.path.join(SRC, 'n_gen3.png')
+
+
+def n_overworld():
+    im = Image.open(N_SHEET).convert('RGBA')
+    bg = im.getpixel((0, 0))
+    frames = []
+    for i in range(9):
+        f = im.crop((32 * i, 128, 32 * i + 32, 192)).resize((16, 32), Image.NEAREST)
+        f.putdata([(0, 0, 0, 0) if p == bg else p for p in f.getdata()])
+        frames.append(f)
+    return frames
+
+
+def _scale_80_64(src, pal):
+    """80x80 -> 64x64 as bw/trainers.py scale_square does: each pixel takes the colour covering most of it, dark
+    (outline) colours weighted up so outlines survive."""
+    out = bytearray(64 * 64)
+    f = 80 / 64
+    for y in range(64):
+        for x in range(64):
+            votes = {}
+            y0, y1, x0, x1 = y * f, (y + 1) * f, x * f, (x + 1) * f
+            for sy in range(int(y0), min(80, int(y1 + 0.999))):
+                wy = min(y1, sy + 1) - max(y0, sy)
+                for sx in range(int(x0), min(80, int(x1 + 0.999))):
+                    wx = min(x1, sx + 1) - max(x0, sx)
+                    c = src[sy * 80 + sx]
+                    dark = c and sum(v >> 3 for v in pal[c]) < 24
+                    votes[c] = votes.get(c, 0) + wx * wy * (1.35 if dark else 1.0)
+            out[y * 64 + x] = max(votes, key=votes.get)
+    return bytes(out)
+
+
+def save_n_back():
+    im = Image.open(N_SHEET).convert('RGB')
+    bg = im.getpixel((10, 470))
+    cells = [im.crop((2 + 162 * i, 386, 162 + 162 * i, 546)).resize((80, 80), Image.NEAREST) for i in (0, 2, 3, 4)]
+    cols = sorted({c for f in cells for c in f.getdata()} - {bg})
+    assert len(cols) <= 15, len(cols)
+    pal = [(144, 200, 144)] + [tuple(v & ~7 for v in c) for c in cols]
+    out = Image.new('P', (64, 256), 0)
+    out.putpalette([v for c in pal + [(0, 0, 0)] * (16 - len(pal)) for v in c])
+    for k, f in enumerate(cells):
+        idx = bytes(0 if c == bg else 1 + cols.index(c) for c in f.getdata())
+        small = _scale_80_64(idx, pal)
+        out.paste(Image.frombytes('P', (64, 64), small), (0, 64 * k))
+    out.save(os.path.join(ROOT, 'graphics/trainers/back_pics/pw_shadow_n.png'))
+
+
 CHARACTERS = {'carmine': carmine, 'perrin': perrin, 'volo': volo, 'ingo': ingo, 'emmet': emmet, 'warden_ingo': warden_ingo, 'sada': sada,
-              'adaman': adaman, 'irida': irida, 'kieran': kieran}
+              'adaman': adaman, 'irida': irida, 'kieran': kieran, 'n': n_overworld}
 
 
 def save(name, frames):
@@ -1316,6 +1371,7 @@ if __name__ == '__main__':
             save_genv(n, make())
         save_trainer('warden_ingo', warden_trainer())
         save_hisui_fronts()
+        save_n_back()
         register()
         register_trainers()
         register()
