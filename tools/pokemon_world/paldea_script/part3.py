@@ -121,6 +121,14 @@ Scene("Giant Chasm — systems normal", "Giant Chasm, the crater's centre", [
                   "deal I don't understand yet about this place."),
       ("NEMONA", "Yes! Obviously! Arven? ...Arven?"),
       ("ARVEN", "...Fine. Yeah. You can come. But you're not cooking.")),
+    T("PaldeaChasm_ScarletBook",
+      ("AI SADA", "{PLAYER}. Before anything else, I'd like you to have this."),
+      ("AI SADA", "The Scarlet Book. An old expedition journal from Paldea's Great Crater. It's where Professor "
+                  "Sada's research began. I carried a copy through the machine."),
+      ("AI SADA", "Its author saw things no one believed. Perhaps you'll see more of them."),
+      (None, "{PLAYER} received the Scarlet Book!")),
+    N("ITEM_SCARLET_BOOK (a new Key Item: 'An old journal of an expedition into Paldea's Great Crater, written by "
+      "an explorer named Heath. Its pages are full of strange Pokémon from the distant past.')"),
     N("Penny laughs. Nemona laughs louder. Even Arven almost smiles. The vortex above the crystal shrinks to a "
       "small, spinning glimmer, but doesn't close. Penny glances at it and says nothing."),
     T("PaldeaChasm_Thanks",
@@ -131,5 +139,49 @@ Scene("Giant Chasm — systems normal", "Giant Chasm, the crater's centre", [
     N("FLAG_PW_PALDEA_DONE is set. The trio and AI Sada stay at the camp in the crater for now; after this, "
       "Nemona offers a daily battle there (a rematch at the strongest level band, Lv 64-68). The glimmer stays "
       "above the crystal: the Paldea story is done for now, with room to continue later."),
+]),
+
+Scene("Nacrene City — the Violet Book", "Nacrene City, the museum's library", [
+    N("Trigger: talk to Lenora in the Nacrene Museum's library with the Scarlet Book in the Bag (any time "
+      "after Part 3)."),
+    T("PaldeaLenora_Book",
+      ("LENORA", "{PLAYER}! What's that you're carrying? May I see? Oh my."),
+      ("LENORA", "Heath! I know that name! A Paldean explorer who went down into the Great Crater, centuries ago."),
+      ("LENORA", "Most people think his journals are fairy tales. But our library has a copy of the other one!"),
+      ("LENORA", "There were two. The Scarlet Book tells of Pokémon from the distant past. The Violet Book tells "
+                 "of Pokémon from a distant future. Nobody knows how he saw both."),
+      ("LENORA", "Here. A Trainer who carries one should carry the pair. Bring it back one day and tell me what "
+                 "you found!"),
+      (None, "{PLAYER} received the Violet Book!")),
+    N("ITEM_VIOLET_BOOK (a new Key Item: 'A copy of the explorer Heath's other journal of Paldea's Great Crater. "
+      "Its pages are full of strange, metallic Pokémon from the distant future.') Later talks: Lenora asks if "
+      "the player has found anything from the Violet Book yet, and after the future rift opens, she wants to "
+      "hear all about it."),
+]),
+
+Scene("Giant Chasm — the future rift", "Giant Chasm, the crater's centre", [
+    N("Trigger: stand by the glimmer above the Tera crystal with the Violet Book in the Bag, any time after "
+      "Part 3, as long as Shadow Mission 10 is not active (VAR_PW_SHADOW_MISSION isn't Unova Mission 10). "
+      "During Mission 10 the book's pages only flutter: 'The Violet Book's pages flutter. Something is holding "
+      "the rift shut.'"),
+    N("The Violet Book glows in the player's hands [palette tint, violet]. The glimmer spins faster and "
+      "opens into a vortex again, its light cold and blue this time [ShakeScreen]. Through it: the same crater, "
+      "but full of metal and light [camera pan up]."),
+    N("Shapes burst out and scatter into the forest: a rolling metal tusk, a flash of icy wings, a pair of "
+      "great iron fists [cry: Iron Treads] [cry: Iron Bundle] [ShakeCamera]. FLAG_PW_PALDEA_FUTURE is set: from "
+      "now on Iron Treads, Iron Bundle, Iron Hands, Iron Jugulis, Iron Moth, Iron Thorns and Iron Valiant "
+      "appear wild in Giant Chasm's crater forest as well."),
+    N("Branch: AI Sada and the trio are at the camp (before the Unova Shadow chapter's Mission 10):"),
+    T("PaldeaRift_Sada",
+      ("PENNY", "That's not the past. Those are... future Paradox Pokémon. Like the ones in Violet's records."),
+      ("AI SADA", "The book carries the crater's other half. The future. Professor Sada always wondered about it."),
+      ("ARVEN", "Great. Now we've got both. Mom would've loved this."),
+      ("NEMONA", "Future Pokémon to battle! {PLAYER}, you're the best!")),
+    N("Branch: after the Unova Shadow chapter (AI Sada and Arven are gone; Nemona and Penny watch the rift):"),
+    T("PaldeaRift_After",
+      ("PENNY", "Future Paradox Pokémon. From the Violet Book. The rift answered it."),
+      ("PENNY", "...If it can open for a book, maybe it can open for Arven, too. Someday."),
+      ("NEMONA", "It will. And when it does, we'll be right here. With some new friends to battle!")),
+    N("The vortex shrinks back to its glimmer. FLAG_PW_PALDEA_FUTURE stays set."),
 ]),
 ]

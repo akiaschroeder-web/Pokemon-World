@@ -68,6 +68,31 @@ Scene("Castelia — three people on a pier", "Castelia City, the piers", [
       (None, "The Pokémon from the ship have spread across Unova. Paldean Pokémon can now be found in the "
              "wild.")),
     N("FLAG_PW_PALDEA_WILD is set."),
+    N("Nemona looks at the player again, then digs in her bag [emote !]."),
+    T("PaldeaDocks_Starter",
+      ("NEMONA", "Oh! One thing didn't go in the sea! The academy's partner Pokémon were in my bag, not the hold."),
+      ("NEMONA", "Three of them. They were going to Blueberry's new students. But I think one of them already picked "
+                 "you. Look at it!"),
+      ("ARVEN", "Nemona, those aren't yours to give away."),
+      ("NEMONA", "Director Clavell said to give them to promising Trainers! That's exactly what I'm doing!"),
+      ("NEMONA", "So? Sprigatito, Fuecoco or Quaxly? Take your time. Actually, don't. I want to battle it.")),
+    N("Choice menu: Sprigatito / Fuecoco / Quaxly, each shown with its picture and cry, then 'Are you sure?' Yes / "
+      "No. The player receives the one they pick at the band's bottom level, with its Hidden Ability off and a "
+      "Poké Ball. VAR_PW_PALDEA_STARTER keeps which one (1 Sprigatito, 2 Fuecoco, 3 Quaxly); Nemona keeps the "
+      "one strong against it, as in Scarlet and Violet."),
+    T("PaldeaDocks_StarterGot",
+      (None, "{PLAYER} received {STR_VAR_1} from Nemona!"),
+      ("NEMONA", "Then I'll take {STR_VAR_2}! It's strong against yours. That's how rivals work!"),
+      ("PENNY", "...She's been waiting all year to say that.")),
+    T("PaldeaDocks_TeraOrb",
+      ("NEMONA", "Oh, and you'll need this. Every student in Paldea gets one."),
+      (None, "{PLAYER} received the Tera Orb!"),
+      ("NEMONA", "It lets your Pokémon Terastallize! Once per battle. It shines like a crystal when it does!"),
+      ("PENNY", "It recharges at a Pokémon Center. Um. It only works with Tera energy around. Which, thanks to "
+                "the crystal, is... everywhere in Unova now."),
+      ("ARVEN", "Great. Now everyone in Unova can do it.")),
+    N("ITEM_TERA_ORB is given (the expansion's Tera Orb: one Terastallization per battle, recharged at a Pokémon "
+      "Center). FLAG_PW_PALDEA_STARTER is set."),
 ]),
 
 Scene("Castelia — black uniforms", "Castelia City, the piers", [
@@ -84,7 +109,8 @@ Scene("Castelia — black uniforms", "Castelia City, the piers", [
       ("NEMONA", "It's still a battle. I'll take it!")),
     N("Multi battle: the player and Nemona against both grunts. Nemona's team at this point: Pawmot, Lycanroc "
       "and her starter's final form (Skeledirge, Meowscarada or Quaquaval: the one strong against the "
-      "player's starter, as in Scarlet), at the top of the level band. Each grunt has two Pokémon from "
+      "Paldean starter Nemona just gave the player), at the top of the level band. In the Paldea story Nemona, "
+      "Penny and Arven only Terastallize their aces (Nemona her starter, to its own type), never anything else. Each grunt has two Pokémon from "
       "black/white Plasma's lists (Watchog, Liepard, Scraggy, Trubbish, Sandile, Golbat)."),
     B("PaldeaDocks_GruntA", "TRAINER_PW_PALDEA_PLASMA_DOCKS_A", "Neo Team Plasma Grunt",
       "Colress wants that crystal more than anything. You won't get it back.",
