@@ -85,6 +85,7 @@ static const struct B2Rewrite sB2Rewrites[] =
     {457, 37, B2RW_HERO, CHAR_NONE, COMPOUND_STRING("I will set off on another journey. There are still many Pokémon in the world I should talk to. And there was a Trainer I wanted to thank. Now I have.")},   // zone 278
     {272, 10, B2RW_HERO, CHAR_NONE, COMPOUND_STRING("N: Zekrom remembers you. It has recognized you as a hero once again! As a Trainer with a will strong enough to change the world!")},   // zone 213
     {272, 13, B2RW_HERO, CHAR_NONE, COMPOUND_STRING("N: Reshiram remembers you. It has recognized you as a hero once again! As a Trainer with a will strong enough to change the world!")},   // zone 213
+    {272, 16, B2RW_N_KEPT, CHAR_NONE, COMPOUND_STRING("N: You would leave my friend at my side? It came here to meet you, you know.\p...Thank you, {PLAYER}. You let it choose its own path. That is the kind of Trainer you are.\pI have something to tell you. Go to the Giant Chasm! Kyurem has returned. That's what my friend has told me.")},   // zone 213
     {619, 0, B2RW_HERO_HOME, CHAR_NONE, COMPOUND_STRING("Welcome home, dear! You're really home!")},   // zone 390
     {619, 1, B2RW_HERO_HOME, CHAR_NONE, COMPOUND_STRING("Look at you! Off to a far-away region, and back with a Champion's look in your eye!")},   // zone 390
     {619, 2, B2RW_HERO_HOME, CHAR_NONE, COMPOUND_STRING("You're staying for dinner, right?")},   // zone 390

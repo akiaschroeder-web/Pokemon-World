@@ -1759,6 +1759,7 @@
 #define FLAG_PW_UNOVA_TIME_SKIP                     (PW_FLAGS_START + 0xE1)   // Unova is Black 2's from now on
 #define FLAG_PW_UNOVA2_BIANCA_CALL                  (PW_FLAGS_START + 0xE2)   // Bianca called you to Aspertia
 #define FLAG_PW_UNOVA2_CLEAR                        (PW_FLAGS_START + 0xE3)   // Black 2's League beaten
+#define FLAG_PW_N_KEPT_DRAGON                       (PW_FLAGS_START + 0xE4)   // the player let N keep Zekrom at Dragonspiral Tower
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

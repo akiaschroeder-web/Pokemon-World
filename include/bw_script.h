@@ -59,6 +59,8 @@ void BwScript_SkipUnovaOpening(void);  // a visitor: Black's Nuvema opening coun
 // the PWT's desk scripts (bw_cmds_g.inc)
 void B2Pwt_Unlocked(struct ScriptContext *ctx);
 void B2Pwt_FirstVisit(struct ScriptContext *ctx);
+void PW_NDragonBattle(struct ScriptContext *ctx);
+void PW_NDragonKeep(struct ScriptContext *ctx);
 void B2Pwt_Choose(struct ScriptContext *ctx);
 void B2Pwt_Begin(struct ScriptContext *ctx);
 void B2Pwt_Round(struct ScriptContext *ctx);

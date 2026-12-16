@@ -23,9 +23,10 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.join(ROOT, 'src', 'data', 'b2_rewrites.h')
 
 # conditions (src/pw_met.c)
-ALL, STRANGER, KNOWN, HERO, HERO_HOME, HERO_AWAY, NOT_HERO, ALL_REGION = (
+ALL, STRANGER, KNOWN, HERO, HERO_HOME, HERO_AWAY, NOT_HERO, ALL_REGION, N_KEPT = (
     'B2RW_ALL', 'B2RW_STRANGER', 'B2RW_KNOWN', 'B2RW_HERO', 'B2RW_HERO_HOME', 'B2RW_HERO_AWAY', 'B2RW_NOT_HERO',
-    'B2RW_ALL_REGION')   # ALL_REGION: anyone, with the player's start region's name in {STR_VAR_3}
+    'B2RW_ALL_REGION', 'B2RW_N_KEPT')   # ALL_REGION: anyone, with the player's start region's name in {STR_VAR_3};
+                                  # N_KEPT: the player let N keep Zekrom (FLAG_PW_N_KEPT_DRAGON)
 NONE = 'CHAR_NONE'
 
 # (zone, line, condition, character, expect, text)
@@ -258,6 +259,12 @@ R = [
      "N: Zekrom remembers you. It has recognized you as a hero once again! As a Trainer with a will strong enough to change the world!"),
     (213, 13, HERO, NONE, 'Reshiram has recognized you',
      "N: Reshiram remembers you. It has recognized you as a hero once again! As a Trainer with a will strong enough to change the world!"),
+    # N's dragon left with him (src/bw_script.c, B2NDragon): no battle, so his first lines are skipped and this one
+    # leads into his news of Kyurem
+    (213, 16, N_KEPT, NONE, 'Go to the Giant Chasm',
+     "N: You would leave my friend at my side? It came here to meet you, you know.|"
+     "...Thank you, {PLAYER}. You let it choose its own path. That is the kind of Trainer you are.|"
+     "I have something to tell you. Go to the Giant Chasm! Kyurem has returned. That's what my friend has told me."),
 
     # ---- Nuvema Town (family lines follow the start region) ----
     (390, 0, HERO_HOME, NONE, 'Welcome home, dear.', "Welcome home, dear! You're really home!"),

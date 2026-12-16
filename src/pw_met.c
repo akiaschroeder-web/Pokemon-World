@@ -361,6 +361,7 @@ enum
     B2RW_HERO_AWAY,    // Black's hero from another region
     B2RW_NOT_HERO,
     B2RW_ALL_REGION,   // anyone; the start region's name in gStringVar3
+    B2RW_N_KEPT,       // the player let N keep his dragon (FLAG_PW_N_KEPT_DRAGON)
 };
 #define CHAR_NONE 0xFF
 
@@ -399,6 +400,7 @@ static bool32 B2RewriteApplies(const struct B2Rewrite *r)
     case B2RW_HERO_HOME: return hero && PW_GetStartRegion() == REGION_UNOVA;
     case B2RW_HERO_AWAY: return hero && PW_GetStartRegion() != REGION_UNOVA;
     case B2RW_NOT_HERO:  return !hero;
+    case B2RW_N_KEPT:    return FlagGet(FLAG_PW_N_KEPT_DRAGON);
     }
     return TRUE;
 }

@@ -494,12 +494,40 @@ static const struct { u16 file; u16 from, to; } sB2Skips[] =
     {854, 0x0676, 0x06ae},
 };
 
+// Pokémon World: N's dragon at the top of Dragonspiral Tower (zone 213, script file 426, script 3).
+// Black 2 has the player battle it (a wild battle, Lv. 70) to catch it. Talking to it first asks
+// (PW_Unova2_EventScript_NDragon): battle it, or let it stay N's. Staying, the script skips the battle
+// as if it had ended with a catch (the dragon's flag 667 set, so it's gone for good) but with a result
+// that's none of Black 2's (3): N comes in, his "recognized you" lines are skipped for our own (line 16's
+// rewrite, b2_rewrites.py), and the dragon leaves when he does.
+#define B2_N_DRAGON_FILE 426
+enum { N_DRAGON_ASK, N_DRAGON_BATTLE, N_DRAGON_KEEP };
+static u8 sNDragonChoice;
+static void SetActorVisible(u16 actor, bool32 visible);
+
+void PW_NDragonBattle(struct ScriptContext *ctx) { sNDragonChoice = N_DRAGON_BATTLE; }
+void PW_NDragonKeep(struct ScriptContext *ctx)   { sNDragonChoice = N_DRAGON_KEEP; }
+
+static void B2NDragon(struct BwFrame *f)
+{
+    if (sNDragonChoice != N_DRAGON_KEEP || f->code != BW_TAB(ScriptFiles)[B2_N_DRAGON_FILE].data)
+        return;
+    switch (f->pc)
+    {
+    case 0x037a: case 0x0399: f->pc = 0x03bc; break;                       // the wild battle (Zekrom, Reshiram): to the catch's flag
+    case 0x03de: BwVarSet(0x8010, 3); f->pc = 0x03e2; break;               // WildBattleGetResult: ours, "kept"
+    case 0x05f8: SetActorVisible(0, FALSE); break;                         // N leaves: his dragon with him
+    case 0x046f: SetActorVisible(0, FALSE); sNDragonChoice = N_DRAGON_ASK; break;   // the end
+    }
+}
+
 static void B2Skip(struct BwFrame *f)
 {
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sB2Skips); i++)
         if (f->pc == sB2Skips[i].from && f->code == BW_TAB(ScriptFiles)[sB2Skips[i].file].data)
             f->pc = sB2Skips[i].to;
+    B2NDragon(f);
 }
 
 // --- text
@@ -620,6 +648,7 @@ extern const u8 PW_Unova2_EventScript_FollowerTalk[];
 extern const u8 PW_Unova2_EventScript_PwtLeft[], PW_Unova2_EventScript_PwtRight[];   // the PWT's desks (bw_cmds_g.inc)
 extern const u8 PW_Unova2_EventScript_JoinIntro[], PW_Unova2_EventScript_JoinLot[], PW_Unova2_EventScript_JoinOffice[];   // Join Avenue (bw_cmds_h.inc)
 extern const u8 PW_Unova2_EventScript_StarDesk[], PW_Unova2_EventScript_StarTheater[];   // Pokéstar Studios (bw_cmds_i.inc)
+extern const u8 PW_Unova2_EventScript_NDragon[];   // N's dragon at Dragonspiral Tower (unova_time_skip.inc)
 
 static u8 BorrowActor(u16 actor);
 
@@ -3721,7 +3750,9 @@ again:
                 return TRUE;
             break;
         }
-        case 0xE0: BwVarSet(Read16(), 21); break;              // GameGetVersion (Black 0x0215aa50 writes 21; White is 20)
+        case 0xE0: BwVarSet(Read16(), BW_B2 ? 23 : 21); break; // GameGetVersion (Black 0x0215aa50 writes 21; White is 20). Black 2's
+                                                                // scripts compare with their own id, 23 (White 2 is 22): it picks
+                                                                // Black 2's side of a version branch (Dragonspiral's Zekrom)
         case 0xE1: BwVarSet(Read16(), gSaveBlock2Ptr->playerGender); break;
         case 0x104: HealPlayerParty(); PW_MegaAideOnHeal(TRUE); break;   // Pokémon World: the Mega Ring aide (pw_mega_gifts.c)
         case 0x10C: // PokePartyAdd(-> given, species, form, level) (Black 0x0215bb50 -> 0x0215c510): Black gives
@@ -5589,6 +5620,14 @@ void Script_BwScript(struct ScriptContext *ctx)
         ScriptJump(ctx, PW_Unova2_EventScript_JoinOffice);
         return;
     }
+    // N's dragon (B2NDragon): ask first; the choice comes back here with sNDragonChoice set
+    if (BW_B2 && zone == 213 && scrid == 3 && sNDragonChoice == N_DRAGON_ASK)
+    {
+        ScriptJump(ctx, PW_Unova2_EventScript_NDragon);
+        return;
+    }
+    if (BW_B2 && zone == 213 && scrid == 3 && sNDragonChoice == N_DRAGON_BATTLE)
+        sNDragonChoice = N_DRAGON_ASK;
     if (!Start(ctx, FALSE))
         return;
     SetupNativeScript(ctx, BwScript_Native);

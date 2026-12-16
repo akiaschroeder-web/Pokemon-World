@@ -980,3 +980,36 @@ PW_Unova2_Text_StarTheEnd:
 	.string "THE END\pBox office: {STR_VAR_2} billion!$"
 PW_Unova2_Text_StarLevelUp:
 	.string "{PLAYER}'s star power went up!$"
+
+@ N's dragon at the top of Dragonspiral Tower (src/bw_script.c, B2NDragon): battle it, or let it stay N's
+PW_Unova2_EventScript_NDragon::
+	lock
+	msgbox PW_Unova2_Text_NDragonLooks, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PW_Unova2_EventScript_NDragonBattle
+	msgbox PW_Unova2_Text_NDragonLeave, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PW_Unova2_EventScript_NDragonKeep
+	release
+	end
+PW_Unova2_EventScript_NDragonBattle::
+	release
+	callnative PW_NDragonBattle
+	bwscript 213, 3
+	end
+PW_Unova2_EventScript_NDragonKeep::
+	release
+	setflag FLAG_PW_N_KEPT_DRAGON
+	callnative PW_NDragonKeep
+	bwscript 213, 3
+	end
+
+PW_Unova2_Text_NDragonLooks:
+	.string "Zekrom is gazing at you...\p"
+	.string "It's N's partner. The Pokémon that\n"
+	.string "once named him a hero.\p"
+	.string "It seems to be waiting to see what\n"
+	.string "you'll do.\p"
+	.string "Battle Zekrom?$"
+PW_Unova2_Text_NDragonLeave:
+	.string "Let Zekrom stay with N?\p"
+	.string "(It will stay N's partner. You won't\n"
+	.string "be able to battle it here again.)$"

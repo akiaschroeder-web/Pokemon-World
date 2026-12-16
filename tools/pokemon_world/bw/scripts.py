@@ -207,7 +207,9 @@ def flags_cleared(rom):
 
 
 def actor_new_objs(rom):
-    """objCodes BW scripts bring in with ActorNew (0x69: x, z, dir, actor, objCode, moveCode)."""
+    """objCodes BW scripts bring in with ActorNew (0x69: x, z, dir, actor, objCode, moveCode), and the
+    looks they put in the look works 0x4020 + n (0x28 VarSet: an NPC with objCode 0xA2 + n looks like
+    that; Dragonspiral Tower's N's dragon, Black 2's 364 / 365, comes only that way), on any branch."""
     out = set()
     for d in rom.narc('a/0/5/7'):
         try:
@@ -220,6 +222,9 @@ def actor_new_objs(rom):
             for op, args in walk(d, e):
                 if op == 0x69 and args[4] < 0x4000:
                     out.add(args[4])
+        for op, args in every_instruction(d, es):
+            if op == 0x28 and 0x4020 <= args[0] < 0x4030 and 0 < args[1] < 0x4000:
+                out.add(args[1])
     return out
 
 
