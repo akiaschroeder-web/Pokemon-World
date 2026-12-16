@@ -45,7 +45,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_ShadowGen_U7_Emma",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 173"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 174"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U7_HUGH_MEET",
@@ -59,7 +59,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 174"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 175"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U7_BIANCA_MEET",
@@ -73,7 +73,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 174"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 175"
     }
   ],
   "warp_events": [

@@ -52,7 +52,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 175"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 176"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U7_G11",
@@ -66,7 +66,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 175"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 176"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U7_BIANCA",
@@ -80,7 +80,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 175"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 176"
     }
   ],
   "warp_events": [

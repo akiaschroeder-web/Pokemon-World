@@ -52,7 +52,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 181"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 182"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U8_SCI",
@@ -66,7 +66,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 181"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 182"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U8_G12",
@@ -80,7 +80,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 181"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 182"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U8_NEMONA",
@@ -94,7 +94,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 182"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 183"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U8_PENNY",
@@ -108,7 +108,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 182"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 183"
     }
   ],
   "warp_events": [

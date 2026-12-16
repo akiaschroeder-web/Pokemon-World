@@ -4,8 +4,8 @@ mission is written. It plays in later Unova (Black 2's maps).
 
 Simplified from the doc (each scene plays at one spot of its map):
   1. The grunts' boat is a fade.
-  5. Later Unova's Driftveil has the PWT where the Cold Storage was: the team goes in by the old Cold Storage
-     (a fade into it from Driftveil's south end, and back out at the end).
+  5. Later Unova's Driftveil has the PWT where the Cold Storage was: the relay is in the PWT's back corridor instead
+     (the owner's choice, 2026-12-16).
   7. Hugh's battle with Grunt K is off screen.
   9. The others wait by the Pokémon Center; the wall scene plays by the east wall.
  10. The vortex, Kyuzeram's arrival, the ice ring and Emma against Ghetsis are cutscenes (flashes, cries and the
@@ -124,24 +124,29 @@ MISSIONS.append(Mission(
             If(('special', 'PW_ShadowNoFaint'), [Msg(U(4, 4)), Close()])] + Lines(4, 5) + [Finish('nemona')]),
     ]))
 
-# ---------------------------------------------------------------- 5: the old Cold Storage (from Driftveil)
-DV, COLD = 'Unova2_DriftveilCity_1', 'Unova2_ColdStorage_Z296'
+# ---------------------------------------------------------------- 5: the PWT's back corridor (Driftveil)
+# Later Unova has the PWT where the Cold Storage stood: the relay is in the staff corridor behind the PWT's lobby
+# (Z193, empty outside tournaments). Emma and Penny wait at the PWT's door; the team walks in through the lobby.
+PWT, PWT_BACK = 'Unova2_PWT', 'Unova2_PWT_Z193'
 MISSIONS.append(Mission(
-    R, 5, 'Driftveil City', 'A Plasma relay in\nthe old Cold Storage.\nPenny found it.', 'Driftveil City', 22,
-    'EXPERT_BELT', 1, 'IsClosed(SHADOW_U4)', (DV, ('warp', 0)), U(5, 1),
+    R, 5, 'Driftveil City', 'A Plasma relay\nbehind the PWT.\nPenny found it.', 'Driftveil City', 22,
+    'EXPERT_BELT', 1, 'IsClosed(SHADOW_U4)', (PWT, ('warp', 0)), U(5, 1),
     people=[
         P('penny_meet', PENNY, shown='meet', at='meet'),
-        P('zinzolin', ZINZOLIN, COLD, 45, 9, 'down', shown=('cold', 'after')),
-        P('g8a', GM, COLD, 44, 9, 'down', shown=('cold', 'after')),
-        P('g8b', GF, COLD, 46, 9, 'down', shown=('cold', 'after')),
-        P('penny', PENNY, COLD, 47, 12, 'up', shown=('cold', 'end')),
+        P('zinzolin', ZINZOLIN, PWT_BACK, 12, 15, 'right', shown=('back', 'after')),
+        P('g8a', GM, PWT_BACK, 12, 14, 'right', shown=('back', 'after')),
+        P('g8b', GF, PWT_BACK, 12, 16, 'right', shown=('back', 'after')),
+        P('penny', PENNY, PWT_BACK, 18, 17, 'left', shown=('back', 'end')),
     ],
     meeting=Lines(5, 2) + [Leave('penny_meet')],
     steps=[
-        Step('go', DV, actions=[Fade(), Warp(COLD, 45, 12)]),
-        Step('cold', COLD, anchor=(45, 12), actions=Lines(5, 3) + [Battle('U5_ZINZOLIN', 'ShadowU5_Zinzolin')]),
-        Step('after', COLD, chain=True, actions=[Leave('zinzolin', 'g8a', 'g8b')] + Lines(5, 4, 5) + [
-            Finish('penny'), Fade(), Warp(DV, 30, 50)]),
+        # the lobby's staff door is behind the front desk (Black 2's two receptionists stand in it): Emma's badge
+        Step('lobby', 'Unova2_PWT_Z192', on='enter', anchor=('warp', 0), actions=Lines(5, 6) + [
+            Warp(PWT_BACK, 41, 15)]),
+        Step('back', PWT_BACK, on=('tiles', [(17, 14), (17, 15), (17, 16)]), anchor=(17, 15),
+             actions=Lines(5, 3) + [Battle('U5_ZINZOLIN', 'ShadowU5_Zinzolin')]),
+        Step('after', PWT_BACK, chain=True, actions=[Leave('zinzolin', 'g8a', 'g8b')] + Lines(5, 4, 5) + [
+            Finish('penny')]),
     ]))
 
 # ---------------------------------------------------------------- 6: Opelucid City

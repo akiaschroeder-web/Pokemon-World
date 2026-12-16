@@ -3589,3 +3589,11 @@ PW_Shadow_EventScript_OakRowan::
 	end
 
 	.include "data/scripts/pw_shadow_gen.inc"
+
+@ Mission 5 used to play in Black 2's old Cold Storage, which has no exits: a save made there goes to the PWT's door
+PW_Shadow_EventScript_LeaveColdStorage::
+	lockall
+	warpsilent MAP_UNOVA2_PWT, 37, 18
+	waitstate
+	releaseall
+	end

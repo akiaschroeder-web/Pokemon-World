@@ -4579,19 +4579,19 @@ PW_ShadowGen_U5_No:
 	release
 	end
 
-PW_ShadowGen_U5_go::
+PW_ShadowGen_U5_lobby::
 	lockall
 	special PW_ShadowBufferStrings
-	fadescreen FADE_TO_BLACK
-	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU5_06, MSGBOX_DEFAULT
+	closemessage
 	setvar VAR_PW_SHADOW_STEP, 18
-	warp MAP_UNOVA2_COLD_STORAGE_Z296, 45, 12
+	warp MAP_UNOVA2_PWT_Z193, 41, 15
 	waitstate
 	setvar VAR_PW_SHADOW_STEP, 18
 	releaseall
 	end
 
-PW_ShadowGen_U5_cold::
+PW_ShadowGen_U5_back::
 	lockall
 	special PW_ShadowBufferStrings
 	msgbox PW_Text_ShadowU5_03, MSGBOX_DEFAULT
@@ -4621,10 +4621,6 @@ PW_ShadowGen_U5_after::
 	setvar VAR_0x8004, SHADOW_U5
 	call PW_Shadow_EventScript_Finish
 	fadescreen FADE_FROM_BLACK
-	fadescreen FADE_TO_BLACK
-	fadescreen FADE_FROM_BLACK
-	warp MAP_UNOVA2_DRIFTVEIL_CITY_1, 30, 50
-	waitstate
 	releaseall
 	end
 

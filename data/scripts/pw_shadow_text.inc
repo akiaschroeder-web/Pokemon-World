@@ -5502,18 +5502,26 @@ PW_Text_ShadowU5_01::
 PW_Text_ShadowU5_02::
 	.string "Penny: …Oh. Hi, {PLAYER}. Thanks for\n"
 	.string "coming.\p"
-	.string "Penny: Plasma's using a relay in there.\n"
-	.string "Their encryption is… honestly kind of\l"
-	.string "bad. But the place is guarded.\p"
+	.string "Penny: Plasma's using a relay in the\n"
+	.string "back. Their encryption is… honestly\l"
+	.string "kind of bad. But the place is guarded.\p"
 	.string "Emma: Penny found it from a café in\n"
 	.string "Nimbasa City.\p"
 	.string "Penny: I just… looked. Anyway, I need\n"
 	.string "ten minutes at their terminal. Can you\l"
 	.string "two keep them busy?$"
 
+PW_Text_ShadowU5_06::
+	.string "Emma: International Police. We need\n"
+	.string "your staff corridor. Quietly, please.\p"
+	.string "Receptionist: O-of course! Through\n"
+	.string "here. Mind the cables. Someone's been\l"
+	.string "running wires back there all week.\p"
+	.string "Penny: …That's them.$"
+
 PW_Text_ShadowU5_03::
 	.string "Zinzolin: Why must Lord Ghetsis always\n"
-	.string "send me somewhere cold?\p"
+	.string "send me somewhere so noisy?\p"
 	.string "Zinzolin: Hm? You! The Trainer who\n"
 	.string "ruined everything at the Giant Chasm!\p"
 	.string "Emma: Zinzolin. One of Team Plasma's\n"
@@ -5529,7 +5537,8 @@ PW_Text_ShadowU5_Zinzolin_Intro::
 	.string "solid!$"
 
 PW_Text_ShadowU5_Zinzolin_Defeat::
-	.string "Defeated in a freezer. How undignified.$"
+	.string "Defeated backstage, like some opening\n"
+	.string "act. How undignified.$"
 
 PW_Text_ShadowU5_Zinzolin_After::
 	.string "Shadow Pokémon? A gift from new\n"
@@ -5726,8 +5735,8 @@ PW_Text_ShadowU8_01::
 
 PW_Text_ShadowU8_02::
 	.string "Penny: The Rocket signal's coming from\n"
-	.string "inside. It talks to the Cold Storage\l"
-	.string "relay every hour.\p"
+	.string "inside. It talks to the PWT relay every\l"
+	.string "hour.\p"
 	.string "Nemona: And the last time Plasma used\n"
 	.string "this lab, they put a cannon on a\l"
 	.string "Genesect. Cheren told me.\p"

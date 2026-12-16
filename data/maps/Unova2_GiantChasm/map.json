@@ -55,7 +55,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_ShadowGen_U10_Emma",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 188"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 189"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U10_CHEREN_MEET",
@@ -69,7 +69,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 189"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 190"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U10_HUGH_MEET",
@@ -83,7 +83,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 189"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 190"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U10_NEMONA_MEET",
@@ -97,7 +97,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 189"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 190"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U10_ARVEN_MEET",
@@ -111,7 +111,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 189"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 190"
     },
     {
       "local_id": "LOCALID_PW_SHADOW_U10_PENNY_MEET",
@@ -125,7 +125,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_SHADOW_GEN_VIS_START + 189"
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 190"
     }
   ],
   "warp_events": [

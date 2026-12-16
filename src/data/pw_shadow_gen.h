@@ -85,8 +85,7 @@ extern const u8 PW_ShadowGen_U3_castle[];
 extern const u8 PW_ShadowGen_U4_after[];
 extern const u8 PW_ShadowGen_U4_chamber[];
 extern const u8 PW_ShadowGen_U5_after[];
-extern const u8 PW_ShadowGen_U5_cold[];
-extern const u8 PW_ShadowGen_U5_go[];
+extern const u8 PW_ShadowGen_U5_lobby[];
 extern const u8 PW_ShadowGen_U6_after[];
 extern const u8 PW_ShadowGen_U6_scientist[];
 extern const u8 PW_ShadowGen_U7_after[];
@@ -143,7 +142,7 @@ extern const u8 PW_ShadowGen_U9_after[];
         {COMPOUND_STRING("Castelia City"), COMPOUND_STRING("A machine hums in\nthe sewers. A Shadow\nPokémon by the drains."), COMPOUND_STRING("Castelia City"), 16, ITEM_ROCKY_HELMET, 1, TRUE}, \
         {COMPOUND_STRING("Desert Resort"), COMPOUND_STRING("Hooded figures with\nShadow Pokémon in\nthe Desert Resort."), COMPOUND_STRING("Desert Resort"), 18, ITEM_SUN_STONE, 1, TRUE}, \
         {COMPOUND_STRING("Chargestone Cave"), COMPOUND_STRING("The floating stones\nin one chamber have\nstopped glowing."), COMPOUND_STRING("Chargestone Cave"), 20, ITEM_PP_UP, 3, TRUE}, \
-        {COMPOUND_STRING("Driftveil City"), COMPOUND_STRING("A Plasma relay in\nthe old Cold Storage.\nPenny found it."), COMPOUND_STRING("Driftveil City"), 22, ITEM_EXPERT_BELT, 1, TRUE}, \
+        {COMPOUND_STRING("Driftveil City"), COMPOUND_STRING("A Plasma relay\nbehind the PWT.\nPenny found it."), COMPOUND_STRING("Driftveil City"), 22, ITEM_EXPERT_BELT, 1, TRUE}, \
         {COMPOUND_STRING("Opelucid City"), COMPOUND_STRING("Hooded people take\nreadings where the\nice was thickest."), COMPOUND_STRING("Opelucid City"), 24, ITEM_DRAGON_FANG, 1, TRUE}, \
         {COMPOUND_STRING("Dragonspiral Tower"), COMPOUND_STRING("Lights at the top\nof Dragonspiral\nTower every night."), COMPOUND_STRING("Dragonspiral Tower"), 28, ITEM_PRISM_SCALE, 1, TRUE}, \
         {COMPOUND_STRING("P2 Laboratory"), COMPOUND_STRING("A Rocket signal from\nthe old P2 Laboratory\non Route 17."), COMPOUND_STRING("P2 Laboratory"), 32, ITEM_DOUSE_DRIVE, 1, TRUE}, \
@@ -363,6 +362,7 @@ static const struct ShadowGenVis sGenVis[] =
     {GEN_VIS_WAITING, SHADOW_U5, 0x0, 0x0},
     {GEN_VIS_RANGE, SHADOW_U5, 0x12, 0x13},
     {GEN_VIS_RANGE, SHADOW_U5, 0x12, 0xFFFF},
+    {GEN_TRIG, SHADOW_U5, 0x12, 0x12},
     {GEN_VIS_MEET, SHADOW_U6, 0x0, 0x0},
     {GEN_VIS_WAITING, SHADOW_U6, 0x0, 0x0},
     {GEN_VIS_RANGE, SHADOW_U6, 0x11, 0x13},
@@ -470,9 +470,8 @@ static const struct ShadowGenFrame sGenFrames[] =
     {SHADOW_U3, 0x12, MAP_GROUP(MAP_UNOVA2_RELIC_CASTLE_Z182), MAP_NUM(MAP_UNOVA2_RELIC_CASTLE_Z182), PW_ShadowGen_U3_after},
     {SHADOW_U4, 0x11, MAP_GROUP(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), MAP_NUM(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), PW_ShadowGen_U4_chamber},
     {SHADOW_U4, 0x12, MAP_GROUP(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), MAP_NUM(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), PW_ShadowGen_U4_after},
-    {SHADOW_U5, 0x11, MAP_GROUP(MAP_UNOVA2_DRIFTVEIL_CITY_1), MAP_NUM(MAP_UNOVA2_DRIFTVEIL_CITY_1), PW_ShadowGen_U5_go},
-    {SHADOW_U5, 0x12, MAP_GROUP(MAP_UNOVA2_COLD_STORAGE_Z296), MAP_NUM(MAP_UNOVA2_COLD_STORAGE_Z296), PW_ShadowGen_U5_cold},
-    {SHADOW_U5, 0x13, MAP_GROUP(MAP_UNOVA2_COLD_STORAGE_Z296), MAP_NUM(MAP_UNOVA2_COLD_STORAGE_Z296), PW_ShadowGen_U5_after},
+    {SHADOW_U5, 0x11, MAP_GROUP(MAP_UNOVA2_PWT_Z192), MAP_NUM(MAP_UNOVA2_PWT_Z192), PW_ShadowGen_U5_lobby},
+    {SHADOW_U5, 0x13, MAP_GROUP(MAP_UNOVA2_PWT_Z193), MAP_NUM(MAP_UNOVA2_PWT_Z193), PW_ShadowGen_U5_after},
     {SHADOW_U6, 0x12, MAP_GROUP(MAP_UNOVA2_OPELUCID_CITY), MAP_NUM(MAP_UNOVA2_OPELUCID_CITY), PW_ShadowGen_U6_scientist},
     {SHADOW_U6, 0x13, MAP_GROUP(MAP_UNOVA2_OPELUCID_CITY), MAP_NUM(MAP_UNOVA2_OPELUCID_CITY), PW_ShadowGen_U6_after},
     {SHADOW_U7, 0x11, MAP_GROUP(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z209), MAP_NUM(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z209), PW_ShadowGen_U7_climb},

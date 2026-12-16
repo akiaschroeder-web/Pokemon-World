@@ -682,6 +682,7 @@ extern const u8 PW_Text_ShadowK8_Ask[], PW_Text_ShadowK8_No[], PW_Text_ShadowK8_
 extern const u8 PW_Text_ShadowK9_Ask[], PW_Text_ShadowK9_No[], PW_Text_ShadowK9_BriefFR[], PW_Text_ShadowK9_BriefHG[];
 extern const u8 PW_Text_ShadowK10_Ask[], PW_Text_ShadowK10_No[];
 extern const u8 PW_Text_ShadowK10_Naganadel[], PW_Text_ShadowK10_Bird[];
+extern const u8 PW_Shadow_EventScript_LeaveColdStorage[];
 extern const u8 PW_Shadow_EventScript_K2Home[], PW_Shadow_EventScript_K4Back[], PW_Shadow_EventScript_K5Out[];
 extern const u8 PW_Shadow_EventScript_K6Soul[], PW_Shadow_EventScript_K7Gate[], PW_Shadow_EventScript_K3WildLine[];
 extern const u8 PW_Shadow_EventScript_K9BlaineFR[], PW_Shadow_EventScript_K9BlaineHG[];
@@ -1020,6 +1021,14 @@ const u8 *PW_ShadowFrameScript(void)
 {
     u32 step = VarGet(VAR_PW_SHADOW_STEP);
 
+    // Mission 5 used to play in Black 2's old Cold Storage, which has no way out: a save made there goes to the
+    // PWT's door (the mission now plays behind the PWT)
+    if (ON_MAP(MAP_UNOVA2_COLD_STORAGE_Z296))
+    {
+        if (VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_U5 + 1 && step > SHADOW_STEP_GEN + 1)
+            VarSet(VAR_PW_SHADOW_STEP, SHADOW_STEP_GEN + 1);   // back to the lobby scene, so the desk lets them through
+        return PW_Shadow_EventScript_LeaveColdStorage;
+    }
     if (VarGet(VAR_PW_SHADOW_MISSION) == 0)
         return NULL;
     if (VarGet(VAR_PW_SHADOW_MISSION) - 1 >= 16)    // a generated mission's scene waiting on this map

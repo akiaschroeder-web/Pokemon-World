@@ -465,11 +465,26 @@ for _m, _v in shadow_missions.triggers().items():
 
 
 def ours(e):
-    return str(e.get('script', '')).startswith('PW_Shadow_') or str(e.get('local_id', '')).startswith('LOCALID_PW_SHADOW_')
+    # PW_ShadowGen_: the generated missions' trigger tiles (shadow_missions/build.py)
+    return (str(e.get('script', '')).startswith(('PW_Shadow_', 'PW_ShadowGen_'))
+            or str(e.get('local_id', '')).startswith('LOCALID_PW_SHADOW_'))
+
+
+def maps_with_ours():
+    """Maps an earlier run put people or triggers on: cleaned even when nothing goes there now (a scene moved)."""
+    out = set()
+    for d in os.listdir('data/maps'):
+        p = f'data/maps/{d}/map.json'
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                t = fh.read()
+            if 'LOCALID_PW_SHADOW_' in t or '"PW_Shadow_' in t or '"PW_ShadowGen_' in t:
+                out.add(d)
+    return out
 
 
 def place():
-    for m in sorted(set(PEOPLE) | set(TRIGGERS) | set(REFLAG)):
+    for m in sorted(set(PEOPLE) | set(TRIGGERS) | set(REFLAG) | maps_with_ours()):
         p = f'data/maps/{m}/map.json'
         j = kw.load_json(p)
         for x, y, gfx, flag in REFLAG.get(m, []):

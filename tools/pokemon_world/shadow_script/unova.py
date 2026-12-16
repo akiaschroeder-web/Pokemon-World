@@ -30,7 +30,7 @@ Scene('Opening order', '-', [
     N('| 2 Castelia Sewers | Mission 1 Closed |'),
     N('| 3 Relic Castle | Mission 1 Closed |'),
     N('| 4 Chargestone Cave | Missions 2 and 3 Closed |'),
-    N('| 5 Driftveil Cold Storage | Mission 4 Closed |'),
+    N('| 5 Driftveil PWT | Mission 4 Closed |'),
     N('| 6 Opelucid City | Mission 4 Closed |'),
     N('| 7 Dragonspiral Tower | Missions 5 and 6 Closed |'),
     N('| 8 P2 Laboratory | Mission 7 Closed |'),
@@ -308,40 +308,48 @@ Scene('Mission 4 - Chargestone Cave — After the battle', '-', [
 ]),
 
 # ------------------------------------------------------------------ Mission 5
-Scene('Mission 5 - Driftveil Cold Storage: “Cold Files”', '-', [
-    N("Case: Penny traced an encrypted Plasma transmission to a terminal hidden in Driftveil's old Cold Storage. Needs: Mission 4 Closed."),
+Scene('Mission 5 - Driftveil PWT: “Cold Files”', '-', [
+    N("Case: Penny traced an encrypted Plasma transmission to a terminal hidden behind the Pokémon World Tournament in Driftveil. Needs: Mission 4 Closed."),
 ]),
-Scene('Mission 5 - Driftveil Cold Storage — Meeting Emma and Penny', '-', [
-    N("Driftveil City, outside the Cold Storage. Emma waits with Penny, who is typing on a laptop balanced on a crate."),
+Scene('Mission 5 - Driftveil PWT — Meeting Emma and Penny', '-', [
+    N("Driftveil City, outside the PWT. Emma waits with Penny, who is typing on a laptop balanced on a crate."),
     T('ShadowU5_01',
       ('Emma', '{PLAYER}! Ready to start?'),
     ),
     N('Yes / No.'),
     T('ShadowU5_02',
       ('Penny', "…Oh. Hi, {PLAYER}. Thanks for coming."),
-      ('Penny', "Plasma's using a relay in there. Their encryption is… honestly kind of bad. But the place is guarded."),
+      ('Penny', "Plasma's using a relay in the back. Their encryption is… honestly kind of bad. But the place is guarded."),
       ('Emma', "Penny found it from a café in Nimbasa City."),
       ('Penny', "I just… looked. Anyway, I need ten minutes at their terminal. Can you two keep them busy?"),
     ),
     N('Emma becomes the follower. Penny walks with the player.'),
 ]),
-Scene('Mission 5 - Driftveil Cold Storage — The cold storage', '-', [
-    N("Cold Storage, the back room. Frost covers a terminal wired into the wall. Plasma grunts stand guard. In front of them, in heavy fur robes, stands Zinzolin."),
+Scene('Mission 5 - Driftveil PWT — The lobby', '-', [
+    N("Added for the game (the PWT replaced the Cold Storage): the staff door is behind the front desk."),
+    T('ShadowU5_06',
+      ('Emma', "International Police. We need your staff corridor. Quietly, please."),
+      ('Receptionist', "O-of course! Through here. Mind the cables. Someone's been running wires back there all week."),
+      ('Penny', "…That's them."),
+    ),
+]),
+Scene('Mission 5 - Driftveil PWT — The back corridor', '-', [
+    N("The PWT's staff corridor, behind the lobby. A terminal is wired into the wall at its far end. Plasma grunts stand guard. In front of them, in heavy fur robes, stands Zinzolin."),
     T('ShadowU5_03',
-      ('Zinzolin', "Why must Lord Ghetsis always send me somewhere cold?"),
+      ('Zinzolin', "Why must Lord Ghetsis always send me somewhere so noisy?"),
       ('Zinzolin', "Hm? You! The Trainer who ruined everything at the Giant Chasm!"),
       ('Emma', "Zinzolin. One of Team Plasma's Seven Sages."),
       ('Zinzolin', "And still Team Plasma's most loyal servant. Lord Ghetsis rewards loyalty. Unlike some."),
       ('Penny', "{PLAYER}. Keep him busy. I'm going for the terminal."),
     ),
 ]),
-Scene('Mission 5 - Driftveil Cold Storage — Battle - Zinzolin', '-', [
+Scene('Mission 5 - Driftveil PWT — Battle - Zinzolin', '-', [
     N('Single battle. Zinzolin: Shadow Cryogonal (level 81), Shadow Weavile (level 81), Shadow Beartic (level 81), Sneasel (level 80), Froslass (level 80).'),
     N('Penny types at the terminal during the battle.'),
     B('ShadowU5_Zinzolin', '', 'Battle - Zinzolin', "I'll freeze your little investigation solid!",
-      "Defeated in a freezer. How undignified.", "Shadow Pokémon? A gift from new friends. We traded them something far more valuable."),
+      "Defeated backstage, like some opening act. How undignified.", "Shadow Pokémon? A gift from new friends. We traded them something far more valuable."),
 ]),
-Scene('Mission 5 - Driftveil Cold Storage — After the battle', '-', [
+Scene('Mission 5 - Driftveil PWT — After the battle', '-', [
     N('Zinzolin backs away, and the grunts hurry him out through the back door. Penny is still at the terminal, very quiet.'),
     T('ShadowU5_04',
       ('Emma', "Penny? Did you get it?"),
@@ -498,7 +506,7 @@ Scene('Mission 8 - P2 Laboratory — Meeting Emma, Nemona and Penny', '-', [
     ),
     N('Yes / No.'),
     T('ShadowU8_02',
-      ('Penny', "The Rocket signal's coming from inside. It talks to the Cold Storage relay every hour."),
+      ('Penny', "The Rocket signal's coming from inside. It talks to the PWT relay every hour."),
       ('Nemona', "And the last time Plasma used this lab, they put a cannon on a Genesect. Cheren told me."),
       ('Penny', "So… let's not touch anything that looks like a cannon."),
     ),
