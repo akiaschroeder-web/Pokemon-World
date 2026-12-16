@@ -263,7 +263,7 @@ static void BwG3dSetup(u32 set)     // 0x021be760: the unit's objects at 0, show
     if (set != BW_GIM_ABYSSAL)
         sBwAbyssalOn = FALSE;
     if (set != BW_GIM_SUBWAY)
-        sBwSubwayTrain.on = FALSE;
+        sBwSubwayTrain.on = sBwSubwayTrain.hidden = FALSE;
     if (set == 0 || set > BW_GIM_SETS + B2_GIM_SETS)
         return;
     sBwG3dKey = set;
@@ -4440,6 +4440,18 @@ static void BwSubwayTrainShow(void)
     u32 i, j;
     if (sBwG3dKey != BW_GIM_SUBWAY)
         return;
+    if (!sBwSubwayTrain.on)
+    {
+        // unverified: the platform with no train placed yet (the zone's entry script places one only when
+        // a ride is resumed) - ours shows the chosen line's train waiting at place 1, doors closed, as
+        // the boarding scene expects (it opens its doors with 0x13 without placing it first)
+        static const u8 sModel[9] = {0, 2, 4, 4, 6, 1, 3, 5, 5};   // as BwSubwayTrain's
+        u32 mode = (gSaveBlock3Ptr->unovaSubway.play.flags >> 2) & 15;
+        sBwSubwayTrain.on = TRUE;   // (hidden kept: the entry script may have hidden it, 0x14)
+        sBwSubwayTrain.obj = sModel[mode < 9 ? mode : 0];
+        sBwSubwayTrain.pos = 1;
+        sBwSubwayTrain.anim = 4;
+    }
     for (i = 0; i < sBwG3d.objs; i++)
     {
         BwG3dShow(i, sBwSubwayTrain.on && !sBwSubwayTrain.hidden && i == sBwSubwayTrain.obj);

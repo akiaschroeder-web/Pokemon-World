@@ -12329,6 +12329,7 @@ void BS_TryAdrenalineOrb(void)
      && holdEffect == HOLD_EFFECT_ADRENALINE_ORB)
     {
         gBattleStruct->adrenalineOrbActivated = TRUE;
+        gLastUsedItem = gBattleMons[battler].item;   // Pokémon World: for its pop-up
         SetStatChange2(battler, STAT_SPEED, 1);
         BattleScriptPush(cmd->nextInstr);
         gBattlescriptCurrInstr = BattleScript_AdrenalineOrbActivates;

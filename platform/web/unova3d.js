@@ -43,7 +43,10 @@
     'attribute vec2 aCorner; uniform mat4 uMVP; uniform vec3 uPos; uniform vec3 uRight; uniform vec3 uUp;',
     'uniform vec2 uSize; varying vec2 vUV;',
     'void main() { vec3 p = uPos + uRight * (aCorner.x - 0.5) * uSize.x + uUp * (1.0 - aCorner.y) * uSize.y;',
-    '  gl_Position = uMVP * vec4(p, 1.0); vUV = aCorner; }'].join('\n');
+    // depth-tested as if all of it stood at its feet: leaning back, its top reaches into the square
+    // north of it, where a building's front hid the head (BW's sprites face the camera instead)
+    '  vec4 c = uMVP * vec4(p, 1.0); vec4 f = uMVP * vec4(uPos, 1.0);',
+    '  gl_Position = vec4(c.xy, (f.z / f.w - 0.0004) * c.w, c.w); vUV = aCorner; }'].join('\n');
   var FADE_VS = 'attribute vec2 aCorner; void main() { gl_Position = vec4(aCorner * 2.0 - 1.0, 0.0, 1.0); }';
   var FADE_FS = 'precision mediump float; uniform vec4 uColor; void main() { gl_FragColor = uColor; }';
   var fadeProg;

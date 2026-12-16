@@ -1091,6 +1091,30 @@ bool8 MetatileBehavior_IsSurfableInSeafoamIslands(u16 metatileBehavior)
     return FALSE;
 }
 
+// Pokémon World: the step out of a door goes south, as in Emerald, unless that square is blocked (it was
+// taken regardless): imported doors open any way (Unova's gates and Castelia's streets open north, east
+// or west), so the step goes to the first open square around the door instead
+static enum Direction GetDoorExitDirection(void)
+{
+    static const enum Direction sOrder[] = {DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST};
+    s16 x = gSaveBlock1Ptr->pos.x + MAP_OFFSET, y = gSaveBlock1Ptr->pos.y + MAP_OFFSET;
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sOrder); i++)
+    {
+        s16 nx = x, ny = y;
+        u32 behavior;
+
+        MoveCoords(sOrder[i], &nx, &ny);
+        behavior = MapGridGetMetatileBehaviorAt(nx, ny);
+        if (MapGridGetCollisionAt(nx, ny) == 0
+         && !MetatileBehavior_IsNonAnimDoor(behavior) && !MetatileBehavior_IsDoor(behavior)
+         && !MetatileBehavior_IsDirectionalStairWarp(behavior))
+            return sOrder[i];
+    }
+    return DIR_SOUTH;
+}
+
 static enum Direction GetAdjustedInitialDirection(struct InitialPlayerAvatarState *playerStruct, u8 transitionFlags, u16 metatileBehavior, enum MapType mapType)
 {
     if (FlagGet(FLAG_SYS_CRUISE_MODE) && mapType == MAP_TYPE_OCEAN_ROUTE)
@@ -1098,7 +1122,7 @@ static enum Direction GetAdjustedInitialDirection(struct InitialPlayerAvatarStat
     else if (MetatileBehavior_IsDeepSouthWarp(metatileBehavior) == TRUE)
         return DIR_NORTH;
     else if (MetatileBehavior_IsNonAnimDoor(metatileBehavior) == TRUE || MetatileBehavior_IsDoor(metatileBehavior) == TRUE)
-        return DIR_SOUTH;
+        return GetDoorExitDirection();
     else if (MetatileBehavior_IsSouthArrowWarp(metatileBehavior) == TRUE)
         return DIR_NORTH;
     else if (MetatileBehavior_IsNorthArrowWarp(metatileBehavior) == TRUE)
