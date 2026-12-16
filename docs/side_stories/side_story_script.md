@@ -504,7 +504,7 @@ Johto, after the player beats the Johto League (FLAG_HNS_IS_CHAMPION). Carmine a
 
 ### Violet City under Pecharunt (Violet City, Sprout Tower)
 
-*From the Loyal Three's end until Pecharunt's dealt with, Violet City and everything in it (its houses, Pokémon Center, Poké Mart, Gym and Sprout Tower) plays Pecharunt's theme. Everyone but the player has a slight purple tint and spins back and forth in place; talking to anyone (the nurse and the clerk too: no healing, no shopping) gives one of the lines below. The tower's trainers don't see the player.*
+*From the Loyal Three's end until Pecharunt's dealt with, Violet City and everything in it (its houses, Pokémon Center, Poké Mart, Gym and Sprout Tower) plays Mochi Mayhem (Pecharunt's own theme is its battle). Everyone but the player has a slight purple tint and spins back and forth in place; talking to anyone (the nurse and the clerk too: no healing, no shopping) gives one of the lines below. The tower's trainers don't see the player.*
 
 *Mochi... mochi... Mmm... I need more mochi...*
 

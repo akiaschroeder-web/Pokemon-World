@@ -1296,7 +1296,7 @@ u16 GetLocationMusic(struct WarpData *warp)
     else if (PW_KalosHyperAt(warp->mapGroup, warp->mapNum))
         return MUS_STREAM_ZA_HYPERSPACE;    // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
     else if (PW_PecharuntTownAt(warp->mapGroup, warp->mapNum))
-        return MUS_STREAM_PALDEA_VS_PECHARUNT;  // Pokémon World: Pecharunt's hold on Violet City (src/pw_story.c)
+        return MUS_STREAM_PALDEA_MOCHI_MAYHEM;  // Pokémon World: Pecharunt's hold on Violet City (src/pw_story.c)
 
     const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
     if (mapHeader->nightMusic != MUS_NONE && GetTimeOfDay() == TIME_NIGHT)

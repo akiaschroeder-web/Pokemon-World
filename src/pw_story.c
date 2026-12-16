@@ -249,7 +249,7 @@ void PW_SideStaticAfter(void)
 }
 
 // ---------------------------------------------------------------- Pecharunt's hold on Violet City
-// From the Loyal Three's end until Pecharunt's dealt with: Pecharunt's theme on every Violet City map and Sprout
+// From the Loyal Three's end until Pecharunt's dealt with: Mochi Mayhem on every Violet City map and Sprout
 // Tower, the people there tinted purple, spinning back and forth in place and only talking about mochi (the
 // nurse and the clerk too: no healing, no shop), the tower's trainers blind, and four possessed blocking the
 // way up (they battle; beaten, they come to and leave)

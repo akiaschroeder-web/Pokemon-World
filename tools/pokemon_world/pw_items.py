@@ -239,7 +239,10 @@ WAITERS = [
 ]
 # and Poltchageist's teacups (it evolves only with one): the Unremarkable Teacup always, the Masterpiece Teacup once
 # the player has found the one hidden in the Burned Tower's basement (where the Artisan Form lives)
+# drinks (not Kanto's Tea: a key item) and the teacups, Galar's pots too, on every waiter's list
+DRINKS = ['ITEM_FRESH_WATER', 'ITEM_SODA_POP', 'ITEM_LEMONADE', 'ITEM_MOOMOO_MILK', 'ITEM_BERRY_JUICE']
 TEACUP = 'ITEM_UNREMARKABLE_TEACUP'
+POTS = ['ITEM_CRACKED_POT', 'ITEM_CHIPPED_POT']
 MASTERPIECE = ('ITEM_MASTERPIECE_TEACUP', 'BurnedTower_B1F_Hns')
 
 # the Liberty Pass: a Team Plasma Grunt shaking down a rich man on the office floor above Castelia's
@@ -373,7 +376,7 @@ PW_Items_Text_AlolaClerk:
             'movement_type': f'MOVEMENT_TYPE_{face}', 'movement_range_x': 0, 'movement_range_y': 0,
             'trainer_type': 'TRAINER_TYPE_NONE', 'trainer_sight_or_berry_tree_id': '0',
             'script': scr, 'flag': '0', 'pw_items': True})
-    food = FOOD + [TEACUP]
+    food = FOOD + DRINKS + [TEACUP] + POTS
     lists = {'Food': food, 'FoodWithMalasada': ['ITEM_BIG_MALASADA'] + food,
              'FoodTea': food + [MASTERPIECE[0]], 'FoodWithMalasadaTea': ['ITEM_BIG_MALASADA'] + food + [MASTERPIECE[0]]}
     script.append(f'''@ the restaurants' waiters: treats from every region, and Poltchageist's teacups

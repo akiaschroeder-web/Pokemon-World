@@ -329,7 +329,7 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   hidden item on Burned Tower B1F (9,3), and once found the waiters sell it too (pw_items.py).
 - Side statics (src/pw_story.c, sSideStatics; FLAG_PW_SIDE_STATIC_START): the Loyal Three in Johto once Ogerpon's
   joined, holding its three masks (Ogerpon no longer brings them); caught or knocked out, gone. Pecharunt on
-  Sprout Tower 3F once all three are done: until it's dealt with, Violet City's maps play its theme, the people
+  Sprout Tower 3F once all three are done: until it's dealt with, Violet City's maps play Mochi Mayhem, the people
   there are tinted purple, spin in place, only talk about mochi (nurse and clerk too) and trainers don't see the
   player; four possessed trainers block the tower (hooks: overworld.c, event_object_movement.c,
   field_control_avatar.c, trainer_see.c). The Treasures of Ruin in later Unova after the time skip, back until

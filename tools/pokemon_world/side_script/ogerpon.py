@@ -95,7 +95,7 @@ Scene("The Loyal Three", "Mt. Mortar, the Lake of Rage, Route 38", [
 
 Scene("Violet City under Pecharunt", "Violet City, Sprout Tower", [
     N("From the Loyal Three's end until Pecharunt's dealt with, Violet City and everything in it (its houses, "
-      "Pokémon Center, Poké Mart, Gym and Sprout Tower) plays Pecharunt's theme. Everyone but the player has a "
+      "Pokémon Center, Poké Mart, Gym and Sprout Tower) plays Mochi Mayhem (Pecharunt's own theme is its battle). Everyone but the player has a "
       "slight purple tint and spins back and forth in place; talking to anyone (the nurse and the clerk too: "
       "no healing, no shopping) gives one of the lines below. The tower's trainers don't see the player."),
     T("Possessed_1", (None, "Mochi... mochi... Mmm... I need more mochi...")),

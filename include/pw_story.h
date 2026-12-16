@@ -8,7 +8,7 @@ const u8 *PW_StoryFrameScript(void);   // a story scene waiting on this map (Try
 void PW_StoryScaleParty(u16 trainerId, struct Pokemon *party, u32 count);
 
 // Pecharunt's hold on Violet City (all three of the Loyal Three dealt with, Pecharunt not yet)
-bool32 PW_PecharuntTownAt(u8 mapGroup, u8 mapNum);   // its theme plays on this map
+bool32 PW_PecharuntTownAt(u8 mapGroup, u8 mapNum);   // Mochi Mayhem plays on this map
 bool32 PW_PecharuntHere(void);                       // the player's on one of its maps
 void PW_PecharuntTintPalette(u16 paletteTag, u8 paletteNum);   // an object palette just loaded: purple, but not the player's
 void PW_PecharuntSpawnTemplate(struct ObjectEventTemplate *template, u8 mapGroup, u8 mapNum);   // its people stand still
