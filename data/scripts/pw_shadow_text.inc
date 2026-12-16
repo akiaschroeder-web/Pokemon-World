@@ -5189,9 +5189,9 @@ PW_Text_ShadowS8_Ga16_After::
 	.string "Go see for yourself.$"
 
 PW_Text_ShadowUM_01::
-	.string "Mable: Unova. Reports of Shadow\n"
-	.string "Pokémon, all over the region. Docks,\l"
-	.string "sewers, deserts. Busy, busy.\p"
+	.string "Mable: Unova. Shadow Pokémon sightings\n"
+	.string "all over the region. Docks, sewers, the\l"
+	.string "desert.\p"
 	.string "Mable: Shadow Pokémon means Cipher.\n"
 	.string "Emma's sure of it. She's already packed.\p"
 	.string "Mable: Funny thing, though. Nobody's\n"
@@ -5199,13 +5199,13 @@ PW_Text_ShadowUM_01::
 	.string "eyes open.$"
 
 PW_Text_ShadowUM_02::
-	.string "Mable: Emma's waiting. Bring a jacket.\n"
-	.string "Unova's windy.$"
+	.string "Mable: Emma's waiting for you in Unova.\n"
+	.string "Go on.$"
 
 PW_Text_ShadowUM_03::
-	.string "Mable: That Penny girl sent me a file.\n"
-	.string "Encrypted three times. She says it's\l"
-	.string "“not a big deal”. Go see her.$"
+	.string "Mable: Penny sent me a file. Encrypted\n"
+	.string "three times. She called it “nothing\l"
+	.string "special”. Go see her.$"
 
 PW_Text_ShadowUM_04::
 	.string "Mable: The Giant Chasm. Everything in\n"
@@ -5217,268 +5217,310 @@ PW_Text_ShadowUM_04::
 
 PW_Text_ShadowUM_05::
 	.string "Mable: A dragon nobody had seen in\n"
-	.string "three thousand years, Ghetsis,\l"
-	.string "Giovanni and Vesper. In one hole in the\l"
-	.string "ground.\p"
+	.string "three thousand years. Ghetsis,\l"
+	.string "Giovanni and Vesper. All in one hole in\l"
+	.string "the ground.\p"
 	.string "Mable: And now there's a scientist\n"
 	.string "sitting at my table. Talking.\l"
 	.string "Constantly.\p"
 	.string "Mable: …Thank you, {PLAYER}. I mean it.\n"
-	.string "Now go away before he asks you about\l"
-	.string "your Pokémon's cell structure.$"
+	.string "Now go, before he asks to study your\l"
+	.string "Pokémon.$"
 
-PW_Text_ShadowU1_02::
+PW_Text_ShadowU1_01::
 	.string "Emma: {PLAYER}! Ready to start?$"
 
+PW_Text_ShadowU1_02::
+	.string "Emma: This is Cheren, the Gym Leader of\n"
+	.string "Aspertia City. I asked for someone who\l"
+	.string "knows Unova, and…\p"
+	.string "Cheren: We've met, Emma.$"
+
 PW_Text_ShadowU1_03::
-	.string "Cheren: So you are the Trainer Emma\n"
-	.string "talked about. I am Cheren. I lead the\l"
-	.string "Gym in Aspertia.\p"
-	.string "Emma: Cheren knows Unova better than\n"
-	.string "anyone I could find. And he answered\l"
-	.string "my email in four minutes.\p"
-	.string "Cheren: Three. Shadow Pokémon in my\n"
-	.string "region are my problem too.\p"
-	.string "Emma: It's Cipher. I'd bet my badge on\n"
-	.string "it. They never stay in one region for\l"
-	.string "long.$"
+	.string "Cheren: We grew up next door to each\n"
+	.string "other in Nuvema Town.\p"
+	.string "Cheren: {PLAYER}, you didn't tell me\n"
+	.string "you'd joined the International Police.\l"
+	.string "Bianca is going to be upset she didn't\l"
+	.string "hear it first.$"
 
 PW_Text_ShadowU1_04::
-	.string "Grunt: Easy, easy. You can come out\n"
-	.string "now. Nobody here will close your heart\l"
-	.string "for you. We already did that.\p"
-	.string "Grunt: Ha! Good one. Load it on the\n"
-	.string "next boat.$"
+	.string "Cheren: {PLAYER} set out from Nuvema\n"
+	.string "Town with Bianca and me two years ago.\l"
+	.string "We've battled more times than I can\l"
+	.string "count.\p"
+	.string "Cheren: I've lost most of them. I'm still\n"
+	.string "keeping score.$"
 
 PW_Text_ShadowU1_05::
-	.string "Grunt: Visitors! Hey, this is a private\n"
-	.string "dock!\p"
-	.string "Cheren: Those uniforms… Team Plasma.\p"
-	.string "Emma: Plasma? No, those are Shadow\n"
-	.string "Pokémon. That has to be Cipher.\p"
+	.string "Cheren: {PLAYER} earned my Gym's Badge,\n"
+	.string "and then stopped Team Plasma at the\l"
+	.string "Giant Chasm.\p"
+	.string "Cheren: I'm glad it's you on this case.$"
+
+PW_Text_ShadowU1_06::
+	.string "Emma: Does everyone in every region\n"
+	.string "know you, {PLAYER}?\p"
+	.string "Emma: Anyway. Shadow Pokémon have\n"
+	.string "been seen on these docks at night.\l"
+	.string "Shadow Pokémon mean Cipher.\p"
+	.string "Cheren: Then let's go and find them.$"
+
+PW_Text_ShadowU1_07::
+	.string "Grunt: Careful with that one. If it\n"
+	.string "gets loose, it won't stop until\l"
+	.string "something stops moving.\p"
+	.string "Grunt: Relax. It goes on the next boat.\n"
+	.string "After that it's someone else's problem.$"
+
+PW_Text_ShadowU1_08::
+	.string "Grunt: Hey! This dock is closed!\p"
+	.string "Grunt: Wait. I know that face. That's\n"
+	.string "the Trainer who beat Lord Ghetsis!\p"
+	.string "Cheren: Team Plasma. I'd hoped we'd\n"
+	.string "seen the last of you at the Giant\l"
+	.string "Chasm.\p"
+	.string "Emma: Plasma? But that Scraggy is a\n"
+	.string "Shadow Pokémon. That's Cipher's work.\p"
 	.string "Grunt: Cipher? Never heard of them.\n"
-	.string "Plasma, through and through!$"
+	.string "We're Team Plasma, and we're back!$"
 
 PW_Text_ShadowU1_Grunt1_Intro::
-	.string "Plasma is back, and we brought some\n"
-	.string "friends!$"
+	.string "This time we've got friends of our own!$"
 
 PW_Text_ShadowU1_Grunt1_Defeat::
-	.string "Gah! You're as strong as the rumours\n"
-	.string "say!$"
+	.string "No! Not again!$"
 
 PW_Text_ShadowU1_Grunt1_After::
 	.string "Where did we get Shadow Pokémon?\n"
 	.string "Wouldn't you like to know.$"
 
-PW_Text_ShadowU1_06::
-	.string "Emma: Team Plasma… with Shadow\n"
-	.string "Pokémon. I don't understand. Cipher\l"
-	.string "makes Shadow Pokémon. Nobody else\l"
-	.string "knows how.\p"
-	.string "Cheren: Plasma took Pokémon from\n"
-	.string "people two years ago. And again last\l"
-	.string "year. Now this.\p"
+PW_Text_ShadowU1_09::
+	.string "Emma: Team Plasma with Shadow Pokémon.\n"
+	.string "I don't understand. Only Cipher knows\l"
+	.string "how to make them.\p"
+	.string "Cheren: Plasma has always taken\n"
+	.string "Pokémon from people. But they used to\l"
+	.string "claim it was to set them free.\p"
 	.string "Cheren: If someone taught them how to\n"
-	.string "close a Pokémon's heart… that is the\l"
-	.string "worst lesson they could have learned.\p"
+	.string "close a Pokémon's heart, that's the\l"
+	.string "worst thing they could have learned.\p"
 	.string "Emma: Maybe Cipher sold them the\n"
 	.string "Pokémon. Maybe they're working\l"
-	.string "together. Either way, it's on my desk\l"
-	.string "now.\p"
-	.string "Cheren: Then it's on mine too. Call me\n"
-	.string "for every mission in Unova. I'll make\l"
-	.string "time.\p"
-	.string "Emma: Thank you, Cheren. {PLAYER}, go\n"
-	.string "tell Mable.$"
+	.string "together. Either way, it's my case now.\p"
+	.string "Cheren: And mine. This is my region. Call\n"
+	.string "me for every mission in Unova. I'll make\l"
+	.string "the time.\p"
+	.string "Emma: Thank you, Cheren. {PLAYER},\n"
+	.string "report to Mable.$"
 
-PW_Text_ShadowU2_02::
+PW_Text_ShadowU2_01::
 	.string "Emma: {PLAYER}! Ready to start?$"
 
+PW_Text_ShadowU2_02::
+	.string "Bianca: {PLAYER}! Cheren told me\n"
+	.string "everything! You're working with the\l"
+	.string "police now? And you didn't tell me? We\l"
+	.string "grew up together!\p"
+	.string "Bianca: Hmph. I'll forgive you. Your mom\n"
+	.string "says hi, by the way. She says you never\l"
+	.string "call either.$"
+
 PW_Text_ShadowU2_03::
-	.string "Bianca: {PLAYER}! Hi! Cheren said you'd\n"
-	.string "need help, so I brought the\l"
-	.string "professor's torch! It's the big one!\p"
-	.string "Emma: Bianca knows the sewers. She did\n"
-	.string "fieldwork down here.\p"
-	.string "Bianca: For the Pokédex! Lots of\n"
-	.string "Grimer. So many Grimer. …Okay, let's go!$"
+	.string "Bianca: {PLAYER}! Cheren told me\n"
+	.string "everything! You're working with the\l"
+	.string "police now? That's so cool!\p"
+	.string "Bianca: It's just like two years ago,\n"
+	.string "when the three of us chased Team\l"
+	.string "Plasma all over Unova!$"
 
 PW_Text_ShadowU2_04::
-	.string "Grunt: Readings are steady. Same\n"
+	.string "Bianca: {PLAYER}! Cheren told me\n"
+	.string "everything! I knew it. The Trainer I\l"
+	.string "welcomed in Aspertia, saving Unova\l"
+	.string "again!$"
+
+PW_Text_ShadowU2_05::
+	.string "Bianca: Professor Juniper sent me to\n"
+	.string "check on some weird energy readings\l"
+	.string "down here. Then Emma said it was the\l"
+	.string "same sewers. So now we're a team!\p"
+	.string "Emma: You've been through these\n"
+	.string "sewers before, haven't you, {PLAYER}?\p"
+	.string "Bianca: Yes! When Hugh and Burgh\n"
+	.string "chased Plasma down here! So you lead\l"
+	.string "the way!$"
+
+PW_Text_ShadowU2_06::
+	.string "Grunt: Readings are steady. The same\n"
 	.string "pattern as the Paldea data.\p"
-	.string "Grunt: Down here? Under a city? That\n"
-	.string "doesn't make sense.\p"
-	.string "Grunt: It doesn't have to make sense\n"
-	.string "to us. It has to make sense to the\l"
-	.string "scientists.\p"
-	.string "Bianca: Hey! You can't put machines in\n"
-	.string "the sewer! That's- that's littering!$"
+	.string "Grunt: Under a city? Why would it be\n"
+	.string "the same here?\p"
+	.string "Grunt: We don't have to understand it.\n"
+	.string "The scientists do.\p"
+	.string "Bianca: Hey! That crate's stolen! It\n"
+	.string "came off Nemona's ship!$"
 
 PW_Text_ShadowU2_Grunt3_Intro::
 	.string "Nobody comes down here! Nobody!$"
 
 PW_Text_ShadowU2_Grunt3_Defeat::
-	.string "Ugh! Fine! The data's already sent!$"
+	.string "Fine! The data's already sent!$"
 
 PW_Text_ShadowU2_Grunt3_After::
-	.string "Paldea? Never heard of it. Ha ha. Ha.$"
+	.string "Paldea? Never heard of it.$"
 
-PW_Text_ShadowU2_05::
-	.string "Bianca: This crate's from the Paldea\n"
-	.string "shipment! The one Plasma attacked!\l"
-	.string "Nemona told me about it!\p"
-	.string "Emma: They were measuring something.\n"
-	.string "Energy, maybe. In the same pattern as\l"
-	.string "something in Paldea.\p"
-	.string "Bianca: Paldea has that big crater in\n"
-	.string "the middle. The professor says\l"
-	.string "nobody's allowed in it. It's full of\l"
-	.string "super weird Pokémon.\p"
-	.string "Emma: Plasma stole Paldean Pokémon.\n"
-	.string "Now they're measuring Paldean energy\l"
-	.string "in Unova. And they have Shadow\l"
-	.string "Pokémon.\p"
-	.string "Emma: …I keep waiting for Cipher to\n"
-	.string "show up. They never do.\p"
-	.string "Bianca: Maybe Plasma's just copying\n"
-	.string "them? Like a fan club! A bad fan club!\p"
-	.string "Emma: Maybe. {PLAYER}, go tell Mable.$"
+PW_Text_ShadowU2_07::
+	.string "Bianca: This crate came off the Paldea\n"
+	.string "ship. The one Plasma attacked at the\l"
+	.string "Castelia docks.\p"
+	.string "Bianca: You were there, {PLAYER}! You\n"
+	.string "helped Nemona and the others round up\l"
+	.string "all the Pokémon that escaped!\p"
+	.string "Emma: So Plasma stole from Paldea, and\n"
+	.string "now they're measuring Paldean energy\l"
+	.string "under Unova. With Shadow Pokémon.\p"
+	.string "Emma: Every clue says Cipher. And every\n"
+	.string "time, I find Plasma.\p"
+	.string "Bianca: Maybe Plasma's copying Cipher?\n"
+	.string "That would be really mean. And kind of\l"
+	.string "sad.\p"
+	.string "Emma: Maybe. {PLAYER}, report to Mable.$"
+
+PW_Text_ShadowU3_01::
+	.string "Emma: {PLAYER}! Ready to start?$"
 
 PW_Text_ShadowU3_02::
-	.string "Emma: {PLAYER}! Ready to start?$"
+	.string "Hugh: {PLAYER}! Cheren told me. Plasma's\n"
+	.string "back.\p"
+	.string "Hugh: We took them down together at\n"
+	.string "the Giant Chasm. I'm not letting them\l"
+	.string "start over.\p"
+	.string "Emma: We don't know it's Plasma out\n"
+	.string "here. Shadow Pokémon are Cipher's work.\p"
+	.string "Hugh: Then why does every Shadow\n"
+	.string "Pokémon in Unova come with a Plasma\l"
+	.string "uniform?\p"
+	.string "Emma: …That's a fair question.$"
 
 PW_Text_ShadowU3_03::
-	.string "Hugh: {PLAYER}! Cheren told me. Plasma.\n"
-	.string "Again.\p"
-	.string "Hugh: They stole my sister's Purrloin\n"
-	.string "once. I got it back. I'm not letting\l"
-	.string "them take anyone else's.\p"
-	.string "Emma: We don't know it's Plasma yet.\n"
-	.string "Shadow Pokémon are Cipher's…\p"
-	.string "Hugh: It's Plasma. Trust me. I can smell\n"
-	.string "them.$"
-
-PW_Text_ShadowU3_04::
-	.string "Grunt: These walls are three thousand\n"
-	.string "years old. Older. The scientists want\l"
-	.string "every reading.\p"
-	.string "Grunt: From back when there was only\n"
-	.string "one dragon, they said. Before the\l"
-	.string "brothers fought.\p"
-	.string "Grunt: One dragon? I thought there\n"
-	.string "were two.\p"
+	.string "Grunt: These walls are older than\n"
+	.string "Unova. The scientists want a reading\l"
+	.string "from every one.\p"
+	.string "Grunt: They say the old kingdom\n"
+	.string "worshipped a dragon. Just one. Before\l"
+	.string "the brothers' war.\p"
+	.string "Grunt: Just one? I thought the legend\n"
+	.string "had two.\p"
 	.string "Hugh: Hey! Get away from there!\p"
-	.string "Grunt: Oh, great. The angry kid. He's\n"
-	.string "angrier than last year.$"
+	.string "Grunt: Oh, no. It's the kid who yells.$"
 
 PW_Text_ShadowU3_Grunt5_Intro::
-	.string "The sand eats people who don't belong\n"
-	.string "here!$"
+	.string "The sand swallows people who don't\n"
+	.string "belong here!$"
 
 PW_Text_ShadowU3_Grunt5_Defeat::
-	.string "Aaagh! Sand in my boots!$"
+	.string "Ugh, sand in my boots!$"
 
 PW_Text_ShadowU3_Grunt5_After::
-	.string "Our Pokémon? Gifts. From friends. Very\n"
-	.string "generous friends.$"
+	.string "Our Pokémon? Gifts. From very generous\n"
+	.string "friends.$"
 
-PW_Text_ShadowU3_05::
-	.string "Emma: “Unity resonance: 0.3%.” What\n"
-	.string "does that mean?\p"
-	.string "Hugh: No idea. But “gifts from\n"
-	.string "friends”? Who gives Plasma Shadow\l"
-	.string "Pokémon?\p"
-	.string "Emma: Cipher. It has to be. Nobody else\n"
-	.string "can make them.\p"
-	.string "Hugh: Then Cipher's a bunch of idiots.\n"
-	.string "Plasma doesn't keep friends. They keep\l"
-	.string "tools.\p"
+PW_Text_ShadowU3_04::
+	.string "Emma: “Unity resonance.” Whatever\n"
+	.string "that is, it's what they came here to\l"
+	.string "measure.\p"
+	.string "Hugh: And their Pokémon were “gifts\n"
+	.string "from friends”.\p"
+	.string "Emma: Cipher. It has to be. No one else\n"
+	.string "can make Shadow Pokémon.\p"
+	.string "Hugh: Plasma doesn't have friends.\n"
+	.string "They have people they use.\p"
 	.string "Emma: …That's what worries me. {PLAYER},\n"
-	.string "go tell Mable.$"
+	.string "report to Mable.$"
 
-PW_Text_ShadowU4_02::
+PW_Text_ShadowU4_01::
 	.string "Emma: {PLAYER}! Ready to start?$"
 
-PW_Text_ShadowU4_03::
-	.string "Nemona: {PLAYER}! Finally! Emma said\n"
-	.string "there'd be battles. Lots of battles. Is\l"
-	.string "that true?\p"
-	.string "Emma: I said there might be danger.\p"
-	.string "Nemona: Danger, battles. Same thing!\n"
-	.string "Plasma attacked our ship. I owe them a\l"
-	.string "few. Let's go!$"
+PW_Text_ShadowU4_02::
+	.string "Nemona: {PLAYER}! It's been ages since\n"
+	.string "we battled! Okay, a few days. But still!\p"
+	.string "Emma: Nemona asked to come. Plasma\n"
+	.string "attacked her ship, and she hasn't\l"
+	.string "forgotten.\p"
+	.string "Nemona: They scattered Paldea's\n"
+	.string "Pokémon all over Unova. I'd like a word\l"
+	.string "with them. A battle-shaped word.$"
 
-PW_Text_ShadowU4_04::
-	.string "Grunt: Ninety percent. The machine's\n"
-	.string "going to need a lot more than this to\l"
-	.string "wake up.\p"
-	.string "Grunt: The Professor built hers on a\n"
-	.string "whole crater's worth of power. We've\l"
-	.string "got rocks.\p"
-	.string "Nemona: The Professor? Which\n"
+PW_Text_ShadowU4_03::
+	.string "Grunt: Ninety percent. The machine will\n"
+	.string "need a lot more than this to wake up.\p"
+	.string "Grunt: The Professor's machine ran on a\n"
+	.string "whole crater. All we've got is rocks.\p"
+	.string "Nemona: The Professor's machine? Which\n"
 	.string "professor?\p"
-	.string "Grunt: …Oops.$"
+	.string "Grunt: …I didn't say anything!$"
 
 PW_Text_ShadowU4_Grunt7_Intro::
-	.string "You can't stop the current! It's\n"
-	.string "science!$"
+	.string "You can't stop the current!$"
 
 PW_Text_ShadowU4_Grunt7_Defeat::
-	.string "My tank! You'll crack my tank!$"
+	.string "Careful! You'll crack my tank!$"
 
 PW_Text_ShadowU4_Grunt7_After::
 	.string "I'm not saying anything else. Nothing\n"
-	.string "about any professors. None.$"
+	.string "about any professor.$"
+
+PW_Text_ShadowU4_04::
+	.string "Nemona: Not a single faint! {PLAYER},\n"
+	.string "you're incredible. Battle me later.\l"
+	.string "Promise!$"
 
 PW_Text_ShadowU4_05::
-	.string "Nemona: Not one faint! {PLAYER}, you're\n"
-	.string "incredible! Battle me later. Promise!$"
-
-PW_Text_ShadowU4_06::
-	.string "Nemona: “The Professor built hers on a\n"
-	.string "whole crater's worth of power.” Hers.\p"
-	.string "Nemona: Emma… In Paldea, there was a\n"
-	.string "professor who built a machine in the\l"
-	.string "Great Crater. Professor Sada. Arven's\l"
-	.string "mom.\p"
-	.string "Emma: A machine? What kind?\p"
-	.string "Nemona: A Time Machine. It brought\n"
-	.string "Pokémon from the past. Paradox\l"
-	.string "Pokémon. That's what came out of the\l"
-	.string "vortex at the Giant Chasm.\p"
-	.string "Emma: And Plasma is collecting power.\n"
-	.string "For a machine that needs a crater's\l"
+	.string "Nemona: “The Professor's machine ran\n"
+	.string "on a whole crater.” Emma, that's\l"
+	.string "Professor Sada. Arven's mom.\p"
+	.string "Nemona: {PLAYER} was there when her AI\n"
+	.string "came out of the vortex at the Giant\l"
+	.string "Chasm. She built a Time Machine in\l"
+	.string "Paldea's Great Crater.\p"
+	.string "Emma: A Time Machine? A real one?\p"
+	.string "Nemona: It brought Pokémon from the\n"
+	.string "past. The Paradox Pokémon. That's\l"
+	.string "what's been coming out of the Chasm.\p"
+	.string "Emma: And Plasma is collecting power\n"
+	.string "for a machine that runs on a crater's\l"
 	.string "worth of it.\p"
 	.string "Nemona: …I don't like this. I'm calling\n"
-	.string "Penny. And I'm not telling Arven yet.\p"
-	.string "Emma: Good idea. {PLAYER}, go tell Mable.$"
+	.string "Penny. And not Arven. Not until we know\l"
+	.string "more.\p"
+	.string "Emma: Agreed. {PLAYER}, report to Mable.$"
 
-PW_Text_ShadowU5_02::
+PW_Text_ShadowU5_01::
 	.string "Emma: {PLAYER}! Ready to start?$"
 
-PW_Text_ShadowU5_03::
-	.string "Penny: …Oh. Hi. You're here. Good.\p"
+PW_Text_ShadowU5_02::
+	.string "Penny: …Oh. Hi, {PLAYER}. Thanks for\n"
+	.string "coming.\p"
 	.string "Penny: Plasma's using a relay in there.\n"
-	.string "Their security is… honestly\l"
-	.string "embarrassing. But it's guarded. Like, a\l"
-	.string "lot.\p"
-	.string "Emma: Penny broke into it from a café\n"
-	.string "in Nimbasa.\p"
-	.string "Penny: I didn't break in. I just…\n"
-	.string "looked. Loudly. Anyway, I need ten\l"
-	.string "minutes at the terminal. You two keep\l"
-	.string "them off me.$"
+	.string "Their encryption is… honestly kind of\l"
+	.string "bad. But the place is guarded.\p"
+	.string "Emma: Penny found it from a café in\n"
+	.string "Nimbasa City.\p"
+	.string "Penny: I just… looked. Anyway, I need\n"
+	.string "ten minutes at their terminal. Can you\l"
+	.string "two keep them busy?$"
 
-PW_Text_ShadowU5_04::
-	.string "Zinzolin: Brrr. Why must Lord Ghetsis\n"
-	.string "always pick the coldest places?\p"
-	.string "Zinzolin: Hm? Children? And an officer!\n"
-	.string "How tiresome.\p"
-	.string "Emma: Zinzolin. Looker caught you last\n"
-	.string "year.\p"
-	.string "Zinzolin: Caught, released, rehired. The\n"
-	.string "world is generous to talented men.\p"
+PW_Text_ShadowU5_03::
+	.string "Zinzolin: Why must Lord Ghetsis always\n"
+	.string "send me somewhere cold?\p"
+	.string "Zinzolin: Hm? You! The Trainer who\n"
+	.string "ruined everything at the Giant Chasm!\p"
+	.string "Emma: Zinzolin. One of Team Plasma's\n"
+	.string "Seven Sages.\p"
+	.string "Zinzolin: And still Team Plasma's most\n"
+	.string "loyal servant. Lord Ghetsis rewards\l"
+	.string "loyalty. Unlike some.\p"
 	.string "Penny: {PLAYER}. Keep him busy. I'm\n"
 	.string "going for the terminal.$"
 
@@ -5487,162 +5529,171 @@ PW_Text_ShadowU5_Zinzolin_Intro::
 	.string "solid!$"
 
 PW_Text_ShadowU5_Zinzolin_Defeat::
-	.string "Brrr… Defeated in a freezer. How\n"
-	.string "undignified.$"
+	.string "Defeated in a freezer. How undignified.$"
 
 PW_Text_ShadowU5_Zinzolin_After::
 	.string "Shadow Pokémon? A gift from new\n"
 	.string "friends. We traded them something far\l"
 	.string "more valuable.$"
 
-PW_Text_ShadowU5_05::
+PW_Text_ShadowU5_04::
 	.string "Emma: Penny? Did you get it?\p"
 	.string "Penny: …Yeah. I got it.$"
 
-PW_Text_ShadowU5_06::
+PW_Text_ShadowU5_05::
 	.string "Penny: These are Professor Sada's\n"
-	.string "files. Her real ones. From the lab in\l"
+	.string "files. Her real ones, from the lab in\l"
 	.string "Area Zero.\p"
 	.string "Penny: Plasma shouldn't have these.\n"
 	.string "Nobody should. We locked them away\l"
 	.string "after… everything.\p"
 	.string "Emma: Then how did Plasma get them?\p"
 	.string "Penny: The upload came from outside\n"
-	.string "Unova. The signature's… weird. Lots of\l"
-	.string "red. A big “R”.\p"
-	.string "Emma: …Rocket. Cipher Rocket. So\n"
-	.string "Cipher's here after all. Just not where\l"
-	.string "I was looking.\p"
-	.string "Penny: They gave Plasma Shadow\n"
-	.string "Pokémon. Plasma gave them something\l"
-	.string "back. And somebody gave Plasma\l"
-	.string "Professor Sada's research.\p"
-	.string "Penny: {PLAYER}. Please don't tell Arven\n"
-	.string "yet. Not until we know what they want.\p"
-	.string "Emma: …All right. {PLAYER}, go tell Mable.$"
+	.string "Unova. The signature has a big red “R”\l"
+	.string "on it.\p"
+	.string "Emma: Rocket. Cipher Rocket. So Cipher\n"
+	.string "is here after all. Just not where I was\l"
+	.string "looking.\p"
+	.string "Penny: Rocket gave Plasma Shadow\n"
+	.string "Pokémon and Professor Sada's\l"
+	.string "research. So what did Plasma give\l"
+	.string "them?\p"
+	.string "Penny: {PLAYER}… please don't tell\n"
+	.string "Arven yet. Not until we know what they\l"
+	.string "want.\p"
+	.string "Emma: …All right. {PLAYER}, report to\n"
+	.string "Mable.$"
+
+PW_Text_ShadowU6_01::
+	.string "Emma: {PLAYER}! Ready to start?$"
 
 PW_Text_ShadowU6_02::
-	.string "Emma: {PLAYER}! Ready to start?$"
+	.string "Cheren: Drayden called me. When Plasma\n"
+	.string "froze this city with Kyurem's power,\l"
+	.string "the ice left traces behind. Plasma has\l"
+	.string "come back to study them.\p"
+	.string "Emma: Why would they care about old\n"
+	.string "ice?\p"
+	.string "Cheren: That's what I'd like to ask\n"
+	.string "them.$"
 
 PW_Text_ShadowU6_03::
-	.string "Cheren: Drayden called me. Plasma tried\n"
-	.string "to steal the DNA Splicers last year. It\l"
-	.string "looks like they're trying again.\p"
-	.string "Emma: The Splicers fuse Kyurem with\n"
-	.string "Zekrom or Reshiram, right? Why would\l"
-	.string "they want those now?\p"
-	.string "Cheren: That's what I'd like to ask\n"
-	.string "them. Politely, at first.$"
-
-PW_Text_ShadowU6_04::
-	.string "Drayden: You. I told you to leave my\n"
-	.string "house alone.\p"
-	.string "Scientist: We don't want the Splicers,\n"
-	.string "sir. Honestly. Just a reading. Just one.\l"
-	.string "How they bond. How they join two\l"
-	.string "things into one.\p"
-	.string "Drayden: Then you won't mind if these\n"
-	.string "Trainers ask you about it.\p"
-	.string "Scientist: Ah. Ah, no. Grunts! Do\n"
-	.string "something!$"
+	.string "Drayden: {PLAYER}. Cheren. Officer.\n"
+	.string "Thank you for coming. This is the third\l"
+	.string "night they've been here.\p"
+	.string "Scientist: We're not hurting anyone! We\n"
+	.string "just need the readings. Kyurem's\l"
+	.string "energy bonded with the Frigate's\l"
+	.string "cannon. We need to know how it joins\l"
+	.string "with other things.\p"
+	.string "Drayden: Then you can explain that to\n"
+	.string "these Trainers.\p"
+	.string "Scientist: Ah. Grunts! Do something!$"
 
 PW_Text_ShadowU6_Grunt8_Intro::
-	.string "Dragons for the dragon city! Fitting,\n"
-	.string "right?$"
+	.string "Dragons, in the City of Dragons!$"
 
 PW_Text_ShadowU6_Grunt8_Defeat::
-	.string "We lost? To a Gym Leader? Okay, that\n"
-	.string "one's fair.$"
+	.string "We lost to a Gym Leader. That one's\n"
+	.string "fair.$"
 
 PW_Text_ShadowU6_Grunt8_After::
-	.string "We just needed a reading! Why's\n"
-	.string "everyone so angry?$"
+	.string "It was just a reading! Why is everyone\n"
+	.string "so angry?$"
 
 PW_Text_ShadowU6_Scientist_Intro::
-	.string "Science! Science will protect me!\n"
-	.string "Probably!$"
+	.string "My research will protect me!$"
 
 PW_Text_ShadowU6_Scientist_Defeat::
-	.string "My readings! I had ninety percent!$"
+	.string "My readings!$"
 
 PW_Text_ShadowU6_Scientist_After::
-	.string "Ninety percent is plenty. The dragon\n"
-	.string "won't need more than that.$"
+	.string "No matter. Ninety percent is plenty.\n"
+	.string "The dragon won't need more than that.$"
 
-PW_Text_ShadowU6_05::
+PW_Text_ShadowU6_04::
 	.string "Drayden: “The dragon won't need more\n"
 	.string "than that.” What dragon?\p"
-	.string "Cheren: The Splicers join two beings\n"
-	.string "into one. They measured how. They don't\l"
-	.string "want the tool. They want the method.\p"
-	.string "Emma: And they have Professor Sada's\n"
-	.string "machine designs. And Paldean energy\l"
-	.string "readings. And Shadow Pokémon from\l"
-	.string "Rocket.\p"
-	.string "Emma: Every piece is from someone else.\n"
-	.string "Plasma is building something out of\l"
-	.string "other people's work.\p"
-	.string "Drayden: Then I'll keep these Splicers\n"
-	.string "somewhere they'll never find. Thank\l"
-	.string "you, all of you.\p"
+	.string "Cheren: Kyurem can join with Zekrom or\n"
+	.string "Reshiram. They aren't after Kyurem\l"
+	.string "itself. They want to know how it joins.\p"
+	.string "Emma: They have Professor Sada's\n"
+	.string "machine designs. Paldean energy\l"
+	.string "readings. Shadow Pokémon from Rocket.\l"
+	.string "And now this.\p"
+	.string "Emma: Plasma is building something out\n"
+	.string "of other people's work.\p"
+	.string "Drayden: Then I'll have this square\n"
+	.string "watched day and night. Thank you, all\l"
+	.string "of you.\p"
 	.string "Cheren: {PLAYER}. Whatever this is, it\n"
-	.string "ends with a dragon. I can feel it.\p"
-	.string "Emma: Go tell Mable, {PLAYER}.$"
+	.string "ends with a dragon.\p"
+	.string "Emma: Report to Mable, {PLAYER}.$"
 
-PW_Text_ShadowU7_02::
+PW_Text_ShadowU7_01::
 	.string "Emma: {PLAYER}! Ready to start?$"
 
-PW_Text_ShadowU7_03::
-	.string "Bianca: {PLAYER}! I ran all the way from\n"
-	.string "Icirrus! I brought snacks! Oh. I left\l"
-	.string "them in Icirrus.\p"
+PW_Text_ShadowU7_02::
 	.string "Hugh: Plasma's at the top. I saw the\n"
 	.string "lights from the bridge.\p"
+	.string "Bianca: I ran all the way from Icirrus\n"
+	.string "City! Don't worry, I'm fine. Mostly.\p"
 	.string "Emma: Two partners today. The tower's\n"
 	.string "big, and Plasma's been busy.$"
+
+PW_Text_ShadowU7_03::
+	.string "Bianca: This place brings back\n"
+	.string "memories, huh, {PLAYER}? The last time,\l"
+	.string "you went up to stop N, and I waited at\l"
+	.string "the bottom.\p"
+	.string "Bianca: Not this time. This time I'm\n"
+	.string "coming up!$"
 
 PW_Text_ShadowU7_04::
 	.string "Grunt: Nobody goes up! The scientists\n"
 	.string "are working!\p"
-	.string "Hugh: {PLAYER}, Bianca, take the left\n"
-	.string "one. I've got the right.$"
+	.string "Hugh: {PLAYER}, Bianca, take that one.\n"
+	.string "I'll handle the other.$"
 
 PW_Text_ShadowU7_Grunt10_Intro::
-	.string "The tower's closed for science!$"
+	.string "The tower's closed!$"
 
 PW_Text_ShadowU7_Grunt10_Defeat::
-	.string "Oww! Too many Trainers!$"
+	.string "Too many Trainers!$"
 
 PW_Text_ShadowU7_Grunt10_After::
 	.string "Go on up. They're almost done anyway.$"
 
 PW_Text_ShadowU7_05::
-	.string "Hugh: This is where N's dragon used to\n"
-	.string "wait. He took it with him. Smart guy.$"
+	.string "Hugh: This is where N's dragon was\n"
+	.string "waiting for you. Good thing it's with\l"
+	.string "him now, and not here.$"
 
 PW_Text_ShadowU7_06::
-	.string "Bianca: This is where you found Zekrom,\n"
-	.string "right, {PLAYER}? It's so empty without\l"
-	.string "it.$"
+	.string "Hugh: This is where you caught Zekrom,\n"
+	.string "right? Good thing it's with you, and not\l"
+	.string "here.$"
 
 PW_Text_ShadowU7_07::
 	.string "Scientist: Resonance at the centre of\n"
-	.string "the tower: 4%. The highest in Unova.\p"
+	.string "the tower: four percent. The highest in\l"
+	.string "Unova.\p"
 	.string "Scientist: Of course. This is where it\n"
 	.string "was born. Before the brothers. Before\l"
 	.string "the split.\p"
-	.string "Bianca: Before the split? The legend\n"
-	.string "says there was one dragon, then the\l"
-	.string "twins quarreled and it became two.\l"
-	.string "Zekrom and Reshiram!\p"
+	.string "Bianca: The legend! There was one\n"
+	.string "dragon, and when the twin heroes\l"
+	.string "quarreled, it split in two. Zekrom and\l"
+	.string "Reshiram!\p"
 	.string "Scientist: And what was left over\n"
-	.string "became Kyurem. An empty shell. Yes,\l"
-	.string "little girl. Very good.\p"
-	.string "Scientist: But what if you could put\n"
-	.string "the pieces back together? Not two\l"
-	.string "things into one, like the Splicers.\l"
-	.string "Three into one. The way it was.\p"
-	.string "Hugh: That's enough lecturing. Battle!$"
+	.string "became Kyurem. An empty shell. Very\l"
+	.string "good.\p"
+	.string "Scientist: The DNA Splicers join two\n"
+	.string "into one. But what if you put all three\l"
+	.string "back together? The way it was at the\l"
+	.string "start?\p"
+	.string "Hugh: That's enough of a lecture.\n"
+	.string "Battle us!$"
 
 PW_Text_ShadowU7_ScientistA_Intro::
 	.string "Don't touch the scanners! They're\n"
@@ -5656,133 +5707,130 @@ PW_Text_ShadowU7_ScientistA_After::
 	.string "from this tower.$"
 
 PW_Text_ShadowU7_08::
-	.string "Emma: Three into one. Zekrom, Reshiram,\n"
-	.string "Kyurem. The dragon before Unova.\p"
-	.string "Hugh: That's insane. That's a story for\n"
-	.string "kids.\p"
-	.string "Bianca: Lots of stories turn out true\n"
-	.string "in Unova. That's kind of our thing.\p"
+	.string "Emma: All three back together. Zekrom,\n"
+	.string "Reshiram and Kyurem. The dragon from\l"
+	.string "before Unova.\p"
+	.string "Hugh: That's a story for little kids.\p"
+	.string "Bianca: Lots of stories turn out to be\n"
+	.string "true in Unova. That's kind of our thing.\p"
 	.string "Emma: And Professor Sada's machine\n"
 	.string "brought Pokémon from the past. If it\l"
 	.string "can reach back far enough…\p"
 	.string "Hugh: Then Plasma gets a dragon\n"
-	.string "nobody's seen in three thousand years.\l"
-	.string "Great. Just great.\p"
-	.string "Emma: {PLAYER}, go tell Mable. I'm going\n"
-	.string "to call Penny.$"
+	.string "nobody's seen in three thousand years.\p"
+	.string "Emma: {PLAYER}, report to Mable. I'm\n"
+	.string "calling Penny.$"
 
-PW_Text_ShadowU8_02::
+PW_Text_ShadowU8_01::
 	.string "Emma: {PLAYER}! Ready to start?$"
 
-PW_Text_ShadowU8_03::
+PW_Text_ShadowU8_02::
 	.string "Penny: The Rocket signal's coming from\n"
 	.string "inside. It talks to the Cold Storage\l"
 	.string "relay every hour.\p"
 	.string "Nemona: And the last time Plasma used\n"
-	.string "this lab, they put cannons on\l"
+	.string "this lab, they put a cannon on a\l"
 	.string "Genesect. Cheren told me.\p"
-	.string "Penny: So… don't touch anything that\n"
-	.string "looks like a cannon.$"
+	.string "Penny: So… let's not touch anything\n"
+	.string "that looks like a cannon.$"
 
-PW_Text_ShadowU8_04::
-	.string "Scientist: Last transfer complete. The\n"
-	.string "Rocket people have the rest of their\l"
-	.string "armour designs. And we have our Shadow\l"
+PW_Text_ShadowU8_03::
+	.string "Scientist: Last transfer complete.\n"
+	.string "Rocket has the rest of their armour\l"
+	.string "designs, and we have our Shadow\l"
 	.string "Genesect.\p"
 	.string "Grunt: Did they say what they wanted\n"
 	.string "armour designs for?\p"
-	.string "Scientist: Something about a Mewtwo.\n"
-	.string "They've been building it for a while.\l"
-	.string "They gave us the shadowing process.\l"
-	.string "Who cares what they build?\p"
+	.string "Scientist: Something for a Mewtwo. I\n"
+	.string "didn't ask. They gave us the shadowing\l"
+	.string "process. Who cares what they build?\p"
 	.string "Scientist: Send the Genesect to the\n"
 	.string "Chasm. Lord Ghetsis wants it there\l"
 	.string "before the machine is ready.\p"
-	.string "Nemona: The Chasm?! Not on my watch!$"
+	.string "Nemona: Not happening!$"
 
 PW_Text_ShadowU8_ScientistC_Intro::
-	.string "This lab's seen worse than you!$"
+	.string "This lab has seen worse than you!$"
 
 PW_Text_ShadowU8_ScientistC_Defeat::
-	.string "My Genesect's capsule! Careful with it!$"
+	.string "Careful! Mind the capsule!$"
 
 PW_Text_ShadowU8_ScientistC_After::
 	.string "It's already on its way. You can't\n"
 	.string "catch a capsule.$"
 
-PW_Text_ShadowU8_05::
-	.string "Penny: …Okay. Okay. Here's everything.\p"
+PW_Text_ShadowU8_04::
+	.string "Penny: …Okay. Here's everything.\p"
 	.string "Penny: Rocket gave Plasma the Shadow\n"
 	.string "process. Plasma gave Rocket\l"
-	.string "Genesect's armour designs. That's the\l"
-	.string "trade.\p"
-	.string "Emma: Armour designs… for a Mewtwo.\n"
-	.string "Giovanni's Mewtwo wears armour.\p"
+	.string "Genesect's armour designs. That was\l"
+	.string "the trade.\p"
+	.string "Emma: Armour for a Mewtwo. Giovanni's\n"
+	.string "Mewtwo wears armour.\p"
 	.string "Penny: And Rocket gave them Professor\n"
-	.string "Sada's research. They wanted Plasma to\l"
-	.string "finish it for them, I think. Test it.\l"
-	.string "Take the risk.\p"
-	.string "Nemona: And where's the machine?\p"
-	.string "Penny: …The Giant Chasm. The vortex.\n"
-	.string "Where we found the AI Professor.$"
+	.string "Sada's research to finish. So Plasma\l"
+	.string "takes all the risk, and Rocket gets the\l"
+	.string "results.\p"
+	.string "Nemona: And the machine? Where is it?\p"
+	.string "Penny: …The Giant Chasm. Right by the\n"
+	.string "vortex. Where the AI Professor is.$"
 
-PW_Text_ShadowU8_06::
-	.string "Nemona: The AI Professor's still there.\n"
-	.string "With the research camp. Alone.\p"
-	.string "Penny: We have to tell Arven. Now. He'll\n"
-	.string "be so mad we waited.\p"
-	.string "Emma: Tell him. Then all of you meet me\n"
-	.string "in Lacunosa Town. It's the closest\l"
-	.string "town to the Chasm.\p"
-	.string "Emma: {PLAYER}. Go tell Mable. We're\n"
+PW_Text_ShadowU8_05::
+	.string "Nemona: She's still there, watching the\n"
+	.string "vortex. Alone.\p"
+	.string "Penny: We have to tell Arven. Now. He's\n"
+	.string "going to be so mad we waited.\p"
+	.string "Emma: Tell him. Then everyone meet me in\n"
+	.string "Lacunosa Town. It's the closest town\l"
+	.string "to the Chasm.\p"
+	.string "Emma: {PLAYER}, report to Mable. We're\n"
 	.string "running out of time.$"
 
-PW_Text_ShadowU9_02::
+PW_Text_ShadowU9_01::
 	.string "Emma: {PLAYER}. Ready to start?$"
 
-PW_Text_ShadowU9_03::
+PW_Text_ShadowU9_02::
 	.string "Arven: So. You all knew. For weeks.\n"
-	.string "Plasma has Mom's research. And nobody\l"
+	.string "Plasma has Mom's research, and nobody\l"
 	.string "told me.\p"
 	.string "Penny: We didn't know what it meant\n"
-	.string "yet. We didn't want to scare you.\p"
-	.string "Arven: I'm not scared! I'm… I'm…\p"
-	.string "Arven: …She's alone down there. The AI.\n"
-	.string "She's still glitchy sometimes. She\l"
-	.string "talks to the sandwiches I leave her.\p"
+	.string "yet. We didn't want to worry you.\p"
+	.string "Arven: Worry me? She's alone down\n"
+	.string "there! Her systems still glitch. She\l"
+	.string "talks to the sandwiches I leave her!\p"
 	.string "Nemona: We'll get to her. Together.\n"
 	.string "Okay?\p"
-	.string "Arven: …Okay. {PLAYER}. You're with me\n"
+	.string "Arven: …Okay. {PLAYER}, you're with me\n"
 	.string "tonight.\p"
-	.string "Cheren: The town has a custom.\n"
-	.string "Everyone stays inside at night,\l"
-	.string "because of the legend. Plasma is using\l"
-	.string "that. The streets are empty.\p"
-	.string "Bianca: Except for us! And them. Over\n"
+	.string "Cheren: Lacunosa locks its doors at\n"
+	.string "night because of the Kyurem legend.\l"
+	.string "Plasma's counting on that. The streets\l"
+	.string "are empty.\p"
+	.string "Bianca: Except for us. And them. Over\n"
 	.string "there.$"
 
-PW_Text_ShadowU9_04::
+PW_Text_ShadowU9_03::
 	.string "Grunt: Last load. Then everything's at\n"
 	.string "the Chasm.\p"
 	.string "Grunt: The Triad says the machine\n"
 	.string "wakes up tomorrow night.\p"
-	.string "Arven: Hey! What are you doing with\n"
-	.string "that machine?! That's my mom's!\p"
-	.string "Grunt: Your mom's? Ha! Then thank your\n"
-	.string "mom for us!$"
+	.string "Arven: That machine is my mom's! Put it\n"
+	.string "down!\p"
+	.string "Grunt: Your mom's? Then thank her for\n"
+	.string "us!$"
 
 PW_Text_ShadowU9_Grunt12_Intro::
-	.string "Night time's Plasma time!$"
+	.string "Nobody walks Lacunosa at night!$"
 
 PW_Text_ShadowU9_Grunt12_Defeat::
-	.string "We're not getting paid enough for this.$"
+	.string "We're not paid enough for this.$"
 
 PW_Text_ShadowU9_Grunt12_After::
 	.string "Doesn't matter. The carts are already\n"
 	.string "gone.$"
 
-PW_Text_ShadowU9_05::
-	.string "Shadow Triad: Trainers.\p"
+PW_Text_ShadowU9_04::
+	.string "Shadow Triad: {PLAYER}. We meet again.\p"
 	.string "Shadow Triad: Lord Ghetsis sends his\n"
 	.string "regards.\p"
 	.string "Shadow Triad: He invites you to the\n"
@@ -5792,172 +5840,190 @@ PW_Text_ShadowU9_05::
 	.string "Shadow Triad: Because he wants an\n"
 	.string "audience.$"
 
-PW_Text_ShadowU9_06::
-	.string "Cheren: The Shadow Triad. Ghetsis's\n"
-	.string "guards. If they're here, Ghetsis is\l"
-	.string "here.\p"
-	.string "Emma: Ghetsis. Not Cipher. I chased the\n"
-	.string "wrong people across this whole region.\p"
-	.string "Cheren: No. You chased the right trail.\n"
-	.string "It just led somewhere you didn't\l"
+PW_Text_ShadowU9_05::
+	.string "Cheren: If the Shadow Triad is here,\n"
+	.string "Ghetsis is here.\p"
+	.string "Emma: Ghetsis. Not Cipher. I've been\n"
+	.string "chasing the wrong people across this\l"
+	.string "whole region.\p"
+	.string "Cheren: No. You followed the right\n"
+	.string "trail. It just led somewhere you didn't\l"
 	.string "expect.\p"
-	.string "Arven: Tomorrow night? Forget\n"
-	.string "tomorrow! I'm going now!\p"
+	.string "Arven: Tomorrow night? Forget that!\n"
+	.string "I'm going now!\p"
 	.string "Nemona: Arven! It's dark, the Chasm's a\n"
-	.string "maze, and they WANT you to rush in!\l"
-	.string "Wait for the morning. We go together.\p"
+	.string "maze, and they want you to rush in. We\l"
+	.string "go at first light. Together.\p"
 	.string "Arven: …Fine. First light. Not a minute\n"
-	.string "after.\p"
-	.string "Bianca: I'll stay here in Lacunosa. I'll\n"
-	.string "call Professor Juniper. And Looker.\l"
+	.string "later.\p"
+	.string "Bianca: I'll stay in Lacunosa and call\n"
+	.string "Professor Juniper. And Looker.\l"
 	.string "Somebody should call Looker.\p"
-	.string "Emma: {PLAYER}. Go tell Mable. Then come\n"
-	.string "back. All of us go in together.$"
+	.string "Emma: {PLAYER}, report to Mable. Then\n"
+	.string "come back. We all go in together.$"
 
-PW_Text_ShadowU10_02::
+PW_Text_ShadowU10_01::
 	.string "Emma: {PLAYER}. This is it. Ready?$"
 
-PW_Text_ShadowU10_03::
-	.string "Arven: Let's go. Now.\p"
-	.string "Cheren: Stay together. The Chasm's\n"
-	.string "forest twists around itself. It's easy\l"
-	.string "to get lost.\p"
-	.string "Penny: I mapped it. Twice. Follow me.$"
+PW_Text_ShadowU10_02::
+	.string "Arven: Let's go.\p"
+	.string "Cheren: Stay together. You know this\n"
+	.string "place, {PLAYER}. The forest down there\l"
+	.string "twists around itself.\p"
+	.string "Penny: I mapped it. Twice. Just follow\n"
+	.string "me.$"
 
-PW_Text_ShadowU10_04::
+PW_Text_ShadowU10_03::
 	.string "Grunt: Lord Ghetsis said you'd come. He\n"
-	.string "said to make you late.\p"
-	.string "Nemona: {PLAYER}, with me! We'll clear\n"
+	.string "said to slow you down.\p"
+	.string "Nemona: {PLAYER}, with me! Let's clear\n"
 	.string "the way!$"
 
 PW_Text_ShadowU10_GruntO_Intro::
-	.string "You're too early! He's not done\n"
-	.string "monologuing!$"
+	.string "You're early! He's not ready for you\n"
+	.string "yet!$"
 
 PW_Text_ShadowU10_GruntO_Defeat::
-	.string "Okay, okay! Go! You'll regret it!$"
+	.string "Fine! Go! You'll regret it!$"
 
 PW_Text_ShadowU10_GruntO_After::
 	.string "He's waiting for you. He's been\n"
-	.string "practising his speech all night.$"
+	.string "rehearsing all night.$"
 
-PW_Text_ShadowU10_05::
+PW_Text_ShadowU10_04::
 	.string "Arven: MOM!$"
 
-PW_Text_ShadowU10_06::
-	.string "AI Sada: …Ar…ven… Sys…tem… integrity…\n"
+PW_Text_ShadowU10_05::
+	.string "AI Sada: …Ar…ven… System… integrity…\n"
 	.string "twelve… per…\p"
 	.string "Shadow Triad: The professor's program\n"
 	.string "fought well. It is finished now.\p"
-	.string "Penny: She's just an AI! She can't\n"
-	.string "even… you didn't have to…!$"
+	.string "Penny: She can't even fight back\n"
+	.string "properly! You didn't have to…!$"
+
+PW_Text_ShadowU10_06::
+	.string "Ghetsis: {PLAYER}! Twice you have\n"
+	.string "ruined me. Twice! There will not be a\l"
+	.string "third time!$"
 
 PW_Text_ShadowU10_07::
-	.string "Ghetsis: Bravo! Bravo, Trainers! Right\n"
-	.string "on time. I had chairs set out, but my\l"
-	.string "grunts ate them. Ha! Haha!\p"
-	.string "Emma: Ghetsis. You're under arrest. For\n"
-	.string "the Shadow Pokémon, for the theft,\l"
-	.string "for…\p"
-	.string "Ghetsis: Arrest! She says arrest! Do\n"
-	.string "you know how many times I've been\l"
-	.string "arrested, little officer? I collect\l"
-	.string "them!$"
+	.string "Ghetsis: {PLAYER}! The child from this\n"
+	.string "very Chasm! Did you think my Shadow\l"
+	.string "Triad carried me off to retire?$"
 
 PW_Text_ShadowU10_08::
-	.string "Ghetsis: Do you know who made all this\n"
-	.string "possible? Rocket! Cipher Rocket!\l"
-	.string "Those fools!\p"
-	.string "Ghetsis: They stole the great\n"
-	.string "Professor Sada's research, and\l"
-	.string "couldn't understand a word of it! So\l"
-	.string "they gave it to ME. To test. To risk. To\l"
-	.string "do the dangerous work for them!\p"
-	.string "Ghetsis: In return, they wanted armour\n"
-	.string "designs. And I wanted the Shadow\l"
-	.string "process. A fair trade, they thought!\l"
-	.string "Ha!\p"
-	.string "Ghetsis: They thought they were using\n"
-	.string "Plasma. Plasma was using them! It\l"
-	.string "always is!$"
+	.string "Ghetsis: Welcome, all of you! Right on\n"
+	.string "time! An audience. A proper audience at\l"
+	.string "last!\p"
+	.string "Emma: Ghetsis. You're under arrest. For\n"
+	.string "the Shadow Pokémon, the thefts, all of\l"
+	.string "it.\p"
+	.string "Ghetsis: Arrest! She says arrest! Your\n"
+	.string "kind have never held me before, little\l"
+	.string "officer. Why would today be any\l"
+	.string "different?$"
 
 PW_Text_ShadowU10_09::
+	.string "Ghetsis: Do you know who made all of\n"
+	.string "this possible? Rocket! Cipher Rocket!\l"
+	.string "Those fools!\p"
+	.string "Ghetsis: They stole the great\n"
+	.string "Professor Sada's research and couldn't\l"
+	.string "understand a word of it. So they gave\l"
+	.string "it to ME. To test. To risk. To do the\l"
+	.string "dangerous work for them!\p"
+	.string "Ghetsis: In return, they wanted armour\n"
+	.string "designs. And I wanted the Shadow\l"
+	.string "process. A fair trade, they thought!\p"
+	.string "Ghetsis: They thought they were using\n"
+	.string "Plasma. But Plasma was using them! It\l"
+	.string "always is!$"
+
+PW_Text_ShadowU10_10::
 	.string "Ghetsis: And the professor's great\n"
-	.string "Time Machine… Do you want to know a\l"
-	.string "secret, children? It was never a Time\l"
-	.string "Machine at all.\p"
+	.string "Time Machine… Shall I tell you a secret,\l"
+	.string "children? It was never a Time Machine\l"
+	.string "at all.\p"
 	.string "Ghetsis: It never reached into the\n"
 	.string "past. It reached into a mind. The\l"
 	.string "professor dreamed of ancient Pokémon,\l"
 	.string "and the machine gave her dreams flesh!\p"
 	.string "Ghetsis: An Imagination Machine! The\n"
-	.string "greatest invention in the world, and\l"
-	.string "its maker thought it was a clock!\p"
+	.string "greatest invention in history, and its\l"
+	.string "maker thought it was a clock!\p"
 	.string "Nemona: That's… That can't be…\p"
 	.string "Ghetsis: And the field it opened is\n"
-	.string "still here, Trainers. Still humming.\l"
-	.string "Waiting for someone with an\l"
-	.string "imagination large enough.\p"
-	.string "Ghetsis: And what do I imagine? Unova,\n"
+	.string "still here. Still humming. Waiting for an\l"
+	.string "imagination large enough to fill it.\p"
+	.string "Ghetsis: And what do I imagine? Unova\n"
 	.string "before the brothers quarreled. Before\l"
-	.string "truth and ideals tore the land in two.\l"
+	.string "truth and ideals tore this land in two.\l"
 	.string "One dragon. One will. Mine!$"
 
-PW_Text_ShadowU10_10::
+PW_Text_ShadowU10_11::
 	.string "Ghetsis: Behold! Kyuzeram! The Original\n"
 	.string "Dragon! Zekrom, Reshiram and Kyurem,\l"
 	.string "whole again, as they were before Unova\l"
 	.string "was born!\p"
-	.string "Cheren: Three into one… Just like the\n"
+	.string "Cheren: All three in one… just like the\n"
 	.string "scientists said.\p"
 	.string "Hugh: That's not a Pokémon. That's a\n"
 	.string "nightmare.$"
 
-PW_Text_ShadowU10_11::
-	.string "Ghetsis: And YOU. You and your kind\n"
-	.string "have stood in my way for the last time.\l"
-	.string "Kyuzeram! Glaciate!$"
-
 PW_Text_ShadowU10_12::
-	.string "N: My friend heard it. A cry from the\n"
-	.string "Chasm, the voice of its oldest self. It\l"
-	.string "flew here faster than I've ever seen it\l"
-	.string "fly.$"
+	.string "Ghetsis: And YOU. You will not stand in\n"
+	.string "my way again. Kyuzeram! Glaciate!$"
 
 PW_Text_ShadowU10_13::
+	.string "N: My friend heard it. A cry from the\n"
+	.string "Chasm, in the voice of its oldest self.\l"
+	.string "It has never flown so fast.$"
+
+PW_Text_ShadowU10_14::
 	.string "N: Zoroark heard it before I did. A cry\n"
 	.string "from the Chasm. A voice from before\l"
 	.string "Unova had a name.$"
 
-PW_Text_ShadowU10_14::
-	.string "N: {PLAYER}. Are you hurt?\p"
+PW_Text_ShadowU10_15::
+	.string "N: {PLAYER}. Two years ago, you showed\n"
+	.string "me a world I couldn't see. I won't stand\l"
+	.string "by while he tries to take it from you.$"
+
+PW_Text_ShadowU10_16::
+	.string "N: {PLAYER}. Here, in this Chasm, you\n"
+	.string "freed my friend from Kyurem's ice. I\l"
+	.string "have not forgotten.$"
+
+PW_Text_ShadowU10_17::
 	.string "N: …Ghetsis. You've done it again.\n"
 	.string "You've taken a Pokémon's heart and\l"
 	.string "twisted it to fit your plan.\p"
 	.string "N: It doesn't want to be here. It's\n"
-	.string "frightened. It doesn't know what it is.\p"
-	.string "Ghetsis: N. My useless son. Always\n"
-	.string "arriving to ruin everything I build.\p"
-	.string "Ghetsis: No. NO! NOT AGAIN! Not this\n"
-	.string "time! This is MY world! MY DRAGON! MINE!$"
+	.string "frightened. It doesn't even know what\l"
+	.string "it is.\p"
+	.string "Ghetsis: N. The freak without a human\n"
+	.string "heart. Always arriving to ruin what I\l"
+	.string "build.\p"
+	.string "Ghetsis: No. NO! NOT AGAIN! This is MY\n"
+	.string "world! MY DRAGON! MINE!$"
 
-PW_Text_ShadowU10_15::
-	.string "N: I'll hold the grunts back. They'll\n"
-	.string "listen to me, or to my friend. One or the\l"
-	.string "other.\p"
+PW_Text_ShadowU10_18::
+	.string "N: I'll hold the grunts back. Many of\n"
+	.string "them followed me once. They'll listen to\l"
+	.string "me, or to my friend.\p"
 	.string "Emma: Then I'll take Ghetsis. {PLAYER},\n"
 	.string "you and the others handle the Triad.\l"
 	.string "One at a time. Go!$"
 
 PW_Text_ShadowU10_Triad1_Intro::
-	.string "We do not lose twice.$"
+	.string "We will not lose to you a second time.$"
 
 PW_Text_ShadowU10_Triad1_Defeat::
 	.string "…Again.$"
 
 PW_Text_ShadowU10_Triad1_After::
-	.string "We exist only to serve Lord Ghetsis. We\n"
-	.string "have no other answer.$"
+	.string "We serve Lord Ghetsis. We need no\n"
+	.string "other reason.$"
 
 PW_Text_ShadowU10_Triad2_Intro::
 	.string "My brother fell. I will not.$"
@@ -5978,29 +6044,35 @@ PW_Text_ShadowU10_Triad3_After::
 	.string "Go, then. See what our master has\n"
 	.string "become.$"
 
-PW_Text_ShadowU10_16::
-	.string "Ghetsis: International Police! Ha!\n"
-	.string "International nuisance!\p"
+PW_Text_ShadowU10_19::
+	.string "Ghetsis: The International Police! How\n"
+	.string "very disappointing.\p"
 	.string "Emma: …{PLAYER}… Sorry. He's… strong.$"
 
-PW_Text_ShadowU10_17::
-	.string "N: {PLAYER}. Will you stand with me? The\n"
-	.string "way we should have, two years ago.\p"
-	.string "Ghetsis: Both of you! Come! Kyuzeram\n"
-	.string "will grind you into the stone!$"
+PW_Text_ShadowU10_20::
+	.string "N: {PLAYER}. Two years ago, we stood on\n"
+	.string "opposite sides. Will you stand with me\l"
+	.string "now?$"
 
-PW_Text_ShadowU10_18::
+PW_Text_ShadowU10_21::
+	.string "N: {PLAYER}. Will you battle beside me? I\n"
+	.string "think our friends would like that.$"
+
+PW_Text_ShadowU10_22::
+	.string "Ghetsis: Both of you, then! Come!\n"
+	.string "Kyuzeram will grind you into the stone!$"
+
+PW_Text_ShadowU10_23::
 	.string "Ghetsis: Rise, Kyuzeram! Show them the\n"
 	.string "world before their pitiful truths and\l"
 	.string "ideals!$"
 
-PW_Text_ShadowU10_19::
+PW_Text_ShadowU10_24::
 	.string "N: It's in pain, Ghetsis! It doesn't\n"
 	.string "know why it exists! Stop this!$"
 
 PW_Text_ShadowU10_BattleGhetsis_Intro::
-	.string "I am the ruler of Unova! I am perfect! I\n"
-	.string "am…$"
+	.string "I am the ruler of Unova! I am perfect!$"
 
 PW_Text_ShadowU10_BattleGhetsis_Defeat::
 	.string "No… No… NO! IMPOSSIBLE!$"
@@ -6008,87 +6080,88 @@ PW_Text_ShadowU10_BattleGhetsis_Defeat::
 PW_Text_ShadowU10_BattleGhetsis_After::
 	.string "…$"
 
-PW_Text_ShadowU10_20::
+PW_Text_ShadowU10_25::
 	.string "Ghetsis: No. No, no, no. I imagined it. I\n"
-	.string "MADE it. It's mine. It's MINE!\p"
+	.string "MADE it. It's mine. MINE!\p"
 	.string "Ghetsis: Get up! GET UP! I am Ghetsis! I\n"
-	.string "am the true king of Unova! I AM…$"
+	.string "am the true king of Unova!$"
 
-PW_Text_ShadowU10_21::
+PW_Text_ShadowU10_26::
 	.string "Giovanni: Ghetsis. You were a wonderful\n"
 	.string "puppet.\p"
-	.string "Ghetsis: …Giovanni? You… what are you…\p"
-	.string "Giovanni: You took my gifts. You did my\n"
-	.string "research. You took every risk, so I\l"
-	.string "didn't have to. And look. It worked.\p"
+	.string "Ghetsis: …Giovanni? What are you…\p"
+	.string "Giovanni: You took my gifts. You\n"
+	.string "finished my research. You took every\l"
+	.string "risk, so I didn't have to. And look. It\l"
+	.string "worked.\p"
 	.string "Giovanni: Do you know what makes you\n"
 	.string "useless, Ghetsis? It isn't that you\l"
-	.string "lost. Everyone loses, once.\p"
+	.string "lost. Everyone loses once.\p"
 	.string "Giovanni: It's that you needed\n"
-	.string "everyone to see you win. The speeches.\l"
-	.string "The castles. The crowds. You wanted a\l"
-	.string "kingdom that kneels.\p"
-	.string "Giovanni: I don't need anyone to watch.\n"
-	.string "I don't need a crown. I only need\l"
-	.string "results. That is why you are a tool, and\l"
-	.string "I am the hand that holds it.$"
+	.string "everyone to watch you win. The\l"
+	.string "speeches. The castles. The crowds. You\l"
+	.string "wanted a kingdom that kneels.\p"
+	.string "Giovanni: I don't need an audience. I\n"
+	.string "don't need a crown. I need results.\l"
+	.string "That is why you are the tool, and I am\l"
+	.string "the hand that holds it.$"
 
-PW_Text_ShadowU10_22::
+PW_Text_ShadowU10_27::
 	.string "Giovanni: And you. I had hoped never to\n"
 	.string "see you again.\p"
 	.string "Giovanni: The child who brought Team\n"
-	.string "Rocket down. You were annoying three\l"
-	.string "years ago, and you're annoying now.$"
+	.string "Rocket down. You were a nuisance then,\l"
+	.string "and you're a nuisance now.$"
 
-PW_Text_ShadowU10_23::
+PW_Text_ShadowU10_28::
 	.string "Giovanni: And you. The child from Tohjo\n"
 	.string "Falls, with that Celebi.\p"
-	.string "Giovanni: You are a nuisance. But a\n"
-	.string "capable one.$"
+	.string "Giovanni: A nuisance. But a capable\n"
+	.string "one.$"
 
-PW_Text_ShadowU10_24::
+PW_Text_ShadowU10_29::
 	.string "Giovanni: And you must be {PLAYER}.\n"
-	.string "Cipher keeps a thick file on you. I'm\l"
+	.string "Cipher keeps a thick file on you. I am\l"
 	.string "Giovanni.$"
 
-PW_Text_ShadowU10_25::
+PW_Text_ShadowU10_30::
 	.string "Giovanni: {PLAYER}. Again. You have a\n"
 	.string "talent for being exactly where I don't\l"
 	.string "want you.$"
 
-PW_Text_ShadowU10_26::
+PW_Text_ShadowU10_31::
 	.string "Emma: Vesper. Cipher's Admin. She's the\n"
 	.string "one who started all of this.$"
 
-PW_Text_ShadowU10_27::
+PW_Text_ShadowU10_32::
 	.string "Giovanni: Vesper. Collect the\n"
 	.string "Mechanical Professor. Gently. She's\l"
 	.string "worth more than everything else in\l"
 	.string "this hole.\p"
 	.string "Vesper: …Understood.\p"
-	.string "Arven: Don't you DARE touch her!\p"
-	.string "Giovanni: And I'll keep you all busy in\n"
-	.string "the meantime. You, the boy who calls\l"
-	.string "himself a king. And you, {PLAYER}.$"
+	.string "Arven: Don't you dare touch her!\p"
+	.string "Giovanni: And I'll keep the rest of you\n"
+	.string "busy. You, the boy who was raised to be\l"
+	.string "a king. And you, {PLAYER}.$"
 
-PW_Text_ShadowU10_28::
+PW_Text_ShadowU10_33::
 	.string "N: …That Pokémon. I can't hear it at all.\n"
 	.string "Its heart is completely shut.\p"
-	.string "Giovanni: Cipher's finest work. No\n"
-	.string "armour needed. Nothing left inside to\l"
-	.string "hold it back.$"
+	.string "Giovanni: Cipher's finest work. It\n"
+	.string "doesn't need armour anymore. There's\l"
+	.string "nothing left inside to hold it back.$"
 
-PW_Text_ShadowU10_29::
+PW_Text_ShadowU10_34::
 	.string "Giovanni: Witness what a heart without\n"
 	.string "doubt can do.$"
 
-PW_Text_ShadowU10_30::
+PW_Text_ShadowU10_35::
 	.string "N: Stop it! It's screaming! Can't you\n"
-	.string "hear it?!$"
+	.string "hear it?$"
 
 PW_Text_ShadowU10_BattleGiovanni_Intro::
-	.string "Two kings of nothing. Let's see what\n"
-	.string "you're worth.$"
+	.string "A king with no kingdom, and a meddler.\n"
+	.string "Let's see what you're worth.$"
 
 PW_Text_ShadowU10_BattleGiovanni_Defeat::
 	.string "…Hm.$"
@@ -6096,104 +6169,106 @@ PW_Text_ShadowU10_BattleGiovanni_Defeat::
 PW_Text_ShadowU10_BattleGiovanni_After::
 	.string "…$"
 
-PW_Text_ShadowU10_31::
-	.string "Vesper: Got her. Sir.\p"
+PW_Text_ShadowU10_36::
+	.string "Vesper: I have her, sir.\p"
 	.string "Giovanni: Go.$"
 
-PW_Text_ShadowU10_32::
-	.string "Arven: No. No no no. NO!$"
+PW_Text_ShadowU10_37::
+	.string "Arven: No. No, no, no. NO!$"
 
-PW_Text_ShadowU10_33::
+PW_Text_ShadowU10_38::
 	.string "Nemona: ARVEN!\p"
 	.string "Penny: Arven, wait! You don't know\n"
 	.string "where it goes!$"
 
-PW_Text_ShadowU10_34::
+PW_Text_ShadowU10_39::
 	.string "N: Giovanni. Wait.\p"
 	.string "N: I grew up in a castle, raised to be a\n"
-	.string "king. I was told what the truth was,\l"
+	.string "king. I was told what the truth was\l"
 	.string "every day, until I believed it.\p"
 	.string "N: Then I met a Trainer who showed me I\n"
 	.string "was wrong. It was the most painful\l"
 	.string "thing that ever happened to me. And\l"
 	.string "the best.\p"
-	.string "N: Your Mewtwo is the same as I was.\n"
-	.string "Locked away. Told what it is. You could\l"
-	.string "still let it find out who it really is.$"
+	.string "N: Your Mewtwo is like I was. Locked\n"
+	.string "away. Told what it is. You could still\l"
+	.string "let it find out who it really is.$"
 
-PW_Text_ShadowU10_35::
+PW_Text_ShadowU10_40::
 	.string "Giovanni: …You are an honest young\n"
 	.string "man. That is rarer than any Pokémon in\l"
 	.string "this hole. I mean that.\p"
-	.string "Giovanni: Ghetsis raised you on lies.\n"
-	.string "And still, you came out kind. I respect\l"
+	.string "Giovanni: Ghetsis raised you on lies,\n"
+	.string "and still you came out kind. I respect\l"
 	.string "that.\p"
-	.string "Giovanni: But you believe the truth is\n"
+	.string "Giovanni: But you think the truth is\n"
 	.string "something you find. It isn't. The truth\l"
-	.string "is what remains when the strong are\l"
-	.string "finished.\p"
+	.string "is whatever remains when the strong\l"
+	.string "are finished.\p"
 	.string "Giovanni: My ideals will become the\n"
-	.string "truth. Every region will learn that in\l"
+	.string "truth. Every region will learn that, in\l"
 	.string "time.$"
 
-PW_Text_ShadowU10_36::
-	.string "Looker: I am here! Looker is here! I\n"
-	.string "apologise! The cave was very\l"
-	.string "confusing, and there were many grunts\l"
-	.string "sitting in the grass, very politely!\p"
+PW_Text_ShadowU10_41::
+	.string "Looker: Looker is here! My apologies!\n"
+	.string "The forest was very confusing, and\l"
+	.string "there were many grunts sitting in the\l"
+	.string "grass, very politely.\p"
 	.string "Emma: Looker. You're late.\p"
 	.string "Looker: Late, but not too late! Ah.\n"
 	.string "Ghetsis. Hello again.$"
 
-PW_Text_ShadowU10_37::
-	.string "Looker: I take him, this time, to a place\n"
+PW_Text_ShadowU10_42::
+	.string "Looker: This time I take him somewhere\n"
 	.string "with very thick walls. And his Poké\l"
 	.string "Balls with him. All of them.\p"
 	.string "Colress: Including that one, I hope.\n"
 	.string "Kyuzeram, was it?\p"
-	.string "Colress: Hello, {PLAYER}. Colress. Former\n"
-	.string "scientist of Team Plasma. Current\l"
-	.string "scientist of… whoever is paying, today\l"
-	.string "the International Police.\p"
+	.string "Colress: {PLAYER}! We meet again. And\n"
+	.string "once again, you've drawn out your\l"
+	.string "Pokémon's full potential. Splendid!\p"
+	.string "Colress: These days I help the\n"
+	.string "International Police. Looker asked me\l"
+	.string "to look at Plasma's machine.\p"
 	.string "Colress: A Pokémon born from\n"
-	.string "imagination, made of three legends at\l"
-	.string "once. I've never seen anything like it.\l"
-	.string "I simply must study it.\p"
+	.string "imagination. Three legends in one body.\l"
+	.string "I've never seen anything like it. I\l"
+	.string "simply must study it.\p"
 	.string "Colress: I'll be joining Looker and Emma\n"
 	.string "on One Island. I hear there's a table\l"
 	.string "there with an empty chair.$"
 
-PW_Text_ShadowU10_38::
-	.string "N: Emma. I was the king of Team Plasma,\n"
-	.string "once. Many of the Pokémon you've freed\l"
-	.string "were hurt because of the things I said.\p"
-	.string "N: I'll help you. However I can, for as\n"
+PW_Text_ShadowU10_43::
+	.string "N: Emma. Once, I was the king of Team\n"
+	.string "Plasma. Many of the Pokémon you've\l"
+	.string "saved were hurt because of what I\l"
+	.string "said.\p"
+	.string "N: I'll help you, however I can, for as\n"
 	.string "long as it takes. It's the least I can\l"
 	.string "do.\p"
-	.string "Cheren: So will I. Unova owes you, Emma.\n"
-	.string "I owe you.\p"
-	.string "Hugh: Hey! Me too! Don't leave me out of\n"
-	.string "this! I've been here the whole time!\p"
+	.string "Cheren: So will I. Unova owes you, Emma.\p"
+	.string "Hugh: Hey, me too! Don't leave me out!\n"
+	.string "I've been here the whole time!\p"
 	.string "Nemona: Penny and I are staying here.\n"
-	.string "The vortex is still open a tiny bit. The\l"
-	.string "Paradox Pokémon need someone to\l"
-	.string "watch them.\p"
+	.string "The vortex is still open a tiny bit.\l"
+	.string "Someone has to watch the Paradox\l"
+	.string "Pokémon.\p"
 	.string "Penny: …And if Arven finds a way back,\n"
 	.string "it'll be here. Somebody has to be\l"
 	.string "waiting.\p"
-	.string "Nemona: But call us. Whenever. We'll\n"
-	.string "come running.$"
+	.string "Nemona: But call us whenever you need\n"
+	.string "us. We'll come running.$"
 
-PW_Text_ShadowU10_39::
-	.string "Emma: We got Ghetsis. We stopped\n"
+PW_Text_ShadowU10_44::
+	.string "Emma: We stopped Ghetsis. We stopped\n"
 	.string "Kyuzeram. And we lost the AI\l"
 	.string "Professor, and Arven.\p"
-	.string "Emma: Giovanni planned all of it. Every\n"
-	.string "step. Even Ghetsis was one of his\l"
+	.string "Emma: Giovanni planned every step of\n"
+	.string "this. Even Ghetsis was one of his\l"
 	.string "steps.\p"
 	.string "Emma: …But we're not alone anymore.\n"
 	.string "Look at everyone.\p"
-	.string "Emma: {PLAYER}. Go tell Mable. Tell her\n"
+	.string "Emma: {PLAYER}, go tell Mable. Tell her\n"
 	.string "we need a bigger table.$"
 
 PW_Text_ShadowU11_01::
@@ -6205,6 +6280,5 @@ PW_Text_ShadowU11_01::
 
 PW_Text_ShadowU11_02::
 	.string "Looker: {PLAYER}! Our table grows! Soon\n"
-	.string "we will need a second table. And a\l"
-	.string "third!\p"
+	.string "we will need a second table!\p"
 	.string "Mable: No.$"
