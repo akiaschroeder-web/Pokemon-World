@@ -247,6 +247,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_ClayTunnel_Z507_EventScript_Npc17",
       "flag": "0x63BE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_STATIC_TING_LU",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TING_LU)",
+      "x": 23,
+      "y": 57,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_Ruin2",
+      "flag": "FLAG_STORY_VIS_SIDE_STATIC_START + 6"
     }
   ],
   "warp_events": [

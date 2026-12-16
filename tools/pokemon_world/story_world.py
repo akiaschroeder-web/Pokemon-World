@@ -150,6 +150,16 @@ TRAINERS = [
     trainer('TRAINER_PW_KIERAN_4', 'Kieran', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_KIERAN', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
             [mon('SPECIES_SINISTCHA', 82), mon('SPECIES_INCINEROAR', 83), mon('SPECIES_KINGAMBIT', 84), mon('SPECIES_DRAGONITE', 85),
              mon('SPECIES_HYDRAPPLE', 86, tera='Dragon')]),
+    # side story 5's end, Pecharunt: Violet City's possessed blocking the way up Sprout Tower (talk to battle;
+    # beaten, they come to and leave)
+    trainer('TRAINER_PW_POSSESSED_LASS', 'Mimi', 'TRAINER_CLASS_LASS', 'TRAINER_PIC_LASS', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
+            [mon('SPECIES_CLEFABLE', 57), mon('SPECIES_GRANBULL', 58)]),
+    trainer('TRAINER_PW_POSSESSED_SAGE', 'Ezra', 'TRAINER_CLASS_SAGE_HNS', 'TRAINER_PIC_SAGE_HNS', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_VICTREEBEL', 58), mon('SPECIES_NOCTOWL', 58)]),
+    trainer('TRAINER_PW_POSSESSED_GENTLEMAN', 'Alfred', 'TRAINER_CLASS_GENTLEMAN', 'TRAINER_PIC_GENTLEMAN', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_FURRET', 58), mon('SPECIES_ARCANINE', 59)]),
+    trainer('TRAINER_PW_POSSESSED_BEAUTY', 'Odette', 'TRAINER_CLASS_BEAUTY', 'TRAINER_PIC_BEAUTY', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
+            [mon('SPECIES_WIGGLYTUFF', 59), mon('SPECIES_MUK', 60)]),
 ]
 
 # ---------------------------------------------------------------- battle partners
@@ -299,7 +309,8 @@ PEOPLE.setdefault('Unova2_PokemonLeague_Z136', []).extend([
 # portal, the Hisuian Pokémon, Volo, Ingo and the clan leaders come and go in its scenes; the portal stands there
 # once a day after the story, and the clan leaders with it in the past
 HISUI_RUN = [('HISUI_GROWLITHE', 'GROWLITHE_HISUI'), ('HISUI_VOLTORB', 'VOLTORB_HISUI'), ('HISUI_WYRDEER', 'WYRDEER'),
-             ('HISUI_KLEAVOR', 'KLEAVOR'), ('HISUI_QWILFISH', 'QWILFISH_HISUI'), ('HISUI_BASCULEGION', 'BASCULEGION_M')]
+             ('HISUI_KLEAVOR', 'KLEAVOR'), ('HISUI_QWILFISH', 'QWILFISH_HISUI'), ('HISUI_BASCULEGION', 'BASCULEGION_M'),
+             ('HISUI_ENAMORUS', 'ENAMORUS')]
 PEOPLE['RuinsOfAlph_PuzzleAndRewardChambers_Hns'] = [
     ('HISUI_CELEBI', 'OBJ_EVENT_GFX_SPECIES(CELEBI)', 4, 8, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
     ('HISUI_PORTAL', 'OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE', 5, 5, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_HisuiPastPortal',
@@ -386,6 +397,23 @@ PEOPLE.setdefault('EcruteakCity_Theater_Hns', []).extend([
      'FLAG_STORY_VIS_TERAPAGOS_THEATER'),
 ])
 
+# Side story 5's end: the Loyal Three in Johto once Ogerpon's joined, each in a dead end holding one of its masks;
+# Pecharunt atop Sprout Tower once all three are dealt with, its possessed blocking the way up; and the Treasures of
+# Ruin in later Unova (spots proposed; PW_SIDE_STATIC_* order, src/pw_story.c)
+SIDE_STATICS = [('MtMortar_1F_North_Hns', 23, 43, 'OKIDOGI', 'UP'), ('LakeOfRage_Hns', 48, 25, 'MUNKIDORI', 'UP'),
+                ('Route38_Hns', 8, 24, 'FEZANDIPITI', 'DOWN'), ('SproutTower_3F_Hns', 11, 5, 'PECHARUNT', 'DOWN'),
+                ('Unova2_LostlornForest_Z385', 29, 14, 'WO_CHIEN', 'DOWN'), ('Unova2_MoorOfIcirrus_Z346', 16, 47, 'CHIEN_PAO', 'UP'),
+                ('Unova2_ClayTunnel_Z507', 23, 57, 'TING_LU', 'LEFT'), ('Unova2_DesertResort_Z158', 24, 57, 'CHI_YU', 'RIGHT')]
+for k, (m, x, y, sp, face) in enumerate(SIDE_STATICS):
+    script = ('PW_Story_EventScript_Pecharunt' if sp == 'PECHARUNT' else
+              f'PW_Story_EventScript_Loyal{k}' if k < 3 else f'PW_Story_EventScript_Ruin{k - 4}')
+    PEOPLE.setdefault(m, []).append((f'STATIC_{sp}', f'OBJ_EVENT_GFX_SPECIES({sp})', x, y, f'MOVEMENT_TYPE_FACE_{face}',
+                                     script, f'FLAG_STORY_VIS_SIDE_STATIC_START + {k}'))
+SPROUT_BLOCKERS = [('SproutTower_1F_Hns', 10, 2, 'OBJ_EVENT_GFX_LASS'), ('SproutTower_2F_Hns', 13, 3, 'OBJ_EVENT_GFX_HNS_SAGE'),
+                   ('SproutTower_3F_Hns', 13, 8, 'OBJ_EVENT_GFX_GENTLEMAN'), ('SproutTower_3F_Hns', 14, 8, 'OBJ_EVENT_GFX_BEAUTY')]
+for k, (m, x, y, gfx) in enumerate(SPROUT_BLOCKERS):
+    PEOPLE.setdefault(m, []).append((f'SPROUT_BLOCKER_{k}', gfx, x, y, 'MOVEMENT_TYPE_FACE_DOWN',
+                                     f'PW_Story_EventScript_SproutBlocker{k}', f'FLAG_STORY_VIS_SPROUT_BLOCKER + {k}'))
 # (map, object index) -> (its own flag, the story's): the story's flag reads the own one too (src/pw_story.c)
 FLAGS = {('Unova2_NimbasaCity', 6): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_INGO'),
          ('Unova2_NimbasaCity', 7): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_EMMET')}

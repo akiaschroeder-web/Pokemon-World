@@ -224,6 +224,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_Cell",
       "flag": "FLAG_KALOS_CELLS_START + 21"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_STATIC_OKIDOGI",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(OKIDOGI)",
+      "x": 23,
+      "y": 43,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_Loyal0",
+      "flag": "FLAG_STORY_VIS_SIDE_STATIC_START + 0"
     }
   ],
   "warp_events": [

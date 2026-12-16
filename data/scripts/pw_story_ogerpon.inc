@@ -76,9 +76,6 @@ PW_Story_EventScript_OgerponCornered::
 	waitmovement 0
 	waitmoncry
 	givemon SPECIES_OGERPON, 55
-	additem ITEM_WELLSPRING_MASK
-	additem ITEM_HEARTHFLAME_MASK
-	additem ITEM_CORNERSTONE_MASK
 	playfanfare MUS_OBTAIN_ITEM
 	msgbox PW_Text_Ogerpon_Joins, MSGBOX_DEFAULT
 	waitfanfare
@@ -170,3 +167,160 @@ PW_Story_Movement_OgerponKieranLeaves:
 	delay_16
 	walk_fast_left
 	step_end
+
+@ ---------------------------------------------------------------- the side statics (src/pw_story.c, sSideStatics)
+@ The Loyal Three once Ogerpon's joined, each holding one of its masks; Pecharunt atop Sprout Tower once all three
+@ are caught or knocked out; the Treasures of Ruin in later Unova (back on re-entry until caught)
+PW_Story_EventScript_Loyal0::
+	setvar VAR_0x8004, PW_SIDE_STATIC_OKIDOGI
+	goto PW_Story_EventScript_Loyal
+PW_Story_EventScript_Loyal1::
+	setvar VAR_0x8004, PW_SIDE_STATIC_MUNKIDORI
+	goto PW_Story_EventScript_Loyal
+PW_Story_EventScript_Loyal2::
+	setvar VAR_0x8004, PW_SIDE_STATIC_FEZANDIPITI
+	goto PW_Story_EventScript_Loyal
+PW_Story_EventScript_Loyal:
+	lock
+	call PW_Story_EventScript_SideStaticMeet
+	msgbox PW_Text_Loyal_Static, MSGBOX_DEFAULT
+	closemessage
+	call PW_Story_EventScript_SideStaticBattle
+	goto_if_eq VAR_RESULT, 0, PW_Story_EventScript_SideStaticGone
+	removeobject VAR_LAST_TALKED
+	goto_if_ne VAR_RESULT, 2, PW_Story_EventScript_SideStaticEnd
+	msgbox PW_Text_Loyal_AllDone, MSGBOX_DEFAULT
+	closemessage
+PW_Story_EventScript_SideStaticEnd:
+	release
+	end
+
+PW_Story_EventScript_Ruin0::
+	setvar VAR_0x8004, PW_SIDE_STATIC_WO_CHIEN
+	goto PW_Story_EventScript_Ruin
+PW_Story_EventScript_Ruin1::
+	setvar VAR_0x8004, PW_SIDE_STATIC_WO_CHIEN + 1
+	goto PW_Story_EventScript_Ruin
+PW_Story_EventScript_Ruin2::
+	setvar VAR_0x8004, PW_SIDE_STATIC_WO_CHIEN + 2
+	goto PW_Story_EventScript_Ruin
+PW_Story_EventScript_Ruin3::
+	setvar VAR_0x8004, PW_SIDE_STATIC_WO_CHIEN + 3
+	goto PW_Story_EventScript_Ruin
+PW_Story_EventScript_Ruin:
+	lock
+	call PW_Story_EventScript_SideStaticMeet
+	msgbox PW_Text_SideRuin_Static, MSGBOX_DEFAULT
+	closemessage
+	call PW_Story_EventScript_SideStaticBattle
+	goto_if_eq VAR_RESULT, 0, PW_Story_EventScript_SideStaticGone
+	removeobject VAR_LAST_TALKED
+	release
+	end
+
+@ Pecharunt atop Sprout Tower: dealt with, Violet City's itself again
+PW_Story_EventScript_Pecharunt::
+	lock
+	setvar VAR_0x8004, PW_SIDE_STATIC_PECHARUNT
+	call PW_Story_EventScript_SideStaticMeet
+	msgbox PW_Text_Pecharunt_Top, MSGBOX_DEFAULT
+	closemessage
+	call PW_Story_EventScript_SideStaticBattle
+	goto_if_eq VAR_RESULT, 0, PW_Story_EventScript_SideStaticGone
+	removeobject VAR_LAST_TALKED
+	special PW_PecharuntCleared
+	fadedefaultbgm
+	msgbox PW_Text_Pecharunt_Cleared, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+@ (VAR_0x8004 = the static) its cry, a start, STR_VAR_1 its name
+PW_Story_EventScript_SideStaticMeet:
+	special PW_SideStatic
+	bufferspeciesname STR_VAR_1, VAR_0x8005
+	playmoncry VAR_0x8005, CRY_MODE_ENCOUNTER
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	waitmoncry
+	return
+
+@ VAR_RESULT 0 still there, 1 dealt with, 2 the last of the Loyal Three (PW_SideStaticAfter)
+PW_Story_EventScript_SideStaticBattle:
+	special BattleSetup_StartLegendaryBattle
+	waitstate
+	special PW_SideStaticAfter
+	return
+
+@ got away from it: gone until the player comes back
+PW_Story_EventScript_SideStaticGone:
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+@ Pecharunt's possessed (Violet City's people while it holds the town: src/pw_story.c, PW_PecharuntTalkScript)
+PW_Story_EventScript_Possessed::
+	lock
+	faceplayer
+	random 4
+	goto_if_eq VAR_RESULT, 1, PW_Story_EventScript_Possessed2
+	goto_if_eq VAR_RESULT, 2, PW_Story_EventScript_Possessed3
+	goto_if_eq VAR_RESULT, 3, PW_Story_EventScript_Possessed4
+	msgbox PW_Text_Possessed_1, MSGBOX_DEFAULT
+	release
+	end
+PW_Story_EventScript_Possessed2:
+	msgbox PW_Text_Possessed_2, MSGBOX_DEFAULT
+	release
+	end
+PW_Story_EventScript_Possessed3:
+	msgbox PW_Text_Possessed_3, MSGBOX_DEFAULT
+	release
+	end
+PW_Story_EventScript_Possessed4:
+	msgbox PW_Text_Possessed_4, MSGBOX_DEFAULT
+	release
+	end
+
+@ the four blocking the way up Sprout Tower: a battle, then they come to and leave
+PW_Story_EventScript_SproutBlocker0::
+	lock
+	faceplayer
+	msgbox PW_Text_Possessed_Lass_Intro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_PW_POSSESSED_LASS, PW_Text_Possessed_Lass_Defeat
+	msgbox PW_Text_Possessed_Lass_After, MSGBOX_DEFAULT
+	goto PW_Story_EventScript_SproutBlockerLeaves
+PW_Story_EventScript_SproutBlocker1::
+	lock
+	faceplayer
+	msgbox PW_Text_Possessed_Sage_Intro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_PW_POSSESSED_SAGE, PW_Text_Possessed_Sage_Defeat
+	msgbox PW_Text_Possessed_Sage_After, MSGBOX_DEFAULT
+	goto PW_Story_EventScript_SproutBlockerLeaves
+PW_Story_EventScript_SproutBlocker2::
+	lock
+	faceplayer
+	msgbox PW_Text_Possessed_Gentleman_Intro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_PW_POSSESSED_GENTLEMAN, PW_Text_Possessed_Gentleman_Defeat
+	msgbox PW_Text_Possessed_Gentleman_After, MSGBOX_DEFAULT
+	goto PW_Story_EventScript_SproutBlockerLeaves
+PW_Story_EventScript_SproutBlocker3::
+	lock
+	faceplayer
+	msgbox PW_Text_Possessed_Beauty_Intro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_PW_POSSESSED_BEAUTY, PW_Text_Possessed_Beauty_Defeat
+	msgbox PW_Text_Possessed_Beauty_After, MSGBOX_DEFAULT
+	goto PW_Story_EventScript_SproutBlockerLeaves
+PW_Story_EventScript_SproutBlockerLeaves:
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	release
+	end

@@ -169,6 +169,21 @@ PW_Story_EventScript_HisuiPortal::
 	waitmovement 0
 	removeobject LOCALID_PW_STORY_HISUI_BASCULEGION
 	waitmoncry
+	@ Enamorus, last: seen in the Pokédex, then off to roam Sinnoh
+	addobject LOCALID_PW_STORY_HISUI_ENAMORUS
+	playmoncry SPECIES_ENAMORUS, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PW_STORY_HISUI_ENAMORUS, PW_Story_Movement_HisuiEnamorusCircle
+	waitmovement 0
+	waitmoncry
+	setseenmon SPECIES_ENAMORUS
+	msgbox PW_Text_Hisui_Enamorus, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_STORY_HISUI_ENAMORUS, PW_Story_Movement_HisuiEnamorusAway
+	waitmovement 0
+	removeobject LOCALID_PW_STORY_HISUI_ENAMORUS
+	msgbox PW_Text_Hisui_Enamorus_2, MSGBOX_DEFAULT
+	closemessage
+	special PW_HisuiReleaseEnamorus
 	setflag FLAG_PW_HISUI_WILD
 	@ Volo, in a hurry
 	addobject LOCALID_PW_STORY_HISUI_VOLO
@@ -561,6 +576,24 @@ PW_Story_Movement_HisuiCelebiBack:
 PW_Story_Movement_HisuiStartle:
 	emote_exclamation_mark
 	delay_16
+	step_end
+
+PW_Story_Movement_HisuiEnamorusCircle:
+	walk_faster_down
+	walk_faster_left
+	walk_faster_up
+	walk_faster_right
+	walk_faster_right
+	walk_faster_down
+	walk_faster_left
+	face_down
+	step_end
+
+PW_Story_Movement_HisuiEnamorusAway:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
 	step_end
 
 PW_Story_Movement_HisuiRunOut:

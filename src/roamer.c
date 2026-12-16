@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/pw_story.h"
+#include "pokedex.h"
 #include "event_data.h"
 #include "ow_abilities.h"
 #include "pokemon.h"
@@ -96,6 +98,7 @@ void MoveAllRoamersToOtherLocationSets(void)
 
 void MoveAllRoamers(void)
 {
+    PW_EnamorusKeepRoaming();   // Pokémon World
     u32 i;
 
     for (i = 0; i < ROAMER_COUNT; i++)
@@ -292,6 +295,27 @@ bool8 TryAddRoamer(enum Species species, u8 level)
 void SinnohAddRoamer(void)
 {
     TryAddRoamer(gSpecialVar_0x8004, gSpecialVar_0x8005);
+}
+
+// special: Enamorus flew out of the Hisui portal (src/pw_story.c's scene): she roams Sinnoh's routes from now on
+void PW_HisuiReleaseEnamorus(void)
+{
+    FlagSet(FLAG_PW_ENAMORUS_OUT);
+    PW_EnamorusKeepRoaming();
+}
+
+// Every map change: Enamorus is out and not caught, but not roaming (no free roamer slot when she flew out, or
+// knocked out): she's back on Sinnoh's routes once a slot's free
+void PW_EnamorusKeepRoaming(void)
+{
+    u32 i;
+
+    if (!FlagGet(FLAG_PW_ENAMORUS_OUT) || GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_ENAMORUS), FLAG_GET_CAUGHT))
+        return;
+    for (i = 0; i < ROAMER_COUNT; i++)
+        if (ROAMER(i)->active && ROAMER(i)->species == SPECIES_ENAMORUS)
+            return;
+    TryAddRoamer(SPECIES_ENAMORUS, 70);
 }
 
 // special: Necrozma starts roaming the Sevii Islands (the Alola story, after the darkness lifts)

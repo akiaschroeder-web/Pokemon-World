@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "unova_time_skip.h"
 #include "shadow_pokemon.h"
 #include "pokemon_world.h"
@@ -2485,8 +2486,11 @@ u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemp
     struct SpriteFrameImage spriteFrameImage;
     const struct ObjectEventGraphicsInfo *graphicsInfo;
     const struct SubspriteTable *subspriteTables = NULL;
-    const struct ObjectEventTemplate objectEventTemplateLocal = TryGetObjectEventTemplateForOWE(objectEventTemplate);
-    u16 graphicsId = objectEventTemplateLocal.graphicsId;
+    struct ObjectEventTemplate objectEventTemplateLocal = TryGetObjectEventTemplateForOWE(objectEventTemplate);
+    u16 graphicsId;
+
+    PW_PecharuntSpawnTemplate(&objectEventTemplateLocal, mapGroup, mapNum);   // Pokémon World: Violet City spins
+    graphicsId = objectEventTemplateLocal.graphicsId;
 
     graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(graphicsId, objectEventTemplateLocal.movementType, &spriteTemplate, &subspriteTables);
@@ -3980,8 +3984,29 @@ static u8 LoadSpritePaletteIfTagExists(const struct SpritePalette *spritePalette
         return paletteNum;
     paletteNum = LoadSpritePalette(spritePalette);
     if (paletteNum != 0xFF)
+    {
+        PW_PecharuntTintPalette(spritePalette->tag, paletteNum);   // Pokémon World: Violet City's purple people
         UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    }
     return paletteNum;
+}
+
+// Pokémon World: every object palette loaded now, reloaded as it was (Pecharunt's purple tint gone)
+void PW_ReloadObjectEventPalettes(void)
+{
+    u32 slot;
+    for (slot = 0; slot < 16; slot++)
+    {
+        u16 tag = GetSpritePaletteTagByPaletteNum(slot);
+        u32 i;
+        if (tag == TAG_NONE)
+            continue;
+        i = FindObjectEventPaletteIndexByTag(tag);
+        if (i == PAL_INDEX_NONE)
+            continue;
+        LoadPalette(sObjectEventSpritePalettes[i].data, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+        UpdateSpritePaletteWithWeather(slot, FALSE);
+    }
 }
 
 void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)

@@ -79,5 +79,10 @@ Scene("Unova — legendary Paradox Pokémon", "Across Unova", [
       "the player, then a static battle. Each has its own flag; it comes back on re-entry until caught."),
     T("SideParadox_Static",
       (None, "A Pokémon that doesn't belong in this time is watching you!")),
+    N("Once Unova's later years have begun (FLAG_PW_UNOVA_TIME_SKIP), the Treasures of Ruin stand in later Unova: "
+      "Wo-Chien in Lostlorn Forest, Chien-Pao on the Moor of Icirrus, Ting-Lu deep in Clay Tunnel, Chi-Yu in the "
+      "Desert Resort. Lv 70, a static battle each; back on re-entry until caught. Spots proposed."),
+    T("SideRuin_Static",
+      (None, "An ominous aura surrounds {STR_VAR_1}! It's attacking!")),
 ]),
 ]

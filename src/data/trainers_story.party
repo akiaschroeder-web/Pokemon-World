@@ -1108,3 +1108,71 @@ SPECIES_HYDRAPPLE
 Level: 86
 Tera Type: Dragon
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_PW_POSSESSED_LASS ===
+Name: Mimi
+Class: TRAINER_CLASS_LASS
+Pic: TRAINER_PIC_LASS
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_FEMALE
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_CLEFABLE
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GRANBULL
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_PW_POSSESSED_SAGE ===
+Name: Ezra
+Class: TRAINER_CLASS_SAGE_HNS
+Pic: TRAINER_PIC_SAGE_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_VICTREEBEL
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NOCTOWL
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_PW_POSSESSED_GENTLEMAN ===
+Name: Alfred
+Class: TRAINER_CLASS_GENTLEMAN
+Pic: TRAINER_PIC_GENTLEMAN
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_FURRET
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_ARCANINE
+Level: 59
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_PW_POSSESSED_BEAUTY ===
+Name: Odette
+Class: TRAINER_CLASS_BEAUTY
+Pic: TRAINER_PIC_BEAUTY
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_FEMALE
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_WIGGLYTUFF
+Level: 59
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MUK
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe

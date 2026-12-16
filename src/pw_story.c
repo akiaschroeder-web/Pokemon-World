@@ -36,6 +36,8 @@
 #include "follower_npc.h"
 #include "fieldmap.h"
 #include "overworld.h"
+#include "script.h"
+#include "constants/battle.h"
 
 // ---------------------------------------------------------------- level bands (the Paldea story, Parts 1-2)
 // By later Unova's badges: 0-1 badges Lv 14-17, 2 Lv 20-23, 3 Lv 26-29 ... 8 (or the League) Lv 56-60.
@@ -193,6 +195,187 @@ void PW_ParadoxStatic(void)
 void PW_ParadoxStaticCaught(void)
 {
     FlagSet(FLAG_PW_PARADOX_STATIC_START + sParadoxStatic);
+}
+
+// ---------------------------------------------------------------- the side statics
+// The Loyal Three in Johto once Ogerpon's joined, each holding one of its masks (caught or knocked out, they're
+// gone); Pecharunt atop Sprout Tower once all three are (the same); the Treasures of Ruin in later Unova (back on
+// re-entry until caught). data/scripts/pw_story_ogerpon.inc and pw_story_paldea.inc
+static const struct { u16 species; u8 level; u16 item; } sSideStatics[PW_SIDE_STATIC_COUNT] =
+{
+    [PW_SIDE_STATIC_OKIDOGI]      = {SPECIES_OKIDOGI,     60, ITEM_CORNERSTONE_MASK},
+    [PW_SIDE_STATIC_MUNKIDORI]    = {SPECIES_MUNKIDORI,   60, ITEM_HEARTHFLAME_MASK},
+    [PW_SIDE_STATIC_FEZANDIPITI]  = {SPECIES_FEZANDIPITI, 60, ITEM_WELLSPRING_MASK},
+    [PW_SIDE_STATIC_PECHARUNT]    = {SPECIES_PECHARUNT,   63, ITEM_NONE},
+    [PW_SIDE_STATIC_WO_CHIEN]     = {SPECIES_WO_CHIEN,    70, ITEM_NONE},
+    [PW_SIDE_STATIC_WO_CHIEN + 1] = {SPECIES_CHIEN_PAO,   70, ITEM_NONE},
+    [PW_SIDE_STATIC_WO_CHIEN + 2] = {SPECIES_TING_LU,     70, ITEM_NONE},
+    [PW_SIDE_STATIC_WO_CHIEN + 3] = {SPECIES_CHI_YU,      70, ITEM_NONE},
+};
+
+static EWRAM_DATA u8 sSideStatic = 0;   // which one (kept through the battle)
+
+static bool32 LoyalThreeDone(void)
+{
+    return FlagGet(FLAG_PW_SIDE_STATIC_START + PW_SIDE_STATIC_OKIDOGI)
+        && FlagGet(FLAG_PW_SIDE_STATIC_START + PW_SIDE_STATIC_MUNKIDORI)
+        && FlagGet(FLAG_PW_SIDE_STATIC_START + PW_SIDE_STATIC_FEZANDIPITI);
+}
+
+static bool32 PecharuntHoldsViolet(void)
+{
+    return LoyalThreeDone() && !FlagGet(FLAG_PW_SIDE_STATIC_START + PW_SIDE_STATIC_PECHARUNT);
+}
+
+// special: the side static just talked to (VAR_0x8004): VAR_0x8005 its species, set up for the battle
+void PW_SideStatic(void)
+{
+    u32 k = gSpecialVar_0x8004 < PW_SIDE_STATIC_COUNT ? gSpecialVar_0x8004 : 0;
+    sSideStatic = k;
+    gSpecialVar_0x8005 = sSideStatics[k].species;
+    CreateScriptedWildMon(sSideStatics[k].species, sSideStatics[k].level, sSideStatics[k].item);
+}
+
+// special, after its battle: VAR_RESULT 0 still there (got away, or a Treasure of Ruin knocked out), 1 dealt with,
+// 2 dealt with and the last of the Loyal Three (Pecharunt's waiting in Violet City)
+void PW_SideStaticAfter(void)
+{
+    u32 k = sSideStatic;
+    gSpecialVar_Result = 0;
+    if (!(gBattleOutcome == B_OUTCOME_CAUGHT || (k <= PW_SIDE_STATIC_PECHARUNT && gBattleOutcome == B_OUTCOME_WON)))
+        return;
+    FlagSet(FLAG_PW_SIDE_STATIC_START + k);
+    gSpecialVar_Result = (k < PW_SIDE_STATIC_PECHARUNT && LoyalThreeDone()) ? 2 : 1;
+}
+
+// ---------------------------------------------------------------- Pecharunt's hold on Violet City
+// From the Loyal Three's end until Pecharunt's dealt with: Pecharunt's theme on every Violet City map and Sprout
+// Tower, the people there tinted purple, spinning back and forth in place and only talking about mochi (the
+// nurse and the clerk too: no healing, no shop), the tower's trainers blind, and four possessed blocking the
+// way up (they battle; beaten, they come to and leave)
+static const u16 sPecharuntMaps[] =
+{
+    MAP_VIOLET_CITY_HNS, MAP_VIOLET_CITY_POKEMON_CENTER_HNS, MAP_VIOLET_CITY_MART_HNS, MAP_VIOLET_CITY_TRAINER_SCHOOL_HNS,
+    MAP_VIOLET_CITY_HOUSE1_HNS, MAP_VIOLET_CITY_HOUSE2_HNS, MAP_VIOLET_CITY_GYM_HNS,
+    MAP_SPROUT_TOWER_1F_HNS, MAP_SPROUT_TOWER_2F_HNS, MAP_SPROUT_TOWER_3F_HNS,
+};
+
+static const u16 sSproutBlockers[] =
+{
+    TRAINER_PW_POSSESSED_LASS, TRAINER_PW_POSSESSED_SAGE, TRAINER_PW_POSSESSED_GENTLEMAN, TRAINER_PW_POSSESSED_BEAUTY,
+};
+
+extern const u8 PW_Story_EventScript_Possessed[];
+extern const u8 PW_Story_EventScript_SproutBlocker0[];
+extern const u8 PW_Story_EventScript_SproutBlocker1[];
+extern const u8 PW_Story_EventScript_SproutBlocker2[];
+extern const u8 PW_Story_EventScript_SproutBlocker3[];
+static const u8 *const sSproutBlockerScripts[] =
+{
+    PW_Story_EventScript_SproutBlocker0, PW_Story_EventScript_SproutBlocker1, PW_Story_EventScript_SproutBlocker2,
+    PW_Story_EventScript_SproutBlocker3,
+};
+
+bool32 PW_PecharuntTownAt(u8 mapGroup, u8 mapNum)
+{
+    u32 i, map = mapNum | (mapGroup << 8);
+    for (i = 0; i < ARRAY_COUNT(sPecharuntMaps); i++)
+        if (sPecharuntMaps[i] == map)
+            return PecharuntHoldsViolet();
+    return FALSE;
+}
+
+bool32 PW_PecharuntHere(void)
+{
+    return PW_PecharuntTownAt(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+}
+
+// a person of this map's (not the player, a follower, a Pokémon, an item or a person with nothing to say)
+static bool32 IsTownPerson(u32 localId, u16 graphicsId, const u8 *script)
+{
+    return localId < 0xF0 && graphicsId < OBJ_EVENT_MON && script != NULL
+        && !GetObjectEventGraphicsInfo(graphicsId)->inanimate;
+}
+
+static bool32 IsPossessed(u32 objectEventId)
+{
+    struct ObjectEvent *o = &gObjectEvents[objectEventId];
+    if (!o->active || o->isPlayer || o->mapNum != gSaveBlock1Ptr->location.mapNum
+     || o->mapGroup != gSaveBlock1Ptr->location.mapGroup)
+        return FALSE;
+    if (PlayerHasFollowerNPC() && objectEventId == GetFollowerNPCObjectId())
+        return FALSE;
+    return IsTownPerson(o->localId, o->graphicsId, GetObjectEventScriptPointerByObjectEventId(objectEventId));
+}
+
+#define PECHARUNT_R 22
+#define PECHARUNT_G 6
+#define PECHARUNT_B 26
+#define PECHARUNT_COEFF 5   // of 16
+
+void PW_PecharuntTintPalette(u16 paletteTag, u8 paletteNum)
+{
+    u32 i;
+    u16 *pal;
+
+    if (paletteNum >= 16 || !PW_PecharuntHere()
+     || paletteTag == GetObjectEventGraphicsInfo(GetPlayerAvatarGraphicsIdByCurrentState())->paletteTag)
+        return;
+    pal = &gPlttBufferUnfaded[OBJ_PLTT_ID(paletteNum)];
+    for (i = 1; i < 16; i++)
+    {
+        s32 r = pal[i] & 31, g = (pal[i] >> 5) & 31, b = (pal[i] >> 10) & 31;
+        r += ((PECHARUNT_R - r) * PECHARUNT_COEFF) / 16;
+        g += ((PECHARUNT_G - g) * PECHARUNT_COEFF) / 16;
+        b += ((PECHARUNT_B - b) * PECHARUNT_COEFF) / 16;
+        pal[i] = RGB(r, g, b);
+    }
+}
+
+void PW_PecharuntSpawnTemplate(struct ObjectEventTemplate *template, u8 mapGroup, u8 mapNum)
+{
+    if (template->kind == OBJ_KIND_NORMAL && PW_PecharuntTownAt(mapGroup, mapNum)
+     && IsTownPerson(template->localId, template->graphicsId, template->script))
+        template->movementType = MOVEMENT_TYPE_FACE_DOWN;
+}
+
+static EWRAM_DATA u8 sSpinTimer = 0;
+static EWRAM_DATA u8 sSpinStep = 0;
+
+void PW_PecharuntFrame(void)
+{
+    static const u8 sSpin[] = {DIR_SOUTH, DIR_WEST, DIR_NORTH, DIR_EAST, DIR_NORTH, DIR_WEST};
+    u32 i;
+
+    if (++sSpinTimer < 10)
+        return;
+    sSpinTimer = 0;
+    if (!PW_PecharuntHere() || ArePlayerFieldControlsLocked())
+        return;
+    sSpinStep++;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *o = &gObjectEvents[i];
+        if (IsPossessed(i) && !o->heldMovementActive)
+            ObjectEventTurn(o, sSpin[(sSpinStep + o->localId) % ARRAY_COUNT(sSpin)]);
+    }
+}
+
+const u8 *PW_PecharuntTalkScript(u8 objectEventId, const u8 *script)
+{
+    u32 i;
+    if (objectEventId >= OBJECT_EVENTS_COUNT || !PW_PecharuntHere() || !IsPossessed(objectEventId))
+        return script;
+    for (i = 0; i < ARRAY_COUNT(sSproutBlockerScripts); i++)
+        if (script == sSproutBlockerScripts[i])
+            return script;
+    return PW_Story_EventScript_Possessed;
+}
+
+// special: Pecharunt dealt with, the town's itself again (the people's colours here and now)
+void PW_PecharuntCleared(void)
+{
+    PW_ReloadObjectEventPalettes();
 }
 
 // ---------------------------------------------------------------- Part 4: Geeta's challenge
@@ -621,6 +804,20 @@ bool8 PW_StoryVisFlag(u16 id)
         return FlagGet(0x62FC) || VarGet(VAR_PW_HISUI) >= 1;
     case FLAG_STORY_VIS_NIMBASA_EMMET:      // Nimbasa's own Emmet: back once Ingo's home
         return FlagGet(0x62FC) || (VarGet(VAR_PW_HISUI) >= 1 && !FlagGet(FLAG_PW_INGO_HOME));
+    // the side statics: the Loyal Three after Ogerpon, Pecharunt after them, the Treasures of Ruin in later Unova
+    case FLAG_STORY_VIS_SIDE_STATIC_START ... FLAG_STORY_VIS_SIDE_STATIC_START + PW_SIDE_STATIC_COUNT - 1:
+    {
+        u32 k = id - FLAG_STORY_VIS_SIDE_STATIC_START;
+        if (FlagGet(FLAG_PW_SIDE_STATIC_START + k))
+            return TRUE;
+        if (k < PW_SIDE_STATIC_PECHARUNT)
+            return !FlagGet(FLAG_PW_OGERPON_DONE);
+        if (k == PW_SIDE_STATIC_PECHARUNT)
+            return !LoyalThreeDone();
+        return !FlagGet(FLAG_PW_UNOVA_TIME_SKIP);
+    }
+    case FLAG_STORY_VIS_SPROUT_BLOCKER ... FLAG_STORY_VIS_SPROUT_BLOCKER + 3:   // Pecharunt's possessed, until beaten
+        return !(PecharuntHoldsViolet() && !HasTrainerBeenFought(sSproutBlockers[id - FLAG_STORY_VIS_SPROUT_BLOCKER]));
     case FLAG_STORY_VIS_PALDEA_LACUNOSA:    // the last stop: after the other six
     {
         u32 i;

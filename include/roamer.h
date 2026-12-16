@@ -12,6 +12,7 @@ void CreateRoamerMonInstance(u32 roamerIndex);
 bool8 TryStartRoamerEncounter(void);
 void UpdateRoamerHPStatus(struct Pokemon *mon);
 void SetRoamerInactive(u32 roamerIndex);
+void PW_EnamorusKeepRoaming(void);
 void GetRoamerLocation(u32 roamerIndex, u8 *mapGroup, u8 *mapNum);
 bool8 TryAddRoamer(enum Species species, u8 level);
 void UnovaRoamerStart(u8 bwIndex);                        // Pokémon World: Black's roamers

@@ -320,6 +320,25 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   rest (other aides, gifts, salesmen, hidden stones, Liberty Pass scene).
 - Harness additions: Web_DebugRemoveItem, Web_DebugSetFlag (call2), Web_DebugGiveItem.
 
+## The last missing species (Dec 16, 2026)
+- Enamorus flies out of the Hisui portal at the end of its first-opening scene (seen in the Pokédex), then roams
+  Sinnoh at Lv 70 until caught (src/roamer.c, PW_EnamorusKeepRoaming on every map change: knocked out or no free
+  slot, she's added back later; FLAG_PW_ENAMORUS_OUT).
+- Poltchageist (Counterfeit and Artisan) in the Burned Tower B1F's grass (import_hns.py PW_WILD_SLOTS); its
+  evolutions need the teacups. Unremarkable Teacup sold by every restaurant waiter; the Masterpiece Teacup is a
+  hidden item on Burned Tower B1F (9,3), and once found the waiters sell it too (pw_items.py).
+- Side statics (src/pw_story.c, sSideStatics; FLAG_PW_SIDE_STATIC_START): the Loyal Three in Johto once Ogerpon's
+  joined, holding its three masks (Ogerpon no longer brings them); caught or knocked out, gone. Pecharunt on
+  Sprout Tower 3F once all three are done: until it's dealt with, Violet City's maps play its theme, the people
+  there are tinted purple, spin in place, only talk about mochi (nurse and clerk too) and trainers don't see the
+  player; four possessed trainers block the tower (hooks: overworld.c, event_object_movement.c,
+  field_control_avatar.c, trainer_see.c). The Treasures of Ruin in later Unova after the time skip, back until
+  caught. Spots: story_world.py SIDE_STATICS.
+- Played headless: a Loyal Three battle and the last one's hint, Violet's tint/spin/music, the mart clerk, a
+  blocker, Pecharunt and the town's recovery, Chi-Yu. Not played: the Enamorus scene itself and her roaming.
+- Careful: a whole pw_items.py run also rewrites maps later generators touched, and a story_world.py run can
+  reorder story objects after the Shadow story's; restore the unintended maps (git show HEAD:...) after either.
+
 ## Kalos update (Parts 1-2 built: the meeting, Team MZ's room, the Royale to Rank A; Part 3, Hyperspace, next)
 - After Johto's Indigo League: Taunie (Urbain if the player is Paxton) in a Goldenrod street, Team MZ's room
   (Paxton/Harmony if player is Paxton, Naveen, Lida, Korrina), honorary membership, a moment for AZ.

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "pokemon_world.h"
 #include "shadow_pokemon.h"
 #include "bw_script.h"
@@ -1294,6 +1295,8 @@ u16 GetLocationMusic(struct WarpData *warp)
         return MUS_STREAM_ALOLA_DARKNESS;   // Pokémon World: One Island in the Alola story's darkness
     else if (PW_KalosHyperAt(warp->mapGroup, warp->mapNum))
         return MUS_STREAM_ZA_HYPERSPACE;    // Pokémon World: Hyperspace Johto (src/pw_kalos.c)
+    else if (PW_PecharuntTownAt(warp->mapGroup, warp->mapNum))
+        return MUS_STREAM_PALDEA_VS_PECHARUNT;  // Pokémon World: Pecharunt's hold on Violet City (src/pw_story.c)
 
     const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
     if (mapHeader->nightMusic != MUS_NONE && GetTimeOfDay() == TIME_NIGHT)
@@ -1935,6 +1938,7 @@ static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
     RunTasks();
+    PW_PecharuntFrame();    // Pokémon World: Violet City's people spin (src/pw_story.c)
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();

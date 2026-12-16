@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -441,6 +442,8 @@ bool8 CheckForTrainersWantingBattle(void)
     u8 trainerObjectsCount = 0;
 
     if (FlagGet(OW_FLAG_NO_TRAINER_SEE))
+        return FALSE;
+    if (PW_PecharuntHere())     // Pokémon World: Pecharunt's possessed see nothing but mochi (src/pw_story.c)
         return FALSE;
 
     // Pokémon World: Unova's trainers see you as Pokémon Black's do and run Black's own trainer

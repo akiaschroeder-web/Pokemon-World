@@ -55,6 +55,10 @@
 #define FLAG_PW_PALDEA_E4_RUN_START     (FLAG_STORY_START + 0x32)   // + 0-3: Poppy, Larry, Rika, Hassel beaten in this run
 #define FLAG_PW_PALDEA_IRIS_GATE        (FLAG_STORY_START + 0x36)   // Iris met at the League's gate
 #define FLAG_PW_PALDEA_IRIS_AFTER       (FLAG_STORY_START + 0x37)   // Iris asked how it went
+#define FLAG_PW_ENAMORUS_OUT            (FLAG_STORY_START + 0x38)   // Enamorus out of the portal, roaming Sinnoh until caught
+#define FLAG_PW_SIDE_STATIC_START       (FLAG_STORY_START + 0x39)   // + 0-7 dealt with: Okidogi, Munkidori, Fezandipiti (caught or
+                                                                    // knocked out), Pecharunt (the same), Wo-Chien, Chien-Pao, Ting-Lu,
+                                                                    // Chi-Yu (caught); PW_SIDE_STATIC_* order
 #define FLAG_PW_HISUI_ELDER_FLUTE       (FLAG_STORY_START + 0x2B)   // the Azure Flute given back to the elder
 
 // ---------------------------------------------------------------- computed flags (src/pw_story.c, PW_StoryVisFlag)
@@ -112,7 +116,18 @@
 #define FLAG_STORY_VIS_TERAPAGOS_ARVEN  (FLAG_STORY_VIS_START + 0x3A)  // Arven there (before the Unova Shadow story's end)
 #define FLAG_STORY_VIS_TERAPAGOS_CHAMBER (FLAG_STORY_VIS_START + 0x3B) // trigger: the crystal chamber's scene
 #define FLAG_STORY_VIS_TERAPAGOS_THEATER (FLAG_STORY_VIS_START + 0x3C) // Kieran's daily rematch in the theater
+#define FLAG_STORY_VIS_SIDE_STATIC_START (FLAG_STORY_VIS_START + 0x3D) // + 0-7: the side statics (FLAG_PW_SIDE_STATIC_START order)
+#define FLAG_STORY_VIS_SPROUT_BLOCKER   (FLAG_STORY_VIS_START + 0x45)  // + 0-3: Pecharunt's possessed in Sprout Tower, until beaten
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
+
+// the side statics (src/pw_story.c, sSideStatics): the Loyal Three in Johto after Ogerpon joins (holding its masks),
+// Pecharunt atop Sprout Tower once all three are dealt with, the Treasures of Ruin in later Unova
+#define PW_SIDE_STATIC_OKIDOGI          0
+#define PW_SIDE_STATIC_MUNKIDORI        1
+#define PW_SIDE_STATIC_FEZANDIPITI      2
+#define PW_SIDE_STATIC_PECHARUNT        3
+#define PW_SIDE_STATIC_WO_CHIEN         4
+#define PW_SIDE_STATIC_COUNT            8
 
 // ---------------------------------------------------------------- variables (the extra save, storyVars)
 #define VAR_PW_STORY_START              0x49F0

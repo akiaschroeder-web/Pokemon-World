@@ -801,6 +801,10 @@ gSpecials::
 	def_special PW_AlolaEndDarkness
 	def_special PW_AlolaFusedNecrozma
 	def_special PW_AlolaAddNecrozmaRoamer
+	def_special PW_HisuiReleaseEnamorus
+	def_special PW_SideStatic
+	def_special PW_SideStaticAfter
+	def_special PW_PecharuntCleared
 	def_special PW_AlolaEggOpening
 	def_special PW_AlolaOnOneIsland
 	def_special PW_AlolaLoneWildMon

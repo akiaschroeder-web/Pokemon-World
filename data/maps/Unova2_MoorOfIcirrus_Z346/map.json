@@ -156,6 +156,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_MoorOfIcirrus_Z346_EventScript_Npc10",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_STATIC_CHIEN_PAO",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CHIEN_PAO)",
+      "x": 16,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_Ruin1",
+      "flag": "FLAG_STORY_VIS_SIDE_STATIC_START + 5"
     }
   ],
   "warp_events": [

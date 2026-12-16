@@ -43,6 +43,10 @@ PW_Text_SideParadox_Static::
 	.string "A Pokémon that doesn't belong in this\n"
 	.string "time is watching you!$"
 
+PW_Text_SideRuin_Static::
+	.string "An ominous aura surrounds {STR_VAR_1}!\n"
+	.string "It's attacking!$"
+
 PW_Text_Hisui_News::
 	.string "...And now, news from Unova. Ingo, one\n"
 	.string "of the Subway Bosses of Nimbasa City's\l"
@@ -89,6 +93,14 @@ PW_Text_Hisui_Emmet3::
 PW_Text_Hisui_CelebiOut::
 	.string "Celebi came out of its Poké Ball by\n"
 	.string "itself!$"
+
+PW_Text_Hisui_Enamorus::
+	.string "A Pokémon flew out of the portal!\n"
+	.string "Enamorus's data was added to the\l"
+	.string "Pokédex.$"
+
+PW_Text_Hisui_Enamorus_2::
+	.string "Enamorus flew off far to the north...$"
 
 PW_Text_Hisui_VoloPast::
 	.string "VOLO: Oh! Pardon me! So sorry, I'm in a\n"
@@ -472,9 +484,9 @@ PW_Text_Ogerpon_Kieran_After::
 
 PW_Text_Ogerpon_Joins::
 	.string "Ogerpon wants to come with you!\p"
-	.string "{PLAYER} received Ogerpon! Ogerpon was\n"
-	.string "carrying its masks: the Wellspring,\l"
-	.string "Hearthflame and Cornerstone Masks!$"
+	.string "{PLAYER} received Ogerpon! Ogerpon is\n"
+	.string "wearing its Teal Mask, but its other\l"
+	.string "masks are nowhere to be seen...$"
 
 PW_Text_Ogerpon_Joins_2::
 	.string "CARMINE: Sorry about him. He's not a\n"
@@ -483,6 +495,11 @@ PW_Text_Ogerpon_Joins_2::
 	.string "CARMINE: He'll come around. Probably.\n"
 	.string "And hey, Ogerpon looks happy with you.\l"
 	.string "That's what matters.\p"
+	.string "CARMINE: Oh, and its other masks? The\n"
+	.string "old stories back home say three\l"
+	.string "Pokémon stole them. If they followed\l"
+	.string "Ogerpon here, they're somewhere out in\l"
+	.string "Johto.\p"
 	.string "CARMINE: We'll be hanging around\n"
 	.string "Ecruteak for a while. If you want a\l"
 	.string "rematch, I'll be at the theater. Every\l"
@@ -502,6 +519,90 @@ PW_Text_Ogerpon_CarmineDaily_Defeat::
 PW_Text_Ogerpon_CarmineDaily_After::
 	.string "CARMINE: Same time tomorrow. Don't you\n"
 	.string "dare skip!$"
+
+PW_Text_Loyal_Static::
+	.string "{STR_VAR_1} is clutching one of\n"
+	.string "Ogerpon's masks! It won't let go\l"
+	.string "without a fight!$"
+
+PW_Text_Loyal_AllDone::
+	.string "A sickly sweet smell drifts by on the\n"
+	.string "wind... It seems to come from the\l"
+	.string "direction of Violet City.$"
+
+PW_Text_Possessed_1::
+	.string "Mochi... mochi... Mmm... I need more\n"
+	.string "mochi...$"
+
+PW_Text_Possessed_2::
+	.string "Hehehe... Spin, spin, spin... It feels\n"
+	.string "sooo good... Mochi!$"
+
+PW_Text_Possessed_3::
+	.string "Everyone's going up the tower... to see\n"
+	.string "our master... Mochi mochi!$"
+
+PW_Text_Possessed_4::
+	.string "Peach... peach... Everything smells like\n"
+	.string "peaches... Hehe...$"
+
+PW_Text_Possessed_Lass_Intro::
+	.string "LASS: Mochi... mochi... You can't go up...\n"
+	.string "Master is busy... Mochi!$"
+
+PW_Text_Possessed_Lass_Defeat::
+	.string "LASS: Mochi...?$"
+
+PW_Text_Possessed_Lass_After::
+	.string "LASS: ...Huh? What am I doing in Sprout\n"
+	.string "Tower? Ugh, my head...$"
+
+PW_Text_Possessed_Sage_Intro::
+	.string "SAGE: The pillar sways... for Master\n"
+	.string "now... Mochi...$"
+
+PW_Text_Possessed_Sage_Defeat::
+	.string "SAGE: Mo... chi...$"
+
+PW_Text_Possessed_Sage_After::
+	.string "SAGE: What came over me? A Sage of this\n"
+	.string "tower, possessed... I must go and\l"
+	.string "meditate.$"
+
+PW_Text_Possessed_Gentleman_Intro::
+	.string "GENTLEMAN: Such exquisite mochi... None\n"
+	.string "shall pass!$"
+
+PW_Text_Possessed_Gentleman_Defeat::
+	.string "GENTLEMAN: ...Mochi?$"
+
+PW_Text_Possessed_Gentleman_After::
+	.string "GENTLEMAN: Good heavens, why was I\n"
+	.string "spinning? I'm far too old for this...$"
+
+PW_Text_Possessed_Beauty_Intro::
+	.string "BEAUTY: Hehe... Master's mochi made me\n"
+	.string "sooo happy... Stay away from Master!$"
+
+PW_Text_Possessed_Beauty_Defeat::
+	.string "BEAUTY: Mochiii...$"
+
+PW_Text_Possessed_Beauty_After::
+	.string "BEAUTY: Wh-where am I? Did I just\n"
+	.string "battle you? I'm so sorry!$"
+
+PW_Text_Pecharunt_Top::
+	.string "A small Pokémon is sitting in a glowing,\n"
+	.string "peach-shaped shell... It's Pecharunt!\p"
+	.string "PECHARUNT: Mochi... mochi... Mo-chi!\p"
+	.string "Pecharunt is the one controlling\n"
+	.string "everyone in Violet City! It's\l"
+	.string "attacking!$"
+
+PW_Text_Pecharunt_Cleared::
+	.string "The sickly sweet smell faded away...\p"
+	.string "Everyone in Violet City has come back\n"
+	.string "to their senses!$"
 
 PW_Text_Terapagos_Gym::
 	.string "KIERAN: Unova's legendary Pokémon. The\n"

@@ -69,24 +69,31 @@ PW_Items_Text_AlolaClerk:
 	.string "Welcome! Battle items from ALOLA,\n"
 	.string "flower NECTARS and type GEMS!$"
 
-@ the restaurants' waiters: treats from every region
+@ the restaurants' waiters: treats from every region, and Poltchageist's teacups
 PW_Items_EventScript_CeladonWaiter::
 	lock
 	faceplayer
 	goto_if_unset FLAG_PW_ALOLA_DARK_DONE, PW_Items_EventScript_WaiterShop
 	message PW_Items_Text_Malasada
 	waitmessage
+	goto_if_set (FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 71), PW_Items_EventScript_WaiterMalasadaTea
 	pokemart PW_Items_FoodWithMalasada
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	goto PW_Items_EventScript_WaiterBye
+PW_Items_EventScript_WaiterMalasadaTea:
+	pokemart PW_Items_FoodWithMalasadaTea
+	goto PW_Items_EventScript_WaiterBye
 PW_Items_EventScript_Waiter::
 	lock
 	faceplayer
 PW_Items_EventScript_WaiterShop:
 	message PW_Items_Text_Waiter
 	waitmessage
+	goto_if_set (FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 71), PW_Items_EventScript_WaiterTea
 	pokemart PW_Items_Food
+	goto PW_Items_EventScript_WaiterBye
+PW_Items_EventScript_WaiterTea:
+	pokemart PW_Items_FoodTea
+PW_Items_EventScript_WaiterBye:
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
@@ -101,7 +108,9 @@ PW_Items_Food::
 	.2byte ITEM_SHALOUR_SABLE
 	.2byte ITEM_PEWTER_CRUNCHIES
 	.2byte ITEM_SWEET_HEART
+	.2byte ITEM_UNREMARKABLE_TEACUP
 	.2byte ITEM_NONE
+
 	.align 2
 PW_Items_FoodWithMalasada::
 	.2byte ITEM_BIG_MALASADA
@@ -113,6 +122,36 @@ PW_Items_FoodWithMalasada::
 	.2byte ITEM_SHALOUR_SABLE
 	.2byte ITEM_PEWTER_CRUNCHIES
 	.2byte ITEM_SWEET_HEART
+	.2byte ITEM_UNREMARKABLE_TEACUP
+	.2byte ITEM_NONE
+
+	.align 2
+PW_Items_FoodTea::
+	.2byte ITEM_LAVA_COOKIE
+	.2byte ITEM_OLD_GATEAU
+	.2byte ITEM_RAGE_CANDY_BAR
+	.2byte ITEM_CASTELIACONE
+	.2byte ITEM_LUMIOSE_GALETTE
+	.2byte ITEM_SHALOUR_SABLE
+	.2byte ITEM_PEWTER_CRUNCHIES
+	.2byte ITEM_SWEET_HEART
+	.2byte ITEM_UNREMARKABLE_TEACUP
+	.2byte ITEM_MASTERPIECE_TEACUP
+	.2byte ITEM_NONE
+
+	.align 2
+PW_Items_FoodWithMalasadaTea::
+	.2byte ITEM_BIG_MALASADA
+	.2byte ITEM_LAVA_COOKIE
+	.2byte ITEM_OLD_GATEAU
+	.2byte ITEM_RAGE_CANDY_BAR
+	.2byte ITEM_CASTELIACONE
+	.2byte ITEM_LUMIOSE_GALETTE
+	.2byte ITEM_SHALOUR_SABLE
+	.2byte ITEM_PEWTER_CRUNCHIES
+	.2byte ITEM_SWEET_HEART
+	.2byte ITEM_UNREMARKABLE_TEACUP
+	.2byte ITEM_MASTERPIECE_TEACUP
 	.2byte ITEM_NONE
 
 PW_Items_Text_Waiter:

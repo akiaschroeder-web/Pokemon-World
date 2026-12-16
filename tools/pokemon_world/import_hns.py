@@ -1411,6 +1411,18 @@ class Importer:
         wr("include/constants/trainer_music_hns.h", "".join(out))
 
     # --- wild encounters -------------------------------------------------------------------
+    # Pokémon World's own changes to Heart & Soul's tables: (table, kind, slot) -> species. Poltchageist haunts the
+    # Burned Tower's basement (Counterfeit Form 9% by day, 14% by night; Artisan Form 1%): it evolves only with its
+    # teacup (Unremarkable / Masterpiece, from restaurants; the Masterpiece Teacup is hidden in Johto).
+    PW_WILD_SLOTS = {
+        ("gBurnedTower_B1F_Hns", "land_mons", 6): "SPECIES_POLTCHAGEIST_COUNTERFEIT",
+        ("gBurnedTower_B1F_Hns", "land_mons", 8): "SPECIES_POLTCHAGEIST_COUNTERFEIT",
+        ("gBurnedTower_B1F_Hns", "land_mons", 10): "SPECIES_POLTCHAGEIST_ARTISAN",
+        ("gBurnedTower_B1F_Hns_Night", "land_mons", 3): "SPECIES_POLTCHAGEIST_COUNTERFEIT",
+        ("gBurnedTower_B1F_Hns_Night", "land_mons", 8): "SPECIES_POLTCHAGEIST_COUNTERFEIT",
+        ("gBurnedTower_B1F_Hns_Night", "land_mons", 10): "SPECIES_POLTCHAGEIST_ARTISAN",
+    }
+
     def gen_wild(self):
         """Heart & Soul's wild encounters for every imported map, into our wild_encounters.json.
         Heart & Soul keeps a day table and (for many maps) a night table right after it; these
@@ -1455,8 +1467,8 @@ class Importer:
                     if k not in g:
                         continue
                     mons = []
-                    for mon in g[k]["mons"]:
-                        sp = mon["species"]
+                    for slot, mon in enumerate(g[k]["mons"]):
+                        sp = self.PW_WILD_SLOTS.get((base + sfx, k, slot), mon["species"])
                         if sp not in self.our_species:
                             note("wild species with no expansion counterpart (became SPECIES_RATTATA)", sp)
                             sp = "SPECIES_RATTATA"

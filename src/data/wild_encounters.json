@@ -65645,7 +65645,7 @@
               {
                 "min_level": 16,
                 "max_level": 17,
-                "species": "SPECIES_KOFFING"
+                "species": "SPECIES_POLTCHAGEIST_COUNTERFEIT"
               },
               {
                 "min_level": 16,
@@ -65655,7 +65655,7 @@
               {
                 "min_level": 16,
                 "max_level": 17,
-                "species": "SPECIES_KOFFING"
+                "species": "SPECIES_POLTCHAGEIST_COUNTERFEIT"
               },
               {
                 "min_level": 18,
@@ -65665,7 +65665,7 @@
               {
                 "min_level": 16,
                 "max_level": 16,
-                "species": "SPECIES_MISDREAVUS"
+                "species": "SPECIES_POLTCHAGEIST_ARTISAN"
               },
               {
                 "min_level": 16,
@@ -65699,7 +65699,7 @@
               {
                 "min_level": 17,
                 "max_level": 17,
-                "species": "SPECIES_KOFFING"
+                "species": "SPECIES_POLTCHAGEIST_COUNTERFEIT"
               },
               {
                 "min_level": 17,
@@ -65724,7 +65724,7 @@
               {
                 "min_level": 16,
                 "max_level": 16,
-                "species": "SPECIES_KOFFING"
+                "species": "SPECIES_POLTCHAGEIST_COUNTERFEIT"
               },
               {
                 "min_level": 18,
@@ -65734,7 +65734,7 @@
               {
                 "min_level": 18,
                 "max_level": 18,
-                "species": "SPECIES_MAGMAR"
+                "species": "SPECIES_POLTCHAGEIST_ARTISAN"
               },
               {
                 "min_level": 18,

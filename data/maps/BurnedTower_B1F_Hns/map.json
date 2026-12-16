@@ -331,5 +331,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 3,
+      "elevation": 0,
+      "item": "ITEM_MASTERPIECE_TEACUP",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 71)",
+      "pw_items": true
+    }
+  ]
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "unova_time_skip.h"
 #include "pokemon_world.h"
 #include "purify_chamber.h"
@@ -448,6 +449,7 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
 
     script = GetRamScript(gSpecialVar_LastTalked, script);
     script = BwScript_TrainerTalkScript(objectEventId, script);   // Pokémon World: a Unova trainer runs Black's script
+    script = PW_PecharuntTalkScript(objectEventId, script);       // Pokémon World: Violet City only talks about mochi
     return script;
 }
 

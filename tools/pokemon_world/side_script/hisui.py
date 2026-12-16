@@ -71,6 +71,13 @@ Scene("Ruins of Alph — the portal", "Ruins of Alph, the Ho-Oh chamber (room pr
       "in fitting spots in Sinnoh (Wyrdeer in the Route 211 and 217 snowfields, Kleavor in Eterna Forest, "
       "Hisuian Growlithe on Route 207, and so on; spots to set when building). Blood Moon Ursaluna is not "
       "one of them (see part 4)."),
+    N("Last, Enamorus flies out of the portal [cry: Enamorus], circles the room once and is registered in the "
+      "Pokédex as seen [setseenmon], then flies off. From now on she roams Sinnoh's routes (Lv 70) until caught; "
+      "knocked out, she's back on the next map change."),
+    T("Hisui_Enamorus",
+      (None, "A Pokémon flew out of the portal! Enamorus's data was added to the Pokédex."),
+      N("Enamorus flies off the screen [walk, faster]."),
+      (None, "Enamorus flew off far to the north...")),
     N("A man in a long cloak runs out of the portal [walk, fast]: Volo. He runs straight into the player; the "
       "player is pushed one step aside [player: walk left, fast, facing locked] [emote !]."),
     T("Hisui_VoloPast",

@@ -58,6 +58,10 @@ Changes the end of the Paldea story (paldea_script/part3.py). After the past Par
 
 *A Pokémon that doesn't belong in this time is watching you!*
 
+*Once Unova's later years have begun (FLAG_PW_UNOVA_TIME_SKIP), the Treasures of Ruin stand in later Unova: Wo-Chien in Lostlorn Forest, Chien-Pao on the Moor of Icirrus, Ting-Lu deep in Clay Tunnel, Chi-Yu in the Desert Resort. Lv 70, a static battle each; back on re-entry until caught. Spots proposed.*
+
+*An ominous aura surrounds {STR_VAR_1}! It's attacking!*
+
 ## 2. Celebi
 
 The owner asked for a Celebi event based on Crystal's, if it wasn't already in. It is: the HeartGold and SoulSilver port already has Crystal's GS Ball event (Kurt's house in Azalea Town, then the shrine in Ilex Forest, IlexForest_Hns_EventScript_Celebi_Event; FLAG_ITEM_GS_BALL, FLAG_CAUGHT_CELEBI). Nothing new is written for it. Catching Celebi (FLAG_CAUGHT_CELEBI) is one of the three things the Hisui story needs.
@@ -118,6 +122,14 @@ Unlocks once Celebi is caught (FLAG_CAUGHT_CELEBI) and the Sinnoh and Unova Leag
 
 *Hisuian Pokémon burst out one after another, each running or flying out of the room past the player [walk, fast] and disappearing at the exit: Hisuian Growlithe, Hisuian Voltorb, Wyrdeer, Kleavor, Hisuian Qwilfish, Basculegion [cry: each]. FLAG_PW_HISUI_WILD is set: from now on Hisuian Pokémon live in fitting spots in Sinnoh (Wyrdeer in the Route 211 and 217 snowfields, Kleavor in Eterna Forest, Hisuian Growlithe on Route 207, and so on; spots to set when building). Blood Moon Ursaluna is not one of them (see part 4).*
 
+*Last, Enamorus flies out of the portal [cry: Enamorus], circles the room once and is registered in the Pokédex as seen [setseenmon], then flies off. From now on she roams Sinnoh's routes (Lv 70) until caught; knocked out, she's back on the next map change.*
+
+*A Pokémon flew out of the portal! Enamorus's data was added to the Pokédex.*
+
+*Enamorus flies off the screen [walk, faster].*
+
+*Enamorus flew off far to the north...*
+
 *A man in a long cloak runs out of the portal [walk, fast]: Volo. He runs straight into the player; the player is pushed one step aside [player: walk left, fast, facing locked] [emote !].*
 
 **VOLO:** Oh! Pardon me! So sorry, I'm in a bit of a hurry!
@@ -172,6 +184,8 @@ Unlocks once Celebi is caught (FLAG_CAUGHT_CELEBI) and the Sinnoh and Unova Leag
 
 ### Celestic Town — the Azure Flute (Celestic Town, the elder's house)
 
+*Someone is shouting in the house up the hill!*
+
 *The elder's existing Azure Flute function is removed: she no longer hands the flute out. Trigger: enter Celestic Town with VAR_PW_HISUI 2. A shout from the elder's house [emote !] over the player and both followers. Inside, the elder stands by her table; Volo stands by the back shelf [face down]; the Azure Flute's item icon shows above him for a moment.*
 
 **ELDER:** Young man, put that back! That flute has been in this town for longer than anyone can remember!
@@ -220,7 +234,13 @@ Unlocks once Celebi is caught (FLAG_CAUGHT_CELEBI) and the Sinnoh and Unova Leag
 - *Beaten:* VOLO: No... No! I was so close!
 - *After:* VOLO: All of that, for nothing...
 
-*In battle, NEW: when Giratina (Altered) is knocked out, it doesn't faint. The battle screen darkens [palette tint, dark purple] and shakes [ShakeScreen]; Giratina's HP bar refills to full; it changes to Origin Forme (the form change animation) [cry: Giratina] and the battle goes on. Volo has 7 Pokémon; the rule allows it for him only.*
+*In battle, NEW: when Giratina (Altered) is knocked out, it doesn't faint. The battle screen darkens [palette tint, dark purple] and shakes [ShakeScreen]; Giratina's HP bar refills to full; it changes to Origin Forme (the form change animation) [cry: Giratina] and the battle goes on. Volo has 7 Pokémon; the rule allows it for him only. As built: his six, then Giratina (Altered) in a battle of its own, and when it falls the screen darkens and shakes and it comes back in its Origin Forme for one more (a party holds six).*
+
+**VOLO:** Splendid... But my old friend isn't done with you yet. Come out, Giratina!
+
+**VOLO:** Giratina! ...Ha. Ha ha. Not yet!
+
+*Giratina won't stay down! It rose again in its Origin Forme!*
 
 *After the battle: a roar from the top of the stairs [cry: Arceus] [ShakeScreen]. A bright light at the top of the stairs [FLDEFF_RAYQUAZA_SPOTLIGHT]; Arceus's overworld walks down to the foot of the stairs [walk, slow]. Everyone [emote !!].*
 
@@ -258,7 +278,13 @@ Unlocks once Celebi is caught (FLAG_CAUGHT_CELEBI) and the Sinnoh and Unova Leag
 
 *Adaman and Irida walk into the portal [walk] and disappear. The portal closes [NEW: time portal shrinking away]; the tint fades. Celebi returns to its Poké Ball.*
 
+**IRIDA:** The rift won't open by itself. We need that Celebi of yours, {PLAYER}.
+
+*Hisui_NeedCelebi when Celebi isn't in the party; the scene waits for the next visit.*
+
 *FLAG_PW_HISUI_DONE is set (this unlocks Ingo's ending and Blood Moon Ursaluna). From the next day on, the portal opens in this chamber once a day.*
+
+*The rift to the past is open. Step through?*
 
 ### Ruins of Alph — the daily portal (Ruins of Alph, the Ho-Oh chamber; its past version)
 
@@ -442,7 +468,7 @@ Johto, after the player beats the Johto League (FLAG_HNS_IS_CHAMPION). Carmine a
 
 *Ogerpon wants to come with you!*
 
-*{PLAYER} received Ogerpon! Ogerpon was carrying its masks: the Wellspring, Hearthflame and Cornerstone Masks!*
+*{PLAYER} received Ogerpon! Ogerpon is wearing its Teal Mask, but its other masks are nowhere to be seen...*
 
 *Kieran [face away] and walks out [walk, fast]; he disappears up the ladder. Carmine watches him go, then [face player].*
 
@@ -450,9 +476,11 @@ Johto, after the player beats the Johto League (FLAG_HNS_IS_CHAMPION). Carmine a
 
 **CARMINE:** He'll come around. Probably. And hey, Ogerpon looks happy with you. That's what matters.
 
+**CARMINE:** Oh, and its other masks? The old stories back home say three Pokémon stole them. If they followed Ogerpon here, they're somewhere out in Johto.
+
 **CARMINE:** We'll be hanging around Ecruteak for a while. If you want a rematch, I'll be at the theater. Every day!
 
-*FLAG_PW_OGERPON_DONE is set. Ogerpon (Lv 55) and its three masks (held items) go to the player. Carmine gives a daily rematch in Ecruteak's theater until the Terapagos story begins.*
+*FLAG_PW_OGERPON_DONE is set. Ogerpon (Lv 55) goes to the player; its Wellspring, Hearthflame and Cornerstone Masks are held by the Loyal Three, out in Johto from now on. Carmine gives a daily rematch in Ecruteak's theater until the Terapagos story begins.*
 
 ### Ecruteak City — the theater (Ecruteak City, the theater)
 
@@ -463,6 +491,68 @@ Johto, after the player beats the Johto League (FLAG_HNS_IS_CHAMPION). Carmine a
 - *Before:* CARMINE: No holding back this time either!
 - *Beaten:* CARMINE: Argh! One of these days!
 - *After:* CARMINE: Same time tomorrow. Don't you dare skip!
+
+### The Loyal Three (Mt. Mortar, the Lake of Rage, Route 38)
+
+*Once Ogerpon's joined, each of the Loyal Three stands in a dead end, holding one of Ogerpon's masks: Okidogi (Cornerstone Mask) deep in Mt. Mortar, Munkidori (Hearthflame Mask) on the Lake of Rage's shore, Fezandipiti (Wellspring Mask) at the end of Route 38. Lv 60. Talking to one: [cry] [emote !] on the player, then a static battle. Caught or knocked out, it's gone for good; if the player gets away, it's back on re-entry.*
+
+*{STR_VAR_1} is clutching one of Ogerpon's masks! It won't let go without a fight!*
+
+*After the third is dealt with:*
+
+*A sickly sweet smell drifts by on the wind... It seems to come from the direction of Violet City.*
+
+### Violet City under Pecharunt (Violet City, Sprout Tower)
+
+*From the Loyal Three's end until Pecharunt's dealt with, Violet City and everything in it (its houses, Pokémon Center, Poké Mart, Gym and Sprout Tower) plays Pecharunt's theme. Everyone but the player has a slight purple tint and spins back and forth in place; talking to anyone (the nurse and the clerk too: no healing, no shopping) gives one of the lines below. The tower's trainers don't see the player.*
+
+*Mochi... mochi... Mmm... I need more mochi...*
+
+*Hehehe... Spin, spin, spin... It feels sooo good... Mochi!*
+
+*Everyone's going up the tower... to see our master... Mochi mochi!*
+
+*Peach... peach... Everything smells like peaches... Hehe...*
+
+*Four of the possessed block the way up Sprout Tower: a Lass in 1F's top corridor, a Sage at 2F's narrow spot, a Gentleman and a Beauty side by side in the gap on 3F. Talking to one starts a battle; beaten, they come to and leave.*
+
+**Battle: Lass Mimi**
+
+- *Before:* LASS: Mochi... mochi... You can't go up... Master is busy... Mochi!
+- *Beaten:* LASS: Mochi...?
+- *After:* LASS: ...Huh? What am I doing in Sprout Tower? Ugh, my head...
+
+**Battle: Sage Ezra**
+
+- *Before:* SAGE: The pillar sways... for Master now... Mochi...
+- *Beaten:* SAGE: Mo... chi...
+- *After:* SAGE: What came over me? A Sage of this tower, possessed... I must go and meditate.
+
+**Battle: Gentleman Alfred**
+
+- *Before:* GENTLEMAN: Such exquisite mochi... None shall pass!
+- *Beaten:* GENTLEMAN: ...Mochi?
+- *After:* GENTLEMAN: Good heavens, why was I spinning? I'm far too old for this...
+
+**Battle: Beauty Odette**
+
+- *Before:* BEAUTY: Hehe... Master's mochi made me sooo happy... Stay away from Master!
+- *Beaten:* BEAUTY: Mochiii...
+- *After:* BEAUTY: Wh-where am I? Did I just battle you? I'm so sorry!
+
+*At the top of the tower, Pecharunt (Lv 63) sits in front of the Elder. Talking to it:*
+
+*A small Pokémon is sitting in a glowing, peach-shaped shell... It's Pecharunt!*
+
+**PECHARUNT:** Mochi... mochi... Mo-chi!
+
+*Pecharunt is the one controlling everyone in Violet City! It's attacking!*
+
+*Caught or knocked out, it's gone, and the town's itself again: the colours, the music, the people. If the player gets away, it's back on re-entry.*
+
+*The sickly sweet smell faded away...*
+
+*Everyone in Violet City has come back to their senses!*
 
 ## 6. Terapagos
 
