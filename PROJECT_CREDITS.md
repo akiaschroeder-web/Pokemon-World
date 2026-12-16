@@ -118,6 +118,17 @@ for pixel by `tools/pokemon_world/paldea_gfx.py`):
   (artists not marked), halved pixel for pixel; Arven's built on Steven's Gen 3 overworld (Game Freak) with his hair
   and backpack redrawn from a Gen 4 style sprite given by the owner (artist not marked).
 
+### The Paldean League in Unova (Geeta's challenge)
+Sprites in `graphics/trainers/front_pics/pw_paldea_*.png` and `graphics/object_events/pics/people/pw_paldea/`, made by
+`tools/pokemon_world/paldea_league_gfx.py` from sources given by the owner (`graphics/paldea_wip/source/league/`):
+- **RHcks**: the eight Paldean Gym Leaders' overworlds (commissioned by **Darklight177**) and Geeta's overworld
+  ("give credit if used").
+- The Gym Leaders' trainer sprites (a card sheet), the Elite Four's and Geeta's trainer sprites, and Rika's, Poppy's
+  and Hassel's overworlds: given by the owner; artists not marked. Read back to their pixel grids, the backgrounds
+  removed, 30 colours.
+- Hassel's overworld: built on Steven's Gen 3 overworld (Game Freak), recoloured in Hassel's colours, with his
+  ponytail and hair redrawn at Gen 3 size from his Gen V style sprite.
+
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
 (Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Mostly
