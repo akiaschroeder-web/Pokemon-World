@@ -96,11 +96,12 @@
 #define MUS_STREAM_PALDEA_VS_TERAPAGOS            (STREAMED_SONGS_START + 86) // Terapagos
 #define MUS_STREAM_PALDEA_VS_LOYAL_THREE          (STREAMED_SONGS_START + 87) // Okidogi, Munkidori and Fezandipiti
 #define MUS_STREAM_PALDEA_VS_PECHARUNT            (STREAMED_SONGS_START + 88) // Pecharunt
-#define MUS_STREAM_HISUI_VS_WIELDER               (STREAMED_SONGS_START + 89) // Legends: Arceus' Pokémon Wielder battle
-#define MUS_STREAM_HISUI_VS_VOLO                  (STREAMED_SONGS_START + 90) // Volo (Legends: Arceus)
-#define MUS_STREAM_XD_VS_SHADOW_LUGIA             (STREAMED_SONGS_START + 91) // Shadow Lugia (XD: Gale of Darkness)
-#define MUS_STREAM_KALOS_VS_MEWTWO                (STREAMED_SONGS_START + 92) // Mewtwo (X/Y's Battle! Mewtwo)
-#define STREAMED_SONGS_COUNT 93
+#define MUS_STREAM_PALDEA_MOCHI_MAYHEM            (STREAMED_SONGS_START + 89) // Mochi Mayhem (Pecharunt's story)
+#define MUS_STREAM_HISUI_VS_WIELDER               (STREAMED_SONGS_START + 90) // Legends: Arceus' Pokémon Wielder battle
+#define MUS_STREAM_HISUI_VS_VOLO                  (STREAMED_SONGS_START + 91) // Volo (Legends: Arceus)
+#define MUS_STREAM_XD_VS_SHADOW_LUGIA             (STREAMED_SONGS_START + 92) // Shadow Lugia (XD: Gale of Darkness)
+#define MUS_STREAM_KALOS_VS_MEWTWO                (STREAMED_SONGS_START + 93) // Mewtwo (X/Y's Battle! Mewtwo)
+#define STREAMED_SONGS_COUNT 94
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

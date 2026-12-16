@@ -635,6 +635,13 @@ mus_stream_paldea_vs_pecharunt:
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
 
+	.global	mus_stream_paldea_mochi_mayhem
+	.align	2
+mus_stream_paldea_mochi_mayhem:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
 	.global	mus_stream_hisui_vs_wielder
 	.align	2
 mus_stream_hisui_vs_wielder:

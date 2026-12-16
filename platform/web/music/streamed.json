@@ -890,6 +890,16 @@
   "chunks": 13
  },
  {
+  "name": "PALDEA_MOCHI_MAYHEM",
+  "dir": "paldea_mochi_mayhem",
+  "rate": 44100,
+  "samples": 2919104,
+  "loopStart": 186368,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 9
+ },
+ {
   "name": "HISUI_VS_WIELDER",
   "dir": "hisui_vs_wielder",
   "rate": 48000,

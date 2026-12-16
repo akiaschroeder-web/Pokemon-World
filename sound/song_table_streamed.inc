@@ -90,6 +90,7 @@
 	song mus_stream_paldea_vs_terapagos, MUSIC_PLAYER_BGM, 0
 	song mus_stream_paldea_vs_loyal_three, MUSIC_PLAYER_BGM, 0
 	song mus_stream_paldea_vs_pecharunt, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_mochi_mayhem, MUSIC_PLAYER_BGM, 0
 	song mus_stream_hisui_vs_wielder, MUSIC_PLAYER_BGM, 0
 	song mus_stream_hisui_vs_volo, MUSIC_PLAYER_BGM, 0
 	song mus_stream_xd_vs_shadow_lugia, MUSIC_PLAYER_BGM, 0
@@ -184,6 +185,7 @@
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_TERAPAGOS
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_LOYAL_THREE
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_PECHARUNT
+	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0  @ PALDEA_MOCHI_MAYHEM
 	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ HISUI_VS_WIELDER
 	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ HISUI_VS_VOLO
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ XD_VS_SHADOW_LUGIA

@@ -145,6 +145,7 @@ TRACKS = [
     ("PALDEA_VS_TERAPAGOS", "scarletvioletbattleterapagosthehiddentreasureofareazero", "MUS_VS_REGI", "Terapagos"),
     ("PALDEA_VS_LOYAL_THREE", "scarletvioletbattleloyalthree", "MUS_VS_REGI", "Okidogi, Munkidori and Fezandipiti"),
     ("PALDEA_VS_PECHARUNT", "scarletvioletbattlepecharunt", "MUS_VS_REGI", "Pecharunt"),
+    ("PALDEA_MOCHI_MAYHEM", "scarletvioletmochimayhem", "MUS_ABNORMAL_WEATHER", "Mochi Mayhem (Pecharunt's story)"),
     # other games' rips that came with the Paldea set
     ("HISUI_VS_WIELDER", "legendsarceusbattlepokemonwielder", "MUS_VS_ELITE_FOUR", "Legends: Arceus' Pokémon Wielder battle"),
     ("HISUI_VS_VOLO", "legendsarceusbattlepokemonwieldervolo", "MUS_VS_CHAMPION", "Volo (Legends: Arceus)"),
