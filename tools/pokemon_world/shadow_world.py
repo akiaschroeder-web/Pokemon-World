@@ -97,6 +97,11 @@ PEOPLE = {
          'FLAG_SHADOW_VIS_PC_MABLE'),
         ('PC_EMMA', 'OBJ_EVENT_GFX_PW_SHADOW_EMMA', 4, 8, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_PcEmma',
          'FLAG_SHADOW_VIS_PC_EMMA'),
+        # after the Unova chapter: Colress at the table (and Looker, the Sinnoh chapter done too)
+        ('PC_COLRESS', 'OBJ_EVENT_GFX_UNOVA2_OBJ250', 4, 9, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Shadow_EventScript_PcColress',
+         'FLAG_SHADOW_VIS_PC_COLRESS'),
+        ('PC_LOOKER', 'OBJ_EVENT_GFX_UNOVA2_OBJ187', 1, 9, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_PcLooker',
+         'FLAG_SHADOW_VIS_PC_LOOKER'),
     ],
     # Mission 1: Emma at the east end of the clearing; the ambush: the player (5,9) and Emma (6,9) in the clearing,
     # three grunts in from the bridge (left), two from the east path and one from the south; Umbreon, Espeon and

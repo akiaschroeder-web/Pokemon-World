@@ -26,6 +26,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_RelicCastle_Z182_EventScript_Npc0",
       "flag": "0x63A0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_U3_G5",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ293",
+      "x": 16,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 159"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_U3_G6",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ294",
+      "x": 15,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 159"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_U3_HUGH",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "x": 16,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 160"
     }
   ],
   "warp_events": [

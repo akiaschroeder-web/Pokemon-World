@@ -19,7 +19,64 @@
       "direction": "up"
     }
   ],
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_PW_SHADOW_U5_ZINZOLIN",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ302",
+      "x": 45,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 167"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_U5_G8A",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ293",
+      "x": 44,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 167"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_U5_G8B",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ294",
+      "x": 46,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 167"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_U5_PENNY",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_PENNY",
+      "x": 47,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 168"
+    }
+  ],
   "warp_events": [],
   "coord_events": [],
   "bg_events": []

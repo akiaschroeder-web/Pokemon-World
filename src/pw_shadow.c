@@ -36,6 +36,7 @@
 #include "constants/items.h"
 #include "constants/opponents.h"
 #include "constants/pw_shadow.h"
+#include "constants/pw_story.h"
 #include "constants/vars.h"
 
 // the text (data/scripts/pw_shadow_text.inc)
@@ -132,6 +133,12 @@ static const struct { u8 mission; u16 item; u8 count; } sExtraRewards[] =
     {SHADOW_S5, ITEM_IRON_BALL, 1},
     {SHADOW_S6, ITEM_ELECTIRIZER, 1},
     {SHADOW_S8, ITEM_ABILITY_PATCH, 1},
+    {SHADOW_U3, ITEM_DUSK_STONE, 1},
+    {SHADOW_U6, ITEM_DRAGON_SCALE, 1},
+    {SHADOW_U7, ITEM_REAPER_CLOTH, 1},
+    {SHADOW_U8, ITEM_SHOCK_DRIVE, 1},
+    {SHADOW_U8, ITEM_BURN_DRIVE, 1},
+    {SHADOW_U8, ITEM_CHILL_DRIVE, 1},
 };
 
 static const u8 *const sRegionNames[SHADOW_REGIONS] =
@@ -152,7 +159,10 @@ static bool32 IsRegionOpen(u32 region)
     case SHADOW_REGION_KALOS:  return FlagGet(FLAG_KALOS_LEAGUE_DONE);
     case SHADOW_REGION_ALOLA:  return VarGet(VAR_PW_ALOLA) >= ALOLA_CHAMPION;
     case SHADOW_REGION_GALAR:  return PW_IsRegionClear(REGION_GALAR);
-    default:                   return FALSE;   // Unova: no missions yet
+    // later Unova's League, the Paldea story and Geeta's League
+    case SHADOW_REGION_UNOVA:  return FlagGet(FLAG_PW_UNOVA2_CLEAR) && FlagGet(FLAG_PW_PALDEA_DONE)
+                                   && FlagGet(FLAG_PW_PALDEA_LEAGUE_DONE);
+    default:                   return FALSE;
     }
 }
 
@@ -239,6 +249,10 @@ bool8 PW_ShadowVisFlag(u16 id)
         return !(IsIntroAvailable() && !FlagGet(FLAG_SHADOW_INTRO_DONE));
     case FLAG_SHADOW_VIS_PC_MABLE:
         return !IsIntroAvailable();
+    case FLAG_SHADOW_VIS_PC_COLRESS:
+        return !FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
+    case FLAG_SHADOW_VIS_PC_LOOKER:
+        return !(FlagGet(FLAG_PW_SHADOW_UNOVA_DONE) && FlagGet(FLAG_PW_SHADOW_SINNOH_DONE));
     case FLAG_SHADOW_VIS_K1_EMMA:
     {
         u32 state = GetMissionState(SHADOW_K1);
@@ -425,6 +439,11 @@ void PW_ShadowBoardSelect(void)
         {
             FlagSet(FLAG_PW_SHADOW_SINNOH_MABLE);
             gSpecialVar_Result = SHADOW_BOARD_FIRST_SINNOH;
+        }
+        if (r == SHADOW_REGION_UNOVA && !FlagGet(FLAG_PW_SHADOW_UNOVA_MABLE))
+        {
+            FlagSet(FLAG_PW_SHADOW_UNOVA_MABLE);
+            gSpecialVar_Result = SHADOW_BOARD_FIRST_UNOVA;
         }
         return;
     }
@@ -1248,4 +1267,56 @@ u16 PW_ShadowHasShadowSpecies(void)
 u16 PW_ShadowMetLugia(void)
 {
     return FlagGet(FLAG_HNS_CAUGHT_LUGIA) || FlagGet(FLAG_HNS_DEFEATED_LUGIA);
+}
+
+// Unova chapter: Black's hero who started in Unova (Cheren and Bianca grew up with them)
+u16 PW_ShadowUnovaHome(void)
+{
+    return FlagGet(FLAG_PW_UNOVA_CLEAR) && PW_GetStartRegion() == REGION_UNOVA;
+}
+
+// after a battle: none of the party fainted
+u16 PW_ShadowNoFaint(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_HP) == 0)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// Giovanni met in the Shadow story before (Johto's or Sinnoh's Mission 10)
+u16 PW_ShadowMetGiovanni(void)
+{
+    return FlagGet(FLAG_PW_SHADOW_JOHTO_DONE) || FlagGet(FLAG_PW_SHADOW_SINNOH_DONE);
+}
+
+// Vesper met (Kanto's Mission 10 done)
+u16 PW_ShadowMetVesper(void)
+{
+    return FlagGet(FLAG_SHADOW_DONE_START + SHADOW_K10);
+}
+
+// Colress's DNA Splicers upgrade: Kyurem, Zekrom and Reshiram (unfused) all in the party
+u16 PW_ShadowHasUnityTrio(void)
+{
+    u32 i, found = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        switch (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES))
+        {
+        case SPECIES_KYUREM:   found |= 1; break;
+        case SPECIES_ZEKROM:   found |= 2; break;
+        case SPECIES_RESHIRAM: found |= 4; break;
+        default: break;
+        }
+    }
+    return found == 7;
 }

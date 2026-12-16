@@ -1883,6 +1883,10 @@
 #define FLAG_PW_SHADOW_HOENN_LATI_SNAGGED       (FLAG_SHADOW_START + 0x29)    // Hoenn Mission 10: Vesper's Shadow Lati snagged
 #define FLAG_PW_SHADOW_HOENN_DONE               (FLAG_SHADOW_START + 0x2A)    // Hoenn Mission 10 finished (forced Mega proven)
 #define FLAG_PW_SHADOW_SINNOH_MABLE             (FLAG_SHADOW_START + 0x2B)    // Mable's first lines on the Sinnoh tab
+#define FLAG_PW_SHADOW_UNOVA_MABLE              (FLAG_SHADOW_START + 0x2C)    // Mable's first lines on the Unova tab
+#define FLAG_PW_SHADOW_UNOVA_DONE               (FLAG_SHADOW_START + 0x2D)    // Unova Mission 10 finished (Kyuzeram at the Giant Chasm)
+#define FLAG_PW_SPLICERS_UNITY                  (FLAG_SHADOW_START + 0x2E)    // Colress upgraded the DNA Splicers (Kyuzeram)
+#define FLAG_PW_SHADOW_COLRESS_MET              (FLAG_SHADOW_START + 0x2F)    // Colress's first talk at Celio's table
 // computed (src/pw_shadow.c, PW_ShadowVisFlag): "hidden" for a person, "fires" for a trigger
 #define FLAG_SHADOW_VIS_START                   0x3C00
 #define FLAG_SHADOW_VIS_COUNT                   0x40
@@ -1946,6 +1950,8 @@
 #define FLAG_SHADOW_VIS_K10_FRONT                    (FLAG_SHADOW_VIS_START + 54)   // Mission 10: the two grunts at the bottom of the lab
 #define FLAG_SHADOW_VIS_K10_BACK                     (FLAG_SHADOW_VIS_START + 55)   // Mission 10: the same two, fallen back behind Vesper
 #define FLAG_SHADOW_VIS_DAISY_HOME                   (FLAG_SHADOW_VIS_START + 56)   // Daisy at home (hidden while she's at the lab)
+#define FLAG_SHADOW_VIS_PC_COLRESS                   (FLAG_SHADOW_VIS_START + 62)   // One Island Center: Colress at Mable's table (after the Unova chapter)
+#define FLAG_SHADOW_VIS_PC_LOOKER                    (FLAG_SHADOW_VIS_START + 63)   // and Looker (after the Sinnoh chapter too)
 #define FLAG_SHADOW_VIS_ROWAN_R224                   (FLAG_SHADOW_VIS_START + 61)   // Rowan on Route 224 in Oak's place
 #define FLAG_SHADOW_VIS_AIDE_OLIVINE                 (FLAG_SHADOW_VIS_START + 60)   // his aide there instead
 #define FLAG_SHADOW_VIS_OAK_OLIVINE                  (FLAG_SHADOW_VIS_START + 59)   // Oak at Olivine port

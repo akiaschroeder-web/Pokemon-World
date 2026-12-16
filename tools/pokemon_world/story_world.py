@@ -210,9 +210,9 @@ PEOPLE = {
         ('CHASM_PENNY', 'OBJ_EVENT_GFX_PW_PALDEA_PENNY', 48, 47, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Story_EventScript_PaldeaChasmCamp',
          'FLAG_STORY_VIS_CHASM_CAMP'),
         ('CHASM_ARVEN', 'OBJ_EVENT_GFX_PW_PALDEA_ARVEN', 54, 45, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Story_EventScript_PaldeaChasmCamp',
-         'FLAG_STORY_VIS_CHASM_CAMP'),
+         'FLAG_STORY_VIS_CHASM_ARVEN'),
         ('CHASM_MABOSSTIFF', 'OBJ_EVENT_GFX_SPECIES(MABOSSTIFF)', 54, 46, 'MOVEMENT_TYPE_FACE_LEFT', 'PW_Story_EventScript_PaldeaChasmCamp',
-         'FLAG_STORY_VIS_CHASM_CAMP'),
+         'FLAG_STORY_VIS_CHASM_ARVEN'),
         ('CHASM_SADA', 'OBJ_EVENT_GFX_PW_SIDE_SADA', 52, 45, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_PaldeaChasmCamp',
          'FLAG_STORY_VIS_CHASM_SADA'),
         ('CHASM_TUSK', 'OBJ_EVENT_GFX_SPECIES(GREAT_TUSK)', 51, 45, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
@@ -290,12 +290,13 @@ def write_partners():
     kw.write(p, s)
     h = 'include/constants/battle_partner.h'
     s = kw.read(h)
-    first = int(re.search(r'#define PARTNER_COUNT (\d+)', s).group(1)) if 'PW_STORY_PARTNERS' not in s else \
-        int(re.search(r'// BEGIN PW_STORY_PARTNERS.*?\n#define \w+ (\d+)', s, re.S).group(1))
+    # after the Shadow story's partners (shadow_trainers.py numbers those first)
+    first = max(int(n) for n in re.findall(r'#define PARTNER_PW_SHADOW_\w+ (\d+)', s)) + 1
     text = ''.join(f'#define {c} {first + i}\n' for i, (c, _) in enumerate(PARTNERS))
     kw.put_block(h, text, '// END PW_SHADOW_PARTNERS\n', 'PW_STORY_PARTNERS')
     s = kw.read(h)
-    s = re.sub(r'#define PARTNER_COUNT \d+', f'#define PARTNER_COUNT {first + len(PARTNERS)}', s)
+    top = max(int(n) for n in re.findall(r'#define PARTNER_(?!COUNT)\w+ (\d+)', s))
+    s = re.sub(r'#define PARTNER_COUNT \d+', f'#define PARTNER_COUNT {top + 1}', s)
     kw.write(h, s)
 
 

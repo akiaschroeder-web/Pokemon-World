@@ -179,6 +179,7 @@ projects above and the people they credit. Update both together.
 - Kyuzeram (`graphics/pokemon/kyurem/unity/`): the owner's design and front and back art (the Unova Shadow chapter), read back to their pixel grids and brought to 64x64 with one 16-colour palette; the shiny palette, the icon and the Paldea story's other art changes are made for Pokémon World. Its walking picture is Black Kyurem's for now
 - The Paldea Champion Ribbon's icon (`graphics/ribbons/unova/paldea_champion.png`): the Gen IX ribbon (Game Freak, from `graphics/modern/`) shrunk to 32x32 like the Unova ribbon icons
 - The Scarlet and Violet Books (the Paldea story) use the Old Sea Map's item icon (Game Freak) until they have their own
+- The Unova Shadow chapter's partner backs (`graphics/trainers/back_pics/pw_shadow_{cheren,bianca,hugh,n}.png`): Cheren's, Bianca's and Hugh's are Pokémon Black 2's own battle backs (Game Freak), read from the game's data by `tools/pokemon_world/bw/backpics.py`'s figure reader; N has none in any game, so his is Cheren's Black 2 back with the crown kept dark as his cap, the hair in the greens of N's Black 2 trainer picture and let down his back, and the tie made his black shirt
 - The Badge Case's eight Paldean Gym Badges (`graphics/badge_case/paldea.png`): the owner's 16x16 pixel art
   (`tools/pokemon_world/badge_art/paldea_badges.jpg`), read back to its native pixels by `tools/pokemon_world/badge_art/make.py`
 - <YOUR TEAM HERE>

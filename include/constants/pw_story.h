@@ -92,6 +92,7 @@
 #define FLAG_STORY_VIS_CHAMP_GEETA      (FLAG_STORY_VIS_START + 0x26)  // Geeta, after the four
 #define FLAG_STORY_VIS_GATE_IRIS        (FLAG_STORY_VIS_START + 0x27)  // Iris outside (before and after)
 #define FLAG_STORY_VIS_LEAGUE_ATTENDANT (FLAG_STORY_VIS_START + 0x28)  // the attendant who asks which League
+#define FLAG_STORY_VIS_CHASM_ARVEN      (FLAG_STORY_VIS_START + 0x29)  // Arven and Mabosstiff at the camp (gone after the Unova Shadow chapter: he followed Vesper)
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
 
 // ---------------------------------------------------------------- variables (the extra save, storyVars)

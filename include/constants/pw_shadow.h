@@ -58,6 +58,16 @@
 #define SHADOW_S8              SHADOW_MISSION(SHADOW_REGION_SINNOH, 8)
 #define SHADOW_S9              SHADOW_MISSION(SHADOW_REGION_SINNOH, 9)
 #define SHADOW_S10             SHADOW_MISSION(SHADOW_REGION_SINNOH, 10)
+#define SHADOW_U1               SHADOW_MISSION(SHADOW_REGION_UNOVA, 1)
+#define SHADOW_U2               SHADOW_MISSION(SHADOW_REGION_UNOVA, 2)
+#define SHADOW_U3               SHADOW_MISSION(SHADOW_REGION_UNOVA, 3)
+#define SHADOW_U4               SHADOW_MISSION(SHADOW_REGION_UNOVA, 4)
+#define SHADOW_U5               SHADOW_MISSION(SHADOW_REGION_UNOVA, 5)
+#define SHADOW_U6               SHADOW_MISSION(SHADOW_REGION_UNOVA, 6)
+#define SHADOW_U7               SHADOW_MISSION(SHADOW_REGION_UNOVA, 7)
+#define SHADOW_U8               SHADOW_MISSION(SHADOW_REGION_UNOVA, 8)
+#define SHADOW_U9               SHADOW_MISSION(SHADOW_REGION_UNOVA, 9)
+#define SHADOW_U10              SHADOW_MISSION(SHADOW_REGION_UNOVA, 10)
 
 // a mission's state (specialvar PW_ShadowMissionState, VAR_0x8004 = the mission)
 #define SHADOW_STATE_NO_LEADS   0   // its prerequisites aren't done (or it isn't written yet)
@@ -96,5 +106,6 @@
 #define SHADOW_BOARD_FIRST_JOHTO 8  // the Johto tab opened the first time: Mable's word on it
 #define SHADOW_BOARD_FIRST_HOENN 9  // the Hoenn tab, the same
 #define SHADOW_BOARD_FIRST_SINNOH 10 // the Sinnoh tab, the same
+#define SHADOW_BOARD_FIRST_UNOVA 11  // the Unova tab, the same
 
 #endif // GUARD_CONSTANTS_PW_SHADOW_H

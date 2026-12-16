@@ -26,6 +26,7 @@
 #include "constants/opponents.h"
 #include "constants/species.h"
 #include "constants/vars.h"
+#include "constants/pw_shadow.h"
 
 // ---------------------------------------------------------------- level bands (the Paldea story, Parts 1-2)
 // By later Unova's badges: 0-1 badges Lv 14-17, 2 Lv 20-23, 3 Lv 26-29 ... 8 (or the League) Lv 56-60.
@@ -423,10 +424,16 @@ bool8 PW_StoryVisFlag(u16 id)
         return !FlagGet(FLAG_PW_PALDEA_LEAGUE_DONE);
     case FLAG_STORY_VIS_CHASM_WAIT:         // Part 3: the camp while the chasm sleeps
         return VarGet(VAR_PW_PALDEA_STATE) != 2;
+    // the camp steps aside while the Unova Shadow chapter's last mission plays in the crater; afterwards AI Sada is
+    // gone (Vesper took her) and so is Arven (he followed)
     case FLAG_STORY_VIS_CHASM_CAMP:
-        return VarGet(VAR_PW_PALDEA_STATE) < 2;
+        return VarGet(VAR_PW_PALDEA_STATE) < 2 || VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_U10 + 1;
+    case FLAG_STORY_VIS_CHASM_ARVEN:
+        return VarGet(VAR_PW_PALDEA_STATE) < 2 || VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_U10 + 1
+            || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
     case FLAG_STORY_VIS_CHASM_SADA:
-        return VarGet(VAR_PW_PALDEA_STATE) < 3;
+        return VarGet(VAR_PW_PALDEA_STATE) < 3 || VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_U10 + 1
+            || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
     case FLAG_STORY_VIS_KORAIDON:
         return !(FlagGet(FLAG_PW_PALDEA_PARADOX) && !FlagGet(FLAG_PW_PALDEA_KORAIDON));
     case FLAG_STORY_VIS_MIRAIDON:

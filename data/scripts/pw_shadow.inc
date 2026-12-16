@@ -14,6 +14,50 @@ PW_Shadow_EventScript_PcEmma::
 	lockall
 	goto PW_Shadow_EventScript_Intro
 
+PW_Shadow_EventScript_PcColress::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	goto_if_set FLAG_PW_SHADOW_COLRESS_MET, PW_Shadow_EventScript_PcColressAgain
+	setflag FLAG_PW_SHADOW_COLRESS_MET
+	msgbox PW_Text_ShadowU11_01, MSGBOX_DEFAULT
+	release
+	end
+PW_Shadow_EventScript_PcColressAgain:
+	goto_if_set FLAG_PW_SPLICERS_UNITY, PW_Shadow_EventScript_PcColressDone
+	checkitem ITEM_DNA_SPLICERS
+	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_PcColressNotYet
+	specialvar VAR_RESULT, PW_ShadowHasUnityTrio
+	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_PcColressNotYet
+	msgbox PW_Text_ShadowU11_03, MSGBOX_DEFAULT
+	closemessage
+	call PW_Shadow_EventScript_Flash
+	playse SE_M_TELEPORT
+	waitse
+	call PW_Shadow_EventScript_Flash
+	setflag FLAG_PW_SPLICERS_UNITY
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	waitfanfare
+	msgbox PW_Text_ShadowU11_04, MSGBOX_DEFAULT
+	release
+	end
+PW_Shadow_EventScript_PcColressNotYet:
+	msgbox PW_Text_ShadowU11_02, MSGBOX_DEFAULT
+	release
+	end
+PW_Shadow_EventScript_PcColressDone:
+	msgbox PW_Text_ShadowU11_05, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Shadow_EventScript_PcLooker::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU11_06, MSGBOX_DEFAULT
+	release
+	end
+
 PW_Shadow_EventScript_PcMable::
 	lockall
 	goto_if_unset FLAG_SHADOW_INTRO_DONE, PW_Shadow_EventScript_Intro
@@ -98,6 +142,7 @@ PW_Shadow_EventScript_Board:
 	case SHADOW_BOARD_FIRST_JOHTO, PW_Shadow_EventScript_BoardFirstJohto
 	case SHADOW_BOARD_FIRST_HOENN, PW_Shadow_EventScript_BoardFirstHoenn
 	case SHADOW_BOARD_FIRST_SINNOH, PW_Shadow_EventScript_BoardFirstSinnoh
+	case SHADOW_BOARD_FIRST_UNOVA, PW_Shadow_EventScript_BoardFirstUnova
 	msgbox PW_Text_ShadowMable_Close, MSGBOX_DEFAULT
 	applymovement LOCALID_PW_SHADOW_PC_MABLE, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
@@ -119,7 +164,13 @@ PW_Shadow_EventScript_BoardFirstHoenn:
 PW_Shadow_EventScript_BoardFirstSinnoh:
 	msgbox PW_Text_ShadowSM_01, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardFirstUnova:
+	msgbox PW_Text_ShadowUM_01, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
 PW_Shadow_EventScript_BoardOpen:
+	goto_if_eq VAR_0x8006, SHADOW_U10, PW_Shadow_EventScript_BoardOpenU10
+	goto_if_eq VAR_0x8006, SHADOW_U5, PW_Shadow_EventScript_BoardOpenU5
+	goto_if_ge VAR_0x8006, SHADOW_U1, PW_Shadow_EventScript_BoardOpenUnova
 	goto_if_eq VAR_0x8006, SHADOW_S10, PW_Shadow_EventScript_BoardOpenS10
 	goto_if_eq VAR_0x8006, SHADOW_S8, PW_Shadow_EventScript_BoardOpenS8
 	goto_if_ge VAR_0x8006, SHADOW_S1, PW_Shadow_EventScript_BoardOpenSinnoh
@@ -153,6 +204,16 @@ PW_Shadow_EventScript_BoardOpenS8:
 PW_Shadow_EventScript_BoardOpenS10:
 	msgbox PW_Text_ShadowSM_04, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenUnova:
+	goto_if_gt VAR_0x8006, SHADOW_U10, PW_Shadow_EventScript_BoardOpenOther
+	msgbox PW_Text_ShadowUM_02, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenU5:
+	msgbox PW_Text_ShadowUM_03, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenU10:
+	msgbox PW_Text_ShadowUM_04, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
 PW_Shadow_EventScript_BoardOpenOther:
 	msgbox PW_Text_ShadowMable_Open, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
@@ -169,6 +230,7 @@ PW_Shadow_EventScript_BoardCollect:
 	call_if_eq VAR_0x8006, SHADOW_J10, PW_Shadow_EventScript_CollectJ10
 	call_if_eq VAR_0x8006, SHADOW_H10, PW_Shadow_EventScript_CollectH10
 	call_if_eq VAR_0x8006, SHADOW_S10, PW_Shadow_EventScript_CollectS10
+	call_if_eq VAR_0x8006, SHADOW_U10, PW_Shadow_EventScript_CollectU10
 	special PW_ShadowRewardInfo
 	giveitem VAR_0x8006, VAR_0x8007
 	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_Board
@@ -189,6 +251,9 @@ PW_Shadow_EventScript_CollectExtraDone:
 	call_if_eq VAR_0x8008, SHADOW_K10, PW_Shadow_EventScript_MableAfterK10
 	goto PW_Shadow_EventScript_Board
 
+PW_Shadow_EventScript_CollectU10:
+	msgbox PW_Text_ShadowUM_05, MSGBOX_DEFAULT
+	return
 PW_Shadow_EventScript_CollectS10:
 	msgbox PW_Text_ShadowSM_05, MSGBOX_DEFAULT
 	return

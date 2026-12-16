@@ -69,6 +69,33 @@ extern const u8 PW_ShadowGen_S7_newmoon[];
 extern const u8 PW_ShadowGen_S8_after[];
 extern const u8 PW_ShadowGen_S8_lab[];
 extern const u8 PW_ShadowGen_S9_after[];
+extern const u8 PW_ShadowGen_U10_after[];
+extern const u8 PW_ShadowGen_U10_battles[];
+extern const u8 PW_ShadowGen_U10_cave[];
+extern const u8 PW_ShadowGen_U10_cleared[];
+extern const u8 PW_ShadowGen_U10_giovanni[];
+extern const u8 PW_ShadowGen_U10_triad2[];
+extern const u8 PW_ShadowGen_U10_triad3[];
+extern const u8 PW_ShadowGen_U1_after[];
+extern const u8 PW_ShadowGen_U1_crates[];
+extern const u8 PW_ShadowGen_U2_after[];
+extern const u8 PW_ShadowGen_U2_sewer[];
+extern const u8 PW_ShadowGen_U3_after[];
+extern const u8 PW_ShadowGen_U3_castle[];
+extern const u8 PW_ShadowGen_U4_after[];
+extern const u8 PW_ShadowGen_U4_chamber[];
+extern const u8 PW_ShadowGen_U5_after[];
+extern const u8 PW_ShadowGen_U5_cold[];
+extern const u8 PW_ShadowGen_U5_go[];
+extern const u8 PW_ShadowGen_U6_after[];
+extern const u8 PW_ShadowGen_U6_scientist[];
+extern const u8 PW_ShadowGen_U7_after[];
+extern const u8 PW_ShadowGen_U7_cleared[];
+extern const u8 PW_ShadowGen_U7_climb[];
+extern const u8 PW_ShadowGen_U7_top[];
+extern const u8 PW_ShadowGen_U8_after[];
+extern const u8 PW_ShadowGen_U8_lab[];
+extern const u8 PW_ShadowGen_U9_after[];
 
 #define PW_SHADOW_GEN_MISSIONS \
     [SHADOW_REGION_JOHTO] = \
@@ -110,6 +137,19 @@ extern const u8 PW_ShadowGen_S9_after[];
         {COMPOUND_STRING("Sendoff Spring"), COMPOUND_STRING("Cipher Galactic is\nat Sendoff Spring,\nby Turnback Cave."), COMPOUND_STRING("Sendoff Spring"), 34, ITEM_GRISEOUS_CORE, 1, TRUE}, \
         {COMPOUND_STRING("Mt. Coronet"), COMPOUND_STRING("Vesper is at Spear\nPillar with every\ntank Cipher filled."), COMPOUND_STRING("Mt. Coronet"), 70, ITEM_MASTER_BALL, 1, TRUE}, \
     }, \
+    [SHADOW_REGION_UNOVA] = \
+    { \
+        {COMPOUND_STRING("Virbank Complex"), COMPOUND_STRING("Shadow Pokémon\namong the crates on\nVirbank's docks."), COMPOUND_STRING("Virbank Complex"), 14, ITEM_DUSK_BALL, 5, TRUE}, \
+        {COMPOUND_STRING("Castelia City"), COMPOUND_STRING("A machine hums in\nthe sewers. A Shadow\nPokémon by the drains."), COMPOUND_STRING("Castelia City"), 16, ITEM_ROCKY_HELMET, 1, TRUE}, \
+        {COMPOUND_STRING("Desert Resort"), COMPOUND_STRING("Hooded figures with\nShadow Pokémon in\nthe Desert Resort."), COMPOUND_STRING("Desert Resort"), 18, ITEM_SUN_STONE, 1, TRUE}, \
+        {COMPOUND_STRING("Chargestone Cave"), COMPOUND_STRING("The floating stones\nin one chamber have\nstopped glowing."), COMPOUND_STRING("Chargestone Cave"), 20, ITEM_PP_UP, 3, TRUE}, \
+        {COMPOUND_STRING("Driftveil City"), COMPOUND_STRING("A Plasma relay in\nthe old Cold Storage.\nPenny found it."), COMPOUND_STRING("Driftveil City"), 22, ITEM_EXPERT_BELT, 1, TRUE}, \
+        {COMPOUND_STRING("Opelucid City"), COMPOUND_STRING("Hooded people take\nreadings where the\nice was thickest."), COMPOUND_STRING("Opelucid City"), 24, ITEM_DRAGON_FANG, 1, TRUE}, \
+        {COMPOUND_STRING("Dragonspiral Tower"), COMPOUND_STRING("Lights at the top\nof Dragonspiral\nTower every night."), COMPOUND_STRING("Dragonspiral Tower"), 28, ITEM_PRISM_SCALE, 1, TRUE}, \
+        {COMPOUND_STRING("P2 Laboratory"), COMPOUND_STRING("A Rocket signal from\nthe old P2 Laboratory\non Route 17."), COMPOUND_STRING("P2 Laboratory"), 32, ITEM_DOUSE_DRIVE, 1, TRUE}, \
+        {COMPOUND_STRING("Lacunosa Town"), COMPOUND_STRING("Plasma grunts gather\nin Lacunosa after\ndark."), COMPOUND_STRING("Lacunosa Town"), 36, ITEM_ABILITY_PATCH, 1, TRUE}, \
+        {COMPOUND_STRING("Giant Chasm"), COMPOUND_STRING("Ghetsis waits at the\nbottom of the Chasm\nwith Sada's machine."), COMPOUND_STRING("Giant Chasm"), 80, ITEM_MASTER_BALL, 1, TRUE}, \
+    }, \
 
 // a mission's own prerequisites (the region being open aside; Mission 10 waits for the other nine)
 static bool32 GenPrerequisites(u32 mission)
@@ -140,6 +180,14 @@ static bool32 GenPrerequisites(u32 mission)
     case SHADOW_S7: return IsClosed(SHADOW_S5) && IsClosed(SHADOW_S6);
     case SHADOW_S8: return IsClosed(SHADOW_S7);
     case SHADOW_S9: return IsClosed(SHADOW_S8);
+    case SHADOW_U2: return IsClosed(SHADOW_U1);
+    case SHADOW_U3: return IsClosed(SHADOW_U1);
+    case SHADOW_U4: return IsClosed(SHADOW_U2) && IsClosed(SHADOW_U3);
+    case SHADOW_U5: return IsClosed(SHADOW_U4);
+    case SHADOW_U6: return IsClosed(SHADOW_U4);
+    case SHADOW_U7: return IsClosed(SHADOW_U5) && IsClosed(SHADOW_U6);
+    case SHADOW_U8: return IsClosed(SHADOW_U7);
+    case SHADOW_U9: return IsClosed(SHADOW_U8);
     }
     return TRUE;
 }
@@ -295,6 +343,52 @@ static const struct ShadowGenVis sGenVis[] =
     {GEN_VIS_RANGE, SHADOW_S10, 0x13, 0x14},
     {GEN_VIS_RANGE, SHADOW_S10, 0x13, 0x15},
     {GEN_VIS_RANGE, SHADOW_S10, 0x15, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U1, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U1, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U1, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_U1, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U2, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U2, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U2, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_U2, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U3, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U3, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U3, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_U3, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U4, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U4, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U4, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_U4, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U5, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U5, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U5, 0x12, 0x13},
+    {GEN_VIS_RANGE, SHADOW_U5, 0x12, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U6, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U6, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U6, 0x11, 0x13},
+    {GEN_VIS_RANGE, SHADOW_U6, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U7, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U7, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U7, 0x11, 0x13},
+    {GEN_VIS_RANGE, SHADOW_U7, 0x13, 0x14},
+    {GEN_VIS_RANGE, SHADOW_U7, 0x13, 0xFFFF},
+    {GEN_VIS_RANGE, SHADOW_U7, 0x14, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U8, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U8, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U8, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_U8, 0x11, 0xFFFF},
+    {GEN_VIS_MEET, SHADOW_U9, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U9, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U9, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_U9, 0x11, 0xFFFF},
+    {GEN_TRIG, SHADOW_U9, 0x11, 0x11},
+    {GEN_VIS_MEET, SHADOW_U10, 0x0, 0x0},
+    {GEN_VIS_WAITING, SHADOW_U10, 0x0, 0x0},
+    {GEN_VIS_RANGE, SHADOW_U10, 0x11, 0x12},
+    {GEN_VIS_RANGE, SHADOW_U10, 0x13, 0x18},
+    {GEN_VIS_RANGE, SHADOW_U10, 0x13, 0x16},
+    {GEN_VIS_RANGE, SHADOW_U10, 0x13, 0xFFFF},
+    {GEN_TRIG, SHADOW_U10, 0x13, 0x13},
 };
 
 static const struct ShadowGenFrame sGenFrames[] =
@@ -368,5 +462,32 @@ static const struct ShadowGenFrame sGenFrames[] =
     {SHADOW_S10, 0x13, MAP_GROUP(MAP_SPEAR_PILLAR), MAP_NUM(MAP_SPEAR_PILLAR), PW_ShadowGen_S10_pillar},
     {SHADOW_S10, 0x14, MAP_GROUP(MAP_SPEAR_PILLAR), MAP_NUM(MAP_SPEAR_PILLAR), PW_ShadowGen_S10_after},
     {SHADOW_S10, 0x15, MAP_GROUP(MAP_MT_CORONET_5F), MAP_NUM(MAP_MT_CORONET_5F), PW_ShadowGen_S10_dawn},
+    {SHADOW_U1, 0x11, MAP_GROUP(MAP_UNOVA2_VIRBANK_COMPLEX_Z457), MAP_NUM(MAP_UNOVA2_VIRBANK_COMPLEX_Z457), PW_ShadowGen_U1_crates},
+    {SHADOW_U1, 0x12, MAP_GROUP(MAP_UNOVA2_VIRBANK_COMPLEX_Z457), MAP_NUM(MAP_UNOVA2_VIRBANK_COMPLEX_Z457), PW_ShadowGen_U1_after},
+    {SHADOW_U2, 0x11, MAP_GROUP(MAP_UNOVA2_CASTELIA_SEWERS_Z496), MAP_NUM(MAP_UNOVA2_CASTELIA_SEWERS_Z496), PW_ShadowGen_U2_sewer},
+    {SHADOW_U2, 0x12, MAP_GROUP(MAP_UNOVA2_CASTELIA_SEWERS_Z496), MAP_NUM(MAP_UNOVA2_CASTELIA_SEWERS_Z496), PW_ShadowGen_U2_after},
+    {SHADOW_U3, 0x11, MAP_GROUP(MAP_UNOVA2_RELIC_CASTLE_Z182), MAP_NUM(MAP_UNOVA2_RELIC_CASTLE_Z182), PW_ShadowGen_U3_castle},
+    {SHADOW_U3, 0x12, MAP_GROUP(MAP_UNOVA2_RELIC_CASTLE_Z182), MAP_NUM(MAP_UNOVA2_RELIC_CASTLE_Z182), PW_ShadowGen_U3_after},
+    {SHADOW_U4, 0x11, MAP_GROUP(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), MAP_NUM(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), PW_ShadowGen_U4_chamber},
+    {SHADOW_U4, 0x12, MAP_GROUP(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), MAP_NUM(MAP_UNOVA2_CHARGESTONE_CAVE_Z197), PW_ShadowGen_U4_after},
+    {SHADOW_U5, 0x11, MAP_GROUP(MAP_UNOVA2_DRIFTVEIL_CITY_1), MAP_NUM(MAP_UNOVA2_DRIFTVEIL_CITY_1), PW_ShadowGen_U5_go},
+    {SHADOW_U5, 0x12, MAP_GROUP(MAP_UNOVA2_COLD_STORAGE_Z296), MAP_NUM(MAP_UNOVA2_COLD_STORAGE_Z296), PW_ShadowGen_U5_cold},
+    {SHADOW_U5, 0x13, MAP_GROUP(MAP_UNOVA2_COLD_STORAGE_Z296), MAP_NUM(MAP_UNOVA2_COLD_STORAGE_Z296), PW_ShadowGen_U5_after},
+    {SHADOW_U6, 0x12, MAP_GROUP(MAP_UNOVA2_OPELUCID_CITY), MAP_NUM(MAP_UNOVA2_OPELUCID_CITY), PW_ShadowGen_U6_scientist},
+    {SHADOW_U6, 0x13, MAP_GROUP(MAP_UNOVA2_OPELUCID_CITY), MAP_NUM(MAP_UNOVA2_OPELUCID_CITY), PW_ShadowGen_U6_after},
+    {SHADOW_U7, 0x11, MAP_GROUP(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z209), MAP_NUM(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z209), PW_ShadowGen_U7_climb},
+    {SHADOW_U7, 0x12, MAP_GROUP(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z209), MAP_NUM(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z209), PW_ShadowGen_U7_cleared},
+    {SHADOW_U7, 0x13, MAP_GROUP(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z213), MAP_NUM(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z213), PW_ShadowGen_U7_top},
+    {SHADOW_U7, 0x14, MAP_GROUP(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z213), MAP_NUM(MAP_UNOVA2_DRAGONSPIRAL_TOWER_Z213), PW_ShadowGen_U7_after},
+    {SHADOW_U8, 0x11, MAP_GROUP(MAP_UNOVA2_P2LABORATORY_Z239), MAP_NUM(MAP_UNOVA2_P2LABORATORY_Z239), PW_ShadowGen_U8_lab},
+    {SHADOW_U8, 0x12, MAP_GROUP(MAP_UNOVA2_P2LABORATORY_Z239), MAP_NUM(MAP_UNOVA2_P2LABORATORY_Z239), PW_ShadowGen_U8_after},
+    {SHADOW_U9, 0x12, MAP_GROUP(MAP_UNOVA2_LACUNOSA_TOWN), MAP_NUM(MAP_UNOVA2_LACUNOSA_TOWN), PW_ShadowGen_U9_after},
+    {SHADOW_U10, 0x11, MAP_GROUP(MAP_UNOVA2_GIANT_CHASM_Z231), MAP_NUM(MAP_UNOVA2_GIANT_CHASM_Z231), PW_ShadowGen_U10_cave},
+    {SHADOW_U10, 0x12, MAP_GROUP(MAP_UNOVA2_GIANT_CHASM_Z231), MAP_NUM(MAP_UNOVA2_GIANT_CHASM_Z231), PW_ShadowGen_U10_cleared},
+    {SHADOW_U10, 0x14, MAP_GROUP(MAP_UNOVA2_GIANT_CHASM_Z232), MAP_NUM(MAP_UNOVA2_GIANT_CHASM_Z232), PW_ShadowGen_U10_triad2},
+    {SHADOW_U10, 0x15, MAP_GROUP(MAP_UNOVA2_GIANT_CHASM_Z232), MAP_NUM(MAP_UNOVA2_GIANT_CHASM_Z232), PW_ShadowGen_U10_triad3},
+    {SHADOW_U10, 0x16, MAP_GROUP(MAP_UNOVA2_GIANT_CHASM_Z232), MAP_NUM(MAP_UNOVA2_GIANT_CHASM_Z232), PW_ShadowGen_U10_battles},
+    {SHADOW_U10, 0x17, MAP_GROUP(MAP_UNOVA2_GIANT_CHASM_Z232), MAP_NUM(MAP_UNOVA2_GIANT_CHASM_Z232), PW_ShadowGen_U10_giovanni},
+    {SHADOW_U10, 0x18, MAP_GROUP(MAP_UNOVA2_GIANT_CHASM_Z232), MAP_NUM(MAP_UNOVA2_GIANT_CHASM_Z232), PW_ShadowGen_U10_after},
 };
 

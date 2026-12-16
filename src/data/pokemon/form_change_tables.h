@@ -1218,6 +1218,12 @@ static const struct Fusion sKyuremFusionTable[] = {
     {0, ITEM_DNA_SPLICERS,   SPECIES_KYUREM,   SPECIES_ZEKROM,    SPECIES_KYUREM_BLACK, MOVE_NONE, SWAP_EXTRA_MOVES_KYUREM_BLACK},
     {FUSION_TERMINATOR},
 };
+// Pokémon World: Kyuzeram (Kyurem with Zekrom in slot 0 and Reshiram in the extra save's slot 4): listed so it counts
+// as fused; the DNA Splicers' fusing and splitting are party_menu.c's (ItemUseCB_Fusion)
+static const struct Fusion sKyuzeramFusionTable[] = {
+    {0, ITEM_DNA_SPLICERS,   SPECIES_KYUREM, SPECIES_ZEKROM, SPECIES_KYUZERAM, MOVE_GENESIS_FLARE, FORGET_EXTRA_MOVES},
+    {FUSION_TERMINATOR},
+};
 #endif //P_FAMILY_KYUREM
 
 #if P_FAMILY_KELDEO

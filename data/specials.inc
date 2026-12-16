@@ -870,3 +870,8 @@ gSpecials::
 	def_special PW_MegaStarterStones
 	def_special PW_CheckBadge
 	def_special PW_PartyHasSpecies
+	def_special PW_ShadowUnovaHome
+	def_special PW_ShadowNoFaint
+	def_special PW_ShadowMetGiovanni
+	def_special PW_ShadowMetVesper
+	def_special PW_ShadowHasUnityTrio

@@ -4160,6 +4160,1329 @@ PW_ShadowGen_S10_dawn::
 	releaseall
 	end
 
+@ ---------------------------------------------------------------- Unova Mission 1: Virbank Complex
+PW_ShadowGen_U1_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U1
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U1_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U1_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU1_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U1_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U1
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU1_02, MSGBOX_DEFAULT
+	closemessage
+	specialvar VAR_RESULT, PW_ShadowUnovaHome
+	goto_if_ne VAR_RESULT, TRUE, PW_ShadowGen_U1_If1_Else
+	msgbox PW_Text_ShadowU1_03, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U1_If1_End
+PW_ShadowGen_U1_If1_Else:
+	goto_if_unset FLAG_PW_UNOVA_CLEAR, PW_ShadowGen_U1_If2_Else
+	msgbox PW_Text_ShadowU1_04, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U1_If2_End
+PW_ShadowGen_U1_If2_Else:
+	msgbox PW_Text_ShadowU1_05, MSGBOX_DEFAULT
+PW_ShadowGen_U1_If2_End:
+PW_ShadowGen_U1_If1_End:
+	closemessage
+	msgbox PW_Text_ShadowU1_06, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U1_CHEREN_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U1_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U1_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U1_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U1_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U1_RejoinOn:
+	release
+	end
+PW_ShadowGen_U1_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U1_crates::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU1_07, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_SHADOW_U1_G1, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	applymovement LOCALID_PW_SHADOW_U1_G2, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	msgbox PW_Text_ShadowU1_08, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU1_Grunt1_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U1_Half4:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U1_Half4_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U1_Half4
+PW_ShadowGen_U1_Half4_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U1_GRUNT1, PW_Text_ShadowU1_Grunt1_Defeat, TRAINER_PW_SHADOW_U1_GRUNT2, PW_Text_ShadowU1_Grunt1_Defeat, PARTNER_PW_SHADOW_CHEREN
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U1_after
+
+PW_ShadowGen_U1_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U1_G1
+	removeobject LOCALID_PW_SHADOW_U1_G2
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU1_09, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U1_CHEREN
+	setvar VAR_0x8004, SHADOW_U1
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 2: Castelia City
+PW_ShadowGen_U2_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U2
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U2_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U2_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU2_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U2_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U2
+	special PW_ShadowStartMission
+	specialvar VAR_RESULT, PW_ShadowUnovaHome
+	goto_if_ne VAR_RESULT, TRUE, PW_ShadowGen_U2_If1_Else
+	msgbox PW_Text_ShadowU2_02, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U2_If1_End
+PW_ShadowGen_U2_If1_Else:
+	goto_if_unset FLAG_PW_UNOVA_CLEAR, PW_ShadowGen_U2_If2_Else
+	msgbox PW_Text_ShadowU2_03, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U2_If2_End
+PW_ShadowGen_U2_If2_Else:
+	msgbox PW_Text_ShadowU2_04, MSGBOX_DEFAULT
+PW_ShadowGen_U2_If2_End:
+PW_ShadowGen_U2_If1_End:
+	closemessage
+	msgbox PW_Text_ShadowU2_05, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U2_BIANCA_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U2_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U2_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U2_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U2_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U2_RejoinOn:
+	release
+	end
+PW_ShadowGen_U2_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U2_sewer::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU2_06, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_SHADOW_U2_G3, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	applymovement LOCALID_PW_SHADOW_U2_G4, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	msgbox PW_Text_ShadowU2_Grunt3_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U2_Half4:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U2_Half4_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U2_Half4
+PW_ShadowGen_U2_Half4_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U2_GRUNT3, PW_Text_ShadowU2_Grunt3_Defeat, TRAINER_PW_SHADOW_U2_GRUNT4, PW_Text_ShadowU2_Grunt3_Defeat, PARTNER_PW_SHADOW_BIANCA
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U2_after
+
+PW_ShadowGen_U2_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U2_G3
+	removeobject LOCALID_PW_SHADOW_U2_G4
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU2_07, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U2_BIANCA
+	setvar VAR_0x8004, SHADOW_U2
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 3: Desert Resort
+PW_ShadowGen_U3_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U3
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U3_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U3_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU3_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U3_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U3
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU3_02, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U3_HUGH_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U3_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U3_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U3_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U3_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U3_RejoinOn:
+	release
+	end
+PW_ShadowGen_U3_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U3_castle::
+	lockall
+	special PW_ShadowBufferStrings
+	playmoncry SPECIES_SIGILYPH, CRY_MODE_ENCOUNTER
+	waitmoncry
+	msgbox PW_Text_ShadowU3_03, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_SHADOW_U3_G5, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	applymovement LOCALID_PW_SHADOW_U3_G6, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	msgbox PW_Text_ShadowU3_Grunt5_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U3_Half2:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U3_Half2_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U3_Half2
+PW_ShadowGen_U3_Half2_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U3_GRUNT5, PW_Text_ShadowU3_Grunt5_Defeat, TRAINER_PW_SHADOW_U3_GRUNT6, PW_Text_ShadowU3_Grunt5_Defeat, PARTNER_PW_SHADOW_HUGH
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U3_after
+
+PW_ShadowGen_U3_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U3_G5
+	removeobject LOCALID_PW_SHADOW_U3_G6
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU3_04, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U3_HUGH
+	setvar VAR_0x8004, SHADOW_U3
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 4: Chargestone Cave
+PW_ShadowGen_U4_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U4
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U4_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U4_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU4_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U4_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U4
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU4_02, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U4_NEMONA_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U4_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U4_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U4_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U4_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U4_RejoinOn:
+	release
+	end
+PW_ShadowGen_U4_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U4_chamber::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU4_03, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_SHADOW_U4_G7, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	pw_shadow_battle TRAINER_PW_SHADOW_U4_GRUNT7, PW_Text_ShadowU4_Grunt7_Intro, PW_Text_ShadowU4_Grunt7_Defeat, PW_ShadowGen_U4_Won1
+PW_ShadowGen_U4_Won1:
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U4_after
+
+PW_ShadowGen_U4_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U4_G7
+	fadescreen FADE_FROM_BLACK
+	call PW_Shadow_EventScript_Flash
+	specialvar VAR_RESULT, PW_ShadowNoFaint
+	goto_if_ne VAR_RESULT, TRUE, PW_ShadowGen_U4_If2_Else
+	msgbox PW_Text_ShadowU4_04, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U4_If2_End
+PW_ShadowGen_U4_If2_Else:
+PW_ShadowGen_U4_If2_End:
+	msgbox PW_Text_ShadowU4_05, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U4_NEMONA
+	setvar VAR_0x8004, SHADOW_U4
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 5: Driftveil City
+PW_ShadowGen_U5_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U5
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U5_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U5_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU5_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U5_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U5
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU5_02, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U5_PENNY_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U5_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U5_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U5_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U5_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U5_RejoinOn:
+	release
+	end
+PW_ShadowGen_U5_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U5_go::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_PW_SHADOW_STEP, 18
+	warp MAP_UNOVA2_COLD_STORAGE_Z296, 45, 12
+	waitstate
+	setvar VAR_PW_SHADOW_STEP, 18
+	releaseall
+	end
+
+PW_ShadowGen_U5_cold::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU5_03, MSGBOX_DEFAULT
+	closemessage
+	pw_shadow_battle TRAINER_PW_SHADOW_U5_ZINZOLIN, PW_Text_ShadowU5_Zinzolin_Intro, PW_Text_ShadowU5_Zinzolin_Defeat, PW_ShadowGen_U5_Won1
+PW_ShadowGen_U5_Won1:
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 19
+	goto PW_ShadowGen_U5_after
+
+PW_ShadowGen_U5_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U5_ZINZOLIN
+	removeobject LOCALID_PW_SHADOW_U5_G8A
+	removeobject LOCALID_PW_SHADOW_U5_G8B
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU5_04, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU5_05, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U5_PENNY
+	setvar VAR_0x8004, SHADOW_U5
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	fadescreen FADE_TO_BLACK
+	fadescreen FADE_FROM_BLACK
+	warp MAP_UNOVA2_DRIFTVEIL_CITY_1, 30, 50
+	waitstate
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 6: Opelucid City
+PW_ShadowGen_U6_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U6
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U6_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U6_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU6_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U6_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U6
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU6_02, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U6_CHEREN_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U6_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U6_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U6_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U6_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U6_RejoinOn:
+	release
+	end
+PW_ShadowGen_U6_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U6_Talk_sci::
+	goto_if_eq VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U6_square
+	end
+
+PW_ShadowGen_U6_square::
+	lockall
+	special PW_ShadowBufferStrings
+	applymovement LOCALID_PW_SHADOW_U6_SCI, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox PW_Text_ShadowU6_03, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU6_Grunt8_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U6_Half2:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U6_Half2_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U6_Half2
+PW_ShadowGen_U6_Half2_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U6_GRUNT8, PW_Text_ShadowU6_Grunt8_Defeat, TRAINER_PW_SHADOW_U6_GRUNT9, PW_Text_ShadowU6_Grunt8_Defeat, PARTNER_PW_SHADOW_CHEREN6
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U6_scientist
+
+PW_ShadowGen_U6_scientist::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U6_G9A
+	removeobject LOCALID_PW_SHADOW_U6_G9B
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_PW_SHADOW_U6_SCI, Common_Movement_FacePlayer
+	waitmovement 0
+	pw_shadow_battle TRAINER_PW_SHADOW_U6_SCIENTIST, PW_Text_ShadowU6_Scientist_Intro, PW_Text_ShadowU6_Scientist_Defeat, PW_ShadowGen_U6_Won3
+PW_ShadowGen_U6_Won3:
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 19
+	goto PW_ShadowGen_U6_after
+
+PW_ShadowGen_U6_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U6_SCI
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU6_04, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U6_DRAYDEN
+	removeobject LOCALID_PW_SHADOW_U6_CHEREN
+	setvar VAR_0x8004, SHADOW_U6
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 7: Dragonspiral Tower
+PW_ShadowGen_U7_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U7
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U7_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U7_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU7_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U7_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U7
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU7_02, MSGBOX_DEFAULT
+	closemessage
+	goto_if_unset FLAG_PW_UNOVA_CLEAR, PW_ShadowGen_U7_If1_Else
+	msgbox PW_Text_ShadowU7_03, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U7_If1_End
+PW_ShadowGen_U7_If1_Else:
+PW_ShadowGen_U7_If1_End:
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U7_HUGH_MEET
+	removeobject LOCALID_PW_SHADOW_U7_BIANCA_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U7_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U7_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U7_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U7_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U7_RejoinOn:
+	release
+	end
+PW_ShadowGen_U7_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U7_climb::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU7_04, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_SHADOW_U7_G10, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	msgbox PW_Text_ShadowU7_Grunt10_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U7_Half3:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U7_Half3_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U7_Half3
+PW_ShadowGen_U7_Half3_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U7_GRUNT10, PW_Text_ShadowU7_Grunt10_Defeat, PARTNER_PW_SHADOW_BIANCA7
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U7_cleared
+
+PW_ShadowGen_U7_cleared::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U7_G10
+	removeobject LOCALID_PW_SHADOW_U7_G11
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_PW_SHADOW_STEP, 19
+	releaseall
+	end
+
+PW_ShadowGen_U7_top::
+	lockall
+	special PW_ShadowBufferStrings
+	goto_if_unset FLAG_PW_N_KEPT_DRAGON, PW_ShadowGen_U7_If4_Else
+	msgbox PW_Text_ShadowU7_05, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U7_If4_End
+PW_ShadowGen_U7_If4_Else:
+	msgbox PW_Text_ShadowU7_06, MSGBOX_DEFAULT
+PW_ShadowGen_U7_If4_End:
+	closemessage
+	msgbox PW_Text_ShadowU7_07, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU7_ScientistA_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U7_Half6:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U7_Half6_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U7_Half6
+PW_ShadowGen_U7_Half6_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U7_SCIENTIST_A, PW_Text_ShadowU7_ScientistA_Defeat, TRAINER_PW_SHADOW_U7_SCIENTIST_B, PW_Text_ShadowU7_ScientistA_Defeat, PARTNER_PW_SHADOW_HUGH7
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 20
+	goto PW_ShadowGen_U7_after
+
+PW_ShadowGen_U7_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U7_SCIA
+	removeobject LOCALID_PW_SHADOW_U7_SCIB
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU7_08, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U7_HUGH
+	removeobject LOCALID_PW_SHADOW_U7_BIANCA2
+	setvar VAR_0x8004, SHADOW_U7
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 8: P2 Laboratory
+PW_ShadowGen_U8_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U8
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U8_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U8_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU8_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U8_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U8
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU8_02, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U8_NEMONA_MEET
+	removeobject LOCALID_PW_SHADOW_U8_PENNY_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U8_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U8_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U8_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U8_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U8_RejoinOn:
+	release
+	end
+PW_ShadowGen_U8_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U8_lab::
+	lockall
+	special PW_ShadowBufferStrings
+	playmoncry SPECIES_GENESECT, CRY_MODE_ENCOUNTER
+	waitmoncry
+	msgbox PW_Text_ShadowU8_03, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU8_ScientistC_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U8_Half2:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U8_Half2_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U8_Half2
+PW_ShadowGen_U8_Half2_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U8_SCIENTIST_C, PW_Text_ShadowU8_ScientistC_Defeat, TRAINER_PW_SHADOW_U8_GRUNT_L, PW_Text_ShadowU8_ScientistC_Defeat, PARTNER_PW_SHADOW_NEMONA8
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U8_after
+
+PW_ShadowGen_U8_after::
+	lockall
+	special PW_ShadowBufferStrings
+	playmoncry SPECIES_GENESECT, CRY_MODE_ENCOUNTER
+	waitmoncry
+	call PW_Shadow_EventScript_Flash
+	removeobject LOCALID_PW_SHADOW_U8_GENESECT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U8_SCI
+	removeobject LOCALID_PW_SHADOW_U8_G12
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU8_04, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU8_05, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U8_NEMONA
+	removeobject LOCALID_PW_SHADOW_U8_PENNY
+	setvar VAR_0x8004, SHADOW_U8
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 9: Lacunosa Town
+PW_ShadowGen_U9_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U9
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U9_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U9_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU9_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U9_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U9
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU9_02, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U9_ARVEN_MEET
+	removeobject LOCALID_PW_SHADOW_U9_CHEREN_MEET
+	removeobject LOCALID_PW_SHADOW_U9_BIANCA_MEET
+	removeobject LOCALID_PW_SHADOW_U9_HUGH_MEET
+	removeobject LOCALID_PW_SHADOW_U9_NEMONA_MEET
+	removeobject LOCALID_PW_SHADOW_U9_PENNY_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U9_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U9_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U9_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U9_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U9_RejoinOn:
+	release
+	end
+PW_ShadowGen_U9_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U9_wall::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU9_03, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_SHADOW_U9_G13, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	applymovement LOCALID_PW_SHADOW_U9_G14, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	msgbox PW_Text_ShadowU9_Grunt12_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U9_Half2:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U9_Half2_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U9_Half2
+PW_ShadowGen_U9_Half2_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U9_GRUNT12, PW_Text_ShadowU9_Grunt12_Defeat, TRAINER_PW_SHADOW_U9_GRUNT13, PW_Text_ShadowU9_Grunt12_Defeat, PARTNER_PW_SHADOW_ARVEN9
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U9_after
+
+PW_ShadowGen_U9_after::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U9_G13
+	removeobject LOCALID_PW_SHADOW_U9_G14
+	fadescreen FADE_FROM_BLACK
+	addobject LOCALID_PW_SHADOW_U9_TRIAD1
+	addobject LOCALID_PW_SHADOW_U9_TRIAD2
+	addobject LOCALID_PW_SHADOW_U9_TRIAD3
+	msgbox PW_Text_ShadowU9_04, MSGBOX_DEFAULT
+	closemessage
+	call PW_Shadow_EventScript_Flash
+	removeobject LOCALID_PW_SHADOW_U9_TRIAD1
+	removeobject LOCALID_PW_SHADOW_U9_TRIAD2
+	removeobject LOCALID_PW_SHADOW_U9_TRIAD3
+	msgbox PW_Text_ShadowU9_05, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U9_ARVEN
+	setvar VAR_0x8004, SHADOW_U9
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- Unova Mission 10: Giant Chasm
+PW_ShadowGen_U10_Emma::
+	lock
+	faceplayer
+	special PW_ShadowBufferStrings
+	setvar VAR_0x8004, SHADOW_U10
+	specialvar VAR_RESULT, PW_ShadowMissionState
+	goto_if_eq VAR_RESULT, SHADOW_STATE_ACTIVE, PW_ShadowGen_U10_Rejoin
+	goto_if_eq VAR_RESULT, SHADOW_STATE_BUSY, PW_Shadow_EventScript_EmmaBusy
+	applymovement LOCALID_PW_SHADOW_U10_EMMA, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PW_Text_ShadowU10_01, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_ShadowGen_U10_No
+	lockall
+	setvar VAR_0x8004, SHADOW_U10
+	special PW_ShadowStartMission
+	msgbox PW_Text_ShadowU10_02, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U10_CHEREN_MEET
+	removeobject LOCALID_PW_SHADOW_U10_HUGH_MEET
+	removeobject LOCALID_PW_SHADOW_U10_NEMONA_MEET
+	removeobject LOCALID_PW_SHADOW_U10_ARVEN_MEET
+	removeobject LOCALID_PW_SHADOW_U10_PENNY_MEET
+	fadescreen FADE_FROM_BLACK
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U10_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	setvar VAR_PW_SHADOW_STEP, 17
+	releaseall
+	end
+PW_ShadowGen_U10_Rejoin:
+	msgbox PW_Text_ShadowEmma_Follow, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U10_EMMA
+	call PW_Shadow_EventScript_EmmaJoins
+	goto_if_ge VAR_PW_SHADOW_STEP, 17, PW_ShadowGen_U10_RejoinOn
+	setvar VAR_PW_SHADOW_STEP, 17
+PW_ShadowGen_U10_RejoinOn:
+	release
+	end
+PW_ShadowGen_U10_No:
+	msgbox PW_Text_ShadowGen_No, MSGBOX_DEFAULT
+	release
+	end
+
+PW_ShadowGen_U10_cave::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU10_03, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_SHADOW_U10_G15, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	applymovement LOCALID_PW_SHADOW_U10_G16, PW_ShadowGen_Mv_c541caa2
+	waitmovement 0
+	msgbox PW_Text_ShadowU10_GruntO_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half2:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half2_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half2
+PW_ShadowGen_U10_Half2_Go:
+	multi_2_vs_2 TRAINER_PW_SHADOW_U10_GRUNT_O, PW_Text_ShadowU10_GruntO_Defeat, TRAINER_PW_SHADOW_U10_GRUNT_P, PW_Text_ShadowU10_GruntO_Defeat, PARTNER_PW_SHADOW_NEMONA10
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 18
+	goto PW_ShadowGen_U10_cleared
+
+PW_ShadowGen_U10_cleared::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U10_G15
+	removeobject LOCALID_PW_SHADOW_U10_G16
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_PW_SHADOW_STEP, 19
+	releaseall
+	end
+
+PW_ShadowGen_U10_forest::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU10_04, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_05, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_ENCORE2
+	goto_if_unset FLAG_PW_UNOVA_CLEAR, PW_ShadowGen_U10_If3_Else
+	msgbox PW_Text_ShadowU10_06, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U10_If3_End
+PW_ShadowGen_U10_If3_Else:
+	msgbox PW_Text_ShadowU10_07, MSGBOX_DEFAULT
+PW_ShadowGen_U10_If3_End:
+	closemessage
+	msgbox PW_Text_ShadowU10_08, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_09, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_10, MSGBOX_DEFAULT
+	closemessage
+	call PW_Shadow_EventScript_Flash
+	playse SE_THUNDER
+	waitse
+	call PW_Shadow_EventScript_Flash
+	addobject LOCALID_PW_SHADOW_U10_KYUZERAM
+	playmoncry SPECIES_KYUZERAM, CRY_MODE_ENCOUNTER
+	waitmoncry
+	msgbox PW_Text_ShadowU10_11, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_12, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_ICY_WIND
+	waitse
+	call PW_Shadow_EventScript_Flash
+	goto_if_unset FLAG_PW_N_KEPT_DRAGON, PW_ShadowGen_U10_If4_Else
+	playmoncry SPECIES_ZEKROM, CRY_MODE_ENCOUNTER
+	waitmoncry
+	call PW_Shadow_EventScript_Flash
+	addobject LOCALID_PW_SHADOW_U10_ZEKROM
+	addobject LOCALID_PW_SHADOW_U10_N
+	msgbox PW_Text_ShadowU10_13, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_If4_End
+PW_ShadowGen_U10_If4_Else:
+	playmoncry SPECIES_ZOROARK, CRY_MODE_ENCOUNTER
+	waitmoncry
+	call PW_Shadow_EventScript_Flash
+	addobject LOCALID_PW_SHADOW_U10_ZOROARK
+	addobject LOCALID_PW_SHADOW_U10_N
+	msgbox PW_Text_ShadowU10_14, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_If4_End:
+	goto_if_unset FLAG_PW_UNOVA_CLEAR, PW_ShadowGen_U10_If5_Else
+	msgbox PW_Text_ShadowU10_15, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U10_If5_End
+PW_ShadowGen_U10_If5_Else:
+	msgbox PW_Text_ShadowU10_16, MSGBOX_DEFAULT
+PW_ShadowGen_U10_If5_End:
+	closemessage
+	msgbox PW_Text_ShadowU10_17, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_18, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_Triad1_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half7:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half7_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half7
+PW_ShadowGen_U10_Half7_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U10_TRIAD1, PW_Text_ShadowU10_Triad1_Defeat, PARTNER_PW_SHADOW_HUGH10
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 20
+	goto PW_ShadowGen_U10_triad2
+
+PW_ShadowGen_U10_triad2::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U10_T1
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU10_Triad2_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half9:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half9_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half9
+PW_ShadowGen_U10_Half9_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U10_TRIAD2, PW_Text_ShadowU10_Triad2_Defeat, PARTNER_PW_SHADOW_NEMONA10
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 21
+	goto PW_ShadowGen_U10_triad3
+
+PW_ShadowGen_U10_triad3::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U10_T2
+	fadescreen FADE_FROM_BLACK
+	msgbox PW_Text_ShadowU10_Triad3_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half11:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half11_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half11
+PW_ShadowGen_U10_Half11_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U10_TRIAD3, PW_Text_ShadowU10_Triad3_Defeat, PARTNER_PW_SHADOW_CHEREN10
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	setvar VAR_PW_SHADOW_STEP, 22
+	goto PW_ShadowGen_U10_battles
+
+PW_ShadowGen_U10_battles::
+	lockall
+	special PW_ShadowBufferStrings
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PW_SHADOW_U10_T3
+	fadescreen FADE_FROM_BLACK
+	call PW_Shadow_EventScript_Flash
+	msgbox PW_Text_ShadowU10_19, MSGBOX_DEFAULT
+	closemessage
+	goto_if_unset FLAG_PW_UNOVA_CLEAR, PW_ShadowGen_U10_If12_Else
+	msgbox PW_Text_ShadowU10_20, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U10_If12_End
+PW_ShadowGen_U10_If12_Else:
+	msgbox PW_Text_ShadowU10_21, MSGBOX_DEFAULT
+PW_ShadowGen_U10_If12_End:
+	closemessage
+	msgbox PW_Text_ShadowU10_22, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_23, MSGBOX_DEFAULT
+	closemessage
+	goto_if_unset FLAG_PW_N_KEPT_DRAGON, PW_ShadowGen_U10_If13_Else
+	msgbox PW_Text_ShadowU10_BattleGhetsis_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half15:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half15_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half15
+PW_ShadowGen_U10_Half15_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U10_GHETSIS, PW_Text_ShadowU10_BattleGhetsis_Defeat, PARTNER_PW_SHADOW_N_ZEKROM
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	goto PW_ShadowGen_U10_If13_End
+PW_ShadowGen_U10_If13_Else:
+	msgbox PW_Text_ShadowU10_BattleGhetsis_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half17:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half17_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half17
+PW_ShadowGen_U10_Half17_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U10_GHETSIS, PW_Text_ShadowU10_BattleGhetsis_Defeat, PARTNER_PW_SHADOW_N
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+PW_ShadowGen_U10_If13_End:
+	setvar VAR_PW_SHADOW_STEP, 23
+	goto PW_ShadowGen_U10_giovanni
+
+PW_ShadowGen_U10_giovanni::
+	lockall
+	special PW_ShadowBufferStrings
+	removeobject LOCALID_PW_SHADOW_U10_KYUZERAM
+	call PW_Shadow_EventScript_Flash
+	msgbox PW_Text_ShadowU10_25, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	waitse
+	call PW_Shadow_EventScript_Flash
+	addobject LOCALID_PW_SHADOW_U10_GIOVANNI
+	msgbox PW_Text_ShadowU10_26, MSGBOX_DEFAULT
+	closemessage
+	specialvar VAR_RESULT, PW_ShadowMetGiovanni
+	goto_if_ne VAR_RESULT, TRUE, PW_ShadowGen_U10_If18_Else
+	msgbox PW_Text_ShadowU10_30, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U10_If18_End
+PW_ShadowGen_U10_If18_Else:
+	goto_if_unset FLAG_KT_SYS_GAME_CLEAR, PW_ShadowGen_U10_If19_Else
+	msgbox PW_Text_ShadowU10_27, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U10_If19_End
+PW_ShadowGen_U10_If19_Else:
+	goto_if_ne VAR_TOHJO_FALLS_GIOVANNI_STATE, 2, PW_ShadowGen_U10_If20_Else
+	msgbox PW_Text_ShadowU10_28, MSGBOX_DEFAULT
+	goto PW_ShadowGen_U10_If20_End
+PW_ShadowGen_U10_If20_Else:
+	msgbox PW_Text_ShadowU10_29, MSGBOX_DEFAULT
+PW_ShadowGen_U10_If20_End:
+PW_ShadowGen_U10_If19_End:
+PW_ShadowGen_U10_If18_End:
+	closemessage
+	addobject LOCALID_PW_SHADOW_U10_VESPER
+	playmoncry SPECIES_NAGANADEL, CRY_MODE_ENCOUNTER
+	waitmoncry
+	specialvar VAR_RESULT, PW_ShadowMetVesper
+	goto_if_ne VAR_RESULT, TRUE, PW_ShadowGen_U10_If21_Else
+	goto PW_ShadowGen_U10_If21_End
+PW_ShadowGen_U10_If21_Else:
+	msgbox PW_Text_ShadowU10_31, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_If21_End:
+	msgbox PW_Text_ShadowU10_32, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_MEWTWO, CRY_MODE_ENCOUNTER
+	waitmoncry
+	addobject LOCALID_PW_SHADOW_U10_MEWTWO
+	msgbox PW_Text_ShadowU10_33, MSGBOX_DEFAULT
+	closemessage
+	goto_if_unset FLAG_PW_N_KEPT_DRAGON, PW_ShadowGen_U10_If22_Else
+	msgbox PW_Text_ShadowU10_BattleGiovanni_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half24:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half24_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half24
+PW_ShadowGen_U10_Half24_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U10_GIOVANNI, PW_Text_ShadowU10_BattleGiovanni_Defeat, PARTNER_PW_SHADOW_N_ZEKROM
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+	goto PW_ShadowGen_U10_If22_End
+PW_ShadowGen_U10_If22_Else:
+	msgbox PW_Text_ShadowU10_BattleGiovanni_Intro, MSGBOX_DEFAULT
+	closemessage
+PW_ShadowGen_U10_Half26:
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, PW_ShadowGen_U10_Half26_Go
+	special LoadPlayerParty
+	msgbox PW_Text_ShadowK3_Ready, MSGBOX_DEFAULT
+	closemessage
+	goto PW_ShadowGen_U10_Half26
+PW_ShadowGen_U10_Half26_Go:
+	multi_2_vs_1 TRAINER_PW_SHADOW_U10_GIOVANNI, PW_Text_ShadowU10_BattleGiovanni_Defeat, PARTNER_PW_SHADOW_N
+	goto_if_ne VAR_RESULT, 1, PW_Shadow_EventScript_LostMulti
+	lockall
+	special PW_ShadowBufferStrings
+PW_ShadowGen_U10_If22_End:
+	setvar VAR_PW_SHADOW_STEP, 24
+	goto PW_ShadowGen_U10_after
+
+PW_ShadowGen_U10_after::
+	lockall
+	special PW_ShadowBufferStrings
+	msgbox PW_Text_ShadowU10_36, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_NAGANADEL, CRY_MODE_ENCOUNTER
+	waitmoncry
+	call PW_Shadow_EventScript_Flash
+	removeobject LOCALID_PW_SHADOW_U10_VESPER
+	removeobject LOCALID_PW_SHADOW_U10_SADA
+	msgbox PW_Text_ShadowU10_37, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U10_ARVEN
+	msgbox PW_Text_ShadowU10_38, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_39, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_40, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	waitse
+	call PW_Shadow_EventScript_Flash
+	removeobject LOCALID_PW_SHADOW_U10_GIOVANNI
+	removeobject LOCALID_PW_SHADOW_U10_MEWTWO
+	addobject LOCALID_PW_SHADOW_U10_LOOKER
+	addobject LOCALID_PW_SHADOW_U10_COLRESS
+	msgbox PW_Text_ShadowU10_41, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_PW_SHADOW_U10_GHETSIS
+	msgbox PW_Text_ShadowU10_42, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_43, MSGBOX_DEFAULT
+	closemessage
+	msgbox PW_Text_ShadowU10_44, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PW_SHADOW_UNOVA_DONE
+	fadescreen FADE_TO_BLACK
+	destroyfollowernpc
+	removeobject LOCALID_PW_SHADOW_U10_CHEREN
+	removeobject LOCALID_PW_SHADOW_U10_HUGH
+	removeobject LOCALID_PW_SHADOW_U10_NEMONA
+	removeobject LOCALID_PW_SHADOW_U10_PENNY
+	removeobject LOCALID_PW_SHADOW_U10_N
+	removeobject LOCALID_PW_SHADOW_U10_ZEKROM
+	removeobject LOCALID_PW_SHADOW_U10_ZOROARK
+	removeobject LOCALID_PW_SHADOW_U10_LOOKER
+	removeobject LOCALID_PW_SHADOW_U10_COLRESS
+	setvar VAR_0x8004, SHADOW_U10
+	call PW_Shadow_EventScript_Finish
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
 @ movements
 PW_ShadowGen_Mv_4add11c3:
 	emote_question_mark

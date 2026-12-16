@@ -6,6 +6,7 @@
 // Hoenn's flag numbers, so one region's story changed the other's (tools/pokemon_world/sinnoh_flag_split.py).
 
 #define PW_EXTRA_SAVE_MAGIC 0x50575831   // "PWX1"
+#define PW_UNITY_FUSION_SIZE 104         // sizeof(struct Pokemon)
 
 // one-time conversions of saves from before a split (struct PwExtraSave.conversions)
 #define PW_EXTRA_CONVERTED_GAME_CLEAR   (1 << 0)   // each region's own game-clear flag
@@ -23,8 +24,9 @@ struct PwExtraSave
     u8 storyFlags[FLAG_STORY_COUNT / 8]; // the Paldea and side stories' flags (FLAG_STORY_START on)
     u8 storyPad;                          // (keeps storyVars on an even offset)
     u16 storyVars[PW_STORY_VARS_COUNT];   // their variables (VAR_PW_STORY_START on)
+    u8 unityFusion[PW_UNITY_FUSION_SIZE]; // a struct Pokemon: the third dragon while Kyuzeram is fused (party_menu.c)
     u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8
-                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2];   // room for more (each region's met flags, ...)
+                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE];   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;

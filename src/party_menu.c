@@ -17,6 +17,7 @@
 #include "decompress.h"
 #include "easy_chat.h"
 #include "event_data.h"
+#include "pw_extra_save.h"
 #include "event_object_movement.h"
 #include "evolution_scene.h"
 #include "field_control_avatar.h"
@@ -6441,6 +6442,8 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
 #define FUSE_MON        1
 #define UNFUSE_MON      2
 #define SECOND_FUSE_MON 3
+#define UNITY_FUSE      4   // Pokémon World: Kyurem + Zekrom + Reshiram -> Kyuzeram
+#define UNITY_SPLIT     5   // and back
 
 #define tState          data[0]
 #define tTargetSpecies  data[1]
@@ -6457,9 +6460,20 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
 #define tExtraMoveHandling   data[13]
 #define forgetMove           data[14]
 #define storageIndex         data[15]
+#define unityThirdSlot       data[5]
 
 static void Task_TryItemUseFusionChange(u8 taskId);
 static void SpriteCB_FormChangeIconMosaic(struct Sprite *sprite);
+
+// Pokémon World: fusion storage slot PW_FUSION_UNITY (Kyuzeram's third dragon) lives in the extra save
+#define PW_FUSION_UNITY MAX_FUSION_STORAGE
+STATIC_ASSERT(sizeof(struct Pokemon) == PW_UNITY_FUSION_SIZE, PwUnityFusionSize);
+static struct Pokemon *FusionStorage(u32 index)
+{
+    if (index == PW_FUSION_UNITY)
+        return (struct Pokemon *)gPwExtraSave.unityFusion;
+    return &gPokemonStoragePtr->fusions[index];
+}
 
 static bool32 IsFusionMon(enum Species species)
 {
@@ -6548,8 +6562,10 @@ bool32 TryItemUseFusionChange(u8 taskId, TaskFunc task)
     enum Species targetSpecies = gTasks[taskId].fusionResult;
     s8 *slotPtr = GetCurrentPartySlotPtr();
     *slotPtr = gTasks[taskId].firstFusionSlot;
-    if (gTasks[taskId].fusionType == FUSE_MON)
+    if (gTasks[taskId].fusionType == FUSE_MON || gTasks[taskId].fusionType == UNITY_FUSE)
         AnimatePartySlot(gTasks[taskId].secondFusionSlot, 0);
+    if (gTasks[taskId].fusionType == UNITY_FUSE)
+        AnimatePartySlot(gTasks[taskId].unityThirdSlot, 0);
     AnimatePartySlot(*slotPtr, 1);
 
     if (targetSpecies != SPECIES_NONE)
@@ -6678,17 +6694,34 @@ static void Task_TryItemUseFusionChange(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case 0:
-        if (gTasks[taskId].fusionType == FUSE_MON)
+        if (gTasks[taskId].fusionType == UNITY_FUSE)
+        {
+            u32 first = gTasks[taskId].firstFusionSlot, below = 0;
+            CopyMon(FusionStorage(0), &gParties[B_TRAINER_PLAYER][gTasks[taskId].secondFusionSlot], sizeof(struct Pokemon));
+            CopyMon(FusionStorage(PW_FUSION_UNITY), &gParties[B_TRAINER_PLAYER][gTasks[taskId].unityThirdSlot], sizeof(struct Pokemon));
+            ZeroMonData(&gParties[B_TRAINER_PLAYER][gTasks[taskId].secondFusionSlot]);
+            ZeroMonData(&gParties[B_TRAINER_PLAYER][gTasks[taskId].unityThirdSlot]);
+            below = (gTasks[taskId].secondFusionSlot < first) + (gTasks[taskId].unityThirdSlot < first);
+            gTasks[taskId].forgetMove = below;     // how far Kyuzeram moves up once the party is compacted (case 2)
+        }
+        else if (gTasks[taskId].fusionType == UNITY_SPLIT)
+        {
+            RestoreFusionMon(FusionStorage(0));
+            ZeroMonData(FusionStorage(0));
+            RestoreFusionMon(FusionStorage(PW_FUSION_UNITY));
+            ZeroMonData(FusionStorage(PW_FUSION_UNITY));
+        }
+        else if (gTasks[taskId].fusionType == FUSE_MON)
         {
             mon2 = &gParties[B_TRAINER_PLAYER][gTasks[taskId].secondFusionSlot];
-            CopyMon(&gPokemonStoragePtr->fusions[gTasks[taskId].storageIndex], mon2, sizeof(*mon2));
+            CopyMon(FusionStorage(gTasks[taskId].storageIndex), mon2, sizeof(*mon2));
             ZeroMonData(&gParties[B_TRAINER_PLAYER][gTasks[taskId].secondFusionSlot]);
         }
         else
         {
-            mon2 = &gPokemonStoragePtr->fusions[gTasks[taskId].storageIndex];
+            mon2 = FusionStorage(gTasks[taskId].storageIndex);
             RestoreFusionMon(mon2);
-            ZeroMonData(&gPokemonStoragePtr->fusions[gTasks[taskId].storageIndex]);
+            ZeroMonData(FusionStorage(gTasks[taskId].storageIndex));
         }
         targetSpecies = gTasks[taskId].tTargetSpecies;
         SetMonData(mon, MON_DATA_SPECIES, &targetSpecies);
@@ -6708,7 +6741,16 @@ static void Task_TryItemUseFusionChange(u8 taskId)
             icon->data[2] = taskId;
             icon->callback = SpriteCB_FormChangeIconMosaic;
             SetGpuReg(REG_OFFSET_MOSAIC, (icon->data[0] << 12) | (icon->data[1] << 8));
-            if (gTasks[taskId].fusionType == FUSE_MON)
+            if (gTasks[taskId].fusionType == UNITY_FUSE)
+            {
+                struct Sprite *icon3 = &gSprites[sPartyMenuBoxes[gTasks[taskId].unityThirdSlot].monSpriteId];
+                icon3->oam.mosaic = TRUE;
+                icon3->data[0] = 10;
+                icon3->data[1] = 1;
+                icon3->data[2] = taskId;
+                icon3->callback = SpriteCB_FormChangeIconMosaic;
+            }
+            if (gTasks[taskId].fusionType == FUSE_MON || gTasks[taskId].fusionType == UNITY_FUSE)
             {
                 icon2->oam.mosaic = TRUE;
                 icon2->data[0] = 10;
@@ -6732,6 +6774,11 @@ static void Task_TryItemUseFusionChange(u8 taskId)
         {
             gTasks[taskId].firstFusionSlot--;
             gPartyMenu.slotId--;
+        }
+        if (gTasks[taskId].fusionType == UNITY_FUSE)
+        {
+            gTasks[taskId].firstFusionSlot -= gTasks[taskId].forgetMove;
+            gPartyMenu.slotId -= gTasks[taskId].forgetMove;
         }
         RefreshPartyMenu();
         gTasks[taskId].tState++;
@@ -6758,7 +6805,11 @@ static void Task_TryItemUseFusionChange(u8 taskId)
     case 6:
         if (!IsPartyMenuTextPrinterActive())
         {
-            if (gTasks[taskId].fusionType == FUSE_MON)
+            if (gTasks[taskId].fusionType == UNITY_FUSE)
+            {
+                FormChangeTeachMove(taskId, gTasks[taskId].moveToLearn, gTasks[taskId].firstFusionSlot);
+            }
+            else if (gTasks[taskId].fusionType == FUSE_MON)
             {
 #if P_FUSION_FORMS
 #if P_FAMILY_KYUREM
@@ -6813,6 +6864,59 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
     const struct Fusion *itemFusion = gFusionTablePointers[species];
 
     PlaySE(SE_SELECT);
+    // Pokémon World: Colress's upgrade (the Unova Shadow chapter): the DNA Splicers on Kyurem with Zekrom and Reshiram
+    // in the party join all three into Kyuzeram (Zekrom kept in Kyurem's usual fusion slot, Reshiram in the extra save's);
+    // on Kyuzeram they give all three back
+    if (gSpecialVar_ItemId == ITEM_DNA_SPLICERS && task->fusionType != FUSE_MON
+     && (species == SPECIES_KYUZERAM || (species == SPECIES_KYUREM && FlagGet(FLAG_PW_SPLICERS_UNITY))))
+    {
+        if (species == SPECIES_KYUZERAM)
+        {
+            if (gPartiesCount[B_TRAINER_PLAYER] > PARTY_SIZE - 2)
+            {
+                gPartyMenuUseExitCallback = FALSE;
+                DisplayPartyMenuMessage(gText_YourPartysFull, TRUE);
+                ScheduleBgCopyTilemapToVram(2);
+                task->func = taskFunc;
+                return;
+            }
+            task->fusionType = UNITY_SPLIT;
+            task->firstFusion = species;
+            task->firstFusionSlot = gPartyMenu.slotId;
+            task->fusionResult = SPECIES_KYUREM;
+            task->tExtraMoveHandling = FORGET_EXTRA_MOVES;
+            task->moveToLearn = 0;
+            TryItemUseFusionChange(taskId, taskFunc);
+            return;
+        }
+        else if (FusionStorage(0)->level == 0 && FusionStorage(PW_FUSION_UNITY)->level == 0)
+        {
+            s32 zekrom = -1, reshiram = -1;
+            for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+            {
+                struct Pokemon *m = &gParties[B_TRAINER_PLAYER][i];
+                if (GetMonData(m, MON_DATA_IS_EGG))
+                    continue;
+                if (GetMonData(m, MON_DATA_SPECIES) == SPECIES_ZEKROM && zekrom < 0)
+                    zekrom = i;
+                else if (GetMonData(m, MON_DATA_SPECIES) == SPECIES_RESHIRAM && reshiram < 0)
+                    reshiram = i;
+            }
+            if (zekrom >= 0 && reshiram >= 0)
+            {
+                task->fusionType = UNITY_FUSE;
+                task->firstFusion = species;
+                task->firstFusionSlot = gPartyMenu.slotId;
+                task->secondFusionSlot = zekrom;
+                task->unityThirdSlot = reshiram;
+                task->fusionResult = SPECIES_KYUZERAM;
+                task->moveToLearn = MOVE_GENESIS_FLARE;
+                task->tExtraMoveHandling = FORGET_EXTRA_MOVES;
+                TryItemUseFusionChange(taskId, taskFunc);
+                return;
+            }
+        }
+    }
     switch (IsFusionMon(species))
     {
     case FALSE: // Cancel if Not a Fuse Mon
@@ -6830,9 +6934,9 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
         }
         for (i = 0; itemFusion[i].fusionStorageIndex != FUSION_TERMINATOR; i++) // Loops through fusion table and checks if the mon can be unfused
         {
-            if (gPokemonStoragePtr->fusions[itemFusion[i].fusionStorageIndex].level == 0)
+            if (FusionStorage(itemFusion[i].fusionStorageIndex)->level == 0)
                 continue;
-            if (itemFusion[i].itemId == gSpecialVar_ItemId && GetMonData(&gPokemonStoragePtr->fusions[itemFusion[i].fusionStorageIndex], MON_DATA_SPECIES) == itemFusion[i].targetSpecies2)
+            if (itemFusion[i].itemId == gSpecialVar_ItemId && GetMonData(FusionStorage(itemFusion[i].fusionStorageIndex), MON_DATA_SPECIES) == itemFusion[i].targetSpecies2)
             {
                 task->fusionType = UNFUSE_MON;
                 task->firstFusion = species;
@@ -6872,7 +6976,7 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
                 break;
             for (i = 0; itemFusion[i].fusionStorageIndex != FUSION_TERMINATOR; i++) // run through fusion table and check if the fusion works
             {
-                if (gPokemonStoragePtr->fusions[itemFusion[i].fusionStorageIndex].level != 0)
+                if (FusionStorage(itemFusion[i].fusionStorageIndex)->level != 0)
                     continue;
                 if (itemFusion[i].itemId == gSpecialVar_ItemId && itemFusion[i].targetSpecies1 == task->firstFusion && itemFusion[i].targetSpecies2 == species)
                 {

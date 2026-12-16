@@ -39034,4 +39034,669 @@ SPECIES_MEWTWO_ARMORED @ ITEM_MEWTWONITE_X
 Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+
+=== TRAINER_PW_SHADOW_U1_GRUNT1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SCRAFTY
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GARBODOR
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SEVIPER
+Level: 77
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U1_GRUNT2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_150
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KROOKODILE
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_LIEPARD
+Level: 78
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MUK
+Level: 77
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U2_GRUNT3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GARBODOR
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLURK
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_AMOONGUSS
+Level: 78
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U2_GRUNT4 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_150
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_EELEKTROSS
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GALVANTULA
+Level: 79
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEEZING
+Level: 78
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U3_GRUNT5 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SIGILYPH
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_COFAGRIGUS
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SANDSLASH
+Level: 79
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U3_GRUNT6 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_150
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_DARMANITAN
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_KROOKODILE
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_HIPPOWDON
+Level: 79
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U4_GRUNT7 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_150
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GALVANTULA
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_KLINKLANG
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_EELEKTROSS
+Level: 80
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MAGNEZONE
+Level: 79
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U5_ZINZOLIN ===
+Name: ZINZOLIN
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_153
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CRYOGONAL
+Level: 81
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_WEAVILE
+Level: 81
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BEARTIC
+Level: 81
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SNEASEL
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_FROSLASS
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_U6_GRUNT8 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_DRUDDIGON
+Level: 81
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_BISHARP
+Level: 81
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SCRAFTY
+Level: 80
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U6_GRUNT9 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_150
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HAXORUS
+Level: 81
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MIENSHAO
+Level: 81
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_GOLURK
+Level: 80
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U6_SCIENTIST ===
+Name: SCIENTIST
+Class: TRAINER_CLASS_SCIENTIST
+Pic: TRAINER_PIC_B2_51
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BEHEEYEM
+Level: 82
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KLINKLANG
+Level: 82
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_REUNICLUS
+Level: 82
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MAGNEZONE
+Level: 81
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_U7_GRUNT10 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: Yes
+AI: Basic Trainer
+
+SPECIES_MANDIBUZZ
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_BRAVIARY
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_VOLCARONA
+Level: 82
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_KROOKODILE
+Level: 81
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U7_SCIENTIST_A ===
+Name: SCIENTIST
+Class: TRAINER_CLASS_SCIENTIST
+Pic: TRAINER_PIC_B2_51
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CRYOGONAL
+Level: 83
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_VANILLUXE
+Level: 83
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_BEARTIC
+Level: 82
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U7_SCIENTIST_B ===
+Name: SCIENTIST
+Class: TRAINER_CLASS_SCIENTIST
+Pic: TRAINER_PIC_B2_46
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLURK
+Level: 83
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_CHANDELURE
+Level: 83
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_EELEKTROSS
+Level: 82
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U8_SCIENTIST_C ===
+Name: SCIENTIST
+Class: TRAINER_CLASS_SCIENTIST
+Pic: TRAINER_PIC_B2_51
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KLINKLANG
+Level: 84
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_MAGNEZONE
+Level: 84
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_BEHEEYEM
+Level: 83
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U8_GRUNT_L ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_DURANT
+Level: 83
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_ESCAVALIER
+Level: 83
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_ACCELGOR
+Level: 82
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U9_GRUNT12 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ZOROARK
+Level: 84
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SCRAFTY
+Level: 84
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_LIEPARD
+Level: 83
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U9_GRUNT13 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_150
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HYDREIGON
+Level: 85
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_BISHARP
+Level: 84
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_WEAVILE
+Level: 83
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U10_GRUNT_O ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_149
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KROOKODILE
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_ARCHEOPS
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_SEISMITOAD
+Level: 85
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U10_GRUNT_P ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_150
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CHANDELURE
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_HAXORUS
+Level: 86
+Shadow: Yes
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+SPECIES_COFAGRIGUS
+Level: 85
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+
+=== TRAINER_PW_SHADOW_U10_TRIAD1 ===
+Name: SHADOW
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_154
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: Yes
+AI: Basic Trainer
+
+SPECIES_BISHARP
+Level: 87
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_ABSOL
+Level: 87
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_ACCELGOR
+Level: 87
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_PAWNIARD
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_U10_TRIAD2 ===
+Name: SHADOW
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_154
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: Yes
+AI: Basic Trainer
+
+SPECIES_BISHARP
+Level: 88
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MIENSHAO
+Level: 88
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LIEPARD
+Level: 88
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_BANETTE
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_U10_TRIAD3 ===
+Name: SHADOW
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_154
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: Yes
+AI: Basic Trainer
+
+SPECIES_BISHARP
+Level: 89
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_ZOROARK
+Level: 89
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GOLURK
+Level: 89
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SABLEYE
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_U10_GHETSIS ===
+Name: GHETSIS
+Class: TRAINER_CLASS_TEAM_PLASMA_BW
+Pic: TRAINER_PIC_B2_151
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_DANGEROUS
+Double Battle: Yes
+AI: Basic Trainer
+
+SPECIES_COFAGRIGUS
+Level: 90
+Dynamax Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SEISMITOAD @ ITEM_WATERIUM_Z
+Level: 90
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_EELEKTROSS @ ITEM_EELEKTROSSITE
+Level: 90
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HYDREIGON
+Level: 91
+Tera Type: Dark
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GENESECT
+Level: 91
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KYUZERAM
+Level: 93
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== TRAINER_PW_SHADOW_U10_GIOVANNI ===
+Name: GIOVANNI
+Class: TRAINER_CLASS_BOSS_FRLG
+Pic: TRAINER_PIC_GIOVANNI_HNS
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_HNS_ROCKET
+Double Battle: Yes
+AI: Basic Trainer
+
+SPECIES_NIDOKING
+Level: 90
+Dynamax Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_NIDOQUEEN @ ITEM_LEFTOVERS
+Level: 90
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_KANGASKHAN @ ITEM_KANGASKHANITE
+Level: 91
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_RHYPERIOR
+Level: 91
+Tera Type: Steel
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TYRANITAR
+Level: 91
+Shadow: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MEWTWO @ ITEM_SHADOWIUM_Z
+Level: 94
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 /* END PW_SHADOW_TRAINERS */

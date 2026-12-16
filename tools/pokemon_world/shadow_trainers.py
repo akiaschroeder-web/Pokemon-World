@@ -294,6 +294,64 @@ T('PW_SHADOW_S10_GIOVANNI', 'GIOVANNI', GIO, GIOVANNI_S + [X('MEWTWO_ARMORED', 9
 T('PW_SHADOW_S10_GIOVANNI_MEGA', 'GIOVANNI', GIO, GIOVANNI_S + [X('MEWTWO_ARMORED', 90, item='MEWTWONITE_X')],
   ivs=31)
 
+# ---------------------------------------------------------------- Unova (tools/pokemon_world/shadow_missions/unova.py)
+# Team Plasma, not Cipher: later Unova's (Black 2's) battle pictures
+PGM = ('TRAINER_CLASS_TEAM_PLASMA_BW', 'TRAINER_PIC_B2_149', 'Male', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+PGF = ('TRAINER_CLASS_TEAM_PLASMA_BW', 'TRAINER_PIC_B2_150', 'Female', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+PSCI = ('TRAINER_CLASS_SCIENTIST', 'TRAINER_PIC_B2_51', 'Male', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+PSCI_F = ('TRAINER_CLASS_SCIENTIST', 'TRAINER_PIC_B2_46', 'Female', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+ZINZOLIN = ('TRAINER_CLASS_TEAM_PLASMA_BW', 'TRAINER_PIC_B2_153', 'Male', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+TRIAD = ('TRAINER_CLASS_TEAM_PLASMA_BW', 'TRAINER_PIC_B2_154', 'Male', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+GHETSIS = ('TRAINER_CLASS_TEAM_PLASMA_BW', 'TRAINER_PIC_B2_151', 'Male', 'TRAINER_ENCOUNTER_MUSIC_DANGEROUS')
+# Mission 1, Virbank Complex (with Cheren)
+T('PW_SHADOW_U1_GRUNT1', 'GRUNT', PGM, [S('SCRAFTY', 78), S('GARBODOR', 78), mon('SEVIPER', 77)])
+T('PW_SHADOW_U1_GRUNT2', 'GRUNT', PGF, [S('KROOKODILE', 78), S('LIEPARD', 78), mon('MUK', 77)])
+# Mission 2, the Castelia Sewers (with Bianca)
+T('PW_SHADOW_U2_GRUNT3', 'GRUNT', PGM, [S('GARBODOR', 79), S('GOLURK', 79), mon('AMOONGUSS', 78)])
+T('PW_SHADOW_U2_GRUNT4', 'GRUNT', PGF, [S('EELEKTROSS', 79), S('GALVANTULA', 79), mon('WEEZING', 78)])
+# Mission 3, Relic Castle (with Hugh)
+T('PW_SHADOW_U3_GRUNT5', 'GRUNT', PGM, [S('SIGILYPH', 80), S('COFAGRIGUS', 80), mon('SANDSLASH', 79)])
+T('PW_SHADOW_U3_GRUNT6', 'GRUNT', PGF, [S('DARMANITAN', 80), S('KROOKODILE', 80), mon('HIPPOWDON', 79)])
+# Mission 4, Chargestone Cave
+T('PW_SHADOW_U4_GRUNT7', 'GRUNT', PGF, [S('GALVANTULA', 80), S('KLINKLANG', 80), S('EELEKTROSS', 80), mon('MAGNEZONE', 79)])
+# Mission 5, the Cold Storage
+T('PW_SHADOW_U5_ZINZOLIN', 'ZINZOLIN', ZINZOLIN, [S('CRYOGONAL', 81), S('WEAVILE', 81), S('BEARTIC', 81),
+                                                  mon('SNEASEL', 80), mon('FROSLASS', 80)], ivs=31)
+# Mission 6, Opelucid City (with Cheren), then the scientist
+T('PW_SHADOW_U6_GRUNT8', 'GRUNT', PGM, [S('DRUDDIGON', 81), S('BISHARP', 81), mon('SCRAFTY', 80)])
+T('PW_SHADOW_U6_GRUNT9', 'GRUNT', PGF, [S('HAXORUS', 81), S('MIENSHAO', 81), mon('GOLURK', 80)])
+T('PW_SHADOW_U6_SCIENTIST', 'SCIENTIST', PSCI, [S('BEHEEYEM', 82), S('KLINKLANG', 82), S('REUNICLUS', 82),
+                                               mon('MAGNEZONE', 81)], ivs=31)
+# Mission 7, Dragonspiral Tower: a grunt sending out two at a time (with Bianca), then two scientists (with Hugh)
+T('PW_SHADOW_U7_GRUNT10', 'GRUNT', PGM, [S('MANDIBUZZ', 82), S('BRAVIARY', 82), S('VOLCARONA', 82), mon('KROOKODILE', 81)],
+  double=True)
+T('PW_SHADOW_U7_SCIENTIST_A', 'SCIENTIST', PSCI, [S('CRYOGONAL', 83), S('VANILLUXE', 83), mon('BEARTIC', 82)])
+T('PW_SHADOW_U7_SCIENTIST_B', 'SCIENTIST', PSCI_F, [S('GOLURK', 83), S('CHANDELURE', 83), mon('EELEKTROSS', 82)])
+# Mission 8, the P2 Laboratory (with Nemona)
+T('PW_SHADOW_U8_SCIENTIST_C', 'SCIENTIST', PSCI, [S('KLINKLANG', 84), S('MAGNEZONE', 84), mon('BEHEEYEM', 83)])
+T('PW_SHADOW_U8_GRUNT_L', 'GRUNT', PGM, [S('DURANT', 83), S('ESCAVALIER', 83), mon('ACCELGOR', 82)])
+# Mission 9, Lacunosa Town (with Arven)
+T('PW_SHADOW_U9_GRUNT12', 'GRUNT', PGM, [S('ZOROARK', 84), S('SCRAFTY', 84), mon('LIEPARD', 83)])
+T('PW_SHADOW_U9_GRUNT13', 'GRUNT', PGF, [S('HYDREIGON', 85), S('BISHARP', 84), mon('WEAVILE', 83)])
+# Mission 10, the Giant Chasm: two grunts (with Nemona), the Shadow Triad one at a time (two at a time each; with Hugh,
+# Nemona and Cheren), Ghetsis and Giovanni (with N)
+T('PW_SHADOW_U10_GRUNT_O', 'GRUNT', PGM, [S('KROOKODILE', 86), S('ARCHEOPS', 86), mon('SEISMITOAD', 85)])
+T('PW_SHADOW_U10_GRUNT_P', 'GRUNT', PGF, [S('CHANDELURE', 86), S('HAXORUS', 86), mon('COFAGRIGUS', 85)])
+T('PW_SHADOW_U10_TRIAD1', 'SHADOW', TRIAD, [S('BISHARP', 87), S('ABSOL', 87), S('ACCELGOR', 87), mon('PAWNIARD', 86)],
+  double=True, ivs=31)
+T('PW_SHADOW_U10_TRIAD2', 'SHADOW', TRIAD, [S('BISHARP', 88), S('MIENSHAO', 88), S('LIEPARD', 88), mon('BANETTE', 87)],
+  double=True, ivs=31)
+T('PW_SHADOW_U10_TRIAD3', 'SHADOW', TRIAD, [S('BISHARP', 89), S('ZOROARK', 89), S('GOLURK', 89), mon('SABLEYE', 88)],
+  double=True, ivs=31)
+T('PW_SHADOW_U10_GHETSIS', 'GHETSIS', GHETSIS,
+  [X('COFAGRIGUS', 90, extra=['Dynamax Level: 10']), X('SEISMITOAD', 90, item='WATERIUM_Z'),
+   X('EELEKTROSS', 90, item='EELEKTROSSITE'), X('HYDREIGON', 91, extra=['Tera Type: Dark']), S('GENESECT', 91),
+   X('KYUZERAM', 93)], double=True, ivs=31)
+T('PW_SHADOW_U10_GIOVANNI', 'GIOVANNI', GIO,
+  [X('NIDOKING', 90, extra=['Dynamax Level: 10']), X('NIDOQUEEN', 90, item='LEFTOVERS'),
+   X('KANGASKHAN', 91, item='KANGASKHANITE'), X('RHYPERIOR', 91, extra=['Tera Type: Steel']), S('TYRANITAR', 91),
+   mon('MEWTWO', 94, shadow=True, item='SHADOWIUM_Z')], double=True, ivs=31)
+
 # ---------------------------------------------------------------- battle partners
 # Their back sprites are the owner's (graphics/trainers/back_pics/pw_shadow_<name>.png, shadow_gfx.py); each gets a
 # trainer pic: (pic name, front png, back png)
@@ -317,6 +375,12 @@ PARTNER_PICS = [
     ('partner_shelly', 'front_pics/aqua_admin_f.png', 'back_pics/pw_shadow_shelly.png', 'Hoenn'),
     # Sinnoh: Cynthia recoloured on Cheryl's back (shadow_gfx.py, sinnoh_backs); Barry has his own
     ('partner_cynthia', 'front_pics/sinnoh/champion_cynthia.png', 'back_pics/pw_shadow_cynthia.png', 'Hoenn'),
+    # Unova: Black 2's fronts; Cheren's, Bianca's and Hugh's backs are Black 2's own (bw/backpics.py, four frames),
+    # N's is made on Hugh's (bw/n_back.py)
+    ('partner_cheren', 'front_pics/unova2/97_leader.png', 'back_pics/pw_shadow_cheren.png', 'Hoenn'),
+    ('partner_bianca', 'front_pics/unova2/38_pkmn_trainer.png', 'back_pics/pw_shadow_bianca.png', 'Hoenn'),
+    ('partner_hugh', 'front_pics/unova2/127_pkmn_trainer.png', 'back_pics/pw_shadow_hugh.png', 'Hoenn'),
+    ('partner_n', 'front_pics/unova2/40_pkmn_trainer.png', 'back_pics/pw_shadow_n.png', 'Hoenn'),
 ]
 P_IVS = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
 # PARTNER_PW_SHADOW_<id>: (name, pic, gender, [(species, level)])
@@ -375,6 +439,21 @@ PARTNERS = [
      [('SPIRITOMB', 86), ('TOGEKISS', 86), ('GARCHOMP', 88)]),
     ('CYNTHIA10G', 'CYNTHIA', 'TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA', 'Female',
      [('LUCARIO', 87), ('TOGEKISS', 87), ('GARCHOMP', 89)]),
+] + [
+    # Unova (a multi partner sends out three: the doc's aces)
+    ('CHEREN', 'CHEREN', 'TRAINER_PIC_PW_SHADOW_PARTNER_CHEREN', 'Male', [('WATCHOG', 77), ('LILLIPUP', 76), ('STOUTLAND', 78)]),
+    ('CHEREN6', 'CHEREN', 'TRAINER_PIC_PW_SHADOW_PARTNER_CHEREN', 'Male', [('CINCCINO', 80), ('WATCHOG', 80), ('STOUTLAND', 81)]),
+    ('CHEREN10', 'CHEREN', 'TRAINER_PIC_PW_SHADOW_PARTNER_CHEREN', 'Male', [('CINCCINO', 87), ('BOUFFALANT', 87), ('STOUTLAND', 88)]),
+    ('BIANCA', 'BIANCA', 'TRAINER_PIC_PW_SHADOW_PARTNER_BIANCA', 'Female', [('MUSHARNA', 78), ('MUNNA', 77), ('SAWSBUCK', 78)]),
+    ('BIANCA7', 'BIANCA', 'TRAINER_PIC_PW_SHADOW_PARTNER_BIANCA', 'Female', [('MUSHARNA', 82), ('CHANDELURE', 82), ('SAWSBUCK', 83)]),
+    ('HUGH', 'HUGH', 'TRAINER_PIC_PW_SHADOW_PARTNER_HUGH', 'Male', [('UNFEZANT', 79), ('SIMISEAR', 79), ('EMBOAR', 80)]),
+    ('HUGH7', 'HUGH', 'TRAINER_PIC_PW_SHADOW_PARTNER_HUGH', 'Male', [('BOUFFALANT', 83), ('UNFEZANT', 83), ('EMBOAR', 84)]),
+    ('HUGH10', 'HUGH', 'TRAINER_PIC_PW_SHADOW_PARTNER_HUGH', 'Male', [('BOUFFALANT', 87), ('UNFEZANT', 87), ('EMBOAR', 88)]),
+    ('NEMONA8', 'NEMONA', 'TRAINER_PIC_PW_PALDEA_NEMONA', 'Female', [('PAWMOT', 84), ('LYCANROC', 84), ('MEOWSCARADA', 85)]),
+    ('NEMONA10', 'NEMONA', 'TRAINER_PIC_PW_PALDEA_NEMONA', 'Female', [('PAWMOT', 87), ('GOODRA', 87), ('MEOWSCARADA', 88)]),
+    ('ARVEN9', 'ARVEN', 'TRAINER_PIC_PW_PALDEA_ARVEN', 'Male', [('GARGANACL', 85), ('TOEDSCOOL', 84), ('MABOSSTIFF', 86)]),
+    ('N', 'N', 'TRAINER_PIC_PW_SHADOW_PARTNER_N', 'Male', [('ZOROARK', 90), ('CARRACOSTA', 90), ('ARCHEOPS', 90)]),
+    ('N_ZEKROM', 'N', 'TRAINER_PIC_PW_SHADOW_PARTNER_N', 'Male', [('ZOROARK', 90), ('ARCHEOPS', 90), ('ZEKROM', 92)]),
 ]
 
 
@@ -405,7 +484,9 @@ def partners():
     s = re.sub(r'\n?// BEGIN PW_SHADOW_PARTNERS.*?// END PW_SHADOW_PARTNERS\n', '\n', s, flags=re.S)
     s = s.replace('#define PARTNER_COUNT', f'// BEGIN PW_SHADOW_PARTNERS ({TAG}): the Shadow story\'s multi battles\n'
                   f'{defs}// END PW_SHADOW_PARTNERS\n#define PARTNER_COUNT', 1)
-    s = re.sub(r'#define PARTNER_COUNT \d+', f'#define PARTNER_COUNT {first + len(PARTNERS)}', s)
+    # (the Paldea story's partners come after these: story_world.py renumbers them; re-run it after this)
+    top = max(int(n) for n in re.findall(r'#define PARTNER_(?!COUNT)\w+ (\d+)', s))
+    s = re.sub(r'#define PARTNER_COUNT \d+', f'#define PARTNER_COUNT {top + 1}', s)
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
     p = os.path.join(ROOT, 'src/data/battle_partners.party')
     s = open(p, encoding='utf-8').read()
