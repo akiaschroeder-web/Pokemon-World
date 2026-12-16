@@ -857,6 +857,144 @@ def warden_trainer():
     return out
 
 
+# The Hisui story's trainer pictures, read back from the owner's images to the pixels they were drawn with and set in
+# a 96x96 picture (the port's big pictures, feet at the bottom; past 15 colours an overlay holds the rest):
+# - Adaman: adaman_irida_fronts.jpg (a JPEG at about 8.7x): each pixel the middle of its square, the gradient
+#   backdrop cleared from the edges in. 43x96, as drawn.
+# - Volo, at Celestic (his merchant's coat) and at Spear Pillar (his true self): volo_fronts.jpg (a video frame at
+#   about 3.5x over a blurred backdrop, cleared from the edges in while neighbouring squares stay alike), 45x115 and
+#   51x117 as drawn, shrunk to 96 tall (each pixel the colour most of its squares have, dark ones counted a little more)
+# - Irida: irida_front.png (4x), as drawn.
+def _grid_read(path, box, px_x, ex, px_y, ey):
+    im = Image.open(path).convert('RGB'); p = im.load()
+    X0, X1, Y0, Y1 = box
+    i0, i1 = int((X0 - ex) / px_x), int((X1 - ex) / px_x); j0, j1 = int((Y0 - ey) / px_y), int((Y1 - ey) / px_y)
+    small = {}
+    for j in range(j1 - j0):
+        for i in range(i1 - i0):
+            cx, cy = ex + (i + i0 + 0.5) * px_x, ey + (j + j0 + 0.5) * px_y
+            cs = [p[min(im.width - 1, max(0, int(cx) + a)), min(im.height - 1, max(0, int(cy) + b))]
+                  for a in (-1, 0, 1) for b in (-1, 0, 1)]
+            small[i, j] = tuple(sorted(c[k] for c in cs)[len(cs) // 2] for k in range(3))
+    return small, i1 - i0, j1 - j0, (lambda i: p[int(ex + (i + i0 + 0.5) * px_x), 2])
+
+
+def _clear_backdrop(small, nx, ny, is_backdrop):
+    bg = set()
+    st = [((i, j), None) for i in range(nx) for j in (0, ny - 1)] + [((i, j), None) for j in range(ny) for i in (0, nx - 1)]
+    while st:
+        q, frm = st.pop()
+        if q in bg or not (0 <= q[0] < nx and 0 <= q[1] < ny) or not is_backdrop(q, frm):
+            continue
+        bg.add(q)
+        st += [((q[0] + a, q[1] + b), q) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    fig = {q: c for q, c in small.items() if q not in bg}
+    xs = [x for x, y in fig]; ys = [y for x, y in fig]
+    out = Image.new('RGBA', (max(xs) - min(xs) + 1, max(ys) - min(ys) + 1), (0, 0, 0, 0))
+    for (x, y), c in fig.items():
+        out.putpixel((x - min(xs), y - min(ys)), ((0, 0, 0) if sum(c) < (75 if len(fig) > 0 else 0) else c) + (255,))
+    return out
+
+
+def adaman_front():
+    small, nx, ny, bgc = _grid_read(os.path.join(SRC, 'adaman_irida_fronts.jpg'), (100, 560, 0, 855), 8.7045, 0.0, 8.7045, 5.961)
+    far = lambda a, b: sum(abs(u - v) for u, v in zip(a, b))
+    return _clear_backdrop(small, nx, ny, lambda q, frm: far(small[q], bgc(q[0])) <= 60)
+
+
+def volo_front(box):
+    small, nx, ny, _ = _grid_read(os.path.join(SRC, 'volo_fronts.jpg'), box, 3.474, 3.387, 3.474, 3.387)
+    far = lambda a, b: sum(abs(u - v) for u, v in zip(a, b))
+    fig = _clear_backdrop(small, nx, ny, lambda q, frm: sum(small[q]) >= 110 and (frm is None or far(small[q], small[frm]) <= 30))
+    return _shrink_to(fig, 96)
+
+
+def _shrink_to(im, H):
+    f = im.height / H; W = round(im.width / f)
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); p = im.load()
+    for y in range(H):
+        for x in range(W):
+            votes = {}
+            for sy in range(int(y * f), min(im.height, int((y + 1) * f + 0.999))):
+                wy = min((y + 1) * f, sy + 1) - max(y * f, sy)
+                for sx in range(int(x * f), min(im.width, int((x + 1) * f + 0.999))):
+                    wx = min((x + 1) * f, sx + 1) - max(x * f, sx)
+                    c = p[sx, sy][:3] if p[sx, sy][3] else None
+                    votes[c] = votes.get(c, 0) + wx * wy * (1.35 if c and sum(c) < 240 else 1.0)
+            c = max(votes, key=votes.get)
+            if c:
+                out.putpixel((x, y), c + (255,))
+    return out
+
+
+def irida_front():
+    im = Image.open(os.path.join(SRC, 'irida_front.png')).convert('RGBA')
+    im = im.resize((im.width // 4, im.height // 4), Image.NEAREST)
+    return im.crop(im.getbbox())
+
+
+def _in_96(fig):
+    """fig in a 96x96 picture, feet at the bottom, its colours cut to 30 (a JPEG's read-back has a few near twins
+    of each)."""
+    rgb = Image.new('RGB', fig.size, (255, 0, 255)); rgb.paste(fig.convert('RGB'), (0, 0), fig)
+    q = rgb.quantize(30, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
+    fig = fig.copy(); fp = fig.load()
+    for y in range(fig.height):
+        for x in range(fig.width):
+            if fp[x, y][3]:
+                fp[x, y] = q.getpixel((x, y)) + (255,)
+    out = Image.new('RGBA', (96, 96), (0, 0, 0, 0))
+    out.alpha_composite(fig, ((96 - fig.width) // 2, 96 - fig.height))
+    return out
+
+
+# Kitakami's fronts (the Ogerpon and Terapagos stories): kitakami_blueberry_fronts.png, given by the owner (artist not
+# marked), a clean 7.53x upscale; read back to its own pixels and kept at that size (about 70 tall)
+def kitakami_front(box):
+    from collections import Counter
+    small, nx, ny, _ = _grid_read(os.path.join(SRC, 'kitakami_blueberry_fronts.png'), box, 7.53, 0.0, 7.53, 0.0)
+    back = {c for c, n in Counter(small.values()).most_common(3) if sum(c) > 600}   # the white and the circle
+    return _clear_backdrop(small, nx, ny, lambda q, frm: small[q] in back)
+
+
+HISUI_FRONTS = {'volo': lambda: volo_front((60, 260, 60, 490)), 'volo_true': lambda: volo_front((290, 520, 60, 490)),
+                'adaman': adaman_front, 'irida': irida_front,
+                'perrin': lambda: kitakami_front((200, 640, 130, 720)),
+                'carmine': lambda: kitakami_front((850, 1240, 130, 720)),
+                'kieran': lambda: kitakami_front((1410, 1830, 130, 720))}
+SIDE_PICS = list(HISUI_FRONTS) + ['warden_ingo']       # TRAINER_PIC_PW_SIDE_<NAME>
+
+
+def save_hisui_fronts():
+    import big_pics
+    os.makedirs(os.path.join(ROOT, TRAINER_DIR), exist_ok=True)
+    for n, make in HISUI_FRONTS.items():
+        big_pics.save_layered(_in_96(make()), os.path.join(ROOT, TRAINER_DIR, n + '.png'))
+
+
+def register_trainers():
+    import kalos_trainers as kt
+    import big_pics
+    kt.TAG = 'generated by tools/pokemon_world/side_story_gfx.py'
+    put, camel = kt.put_block, kt.camel
+    put('include/constants/trainers.h', ''.join(f'    TRAINER_PIC_PW_SIDE_{n.upper()},\n' for n in SIDE_PICS),
+        '// END PW_PALDEA_GFX\n', 'PW_SIDE_GFX')
+    data = table = ''
+    for n in SIDE_PICS:
+        sym, pal = f'gTrainerFrontPic_PwSide{camel(n)}', f'gTrainerPalette_PwSide{camel(n)}'
+        for suf, s in (('', ''), ('_overlay', 'Overlay')):
+            f = f'{TRAINER_DIR}{n}{suf}.png'
+            if os.path.exists(os.path.join(ROOT, f)):
+                data += (f'const u32 {sym}{s}[] = INCGFX_U32("{f}", ".4bpp.smol");\n'
+                         f'const u16 {pal}{s}[] = INCGFX_U16("{f}", ".gbapal");\n')
+        png = os.path.join(ROOT, TRAINER_DIR, n + '.png')
+        front = (big_pics.front_entry(png, sym, pal) if Image.open(png).size == (96, 96)
+                 else f'TRAINER_FRONT_PIC({sym}, {pal})')
+        table += f'    [TRAINER_PIC_PW_SIDE_{n.upper()}] =\n    {{\n        .frontPic = {front},\n    }},\n'
+    put('src/data/graphics/trainers.h', data, '// END PW_PALDEA_GFX PICS\n', 'PW_SIDE_GFX PICS')
+    put('src/data/graphics/trainers.h', table, '// END PW_PALDEA_GFX TABLE\n', 'PW_SIDE_GFX TABLE')
+
+
 def save_trainer(name, pic):
     cols = sorted({pic.getpixel((x, y))[:3] for x in range(64) for y in range(64) if pic.getpixel((x, y))[3]}, key=sum)
     pal = [pg.OW_BG] + cols + [(0, 0, 0)] * (15 - len(cols))
@@ -940,7 +1078,135 @@ def sada():
         SRC_SKIN, HEAD_ONLY, SHOWN_AS = keep
 
 
-CHARACTERS = {'carmine': carmine, 'perrin': perrin, 'volo': volo, 'ingo': ingo, 'emmet': emmet, 'warden_ingo': warden_ingo, 'sada': sada}
+# Adaman and Irida (Hisui): their hair from the owner's sheet (hisui_kitakami/adaman_irida_overworld.png, drawn at
+# 2x: 16x24 cells, 4 walking columns, rows down, left, right, up; Adaman's columns 0-3, Irida's 4-7), cut at its own
+# size (their heads are already a Gen 3 head's size), on Gen 3 bodies: Adaman on the Psychic's robe (his blue coat
+# with its gold trim, dark trousers), Irida on the Lass's (her red top, white shorts and drape, blue anklets, red shoes)
+CLANS_SHEET = os.path.join(SRC, 'adaman_irida_overworld.png')
+CLANS_ROWS = {'down': 0, 'left': 1, 'up': 3}
+ADAMAN_HAIR = {(69, 88, 160), (154, 158, 128), (50, 59, 115), (65, 114, 121), (32, 38, 76), (50, 82, 86),
+               (98, 108, 94), (42, 50, 99), (181, 217, 226), (106, 127, 132)}
+ADAMAN_SKIN = {(240, 192, 152), (248, 216, 184), (216, 152, 112)}
+IRIDA_HAIR = {(173, 160, 110), (142, 130, 85), (223, 211, 153), (108, 99, 65), (190, 203, 161)}
+IRIDA_BAND = {(229, 114, 136), (211, 35, 86), (100, 19, 41)}   # her red crest and headband
+IRIDA_SKIN = {(248, 216, 184), (240, 192, 152), (216, 152, 112)}
+
+
+def clans_cell(col, row):
+    im = Image.open(CLANS_SHEET).convert('RGBA')
+    im = im.resize((im.width // 2, im.height // 2), Image.NEAREST)      # back to its own pixels
+    c = im.crop((col * 16, row * 24, col * 16 + 16, row * 24 + 24))
+    out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    out.paste(c, (8, 4))
+    return out
+
+
+def adaman_hair(d, x, y, c):
+    """His hair: its colours down to the jaw, but not his eyes (a dark pixel between skin on both sides)."""
+    if y > 4 + 12 or c not in ADAMAN_HAIR:
+        return False
+    return True
+
+
+ADAMAN_COAT = {'5': (39, 75, 157), '6': (30, 54, 118), '9': (196, 157, 26), '8': (240, 210, 90), 'a': (22, 34, 53)}
+ADAMAN_LEGS = {'3': (47, 46, 54), '4': (29, 29, 37), '6': (44, 77, 152), '7': (22, 34, 53)}
+
+
+def adaman_colour(d, x, y, k):
+    if y >= 27 and k in ADAMAN_LEGS:
+        return ADAMAN_LEGS[k]
+    if y >= 22 and k in ADAMAN_COAT:
+        return ADAMAN_COAT[k]
+    return None
+
+
+def adaman():
+    global SRC_SKIN
+    keep = SRC_SKIN
+    try:
+        cells = {d: clans_cell(0, r) for d, r in CLANS_ROWS.items()}
+        return hair_cut('psychic_m', adaman_colour, cells, adaman_hair, set(),
+                        {'down': 'mid', 'up': 'mid', 'left': 'left'},
+                        drop={'down': 3, 'up': 3, 'left': 3}, max_row=4 + 12, skin_src=ADAMAN_SKIN, body_row=22)
+    finally:
+        SRC_SKIN = keep
+
+
+IRIDA_TOP = {'c': (211, 35, 86), 'e': (229, 114, 136), 'b': (211, 35, 86)}
+IRIDA_SKIRT = {'5': (233, 232, 243), '6': (211, 35, 86), '7': (100, 19, 41)}
+IRIDA_FEET = {'e': (165, 188, 205), 'c': (150, 165, 199), 'b': (165, 188, 205), 'd': (211, 35, 86)}
+
+
+def irida_colour(d, x, y, k):
+    if y >= 28 and k in IRIDA_FEET:
+        return IRIDA_FEET[k]
+    if 25 <= y <= 26 and k in IRIDA_SKIRT:
+        return IRIDA_SKIRT[k]
+    if 22 <= y <= 24 and k in IRIDA_TOP:
+        return IRIDA_TOP[k]
+    return None
+
+
+def irida():
+    cells = {d: clans_cell(4, r) for d, r in CLANS_ROWS.items()}
+    frames = hair_cut('lass', irida_colour, cells, IRIDA_HAIR, IRIDA_BAND,
+                      {'down': 'mid', 'up': 'mid', 'left': 'left'},
+                      drop={'down': 1, 'up': 1, 'left': 1}, max_row=4 + 14, skin_src=IRIDA_SKIN, body_row=22)
+    _, _, _, top = _frames('lass')
+    for fi, fr in enumerate(frames):         # the Lass's long hair, where it hangs past her collar
+        fp = fr.load(); f = fi if fi < 9 else (2, 7, 8)[fi - 9]
+        y = 22 + top(f) - top(BASE[f])
+        for x in range(16):
+            if (x <= 2 or x >= 13) and fp[x, y][3] and fp[x, y][:3] == (8, 16, 32):
+                fp[x, y] = (0, 0, 0, 0)
+    return frames
+
+
+# Kieran (the Ogerpon story): his hair from a Gen V-style sheet given by the owner (kieran_overworld.png: a 2x
+# upscale of 16x24 cells, columns the walk frames, rows down, left, right, up), at its own size, on the Youngster's
+# Gen 3 overworld (a boy's body in shorts) in his white jacket and dark shorts
+KIERAN_SHEET = os.path.join(SRC, 'kieran_overworld.png')
+KIERAN_HAIR = {(151, 63, 121), (98, 27, 96), (54, 17, 68), (38, 48, 73)}
+KIERAN_BAND = {(234, 215, 51)}
+KIERAN_SKIN = {(248, 192, 144), (216, 144, 112)}
+KIERAN_TOP = {(232, 237, 240), (146, 165, 225)}
+
+
+def kieran_cell(row):
+    im = Image.open(KIERAN_SHEET).convert('RGBA')
+    im = im.resize((im.width // 2, im.height // 2), Image.NEAREST)
+    c = im.crop((0, row * 24, 16, row * 24 + 24))
+    out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    out.paste(c, (8, 4))
+    return out
+
+
+def kieran_hair(d, x, y, c):
+    return y <= 4 + 15 and (c in KIERAN_HAIR or (c in KIERAN_BAND and y <= 4 + 6))
+
+
+def kieran_colour(d, x, y, k):
+    if y >= 22 and k in KIERAN_BODY_TOP:
+        return KIERAN_BODY_TOP[k]
+    if y >= 25 and k in KIERAN_BODY_LEGS:
+        return KIERAN_BODY_LEGS[k]
+    return None
+
+
+def kieran():
+    cells = {d: kieran_cell(r) for d, r in {'down': 0, 'left': 1, 'up': 3}.items()}
+    return hair_cut(KIERAN_BASE, kieran_colour, cells, kieran_hair, set(),
+                    {'down': 'mid', 'up': 'mid', 'left': 'left'},
+                    drop={'down': 3, 'up': 3, 'left': 3}, max_row=4 + 15, skin_src=KIERAN_SKIN, body_row=22)
+
+
+KIERAN_BASE = 'youngster'
+KIERAN_BODY_TOP = {'8': (146, 165, 225), '9': (56, 56, 120)}          # the shirt's blue: his jacket's trim
+KIERAN_BODY_LEGS = {'b': (56, 56, 120), 'c': (38, 48, 73), 'd': (20, 24, 40)}   # khaki shorts: dark blue
+
+
+CHARACTERS = {'carmine': carmine, 'perrin': perrin, 'volo': volo, 'ingo': ingo, 'emmet': emmet, 'warden_ingo': warden_ingo, 'sada': sada,
+              'adaman': adaman, 'irida': irida, 'kieran': kieran}
 
 
 def save(name, frames):
@@ -1048,5 +1314,8 @@ if __name__ == '__main__':
             save(n, make())
         for n, make in GENV.items():
             save_genv(n, make())
-        save_trainer('warden_ingo', warden_trainer())     # registered with his battles
+        save_trainer('warden_ingo', warden_trainer())
+        save_hisui_fronts()
+        register()
+        register_trainers()
         register()

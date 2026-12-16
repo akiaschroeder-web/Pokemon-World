@@ -65,6 +65,13 @@ static bool32 IsSlideInitalizedOrPlayed(enum BattlerId battler, enum TrainerSlid
 
 static const u8* const sNoTrainerSlides[TRAINER_SLIDE_COUNT] = {0};
 
+// Pokémon World: the Terapagos story (data/scripts/pw_story_terapagos.inc): Kieran's Terapagos, out of control
+static const u8 sText_PwTerapagosOutOfControl[] = _("Terapagos's power is out of control!");
+static const u8* const sPwKieranTeraSlides[TRAINER_SLIDE_COUNT] =
+{
+    [TRAINER_SLIDE_BEFORE_FIRST_TURN] = sText_PwTerapagosOutOfControl,
+};
+
 static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_SLIDE_TABLE_COUNT][TRAINER_SLIDE_COUNT] =
 {
     [DIFFICULTY_NORMAL] =
@@ -133,6 +140,8 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #if TESTING
     return (FlagGet(TESTING_FLAG_TRAINER_SLIDES) ? sTestTrainerSlides[difficulty][trainerId] : NULL);
 #else
+    if (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER) && trainerId == TRAINER_PW_KIERAN_3)
+        return sPwKieranTeraSlides;
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return trainerId < FRONTIER_TRAINER_SLIDE_TABLE_COUNT ? sFrontierTrainerSlides[difficulty][trainerId] : sNoTrainerSlides;
     else

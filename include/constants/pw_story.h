@@ -93,6 +93,25 @@
 #define FLAG_STORY_VIS_GATE_IRIS        (FLAG_STORY_VIS_START + 0x27)  // Iris outside (before and after)
 #define FLAG_STORY_VIS_LEAGUE_ATTENDANT (FLAG_STORY_VIS_START + 0x28)  // the attendant who asks which League
 #define FLAG_STORY_VIS_CHASM_ARVEN      (FLAG_STORY_VIS_START + 0x29)  // Arven and Mabosstiff at the camp (gone after the Unova Shadow chapter: he followed Vesper)
+#define FLAG_STORY_VIS_HISUI_PORTAL     (FLAG_STORY_VIS_START + 0x2A)  // Hisui: the daily portal in the Ho-Oh chamber
+#define FLAG_STORY_VIS_HISUI_HOUSE_VOLO (FLAG_STORY_VIS_START + 0x2B)  // Volo in the Celestic elder's house
+#define FLAG_STORY_VIS_HISUI_SPEAR_VOLO (FLAG_STORY_VIS_START + 0x2C)  // Volo at Spear Pillar
+#define FLAG_STORY_VIS_HISUI_SPEAR      (FLAG_STORY_VIS_START + 0x2D)  // trigger: Spear Pillar's scene
+#define FLAG_STORY_VIS_HISUI_EMMET      (FLAG_STORY_VIS_START + 0x2E)  // Emmet waiting in Nimbasa
+#define FLAG_STORY_VIS_HISUI_WARDEN     (FLAG_STORY_VIS_START + 0x2F)  // Warden Ingo in Nimbasa (the ending)
+#define FLAG_STORY_VIS_HISUI_INGO_HOME  (FLAG_STORY_VIS_START + 0x30)  // Ingo home, in his warden look
+#define FLAG_STORY_VIS_NIMBASA_INGO     (FLAG_STORY_VIS_START + 0x31)  // Nimbasa's own Ingo and Emmet (their own flag, and
+#define FLAG_STORY_VIS_NIMBASA_EMMET    (FLAG_STORY_VIS_START + 0x32)  // away while the story has them elsewhere)
+#define FLAG_STORY_VIS_URSALUNA_PERRIN  (FLAG_STORY_VIS_START + 0x33)  // Ursaluna: Perrin inside Ilex Forest
+#define FLAG_STORY_VIS_URSALUNA         (FLAG_STORY_VIS_START + 0x34)  // Blood Moon Ursaluna in the clearing
+#define FLAG_STORY_VIS_URSALUNA_CLEARING (FLAG_STORY_VIS_START + 0x35) // trigger: the clearing's scene
+#define FLAG_STORY_VIS_OGERPON_DOOR     (FLAG_STORY_VIS_START + 0x36)  // Ogerpon: Carmine and Kieran at the Burned Tower
+#define FLAG_STORY_VIS_OGERPON_THEATER  (FLAG_STORY_VIS_START + 0x37)  // Carmine's daily rematch in the theater
+#define FLAG_STORY_VIS_TERAPAGOS_GYM    (FLAG_STORY_VIS_START + 0x38)  // Terapagos: Kieran in front of Drayden
+#define FLAG_STORY_VIS_TERAPAGOS_CAMP   (FLAG_STORY_VIS_START + 0x39)  // Kieran and the trio at the Giant Chasm camp
+#define FLAG_STORY_VIS_TERAPAGOS_ARVEN  (FLAG_STORY_VIS_START + 0x3A)  // Arven there (before the Unova Shadow story's end)
+#define FLAG_STORY_VIS_TERAPAGOS_CHAMBER (FLAG_STORY_VIS_START + 0x3B) // trigger: the crystal chamber's scene
+#define FLAG_STORY_VIS_TERAPAGOS_THEATER (FLAG_STORY_VIS_START + 0x3C) // Kieran's daily rematch in the theater
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
 
 // ---------------------------------------------------------------- variables (the extra save, storyVars)
@@ -103,7 +122,7 @@
 #define VAR_PW_PALDEA_LEAGUE            (VAR_PW_STORY_START + 0x2)  // Part 4: 1 Juniper called, 2 the Gym Leaders out, 3 Geeta's call, 4 the League open
 #define VAR_PW_PALDEA_LAST_GYM          (VAR_PW_STORY_START + 0x3)  // the last Paldean badge's leader
 #define VAR_PW_LEAGUE_MODE              (VAR_PW_STORY_START + 0x4)  // which League's rooms: 0 Unova's, 1 Paldea's
-#define VAR_PW_HISUI                    (VAR_PW_STORY_START + 0x5)  // 1 the news, 2 the portal opened, 3 Celestic, 4 Spear Pillar done
+#define VAR_PW_HISUI                    (VAR_PW_STORY_START + 0x5)  // 1 the news, 2 the portal opened, 3 Celestic, 4 Spear Pillar done, 5 gone home
 #define VAR_PW_URSALUNA                 (VAR_PW_STORY_START + 0x6)  // 1 Perrin following
 #define VAR_PW_OGERPON                  (VAR_PW_STORY_START + 0x7)  // 1 into the tower
 #define VAR_PW_TERAPAGOS                (VAR_PW_STORY_START + 0x8)  // 1 Drayden's tip, 2 the cave crystallized

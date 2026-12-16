@@ -169,6 +169,90 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_GiantChasm_Z604_EventScript_Npc11",
       "flag": "0x6407"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_TP_TERAPAGOS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TERAPAGOS)",
+      "x": 16,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_TP_CH_KIERAN",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_KIERAN",
+      "x": 16,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_TP_CH_CARMINE",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_CARMINE",
+      "x": 15,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_TP_CH_NEMONA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_NEMONA",
+      "x": 14,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_TP_CH_PENNY",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_PENNY",
+      "x": 16,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_TP_CH_ARVEN",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_ARVEN",
+      "x": 17,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
     }
   ],
   "warp_events": [
@@ -270,6 +354,69 @@
       "var": "0x4C72",
       "var_value": "3",
       "script": "Unova2_GiantChasm_Z604_EventScript_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 22,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_TERAPAGOS_CHAMBER",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_TerapagosChamber"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 22,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_TERAPAGOS_CHAMBER",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_TerapagosChamber"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 22,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_TERAPAGOS_CHAMBER",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_TerapagosChamber"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 22,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_TERAPAGOS_CHAMBER",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_TerapagosChamber"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 22,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_TERAPAGOS_CHAMBER",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_TerapagosChamber"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 22,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_TERAPAGOS_CHAMBER",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_TerapagosChamber"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 22,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_TERAPAGOS_CHAMBER",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_TerapagosChamber"
     }
   ],
   "bg_events": []

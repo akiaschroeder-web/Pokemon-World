@@ -27,6 +27,11 @@
 #include "constants/species.h"
 #include "constants/vars.h"
 #include "constants/pw_shadow.h"
+#include "constants/event_objects.h"
+#include "event_object_movement.h"
+#include "follower_npc.h"
+#include "fieldmap.h"
+#include "overworld.h"
 
 // ---------------------------------------------------------------- level bands (the Paldea story, Parts 1-2)
 // By later Unova's badges: 0-1 badges Lv 14-17, 2 Lv 20-23, 3 Lv 26-29 ... 8 (or the League) Lv 56-60.
@@ -136,13 +141,15 @@ void PW_PaldeaNemonaTrainer(void)
 }
 
 // special: the screen tinted for a scene: VAR_0x8004 = 0 back to normal, 1 the Tera crystal's glow, 2 the Violet
-// Book's violet, 3 static (AI Sada's glitch, brief). A fade in between keeps the tint (fadescreen saves palettes).
+// Book's violet, 3 static (AI Sada's glitch, brief), 4 Celebi's green (the time portal), 5 sepia (Hisui, the past),
+// 6 Giratina's dark purple. A fade in between keeps the tint (fadescreen saves palettes).
 static EWRAM_DATA u16 sTintSaved[PLTT_BUFFER_SIZE] = {0};
 static EWRAM_DATA bool8 sTintOn = FALSE;
 static EWRAM_DATA u16 sTintColour = 0;
 void PW_StoryTint(void)
 {
-    static const u16 sColours[] = {0, RGB(31, 20, 26), RGB(20, 8, 28), RGB(16, 16, 18)};
+    static const u16 sColours[] = {0, RGB(31, 20, 26), RGB(20, 8, 28), RGB(16, 16, 18), RGB(14, 31, 14),
+                                   RGB(26, 20, 11), RGB(10, 2, 14), RGB(20, 2, 4), RGB(12, 26, 31)};   // 7 the blood moon's red, 8 Tera crystal
     u32 k = gSpecialVar_0x8004;
     if (k != 0 && k < ARRAY_COUNT(sColours))
     {
@@ -197,6 +204,110 @@ void PW_PaldeaBadgeWon(void)
     gSpecialVar_Result = (n == 8);
 }
 
+// ---------------------------------------------------------------- side story 3: Hisui
+// Unlocked once Celebi's caught and the Sinnoh and Unova Leagues are both beaten
+static bool32 HisuiUnlocked(void)
+{
+    return FlagGet(FLAG_CAUGHT_CELEBI) && FlagGet(FLAG_SN_GAME_CLEAR) && FlagGet(FLAG_PW_UNOVA_CLEAR);
+}
+
+// special: VAR_RESULT = the story can start (the news on the TV)
+void PW_HisuiUnlocked(void)
+{
+    gSpecialVar_Result = HisuiUnlocked() && VarGet(VAR_PW_HISUI) == 0;
+}
+
+// special: VAR_RESULT = Celebi is in the party
+void PW_HisuiCelebiInParty(void)
+{
+    u32 i;
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_CELEBI
+         && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            gSpecialVar_Result = TRUE;
+}
+
+// special: the clan leaders beside the player for a scene (VAR_0x8004 Adaman's local id, to the left; VAR_0x8005
+// Irida's, to the right); a blocked side puts them a step behind instead
+void PW_HisuiPlaceClans(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x = player->currentCoords.x, y = player->currentCoords.y;
+    s16 ax = x - 1, ay = y, ix = x + 1, iy = y;
+    if (MapGridGetCollisionAt(ax, ay))
+    {
+        ay = y + 1;
+        if (MapGridGetCollisionAt(ax, ay))
+            ax = x;
+    }
+    if (MapGridGetCollisionAt(ix, iy))
+    {
+        iy = y + 1;
+        if (MapGridGetCollisionAt(ix, iy))
+            ix = x;
+    }
+    if (ax == ix && ay == iy)
+        iy++;
+    SetObjEventTemplateCoords(gSpecialVar_0x8004, ax - MAP_OFFSET, ay - MAP_OFFSET);
+    SetObjEventTemplateCoords(gSpecialVar_0x8005, ix - MAP_OFFSET, iy - MAP_OFFSET);
+}
+
+// special: VAR_RESULT = the following NPC is Irida (she walks with the player between the story's scenes)
+void PW_HisuiFollowerIsIrida(void)
+{
+    gSpecialVar_Result = PlayerHasFollowerNPC()
+                      && gObjectEvents[GetFollowerNPCObjectId()].graphicsId == OBJ_EVENT_GFX_PW_SIDE_IRIDA;
+}
+
+extern const u8 PW_Story_EventScript_HisuiPortal[];
+extern const u8 PW_Story_EventScript_HisuiGoingHome[];
+extern const u8 PW_Story_EventScript_HisuiShout[];
+extern const u8 PW_Story_EventScript_HisuiElder[];
+
+// special: VAR_RESULT = the following NPC is Perrin (side story 4)
+void PW_HisuiFollowerIsPerrin(void)
+{
+    gSpecialVar_Result = PlayerHasFollowerNPC()
+                      && gObjectEvents[GetFollowerNPCObjectId()].graphicsId == OBJ_EVENT_GFX_PW_SIDE_PERRIN;
+}
+
+// The scenes that start on arrival (once per visit: they set VAR_TEMP_9): the portal in the Ruins of Alph's Ho-Oh
+// chamber (the chambers map's top left room), the shout in Celestic Town, Volo in the elder's house
+extern const u8 PW_Story_EventScript_OgerponCornered[];
+extern const u8 PW_Story_EventScript_TerapagosGym[];
+extern const u8 PW_Story_EventScript_TerapagosCrystal[];
+static bool32 TerapagosUnlocked(void)
+{
+    return FlagGet(FLAG_PW_OGERPON_DONE) && FlagGet(FLAG_PW_UNOVA2_CLEAR) && FlagGet(FLAG_PW_PALDEA_DONE);
+}
+
+static const u8 *PW_HisuiFrameScript(u16 map)
+{
+    s16 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+    u32 state = VarGet(VAR_PW_HISUI);
+    if (VarGet(VAR_TEMP_9) != 0)
+        return NULL;
+    if (map == MAP_RUINS_OF_ALPH_PUZZLE_AND_REWARD_CHAMBERS_HNS && x < 10 && y < 11)
+    {
+        if (state <= 1 && HisuiUnlocked())
+            return PW_Story_EventScript_HisuiPortal;
+        if (state == 4)
+            return PW_Story_EventScript_HisuiGoingHome;
+    }
+    if (map == MAP_BURNED_TOWER_B1F_HNS && x == 26 && y == 7 && VarGet(VAR_PW_OGERPON) == 1)   // Ogerpon: down the ladder
+        return PW_Story_EventScript_OgerponCornered;
+    if (map == MAP_UNOVA2_OPELUCID_CITY_Z123 && VarGet(VAR_PW_TERAPAGOS) == 0 && TerapagosUnlocked())   // Terapagos
+        return PW_Story_EventScript_TerapagosGym;
+    if ((map == MAP_UNOVA2_GIANT_CHASM_Z234 || map == MAP_UNOVA2_GIANT_CHASM_Z604) && VarGet(VAR_PW_TERAPAGOS) >= 2)
+        return PW_Story_EventScript_TerapagosCrystal;    // the cave crystallized: its tint on every visit
+    if (map == MAP_CELESTIC_TOWN && state == 2)
+        return PW_Story_EventScript_HisuiShout;
+    if (map == MAP_CELESTIC_TOWN_HOUSE2 && state == 2)
+        return PW_Story_EventScript_HisuiElder;
+    return NULL;
+}
+
 // TryRunOnFrameMapScript: Part 4's scenes that wait for the player: Juniper's call (anywhere outdoors in later Unova,
 // once the Paldea story's done and the player is Unova's Champion) and Geeta in Juniper's lab
 extern const u8 PW_Story_EventScript_JuniperCall[];
@@ -207,6 +318,9 @@ const u8 *PW_StoryFrameScript(void)
 {
     u8 group = gSaveBlock1Ptr->location.mapGroup;
     u16 map = (group << 8) | gSaveBlock1Ptr->location.mapNum;
+    const u8 *hisui = PW_HisuiFrameScript(map);
+    if (hisui != NULL)
+        return hisui;
     if (group < 128 || group > 133)
         return NULL;
     if (VarGet(VAR_PW_PALDEA_LEAGUE) == 0 && FlagGet(FLAG_PW_PALDEA_DONE) && FlagGet(FLAG_PW_UNOVA2_CLEAR)
@@ -323,11 +437,29 @@ static const u16 sParadoxFuture[] =
     SPECIES_IRON_THORNS, SPECIES_IRON_VALIANT,
 };
 
+// Hisui (side story 3): after the portal (FLAG_PW_HISUI_WILD) the Hisuian Pokémon that ran out of it live in Sinnoh:
+// a fifth of its wild encounters, at the encounter's level
+static const u16 sHisuiLand[] =
+{
+    SPECIES_GROWLITHE_HISUI, SPECIES_VOLTORB_HISUI, SPECIES_WYRDEER, SPECIES_KLEAVOR, SPECIES_SNEASEL_HISUI,
+    SPECIES_ZORUA_HISUI,
+};
+static const u16 sHisuiCave[] = {SPECIES_SNEASEL_HISUI, SPECIES_SLIGGOO_HISUI, SPECIES_VOLTORB_HISUI};
+static const u16 sHisuiWater[] = {SPECIES_QWILFISH_HISUI, SPECIES_BASCULIN_WHITE_STRIPED, SPECIES_BASCULEGION_M};
+
 u16 PW_StoryWild(u16 species, u8 *level)
 {
     bool32 water = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) || gIsFishingEncounter;
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
 
+    if (GetCurrentRegion() == REGION_SINNOH && FlagGet(FLAG_PW_HISUI_WILD) && Random() % 5 == 0)
+    {
+        if (water)
+            return sHisuiWater[Random() % ARRAY_COUNT(sHisuiWater)];
+        if (gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+            return sHisuiCave[Random() % ARRAY_COUNT(sHisuiCave)];
+        return sHisuiLand[Random() % ARRAY_COUNT(sHisuiLand)];
+    }
     if (gSaveBlock1Ptr->location.mapGroup < 128 || gSaveBlock1Ptr->location.mapGroup > 133)   // later Unova only
         return species;
     if (map == MAP_UNOVA2_GIANT_CHASM_Z232 && !water && FlagGet(FLAG_PW_PALDEA_PARADOX) && Random() % 3 == 0)
@@ -392,6 +524,29 @@ bool8 PW_StoryVisFlag(u16 id)
 {
     switch (id)
     {
+    // Ogerpon (side story 5)
+    case FLAG_STORY_VIS_OGERPON_DOOR:       // at the Burned Tower once the player's Johto's Champion
+        return !(FlagGet(FLAG_HNS_IS_CHAMPION) && VarGet(VAR_PW_OGERPON) == 0);
+    case FLAG_STORY_VIS_OGERPON_THEATER:    // the theater rematch, but not while Kieran's away in Unova
+        return !(FlagGet(FLAG_PW_OGERPON_DONE) && (VarGet(VAR_PW_TERAPAGOS) == 0 || FlagGet(FLAG_PW_TERAPAGOS_DONE)));
+    // Terapagos (side story 6)
+    case FLAG_STORY_VIS_TERAPAGOS_GYM:
+        return !(TerapagosUnlocked() && VarGet(VAR_PW_TERAPAGOS) == 0);
+    case FLAG_STORY_VIS_TERAPAGOS_CAMP:
+        return VarGet(VAR_PW_TERAPAGOS) != 1;
+    case FLAG_STORY_VIS_TERAPAGOS_ARVEN:
+        return VarGet(VAR_PW_TERAPAGOS) != 1 || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
+    case FLAG_STORY_VIS_TERAPAGOS_CHAMBER:
+        return VarGet(VAR_PW_TERAPAGOS) != 2;
+    case FLAG_STORY_VIS_TERAPAGOS_THEATER:
+        return !FlagGet(FLAG_PW_TERAPAGOS_DONE);
+    // Blood Moon Ursaluna (side story 4)
+    case FLAG_STORY_VIS_URSALUNA_PERRIN:    // in Ilex Forest after the Hisui story, until she joins the player
+        return !(FlagGet(FLAG_PW_HISUI_DONE) && VarGet(VAR_PW_URSALUNA) == 0);
+    case FLAG_STORY_VIS_URSALUNA:           // in the clearing from Perrin's search on, until caught
+        return !(VarGet(VAR_PW_URSALUNA) >= 1 && !FlagGet(FLAG_PW_URSALUNA_CAUGHT));
+    case FLAG_STORY_VIS_URSALUNA_CLEARING:
+        return VarGet(VAR_PW_URSALUNA) != 1;
     case FLAG_STORY_VIS_PALDEA_DOCKS:   // the trio on Castelia's pier: later Unova, until they've met the player
         return !(FlagGet(FLAG_PW_UNOVA_TIME_SKIP) && VarGet(VAR_PW_PALDEA_STATE) == 0);
     case FLAG_STORY_VIS_PALDEA_VIRBANK:     // Part 2's stops: the trail open, the stop not done
@@ -444,6 +599,24 @@ bool8 PW_StoryVisFlag(u16 id)
         return !(FlagGet(FLAG_PW_PALDEA_FUTURE) && !FlagGet(FLAG_PW_PALDEA_MIRAIDON) && !FlagGet(FLAG_PW_PALDEA_MIRAIDON_ROAR));
     case FLAG_STORY_VIS_RIFT:
         return !(VarGet(VAR_PW_PALDEA_STATE) >= 3 && !FlagGet(FLAG_PW_PALDEA_FUTURE) && CheckBagHasItem(ITEM_VIOLET_BOOK, 1));
+    // Hisui (side story 3)
+    case FLAG_STORY_VIS_HISUI_PORTAL:       // once a day after the clan leaders went home
+        return !(FlagGet(FLAG_PW_HISUI_DONE) && !FlagGet(FLAG_PW_HISUI_PAST_DAILY));
+    case FLAG_STORY_VIS_HISUI_HOUSE_VOLO:
+        return VarGet(VAR_PW_HISUI) != 2;
+    case FLAG_STORY_VIS_HISUI_SPEAR_VOLO:
+    case FLAG_STORY_VIS_HISUI_SPEAR:
+        return VarGet(VAR_PW_HISUI) != 3;
+    case FLAG_STORY_VIS_HISUI_EMMET:        // waiting from the news until Ingo's home
+        return !(VarGet(VAR_PW_HISUI) >= 1 && !FlagGet(FLAG_PW_INGO_HOME));
+    case FLAG_STORY_VIS_HISUI_WARDEN:
+        return !(FlagGet(FLAG_PW_HISUI_DONE) && !FlagGet(FLAG_PW_INGO_HOME));
+    case FLAG_STORY_VIS_HISUI_INGO_HOME:
+        return !FlagGet(FLAG_PW_INGO_HOME) || FlagGet(0x62FC);
+    case FLAG_STORY_VIS_NIMBASA_INGO:       // Nimbasa's own Ingo: gone from the news on (the story's Ingo takes over)
+        return FlagGet(0x62FC) || VarGet(VAR_PW_HISUI) >= 1;
+    case FLAG_STORY_VIS_NIMBASA_EMMET:      // Nimbasa's own Emmet: back once Ingo's home
+        return FlagGet(0x62FC) || (VarGet(VAR_PW_HISUI) >= 1 && !FlagGet(FLAG_PW_INGO_HOME));
     case FLAG_STORY_VIS_PALDEA_LACUNOSA:    // the last stop: after the other six
     {
         u32 i;

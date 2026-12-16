@@ -5340,6 +5340,60 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideSada = {
     .images = sPicTable_PwSideSada,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideAdaman = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_ADAMAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_PwPaldeaFacingEast,
+    .images = sPicTable_PwSideAdaman,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideIrida = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_IRIDA,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_PwPaldeaFacingEast,
+    .images = sPicTable_PwSideIrida,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideKieran = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_KIERAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_PwPaldeaFacingEast,
+    .images = sPicTable_PwSideKieran,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideWardenIngoUnova = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_WARDEN_INGO_UNOVA,

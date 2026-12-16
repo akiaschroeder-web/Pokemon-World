@@ -71,22 +71,10 @@ CelesticTown_House2_Text_PtNpc2:
 	.string "of time and space.$"
 
 CelesticTown_House2_EventScript_PtNpc2::
-	@ Pokémon World: once you've beaten Sinnoh's Elite Four, Cynthia's grandmother gives you the Azure Flute
-	goto_if_unset FLAG_SN_GAME_CLEAR, CelesticTown_House2_EventScript_PtNpc2_Book
-	goto_if_set PW_FLAG_AZURE_FLUTE, CelesticTown_House2_EventScript_PtNpc2_After
-	lock
-	faceplayer
-	msgbox CelesticTown_House2_Text_AzureFlute1, MSGBOX_DEFAULT
-	giveitem ITEM_AZURE_FLUTE
-	goto_if_eq VAR_RESULT, FALSE, CelesticTown_House2_EventScript_PtNpc2_Release
-	setflag PW_FLAG_AZURE_FLUTE
-	msgbox CelesticTown_House2_Text_AzureFlute2, MSGBOX_DEFAULT
-CelesticTown_House2_EventScript_PtNpc2_Release:
-	release
-	end
-CelesticTown_House2_EventScript_PtNpc2_After:
-	msgbox CelesticTown_House2_Text_AzureFlute2, MSGBOX_NPC
-	end
+	@ Pokémon World: the Hisui story (data/scripts/pw_story_hisui.inc): she no longer hands the Azure Flute out
+	@ (Volo takes it from her shelf); once Arceus is dealt with, the player can bring it back
+	call PW_Story_EventScript_HisuiElderFlute
+	goto CelesticTown_House2_EventScript_PtNpc2_Book
 CelesticTown_House2_EventScript_PtNpc2_Book:
 	msgbox CelesticTown_House2_Text_PtNpc2, MSGBOX_NPC
 	end

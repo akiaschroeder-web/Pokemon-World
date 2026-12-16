@@ -149,6 +149,18 @@ artist not marked):
 - AI Sada's overworld (`pw_side/sada.png`): her hair from **Mid117**'s Gen IV-style Sada sheet
   (`graphics/paldea_wip/source/sada_gen4_mid117.png`, marked "give credit if used") shrunk to a Gen 3 head, on the Hex
   Maniac's Gen 3 overworld (Game Freak) in her lab coat's colours.
+- Adaman and Irida (the Hisui story): their overworlds' hair cut from a Gen V-style sheet given by the owner
+  (`graphics/side_story_wip/source/adaman_irida_overworld.png`; artist not marked), at its own size, on the Psychic's
+  and the Lass's Gen 3 overworlds (Game Freak) in their outfits' colours. Their trainer pictures are read back from
+  images given by the owner (`adaman_irida_fronts.jpg`, `irida_front.png`; artist not marked) to the pixels they were
+  drawn with (`graphics/trainers/front_pics/pw_side/`).
+- Volo's trainer pictures (his merchant's coat, and his true self at Spear Pillar): read back from an image given by
+  the owner (`volo_fronts.jpg`; artist not marked) and shrunk to 96 pixels tall.
+- Kieran's overworld (the Ogerpon and Terapagos stories): his hair cut from a Gen V-style sheet given by the owner
+  (`graphics/side_story_wip/source/kieran_overworld.png`; artist not marked), at its own size, on the Youngster's
+  Gen 3 overworld (Game Freak) in his jacket's and shorts' colours.
+- Perrin's, Carmine's and Kieran's trainer pictures: read back to the pixels they were drawn with from an image given
+  by the owner (`kitakami_blueberry_fronts.png`; artist not marked), kept at their own size.
 
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges

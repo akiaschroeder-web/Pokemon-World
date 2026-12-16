@@ -118,6 +118,8 @@ Scene("Ruins of Alph — the portal", "Ruins of Alph, the Ho-Oh chamber (room pr
 ]),
 
 Scene("Celestic Town — the Azure Flute", "Celestic Town, the elder's house", [
+    T("Hisui_Shout",
+      (None, "Someone is shouting in the house up the hill!")),
     N("The elder's existing Azure Flute function is removed: she no longer hands the flute out. Trigger: enter "
       "Celestic Town with VAR_PW_HISUI 2. A shout from the elder's house [emote !] over the player and both "
       "followers. Inside, the elder stands by her table; Volo stands by the back shelf "
@@ -163,7 +165,14 @@ Scene("Spear Pillar — the stairs", "Spear Pillar", [
     N("In battle, NEW: when Giratina (Altered) is knocked out, it doesn't faint. The battle screen darkens "
       "[palette tint, dark purple] and shakes [ShakeScreen]; Giratina's HP bar refills to full; it changes to "
       "Origin Forme (the form change animation) [cry: Giratina] and the battle goes on. Volo has 7 Pokémon; "
-      "the rule allows it for him only."),
+      "the rule allows it for him only. As built: his six, then Giratina (Altered) in a battle of its own, and when it "
+      "falls the screen darkens and shakes and it comes back in its Origin Forme for one more (a party holds six)."),
+    T("Hisui_VoloSixDown",
+      ("VOLO", "Splendid... But my old friend isn't done with you yet. Come out, Giratina!")),
+    T("Hisui_GiratinaDown",
+      ("VOLO", "Giratina! ...Ha. Ha ha. Not yet!")),
+    T("Hisui_GiratinaRises",
+      (None, "Giratina won't stay down! It rose again in its Origin Forme!")),
     N("After the battle: a roar from the top of the stairs [cry: Arceus] [ShakeScreen]. A bright light at the "
       "top of the stairs [FLDEFF_RAYQUAZA_SPOTLIGHT]; Arceus's overworld walks down to the foot of the stairs "
       "[walk, slow]. Everyone [emote !!]."),
@@ -199,8 +208,13 @@ Scene("Ruins of Alph — going home", "Ruins of Alph, the Ho-Oh chamber", [
       ("IRIDA", "If that Celebi ever opens this door again... come and visit. We'll want a rematch."),
       N("Adaman and Irida walk into the portal [walk] and disappear. The portal closes [NEW: time portal "
         "shrinking away]; the tint fades. Celebi returns to its Poké Ball.")),
+    T("Hisui_NeedCelebi",
+      ("IRIDA", "The rift won't open by itself. We need that Celebi of yours, {PLAYER}.")),
+    N("Hisui_NeedCelebi when Celebi isn't in the party; the scene waits for the next visit."),
     N("FLAG_PW_HISUI_DONE is set (this unlocks Ingo's ending and Blood Moon Ursaluna). From the next day on, "
       "the portal opens in this chamber once a day."),
+    T("Hisui_PortalHint",
+      (None, "The rift to the past is open. Step through?")),
 ]),
 
 Scene("Ruins of Alph — the daily portal", "Ruins of Alph, the Ho-Oh chamber; its past version", [

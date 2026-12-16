@@ -1,5 +1,6 @@
 EventScript_TV::
 	lockall
+	call PW_Story_EventScript_HisuiNews   @ Pokémon World: the Hisui story's news (data/scripts/pw_story_hisui.inc)
 	incrementgamestat GAME_STAT_WATCHED_TV
 	special ResetTVShowState
 	specialvar VAR_RESULT, CheckForPlayersHouseNews

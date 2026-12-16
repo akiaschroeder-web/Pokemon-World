@@ -154,6 +154,10 @@ PW_Text_Hisui_OnTheWay::
 	.string "{PLAYER} said. Volo will already be\l"
 	.string "there.$"
 
+PW_Text_Hisui_Shout::
+	.string "Someone is shouting in the house up\n"
+	.string "the hill!$"
+
 PW_Text_Hisui_Elder::
 	.string "ELDER: Young man, put that back! That\n"
 	.string "flute has been in this town for longer\l"
@@ -216,6 +220,17 @@ PW_Text_Hisui_VoloSpear_Defeat::
 PW_Text_Hisui_VoloSpear_After::
 	.string "VOLO: All of that, for nothing...$"
 
+PW_Text_Hisui_VoloSixDown::
+	.string "VOLO: Splendid... But my old friend isn't\n"
+	.string "done with you yet. Come out, Giratina!$"
+
+PW_Text_Hisui_GiratinaDown::
+	.string "VOLO: Giratina! ...Ha. Ha ha. Not yet!$"
+
+PW_Text_Hisui_GiratinaRises::
+	.string "Giratina won't stay down! It rose again\n"
+	.string "in its Origin Forme!$"
+
 PW_Text_Hisui_Judgment::
 	.string "VOLO: Arceus... At last. Look at me. I\n"
 	.string "came all this way for you!$"
@@ -250,6 +265,14 @@ PW_Text_Hisui_GoingHome_2::
 	.string "IRIDA: If that Celebi ever opens this\n"
 	.string "door again... come and visit. We'll want\l"
 	.string "a rematch.$"
+
+PW_Text_Hisui_NeedCelebi::
+	.string "IRIDA: The rift won't open by itself. We\n"
+	.string "need that Celebi of yours, {PLAYER}.$"
+
+PW_Text_Hisui_PortalHint::
+	.string "The rift to the past is open. Step\n"
+	.string "through?$"
 
 PW_Text_Hisui_PastHello::
 	.string "ADAMAN: {PLAYER}! You came back! Irida,\n"

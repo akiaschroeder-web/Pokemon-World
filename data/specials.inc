@@ -730,6 +730,11 @@ gSpecials::
 	def_special PW_PaldeaTeraStop
 	def_special PW_PaldeaNemonaTrainer
 	def_special PW_StoryTint
+	def_special PW_HisuiUnlocked
+	def_special PW_HisuiCelebiInParty
+	def_special PW_HisuiFollowerIsIrida
+	def_special PW_HisuiPlaceClans
+	def_special PW_HisuiFollowerIsPerrin
 	def_special PW_ParadoxStatic
 	def_special PW_ParadoxStaticCaught
 	def_special PW_PaldeaBadgeWon

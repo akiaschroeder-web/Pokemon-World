@@ -52,6 +52,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CelesticTown_House2_EventScript_PtNpc3",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_HISUI_HOUSE_VOLO",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_VOLO",
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_HISUI_HOUSE_VOLO"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_HISUI_HOUSE_ADAMAN",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_ADAMAN",
+      "x": 7,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_HISUI_HOUSE_IRIDA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_IRIDA",
+      "x": 8,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
     }
   ],
   "warp_events": [

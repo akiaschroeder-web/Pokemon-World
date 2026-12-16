@@ -109,6 +109,47 @@ TRAINERS = [
             [mon('SPECIES_NOIVERN', 78), mon('SPECIES_DRAGALGE', 78), mon('SPECIES_DRAGONITE', 79), mon('SPECIES_HAXORUS', 80), mon('SPECIES_FLAPPLE', 81), mon('SPECIES_BAXCALIBUR', 81, tera='Dragon')]),
     trainer('TRAINER_PW_PALDEA_GEETA', 'Geeta', 'TRAINER_CLASS_CHAMPION', 'TRAINER_PIC_PW_PALDEA_GEETA', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
             [mon('SPECIES_SALAMENCE', 82), mon('SPECIES_GALLADE', 82), mon('SPECIES_DONDOZO', 83), mon('SPECIES_AVALUGG', 84), mon('SPECIES_ESPATHRA', 85), mon('SPECIES_KINGAMBIT', 85, tera='Dark')]),
+    # Side story 3, Hisui: Volo at Celestic (Lv 72-75) and at Spear Pillar (76-80): his Legends: Arceus team, then
+    # Giratina, which rises again in its Origin Forme (a battle of its own each: a party holds six); Irida and
+    # Adaman's daily battle in the past (74-78); Emmet and Warden Ingo (78-82). The clan leaders' and the Subway
+    # Bosses' teams are picks (the script names their Legends: Arceus and Battle Subway teams, not the members)
+    trainer('TRAINER_PW_VOLO_1', 'Volo', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_VOLO', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_SPIRITOMB', 72), mon('SPECIES_ROSERADE', 72), mon('SPECIES_TOGEKISS', 73), mon('SPECIES_LUCARIO', 73),
+             mon('SPECIES_ARCANINE_HISUI', 74), mon('SPECIES_GARCHOMP', 75)]),
+    trainer('TRAINER_PW_VOLO_2', 'Volo', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_VOLO_TRUE', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_SPIRITOMB', 76), mon('SPECIES_ROSERADE', 76), mon('SPECIES_TOGEKISS', 77), mon('SPECIES_LUCARIO', 77),
+             mon('SPECIES_ARCANINE_HISUI', 78), mon('SPECIES_GARCHOMP', 79)]),
+    trainer('TRAINER_PW_VOLO_GIRATINA', 'Volo', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_VOLO_TRUE', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_GIRATINA', 80)]),
+    trainer('TRAINER_PW_VOLO_GIRATINA_ORIGIN', 'Volo', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_VOLO_TRUE', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_GIRATINA_ORIGIN', 80, item='Griseous Core')]),
+    trainer('TRAINER_PW_ADAMAN', 'Adaman', 'TRAINER_CLASS_LEADER', 'TRAINER_PIC_PW_SIDE_ADAMAN', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_WYRDEER', 75), mon('SPECIES_GOODRA_HISUI', 76), mon('SPECIES_LEAFEON', 78)]),
+    trainer('TRAINER_PW_IRIDA', 'Irida', 'TRAINER_CLASS_LEADER', 'TRAINER_PIC_PW_SIDE_IRIDA', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
+            [mon('SPECIES_BASCULEGION_M', 74), mon('SPECIES_AVALUGG_HISUI', 76), mon('SPECIES_GLACEON', 78)]),
+    trainer('TRAINER_PW_INGO', 'Ingo', 'TRAINER_CLASS_SUBWAY_BOSS_BW', 'TRAINER_PIC_PW_SIDE_WARDEN_INGO', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_TANGROWTH', 79), mon('SPECIES_MACHAMP', 80), mon('SPECIES_GLISCOR', 82)]),
+    trainer('TRAINER_PW_EMMET', 'Emmet', 'TRAINER_CLASS_SUBWAY_BOSS_BW', 'TRAINER_PIC_B2_92', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_ARCHEOPS', 78), mon('SPECIES_ESCAVALIER', 80), mon('SPECIES_EELEKTROSS', 82)]),
+    # side story 5, Ogerpon: Carmine and Kieran (Kitakami), and Team Rocket's leftover (levels proposed)
+    trainer('TRAINER_PW_CARMINE_1', 'Carmine', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_CARMINE', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
+            [mon('SPECIES_SHIFTRY', 55), mon('SPECIES_NINJASK', 56), mon('SPECIES_TALONFLAME', 57), mon('SPECIES_SINISTCHA', 58)]),
+    trainer('TRAINER_PW_CARMINE_2', 'Carmine', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_CARMINE', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
+            [mon('SPECIES_SHIFTRY', 68), mon('SPECIES_NINJASK', 68), mon('SPECIES_TALONFLAME', 69), mon('SPECIES_GRIMMSNARL', 69), mon('SPECIES_SINISTCHA', 70)]),
+    trainer('TRAINER_PW_OGERPON_GRUNT', 'Grunt', 'TRAINER_CLASS_TEAM_ROCKET_FRLG', 'TRAINER_PIC_ROCKET_GRUNT_M_FRLG', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_GOLBAT', 52), mon('SPECIES_ARBOK', 53), mon('SPECIES_WEEZING', 54)]),
+    trainer('TRAINER_PW_KIERAN_1', 'Kieran', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_KIERAN', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_LUDICOLO', 56), mon('SPECIES_MAMOSWINE', 57), mon('SPECIES_POLTEAGEIST', 57), mon('SPECIES_DIPPLIN', 59)]),
+    # side story 6, Terapagos: Kieran's Blueberry Academy team, Terapagos alone (Stellar; its power out of control:
+    # +3 to every stat, data/scripts/pw_story_terapagos.inc), and his daily rematch in Ecruteak (levels proposed)
+    trainer('TRAINER_PW_KIERAN_2', 'Kieran', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_KIERAN', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_SINISTCHA', 80), mon('SPECIES_INCINEROAR', 81), mon('SPECIES_KINGAMBIT', 82), mon('SPECIES_DRAGONITE', 83),
+             mon('SPECIES_HYDRAPPLE', 84, tera='Dragon')]),
+    trainer('TRAINER_PW_KIERAN_3', 'Kieran', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_KIERAN', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_TERAPAGOS', 85, tera='Stellar')]),
+    trainer('TRAINER_PW_KIERAN_4', 'Kieran', 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_PIC_PW_SIDE_KIERAN', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_SINISTCHA', 82), mon('SPECIES_INCINEROAR', 83), mon('SPECIES_KINGAMBIT', 84), mon('SPECIES_DRAGONITE', 85),
+             mon('SPECIES_HYDRAPPLE', 86, tera='Dragon')]),
 ]
 
 # ---------------------------------------------------------------- battle partners
@@ -254,8 +295,108 @@ PEOPLE.setdefault('Unova2_PokemonLeague_Z136', []).extend([
     ('ATTENDANT', 'OBJ_EVENT_GFX_UNOVA2_OBJ32', 30, 48, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Story_EventScript_LeagueAttendant',
      'FLAG_STORY_VIS_LEAGUE_ATTENDANT'),
 ])
+# Side story 3, Hisui. The Ruins of Alph's Ho-Oh chamber (the top left room of the chambers map): Celebi, the
+# portal, the Hisuian Pokémon, Volo, Ingo and the clan leaders come and go in its scenes; the portal stands there
+# once a day after the story, and the clan leaders with it in the past
+HISUI_RUN = [('HISUI_GROWLITHE', 'GROWLITHE_HISUI'), ('HISUI_VOLTORB', 'VOLTORB_HISUI'), ('HISUI_WYRDEER', 'WYRDEER'),
+             ('HISUI_KLEAVOR', 'KLEAVOR'), ('HISUI_QWILFISH', 'QWILFISH_HISUI'), ('HISUI_BASCULEGION', 'BASCULEGION_M')]
+PEOPLE['RuinsOfAlph_PuzzleAndRewardChambers_Hns'] = [
+    ('HISUI_CELEBI', 'OBJ_EVENT_GFX_SPECIES(CELEBI)', 4, 8, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('HISUI_PORTAL', 'OBJ_EVENT_GFX_PW_ALOLA_ULTRA_WORMHOLE', 5, 5, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_HisuiPastPortal',
+     'FLAG_STORY_VIS_HISUI_PORTAL'),
+    ('HISUI_VOLO', 'OBJ_EVENT_GFX_PW_SIDE_VOLO', 5, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ('HISUI_ADAMAN', 'OBJ_EVENT_GFX_PW_SIDE_ADAMAN', 5, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ('HISUI_IRIDA', 'OBJ_EVENT_GFX_PW_SIDE_IRIDA', 5, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ('HISUI_INGO', 'OBJ_EVENT_GFX_PW_SIDE_WARDEN_INGO', 5, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+] + [(k, f'OBJ_EVENT_GFX_SPECIES({sp})', 5, 6, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE) for k, sp in HISUI_RUN]
+# Celestic Town, the elder's house: Volo by the back shelf; the clan leaders join the scene beside the player
+PEOPLE['CelesticTown_House2'] = [
+    ('HISUI_HOUSE_VOLO', 'OBJ_EVENT_GFX_PW_SIDE_VOLO', 10, 2, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_STORY_VIS_HISUI_HOUSE_VOLO'),
+    ('HISUI_HOUSE_ADAMAN', 'OBJ_EVENT_GFX_PW_SIDE_ADAMAN', 7, 7, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('HISUI_HOUSE_IRIDA', 'OBJ_EVENT_GFX_PW_SIDE_IRIDA', 8, 7, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+]
+# Spear Pillar: Volo where the stairs of light appear; the clan leaders beside the player; Arceus comes down
+PEOPLE['SpearPillar'] = [
+    ('HISUI_SPEAR_VOLO', 'OBJ_EVENT_GFX_PW_SIDE_VOLO', 14, 11, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_STORY_VIS_HISUI_SPEAR_VOLO'),
+    ('HISUI_SPEAR_ADAMAN', 'OBJ_EVENT_GFX_PW_SIDE_ADAMAN', 13, 17, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('HISUI_SPEAR_IRIDA', 'OBJ_EVENT_GFX_PW_SIDE_IRIDA', 15, 17, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('HISUI_ARCEUS', 'OBJ_EVENT_GFX_SPECIES(ARCEUS)', 14, 7, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+]
+# Nimbasa City (later Unova), outside the Battle Subway: Emmet waiting while Ingo's missing, Warden Ingo back for the
+# ending, and Ingo (in his warden look) where he stood once he's home
+PEOPLE.setdefault('Unova2_NimbasaCity', []).extend([
+    ('HISUI_EMMET', 'OBJ_EVENT_GFX_UNOVA2_OBJ107', 39, 45, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_HisuiEmmet',
+     'FLAG_STORY_VIS_HISUI_EMMET'),
+    ('HISUI_WARDEN', 'OBJ_EVENT_GFX_PW_SIDE_WARDEN_INGO_UNOVA', 37, 45, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Story_EventScript_HisuiEmmet',
+     'FLAG_STORY_VIS_HISUI_WARDEN'),
+    ('HISUI_INGO_HOME', 'OBJ_EVENT_GFX_PW_SIDE_WARDEN_INGO_UNOVA', 37, 45, 'MOVEMENT_TYPE_FACE_DOWN',
+     'Unova2_NimbasaCity_EventScript_Npc6', 'FLAG_STORY_VIS_HISUI_INGO_HOME'),
+])
+# Side story 4, Blood Moon Ursaluna: Perrin just inside Ilex Forest from Azalea Town; Ursaluna in the dead-end
+# clearing north-east of the shrine (35-37, 31-32), where the scene starts on its bottom row
+PEOPLE.setdefault('IlexForest_Hns', []).extend([
+    ('URSALUNA_PERRIN', 'OBJ_EVENT_GFX_PW_SIDE_PERRIN', 22, 60, 'MOVEMENT_TYPE_FACE_UP', 'PW_Story_EventScript_UrsalunaPerrin',
+     'FLAG_STORY_VIS_URSALUNA_PERRIN'),
+    ('URSALUNA_PERRIN_SCENE', 'OBJ_EVENT_GFX_PW_SIDE_PERRIN', 35, 33, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('URSALUNA', 'OBJ_EVENT_GFX_SPECIES(URSALUNA_BLOODMOON)', 36, 31, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_UrsalunaAgain',
+     'FLAG_STORY_VIS_URSALUNA'),
+])
+
+# Side story 5, Ogerpon: Carmine and Kieran at the Burned Tower's door; the scene on B1F (by the ladder down); Carmine's
+# daily rematch in the theater
+PEOPLE.setdefault('EcruteakCity_Hns', []).extend([
+    ('OGERPON_KIERAN', 'OBJ_EVENT_GFX_PW_SIDE_KIERAN', 22, 15, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_STORY_VIS_OGERPON_DOOR'),
+    ('OGERPON_CARMINE', 'OBJ_EVENT_GFX_PW_SIDE_CARMINE', 22, 16, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_OgerponDoor',
+     'FLAG_STORY_VIS_OGERPON_DOOR'),
+])
+PEOPLE.setdefault('BurnedTower_B1F_Hns', []).extend([
+    ('OGERPON', 'OBJ_EVENT_GFX_SPECIES(OGERPON)', 26, 12, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('OGERPON_GRUNT', 'OBJ_EVENT_GFX_ROCKET_M', 26, 11, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ('OGERPON_B1_KIERAN', 'OBJ_EVENT_GFX_PW_SIDE_KIERAN', 24, 8, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+    ('OGERPON_B1_CARMINE', 'OBJ_EVENT_GFX_PW_SIDE_CARMINE', 24, 9, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+])
+PEOPLE.setdefault('EcruteakCity_Theater_Hns', []).extend([
+    ('OGERPON_THEATER_CARMINE', 'OBJ_EVENT_GFX_PW_SIDE_CARMINE', 10, 13, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_OgerponTheater',
+     'FLAG_STORY_VIS_OGERPON_THEATER'),
+])
+
+# Side story 6, Terapagos: Kieran in front of Drayden (Opelucid Gym's hall, Z123); Kieran pressing the trio at the
+# Giant Chasm camp (Z232; Arven only before the Unova Shadow story's done); the crystal chamber (Z604, Kyurem's old
+# cave, its walls tinted); Kieran in Ecruteak's theater afterwards
+PEOPLE.setdefault('Unova2_OpelucidCity_Z123', []).extend([
+    ('TP_GYM_KIERAN', 'OBJ_EVENT_GFX_PW_SIDE_KIERAN', 9, 10, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_STORY_VIS_TERAPAGOS_GYM'),
+])
+PEOPLE.setdefault('Unova2_GiantChasm_Z232', []).extend([
+    ('TP_NEMONA', 'OBJ_EVENT_GFX_PW_PALDEA_NEMONA', 49, 45, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_STORY_VIS_TERAPAGOS_CAMP'),
+    ('TP_PENNY', 'OBJ_EVENT_GFX_PW_PALDEA_PENNY', 50, 46, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_STORY_VIS_TERAPAGOS_CAMP'),
+    ('TP_ARVEN', 'OBJ_EVENT_GFX_PW_PALDEA_ARVEN', 53, 45, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', 'FLAG_STORY_VIS_TERAPAGOS_ARVEN'),
+    ('TP_KIERAN', 'OBJ_EVENT_GFX_PW_SIDE_KIERAN', 51, 47, 'MOVEMENT_TYPE_FACE_UP', '0x0', 'FLAG_STORY_VIS_TERAPAGOS_CAMP'),
+    ('TP_CARMINE', 'OBJ_EVENT_GFX_PW_SIDE_CARMINE', 45, 47, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', SCENE),
+])
+PEOPLE.setdefault('Unova2_GiantChasm_Z604', []).extend([
+    ('TP_TERAPAGOS', 'OBJ_EVENT_GFX_SPECIES(TERAPAGOS)', 16, 15, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ('TP_CH_KIERAN', 'OBJ_EVENT_GFX_PW_SIDE_KIERAN', 16, 17, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('TP_CH_CARMINE', 'OBJ_EVENT_GFX_PW_SIDE_CARMINE', 15, 26, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('TP_CH_NEMONA', 'OBJ_EVENT_GFX_PW_PALDEA_NEMONA', 14, 26, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('TP_CH_PENNY', 'OBJ_EVENT_GFX_PW_PALDEA_PENNY', 16, 26, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('TP_CH_ARVEN', 'OBJ_EVENT_GFX_PW_PALDEA_ARVEN', 17, 26, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+])
+PEOPLE.setdefault('EcruteakCity_Theater_Hns', []).extend([
+    ('TP_THEATER_KIERAN', 'OBJ_EVENT_GFX_PW_SIDE_KIERAN', 11, 13, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_TerapagosTheater',
+     'FLAG_STORY_VIS_TERAPAGOS_THEATER'),
+])
+
+# (map, object index) -> (its own flag, the story's): the story's flag reads the own one too (src/pw_story.c)
+FLAGS = {('Unova2_NimbasaCity', 6): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_INGO'),
+         ('Unova2_NimbasaCity', 7): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_EMMET')}
+
 # map -> [(x, y, flag, script)]: the trigger runs while the flag reads FALSE
 TRIGGERS = {
+    'SpearPillar': [(x, 17, 'FLAG_STORY_VIS_HISUI_SPEAR', 'PW_Story_EventScript_HisuiSpear') for x in range(8, 21)],
+    'IlexForest_Hns': [(x, 32, 'FLAG_STORY_VIS_URSALUNA_CLEARING', 'PW_Story_EventScript_UrsalunaFound') for x in (35, 36, 37)],
+    'EcruteakCity_Hns': [(22, 17, 'FLAG_STORY_VIS_OGERPON_DOOR', 'PW_Story_EventScript_OgerponDoor')],
+    'Unova2_GiantChasm_Z232': [(x, 48, 'FLAG_STORY_VIS_TERAPAGOS_CAMP', 'PW_Story_EventScript_TerapagosCamp') for x in range(46, 54)],
+    'Unova2_GiantChasm_Z604': [(x, 22, 'FLAG_STORY_VIS_TERAPAGOS_CHAMBER', 'PW_Story_EventScript_TerapagosChamber') for x in range(12, 19)],
     'Unova2_GiantChasm_Z231': [(x, 56, 'FLAG_STORY_VIS_KORAIDON_ROAR', 'PW_Story_EventScript_KoraidonRoar') for x in (32, 33, 34)]
                               + [(x, 57, 'FLAG_STORY_VIS_MIRAIDON_ROAR', 'PW_Story_EventScript_MiraidonRoar') for x in (32, 33, 34)],
     'Unova2_GiantChasm_Z232': [(51, 45, 'FLAG_STORY_VIS_RIFT', 'PW_Story_EventScript_PaldeaRift')],
@@ -305,7 +446,7 @@ def ours(e):
 
 
 def place():
-    for m in sorted(set(PEOPLE) | set(TRIGGERS) | {k[0] for k in WRAPS}):
+    for m in sorted(set(PEOPLE) | set(TRIGGERS) | {k[0] for k in WRAPS} | {k[0] for k in FLAGS}):
         p = f'data/maps/{m}/map.json'
         j = kw.load_json(p)
         w, h, cells, _ = kw.blocks(m)
@@ -329,6 +470,10 @@ def place():
             if wm == m:
                 assert j['object_events'][k]['script'] in (new, own), (m, k, j['object_events'][k]['script'])
                 j['object_events'][k]['script'] = new
+        for (fm, k), (own, new) in FLAGS.items():
+            if fm == m:
+                assert j['object_events'][k]['flag'] in (own, new), (m, k, j['object_events'][k]['flag'])
+                j['object_events'][k]['flag'] = new
         kw.save_json(p, j)
 
 
