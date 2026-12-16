@@ -25,7 +25,7 @@
 
 // Pokémon World: the Badge Case. One row per region with its badges; badges you haven't earned yet
 // show as dark outlines. Two pages (Left/Right or L/R): Kanto to Unova, then Kalos, Alola's Trial Symbols,
-// Galar and Team MZ's badge.
+// Galar, Paldea (Geeta's challenge) and Team MZ's badge.
 //
 // Badge art: Hoenn from Emerald, Kanto from FireRed, Sinnoh from the Sinnoh
 // project, Johto from Pokémon Heart & Soul (see PROJECT_CREDITS.md), Unova from
@@ -36,7 +36,7 @@
 enum
 {
     BADGE_ROW_KANTO, BADGE_ROW_JOHTO, BADGE_ROW_HOENN, BADGE_ROW_SINNOH, BADGE_ROW_UNOVA,
-    BADGE_ROW_KALOS, BADGE_ROW_ALOLA, BADGE_ROW_GALAR, BADGE_ROW_MZ,
+    BADGE_ROW_KALOS, BADGE_ROW_ALOLA, BADGE_ROW_GALAR, BADGE_ROW_PALDEA, BADGE_ROW_MZ,
     BADGE_ROW_COUNT
 };
 
@@ -48,7 +48,7 @@ enum
 static const u8 sRowRegions[BADGE_ROW_COUNT] =
 {
     REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH, REGION_UNOVA, REGION_KALOS, REGION_ALOLA, REGION_GALAR,
-    REGION_NONE
+    REGION_PALDEA, REGION_NONE
 };
 
 static const u8 *const sRowNames[BADGE_ROW_COUNT] =
@@ -61,6 +61,7 @@ static const u8 *const sRowNames[BADGE_ROW_COUNT] =
     COMPOUND_STRING("KALOS"),
     COMPOUND_STRING("ALOLA"),
     COMPOUND_STRING("GALAR"),
+    COMPOUND_STRING("PALDEA"),
     COMPOUND_STRING("TEAM MZ"),
 };
 
@@ -73,6 +74,7 @@ static const u32 sBadgeTiles_Unova[]  = INCGFX_U32("graphics/badge_case/unova.pn
 static const u32 sBadgeTiles_Kalos[]  = INCGFX_U32("graphics/badge_case/kalos.png", ".4bpp");
 static const u32 sBadgeTiles_Alola[]  = INCGFX_U32("graphics/badge_case/alola.png", ".4bpp");
 static const u32 sBadgeTiles_Galar[]  = INCGFX_U32("graphics/badge_case/galar.png", ".4bpp");
+static const u32 sBadgeTiles_Paldea[] = INCGFX_U32("graphics/badge_case/paldea.png", ".4bpp");   // Geeta's challenge (the Paldea story, Part 4)
 static const u32 sBadgeTiles_MZ[]     = INCGFX_U32("graphics/badge_case/mz.png", ".4bpp");
 // Galar's 4th and 6th Gyms have a leader per version: galar.png has Bea's Fighting and Gordie's Rock Badges,
 // galar_alt.png (same palette) Allister's Ghost and Melony's Ice in the same places
@@ -85,17 +87,18 @@ static const u16 sBadgePal_Unova[]  = INCGFX_U16("graphics/badge_case/unova.png"
 static const u16 sBadgePal_Kalos[]  = INCGFX_U16("graphics/badge_case/kalos.png", ".gbapal");
 static const u16 sBadgePal_Alola[]  = INCGFX_U16("graphics/badge_case/alola.png", ".gbapal");
 static const u16 sBadgePal_Galar[]  = INCGFX_U16("graphics/badge_case/galar.png", ".gbapal");
+static const u16 sBadgePal_Paldea[] = INCGFX_U16("graphics/badge_case/paldea.png", ".gbapal");
 static const u16 sBadgePal_MZ[]     = INCGFX_U16("graphics/badge_case/mz.png", ".gbapal");
 
 static const u32 *const sBadgeTiles[BADGE_ROW_COUNT] =
 {
     sBadgeTiles_Kanto, sBadgeTiles_Johto, sBadgeTiles_Hoenn, sBadgeTiles_Sinnoh, sBadgeTiles_Unova,
-    sBadgeTiles_Kalos, sBadgeTiles_Alola, sBadgeTiles_Galar, sBadgeTiles_MZ,
+    sBadgeTiles_Kalos, sBadgeTiles_Alola, sBadgeTiles_Galar, sBadgeTiles_Paldea, sBadgeTiles_MZ,
 };
 static const u16 *const sBadgePals[BADGE_ROW_COUNT] =
 {
     sBadgePal_Kanto, sBadgePal_Johto, sBadgePal_Hoenn, sBadgePal_Sinnoh, sBadgePal_Unova,
-    sBadgePal_Kalos, sBadgePal_Alola, sBadgePal_Galar, sBadgePal_MZ,
+    sBadgePal_Kalos, sBadgePal_Alola, sBadgePal_Galar, sBadgePal_Paldea, sBadgePal_MZ,
 };
 
 #define TILES_PER_SHEET   32        // 16 tiles wide x 2 tiles tall

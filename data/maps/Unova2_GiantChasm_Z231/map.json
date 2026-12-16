@@ -182,6 +182,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_GiantChasm_Z231_EventScript_Npc12",
       "flag": "0x64FC"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_KORAIDON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KORAIDON)",
+      "x": 14,
+      "y": 56,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_Koraidon",
+      "flag": "FLAG_STORY_VIS_KORAIDON"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_MIRAIDON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MIRAIDON)",
+      "x": 14,
+      "y": 54,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_Miraidon",
+      "flag": "FLAG_STORY_VIS_MIRAIDON"
     }
   ],
   "warp_events": [
@@ -230,6 +258,60 @@
       "var": "0x4C70",
       "var_value": "1",
       "script": "Unova2_GiantChasm_Z231_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 56,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_KORAIDON_ROAR",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_KoraidonRoar"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 56,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_KORAIDON_ROAR",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_KoraidonRoar"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 56,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_KORAIDON_ROAR",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_KoraidonRoar"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 57,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_MIRAIDON_ROAR",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_MiraidonRoar"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 57,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_MIRAIDON_ROAR",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_MiraidonRoar"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 57,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_MIRAIDON_ROAR",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_MiraidonRoar"
     }
   ],
   "bg_events": [

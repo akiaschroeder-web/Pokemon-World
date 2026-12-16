@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "unova_time_skip.h"
 #include "pokemon_world.h"
 #include "bw_script.h"
@@ -471,6 +472,12 @@ bool8 TryRunOnFrameMapScript(void)
     bool8 skip;
     const u8 *ptr = PW_ShadowFrameScript();   // Pokémon World: a Shadow story scene (src/pw_shadow.c)
 
+    if (ptr)
+    {
+        ScriptContext_SetupScript(ptr);
+        return TRUE;
+    }
+    ptr = PW_StoryFrameScript();   // Pokémon World: a story scene (src/pw_story.c)
     if (ptr)
     {
         ScriptContext_SetupScript(ptr);

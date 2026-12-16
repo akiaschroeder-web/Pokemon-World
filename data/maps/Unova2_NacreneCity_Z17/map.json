@@ -89,7 +89,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Unova2_NacreneCity_Z17_EventScript_Npc5",
+      "script": "PW_Story_EventScript_NacreneLenora",
       "flag": "0"
     },
     {

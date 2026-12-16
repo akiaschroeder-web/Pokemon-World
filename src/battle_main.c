@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "shadow_pokemon.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -5528,6 +5529,7 @@ static void WaitForEvoSceneToFinish(void)
 
 static void ReturnFromBattleToOverworld(void)
 {
+    gPwStoryWildTera = FALSE;   // Pokémon World: a story's wild Tera Pokémon is for one battle only
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
     {
         CalculatePlayerPartyCount();

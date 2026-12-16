@@ -1998,6 +1998,21 @@ static const struct SpriteFrameImage sPicTable_PwSideWardenIngo[] = {
     overworld_frame(gObjectEventPic_PwSideWardenIngo, 2, 4, 11),
 };
 
+static const struct SpriteFrameImage sPicTable_PwSideSada[] = {
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwSideSada, 2, 4, 11),
+};
+
 static const struct SpriteFrameImage sPicTable_PwSideWardenIngoUnova[] = {
     overworld_frame(gObjectEventPic_PwSideWardenIngoUnova, 4, 4, 0),
     overworld_frame(gObjectEventPic_PwSideWardenIngoUnova, 4, 4, 1),

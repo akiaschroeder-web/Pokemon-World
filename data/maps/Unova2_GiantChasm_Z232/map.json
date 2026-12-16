@@ -143,6 +143,104 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_GiantChasm_Z232_EventScript_Npc9",
       "flag": "0x6373"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_CHASM_NEMONA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_NEMONA",
+      "x": 48,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_PaldeaChasmCamp",
+      "flag": "FLAG_STORY_VIS_CHASM_CAMP"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_CHASM_PENNY",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_PENNY",
+      "x": 48,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_PaldeaChasmCamp",
+      "flag": "FLAG_STORY_VIS_CHASM_CAMP"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_CHASM_ARVEN",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_ARVEN",
+      "x": 54,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_PaldeaChasmCamp",
+      "flag": "FLAG_STORY_VIS_CHASM_CAMP"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_CHASM_MABOSSTIFF",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MABOSSTIFF)",
+      "x": 54,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_PaldeaChasmCamp",
+      "flag": "FLAG_STORY_VIS_CHASM_CAMP"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_CHASM_SADA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_SADA",
+      "x": 52,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_PaldeaChasmCamp",
+      "flag": "FLAG_STORY_VIS_CHASM_SADA"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_CHASM_TUSK",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GREAT_TUSK)",
+      "x": 51,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_CHASM_MANE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(FLUTTER_MANE)",
+      "x": 50,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
     }
   ],
   "warp_events": [
@@ -161,7 +259,17 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 51,
+      "y": 45,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_RIFT",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_PaldeaRift"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

@@ -91,6 +91,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_CasteliaCity_Z31_EventScript_Npc5",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_LEADER_LARRY",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_LARRY",
+      "x": 17,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_PaldeaLarry",
+      "flag": "FLAG_STORY_VIS_PALDEA_LEADER_LARRY"
     }
   ],
   "warp_events": [

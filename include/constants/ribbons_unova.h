@@ -13,6 +13,7 @@ enum UnovaRibbon
     RIBBON_UNOVA_SUBWAY_WIFI,     // Wi-Fi Train
     RIBBON_UNOVA_BLACK,           // the Black Tower (Black City)
     RIBBON_UNOVA_WHITE,           // the White Treehollow (White Forest; not in this version)
+    RIBBON_UNOVA_PALDEA_CHAMPION, // Geeta's, for her League in Unova (the Paldea story); shown on the Unova page
     RIBBON_UNOVA_COUNT,
 };
 

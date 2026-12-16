@@ -30,7 +30,14 @@ u8 *GetPwExtraFlagPointer(u16 id)
         return &gPwExtraSave.kalosFlags[(id - FLAG_KALOS_START) / 8];
     if (id >= FLAG_SHADOW_START && id < FLAG_SHADOW_START + FLAG_SHADOW_COUNT)
         return &gPwExtraSave.shadowFlags[(id - FLAG_SHADOW_START) / 8];
+    if (id >= FLAG_STORY_START && id < FLAG_STORY_START + FLAG_STORY_COUNT)
+        return &gPwExtraSave.storyFlags[(id - FLAG_STORY_START) / 8];
     return NULL;
+}
+
+u16 *GetPwStoryVarPointer(u16 id)
+{
+    return &gPwExtraSave.storyVars[id - VAR_PW_STORY_START];
 }
 
 static const u16 sSinnohVarMoves[][2] =

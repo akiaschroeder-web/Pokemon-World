@@ -8743,6 +8743,40 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_WishingPiece,
     },
 
+    [ITEM_SCARLET_BOOK] =   // Pokémon World: the Paldea story (its icon: the Old Sea Map's, for now)
+    {
+        .name = ITEM_NAME("Scarlet Book"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Heath's journal of\n"
+            "the Great Crater's\n"
+            "ancient Pokémon."),
+        .pocket = POCKET_KEY_ITEMS,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_OldSeaMap,
+        .iconPalette = gItemIconPalette_OldSeaMap,
+    },
+
+    [ITEM_VIOLET_BOOK] =    // Pokémon World: the Paldea story (its icon: the Old Sea Map's, for now)
+    {
+        .name = ITEM_NAME("Violet Book"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Heath's journal of\n"
+            "the Great Crater's\n"
+            "future Pokémon."),
+        .pocket = POCKET_KEY_ITEMS,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_OldSeaMap,
+        .iconPalette = gItemIconPalette_OldSeaMap,
+    },
+
     [ITEM_GRISEOUS_ORB] =
     {
         .name = ITEM_NAME("Griseous Orb"),

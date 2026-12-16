@@ -35,6 +35,8 @@ static const u32 sIcon_black[] = INCBIN_U32("graphics/ribbons/unova/black.4bpp")
 static const u16 sPal_black[] = INCBIN_U16("graphics/ribbons/unova/black.gbapal");
 static const u32 sIcon_white[] = INCBIN_U32("graphics/ribbons/unova/white.4bpp");
 static const u16 sPal_white[] = INCBIN_U16("graphics/ribbons/unova/white.gbapal");
+static const u32 sIcon_paldea_champion[] = INCBIN_U32("graphics/ribbons/unova/paldea_champion.4bpp");
+static const u16 sPal_paldea_champion[] = INCBIN_U16("graphics/ribbons/unova/paldea_champion.gbapal");
 
 #define RIBBON(_n, _name, _line1, _line2)                                   \
 {                                                                           \
@@ -53,6 +55,7 @@ const struct UnovaRibbonInfo gUnovaRibbonsInfo[RIBBON_UNOVA_COUNT] =
     [RIBBON_UNOVA_SUBWAY_WIFI]   = RIBBON(subway_wifi,   "Wi-Fi Master Ribbon",     "For the top rank on the", "Battle Subway's Wi-Fi."),
     [RIBBON_UNOVA_BLACK]         = RIBBON(black,         "Black Ribbon",            "For conquering the", "Black Tower's heights."),
     [RIBBON_UNOVA_WHITE]         = RIBBON(white,         "White Ribbon",            "For conquering the", "White Treehollow."),
+    [RIBBON_UNOVA_PALDEA_CHAMPION] = RIBBON(paldea_champion, "Paldea Champion Ribbon", "For beating Geeta's", "Paldean League."),
 };
 
 bool32 HasUnovaRibbon(struct BoxPokemon *boxMon, enum UnovaRibbon ribbon)
@@ -99,6 +102,12 @@ bool32 GiveUnovaRibbonToParty(enum UnovaRibbon ribbon)
         }
     }
     return any;
+}
+
+// special: Geeta's Paldea Champion Ribbon for the party (the Paldea story, Part 4)
+void PW_PaldeaGiveChampionRibbon(void)
+{
+    GiveUnovaRibbonToParty(RIBBON_UNOVA_PALDEA_CHAMPION);
 }
 
 void TryGiveUnovaChampionRibbon(u16 trainerId)

@@ -783,6 +783,14 @@ bool32 PW_HasBadge(enum Region region, u32 badgeIndex)
         return badgeIndex < ARRAY_COUNT(sAlolaCaptains) && HasTrainerBeenFought(sAlolaCaptains[badgeIndex]);
     if (region == REGION_GALAR)
         return FlagGet(sGalarBadgeFlags[badgeIndex]);
+    if (region == REGION_PALDEA)   // Geeta's challenge: graphics/badge_case/paldea.png's order (Bug, Grass, Electric,
+    {                              // Water, Normal, Ghost, Psychic, Ice)
+        static const u16 sPaldeaBadgeFlags[] = {
+            FLAG_PW_PALDEA_BADGE_KATY, FLAG_PW_PALDEA_BADGE_BRASSIUS, FLAG_PW_PALDEA_BADGE_IONO, FLAG_PW_PALDEA_BADGE_KOFU,
+            FLAG_PW_PALDEA_BADGE_LARRY, FLAG_PW_PALDEA_BADGE_RYME, FLAG_PW_PALDEA_BADGE_TULIP, FLAG_PW_PALDEA_BADGE_GRUSHA,
+        };
+        return FlagGet(sPaldeaBadgeFlags[badgeIndex]);
+    }
     if (region >= ARRAY_COUNT(sBadgeFlags) || sBadgeFlags[region][0] == 0)
         return FALSE;
     // Unova: Black 2's badge of the same name counts as Black's (Basic, Insect, Bolt, Quake, Jet, Legend; by

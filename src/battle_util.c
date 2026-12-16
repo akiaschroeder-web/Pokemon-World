@@ -3282,6 +3282,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_TERAVOLT:
+        case ABILITY_PRIMORDIAL_UNITY:   // Pokémon World: Kyuzeram's (its moves ignore Abilities too)
             if (shouldAbilityTrigger)
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_TERAVOLT;
@@ -5035,6 +5036,7 @@ bool32 IsMoldBreakerTypeAbility(enum BattlerId battler, enum Ability ability, en
 
     if (ability == ABILITY_MOLD_BREAKER
      || ability == ABILITY_TERAVOLT
+     || ability == ABILITY_PRIMORDIAL_UNITY   // Pokémon World
      || ability == ABILITY_TURBOBLAZE
      || (ability == ABILITY_MYCELIUM_MIGHT && IsBattleMoveStatus(move)))
     {
@@ -6721,6 +6723,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (basePower <= 60)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
+    case ABILITY_PRIMORDIAL_UNITY:   // Pokémon World: Kyuzeram's Fire, Electric and Ice moves are 1.5x as strong
+        if (moveType == TYPE_FIRE || moveType == TYPE_ELECTRIC || moveType == TYPE_ICE)
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
     case ABILITY_SHADOW_AURA:   // Pokémon World: Shadow Mewtwo's Shadow moves are 1.3x as strong
         if (IsShadowAttack(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
@@ -7214,6 +7220,14 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     // target's abilities
     switch (ctx->abilities[ctx->battlerDef])
     {
+    case ABILITY_PRIMORDIAL_UNITY:   // Pokémon World: and they're half as strong against it
+        if (moveType == TYPE_FIRE || moveType == TYPE_ELECTRIC || moveType == TYPE_ICE)
+        {
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.5));
+            if (ctx->updateFlags)
+                RecordAbilityBattle(battlerDef, ABILITY_PRIMORDIAL_UNITY);
+        }
+        break;
     case ABILITY_THICK_FAT:
         if (moveType == TYPE_FIRE || moveType == TYPE_ICE)
         {

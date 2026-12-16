@@ -24342,6 +24342,34 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Psystrike,
     },
 
+    [MOVE_GENESIS_FLARE] =   // Pokémon World: Kyuzeram's (the Unova Shadow chapter)
+    {
+        .name = COMPOUND_STRING("Genesis Flare"),
+        .description = COMPOUND_STRING(
+            "Primordial fire. May burn,\n"
+            "paralyze or freeze."),
+        .effect = EFFECT_PHOTON_GEYSER,   // the higher of Attack and Sp. Atk; ignores Abilities
+        .power = 120,
+        .type = TYPE_DRAGON,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .ignoresTargetAbility = TRUE,
+        .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RANDOM_FROM_LIST,
+            .chance = 30,
+            .argument.randomMoveEffects = { MOVE_EFFECT_BURN, MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_FREEZE_OR_FROSTBITE },
+        }),
+        .battleAnimScript = gBattleAnimMove_FusionFlare,
+    },
+
     [MOVE_MAX_SHADOW] =
     {
         .name = COMPOUND_STRING("Max Shadow"),

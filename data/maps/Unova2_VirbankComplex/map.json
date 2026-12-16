@@ -63,6 +63,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_VirbankComplex_EventScript_Npc2",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_VIRBANK_PENNY",
+      "graphics_id": "OBJ_EVENT_GFX_PW_PALDEA_PENNY",
+      "x": 18,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_PaldeaVirbank",
+      "flag": "FLAG_STORY_VIS_PALDEA_VIRBANK"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_VIRBANK_MON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(WOOPER_PALDEA)",
+      "x": 16,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
     }
   ],
   "warp_events": [

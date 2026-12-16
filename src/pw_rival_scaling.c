@@ -77,6 +77,12 @@ static void RaiseMon(struct Pokemon *mon, u32 level, bool32 setMoves)
     SetMonData(mon, MON_DATA_HP, &i);
 }
 
+// Pokémon World: the Paldea story's level bands (src/pw_story.c)
+void PW_RaiseMonToLevel(struct Pokemon *mon, u32 level)
+{
+    RaiseMon(mon, level, FALSE);
+}
+
 void PW_ScaleRivalParty(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer, const u32 *monIndices)
 {
     enum Region region = GetRivalRegion(trainerId, trainer);

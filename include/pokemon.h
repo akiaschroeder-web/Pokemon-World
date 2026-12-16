@@ -286,7 +286,7 @@ struct BoxPokemon
     u16 checksum;
     u16 hpLost:14; // 16383 HP.
     u16 shinyModifier:1;
-    u16 unused_1E:1;
+    u16 paldeaRibbon:1;   // Pokémon World: Unova-page ribbon 7, the Paldea Champion Ribbon (ribbons_unova.c)
 
     union
     {

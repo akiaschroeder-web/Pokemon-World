@@ -4,6 +4,7 @@
 #include "bw_script.h"
 #include "event_data.h"
 #include "pokemon_world.h"
+#include "pw_story.h"
 #include "pokedex.h"
 
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
@@ -73,6 +74,10 @@ void ClearTempFieldEventData(void)
 void ClearDailyFlags(void)
 {
     memset(&gSaveBlock1Ptr->flags[DAILY_FLAGS_START / 8], 0, DAILY_FLAGS_SIZE);
+    FlagClear(FLAG_PW_PALDEA_NEMONA_DAILY);   // Pokémon World: the stories' daily battles
+    FlagClear(FLAG_PW_HISUI_PAST_DAILY);
+    FlagClear(FLAG_PW_CARMINE_DAILY);
+    FlagClear(FLAG_PW_KIERAN_DAILY);
 }
 
 void DisableNationalPokedex(void)
@@ -178,6 +183,8 @@ u16 *GetVarPointer(u16 id)
         return &gSaveBlock1Ptr->unovaVars[id - VAR_UNOVA_START];
     else if (id >= VAR_UNOVA2_START && id <= VAR_UNOVA2_END) // Pokémon World: later Unova
         return GetUnova2VarPointer(id);
+    else if (id >= VAR_PW_STORY_START && id < VAR_PW_STORY_START + PW_STORY_VARS_COUNT)
+        return GetPwStoryVarPointer(id);   // Pokémon World: the Paldea and side stories (include/pw_extra_save.h)
     else if (id < SPECIAL_VARS_START)
         return NULL;
 #if TESTING
@@ -246,6 +253,8 @@ u8 *GetFlagPointer(u16 id)
         return GetPwExtraFlagPointer(id);   // Pokémon World: the Kalos update's flags
     else if (id >= FLAG_SHADOW_START && id < FLAG_SHADOW_START + FLAG_SHADOW_COUNT)
         return GetPwExtraFlagPointer(id);   // Pokémon World: the Shadow Pokémon story's flags
+    else if (id >= FLAG_STORY_START && id < FLAG_STORY_START + FLAG_STORY_COUNT)
+        return GetPwExtraFlagPointer(id);   // Pokémon World: the Paldea and side stories' flags
     else if (id >= FLAG_GALAR_EXTRA_START && id < FLAG_GALAR_EXTRA_START + GALAR_EXTRA_FLAGS_COUNT)
         // Pokémon World: Galar's flags that didn't fit the spare flag ids live in its last spare
         // Johto vars (constants/flags_swsh.h)
@@ -296,6 +305,8 @@ bool8 FlagGet(u16 id)
         return PW_ShadowVisFlag(id);  // Pokémon World: computed (the Shadow Pokémon story's people and triggers)
     if (id >= FLAG_SHADOW_GEN_VIS_START && id < FLAG_SHADOW_GEN_VIS_START + FLAG_SHADOW_GEN_VIS_COUNT)
         return PW_ShadowGenVisFlag(id);  // (and its generated missions')
+    if (id >= FLAG_STORY_VIS_START && id < FLAG_STORY_VIS_START + FLAG_STORY_VIS_COUNT)
+        return PW_StoryVisFlag(id);   // Pokémon World: computed (the Paldea and side stories' people and triggers)
     ptr = GetFlagPointer(id);
 
     if (!ptr)

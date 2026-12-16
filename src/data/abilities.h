@@ -1844,6 +1844,18 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_PRIMORDIAL_UNITY] =   // Pokémon World: Kyuzeram's
+    {
+        .name = _("Primordial Unity"),
+        .description = COMPOUND_STRING("Fire/Elec/Ice: up; halves."),
+        .aiRating = 8,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
     [ABILITY_FULL_METAL_BODY] =
     {
         .name = _("Full Metal Body"),

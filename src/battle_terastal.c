@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "psycho_armor.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -74,8 +75,8 @@ bool32 CanTerastallize(enum BattlerId battler)
     if (gBattleMons[battler].volatiles.transformed && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_TERAPAGOS)
         return FALSE;
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler))
-        return FALSE;
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler) && !gPwStoryWildTera)
+        return FALSE;   // (Pokémon World: but a story's wild Tera Pokémon can)
 
     if (TESTING || !IsOnPlayerSide(battler))
     {

@@ -39,6 +39,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_PokemonLeague_Z136_EventScript_Npc1",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_GATE_IRIS",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ298",
+      "x": 34,
+      "y": 48,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_GateIris",
+      "flag": "FLAG_STORY_VIS_GATE_IRIS"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_ATTENDANT",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ32",
+      "x": 30,
+      "y": 48,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_LeagueAttendant",
+      "flag": "FLAG_STORY_VIS_LEAGUE_ATTENDANT"
     }
   ],
   "warp_events": [

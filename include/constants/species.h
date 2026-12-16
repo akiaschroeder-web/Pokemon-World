@@ -1736,6 +1736,7 @@ enum __attribute__((packed)) Species
     SPECIES_MEWTWO_ARMORED_SHADOW, // Pokémon World: Armored Mewtwo with the Shadow Heart in the armour
     SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_X,
     SPECIES_MEWTWO_ARMORED_SHADOW_MEGA_Y,
+    SPECIES_KYUZERAM,              // Pokémon World: Kyurem, Zekrom and Reshiram as one (the Unova Shadow chapter)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

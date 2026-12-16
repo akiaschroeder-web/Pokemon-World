@@ -13675,6 +13675,81 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .formSpeciesIdTable = sKyuremFormSpeciesIdTable,
     },
 #endif //P_FUSION_FORMS
+
+    // Pokémon World: Kyuzeram, the Unity Pokémon (the owner's design; the Unova Shadow chapter). Kyurem, Zekrom and
+    // Reshiram as one: Ghetsis's at the Giant Chasm, and the upgraded DNA Splicers' afterwards.
+    [SPECIES_KYUZERAM] =
+    {
+        .baseHP        = 125,
+        .baseAttack    = 170,
+        .baseDefense   = 110,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 170,
+        .baseSpDefense = 110,
+        .types = MON_TYPES(TYPE_DRAGON, TYPE_NORMAL),
+        .catchRate = 3,
+        .expYield = 390,
+        .evYield_Attack = 1,
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_PRIMORDIAL_UNITY, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_WHITE,
+        .noFlip = TRUE,
+        .speciesName = _("Kyuzeram"),
+        .cryId = CRY_KYUREM_BLACK,
+        .natDexNum = NATIONAL_DEX_KYUREM,
+        .categoryName = _("Unity"),
+        .height = 36,
+        .weight = 3800,
+        .description = COMPOUND_STRING(
+            "When truth and ideals are reconciled,\n"
+            "the ancient dragon becomes whole once\n"
+            "more. Its power transcends the forces\n"
+            "of fire, lightning and ice."),
+        .pokemonScale = 275,
+        .pokemonOffset = 7,
+        .trainerScale = 356,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Kyuzeram,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 40),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_Kyuzeram,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
+        .palette = gMonPalette_Kyuzeram,
+        .shinyPalette = gMonShinyPalette_Kyuzeram,
+        .iconSprite = gMonIcon_Kyuzeram,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(4, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Kyurem)
+        OVERWORLD(   // Black Kyurem's walking picture until Kyuzeram has its own
+            sPicTable_KyuremBlack,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_KyuremBlack,
+            gShinyOverworldPalette_KyuremBlack
+        )
+        .isRestrictedLegendary = TRUE,
+        .cannotBeTraded = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sKyuzeramLevelUpLearnset,
+        .teachableLearnset = sKyuremTeachableLearnset,
+        .formSpeciesIdTable = sKyuremFormSpeciesIdTable,
+    },
 #endif //P_FAMILY_KYUREM
 
 #if P_FAMILY_KELDEO

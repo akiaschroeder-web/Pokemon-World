@@ -2596,4 +2596,6 @@
 
 #include "constants/flags_sinnoh.h" // Pokémon World: Sinnoh's own flags (tools/pokemon_world/sinnoh_flag_split.py)
 
+#include "constants/pw_story.h" // Pokémon World: the Paldea and side stories
+
 #endif // GUARD_CONSTANTS_FLAGS_H

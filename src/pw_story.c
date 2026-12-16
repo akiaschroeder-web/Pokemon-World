@@ -1,0 +1,452 @@
+// Pokémon World: the Paldea story (tools/pokemon_world/paldea_script) and the side stories
+// (tools/pokemon_world/side_script): who is where (computed flags), the Paldea story's level bands, and the
+// specials its scripts (data/scripts/pw_story_*.inc) call.
+
+#include "global.h"
+#include "event_data.h"
+#include "pokemon.h"
+#include "pokemon_world.h"
+#include "pw_story.h"
+#include "string_util.h"
+#include "wild_encounter.h"
+#include "script_pokemon_util.h"
+#include "palette.h"
+#include "constants/rgb.h"
+#include "item.h"
+#include "random.h"
+#include "regions.h"
+#include "pokemon_world.h"
+#include "field_player_avatar.h"
+#include "constants/map_types.h"
+#include "constants/map_groups.h"
+#include "battle.h"
+#include "constants/items.h"
+#include "constants/battle_partner.h"
+#include "constants/flags.h"
+#include "constants/opponents.h"
+#include "constants/species.h"
+#include "constants/vars.h"
+
+// ---------------------------------------------------------------- level bands (the Paldea story, Parts 1-2)
+// By later Unova's badges: 0-1 badges Lv 14-17, 2 Lv 20-23, 3 Lv 26-29 ... 8 (or the League) Lv 56-60.
+// The battles are written at the lowest band and raised by the same number of levels.
+static const u8 sBandLow[] = {14, 14, 20, 26, 32, 38, 44, 50, 56};
+
+static u32 CountUnova2Badges(void)
+{
+    u32 i, n = 0;
+    for (i = 0; i < 8; i++)
+        n += FlagGet(FLAG_UNOVA2_BADGE01_GET + i);
+    return n;
+}
+
+static u32 BandLow(void)
+{
+    if (FlagGet(FLAG_PW_UNOVA2_CLEAR))
+        return sBandLow[8];
+    return sBandLow[CountUnova2Badges()];
+}
+
+static const u16 sBandTrainers[] =
+{
+    TRAINER_PW_PALDEA_PLASMA_DOCKS_A,
+    TRAINER_PW_PALDEA_PLASMA_DOCKS_B,
+    TRAINER_PARTNER(PARTNER_PW_PALDEA_NEMONA_DOCKS_1),
+    TRAINER_PARTNER(PARTNER_PW_PALDEA_NEMONA_DOCKS_2),
+    TRAINER_PARTNER(PARTNER_PW_PALDEA_NEMONA_DOCKS_3),
+    TRAINER_PW_PALDEA_NEMONA_1A,
+    TRAINER_PW_PALDEA_NEMONA_1B,
+    TRAINER_PW_PALDEA_NEMONA_1C,
+    TRAINER_PW_PALDEA_PENNY_1,
+    TRAINER_PW_PALDEA_ARVEN_1,
+};
+
+void PW_StoryScaleParty(u16 trainerId, struct Pokemon *party, u32 count)
+{
+    u32 i, delta;
+    for (i = 0; i < ARRAY_COUNT(sBandTrainers); i++)
+        if (sBandTrainers[i] == trainerId)
+            break;
+    if (i == ARRAY_COUNT(sBandTrainers))
+        return;
+    delta = BandLow() - sBandLow[0];
+    if (delta == 0)
+        return;
+    for (i = 0; i < count; i++)
+        if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE)
+            PW_RaiseMonToLevel(&party[i], GetMonData(&party[i], MON_DATA_LEVEL) + delta);
+}
+
+// special: VAR_RESULT = the band's lowest level (the starter's level)
+void PW_StoryBandLevel(void)
+{
+    gSpecialVar_Result = BandLow();
+}
+
+// ---------------------------------------------------------------- wild Tera Pokémon (Part 2's trail)
+// The next wild battle's Pokémon (setwildbattle first) has VAR_0x8004's Tera Type and Terastallizes on its
+// first turn (src/battle_controller_opponent.c). special PW_StoryWildTera before dowildbattle,
+// PW_StoryWildTeraEnd after it.
+EWRAM_DATA bool8 gPwStoryWildTera = FALSE;
+
+void PW_StoryWildTera(void)
+{
+    u8 type = gSpecialVar_0x8004;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_TERA_TYPE, &type);
+    gPwStoryWildTera = TRUE;
+}
+
+void PW_StoryWildTeraEnd(void)
+{
+    gPwStoryWildTera = FALSE;
+}
+
+// Part 2's stops (VAR_0x8004 = the stop): the wild Tera Pokémon at the band's top (plus a little more for the
+// last), set up for dowildbattle
+static const struct { u16 species; u8 tera; u8 extra; } sTeraStops[] =
+{
+    {SPECIES_WOOPER_PALDEA, TYPE_ELECTRIC, 3},   // Virbank Complex
+    {SPECIES_PAWMOT,        TYPE_FLYING,   3},   // Nimbasa
+    {SPECIES_GARGANACL,     TYPE_ICE,      3},   // Driftveil
+    {SPECIES_BOMBIRDIER,    TYPE_STEEL,    3},   // Mistralton
+    {SPECIES_TINKATON,      TYPE_DRAGON,   3},   // Opelucid
+    {SPECIES_DONDOZO,       TYPE_ICE,      3},   // Humilau
+    {SPECIES_KINGAMBIT,     TYPE_GHOST,    6},   // Lacunosa
+};
+
+void PW_PaldeaTeraStop(void)
+{
+    u32 k = gSpecialVar_0x8004;
+    u8 type;
+    if (k >= ARRAY_COUNT(sTeraStops))
+        k = 0;
+    CreateScriptedWildMon(sTeraStops[k].species, BandLow() + sTeraStops[k].extra, ITEM_NONE);
+    type = sTeraStops[k].tera;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_TERA_TYPE, &type);
+    gPwStoryWildTera = TRUE;
+}
+
+// special: VAR_RESULT = Nemona's Part 2 trainer (by the player's starter)
+void PW_PaldeaNemonaTrainer(void)
+{
+    static const u16 sNemona[] = {TRAINER_PW_PALDEA_NEMONA_1A, TRAINER_PW_PALDEA_NEMONA_1B, TRAINER_PW_PALDEA_NEMONA_1C};
+    u32 k = VarGet(VAR_PW_PALDEA_STARTER);
+    gSpecialVar_Result = sNemona[(k >= 1 && k <= 3) ? k - 1 : 0];
+}
+
+// special: the screen tinted for a scene: VAR_0x8004 = 0 back to normal, 1 the Tera crystal's glow, 2 the Violet
+// Book's violet, 3 static (AI Sada's glitch, brief). A fade in between keeps the tint (fadescreen saves palettes).
+static EWRAM_DATA u16 sTintSaved[PLTT_BUFFER_SIZE] = {0};
+static EWRAM_DATA bool8 sTintOn = FALSE;
+static EWRAM_DATA u16 sTintColour = 0;
+void PW_StoryTint(void)
+{
+    static const u16 sColours[] = {0, RGB(31, 20, 26), RGB(20, 8, 28), RGB(16, 16, 18)};
+    u32 k = gSpecialVar_0x8004;
+    if (k != 0 && k < ARRAY_COUNT(sColours))
+    {
+        if (!sTintOn)
+            CpuCopy16(gPlttBufferUnfaded, sTintSaved, sizeof(sTintSaved));
+        sTintOn = TRUE;
+        sTintColour = sColours[k];
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 0, 8, sTintColour);
+    }
+    else
+    {
+        if (sTintOn)
+            CpuCopy16(sTintSaved, gPlttBufferUnfaded, sizeof(sTintSaved));
+        sTintOn = FALSE;
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 8, 0, sTintColour);
+    }
+}
+
+// special: the legendary Paradox Pokémon just talked to (VAR_0x8004 = 0-5): VAR_0x8005 its species, set up
+// for dowildbattle at Lv 75
+static const u16 sParadoxStatics[] =
+{
+    SPECIES_WALKING_WAKE, SPECIES_GOUGING_FIRE, SPECIES_RAGING_BOLT, SPECIES_IRON_LEAVES, SPECIES_IRON_BOULDER,
+    SPECIES_IRON_CROWN,
+};
+
+static EWRAM_DATA u8 sParadoxStatic = 0;   // which one (kept through the battle)
+
+void PW_ParadoxStatic(void)
+{
+    u32 k = gSpecialVar_0x8004 < ARRAY_COUNT(sParadoxStatics) ? gSpecialVar_0x8004 : 0;
+    sParadoxStatic = k;
+    gSpecialVar_0x8005 = sParadoxStatics[k];
+    CreateScriptedWildMon(sParadoxStatics[k], 75, ITEM_NONE);
+}
+
+void PW_ParadoxStaticCaught(void)
+{
+    FlagSet(FLAG_PW_PARADOX_STATIC_START + sParadoxStatic);
+}
+
+// ---------------------------------------------------------------- Part 4: Geeta's challenge
+// special: a Paldean badge won (VAR_0x8004 = the leader, FLAG_PW_PALDEA_BADGE_* order): the badge, the last leader
+// (for Rika's interview), and VAR_RESULT = TRUE with all eight
+void PW_PaldeaBadgeWon(void)
+{
+    u32 i, n = 0;
+    FlagSet(FLAG_PW_PALDEA_BADGE_KATY + gSpecialVar_0x8004);
+    VarSet(VAR_PW_PALDEA_LAST_GYM, gSpecialVar_0x8004);
+    for (i = 0; i < 8; i++)
+        n += FlagGet(FLAG_PW_PALDEA_BADGE_KATY + i) != 0;
+    gSpecialVar_Result = (n == 8);
+}
+
+// TryRunOnFrameMapScript: Part 4's scenes that wait for the player: Juniper's call (anywhere outdoors in later Unova,
+// once the Paldea story's done and the player is Unova's Champion) and Geeta in Juniper's lab
+extern const u8 PW_Story_EventScript_JuniperCall[];
+extern const u8 PW_Story_EventScript_LabGeeta[];
+extern const u8 PW_Story_EventScript_GateIris[];
+extern const u8 PW_Story_EventScript_PaldeaExam[];
+const u8 *PW_StoryFrameScript(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u16 map = (group << 8) | gSaveBlock1Ptr->location.mapNum;
+    if (group < 128 || group > 133)
+        return NULL;
+    if (VarGet(VAR_PW_PALDEA_LEAGUE) == 0 && FlagGet(FLAG_PW_PALDEA_DONE) && FlagGet(FLAG_PW_UNOVA2_CLEAR)
+     && (gMapHeader.mapType == MAP_TYPE_CITY || gMapHeader.mapType == MAP_TYPE_TOWN || gMapHeader.mapType == MAP_TYPE_ROUTE))
+        return PW_Story_EventScript_JuniperCall;
+    if (VarGet(VAR_PW_PALDEA_LEAGUE) == 1 && map == MAP_UNOVA2_NUVEMA_TOWN_Z396)
+        return PW_Story_EventScript_LabGeeta;
+    if (map == MAP_UNOVA2_POKEMON_LEAGUE_Z136)
+    {
+        u32 i;
+        for (i = 0; i < 4; i++)   // outside the League: a Paldea run starts over
+            FlagClear(FLAG_PW_PALDEA_E4_RUN_START + i);
+        if (VarGet(VAR_PW_PALDEA_LEAGUE) == 3 && !FlagGet(FLAG_PW_PALDEA_IRIS_GATE))
+            return PW_Story_EventScript_GateIris;
+        if (FlagGet(FLAG_PW_PALDEA_LEAGUE_DONE) && !FlagGet(FLAG_PW_PALDEA_IRIS_AFTER))
+            return PW_Story_EventScript_GateIris;
+    }
+    if (map == MAP_UNOVA2_POKEMON_LEAGUE_Z137 && VarGet(VAR_PW_PALDEA_LEAGUE) == 3)
+        return PW_Story_EventScript_PaldeaExam;
+    return NULL;
+}
+
+static bool32 PaldeaFourBeaten(void);
+
+// special: Rika's interview, question VAR_0x8004 (1-4): the choices in STR_VAR_1-3 and VAR_0x8005 the right one
+static const u8 *const sRegionNames[] =
+{
+    [REGION_KANTO] = COMPOUND_STRING("KANTO"), [REGION_JOHTO] = COMPOUND_STRING("JOHTO"),
+    [REGION_HOENN] = COMPOUND_STRING("HOENN"), [REGION_SINNOH] = COMPOUND_STRING("SINNOH"),
+    [REGION_UNOVA] = COMPOUND_STRING("UNOVA"), [REGION_KALOS] = COMPOUND_STRING("KALOS"),
+    [REGION_ALOLA] = COMPOUND_STRING("ALOLA"), [REGION_GALAR] = COMPOUND_STRING("GALAR"),
+};
+static const u8 *const sLeaderNames[] =   // FLAG_PW_PALDEA_BADGE_* order
+{
+    COMPOUND_STRING("KATY"), COMPOUND_STRING("BRASSIUS"), COMPOUND_STRING("LARRY"), COMPOUND_STRING("IONO"),
+    COMPOUND_STRING("KOFU"), COMPOUND_STRING("RYME"), COMPOUND_STRING("GRUSHA"), COMPOUND_STRING("TULIP"),
+};
+
+static void ExamChoices(const u8 *right, const u8 *wrongA, const u8 *wrongB)
+{
+    u8 *vars[] = {gStringVar1, gStringVar2, gStringVar3};
+    u32 k = Random() % 3;
+    StringCopy(vars[k], right);
+    StringCopy(vars[(k + 1) % 3], wrongA);
+    StringCopy(vars[(k + 2) % 3], wrongB);
+    gSpecialVar_0x8005 = k;
+}
+
+void PW_PaldeaExamSetup(void)
+{
+    u32 a, b, right;
+    switch (gSpecialVar_0x8004)
+    {
+    case 1:   // your name
+        ExamChoices(gSaveBlock2Ptr->playerName, COMPOUND_STRING("FLORIAN"), COMPOUND_STRING("JULIANA"));
+        break;
+    case 2:   // where you're from: your start region and two others
+        right = PW_GetStartRegion();
+        if (right >= ARRAY_COUNT(sRegionNames) || sRegionNames[right] == NULL)
+            right = REGION_KANTO;
+        do a = Random() % ARRAY_COUNT(sRegionNames); while (a == right || sRegionNames[a] == NULL);
+        do b = Random() % ARRAY_COUNT(sRegionNames); while (b == right || b == a || sRegionNames[b] == NULL);
+        ExamChoices(sRegionNames[right], sRegionNames[a], sRegionNames[b]);
+        break;
+    case 3:   // the last Gym Leader beaten
+        right = VarGet(VAR_PW_PALDEA_LAST_GYM) % 8;
+        do a = Random() % 8; while (a == right);
+        do b = Random() % 8; while (b == right || b == a);
+        ExamChoices(sLeaderNames[right], sLeaderNames[a], sLeaderNames[b]);
+        break;
+    default:  // Nemona's gift: the menu is in starter order
+        gSpecialVar_0x8005 = (VarGet(VAR_PW_PALDEA_STARTER) + 2) % 3;
+        break;
+    }
+}
+
+// special: a Paldean Elite Four member beaten in this run (VAR_0x8004 = 0-3); VAR_RESULT = all four
+void PW_PaldeaE4Won(void)
+{
+    FlagSet(FLAG_PW_PALDEA_E4_RUN_START + gSpecialVar_0x8004);
+    gSpecialVar_Result = PaldeaFourBeaten();
+}
+
+// ---------------------------------------------------------------- wild Pokémon
+// After the docks (FLAG_PW_PALDEA_WILD), the ship's Paldean Pokémon (not legendaries or Paradox Pokémon) turn up in
+// a fifth of later Unova's wild encounters, by where the player is; after the vortex (FLAG_PW_PALDEA_PARADOX) the
+// past Paradox Pokémon live in Giant Chasm's crater forest, and after the future rift (FLAG_PW_PALDEA_FUTURE) the
+// future ones too: a third of its encounters, Lv 60-65. Called from CreateWildMon (not for scripted battles).
+static const u16 sPaldeaLand[] =
+{
+    SPECIES_LECHONK, SPECIES_TAROUNTULA, SPECIES_NYMBLE, SPECIES_PAWMI, SPECIES_TANDEMAUS, SPECIES_FIDOUGH,
+    SPECIES_SMOLIV, SPECIES_SQUAWKABILLY_GREEN, SPECIES_CHARCADET, SPECIES_TADBULB, SPECIES_WATTREL, SPECIES_MASCHIFF,
+    SPECIES_SHROODLE, SPECIES_BRAMBLIN, SPECIES_TOEDSCOOL, SPECIES_CAPSAKID, SPECIES_RELLOR, SPECIES_FLITTLE,
+    SPECIES_BOMBIRDIER, SPECIES_CYCLIZAR, SPECIES_GREAVARD, SPECIES_FLAMIGO, SPECIES_CETODDLE, SPECIES_WOOPER_PALDEA,
+};
+static const u16 sPaldeaCave[] =
+{
+    SPECIES_NACLI, SPECIES_GLIMMET, SPECIES_TINKATINK, SPECIES_ORTHWORM, SPECIES_KLAWF, SPECIES_GREAVARD,
+    SPECIES_VAROOM, SPECIES_FRIGIBAX, SPECIES_RELLOR,
+};
+static const u16 sPaldeaWater[] =
+{
+    SPECIES_FINIZEN, SPECIES_VELUZA, SPECIES_TATSUGIRI_CURLY, SPECIES_TATSUGIRI_DROOPY, SPECIES_TATSUGIRI_STRETCHY,
+    SPECIES_DONDOZO, SPECIES_WIGLETT, SPECIES_WOOPER_PALDEA,
+};
+static const u16 sParadoxPast[] =
+{
+    SPECIES_GREAT_TUSK, SPECIES_SCREAM_TAIL, SPECIES_BRUTE_BONNET, SPECIES_FLUTTER_MANE, SPECIES_SLITHER_WING,
+    SPECIES_SANDY_SHOCKS, SPECIES_ROARING_MOON,
+};
+static const u16 sParadoxFuture[] =
+{
+    SPECIES_IRON_TREADS, SPECIES_IRON_BUNDLE, SPECIES_IRON_HANDS, SPECIES_IRON_JUGULIS, SPECIES_IRON_MOTH,
+    SPECIES_IRON_THORNS, SPECIES_IRON_VALIANT,
+};
+
+u16 PW_StoryWild(u16 species, u8 *level)
+{
+    bool32 water = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) || gIsFishingEncounter;
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    if (gSaveBlock1Ptr->location.mapGroup < 128 || gSaveBlock1Ptr->location.mapGroup > 133)   // later Unova only
+        return species;
+    if (map == MAP_UNOVA2_GIANT_CHASM_Z232 && !water && FlagGet(FLAG_PW_PALDEA_PARADOX) && Random() % 3 == 0)
+    {
+        bool32 future = FlagGet(FLAG_PW_PALDEA_FUTURE) && (Random() & 1);
+        *level = 60 + Random() % 6;
+        return future ? sParadoxFuture[Random() % ARRAY_COUNT(sParadoxFuture)]
+                      : sParadoxPast[Random() % ARRAY_COUNT(sParadoxPast)];
+    }
+    if (!FlagGet(FLAG_PW_PALDEA_WILD) || Random() % 5 != 0)
+        return species;
+    if (water)
+        return sPaldeaWater[Random() % ARRAY_COUNT(sPaldeaWater)];
+    if (gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return sPaldeaCave[Random() % ARRAY_COUNT(sPaldeaCave)];
+    return sPaldeaLand[Random() % ARRAY_COUNT(sPaldeaLand)];
+}
+
+// ---------------------------------------------------------------- the Paldean starters (the docks)
+static const u16 sPaldeaStarters[] = {SPECIES_SPRIGATITO, SPECIES_FUECOCO, SPECIES_QUAXLY};
+
+// special: VAR_0x8004 = the choice (0-2). VAR_PW_PALDEA_STARTER = 1-3, VAR_0x8005 = the species,
+// STR_VAR_1 = its name, STR_VAR_2 = Nemona's (the one strong against it)
+void PW_PaldeaPickStarter(void)
+{
+    u32 k = gSpecialVar_0x8004 % 3;
+    VarSet(VAR_PW_PALDEA_STARTER, k + 1);
+    gSpecialVar_0x8005 = sPaldeaStarters[k];
+    StringCopy(gStringVar1, GetSpeciesName(sPaldeaStarters[k]));
+    StringCopy(gStringVar2, GetSpeciesName(sPaldeaStarters[(k + 1) % 3]));
+}
+
+// special: VAR_RESULT = Nemona's partner id at the docks (by the player's starter)
+void PW_PaldeaNemonaDocks(void)
+{
+    static const u16 sPartners[] = {PARTNER_PW_PALDEA_NEMONA_DOCKS_1, PARTNER_PW_PALDEA_NEMONA_DOCKS_2,
+                                    PARTNER_PW_PALDEA_NEMONA_DOCKS_3};
+    u32 k = VarGet(VAR_PW_PALDEA_STARTER);
+    gSpecialVar_Result = sPartners[(k >= 1 && k <= 3) ? k - 1 : 0];
+}
+
+// ---------------------------------------------------------------- who is where
+// "hidden" for a person, "fires" for a trigger (triggers run while their flag reads FALSE)
+// Part 4: a Paldea run at the League: the first (after the interview) or, after Geeta, with Paldea's League chosen
+static bool32 PaldeaRun(void)
+{
+    if (FlagGet(FLAG_PW_PALDEA_LEAGUE_DONE))
+        return VarGet(VAR_PW_LEAGUE_MODE) == 1;
+    return VarGet(VAR_PW_PALDEA_LEAGUE) == 4;
+}
+
+static bool32 PaldeaFourBeaten(void)
+{
+    u32 i;
+    for (i = 0; i < 4; i++)
+        if (!FlagGet(FLAG_PW_PALDEA_E4_RUN_START + i))
+            return FALSE;
+    return TRUE;
+}
+
+bool8 PW_StoryVisFlag(u16 id)
+{
+    switch (id)
+    {
+    case FLAG_STORY_VIS_PALDEA_DOCKS:   // the trio on Castelia's pier: later Unova, until they've met the player
+        return !(FlagGet(FLAG_PW_UNOVA_TIME_SKIP) && VarGet(VAR_PW_PALDEA_STATE) == 0);
+    case FLAG_STORY_VIS_PALDEA_VIRBANK:     // Part 2's stops: the trail open, the stop not done
+    case FLAG_STORY_VIS_PALDEA_NIMBASA:
+    case FLAG_STORY_VIS_PALDEA_DRIFTVEIL:
+    case FLAG_STORY_VIS_PALDEA_MISTRALTON:
+    case FLAG_STORY_VIS_PALDEA_OPELUCID:
+    case FLAG_STORY_VIS_PALDEA_HUMILAU:
+        return !(VarGet(VAR_PW_PALDEA_STATE) == 1
+                 && !FlagGet(FLAG_PW_PALDEA_STOP_VIRBANK + id - FLAG_STORY_VIS_PALDEA_VIRBANK));
+    case FLAG_STORY_VIS_PARADOX_START ... FLAG_STORY_VIS_PARADOX_START + 5:   // the legendary Paradox Pokémon:
+        // the past three once the vortex opened, the future three once the rift did, until caught
+        return !(FlagGet(id - FLAG_STORY_VIS_PARADOX_START < 3 ? FLAG_PW_PALDEA_PARADOX : FLAG_PW_PALDEA_FUTURE)
+                 && !FlagGet(FLAG_PW_PARADOX_STATIC_START + id - FLAG_STORY_VIS_PARADOX_START));
+    case FLAG_STORY_VIS_PALDEA_LEADER_KATY ... FLAG_STORY_VIS_PALDEA_LEADER_TULIP:   // Part 4's Gym Leaders
+        return !(VarGet(VAR_PW_PALDEA_LEAGUE) == 2
+                 && !FlagGet(FLAG_PW_PALDEA_BADGE_KATY + id - FLAG_STORY_VIS_PALDEA_LEADER_KATY));
+    case FLAG_STORY_VIS_LAB_GEETA:
+        return VarGet(VAR_PW_PALDEA_LEAGUE) != 1;
+    case FLAG_STORY_VIS_PALDEA_E4 ... FLAG_STORY_VIS_PALDEA_E4 + 3:   // Part 4: in a Paldea run, until beaten in it
+        return !(PaldeaRun() && !FlagGet(FLAG_PW_PALDEA_E4_RUN_START + id - FLAG_STORY_VIS_PALDEA_E4));
+    case FLAG_STORY_VIS_EXAM_RIKA:
+        return VarGet(VAR_PW_PALDEA_LEAGUE) != 3;
+    case FLAG_STORY_VIS_CHAMP_GEETA:
+        return !(PaldeaRun() && PaldeaFourBeaten());
+    case FLAG_STORY_VIS_GATE_IRIS:
+        return !((VarGet(VAR_PW_PALDEA_LEAGUE) == 3 && !FlagGet(FLAG_PW_PALDEA_IRIS_GATE))
+                 || (FlagGet(FLAG_PW_PALDEA_LEAGUE_DONE) && !FlagGet(FLAG_PW_PALDEA_IRIS_AFTER)));
+    case FLAG_STORY_VIS_LEAGUE_ATTENDANT:
+        return !FlagGet(FLAG_PW_PALDEA_LEAGUE_DONE);
+    case FLAG_STORY_VIS_CHASM_WAIT:         // Part 3: the camp while the chasm sleeps
+        return VarGet(VAR_PW_PALDEA_STATE) != 2;
+    case FLAG_STORY_VIS_CHASM_CAMP:
+        return VarGet(VAR_PW_PALDEA_STATE) < 2;
+    case FLAG_STORY_VIS_CHASM_SADA:
+        return VarGet(VAR_PW_PALDEA_STATE) < 3;
+    case FLAG_STORY_VIS_KORAIDON:
+        return !(FlagGet(FLAG_PW_PALDEA_PARADOX) && !FlagGet(FLAG_PW_PALDEA_KORAIDON));
+    case FLAG_STORY_VIS_MIRAIDON:
+        return !(FlagGet(FLAG_PW_PALDEA_FUTURE) && !FlagGet(FLAG_PW_PALDEA_MIRAIDON));
+    case FLAG_STORY_VIS_KORAIDON_ROAR:
+        return !(FlagGet(FLAG_PW_PALDEA_PARADOX) && !FlagGet(FLAG_PW_PALDEA_KORAIDON) && !FlagGet(FLAG_PW_PALDEA_KORAIDON_ROAR));
+    case FLAG_STORY_VIS_MIRAIDON_ROAR:
+        return !(FlagGet(FLAG_PW_PALDEA_FUTURE) && !FlagGet(FLAG_PW_PALDEA_MIRAIDON) && !FlagGet(FLAG_PW_PALDEA_MIRAIDON_ROAR));
+    case FLAG_STORY_VIS_RIFT:
+        return !(VarGet(VAR_PW_PALDEA_STATE) >= 3 && !FlagGet(FLAG_PW_PALDEA_FUTURE) && CheckBagHasItem(ITEM_VIOLET_BOOK, 1));
+    case FLAG_STORY_VIS_PALDEA_LACUNOSA:    // the last stop: after the other six
+    {
+        u32 i;
+        if (VarGet(VAR_PW_PALDEA_STATE) != 1 || FlagGet(FLAG_PW_PALDEA_STOP_LACUNOSA))
+            return TRUE;
+        for (i = 0; i < 6; i++)
+            if (!FlagGet(FLAG_PW_PALDEA_STOP_VIRBANK + i))
+                return TRUE;
+        return FALSE;
+    }
+    }
+    return TRUE;   // FLAG_STORY_VIS_SCENE and the rest: hidden
+}

@@ -26,6 +26,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_DragonspiralTower_Z213_EventScript_Npc0",
       "flag": "0x629B"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_PARADOX_RAGING_BOLT",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAGING_BOLT)",
+      "x": 22,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_Paradox2",
+      "flag": "FLAG_STORY_VIS_PARADOX_START + 2"
     }
   ],
   "warp_events": [

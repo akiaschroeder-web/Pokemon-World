@@ -1522,6 +1522,7 @@ static const u16 sKyuremFormSpeciesIdTable[] = {
     SPECIES_KYUREM,
     SPECIES_KYUREM_WHITE,
     SPECIES_KYUREM_BLACK,
+    SPECIES_KYUZERAM,   // Pokémon World
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_KYUREM

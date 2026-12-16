@@ -722,6 +722,20 @@ gSpecials::
 	def_special PW_KalosRoyaleState
 	def_special PW_ShadowMissionState
 	def_special PW_ShadowBufferStrings
+	def_special PW_StoryBandLevel
+	def_special PW_PaldeaPickStarter
+	def_special PW_PaldeaNemonaDocks
+	def_special PW_StoryWildTera
+	def_special PW_StoryWildTeraEnd
+	def_special PW_PaldeaTeraStop
+	def_special PW_PaldeaNemonaTrainer
+	def_special PW_StoryTint
+	def_special PW_ParadoxStatic
+	def_special PW_ParadoxStaticCaught
+	def_special PW_PaldeaBadgeWon
+	def_special PW_PaldeaExamSetup
+	def_special PW_PaldeaE4Won
+	def_special PW_PaldeaGiveChampionRibbon
 	def_special PW_ShadowMetLooker
 	def_special PW_ShadowIsPlayerWes
 	def_special PW_ShadowFinishMission

@@ -146,6 +146,9 @@ artist not marked):
   flap, and his Gen 3 overworld is made from it like Ingo's.
 - Warden Ingo's trainer picture: read back from the same image (`warden_ingo.jpg`; artist not marked) on its
   pixel grid and shrunk from 80x80 to 64x64 the way the Black 2 trainer pictures were.
+- AI Sada's overworld (`pw_side/sada.png`): her hair from **Mid117**'s Gen IV-style Sada sheet
+  (`graphics/paldea_wip/source/sada_gen4_mid117.png`, marked "give credit if used") shrunk to a Gen 3 head, on the Hex
+  Maniac's Gen 3 overworld (Game Freak) in her lab coat's colours.
 
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
@@ -173,6 +176,9 @@ projects above and the people they credit. Update both together.
   (`tools/pokemon_world/badge_art/alola_*.jpg`, `team_mz_logo.png`); the symbols are placed by hand at 14x14 from
   that design with each captain's colour, the logo is shrunk (`tools/pokemon_world/badge_art/make.py`, which also
   draws the Royale Card item icons: its rank's letter, or a crown at Rank A)
+- Kyuzeram (`graphics/pokemon/kyurem/unity/`): the owner's design and front and back art (the Unova Shadow chapter), read back to their pixel grids and brought to 64x64 with one 16-colour palette; the shiny palette, the icon and the Paldea story's other art changes are made for Pokémon World. Its walking picture is Black Kyurem's for now
+- The Paldea Champion Ribbon's icon (`graphics/ribbons/unova/paldea_champion.png`): the Gen IX ribbon (Game Freak, from `graphics/modern/`) shrunk to 32x32 like the Unova ribbon icons
+- The Scarlet and Violet Books (the Paldea story) use the Old Sea Map's item icon (Game Freak) until they have their own
 - The Badge Case's eight Paldean Gym Badges (`graphics/badge_case/paldea.png`): the owner's 16x16 pixel art
   (`tools/pokemon_world/badge_art/paldea_badges.jpg`), read back to its native pixels by `tools/pokemon_world/badge_art/make.py`
 - <YOUR TEAM HERE>

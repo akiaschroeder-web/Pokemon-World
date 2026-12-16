@@ -929,6 +929,7 @@ enum __attribute__((packed)) Move
     MOVE_SHADOW_PSYSTRIKE,   // Pokémon World: Psystrike as Shadow Mewtwo knows it
     FIRST_SHADOW_MOVE = MOVE_SHADOW_BLITZ,
     LAST_SHADOW_MOVE = MOVE_SHADOW_PSYSTRIKE,
+    MOVE_GENESIS_FLARE,      // Pokémon World: Kyuzeram's
 
     MOVES_COUNT,
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_story.h"
 #include "battle.h"
 #include "battle_ai_switch.h"
 #include "battle_ai_util.h"
@@ -480,6 +481,14 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
         if ((gBattleTypeFlags & BATTLE_TYPE_RAID) && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_DYNAMAX
          && !HasTrainerUsedGimmick(battler, GIMMICK_DYNAMAX))
         {
+            gBattleStruct->gimmick.toActivate |= 1u << battler;
+            raidGimmick = RET_GIMMICK;
+        }
+
+        // Pokémon World: a story's wild Tera Pokémon (src/pw_story.c) Terastallizes on its first turn
+        if (gPwStoryWildTera && !raidGimmick && !HasTrainerUsedGimmick(battler, GIMMICK_TERA))
+        {
+            gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_TERA;
             gBattleStruct->gimmick.toActivate |= 1u << battler;
             raidGimmick = RET_GIMMICK;
         }

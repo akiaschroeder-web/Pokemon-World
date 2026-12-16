@@ -20,7 +20,11 @@ struct PwExtraSave
     u8 pwItemFlags[FLAG_PW_ITEMS_COUNT / 8];   // the items and gifts placed around the world (FLAG_PW_ITEMS_START on)
     u8 kalosFlags[FLAG_KALOS_COUNT / 8]; // the Kalos update's flags (FLAG_KALOS_START on)
     u8 shadowFlags[FLAG_SHADOW_COUNT / 8]; // the Shadow Pokémon story's flags (FLAG_SHADOW_START on)
-    u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8];   // room for more (each region's met flags, ...)
+    u8 storyFlags[FLAG_STORY_COUNT / 8]; // the Paldea and side stories' flags (FLAG_STORY_START on)
+    u8 storyPad;                          // (keeps storyVars on an even offset)
+    u16 storyVars[PW_STORY_VARS_COUNT];   // their variables (VAR_PW_STORY_START on)
+    u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8
+                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2];   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;
@@ -28,5 +32,6 @@ extern struct PwExtraSave gPwExtraSave;
 void ClearPwExtraSave(void);
 void PwExtraSave_Loaded(bool32 ok);
 u8 *GetPwExtraFlagPointer(u16 id);
+u16 *GetPwStoryVarPointer(u16 id);
 
 #endif // GUARD_PW_EXTRA_SAVE_H

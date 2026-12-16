@@ -883,7 +883,64 @@ def emmet():
     return boss(107, EMMET_COAT)
 
 
-CHARACTERS = {'carmine': carmine, 'perrin': perrin, 'volo': volo, 'ingo': ingo, 'emmet': emmet, 'warden_ingo': warden_ingo}
+# AI Sada (the Paldea story, Part 3): her own hair from Mid117's Gen IV sheet (graphics/paldea_wip/source/
+# sada_gen4_mid117.png: 3x4 cells of 22x32 on a 23x34 grid at (201, 203), rows down, left, right, up; the middle
+# column standing) shrunk onto Hex Maniac (long hair, a long dress for the lab coat), recoloured: tan skin, the
+# dress her white coat (open at the front, all coat from behind) over an orange top and skirt, brown boots.
+SADA_SHEET = os.path.join(ROOT, 'graphics/paldea_wip/source/sada_gen4_mid117.png')
+SADA_ROWS = {'down': 0, 'left': 1, 'up': 3}
+SADA_HAIR = {(85, 66, 70), (115, 95, 100), (172, 152, 137), (244, 145, 105)}
+SADA_CLIPS = {(244, 145, 105)}
+
+
+def sada_cell(r):
+    im = Image.open(SADA_SHEET).convert('RGBA')
+    c = im.crop((201 + 23, 203 + r * 34, 223 + 23, 235 + r * 34))   # the standing (middle) column
+    out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    out.paste(c, (5, 0))
+    return out
+
+
+SADA_SKIN = {'1': (232, 187, 159), '2': (214, 160, 128), '3': (194, 142, 114), '4': (120, 72, 48)}
+SADA_COAT = {'a': (172, 152, 137), '7': (209, 199, 200), '6': (255, 243, 232), '5': (255, 243, 232)}
+SADA_TOP = {'9': (244, 145, 105), '8': (255, 190, 150), 'a': (190, 115, 93)}
+SADA_BACK = {'9': (255, 243, 232), '8': (255, 243, 232), '6': (255, 243, 232), 'a': (172, 152, 137), '7': (209, 199, 200)}
+SADA_BOOT = {'1': (172, 100, 70), '2': (172, 100, 70), '3': (140, 80, 56), '4': (96, 56, 40), 'd': (96, 56, 40),
+        'c': (140, 80, 56)}
+
+
+def sada_colour(d, x, y, k):
+    if y >= 28 and k in SADA_BOOT:
+        return SADA_BOOT[k]
+    if k in SADA_SKIN:
+        return SADA_SKIN[k]
+    if 22 <= y <= 27 and k in set(SADA_COAT) | set(SADA_TOP):
+        if d == 'up':                               # her back: all coat
+            return SADA_BACK.get(k, SADA_COAT.get(k))
+        coat = (x <= 5 or x >= 10) if d == 'down' else x >= 6   # the coat: open at the front / behind her
+        if coat:
+            return SADA_BACK.get(k, SADA_COAT.get(k))
+        if k in SADA_TOP:
+            return SADA_TOP[k]
+        return SADA_COAT[k]
+    return None
+
+
+def sada():
+    global SRC_SKIN, HEAD_ONLY, SHOWN_AS
+    keep = SRC_SKIN, HEAD_ONLY, SHOWN_AS
+    SRC_SKIN = {(232, 187, 159), (194, 142, 114)}
+    HEAD_ONLY = SADA_CLIPS
+    SHOWN_AS = {(85, 66, 70): (115, 95, 100), (115, 95, 100): (150, 130, 125)}   # her hair's shades as they read at Gen 3 size
+    try:
+        cells = {d: sada_cell(r) for d, r in SADA_ROWS.items()}
+        return hair_transplant('hex_maniac', sada_colour, cells, SADA_HAIR, SADA_CLIPS, HEAD_SCALE, set('dc'), set('f'),
+                               {'down': 24, 'up': 23, 'left': 24})
+    finally:
+        SRC_SKIN, HEAD_ONLY, SHOWN_AS = keep
+
+
+CHARACTERS = {'carmine': carmine, 'perrin': perrin, 'volo': volo, 'ingo': ingo, 'emmet': emmet, 'warden_ingo': warden_ingo, 'sada': sada}
 
 
 def save(name, frames):

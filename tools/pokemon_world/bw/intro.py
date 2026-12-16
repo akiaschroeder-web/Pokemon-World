@@ -176,6 +176,8 @@ class Juniper:
                 x = x - 512 if x >= 256 else x
                 w, h = SHAPES[(a0 >> 14, a1 >> 14)]
                 rs = (a0 >> 8) & 1
+                if rs and (a0 >> 9) & 1:   # a double-size affine sprite: drawn in the middle of twice its size
+                    x, y = x + w // 2, y + h // 2
                 hf, vf = (a1 >> 12) & 1 and not rs, (a1 >> 13) & 1 and not rs
                 tn = a2 & 0x3FF
                 bx, by = tn % 32 * 8, tn // 32 * 8

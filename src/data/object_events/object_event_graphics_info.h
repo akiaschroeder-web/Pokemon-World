@@ -5322,6 +5322,24 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideWardenIngo =
     .images = sPicTable_PwSideWardenIngo,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideSada = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_SADA,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_PwPaldeaFacingEast,
+    .images = sPicTable_PwSideSada,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSideWardenIngoUnova = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_WARDEN_INGO_UNOVA,
