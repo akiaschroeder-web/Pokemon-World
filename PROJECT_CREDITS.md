@@ -144,4 +144,6 @@ projects above and the people they credit. Update both together.
   (`tools/pokemon_world/badge_art/alola_*.jpg`, `team_mz_logo.png`); the symbols are placed by hand at 14x14 from
   that design with each captain's colour, the logo is shrunk (`tools/pokemon_world/badge_art/make.py`, which also
   draws the Royale Card item icons: its rank's letter, or a crown at Rank A)
+- The Badge Case's eight Paldean Gym Badges (`graphics/badge_case/paldea.png`): the owner's 16x16 pixel art
+  (`tools/pokemon_world/badge_art/paldea_badges.jpg`), read back to its native pixels by `tools/pokemon_world/badge_art/make.py`
 - <YOUR TEAM HERE>

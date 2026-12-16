@@ -6,8 +6,10 @@ Sources (this folder, see PROJECT_CREDITS.md):
   graphics/modern/badges/kalos/*.png  the 8 Kalos Gym Badges (Bulbapedia's archive of the game art)
   alola_<type>.jpg                    the 7 Trial Symbols, as supplied by the project owner
   team_mz_logo.png                    Team MZ's logo, as supplied by the project owner
+  paldea_badges.jpg                   the 8 Paldean Gym Badges as 16x16 pixel art (shown at 10x), as supplied by
+                                      the project owner: Bug, Grass, Electric, Water / Normal, Ghost, Psychic, Ice
 Writes:
-  graphics/badge_case/{kalos,alola,mz}.png         128x16 sheets: eight 16x16 badges (Badge Case, src/badge_case.c)
+  graphics/badge_case/{kalos,alola,mz,paldea}.png         128x16 sheets: eight 16x16 badges (Badge Case, src/badge_case.c)
   graphics/items/icons/{royale_card,team_mz_badge}.png and graphics/items/icon_palettes/*.pal
 """
 import os
@@ -335,6 +337,41 @@ def royale_card_icons():
         fh.write('\n'.join(hdr) + '\n')
 
 
+# Paldea's badges come as finished 16x16 pixel art (outline included), drawn at 10x: each art pixel is read from
+# the middle of its 10x10 cell, the white backdrop is cleared from the corners, and the eight share one palette.
+PALDEA_GRID = {'x': [25, 225, 415, 615], 'y': [10, 200], 'scale': 10}   # each badge's top-left in the source
+
+
+def paldea_badges():
+    src = Image.open(os.path.join(HERE, 'paldea_badges.jpg')).convert('RGB')
+    g, n = PALDEA_GRID, 16
+    out = []
+    for oy in g['y']:
+        for ox in g['x']:
+            im = Image.new('RGB', (n, n))
+            for y in range(n):
+                for x in range(n):
+                    cx, cy = ox + x * g['scale'] + 3, oy + y * g['scale'] + 3
+                    cell = src.crop((cx, cy, cx + 4, cy + 4)).resize((1, 1), Image.BOX)
+                    im.putpixel((x, y), cell.getpixel((0, 0)))
+            out.append(clear_from_corners(im, lambda r, gg, b: min(r, gg, b) > 225))
+    return out
+
+
+def paldea_sheet():
+    badges = paldea_badges()
+    strip = Image.new('RGBA', (16 * 8, 16), (0, 0, 0, 0))
+    for i, b in enumerate(badges):
+        strip.paste(b, (16 * i, 0))
+    idx, cols = palettize(strip, 15)
+    pal = [T] + cols + [(0, 0, 0)] * (15 - len(cols))
+    out = Image.new('P', (128, 16), 0)
+    flat = [c for rgb in pal for c in rgb]
+    out.putpalette(flat + [0] * (768 - len(flat)))
+    out.putdata([0 if k is None else k + 1 for k in idx])
+    out.save(R + 'graphics/badge_case/paldea.png')
+
+
 if __name__ == '__main__':
     sheet([fit(Image.open(R + f'graphics/modern/badges/kalos/{n}_Badge.png').convert('RGBA'), 14) for n in KALOS], 'kalos')
     sheet([trial_symbol_pixels(t) for t in ALOLA], 'alola', SYMBOL_FRAME + [drop_colour(t) for t in ALOLA])
@@ -342,4 +379,5 @@ if __name__ == '__main__':
     sheet([fit(mz_logo(), 14)], 'mz')
     icon(fit(mz_logo(), 22), 'team_mz_badge')
     royale_card_icons()
-    print('badge sheets: kalos, alola, galar (+alt), mz; icons: team_mz_badge, royale_card (25 ranks)')
+    paldea_sheet()
+    print('badge sheets: kalos, alola, galar (+alt), mz, paldea; icons: team_mz_badge, royale_card (25 ranks)')
