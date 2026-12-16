@@ -640,10 +640,6 @@ PW_Text_PaldeaLeague_Plan::
 	.string "both of you. I look forward to hearing\l"
 	.string "about your progress.$"
 
-PW_Text_PaldeaLeague_Case::
-	.string "{PLAYER} received a Paldean Badge\n"
-	.string "Case!$"
-
 PW_Text_PaldeaKaty_Hello::
 	.string "KATY: Oh, hello there, sweetie! You must\n"
 	.string "be {PLAYER}. Geeta said you'd come by.\p"

@@ -50,10 +50,9 @@ Scene("Nuvema Town — Juniper's lab", "Nuvema Town, Professor Juniper's lab", [
       ("GEETA", "And if you collect all eight, I'll have a special surprise waiting for you."),
       ("JUNIPER", "She won't tell me what it is either. I tried!"),
       ("GEETA", "Then it will be a surprise for both of you. I look forward to hearing about your progress.")),
-    N("Geeta leaves the lab. The player receives a Paldean Badge Case (ITEM_PALDEA_BADGE_CASE, a new Key Item: shows "
-      "the Paldean badges). VAR_PW_PALDEA_LEAGUE becomes 2; the eight Gym Leaders appear in their towns."),
-    T("PaldeaLeague_Case",
-      (None, "{PLAYER} received a Paldean Badge Case!")),
+    N("Geeta leaves the lab. VAR_PW_PALDEA_LEAGUE becomes 2; the eight Gym Leaders appear in their towns. The "
+      "Badge Case gains a Paldea page (graphics/badge_case/paldea.png), filled in badge by badge like every other "
+      "region's."),
 ]),
 
 Scene("Striaton City — Katy", "Striaton City, the Striaton Restaurant", [
@@ -285,7 +284,7 @@ Scene("Pokémon League — Paldea's Elite Four", "Unova's Pokémon League, the f
       "Let's get our hands dirty!",
       "Ha! You really dug deep there.",
       "Go on. The others are waiting."),
-    N("Rika's team: Whiscash, Camerupt, Donphan, Dugtrio, Krookodile and Clodsire (ace, Tera Ground)."),
+    N("Rika's team (the owner's): Donphan, Hippowdon, Camerupt, Toedscruel, Gastrodon and Clodsire (ace, Tera Ground)."),
     T("PaldeaE4_Poppy",
       ("POPPY", "Hiii! I'm Poppy! I'm the youngest Elite Four in all of Paldea!"),
       ("POPPY", "Geeta said I could come on a trip if I was good. So now I get to battle you! Yay!")),
@@ -293,7 +292,7 @@ Scene("Pokémon League — Paldea's Elite Four", "Unova's Pokémon League, the f
       "I'm gonna win! You'll see!",
       "Waaah! You're so strong! That's so cool!",
       "Next time I'll win for sure!"),
-    N("Poppy's team: Copperajah, Magnezone, Bronzong, Corviknight, Metagross and Tinkaton (ace, Tera Steel)."),
+    N("Poppy's team (the owner's): Magnezone, Copperajah, Corviknight, Bronzong, Orthworm and Tinkaton (ace, Tera Steel)."),
     T("PaldeaE4_Larry",
       ("LARRY", "...Yeah. It's me again."),
       ("LARRY", "Gym Leader in Castelia. Elite Four here. Same guy, different Pokémon. Don't ask how many jobs "
@@ -302,7 +301,7 @@ Scene("Pokémon League — Paldea's Elite Four", "Unova's Pokémon League, the f
       "Let's get this over with. Normally.",
       "Twice in one week. That's a lot of losing.",
       "Go see the boss. I'm going to get noodles."),
-    N("Larry's team: Tropius, Oricorio, Altaria, Noctowl, Staraptor and Flamigo (ace, Tera Flying)."),
+    N("Larry's team (the owner's): Staraptor, Drifblim, Tropius, Talonflame, Gyarados and Flamigo (ace, Tera Flying)."),
     T("PaldeaE4_Hassel",
       ("HASSEL", "Ah, the young Trainer everyone speaks of. I am Hassel. I teach art at the academy."),
       ("HASSEL", "Each battle is a painting, and each Pokémon a stroke of the brush. Show me yours. I'll try "
@@ -311,7 +310,7 @@ Scene("Pokémon League — Paldea's Elite Four", "Unova's Pokémon League, the f
       "Let us create something unforgettable!",
       "Oh... Oh, it's beautiful. I'm weeping. Forgive me.",
       "Go. The Champion awaits you."),
-    N("Hassel's team: Noivern, Haxorus, Dragalge, Flapple, Kingdra and Baxcalibur (ace, Tera Dragon)."),
+    N("Hassel's team (the owner's): Noivern, Dragalge, Dragonite, Haxorus, one more to confirm (dark green, in the owner's chart) and Baxcalibur (ace, Tera Dragon)."),
     N("After all four: the Champion's room opens, as it does in Unova."),
 ]),
 
@@ -329,7 +328,7 @@ Scene("Pokémon League — Geeta", "Unova's Pokémon League, the Champion's room
       "Show me everything you have.",
       "...Splendid. Truly splendid.",
       "You are everything they said. More, even."),
-    N("Geeta's team: Espathra, Gogoat, Veluza, Avalugg, Kingambit and Glimmora (ace, Tera Rock). [music: Scarlet and "
+    N("Geeta's team (the owner's): Salamence, Gallade, Dondozo, two more to confirm (a blue-and-white and a yellow Pokémon in the owner's chart) and Kingambit (ace, Tera Dark). [music: Scarlet and "
       "Violet's Top Champion theme if available, else the strongest Champion theme in the game.]"),
     T("PaldeaChamp_After",
       ("GEETA", "Well. I set out to test you, and you've tested me instead."),
@@ -366,8 +365,8 @@ Scene("Pokémon League — choosing a League", "Unova's Pokémon League, by the 
 Scene("Notes — sprites, items and flags", "-", [
     N("Sprites needed: Geeta, Rika, Poppy, Hassel, and the eight Gym Leaders (Katy, Brassius, Iono, Kofu, Larry, "
       "Ryme, Tulip, Grusha): front sprites and overworlds. Larry's one set covers both of his roles."),
-    N("Items: ITEM_PALDEA_BADGE_CASE (Key Item); the eight Paldean badges (badge art, shown in the case); the Paldea "
-      "Champion Ribbon."),
+    N("Badges and ribbon: the eight Paldean badges go in the one Badge Case, on its new Paldea page "
+      "(graphics/badge_case/paldea.png, the owner's art); the Paldea Champion Ribbon."),
     N("Flags and variables: VAR_PW_PALDEA_LEAGUE (0 locked, 1 called, 2 badges open, 3 all eight, 4 exam passed); "
       "FLAG_PW_PALDEA_BADGE_KATY ... _GRUSHA (one per badge); VAR_PW_PALDEA_LAST_GYM (for the interview); "
       "FLAG_PW_PALDEA_LEAGUE_DONE (Geeta beaten: needed for the Unova Shadow story); VAR_PW_LEAGUE_MODE."),
