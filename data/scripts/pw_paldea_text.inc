@@ -590,3 +590,529 @@ PW_Text_PaldeaRift_After::
 	.string "NEMONA: It will. And when it does, we'll\n"
 	.string "be right here. With some new friends to\l"
 	.string "battle!$"
+
+PW_Text_PaldeaLeague_Call::
+	.string "JUNIPER: {PLAYER}! It's Professor\n"
+	.string "Juniper! Congratulations on becoming\l"
+	.string "Champion!\p"
+	.string "JUNIPER: Listen, could you come to my\n"
+	.string "lab in Nuvema Town? There's someone\l"
+	.string "here who'd very much like to meet you.\l"
+	.string "She came a long way!$"
+
+PW_Text_PaldeaLeague_Juniper::
+	.string "JUNIPER: {PLAYER}! You made it! Thank\n"
+	.string "you for coming.\p"
+	.string "JUNIPER: This is Geeta. She's the\n"
+	.string "Champion of the Paldea region, and the\l"
+	.string "head of its Pokémon League.$"
+
+PW_Text_PaldeaLeague_Geeta::
+	.string "GEETA: A pleasure, {PLAYER}. I'm Geeta,\n"
+	.string "Top Champion of Paldea and chairwoman\l"
+	.string "of its League.\p"
+	.string "GEETA: I came because of the shipment\n"
+	.string "to Blueberry Academy. Paldean Pokémon\l"
+	.string "loose in another region is a Paldean\l"
+	.string "responsibility. I intend to see that\l"
+	.string "Unova stays stable.\p"
+	.string "GEETA: I've also heard a great deal\n"
+	.string "about you. Nemona speaks of very\l"
+	.string "little else. A Trainer who can stand\l"
+	.string "firm against Nemona is a Trainer I want\l"
+	.string "to see for myself.$"
+
+PW_Text_PaldeaLeague_Plan::
+	.string "GEETA: So. Paldea's eight Gym Leaders\n"
+	.string "came with me. They're spread out\l"
+	.string "across Unova, from Striaton City to\l"
+	.string "Opelucid City, helping wherever they're\l"
+	.string "needed.\p"
+	.string "GEETA: I'll tell each of them to give\n"
+	.string "you a badge if you can beat them. Any\l"
+	.string "order you like.\p"
+	.string "GEETA: And if you collect all eight, I'll\n"
+	.string "have a special surprise waiting for\l"
+	.string "you.\p"
+	.string "JUNIPER: She won't tell me what it is\n"
+	.string "either. I tried!\p"
+	.string "GEETA: Then it will be a surprise for\n"
+	.string "both of you. I look forward to hearing\l"
+	.string "about your progress.$"
+
+PW_Text_PaldeaLeague_Case::
+	.string "{PLAYER} received a Paldean Badge\n"
+	.string "Case!$"
+
+PW_Text_PaldeaKaty_Hello::
+	.string "KATY: Oh, hello there, sweetie! You must\n"
+	.string "be {PLAYER}. Geeta said you'd come by.\p"
+	.string "KATY: I run a bakery back home, you\n"
+	.string "know. So when Geeta said Unova needed\l"
+	.string "help, here I am, baking for a\l"
+	.string "restaurant in a town I'd never heard\l"
+	.string "of.\p"
+	.string "KATY: Not that I mind the baking. I mind\n"
+	.string "that my own shop's been closed all\l"
+	.string "week. Geeta doesn't really ask, does\l"
+	.string "she? She just sort of... decides.\p"
+	.string "KATY: Well! A battle will cheer me up.\n"
+	.string "Let's see what you've got!$"
+
+PW_Text_PaldeaKaty_Intro::
+	.string "Don't let my Bug Pokémon's sweet looks\n"
+	.string "fool you, now!$"
+
+PW_Text_PaldeaKaty_Defeat::
+	.string "Oh my! Well, you're a sweet treat of a\n"
+	.string "Trainer!$"
+
+PW_Text_PaldeaKaty_After::
+	.string "Here's your Bug Badge. And a pastry,\n"
+	.string "for the road.$"
+
+PW_Text_PaldeaKaty_Badge::
+	.string "{PLAYER} received the Bug Badge from\n"
+	.string "Katy!\p"
+	.string "KATY: Now, if you see Geeta, tell her my\n"
+	.string "oven back home misses me.$"
+
+PW_Text_PaldeaBrassius_Hello::
+	.string "BRASSIUS: Ah! A visitor! Behold, my\n"
+	.string "newest work: Displacement! Paldea's\l"
+	.string "Pokémon, carried across a sea, taking\l"
+	.string "root in a new land!\p"
+	.string "BRASSIUS: Unova's artists have been\n"
+	.string "very kind. This city understands art,\l"
+	.string "which is more than I can say for the\l"
+	.string "woman who dragged me here.\p"
+	.string "BRASSIUS: She said, and I quote, “Bring\n"
+	.string "something useful.” Useful! I am an\l"
+	.string "artist!\p"
+	.string "BRASSIUS: ...Forgive me. You came for a\n"
+	.string "battle. Then let us make art of it!$"
+
+PW_Text_PaldeaBrassius_Intro::
+	.string "Now! Let us paint this battlefield\n"
+	.string "green!$"
+
+PW_Text_PaldeaBrassius_Defeat::
+	.string "Magnificent! A masterpiece, even in\n"
+	.string "defeat!$"
+
+PW_Text_PaldeaBrassius_After::
+	.string "Take the Grass Badge. You've earned it,\n"
+	.string "artist.$"
+
+PW_Text_PaldeaBrassius_Badge::
+	.string "{PLAYER} received the Grass Badge from\n"
+	.string "Brassius!\p"
+	.string "BRASSIUS: I shall stay a while longer.\n"
+	.string "Lenora has offered me a wall in her\l"
+	.string "museum. Geeta can wait.$"
+
+PW_Text_PaldeaLarry_Hello::
+	.string "LARRY: Hm? Oh. You're {PLAYER}. The boss\n"
+	.string "told me about you.\p"
+	.string "LARRY: I'm Larry. Gym Leader. Also Elite\n"
+	.string "Four. Also the League's office worker.\l"
+	.string "Now also Unova's paperwork\l"
+	.string "department, apparently.\p"
+	.string "LARRY: Three days of forms about\n"
+	.string "escaped Pokémon. In a city full of\l"
+	.string "skyscrapers. I don't even get my\l"
+	.string "favourite restaurant here.\p"
+	.string "LARRY: But the boss says battle you,\n"
+	.string "so I'll battle you. Let's keep it simple.$"
+
+PW_Text_PaldeaLarry_Intro::
+	.string "Nothing fancy. Just a normal battle.$"
+
+PW_Text_PaldeaLarry_Defeat::
+	.string "Well. That was a lot of work.$"
+
+PW_Text_PaldeaLarry_After::
+	.string "Here's the Normal Badge. Paperwork's\n"
+	.string "done. You're welcome.$"
+
+PW_Text_PaldeaLarry_Badge::
+	.string "{PLAYER} received the Normal Badge\n"
+	.string "from Larry!\p"
+	.string "LARRY: Overtime, in another region. No\n"
+	.string "extra pay. Classic boss.$"
+
+PW_Text_PaldeaIono_Hello::
+	.string "IONO: Heeey, chat! Look who just\n"
+	.string "walked into frame! It's {PLAYER}! Say hi\l"
+	.string "to the stream!\p"
+	.string "IONO: So Geeta's got me here filming\n"
+	.string "“safety tips about Paldean Pokémon”\l"
+	.string "for Unova. Very educational. Very\l"
+	.string "sponsored. Very much not my idea.\p"
+	.string "IONO: Okay, okay, chat's getting bored.\n"
+	.string "You know what fixes that? A battle!\l"
+	.string "Live! Ready?$"
+
+PW_Text_PaldeaIono_Intro::
+	.string "Your eyeballs are MINE! Let's get this\n"
+	.string "stream going!$"
+
+PW_Text_PaldeaIono_Defeat::
+	.string "Nooo! Chat, did you see that?! Okay,\n"
+	.string "that was good content.$"
+
+PW_Text_PaldeaIono_After::
+	.string "The Electric Badge, live on stream!\n"
+	.string "Smile for the camera!$"
+
+PW_Text_PaldeaIono_Badge::
+	.string "{PLAYER} received the Electric Badge\n"
+	.string "from Iono!\p"
+	.string "IONO: Views are through the roof!\n"
+	.string "Maybe Unova's not so bad. Don't tell\l"
+	.string "Geeta I said that.$"
+
+PW_Text_PaldeaKofu_Hello::
+	.string "KOFU: Look at this! Unova's fish!\n"
+	.string "Different seas, different flavours!\l"
+	.string "Magnificent, magnificent!\p"
+	.string "KOFU: Hm? You're {PLAYER}! Geeta's\n"
+	.string "newest favourite! I'm Kofu,\l"
+	.string "Cascarrafa's Gym Leader!\p"
+	.string "KOFU: Geeta sent me to check that the\n"
+	.string "Paldean Water Pokémon weren't eating\l"
+	.string "all of Unova's fish. And they aren't! So\l"
+	.string "now I'm buying fish. Lots of fish. With\l"
+	.string "my own money, mind you!\p"
+	.string "KOFU: Enough! A battle, fresh off the\n"
+	.string "boat!$"
+
+PW_Text_PaldeaKofu_Intro::
+	.string "Fresh, fresh, fresh! Let's make waves!$"
+
+PW_Text_PaldeaKofu_Defeat::
+	.string "Ohhh! Washed right off the cutting\n"
+	.string "board!$"
+
+PW_Text_PaldeaKofu_After::
+	.string "The Water Badge! Fresh, like today's\n"
+	.string "catch!$"
+
+PW_Text_PaldeaKofu_Badge::
+	.string "{PLAYER} received the Water Badge from\n"
+	.string "Kofu!\p"
+	.string "KOFU: Now I need a bigger boat home.\n"
+	.string "Geeta is NOT paying for it.\l"
+	.string "Magnificent!$"
+
+PW_Text_PaldeaRyme_Hello::
+	.string "RYME: Yo. {PLAYER}. Heard you're coming\n"
+	.string "through. Name's Ryme.\p"
+	.string "RYME: Geeta sent me to that tower. Said\n"
+	.string "the ghosts might be restless with\l"
+	.string "Paldean Pokémon around.\p"
+	.string "RYME: They aren't restless. They're\n"
+	.string "vibing. Best crowd I've had all year.\l"
+	.string "Still didn't want to fly halfway across\l"
+	.string "the world to find that out.\p"
+	.string "RYME: This is a double battle, baby. Two\n"
+	.string "on two. Keep up with the beat!$"
+
+PW_Text_PaldeaRyme_Intro::
+	.string "Drop the beat! Let's go!$"
+
+PW_Text_PaldeaRyme_Defeat::
+	.string "Yo, that flow was FIRE. Respect.$"
+
+PW_Text_PaldeaRyme_After::
+	.string "The Ghost Badge. Wear it loud.$"
+
+PW_Text_PaldeaRyme_Badge::
+	.string "{PLAYER} received the Ghost Badge from\n"
+	.string "Ryme!\p"
+	.string "RYME: Tell Geeta I'm writing a track\n"
+	.string "about this trip. She's not gonna like\l"
+	.string "the lyrics.$"
+
+PW_Text_PaldeaGrusha_Hello::
+	.string "GRUSHA: ...You're {PLAYER}. Geeta's\n"
+	.string "guest. I'm Grusha.\p"
+	.string "GRUSHA: Some Paldean Ice Pokémon\n"
+	.string "ended up here. They liked the cold, so\l"
+	.string "I'm keeping an eye on them.\p"
+	.string "GRUSHA: Honestly, it's the only part of\n"
+	.string "this trip that makes sense. Geeta\l"
+	.string "could've sent anyone. She sent\l"
+	.string "everyone.\p"
+	.string "GRUSHA: Let's battle. I'll keep it cool.\n"
+	.string "Try to keep up.$"
+
+PW_Text_PaldeaGrusha_Intro::
+	.string "Don't freeze up on me.$"
+
+PW_Text_PaldeaGrusha_Defeat::
+	.string "...That was cool. Really.$"
+
+PW_Text_PaldeaGrusha_After::
+	.string "The Ice Badge. Take care of it.$"
+
+PW_Text_PaldeaGrusha_Badge::
+	.string "{PLAYER} received the Ice Badge from\n"
+	.string "Grusha!\p"
+	.string "GRUSHA: ...Unova's snow is good. Don't\n"
+	.string "tell Geeta. She'll make me come back.$"
+
+PW_Text_PaldeaTulip_Hello::
+	.string "TULIP: There. Beautiful. Your Pokémon\n"
+	.string "will see the confidence in your face.\p"
+	.string "TULIP: Oh, {PLAYER}. Geeta's described\n"
+	.string "you. She was right about your eyes, at\l"
+	.string "least.\p"
+	.string "TULIP: I'm here to keep the Trainers of\n"
+	.string "Unova calm, she said. Calm, while their\l"
+	.string "region fills with strange Pokémon. So\l"
+	.string "I've been doing makeup. People feel\l"
+	.string "braver with a good face on.\p"
+	.string "TULIP: It's not what I'd call a holiday.\n"
+	.string "Shall we battle? I'd like to see your\l"
+	.string "true colours.$"
+
+PW_Text_PaldeaTulip_Intro::
+	.string "Let me show you how beautiful my\n"
+	.string "Pokémon can be.$"
+
+PW_Text_PaldeaTulip_Defeat::
+	.string "Gorgeous. Truly. Not a smudge on you.$"
+
+PW_Text_PaldeaTulip_After::
+	.string "The Psychic Badge. It suits you.$"
+
+PW_Text_PaldeaTulip_Badge::
+	.string "{PLAYER} received the Psychic Badge\n"
+	.string "from Tulip!\p"
+	.string "TULIP: Do tell Geeta I said hello. Or\n"
+	.string "don't. She'll see it on my face anyway.$"
+
+PW_Text_PaldeaLeague_GeetaCall::
+	.string "GEETA: {PLAYER}. Geeta here. My Gym\n"
+	.string "Leaders tell me you've beaten every\l"
+	.string "one of them.\p"
+	.string "GEETA: Some of them even sounded\n"
+	.string "impressed. That's rarer than you'd\l"
+	.string "think.\p"
+	.string "GEETA: Come to Unova's Pokémon League.\n"
+	.string "Your surprise is ready.$"
+
+PW_Text_PaldeaLeague_Iris::
+	.string "IRIS: {PLAYER}! You're here! Hee hee\n"
+	.string "hee!\p"
+	.string "IRIS: I'm not supposed to tell you\n"
+	.string "anything. But there's something really,\l"
+	.string "REALLY special set up inside today.\l"
+	.string "Just for you!\p"
+	.string "IRIS: Go on! Go in! I can't stand\n"
+	.string "waiting!$"
+
+PW_Text_PaldeaExam_Hello::
+	.string "RIKA: Well, look who it is. {PLAYER}! I'm\n"
+	.string "Rika, of Paldea's Elite Four.\p"
+	.string "RIKA: Geeta set all of this up specially\n"
+	.string "for you. Your very own Paldean\l"
+	.string "Champion Assessment.\p"
+	.string "RIKA: First, an interview. Answer\n"
+	.string "honestly and you'll do just fine. Have a\l"
+	.string "seat!$"
+
+PW_Text_PaldeaExam_Q1::
+	.string "RIKA: Let's start easy. What's your\n"
+	.string "name?$"
+
+PW_Text_PaldeaExam_Q2::
+	.string "RIKA: And where are you from?$"
+
+PW_Text_PaldeaExam_Q3::
+	.string "RIKA: Which Paldean Gym Leader gave\n"
+	.string "you your last badge?$"
+
+PW_Text_PaldeaExam_Q4::
+	.string "RIKA: Which Pokémon did Nemona give\n"
+	.string "you, on the Castelia piers?$"
+
+PW_Text_PaldeaExam_Q5::
+	.string "RIKA: Last one. What matters most to\n"
+	.string "you, as a Trainer?$"
+
+PW_Text_PaldeaExam_A5Pokemon::
+	.string "RIKA: Your Pokémon. Good answer.\n"
+	.string "That's what the best Champions all say.$"
+
+PW_Text_PaldeaExam_A5Winning::
+	.string "RIKA: Winning! Honest, at least. Nemona\n"
+	.string "would approve.$"
+
+PW_Text_PaldeaExam_A5Friends::
+	.string "RIKA: Your friends. That's sweet. They\n"
+	.string "clearly think the world of you.$"
+
+PW_Text_PaldeaExam_A5Stronger::
+	.string "RIKA: Getting stronger. That never\n"
+	.string "stops, does it? Good.$"
+
+PW_Text_PaldeaExam_Fail::
+	.string "RIKA: Hmm. That's not quite what I have\n"
+	.string "written down here.\p"
+	.string "RIKA: Sorry, sweetie, that's a fail.\n"
+	.string "Take a breather outside and come back\l"
+	.string "when you're ready. The interview will be\l"
+	.string "right here.$"
+
+PW_Text_PaldeaExam_Pass::
+	.string "RIKA: And... that's a pass!\n"
+	.string "Congratulations, {PLAYER}!\p"
+	.string "RIKA: You may now challenge Paldea's\n"
+	.string "Elite Four. Four rooms, four of us. Then\l"
+	.string "Geeta herself.\p"
+	.string "RIKA: And one of those rooms is mine.\n"
+	.string "So I'll see you again very soon. Good\l"
+	.string "luck!$"
+
+PW_Text_PaldeaE4_Rika::
+	.string "RIKA: Told you I'd see you soon!\n"
+	.string "Interviews are my day job. Battling is\l"
+	.string "the fun part.\p"
+	.string "RIKA: Let's see how you dig yourself\n"
+	.string "out of this one!$"
+
+PW_Text_PaldeaE4Rika_Intro::
+	.string "Let's get our hands dirty!$"
+
+PW_Text_PaldeaE4Rika_Defeat::
+	.string "Ha! You really dug deep there.$"
+
+PW_Text_PaldeaE4Rika_After::
+	.string "Go on. The others are waiting.$"
+
+PW_Text_PaldeaE4_Poppy::
+	.string "POPPY: Hiii! I'm Poppy! I'm the youngest\n"
+	.string "Elite Four in all of Paldea!\p"
+	.string "POPPY: Geeta said I could come on a\n"
+	.string "trip if I was good. So now I get to\l"
+	.string "battle you! Yay!$"
+
+PW_Text_PaldeaE4Poppy_Intro::
+	.string "I'm gonna win! You'll see!$"
+
+PW_Text_PaldeaE4Poppy_Defeat::
+	.string "Waaah! You're so strong! That's so\n"
+	.string "cool!$"
+
+PW_Text_PaldeaE4Poppy_After::
+	.string "Next time I'll win for sure!$"
+
+PW_Text_PaldeaE4_Larry::
+	.string "LARRY: ...Yeah. It's me again.\p"
+	.string "LARRY: Gym Leader in Castelia. Elite\n"
+	.string "Four here. Same guy, different\l"
+	.string "Pokémon. Don't ask how many jobs the\l"
+	.string "boss gives me.$"
+
+PW_Text_PaldeaE4Larry_Intro::
+	.string "Let's get this over with. Normally.$"
+
+PW_Text_PaldeaE4Larry_Defeat::
+	.string "Twice in one week. That's a lot of\n"
+	.string "losing.$"
+
+PW_Text_PaldeaE4Larry_After::
+	.string "Go see the boss. I'm going to get\n"
+	.string "noodles.$"
+
+PW_Text_PaldeaE4_Hassel::
+	.string "HASSEL: Ah, the young Trainer everyone\n"
+	.string "speaks of. I am Hassel. I teach art at\l"
+	.string "the academy.\p"
+	.string "HASSEL: Each battle is a painting, and\n"
+	.string "each Pokémon a stroke of the brush.\l"
+	.string "Show me yours. I'll try not to weep.$"
+
+PW_Text_PaldeaE4Hassel_Intro::
+	.string "Let us create something\n"
+	.string "unforgettable!$"
+
+PW_Text_PaldeaE4Hassel_Defeat::
+	.string "Oh... Oh, it's beautiful. I'm weeping.\n"
+	.string "Forgive me.$"
+
+PW_Text_PaldeaE4Hassel_After::
+	.string "Go. The Champion awaits you.$"
+
+PW_Text_PaldeaChamp_Speech::
+	.string "GEETA: {PLAYER}. Welcome. You've come a\n"
+	.string "long way, and through a great many of\l"
+	.string "my people.\p"
+	.string "GEETA: I've run Paldea's League for\n"
+	.string "years. I've watched hundreds of\l"
+	.string "Trainers walk through doors like that\l"
+	.string "one. Most are strong. Very few are\l"
+	.string "ready.\p"
+	.string "GEETA: Strength isn't the whole test. A\n"
+	.string "Champion has to carry a region. Its\l"
+	.string "people. Its Pokémon. Its trouble, when\l"
+	.string "trouble comes.\p"
+	.string "GEETA: You've already carried some of\n"
+	.string "Unova's. Now show me you can carry a\l"
+	.string "Champion's weight.\p"
+	.string "GEETA: I am Geeta, Top Champion of\n"
+	.string "Paldea. Let's begin.$"
+
+PW_Text_PaldeaChampGeeta_Intro::
+	.string "Show me everything you have.$"
+
+PW_Text_PaldeaChampGeeta_Defeat::
+	.string "...Splendid. Truly splendid.$"
+
+PW_Text_PaldeaChampGeeta_After::
+	.string "You are everything they said. More,\n"
+	.string "even.$"
+
+PW_Text_PaldeaChamp_After::
+	.string "GEETA: Well. I set out to test you, and\n"
+	.string "you've tested me instead.\p"
+	.string "GEETA: Normally this is where I'd add\n"
+	.string "your name to Paldea's records. But this\l"
+	.string "is Unova's League, and Unova's Hall of\l"
+	.string "Fame. I won't write over it with my\l"
+	.string "little game.\p"
+	.string "GEETA: Still, I won't send you home with\n"
+	.string "nothing. Your Pokémon have earned\l"
+	.string "this.$"
+
+PW_Text_PaldeaChamp_Ribbon::
+	.string "{PLAYER}'s Pokémon received the Paldea\n"
+	.string "Champion Ribbon!\p"
+	.string "GEETA: As far as Paldea is concerned,\n"
+	.string "you're a Champion. Should you ever\l"
+	.string "visit, my door is open.\p"
+	.string "GEETA: And if you'd like a rematch, I've\n"
+	.string "asked Unova's League to keep our\l"
+	.string "rooms ready. Talk to the attendant by\l"
+	.string "the entrance.$"
+
+PW_Text_PaldeaChamp_Iris::
+	.string "IRIS: Well? Well?! You beat her, didn't\n"
+	.string "you? I knew it! Hee hee!\p"
+	.string "IRIS: Now you've got to battle me next.\n"
+	.string "Don't forget about Unova's Champion!$"
+
+PW_Text_PaldeaLeague_Attendant::
+	.string "ATTENDANT: Welcome to the Pokémon\n"
+	.string "League! Which League would you like to\l"
+	.string "challenge today?$"
+
+PW_Text_PaldeaLeague_AttendantUnova::
+	.string "ATTENDANT: Unova's League it is. Iris\n"
+	.string "and the Elite Four are waiting for you!$"
+
+PW_Text_PaldeaLeague_AttendantPaldea::
+	.string "ATTENDANT: Paldea's League it is. Geeta\n"
+	.string "and her Elite Four are waiting for you!$"

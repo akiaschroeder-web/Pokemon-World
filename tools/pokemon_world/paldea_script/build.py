@@ -9,10 +9,10 @@ Placeholders: {PLAYER}.
 """
 import os, re, sys
 
-from . import part1, part2, part3
+from . import part1, part2, part3, part4
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-PARTS = [part1, part2, part3]
+PARTS = [part1, part2, part3, part4]
 OUT = "data/scripts/pw_paldea_text.inc"
 BOX_WIDTH = 204          # pixels in the standard message box
 PLACEHOLDER = {"{PLAYER}": ("{PLAYER}", 7 * 6), "{STR_VAR_1}": ("{STR_VAR_1}", 60), "{STR_VAR_2}": ("{STR_VAR_2}", 60)}   # STR_VAR_1/2: Pokémon names (the Paldean starters)

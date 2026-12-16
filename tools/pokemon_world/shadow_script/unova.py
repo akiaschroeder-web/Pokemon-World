@@ -22,7 +22,7 @@ NOT_HERO = "Branch: not Black's hero (they know the player from Black 2):"
 
 SCENES = [
 Scene("Mable's Investigation Hot Spots - Unova", '-', [
-    N("The Unova tab appears the first time the player talks to Mable once all of these are done: the time skip (later Unova) has happened, later Unova's League is beaten (FLAG_PW_UNOVA2_CLEAR), the Paldea story is finished, and Looker's hunt for the Seven Sages (Black's post-game) is finished if the player played Black. Mission 10 opens when the other nine are Closed."),
+    N("The Unova tab appears the first time the player talks to Mable once all of these are done: the time skip (later Unova) has happened, later Unova's League is beaten (FLAG_PW_UNOVA2_CLEAR), the Paldea story is finished, Geeta's Paldean League challenge is finished (FLAG_PW_PALDEA_LEAGUE_DONE), and Looker's hunt for the Seven Sages (Black's post-game) is finished if the player played Black. Mission 10 opens when the other nine are Closed."),
 ]),
 Scene('Opening order', '-', [
     N('| Mission | Opens when |'),
@@ -987,7 +987,7 @@ Scene('New sprites, battle rules and flags — Battle rules', '-', [
 ]),
 Scene('New sprites, battle rules and flags — Flags and variables', '-', [
     N('| Name | Meaning |'),
-    N('| FLAG_PW_UNOVA2_CLEAR, the Paldea story done, the Seven Sages hunt done (Black players) | Unova tab unlocks |'),
+    N('| FLAG_PW_UNOVA2_CLEAR, the Paldea story done, Geeta beaten (FLAG_PW_PALDEA_LEAGUE_DONE), the Seven Sages hunt done (Black players) | Unova tab unlocks |'),
     N('| FLAG_PW_SHADOW_UNOVA_M1 … M10 | Each mission Closed |'),
     N("| FLAG_PW_UNOVA_CLEAR | Black's hero: Cheren, Bianca, N and Ghetsis remember two years ago |"),
     N("| Start region Unova (PW_GetStartRegion) | With FLAG_PW_UNOVA_CLEAR: Cheren and Bianca grew up with the player in Nuvema Town |"),
