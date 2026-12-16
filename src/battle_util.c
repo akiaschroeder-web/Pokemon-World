@@ -1054,6 +1054,17 @@ void HandleAction_Shift(void)
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 
+// Pokémon World: XD's Call - the player calls to their Shadow Pokémon in Reverse Mode: it comes to its senses
+// and its heart opens a little (HEART_EVENT_CALL)
+void HandleAction_Call(void)
+{
+    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    gBattlescriptCurrInstr = BattleScript_ActionCall;
+    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
+}
+
 void HandleAction_SafariZoneRun(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
@@ -9003,6 +9014,14 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         // This is added to prevent FORM_CHANGE_END_BATTLE_ENVIRONMENT from omitting move changes
         // at the end of the battle, as it was being counting as a successful form change.
         && (method == FORM_CHANGE_END_BATTLE || method == FORM_CHANGE_FAINT))
+    {
+        targetSpecies = battlePartyState->changedSpecies;
+    }
+
+    // Pokémon World: a Gigantamax form changes back to the species it came from (Let's Go Pikachu shares Pikachu's)
+    if ((method == FORM_CHANGE_END_BATTLE || method == FORM_CHANGE_FAINT || method == FORM_CHANGE_BATTLE_SWITCH_OUT)
+        && gSpeciesInfo[currentSpecies].isGigantamax
+        && battlePartyState != NULL && battlePartyState->changedSpecies != SPECIES_NONE)
     {
         targetSpecies = battlePartyState->changedSpecies;
     }

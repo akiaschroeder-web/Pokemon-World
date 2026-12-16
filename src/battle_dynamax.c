@@ -1,6 +1,7 @@
 #include "global.h"
 #include "shadow_pokemon.h"
 #include "psycho_armor.h"
+#include "pokemon_world.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -76,6 +77,10 @@ bool32 CanDynamax(enum BattlerId battler)
 {
     enum Species species = GetBattlerVisualSpecies(battler);
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
+
+    // Pokémon World: no Dynamax in the Battle Subway (Pokémon Black / Black 2 have none)
+    if (gPwSubwayBattle)
+        return FALSE;
 
     // Pokémon World: a Max Raid's wild boss Dynamaxes too
     if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_RAID)) && !IsOnPlayerSide(battler))

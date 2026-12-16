@@ -217,6 +217,29 @@ def new_walking(name):
         im = Image.new("RGBA", (16, 32), T)
         im.alpha_composite(cell, (0, FEET - b[3]))
         out.append(im)
+    return add_bob(out)
+
+
+def add_bob(walk):
+    """Gen 3's walk bob: a step frame (3-8) is drawn 1 px lower than its direction's standing frame (Emerald's
+    Brendan: the whole figure). Sheets drawn Gen V style keep the steps level, so those steps go down 1 px, or,
+    where their feet are already on the bottom row, the standing frame goes up 1 px."""
+    def shift(im, dy):
+        o = Image.new("RGBA", im.size, T)
+        o.alpha_composite(im.crop((0, max(0, -dy), im.width, im.height - max(0, dy))), (0, max(0, dy)))
+        return o
+
+    out = list(walk)
+    for stand, steps in ((0, (3, 4)), (1, (5, 6)), (2, (7, 8))):
+        sb = bbox(out[stand])
+        level = [i for i in steps if bbox(out[i]) is not None and bbox(out[i])[1] == sb[1]]
+        if not level:
+            continue
+        if all(bbox(out[i])[3] < out[i].height - 1 for i in level):
+            for i in level:
+                out[i] = shift(out[i], 1)
+        elif len(level) == len(steps) and sb[1] > 0:
+            out[stand] = shift(out[stand], -1)  # the steps' feet are on the bottom row (Wes): the standing frame goes up
     return out
 
 

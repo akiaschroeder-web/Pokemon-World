@@ -59,6 +59,7 @@ enum BattleAction
     B_ACTION_DEBUG = 20,
     B_ACTION_THROW_BALL, // R to throw last used ball
     B_ACTION_SHIFT, // Pokémon World: a triple battle's side Pokémon moves to the middle
+    B_ACTION_CALL,  // Pokémon World: R calls to a Shadow Pokémon in Reverse Mode (XD's Call)
     B_ACTION_NONE = 0xFF
 };
 

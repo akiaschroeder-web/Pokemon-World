@@ -435,6 +435,7 @@ static bool32 ShouldShowAura(u32 battler)
         && spriteId < MAX_SPRITES
         && IsBattlerAlive(battler)
         && (IsMonShadow(GetBattlerMon(battler)) || IsShadowFormSpecies(gBattleMons[battler].species))   // (Shadow Mewtwo's forms too)
+        && !IsShadowBurstPending(battler)   // a Shadow Burst: once its animation is over
         && gSprites[spriteId].inUse
         && !gSprites[spriteId].invisible
         && !gBattleSpritesDataPtr->battlerData[battler].invisible

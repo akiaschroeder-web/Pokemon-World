@@ -778,6 +778,15 @@ BattleScript_ActionShift::
 BattleScript_ActionShiftEnd:
 	end
 
+@ Pokémon World: XD's Call (R in the action menu, for a Shadow Pokémon in Reverse Mode)
+BattleScript_ActionCall::
+	printstring STRINGID_PLAYERCALLEDPKMN
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_ShadowCall
+	printstring STRINGID_PKMNCAMETOITSSENSES
+	waitmessage B_WAIT_TIME_LONG
+	end
+
 @ Pokémon World: a triple battle's last two Pokémon, out of each other's reach, move to the middles
 BattleScript_TripleMoveToCenterRet::
 	callnative BS_TripleMoveToCenter
@@ -4021,6 +4030,7 @@ BattleScript_ShadowBurst::
 	waitmessage B_WAIT_TIME_LONG
 	playanimation BS_SCRIPTING, B_ANIM_SHADOW_BURST
 	waitanimation
+	callnative BS_ShadowBurstShown
 	handleformchange BS_SCRIPTING, 1
 	printstring STRINGID_SHADOWBURSTCOMPLETED
 	waitmessage B_WAIT_TIME_LONG

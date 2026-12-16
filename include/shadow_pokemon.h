@@ -110,6 +110,8 @@ bool32 IsXDShadowLugia(struct BoxPokemon *boxMon);
 bool32 CanShadowBurst(u32 battler);
 void ShadowBurstBattler(u32 battler);
 bool32 IsMonShadowBurst(struct Pokemon *mon);
+bool32 IsShadowBurstPending(u32 battler);   // its burst animation is still playing (no wisps yet)
+void ShowShadowBurst(u32 battler);          // the animation is over
 bool32 IsPersonalityShadowBurst(u32 personality);
 void EndShadowBursts(void);
 void GetShadowBurstMoves(u32 battler, u16 *moves);   // its moves after a burst (MAX_MON_MOVES)

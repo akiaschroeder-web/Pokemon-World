@@ -4056,6 +4056,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sPikachuLevelUpLearnset,
         .teachableLearnset = sPikachuTeachableLearnset,
         .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
+        .formChangeTable = sPikachuStarterFormChangeTable,
     },
 
 #if P_UPDATED_EXP_YIELDS >= GEN_8

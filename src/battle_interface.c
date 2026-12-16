@@ -3759,7 +3759,8 @@ void UpdateShadowHealthboxes(void)
         if (!IsHealthboxReady(battler))
             continue;
         mon = GetBattlerMon(battler);
-        if (!HasShadowHealthbox(mon) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        if (!HasShadowHealthbox(mon) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE
+         || IsShadowBurstPending(battler))   // a Shadow Burst: once its animation is over
             look = SHADOW_HB_NONE;
         else if (IsMonInReverseMode(mon))
             look = SHADOW_HB_REVERSE;

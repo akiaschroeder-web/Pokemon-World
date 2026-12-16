@@ -466,6 +466,7 @@ static void (*const sTurnActionsFuncsTable[])(void) =
     [B_ACTION_NOTHING_FAINTED]        = HandleAction_NothingIsFainted,
     [B_ACTION_THROW_BALL]             = HandleAction_ThrowBall,
     [B_ACTION_SHIFT]                  = HandleAction_Shift,
+    [B_ACTION_CALL]                   = HandleAction_Call,
 };
 
 static void (*const sEndTurnFuncsTable[])(void) =
@@ -4321,6 +4322,7 @@ static void HandleTurnActionSelectionState(void)
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_SHIFT:
+                case B_ACTION_CALL:
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_SAFARI_RUN:
@@ -4811,7 +4813,8 @@ static void SetActionsAndBattlersTurnOrder(void)
                 if (gChosenActionByBattler[battler] == B_ACTION_USE_ITEM
                   || gChosenActionByBattler[battler] == B_ACTION_SWITCH
                   || gChosenActionByBattler[battler] == B_ACTION_THROW_BALL
-                  || gChosenActionByBattler[battler] == B_ACTION_SHIFT)
+                  || gChosenActionByBattler[battler] == B_ACTION_SHIFT
+                  || gChosenActionByBattler[battler] == B_ACTION_CALL)
                 {
                     gActionsByTurnOrder[turnOrderId] = gChosenActionByBattler[battler];
                     gBattlerByTurnOrder[turnOrderId] = battler;
@@ -4823,7 +4826,8 @@ static void SetActionsAndBattlersTurnOrder(void)
                 if (gChosenActionByBattler[battler] != B_ACTION_USE_ITEM
                   && gChosenActionByBattler[battler] != B_ACTION_SWITCH
                   && gChosenActionByBattler[battler] != B_ACTION_THROW_BALL
-                  && gChosenActionByBattler[battler] != B_ACTION_SHIFT)
+                  && gChosenActionByBattler[battler] != B_ACTION_SHIFT
+                  && gChosenActionByBattler[battler] != B_ACTION_CALL)
                 {
                     gActionsByTurnOrder[turnOrderId] = gChosenActionByBattler[battler];
                     gBattlerByTurnOrder[turnOrderId] = battler;

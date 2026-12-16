@@ -6886,6 +6886,14 @@ bool32 TryFormChange(struct Pokemon *mon, enum FormChanges method, enum BattleTr
         targetSpecies = battlePartyState->changedSpecies;
     }
 
+    // Pokémon World: a Gigantamax form changes back to the species it came from (as TryBattleFormChange)
+    if ((method == FORM_CHANGE_END_BATTLE || method == FORM_CHANGE_FAINT)
+        && gSpeciesInfo[currentSpecies].isGigantamax
+        && battlePartyState != NULL && battlePartyState->changedSpecies != SPECIES_NONE)
+    {
+        targetSpecies = battlePartyState->changedSpecies;
+    }
+
     assertf(targetSpecies != SPECIES_NONE, "form change target returned NONE. cur:%d, method:%d", currentSpecies, method)
     {
         return FALSE;

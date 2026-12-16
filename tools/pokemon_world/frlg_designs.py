@@ -261,7 +261,8 @@ def build_outfit(name):
     else:
         feet = []
     sheets = {"normal": Image.new("RGBA", (16 * 9, 32), T)}
-    for i, im in enumerate(walk):
+    # the walk bob (new_walking adds it; a cut sheet gets it here, after its heads were taken for the other sheets)
+    for i, im in enumerate(nd.add_bob(walk) if cut else walk):
         sheets["normal"].alpha_composite(im, (i * 16, 0))
     bad = []
     for sheet, w in RED_SHEETS:

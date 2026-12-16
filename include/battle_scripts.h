@@ -716,6 +716,7 @@ extern const u8 BattleScript_EffectShoreUp[];
 extern const u8 BattleScript_EffectFairyLock[];
 extern const u8 BattleScript_EffectAllySwitch[];
 extern const u8 BattleScript_ActionShift[];
+extern const u8 BattleScript_ActionCall[];
 extern const u8 BattleScript_TripleMoveToCenterRet[];
 extern const u8 BattleScript_MoveEffectEerieSpell[];
 extern const u8 BattleScript_EffectJungleHealing[];

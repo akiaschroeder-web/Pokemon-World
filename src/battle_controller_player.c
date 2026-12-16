@@ -246,6 +246,16 @@ static void HandleInputChooseAction(enum BattlerId battler)
     else
         gPlayerDpadHoldFrames = 0;
 
+    // Pokémon World: XD's Call - R calls to a Shadow Pokémon in Reverse Mode (otherwise R is the last used Ball's)
+    if (JOY_NEW(R_BUTTON) && IsMonInReverseMode(GetBattlerMon(battler)))
+    {
+        PlaySE(SE_SELECT);
+        TryHideLastUsedBall();
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_CALL, 0);
+        BtlController_Complete(battler);
+        return;
+    }
+
     if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == TRUE
     && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
     {

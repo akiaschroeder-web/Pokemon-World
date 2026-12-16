@@ -6313,8 +6313,17 @@ static void BwSubwayTrainerActor(u16 a, u16 actor)
                     DoSoftReset();
                 break;
             case SUBWAY_SUB(0x03): r = (sBwSubwayPlay.flags >> 1) & 1; break;    // block 57 bit 1 (0x0200d87c)
+            case SUBWAY_SUB(0x2C):  // the subway's Yes / No (a: 1 the cursor on No) -> dest: 0 yes, 1 no. Each of the
+                // train's three uses follows a question ("Cancel your challenge?" - Retire -, "Delete your existing
+                // Battle Video...?"); read as a location before, it left dest alone and Retire never went through
+                sVm.yesNoDest = dest;
+                if (!sVm.immediate)
+                {
+                    sVm.waitFrames = 0;
+                    sVm.wait = BW_WAIT_YESNO_DELAY;
+                }
+                break;
             case SUBWAY_SUB(0x04):  // the special location (gamedata +0x168, 0x0201289c) = here, facing; flag 0x966 set.
-            case SUBWAY_SUB(0x2C):  // 0x2C: the platform of the play mode (0x021dadac zone, 0x021dae50 its spot); flag 0x966
                 // unverified: our continue doesn't use Black's special location; only the flag is kept
                 if (BwFlagId(0x966))
                     FlagSet(BwFlagId(0x966));

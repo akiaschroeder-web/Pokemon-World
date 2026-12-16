@@ -672,10 +672,25 @@ bool32 CanShadowBurst(u32 battler)
         && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_SAFARI));
 }
 
+// Battlers whose Shadow Burst animation hasn't finished: their wisps and Shadow healthbox wait for it
+static u8 sShadowBurstPending;
+
+bool32 IsShadowBurstPending(u32 battler)
+{
+    return (sShadowBurstPending >> battler) & 1;
+}
+
+void ShowShadowBurst(u32 battler)
+{
+    sShadowBurstPending &= ~(1u << battler);
+}
+
 void ShadowBurstBattler(u32 battler)
 {
     struct Pokemon *mon = GetBattlerMon(battler);
     u32 i, slot;
+
+    sShadowBurstPending |= 1u << battler;
 
     for (slot = 0; slot < ARRAY_COUNT(sShadowBurst) && sShadowBurst[slot].mon != NULL; slot++)
         ;
@@ -721,6 +736,8 @@ static struct Pokemon *FindBattleMonByPersonality(u32 personality)
 void EndShadowBursts(void)
 {
     u32 i, j, isShadow = FALSE;
+
+    sShadowBurstPending = 0;
 
     for (i = 0; i < ARRAY_COUNT(sShadowBurst); i++)
     {

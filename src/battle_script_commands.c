@@ -9874,6 +9874,27 @@ void BS_TripleShift(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// Pokémon World: the Shadow Burst's animation is over: its wisps and Shadow healthbox show now
+void BS_ShadowBurstShown(void)
+{
+    NATIVE_ARGS();
+    ShowShadowBurst(gBattleScripting.battler);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Pokémon World: XD's Call (HandleAction_Call): it comes out of Reverse Mode and its heart opens a little
+void BS_ShadowCall(void)
+{
+    NATIVE_ARGS();
+    struct Pokemon *mon = GetBattlerMon(gBattlerAttacker);
+    if (IsMonInReverseMode(mon))
+    {
+        SetMonReverseMode(mon, FALSE);
+        OpenShadowHeart(mon, HEART_EVENT_CALL);
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_TryAllySwitch(void)
 {
     NATIVE_ARGS(const u8 *failInstr);

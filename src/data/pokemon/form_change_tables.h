@@ -91,6 +91,15 @@ static const struct FormChange sPikachuFormChangeTable[] =
     {FORM_CHANGE_TERMINATOR},
 };
 
+// Pokémon World: Let's Go Pikachu Gigantamaxes too (it changes back to itself: TryBattleFormChange)
+static const struct FormChange sPikachuStarterFormChangeTable[] =
+{
+#if P_GIGANTAMAX_FORMS
+    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_PIKACHU_GMAX},
+#endif
+    {FORM_CHANGE_TERMINATOR},
+};
+
 static const struct FormChange sRaichuFormChangeTable[] = {
 #if P_GEN_9_MEGA_EVOLUTIONS
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_RAICHU_MEGA_X, ITEM_RAICHUNITE_X},
