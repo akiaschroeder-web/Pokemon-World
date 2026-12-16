@@ -23,6 +23,7 @@ bool32 BwRail_IsRailObject(const struct ObjectEvent *obj);
 bool32 BwRail_StartMoveList(struct ObjectEvent *obj, const u8 *list, u32 limit);
 bool32 BwRail_MovesBusy(void);
 bool32 BwRail_SpriteWorldY(const struct Sprite *sprite, s32 *y);
+bool32 BwRail_SpriteWorldPos(const struct Sprite *sprite, s32 *pos, const struct Sprite **owner);   // fx32 x, y, z
 void BwRail_UpdateCamera(void);                     // from the 3D camera's frame (src/platform/web3d.c)
 bool32 BwRail_CameraAttached(void);
 void BwRail_SuspendCamera(bool32 suspend);

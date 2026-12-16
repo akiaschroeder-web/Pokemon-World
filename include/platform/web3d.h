@@ -15,6 +15,11 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam);
 void Web3D_LatchOam(void);
 void Web3D_EndFrame(void);
 bool32 Web3D_IsActive(void);
+bool32 Web3D_SceneReady(void);   // a Unova map's 3D surroundings have loaded (the map load waits)
+bool32 Web3D_OnUnovaMap(void);   // on a Unova map (3D): people are spawned and drawn further out
+#define WEB3D_VIEW_SIDE  4   // that far, in tiles: Black's camera sees more than the GBA screen, most of all
+#define WEB3D_VIEW_NORTH 6   // northwards (and round the corners of Castelia's rail streets)
+#define WEB3D_VIEW_SOUTH 2
 // Black's event camera (the scripts' EVCamera commands, src/bw_script.c): a model of Black's field
 // camera (0x0218e000-0x0218fe80) in src/platform/web3d.c
 #define WEB3D_CAM_MOVE   1   // a move (EVCameraMoveTo...) is under way (what EVCameraWait waits for)

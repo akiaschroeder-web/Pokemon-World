@@ -40,6 +40,7 @@ struct Web3DSprite
     u16 order;         // OAM index: lower = drawn in front
     u16 flags;         // WEB3D_SPRITE_*
     s32 worldY;        // WEB3D_SPRITE_HEIGHT: the height it stands at (fx32); WEB3D_SPRITE_GROUND: x << 16 | y
+    s32 shiftX, shiftZ;   // WEB3D_SPRITE_SHIFT: moved this far (fx32) from where its screen position puts it
 };
 
 #define WEB3D_SPRITE_PLAYER 1   // the player's own sprite (drawn a little bigger, to match BW's people)
@@ -47,6 +48,8 @@ struct Web3DSprite
 #define WEB3D_SPRITE_GROUND 4   // stands at the ground of another tile, this many pixels away: Black's
                                 // boulders and whoever is on a filled hole (UnovaBoulderGroundOffset)
 #define WEB3D_SPRITE_SUNK   8   // and 26 units below it: a Black boulder in a hole (Black 0x021c0e98)
+#define WEB3D_SPRITE_SHIFT 16   // on a rail: drawn at the rail's exact position (shiftX / shiftZ), the point the
+                                // camera follows, not at its whole-pixel screen position (BwRail_SpriteWorldPos)
 
 #include "../data/bw_map_replace.h"   // sBwMapReplace (bw/mapreplace.py)
 #include "../data/b2_map_replace.h"   // sB2MapReplace: Black 2's
@@ -71,7 +74,7 @@ static struct
     s32 camEye[3];
     s32 camAt[3];
     u32 camHalfFov;
-    u32 camSpare;
+    u32 loadReady;     // set by the page: the map around the player has loaded (Web3D_SceneReady)
     // BW's 3D cutscenes (Call3DDemo): demo id + 1 (0 = none), its frame x 16 (BW's 30 fps frames),
     // and set by the page once the cutscene's files have loaded
     u32 demo;
@@ -104,20 +107,55 @@ static u32 sScenePixels[MAX_3D_SPRITES * MAX_SPRITE_PIXELS];
 static u8 sBuildWorld[OAM_ENTRIES];   // 0 = not a map sprite, else 1 + WEB3D_SPRITE_* flags
 static u8 sWorld[OAM_ENTRIES];
 static s32 sBuildWorldY[OAM_ENTRIES], sWorldY[OAM_ENTRIES];   // WEB3D_SPRITE_HEIGHT's height
+static s32 sBuildShift[OAM_ENTRIES][2], sShift[OAM_ENTRIES][2];   // WEB3D_SPRITE_SHIFT's
+// the sprite's own screen position (top-left), to unwrap its OAM entries' 9-bit x and 8-bit y: people
+// are drawn further off the GBA screen in Unova (WEB3D_VIEW_*) than those can say on their own
+static s16 sBuildRef[OAM_ENTRIES][2], sRef[OAM_ENTRIES][2];
 bool8 gWeb3DWorldOam[OAM_ENTRIES];
 static s32 sBuildCameraX, sBuildCameraY, sCameraX, sCameraY;
+static s32 sBuildOriginX, sBuildOriginZ;
 
 // The camera's world position: set when the map's objects are set up, then moved by every camera step.
 static s32 sCameraBaseX, sCameraBaseY;
 extern u16 gTotalCameraPixelOffsetX, gTotalCameraPixelOffsetY;
 
 static void BwCamReset(void);
+static const __typeof__(sUnovaZones[0]) *CurrentZone(void);
 
 void Web3D_ResetCamera(void)
 {
     sCameraBaseX = gSaveBlock1Ptr->pos.x * 16;
     sCameraBaseY = gSaveBlock1Ptr->pos.y * 16;
     BwCamReset();    // a map set up anew: Black makes its field camera anew too
+}
+
+// Setting up a Unova map (overworld.c's map load, before the fade-in): wait until the page has loaded
+// the 3D map around the player (its chunks and their textures, which also give everyone's ground
+// height), so the player doesn't arrive in a half-drawn place, standing at the wrong height. The page
+// answers in sScene.loadReady (platform/web/unova3d.js PW3D.sceneReady); at most 10 seconds.
+static bool8 sLoadWait;
+static u16 sLoadWaitFrames;
+
+bool32 Web3D_SceneReady(void)
+{
+    if (CurrentZone() == NULL)
+    {
+        sLoadWait = FALSE;
+        return TRUE;
+    }
+    if (!sLoadWait)
+    {
+        sLoadWait = TRUE;
+        sLoadWaitFrames = 0;
+        sScene.loadReady = 0;
+        return FALSE;
+    }
+    if (sScene.loadReady == 1 || ++sLoadWaitFrames > 600)
+    {
+        sLoadWait = FALSE;
+        return TRUE;
+    }
+    return FALSE;
 }
 
 // The Unova map the player is on: Black's (sUnovaZones) or Black 2's later Unova (sUnova2Zones). Their
@@ -147,6 +185,20 @@ static const UnovaZoneEntry *CurrentZone(void)
 
 #define ZONE_ID(zp) ((zp)->zone | (sZoneGame == 2 ? 0x10000 : 0))
 
+// The player is on a Unova map (shown in 3D) - remembered per map, as the object code asks every frame
+bool32 Web3D_OnUnovaMap(void)
+{
+    static u16 sMap = 0xFFFF;
+    static bool8 sOn;
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    if (map != sMap)
+    {
+        sMap = map;
+        sOn = CurrentZone() != NULL;
+    }
+    return sOn;
+}
+
 // Black 2's later Unova is on screen
 bool32 Web3D_InLaterUnova(void)
 {
@@ -173,6 +225,13 @@ void Web3D_BeginOamBuffer(void)
     // the camera's start is a fixed point of the map: the screen's top-left = base - gSpriteCoordOffset.
     sBuildCameraX = sCameraBaseX - gSpriteCoordOffsetX;
     sBuildCameraY = sCameraBaseY - gSpriteCoordOffsetY;
+    {
+        // the screen's top-left in world units (as platform/web/pokeworld.js works it out), for
+        // WEB3D_SPRITE_SHIFT: the map's tile (0, 0) is map tile (7, 7), its top-left chunk at chunkX/Y
+        const UnovaZoneEntry *zp = CurrentZone();
+        sBuildOriginX = zp ? sBuildCameraX - 7 * 16 + (s32)zp->chunkX * 512 : 0;
+        sBuildOriginZ = zp ? sBuildCameraY - 7 * 16 + (s32)zp->chunkY * 512 : 0;
+    }
 }
 
 // Characters drawn with our player sprites, drawn bigger like the player: the Battle Subway's Multi
@@ -198,9 +257,28 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
 {
     u32 i;
     u8 mark = 1;
+    s32 shift[2] = {0, 0}, railPos[3];
+    const struct Sprite *owner;
     if (!sprite->coordOffsetEnabled)
         return;
     s32 y = 0;
+    if (BwRail_SpriteWorldPos(sprite, railPos, &owner) && owner->coordOffsetEnabled)
+    {
+        // where the page would put the owner's feet from its screen position (pokeworld.js: the
+        // sprite's centre, 8 pixels above its bottom edge) vs the rail's own position: the
+        // difference is the whole-pixel rounding and the 2D camera's lag, which made the sprites on a
+        // rail wobble against the camera as both moved (Castelia's streets). Anything bigger than a
+        // tile isn't that: left alone.
+        s32 h = -2 * owner->centerToCornerVecY;
+        s32 fx = sBuildOriginX + owner->x + owner->x2 + gSpriteCoordOffsetX;
+        s32 fz = sBuildOriginZ + owner->y + owner->y2 + gSpriteCoordOffsetY + h / 2 - 8;
+        shift[0] = railPos[0] - (fx << 12);
+        shift[1] = railPos[2] - (fz << 12);
+        if (shift[0] > -(16 << 12) && shift[0] < (16 << 12) && shift[1] > -(16 << 12) && shift[1] < (16 << 12))
+            mark |= WEB3D_SPRITE_SHIFT << 1;
+        else
+            shift[0] = shift[1] = 0;
+    }
     if (sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId] || Web3D_PlayerLike(sprite))
         mark |= WEB3D_SPRITE_PLAYER << 1;
     if (BwRail_SpriteWorldY(sprite, &y) || BwScript_GimmickSpriteWorldY(sprite, &y))
@@ -221,6 +299,10 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
     {
         sBuildWorld[i] = mark;
         sBuildWorldY[i] = y;
+        sBuildShift[i][0] = shift[0];
+        sBuildShift[i][1] = shift[1];
+        sBuildRef[i][0] = sprite->x + sprite->x2 + sprite->centerToCornerVecX + gSpriteCoordOffsetX;
+        sBuildRef[i][1] = sprite->y + sprite->y2 + sprite->centerToCornerVecY + gSpriteCoordOffsetY;
     }
 }
 
@@ -228,6 +310,8 @@ void Web3D_LatchOam(void)
 {
     memcpy(sWorld, sBuildWorld, sizeof(sWorld));
     memcpy(sWorldY, sBuildWorldY, sizeof(sWorldY));
+    memcpy(sShift, sBuildShift, sizeof(sShift));
+    memcpy(sRef, sBuildRef, sizeof(sRef));
     sCameraX = sBuildCameraX;
     sCameraY = sBuildCameraY;
 }
@@ -1215,7 +1299,8 @@ void Web3D_EndFrame(void)
     u32 i, n = 0, used = 0;
     const struct OamData *oams = (const struct OamData *)OAM;
 
-    const UnovaZoneEntry *zp = (gMain.callback2 == CB2_Overworld) ? CurrentZone() : NULL;
+    bool32 loading = sLoadWait && gMain.callback2 != CB2_Overworld;
+    const UnovaZoneEntry *zp = (gMain.callback2 == CB2_Overworld || loading) ? CurrentZone() : NULL;
     sScene.zone = zp ? ZONE_ID(zp) : 0;
     if (zp)
     {
@@ -1240,6 +1325,18 @@ void Web3D_EndFrame(void)
     sScene.sprites = (u32)(uintptr_t)sSceneSprites;
     sScene.pixels = (u32)(uintptr_t)sScenePixels;
     memset(gWeb3DWorldOam, 0, sizeof(gWeb3DWorldOam));
+    if (loading && zp)
+    {
+        // the map is still being set up (Web3D_SceneReady): the page loads what's around the player
+        // meanwhile - the screen's top-left from the map's start, no sprites, the zone's own camera
+        sScene.cameraX = sCameraBaseX;
+        sScene.cameraY = sCameraBaseY;
+        sScene.fadeY = 16;
+        sScene.fadeColor = 0;
+        sScene.camOn = 0;
+        sScene.battleBg = 0;
+        return;
+    }
     Web3D_BattleScene();
     if (!sScene.zone)
     {
@@ -1263,15 +1360,17 @@ void Web3D_EndFrame(void)
             continue;
         w = sSizes[oam->shape][oam->size][0];
         h = sSizes[oam->shape][oam->size][1];
-        x = oam->x >= DISPLAY_WIDTH ? (s32)oam->x - 512 : oam->x;
-        y = oam->y >= DISPLAY_HEIGHT ? (s32)oam->y - 256 : oam->y;
+        // unwrapped around the sprite's own position (its subsprites and shadow are near it)
+        x = sRef[i][0] + ((((s32)oam->x - sRef[i][0]) % 512 + 512 + 256) % 512) - 256;
+        y = sRef[i][1] + ((((s32)oam->y - sRef[i][1]) % 256 + 256 + 128) % 256) - 128;
         if (oam->affineMode == ST_OAM_AFFINE_DOUBLE)
         {
             x += w / 2;
             y += h / 2;
         }
         gWeb3DWorldOam[i] = TRUE;
-        if (x + (s32)w <= -64 || x >= DISPLAY_WIDTH + 64 || y + (s32)h <= -64 || y >= DISPLAY_HEIGHT + 64)
+        if (x + (s32)w <= -64 - WEB3D_VIEW_SIDE * 16 || x >= DISPLAY_WIDTH + 64 + WEB3D_VIEW_SIDE * 16
+         || y + (s32)h <= -64 - WEB3D_VIEW_NORTH * 16 || y >= DISPLAY_HEIGHT + 64 + WEB3D_VIEW_SOUTH * 16)
             continue;
         CopyOamSprite(oam, w, h, sScenePixels + used);
         sSceneSprites[n].x = x;
@@ -1282,6 +1381,8 @@ void Web3D_EndFrame(void)
         sSceneSprites[n].order = i;
         sSceneSprites[n].flags = sWorld[i] >> 1;
         sSceneSprites[n].worldY = sWorldY[i];
+        sSceneSprites[n].shiftX = sShift[i][0];
+        sSceneSprites[n].shiftZ = sShift[i][1];
         used += w * h;
         n++;
     }

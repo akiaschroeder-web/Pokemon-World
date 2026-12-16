@@ -119,20 +119,24 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       return;
     }
     if (ok3D === null) ok3D = PW3D.init(document.getElementById('screen3d'));
-    if (!ok3D) return;
+    if (!ok3D) { u[p + 19] = 1; return; }     // no 3D: nothing to wait for
     if (!on3D) { stack3D.classList.add('three-d'); on3D = true; }
     var season = new Date().getMonth() % 4;   // like Black/White: January is spring
     PW3D.setScene(zone, u[p + 8], season);
     // screen pixel -> world units in BW's map matrix (the map's tile (0, 0) is map tile (7, 7),
     // and its top-left chunk is at (chunkX, chunkY) in the matrix)
     var camX = s[p + 1] - 7 * 16 + u[p + 9] * 512, camY = s[p + 2] - 7 * 16 + u[p + 10] * 512;
+    // word 19 back: the map around the player has loaded (the game holds a map's fade-in until it has)
+    u[p + 19] = PW3D.sceneReady(camX + 120, camY + 96) ? 1 : 0;
     var count = u[p + 5], sp = u[p + 6], px = u[p + 7];
     var sprites = [];
     for (var i = 0; i < count; i++) {
-      var o = sp + 20 * i;      // struct Web3DSprite (src/platform/web3d.c)
+      var o = sp + 28 * i;      // struct Web3DSprite (src/platform/web3d.c)
       var x = HEAP16[o >> 1], y = HEAP16[(o >> 1) + 1], w = HEAPU16[(o >> 1) + 2], h = HEAPU16[(o >> 1) + 3];
       var off = u[(o >> 2) + 2], order = HEAPU16[(o >> 1) + 6], flags = HEAPU16[(o >> 1) + 7];
       var wx = camX + x + w / 2, wz = camY + y + h - SPRITE_FOOT;
+      // flag 16: on a rail, moved onto the rail's exact position (the point the camera follows)
+      if (flags & 16) { wx += s[(o >> 2) + 5] / 4096; wz += s[(o >> 2) + 6] / 4096; }
       // the player's GBA sprite is drawn a bit bigger in Unova, to stand as tall as BW's people
       var scale = (flags & 1) ? PLAYER_SCALE : 1;
       // on one of Black's rails (flag 2) a sprite stands at the rail's own height (src/bw_rail.c)

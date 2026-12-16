@@ -1538,18 +1538,19 @@ bool32 BwRail_PlayerWorldPos(s32 *pos)
     return TRUE;
 }
 
-bool32 BwRail_SpriteWorldY(const struct Sprite *sprite, s32 *y)
+// the rail actor a sprite belongs to (a shadow: its owner's), or NULL
+static struct RailActor *SpriteRailActor(const struct Sprite *sprite)
 {
     u32 i;
     const struct Sprite *owner = sprite;
     if (!sRail)
-        return FALSE;
+        return NULL;
     if (sprite->callback == UpdateShadowFieldEffect)
     {
         // a shadow stands where its owner stands (its data: local id, map num, map group)
         u8 id;
         if (TryGetObjectEventIdByLocalIdAndMap(sprite->data[0], sprite->data[1], sprite->data[2], &id))
-            return FALSE;
+            return NULL;
         owner = &gSprites[gObjectEvents[id].spriteId];
     }
     for (i = 0; i < RAIL_ACTORS; i++)
@@ -1560,12 +1561,33 @@ bool32 BwRail_SpriteWorldY(const struct Sprite *sprite, s32 *y)
             continue;
         obj = ActorObj(a);
         if (obj && obj->active && &gSprites[obj->spriteId] == owner)
-        {
-            *y = a->w.pos[1];
-            return TRUE;
-        }
+            return a;
     }
-    return FALSE;
+    return NULL;
+}
+
+bool32 BwRail_SpriteWorldY(const struct Sprite *sprite, s32 *y)
+{
+    struct RailActor *a = SpriteRailActor(sprite);
+    if (!a)
+        return FALSE;
+    *y = a->w.pos[1];
+    return TRUE;
+}
+
+// where a sprite on a rail stands in the world (fx32 x, y, z): the rail's own position, which the
+// camera follows too - the 3D view draws it there rather than where its 2D screen position (whole
+// pixels, scrolled by the 2D camera) puts it, which wobbles against the camera as both move
+// (*owner: the actor's own sprite - a shadow's owner)
+bool32 BwRail_SpriteWorldPos(const struct Sprite *sprite, s32 *pos, const struct Sprite **owner)
+{
+    struct RailActor *a = SpriteRailActor(sprite);
+    struct ObjectEvent *obj;
+    if (!a || !(obj = ActorObj(a)))
+        return FALSE;
+    memcpy(pos, a->w.pos, sizeof(a->w.pos));
+    *owner = &gSprites[obj->spriteId];
+    return TRUE;
 }
 
 // ---- persistence (a save made on a rail, battles and menus) -------------------------------

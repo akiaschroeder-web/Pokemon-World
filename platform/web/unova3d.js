@@ -152,7 +152,7 @@
           first: dv.getUint32(o + 8, true), count: dv.getUint32(o + 12, true), gltex: null });
       }
       var vo = 16 + 16 * ng, io = vo + 20 * nv, big = nv > 0xFFFF;
-      if (big && !uintIndices) return;
+      if (big && !uintIndices) { c.state = 'failed'; return; }
       c.vbuf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, c.vbuf);
       gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buf, vo, 20 * nv), gl.STATIC_DRAW);
@@ -162,15 +162,35 @@
       c.indexType = big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
       c.indexSize = big ? 4 : 2;
       var set = info.mapTextures[season % info.mapTextures.length];
+      c.texPending = 0;     // its textures still loading (PW3D.sceneReady waits for them too)
       groups.forEach(function (g) {
         if (g.tex === 0xFFFF) return;
         var t = info.textures[g.tex];
         var url = PW3D.base + 'tex/' + (t.kind === 'map' ? set : info.buildingTextures) + '/' + t.name + '.png';
-        Promise.resolve(texture(url, g.wrapS, g.wrapT)).then(function (tex) { g.gltex = tex; });
+        c.texPending++;
+        Promise.resolve(texture(url, g.wrapS, g.wrapT)).then(function (tex) { g.gltex = tex; },
+          function () {}).then(function () { c.texPending--; });
       });
       c.groups = groups; c.info = info; c.state = 'ready';
-    });
+    }).catch(function (e) { c.state = 'failed'; console.log('[chunk] ' + name + ' ' + e); });
   }
+
+  // Is the map around world (x, z) - the chunk there and the 8 around it, with their textures - loaded?
+  // The game holds a map's fade-in until it is (src/platform/web3d.c Web3D_SceneReady), so the player
+  // doesn't arrive before the ground and buildings (whose heights place everyone) are there.
+  PW3D.sceneReady = function (x, z) {
+    if (!zones || !scene.cells) return false;
+    nearChunks(x, z, 0, 2);     // starts loading them
+    var cx = Math.floor(x / 512), cz = Math.floor(z / 512);
+    for (var j = -1; j <= 1; j++) for (var i = -1; i <= 1; i++) {
+      var X = cx + i, Z = cz + j;
+      if (X < 0 || Z < 0 || X >= scene.width || Z >= scene.height) continue;
+      var name = scene.cells[Z * scene.width + X], c = name && chunks[name];
+      if (!name) continue;
+      if (!c || c.state === 'loading' || (c.state === 'ready' && c.texPending > 0)) return false;
+    }
+    return true;
+  };
 
   // the chunks around world (x, z) within `draw` cells: [{chunk, ox, oz}]; loads those within `load`
   function nearChunks(x, z, draw, load) {
@@ -333,14 +353,17 @@
   }
 
   // Height of the ground at world (x, z): the converter samples the map model at each tile's centre.
+  // Where that chunk hasn't loaded yet: the last height found (not 0, which is up in the air or under the
+  // ground on maps whose ground isn't at 0 - Castelia's is at -111 - and put people on the buildings).
+  var lastGround = 0;
   PW3D.groundHeight = function (x, z) {
-    if (!scene.cells) return 0;
+    if (!scene.cells) return lastGround;
     var cx = Math.floor(x / 512), cz = Math.floor(z / 512);
-    if (cx < 0 || cz < 0 || cx >= scene.width || cz >= scene.height) return 0;
+    if (cx < 0 || cz < 0 || cx >= scene.width || cz >= scene.height) return lastGround;
     var c = chunks[scene.cells[cz * scene.width + cx]];
-    if (!c || c.state !== 'ready') return 0;
+    if (!c || c.state !== 'ready') return lastGround;
     var tx = Math.max(0, Math.min(31, Math.floor((x - cx * 512) / 16))), tz = Math.max(0, Math.min(31, Math.floor((z - cz * 512) / 16)));
-    return c.info.heights[tz * 32 + tx];
+    return (lastGround = c.info.heights[tz * 32 + tx]);
   };
 
   // --- BW's 3D cutscenes (Call3DDemo), converted by tools/pokemon_world/bw/demos.py ---

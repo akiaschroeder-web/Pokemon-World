@@ -2,6 +2,7 @@
 #include "unova_time_skip.h"
 #include "shadow_pokemon.h"
 #include "pokemon_world.h"
+#include "platform/web3d.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -3485,6 +3486,22 @@ void TrySpawnLightSprites(s16 camX, s16 camY)
     }
 }
 
+// Pokémon World: how many tiles further than the GBA screen people are spawned, kept and drawn - on a
+// Unova map Black's 3D camera shows more (most of all northwards, and round the corners of Castelia's
+// rail streets), so they appeared and vanished in plain view (src/platform/web3d.c)
+static void GetViewMargins(s16 *side, s16 *north, s16 *south)
+{
+    *side = *north = *south = 0;
+#ifdef PLATFORM_WEB
+    if (Web3D_OnUnovaMap())
+    {
+        *side = WEB3D_VIEW_SIDE;
+        *north = WEB3D_VIEW_NORTH;
+        *south = WEB3D_VIEW_SOUTH;
+    }
+#endif
+}
+
 void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 {
     u8 i;
@@ -3492,10 +3509,12 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 
     if (gMapHeader.events != NULL)
     {
-        s16 left = gSaveBlock1Ptr->pos.x - 2;
-        s16 right = gSaveBlock1Ptr->pos.x + MAP_OFFSET_W + 2;
-        s16 top = gSaveBlock1Ptr->pos.y;
-        s16 bottom = gSaveBlock1Ptr->pos.y + MAP_OFFSET_H + 2;
+        s16 side, north, south;
+        GetViewMargins(&side, &north, &south);
+        s16 left = gSaveBlock1Ptr->pos.x - 2 - side;
+        s16 right = gSaveBlock1Ptr->pos.x + MAP_OFFSET_W + 2 + side;
+        s16 top = gSaveBlock1Ptr->pos.y - north;
+        s16 bottom = gSaveBlock1Ptr->pos.y + MAP_OFFSET_H + 2 + south;
 
         if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             objectCount = GetNumBattlePyramidObjectEvents();
@@ -3561,10 +3580,12 @@ void RemoveObjectEventsOutsideView(void)
 
 static void RemoveObjectEventIfOutsideView(struct ObjectEvent *objectEvent)
 {
-    s16 left =   gSaveBlock1Ptr->pos.x - 2;
-    s16 right =  gSaveBlock1Ptr->pos.x + 17;
-    s16 top =    gSaveBlock1Ptr->pos.y;
-    s16 bottom = gSaveBlock1Ptr->pos.y + 16;
+    s16 side, north, south;
+    GetViewMargins(&side, &north, &south);
+    s16 left =   gSaveBlock1Ptr->pos.x - 2 - side;
+    s16 right =  gSaveBlock1Ptr->pos.x + 17 + side;
+    s16 top =    gSaveBlock1Ptr->pos.y - north;
+    s16 bottom = gSaveBlock1Ptr->pos.y + 16 + south;
 
     if (objectEvent->currentCoords.x >= left && objectEvent->currentCoords.x <= right
      && objectEvent->currentCoords.y >= top && objectEvent->currentCoords.y <= bottom)
@@ -10229,10 +10250,12 @@ static void UpdateObjectEventOffscreen(struct ObjectEvent *objectEvent, struct S
     if (objectEvent->graphicsId == OBJ_EVENT_GFX_SS_ANNE)
         minX = -32;
 
-    if (x >= DISPLAY_WIDTH + 16 || x2 < minX)
+    s16 side, north, south;
+    GetViewMargins(&side, &north, &south);   // Pokémon World: Unova's 3D view shows more
+    if (x >= DISPLAY_WIDTH + 16 + side * 16 || x2 < minX - side * 16)
         objectEvent->offScreen = TRUE;
 
-    if (y >= DISPLAY_HEIGHT + 16 || y2 < -16)
+    if (y >= DISPLAY_HEIGHT + 16 + south * 16 || y2 < -16 - north * 16)
         objectEvent->offScreen = TRUE;
 }
 

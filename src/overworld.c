@@ -2468,6 +2468,10 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 10:
+#ifdef PLATFORM_WEB
+        if (!Web3D_SceneReady())   // Pokémon World: a Unova map waits for its 3D surroundings to load
+            break;
+#endif
         InitTilesetAnimations();
         (*state)++;
         break;
