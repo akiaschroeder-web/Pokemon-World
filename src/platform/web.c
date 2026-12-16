@@ -1109,6 +1109,21 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugWinBattle(int unused)
     gBattleOutcome = B_OUTCOME_WON;
 }
 
+#include "battle_gimmick.h"
+// The harness: change a battler's species on the field (the mid-battle music cut-ins, src/pw_story.c)
+EMSCRIPTEN_KEEPALIVE void Web_DebugBattlerSpecies(int battler, int species)
+{
+    if (battler >= 0 && battler < MAX_BATTLERS_COUNT)
+        gBattleMons[battler].species = species;
+}
+
+// The harness: mark a battler as Terastallized (no animation)
+EMSCRIPTEN_KEEPALIVE void Web_DebugBattlerTera(int battler)
+{
+    if (battler >= 0 && battler < MAX_BATTLERS_COUNT)
+        SetActiveGimmick(battler, GIMMICK_TERA);
+}
+
 // The harness: set a party Pokemon's HP (to leave a battle without replacements)
 EMSCRIPTEN_KEEPALIVE void Web_DebugPartyHp(int slot, int hp)
 {

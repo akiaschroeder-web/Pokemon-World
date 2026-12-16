@@ -347,7 +347,8 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   once that trainer exists; Xerneas, Yveltal and the mythicals play from `GetPwLegendaryBGM` already (scripted
   legendary battles skip GetBattleBGM).
   The music is handled in the cloud chat (the user sends the rips there); the PC chat pulls the converted pieces.
-- More recorded tracks (Dec 16, converted, not hooked up): PALDEA_VS_GYM_LEADER, PALDEA_VS_GYM_LEADER_TERA (a Leader's
+- More recorded tracks (Dec 16, hooked up: story trainers in PW_StoryBattleMusic and the mid-battle cut-ins in
+  PW_StoryBattleMusicUpdate, src/pw_story.c; species in GetPwLegendaryBGM; no XD boss track for Vesper yet): PALDEA_VS_GYM_LEADER, PALDEA_VS_GYM_LEADER_TERA (a Leader's
   Terastallized last Pokémon), PALDEA_VS_ELITE_FOUR, PALDEA_VS_GEETA, PALDEA_VS_NEMONA, PALDEA_VS_ARVEN,
   PALDEA_VS_CASSIOPEIA, PALDEA_VS_AI_PROFESSOR (AI Sada/Turo), PALDEA_VS_AREA_ZERO (wild, Area Zero),
   PALDEA_VS_INLET_GROTTO, PALDEA_VS_KIERAN, PALDEA_VS_KIERAN_CHAMPION, PALDEA_VS_LEGENDARY, PALDEA_VS_TERAPAGOS,

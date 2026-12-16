@@ -5322,6 +5322,49 @@ u16 GetPwLegendaryBGM(enum Species species)
     case SPECIES_MAGEARNA_MEGA:
     case SPECIES_MAGEARNA_ORIGINAL_MEGA:
         return MUS_STREAM_KALOS_VS_MYTHICAL;
+    case SPECIES_MEWTWO:        // X/Y's Battle! Mewtwo: wild Mewtwo
+        return MUS_STREAM_KALOS_VS_MEWTWO;
+    // Scarlet/Violet's (the Paldea story and the side stories)
+    case SPECIES_GREAT_TUSK:    // Paradox Pokémon: Area Zero's battle theme
+    case SPECIES_SCREAM_TAIL:
+    case SPECIES_BRUTE_BONNET:
+    case SPECIES_FLUTTER_MANE:
+    case SPECIES_SLITHER_WING:
+    case SPECIES_SANDY_SHOCKS:
+    case SPECIES_ROARING_MOON:
+    case SPECIES_WALKING_WAKE:
+    case SPECIES_GOUGING_FIRE:
+    case SPECIES_RAGING_BOLT:
+    case SPECIES_IRON_TREADS:
+    case SPECIES_IRON_BUNDLE:
+    case SPECIES_IRON_HANDS:
+    case SPECIES_IRON_JUGULIS:
+    case SPECIES_IRON_MOTH:
+    case SPECIES_IRON_THORNS:
+    case SPECIES_IRON_VALIANT:
+    case SPECIES_IRON_LEAVES:
+    case SPECIES_IRON_BOULDER:
+    case SPECIES_IRON_CROWN:
+        return MUS_STREAM_PALDEA_VS_AREA_ZERO;
+    case SPECIES_KORAIDON:      // Scarlet/Violet's legendary theme
+    case SPECIES_MIRAIDON:
+    case SPECIES_WO_CHIEN:
+    case SPECIES_CHIEN_PAO:
+    case SPECIES_TING_LU:
+    case SPECIES_CHI_YU:
+        return MUS_STREAM_PALDEA_VS_LEGENDARY;
+    case SPECIES_URSALUNA_BLOODMOON:   // the Inlet Grotto battle
+        return MUS_STREAM_PALDEA_VS_INLET_GROTTO;
+    case SPECIES_OKIDOGI:
+    case SPECIES_MUNKIDORI:
+    case SPECIES_FEZANDIPITI:
+        return MUS_STREAM_PALDEA_VS_LOYAL_THREE;
+    case SPECIES_PECHARUNT:
+        return MUS_STREAM_PALDEA_VS_PECHARUNT;
+    case SPECIES_TERAPAGOS_NORMAL:
+    case SPECIES_TERAPAGOS_TERASTAL:
+    case SPECIES_TERAPAGOS_STELLAR:
+        return MUS_STREAM_PALDEA_VS_TERAPAGOS;
     default:
         return 0;
     }
@@ -5459,6 +5502,13 @@ u16 GetBattleBGM(void)
         u16 kalos = PW_KalosBattleMusic();
         if (kalos != 0)
             return kalos;
+    }
+
+    // Pokémon World: the Paldea story's and the side stories' trainers (src/pw_story.c)
+    {
+        u16 story = PW_StoryBattleMusic();
+        if (story != 0)
+            return story;
     }
 
     // Pokémon World: every Giovanni battle (FireRed's Kanto and Johto) plays his Ultra Sun/Ultra Moon theme

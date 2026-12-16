@@ -93,6 +93,12 @@ credit. Loop points found by matching the track against itself (`AUDIO_LOOPS` in
 (music by Game Freak), from the owner's own game files; "Battle! (Island Kahuna)" is Super Smash Bros. Ultimate's
 arrangement (Nintendo / Bandai Namco). Loop points are the ones stored in each .bcstm file.
 
+### The Paldea story's and the side stories' music
+`platform/web/music/paldea_*`, `hisui_*`, `xd_vs_shadow_lugia`, `kalos_vs_mewtwo`: recorded music from Pokémon Scarlet &
+Violet (and The Hidden Treasure of Area Zero), Pokémon Legends: Arceus, Pokémon X & Y (music by Game Freak) and
+Pokémon XD: Gale of Darkness (music by Genius Sonority / Game Freak), from the owner's own rips. Loop points are the
+ones stored in each .bcstm file.
+
 ### The Alola story's characters (Sevii Islands)
 Trainer and overworld sprites in `graphics/trainers/front_pics/pw_alola_*.png`, `graphics/trainers/back_pics/pw_alola_*.png`
 and `graphics/object_events/pics/people/pw_alola/` (sources kept in `graphics/alola_wip/source/`, converted by

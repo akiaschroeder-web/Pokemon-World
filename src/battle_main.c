@@ -1770,6 +1770,7 @@ void BattleMainCB2(void)
     UpdateShadowAura();   // Pokémon World: Shadow Pokémon's wisps (src/shadow_aura.c)
     UpdateDynamaxClouds();   // Pokémon World: a Dynamaxed Pokémon's clouds (src/dynamax_clouds.c)
     UpdateTeraCrystal();     // Pokémon World: a Terastallized Pokémon's crystal look (src/tera_crystal.c)
+    PW_StoryBattleMusicUpdate();   // Pokémon World: music that cuts in mid-battle (src/pw_story.c)
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();

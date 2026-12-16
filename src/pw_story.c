@@ -20,6 +20,10 @@
 #include "constants/map_types.h"
 #include "constants/map_groups.h"
 #include "battle.h"
+#include "battle_gimmick.h"
+#include "battle_setup.h"
+#include "sound.h"
+#include "constants/songs.h"
 #include "constants/items.h"
 #include "constants/battle_partner.h"
 #include "constants/flags.h"
@@ -629,4 +633,92 @@ bool8 PW_StoryVisFlag(u16 id)
     }
     }
     return TRUE;   // FLAG_STORY_VIS_SCENE and the rest: hidden
+}
+
+// ---------------------------------------------------------------- battle music
+// The stories' trainers -> their recorded themes (tools/pokemon_world/streamed_music.py). Called from GetBattleBGM.
+static const struct { u16 trainerId; u16 song; } sStoryTrainerMusic[] = {
+    {TRAINER_PW_PALDEA_NEMONA_1A, MUS_STREAM_PALDEA_VS_NEMONA},
+    {TRAINER_PW_PALDEA_NEMONA_1B, MUS_STREAM_PALDEA_VS_NEMONA},
+    {TRAINER_PW_PALDEA_NEMONA_1C, MUS_STREAM_PALDEA_VS_NEMONA},
+    {TRAINER_PW_PALDEA_NEMONA_2A, MUS_STREAM_PALDEA_VS_NEMONA},
+    {TRAINER_PW_PALDEA_NEMONA_2B, MUS_STREAM_PALDEA_VS_NEMONA},
+    {TRAINER_PW_PALDEA_NEMONA_2C, MUS_STREAM_PALDEA_VS_NEMONA},
+    {TRAINER_PW_PALDEA_ARVEN_1, MUS_STREAM_PALDEA_VS_ARVEN},
+    {TRAINER_PW_PALDEA_PENNY_1, MUS_STREAM_PALDEA_VS_CASSIOPEIA},
+    {TRAINER_PW_PALDEA_AI_SADA, MUS_STREAM_PALDEA_VS_AI_PROFESSOR},
+    {TRAINER_PW_PALDEA_KATY, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_BRASSIUS, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_LARRY_GYM, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_IONO, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_KOFU, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_RYME, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_GRUSHA, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_TULIP, MUS_STREAM_PALDEA_VS_GYM_LEADER},
+    {TRAINER_PW_PALDEA_POPPY, MUS_STREAM_PALDEA_VS_ELITE_FOUR},
+    {TRAINER_PW_PALDEA_LARRY_E4, MUS_STREAM_PALDEA_VS_ELITE_FOUR},
+    {TRAINER_PW_PALDEA_RIKA, MUS_STREAM_PALDEA_VS_ELITE_FOUR},
+    {TRAINER_PW_PALDEA_HASSEL, MUS_STREAM_PALDEA_VS_ELITE_FOUR},
+    {TRAINER_PW_PALDEA_GEETA, MUS_STREAM_PALDEA_VS_GEETA},
+    {TRAINER_PW_VOLO_1, MUS_STREAM_HISUI_VS_VOLO},
+    {TRAINER_PW_VOLO_2, MUS_STREAM_HISUI_VS_VOLO},
+    {TRAINER_PW_VOLO_GIRATINA, MUS_STREAM_HISUI_VS_VOLO},
+    {TRAINER_PW_VOLO_GIRATINA_ORIGIN, MUS_STREAM_HISUI_VS_VOLO},
+    {TRAINER_PW_ADAMAN, MUS_STREAM_HISUI_VS_WIELDER},
+    {TRAINER_PW_IRIDA, MUS_STREAM_HISUI_VS_WIELDER},
+    {TRAINER_PW_KIERAN_1, MUS_STREAM_PALDEA_VS_KIERAN},
+    {TRAINER_PW_KIERAN_2, MUS_STREAM_PALDEA_VS_KIERAN_CHAMPION},   // "This is what I've become!"
+    {TRAINER_PW_KIERAN_3, MUS_STREAM_PALDEA_VS_KIERAN_CHAMPION},   // with Terapagos
+    {TRAINER_PW_KIERAN_4, MUS_STREAM_PALDEA_VS_KIERAN},            // the daily rematch
+};
+
+static EWRAM_DATA u16 sCutInSong = 0;   // the song cut in this battle (0: none yet)
+
+static bool32 IsPaldeaGymLeader(u16 trainerId)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sStoryTrainerMusic); i++)
+        if (sStoryTrainerMusic[i].trainerId == trainerId)
+            return sStoryTrainerMusic[i].song == MUS_STREAM_PALDEA_VS_GYM_LEADER;
+    return FALSE;
+}
+
+u16 PW_StoryBattleMusic(void)
+{
+    u32 i;
+
+    sCutInSong = 0;
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)))
+        return 0;
+    for (i = 0; i < ARRAY_COUNT(sStoryTrainerMusic); i++)
+        if (sStoryTrainerMusic[i].trainerId == TRAINER_BATTLE_PARAM.opponentA)
+            return sStoryTrainerMusic[i].song;
+    return 0;
+}
+
+// Every battle frame: a Paldean Gym Leader's Pokémon Terastallizes -> the Terastal arrangement; Vesper sends out
+// Shadow Lugia in Johto (Mission 10) -> XD's Shadow Lugia battle. Each cuts in once.
+void PW_StoryBattleMusicUpdate(void)
+{
+    u32 battler;
+    u16 song = 0;
+
+    if (sCutInSong != 0 || gBattleOutcome != 0 || !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)))
+        return;
+    for (battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (IsOnPlayerSide(battler) || gBattleMons[battler].hp == 0)
+            continue;
+        if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_PW_SHADOW_J10_VESPER && gBattleMons[battler].species == SPECIES_LUGIA)
+            song = MUS_STREAM_XD_VS_SHADOW_LUGIA;
+        else if (IsPaldeaGymLeader(TRAINER_BATTLE_PARAM.opponentA) && GetActiveGimmick(battler) == GIMMICK_TERA)
+            song = MUS_STREAM_PALDEA_VS_GYM_LEADER_TERA;
+    }
+    if (song != 0)
+    {
+        sCutInSong = song;
+        PlayBGM(song);
+    }
 }

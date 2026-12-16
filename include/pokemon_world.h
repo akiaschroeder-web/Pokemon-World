@@ -116,6 +116,8 @@ void PW_KalosRedirectWarp(s8 *mapGroup, s8 *mapNum, s8 *warpId, s8 *x, s8 *y);  
 u16 PW_AlolaBattleMusic(void);
 // src/pw_kalos.c: the Kalos update in Johto
 u16 PW_KalosBattleMusic(void);
+u16 PW_StoryBattleMusic(void);
+void PW_StoryBattleMusicUpdate(void);
 bool32 PW_AlolaOnStep(void);
 bool32 PW_AlolaCosmoemBecomes(u16 species);
 void PW_AlolaTintMapPalettes(void);
