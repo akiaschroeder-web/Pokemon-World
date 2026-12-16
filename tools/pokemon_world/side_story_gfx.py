@@ -794,6 +794,81 @@ def warden_genv():
     return out
 
 
+# Warden Ingo's Gen V-style trainer picture, read back from the same image on the same grid (the big figure),
+# snapped to his colours (the overworld's plus his shirt's pink-purple, a grey and a darker fur brown), cut to
+# 15 colours, set in an 80x80 frame (feet at the bottom) and shrunk to 64x64 the way the Black 2 pictures were
+# (each pixel the colour most of its 80x80 pixels have, dark ones counted a little more)
+WARDEN_TRAINER_BOX = (225, 70, 400, 310)
+WARDEN_TRAINER_PAL = WARDEN_PAL + [(200, 160, 205), (165, 120, 170), (165, 165, 180), (120, 85, 70)]
+TRAINER_DIR = 'graphics/trainers/front_pics/pw_side/'
+
+
+def warden_trainer():
+    import math
+    im = Image.open(WARDEN_JPG).convert('RGB'); px = im.load()
+    _, _, P, ex, ey, _, _ = WARDEN_GRID
+    X0, Y0, X1, Y1 = WARDEN_TRAINER_BOX
+    kx0 = math.floor((X0 - ex) / P); ky0 = math.floor((Y0 - ey) / P)
+    nx, ny = int((X1 - X0) / P), int((Y1 - Y0) / P)
+    near = lambda v, pal: min(pal, key=lambda q: sum((a - b) ** 2 for a, b in zip(q, v)))
+    snap = {}
+    for j in range(ny):
+        for i in range(nx):
+            cx = ex + (kx0 + i + 0.5) * P; cy = ey + (ky0 + j + 0.5) * P
+            cs = [px[x, y] for x in {round(cx - 0.5), round(cx + 0.5) - 1} for y in {round(cy - 0.5), round(cy + 0.5) - 1}]
+            snap[i, j] = near(tuple(sorted(v[k] for v in cs)[len(cs) // 2] for k in range(3)), WARDEN_TRAINER_PAL)
+    st = [(x, y) for x in range(nx) for y in (0, ny - 1)] + [(x, y) for y in range(ny) for x in (0, nx - 1)]
+    while st:                                 # the white backdrop, from the edges in
+        q = st.pop()
+        if snap.get(q) != (255, 255, 255):
+            continue
+        snap[q] = None
+        st += [(q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)]
+    while True:                               # 15 colours: fold the least used into its nearest
+        use = {}
+        for c in snap.values():
+            if c:
+                use[c] = use.get(c, 0) + 1
+        if len(use) <= 15:
+            break
+        c = min(use, key=use.get); to = near(c, [k for k in use if k != c])
+        snap = {k: (to if v == c else v) for k, v in snap.items()}
+    pts = [k for k, v in snap.items() if v]
+    x0, x1 = min(x for x, y in pts), max(x for x, y in pts); y1 = max(y for x, y in pts)
+    big = {}
+    for (x, y), c in snap.items():
+        X, Y = x - x0 + (80 - (x1 - x0 + 1)) // 2, y - y1 + 79
+        if c and 0 <= X < 80 and 0 <= Y < 80:
+            big[X, Y] = c
+    out = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    f = 80 / 64
+    for y in range(64):
+        for x in range(64):
+            votes = {}
+            for sy in range(int(y * f), min(80, int((y + 1) * f + 0.999))):
+                wy = min((y + 1) * f, sy + 1) - max(y * f, sy)
+                for sx in range(int(x * f), min(80, int((x + 1) * f + 0.999))):
+                    wx = min((x + 1) * f, sx + 1) - max(x * f, sx)
+                    c = big.get((sx, sy))
+                    votes[c] = votes.get(c, 0) + wx * wy * (1.35 if c and sum(c) < 240 else 1.0)
+            c = max(votes, key=votes.get)
+            if c:
+                out.putpixel((x, y), c + (255,))
+    return out
+
+
+def save_trainer(name, pic):
+    cols = sorted({pic.getpixel((x, y))[:3] for x in range(64) for y in range(64) if pic.getpixel((x, y))[3]}, key=sum)
+    pal = [pg.OW_BG] + cols + [(0, 0, 0)] * (15 - len(cols))
+    im = Image.new('P', (64, 64), 0); im.putpalette([v for c in pal for v in c])
+    for y in range(64):
+        for x in range(64):
+            c = pic.getpixel((x, y))
+            if c[3]:
+                im.putpixel((x, y), 1 + cols.index(c[:3]))
+    os.makedirs(os.path.join(ROOT, TRAINER_DIR), exist_ok=True)
+    im.save(os.path.join(ROOT, TRAINER_DIR, name + '.png'))
+
 def warden_ingo():
     # the hat and sideburns from his Gen V warden sheet (warden_genv), every direction
     return boss(207, WARDEN_COAT, WARDEN_HEM, cells=warden_genv())
@@ -916,4 +991,5 @@ if __name__ == '__main__':
             save(n, make())
         for n, make in GENV.items():
             save_genv(n, make())
+        save_trainer('warden_ingo', warden_trainer())     # registered with his battles
         register()

@@ -144,6 +144,8 @@ artist not marked):
 - Warden Ingo: his front read back from an image given by the owner (`warden_ingo.jpg`; artist not marked); his
   Gen V-style sheet in every direction is Ingo's Black 2 overworld in the warden's colours with his hat's torn
   flap, and his Gen 3 overworld is made from it like Ingo's.
+- Warden Ingo's trainer picture: read back from the same image (`warden_ingo.jpg`; artist not marked) on its
+  pixel grid and shrunk from 80x80 to 64x64 the way the Black 2 trainer pictures were.
 
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
