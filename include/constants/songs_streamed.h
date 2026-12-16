@@ -80,7 +80,27 @@
 #define MUS_STREAM_KALOS_VS_XERNEAS_YVELTAL       (STREAMED_SONGS_START + 70) // Xerneas and Yveltal
 #define MUS_STREAM_KALOS_VS_MYTHICAL              (STREAMED_SONGS_START + 71) // Volcanion, Diancie, Magearna and Hoopa
 #define MUS_STREAM_KALOS_AZ                       (STREAMED_SONGS_START + 72) // the moment of remembrance for AZ (Team MZ's welcome scene)
-#define STREAMED_SONGS_COUNT 73
+#define MUS_STREAM_PALDEA_VS_GYM_LEADER           (STREAMED_SONGS_START + 73) // Paldea's Gym Leaders
+#define MUS_STREAM_PALDEA_VS_GYM_LEADER_TERA      (STREAMED_SONGS_START + 74) // Paldea's Gym Leaders once they Terastallize (their last Pokémon)
+#define MUS_STREAM_PALDEA_VS_ELITE_FOUR           (STREAMED_SONGS_START + 75) // Paldea's Elite Four
+#define MUS_STREAM_PALDEA_VS_ARVEN                (STREAMED_SONGS_START + 76) // Arven
+#define MUS_STREAM_PALDEA_VS_CASSIOPEIA           (STREAMED_SONGS_START + 77) // Cassiopeia (Penny)
+#define MUS_STREAM_PALDEA_VS_AI_PROFESSOR         (STREAMED_SONGS_START + 78) // AI Sada / AI Turo
+#define MUS_STREAM_PALDEA_VS_AREA_ZERO            (STREAMED_SONGS_START + 79) // wild Pokémon in Area Zero
+#define MUS_STREAM_PALDEA_VS_INLET_GROTTO         (STREAMED_SONGS_START + 80) // the Inlet Grotto battle
+#define MUS_STREAM_PALDEA_VS_KIERAN               (STREAMED_SONGS_START + 81) // Kieran
+#define MUS_STREAM_PALDEA_VS_KIERAN_CHAMPION      (STREAMED_SONGS_START + 82) // Kieran as Blueberry Academy's Champion
+#define MUS_STREAM_PALDEA_VS_NEMONA               (STREAMED_SONGS_START + 83) // Nemona
+#define MUS_STREAM_PALDEA_VS_GEETA                (STREAMED_SONGS_START + 84) // Top Champion Geeta
+#define MUS_STREAM_PALDEA_VS_LEGENDARY            (STREAMED_SONGS_START + 85) // Paldea's legendary Pokémon
+#define MUS_STREAM_PALDEA_VS_TERAPAGOS            (STREAMED_SONGS_START + 86) // Terapagos
+#define MUS_STREAM_PALDEA_VS_LOYAL_THREE          (STREAMED_SONGS_START + 87) // Okidogi, Munkidori and Fezandipiti
+#define MUS_STREAM_PALDEA_VS_PECHARUNT            (STREAMED_SONGS_START + 88) // Pecharunt
+#define MUS_STREAM_HISUI_VS_WIELDER               (STREAMED_SONGS_START + 89) // Legends: Arceus' Pokémon Wielder battle
+#define MUS_STREAM_HISUI_VS_VOLO                  (STREAMED_SONGS_START + 90) // Volo (Legends: Arceus)
+#define MUS_STREAM_XD_VS_SHADOW_LUGIA             (STREAMED_SONGS_START + 91) // Shadow Lugia (XD: Gale of Darkness)
+#define MUS_STREAM_KALOS_VS_MEWTWO                (STREAMED_SONGS_START + 92) // Mewtwo (X/Y's Battle! Mewtwo)
+#define STREAMED_SONGS_COUNT 93
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

@@ -728,5 +728,205 @@
   "chunk": 384000,
   "overlap": 2400,
   "chunks": 5
+ },
+ {
+  "name": "PALDEA_VS_GYM_LEADER",
+  "dir": "paldea_vs_gym_leader",
+  "rate": 48000,
+  "samples": 4601826,
+  "loopStart": 1720320,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 12
+ },
+ {
+  "name": "PALDEA_VS_GYM_LEADER_TERA",
+  "dir": "paldea_vs_gym_leader_tera",
+  "rate": 48000,
+  "samples": 3237723,
+  "loopStart": 931840,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 9
+ },
+ {
+  "name": "PALDEA_VS_ELITE_FOUR",
+  "dir": "paldea_vs_elite_four",
+  "rate": 48000,
+  "samples": 4999935,
+  "loopStart": 645120,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 14
+ },
+ {
+  "name": "PALDEA_VS_ARVEN",
+  "dir": "paldea_vs_arven",
+  "rate": 48000,
+  "samples": 4988926,
+  "loopStart": 688128,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 13
+ },
+ {
+  "name": "PALDEA_VS_CASSIOPEIA",
+  "dir": "paldea_vs_cassiopeia",
+  "rate": 48000,
+  "samples": 10027299,
+  "loopStart": 2895872,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 27
+ },
+ {
+  "name": "PALDEA_VS_AI_PROFESSOR",
+  "dir": "paldea_vs_ai_professor",
+  "rate": 48000,
+  "samples": 8951552,
+  "loopStart": 1175552,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 24
+ },
+ {
+  "name": "PALDEA_VS_AREA_ZERO",
+  "dir": "paldea_vs_area_zero",
+  "rate": 48000,
+  "samples": 5664492,
+  "loopStart": 329728,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 15
+ },
+ {
+  "name": "PALDEA_VS_INLET_GROTTO",
+  "dir": "paldea_vs_inlet_grotto",
+  "rate": 48000,
+  "samples": 6778035,
+  "loopStart": 3254272,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 18
+ },
+ {
+  "name": "PALDEA_VS_KIERAN",
+  "dir": "paldea_vs_kieran",
+  "rate": 48000,
+  "samples": 2984295,
+  "loopStart": 544768,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 8
+ },
+ {
+  "name": "PALDEA_VS_KIERAN_CHAMPION",
+  "dir": "paldea_vs_kieran_champion",
+  "rate": 44100,
+  "samples": 13209561,
+  "loopStart": 401408,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 38
+ },
+ {
+  "name": "PALDEA_VS_NEMONA",
+  "dir": "paldea_vs_nemona",
+  "rate": 48000,
+  "samples": 3221911,
+  "loopStart": 415744,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 9
+ },
+ {
+  "name": "PALDEA_VS_GEETA",
+  "dir": "paldea_vs_geeta",
+  "rate": 48000,
+  "samples": 6311377,
+  "loopStart": 2680832,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 17
+ },
+ {
+  "name": "PALDEA_VS_LEGENDARY",
+  "dir": "paldea_vs_legendary",
+  "rate": 48000,
+  "samples": 5241714,
+  "loopStart": 315392,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 14
+ },
+ {
+  "name": "PALDEA_VS_TERAPAGOS",
+  "dir": "paldea_vs_terapagos",
+  "rate": 44100,
+  "samples": 10461398,
+  "loopStart": 3598336,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 30
+ },
+ {
+  "name": "PALDEA_VS_LOYAL_THREE",
+  "dir": "paldea_vs_loyal_three",
+  "rate": 48000,
+  "samples": 3473634,
+  "loopStart": 401408,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 10
+ },
+ {
+  "name": "PALDEA_VS_PECHARUNT",
+  "dir": "paldea_vs_pecharunt",
+  "rate": 44100,
+  "samples": 4476415,
+  "loopStart": 1089536,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 13
+ },
+ {
+  "name": "HISUI_VS_WIELDER",
+  "dir": "hisui_vs_wielder",
+  "rate": 48000,
+  "samples": 9089373,
+  "loopStart": 3483648,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 24
+ },
+ {
+  "name": "HISUI_VS_VOLO",
+  "dir": "hisui_vs_volo",
+  "rate": 48000,
+  "samples": 9301618,
+  "loopStart": 3397632,
+  "chunk": 384000,
+  "overlap": 2400,
+  "chunks": 25
+ },
+ {
+  "name": "XD_VS_SHADOW_LUGIA",
+  "dir": "xd_vs_shadow_lugia",
+  "rate": 31964,
+  "samples": 2237437,
+  "loopStart": 114688,
+  "chunk": 255712,
+  "overlap": 1598,
+  "chunks": 9
+ },
+ {
+  "name": "KALOS_VS_MEWTWO",
+  "dir": "kalos_vs_mewtwo",
+  "rate": 44100,
+  "samples": 4591552,
+  "loopStart": 1533952,
+  "chunk": 352800,
+  "overlap": 2205,
+  "chunks": 14
  }
 ]

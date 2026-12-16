@@ -126,6 +126,30 @@ TRACKS = [
     ("KALOS_VS_XERNEAS_YVELTAL", "xybattlexerneasyveltal", "MUS_VS_REGI", "Xerneas and Yveltal"),
     ("KALOS_VS_MYTHICAL", "xybattlemythicalpokemon", "MUS_VS_REGI", "Volcanion, Diancie, Magearna and Hoopa"),
     ("KALOS_AZ", "xyaz", "MUS_MT_PYRE", "the moment of remembrance for AZ (Team MZ's welcome scene)"),
+    # Scarlet/Violet rips (BCSTM) for the Paldea update - not hooked up yet
+    ("PALDEA_VS_GYM_LEADER", "scarletvioletbattlegymleader", "MUS_VS_GYM_LEADER", "Paldea's Gym Leaders"),
+    ("PALDEA_VS_GYM_LEADER_TERA", "scarletvioletbattlegymleaderterastalform", "MUS_VS_GYM_LEADER",
+     "Paldea's Gym Leaders once they Terastallize (their last Pokémon)"),
+    ("PALDEA_VS_ELITE_FOUR", "scarletvioletbattleelitefour", "MUS_VS_ELITE_FOUR", "Paldea's Elite Four"),
+    ("PALDEA_VS_ARVEN", "scarletvioletbattlearven", "MUS_VS_RIVAL", "Arven"),
+    ("PALDEA_VS_CASSIOPEIA", "scarletvioletbattlecassiopeia", "MUS_VS_AQUA_MAGMA_LEADER", "Cassiopeia (Penny)"),
+    ("PALDEA_VS_AI_PROFESSOR", "scarletvioletbattleaisadaaituro", "MUS_VS_CHAMPION", "AI Sada / AI Turo"),
+    ("PALDEA_VS_AREA_ZERO", "scarletvioletbattleareazero", "MUS_VS_WILD", "wild Pokémon in Area Zero"),
+    ("PALDEA_VS_INLET_GROTTO", "scarletvioletbattleinletgrotto", "MUS_VS_REGI", "the Inlet Grotto battle"),
+    ("PALDEA_VS_KIERAN", "scarletvioletbattlekieran", "MUS_VS_RIVAL", "Kieran"),
+    ("PALDEA_VS_KIERAN_CHAMPION", "scarletvioletbattleblueberrychampionkieran", "MUS_VS_CHAMPION",
+     "Kieran as Blueberry Academy's Champion"),
+    ("PALDEA_VS_NEMONA", "scarletvioletbattlenemona", "MUS_VS_RIVAL", "Nemona"),
+    ("PALDEA_VS_GEETA", "scarletvioletbattletopchampiongeeta", "MUS_VS_CHAMPION", "Top Champion Geeta"),
+    ("PALDEA_VS_LEGENDARY", "scarletvioletbattlelegendarypokemon", "MUS_VS_REGI", "Paldea's legendary Pokémon"),
+    ("PALDEA_VS_TERAPAGOS", "scarletvioletbattleterapagosthehiddentreasureofareazero", "MUS_VS_REGI", "Terapagos"),
+    ("PALDEA_VS_LOYAL_THREE", "scarletvioletbattleloyalthree", "MUS_VS_REGI", "Okidogi, Munkidori and Fezandipiti"),
+    ("PALDEA_VS_PECHARUNT", "scarletvioletbattlepecharunt", "MUS_VS_REGI", "Pecharunt"),
+    # other games' rips that came with the Paldea set
+    ("HISUI_VS_WIELDER", "legendsarceusbattlepokemonwielder", "MUS_VS_ELITE_FOUR", "Legends: Arceus' Pokémon Wielder battle"),
+    ("HISUI_VS_VOLO", "legendsarceusbattlepokemonwieldervolo", "MUS_VS_CHAMPION", "Volo (Legends: Arceus)"),
+    ("XD_VS_SHADOW_LUGIA", "galeofdarknessshadowlugiabattle", "MUS_VS_REGI", "Shadow Lugia (XD: Gale of Darkness)"),
+    ("KALOS_VS_MEWTWO", "xybattlemewtwo", "MUS_VS_REGI", "Mewtwo (X/Y's Battle! Mewtwo)"),
 ]
 
 JINGLES = {"ALOLA_Z_CRYSTAL", "ZA_RANK_UP"}   # short tunes that play once

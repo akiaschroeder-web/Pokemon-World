@@ -522,3 +522,143 @@ mus_stream_kalos_az:
 	.byte	1, 0, 0, 0x00
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_gym_leader
+	.align	2
+mus_stream_paldea_vs_gym_leader:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_gym_leader_tera
+	.align	2
+mus_stream_paldea_vs_gym_leader_tera:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_elite_four
+	.align	2
+mus_stream_paldea_vs_elite_four:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_arven
+	.align	2
+mus_stream_paldea_vs_arven:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_cassiopeia
+	.align	2
+mus_stream_paldea_vs_cassiopeia:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_ai_professor
+	.align	2
+mus_stream_paldea_vs_ai_professor:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_area_zero
+	.align	2
+mus_stream_paldea_vs_area_zero:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_inlet_grotto
+	.align	2
+mus_stream_paldea_vs_inlet_grotto:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_kieran
+	.align	2
+mus_stream_paldea_vs_kieran:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_kieran_champion
+	.align	2
+mus_stream_paldea_vs_kieran_champion:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_nemona
+	.align	2
+mus_stream_paldea_vs_nemona:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_geeta
+	.align	2
+mus_stream_paldea_vs_geeta:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_legendary
+	.align	2
+mus_stream_paldea_vs_legendary:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_terapagos
+	.align	2
+mus_stream_paldea_vs_terapagos:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_loyal_three
+	.align	2
+mus_stream_paldea_vs_loyal_three:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_paldea_vs_pecharunt
+	.align	2
+mus_stream_paldea_vs_pecharunt:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_hisui_vs_wielder
+	.align	2
+mus_stream_hisui_vs_wielder:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_hisui_vs_volo
+	.align	2
+mus_stream_hisui_vs_volo:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_xd_vs_shadow_lugia
+	.align	2
+mus_stream_xd_vs_shadow_lugia:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
+	.global	mus_stream_kalos_vs_mewtwo
+	.align	2
+mus_stream_kalos_vs_mewtwo:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data

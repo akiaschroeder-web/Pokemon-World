@@ -74,6 +74,26 @@
 	song mus_stream_kalos_vs_xerneas_yveltal, MUSIC_PLAYER_BGM, 0
 	song mus_stream_kalos_vs_mythical, MUSIC_PLAYER_BGM, 0
 	song mus_stream_kalos_az, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_gym_leader, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_gym_leader_tera, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_elite_four, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_arven, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_cassiopeia, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_ai_professor, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_area_zero, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_inlet_grotto, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_kieran, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_kieran_champion, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_nemona, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_geeta, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_legendary, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_terapagos, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_loyal_three, MUSIC_PLAYER_BGM, 0
+	song mus_stream_paldea_vs_pecharunt, MUSIC_PLAYER_BGM, 0
+	song mus_stream_hisui_vs_wielder, MUSIC_PLAYER_BGM, 0
+	song mus_stream_hisui_vs_volo, MUSIC_PLAYER_BGM, 0
+	song mus_stream_xd_vs_shadow_lugia, MUSIC_PLAYER_BGM, 0
+	song mus_stream_kalos_vs_mewtwo, MUSIC_PLAYER_BGM, 0
 .else
 	song mus_swsh_vs_wild, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_WILD
 	song mus_swsh_vs_trainer, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_TRAINER
@@ -148,4 +168,24 @@
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_XERNEAS_YVELTAL
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_MYTHICAL
 	song mus_mt_pyre, MUSIC_PLAYER_BGM, 0  @ KALOS_AZ
+	song mus_vs_gym_leader, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_GYM_LEADER
+	song mus_vs_gym_leader, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_GYM_LEADER_TERA
+	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_ELITE_FOUR
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_ARVEN
+	song mus_vs_aqua_magma_leader, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_CASSIOPEIA
+	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_AI_PROFESSOR
+	song mus_vs_wild, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_AREA_ZERO
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_INLET_GROTTO
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_KIERAN
+	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_KIERAN_CHAMPION
+	song mus_vs_rival, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_NEMONA
+	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_GEETA
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_LEGENDARY
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_TERAPAGOS
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_LOYAL_THREE
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ PALDEA_VS_PECHARUNT
+	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ HISUI_VS_WIELDER
+	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ HISUI_VS_VOLO
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ XD_VS_SHADOW_LUGIA
+	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_MEWTWO
 .endif
