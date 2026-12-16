@@ -129,7 +129,7 @@ Sprites in `graphics/trainers/front_pics/pw_paldea_*.png` and `graphics/object_e
 - Hassel's overworld: built on Steven's Gen 3 overworld (Game Freak), recoloured in Hassel's colours, with his
   ponytail and hair redrawn at Gen 3 size from his Gen V style sprite.
 
-### Kitakami side story: Carmine and Perrin
+### Side stories: Carmine, Perrin, Volo, Ingo and Emmet
 Overworlds in `graphics/object_events/pics/people/pw_side/`, made by `tools/pokemon_world/side_story_gfx.py` from a
 Gen IV-style overworld sheet given by the owner (`graphics/side_story_wip/source/carmine_perrin_overworld.png`;
 artist not marked):
@@ -137,6 +137,13 @@ artist not marked):
   (Game Freak), recoloured in her jacket and jeans.
 - Perrin: her hair cut from that sheet and shrunk (nearest pixel) to a Gen 3 head, on Cooltrainer F's Gen 3
   overworld (Game Freak), recoloured in her crop top and jeans.
+- Volo: his hair cut from a Gen V-style overworld sheet given by the owner (`volo_overworld.png`; artist not
+  marked) and shrunk to a Gen 3 head, on Cooltrainer M's Gen 3 overworld (Game Freak) in his tunic's colours.
+- Ingo and Emmet: their hats and silver sideburns cut from their Black 2 overworlds (Game Freak) and shrunk to a
+  Gen 3 head, on Man 4's head and the Gentleman's body (Gen 3 overworlds, Game Freak), the coats in their colours.
+- Warden Ingo: his front read back from an image given by the owner (`warden_ingo.jpg`; artist not marked); his
+  Gen V-style sheet in every direction is Ingo's Black 2 overworld in the warden's colours with his hat's torn
+  flap, and his Gen 3 overworld is made from it like Ingo's.
 
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges

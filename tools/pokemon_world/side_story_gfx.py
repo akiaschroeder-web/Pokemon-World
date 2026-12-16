@@ -330,28 +330,34 @@ def head_swap(base, colour, cells, src_rows, size, face_from, skin_src):
     return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]
 
 
-def hair_cut(base, colour, cells, hair, tie, face_side, drop=0, size=None, bangs=(102, 102, 173), bangs_edge=(57, 65, 118)):
+def hair_cut(base, colour, cells, hair, tie, face_side, drop=0, size=None, bangs=(102, 102, 173), bangs_edge=(57, 65, 118),
+             max_row=21, skin_src=None, body_row=99, face_as=None, sheet=None):
     """The character's hair cut straight out of their own sprite, pixel for pixel at its own size (the hair
     colours, the hair tie's in the head rows, and the black outline touching them), put on the base in place of
     the base's hair. The base keeps its face (skin, eyes, mouth); any gap between that face and the hair's face
     opening is filled with the base's skin. Placed with the hair's top drop rows above the base head's top and
     its face opening over the base face (centred; for the side view on the face's front edge)."""
-    im, px, rgb, top = _frames(base)
+    im, px, rgb, top = _frames(base, sheet)
     cuts = {}
     for d, cell in cells.items():
         cp = cell.load()
-        isH = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and cp[x, y][3] and (
-            y <= 21 and (cp[x, y][:3] in hair or (cp[x, y][:3] in tie and y <= 14)))
+        if callable(hair):          # the character's own rule for which pixels are hair (or hat)
+            isH = lambda x, y, d=d: 0 <= x < 32 and 0 <= y < 32 and cp[x, y][3] and hair(d, x, y, cp[x, y][:3])
+        else:
+            isH = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and cp[x, y][3] and (
+                y <= max_row and (cp[x, y][:3] in hair or (cp[x, y][:3] in tie and y <= 14)))
         cut = {(x, y): cp[x, y][:3] for y in range(32) for x in range(32) if isH(x, y)}
         for y in range(32):
             for x in range(32):
                 if cp[x, y][3] and cp[x, y][:3] == (0, 0, 0) and any(
                         isH(x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                     cut[(x, y)] = (0, 0, 0)
-        skin = [(x, y) for y in range(22) for x in range(32) if cp[x, y][3] and cp[x, y][:3] in SRC_SKIN]
+        skin = [(x, y) for y in range(max_row + 1) for x in range(32) if cp[x, y][3] and cp[x, y][:3] in (skin_src or SRC_SKIN)]
         if size:        # the cut-out shrunk to a Gen 3 head (size[d] = its width, height): nearest pixel, no mixing
             xs = [x for x, y in cut]; ys = [y for x, y in cut]; x0, y0 = min(xs), min(ys)
             W, H = max(xs) - x0 + 1, max(ys) - y0 + 1; w, h = size[d]
+            if isinstance(w, float):    # a scale: the width rounded to even, so it centres on the head
+                w, h = 2 * round(W * w / 2), round(H * h)
             lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lp = lay.load()
             for (x, y), c in cut.items():
                 lp[x - x0, y - y0] = c + (255,)
@@ -374,13 +380,18 @@ def hair_cut(base, colour, cells, hair, tie, face_side, drop=0, size=None, bangs
         cut, sskin = cuts[d]
         idx = {(x, y): '%x' % px[fi * 16 + x, y] for y in range(32) for x in range(16) if px[fi * 16 + x, y]}
         last = t + 12
+        if face_as and d != "up":            # a base's moustache or beard: its skin instead
+            sh0 = t - top(BASE[fi])
+            for q, k in list(idx.items()):
+                if k in face_as and face_as[k][0] <= q[1] - sh0 <= face_as[k][1]:
+                    idx[q] = face_as[k][2]
         face = {q: k for q, k in idx.items() if q[1] <= last and (k in SKIN_IDX or (k == 'f' and sum(
             idx.get((q[0] + a, q[1] + b)) in SKIN_IDX for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 2))}
         if d == 'up':
             face = {}
-        for q in [q for q in idx if q[1] <= last]:
+        for q in [q for q in idx if q[1] <= last and q[1] < body_row + (t - top(BASE[fi]))]:
             del idx[q]
-        ys = [y for (x, y) in cut]; oy = t - drop - min(ys)
+        ys = [y for (x, y) in cut]; oy = t - (drop[d] if isinstance(drop, dict) else drop) - min(ys)
         fx = [x for (x, y) in face if idx.get((x, y)) is None and t + 7 <= y <= last]
         if face_side[d] == 'mid' or not sskin:      # front and back: the hair centred on the head
             xs = [x for (x, y) in cut]; ox = round(7.5 - (min(xs) + max(xs)) / 2)
@@ -425,6 +436,10 @@ def hair_cut(base, colour, cells, hair, tie, face_side, drop=0, size=None, bangs
             if any(0 <= x + a < 16 and 0 <= y + b < 32 and fp[x + a, y + b][3] and fp[x + a, y + b][:3] in hairc
                    for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 fp[x, y] = (0, 0, 0, 255)
+        for y in range(32):                  # hair running into the frame's edge ends in outline
+            for x in (0, 15):
+                if fp[x, y][3] and fp[x, y][:3] in hairc:
+                    fp[x, y] = (0, 0, 0, 255)
         ex = max([x for (x, y), k in face.items() if k == 'f'] or [-1])
         for (x, y), k in face.items():           # the base's eyes stay in front of her hair, and in the side
             if k == 'f' or (face_side[d] == 'left' and x <= ex + 1):   # view the whole face up to behind the eye
@@ -503,7 +518,297 @@ def perrin_body_colour(d, x, y, k):
 
 
 
-CHARACTERS = {'carmine': carmine, 'perrin': perrin}
+# Volo (Hisui): his hair from the owner's Gen V-style sheet (hisui_kitakami/volo_overworld.png: 28x37 cells on a 29x38
+# grid, rows up, down, left, right), cut and shrunk to a Gen 3 head, on Cooltrainer M's overworld (a plain face)
+VOLO_SHEET = os.path.join(SRC, 'volo_overworld.png')
+VOLO_SRC = {'up': 0, 'down': 1, 'left': 2}
+VOLO_HAIR = {(216, 168, 88), (232, 200, 104), (88, 64, 16), (176, 128, 64), (200, 200, 200), (232, 232, 232)}
+VOLO_SKIN = {(248, 208, 184), (216, 152, 112), (224, 168, 136)}
+
+
+def volo_cell(row):
+    im = Image.open(VOLO_SHEET).convert('RGBA')
+    c = im.crop((1, 1 + 38 * row, 29, 38 + 38 * row)); p = c.load()
+    for y in range(c.height):
+        for x in range(c.width):
+            if p[x, y][:3] in ((50, 85, 144), (33, 52, 109)):
+                p[x, y] = (0, 0, 0, 0)
+    out = Image.new('RGBA', (32, 40), (0, 0, 0, 0)); out.paste(c, (2, 0))
+    return out
+
+
+# his body on Cooltrainer M's: the jacket (b, its shade c, d) his white tunic, its edges gold, the trousers (a)
+# grey-green, the shoes gold
+def volo_colour(d, x, y, k):
+    if y >= 22 and k in 'bcd' and y <= 25:
+        return {'b': (248, 248, 248), 'c': (195, 195, 209), 'd': (176, 120, 8)}[k]
+    if y >= 26 and k == 'a':
+        return (104, 104, 120)
+    if y >= 26 and k in 'bcd':
+        return {'b': (216, 184, 16), 'c': (176, 120, 8), 'd': (104, 72, 48)}[k]
+    return None
+
+
+def volo():
+    cells = {d: volo_cell(r) for d, r in VOLO_SRC.items()}
+    return hair_cut('cooltrainer_m', volo_colour, cells, VOLO_HAIR, set(),
+                    {'down': 'mid', 'up': 'mid', 'left': 'left'},
+                    drop={'down': 4, 'up': 0, 'left': 1}, size={'down': (14, 16), 'up': (14, 11), 'left': (15, 13)},
+                    bangs=(232, 200, 104), bangs_edge=(176, 128, 64), max_row=24, skin_src=VOLO_SKIN, body_row=22)
+
+
+# The Subway Bosses: their hats (and grey sideburns) from their Black 2 overworlds (unova2/obj207 Ingo, obj107
+# Emmet: 32x32 frames, Emerald order), cut and shrunk to a Gen 3 head, on the Gentleman's overworld (a long coat;
+# his own hat off, his moustache and beard his skin)
+BOSS_SKIN = {(255, 213, 189), (197, 139, 115), (205, 164, 139), (172, 131, 90), (205, 156, 131), (148, 98, 65)}
+BOSS_FACE_AS = {'e': (17, 21, '2'), '6': (17, 21, '3'), '5': (17, 21, '3')}
+
+
+def boss_cell(n, frame):
+    im = Image.open(os.path.join(ROOT, 'graphics/object_events/pics/unova2/obj%d.png' % n)).convert('RGBA')
+    c = im.crop((frame * 32, 0, frame * 32 + 32, 32)); p = c.load()
+    for y in range(32):
+        for x in range(32):
+            if p[x, y][:3] == (115, 131, 74):
+                p[x, y] = (0, 0, 0, 0)
+    return c
+
+
+def boss_hat(d, x, y, c):
+    """The hat (every non-skin pixel down to the brim) and, in front and side views, the grey sideburns."""
+    if c == (0, 0, 0) or c in BOSS_SKIN:
+        return False
+    if d == 'up':
+        return y <= 13
+    if y <= 12:
+        return True
+    grey = c in ((139, 139, 139), (205, 205, 205), (131, 148, 148), (98, 98, 98))
+    if d == 'down':
+        return y <= 19 and grey and (x <= 10 or x >= 21)
+    return y <= 16 and grey and x <= 13
+
+
+def boss_colour(coat):
+    def colour(d, x, y, k):
+        if y >= 21 and k in coat:
+            return coat[k]
+        return None
+    return colour
+
+
+INGO_COAT = {'b': (24, 49, 74), 'c': (49, 65, 98), 'd': (8, 24, 41), '5': (205, 205, 205), '9': (57, 57, 115),
+             '8': (106, 106, 222), 'a': (139, 57, 49), '4': (123, 65, 65)}
+EMMET_COAT = {'b': (255, 255, 255), 'c': (205, 205, 205), 'd': (131, 148, 148), '5': (98, 98, 98), '9': (57, 57, 115),
+              '8': (106, 106, 222), 'a': (139, 57, 49), '4': (123, 65, 65)}
+
+
+def head_on_body(head, body, neck=20, drop_idx=''):
+    """RGBA frames: head's frames down to its neck row (following each frame's step), without its hair (the
+    indices drop_idx), and body's below."""
+    hi, hp, hrgb, htop = _frames(head)
+    bi, bp, brgb, btop = _frames(body)
+    out = []
+    for fi in range(9):
+        sh = htop(fi) - htop(BASE[fi])
+        fr = Image.new('RGBA', (16, 32), (0, 0, 0, 0)); fp = fr.load()
+        for y in range(32):
+            for x in range(16):
+                if y <= neck + sh:
+                    k = hp[fi * 16 + x, y]
+                    if k and '%x' % k not in drop_idx:
+                        fp[x, y] = hrgb(k) + (255,)
+                else:
+                    k = bp[fi * 16 + x, y]
+                    if k:
+                        fp[x, y] = brgb(k) + (255,)
+        out.append((fr, sh))
+    return out
+
+
+def cut_hat(cell, size, d, skin=BOSS_SKIN):
+    """Their hat (every non-skin pixel down to its brim, row 12; 13 from behind) and, in front and side views,
+    the silver sideburns hanging below it (the non-skin pixels at the head's sides down to the jaw), cut as
+    they are and shrunk together (nearest pixel). Returns the piece and the row of its brim in it."""
+    p = cell.load()
+
+    def keep(x, y):
+        if not p[x, y][3] or p[x, y][:3] in skin:
+            return False
+        if y <= (13 if d == 'up' else 12):
+            return True
+        if d == 'down':
+            return y <= 19 and (x <= 10 or x >= 21)
+        if d == 'left':          # behind the face: the sideburn and the back of the head under the hat
+            return y <= 16 and x >= 15
+        return False
+    pts = {(x, y): p[x, y] for y in range(32) for x in range(32) if keep(x, y)}
+    xs = [x for x, y in pts]; ys = [y for x, y in pts]
+    W, H = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for (x, y), c in pts.items():
+        lay.putpixel((x - min(xs), y - min(ys)), c)
+    w, fy = size
+    h = round(H * fy)
+    brim = round(((13 if d == 'up' else 12) - min(ys) + 1) * h / H) - 1
+    return lay.resize((w, h), Image.NEAREST), brim
+
+
+def boss(n, coat, hem=None, hat_as=None, front_hat=None, cells=None):
+    """Man 4's head (his hair off) on the Gentleman's body (the coat in their colours), their hat and silver
+    sideburns cut from their Black 2 overworld, shrunk to a Gen 3 head and pasted on, the brim on row 17 so
+    the eyes (row 18) show."""
+    frames = head_on_body('man_4', 'gentleman', drop_idx='567')
+    gi, gp, grgb, gtop = _frames('gentleman')
+    cell = (lambda f: cells[f]) if cells else (lambda f: boss_cell(n, f))
+    hats = {'down': cut_hat(cell(0), (14, 0.73), 'down'), 'up': cut_hat(cell(1), (14, 0.73), 'up'),
+            'left': cut_hat(cell(2), (12, 0.73), 'left')}
+    if front_hat:
+        hats['down'] = front_hat
+    out = []
+    for fi, (fr, sh) in enumerate(frames):
+        d = DIRS[fi]; fp = fr.load()
+        for y in range(21, 32):            # the coat: the Gentleman's colours -> theirs
+            for x in range(16):
+                k = gp[fi * 16 + x, y]
+                if k and hem and y - sh >= 27 and '%x' % k in hem:      # the coat's hem (Warden Ingo's fur)
+                    fp[x, y] = hem['%x' % k] + (255,)
+                elif k and '%x' % k in coat:
+                    fp[x, y] = coat['%x' % k] + (255,)
+        hat, brim = hats[d]
+        if hat_as:                           # the hat's colours as worn elsewhere (Warden Ingo's faded one)
+            hat = hat.copy(); hp = hat.load()
+            for y in range(hat.height):
+                for x in range(hat.width):
+                    if d != 'down' or not front_hat:
+                        pass
+                    else:
+                        continue
+                    if hp[x, y][3] and hp[x, y][:3] in hat_as:
+                        hp[x, y] = hat_as[hp[x, y][:3]] + (255,)
+        hx = round(7.5 - (hat.width - 1) / 2) if d != 'left' else 1
+        # the brim on row 17 (the eyes show); from behind the hat is the head, down to the collar
+        fr.alpha_composite(hat, (hx, (20 + sh - hat.height + 1) if d == 'up' else (17 + sh - brim)))
+        for y in range(8, 22 + sh):          # a pixel left empty between the pasted pieces and the face
+            for x in range(1, 15):
+                if not fp[x, y][3] and fp[x - 1, y][3] and fp[x + 1, y][3] and fp[x, y - 1][3]:
+                    fp[x, y] = fp[x + 1, y]
+        out.append(fr)
+    return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]
+
+
+def ingo():
+    return boss(207, INGO_COAT)
+
+
+# Warden Ingo (Hisui): his hat and sideburns from his Gen V warden sheet (warden_genv, below), the warden's dark
+# coat with its brown fur hem and his pink shirt
+WARDEN_COAT = {'b': (37, 36, 41), 'c': (61, 54, 63), 'd': (9, 7, 10), '5': (240, 200, 232), '9': (200, 150, 200),
+               '8': (240, 200, 232), 'a': (130, 106, 101), '4': (123, 65, 65)}
+WARDEN_HEM = {'b': (177, 152, 150), 'c': (130, 106, 101), 'd': (71, 65, 76)}
+
+
+# Warden Ingo's front overworld, read back from the owner's warden_ingo.jpg (a JPEG of a Gen V-style sprite at
+# about 2.94x): each pixel the middle of its square, snapped to the sprite's colours, its white backdrop cleared
+WARDEN_JPG = os.path.join(SRC, 'warden_ingo.jpg')
+WARDEN_GRID = (95, 205, 2.94, 0.351, 0.094, 28, 38)      # crop x, y; pixel size; edge phases x, y; width, height
+WARDEN_PAL = [(0, 0, 0), (37, 36, 48), (62, 63, 77), (20, 22, 60), (106, 110, 170), (200, 205, 240),
+              (90, 60, 50), (160, 135, 125), (190, 165, 155), (255, 213, 189), (205, 164, 139), (230, 200, 220),
+              (150, 138, 139), (205, 205, 205), (139, 139, 139), (255, 255, 255)]
+
+
+def warden_front():
+    import math
+    im = Image.open(WARDEN_JPG).convert('RGB'); px = im.load()
+    X0, Y0, P, ex, ey, nx, ny = WARDEN_GRID
+    kx0 = math.floor((X0 - ex) / P); ky0 = math.floor((Y0 - ey) / P)
+    out = Image.new('RGBA', (nx, ny), (0, 0, 0, 0)); op = out.load()
+    for j in range(ny):
+        for i in range(nx):
+            cx = ex + (kx0 + i + 0.5) * P; cy = ey + (ky0 + j + 0.5) * P
+            cs = [px[x, y] for x in {round(cx - 0.5), round(cx + 0.5) - 1} for y in {round(cy - 0.5), round(cy + 0.5) - 1}]
+            c = tuple(sorted(v[k] for v in cs)[len(cs) // 2] for k in range(3))
+            op[i, j] = min(WARDEN_PAL, key=lambda q: sum((a - b) ** 2 for a, b in zip(q, c))) + (255,)
+    st = [(x, y) for x in range(nx) for y in (0, ny - 1)] + [(x, y) for y in range(ny) for x in (0, nx - 1)]
+    seen = set()
+    while st:                                 # the white backdrop, from the edges in
+        q = st.pop()
+        if q in seen or not (0 <= q[0] < nx and 0 <= q[1] < ny) or op[q][:3] != (255, 255, 255):
+            continue
+        seen.add(q); op[q] = (0, 0, 0, 0)
+        st += [(q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)]
+    return out
+
+
+def warden_hat_front():
+    """His torn hat from the front, with the ragged cloth at its sides: rows down to 17 of the recovered
+    sprite (the face below), skin left out; shrunk like the others. Its brim ends on row 16."""
+    fr = warden_front(); p = fr.load()
+    pts = {(x, y): p[x, y] for y in range(18) for x in range(fr.width)
+           if p[x, y][3] and p[x, y][:3] not in ((255, 213, 189), (205, 164, 139), (230, 200, 220))}
+    xs = [x for x, y in pts]; ys = [y for x, y in pts]
+    W, H = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for (x, y), c in pts.items():
+        lay.putpixel((x - min(xs), y - min(ys)), c)
+    h = round(H * 0.73)
+    return lay.resize((14, h), Image.NEAREST), round((16 - min(ys) + 1) * h / H) - 1
+
+
+# Warden Ingo's Gen V-style overworld in every direction: his warden front (above) lines up with his Subway Boss
+# front (unova2/obj207) pixel for pixel, 3 right and 4 down, so his warden look is Ingo's own frames with each
+# colour as the warden front shows it on the same pixels (the hat, rows to 13, and the rest apart), and the
+# torn flap on his hat's top (the front; mirrored from behind)
+WARDEN_ALIGN = (3, -4)
+WARDEN_GENV_HAT = {1: (0, 0, 0), 4: (37, 36, 48), 5: (62, 63, 77), 7: (90, 60, 50), 8: (90, 60, 50),
+                   9: (160, 135, 125), 'c': (200, 205, 240), 'd': (106, 110, 170), 'e': (20, 22, 60)}
+WARDEN_GENV_BODY = {1: (0, 0, 0), 4: (37, 36, 48), 5: (62, 63, 77), 7: (90, 60, 50), 9: (160, 135, 125),
+                    'd': (240, 215, 235), 'e': (230, 200, 220)}
+
+
+def warden_genv():
+    g = Image.open(os.path.join(ROOT, 'graphics/object_events/pics/unova2/obj207.png')); gp = g.load()
+    rgb = lambda k: tuple(g.getpalette()[3 * k:3 * k + 3])
+    w = warden_front(); wp = w.load(); dx, dy = WARDEN_ALIGN
+    flap = {(x, y): wp[x - dx, y - dy] for y in range(4) for x in range(32)
+            if 0 <= x - dx < w.width and 0 <= y - dy < w.height and wp[x - dx, y - dy][3] and not gp[x, y]}
+    out = []
+    for fi in range(9):
+        fr = Image.new('RGBA', (32, 32), (0, 0, 0, 0)); fp = fr.load()
+        for y in range(32):
+            for x in range(32):
+                k = gp[fi * 32 + x, y]
+                if not k:
+                    continue
+                m = WARDEN_GENV_HAT if y <= 13 else WARDEN_GENV_BODY
+                c = m.get(k, m.get('%x' % k))
+                fp[x, y] = (c or rgb(k)) + (255,)
+        d = DIRS[fi]
+        top = next(y for y in range(32) if any(gp[fi * 32 + x, y] for x in range(32)))
+        if d in ('down', 'up'):
+            for (x, y), c in flap.items():
+                X = x if d == 'down' else 31 - x
+                Y = y + top - 2
+                if 0 <= Y and not fp[X, Y][3]:
+                    fp[X, Y] = c
+        out.append(fr)
+    return out
+
+
+def warden_ingo():
+    # the hat and sideburns from his Gen V warden sheet (warden_genv), every direction
+    return boss(207, WARDEN_COAT, WARDEN_HEM, cells=warden_genv())
+
+
+# his hat in Hisui (warden_ingo.jpg): faded charcoal, its band brownish
+WARDEN_HAT = {(8, 24, 41): (9, 7, 10), (24, 49, 74): (37, 36, 41), (49, 65, 98): (71, 65, 76),
+              (139, 57, 49): (130, 106, 101), (74, 32, 32): (71, 65, 76)}
+
+
+def emmet():
+    return boss(107, EMMET_COAT)
+
+
+CHARACTERS = {'carmine': carmine, 'perrin': perrin, 'volo': volo, 'ingo': ingo, 'emmet': emmet, 'warden_ingo': warden_ingo}
 
 
 def save(name, frames):
@@ -524,6 +829,27 @@ def save(name, frames):
         fh.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
 
 
+
+GENV = {'warden_ingo_unova': warden_genv}     # Gen V-style sheets for Unova (32x32 frames, Emerald order)
+
+
+def save_genv(name, frames):
+    cols, to = pg._fifteen(frames)
+    pal = [pg.OW_BG] + cols + [(0, 0, 0)] * (15 - len(cols))
+    sheet = Image.new('P', (32 * len(frames), 32), 0)
+    sheet.putpalette([v for c in pal for v in c])
+    sp = sheet.load()
+    for i, fr in enumerate(frames):
+        fp = fr.load()
+        for y in range(32):
+            for x in range(32):
+                if fp[x, y][3] >= 128:
+                    sp[i * 32 + x, y] = 1 + cols.index(to[fp[x, y][:3]])
+    os.makedirs(os.path.join(ROOT, OW_DIR), exist_ok=True)
+    sheet.save(os.path.join(ROOT, OW_DIR, name + '.png'))
+    with open(os.path.join(ROOT, pg.OW_PAL_DIR, 'pw_side_%s.pal' % name), 'w', newline='\r\n') as fh:
+        fh.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
+
 OW_PAL_TAG = 0x1FDF          # after the Paldean League's
 
 
@@ -532,7 +858,7 @@ def register():
     kt.TAG = 'generated by tools/pokemon_world/side_story_gfx.py'
     put, camel = kt.put_block, kt.camel
     M = 'PW_SIDE_GFX'; L = 'PW_PALDEA_LEAGUE_GFX'; P = pg.OW_PAL_DIR
-    names = list(CHARACTERS)
+    names = list(CHARACTERS) + list(GENV)
     put('include/constants/event_objects.h', ''.join(f'    OBJ_EVENT_GFX_PW_SIDE_{n.upper()},\n' for n in names),
         f'// END {L} GFX_IDS\n', M + ' GFX_IDS')
     put('include/constants/event_objects.h',
@@ -540,23 +866,29 @@ def register():
         f'// END {L} PAL_TAGS\n', M + ' PAL_TAGS')
     put('src/data/object_events/object_event_graphics.h',
         ''.join(f'const u32 gObjectEventPic_PwSide{camel(n)}[] = INCGFX_U32("{OW_DIR}{n}.png", ".4bpp", '
-                f'"-mwidth 2 -mheight 4");\n'
+                f'"-mwidth {4 if n in GENV else 2} -mheight 4");\n'
                 f'const u16 gObjectEventPal_PwSide{camel(n)}[] = INCGFX_U16("{P}pw_side_{n}.pal", ".gbapal");\n'
                 for n in names),
         f'// END {L}\n', M)
+    big = lambda n: n in GENV
     put('src/data/object_events/object_event_pic_tables.h',
         ''.join(f'static const struct SpriteFrameImage sPicTable_PwSide{camel(n)}[] = {{\n'
-                + ''.join(f'    overworld_frame(gObjectEventPic_PwSide{camel(n)}, 2, 4, {k}),\n' for k in range(12))
+                + ''.join(f'    overworld_frame(gObjectEventPic_PwSide{camel(n)}, {4 if big(n) else 2}, 4, {k}),\n'
+                          for k in range(9 if big(n) else 12))
                 + '};\n\n' for n in names),
         f'// END {L}\n', M)
     put('src/data/object_events/object_event_graphics_info.h',
         ''.join(f'const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSide{camel(n)} = {{\n'
                 f'    .tileTag = TAG_NONE,\n    .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_{n.upper()},\n'
-                f'    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,\n    .size = 256,\n    .width = 16,\n'
+                f'    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,\n    .size = {512 if big(n) else 256},\n'
+                f'    .width = {32 if big(n) else 16},\n'
                 f'    .height = 32,\n    .paletteSlot = PALSLOT_NPC_SPECIAL,\n    .shadowSize = SHADOW_SIZE_M,\n'
                 f'    .inanimate = FALSE,\n    .compressed = FALSE,\n    .tracks = TRACKS_FOOT,\n'
-                f'    .oam = &gObjectEventBaseOam_16x32,\n    .subspriteTables = sOamTables_16x32,\n'
-                f'    .anims = sAnimTable_PwPaldeaFacingEast,\n    .images = sPicTable_PwSide{camel(n)},\n}};\n\n'
+                + (f'    .oam = &gObjectEventBaseOam_32x32,\n    .subspriteTables = sOamTables_32x32,\n'
+                   f'    .anims = sAnimTable_Standard,\n' if big(n) else
+                   f'    .oam = &gObjectEventBaseOam_16x32,\n    .subspriteTables = sOamTables_16x32,\n'
+                   f'    .anims = sAnimTable_PwPaldeaFacingEast,\n')
+                + f'    .images = sPicTable_PwSide{camel(n)},\n}};\n\n'
                 for n in names),
         f'// END {L}\n', M)
     put('src/data/object_events/object_event_graphics_info_pointers.h',
@@ -582,4 +914,6 @@ if __name__ == '__main__':
     else:
         for n, make in CHARACTERS.items():
             save(n, make())
+        for n, make in GENV.items():
+            save_genv(n, make())
         register()
