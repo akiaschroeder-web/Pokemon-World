@@ -1,0 +1,585 @@
+"""Pokémon World: Gen 3 overworlds for the side stories' characters (Hisui, Kitakami; see the owner's design list).
+
+Characters who aren't from Unova get Gen 3 style overworlds. Where the owner's sprites are Gen IV/V size, the
+character is transplanted onto the closest real Gen 3 overworld: the base's own pixels, recoloured part by part in
+the character's colours (sampled from the owner's sprite, graphics/side_story_wip/source/), plus the parts that
+make the character, redrawn at Gen 3 size (ART: per direction, pieces of rows; '.' keeps the pixel).
+
+  Carmine: on the Hex Maniac (long dark hair in every direction). Her hair charcoal with its ends red, the yellow
+           headband across the top, the dress her Kitakami jacket (blue, a yellow belt) and jeans, white shoes.
+  Perrin:  on Cooltrainer F (a full face, a short top and bare legs): a dark crop top and light jeans.
+
+Frames are the base's nine (down, up, left, then two steps of each); right is left mirrored. Written to
+graphics/object_events/pics/people/pw_side/<name>.png with palettes pw_side_<name>.pal.
+
+Run: python3 tools/pokemon_world/side_story_gfx.py [--preview DIR]
+"""
+import os
+import sys
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(__file__))
+import paldea_gfx as pg  # noqa: E402
+
+ROOT = pg.ROOT
+PEOPLE = os.path.join(ROOT, 'graphics/object_events/pics/people/')
+OW_DIR = 'graphics/object_events/pics/people/pw_side/'
+DIRS = {0: 'down', 1: 'up', 2: 'left', 3: 'down', 4: 'down', 5: 'up', 6: 'up', 7: 'left', 8: 'left'}
+BASE = {0: 0, 1: 1, 2: 2, 3: 0, 4: 0, 5: 1, 6: 1, 7: 2, 8: 2}
+
+
+def _frames(base, sheet=None):
+    im = Image.open(PEOPLE + (sheet or base + '.png'))
+    pal = im.getpalette(); px = im.load()
+
+    def top(f):
+        return next(y for y in range(32) if any(px[f * 16 + x, y] for x in range(16)))
+    return im, px, (lambda i: tuple(pal[3 * i:3 * i + 3])), top
+
+
+def transplant(base, colour, art, ink):
+    """colour(d, x, y, k) -> an RGB for the base's pixel of index k ('0'-'f') at (x, y), rows counted in the
+    standing frame (the step frames' bob taken out), or None to keep the base's colour."""
+    im, px, rgb, top = _frames(base)
+    out = []
+    for f in range(9):
+        sh = top(f) - top(BASE[f]); d = DIRS[f]
+        fr = Image.new('RGBA', (16, 32), (0, 0, 0, 0)); fp = fr.load()
+        for y in range(32):
+            for x in range(16):
+                i = px[f * 16 + x, y]
+                if i:
+                    fp[x, y] = (colour(d, x, y - sh, '%x' % i) or rgb(i)) + (255,)
+        for y0, rows in art.get(d, []):
+            for ty, row in enumerate(rows):
+                for x, ch in enumerate(row):
+                    y = y0 + sh + ty
+                    if ch == '_' and 0 <= y < 32:
+                        fp[x, y] = (0, 0, 0, 0)
+                    elif ch != '.' and 0 <= y < 32:
+                        fp[x, y] = ink[ch] + (255,)
+        out.append(fr)
+    return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]
+
+
+# ---- Carmine (Hex Maniac base) --------------------------------------------------------------------------------
+CARMINE_HAIR = {'d': (53, 52, 68), 'c': (81, 78, 106)}
+CARMINE_TIPS = {'d': (159, 55, 47), 'c': (215, 87, 79)}
+CARMINE_BAND = (255, 228, 68)
+CARMINE_BAND_SHADE = (199, 156, 28)
+CARMINE_JACKET = {'9': (69, 110, 184), '8': (120, 150, 220), 'a': (57, 66, 115), '7': (40, 44, 88), '6': (57, 66, 115)}
+CARMINE_JEANS = {'9': (57, 66, 115), 'a': (40, 44, 88), '7': (28, 30, 60), '6': (40, 44, 88),
+                 '3': (57, 66, 115), '4': (40, 44, 88), '2': (69, 80, 140)}
+CARMINE_SHOES = {'d': (191, 191, 207), 'c': (231, 231, 247)}
+CARMINE_INK = {'Y': CARMINE_BAND, 'y': CARMINE_BAND_SHADE}
+# the standing frames' rows (Hex Maniac): head 11-22, dress 22-27, legs 28, shoes 29
+CARMINE_TIP_ROW = {'down': 21, 'up': 99, 'left': 21}   # her back: charcoal (the red shows at the sides)
+CARMINE_BELT_ROW = 25
+CARMINE_ART = {
+    'down': [(12, ["......yYYy......"])],
+    'up': [(12, ["......yYYy......"]),
+           (13, [".....yYYYYy....."])],
+    'left': [(12, [".......yYYy....."]),
+             (13, ["........yYYy...."])],
+}
+
+
+def carmine_colour(d, x, y, k):
+    if y <= 23 and k in CARMINE_HAIR and not (d != 'up' and y >= 22 and 4 <= x <= 11):
+        return (CARMINE_TIPS if y >= CARMINE_TIP_ROW[d] else CARMINE_HAIR)[k]
+    if y == CARMINE_BELT_ROW and k == '6':
+        return CARMINE_BAND
+    if 22 <= y <= 25 and k in CARMINE_JACKET:
+        return CARMINE_JACKET[k]
+    if 26 <= y <= 28 and k in CARMINE_JEANS:
+        return CARMINE_JEANS[k]
+    if y >= 29 and k in CARMINE_SHOES:
+        return CARMINE_SHOES[k]
+    return None
+
+
+# ---- Perrin (reporter base) ------------------------------------------------------------------------------------
+PERRIN_HAIR = {'7': (57, 65, 118), '6': (102, 102, 173), '5': (120, 130, 192)}
+PERRIN_TIPS = {'7': (74, 106, 99), '6': (105, 141, 145), '5': (163, 195, 137)}
+PERRIN_TOP = {'9': (60, 60, 78), '8': (94, 94, 101), 'a': (40, 40, 52)}
+PERRIN_CHEST = {'2': (94, 94, 101), '3': (60, 60, 78), '4': (40, 40, 52)}
+PERRIN_CAMERA = {'d': (40, 40, 48), 'c': (94, 94, 101), 'b': (128, 124, 141)}
+PERRIN_JEANS = {'e': (190, 210, 232), 'b': (131, 150, 183), 'c': (105, 120, 160), '4': (105, 120, 160),
+                '3': (131, 150, 183), 'd': (105, 120, 160), '6': (105, 120, 160)}
+PERRIN_TIP_ROW = {'down': 18, 'up': 17, 'left': 18}
+PERRIN_INK = {'O': (57, 65, 118), 'H': (102, 102, 173), 'G': (163, 195, 137)}
+PERRIN_ART = {
+    'left': [(12, ["............OO..",
+                   "............OHO.",
+                   "............OGO."])],
+    'up': [(11, [".......OO.......",
+                 ".......OH......."])],
+}
+
+
+def perrin_colour(d, x, y, k):
+    if y <= 20 and k in PERRIN_HAIR:
+        return (PERRIN_TIPS if y >= PERRIN_TIP_ROW[d] else PERRIN_HAIR)[k]
+    if 20 <= y <= 24 and k in PERRIN_TOP:
+        return PERRIN_TOP[k]
+    if d == 'down' and 22 <= y <= 24 and 5 <= x <= 10 and k in PERRIN_CHEST:   # her crop top over the chest
+        return PERRIN_CHEST[k]
+    if 20 <= y <= 24 and k in PERRIN_CAMERA:
+        return PERRIN_CAMERA[k]
+    if 25 <= y <= 28 and k in PERRIN_JEANS:
+        return PERRIN_JEANS[k]
+    return None
+
+
+# ---- hair transplants: the character's own hair, shrunk to the Gen 3 head --------------------------------------
+SRC = os.path.join(ROOT, 'graphics/side_story_wip/source/')
+SKIN_IDX = set('1234')
+
+
+def _src_cell(sheet, x0, row):
+    im = Image.open(SRC + sheet).convert('RGBA')
+    return im.crop((x0, row * 32, x0 + 32, row * 32 + 32))
+
+
+def shrink_hair(cell, hair, priority, f):
+    """The cell's hair (pixels of the colours in hair), shrunk by f: each new pixel covers a 1/f square of the
+    old ones; it is hair when hair covers at least 45% of it, in the colour covering most of it (a colour in
+    priority, such as a headband, wins from 25%). Returns {(x, y): rgb} and the hair's top row and the face's
+    middle column (from the cell's skin), both in shrunk pixels."""
+    px = cell.load(); n = 32
+    m = int(n * f) + 1; out = {}; skin = {}
+    for ty in range(m):
+        for tx in range(m):
+            x0, x1, y0, y1 = tx / f, (tx + 1) / f, ty / f, (ty + 1) / f
+            w = {}; sk = {}; area = 0
+            for sy in range(int(y0), min(n, int(y1) + 1)):
+                for sx in range(int(x0), min(n, int(x1) + 1)):
+                    ov = max(0, min(x1, sx + 1) - max(x0, sx)) * max(0, min(y1, sy + 1) - max(y0, sy))
+                    if ov <= 0:
+                        continue
+                    area += ov
+                    p = px[sx, sy]
+                    if p[3] and p[:3] in hair and not (p[:3] in HEAD_ONLY and sy >= HEAD_ROWS):
+                        c = SHOWN_AS.get(p[:3], p[:3])
+                        w[c] = w.get(c, 0) + ov
+                    elif p[3] and p[:3] in SRC_SKIN and sy < HEAD_ROWS:
+                        sk[p[:3]] = sk.get(p[:3], 0) + ov
+            tot = sum(w.values())
+            if area and tot >= 0.45 * area:
+                pri = [c for c in w if c in priority and w[c] >= 0.25 * area]
+                out[(tx, ty)] = max(pri or w, key=lambda c: w[c])
+            elif area and sk and sum(sk.values()) >= 0.45 * area:
+                skin[(tx, ty)] = max(sk, key=lambda c: sk[c])
+    return out, skin
+
+
+def hair_transplant(base, colour, cells, hair, priority, f, hair_idx, outline_idx, keep_rows, band=None, sheet=None):
+    """base's frames with its hair (indices hair_idx, and outline pixels touching nothing kept) cleared down to
+    keep_rows[d], the character's shrunk hair put on (lined up on the base's head top and face middle), outlined
+    in black where it meets nothing, and colour() for the rest."""
+    im, px, rgb, top = _frames(base, sheet)
+    shrunk = {}
+    for d, cell in cells.items():
+        h, hskin = shrink_hair(cell, hair, priority, f)
+        if band and d in ('down', 'up'):
+            h = even_band(h, band)
+        cp = cell.load()
+        skin = [x for y in range(HEAD_ROWS) for x in range(32) if cp[x, y][3] and cp[x, y][:3] in SRC_SKIN]   # the face
+        allx = [x for (x, y) in h]
+        mid = (min(skin) + max(skin)) / 2 * f if skin and d != 'up' else (min(allx) + max(allx)) / 2
+        shrunk[d] = (h, min(y for (x, y) in h), mid, hskin)
+    out = []
+    for fi in range(9):
+        d = DIRS[fi]; sh = top(fi) - top(BASE[fi]); t = top(BASE[fi])
+        idx = {(x, y): '%x' % px[fi * 16 + x, y] for y in range(32) for x in range(16) if px[fi * 16 + x, y]}
+        h, htop, hmid, hskin = shrunk[d]
+        oy = t + sh - htop
+        cut = min(keep_rows[d] + sh, oy + max(y for (x, y) in h) - 1)   # base hair below the new hair's end stays
+        last = hair_idx if isinstance(hair_idx, dict) else {k: 99 for k in hair_idx}
+        for p in [p for p, k in idx.items() if k in last and p[1] <= min(cut, last[k] + sh)]:
+            del idx[p]
+        for _ in range(2):
+            for p in [p for p, k in idx.items() if p[1] <= cut and k in outline_idx and not any(
+                    idx.get((p[0] + a, p[1] + b), 'x') not in outline_idx | {'x'} for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]:
+                del idx[p]
+        sx = [x for (x, y), k in idx.items() if k in SKIN_IDX and y <= cut]
+        bmid = (min(sx) + max(sx)) / 2 if sx and d != 'up' else 7.5
+        ox = round(bmid - hmid)
+        fr = Image.new('RGBA', (16, 32), (0, 0, 0, 0)); fp = fr.load()
+        for (x, y), k in idx.items():
+            fp[x, y] = (colour(d, x, y - sh, k) or rgb(int(k, 16))) + (255,)
+        eyes = {p: fp[p] for p, k in idx.items() if k in outline_idx and d != 'up' and
+                sum(idx.get((p[0] + a, p[1] + b)) in SKIN_IDX for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 2}
+        hp = {}
+        for (x, y), c in h.items():
+            X, Y = x + ox, y + oy
+            if 0 <= X < 16 and 0 <= Y < 32:
+                hp[(X, Y)] = c
+        for (X, Y), c in hp.items():
+            fp[X, Y] = c + (255,)
+        for (x, y), c in hskin.items():      # the face where the base has none left (under Rosa's visor)
+            X, Y = x + ox, y + oy
+            if 0 <= X < 16 and 0 <= Y < 32 and (X, Y) not in hp and fp[X, Y][3] == 0:
+                fp[X, Y] = c + (255,)
+        for p, c in eyes.items():
+            fp[p] = c
+        from collections import Counter
+        main = Counter(c for c in hp.values() if c not in priority) or Counter(hp.values())
+        dark = min((c for c, k in main.most_common(3)), key=sum) if main else (0, 0, 0)   # the hair's own shade
+        # short gaps under the hair, between it and the body (its uneven ends), are hair
+        for x in range(16):
+            for y in range(1, 31):
+                if fp[x, y][3] == 0 and any((x, y - k) in hp for k in (1, 2)) and any(
+                        fp[x, y + k][3] for k in (1, 2) if y + k < 32):
+                    fp[x, y] = dark + (255,); hp[(x, y)] = dark
+        # empty pixels the hair encloses (a hair tie's dark ring) take the hair's darkest colour; the hair is
+        # outlined in black only where it meets the outside
+        outside = set(); st = [(x, y) for x in range(16) for y in (0, 31)] + [(x, y) for y in range(32) for x in (0, 15)]
+        while st:
+            q = st.pop()
+            if q in outside or not (0 <= q[0] < 16 and 0 <= q[1] < 32) or fp[q][3]:
+                continue
+            outside.add(q); st += [(q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)]
+        ys = [Y for (X, Y) in hp]
+        for y in range(min(ys, default=0), max(ys, default=-1) + 1):
+            for x in range(16):
+                if fp[x, y][3] == 0 and (x, y) not in outside:
+                    fp[x, y] = dark + (255,)
+        for (X, Y) in list(hp):
+            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = (X + a, Y + b)
+                if q in outside and fp[q][3] == 0:
+                    fp[q] = (0, 0, 0, 255)
+        for _ in range(3):      # the old hair's outline left with nothing to outline
+            for y in range(32):
+                for x in range(16):
+                    if fp[x, y][:3] == (0, 0, 0) and fp[x, y][3] and not any(
+                            0 <= x + a < 16 and 0 <= y + b < 32 and fp[x + a, y + b][3] and fp[x + a, y + b][:3] != (0, 0, 0)
+                            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        fp[x, y] = (0, 0, 0, 0)
+        out.append(fr)
+    return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]
+
+
+def carve(grid, h, w, skin, mirror=False):
+    """Shrink pixel art by removing whole rows, then whole columns, each time the one most like its neighbour
+    (fewest pixels that differ): kept pixels stay exactly as drawn. The outer rows and columns (the outline)
+    never go; lines through the face's features (eyes, mouth: non-skin pixels beside skin) cost far more;
+    with mirror the columns go in pairs either side of the middle, keeping a front or back view even."""
+    g = [list(r) for r in grid]
+
+    def feats(lines):
+        out = []
+        for a in lines:
+            out.append(sum(1 for k, c in enumerate(a) if c is not None and c not in skin and
+                           any(0 <= k + e < len(a) and a[k + e] in skin for e in (-1, 1))))
+        return out
+
+    def cost(L, k):
+        a = L[k]
+        return min(sum(x != y for x, y in zip(a, L[k - 1])), sum(x != y for x, y in zip(a, L[k + 1]))) + 10 * F[k]
+    while len(g) > h:
+        F = feats(g)
+        k = min(range(1, len(g) - 1), key=lambda r: cost(g, r))
+        del g[k]
+    cols = [list(c) for c in zip(*g)]
+    while len(cols) > w:
+        F = feats(cols); n = len(cols)
+        if mirror and len(cols) - w >= 2:
+            k = min(range(1, n // 2), key=lambda c: cost(cols, c) + cost(cols, n - 1 - c))
+            del cols[n - 1 - k]; del cols[k]
+        else:
+            k = min(range(1, n - 1), key=lambda c: cost(cols, c))
+            del cols[k]
+    return [list(r) for r in zip(*cols)]
+
+
+def head_swap(base, colour, cells, src_rows, size, face_from, skin_src):
+    """The character's own head from their sheet (rows src_rows[d]), carved down to a Gen 3 head's size[d] =
+    (w, h), on the base's body in place of the base's head (top on its top; centred, or for the side view the
+    face lined up on the base face's front edge)."""
+    im, px, rgb, top = _frames(base)
+    heads = {}
+    for d, cell in cells.items():
+        cp = cell.load(); y0, y1 = src_rows[d]
+        xs = [x for y in range(y0, y1 + 1) for x in range(32) if cp[x, y][3]]
+        grid = [[cp[x, y][:3] if cp[x, y][3] else None for x in range(min(xs), max(xs) + 1)] for y in range(y0, y1 + 1)]
+        heads[d] = carve(grid, size[d][1], size[d][0], skin_src, mirror=d in ('down', 'up'))
+    out = []
+    for fi in range(9):
+        d = DIRS[fi]; t = top(fi)
+        g = heads[d]; h = len(g); w = len(g[0])
+        idx = {(x, y): '%x' % px[fi * 16 + x, y] for y in range(32) for x in range(16) if px[fi * 16 + x, y]}
+        last = t + h - 1
+        bface = [x for (x, y), k in idx.items() if k in SKIN_IDX and t + 6 <= y <= last]
+        if face_from[d] == 'left':
+            sk = [x for r in g for x, c in enumerate(r) if c in skin_src]
+            ox = (min(bface) - min(sk)) if bface and sk else 2
+        else:
+            ox = round(7.5 - (w - 1) / 2)
+        for q in [q for q in idx if q[1] <= last]:
+            del idx[q]
+        fr = Image.new('RGBA', (16, 32), (0, 0, 0, 0)); fp = fr.load()
+        for (x, y), k in idx.items():
+            fp[x, y] = (colour(d, x, y - (t - top(BASE[fi])), k) or rgb(int(k, 16))) + (255,)
+        for y, r in enumerate(g):
+            for x, c in enumerate(r):
+                if c is not None and 0 <= x + ox < 16:
+                    fp[x + ox, y + t] = c + (255,)
+        out.append(fr)
+    return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]
+
+
+def hair_cut(base, colour, cells, hair, tie, face_side, drop=0, size=None, bangs=(102, 102, 173), bangs_edge=(57, 65, 118)):
+    """The character's hair cut straight out of their own sprite, pixel for pixel at its own size (the hair
+    colours, the hair tie's in the head rows, and the black outline touching them), put on the base in place of
+    the base's hair. The base keeps its face (skin, eyes, mouth); any gap between that face and the hair's face
+    opening is filled with the base's skin. Placed with the hair's top drop rows above the base head's top and
+    its face opening over the base face (centred; for the side view on the face's front edge)."""
+    im, px, rgb, top = _frames(base)
+    cuts = {}
+    for d, cell in cells.items():
+        cp = cell.load()
+        isH = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and cp[x, y][3] and (
+            y <= 21 and (cp[x, y][:3] in hair or (cp[x, y][:3] in tie and y <= 14)))
+        cut = {(x, y): cp[x, y][:3] for y in range(32) for x in range(32) if isH(x, y)}
+        for y in range(32):
+            for x in range(32):
+                if cp[x, y][3] and cp[x, y][:3] == (0, 0, 0) and any(
+                        isH(x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    cut[(x, y)] = (0, 0, 0)
+        skin = [(x, y) for y in range(22) for x in range(32) if cp[x, y][3] and cp[x, y][:3] in SRC_SKIN]
+        if size:        # the cut-out shrunk to a Gen 3 head (size[d] = its width, height): nearest pixel, no mixing
+            xs = [x for x, y in cut]; ys = [y for x, y in cut]; x0, y0 = min(xs), min(ys)
+            W, H = max(xs) - x0 + 1, max(ys) - y0 + 1; w, h = size[d]
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lp = lay.load()
+            for (x, y), c in cut.items():
+                lp[x - x0, y - y0] = c + (255,)
+            for (x, y) in skin:
+                if 0 <= x - x0 < W and 0 <= y - y0 < H and not lp[x - x0, y - y0][3]:
+                    lp[x - x0, y - y0] = (1, 2, 3, 255)          # the face opening, to place the face by
+            lay = lay.resize((w, h), Image.NEAREST); lp = lay.load()
+            cut = {(x, y): lp[x, y][:3] for y in range(h) for x in range(w) if lp[x, y][3] and lp[x, y][:3] != (1, 2, 3)}
+            skin = [(x, y) for y in range(h) for x in range(w) if lp[x, y][3] and lp[x, y][:3] == (1, 2, 3)]
+            for (x, y), c in list(cut.items()):      # close the outline where the shrink dropped it
+                if c != (0, 0, 0):
+                    for a, b in ((1, 0), (-1, 0), (0, -1)):
+                        q = (x + a, y + b)
+                        if q not in cut and q not in skin:
+                            cut[q] = (0, 0, 0)
+        cuts[d] = (cut, skin)
+    out = []
+    for fi in range(9):
+        d = DIRS[fi]; t = top(fi)
+        cut, sskin = cuts[d]
+        idx = {(x, y): '%x' % px[fi * 16 + x, y] for y in range(32) for x in range(16) if px[fi * 16 + x, y]}
+        last = t + 12
+        face = {q: k for q, k in idx.items() if q[1] <= last and (k in SKIN_IDX or (k == 'f' and sum(
+            idx.get((q[0] + a, q[1] + b)) in SKIN_IDX for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 2))}
+        if d == 'up':
+            face = {}
+        for q in [q for q in idx if q[1] <= last]:
+            del idx[q]
+        ys = [y for (x, y) in cut]; oy = t - drop - min(ys)
+        fx = [x for (x, y) in face if idx.get((x, y)) is None and t + 7 <= y <= last]
+        if face_side[d] == 'mid' or not sskin:      # front and back: the hair centred on the head
+            xs = [x for (x, y) in cut]; ox = round(7.5 - (min(xs) + max(xs)) / 2)
+        elif face_side[d] == 'left':
+            ox = min(fx) - min(x for x, y in sskin)
+        else:
+            sx = [x for x, y in sskin]; ox = round((min(fx) + max(fx)) / 2 - (min(sx) + max(sx)) / 2)
+        rows = {}
+        for (x, y) in cut:
+            rows.setdefault(y + oy, []).append(x + ox)
+        face = {(x, y): k for (x, y), k in face.items()      # no face showing outside the hair's sides
+                if y not in rows or max(rows[y]) - min(rows[y]) < 6 or min(rows[y]) < x < max(rows[y])}
+        fr = Image.new('RGBA', (16, 32), (0, 0, 0, 0)); fp = fr.load()
+        for (x, y), k in idx.items():
+            fp[x, y] = (colour(d, x, y - (t - top(BASE[fi])), k) or rgb(int(k, 16))) + (255,)
+        for (x, y), k in face.items():
+            fp[x, y] = rgb(int(k, 16)) + (255,)
+        # the hair's face opening, where the base face doesn't reach: base skin
+        # (above the base face's own top that's forehead the base doesn't have: her bangs, in her mid hair colour)
+        ftop = min([y for (x, y) in face if 4 <= x <= 11] or [0])
+        # the bangs' lower edge follows her own hairline (where her sprite's forehead starts in each column),
+        # dipping at most a row so it stays clear of the eyes
+        otop = {}
+        for (x, y) in sskin:
+            otop[x] = min(otop.get(x, 99), y)
+        lo = min(otop.values() or [0])
+        dip = {x + ox: min(1, v - lo) for x, v in otop.items()} if face_side[d] == 'mid' else {}
+        for (x, y) in sskin:
+            X, Y = x + ox, y + oy
+            if 0 <= X < 16 and 0 <= Y < 32 and (fp[X, Y][3] == 0 or Y < ftop + dip.get(X, 0)) and Y <= last:
+                if Y < ftop + dip.get(X, 0):     # her strands carried down from the hair above, darker at the bangs' lower edge
+                    above = next((cut[(x, y - k)] for k in range(1, 8) if cut.get((x, y - k)) not in (None, (0, 0, 0))), bangs)
+                    fp[X, Y] = (bangs_edge if Y == ftop - 1 + dip.get(X, 0) else above) + (255,)
+                else:
+                    fp[X, Y] = rgb(1) + (255,)
+        for (x, y), c in cut.items():
+            X, Y = x + ox, y + oy
+            if 0 <= X < 16 and 0 <= Y < 32:      # her hair always over the base face; the face shows in its opening
+                fp[X, Y] = c + (255,)
+        hairc = set(cut.values()) - {(0, 0, 0)}
+        for (x, y) in [(x, y) for y in range(32) for x in range(16) if not fp[x, y][3]]:   # close her outline
+            if any(0 <= x + a < 16 and 0 <= y + b < 32 and fp[x + a, y + b][3] and fp[x + a, y + b][:3] in hairc
+                   for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                fp[x, y] = (0, 0, 0, 255)
+        ex = max([x for (x, y), k in face.items() if k == 'f'] or [-1])
+        for (x, y), k in face.items():           # the base's eyes stay in front of her hair, and in the side
+            if k == 'f' or (face_side[d] == 'left' and x <= ex + 1):   # view the whole face up to behind the eye
+                fp[x, y] = rgb(int(k, 16)) + (255,)
+        out.append(fr)
+    return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]
+
+def even_band(h, band):
+    """Carmine's headband, front and back: the shrunk band comes out ragged, so it is redrawn as the hair's top
+    two pixels in every column (light over shade), the same on both sides of the head's middle."""
+    light, shade = band
+    xs = sorted({x for (x, y) in h}); mid = (xs[0] + xs[-1]) / 2
+    out = {p: c for p, c in h.items() if c not in (light, shade) and c not in HEAD_ONLY}
+    for p, c in h.items():
+        if p not in out:
+            out[p] = MAIN_FOR_BAND
+    top = min(y for (x, y) in out)
+    cols = {}
+    for (x, y) in out:
+        cols.setdefault(x, []).append(y)
+    for x in list(cols):
+        mx = round(2 * mid - x)
+        ys = sorted(set(cols[x]) | set(cols.get(mx, [])))
+        for y in ys:
+            out[(x, y)] = out.get((x, y)) or out.get((mx, y)) or MAIN_FOR_BAND
+        for k, y in enumerate([y for y in ys[:2] if y <= top + 2]):   # over the top of the head only
+            out[(x, y)] = light if k == 0 else shade
+    return out
+
+
+SRC_SKIN = {(247, 207, 184), (215, 151, 112)}
+HEAD_ROWS = 17                # Carmine's headband yellow below this row of a cell is her belt (clothing)
+HEAD_ONLY = {(255, 228, 68), (199, 156, 28), (248, 232, 80)}
+MAIN_FOR_BAND = (53, 52, 68)
+SHOWN_AS = {(71, 23, 23): (159, 55, 47)}   # Carmine's red tips in shadow read brown at Gen 3 size
+CARMINE_SRC = {'down': 0, 'left': 1, 'up': 3}
+PERRIN_SRC = {'down': 0, 'left': 1, 'up': 2}
+CARMINE_HAIR_SRC = {(53, 52, 68), (81, 78, 106), (123, 117, 131), (255, 228, 68), (199, 156, 28), (248, 232, 80),
+                    (159, 55, 47), (71, 23, 23), (215, 87, 79)}
+CARMINE_PRIORITY = {(255, 228, 68), (199, 156, 28), (248, 232, 80)}   # the headband stays whole
+PERRIN_HAIR_SRC = {(102, 102, 173), (57, 65, 118), (120, 130, 192), (163, 195, 137), (105, 141, 145), (74, 106, 99)}
+PERRIN_PRIORITY = {(163, 195, 137), (105, 141, 145)}
+HEAD_SCALE = 11 / 16          # a Gen 3 head's rows / these Gen IV heads' rows
+
+
+def carmine():
+    cells = {d: _src_cell('carmine_perrin_overworld.png', 0, r) for d, r in CARMINE_SRC.items()}
+    return hair_transplant('hex_maniac', carmine_colour, cells, CARMINE_HAIR_SRC, CARMINE_PRIORITY, HEAD_SCALE,
+                           set('dc'), set('f'), {'down': 24, 'up': 23, 'left': 24},
+                           band=((255, 228, 68), (199, 156, 28)))
+
+
+def perrin():
+    cells = {d: _src_cell('carmine_perrin_overworld.png', 128, r) for d, r in PERRIN_SRC.items()}
+    return hair_cut('cooltrainer_f', perrin_body_colour, cells, PERRIN_HAIR_SRC, PERRIN_TIE,
+                    {'down': 'mid', 'up': 'mid', 'left': 'left'},
+                    size={'down': (12, 12), 'up': (12, 12), 'left': (14, 12)})   # even widths: centred on the Gen 3 head's x 2-13
+
+
+PERRIN_TIE = {(128, 124, 141), (60, 60, 78), (94, 94, 101)}   # her hair tie (grey), in the head rows only
+
+
+# Perrin's body on Cooltrainer F's (a full face, a short top, bare legs): the orange top (b, its trim c, its
+# dark a) her dark crop top, the shorts (a) and legs (3, 4) her light jeans, the shoes (c) white
+def perrin_body_colour(d, x, y, k):
+    if y >= 24 and k == 'b':
+        return (60, 60, 78)
+    if 24 <= y <= 27 and k in 'ca':
+        return {'c': (40, 40, 52), 'a': (94, 94, 101)}[k]
+    if y >= 27 and k in 'a34':
+        return {'a': (190, 210, 232), '3': (131, 150, 183), '4': (105, 120, 160)}[k]
+    if y >= 28 and k == 'c':
+        return (231, 231, 247)
+    return None
+
+
+
+
+CHARACTERS = {'carmine': carmine, 'perrin': perrin}
+
+
+def save(name, frames):
+    cols, to = pg._fifteen(frames)
+    pal = [pg.OW_BG] + cols + [(0, 0, 0)] * (15 - len(cols))
+    sheet = Image.new('P', (16 * len(frames), 32), 0)
+    sheet.putpalette([v for c in pal for v in c])
+    sp = sheet.load()
+    for i, fr in enumerate(frames):
+        fp = fr.load()
+        for y in range(32):
+            for x in range(16):
+                if fp[x, y][3] >= 128:
+                    sp[i * 16 + x, y] = 1 + cols.index(to[fp[x, y][:3]])
+    os.makedirs(os.path.join(ROOT, OW_DIR), exist_ok=True)
+    sheet.save(os.path.join(ROOT, OW_DIR, name + '.png'))
+    with open(os.path.join(ROOT, pg.OW_PAL_DIR, 'pw_side_%s.pal' % name), 'w', newline='\r\n') as fh:
+        fh.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
+
+
+OW_PAL_TAG = 0x1FDF          # after the Paldean League's
+
+
+def register():
+    import kalos_trainers as kt
+    kt.TAG = 'generated by tools/pokemon_world/side_story_gfx.py'
+    put, camel = kt.put_block, kt.camel
+    M = 'PW_SIDE_GFX'; L = 'PW_PALDEA_LEAGUE_GFX'; P = pg.OW_PAL_DIR
+    names = list(CHARACTERS)
+    put('include/constants/event_objects.h', ''.join(f'    OBJ_EVENT_GFX_PW_SIDE_{n.upper()},\n' for n in names),
+        f'// END {L} GFX_IDS\n', M + ' GFX_IDS')
+    put('include/constants/event_objects.h',
+        ''.join(f'#define OBJ_EVENT_PAL_TAG_PW_SIDE_{n.upper():<12} 0x{OW_PAL_TAG + i:04X}\n' for i, n in enumerate(names)),
+        f'// END {L} PAL_TAGS\n', M + ' PAL_TAGS')
+    put('src/data/object_events/object_event_graphics.h',
+        ''.join(f'const u32 gObjectEventPic_PwSide{camel(n)}[] = INCGFX_U32("{OW_DIR}{n}.png", ".4bpp", '
+                f'"-mwidth 2 -mheight 4");\n'
+                f'const u16 gObjectEventPal_PwSide{camel(n)}[] = INCGFX_U16("{P}pw_side_{n}.pal", ".gbapal");\n'
+                for n in names),
+        f'// END {L}\n', M)
+    put('src/data/object_events/object_event_pic_tables.h',
+        ''.join(f'static const struct SpriteFrameImage sPicTable_PwSide{camel(n)}[] = {{\n'
+                + ''.join(f'    overworld_frame(gObjectEventPic_PwSide{camel(n)}, 2, 4, {k}),\n' for k in range(12))
+                + '};\n\n' for n in names),
+        f'// END {L}\n', M)
+    put('src/data/object_events/object_event_graphics_info.h',
+        ''.join(f'const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSide{camel(n)} = {{\n'
+                f'    .tileTag = TAG_NONE,\n    .paletteTag = OBJ_EVENT_PAL_TAG_PW_SIDE_{n.upper()},\n'
+                f'    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,\n    .size = 256,\n    .width = 16,\n'
+                f'    .height = 32,\n    .paletteSlot = PALSLOT_NPC_SPECIAL,\n    .shadowSize = SHADOW_SIZE_M,\n'
+                f'    .inanimate = FALSE,\n    .compressed = FALSE,\n    .tracks = TRACKS_FOOT,\n'
+                f'    .oam = &gObjectEventBaseOam_16x32,\n    .subspriteTables = sOamTables_16x32,\n'
+                f'    .anims = sAnimTable_PwPaldeaFacingEast,\n    .images = sPicTable_PwSide{camel(n)},\n}};\n\n'
+                for n in names),
+        f'// END {L}\n', M)
+    put('src/data/object_events/object_event_graphics_info_pointers.h',
+        ''.join(f'extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSide{camel(n)};\n' for n in names),
+        f'// END {L} EXTERNS\n', M + ' EXTERNS')
+    put('src/data/object_events/object_event_graphics_info_pointers.h',
+        ''.join(f'    [OBJ_EVENT_GFX_PW_SIDE_{n.upper()}] = &gObjectEventGraphicsInfo_PwSide{camel(n)},\n' for n in names),
+        f'// END {L} POINTERS\n', M + ' POINTERS')
+    put('src/event_object_movement.c',
+        ''.join(f'    {{gObjectEventPal_PwSide{camel(n)}, OBJ_EVENT_PAL_TAG_PW_SIDE_{n.upper()}}},\n' for n in names),
+        f'// END {L}\n', M)
+
+
+if __name__ == '__main__':
+    if '--preview' in sys.argv:
+        d = sys.argv[sys.argv.index('--preview') + 1]
+        for n, make in CHARACTERS.items():
+            fr = make()
+            cv = Image.new('RGBA', (16 * 12 * 6, 32 * 6), pg.OW_BG + (255,))
+            for i, f in enumerate(fr):
+                cv.alpha_composite(f.resize((96, 192), Image.NEAREST), (i * 96, 0))
+            cv.convert('RGB').save(os.path.join(d, 'side_%s.png' % n))
+    else:
+        for n, make in CHARACTERS.items():
+            save(n, make())
+        register()

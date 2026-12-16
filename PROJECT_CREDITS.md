@@ -129,6 +129,15 @@ Sprites in `graphics/trainers/front_pics/pw_paldea_*.png` and `graphics/object_e
 - Hassel's overworld: built on Steven's Gen 3 overworld (Game Freak), recoloured in Hassel's colours, with his
   ponytail and hair redrawn at Gen 3 size from his Gen V style sprite.
 
+### Kitakami side story: Carmine and Perrin
+Overworlds in `graphics/object_events/pics/people/pw_side/`, made by `tools/pokemon_world/side_story_gfx.py` from a
+Gen IV-style overworld sheet given by the owner (`graphics/side_story_wip/source/carmine_perrin_overworld.png`;
+artist not marked):
+- Carmine: her hair and headband from that sheet, shrunk to a Gen 3 head, on the Hex Maniac's Gen 3 overworld
+  (Game Freak), recoloured in her jacket and jeans.
+- Perrin: her hair cut from that sheet and shrunk (nearest pixel) to a Gen 3 head, on Cooltrainer F's Gen 3
+  overworld (Game Freak), recoloured in her crop top and jeans.
+
 ### Later-generation ribbons, marks and badges (for later use)
 `graphics/modern/`: the Gen VI-IX ribbon icons, the Gen VIII-IX marks and the Kalos, Galar and Paldea badges
 (Game Freak / Nintendo / The Pokémon Company), as collected by **Bulbapedia** (archives.bulbagarden.net). Mostly
