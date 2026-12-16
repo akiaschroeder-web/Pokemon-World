@@ -11,10 +11,10 @@ Placeholders: {PLAYER}; {RIVAL} (Blue's name); {HOME} (the region the player is 
 """
 import os, re, sys
 
-from . import kanto, johto, hoenn, sinnoh
+from . import kanto, johto, hoenn, sinnoh, unova
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-PARTS = [kanto, johto, hoenn, sinnoh]
+PARTS = [kanto, johto, hoenn, sinnoh, unova]
 OUT = "data/scripts/pw_shadow_text.inc"
 BOX_WIDTH = 204          # pixels in the standard message box
 PLACEHOLDER = {"{PLAYER}": ("{PLAYER}", 7 * 6), "{RIVAL}": ("{RIVAL}", 7 * 6), "{HOME}": ("{STR_VAR_1}", 40),
