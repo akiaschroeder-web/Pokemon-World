@@ -27,7 +27,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SaffronCity_SilphCo_Hns_EventScript_Officer",
-      "flag": "0"
+      "flag": "FLAG_STORY_VIS_SILPH_GUARD"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_STEVEN",
@@ -54,6 +54,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SaffronCity_SilphCo_Hns_EventScript_Receptionist",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_SILPH_OFFICER",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 21,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Silph_EventScript_OfficerAside",
+      "flag": "FLAG_STORY_VIS_SILPH_GUARD_ASIDE"
     }
   ],
   "warp_events": [
@@ -63,6 +77,13 @@
       "elevation": 0,
       "dest_map": "MAP_SAFFRON_CITY_HNS",
       "dest_warp_id": "11"
+    },
+    {
+      "x": 22,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SILPH_CO_ELEVATOR_HNS",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

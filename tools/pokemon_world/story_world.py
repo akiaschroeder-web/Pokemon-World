@@ -594,6 +594,14 @@ WRAPS[('Unova_NuvemaTown_JunipersLab', 0)] = ('PW_KeyItems_EventScript_ProfJunip
 WRAPS[('Route2_1_Swsh', 0)] = ('PW_KeyItems_EventScript_ProfMagnolia', 'Swsh_EventScript_8B17291')
 WRAPS[('Wedgehurst_5_Swsh', 3)] = ('PW_KeyItems_EventScript_ProfSonia', 'Swsh_EventScript_88F5A34')
 WRAPS[('Unova2_NuvemaTown_Z396', 1)] = ('PW_KeyItems_EventScript_ProfJuniperB2', 'Unova2_NuvemaTown_Z396_EventScript_Npc1')
+# The Strange Ball's blueprint (pw_balls.inc): an item ball in the Ruins of Alph; Silph Co.'s president takes it
+PEOPLE.setdefault('RuinsOfAlph_B1F_Hns', []).append(('BALL_BLUEPRINT', 'OBJ_EVENT_GFX_ITEM_BALL', 26, 29,
+    'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Balls_EventScript_Blueprint', 'FLAG_PW_STRANGE_BLUEPRINT'))
+WRAPS[('SilphCo_11F_Frlg', 0)] = ('PW_Balls_EventScript_SilphPresident', 'SilphCo_11F_EventScript_President')
+# Later Kanto's Silph Co. (silph_world.py): the lobby officer leaves the stairs for the elevator after the Radio Tower
+FLAGS[('SaffronCity_SilphCo_Hns', 0)] = ('0', 'FLAG_STORY_VIS_SILPH_GUARD')
+PEOPLE.setdefault('SaffronCity_SilphCo_Hns', []).append(('SILPH_OFFICER', 'OBJ_EVENT_GFX_POLICEMAN', 21, 4,
+    'MOVEMENT_TYPE_FACE_DOWN', 'PW_Silph_EventScript_OfficerAside', 'FLAG_STORY_VIS_SILPH_GUARD_ASIDE'))
 # Johto's Rock Climb: the Safari Zone Gate's worker gives it (pw_tm_shop.inc)
 WRAPS[('SafariZoneGate_Hns', 6)] = ('PW_TmShop_EventScript_SafariRockClimb', 'SafariZoneGate_Hns_EventScript_WorkerM')
 

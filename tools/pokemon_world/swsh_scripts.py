@@ -293,6 +293,8 @@ class Decompiler:
             v = r.u16(i); i += 2
             if v == 0:
                 break
+            if self.imp.item(v) == 'ITEM_NONE':   # a SwSh item we lack: it'd end the list there
+                continue
             lines.append(f"\t.2byte {self.imp.item(v)}")
         lines.append("\tpokemartlistend")
         return lines, i

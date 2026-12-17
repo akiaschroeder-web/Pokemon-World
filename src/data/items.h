@@ -39,7 +39,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_STRANGE_BALL] =
     {
         .name = ITEM_NAME("Strange Ball"),
-        .price = 0,
+        .price = 200, // Pokémon World: Silph Co. makes them (src/pw_balls.c); a Poké Ball's catch rate
         .description = COMPOUND_STRING(
             "A Ball that has\n"
             "traveled across\n"
@@ -283,7 +283,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_LEVEL_BALL] =
     {
         .name = ITEM_NAME("Level Ball"),
-        .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on lower-\n"
@@ -299,7 +299,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_LURE_BALL] =
     {
         .name = ITEM_NAME("Lure Ball"),
-        .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on Pokémon\n"
@@ -315,7 +315,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_MOON_BALL] =
     {
         .name = ITEM_NAME("Moon Ball"),
-        .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on Moon\n"
@@ -331,7 +331,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_FRIEND_BALL] =
     {
         .name = ITEM_NAME("Friend Ball"),
-        .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A Ball that makes\n"
             "caught Pokémon\n"
@@ -347,7 +347,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_LOVE_BALL] =
     {
         .name = ITEM_NAME("Love Ball"),
-        .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on the\n"
@@ -363,7 +363,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_FAST_BALL] =
     {
         .name = ITEM_NAME("Fast Ball"),
-        .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on fast\n"
@@ -379,7 +379,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_HEAVY_BALL] =
     {
         .name = ITEM_NAME("Heavy Ball"),
-        .price = (I_PRICE >= GEN_7) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on very\n"
@@ -395,7 +395,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_DREAM_BALL] =
     {
         .name = ITEM_NAME("Dream Ball"),
-        .price = 0,
+        .price = 1000, // Pokémon World: sold by Two Island and Galar; 0 sold it free
         .description = COMPOUND_STRING(
         #if B_DREAM_BALL_MODIFIER >= GEN_8
             "A Ball that works\n"
@@ -433,7 +433,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_SPORT_BALL] =
     {
         .name = ITEM_NAME("Sport Ball"),
-        .price = (I_PRICE <= GEN_3 || I_PRICE >= GEN_9) ? 0 : 300,
+        .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
             "A special Ball that\n"
             "is used in the Bug-\n"
@@ -464,7 +464,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_BEAST_BALL] =
     {
         .name = ITEM_NAME("Beast Ball"),
-        .price = 0,
+        .price = 1000, // Pokémon World: sold by Two Island and Crown Tundra; 0 sold it free
         .description = COMPOUND_STRING(
             "A special Poké Ball\n"
             "designed to catch\n"
@@ -480,7 +480,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_CHERISH_BALL] =
     {
         .name = ITEM_NAME("Cherish Ball"),
-        .price = 0,
+        .price = 1000, // Pokémon World: sold by Two Island; an Ultra Ball's catch rate here
         .description = COMPOUND_STRING(
             "A rare Ball crafted\n"
             "to commemorate a\n"
@@ -8775,6 +8775,23 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_GlamorCase,
         .iconPic = gItemIcon_PropCase_Bw,
         .iconPalette = gItemIconPalette_PropCase_Bw,
+    },
+
+    [ITEM_STRANGE_BALL_BLUEPRINT] =    // Pokémon World (data/scripts/pw_balls.inc; its icon: the Old Sea Map's)
+    {
+        .name = ITEM_NAME("Ball Blueprint"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "An ancient plan for\n"
+            "a strange Poké Ball,\n"
+            "from the Ruins of Alph."),
+        .pocket = POCKET_KEY_ITEMS,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_OldSeaMap,
+        .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
     [ITEM_VIOLET_BOOK] =    // Pokémon World: the Paldea story (its icon: the Old Sea Map's, for now)

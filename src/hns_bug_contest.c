@@ -8,6 +8,7 @@
 //   overworld.c             CB2_HnsBugContestWhiteOut
 // Heart & Soul clears/sets its nuzlocke "adventure started" flag here; that's left out.
 #include "global.h"
+#include "pw_balls.h"
 #include "battle.h"
 #include "bug_contest_hns.h"
 #include "event_data.h"
@@ -113,7 +114,9 @@ void Hns_JudgeBugContestMon(void)
 
     switch (gSpecialVar_Result)
     {
-    case 1:  VarSet(VAR_0x8005, sFirstPlaceRewards[Random() % ARRAY_COUNT(sFirstPlaceRewards)]); break;
+    case 1:  VarSet(VAR_0x8005, sFirstPlaceRewards[Random() % ARRAY_COUNT(sFirstPlaceRewards)]);
+             PW_BugContestWon();   // Pokémon World: 5 Sport Balls at the gate (src/pw_balls.c)
+             break;
     case 2:  VarSet(VAR_0x8005, sSecondPlaceRewards[Random() % ARRAY_COUNT(sSecondPlaceRewards)]); break;
     default: VarSet(VAR_0x8005, sThirdPlaceRewards[Random() % ARRAY_COUNT(sThirdPlaceRewards)]); break;
     }

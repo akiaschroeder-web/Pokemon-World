@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_data.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
@@ -352,6 +353,9 @@ static const u8 sText_Var1BP[] = _("{STR_VAR_1} BP");
 static const u8 sText_Var1AndYouWantedVar2BP[] = _("{STR_VAR_1}? And you wanted {STR_VAR_2}?\nThat will be {STR_VAR_3} BP.");
 static const u8 sText_YouWantedVar1ThatllBeVar2BP[] = _("You wanted {STR_VAR_1}?\nThat'll be {STR_VAR_2} BP. Will that be okay?");
 static const u8 sText_YouDontHaveBP[] = _("You don't have enough BP.{PAUSE_UNTIL_PRESS}");
+// Pokémon World: the Cherish Ball bonus (50 Poké Balls bought at once)
+static const u8 sText_ThrowInCherish[] = _("Such a big order! I'll throw in\n{STR_VAR_2} Cherish Ball(s), too.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ThrowInPremierAndCherish[] = _("I'll throw in {STR_VAR_1} Premier Ball(s)\nand {STR_VAR_2} Cherish Ball(s), too.{PAUSE_UNTIL_PRESS}");
 
 static u32 BuyMenuPrice(u32 itemId)
 {
@@ -1276,6 +1280,21 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
 
         PlaySE(SE_SELECT);
         AddBagItem(ITEM_PREMIER_BALL, premierBallsToAdd);
+        // Pokémon World: and a Cherish Ball for each 50 Poké Balls of any kind bought at once (not with BP)
+        if (sMartInfo.prices == NULL && GetItemPocket(tItemId) == POCKET_POKE_BALLS && tItemCount >= 50)
+        {
+            u16 cherish = tItemCount / 50;
+            if (GetFreeSpaceForItemInBag(ITEM_CHERISH_BALL) < cherish)
+                cherish = GetFreeSpaceForItemInBag(ITEM_CHERISH_BALL);
+            if (cherish > 0)
+            {
+                AddBagItem(ITEM_CHERISH_BALL, cherish);
+                ConvertIntToDecimalStringN(gStringVar1, premierBallsToAdd, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
+                ConvertIntToDecimalStringN(gStringVar2, cherish, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
+                BuyMenuDisplayMessage(taskId, premierBallsToAdd > 0 ? sText_ThrowInPremierAndCherish : sText_ThrowInCherish, BuyMenuReturnToItemList);
+                return;
+            }
+        }
         if (premierBallsToAdd > 0)
         {
             ConvertIntToDecimalStringN(gStringVar1, premierBallsToAdd, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
@@ -1407,29 +1426,39 @@ void CreatePricedMartBuyMenu(const u16 *itemsForSale, const u16 *prices, bool32 
     sMartInfo.bp = bp;
 }
 
-// Pokémon World: every Poké Mart (a list with Poké Balls and Potions) also sells the Poké Toy
+// Pokémon World: every Poké Mart (a list with Poké Balls and Potions) also sells the Poké Toy; and every shop
+// with Poké Balls, the Strange Ball once Silph Co. makes them (src/pw_balls.c)
 static EWRAM_DATA u16 sPwMartItems[96] = {0};
 static const u16 *PW_MartWithPokeToy(const u16 *items)
 {
     u32 n = 0;
-    bool32 ball = FALSE, potion = FALSE;
+    bool32 ball = FALSE, potion = FALSE, toy = FALSE, strange = FALSE;
 
     if (items == NULL)
         return items;
     for (n = 0; items[n] != ITEM_NONE; n++)
     {
-        if (items[n] == ITEM_POKE_TOY || n >= ARRAY_COUNT(sPwMartItems) - 2)
+        if (n >= ARRAY_COUNT(sPwMartItems) - 3)
             return items;
+        if (items[n] == ITEM_POKE_TOY)
+            toy = TRUE;
+        if (items[n] == ITEM_STRANGE_BALL)
+            strange = TRUE;
         if (items[n] == ITEM_POKE_BALL)
             ball = TRUE;
         if (items[n] == ITEM_POTION)
             potion = TRUE;
     }
-    if (!ball || !potion)
+    toy = (ball && potion && !toy);
+    strange = (ball && !strange && FlagGet(FLAG_PW_STRANGE_BALLS_MADE));
+    if (!toy && !strange)
         return items;
     memcpy(sPwMartItems, items, n * sizeof(u16));
-    sPwMartItems[n] = ITEM_POKE_TOY;
-    sPwMartItems[n + 1] = ITEM_NONE;
+    if (strange)
+        sPwMartItems[n++] = ITEM_STRANGE_BALL;
+    if (toy)
+        sPwMartItems[n++] = ITEM_POKE_TOY;
+    sPwMartItems[n] = ITEM_NONE;
     return sPwMartItems;
 }
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_balls.h"
 #include "battle.h"
 #include "event_data.h"
 #include "field_player_avatar.h"
@@ -69,6 +70,7 @@ void EnterSafariMode(void)
 void ExitSafariMode(void)
 {
     TryPutSafariFanClubOnAir(sSafariZoneCaughtMons, sSafariZonePkblkUses);
+    PW_SafariZoneDone(sSafariZoneCaughtMons);   // Pokémon World: the gate clerk's Safari Balls (src/pw_balls.c)
     ResetSafariZoneFlag();
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 0;

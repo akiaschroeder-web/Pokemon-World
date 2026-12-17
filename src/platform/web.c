@@ -1133,6 +1133,15 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugScript(int unused)
 }
 
 // The harness: the player's Pokémon wins a contest of a category (0 Cool .. 4 Tough): the Contest Hall's
+// The Safari Zone's and Bug-Catching Contest's ball gifts (src/pw_balls.c), owed without playing them
+#include "pw_extra_save.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugBallRewards(int safari, int sport)
+{
+    gPwExtraSave.safariReward = safari;
+    gPwExtraSave.sportReward = sport;
+    printf("[balls] owed safari %d sport %d\n", safari, sport);
+}
+
 // Glamor Case prize runs (data/scripts/pw_glamor.inc), without playing the contest
 #include "contest.h"
 #include "constants/contest.h"

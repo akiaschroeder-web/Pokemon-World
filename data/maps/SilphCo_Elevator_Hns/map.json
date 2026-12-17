@@ -1,0 +1,39 @@
+{
+  "id": "MAP_SILPH_CO_ELEVATOR_HNS",
+  "name": "SilphCo_Elevator_Hns",
+  "layout": "LAYOUT_SILPH_CO_ELEVATOR",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_SAFFRON_CITY",
+  "music": "MUS_HG_GOLDENROD",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "coord_events": [],
+  "allow_escaping": false,
+  "floor_number": 0,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "WARP_ID_DYNAMIC"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 2,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PW_Silph_EventScript_Elevator"
+    }
+  ]
+}

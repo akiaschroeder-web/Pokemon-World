@@ -12,6 +12,7 @@
 #include "pokemon.h"
 #include "pokemon_world.h"
 #include "pw_story.h"
+#include "pw_balls.h"
 #include "string_util.h"
 #include "wild_encounter.h"
 #include "script_pokemon_util.h"
@@ -513,6 +514,9 @@ const u8 *PW_StoryFrameScript(void)
     const u8 *hisui = PW_HisuiFrameScript(map);
     if (hisui != NULL)
         return hisui;
+    hisui = PW_BallsFrameScript(map);   // the Safari Zone's and Bug-Catching Contest's balls (src/pw_balls.c)
+    if (hisui != NULL)
+        return hisui;
     if (group < 128 || group > 133)
         return NULL;
     if (VarGet(VAR_PW_PALDEA_LEAGUE) == 0 && FlagGet(FLAG_PW_PALDEA_DONE) && FlagGet(FLAG_PW_UNOVA2_CLEAR)
@@ -716,6 +720,11 @@ bool8 PW_StoryVisFlag(u16 id)
 {
     switch (id)
     {
+    // later Kanto's Silph Co.: the officer leaves the stairs once Team Rocket's out of the Radio Tower
+    case FLAG_STORY_VIS_SILPH_GUARD:
+        return FlagGet(FLAG_HIDE_GOLDENROD_ROCKETS);
+    case FLAG_STORY_VIS_SILPH_GUARD_ASIDE:
+        return !FlagGet(FLAG_HIDE_GOLDENROD_ROCKETS);
     // Ogerpon (side story 5)
     case FLAG_STORY_VIS_OGERPON_DOOR:       // at the Burned Tower once the player's Johto's Champion
         return !(FlagGet(FLAG_HNS_IS_CHAMPION) && VarGet(VAR_PW_OGERPON) == 0);

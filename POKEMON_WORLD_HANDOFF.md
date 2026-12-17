@@ -627,6 +627,23 @@ doc "Shadow Pokémon Story — Kanto Script". Built so far:
   "World Travel all open on/off"). The story's flags go there.
 - Art: `tools/pokemon_world/world_travel_art.py` (drawn in code) -> graphics/world_travel/.
 
+## Poké Balls and Silph Co. in the later Kanto (Dec 17, 2026)
+- **Ball prices** (`src/data/items.h`): the Apricorn balls and the Sport Ball cost ₽300, Dream/Beast/Cherish ₽1000, Strange ₽200. Before this they were ₽0, so shops gave them away for free (Galar's Wild Area shop included).
+- **Two Island ball merchant** (`src/pw_alola.c`): sells every ball except the Master, Safari and Park Balls, plus the Strange Ball once it's made.
+- **Safari gift** (`src/pw_balls.c`, `data/scripts/pw_balls.inc`): after a Safari Zone visit (Kanto, Johto, Hoenn's Route 121, Sinnoh's Great Marsh), the gate clerk gives 2 Safari Balls per catch, up to 30 (`PW_SafariZoneDone`; saved in `pw_extra_save.h` `safariReward`).
+- **Sport Balls**: winning the Bug-Catching Contest gives 5 Sport Balls at the National Park gate (`PW_BugContestWon`, `sportReward`).
+- **Strange Ball**: the Ball Blueprint (`ITEM_STRANGE_BALL_BLUEPRINT`) is an item ball in Ruins of Alph B1F (26,29; `FLAG_PW_STRANGE_BLUEPRINT`). Giving it to Silph's President sets `FLAG_PW_STRANGE_BALLS_MADE`. This works with FireRed's President (a wrap on `SilphCo_11F_Frlg`, after the Master Ball and Shadow mission K8) or Heart & Soul's. From then on, every mart that sells Poké Balls also sells Strange Balls (`PW_MartWithPokeToy` in `src/shop.c`).
+- **Cherish Ball bonus** (`src/shop.c`): buying 50 or more balls at once in a normal shop gives 1 Cherish Ball per 50, alongside the Premier Ball.
+- **Catch rates** (`ComputeBallData`): the Cherish Ball catches like an Ultra Ball (2x). The Origin Ball is 5x on legendaries and Mythicals, 1x otherwise; it still uses the Safari Ball's sprite. Where the Origin Ball and the Park Ball go is the user's call.
+- **Silph Co. in the later Kanto** (`tools/pokemon_world/silph_world.py`; run it after `import_hns.py`):
+  - Heart & Soul's lobby officer blocks the stairs until Archer is beaten in the Radio Tower (`FLAG_HIDE_GOLDENROD_ROCKETS`). After that he moves beside the elevator (`FLAG_STORY_VIS_SILPH_GUARD(_ASIDE)`) and still has the Up-Grade.
+  - The lobby's elevator door (metatile 0x2E2) is a working door again. Heart & Soul layouts split their metatiles FireRed's way (640 primary), so its attributes are entry 0x62 of `silph_co_hns`.
+  - The new elevator `SilphCo_Elevator_Hns` goes to 1F and 11F (`data/scripts/pw_silph.inc`). `SilphCo_11F_Hns` is FireRed's 11F with the stairs and the warp panel removed, and has a President and a secretary.
+  - The freed lobby stairs still lead nowhere (they have no warp).
+- **Galar shops**: `swsh_scripts.py` leaves out items mapped to `ITEM_NONE`. Before this, those ended the Crown Tundra lists early, before the Protector and the items after it.
+- Test helper: `Web_DebugBallRewards(safari, sport)`.
+- **Still unobtainable** (Dec 17 scan): the 7 Apricorns, Galarica Twig, the Rich/Surprise/Boost/Amaze Mulches, EXP. Candies, Super/Max Lure, Strange Souvenir, TM51/58/67/78/82/83, HM09, Galar's TM118–128, the SV held items (Ability Shield, Clear Amulet, Punching Glove, Covert Cloak, Loaded Dice, Mirror Herb), the SV/SwSh evolution items (Auspicious/Malicious Armor, Gimmighoul Coin, Black Augurite, Linking Cord, Peat Block, Syrupy Apple, Metal Alloy), Bamboo Shoots, the Mochi, and the Hisui items (Jubilife Muffin, Remedies, Aux items, Choice Dumpling, Swap Snack, Twice-Spiced Radish, Pokéshi Doll). Booster Energy and Leader's Crest come only as wild held items.
+
 ## Known gaps / not yet played (Johto stages 1–7)
 - ~~Wild battles turning into doubles~~ (fixed): a web-only compiler problem. Expansion's `if_comptime` (`include/metaprogram.h`) relies on a GCC trick that clang (Emscripten) folds the other way, so in the browser every `RandomPercentage()` was a coin flip (the 0% double-battle chance gave doubles half the time; battle effect chances too). It now has a clang version. The GBA build (GCC) was never affected.
 - ~~The GS Ball can't be thrown~~ (fixed): it's a Poké Ball again, as in Heart & Soul (`BALL_GS`, a sure catch, Heart & Soul's ball sprite), in the Poké Balls pocket and still Kurt's Celebi item (can't be sold or tossed). A follower caught in it comes out of an ordinary Poké Ball (no overworld GS Ball sprite).

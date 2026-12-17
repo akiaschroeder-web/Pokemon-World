@@ -7891,6 +7891,15 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     ball->flatBonus = 0;
     ball->guaranteedCapture = FALSE;
 
+    // Pokémon World: the Origin Ball (a Safari Ball's sprite) is 5x on Legendary and Mythical Pokémon
+    if (gLastUsedItem == ITEM_ORIGIN_BALL)
+    {
+        if (gSpeciesInfo[battleMon->species].isRestrictedLegendary || gSpeciesInfo[battleMon->species].isSubLegendary
+         || gSpeciesInfo[battleMon->species].isMythical)
+            ball->multiplier = 500;
+        return;
+    }
+
     if (gSpeciesInfo[battleMon->species].isUltraBeast && ballId != BALL_MASTER)
     {
         if (ballId == BALL_BEAST)
@@ -7909,6 +7918,7 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         ball->multiplier = 150;
         break;
     case BALL_ULTRA:
+    case BALL_CHERISH: // Pokémon World: an Ultra Ball's catch rate
         ball->multiplier = 200;
         break;
     case BALL_MASTER:

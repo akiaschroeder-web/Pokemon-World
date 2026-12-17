@@ -714,9 +714,10 @@ u16 PW_AlolaSendPartyMonToPC(void)
 
 // ---------------------------------------------------------------------------------------------
 // Two Island's ball merchant (data/maps/TwoIsland_Frlg/scripts.inc): every kind of Poké Ball the player has had
-// (gPwExtraSave.ballsSeen, kept by AddBagItem, or in the bag now), but the Master Ball. special + waitstate.
+// (gPwExtraSave.ballsSeen, kept by AddBagItem, or in the bag now), but the Master, Safari and Park Balls; and the
+// Strange Ball once Silph Co. makes them. special + waitstate.
 #include "shop.h"
-static EWRAM_DATA u16 sBallMerchantItems[ITEM_CHERISH_BALL + 2] = {0};
+static EWRAM_DATA u16 sBallMerchantItems[ITEM_CHERISH_BALL + 3] = {0};
 void PW_BallMerchantShop(void)
 {
     u32 n = 0;
@@ -724,11 +725,13 @@ void PW_BallMerchantShop(void)
 
     for (ball = ITEM_POKE_BALL; ball <= ITEM_CHERISH_BALL; ball++)
     {
-        if (ball == ITEM_MASTER_BALL)
+        if (ball == ITEM_MASTER_BALL || ball == ITEM_SAFARI_BALL || ball == ITEM_PARK_BALL)
             continue;
         if ((gPwExtraSave.ballsSeen[ball / 8] & (1 << (ball % 8))) || CheckBagHasItem(ball, 1) || ball == ITEM_POKE_BALL)
             sBallMerchantItems[n++] = ball;
     }
+    if (FlagGet(FLAG_PW_STRANGE_BALLS_MADE))   // Silph Co.'s (src/pw_balls.c)
+        sBallMerchantItems[n++] = ITEM_STRANGE_BALL;
     sBallMerchantItems[n] = ITEM_NONE;
     CreatePokemartMenu(sBallMerchantItems);
 }

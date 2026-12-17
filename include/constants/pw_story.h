@@ -120,6 +120,8 @@
 #define FLAG_STORY_VIS_TERAPAGOS_THEATER (FLAG_STORY_VIS_START + 0x3C) // Kieran's daily rematch in the theater
 #define FLAG_STORY_VIS_SIDE_STATIC_START (FLAG_STORY_VIS_START + 0x3D) // + 0-7: the side statics (FLAG_PW_SIDE_STATIC_START order)
 #define FLAG_STORY_VIS_SPROUT_BLOCKER   (FLAG_STORY_VIS_START + 0x45)  // + 0-3: Pecharunt's possessed in Sprout Tower, until beaten
+#define FLAG_STORY_VIS_SILPH_GUARD      (FLAG_STORY_VIS_START + 0x49)  // later Kanto's Silph Co. lobby: the officer on the stairs
+#define FLAG_STORY_VIS_SILPH_GUARD_ASIDE (FLAG_STORY_VIS_START + 0x4A) // ... and by the elevator, once the Radio Tower's free
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
 
 // the side statics (src/pw_story.c, sSideStatics): the Loyal Three in Johto after Ogerpon joins (holding its masks),

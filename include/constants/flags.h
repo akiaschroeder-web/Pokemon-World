@@ -1763,6 +1763,8 @@
 #define FLAG_PW_PARTNERS_SHOWN_KANTO                (PW_FLAGS_START + 0xE5)   // Oak admitted to the partner Pikachu and Eevee
 #define FLAG_PW_PARTNERS_SHOWN_JOHTO                (PW_FLAGS_START + 0xE6)   // Elm did
 #define FLAG_PW_JOHTO_ROCK_CLIMB                    (PW_FLAGS_START + 0xE7)   // the Safari Zone Gate's worker gave TM Rock Climb
+#define FLAG_PW_STRANGE_BLUEPRINT                   (PW_FLAGS_START + 0xE8)   // the Ball Blueprint's been found in the Ruins of Alph (its item ball)
+#define FLAG_PW_STRANGE_BALLS_MADE                  (PW_FLAGS_START + 0xE9)   // Silph Co. makes Strange Balls: the marts and Two Island sell them
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

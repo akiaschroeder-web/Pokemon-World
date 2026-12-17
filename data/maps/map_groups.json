@@ -2682,7 +2682,9 @@
     "SaffronCity_SilphCo_Hns",
     "SaffronCity_CopyCatsHouse_1F_Hns",
     "SaffronCity_CopyCatsHouse_2F_Hns",
-    "SaffronCity_House1_Hns"
+    "SaffronCity_House1_Hns",
+    "SilphCo_11F_Hns",
+    "SilphCo_Elevator_Hns"
   ],
   "gMapGroup_IndoorFuchsia_Hns": [
     "FuchsiaCity_PokemonCenter_Hns",

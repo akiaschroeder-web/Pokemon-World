@@ -37554,6 +37554,19 @@
       "secondary_tileset": "gTileset_Unova3D_2",
       "border_filepath": "data/layouts/Unova2_PledgeGrove_Z614/border.bin",
       "blockdata_filepath": "data/layouts/Unova2_PledgeGrove_Z614/map.bin"
+    },
+    {
+      "id": "LAYOUT_SILPH_CO_11F_HNS",
+      "name": "SilphCo_11F_Hns_Layout",
+      "width": 17,
+      "height": 20,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_SilphCo",
+      "border_filepath": "data/layouts/SilphCo_11F_Hns/border.bin",
+      "blockdata_filepath": "data/layouts/SilphCo_11F_Hns/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

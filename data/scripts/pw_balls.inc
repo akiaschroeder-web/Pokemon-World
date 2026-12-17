@@ -1,0 +1,76 @@
+@ Pokémon World: Poké Ball gifts (src/pw_balls.c).
+PW_Balls_EventScript_SafariReward::
+	lockall
+	callnative PW_BallsTakeReward
+	buffernumberstring STR_VAR_1, VAR_0x8005
+	msgbox PW_Balls_Text_SafariReward, MSGBOX_DEFAULT
+	giveitem ITEM_SAFARI_BALL, VAR_0x8004
+	releaseall
+	end
+
+PW_Balls_EventScript_SportReward::
+	lockall
+	callnative PW_BallsTakeReward
+	msgbox PW_Balls_Text_SportReward, MSGBOX_DEFAULT
+	giveitem ITEM_SPORT_BALL, VAR_0x8004
+	releaseall
+	end
+
+@ the Ball Blueprint's item ball (Ruins of Alph B1F; tools/pokemon_world/story_world.py)
+PW_Balls_EventScript_Blueprint::
+	finditem ITEM_STRANGE_BALL_BLUEPRINT
+	end
+
+@ Silph Co.'s president (FireRed's 11F): the blueprint, once the Master Ball's been given
+PW_Balls_EventScript_SilphPresident::
+	goto_if_eq VAR_PW_SHADOW_MISSION, SHADOW_K8 + 1, SilphCo_11F_EventScript_President
+	goto_if_unset FLAG_GOT_MASTER_BALL_FROM_SILPH, SilphCo_11F_EventScript_President
+	goto_if_set FLAG_PW_STRANGE_BALLS_MADE, SilphCo_11F_EventScript_President
+	checkitem ITEM_STRANGE_BALL_BLUEPRINT
+	goto_if_eq VAR_RESULT, FALSE, SilphCo_11F_EventScript_President
+	lock
+	faceplayer
+	goto PW_Balls_EventScript_TakeBlueprint
+
+@ (locked, facing the player) the president takes the blueprint
+PW_Balls_EventScript_TakeBlueprint::
+	msgbox PW_Balls_Text_PresidentBlueprint, MSGBOX_DEFAULT
+	removeitem ITEM_STRANGE_BALL_BLUEPRINT
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	message PW_Balls_Text_HandedOver
+	waitmessage
+	waitfanfare
+	setflag FLAG_PW_STRANGE_BALLS_MADE
+	msgbox PW_Balls_Text_PresidentAfter, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_Text_SafariReward:
+	.string "Welcome back! You caught\n"
+	.string "{STR_VAR_1} Pokémon in there!\p"
+	.string "Here are some Safari Balls to\n"
+	.string "remember your trip by!$"
+
+PW_Balls_Text_SportReward:
+	.string "Congratulations on winning the\n"
+	.string "Bug-Catching Contest!\p"
+	.string "The winner gets some Sport Balls\n"
+	.string "to keep, too!$"
+
+PW_Balls_Text_PresidentBlueprint:
+	.string "Hm? That blueprint… May I?\p"
+	.string "Why, this is an ancient Poké Ball!\n"
+	.string "Not one of ours, but well made.\p"
+	.string "From the Ruins of Alph, you say?\n"
+	.string "Silph Co. could make these!\p"
+	.string "Would you let us have it?\n"
+	.string "We'll put it into production!$"
+
+PW_Balls_Text_HandedOver:
+	.string "{PLAYER} handed over the\n"
+	.string "Ball Blueprint.$"
+
+PW_Balls_Text_PresidentAfter:
+	.string "Thank you! Silph Co.'s Strange Balls\n"
+	.string "will be in every shop that sells\l"
+	.string "Poké Balls before long.$"
