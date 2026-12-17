@@ -291,6 +291,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "RuinsOfAlph_PuzzleAndRewardChambers_Hns_MapScript_StatueDescription"
+    },
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 9,
+      "elevation": 0,
+      "item": "ITEM_DELPHOXITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 22)",
+      "pw_megas": true
     }
   ]
 }

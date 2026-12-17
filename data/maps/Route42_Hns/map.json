@@ -407,6 +407,15 @@
       "item": "ITEM_BOTTLE_CAP",
       "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 10)",
       "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 33,
+      "y": 15,
+      "elevation": 0,
+      "item": "ITEM_GRENINJITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 23)",
+      "pw_megas": true
     }
   ]
 }

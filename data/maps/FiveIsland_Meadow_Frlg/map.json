@@ -260,6 +260,15 @@
       "flag": "FLAG_PW_ALOLA_HIDDEN_LYCANIUM",
       "quantity": 1,
       "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 7,
+      "elevation": 0,
+      "item": "ITEM_ZERAORITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 35)",
+      "pw_megas": true
     }
   ]
 }

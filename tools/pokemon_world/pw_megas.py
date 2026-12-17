@@ -68,6 +68,29 @@ HIDDEN_ITEMS = [
     (18, 'ITEM_EELEKTROSSITE', ['Unova_ChargestoneCave_Z196']),
     (19, 'ITEM_CHANDELURITE', ['Unova_CelestialTower_Z340']),
     (20, 'ITEM_GOLURKITE', ['Unova_DragonspiralTower_Z207']),
+    # Legends: Z-A's Megas, in their Pokémon's region (Kalos's in Johto, where the Kalos update happens; Alola's on
+    # the Sevii Islands, Alola's story; Paldea's in later Unova, the Paldea story's)
+    (21, 'ITEM_CHESNAUGHTITE', ['Route36_Hns']),
+    (22, 'ITEM_DELPHOXITE', ['BurnedTower_1F_Hns']),
+    (23, 'ITEM_GRENINJITE', ['Route42_Hns']),
+    (24, 'ITEM_PYROARITE', ['Route48_Hns']),
+    (25, 'ITEM_MEOWSTICITE', ['EcruteakCity_Hns']),
+    (26, 'ITEM_MALAMARITE', ['OlivineCity_Hns']),
+    (27, 'ITEM_BARBARACITE', ['CianwoodCity_Hns']),
+    (28, 'ITEM_DRAGALGITE', ['Route40_Hns']),
+    (29, 'ITEM_HAWLUCHANITE', ['MtMortar_2F_Hns']),
+    (30, 'ITEM_ZYGARDITE', ['DarkCave_NorthSide_Hns']),
+    (31, 'ITEM_CRABOMINITE', ['FourIsland_IcefallCave_Back_Frlg']),
+    (32, 'ITEM_GOLISOPITE', ['OneIsland_TreasureBeach_Frlg']),
+    (33, 'ITEM_DRAMPANITE', ['SevenIsland_SevaultCanyon_Frlg']),
+    (34, 'ITEM_MAGEARNITE', ['FiveIsland_RocketWarehouse_Frlg']),
+    (35, 'ITEM_ZERAORITE', ['FiveIsland_Meadow_Frlg']),
+    (36, 'ITEM_FALINKSITE', ['Route8_Swsh']),
+    (37, 'ITEM_SCOVILLAINITE', ['Unova2_DesertResort']),
+    (38, 'ITEM_GLIMMORANITE', ['Unova2_GiantChasm_Z231']),
+    (39, 'ITEM_TATSUGIRINITE', ['Unova2_HumilauCity']),
+    (40, 'ITEM_BAXCALIBRITE', ['Unova2_GiantChasm_Z233']),
+    (41, 'ITEM_ABSOLITE_Z', ['Route120']),
 ]
 
 # ------------------------------------------------------------------------------- gifts from existing people

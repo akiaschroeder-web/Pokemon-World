@@ -195,5 +195,15 @@
       "script": "SafariZoneGate_Hns_EventScript_BackupTrigger"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 12,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_PYROARITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 24)",
+      "pw_megas": true
+    }
+  ]
 }

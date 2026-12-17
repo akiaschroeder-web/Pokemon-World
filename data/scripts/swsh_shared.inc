@@ -11590,7 +11590,7 @@ Swsh_EventScript_881C668::
 Swsh_EventScript_881C694::
 	setflag FLAG_SWSH_0918
 	setflag FLAG_SWSH_091A
-	random 10
+	random 9   @ Pokémon World: not the last, Naganadel (an Ultra Beast the hack added)
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_881C70D
 	compare_var_to_value VAR_RESULT, 1

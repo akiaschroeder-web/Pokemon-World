@@ -255,7 +255,9 @@ class Gen:
         n = {"OBJ_EVENT_GFX_CUT_TREE": "OBJ_EVENT_GFX_CUTTABLE_TREE", "OBJ_EVENT_GFX_ROCK_SMASH_ROCK": "OBJ_EVENT_GFX_BREAKABLE_ROCK",
              "OBJ_EVENT_GFX_RS_BRENDAN": "OBJ_EVENT_GFX_BRENDAN_NORMAL", "OBJ_EVENT_GFX_RS_MAY": "OBJ_EVENT_GFX_MAY_NORMAL",
              "OBJ_EVENT_GFX_UNUSED_MALE_RECEPTIONIST": "OBJ_EVENT_GFX_LINK_RECEPTIONIST", "OBJ_EVENT_GFX_SITTING_BOY": "OBJ_EVENT_GFX_BOY",
-             "OBJ_EVENT_GFX_HO_OH": "OBJ_EVENT_GFX_LUGIA"}.get(n, n)
+             "OBJ_EVENT_GFX_HO_OH": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)"}.get(n, n)   # the hack's Ho-Oh slot is the Flying Taxi
+        if n.startswith("OBJ_EVENT_GFX_SPECIES("):
+            return n
         for c in (n + "_FRLG", n):
             if c in self.our_gfx:
                 return c

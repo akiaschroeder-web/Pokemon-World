@@ -367,15 +367,6 @@
     },
     {
       "type": "trigger",
-      "x": 36,
-      "y": 28,
-      "elevation": 3,
-      "var": "VAR_SWSH_5001",
-      "var_value": "0",
-      "script": "Swsh_EventScript_89772C0"
-    },
-    {
-      "type": "trigger",
       "x": 24,
       "y": 49,
       "elevation": 3,

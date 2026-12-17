@@ -422,6 +422,15 @@
       "item": "ITEM_GROUND_MEMORY",
       "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 51)",
       "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 39,
+      "elevation": 0,
+      "item": "ITEM_DRAMPANITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 33)",
+      "pw_megas": true
     }
   ]
 }

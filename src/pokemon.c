@@ -4792,6 +4792,10 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
         return SPECIES_NONE;
     }
 
+    {
+        extern u16 PW_EvoForm(u16 target, u32 personality);
+        targetSpecies = PW_EvoForm(targetSpecies, GetMonData(mon, MON_DATA_PERSONALITY));   // Pokémon World: Vivillon's pattern (src/pw_forms.c)
+    }
     return targetSpecies;
 }
 

@@ -685,6 +685,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OlivineCity_Hns_EventScript_CafeSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 12,
+      "y": 67,
+      "elevation": 0,
+      "item": "ITEM_MALAMARITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 26)",
+      "pw_megas": true
     }
   ]
 }

@@ -8,8 +8,8 @@ Swsh_EventScript_89E9170::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9199
-	setorcopyvar VAR_0x8000, ITEM_GRACIDEA
-	setorcopyvar VAR_0x8001, 1
+	setorcopyvar VAR_0x8000, ITEM_EXP_CANDY_XL
+	setorcopyvar VAR_0x8001, 3
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
 	end
@@ -23,8 +23,8 @@ Swsh_EventScript_89E91C0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E91E9
-	setorcopyvar VAR_0x8000, ITEM_DNA_SPLICERS
-	setorcopyvar VAR_0x8001, 1
+	setorcopyvar VAR_0x8000, ITEM_DYNAMAX_CANDY
+	setorcopyvar VAR_0x8001, 3
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
 	end
@@ -38,7 +38,7 @@ Swsh_EventScript_89E94F0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9519
-	setorcopyvar VAR_0x8000, ITEM_REVEAL_GLASS
+	setorcopyvar VAR_0x8000, ITEM_WISHING_PIECE
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -53,8 +53,8 @@ Swsh_EventScript_89E9540::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9569
-	setorcopyvar VAR_0x8000, ITEM_PRISON_BOTTLE
-	setorcopyvar VAR_0x8001, 1
+	setorcopyvar VAR_0x8000, ITEM_ARMORITE_ORE
+	setorcopyvar VAR_0x8001, 5
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
 	end
@@ -68,8 +68,8 @@ Swsh_EventScript_89E9590::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E95B9
-	setorcopyvar VAR_0x8000, ITEM_N_SOLARIZER
-	setorcopyvar VAR_0x8001, 1
+	setorcopyvar VAR_0x8000, ITEM_DYNITE_ORE
+	setorcopyvar VAR_0x8001, 5
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
 	end
@@ -83,7 +83,7 @@ Swsh_EventScript_89E95E0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, ITEM_N_LUNARIZER
+	setorcopyvar VAR_0x8000, ITEM_MAX_MUSHROOMS
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -98,7 +98,7 @@ Swsh_EventScript_89E9630::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, ITEM_ADAMANT_ORB
+	setorcopyvar VAR_0x8000, ITEM_MAX_HONEY
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -109,7 +109,7 @@ Swsh_EventScript_89E9680::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, ITEM_LUSTROUS_ORB
+	setorcopyvar VAR_0x8000, ITEM_ABILITY_PATCH
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -120,7 +120,7 @@ Swsh_EventScript_89E96D0::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, ITEM_GRISEOUS_ORB
+	setorcopyvar VAR_0x8000, ITEM_GOLD_BOTTLE_CAP
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -131,7 +131,7 @@ Swsh_EventScript_89E9720::
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0
 	goto_if 1, Swsh_EventScript_89E9609
-	setorcopyvar VAR_0x8000, ITEM_ULTRANECROZIUM_Z
+	setorcopyvar VAR_0x8000, ITEM_GALARICA_WREATH
 	setorcopyvar VAR_0x8001, 1
 	callstd 1
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
@@ -161,35 +161,37 @@ Swsh_EventScript_89E97C0::
 	warp MAP_WILD_AREA_29_SWSH, 255, 46, 8
 	end
 
+@ Pokémon World: the Tower of Members' prize room gives rare Galar items now (it gave form items, a Greninja
+@ and a Zarude battle the hack placed)
 Swsh_Text_89E919C::
-	.string "Take the Gracidea?$"
+	.string "Take the 3 Exp. Candy XL?$"
 
 Swsh_Text_89E91EC::
-	.string "Take the DNA Splicers?$"
+	.string "Take the 3 Dynamax Candies?$"
 
 Swsh_Text_89E951C::
-	.string "Take the Reveal Glass?$"
+	.string "Take the Wishing Piece?$"
 
 Swsh_Text_89E956C::
-	.string "Take the Prison Bottle?$"
+	.string "Take the 5 Armorite Ore?$"
 
 Swsh_Text_89E95BC::
-	.string "Take the N-Solarizer?$"
+	.string "Take the 5 Dynite Ore?$"
 
 Swsh_Text_89E960C::
-	.string "Take the L-Solarizer?$"
+	.string "Take the Max Mushrooms?$"
 
 Swsh_Text_89E9659::
-	.string "Take the Adamant Orb?$"
+	.string "Take the Max Honey?$"
 
 Swsh_Text_89E96A9::
-	.string "Take the Lustrous Orb?$"
+	.string "Take the Ability Patch?$"
 
 Swsh_Text_89E96F9::
-	.string "Take the Griseous Orb?$"
+	.string "Take the Gold Bottle Cap?$"
 
 Swsh_Text_89E9749::
-	.string "Take the Nekrozium Z?$"
+	.string "Take the Galarica Wreath?$"
 
 Swsh_Text_89E979D::
 	.string "Battle Greninja?$"

@@ -870,6 +870,15 @@
       "item": "ITEM_BOTTLE_CAP",
       "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 16)",
       "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
+      "item": "ITEM_ABSOLITE_Z",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 41)",
+      "pw_megas": true
     }
   ]
 }

@@ -1168,6 +1168,23 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugEnemyParty(int unused)
     }
 }
 
+// The harness: 40 rolls of src/pw_forms.c's wild form for `species` (here), then the map's wild form/extras, then
+// Spewpa's evolution pattern for 40 personalities
+EMSCRIPTEN_KEEPALIVE void Web_DebugFormRolls(int species)
+{
+    extern u16 PW_WildForm(u16 species);
+    extern u16 PW_WildForms(u16 species, u8 *level);
+    extern u16 PW_EvoForm(u16 target, u32 personality);
+    u32 i;
+    u8 level;
+    for (i = 0; i < 40; i++)
+    {
+        level = 5;
+        emscripten_log(1, "[form] %u wild %u table %u lv %u evo %u", species, PW_WildForm(species), PW_WildForms(species, &level), level,
+                       PW_EvoForm(SPECIES_VIVILLON_ICY_SNOW, Random32()));
+    }
+}
+
 // The harness: show every trainer with this picture (-1: their own), to see pictures in battle
 extern u16 gWebDebugTrainerPic;
 EMSCRIPTEN_KEEPALIVE void Web_DebugTrainerPic(int pic)

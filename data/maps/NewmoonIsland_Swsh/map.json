@@ -18,31 +18,31 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_B4",
-      "x": 14,
-      "y": 12,
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": -100,
+      "y": -100,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Swsh_EventScript_8977410",
-      "flag": "FLAG_SWSH_03D4"
+      "script": "NULL",
+      "flag": "0"
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_B3",
-      "x": 0,
-      "y": 1,
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": -100,
+      "y": -100,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Swsh_EventScript_8977440",
-      "flag": "FLAG_SWSH_03D5"
+      "script": "NULL",
+      "flag": "0"
     }
   ],
   "warp_events": [

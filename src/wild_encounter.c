@@ -536,8 +536,10 @@ void CreateWildMon(enum Species species, u8 level)
     extern u16 PW_KalosHyperWild(u16 species, u8 *level);
     extern void PW_ShadowWildMon(void);
     extern u16 PW_StoryWild(u16 species, u8 *level);
+    extern u16 PW_WildForms(u16 species, u8 *level);
     species = PW_KalosHyperWild(species, &level);   // Pokémon World: Hyperspace Johto's Kalos Pokémon
     species = PW_StoryWild(species, &level);        // Pokémon World: the Paldea story's Pokémon (src/pw_story.c)
+    species = PW_WildForms(species, &level);        // Pokémon World: random forms and extra forms (src/pw_forms.c)
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);

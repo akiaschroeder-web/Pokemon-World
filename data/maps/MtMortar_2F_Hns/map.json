@@ -204,5 +204,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 32,
+      "y": 20,
+      "elevation": 0,
+      "item": "ITEM_HAWLUCHANITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 29)",
+      "pw_megas": true
+    }
+  ]
 }

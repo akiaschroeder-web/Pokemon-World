@@ -312,5 +312,15 @@
       "script": "Unova2_GiantChasm_Z233_EventScript_Trigger0"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 68,
+      "y": 54,
+      "elevation": 0,
+      "item": "ITEM_BAXCALIBRITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 40)",
+      "pw_megas": true
+    }
+  ]
 }

@@ -125,7 +125,9 @@ bool8 DoesPartyHaveEnigmaBerry(void)
 void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
 {
     u8 heldItem[2];
+    extern u16 PW_WildForm(u16 species);
 
+    species = PW_WildForm(species);   // Pokémon World: Vivillon patterns, Flabébé colours, ... (src/pw_forms.c)
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species,
         GetSynchronizedGender(STATIC_WILDMON_ORIGIN, species),

@@ -157,6 +157,15 @@
       "item": "ITEM_YELLOW_NECTAR",
       "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE + 37)",
       "pw_items": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_GOLISOPITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 32)",
+      "pw_megas": true
     }
   ]
 }

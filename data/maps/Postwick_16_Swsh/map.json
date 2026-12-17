@@ -244,7 +244,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 38,
       "y": 14,
       "elevation": 0,

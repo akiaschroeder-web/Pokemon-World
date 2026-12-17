@@ -130,17 +130,17 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SWSH_C1",
-      "x": 1,
-      "y": 45,
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": -100,
+      "y": -100,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 1,
+      "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Swsh_EventScript_88F503C",
-      "flag": "FLAG_SWSH_2005"
+      "script": "NULL",
+      "flag": "0"
     }
   ],
   "warp_events": [

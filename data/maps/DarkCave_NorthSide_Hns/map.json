@@ -178,5 +178,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 33,
+      "y": 33,
+      "elevation": 0,
+      "item": "ITEM_ZYGARDITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 30)",
+      "pw_megas": true
+    }
+  ]
 }

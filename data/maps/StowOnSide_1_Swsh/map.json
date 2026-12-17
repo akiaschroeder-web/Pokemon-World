@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 5,
       "y": 4,
       "elevation": 0,
@@ -32,7 +32,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 8,
       "y": 4,
       "elevation": 0,
@@ -46,7 +46,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 11,
       "y": 4,
       "elevation": 0,
@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 14,
       "y": 4,
       "elevation": 0,
@@ -74,7 +74,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 17,
       "y": 4,
       "elevation": 0,
@@ -88,7 +88,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 20,
       "y": 4,
       "elevation": 0,
@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 23,
       "y": 4,
       "elevation": 0,
@@ -116,7 +116,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 26,
       "y": 4,
       "elevation": 0,
@@ -130,7 +130,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 29,
       "y": 4,
       "elevation": 0,
@@ -144,7 +144,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT)",
       "x": 32,
       "y": 4,
       "elevation": 0,

@@ -162,6 +162,9 @@ artist not marked):
   drawn with (`graphics/trainers/front_pics/pw_side/`).
 - Volo's trainer pictures (his merchant's coat, and his true self at Spear Pillar): read back from an image given by
   the owner (`volo_fronts.jpg`; artist not marked) and shrunk to 96 pixels tall.
+- Cheren, Bianca, Ghetsis, Colress, Professor Juniper and the Plasma Grunts, for when they're met outside Unova:
+  Gen 3-style overworld sheets given by the owner (`graphics/side_story_wip/source/gen3_ow_<name>.png`; artists not
+  marked), halved from 2x to their own pixels and laid out in the game's frame order, otherwise unchanged.
 - Kieran's overworld (the Ogerpon and Terapagos stories): his hair cut from a Gen V-style sheet given by the owner
   (`graphics/side_story_wip/source/kieran_overworld.png`; artist not marked), at its own size, on the Youngster's
   Gen 3 overworld (Game Freak) in his jacket's and shorts' colours.

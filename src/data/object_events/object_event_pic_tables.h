@@ -2085,6 +2085,96 @@ static const struct SpriteFrameImage sPicTable_PwSideWardenIngoUnova[] = {
     overworld_frame(gObjectEventPic_PwSideWardenIngoUnova, 4, 4, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_PwSideCheren[] = {
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwSideCheren, 2, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_PwSideBianca[] = {
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwSideBianca, 2, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_PwSideGhetsis[] = {
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwSideGhetsis, 2, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_PwSideColress[] = {
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwSideColress, 2, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_PwSideJuniper[] = {
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwSideJuniper, 2, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_PwSidePlasmaGrunt[] = {
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwSidePlasmaGrunt, 2, 4, 11),
+};
+
 // END PW_SIDE_GFX
 // BEGIN PW_KALOS_OW (generated by tools/pokemon_world/kalos_world.py)
 static const struct SpriteFrameImage sPicTable_PwKalosCell[] = {

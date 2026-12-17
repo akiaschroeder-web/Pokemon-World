@@ -968,12 +968,12 @@ bool8 ScrCmd_gettime(struct ScriptContext *ctx)
     return FALSE;
 }
 
-bool8 ScrCmd_gettimeofday(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_gettimeofday(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1);
 
     gSpecialVar_0x8000 = GetTimeOfDay();
-    return FALSE;
 }
 
 bool8 ScrCmd_setweather(struct ScriptContext *ctx)
@@ -3132,7 +3132,8 @@ void ScriptSetDoubleBattleFlag(struct ScriptContext *ctx)
     sIsScriptedWildDouble = TRUE;
 }
 
-bool8 ScrCmd_removeallitem(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_removeallitem(struct ScriptContext *ctx)
 {
     enum Item itemId = VarGet(ScriptReadHalfword(ctx));
 
@@ -3141,11 +3142,10 @@ bool8 ScrCmd_removeallitem(struct ScriptContext *ctx)
     u32 count = CountTotalItemQuantityInBag(itemId);
     gSpecialVar_Result = count;
     RemoveBagItem(itemId, count);
-
-    return FALSE;
 }
 
-bool8 ScrCmd_getobjectxy(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_getobjectxy(struct ScriptContext *ctx)
 {
     u32 localId = VarGet(ScriptReadHalfword(ctx));
     u32 useTemplate = VarGet(ScriptReadHalfword(ctx));
@@ -3159,11 +3159,10 @@ bool8 ScrCmd_getobjectxy(struct ScriptContext *ctx)
     u16 *pX = GetVarPointer(varIdX);
     u16 *pY = GetVarPointer(varIdY);
     GetObjectPosition(pX, pY, localId, useTemplate);
-
-    return FALSE;
 }
 
-bool8 ScrCmd_checkobjectat(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_checkobjectat(struct ScriptContext *ctx)
 {
     u32 x = VarGet(ScriptReadHalfword(ctx)) + MAP_OFFSET;
     u32 y = VarGet(ScriptReadHalfword(ctx)) + MAP_OFFSET;
@@ -3175,11 +3174,10 @@ bool8 ScrCmd_checkobjectat(struct ScriptContext *ctx)
     u16 *varPointer = GetVarPointer(varId);
 
     *varPointer = CheckObjectAtXY(x, y);
-
-    return FALSE;
 }
 
-bool8 Scrcmd_getsetpokedexflag(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void Scrcmd_getsetpokedexflag(struct ScriptContext *ctx)
 {
     enum NationalDexOrder speciesId = SpeciesToNationalPokedexNum(VarGet(ScriptReadHalfword(ctx)));
     u32 desiredFlag = VarGet(ScriptReadHalfword(ctx));
@@ -3193,33 +3191,30 @@ bool8 Scrcmd_getsetpokedexflag(struct ScriptContext *ctx)
 
     if (desiredFlag == FLAG_SET_CAUGHT)
         GetSetPokedexFlag(speciesId, FLAG_SET_SEEN);
-
-    return FALSE;
 }
 
-bool8 Scrcmd_checkspecies(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void Scrcmd_checkspecies(struct ScriptContext *ctx)
 {
     enum Species givenSpecies = VarGet(ScriptReadHalfword(ctx));
 
     Script_RequestEffects(SCREFF_V1);
 
     gSpecialVar_Result = CheckPartyHasSpecies(givenSpecies);
-
-    return FALSE;
 }
 
-bool8 Scrcmd_checkspecies_choose(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void Scrcmd_checkspecies_choose(struct ScriptContext *ctx)
 {
     enum Species givenSpecies = VarGet(ScriptReadHalfword(ctx));
 
     Script_RequestEffects(SCREFF_V1);
 
     gSpecialVar_Result = (GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES) == givenSpecies);
-
-    return FALSE;
 }
 
-bool8 Scrcmd_getobjectfacingdirection(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void Scrcmd_getobjectfacingdirection(struct ScriptContext *ctx)
 {
     u32 objectId = VarGet(ScriptReadHalfword(ctx));
     u32 varId = ScriptReadHalfword(ctx);
@@ -3230,8 +3225,6 @@ bool8 Scrcmd_getobjectfacingdirection(struct ScriptContext *ctx)
     u16 *varPointer = GetVarPointer(varId);
 
     *varPointer = gObjectEvents[GetObjectEventIdByLocalId(objectId)].facingDirection;
-
-    return FALSE;
 }
 
 bool8 ScrCmd_hidefollower(struct ScriptContext *ctx)
@@ -3258,7 +3251,8 @@ bool8 ScrCmd_hidefollower(struct ScriptContext *ctx)
     return TRUE;
 }
 
-bool8 ScrCmd_addtime(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_addtime(struct ScriptContext *ctx)
 {
     u32 days = ScriptReadWord(ctx);
     u32 hours = ScriptReadWord(ctx);
@@ -3267,44 +3261,40 @@ bool8 ScrCmd_addtime(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     FakeRtc_AdvanceTimeBy(days, hours, minutes, 0);
-
-    return FALSE;
 }
 
-bool8 ScrCmd_adddays(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_adddays(struct ScriptContext *ctx)
 {
     u32 days = ScriptReadWord(ctx);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     FakeRtc_AdvanceTimeBy(days, 0, 0, 0);
-
-    return FALSE;
 }
 
-bool8 ScrCmd_addhours(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_addhours(struct ScriptContext *ctx)
 {
     u32 hours = ScriptReadWord(ctx);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     FakeRtc_AdvanceTimeBy(0, hours, 0, 0);
-
-    return FALSE;
 }
 
-bool8 ScrCmd_addminutes(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_addminutes(struct ScriptContext *ctx)
 {
     u32 minutes = ScriptReadWord(ctx);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     FakeRtc_AdvanceTimeBy(0, 0, minutes, 0);
-
-    return FALSE;
 }
 
-bool8 ScrCmd_fwdtime(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_fwdtime(struct ScriptContext *ctx)
 {
     u32 hours = ScriptReadWord(ctx);
     u32 minutes = ScriptReadWord(ctx);
@@ -3312,14 +3302,13 @@ bool8 ScrCmd_fwdtime(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     FakeRtc_ForwardTimeTo(hours, minutes, 0);
-
-    return FALSE;
 }
 
-bool8 ScrCmd_fwdweekday(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_fwdweekday(struct ScriptContext *ctx)
 {
     if (!OW_USE_FAKE_RTC)
-        return FALSE;
+        return;
 
     struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
 
@@ -3329,7 +3318,6 @@ bool8 ScrCmd_fwdweekday(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     FakeRtc_AdvanceTimeBy(daysToAdd, 0, 0, 0);
-    return FALSE;
 }
 
 static bool32 EventEvolution(u32 partyIndex)
@@ -3402,23 +3390,22 @@ void Script_EndTrainerCanSeeIf(struct ScriptContext *ctx)
         StopScript(ctx);
 }
 
-bool8 ScrCmd_setmoverelearnerstate(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_setmoverelearnerstate(struct ScriptContext *ctx)
 {
     enum MoveRelearnerStates state = VarGet(ScriptReadHalfword(ctx));
 
     Script_RequestEffects(SCREFF_V1);
 
     gMoveRelearnerState = state;
-    return FALSE;
 }
 
-bool8 ScrCmd_setstartingstatus(struct ScriptContext *ctx)
+// Pokémon World: void, as callnative calls it (NativeFunc); a bool8 here traps the web build
+void ScrCmd_setstartingstatus(struct ScriptContext *ctx)
 {
     enum StartingStatus status = ScriptReadByte(ctx);
 
     SetStartingStatus(status);
-
-    return FALSE;
 }
 
 bool8 ScrCmd_textcolor(struct ScriptContext * ctx)

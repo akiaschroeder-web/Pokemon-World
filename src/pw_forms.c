@@ -1,0 +1,192 @@
+#include "global.h"
+#include "event_data.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
+#include "pokemon.h"
+#include "random.h"
+#include "regions.h"
+#include "wild_encounter.h"
+#include "constants/map_types.h"
+#include "constants/species.h"
+
+// Pokémon World: forms the base tables don't give.
+//   PW_WildForms   - extra wild Pokémon on fitting maps (more Flabébé colours, Paldean Tauros in Unova), else:
+//   PW_WildForm    - a wild Pokémon's random form (Vivillon patterns, Flabébé colours, pumpkin sizes,
+//                    Squawkabilly colours, Antique Sinistea) and the sea it lives by (Shellos/Gastrodon).
+//   PW_EvoForm     - the form an evolution gives (Spewpa's Vivillon pattern, from the personality).
+// Called from CreateWildMon (src/wild_encounter.c: PW_WildForms), CreateScriptedWildMon
+// (src/script_pokemon_util.c: PW_WildForm) and GetEvolutionTargetSpecies (src/pokemon.c: PW_EvoForm).
+
+struct WeightedForm { u16 species; u8 weight; };
+
+static u16 PickWeighted(const struct WeightedForm *forms, u32 count, u32 roll)
+{
+    u32 i, total = 0;
+    for (i = 0; i < count; i++)
+        total += forms[i].weight;
+    roll %= total;
+    for (i = 0; i < count; i++)
+    {
+        if (roll < forms[i].weight)
+            return forms[i].species;
+        roll -= forms[i].weight;
+    }
+    return forms[0].species;
+}
+
+// Fancy and Poké Ball are the rare ones, as in X and Y's events
+static const struct WeightedForm sVivillon[] =
+{
+    {SPECIES_VIVILLON_ICY_SNOW, 10}, {SPECIES_VIVILLON_POLAR, 10}, {SPECIES_VIVILLON_TUNDRA, 10},
+    {SPECIES_VIVILLON_CONTINENTAL, 10}, {SPECIES_VIVILLON_GARDEN, 10}, {SPECIES_VIVILLON_ELEGANT, 10},
+    {SPECIES_VIVILLON_MEADOW, 10}, {SPECIES_VIVILLON_MODERN, 10}, {SPECIES_VIVILLON_MARINE, 10},
+    {SPECIES_VIVILLON_ARCHIPELAGO, 10}, {SPECIES_VIVILLON_HIGH_PLAINS, 10}, {SPECIES_VIVILLON_SANDSTORM, 10},
+    {SPECIES_VIVILLON_RIVER, 10}, {SPECIES_VIVILLON_MONSOON, 10}, {SPECIES_VIVILLON_SAVANNA, 10},
+    {SPECIES_VIVILLON_SUN, 10}, {SPECIES_VIVILLON_OCEAN, 10}, {SPECIES_VIVILLON_JUNGLE, 10},
+    {SPECIES_VIVILLON_FANCY, 2}, {SPECIES_VIVILLON_POKEBALL, 1},
+};
+
+#define FLOWER_FORMS(Line) {SPECIES_##Line##_RED, 25}, {SPECIES_##Line##_YELLOW, 25}, {SPECIES_##Line##_ORANGE, 20}, \
+                           {SPECIES_##Line##_BLUE, 15}, {SPECIES_##Line##_WHITE, 15}
+static const struct WeightedForm sFlabebe[] = {FLOWER_FORMS(FLABEBE)};
+static const struct WeightedForm sFloette[] = {FLOWER_FORMS(FLOETTE)};
+static const struct WeightedForm sFlorges[] = {FLOWER_FORMS(FLORGES)};
+
+static const struct WeightedForm sPumpkaboo[] =
+{
+    {SPECIES_PUMPKABOO_SMALL, 30}, {SPECIES_PUMPKABOO_AVERAGE, 40}, {SPECIES_PUMPKABOO_LARGE, 20}, {SPECIES_PUMPKABOO_SUPER, 10},
+};
+static const struct WeightedForm sGourgeist[] =
+{
+    {SPECIES_GOURGEIST_SMALL, 30}, {SPECIES_GOURGEIST_AVERAGE, 40}, {SPECIES_GOURGEIST_LARGE, 20}, {SPECIES_GOURGEIST_SUPER, 10},
+};
+static const struct WeightedForm sSquawkabilly[] =
+{
+    {SPECIES_SQUAWKABILLY_GREEN, 40}, {SPECIES_SQUAWKABILLY_BLUE, 25}, {SPECIES_SQUAWKABILLY_YELLOW, 25}, {SPECIES_SQUAWKABILLY_WHITE, 10},
+};
+// Antique as rare as the Artisan Poltchageist (Burned Tower B1F's rarer slots: about 1 in 10)
+static const struct WeightedForm sSinistea[] = {{SPECIES_SINISTEA_PHONY, 9}, {SPECIES_SINISTEA_ANTIQUE, 1}};
+static const struct WeightedForm sPolteageist[] = {{SPECIES_POLTEAGEIST_PHONY, 9}, {SPECIES_POLTEAGEIST_ANTIQUE, 1}};
+
+#define PICK(t, roll) PickWeighted(t, ARRAY_COUNT(t), roll)
+#define MAP(m) ((MAP_GROUP(m) << 8) | MAP_NUM(m))
+
+static u16 CurrentMap(void)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+}
+
+// East Sea Shellos/Gastrodon: Sinnoh east of Mt. Coronet (Platinum: Routes 212 and 213, Pastoria City; Diamond and
+// Pearl: Routes 213, 222, 224 and 230) and all of Galar (Sword and Shield have only the East Sea form).
+static bool32 EastSea(void)
+{
+    static const u16 sEast[] =
+    {
+        MAP(MAP_ROUTE212_NORTH), MAP(MAP_ROUTE212_SOUTH), MAP(MAP_ROUTE213), MAP(MAP_PASTORIA_CITY),
+        MAP(MAP_ROUTE222), MAP(MAP_ROUTE224), MAP(MAP_ROUTE230),
+    };
+    u32 i;
+    u16 map = CurrentMap();
+    if (GetCurrentRegion() == REGION_GALAR)
+        return TRUE;
+    for (i = 0; i < ARRAY_COUNT(sEast); i++)
+        if (sEast[i] == map)
+            return TRUE;
+    return FALSE;
+}
+
+static bool32 OnWater(void)
+{
+    return TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) || gIsFishingEncounter;
+}
+
+u16 PW_WildForm(u16 species)
+{
+    u32 roll = Random();
+    switch (species)
+    {
+    case SPECIES_VIVILLON_ICY_SNOW:     return PICK(sVivillon, roll);
+    case SPECIES_FLABEBE_RED:           return PICK(sFlabebe, roll);
+    case SPECIES_FLOETTE_RED:           return PICK(sFloette, roll);
+    case SPECIES_FLORGES_RED:           return PICK(sFlorges, roll);
+    case SPECIES_PUMPKABOO_SMALL:
+    case SPECIES_PUMPKABOO_AVERAGE:     return PICK(sPumpkaboo, roll);
+    case SPECIES_GOURGEIST_SMALL:
+    case SPECIES_GOURGEIST_AVERAGE:     return PICK(sGourgeist, roll);
+    case SPECIES_SQUAWKABILLY_GREEN:    return PICK(sSquawkabilly, roll);
+    case SPECIES_SINISTEA_PHONY:        return PICK(sSinistea, roll);
+    case SPECIES_POLTEAGEIST_PHONY:     return PICK(sPolteageist, roll);
+    case SPECIES_SHELLOS_WEST:          return EastSea() ? SPECIES_SHELLOS_EAST : species;
+    case SPECIES_GASTRODON_WEST:        return EastSea() ? SPECIES_GASTRODON_EAST : species;
+    }
+    return species;
+}
+
+// Extra land Pokémon on fitting maps: a share of the map's encounters (chance in 100) becomes one of these
+struct WildFormAdd
+{
+    u16 map;
+    u8 chance;
+    u8 minLevel, maxLevel;
+    u16 species[5];   // one picked at random (SPECIES_NONE ends the list)
+};
+
+static const struct WildFormAdd sWildFormAdds[] =
+{
+    // flower fields: more Flabébé colours (these keep the colour listed)
+    {MAP(MAP_ROUTE117),                 15, 13, 16, {SPECIES_FLABEBE_RED, SPECIES_FLABEBE_YELLOW, SPECIES_FLABEBE_ORANGE}},
+    {MAP(MAP_FLOAROMA_MEADOW),          20, 12, 16, {SPECIES_FLABEBE_YELLOW, SPECIES_FLABEBE_BLUE, SPECIES_FLABEBE_WHITE, SPECIES_FLABEBE_ORANGE, SPECIES_FLOETTE_BLUE}},
+    {MAP(MAP_ROUTE212_NORTH),           10, 22, 26, {SPECIES_FLOETTE_YELLOW, SPECIES_FLOETTE_WHITE, SPECIES_FLOETTE_ORANGE}},
+    {MAP(MAP_NATIONAL_PARK_NORMAL_HNS), 15, 12, 16, {SPECIES_FLABEBE_WHITE, SPECIES_FLABEBE_YELLOW, SPECIES_FLABEBE_BLUE}},
+    {MAP(MAP_NATIONAL_PARK_BUG_CONTEST_HNS), 15, 12, 16, {SPECIES_FLABEBE_WHITE, SPECIES_FLABEBE_YELLOW, SPECIES_FLABEBE_BLUE}},
+    // Paldean Tauros in Unova, a breed for each place (both Black's Unova and later Unova)
+    {MAP(MAP_UNOVA_ROUTE10),            10, 30, 35, {SPECIES_TAUROS_PALDEA_COMBAT}},
+    {MAP(MAP_UNOVA_ROUTE10_Z358),       10, 30, 35, {SPECIES_TAUROS_PALDEA_COMBAT}},
+    {MAP(MAP_UNOVA2_ROUTE23_1),         10, 50, 55, {SPECIES_TAUROS_PALDEA_COMBAT}},   // later Unova has no Route 10
+    {MAP(MAP_UNOVA2_ROUTE23_2),         10, 50, 55, {SPECIES_TAUROS_PALDEA_COMBAT}},
+    {MAP(MAP_UNOVA_DESERT_RESORT),      10, 20, 24, {SPECIES_TAUROS_PALDEA_BLAZE}},
+    {MAP(MAP_UNOVA_DESERT_RESORT_Z158), 10, 20, 24, {SPECIES_TAUROS_PALDEA_BLAZE}},
+    {MAP(MAP_UNOVA2_DESERT_RESORT),     10, 40, 45, {SPECIES_TAUROS_PALDEA_BLAZE}},
+    {MAP(MAP_UNOVA2_DESERT_RESORT_Z158), 10, 40, 45, {SPECIES_TAUROS_PALDEA_BLAZE}},
+    {MAP(MAP_UNOVA_ROUTE14_1),          10, 40, 45, {SPECIES_TAUROS_PALDEA_AQUA}},
+    {MAP(MAP_UNOVA_ROUTE14_2),          10, 40, 45, {SPECIES_TAUROS_PALDEA_AQUA}},
+    {MAP(MAP_UNOVA2_ROUTE14_1),         10, 50, 55, {SPECIES_TAUROS_PALDEA_AQUA}},
+    {MAP(MAP_UNOVA2_ROUTE14_2),         10, 50, 55, {SPECIES_TAUROS_PALDEA_AQUA}},
+};
+
+static u16 WildFormAdd(u16 species, u8 *level)
+{
+    u32 i, n;
+    u16 map;
+    if (OnWater() || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return species;
+    map = CurrentMap();
+    for (i = 0; i < ARRAY_COUNT(sWildFormAdds); i++)
+    {
+        const struct WildFormAdd *a = &sWildFormAdds[i];
+        if (a->map != map)
+            continue;
+        if (Random() % 100 >= a->chance)
+            return species;
+        for (n = 0; n < ARRAY_COUNT(a->species) && a->species[n] != SPECIES_NONE; n++)
+            ;
+        *level = a->minLevel + Random() % (a->maxLevel - a->minLevel + 1);
+        return a->species[Random() % n];
+    }
+    return species;
+}
+
+// a wild Pokémon from the encounter tables: maybe one of the map's extras, else its own random form
+u16 PW_WildForms(u16 species, u8 *level)
+{
+    u16 added = WildFormAdd(species, level);
+    return added != species ? added : PW_WildForm(species);
+}
+
+// Spewpa's Vivillon: the pattern comes from the personality, so it's the same each time it's checked
+u16 PW_EvoForm(u16 target, u32 personality)
+{
+    if (target == SPECIES_VIVILLON_ICY_SNOW)
+        return PICK(sVivillon, (personality >> 8) ^ (personality >> 24));
+    return target;
+}

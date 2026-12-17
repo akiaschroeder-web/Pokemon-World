@@ -546,6 +546,15 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Unova2_GiantChasm_Z231_EventScript_Sign22"
+    },
+    {
+      "type": "hidden_item",
+      "x": 53,
+      "y": 37,
+      "elevation": 0,
+      "item": "ITEM_GLIMMORANITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 38)",
+      "pw_megas": true
     }
   ]
 }

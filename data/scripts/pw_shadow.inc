@@ -24,6 +24,27 @@ PW_Shadow_EventScript_PcColress::
 	release
 	end
 PW_Shadow_EventScript_PcColressAgain:
+	@ Solgaleo or Lunala in the party: the matching Necrozma fusion device (once each)
+	checkitem ITEM_N_SOLARIZER
+	goto_if_eq VAR_RESULT, TRUE, PW_Shadow_EventScript_PcColressLunala
+	checkspecies SPECIES_SOLGALEO
+	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_PcColressLunala
+	msgbox PW_Text_ShadowU11_07, MSGBOX_DEFAULT
+	giveitem ITEM_N_SOLARIZER
+	msgbox PW_Text_ShadowU11_08, MSGBOX_DEFAULT
+	release
+	end
+PW_Shadow_EventScript_PcColressLunala:
+	checkitem ITEM_N_LUNARIZER
+	goto_if_eq VAR_RESULT, TRUE, PW_Shadow_EventScript_PcColressUnity
+	checkspecies SPECIES_LUNALA
+	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_PcColressUnity
+	msgbox PW_Text_ShadowU11_09, MSGBOX_DEFAULT
+	giveitem ITEM_N_LUNARIZER
+	msgbox PW_Text_ShadowU11_10, MSGBOX_DEFAULT
+	release
+	end
+PW_Shadow_EventScript_PcColressUnity:
 	goto_if_set FLAG_PW_SPLICERS_UNITY, PW_Shadow_EventScript_PcColressDone
 	checkitem ITEM_DNA_SPLICERS
 	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_PcColressNotYet

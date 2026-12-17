@@ -339,6 +339,53 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
 - Careful: a whole pw_items.py run also rewrites maps later generators touched, and a story_world.py run can
   reorder story objects after the Shadow story's; restore the unintended maps (git show HEAD:...) after either.
 
+## Forms (Dec 16, 2026; src/pw_forms.c)
+- Wild forms in code, not in the generated tables: every wild Pokémon (CreateWildMon) and scripted wild battle
+  (CreateScriptedWildMon) passes through it. Vivillon gets a random pattern (Fancy and Poké Ball rare), Flabébé's
+  line a random colour, Pumpkaboo/Gourgeist a random size, Squawkabilly a random colour, Sinistea/Polteageist
+  Antique 1 in 10. Shellos/Gastrodon are East Sea east of Mt. Coronet (Routes 212, 213, 222, 224, 230, Pastoria;
+  from Platinum/DP) and everywhere in Galar (Sword/Shield have only East). Spewpa evolves into a pattern picked
+  from its personality (GetEvolutionTargetSpecies -> PW_EvoForm).
+- sWildFormAdds: extra land encounters on fitting maps: more Flabébé colours (Route 117, Floaroma Meadow,
+  Route 212 North's Floette, Johto's National Park), Paldean Tauros in Unova (Combat: Route 10 / later Route 23,
+  Blaze: Desert Resort, Aqua: Route 14).
+- Web_DebugFormRolls(species) prints 40 rolls (harness).
+
+## Galar's legendaries (Dec 16, 2026)
+- The hack's own legendaries are gone; Sword/Shield's stay (Zacian/Zamazenta, Eternatus, Type: Null, Kubfu, the
+  Crown Tundra's, the Galarian birds, the Regis, Melmetal Gmax, Dynamax Adventures). Removed events became the
+  importer's off-map filler objects (x/y -100, so later local ids keep their numbers) or lost their coord
+  triggers: Groudon, Kyogre, Rayquaza, Zygarde, Xerneas, Yveltal, Shaymin, Marshadow, Zarude, Victini, Celebi,
+  Dialga/Palkia/Giratina/Mewtwo, Zeraora, Diancie, Tapu Fini/Lele, Jirachi, Cresselia/Darkrai, the Seafoam
+  Articuno, Navel Rock's Ho-Oh/Lugia, Birth Island's Deoxys, Manaphy/Phione, Meloetta (Circhester), Meltan
+  (Ballonlea), the random-legendary dens (Postwick_3/114/115/116) and Wyndon's password NPC (codes for gifts).
+  Naganadel left the Max Raid dens' roll (random 9). Magearna's Motostoke gift stays.
+- The Flying Taxi birds were the hack's Ho-Oh sprite slot (it became Lugia): now OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT),
+  also in swsh_gen.py.
+
+
+## Mega Stones, Colress's devices, the prize room, Gen 3 Unova sprites (Dec 16, 2026)
+- The 21 Legends: Z-A Mega Stones not yet in the world are hidden items (pw_megas.py HIDDEN_ITEMS 21-41): Kalos's in
+  Johto (where the Kalos update happens), Alola's on the Sevii Islands, Falinks's on Galar's Route 8, Paldea's in
+  later Unova, Absolite Z on Route 120. pw_megas.py also reorders/moves things on maps it didn't mean to change:
+  restore those from HEAD after running it.
+- Colress at One Island's Center (after the Shadow story's Unova chapter) gives the N-Solarizer with Solgaleo in the
+  party, the N-Lunarizer with Lunala (PW_Shadow_EventScript_PcColressAgain; text ShadowU11_07-10), else the old
+  Unity Splicers talk.
+- The SwSh Ultimate Plus "Tower of Members" prize room (WildArea_7_Swsh, reached by beating the Channeler in
+  Postwick_152): one pick per tower win, now rare Galar items (Exp. Candy XL x3, Dynamax Candy x3, Wishing Piece,
+  Armorite/Dynite Ore x5, Max Mushrooms, Max Honey, Ability Patch, Gold Bottle Cap, Galarica Wreath) instead of form
+  items; its Greninja and Zarude battles are gone. Every old prize has another source.
+- The Corviknight taxi birds (38 objects on *_Swsh maps) use Corviknight's sprite; the hack's Ho-Oh slot fell back
+  to Lugia. swsh_gen.py maps HO_OH to Corviknight.
+- Gen 3 overworlds the owner supplied for Cheren, Bianca, Ghetsis, Colress, Juniper and Plasma Grunts:
+  OBJ_EVENT_GFX_PW_SIDE_<NAME> (side_story_gfx.py SUPPLIED). Use them outside Unova (the owner's rule); Colress at
+  One Island uses his. Still Gen V outside Unova: Looker at One Island, the plane/train attendants on roofs.
+- Still to place (the owner's plan): Meloetta (Master Rank contests after 3 categories won), Zarude (static, Isle of
+  Armor) and Dada Zarude (Survival Area scene), a single Manaphy Egg (Unova's underwater ruins, one of the two
+  Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Marshadow (Celestial Tower after the Unova League,
+  Marshal + Shauntal double), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
+  saved for the next Shadow story.
 ## Kalos update (Parts 1-2 built: the meeting, Team MZ's room, the Royale to Rank A; Part 3, Hyperspace, next)
 - After Johto's Indigo League: Taunie (Urbain if the player is Paxton) in a Goldenrod street, Team MZ's room
   (Paxton/Harmony if player is Paxton, Naveen, Lida, Korrina), honorary membership, a moment for AZ.

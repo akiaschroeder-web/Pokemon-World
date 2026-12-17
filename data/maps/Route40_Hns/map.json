@@ -401,5 +401,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 26,
+      "y": 43,
+      "elevation": 0,
+      "item": "ITEM_DRAGALGITE",
+      "flag": "(FLAG_HIDDEN_ITEMS_START + PW_HIDDEN_ITEM_ID_BASE_2 + 28)",
+      "pw_megas": true
+    }
+  ]
 }

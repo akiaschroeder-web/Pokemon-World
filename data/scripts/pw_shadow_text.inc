@@ -6332,6 +6332,40 @@ PW_Text_ShadowU11_05::
 	.string "They merge. I could study this forever.\l"
 	.string "Mable says I already have.$"
 
+PW_Text_ShadowU11_07::
+	.string "Colress: Is that Solgaleo? The Pokémon\n"
+	.string "that devours the sun's light… I never\l"
+	.string "thought I'd see one so close!\p"
+	.string "Colress: Necrozma craves that light. In\n"
+	.string "Alola they built a device that lets\l"
+	.string "Necrozma take it, and give it back.\p"
+	.string "Colress: I made one of my own from\n"
+	.string "their notes. Here, it's of more use to\l"
+	.string "you than to my shelf.$"
+
+PW_Text_ShadowU11_08::
+	.string "{PLAYER} received the N-Solarizer!\p"
+	.string "Colress: Use it on Necrozma with\n"
+	.string "Solgaleo in your party. Use it again to\l"
+	.string "set Solgaleo free.$"
+
+PW_Text_ShadowU11_09::
+	.string "Colress: Is that Lunala? The Pokémon\n"
+	.string "that drinks in the moon's light…\l"
+	.string "Splendid! Simply splendid!\p"
+	.string "Colress: Necrozma craves that light. In\n"
+	.string "Alola they built a device that lets\l"
+	.string "Necrozma take it, and give it back.\p"
+	.string "Colress: I made one of my own from\n"
+	.string "their notes. Here, it's of more use to\l"
+	.string "you than to my shelf.$"
+
+PW_Text_ShadowU11_10::
+	.string "{PLAYER} received the N-Lunarizer!\p"
+	.string "Colress: Use it on Necrozma with Lunala\n"
+	.string "in your party. Use it again to set\l"
+	.string "Lunala free.$"
+
 PW_Text_ShadowU11_06::
 	.string "Looker: {PLAYER}! Our table grows! Soon\n"
 	.string "we will need a second table!\p"
