@@ -3,6 +3,9 @@
 // mapjson.cpp
 
 #include <iostream>
+#include <unistd.h>
+#include <cstdio>
+#include <sstream>
 using std::cout; using std::endl;
 
 #include <string>
@@ -58,15 +61,30 @@ string read_text_file(string filepath) {
     return text;
 }
 
+// Pokémon World: make runs some mapjson commands twice at once (a rule with several targets, under -j), and
+// they rewrite the same files (src/data/heal_locations.json): unchanged text isn't written again, and new text
+// goes to a temporary file renamed over the old one, so a reader never sees a file half-written.
 void write_text_file(string filepath, string text) {
-    ofstream out_file(filepath, std::ofstream::binary);
+    {
+        ifstream in_file(filepath, std::ifstream::binary);
+        if (in_file.is_open()) {
+            std::stringstream old;
+            old << in_file.rdbuf();
+            if (old.str() == text)
+                return;
+        }
+    }
+    string tmp_path = filepath + ".tmp" + std::to_string((long)getpid());
+    ofstream out_file(tmp_path, std::ofstream::binary);
 
     if (!out_file.is_open())
-        FATAL_ERROR("Cannot open file %s for writing.\n", filepath.c_str());
+        FATAL_ERROR("Cannot open file %s for writing.\n", tmp_path.c_str());
 
     out_file << text;
 
     out_file.close();
+    if (std::rename(tmp_path.c_str(), filepath.c_str()) != 0)
+        FATAL_ERROR("Cannot write file %s.\n", filepath.c_str());
 }
 
 
