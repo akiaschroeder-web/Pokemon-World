@@ -2,7 +2,9 @@
 #include "event_data.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "pokedex.h"
 #include "pokemon.h"
+#include "script.h"
 #include "random.h"
 #include "regions.h"
 #include "wild_encounter.h"
@@ -189,4 +191,18 @@ u16 PW_EvoForm(u16 target, u32 personality)
     if (target == SPECIES_VIVILLON_ICY_SNOW)
         return PICK(sVivillon, (personality >> 8) ^ (personality >> 24));
     return target;
+}
+
+// Kagero's challenge (data/scripts/pw_greninja.inc): the player's lone Greninja becomes Greninja with Battle Bond
+void PW_GreninjaBattleBond(struct ScriptContext *ctx)
+{
+    struct Pokemon *mon = &gPlayerParty[0];
+    u16 species = SPECIES_GRENINJA_BATTLE_BOND;
+
+    if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_GRENINJA)
+        return;
+    SetMonData(mon, MON_DATA_SPECIES, &species);
+    CalculateMonStats(mon);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
 }

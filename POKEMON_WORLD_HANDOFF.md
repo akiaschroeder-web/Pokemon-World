@@ -381,6 +381,10 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
 - Gen 3 overworlds the owner supplied for Cheren, Bianca, Ghetsis, Colress, Juniper and Plasma Grunts:
   OBJ_EVENT_GFX_PW_SIDE_<NAME> (side_story_gfx.py SUPPLIED). Use them outside Unova (the owner's rule); Colress at
   One Island uses his. Still Gen V outside Unova: Looker at One Island, the plane/train attendants on roofs.
+- Kagero's Greninja challenge (Ever Grande City, beside the path to the League door; data/scripts/pw_greninja.inc,
+  trainer + person in story_world.py): carry one Greninja and nothing else, beat his six Lv 50 Greninja, and it
+  becomes SPECIES_GRENINJA_BATTLE_BOND (PW_GreninjaBattleBond in src/pw_forms.c). Repeatable for another Greninja.
+  story_world.py's mon() now writes moves after the IVs (the party format needs that).
 - Still to place (the owner's plan): Meloetta (Master Rank contests after 3 categories won), Zarude (static, Isle of
   Armor) and Dada Zarude (Survival Area scene), a single Manaphy Egg (Unova's underwater ruins, one of the two
   Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Marshadow (Celestial Tower after the Unova League,

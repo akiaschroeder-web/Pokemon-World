@@ -30,7 +30,7 @@ def mon(species, level, item=None, tera=None, extra=()):
     lines = [f'{species}' + (f' @ {item}' if item else ''), f'Level: {level}']
     if tera:
         lines.append(f'Tera Type: {tera}')
-    lines += list(extra) + [IV31]
+    lines += [e for e in extra if not e.startswith('- ')] + [IV31] + [e for e in extra if e.startswith('- ')]   # moves last
     return '\n'.join(lines)
 
 
@@ -160,6 +160,16 @@ TRAINERS = [
             [mon('SPECIES_FURRET', 58), mon('SPECIES_ARCANINE', 59)]),
     trainer('TRAINER_PW_POSSESSED_BEAUTY', 'Odette', 'TRAINER_CLASS_BEAUTY', 'TRAINER_PIC_BEAUTY', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
             [mon('SPECIES_WIGGLYTUFF', 59), mon('SPECIES_MUK', 60)]),
+    # Ever Grande City, by the League's door: Kagero, whose six Greninja test a trainer carrying a single Greninja;
+    # beating them turns the player's Greninja's ability to Battle Bond (data/scripts/pw_greninja.inc)
+    trainer('TRAINER_PW_GRENINJA_MASTER', 'Kagero', 'TRAINER_CLASS_NINJA_BOY', 'TRAINER_PIC_NINJA_BOY', 'Male',
+            'TRAINER_ENCOUNTER_MUSIC_MALE', [
+                mon('SPECIES_GRENINJA', 50, 'Mystic Water', extra=('Ability: Torrent', 'Nature: Modest', '- Hydro Pump', '- Dark Pulse', '- Ice Beam', '- Extrasensory')),
+                mon('SPECIES_GRENINJA', 50, 'Focus Sash', extra=('Ability: Protean', 'Nature: Jolly', '- Spikes', '- Toxic Spikes', '- Taunt', '- Water Shuriken')),
+                mon('SPECIES_GRENINJA', 50, 'Life Orb', extra=('Ability: Protean', 'Nature: Naive', '- Gunk Shot', '- Low Kick', '- U-turn', '- Ice Beam')),
+                mon('SPECIES_GRENINJA', 50, 'Leftovers', extra=('Ability: Torrent', 'Nature: Timid', '- Surf', '- Grass Knot', '- Dark Pulse', '- Substitute')),
+                mon('SPECIES_GRENINJA', 50, 'Expert Belt', extra=('Ability: Protean', 'Nature: Adamant', '- Night Slash', '- Aerial Ace', '- Shadow Sneak', '- Waterfall')),
+                mon('SPECIES_GRENINJA', 50, 'Choice Specs', extra=('Ability: Protean', 'Nature: Timid', '- Water Shuriken', '- Hydro Pump', '- Dark Pulse', '- Ice Beam'))]),
 ]
 
 # ---------------------------------------------------------------- battle partners
@@ -414,6 +424,9 @@ SPROUT_BLOCKERS = [('SproutTower_1F_Hns', 10, 2, 'OBJ_EVENT_GFX_LASS'), ('Sprout
 for k, (m, x, y, gfx) in enumerate(SPROUT_BLOCKERS):
     PEOPLE.setdefault(m, []).append((f'SPROUT_BLOCKER_{k}', gfx, x, y, 'MOVEMENT_TYPE_FACE_DOWN',
                                      f'PW_Story_EventScript_SproutBlocker{k}', f'FLAG_STORY_VIS_SPROUT_BLOCKER + {k}'))
+# Ever Grande City: Kagero, beside the path to the League's door (data/scripts/pw_greninja.inc)
+PEOPLE.setdefault('EverGrandeCity', []).append(('GRENINJA_MASTER', 'OBJ_EVENT_GFX_NINJA_BOY', 22, 12, 'MOVEMENT_TYPE_FACE_LEFT',
+                                                'PW_Greninja_EventScript_Kagero', '0'))
 # (map, object index) -> (its own flag, the story's): the story's flag reads the own one too (src/pw_story.c)
 FLAGS = {('Unova2_NimbasaCity', 6): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_INGO'),
          ('Unova2_NimbasaCity', 7): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_EMMET')}

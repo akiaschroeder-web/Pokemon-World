@@ -1176,3 +1176,72 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 SPECIES_MUK
 Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_PW_GRENINJA_MASTER ===
+Name: Kagero
+Class: TRAINER_CLASS_NINJA_BOY
+Pic: TRAINER_PIC_NINJA_BOY
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_GRENINJA @ Mystic Water
+Level: 50
+Ability: Torrent
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Extrasensory
+
+SPECIES_GRENINJA @ Focus Sash
+Level: 50
+Ability: Protean
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Toxic Spikes
+- Taunt
+- Water Shuriken
+
+SPECIES_GRENINJA @ Life Orb
+Level: 50
+Ability: Protean
+Nature: Naive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Low Kick
+- U-turn
+- Ice Beam
+
+SPECIES_GRENINJA @ Leftovers
+Level: 50
+Ability: Torrent
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Grass Knot
+- Dark Pulse
+- Substitute
+
+SPECIES_GRENINJA @ Expert Belt
+Level: 50
+Ability: Protean
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Slash
+- Aerial Ace
+- Shadow Sneak
+- Waterfall
+
+SPECIES_GRENINJA @ Choice Specs
+Level: 50
+Ability: Protean
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Water Shuriken
+- Hydro Pump
+- Dark Pulse
+- Ice Beam

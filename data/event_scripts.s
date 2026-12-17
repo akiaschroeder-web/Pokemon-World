@@ -1060,6 +1060,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_story_hisui.inc"
 	.include "data/scripts/pw_story_ursaluna.inc"
 	.include "data/scripts/pw_story_ogerpon.inc"
+	.include "data/scripts/pw_greninja.inc"
 	.include "data/scripts/pw_story_terapagos.inc"
 	.include "data/scripts/pw_paldea_text.inc"
 	.include "data/scripts/pw_side_text.inc"
