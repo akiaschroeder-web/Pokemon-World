@@ -422,6 +422,22 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   Hoopa caught Unbound reverts to Confined (PW_HoopaConfined).
 - Reveal Glass: Black 2's own event at the Abundant Shrine.
 
+## Partner Pikachu and Eevee starters (Dec 17, 2026; src/pw_partner_starters.c, data/scripts/pw_partner_starters.inc)
+- In Oak's (FireRed) and Elm's (Heart & Soul) labs, talking to the professor while the three balls are on the table
+  makes them admit to two more: Let's Go's partner Pikachu and Eevee (SPECIES_PIKACHU_STARTER, SPECIES_EEVEE_STARTER),
+  set on the floor at 5,2 and 7,2 (FLAG_TEMP_1D/1E hide them; FLAG_PW_PARTNERS_SHOWN_KANTO/JOHTO keep them shown
+  while the choice is open). Both labs' map.json and scripts.inc are hand-edited for this.
+- VAR_PW_PARTNER_STARTERS: bits 0-1 the player's partner from Oak, 2-3 from Elm, 4-5 Blue's (1 Pikachu, 2 Eevee).
+- Kanto: Oak hands Blue the other partner. VAR_KT_STARTER_MON = 2, so every Blue battle uses FireRed's Squirtle
+  teams; PW_SwapBlueStarter (CreateNPCTrainerPartyFromTrainer, FillPartnerParty) swaps his starter line for his
+  partner, which never evolves (as Let's Go's rival's), with its own level-up moves.
+- Johto: VAR_HNS_STARTER_MON = 1, so Silver steals Totodile and has his Feraligatr teams. Blue gets the partner
+  Eevee if he has no starter yet (the player hadn't chosen in Kanto).
+- Blue's starter (PW_BlueStarterLine): his partner; else Kanto's choice; else Squirtle (the player never chose in
+  Kanto). The swap also turns his other-starter teams into that line, and picks the Shadow story's Blue partner
+  (PW_BluePartnerTrainer). A partner starter gets no Mega Stones from the starter gifts.
+- Not offered in the visitor scenes (the starter bag).
+
 ## 120 people per map (Dec 16, 2026; the save grew a sector)
 - OBJECT_EVENT_TEMPLATES_COUNT is 120 (it was the GBA's 64; local ids 127+ are special, so it stays under that).
   Goldenrod (74), Route 41 (66) and Galar's Route 9 (68) were over 64, and loading them wrote the extra object

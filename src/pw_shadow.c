@@ -1118,16 +1118,6 @@ static u32 VesperBird(void)
     return (FlagGet(FLAG_SHADOW_K10_BIRD_1) ? 1 : 0) + (FlagGet(FLAG_SHADOW_K10_BIRD_2) ? 2 : 0);
 }
 
-// Blue's starter: the one strong against the player's (Kanto's choice; a player who started elsewhere: Charizard)
-static u32 BluePartner(void)
-{
-    switch (VarGet(VAR_KT_STARTER_MON))
-    {
-    case 1:  return PARTNER_PW_SHADOW_BLUE_VENUSAUR;    // the player took Squirtle
-    case 2:  return PARTNER_PW_SHADOW_BLUE_BLASTOISE;   // Charmander
-    default: return PARTNER_PW_SHADOW_BLUE_CHARIZARD;   // Bulbasaur
-    }
-}
 
 // callnative (like setmultitrainerbattle): Vesper (her Boss bird's version) against the player and Blue.
 // .4byte her defeat text
@@ -1138,7 +1128,7 @@ void PW_ShadowSetVesperBattle(struct ScriptContext *ctx)
     TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)ScriptReadWord(ctx);
     TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
     TRAINER_BATTLE_PARAM.defeatTextB = NULL;
-    gPartnerTrainerId = TRAINER_PARTNER(BluePartner());
+    gPartnerTrainerId = TRAINER_PARTNER(PW_BluePartnerTrainer());
 }
 
 static bool32 IsVesperBattle(void)

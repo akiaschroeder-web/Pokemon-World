@@ -2409,6 +2409,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
         GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
     }
     Free(trainerGen);
+    PW_SwapBlueStarter(sPwCurrentTrainerId, trainer, party, monsCount);                         // Pokémon World: Blue's starter
     PW_ScaleRivalParty(sPwCurrentTrainerId, party, monsCount, trainer, monIndices);   // Pokémon World: a visitor's rival
     PW_StoryScaleParty(sPwCurrentTrainerId, party, monsCount);                         // the Paldea story's level bands
     PW_ApplyTrainerGimmicks(sPwCurrentTrainerId, party, monsCount, trainer);           // Mega, Z-Moves, Gigantamax

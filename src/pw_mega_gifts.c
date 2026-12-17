@@ -138,13 +138,13 @@ void PW_MegaStarterStones(void)
     switch (region)
     {
     case REGION_KANTO:   // FireRed: 0 Bulbasaur, 1 Squirtle, 2 Charmander
-        v = VarGet(VAR_KT_STARTER_MON);
+        v = (VarGet(VAR_PW_PARTNER_STARTERS) & 3) ? 3 : VarGet(VAR_KT_STARTER_MON);   // (a partner from Oak: none)
         if (v == 0)      { starter = SPECIES_BULBASAUR;  a = ITEM_VENUSAURITE; }
         else if (v == 1) { starter = SPECIES_SQUIRTLE;   a = ITEM_BLASTOISINITE; }
         else if (v == 2) { starter = SPECIES_CHARMANDER; a = ITEM_CHARIZARDITE_X; b = ITEM_CHARIZARDITE_Y; }
         break;
     case REGION_JOHTO:   // 0 Chikorita, 1 Cyndaquil, 2 Totodile
-        v = VarGet(VAR_HNS_STARTER_MON);
+        v = (VarGet(VAR_PW_PARTNER_STARTERS) & 0xC) ? 3 : VarGet(VAR_HNS_STARTER_MON);   // (a partner from Elm: none)
         if (v == 0)      { starter = SPECIES_CHIKORITA; a = ITEM_MEGANIUMITE; }
         else if (v == 2) { starter = SPECIES_TOTODILE;  a = ITEM_FERALIGITE; }
         break;

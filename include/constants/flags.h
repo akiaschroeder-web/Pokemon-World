@@ -1760,6 +1760,8 @@
 #define FLAG_PW_UNOVA2_BIANCA_CALL                  (PW_FLAGS_START + 0xE2)   // Bianca called you to Aspertia
 #define FLAG_PW_UNOVA2_CLEAR                        (PW_FLAGS_START + 0xE3)   // Black 2's League beaten
 #define FLAG_PW_N_KEPT_DRAGON                       (PW_FLAGS_START + 0xE4)   // the player let N keep Zekrom at Dragonspiral Tower
+#define FLAG_PW_PARTNERS_SHOWN_KANTO                (PW_FLAGS_START + 0xE5)   // Oak admitted to the partner Pikachu and Eevee
+#define FLAG_PW_PARTNERS_SHOWN_JOHTO                (PW_FLAGS_START + 0xE6)   // Elm did
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

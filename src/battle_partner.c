@@ -1,5 +1,6 @@
 #include "global.h"
 #include "pw_story.h"
+#include "pokemon_world.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_partner.h"
@@ -47,6 +48,7 @@ void FillPartnerParty(u16 trainerId)
         {
             GenerateMonFromTrainerMon(&gParties[B_TRAINER_PARTNER][i], &partner->party[i], &partnerGen);
         }
+        PW_SwapBlueStarter(trainerId, partner, gParties[B_TRAINER_PARTNER], i);   // Pokémon World: Blue's starter
         PW_StoryScaleParty(trainerId, gParties[B_TRAINER_PARTNER], i);   // Pokémon World: the Paldea story's level bands
     }
     else if (trainerId == TRAINER_EREADER)

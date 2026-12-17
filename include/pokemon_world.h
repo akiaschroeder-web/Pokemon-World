@@ -127,6 +127,8 @@ u16 PW_GetVisitorGymTeam(u16 trainerId);   // src/pw_ace_gimmicks.c: a Gym Leade
 enum Region PW_GetScaledVillainRegion(u16 trainerId, const struct Trainer *trainer);
 void PW_ApplyTrainerGimmicks(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer);
 void PW_ApplyFrontierBrainGimmicks(struct Pokemon *party, u32 count, u32 facility, u32 symbol);
+void PW_SwapBlueStarter(u16 trainerId, const struct Trainer *trainer, struct Pokemon *party, u32 count);   // src/pw_partner_starters.c
+u32 PW_BluePartnerTrainer(void);
 void PW_ScaleRivalParty(u16 trainerId, struct Pokemon *party, u32 count, const struct Trainer *trainer, const u32 *monIndices);   // src/pw_rival_scaling.c
 void PW_UpdateVisitor(void);                 // on every map load: sets the flag on the first visit
 void PW_StoreStarterChoice(u16 choice);      // the starter bag's choice, into the region's own starter var

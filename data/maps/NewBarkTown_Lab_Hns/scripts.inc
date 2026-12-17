@@ -67,6 +67,7 @@ NewBarkTown_Lab_Hns_EventScript_ElmVisitorChat::
 	end
 
 NewBarkTown_Lab_Hns_OnTransition::
+	call PW_Partner_EventScript_ElmLabBalls   @ Pokémon World: the partner Pikachu and Eevee
 	call NewBarkTown_Lab_Hns_EventScript_CheckVisitor
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 6, NewBarkTown_Lab_Hns_EventScript_ElmAtComputer
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 2, NewBarkTown_Lab_Hns_EventScript_ElmAtComputer
@@ -147,7 +148,7 @@ NewBarkTown_Lab_Hns_EventScript_Elm::
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 3, CopNewBarkTown_Lab_EventScript_ElmState2_Hns
 	call NewBarkTown_Lab_Hns_EventScript_CheckGotJohtoStarter
 	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_Hns_EventScript_MrPokemon
-	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 1, NewBarkTown_Lab_Hns_EventScript_ElmChoosePokemon
+	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 1, PW_Partner_EventScript_ElmAdmits   @ Pokémon World (was ElmChoosePokemon)
 	end
 
 NewBarkTown_Lab_Hns_EventScript_ElmAideIsWaiting::
@@ -315,6 +316,7 @@ NewBarkTown_Lab_Hns_EventScript_ChoseStarter::
 	@ Pokémon World: removed (callnative EnableStaticRandomizer)
 	hidemonpic
 	removeobject VAR_LAST_TALKED
+	call PW_Partner_EventScript_PutAwayHg   @ Pokémon World
 	msgbox NewBarkTown_Lab_Hns_Text_ChoseStarter, MSGBOX_DEFAULT
 	givemon PLAYER_STARTER_SPECIES, 5
 	copyvar VAR_0x8006, VAR_RESULT @ Pokémon World: party or PC, for the nickname
