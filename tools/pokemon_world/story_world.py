@@ -427,6 +427,8 @@ for k, (m, x, y, gfx) in enumerate(SPROUT_BLOCKERS):
 # Ever Grande City: Kagero, beside the path to the League's door (data/scripts/pw_greninja.inc)
 PEOPLE.setdefault('EverGrandeCity', []).append(('GRENINJA_MASTER', 'OBJ_EVENT_GFX_NINJA_BOY', 22, 12, 'MOVEMENT_TYPE_FACE_LEFT',
                                                 'PW_Greninja_EventScript_Kagero', '0'))
+# (map, x, y) -> (the story's script, the sign's own): a sign that runs a story script first (it goes on to its own)
+BG_WRAPS = {('IlexForest_Hns', 32, 36): ('PW_Story_EventScript_IlexShrine', 'IlexForest_Hns_EventScript_Shrine')}
 # (map, object index) -> (its own flag, the story's): the story's flag reads the own one too (src/pw_story.c)
 FLAGS = {('Unova2_NimbasaCity', 6): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_INGO'),
          ('Unova2_NimbasaCity', 7): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_EMMET')}
@@ -487,7 +489,7 @@ def ours(e):
 
 
 def place():
-    for m in sorted(set(PEOPLE) | set(TRIGGERS) | {k[0] for k in WRAPS} | {k[0] for k in FLAGS}):
+    for m in sorted(set(PEOPLE) | set(TRIGGERS) | {k[0] for k in WRAPS} | {k[0] for k in FLAGS} | {k[0] for k in BG_WRAPS}):
         p = f'data/maps/{m}/map.json'
         j = kw.load_json(p)
         w, h, cells, _ = kw.blocks(m)
@@ -515,6 +517,11 @@ def place():
             if fm == m:
                 assert j['object_events'][k]['flag'] in (own, new), (m, k, j['object_events'][k]['flag'])
                 j['object_events'][k]['flag'] = new
+        for (bm, x, y), (new, own) in BG_WRAPS.items():
+            if bm == m:
+                b = next(b for b in j['bg_events'] if (b['x'], b['y']) == (x, y))
+                assert b['script'] in (new, own), (m, x, y, b['script'])
+                b['script'] = new
         kw.save_json(p, j)
 
 

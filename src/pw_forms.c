@@ -9,6 +9,8 @@
 #include "regions.h"
 #include "wild_encounter.h"
 #include "constants/map_types.h"
+#include "constants/moves.h"
+#include "constants/pw_story.h"
 #include "constants/species.h"
 
 // Pokémon World: forms the base tables don't give.
@@ -205,4 +207,30 @@ void PW_GreninjaBattleBond(struct ScriptContext *ctx)
     CalculateMonStats(mon);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+}
+
+// Ilex Forest's shrine (data/scripts/pw_pichu.inc). VAR_RESULT: 1 a Pichu leads and the white Pichu isn't caught yet;
+// 2 the white Pichu leads and the Spiky-eared Pichu isn't caught yet; 0 otherwise (the shrine's own script)
+void PW_PichuShrineLead(struct ScriptContext *ctx)
+{
+    u16 lead = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG);
+
+    gSpecialVar_Result = 0;
+    if (lead == SPECIES_PICHU && !FlagGet(FLAG_PW_PICHU_WHITE_CAUGHT))
+        gSpecialVar_Result = 1;
+    else if (lead == SPECIES_PICHU_WHITE && !FlagGet(FLAG_PW_PICHU_SPIKY_CAUGHT))
+        gSpecialVar_Result = 2;
+}
+
+// the shrine's Pichu's moves (after setwildbattle): the Spiky-eared one's are the original event's
+void PW_PichuShrineMoves(struct ScriptContext *ctx)
+{
+    static const u16 sSpiky[MAX_MON_MOVES] = {MOVE_HELPING_HAND, MOVE_VOLT_TACKLE, MOVE_SWAGGER, MOVE_PAIN_SPLIT};
+    static const u16 sWhite[MAX_MON_MOVES] = {MOVE_VOLT_TACKLE, MOVE_HELPING_HAND, MOVE_SWEET_KISS, MOVE_NASTY_PLOT};
+    struct Pokemon *mon = &gEnemyParty[0];
+    const u16 *moves = GetMonData(mon, MON_DATA_SPECIES) == SPECIES_PICHU_WHITE ? sWhite : sSpiky;
+    u32 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(mon, moves[i], i);
 }

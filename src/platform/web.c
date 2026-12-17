@@ -1103,10 +1103,24 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugObjects(int unused)
     printf("[obj] %u active\n", n);
 }
 
-// The harness: win the current battle (it ends after the next action is chosen)
-EMSCRIPTEN_KEEPALIVE void Web_DebugWinBattle(int unused)
+// The harness: win the current battle (it ends after the next action is chosen); 7 (B_OUTCOME_CAUGHT): catch
+// the wild Pokémon instead (it joins the party)
+EMSCRIPTEN_KEEPALIVE void Web_DebugWinBattle(int outcome)
 {
-    gBattleOutcome = B_OUTCOME_WON;
+    if (outcome == B_OUTCOME_CAUGHT)
+        GiveCapturedMonToPlayer(&gEnemyParty[0]);
+    gBattleOutcome = outcome == B_OUTCOME_CAUGHT ? B_OUTCOME_CAUGHT : B_OUTCOME_WON;
+}
+
+// The harness: swap the party's lead with another slot
+EMSCRIPTEN_KEEPALIVE void Web_DebugSwapLead(int slot)
+{
+    struct Pokemon tmp;
+    if (slot <= 0 || slot >= PARTY_SIZE)
+        return;
+    tmp = gPlayerParty[0];
+    gPlayerParty[0] = gPlayerParty[slot];
+    gPlayerParty[slot] = tmp;
 }
 
 #include "battle_gimmick.h"

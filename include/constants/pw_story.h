@@ -60,6 +60,8 @@
                                                                     // knocked out), Pecharunt (the same), Wo-Chien, Chien-Pao, Ting-Lu,
                                                                     // Chi-Yu (caught); PW_SIDE_STATIC_* order
 #define FLAG_PW_HISUI_ELDER_FLUTE       (FLAG_STORY_START + 0x2B)   // the Azure Flute given back to the elder
+#define FLAG_PW_PICHU_SPIKY_CAUGHT      (FLAG_STORY_START + 0x41)   // Ilex Forest's shrine: the Spiky-eared Pichu caught (after the white one)
+#define FLAG_PW_PICHU_WHITE_CAUGHT      (FLAG_STORY_START + 0x42)   // Ilex Forest's shrine: the white Pichu caught
 
 // ---------------------------------------------------------------- computed flags (src/pw_story.c, PW_StoryVisFlag)
 // "hidden" for a person, "fires" for a trigger (a trigger's var_value is 0: it runs while the flag reads FALSE)

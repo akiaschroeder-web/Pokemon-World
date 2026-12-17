@@ -92,6 +92,7 @@ static const u16 sRaticateFormSpeciesIdTable[] = {
 static const u16 sPichuFormSpeciesIdTable[] = {
     SPECIES_PICHU,
     SPECIES_PICHU_SPIKY_EARED,
+    SPECIES_PICHU_WHITE,   // Pokémon World: white
     FORM_SPECIES_END,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -120,6 +121,23 @@ static const u16 sPikachuFormSpeciesIdTable[] = {
     SPECIES_PIKACHU_GMAX,
 #endif
     SPECIES_PIKACHU_STARTER,
+    SPECIES_PIKACHU_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_COSPLAY_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_ROCK_STAR_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_BELLE_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_POP_STAR_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_PHD_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_LIBRE_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_ORIGINAL_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_HOENN_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_SINNOH_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_UNOVA_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_KALOS_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_ALOLA_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_PARTNER_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_WORLD_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_GMAX_WHITE,   // Pokémon World: white
+    SPECIES_PIKACHU_STARTER_WHITE,   // Pokémon World: white
     FORM_SPECIES_END,
 };
 
@@ -132,6 +150,10 @@ static const u16 sRaichuFormSpeciesIdTable[] = {
     SPECIES_RAICHU_MEGA_X,
     SPECIES_RAICHU_MEGA_Y,
 #endif
+    SPECIES_RAICHU_WHITE,   // Pokémon World: white
+    SPECIES_RAICHU_ALOLA_WHITE,   // Pokémon World: white
+    SPECIES_RAICHU_MEGA_X_WHITE,   // Pokémon World: white
+    SPECIES_RAICHU_MEGA_Y_WHITE,   // Pokémon World: white
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_PIKACHU

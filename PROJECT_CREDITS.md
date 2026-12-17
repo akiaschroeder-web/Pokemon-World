@@ -206,4 +206,5 @@ projects above and the people they credit. Update both together.
 - The Unova Shadow chapter's partner backs (`graphics/trainers/back_pics/pw_shadow_{cheren,bianca,hugh,n}.png`): Cheren's, Bianca's and Hugh's are Pokémon Black 2's own battle backs (Game Freak), read from the game's data by `tools/pokemon_world/bw/backpics.py`'s figure reader. N's is the back drawn on the owner-given N sheet (`graphics/side_story_wip/source/n_gen3.png`; artist not marked): its standing frame and three throw frames, shrunk 80 -> 64 by `tools/pokemon_world/side_story_gfx.py`
 - The Badge Case's eight Paldean Gym Badges (`graphics/badge_case/paldea.png`): the owner's 16x16 pixel art
   (`tools/pokemon_world/badge_art/paldea_badges.jpg`), read back to its native pixels by `tools/pokemon_world/badge_art/make.py`
+- The white Pikachu family (`graphics/pokemon/{pichu,pikachu,raichu}/**/white/`): palettes and icons recoloured for Pokémon World by `tools/pokemon_world/white_pikachu.py` from each form's own sprites (the pokeemerald-expansion graphics, Game Freak originals); the owner's design
 - <YOUR TEAM HERE>

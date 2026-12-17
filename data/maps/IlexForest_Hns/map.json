@@ -785,7 +785,7 @@
       "y": 36,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "IlexForest_Hns_EventScript_Shrine"
+      "script": "PW_Story_EventScript_IlexShrine"
     },
     {
       "type": "sign",

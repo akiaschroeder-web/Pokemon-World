@@ -161,6 +161,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     #include "species_info/gen_8_families.h"
     #include "species_info/gen_9_families.h"
     #include "species_info/pokestar.h"   // Pokémon World: Pokéstar Studios' props and characters (bw/b2_pokestar.py)
+    #include "species_info/pw_white.h"   // Pokémon World: the white Pikachu family (white_pikachu.py)
 
     [SPECIES_EGG] =
     {

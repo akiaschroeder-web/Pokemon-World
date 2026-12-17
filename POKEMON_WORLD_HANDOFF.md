@@ -390,6 +390,20 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Marshadow (Celestial Tower after the Unova League,
   Marshal + Shauntal double), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
   saved for the next Shadow story.
+- The white Pikachu family (the owner's design: a ghostly-white separate form, not a shiny):
+  SPECIES_<FORM>_WHITE for Pichu, Pikachu and every Pikachu form (cosplay, caps, Partner, Gigantamax), Raichu,
+  Alolan Raichu and Mega Raichu X/Y. tools/pokemon_world/white_pikachu.py makes the white palettes (normal, shiny,
+  overworld) and icons in graphics/pokemon/<form>/white/ and registers everything: species.h, the graphics,
+  species_info/pw_white.h (the originals' entries on the white graphics), the form tables, white form-change
+  tables (Gigantamax/Mega go white -> white) and the Z-Crystal rows. Re-run it after changing an original entry.
+  Mega Raichu Y keeps its yellow mane (the owner likes it). `--preview out.png` draws a check sheet.
+- Ilex Forest's shrine (data/scripts/pw_pichu.inc; the sign wrapped by story_world.py BG_WRAPS): a Pichu leading
+  the party draws out the white Pichu (Lv 30); with the white Pichu leading, the Spiky-eared Pichu comes (Lv 30,
+  Helping Hand/Volt Tackle/Swagger/Pain Split). The player keeps both; FLAG_PW_PICHU_WHITE_CAUGHT,
+  FLAG_PW_PICHU_SPIKY_CAUGHT. Spiky-eared Pichu now has stats near Raichu's (55/85/50/85/75/105) and uses the
+  Light Ball and Pikanium Z. story_world.py also reorders Ilex Forest's objects: restore the map from HEAD and keep
+  only the shrine sign's script change.
+- Test helpers: Web_DebugWinBattle(7) catches the wild Pokémon; Web_DebugSwapLead(slot).
 ## Kalos update (Parts 1-2 built: the meeting, Team MZ's room, the Royale to Rank A; Part 3, Hyperspace, next)
 - After Johto's Indigo League: Taunie (Urbain if the player is Paxton) in a Goldenrod street, Team MZ's room
   (Paxton/Harmony if player is Paxton, Naveen, Lida, Korrina), honorary membership, a moment for AZ.
