@@ -921,6 +921,40 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugOutfit(int packed)
 // Pokémon World: a wild battle with `species` at level 5 (to see the player's battle pictures).
 #include "battle_setup.h"
 // species | 0x10000: a Max Raid (Galar's, Swsh_StartRaidBattle); level in bits 17-23 (5 if none)
+#include "pokedex.h"
+// the cutscene effects (src/pw_story.c), straight from the test driver: packed & 0xFF the effect (1 sparkles,
+// 2 the scent, 3 pop out, 4 float to the player, 5 un-invert), >> 8 the local id (or on/off), >> 16 the colour,
+// >> 20 the pattern; 9 sets the white Pichu caught
+EMSCRIPTEN_KEEPALIVE void Web_DebugFx(int packed)
+{
+    extern void PW_SceneSparkles(void), PW_SceneScent(void), PW_ScenePopOut(void), PW_SceneFloatToPlayer(void),
+                PW_SceneUninvert(void);
+    gSpecialVar_0x8004 = (packed >> 8) & 0xFF;
+    gSpecialVar_0x8005 = 14;
+    gSpecialVar_0x8006 = (packed >> 16) & 0xF;
+    gSpecialVar_0x8007 = (packed >> 20) & 0xF;
+    switch (packed & 0xFF)
+    {
+    case 1: PW_SceneSparkles(); break;
+    case 2: gSpecialVar_0x8005 = 4; PW_SceneScent(); break;
+    case 3: PW_ScenePopOut(); break;
+    case 4: PW_SceneFloatToPlayer(); break;
+    case 5: PW_SceneUninvert(); break;
+    case 9: FlagSet(FLAG_PW_PICHU_WHITE_CAUGHT); break;
+    }
+}
+
+// the first n National Dex entries seen and caught
+EMSCRIPTEN_KEEPALIVE void Web_DebugDexFill(int n)
+{
+    for (int i = 1; i <= n && i < NATIONAL_DEX_COUNT; i++)
+    {
+        GetSetPokedexFlag(i, FLAG_SET_SEEN);
+        GetSetPokedexFlag(i, FLAG_SET_CAUGHT);
+    }
+    printf("[dex] caught %d\n", GetNationalPokedexCount(FLAG_GET_CAUGHT));
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugWildBattle(int species)
 {
     u32 level = (species >> 17) & 0x7F;

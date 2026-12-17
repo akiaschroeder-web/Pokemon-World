@@ -26,7 +26,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PalletTown_Lab_Hns_EventScript_Oak",
+      "script": "PW_KeyItems_EventScript_ProfOakHg",
       "flag": "FLAG_SHADOW_VIS_OAK_LAB_HG"
     },
     {

@@ -1830,6 +1830,7 @@
 #define FLAG_KALOS_BACK_DONE                    (FLAG_KALOS_START + 0x61)   // ... seen (the Hyperspace Ring given)
 // Part 5, the roof
 #define FLAG_KALOS_TALK_DONE                    (FLAG_KALOS_START + 0x62)   // {HERO}'s talk in the room: everyone's on the roof
+#define FLAG_KALOS_PRISON_BOTTLE                (FLAG_KALOS_START + 0x63)   // the Prison Bottle taken (Hyperspace's Tin Tower roof)
 // computed (FlagGet asks src/pw_kalos.c; FlagSet does nothing): people's visibility ("hidden") and triggers ("fires")
 // Pokémon World: the Shadow Pokémon story (data/scripts/pw_shadow.inc, src/pw_shadow.c). Saved in the extra save
 // sector (struct PwExtraSave.shadowFlags). Missions are numbered region * 16 + (mission - 1), regions in Mable's
@@ -1982,6 +1983,7 @@
 #define FLAG_KALOS_VIS_HS_SUMMIT                (FLAG_KALOS_VIS_START + 0x25) // {HERO} and Korrina at Mt. Silver's summit: after the League, until Hoopa
 #define FLAG_KALOS_VIS_HS_LEAGUE_RING           (FLAG_KALOS_VIS_START + 0x26) // the ring home in the Hall of Fame (added by the script)
 #define FLAG_KALOS_VIS_HS_LEGEND                (FLAG_KALOS_VIS_START + 0x28) // + legend (0-5): until met (Hoopa: after the League)
+#define FLAG_KALOS_VIS_HS_BOTTLE                (FLAG_KALOS_VIS_START + 0x2E) // the Prison Bottle on the Tin Tower roof, until taken
 #define PW_HIDDEN_ITEM_ID_BASE_2                0x1C00
 #define HIDDEN_ITEM_FLAG(id)                    ((id) >= UNOVA2_HIDDEN_ITEM_ID_BASE && (id) < PW_HIDDEN_ITEM_ID_BASE_2 ? FLAG_UNOVA2_START + UNOVA2_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA2_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE_2 && (id) < PW_HIDDEN_ITEM_ID_BASE ? FLAG_PW_ITEMS_START + 0x80 + (id) - PW_HIDDEN_ITEM_ID_BASE_2 : (id) >= SINNOH_HIDDEN_ITEM_ID_BASE ? SINNOH_HIDDEN_FLAGS_START + (id) - SINNOH_HIDDEN_ITEM_ID_BASE : (id) >= UNOVA_HIDDEN_ITEM_ID_BASE ? FLAG_UNOVA_START + UNOVA_HIDDEN_ITEM_FLAG_BASE + (id) - UNOVA_HIDDEN_ITEM_ID_BASE : (id) >= PW_HIDDEN_ITEM_ID_BASE ? PW_HIDDEN_ITEM_FLAG_BASE + (id) - PW_HIDDEN_ITEM_ID_BASE : (id) + FLAG_HIDDEN_ITEMS_START)
 #define FLAG_UNOVA_TRAINERS_START               (FLAG_UNOVA_START + UNOVA_FLAGS_COUNT)

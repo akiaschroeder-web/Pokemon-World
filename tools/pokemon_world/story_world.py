@@ -342,6 +342,9 @@ PEOPLE['SpearPillar'] = [
     ('HISUI_SPEAR_ADAMAN', 'OBJ_EVENT_GFX_PW_SIDE_ADAMAN', 13, 17, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
     ('HISUI_SPEAR_IRIDA', 'OBJ_EVENT_GFX_PW_SIDE_IRIDA', 15, 17, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
     ('HISUI_ARCEUS', 'OBJ_EVENT_GFX_SPECIES(ARCEUS)', 14, 7, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    # Volo's Giratina, sent out on the field, and the same spot once it rises again in its Origin Forme
+    ('HISUI_GIRATINA', 'OBJ_EVENT_GFX_SPECIES(GIRATINA)', 14, 9, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ('HISUI_GIRATINA_O', 'OBJ_EVENT_GFX_SPECIES(GIRATINA_ORIGIN)', 14, 9, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
 ]
 # Nimbasa City (later Unova), outside the Battle Subway: Emmet waiting while Ingo's missing, Warden Ingo back for the
 # ending, and Ingo (in his warden look) where he stood once he's home
@@ -362,6 +365,19 @@ PEOPLE.setdefault('IlexForest_Hns', []).extend([
     ('URSALUNA', 'OBJ_EVENT_GFX_SPECIES(URSALUNA_BLOODMOON)', 36, 31, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_UrsalunaAgain',
      'FLAG_STORY_VIS_URSALUNA'),
 ])
+# The Rotom Catalog (data/scripts/pw_keyitems.inc): a bored employee by each place Rotom changes form by hand
+for _m, _x, _y, _f in (('EternaCity_GalacticBuilding_RotomsRoom', 14, 8, 'LEFT'), ('Unova_ShoppingMall_Z351', 10, 8, 'LEFT'),
+                       ('Unova2_ShoppingMall_Z351', 10, 8, 'LEFT')):
+    PEOPLE.setdefault(_m, []).append(('ROTOM_CATALOG', 'OBJ_EVENT_GFX_CLERK', _x, _y, f'MOVEMENT_TYPE_FACE_{_f}',
+                                      'PW_KeyItems_EventScript_RotomCatalog', '0'))
+# The shrine's Pichu events (data/scripts/pw_pichu.inc): the lead Pichu comes out beside the player (placed by the
+# scene), the white Pichu fades in at the shrine's right, the Spiky-eared Pichu jumps out from behind it
+PEOPLE['IlexForest_Hns'] += [
+    ('PICHU_LEAD', 'OBJ_EVENT_GFX_SPECIES(PICHU)', 33, 37, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('PICHU_LEAD_WHITE', 'OBJ_EVENT_GFX_SPECIES(PICHU_WHITE)', 33, 37, 'MOVEMENT_TYPE_FACE_UP', '0x0', SCENE),
+    ('PICHU_WHITE', 'OBJ_EVENT_GFX_SPECIES(PICHU_WHITE)', 33, 35, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+    ('PICHU_SPIKY', 'OBJ_EVENT_GFX_SPECIES(PICHU_SPIKY_EARED)', 32, 34, 'MOVEMENT_TYPE_FACE_DOWN', '0x0', SCENE),
+]
 
 # Side story 5, Ogerpon: Carmine and Kieran at the Burned Tower's door; the scene on B1F (by the ladder down); Carmine's
 # daily rematch in the theater
@@ -448,6 +464,16 @@ TRIGGERS = {
 # (map, object index) -> the story's script in front of the object's own (it goes on to the own one, the object's
 # old script, when the story has nothing to say): Lenora in Nacrene's museum, for the Violet Book
 WRAPS = {('Unova2_NacreneCity_Z17', 5): ('PW_Story_EventScript_NacreneLenora', 'Unova2_NacreneCity_Z17_EventScript_Npc5')}
+# the professors check the Pokédex for their rewards first (data/scripts/pw_keyitems.inc)
+WRAPS[('PalletTown_ProfessorOaksLab_Frlg', 3)] = ('PW_KeyItems_EventScript_ProfOakFr', 'PalletTown_ProfessorOaksLab_EventScript_ProfOak')
+WRAPS[('PalletTown_Lab_Hns', 0)] = ('PW_KeyItems_EventScript_ProfOakHg', 'PalletTown_Lab_Hns_EventScript_Oak')
+WRAPS[('NewBarkTown_Lab_Hns', 1)] = ('PW_KeyItems_EventScript_ProfElm', 'NewBarkTown_Lab_Hns_EventScript_Elm')
+WRAPS[('LittlerootTown_ProfessorBirchsLab', 1)] = ('PW_KeyItems_EventScript_ProfBirch', 'LittlerootTown_ProfessorBirchsLab_EventScript_Birch')
+WRAPS[('SandgemTown_PokemonLab', 0)] = ('PW_KeyItems_EventScript_ProfRowan', 'SandgemLab_EventScript_Rowan')
+WRAPS[('Unova_NuvemaTown_JunipersLab', 0)] = ('PW_KeyItems_EventScript_ProfJuniperBw', 'Unova_NuvemaTown_JunipersLab_EventScript_Npc0')
+WRAPS[('Route2_1_Swsh', 0)] = ('PW_KeyItems_EventScript_ProfMagnolia', 'Swsh_EventScript_8B17291')
+WRAPS[('Wedgehurst_5_Swsh', 3)] = ('PW_KeyItems_EventScript_ProfSonia', 'Swsh_EventScript_88F5A34')
+WRAPS[('Unova2_NuvemaTown_Z396', 1)] = ('PW_KeyItems_EventScript_ProfJuniperB2', 'Unova2_NuvemaTown_Z396_EventScript_Npc1')
 
 
 def write_trainers():

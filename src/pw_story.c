@@ -3,6 +3,11 @@
 // specials its scripts (data/scripts/pw_story_*.inc) call.
 
 #include "global.h"
+#include "field_effect.h"
+#include "task.h"
+#include "util.h"
+#include "sprite.h"
+#include "constants/field_effects.h"
 #include "event_data.h"
 #include "pokemon.h"
 #include "pokemon_world.h"
@@ -919,3 +924,291 @@ void PW_StoryBattleMusicUpdate(void)
         PlayBGM(song);
     }
 }
+
+// ---------------------------------------------------------------- cutscene effects
+// Little field effects the story scenes use in place of describing things in text (see each special's note).
+
+// special: sparkles off an object (VAR_0x8004 its local id, LOCALID_PLAYER the player; on the tile, so on the
+// lower half of a person), VAR_0x8005 how many (one every few frames, so the script waits ~5 frames each),
+// VAR_0x8006 the colour (0 as is, 1 light blue: steam, 2 green, 3 warm white), VAR_0x8007 the pattern: 0 on it,
+// 1 scattered round it, 2 a jet from it past the player's head (3 frames apart)
+extern const struct SpritePalette gSpritePalette_SmallSparkle;
+static const u16 sSceneSparkleColours[] = {0, RGB(16, 27, 31), RGB(8, 31, 8), RGB(31, 30, 20)};
+
+#define tObj    data[0]
+#define tLeft   data[1]
+#define tColour data[2]
+#define tMode   data[3]
+#define tTimer  data[4]
+#define tStep   data[5]
+#define tCount  data[6]
+
+static void SceneSparkleAt(s32 x, s32 y, u32 colour, s32 jitter)
+{
+    u32 spriteId, slot;
+
+    gFieldEffectArguments[0] = x - MAP_OFFSET;
+    gFieldEffectArguments[1] = y - MAP_OFFSET;
+    gFieldEffectArguments[2] = 1;
+    spriteId = FieldEffectStart(FLDEFF_SPARKLE);
+    if (spriteId >= MAX_SPRITES)
+        return;
+    if (jitter)
+    {
+        gSprites[spriteId].x += (s32)(Random() % (jitter * 2 + 1)) - jitter;
+        gSprites[spriteId].y += (s32)(Random() % (jitter * 2 + 1)) - jitter;
+    }
+    slot = IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_SMALL_SPARKLE);
+    if (slot != 0xFF && colour < ARRAY_COUNT(sSceneSparkleColours))
+    {
+        // recoloured from the sparkle's own palette, in the unfaded buffer too (the weather redraws from it)
+        const u16 *src = gSpritePalette_SmallSparkle.data;
+        u16 *dst = &gPlttBufferUnfaded[OBJ_PLTT_ID(slot)];
+        u32 i, t = sSceneSparkleColours[colour];
+        for (i = 0; i < 16; i++)
+        {
+            u32 c = src[i];
+            if (colour && i)
+                c = RGB((c & 0x1F) + ((s32)((t & 0x1F) - (c & 0x1F)) * 12) / 16,
+                        ((c >> 5) & 0x1F) + ((s32)(((t >> 5) & 0x1F) - ((c >> 5) & 0x1F)) * 12) / 16,
+                        ((c >> 10) & 0x1F) + ((s32)(((t >> 10) & 0x1F) - ((c >> 10) & 0x1F)) * 12) / 16);
+            dst[i] = c;
+        }
+        CpuCopy16(dst, &gPlttBufferFaded[OBJ_PLTT_ID(slot)], PLTT_SIZE_4BPP);
+        UpdateSpritePaletteWithTime(slot);
+    }
+}
+
+// special: the time of day's light back on the map after a flash or a fade (they leave the plain colours)
+void PW_SceneRetint(void)
+{
+    UpdatePalettesWithTime(PALETTES_ALL);
+}
+
+static void Task_SceneSparkles(u8 taskId)
+{
+    struct Task *t = &gTasks[taskId];
+    struct ObjectEvent *obj = &gObjectEvents[t->tObj];
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 x = obj->currentCoords.x, y = obj->currentCoords.y, ex, ey, n;
+
+    if (--t->tTimer > 0)
+        return;
+    t->tTimer = t->tMode == 2 ? 3 : 5;
+    switch (t->tMode)
+    {
+    case 1:
+        x += (s32)(Random() % 3) - 1;
+        y += (s32)(Random() % 3) - 1;
+        SceneSparkleAt(x, y, t->tColour, 5);
+        break;
+    case 2:
+        ex = player->currentCoords.x + (player->currentCoords.x > x ? 2 : player->currentCoords.x < x ? -2 : 0);
+        ey = player->currentCoords.y - 1;
+        n = t->tCount > 1 ? t->tCount - 1 : 1;
+        SceneSparkleAt(x + (ex - x) * t->tStep / n, y + (ey - y) * t->tStep / n, t->tColour, 6);
+        break;
+    default:
+        SceneSparkleAt(x, y, t->tColour, 4);
+        break;
+    }
+    t->tStep++;
+    if (--t->tLeft <= 0)
+        DestroyTask(taskId);
+}
+
+static bool32 SceneObject(u32 localId, u8 *objId)
+{
+    if (localId == LOCALID_PLAYER)
+    {
+        *objId = gPlayerAvatar.objectEventId;
+        return TRUE;
+    }
+    return !TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum,
+                                               gSaveBlock1Ptr->location.mapGroup, objId);
+}
+
+void PW_SceneSparkles(void)
+{
+    u8 objId, taskId;
+
+    if (!SceneObject(gSpecialVar_0x8004, &objId) || gSpecialVar_0x8005 == 0)
+        return;
+    taskId = CreateTask(Task_SceneSparkles, 80);
+    gTasks[taskId].tObj = objId;
+    gTasks[taskId].tLeft = gSpecialVar_0x8005;
+    gTasks[taskId].tCount = gSpecialVar_0x8005;
+    gTasks[taskId].tColour = gSpecialVar_0x8006;
+    gTasks[taskId].tMode = gSpecialVar_0x8007;
+    gTasks[taskId].tTimer = 1;
+}
+
+// special (then waitstate): an object (VAR_0x8004) lifts off the ground, hovers, and drifts into the player's
+// hands, then is hidden (the script removes it). The Zygarde Cube.
+static void Task_SceneFloat(u8 taskId)
+{
+    struct Task *t = &gTasks[taskId];
+    struct ObjectEvent *obj;
+    struct Sprite *s, *p;
+    s32 k;
+
+    if (t->tObj >= OBJECT_EVENTS_COUNT)
+    {
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+        return;
+    }
+    obj = &gObjectEvents[t->tObj];
+    s = &gSprites[obj->spriteId];
+    p = &gSprites[gPlayerAvatar.spriteId];
+    k = ++t->tTimer;
+    obj->fixedPriority = TRUE;
+    s->subpriority = 0;
+    if (k <= 32)
+        s->y2 = -(k * 14) / 32;                           // rising
+    else if (k <= 64)
+        s->y2 = -14 - ((k / 8) & 1);                       // hovering, humming
+    else if (k <= 96)
+    {
+        k -= 64;                                           // into the player's hands
+        s->x2 = (p->x - s->x) * k / 32;
+        s->y2 = -14 + ((p->y + 2 - s->y) + 14) * k / 32;
+    }
+    else
+    {
+        obj->invisible = TRUE;
+        s->x2 = s->y2 = 0;
+        obj->fixedPriority = FALSE;
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+    }
+}
+
+void PW_SceneFloatToPlayer(void)
+{
+    u8 objId, taskId = CreateTask(Task_SceneFloat, 80);
+
+    gTasks[taskId].tObj = SceneObject(gSpecialVar_0x8004, &objId) ? objId : OBJECT_EVENTS_COUNT;
+    gTasks[taskId].tTimer = 0;
+}
+
+// special (then waitstate), right after addobject: the object bursts up out of the ground in a puff (like the
+// Trainers hiding in the ash on Hoenn's Route 113) and lands facing the way it faces. VAR_0x8004 its local id.
+static void Task_ScenePopOut(u8 taskId)
+{
+    struct Task *t = &gTasks[taskId];
+    struct ObjectEvent *obj = &gObjectEvents[t->tObj];
+
+    switch (t->tStep)
+    {
+    case 0:
+        obj->invisible = TRUE;
+        gFieldEffectArguments[0] = obj->currentCoords.x;
+        gFieldEffectArguments[1] = obj->currentCoords.y;
+        gFieldEffectArguments[2] = gSprites[obj->spriteId].subpriority - 1;
+        gFieldEffectArguments[3] = 2;
+        t->tColour = FieldEffectStart(FLDEFF_ASH_PUFF);
+        PlaySE(SE_M_DIG);
+        t->tStep++;
+        break;
+    case 1:
+        if (t->tColour >= MAX_SPRITES || gSprites[t->tColour].animCmdIndex >= 2 || ++t->tTimer > 40)
+        {
+            obj->invisible = FALSE;
+            ObjectEventClearHeldMovementIfFinished(obj);
+            ObjectEventSetHeldMovement(obj, GetJumpInPlaceMovementAction(obj->facingDirection));
+            PlaySE(SE_LEDGE);
+            t->tTimer = 0;
+            t->tStep++;
+        }
+        break;
+    default:
+        if ((!FieldEffectActiveListContains(FLDEFF_ASH_PUFF) && ObjectEventClearHeldMovementIfFinished(obj))
+         || ++t->tTimer > 90)
+        {
+            ScriptContext_Enable();
+            DestroyTask(taskId);
+        }
+        break;
+    }
+}
+
+void PW_ScenePopOut(void)
+{
+    u8 objId, taskId;
+
+    taskId = CreateTask(Task_ScenePopOut, 80);
+    if (!SceneObject(gSpecialVar_0x8004, &objId))
+    {
+        gTasks[taskId].tObj = gPlayerAvatar.objectEventId;
+        gTasks[taskId].tStep = 2;
+        gTasks[taskId].tTimer = 1000;
+        return;
+    }
+    gTasks[taskId].tObj = objId;
+    gTasks[taskId].tStep = 0;
+    gTasks[taskId].tTimer = 0;
+}
+
+// special: a scent over the scene like Sweet Scent's (everything but the player and the text boxes eased
+// towards a colour): VAR_0x8004 1 on (Pecharunt's sickly sweet peach), 0 off; VAR_0x8005 the speed (0 fast)
+static EWRAM_DATA bool8 sSceneScentOn = FALSE;
+void PW_SceneScent(void)
+{
+    static const u16 sScent = RGB(28, 12, 22);
+    u32 palettes = ~(1 << (gSprites[gPlayerAvatar.spriteId].oam.paletteNum + 16) | (1 << 13) | (1 << 14) | (1 << 15));
+
+    if (gSpecialVar_0x8004)
+    {
+        sSceneScentOn = TRUE;
+        BeginNormalPaletteFade(palettes, gSpecialVar_0x8005, 0, 9, sScent);
+    }
+    else if (sSceneScentOn)
+    {
+        sSceneScentOn = FALSE;
+        BeginNormalPaletteFade(palettes, gSpecialVar_0x8005, 9, 0, sScent);
+    }
+}
+
+// special: Hyperspace's inverted colours (src/pw_kalos.c) ease back to the real ones, for the rest of the visit
+// to this map: where Xerneas stands, the forest is green again
+static EWRAM_DATA u16 sSceneInverted[BG_PLTT_SIZE / 2] = {0};
+static void Task_SceneUninvert(u8 taskId)
+{
+    struct Task *t = &gTasks[taskId];
+    u32 i, k = ++t->tTimer, n = BG_PLTT_SIZE / 2 - 3 * 16;
+    s32 r, g, b, c, o;
+
+    for (i = 0; i < n; i++)
+    {
+        if (i % 16 == 0)
+            continue;
+        c = sSceneInverted[i];
+        o = ~c & 0x7FFF;
+        r = (c & 0x1F) + (((o & 0x1F) - (c & 0x1F)) * (s32)k) / 32;
+        g = ((c >> 5) & 0x1F) + ((((o >> 5) & 0x1F) - ((c >> 5) & 0x1F)) * (s32)k) / 32;
+        b = ((c >> 10) & 0x1F) + ((((o >> 10) & 0x1F) - ((c >> 10) & 0x1F)) * (s32)k) / 32;
+        gPlttBufferUnfaded[i] = gPlttBufferFaded[i] = (c & 0x8000) | RGB(r, g, b);
+    }
+    if (k >= 32)
+        DestroyTask(taskId);
+}
+
+void PW_SceneUninvert(void)
+{
+    u8 taskId;
+
+    if (!PW_KalosHyperActive())
+        return;
+    CpuCopy16(gPlttBufferUnfaded, sSceneInverted, sizeof(sSceneInverted));
+    taskId = CreateTask(Task_SceneUninvert, 80);
+    gTasks[taskId].tTimer = 0;
+}
+
+#undef tObj
+#undef tLeft
+#undef tColour
+#undef tMode
+#undef tTimer
+#undef tStep
+#undef tCount

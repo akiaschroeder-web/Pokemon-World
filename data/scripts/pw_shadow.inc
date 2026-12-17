@@ -2695,16 +2695,17 @@ PW_Shadow_EventScript_K9Ding:
 @ VAR_0x8009 = the guard: out from the door in a flash, beside the player
 PW_Shadow_EventScript_K9Guard:
 	playse SE_FAILURE
-	msgbox PW_Text_ShadowK9_WrongQ, MSGBOX_DEFAULT
-	closemessage
+	waitse
 	copyvar VAR_0x8004, VAR_0x8009
 	special PW_ShadowPlaceBeside
-	playse SE_DOOR
-	fadescreenspeed FADE_TO_WHITE, 0
 	addobject VAR_0x8009
-	fadescreenspeed FADE_FROM_WHITE, 0
+	copyvar VAR_0x8004, VAR_0x8009
+	special PW_ScenePopOut
+	waitstate
 	applymovement VAR_0x8009, Common_Movement_FacePlayer
 	waitmovement 0
+	msgbox PW_Text_ShadowK9_WrongQ, MSGBOX_DEFAULT
+	closemessage
 	return
 PW_Shadow_EventScript_K9GuardOff:
 	lockall

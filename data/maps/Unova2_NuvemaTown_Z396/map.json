@@ -37,7 +37,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Unova2_NuvemaTown_Z396_EventScript_Npc1",
+      "script": "PW_KeyItems_EventScript_ProfJuniperB2",
       "flag": "0"
     },
     {

@@ -884,3 +884,10 @@ gSpecials::
 	def_special PW_ShadowMetGiovanni
 	def_special PW_ShadowMetVesper
 	def_special PW_ShadowHasUnityTrio
+	def_special PW_ProfessorReward
+	def_special PW_SceneSparkles
+	def_special PW_SceneFloatToPlayer
+	def_special PW_ScenePopOut
+	def_special PW_SceneScent
+	def_special PW_SceneUninvert
+	def_special PW_SceneRetint

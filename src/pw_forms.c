@@ -9,6 +9,11 @@
 #include "regions.h"
 #include "wild_encounter.h"
 #include "constants/map_types.h"
+#include "item.h"
+#include "pokemon_world.h"
+#include "event_object_movement.h"
+#include "pokemon_storage_system.h"
+#include "field_player_avatar.h"
 #include "constants/moves.h"
 #include "constants/pw_story.h"
 #include "constants/species.h"
@@ -209,13 +214,17 @@ void PW_GreninjaBattleBond(struct ScriptContext *ctx)
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
 }
 
-// Ilex Forest's shrine (data/scripts/pw_pichu.inc). VAR_RESULT: 1 a Pichu leads and the white Pichu isn't caught yet;
+// Ilex Forest's shrine, read from the front (data/scripts/pw_pichu.inc). VAR_RESULT: 1 a Pichu leads and the white Pichu isn't caught yet;
 // 2 the white Pichu leads and the Spiky-eared Pichu isn't caught yet; 0 otherwise (the shrine's own script)
 void PW_PichuShrineLead(struct ScriptContext *ctx)
 {
     u16 lead = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG);
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     gSpecialVar_Result = 0;
+    // the scenes are laid out for the shrine read from the front
+    if (player->facingDirection != DIR_NORTH)
+        return;
     if (lead == SPECIES_PICHU && !FlagGet(FLAG_PW_PICHU_WHITE_CAUGHT))
         gSpecialVar_Result = 1;
     else if (lead == SPECIES_PICHU_WHITE && !FlagGet(FLAG_PW_PICHU_SPIKY_CAUGHT))
@@ -233,4 +242,56 @@ void PW_PichuShrineMoves(struct ScriptContext *ctx)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(mon, moves[i], i);
+}
+
+// Hoopa caught Unbound (the Kalos update's Mt. Silver summit) goes back to its Confined form; the Prison Bottle
+// (Hyperspace's Tin Tower roof) changes it. The newest one: the party's last, else the boxes' last.
+void PW_HoopaConfined(struct ScriptContext *ctx)
+{
+    u16 confined = SPECIES_HOOPA_CONFINED;
+    s32 i, box, pos;
+
+    for (i = PARTY_SIZE - 1; i >= 0; i--)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_HOOPA_UNBOUND)
+        {
+            SetMonData(&gPlayerParty[i], MON_DATA_SPECIES, &confined);
+            CalculateMonStats(&gPlayerParty[i]);
+            return;
+        }
+    }
+    for (box = TOTAL_BOXES_COUNT - 1; box >= 0; box--)
+    {
+        for (pos = IN_BOX_COUNT - 1; pos >= 0; pos--)
+        {
+            if (GetBoxMonDataAt(box, pos, MON_DATA_SPECIES) == SPECIES_HOOPA_UNBOUND)
+            {
+                SetBoxMonDataAt(box, pos, MON_DATA_SPECIES, &confined);
+                return;
+            }
+        }
+    }
+}
+
+// The professors' rewards (data/scripts/pw_keyitems.inc): VAR_0x8004 the dex page, VAR_0x8005 1 Juniper, 2 Magnolia,
+// 3 Sonia. VAR_RESULT: 4 the Exp. Charm (50 caught), 1 the Catching Charm (100 caught), 2 the Pokémon Box Link (the page complete), 3 the Glimmering
+// Charm (Juniper, Terapagos caught), 0 nothing left to give
+u16 PW_ProfessorReward(void)
+{
+    u32 mode = gSpecialVar_0x8004, caught = GetNationalPokedexCount(FLAG_GET_CAUGHT);
+
+    // Galar: Magnolia until the region's cleared, Sonia after
+    if ((gSpecialVar_0x8005 == 2 && PW_IsRegionClear(REGION_GALAR)) || (gSpecialVar_0x8005 == 3 && !PW_IsRegionClear(REGION_GALAR)))
+        return 0;
+    if (!CheckBagHasItem(ITEM_EXP_CHARM, 1) && caught >= 50)
+        return 4;
+    if (!CheckBagHasItem(ITEM_CATCHING_CHARM, 1) && caught >= 100)
+        return 1;
+    if (!CheckBagHasItem(ITEM_POKEMON_BOX_LINK, 1) && PW_IsRegionalDexMode(mode)
+     && PW_DexPageCount(mode, FLAG_GET_CAUGHT) >= PW_DexCount(mode))
+        return 2;
+    if (gSpecialVar_0x8005 == 1 && !CheckBagHasItem(ITEM_GLIMMERING_CHARM, 1)
+     && GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_TERAPAGOS), FLAG_GET_CAUGHT))
+        return 3;
+    return 0;
 }

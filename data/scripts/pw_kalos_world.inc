@@ -2347,7 +2347,23 @@ PW_Kalos_EventScript_LegendXerneas::
 	special PW_KalosBufferNames
 	msgbox PW_Text_KalosXerneas, MSGBOX_DEFAULT
 	msgbox PW_Text_KalosXerneas_2, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_XERNEAS, CRY_MODE_NORMAL
+	applymovement LOCALID_PW_KALOS_LEGEND_XERNEAS, PW_Kalos_Movement_LegendStomp
+	playse SE_M_MORNING_SUN
+	setvar VAR_0x8004, LOCALID_PW_KALOS_LEGEND_XERNEAS
+	setvar VAR_0x8005, 16
+	setvar VAR_0x8006, 2
+	setvar VAR_0x8007, 1
+	special PW_SceneSparkles
+	waitmovement 0
+	special PW_SceneUninvert
+	delay 50
+	waitmoncry
 	msgbox PW_Text_KalosXerneas_3, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PW_KALOS_LEGEND_XERNEAS, PW_Kalos_Movement_LegendLooks
+	waitmovement 0
 	msgbox PW_Text_KalosXerneas_4, MSGBOX_DEFAULT
 	closemessage
 	playmoncry SPECIES_XERNEAS, CRY_MODE_ENCOUNTER
@@ -2388,6 +2404,18 @@ PW_Kalos_EventScript_LegendYveltal::
 PW_Kalos_EventScript_LegendVolcanion::
 	lockall
 	special PW_KalosBufferNames
+	playse SE_M_MIST
+	setvar VAR_0x8004, LOCALID_PW_KALOS_LEGEND_VOLCANION
+	setvar VAR_0x8005, 14
+	setvar VAR_0x8006, 1
+	setvar VAR_0x8007, 2
+	special PW_SceneSparkles
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 2
+	special ShakeCamera
+	delay 46
 	msgbox PW_Text_KalosVolcanion, MSGBOX_DEFAULT
 	msgbox PW_Text_KalosVolcanion_2, MSGBOX_DEFAULT
 	msgbox PW_Text_KalosVolcanion_3, MSGBOX_DEFAULT
@@ -2446,6 +2474,19 @@ PW_Kalos_EventScript_LegendMagearna::
 	releaseall
 	end
 
+PW_Kalos_Movement_LegendStomp:
+	walk_in_place_slow_down
+	walk_in_place_slow_down
+	step_end
+PW_Kalos_Movement_LegendLooks:
+	face_up
+	delay_16
+	delay_16
+	face_down
+	delay_8
+	walk_in_place_slow_down
+	step_end
+
 PW_Kalos_EventScript_LegendHoopa::
 	lockall
 	special PW_KalosBufferNames
@@ -2489,6 +2530,7 @@ PW_Kalos_EventScript_LegendHoopa::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, PW_Kalos_EventScript_ReleaseAll
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PW_Kalos_EventScript_ReleaseAll
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Kalos_EventScript_ReleaseAll
+	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, PW_Kalos_EventScript_HoopaConfined
 	setflag FLAG_KALOS_LEGEND + 5
 	removeobject LOCALID_PW_KALOS_LEGEND_HOOPA
 	applymovement LOCALID_PW_KALOS_SUMMIT_HERO, Common_Movement_FaceUp
@@ -2504,6 +2546,15 @@ PW_Kalos_EventScript_LegendHoopa::
 	waitmovement 0
 	msgbox PW_Text_KalosHoopa_After_3, MSGBOX_DEFAULT
 	releaseall
+	end
+
+PW_Kalos_EventScript_HoopaConfined::
+	callnative PW_HoopaConfined
+	return
+
+PW_Kalos_EventScript_PrisonBottle::
+	finditem ITEM_PRISON_BOTTLE
+	setflag FLAG_KALOS_PRISON_BOTTLE
 	end
 
 PW_Kalos_EventScript_Meet32::

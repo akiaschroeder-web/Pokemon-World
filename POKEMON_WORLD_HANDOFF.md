@@ -403,7 +403,35 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   FLAG_PW_PICHU_SPIKY_CAUGHT. Spiky-eared Pichu now has stats near Raichu's (55/85/50/85/75/105) and uses the
   Light Ball and Pikanium Z. story_world.py also reorders Ilex Forest's objects: restore the map from HEAD and keep
   only the shrine sign's script change.
-- Test helpers: Web_DebugWinBattle(7) catches the wild Pokémon; Web_DebugSwapLead(slot).
+- The shrine scene is a real cutscene: the lead comes out beside the player, a pale flash (FLDEFF_PHOTO_FLASH), the
+  white Pichu flickers in at the shrine and walks down; the Spiky-eared one jumps out from behind the shrine and runs
+  round to face the white Pichu. Both say hello (hops, a heart) after the catch. Scene actors: PEOPLE['IlexForest_Hns']
+  (PICHU_LEAD, PICHU_LEAD_WHITE, PICHU_WHITE, PICHU_SPIKY).
+- Test helpers: Web_DebugWinBattle(7) catches the wild Pokémon; Web_DebugSwapLead(slot); Web_DebugFx(packed) fires a
+  cutscene effect (see web.c); Web_DebugDexFill(n) marks the first n National Dex entries caught.
+
+## Key items and the professors' rewards (Dec 16, 2026; data/scripts/pw_keyitems.inc)
+- Professors (story_world.py WRAPS: Oak in both labs, Elm, Birch, Rowan, Juniper in Black and in Black 2, Magnolia
+  and Sonia) check the Pokédex before their own script (PW_ProfessorReward, src/pw_forms.c): the Exp. Charm at 50
+  caught, the Catching Charm at 100 (any professor), the Pokémon Box Link once their own regional page is complete,
+  the Glimmering Charm from Juniper once Terapagos is caught. Galar: Magnolia (Bill's sprite in her house,
+  Route2_1_Swsh) until Galar's cleared, then Sonia (Lorelei's sprite, Wedgehurst's lab).
+- Rotom Catalog: a bored clerk sells it for ¥100,000 by Rotom's appliances (Eterna's Galactic building, Unova's and
+  later Unova's Shopping Mall Nine).
+- Prison Bottle: an item ball on Hyperspace's Tin Tower roof (kalos_world.py hoopa(); FLAG_KALOS_VIS_HS_BOTTLE).
+  Hoopa caught Unbound reverts to Confined (PW_HoopaConfined).
+- Reveal Glass: Black 2's own event at the Abundant Shrine.
+
+## Cutscene effects (Dec 16, 2026; src/pw_story.c "cutscene effects")
+- PW_SceneSparkles (FLDEFF_SPARKLE, recoloured: on an object, scattered round it, or a jet past the player),
+  PW_SceneFloatToPlayer (an object rises and drifts into the player's hands), PW_ScenePopOut (an object bursts out
+  of the ground in an ash puff, like Route 113's Trainers), PW_SceneScent (a Sweet Scent-style colour over all but
+  the player), PW_SceneUninvert (Hyperspace's inverted colours ease back to the real ones).
+- Used by: Necrozma's arena (shaking, then flashes: no Ultra Necrozma overworld sprite), the Delta Episode's
+  Meteorite (sparkles off the player and a glow), Xerneas (green sparkles, the forest turns green), Volcanion (a
+  light-blue jet), the Zygarde Cube at 50 cells (green sparkles and tint) and taking it (it floats over), the
+  Shadow story's K9 guard (bursts out of the floor), Giratina at Spear Pillar (on the field, dark flashes,
+  then Origin Forme; PEOPLE['SpearPillar'] HISUI_GIRATINA/_O), Pecharunt (its scent, then it clearing).
 ## Kalos update (Parts 1-2 built: the meeting, Team MZ's room, the Royale to Rank A; Part 3, Hyperspace, next)
 - After Johto's Indigo League: Taunie (Urbain if the player is Paxton) in a Goldenrod street, Team MZ's room
   (Paxton/Harmony if player is Paxton, Naveen, Lida, Korrina), honorary membership, a moment for AZ.

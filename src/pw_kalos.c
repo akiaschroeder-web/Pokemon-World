@@ -227,6 +227,8 @@ bool8 PW_KalosVisFlag(u16 id)
             return !FlagGet(FLAG_KALOS_LEAGUE_DONE) || FlagGet(FLAG_KALOS_LEGEND + KALOS_LEGEND_HOOPA);
         case FLAG_KALOS_VIS_HS_LEAGUE_RING:
             return TRUE;
+        case FLAG_KALOS_VIS_HS_BOTTLE:
+            return FlagGet(FLAG_KALOS_PRISON_BOTTLE);
         case FLAG_KALOS_VIS_HS_LEGEND + KALOS_LEGEND_HOOPA:
             return !FlagGet(FLAG_KALOS_LEAGUE_DONE) || FlagGet(FLAG_KALOS_LEGEND + KALOS_LEGEND_HOOPA);
         }

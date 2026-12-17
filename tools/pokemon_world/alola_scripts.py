@@ -1302,9 +1302,23 @@ PwAlola_Arena_MapScripts::
 	goto_if_ge VAR_PW_ALOLA_FINALE, FINALE_DONE, {P}ArenaLeave
 	special PW_AlolaBufferStrings
 	msgbox PW_Text_AlolaArena_1, MSGBOX_DEFAULT
+	closemessage
+	@ it drinks in the light (no Ultra Necrozma overworld sprite, so the bursting out is flashes)
+	playse SE_M_DETECT
+	call {P}Shake
 	msgbox PW_Text_AlolaArena_2, MSGBOX_DEFAULT
 	closemessage
+	playse SE_M_SOLAR_BEAM
+	call {P}Flash
+	delay 6
+	call {P}Flash
+	call {P}Shake
+	playse SE_M_EXPLOSION
+	call {P}Flash
+	delay 4
+	call {P}Flash
 	playmoncry SPECIES_NECROZMA_ULTRA, CRY_MODE_ENCOUNTER
+	call {P}Shake
 	waitmoncry
 	setwildbattle SPECIES_NECROZMA_ULTRA, 75
 	settotemboost B_POSITION_OPPONENT_LEFT, 1, 1, 1, 1, 1

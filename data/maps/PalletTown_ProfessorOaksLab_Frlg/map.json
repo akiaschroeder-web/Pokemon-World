@@ -70,7 +70,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PalletTown_ProfessorOaksLab_EventScript_ProfOak",
+      "script": "PW_KeyItems_EventScript_ProfOakFr",
       "flag": "FLAG_SHADOW_VIS_OAK_LAB_FR"
     },
     {

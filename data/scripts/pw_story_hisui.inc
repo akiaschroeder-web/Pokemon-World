@@ -263,6 +263,14 @@ PW_Story_EventScript_HisuiOnTheWay::
 	msgbox PW_Text_Hisui_OnTheWay, MSGBOX_NPC
 	end
 
+PW_Story_EventScript_HisuiDarkFlash:
+	fadescreenspeed FADE_TO_BLACK, 0
+	delay 4
+	fadescreenspeed FADE_FROM_BLACK, 0
+	special PW_SceneRetint
+	delay 6
+	return
+
 PW_Story_EventScript_HisuiShake::
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 3
@@ -371,19 +379,42 @@ PW_Story_EventScript_HisuiSpear::
 	msgbox PW_Text_Hisui_VoloSpear_Intro, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_PW_VOLO_2, PW_Text_Hisui_VoloSixDown
+	@ Volo sends Giratina out onto the field
+	playse SE_M_PSYBEAM
+	fadescreenspeed FADE_TO_BLACK, 0
+	addobject LOCALID_PW_STORY_HISUI_GIRATINA
+	fadescreenspeed FADE_FROM_BLACK, 1
 	playmoncry SPECIES_GIRATINA, CRY_MODE_ENCOUNTER
+	call PW_Story_EventScript_HisuiShake
 	waitmoncry
 	trainerbattle_no_intro TRAINER_PW_VOLO_GIRATINA, PW_Text_Hisui_GiratinaDown
+	@ it won't stay down: the light goes out in flashes, the ground shakes, and it rises in its Origin Forme
+	call PW_Story_EventScript_HisuiDarkFlash
+	call PW_Story_EventScript_HisuiShake
+	call PW_Story_EventScript_HisuiDarkFlash
+	playse SE_M_EXPLOSION
+	fadescreenspeed FADE_TO_BLACK, 0
+	removeobject LOCALID_PW_STORY_HISUI_GIRATINA
+	addobject LOCALID_PW_STORY_HISUI_GIRATINA_O
+	delay 20
+	fadescreenspeed FADE_FROM_BLACK, 0
+	call PW_Story_EventScript_HisuiShake
+	call PW_Story_EventScript_HisuiDarkFlash
 	setvar VAR_0x8004, 6
 	special PW_StoryTint
-	call PW_Story_EventScript_HisuiShake
 	playmoncry SPECIES_GIRATINA_ORIGIN, CRY_MODE_ENCOUNTER
+	call PW_Story_EventScript_HisuiShake
 	waitmoncry
 	msgbox PW_Text_Hisui_GiratinaRises, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_0x8004, 0
 	special PW_StoryTint
 	trainerbattle_no_intro TRAINER_PW_VOLO_GIRATINA_ORIGIN, PW_Text_Hisui_VoloSpear_Defeat
+	@ Giratina's gone back to its world
+	playse SE_M_HAZE
+	fadescreenspeed FADE_TO_BLACK, 1
+	removeobject LOCALID_PW_STORY_HISUI_GIRATINA_O
+	fadescreenspeed FADE_FROM_BLACK, 1
 	msgbox PW_Text_Hisui_VoloSpear_After, MSGBOX_DEFAULT
 	closemessage
 	@ Arceus comes down the stairs

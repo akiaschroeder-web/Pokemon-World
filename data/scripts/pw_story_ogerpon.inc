@@ -223,6 +223,11 @@ PW_Story_EventScript_Pecharunt::
 	lock
 	setvar VAR_0x8004, PW_SIDE_STATIC_PECHARUNT
 	call PW_Story_EventScript_SideStaticMeet
+	playse SE_M_SWEET_SCENT
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 4
+	special PW_SceneScent
+	delay 50
 	msgbox PW_Text_Pecharunt_Top, MSGBOX_DEFAULT
 	closemessage
 	call PW_Story_EventScript_SideStaticBattle
@@ -230,6 +235,17 @@ PW_Story_EventScript_Pecharunt::
 	removeobject VAR_LAST_TALKED
 	special PW_PecharuntCleared
 	fadedefaultbgm
+	@ the scent's still hanging there after the battle... and it clears
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 0
+	special PW_SceneScent
+	delay 30
+	playse SE_M_HAZE
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, 6
+	special PW_SceneScent
+	delay 70
+	special PW_SceneRetint
 	msgbox PW_Text_Pecharunt_Cleared, MSGBOX_DEFAULT
 	closemessage
 	release

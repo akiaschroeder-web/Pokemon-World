@@ -1372,6 +1372,12 @@ PW_Kalos_EventScript_HyperArrive::
 	msgbox PW_Text_KalosHyper_Cube_3, MSGBOX_DEFAULT
 	msgbox PW_Text_KalosHyper_Cube_4, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	playse SE_M_TELEPORT
+	setvar VAR_0x8004, LOCALID_PW_KALOS_HS_CUBE
+	special PW_SceneFloatToPlayer
+	waitstate
 	playse SE_SHINY
 	removeobject LOCALID_PW_KALOS_HS_CUBE
 	setflag FLAG_KALOS_CUBE
@@ -1527,7 +1533,22 @@ PW_Kalos_Movement_ZygardeHopRight:
 	step_end
 
 PW_Kalos_EventScript_Cells50:
+	closemessage
 	playse SE_SHINY
+	setvar VAR_0x8004, LOCALID_PLAYER
+	setvar VAR_0x8005, 16
+	setvar VAR_0x8006, 2
+	setvar VAR_0x8007, 0
+	special PW_SceneSparkles
+	setvar VAR_0x8004, 4
+	special PW_StoryTint
+	delay 45
+	playse SE_M_MORNING_SUN
+	setvar VAR_0x8004, 0
+	special PW_StoryTint
+	delay 20
+	special PW_SceneRetint
+	delay 20
 	msgbox PW_Text_KalosCells_50, MSGBOX_DEFAULT
 	goto PW_Kalos_EventScript_CellMilestoneNext
 

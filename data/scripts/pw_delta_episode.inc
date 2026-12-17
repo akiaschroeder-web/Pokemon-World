@@ -132,6 +132,19 @@ PW_Delta_EventScript_GraniteZinnia::
 	end
 
 PW_Delta_EventScript_GraniteMeteoriteGlows::
+	closemessage
+	playse SE_SHINY
+	setvar VAR_0x8004, LOCALID_PLAYER
+	setvar VAR_0x8005, 14
+	setvar VAR_0x8006, 3
+	setvar VAR_0x8007, 0
+	special PW_SceneSparkles
+	delay 40
+	fadescreenspeed FADE_TO_WHITE, 2
+	playse SE_M_MORNING_SUN
+	fadescreenspeed FADE_FROM_WHITE, 2
+	special PW_SceneRetint
+	delay 30
 	msgbox PW_Delta_Text_MeteoriteGlows, MSGBOX_DEFAULT
 PW_Delta_EventScript_GraniteZinniaLeaves::
 	msgbox PW_Delta_Text_ZinniaGraniteBye, MSGBOX_DEFAULT

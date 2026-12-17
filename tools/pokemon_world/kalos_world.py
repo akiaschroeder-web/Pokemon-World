@@ -540,6 +540,31 @@ LEGENDS = [  # name, species, map, x, y
 LEGEND_LEVEL = 70
 
 
+def sparkles(who, n, colour, mode):
+    """src/pw_story.c PW_SceneSparkles: n sparkles off who (colour 1 light blue, 2 green; mode 0 on it, 1 round it,
+    2 a jet from it past the player's head)."""
+    return [f'\tsetvar VAR_0x8004, {who}', f'\tsetvar VAR_0x8005, {n}', f'\tsetvar VAR_0x8006, {colour}',
+            f'\tsetvar VAR_0x8007, {mode}', '\tspecial PW_SceneSparkles']
+
+
+# what happens on screen before a legend's line (by its text label)
+LEGEND_SCENES = {
+    # Xerneas: green light spreads round its hooves and the inverted forest turns its real green again
+    'PW_Text_KalosXerneas_3': ['\tclosemessage', '\tplaymoncry SPECIES_XERNEAS, CRY_MODE_NORMAL',
+                               '\tapplymovement LOCALID_PW_KALOS_LEGEND_XERNEAS, PW_Kalos_Movement_LegendStomp',
+                               '\tplayse SE_M_MORNING_SUN']
+                              + sparkles('LOCALID_PW_KALOS_LEGEND_XERNEAS', 16, 2, 1)
+                              + ['\twaitmovement 0', '\tspecial PW_SceneUninvert', '\tdelay 50', '\twaitmoncry'],
+    'PW_Text_KalosXerneas_4': ['\tclosemessage',
+                               '\tapplymovement LOCALID_PW_KALOS_LEGEND_XERNEAS, PW_Kalos_Movement_LegendLooks',
+                               '\twaitmovement 0'],
+    # Volcanion: a jet of steam (light-blue spray) roars past just over the player's head
+    'PW_Text_KalosVolcanion': ['\tplayse SE_M_MIST'] + sparkles('LOCALID_PW_KALOS_LEGEND_VOLCANION', 14, 1, 2)
+                              + ['\tsetvar VAR_0x8004, 1', '\tsetvar VAR_0x8005, 2', '\tsetvar VAR_0x8006, 6',
+                                 '\tsetvar VAR_0x8007, 2', '\tspecial ShakeCamera', '\tdelay 46'],
+}
+
+
 def legends(per_map, lines):
     for i, (name, sp, mp, x, y) in enumerate(LEGENDS):
         L = f'PW_Kalos_EventScript_Legend{name}'
@@ -548,7 +573,7 @@ def legends(per_map, lines):
                 flag=f'FLAG_KALOS_VIS_HS_LEGEND + {i}'))
         lines += [f'{L}::', '\tlockall', '\tspecial PW_KalosBufferNames']
         for lab, _ in text_labels(f'Kalos{name}'):
-            lines += [f'\tmsgbox {lab}, MSGBOX_DEFAULT']
+            lines += LEGEND_SCENES.get(lab, []) + [f'\tmsgbox {lab}, MSGBOX_DEFAULT']
         lines += ['\tclosemessage', f'\tplaymoncry SPECIES_{sp}, CRY_MODE_ENCOUNTER', '\twaitmoncry',
                   f'\tsetwildbattle SPECIES_{sp}, {LEGEND_LEVEL}', '\tdowildbattle',
                   '\tspecialvar VAR_RESULT, GetBattleOutcome',
@@ -557,6 +582,9 @@ def legends(per_map, lines):
                   '\tgoto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Kalos_EventScript_ReleaseAll',
                   f'\tsetflag FLAG_KALOS_LEGEND + {i}', f'\tremoveobject LOCALID_PW_KALOS_LEGEND_{sp}',
                   f'\tmsgbox PW_Text_Kalos{name}_After, MSGBOX_DEFAULT', '\treleaseall', '\tend', '']
+    lines += ['PW_Kalos_Movement_LegendStomp:', '\twalk_in_place_slow_down', '\twalk_in_place_slow_down', '\tstep_end',
+              'PW_Kalos_Movement_LegendLooks:', '\tface_up', '\tdelay_16', '\tdelay_16', '\tface_down', '\tdelay_8',
+              '\twalk_in_place_slow_down', '\tstep_end', '']
 
 
 # ---------------------------------------------------------------- Part 4: the Hyperspace League
@@ -686,10 +714,20 @@ def hoopa(per_map, lines):
               '\tgoto_if_eq VAR_RESULT, B_OUTCOME_RAN, PW_Kalos_EventScript_ReleaseAll',
               '\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PW_Kalos_EventScript_ReleaseAll',
               '\tgoto_if_eq VAR_RESULT, B_OUTCOME_LOST, PW_Kalos_EventScript_ReleaseAll',
+              '\tcall_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, PW_Kalos_EventScript_HoopaConfined',
               f'\tsetflag FLAG_KALOS_LEGEND + {len(LEGENDS)}', '\tremoveobject LOCALID_PW_KALOS_LEGEND_HOOPA']
     for lab, who in text_labels('KalosHoopa_After'):
         say(lines, lab, who, pair)
-    lines += ['\treleaseall', '\tend', '']
+    lines += ['\treleaseall', '\tend', '',
+              # caught Unbound, it goes back to its Confined form (the owner's rule); the Prison Bottle changes it
+              'PW_Kalos_EventScript_HoopaConfined::', '\tcallnative PW_HoopaConfined', '\treturn', '']
+    # the Prison Bottle: on Hyperspace's Tin Tower roof, where Ho-Oh lands (both the day and night roofs)
+    for roof in ('TinTower_RoofDay_Hns', 'TinTower_RoofNight_Hns'):
+        per_map.setdefault(roof, []).append(
+            obj('LOCALID_PW_KALOS_PRISON_BOTTLE', 'OBJ_EVENT_GFX_ITEM_BALL', 10, 7, 'PW_Kalos_EventScript_PrisonBottle',
+                elevation(roof, 10, 7), flag='FLAG_KALOS_VIS_HS_BOTTLE'))
+    lines += ['PW_Kalos_EventScript_PrisonBottle::', '\tfinditem ITEM_PRISON_BOTTLE',
+              '\tsetflag FLAG_KALOS_PRISON_BOTTLE', '\tend', '']
 
 
 def place(per_map):
