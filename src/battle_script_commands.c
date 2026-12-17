@@ -7900,6 +7900,24 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         return;
     }
 
+    // Pokémon World: the Strange Ball rolls its catch rate on each throw: a Poké Ball's, a Great Ball's or an
+    // Ultra Ball's (27/26/27%), or, rarely, half a Poké Ball's or double an Ultra Ball's (10% each)
+    if (gLastUsedItem == ITEM_STRANGE_BALL)
+    {
+        u32 roll = Random() % 100;
+        if (roll < 10)
+            ball->multiplier = 50;
+        else if (roll < 37)
+            ball->multiplier = 100;
+        else if (roll < 63)
+            ball->multiplier = 150;
+        else if (roll < 90)
+            ball->multiplier = 200;
+        else
+            ball->multiplier = 400;
+        return;
+    }
+
     if (gSpeciesInfo[battleMon->species].isUltraBeast && ballId != BALL_MASTER)
     {
         if (ballId == BALL_BEAST)
@@ -8070,7 +8088,8 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
             ball->multiplier = 150;
         break;
     case BALL_SPORT:
-        if (B_SPORT_BALL_MODIFIER <= GEN_7)
+        // Pokémon World: the Bug-Catching Contest's ball, 1.5x on Bug types only (Gen 2-7 gave it 1.5x on everything)
+        if (IS_BATTLER_OF_TYPE(wildMonBattler, TYPE_BUG))
             ball->multiplier = 150;
         break;
     case BALL_BEAST:

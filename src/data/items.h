@@ -39,11 +39,11 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_STRANGE_BALL] =
     {
         .name = ITEM_NAME("Strange Ball"),
-        .price = 200, // Pokémon World: Silph Co. makes them (src/pw_balls.c); a Poké Ball's catch rate
+        .price = 200, // Pokémon World: Silph Co. makes them (src/pw_balls.c); a random catch rate (ComputeBallData)
         .description = COMPOUND_STRING(
-            "A Ball that has\n"
-            "traveled across\n"
-            "space and time."),
+            "An odd Ball. How\n"
+            "well it works is\n"
+            "never the same."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -435,9 +435,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sport Ball"),
         .price = 300, // Pokémon World: Heart & Soul's price; 0 sold it free
         .description = COMPOUND_STRING(
-            "A special Ball that\n"
-            "is used in the Bug-\n"
-            "Catching Contest."),
+            "A Bug-Catching\n"
+            "Contest Ball that\n"
+            "works well on Bugs."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
