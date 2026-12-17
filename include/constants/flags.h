@@ -1762,6 +1762,7 @@
 #define FLAG_PW_N_KEPT_DRAGON                       (PW_FLAGS_START + 0xE4)   // the player let N keep Zekrom at Dragonspiral Tower
 #define FLAG_PW_PARTNERS_SHOWN_KANTO                (PW_FLAGS_START + 0xE5)   // Oak admitted to the partner Pikachu and Eevee
 #define FLAG_PW_PARTNERS_SHOWN_JOHTO                (PW_FLAGS_START + 0xE6)   // Elm did
+#define FLAG_PW_JOHTO_ROCK_CLIMB                    (PW_FLAGS_START + 0xE7)   // the Safari Zone Gate's worker gave TM Rock Climb
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

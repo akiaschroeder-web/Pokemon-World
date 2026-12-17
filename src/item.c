@@ -364,6 +364,12 @@ bool32 AddBagItem(enum Item itemId, u16 count)
     // Pokémon World: remember each kind of Poké Ball the player has had (Two Island's ball merchant)
     if (itemId <= ITEM_CHERISH_BALL)
         gPwExtraSave.ballsSeen[itemId / 8] |= 1 << (itemId % 8);
+    // ... and each TM (the TM salesmen sell the ones the player has had, src/pw_tm_shop.c)
+    {
+        u32 tm = GetItemTMHMIndex(itemId);
+        if (tm != 0 && tm <= NUM_TECHNICAL_MACHINES)
+            gPwExtraSave.tmsSeen[(tm - 1) / 8] |= 1 << ((tm - 1) % 8);
+    }
 
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)

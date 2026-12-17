@@ -182,6 +182,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Unova2_UndellaTown_Z413_EventScript_Npc12",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_TM_SALESMAN",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ77",
+      "x": 11,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_TmShop_EventScript_Salesman",
+      "flag": "0"
     }
   ],
   "warp_events": [

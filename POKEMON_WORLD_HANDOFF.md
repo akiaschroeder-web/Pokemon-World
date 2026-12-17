@@ -456,6 +456,19 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   Wyndon's League lobby World; Trainer Tower lobby (Alola's festival League) Alola once VAR_PW_ALOLA >=
   ALOLA_CHALLENGE, then the Partner Cap once Kukui's beaten (ALOLA_CHAMPION). The first outfit comes with the case.
 - Harness: Web_DebugGlamorContest(category) runs the contest prize as after a win.
+
+## TM salesmen and Rock Climb (Dec 17, 2026; src/pw_tm_shop.c, data/scripts/pw_tm_shop.inc)
+- A TM salesman beside a clerk, behind the same counter, in every Poke Mart and every Pokemon Center shop counter
+  (104: Kanto both versions, Sevii, Johto incl. Mahogany's shop, Hoenn, Sinnoh, both Unovas, Galar). They're
+  TM_SALESMEN in tools/pokemon_world/story_world.py (spots found from the clerk's counter by collision; the
+  clerk's own graphics). The department stores' TM floors, Slateport's market and the special shops keep theirs.
+- He sells every TM the player has had: gPwExtraSave.tmsSeen (PW_TMS_SEEN_BYTES, taken from reserved), set by
+  AddBagItem, or the TM in the bag now; at its usual price. Not sold: the coin prizes (FireRed's Celadon TM13,
+  23, 24, 30, 35; Mauville's and Veilstone's Double Team and Psychic) and Black's Battle Subway BP counter (TM64,
+  77, 87, 88, 97, 98, 101, 103, 106, 107; Psych Up TM77 and Ally Switch TM103 are only there, as in Black).
+- TM128 Rock Climb (never obtainable before): Sinnoh, Route 217's ball (Platinum's spot; it held HM08, Dive
+  here); Johto, the Safari Zone Gate's worker gives it once (FLAG_PW_JOHTO_ROCK_CLIMB; Heart & Soul has no
+  Baoba). Old HM moves (Flash, Rock Climb, ...) stay TMs: the salesmen sell a used one again.
 ## 120 people per map (Dec 16, 2026; the save grew a sector)
 - OBJECT_EVENT_TEMPLATES_COUNT is 120 (it was the GBA's 64; local ids 127+ are special, so it stays under that).
   Goldenrod (74), Route 41 (66) and Galar's Route 9 (68) were over 64, and loading them wrote the extra object

@@ -812,6 +812,7 @@ gSpecials::
 	def_special PW_AlolaCameraDone
 	def_special PW_AlolaSendPartyMonToPC
 	def_special PW_BallMerchantShop
+	def_special PW_TmShopOpen
 	def_special PW_AlolaGiveCosmogEgg
 	def_special PW_AlolaOtherLegendCrystal
 	def_special PW_PushOutfitChoices
