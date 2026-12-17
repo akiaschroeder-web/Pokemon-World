@@ -60,10 +60,26 @@ Route123_BerryMastersHouse_EventScript_GavePhrase::
 
 Route123_BerryMastersHouse_EventScript_GiveNormalBerry::
 	msgbox Route123_BerryMastersHouse_Text_GoodSayingTakeThis, MSGBOX_DEFAULT
+	@ Pokémon World: Kee and Maranga Berries have no tree anywhere, so she sometimes gives one of them
+	random 12
+	goto_if_eq VAR_RESULT, 10, Route123_BerryMastersHouse_EventScript_GiveKeeBerry
+	goto_if_eq VAR_RESULT, 11, Route123_BerryMastersHouse_EventScript_GiveMarangaBerry
 	giverandomberry BERRY_ID_CHERI, BERRY_ID_SITRUS
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	goto Route123_BerryMastersHouse_EventScript_GaveBerry
 	release
+	end
+
+Route123_BerryMastersHouse_EventScript_GiveKeeBerry::
+	giveitem ITEM_KEE_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	goto Route123_BerryMastersHouse_EventScript_GaveBerry
+	end
+
+Route123_BerryMastersHouse_EventScript_GiveMarangaBerry::
+	giveitem ITEM_MARANGA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	goto Route123_BerryMastersHouse_EventScript_GaveBerry
 	end
 
 Route123_BerryMastersHouse_EventScript_GiveSpelonBerry::
