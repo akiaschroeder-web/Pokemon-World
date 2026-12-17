@@ -7099,7 +7099,7 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
     enum Collision collision;
 
     #if OW_FLAG_NO_COLLISION != 0
-    if (FlagGet(OW_FLAG_NO_COLLISION))
+    if (FlagGet(OW_FLAG_NO_COLLISION) && objectEvent->isPlayer)   // Pokémon World: the player only, not wandering NPCs
         return COLLISION_NONE;
     #endif
 

@@ -642,6 +642,7 @@ doc "Shadow Pokémon Story — Kanto Script". Built so far:
   - The freed lobby stairs still lead nowhere (they have no warp).
 - **Galar shops**: `swsh_scripts.py` leaves out items mapped to `ITEM_NONE`. Before this, those ended the Crown Tundra lists early, before the Protector and the items after it.
 - Test helper: `Web_DebugBallRewards(safari, sport)`.
+- **Debug menu, Flags & Vars**: "Toggle No Clip" (`FLAG_PW_DEBUG_NO_CLIP` = `OW_FLAG_NO_COLLISION`, the player only) and "Toggle No Encounters" (`FLAG_PW_DEBUG_NO_ENCOUNTERS` = `WE_FLAG_NO_ENCOUNTER`).
 - **Pal Park**: Route 221 has the Sinnoh demake's Pal Park front building, with its door at (82,15) (an animated door tile), but there's no warp and no interior. The sign at (84,17) reads Pal Park.
 - **Still unobtainable** (Dec 17 scan): the 7 Apricorns, Galarica Twig, the Rich/Surprise/Boost/Amaze Mulches, EXP. Candies, Super/Max Lure, Strange Souvenir, TM51/58/67/78/82/83, HM09, Galar's TM118–128, the SV held items (Ability Shield, Clear Amulet, Punching Glove, Covert Cloak, Loaded Dice, Mirror Herb), the SV/SwSh evolution items (Auspicious/Malicious Armor, Gimmighoul Coin, Black Augurite, Linking Cord, Peat Block, Syrupy Apple, Metal Alloy), Bamboo Shoots, the Mochi, and the Hisui items (Jubilife Muffin, Remedies, Aux items, Choice Dumpling, Swap Snack, Twice-Spiced Radish, Pokéshi Doll). Booster Energy and Leader's Crest come only as wild held items.
 

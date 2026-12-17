@@ -1765,6 +1765,8 @@
 #define FLAG_PW_JOHTO_ROCK_CLIMB                    (PW_FLAGS_START + 0xE7)   // the Safari Zone Gate's worker gave TM Rock Climb
 #define FLAG_PW_STRANGE_BLUEPRINT                   (PW_FLAGS_START + 0xE8)   // the Ball Blueprint's been found in the Ruins of Alph (its item ball)
 #define FLAG_PW_STRANGE_BALLS_MADE                  (PW_FLAGS_START + 0xE9)   // Silph Co. makes Strange Balls: the marts and Two Island sell them
+#define FLAG_PW_DEBUG_NO_CLIP                       (PW_FLAGS_START + 0xEA)   // debug menu (Flags & Vars): walk through anything (OW_FLAG_NO_COLLISION)
+#define FLAG_PW_DEBUG_NO_ENCOUNTERS                 (PW_FLAGS_START + 0xEB)   // debug menu (Flags & Vars): no wild encounters (WE_FLAG_NO_ENCOUNTER)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)
