@@ -263,3 +263,8 @@ PW_Debug_EventScript_JohtoPostgameState:
 	addmoney 80000
 	special HealPlayerParty
 	return
+
+@ the harness (Web_DebugGlamorContest): a Contest Hall's Glamor Case prize, as after a win
+PW_Debug_EventScript_GlamorContest::
+	call PW_Glamor_EventScript_ContestPrize
+	end

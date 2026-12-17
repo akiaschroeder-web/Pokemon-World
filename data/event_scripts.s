@@ -1064,6 +1064,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_pichu.inc"
 	.include "data/scripts/pw_keyitems.inc"
 	.include "data/scripts/pw_partner_starters.inc"
+	.include "data/scripts/pw_glamor.inc"
 	.include "data/scripts/pw_story_terapagos.inc"
 	.include "data/scripts/pw_paldea_text.inc"
 	.include "data/scripts/pw_side_text.inc"

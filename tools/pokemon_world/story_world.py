@@ -443,6 +443,14 @@ for k, (m, x, y, gfx) in enumerate(SPROUT_BLOCKERS):
 # Ever Grande City: Kagero, beside the path to the League's door (data/scripts/pw_greninja.inc)
 PEOPLE.setdefault('EverGrandeCity', []).append(('GRENINJA_MASTER', 'OBJ_EVENT_GFX_NINJA_BOY', 22, 12, 'MOVEMENT_TYPE_FACE_LEFT',
                                                 'PW_Greninja_EventScript_Kagero', '0'))
+# The Pikachu Glamor Case's cap collector, in each League's lobby (data/scripts/pw_glamor.inc; the cap is the
+# lobby's, src/pw_glamor.c LobbyCap)
+for m, x, y in [('IndigoPlateau_PokemonCenter_1F_Frlg', 6, 6), ('IndigoPlateau_PokemonCenter_Hns', 13, 13),
+                ('EverGrandeCity_PokemonLeague_1F', 5, 5), ('PokemonLeague_NorthPokemonCenter_1F', 13, 5),
+                ('Unova_PokemonLeague_Z146', 8, 13), ('Unova2_PokemonLeague_Z146', 8, 14),
+                ('PokemonLeague_1_Swsh', 3, 4), ('TrainerTower_Lobby_Frlg', 16, 12)]:
+    PEOPLE.setdefault(m, []).append(('CAP_COLLECTOR', 'OBJ_EVENT_GFX_YOUNGSTER', x, y, 'MOVEMENT_TYPE_FACE_DOWN',
+                                     'PW_Glamor_EventScript_CapCollector', '0'))
 # (map, x, y) -> (the story's script, the sign's own): a sign that runs a story script first (it goes on to its own)
 BG_WRAPS = {('IlexForest_Hns', 32, 36): ('PW_Story_EventScript_IlexShrine', 'IlexForest_Hns_EventScript_Shrine')}
 # (map, object index) -> (its own flag, the story's): the story's flag reads the own one too (src/pw_story.c)

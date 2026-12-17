@@ -1557,6 +1557,13 @@ void ItemUseOutOfBattle_ZygardeCube(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Pokémon World: the Pikachu Glamor Case (src/pw_glamor.c, the lists in src/party_menu.c)
+void ItemUseOutOfBattle_GlamorCase(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_GlamorCase;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_Fusion(u8 taskId)
 {
     gItemUseCB = ItemUseCB_Fusion;

@@ -438,6 +438,24 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   (PW_BluePartnerTrainer). A partner starter gets no Mega Stones from the starter gifts.
 - Not offered in the visitor scenes (the starter bag).
 
+
+## Pikachu Glamor Case (Dec 17, 2026; src/pw_glamor.c, data/scripts/pw_glamor.inc, ItemUseCB_GlamorCase in src/party_menu.c)
+- ITEM_PIKACHU_GLAMOR_CASE (1005, a key item; Black and White's Prop Case icon). Use it on a Pikachu (or white
+  Pikachu, or one already dressed): Costumes / Caps / Take off, then the outfits owned. The form change runs like
+  the Rotom Catalog's (Task_TryItemUseFormChange); a costume's move (ORAS: Meteor Mash, Icicle Crash, Draining
+  Kiss, Electric Terrain, Flying Press) replaces the old costume's. The partner Pikachu and Gigantamax can't dress.
+- VAR_PW_GLAMOR (PW_VARS_START + 0xE): a bit per outfit owned, GLAMOR_* in include/pw_glamor.h.
+- The costume and cap forms (and their white twins) now have Pikachu's 50/50 gender ratio, so a dressed Pikachu
+  keeps its gender (gen_1_families.h; pw_white.h by re-running white_pikachu.py).
+- Costumes: data/scripts/contest_hall.inc calls PW_Glamor_EventScript_ContestPrize after the prize (Lilycove's and
+  Hearthome's halls). A win gives the category's costume (Cool Rock Star, Beauty Belle, Cute Pop Star, Smart Ph. D.,
+  Tough Libre); the first also gives the plain Cosplay outfit. Link contests give nothing.
+- Caps: a cap collector (Youngster, LOCALID_PW_STORY_CAP_COLLECTOR, story_world.py) in each League's lobby
+  (LobbyCap): Indigo Plateau, both FireRed's and Heart & Soul's, Original Cap (Kalos Cap there while in Hyperspace);
+  Ever Grande Hoenn; Sinnoh's north Pokemon Center Sinnoh; Unova's League Pokemon Center (both Unovas) Unova;
+  Wyndon's League lobby World; Trainer Tower lobby (Alola's festival League) Alola once VAR_PW_ALOLA >=
+  ALOLA_CHALLENGE, then the Partner Cap once Kukui's beaten (ALOLA_CHAMPION). The first outfit comes with the case.
+- Harness: Web_DebugGlamorContest(category) runs the contest prize as after a win.
 ## 120 people per map (Dec 16, 2026; the save grew a sector)
 - OBJECT_EVENT_TEMPLATES_COUNT is 120 (it was the GBA's 64; local ids 127+ are special, so it stays under that).
   Goldenrod (74), Route 41 (66) and Galar's Route 9 (68) were over 64, and loading them wrote the extra object

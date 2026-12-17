@@ -1132,6 +1132,20 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugScript(int unused)
            (int)(ptr - PW_Kalos_EventScript_Meet), (int)(ptr - PW_Kalos_EventScript_RoomIntro), (int)(ptr - PW_Kalos_EventScript_TalkScene));
 }
 
+// The harness: the player's Pokémon wins a contest of a category (0 Cool .. 4 Tough): the Contest Hall's
+// Glamor Case prize runs (data/scripts/pw_glamor.inc), without playing the contest
+#include "contest.h"
+#include "constants/contest.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugGlamorContest(int category)
+{
+    extern const u8 PW_Debug_EventScript_GlamorContest[];
+    gContestPlayerMonIndex = 3;
+    gContestFinalStandings[3] = 0;
+    gSpecialVar_ContestCategory = category;
+    VarSet(VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL);
+    ScriptContext_SetupScript(PW_Debug_EventScript_GlamorContest);
+}
+
 // The harness: list the active object events (local id, graphics, position, hidden)
 EMSCRIPTEN_KEEPALIVE void Web_DebugObjects(int unused)
 {

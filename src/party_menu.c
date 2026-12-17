@@ -84,6 +84,7 @@
 #include "constants/party_menu.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "pw_glamor.h"
 
 enum {
     MENU_SUMMARY,
@@ -115,6 +116,12 @@ enum {
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
     MENU_PSYCHO_ARMOR,   // Pokémon World: the Psycho Armor's screen, for the Mewtwo wearing it
+    MENU_GLAMOR_COSTUMES,   // Pokémon World: the Pikachu Glamor Case's lists (ItemUseCB_GlamorCase)
+    MENU_GLAMOR_HATS,
+    MENU_GLAMOR_TAKE_OFF,
+    MENU_GLAMOR_BACK,
+    MENU_GLAMOR_OUTFIT,     // one per outfit, GLAMOR_* order
+    MENU_GLAMOR_OUTFIT_END = MENU_GLAMOR_OUTFIT + GLAMOR_COUNT - 1,
     MENU_FIELD_MOVES
 };
 
@@ -190,7 +197,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:8;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[10]; // Pokémon World: 10, for the Glamor Case's eight caps and Back
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -481,6 +488,11 @@ static void CursorCb_Trade2(u8);
 static void CursorCb_Toss(u8);
 static void CursorCb_FieldMove(u8);
 static void CursorCb_CatalogBulb(u8);
+static void CursorCb_GlamorCostumes(u8);
+static void CursorCb_GlamorHats(u8);
+static void CursorCb_GlamorTakeOff(u8);
+static void CursorCb_GlamorBack(u8);
+static void CursorCb_GlamorOutfit(u8);
 static void CursorCb_CatalogOven(u8);
 static void CursorCb_CatalogWashing(u8);
 static void CursorCb_CatalogFridge(u8);
@@ -2877,6 +2889,9 @@ static u8 DisplaySelectionWindow(u8 windowType)
         break;
     case SELECTWINDOW_ZYGARDECUBE:
         window = sZygardeCubeSelectWindowTemplate;
+        break;
+    case SELECTWINDOW_GLAMOR:   // Pokémon World: up to 9 rows, ending where the Actions window does
+        SetWindowTemplateFields(&window, 2, 19, 19 - (sPartyMenuInternal->numActions * 2), 10, sPartyMenuInternal->numActions * 2, 14, 0x2E9);
         break;
     default: // SELECTWINDOW_MOVES
         window = sMoveSelectWindowTemplate;
@@ -7071,6 +7086,11 @@ static void Task_TryItemUseFormChange(u8 taskId)
         if (IsCryFinished())
         {
             GetMonNickname(mon, gStringVar1);
+            if (gSpecialVar_ItemId == ITEM_PIKACHU_GLAMOR_CASE) // Pokémon World
+                StringExpandPlaceholders(gStringVar4, PW_GlamorWorn(gTasks[taskId].tTargetSpecies) == GLAMOR_NONE
+                    ? COMPOUND_STRING("{STR_VAR_1} is back to its\nusual self!{PAUSE_UNTIL_PRESS}")
+                    : COMPOUND_STRING("{STR_VAR_1} is all dressed up!{PAUSE_UNTIL_PRESS}"));
+            else
             StringExpandPlaceholders(gStringVar4, gText_PkmnTransformed);
             DisplayPartyMenuMessage(gStringVar4, FALSE);
             ScheduleBgCopyTilemapToVram(2);
@@ -7093,6 +7113,15 @@ static void Task_TryItemUseFormChange(u8 taskId)
                         FormChangeTeachMove(taskId, gSpecialVar_0x8000, gPartyMenu.slotId);
                 }
                 else
+                    FormChangeTeachMove(taskId, gSpecialVar_0x8000, gPartyMenu.slotId);
+            }
+            else if (gSpecialVar_ItemId == ITEM_PIKACHU_GLAMOR_CASE) // Pokémon World: a costume's move replaces the last
+            {
+                // (the old costume's move, 0x8001, goes unless it's the only move left)
+                if (gSpecialVar_0x8001 != MOVE_NONE && gSpecialVar_0x8001 != gSpecialVar_0x8000
+                 && (gSpecialVar_0x8000 != MOVE_NONE || GetMonData(mon, MON_DATA_MOVE2) != MOVE_NONE))
+                    DeleteMove(mon, gSpecialVar_0x8001);
+                if (gSpecialVar_0x8000 != MOVE_NONE && !MonKnowsMove(mon, gSpecialVar_0x8000))
                     FormChangeTeachMove(taskId, gSpecialVar_0x8000, gPartyMenu.slotId);
             }
 
@@ -7150,6 +7179,128 @@ void ItemUseCB_RotomCatalog(u8 taskId, TaskFunc task)
     DisplayPartyMenuStdMessage(PARTY_MSG_WHICH_APPLIANCE);
     gTasks[taskId].data[0] = 0xFF;
     gTasks[taskId].func = Task_HandleSelectionMenuInput;
+}
+
+// Pokémon World: the Pikachu Glamor Case (src/pw_glamor.c). Choose a Pikachu, then Costumes, Hats or
+// Take off, then the outfit: its form changes as the Rotom Catalog's does, and a costume's move replaces
+// the last costume's.
+static void GlamorShowList(u8 taskId, bool32 hats)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    u32 worn = PW_GlamorWorn(GetMonData(mon, MON_DATA_SPECIES));
+    u32 i, n = 0;
+
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    for (i = hats ? GLAMOR_COSTUMES_END : 0; i < (hats ? GLAMOR_COUNT : GLAMOR_COSTUMES_END); i++)
+    {
+        if (PW_GlamorOwned(i) && i != worn)
+            sPartyMenuInternal->actions[n++] = MENU_GLAMOR_OUTFIT + i;
+    }
+    sPartyMenuInternal->actions[n++] = MENU_GLAMOR_BACK;
+    sPartyMenuInternal->numActions = n;
+    DisplaySelectionWindow(SELECTWINDOW_GLAMOR);
+    DisplayPartyMenuStdMessage(PARTY_MSG_DO_WHAT_WITH_MON);
+    gTasks[taskId].data[0] = 0xFF;
+    gTasks[taskId].func = Task_HandleSelectionMenuInput;
+}
+
+static bool32 GlamorAnyOther(u32 start, u32 end, u32 worn)
+{
+    u32 i;
+    for (i = start; i < end; i++)
+    {
+        if (PW_GlamorOwned(i) && i != worn)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void GlamorShowTop(u8 taskId)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    u32 worn = PW_GlamorWorn(GetMonData(mon, MON_DATA_SPECIES));
+    u32 n = 0;
+
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    if (GlamorAnyOther(0, GLAMOR_COSTUMES_END, worn))
+        sPartyMenuInternal->actions[n++] = MENU_GLAMOR_COSTUMES;
+    if (GlamorAnyOther(GLAMOR_COSTUMES_END, GLAMOR_COUNT, worn))
+        sPartyMenuInternal->actions[n++] = MENU_GLAMOR_HATS;
+    if (worn != GLAMOR_NONE)
+        sPartyMenuInternal->actions[n++] = MENU_GLAMOR_TAKE_OFF;
+    sPartyMenuInternal->actions[n++] = MENU_CANCEL1;
+    sPartyMenuInternal->numActions = n;
+    DisplaySelectionWindow(SELECTWINDOW_GLAMOR);
+    DisplayPartyMenuStdMessage(PARTY_MSG_DO_WHAT_WITH_MON);
+    gTasks[taskId].data[0] = 0xFF;
+    gTasks[taskId].func = Task_HandleSelectionMenuInput;
+}
+
+void ItemUseCB_GlamorCase(u8 taskId, TaskFunc task)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+
+    if (GetMonData(mon, MON_DATA_IS_EGG) || PW_GlamorBaseSpecies(GetMonData(mon, MON_DATA_SPECIES)) == SPECIES_NONE)
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+        return;
+    }
+    PlaySE(SE_SELECT);
+    GlamorShowTop(taskId);
+}
+
+static void GlamorDress(u8 taskId, u32 outfit)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u16 target = PW_GlamorSpecies(PW_GlamorBaseSpecies(species), outfit);
+
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    SetMonData(mon, MON_DATA_SPECIES, &target);
+    CalculateMonStats(mon);
+    gSpecialVar_0x8000 = PW_GlamorMove(outfit);
+    gSpecialVar_0x8001 = PW_GlamorMove(PW_GlamorWorn(species));
+    gPartyMenuUseExitCallback = TRUE;
+    SetWordTaskArg(taskId, tNextFunc, (u32)Task_ClosePartyMenuAfterText);
+    gTasks[taskId].func = Task_TryItemUseFormChange;
+    gTasks[taskId].tState = 0;
+    gTasks[taskId].tTargetSpecies = target;
+    gTasks[taskId].tAnimWait = 0;
+}
+
+static void CursorCb_GlamorCostumes(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    GlamorShowList(taskId, FALSE);
+}
+
+static void CursorCb_GlamorHats(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    GlamorShowList(taskId, TRUE);
+}
+
+static void CursorCb_GlamorBack(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    GlamorShowTop(taskId);
+}
+
+static void CursorCb_GlamorTakeOff(u8 taskId)
+{
+    GlamorDress(taskId, GLAMOR_NONE);
+}
+
+static void CursorCb_GlamorOutfit(u8 taskId)
+{
+    GlamorDress(taskId, sPartyMenuInternal->actions[gTasks[taskId].data[0]] - MENU_GLAMOR_OUTFIT);
 }
 
 bool32 TryMultichoiceFormChange(u8 taskId)

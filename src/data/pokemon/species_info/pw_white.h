@@ -170,7 +170,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_FEMALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -230,7 +230,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_FEMALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -290,7 +290,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_FEMALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -351,7 +351,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_FEMALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -412,7 +412,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_FEMALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -472,7 +472,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_FEMALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -532,7 +532,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -597,7 +597,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -661,7 +661,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -725,7 +725,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -789,7 +789,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -853,7 +853,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -917,7 +917,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -982,7 +982,7 @@
         .expYield = PIKACHU_EXP_YIELD,
         .evYield_Speed = 2,
         .itemRare = ITEM_LIGHT_BALL,
-        .genderRatio = MON_MALE,
+        .genderRatio = PERCENT_FEMALE(50), // Pokémon World: the Glamor Case dresses any Pikachu (src/pw_glamor.c)
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,

@@ -8760,6 +8760,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
+    [ITEM_PIKACHU_GLAMOR_CASE] =    // Pokémon World (src/pw_glamor.c; its icon: Black and White's Prop Case)
+    {
+        .name = ITEM_NAME("Glamor Case"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Pikachu's costumes\n"
+            "and caps, to dress\n"
+            "a Pikachu up."),
+        .pocket = POCKET_KEY_ITEMS,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_GlamorCase,
+        .iconPic = gItemIcon_PropCase_Bw,
+        .iconPalette = gItemIconPalette_PropCase_Bw,
+    },
+
     [ITEM_VIOLET_BOOK] =    // Pokémon World: the Paldea story (its icon: the Old Sea Map's, for now)
     {
         .name = ITEM_NAME("Violet Book"),

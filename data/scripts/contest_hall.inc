@@ -202,6 +202,7 @@ ContestHall_EventScript_DoContest::
 	call ContestHall_EventScript_CongratulateWinner
 	call ContestHall_EventScript_AudienceLookAround
 	call ContestHall_EventScript_GiveWinnerPrize
+	call PW_Glamor_EventScript_ContestPrize
 	setvar VAR_CONTEST_HALL_STATE, 2
 	return
 

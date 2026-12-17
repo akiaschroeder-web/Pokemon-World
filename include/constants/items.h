@@ -1207,7 +1207,8 @@ enum __attribute__((packed)) Item
     ITEM_WISHING_STAR = 1002,   // Pokémon World: the Shadow story (Johto): for the Psycho Armor's right hand (not obtainable yet)
     ITEM_SCARLET_BOOK = 1003,   // Pokémon World: the Paldea story, Part 3 (AI Sada gives it at Giant Chasm)
     ITEM_VIOLET_BOOK = 1004,    // Pokémon World: the Paldea story (Lenora gives it in Nacrene); it opens the future rift
-    ITEMS_COUNT = ITEM_VIOLET_BOOK + 1,
+    ITEM_PIKACHU_GLAMOR_CASE = 1005, // Pokémon World: dresses a Pikachu in its costumes and caps (src/pw_glamor.c)
+    ITEMS_COUNT = ITEM_PIKACHU_GLAMOR_CASE + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

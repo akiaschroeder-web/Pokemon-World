@@ -822,6 +822,25 @@ struct
     [MENU_CATALOG_MOWER]   = {COMPOUND_STRING("Lawn mower"),      CursorCb_CatalogMower},
     [MENU_CHANGE_FORM]     = {COMPOUND_STRING("Change form"),     CursorCb_ChangeForm},
     [MENU_CHANGE_ABILITY]  = {COMPOUND_STRING("Change Ability"),  CursorCb_ChangeAbility},
+    // Pokémon World: the Pikachu Glamor Case
+    [MENU_GLAMOR_COSTUMES] = {COMPOUND_STRING("Costumes"),        CursorCb_GlamorCostumes},
+    [MENU_GLAMOR_HATS]     = {COMPOUND_STRING("Caps"),            CursorCb_GlamorHats},
+    [MENU_GLAMOR_TAKE_OFF] = {COMPOUND_STRING("Take off"),        CursorCb_GlamorTakeOff},
+    [MENU_GLAMOR_BACK]     = {COMPOUND_STRING("Back"),            CursorCb_GlamorBack},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_COSPLAY]   = {COMPOUND_STRING("Cosplay"),      CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_ROCK_STAR] = {COMPOUND_STRING("Rock Star"),    CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_BELLE]     = {COMPOUND_STRING("Belle"),        CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_POP_STAR]  = {COMPOUND_STRING("Pop Star"),     CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_PH_D]      = {COMPOUND_STRING("Ph. D."),       CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_LIBRE]     = {COMPOUND_STRING("Libre"),        CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_ORIGINAL]  = {COMPOUND_STRING("Original Cap"), CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_HOENN]     = {COMPOUND_STRING("Hoenn Cap"),    CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_SINNOH]    = {COMPOUND_STRING("Sinnoh Cap"),   CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_UNOVA]     = {COMPOUND_STRING("Unova Cap"),    CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_KALOS]     = {COMPOUND_STRING("Kalos Cap"),    CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_ALOLA]     = {COMPOUND_STRING("Alola Cap"),    CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_PARTNER]   = {COMPOUND_STRING("Partner Cap"),  CursorCb_GlamorOutfit},
+    [MENU_GLAMOR_OUTFIT + GLAMOR_WORLD]     = {COMPOUND_STRING("World Cap"),    CursorCb_GlamorOutfit},
 };
 
 static const u8 sPartyMenuAction_SummarySwitchCancel[] = {MENU_SUMMARY, MENU_SWITCH, MENU_CANCEL1};
