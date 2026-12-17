@@ -32,9 +32,18 @@ void emscripten_log(int flags, const char *format, ...);   // emscripten.h clash
 #define BOX_OLD       (BOX_NEW - GROWTH)
 #define MON_TAIL      (sizeof(struct Pokemon) - sizeof(struct BoxPokemon))   // status, level, stats...
 
+// SaveBlock1 as it was before the 120 object templates (the layout this conversion writes; then
+// UpgradeSaveObjectTemplates widens it): 64 templates, everything after them TEMPLATE_GROWTH earlier
+#define TEMPLATE_SIZE    sizeof(struct ObjectEventTemplate)
+#define TEMPLATE_GROWTH  ((OBJECT_EVENT_TEMPLATES_COUNT - OLD_OBJECT_EVENT_TEMPLATES_COUNT) * TEMPLATE_SIZE)
+#define TEMPLATES_AT     offsetof(struct SaveBlock1, objectEventTemplates)
+#define TEMPLATES_END_V2 (TEMPLATES_AT + OLD_OBJECT_EVENT_TEMPLATES_COUNT * TEMPLATE_SIZE)
+#define V2_SB1_SIZE      (sizeof(struct SaveBlock1) - TEMPLATE_GROWTH)
+#define V2_OFFSET(o)     ((o) > TEMPLATES_AT ? (o) - TEMPLATE_GROWTH : (o))
+
 #define SB1_MONS      (PARTY_SIZE + DAYCARE_MON_COUNT + IS_FRLG)   // party, Day Care (and FRLG's Route 5 one)
 #define PC_MONS       (TOTAL_BOXES_COUNT * IN_BOX_COUNT + MAX_FUSION_STORAGE)
-#define OLD_SB1_SIZE  (sizeof(struct SaveBlock1) - SB1_MONS * GROWTH)
+#define OLD_SB1_SIZE  (V2_SB1_SIZE - SB1_MONS * GROWTH)
 #define OLD_PC_SIZE   (sizeof(struct PokemonStorage) - PC_MONS * GROWTH)
 
 STATIC_ASSERT(offsetof(struct Pokemon, box) == 0, PokemonBoxFirst);
@@ -51,11 +60,11 @@ struct MonField
 // in order of offset
 static const struct MonField sSaveBlock1Mons[] =
 {
-    { offsetof(struct SaveBlock1, playerParty),                 PARTY_SIZE, FIELD_MON },
-    { offsetof(struct SaveBlock1, daycare.mons[0].mon),         1,          FIELD_BOX },
-    { offsetof(struct SaveBlock1, daycare.mons[1].mon),         1,          FIELD_BOX },
+    { V2_OFFSET(offsetof(struct SaveBlock1, playerParty)),          PARTY_SIZE, FIELD_MON },
+    { V2_OFFSET(offsetof(struct SaveBlock1, daycare.mons[0].mon)),  1,          FIELD_BOX },
+    { V2_OFFSET(offsetof(struct SaveBlock1, daycare.mons[1].mon)),  1,          FIELD_BOX },
 #if IS_FRLG
-    { offsetof(struct SaveBlock1, route5DayCareMon.mon),        1,          FIELD_BOX },
+    { V2_OFFSET(offsetof(struct SaveBlock1, route5DayCareMon.mon)), 1,          FIELD_BOX },
 #endif
 };
 STATIC_ASSERT(DAYCARE_MON_COUNT == 2, DaycareMonsListed);
@@ -133,7 +142,7 @@ static u32 NewSectorSize(u32 id)
     if (id == SECTOR_ID_SAVEBLOCK2)
         return sizeof(struct SaveBlock2);
     if (id <= SECTOR_ID_SAVEBLOCK1_END)
-        return ChunkSize(sizeof(struct SaveBlock1), id - SECTOR_ID_SAVEBLOCK1_START);
+        return ChunkSize(V2_SB1_SIZE, id - SECTOR_ID_SAVEBLOCK1_START);
     return ChunkSize(sizeof(struct PokemonStorage), id - SECTOR_ID_PKMN_STORAGE_START);
 }
 
@@ -189,7 +198,7 @@ bool32 UpgradeOldSaveLayout(u8 *flash)
     for (i = 0; i < OLD_SECTORS_PER_SLOT; i++)
         memcpy(sb3 + i * SAVE_BLOCK_3_CHUNK_SIZE, slots[slot][i]->saveBlock3Chunk, SAVE_BLOCK_3_CHUNK_SIZE);
 
-    if (!Widen(oldSb1, OLD_SB1_SIZE, sb1, sizeof(struct SaveBlock1), sSaveBlock1Mons, ARRAY_COUNT(sSaveBlock1Mons))
+    if (!Widen(oldSb1, OLD_SB1_SIZE, sb1, V2_SB1_SIZE, sSaveBlock1Mons, ARRAY_COUNT(sSaveBlock1Mons))
      || !Widen(oldPc, OLD_PC_SIZE, pc, sizeof(struct PokemonStorage), sStorageMons, ARRAY_COUNT(sStorageMons)))
     {
         LOG("[save] old-layout save: sizes don't add up; not converted");
@@ -225,9 +234,78 @@ bool32 UpgradeOldSaveLayout(u8 *flash)
     return TRUE;
 }
 
+// Saves from before the 120 object templates: each save slot's SaveBlock1 (4 sectors, 64 templates) gets the
+// new templates (empty: the map refills them) inserted after the old 64, its 4 sectors rewritten in place, and
+// the newest slot's last part written to SECTOR_ID_SAVEBLOCK1_EXTRA. FALSE if there was nothing to convert.
+STATIC_ASSERT(V2_SB1_SIZE <= SAVEBLOCK1_MAIN_SIZE, OldSaveBlock1InFourSectors);
+bool32 UpgradeSaveObjectTemplates(u8 *flash)
+{
+    static u8 v2[SAVEBLOCK1_MAIN_SIZE] __attribute__((aligned(4)));
+    static u8 sb1[SAVEBLOCK1_MAIN_SIZE + SECTOR_DATA_SIZE] __attribute__((aligned(4)));
+    static u8 tail[SECTOR_DATA_SIZE] __attribute__((aligned(4)));
+    u32 slot, i, newest = 0, converted = 0;
+
+    for (slot = 0; slot < NUM_SAVE_SLOTS; slot++)
+    {
+        struct SaveSector *byId[SECTOR_ID_SAVEBLOCK1_END + 1] = {0};
+        u32 counter = 0;
+
+        for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+        {
+            struct SaveSector *s = (void *)(flash + (slot * NUM_SECTORS_PER_SLOT + i) * SECTOR_SIZE);
+            if (s->signature != SECTOR_SIGNATURE || s->id < SECTOR_ID_SAVEBLOCK1_START || s->id > SECTOR_ID_SAVEBLOCK1_END)
+                continue;
+            if (s->checksum != Checksum(s->data, ChunkSize(V2_SB1_SIZE, s->id - SECTOR_ID_SAVEBLOCK1_START)))
+                continue;
+            byId[s->id] = s;
+            counter = s->counter;
+        }
+        for (i = SECTOR_ID_SAVEBLOCK1_START; i <= SECTOR_ID_SAVEBLOCK1_END && byId[i]; i++)
+            ;
+        if (i <= SECTOR_ID_SAVEBLOCK1_END)
+            continue;   // no whole SaveBlock1 in the old layout here
+
+        for (i = SECTOR_ID_SAVEBLOCK1_START; i <= SECTOR_ID_SAVEBLOCK1_END; i++)
+            memcpy(v2 + (i - SECTOR_ID_SAVEBLOCK1_START) * SECTOR_DATA_SIZE, byId[i]->data, SECTOR_DATA_SIZE);
+        memset(sb1, 0, sizeof(sb1));
+        memcpy(sb1, v2, TEMPLATES_END_V2);
+        memcpy(sb1 + TEMPLATES_END_V2 + TEMPLATE_GROWTH, v2 + TEMPLATES_END_V2, V2_SB1_SIZE - TEMPLATES_END_V2);
+        for (i = SECTOR_ID_SAVEBLOCK1_START; i <= SECTOR_ID_SAVEBLOCK1_END; i++)
+        {
+            u32 size = ChunkSize(sizeof(struct SaveBlock1), i - SECTOR_ID_SAVEBLOCK1_START);
+            memset(byId[i]->data, 0, SECTOR_DATA_SIZE);
+            memcpy(byId[i]->data, sb1 + (i - SECTOR_ID_SAVEBLOCK1_START) * SECTOR_DATA_SIZE, size);
+            byId[i]->checksum = Checksum(byId[i]->data, size);
+        }
+        if (!converted || counter >= newest)
+        {
+            newest = counter;
+            memcpy(tail, sb1 + SAVEBLOCK1_MAIN_SIZE, SECTOR_DATA_SIZE);
+        }
+        converted++;
+    }
+    if (!converted)
+        return FALSE;
+    if (SAVEBLOCK1_EXTRA_SIZE)
+    {
+        struct SaveSector *x = (void *)(flash + SECTOR_ID_SAVEBLOCK1_EXTRA * SECTOR_SIZE);
+        memset(x, 0, SECTOR_SIZE);
+        memcpy(x->data, tail, SAVEBLOCK1_EXTRA_SIZE);
+        x->signature = SECTOR_SIGNATURE;
+        x->id = Checksum(x->data, SAVEBLOCK1_EXTRA_SIZE);   // (the special sectors keep their checksum in id)
+    }
+    LOG("[save] widened the object templates (%d save slots, save count %d)", converted, newest);
+    return TRUE;
+}
+
 #else
 
 bool32 UpgradeOldSaveLayout(u8 *flash)
+{
+    return FALSE;
+}
+
+bool32 UpgradeSaveObjectTemplates(u8 *flash)
 {
     return FALSE;
 }

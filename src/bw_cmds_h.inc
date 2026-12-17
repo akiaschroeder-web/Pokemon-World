@@ -175,7 +175,7 @@ static struct ObjectEventTemplate *B2JoinAddTemplate(u32 *n, u8 localId, u16 gfx
 static void B2JoinBuildTemplates(void)
 {
     static const u8 sFace[] = {[DIR_WEST] = MOVEMENT_TYPE_FACE_LEFT, [DIR_EAST] = MOVEMENT_TYPE_FACE_RIGHT};
-    u32 n = gMapHeader.events->objectEventCount, i;
+    u32 n = min(gMapHeader.events->objectEventCount, OBJECT_EVENT_TEMPLATES_COUNT), i;
     memset(&gSaveBlock1Ptr->objectEventTemplates[n], 0, sizeof(gSaveBlock1Ptr->objectEventTemplates[0]) * (OBJECT_EVENT_TEMPLATES_COUNT - n));
     if (!B2JOIN.open)
         return;
@@ -291,7 +291,7 @@ void BwScript_AddObjectTemplates(void)
 // event_object_movement.c...: the current map's object templates, with the extra ones
 u32 BwScript_ObjectTemplateCount(void)
 {
-    u32 n = gMapHeader.events ? gMapHeader.events->objectEventCount : 0;
+    u32 n = gMapHeader.events ? min(gMapHeader.events->objectEventCount, OBJECT_EVENT_TEMPLATES_COUNT) : 0;
     while (n < OBJECT_EVENT_TEMPLATES_COUNT && gSaveBlock1Ptr->objectEventTemplates[n].localId >= B2JOIN_CLERK_LOCALID
            && gSaveBlock1Ptr->objectEventTemplates[n].localId < B2JOIN_LOCALID_END)
         n++;

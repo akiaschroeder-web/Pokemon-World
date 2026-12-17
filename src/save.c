@@ -84,7 +84,7 @@ struct
 // alloted for it in the flash.
 STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS_PER_SLOT, SaveBlock3FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
-STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
+STATIC_ASSERT(sizeof(struct SaveBlock1) <= SAVEBLOCK1_MAIN_SIZE + SECTOR_DATA_SIZE, SaveBlock1FreeSpace);   // (Pokémon World: + SECTOR_ID_SAVEBLOCK1_EXTRA)
 STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
@@ -721,6 +721,8 @@ static void UpdateSaveAddresses(void)
 static void WriteShadowSector(void)
 {
     HandleWriteSectorNBytes(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData));
+    if (SAVEBLOCK1_EXTRA_SIZE)
+        HandleWriteSectorNBytes(SECTOR_ID_SAVEBLOCK1_EXTRA, (u8 *)gSaveBlock1Ptr + SAVEBLOCK1_MAIN_SIZE, SAVEBLOCK1_EXTRA_SIZE);
     HandleWriteSectorNBytes(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber));
     HandleWriteSectorNBytes(SECTOR_ID_PW_EXTRA, (u8 *)&gPwExtraSave, sizeof(gPwExtraSave));
     HandleWriteSectorNBytes(SECTOR_ID_UNOVA2, (u8 *)&gUnova2Save, sizeof(gUnova2Save));
@@ -914,6 +916,10 @@ u8 LoadGameSave(u8 saveType)
     case SAVE_NORMAL:
     default:
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        // (Pokémon World: SaveBlock1's last part, past its 4 sectors)
+        if (SAVEBLOCK1_EXTRA_SIZE && TryLoadSaveSector(SECTOR_ID_SAVEBLOCK1_EXTRA, (u8 *)gSaveBlock1Ptr + SAVEBLOCK1_MAIN_SIZE,
+                                                       SAVEBLOCK1_EXTRA_SIZE) != SAVE_STATUS_OK)
+            memset((u8 *)gSaveBlock1Ptr + SAVEBLOCK1_MAIN_SIZE, 0, SAVEBLOCK1_EXTRA_SIZE);
         CopyPartyAndObjectsFromSave();
         ShadowSaveData_Loaded(TryLoadSaveSector(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData)) == SAVE_STATUS_OK);
         PurifyChamber_Loaded(TryLoadSaveSector(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber)) == SAVE_STATUS_OK);

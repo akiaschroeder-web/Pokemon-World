@@ -41,7 +41,12 @@
 // Pokémon World: Pokéstar Studios' films, as recorded battles (struct B2StarReel), three to a sector
 #define SECTOR_ID_B2STAR_REELS       38   // 38-40
 #define NUM_B2STAR_REEL_SECTORS      3
-#define SECTORS_COUNT                41
+// Pokémon World: SaveBlock1 outgrew its 4 sectors (120 object templates); the rest of it, written with every
+// full save. Saves from before (41 sectors) are converted when loaded (src/save_upgrade.c).
+#define SECTOR_ID_SAVEBLOCK1_EXTRA   41
+#define SECTORS_COUNT                42
+#define SAVEBLOCK1_MAIN_SIZE         (SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1))
+#define SAVEBLOCK1_EXTRA_SIZE        (sizeof(struct SaveBlock1) > SAVEBLOCK1_MAIN_SIZE ? sizeof(struct SaveBlock1) - SAVEBLOCK1_MAIN_SIZE : 0)
 
 #define NUM_HOF_SECTORS 2
 

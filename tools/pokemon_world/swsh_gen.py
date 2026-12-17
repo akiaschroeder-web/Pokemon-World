@@ -921,6 +921,12 @@ class Gen:
                 else:
                     olist.append(self.filler_object())
                     note("maps with gaps in their local ids (filled with hidden objects)", m.name)
+            # a list longer than the engine's limit (include/constants/global.h OBJECT_EVENT_TEMPLATES_COUNT, 120) is
+            # a bad event table in the hack (Postwick_52/53: hundreds of script-less copies of the player): its
+            # first 64 only, as many as the hack's own engine could hold
+            if len(olist) + len(extra) > 120:
+                note("maps with a bad object table (kept the first 64)", f"{m.name}: {len(olist) + len(extra)}")
+                olist, extra = (olist + extra)[:64], []
             j["object_events"] = olist + extra
             j["warp_events"] = [OrderedDict([("x", x), ("y", y), ("elevation", el),
                                              ("dest_map", imp.map_const(wg, wn, m.name)), ("dest_warp_id", str(wid))])

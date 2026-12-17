@@ -422,6 +422,20 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   Hoopa caught Unbound reverts to Confined (PW_HoopaConfined).
 - Reveal Glass: Black 2's own event at the Abundant Shrine.
 
+## 120 people per map (Dec 16, 2026; the save grew a sector)
+- OBJECT_EVENT_TEMPLATES_COUNT is 120 (it was the GBA's 64; local ids 127+ are special, so it stays under that).
+  Goldenrod (74), Route 41 (66) and Galar's Route 9 (68) were over 64, and loading them wrote the extra object
+  templates over the start of SaveBlock1's flags (story flags lost every visit). The loader now also stops at the
+  array's end.
+- SaveBlock1 grew past its 4 sectors: the rest is SECTOR_ID_SAVEBLOCK1_EXTRA (41; 42 sectors, 0x2A000 bytes),
+  written with every full save like the Shadow/Unova sectors. Saves under 0x2A000 are converted when loaded
+  (src/save_upgrade.c UpgradeSaveObjectTemplates: the new templates go in after the old 64, everything after
+  moves along, both slots rewritten in place); the 32-sector conversion now writes the 64-template layout first.
+  Flags already overwritten in a save made before the fix can't be recovered.
+- Postwick_52/53_Swsh had bad object tables in the hack (246/288 script-less copies of the player): cut to their
+  first 64 (swsh_gen.py does the same on a re-import, for any list over 120).
+- Web_DebugSaveCheck(mode) prints sums of the flags and vars (1: save and load back first).
+
 ## Cutscene effects (Dec 16, 2026; src/pw_story.c "cutscene effects")
 - PW_SceneSparkles (FLDEFF_SPARKLE, recoloured: on an object, scattered round it, or a jet past the player),
   PW_SceneFloatToPlayer (an object rises and drifts into the player's hands), PW_ScenePopOut (an object bursts out

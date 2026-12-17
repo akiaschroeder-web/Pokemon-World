@@ -97,7 +97,11 @@ enum Language
 #define SECRET_BASES_COUNT 20
 #define POKE_NEWS_COUNT 16
 #define PC_ITEMS_COUNT 50
-#define OBJECT_EVENT_TEMPLATES_COUNT 64
+// Pokémon World: up to 120 people on a map (the GBA's 64 wasn't enough for Goldenrod and others). Local ids 127 and
+// up are special (event_object_movement.c), so this stays below that. Saves from before are converted
+// (src/save_upgrade.c UpgradeSaveObjectTemplates).
+#define OBJECT_EVENT_TEMPLATES_COUNT 120
+#define OLD_OBJECT_EVENT_TEMPLATES_COUNT 64
 #define DECOR_MAX_SECRET_BASE 16
 #define DECOR_MAX_PLAYERS_HOUSE 12
 #define APPRENTICE_COUNT 4

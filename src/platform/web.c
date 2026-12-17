@@ -27,9 +27,12 @@ extern IntrFunc gIntrTable[];
 extern unsigned char gPlatformFlash[];
 void AgbMain(void);
 
+#include "save.h"
 #include "save_upgrade.h"
-#define FLASH_SIZE 0x29000   // 41 save sectors (include/save.h); saves of 0x20000 are the old layout,
-                             // of 0x22000-0x26000 from before the Shadow/Purify Chamber/extra/Black 2/Pokéstar sectors (read as they are)
+#define FLASH_SIZE 0x2A000   // 42 save sectors (include/save.h); saves of 0x20000 are the old layout,
+                             // of 0x22000-0x26000 from before the Shadow/Purify Chamber/extra/Black 2/Pokéstar sectors (read as they are),
+                             // and anything under 0x2A000 has 64 object templates (converted: UpgradeSaveObjectTemplates)
+STATIC_ASSERT(FLASH_SIZE == SECTORS_COUNT * 0x1000, FlashSizeMatchesSectors);
 
 
 static u16 sGbaFrame[DISPLAY_WIDTH * DISPLAY_HEIGHT];
@@ -546,6 +549,8 @@ int main(void)
     loaded = Web_LoadSave(gPlatformFlash, FLASH_SIZE);
     if (loaded > 0 && loaded <= OLD_SAVE_FLASH_SIZE && UpgradeOldSaveLayout(gPlatformFlash))
         Web_MarkSaveDirty();   // store it back in the new layout
+    if (loaded > 0 && loaded < FLASH_SIZE && UpgradeSaveObjectTemplates(gPlatformFlash))
+        Web_MarkSaveDirty();
     REG_KEYINPUT = KEYS_MASK;
     REG_VCOUNT = DISPLAY_HEIGHT + 1;
     AgbMain();
@@ -922,6 +927,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugOutfit(int packed)
 #include "battle_setup.h"
 // species | 0x10000: a Max Raid (Galar's, Swsh_StartRaidBattle); level in bits 17-23 (5 if none)
 #include "pokedex.h"
+#include "money.h"
 // the cutscene effects (src/pw_story.c), straight from the test driver: packed & 0xFF the effect (1 sparkles,
 // 2 the scent, 3 pop out, 4 float to the player, 5 un-invert), >> 8 the local id (or on/off), >> 16 the colour,
 // >> 20 the pattern; 9 sets the white Pichu caught
@@ -942,6 +948,24 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugFx(int packed)
     case 5: PW_SceneUninvert(); break;
     case 9: FlagSet(FLAG_PW_PICHU_WHITE_CAUGHT); break;
     }
+}
+
+// the save's flags and vars, as sums (for checking a save conversion): mode 1 saves and loads back first
+EMSCRIPTEN_KEEPALIVE void Web_DebugSaveCheck(int mode)
+{
+    u32 i, f = 0, v = 0;
+    if (mode == 1)
+    {
+        printf("[savecheck] save %d\n", TrySavingData(SAVE_NORMAL));
+        printf("[savecheck] load %d\n", LoadGameSave(SAVE_NORMAL));
+    }
+    for (i = 0; i < sizeof(gSaveBlock1Ptr->flags); i++)
+        f = f * 31 + gSaveBlock1Ptr->flags[i];
+    for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->vars); i++)
+        v = v * 31 + gSaveBlock1Ptr->vars[i];
+    printf("[savecheck] sb1 %u flags@%u %08x vars@%u %08x money %u\n", (u32)sizeof(struct SaveBlock1),
+           (u32)offsetof(struct SaveBlock1, flags), f, (u32)offsetof(struct SaveBlock1, vars), v,
+           GetMoney(&gSaveBlock1Ptr->money));
 }
 
 // the first n National Dex entries seen and caught
