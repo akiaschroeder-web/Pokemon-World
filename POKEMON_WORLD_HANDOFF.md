@@ -648,7 +648,7 @@ doc "Shadow Pokémon Story — Kanto Script". Built so far:
   - It's a Safari Game: 30 Park Balls, 300 steps (the Safari Zones have 500). Park Balls catch at the Safari Ball's 1.5x there. No Safari Balls reward from the Pal Park.
   - The day's 12 species (9 for grass, 3 water ones for surfing and fishing) are picked at random from that region's National Dex range, plus its regional forms (Alola, Galar, Hisui, Paldea). No legendaries, Mythicals, Ultra Beasts or Paradox Pokémon. They're saved in `gPwExtraSave.palParkSpecies`.
   - Shiny odds are 16 tries (about 1 in 256) in the park.
-  - `PalPark` (64x52) is traced from Diamond and Pearl's map a tile at a time (`plan()`). Its cliff, shore and sand edges are learned from Sinnoh's routes and lakes (`train()`).
+  - `PalPark` (64x52) is Diamond and Pearl's map copied a tile at a time (`READ`, `RIDGES`, fixes in `plan()`), with no lobby building: you come in at the bottom stairs and leave off the bottom edge. Its cliff, shore, sand and dirt tiles are learned from Sinnoh's routes and lakes (`train()`).
   - Both maps are in `gMapGroup_IndoorPastoria`: Sinnoh's big groups are full to map 126, and map number 127 is `MAP_NUM(MAP_DYNAMIC)`, which a warp treats as a dynamic warp. The generator refuses 127.
   - `SafariZone_EventScript_Exit` and `..._OutOfBallsMidBattle` send the Pal Park back to its gate (`PW_PalParkCheck`).
   - Known (not new): the Safari battle box (balls left) prints blank, in the Great Marsh too.

@@ -68,7 +68,7 @@ PW_PalPark_EventScript_Room:
 	closemessage
 	special EnterSafariMode
 	callnative PW_PalParkStart
-	warp MAP_PAL_PARK, 24, 45
+	warp MAP_PAL_PARK, 24, 50
 	waitstate
 	end
 
@@ -93,9 +93,26 @@ PW_PalPark_EventScript_Guide::
 	msgbox PW_PalPark_Text_Guide, MSGBOX_NPC
 	end
 
-PW_PalPark_EventScript_Sign::
-	msgbox PW_PalPark_Text_Sign, MSGBOX_SIGN
+@ walking off the park's bottom edge: back to the lobby (the gate's OnTransition ends the Safari Game)
+PW_PalPark_EventScript_Leave::
+	lockall
+	msgbox PW_PalPark_Text_Leave, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_PalPark_EventScript_Stay
+	releaseall
+	warp MAP_PAL_PARK_GATE, 4, 3
+	waitstate
 	end
+
+PW_PalPark_EventScript_Stay:
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, PW_PalPark_Movement_Up
+	waitmovement 0
+	releaseall
+	end
+
+PW_PalPark_Movement_Up:
+	walk_up
+	step_end
 
 PW_PalPark_Text_Welcome:
 	.string "Welcome to the PAL PARK!\p"
@@ -137,9 +154,9 @@ PW_PalPark_Text_Guide:
 	.string "They change every time, and I hear\n"
 	.string "shiny ones turn up more often here!$"
 
-PW_PalPark_Text_Sign:
-	.string "PAL PARK\n"
-	.string "A Place for New Beginnings$"
+PW_PalPark_Text_Leave:
+	.string "Leave the PAL PARK?\n"
+	.string "Your game will end.$"
 
 PW_PalPark_Text_Kanto::
 	.string "Kanto$"

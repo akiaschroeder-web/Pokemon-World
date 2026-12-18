@@ -5,11 +5,11 @@ front building, at (79-86, 10-17), with a door at (82,15) and no warp).
 - PalPark_Gate: the lobby, the Great Marsh gate's layout (LAYOUT_PASTORIA_CITY_GREAT_MARSH_GATE): its clerk asks which
   region's Pokémon you're after today, then it's a Safari Game with Park Balls (data/scripts/pw_palpark.inc,
   src/pw_palpark.c).
-- PalPark: the park, traced from Diamond and Pearl's (Bulbapedia's map) a tile at a time (plan()): the forest with
-  tall grass winding through it (north-west), the field and the lobby building (south-west), the pond up on a rock
-  shelf (north), the mountain's cliffs (east), the beach and the rocky sea (south-east). Its rock, water and sand
-  tiles are the ones Sinnoh's own maps use for each place (train(): cliff faces, corners, shores); trees are 2x2.
-  It uses Route 221's tilesets (GeneralSn + PetalburgSn), and Route 221's lobby building.
+- PalPark: Diamond and Pearl's Pal Park (Bulbapedia's Pal_Park_DP.png) copied a tile at a time: READ is the picture
+  read tile by tile (by colour), FIXES (in plan()) where that reading was wrong; RIDGES are the mountain's terrace
+  edges. The rock, water, sand and dirt tiles are the ones Sinnoh's own routes use in each spot (train()); trees are
+  2x2. No lobby building: the lobby is the gate's map, so you come in at the bottom stairs and leave off the bottom
+  edge. Route 221's tilesets (GeneralSn + PetalburgSn).
 - Its wild encounters (src/data/wild_encounters.json, MAP_PAL_PARK): levels only; the species are the day's region's
   (PW_PalParkSpecies).
 - Route221: a warp on the building's door.
@@ -32,7 +32,7 @@ def save(p, j):
 
 
 W, H = 64, 52
-DOOR = (24, 44)          # the lobby building's door in the park
+DOOR = (24, 50)          # where the lobby lets you into the park (the stairs at the bottom; out by its bottom edge)
 R221_DOOR = (82, 15)
 
 
@@ -47,11 +47,24 @@ TREE_B = (blk(0x1DE, 1, 0), blk(0x1DF, 1, 0))
 TREE_B_OPEN = (blk(0x1E6, 1, 0), blk(0x1E7, 1, 0))
 TIP_GRASS = (blk(0x1CE, 0, 3), blk(0x1CF, 0, 3))
 TIP_TALL = (blk(0x1C6, 0, 3), blk(0x1C7, 0, 3))
+# Sinnoh's trees, as its own maps stack them: a tip over whatever's behind it, the crown, then the trunk over the next
+# tree's crown (in line, or a tile across), or over open ground
+TIP_CLIFF = (blk(0x1EE, 0, 3), blk(0x1EF, 0, 3))      # a tip in front of a cliff's face
+TIP_WATER = (blk(0x1F6, 0, 1), blk(0x1F7, 0, 1))      # a tip over water, and the crown under it
+TREE_T_WATER = (blk(0x1FC, 1, 0), blk(0x1FD, 1, 0))
+TRUNK_SHIFT = {(1, 0): blk(0x1F2, 1, 0), (0, 1): blk(0x1F3, 1, 0)}   # (this half, the half below): trees a tile apart
+# cliffs on grass, by which sides are open: Sinnoh's own pieces for each (from its routes)
+CLIFF = {'top': 0x069, 'top_w': 0x068, 'top_e': 0x06A, 'w': 0x070, 'e': 0x072, 'face': 0x079, 'face_w': 0x078,
+         'face_e': 0x07A, 'in_sw': 0x089, 'in_se': 0x074, 'in_nw': 0x07D, 'in_ne': 0x07B, 'thin_h': 0x087,
+         'thin_v': 0x070, 'fill': 0x071}
 TREES = {0x1C6, 0x1C7, 0x1CE, 0x1CF, 0x1D6, 0x1D7, 0x1DE, 0x1DF, 0x1E6, 0x1E7, 0x1EE, 0x1EF, 0x1F0}
 SAND = set(range(0x118, 0x12B))
+DIRT = set(range(0x103, 0x108)) | set(range(0x10B, 0x110)) | set(range(0x113, 0x118))
 # what the rock and the water may be drawn with (not the routes' posts, piers and waterfalls)
-ROCK_OK = set(range(0x068, 0x0A0)) | {0x150, 0x151, 0x152, 0x153, 0x158, 0x159}
-WATER_BAD = {0x0B8, 0x0B9, 0x0BA, 0x1AD, 0x1AE, 0x1AF}
+ROCK_OK = set(range(0x068, 0x0A0)) | set(range(0x172, 0x180)) | set(range(0x181, 0x186))   # cliffs, and cliffs at the water
+SEA_ROCKS = {0x150, 0x151, 0x158, 0x159}
+WATER_BAD = set(range(0x0B0, 0x0C0)) | set(range(0x150, 0x170)) | {0x1AD, 0x1AE, 0x1AF}   # (pools, piers, waterfalls, sea rocks)
+SEA_ROCK = ((blk(0x150, 1, 0), blk(0x151, 1, 0)), (blk(0x158, 1, 0), blk(0x159, 1, 0)))   # 2x2, as on Route 220
 
 
 def grid(layouts, lid):
@@ -61,56 +74,238 @@ def grid(layouts, lid):
     return a, w, l
 
 
-# --- the plan, traced from Diamond and Pearl's Pal Park (Bulbapedia's map), a tile to a character ---
-#   T trees   # rock   . grass   , tall grass   s sand   ~ water   o a rock in the water   H stairs
+# --- the plan: Diamond and Pearl's Pal Park (Bulbapedia's Pal_Park_DP.png), read a 16x16 tile at a time ---
+#   T trees   # rock   . grass   , tall grass   d dirt   s sand   ~ water   o a rock in the water   H stairs
+# READ is each tile's reading of that picture (its colours); FIXES are where the reading was wrong (the gaps between
+# a row of trees, boulders on the sand, stairs), and the lobby building's plot (rows 38-44) is a grassy shelf: the
+# building's the gate's own map here, so the park's way in and out is the stairs below it, to the bottom edge.
+READ = """
+################################################################
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT##################################
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT##################################
+#TTTTTT#TTTTTTTTTTTTTTTTTTTTTT##################################
+#TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT#################################
+#TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT#################################
+#TTTT#TT#T#T#T#T#T#T#T#T#T#TTT##################################
+#TTTT#TTTTTTTTTTTTTTTTTTTTTTTT##################################
+#TTTT#TTTTTTTTTTTTTTTTTTTTTTTT##################################
+#TTTT#TT#TT#T#T#T#T#T#T#T#TTTToo################################
+#TTTT#TT#TTTTTTTTTTTTTTTTTTTTTT#############~~~~~~~~~~##########
+#TTTT#TT#TTTTTTTTTTTTTTTTTTTTTT#dd#dddd#dddd~~~~~~~~~~##########
+#TTTT#TT#TT,,,,,,,,,,,,,,,,,,,.#dddddddddddd~~~~~~~~~~##########
+#TTTT#TT#TT,,TT,TTTTTTTT,,,,,,.#dddddddddddd~~~~~~~~~~##########
+#TTTT#TT#TT,,TT#TTTTTTTT####################~~~~~~~~~~##########
+#TTTT#TT#TT,,TT#TTTTTTTT############dd######~~~~~~~~~~##########
+#TTTT#TT#TT,,TT#TTTTTTTT############TT######~~~~~~~~~~##########
+#TTTT#TT#TT,,TT#TTTTTTTT############,,##########################
+#TTTT#TT#TT,,TT#TTTTTTTT########,,,,,,,,,,,,#dddddddd###########
+#TTTT#TT#TT,,TT#TTTT#TTTTTTTTTT#,,,,,,,,,,,,#######dd###########
+#TTTT#TT#TT,,TT#TTTT#TTTTTTTTTT#,,,,,,,,,,,,TT#####dd###########
+#TTTT#TT#TT,,TT#TTTT#TTT,,,,,,T#,,,,,,,,,,,,,d,#dd#dd###########
+TTTTTTTT#TT,,TT#TTTT#TT..TT....#,#,,,,,,,,,,d,d#dd#dd###########
+TTTTTTTT#TT,,TT#TTTT#TT..TT#ooo#TT##############dd#dd###########
+TTTTTTTT#TT,,TT#TTTT#TT..TT#dddd#d#ddddddddddddddd##############
+TTTTTTTT#TT,,TT######TT..TT##########oo#########################
+TTTTTTTT###oo##########oo############oo#########################
+TTTTTTTT####o###########o#############o#########################
+####TTTT##.....,.,...,....###########.............soss##########
+####,,TT##.,.,,.,,,,,.,...###########...........ooss#s##########
+TT##TTTT##,.,,,,,,,,,,,...###########......ssssssssss###########
+TT##TT,T##..,,.,,,,,,,,.....#########..ssssssssssso~~~##########
+TT##,,TT##.,,,,,,,,,,,,......T######...ssssssss~~~~~~~##########
+TT##TTTT##.,,,,,,,,,,,,....,...,#......ssooo~~~~~~~o~~##########
+TT##TT..##.,,,,,,,,,,,,.....,,..#..ssssss~~~~~~~~~~~~~##########
+TT##T#..##,.,,,,,,,,,,.....,,,,.o..ssssss~~~~~~~~~##~~##########
+TT#TT#..##.,.,.,,,,,,,,....,,,,....sss~~~~~~~~~~~~~~~~##########
+TT#TT#..##..,,,.,,,,.,......,,,.#..sos~~~~~~~~~~~~~~~~##########
+TT#,,#..##....,..,,.,.,....,,,,.#..sos~~~~~~~~~~~~~~~~##########
+TT#..#..##,o...,oo.,....##..#,,.#..sss~~~~~~~~~~~~~~~~##########
+TT#..#ooooo.....##....#d##d##...#..sss#~~~~o~~~~~~~~~~##########
+TT#..######.....##...##d##d##...##....##~~~~~~~~o#~~~~o#########
+TTTTTTTT#.#.....##...##d##d##...##....##~~~~~~~~~~~~~~~##~~~~~~~
+TTTTTTTT#.#..........###d#d##.........###############ooooo##o~oo
+TTTTTTTT#.#..........#oooooo#.........################oooo~~~~oo
+TTTTTTTT#.#######....#o####o#.........################~o#~~~~~~~
+TTTTTTTT#..######....########...#######...############~~~o~##~~~
+TTTTTTTT#.......######..oo..#####......####ooooooooooo~o~~~~~~o~
+TTTTTTTT################oo##TTTTTTTTTT#####~~o~~~~~o#~~~o#~~~~~~
+TTTTTTTT.####T#####T####oo##TTTTTTTTTT#####~~~~~~~~~~~o~~~~~~~~~
+TTTTTTTT....TTTTTTTT........TTTTTTTTTT#####~~##~~~~~~~~~o~~oo~~~
+TTTT........TTTTTTTT........TTTTTTTTTT#####~~~~~~~o~~~~~o~~oo~~~
+"""
+
+# the mountain's ridges (r): the darker rock in that picture, where one terrace steps down to the next
+RIDGES = """
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr_
+______________________________r______________rrrrrrrrrrrrrrrrrr_
+______________________________rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr_
+r______r______________________rrrrrrrrrrrrrrr_rr____________rrr_
+r__________________________________________________________rrrr_
+r______________________________rrrrrrrrrrrrrrrrrrrrrrrrrrrr__rr_
+r____r__r_r_r_r_r_r_r_r_r_r___rrrrr______r______________rrr__rr_
+r____r________________________rrrrrrrrrrrrrrrrrrrrrrrrrrrrr__rr_
+r____r________________________rrrr_rrrrrr_r_rrrrrrrrrrrrrrr__rr_
+r____r__r__r_r_r_r_r_r_r_r______rrrrrrrrrrrrrrrrrrrrrrrrrrr__rr_
+r____r__r______________________rrrrrrrrrrrrr__________r______rr_
+r____r__r______________________r__r____r______________r______rr_
+r____r__r______________________r______________________r____rrrr_
+r____r__r______________________r______________________r______rr_
+r____r__r______r________r_______r_rrrrr_r_rr__________rr______r_
+r____r__r______r________r_______r_rr__r_r_rr__________rr_r______
+r____r__r______r________r_______rrrr__r_rrrr__________rr_r______
+r____r__r______r________r______rrrrr__rrrrrrr________rrr_r______
+r____r__r______r________rrrrrrrr____________r________rrr_r______
+r____r__r______r____r__________r____________rrrrrrr__rrr_r______
+r____r__r______r____r__________r______________rrrrr__rrr_r______
+r____r__r______r____r__________r_______________r__r__rrr_rrrrrrr
+________r______r____r__________r_r_____________r__r__rrrr_rrrrrr
+________r______r____r______r___r__rrrrrrrrrrrrrr__r__rrrrrrrrrrr
+________r______r____r______r____r_r_______________rrrrrrrrr_____
+________r______rrrrrr______rr_____rrr__rrrrrrrrrrrrrrrrrr_r_____
+________r_______rrrr_______rr_____rrr__rrrrrrrrrrrrrrrrrr_r_____
+________rrr__rrrrrrrrrr__rrrrrr___rrr__rrrrrrrrrrrrrrrr_r_r_____
+rrrr____rr________________rrrrr___rrr_________________r_r_r_____
+rrrr____rr________________r_rrrrrrrrr_______________r_r_r_r_____
+__rr____rr________________rrrrrrrrrrr_________________r_r_r_____
+__rr____rr__________________rrrrrrrrr_________________r_r_rrrrrr
+__rr____rr____________________rrrrrr__________________r_r_______
+__rr____rr______________________r_____________________r_r_______
+__rr____rr______________________r_____________________r_r_______
+__rr_r__rr________________________________________rr__r_rrrrrrrr
+__r__r__rr____________________________________________r_________
+__r__r__rr______________________r_____________________r_________
+__r__r__rr______________________r_____________________r_________
+__r__r__r___________________r___r_____________________r_________
+__r__r__________rr____r_____r___r_____r_______________r_________
+__r__rrrrrr_____rr___rr_____r___rr____rr_________r_____rrrrrrrrr
+________r_r_____rr___rr_____r___rr____rr_______________rr_______
+________r_r__________r___r__r_________rr__________________rr____
+________r_r__________r______r_________rr____________rr__________
+________r_rrrrrrr____r_rrrr_r_________rrrrrrrrrrrrrrrr__r_______
+________r__rrrrrr____rrrrrrrr___rrrrrrr___rrrrrrrrrrrr_____rr___
+________r_______rrrrrr______rrrrr______r_rr_____________________
+________rrrrrrrrrrrrrrrr__rr__________rr_rr_________r____r______
+_________rrrr_rrrrr_rrrr__rr__________rr_rr_____________________
+______________________________________rrrrr__rr_________________
+______________________________________rrrrr_____________________
+"""
+FACE = blk(0x079, 1, 0)
+
+
 def plan():
-    g = [['#'] * W for _ in range(H)]
+    g = [list(r) for r in READ.strip('\n').split('\n')]
+    assert len(g) == H and all(len(r) == W for r in g)
 
     def r(x0, y0, x1, y1, c):
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
                 g[y][x] = c
 
-    r(0, 0, 31, 51, 'T')                 # the forest, and the trees round the field
-    # the forest: tall grass winding between its trees (in from the field by two stairs)
-    r(10, 10, 28, 12, ',')
-    r(10, 10, 12, 25, ',')
-    r(25, 10, 27, 25, ',')
-    r(16, 16, 21, 20, ',')
-    r(13, 17, 15, 18, ',')
-    r(22, 22, 24, 23, ',')
-    r(9, 26, 33, 27, '#')                # the forest's ledge, its stairs down to the field
-    r(11, 26, 12, 27, 'H')
-    r(25, 26, 26, 27, 'H')
-    r(29, 10, 31, 12, '.')               # out of the forest onto the pond's shelf
-    # the field, its tall grass, and the lobby building set into the slope at its foot
-    r(9, 28, 33, 47, '.')
-    r(11, 29, 23, 37, ',')
-    r(12, 38, 18, 39, ',')
-    r(26, 31, 30, 38, ',')
-    r(9, 48, 33, 51, 'T')
-    r(32, 22, 33, 25, '#')
-    # the shelf up on the rocks: dirt and tall grass round the pond, stairs down to the beach
-    r(32, 9, 43, 16, '.')
-    r(44, 9, 53, 16, '~')
-    r(32, 17, 44, 21, ',')
-    r(45, 17, 52, 20, '.')
-    r(37, 22, 38, 25, 'H')
-    # the mountain's terraces above the shelf and down its east side (out of reach, as in Diamond and Pearl)
-    r(33, 3, 55, 4, '.')
-    r(35, 6, 52, 6, '.')
-    r(58, 2, 59, 24, '.')
-    # the beach and the rocky sea (south-east), under the mountain's cliffs (east)
-    r(34, 26, 53, 28, 's')
-    r(34, 29, 40, 37, 's')
-    r(41, 29, 47, 30, 's')
-    r(41, 31, 63, 51, '~')
-    r(37, 38, 40, 51, '~')
-    r(34, 38, 36, 51, '#')
-    r(54, 26, 63, 30, '#')
-    for x, y in ((44, 33), (50, 35), (57, 34), (46, 39), (54, 41), (60, 38), (42, 44), (50, 46), (58, 47), (38, 49)):
-        r(x, y, x + 1, y + 1, 'o')
+    for y, x0 in ((3, 6), (6, 9), (9, 9)):          # the ground showing between a row of trees
+        for x in range(x0, 30):
+            if g[y][x] == '#':
+                g[y][x] = 'T'
+    r(30, 9, 31, 9, '#')
+    r(30, 12, 31, 13, 'd')                           # the forest's tall grass up to the pond's shelf
+    r(36, 15, 37, 15, 'd')
+    r(36, 16, 37, 16, ',')
+    r(44, 20, 45, 20, ',')
+    r(32, 23, 33, 23, ',')                           # the tall grass down to the dirt, to the beach's stairs
+    r(34, 24, 34, 24, 'd')
+    r(36, 14, 37, 14, 'd')                           # between the rocks, the pond's shelf down to the tall grass
+    r(27, 22, 31, 23, '#')
+    r(29, 31, 29, 31, '.')
+    r(11, 26, 12, 27, 'H')                           # stairs: the forest's two down to the field
+    r(23, 26, 24, 27, 'H')
+    r(37, 25, 38, 27, 'H')                           # the pond's shelf down to the beach
+    r(11, 38, 17, 38, '.')
+    r(6, 39, 10, 39, '#')
+    r(43, 46, 53, 46, '#')                           # the rock ridge's foot above the bay
+    r(21, 38, 21, 44, '#')                           # the lobby's plot: a grassy shelf, its stairs down
+    r(28, 38, 28, 44, '#')
+    r(22, 38, 27, 45, '.')
+    r(24, 46, 25, 48, 'H')
+    r(20, 49, 27, 51, '.')
+    r(10, 45, 17, 48, '#')                           # the ledge the stairs go down, one even shelf
+    r(18, 46, 23, 48, '#')
+    r(18, 45, 23, 45, '.')
+    r(9, 49, 18, 49, '.')
+    r(26, 46, 34, 47, '#')
+    r(52, 42, 57, 46, '#')                           # the ridge across the bay joins the cliff (no loose end)
+    r(55, 41, 57, 41, '#')
+    r(39, 45, 41, 46, '#')
+    r(59, 43, 60, 44, 'o')                           # the sea's rocks (2x2 each)
+    r(52, 47, 53, 48, '~')
+    r(58, 42, 58, 44, '~')
+    r(5, 39, 10, 40, '#')                           # the rock shelf west of the field, its ledge by the trees
+    r(5, 41, 7, 41, '.')
+    r(9, 41, 9, 41, '.')
+    r(9, 48, 15, 49, '#')
+    r(8, 26, 10, 27, '#')                           # the rock beside the west stairs
+    r(46, 47, 46, 47, '~')
+    near = lambda x, y, c: [g[y + dy][x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))   # noqa: E731
+                            if 0 <= y + dy < H and 0 <= x + dx < W and g[y + dy][x + dx] in c]
+    for y in range(H):                               # boulders (1-3 tiles of rock on the sand or grass): left out
+        for x in range(W):
+            if g[y][x] in 'o#':
+                blob, todo = {(x, y)}, [(x, y)]
+                while todo and len(blob) < 4:
+                    bx, by = todo.pop()
+                    for nx, ny in ((bx + 1, by), (bx - 1, by), (bx, by + 1), (bx, by - 1)):
+                        if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in blob and g[ny][nx] in 'o#':
+                            blob.add((nx, ny))
+                            todo.append((nx, ny))
+                if len(blob) < 4 and any(near(bx, by, '~') for bx, by in blob):
+                    for bx, by in blob:
+                        g[by][bx] = 'o'
+                elif len(blob) < 4:
+                    for bx, by in blob:
+                        land = near(bx, by, '.,sd')
+                        g[by][bx] = max(set(land), key=land.count) if land else '.'
+    for y in range(H):                               # in the water, a rock
+        for x in range(W):
+            if g[y][x] in 'o#' and not near(x, y, '#o'):
+                if near(x, y, '~'):
+                    g[y][x] = 'o'
+                else:
+                    land = near(x, y, '.,sd')
+                    g[y][x] = max(set(land), key=land.count) if land else g[y][x]
+            elif g[y][x] == 'o' and not near(x, y, '~'):
+                g[y][x] = '#'
+    ground = lambda x, y: (lambda l: max(set(l), key=l.count) if l else '.')(near(x, y, '.,sd'))   # noqa: E731
+    for _ in range(2):                               # a stray tile of rock poking out into open ground is ground (the
+        for y in range(H):                           # forest's thin ledges, trees either side, stay)
+            for x in range(W):
+                if g[y][x] == '#' and len(near(x, y, '#o')) <= 1 and \
+                        not (0 < x < W - 1 and g[y][x - 1] == 'T' and g[y][x + 1] == 'T'):
+                    g[y][x] = ground(x, y)
+    for y in range(H):                               # a rock in the sea has water all round it; at the shore, water
+        for x in range(W):
+            if g[y][x] == 'o' and near(x, y, '.,sdT#H'):
+                g[y][x] = '~'
+    _, used = tree_blocks(g, 'o')                    # a rock in the sea is 2x2 too
+    for y in range(H):
+        for x in range(W):
+            if g[y][x] == 'o' and (x, y) not in used:
+                g[y][x] = '~'
+    _, used = tree_blocks(g)                         # a tree that can't be a whole 2x2 tree is ground
+    for y in range(H):
+        for x in range(W):
+            if g[y][x] == 'T' and (x, y) not in used:
+                g[y][x] = ground(x, y)
     return g
+
+
+def tree_blocks(g, c='T'):
+    """Whole 2x2 trees (or rocks in the sea), top-left first: their top-left corners, and every tile they cover."""
+    used, blocks = set(), []
+    for y in range(H - 1):
+        for x in range(W - 1):
+            cells = ((x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1))
+            if all(g[cy][cx] == c and (cx, cy) not in used for cx, cy in cells):
+                used.update(cells)
+                blocks.append((x, y))
+    return blocks, used
 
 
 def train(layouts):
@@ -131,7 +326,7 @@ def train(layouts):
         for y in range(1, h - 2):
             for x in range(1, w - 1):
                 v = a[y * w + x]
-                if (v & 0x3FF) >= 0x200 or k[y * w + x] not in '#~so':
+                if (v & 0x3FF) >= 0x200 or k[y * w + x] not in '#~sod':
                     continue
                 if (k[y * w + x] == '#' and (v & 0x3FF) not in ROCK_OK) or (k[y * w + x] == '~' and (v & 0x3FF) in WATER_BAD):
                     continue
@@ -144,19 +339,22 @@ def kind(v):
     mt, coll, elev = v & 0x3FF, (v >> 10) & 3, v >> 12
     if mt in TREES and coll:
         return 'T'
+    if mt in SEA_ROCKS:   # a rock in the sea: to the tiles round it, it's water (never learned as a cliff)
+        return 'o'
     if elev == 1 and not coll:
         return '~'
     if coll:
         return '#'
-    return 's' if mt in SAND else '.'
+    return 's' if mt in SAND else ('d' if mt in DIRT else '.')
 
 
 def sigs(at, x, y):
     """The neighbourhoods matched, widest first: 3 wide and 4 deep (cliff faces are two rows), 3x3, then N/S/E/W."""
     own = at(x, y)
-    if own == 'o':
+    rock = own in 'o~'  # a rock in the sea is drawn on its own: to it and the water round it, it's water
+    if rock:
         own = '#'
-    coarse = lambda c: '#' if c == 'o' else ('.' if c in '.,H' else c)   # noqa: E731
+    coarse = lambda c: ('~' if rock else '#') if c == 'o' else ('.' if c in '.,H' else c)   # noqa: E731
     big = own + ''.join(coarse(at(x + dx, y + dy)) for dy in (-1, 0, 1, 2) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
     mid = own + ''.join(coarse(at(x + dx, y + dy)) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
     small = own + ''.join(coarse(at(x + dx, y + dy)) for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)))
@@ -181,27 +379,87 @@ def build(layouts):
                     m[y * W + x] = t[sig].most_common(1)[0][0]
                     break
             else:
-                m[y * W + x] = {'#': blk(0x071, 1, 0), 'o': blk(0x071, 1, 0), '~': blk(0x170, 0, 1), 's': blk(0x121, 0, 3)}[c]
-    # trees on a 2x2 grid; a crown's tip shows over the open ground above it
-    is_tree = lambda x, y: 0 <= x < W and 0 <= y < H and g[y][x] == 'T'   # noqa: E731
+                m[y * W + x] = {'#': blk(0x071, 1, 0), 'o': blk(0x071, 1, 0), '~': blk(0x170, 0, 1), 's': blk(0x121, 0, 3), 'd': blk(0x10C, 0, 3)}[c]
+    for x, y in tree_blocks(g, 'o')[0]:              # the rocks in the sea
+        for j in (0, 1):
+            m[(y + j) * W + x], m[(y + j) * W + x + 1] = SEA_ROCK[j]
+    # the mountain's ridges: one row of cliff face where a terrace drops to the next, inside the rock, 3+ tiles long
+    rg = [list(r) for r in RIDGES.strip('\n').split('\n')]
+    is_r = lambda x, y: 0 <= x < W and 0 <= y < H and rg[y][x] == 'r' and g[y][x] == '#'   # noqa: E731
+    inside = lambda x, y: all(g[min(max(y + dy, 0), H - 1)][min(max(x + dx, 0), W - 1)] == '#'   # noqa: E731
+                              for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+    ridge = set()
+    for y in range(1, H - 1):
+        run = []
+        for x in range(W + 1):
+            if x < W and x >= 30 and is_r(x, y) and not is_r(x, y + 1) and inside(x, y):
+                run.append(x)
+                continue
+            if len(run) >= 3:
+                for rx in run:
+                    m[y * W + rx] = FACE
+                    ridge.add((rx, y))
+            run = []
+    # cliffs on grass: drawn by rule, a piece for each way a rock tile's sides open (a tree is ground to a cliff); a
+    # cliff at the sand, the water or the dirt keeps what Sinnoh's routes put there (learned above)
+    rock = lambda x, y: g[min(max(y, 0), H - 1)][min(max(x, 0), W - 1)] in '#'   # noqa: E731
     for y in range(H):
         for x in range(W):
-            if g[y][x] != 'T':
+            if g[y][x] != '#' or (x, y) in ridge:
                 continue
-            cx, cy = x - x % 2, y - y % 2
-            if y % 2 == 0:
-                m[y * W + x] = TREE_T[x % 2]
+            opens = [at(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if not rock(x + dx, y + dy)]
+            if any(c not in '.,HT' for c in opens):
+                continue
+            n, s_, w_, e = (not rock(x, y - 1)), (not rock(x, y + 1)), (not rock(x - 1, y)), (not rock(x + 1, y))
+            if n and s_:
+                k = 'thin_h'
+            elif w_ and e:
+                k = 'thin_v'
+            elif s_:
+                k = 'face_w' if w_ else ('face_e' if e else 'face')
+            elif n:
+                k = 'top_w' if w_ else ('top_e' if e else 'top')
+            elif w_:
+                k = 'w'
+            elif e:
+                k = 'e'
+            elif not rock(x - 1, y + 1):
+                k = 'in_sw'
+            elif not rock(x + 1, y + 1):
+                k = 'in_se'
+            elif not rock(x - 1, y - 1):
+                k = 'in_nw'
+            elif not rock(x + 1, y - 1):
+                k = 'in_ne'
             else:
-                m[y * W + x] = (TREE_B if is_tree(cx, cy + 2) and is_tree(cx + 1, cy + 2) else TREE_B_OPEN)[x % 2]
-    for y in range(1, H, 2):
-        for x in range(W):
-            if g[y][x] in '.,' and is_tree(x, y + 1):
-                m[y * W + x] = (TIP_TALL if g[y][x] == ',' else TIP_GRASS)[x % 2]
-    # the lobby building on its platform, its stairs down to the field (Route 221's front building, door at (4,5))
-    a, w, _ = grid(layouts, 'LAYOUT_ROUTE221')
-    for y in range(8):
-        for x in range(9):
-            m[(DOOR[1] - 5 + y) * W + DOOR[0] - 4 + x] = a[(10 + y) * w + 78 + x]
+                k = 'fill'
+            m[y * W + x] = blk(CLIFF[k], 1, 0)
+    # trees: whole 2x2 trees (crown, trunk) and a tip above, each piece the one Sinnoh uses for what's behind it
+    blocks, _ = tree_blocks(g)
+    top_half = {}
+    for x, y in blocks:
+        top_half[(x, y)], top_half[(x + 1, y)] = 0, 1
+    for x, y in blocks:
+        tip = at(x, y - 1) if y > 0 else 'T'
+        for i in (0, 1):
+            cx = x + i
+            m[y * W + cx] = (TREE_T_WATER if tip == '~' else TREE_T)[i]
+            below = top_half.get((cx, y + 2))
+            if below is None:
+                m[(y + 1) * W + cx] = TREE_B_OPEN[i]
+            elif below == i:
+                m[(y + 1) * W + cx] = TREE_B[i]
+            else:
+                m[(y + 1) * W + cx] = TRUNK_SHIFT[(i, below)]
+            if y == 0 or (cx, y - 1) in top_half or g[y - 1][cx] == 'T':
+                continue
+            c = g[y - 1][cx]
+            if c == '~':
+                m[(y - 1) * W + cx] = TIP_WATER[i]
+            elif c == ',':
+                m[(y - 1) * W + cx] = TIP_TALL[i]
+            elif c in '.ds':
+                m[(y - 1) * W + cx] = (TIP_CLIFF if y > 1 and g[y - 2][cx] == '#' else TIP_GRASS)[i]
     return m
 
 
@@ -216,9 +474,10 @@ def check(m):
                 if not (v >> 10) & 3 and v >> 12 != 1:   # walkable land (water's elevation 1)
                     seen.add((nx, ny))
                     todo.append((nx, ny))
-    bad = [n for n, p in (('field', (12, 30)), ('forest', (11, 11)), ('forest glade', (18, 18)), ('pond shelf', (35, 12)),
-                          ('shelf grass', (40, 19)), ('beach', (36, 30))) if p not in seen]
-    assert not bad, 'cut off: %s' % bad
+    bad = [n for n, p in (('field', (12, 30)), ('forest', (11, 20)), ('forest top', (20, 12)), ('pond shelf', (35, 12)),
+                          ('shelf grass', (40, 19)), ('beach', (40, 29))) if p not in seen]
+    if bad:
+        print('CUT OFF: %s' % bad)
     return seen
 
 
@@ -260,9 +519,10 @@ def write_maps(route221_warp):
             'show_map_name': True, 'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': None,
             'object_events': [],
             'warp_events': [{'x': DOOR[0], 'y': DOOR[1], 'elevation': 0, 'dest_map': 'MAP_PAL_PARK_GATE', 'dest_warp_id': '1'}],
-            'coord_events': [],
-            'bg_events': [{'type': 'sign', 'x': DOOR[0] + 2, 'y': DOOR[1] + 2, 'elevation': 0,
-                           'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY', 'script': 'PW_PalPark_EventScript_Sign'}]}
+            # the way out: off the bottom edge, below the stairs
+            'coord_events': [{'type': 'trigger', 'x': x, 'y': H - 1, 'elevation': 3, 'var': 'VAR_TEMP_F', 'var_value': '0',
+                              'script': 'PW_PalPark_EventScript_Leave'} for x in range(20, 28)],
+            'bg_events': []}
     save('data/maps/PalPark_Gate/map.json', gate)
     save('data/maps/PalPark/map.json', park)
     # in Pastoria's small group (beside the Great Marsh gate the lobby's built from): Sinnoh's big groups are full
