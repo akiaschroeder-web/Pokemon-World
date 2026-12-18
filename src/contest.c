@@ -16,6 +16,7 @@
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pw_meloetta.h"
 #include "random.h"
 #include "new_game.h"
 #include "script.h"
@@ -3012,6 +3013,7 @@ void SetContestants(enum ContestCategories contestType, u8 rank)
             opponents[j] = opponents[j + 1];
         opponentsCount--;
     }
+    PW_MeloettaTryEnter(contestType, rank);
 
     CreateContestMonFromParty(gContestMonPartyIndex);
 }

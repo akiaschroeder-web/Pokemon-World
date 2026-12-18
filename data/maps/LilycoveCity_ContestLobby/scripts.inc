@@ -7,6 +7,7 @@ LilycoveCity_ContestLobby_MapScripts::
 
 LilycoveCity_ContestLobby_OnTransition:
 	setvar VAR_PW_CONTEST_LOBBY, 0
+	call PW_Meloetta_EventScript_LobbyTransition
 	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
 	call LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster
 	end
@@ -24,6 +25,7 @@ LilycoveCity_ContestLobby_EventScript_ShowBlendMaster::
 	return
 
 LilycoveCity_ContestLobby_OnFrame:
+	map_script_2 VAR_TEMP_F, 1, PW_Meloetta_EventScript_LobbyJoins   @ before the artist
 	map_script_2 VAR_LILYCOVE_CONTEST_LOBBY_STATE, 1, LilycoveCity_ContestLobby_EventScript_TryDoContestArtist
 	map_script_2 VAR_LILYCOVE_CONTEST_LOBBY_STATE, 2, LilycoveCity_ContestLobby_EventScript_TryDoLinkContestArtist
 	.2byte 0

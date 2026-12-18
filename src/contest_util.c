@@ -22,6 +22,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pw_meloetta.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -2194,6 +2195,8 @@ void SetContestTrainerGfxIds(void)
     gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_0 - VARS_START] = gContestMons[0].trainerGfxId;
     gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_1 - VARS_START] = gContestMons[1].trainerGfxId;
     gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_2 - VARS_START] = gContestMons[2].trainerGfxId;
+    if (PW_MeloettaIsContestant(2))   // no Trainer: it stands there itself
+        gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_2 - VARS_START] = OBJ_EVENT_GFX_SPECIES(MELOETTA_ARIA);
 }
 
 // Unused

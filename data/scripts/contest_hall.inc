@@ -203,6 +203,7 @@ ContestHall_EventScript_DoContest::
 	call ContestHall_EventScript_AudienceLookAround
 	call ContestHall_EventScript_GiveWinnerPrize
 	call PW_Glamor_EventScript_ContestPrize
+	call PW_Meloetta_EventScript_AfterContest
 	setvar VAR_CONTEST_HALL_STATE, 2
 	return
 
@@ -360,6 +361,8 @@ ContestHall_EventScript_Player4WalkToCenter::
 	return
 
 ContestHall_EventScript_ShowContestMonPic::
+	callnative PW_MeloettaIsEntry
+	goto_if_eq VAR_RESULT, TRUE, PW_Meloetta_EventScript_ShowPic
 	special BufferContestTrainerAndMonNames
 	addvar VAR_0x8006, 1
 	buffernumberstring STR_VAR_2, VAR_0x8006
@@ -907,6 +910,8 @@ ContestHall_EventScript_CongratulateWinner::
 
 ContestHall_EventScript_CongratsWinner::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_CongratsWinnerLink
+	callnative PW_MeloettaIsWinner
+	goto_if_eq VAR_RESULT, TRUE, PW_Meloetta_EventScript_CongratsWinner
 	msgbox ContestHall_Text_CongratsTrainerXandMon, MSGBOX_DEFAULT
 	return
 

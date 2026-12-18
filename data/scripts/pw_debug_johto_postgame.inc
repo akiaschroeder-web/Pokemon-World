@@ -264,6 +264,32 @@ PW_Debug_EventScript_JohtoPostgameState:
 	special HealPlayerParty
 	return
 
+@ the harness (Web_DebugContest): into the Contest Hall for a Master Rank contest
+PW_Debug_EventScript_Contest::
+	lockall
+	special SetContestTrainerGfxIds
+	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
+	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_MASTER
+	copyvar VAR_CONTEST_HALL_STATE, VAR_0x8004
+	releaseall
+	call LilycoveCity_ContestLobby_EventScript_WarpToContestHall
+	waitstate
+	end
+
+@ the harness (Web_DebugContestAfter): as ContestHall_EventScript_DoContest after the results
+PW_Debug_EventScript_ContestAfter::
+	hideobjectat LOCALID_PLAYER, MAP_LITTLEROOT_TOWN
+	playbgm MUS_CONTEST_WINNER, FALSE
+	call ContestHall_EventScript_GetWinnerObjEventId
+	call ContestHall_EventScript_CongratulateWinner
+	call ContestHall_EventScript_AudienceLookAround
+	call ContestHall_EventScript_GiveWinnerPrize
+	call PW_Glamor_EventScript_ContestPrize
+	call PW_Meloetta_EventScript_AfterContest
+	setvar VAR_CONTEST_HALL_STATE, 2
+	call ContestHall_EventScript_SetExitWarp
+	end
+
 @ the harness (Web_DebugGlamorContest): a Contest Hall's Glamor Case prize, as after a win
 PW_Debug_EventScript_GlamorContest::
 	call PW_Glamor_EventScript_ContestPrize

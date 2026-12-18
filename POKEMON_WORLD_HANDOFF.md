@@ -385,7 +385,14 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   trainer + person in story_world.py): carry one Greninja and nothing else, beat his six Lv 50 Greninja, and it
   becomes SPECIES_GRENINJA_BATTLE_BOND (PW_GreninjaBattleBond in src/pw_forms.c). Repeatable for another Greninja.
   story_world.py's mon() now writes moves after the IVs (the party format needs that).
-- Still to place (the owner's plan): Meloetta (Master Rank contests after 3 categories won), Zarude (static, Isle of
+- Meloetta (the owner's design; src/pw_meloetta.c, data/scripts/pw_meloetta.inc): once Master Rank contests of three
+  different categories are won, in Lilycove or Hearthome (gPwExtraSave.contestMasterWins; Master Rank ribbons on any
+  party or Box Pokémon count too), it is Entry No. 3 of every Master Rank contest, with no Trainer ("???"). Win one it's
+  in: it sings on the stage and turns into its Pirouette Forme (FLAG_PW_MELOETTA_BEATEN), then follows the player out
+  into the lobby and joins at Lv 50 with Relic Song (FLAG_PW_MELOETTA_JOINED). Lose and it slips away until the next
+  one. With no room it waits in either lobby. Harness: Web_DebugContest(category | won mask << 8 | Hearthome << 16 |
+  after-results only << 18), then Web_DebugContestAfter(winner).
+- Still to place (the owner's plan): Zarude (static, Isle of
   Armor) and Dada Zarude (Survival Area scene), a single Manaphy Egg (Unova's underwater ruins, one of the two
   Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Marshadow (Celestial Tower after the Unova League,
   Marshal + Shauntal double), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is

@@ -1180,6 +1180,41 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugGlamorContest(int category)
     ScriptContext_SetupScript(PW_Debug_EventScript_GlamorContest);
 }
 
+// The harness: start a Master Rank contest (category, bits 0-7) with the lead, as entered at the lobby's counter;
+// bits 8-12 the categories already won, bit 16 Hearthome's lobby, bit 17 the player can't win,
+// bit 18 only into the hall, for Web_DebugContestAfter
+EMSCRIPTEN_KEEPALIVE void Web_DebugContest(int packed)
+{
+    extern const u8 PW_Debug_EventScript_Contest[];
+    u32 i, best = 255;
+
+    for (i = MON_DATA_COOL; i <= MON_DATA_TOUGH; i++)
+        SetMonData(&gParties[B_TRAINER_PLAYER][0], i, &best);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SHEEN, &best);
+    gPwExtraSave.contestMasterWins = (packed >> 8) & 0x1F;
+    gLinkContestFlags = 0;
+    gContestMonPartyIndex = 0;
+    gSpecialVar_ContestCategory = packed & 0xFF;
+    gSpecialVar_ContestRank = CONTEST_RANK_MASTER;
+    SetContestants(gSpecialVar_ContestCategory, gSpecialVar_ContestRank);
+    CalculateRound1Points(gSpecialVar_ContestCategory);
+    gContestMonRound1Points[3] = (packed >> 17) & 1 ? 0 : 3000;
+    VarSet(VAR_PW_CONTEST_LOBBY, (packed >> 16) & 1);
+    VarSet(VAR_0x8004, (packed >> 18) & 1 ? 2 : 1);
+    ScriptContext_SetupScript(PW_Debug_EventScript_Contest);
+}
+
+// The harness: in the hall, everything after the results screen, with contestant `winner` (0-3) the winner
+EMSCRIPTEN_KEEPALIVE void Web_DebugContestAfter(int winner)
+{
+    extern const u8 PW_Debug_EventScript_ContestAfter[];
+    u32 i;
+
+    for (i = 0; i < CONTESTANT_COUNT; i++)
+        gContestFinalStandings[i] = i == winner ? 0 : i < winner ? i + 1 : i;
+    ScriptContext_SetupScript(PW_Debug_EventScript_ContestAfter);
+}
+
 // The harness: list the active object events (local id, graphics, position, hidden)
 EMSCRIPTEN_KEEPALIVE void Web_DebugObjects(int unused)
 {

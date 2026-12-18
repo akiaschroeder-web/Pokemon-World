@@ -10,6 +10,7 @@ HearthomeCity_ContestLobby_OnTransition:
 	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
 	call LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster
 	setvar VAR_PW_CONTEST_LOBBY, 1
+	call PW_Meloetta_EventScript_LobbyTransition
 	end
 
 HearthomeCity_ContestLobby_EventScript_SNVis_FANTINA:

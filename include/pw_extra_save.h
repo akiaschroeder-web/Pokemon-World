@@ -34,8 +34,9 @@ struct PwExtraSave
     u8 apricornPicked[4];                 // the Apricorn trees picked today, a bit each (src/apricorn_tree.c; cleared daily)
     u8 kurtApricorn;                      // the Apricorn Kurt is making Balls from (KURT_* in pw_balls.c), 0: none
     u8 kurtCount[2];                      // how many, little-endian
+    u8 contestMasterWins;                 // categories won at Master Rank, a bit each (src/pw_meloetta.c)
     u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8
-                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE - PW_TMS_SEEN_BYTES - 2 - 25 - 7];   // room for more (each region's met flags, ...)
+                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE - PW_TMS_SEEN_BYTES - 2 - 25 - 7 - 1];   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;
