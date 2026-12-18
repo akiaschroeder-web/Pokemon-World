@@ -416,6 +416,7 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   0xE9 (steps taken), and its step scripts are 10471-10475 (Black's are 10461-10465).
 - Meltan: slots 2 and 7 (25%, Lv 25) of the seven Tanoby chambers' tables in `src/data/wild_encounters.json` (Unown's letters are random, not by slot). Half hold a Metal Candy (`ITEM_METAL_CANDY`, the Rare Candy's icon in steel colours). Each one used on it (`ItemUseCB_MetalCandy`, `src/party_menu.c`) raises its evolution tracker, never shown; `IF_PW_ITEM_FED` evolves it into Melmetal at the next level-up from ten.
 - Original Color Magearna: a static Lv 65 in later Unova's N's Castle playroom (`Unova2_NSCastle_Z274`, behind the half-pipe; `data/scripts/pw_magearna.inc`), back on the next visit until it's caught.
+- A story static that slips away uncaught: `callnative PW_StaticGone` before `removeobject` (hidden until the next map load; without it the computed flag lets it back in at the next step).
 - Debug: `Web_DebugGiveItem(item | count << 16)`.
 - The owner's Mythical list is all placed. Zeraora is
   saved for the next Shadow story.

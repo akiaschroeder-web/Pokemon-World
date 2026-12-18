@@ -646,6 +646,7 @@ PW_Story_EventScript_Koraidon::
 @ knocked out or run from: gone for now, back the next time the player comes in
 PW_Story_EventScript_ParadoxGone::
 	fadescreen FADE_TO_BLACK
+	callnative PW_StaticGone
 	removeobject VAR_LAST_TALKED
 	fadescreen FADE_FROM_BLACK
 	release

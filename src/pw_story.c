@@ -719,8 +719,24 @@ static bool32 PaldeaFourBeaten(void)
     return TRUE;
 }
 
+// A static Pokémon that wasn't caught slips away: hidden until the map's next loaded (its own flag is computed, so
+// removeobject alone would let it back in at the player's next step). Not saved
+static EWRAM_DATA u16 sStoryGoneVis = 0;
+
+void PW_StaticGone(struct ScriptContext *ctx)   // the object just talked to
+{
+    sStoryGoneVis = GetObjectEventFlagIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+}
+
+void PW_StaticGoneReset(void)   // a map's being loaded (src/event_data.c, ClearTempFieldEventData)
+{
+    sStoryGoneVis = 0;
+}
+
 bool8 PW_StoryVisFlag(u16 id)
 {
+    if (id == sStoryGoneVis)
+        return TRUE;
     switch (id)
     {
     // later Kanto's Silph Co.: the officer leaves the stairs once Team Rocket's out of the Radio Tower

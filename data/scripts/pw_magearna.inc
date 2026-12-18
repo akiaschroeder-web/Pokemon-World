@@ -20,6 +20,7 @@ PW_Story_EventScript_Magearna::
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, PW_Magearna_EventScript_Caught
 	fadescreenswapbuffers FADE_TO_BLACK
+	callnative PW_StaticGone
 	removeobject LOCALID_PW_STORY_MAGEARNA
 	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox PW_Magearna_Text_Gone, MSGBOX_DEFAULT

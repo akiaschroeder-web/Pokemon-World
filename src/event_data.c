@@ -62,6 +62,8 @@ void InitEventData(void)
 
 void ClearTempFieldEventData(void)
 {
+    extern void PW_StaticGoneReset(void);
+    PW_StaticGoneReset();   // Pokémon World (src/pw_story.c)
     memset(&gSaveBlock1Ptr->flags[TEMP_FLAGS_START / 8], 0, TEMP_FLAGS_SIZE);
     memset(&gSaveBlock1Ptr->vars[TEMP_VARS_START - VARS_START], 0, TEMP_VARS_SIZE);
     FlagClear(FLAG_SYS_ENC_UP_ITEM);

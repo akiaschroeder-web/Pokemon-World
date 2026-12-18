@@ -21,6 +21,7 @@ PW_Zarude_EventScript_Isle::
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, PW_Zarude_EventScript_IsleCaught
 	@ not caught: off into the trees, back the next time the player comes
 	fadescreenswapbuffers FADE_TO_BLACK
+	callnative PW_StaticGone
 	removeobject LOCALID_PW_STORY_ZARUDE
 	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox PW_Zarude_Text_IsleGone, MSGBOX_DEFAULT
