@@ -244,6 +244,27 @@ void PW_PichuShrineMoves(struct ScriptContext *ctx)
         SetMonMoveSlot(mon, moves[i], i);
 }
 
+// the wild Zarude's moves (after setwildbattle), as its two event distributions had them
+void PW_ZarudeMoves(struct ScriptContext *ctx)
+{
+    static const u16 sZarude[MAX_MON_MOVES] = {MOVE_CLOSE_COMBAT, MOVE_POWER_WHIP, MOVE_SWAGGER, MOVE_SNARL};
+    static const u16 sDada[MAX_MON_MOVES] = {MOVE_JUNGLE_HEALING, MOVE_HAMMER_ARM, MOVE_POWER_WHIP, MOVE_ENERGY_BALL};
+    struct Pokemon *mon = &gEnemyParty[0];
+    const u16 *moves = GetMonData(mon, MON_DATA_SPECIES) == SPECIES_ZARUDE_DADA ? sDada : sZarude;
+    u32 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(mon, moves[i], i);
+}
+
+// the wild Pokémon (after setwildbattle) comes in hurt: half its HP
+void PW_HalveWildHp(struct ScriptContext *ctx)
+{
+    u16 hp = GetMonData(&gEnemyParty[0], MON_DATA_MAX_HP) / 2;
+
+    SetMonData(&gEnemyParty[0], MON_DATA_HP, &hp);
+}
+
 // Hoopa caught Unbound (the Kalos update's Mt. Silver summit) goes back to its Confined form; the Prison Bottle
 // (Hyperspace's Tin Tower roof) changes it. The newest one: the party's last, else the boxes' last.
 void PW_HoopaConfined(struct ScriptContext *ctx)

@@ -62,6 +62,9 @@
 #define FLAG_PW_HISUI_ELDER_FLUTE       (FLAG_STORY_START + 0x2B)   // the Azure Flute given back to the elder
 #define FLAG_PW_PICHU_SPIKY_CAUGHT      (FLAG_STORY_START + 0x41)   // Ilex Forest's shrine: the Spiky-eared Pichu caught (after the white one)
 #define FLAG_PW_PICHU_WHITE_CAUGHT      (FLAG_STORY_START + 0x42)   // Ilex Forest's shrine: the white Pichu caught
+#define FLAG_PW_ZARUDE_CAUGHT           (FLAG_STORY_START + 0x43)   // the Isle of Armor: Zarude caught (data/scripts/pw_zarude.inc)
+#define FLAG_PW_DADA_SAVED              (FLAG_STORY_START + 0x44)   // the Survival Area: the boy saved, with Dada Zarude
+#define FLAG_PW_DADA_CAUGHT             (FLAG_STORY_START + 0x45)   // Dada Zarude caught
 
 // ---------------------------------------------------------------- computed flags (src/pw_story.c, PW_StoryVisFlag)
 // "hidden" for a person, "fires" for a trigger (a trigger's var_value is 0: it runs while the flag reads FALSE)
@@ -122,6 +125,10 @@
 #define FLAG_STORY_VIS_SPROUT_BLOCKER   (FLAG_STORY_VIS_START + 0x45)  // + 0-3: Pecharunt's possessed in Sprout Tower, until beaten
 #define FLAG_STORY_VIS_SILPH_GUARD      (FLAG_STORY_VIS_START + 0x49)  // later Kanto's Silph Co. lobby: the officer on the stairs
 #define FLAG_STORY_VIS_SILPH_GUARD_ASIDE (FLAG_STORY_VIS_START + 0x4A) // ... and by the elevator, once the Radio Tower's free
+#define FLAG_STORY_VIS_ZARUDE           (FLAG_STORY_VIS_START + 0x4B)  // Zarude on the Isle of Armor
+#define FLAG_STORY_VIS_DADA_ATTACK      (FLAG_STORY_VIS_START + 0x4C)  // the Survival Area: the Rhydon (and the trigger), until the boy is saved
+#define FLAG_STORY_VIS_DADA_BOY         (FLAG_STORY_VIS_START + 0x4D)  // the boy, until Dada Zarude is caught
+#define FLAG_STORY_VIS_DADA_ZARUDE      (FLAG_STORY_VIS_START + 0x4E)  // Dada Zarude, between the two
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
 
 // the side statics (src/pw_story.c, sSideStatics): the Loyal Three in Johto after Ogerpon joins (holding its masks),

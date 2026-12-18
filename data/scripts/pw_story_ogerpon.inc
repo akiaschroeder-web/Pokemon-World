@@ -270,9 +270,9 @@ PW_Story_EventScript_SideStaticBattle:
 
 @ got away from it: gone until the player comes back
 PW_Story_EventScript_SideStaticGone:
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 

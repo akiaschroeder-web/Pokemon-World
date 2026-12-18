@@ -392,8 +392,15 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   into the lobby and joins at Lv 50 with Relic Song (FLAG_PW_MELOETTA_JOINED). Lose and it slips away until the next
   one. With no room it waits in either lobby. Harness: Web_DebugContest(category | won mask << 8 | Hearthome << 16 |
   after-results only << 18), then Web_DebugContestAfter(winner).
-- Still to place (the owner's plan): Zarude (static, Isle of
-  Armor) and Dada Zarude (Survival Area scene), a single Manaphy Egg (Unova's underwater ruins, one of the two
+- Zarude and Dada Zarude (the owner's design; data/scripts/pw_zarude.inc, placed by story_world.py, computed flags in
+  src/pw_story.c). Zarude: Lv 60, behind the hut on the Isle of Armor (IsleOfArmor_14_Swsh 72,12), back on the next
+  visit until caught (FLAG_PW_ZARUDE_CAUGHT). Dada Zarude: the Survival Area's southwest grove; the triggers at (10,28)
+  and (10,29) start the rescue (two wild Rhydon, then a Rhyperior that Dada Zarude leaves at half HP; neither can be run
+  from), FLAG_PW_DADA_SAVED; then it battles the player at Lv 60, again whenever asked, until caught
+  (FLAG_PW_DADA_CAUGHT). The town's cameraman stands aside until then: he used to wander into the one-wide path.
+- A scene that fades out and back in on the same map uses fadescreenswapbuffers: a plain fadescreen pair applies the
+  time-of-day tint twice, and the map stays too dark.
+- Still to place (the owner's plan): a single Manaphy Egg (Unova's underwater ruins, one of the two
   Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Marshadow (Celestial Tower after the Unova League,
   Marshal + Shauntal double), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
   saved for the next Shadow story.

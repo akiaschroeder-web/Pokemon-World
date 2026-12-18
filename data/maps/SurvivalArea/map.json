@@ -65,6 +65,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_PW_SURVIVAL_CAMERAMAN",
       "graphics_id": "OBJ_EVENT_GFX_CAMERAMAN",
       "x": 11,
       "y": 28,
@@ -129,6 +130,76 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SurvivalArea_EventScript_SNBuck",
       "flag": "FLAG_SN_HIDE_SURV_BUCK"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_DADA_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 6,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_DadaBoy",
+      "flag": "FLAG_STORY_VIS_DADA_BOY"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_DADA_RHYDON_A",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RHYDON)",
+      "x": 8,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_DADA_ATTACK"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_DADA_RHYDON_B",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RHYDON)",
+      "x": 8,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_DADA_ATTACK"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_DADA_RHYPERIOR",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RHYPERIOR)",
+      "x": 16,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_SCENE"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_DADA_ZARUDE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZARUDE_DADA)",
+      "x": 7,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_DadaZarudeTalk",
+      "flag": "FLAG_STORY_VIS_DADA_ZARUDE"
     }
   ],
   "warp_events": [
@@ -168,7 +239,26 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 28,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_DADA_ATTACK",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_DadaZarude"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 29,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_DADA_ATTACK",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_DadaZarude"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

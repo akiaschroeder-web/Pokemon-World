@@ -832,6 +832,15 @@ bool8 PW_StoryVisFlag(u16 id)
     }
     case FLAG_STORY_VIS_SPROUT_BLOCKER ... FLAG_STORY_VIS_SPROUT_BLOCKER + 3:   // Pecharunt's possessed, until beaten
         return !(PecharuntHoldsViolet() && !HasTrainerBeenFought(sSproutBlockers[id - FLAG_STORY_VIS_SPROUT_BLOCKER]));
+    // Zarude and Dada Zarude (data/scripts/pw_zarude.inc)
+    case FLAG_STORY_VIS_ZARUDE:
+        return FlagGet(FLAG_PW_ZARUDE_CAUGHT);
+    case FLAG_STORY_VIS_DADA_ATTACK:
+        return FlagGet(FLAG_PW_DADA_SAVED);
+    case FLAG_STORY_VIS_DADA_BOY:
+        return FlagGet(FLAG_PW_DADA_CAUGHT);
+    case FLAG_STORY_VIS_DADA_ZARUDE:
+        return !FlagGet(FLAG_PW_DADA_SAVED) || FlagGet(FLAG_PW_DADA_CAUGHT);
     case FLAG_STORY_VIS_PALDEA_LACUNOSA:    // the last stop: after the other six
     {
         u32 i;

@@ -440,6 +440,18 @@ SPROUT_BLOCKERS = [('SproutTower_1F_Hns', 10, 2, 'OBJ_EVENT_GFX_LASS'), ('Sprout
 for k, (m, x, y, gfx) in enumerate(SPROUT_BLOCKERS):
     PEOPLE.setdefault(m, []).append((f'SPROUT_BLOCKER_{k}', gfx, x, y, 'MOVEMENT_TYPE_FACE_DOWN',
                                      f'PW_Story_EventScript_SproutBlocker{k}', f'FLAG_STORY_VIS_SPROUT_BLOCKER + {k}'))
+# Zarude, behind the hut on the Isle of Armor, and Dada Zarude's scene in the Survival Area's southwest grove
+# (data/scripts/pw_zarude.inc); Rhyperior comes in along the path
+PEOPLE.setdefault('IsleOfArmor_14_Swsh', []).append(('ZARUDE', 'OBJ_EVENT_GFX_SPECIES(ZARUDE)', 72, 12, 'MOVEMENT_TYPE_FACE_DOWN',
+                                                     'PW_Zarude_EventScript_Isle', 'FLAG_STORY_VIS_ZARUDE'))
+PEOPLE.setdefault('SurvivalArea', []).extend([
+    ('DADA_BOY', 'OBJ_EVENT_GFX_LITTLE_BOY', 6, 26, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Story_EventScript_DadaBoy', 'FLAG_STORY_VIS_DADA_BOY'),
+    ('DADA_RHYDON_A', 'OBJ_EVENT_GFX_SPECIES(RHYDON)', 8, 26, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', 'FLAG_STORY_VIS_DADA_ATTACK'),
+    ('DADA_RHYDON_B', 'OBJ_EVENT_GFX_SPECIES(RHYDON)', 8, 27, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', 'FLAG_STORY_VIS_DADA_ATTACK'),
+    ('DADA_RHYPERIOR', 'OBJ_EVENT_GFX_SPECIES(RHYPERIOR)', 16, 29, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', SCENE),
+    ('DADA_ZARUDE', 'OBJ_EVENT_GFX_SPECIES(ZARUDE_DADA)', 7, 26, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Story_EventScript_DadaZarudeTalk',
+     'FLAG_STORY_VIS_DADA_ZARUDE'),
+])
 # Ever Grande City: Kagero, beside the path to the League's door (data/scripts/pw_greninja.inc)
 PEOPLE.setdefault('EverGrandeCity', []).append(('GRENINJA_MASTER', 'OBJ_EVENT_GFX_NINJA_BOY', 22, 12, 'MOVEMENT_TYPE_FACE_LEFT',
                                                 'PW_Greninja_EventScript_Kagero', '0'))
@@ -571,6 +583,7 @@ FLAGS = {('Unova2_NimbasaCity', 6): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_INGO'),
 
 # map -> [(x, y, flag, script)]: the trigger runs while the flag reads FALSE
 TRIGGERS = {
+    'SurvivalArea': [(10, y, 'FLAG_STORY_VIS_DADA_ATTACK', 'PW_Story_EventScript_DadaZarude') for y in (28, 29)],
     'SpearPillar': [(x, 17, 'FLAG_STORY_VIS_HISUI_SPEAR', 'PW_Story_EventScript_HisuiSpear') for x in range(8, 21)],
     'IlexForest_Hns': [(x, 32, 'FLAG_STORY_VIS_URSALUNA_CLEARING', 'PW_Story_EventScript_UrsalunaFound') for x in (35, 36, 37)],
     'EcruteakCity_Hns': [(22, 17, 'FLAG_STORY_VIS_OGERPON_DOOR', 'PW_Story_EventScript_OgerponDoor')],

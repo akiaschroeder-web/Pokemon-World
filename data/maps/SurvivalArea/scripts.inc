@@ -117,6 +117,7 @@ SurvivalArea_EventScript_SNBarry_DoneT:
 	.string "you’re going to grill me now?$"
 
 SurvivalArea_OnTransitionSN:
+	call_if_unset FLAG_PW_DADA_CAUGHT, SurvivalArea_EventScript_CameramanAside
 	call SurvivalArea_EventScript_SNVis_SURV_BUCK
 	end
 
@@ -166,3 +167,10 @@ SurvivalArea_Text_SNBarryTalk2:
 	.string "them, or to you!\p"
 	.string "Because I’m still going to be the\n"
 	.string "greatest Trainer ever!$"
+
+@ Pokémon World: he wanders into the one-wide path to Dada Zarude's grove (data/scripts/pw_zarude.inc), so he
+@ stands by the south trees until that's over
+SurvivalArea_EventScript_CameramanAside:
+	setobjectxyperm LOCALID_PW_SURVIVAL_CAMERAMAN, 14, 30
+	setobjectmovementtype LOCALID_PW_SURVIVAL_CAMERAMAN, MOVEMENT_TYPE_LOOK_AROUND
+	return
