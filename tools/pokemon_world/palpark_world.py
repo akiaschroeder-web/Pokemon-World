@@ -63,7 +63,7 @@ DIRT = set(range(0x103, 0x108)) | set(range(0x10B, 0x110)) | set(range(0x113, 0x
 # what the rock and the water may be drawn with (not the routes' posts, piers and waterfalls)
 ROCK_OK = set(range(0x068, 0x0A0)) | set(range(0x172, 0x180)) | set(range(0x181, 0x186))   # cliffs, and cliffs at the water
 SEA_ROCKS = {0x150, 0x151, 0x158, 0x159}
-WATER_BAD = set(range(0x0B0, 0x0C0)) | set(range(0x150, 0x170)) | {0x1AD, 0x1AE, 0x1AF}   # (pools, piers, waterfalls, sea rocks)
+WATER_BAD = set(range(0x0B0, 0x0C0)) | set(range(0x150, 0x170)) | {0x183, 0x18B, 0x18C, 0x193, 0x194, 0x1A0, 0x1A1, 0x1A2, 0x1AD, 0x1AE, 0x1AF}   # (pools, piers, waterfalls, sea rocks)
 SEA_ROCK = ((blk(0x150, 1, 0), blk(0x151, 1, 0)), (blk(0x158, 1, 0), blk(0x159, 1, 0)))   # 2x2, as on Route 220
 
 
@@ -212,6 +212,11 @@ def plan():
     r(44, 20, 45, 20, ',')
     r(32, 23, 33, 23, ',')                           # the tall grass down to the dirt, to the beach's stairs
     r(34, 24, 34, 24, 'd')
+    r(44, 17, 53, 18, 'd')                           # the pond's dirt bank, and its path down the east side
+    r(51, 19, 52, 23, 'd')
+    r(46, 19, 50, 20, '#')                           # the cliff under the bank, square
+    r(46, 21, 50, 23, 'd')
+    r(50, 24, 52, 24, 'd')
     r(36, 14, 37, 14, 'd')                           # between the rocks, the pond's shelf down to the tall grass
     r(27, 22, 31, 23, '#')
     r(29, 31, 29, 31, '.')
@@ -233,6 +238,8 @@ def plan():
     r(26, 46, 34, 47, '#')
     r(52, 42, 57, 46, '#')                           # the ridge across the bay joins the cliff (no loose end)
     r(55, 41, 57, 41, '#')
+    r(40, 42, 51, 42, '#')                           # the ridge's top edge, straight, open water above it
+    r(40, 41, 53, 41, '~')
     r(39, 45, 41, 46, '#')
     r(59, 43, 60, 44, 'o')                           # the sea's rocks (2x2 each)
     r(52, 47, 53, 48, '~')
@@ -328,7 +335,8 @@ def train(layouts):
                 v = a[y * w + x]
                 if (v & 0x3FF) >= 0x200 or k[y * w + x] not in '#~sod':
                     continue
-                if (k[y * w + x] == '#' and (v & 0x3FF) not in ROCK_OK) or (k[y * w + x] == '~' and (v & 0x3FF) in WATER_BAD):
+                if (k[y * w + x] == '#' and (v & 0x3FF) not in ROCK_OK) or (k[y * w + x] == '~' and (v & 0x3FF) in WATER_BAD) \
+                        or k[y * w + x] == 'o':
                     continue
                 for t, sig in zip(tables, sigs(lambda xx, yy: k[yy * w + xx], x, y)):
                     t[sig][v] += 1
@@ -434,6 +442,22 @@ def build(layouts):
             else:
                 k = 'fill'
             m[y * W + x] = blk(CLIFF[k], 1, 0)
+    # water against a cliff: Sinnoh's shadow along the cliff's foot (above, west, east, and the two top corners)
+    for y in range(H):
+        for x in range(W):
+            if g[y][x] != '~':
+                continue
+            n, w_, e = rock(x, y - 1), rock(x - 1, y), rock(x + 1, y)
+            if n and w_:
+                m[y * W + x] = blk(0x184, 0, 1)
+            elif n and e:
+                m[y * W + x] = blk(0x181, 0, 1)
+            elif n:
+                m[y * W + x] = blk(0x189, 0, 1)
+            elif w_:
+                m[y * W + x] = blk(0x190, 0, 1)
+            elif e:
+                m[y * W + x] = blk(0x192, 0, 1)
     # trees: whole 2x2 trees (crown, trunk) and a tip above, each piece the one Sinnoh uses for what's behind it
     blocks, _ = tree_blocks(g)
     top_half = {}
