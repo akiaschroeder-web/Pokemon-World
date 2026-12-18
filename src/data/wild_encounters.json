@@ -135936,6 +135936,160 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_PAL_PARK",
+          "base_label": "gPalPark",
+          "land_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 20,
+                "max_level": 26,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 21,
+                "max_level": 27,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 22,
+                "max_level": 28,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 23,
+                "max_level": 29,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 24,
+                "max_level": 30,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 25,
+                "max_level": 31,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 26,
+                "max_level": 32,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 27,
+                "max_level": 33,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 29,
+                "max_level": 35,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 30,
+                "max_level": 36,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 31,
+                "max_level": 37,
+                "species": "SPECIES_BIDOOF"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 8,
+            "mons": [
+              {
+                "min_level": 20,
+                "max_level": 28,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 22,
+                "max_level": 30,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 24,
+                "max_level": 32,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 26,
+                "max_level": 34,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 28,
+                "max_level": 36,
+                "species": "SPECIES_BIDOOF"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 20,
+                "max_level": 30,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 21,
+                "max_level": 31,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 22,
+                "max_level": 32,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 23,
+                "max_level": 33,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 24,
+                "max_level": 34,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 25,
+                "max_level": 35,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 26,
+                "max_level": 36,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 27,
+                "max_level": 37,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 28,
+                "max_level": 38,
+                "species": "SPECIES_BIDOOF"
+              },
+              {
+                "min_level": 29,
+                "max_level": 39,
+                "species": "SPECIES_BIDOOF"
+              }
+            ]
+          }
         }
       ]
     },

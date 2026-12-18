@@ -37567,6 +37567,16 @@
       "border_filepath": "data/layouts/SilphCo_11F_Hns/border.bin",
       "blockdata_filepath": "data/layouts/SilphCo_11F_Hns/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_PAL_PARK",
+      "name": "PalPark_Layout",
+      "width": 64,
+      "height": 52,
+      "primary_tileset": "gTileset_GeneralSn",
+      "secondary_tileset": "gTileset_PetalburgSn",
+      "border_filepath": "data/layouts/PalPark/border.bin",
+      "blockdata_filepath": "data/layouts/PalPark/map.bin"
     }
   ]
 }

@@ -99,6 +99,8 @@ EWRAM_DATA static bool8 sSavingComplete = FALSE;
 EWRAM_DATA static u8 sSaveInfoWindowId = 0;
 
 // Menu action callbacks
+extern bool32 PW_InPalPark(void);   // Pokémon World: the Pal Park (src/pw_palpark.c)
+
 static bool8 StartMenuPokedexCallback(void);
 static bool8 StartMenuPokemonCallback(void);
 static bool8 StartMenuBagCallback(void);
@@ -458,7 +460,7 @@ static void ShowSafariBallsWindow(void)
     else
     {
         ConvertIntToDecimalStringN(gStringVar1, gNumSafariBalls, STR_CONV_MODE_RIGHT_ALIGN, 2);
-        StringExpandPlaceholders(gStringVar4, gText_SafariBallStock);
+        StringExpandPlaceholders(gStringVar4, PW_InPalPark() ? gText_ParkBallStock : gText_SafariBallStock);   // Pokémon World: the Pal Park
         AddTextPrinterParameterized(sSafariBallsWindowId, FONT_NORMAL, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
     }
     CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);

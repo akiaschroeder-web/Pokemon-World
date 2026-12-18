@@ -939,6 +939,10 @@ bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
 
     totalRerolls += CalculateChainFishingShinyRolls();
 
+    extern bool32 PW_InPalPark(void);
+    if (PW_InPalPark())
+        totalRerolls += 15;   // Pokémon World: the Pal Park's better shiny odds (PAL_PARK_SHINY_ROLLS)
+
     if (gDexNavSpecies)
         totalRerolls += CalculateDexNavShinyRolls();
 

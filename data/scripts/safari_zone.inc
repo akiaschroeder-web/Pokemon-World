@@ -1,4 +1,6 @@
 SafariZone_EventScript_OutOfBallsMidBattle::
+	callnative PW_PalParkCheck   @ Pokémon World: the Pal Park's back to its gate (data/scripts/pw_palpark.inc)
+	goto_if_eq VAR_RESULT, TRUE, PW_PalPark_EventScript_OutOfBallsMidBattle
 #if IS_FRLG
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 3
 #else
@@ -13,6 +15,8 @@ SafariZone_EventScript_OutOfBallsMidBattle::
 	end
 
 SafariZone_EventScript_Exit::
+	callnative PW_PalParkCheck   @ Pokémon World: the Pal Park's back to its gate
+	goto_if_eq VAR_RESULT, TRUE, PW_PalPark_EventScript_Exit
 #if IS_FRLG
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 1
 #else

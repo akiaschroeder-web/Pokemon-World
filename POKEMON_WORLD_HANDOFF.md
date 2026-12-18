@@ -643,7 +643,15 @@ doc "Shadow Pokémon Story — Kanto Script". Built so far:
 - **Galar shops**: `swsh_scripts.py` leaves out items mapped to `ITEM_NONE`. Before this, those ended the Crown Tundra lists early, before the Protector and the items after it.
 - Test helper: `Web_DebugBallRewards(safari, sport)`.
 - **Debug menu, Flags & Vars**: "Toggle No Clip" (`FLAG_PW_DEBUG_NO_CLIP` = `OW_FLAG_NO_COLLISION`, the player only) and "Toggle No Encounters" (`FLAG_PW_DEBUG_NO_ENCOUNTERS` = `WE_FLAG_NO_ENCOUNTER`).
-- **Pal Park**: Route 221 has the Sinnoh demake's Pal Park front building, with its door at (82,15) (an animated door tile), but there's no warp and no interior. The sign at (84,17) reads Pal Park.
+- **Pal Park** (`tools/pokemon_world/palpark_world.py`, `src/pw_palpark.c`, `data/scripts/pw_palpark.inc`):
+  - Route 221's front building door (82,15) leads to `PalPark_Gate` (the Great Marsh gate's layout). Once a day (`FLAG_DAILY_PW_PAL_PARK`) the clerk asks which region's Pokémon you want: Kanto to Paldea.
+  - It's a Safari Game: 30 Park Balls, 300 steps (the Safari Zones have 500). Park Balls catch at the Safari Ball's 1.5x there. No Safari Balls reward from the Pal Park.
+  - The day's 12 species (9 for grass, 3 water ones for surfing and fishing) are picked at random from that region's National Dex range, plus its regional forms (Alola, Galar, Hisui, Paldea). No legendaries, Mythicals, Ultra Beasts or Paradox Pokémon. They're saved in `gPwExtraSave.palParkSpecies`.
+  - Shiny odds are 16 tries (about 1 in 256) in the park.
+  - `PalPark` (64x52) is traced from Diamond and Pearl's map a tile at a time (`plan()`). Its cliff, shore and sand edges are learned from Sinnoh's routes and lakes (`train()`).
+  - Both maps are in `gMapGroup_IndoorPastoria`: Sinnoh's big groups are full to map 126, and map number 127 is `MAP_NUM(MAP_DYNAMIC)`, which a warp treats as a dynamic warp. The generator refuses 127.
+  - `SafariZone_EventScript_Exit` and `..._OutOfBallsMidBattle` send the Pal Park back to its gate (`PW_PalParkCheck`).
+  - Known (not new): the Safari battle box (balls left) prints blank, in the Great Marsh too.
 - **Still unobtainable** (Dec 17 scan): the 7 Apricorns, Galarica Twig, the Rich/Surprise/Boost/Amaze Mulches, EXP. Candies, Super/Max Lure, Strange Souvenir, TM51/58/67/78/82/83, HM09, Galar's TM118–128, the SV held items (Ability Shield, Clear Amulet, Punching Glove, Covert Cloak, Loaded Dice, Mirror Herb), the SV/SwSh evolution items (Auspicious/Malicious Armor, Gimmighoul Coin, Black Augurite, Linking Cord, Peat Block, Syrupy Apple, Metal Alloy), Bamboo Shoots, the Mochi, and the Hisui items (Jubilife Muffin, Remedies, Aux items, Choice Dumpling, Swap Snack, Twice-Spiced Radish, Pokéshi Doll). Booster Energy and Leader's Crest come only as wild held items.
 
 ## Known gaps / not yet played (Johto stages 1–7)

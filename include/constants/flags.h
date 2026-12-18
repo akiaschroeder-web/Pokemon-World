@@ -1638,8 +1638,8 @@
 #define FLAG_UNUSED_0x95C                           (DAILY_FLAGS_START + 0x3C) // Unused Flag
 #define FLAG_DAILY_SN_RESTAURANT                    (DAILY_FLAGS_START + 0x3D) // Proyecto Sinnoh: parejas del restaurante
 #define FLAG_DAILY_SN_MAID_DONE                     (DAILY_FLAGS_START + 0x3E) // Proyecto Sinnoh: reto de las 5 doncellas
-#define FLAG_UNUSED_0x95F                           (DAILY_FLAGS_START + 0x3F) // Unused Flag
-#define DAILY_FLAGS_END                             (FLAG_UNUSED_0x95F + (7 - FLAG_UNUSED_0x95F % 8))
+#define FLAG_DAILY_PW_PAL_PARK                      (DAILY_FLAGS_START + 0x3F) // Pokémon World: played the Pal Park today (src/pw_palpark.c)
+#define DAILY_FLAGS_END                             (FLAG_DAILY_PW_PAL_PARK + (7 - FLAG_DAILY_PW_PAL_PARK % 8))
 #define NUM_DAILY_FLAGS                             (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
 
 // Pokémon World: flags of our own, after Emerald's. Room for more regions' flags later.

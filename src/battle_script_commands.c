@@ -8087,6 +8087,9 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         else if (B_SAFARI_BALL_MODIFIER <= GEN_7)
             ball->multiplier = 150;
         break;
+    case BALL_PARK:   // Pokémon World: in the Pal Park, as good as the Safari Zones' Safari Balls
+        ball->multiplier = 150;
+        break;
     case BALL_SPORT:
         // Pokémon World: the Bug-Catching Contest's ball, 1.5x on Bug types only (Gen 2-7 gave it 1.5x on everything)
         if (IS_BATTLER_OF_TYPE(wildMonBattler, TYPE_BUG))

@@ -899,7 +899,8 @@ void HandleAction_SafariZoneBallThrow(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
     gNumSafariBalls--;
-    gLastUsedItem = ITEM_SAFARI_BALL;
+    extern bool32 PW_InPalPark(void);
+    gLastUsedItem = PW_InPalPark() ? ITEM_PARK_BALL : ITEM_SAFARI_BALL;   // Pokémon World: the Pal Park's Park Balls
     gBattlescriptCurrInstr = BattleScript_SafariBallThrow;
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }

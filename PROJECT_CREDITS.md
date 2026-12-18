@@ -180,6 +180,11 @@ artist not marked):
 not in the game yet; see `graphics/modern/README.md`. The eight Kalos Gym Badges and the ten Galar ones are now the Badge Case's Kalos and Galar
 rows, shrunk to 16x16 by `tools/pokemon_world/badge_art/make.py`.
 
+### Pal Park layout
+The Pal Park (`tools/pokemon_world/palpark_world.py`) is traced from Diamond and Pearl's Pal Park map (Game Freak /
+Nintendo / The Pokémon Company), as shown on **Bulbapedia** (`Pal_Park_DP.png`, archives.bulbagarden.net). It's
+drawn with the Sinnoh demake's own tiles.
+
 ## In-game credits
 The credits roll (`src/data/credits.h`, the `PAGE_PW_*` pages before Emerald's own credits) lists the
 projects above and the people they credit. Update both together.

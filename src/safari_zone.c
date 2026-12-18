@@ -70,7 +70,9 @@ void EnterSafariMode(void)
 void ExitSafariMode(void)
 {
     TryPutSafariFanClubOnAir(sSafariZoneCaughtMons, sSafariZonePkblkUses);
-    PW_SafariZoneDone(sSafariZoneCaughtMons);   // Pokémon World: the gate clerk's Safari Balls (src/pw_balls.c)
+    extern bool32 PW_PalParkMap(void);
+    if (!PW_PalParkMap())
+        PW_SafariZoneDone(sSafariZoneCaughtMons);   // Pokémon World: the gate clerk's Safari Balls (src/pw_balls.c)
     ResetSafariZoneFlag();
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 0;

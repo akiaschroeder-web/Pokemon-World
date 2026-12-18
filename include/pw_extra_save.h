@@ -29,8 +29,10 @@ struct PwExtraSave
     u8 tmsSeen[PW_TMS_SEEN_BYTES];        // each TM the player has had (bit = TM index - 1), for the TM salesmen (pw_tm_shop.c)
     u8 safariReward;                      // Safari Balls the gate's clerk owes for the last Safari Zone trip (pw_balls.c)
     u8 sportReward;                       // Sport Balls the National Park gate owes for a Bug-Catching Contest win (pw_balls.c)
+    u8 palParkRegion;                     // the region the Pal Park's Pokémon are from today (pw_palpark.c)
+    u8 palParkSpecies[24];                // today's 12 Pal Park Pokémon, each a little-endian u16 (pw_palpark.c)
     u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8
-                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE - PW_TMS_SEEN_BYTES - 2];   // room for more (each region's met flags, ...)
+                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE - PW_TMS_SEEN_BYTES - 2 - 25];   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;
