@@ -1327,6 +1327,7 @@ enum
     OBJ_EVENT_GFX_PW_SHADOW_WES_NPC,
     OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC,
 // END PW_SHADOW_OW GFX_IDS
+    OBJ_EVENT_GFX_PW_COIN_PRESS, // Pokémon World: the Game Corners' coin press
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -2450,6 +2451,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_PW_KALOS_NAVEEN               0x1FAB
 #define OBJ_EVENT_PAL_TAG_PW_KALOS_OLYMPIA              0x1FAC
 #define OBJ_EVENT_PAL_TAG_PW_KALOS_RAMOS                0x1FAD
+#define OBJ_EVENT_PAL_TAG_PW_COIN_PRESS                 0x1FCF
 #define OBJ_EVENT_PAL_TAG_PW_KALOS_RING                 0x1FAE
 #define OBJ_EVENT_PAL_TAG_PW_KALOS_SIEBOLD              0x1FAF
 #define OBJ_EVENT_PAL_TAG_PW_KALOS_TAUNIE               0x1FB0

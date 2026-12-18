@@ -18,6 +18,23 @@ static const u16 sSpecialShopTms[] = {
     ITEM_TM97, ITEM_TM101, ITEM_TM87, ITEM_TM88, ITEM_TM98, ITEM_TM103, ITEM_TM106, ITEM_TM107, ITEM_TM64, ITEM_TM77,
 };
 
+// TMs nothing else in the world gives: every TM salesman always has them
+static const u16 sAlwaysTms[] = {
+    ITEM_TM51, ITEM_TM58, ITEM_TM67, ITEM_TM78, ITEM_TM82, ITEM_TM83, ITEM_TM118, ITEM_TM119, ITEM_TM120,
+    ITEM_TM121, ITEM_TM122, ITEM_TM123, ITEM_TM124, ITEM_TM125, ITEM_TM126, ITEM_TM127,
+};
+
+static bool32 IsAlwaysTm(u16 item)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sAlwaysTms); i++)
+    {
+        if (sAlwaysTms[i] == item)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static EWRAM_DATA u16 sTmShopItems[NUM_TECHNICAL_MACHINES + 1] = {0};
 
 static bool32 IsSpecialShopTm(u16 item)
@@ -39,7 +56,8 @@ static u32 BuildTmShop(void)
         u16 item = GetTMHMItemId(tm);
         if (item == ITEM_NONE || IsSpecialShopTm(item))
             continue;
-        if ((gPwExtraSave.tmsSeen[(tm - 1) / 8] & (1 << ((tm - 1) % 8))) || CheckBagHasItem(item, 1))
+        if ((gPwExtraSave.tmsSeen[(tm - 1) / 8] & (1 << ((tm - 1) % 8))) || CheckBagHasItem(item, 1)
+         || IsAlwaysTm(item))
             sTmShopItems[n++] = item;
     }
     sTmShopItems[n] = ITEM_NONE;

@@ -16,6 +16,8 @@
 #include <emscripten.h>
 #include <string.h>
 #include "global.h"
+#include "coins.h"
+#include "money.h"
 #include "main.h"
 #include "siirtc.h"
 #include "platform/dma.h"
@@ -455,6 +457,7 @@ static void SendAudio(void)
 
 // --- frame loop
 
+extern u8 gWebSeeThrough[DISPLAY_WIDTH * DISPLAY_HEIGHT];   // gba_fast_draw.c
 static void ConvertFrame(void)
 {
     u32 i;
@@ -470,6 +473,21 @@ static void ConvertFrame(void)
         u32 r = (c & 0x1F) * 255 / 31;
         u32 g = ((c >> 5) & 0x1F) * 255 / 31;
         u32 b = ((c >> 10) & 0x1F) * 255 / 31;
+        if (see3D && gWebSeeThrough[i])
+        {
+            // fog and the like over the 3D map (gba_fast_draw.c): the page blends it (its colour isn't premultiplied)
+            u32 cover = 16 - gWebSeeThrough[i];
+            if (cover == 0)
+            {
+                sRgbaFrame[i] = 0;
+                continue;
+            }
+            r = min(r * 16 / cover, 255);
+            g = min(g * 16 / cover, 255);
+            b = min(b * 16 / cover, 255);
+            sRgbaFrame[i] = ((cover * 255 / 16) << 24) | (b << 16) | (g << 8) | r;
+            continue;
+        }
         sRgbaFrame[i] = 0xFF000000 | (b << 16) | (g << 8) | r; // RGBA bytes in memory order
     }
 }
@@ -677,6 +695,13 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugGiveItem(int item)
     if (!CheckBagHasItem(item, 1))
         AddBagItem(item, 1);
     emscripten_log(1, "[gim] bag has item %d: %d", item, CheckBagHasItem(item, 1));
+}
+
+EMSCRIPTEN_KEEPALIVE void Web_DebugRich(int coins)   // the harness: money, Game Coins and Battle Points
+{
+    AddMoney(&gSaveBlock1Ptr->money, 500000);
+    SetCoins(coins);
+    gSaveBlock2Ptr->frontier.battlePoints = 500;
 }
 
 // The harness: take an item out of the bag (all of it)

@@ -81,6 +81,42 @@ static uint16_t alphaBlendColor(uint16_t targetA, uint16_t targetB)
      return r | (g << 5) | (b << 10) | (1 << 15);
 }
 
+// Unova's 3D map (src/platform/web3d.c): a see-through sprite (fog) with only the 3D map behind it has nothing here
+// to blend with. How much of the map shows through it, in 16ths, goes in the high byte of its scanline->bgMask
+// (whatever is drawn over it later clears that) and on to the page as transparency (gWebSeeThrough, web.c).
+#ifdef PLATFORM_WEB
+uint8_t gWebSeeThrough[DISPLAY_WIDTH * DISPLAY_HEIGHT];
+static bool sSee3D = false;
+static uint16_t sObjSeeThrough = 0;
+#endif
+
+static uint16_t BlendObjPixel(uint16_t color, uint16_t below, uint16_t belowMask)
+{
+#ifdef PLATFORM_WEB
+    if (sSee3D && (!(below & 0x8000) || (belowMask >> 8)))
+    {
+        unsigned int evb = (REG_BLDALPHA >> 8) & 0x1F;
+        unsigned int through = (below & 0x8000) ? belowMask >> 8 : 16;
+
+        sObjSeeThrough = through * (evb > 16 ? 16 : evb) / 16;
+        return alphaBlendColor(color, (below & 0x8000) ? below : 0);
+    }
+#endif
+    if (belowMask & (REG_BLDCNT >> 8) & 0xFF)
+        return alphaBlendColor(color, below);
+    return color;
+}
+
+static uint16_t ObjPixelMask(void)
+{
+    uint16_t mask = 1 << 4;
+#ifdef PLATFORM_WEB
+    mask |= sObjSeeThrough << 8;
+    sObjSeeThrough = 0;
+#endif
+    return mask;
+}
+
 static uint16_t alphaBrightnessIncrease(uint16_t targetA)
 {
     unsigned int evy = (REG_BLDY & 0x1F);
@@ -2077,8 +2113,7 @@ static void inline_hack DrawAffineSprite(int SpriteIndex, struct scanlineData* s
                     {
                         uint16_t targetA = color;
 
-                        if (scanline->bgMask[global_x] & (REG_BLDCNT >> 8))
-                            color = alphaBlendColor(targetA, pixels[global_x]);
+                        color = BlendObjPixel(targetA, pixels[global_x], scanline->bgMask[global_x]);
                     }
                     else if (REG_BLDCNT & BLDCNT_TGT1_OBJ && winShouldBlendPixel)
                     {
@@ -2095,7 +2130,7 @@ static void inline_hack DrawAffineSprite(int SpriteIndex, struct scanlineData* s
                     
                     //write pixel to pixel framebuffer
                     pixels[global_x] = color | (1 << 15);
-                    scanline->bgMask[global_x] = (1 << 4); // top most obj pixel bit
+                    scanline->bgMask[global_x] = ObjPixelMask(); // top most obj pixel bit
                 }
             }
         }
@@ -2205,8 +2240,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                                 \
                                 if (((blendMode == 1 && REG_BLDCNT & BLDCNT_TGT1_OBJ) && winShouldBlendPixel) || isSemiTransparent) \
                                 { \
-                                    if (scanline->bgMask[x] & (REG_BLDCNT >> 8)) \
-                                        color = alphaBlendColor(color, pixels[x]); \
+                                    color = BlendObjPixel(color, pixels[x], scanline->bgMask[x]); \
                                 } \
                                 else if(REG_BLDCNT & BLDCNT_TGT1_OBJ && winShouldBlendPixel) \
                                 { \
@@ -2221,7 +2255,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                                     } \
                                 } \
                                 pixels[x] = color | (1 << 15); \
-                                scanline->bgMask[x] = (1 << 4); \
+                                scanline->bgMask[x] = ObjPixelMask(); \
                             }
 
                         if (flipX)
@@ -2253,7 +2287,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                         #define writeSpritePixelWin(pixel, x) \
                             if (pixel && ((IsInsideWinIn && scanline->winMask[x] & WINMASK_OBJ) || (!IsInsideWinIn && REG_WINOUT & WINOUT_WIN01_OBJ))) { \
                                 pixels[x] = palette[pixel] | (1 << 15); \
-                                scanline->bgMask[x] = (1 << 4); \
+                                scanline->bgMask[x] = ObjPixelMask(); \
                             }
 
                         if (flipX)
@@ -2291,8 +2325,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                             \
                             if ( (blendMode == 1 && REG_BLDCNT & BLDCNT_TGT1_OBJ) || isSemiTransparent) \
                             { \
-                                if (scanline->bgMask[x] & (REG_BLDCNT >> 8)) \
-                                    color = alphaBlendColor(color, pixels[x]); \
+                                color = BlendObjPixel(color, pixels[x], scanline->bgMask[x]); \
                             } \
                             else if(REG_BLDCNT & BLDCNT_TGT1_OBJ) \
                             { \
@@ -2308,7 +2341,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                             } \
                             \
                             pixels[x] = color | (1 << 15); \
-                            scanline->bgMask[x] = (1 << 4); \
+                            scanline->bgMask[x] = ObjPixelMask(); \
                         }
 
                         if (flipX)
@@ -2340,7 +2373,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                         #define writeSpritePixel(pixel, x) \
                             if (pixel) { \
                                 pixels[x] = palette[pixel] | (1 << 15); \
-                                scanline->bgMask[x] = (1 << 4); \
+                                scanline->bgMask[x] = ObjPixelMask(); \
                             }
 
                         if (flipX)
@@ -2380,8 +2413,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                         winShouldBlendPixel = windowsEnabled == false || ( (IsInsideWinIn && scanline->winMask[x] & WINMASK_CLR) || (!IsInsideWinIn && REG_WINOUT & WINOUT_WIN01_CLR) ); \
                         if ((blendMode == 1 && REG_BLDCNT & BLDCNT_TGT1_OBJ && winShouldBlendPixel) || isSemiTransparent) \
                         { \
-                            if (scanline->bgMask[x] & (REG_BLDCNT >> 8)) \
-                                color = alphaBlendColor(color, pixels[x]); \
+                            color = BlendObjPixel(color, pixels[x], scanline->bgMask[x]); \
                         } \
                         else if(REG_BLDCNT & BLDCNT_TGT1_OBJ && winShouldBlendPixel) \
                         { \
@@ -2397,7 +2429,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
                         } \
                         \
                         pixels[x] = color | (1 << 15); \
-                        scanline->bgMask[x] = (1 << 4); \
+                        scanline->bgMask[x] = ObjPixelMask(); \
                     }
 
                 if (x > -TILE_WIDTH && x < 0) //left side
@@ -2682,6 +2714,10 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
         DBGPRINTF("Video mode %u is unsupported.\n", mode);
         break;
     }
+#ifdef PLATFORM_WEB
+    for (int x = 0; x < DISPLAY_WIDTH; x++)
+        gWebSeeThrough[vcount * DISPLAY_WIDTH + x] = sSee3D ? scanline.bgMask[x] >> 8 : 0;
+#endif
 }
 
 uint16_t *memsetu16(uint16_t *dst, uint16_t fill, size_t count)
@@ -2700,6 +2736,9 @@ void DrawFrame(uint16_t *pixels)
     int j;
     
     //memsetu16(pixels, *(uint16_t *)PLTT, DISPLAY_WIDTH * DISPLAY_HEIGHT);
+#ifdef PLATFORM_WEB
+    sSee3D = Web3D_IsActive();
+#endif
 
     for (i = 0; i < DISPLAY_HEIGHT; i++)
     {

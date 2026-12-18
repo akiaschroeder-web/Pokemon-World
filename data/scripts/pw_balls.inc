@@ -148,3 +148,181 @@ PW_Balls_Text_KurtOriginNoStone:
 PW_Balls_Text_KurtOriginNoMoney:
 	.string "Kurt: It's ¥100,000 for the work.\n"
 	.string "You don't have enough yet.$"
+
+@ Kurt (Azalea Town), as in HeartGold: he turns all your Apricorns of one colour into Balls, ready the next day
+@ (src/pw_balls.c). Then the Origin Ball offer, then his own script (the berry recipes).
+PW_Balls_EventScript_KurtApricorn::
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 8, PW_Balls_EventScript_KurtOrigin
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, PW_Balls_EventScript_KurtOrigin
+	lock
+	faceplayer
+	callnative PW_KurtApricornState
+	goto_if_eq VAR_RESULT, 1, PW_Balls_EventScript_KurtBusy
+	goto_if_eq VAR_RESULT, 2, PW_Balls_EventScript_KurtReady
+	goto_if_eq VAR_0x8007, FALSE, PW_Balls_EventScript_KurtNoApricorns
+	msgbox PW_Balls_Text_KurtAskApricorns, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Balls_EventScript_KurtNoApricorns
+PW_Balls_EventScript_KurtChoose:
+	message PW_Balls_Text_KurtWhich
+	waitmessage
+	checkitem ITEM_RED_APRICORN
+	call_if_eq VAR_RESULT, TRUE, PW_Balls_EventScript_KurtPushRed
+	checkitem ITEM_BLUE_APRICORN
+	call_if_eq VAR_RESULT, TRUE, PW_Balls_EventScript_KurtPushBlue
+	checkitem ITEM_YELLOW_APRICORN
+	call_if_eq VAR_RESULT, TRUE, PW_Balls_EventScript_KurtPushYellow
+	checkitem ITEM_GREEN_APRICORN
+	call_if_eq VAR_RESULT, TRUE, PW_Balls_EventScript_KurtPushGreen
+	checkitem ITEM_PINK_APRICORN
+	call_if_eq VAR_RESULT, TRUE, PW_Balls_EventScript_KurtPushPink
+	checkitem ITEM_WHITE_APRICORN
+	call_if_eq VAR_RESULT, TRUE, PW_Balls_EventScript_KurtPushWhite
+	checkitem ITEM_BLACK_APRICORN
+	call_if_eq VAR_RESULT, TRUE, PW_Balls_EventScript_KurtPushBlack
+	dynmultipush gText_Cancel, 0
+	dynmultistack 18, 0, FALSE, 8, FALSE, 1, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 0, PW_Balls_EventScript_KurtCancel
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, PW_Balls_EventScript_KurtCancel
+	copyvar VAR_0x8004, VAR_RESULT
+	callnative PW_KurtTakeApricorns
+	goto_if_eq VAR_RESULT, 0, PW_Balls_EventScript_KurtCancel
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	bufferitemname STR_VAR_2, VAR_0x8005
+	msgbox PW_Balls_Text_KurtTakes, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_EventScript_KurtPushRed:
+	dynmultipush PW_Balls_Text_RedApricorn, ITEM_RED_APRICORN
+	return
+PW_Balls_EventScript_KurtPushBlue:
+	dynmultipush PW_Balls_Text_BlueApricorn, ITEM_BLUE_APRICORN
+	return
+PW_Balls_EventScript_KurtPushYellow:
+	dynmultipush PW_Balls_Text_YellowApricorn, ITEM_YELLOW_APRICORN
+	return
+PW_Balls_EventScript_KurtPushGreen:
+	dynmultipush PW_Balls_Text_GreenApricorn, ITEM_GREEN_APRICORN
+	return
+PW_Balls_EventScript_KurtPushPink:
+	dynmultipush PW_Balls_Text_PinkApricorn, ITEM_PINK_APRICORN
+	return
+PW_Balls_EventScript_KurtPushWhite:
+	dynmultipush PW_Balls_Text_WhiteApricorn, ITEM_WHITE_APRICORN
+	return
+PW_Balls_EventScript_KurtPushBlack:
+	dynmultipush PW_Balls_Text_BlackApricorn, ITEM_BLACK_APRICORN
+	return
+
+PW_Balls_EventScript_KurtCancel:
+	msgbox PW_Balls_Text_KurtCancel, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_EventScript_KurtNoApricorns:
+	release
+	goto PW_Balls_EventScript_KurtOrigin
+
+PW_Balls_EventScript_KurtBusy:
+	msgbox PW_Balls_Text_KurtBusy, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_EventScript_KurtReady:
+	buffernumberstring STR_VAR_1, VAR_0x8006
+	bufferitemname STR_VAR_2, VAR_0x8005
+	msgbox PW_Balls_Text_KurtReady, MSGBOX_DEFAULT
+	callnative PW_KurtGiveBalls
+	goto_if_eq VAR_RESULT, FALSE, PW_Balls_EventScript_KurtReadyFull
+	playfanfare MUS_OBTAIN_ITEM
+	message PW_Balls_Text_KurtReceived
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	msgbox PW_Balls_Text_KurtAgain, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_EventScript_KurtReadyFull:
+	msgbox PW_Balls_Text_KurtFull, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_Text_RedApricorn:
+	.string "Red Apricorn$"
+PW_Balls_Text_BlueApricorn:
+	.string "Blue Apricorn$"
+PW_Balls_Text_YellowApricorn:
+	.string "Yellow Apricorn$"
+PW_Balls_Text_GreenApricorn:
+	.string "Green Apricorn$"
+PW_Balls_Text_PinkApricorn:
+	.string "Pink Apricorn$"
+PW_Balls_Text_WhiteApricorn:
+	.string "White Apricorn$"
+PW_Balls_Text_BlackApricorn:
+	.string "Black Apricorn$"
+
+PW_Balls_Text_KurtAskApricorns:
+	.string "Kurt: Oh, you've got Apricorns!\n"
+	.string "Want me to make some Balls?$"
+
+PW_Balls_Text_KurtWhich:
+	.string "Kurt: Which Apricorns?$"
+
+PW_Balls_Text_KurtTakes:
+	.string "Kurt: {STR_VAR_1} of them! I'll make\n"
+	.string "{STR_VAR_2}s from every one.\p"
+	.string "It takes a day. Come back tomorrow!$"
+
+PW_Balls_Text_KurtCancel:
+	.string "Kurt: Bring me Apricorns any time.$"
+
+PW_Balls_Text_KurtBusy:
+	.string "Kurt: I'm still working on your\n"
+	.string "Balls. Come back tomorrow!$"
+
+PW_Balls_Text_KurtReady:
+	.string "Kurt: Ah, {PLAYER}! Your Balls are done.$"
+
+PW_Balls_Text_KurtReceived:
+	.string "{PLAYER} received {STR_VAR_1}\n"
+	.string "{STR_VAR_2}(s).$"
+
+PW_Balls_Text_KurtAgain:
+	.string "Kurt: Bring me more Apricorns any\n"
+	.string "time you want more Balls.$"
+
+PW_Balls_Text_KurtFull:
+	.string "Kurt: Your Bag's full! I'll hold on\n"
+	.string "to them until you make room.$"
+
+@ Two Island: the evolution-item merchant (beside the Ball merchant). Only what the party's Pokémon evolve with.
+PW_Balls_EventScript_EvoMerchant::
+	lock
+	faceplayer
+	callnative PW_EvoMerchantCheck
+	goto_if_eq VAR_RESULT, FALSE, PW_Balls_EventScript_EvoMerchantNone
+	message PW_Balls_Text_EvoMerchant
+	waitmessage
+	special PW_EvoMerchantShop
+	waitstate
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_EventScript_EvoMerchantNone:
+	msgbox PW_Balls_Text_EvoMerchantNone, MSGBOX_DEFAULT
+	release
+	end
+
+PW_Balls_Text_EvoMerchant:
+	.string "I sell what makes Pokémon evolve!\n"
+	.string "Here's what yours could use.$"
+
+PW_Balls_Text_EvoMerchantNone:
+	.string "I sell what makes Pokémon evolve…\p"
+	.string "but none of the Pokémon with you\n"
+	.string "evolve with an item. Come back with\l"
+	.string "ones that do!$"
+

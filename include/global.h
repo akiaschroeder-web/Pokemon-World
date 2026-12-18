@@ -289,9 +289,7 @@ struct SaveBlock3
     // Johto's rival (Silver's story), named in Elm's lab. Not SaveBlock1's rivalName, which
     // is Sinnoh's Barry, named in Rowan's intro. Empty = "SILVER". {JOHTO_RIVAL} in text.
     u8 johtoRivalName[PLAYER_NAME_LENGTH + 1];
-#if APRICORN_TREE_COUNT > 0
-    u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
-#endif
+    // (Pokémon World: the Apricorn trees picked today are in gPwExtraSave, so this block keeps its layout)
     // Pokémon World: Pokémon Black's Musical fans (its save block 42 +0x1E0: 10 x {byte kind, 4 =
     // none; byte action; u16 a Prop}) and C-Gear (src/bw_script.c, the Musical / C-Gear section)
     u8 unovaMusicalFans[10][4];

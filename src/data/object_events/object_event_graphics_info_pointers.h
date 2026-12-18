@@ -606,6 +606,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalosMalv
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalosNaveen;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalosOlympia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalosRamos;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCoinPress;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalosRing;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalosSiebold;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwKalosTaunie;
@@ -873,6 +874,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_POKE_BALL] =                &gObjectEventGraphicsInfo_PokeBall,
     [OBJ_EVENT_GFX_OW_MON] =                   &gObjectEventGraphicsInfo_Follower,
     [OBJ_EVENT_GFX_LIGHT_SPRITE] =             &gObjectEventGraphicsInfo_BallLight,
+    [OBJ_EVENT_GFX_PW_COIN_PRESS] =            &gObjectEventGraphicsInfo_PwCoinPress,
     [OBJ_EVENT_GFX_APRICORN_TREE] =            &gObjectEventGraphicsInfo_ApricornTree,
 #if 1 // Proyecto Sinnoh: gráficos de Rojo Fuego siempre disponibles (antes IS_FRLG)
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,

@@ -5,14 +5,7 @@ struct ApricornTree
     enum ApricornType apricornType;
 };
 
-const struct ApricornTree gApricornTrees[APRICORN_TREE_COUNT] =
+const struct ApricornTree gApricornTrees[APRICORN_TREE_COUNT + 1] =
 {
-    #if APRICORN_TREE_COUNT > 0
-    [APRICORN_TREE_NONE] =
-    {
-        .minimum = 1,
-        .maximum = 1,
-        .apricornType = APRICORN_RED,
-    },
-    #endif
+    #include "apricorn_trees_pw.h"
 };

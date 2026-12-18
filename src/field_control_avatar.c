@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_extras.h"
 #include "pw_story.h"
 #include "unova_time_skip.h"
 #include "pokemon_world.h"
@@ -502,7 +503,7 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
         gSpecialVar_0x8004 = HIDDEN_ITEM_FLAG(bgEvent->bgUnion.hiddenItem.hiddenItemId);
         gSpecialVar_0x8005 = bgEvent->bgUnion.hiddenItem.item;
         gSpecialVar_0x8009 = bgEvent->bgUnion.hiddenItem.quantity;
-        if (FlagGet(gSpecialVar_0x8004) == TRUE)
+        if (FlagGet(gSpecialVar_0x8004) == TRUE || PW_HiddenItemAway(bgEvent->bgUnion.hiddenItem.hiddenItemId))
             return NULL;
         return EventScript_HiddenItemScript;
     case BG_EVENT_SECRET_BASE:

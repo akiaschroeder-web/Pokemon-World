@@ -4,15 +4,14 @@
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "item.h"
+#include "pw_extra_save.h"
 #include "random.h"
 #include "string_util.h"
 #include "data/apricorns.h"
 
 void DailyResetApricornTrees(void)
 {
-#if (APRICORN_TREE_COUNT > 0)
-    memset(&gSaveBlock3Ptr->apricornTrees[0], 0, NUM_APRICORN_TREE_BYTES);
-#endif
+    memset(gPwExtraSave.apricornPicked, 0, sizeof(gPwExtraSave.apricornPicked));
 }
 
 void ObjectEventInteractionGetApricornTreeData(void)
@@ -64,23 +63,15 @@ u8 GetApricornCountByApricornTreeId(u32 id)
 
 bool8 IsApricornTreePicked(u32 id)
 {
-    if (id > APRICORN_TREE_COUNT)
+    // Pokémon World: the bits are in gPwExtraSave (cleared each day)
+    if (id == APRICORN_TREE_NONE || id > APRICORN_TREE_COUNT || id >= 8 * sizeof(gPwExtraSave.apricornPicked))
         return TRUE;
-
-#if (APRICORN_TREE_COUNT > 0)
-    return gSaveBlock3Ptr->apricornTrees[id / 8] & (1 << (id % 8));
-#else
-    return TRUE;
-#endif
+    return (gPwExtraSave.apricornPicked[id / 8] >> (id % 8)) & 1;
 }
 
 void SetApricornTreePicked(u32 id)
 {
-    if (id > APRICORN_TREE_COUNT)
+    if (id == APRICORN_TREE_NONE || id > APRICORN_TREE_COUNT || id >= 8 * sizeof(gPwExtraSave.apricornPicked))
         return;
-
-#if (APRICORN_TREE_COUNT > 0)
-    u8 *flagByte = &gSaveBlock3Ptr->apricornTrees[id / 8];
-    *flagByte = (*flagByte) | (1 << (id % 8));
-#endif
+    gPwExtraSave.apricornPicked[id / 8] |= 1 << (id % 8);
 }

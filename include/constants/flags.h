@@ -1612,7 +1612,7 @@
 #define FLAG_DAILY_KALOS_NAVEEN                    (DAILY_FLAGS_START + 0x22) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
 #define FLAG_DAILY_KALOS_KORRINA                   (DAILY_FLAGS_START + 0x23) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
 #define FLAG_DAILY_KALOS_HERO                      (DAILY_FLAGS_START + 0x24) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
-#define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
+#define FLAG_DAILY_PW_KURT                          (DAILY_FLAGS_START + 0x25) // Pokémon World: Kurt is making Balls from Apricorns (pw_balls.c)
 #define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
 #define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
 #define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Unused Flag

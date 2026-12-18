@@ -2036,6 +2036,18 @@ static bool32 OpenShop(u16 shop)
             sBwShopItems[i] = BW_TAB(BpShops)[start + i];
             sBwShopPrices[i] = BW_TAB(BpPrices)[start + i];
         }
+        // Pokémon World: Emboarite too (it's otherwise only Tepig's starter gift)
+        if (n < ARRAY_COUNT(sBwShopItems) - 1)
+        {
+            sBwShopItems[n] = ITEM_EMBOARITE;
+            sBwShopPrices[n++] = 64;
+        }
+        // and Booster Energy, once the past Paradox Pokémon are in Giant Chasm
+        if (n < ARRAY_COUNT(sBwShopItems) - 1 && FlagGet(FLAG_PW_PALDEA_PARADOX))
+        {
+            sBwShopItems[n] = ITEM_BOOSTER_ENERGY;
+            sBwShopPrices[n++] = 32;
+        }
         sBwShopItems[n] = ITEM_NONE;
         return OpenShopMenu(n, TRUE, TRUE);
     }

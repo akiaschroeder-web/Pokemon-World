@@ -186,6 +186,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Kalos_EventScript_Royale_K_2",
       "flag": "FLAG_KALOS_VIS_ROYALE"
+    },
+    {
+      "local_id": "LOCALID_PW_EXTRA_COIN_PRESS",
+      "graphics_id": "OBJ_EVENT_GFX_PW_COIN_PRESS",
+      "x": 8,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Extras_EventScript_CoinPress",
+      "flag": "0"
     }
   ],
   "warp_events": [

@@ -19,11 +19,13 @@ Route123_BerryMastersHouse_EventScript_BerryMaster::
 	giverandomberry BERRY_ID_POMEG, BERRY_ID_NOMEL
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox Route123_BerryMastersHouse_Text_VisitPrettyPetalFlowerShop, MSGBOX_DEFAULT
+	call PW_Items_EventScript_MulchOffer   @ Pokémon World: he sells Mulch (data/scripts/pw_items.inc)
 	release
 	end
 
 Route123_BerryMastersHouse_EventScript_ReceivedBerryToday::
 	msgbox Route123_BerryMastersHouse_Text_DoneForToday, MSGBOX_DEFAULT
+	call PW_Items_EventScript_MulchOffer
 	release
 	end
 

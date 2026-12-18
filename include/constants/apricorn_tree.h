@@ -82,9 +82,7 @@ enum ApricornType
     APRICORN_BERRY_MARANGA = ITEM_MARANGA_BERRY,
 };
 
-// Trees
-#define APRICORN_TREE_NONE 0
-
-#define APRICORN_TREE_COUNT 0
+// Trees (Pokémon World: HeartGold's, placed by tools/pokemon_world/apricorn_world.py)
+#include "constants/apricorn_trees_pw.h"
 
 #endif //GUARD_CONSTANTS_APRICORN_TREE_H

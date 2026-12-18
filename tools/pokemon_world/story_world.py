@@ -603,7 +603,12 @@ WRAPS[('SilphCo_11F_Frlg', 0)] = ('PW_Balls_EventScript_SilphPresident', 'SilphC
 FLAGS[('Route4_1_Swsh', 0)] = ('FLAG_SWSH_0084', 'FLAG_HIDE_CONTEST_POKE_BALL')
 PEOPLE.setdefault('TurnbackCave_GiratinaRoom', []).append(('ORIGIN_BALL', 'OBJ_EVENT_GFX_ITEM_BALL', 14, 16,
     'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Balls_EventScript_OriginBall', 'FLAG_PW_ORIGIN_BALL_FOUND'))
-WRAPS[('AzaleaTown_KurtsHouse_Hns', 2)] = ('PW_Balls_EventScript_KurtOrigin', 'AzaleaTown_KurtsHouse_Hns_EventScript_Kurt')
+WRAPS[('AzaleaTown_KurtsHouse_Hns', 2)] = ('PW_Balls_EventScript_KurtApricorn', 'AzaleaTown_KurtsHouse_Hns_EventScript_Kurt')
+# Cianwood's pharmacist sells Remedies after the Secret Potion (pw_items.inc)
+WRAPS[('CianwoodShop_Hns', 0)] = ('PW_Items_EventScript_Pharmacist', 'CianwoodCity_Hns_EventScript_Pharmacist')
+# Two Island: the evolution-item merchant beside the Ball merchant (pw_balls.inc)
+PEOPLE.setdefault('TwoIsland_Frlg', []).append(('EVO_MERCHANT', 'OBJ_EVENT_GFX_CLERK', 29, 4,
+    'MOVEMENT_TYPE_FACE_DOWN', 'PW_Balls_EventScript_EvoMerchant', '0'))
 # Later Kanto's Silph Co. (silph_world.py): the lobby officer leaves the stairs for the elevator after the Radio Tower
 FLAGS[('SaffronCity_SilphCo_Hns', 0)] = ('0', 'FLAG_STORY_VIS_SILPH_GUARD')
 PEOPLE.setdefault('SaffronCity_SilphCo_Hns', []).append(('SILPH_OFFICER', 'OBJ_EVENT_GFX_POLICEMAN', 21, 4,
@@ -673,7 +678,7 @@ def place():
                                       'var_value': '0', 'script': script})
         for (wm, k), (new, own) in WRAPS.items():
             if wm == m:
-                assert j['object_events'][k]['script'] in (new, own), (m, k, j['object_events'][k]['script'])
+                assert j['object_events'][k]['script'] in (new, own) or str(j['object_events'][k]['script']).startswith('PW_'), (m, k, j['object_events'][k]['script'])   # (or an earlier wrap of ours)
                 j['object_events'][k]['script'] = new
         for (fm, k), (own, new) in FLAGS.items():
             if fm == m:

@@ -1426,7 +1426,8 @@ void CreatePricedMartBuyMenu(const u16 *itemsForSale, const u16 *prices, bool32 
     sMartInfo.bp = bp;
 }
 
-// Pokémon World: every Poké Mart (a list with Poké Balls and Potions) also sells the Poké Toy; and every shop
+// Pokémon World: every Poké Mart (a list with Poké Balls and Potions) also sells the Poké Toy, the EXP. Candies and
+// the Lures; and every shop
 // with Poké Balls, the Strange Ball once Silph Co. makes them (src/pw_balls.c)
 static EWRAM_DATA u16 sPwMartItems[96] = {0};
 static const u16 *PW_MartWithPokeToy(const u16 *items)
@@ -1438,7 +1439,7 @@ static const u16 *PW_MartWithPokeToy(const u16 *items)
         return items;
     for (n = 0; items[n] != ITEM_NONE; n++)
     {
-        if (n >= ARRAY_COUNT(sPwMartItems) - 3)
+        if (n >= ARRAY_COUNT(sPwMartItems) - 11)
             return items;
         if (items[n] == ITEM_POKE_TOY)
             toy = TRUE;
@@ -1451,13 +1452,26 @@ static const u16 *PW_MartWithPokeToy(const u16 *items)
     }
     toy = (ball && potion && !toy);
     strange = (ball && !strange && FlagGet(FLAG_PW_STRANGE_BALLS_MADE));
-    if (!toy && !strange)
+    if (!toy && !strange && !(ball && potion))
         return items;
     memcpy(sPwMartItems, items, n * sizeof(u16));
     if (strange)
         sPwMartItems[n++] = ITEM_STRANGE_BALL;
     if (toy)
         sPwMartItems[n++] = ITEM_POKE_TOY;
+    if (ball && potion)   // a Poké Mart: the EXP. Candies and the Lures too
+    {
+        static const u16 sExtras[] = {ITEM_EXP_CANDY_XS, ITEM_EXP_CANDY_S, ITEM_EXP_CANDY_M, ITEM_EXP_CANDY_L,
+                                      ITEM_EXP_CANDY_XL, ITEM_LURE, ITEM_SUPER_LURE, ITEM_MAX_LURE};
+        u32 i, k;
+        for (i = 0; i < ARRAY_COUNT(sExtras); i++)
+        {
+            for (k = 0; k < n && sPwMartItems[k] != sExtras[i]; k++)
+                ;
+            if (k == n)
+                sPwMartItems[n++] = sExtras[i];
+        }
+    }
     sPwMartItems[n] = ITEM_NONE;
     return sPwMartItems;
 }

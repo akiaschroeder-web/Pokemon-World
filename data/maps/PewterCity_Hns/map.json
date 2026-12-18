@@ -234,6 +234,34 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "NULL",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_APRICORN_1",
+      "graphics_id": "OBJ_EVENT_GFX_APRICORN_TREE",
+      "x": 36,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "APRICORN_TREE_PEWTERCITY_1",
+      "script": "ApricornTreeScript",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_APRICORN_2",
+      "graphics_id": "OBJ_EVENT_GFX_APRICORN_TREE",
+      "x": 38,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "APRICORN_TREE_PEWTERCITY_2",
+      "script": "ApricornTreeScript",
+      "flag": "0"
     }
   ],
   "warp_events": [

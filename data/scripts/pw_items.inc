@@ -116,6 +116,19 @@ PW_Items_Food::
 	.2byte ITEM_UNREMARKABLE_TEACUP
 	.2byte ITEM_CRACKED_POT
 	.2byte ITEM_CHIPPED_POT
+	.2byte ITEM_TINY_BAMBOO_SHOOT
+	.2byte ITEM_BIG_BAMBOO_SHOOT
+	.2byte ITEM_HEALTH_MOCHI
+	.2byte ITEM_MUSCLE_MOCHI
+	.2byte ITEM_RESIST_MOCHI
+	.2byte ITEM_GENIUS_MOCHI
+	.2byte ITEM_CLEVER_MOCHI
+	.2byte ITEM_SWIFT_MOCHI
+	.2byte ITEM_FRESH_START_MOCHI
+	.2byte ITEM_JUBILIFE_MUFFIN
+	.2byte ITEM_CHOICE_DUMPLING
+	.2byte ITEM_SWAP_SNACK
+	.2byte ITEM_TWICE_SPICED_RADISH
 	.2byte ITEM_NONE
 
 	.align 2
@@ -158,6 +171,19 @@ PW_Items_FoodTea::
 	.2byte ITEM_CRACKED_POT
 	.2byte ITEM_CHIPPED_POT
 	.2byte ITEM_MASTERPIECE_TEACUP
+	.2byte ITEM_TINY_BAMBOO_SHOOT
+	.2byte ITEM_BIG_BAMBOO_SHOOT
+	.2byte ITEM_HEALTH_MOCHI
+	.2byte ITEM_MUSCLE_MOCHI
+	.2byte ITEM_RESIST_MOCHI
+	.2byte ITEM_GENIUS_MOCHI
+	.2byte ITEM_CLEVER_MOCHI
+	.2byte ITEM_SWIFT_MOCHI
+	.2byte ITEM_FRESH_START_MOCHI
+	.2byte ITEM_JUBILIFE_MUFFIN
+	.2byte ITEM_CHOICE_DUMPLING
+	.2byte ITEM_SWAP_SNACK
+	.2byte ITEM_TWICE_SPICED_RADISH
 	.2byte ITEM_NONE
 
 	.align 2
@@ -407,3 +433,61 @@ PW_Items_Text_AzureFlute2:
 	.string "the sky…\p"
 	.string "A staircase of light appeared,\n"
 	.string "leading up into the heavens!$"
+
+@ the Berry Master (Route 123) sells Mulch after his daily Berries (data/maps/Route123_BerryMastersHouse)
+PW_Items_EventScript_MulchOffer::
+	msgbox PW_Items_Text_MulchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PW_Items_EventScript_MulchNo
+	message PW_Items_Text_MulchShop
+	waitmessage
+	pokemart PW_Items_Mulch
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+PW_Items_EventScript_MulchNo:
+	return
+
+	.align 2
+PW_Items_Mulch::
+	.2byte ITEM_GROWTH_MULCH
+	.2byte ITEM_DAMP_MULCH
+	.2byte ITEM_STABLE_MULCH
+	.2byte ITEM_GOOEY_MULCH
+	.2byte ITEM_RICH_MULCH
+	.2byte ITEM_SURPRISE_MULCH
+	.2byte ITEM_BOOST_MULCH
+	.2byte ITEM_AMAZE_MULCH
+	.2byte ITEM_NONE
+
+PW_Items_Text_MulchAsk:
+	.string "Spread Mulch on soft soil and your\n"
+	.string "Berries grow better. Want some?$"
+
+PW_Items_Text_MulchShop:
+	.string "Which Mulch would you like?$"
+
+@ Cianwood's pharmacist sells Remedies once he's made the Secret Potion (story_world.py wraps his script)
+PW_Items_EventScript_Pharmacist::
+	checkitem ITEM_SECRET_POTION
+	goto_if_eq VAR_RESULT, TRUE, PW_Items_EventScript_PharmacistShop
+	goto_if_ge VAR_OLIVINE_CITY_STATE, 5, PW_Items_EventScript_PharmacistShop
+	goto CianwoodCity_Hns_EventScript_Pharmacist
+PW_Items_EventScript_PharmacistShop:
+	lock
+	faceplayer
+	message PW_Items_Text_Pharmacist
+	waitmessage
+	pokemart PW_Items_Remedies
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+PW_Items_Remedies::
+	.2byte ITEM_REMEDY
+	.2byte ITEM_FINE_REMEDY
+	.2byte ITEM_SUPERB_REMEDY
+	.2byte ITEM_NONE
+
+PW_Items_Text_Pharmacist:
+	.string "I make herbal Remedies the old way.\n"
+	.string "Bitter, but they work!$"
+

@@ -1067,6 +1067,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_glamor.inc"
 	.include "data/scripts/pw_tm_shop.inc"
 	.include "data/scripts/pw_balls.inc"
+	.include "data/scripts/pw_extras.inc"
 	.include "data/scripts/pw_silph.inc"
 	.include "data/scripts/pw_palpark.inc"
 	.include "data/scripts/pw_story_terapagos.inc"
