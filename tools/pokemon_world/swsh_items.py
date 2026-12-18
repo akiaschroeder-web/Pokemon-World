@@ -26,6 +26,8 @@ from items import wrap                        # noqa: E402  (bw/items.py: the ba
 ROM = os.path.expanduser('~/ref/swsh_up/swsh_up.gba')
 HACK_ICONS = 0x13C8100     # the hack's (CFRU's) item icon table: 750 (gfx, palette) pointer pairs
 ICON_DIR = 'graphics/items/icons/galar'
+# items whose icon is our own drawing, not the hack's (kept, never overwritten)
+OWN_ICONS = {'ITEM_ORIGIN_BALL': 'graphics/items/icons/origin_ball.png'}   # supplied by the owner
 FIRST_ID = 944             # after ITEM_BRIDGEMAIL_M = 943
 # hack item id -> (our constant, our name: the hack's, written out where it had to cut it short, kind)
 NEW = [
@@ -122,8 +124,9 @@ def main():
         base = const[len('ITEM_'):].lower()
         enum.append('    %s = %d,\n' % (const, FIRST_ID + k))
         g, idx, pal = icon(r, i)       # (the League Cards: one drawing, each card its own colours)
-        path = '%s/%s.png' % (ICON_DIR, base)
-        sprites.png_indexed(path, 24, 24, [idx], pal)
+        path = OWN_ICONS.get(const) or '%s/%s.png' % (ICON_DIR, base)
+        if const not in OWN_ICONS:
+            sprites.png_indexed(path, 24, 24, [idx], pal)
         camel = ''.join(p.title() for p in base.split('_'))
         gfx.append('const u32 gItemIcon_%s_Galar[] = INCGFX_U32("%s", ".4bpp.smol");\n'
                    'const u16 gItemIconPalette_%s_Galar[] = INCGFX_U16("%s", ".gbapal");\n' % (camel, path, camel, path))
