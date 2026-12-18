@@ -68,7 +68,7 @@ PW_PalPark_EventScript_Room:
 	closemessage
 	special EnterSafariMode
 	callnative PW_PalParkStart
-	warp MAP_PAL_PARK, 24, 50
+	warp MAP_PAL_PARK, 24, 45
 	waitstate
 	end
 
@@ -89,17 +89,13 @@ PW_PalPark_Movement_Back:
 	walk_down
 	step_end
 
-PW_PalPark_EventScript_Guide::
-	msgbox PW_PalPark_Text_Guide, MSGBOX_NPC
-	end
-
-@ walking off the park's bottom edge: back to the lobby (the gate's OnTransition ends the Safari Game)
+@ stepping down behind the lobby building: back in by its back door (the gate's OnTransition ends the Safari Game)
 PW_PalPark_EventScript_Leave::
 	lockall
 	msgbox PW_PalPark_Text_Leave, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PW_PalPark_EventScript_Stay
 	releaseall
-	warp MAP_PAL_PARK_GATE, 4, 3
+	warp MAP_PAL_PARK_GATE, 4, 2
 	waitstate
 	end
 
@@ -113,6 +109,10 @@ PW_PalPark_EventScript_Stay:
 PW_PalPark_Movement_Up:
 	walk_up
 	step_end
+
+PW_PalPark_EventScript_Guide::
+	msgbox PW_PalPark_Text_Guide, MSGBOX_NPC
+	end
 
 PW_PalPark_Text_Welcome:
 	.string "Welcome to the PAL PARK!\p"
@@ -154,10 +154,6 @@ PW_PalPark_Text_Guide:
 	.string "They change every time, and I hear\n"
 	.string "shiny ones turn up more often here!$"
 
-PW_PalPark_Text_Leave:
-	.string "Leave the PAL PARK?\n"
-	.string "Your game will end.$"
-
 PW_PalPark_Text_Kanto::
 	.string "Kanto$"
 PW_PalPark_Text_Johto::
@@ -178,3 +174,7 @@ PW_PalPark_Text_Hisui::
 	.string "Hisui$"
 PW_PalPark_Text_Paldea::
 	.string "Paldea$"
+
+PW_PalPark_Text_Leave:
+	.string "Go back inside?\n"
+	.string "Your PAL PARK game will end.$"

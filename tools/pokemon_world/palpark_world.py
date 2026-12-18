@@ -32,7 +32,8 @@ def save(p, j):
 
 
 W, H = 64, 52
-DOOR = (24, 50)          # where the lobby lets you into the park (the stairs at the bottom; out by its bottom edge)
+DOOR = (24, 45)          # behind the lobby building: you arrive here, and step down onto it to go back in
+BUILDING = (20, 46)      # the lobby building's top-left, with its rock walls (Route 221's, 9x6, from (78,10))
 R221_DOOR = (82, 15)
 
 
@@ -250,6 +251,16 @@ def plan():
     r(9, 48, 15, 49, '#')
     r(8, 26, 10, 27, '#')                           # the rock beside the west stairs
     r(46, 47, 46, 47, '~')
+    # the way out: the lobby building at the bottom, set into the rock like Route 221's (its walls copied with it),
+    # its front to the map's edge; stairs down from the field, centred on it, to the ground behind it, and in by
+    # its back. Trees either side below the ledge
+    r(0, 44, 19, 51, 'T')
+    r(29, 44, 36, 51, 'T')
+    r(8, 41, 36, 41, '.')
+    r(10, 42, 34, 43, '#')
+    r(23, 42, 25, 43, 'H')
+    r(20, 44, 28, 45, '.')
+    r(20, 46, 28, 51, 'B')
     near = lambda x, y, c: [g[y + dy][x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))   # noqa: E731
                             if 0 <= y + dy < H and 0 <= x + dx < W and g[y + dy][x + dx] in c]
     for y in range(H):                               # boulders (1-3 tiles of rock on the sand or grass): left out
@@ -380,7 +391,7 @@ def build(layouts):
             if c in '.,H':
                 m[y * W + x] = {'.': GRASS, ',': TALL, 'H': STAIRS}[c]
                 continue
-            if c == 'T':
+            if c in 'TB':
                 continue
             for t, sig in zip(tables, sigs(at, x, y)):
                 if t.get(sig):
@@ -442,6 +453,11 @@ def build(layouts):
             else:
                 k = 'fill'
             m[y * W + x] = blk(CLIFF[k], 1, 0)
+    # the lobby building, copied from Route 221 (its door is the way back into the lobby)
+    rv, rw, _ = grid(layouts, 'LAYOUT_ROUTE221')
+    for j in range(6):
+        for i in range(9):
+            m[(BUILDING[1] + j) * W + BUILDING[0] + i] = rv[(10 + j) * rw + 78 + i]
     # water against a cliff: Sinnoh's shadow along the cliff's foot (above, west, east, and the two top corners)
     for y in range(H):
         for x in range(W):
@@ -544,8 +560,8 @@ def write_maps(route221_warp):
             'object_events': [],
             'warp_events': [{'x': DOOR[0], 'y': DOOR[1], 'elevation': 0, 'dest_map': 'MAP_PAL_PARK_GATE', 'dest_warp_id': '1'}],
             # the way out: off the bottom edge, below the stairs
-            'coord_events': [{'type': 'trigger', 'x': x, 'y': H - 1, 'elevation': 3, 'var': 'VAR_TEMP_F', 'var_value': '0',
-                              'script': 'PW_PalPark_EventScript_Leave'} for x in range(20, 28)],
+            'coord_events': [{'type': 'trigger', 'x': x, 'y': DOOR[1], 'elevation': 3, 'var': 'VAR_TEMP_F', 'var_value': '0',
+                              'script': 'PW_PalPark_EventScript_Leave'} for x in range(23, 26)],
             'bg_events': []}
     save('data/maps/PalPark_Gate/map.json', gate)
     save('data/maps/PalPark/map.json', park)
