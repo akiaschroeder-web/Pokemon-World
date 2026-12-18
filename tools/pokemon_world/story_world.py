@@ -473,6 +473,9 @@ for m, n, g in [('Unova_CelestialTower_Z342', 'MARSH', 'UNOVA'), ('Unova2_Celest
 for m, n in [('Unova_AbyssalRuins_Z248', 'MANAPHY_EGG'), ('Unova2_AbyssalRuins_Z248', 'MANAPHY_EGG2')]:
     PEOPLE.setdefault(m, []).append((n, 'OBJ_EVENT_GFX_PW_MANAPHY_EGG', 7, 22, 'MOVEMENT_TYPE_FACE_DOWN',
                                      'PW_Story_EventScript_ManaphyEgg', 'FLAG_STORY_VIS_MANAPHY_EGG'))
+# Original Color Magearna, behind the half-pipe in N's old playroom (data/scripts/pw_magearna.inc)
+PEOPLE.setdefault('Unova2_NSCastle_Z274', []).append(('MAGEARNA', 'OBJ_EVENT_GFX_SPECIES(MAGEARNA_ORIGINAL)', 12, 5, 'MOVEMENT_TYPE_FACE_DOWN',
+                                                      'PW_Story_EventScript_Magearna', 'FLAG_STORY_VIS_MAGEARNA'))
 # Ever Grande City: Kagero, beside the path to the League's door (data/scripts/pw_greninja.inc)
 PEOPLE.setdefault('EverGrandeCity', []).append(('GRENINJA_MASTER', 'OBJ_EVENT_GFX_NINJA_BOY', 22, 12, 'MOVEMENT_TYPE_FACE_LEFT',
                                                 'PW_Greninja_EventScript_Kagero', '0'))

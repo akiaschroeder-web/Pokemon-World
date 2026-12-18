@@ -68,6 +68,7 @@
 #define FLAG_PW_MARSHADOW_WON           (FLAG_STORY_START + 0x46)   // Celestial Tower: Marshal and Shauntal beaten (data/scripts/pw_marshadow.inc)
 #define FLAG_PW_MARSHADOW_JOINED        (FLAG_STORY_START + 0x47)   // Marshadow joined
 #define FLAG_PW_MANAPHY_EGG             (FLAG_STORY_START + 0x48)   // the Abyssal Ruins' Manaphy Egg taken, in either Unova (data/scripts/pw_manaphy.inc)
+#define FLAG_PW_MAGEARNA_CAUGHT         (FLAG_STORY_START + 0x49)   // later Unova, N's Castle: Original Color Magearna caught (data/scripts/pw_magearna.inc)
 
 // ---------------------------------------------------------------- computed flags (src/pw_story.c, PW_StoryVisFlag)
 // "hidden" for a person, "fires" for a trigger (a trigger's var_value is 0: it runs while the flag reads FALSE)
@@ -135,6 +136,7 @@
 #define FLAG_STORY_VIS_MARSHADOW_DUO    (FLAG_STORY_VIS_START + 0x4F)  // Celestial Tower: Marshal and Shauntal (and the trigger), until beaten
 #define FLAG_STORY_VIS_MARSHADOW        (FLAG_STORY_VIS_START + 0x50)  // Marshadow, until it joins
 #define FLAG_STORY_VIS_MANAPHY_EGG      (FLAG_STORY_VIS_START + 0x51)  // the Abyssal Ruins' Manaphy Egg, until it's taken
+#define FLAG_STORY_VIS_MAGEARNA         (FLAG_STORY_VIS_START + 0x52)  // Original Color Magearna, until it's caught
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
 
 // the side statics (src/pw_story.c, sSideStatics): the Loyal Three in Johto after Ogerpon joins (holding its masks),

@@ -1739,6 +1739,7 @@ extern const u32 gItemIcon_VividScent[];
 extern const u16 gItemIconPalette_VividScent[];
 extern const u32 gItemIcon_ShadowCandy[];
 extern const u16 gItemIconPalette_ShadowCandy[];
+extern const u16 gItemIconPalette_MetalCandy[];
 extern const u32 gItemIcon_ShadowiumZ[];
 extern const u16 gItemIconPalette_ShadowiumZ[];
 extern const u32 gItemIcon_BasementKey[];

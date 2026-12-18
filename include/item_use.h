@@ -30,6 +30,7 @@ void ItemUseOutOfBattle_DynamaxCandy(u8 taskId);
 void ItemUseOutOfBattle_MaxSoup(u8 taskId);
 void ItemUseOutOfBattle_ShadowScent(u8 taskId);   // Pokémon World
 void ItemUseOutOfBattle_ShadowCandy(u8 taskId);
+void ItemUseOutOfBattle_MetalCandy(u8 taskId);
 void ItemUseOutOfBattle_TMHM(u8 taskId);
 void ItemUseOutOfBattle_Repel(u8 taskId);
 void ItemUseOutOfBattle_Lure(u8 taskId);

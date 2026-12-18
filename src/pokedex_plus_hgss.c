@@ -3915,6 +3915,11 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     StringAppend(gStringVar4, gStringVar2);
                     StringAppend(gStringVar4, COMPOUND_STRING(" in bag"));
                     break;
+                case IF_PW_ITEM_FED:   // Pokémon World: Meltan (how many isn't told)
+                    StringAppend(gStringVar4, COMPOUND_STRING("fed many "));
+                    CopyItemNameHandlePlural(evolutions[i].params[j].arg1, gStringVar2, 2);
+                    StringAppend(gStringVar4, gStringVar2);
+                    break;
                 case IF_PW_UNCLAIMED_LEGEND:   // Pokémon World: the Alola story's Cosmoem
                     StringAppend(gStringVar4, COMPOUND_STRING("the other legend"));
                     break;

@@ -4565,6 +4565,10 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             if (GetCurrentRegion() != params[i].arg1)
                 currentCondition = TRUE;
             break;
+        case IF_PW_ITEM_FED:
+            if (evolutionTracker >= params[i].arg2)
+                currentCondition = TRUE;
+            break;
         case IF_PW_UNCLAIMED_LEGEND:
             if (PW_AlolaCosmoemBecomes(params[i].arg1))
                 currentCondition = TRUE;

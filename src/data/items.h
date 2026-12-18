@@ -16850,6 +16850,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_ShadowCandy,
     },
 
+    [ITEM_METAL_CANDY] =    // Pokémon World (its icon: the Rare Candy's in steel colours)
+    {
+        .name = ITEM_NAME("Metal Candy"),
+        .pluralName = ITEM_PLURAL_NAME("Metal Candies"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A candy of soft\n"
+            "metal. Meltan\n"
+            "loves to absorb it."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_MetalCandy,
+        .flingPower = 30,
+        .iconPic = gItemIcon_RareCandy,
+        .iconPalette = gItemIconPalette_MetalCandy,
+    },
+
     [ITEM_SHADOWIUM_Z] =
     {
         .name = ITEM_NAME("Shadowium Z"),

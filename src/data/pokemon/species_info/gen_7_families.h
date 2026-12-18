@@ -8060,6 +8060,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .catchRate = 3,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 150 : 135,
         .evYield_Attack = 1,
+        .itemCommon = ITEM_METAL_CANDY,   // Pokémon World: half of them hold one
         .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
@@ -8114,6 +8115,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
         .levelUpLearnset = sMeltanLevelUpLearnset,
         .teachableLearnset = sMeltanTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MELMETAL, CONDITIONS({IF_PW_ITEM_FED, ITEM_METAL_CANDY, 10})}),   // Pokémon World
     },
 
     [SPECIES_MELMETAL] =

@@ -6340,6 +6340,70 @@ void ItemUseCB_ShadowCandy(u8 taskId, TaskFunc task)
     gTasks[taskId].func = Task_ShadowCandy;
 }
 
+// Pokémon World: Meltan's Metal Candy. Each one adds to a count the player isn't shown (the Pokémon's evolution
+// tracker); with IF_PW_ITEM_FED's ten, Meltan evolves at its next level. No more than that are taken
+static u32 MetalCandyGoal(struct Pokemon *mon)
+{
+    u32 i, j;
+    const struct Evolution *evolutions = GetSpeciesEvolutions(GetMonData(mon, MON_DATA_SPECIES));
+
+    if (evolutions == NULL || GetMonData(mon, MON_DATA_IS_EGG))
+        return 0;
+    for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+        for (j = 0; evolutions[i].params != NULL && evolutions[i].params[j].condition != CONDITIONS_END; j++)
+            if (evolutions[i].params[j].condition == IF_PW_ITEM_FED && evolutions[i].params[j].arg1 == gSpecialVar_ItemId)
+                return evolutions[i].params[j].arg2;
+    return 0;
+}
+
+static void Task_MetalCandy(u8 taskId)
+{
+    static const u8 sText_Absorbed[] = _("{STR_VAR_1} happily absorbed\nthe Metal Candy!{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_Ready[] = _("{STR_VAR_1} absorbed the Metal Candy!\nIt's trembling with power!{PAUSE_UNTIL_PRESS}");
+    s16 *data = gTasks[taskId].data;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][data[1]];
+    u32 goal;
+    u16 fed;
+
+    switch (data[0])
+    {
+    case 0:
+        goal = MetalCandyGoal(mon);
+        fed = GetMonData(mon, MON_DATA_EVOLUTION_TRACKER);
+        if (fed >= goal)   // (not a Meltan: the goal's 0)
+        {
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+            return;
+        }
+        gPartyMenuUseExitCallback = TRUE;
+        fed++;
+        SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &fed);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        GetMonNickname(mon, gStringVar1);
+        PlaySE(SE_USE_ITEM);
+        StringExpandPlaceholders(gStringVar4, fed >= goal ? sText_Ready : sText_Absorbed);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        data[0]++;
+        break;
+    case 1:
+        if (!IsPartyMenuTextPrinterActive())
+            gTasks[taskId].func = Task_ClosePartyMenu;
+        break;
+    }
+}
+
+void ItemUseCB_MetalCandy(u8 taskId, TaskFunc task)
+{
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = gPartyMenu.slotId;
+    gTasks[taskId].func = Task_MetalCandy;
+}
+
 void ItemUseCB_MaxSoup(u8 taskId, TaskFunc task)
 {
     gTasks[taskId].data[0] = 0;

@@ -1209,7 +1209,8 @@ enum __attribute__((packed)) Item
     ITEM_VIOLET_BOOK = 1004,    // Pokémon World: the Paldea story (Lenora gives it in Nacrene); it opens the future rift
     ITEM_PIKACHU_GLAMOR_CASE = 1005, // Pokémon World: dresses a Pikachu in its costumes and caps (src/pw_glamor.c)
     ITEM_STRANGE_BALL_BLUEPRINT = 1006, // Pokémon World: from the Ruins of Alph, for Silph Co.'s president (src/pw_balls.c)
-    ITEMS_COUNT = ITEM_STRANGE_BALL_BLUEPRINT + 1,
+    ITEM_METAL_CANDY = 1007,    // Pokémon World: wild Meltan hold it; ten fed to a Meltan let it evolve (src/party_menu.c)
+    ITEMS_COUNT = ITEM_METAL_CANDY + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

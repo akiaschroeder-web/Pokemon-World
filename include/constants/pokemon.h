@@ -319,6 +319,7 @@ enum EvolutionConditions {
     IF_REGION,                          // The Player is in the specific region.
     IF_NOT_REGION,                      // The Player is NOT in the specific region.
     IF_PW_UNCLAIMED_LEGEND,             // Pokémon World: Cosmoem: the species is the legend the player didn't claim in the Alola story (src/pw_alola.c)
+    IF_PW_ITEM_FED,                     // Pokémon World: Meltan: at least arg2 of the item arg1 were used on this Pokémon (the evolution tracker; src/party_menu.c)
     CONDITIONS_END
 };
 

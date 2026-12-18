@@ -855,6 +855,8 @@ bool8 PW_StoryVisFlag(u16 id)
          && !FlagGet(FLAG_UNOVA_START + 0x30C))
             return TRUE;
         return FlagGet(id == FLAG_STORY_VIS_MARSHADOW ? FLAG_PW_MARSHADOW_JOINED : FLAG_PW_MARSHADOW_WON);
+    case FLAG_STORY_VIS_MAGEARNA:       // Original Color Magearna in N's old playroom (data/scripts/pw_magearna.inc)
+        return FlagGet(FLAG_PW_MAGEARNA_CAUGHT);
     case FLAG_STORY_VIS_MANAPHY_EGG:    // one only, whichever Unova it's found in (data/scripts/pw_manaphy.inc)
         return FlagGet(FLAG_PW_MANAPHY_EGG);
     case FLAG_STORY_VIS_PALDEA_LACUNOSA:    // the last stop: after the other six

@@ -414,7 +414,10 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
 - Later Unova's Abyssal Ruins: the inscriptions (type 6 triggers, A pressed) open each floor. import_bw.py now places
   them for Black 2 as well; Black 2's 0x230 is Black's 0x243 (the plaque's text), its 0x3E9 in zone 245 is Black's
   0xE9 (steps taken), and its step scripts are 10471-10475 (Black's are 10461-10465).
-- Still to place (the owner's plan): Meltan (Tanoby Ruins, Metal Candy x10 then level up), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
+- Meltan: slots 2 and 7 (25%, Lv 25) of the seven Tanoby chambers' tables in `src/data/wild_encounters.json` (Unown's letters are random, not by slot). Half hold a Metal Candy (`ITEM_METAL_CANDY`, the Rare Candy's icon in steel colours). Each one used on it (`ItemUseCB_MetalCandy`, `src/party_menu.c`) raises its evolution tracker, never shown; `IF_PW_ITEM_FED` evolves it into Melmetal at the next level-up from ten.
+- Original Color Magearna: a static Lv 65 in later Unova's N's Castle playroom (`Unova2_NSCastle_Z274`, behind the half-pipe; `data/scripts/pw_magearna.inc`), back on the next visit until it's caught.
+- Debug: `Web_DebugGiveItem(item | count << 16)`.
+- The owner's Mythical list is all placed. Zeraora is
   saved for the next Shadow story.
 - The white Pikachu family (the owner's design: a ghostly-white separate form, not a shiny):
   SPECIES_<FORM>_WHITE for Pichu, Pikachu and every Pikachu form (cosplay, caps, Partner, Gigantamax), Raichu,

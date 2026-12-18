@@ -689,11 +689,14 @@ _Noreturn void Web_FatalLog(const char *fmt, ...)
     __builtin_trap();
 }
 
-// The harness: put an item in the bag (item id), e.g. the Dynamax Band (705) or Tera Orb (772)
+// The harness: put an item in the bag (item id | how many << 16; 0: one), e.g. the Dynamax Band (705) or Tera Orb (772)
 EMSCRIPTEN_KEEPALIVE void Web_DebugGiveItem(int item)
 {
-    if (!CheckBagHasItem(item, 1))
-        AddBagItem(item, 1);
+    u32 count = (item >> 16) ? (item >> 16) : 1;
+
+    item &= 0xFFFF;
+    if (!CheckBagHasItem(item, count))
+        AddBagItem(item, count);
     emscripten_log(1, "[gim] bag has item %d: %d", item, CheckBagHasItem(item, 1));
 }
 

@@ -1934,6 +1934,7 @@ const u32 gItemIcon_VividScent[] = INCGFX_U32("graphics/items/icons/vivid_scent.
 const u16 gItemIconPalette_VividScent[] = INCGFX_U16("graphics/items/icon_palettes/vivid_scent.pal", ".gbapal");
 const u32 gItemIcon_ShadowCandy[] = INCGFX_U32("graphics/items/icons/shadow_candy.png", ".4bpp.smol");
 const u16 gItemIconPalette_ShadowCandy[] = INCGFX_U16("graphics/items/icon_palettes/shadow_candy.pal", ".gbapal");
+const u16 gItemIconPalette_MetalCandy[] = INCGFX_U16("graphics/items/icon_palettes/metal_candy.pal", ".gbapal");
 const u32 gItemIcon_ShadowiumZ[] = INCGFX_U32("graphics/items/icons/shadowium_z.png", ".4bpp.smol");
 const u16 gItemIconPalette_ShadowiumZ[] = INCGFX_U16("graphics/items/icon_palettes/shadowium_z.pal", ".gbapal");
 

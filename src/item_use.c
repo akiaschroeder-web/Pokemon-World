@@ -1039,6 +1039,13 @@ void ItemUseOutOfBattle_ShadowCandy(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Pokémon World: Meltan's Metal Candy (src/party_menu.c)
+void ItemUseOutOfBattle_MetalCandy(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_MetalCandy;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_MaxSoup(u8 taskId)
 {
     gItemUseCB = ItemUseCB_MaxSoup;
