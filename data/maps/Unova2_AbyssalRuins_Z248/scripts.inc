@@ -11,8 +11,38 @@ Unova2_AbyssalRuins_Z248_EventScript_Npc0::
 	bwscript 248, 9
 	end
 
+Unova2_AbyssalRuins_Z248_EventScript_Trigger0::
+	goto_if_ne 0x4C0A, 0, Unova2_AbyssalRuins_Z248_EventScript_Trigger0_No
+	bwscript 248, 2
+Unova2_AbyssalRuins_Z248_EventScript_Trigger0_No:
+	end
+
 Unova2_AbyssalRuins_Z248_EventScript_Trigger1::
 	bwscript 248, 3
+	end
+
+Unova2_AbyssalRuins_Z248_EventScript_Trigger2::
+	goto_if_ne 0x4C0A, 0, Unova2_AbyssalRuins_Z248_EventScript_Trigger2_No
+	bwscript 248, 4
+Unova2_AbyssalRuins_Z248_EventScript_Trigger2_No:
+	end
+
+Unova2_AbyssalRuins_Z248_EventScript_Trigger3::
+	goto_if_ne 0x4C0A, 0, Unova2_AbyssalRuins_Z248_EventScript_Trigger3_No
+	bwscript 248, 5
+Unova2_AbyssalRuins_Z248_EventScript_Trigger3_No:
+	end
+
+Unova2_AbyssalRuins_Z248_EventScript_Trigger4::
+	goto_if_ne 0x4C0A, 0, Unova2_AbyssalRuins_Z248_EventScript_Trigger4_No
+	bwscript 248, 6
+Unova2_AbyssalRuins_Z248_EventScript_Trigger4_No:
+	end
+
+Unova2_AbyssalRuins_Z248_EventScript_Trigger5::
+	goto_if_ne 0x4C0A, 0, Unova2_AbyssalRuins_Z248_EventScript_Trigger5_No
+	bwscript 248, 7
+Unova2_AbyssalRuins_Z248_EventScript_Trigger5_No:
 	end
 
 Unova2_AbyssalRuins_Z248_OnLoad_8:

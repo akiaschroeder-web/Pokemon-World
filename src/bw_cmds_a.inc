@@ -914,6 +914,7 @@ static const u16 sBwRuinsZones[] = {245, 246, 247, 248};
 static const u16 sBwRuinsSteps[][2] = {{0, 10461}, {100, 10462}, {300, 10463}, {450, 10464}, {500, 10465}};
 #define BW_RUINS_STEPS_MAX    500     // 0x021d224a
 #define BW_RUINS_SCRIPT_PAST  10465   // 0x021d225a: 0x28E1
+#define B2_RUINS_SCRIPTS      10      // Black 2's same five are 10471-10475 (its overlay 33's table at +0x5a20)
 
 static u16 sBwStepScrid;
 static void Script_BwRuinsStep(struct ScriptContext *ctx)
@@ -944,7 +945,7 @@ bool32 BwScript_RuinsStep(void)
     (*steps)++;
     if (!scrid)
         return FALSE;
-    sBwStepScrid = scrid;
+    sBwStepScrid = scrid + (BwScript_IsB2() ? B2_RUINS_SCRIPTS : 0);
     ScriptContext_SetupScript((const u8 *)&sBwRuinsStepScript);
     return TRUE;
 }

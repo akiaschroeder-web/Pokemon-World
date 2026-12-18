@@ -1328,6 +1328,7 @@ enum
     OBJ_EVENT_GFX_PW_SHADOW_MICHAEL_NPC,
 // END PW_SHADOW_OW GFX_IDS
     OBJ_EVENT_GFX_PW_COIN_PRESS, // Pokémon World: the Game Corners' coin press
+    OBJ_EVENT_GFX_PW_MANAPHY_EGG, // Pokémon World: the Egg in Unova's Abyssal Ruins (Manaphy's own Egg icon)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -1468,6 +1469,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_PW_SHADOW_LUGIA         0x1170   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_SKYLA_PLANE          0x1171   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_ZINNIA               0x1172   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_MANAPHY_EGG          0x1173   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_RS_BRENDAN              0x1122
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124

@@ -408,9 +408,13 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
 - Unova's ground heights (graphics/unova*/chunks/*.json 'heights') are the highest surface of the map model under each
   tile, without its cloud layers (import_bw.py ground_mesh): with them, everyone on Celestial Tower's roof and in Black
   City was drawn at the height of the clouds.
-- Manaphy's Egg already has its own art in the game (graphics/pokemon/manaphy: egg_sprite, icon_egg, hatch; EGG_ID_MANAPHY).
-- Still to place (the owner's plan): a single Manaphy Egg (Unova's underwater ruins, one of the two
-  Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
+- The one Manaphy Egg (data/scripts/pw_manaphy.inc, PW_GiveManaphyEgg in src/pw_story.c): in the Abyssal Ruins' last
+  room (Z248, the alcove at 7,22) of both Unovas, placed by story_world.py; FLAG_PW_MANAPHY_EGG clears both. Its
+  object, OBJ_EVENT_GFX_PW_MANAPHY_EGG, is Manaphy's own Egg icon (graphics/pokemon/manaphy/icon_egg.png).
+- Later Unova's Abyssal Ruins: the inscriptions (type 6 triggers, A pressed) open each floor. import_bw.py now places
+  them for Black 2 as well; Black 2's 0x230 is Black's 0x243 (the plaque's text), its 0x3E9 in zone 245 is Black's
+  0xE9 (steps taken), and its step scripts are 10471-10475 (Black's are 10461-10465).
+- Still to place (the owner's plan): Meltan (Tanoby Ruins, Metal Candy x10 then level up), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
   saved for the next Shadow story.
 - The white Pikachu family (the owner's design: a ghostly-white separate form, not a shiny):
   SPECIES_<FORM>_WHITE for Pichu, Pikachu and every Pikachu form (cosplay, caps, Partner, Gigantamax), Raichu,

@@ -1610,6 +1610,14 @@ static bool32 B2OwnOp(u16 op)
                 // their Challenge Mode team when it's 2. Ours has no difficulty modes: 0, the usual team.
         BwVarSet(Read16(), 0);
         return TRUE;
+    case 0x230: // (msg, arg): the Abyssal Ruins' inscriptions, as Black's 0x243: a message from the zone's own text
+    {
+        u16 msg = BwFlex(Read16());
+        BwFlex(Read16());
+        ShowMessage(Message(BW_ZONE_TEXT, msg));
+        sB2Yield = sVm.wait != BW_WAIT_NONE;
+        return TRUE;
+    }
     // Read and skipped on purpose (Black 2's own systems, nothing in its story reads them back):
     //   0x262 (index, value), 0x263 (index), 0x264, 0x266, 0x2D3: a progress record (save 0x0200ff40);
     //     only a global script reads it (0x2D3)
@@ -1734,6 +1742,11 @@ static u16 B2Op(u16 op)
             return 0xFFFF;
         BW_TRACE("[b2] skip own %x at %u", op, Top()->pc - 2);
         SkipSizes(sB2ParamSizes[op]);
+        return 0xFFFF;
+    }
+    if (op == 0x3E9 && sVm.zone == 245)   // (-> n): the steps taken in the Abyssal Ruins, as Black's 0xE9
+    {
+        BwVarSet(Read16(), gPokemonStoragePtr->unova.ruinsSteps);
         return 0xFFFF;
     }
     if (op >= 1000 && op - 1000 < ARRAY_COUNT(sB2AreaParamSizes[0]) && sVm.zone < ARRAY_COUNT(sB2ZoneCmdSet))

@@ -1069,6 +1069,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_meloetta.inc"
 	.include "data/scripts/pw_zarude.inc"
 	.include "data/scripts/pw_marshadow.inc"
+	.include "data/scripts/pw_manaphy.inc"
 	.include "data/scripts/pw_tm_shop.inc"
 	.include "data/scripts/pw_balls.inc"
 	.include "data/scripts/pw_extras.inc"

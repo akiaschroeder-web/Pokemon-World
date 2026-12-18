@@ -469,6 +469,10 @@ for m, n, g in [('Unova_CelestialTower_Z342', 'MARSH', 'UNOVA'), ('Unova2_Celest
         (f'{n}_MARSHADOW', 'OBJ_EVENT_GFX_SPECIES(MARSHADOW)', 16, 13, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_MarshadowWaits',
          'FLAG_STORY_VIS_MARSHADOW'),
     ])
+# The one Manaphy Egg, hidden in the last room of the Abyssal Ruins, in both Unovas (data/scripts/pw_manaphy.inc)
+for m, n in [('Unova_AbyssalRuins_Z248', 'MANAPHY_EGG'), ('Unova2_AbyssalRuins_Z248', 'MANAPHY_EGG2')]:
+    PEOPLE.setdefault(m, []).append((n, 'OBJ_EVENT_GFX_PW_MANAPHY_EGG', 7, 22, 'MOVEMENT_TYPE_FACE_DOWN',
+                                     'PW_Story_EventScript_ManaphyEgg', 'FLAG_STORY_VIS_MANAPHY_EGG'))
 # Ever Grande City: Kagero, beside the path to the League's door (data/scripts/pw_greninja.inc)
 PEOPLE.setdefault('EverGrandeCity', []).append(('GRENINJA_MASTER', 'OBJ_EVENT_GFX_NINJA_BOY', 22, 12, 'MOVEMENT_TYPE_FACE_LEFT',
                                                 'PW_Greninja_EventScript_Kagero', '0'))

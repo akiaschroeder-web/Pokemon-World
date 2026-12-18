@@ -1374,7 +1374,7 @@ def add_people(rom, zones, by_zone, people):
             else:
                 continue
             talk = typ == 6
-            if talk and (bw_game.is_b2() or z.id not in TALK_TRIGGER_ZONES):
+            if talk and z.id not in TALK_TRIGGER_ZONES:   # (Black 2 has the same four: its inscriptions open each floor)
                 continue
             gx, gz, w, h = struct.unpack_from('<hhHH', r, 10)
             label = None

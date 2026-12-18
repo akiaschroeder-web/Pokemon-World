@@ -2504,6 +2504,10 @@ static const struct SpriteFrameImage sPicTable_PwZinnia[] = {
     overworld_frame(gObjectEventPic_PwZinnia, 2, 4, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_PwManaphyEgg[] = {
+    overworld_frame(gObjectEventPic_PwManaphyEgg, 2, 2, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_PwSkylaPlane[] = {
     overworld_frame(gObjectEventPic_PwSkylaPlane, 8, 8, 0),
 };
