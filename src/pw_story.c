@@ -25,6 +25,7 @@
 #include "field_player_avatar.h"
 #include "constants/map_types.h"
 #include "constants/map_groups.h"
+#include "constants/map_event_ids.h"
 #include "battle.h"
 #include "battle_gimmick.h"
 #include "battle_setup.h"
@@ -841,6 +842,17 @@ bool8 PW_StoryVisFlag(u16 id)
         return FlagGet(FLAG_PW_DADA_CAUGHT);
     case FLAG_STORY_VIS_DADA_ZARUDE:
         return !FlagGet(FLAG_PW_DADA_SAVED) || FlagGet(FLAG_PW_DADA_CAUGHT);
+    // Marshadow, once a Unova League is beaten (data/scripts/pw_marshadow.inc). In Black's Unova not before Alder's
+    // own scene up there is over (Black's flag 0x30C: he's gone)
+    case FLAG_STORY_VIS_MARSHADOW_DUO:
+    case FLAG_STORY_VIS_MARSHADOW:
+        if (!FlagGet(FLAG_PW_UNOVA_CLEAR) && !FlagGet(FLAG_PW_UNOVA2_CLEAR))
+            return TRUE;
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNOVA_CELESTIAL_TOWER_Z342)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNOVA_CELESTIAL_TOWER_Z342)
+         && !FlagGet(FLAG_UNOVA_START + 0x30C))
+            return TRUE;
+        return FlagGet(id == FLAG_STORY_VIS_MARSHADOW ? FLAG_PW_MARSHADOW_JOINED : FLAG_PW_MARSHADOW_WON);
     case FLAG_STORY_VIS_PALDEA_LACUNOSA:    // the last stop: after the other six
     {
         u32 i;
@@ -853,6 +865,17 @@ bool8 PW_StoryVisFlag(u16 id)
     }
     }
     return TRUE;   // FLAG_STORY_VIS_SCENE and the rest: hidden
+}
+
+// Marshadow's scene: the local ids of this Celestial Tower's Shauntal, Marshal and Marshadow
+void PW_MarshadowIds(struct ScriptContext *ctx)
+{
+    bool32 black = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNOVA_CELESTIAL_TOWER_Z342)
+                && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNOVA_CELESTIAL_TOWER_Z342);
+
+    gSpecialVar_0x8008 = black ? LOCALID_PW_STORY_MARSH_SHAUNTAL : LOCALID_PW_STORY_MARSH2_SHAUNTAL;
+    gSpecialVar_0x8009 = black ? LOCALID_PW_STORY_MARSH_MARSHAL : LOCALID_PW_STORY_MARSH2_MARSHAL;
+    gSpecialVar_0x800A = black ? LOCALID_PW_STORY_MARSH_MARSHADOW : LOCALID_PW_STORY_MARSH2_MARSHADOW;
 }
 
 // ---------------------------------------------------------------- battle music

@@ -298,7 +298,7 @@ class Converter:
         map_meshes = []
         for md in nitro.load_bmd(sec[0]):
             mesh = nitro.run_sbc(md, nitro.Mesh(), centre)
-            map_meshes.append(mesh)
+            map_meshes.append(ground_mesh(mesh, md.materials))
             writer.add(mesh, md.materials, map_tex, 'map')
         tiles = None
         if magic in (b'WB', b'GC'):
@@ -411,6 +411,19 @@ def flat_heights(hs, magic, sec, exterior, ci=0, cj=0):
         return hs
     floor = collections.Counter(walk).most_common(1)[0][0]
     return [float(floor) if flat[i] and h > floor + 10 else h for i, h in enumerate(hs)]
+
+
+def ground_mesh(mesh, materials):
+    """The mesh without its cloud layers (cloud_tex*, *kumo*), for the ground's height: Celestial Tower's roof and
+    Black City have one over the whole map, and everyone stood up on it."""
+    ground = nitro.Mesh()
+    ground.groups = {k: t for k, t in mesh.groups.items() if not is_cloud(materials[k])}
+    return ground
+
+
+def is_cloud(material):
+    names = (material,) if isinstance(material, str) else (getattr(material, 'name', ''), getattr(material, 'texture', ''))
+    return any('cloud' in str(n) or 'kumo' in str(n) for n in names)
 
 
 def heights(meshes, ox=0.0, oz=0.0):

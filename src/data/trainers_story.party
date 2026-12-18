@@ -1245,3 +1245,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hydro Pump
 - Dark Pulse
 - Ice Beam
+
+=== TRAINER_PW_MARSHADOW_SHAUNTAL ===
+Name: Shauntal
+Class: TRAINER_CLASS_ELITE_FOUR
+Pic: TRAINER_PIC_BW_77
+Gender: Female
+Music: TRAINER_ENCOUNTER_MUSIC_FEMALE
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_COFAGRIGUS @ Leftovers
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Will-O-Wisp
+- Shadow Ball
+- Energy Ball
+- Protect
+
+SPECIES_GOLURK @ Expert Belt
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Phantom Force
+- High Horsepower
+- Ice Punch
+- Drain Punch
+
+SPECIES_CHANDELURE @ Life Orb
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
+
+=== TRAINER_PW_MARSHADOW_MARSHAL ===
+Name: Marshal
+Class: TRAINER_CLASS_ELITE_FOUR
+Pic: TRAINER_PIC_BW_78
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_MALE
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_MIENSHAO @ Focus Sash
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- High Jump Kick
+- Stone Edge
+- U-turn
+
+SPECIES_THROH @ Leftovers
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Storm Throw
+- Rock Slide
+- Knock Off
+- Wide Guard
+
+SPECIES_CONKELDURR @ Sitrus Berry
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Mach Punch
+- Stone Edge
+- Knock Off

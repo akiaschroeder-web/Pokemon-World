@@ -170,6 +170,15 @@ TRAINERS = [
                 mon('SPECIES_GRENINJA', 50, 'Leftovers', extra=('Ability: Torrent', 'Nature: Timid', '- Surf', '- Grass Knot', '- Dark Pulse', '- Substitute')),
                 mon('SPECIES_GRENINJA', 50, 'Expert Belt', extra=('Ability: Protean', 'Nature: Adamant', '- Night Slash', '- Aerial Ace', '- Shadow Sneak', '- Waterfall')),
                 mon('SPECIES_GRENINJA', 50, 'Choice Specs', extra=('Ability: Protean', 'Nature: Timid', '- Water Shuriken', '- Hydro Pump', '- Dark Pulse', '- Ice Beam'))]),
+    # Celestial Tower: Shauntal and Marshal, who both want Marshadow (data/scripts/pw_marshadow.inc; levels proposed)
+    trainer('TRAINER_PW_MARSHADOW_SHAUNTAL', 'Shauntal', 'TRAINER_CLASS_ELITE_FOUR', 'TRAINER_PIC_BW_77', 'Female', 'TRAINER_ENCOUNTER_MUSIC_FEMALE',
+            [mon('SPECIES_COFAGRIGUS', 66, 'Leftovers', extra=('- Will-O-Wisp', '- Shadow Ball', '- Energy Ball', '- Protect')),
+             mon('SPECIES_GOLURK', 66, 'Expert Belt', extra=('- Phantom Force', '- High Horsepower', '- Ice Punch', '- Drain Punch')),
+             mon('SPECIES_CHANDELURE', 68, 'Life Orb', extra=('- Heat Wave', '- Shadow Ball', '- Energy Ball', '- Protect'))]),
+    trainer('TRAINER_PW_MARSHADOW_MARSHAL', 'Marshal', 'TRAINER_CLASS_ELITE_FOUR', 'TRAINER_PIC_BW_78', 'Male', 'TRAINER_ENCOUNTER_MUSIC_MALE',
+            [mon('SPECIES_MIENSHAO', 66, 'Focus Sash', extra=('- Fake Out', '- High Jump Kick', '- Stone Edge', '- U-turn')),
+             mon('SPECIES_THROH', 66, 'Leftovers', extra=('- Storm Throw', '- Rock Slide', '- Knock Off', '- Wide Guard')),
+             mon('SPECIES_CONKELDURR', 68, 'Sitrus Berry', extra=('- Drain Punch', '- Mach Punch', '- Stone Edge', '- Knock Off'))]),
 ]
 
 # ---------------------------------------------------------------- battle partners
@@ -452,6 +461,14 @@ PEOPLE.setdefault('SurvivalArea', []).extend([
     ('DADA_ZARUDE', 'OBJ_EVENT_GFX_SPECIES(ZARUDE_DADA)', 7, 26, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Story_EventScript_DadaZarudeTalk',
      'FLAG_STORY_VIS_DADA_ZARUDE'),
 ])
+# Celestial Tower's roof, in both Unovas: Shauntal and Marshal with Marshadow between them (data/scripts/pw_marshadow.inc)
+for m, n, g in [('Unova_CelestialTower_Z342', 'MARSH', 'UNOVA'), ('Unova2_CelestialTower_Z342', 'MARSH2', 'UNOVA2')]:
+    PEOPLE.setdefault(m, []).extend([
+        (f'{n}_SHAUNTAL', f'OBJ_EVENT_GFX_{g}_OBJ93', 14, 13, 'MOVEMENT_TYPE_FACE_RIGHT', '0x0', 'FLAG_STORY_VIS_MARSHADOW_DUO'),
+        (f'{n}_MARSHAL', f'OBJ_EVENT_GFX_{g}_OBJ95', 18, 13, 'MOVEMENT_TYPE_FACE_LEFT', '0x0', 'FLAG_STORY_VIS_MARSHADOW_DUO'),
+        (f'{n}_MARSHADOW', 'OBJ_EVENT_GFX_SPECIES(MARSHADOW)', 16, 13, 'MOVEMENT_TYPE_FACE_DOWN', 'PW_Story_EventScript_MarshadowWaits',
+         'FLAG_STORY_VIS_MARSHADOW'),
+    ])
 # Ever Grande City: Kagero, beside the path to the League's door (data/scripts/pw_greninja.inc)
 PEOPLE.setdefault('EverGrandeCity', []).append(('GRENINJA_MASTER', 'OBJ_EVENT_GFX_NINJA_BOY', 22, 12, 'MOVEMENT_TYPE_FACE_LEFT',
                                                 'PW_Greninja_EventScript_Kagero', '0'))
@@ -583,6 +600,8 @@ FLAGS = {('Unova2_NimbasaCity', 6): ('0x62FC', 'FLAG_STORY_VIS_NIMBASA_INGO'),
 
 # map -> [(x, y, flag, script)]: the trigger runs while the flag reads FALSE
 TRIGGERS = {
+    'Unova_CelestialTower_Z342': [(16, 16, 'FLAG_STORY_VIS_MARSHADOW_DUO', 'PW_Story_EventScript_MarshadowMeet')],
+    'Unova2_CelestialTower_Z342': [(16, 16, 'FLAG_STORY_VIS_MARSHADOW_DUO', 'PW_Story_EventScript_MarshadowMeet')],
     'SurvivalArea': [(10, y, 'FLAG_STORY_VIS_DADA_ATTACK', 'PW_Story_EventScript_DadaZarude') for y in (28, 29)],
     'SpearPillar': [(x, 17, 'FLAG_STORY_VIS_HISUI_SPEAR', 'PW_Story_EventScript_HisuiSpear') for x in range(8, 21)],
     'IlexForest_Hns': [(x, 32, 'FLAG_STORY_VIS_URSALUNA_CLEARING', 'PW_Story_EventScript_UrsalunaFound') for x in (35, 36, 37)],

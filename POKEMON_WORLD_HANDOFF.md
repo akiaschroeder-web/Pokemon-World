@@ -400,9 +400,17 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
   (FLAG_PW_DADA_CAUGHT). The town's cameraman stands aside until then: he used to wander into the one-wide path.
 - A scene that fades out and back in on the same map uses fadescreenswapbuffers: a plain fadescreen pair applies the
   time-of-day tint twice, and the map stays too dark.
+- Marshadow (the owner's design; data/scripts/pw_marshadow.inc, placed by story_world.py): once a Unova League is beaten,
+  Shauntal and Marshal argue over it on Celestial Tower's roof, in Black's Unova (after Alder's own scene there: Black's
+  flag 0x30C) or later Unova. The trigger at the top of the stairs (16,16) starts the scene and their double battle
+  (Lv 66-68; two Pokémon able to fight are needed), FLAG_PW_MARSHADOW_WON; then Marshadow joins at Lv 60,
+  FLAG_PW_MARSHADOW_JOINED, which ends it in both Unovas. With no room it waits on the roof.
+- Unova's ground heights (graphics/unova*/chunks/*.json 'heights') are the highest surface of the map model under each
+  tile, without its cloud layers (import_bw.py ground_mesh): with them, everyone on Celestial Tower's roof and in Black
+  City was drawn at the height of the clouds.
+- Manaphy's Egg already has its own art in the game (graphics/pokemon/manaphy: egg_sprite, icon_egg, hatch; EGG_ID_MANAPHY).
 - Still to place (the owner's plan): a single Manaphy Egg (Unova's underwater ruins, one of the two
-  Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Marshadow (Celestial Tower after the Unova League,
-  Marshal + Shauntal double), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
+  Unovas), Meltan (Tanoby Ruins, Metal Candy x10 then level up), Original Color Magearna (static in a room of N's Castle, later Unova). Zeraora is
   saved for the next Shadow story.
 - The white Pikachu family (the owner's design: a ghostly-white separate form, not a shiny):
   SPECIES_<FORM>_WHITE for Pichu, Pikachu and every Pikachu form (cosplay, caps, Partner, Gigantamax), Raichu,

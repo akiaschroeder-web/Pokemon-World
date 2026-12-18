@@ -65,6 +65,8 @@
 #define FLAG_PW_ZARUDE_CAUGHT           (FLAG_STORY_START + 0x43)   // the Isle of Armor: Zarude caught (data/scripts/pw_zarude.inc)
 #define FLAG_PW_DADA_SAVED              (FLAG_STORY_START + 0x44)   // the Survival Area: the boy saved, with Dada Zarude
 #define FLAG_PW_DADA_CAUGHT             (FLAG_STORY_START + 0x45)   // Dada Zarude caught
+#define FLAG_PW_MARSHADOW_WON           (FLAG_STORY_START + 0x46)   // Celestial Tower: Marshal and Shauntal beaten (data/scripts/pw_marshadow.inc)
+#define FLAG_PW_MARSHADOW_JOINED        (FLAG_STORY_START + 0x47)   // Marshadow joined
 
 // ---------------------------------------------------------------- computed flags (src/pw_story.c, PW_StoryVisFlag)
 // "hidden" for a person, "fires" for a trigger (a trigger's var_value is 0: it runs while the flag reads FALSE)
@@ -129,6 +131,8 @@
 #define FLAG_STORY_VIS_DADA_ATTACK      (FLAG_STORY_VIS_START + 0x4C)  // the Survival Area: the Rhydon (and the trigger), until the boy is saved
 #define FLAG_STORY_VIS_DADA_BOY         (FLAG_STORY_VIS_START + 0x4D)  // the boy, until Dada Zarude is caught
 #define FLAG_STORY_VIS_DADA_ZARUDE      (FLAG_STORY_VIS_START + 0x4E)  // Dada Zarude, between the two
+#define FLAG_STORY_VIS_MARSHADOW_DUO    (FLAG_STORY_VIS_START + 0x4F)  // Celestial Tower: Marshal and Shauntal (and the trigger), until beaten
+#define FLAG_STORY_VIS_MARSHADOW        (FLAG_STORY_VIS_START + 0x50)  // Marshadow, until it joins
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
 
 // the side statics (src/pw_story.c, sSideStatics): the Loyal Three in Johto after Ogerpon joins (holding its masks),

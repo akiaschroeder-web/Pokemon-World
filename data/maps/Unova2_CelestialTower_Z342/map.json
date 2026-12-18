@@ -40,6 +40,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Story_EventScript_Paradox5",
       "flag": "FLAG_STORY_VIS_PARADOX_START + 5"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_MARSH2_SHAUNTAL",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ93",
+      "x": 14,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_MARSHADOW_DUO"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_MARSH2_MARSHAL",
+      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ95",
+      "x": 18,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_STORY_VIS_MARSHADOW_DUO"
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_MARSH2_MARSHADOW",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MARSHADOW)",
+      "x": 16,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Story_EventScript_MarshadowWaits",
+      "flag": "FLAG_STORY_VIS_MARSHADOW"
     }
   ],
   "warp_events": [
@@ -74,6 +116,15 @@
       "var": "0x4D17",
       "var_value": "1",
       "script": "Unova2_CelestialTower_Z342_EventScript_Trigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 16,
+      "elevation": 3,
+      "var": "FLAG_STORY_VIS_MARSHADOW_DUO",
+      "var_value": "0",
+      "script": "PW_Story_EventScript_MarshadowMeet"
     }
   ],
   "bg_events": [
