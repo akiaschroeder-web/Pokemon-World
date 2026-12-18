@@ -1324,7 +1324,6 @@ Swsh_Text_893864E::
 
 	.align 2
 Swsh_Mart_8938680:
-	.2byte ITEM_ORIGIN_BALL
 	.2byte ITEM_LEMONADE
 	.2byte ITEM_HEAL_POWDER
 	.2byte ITEM_ENERGY_POWDER

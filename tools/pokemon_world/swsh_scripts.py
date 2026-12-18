@@ -295,6 +295,8 @@ class Decompiler:
                 break
             if self.imp.item(v) == 'ITEM_NONE':   # a SwSh item we lack: it'd end the list there
                 continue
+            if self.imp.item(v) == 'ITEM_ORIGIN_BALL':   # never sold: found in Turnback Cave, then made by Kurt
+                continue
             lines.append(f"\t.2byte {self.imp.item(v)}")
         lines.append("\tpokemartlistend")
         return lines, i

@@ -1767,6 +1767,7 @@
 #define FLAG_PW_STRANGE_BALLS_MADE                  (PW_FLAGS_START + 0xE9)   // Silph Co. makes Strange Balls: the marts and Two Island sell them
 #define FLAG_PW_DEBUG_NO_CLIP                       (PW_FLAGS_START + 0xEA)   // debug menu (Flags & Vars): walk through anything (OW_FLAG_NO_COLLISION)
 #define FLAG_PW_DEBUG_NO_ENCOUNTERS                 (PW_FLAGS_START + 0xEB)   // debug menu (Flags & Vars): no wild encounters (WE_FLAG_NO_ENCOUNTER)
+#define FLAG_PW_ORIGIN_BALL_FOUND                   (PW_FLAGS_START + 0xEC)   // the Origin Ball's item ball in Turnback Cave's Giratina room: Kurt makes more after
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

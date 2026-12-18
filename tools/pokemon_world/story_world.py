@@ -598,6 +598,12 @@ WRAPS[('Unova2_NuvemaTown_Z396', 1)] = ('PW_KeyItems_EventScript_ProfJuniperB2',
 PEOPLE.setdefault('RuinsOfAlph_B1F_Hns', []).append(('BALL_BLUEPRINT', 'OBJ_EVENT_GFX_ITEM_BALL', 26, 29,
     'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Balls_EventScript_Blueprint', 'FLAG_PW_STRANGE_BLUEPRINT'))
 WRAPS[('SilphCo_11F_Frlg', 0)] = ('PW_Balls_EventScript_SilphPresident', 'SilphCo_11F_EventScript_President')
+# The Origin Ball: Galar's Route 4 item ball is gone (always hidden); the one to find is in Turnback Cave's Giratina
+# room, by Giratina. After that, Kurt makes more for 100,000 and a Dusk Stone (pw_balls.inc)
+FLAGS[('Route4_1_Swsh', 0)] = ('FLAG_SWSH_0084', 'FLAG_HIDE_CONTEST_POKE_BALL')
+PEOPLE.setdefault('TurnbackCave_GiratinaRoom', []).append(('ORIGIN_BALL', 'OBJ_EVENT_GFX_ITEM_BALL', 14, 16,
+    'MOVEMENT_TYPE_LOOK_AROUND', 'PW_Balls_EventScript_OriginBall', 'FLAG_PW_ORIGIN_BALL_FOUND'))
+WRAPS[('AzaleaTown_KurtsHouse_Hns', 2)] = ('PW_Balls_EventScript_KurtOrigin', 'AzaleaTown_KurtsHouse_Hns_EventScript_Kurt')
 # Later Kanto's Silph Co. (silph_world.py): the lobby officer leaves the stairs for the elevator after the Radio Tower
 FLAGS[('SaffronCity_SilphCo_Hns', 0)] = ('0', 'FLAG_STORY_VIS_SILPH_GUARD')
 PEOPLE.setdefault('SaffronCity_SilphCo_Hns', []).append(('SILPH_OFFICER', 'OBJ_EVENT_GFX_POLICEMAN', 21, 4,

@@ -52,7 +52,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "AzaleaTown_KurtsHouse_Hns_EventScript_Kurt",
+      "script": "PW_Balls_EventScript_KurtOrigin",
       "flag": "FLAG_HIDE_KURT_2"
     },
     {

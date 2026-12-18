@@ -55,6 +55,20 @@
       "script": "PW_Megas_EventScript_Ball0D",
       "flag": "(FLAG_PW_ITEMS_START + 0x0D)",
       "pw_megas": true
+    },
+    {
+      "local_id": "LOCALID_PW_STORY_ORIGIN_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 14,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Balls_EventScript_OriginBall",
+      "flag": "FLAG_PW_ORIGIN_BALL_FOUND"
     }
   ],
   "warp_events": [
