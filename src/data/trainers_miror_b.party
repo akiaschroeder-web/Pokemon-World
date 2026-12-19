@@ -1,0 +1,45 @@
+/* Pokémon World: Miror B. (src/pw_miror_b.c). The four behind the Ludicolo are picked anew each day: those here only
+   hold their places. */
+
+=== TRAINER_PW_MIROR_B ===
+Name: Miror B.
+Class: TRAINER_CLASS_PW_WANDERER
+Pic: TRAINER_PIC_PW_MIROR_B
+Gender: Male
+Music: TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching
+
+SPECIES_LUDICOLO @ Damp Rock
+Ability: Rain Dish
+Level: 80
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD
+- Rain Dance
+- Scald
+- Energy Ball
+- Ice Beam
+
+SPECIES_LUDICOLO @ Life Orb
+Ability: Swift Swim
+Level: 80
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+- Fake Out
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+
+SPECIES_MEOWTH
+Level: 80
+
+SPECIES_MEOWTH
+Level: 80
+
+SPECIES_MEOWTH
+Level: 80
+
+SPECIES_MEOWTH
+Level: 80

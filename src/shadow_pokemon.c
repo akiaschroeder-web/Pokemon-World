@@ -10,6 +10,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "shadow_pokemon.h"
+#include "pokemon_storage_system.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
@@ -211,9 +212,12 @@ bool32 RegisterPlayerShadowMon(struct Pokemon *mon, u32 heartMax, u32 preset)
 
 static EWRAM_DATA struct { u32 personality; u16 heartMax; u16 preset; } sBattleShadow[PARTY_SIZE * 2] = {0};
 
+static EWRAM_DATA u8 sSnagAim[MAX_BATTLERS_COUNT] = {0};   // the opponent (+ 1) each of the player's battlers throws at
+
 void ClearBattleShadowInfo(void)
 {
     memset(sBattleShadow, 0, sizeof(sBattleShadow));
+    memset(sSnagAim, 0, sizeof(sSnagAim));
 }
 
 void SetBattleShadowInfo(u32 personality, u32 heartMax, u32 preset)
@@ -393,20 +397,43 @@ void PurifyShadowMon(struct Pokemon *mon)
 
 // --- snagging
 
-u32 GetSnagTargetBattler(void)
+static bool32 CanSnagBattler(u32 battler)
 {
-    u32 position;
+    return battler < gBattlersCount && !IsOnPlayerSide(battler) && IsBattlerAlive(battler)
+        && IsMonShadow(GetBattlerMon(battler))
+        && !IsMonShadowBurst(GetBattlerMon(battler));   // (not one that Shadow Burst)
+}
+
+// the next one that can be snagged after `battler` (itself, if it's the only one); MAX_BATTLERS_COUNT: the first
+u32 GetNextSnagTarget(u32 battler)
+{
+    u32 i, position = battler == MAX_BATTLERS_COUNT ? B_POSITION_OPPONENT_LEFT : GetBattlerPosition(battler) + 2;
 
     if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
         return MAX_BATTLERS_COUNT;
-    for (position = B_POSITION_OPPONENT_LEFT; position < MAX_POSITION_COUNT; position += 2)
+    for (i = 0; i < MAX_POSITION_COUNT; i += 2, position += 2)
     {
-        u32 battler = GetBattlerAtPosition(position);
-        if (battler < gBattlersCount && IsBattlerAlive(battler) && IsMonShadow(GetBattlerMon(battler))
-         && !IsMonShadowBurst(GetBattlerMon(battler)))   // (not one that Shadow Burst)
-            return battler;
+        if (position >= MAX_POSITION_COUNT)
+            position = B_POSITION_OPPONENT_LEFT;
+        if (CanSnagBattler(GetBattlerAtPosition(position)))
+            return GetBattlerAtPosition(position);
     }
     return MAX_BATTLERS_COUNT;
+}
+
+void SetSnagTarget(u32 thrower, u32 battler)
+{
+    sSnagAim[thrower] = battler == MAX_BATTLERS_COUNT ? 0 : battler + 1;
+}
+
+u32 GetSnagTargetBattler(void)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return MAX_BATTLERS_COUNT;
+    if (gBattlerAttacker < MAX_BATTLERS_COUNT && sSnagAim[gBattlerAttacker] != 0
+     && CanSnagBattler(sSnagAim[gBattlerAttacker] - 1))
+        return sSnagAim[gBattlerAttacker] - 1;
+    return GetNextSnagTarget(MAX_BATTLERS_COUNT);
 }
 
 bool32 CanSnagInBattle(void)
@@ -790,4 +817,39 @@ void GetShadowBurstMoves(u32 battler, u16 *moves)
     for (i = 0; i < MAX_MON_MOVES; i++)
         moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
     Free(mon);
+}
+
+// A trainer's Pokémon that never Terastallizes or Dynamaxes is marked so with values no other Pokémon has
+// (src/trainer_util.c, CanActivateGimmick's check): a snagged one mustn't keep them. Back to its own Tera Type
+// and Dynamax Level 0.
+void ClearTrainerMonMarks(struct BoxPokemon *mon)
+{
+    u32 data;
+
+    if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        return;
+    if (GetBoxMonData(mon, MON_DATA_TERA_TYPE) == TYPE_MYSTERY)
+    {
+        data = TYPE_NONE;
+        SetBoxMonData(mon, MON_DATA_TERA_TYPE, &data);
+    }
+    if (GetBoxMonData(mon, MON_DATA_DYNAMAX_LEVEL) > MAX_DYNAMAX_LEVEL)
+    {
+        data = 0;
+        SetBoxMonData(mon, MON_DATA_DYNAMAX_LEVEL, &data);
+    }
+}
+
+// on loading a game: those snagged before the marks were cleared
+void ClearTrainerMonMarksInSave(void)
+{
+    u32 i, j;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        ClearTrainerMonMarks(&gParties[B_TRAINER_PLAYER][i].box);
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+            ClearTrainerMonMarks(&gPokemonStoragePtr->boxes[i][j]);
+    }
 }

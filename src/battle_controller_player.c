@@ -87,6 +87,9 @@ static void TryMoveSelectionDisplayMoveDescription(enum BattlerId battler);
 static void MoveSelectionDisplayMoveDescription(enum BattlerId battler);
 static void WaitForMonSelection(enum BattlerId battler);
 static void CompleteWhenChoseItem(enum BattlerId battler);
+static bool32 TwoSnagTargets(void);
+static void StartChoosingSnagTarget(enum BattlerId battler, u32 action);
+static void ThrowLastUsedBall(enum BattlerId battler);
 static void Task_LaunchLvlUpAnim(u8);
 static void Task_PrepareToGiveExpWithExpBar(u8);
 static void Task_SetControllerToWaitForString(u8);
@@ -308,8 +311,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
                 PlaySE(SE_SELECT);
                 ArrowsChangeColorLastBallCycle(FALSE);
                 TryHideLastUsedBall();
-                BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
-                BtlController_Complete(battler);
+                ThrowLastUsedBall(battler);   // Pokémon World: (aims first, with two Shadow Pokémon out)
             }
             return;
         }
@@ -424,8 +426,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         PlaySE(SE_SELECT);
         TryHideLastUsedBall();
-        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
-        BtlController_Complete(battler);
+        ThrowLastUsedBall(battler);   // Pokémon World: (aims first, with two Shadow Pokémon out)
     }
 }
 
@@ -1745,9 +1746,90 @@ static void CompleteWhenChoseItem(enum BattlerId battler)
 {
     if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
     {
+        // Pokémon World: a ball with two Shadow Pokémon out: which one?
+        SetSnagTarget(battler, MAX_BATTLERS_COUNT);
+        if (gSpecialVar_ItemId != ITEM_NONE && GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL && TwoSnagTargets())
+        {
+            StartChoosingSnagTarget(battler, B_ACTION_USE_ITEM);
+            return;
+        }
         BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, gSpecialVar_ItemId);
         BtlController_Complete(battler);
     }
+}
+
+// Pokémon World: aiming at one of two Shadow Pokémon with the Snag Arm. sSnagAction: the ball is from the Bag
+// (B_ACTION_USE_ITEM) or the last one used (B_ACTION_THROW_BALL)
+static EWRAM_DATA u8 sSnagAction = 0;
+
+static bool32 TwoSnagTargets(void)
+{
+    u32 first = GetNextSnagTarget(MAX_BATTLERS_COUNT);
+    return CanSnagInBattle() && GetNextSnagTarget(first) != first;
+}
+
+static void HandleInputChooseSnagTarget(enum BattlerId battler)
+{
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+        SetSnagTarget(battler, gMultiUsePlayerCursor);
+        if (sSnagAction == B_ACTION_USE_ITEM)
+            BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, gSpecialVar_ItemId);
+        else
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, sSnagAction, 0);
+        BtlController_Complete(battler);
+    }
+    else if (JOY_NEW(B_BUTTON))   // the ball goes back; another action
+    {
+        PlaySE(SE_SELECT);
+        gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+        if (sSnagAction == B_ACTION_THROW_BALL)   // (it hasn't left the Bag)
+        {
+            PlayerHandleChooseAction(battler);
+            return;
+        }
+        AddBagItem(gSpecialVar_ItemId, 1);
+        gSpecialVar_ItemId = ITEM_NONE;
+        BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, ITEM_NONE);
+        BtlController_Complete(battler);
+    }
+    else if (JOY_NEW(DPAD_ANY))
+    {
+        PlaySE(SE_SELECT);
+        gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+        gMultiUsePlayerCursor = GetNextSnagTarget(gMultiUsePlayerCursor);
+        gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+        DoBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX, 15, 1);
+    }
+}
+
+static void StartChoosingSnagTarget(enum BattlerId battler, u32 action)
+{
+    sSnagAction = action;
+    gMultiUsePlayerCursor = GetNextSnagTarget(MAX_BATTLERS_COUNT);
+    gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+    DoBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX, 15, 1);
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    BattlePutTextOnWindow(COMPOUND_STRING("Snag which Shadow Pokémon?"), B_WIN_MSG);
+    gBattlerControllerFuncs[battler] = HandleInputChooseSnagTarget;
+}
+
+static void ThrowLastUsedBall(enum BattlerId battler)
+{
+    SetSnagTarget(battler, MAX_BATTLERS_COUNT);
+    if (TwoSnagTargets())
+    {
+        StartChoosingSnagTarget(battler, B_ACTION_THROW_BALL);
+        return;
+    }
+    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
+    BtlController_Complete(battler);
 }
 
 static void PlayerHandleYesNoInput(enum BattlerId battler)

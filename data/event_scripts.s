@@ -1061,6 +1061,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_shadow_text.inc"
 	.include "data/scripts/pw_frontier.inc"
 	.include "data/scripts/pw_sinnoh_frontier.inc"
+	.include "data/scripts/pw_miror_b.inc"
 	.include "data/scripts/pw_frontier_gen.inc"
 	.include "data/scripts/pw_story_paldea.inc"
 	.include "data/scripts/pw_story_hisui.inc"

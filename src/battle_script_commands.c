@@ -1,6 +1,7 @@
 #include "global.h"
 #include "pw_frontier.h"
 #include "shadow_pokemon.h"
+#include "pw_miror_b.h"
 #include "regions.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
@@ -8362,6 +8363,8 @@ static void Cmd_givecaughtmon(void)
     switch (state)
     {
     case GIVECAUGHTMON_CHECK_PARTY_SIZE:
+        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+            ClearTrainerMonMarks(&GetBattlerMon(GetCatchingBattler())->box);
         // Pokémon World: not after a snag: the party menu would let the player swap out the Pokémon in
         // battle, and the battle goes on (the snagged one goes to a free party slot, or the PC)
         if (CalculatePlayerPartyCount() == PARTY_SIZE && B_CATCH_SWAP_INTO_PARTY >= GEN_7
@@ -9234,6 +9237,7 @@ void BS_FinishSnag(void)
     enum BattlerId battler = GetCatchingBattler();
     u32 zero = 0;
 
+    PW_MirorBSnagged(gBattlerPartyIndexes[battler]);   // Miror B. hasn't got it any more (src/pw_miror_b.c)
     gBattleMons[battler].hp = 0;
     SetMonData(GetBattlerMon(battler), MON_DATA_HP, &zero);
     gBattleStruct->givenExpMons[GetBattlerTrainer(battler) & BIT_FLANK] |= 1u << gBattlerPartyIndexes[battler];

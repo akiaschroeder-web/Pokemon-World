@@ -360,6 +360,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PW_TEAM_SKULL] = { _("TEAM SKULL"), 15 },
     [TRAINER_CLASS_PW_ROCKET_CIPHER] = { _("CIPHER GRUNT"), 20 },   // Pokémon World: the Shadow story's Rocket Cipher (12 letters at most)
     [TRAINER_CLASS_PW_CIPHER_RND] = { _("CIPHER R&D"), 20 },
+    [TRAINER_CLASS_PW_WANDERER] = { _("WANDERER"), 40 },   // Pokémon World: Miror B.
     [TRAINER_CLASS_PW_CIPHER_ADMIN] = { _("CIPHER ADMIN"), 40 },
     [TRAINER_CLASS_BUG_CATCHER] = { _("BUG CATCHER"), 4 },
     [TRAINER_CLASS_PKMN_RANGER] = { _("{PKMN} RANGER"), 12 },

@@ -137,6 +137,10 @@ void PurifyShadowMon(struct Pokemon *mon);
 
 // Snagging (the Snag Arm): the opponents' Shadow Pokémon in a trainer battle can be caught with Poké Balls
 u32 GetSnagTargetBattler(void);   // an opponent out that's a Shadow Pokémon, or MAX_BATTLERS_COUNT
+u32 GetNextSnagTarget(u32 battler);   // the one after it (with two out, the player picks)
+void SetSnagTarget(u32 thrower, u32 battler);
+void ClearTrainerMonMarks(struct BoxPokemon *mon);   // ("never Terastallizes / Dynamaxes")
+void ClearTrainerMonMarksInSave(void);
 bool32 CanSnagInBattle(void);     // a trainer battle, the player has the Snag Arm, and there's one to snag
 
 // Reverse Mode (XD): only the player's Shadow Pokémon. After it uses a move it may go into Reverse Mode

@@ -916,6 +916,7 @@ void PW_MarshadowIds(struct ScriptContext *ctx)
 // ---------------------------------------------------------------- battle music
 // The stories' trainers -> their recorded themes (tools/pokemon_world/streamed_music.py). Called from GetBattleBGM.
 static const struct { u16 trainerId; u16 song; } sStoryTrainerMusic[] = {
+    {TRAINER_PW_MIROR_B, MUS_STREAM_XD_VS_MIROR_B},   // src/pw_miror_b.c
     {TRAINER_PW_PALDEA_NEMONA_1A, MUS_STREAM_PALDEA_VS_NEMONA},
     {TRAINER_PW_PALDEA_NEMONA_1B, MUS_STREAM_PALDEA_VS_NEMONA},
     {TRAINER_PW_PALDEA_NEMONA_1C, MUS_STREAM_PALDEA_VS_NEMONA},

@@ -8,6 +8,7 @@ AUTO_GEN_TARGETS += src/data/trainers_unova.h
 AUTO_GEN_TARGETS += src/data/trainers_unova2.h
 AUTO_GEN_TARGETS += src/data/trainers_story.h
 AUTO_GEN_TARGETS += src/data/trainers_frontier.h
+AUTO_GEN_TARGETS += src/data/trainers_miror_b.h
 AUTO_GEN_TARGETS += src/data/trainers_swsh.h
 AUTO_GEN_TARGETS += src/data/battle_partners.h
 AUTO_GEN_TARGETS += test/battle/trainer_control.h

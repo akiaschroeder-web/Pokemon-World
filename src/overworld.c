@@ -2245,6 +2245,7 @@ void CB2_ContinueSavedGame(void)
     gTotalCameraPixelOffsetY = 0;
     Web3D_ResetCamera();
 #endif
+    ClearTrainerMonMarksInSave();   // Pokémon World (src/shadow_pokemon.c)
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)

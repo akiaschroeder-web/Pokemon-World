@@ -7,6 +7,7 @@
 #include "gym_leader_rematch.h"
 #include "match_call.h"
 #include "pokenav.h"
+#include "pw_miror_b.h"
 #include "strings.h"
 #include "constants/region_map_sections.h"
 #include "constants/trainers.h"
@@ -562,6 +563,19 @@ static const struct MatchCallStructTrainer sWallaceMatchCallHeader =
     }
 };
 
+// Pokémon World: Miror B.; what he says is src/pw_miror_b.c's
+static const struct MatchCallStructNPC sMirorBMatchCallHeader =
+{
+    .type = MC_TYPE_NPC,
+    .mapSec = MAPSEC_NONE,
+    .flag = FLAG_PW_MIROR_B_NUMBER,
+    .desc = COMPOUND_STRING("WANDERER"),
+    .name = COMPOUND_STRING("MIROR B."),
+    .textData = (const match_call_text_data_t[]) {
+        MATCH_CALL_TEXT_END
+    }
+};
+
 static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_MR_STONE]   = {.npc    = &sMrStoneMatchCallHeader},
     [MC_HEADER_PROF_BIRCH] = {.birch  = &sProfBirchMatchCallHeader},
@@ -583,7 +597,8 @@ static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_PHOEBE]     = {.leader = &sPhoebeMatchCallHeader},
     [MC_HEADER_GLACIA]     = {.leader = &sGlaciaMatchCallHeader},
     [MC_HEADER_DRAKE]      = {.leader = &sDrakeMatchCallHeader},
-    [MC_HEADER_WALLACE]    = {.leader = &sWallaceMatchCallHeader}
+    [MC_HEADER_WALLACE]    = {.leader = &sWallaceMatchCallHeader},
+    [MC_HEADER_MIROR_B]    = {.npc    = &sMirorBMatchCallHeader},
 };
 
 static bool32 (*const sMatchCallGetEnabledFuncs[])(match_call_t) = {
@@ -944,6 +959,11 @@ void MatchCall_GetMessage(u32 idx, u8 *dest)
 
     if (idx >= ARRAY_COUNT(sMatchCallHeaders))
         return;
+    if (idx == MC_HEADER_MIROR_B)
+    {
+        PW_MirorBCallText(dest);    // Pokémon World: where he is today (src/pw_miror_b.c)
+        return;
+    }
     matchCall = sMatchCallHeaders[idx];
     i = MatchCallGetFunctionIndex(matchCall);
     sMatchCall_GetMessageFunctions[i](matchCall, dest);

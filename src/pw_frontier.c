@@ -39,6 +39,7 @@
 #include "pokemon_storage_system.h"
 #include "pokemon_world.h"
 #include "pw_extra_save.h"
+#include "pw_miror_b.h"
 #include "pw_frontier.h"
 #include "pw_story.h"
 #include "random.h"
@@ -380,6 +381,12 @@ static const u8 *RepairEarlyStart(void)
 }
 
 // TryRunOnFrameMapScript: a scene waiting for the player on this map
+// the whole Shadow story, its epilogue too (for Miror B.: src/pw_miror_b.c)
+bool32 PW_FrontierStoryOver(void)
+{
+    return FINISHED && IsDone(PWFR_CH_TOP);
+}
+
 const u8 *PW_FrontierFrameScript(void)
 {
     u32 i;

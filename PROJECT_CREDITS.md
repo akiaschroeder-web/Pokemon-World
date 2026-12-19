@@ -94,7 +94,7 @@ credit. Loop points found by matching the track against itself (`AUDIO_LOOPS` in
 arrangement (Nintendo / Bandai Namco). Loop points are the ones stored in each .bcstm file.
 
 ### The Paldea story's and the side stories' music
-`platform/web/music/paldea_*`, `hisui_*`, `xd_vs_shadow_lugia`, `kalos_vs_mewtwo`: recorded music from Pokémon Scarlet &
+`platform/web/music/paldea_*`, `hisui_*`, `xd_vs_shadow_lugia`, `xd_vs_miror_b`, `kalos_vs_mewtwo`: recorded music from Pokémon Scarlet &
 Violet (and The Hidden Treasure of Area Zero), Pokémon Legends: Arceus, Pokémon X & Y (music by Game Freak) and
 Pokémon XD: Gale of Darkness (music by Genius Sonority / Game Freak), from the owner's own rips. Loop points are the
 ones stored in each .bcstm file.
@@ -221,6 +221,7 @@ projects above and the people they credit. Update both together.
 - The battle pictures of Palmer, Argenta, Thorton, Dahlia, Darach and Lady Caitlin (`graphics/trainers/front_pics/sinnoh/`): their Pokémon Platinum sprites (Game Freak / Nintendo) at their own size, by the same tool; Darach and Caitlin share one picture there and are separate here.
 - Palmer's, Argenta's, Thorton's, Dahlia's, Darach's and Lady Caitlin's walking sprites (`graphics/object_events/pics/people/sinnoh/`): Gen 3 style sheets given by the owner (artists not marked), at their own size, by `tools/pokemon_world/sinnoh_brain_sprites.py`.
 - The challenges of Sinnoh's Battle Frontier: the Trainers, their Pokémon and the rules are Pokémon Platinum's (Game Freak / Nintendo; `src/data/pt_frontier.h`, by `platinum_frontier_trainers.py`), as are the Battle Arcade's panels and the Battle Hall's board (`graphics/pw_snf/`, by `platinum_frontier_boards.py`) and the battle pictures of nine kinds of Trainers Gen 3 doesn't have (`graphics/trainers/front_pics/platinum/`). The people's words are Pokémon World's own.
+- Miror B. (a Pokémon Colosseum / XD character, Genius Sonority / Nintendo): his walking sprite (`graphics/object_events/pics/people/miror_b.png`) and battle picture (`graphics/trainers/front_pics/pw_miror_b.png`) are from pictures given by the owner (artists not marked), at their own size, by `tools/pokemon_world/miror_b_sprites.py`.
 - Hugh's Gen 3 style overworld (`graphics/object_events/pics/people/pw_fr_hugh.png`): from a sheet given by the owner (artist not marked).
 - Elesa's Black 2 overworld in the Battle Frontier (`graphics/object_events/pics/people/pw_fr_elesa.png`): by Mid117 ("Give credit if used"), brought to Gen 3 size. The same sheet's battle backs are kept for later in `graphics/side_story_wip/source/elesa_b2_mid117.png`.
 - Zinzolin's and the Shadow Triad's Gen 3 style overworlds (`pw_fr_zinzolin.png`, `pw_fr_triad.png` in the same folder): from sheets given by the owner (artists not marked).

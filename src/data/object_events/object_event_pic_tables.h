@@ -2561,6 +2561,10 @@ static const struct SpriteFrameImage sPicTable_PwFrZinzolin[] = {
     overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 11),
 };
 
+static const struct SpriteFrameImage sPicTable_PwMirorB[] = {
+    overworld_ascending_frames(gObjectEventPic_PwMirorB, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_PwFrTriad[] = {
     overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 0),
     overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 1),

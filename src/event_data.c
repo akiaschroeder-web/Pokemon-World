@@ -4,6 +4,7 @@
 #include "unova2_save.h"
 #include "bw_script.h"
 #include "event_data.h"
+#include "pw_miror_b.h"
 #include "pokemon_world.h"
 #include "pw_story.h"
 #include "pokedex.h"
@@ -312,6 +313,8 @@ bool8 FlagGet(u16 id)
         return PW_ShadowVisFlag(id);  // Pokémon World: computed (the Shadow Pokémon story's people and triggers)
     if (id >= FLAG_SHADOW_GEN_VIS_START && id < FLAG_SHADOW_GEN_VIS_START + FLAG_SHADOW_GEN_VIS_COUNT)
         return PW_ShadowGenVisFlag(id);  // (and its generated missions')
+    if (id == FLAG_PW_MIROR_B_HIDDEN)
+        return PW_MirorBHidden();    // Pokémon World: computed (src/pw_miror_b.c)
     if (id >= FLAG_STORY_VIS_START && id < FLAG_STORY_VIS_START + FLAG_STORY_VIS_COUNT)
         return PW_StoryVisFlag(id);   // Pokémon World: computed (the Paldea and side stories' people and triggers)
     if (id >= FLAG_PWFR_VIS_START && id < FLAG_PWFR_VIS_START + FLAG_PWFR_VIS_COUNT)

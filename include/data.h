@@ -143,7 +143,7 @@ struct Trainer
     const struct TrainerMon *party;
     enum Item items[MAX_TRAINER_ITEMS];
     struct StartingStatuses startingStatus; // this trainer starts a battle with a given status. see include/constants/battle.h for values
-    u8 trainerClass;
+    u16 trainerClass;   // Pokémon World: (was a u8: there are more than 256)
     u16 encounterMusic:5;
     u16 multiTeamSize:1;
     u16 gender:1;

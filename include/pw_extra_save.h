@@ -36,6 +36,17 @@ struct PwSnfSave
     u8 room[32];
 };
 
+// Miror B. (src/pw_miror_b.c)
+#define MIROR_SHADOWS 4
+struct PwMirorSave
+{
+    u8 called;                      // his one call came
+    u8 met;                         // talked to once
+    u8 place;                       // today's place (+ 1)
+    u8 unused;
+    u16 species[MIROR_SHADOWS];     // today's Shadow Pokémon (0: snagged)
+};
+
 struct PwExtraSave
 {
     u32 magic;
@@ -68,6 +79,7 @@ struct PwExtraSave
                 - 1 - FLAG_PWFR_COUNT / 8 - 64 - 511];   // room for more (each region's met flags, ...)
     // (the sector has room past this: what's added here is zero in older saves)
     struct PwSnfSave snf;
+    struct PwMirorSave miror;
 };
 
 extern struct PwExtraSave gPwExtraSave;

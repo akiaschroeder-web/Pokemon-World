@@ -137,6 +137,7 @@
 #define FLAG_STORY_VIS_MARSHADOW        (FLAG_STORY_VIS_START + 0x50)  // Marshadow, until it joins
 #define FLAG_STORY_VIS_MANAPHY_EGG      (FLAG_STORY_VIS_START + 0x51)  // the Abyssal Ruins' Manaphy Egg, until it's taken
 #define FLAG_STORY_VIS_MAGEARNA         (FLAG_STORY_VIS_START + 0x52)  // Original Color Magearna, until it's caught
+#define FLAG_PW_MIROR_B_HIDDEN          (FLAG_STORY_VIS_START + 0xFE)  // Miror B., where he isn't today (src/pw_miror_b.c)
 #define FLAG_STORY_VIS_SCENE            (FLAG_STORY_VIS_START + 0xFF)  // always hidden: added by a scene
 
 // the side statics (src/pw_story.c, sSideStatics): the Loyal Three in Johto after Ogerpon joins (holding its masks),

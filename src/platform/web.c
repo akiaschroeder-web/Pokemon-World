@@ -16,6 +16,8 @@
 #include <emscripten.h>
 #include <string.h>
 #include "global.h"
+#include "pokemon_storage_system.h"
+#include "shadow_pokemon.h"
 #include "coins.h"
 #include "money.h"
 #include "main.h"
@@ -211,6 +213,40 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugFrontier(int chapter, int step)
     if (step >= 0)
         gPwExtraSave.frontierSteps[chapter] = step;
     printf("[frontier] %d: %d\n", chapter, gPwExtraSave.frontierSteps[chapter]);
+}
+
+// The harness: Miror B.: 0: print; 1: a new day's place and team; 2: today's place; 3: called; 4: who he can have
+#include "pw_miror_b.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugMirorB(int what, int value)
+{
+    struct PwMirorSave *save = &gPwExtraSave.miror;
+    u32 i;
+
+    if (what == 1)
+        FlagClear(FLAG_DAILY_PW_MIROR_B_HERE), FlagClear(FLAG_DAILY_PW_MIROR_B_DONE), FlagGet(FLAG_PW_MIROR_B_HIDDEN);
+    if (what == 2)
+        save->place = value;
+    if (what == 3)
+        save->called = value;
+    if (what == 5)   // the first Pokémon in the PC's first box (value: marked as a trainer's, then as on loading)
+    {
+        struct BoxPokemon *mon = &gPokemonStoragePtr->boxes[0][0];
+        u32 tera = TYPE_MYSTERY, dmax = BLOCK_AI_DYNAMAX;
+        if (value)
+        {
+            SetBoxMonData(mon, MON_DATA_TERA_TYPE, &tera);
+            SetBoxMonData(mon, MON_DATA_DYNAMAX_LEVEL, &dmax);
+            printf("[miror box] marked: tera %d dmax %d\n", GetBoxMonData(mon, MON_DATA_TERA_TYPE), GetBoxMonData(mon, MON_DATA_DYNAMAX_LEVEL));
+            ClearTrainerMonMarksInSave();
+        }
+        printf("[miror box] species %d tera %d dmax %d\n", GetBoxMonData(mon, MON_DATA_SPECIES), GetBoxMonData(mon, MON_DATA_TERA_TYPE), GetBoxMonData(mon, MON_DATA_DYNAMAX_LEVEL));
+    }
+    if (what == 4)
+        for (i = 1; i < NUM_SPECIES; i++)
+            if (PW_MirorBCanHave(i))
+                printf("[miror can] %d\n", i);
+    printf("[miror] called %d met %d place %d species %d %d %d %d done %d\n", save->called, save->met, save->place,
+        save->species[0], save->species[1], save->species[2], save->species[3], FlagGet(FLAG_DAILY_PW_MIROR_B_DONE));
 }
 
 // The harness: a Sinnoh Frontier facility's streak (SNF_*); 9: whether Unova's Caitlin has been battled; 10: the Hall's Pokémon

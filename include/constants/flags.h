@@ -1613,8 +1613,8 @@
 #define FLAG_DAILY_KALOS_KORRINA                   (DAILY_FLAGS_START + 0x23) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
 #define FLAG_DAILY_KALOS_HERO                      (DAILY_FLAGS_START + 0x24) // Pokémon World: Team MZ's rematch today (src/pw_kalos.c)
 #define FLAG_DAILY_PW_KURT                          (DAILY_FLAGS_START + 0x25) // Pokémon World: Kurt is making Balls from Apricorns (pw_balls.c)
-#define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
-#define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
+#define FLAG_DAILY_PW_MIROR_B_HERE                  (DAILY_FLAGS_START + 0x26) // Pokémon World: today's place is picked (src/pw_miror_b.c)
+#define FLAG_DAILY_PW_MIROR_B_DONE                  (DAILY_FLAGS_START + 0x27) // Pokémon World: Miror B. was beaten today
 #define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Unused Flag
 #define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Unused Flag
 #define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Unused Flag
@@ -1909,6 +1909,7 @@
 #define FLAG_PWFR_COUNT                         0x80
 #define FLAG_PWFR_STARTED                       (FLAG_PWFR_START + 0x00)   // Emma's call came
 #define FLAG_PWFR_FINISHED                      (FLAG_PWFR_START + 0x01)   // Giovanni beaten: the island is itself again
+#define FLAG_PW_MIROR_B_NUMBER                  (FLAG_PWFR_START + 0x7F)   // Miror B.'s number is in the PokéNav (src/pw_miror_b.c)
 #define FLAG_PWFR_KEY_START                     (FLAG_PWFR_START + 0x02)   // + 0-5: the Tower door's keys
 #define FLAG_PWFR_VIS_START                     0x4200
 #define FLAG_PWFR_VIS_COUNT                     0x400

@@ -213,6 +213,7 @@ enum
     MC_HEADER_GLACIA,
     MC_HEADER_DRAKE,
     MC_HEADER_WALLACE,
+    MC_HEADER_MIROR_B,   // Pokémon World: src/pw_miror_b.c
     MC_HEADER_COUNT
 };
 
