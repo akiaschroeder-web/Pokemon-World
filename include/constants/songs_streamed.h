@@ -100,8 +100,9 @@
 #define MUS_STREAM_HISUI_VS_WIELDER               (STREAMED_SONGS_START + 90) // Legends: Arceus' Pokémon Wielder battle
 #define MUS_STREAM_HISUI_VS_VOLO                  (STREAMED_SONGS_START + 91) // Volo (Legends: Arceus)
 #define MUS_STREAM_XD_VS_SHADOW_LUGIA             (STREAMED_SONGS_START + 92) // Shadow Lugia (XD: Gale of Darkness)
-#define MUS_STREAM_KALOS_VS_MEWTWO                (STREAMED_SONGS_START + 93) // Mewtwo (X/Y's Battle! Mewtwo)
-#define STREAMED_SONGS_COUNT 94
+#define MUS_STREAM_XD_VS_MIROR_B                  (STREAMED_SONGS_START + 93) // Miror B. (XD: Gale of Darkness)
+#define MUS_STREAM_KALOS_VS_MEWTWO                (STREAMED_SONGS_START + 94) // Mewtwo (X/Y's Battle! Mewtwo)
+#define STREAMED_SONGS_COUNT 95
 #define STREAMED_SONGS_END (STREAMED_SONGS_START + STREAMED_SONGS_COUNT - 1)
 
 #endif

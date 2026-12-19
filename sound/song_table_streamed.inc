@@ -94,6 +94,7 @@
 	song mus_stream_hisui_vs_wielder, MUSIC_PLAYER_BGM, 0
 	song mus_stream_hisui_vs_volo, MUSIC_PLAYER_BGM, 0
 	song mus_stream_xd_vs_shadow_lugia, MUSIC_PLAYER_BGM, 0
+	song mus_stream_xd_vs_miror_b, MUSIC_PLAYER_BGM, 0
 	song mus_stream_kalos_vs_mewtwo, MUSIC_PLAYER_BGM, 0
 .else
 	song mus_swsh_vs_wild, MUSIC_PLAYER_BGM, 0  @ SWSH_VS_WILD
@@ -189,5 +190,6 @@
 	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0  @ HISUI_VS_WIELDER
 	song mus_vs_champion, MUSIC_PLAYER_BGM, 0  @ HISUI_VS_VOLO
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ XD_VS_SHADOW_LUGIA
+	song mus_vs_aqua_magma_leader, MUSIC_PLAYER_BGM, 0  @ XD_VS_MIROR_B
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0  @ KALOS_VS_MEWTWO
 .endif

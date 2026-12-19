@@ -930,6 +930,16 @@
   "chunks": 9
  },
  {
+  "name": "XD_VS_MIROR_B",
+  "dir": "xd_vs_miror_b",
+  "rate": 31857,
+  "samples": 1841797,
+  "loopStart": 286720,
+  "chunk": 254856,
+  "overlap": 1592,
+  "chunks": 8
+ },
+ {
   "name": "KALOS_VS_MEWTWO",
   "dir": "kalos_vs_mewtwo",
   "rate": 44100,

@@ -663,6 +663,13 @@ mus_stream_xd_vs_shadow_lugia:
 	.4byte	voicegroup_dummy
 	.4byte	mus_stream_data
 
+	.global	mus_stream_xd_vs_miror_b
+	.align	2
+mus_stream_xd_vs_miror_b:
+	.byte	1, 0, 0, 0x00
+	.4byte	voicegroup_dummy
+	.4byte	mus_stream_data
+
 	.global	mus_stream_kalos_vs_mewtwo
 	.align	2
 mus_stream_kalos_vs_mewtwo:

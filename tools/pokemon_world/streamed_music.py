@@ -150,6 +150,7 @@ TRACKS = [
     ("HISUI_VS_WIELDER", "legendsarceusbattlepokemonwielder", "MUS_VS_ELITE_FOUR", "Legends: Arceus' Pokémon Wielder battle"),
     ("HISUI_VS_VOLO", "legendsarceusbattlepokemonwieldervolo", "MUS_VS_CHAMPION", "Volo (Legends: Arceus)"),
     ("XD_VS_SHADOW_LUGIA", "galeofdarknessshadowlugiabattle", "MUS_VS_REGI", "Shadow Lugia (XD: Gale of Darkness)"),
+    ("XD_VS_MIROR_B", "galeofdarknessmirorbbattle", "MUS_VS_AQUA_MAGMA_LEADER", "Miror B. (XD: Gale of Darkness)"),
     ("KALOS_VS_MEWTWO", "xybattlemewtwo", "MUS_VS_REGI", "Mewtwo (X/Y's Battle! Mewtwo)"),
 ]
 
