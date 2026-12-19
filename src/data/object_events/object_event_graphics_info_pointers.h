@@ -420,6 +420,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCynth
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCyrus;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLady;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDarach;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCaitlin;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDahlia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohThorton;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDawn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDragonTamer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohGentleman;
@@ -1053,6 +1056,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_CYRUS] = &gObjectEventGraphicsInfo_SinnohCyrus,
     [OBJ_EVENT_GFX_SINNOH_LADY] = &gObjectEventGraphicsInfo_SinnohLady,
     [OBJ_EVENT_GFX_SINNOH_DARACH] = &gObjectEventGraphicsInfo_SinnohDarach,
+    [OBJ_EVENT_GFX_SINNOH_CAITLIN] = &gObjectEventGraphicsInfo_SinnohCaitlin,
+    [OBJ_EVENT_GFX_SINNOH_DAHLIA] = &gObjectEventGraphicsInfo_SinnohDahlia,
+    [OBJ_EVENT_GFX_SINNOH_THORTON] = &gObjectEventGraphicsInfo_SinnohThorton,
     [OBJ_EVENT_GFX_SINNOH_DAWN] = &gObjectEventGraphicsInfo_SinnohDawn,
     [OBJ_EVENT_GFX_SINNOH_DRAGON_TAMER] = &gObjectEventGraphicsInfo_SinnohDragonTamer,
     [OBJ_EVENT_GFX_SINNOH_GENTLEMAN] = &gObjectEventGraphicsInfo_SinnohGentleman,

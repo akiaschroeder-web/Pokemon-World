@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_sinnoh_frontier.h"
 #include "shadow_pokemon.h"
 #include "main.h"
 #include "battle.h"
@@ -4757,6 +4758,7 @@ static inline bool32 ShouldShowRename(void)
          && !sMonSummaryScreen->summary.isEgg
          && sMonSummaryScreen->mode != SUMMARY_MODE_BOX_CURSOR
          && !InBattleFactory()
+         && !PW_SnfActive()   // (Sinnoh's Battle Factory: rentals)
          && !InSlateportBattleTent()
          && GetPlayerIDAsU32() == sMonSummaryScreen->summary.OTID);
 }

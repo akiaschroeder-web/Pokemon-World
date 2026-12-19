@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_sinnoh_frontier.h"
 #include "pw_frontier.h"
 #include "constants/pw_frontier.h"
 #include "pokemon_world.h"
@@ -1786,6 +1787,11 @@ u8 GetFrontierBrainStatus(void)
 
 void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
 {
+    if (PW_SnfActive())   // Pokémon World: Sinnoh's (src/pw_sinnoh_frontier.c)
+    {
+        PW_SnfSpeech(whichText == FRONTIER_PLAYER_WON_TEXT);
+        return;
+    }
     if (PW_FrontierRule(PWFR_RULE_ARENA | PWFR_RULE_PALACE))   // Pokémon World: the Frontier story's own Trainers (src/pw_frontier.c)
     {
         if (whichText == FRONTIER_PLAYER_WON_TEXT)
@@ -2561,6 +2567,9 @@ enum TrainerPicID GetFrontierBrainTrainerPicIndex(void)
 {
     s32 facility;
 
+    if (PW_SnfActive())   // Pokémon World: Sinnoh's (src/pw_sinnoh_frontier.c)
+        return PW_SnfPic();
+
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         facility = GetRecordedBattleFrontierFacility();
     else
@@ -2572,6 +2581,9 @@ enum TrainerPicID GetFrontierBrainTrainerPicIndex(void)
 enum TrainerClassID GetFrontierBrainTrainerClass(void)
 {
     s32 facility;
+
+    if (PW_SnfActive())
+        return PW_SnfClass();
 
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         facility = GetRecordedBattleFrontierFacility();
@@ -2587,6 +2599,11 @@ void CopyFrontierBrainTrainerName(u8 *dst)
     s32 facility;
     const u8 *trainerName;
 
+    if (PW_SnfActive())
+    {
+        StringCopy(dst, PW_SnfName());
+        return;
+    }
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         facility = GetRecordedBattleFrontierFacility();
     else
@@ -2602,6 +2619,8 @@ void CopyFrontierBrainTrainerName(u8 *dst)
 bool8 IsFrontierBrainFemale(void)
 {
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
+    if (PW_SnfActive())
+        return PW_SnfFemale();
     return gFrontierBrainInfo[facility].isFemale;
 }
 
@@ -3039,8 +3058,10 @@ u16 GetBattleFacilityTrainerGfxId(u16 trainerId)
     }
 }
 
-u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
+enum TrainerPicID GetFrontierTrainerFrontSpriteId(u16 trainerId)
 {
+    if (PW_SnfActive())   // Pokémon World: Sinnoh's (src/pw_sinnoh_frontier.c)
+        return PW_SnfPic();
     SetFacilityPtrsGetLevel();
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -3081,6 +3102,8 @@ enum TrainerClassID GetFrontierOpponentClass(u16 trainerId)
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
     if (PW_FrontierRule(PWFR_RULE_ARENA | PWFR_RULE_PALACE))   // Pokémon World: the Frontier story's own Trainers
         return GetTrainerClassFromId(trainerId);
+    if (PW_SnfActive())
+        return PW_SnfClass();
     SetFacilityPtrsGetLevel();
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -3171,6 +3194,11 @@ void GetFrontierTrainerName(u8 *dst, u16 trainerId)
     if (PW_FrontierRule(PWFR_RULE_ARENA | PWFR_RULE_PALACE))   // Pokémon World: the Frontier story's own Trainers
     {
         StringCopy(dst, GetTrainerNameFromId(trainerId));
+        return;
+    }
+    if (PW_SnfActive())
+    {
+        StringCopy(dst, PW_SnfName());
         return;
     }
     SetFacilityPtrsGetLevel();

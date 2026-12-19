@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_sinnoh_frontier.h"
 #include "battle.h"
 #include "battle_factory_screen.h"
 #include "battle_factory.h"
@@ -1718,6 +1719,19 @@ static void CreateFrontierFactorySelectableMons(u8 firstMonId)
     u8 challengeNum = gSaveBlock2Ptr->frontier.factoryWinStreaks[battleMode][lvlMode] / FRONTIER_STAGES_PER_CHALLENGE;
     u8 rentalRank = 0;
 
+    if (PW_SnfActive())   // Pokémon World: Sinnoh's (src/pw_sinnoh_frontier.c)
+    {
+        gFacilityTrainerMons = PW_SnfMons();
+        for (i = 0; i < SELECTABLE_MONS_COUNT; i++)
+        {
+            u16 monId = 0;
+            PW_SnfRental(i, &monId, &level, &ivs);
+            sFactorySelectScreen->mons[i + firstMonId].monId = monId;
+            CreateFacilityMon(&gFacilityTrainerMons[monId], level, ivs, READ_OTID_FROM_SAVE, FLAG_FRONTIER_MON_FACTORY,
+                    &sFactorySelectScreen->mons[i + firstMonId].monData);
+        }
+        return;
+    }
     gFacilityTrainerMons = gBattleFrontierMons;
     if (gSaveBlock2Ptr->frontier.lvlMode != FRONTIER_LVL_50)
         level = FRONTIER_MAX_LEVEL_OPEN;

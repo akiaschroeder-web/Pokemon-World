@@ -5,7 +5,7 @@
 #include "constants/field_weather.h"
 #include "constants/weather.h"
 
-#define TAG_WEATHER_START 0x1200
+#define TAG_WEATHER_START 0x22C0   // (Pokémon World: 0x1200 on are OBJ_EVENT_PAL_TAG_SINNOH_*)
 enum {
     GFXTAG_CLOUD = TAG_WEATHER_START,
     GFXTAG_FOG_H,

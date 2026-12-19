@@ -75,6 +75,14 @@ PW_Frontier_EventScript_Phone::
 	return
 
 @ to where a chapter's step is (VAR_0x8004 = the chapter)
+@ (a game that the story had begun in too early: src/pw_frontier.c, RepairEarlyStart)
+PW_Frontier_EventScript_ToRealIsland::
+	lockall
+	warp MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 19, 67
+	waitstate
+	releaseall
+	end
+
 PW_Frontier_EventScript_GoToStep::
 	lockall
 	special PW_FrontierGoToStep

@@ -354,11 +354,39 @@ static bool32 IsRentalRoom(u32 map)
         || map == MAP_PW_FRONTIER_FACTORY_BACK_ROOM || map == MAP_PW_FRONTIER_FACTORY_MACHINE;
 }
 
+// The story used to begin in every game, and its calls came all at once (the chapters' conditions were left out of
+// FrontierCond). A save that it touched too early: the story hasn't begun; calls that came too early come again.
+static const u8 *RepairEarlyStart(void)
+{
+    u32 i;
+
+    if (FINISHED)
+        return NULL;
+    if (STARTED && !AllRegions())
+    {
+        bool32 there = StoryMap(HereMap()) != NULL;
+
+        PW_FrontierReturnParty();
+        memset(gPwExtraSave.frontierFlags, 0, sizeof(gPwExtraSave.frontierFlags));
+        memset(gPwExtraSave.frontierSteps, 0, sizeof(gPwExtraSave.frontierSteps));
+        gPwExtraSave.frontierWalk = 0;
+        if (there)
+            return PW_Frontier_EventScript_ToRealIsland;
+    }
+    for (i = 0; i < PWFR_CHAPTERS; i++)
+        if ((sChapters[i].steps[0].flags & FR_OUTDOORS) && i != PWFR_CH_CALL && gPwExtraSave.frontierSteps[i] == 2 && !Cond(sChapters[i].open))
+            gPwExtraSave.frontierSteps[i] = 0;
+    return NULL;
+}
+
 // TryRunOnFrameMapScript: a scene waiting for the player on this map
 const u8 *PW_FrontierFrameScript(void)
 {
     u32 i;
+    const u8 *repair = RepairEarlyStart();
 
+    if (repair != NULL)
+        return repair;
     if (gPwExtraSave.frontierParty.count != 0 && !IsRentalRoom(HereMap()))
         PW_FrontierReturnParty();       // out of the Factory (a lost battle): their own team back
     for (i = 0; i < PWFR_CHAPTERS; i++)

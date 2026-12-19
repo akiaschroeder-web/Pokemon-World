@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_sinnoh_frontier.h"
 #include "pw_frontier.h"
 #include "psycho_armor.h"
 #include "unova_time_skip.h"
@@ -7860,7 +7861,7 @@ static u8 CheckBattleEntriesAndGetMessage(void)
         {
             if (species == GetMonData(&party[order[j] - 1], MON_DATA_SPECIES))
                 return PARTY_MSG_MONS_CANT_BE_SAME;
-            if (item != ITEM_NONE && item == GetMonData(&party[order[j] - 1], MON_DATA_HELD_ITEM))
+            if (item != ITEM_NONE && !PW_SnfNoItems() && item == GetMonData(&party[order[j] - 1], MON_DATA_HELD_ITEM))
                 return PARTY_MSG_NO_SAME_HOLD_ITEMS;
         }
     }

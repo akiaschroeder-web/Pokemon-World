@@ -360,8 +360,51 @@ static bool32 FrontierCond(u32 id)
     case 39: return B2FIRST;
     case 40: return IS_RED;
     case 41: return PARTY_N < 2;
+    case 42: return CountKeys() >= 2;
+    case 43: return CountKeys() >= 4;
+    case 44: return KALOS;
+    case 45: return (gPwExtraSave.frontierWalk >= 100 && AllRegions() && !FINISHED);
+    case 46: return STARTED;
+    case 47: return IsDone(PWFR_CH_OPENING);
+    case 48: return (CountKeys() >= 1 && IsDone(PWFR_CH_OPENING));
+    case 49: return (CountKeys() >= 1 && ALOLA);
+    case 50: return (CountKeys() >= 1 && ALOLA && KALOS && IsDone(PWFR_CH_OPENING));
+    case 51: return (CountKeys() >= 2 && IsDone(PWFR_CH_TRACE));
+    case 52: return (CountKeys() >= 2 && KALOS && IsDone(PWFR_CH_TRACE));
+    case 53: return (CountKeys() >= 3 && IsDone(PWFR_CH_NOON));
+    case 54: return (CountKeys() >= 4 && IsDone(PWFR_CH_RAID));
+    case 55: return (CountKeys() >= 4 && IsDone(PWFR_CH_COUNTER));
+    case 56: return (CountKeys() >= 5 && IsDone(PWFR_CH_COUNTER));
+    case 57: return IsDone(PWFR_CH_NOON);
+    case 58: return IsDone(PWFR_CH_COUNTER);
+    case 59: return (IsDone(PWFR_CH_FACTORY) && (CountKeys() < 6 || FINISHED));
+    case 60: return (IsDone(PWFR_CH_FACTORY) && (CountKeys() < 6 || FINISHED) && KITAKAMI);
+    case 61: return (IsDone(PWFR_CH_ARENA) && (CountKeys() < 6 || FINISHED));
+    case 62: return (IsDone(PWFR_CH_ARENA) && (CountKeys() < 6 || FINISHED) && ALOLA);
+    case 63: return (IsDone(PWFR_CH_DOME) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_HUGH)));
+    case 64: return (IsDone(PWFR_CH_DOME) && (CountKeys() < 6 || FINISHED) && KITAKAMI && (IsDone(PWFR_CH_L_LARRY)));
+    case 65: return (IsDone(PWFR_CH_DOME) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_BEDE)));
+    case 66: return (IsDone(PWFR_CH_DOME) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_STEVEN)));
+    case 67: return (IsDone(PWFR_CH_DOME) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_LANCE) || !ALOLA));
+    case 68: return (IsDone(PWFR_CH_DOME) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_WALLY) || !KITAKAMI));
+    case 69: return (IsDone(PWFR_CH_PALACE) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_RIKA)));
+    case 70: return (IsDone(PWFR_CH_PALACE) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_GEETA)));
+    case 71: return (IsDone(PWFR_CH_PALACE) && (CountKeys() < 6 || FINISHED) && KALOS && (IsDone(PWFR_CH_L_AVERY)));
+    case 72: return (IsDone(PWFR_CH_PIKE) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_HUGH)) && (IsDone(PWFR_CH_L_HOP)));
+    case 73: return (IsDone(PWFR_CH_PIKE) && (CountKeys() < 6 || FINISHED) && HISUI && (IsDone(PWFR_CH_L_LARRY)) && (IsDone(PWFR_CH_L_MARNIE) || !KITAKAMI));
+    case 74: return (IsDone(PWFR_CH_PIKE) && (CountKeys() < 6 || FINISHED) && ALOLA && (IsDone(PWFR_CH_L_AVERY)) && (IsDone(PWFR_CH_L_KORRINA) || !KALOS));
+    case 75: return (IsDone(PWFR_CH_PIKE) && (CountKeys() < 6 || FINISHED) && HISUI && (IsDone(PWFR_CH_L_STEVEN)) && (IsDone(PWFR_CH_L_WALLACE)));
+    case 76: return (IsDone(PWFR_CH_PYRAMID) && (CountKeys() < 6 || FINISHED) && (IsDone(PWFR_CH_L_RIKA)) && (IsDone(PWFR_CH_L_SILVER)));
+    case 77: return (IsDone(PWFR_CH_PYRAMID) && (CountKeys() < 6 || FINISHED) && ALOLA && (IsDone(PWFR_CH_L_LANCE) || !ALOLA) && (IsDone(PWFR_CH_L_RAIHAN)));
+    case 78: return (IsDone(PWFR_CH_PYRAMID) && (CountKeys() < 6 || FINISHED) && KALOS && (IsDone(PWFR_CH_L_WALLY) || !KITAKAMI) && (IsDone(PWFR_CH_L_KLARA)));
+    case 79: return (IsDone(PWFR_CH_PYRAMID) && (CountKeys() < 6 || FINISHED) && ALOLA && (IsDone(PWFR_CH_L_BEDE)) && (IsDone(PWFR_CH_L_RED)));
+    case 80: return IsDone(PWFR_CH_GATEWAY);
+    case 81: return IsDone(PWFR_CH_TOWER);
+    case 82: return FINISHED;
+    case 83: return IsDone(PWFR_CH_NOTOUR);
+    case 84: return IsDone(PWFR_CH_FERRY);
     }
-    return TRUE;
+    return FALSE;
 }
 
 static const struct FrStep sSteps_CALL[] =

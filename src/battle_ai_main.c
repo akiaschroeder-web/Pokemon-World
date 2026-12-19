@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_sinnoh_frontier.h"
 #include "main.h"
 #include "malloc.h"
 #include "battle.h"
@@ -278,6 +279,8 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
             flags = AI_FLAG_ROAMING;
         else if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
             flags = AI_FLAG_FIRST_BATTLE;
+        else if (PW_SnfActive())   // Pokémon World: Sinnoh's (src/pw_sinnoh_frontier.c)
+            flags = PW_SnfAiFlags();
         else if (gBattleTypeFlags & BATTLE_TYPE_FACTORY)
             flags = GetAiScriptsInBattleFactory();
         else if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))

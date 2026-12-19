@@ -225,12 +225,23 @@ fs.mkdirSync(out, { recursive: true });
             if (idle >= 6) { console.log(`play ${a}: done after ${s.frame - s0.frame} frames, ${wins} battles won`); break; }
           }
           last = s.frame;
-          await page.locator('#screen-stack').screenshot({ path: path.join(out, `${a}${String(i++).padStart(3, '0')}.png`), timeout: 5000 });
+          if (i++ % (+process.env.SHOTEVERY || 1) === 0) await page.locator('#screen-stack').screenshot({ path: path.join(out, `${a}${String(i - 1).padStart(3, '0')}.png`), timeout: 5000 });
           // the party menu before a multi battle: the first three Pokémon, then Confirm (the cursor goes there itself)
           const choosing = s.tasks.some((f) => (table[f] || '').includes('Task_HandleChooseMonInput'));
-          if (!cb.includes('BattleMainCB') && choosing && picked > 0 && picked < 3) { await hold('ArrowDown', 6); await waitFrames(24); }
+          if (!cb.includes('BattleMainCB') && choosing && picked > 0 && picked < (+process.env.PICK || 3)) { await hold('ArrowDown', 6); await waitFrames(24); }
+          // the Battle Factory's screens: the next Poké Ball, the menu's second row (Rent, Swap), Yes
+          const factory = s.tasks.map((f) => table[f] || '').filter((n) => /^(Select|Swap)_Task_/.test(n));
+          if (factory.length) {
+            if (factory.some((n) => n.endsWith('HandleMenu'))) await waitFrames(60);   // the menu slides in
+            const keys = factory.some((n) => n.endsWith('HandleMenu')) ? ['ArrowDown', 'KeyZ']
+              : factory.some((n) => n.endsWith('HandleYesNo')) ? ['KeyZ']
+                : factory.some((n) => n.endsWith('HandleChooseMons')) ? ['ArrowRight', 'KeyZ'] : [];
+            for (const k of keys) { await hold(k, 4); await waitFrames(30); }
+            await waitFrames(20);
+            continue;
+          }
           if (!idle) await hold('KeyZ', choosing ? 6 : 3);
-          if (choosing && !cb.includes('BattleMainCB')) picked = picked >= 3 ? 0 : picked + 1;
+          if (choosing && !cb.includes('BattleMainCB')) picked = picked >= (+process.env.PICK || 3) ? 0 : picked + 1;
           await waitFrames(choosing ? 45 : 30);
         }
       } else if (op === 'until') {

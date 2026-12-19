@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_sinnoh_frontier.h"
 #include "pw_frontier.h"
 #include "pw_story.h"
 #include "shadow_pokemon.h"
@@ -506,6 +507,7 @@ const u8 *const gStatusConditionStringsTable[][2] =
 
 void CB2_InitBattle(void)
 {
+    PW_SnfNoteBattle();   // Pokémon World: Sinnoh's (src/pw_sinnoh_frontier.c)
     if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
         MoveSaveBlocks_ResetHeap();
     AllocateBattleResources();

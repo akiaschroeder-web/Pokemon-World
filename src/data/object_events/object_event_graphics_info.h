@@ -9239,7 +9239,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohArgenta = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_PwPaldeaFacingEast,
     .images = sPicTable_SinnohArgenta,
 };
 
@@ -9563,8 +9563,59 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDarach = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_PwPaldeaFacingEast,
     .images = sPicTable_SinnohDarach,
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCaitlin = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SINNOH_CAITLIN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_PwPaldeaFacingEast,
+    .images = sPicTable_SinnohCaitlin,
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDahlia = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SINNOH_DAHLIA,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_PwPaldeaFacingEast,
+    .images = sPicTable_SinnohDahlia,
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohThorton = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SINNOH_THORTON,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_PwPaldeaFacingEast,
+    .images = sPicTable_SinnohThorton,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDawn = {
@@ -10175,7 +10226,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPalmer = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_PwPaldeaFacingEast,
     .images = sPicTable_SinnohPalmer,
 };
 

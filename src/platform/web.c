@@ -213,6 +213,26 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugFrontier(int chapter, int step)
     printf("[frontier] %d: %d\n", chapter, gPwExtraSave.frontierSteps[chapter]);
 }
 
+// The harness: a Sinnoh Frontier facility's streak (SNF_*); 9: whether Unova's Caitlin has been battled; 10: the Hall's Pokémon
+#include "pw_sinnoh_frontier.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugSnf(int facility, int streak)
+{
+    struct PwSnfSave *save = &gPwExtraSave.snf;
+    u32 i;
+    if (facility < SNF_COUNT)
+        save->streak[facility] = streak;
+    else if (facility == 10)
+        save->hallSpecies = streak;
+    else
+        save->metCaitlin = streak;
+    if (facility == SNF_HALL)
+        for (i = 0; i < ARRAY_COUNT(save->hallRank); i++)
+            save->hallRank[i] = min(10, streak / 18 + (i < streak % 18));
+    for (i = 0; i < SNF_COUNT; i++)
+        emscripten_log(1, "[snf] %d: streak %d, best %d; prints %d/%d, castle points %d, in %d, met %d", i, save->streak[i], save->best[i],
+            save->silver, save->gold, save->castlePoints, save->inChallenge, save->metCaitlin);
+}
+
 // a save, made by the game itself at its next frame on the map (see the frame loop)
 #include "save.h"
 #include "overworld.h"

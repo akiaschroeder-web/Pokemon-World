@@ -24,7 +24,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SinnohFrontier_ArcadeLobby_EventScript_Person1",
+      "script": "PwSnf_EventScript_ArcadeDesk",
       "flag": "0"
     },
     {

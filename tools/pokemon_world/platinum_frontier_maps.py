@@ -20,10 +20,9 @@ G = 'OBJ_EVENT_GFX_SINNOH_'
 FACE = {'n': 'MOVEMENT_TYPE_FACE_UP', 's': 'MOVEMENT_TYPE_FACE_DOWN', 'w': 'MOVEMENT_TYPE_FACE_LEFT',
         'e': 'MOVEMENT_TYPE_FACE_RIGHT', 'l': 'MOVEMENT_TYPE_LOOK_AROUND', 'r': 'MOVEMENT_TYPE_WANDER_AROUND'}
 
-# a facility's lobby: which counter takes you to which room, and where you come back to
-TOUR = '{0} has no challenges to offer yet.|Visitors may look around, though! Shall I show you in?'
 
-# map: (warps [(x, y, map, warp)], people [(gfx, x, y, facing, text or ('tour', text, map, x, y))], signs [(x, y, text)])
+# map: (warps [(x, y, map, warp)], people [(gfx, x, y, facing, text, 'PwSnf_...' a script of
+# data/scripts/pw_sinnoh_frontier.inc, or ('lady', while Caitlin is here, after))], signs [(x, y, text)])
 MAPS = {
     'Outside': {
         'type': 'MAP_TYPE_CITY', 'cycling': True, 'popup': True,
@@ -46,7 +45,7 @@ MAPS = {
             (G + 'POKEFAN_F', 54, 49, 'l', 'Everybody meets at the statues. It’s the one spot nobody can miss.'),
             (G + 'CYCLIST_M', 66, 50, 'r', 'No Pokémon to heal, no challenge to run to. Sometimes a lap of the place is enough.'),
             (G + 'BREEDER_M', 60, 37, 'l', 'My Pokémon are fresh, rested and fed. Now I’m the one who’s nervous.'),
-            (G + 'COLLECTOR', 44, 61, 'l', 'The Castle is run by a valet, Darach. He serves a Lady who watches every battle from the gallery.'),
+            (G + 'COLLECTOR', 44, 61, 'l', ('lady', 'The Castle is run by a valet, Darach. He serves a Lady who watches every battle from the gallery.', 'The Castle is run by a valet, Darach. The Lady he serves went to Unova, and he keeps it ready for her.')),
             (G + 'BATTLE_GIRL', 54, 59, 'n', 'At the Arcade a board decides what happens to you. I trained for months, and then it gave me a burn.'),
         ],
         'signs': [(25, 32, 'Battle Hall|One Pokémon, one type at a time!'), (47, 19, 'Battle Tower|The oldest challenge of all!'),
@@ -57,10 +56,11 @@ MAPS = {
                   (46, 49, 'It’s a statue of a Pokémon reaching up.'), (51, 49, 'It’s a statue of a Pokémon reaching up.')],
     },
     'TowerLobby': {
+        'plays': 'PwSnf_EventScript_BackNorth',
         'warps': [(15, 19, 'Outside', 0), (14, 19, 'Outside', 0), (16, 19, 'Outside', 0), (15, 6, 'Outside', 0), (11, 6, 'Outside', 0)],
         'people': [
-            (G + 'RECEPTIONIST', 15, 5, 's', ('tour', 'the Battle Tower', 'TowerElevator', 3, 4, ('TowerCorridor', 2, 3))),
-            (G + 'RECEPTIONIST', 11, 5, 's', ('tour', 'the Battle Tower’s Multi Battle floor', 'TowerElevator', 3, 4, ('TowerMultiCorridor', 3, 3))),
+            (G + 'RECEPTIONIST', 15, 5, 's', 'PwSnf_EventScript_TowerDesk'),
+            (G + 'RECEPTIONIST', 11, 5, 's', 'PwSnf_EventScript_TowerDoubleDesk'),
             (G + 'RECEPTIONIST', 19, 5, 's', 'This counter is for records. Yours has plenty of room on it.'),
             (G + 'ACE_TRAINER_SNOW_M', 13, 14, 'w', 'Seven battles, then a rest, then seven more. You stop counting after a while.'),
             (G + 'LADY', 6, 10, 'n', 'I’m not waiting for my turn. I’m waiting for my nerves.'),
@@ -71,17 +71,18 @@ MAPS = {
     'TowerElevator': {'warps': [(3, 6, 'DYNAMIC', 0)], 'people': [], 'signs': []},
     'TowerCorridor': {
         'warps': [(2, 2, 'TowerLobby', 3), (6, 2, 'TowerRoom', 0), (10, 2, 'TowerRoom', 0), (14, 2, 'TowerRoom', 0), (18, 2, 'TowerRoom', 0)],
-        'people': [], 'signs': []},
+        'people': [], 'plays': 'PwSnf_EventScript_TowerCorridor', 'signs': []},
     'TowerMultiCorridor': {
         'warps': [(3, 2, 'TowerLobby', 4), (14, 2, 'TowerLobby', 4), (8, 2, 'TowerMultiRoom', 0), (9, 2, 'TowerMultiRoom', 1)],
         'people': [], 'signs': []},
-    'TowerRoom': {'warps': [(7, 10, 'TowerCorridor', 2)], 'people': [], 'signs': []},
+    'TowerRoom': {'warps': [(7, 10, 'TowerCorridor', 2)], 'people': [(G + 'RECEPTIONIST', 4, 8, 'e', None), ('OBJ_EVENT_GFX_VAR_0', 7, 3, 's', None, 'FLAG_TEMP_11')], 'plays': 'PwSnf_EventScript_TowerRoom', 'signs': []},
     'TowerMultiRoom': {'warps': [(7, 9, 'TowerMultiCorridor', 2), (8, 9, 'TowerMultiCorridor', 3)], 'people': [], 'signs': []},
     'FactoryLobby': {
+        'plays': 'PwSnf_EventScript_BackNorth',
         'warps': [(1, 7, 'Outside', 2), (1, 6, 'Outside', 2), (1, 8, 'Outside', 2), (21, 7, 'Outside', 2)],
         'people': [
-            (G + 'RECEPTIONIST', 21, 6, 's', ('tour', 'the Battle Factory', 'FactoryCorridor', 7, 16)),
-            (G + 'RECEPTIONIST', 23, 6, 's', 'Every Pokémon we lend out is raised here, and Thorton knows each one by its numbers.'),
+            (G + 'RECEPTIONIST', 21, 6, 's', 'PwSnf_EventScript_FactoryDesk'),
+            (G + 'RECEPTIONIST', 23, 6, 's', 'PwSnf_EventScript_FactoryOpenDesk'),
             (G + 'SCIENTIST_M', 16, 5, 'e', 'Thorton checks everything with that machine of his. Once he checked my lunch.'),
             (G + 'SCHOOL_KID_F', 15, 12, 'l', 'I like the swapping best. You beat somebody, and then one of theirs comes with you!'),
             (G + 'GENTLEMAN', 25, 9, 'l', 'I’ve raised Pokémon for fifty years. Here, none of that counts. It’s very refreshing.'),
@@ -91,12 +92,13 @@ MAPS = {
     'FactoryCorridor': {
         'flat': True,
         'warps': [(7, 3, 'FactoryRoom', 0), (8, 3, 'FactoryRoom', 1)] + [(x, 16, 'FactoryLobby', 3) for x in (6, 7, 8, 9)],
-        'people': [], 'signs': []},
-    'FactoryRoom': {'flat': True, 'warps': [(7, 11, 'FactoryCorridor', 0), (8, 11, 'FactoryCorridor', 1)], 'people': [], 'signs': []},
+        'people': [], 'plays': 'PwSnf_EventScript_FactoryCorridor', 'signs': []},
+    'FactoryRoom': {'flat': True, 'warps': [(7, 11, 'FactoryCorridor', 0), (8, 11, 'FactoryCorridor', 1)], 'people': [(G + 'RECEPTIONIST', 4, 9, 'e', None), ('OBJ_EVENT_GFX_VAR_0', 7, 3, 's', None, 'FLAG_TEMP_11')], 'plays': 'PwSnf_EventScript_FactoryRoom', 'signs': []},
     'HallLobby': {
+        'plays': 'PwSnf_EventScript_BackWest',
         'warps': [(25, 9, 'Outside', 4), (25, 8, 'Outside', 4), (25, 10, 'Outside', 4), (7, 9, 'Outside', 4)],
         'people': [
-            (G + 'RECEPTIONIST', 6, 9, 'e', ('tour', 'the Battle Hall', 'HallCorridor', 7, 11)),
+            (G + 'RECEPTIONIST', 6, 9, 'e', 'PwSnf_EventScript_HallDesk'),
             (G + 'RECEPTIONIST', 6, 10, 'e', 'In the Hall you choose which type to face next. Beat it, and next time it comes back stronger.'),
             (G + 'SOCIALITE', 15, 5, 's', 'The crowd is half the fun. When they go quiet, you know it’s about to get good.'),
             (G + 'MON_PIKACHU', 15, 6, 'n', 'Pika!'),
@@ -106,27 +108,29 @@ MAPS = {
         ], 'signs': []},
     'HallCorridor': {
         'flat': True, 'warps': [(7, 1, 'HallRoom', 0), (8, 1, 'HallRoom', 0), (7, 11, 'HallLobby', 3), (8, 11, 'HallLobby', 3)],
-        'people': [], 'signs': []},
-    'HallRoom': {'flat': True, 'warps': [(8, 7, 'HallCorridor', 0)], 'people': [], 'signs': []},
+        'people': [], 'plays': 'PwSnf_EventScript_HallCorridor', 'signs': []},
+    'HallRoom': {'flat': True, 'warps': [(8, 7, 'HallCorridor', 0)], 'people': [(G + 'RECEPTIONIST', 8, 21, 'n', None), ('OBJ_EVENT_GFX_VAR_0', 8, 12, 's', None, 'FLAG_TEMP_11')], 'plays': 'PwSnf_EventScript_HallRoom', 'signs': []},
     'CastleLobby': {
+        'plays': 'PwSnf_EventScript_BackWest',
         'warps': [(21, 9, 'Outside', 6), (21, 8, 'Outside', 6), (21, 10, 'Outside', 6), (6, 9, 'Outside', 6)],
         'people': [
-            (G + 'RECEPTIONIST', 5, 9, 'e', ('tour', 'the Battle Castle', 'CastleCorridor', 18, 6)),
+            (G + 'RECEPTIONIST', 5, 9, 'e', 'PwSnf_EventScript_CastleDesk'),
             (G + 'RECEPTIONIST', 5, 10, 'e', 'You earn Castle Points for how well you battle, and spend them to keep going. Nothing here is free.'),
             (G + 'ACE_TRAINER_F', 14, 13, 'e', 'I saved up all my points for the last battle. Then I lost the one before it.'),
             (G + 'RICH_BOY', 2, 14, 'l', 'It’s a bit smaller than my house.'),
-            (G + 'MAID', 8, 12, 'n', 'Lady Caitlin dislikes noise, dust and dull battles. I can only help with the dust.'),
+            (G + 'MAID', 8, 12, 'n', ('lady', 'Lady Caitlin dislikes noise, dust and dull battles. I can only help with the dust.', 'Lady Caitlin has gone to Unova. Darach writes to her about every good battle.')),
             (G + 'DRAGON_TAMER', 12, 4, 's', 'Darach is polite the whole time he’s beating you. That’s the worst part.'),
             (G + 'LASS', 20, 5, 'w', 'I want curtains like those. And the castle.'),
         ], 'signs': []},
     'CastleCorridor': {
-        'flat': True, 'warps': [(18, 5, 'CastleLobby', 3), (18, 6, 'CastleLobby', 3), (14, 3, 'CastleRoom', 0)], 'people': [], 'signs': []},
+        'flat': True, 'warps': [(18, 5, 'CastleLobby', 3), (18, 6, 'CastleLobby', 3), (14, 3, 'CastleRoom', 0)], 'people': [], 'plays': 'PwSnf_EventScript_CastleCorridor', 'signs': []},
     'CastleRoom': {'flat': True, 'warps': [(8, 14, 'CastleCorridor', 2), (7, 14, 'CastleCorridor', 2), (9, 14, 'CastleCorridor', 2)],
-                   'people': [], 'signs': []},
+                   'people': [(G + 'RECEPTIONIST', 5, 11, 'e', None), ('OBJ_EVENT_GFX_VAR_0', 8, 7, 's', None, 'FLAG_TEMP_11'), (G + 'CAITLIN', 8, 7, 's', None, 'FLAG_TEMP_12')], 'plays': 'PwSnf_EventScript_CastleRoom', 'signs': []},
     'ArcadeLobby': {
+        'plays': 'PwSnf_EventScript_BackNorth',
         'warps': [(1, 6, 'Outside', 8), (1, 5, 'Outside', 8), (1, 7, 'Outside', 8), (14, 6, 'Outside', 8)],
         'people': [
-            (G + 'RECEPTIONIST', 14, 5, 's', ('tour', 'the Battle Arcade', 'ArcadeCorridor', 11, 11)),
+            (G + 'RECEPTIONIST', 14, 5, 's', 'PwSnf_EventScript_ArcadeDesk'),
             (G + 'RECEPTIONIST', 15, 5, 's', 'Before each battle you stop the game board. It might help you. It might help the other side!'),
             (G + 'CLOWN', 19, 9, 'e', 'Luck is a skill. I practise being lucky every morning.'),
             (G + 'ARTIST', 2, 12, 's', 'Orange, checks, spotlights... Dahlia chose every colour herself.'),
@@ -134,8 +138,8 @@ MAPS = {
             (G + 'SCHOOL_KID_F', 7, 11, 'l', 'I worked out the odds for every square on the board. Then it landed on the one I forgot.'),
             (G + 'BIRD_KEEPER', 19, 6, 'e', 'Dahlia dances while you battle. It’s hard to look at your own Pokémon.'),
         ], 'signs': []},
-    'ArcadeCorridor': {'flat': True, 'warps': [(4, 4, 'ArcadeRoom', 0), (11, 11, 'ArcadeLobby', 3)], 'people': [], 'signs': []},
-    'ArcadeRoom': {'flat': True, 'warps': [(7, 18, 'ArcadeCorridor', 0), (8, 18, 'ArcadeCorridor', 0)], 'people': [], 'signs': []},
+    'ArcadeCorridor': {'flat': True, 'warps': [(4, 4, 'ArcadeRoom', 0), (11, 11, 'ArcadeLobby', 3)], 'people': [], 'plays': 'PwSnf_EventScript_ArcadeCorridor', 'signs': []},
+    'ArcadeRoom': {'flat': True, 'warps': [(7, 18, 'ArcadeCorridor', 0), (8, 18, 'ArcadeCorridor', 0)], 'people': [(G + 'RECEPTIONIST', 4, 12, 'e', None), ('OBJ_EVENT_GFX_VAR_0', 7, 7, 's', None, 'FLAG_TEMP_11')], 'plays': 'PwSnf_EventScript_ArcadeRoom', 'signs': []},
 }
 # the gate is Fight Area's own map: people and scripts as they were, at Platinum's places
 GATE = 'FightArea_FrontierGate'
@@ -156,11 +160,11 @@ def map_id(name):
     return name if name.startswith('MAP_') else 'MAP_' + const(full(name))
 
 
-def person(gfx, x, y, face, script):
+def person(gfx, x, y, face, script, flag='0'):
     r = 1 if face == 'r' else 0
     return {'graphics_id': gfx, 'x': x, 'y': y, 'elevation': 3, 'movement_type': FACE[face], 'movement_range_x': r,
             'movement_range_y': r, 'trainer_type': 'TRAINER_TYPE_NONE', 'trainer_sight_or_berry_tree_id': '0',
-            'script': script, 'flag': '0'}
+            'script': script, 'flag': flag}
 
 
 def warp(x, y, to, n):
@@ -202,23 +206,22 @@ def write_map(name, m):
 
     def say(label, words):
         text.append('%s:\n%s\n' % (label, string(words)))
-    for i, (gfx, x, y, face, what) in enumerate(m['people'], 1):
+    for i, (gfx, x, y, face, what, *flag) in enumerate(m['people'], 1):
         script, t = '%s_EventScript_Person%d' % (name, i), '%s_Text_Person%d' % (name, i)
-        people.append(person(gfx, x, y, face, script))
+        if what is None or what.__class__ is str and what.startswith('PwSnf_'):
+            script = what or '0'
+        people.append(person(gfx, x, y, face, script, *flag))
+        if script == '0' or script == what:
+            continue
         if isinstance(what, str):
             say(t, what)
             code.append('%s::\n\tmsgbox %s, MSGBOX_NPC\n\tend\n\n' % (script, t))
             continue
-        _, place, to, tx, ty = what[:5]
-        ask = 'Welcome!|' + TOUR.format(place[0].upper() + place[1:])
-        say(t, ask)
-        say(t + 'Go', 'This way, please!')
-        say(t + 'No', 'Do come again!')
-        dyn = '\tsetdynamicwarp %s, %d, %d\n' % (map_id(what[5][0]), what[5][1], what[5][2]) if len(what) > 5 else ''
-        code.append('%s::\n\tlock\n\tfaceplayer\n\tmsgbox %s, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, %s_No\n'
-                    '\tmsgbox %sGo, MSGBOX_DEFAULT\n\tclosemessage\n%s\twarp %s, %d, %d\n\twaitstate\n\trelease\n\tend\n\n'
-                    '%s_No::\n\tmsgbox %sNo, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
-                    % (script, t, script, t, dyn, map_id(to), tx, ty, script, t))
+        # Lady Caitlin leaves for Unova (PW_SnfCaitlin)
+        say(t, what[1])
+        say(t + 'Gone', what[2])
+        code.append('%s::\n\tspecial PW_SnfCaitlin\n\tgoto_if_eq VAR_RESULT, FALSE, %s_Gone\n\tmsgbox %s, MSGBOX_NPC\n\tend\n\n'
+                    '%s_Gone::\n\tmsgbox %sGone, MSGBOX_NPC\n\tend\n\n' % (script, script, t, script, t))
     for i, (x, y, words) in enumerate(m['signs'], 1):
         script, t = '%s_EventScript_Sign%d' % (name, i), '%s_Text_Sign%d' % (name, i)
         say(t, words)
@@ -226,7 +229,14 @@ def write_map(name, m):
         signs.append({'type': 'sign', 'x': x, 'y': y, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY',
                       'script': script})
     with open(d + '/scripts.inc', 'w') as f:
-        f.write('@ Generated by tools/pokemon_world/platinum_frontier_maps.py - do not edit.\n%s_MapScripts::\n\t.byte 0\n\n' % name)
+        f.write('@ Generated by tools/pokemon_world/platinum_frontier_maps.py - do not edit.\n%s_MapScripts::\n' % name)
+        if 'plays' in m:        # a challenge under way (SNF_PHASE_*), by itself
+            phase = 'SNF_PHASE_BACK' if 'Lobby' in name else 'SNF_PHASE_IN'
+            f.write('\tmap_script MAP_SCRIPT_ON_TRANSITION, PwSnf_On%sTransition\n' % ('Room' if 'Room' in name else ''))
+            f.write('\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, %s_OnFrame\n\t.byte 0\n\n%s_OnFrame:\n' % (name, name))
+            f.write('\tmap_script_2 VAR_TEMP_1, %s, %s\n\t.2byte 0\n\n' % (phase, m['plays']))
+        else:
+            f.write('\t.byte 0\n\n')
         f.write(''.join(code) + ''.join(text))
     write_json(name, m, people, [warp(*w) for w in m['warps']], signs)
 

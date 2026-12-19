@@ -59,7 +59,13 @@ SinnohFrontier_Outside_EventScript_Person14::
 	end
 
 SinnohFrontier_Outside_EventScript_Person15::
+	special PW_SnfCaitlin
+	goto_if_eq VAR_RESULT, FALSE, SinnohFrontier_Outside_EventScript_Person15_Gone
 	msgbox SinnohFrontier_Outside_Text_Person15, MSGBOX_NPC
+	end
+
+SinnohFrontier_Outside_EventScript_Person15_Gone::
+	msgbox SinnohFrontier_Outside_Text_Person15Gone, MSGBOX_NPC
 	end
 
 SinnohFrontier_Outside_EventScript_Person16::
@@ -175,6 +181,12 @@ SinnohFrontier_Outside_Text_Person15:
 	.string "Darach.\p"
 	.string "He serves a Lady who watches every\n"
 	.string "battle from the gallery.$"
+
+SinnohFrontier_Outside_Text_Person15Gone:
+	.string "The Castle is run by a valet,\n"
+	.string "Darach.\p"
+	.string "The Lady he serves went to Unova,\n"
+	.string "and he keeps it ready for her.$"
 
 SinnohFrontier_Outside_Text_Person16:
 	.string "At the Arcade a board decides what\n"

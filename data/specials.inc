@@ -769,6 +769,36 @@ gSpecials::
 	def_special PW_FrontierGrey
 	def_special PW_FrontierMonTaken
 	def_special PW_FrontierMonBack
+	def_special PW_SnfCaitlin
+	def_special PW_SnfPhase
+	def_special PW_SnfDesk
+	def_special PW_SnfChoose, waitstate=1
+	def_special PW_SnfOtherMon
+	def_special PW_SnfMark
+	def_special PW_SnfBegin
+	def_special PW_SnfEnd
+	def_special PW_SnfPay
+	def_special PW_SnfNewPrint
+	def_special PW_SnfRoundWon
+	def_special PW_SnfPrepare
+	def_special PW_SnfBattle, waitstate=1
+	def_special PW_SnfAfter
+	def_special PW_SnfWasBrain
+	def_special PW_SnfRent, waitstate=1
+	def_special PW_SnfRented
+	def_special PW_SnfSwap, waitstate=1
+	def_special PW_SnfSwapped
+	def_special PW_SnfReady
+	def_special PW_SnfFactoryNext
+	def_special PW_SnfHallBoard, waitstate=1
+	def_special PW_SnfHallChosen
+	def_special PW_SnfFacility
+	def_special PW_SnfArcadeBoard, waitstate=1
+	def_special PW_SnfArcadeEvent
+	def_special PW_SnfMenu
+	def_special PW_SnfPick
+	def_special PW_SnfMonPicked
+	def_special PW_SnfLine
 	def_special PW_FrontierChooseTwo
 	def_special PW_FrontierRestoreParty
 	def_special PW_FrontierRent

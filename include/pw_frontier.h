@@ -34,6 +34,7 @@ u16 PW_ShadowGalarHop(void);
 u16 PW_ShadowHoennRival(void);
 
 extern const u8 PW_Frontier_EventScript_GoToStep[];
+extern const u8 PW_Frontier_EventScript_ToRealIsland[];
 
 bool32 PW_FrontierForcedMega(void);
 void PW_FrontierChooseTwo(void);

@@ -20,6 +20,22 @@ struct PwFrontierParty
     u8 count;
 };
 
+// Sinnoh's Battle Frontier (src/pw_sinnoh_frontier.c); the arrays are by SNF_*
+struct PwSnfSave
+{
+    u16 streak[8];
+    u16 best[8];
+    u8 silver, gold;        // Prints, a bit each
+    u8 inChallenge;         // SNF_* + 1 while a round is under way
+    bool8 metCaitlin;       // Unova's Caitlin has been battled: she isn't with Darach any more
+    u16 castlePoints;
+    u8 castleRank[4];
+    u16 hallSpecies;        // the Pokémon the Hall's streak is with
+    u8 hallRank[18];        // wins over each type
+    u8 factoryTrades[2];
+    u8 room[32];
+};
+
 struct PwExtraSave
 {
     u32 magic;
@@ -50,6 +66,8 @@ struct PwExtraSave
     u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8
                 - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE - PW_TMS_SEEN_BYTES - 2 - 25 - 7 - 1
                 - 1 - FLAG_PWFR_COUNT / 8 - 64 - 511];   // room for more (each region's met flags, ...)
+    // (the sector has room past this: what's added here is zero in older saves)
+    struct PwSnfSave snf;
 };
 
 extern struct PwExtraSave gPwExtraSave;

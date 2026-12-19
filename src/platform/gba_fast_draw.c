@@ -169,8 +169,57 @@ static bool winCheckHorizontalBounds(u16 left, u16 right, u16 xpos)
         return (xpos >= left && xpos < right);
 }
 
+// a text BG with 256-colour tiles (one palette, a byte a pixel), with the windows and blending of the ones below
+static void RenderBGScanline8bpp(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line, struct scanlineData* scanline, bool windows, bool blend)
+{
+    unsigned int charBaseBlock = (control >> 2) & 3;
+    unsigned int mapWidth = bgMapSizes[control >> 14][0] * 8, mapHeight = bgMapSizes[control >> 14][1] * 8;
+    uint16_t *bgmap = (uint16_t *)BG_SCREEN_ADDR((control >> 8) & 0x1F);
+    uint8_t *bgtiles = (uint8_t *)BG_CHAR_ADDR(charBaseBlock);
+    uint16_t *pal = (uint16_t *)PLTT;
+    uint16_t *mask = scanline->bgMask;
+    unsigned int mode = (REG_BLDCNT >> 6) & 3, y, x;
+
+    if (control & BGCNT_MOSAIC)
+        lineNum = applyBGVerticalMosaicEffect(lineNum);
+    y = (lineNum + voffs) & (mapHeight - 1);
+    if (y > 255)
+        bgmap += (mapWidth > 256) ? 0x800 : 0x400;
+    y &= 255;
+    for (x = 0; x < DISPLAY_WIDTH; x++)
+    {
+        unsigned int xx = (x + hoffs) & (mapWidth - 1);
+        uint16_t entry = bgmap[(xx > 255 ? 0x400 : 0) + (y / 8) * 32 + (xx & 255) / 8];
+        unsigned int tx = (entry & (1 << 10)) ? 7 - (xx & 7) : (xx & 7), ty = (entry & (1 << 11)) ? 7 - (y & 7) : (y & 7);
+        unsigned int pixel = BG_TILE_BYTE((entry & 0x3FF) * 64 + ty * 8 + tx);
+        uint16_t color = pal[pixel];
+
+        if (pixel == 0 || (windows && !(scanline->winMask[x] & (1 << bgNum))))
+            continue;
+        if (blend && (!windows || (scanline->winMask[x] & WINMASK_CLR)))
+        {
+            if (mode == 1 && (mask[x] & (REG_BLDCNT >> 8)))
+                color = alphaBlendColor(color, line[x]);
+            else if (mode == 2)
+                color = alphaBrightnessIncrease(color);
+            else if (mode == 3)
+                color = alphaBrightnessDecrease(color);
+        }
+        line[x] = color | 0x8000;
+        mask[x] = 1 << bgNum;
+    }
+    if (control & BGCNT_MOSAIC && mosaicBGEffectX > 0)
+        for (x = 0; x < DISPLAY_WIDTH; x++)
+            line[x] = line[applyBGHorizontalMosaicEffect(x)];
+}
+
 static void RenderBGScanlineWinBlend(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line, struct scanlineData* scanline, bool windowsEnabled)
 {
+    if (control & BGCNT_256COLOR)
+    {
+        RenderBGScanline8bpp(bgNum, control, hoffs, voffs, lineNum, line, scanline, true, true);
+        return;
+    }
     unsigned int charBaseBlock = (control >> 2) & 3;
     unsigned int screenBaseBlock = (control >> 8) & 0x1F;
     unsigned int bitsPerPixel = 4;//((control >> 7) & 1) ? 8 : 4;
@@ -421,6 +470,11 @@ static void RenderBGScanlineWinBlend(int bgNum, uint16_t control, uint16_t hoffs
 
 static void RenderBGScanlineWin(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line, struct scanlineData* scanline, bool windowsEnabled)
 {
+    if (control & BGCNT_256COLOR)
+    {
+        RenderBGScanline8bpp(bgNum, control, hoffs, voffs, lineNum, line, scanline, true, false);
+        return;
+    }
     unsigned int charBaseBlock = (control >> 2) & 3;
     unsigned int screenBaseBlock = (control >> 8) & 0x1F;
     unsigned int bitsPerPixel = 4;//((control >> 7) & 1) ? 8 : 4;
@@ -656,6 +710,11 @@ static void RenderBGScanlineWin(int bgNum, uint16_t control, uint16_t hoffs, uin
 
 static void RenderBGScanlineBlend(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line, struct scanlineData* scanline, bool windowsEnabled)
 {
+    if (control & BGCNT_256COLOR)
+    {
+        RenderBGScanline8bpp(bgNum, control, hoffs, voffs, lineNum, line, scanline, false, true);
+        return;
+    }
     unsigned int charBaseBlock = (control >> 2) & 3;
     unsigned int screenBaseBlock = (control >> 8) & 0x1F;
     unsigned int bitsPerPixel = 4;//((control >> 7) & 1) ? 8 : 4;
@@ -896,6 +955,11 @@ static void RenderBGScanlineBlend(int bgNum, uint16_t control, uint16_t hoffs, u
 
 static void RenderBGScanlineNoEffect(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line, struct scanlineData* scanline, bool windowsEnabled)
 {
+    if (control & BGCNT_256COLOR)
+    {
+        RenderBGScanline8bpp(bgNum, control, hoffs, voffs, lineNum, line, scanline, false, false);
+        return;
+    }
     unsigned int charBaseBlock = (control >> 2) & 3;
     unsigned int screenBaseBlock = (control >> 8) & 0x1F;
     unsigned int bitsPerPixel = 4;//((control >> 7) & 1) ? 8 : 4;

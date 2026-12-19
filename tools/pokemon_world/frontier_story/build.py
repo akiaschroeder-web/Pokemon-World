@@ -899,9 +899,7 @@ class Compiler:
 
         h = [f'// {TAG}', '']
         h += [f'extern const u8 {e}[];' for e in sorted(self.externs) + sorted({t[4] for t in self.talks})]
-        h += ['', '// who is there, and which scenes are open', 'static bool32 FrontierCond(u32 id)', '{', '    switch (id)', '    {']
-        h += [f'    case {i + 1}: return {self.c_cond(c)};' for i, c in enumerate(self.conds)]
-        h += ['    }', '    return TRUE;', '}', '']
+        tables = len(h)     # (the conditions go here, once the tables below have named all of theirs)
         dirs = dict(up='NORTH', down='SOUTH', left='WEST', right='EAST')
         for ch in self.chapters:
             h += [f'static const struct FrStep sSteps_{ch.name}[] =', '{']
@@ -929,6 +927,8 @@ class Compiler:
             orig = m.src['id'] if m.src['id'].startswith('MAP_BATTLE_FRONTIER_') and 'own' not in m.opts else '0xFFFF'
             h.append(f'    {{{orig}, {m.const}, {self.maps[e[0]].const}, {e[1]}, {e[2]}}},')
         h += ['};', '']
+        h[tables:tables] = ['', '// who is there, and which scenes are open', 'static bool32 FrontierCond(u32 id)', '{', '    switch (id)', '    {'] \
+            + [f'    case {i + 1}: return {self.c_cond(c)};' for i, c in enumerate(self.conds)] + ['    }', '    return FALSE;', '}', '']
         self.put('src/data/pw_frontier_gen.h', '\n'.join(h) + '\n')
 
         k = ['#ifndef GUARD_CONSTANTS_PW_FRONTIER_H', '#define GUARD_CONSTANTS_PW_FRONTIER_H', '', f'// {TAG}', '']
