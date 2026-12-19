@@ -2,6 +2,9 @@
 
   hugh_gen3.png               Hugh's Gen 3 style overworld, a 2x upscale of 16x24 cells (rows down, left, right, up)
   buck_gen4.png               Buck: his battle picture and his Gen IV style overworld, a 2x upscale
+  zinzolin_gen3.png, shadow_triad_gen3.png   the same kind of sheet as Hugh's, of Zinzolin and a Shadow Triad member
+  elesa_b2_mid117.png         Elesa in her Black 2 clothes by Mid117: overworld frames 24 wide (and battle backs)
+  elesa_gen3_bw1.png          Elesa's Gen 3 style overworld, in her Black 1 clothes: the size and the legs
   sinnoh_partner_fronts.jpg   Platinum's battle pictures of Marley and Mira, in 80x80 cells
 
 The battle pictures keep their own size (96x96 pictures). Buck's overworld is his own head out of his sheet,
@@ -37,15 +40,50 @@ def half(im, box, backdrop):
     return out
 
 
-def hugh():
-    im = Image.open(os.path.join(SRC, 'hugh_gen3.png')).convert('RGBA')
-    im = im.resize((64, 96), Image.NEAREST)
+def gen3_sheet(name):
+    """the nine Gen 3 walk frames and three facing east, from a 2x sheet of 16x24 cells (rows down, left, right, up)"""
+    im = Image.open(os.path.join(SRC, name)).convert('RGBA').crop((0, 0, 128, 192)).resize((64, 96), Image.NEAREST)
+    im.putdata([p if p[3] > 127 else KEY for p in im.getdata()])
     out = []
     for col, row in ((0, 0), (0, 3), (0, 1), (1, 0), (3, 0), (1, 3), (3, 3), (1, 1), (3, 1), (0, 2), (1, 2), (3, 2)):
         fr = Image.new('RGBA', (16, 32), KEY)
         fr.paste(im.crop((16 * col, 24 * row, 16 * col + 16, 24 * row + 24)), (0, 8))
         out.append(fr)
     return out
+
+
+def hugh():
+    return gen3_sheet('hugh_gen3.png')
+
+
+# Elesa: Mid117's Black 2 frames brought to Gen 3 size by leaving out whole rows and columns (head and body apart)
+ELESA_X, ELESA_Y = (406, 433, 460), {'down': 34, 'up': 68, 'left': 102}
+ELESA_HEAD_ROWS = [2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16]
+ELESA_BODY_ROWS = [17, 18, 20, 22, 24, 26, 28, 30]
+_M = [3, 4, 6, 7, 8, 9, 10, 11]
+_B = [1, 3, 4, 5, 7, 8, 10, 11]
+ELESA_HEAD_COLS = {'down': _M + [25 - x for x in reversed(_M)], 'left': list(range(6, 22))}
+ELESA_BODY_COLS = {'down': _B + [25 - x for x in reversed(_B)], 'left': list(range(6, 22))}
+
+
+def elesa():
+    im = Image.open(os.path.join(SRC, 'elesa_b2_mid117.png')).convert('RGBA')
+    out = []
+    for f in range(9):
+        d = sg.DIRS[f]; step = 0 if f < 3 else 1 + (f - 3) % 2; k = 'left' if d == 'left' else 'down'
+        stand = im.crop((ELESA_X[0], ELESA_Y[d], ELESA_X[0] + 26, ELESA_Y[d] + 32))
+        cell = im.crop((ELESA_X[step], ELESA_Y[d], ELESA_X[step] + 26, ELESA_Y[d] + 32))
+        fr = Image.new('RGBA', (16, 32), KEY)
+        y = 10 + (step > 0)
+        for src, rows, cols in ((stand, ELESA_HEAD_ROWS, ELESA_HEAD_COLS[k]), (cell, ELESA_BODY_ROWS, ELESA_BODY_COLS[k])):
+            for r in rows:
+                for x, c in enumerate(cols):
+                    p = src.getpixel((c, r))
+                    if p[3] > 127:
+                        fr.putpixel((x, y), p)
+                y += 1
+        out.append(fr)
+    return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]
 
 
 BUCK_BOX = {'down': (150, 15, 190, 74), 'up': (150, 80, 190, 140), 'left': (270, 15, 324, 72)}   # in the overworld row
@@ -168,7 +206,9 @@ def merge_twins(frames, most=15):
 
 
 def main():
-    save_overworld(merge_twins(hugh()), 'pw_fr_hugh.png', 'pw_fr_hugh.pal')
+    for name, frames in (('hugh', hugh()), ('elesa', elesa()), ('zinzolin', gen3_sheet('zinzolin_gen3.png')),
+                         ('triad', gen3_sheet('shadow_triad_gen3.png'))):
+        save_overworld(merge_twins(frames), 'pw_fr_%s.png' % name, 'pw_fr_%s.pal' % name)
     save_overworld(merge_twins(buck()[:9]), 'sinnoh/buck.png', 'sinnoh/buck.pal')
     for name, fig in (('buck', buck_front()), ('marley', jpg_front((730, 18, 808, 97))), ('mira', jpg_front((244, 116, 322, 195)))):
         big_pics.save_layered(sg._in_96(fig), os.path.join(FRONT, 'pw_frontier_%s.png' % name))

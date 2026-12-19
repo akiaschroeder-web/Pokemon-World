@@ -36,8 +36,8 @@ VEC = {'up': (0, -1), 'down': (0, 1), 'left': (-1, 0), 'right': (1, 0)}
 NAMES = [('WES', 'Wes', 'Michael'), ('RED', 'Red', 'Leaf'), ('TAUNIE', 'Taunie', 'Urbain'),
          ('PAXTON', 'Paxton', 'Harmony'), ('LUCAS', 'Lucas', 'Dawn'), ('RIVAL', 'May', 'Brendan')]
 NAME_OF = {n[0]: n for n in NAMES}
-# no Gen 3 overworld sprite of them yet: Black 2's own
-LOOKS = {'HUGH': 'PW_FR_HUGH', 'ZINZOLIN': 'UNOVA2_OBJ302', 'ELESA': 'UNOVA_OBJ88'}
+# their Gen 3 style overworlds (frontier_art.py); inside Unova they keep Black 2's
+LOOKS = {'HUGH': 'PW_FR_HUGH', 'ZINZOLIN': 'PW_FR_ZINZOLIN', 'ELESA': 'PW_FR_ELESA'}
 text.PLACEHOLDER.update({'{STR_VAR_1}': ('{STR_VAR_1}', 46), '{STR_VAR_2}': ('{STR_VAR_2}', 46),
                          '{STR_VAR_3}': ('{STR_VAR_3}', 46)})
 

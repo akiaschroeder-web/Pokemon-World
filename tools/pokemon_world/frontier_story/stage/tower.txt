@@ -1042,9 +1042,9 @@ on penny
   shake 10
   fade to
   done
-person t1 UNOVA2_OBJ182 T16 3 3 down s16a..s16c
-person t2 UNOVA2_OBJ182 T16 4 3 down s16a..s16c
-person t3 UNOVA2_OBJ182 T16 5 3 down s16a..s16c
+person t1 PW_FR_TRIAD T16 3 3 down s16a..s16c
+person t2 PW_FR_TRIAD T16 4 3 down s16a..s16c
+person t3 PW_FR_TRIAD T16 5 3 down s16a..s16c
 person n PW_SIDE_N T16 3 0 down +s16a ok
 person zor mon:ZOROARK T16 3 0 down +s16a ok
 person n PW_SIDE_N T16 4 6 up s16b..l17

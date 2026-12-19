@@ -218,6 +218,8 @@ projects above and the people they credit. Update both together.
 - Mira's, Buck's and Marley's battle pictures (`graphics/trainers/front_pics/pw_frontier_{mira,buck,marley}.png`): their Pokémon Platinum sprites (Game Freak / Nintendo), at their own size, from sheets given by the owner (rippers not marked).
 - Buck's overworld (`graphics/object_events/pics/people/sinnoh/buck.png`): his Platinum overworld's head, from a sheet given by the owner, shrunk to Gen 3 size on FireRed's Youngster.
 - Hugh's Gen 3 style overworld (`graphics/object_events/pics/people/pw_fr_hugh.png`): from a sheet given by the owner (artist not marked).
+- Elesa's Black 2 overworld in the Battle Frontier (`graphics/object_events/pics/people/pw_fr_elesa.png`): by Mid117 ("Give credit if used"), brought to Gen 3 size. The same sheet's battle backs are kept for later in `graphics/side_story_wip/source/elesa_b2_mid117.png`.
+- Zinzolin's and the Shadow Triad's Gen 3 style overworlds (`pw_fr_zinzolin.png`, `pw_fr_triad.png` in the same folder): from sheets given by the owner (artists not marked).
 - Looker's battle picture (`graphics/trainers/front_pics/pw_frontier_looker.png`): Pokémon Platinum's opening art of him (Game Freak), put together and shrunk to 64x64
 - The Battle Frontier finale's maps: Emerald's Battle Frontier and FireRed's Trainer Tower roof (Game Freak), rearranged by `tools/pokemon_world/frontier_story/layouts.py`
 - The Badge Case's eight Paldean Gym Badges (`graphics/badge_case/paldea.png`): the owner's 16x16 pixel art

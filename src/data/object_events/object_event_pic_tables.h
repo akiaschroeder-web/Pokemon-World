@@ -2531,6 +2531,51 @@ static const struct SpriteFrameImage sPicTable_PwFrHugh[] = {
     overworld_frame(gObjectEventPic_PwFrHugh, 2, 4, 11),
 };
 
+static const struct SpriteFrameImage sPicTable_PwFrElesa[] = {
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwFrElesa, 2, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_PwFrZinzolin[] = {
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwFrZinzolin, 2, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_PwFrTriad[] = {
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 8),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 9),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 10),
+    overworld_frame(gObjectEventPic_PwFrTriad, 2, 4, 11),
+};
+
 static const struct SpriteFrameImage sPicTable_PwFrAnabel[] = {
     overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 0),
     overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 1),

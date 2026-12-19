@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_PWFR_TOWER_T1_213",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ182",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_TRIAD",
       "x": 3,
       "y": 3,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_PWFR_TOWER_T2_214",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ182",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_TRIAD",
       "x": 4,
       "y": 3,
       "elevation": 3,
@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_PWFR_TOWER_T3_215",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ182",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_TRIAD",
       "x": 5,
       "y": 3,
       "elevation": 3,
