@@ -741,6 +741,17 @@ void FadeScreen(u8 mode, s8 delay)
     FadeSelectedPals(mode, delay, PALETTES_ALL);
 }
 
+// Pokémon World: under a weather that tints the palettes, fading out keeps them as they're shown; on the same map they
+// must come back as they were, or each fade would tint them again
+static EWRAM_DATA u16 sFadeRaw[PLTT_BUFFER_SIZE] = {0};
+static EWRAM_DATA u16 sFadeShown[PLTT_BUFFER_SIZE] = {0};
+static EWRAM_DATA u16 sFadeMap = 0;
+
+static u32 FadeMap(void)
+{
+    return (((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum) + 1;
+}
+
 void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
 {
     u32 fadeColor;
@@ -789,6 +800,13 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
         // Note: Copying faded -> unfaded like this works fine, except if the screen is faded back in
         // without transitioning to a different screen
         // For cases like that, use fadescreenswapbuffers
+        sFadeMap = 0;
+        if (useWeatherPal)
+        {
+            CpuCopy16(gPlttBufferUnfaded, sFadeRaw, sizeof(sFadeRaw));
+            CpuCopy16(gPlttBufferFaded, sFadeShown, sizeof(sFadeShown));
+            sFadeMap = FadeMap();
+        }
         CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
 
         gPaletteFade.simultaneousFade = TRUE;
@@ -798,6 +816,14 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     else
     {
         gWeatherPtr->fadeDestColor = fadeColor;
+        if (sFadeMap == FadeMap())
+        {
+            u32 i;
+            for (i = 0; i < PLTT_BUFFER_SIZE; i++)      // (but not what was loaded in between)
+                if (gPlttBufferUnfaded[i] == sFadeShown[i])
+                    gPlttBufferUnfaded[i] = sFadeRaw[i];
+        }
+        sFadeMap = 0;
         UpdateTimeOfDay(TRUE);
         if (useWeatherPal)
         {
@@ -857,6 +883,9 @@ bool8 IsWeatherNotFadingIn(void)
 
 void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex, bool8 allowFog)
 {
+    if (spritePaletteIndex >= 16)   // Pokémon World: (one of the extra ones: src/sprite.c)
+        return;
+
     u16 paletteIndex = 16 + spritePaletteIndex;
     u16 i;
 

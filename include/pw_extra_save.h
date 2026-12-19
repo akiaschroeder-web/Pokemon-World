@@ -12,6 +12,14 @@
 // one-time conversions of saves from before a split (struct PwExtraSave.conversions)
 #define PW_EXTRA_CONVERTED_GAME_CLEAR   (1 << 0)   // each region's own game-clear flag
 
+// the player's own team while the Battle Factory's rentals are the party (src/pw_frontier.c)
+struct PwFrontierParty
+{
+    u8 mons[6][84];   // struct BoxPokemon
+    u8 mail[6];
+    u8 count;
+};
+
 struct PwExtraSave
 {
     u32 magic;
@@ -35,8 +43,13 @@ struct PwExtraSave
     u8 kurtApricorn;                      // the Apricorn Kurt is making Balls from (KURT_* in pw_balls.c), 0: none
     u8 kurtCount[2];                      // how many, little-endian
     u8 contestMasterWins;                 // categories won at Master Rank, a bit each (src/pw_meloetta.c)
+    u8 frontierWalk;                      // steps since the last region's Mission 10 (the call comes at 100)
+    u8 frontierFlags[FLAG_PWFR_COUNT / 8]; // the Frontier story's flags (FLAG_PWFR_START on)
+    u8 frontierSteps[64];                 // where each of its chapters is (PWFR_CH_*)
+    struct PwFrontierParty frontierParty;
     u8 reserved[1019 - FLAG_ALOLA_COUNT / 8 - FLAG_PW_ITEMS_COUNT / 8 - FLAG_KALOS_COUNT / 8 - FLAG_SHADOW_COUNT / 8
-                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE - PW_TMS_SEEN_BYTES - 2 - 25 - 7 - 1];   // room for more (each region's met flags, ...)
+                - FLAG_STORY_COUNT / 8 - 1 - PW_STORY_VARS_COUNT * 2 - PW_UNITY_FUSION_SIZE - PW_TMS_SEEN_BYTES - 2 - 25 - 7 - 1
+                - 1 - FLAG_PWFR_COUNT / 8 - 64 - 511];   // room for more (each region's met flags, ...)
 };
 
 extern struct PwExtraSave gPwExtraSave;

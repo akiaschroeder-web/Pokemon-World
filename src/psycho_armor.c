@@ -1,5 +1,6 @@
 // Pokémon World: the Psycho Armor's five slots and its screen. See include/psycho_armor.h.
 #include "global.h"
+#include "pw_frontier.h"
 #include "battle.h"
 #include "bg.h"
 #include "decompress.h"
@@ -78,7 +79,7 @@ u32 GetPsychoArmorWearerSpecies(u32 species)
 
 bool32 IsBattlerWearingPsychoArmor(u32 battler)
 {
-    return GetBattlerSide(battler) == B_SIDE_PLAYER
+    return (GetBattlerSide(battler) == B_SIDE_PLAYER || PW_FrontierArmorItem(battler, PSYCHO_ARMOR_CHEST) != ITEM_NONE)   // (or Giovanni's)
         && gBattleMons[battler].item == ITEM_PSYCHO_ARMOR
         && IsArmoredMewtwo(gBattleMons[battler].species);
 }
@@ -87,6 +88,8 @@ u32 GetBattlerPsychoArmorItem(u32 battler, u32 slot)
 {
     if (!IsBattlerWearingPsychoArmor(battler))
         return ITEM_NONE;
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+        return PW_FrontierArmorItem(battler, slot);
     return GetPsychoArmorSlot(slot);
 }
 
@@ -188,8 +191,7 @@ static bool32 SlotTakesItem(u32 slot, u32 item)
     return FALSE;
 }
 
-// The Tera Type the head slot's shards give (TYPE_NONE: none)
-u32 GetPsychoArmorTeraType(void)
+static u32 ShardsTeraType(u32 item)
 {
     static const u8 sTypes[] =
     {
@@ -197,7 +199,7 @@ u32 GetPsychoArmorTeraType(void)
         TYPE_GROUND, TYPE_FLYING, TYPE_PSYCHIC, TYPE_BUG, TYPE_ROCK, TYPE_GHOST, TYPE_DRAGON, TYPE_DARK,
         TYPE_STEEL, TYPE_FAIRY, TYPE_STELLAR,
     };
-    u32 i, item = GetPsychoArmorSlot(PSYCHO_ARMOR_HEAD);
+    u32 i;
 
     for (i = 0; i < ARRAY_COUNT(sTeraShards); i++)
     {
@@ -205,6 +207,17 @@ u32 GetPsychoArmorTeraType(void)
             return sTypes[i];
     }
     return TYPE_NONE;
+}
+
+// The Tera Type the head slot's shards give (TYPE_NONE: none)
+u32 GetPsychoArmorTeraType(void)
+{
+    return ShardsTeraType(GetPsychoArmorSlot(PSYCHO_ARMOR_HEAD));
+}
+
+u32 GetBattlerPsychoArmorTeraType(u32 battler)
+{
+    return ShardsTeraType(GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_HEAD));
 }
 
 // --- the screen

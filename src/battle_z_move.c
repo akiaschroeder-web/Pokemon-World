@@ -154,7 +154,7 @@ bool32 CanUseZMove(enum BattlerId battler)
     enum BattlerPosition position = GetBattlerPosition(battler);
 
     if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Z-Crystal in the Psycho Armor's left hand
-        holdEffect = GetItemHoldEffect(GetPsychoArmorSlot(PSYCHO_ARMOR_LEFT_HAND));
+        holdEffect = GetItemHoldEffect(GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_LEFT_HAND));
 
     // Check if Player has Z-Power Ring.
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT
@@ -191,7 +191,7 @@ enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
 
     if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Z-Crystal in the Psycho Armor's left hand
     {
-        item = GetPsychoArmorSlot(PSYCHO_ARMOR_LEFT_HAND);
+        item = GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_LEFT_HAND);
         holdEffect = GetItemHoldEffect(item);
     }
 
@@ -222,7 +222,7 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
     item = gBattleMons[battler].item;
     if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Z-Crystal in the Psycho Armor's left hand
     {
-        item = GetPsychoArmorSlot(PSYCHO_ARMOR_LEFT_HAND);
+        item = GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_LEFT_HAND);
         holdEffect = GetItemHoldEffect(item);
     }
 

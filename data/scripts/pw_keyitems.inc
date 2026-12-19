@@ -117,6 +117,7 @@ PW_KeyItems_EventScript_ProfGlimmering:
 	goto PW_KeyItems_EventScript_ProfessorRewards
 
 PW_KeyItems_EventScript_ProfOakFr::
+	call_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_OakHome   @ Pokémon World: once, after the Frontier story
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 0
 	bufferstring STR_VAR_1, PW_KeyItems_Text_NameOakFr
@@ -124,6 +125,7 @@ PW_KeyItems_EventScript_ProfOakFr::
 	goto PalletTown_ProfessorOaksLab_EventScript_ProfOak
 
 PW_KeyItems_EventScript_ProfOakHg::
+	call_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_OakHome   @ Pokémon World: once, after the Frontier story
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 0
 	bufferstring STR_VAR_1, PW_KeyItems_Text_NameOakHg

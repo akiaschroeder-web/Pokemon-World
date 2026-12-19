@@ -1221,7 +1221,8 @@ def n_overworld():
         f = im.crop((32 * i, 128, 32 * i + 32, 192)).resize((16, 32), Image.NEAREST)
         f.putdata([(0, 0, 0, 0) if p == bg else p for p in f.getdata()])
         frames.append(f)
-    return frames
+    out = frames
+    return out + [out[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (2, 7, 8)]   # facing east: frames of their own
 
 
 def _scale_80_64(src, pal):

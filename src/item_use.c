@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "pw_extras.h"
 #include "shadow_pokemon.h"
 #include "pokemon_world.h"
@@ -1435,7 +1436,7 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_REVIVE:
-        if (hp != 0)
+        if (hp != 0 || PW_FrontierIsStolen(mon))   // Pokémon World: (Vesper has it)
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_RESTORE_PP:

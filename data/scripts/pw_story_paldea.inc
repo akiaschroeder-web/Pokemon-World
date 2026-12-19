@@ -436,6 +436,7 @@ PW_Story_EventScript_SadaFlicker:
 @ the camp at the crater's centre: the vortex (state 2), then the camp's talk
 PW_Story_EventScript_PaldeaChasmCamp::
 	lockall
+	call_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_CampAgain   @ Pokémon World: once, after the Frontier story
 	goto_if_ge VAR_PW_PALDEA_STATE, 3, PW_Story_EventScript_PaldeaCampTalk
 	applymovement LOCALID_PW_STORY_CHASM_NEMONA, Common_Movement_FacePlayer
 	waitmovement 0

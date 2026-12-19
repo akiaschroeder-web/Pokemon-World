@@ -35,6 +35,7 @@ u32 GetPsychoArmorWearerSpecies(u32 species);
 u32 GetBattlerPsychoArmorItem(u32 battler, u32 slot);
 bool32 IsBattlerWearingPsychoArmor(u32 battler);
 bool32 IsArmoredMewtwo(u32 species);   // any of its six forms
+u32 GetBattlerPsychoArmorTeraType(u32 battler);
 u32 GetPsychoArmorTeraType(void);   // the head slot's shards' type (TYPE_NONE: empty)
 
 void ItemUseOutOfBattle_PsychoArmor(u8 taskId);

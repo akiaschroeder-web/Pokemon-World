@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_stat_change.h"
@@ -273,6 +274,11 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
         }
         break;
     case FIRST_EVENT_BLOCK_GENERAL_ABILITIES:
+        if (PW_FrontierSwitchIn(battler))   // Pokémon World: the Frontier story's last battles
+        {
+            effect = TRUE;
+            break;
+        }
         if (TryPrimalReversion(battler)
          || AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, battler, calcValues->abilities[battler], MOVE_NONE, gBattleStruct->battlerState[battler].switchIn)
          || TryClearIllusion(battler, calcValues->abilities[battler]))

@@ -1,0 +1,450 @@
+# Around the island, as the keys come in
+# ================================================================ 1 key: tracing the voice
+chapter TRACE open="(KEYS >= 1 && DONE(OPENING))"
+step call OUTW enter outdoors
+  phone
+  msg "Emma" "{PLAYER}! Come back to Scott’s house when you can. Penny’s onto something!"
+person penny PW_PALDEA_PENNY SCOTT 4 2 up base idle="Um. Nearly there." name=Penny
+person peony SWSH_BIKER SCOTT 2 4 right base
+person peonia SWSH_POKE_MANIAC SCOTT 5 2 down base
+step base SCOTT enter
+  sec "Tracing the voice (1 key)"
+  mv peony right
+  mv peony left
+  mv peony down
+  mv peony up
+  face peony right
+  say
+person peony SWSH_BIKER OUTE 37 15 down relay1..back idle="Mine’s beeping! Does yours beep? Nia’s is down by the sea!" name=Peony
+person r1 PW_CIPHER_DRUM OUTE 38 15 down relay1..back
+person peonia SWSH_POKE_MANIAC OUTE 29 59 down relay1..back idle="It’s quiet here. I like it." name=Peonia
+person r2 PW_CIPHER_DRUM OUTE 30 59 down relay1..back
+person penny PW_PALDEA_PENNY OUTW 52 47 down relay1..aerial idle="Do Dad’s by the Ranking Hall, then Peonia’s by the beach. Mine’s last." name=Penny
+person r3 PW_CIPHER_DRUM OUTW 53 47 down relay1..aerial
+step relay1 OUTE talk peony
+  msg "Peony" "No, no, you’re not interrupting! I was only talking to the aerial!"
+  msg "Peony" "You’ll want to know how it works! Well! I’ve no idea! But it’s UP!"
+  se PC_ON
+  msg "The first relay came on."
+step relay2 OUTE talk peonia
+  say 2
+  se PC_ON
+  msg "The second relay came on."
+step relay3 OUTW talk penny
+  msg "Penny" "Last one. Hold this bit, please."
+  se PC_ON
+person penny PW_PALDEA_PENNY OUTW 52 47 down aerial
+person r3 PW_CIPHER_DRUM OUTW 53 47 down aerial
+person g1 PW_SHADOW_CIPHER_GRUNT_M OUTW 47 46 right +aerial
+person g2 PW_SHADOW_CIPHER_GRUNT_F OUTW 47 47 right +aerial
+step aerial OUTW auto at 52 46 left rewarp
+  enter g1 right2 / g2 right2
+  face penny left
+  say 2
+  multi TG1,TG2 PENNY "That’s not a telly!" "It didn’t even have a screen!"
+  leave g1 g2
+  se PC_ON
+  msg "The third relay came on."
+  heal
+person penny PW_PALDEA_PENNY SCOTT 4 2 up back
+person peony SWSH_BIKER SCOTT 3 5 up back
+person peonia SWSH_POKE_MANIAC SCOTT 5 2 down back
+step back SCOTT auto at 2 5 up
+  face penny down
+  say
+# they stay at the base after that
+person penny PW_PALDEA_PENNY SCOTT 4 2 up end..ever when="!PAST(CUTOFF, voice) && !FINISHED" idle="I’m keeping the line open. If he rings again, I’ll have him." name=Penny
+person peony SWSH_BIKER SCOTT 3 5 up end..ever when="!PAST(CUTOFF, voice) && !FINISHED" idle="My girls! On one island! WORKING!" name=Peony
+person peonia SWSH_POKE_MANIAC SCOTT 5 2 down end..ever when="!PAST(CUTOFF, voice) && !FINISHED" idle="I’m not here." name=Peonia
+# ================================================================ 1 key: the Pokémon Center
+chapter CENTER open="(KEYS >= 1 && ALOLA)"
+person cheryl SINNOH_CHERYL CENTER 5 5 down dark..later idle="Oh, hello! Everything’s quite all right!" name=Cheryl
+person acerola PW_ALOLA_ACEROLA CENTER 9 4 left dark..later idle="My friends are keeping them company. Listen for the little noises!" name=Acerola
+person k1 TUBER_F CENTER 1 4 up dark..last when="!FLAG(PWFR_GHOST_1)"
+person k2 TUBER_M CENTER 12 3 up dark..last when="!FLAG(PWFR_GHOST_2)"
+person k3 NINJA_BOY CENTER 3 7 down dark..last when="!FLAG(PWFR_GHOST_3)"
+person k4 LITTLE_GIRL CENTER 12 5 up dark..later idle="…" name="???"
+step dark CENTER enter
+  sec "The Pokémon Center (1 key)"
+  flash
+  say
+  raw call PW_Frontier_EventScript_Dark
+  cry DUSKULL
+  msg "The lights went out. Four of the children are hiding somewhere in the room."
+step seek CENTER hold
+on cheryl
+  msg "Cheryl" "I-I’m right behind you. I’m always right behind you."
+on k1
+  cry GASTLY
+  msg "Something giggled. A child came out from beside the shelves, with a Gastly."
+  set PWFR_GHOST_1
+  rm k1
+  if FLAG(PWFR_GHOST_1) && FLAG(PWFR_GHOST_2) && FLAG(PWFR_GHOST_3)
+    done
+  endif
+on k2
+  cry SHUPPET
+  msg "Something hummed. A child came out from under the map, with a Shuppet."
+  set PWFR_GHOST_2
+  rm k2
+  if FLAG(PWFR_GHOST_1) && FLAG(PWFR_GHOST_2) && FLAG(PWFR_GHOST_3)
+    done
+  endif
+on k3
+  cry MISDREAVUS
+  msg "Something sighed. A child came out from the corner, with a Misdreavus."
+  set PWFR_GHOST_3
+  rm k3
+  if FLAG(PWFR_GHOST_1) && FLAG(PWFR_GHOST_2) && FLAG(PWFR_GHOST_3)
+    done
+  endif
+step last CENTER auto
+  cry SANDYGAST
+  emote cheryl !
+  pause
+  mv cheryl right6
+  say
+  face k4 left
+  emote k4 heart
+  raw call PW_Frontier_EventScript_Lit
+  mv cheryl left2 / k4 left2
+person cheryl SINNOH_CHERYL CENTER 9 5 down later..ever when="!FINISHED" idle="Nobody’s hiding now. It’s rather nice, isn’t it?" name=Cheryl
+person k4 LITTLE_GIRL CENTER 10 5 down later..ever when="!FINISHED" idle="The ghost isn’t scary! It likes biscuits!" name=Girl
+person acerola PW_ALOLA_ACEROLA CENTER 9 4 down later..ever when="!FINISHED" idle="If you’re ever scared, just say hi to it first!" name=Acerola
+step later CENTER talk acerola when "KEYS >= 2"
+  sec "The Pokémon Center (1 key)"
+  say
+# ================================================================ 1 key: the holding pen
+chapter PEN open="(KEYS >= 1 && ALOLA && KALOS && DONE(OPENING))"
+person plum PW_ALOLA_PLUMERIA OUTW 15 66 down meet..ever when="!FINISHED" idle="They’re behaving. Mostly." name=Plumeria
+person ta VAR_2 OUTW 15 67 left meet..ever when="!FINISHED" idle="They like the rice ones best." name="Taunie or Urbain"
+person b1 PW_SHADOW_CIPHER_GRUNT_M OUTW 12 66 down meet..ever when="!FINISHED" idle="We’re not telling you anything. …Are there any more of those rice balls?" name="Cipher Grunt"
+person b2 PW_SHADOW_CIPHER_GRUNT_F OUTW 13 66 right meet..ever when="!FINISHED" idle="I had a job at a florist’s before this." name="Cipher Grunt"
+person b3 PW_SHADOW_CIPHER_GRUNT_M OUTW 14 67 right meet..ever when="!FINISHED" idle="…" name="Cipher Grunt"
+step meet OUTW talk plum
+  sec "The holding pen (1 key)"
+  say 3
+  face ta up
+  say 4
+  face ta down
+  pause
+  pause
+  say 1
+  msg "Taunie or Urbain" "There’s one who won’t eat or talk. His Pokémon got left behind. A guard has it, past the Mart."
+person guard PW_SHADOW_CIPHER_GRUNT_M OUTW 47 53 up shed
+person mon mon:MIGHTYENA OUTW 48 53 down shed
+step shed OUTW talk guard
+  msg "Cipher Guard" "This thing? Its Trainer got caught, so it’s mine now. Finders keepers!"
+  battle PENG "Take it! It only growls at me anyway!"
+  leave guard
+  cry MIGHTYENA
+  msg "{PLAYER} took the Mightyena along."
+  rm mon
+step back OUTW talk b3
+  cry MIGHTYENA
+  emote b3 !
+  msg "Cipher Grunt" "…! You went and got him?"
+  msg "Cipher Grunt" "There’s a box behind the Exchange Corner, in the grass. Full of medicine. Cipher won’t miss it. I hope."
+person box ITEM_BALL OUTE 5 32 down box
+step box OUTE talk box
+  give FULL_RESTORE 5
+  give MAX_REVIVE 3
+  give MAX_ELIXIR 3
+step later OUTW talk ta when "KEYS >= 4"
+  sec "The holding pen (1 key)"
+  say
+# ================================================================ 2 keys: the docks at noon
+chapter NOON open="(KEYS >= 2 && DONE(TRACE))"
+step call OUTW enter outdoors
+  phone
+  msg "Emma" "That’s two keys! There are boats off the east pier. Blue says he’s got it, but could you look in at the docks?"
+person blue BLUE OUTW 21 66 right noon..east
+person t1 COOLTRAINER_M OUTW 18 66 right noon..east
+person t2 COOLTRAINER_F OUTW 18 67 right noon..east
+person t3 BLACK_BELT OUTW 17 66 right noon..east
+person t4 PICNICKER OUTW 17 67 right noon..east
+person leon SWSH_PROF_OAK OUTW 29 66 left +noon
+step noon OUTW tiles 25,66;26,66;27,66;26,67;25,67;27,67
+  sec "The docks at noon (2 keys)"
+  curtain at player 23 67 / add leon
+  raw setobjectxy LOCALID_PLAYER, 23, 67
+  mv blue right
+  mv blue left
+  enter leon left5
+  face blue right
+  say
+person blue BLUE OUTW 28 66 right east
+person g1 PW_SHADOW_CIPHER_GRUNT_M OUTW 29 66 left east
+person g2 PW_SHADOW_CIPHER_GRUNT_F OUTW 29 67 left east
+person t1 COOLTRAINER_M OUTW 24 66 right +east
+person t2 COOLTRAINER_F OUTW 24 67 right +east
+step east OUTW auto at 28 67 right rewarp
+  multi NG1,NG2 BLUE "There were supposed to be fewer of you!" "Back to the boat!"
+  leave g1 g2
+  face blue down player up
+  say 1
+  enter t1 right2 / t2 right2
+  face blue left player left
+  say
+  heal
+person blue BLUE OUTW 21 66 right end..ever when="(KEYS < 4 || DONE(COUNTER)) && !FINISHED" idle="I’ve got this shore. Go and get the next key." name=Blue
+person t1 COOLTRAINER_M OUTW 18 66 right end..ever when="(KEYS < 4 || DONE(COUNTER)) && !FINISHED" idle="We’re ready when he needs us." name=Trainer
+person t2 COOLTRAINER_F OUTW 18 67 right end..ever when="(KEYS < 4 || DONE(COUNTER)) && !FINISHED" idle="He’s been up since yesterday." name=Trainer
+# ================================================================ 2 keys: the scouts
+chapter SCOUTS open="(KEYS >= 2 && KALOS && DONE(TRACE))"
+person lu VAR_4 OUTE 13 30 down meet
+person g1 PW_SHADOW_CIPHER_GRUNT_M OUTE 25 41 right meet..home idle="Nobody comes this way while I’m on patrol!" name="Cipher Grunt"
+person g2 PW_SHADOW_CIPHER_GRUNT_F OUTE 25 42 right meet..home idle="Same route, same time, every day. So boring." name="Cipher Grunt"
+step meet OUTE talk lu
+  msg "Lucas or Dawn" "You’re just in time! We’re watching the patrols from the roof. Come and see!"
+person pa VAR_3 ROOF 8 8 down roof..home
+person lu VAR_4 ROOF 10 8 down roof..home
+step roof ROOF auto at 9 7 down
+  sec "The scouts (2 keys)"
+  say 4
+  msg "Lucas or Dawn" "Three patrols go round the same way every time. Look through the four telescopes, and tell me which one doesn’t."
+step job ROOF auto
+  msg "First telescope: two grunts pass the fountain, then the flower bed, then the steps. Two minutes later, they do it again."
+  msg "Second telescope: a grunt on the beach. He went left, then right, then he stopped to pick up a shell."
+  msg "Third telescope: a grunt walks from the Ranking Hall to the bridge, and back. Then to the bridge, and back."
+  msg "Fourth telescope: two grunts at the plaza. North, east, south, west. North, east, south, west."
+  msg "Paxton or Harmony" "So which one ISN’T on a fixed route?"
+  choose "The fountain" "The beach" "The Ranking Hall" "The plaza"
+  if result 1
+    msg "Lucas or Dawn" "The beach! Yes. So the other three are the ones we can plan around. Marked, dated and timed!"
+    say 3
+    msg "With their routes written down, the patrols were picked up that afternoon."
+    done
+  endif
+  msg "Lucas or Dawn" "Hm. I’ve got that one down twice already, at the same time. Let’s look again."
+  stop
+step home OUTE auto at 12 30 down
+  pause
+# ================================================================ 3 keys: the night raid
+chapter RAID open="(KEYS >= 3 && DONE(NOON))"
+step call OUTW enter outdoors
+  phone
+  msg "Emma" "Three keys! It’s getting late. Come back to the base and rest, okay?"
+step night SCOTT enter
+  msg "It was late. Everybody slept where they could."
+  fade to
+person mable PW_KALOS_MABLE NIGHT 3 3 down raid
+person emma PW_SHADOW_EMMA NIGHT 0 4 left raid
+person lillie PW_ALOLA_LILLIE NIGHT 3 6 up raid when="ALOLA"
+person g1 PW_SHADOW_CIPHER_GRUNT_M NIGHT 1 6 up +raid
+person g2 PW_SHADOW_CIPHER_GRUNT_F NIGHT 2 6 up +raid
+person g3 PW_SHADOW_CIPHER_GRUNT_M NIGHT 4 4 left +raid
+person g4 PW_SHADOW_CIPHER_GRUNT_F NIGHT 4 5 left +raid
+step raid NIGHT auto at 1 4 left
+  sec "The night raid (3 keys)"
+  if ALOLA
+    mv lillie up2
+    mv lillie left
+    face lillie left
+  endif
+  say 2
+  if ALOLA
+    face emma right
+    say 3
+  endif
+  se BREAKABLE_DOOR
+  shake
+  add g1 g2
+  face player down mable down
+  say 2
+  emote emma !
+  if ALOLA
+    face lillie down
+    say 1
+    multi RG1,RG2 LILLIE "The lights! Where are the lights?" "She’s tougher than she looks!"
+  else
+    multi RG1,RG2 EMMA "The lights! Where are the lights?" "We were told everyone’d be asleep!"
+  endif
+  leave g1 g2
+  se BREAKABLE_DOOR
+  add g3 g4
+  face emma right player right
+  heal
+  say 1
+  multi RG3,RG4 EMMA "Forget the board! Run!" "Out the window! The OTHER window!"
+  leave g3 g4
+  heal
+  if ALOLA
+    face emma right lillie left
+    say 4
+    pause
+    say 2
+  endif
+step morning SCOTT auto at 2 5 up
+  msg "Mable" "The board’s fine. The coffee isn’t. Go and get me some more keys."
+person lillie PW_ALOLA_LILLIE SCOTT 1 5 up morning..ever when="ALOLA && !FINISHED" idle="Emma’s smiling a little more today. Don’t tell her I noticed!" name=Lillie
+# ================================================================ 4 keys: the counterattack
+chapter COUNTER open="(KEYS >= 4 && DONE(RAID))"
+step call OUTW enter outdoors
+  phone
+  msg "Looker" "{PLAYER}! Six ships, they approach the docks! All of them Cipher’s! Come at once!"
+person blue BLUE OUTW 22 66 left alarm
+person leon SWSH_PROF_OAK OUTW 18 66 right alarm
+person zard mon:CHARIZARD OUTW 17 66 right alarm
+person t1 COOLTRAINER_M OUTW 19 67 right alarm
+person t2 COOLTRAINER_F OUTW 20 67 right alarm
+person t3 BLACK_BELT OUTW 23 67 left alarm
+person t4 PICNICKER OUTW 24 67 left alarm
+step alarm OUTW tiles 25,66;26,66;27,66;26,67;25,67;27,67
+  curtain at player 24 66
+  raw setobjectxy LOCALID_PLAYER, 24, 66
+  sec "The counterattack (4 keys)"
+  shake
+  mv blue run_left2
+  mv blue run_right2
+  face blue down
+  say 1
+  mv blue run_left
+  face leon right blue left
+  say 2
+  face t1 up t2 up t3 left t4 left
+  pause
+  say 3
+  pause
+  pause
+  mv leon right
+  say 5
+  shake
+  face blue down
+  say 1
+person g1 PW_SHADOW_CIPHER_GRUNT_M OUTW 28 66 left +plan
+person g2 PW_SHADOW_CIPHER_GRUNT_F OUTW 28 67 left +plan
+person blue BLUE OUTW 25 66 right plan
+person leon SWSH_PROF_OAK OUTW 23 66 right plan
+person zard mon:CHARIZARD OUTW 22 66 right plan
+step plan OUTW auto at 25 67 right rewarp
+  msg "The report came in. Pier one has flying Pokémon overhead. Pier two has the big ship. Pier three has the most grunts."
+  msg "Blue" "{PLAYER}! Who goes to the big ship?"
+  choose "Two of the Trainers" "Leon and Charizard" "Everyone"
+  if result 1
+    say 2
+  else
+    msg "Not enough of them got to the other piers. Some of the grunts came through!"
+    add g1 g2
+    mv g1 left / g2 left
+    battle CG1,CG2 "We got further than the others!" "Told you it’d be a kid!"
+    leave g1 g2
+    heal
+    msg "Blue" "Leon! Take the big ship! LEFT! Follow the kid in the hat!"
+  endif
+  leave leon zard
+  place g1 28 66
+  place g2 28 67
+  add g1 g2
+  mv g1 left / g2 left
+  talk CC1 first
+  multi CC1,CC2 BLUE "Pull back! Pull everybody back!" "A Gym Leader did this? ONE Gym Leader?"
+  leave g1 g2
+  heal
+person blue BLUE OUTW 23 66 left after
+person leon SWSH_PROF_OAK OUTW 19 66 right after
+person t1 COOLTRAINER_M OUTW 20 67 right after
+person t2 COOLTRAINER_F OUTW 19 67 right after
+step after OUTW auto at 23 67 left rewarp
+  sec "The counterattack (4 keys)"
+  mv leon right2
+  say
+# ================================================================ 4 keys: the Artisan Cave
+chapter CAVE open="(KEYS >= 4 && DONE(COUNTER))"
+person zinnia PW_ZINNIA OUTE 31 17 right meet
+person whis mon:WHISMUR OUTE 30 17 right meet
+person iris SWSH_WOMAN_1 OUTE 36 17 left meet idle="Is that a real Draconid? It IS, isn’t it!" name=Iris
+step meet OUTE talk zinnia
+  sec "The Artisan Cave (4 keys)"
+  at player 31 18
+  mv iris run_left4
+  say 2
+  exit iris run_right8
+  say 1
+  exit whis left2 / zinnia left2
+person iris SWSH_WOMAN_1 OUTE 43 14 up follow
+step follow OUTE tiles 28,16;28,17;29,16;29,17;28,18;29,18
+  skip 1
+  fade to
+on iris
+  emote iris !
+  msg "Iris" "There’s nobody on this side! There never was! She SENT me away!"
+person zinnia PW_ZINNIA CAVE 16 46 up ring
+person whis mon:WHISMUR CAVE 15 47 up ring
+person d1 mon:FRAXURE CAVE 14 45 down ring
+person d2 mon:SHELGON CAVE 16 44 down ring
+person d3 mon:DRAGONAIR CAVE 18 45 down ring
+person g1 PW_SHADOW_CIPHER_GRUNT_M CAVE 15 45 down ring
+person g2 PW_SHADOW_CIPHER_GRUNT_F CAVE 17 45 down ring
+person iris SWSH_WOMAN_1 CAVE 14 46 right +ring
+step ring CAVE auto at 17 46 up
+  sec "The Artisan Cave (4 keys)"
+  say 1
+  multi DR1,DR2 ZINNIA "Those dragons cost us a FORTUNE!" "They never listened to a word we sang!"
+  leave g1 g2 d1 d2 d3
+  heal
+  enter iris right
+  face zinnia left player left
+  say 4
+  pause
+  pause
+  say 3
+  mv whis right
+  face whis up
+  pause
+person drag mon:DRAGONITE CAVE 36 7 down rite
+person rit PW_SHADOW_CIPHER_GRUNT_M CAVE 36 8 down rite
+person zinnia PW_ZINNIA CAVE 35 9 up rite
+person iris SWSH_WOMAN_1 CAVE 37 9 up rite
+person whis mon:WHISMUR CAVE 34 9 up rite
+step rite CAVE auto at 36 9 up
+  shake
+  say 2
+  battle RIT "The sky didn’t answer… It was supposed to answer!"
+  leave rit
+  heal
+  shake
+  say 2
+  fade
+  bgm LILYCOVE_MUSEUM
+  mv zinnia up / iris up
+  mv zinnia up2 / iris face_up
+  mv zinnia right2 / iris left2
+  mv zinnia down2 / iris up2
+  face zinnia left iris right
+  emote drag heart
+  cry DRAGONITE
+  msg "Dragonite stood up."
+  say 1
+  cry WHISMUR
+  say
+step home OUTE auto at 31 16 down
+  msg "The Dragonite flew off over the sea. Zinnia and Iris went to find somewhere to sit and talk."
+# ================================================================ 5 keys: the voice is cut off
+chapter CUTOFF open="(KEYS >= 5 && DONE(COUNTER))"
+step voice OUTW enter outdoors
+  sec "The voice is cut off (5 keys)"
+  phone
+  say 2
+  se PC_OFF
+  msg "Only static. Then nothing."
+person penny PW_PALDEA_PENNY SCOTT 4 2 up base..end
+person nemona PW_PALDEA_NEMONA SCOTT 4 3 up base..end
+person peony SWSH_BIKER SCOTT 1 5 right base..end
+person peonia SWSH_POKE_MANIAC SCOTT 5 2 down base..end
+step base SCOTT enter
+  say 1
+  face penny down
+  say 4
+  face penny up
+  pause
+  pause
+  mv peony right2
+  face peony up
+  say 2
+  pause
+  pause
+  say
+  pause
+  pause
+  say

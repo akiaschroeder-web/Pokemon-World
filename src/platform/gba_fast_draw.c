@@ -1899,7 +1899,7 @@ static void DrawSpritesWinMask(struct scanlineData* scanline, uint16_t vcount)
                         pixel >>= 4;
                     else
                         pixel &= 0xF;
-                    palette += oam->paletteNum * 16;
+                    palette = GetOamExtraPalette(oam - (struct OamData *)OAM) != NULL ? (uint16_t *)GetOamExtraPalette(oam - (struct OamData *)OAM) : palette + oam->paletteNum * 16;
                 }
                 else
                 {
@@ -2083,7 +2083,7 @@ static void inline_hack DrawAffineSprite(int SpriteIndex, struct scanlineData* s
                     pixel >>= 4;
                 else
                     pixel &= 0xF;
-                palette += oam->paletteNum * 16;
+                palette = GetOamExtraPalette(oam - (struct OamData *)OAM) != NULL ? (uint16_t *)GetOamExtraPalette(oam - (struct OamData *)OAM) : palette + oam->paletteNum * 16;
             }
             else
             {
@@ -2208,7 +2208,7 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
         bool flipY  = !isAffine && ((oam->matrixNum >> 4) & 1);
         uint8_t *tiledata = (uint8_t *)objtiles;
         uint16_t *palette = (uint16_t *)OBJ_PLTT;
-        palette += oam->paletteNum * 16; //choose the palette
+        palette = GetOamExtraPalette(oam - (struct OamData *)OAM) != NULL ? (uint16_t *)GetOamExtraPalette(oam - (struct OamData *)OAM) : palette + oam->paletteNum * 16; //choose the palette
         int tex_y = local_y + (height / 2);
         if (flipY)
             tex_y = height - tex_y - 1;

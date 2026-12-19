@@ -1,0 +1,348 @@
+# The Battle Palace: the machine that takes the choice away
+chapter PALACE open="DONE(NOON)" lobby=PLOBBY:5:8
+# ---------------- outside
+person silver HNS_SILVER OUTE 45 57 right outside
+person n PW_SIDE_N OUTE 43 57 right outside
+person wild mon:ZIGZAGOON OUTE 42 57 right outside
+step outside OUTE tiles 41,57
+  sec "Outside the Palace"
+  say 1
+  face silver left
+  say 2
+  mv silver left
+  say 4
+  face silver up
+  mv silver right
+  exit silver up ghost
+  face n left
+  say
+person clerk PW_SHADOW_CIPHER_GRUNT_M PLOBBY 5 6 down sign..end resume ok name="Cipher Attendant"
+person silver HNS_SILVER PLOBBY 2 8 up sign idle="Get on with it. I’m not waiting for you." name="{SILVER}"
+person n PW_SIDE_N PLOBBY 9 8 left sign idle="They’re under the floor. I can hear them from here." name=N
+step sign PLOBBY talk clerk
+  ready "Cipher Attendant" "Three Pokémon, and not one order out of you. They fight how they like. Are you entering?"
+# ---------------- round 1
+person foe PW_SHADOW_CIPHER_GRUNT_M PCOURT 13 5 left round1
+person silver HNS_SILVER PCOURT 0 4 right round1..garden
+person n PW_SIDE_N PCOURT 1 7 up round1..garden
+person lead VAR_7 PCOURT 1 4 down +round1
+step round1 PCOURT auto at 1 5 right
+  sec "Battle Palace: the script: Round 1: you against a grunt"
+  say 1
+  three
+  rules palace
+  battle PG1 "Hm. Yours do like you."
+  add lead
+  mv n up
+  if FOND
+    emote lead heart
+    say 1
+  else
+    say 1
+  endif
+  rm lead
+  heal
+person foe PW_SHADOW_CIPHER_GRUNT_F PCOURT 13 5 left round2
+person foemon mon:MANECTRIC PCOURT 13 4 left round2
+step round2 PCOURT auto at 1 5 right rewarp
+  sec "Round 2: the forced Mega"
+  msg "A hum rose out of the floor."
+  flash
+  shake
+  say
+  three
+  rules palace mega
+  battle PG2 "It’s only meant to need a switch…"
+  rm foemon
+  msg "The hum stopped."
+  mv n down
+  face n left
+  face silver down
+  say
+  face silver left
+  pause
+  mv silver down2
+  msg "{SILVER} followed the machine’s cable along the floor, out of the room."
+  exit silver down2 ghost
+  heal
+# ---------------- the garden
+person norman NORMAN PWOOD 37 38 up garden..handlers idle="I’ve told them they’re free. They don’t seem to believe me." name=Norman
+person bianca PW_SIDE_BIANCA PWOOD 38 39 up garden..handlers idle="Um! Maybe just be near them for a bit?" name=Bianca
+person c1 mon:SKITTY PWOOD 33 37 up garden..handlers when="!FLAG(PWFR_CAGE_1)"
+person c2 mon:SPHEAL PWOOD 35 37 up garden..handlers when="!FLAG(PWFR_CAGE_2)"
+person c3 mon:SWABLU PWOOD 39 37 up garden..handlers when="!FLAG(PWFR_CAGE_3)" idle="It’s watching you from the back of its cage."
+person c4 mon:ELECTRIKE PWOOD 41 37 up garden..handlers when="!FLAG(PWFR_CAGE_4)" idle="It growls, and keeps to the back of its cage."
+step garden PWOOD auto at 37 39 up
+  sec "The garden"
+  msg "Behind the Palace, four cages stood open on the lawn. A Pokémon sat at the back of each one."
+  say 1
+  pause
+  say 3
+  msg "The Pokémon won’t come out. Try talking to each of them."
+step cages PWOOD hold at 37 39 up
+on c1
+  msg "Skitty has its back to you. Its ears are flat."
+  choose "Call it" "Step closer" "Wait" "Walk away"
+  if result 2
+    pause
+    pause
+    face c1 player
+    cry SKITTY
+    msg "You waited. After a while, Skitty came out by itself."
+    set PWFR_CAGE_1
+    leave c1
+    if FLAG(PWFR_CAGE_1) && FLAG(PWFR_CAGE_2)
+      done
+    endif
+    stop
+  endif
+  face c1 up
+  msg "Skitty turned its back. It doesn’t want to be hurried."
+on c2
+  msg "Spheal peeks at you, then at the cage door. There’s a name tag on it: Bo."
+  choose "Call it" "Step closer" "Wait" "Walk away"
+  if result 0
+    msg "“Bo!”"
+    emote c2 !
+    face c2 player
+    cry SPHEAL
+    msg "Nobody had used its name in a long time. Bo rolled straight out."
+    set PWFR_CAGE_2
+    leave c2
+    if FLAG(PWFR_CAGE_1) && FLAG(PWFR_CAGE_2)
+      done
+    endif
+    stop
+  endif
+  face c2 up
+  msg "Spheal turned its back. It seems to be waiting to hear something."
+step cagetalk PWOOD auto
+  sec "The garden"
+  face norman player bianca player
+  say 3
+step cages2 PWOOD hold at 37 39 up
+on c3
+  msg "Swablu has its wings over its head."
+  choose "Call it" "Step closer" "Wait" "Walk away"
+  if result 2
+    pause
+    pause
+    face c3 player
+    cry SWABLU
+    msg "You waited. Swablu looked out from under one wing, and then it hopped outside."
+    set PWFR_CAGE_3
+    leave c3
+    if FLAG(PWFR_CAGE_3) && FLAG(PWFR_CAGE_4)
+      done
+    endif
+    stop
+  endif
+  face c3 up
+  msg "Swablu turned its back. It isn’t ready yet."
+on c4
+  msg "Electrike is watching every step you take. Sparks jump along its back."
+  choose "Call it" "Step closer" "Wait" "Walk away"
+  if result 3
+    mv player down
+    pause
+    face c4 player
+    cry ELECTRIKE
+    msg "You walked away. With nobody in front of the door, Electrike came out to see where you’d gone."
+    set PWFR_CAGE_4
+    leave c4
+    if FLAG(PWFR_CAGE_3) && FLAG(PWFR_CAGE_4)
+      done
+    endif
+    stop
+  endif
+  face c4 up
+  msg "Electrike turned its back. It doesn’t like being stared at."
+person norman NORMAN PWOOD 35 38 down handlers
+person bianca PW_SIDE_BIANCA PWOOD 38 38 right handlers
+person c1 mon:SKITTY PWOOD 33 37 down handlers
+person c2 mon:SPHEAL PWOOD 34 37 down handlers
+person c3 mon:SWABLU PWOOD 35 37 down handlers
+person c4 mon:ELECTRIKE PWOOD 36 37 down handlers
+person h1 SCIENTIST PWOOD 43 38 left +handlers
+person h2 SCIENTIST PWOOD 43 39 left +handlers
+step handlers PWOOD auto at 38 39 right rewarp
+  sec "The garden"
+  enter h1 left2 / h2 left2
+  say 2
+  multi PH1,PH2 BIANCA "They were signed for!" "But they never come out for us…"
+  leave h1 h2
+  mv c4 down2 left
+  face c4 up
+  say
+  heal
+# ---------------- the aura trail: three forks, and the way is where the aura flickers
+person korrina PW_KALOS_KORRINA PWOOD 30 16 left trail1..trail2
+person riley SINNOH_RILEY PWOOD 29 15 right trail1..trail2
+step trail1 PWOOD auto at 30 17 up
+  sec "The aura trail"
+  mv korrina left2
+  mv korrina right2
+  face korrina down
+  say 1
+  face riley down
+  say 1
+  face korrina left
+  say 2
+  msg "Follow the Lucario’s aura. It flickers on the side it went."
+  aura s1
+person s1 mon:LUCARIO PWOOD 33 15 right trail1..trail2 ok
+step fork1 PWOOD tiles 32,15;32,16;32,17 at 30 17 up
+  wrong 27,15;27,16;27,17 "The aura is gone. This isn’t the way it went."
+  msg "Something moved between the trees ahead."
+person s2 mon:LUCARIO PWOOD 5 10 up trail2..trail3 ok
+step trail2 PWOOD auto at 4 15 left
+  aura s2
+step fork2 PWOOD tiles 3,11;4,11;5,11 at 4 15 up
+  wrong 3,19;4,19;5,19 "The aura is gone. This isn’t the way it went."
+  msg "The aura was stronger here."
+person s3 mon:LUCARIO PWOOD 34 37 left trail3..lucario ok
+step trail3 PWOOD auto at 39 38 right
+  aura s3
+step fork3 PWOOD tiles 36,37;36,38;36,39 at 39 38 up
+  wrong 42,36;42,37;42,38;42,39 "The aura is gone. This isn’t the way it went."
+  msg "The trail ended just ahead."
+person luc mon:LUCARIO PWOOD 46 18 up lucario
+person korrina PW_KALOS_KORRINA PWOOD 47 23 up +lucario
+person riley SINNOH_RILEY PWOOD 45 23 up lucario
+person h1 SCIENTIST PWOOD 45 21 up lucario
+person h2 SCIENTIST PWOOD 47 21 up lucario
+person rluc mon:LUCARIO PWOOD 45 22 up +lucario
+step lucario PWOOD auto at 46 23 up
+  sec "The aura trail"
+  say 1
+  place korrina 47 22
+  enter korrina left run_up3
+  face korrina down
+  say 1
+  face h1 down h2 down
+  talk PH3 first
+  multi PH3,PH4 RILEY "It was the best one we had!" "Let it run, then…"
+  leave h1 h2
+  face luc down
+  face korrina up
+  mv korrina right
+  cry LUCARIO
+  ask "The Shadow Lucario turned round. Will you battle it?"
+  if result 1
+    heal
+    wild LUCARIO 88 shadow
+    if SNAGGED
+      rm luc
+    else
+      add rluc
+      mv rluc right up3
+      pause
+      msg "Riley’s Lucario walked up to it. They both stood still for a while, and the other one calmed down."
+    endif
+  else
+    add rluc
+    mv rluc right up3
+    pause
+    msg "Riley’s Lucario walked up to it. They both stood still for a while, and the other one calmed down."
+  endif
+  face korrina down
+  say
+  heal
+# ---------------- the cellar
+person silver HNS_SILVER PCELLAR 21 24 up cellar
+person n PW_SIDE_N PCELLAR 22 25 up cellar
+person g1 PW_SHADOW_CIPHER_GRUNT_M PCELLAR 17 25 right +cellar
+person g2 PW_SHADOW_CIPHER_GRUNT_F PCELLAR 17 26 right +cellar
+step cellar PCELLAR auto at 21 25 up
+  sec "The cellar"
+  msg "The cable ran down the cellar steps, and under a steel door."
+  face silver down
+  say 2
+  pause
+  emote silver !
+  say 2
+  se EXIT
+  enter g1 right2 / g2 right2
+  face player left n left
+  say 1
+  mv silver left
+  mv n down
+  mv n left
+  face n left
+  say 1
+  talk PG3 first
+  multi PG3,PG4 N "Useless! The both of you!" "The boss is going to hear about this…"
+  leave g1 g2
+  face n up
+  face silver right
+  say 3
+  pause
+  say 2
+  mv silver right
+  face silver up
+  se BREAKABLE_DOOR
+  exit silver up2 ghost
+  heal
+# ---------------- the final
+person mg01 PW_SHADOW_CIPHER_GRUNT_M PHALL 8 7 down final1
+person aq01 PW_SHADOW_CIPHER_GRUNT_F PHALL 10 6 down final1
+person spenser SPENSER PHALL 8 5 down final1..phone
+person sg1 PW_SHADOW_CIPHER_GRUNT_M PHALL 7 5 down final1..key
+person sg2 PW_SHADOW_CIPHER_GRUNT_M PHALL 9 5 down final1..key
+person n PW_SIDE_N PHALL 6 10 up final1..phone
+person silver HNS_SILVER PHALL 6 5 down +final1..phone
+person partner VAR_6 PHALL 10 8 left +final1..phone
+step final1 PHALL auto at 8 10 up
+  sec "Final: MG-01"
+  say 3
+  face mg01 up
+  say 1
+  face mg01 down
+  three
+  rules palace mega
+  talk MG01 first
+  battle MG01 "No! NO! It was working!"
+  heal
+  say 1
+  shake 12
+  mv n down
+  enter silver down3 right2
+  face silver up
+  mv mg01 up
+  say 2
+  add partner
+  flash
+  flash
+  flash
+  msg "The machine flashed three times. Nothing happened."
+  mv partner left
+  say 3
+  flash
+  msg "The cables sparked and went dark. The hum stopped."
+  say 2
+  mv silver down
+  mv silver left
+  face silver up
+person mg01 PW_SHADOW_CIPHER_GRUNT_M PHALL 8 6 down final2
+person aq01 PW_SHADOW_CIPHER_GRUNT_F PHALL 10 6 down final2
+person absol mon:ABSOL PHALL 9 7 up +final2
+step final2 PHALL auto at 8 10 up
+  at silver 7 9
+  sec "Final: MG-01"
+  talk MG01B first
+  talk MG01B foelast
+  multi MG01B,AQ01 SILVER "Why?! Why won’t they LISTEN?!" "I’m not getting blamed for this."
+  add absol
+  face mg01 right
+  pause
+  exit aq01 run_down6 ghost
+  leave mg01 absol sg1 sg2
+  msg "Looker’s officers led them away."
+step key PHALL auto
+  sec "The Spirits Key"
+  heal
+  mv spenser down3
+  say
+  key 3 "Spirits Key"
+step phone OUTE auto at 45 57 down
+  pause

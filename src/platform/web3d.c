@@ -332,11 +332,13 @@ static u32 Rgba(u16 c)
 static void CopyOamSprite(const struct OamData *oam, u32 w, u32 h, u32 *out)
 {
     const u8 *tiles = gPlatformVram + 0x10000;
-    const u16 *pal = (const u16 *)(PLTT + 0x200);
+    const u16 *pal = (const u16 *)(PLTT + 0x200), *extra = NULL;
     bool32 bpp8 = oam->bpp;
     bool32 hflip = !(oam->affineMode & 1) && (oam->matrixNum & 8);
     bool32 vflip = !(oam->affineMode & 1) && (oam->matrixNum & 16);
     u32 x, y, tw = w / 8;
+    if (oam >= (const struct OamData *)OAM && oam < (const struct OamData *)OAM + OAM_ENTRIES)
+        extra = GetOamExtraPalette(oam - (const struct OamData *)OAM);
     for (y = 0; y < h; y++)
     {
         for (x = 0; x < w; x++)
@@ -355,7 +357,7 @@ static void CopyOamSprite(const struct OamData *oam, u32 w, u32 h, u32 *out)
                 const u8 *t = tiles + ((oam->tileNum + tile) & 0x3FF) * 32;
                 u8 b = t[(sy & 7) * 4 + (sx & 7) / 2];
                 px = (sx & 1) ? b >> 4 : b & 15;
-                out[y * w + x] = px ? Rgba(pal[oam->paletteNum * 16 + px]) : 0;
+                out[y * w + x] = px ? Rgba(extra ? extra[px] : pal[oam->paletteNum * 16 + px]) : 0;
             }
         }
     }

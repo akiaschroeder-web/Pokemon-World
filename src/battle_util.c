@@ -5019,7 +5019,7 @@ bool32 TryPrimalReversion(enum BattlerId battler)
     // Evolves the moment it comes out, with no Key Stone and no bond
     if (GetBattlerSide(battler) == B_SIDE_OPPONENT && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         && PW_ShadowForcesMega(TRAINER_BATTLE_PARAM.opponentA) && IsMonShadow(GetBattlerMon(battler))
-        && !HasActiveGimmick(battler)
+        && !HasActiveGimmick(battler) && !HasTrainerUsedGimmick(battler, GIMMICK_MEGA)
         && TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, GetBattlerAbility(battler)))
     {
         SetActiveGimmick(battler, GIMMICK_MEGA);
@@ -8867,7 +8867,7 @@ void ActivateMegaEvolution(enum BattlerId battler)
     enum Ability ability = GetBattlerAbility(battler);
     gLastUsedItem = gBattleMons[battler].item;
     if (IsBattlerWearingPsychoArmor(battler))   // Pokémon World: the Mewtwonite in the Psycho Armor's stomach
-        gLastUsedItem = GetPsychoArmorSlot(PSYCHO_ARMOR_STOMACH);
+        gLastUsedItem = GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_STOMACH);
     SetActiveGimmick(battler, GIMMICK_MEGA);
     SetGimmickAsActivated(battler, GIMMICK_MEGA);
 
@@ -8944,7 +8944,7 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
         .currentSpecies = gBattleMons[battler].species,
         // Pokémon World: the player's Armored Mewtwo Mega Evolves with the stone in the Psycho Armor's stomach
         .heldItem = (method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM && IsBattlerWearingPsychoArmor(battler))
-                  ? GetPsychoArmorSlot(PSYCHO_ARMOR_STOMACH) : gBattleMons[battler].item,
+                  ? GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_STOMACH) : gBattleMons[battler].item,
         .ability = ability,
         .status = gBattleMons[battler].status1,
         .gmaxFactor = GetMonData(GetBattlerMon(battler), MON_DATA_GIGANTAMAX_FACTOR),

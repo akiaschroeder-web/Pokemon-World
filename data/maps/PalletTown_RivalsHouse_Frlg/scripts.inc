@@ -21,6 +21,7 @@ PalletTown_RivalsHouse_EventScript_AlreadyReceivedTownMap::
 PalletTown_RivalsHouse_EventScript_Daisy::
 	lock
 	faceplayer
+	call_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_DaisyHome   @ Pokémon World: once, after the Frontier story
 	famechecker FAMECHECKER_DAISY, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	goto_if_set FLAG_KT_SYS_GAME_CLEAR, PalletTown_RivalsHouse_EventScript_GroomMon
 	goto_if_eq RECEIVED_TOWN_MAP, TRUE, PalletTown_RivalsHouse_EventScript_PleaseGiveMonsRest

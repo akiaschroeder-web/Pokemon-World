@@ -1,4 +1,6 @@
 #include "global.h"
+#include "pw_frontier.h"
+#include "constants/pw_frontier.h"
 #include "pokemon_world.h"
 #include "frontier_util.h"
 #include "easy_chat.h"
@@ -1784,6 +1786,14 @@ u8 GetFrontierBrainStatus(void)
 
 void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
 {
+    if (PW_FrontierRule(PWFR_RULE_ARENA | PWFR_RULE_PALACE))   // Pokémon World: the Frontier story's own Trainers (src/pw_frontier.c)
+    {
+        if (whichText == FRONTIER_PLAYER_WON_TEXT)
+            StringCopy(gStringVar4, trainerId == TRAINER_BATTLE_PARAM.opponentA ? GetTrainerALoseText() : GetTrainerBLoseText());
+        else
+            StringCopy(gStringVar4, GetTrainerWonSpeech());
+        return;
+    }
     switch (whichText)
     {
     case FRONTIER_BEFORE_TEXT:
@@ -3069,6 +3079,8 @@ enum TrainerClassID GetFrontierOpponentClass(u16 trainerId)
 {
     u8 trainerClass = 0;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
+    if (PW_FrontierRule(PWFR_RULE_ARENA | PWFR_RULE_PALACE))   // Pokémon World: the Frontier story's own Trainers
+        return GetTrainerClassFromId(trainerId);
     SetFacilityPtrsGetLevel();
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -3156,6 +3168,11 @@ void GetFrontierTrainerName(u8 *dst, u16 trainerId)
 {
     s32 i = 0;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
+    if (PW_FrontierRule(PWFR_RULE_ARENA | PWFR_RULE_PALACE))   // Pokémon World: the Frontier story's own Trainers
+    {
+        StringCopy(dst, GetTrainerNameFromId(trainerId));
+        return;
+    }
     SetFacilityPtrsGetLevel();
 
     if (trainerId == TRAINER_EREADER)

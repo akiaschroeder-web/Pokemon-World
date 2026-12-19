@@ -1,0 +1,256 @@
+{
+  "id": "MAP_PW_FRONTIER_PIKE_LOOP",
+  "name": "PwFrontier_PikeLoop",
+  "layout": "LAYOUT_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR",
+  "music": "MUS_B_PIKE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "write_specialvar_iseffect": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_PWFR_PIKE_EMMET_11",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_EMMET",
+      "x": 14,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PWFr_PIKE_P_PIKE_EMMET_11",
+      "flag": "FLAG_PWFR_VIS_START + 174"
+    },
+    {
+      "local_id": "LOCALID_PWFR_PIKE_ADAMAN_12",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_ADAMAN",
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PWFr_PIKE_P_PIKE_ADAMAN_12",
+      "flag": "FLAG_PWFR_VIS_START + 174"
+    },
+    {
+      "local_id": "LOCALID_PWFR_PIKE_EMMET_13",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_EMMET",
+      "x": 14,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PWFr_PIKE_P_PIKE_EMMET_13",
+      "flag": "FLAG_PWFR_VIS_START + 175"
+    },
+    {
+      "local_id": "LOCALID_PWFR_PIKE_ADAMAN_14",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SIDE_ADAMAN",
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PWFr_PIKE_P_PIKE_ADAMAN_14",
+      "flag": "FLAG_PWFR_VIS_START + 175"
+    },
+    {
+      "local_id": "LOCALID_PWFR_PIKE_LOST_15",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 16,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_PWFR_VIS_START + 176"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 163",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap1"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 163",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap1"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 163",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap1"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 163",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap1_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 163",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap1_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 6,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 163",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap1_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 164",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap2"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 164",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap2"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 164",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap2"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 164",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap2_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 164",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap2_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 6,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 164",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap2_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 165",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap3"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 165",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap3"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 165",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap3"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 165",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap3_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 165",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap3_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 6,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 165",
+      "var_value": "1",
+      "script": "PWFr_PIKE_lap3_Wrong"
+    }
+  ],
+  "bg_events": []
+}

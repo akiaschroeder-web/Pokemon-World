@@ -243,6 +243,7 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #include "data/trainers_swsh.h" // Pokémon World: Galar's trainers, from GALAR_TRAINERS_START
 #include "data/trainers_unova2.h" // Pokémon World: Pokémon Black 2's trainers, from UNOVA2_TRAINERS_START
 #include "data/trainers_story.h"  // Pokémon World: the Paldea and side stories' trainers, from STORY_TRAINERS_START
+#include "data/trainers_frontier.h" // Pokémon World: the Battle Frontier story's, from FRONTIER_TRAINERS_START
 #endif
 };
 #endif

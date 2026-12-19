@@ -1,0 +1,339 @@
+# The Battle Factory: every rental is a Shadow Pokémon
+chapter FACTORY open="DONE(OPENING)" lobby=FLOBBY:4:9 rentals=round1..round7c
+person wes VAR_0 OUTW 12 39 down outside
+person hugh HUGH OUTW 9 42 up +outside..desk
+step outside OUTW tiles 9,41;10,41;11,41;12,41;13,41
+  sec "Outside the Factory"
+  face player up
+  place hugh 9 46
+  enter hugh up4
+  emote hugh !
+
+  say 1
+  alt 5 "If the player is Wes: Michael’s version/Outside the Factory" 5
+  mv wes left
+  mv wes ghost up
+  se DOOR
+  rm wes
+  mv hugh face_up delay16
+  say 1
+person clerk ROCKET_F FLOBBY 4 7 down desk
+person clerk ROCKET_F FLOBBY 4 7 down round1..phone resume
+person noland NOLAND FLOBBY 9 8 down phone..end
+step desk FLOBBY talk clerk
+  sec "The desk"
+  say
+  raw call PW_Frontier_EventScript_Rentals
+
+# ---------------- round 1
+person wes VAR_0 FBATTLE 2 5 right round1
+person g1 PW_SHADOW_CIPHER_GRUNT_M FBATTLE 10 5 left round1
+person g2 PW_SHADOW_CIPHER_GRUNT_F FBATTLE 10 6 left round1
+person hugh HUGH FBATTLE 6 10 up +round1
+person smon mon:HOUNDOUR FBATTLE 8 6 left +round1
+step round1 FBATTLE auto at 2 6 right
+  sec "Round 1: you and Wes against two grunts"
+  talk F1A first alt 1 "If the player is Wes: Michael’s version/Round 1" 1
+  multi F1A,F1B WES "Hey! Those are ours!" "They’re taking them!" fixed
+  add smon
+  if SNAGGED
+    say 1
+  endif
+  enter hugh up2
+  say 2
+  mv g1 run_right2 / g2 run_right2
+  se DOOR
+  rm g1 g2
+  mv smon jump jump x
+  mv wes right4
+  mv wes down
+  pause
+  mv smon jump
+  pause
+  pause
+  face smon left
+  alt 2 "If the player is Wes: Michael’s version/Round 1" 2
+
+# ---------------- the waiting room
+person clerk ROCKET_F FPRE 6 6 down waiting..final1
+person buck SINNOH_BUCK FPRE 7 9 walk_left_and_right waiting..enter2
+person larry PW_PALDEA_LARRY FPRE 8 11 up waiting..enter2
+person avery SWSH_OLD_MAN_2 FPRE 13 12 right waiting..enter3
+person mira SINNOH_MIRA FPRE 15 12 left waiting..enter3
+step waiting FPRE auto at 8 12 up
+  sec "The waiting room"
+  say
+  say
+  heal
+step go2 FPRE auto at 8 12 up
+  ready "Rocket Attendant" "Your next opponent is waiting. Are you ready?"
+
+# ---------------- round 2
+person buck SINNOH_BUCK FBATTLE 2 6 right enter2
+person bmon mon:MAGMAR FBATTLE 4 6 right enter2
+person g3 PW_SHADOW_CIPHER_GRUNT_M FBATTLE 10 6 left enter2
+person gmon mon:GOLDUCK FBATTLE 8 6 left enter2
+step enter2 FBATTLE auto at 6 10 up
+  mv bmon jump jump jump
+  flash
+  rm bmon
+  emote buck !
+  pause
+person g4 PW_SHADOW_CIPHER_GRUNT_F FBATTLE 10 6 left round2
+step round2 FBATTLE auto at 2 6 right rewarp
+  battle F2 "Ugh! And I picked the good ones!"
+  raw call PW_Frontier_EventScript_Swap
+person larry PW_PALDEA_LARRY FPRE 7 9 down +after2..round4
+person buck SINNOH_BUCK FPRE 5 9 down +after2..round4
+step after2 FPRE auto at 8 12 up
+  sec "Round 2: you against a grunt"
+  place larry 5 6
+  place buck 5 6
+  se DOOR
+  enter larry down3 right2
+  face larry down
+  enter buck down3
+  face buck right
+  say
+  heal
+step go3 FPRE auto at 8 12 up
+  ready "Rocket Attendant" "Your next opponents are waiting. Are you ready?"
+
+# ---------------- round 3
+person hugh HUGH FBATTLE 2 5 right enter3
+person clerk2 ROCKET_F FBATTLE 6 3 down enter3
+person avery SWSH_OLD_MAN_2 FBATTLE 10 5 left enter3
+person mira SINNOH_MIRA FBATTLE 10 6 left enter3
+person wes VAR_0 FBATTLE 5 10 right +enter3
+step enter3 FBATTLE auto at 2 6 right
+  sec "Round 3: you and Hugh against Avery and Mira"
+  say
+  talk AVERY foefaint
+  talk MIRA foelast
+  multi AVERY,MIRA HUGH "I… didn’t foresee that." "Mira had so much fun!" fixed
+  raw call PW_Frontier_EventScript_Swap
+  face avery down mira up
+  say
+  face avery right
+  mv avery run_right2 / mira right2
+  rm avery mira clerk2
+  enter wes right
+  mv hugh down5
+  mv hugh right3
+  face wes left
+  face player down
+  alt 7 "If the player is Wes: Michael’s version/After round 3" 6
+  exit hugh up2 left4
+
+step go4 FPRE auto at 8 12 up
+  heal
+  ready "Rocket Attendant" "Your next opponents are waiting. Are you ready?"
+
+# ---------------- round 4
+person larry PW_PALDEA_LARRY FBATTLE 10 5 left round4
+person buck SINNOH_BUCK FBATTLE 10 6 left round4
+step round4 FBATTLE auto at 2 6 right
+  sec "Round 4: you against Larry and Buck"
+  say
+  talk BUCK foefaint
+  battle LARRY,BUCK "Well. That’s my shift done." "Huh? We lost?"
+  raw call PW_Frontier_EventScript_Swap
+  face buck up
+  face larry down
+  say
+step go5 FPRE auto at 8 12 up
+  heal
+  ready "Rocket Attendant" "Your next opponents are waiting. Are you ready?"
+
+# ---------------- round 5: outnumbered
+person clerk3 ROCKET_F FBATTLE 6 3 down round5a..kieran
+person wes VAR_0 FBATTLE 2 5 right round5a..kieran
+person h1 PW_SHADOW_CIPHER_GRUNT_M FBATTLE 12 5 left round5a
+person h2 PW_SHADOW_CIPHER_GRUNT_F FBATTLE 12 6 left round5a
+person h3 PW_SHADOW_CIPHER_GRUNT_M FBATTLE 12 7 left round5a
+person h4 PW_SHADOW_CIPHER_GRUNT_M FBATTLE 12 8 left round5a
+step round5a FBATTLE auto at 2 6 right
+  sec "Round 5: you and Wes, outnumbered"
+  say 1
+  mv h1 left2 / h2 left2 / h3 left / h4 left
+  multi F5A,F5B WES "There’s more of us!" "Next!" fixed
+  exit h1 run_right2 / h2 run_right2
+  mv h3 left up / h4 up3 left
+  multi F5C,F5D WES "They just keep taking them!" "How is she still standing?" fixed
+  exit h3 run_right2 / h4 run_right2
+  enter k1 left2 / k2 left2
+  alt 1 "If the player is Wes: Michael’s version/Round 5" 1
+  mv wes left
+  face wes right
+person k1 PW_SHADOW_CIPHER_GRUNT_M FBATTLE 10 5 left +round5a..kieran
+person k2 PW_SHADOW_CIPHER_GRUNT_F FBATTLE 10 6 left +round5a..kieran
+person hugh HUGH FBATTLE 2 7 right +round5b
+person b1 ITEM_BALL FBATTLE 8 4 down +round5b
+person b2 ITEM_BALL FBATTLE 8 5 down +round5b
+person b3 ITEM_BALL FBATTLE 8 6 down +round5b
+person b4 ITEM_BALL FBATTLE 8 7 down +round5b
+person b5 ITEM_BALL FBATTLE 8 8 down +round5b
+step round5b FBATTLE auto at 2 6 right
+  se DOOR
+  place hugh 5 10
+  enter hugh run_left3 run_up3
+  face hugh right
+  say 3
+  heal
+  talk F5E first
+  multi F5E,F5F HUGH "Forget it! Leave the balls!" "Run!" fixed
+  mv k1 run_right2 / k2 run_right2
+  rm k1 k2
+  add b1 b2 b3 b4 b5
+  mv wes right5
+  mv hugh right3
+  face hugh up
+  alt 4 "If the player is Wes: Michael’s version/Round 5" 2
+  heal
+# ---------------- round 6: Wally and Kieran, behind the court
+person kieran PW_SIDE_KIERAN FBACK 5 7 right kieran
+person wally WALLY FBACK 8 9 up kieran
+person rec PW_SHADOW_CIPHER_GRUNT_M FBACK 8 7 left kieran
+person rec2 PW_SHADOW_CIPHER_GRUNT_F FBACK 8 6 left +kieran
+person ball ITEM_BALL FBACK 7 7 down kieran
+person smon mon:PONYTA FBACK 6 8 down +kieran
+step kieran FBACK auto at 7 11 up when "KITAKAMI"
+  sec "Round 6: Wally and Kieran"
+  say
+  mv kieran right
+  pause
+  rm ball
+  say 2
+  mv wally left
+  mv wally up
+  face wally left
+  say
+  flash
+  add smon
+  mv smon down
+  mv smon left5
+  face smon right
+  pause
+  pause
+  face kieran down
+  say 2
+  face rec down
+  enter rec2 down0
+  say 1
+  mv kieran left2
+  mv kieran down2
+  face kieran right
+  talk F6A allyfaint
+  multi F6A,F6B WALLY "Fine. Keep it." "It was a waste of a ball, anyway." fixed
+  leave rec rec2
+  face wally down
+  mv smon right
+  face kieran left
+  say
+  heal
+# ---------------- round 7: the machine
+person colress PW_SIDE_COLRESS FMACH 10 3 up round7a..final1
+person steven STEVEN FMACH 5 6 left round7a..final1
+person m1 ITEM_BALL FMACH 11 7 down round7a..final1 ok
+person m2 ITEM_BALL FMACH 12 6 down round7a..final1 ok
+person m3 ITEM_BALL FMACH 3 7 down round7a..final1 ok
+person m4 ITEM_BALL FMACH 8 6 down round7a..final1 ok
+step round7a FMACH auto at 7 8 up
+  sec "Round 7: the machine"
+  se TRUCK_MOVE go
+  mv colress left3
+  mv colress right3
+  face steven left
+  say
+  face steven right
+  pause
+  mv steven down
+  mv steven right
+  face steven down
+  multi F7A,F7B STEVEN "What’s he doing in there?" "Get reinforcements!" fixed
+  face steven up
+  say 4
+  heal
+step round7b FMACH auto at 7 8 up
+  multi F7C,F7D STEVEN "He’s shutting it off!" "Somebody stop him!" fixed
+  say
+  heal
+step round7c FMACH auto at 7 8 up
+  multi F7E,F7F STEVEN "The machine…" "It’s stopped!" fixed
+  se PC_OFF
+  flash
+  mv colress left4 down2
+  face colress down steven up
+  say
+  raw special PW_FrontierReturnParty
+  fanfare HEAL
+  msg "The rentals went back in the machine, and your own team came out of it, rested and well."
+# ---------------- the Scientist
+person noland NOLAND FWORK 8 3 down final1..phone
+person ng1 PW_SHADOW_CIPHER_GRUNT_M FWORK 7 3 right final1..key
+person ng2 PW_SHADOW_CIPHER_GRUNT_F FWORK 9 3 left final1..key
+person sci SCIENTIST FWORK 6 5 up final1..phone
+person wes VAR_0 FWORK 10 6 left final1..final2
+person wes VAR_0 FWORK 13 6 left final2..phone
+person hugh HUGH FWORK 12 8 left final1..phone
+person smon mon:RAPIDASH FWORK 6 6 right +final1
+person smon mon:RAPIDASH FWORK 9 6 right final2
+person snag PW_SNAG_ARM FWORK 12 7 down +final1..phone
+person ball ITEM_BALL FWORK 9 6 down +final2
+person looker SINNOH_LOOKER FWORK 10 2 left +final2
+step final1 FWORK auto at 8 8 up
+  sec "Final: the Scientist"
+  say 2
+  face sci down
+  say 1
+  face sci right
+  multi F8S,F8G WES "A setback. Note it down." "He’s too strong!"
+  flash
+  add smon
+  mv smon run_right3
+  se M_HEADBUTT go
+  shake 6
+  mv wes run_right3
+  face wes left
+  add snag
+  say 2
+  alt 1 "If the player is Wes: Michael’s version/Final" 1
+step final2 FWORK auto at 8 8 up
+  face hugh up
+  pause
+  rm snag
+  heal
+  multi F9S,F9G HUGH "That… isn’t in my notes." "Boss! We can’t hold them!"
+  mv ng1 run_left4 / ng2 up
+  rm ng1 ng2
+  mv hugh left3
+  mv hugh up
+  say 1
+  se BALL_THROW
+  flash
+  rm smon
+  add ball
+  se BALL_BOUNCE_1
+  delay 24
+  se BALL_BOUNCE_1
+  delay 24
+  se BALL_BOUNCE_1
+  delay 24
+  fanfare OBTAIN_ITEM
+  rm ball
+  say 2
+  enter looker left5 down3
+  face looker right
+  say 1
+  leave sci looker
+step key FWORK auto at 8 8 up
+  sec "The Knowledge Key"
+  mv noland down4
+  say 2
+  key 0 "Knowledge Key"
+  say 1
+step phone OUTW auto at 11 40 down
+  if KEYS == 1
+    phone
+    say
+  endif

@@ -17,7 +17,7 @@
 //   ["state"]                              print the running tasks and callbacks
 //   ["audio", "name", frames, "KeyZ"]      record the game's sound for a while: name.wav, plus its loudness
 //                                          (optionally pressing a key every 20 frames meanwhile)
-//   ["play", "tag", maxFrames, winAfter]  press A through scenes, with screenshots, until the player can move again;
+//   ["play", "tag", maxFrames, winAfter, stopIn]  press A through scenes, with screenshots, until the player can move again;
 //                                          a battle is won (Web_DebugWinBattle) after winAfter frames
 //   ["audioinfo"]                          print the Web Audio state (output mode, context state, queue)
 // env AUDIOLOG=1: the page logs the sound's loudness once a second ("[audio] frame N rms ...").
@@ -117,7 +117,7 @@ fs.mkdirSync(out, { recursive: true });
     // (set here: shell.html replaces a Module object made before the page's scripts run)
     if (process.env.AUDIOLOG) await page.evaluate(() => { Module.pwAudioLog = true; });
     for (const st of steps) {
-      const [op, a, b, c] = st;
+      const [op, a, b, c, d] = st;
       if (op === 'wait') await waitFrames(a);
       else if (op === 'call') await page.evaluate(([f, x]) => Module['_' + f](x), [a, b]); // e.g. Web_DebugWindows (prints)
       else if (op === 'savefile') { // write the game's stored save (localStorage) to outdir/<a>
@@ -207,7 +207,7 @@ fs.mkdirSync(out, { recursive: true });
           await hold(a, 3); await waitFrames(17);
         }
       } else if (op === 'play') {
-        const s0 = await state(), max = b || 9000, winAfter = c || 900;
+        const s0 = await state(), max = b || 9000, winAfter = c || 900, stopIn = d || 0;
         let i = 1, idle = 0, fight = 0, wins = 0, last = s0.frame, picked = 0;
         for (;;) {
           const s = await state();
@@ -217,7 +217,8 @@ fs.mkdirSync(out, { recursive: true });
           if (cb.includes('BattleMainCB')) {
             idle = 0;
             fight += s.frame - last;
-            if (fight > winAfter) { await page.evaluate(() => Module._Web_DebugWinBattle(1)); fight = -600; wins++; }
+            if (stopIn && wins === stopIn - 1 && fight > 900) { console.log(`play ${a}: stopped in battle ${stopIn}`); break; }
+            if (fight > winAfter) { await page.evaluate((o) => Module._Web_DebugWinBattle(o), wins + 1 === +process.env.LOSEAT ? 2 : 1); fight = -600; wins++; }
           } else {
             fight = 0;
             idle = cb.includes('CB2_Overworld') && !(await page.evaluate(() => Module._Web_PlayerBusy())) ? idle + 1 : 0;
@@ -227,10 +228,10 @@ fs.mkdirSync(out, { recursive: true });
           await page.locator('#screen-stack').screenshot({ path: path.join(out, `${a}${String(i++).padStart(3, '0')}.png`), timeout: 5000 });
           // the party menu before a multi battle: the first three Pokémon, then Confirm (the cursor goes there itself)
           const choosing = s.tasks.some((f) => (table[f] || '').includes('Task_HandleChooseMonInput'));
-          if (!cb.includes('BattleMainCB') && choosing && picked > 0 && picked < 3) { await hold('ArrowDown', 3); await waitFrames(12); }
-          if (!idle) await hold('KeyZ', 3);
+          if (!cb.includes('BattleMainCB') && choosing && picked > 0 && picked < 3) { await hold('ArrowDown', 6); await waitFrames(24); }
+          if (!idle) await hold('KeyZ', choosing ? 6 : 3);
           if (choosing && !cb.includes('BattleMainCB')) picked = picked >= 3 ? 0 : picked + 1;
-          await waitFrames(30);
+          await waitFrames(choosing ? 45 : 30);
         }
       } else if (op === 'until') {
         const max = b || 3000;

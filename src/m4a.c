@@ -106,8 +106,11 @@ void m4aSongNumStart(u16 n)
     const struct MusicPlayer *mplayTable = gMPlayTable;
     const struct Song *songTable = gSongTable;
     const struct Song *song = &songTable[n];
-    const struct MusicPlayer *mplay = &mplayTable[song->ms];
+    const struct MusicPlayer *mplay;
 
+    if (n >= 0xFF00)    // Pokémon World: a pan given as a song: there's none
+        return;
+    mplay = &mplayTable[song->ms];
     MPlayStart(mplay->info, song->header);
 }
 

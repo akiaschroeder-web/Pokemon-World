@@ -5,6 +5,7 @@ PalletTown_House2_Hns_MapScripts::
 PalletTown_House2_Hns_EventScript_Daisy::
 	lock
 	faceplayer
+	call_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_DaisyHome   @ Pokémon World: once, after the Frontier story
 	goto_if_unset FLAG_HIDE_CINNABAR_BLUE, PalletTown_House2_Hns_EventScript_Blue
 	goto_if_unset FLAG_DAILY_DAISY_GROOMED, PalletTown_House2_Hns_EventScript_DaisyGrooming
 	msgbox PalletTown_House2_Hns_Text_AlreadyGroomed, MSGBOX_DEFAULT

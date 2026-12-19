@@ -1,0 +1,92 @@
+# The story's copies of the Battle Frontier's maps: alias, the map copied, options
+#   entry=ALIAS:x:y  where a battle lost there leads     keep=..  objects that stay (by script)    signs  its signs stay
+#   join=ALIAS:side  connected to that copy              own      not where warps to the original go (another use of the room)
+#   name=..          PwFrontier_<name>                   warps=none   exit=x,y;x,y:ALIAS:x:y  tiles that lead out
+OUTW BattleFrontier_OutsideWest entry=OUTE:4:52 signs join=OUTE:right keep=BattleFrontier_OutsideWest_EventScript_FerryAttendant,LOCALID_FRONTIER_SS_TIDAL
+OUTE BattleFrontier_OutsideEast entry=OUTE:4:52 signs join=OUTW:left
+GATE BattleFrontier_ReceptionGate
+CENTER BattleFrontier_PokemonCenter_1F keep=BattleFrontier_PokemonCenter_1F_EventScript_Nurse
+MART BattleFrontier_Mart
+SCOTT BattleFrontier_ScottsHouse entry=OUTW:44:6
+# the Battle Factory
+FLOBBY BattleFrontier_BattleFactoryLobby entry=OUTW:11:40
+FPRE BattleFrontier_BattleFactoryPreBattleRoom entry=OUTW:11:40
+FBATTLE BattleFrontier_BattleFactoryBattleRoom entry=OUTW:11:40
+FBACK BattleFrontier_BattleFactoryPreBattleRoom own name=FactoryBackRoom entry=OUTW:11:40
+FMACH CinnabarIsland_PokemonLab_ExperimentRoom_Frlg own name=FactoryMachine entry=OUTW:11:40 warps=none music=MUS_AQUA_MAGMA_HIDEOUT
+FWORK RustboroCity_DevonCorp_2F own name=FactoryWorkshop entry=OUTW:11:40 warps=none music=MUS_B_FACTORY
+# the Lounges
+LOUNGE1 BattleFrontier_Lounge1 entry=OUTE:4:45
+LOUNGE2 BattleFrontier_Lounge2 entry=OUTW:45:45
+LOUNGE3 BattleFrontier_Lounge3 entry=OUTE:65:32
+LOUNGE4 BattleFrontier_Lounge4 entry=OUTW:53:45
+LOUNGE5 BattleFrontier_Lounge5 entry=OUTE:22:52
+LOUNGE6 BattleFrontier_Lounge6 entry=OUTE:5:9
+LOUNGE7 BattleFrontier_Lounge7 entry=OUTW:5:21
+LOUNGE8 BattleFrontier_Lounge8 entry=OUTE:14:52
+LOUNGE9 BattleFrontier_Lounge9 entry=OUTE:21:46
+# the Battle Arena
+ALOBBY BattleFrontier_BattleArenaLobby entry=OUTE:39:31
+ACOURT BattleFrontier_BattleArenaBattleRoom entry=OUTE:39:31
+ACORR BattleFrontier_BattleArenaCorridor entry=OUTE:39:31
+AHOLD VeilstoneCity_GalacticWarehouse own name=ArenaHoldingRoom entry=OUTE:39:31 warps=none music=MUS_AQUA_MAGMA_HIDEOUT
+ASTORE SSTidalLowerDeck own name=ArenaStoreRoom entry=OUTE:39:31 warps=none music=MUS_AQUA_MAGMA_HIDEOUT
+ADRESS BattleFrontier_BattleDomePreBattleRoom own name=ArenaDressingRoom entry=OUTE:39:31 warps=none
+# the Battle Dome
+DLOBBY BattleFrontier_BattleDomeLobby entry=OUTW:19:19
+DSTAGE BattleFrontier_BattleDomeBattleRoom entry=OUTW:19:19
+DCORR BattleFrontier_BattleDomeCorridor entry=OUTW:19:19
+DSTAND BattleFrontier_BattleDomeBattleRoom own name=DomeStands entry=OUTW:19:19 warps=none
+DWINGS BattleFrontier_BattleDomeBattleRoom own name=DomeWings entry=OUTW:19:19 warps=none
+DUNDER RocketHideout_B4F_Frlg own name=DomeUnderStage entry=OUTW:19:19 warps=none music=MUS_AQUA_MAGMA_HIDEOUT
+# the Battle Palace
+PLOBBY BattleFrontier_BattlePalaceLobby entry=OUTE:45:57
+PCOURT BattleFrontier_BattlePalaceBattleRoom entry=OUTE:45:57
+PHALL BattleFrontier_BattlePalaceCorridor entry=OUTE:45:57
+PWOOD ThreeIsland_BerryForest_Frlg own name=PalaceWoods entry=OUTE:45:57 warps=none
+PCELLAR PokemonMansion_B1F_Frlg own name=PalaceCellar entry=OUTE:45:57 warps=none music=MUS_AQUA_MAGMA_HIDEOUT
+# around the island
+NIGHT BattleFrontier_ScottsHouse own name=BaseNight entry=OUTW:44:6 warps=none weather=WEATHER_SHADE
+ROOF TrainerTower_Roof_Frlg own name=ExchangeRoof entry=OUTE:10:29 warps=none
+CAVE ArtisanCave_B1F own name=ArtisanCaveStory entry=OUTE:30:17 warps=none
+# the Battle Pike
+KLOBBY BattleFrontier_BattlePikeLobby entry=OUTW:42:30
+K3 BattleFrontier_BattlePikeThreePathRoom entry=OUTW:42:30 warps=none keep=
+KROOM BattleFrontier_BattlePikeRoomNormal entry=OUTW:42:30 warps=none keep=
+KLOOP BattleFrontier_BattleDomeCorridor own name=PikeLoop entry=OUTW:42:30 warps=none music=MUS_B_PIKE keep=
+KLEVER BattleFrontier_BattlePikeThreePathRoom own name=PikeLevers entry=OUTW:42:30 warps=none keep=
+KRIFT BattleFrontier_BattlePikeThreePathRoom own name=PikeRift entry=OUTW:42:30 warps=none keep=
+KFINAL BattleFrontier_BattlePikeThreePathRoom own name=PikeLastRoom entry=OUTW:42:30 warps=none keep=
+# the Battle Pyramid
+YLOBBY BattleFrontier_BattlePyramidLobby entry=OUTE:58:16
+YFLOOR BattleFrontier_BattlePyramidLobby own name=PyramidFloor layout=LAYOUT_PW_FRONTIER_PYRAMID_FLOOR entry=OUTE:58:16 warps=none music=MUS_B_PYRAMID keep=
+YWORK RustboroCity_DevonCorp_2F own name=PyramidWorkshop entry=OUTE:58:16 warps=none music=MUS_B_PYRAMID keep=
+# the Battle Tower
+TLOBBY BattleFrontier_BattleTowerLobby entry=OUTE:16:17
+TLIFT BattleFrontier_BattleTowerElevator entry=TLIFT:2:4 warps=none keep=
+T1 BattleFrontier_BattleTowerBattleRoom name=TowerStop1 entry=T1:5:6 warps=none keep=
+T2 BattleFrontier_BattleTowerBattleRoom own name=TowerStop2 entry=T2:5:6 warps=none keep=
+T3 BattleFrontier_BattleTowerBattleRoom own name=TowerStop3 entry=T3:5:6 warps=none keep=
+TSTORE VeilstoneCity_GalacticWarehouse own name=TowerStoreRoom entry=TSTORE:13:9 warps=none music=MUS_B_TOWER keep=
+T5 BattleFrontier_BattleTowerBattleRoom own name=TowerStop5 entry=T5:5:6 warps=none keep=
+T6 BattleFrontier_BattleTowerBattleRoom own name=TowerStop6 entry=T6:5:6 warps=none keep=
+T7 BattleFrontier_BattleTowerBattleRoom own name=TowerStop7 entry=T7:5:6 warps=none keep=
+T8 BattleFrontier_BattleTowerBattleRoom own name=TowerStop8 entry=T8:5:6 warps=none keep=
+T9 BattleFrontier_BattleTowerBattleRoom own name=TowerStop9 entry=T9:5:6 warps=none keep=
+T10 BattleFrontier_BattleTowerBattleRoom own name=TowerStop10 entry=T10:5:6 warps=none keep=
+T11 BattleFrontier_BattleTowerBattleRoom own name=TowerStop11 entry=T11:5:6 warps=none keep=
+T12 BattleFrontier_BattleTowerBattleRoom own name=TowerStop12 entry=T12:5:6 warps=none keep=
+T13 BattleFrontier_BattleTowerBattleRoom own name=TowerStop13 entry=T13:5:6 warps=none keep=
+T14 BattleFrontier_BattleTowerBattleRoom own name=TowerStop14 entry=T14:5:6 warps=none keep=
+T15 BattleFrontier_BattleTowerBattleRoom own name=TowerStop15 entry=T15:5:6 warps=none keep=
+T16 BattleFrontier_BattleTowerBattleRoom own name=TowerStop16 entry=T16:5:6 warps=none keep=
+T17 BattleFrontier_BattleTowerBattleRoom own name=TowerStop17 entry=T17:5:6 warps=none keep=
+TREST BattleFrontier_BattleTowerLobby own name=TowerRest entry=TREST:6:8 warps=none keep=
+THALL BattleFrontier_BattleTowerMultiCorridor own name=TowerLastHall entry=THALL:3:3 warps=none keep=
+TTOP BattleFrontier_BattleTowerMultiPartnerRoom own name=TowerTop entry=TTOP:10:8 warps=none weather=WEATHER_SHADE music=MUS_NONE keep=
+TROOF BattleFrontier_BattleTowerMultiPartnerRoom own name=TowerRoof layout=LAYOUT_PW_FRONTIER_TOWER_ROOF entry=TROOF:10:8 warps=none weather=WEATHER_SHADE music=MUS_NONE keep=
+# the game's own maps (no copies): after the story
+ISLE OneIsland_PokemonCenter_1F_Frlg orig
+WEST BattleFrontier_OutsideWest orig
+EAST BattleFrontier_OutsideEast orig
+HOME PalletTown_PlayersHouse_2F_Frlg orig

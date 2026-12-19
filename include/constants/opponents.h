@@ -1953,11 +1953,16 @@
 #include "constants/opponents_story.h"
 #define STORY_TRAINERS_END         (STORY_TRAINERS_START + STORY_TRAINERS_COUNT - 1)
 
-#define TRAINERS_COUNT_EMERALD     (STORY_TRAINERS_END + 1)
+// Pokémon World: the Battle Frontier story's trainers (tools/pokemon_world/frontier_story/trainers.py): no defeat flags
+#define FRONTIER_TRAINERS_START    (STORY_TRAINERS_END + 1)
+#include "constants/opponents_frontier.h"
+#define FRONTIER_TRAINERS_END      (FRONTIER_TRAINERS_START + FRONTIER_TRAINERS_COUNT - 1)
+
+#define TRAINERS_COUNT_EMERALD     (FRONTIER_TRAINERS_END + 1)
 // Pokémon World: the Battle Subway's opponents (Pokémon Black's subway trainers, built for each battle
 // by src/bw_cmds_b.inc; GetTrainerStructFromId returns those). Not in gTrainers: no trainer flags.
-#define TRAINER_BW_SUBWAY_A        (STORY_TRAINERS_END + 1)
-#define TRAINER_BW_SUBWAY_B        (STORY_TRAINERS_END + 2)
+#define TRAINER_BW_SUBWAY_A        (FRONTIER_TRAINERS_END + 1)
+#define TRAINER_BW_SUBWAY_B        (FRONTIER_TRAINERS_END + 2)
 #define MAX_TRAINERS_COUNT_EMERALD 4096
 
 #if IS_FRLG

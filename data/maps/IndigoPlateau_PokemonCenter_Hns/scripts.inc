@@ -61,6 +61,7 @@ IndigoPlateau_Hns_Text_CooltrainerM:
 IndigoPlateau_Hns_EventScript_Silver::
 	lock
 	faceplayer 
+	call_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_SilverVisits   @ Pokémon World: once, after the Frontier story
 	goto_if_set FLAG_DAILY_BEAT_SILVER, IndigoPlateau_Hns_EventScript_SilverBeat
 	msgbox IndigoPlateau_Hns_Text_RivalEntrance1, MSGBOX_DEFAULT
 	call_if_eq VAR_HNS_STARTER_MON, 0, IndigoPlateau_Hns_Silver_Battle_Cyndaquil

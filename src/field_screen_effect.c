@@ -1070,6 +1070,46 @@ void AnimateFlash(u8 newFlashLevel)
     LockPlayerFieldControls();
 }
 
+// Pokémon World: special, the light round the player goes to level VAR_0x8004 (0: none of it dark), darker or
+// brighter, and the script waits for it (animateflash only ever gets brighter, and never ends if it doesn't)
+static void Task_PwLight(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s32 radius = data[0], dest = data[1];
+
+    if (radius < dest)
+        radius = min(radius + 4, dest);
+    else
+        radius = max(radius - 4, dest);
+    data[0] = radius;
+    CpuFastFill(0, gScanlineEffectRegBuffers[0], 480 * 4);   // (the rows it no longer reaches)
+    SetFlashScanlineEffectWindowBoundaries(gScanlineEffectRegBuffers[0], DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, radius);
+    CpuFastSet(&gScanlineEffectRegBuffers[0], &gScanlineEffectRegBuffers[1], 480);
+    if (radius != dest)
+        return;
+    if (data[2])
+        ScanlineEffect_Stop();
+    ScriptContext_Enable();
+    DestroyTask(taskId);
+}
+
+void PW_FrontierLight(void)
+{
+    u32 cur = GetFlashLevel(), level = min(gSpecialVar_0x8004, (u32)gMaxFlashLevel);
+    u8 taskId = CreateTask(Task_PwLight, 80);
+
+    gTasks[taskId].data[0] = sFlashLevelToRadius[cur];
+    gTasks[taskId].data[1] = sFlashLevelToRadius[level];
+    gTasks[taskId].data[2] = (level == 0);
+    if (cur == 0 && level != 0)
+    {
+        SetFlashScanlineEffectWindowBoundaries(gScanlineEffectRegBuffers[0], DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[0]);
+        CpuFastSet(&gScanlineEffectRegBuffers[0], &gScanlineEffectRegBuffers[1], 480);
+        ScanlineEffect_SetParams(sFlashEffectParams);
+    }
+    SetFlashLevel(level);
+}
+
 void WriteFlashScanlineEffectBuffer(u8 flashLevel)
 {
     if (flashLevel)

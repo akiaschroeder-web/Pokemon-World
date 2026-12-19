@@ -1,0 +1,12 @@
+opening
+factory
+arena
+island
+dome
+palace
+pike
+pyramid
+lounges
+tower
+top
+after

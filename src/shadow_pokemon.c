@@ -1,5 +1,6 @@
 // Pokémon World: Shadow Pokémon, with Pokémon XD's rules. See include/shadow_pokemon.h.
 #include "global.h"
+#include "pw_frontier.h"
 #include "constants/abilities.h"
 #include "battle.h"
 #include "battle_controllers.h"
@@ -412,6 +413,7 @@ bool32 CanSnagInBattle(void)
 {
     return (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
+        && !PW_FrontierNoSnag()
         && CheckBagHasItem(ITEM_SNAG_ARM, 1)
         && GetSnagTargetBattler() != MAX_BATTLERS_COUNT;
 }

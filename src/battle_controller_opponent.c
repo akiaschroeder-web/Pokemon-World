@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "pw_story.h"
 #include "battle.h"
 #include "battle_ai_switch.h"
@@ -352,7 +353,7 @@ static u32 OpponentGetTrainerPicId(enum BattlerId battlerId)
             trainerPicId = GetTrainerHillTrainerFrontSpriteId(TRAINER_BATTLE_PARAM.opponentA);
         }
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
+    else if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER && !PW_FrontierRule(PWFR_RULE_ARENA | PWFR_RULE_PALACE))
     {
         if (gBattleTypeFlags & (BATTLE_TYPE_TWO_OPPONENTS | BATTLE_TYPE_TOWER_LINK_MULTI))
         {
@@ -466,6 +467,7 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
         else
         {
             PW_StarBattleForceMove(battler);   // Pokémon World: Pokéstar Studios: the move the player's line called for
+            PW_FrontierForceMove(battler);     // Giovanni's Mewtwo: "Become everything"
             SetFinalChosenTarget(battler, FALSE);
         }
         BtlController_Complete(battler);

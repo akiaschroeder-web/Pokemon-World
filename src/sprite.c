@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_player_avatar.h"
 #include "platform/web3d.h"
 #include "sprite.h"
 #include "main.h"
@@ -277,6 +278,117 @@ static u16 sSpriteTileRanges[MAX_SPRITES][2];
 static struct AffineAnimState sAffineAnimStates[OAM_MATRIX_COUNT];
 static u16 sSpritePaletteTags[16];
 
+// Pokémon World: palettes for when all 16 are taken (a crowd of people). The web port draws with them (src/platform/
+// gba_fast_draw.c); they take the same fades, weather and time of day as the player's own palette (LatchExtraPalettes)
+#define EXTRA_PALS 48
+static EWRAM_DATA u16 sExtraPals[EXTRA_PALS][16] = {0};
+static EWRAM_DATA u16 sExtraPalTags[EXTRA_PALS] = {0};
+static EWRAM_DATA u16 sExtraPalsShown[EXTRA_PALS][16] = {0};
+static EWRAM_DATA u8 sExtraPalLast = 0;                 // the last one loaded or asked for, + 1
+static EWRAM_DATA u8 sOamExtraPal[OAM_ENTRIES] = {0};       // being built
+static EWRAM_DATA u8 sOamExtraPalShown[OAM_ENTRIES] = {0};  // on the screen
+static EWRAM_DATA u8 sBuildingExtraPal = 0;
+
+static u32 FindExtraPalette(u16 tag)
+{
+    u32 i;
+
+    for (i = 0; i < EXTRA_PALS; i++)
+        if (sExtraPalTags[i] == tag && tag != TAG_NONE && tag != 0)
+            return sExtraPalLast = i + 1;
+    return 0;
+}
+
+static void LoadExtraSpritePalette(const struct SpritePalette *palette)
+{
+    u32 i, n, next = sExtraPalLast;
+
+    if (gMain.inBattle || FindExtraPalette(palette->tag) != 0)
+        return;
+    for (n = 0; n < EXTRA_PALS; n++)
+    {
+        u32 slot = (next + n) % EXTRA_PALS;
+        for (i = 0; i < MAX_SPRITES; i++)
+            if (gSprites[i].inUse && gSprites[i].extraPal == slot + 1)
+                break;
+        if (i != MAX_SPRITES)
+            continue;
+        memcpy(sExtraPals[slot], palette->data, PLTT_SIZE_4BPP);
+        sExtraPalTags[slot] = palette->tag;
+        sExtraPalLast = slot + 1;
+        return;
+    }
+}
+
+// what LoadSpritePalette (or the like) returned: one of the 16, or the extra one it loaded instead
+void SetSpritePaletteNum(struct Sprite *sprite, u32 paletteNum)
+{
+    sprite->oam.paletteNum = paletteNum;
+    sprite->extraPal = paletteNum < 16 ? 0 : sExtraPalLast;
+}
+
+u16 GetLoadedSpritePaletteTag(u32 paletteNum)
+{
+    if (paletteNum < 16)
+        return sSpritePaletteTags[paletteNum];
+    return sExtraPalLast ? sExtraPalTags[sExtraPalLast - 1] : TAG_NONE;
+}
+
+const u16 *GetOamExtraPalette(u32 oamIndex)
+{
+    return sOamExtraPalShown[oamIndex] ? sExtraPalsShown[sOamExtraPalShown[oamIndex] - 1] : NULL;
+}
+
+// the colours as they are on the screen: what has been done to the player's palette, done to each of them
+static void LatchExtraPalettes(void)
+{
+    u32 i, k, c, ref = 0;
+    s32 from[3][2], to[3][2];
+    const u16 *was, *is;
+    bool32 any = FALSE, flat;
+
+    memcpy(sOamExtraPalShown, sOamExtraPal, sizeof(sOamExtraPal));
+    for (i = 0; i < OAM_ENTRIES && !any; i++)
+        any = sOamExtraPalShown[i] != 0;
+    if (!any)
+        return;
+    if (gPlayerAvatar.spriteId < MAX_SPRITES && gSprites[gPlayerAvatar.spriteId].inUse && !gSprites[gPlayerAvatar.spriteId].extraPal)
+        ref = gSprites[gPlayerAvatar.spriteId].oam.paletteNum;
+    was = &gPlttBufferUnfaded[OBJ_PLTT_ID(ref)];
+    is = &gPlttBufferFaded[OBJ_PLTT_ID(ref)];
+    for (c = 0; c < 3; c++)
+    {
+        from[c][0] = 32;
+        from[c][1] = -1;
+        for (k = 1; k < 16; k++)
+        {
+            s32 v = (was[k] >> (c * 5)) & 31, w = (is[k] >> (c * 5)) & 31;
+            if (v < from[c][0])
+                from[c][0] = v, to[c][0] = w;
+            if (v > from[c][1])
+                from[c][1] = v, to[c][1] = w;
+        }
+    }
+    flat = from[0][0] == from[0][1] && from[1][0] == from[1][1] && from[2][0] == from[2][1];
+    for (i = 0; i < EXTRA_PALS; i++)
+    {
+        for (k = 0; k < 16; k++)
+        {
+            u32 out = 0;
+            for (c = 0; c < 3; c++)
+            {
+                s32 v = (sExtraPals[i][k] >> (c * 5)) & 31, range = from[c][1] - from[c][0];
+                if (flat)
+                    v = to[c][0];       // (the whole palette one colour: a screen being set up)
+                else if (range > 0)
+                    v = to[c][0] + ((v - from[c][0]) * (to[c][1] - to[c][0]) * 2 + range) / (range * 2);
+                out |= (u32)(v < 0 ? 0 : v > 31 ? 31 : v) << (c * 5);
+            }
+            sExtraPalsShown[i][k] = out;
+        }
+    }
+}
+
 // iwram common
 COMMON_DATA u32 gOamMatrixAllocBitmap = 0;
 COMMON_DATA u8 gReservedSpritePaletteCount = 0;
@@ -445,8 +557,10 @@ void BuildOamBuffer(void)
 #ifdef PLATFORM_WEB
     Web3D_BeginOamBuffer();
 #endif
+    memset(sOamExtraPal, 0, sizeof(sOamExtraPal));
     for (i = 0, oamIndex = 0; i < toSort; i++)
     {
+        sBuildingExtraPal = gSprites[spritePriorities[i] & 0xFF].extraPal;
 #ifdef PLATFORM_WEB
         u16 firstOam = oamIndex;
 #endif
@@ -456,6 +570,8 @@ void BuildOamBuffer(void)
         Web3D_MarkOam(&gSprites[spritePriorities[i] & 0xFF], firstOam, oamIndex);
 #endif
     }
+
+    sBuildingExtraPal = 0;
 
     for (i = oamIndex; i < sOamDummyIndex; i++)
         gMain.oamBuffer[i] = gDummyOamData;
@@ -618,6 +734,8 @@ u32 CreateSpriteAt(u32 index, const struct SpriteTemplate *template, s16 x, s16 
 
     if (template->paletteTag != TAG_NONE)
         sprite->oam.paletteNum = IndexOfSpritePaletteTag(template->paletteTag);
+        if (sprite->oam.paletteNum == 15 && IndexOfSpritePaletteTag(template->paletteTag) == 0xFF)   // Pokémon World
+            sprite->extraPal = FindExtraPalette(template->paletteTag);
 
     return index;
 }
@@ -676,6 +794,7 @@ void LoadOam(void)
     if (!gMain.oamLoadDisabled)
     {
         CpuCopy32(gMain.oamBuffer, (void *)OAM, sizeof(gMain.oamBuffer));
+        LatchExtraPalettes();
 #ifdef PLATFORM_WEB
         Web3D_LatchOam();
 #endif
@@ -1750,7 +1869,10 @@ u32 LoadSpritePalette(const struct SpritePalette *palette)
         }
         
         if (index == 0xFF)
-            return 0xFF;
+            {
+                LoadExtraSpritePalette(palette);   // Pokémon World
+                return 0xFF;
+            }
     }
 
     sSpritePaletteTags[index] = palette->tag;
@@ -1922,6 +2044,7 @@ static bool32 AddToOamBuffer(u16 *oamIndex, const struct OamData *oam, bool32 co
         return TRUE;
 
     gMain.oamBuffer[*oamIndex] = *oam;
+    sOamExtraPal[*oamIndex] = sBuildingExtraPal;
     (*oamIndex)++;
 
     if (copyToObjWin)

@@ -1,0 +1,64 @@
+# Emma's call, the docks, the base, the Tower's door
+chapter CALL open="(gPwExtraSave.frontierWalk >= 100 && AllRegions() && !FINISHED)"
+step call OUTW enter outdoors
+  sec "Emma’s call"
+  phone
+  say
+  set PWFR_STARTED
+chapter OPENING open="STARTED"
+person blue BLUE OUTW 21 66 right docks..base
+person t1 COOLTRAINER_M OUTW 23 66 left docks
+person t2 COOLTRAINER_F OUTW 23 67 left docks
+person t3 BLACK_BELT OUTW 24 66 left docks
+person t4 PICNICKER OUTW 24 67 left docks
+person looker1 SINNOH_LOOKER OUTW 16 66 left docks
+person g1 PW_SHADOW_CIPHER_GRUNT_M OUTW 15 66 left docks
+person g2 PW_SHADOW_CIPHER_GRUNT_F OUTW 15 67 left docks
+person leon SWSH_PROF_OAK OUTW 28 66 left +docks
+person zard mon:CHARIZARD OUTW 29 66 left +docks
+person emma PW_SHADOW_EMMA OUTW 12 66 right +docks
+person looker SINNOH_LOOKER OUTW 11 67 right +docks
+person anabel PW_FR_ANABEL OUTW 11 66 right +docks
+step docks OUTW auto anymap at 19 67 right
+  sec "The docks"
+  mvgo looker1 left4 / g1 left4 / g2 left4
+  delay 90
+  rm looker1 g1 g2
+  face blue right
+  say 1
+  face blue left
+  say 1
+  cry CHARIZARD
+  enter leon left2 / zard left2
+  face blue right t1 right t2 right t3 right t4 right
+  mv t4 right2 face_up / t3 right
+  say 2
+  mv t3 down
+  mv t4 run_right3 / t3 run_right3
+  rm t3 t4
+  enter emma run_right6 / looker run_right6 / anabel run_right6
+  face player left
+  say 2
+  if FlagGet(FLAG_SYS_TOWER_SILVER)
+  say 1
+  endif
+  say 2
+person mable PW_KALOS_MABLE SCOTT 3 3 down base..ever when="!FINISHED" idle="Pick a facility. I’ve got the board." name=Mable
+person scott SCOTT SCOTT 0 2 up base..ever when="!FINISHED"
+person emma PW_SHADOW_EMMA SCOTT 1 4 right base..ever when="!FINISHED"
+person anabel PW_FR_ANABEL SCOTT 4 4 left base..ever when="!FINISHED"
+step base SCOTT auto at 2 6 up
+  sec "The base"
+  say 1
+  say 6
+person silver HNS_SILVER OUTE 20 15 left tower..end ok
+step tower OUTE tiles 15,17;16,17;17,17;14,17;18,17
+  sec "The Tower door"
+  mv player face_up
+  msg "The door is shut. Six locks are set into it, and all six are empty."
+  se PC_ON
+  say
+  se PC_OFF
+  emote silver x
+  say 1
+  exit silver down2 left run_down4

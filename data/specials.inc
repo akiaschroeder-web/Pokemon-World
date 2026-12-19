@@ -762,6 +762,20 @@ gSpecials::
 	def_special PW_ShadowGiveShadowMon
 	def_special PW_ShadowMakeWildShadow
 	def_special PW_ShadowWildSnagged
+	def_special PW_FrontierGoToStep
+	def_special PW_FrontierTakeChosen
+	def_special PW_FrontierThreeOnly
+	def_special PW_FrontierLight
+	def_special PW_FrontierGrey
+	def_special PW_FrontierMonTaken
+	def_special PW_FrontierMonBack
+	def_special PW_FrontierChooseTwo
+	def_special PW_FrontierRestoreParty
+	def_special PW_FrontierRent
+	def_special PW_FrontierKeepRentals
+	def_special PW_FrontierReturnParty
+	def_special PW_FrontierSwapMenu
+	def_special PW_FrontierSwap
 	def_special PW_ShadowSilverStarter
 	def_special PW_ShadowHasShadowSpecies
 	def_special PW_ShadowMetLugia

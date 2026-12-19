@@ -234,6 +234,8 @@ extern const u8 BattleScript_SuccessBallThrow[];
 extern const u8 BattleScript_SuccessSnag[]; // Pokémon World
 extern const u8 BattleScript_PwShadowTalkRet[];
 extern const u8 BattleScript_PwShadowTalkEnd[];
+extern const u8 BattleScript_PwVesperSteals[];
+extern const u8 BattleScript_PwFrontierAura[];
 extern const u8 BattleScript_PwStarTalkRet[];   // Pokémon World: Pokéstar Studios (src/bw_cmds_i.inc)
 extern const u8 BattleScript_PwStarTalkEnd[];
 extern const u8 BattleScript_PwStarTalkDone[];

@@ -707,7 +707,10 @@ void AnimTask_ThrowBall(u8 taskId)
     u8 spriteId;
 
     enum PokeBall ballId = ItemIdToBallId(gLastUsedItem);
-    spriteId = CreateSprite(&gPokeBalls[ballId].spriteTemplate, 32, 80, 29);
+    if (IsOnPlayerSide(gBattleAnimTarget))     // Pokémon World: Vesper's, at the player's Pokémon
+        spriteId = CreateSprite(&gPokeBalls[ballId].spriteTemplate, 216, 40, 29);
+    else
+        spriteId = CreateSprite(&gPokeBalls[ballId].spriteTemplate, 32, 80, 29);
     gSprites[spriteId].sDuration = 34;
     gSprites[spriteId].sTargetX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
     gSprites[spriteId].sTargetY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) - 16;

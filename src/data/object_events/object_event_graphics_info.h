@@ -4433,6 +4433,24 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwWishingStar = {
     .images = sPicTable_PwWishingStar,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwSnagArm = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_SNAG_ARM,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_PwSnagArm,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwCipherDrum = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_PW_CIPHER_DRUM,
@@ -6230,6 +6248,42 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwZinnia = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_PwZinnia,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFrAlder = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_FR_ALDER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_PwFrAlder,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PwFrAnabel = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PW_FR_ANABEL,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_PwFrAnabel,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoOh = {

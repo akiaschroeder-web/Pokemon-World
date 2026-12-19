@@ -103,7 +103,7 @@ bool32 CanTerastallize(enum BattlerId battler)
     // Pokémon World: Tera Shards in the Psycho Armor's head let Armored Mewtwo Terastallize after its Mega or
     // Z-Move too (as the Wishing Star does for Dynamax)
     if (HasActiveGimmick(battler)
-     && !(IsBattlerWearingPsychoArmor(battler) && GetPsychoArmorTeraType() != TYPE_NONE
+     && !(IsBattlerWearingPsychoArmor(battler) && GetBattlerPsychoArmorTeraType(battler) != TYPE_NONE
           && !IsGimmickActive(battler, GIMMICK_TERA)))   // (with any of its others: Mega, Z-Move, Dynamax)
         return FALSE;
 
@@ -119,8 +119,8 @@ bool32 CanTerastallize(enum BattlerId battler)
 enum Type GetBattlerTeraType(enum BattlerId battler)
 {
     // Pokémon World: the Tera Shards in the Psycho Armor's head give Armored Mewtwo its Tera Type
-    if (IsBattlerWearingPsychoArmor(battler) && GetPsychoArmorTeraType() != TYPE_NONE)
-        return GetPsychoArmorTeraType();
+    if (IsBattlerWearingPsychoArmor(battler) && GetBattlerPsychoArmorTeraType(battler) != TYPE_NONE)
+        return GetBattlerPsychoArmorTeraType(battler);
     return GetMonData(GetBattlerMon(battler), MON_DATA_TERA_TYPE);
 }
 

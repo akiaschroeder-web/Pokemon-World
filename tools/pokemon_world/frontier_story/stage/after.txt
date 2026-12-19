@@ -1,0 +1,25 @@
+# After the story: three short scenes on the Battle Frontier itself. Written by gen_top.py.
+chapter NOTOUR open="FINISHED"
+person kieran PW_SIDE_KIERAN WEST 13 40 right talk..ever idle="Shh. It’s still asleep." name=Kieran
+person sleeper mon:SNORLAX WEST 12 40 down talk..ever script=PW_Frontier_EventScript_Sleeper ok
+person wally WALLY WEST 12 42 up talk..ever idle="He does that all day. He doesn’t even notice." name=Wally
+step talk WEST talk kieran,wally
+  sec "The Frontier reopens"
+  say 2
+chapter FERRY open="DONE(NOTOUR)"
+person hugh HUGH WEST 21 67 right talk..ever idle="Boat’s late. Again!" name=Hugh
+person wes VAR_0 WEST 22 67 left talk..ever idle="…Next one’s in Phenac." name=Wes
+person n PW_SIDE_N WEST 25 67 down talk..ever idle="Ghetsis won’t see me. I sit outside for a while. Last week he told me that I was breathing too loudly." name=N
+step talk WEST talk hugh,wes
+  sec "The Frontier reopens"
+  say 1
+  say 1
+  say 1
+  msg "One name on the list has a fresh line through it."
+chapter LISTS open="DONE(FERRY)"
+person mars SINNOH_MARS WEST 43 31 left talk..ever idle="…Right. I’m going. I’m GOING." name=Mars
+person skun mon:SKUNTANK WEST 44 31 left talk..ever script=PW_Frontier_EventScript_Skuntank ok
+person maxie MAXIE WEST 41 31 right talk..ever idle="One address at a time. That’s all it ever is." name=Maxie
+step talk WEST talk mars,maxie
+  sec "The Frontier reopens"
+  say 2

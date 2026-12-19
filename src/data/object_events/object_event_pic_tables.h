@@ -2504,6 +2504,34 @@ static const struct SpriteFrameImage sPicTable_PwZinnia[] = {
     overworld_frame(gObjectEventPic_PwZinnia, 2, 4, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_PwFrAlder[] = {
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwFrAlder, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_PwFrAnabel[] = {
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwFrAnabel, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_PwSnagArm[] = {
+    overworld_frame(gObjectEventPic_PwSnagArm, 4, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_PwWishingStar[] = {
     overworld_frame(gObjectEventPic_PwWishingStar, 2, 2, 0),
 };

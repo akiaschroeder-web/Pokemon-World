@@ -192,7 +192,7 @@ static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *objectEven
     u16 blueData[16];
     struct SpritePalette bluePalette = {.tag = HIGH_BRIDGE_PAL_TAG, .data = blueData};
     CpuFill16(0x55C9, blueData, PLTT_SIZE_4BPP);
-    sprite->oam.paletteNum = LoadSpritePalette(&bluePalette);
+    SetSpritePaletteNum(sprite, LoadSpritePalette(&bluePalette));
     UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, TRUE);
 }
 
@@ -283,7 +283,7 @@ u8 CreateWarpArrowSprite(void)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_SN_EMOTE);
+        SetSpritePaletteNum(sprite, LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_SN_EMOTE));
         sprite->oam.priority = 1;
         sprite->coordOffsetEnabled = TRUE;
         sprite->invisible = TRUE;
@@ -1208,7 +1208,7 @@ u32 FldEff_SurfBlob(void)
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
         // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_SN_EMOTE);
+        SetSpritePaletteNum(sprite, LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_SN_EMOTE));
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;
@@ -1557,7 +1557,7 @@ static u32 ShowDisguiseFieldEffect(u8 fldEff, u8 fldEffObj, u8 paletteNum)
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
-        sprite->oam.paletteNum = LoadObjectEventPalette(gFieldEffectObjectTemplatePointers[fldEffObj]->paletteTag);
+        SetSpritePaletteNum(sprite, LoadObjectEventPalette(gFieldEffectObjectTemplatePointers[fldEffObj]->paletteTag));
         sprite->coordOffsetEnabled ++;
         sprite->sFldEff = fldEff;
         sprite->sLocalId = gFieldEffectArguments[0];

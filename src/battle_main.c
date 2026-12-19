@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "pw_story.h"
 #include "shadow_pokemon.h"
 #include "battle.h"
@@ -3571,6 +3572,14 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_EVENTS_TRAINER_SLIDE_A:
+        if (PW_FrontierStealStart())   // Pokémon World: Vesper's Master Ball takes the player's first Pokémon
+        {
+            BattleScriptExecute(BattleScript_PwVesperSteals);
+            gCurrentTurnActionNumber = gBattlersCount;   // (so HandleFaintedMonActions sends out the next)
+            gBattleStruct->eventState.faintedAction = 0;
+            gBattleStruct->eventState.beforeFirstTurn = FIRST_TURN_FAINTED_BATTLERS;
+            return;
+        }
         if (ShouldDoTrainerSlide(B_BATTLER_1, TRAINER_SLIDE_BEFORE_FIRST_TURN))
             BattleScriptExecute(BattleScript_TrainerASlideMsgEnd);
         else if (PW_ShadowBattleFirstTurn())   // Pokémon World: the Shadow story's battle talk
@@ -4948,6 +4957,7 @@ static bool32 TryActivateGimmick(enum BattlerId battler)
         if (gGimmicksInfo[gBattleStruct->gimmick.usableGimmick[battler]].ActivateGimmick != NULL)
         {
             gGimmicksInfo[gBattleStruct->gimmick.usableGimmick[battler]].ActivateGimmick(battler);
+            PW_FrontierNextPower(battler);   // Pokémon World: Giovanni's Mewtwo uses them all
             return TRUE;
         }
     }

@@ -1,0 +1,330 @@
+# The Lounges: what each pair has to say once their facility is free (optional). Written by hand in pairs; see script.md
+# Hugh + Wes
+chapter L_HUGH open="(DONE(FACTORY) && (KEYS < 6 || FINISHED))"
+person hugh HUGH LOUNGE1 3 6 right scene..ever
+person wes VAR_0 LOUNGE1 5 6 left scene..ever
+step scene LOUNGE1 enter
+  sec "The Lounges, after the key/Hugh + Wes"
+  mv player up
+  say 2
+  mv wes left
+  alt 6 "If the player is Wes: Michael’s version/The Lounge" 3
+  mv hugh up right
+  face hugh down
+  face wes up
+  alt 1 "If the player is Wes: Michael’s version/The Lounge" 1
+
+# Larry + Buck
+chapter L_LARRY open="(DONE(FACTORY) && (KEYS < 6 || FINISHED))"
+person larry PW_PALDEA_LARRY LOUNGE2 3 6 right scene..ever idle="My lunch break ended a while ago." name="Larry"
+person buck SINNOH_BUCK LOUNGE2 6 7 left scene..ever idle="What do MY Pokémon say…" name="Buck"
+person mon mon:STARAPTOR LOUNGE2 4 6 right +scene
+step scene LOUNGE2 enter
+  sec "The Lounges, after the key/Larry + Buck"
+  mv player right up
+  say 6
+  pause
+  pause
+  add mon
+  cry STARAPTOR
+  emote mon heart
+  face buck left
+  pause
+
+# Avery + Mira
+chapter L_AVERY open="(DONE(FACTORY) && (KEYS < 6 || FINISHED))"
+person avery SWSH_OLD_MAN_2 LOUNGE3 3 6 right scene..ever idle="Dust. It was only dust." name="Avery"
+person mira SINNOH_MIRA LOUNGE3 5 6 left scene..ever idle="Mira likes it here!" name="Mira"
+step scene LOUNGE3 enter
+  sec "The Lounges, after the key/Avery + Mira"
+  mv player up
+  say 3
+  face avery up
+  pause
+  say 1
+
+# Steven + Colress
+chapter L_STEVEN open="(DONE(FACTORY) && (KEYS < 6 || FINISHED))"
+person steven STEVEN LOUNGE4 3 6 right scene..ever idle="The letter’s in the post. There’s no taking it back." name="Steven"
+person colress PW_SIDE_COLRESS LOUNGE4 5 6 left scene..ever idle="Publishing! How exciting it will be!" name="Colress"
+step scene LOUNGE4 enter
+  sec "The Lounges, after the key/Steven + Colress"
+  mv player up
+  say 4
+
+# Wally + Kieran
+chapter L_WALLY open="(DONE(FACTORY) && (KEYS < 6 || FINISHED) && KITAKAMI)"
+person wally WALLY LOUNGE7 5 5 left scene..ever idle="He’s really good at this." name=Wally
+person kieran PW_SIDE_KIERAN LOUNGE7 3 7 up scene..ever idle="We’re going to battle once it’s had a nap." name=Kieran
+person mon mon:MIGHTYENA LOUNGE7 3 8 up scene..ever ok
+step scene LOUNGE7 enter
+  sec "The Lounges, after the key/Wally + Kieran"
+  mv player up
+  mvgo kieran up2 / mon up2
+  wait kieran
+  face kieran right
+  say 2
+  face kieran down
+  pause
+  face kieran right
+  say 2
+
+# Bede + Cheren
+chapter L_BEDE open="(DONE(ARENA) && (KEYS < 6 || FINISHED))"
+person bede SWSH_RS_BRENDAN LOUNGE5 3 6 right scene..ever idle="Pink grows on you. Like mould." name="Bede"
+person cheren PW_SIDE_CHEREN LOUNGE5 6 7 left scene..ever idle="Two years. He’ll never let me forget it." name="Cheren"
+step scene LOUNGE5 enter
+  sec "Battle Arena: the script: The Lounges, after the key/Bede + Cheren"
+  mv player right up
+  say
+
+# Lance + Guzma
+chapter L_LANCE open="(DONE(ARENA) && (KEYS < 6 || FINISHED) && ALOLA)"
+person lance LANCE LOUNGE6 3 6 right scene..ever idle="He’s right. I should let him do the talking." name="Lance"
+person guzma PW_ALOLA_GUZMA LOUNGE6 5 6 left scene..ever idle="Dragons, huh. Bugs’d eat ’em." name="Guzma"
+step scene LOUNGE6 enter
+  sec "Battle Arena: the script: The Lounges, after the key/Lance + Guzma"
+  mv player up
+  say
+
+# Mustard + Rika
+chapter L_RIKA open="(DONE(ARENA) && (KEYS < 6 || FINISHED))"
+person rika PW_PALDEA_RIKA LOUNGE8 3 6 right scene..ever idle="Leek and potato, I reckon." name="Rika"
+person mustard SWSH_MAN LOUNGE8 5 6 left scene..ever idle="It’s good soup!" name="Mustard"
+step scene LOUNGE8 enter
+  sec "Battle Arena: the script: The Lounges, after the key/Mustard + Rika"
+  mv player up
+  say 3
+  pause
+  say
+
+# Geeta + Marley
+chapter L_GEETA open="(DONE(ARENA) && (KEYS < 6 || FINISHED))"
+person geeta PW_PALDEA_GEETA LOUNGE9 3 6 right scene..ever idle="Sh. This is nice." name="Geeta"
+person marley SINNOH_MARLEY LOUNGE9 5 6 left scene..ever idle="…" name="Marley"
+step scene LOUNGE9 enter
+  sec "Battle Arena: the script: The Lounges, after the key/Geeta + Marley"
+  mv player up
+  say 2
+  pause
+  mv marley left
+  face marley up geeta up
+  pause
+  pause
+  say
+
+# Hop + Barry
+chapter L_HOP open="(DONE(DOME) && (KEYS < 6 || FINISHED) && (DONE(L_HUGH)))"
+person hop SWSH_BLUE LOUNGE1 3 6 right scene..ever idle="He didn’t even say “go”." name="Hop"
+person barry SINNOH_BARRY LOUNGE1 5 6 left scene..ever
+step scene LOUNGE1 enter
+  sec "Battle Dome: the script: The Lounges, after the key/Hop + Barry"
+  mv player up
+  say 6
+  exit barry right down3 ghost
+
+# Marnie + Carmine
+chapter L_MARNIE open="(DONE(DOME) && (KEYS < 6 || FINISHED) && KITAKAMI && (DONE(L_LARRY)))"
+person marnie SWSH_RS_MAY LOUNGE2 3 6 right scene..ever idle="Rang my brother after. He cried. Typical." name="Marnie"
+person carmine PW_SIDE_CARMINE LOUNGE2 6 7 left scene..ever idle="He made a friend! …I’m not crying." name="Carmine"
+step scene LOUNGE2 enter
+  sec "Battle Dome: the script: The Lounges, after the key/Marnie + Carmine"
+  mv player right up
+  se POKENAV_CALL
+  pause
+  emote carmine !
+  say 1
+  pause
+  face marnie right
+  pause
+  say 1
+  pause
+  pause
+  say 1
+  pause
+  say
+
+# Nemona + Red
+chapter L_RED open="(DONE(DOME) && (KEYS < 6 || FINISHED) && (DONE(L_BEDE)))"
+person red VAR_1 LOUNGE5 3 6 right scene..ever idle="…" name="Red"
+person nemona PW_PALDEA_NEMONA LOUNGE5 6 7 left scene..ever idle="I’ve told everyone. EVERYONE." name="Nemona"
+person c0 COOLTRAINER_M LOUNGE5 1 4 right scene..ever
+person c1 LASS LOUNGE5 1 5 right scene..ever
+person c2 CAMPER LOUNGE5 3 3 down scene..ever
+person c3 PICNICKER LOUNGE5 5 3 down scene..ever
+person c4 BLACK_BELT LOUNGE5 5 4 left scene..ever
+person c5 YOUNGSTER LOUNGE5 7 6 left scene..ever
+step scene LOUNGE5 enter
+  sec "Battle Dome: the script: The Lounges, after the key/Nemona + Red"
+  mv player right up
+  say 1
+  mv red right
+  say 1
+
+# Wallace + Piers
+chapter L_WALLACE open="(DONE(DOME) && (KEYS < 6 || FINISHED) && (DONE(L_STEVEN)))"
+person wallace WALLACE LOUNGE4 3 6 right scene..ever idle="I shall wear black. It’s only polite." name="Wallace"
+person piers SWSH_AGATHA LOUNGE4 5 6 left scene..ever idle="He’s gonna wear a cape. I just know it." name="Piers"
+step scene LOUNGE4 enter
+  sec "Battle Dome: the script: The Lounges, after the key/Wallace + Piers"
+  mv player up
+  say
+
+# Hoenn rival + Raihan
+chapter L_RAIHAN open="(DONE(DOME) && (KEYS < 6 || FINISHED) && (DONE(L_LANCE) || !ALOLA))"
+person raihan SWSH_BLAINE LOUNGE6 3 6 right scene..ever idle="Ten losses. Ten grins. I counted the photos." name="Raihan"
+person rival VAR_5 LOUNGE6 5 6 left scene..ever
+step scene LOUNGE6 enter
+  sec "Battle Dome: the script: The Lounges, after the key/Hoenn rival + Raihan"
+  mv player up
+  say
+
+# Klara + Elesa
+chapter L_KLARA open="(DONE(DOME) && (KEYS < 6 || FINISHED) && (DONE(L_WALLY) || !KITAKAMI))"
+person klara SWSH_OLD_MAN_LYING_DOWN LOUNGE7 3 6 right scene..ever idle="Gran would’ve liked you lot." name="Klara"
+person elesa ELESA LOUNGE7 5 6 left scene..ever idle="Again." name="Elesa"
+person t1 WOMAN_2 LOUNGE7 7 5 left scene..ever
+person t2 GENTLEMAN LOUNGE7 1 5 right scene..ever
+step scene LOUNGE7 enter
+  sec "Battle Dome: the script: The Lounges, after the key/Klara + Elesa"
+  mv player up
+  say
+  bgm LILYCOVE_MUSEUM
+  face elesa left t1 left t2 right
+  emote elesa heart
+  pause
+  pause
+
+# Silver + N
+chapter L_SILVER open="(DONE(PALACE) && (KEYS < 6 || FINISHED) && (DONE(L_RIKA)))"
+person silver HNS_SILVER LOUNGE8 4 4 up scene..ever
+person n PW_SIDE_N LOUNGE8 5 7 up scene..ever
+person mon mon:SENTRET LOUNGE8 5 8 up scene..ever ok
+step scene LOUNGE8 enter
+  sec "Battle Palace: the script: The Lounges, after the key/Silver + N"
+  mv player up
+  mvgo n up2 / mon up2
+  wait n
+  say 6
+  pause
+  say 3
+  mv silver left
+  face silver up
+  mv n up
+  mv n left
+  face n up
+  pause
+
+# Bianca + Norman
+chapter L_NORMAN open="(DONE(PALACE) && (KEYS < 6 || FINISHED) && (DONE(L_GEETA)))"
+person bianca PW_SIDE_BIANCA LOUNGE9 3 6 right scene..ever idle="I’m going to ring my dad!" name="Bianca"
+person norman NORMAN LOUNGE9 5 6 left scene..ever
+step scene LOUNGE9 enter
+  sec "Battle Palace: the script: The Lounges, after the key/Bianca + Norman"
+  mv player up
+  if HOENN
+    face norman down
+    say 3
+  endif
+  if !HOENN
+    say 2
+  endif
+  say 2
+
+# Korrina + Riley
+chapter L_KORRINA open="(DONE(PALACE) && (KEYS < 6 || FINISHED) && KALOS && (DONE(L_AVERY)))"
+person korrina PW_KALOS_KORRINA LOUNGE3 3 6 right scene..ever idle="…Is it working yet?" name="Korrina"
+person riley SINNOH_RILEY LOUNGE3 5 6 left scene..ever idle="She’s lasted four minutes. That’s very good." name="Riley"
+person a mon:LUCARIO LOUNGE3 3 4 right scene..ever ok
+person b mon:LUCARIO LOUNGE3 5 4 left scene..ever ok
+step scene LOUNGE3 enter
+  sec "Battle Palace: the script: The Lounges, after the key/Korrina + Riley"
+  mv player up
+  say
+
+# Maxie + Mars
+chapter L_MARS open="(DONE(PIKE) && (KEYS < 6 || FINISHED) && (DONE(L_HUGH)) && (DONE(L_HOP)))"
+person mars SINNOH_MARS LOUNGE1 3 6 right scene..ever idle="It’s a long list. But there’s two of us." name="Mars"
+person maxie MAXIE LOUNGE1 5 6 left scene..ever idle="We start on Monday." name="Maxie"
+step scene LOUNGE1 enter
+  sec "Battle Pike: the script: The Lounges, after the key/Maxie + Mars"
+  mv player up
+  say
+
+# Archie + Irida
+chapter L_ARCHIE open="(DONE(PIKE) && (KEYS < 6 || FINISHED) && HISUI && (DONE(L_LARRY)) && (DONE(L_MARNIE) || !KITAKAMI))"
+person archie ARCHIE LOUNGE2 3 6 right scene..ever idle="More salt! That’s what it needs!" name=Archie
+person irida PW_SIDE_IRIDA LOUNGE2 4 6 down scene..ever idle="I’ve had worse. Once." name=Irida
+person maxie MAXIE LOUNGE2 5 6 left scene..ever idle="Seawater. Honestly." name=Maxie
+step scene LOUNGE2 enter
+  sec "Battle Pike: the script: The Lounges, after the key/Archie + Irida"
+  mv player right up
+  msg "There’s a pot of stew between the three of them."
+  say
+
+# Cynthia + Lusamine
+chapter L_LUSA open="(DONE(PIKE) && (KEYS < 6 || FINISHED) && ALOLA && (DONE(L_AVERY)) && (DONE(L_KORRINA) || !KALOS))"
+person cynthia SINNOH_CYNTHIA LOUNGE3 3 6 right scene..ever idle="She’s asked me what one wears to go bowling. I’ve no idea." name="Cynthia"
+person lusa PW_ALOLA_LUSAMINE LOUNGE3 5 6 left scene..ever idle="Does one bring one’s own ball?" name="Lusamine"
+step scene LOUNGE3 enter
+  sec "Battle Pike: the script: The Lounges, after the key/Cynthia + Lusamine"
+  mv player up
+  say
+
+# Emmet + Adaman
+chapter L_EMMET open="(DONE(PIKE) && (KEYS < 6 || FINISHED) && HISUI && (DONE(L_STEVEN)) && (DONE(L_WALLACE)))"
+person emmet PW_SIDE_EMMET LOUNGE4 3 6 right scene..ever idle="I am Emmet. I am very, very happy." name="Emmet"
+person adaman PW_SIDE_ADAMAN LOUNGE4 5 6 left scene..ever idle="He’s explained trains to me four times." name="Adaman"
+step scene LOUNGE4 enter
+  sec "Battle Pike: the script: The Lounges, after the key/Emmet + Adaman"
+  mv player up
+  say
+
+# Anabel + Ingo
+chapter L_ANABEL open="(DONE(PYRAMID) && (KEYS < 6 || FINISHED) && (DONE(L_RIKA)) && (DONE(L_SILVER)))"
+person noland NOLAND LOUNGE8 3 5 right scene..ever
+person greta GRETA LOUNGE8 3 4 right scene..ever
+person tucker TUCKER LOUNGE8 5 4 left scene..ever
+person spenser SPENSER LOUNGE8 7 5 left scene..ever
+person lucy LUCY LOUNGE8 5 6 up scene..ever
+person brandon BRANDON LOUNGE8 1 5 right scene..ever
+person anabel PW_FR_ANABEL LOUNGE8 4 5 down scene..ever idle="It’s not even my birthday." name=Anabel
+person guest PW_SIDE_INGO LOUNGE8 5 5 left scene..ever when="HISUI"
+person looker SINNOH_LOOKER LOUNGE8 5 5 left scene..ever when="!HISUI" ok
+step scene LOUNGE8 enter
+  sec "Battle Pyramid: the script: The Lounges, after the key/Anabel + Ingo"
+  mv player up
+  msg "Something in a cake tin is badly burned."
+  say 3
+  if HISUI
+    say 1
+  else
+    msg "Looker" "I have eaten it. It is terrible! May I have more?"
+  endif
+
+# Gladion + Blaine
+chapter L_GLADION open="(DONE(PYRAMID) && (KEYS < 6 || FINISHED) && ALOLA && (DONE(L_LANCE) || !ALOLA) && (DONE(L_RAIHAN)))"
+person gladion PW_ALOLA_GLADION LOUNGE6 3 6 right scene..ever idle="His handwriting’s terrible." name="Gladion"
+person blaine BLAINE LOUNGE6 5 6 left scene..ever idle="He hasn’t made one excuse for me. Not one!" name="Blaine"
+step scene LOUNGE6 enter
+  sec "Battle Pyramid: the script: The Lounges, after the key/Gladion + Blaine"
+  mv player up
+  say
+
+# Diantha + Alder
+chapter L_DIANTHA open="(DONE(PYRAMID) && (KEYS < 6 || FINISHED) && KALOS && (DONE(L_WALLY) || !KITAKAMI) && (DONE(L_KLARA)))"
+person diantha PW_KALOS_DIANTHA LOUNGE7 3 6 right scene..ever idle="I’m tired! Isn’t that wonderful?" name="Diantha"
+person alder PW_FR_ALDER LOUNGE7 5 6 left scene..ever idle="It’s a very good cushion." name="Alder"
+step scene LOUNGE7 enter
+  sec "Battle Pyramid: the script: The Lounges, after the key/Diantha + Alder"
+  mv player up
+  say
+
+# Hau + Clair
+chapter L_CLAIR open="(DONE(PYRAMID) && (KEYS < 6 || FINISHED) && ALOLA && (DONE(L_BEDE)) && (DONE(L_RED)))"
+person hau PW_ALOLA_HAU LOUNGE5 3 6 right scene..ever idle="I’m gonna win the next one. I mean it!" name="Hau"
+person clair HNS_CLAIR LOUNGE5 6 7 left scene..ever idle="He means it. Good." name="Clair"
+step scene LOUNGE5 enter
+  sec "Battle Pyramid: the script: The Lounges, after the key/Hau + Clair"
+  mv player right up
+  say

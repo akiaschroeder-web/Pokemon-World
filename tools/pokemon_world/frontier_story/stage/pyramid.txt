@@ -1,0 +1,279 @@
+# The Battle Pyramid: the dark that imagines things
+chapter PYRAMID open="DONE(COUNTER)" lobby=YLOBBY:7:14
+person guard PW_SHADOW_CIPHER_GRUNT_M OUTE 58 15 down before idle="You don’t want to go in. I went in. I saw my old maths teacher." name="Cipher Grunt"
+# ---------------- outside
+person anabel PW_FR_ANABEL OUTE 58 15 up outside
+person ingo PW_SIDE_INGO OUTE 58 20 up +outside when="HISUI"
+person looker SINNOH_LOOKER OUTE 58 20 up +outside when="!HISUI"
+step outside OUTE tiles 58,17;57,18;58,18;59,18;56,15;57,15;59,15;60,15;55,16;61,16
+  sec "Outside the Pyramid"
+  curtain at player 57 18
+  raw setobjectxy LOCALID_PLAYER, 57, 18
+  face player up
+  if HISUI
+    enter ingo up4
+    face anabel down
+    say 7
+    exit anabel up ghost
+    exit ingo up ghost
+  else
+    enter looker up4
+    face anabel down
+    msg "Looker" "Miss Anabel. You know this place, yes?"
+    msg "Anabel" "I’m told that I do. I worked beside six people here for years. They tell me we were friends. I smile at the right places."
+    msg "Looker" "On an old case, I lost some weeks. All of them, pouf! The report has my signature. I read it like it was written by another man."
+    msg "Anabel" "Did it help, reading it?"
+    msg "Looker" "A little. It helped more to ask the people who were there."
+    exit anabel up ghost
+    exit looker up ghost
+  endif
+person anabel PW_FR_ANABEL YLOBBY 5 14 right sign idle="I know there are stairs on the left. I don’t know how I know." name=Anabel
+person clerk PW_SHADOW_CIPHER_GRUNT_M YLOBBY 7 12 down sign..end resume ok name="Cipher Attendant"
+step sign YLOBBY talk clerk
+  ready "Cipher Attendant" "Five floors, all dark. Whatever you’re thinking about, it’ll be in there. Are you entering?"
+# ---------------- floor 1
+person foe SABRINA YFLOOR 7 13 down floor1
+person anabel PW_FR_ANABEL YFLOOR 8 16 up floor1
+step floor1 YFLOOR auto at 7 16 up
+  light 5
+  sec "Floor 1"
+  grey foe
+  pause
+  msg "Someone’s standing at the edge of the light. It’s Sabrina, from Saffron City. She’s all in grey, and she says nothing."
+  three
+  battle OLD "…"
+  light 5
+  grey foe
+  flash
+  rm foe
+  light 3
+  say 1
+  msg "Someone laughed in the dark. Footsteps ran away."
+  emote anabel !
+  say 1
+# ---------------- floor 2
+person hau PW_ALOLA_HAU YFLOOR 6 14 left floor2
+person clair HNS_CLAIR YFLOOR 8 14 right floor2
+person hala PW_ALOLA_HALA YFLOOR 2 14 right floor2
+person elder OLD_MAN_1 YFLOOR 12 14 left floor2
+person g1 PW_SHADOW_CIPHER_GRUNT_M YFLOOR 3 16 right +floor2
+person g2 PW_SHADOW_CIPHER_GRUNT_F YFLOOR 3 17 right +floor2
+step floor2 YFLOOR auto at 7 16 up when "ALOLA"
+  light 3
+  heal
+  sec "Floor 2"
+  grey hala
+  grey elder
+  say 5
+  mv hala slow_right
+  say 1
+  enter g1 right2 / g2 right2
+  face player left
+  say 3
+  talk YG1 first
+  multi YG1,YG2 HAU "He was joking a minute ago!" "I’m going to call MY grandad…"
+  leave g1 g2
+  light 3
+  grey hala
+  grey elder
+  mv hau left2
+  say 1
+  fade to
+  rm hala
+  fade from
+  say 1
+  fade to
+  rm elder
+  fade from
+  light 2
+# ---------------- floor 3
+person alder PW_FR_ALDER YFLOOR 7 14 up floor3
+person mon mon:LARVESTA YFLOOR 7 13 up floor3 ok
+person diantha PW_KALOS_DIANTHA YFLOOR 9 15 left floor3
+step floor3 YFLOOR auto at 6 16 up when "KALOS"
+  light 2
+  heal
+  sec "Floor 3"
+  grey mon
+  say 6
+  choose "Stay with them" "Give them a moment"
+  if result 0
+    say 1
+    face mon down
+    emote mon heart
+    fade to
+    rm mon
+    fade from
+  else
+    fade to
+    rm mon
+    fade from
+    msg "You came back a little later. The grey Pokémon was gone."
+    msg "Alder" "I told it thank you, and that I was sorry I was late. I know it wasn’t really there. I said it all the same."
+  endif
+  pause
+  face diantha up
+  say 2
+  mv alder right
+  pause
+  light 2
+# ---------------- the workshop
+person gladion PW_ALOLA_GLADION YWORK 9 7 left workshop
+person blaine BLAINE YWORK 5 7 right workshop
+person s1 SCIENTIST YWORK 12 7 left +workshop
+person s2 SCIENTIST YWORK 12 8 left +workshop
+step workshop YWORK auto at 8 8 up when "ALOLA"
+  sec "The workshop"
+  heal
+  say 5
+  add s1 s2
+  face gladion right player right
+  say 1
+  talk YS1 first
+  multi YS1,YS2 GLADION "Those took eleven years to draw!" "What IS that thing?"
+  leave s1 s2
+  face gladion left player left
+  say 1
+  msg "Blaine turned over the last page."
+  say 4
+# ---------------- floor 4
+person c1 mon:LILLIPUP YFLOOR 3 14 down floor4
+person c2 mon:MINCCINO YFLOOR 5 14 down floor4
+person c3 mon:DEINO YFLOOR 9 14 down floor4
+person c4 mon:LITWICK YFLOOR 11 14 down floor4
+person g1 PW_SHADOW_CIPHER_GRUNT_M YFLOOR 6 14 down floor4
+person g2 PW_SHADOW_CIPHER_GRUNT_F YFLOOR 8 14 down floor4
+person gladion PW_ALOLA_GLADION YFLOOR 5 16 up floor4 when="ALOLA"
+person blaine BLAINE YFLOOR 8 16 up floor4
+step floor4 YFLOOR auto at 7 16 up
+  light 2
+  heal
+  sec "Floor 4"
+  grey c2
+  grey c4
+  msg "Four cages stand in the dark. Some of them don’t look quite real."
+  if ALOLA
+    mv gladion left2
+    face gladion up
+    say 1
+  endif
+  say 1
+  multi YG3,YG4 BLAINE "He’s supposed to be retired!" "It’s hot! Why’s it so HOT?"
+  leave g1 g2 c2 c4
+  light 2
+  msg "The imagined cages faded away. The real ones are open."
+  if ALOLA
+    mv gladion right2
+    face gladion right blaine left
+    say 2
+  endif
+  light 1
+# ---------------- floor 5
+person zin ZINZOLIN YFLOOR 7 14 down floor5
+person box PW_CIPHER_DRUM YFLOOR 7 13 down floor5 ok
+person brandon BRANDON YFLOOR 10 13 left floor5
+step floor5 YFLOOR auto at 7 16 up
+  light 1
+  heal
+  sec "Floor 5: Zinzolin"
+  msg "A cold mist hangs over the last floor."
+  say
+  three
+  battle ZINZOLIN "So cold… and not one thing to show for it."
+  light 1
+  heal
+  shake 12
+  light 5
+  say 1
+# ---------------- the top
+person other ANABEL YFLOOR 7 13 down top
+person noland NOLAND YFLOOR 5 13 down +top
+person greta GRETA YFLOOR 6 13 down +top
+person tucker TUCKER YFLOOR 8 13 down +top
+person spenser SPENSER YFLOOR 9 13 down +top
+person lucy LUCY YFLOOR 4 14 down +top
+person brandon BRANDON YFLOOR 10 14 down +top
+person anabel PW_FR_ANABEL YFLOOR 6 16 up top
+person ingo PW_SIDE_INGO YFLOOR 9 16 left top when="HISUI"
+person looker SINNOH_LOOKER YFLOOR 9 16 left top when="!HISUI"
+step top YFLOOR auto at 8 16 up
+  light 3
+  sec "The top"
+  grey other
+  msg "Someone laughed in the dark."
+  mv other down
+  mv other jump
+  emote other heart
+  say 1
+  add noland
+  grey noland
+  add greta
+  grey greta
+  add tucker
+  grey tucker
+  add spenser
+  grey spenser
+  add lucy
+  grey lucy
+  add brandon
+  grey brandon
+  light 2
+  say 2
+  pause
+  say 1
+  face anabel right
+  if HISUI
+    say 4
+  else
+    msg "Looker" "It matters to me only a little, Miss Anabel. When I could not remember, my partner sat with me, and we ate lunch. That part, I was there for."
+  endif
+  face anabel up
+  say 2
+  talk ANABEL2 foelast
+  three
+  battle ANABEL2 "Aw! I wanted one more!"
+  light 2
+  grey other
+  grey noland
+  grey greta
+  grey tucker
+  grey spenser
+  grey lucy
+  grey brandon
+  mv other left
+  face other down
+  say 1
+  fade to
+  rm other
+  fade from
+  rm noland
+  delay 20
+  rm greta
+  delay 20
+  rm tucker
+  delay 20
+  rm spenser
+  delay 20
+  rm lucy
+  delay 20
+  rm brandon
+  se PC_OFF
+  pause
+  light 0
+  msg "The machine stopped. Every light in the Pyramid came on."
+person brandon BRANDON YFLOOR 7 14 down key..phone
+person zin ZINZOLIN YFLOOR 3 14 down key..phone
+person p1 POLICEMAN YFLOOR 2 14 right key..phone
+person p2 POLICEMAN YFLOOR 4 14 left key..phone
+person anabel PW_FR_ANABEL YFLOOR 8 16 up key..phone
+step key YFLOOR auto at 7 16 up rewarp
+  sec "The Brave Key"
+  heal
+  say 3
+  emote anabel heart
+  face anabel down
+  pause
+  say
+  key 5 "Brave Key"
+step phone OUTE auto at 58 16 down
+  pause

@@ -1,0 +1,311 @@
+# The Battle Pike: bent space
+chapter PIKE open="DONE(COUNTER)" lobby=KLOBBY:5:8
+person guard PW_SHADOW_CIPHER_GRUNT_F OUTW 42 30 down before idle="The Pike’s closed. If you went in now, you’d never come out. Trust me, we’ve lost people." name="Cipher Grunt"
+# ---------------- outside
+person mars SINNOH_MARS OUTW 43 30 left outside
+person maxie MAXIE OUTW 41 33 up +outside
+step outside OUTW tiles 40,32;41,32;42,32
+  sec "Outside the Pike"
+  curtain at player 42 32
+  raw setobjectxy LOCALID_PLAYER, 42, 32
+  mv mars left
+  face mars down
+  say 1
+  enter maxie up
+  say 5
+  mv maxie up
+  pause
+  say 2
+  face mars up
+  exit maxie up right up ghost
+  exit mars up2 ghost
+person maxie MAXIE KLOBBY 3 10 up sign idle="Shall we? I’d rather not give them time to add another corridor." name=Maxie
+person mars SINNOH_MARS KLOBBY 8 8 left sign idle="I’m still not with you. I’m just going the same way." name=Mars
+person clerk PW_SHADOW_CIPHER_GRUNT_M KLOBBY 5 5 down sign..end resume ok name="Cipher Attendant"
+step sign KLOBBY talk clerk
+  ready "Cipher Attendant" "One door goes on, one’s a nasty surprise, and one takes you back. No nurse, either. Are you entering?"
+# ---------------- the first doors
+person maxie MAXIE K3 5 8 up doors..rest
+person mars SINNOH_MARS K3 7 8 up doors..rest idle="Middle’s a trap. Jupiter never leaves footprints." name=Mars
+person kg PW_SHADOW_CIPHER_GRUNT_M K3 6 4 down +pick..rest
+step doors K3 auto at 6 8 up
+  sec "The first doors"
+  msg "Wet footprints lead to the middle door. A faint hum comes from the left."
+  say 1
+  if KEYS < 5
+    phone
+    msg "???" "Left. She hates getting her shoes wet."
+  endif
+step pick K3 tiles 1,4;2,4;3,4 at 6 8 up
+  wrong 9,4;10,4;11,4 "The door opened onto a corridor, and the corridor led back to where you began."
+  se DOOR
+on tiles:5,5;6,5;7,5
+  curtain at player 6 6
+  raw setobjectxy LOCALID_PLAYER, 6, 6
+  add kg
+  msg "Cipher Grunt" "Ha! The footprints! It works every time!"
+  battle KG1 "I stood in a bucket of water for this…"
+  leave kg
+  msg "There’s nothing behind this door but a wall."
+person maxie MAXIE KROOM 3 5 right rest
+person mars SINNOH_MARS KROOM 5 5 left rest
+step rest KROOM auto at 4 6 up
+  sec "The first doors"
+  heal
+  msg "A resting room. Your Pokémon got their strength back."
+  say 2
+  pause
+  pause
+  say
+# ---------------- the loop
+person emmet PW_SIDE_EMMET KLOOP 14 5 right loop..found when="HISUI"
+person adaman PW_SIDE_ADAMAN KLOOP 13 5 right loop..found when="HISUI"
+step loop KLOOP auto at 9 5 right
+  sec "The loop"
+  if HISUI
+    exit adaman right7 / emmet right7
+    pause
+    place adaman 4 4
+    place emmet 5 4
+    enter emmet right9 / adaman right9
+    say 2
+    mv emmet down / adaman down
+  else
+    msg "The corridor runs back into itself. You’ve passed that door before."
+  endif
+step lap1 KLOOP tiles 22,4;22,5;22,6 at 9 5 right
+  wrong 1,4;1,5;1,6 "You went the other way round the loop. It put you back where you started."
+step ask1 KLOOP auto at 9 5 right rewarp
+  msg "That’s one lap."
+  if HISUI
+    msg "What should Emmet ask?"
+    choose "What did he eat?" "Did he laugh?" "Did he have friends?" "Did he talk about me?"
+    raw call PW_Frontier_EventScript_AdamanAnswer
+  endif
+step lap2 KLOOP tiles 22,4;22,5;22,6 at 9 5 right
+  wrong 1,4;1,5;1,6 "You went the other way round the loop. It put you back where you started."
+step ask2 KLOOP auto at 9 5 right rewarp
+  msg "That’s two laps."
+  if HISUI
+    msg "What should Emmet ask?"
+    choose "What did he eat?" "Did he laugh?" "Did he have friends?" "Did he talk about me?"
+    raw call PW_Frontier_EventScript_AdamanAnswer
+  endif
+step lap3 KLOOP tiles 22,4;22,5;22,6 at 9 5 right
+  wrong 1,4;1,5;1,6 "You went the other way round the loop. It put you back where you started."
+person emmet PW_SIDE_EMMET KLOOP 14 5 left found when="HISUI"
+person adaman PW_SIDE_ADAMAN KLOOP 13 5 right found when="HISUI"
+person lost PW_SHADOW_CIPHER_GRUNT_M KLOOP 16 4 left +found
+step found KLOOP auto at 11 5 right rewarp
+  msg "That’s three laps."
+  if HISUI
+    msg "What should Emmet ask?"
+    choose "What did he eat?" "Did he laugh?" "Did he have friends?" "Did he talk about me?"
+    raw call PW_Frontier_EventScript_AdamanAnswer
+    sec "The loop"
+    say 3
+    pause
+    pause
+    say 3
+  endif
+  shake
+  add lost
+  msg "Cipher Grunt" "A PERSON! Oh, thank goodness! …Wait. I’m supposed to battle you."
+  battle KG2 "Which way’s out? Please? Anyone?"
+  leave lost
+  msg "The end of the corridor opened."
+# ---------------- the two levers
+person archie ARCHIE KLEVER 2 7 up levers
+person irida PW_SIDE_IRIDA KLEVER 5 7 left levers when="HISUI"
+person box PW_CIPHER_DRUM KLEVER 2 6 down levers
+person g1 PW_SHADOW_CIPHER_GRUNT_M KLEVER 9 7 left +levers
+person g2 PW_SHADOW_CIPHER_GRUNT_F KLEVER 9 8 left +levers
+step levers KLEVER auto at 4 8 up
+  sec "The two levers"
+  msg "A lever stands at each end of the room, with a wall of bent space between them. A speaker on the wall crackled."
+  say 3
+  face archie right
+  if HISUI
+    say 5
+  endif
+  enter g1 left2 / g2 left2
+  face player right
+  say 1
+  talk KG3 first
+  multi KG3,KG4 ARCHIE "He hits hard for an old man!" "The LEVER! Mind the LEVER!"
+  leave g1 g2
+  face player up
+  if HISUI
+    say 1
+    pause
+  endif
+  face archie up
+  say 4
+  se PIN
+  shake
+  flash
+  msg "Both levers fell at once. The wall of bent space flickered, and it was gone."
+  heal
+# ---------------- the rift room
+person rift PW_ALOLA_ULTRA_WORMHOLE KRIFT 6 5 down rift..empty
+person cynthia SINNOH_CYNTHIA KRIFT 5 7 up rift..empty idle="Listen for the loudest one." name=Cynthia
+person lusa PW_ALOLA_LUSAMINE KRIFT 9 8 up rift..empty when="ALOLA" idle="Not too fast. It tears." name=Lusamine
+person m1 PW_CIPHER_DRUM KRIFT 2 6 down rift..empty
+person m2 PW_CIPHER_DRUM KRIFT 10 6 down rift..empty
+person m3 PW_CIPHER_DRUM KRIFT 6 8 down rift..empty
+step rift KRIFT auto at 6 9 up
+  sec "The rift room"
+  mv cynthia right2
+  mv cynthia left2
+  say 1
+  if ALOLA
+    say 1
+  else
+    msg "Cynthia" "If it closes too fast, it tears. One machine at a time, {PLAYER}. Find the loudest one, and turn that down first."
+  endif
+step m1 KRIFT hold
+on m1
+  msg "This machine hums softly. You turned it down."
+  shake
+  msg "The crack shook, and the machine started up again. It wasn’t the loudest."
+on m3
+  msg "This one is louder than the machine on the left. You turned it down."
+  shake
+  msg "The crack shook, and the machine started up again. It wasn’t the loudest."
+on m2
+  msg "This one is so loud that the floor buzzes. You turned it down."
+  se PC_OFF
+  msg "The crack got a little smaller."
+  done
+step rift2 KRIFT auto
+  sec "The rift room"
+  face cynthia right
+  if ALOLA
+    say 4
+  else
+    msg "Cynthia" "There was a man in Sinnoh. He had one step to take, and he took it the other way. I keep thinking there was a sentence I should have said."
+  endif
+step m2 KRIFT hold
+on m1
+  msg "This machine hums softly. You turned it down."
+  shake
+  msg "The crack shook, and the machine started up again. It wasn’t the loudest."
+on m2
+  msg "This one is already off."
+on m3
+  msg "This is the loudest one now. You turned it down."
+  se PC_OFF
+  msg "The crack got smaller again."
+  done
+person s1 SCIENTIST KRIFT 4 8 right +rift3
+person s2 SCIENTIST KRIFT 4 9 right +rift3
+step rift3 KRIFT auto at 6 9 left rewarp
+  sec "The rift room"
+  add s1 s2
+  say 1
+  multi KS1,KS2 CYNTHIA "My thesis was in that machine!" "We’ll never get funding again!"
+  leave s1 s2
+  heal
+  face player up
+  if ALOLA
+    face lusa left cynthia right
+    say 5
+  endif
+step m3 KRIFT hold
+on m1
+  msg "Only this one is left. You turned it off."
+  se PC_OFF
+  done
+on m2
+  msg "This one is already off."
+on m3
+  msg "This one is already off."
+step rift4 KRIFT auto
+  sec "The rift room"
+  msg "The crack shrank to a thin line. Just before it closed, a sound came out of it: one low chime."
+  se GLASS_FLUTE
+  emote cynthia !
+  say 1
+  rm rift
+  flash
+  msg "The crack closed."
+# ---------------- the empty room
+person mars SINNOH_MARS KROOM 4 4 down empty
+person maxie MAXIE KROOM 3 6 right empty
+step empty KROOM auto at 4 6 up
+  sec "The empty room"
+  heal
+  say 5
+  face mars down
+  say 1
+  talk MARS foelast
+  battle MARS "…Ha. Okay. I can think now."
+  heal
+  face mars left
+  say 3
+  pause
+  pause
+  say 3
+  mv mars right
+  face mars left
+# ---------------- the final
+person lucy LUCY KFINAL 11 5 down final1..phone
+person sev mon:SEVIPER KFINAL 10 5 down final1..phone
+person lg1 PW_SHADOW_CIPHER_GRUNT_M KFINAL 1 5 right final1..key
+person lg2 PW_SHADOW_CIPHER_GRUNT_F KFINAL 1 6 right final1..key
+person box PW_CIPHER_DRUM KFINAL 7 4 down final1..phone
+person charon SINNOH_CHARON KFINAL 6 4 down final1
+person jup SINNOH_JUPITER KFINAL 6 6 down final1
+person mars SINNOH_MARS KFINAL 7 9 up final1
+person maxie MAXIE KFINAL 5 9 up final1
+step final1 KFINAL auto at 6 8 up
+  sec "Final: Charon and Jupiter"
+  say 4
+  mv jup left
+  face jup right
+  battle CHARON "Hehe! And where did that get you?"
+  se PC_ON
+  flash
+  shake
+  heal
+  mv jup right
+  face jup down
+  msg "The room looped. Everyone was back where they’d started."
+  say 2
+  mv maxie left4
+  shake 16
+  se BREAKABLE_DOOR
+  flash
+  msg "The loop broke."
+  say 1
+person charon SINNOH_CHARON KFINAL 6 4 down final2
+person jup SINNOH_JUPITER KFINAL 6 6 down final2
+person mars SINNOH_MARS KFINAL 7 9 up final2
+person maxie MAXIE KFINAL 5 8 up final2
+person looker SINNOH_LOOKER KFINAL 6 10 up +final2
+step final2 KFINAL auto at 6 8 up
+  sec "Final: Charon and Jupiter"
+  talk JUPITER first
+  multi CHARON2,JUPITER MAXIE "Four hundred doors! FOUR HUNDRED!" "…I told them you’d bring a friend."
+  leave charon
+  face mars up jup down
+  say 3
+  pause
+  pause
+  say 1
+  curtain at player 8 8 / add looker
+  raw setobjectxy LOCALID_PLAYER, 8, 8
+  mv looker up2
+  face looker up
+  say 1
+  leave looker jup mars maxie lg1 lg2
+step key KFINAL auto at 8 8 up
+  sec "The Luck Key"
+  heal
+  mv lucy down3
+  mv lucy left2
+  face player right
+  say
+  key 4 "Luck Key"
+step phone OUTW auto at 42 30 down
+  pause

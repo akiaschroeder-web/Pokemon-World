@@ -189,6 +189,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PW_Shadow_EventScript_PcLooker",
       "flag": "FLAG_SHADOW_VIS_PC_LOOKER"
+    },
+    {
+      "local_id": "LOCALID_PWFR_TOP_ANABEL_119",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_ANABEL",
+      "x": 2,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_Frontier_EventScript_PlayAnabel",
+      "flag": "FLAG_PWFR_VIS_START + 381"
     }
   ],
   "warp_events": [

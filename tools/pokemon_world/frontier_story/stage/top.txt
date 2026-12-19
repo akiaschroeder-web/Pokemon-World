@@ -1,0 +1,534 @@
+# The top floor, the roof and the ending. Written by gen_top.py.
+chapter TOP open="DONE(TOWER)"
+person gio GIOVANNI TTOP 10 4 up room..b1
+person gio GIOVANNI TTOP 10 4 down b1..b2
+person gio GIOVANNI TTOP 10 4 down b2
+person vesper PW_SHADOW_VESPER TTOP 13 4 down room..b2
+person vesper PW_SHADOW_VESPER TTOP 13 4 down b2
+person oak PROF_OAK TTOP 8 5 down room
+person sada PW_SIDE_SADA TTOP 12 5 down room
+person oak PROF_OAK TTOP 8 6 down b1
+person sada PW_SIDE_SADA TTOP 12 6 down b1
+person emma PW_SHADOW_EMMA TTOP 11 13 up room
+person emma PW_SHADOW_EMMA TTOP 11 8 up b1
+person emma PW_SHADOW_EMMA TTOP 11 8 up b2
+person blue BLUE TTOP 8 13 up +b1
+person arven PW_PALDEA_ARVEN TTOP 12 13 up +b1
+person silver HNS_SILVER TTOP 13 13 up +b1
+person silver HNS_SILVER TTOP 13 12 up b2
+person mew mon:MEWTWO_ARMORED_SHADOW TTOP 11 4 down +b2
+person nemona PW_PALDEA_NEMONA TTOP 10 13 up +b1
+person steven STEVEN TTOP 10 13 up +b1
+person rival VAR_5 TTOP 10 13 up +b1 when="!(SINNOH0 || GALAR0)"
+person barry SINNOH_BARRY TTOP 10 13 up +b1 when="SINNOH0"
+person hop SWSH_BLUE TTOP 10 13 up +b1 when="GALAR0"
+person geeta PW_PALDEA_GEETA TTOP 10 13 up +b1
+person lance LANCE TTOP 10 13 up +b1
+person kukui PW_ALOLA_KUKUI TTOP 10 13 up +b1
+person diantha PW_KALOS_DIANTHA TTOP 10 13 up +b1
+person cynthia SINNOH_CYNTHIA TTOP 10 13 up +b1
+person cheren PW_SIDE_CHEREN TTOP 10 13 up +b1
+person hugh HUGH TTOP 10 13 up +b1
+person alder PW_FR_ALDER TTOP 10 13 up +b1
+person leon SWSH_PROF_OAK TTOP 10 13 up +b1
+person anabel PW_FR_ANABEL TTOP 10 13 up +b1
+person penny PW_PALDEA_PENNY TTOP 10 13 up +b1
+person oak PROF_OAK TTOP 4 8 right b2
+person blue BLUE TTOP 5 8 left b2
+person sada PW_SIDE_SADA TTOP 16 8 left b2
+person arven PW_PALDEA_ARVEN TTOP 15 8 right b2
+person nemona PW_PALDEA_NEMONA TTOP 9 10 up b2 ok
+person steven STEVEN TTOP 13 10 up b2 ok
+person rival VAR_5 TTOP 8 10 up b2 when="!(SINNOH0 || GALAR0)" ok
+person barry SINNOH_BARRY TTOP 8 10 up b2 when="SINNOH0" ok
+person hop SWSH_BLUE TTOP 8 10 up b2 when="GALAR0" ok
+person geeta PW_PALDEA_GEETA TTOP 4 11 up b2 ok
+person lance LANCE TTOP 14 10 up b2 ok
+person kukui PW_ALOLA_KUKUI TTOP 7 10 up b2 ok
+person diantha PW_KALOS_DIANTHA TTOP 15 10 up b2 ok
+person cynthia SINNOH_CYNTHIA TTOP 6 10 up b2 ok
+person cheren PW_SIDE_CHEREN TTOP 5 10 up b2 ok
+person hugh HUGH TTOP 12 10 up b2 ok
+person alder PW_FR_ALDER TTOP 16 10 up b2 ok
+person leon SWSH_PROF_OAK TTOP 8 11 up b2 ok
+person anabel PW_FR_ANABEL TTOP 10 11 up b2 ok
+person penny PW_PALDEA_PENNY TTOP 11 10 up b2 ok
+step room TTOP enter at 10 13 up
+  sec "The room"
+  mv player up5 / emma up5
+  pause
+  say 1
+  pause
+  pause
+  say 1
+  say 3
+  face gio down
+  say 1
+  sec "What he built"
+  say 3
+  say 1
+  say 1
+  aura oak
+  aura sada
+  say 2
+  mv oak down / sada down
+  say 3
+  fade to
+step b1 TTOP auto at 10 8 up rewarp
+  sec "Battle 1: Oak and Sada"
+  talk SADA first 1
+  talk SADA foefaint 1
+  talk OAK foelast 1
+  talk SADA foelast 1
+  multi SADA,OAK TOP_EMMA "…" "…" six
+  flash
+  flash
+  mv oak up / sada up
+  face oak down sada down
+  se BANG
+  shake
+  say 1
+  se DOOR
+  enter blue run_up7 / arven run_up7
+  face oak down sada down
+  say 1
+  say 2
+  pause
+  face blue left
+  say 1
+  say 3
+  sec "Everyone"
+  enter nemona run_up run_left1 up2
+  say 1
+  enter steven run_up run_right3 up2
+  say 1
+  if !(SINNOH0 || GALAR0)
+    enter rival run_up run_left2 up2
+    say 1
+  endif
+  if SINNOH0
+    enter barry run_up run_left2 up2
+    msg "Barry" "You okay? You look terrible! …You look great. You know what I mean."
+  endif
+  if GALAR0
+    enter hop run_up run_left2 up2
+    msg "Hop" "You okay? You look terrible! …You look great. You know what I mean."
+  endif
+  enter geeta run_up run_left6 up1
+  say 1
+  enter lance run_up run_right4 up2
+  say 1
+  enter kukui run_up run_left3 up2
+  say 1
+  enter diantha run_up run_right5 up2
+  say 1
+  enter cynthia run_up run_left4 up2
+  say 1
+  enter cheren run_up run_left5 up2
+  say 1
+  enter hugh run_up run_right2 up2
+  say 1
+  enter alder run_up run_right6 up2
+  say 1
+  enter leon run_up run_right2 delay16 run_left4 up1
+  say 1
+  enter anabel run_up  up1
+  say 1
+  enter penny run_up run_right1 up2
+  face penny up
+  say 1
+  enter silver up
+  say 1
+  say 3
+  mv gio left4
+  face gio up
+  se PC_ON
+  flash
+  shake 3
+  face gio down
+  say 5
+  face emma left player right
+  say 1
+  se M_HEAL_BELL
+  heal
+  fade to
+step b2 TTOP auto at 10 8 up rewarp
+  sec "Battle 2: Vesper"
+  set PWFR_NO_SAVE
+  mv vesper down left3
+  face vesper down
+  say 2
+  raw PWFr_TOP_OnePokemon:
+  if PARTY_N < 2
+    say 1
+    raw special ShowPokemonStorageSystemPC
+    raw waitstate
+    raw lockall
+    raw goto PWFr_TOP_OnePokemon
+  endif
+  talk VESPER steal 1
+  talk VESPER stolen 1
+  talk VESPER out:KYUZERAM 1
+  talk VESPER out:ETERNATUS_ETERNAMAX 1
+  talk VESPER foelast 1
+  rules vesper
+  battle VESPER "…"
+  special PW_FrontierMonTaken
+  say 3
+  face vesper up
+  msg "Vesper handed something to Giovanni."
+  say 1
+  mv vesper right2
+  sec "The walls come down"
+  say 1
+  flash
+  add mew
+  cry MEWTWO
+  shake 12
+  say 1
+  raw fadescreen FADE_TO_WHITE
+  se M_EXPLOSION go
+  shake 20
+  pause
+
+person gio GIOVANNI TROOF 10 4 down roof
+person gio GIOVANNI TROOF 10 4 down b3
+person vesper PW_SHADOW_VESPER TROOF 12 4 down roof
+person vesper PW_SHADOW_VESPER TROOF 13 4 down b3
+person mew mon:MEWTWO_ARMORED_SHADOW TROOF 11 4 down roof
+person mew mon:MEWTWO_ARMORED_SHADOW TROOF 14 4 down b3
+person mew2 mon:MEWTWO TROOF 14 4 left +b3
+person emma PW_SHADOW_EMMA TROOF 11 8 up roof..b3
+person emma PW_SHADOW_EMMA TROOF 11 8 up b3
+person silver HNS_SILVER TROOF 13 12 up roof
+person silver2 HNS_SILVER TROOF 14 6 left +roof
+person silver HNS_SILVER TROOF 8 7 up b3
+person hyd mon:HYDREIGON TROOF 18 6 left +roof
+person ghet PW_SIDE_GHETSIS TROOF 15 5 left +roof
+person ghet PW_SIDE_GHETSIS TROOF 17 5 left b3
+person n PW_SIDE_N TROOF 4 5 down +roof
+person n PW_SIDE_N TROOF 7 7 up b3
+person naga mon:NAGANADEL TROOF 14 4 left +roof
+person looker SINNOH_LOOKER TROOF 4 5 down +b3
+person c1 POLICEMAN TROOF 18 5 left +b3
+person c2 POLICEMAN TROOF 17 6 up +b3
+person oak PROF_OAK TROOF 4 8 right roof..b3
+person oak PROF_OAK TROOF 4 8 up b3
+person blue BLUE TROOF 5 8 left roof..b3
+person blue BLUE TROOF 5 8 up b3
+person sada PW_SIDE_SADA TROOF 16 8 left roof..b3
+person sada PW_SIDE_SADA TROOF 16 8 up b3
+person arven PW_PALDEA_ARVEN TROOF 15 8 right roof..b3
+person arven PW_PALDEA_ARVEN TROOF 15 8 up b3
+person nemona PW_PALDEA_NEMONA TROOF 9 10 up roof ok
+person steven STEVEN TROOF 13 10 up roof ok
+person rival VAR_5 TROOF 8 10 up roof when="!(SINNOH0 || GALAR0)" ok
+person barry SINNOH_BARRY TROOF 8 10 up roof when="SINNOH0" ok
+person hop SWSH_BLUE TROOF 8 10 up roof when="GALAR0" ok
+person geeta PW_PALDEA_GEETA TROOF 4 11 up roof ok
+person lance LANCE TROOF 14 10 up roof ok
+person kukui PW_ALOLA_KUKUI TROOF 7 10 up roof ok
+person diantha PW_KALOS_DIANTHA TROOF 15 10 up roof ok
+person cynthia SINNOH_CYNTHIA TROOF 6 10 up roof ok
+person cheren PW_SIDE_CHEREN TROOF 5 10 up roof ok
+person hugh HUGH TROOF 12 10 up roof ok
+person alder PW_FR_ALDER TROOF 16 10 up roof ok
+person leon SWSH_PROF_OAK TROOF 8 11 up roof ok
+person anabel PW_FR_ANABEL TROOF 10 11 up roof ok
+person penny PW_PALDEA_PENNY TROOF 11 10 up roof ok
+person nemona PW_PALDEA_NEMONA TROOF 9 9 up b3 ok
+person steven STEVEN TROOF 13 9 up b3 ok
+person rival VAR_5 TROOF 8 9 up b3 when="!(SINNOH0 || GALAR0)" ok
+person barry SINNOH_BARRY TROOF 8 9 up b3 when="SINNOH0" ok
+person hop SWSH_BLUE TROOF 8 9 up b3 when="GALAR0" ok
+person geeta PW_PALDEA_GEETA TROOF 4 10 up b3 ok
+person lance LANCE TROOF 14 9 up b3 ok
+person kukui PW_ALOLA_KUKUI TROOF 7 9 up b3 ok
+person diantha PW_KALOS_DIANTHA TROOF 15 9 up b3 ok
+person cynthia SINNOH_CYNTHIA TROOF 6 9 up b3 ok
+person cheren PW_SIDE_CHEREN TROOF 5 9 up b3 ok
+person hugh HUGH TROOF 12 9 up b3 ok
+person alder PW_FR_ALDER TROOF 16 9 up b3 ok
+person leon SWSH_PROF_OAK TROOF 8 10 up b3 ok
+person anabel PW_FR_ANABEL TROOF 10 10 up b3 ok
+person penny PW_PALDEA_PENNY TROOF 11 9 up b3 ok
+step roof TROOF auto at 10 8 up
+  sec "The walls come down"
+  pause
+  mv gio slow_left4
+  say 1
+  mv gio slow_right2
+  say 1
+  mv gio slow_right2
+  say 1
+  face gio down
+  say 1
+  say 1
+  mv silver right4 up6 left7
+  face silver up
+  say 4
+  pause
+  pause
+  pause
+  mv gio slow_down
+  say 1
+  mv gio up
+  pause
+  say 1
+  flash
+  cry MEWTWO
+  mv silver run_down run_right9 ghost
+  rm silver
+  say 1
+  pause
+  pause
+  pause
+  cry HYDREIGON
+  enter hyd run_left2
+  flash
+  add ghet silver2
+  enter n down2 right3
+  face n right
+  say 1
+  say 1
+  say 2
+  say 1
+  mv silver2 left6 down
+  face silver2 up n up
+  sec "Not Cipher. Not Team Rocket."
+  say 2
+  face vesper left
+  say 1
+  say 1
+  emote vesper !
+  say 2
+  mv vesper right
+  add naga
+  cry NAGANADEL
+  flash
+  face vesper right
+  pause
+  face vesper left
+  flash
+  rm naga
+  face gio down
+  say 2
+  face emma left player right
+  say 1
+  face emma up player up
+  if !(SINNOH0 || GALAR0)
+    mv rival up
+  endif
+  if SINNOH0
+    mv barry up
+  endif
+  if GALAR0
+    mv hop up
+  endif
+  mv nemona up / steven up / geeta up / lance up / kukui up / diantha up / cynthia up / cheren up / hugh up / alder up / leon up / anabel up / penny up
+  heal
+  fade to
+step b3 TROOF auto at 10 8 up rewarp
+  sec "Battle 3: Giovanni"
+  talk GIOVANNI first 1
+  talk GIOVANNI out:RHYPERIOR 1
+  talk GIOVANNI out:TYRANITAR 1
+  talk GIOVANNI out:ARCEUS 1
+  talk GIOVANNI out:EGG 1
+  talk GIOVANNI out:MEWTWO_ARMORED_SHADOW 1
+  talk GIOVANNI foelow 1
+  talk GIOVANNI out:EGG 1
+  rules giovanni
+  battle GIOVANNI "…"
+  sec "Wind"
+  raw fadeoutbgm 0
+  se PC_OFF
+  pause
+  se PC_OFF
+  pause
+  pause
+  say 3
+  say 1
+  say 1
+  say 1
+  say 1
+  say 2
+  say 1
+  mv hugh up
+  say 1
+  pause
+  face gio left
+  say 7
+  pause
+  pause
+  pause
+  say 1
+  pause
+  say 1
+  pause
+  say 2
+  enter looker down2
+  say 1
+  sec "What he gives back"
+  face gio down
+  say 1
+  special PW_FrontierMonBack
+  raw playfanfare MUS_OBTAIN_ITEM
+  msg "{STR_VAR_1} came back to {PLAYER}!"
+  raw waitfanfare
+  msg "It’s a Shadow Pokémon now. Its heart can be opened again."
+  say 1
+  say 1
+  mv n up right7 up
+  say 2
+  say 2
+  pause
+  pause
+  se CLICK
+  pause
+  se CLICK
+  pause
+  flash
+  rm mew
+  add mew2
+  cry MEWTWO
+  pause
+  face mew2 down
+  pause
+  mv mew2 up left3 down
+  face mew2 left gio right
+  pause
+  say 1
+  pause
+  cry MEWTWO
+  mv mew2 slow_up run_up8 ghost
+  rm mew2
+  say 1
+  sec "The arrest"
+  curtain add c1 c2
+  mv looker up right3 / anabel up
+  say 1
+  pause
+  face emma left
+  say 1
+  say 1
+  say 1
+  face emma down
+  pause
+  pause
+  mv emma up3
+  mv emma left
+  face emma up
+  face gio down
+  say 2
+  mv vesper left2
+  face vesper down
+  say 4
+  exit vesper down left4 down2 left3 up2 ghost / looker left4 up ghost
+  face emma up
+  mv gio left3 down3
+  pause
+  pause
+  mvgo silver left3 up2 ghost
+  exit gio left3 up2 ghost
+  rm silver
+  face n right
+  say 2
+  leave ghet c1 c2
+  face anabel up
+  say 2
+  emote nemona heart
+  emote hugh heart
+  leave oak blue sada arven
+  emote kukui heart
+  if unset PWFR_GEETA_SAID
+    msg "Geeta" "I still have that thing to say. I’d change nothing about you. It’s a strange feeling. I’ve no notes."
+  endif
+  leave geeta lance kukui diantha cynthia alder steven
+  emote cheren heart
+  leave cheren hugh n leon nemona penny
+  if !(SINNOH0 || GALAR0)
+    emote rival heart
+  endif
+  if SINNOH0
+    emote barry heart
+  endif
+  if GALAR0
+    emote hop heart
+  endif
+  if !(SINNOH0 || GALAR0)
+    leave rival
+  endif
+  if SINNOH0
+    leave barry
+  endif
+  if GALAR0
+    leave hop
+  endif
+  say 1
+  leave anabel
+  mv emma right4 up2
+person emma PW_SHADOW_EMMA TROOF 14 3 up ledge
+person emma PW_SHADOW_EMMA TROOF 10 6 down fight
+step ledge TROOF tiles 13,3;15,3;14,4
+  sec "The ledge"
+  face player up
+  say 1
+  pause
+  say 3
+  pause
+  say 4
+  pause
+  pause
+  pause
+  say 3
+  fade to
+step fight TROOF auto at 10 8 up rewarp
+  sec "The ledge"
+  say 2
+  sec "Emma’s battle"
+  se M_HEAL_BELL
+  heal
+  say 2
+  talk EMMA first 1
+  talk EMMA foefaint 1
+  talk EMMA foelast 1
+  battleany EMMA "…"
+  if result 1
+    say 1
+  else
+    say 1
+  endif
+  mv emma down
+  say 2
+  mv emma right
+  face emma up player up
+  raw setweather WEATHER_SUNNY
+  raw doweather
+  raw delay 180
+  raw clearflag FLAG_PW_OAK_KIDNAPPED
+  raw setflag FLAG_PWFR_FINISHED
+  raw fadescreenspeed FADE_TO_BLACK, 6
+step home HOME auto at 6 6 down home
+  sec "Home"
+  pause
+  pause
+  phone
+  say 4
+person emma - ISLE 4 8 left lab local=LOCALID_PW_SHADOW_PC_EMMA
+person mable - ISLE 1 8 right lab local=LOCALID_PW_SHADOW_PC_MABLE
+person looker - ISLE 1 9 right lab local=LOCALID_PW_SHADOW_PC_LOOKER
+person anabel PW_FR_ANABEL ISLE 2 7 down lab..ever script=PW_Frontier_EventScript_PlayAnabel
+step lab ISLE enter at 9 9 up exact
+  sec "One Island"
+  mv player left4 up
+  face player left emma right
+  msg "Everyone on the Tower roof. Leon is facing the wrong way."
+  say 2
+  say 1
+  say 1
+  say 1
+  give PSYCHO_ARMOR
+  give SHADOWIUM_Z
+  give SHADOW_HEART
+  say 2

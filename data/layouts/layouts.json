@@ -37577,6 +37577,30 @@
       "secondary_tileset": "gTileset_PetalburgSn",
       "border_filepath": "data/layouts/PalPark/border.bin",
       "blockdata_filepath": "data/layouts/PalPark/map.bin"
+    },
+    {
+      "id": "LAYOUT_PW_FRONTIER_PYRAMID_FLOOR",
+      "name": "PwFrontier_PyramidFloor_Layout",
+      "width": 15,
+      "height": 24,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattlePyramid",
+      "border_filepath": "data/layouts/PwFrontier_PyramidFloor/border.bin",
+      "blockdata_filepath": "data/layouts/PwFrontier_PyramidFloor/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PW_FRONTIER_TOWER_ROOF",
+      "name": "PwFrontier_TowerRoof_Layout",
+      "width": 21,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_TrainerTower",
+      "border_filepath": "data/layouts/PwFrontier_TowerRoof/border.bin",
+      "blockdata_filepath": "data/layouts/PwFrontier_TowerRoof/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

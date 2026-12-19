@@ -239,6 +239,30 @@ BattleScript_PwShadowTalkRet::
 	callnative BS_PwShadowTalkNext
 	return
 
+@ Pokémon World: the top of the Battle Tower (src/pw_frontier.c): Vesper's Master Ball; Giovanni's Mewtwo
+	.macro pwstealtalk line:req
+	callnative BS_PwStealTalk
+	.byte \line
+	printstring STRINGID_TRAINERSLIDE
+	waitmessage B_WAIT_TIME_LONG
+	.endm
+BattleScript_PwVesperSteals::
+	pwstealtalk 0
+	pwstealtalk 1
+	callnative BS_PwStealThrow
+	waitanimation
+	callnative BS_PwStealTake
+	pwstealtalk 2
+	pwstealtalk 3
+	end
+
+BattleScript_PwFrontierAura::
+	playanimation BS_SCRIPTING, B_ANIM_TOTEM_FLARE
+	waitanimation
+	printstring STRINGID_TRAINERSLIDE
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_PwShadowTalkEnd::
 	call BattleScript_PwShadowTalkRet
 	end

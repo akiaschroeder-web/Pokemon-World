@@ -1,6 +1,7 @@
 #include "global.h"
 #include "pw_story.h"
 #include "pokemon_world.h"
+#include "pw_frontier.h"
 #include "shadow_pokemon.h"
 #include "bw_script.h"
 #include "bw_rail.h"   // Pokémon World: Black's rails
@@ -769,11 +770,15 @@ static bool32 IsWhiteoutCutscene(void)
 {
     if (OW_WHITEOUT_CUTSCENE < GEN_4)
         return FALSE;
+    if (PW_FrontierWhiteoutWarp(NULL))   // Pokémon World: the Frontier story: back at the facility's door
+        return FALSE;
     return GetHealNpcLocalId(GetHealLocationIndexByWarpData(&gSaveBlock1Ptr->lastHealLocation)) != LOCALID_NONE;
 }
 
 void SetWarpDestinationToLastHealLocation(void)
 {
+    if (PW_FrontierWhiteoutWarp(&sWarpDestination))   // Pokémon World: the Frontier story (src/pw_frontier.c)
+        return;
     KantoTimeSkip_RedirectWarp(&gSaveBlock1Ptr->lastHealLocation); // Pokémon World: whiteout after the time skip
     if (IsWhiteoutCutscene())
         SetWhiteoutRespawnWarpAndHealerNPC(&sWarpDestination);

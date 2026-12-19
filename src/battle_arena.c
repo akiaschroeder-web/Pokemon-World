@@ -19,6 +19,7 @@
 #include "string_util.h"
 #include "text.h"
 #include "util.h"
+#include "pw_frontier.h"
 #include "constants/songs.h"
 #include "constants/battle_arena.h"
 #include "constants/battle_move_effects.h"
@@ -304,6 +305,12 @@ static void ShowJudgmentSprite(u8 x, u8 y, u8 category, enum BattlerId battler)
         pointsPlayer = (gBattleMons[battler].hp * 100) / hpAtStart[battler];
         pointsOpponent = (gBattleMons[GetOppositeBattler(battler)].hp * 100) / hpAtStart[GetOppositeBattler(battler)];
         break;
+    }
+
+    if (PW_FrontierRule(PWFR_RULE_JUDGED))      // Pokémon World: the Frontier story: Cipher bought the judge
+    {
+        pointsPlayer = IsOnPlayerSide(battler) ? 0 : 1;
+        pointsOpponent = !pointsPlayer;
     }
 
     if (pointsPlayer > pointsOpponent)

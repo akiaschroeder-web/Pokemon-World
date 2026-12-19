@@ -92,7 +92,8 @@ enum Language
 // capacities of various saveblock objects
 #define DAYCARE_MON_COUNT 2
 #define POKEBLOCKS_COUNT 40
-#define OBJECT_EVENTS_COUNT 16
+#define OBJECT_EVENTS_COUNT 32           // Pokémon World: (was 16; the save keeps the first 16, the rest come back by themselves)
+#define SAVED_OBJECT_EVENTS_COUNT 16
 #define MAIL_COUNT (10 + PARTY_SIZE)
 #define SECRET_BASES_COUNT 20
 #define POKE_NEWS_COUNT 16

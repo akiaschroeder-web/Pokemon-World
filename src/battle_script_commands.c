@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "shadow_pokemon.h"
 #include "regions.h"
 #include "battle.h"
@@ -9255,6 +9256,28 @@ void BS_PwStarStep(void)
 {
     NATIVE_ARGS();
     PW_StarBattleTalkStep(cmd->nextInstr);
+}
+
+// Pokémon World: Vesper takes the player's first Pokémon (src/pw_frontier.c)
+void BS_PwStealTalk(void)
+{
+    NATIVE_ARGS(u8 line);
+    PW_FrontierStealTalk(cmd->line);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_PwStealThrow(void)
+{
+    NATIVE_ARGS();
+    PW_FrontierStealThrow();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_PwStealTake(void)
+{
+    NATIVE_ARGS();
+    PW_FrontierStealTake();
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_PwShadowTalkNext(void)

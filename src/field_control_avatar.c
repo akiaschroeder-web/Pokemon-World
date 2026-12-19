@@ -3,6 +3,7 @@
 #include "pw_story.h"
 #include "unova_time_skip.h"
 #include "pokemon_world.h"
+#include "pw_frontier.h"
 #include "purify_chamber.h"
 #include "shadow_pokemon.h"
 #include "platform/web3d.h"
@@ -201,6 +202,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->tookStep)
     {
         IncrementGameStat(GAME_STAT_STEPS);
+        PW_FrontierCountStep();   // Pokémon World: the Frontier story's call
         IncrementBirthIslandRockStepCount();
         DespawnAllOverworldWildEncounters(OWE_GENERATED, WILD_CHECK_REPEL);
         if (FindTaskIdByFunc(Task_FollowerNPCOutOfDoor) == TASK_NONE && TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)

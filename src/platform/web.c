@@ -204,6 +204,15 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugSetVar(int var, int value)
     VarSet(var, value);
 }
 
+// The harness: the Frontier story: a chapter at a step (src/pw_frontier.c)
+#include "pw_extra_save.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugFrontier(int chapter, int step)
+{
+    if (step >= 0)
+        gPwExtraSave.frontierSteps[chapter] = step;
+    printf("[frontier] %d: %d\n", chapter, gPwExtraSave.frontierSteps[chapter]);
+}
+
 // a save, made by the game itself at its next frame on the map (see the frame loop)
 #include "save.h"
 #include "overworld.h"
@@ -1050,6 +1059,18 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBattleSprites(void)
 }
 
 // The harness: set a battler's HP in battle (to make a Pokémon faint on the next hit)
+EMSCRIPTEN_KEEPALIVE void Web_DebugEnemyPartyHp(int slot, int hp)   // an opposing Pokémon that isn't out
+{
+    u32 v = hp;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][slot], MON_DATA_HP, &v);
+}
+
+EMSCRIPTEN_KEEPALIVE void Web_DebugFirstMove(int battler, int move)   // its first move, in this battle
+{
+    gBattleMons[battler].moves[0] = move;
+    gBattleMons[battler].pp[0] = 10;
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugBattlerHp(int battler, int hp)
 {
     if (battler < 0 || battler >= gBattlersCount)
@@ -1253,7 +1274,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugWinBattle(int outcome)
 {
     if (outcome == B_OUTCOME_CAUGHT)
         GiveCapturedMonToPlayer(&gEnemyParty[0]);
-    gBattleOutcome = outcome == B_OUTCOME_CAUGHT ? B_OUTCOME_CAUGHT : B_OUTCOME_WON;
+    gBattleOutcome = outcome == B_OUTCOME_CAUGHT || outcome == B_OUTCOME_LOST ? outcome : B_OUTCOME_WON;   // (2: lose it)
 }
 
 // The harness: swap the party's lead with another slot

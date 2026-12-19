@@ -11,6 +11,7 @@
 @ The intro: One Island's Pokémon Center, Emma and Mable at the table (after meeting Celio)
 
 PW_Shadow_EventScript_PcEmma::
+	goto_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_PlayEmma
 	lockall
 	goto PW_Shadow_EventScript_Intro
 
@@ -72,6 +73,7 @@ PW_Shadow_EventScript_PcColressDone:
 	end
 
 PW_Shadow_EventScript_PcLooker::
+	goto_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_PlayLooker
 	lock
 	faceplayer
 	special PW_ShadowBufferStrings
@@ -80,6 +82,7 @@ PW_Shadow_EventScript_PcLooker::
 	end
 
 PW_Shadow_EventScript_PcMable::
+	goto_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_PlayMable
 	lockall
 	goto_if_unset FLAG_SHADOW_INTRO_DONE, PW_Shadow_EventScript_Intro
 	applymovement LOCALID_PW_SHADOW_PC_MABLE, Common_Movement_FacePlayer
@@ -3503,6 +3506,7 @@ PW_Shadow_EventScript_OakGymBeforeK:
 	msgbox PW_Text_ShadowOak_GymBefore, MSGBOX_DEFAULT
 	return
 PW_Shadow_EventScript_OakGymAfter::
+	goto_if_set FLAG_PWFR_FINISHED, PW_Frontier_EventScript_BlueAfter
 	goto_if_set FLAG_PW_OAK_KIDNAPPED, PW_Shadow_EventScript_OakGymAfterK
 	msgbox ViridianCity_Gym_Hns_Text_LeaderBlue_After, MSGBOX_DEFAULT
 	return

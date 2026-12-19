@@ -1,0 +1,146 @@
+{
+  "id": "MAP_PW_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM",
+  "name": "PwFrontier_BattlePikeThreePathRoom",
+  "layout": "LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM",
+  "music": "MUS_B_PIKE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_PWFR_PIKE_MAXIE_6",
+      "graphics_id": "OBJ_EVENT_GFX_MAXIE",
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PWFr_PIKE_P_PIKE_MAXIE_6",
+      "flag": "FLAG_PWFR_VIS_START + 171"
+    },
+    {
+      "local_id": "LOCALID_PWFR_PIKE_MARS_7",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_MARS",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PWFr_PIKE_P_PIKE_MARS_7",
+      "flag": "FLAG_PWFR_VIS_START + 171"
+    },
+    {
+      "local_id": "LOCALID_PWFR_PIKE_KG_8",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_M",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_PWFR_VIS_START + 172"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 4,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick_Wrong"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick_Tiles0"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick_Tiles0"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 5,
+      "elevation": 0,
+      "var": "FLAG_PWFR_VIS_START + 162",
+      "var_value": "1",
+      "script": "PWFr_PIKE_pick_Tiles0"
+    }
+  ],
+  "bg_events": []
+}

@@ -755,7 +755,7 @@ bool8 PW_StoryVisFlag(u16 id)
     case FLAG_STORY_VIS_TERAPAGOS_CAMP:
         return VarGet(VAR_PW_TERAPAGOS) != 1;
     case FLAG_STORY_VIS_TERAPAGOS_ARVEN:
-        return VarGet(VAR_PW_TERAPAGOS) != 1 || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
+        return VarGet(VAR_PW_TERAPAGOS) != 1 || (FlagGet(FLAG_PW_SHADOW_UNOVA_DONE) && !FlagGet(FLAG_PWFR_FINISHED));
     case FLAG_STORY_VIS_TERAPAGOS_CHAMBER:
         return VarGet(VAR_PW_TERAPAGOS) != 2;
     case FLAG_STORY_VIS_TERAPAGOS_THEATER:
@@ -805,10 +805,10 @@ bool8 PW_StoryVisFlag(u16 id)
         return VarGet(VAR_PW_PALDEA_STATE) < 2 || VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_U10 + 1;
     case FLAG_STORY_VIS_CHASM_ARVEN:
         return VarGet(VAR_PW_PALDEA_STATE) < 2 || VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_U10 + 1
-            || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
+            || (FlagGet(FLAG_PW_SHADOW_UNOVA_DONE) && !FlagGet(FLAG_PWFR_FINISHED));
     case FLAG_STORY_VIS_CHASM_SADA:
         return VarGet(VAR_PW_PALDEA_STATE) < 3 || VarGet(VAR_PW_SHADOW_MISSION) == SHADOW_U10 + 1
-            || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
+            || (FlagGet(FLAG_PW_SHADOW_UNOVA_DONE) && !FlagGet(FLAG_PWFR_FINISHED));
     case FLAG_STORY_VIS_KORAIDON:
         return !(FlagGet(FLAG_PW_PALDEA_PARADOX) && !FlagGet(FLAG_PW_PALDEA_KORAIDON));
     case FLAG_STORY_VIS_MIRAIDON:

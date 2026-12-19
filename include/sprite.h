@@ -236,6 +236,7 @@ struct Sprite
 
     /*0x40*/ u16 sheetTileStart;
 
+    u8 extraPal;      // Pokémon World: 1..: one of the extra palettes, past the 16 (src/sprite.c, LoadExtraSpritePalette)
     /*0x42*/ u8 subspriteTableNum:6;
              u8 subspriteMode:2;
 
@@ -322,6 +323,9 @@ u8 LoadSpritePaletteInSlot(const struct SpritePalette *palette, u8 paletteNum);
 void LoadSpritePalettes(const struct SpritePalette *palettes);
 u32 AllocSpritePalette(u16 tag);
 u32 IndexOfSpritePaletteTag(u16 tag);
+void SetSpritePaletteNum(struct Sprite *sprite, u32 paletteNum);
+u16 GetLoadedSpritePaletteTag(u32 paletteNum);
+const u16 *GetOamExtraPalette(u32 oamIndex);
 u16 GetSpritePaletteTagByPaletteNum(u8 paletteNum);
 void FreeSpritePaletteByTag(u16 tag);
 void SetSubspriteTables(struct Sprite *sprite, const struct SubspriteTable *subspriteTables);

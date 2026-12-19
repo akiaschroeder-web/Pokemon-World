@@ -27,6 +27,7 @@
 #include "malloc.h"
 #include "menu.h"
 #include "pokemon_world.h"
+#include "pw_frontier.h"
 #include "script_menu.h"
 #include "shadow_pokemon.h"
 #include "string_util.h"
@@ -245,6 +246,8 @@ static bool8 PW_ShadowVisFlagKanto(u16 id);
 
 bool8 PW_ShadowVisFlag(u16 id)
 {
+    if (FlagGet(FLAG_PWFR_FINISHED) && (id == FLAG_SHADOW_VIS_PC_EMMA || id == FLAG_SHADOW_VIS_PC_MABLE || id == FLAG_SHADOW_VIS_PC_LOOKER))
+        return FALSE;   // the Frontier's won: they're there to stay (src/pw_frontier.c)
     switch (id)
     {
     case FLAG_SHADOW_VIS_PC_EMMA:
@@ -618,12 +621,25 @@ static bool32 StartTalk(void)
     return TRUE;
 }
 
+// these lines, one after another (BattleScript_PwShadowTalkRet)
+bool32 PW_ShadowSay(const u8 **lines, u32 n)
+{
+    u32 i;
+
+    memset(sTalk, 0, sizeof(sTalk));
+    for (i = 0; i < n && i < ARRAY_COUNT(sTalk) - 1; i++)
+        sTalk[i] = lines[i];
+    return StartTalk();
+}
+
 // before the first turn: "That Teddiursa... It's a Shadow Pokémon."
 bool32 PW_ShadowBattleFirstTurn(void)
 {
     sGaveArm = FALSE;
     sVesperSaid = 0;
     memset(sTalk, 0, sizeof(sTalk));
+    if (PW_FrontierBattleTalk(sTalk, ARRAY_COUNT(sTalk), TRUE))
+        return StartTalk();
     if (!IsTutorialBattle())
         return FALSE;
     sTalk[0] = IsPlayerWes() ? PW_Text_ShadowK1_MichaelSpot : PW_Text_ShadowK1_WesSpot;
@@ -647,6 +663,8 @@ bool32 PW_ShadowBattleEndTurn(void)
         sTalk[0] = PW_Text_ShadowG3_Crack;
         return StartTalk();
     }
+    if (PW_FrontierBattleTalk(sTalk, ARRAY_COUNT(sTalk), FALSE))
+        return StartTalk();
     if (!IsTutorialBattle() || sGaveArm)
         return FALSE;
     // still fighting the Shadow Pokémon, above half its HP and before the third turn: not yet (if it fainted
@@ -1267,7 +1285,8 @@ u16 PW_ShadowHasPurifiedMon(void)
 // Vesper's Lati Mega Evolves as it comes out (src/battle_util.c, TryPrimalReversion)
 bool32 PW_ShadowForcesMega(u32 trainerId)
 {
-    return trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIOS || trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIAS;
+    return trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIOS || trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIAS
+        || PW_FrontierForcedMega();     // the Battle Palace's machine
 }
 
 // Galar: Cipher's stone made of Wishing Stars Dynamaxes this Pokémon as it comes out, for this many turns (0: no).
@@ -1283,6 +1302,8 @@ u32 PW_ShadowForcedDynamax(u32 battler)
     };
     u32 i;
 
+    if (PW_FrontierForcedDynamax(battler))      // the Battle Dome, before its cables are cut (src/pw_frontier.c)
+        return 3;
     if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || GetBattlerSide(battler) != B_SIDE_OPPONENT
      || !IsMonShadow(GetBattlerMon(battler)))
         return 0;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "pw_story.h"
+#include "pw_frontier.h"
 #include "unova_time_skip.h"
 #include "pokemon_world.h"
 #include "bw_script.h"
@@ -478,6 +479,12 @@ bool8 TryRunOnFrameMapScript(void)
         return TRUE;
     }
     ptr = PW_StoryFrameScript();   // Pokémon World: a story scene (src/pw_story.c)
+    if (ptr)
+    {
+        ScriptContext_SetupScript(ptr);
+        return TRUE;
+    }
+    ptr = PW_FrontierFrameScript();   // Pokémon World: the Shadow story's finale (src/pw_frontier.c)
     if (ptr)
     {
         ScriptContext_SetupScript(ptr);

@@ -1,0 +1,438 @@
+# The Battle Arena: Cipher's entrance exam
+chapter ARENA open="DONE(OPENING)" lobby=ALOBBY:7:11
+# ---------------- outside: the queue on the steps, Lance and Guzma on the grass
+person lance LANCE OUTE 37 35 right outside
+person guzma PW_ALOLA_GUZMA OUTE 38 35 left outside
+person g1 PW_SHADOW_CIPHER_GRUNT_M OUTE 39 35 left outside
+person g2 PW_SHADOW_CIPHER_GRUNT_F OUTE 39 36 left outside
+person q1 YOUNGSTER OUTE 38 31 right outside..enterlobby
+person q2 LASS OUTE 38 32 up outside..enterlobby
+person q3 CAMPER OUTE 37 32 right outside..enterlobby
+person q4 PICNICKER OUTE 36 32 right outside..enterlobby
+person q5 NINJA_BOY OUTE 36 34 up outside..enterlobby ok
+person bede SWSH_RS_BRENDAN OUTE 40 34 right outside..enterlobby idle="It’s for winning! What a peculiar question." name=Bede ok
+person cheren PW_SIDE_CHEREN OUTE 42 34 left outside..enterlobby idle="He still hasn’t told me what it’s for." name=Cheren ok
+step outside OUTE tiles 36,37;37,37;38,37;39,37;40,37;41,37;42,37
+  sec "Outside the Arena"
+  say 4
+  face g1 down g2 up
+  pause
+  mv g1 right3 / g2 right3
+  rm g1 g2
+  face lance right
+  mv lance up
+  mv lance right
+  say 4
+  say 6
+# ---------------- the waiting room
+person rika PW_PALDEA_RIKA ALOBBY 4 10 down enterlobby..judge idle="Next! …Oh, it’s you. Good luck in there, sweetie." name=Rika
+person mustard SWSH_MAN ALOBBY 4 11 up enterlobby..judge idle="Hufufu! I’m on my fifth interview!" name=Mustard
+person geeta PW_PALDEA_GEETA ALOBBY 11 10 down enterlobby..enter2
+person marley SINNOH_MARLEY ALOBBY 13 10 down enterlobby..enter2 idle="…It’s loud in here." name=Marley
+person clerk PW_SHADOW_CIPHER_GRUNT_F ALOBBY 7 9 down enterlobby..end resume
+step enterlobby ALOBBY enter
+  sec "Battle Arena: the script: The waiting room"
+  say 4
+step sign ALOBBY talk clerk
+  ready "Cipher Attendant" "Three of your own, in order, no switching. Three turns, and then the judge decides. Are you entering?"
+on geeta
+  say 1
+# ---------------- round 1
+person judge CONTEST_JUDGE ACOURT 8 4 down round1a..round3 idle="…"
+person j07 PW_SHADOW_CIPHER_GRUNT_M ACOURT 9 4 down round1a..round3
+person c1 YOUNGSTER ACOURT 2 5 right round1a..round3
+person c2 LASS ACOURT 1 6 right round1a..round3
+person c3 CAMPER ACOURT 13 5 left round1a..round3
+person c4 PICNICKER ACOURT 14 6 left round1a..round3
+person bede SWSH_RS_BRENDAN ACOURT 5 6 right round1a
+person foe PW_SHADOW_CIPHER_GRUNT_M ACOURT 10 6 left round1a
+person foemon mon:GRANBULL ACOURT 9 6 left round1a
+step round1a ACOURT auto at 3 6 right
+  sec "Round 1: you against a grunt"
+  flash
+  rm foemon
+  face bede up
+  say 3
+  emote bede !
+  pause
+  mv bede down
+  exit bede right6
+person foe PW_SHADOW_CIPHER_GRUNT_M ACOURT 10 6 left round1
+step round1 ACOURT auto at 5 6 right rewarp
+  three
+  rules arena judged
+  battle A1 "What?! The judge was supposed to stop you!"
+  msg "Judge" "…The bell hadn’t rung. I couldn’t call it."
+# ---------------- round 2
+step enter2 ALOBBY auto at 7 10 up
+  heal
+  ready "Cipher Attendant" "Your second match is ready. Are you going in?"
+person marley SINNOH_MARLEY ACOURT 10 6 left round2
+person geeta PW_PALDEA_GEETA ACOURT 14 5 left +round2
+step round2 ACOURT auto at 5 6 right
+  sec "Round 2: you against Marley"
+  say
+  three
+  rules arena judged
+  battle MARLEY "…Okay. …You’re kind to them."
+  enter geeta left3
+  say 1
+  face c1 right c2 right c3 left c4 left j07 down
+  mv marley down2
+  say 1
+  exit marley left4
+  say 1
+# ---------------- round 3
+step enter3 ALOBBY auto at 7 10 up
+  heal
+  ready "Cipher Attendant" "Your last match is ready. Are you going in?"
+person bede SWSH_RS_BRENDAN ACOURT 10 6 left round3
+person judge CONTEST_JUDGE ACOURT 8 4 down round3
+person j07 PW_SHADOW_CIPHER_GRUNT_M ACOURT 9 4 down round3
+person c1 YOUNGSTER ACOURT 2 5 right round3
+person c2 LASS ACOURT 1 6 right round3
+person c3 CAMPER ACOURT 13 5 left round3
+person c4 PICNICKER ACOURT 14 6 left round3
+person cheren PW_SIDE_CHEREN ACOURT 13 6 left round3
+person w1 PW_SHADOW_CIPHER_GRUNT_M ACOURT 1 5 right +round3
+person w2 PW_SHADOW_CIPHER_GRUNT_F ACOURT 2 6 right +round3
+step round3 ACOURT auto at 5 6 right
+  sec "Round 3: you against Bede"
+  say
+  talk BEDE foefaint
+  three
+  rules arena judged
+  battleany BEDE "You…! How?"
+  mv j07 down2
+  say 3
+  pause
+  face bede right
+  say 1
+  face j07 left
+  say 1
+  enter w1 right3 / w2 right2
+  msg "Two Cipher grunts marched {PLAYER} off the court."
+  face cheren left
+  pause
+# ---------------- backstage: the holding room
+person lance LANCE AHOLD 8 6 right hold
+person guzma PW_ALOLA_GUZMA AHOLD 10 6 left hold
+person emi LASS AHOLD 3 4 up hold..store1 when="!FLAG(PWFR_KID_EMI)"
+person tobi YOUNGSTER AHOLD 6 4 up hold..store1 when="!FLAG(PWFR_KID_TOBI)"
+person rin PICNICKER AHOLD 3 8 left hold..store1 when="!FLAG(PWFR_KID_RIN)"
+person dex CAMPER AHOLD 5 10 down hold..store1 when="!FLAG(PWFR_KID_DEX)"
+person juno TUBER_F AHOLD 14 8 right hold..store1 when="!FLAG(PWFR_KID_JUNO)"
+person kai NINJA_BOY AHOLD 12 10 down hold..store1 when="!FLAG(PWFR_KID_KAI)"
+person h1 SCIENTIST AHOLD 14 3 down +hold
+person h2 SCIENTIST AHOLD 13 3 down +hold
+person b1 ITEM_BALL AHOLD 13 7 down +hold
+person b2 ITEM_BALL AHOLD 14 7 down +hold
+person gr1 PW_SHADOW_CIPHER_GRUNT_M AHOLD 14 3 down +hold
+step hold AHOLD auto at 9 9 up
+  sec "Backstage: the holding room"
+  say 6
+  se DOOR
+  enter h1 down3 / h2 down3
+  add b1 b2
+  say 1
+  face kai up
+  mv kai up
+  mv lance right
+  mv guzma up2
+  mv guzma right2
+  say 2
+  mv guzma right2
+  face guzma up
+  se DOOR
+  add gr1
+
+  battle HANDLER1,HANDLER2 "We were only being kind!" "They’d have thanked us!"
+
+  say 1
+  fade to
+  rm h1 h2 b1 b2 gr1
+  fade from
+  mv guzma down2 left2
+  face kai down
+  emote lance !
+  say 2
+  heal
+person lance LANCE AHOLD 8 6 down kids..store1
+person guzma PW_ALOLA_GUZMA AHOLD 10 6 down kids..store1
+step kids AHOLD hold at 9 9 up
+on lance
+  msg "Lance" "I’ll speak to whichever of them you think I should."
+on guzma
+  msg "Guzma" "Point me at one. I’ll talk to ’em."
+on emi
+  sec "The job: getting them to walk out"
+  msg "Emi" "My whole family are Gym Trainers. I’m the one who isn’t."
+  msg "Who should talk to Emi?"
+  choose "Lance" "Guzma" "Not yet"
+  if result 0
+    say 1
+    emote emi !
+    set PWFR_KID_EMI
+    leave emi
+    if FLAG(PWFR_KID_EMI) && FLAG(PWFR_KID_TOBI) && FLAG(PWFR_KID_RIN) && FLAG(PWFR_KID_DEX) && FLAG(PWFR_KID_JUNO) && FLAG(PWFR_KID_KAI)
+      done
+    endif
+  endif
+  if result 1
+    msg "Guzma" "So don’t be one. Who cares?"
+    msg "Emi didn’t look round. That wasn’t what she needed to hear."
+  endif
+on tobi
+  msg "Tobi" "If I go home now, they’ll say they told me so."
+  msg "Who should talk to Tobi?"
+  choose "Lance" "Guzma" "Not yet"
+  if result 1
+    say 1
+    emote tobi !
+    set PWFR_KID_TOBI
+    leave tobi
+    if FLAG(PWFR_KID_EMI) && FLAG(PWFR_KID_TOBI) && FLAG(PWFR_KID_RIN) && FLAG(PWFR_KID_DEX) && FLAG(PWFR_KID_JUNO) && FLAG(PWFR_KID_KAI)
+      done
+    endif
+  endif
+  if result 0
+    msg "Lance" "Perhaps they did. That doesn’t mean they were right."
+    msg "Tobi didn’t look round. That wasn’t what he needed to hear."
+  endif
+on rin
+  msg "Rin" "I wanted to do something brave for once."
+  msg "Who should talk to Rin?"
+  choose "Lance" "Guzma" "Not yet"
+  if result 0
+    say 1
+    emote rin !
+    set PWFR_KID_RIN
+    leave rin
+    if FLAG(PWFR_KID_EMI) && FLAG(PWFR_KID_TOBI) && FLAG(PWFR_KID_RIN) && FLAG(PWFR_KID_DEX) && FLAG(PWFR_KID_JUNO) && FLAG(PWFR_KID_KAI)
+      done
+    endif
+  endif
+  if result 1
+    msg "Guzma" "Brave’s overrated, kid."
+    msg "Rin didn’t look round. That wasn’t what she needed to hear."
+  endif
+on dex
+  msg "Dex" "Nobody’s even noticed I’m gone."
+  msg "Who should talk to Dex?"
+  choose "Lance" "Guzma" "Not yet"
+  if result 1
+    say 1
+    emote dex !
+    set PWFR_KID_DEX
+    leave dex
+    if FLAG(PWFR_KID_EMI) && FLAG(PWFR_KID_TOBI) && FLAG(PWFR_KID_RIN) && FLAG(PWFR_KID_DEX) && FLAG(PWFR_KID_JUNO) && FLAG(PWFR_KID_KAI)
+      done
+    endif
+  endif
+  if result 0
+    msg "Lance" "I’m certain that somebody has."
+    msg "Dex didn’t look round. That wasn’t what he needed to hear."
+  endif
+on juno
+  msg "Juno" "They said my Pokémon’s too weak to matter."
+  msg "Who should talk to Juno?"
+  choose "Lance" "Guzma" "Not yet"
+  if result 0
+    say 1
+    emote juno !
+    set PWFR_KID_JUNO
+    leave juno
+    if FLAG(PWFR_KID_EMI) && FLAG(PWFR_KID_TOBI) && FLAG(PWFR_KID_RIN) && FLAG(PWFR_KID_DEX) && FLAG(PWFR_KID_JUNO) && FLAG(PWFR_KID_KAI)
+      done
+    endif
+  endif
+  if result 1
+    msg "Guzma" "So train it up and smash ’em."
+    msg "Juno didn’t look round. That wasn’t what she needed to hear."
+  endif
+on kai
+  msg "Kai" "I already signed. It’s too late."
+  msg "Who should talk to Kai?"
+  choose "Lance" "Guzma" "Not yet"
+  if result 1
+    say 1
+    emote kai !
+    set PWFR_KID_KAI
+    leave kai
+    if FLAG(PWFR_KID_EMI) && FLAG(PWFR_KID_TOBI) && FLAG(PWFR_KID_RIN) && FLAG(PWFR_KID_DEX) && FLAG(PWFR_KID_JUNO) && FLAG(PWFR_KID_KAI)
+      done
+    endif
+  endif
+  if result 0
+    msg "Lance" "A signature given under pressure isn’t worth the paper."
+    msg "Kai didn’t look round. That wasn’t what he needed to hear."
+  endif
+step kidsdone AHOLD auto
+  sec "The job: getting them to walk out"
+  face lance right guzma left
+  say
+# ---------------- backstage: the store room
+person geeta PW_PALDEA_GEETA ACORR 1 5 up store1
+step store1 ACORR auto at 1 7 up
+  sec "Backstage: the store room"
+  face geeta down
+  say 1
+person marley SINNOH_MARLEY ASTORE 13 4 down store2
+person kid LITTLE_BOY ASTORE 13 2 down store2
+person g1 PW_SHADOW_CIPHER_GRUNT_M ASTORE 13 8 right +store2
+person g2 PW_SHADOW_CIPHER_GRUNT_F ASTORE 15 8 up +store2
+person geeta PW_PALDEA_GEETA ASTORE 15 3 down +store2
+step store2 ASTORE auto at 14 5 up
+  face marley right
+  say 2
+  enter g1 right up / g2 up
+  face player down
+  say 1
+  mv marley down
+  face marley down
+  say 1
+  multi AG1,AG2 MARLEY "It’s only one crying kid!" "Okay! Okay! We’re quiet!"
+  leave g1 g2
+  se DOOR
+  enter geeta down
+  say 1
+  mv geeta right
+  mv geeta down2
+  face geeta left
+  pause
+  pause
+  mv kid down2
+  face kid down
+  emote kid heart
+  pause
+  heal
+# ---------------- backstage: the judge
+person judge CONTEST_JUDGE ADRESS 3 3 left judge
+person petrel HNS_PETREL ADRESS 3 3 left +judge
+person judge2 CONTEST_JUDGE ADRESS 3 3 left +judge
+person mustard SWSH_MAN ADRESS 4 5 up judge
+person rika PW_PALDEA_RIKA ADRESS 6 5 left judge ok
+step judge ADRESS auto at 5 6 up
+  sec "Backstage: the judge"
+  say 1
+  face judge right
+  choose "Where did you train as a judge?" "Why the hood?" "Do you enjoy it?"
+  if result 0
+    msg "Judge" "The… National Park. Bugs, mostly."
+  else
+    if result 1
+      msg "Judge" "It’s a sensitive complexion! I mean, condition!"
+    else
+      msg "Judge" "I love an audience. I mean, justice!"
+    endif
+  endif
+  choose "Has Bede really got no skill?" "Who decides the scores?" "What’s the trophy made of?"
+  if result 0
+    msg "Judge" "He’s superb. I mean, dreadful. Who told you that?"
+  else
+    if result 1
+      msg "Judge" "I do! …After I’m told them."
+    else
+      msg "Judge" "You’d have to ask the last owner. I mean, the maker!"
+    endif
+  endif
+  choose "Do you like these people?" "What are you afraid of?" "Are you all right?"
+  face judge down
+  pause
+  pause
+  if result 0
+    msg "Judge" "They threw my friend down the stairs."
+  else
+    if result 1
+      msg "Judge" "Being found out. It’s happened before."
+    else
+      msg "Judge" "…Nobody’s asked me that since I got here."
+    endif
+  endif
+  mv mustard up
+  face mustard left
+  say 1
+  face judge right
+  emote judge !
+  mv judge jump jump
+  flash
+  rm judge
+  add petrel
+  face petrel right
+  say
+  face petrel left
+  pause
+  flash
+  rm petrel
+  add judge2
+  say 1
+# ---------------- the way back
+person cheren PW_SIDE_CHEREN ACORR 16 8 up wayback
+person g1 PW_SHADOW_CIPHER_GRUNT_M ACORR 15 6 down wayback
+person g2 PW_SHADOW_CIPHER_GRUNT_F ACORR 16 6 down wayback
+step wayback ACORR auto at 16 10 up
+  sec "The way back"
+  face cheren down
+  say 1
+  mv cheren left
+  mv player up
+  face cheren up
+  say 2
+  multi AG3,AG4 CHEREN "He’s a teacher, all right…" "We’ll be in detention for this!"
+  leave g1 g2
+  face cheren right player left
+  say
+  heal
+# ---------------- the final
+person bede SWSH_RS_BRENDAN ACOURT 6 6 right final1
+person j07 PW_SHADOW_CIPHER_GRUNT_M ACOURT 9 6 left final1..key
+person judge CONTEST_JUDGE ACOURT 8 4 down final1..phone
+person cheren PW_SIDE_CHEREN ACOURT 0 5 right final1
+person cheren PW_SIDE_CHEREN ACOURT 2 5 right final2..phone
+step final1 ACOURT auto at 0 6 right
+  sec "Final: J-07"
+  say 3
+  pause
+  mv player right3 / cheren right2
+  say 3
+  mv bede up
+  mv bede left2
+  mv bede left down
+  face bede right
+  say 2
+  face judge down
+  mv player right2
+  talk J07 first
+  three
+  rules arena
+  battle J07 "That… that can’t be right!"
+  face j07 up
+  say 1
+  face judge right
+  pause
+  face judge left
+  pause
+  say 3
+person gx PW_SHADOW_CIPHER_GRUNT_F ACOURT 13 5 left +final2
+person bede SWSH_RS_BRENDAN ACOURT 5 5 right final2..phone
+step final2 ACOURT auto at 5 6 right rewarp
+  heal
+  mv j07 right
+  enter gx left3
+  say 2
+  talk J07B first
+  multi J07B,A2 BEDE "You were supposed to be ours!" "I quit! I’m going home!"
+  say 2
+  leave j07 gx
+person greta GRETA ACOURT 14 5 left +key
+step key ACOURT auto at 5 6 right
+  sec "The Guts Key"
+  heal
+  enter greta run_left7
+  say 3
+  key 1 "Guts Key"
+step phone OUTE auto at 39 30 down
+  if KEYS == 1
+    phone
+    say
+  endif

@@ -107,7 +107,9 @@ PW_Story_EventScript_TerapagosChamber::
 	addobject LOCALID_PW_STORY_TP_CH_CARMINE
 	addobject LOCALID_PW_STORY_TP_CH_NEMONA
 	addobject LOCALID_PW_STORY_TP_CH_PENNY
+	goto_if_set FLAG_PWFR_FINISHED, PW_Story_EventScript_TerapagosArvenBack
 	goto_if_set FLAG_PW_SHADOW_UNOVA_DONE, PW_Story_EventScript_TerapagosNoArven
+PW_Story_EventScript_TerapagosArvenBack:
 	addobject LOCALID_PW_STORY_TP_CH_ARVEN
 	applymovement LOCALID_PW_STORY_TP_CH_ARVEN, PW_Story_Movement_TerapagosFriendsIn
 PW_Story_EventScript_TerapagosNoArven:

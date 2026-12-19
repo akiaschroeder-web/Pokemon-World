@@ -1,0 +1,315 @@
+# The Battle Dome: the stadium show
+chapter DOME open="DONE(NOON)" lobby=DLOBBY:5:12
+person guard PW_SHADOW_CIPHER_GRUNT_M OUTW 19 18 down before idle="Sold out! Come back when you’ve made a name for yourself." name="Cipher Grunt"
+# ---------------- the entrance
+person hop SWSH_BLUE DLOBBY 15 12 up enterlobby..round1
+person barry SINNOH_BARRY DLOBBY 16 12 up enterlobby..round1 idle="Hurry up! I’ll fine you for every second you’re late!" name=Barry
+person clerk PW_SHADOW_CIPHER_GRUNT_F DLOBBY 5 10 down enterlobby..phone resume ok
+step enterlobby DLOBBY enter
+  sec "The entrance"
+  mv barry down left2
+  mv barry up
+  face barry right
+  say 3
+  face hop left
+  say
+step sign DLOBBY talk clerk
+  ready "Cipher Attendant" "It’s a knockout! Bring two Pokémon to the stage. No Dynamaxing for guests. Are you entering?"
+on hop
+  msg "Hop" "Good luck, mate! See you in the final!"
+# ---------------- round 1
+person host GENTLEMAN DSTAGE 9 5 down round1
+person tucker TUCKER DSTAGE 9 4 down round1
+person tg1 PW_SHADOW_CIPHER_GRUNT_M DSTAGE 8 4 down round1
+person tg2 PW_SHADOW_CIPHER_GRUNT_F DSTAGE 10 4 down round1
+person hop SWSH_BLUE DSTAGE 5 9 up round1
+person barry SINNOH_BARRY DSTAGE 7 9 up round1
+person foe PW_SHADOW_CIPHER_GRUNT_M DSTAGE 12 6 left round1
+person f1 MAN_1 DSTAGE 4 2 down round1
+person f2 WOMAN_2 DSTAGE 7 1 down round1
+person f3 LITTLE_BOY DSTAGE 9 2 down round1
+person f4 GENTLEMAN DSTAGE 12 1 down round1
+step round1 DSTAGE auto at 6 6 right
+  sec "Round 1: you against a Cipher fighter"
+  flash
+  say 1
+  mv barry jump jump
+  say 3
+  face tucker right
+  say 1
+  msg "Host" "The house’s fighter brings Machamp and Duraludon! Choose your two, challenger!"
+  two
+  rules dome
+  battle D1 "But the power was ours!"
+  heal
+step buzz DCORR auto at 14 5 left
+  phone
+  say
+# ---------------- the stands
+person marnie SWSH_RS_MAY DSTAND 10 1 right stands
+person carmine PW_SIDE_CARMINE DSTAND 11 1 left stands
+person gd1 PW_SHADOW_CIPHER_GRUNT_M DSTAND 2 2 down stands
+person gd2 PW_SHADOW_CIPHER_GRUNT_M DSTAND 16 2 down stands
+person f1 MAN_1 DSTAND 5 1 down stands
+person f2 WOMAN_2 DSTAND 6 2 down stands
+person f3 LITTLE_BOY DSTAND 7 1 down stands
+person f4 LITTLE_GIRL DSTAND 8 2 down stands
+person f5 GENTLEMAN DSTAND 13 2 down stands
+person f6 EXPERT_F DSTAND 14 1 down stands
+step stands DSTAND auto at 10 2 up when "KITAKAMI"
+  sec "The stands"
+  mv carmine right2
+  mv carmine left2
+  say
+# ---------------- round 2
+step go2 DLOBBY auto at 5 12 up
+  ready "Cipher Attendant" "You’re on again! Ready for the stage?"
+person klara SWSH_OLD_MAN_LYING_DOWN DSTAGE 12 6 left round2
+person ch1 PW_SHADOW_CIPHER_GRUNT_M DSTAGE 7 9 up round2
+person ch2 PW_SHADOW_CIPHER_GRUNT_F DSTAGE 8 9 up round2
+person ch3 PW_SHADOW_CIPHER_GRUNT_M DSTAGE 9 9 up round2
+person ch4 PW_SHADOW_CIPHER_GRUNT_F DSTAGE 10 9 up round2
+person elesa ELESA DSTAGE 16 6 left +round2
+step round2 DSTAGE auto at 6 6 right
+  sec "Round 2: you against Klara"
+  se APPLAUSE go
+  mv ch1 jump jump / ch2 jump jump / ch3 jump jump / ch4 jump jump
+  say
+  talk KLARA foefaint
+  msg "Host" "Klara brings Scolipede and Slowbro! Choose your two, challenger!"
+  two
+  rules dome
+  battle KLARA "No! Not in front of EVERYBODY!"
+  se APPLAUSE go
+  mv ch1 jump jump / ch2 jump jump / ch3 jump jump / ch4 jump jump
+  face klara down
+  msg "The grunts have signs that say CHEER."
+  pause
+  enter elesa left3
+  face klara right
+  say
+  face klara down
+  exit klara run_down2 run_left4
+  heal
+# ---------------- the semi-final
+person hop SWSH_BLUE DLOBBY 15 12 left go3
+person barry SINNOH_BARRY DLOBBY 13 12 right go3
+step go3 DLOBBY auto at 14 13 up
+  sec "Semi-final: you against Barry"
+  msg "On the bracket board, {N:RED}’s and Nemona’s names are crossed out."
+  say
+  ready "Barry" "Come on, come on, come ON! Are you ready or what?"
+person host GENTLEMAN DSTAGE 9 4 down semi
+person barry SINNOH_BARRY DSTAGE 12 6 left semi
+person hop SWSH_BLUE DSTAGE 5 9 up semi
+step semi DSTAGE auto at 6 6 right
+  talk BARRY first
+  two
+  rules dome
+  battle BARRY "What?! No way! NO WAY!"
+  say 1
+  pause
+  pause
+  face barry right
+  pause
+  exit barry run_down3 run_right4
+  say 1
+  heal
+# ---------------- under the stage: cable 1
+person rival VAR_5 DUNDER 9 5 right cable1
+person raihan SWSH_BLAINE DUNDER 11 5 left cable1
+person g1 PW_SHADOW_CIPHER_GRUNT_M DUNDER 7 5 right cable1
+person g2 PW_SHADOW_CIPHER_GRUNT_F DUNDER 7 6 right cable1
+step cable1 DUNDER auto at 10 7 up
+  sec "Under the stage: cable 1"
+  say
+  mv g1 right / g2 right
+  face rival left raihan left
+  multi DG1,DG2 RIVAL "The show must go on!" "Not the cable!"
+  leave g1 g2
+  mv raihan down
+  mv raihan left5
+  face raihan up
+  se BREAKABLE_DOOR
+  fade
+  face rival down raihan right
+  say
+  heal
+# ---------------- cable 2
+person nemona PW_PALDEA_NEMONA DCORR 24 5 left cable2
+person red VAR_1 DCORR 28 5 right cable2
+person box PW_CIPHER_DRUM DCORR 22 4 down cable2
+person b1 ITEM_BALL DCORR 26 4 down cable2
+person b2 ITEM_BALL DCORR 27 6 down cable2
+person g1 PW_SHADOW_CIPHER_GRUNT_M DCORR 21 4 down +cable2
+person g2 PW_SHADOW_CIPHER_GRUNT_F DCORR 21 4 down +cable2
+person v1 WOMAN_1 DCORR 21 4 down +cable2
+person v2 LITTLE_BOY DCORR 21 4 down +cable2
+person v3 LITTLE_GIRL DCORR 21 4 down +cable2
+step cable2 DCORR auto at 23 5 right
+  sec "Under the stage: cable 2"
+  say 1
+  exit red right5
+  mv nemona right
+  say 1
+  face nemona left
+  pause
+  face nemona right
+  pause
+  face nemona left
+  say 2
+  se DOOR
+  enter g1 down left
+  enter g2 down2 left
+  face player left
+  talk DG3 first
+  multi DG3,DG4 NEMONA "Nobody was supposed to hear them!" "We just locked the door!"
+  leave g1 g2
+  se DOOR
+  add v1
+  exit v1 down2 left5
+  add v2
+  exit v2 down2 left5
+  add v3
+  exit v3 down2 left5
+  mv nemona right2
+  say 1
+  pause
+  pause
+  face nemona left
+  say 1
+  place red 33 5
+  enter red left3
+  face nemona right
+  mv red down left6
+  mv red left2
+  face red up
+  se BREAKABLE_DOOR
+  fade
+  fade
+  face nemona left
+  emote nemona heart
+  heal
+# ---------------- cable 3: the show
+person wallace WALLACE DWINGS 5 8 left cable3
+person piers SWSH_AGATHA DWINGS 7 8 right cable3
+person host GENTLEMAN DWINGS 9 4 down cable3
+person box PW_CIPHER_DRUM DWINGS 13 6 down cable3
+person f1 MAN_1 DWINGS 5 2 down cable3
+person f2 WOMAN_2 DWINGS 7 1 down cable3
+person f3 LITTLE_BOY DWINGS 9 2 down cable3
+person f4 GENTLEMAN DWINGS 12 1 down cable3
+person f5 EXPERT_F DWINGS 11 2 down cable3
+step cable3 DWINGS auto at 6 9 up
+  sec "The wings: cable 3"
+  say 4
+  face wallace right
+  say 1
+  mv piers up2
+  mv piers right2
+  face piers down
+  choose "Lights" "Water" "Fog"
+  raw call PW_Frontier_EventScript_StageEffect
+  choose "Lights" "Water" "Fog"
+  raw call PW_Frontier_EventScript_StageEffect
+  choose "Lights" "Water" "Fog"
+  raw call PW_Frontier_EventScript_StageEffect
+  mv wallace up
+  say 1
+  raw call PW_Frontier_EventScript_StageDark
+  raw fadeoutbgm 0
+  msg "Piers sang alone, with no music. Nobody in the crowd moved."
+  mv player right6
+  mv player up3
+  face player right
+  se BREAKABLE_DOOR
+  msg "{PLAYER} cut the last cable!"
+  raw call PW_Frontier_EventScript_StageLit
+  fade
+  face wallace right piers left
+  say
+  heal
+# ---------------- the gates
+person marnie SWSH_RS_MAY DSTAND 10 1 down gates
+person carmine PW_SIDE_CARMINE DSTAND 8 2 right gates when="KITAKAMI"
+person g1 PW_SHADOW_CIPHER_GRUNT_M DSTAND 13 1 left +gates
+person g2 PW_SHADOW_CIPHER_GRUNT_F DSTAND 13 2 left +gates
+person f1 MAN_1 DSTAND 4 1 right gates
+person f2 WOMAN_2 DSTAND 5 1 right gates
+person f3 LITTLE_BOY DSTAND 6 1 right gates
+person f4 LITTLE_GIRL DSTAND 4 2 right gates
+person f5 GENTLEMAN DSTAND 5 2 right gates
+person f6 EXPERT_F DSTAND 6 2 right gates
+step gates DSTAND auto at 10 2 up
+  sec "The gates"
+  say 1
+  mv f1 right / f2 right / f3 right / f4 right / f5 right / f6 right
+  enter g1 left / g2 left
+  face player right marnie right
+  if KITAKAMI
+    say 1
+  endif
+  multi DG5,DG6 MARNIE "Let them go, then! See if I care!" "There’s hundreds of them!"
+  leave g1 g2
+  fade to
+  rm f1 f2 f3 f4 f5 f6
+  msg "The crowd filed out, a row at a time, until the stands were empty."
+  fade from
+  if KITAKAMI
+    face player left marnie left
+    say 5
+    pause
+    pause
+    say 1
+  endif
+  heal
+# ---------------- the last guard
+person barry SINNOH_BARRY DCORR 20 4 up last
+person hop SWSH_BLUE DCORR 20 6 up last
+person g1 PW_SHADOW_CIPHER_GRUNT_M DCORR 26 4 left +last
+person g2 PW_SHADOW_CIPHER_GRUNT_F DCORR 26 5 left +last
+step last DCORR auto at 21 5 left
+  sec "The last guard"
+  say 5
+  face barry down
+  say 3
+  enter g1 run_left3 / g2 run_left3
+  face player right
+  say 1
+  mv barry right
+  face barry right
+  say 1
+  multi DG7,DG8 BARRY "Ten million?!" "We haven’t been paid in a month!"
+  leave g1 g2
+  heal
+# ---------------- the final
+person host GENTLEMAN DSTAGE 12 6 left final
+person champ PW_SHADOW_CIPHER_GRUNT_M DSTAGE 12 5 left final
+person tucker TUCKER DSTAGE 9 4 down final..phone
+person hop SWSH_BLUE DSTAGE 6 5 right final..phone
+person barry SINNOH_BARRY DSTAGE 2 7 right +final..phone
+step final DSTAGE auto at 6 6 right
+  sec "Final: the Host"
+  face host up
+  say 1
+  mv tucker jump jump
+  say 1
+  face host left
+  say
+  talk HOST first
+  talk HOST foelast
+  rules dome_free
+  multi HOST,DCHAMP HOP "Where’s my applause?!" "Nobody’s even watching…"
+  leave host champ
+  enter barry run_right5
+  face player down
+  say
+step key DSTAGE auto
+  sec "The Tactics Key"
+  heal
+  face player up
+  mv tucker down
+  say
+  key 2 "Tactics Key"
+step phone OUTW auto at 19 18 down
+  pause

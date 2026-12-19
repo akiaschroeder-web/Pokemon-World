@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "psycho_armor.h"
 #include "unova_time_skip.h"
 #include "shadow_pokemon.h"
@@ -7911,7 +7912,7 @@ static u8 GetMaxBattleEntries(void)
     switch (VarGet(VAR_FRONTIER_FACILITY))
     {
     case FACILITY_MULTI_OR_EREADER:
-        return MULTI_PARTY_SIZE;
+        return PW_FrontierEntries();    // three; two at the story's Battle Dome
     case FACILITY_UNION_ROOM:
         return UNION_ROOM_PARTY_SIZE;
     default: // Battle Frontier

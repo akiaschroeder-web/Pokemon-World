@@ -1629,10 +1629,10 @@
 #define FLAG_UNUSED_0x953                           (DAILY_FLAGS_START + 0x33) // Unused Flag
 #define FLAG_UNUSED_0x954                           (DAILY_FLAGS_START + 0x34) // Unused Flag
 #define FLAG_UNUSED_0x955                           (DAILY_FLAGS_START + 0x35) // Unused Flag
-#define FLAG_UNUSED_0x956                           (DAILY_FLAGS_START + 0x36) // Unused Flag
-#define FLAG_UNUSED_0x957                           (DAILY_FLAGS_START + 0x37) // Unused Flag
-#define FLAG_UNUSED_0x958                           (DAILY_FLAGS_START + 0x38) // Unused Flag
-#define FLAG_UNUSED_0x959                           (DAILY_FLAGS_START + 0x39) // Unused Flag
+#define FLAG_PWFR_DAILY_EMMA                        (DAILY_FLAGS_START + 0x36) // Pokémon World: the Frontier story: their battle today
+#define FLAG_PWFR_DAILY_LOOKER                      (DAILY_FLAGS_START + 0x37) // Pokémon World: the Frontier story: their battle today
+#define FLAG_PWFR_DAILY_MABLE                       (DAILY_FLAGS_START + 0x38) // Pokémon World: the Frontier story: their battle today
+#define FLAG_PWFR_DAILY_ANABEL                      (DAILY_FLAGS_START + 0x39) // Pokémon World: the Frontier story: their battle today
 #define FLAG_UNUSED_0x95A                           (DAILY_FLAGS_START + 0x3A) // Unused Flag
 #define FLAG_UNUSED_0x95B                           (DAILY_FLAGS_START + 0x3B) // Unused Flag
 #define FLAG_UNUSED_0x95C                           (DAILY_FLAGS_START + 0x3C) // Unused Flag
@@ -1903,6 +1903,16 @@
 #define FLAG_PW_SHADOW_GALAR_DONE               (FLAG_SHADOW_START + 0x31)    // Galar Mission 10 finished (the Wishing Stars)
 #define FLAG_PW_SHADOW_GALAR_ZERAORA            (FLAG_SHADOW_START + 0x32)    // Vesper's Shadow Zeraora snagged
 // computed (src/pw_shadow.c, PW_ShadowVisFlag): "hidden" for a person, "fires" for a trigger
+// Pokémon World: the Shadow story's finale at the Battle Frontier (src/pw_frontier.c): its flags, kept in
+// gPwExtraSave, and who is there / which triggers are live, computed (tools/pokemon_world/frontier_story/build.py)
+#define FLAG_PWFR_START                         0x4100
+#define FLAG_PWFR_COUNT                         0x80
+#define FLAG_PWFR_STARTED                       (FLAG_PWFR_START + 0x00)   // Emma's call came
+#define FLAG_PWFR_FINISHED                      (FLAG_PWFR_START + 0x01)   // Giovanni beaten: the island is itself again
+#define FLAG_PWFR_KEY_START                     (FLAG_PWFR_START + 0x02)   // + 0-5: the Tower door's keys
+#define FLAG_PWFR_VIS_START                     0x4200
+#define FLAG_PWFR_VIS_COUNT                     0x400
+
 #define FLAG_SHADOW_VIS_START                   0x3C00
 #define FLAG_SHADOW_VIS_COUNT                   0x40
 // the generated missions' people and triggers (src/data/pw_shadow_gen.h, PW_ShadowGenVisFlag)

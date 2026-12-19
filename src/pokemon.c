@@ -63,6 +63,7 @@
 #include "trainer.h"
 #include "trainer_hill.h"
 #include "util.h"
+#include "pw_frontier.h"
 #include "constants/abilities.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_move_effects.h"
@@ -3133,6 +3134,9 @@ u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
         SetMonData(mon, MON_DATA_OT_ID, &otId);
         EncryptBoxMon(&mon->box);
     }
+
+    if (PW_FrontierRenting())   // Pokémon World: the Battle Factory's rentals are the party: to the PC
+        return CopyMonToPC(mon);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {

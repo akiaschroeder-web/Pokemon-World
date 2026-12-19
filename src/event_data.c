@@ -1,5 +1,6 @@
 #include "global.h"
 #include "pw_extra_save.h"
+#include "pw_frontier.h"
 #include "unova2_save.h"
 #include "bw_script.h"
 #include "event_data.h"
@@ -263,6 +264,10 @@ u8 *GetFlagPointer(u16 id)
         return (u8 *)GetVarPointer(GALAR_EXTRA_FLAGS_VAR) + (id - FLAG_GALAR_EXTRA_START) / 8;
     else if (id < SPECIAL_FLAGS_START)
         return NULL;
+    else if (id >= FLAG_PWFR_START && id < FLAG_PWFR_START + FLAG_PWFR_COUNT)
+        return &gPwExtraSave.frontierFlags[(id - FLAG_PWFR_START) / 8];   // Pokémon World: the Frontier story
+    else if (id >= FLAG_PWFR_VIS_START && id < FLAG_PWFR_VIS_START + FLAG_PWFR_VIS_COUNT)
+        return NULL;   // (computed: FlagGet)
 #if TESTING
     else if (id >= TESTING_FLAGS_START)
         return &sTestFlags[(id - TESTING_FLAGS_START) / 8];
@@ -309,6 +314,8 @@ bool8 FlagGet(u16 id)
         return PW_ShadowGenVisFlag(id);  // (and its generated missions')
     if (id >= FLAG_STORY_VIS_START && id < FLAG_STORY_VIS_START + FLAG_STORY_VIS_COUNT)
         return PW_StoryVisFlag(id);   // Pokémon World: computed (the Paldea and side stories' people and triggers)
+    if (id >= FLAG_PWFR_VIS_START && id < FLAG_PWFR_VIS_START + FLAG_PWFR_VIS_COUNT)
+        return PW_FrontierVisFlag(id);   // Pokémon World: computed (the Frontier story's)
     ptr = GetFlagPointer(id);
 
     if (!ptr)

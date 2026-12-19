@@ -1,0 +1,1197 @@
+# The Battle Tower: the sixth key, the lobby, seventeen stops, the last door. Written by gen_tower.py.
+chapter GATEWAY open="DONE(OPENING)"
+person noland NOLAND OUTE 15 16 right door..end
+person greta GRETA OUTE 14 16 right door..end
+person tucker TUCKER OUTE 15 15 right door..end
+person spenser SPENSER OUTE 17 15 left door..end
+person lucy LUCY OUTE 17 16 left door..end
+person brandon BRANDON OUTE 18 16 left door..end
+person anabel PW_FR_ANABEL OUTE 17 17 left door..end
+person scott SCOTT OUTE 15 17 up door..end
+step shut OUTE tiles 16,15 when "(KEYS < 6 || !DONE(CUTOFF))"
+  msg "The Battle Tower’s door is shut. Six locks are set into it."
+  mv player down
+  stop
+step keys OUTE tiles 14,17;15,17;16,17;17,17;18,17
+  fade to
+step door OUTE auto at 16 17 up rewarp
+  sec "The sixth key"
+  se UNLOCK
+  say 1
+  se UNLOCK
+  say 1
+  se UNLOCK
+  say 1
+  se UNLOCK
+  say 1
+  se UNLOCK
+  say 1
+  se UNLOCK
+  say 1
+  msg "The six locks are gone. The seventh mark on the door lit up by itself."
+  se PC_ON
+  say 1
+  se DOOR
+  face scott right
+  say 1
+step go OUTE tiles 16,15
+  ask "Once you go in, you can’t leave until the next safe floor. Go in?"
+  if result 0
+    mv player down
+    stop
+  endif
+  se DOOR
+  fade to
+  warpto MAP_PW_FRONTIER_BATTLE_TOWER_LOBBY 12 8
+
+# ---------------- the lobby
+chapter TOWER open="DONE(GATEWAY)" lobby=TLOBBY:12:8
+person emma PW_SHADOW_EMMA TLOBBY 13 7 left gather
+person penny PW_PALDEA_PENNY TLOBBY 11 8 up +gather
+person anabel PW_FR_ANABEL TLOBBY 12 6 down +gather
+person blue BLUE TLOBBY 10 6 down +gather
+person silver HNS_SILVER TLOBBY 8 6 right +gather
+person rival VAR_5 TLOBBY 9 7 right +gather when="!(SINNOH0 || GALAR0)"
+person barry SINNOH_BARRY TLOBBY 9 7 right +gather when="SINNOH0"
+person hop SWSH_BLUE TLOBBY 9 7 right +gather when="GALAR0"
+person cheren PW_SIDE_CHEREN TLOBBY 11 6 down +gather
+person hugh HUGH TLOBBY 14 6 down +gather
+person n PW_SIDE_N TLOBBY 7 7 right +gather
+person nemona PW_PALDEA_NEMONA TLOBBY 10 8 right +gather
+person lance LANCE TLOBBY 15 6 down +gather
+person steven STEVEN TLOBBY 16 6 down +gather
+person cynthia SINNOH_CYNTHIA TLOBBY 17 7 left +gather
+person alder PW_FR_ALDER TLOBBY 16 8 left +gather
+person diantha PW_KALOS_DIANTHA TLOBBY 15 7 left +gather
+person kukui PW_ALOLA_KUKUI TLOBBY 15 8 left +gather
+person leon SWSH_PROF_OAK TLOBBY 9 6 down +gather
+person geeta PW_PALDEA_GEETA TLOBBY 17 8 left +gather
+step gather TLOBBY enter at 12 8 up
+  sec "The lobby"
+  mv player face_up
+  pause
+  curtain add anabel blue silver rival / add barry hop cheren hugh n
+  delay 30
+  curtain add nemona penny lance steven cynthia alder / add diantha kukui leon geeta
+  say 1
+  say 1
+  se PC_OFF
+  flash
+  shake 3
+  emote penny !
+  say 2
+  face emma left
+  say 1
+  say 2
+  say 1
+  say 1
+  fade to
+person emma PW_SHADOW_EMMA TLOBBY 5 8 right peony
+person penny PW_PALDEA_PENNY TLOBBY 7 8 left peony
+person peony SWSH_BIKER TLOBBY 12 8 left +peony..door idle="We’ll be right here, love. Take all the time you need." name=Peony
+person peonia SWSH_POKE_MANIAC TLOBBY 13 8 left +peony..door idle="Penny used to take our lift at home apart. For fun." name=Peonia
+step peony TLOBBY auto at 6 8 up rewarp
+  sec "The lobby"
+  se DOOR
+  add peony peonia
+  face player right
+  say 1
+  face penny right
+  pause
+  say 1
+  say 1
+  fade to
+
+# ---------------- stop 1
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l1
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l1 idle="We’re right behind you." name=Emma
+step l1 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  se DING_DONG
+  sec "Stop 1: Nemona"
+  say 1
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T1 4 3 down s1a..l2
+person a2 PW_SHADOW_CIPHER_GRUNT_F T1 5 3 down s1a..l2
+person b1 PW_SHADOW_CIPHER_GRUNT_F T1 4 0 down +s1b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_M T1 5 0 down +s1b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T1 4 0 down +s1b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_M T1 5 0 down +s1b ok
+person nemona PW_PALDEA_NEMONA T1 3 0 down +s1a ok
+person nemona PW_PALDEA_NEMONA T1 4 6 up s1b
+step s1a T1 auto at 5 7 up
+  sec "Stop 1: Nemona"
+  mv player up
+  se DOOR
+  enter nemona down6 right
+  face nemona up
+  say 1
+step s1b T1 auto at 5 6 up
+  sec "Stop 1: Nemona"
+  multi T1AA,T1AB T_NEMONA "Up you go, then…" "I’ll say you never came this way."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T1BA,T1BB T_NEMONA "We had stairs to guard, too!" "That was the easy floor?"
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T1CA,T1CB T_NEMONA "Tell the next lot I tried!" "I only just learned this team!"
+  exit c1 up3 / c2 up3
+  delay 20
+  face nemona right player left
+  say 4
+  leave nemona
+  heal
+  fade to
+
+# ---------------- stop 2
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l2
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l2 idle="We’re right behind you." name=Emma
+step l2 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 SCIENTIST T2 4 3 down s2a..l3
+person a2 SCIENTIST T2 5 3 down s2a..l3
+person b1 SCIENTIST T2 4 0 down +s2b ok
+person b2 SCIENTIST T2 5 0 down +s2b ok
+person c1 SCIENTIST T2 4 0 down +s2b ok
+person c2 SCIENTIST T2 5 0 down +s2b ok
+person steven STEVEN T2 3 0 down +s2a ok
+person steven STEVEN T2 4 6 up s2b
+step s2a T2 auto at 5 7 up
+  sec "Stop 2: Steven"
+  mv player up
+  se DOOR
+  enter steven down6 right
+  face steven up
+step s2b T2 auto at 5 6 up
+  sec "Stop 2: Steven"
+  multi T2AA,T2AB T_STEVEN "My radio’s been off for an hour…" "He said nobody would get this far!"
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T2BA,T2BB T_STEVEN "I’m not being paid for this." "Is it true he’s finished up there?"
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  msg "Behind them, a wall of pipes was humming."
+  multi T2CA,T2CB T_STEVEN "They told us you’d be tired!" "How many floors have you DONE?"
+  exit c1 up3 / c2 up3
+  delay 20
+  face steven right player left
+  say 3
+  pause
+  say 2
+  leave steven
+  heal
+  fade to
+
+# ---------------- stop 3
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l3
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l3 idle="We’re right behind you." name=Emma
+step l3 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T3 4 3 down s3a..l4
+person a2 PW_SHADOW_CIPHER_GRUNT_F T3 5 3 down s3a..l4
+person b1 PW_SHADOW_CIPHER_GRUNT_M T3 4 0 down +s3b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_F T3 5 0 down +s3b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T3 4 0 down +s3b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T3 5 0 down +s3b ok
+person rival VAR_5 T3 3 0 down +s3a ok when="!(SINNOH0 || GALAR0)"
+person rival VAR_5 T3 4 6 up s3b when="!(SINNOH0 || GALAR0)"
+person barry SINNOH_BARRY T3 3 0 down +s3a ok when="SINNOH0"
+person barry SINNOH_BARRY T3 4 6 up s3b when="SINNOH0"
+person hop SWSH_BLUE T3 3 0 down +s3a ok when="GALAR0"
+person hop SWSH_BLUE T3 4 6 up s3b when="GALAR0"
+step s3a T3 auto at 5 7 up
+  mv player up
+  se DOOR
+  if !(SINNOH0 || GALAR0)
+    enter rival down6 right
+    face rival up
+  endif
+  at rival 0 0
+  if SINNOH0
+    enter barry down6 right
+    face barry up
+  endif
+  at barry 0 0
+  if GALAR0
+    enter hop down6 right
+    face hop up
+  endif
+  at hop 0 0
+step s3b T3 auto at 5 6 up
+  sec "Stop 3: the rival"
+  if !(SINNOH0 || GALAR0)
+    multi T3AA,T3AB T_RIVAL "I should’ve stayed on the docks." "Fine. The lift’s yours."
+  endif
+  if SINNOH0
+    multi T3AA,T3AB T_BARRY "I should’ve stayed on the docks." "Fine. The lift’s yours."
+  endif
+  if GALAR0
+    multi T3AA,T3AB T_HOP "I should’ve stayed on the docks." "Fine. The lift’s yours."
+  endif
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  if !(SINNOH0 || GALAR0)
+    multi T3BA,T3BB T_RIVAL "That one wasn’t in the notes!" "We’re going to be in so much trouble."
+  endif
+  if SINNOH0
+    multi T3BA,T3BB T_BARRY "That one wasn’t in the notes!" "We’re going to be in so much trouble."
+  endif
+  if GALAR0
+    multi T3BA,T3BB T_HOP "That one wasn’t in the notes!" "We’re going to be in so much trouble."
+  endif
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  if !(SINNOH0 || GALAR0)
+    multi T3CA,T3CB T_RIVAL "You’re all mad, climbing up here." "I liked the old boss better."
+  endif
+  if SINNOH0
+    multi T3CA,T3CB T_BARRY "You’re all mad, climbing up here." "I liked the old boss better."
+  endif
+  if GALAR0
+    multi T3CA,T3CB T_HOP "You’re all mad, climbing up here." "I liked the old boss better."
+  endif
+  exit c1 up3 / c2 up3
+  delay 20
+  if !(SINNOH0 || GALAR0)
+    face rival right player left
+    say 2
+    leave rival
+  endif
+  if SINNOH0
+    face barry right player left
+    say 2
+    leave barry
+  endif
+  if GALAR0
+    face hop right player left
+    say 2
+    leave hop
+  endif
+  heal
+  fade to
+
+# ---------------- stop 4
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l4
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l4 idle="We’re right behind you." name=Emma
+step l4 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M TSTORE 13 5 up s4a
+person a2 PW_SHADOW_CIPHER_GRUNT_F TSTORE 14 5 up s4a
+person a1 PW_SHADOW_CIPHER_GRUNT_M TSTORE 13 7 down s4b
+person a2 PW_SHADOW_CIPHER_GRUNT_F TSTORE 14 7 down s4b
+person a3 PW_SHADOW_CIPHER_GRUNT_M TSTORE 13 4 up s4a..s4c
+person a4 PW_SHADOW_CIPHER_GRUNT_F TSTORE 15 4 up s4a..s4c
+person emma PW_SHADOW_EMMA TSTORE 12 10 up s4a
+person emma PW_SHADOW_EMMA TSTORE 12 9 up s4b
+person arven PW_PALDEA_ARVEN TSTORE 14 3 down +s4b ok
+person mabo mon:MABOSSTIFF TSTORE 14 3 down +s4b ok
+person penny PW_PALDEA_PENNY TSTORE 11 11 up +s4b ok
+person penny PW_PALDEA_PENNY TSTORE 12 5 right s4c
+person arven PW_PALDEA_ARVEN TSTORE 14 6 down s4c
+person mabo mon:MABOSSTIFF TSTORE 15 6 down s4c
+person emma PW_SHADOW_EMMA TSTORE 11 7 down s4c
+person b1 PW_SHADOW_CIPHER_GRUNT_M TSTORE 13 11 up +s4c ok
+person b2 PW_SHADOW_CIPHER_GRUNT_F TSTORE 14 11 up +s4c ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M TSTORE 13 11 up +s4c ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F TSTORE 14 11 up +s4c ok
+step s4a TSTORE auto at 13 10 up
+  sec "Stop 4: Arven"
+  se WALL_HIT
+  shake 2
+  say 1
+  emote a1 !
+  face a1 down a2 down
+  mv a1 down2 / a2 down2 / player up / emma up
+step s4b TSTORE auto at 13 9 up
+  sec "Stop 4: Arven"
+  multi T4AA,T4AB EMMA "Where do I hand this uniform in?" "It just wouldn’t listen to me…"
+  mv a3 left5 down2 / a4 right down4
+  leave a1 a2 a3 a4
+  se BREAKABLE_DOOR
+  shake 4
+  enter arven down2
+  enter mabo right down2
+  face player up
+  cry MABOSSTIFF
+  say 1
+  enter penny up
+  say 1
+  mv penny up5 right2
+  face penny right arven left
+  pause
+  say 4
+  pause
+  say 1
+  pause
+  say 1
+  se PIN
+  flash
+  msg "An alarm went off. Boots on the stairs."
+  face arven down penny down player down emma down
+  say 1
+  face emma up
+  say 1
+  say 1
+step s4c TSTORE auto at 13 6 down rewarp exact
+  sec "Stop 4: Arven"
+  talk T4BA first 1
+  enter b1 up3 / b2 up3
+  multi T4BA,T4BB T_ARVEN "I never did learn its name." "Nobody told us there’d be two of you!"
+  exit b1 down3 / b2 down3
+  enter c1 up3 / c2 up3
+  multi T4CA,T4CB T_ARVEN "I’m sitting down. Don’t talk to me." "What’s up there, anyway? They won’t say."
+  exit c1 down3 / c2 down3
+  face player right arven left
+  cry MABOSSTIFF
+  msg "Arven and Mabosstiff went to join the others on the stairs."
+  heal
+  fade to
+person penny PW_PALDEA_PENNY TREST 5 7 down rest4
+person emma PW_SHADOW_EMMA TREST 3 7 right rest4 idle="This floor’s ours. Nobody’s coming through." name=Emma
+person clerk MART_EMPLOYEE TREST 10 5 down rest4 script=BattleFrontier_Mart_EventScript_Clerk ok
+person scott SCOTT TLOBBY 8 7 down rest4..s5b resume ok name=Scott ask="They’ve sent the lift down for you. Going back up?"
+step rest4 TREST hold at 6 8 up
+on penny
+  msg "Penny" "This floor’s safe. The lift’s holding. Where to?"
+  choose "Up" "Down to the island" "Nowhere yet"
+  if result 0
+    se ELEVATOR go
+    fade to
+    done
+  endif
+  if result 1
+    fade to
+    raw warp MAP_PW_FRONTIER_OUTSIDE_EAST, 16, 16
+    raw waitstate
+    raw end
+  endif
+  stop
+
+# ---------------- stop 5
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l5
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l5 idle="We’re right behind you." name=Emma
+step l5 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T5 4 3 down s5a..l6
+person a2 PW_SHADOW_CIPHER_GRUNT_F T5 5 3 down s5a..l6
+person b1 PW_SHADOW_CIPHER_GRUNT_F T5 4 0 down +s5b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_M T5 5 0 down +s5b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T5 4 0 down +s5b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T5 5 0 down +s5b ok
+person geeta PW_PALDEA_GEETA T5 3 0 down +s5a ok
+person geeta PW_PALDEA_GEETA T5 4 6 up s5b
+step s5a T5 auto at 5 7 up
+  sec "Stop 5: Geeta"
+  mv player up
+  se DOOR
+  enter geeta down6 right
+  face geeta up
+step s5b T5 auto at 5 6 up
+  sec "Stop 5: Geeta"
+  multi T5AA,T5AB T_GEETA "That’s my whole shift gone." "I can hear you lot coming for floors."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T5BA,T5BB T_GEETA "You could have knocked!" "I had a Badge once, you know."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T5CA,T5CB T_GEETA "That Pokémon deserved better than me." "Go on. Before I think of something."
+  exit c1 up3 / c2 up3
+  delay 20
+  face geeta right player left
+  asksay
+  if result 1
+    set PWFR_GEETA_SAID
+    say 2
+  else
+    msg "Geeta" "Then it can wait. Good luck."
+  endif
+  leave geeta
+  heal
+  fade to
+
+# ---------------- stop 6
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l6
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l6 idle="We’re right behind you." name=Emma
+step l6 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T6 4 0 down +s6a ok
+person a1 PW_SHADOW_CIPHER_GRUNT_M T6 4 3 down s6b
+person ty YOUNGSTER T6 4 3 down s6a
+person bea LASS T6 5 3 down s6a
+person ty YOUNGSTER T6 1 4 right s6b
+person bea LASS T6 1 5 right s6b
+person a2 PW_SHADOW_CIPHER_GRUNT_F T6 5 0 down +s6a ok
+person a2 PW_SHADOW_CIPHER_GRUNT_F T6 5 3 down s6b
+person b1 PW_SHADOW_CIPHER_GRUNT_M T6 4 0 down +s6b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_M T6 5 0 down +s6b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_F T6 4 0 down +s6b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_M T6 5 0 down +s6b ok
+person lance LANCE T6 3 0 down +s6a ok
+person lance LANCE T6 4 6 up s6b
+step s6a T6 auto at 5 7 up
+  sec "Stop 6: Lance"
+  mv player up
+  se DOOR
+  enter lance down6 right
+  face lance up
+  emote lance !
+  say 1
+  say 2
+  say 1
+  pause
+  mv ty up left3 down2 / bea up left4 down3
+  face ty right bea right
+  enter a1 down3 / a2 down3
+  say 1
+  say 1
+step s6b T6 auto at 5 6 up
+  sec "Stop 6: Lance"
+  multi T6AA,T6AB T_LANCE "Did we hold you up at all?" "Four minutes! That’s my record!"
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T6BA,T6BB T_LANCE "I told them not to put me on this floor." "All that training, for THAT?"
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T6CA,T6CB T_LANCE "It felt heavier every time it won." "You’re not even out of breath!"
+  exit c1 up3 / c2 up3
+  delay 20
+  msg "Ty and Bea looked at each other. Then they walked to the stairs by themselves."
+  mvgo ty up2 right3 up2
+  mv bea up3 right3 up2
+  leave ty bea
+  face lance right player left
+  say 2
+  leave lance
+  heal
+  fade to
+
+# ---------------- stop 7
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l7
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l7 idle="We’re right behind you." name=Emma
+step l7 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_F T7 4 3 down s7a..l8
+person a2 PW_SHADOW_CIPHER_GRUNT_M T7 5 3 down s7a..l8
+person b1 PW_SHADOW_CIPHER_GRUNT_M T7 4 0 down +s7b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_F T7 5 0 down +s7b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_F T7 4 0 down +s7b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_M T7 5 0 down +s7b ok
+person kukui PW_ALOLA_KUKUI T7 3 0 down +s7a ok
+person kukui PW_ALOLA_KUKUI T7 4 6 up s7b
+step s7a T7 auto at 5 7 up
+  sec "Stop 7: Kukui"
+  mv player up
+  se DOOR
+  enter kukui down6 right
+  face kukui up
+step s7b T7 auto at 5 6 up
+  sec "Stop 7: Kukui"
+  multi T7AA,T7AB T_KUKUI "We were promised a pension." "I want to go home, actually."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T7BA,T7BB T_KUKUI "Right. I’m using the stairs." "Please don’t tell anyone I cried."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T7CA,T7CB T_KUKUI "They don’t pay us enough for Champions." "I’ve seen you on television!"
+  exit c1 up3 / c2 up3
+  delay 20
+  face kukui right player left
+  say 4
+  leave kukui
+  heal
+  fade to
+
+# ---------------- stop 8
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l8
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l8 idle="We’re right behind you." name=Emma
+step l8 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T8 4 3 down s8a..rest8
+person a2 PW_SHADOW_CIPHER_GRUNT_F T8 5 3 down s8a..rest8
+person b1 PW_SHADOW_CIPHER_GRUNT_F T8 4 0 down +s8b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_M T8 5 0 down +s8b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T8 4 0 down +s8b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T8 5 0 down +s8b ok
+person diantha PW_KALOS_DIANTHA T8 3 0 down +s8a ok
+person diantha PW_KALOS_DIANTHA T8 4 6 up s8b
+step s8a T8 auto at 5 7 up
+  sec "Stop 8: Diantha"
+  mv player up
+  se DOOR
+  enter diantha down6 right
+  face diantha up
+step s8b T8 auto at 5 6 up
+  sec "Stop 8: Diantha"
+  rules mega
+  multi T8AA,T8AB T_DIANTHA "So that’s what a real one feels like." "We thought you’d stop for lunch."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  rules mega
+  multi T8BA,T8BB T_DIANTHA "It’s quiet up here. I hate it." "He walks about at night, you know."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  rules mega
+  multi T8CA,T8CB T_DIANTHA "My hands won’t stop shaking." "Don’t look at me like that!"
+  exit c1 up3 / c2 up3
+  delay 20
+  face diantha right player left
+  say 2
+  pause
+  say 2
+  leave diantha
+  phone
+  say 1
+  heal
+  fade to
+person penny PW_PALDEA_PENNY TREST 5 7 down rest8
+person emma PW_SHADOW_EMMA TREST 3 7 right rest8 idle="This floor’s ours. Nobody’s coming through." name=Emma
+person clerk MART_EMPLOYEE TREST 10 5 down rest8 script=BattleFrontier_Mart_EventScript_Clerk ok
+person scott SCOTT TLOBBY 8 7 down rest8..s9b resume ok name=Scott ask="They’ve sent the lift down for you. Going back up?"
+step rest8 TREST hold at 6 8 up
+on penny
+  msg "Penny" "This floor’s safe. The lift’s holding. Where to?"
+  choose "Up" "Down to the island" "Nowhere yet"
+  if result 0
+    se ELEVATOR go
+    fade to
+    done
+  endif
+  if result 1
+    fade to
+    raw warp MAP_PW_FRONTIER_OUTSIDE_EAST, 16, 16
+    raw waitstate
+    raw end
+  endif
+  stop
+
+# ---------------- stop 9
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l9
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l9 idle="We’re right behind you." name=Emma
+step l9 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T9 4 3 down s9a..l10
+person a2 PW_SHADOW_CIPHER_GRUNT_F T9 5 3 down s9a..l10
+person b1 PW_SHADOW_CIPHER_GRUNT_M T9 4 0 down +s9b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_F T9 5 0 down +s9b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T9 4 0 down +s9b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T9 5 0 down +s9b ok
+person cynthia SINNOH_CYNTHIA T9 3 0 down +s9a ok
+person cynthia SINNOH_CYNTHIA T9 4 6 up s9b
+step s9a T9 auto at 5 7 up
+  sec "Stop 9: Cynthia"
+  mv player up
+  se DOOR
+  enter cynthia down6 right
+  face cynthia up
+step s9b T9 auto at 5 6 up
+  sec "Stop 9: Cynthia"
+  multi T9AA,T9AB T_CYNTHIA "I’ve got nothing left to send out." "You fight like you’ve got somewhere to be."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T9BA,T9BB T_CYNTHIA "They said we were the last line." "I was so sure we’d win that."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T9CA,T9CB T_CYNTHIA "That’s the third time today!" "Good. I’m glad it’s you."
+  exit c1 up3 / c2 up3
+  delay 20
+  face cynthia right player left
+  say 3
+  leave cynthia
+  heal
+  fade to
+
+# ---------------- stop 10
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l10
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l10 idle="We’re right behind you." name=Emma
+step l10 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SIDE_PLASMA_GRUNT T10 4 3 down s10a..l11
+person a2 PW_SIDE_PLASMA_GRUNT T10 5 3 down s10a..l11
+person b1 PW_SIDE_PLASMA_GRUNT T10 4 0 down +s10b ok
+person b2 PW_SIDE_PLASMA_GRUNT T10 5 0 down +s10b ok
+person c1 PW_SIDE_PLASMA_GRUNT T10 4 0 down +s10b ok
+person c2 PW_SIDE_PLASMA_GRUNT T10 5 0 down +s10b ok
+person cheren PW_SIDE_CHEREN T10 3 0 down +s10a ok when="!B2FIRST"
+person cheren PW_SIDE_CHEREN T10 4 6 up s10b when="!B2FIRST"
+person hugh HUGH T10 3 0 down +s10a ok when="B2FIRST"
+person hugh HUGH T10 4 6 up s10b when="B2FIRST"
+step s10a T10 auto at 5 7 up
+  mv player up
+  se DOOR
+  if !B2FIRST
+    enter cheren down6 right
+    face cheren up
+  endif
+  at cheren 0 0
+  if B2FIRST
+    enter hugh down6 right
+    face hugh up
+  endif
+  at hugh 0 0
+step s10b T10 auto at 5 6 up
+  sec "Stop 10: Cheren or Hugh"
+  if !B2FIRST
+    multi T10AA,T10AB T_CHEREN "I’ll open the door. It’s heavy." "Was that everything we had?"
+  endif
+  if B2FIRST
+    multi T10AA,T10AB T_HUGH "I’ll open the door. It’s heavy." "Was that everything we had?"
+  endif
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  if !B2FIRST
+    multi T10BA,T10BB T_CHEREN "You’ve come such a long way for him." "Nobody’s ever beaten this floor!"
+  endif
+  if B2FIRST
+    multi T10BA,T10BB T_HUGH "You’ve come such a long way for him." "Nobody’s ever beaten this floor!"
+  endif
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  if !B2FIRST
+    multi T10CA,T10CB T_CHEREN "I don’t think I’m Cipher any more." "Tell my brother I’m fine, will you?"
+  endif
+  if B2FIRST
+    multi T10CA,T10CB T_HUGH "I don’t think I’m Cipher any more." "Tell my brother I’m fine, will you?"
+  endif
+  exit c1 up3 / c2 up3
+  delay 20
+  if !B2FIRST
+    face cheren right player left
+    say 3
+    leave cheren
+  endif
+  if B2FIRST
+    face hugh right player left
+    say 3
+    leave hugh
+  endif
+  heal
+  fade to
+
+# ---------------- stop 11
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l11
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l11 idle="We’re right behind you." name=Emma
+step l11 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SIDE_PLASMA_GRUNT T11 4 3 down s11a..l12
+person a2 PW_SIDE_PLASMA_GRUNT T11 5 3 down s11a..l12
+person b1 PW_SIDE_PLASMA_GRUNT T11 4 0 down +s11b ok
+person b2 PW_SIDE_PLASMA_GRUNT T11 5 0 down +s11b ok
+person c1 PW_SIDE_PLASMA_GRUNT T11 4 0 down +s11b ok
+person c2 PW_SIDE_PLASMA_GRUNT T11 5 0 down +s11b ok
+person alder PW_FR_ALDER T11 3 0 down +s11a ok
+person alder PW_FR_ALDER T11 4 6 up s11b
+step s11a T11 auto at 5 7 up
+  sec "Stop 11: Alder"
+  mv player up
+  se DOOR
+  enter alder down6 right
+  face alder up
+step s11b T11 auto at 5 6 up
+  sec "Stop 11: Alder"
+  multi T11AA,T11AB T_ALDER "Hm. Worth every bit of it." "We did our jobs. That’s all."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T11BA,T11BB T_ALDER "Where did I put the key…" "They won’t even notice we lost."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T11CA,T11CB T_ALDER "You lot never get tired, do you?" "That was my good one!"
+  exit c1 up3 / c2 up3
+  delay 20
+  face alder right player left
+  say 3
+  leave alder
+  heal
+  fade to
+
+# ---------------- stop 12
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l12
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l12 idle="We’re right behind you." name=Emma
+step l12 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T12 4 3 down s12a..rest12
+person a2 PW_SHADOW_CIPHER_GRUNT_F T12 5 3 down s12a..rest12
+person b1 PW_SHADOW_CIPHER_GRUNT_F T12 4 0 down +s12b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_M T12 5 0 down +s12b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T12 4 0 down +s12b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T12 5 0 down +s12b ok
+person leon SWSH_PROF_OAK T12 4 7 up +s12a
+person leon SWSH_PROF_OAK T12 4 6 up s12b
+step s12a T12 auto at 5 7 up
+  sec "Stop 12: Leon"
+  mv player up
+  enter leon up
+  say 1
+step s12b T12 auto at 5 6 up
+  sec "Stop 12: Leon"
+  rules dome dome_free
+  multi T12AA,T12AB T_LEON "I’m calling in sick tomorrow." "The boss said you’d be taller."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  rules dome dome_free
+  multi T12BA,T12BB T_LEON "We’d only just mopped in here!" "So THAT’S what it feels like."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  rules dome dome_free
+  multi T12CA,T12CB T_LEON "I’ve had enough of this tower." "You’re welcome to the next floor."
+  exit c1 up3 / c2 up3
+  delay 20
+  face leon right player left
+  say 3
+  leave leon
+  heal
+  fade to
+person penny PW_PALDEA_PENNY TREST 5 7 down rest12
+person emma PW_SHADOW_EMMA TREST 3 7 right rest12 idle="This floor’s ours. Nobody’s coming through." name=Emma
+person clerk MART_EMPLOYEE TREST 10 5 down rest12 script=BattleFrontier_Mart_EventScript_Clerk ok
+person scott SCOTT TLOBBY 8 7 down rest12..s13b resume ok name=Scott ask="They’ve sent the lift down for you. Going back up?"
+step rest12 TREST hold at 6 8 up
+on penny
+  msg "Penny" "This floor’s safe. The lift’s holding. Where to?"
+  choose "Up" "Down to the island" "Nowhere yet"
+  if result 0
+    se ELEVATOR go
+    fade to
+    done
+  endif
+  if result 1
+    fade to
+    raw warp MAP_PW_FRONTIER_OUTSIDE_EAST, 16, 16
+    raw waitstate
+    raw end
+  endif
+  stop
+
+# ---------------- stop 13
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l13
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l13 idle="We’re right behind you." name=Emma
+step l13 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T13 4 3 down s13a..l14
+person a2 PW_SHADOW_CIPHER_GRUNT_F T13 5 3 down s13a..l14
+person b1 PW_SHADOW_CIPHER_GRUNT_M T13 4 0 down +s13b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_F T13 5 0 down +s13b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T13 4 0 down +s13b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T13 5 0 down +s13b ok
+person blue BLUE T13 3 0 down +s13a ok
+person blue BLUE T13 4 6 up s13b
+step s13a T13 auto at 5 7 up
+  sec "Stop 13: Blue"
+  mv player up
+  se DOOR
+  enter blue down6 right
+  face blue up
+  say 1
+step s13b T13 auto at 5 6 up
+  sec "Stop 13: Blue"
+  multi T13AA,T13AB T_BLUE "I really thought we had you." "Somebody ring upstairs. Not me."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T13BA,T13BB T_BLUE "No more. I’m done. Honestly." "It always looked so easy on paper."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T13CA,T13CB T_BLUE "Is there a way down from here?" "You can keep the room!"
+  exit c1 up3 / c2 up3
+  delay 20
+  face blue right player left
+  say 2
+  if IS_RED
+    say 1
+  else
+    say 1
+  endif
+  leave blue
+  heal
+  fade to
+
+# ---------------- stop 14
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l14
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l14 idle="We’re right behind you." name=Emma
+step l14 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T14 4 3 down s14a..l15
+person a2 PW_SHADOW_CIPHER_GRUNT_F T14 5 3 down s14a..l15
+person b1 PW_SHADOW_CIPHER_GRUNT_F T14 4 0 down +s14b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_M T14 5 0 down +s14b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T14 4 0 down +s14b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T14 5 0 down +s14b ok
+person anabel PW_FR_ANABEL T14 3 0 down +s14a ok
+person anabel PW_FR_ANABEL T14 4 6 up s14b
+step s14a T14 auto at 5 7 up
+  sec "Stop 14: Anabel"
+  mv player up
+  se DOOR
+  enter anabel down6 right
+  face anabel up
+  say 1
+step s14b T14 auto at 5 6 up
+  sec "Stop 14: Anabel"
+  multi T14AA,T14AB T_ANABEL "They’ll dock us for that." "What a way to spend a Sunday."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T14BA,T14BB T_ANABEL "I could hear them all shouting for you." "My knees have gone."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T14CA,T14CB T_ANABEL "That’s us. Good luck, I suppose." "Nobody warned us about YOU."
+  exit c1 up3 / c2 up3
+  delay 20
+  face anabel right player left
+  say 3
+  leave anabel
+  heal
+  fade to
+
+# ---------------- stop 15
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l15
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l15 idle="We’re right behind you." name=Emma
+step l15 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person a1 ROCKET_M T15 4 3 down s15a..l16
+person a2 ROCKET_M T15 5 3 down s15a..l16
+person b1 ROCKET_M T15 4 0 down +s15b ok
+person b2 ROCKET_M T15 5 0 down +s15b ok
+person c1 ROCKET_M T15 4 0 down +s15b ok
+person c2 ROCKET_M T15 5 0 down +s15b ok
+person silver HNS_SILVER T15 3 0 down +s15a ok
+person silver HNS_SILVER T15 4 6 up s15b
+person g3 ROCKET_M T15 4 0 down +s15b ok
+person petrel HNS_PETREL T15 4 3 down +s15b
+step s15a T15 auto at 5 7 up
+  sec "Stop 15: Silver"
+  mv player up
+  se DOOR
+  enter silver down6 right
+  face silver up
+  say 1
+  say 1
+  pause
+  say 1
+step s15b T15 auto at 5 6 up
+  sec "Stop 15: Silver"
+  multi T15AA,T15AB T_SILVER "I’d battle you again. Not today." "We’re out. Of everything."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T15BA,T15BB T_SILVER "That’s one for the memoirs." "All right, all right! Up you go!"
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T15CA,T15CB T_SILVER "Well, I’m not telling him." "So that’s why they call you that."
+  exit c1 up3 / c2 up3
+  delay 20
+  enter g3 down3
+  emote g3 !
+  flash
+  rm g3
+  add petrel
+  say 1
+  say 1
+  say 1
+  say 1
+  say 1
+  exit petrel up3
+  pause
+  face silver right player left
+  say 2
+  leave silver
+  heal
+  fade to
+
+# ---------------- stop 16
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l16
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l16 idle="We’re right behind you." name=Emma
+step l16 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  fade to
+  done
+person t1 UNOVA2_OBJ182 T16 3 3 down s16a..s16c
+person t2 UNOVA2_OBJ182 T16 4 3 down s16a..s16c
+person t3 UNOVA2_OBJ182 T16 5 3 down s16a..s16c
+person n PW_SIDE_N T16 3 0 down +s16a ok
+person zor mon:ZOROARK T16 3 0 down +s16a ok
+person n PW_SIDE_N T16 4 6 up s16b..l17
+person zor mon:ZOROARK T16 3 6 up s16b..l17
+person ghet PW_SIDE_GHETSIS T16 4 0 down +s16b ok
+person ghet PW_SIDE_GHETSIS T16 4 3 down s16c
+step s16a T16 auto at 5 7 up
+  sec "Stop 16: N, and the back door"
+  light 3
+  mv player up
+  enter n left down6 right2
+  enter zor left down6 right
+  face n up zor up
+  say 1
+  say 1
+  say 1
+step s16b T16 auto at 5 6 up
+  sec "Stop 16: N, and the back door"
+  light 3
+  multi T16AA,T16AB T_N "…" "…"
+  multi T16BA,T16BB T_N "…" "…"
+  multi T16CA,T16CB T_N "…" "…"
+  flash
+  rm t1 t2
+  pause
+  flash
+  rm t3
+  pause
+  say 1
+  se DOOR
+  light 0
+  face n up zor up
+  enter ghet down
+  mv ghet slow_down2
+  say 1
+  say 1
+  say 1
+  say 1
+  say 1
+  heal
+step s16c T16 hold
+on n
+  msg "N" "{PLAYER}. Go. Emma’s waiting. I’ll talk to him."
+  stop
+on ghet
+  msg "Ghetsis doesn’t look at you. He’s looking at N."
+on tiles:4,7;5,7
+  sec "Stop 16: N, and the back door"
+  face player up n up
+  say 1
+  say 1
+  say 1
+  se DOOR
+  fade to
+  done
+
+# ---------------- stop 17
+person penny PW_PALDEA_PENNY TLIFT 3 3 up l17
+person emma PW_SHADOW_EMMA TLIFT 1 4 right l17 idle="We’re right behind you." name=Emma
+step l17 TLIFT hold at 2 4 up
+on penny
+  ask "Penny" "Going up. Ready?"
+  if result 0
+    stop
+  endif
+  face penny up
+  se ELEVATOR go
+  shake 10
+  sec "Stop 17: Emma"
+  say 1
+  fade to
+  done
+person a1 PW_SHADOW_CIPHER_GRUNT_M T17 4 3 down s17a..rest17
+person a2 PW_SHADOW_CIPHER_GRUNT_F T17 5 3 down s17a..rest17
+person b1 PW_SHADOW_CIPHER_GRUNT_M T17 4 0 down +s17b ok
+person b2 PW_SHADOW_CIPHER_GRUNT_F T17 5 0 down +s17b ok
+person c1 PW_SHADOW_CIPHER_GRUNT_M T17 4 0 down +s17b ok
+person c2 PW_SHADOW_CIPHER_GRUNT_F T17 5 0 down +s17b ok
+person emma PW_SHADOW_EMMA T17 4 7 up +s17a
+person emma PW_SHADOW_EMMA T17 4 6 up s17b
+step s17a T17 auto at 5 7 up
+  sec "Stop 17: Emma"
+  mv player up
+  enter emma up
+  say 1
+step s17b T17 auto at 5 6 up
+  sec "Stop 17: Emma"
+  talk T17CA first 1
+  multi T17AA,T17AB T_EMMA "I had money on me, you know." "You two make it look like a dance."
+  exit a1 up3 / a2 up3
+  enter b1 down3 / b2 down3
+  multi T17BA,T17BB T_EMMA "My whole team, gone! In one go!" "We were meant to be the hard ones."
+  exit b1 up3 / b2 up3
+  enter c1 down3 / c2 down3
+  multi T17CA,T17CB T_EMMA "You could work here! …No? Fine." "That’s the last of my Potions, too."
+  exit c1 up3 / c2 up3
+  delay 20
+  pause
+  mv player up3 / emma up3
+  msg "A window looks out over the whole island. Small lights move on the docks."
+  say 3
+  pause
+  face emma right player left
+  say 1
+  msg "This is the last chance to save, shop and change your team. Past the next door, there’s no way back until it’s over."
+  heal
+  fade to
+person penny PW_PALDEA_PENNY TREST 5 7 down rest17
+person emma PW_SHADOW_EMMA TREST 3 7 right rest17 idle="This floor’s ours. Nobody’s coming through." name=Emma
+person clerk MART_EMPLOYEE TREST 10 5 down rest17 script=BattleFrontier_Mart_EventScript_Clerk ok
+person scott SCOTT TLOBBY 8 7 down rest17..last resume ok name=Scott ask="They’ve sent the lift down for you. Going back up?"
+step rest17 TREST hold at 6 8 up
+on penny
+  msg "Penny" "This floor’s safe. The lift’s holding. Where to?"
+  choose "Up" "Down to the island" "Nowhere yet"
+  if result 0
+    se ELEVATOR go
+    fade to
+    done
+  endif
+  if result 1
+    fade to
+    raw warp MAP_PW_FRONTIER_OUTSIDE_EAST, 16, 16
+    raw waitstate
+    raw end
+  endif
+  stop
+
+# ---------------- the last door
+person emma PW_SHADOW_EMMA THALL 4 3 right door
+person emma PW_SHADOW_EMMA THALL 5 3 left last idle="It’s only a door. …Okay. Together." name=Emma
+person penny PW_PALDEA_PENNY THALL 1 2 down door
+step door THALL auto at 3 3 right
+  sec "The last door"
+  mv player right / emma right
+  say 1
+  se BANG
+  shake
+  rm penny
+  face player left emma left
+  say 1
+  say 1
+  say 1
+  face emma left
+  say 1
+step last THALL tiles 7,2;8,2;9,2
+  mv player up
+  se DOOR
+  fade to
+  warpto MAP_PW_FRONTIER_TOWER_TOP 10 13

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -120,6 +121,10 @@ bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmi
 // Returns whether a trainer has used a gimmick during a battle.
 bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
+    // Pokémon World: the Pokémon Vesper stole has its own, whatever Giovanni has used
+    if (PW_FrontierOwnGimmick(battler) && gimmick != GIMMICK_Z_MOVE)
+        return HasActiveGimmick(battler);
+
     // Pokémon World: Armored Mewtwo's Mega Evolution comes from the Psycho Armor, apart from the trainer's own
     if (gimmick == GIMMICK_MEGA && (gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED
                                  || gBattleMons[battler].species == SPECIES_MEWTWO_ARMORED_SHADOW))

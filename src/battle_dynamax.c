@@ -18,6 +18,7 @@
 #include "sprite.h"
 #include "string_util.h"
 #include "util.h"
+#include "pw_frontier.h"
 #include "constants/abilities.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle_string_ids.h"
@@ -80,6 +81,10 @@ bool32 CanDynamax(enum BattlerId battler)
 
     // Pokémon World: no Dynamax in the Battle Subway (Pokémon Black / Black 2 have none)
     if (gPwSubwayBattle)
+        return FALSE;
+
+    // Pokémon World: the Battle Dome of the Frontier story: one side only (src/pw_frontier.c)
+    if (PW_FrontierDynamaxBarred(battler))
         return FALSE;
 
     // Pokémon World: a Max Raid's wild boss Dynamaxes too

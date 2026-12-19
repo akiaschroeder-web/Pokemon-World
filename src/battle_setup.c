@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_frontier.h"
 #include "pw_story.h"
 #include "regions.h"
 #include "sinnoh_radar.h"
@@ -1206,6 +1207,8 @@ u16 GetTrainerFlagId(u16 trainerId)
         return FLAG_KALOS_TRAINERS_START + trainerId - KALOS_TRAINERS_START;   // Pokémon World: the Kalos update
     if (trainerId >= SHADOW_TRAINERS_START && trainerId <= SHADOW_TRAINERS_END)
         return FLAG_SHADOW_TRAINERS_START + trainerId - SHADOW_TRAINERS_START;   // Pokémon World: the Shadow story
+    if (trainerId >= FRONTIER_TRAINERS_START && trainerId <= FRONTIER_TRAINERS_END)
+        return 0;   // Pokémon World: the Frontier story's battles: its steps keep count
     if (trainerId >= STORY_TRAINERS_START && trainerId <= STORY_TRAINERS_END)
         return FLAG_STORY_TRAINERS_START + trainerId - STORY_TRAINERS_START;     // Pokémon World: the Paldea and side stories
     if (trainerId >= GALAR_TRAINERS_START && trainerId <= GALAR_TRAINERS_END) // Pokémon World: Galar (flags_swsh.h)
@@ -2409,6 +2412,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
         GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
     }
     Free(trainerGen);
+    PW_FrontierTeam(sPwCurrentTrainerId, party, monsCount);                                    // Pokémon World: the Pokémon Giovanni was given
     PW_SwapBlueStarter(sPwCurrentTrainerId, trainer, party, monsCount);                         // Pokémon World: Blue's starter
     PW_ScaleRivalParty(sPwCurrentTrainerId, party, monsCount, trainer, monIndices);   // Pokémon World: a visitor's rival
     PW_StoryScaleParty(sPwCurrentTrainerId, party, monsCount);                         // the Paldea story's level bands
