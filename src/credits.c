@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pw_worlds.h"
 #include "palette.h"
 #include "main.h"
 #include "task.h"
@@ -686,7 +687,7 @@ static void Task_CreditsTheEnd6(u8 taskId)
 
 static void Task_CreditsSoftReset(u8 taskId)
 {
-    if (!gPaletteFade.active)
+    if (!gPaletteFade.active && !PW_WorldsCreditsOver())   // Pokémon World: the World Champion's go back to the PWT (src/pw_worlds.c)
         SoftReset(RESET_ALL);
 }
 

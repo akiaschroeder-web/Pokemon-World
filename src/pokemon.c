@@ -3,6 +3,7 @@
 #include "psycho_armor.h"
 #include "pw_big_mon_pics.h"
 #include "pokemon_world.h"
+#include "pw_worlds.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -2560,7 +2561,8 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             retVal = boxMon->unovaRibbons
                    | (GetSubstruct0(boxMon)->unovaRibbons2 << 4)
                    | (GetSubstruct1(boxMon)->unovaRibbons3 << 6)
-                   | (boxMon->paldeaRibbon << 7);
+                   | (boxMon->paldeaRibbon << 7)
+                   | (boxMon->worldsRibbon << 8);
             break;
         default:
             break;
@@ -3034,6 +3036,7 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             GetSubstruct0(boxMon)->unovaRibbons2 = (bits >> 4) & 3;
             GetSubstruct1(boxMon)->unovaRibbons3 = (bits >> 6) & 1;
             boxMon->paldeaRibbon = (bits >> 7) & 1;
+            boxMon->worldsRibbon = (bits >> 8) & 1;
             break;
         }
         default:
@@ -5497,6 +5500,9 @@ static u16 GetUnovaTrainerBGM(enum TrainerClassID trainerClass, u16 trainerId)
 u16 GetBattleBGM(void)
 {
     enum MusicStyle style = GetCurrentMusicStyle();
+
+    if (PW_WorldsSong() != 0)
+        return PW_WorldsSong();     // Pokémon World: the World Championships: everyone's own (src/pw_worlds.c)
 
     if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_RAID))
      && GetPwLegendaryBGM(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))

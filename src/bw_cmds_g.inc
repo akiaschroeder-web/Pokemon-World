@@ -323,6 +323,13 @@ static bool32 B2PwtLine(u32 p, u32 k)
     return TRUE;
 }
 
+// the same for the World Championships (src/pw_worlds.c); NULL when there is none
+const u8 *B2Pwt_PersonLine(u32 person, u32 k)
+{
+    const u8 *s = person < B2_PWT_PEOPLE && k < 8 ? sB2PwtPeople[person].lines[k] : NULL;
+    return s && *s != EOS ? s : NULL;
+}
+
 #ifdef PLATFORM_WEB
 // testing (tools/web): Web_DebugPwtAuto(1) - the party choice takes the first members without its screen
 static EWRAM_DATA bool8 sB2PwtAutoPick = FALSE;

@@ -47,6 +47,19 @@ struct PwMirorSave
     u16 species[MIROR_SHADOWS];     // today's Shadow Pokémon (0: snagged)
 };
 
+// the World Championships (src/pw_worlds.c)
+struct PwWorldsSave
+{
+    u32 seed;           // the draw, and everyone else's matches, follow from it
+    u8 called;          // Clay's call came
+    u8 explained;       // the scene in the PWT's lobby is over
+    u8 active;          // the player is in the middle of one
+    u8 round;           // 0-6: the next match
+    u8 titles;          // won: the first is the title
+    u8 back;            // what the lobby has to say (BACK_*)
+    u8 unused[2];
+};
+
 struct PwExtraSave
 {
     u32 magic;
@@ -80,6 +93,7 @@ struct PwExtraSave
     // (the sector has room past this: what's added here is zero in older saves)
     struct PwSnfSave snf;
     struct PwMirorSave miror;
+    struct PwWorldsSave worlds;
 };
 
 extern struct PwExtraSave gPwExtraSave;

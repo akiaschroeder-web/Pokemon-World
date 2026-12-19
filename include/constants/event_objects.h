@@ -1343,6 +1343,10 @@ enum
     OBJ_EVENT_GFX_PW_FR_ZINZOLIN,
     OBJ_EVENT_GFX_PW_FR_TRIAD,
     OBJ_EVENT_GFX_PW_MIROR_B,       // Pokémon World: Miror B. (src/pw_miror_b.c)
+    OBJ_EVENT_GFX_PW_MAISON_NITA,
+    OBJ_EVENT_GFX_PW_MAISON_EVELYN,
+    OBJ_EVENT_GFX_PW_MAISON_DANA,
+    OBJ_EVENT_GFX_PW_MAISON_MORGAN,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -1571,6 +1575,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_SINNOH_CAITLIN               0x22B2   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_SINNOH_DAHLIA               0x22B1   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_SINNOH_THORTON               0x22B0   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_MAISON_NITA              0x22B4   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_MAISON_EVELYN              0x22B5   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_MAISON_DANA              0x22B6   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_MAISON_MORGAN              0x22B7   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_MIROR_B                   0x22B3   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_SINNOH_DAWN                 0x1213
 #define OBJ_EVENT_PAL_TAG_SINNOH_DRAGON_TAMER         0x1214

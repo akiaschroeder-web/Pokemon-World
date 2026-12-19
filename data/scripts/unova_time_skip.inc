@@ -119,6 +119,10 @@ PW_Unova2_EventScript_PwtFirstVisit::
 PW_Unova2_EventScript_PwtRight::
 	lock
 	faceplayer
+	callnative PW_WorldsDesk	@ the World Championships (data/scripts/pw_worlds.inc): 0 not yet, 1 open, 2 in one
+	goto_if_eq VAR_RESULT, 2, PW_Worlds_EventScript_Continue
+	copyvar VAR_0x8007, VAR_RESULT
+PW_Unova2_EventScript_PwtRightMenu::
 	setvar VAR_0x8004, 1
 	callnative B2Pwt_Unlocked
 	goto_if_eq VAR_RESULT, FALSE, PW_Unova2_EventScript_PwtRightClosed
@@ -133,9 +137,11 @@ PW_Unova2_EventScript_PwtRight::
 	setvar VAR_0x8004, 7
 	callnative B2Pwt_Unlocked
 	call_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_PwtPushChampions
+	call_if_eq VAR_0x8007, 1, PW_Worlds_EventScript_Push
 	dynmultipush PW_Unova2_Text_PwtCancel, 127
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_ge VAR_RESULT, 127, PW_Unova2_EventScript_PwtBye
+	goto_if_eq VAR_RESULT, 8, PW_Worlds_EventScript_Enter
 	copyvar VAR_0x8004, VAR_RESULT
 	goto PW_Unova2_EventScript_PwtFormat
 
@@ -155,6 +161,7 @@ PW_Unova2_EventScript_PwtPushChampions::
 	return
 
 PW_Unova2_EventScript_PwtRightClosed::
+	goto_if_eq VAR_0x8007, 1, PW_Worlds_EventScript_Enter
 	msgbox PW_Unova2_Text_PwtRightClosed, MSGBOX_DEFAULT
 	release
 	end

@@ -2393,6 +2393,54 @@ static const struct SpriteFrameImage sPicTable_PwKalosUrbain[] = {
     overworld_frame(gObjectEventPic_PwKalosUrbain, 4, 4, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_PwMaisonNita[] = {
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwMaisonNita, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_PwMaisonEvelyn[] = {
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwMaisonEvelyn, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_PwMaisonDana[] = {
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwMaisonDana, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_PwMaisonMorgan[] = {
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 1),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 2),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 3),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 4),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 5),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 6),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 7),
+    overworld_frame(gObjectEventPic_PwMaisonMorgan, 2, 4, 8),
+};
+
 static const struct SpriteFrameImage sPicTable_PwKalosValerie[] = {
     overworld_frame(gObjectEventPic_PwKalosValerie, 2, 4, 0),
     overworld_frame(gObjectEventPic_PwKalosValerie, 2, 4, 1),

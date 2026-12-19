@@ -750,6 +750,14 @@ const u32 gTrainerFrontPic_SinnohHallMatronArgenta[] = INCGFX_U32("graphics/trai
 const u16 gTrainerPalette_SinnohHallMatronArgenta[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh/hall_matron_argenta.png", ".gbapal");
 const u32 gTrainerFrontPic_SinnohFactoryHeadThorton[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh/factory_head_thorton.png", ".4bpp.smol");
 const u16 gTrainerPalette_SinnohFactoryHeadThorton[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh/factory_head_thorton.png", ".gbapal");
+const u32 gTrainerFrontPic_PwMaisonNita[] = INCGFX_U32("graphics/trainers/front_pics/pw_maison_nita.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwMaisonNita[] = INCGFX_U16("graphics/trainers/front_pics/pw_maison_nita.png", ".gbapal");
+const u32 gTrainerFrontPic_PwMaisonEvelyn[] = INCGFX_U32("graphics/trainers/front_pics/pw_maison_evelyn.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwMaisonEvelyn[] = INCGFX_U16("graphics/trainers/front_pics/pw_maison_evelyn.png", ".gbapal");
+const u32 gTrainerFrontPic_PwMaisonDana[] = INCGFX_U32("graphics/trainers/front_pics/pw_maison_dana.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwMaisonDana[] = INCGFX_U16("graphics/trainers/front_pics/pw_maison_dana.png", ".gbapal");
+const u32 gTrainerFrontPic_PwMaisonMorgan[] = INCGFX_U32("graphics/trainers/front_pics/pw_maison_morgan.png", ".4bpp.smol");
+const u16 gTrainerPalette_PwMaisonMorgan[] = INCGFX_U16("graphics/trainers/front_pics/pw_maison_morgan.png", ".gbapal");
 const u32 gTrainerFrontPic_PwMirorB[] = INCGFX_U32("graphics/trainers/front_pics/pw_miror_b.png", ".4bpp.smol");
 const u16 gTrainerPalette_PwMirorB[] = INCGFX_U16("graphics/trainers/front_pics/pw_miror_b.png", ".gbapal");
 const u32 gTrainerFrontPic_PwMirorBOverlay[] = INCGFX_U32("graphics/trainers/front_pics/pw_miror_b_overlay.png", ".4bpp.smol");
@@ -2647,6 +2655,22 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SINNOH_CASTLE_VALET_DARACH] =
     {
         .frontPic = TRAINER_FRONT_PIC_BIG(gTrainerFrontPic_SinnohCastleValetDarach, gTrainerPalette_SinnohCastleValetDarach, 0),
+    },
+    [TRAINER_PIC_PW_MAISON_NITA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwMaisonNita, gTrainerPalette_PwMaisonNita),
+    },
+    [TRAINER_PIC_PW_MAISON_EVELYN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwMaisonEvelyn, gTrainerPalette_PwMaisonEvelyn),
+    },
+    [TRAINER_PIC_PW_MAISON_DANA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwMaisonDana, gTrainerPalette_PwMaisonDana),
+    },
+    [TRAINER_PIC_PW_MAISON_MORGAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwMaisonMorgan, gTrainerPalette_PwMaisonMorgan),
     },
     [TRAINER_PIC_PW_MIROR_B] =
     {

@@ -2970,6 +2970,21 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
     }
 }
 
+// Pokémon World: the World Championships' desk: held items and the order, no field moves (src/pw_worlds.c)
+static EWRAM_DATA bool8 sPwItemsOnly = FALSE;
+
+static void CB2_PwWorldsItemsDone(void)
+{
+    sPwItemsOnly = FALSE;
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void CB2_PwWorldsItems(void)
+{
+    sPwItemsOnly = TRUE;
+    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, CB2_PwWorldsItemsDone);
+}
+
 static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 {
     u8 i, j;
@@ -2978,7 +2993,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
 
     // Add field moves to action list
-    for (i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES && !sPwItemsOnly; i++)
     {
         for (j = 0; j != FIELD_MOVES_COUNT; j++)
         {

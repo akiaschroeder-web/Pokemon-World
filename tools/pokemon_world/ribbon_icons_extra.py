@@ -35,7 +35,7 @@ SINNOH = [  # (enum suffix, Gen VIII file)
 UNOVA_ICONS = [('UNOVA_CHAMPION', 'champion'), ('UNOVA_SUBWAY_SINGLE', 'subway_single'),
                ('UNOVA_SUBWAY_DOUBLE', 'subway_double'), ('UNOVA_SUBWAY_MULTI', 'subway_multi'),
                ('UNOVA_SUBWAY_WIFI', 'subway_wifi'), ('UNOVA_BLACK', 'black'), ('UNOVA_WHITE', 'white'),
-               ('UNOVA_PALDEA_CHAMPION', 'paldea_champion')]   # Geeta's (the Paldea story, Part 4)
+               ('UNOVA_PALDEA_CHAMPION', 'paldea_champion'), ('UNOVA_WORLD_CHAMPION', 'world_champion')]   # Geeta's (the Paldea story, Part 4)
 
 
 def gba(c):   # 15-bit colour, as the GBA shows it

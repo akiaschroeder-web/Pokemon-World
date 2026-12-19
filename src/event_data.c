@@ -5,6 +5,7 @@
 #include "bw_script.h"
 #include "event_data.h"
 #include "pw_miror_b.h"
+#include "pw_worlds.h"
 #include "pokemon_world.h"
 #include "pw_story.h"
 #include "pokedex.h"
@@ -227,7 +228,10 @@ bool8 VarSet(u16 id, u16 value)
 u16 VarGetObjectEventGraphicsId(u8 id)
 {
     // Pokémon World: in Unova the look is Black's (work 0x4020 + id holds an object code, src/bw_script.c)
-    u16 gfx = BwScript_VarLook(id);
+    u16 gfx = PW_WorldsLook(id);     // the World Championships' stadium (src/pw_worlds.c)
+    if (gfx != 0)
+        return gfx;
+    gfx = BwScript_VarLook(id);
     if (gfx != 0xFFFF)
         return gfx;
     return VarGet(VAR_OBJ_GFX_ID_0 + id);
@@ -313,6 +317,8 @@ bool8 FlagGet(u16 id)
         return PW_ShadowVisFlag(id);  // Pokémon World: computed (the Shadow Pokémon story's people and triggers)
     if (id >= FLAG_SHADOW_GEN_VIS_START && id < FLAG_SHADOW_GEN_VIS_START + FLAG_SHADOW_GEN_VIS_COUNT)
         return PW_ShadowGenVisFlag(id);  // (and its generated missions')
+    if (id == FLAG_PW_WORLDS_LOBBY || id == FLAG_PW_WORLDS_FOE)
+        return PW_WorldsHidden(id);  // Pokémon World: computed (src/pw_worlds.c)
     if (id == FLAG_PW_MIROR_B_HIDDEN)
         return PW_MirorBHidden();    // Pokémon World: computed (src/pw_miror_b.c)
     if (id >= FLAG_STORY_VIS_START && id < FLAG_STORY_VIS_START + FLAG_STORY_VIS_COUNT)

@@ -37,6 +37,8 @@ static const u32 sIcon_white[] = INCBIN_U32("graphics/ribbons/unova/white.4bpp")
 static const u16 sPal_white[] = INCBIN_U16("graphics/ribbons/unova/white.gbapal");
 static const u32 sIcon_paldea_champion[] = INCBIN_U32("graphics/ribbons/unova/paldea_champion.4bpp");
 static const u16 sPal_paldea_champion[] = INCBIN_U16("graphics/ribbons/unova/paldea_champion.gbapal");
+static const u32 sIcon_world_champion[] = INCGFX_U32("graphics/ribbons/unova/world_champion.png", ".4bpp");
+static const u16 sPal_world_champion[] = INCGFX_U16("graphics/ribbons/unova/world_champion.pal", ".gbapal");
 
 #define RIBBON(_n, _name, _line1, _line2)                                   \
 {                                                                           \
@@ -56,6 +58,7 @@ const struct UnovaRibbonInfo gUnovaRibbonsInfo[RIBBON_UNOVA_COUNT] =
     [RIBBON_UNOVA_BLACK]         = RIBBON(black,         "Black Ribbon",            "For conquering the", "Black Tower's heights."),
     [RIBBON_UNOVA_WHITE]         = RIBBON(white,         "White Ribbon",            "For conquering the", "White Treehollow."),
     [RIBBON_UNOVA_PALDEA_CHAMPION] = RIBBON(paldea_champion, "Paldea Champion Ribbon", "For beating Geeta's", "Paldean League."),
+    [RIBBON_UNOVA_WORLD_CHAMPION] = RIBBON(world_champion, "World Champion Ribbon", "For winning the Pokémon", "World Championships."),
 };
 
 bool32 HasUnovaRibbon(struct BoxPokemon *boxMon, enum UnovaRibbon ribbon)

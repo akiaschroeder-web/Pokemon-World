@@ -9,6 +9,7 @@
 #include "battle_scripts.h"
 #include "battle_script_commands.h"
 #include "battle_gimmick.h"
+#include "pw_worlds.h"
 #include "data.h"
 #include "event_data.h"
 #include "graphics.h"
@@ -80,7 +81,7 @@ bool32 CanDynamax(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
 
     // Pokémon World: no Dynamax in the Battle Subway (Pokémon Black / Black 2 have none)
-    if (gPwSubwayBattle)
+    if (gPwSubwayBattle && !PW_WorldsBattle())   // (the World Championships have: src/pw_worlds.c)
         return FALSE;
 
     // Pokémon World: the Battle Dome of the Frontier story: one side only (src/pw_frontier.c)

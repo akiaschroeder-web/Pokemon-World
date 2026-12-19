@@ -5140,8 +5140,12 @@ static EWRAM_DATA struct
     bool8 talkB;     // Multi: trainer b's line shown
 } sBwSubwayRide = {0};
 
+const struct Trainer *PW_WorldsTrainer(void);   // the World Championships (src/pw_worlds.c)
+
 const struct Trainer *BwSubway_Trainer(u32 which)
 {
+    if (PW_WorldsTrainer() != NULL)
+        return PW_WorldsTrainer();
     return &sBwSubwayFoe[which < ARRAY_COUNT(sBwSubwayFoe) ? which : 0];
 }
 

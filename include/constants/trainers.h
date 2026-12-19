@@ -250,6 +250,10 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_SINNOH_CASTLE_VALET_DARACH,
     TRAINER_PIC_SINNOH_LADY_CAITLIN,
     TRAINER_PIC_PW_MIROR_B,   // Pokémon World: src/pw_miror_b.c
+    TRAINER_PIC_PW_MAISON_NITA,   // Pokémon World: a Battle Chatelaine (tools/pokemon_world/maison_sprites.py)
+    TRAINER_PIC_PW_MAISON_EVELYN,   // Pokémon World: a Battle Chatelaine (tools/pokemon_world/maison_sprites.py)
+    TRAINER_PIC_PW_MAISON_DANA,   // Pokémon World: a Battle Chatelaine (tools/pokemon_world/maison_sprites.py)
+    TRAINER_PIC_PW_MAISON_MORGAN,   // Pokémon World: a Battle Chatelaine (tools/pokemon_world/maison_sprites.py)
     TRAINER_PIC_PT_COWGIRL,
     TRAINER_PIC_PT_JOGGER,
     TRAINER_PIC_PT_VETERAN,
@@ -1319,6 +1323,11 @@ enum TrainerClassID
     TRAINER_CLASS_PW_TEAM_SKULL,   // ... Team Skull (Grunts and Plumeria)
     TRAINER_CLASS_PW_ROCKET_CIPHER,   // Pokémon World: the Shadow Pokémon story's Rocket Cipher
     TRAINER_CLASS_PW_WANDERER,   // Pokémon World: Miror B.
+    TRAINER_CLASS_PW_CHATELAINE,   // Pokémon World: the World Championships (src/pw_worlds.c)
+    TRAINER_CLASS_PW_CASTLE_VALET,
+    TRAINER_CLASS_PW_HALL_MATRON,
+    TRAINER_CLASS_PW_ARCADE_STAR,
+    TRAINER_CLASS_PW_TOWER_TYCOON,
     TRAINER_CLASS_COUNT,   // Pokémon World: at most 256 (struct Trainer's trainerClass is a u8)
 };
 

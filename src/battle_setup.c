@@ -12,6 +12,7 @@
 #include "battle_setup.h"
 #include "shadow_pokemon.h"
 #include "pw_miror_b.h"
+#include "pw_worlds.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "pokemon_world.h"
@@ -2420,7 +2421,8 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     PW_SwapBlueStarter(sPwCurrentTrainerId, trainer, party, monsCount);                         // Pokémon World: Blue's starter
     PW_ScaleRivalParty(sPwCurrentTrainerId, party, monsCount, trainer, monIndices);   // Pokémon World: a visitor's rival
     PW_StoryScaleParty(sPwCurrentTrainerId, party, monsCount);                         // the Paldea story's level bands
-    PW_ApplyTrainerGimmicks(sPwCurrentTrainerId, party, monsCount, trainer);           // Mega, Z-Moves, Gigantamax
+    if (!PW_WorldsTeam(sPwCurrentTrainerId, party, monsCount))                         // the World Championships' entrants have their own
+        PW_ApplyTrainerGimmicks(sPwCurrentTrainerId, party, monsCount, trainer);           // Mega, Z-Moves, Gigantamax
 }
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)

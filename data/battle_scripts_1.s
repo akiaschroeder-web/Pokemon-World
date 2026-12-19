@@ -2929,6 +2929,7 @@ BattleScript_LocalBattleWonLoseTexts::
 	waitstate
 	printstring STRINGID_TRAINER2LOSETEXT
 BattleScript_LocalBattleWonReward::
+	jumpifbyte CMP_EQUAL, gPwSubwayBattle, TRUE, BattleScript_PayDayMoneyAndPickUpItems	@ Pokémon World: the Battle Subway, the PWT: no money, so no word of it
 	getmoneyreward
 	printstring STRINGID_PLAYERGOTMONEY
 	waitmessage B_WAIT_TIME_LONG

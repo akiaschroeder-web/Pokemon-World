@@ -1594,3 +1594,76 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugShadowState(int unused)
     printf("[shadow] mission %u step %u follower %u blaine %u\n", VarGet(VAR_PW_SHADOW_MISSION), VarGet(VAR_PW_SHADOW_STEP),
            PlayerHasFollowerNPC(), FlagGet(FLAG_SHADOW_K9_BLAINE));
 }
+
+// The harness: every species' and move's battle data, for tools/pokemon_world/worlds.py
+EMSCRIPTEN_KEEPALIVE void Web_DebugDumpBattleData(int moves)
+{
+    u32 i;
+    if (moves)
+    {
+        for (i = 1; i < MOVES_COUNT; i++)
+            printf("[dm] %d %d %d %d %d %d %d %d\n", i, gMovesInfo[i].power, gMovesInfo[i].type, gMovesInfo[i].category,
+                   gMovesInfo[i].accuracy, gMovesInfo[i].effect, gMovesInfo[i].priority, gMovesInfo[i].target);
+        return;
+    }
+    for (i = 1; i < NUM_SPECIES; i++)
+        printf("[ds] %d %d %d %d %d %d %d %d %d %d %d %d\n", i, gSpeciesInfo[i].baseHP, gSpeciesInfo[i].baseAttack,
+               gSpeciesInfo[i].baseDefense, gSpeciesInfo[i].baseSpeed, gSpeciesInfo[i].baseSpAttack, gSpeciesInfo[i].baseSpDefense,
+               gSpeciesInfo[i].types[0], gSpeciesInfo[i].types[1], gSpeciesInfo[i].abilities[0], gSpeciesInfo[i].abilities[1],
+               gSpeciesInfo[i].abilities[2]);
+}
+
+// The harness, for the World Championships: 1 the Sinnoh Frontier's silver Prints (a bit each), 2 its gold ones
+int PW_WorldsDebug(int what, int value);   // src/pw_worlds.c
+EMSCRIPTEN_KEEPALIVE int Web_DebugWorlds(int what, int value)
+{
+    if (what == 18)     // every place in the Badge Case but Unova's Trio and Freeze (value: those too)
+    {
+        static const u16 sAlola[] = {
+            TRAINER_PW_ALOLA_ILIMA, TRAINER_PW_ALOLA_LANA, TRAINER_PW_ALOLA_KIAWE, TRAINER_PW_ALOLA_MALLOW,
+            TRAINER_PW_ALOLA_SOPHOCLES, TRAINER_PW_ALOLA_ACEROLA, TRAINER_PW_ALOLA_MINA,
+        };
+        static const u16 sPaldea[] = {
+            FLAG_PW_PALDEA_BADGE_KATY, FLAG_PW_PALDEA_BADGE_BRASSIUS, FLAG_PW_PALDEA_BADGE_IONO, FLAG_PW_PALDEA_BADGE_KOFU,
+            FLAG_PW_PALDEA_BADGE_LARRY, FLAG_PW_PALDEA_BADGE_RYME, FLAG_PW_PALDEA_BADGE_TULIP, FLAG_PW_PALDEA_BADGE_GRUSHA,
+        };
+        for (int i = 0; i < 8; i++)
+        {
+            FlagSet(FLAG_KANTO_BADGE01_GET + i);
+            FlagSet(FLAG_JOHTO_BADGE01_GET + i);
+            FlagSet(FLAG_BADGE01_GET + i);
+            FlagSet(FLAG_SINNOH_BADGE01_GET + i);
+            FlagSet(FLAG_UNOVA2_BADGE01_GET + i);
+            if (value)      // and both of Galar's leaders where there are two
+            {
+                FlagSet(FLAG_UNOVA_BADGE01_GET + i);
+                SetTrainerFlag(TRAINER_SWSH_27);
+                SetTrainerFlag(TRAINER_SWSH_417);
+                SetTrainerFlag(TRAINER_SWSH_49);
+                SetTrainerFlag(TRAINER_SWSH_420);
+            }
+            FlagSet(FLAG_KALOS_GYM_AFTER + i);
+            if (i < 6)
+                FlagSet(FLAG_SWSH_0821 + i);
+            FlagSet(sPaldea[i]);
+            if (i < 7)
+            {
+                SetTrainerFlag(sAlola[i]);
+                FlagSet(FLAG_SYS_TOWER_SILVER + i * 2);
+            }
+        }
+        FlagSet(FLAG_SWSH_0820);
+        FlagSet(FLAG_SWSH_0827);
+        FlagSet(FLAG_PW_UNOVA_TIME_SKIP);
+        FlagSet(FLAG_KALOS_JOINED);
+        gPwExtraSave.snf.silver = 0xFF;
+        return IsBadgeCaseFull();
+    }
+    if (what >= 10)
+        return PW_WorldsDebug(what, value);
+    if (what == 1)
+        gPwExtraSave.snf.silver = value;
+    if (what == 2)
+        gPwExtraSave.snf.gold = value;
+    return 0;
+}

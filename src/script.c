@@ -6,6 +6,7 @@
 #include "bw_script.h"
 #include "script.h"
 #include "pw_miror_b.h"
+#include "pw_worlds.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "mystery_gift.h"
@@ -492,6 +493,12 @@ bool8 TryRunOnFrameMapScript(void)
         return TRUE;
     }
     ptr = PW_MirorBFrameScript();   // Pokémon World: Miror B.'s call (src/pw_miror_b.c)
+    if (ptr)
+    {
+        ScriptContext_SetupScript(ptr);
+        return TRUE;
+    }
+    ptr = PW_WorldsFrameScript();   // Pokémon World: the World Championships (src/pw_worlds.c)
     if (ptr)
     {
         ScriptContext_SetupScript(ptr);

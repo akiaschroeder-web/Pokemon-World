@@ -5,6 +5,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_gimmick.h"
+#include "pw_worlds.h"
 #include "battle_z_move.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -37,6 +38,8 @@ void AssignUsableGimmicks(void)
 // Returns whether a battler is able to use a gimmick. Checks consumption and gimmick specific functions.
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
+    if (PW_WorldsGimmickBarred(battler, gimmick))   // Pokémon World: the World Championships (src/pw_worlds.c)
+        return FALSE;
     return gGimmicksInfo[gimmick].CanActivate != NULL && gGimmicksInfo[gimmick].CanActivate(battler);
 }
 

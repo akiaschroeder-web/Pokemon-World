@@ -681,7 +681,7 @@ static void CreateRibbonMonsList(void)
     struct PokenavListTemplate template;
     template.list = (struct PokenavListItem *)GetMonRibbonMonListData();
     template.count = GetRibbonsMonListCount();
-    template.itemSize = sizeof(struct PokenavListItem);
+    template.itemSize = sizeof(struct PokenavMonListItem);   // (Pokémon World: a Match Call entry is larger, its map section is 16 bits)
     template.startIndex = GetRibbonListMenuCurrIndex();
     template.item_X = 13;
     template.windowWidth = 17;
