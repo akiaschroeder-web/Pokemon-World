@@ -1004,14 +1004,14 @@ def hoenn_backs():
 
 
 # Cynthia's back: each frame's box on the owner's sheet (x0, x1), its floor, and its left edge in the 96x96 frame
-CYNTHIA_FRAMES = [(19, 79, 112, 13), (80, 151, 112, 2), (159, 243, 112, 1), (246, 339, 118, 1), (246, 339, 118, 1)]
+CYNTHIA_FRAMES = [(19, 79, 88, 13), (80, 151, 88, 2), (159, 243, 88, 1), (246, 339, 94, 1), (246, 339, 94, 1)]
 
 
 def sinnoh_backs():
     """Cynthia's back for the Sinnoh multi battles, from the owner's sheet (source/backs/cynthia.png): stand, wind
     up, throw, lunge (held for the fifth frame), as sBackAnims_Kanto plays them. Pixels are the sheet's own size; the
-    figure is taller than the 96x96 frame, so the coat is cut at the frame's bottom edge as the other backs are (the
-    lunge a little lower, to keep her hand). The sheet's 23 colours are brought to 15 by joining the closest ones."""
+    figure is cut at the waist, as the other backs are: any taller and the foes' health boxes cover her face and
+    throwing hand (the lunge is cut a little lower). The sheet's 23 colours are brought to 15 by joining the closest ones."""
     from collections import Counter
     im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                  '../../graphics/shadow_wip/source/backs/cynthia.png')).convert('RGB')
@@ -1038,7 +1038,7 @@ def sinnoh_backs():
         for y in range(96):
             for x in range(x0, x1):
                 sy = floor - 96 + y
-                if px[x, sy] != bg:
+                if sy >= 0 and px[x, sy] != bg:
                     q[left + x - x0, 96 * f + y] = 1 + cols.index(to[px[x, sy]])
     out.putpalette([v for c in [(112, 192, 160)] + cols for v in c] + [0] * (768 - 48))
     out.save('graphics/trainers/back_pics/pw_shadow_cynthia.png')
