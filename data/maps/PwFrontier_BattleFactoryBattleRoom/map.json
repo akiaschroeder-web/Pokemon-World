@@ -59,7 +59,7 @@
     },
     {
       "local_id": "LOCALID_PWFR_FACTORY_HUGH_8",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_HUGH",
       "x": 6,
       "y": 10,
       "elevation": 3,
@@ -157,7 +157,7 @@
     },
     {
       "local_id": "LOCALID_PWFR_FACTORY_HUGH_22",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_HUGH",
       "x": 2,
       "y": 5,
       "elevation": 3,
@@ -367,7 +367,7 @@
     },
     {
       "local_id": "LOCALID_PWFR_FACTORY_HUGH_37",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_HUGH",
       "x": 2,
       "y": 7,
       "elevation": 3,

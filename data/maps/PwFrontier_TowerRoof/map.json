@@ -577,7 +577,7 @@
     },
     {
       "local_id": "LOCALID_PWFR_TOP_HUGH_93",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_HUGH",
       "x": 12,
       "y": 10,
       "elevation": 3,
@@ -801,7 +801,7 @@
     },
     {
       "local_id": "LOCALID_PWFR_TOP_HUGH_109",
-      "graphics_id": "OBJ_EVENT_GFX_UNOVA2_OBJ291",
+      "graphics_id": "OBJ_EVENT_GFX_PW_FR_HUGH",
       "x": 12,
       "y": 9,
       "elevation": 3,

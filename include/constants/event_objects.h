@@ -1335,6 +1335,7 @@ enum
     OBJ_EVENT_GFX_PW_SNAG_ARM,     // Pokémon World: a Snag Machine on the floor (the Frontier story)
     OBJ_EVENT_GFX_PW_FR_ANABEL,     // Pokémon World: the Frontier story
     OBJ_EVENT_GFX_PW_FR_ALDER,     // Pokémon World: the Frontier story
+    OBJ_EVENT_GFX_PW_FR_HUGH,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -1479,6 +1480,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_PW_WISHING_STAR         0x1174   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_SNAG_ARM             0x1177   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_FR_ALDER             0x1179   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_FR_HUGH              0x117A   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_FR_ANABEL             0x1178   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_CIPHER_DRUM          0x1175   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_CIPHER_PRESS         0x1176   // Pokémon World

@@ -37,7 +37,7 @@ NAMES = [('WES', 'Wes', 'Michael'), ('RED', 'Red', 'Leaf'), ('TAUNIE', 'Taunie',
          ('PAXTON', 'Paxton', 'Harmony'), ('LUCAS', 'Lucas', 'Dawn'), ('RIVAL', 'May', 'Brendan')]
 NAME_OF = {n[0]: n for n in NAMES}
 # no Gen 3 overworld sprite of them yet: Black 2's own
-LOOKS = {'HUGH': 'UNOVA2_OBJ291', 'ZINZOLIN': 'UNOVA2_OBJ302', 'ELESA': 'UNOVA_OBJ88'}
+LOOKS = {'HUGH': 'PW_FR_HUGH', 'ZINZOLIN': 'UNOVA2_OBJ302', 'ELESA': 'UNOVA_OBJ88'}
 text.PLACEHOLDER.update({'{STR_VAR_1}': ('{STR_VAR_1}', 46), '{STR_VAR_2}': ('{STR_VAR_2}', 46),
                          '{STR_VAR_3}': ('{STR_VAR_3}', 46)})
 

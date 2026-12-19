@@ -2536,6 +2536,20 @@ static const struct OamData sOamData_TrainerPicOverlay =
     .priority = 0,
 };
 
+// No palette slot free (Shadow auras, indicators and the like can fill them): the slot of an opposing Pokémon that
+// has fainted does, when its Trainer comes back on after losing. 0xFF if there's none.
+static u32 GetFaintedOpponentPaletteSlot(u32 position)
+{
+    u32 i;
+    for (i = 0; i < gBattlersCount; i++)
+    {
+        enum BattlerId battler = (position + i) % gBattlersCount;
+        if (BattlerIsOpponent(battler) && gBattleMons[battler].maxHP != 0 && gBattleMons[battler].hp == 0)
+            return battler;
+    }
+    return 0xFF;
+}
+
 void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 position)
 {
     const struct TrainerFrontPicInfo *info;
@@ -2545,6 +2559,7 @@ void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 
     struct SpritePalette palette;
     u8 overlayId;
     u16 tag;
+    u32 slot;
 
     if (!IsTrainerFrontPicBig(trainerPicId))
         return;
@@ -2553,7 +2568,7 @@ void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 
     if (info->overlayData == NULL)
         return;
     tag = 0xD7A0 + position;
-    if (IndexOfSpritePaletteTag(tag) != 0xFF) // a picture still sliding away in this place: let it go first
+    if (GetSpriteTileStartByTag(tag) != TAG_NONE) // a picture still sliding away in this place: let it go first
     {
         u32 i;
         for (i = 0; i < MAX_SPRITES; i++)      // its layer too, or it would show whatever takes its tiles next
@@ -2569,15 +2584,21 @@ void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 
     LoadCompressedSpriteSheet(&sheet);
     if (GetSpriteTileStartByTag(tag) == TAG_NONE) // no room for its tiles: the picture shows without it
         return;
-    if (LoadSpritePalette(&palette) == 0xFF)
+    slot = LoadSpritePalette(&palette);
+    if (slot == 0xFF)
     {
-        FreeSpriteTilesByTag(tag);
-        return;
+        slot = GetFaintedOpponentPaletteSlot(position);
+        if (slot == 0xFF)
+        {
+            FreeSpriteTilesByTag(tag);
+            return;
+        }
+        LoadPalette(info->overlayPalette, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
     }
     template = &sTemplates[position];
     *template = (struct SpriteTemplate){0};
     template->tileTag = tag;
-    template->paletteTag = tag;
+    template->paletteTag = TAG_NONE;       // (set below: the slot may be borrowed)
     template->oam = &sOamData_TrainerPicOverlay;
     template->anims = gDummySpriteAnimTable;
     template->affineAnims = gDummySpriteAffineAnimTable;
@@ -2589,6 +2610,7 @@ void CreateBigTrainerPicExtras(u8 spriteId, enum TrainerPicID trainerPicId, u32 
         FreeSpritePaletteByTag(tag);
         return;
     }
+    gSprites[overlayId].oam.paletteNum = slot;
     gSprites[overlayId].sLeader = spriteId;
     gSprites[overlayId].sLeaderTile = gSprites[spriteId].oam.tileNum;
     gSprites[overlayId].sTag = tag;
