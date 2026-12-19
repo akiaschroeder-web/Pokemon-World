@@ -696,6 +696,8 @@ u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
 {
     if (IsCeladonDeptStore(mapHeader))
         StringCopy(dest, COMPOUND_STRING("CELADON DEPT."));
+    else if (mapHeader->mapLayoutId == LAYOUT_SINNOH_FRONTIER_OUTSIDE)   // Sinnoh's; its map section is the Fight Area's
+        StringCopy(dest, COMPOUND_STRING("BATTLE FRONTIER"));
     else
         GetMapName(dest, mapHeader->regionMapSectionId, 0);
     if (mapHeader->floorNumber == 0)

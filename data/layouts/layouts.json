@@ -12856,10 +12856,10 @@
     {
       "id": "LAYOUT_FIGHT_AREA_FRONTIER_GATE",
       "name": "FightArea_FrontierGate_Layout",
-      "width": 9,
-      "height": 11,
-      "primary_tileset": "gTileset_BuildingSn",
-      "secondary_tileset": "gTileset_Pasos",
+      "width": 15,
+      "height": 22,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
       "border_filepath": "data/layouts/FightArea_FrontierGate/border.bin",
       "blockdata_filepath": "data/layouts/FightArea_FrontierGate/map.bin"
     },
@@ -37601,6 +37601,196 @@
       "border_filepath": "data/layouts/PwFrontier_TowerRoof/border.bin",
       "blockdata_filepath": "data/layouts/PwFrontier_TowerRoof/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_OUTSIDE",
+      "name": "SinnohFrontier_Outside_Layout",
+      "width": 96,
+      "height": 96,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_Outside/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_Outside/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_FACTORY_LOBBY",
+      "name": "SinnohFrontier_FactoryLobby_Layout",
+      "width": 27,
+      "height": 14,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_FactoryLobby/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_FactoryLobby/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_HALL_LOBBY",
+      "name": "SinnohFrontier_HallLobby_Layout",
+      "width": 27,
+      "height": 14,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_HallLobby/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_HallLobby/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_CASTLE_LOBBY",
+      "name": "SinnohFrontier_CastleLobby_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_CastleLobby/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_CastleLobby/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_ARCADE_LOBBY",
+      "name": "SinnohFrontier_ArcadeLobby_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_ArcadeLobby/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_ArcadeLobby/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_TOWER_LOBBY",
+      "name": "SinnohFrontier_TowerLobby_Layout",
+      "width": 31,
+      "height": 21,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_TowerLobby/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_TowerLobby/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_TOWER_ELEVATOR",
+      "name": "SinnohFrontier_TowerElevator_Layout",
+      "width": 7,
+      "height": 8,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_TowerElevator/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_TowerElevator/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_TOWER_CORRIDOR",
+      "name": "SinnohFrontier_TowerCorridor_Layout",
+      "width": 22,
+      "height": 8,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_TowerCorridor/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_TowerCorridor/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_TOWER_MULTI_CORRIDOR",
+      "name": "SinnohFrontier_TowerMultiCorridor_Layout",
+      "width": 18,
+      "height": 9,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_TowerMultiCorridor/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_TowerMultiCorridor/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_TOWER_ROOM",
+      "name": "SinnohFrontier_TowerRoom_Layout",
+      "width": 15,
+      "height": 12,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_TowerRoom/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_TowerRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_TOWER_MULTI_ROOM",
+      "name": "SinnohFrontier_TowerMultiRoom_Layout",
+      "width": 16,
+      "height": 11,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_TowerMultiRoom/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_TowerMultiRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_FACTORY_CORRIDOR",
+      "name": "SinnohFrontier_FactoryCorridor_Layout",
+      "width": 16,
+      "height": 17,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_FactoryCorridor/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_FactoryCorridor/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_FACTORY_ROOM",
+      "name": "SinnohFrontier_FactoryRoom_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_FactoryRoom/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_FactoryRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_HALL_CORRIDOR",
+      "name": "SinnohFrontier_HallCorridor_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_HallCorridor/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_HallCorridor/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_HALL_ROOM",
+      "name": "SinnohFrontier_HallRoom_Layout",
+      "width": 16,
+      "height": 25,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_HallRoom/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_HallRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_CASTLE_CORRIDOR",
+      "name": "SinnohFrontier_CastleCorridor_Layout",
+      "width": 20,
+      "height": 12,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_CastleCorridor/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_CastleCorridor/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_CASTLE_ROOM",
+      "name": "SinnohFrontier_CastleRoom_Layout",
+      "width": 16,
+      "height": 15,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_CastleRoom/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_CastleRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_ARCADE_CORRIDOR",
+      "name": "SinnohFrontier_ArcadeCorridor_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_ArcadeCorridor/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_ArcadeCorridor/map.bin"
+    },
+    {
+      "id": "LAYOUT_SINNOH_FRONTIER_ARCADE_ROOM",
+      "name": "SinnohFrontier_ArcadeRoom_Layout",
+      "width": 16,
+      "height": 19,
+      "primary_tileset": "gTileset_Unova3D",
+      "secondary_tileset": "gTileset_Unova3D_2",
+      "border_filepath": "data/layouts/SinnohFrontier_ArcadeRoom/border.bin",
+      "blockdata_filepath": "data/layouts/SinnohFrontier_ArcadeRoom/map.bin"
     }
   ]
 }

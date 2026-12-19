@@ -102,7 +102,8 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     var p = Module._Web_Get3DScene() >> 2, u = HEAPU32, s = HEAP32;
     var raw = u[p], zone = raw & 0xFFFF;
     // the zone's bit 16: Black 2's later Unova (its own files, unova2/), else Black's (src/platform/web3d.c)
-    if (PW3D.setGame && (raw || u[p + 31])) PW3D.setGame((raw || u[p + 35]) & 0x10000 ? 2 : 1);
+    // bit 17: Sinnoh's Battle Frontier, Platinum's (sinnoh_frontier/)
+    if (PW3D.setGame && (raw || u[p + 31])) PW3D.setGame(raw & 0x20000 ? 3 : (raw || u[p + 35]) & 0x10000 ? 2 : 1);
     if (!stack3D) stack3D = document.getElementById('screen-stack');
     // a battle in Unova: Black's battle background and platforms (words 31-35: background + 1,
     // platform, flags (1 seasonal, 2 outdoor), frame, zone), behind the battle's picture (src/platform/web3d.c)
@@ -138,7 +139,7 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       // flag 16: on a rail, moved onto the rail's exact position (the point the camera follows)
       if (flags & 16) { wx += s[(o >> 2) + 5] / 4096; wz += s[(o >> 2) + 6] / 4096; }
       // the player's GBA sprite is drawn a bit bigger in Unova, to stand as tall as BW's people
-      var scale = (flags & 1) ? PLAYER_SCALE : 1;
+      var scale = (flags & 1) && PW3D.game !== 3 ? PLAYER_SCALE : 1;
       // on one of Black's rails (flag 2) a sprite stands at the rail's own height (src/bw_rail.c)
       // flag 4: a Black boulder (or someone on a filled hole) stands at the ground of the tile the boulder
       // started on, word 4 = its offset in pixels (x << 16 | y); flag 8: 26 units lower, a boulder Black

@@ -525,7 +525,7 @@ BattleFrontier_OutsideWest_EventScript_PwOfferFightArea::
 	goto_if_eq VAR_RESULT, NO, BattleFrontier_OutsideWest_EventScript_PwHoennFerry
 	msgbox BattleFrontier_OutsideWest_Text_PleaseBoardFerry, MSGBOX_DEFAULT
 	call BattleFrontier_OutsideWest_EventScript_BoardFerry
-	warp MAP_FIGHT_AREA_FRONTIER_GATE, 4, 2
+	warp MAP_FIGHT_AREA_FRONTIER_GATE, 7, 17
 	waitstate
 	release
 	end

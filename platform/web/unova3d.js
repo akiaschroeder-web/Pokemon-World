@@ -20,7 +20,8 @@
   var images = {};       // url -> Promise<Image>
   var uintIndices = null;
   PW3D.base = 'unova/';
-  PW3D.game = 1;         // 1 Black's Unova (unova/), 2 Black 2's later Unova (unova2/): the game says which
+  PW3D.game = 1;         // 1 Black's Unova (unova/), 2 Black 2's later Unova (unova2/), 3 Sinnoh's Battle Frontier
+                         // from Platinum (sinnoh_frontier/): the game says which
   PW3D.spriteTilt = 40;  // degrees the map sprites lean back (0 = upright; 40 keeps their GBA proportions)
 
   var VS = [
@@ -41,11 +42,14 @@
     .replace('vec4(t.rgb * vCol.rgb,', 'vec4(min(t.rgb * vCol.rgb * uLight, 1.0),');
   var SVS = [
     'attribute vec2 aCorner; uniform mat4 uMVP; uniform vec3 uPos; uniform vec3 uRight; uniform vec3 uUp;',
-    'uniform vec2 uSize; varying vec2 vUV;',
+    'uniform vec2 uSize; uniform vec3 uEye; uniform vec3 uStand; varying vec2 vUV;',
     'void main() { vec3 p = uPos + uRight * (aCorner.x - 0.5) * uSize.x + uUp * (1.0 - aCorner.y) * uSize.y;',
     // depth-tested as if all of it stood at its feet: leaning back, its top reaches into the square
     // north of it, where a building's front hid the head (BW's sprites face the camera instead)
     '  vec4 c = uMVP * vec4(p, 1.0); vec4 f = uMVP * vec4(uPos, 1.0);',
+    // Sinnoh's Battle Frontier: as if it stood upright at its feet (uStand: which way is north), so a wall right
+    // behind somebody, higher than the ground they're on, doesn't cut through them
+    '  if (uStand != vec3(0.0)) { vec3 d = p - uEye; f = uMVP * vec4(uEye + d * (dot(uPos - uEye, uStand) / dot(d, uStand)), 1.0); }',
     '  gl_Position = vec4(c.xy, (f.z / f.w - 0.0004) * c.w, c.w); vUV = aCorner; }'].join('\n');
   var FADE_VS = 'attribute vec2 aCorner; void main() { gl_Position = vec4(aCorner * 2.0 - 1.0, 0.0, 1.0); }';
   var FADE_FS = 'precision mediump float; uniform vec4 uColor; void main() { gl_FragColor = uColor; }';
@@ -117,7 +121,7 @@
   PW3D.setGame = function (g) {
     if (g === PW3D.game) return;
     PW3D.game = g;
-    PW3D.base = g === 2 ? 'unova2/' : 'unova/';
+    PW3D.base = g === 3 ? 'sinnoh_frontier/' : g === 2 ? 'unova2/' : 'unova/';
     zones = null; chunks = {}; scene.matrix = -1; scene.cells = null;
     propModels = {}; propState = {}; gimSets = null; gimSet = {}; demos = {};
     battle = { state: 'none', models: {} };
@@ -261,6 +265,16 @@
     var fovy = cam3 && PW3D.blackFov ? cam3.halfFov * 2 * 360 / 65536 : cam.fov;
     var proj = perspective(fovy * Math.PI / 180, canvas.width / canvas.height, Math.max(cam.near, 1), cam.far);
     var mvp = mul(proj, lookAt(eye, at, [0, 1, 0]));
+    // a room that is a picture in Platinum too (zones.json `flat`: how many pixels of it are seen, top to
+    // bottom): looked at from straight above, the people lying on it, the southernmost on top
+    var flat = zones[scene.zone].flat;
+    if (flat) {
+      var fh = flat / 2, fw = fh * canvas.width / canvas.height;
+      mvp = new Float32Array([1 / fw, 0, 0, 0, 0, 0, -0.001, 0, 0, -1 / fh, 0, 0, -at[0] / fw, at[2] / fh, 0, 1]);
+      sprites = (sprites || []).map(function (s) {
+        return { x: s.x, y: 1, z: s.z + 8, w: s.w, h: s.h, scale: s.scale, order: s.order, image: s.image };
+      });
+    }
     PW3D.camera = { eye: eye, at: at, mvp: mvp };
 
     gl.useProgram(prog);
@@ -303,7 +317,7 @@
     drawProps(near, mvp);
     drawGimmicks(mvp);
 
-    if (sprites && sprites.length) drawSprites(sprites, eye, at, mvp);
+    if (sprites && sprites.length) drawSprites(sprites, eye, at, mvp, flat);
     if (fadeY) {
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -319,17 +333,20 @@
     }
   };
 
-  function drawSprites(sprites, eye, at, mvp) {
+  function drawSprites(sprites, eye, at, mvp, flat) {
     // billboards facing the camera horizontally, standing on their feet but leaning back (top away
     // from the camera) by PW3D.spriteTilt degrees, so the flat GBA sprites don't look like upright
     // cardboard cut-outs from BW's high camera (fully facing the camera would be the camera's pitch)
     var right = norm(cross([0, 1, 0], sub(eye, at)));
     var away = norm([at[0] - eye[0], 0, at[2] - eye[2]]), t = PW3D.spriteTilt * Math.PI / 180;
     var up = [away[0] * Math.sin(t), Math.cos(t), away[2] * Math.sin(t)];
+    if (flat) { right = [1, 0, 0]; up = [0, 0, -1]; }
     gl.useProgram(spriteProg);
     gl.uniformMatrix4fv(gl.getUniformLocation(spriteProg, 'uMVP'), false, mvp);
     gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uRight'), right);
     gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uUp'), up);
+    gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uEye'), eye);
+    gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uStand'), PW3D.game === 3 && !flat ? away : [0, 0, 0]);
     var uPos = gl.getUniformLocation(spriteProg, 'uPos'), uSize = gl.getUniformLocation(spriteProg, 'uSize');
     var aCorner = gl.getAttribLocation(spriteProg, 'aCorner');
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -344,7 +361,9 @@
     gl.depthMask(false);
     sprites.slice().sort(function (a, b) { return b.order - a.order; }).forEach(function (s) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, s.w, s.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, s.image);
-      gl.uniform3fv(uPos, [s.x, s.y, s.z]);
+      var p = [s.x, s.y, s.z], lift = PW3D.game === 3 && !flat ? slopeLift(s.x, s.z) : 0;
+      if (lift) { var d = norm(sub(eye, p)); p = [p[0] + d[0] * lift, p[1] + d[1] * lift, p[2] + d[2] * lift]; }
+      gl.uniform3fv(uPos, p);
       gl.uniform2fv(uSize, [s.w * (s.scale || 1), s.h * (s.scale || 1)]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
@@ -365,6 +384,26 @@
     var tx = Math.max(0, Math.min(31, Math.floor((x - cx * 512) / 16))), tz = Math.max(0, Math.min(31, Math.floor((z - cz * 512) / 16)));
     return (lastGround = c.info.heights[tz * 32 + tx]);
   };
+
+  // Sinnoh's Battle Frontier has steep steps crossed sideways: between two tiles whose heights differ by a step,
+  // people walk along the slope. A ledge (more than a step) stays an edge.
+  var STEP = 24, tileHeight = PW3D.groundHeight;
+  PW3D.groundHeight = function (x, z) {
+    var h = tileHeight(x, z);
+    if (PW3D.game !== 3) return h;
+    var dx = ((x % 16) + 16) % 16 - 8, n = tileHeight(x + (dx < 0 ? -16 : 16), z);
+    if (Math.abs(n - h) <= STEP) h += (n - h) * Math.abs(dx) / 16;
+    return (lastGround = h);
+  };
+  // how far a person on such a slope is drawn towards the camera, so the ground rising beside them doesn't cut them
+  function slopeLift(x, z) {
+    var h = tileHeight(x, z), most = 0;
+    [-16, 16].forEach(function (d) {
+      var e = Math.abs(tileHeight(x + d, z) - h);
+      if (e <= STEP) most = Math.max(most, e);
+    });
+    return most * 1.5;
+  }
 
   // --- BW's 3D cutscenes (Call3DDemo), converted by tools/pokemon_world/bw/demos.py ---
   // unova/demos/d<id>.json: frames, camera [pitch, yaw, roll (degrees), x, y, z] per frame, models;

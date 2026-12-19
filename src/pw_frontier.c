@@ -83,6 +83,7 @@ enum { FR_TALK_FIRST, FR_TALK_FOE_FAINT, FR_TALK_FOE_LAST, FR_TALK_FOE_LOW, FR_T
 struct FrStep { u16 map; u8 x, y, dir; u16 flags; u8 cond; const u8 *script; };
 struct FrChapter { const struct FrStep *steps; u8 count, open, close, late; };   // late: also once the story's over
 struct FrVis { u8 chapter, lo, hi, cond; bool8 trigger; };
+#define FR_VIS_EVER 250     // FrVis hi: "..ever" (frontier_story/build.py)
 struct FrTalk { u16 trainer; u8 when, name, variant; u16 species; const u8 *text; };   // species: FR_TALK_OUT's
 struct FrMap { u16 from, map, entry; u8 x, y; };     // entry: where a lost battle on it leads
 
@@ -292,6 +293,15 @@ bool8 PW_FrontierVisFlag(u16 id)
     SetVariantGraphics();
     step = StepOf(v->chapter);
     shown = step >= v->lo && step < v->hi && Cond(v->cond);
+    if (shown && v->hi == FR_VIS_EVER && sChapters[v->chapter].late)
+    {
+        // a pair stays in its Lounge until the next pair comes to it (they use the same spots)
+        u32 i, map = sChapters[v->chapter].steps[0].map;
+
+        for (i = v->chapter + 1; i < PWFR_CHAPTERS; i++)
+            if (sChapters[i].late && sChapters[i].steps[0].map == map && StepOf(i) != 0)
+                shown = FALSE;
+    }
     return v->trigger ? shown : !shown;
 }
 

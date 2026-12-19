@@ -1,0 +1,63 @@
+{
+  "id": "MAP_SINNOH_FRONTIER_FACTORY_CORRIDOR",
+  "name": "SinnohFrontier_FactoryCorridor",
+  "layout": "LAYOUT_SINNOH_FRONTIER_FACTORY_CORRIDOR",
+  "music": "MUS_DPP_BATTLE_HALL",
+  "region_map_section": "MAPSEC_FIGHT_AREA",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SINNOH_FRONTIER_FACTORY_ROOM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SINNOH_FRONTIER_FACTORY_ROOM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_SINNOH_FRONTIER_FACTORY_LOBBY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 7,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_SINNOH_FRONTIER_FACTORY_LOBBY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 8,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_SINNOH_FRONTIER_FACTORY_LOBBY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 9,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_SINNOH_FRONTIER_FACTORY_LOBBY",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

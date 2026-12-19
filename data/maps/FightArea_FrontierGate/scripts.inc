@@ -91,13 +91,6 @@ FightArea_FrontierGate_EventScript_PtNpc4_AttendantBattleCastleEnd:
 	release
 	end
 
-FightArea_FrontierGate_Text_PtNpc5:
-	.string "Which topic should I explain?$"
-
-FightArea_FrontierGate_EventScript_PtNpc5::
-	msgbox FightArea_FrontierGate_Text_PtNpc5, MSGBOX_NPC
-	end
-
 FightArea_FrontierGate_Text_PtNpc6_0:
 	.string "My dream is to battle Palmer of the\n"
 	.string "Battle Tower.\p"
@@ -113,10 +106,19 @@ FightArea_FrontierGate_EventScript_PtNpc6::
 	release
 	end
 
-@ Pokémon World: the Battle Frontier is Hoenn's, across the sea, so the gate's north exit is the ferry dock.
-@ The Frontier's S.S. Tidal attendant takes the player back (data/maps/BattleFrontier_OutsideWest).
+FightArea_FrontierGate_Text_PwFerryAsk:
+	.string "The ferry to Hoenn’s Battle Frontier\n"
+	.string "leaves from the dock behind us.\p"
+	.string "Would you like to board?$"
+
+FightArea_FrontierGate_Text_PwFerryBoard:
+	.string "Please watch your step!$"
+
+@ Pokémon World: the Battle Frontier is through the north door (data/maps/SinnohFrontier_*). One counter is the ferry to
+@ Hoenn's, whose S.S. Tidal attendant takes the player back here (data/maps/BattleFrontier_OutsideWest).
 FightArea_FrontierGate_EventScript_PwFerry::
-	lockall
+	lock
+	faceplayer
 	msgbox FightArea_FrontierGate_Text_PwFerryAsk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, FightArea_FrontierGate_EventScript_PwFerryNo
 	msgbox FightArea_FrontierGate_Text_PwFerryBoard, MSGBOX_DEFAULT
@@ -125,24 +127,61 @@ FightArea_FrontierGate_EventScript_PwFerry::
 	fadescreen FADE_TO_BLACK
 	warp MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 19, 67
 	waitstate
-	releaseall
+	release
 	end
 
 FightArea_FrontierGate_EventScript_PwFerryNo::
 	closemessage
-	applymovement LOCALID_PLAYER, FightArea_FrontierGate_Movement_PwStepBack
-	waitmovement 0
-	releaseall
+	release
 	end
 
-FightArea_FrontierGate_Movement_PwStepBack:
-	walk_down
-	step_end
+FightArea_FrontierGate_EventScript_PtNpc5::
+	msgbox FightArea_FrontierGate_Text_PtNpc5, MSGBOX_NPC
+	end
 
-FightArea_FrontierGate_Text_PwFerryAsk:
-	.string "The ferry to the Battle Frontier\n"
-	.string "in Hoenn leaves from here.\p"
-	.string "Would you like to board?$"
+FightArea_FrontierGate_Text_PtNpc5:
+	.string "Welcome to the Battle Frontier! The\n"
+	.string "north door leads straight to it.\p"
+	.string "The Battle Tower is at the north\n"
+	.string "end.\p"
+	.string "The Battle Hall is to the west, and\n"
+	.string "the Battle Factory to the east.\p"
+	.string "The Battle Castle and the Battle\n"
+	.string "Arcade are in the south.$"
 
-FightArea_FrontierGate_Text_PwFerryBoard:
-	.string "Please watch your step!$"
+FightArea_FrontierGate_EventScript_Tower::
+	msgbox FightArea_FrontierGate_Text_Tower, MSGBOX_NPC
+	end
+
+FightArea_FrontierGate_Text_Tower:
+	.string "The Battle Tower is at the far end,\n"
+	.string "up the great staircase.\p"
+	.string "You battle seven Trainers in a row.\p"
+	.string "The higher you go, the better they\n"
+	.string "are.\p"
+	.string "Palmer, the Tower Tycoon, waits for\n"
+	.string "the very best.$"
+
+FightArea_FrontierGate_EventScript_FactoryHall::
+	msgbox FightArea_FrontierGate_Text_FactoryHall, MSGBOX_NPC
+	end
+
+FightArea_FrontierGate_Text_FactoryHall:
+	.string "The Battle Factory is on the east\n"
+	.string "side.\p"
+	.string "You battle with rented Pokémon.\p"
+	.string "The Battle Hall is on the west side.\p"
+	.string "You face one type at a time, with\n"
+	.string "one Pokémon.$"
+
+FightArea_FrontierGate_EventScript_Arcade::
+	msgbox FightArea_FrontierGate_Text_Arcade, MSGBOX_NPC
+	end
+
+FightArea_FrontierGate_Text_Arcade:
+	.string "The Battle Arcade is in the\n"
+	.string "southeast.\p"
+	.string "A game board decides what happens\n"
+	.string "before every battle.\p"
+	.string "It may favor you, or your opponent!$"
+
