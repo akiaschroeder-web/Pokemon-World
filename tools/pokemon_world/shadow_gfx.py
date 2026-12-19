@@ -1003,30 +1003,45 @@ def hoenn_backs():
         im.save(BACK_OUT + 'pw_shadow_%s.png' % name)
 
 
+# Cynthia's back: each frame's box on the owner's sheet (x0, x1), its floor, and its left edge in the 96x96 frame
+CYNTHIA_FRAMES = [(19, 79, 112, 13), (80, 151, 112, 2), (159, 243, 112, 1), (246, 339, 118, 1), (246, 339, 118, 1)]
+
+
 def sinnoh_backs():
-    """Cynthia's back for the Sinnoh multi battles: Cheryl's (long hair down the back, a long coat), her hair made
-    blonde and her coat black. Cheryl's hair and coat share two shades, so a shared shade below the shoulders goes to
-    whichever it's mostly surrounded by. A recolour placeholder until a redraw."""
-    a = Image.open('graphics/trainers/back_pics/sinnoh/cheryl.png')
-    w, h = a.size
-    b = a.copy()
-    for _ in range(3):
-        px = b.load()
-        out = b.copy()
-        q = out.load()
-        for Y in range(h):
-            for x in range(w):
-                if px[x, Y] in (3, 4) and Y % 64 >= 28:
-                    n = [px[x + dx, Y + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1)
-                         if (dx or dy) and 0 <= x + dx < w and 0 <= Y + dy < h and (Y + dy) // 64 == Y // 64]
-                    if sum(v in (9, 10) for v in n) > sum(v in (3, 4) for v in n):
-                        q[x, Y] = 10 if px[x, Y] == 3 else 9
-        b = out
-    pal = a.getpalette()[:48]
-    for i, c in {3: (232, 192, 128), 4: (184, 152, 88), 9: (56, 56, 64), 10: (88, 88, 96)}.items():
-        pal[i * 3:i * 3 + 3] = c
-    b.putpalette(pal + [0] * (768 - 48))
-    b.save('graphics/trainers/back_pics/pw_shadow_cynthia.png')
+    """Cynthia's back for the Sinnoh multi battles, from the owner's sheet (source/backs/cynthia.png): stand, wind
+    up, throw, lunge (held for the fifth frame), as sBackAnims_Kanto plays them. Pixels are the sheet's own size; the
+    figure is taller than the 96x96 frame, so the coat is cut at the frame's bottom edge as the other backs are (the
+    lunge a little lower, to keep her hand). The sheet's 23 colours are brought to 15 by joining the closest ones."""
+    from collections import Counter
+    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 '../../graphics/shadow_wip/source/backs/cynthia.png')).convert('RGB')
+    bg = im.getpixel((2, 2))
+    px = im.load()
+
+    def dist(a, b):
+        return 2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2
+    count = Counter(c for c in im.get_flattened_data() if c != bg) if hasattr(im, 'get_flattened_data') \
+        else Counter(c for c in im.getdata() if c != bg)
+    to = {c: c for c in count}
+    while len(set(to.values())) > 15:
+        cols = sorted(set(to.values()))
+        tot = {k: sum(count[c] for c in to if to[c] == k) for k in cols}
+        a, b = min(((a, b) for a in cols for b in cols if a < b),
+                   key=lambda t: dist(*t) * min(tot[t[0]], tot[t[1]]) ** .5)
+        if tot[a] < tot[b]:
+            a, b = b, a
+        to = {c: a if k == b else k for c, k in to.items()}
+    cols = sorted(set(to.values()), key=sum)
+    out = Image.new('P', (96, 480), 0)
+    q = out.load()
+    for f, (x0, x1, floor, left) in enumerate(CYNTHIA_FRAMES):
+        for y in range(96):
+            for x in range(x0, x1):
+                sy = floor - 96 + y
+                if px[x, sy] != bg:
+                    q[left + x - x0, 96 * f + y] = 1 + cols.index(to[px[x, sy]])
+    out.putpalette([v for c in [(112, 192, 160)] + cols for v in c] + [0] * (768 - 48))
+    out.save('graphics/trainers/back_pics/pw_shadow_cynthia.png')
 
 
 if __name__ == '__main__':

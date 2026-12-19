@@ -373,8 +373,8 @@ PARTNER_PICS = [
     ('partner_wallace', 'front_pics/champion_wallace.png', 'back_pics/pw_shadow_wallace.png', 'Hoenn'),
     ('partner_zinnia', 'front_pics/zinnia.png', 'back_pics/pw_shadow_zinnia.png', 'Hoenn'),
     ('partner_shelly', 'front_pics/aqua_admin_f.png', 'back_pics/pw_shadow_shelly.png', 'Hoenn'),
-    # Sinnoh: Cynthia recoloured on Cheryl's back (shadow_gfx.py, sinnoh_backs); Barry has his own
-    ('partner_cynthia', 'front_pics/sinnoh/champion_cynthia.png', 'back_pics/pw_shadow_cynthia.png', 'Hoenn'),
+    # Sinnoh: Cynthia from the owner's sheet, five 96x96 frames (shadow_gfx.py, sinnoh_backs); Barry has his own
+    ('partner_cynthia', 'front_pics/sinnoh/champion_cynthia.png', 'back_pics/pw_shadow_cynthia.png', 'Big'),
     # Unova: Black 2's fronts; Cheren's, Bianca's and Hugh's backs are Black 2's own (bw/backpics.py, four frames),
     # N's is cut from the owner's N sheet (side_story_gfx.py save_n_back)
     ('partner_cheren', 'front_pics/unova2/97_leader.png', 'back_pics/pw_shadow_cheren.png', 'Hoenn'),
@@ -473,7 +473,7 @@ def partners():
     put('src/data/graphics/trainers.h',
         ''.join(f'    [TRAINER_PIC_PW_SHADOW_{p.upper()}] =\n    {{\n'
                 f'        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwShadow{camel(p)}, gTrainerPalette_PwShadow{camel(p)}),\n'
-                f'        .backPic = TRAINER_BACK_PIC({4 if h else 5}, gTrainerBackPic_PwShadow{camel(p)}, gTrainerBackPicPalette_PwShadow{camel(p)}, sBackAnims_{h[0] if h else "Kanto"}),\n'
+                f'        .backPic = TRAINER_BACK_PIC{"_BIG" if h == ["Big"] else ""}({4 if h == ["Hoenn"] else 5}, gTrainerBackPic_PwShadow{camel(p)}, gTrainerBackPicPalette_PwShadow{camel(p)}, sBackAnims_{"Hoenn" if h == ["Hoenn"] else "Kanto"}),\n'
                 f'    }},\n' for p, _, _, *h in PARTNER_PICS),
         '// END PW_SHADOW_GFX TABLE\n', 'PW_SHADOW_PARTNER_GFX TABLE')
     # the partner ids, after the Alola story's
