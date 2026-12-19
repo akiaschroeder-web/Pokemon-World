@@ -373,8 +373,8 @@ PARTNER_PICS = [
     ('partner_wallace', 'front_pics/champion_wallace.png', 'back_pics/pw_shadow_wallace.png', 'Hoenn'),
     ('partner_zinnia', 'front_pics/zinnia.png', 'back_pics/pw_shadow_zinnia.png', 'Hoenn'),
     ('partner_shelly', 'front_pics/aqua_admin_f.png', 'back_pics/pw_shadow_shelly.png', 'Hoenn'),
-    # Sinnoh: Cynthia from the owner's sheet, five 96x96 frames (shadow_gfx.py, sinnoh_backs); Barry has his own
-    ('partner_cynthia', 'front_pics/sinnoh/champion_cynthia.png', 'back_pics/pw_shadow_cynthia.png', 'Big'),
+    # Sinnoh: Cynthia from the owner's sheet, shrunk to the player's size (shadow_gfx.py, sinnoh_backs); Barry has his own
+    ('partner_cynthia', 'front_pics/sinnoh/champion_cynthia.png', 'back_pics/pw_shadow_cynthia.png'),
     # Unova: Black 2's fronts; Cheren's, Bianca's and Hugh's backs are Black 2's own (bw/backpics.py, four frames),
     # N's is cut from the owner's N sheet (side_story_gfx.py save_n_back)
     ('partner_cheren', 'front_pics/unova2/97_leader.png', 'back_pics/pw_shadow_cheren.png', 'Hoenn'),

@@ -21,6 +21,7 @@ emma_overworld_gen5.png shrunk onto the head), cut into the 9 walking frames.
 
 Run from the repo root: python3 tools/pokemon_world/shadow_gfx.py
 """
+import math
 import os
 import sys
 from PIL import Image, ImageOps
@@ -1003,15 +1004,19 @@ def hoenn_backs():
         im.save(BACK_OUT + 'pw_shadow_%s.png' % name)
 
 
-# Cynthia's back: each frame's box on the owner's sheet (x0, x1), its floor, and its left edge in the 96x96 frame
-CYNTHIA_FRAMES = [(19, 79, 88, 13), (80, 151, 88, 2), (159, 243, 88, 1), (246, 339, 94, 1), (246, 339, 94, 1)]
+# Cynthia's back: each frame's box on the owner's sheet (x0, x1), how far its floor is below the standing frames', and
+# its left edge in the 64x64 frame. CYNTHIA_SCALE makes her 50 pixels tall, beside Red's 48.
+CYNTHIA_SCALE = .66
+CYNTHIA_FLOOR = 24 + 50 / CYNTHIA_SCALE
+CYNTHIA_FRAMES = [(19, 79, 0, 8), (80, 151, 0, 1), (159, 243, 0, 1), (246, 339, 6, 0), (246, 339, 6, 0)]
 
 
 def sinnoh_backs():
     """Cynthia's back for the Sinnoh multi battles, from the owner's sheet (source/backs/cynthia.png): stand, wind
-    up, throw, lunge (held for the fifth frame), as sBackAnims_Kanto plays them. Pixels are the sheet's own size; the
-    figure is cut at the waist, as the other backs are: any taller and the foes' health boxes cover her face and
-    throwing hand (the lunge is cut a little lower). The sheet's 23 colours are brought to 15 by joining the closest ones."""
+    up, throw, lunge (held for the fifth frame), as sBackAnims_Kanto plays them. The sheet is shrunk to the player's
+    size and cut at the waist: each pixel takes the sheet colour that covers most of it (nothing is blended), a line
+    darker than what's round it counting nearly double so outlines and strands stay. The sheet's 23 colours are
+    brought to 15 by joining the closest ones."""
     from collections import Counter
     im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                  '../../graphics/shadow_wip/source/backs/cynthia.png')).convert('RGB')
@@ -1032,14 +1037,25 @@ def sinnoh_backs():
             a, b = b, a
         to = {c: a if k == b else k for c, k in to.items()}
     cols = sorted(set(to.values()), key=sum)
-    out = Image.new('P', (96, 480), 0)
+    out = Image.new('P', (64, 320), 0)
     q = out.load()
-    for f, (x0, x1, floor, left) in enumerate(CYNTHIA_FRAMES):
-        for y in range(96):
-            for x in range(x0, x1):
-                sy = floor - 96 + y
-                if sy >= 0 and px[x, sy] != bg:
-                    q[left + x - x0, 96 * f + y] = 1 + cols.index(to[px[x, sy]])
+    k = CYNTHIA_SCALE
+    for f, (x0, x1, drop, left) in enumerate(CYNTHIA_FRAMES):
+        for y in range(64):
+            for x in range(64):
+                u0, v0 = x0 + (x - left) / k, CYNTHIA_FLOOR + drop - (64 - y) / k
+                u1, v1 = u0 + 1 / k, v0 + 1 / k
+                cover = Counter()
+                for sy in range(math.floor(v0), math.ceil(v1)):
+                    for sx in range(math.floor(u0), math.ceil(u1)):
+                        c = px[sx, sy] if x0 <= sx < x1 and 0 <= sy < im.height else bg
+                        cover[to.get(c)] += (min(u1, sx + 1) - max(u0, sx)) * (min(v1, sy + 1) - max(v0, sy))
+                if cover[None] > sum(cover.values()) / 2:
+                    continue
+                del cover[None]
+                mean = sum(sum(c) * a for c, a in cover.items()) / sum(cover.values())
+                q[x, 64 * f + y] = 1 + cols.index(
+                    max(cover, key=lambda c: cover[c] * (1.9 if sum(c) < mean - 60 else 1)))
     out.putpalette([v for c in [(112, 192, 160)] + cols for v in c] + [0] * (768 - 48))
     out.save('graphics/trainers/back_pics/pw_shadow_cynthia.png')
 

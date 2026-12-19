@@ -1508,7 +1508,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PW_SHADOW_PARTNER_CYNTHIA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PwShadowPartnerCynthia, gTrainerPalette_PwShadowPartnerCynthia),
-        .backPic = TRAINER_BACK_PIC_BIG(5, gTrainerBackPic_PwShadowPartnerCynthia, gTrainerBackPicPalette_PwShadowPartnerCynthia, sBackAnims_Kanto),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_PwShadowPartnerCynthia, gTrainerBackPicPalette_PwShadowPartnerCynthia, sBackAnims_Kanto),
     },
     [TRAINER_PIC_PW_SHADOW_PARTNER_CHEREN] =
     {
