@@ -25,6 +25,10 @@ void BS_JumpIfDynamaxed(void);
 // Pokémon World: a Dynamaxed Pokémon's clouds circling its head (src/dynamax_clouds.c), every frame in battle
 void UpdateDynamaxClouds(void);
 u32 GetDynamaxCloudSpritesNeeded(void);   // (src/dynamax_clouds.c)
+// The clouds' colours, 5 to 8 of a palette: the Shadow aura's palettes (1 to 3) hold them too, so a Dynamaxed Shadow
+// Pokémon takes one of the battle's few sprite palettes, not two.
+#define DYNAMAX_CLOUD_COLORS  [5] = RGB(29, 18, 26), [6] = RGB(16, 2, 5), [7] = RGB(27, 4, 9), [8] = RGB(28, 14, 17)
+u32 GetBattleShadowAuraPaletteSlot(void);   // (src/shadow_aura.c) a loaded one, or 0xFF
 void NoteDynamaxGrowth(u32 battler);
 
 #endif

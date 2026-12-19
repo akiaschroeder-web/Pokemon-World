@@ -3,6 +3,7 @@
 // Investigation Hot Spots (ten per region, the 10th the Boss Encounter), and each mission's people and battles.
 #include "global.h"
 #include "battle.h"
+#include "battle_gimmick.h"
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "event_data.h"
@@ -158,7 +159,8 @@ static bool32 IsRegionOpen(u32 region)
     case SHADOW_REGION_SINNOH: return PW_IsRegionClear(REGION_SINNOH);
     case SHADOW_REGION_KALOS:  return FlagGet(FLAG_KALOS_LEAGUE_DONE);
     case SHADOW_REGION_ALOLA:  return VarGet(VAR_PW_ALOLA) >= ALOLA_CHAMPION;
-    case SHADOW_REGION_GALAR:  return PW_IsRegionClear(REGION_GALAR);
+    // Galar's League, the Isle of Armor and the Crown Tundra
+    case SHADOW_REGION_GALAR:  return PW_IsRegionClear(REGION_GALAR) && FlagGet(FLAG_SWSH_0426) && FlagGet(FLAG_SWSH_15ED);
     // later Unova's League, the Paldea story and Geeta's League
     case SHADOW_REGION_UNOVA:  return FlagGet(FLAG_PW_UNOVA2_CLEAR) && FlagGet(FLAG_PW_PALDEA_DONE)
                                    && FlagGet(FLAG_PW_PALDEA_LEAGUE_DONE);
@@ -273,6 +275,8 @@ bool8 PW_ShadowGenVisFlag(u16 id)
     u32 state, step = VarGet(VAR_PW_SHADOW_STEP);
     bool32 shown;
 
+    if (id == FLAG_SHADOW_VIS_GALAR_ZERAORA)    // it comes back to the plant (not while the player still stands there)
+        return !(FlagGet(FLAG_PW_SHADOW_GALAR_DONE) && !FlagGet(FLAG_PW_SHADOW_GALAR_ZERAORA) && !FlagGet(FLAG_TEMP_1E));
     if (id - FLAG_SHADOW_GEN_VIS_START >= ARRAY_COUNT(sGenVis))
         return TRUE;
     v = &sGenVis[id - FLAG_SHADOW_GEN_VIS_START];
@@ -445,6 +449,11 @@ void PW_ShadowBoardSelect(void)
             FlagSet(FLAG_PW_SHADOW_UNOVA_MABLE);
             gSpecialVar_Result = SHADOW_BOARD_FIRST_UNOVA;
         }
+        if (r == SHADOW_REGION_GALAR && !FlagGet(FLAG_PW_SHADOW_GALAR_MABLE))
+        {
+            FlagSet(FLAG_PW_SHADOW_GALAR_MABLE);
+            gSpecialVar_Result = SHADOW_BOARD_FIRST_GALAR;
+        }
         return;
     }
     gSpecialVar_0x8006 = row - SHADOW_BOARD_MISSION;
@@ -592,6 +601,9 @@ static EWRAM_DATA u8 sTalkPos = 0;
 static EWRAM_DATA bool8 sGaveArm = FALSE;
 static EWRAM_DATA u8 sVesperSaid = 0;   // Mission 10: bit 0 Naganadel's line said, bit 1 the bird's
 
+static EWRAM_DATA bool8 sStoneHeld = FALSE;   // Galar, Mission 3: Cipher's stone Dynamaxed Obstagoon; it cracks when that ends
+extern const u8 PW_Text_ShadowG3_Crack[], PW_Text_ShadowG10_Zeraora[];
+
 static bool32 IsTutorialBattle(void)
 {
     return (gBattleTypeFlags & BATTLE_TYPE_TRAINER) && TRAINER_BATTLE_PARAM.opponentA == TRAINER_PW_SHADOW_K1_R07;
@@ -626,6 +638,15 @@ bool32 PW_ShadowBattleEndTurn(void)
     bool32 michael = IsPlayerWes();
 
     memset(sTalk, 0, sizeof(sTalk));
+    if (sStoneHeld && (gBattleTypeFlags & BATTLE_TYPE_TRAINER) && TRAINER_BATTLE_PARAM.opponentA == TRAINER_PW_SHADOW_G3_GRUNT_E
+     && !IsGimmickActive(battler, GIMMICK_DYNAMAX))
+    {
+        sStoneHeld = FALSE;
+        if (!IsBattlerAlive(battler) || gBattleMons[battler].species != SPECIES_OBSTAGOON)
+            return FALSE;
+        sTalk[0] = PW_Text_ShadowG3_Crack;
+        return StartTalk();
+    }
     if (!IsTutorialBattle() || sGaveArm)
         return FALSE;
     // still fighting the Shadow Pokémon, above half its HP and before the third turn: not yet (if it fainted
@@ -1143,9 +1164,19 @@ bool32 PW_ShadowBattleSwitchIn(u32 battler)
 {
     u32 species;
 
-    if (!IsVesperBattle() || GetBattlerSide(battler) != B_SIDE_OPPONENT)
+    if (GetBattlerSide(battler) != B_SIDE_OPPONENT)
         return FALSE;
     species = gBattleMons[battler].species;
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && TRAINER_BATTLE_PARAM.opponentA == TRAINER_PW_SHADOW_G10_VESPER
+     && species == SPECIES_ZERAORA && !(sVesperSaid & 4))
+    {
+        sVesperSaid |= 4;
+        memset(sTalk, 0, sizeof(sTalk));
+        sTalk[0] = PW_Text_ShadowG10_Zeraora;
+        return StartTalk();
+    }
+    if (!IsVesperBattle())
+        return FALSE;
     memset(sTalk, 0, sizeof(sTalk));
     if (species == SPECIES_NAGANADEL && !(sVesperSaid & 1))
     {
@@ -1237,6 +1268,76 @@ u16 PW_ShadowHasPurifiedMon(void)
 bool32 PW_ShadowForcesMega(u32 trainerId)
 {
     return trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIOS || trainerId == TRAINER_PW_SHADOW_H10_VESPER_LATIAS;
+}
+
+// Galar: Cipher's stone made of Wishing Stars Dynamaxes this Pokémon as it comes out, for this many turns (0: no).
+// Each one they build lasts longer (src/battle_util.c, TryPrimalReversion)
+u32 PW_ShadowForcedDynamax(u32 battler)
+{
+    static const struct { u16 trainer, species; u8 turns; } sStones[] =
+    {
+        {TRAINER_PW_SHADOW_G3_GRUNT_E, SPECIES_OBSTAGOON, 1},
+        {TRAINER_PW_SHADOW_G6_GRUNT_G, SPECIES_COPPERAJAH, 2},
+        {TRAINER_PW_SHADOW_G8_GRUNT_K, SPECIES_CORVIKNIGHT, 3},
+        {TRAINER_PW_SHADOW_G10_VESPER, SPECIES_ZERAORA, 3},
+    };
+    u32 i;
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || GetBattlerSide(battler) != B_SIDE_OPPONENT
+     || !IsMonShadow(GetBattlerMon(battler)))
+        return 0;
+    for (i = 0; i < ARRAY_COUNT(sStones); i++)
+    {
+        if (TRAINER_BATTLE_PARAM.opponentA == sStones[i].trainer && gBattleMons[battler].species == sStones[i].species)
+        {
+            sStoneHeld = TRUE;
+            return sStones[i].turns;
+        }
+    }
+    return 0;
+}
+
+// a Pokémon snagged from Vesper doesn't keep her stone (Naganadel takes it back, Galar's Mission 10)
+bool32 PW_ShadowKeepsStone(void)
+{
+    return TRAINER_BATTLE_PARAM.opponentA == TRAINER_PW_SHADOW_G10_VESPER;
+}
+
+// KantoTimeSkip_RedirectWarp: Galar's Spikemuth is there twice (Fly and the Pokémon Center's door lead to the one,
+// Route 9 to the other, the same map); while Mission 3 is open, always the one it plays in
+bool32 PW_ShadowSpikemuthWarp(struct WarpData *warp)
+{
+    u32 state;
+
+    if (warp->mapGroup != MAP_GROUP(MAP_POSTWICK_20_SWSH) || warp->mapNum != MAP_NUM(MAP_POSTWICK_20_SWSH))
+        return FALSE;
+    state = GetMissionState(SHADOW_G3);
+    if (state != SHADOW_STATE_OPEN && state != SHADOW_STATE_BUSY && state != SHADOW_STATE_ACTIVE)
+        return FALSE;
+    warp->mapGroup = MAP_GROUP(MAP_SPIKEMUTH_13_SWSH);
+    warp->mapNum = MAP_NUM(MAP_SPIKEMUTH_13_SWSH);
+    return TRUE;
+}
+
+// specialvar: Hop's partner line in the Galar missions (PARTNER_PW_SHADOW_HOP<tier>_0..2): the player's Galar starter
+// (VAR_SWSH_4031: 0 Grookey, 1 Scorbunny, 2 Sobble), as in his own battles
+u16 PW_ShadowGalarHop(void)
+{
+    u32 st = VarGet(VAR_SWSH_4031);
+    return st <= 2 ? st : 0;
+}
+
+// specialvar: Vesper met in any region's chapter
+u16 PW_ShadowMetVesperAny(void)
+{
+    return FlagGet(FLAG_SHADOW_DONE_START + SHADOW_K10) || FlagGet(FLAG_PW_SHADOW_JOHTO_DONE)
+        || FlagGet(FLAG_PW_SHADOW_HOENN_DONE) || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
+}
+
+// specialvar: Giovanni's Armored Mewtwo seen (Johto's, Sinnoh's or Unova's Mission 10)
+u16 PW_ShadowSeenArmor(void)
+{
+    return FlagGet(FLAG_PW_SHADOW_JOHTO_DONE) || FlagGet(FLAG_PW_SHADOW_SINNOH_DONE) || FlagGet(FLAG_PW_SHADOW_UNOVA_DONE);
 }
 
 // specialvar: Silver's starter line, as in his Johto battles (VAR_HNS_STARTER_MON):

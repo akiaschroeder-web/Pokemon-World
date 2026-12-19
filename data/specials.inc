@@ -889,6 +889,9 @@ gSpecials::
 	def_special PW_ShadowMetGiovanni
 	def_special PW_ShadowMetVesper
 	def_special PW_ShadowHasUnityTrio
+	def_special PW_ShadowGalarHop
+	def_special PW_ShadowMetVesperAny
+	def_special PW_ShadowSeenArmor
 	def_special PW_ProfessorReward
 	def_special PW_SceneSparkles
 	def_special PW_SceneFloatToPlayer

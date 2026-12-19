@@ -176,5 +176,9 @@ u32 PW_GetObedienceBadgeCount(void);
 bool32 PW_HasFieldMoveBadge(u32 fieldMove);
 
 bool32 PW_ShadowForcesMega(u32 trainerId);   // src/pw_shadow.c: Vesper's forced Mega (the Shadow story, Hoenn)
+u32 PW_ShadowForcedDynamax(u32 battler);       // src/pw_shadow.c: Cipher's Wishing Stars (the Shadow story, Galar): its turns, or 0
+bool32 PW_ShadowKeepsStone(void);              // src/pw_shadow.c
+struct WarpData;
+bool32 PW_ShadowSpikemuthWarp(struct WarpData *warp);   // src/pw_shadow.c
 
 #endif // GUARD_POKEMON_WORLD_H

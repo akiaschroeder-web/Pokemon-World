@@ -5027,6 +5027,18 @@ bool32 TryPrimalReversion(enum BattlerId battler)
         BattleScriptCall(BattleScript_PwShadowForcedMega);
         return TRUE;
     }
+    // and its forced Dynamax (Galar): Cipher's stone of Wishing Stars, with no Dynamax Band and no Power Spot
+    u32 turns;
+    if (!HasActiveGimmick(battler) && !HasTrainerUsedGimmick(battler, GIMMICK_DYNAMAX)
+        && (turns = PW_ShadowForcedDynamax(battler)) != 0)
+    {
+        SetActiveGimmick(battler, GIMMICK_DYNAMAX);
+        SetGimmickAsActivated(battler, GIMMICK_DYNAMAX);
+        gBattleStruct->dynamax.dynamaxTurns[battler] = turns;
+        gBattleScripting.battler = battler;
+        BattleScriptCall(BattleScript_PwShadowForcedDynamax);
+        return TRUE;
+    }
     return FALSE;
 }
 
@@ -9848,14 +9860,38 @@ void CopyMonAbilityAndTypesToBattleMon(enum BattlerId battler, struct Pokemon *m
     gBattleMons[battler].types[2] = TYPE_MYSTERY;
 }
 
+// Pokémon World: the Wishing Star (held, or in the Psycho Armor's right hand): while its holder is Dynamaxed, its highest
+// base stat is 20 higher (30 in a Gigantamax form). Of equal ones the first: Atk, Def, Sp. Atk, Sp. Def, Speed, HP
+static void SetWishingStarBoost(enum BattlerId battler, struct Pokemon *mon)
+{
+    static const u8 sOrder[] = {STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_HP};
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 i, best = 0;
+
+    gPwBaseBoost = 0;
+    if (!IsGimmickActive(battler, GIMMICK_DYNAMAX)
+     || (GetMonData(mon, MON_DATA_HELD_ITEM) != ITEM_WISHING_STAR
+      && GetBattlerPsychoArmorItem(battler, PSYCHO_ARMOR_RIGHT_HAND) != ITEM_WISHING_STAR))
+        return;
+    for (i = 0; i < ARRAY_COUNT(sOrder); i++)
+    {
+        u32 base = sOrder[i] == STAT_HP ? GetSpeciesBaseHP(species) : GetSpeciesBaseStat(species, sOrder[i]);
+        if (base > best)
+            best = base, gPwBaseBoostStat = sOrder[i];
+    }
+    gPwBaseBoost = gSpeciesInfo[species].isGigantamax ? 30 : 20;
+}
+
 void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDynamaxing)
 {
     u32 hp = GetMonData(mon, MON_DATA_HP);
     u32 oldMaxHp = GetMonData(mon, MON_DATA_MAX_HP);
+    SetWishingStarBoost(battler, mon);
     if (gBattleMons[battler].volatiles.speedSwapped && GetConfig(B_MEGA_EVO_SPEED_SWAP) >= GEN_CHAMPIONS)
         CalculateMonStatsCont(mon, FALSE);
     else
         CalculateMonStats(mon);
+    gPwBaseBoost = 0;
 
     if (IsGimmickActive(battler, GIMMICK_DYNAMAX) && gChosenActionByBattler[battler] != B_ACTION_SWITCH)
     {

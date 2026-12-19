@@ -176,6 +176,7 @@ PW_KeyItems_Text_NameMagnolia:
 	.string "Prof. Magnolia$"
 
 PW_KeyItems_EventScript_ProfSonia::
+	call PW_Shadow_EventScript_GalarAfterSonia
 	setvar VAR_0x8004, 6
 	setvar VAR_0x8005, 3
 	bufferstring STR_VAR_1, PW_KeyItems_Text_NameSonia

@@ -130,6 +130,8 @@ bool32 KantoTimeSkip_RedirectWarp(struct WarpData *warp)
     s32 i, nearest = -1, hnsWarp = -1;
     u32 nearestDist = 0xFFFF;
 
+    if (PW_ShadowSpikemuthWarp(warp))       // Pokémon World: the Shadow story, Galar (src/pw_shadow.c)
+        return TRUE;
     if (UnovaTimeSkip_RedirectWarp(warp))   // Pokémon World: Unova's time skip (src/unova_time_skip.c)
         return TRUE;
     if (!KantoTimeSkip_IsActive() || (map = FindMap((u8)warp->mapGroup, (u8)warp->mapNum)) == NULL)

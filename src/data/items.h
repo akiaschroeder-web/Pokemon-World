@@ -8726,21 +8726,21 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_DarkGem,
     },
 
-    [ITEM_WISHING_STAR] =   // Pokémon World (its icon: the Wishing Piece's, for now)
+    [ITEM_WISHING_STAR] =   // Pokémon World: src/battle_util.c, SetWishingStarBoost (its icon: the Wishing Piece's, in pink)
     {
         .name = ITEM_NAME("Wishing Star"),
         .price = 0,
-        .importance = 1,
         .description = COMPOUND_STRING(
-            "A star that grants\n"
-            "Dynamax power, set\n"
-            "in Psycho Armor."),
-        .pocket = POCKET_KEY_ITEMS,
-        .sortType = ITEM_TYPE_UNCATEGORIZED,
+            "A dazzling stone.\n"
+            "Lifts the holder's\n"
+            "best stat while it's\n"
+            "Dynamaxed."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_WishingPiece,
-        .iconPalette = gItemIconPalette_WishingPiece,
+        .iconPalette = gItemIconPalette_PwWishingStar,
     },
 
     [ITEM_SCARLET_BOOK] =   // Pokémon World: the Paldea story (its icon: the Old Sea Map's, for now)

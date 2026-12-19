@@ -25,6 +25,7 @@ Swsh_EventScript_899877B::
 Swsh_EventScript_8998790::
 	lock
 	faceplayer
+	call PW_Shadow_EventScript_GalarAfterHop
 	loadword 0, Swsh_Text_89987E8
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0

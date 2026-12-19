@@ -733,6 +733,7 @@ extern const u16 gItemIconPalette_WhiteApricorn[];
 extern const u16 gItemIconPalette_BlackApricorn[];
 extern const u32 gItemIcon_WishingPiece[];
 extern const u16 gItemIconPalette_WishingPiece[];
+extern const u16 gItemIconPalette_PwWishingStar[];
 extern const u32 gItemIcon_GalaricaTwig[];
 extern const u16 gItemIconPalette_GalaricaItem[];
 extern const u32 gItemIcon_ArmoriteOre[];

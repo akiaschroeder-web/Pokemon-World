@@ -37,7 +37,7 @@ static const u8 sPieceBehind[CLOUD_PIECES] = {0, 15, 23, 30, 36};
 
 static const u16 sCloudPal[16] =
 {
-    RGB(0, 0, 0), RGB(29, 18, 26), RGB(16, 2, 5), RGB(27, 4, 9), RGB(28, 14, 17),
+    DYNAMAX_CLOUD_COLORS,   // (the art's colours 1 to 4: DrawCloudTiles)
 };
 
 #define CLOUD_FADE_STEPS  4    // a quarter, a half, three quarters, all
@@ -128,6 +128,20 @@ static bool32 ShouldShowClouds(u32 battler)
         && gSprites[spriteId].oam.paletteNum == battler;
 }
 
+// The palette with the clouds' colours: the Shadow aura's when it's there, or else their own (loaded if need be)
+static u32 CloudPaletteSlot(void)
+{
+    u32 slot = GetBattleShadowAuraPaletteSlot();
+
+    if (slot == 0xFF)
+        slot = IndexOfSpritePaletteTag(TAG_DYNAMAX_CLOUD);
+    else if (IndexOfSpritePaletteTag(TAG_DYNAMAX_CLOUD) != 0xFF)
+        FreeSpritePaletteByTag(TAG_DYNAMAX_CLOUD);   // (an aura came later)
+    if (slot == 0xFF)
+        slot = LoadSpritePalette(&sCloudPalette);
+    return slot;
+}
+
 static void SpriteCB_DynamaxCloud(struct Sprite *sprite)
 {
     u32 battler = sprite->sOwner;
@@ -168,7 +182,7 @@ static void SpriteCB_DynamaxCloud(struct Sprite *sprite)
     else
         sprite->subpriority = min(mon->subpriority + 1 + sprite->sPiece, 255);
     sprite->oam.priority = mon->oam.priority;
-    slot = IndexOfSpritePaletteTag(TAG_DYNAMAX_CLOUD);   // (one palette for both sides: the battle has few to spare)
+    slot = CloudPaletteSlot();   // (one palette for both sides: the battle has few to spare)
     if (slot != 0xFF)
         sprite->oam.paletteNum = slot;
 }
@@ -208,6 +222,10 @@ static void DrawCloudTiles(u32 battler, u32 step)
             lo = 0;
         if (sBayer4[y & 3][(x + 1) & 3] >= (step + 1) * 4)
             hi = 0;
+        if (lo)
+            lo += 4;   // (DYNAMAX_CLOUD_COLORS)
+        if (hi)
+            hi += 4;
         gfx[i] = lo | (hi << 4);
     }
     CpuCopy16(gfx, (void *)(OBJ_VRAM0 + tileStart * TILE_SIZE_4BPP), sizeof(gfx));
@@ -228,7 +246,7 @@ static void MakeClouds(u32 battler)
     sCloudTemplates[battler][0] = sCloudTemplate_Head;
     sCloudTemplates[battler][1] = sCloudTemplate_Trail;
     sCloudTemplates[battler][0].tileTag = sCloudTemplates[battler][1].tileTag = TAG_DYNAMAX_CLOUD_TILES + battler;
-    if (IndexOfSpritePaletteTag(TAG_DYNAMAX_CLOUD) == 0xFF && LoadSpritePalette(&sCloudPalette) == 0xFF)
+    if (CloudPaletteSlot() == 0xFF)
         return;
 
     for (wisp = 0; wisp < CLOUD_WISPS; wisp++)
@@ -286,7 +304,11 @@ void UpdateDynamaxClouds(void)
             sCloudState[battler] = CLOUDS_WAIT_GROWTH;
             sCloudWait[battler] = 0;
             if (IndexOfSpriteTileTag(TAG_DYNAMAX_CLOUD_TILES + battler) != 0xFF && CountClouds(battler, &inUse) == 0)
+            {
                 FreeSpriteTilesByTag(TAG_DYNAMAX_CLOUD_TILES + battler);   // (its clouds are gone)
+                if (GetDynamaxCloudSpritesNeeded() == 0)
+                    FreeSpritePaletteByTag(TAG_DYNAMAX_CLOUD);
+            }
             continue;
         }
         shown = ShouldShowClouds(battler);

@@ -459,6 +459,7 @@ const u16 gItemIconPalette_BlackApricorn[] = INCGFX_U16("graphics/items/icon_pal
 
 const u32 gItemIcon_WishingPiece[] = INCGFX_U32("graphics/items/icons/wishing_piece.png", ".4bpp.smol");
 const u16 gItemIconPalette_WishingPiece[] = INCGFX_U16("graphics/items/icon_palettes/wishing_piece.pal", ".gbapal");
+const u16 gItemIconPalette_PwWishingStar[] = INCGFX_U16("graphics/items/icon_palettes/pw_wishing_star.pal", ".gbapal");   // Pokémon World
 
 const u32 gItemIcon_GalaricaTwig[] = INCGFX_U32("graphics/items/icons/galarica_twig.png", ".4bpp.smol");
 const u16 gItemIconPalette_GalaricaItem[] = INCGFX_U16("graphics/items/icon_palettes/galarica_item.pal", ".gbapal");

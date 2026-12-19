@@ -92,6 +92,11 @@ GRUNT_F = 'OBJ_EVENT_GFX_PW_SHADOW_CIPHER_GRUNT_F'
 EMMA = 'OBJ_EVENT_GFX_PW_SHADOW_EMMA'
 # map -> [(local id suffix, gfx, x, y, movement, script, flag)]
 PEOPLE = {
+    # Galar's power plant, after its Mission 10: Vesper's Shadow Zeraora, if it wasn't snagged
+    'Hammerlocke_13_Swsh': [
+        ('GALAR_ZERAORA', 'OBJ_EVENT_GFX_SPECIES(ZERAORA)', 25, 28, 'MOVEMENT_TYPE_FACE_DOWN',
+         'PW_Shadow_EventScript_GalarZeraora', 'FLAG_SHADOW_VIS_GALAR_ZERAORA'),
+    ],
     'OneIsland_PokemonCenter_1F_Frlg': [
         ('PC_MABLE', 'OBJ_EVENT_GFX_PW_KALOS_MABLE', 1, 8, 'MOVEMENT_TYPE_FACE_RIGHT', 'PW_Shadow_EventScript_PcMable',
          'FLAG_SHADOW_VIS_PC_MABLE'),

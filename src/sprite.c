@@ -4,6 +4,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
+#include "shadow_pokemon.h"
 #include "string_util.h"
 #include "text.h"
 #include "battle_anim.h"
@@ -294,6 +295,40 @@ EWRAM_DATA s16 gSpriteCoordOffsetY = 0;
 EWRAM_DATA struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT] = {0};
 EWRAM_DATA bool8 gAffineAnimsDisabled = FALSE;
 
+EWRAM_DATA ALIGNED(4) u8 gPwBigObjTiles[PW_BIG_OBJ_SLOTS][PW_BIG_OBJ_SLOT_BYTES] = {0};
+
+static bool32 HasOwnBigTiles(const struct Sprite *sprite)
+{
+    return sprite->oam.shape == ST_OAM_SHAPE_BIG && sprite->oam.size == PW_BIG_OBJ_SIZE;
+}
+
+// A free slot of gPwBigObjTiles, or PW_BIG_OBJ_SLOTS (counted from the sprites, so a cleared one can't hold it)
+static u32 FindBigTilesSlot(void)
+{
+    u32 i, used = 0;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && !gSprites[i].usingSheet && HasOwnBigTiles(&gSprites[i]))
+            used |= 1 << gSprites[i].oam.tileNum;
+    }
+    for (i = 0; i < PW_BIG_OBJ_SLOTS && (used & (1 << i)); i++)
+        ;
+    return i;
+}
+
+static void RequestSpriteImage(struct Sprite *sprite, u32 index)
+{
+    const struct SpriteFrameImage *images = sprite->images;
+
+    if (!HasOwnBigTiles(sprite))
+        RequestSpriteFrameImageCopy(index, sprite->oam.tileNum, images);
+    else if (images[0].relativeFrames)
+        RequestSpriteCopy((const u8 *)images[0].data + images[0].size * index, gPwBigObjTiles[sprite->oam.tileNum], images[0].size);
+    else
+        RequestSpriteCopy(images[index].data, gPwBigObjTiles[sprite->oam.tileNum], images[index].size);
+}
+
 void ResetSpriteData(void)
 {
     ResetOamRange(0, OAM_ENTRIES);
@@ -477,6 +512,8 @@ u32 CreateSpriteUnchecked(const struct SpriteTemplate *template, s16 x, s16 y, u
         if (!gSprites[i].inUse)
             return CreateSpriteAt(i, template, x, y, subpriority);
 
+    if (FreeShadowAuraSprite())   // Pokémon World: src/shadow_aura.c
+        return CreateSpriteUnchecked(template, x, y, subpriority);
     return MAX_SPRITES;
 }
 
@@ -493,6 +530,8 @@ u32 CreateSpriteAtEndUnchecked(const struct SpriteTemplate *template, s16 x, s16
         if (!gSprites[i].inUse)
             return CreateSpriteAt(i, template, x, y, subpriority);
 
+    if (FreeShadowAuraSprite())   // Pokémon World: src/shadow_aura.c
+        return CreateSpriteAtEndUnchecked(template, x, y, subpriority);
     return MAX_SPRITES;
 }
 
@@ -546,7 +585,19 @@ u32 CreateSpriteAt(u32 index, const struct SpriteTemplate *template, s16 x, s16 
     {
         s16 tileNum;
         sprite->images = template->images;
-        tileNum = AllocSpriteTiles((u8)(sprite->images->size / TILE_SIZE_4BPP));
+        if (HasOwnBigTiles(sprite))
+        {
+            tileNum = FindBigTilesSlot();
+            if (tileNum == PW_BIG_OBJ_SLOTS)   // (all taken: ordinary sprite memory)
+            {
+                sprite->oam.size = 0;
+                tileNum = AllocSpriteTiles(sprite->images->size / TILE_SIZE_4BPP);
+            }
+        }
+        else
+        {
+            tileNum = AllocSpriteTiles((u8)(sprite->images->size / TILE_SIZE_4BPP));
+        }
         if (tileNum == -1)
         {
             ResetSprite(sprite);
@@ -602,7 +653,7 @@ void DestroySprite(struct Sprite *sprite)
 {
     if (sprite->inUse)
     {
-        if (!sprite->usingSheet)
+        if (!sprite->usingSheet && !HasOwnBigTiles(sprite))
         {
             u16 i;
             u16 tileEnd = (sprite->images->size / TILE_SIZE_4BPP) + sprite->oam.tileNum;
@@ -978,7 +1029,7 @@ void BeginAnim(struct Sprite *sprite)
         }
         else
         {
-            RequestSpriteFrameImageCopy(imageValue, sprite->oam.tileNum, sprite->images);
+            RequestSpriteImage(sprite, imageValue);
         }
     }
 }
@@ -1039,7 +1090,7 @@ void AnimCmd_frame(struct Sprite *sprite)
     }
     else
     {
-        RequestSpriteFrameImageCopy(imageValue, sprite->oam.tileNum, sprite->images);
+        RequestSpriteImage(sprite, imageValue);
     }
 }
 
@@ -1079,7 +1130,7 @@ void AnimCmd_jump(struct Sprite *sprite)
     }
     else
     {
-        RequestSpriteFrameImageCopy(imageValue, sprite->oam.tileNum, sprite->images);
+        RequestSpriteImage(sprite, imageValue);
     }
 }
 

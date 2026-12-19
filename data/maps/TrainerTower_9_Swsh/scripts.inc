@@ -43,6 +43,7 @@ Swsh_EventScript_897782C::
 	end
 
 Swsh_EventScript_898FC50::
+	call PW_Shadow_EventScript_GalarAfterLeon
 	setflag FLAG_SWSH_090E
 	setflag FLAG_SWSH_0918
 	loadword 0, Swsh_Text_8B782FF

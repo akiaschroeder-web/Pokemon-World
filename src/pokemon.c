@@ -1425,6 +1425,9 @@ static u16 CalculateBoxMonChecksumReencrypt(struct BoxPokemon *boxMon)
     return checksum;
 }
 
+EWRAM_DATA u8 gPwBaseBoost = 0;      // Pokémon World: the Wishing Star (RecalcBattlerStats): added to this base stat
+EWRAM_DATA u8 gPwBaseBoostStat = 0;
+
 void CalculateMonStats(struct Pokemon *mon)
 {
     CalculateMonStatsCont(mon, TRUE);
@@ -1464,7 +1467,7 @@ void CalculateMonStatsCont(struct Pokemon *mon, bool32 updateSpeedStat)
         if (i == STAT_HP)
             continue;
 
-        u8 baseStat = GetSpeciesBaseStat(species, i);
+        u32 baseStat = GetSpeciesBaseStat(species, i) + (gPwBaseBoostStat == i ? gPwBaseBoost : 0);
         s32 n = (((2 * baseStat + iv[i] + ev[i] / 4) * level) / 100) + 5;
         n = ModifyStatByNature(nature, n, i);
         if (B_FRIENDSHIP_BOOST == TRUE)
@@ -1483,7 +1486,7 @@ void CalculateMonStatsCont(struct Pokemon *mon, bool32 updateSpeedStat)
     }
     else
     {
-        s32 n = 2 * GetSpeciesBaseHP(species) + iv[STAT_HP];
+        s32 n = 2 * (GetSpeciesBaseHP(species) + (gPwBaseBoostStat == STAT_HP ? gPwBaseBoost : 0)) + iv[STAT_HP];
         newMaxHP = (((n + ev[STAT_HP] / 4) * level) / 100) + level + 10;
     }
 
@@ -1956,7 +1959,7 @@ void SetMultiuseSpriteTemplateToTrainerBack(enum TrainerPicID trainerPicId, enum
             static struct OamData sBigBackOam[MAX_BATTLERS_COUNT];
             sBigBackOam[battlerPosition] = *gMultiuseSpriteTemplate.oam;
             sBigBackOam[battlerPosition].shape = ST_OAM_SHAPE_BIG;
-            sBigBackOam[battlerPosition].size = 0;
+            sBigBackOam[battlerPosition].size = PW_BIG_OBJ_SIZE;   // (its own tiles: sprite.h)
             gMultiuseSpriteTemplate.oam = &sBigBackOam[battlerPosition];
         }
     }
@@ -1987,7 +1990,7 @@ void SetMultiuseSpriteTemplateToTrainerFront(enum TrainerPicID trainerPicId, enu
         static struct SpriteFrameImage sBigFrames[MAX_BATTLERS_COUNT][1];
         sBigOam[battlerPosition] = *gMultiuseSpriteTemplate.oam;
         sBigOam[battlerPosition].shape = ST_OAM_SHAPE_BIG;
-        sBigOam[battlerPosition].size = 0;
+        sBigOam[battlerPosition].size = PW_BIG_OBJ_SIZE;   // (its own tiles: sprite.h)
         sBigFrames[battlerPosition][0].data = gMonSpritesGfxPtr->spritesGfx[battlerPosition];
         sBigFrames[battlerPosition][0].size = TRAINER_BIG_PIC_SIZE;
         gMultiuseSpriteTemplate.oam = &sBigOam[battlerPosition];

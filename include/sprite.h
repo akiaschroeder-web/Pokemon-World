@@ -334,6 +334,13 @@ void ClearSpriteCopyRequests(void);
 void ResetAffineAnimData(void);
 u32 GetSpanPerImage(u32 shape, u32 size);
 void RequestSpriteFrameImageCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images);
+
+// Pokémon World: a 96x96 picture (ST_OAM_SHAPE_BIG) of this size keeps its tiles in gPwBigObjTiles, not in the 1024
+// of sprite memory (two of them and their Pokémon don't fit there); its tileNum is its slot. (gba_fast_draw.c draws it.)
+#define PW_BIG_OBJ_SIZE       1
+#define PW_BIG_OBJ_SLOTS      8
+#define PW_BIG_OBJ_SLOT_BYTES (96 * 96 / 2)
+extern u8 gPwBigObjTiles[PW_BIG_OBJ_SLOTS][PW_BIG_OBJ_SLOT_BYTES];
 void SetSpriteOamFlipBits(struct Sprite *sprite, u8 hFlip, u8 vFlip);
 u8 IndexOfSpriteTileTag(u16 tag);
 void FillSpriteRectColor(u32 spriteId, u32 left, u32 top, u32 width, u32 height, u32 color);

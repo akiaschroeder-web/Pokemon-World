@@ -406,6 +406,7 @@ extern const u8 BattleScript_BlockedByPrimalWeather[];
 extern const u8 BattleScript_BlockedByOverworldWeather[];
 extern const u8 BattleScript_PrimalReversion[];
 extern const u8 BattleScript_PwShadowForcedMega[];
+extern const u8 BattleScript_PwShadowForcedDynamax[];
 extern const u8 BattleScript_SelectingNotAllowedMoveGorillaTactics[];
 extern const u8 BattleScript_SelectingNotAllowedMoveGorillaTacticsInPalace[];
 extern const u8 BattleScript_WanderingSpiritActivates[];

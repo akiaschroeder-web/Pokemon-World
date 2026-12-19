@@ -24,6 +24,7 @@ Swsh_EventScript_88D6E2E::
 	return
 
 Swsh_EventScript_88D6E41::
+	call PW_Shadow_EventScript_GalarAfterMarnie
 	loadword 0, Swsh_Text_88D6E80
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0

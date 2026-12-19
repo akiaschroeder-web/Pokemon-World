@@ -913,6 +913,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Swsh_EventScript_88EA8C0",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_G6_EMMA",
+      "graphics_id": "OBJ_EVENT_GFX_PW_SHADOW_EMMA",
+      "x": 39,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PW_ShadowGen_G6_Emma",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 215"
+    },
+    {
+      "local_id": "LOCALID_PW_SHADOW_G6_PEONY_MEET",
+      "graphics_id": "OBJ_EVENT_GFX_SWSH_BIKER",
+      "x": 43,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHADOW_GEN_VIS_START + 216"
     }
   ],
   "warp_events": [

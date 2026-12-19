@@ -17,6 +17,8 @@
 //   ["state"]                              print the running tasks and callbacks
 //   ["audio", "name", frames, "KeyZ"]      record the game's sound for a while: name.wav, plus its loudness
 //                                          (optionally pressing a key every 20 frames meanwhile)
+//   ["play", "tag", maxFrames, winAfter]  press A through scenes, with screenshots, until the player can move again;
+//                                          a battle is won (Web_DebugWinBattle) after winAfter frames
 //   ["audioinfo"]                          print the Web Audio state (output mode, context state, queue)
 // env AUDIOLOG=1: the page logs the sound's loudness once a second ("[audio] frame N rms ...").
 const { chromium } = require('playwright');
@@ -35,7 +37,10 @@ fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ dumpio: !!process.env.DUMPIO, args });
   const page = await browser.newPage({ viewport: { width: 800, height: 700 } });
   page.on('crash', () => console.log('[drive] the page crashed (renderer process died)'));
-  page.on('pageerror', (e) => console.log(`[pageerror] ${e.message}\n${e.stack}`));
+  page.on('pageerror', (e) => {
+    console.log(`[pageerror] ${e.message}\n${e.stack}`);
+    if (process.env.EXITONERROR) process.exit(1);   // the game has stopped: nothing more to see
+  });
   page.on('console', (m) => {
     let t = m.text();
     if (t.startsWith('[AgbMain]')) return;
@@ -200,6 +205,32 @@ fs.mkdirSync(out, { recursive: true });
           if (names.some((n) => n.includes(b))) break;
           if (s.frame > s0.frame + max) { console.log(`pressUntil ${b}: gave up at ${describe(s)}`); break; }
           await hold(a, 3); await waitFrames(17);
+        }
+      } else if (op === 'play') {
+        const s0 = await state(), max = b || 9000, winAfter = c || 900;
+        let i = 1, idle = 0, fight = 0, wins = 0, last = s0.frame, picked = 0;
+        for (;;) {
+          const s = await state();
+          if (s === 'hung') { await pauseIfHung(); await timeout(2000); throw new Error('page hung'); }
+          const cb = table[s.cb2] || '';
+          if (s.frame > s0.frame + max) { console.log(`play ${a}: gave up at ${describe(s)}`); break; }
+          if (cb.includes('BattleMainCB')) {
+            idle = 0;
+            fight += s.frame - last;
+            if (fight > winAfter) { await page.evaluate(() => Module._Web_DebugWinBattle(1)); fight = -600; wins++; }
+          } else {
+            fight = 0;
+            idle = cb.includes('CB2_Overworld') && !(await page.evaluate(() => Module._Web_PlayerBusy())) ? idle + 1 : 0;
+            if (idle >= 6) { console.log(`play ${a}: done after ${s.frame - s0.frame} frames, ${wins} battles won`); break; }
+          }
+          last = s.frame;
+          await page.locator('#screen-stack').screenshot({ path: path.join(out, `${a}${String(i++).padStart(3, '0')}.png`), timeout: 5000 });
+          // the party menu before a multi battle: the first three Pokémon, then Confirm (the cursor goes there itself)
+          const choosing = s.tasks.some((f) => (table[f] || '').includes('Task_HandleChooseMonInput'));
+          if (!cb.includes('BattleMainCB') && choosing && picked > 0 && picked < 3) { await hold('ArrowDown', 3); await waitFrames(12); }
+          if (!idle) await hold('KeyZ', 3);
+          if (choosing && !cb.includes('BattleMainCB')) picked = picked >= 3 ? 0 : picked + 1;
+          await waitFrames(30);
         }
       } else if (op === 'until') {
         const max = b || 3000;

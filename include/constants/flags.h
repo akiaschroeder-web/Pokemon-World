@@ -1899,12 +1899,16 @@
 #define FLAG_PW_SHADOW_UNOVA_DONE               (FLAG_SHADOW_START + 0x2D)    // Unova Mission 10 finished (Kyuzeram at the Giant Chasm)
 #define FLAG_PW_SPLICERS_UNITY                  (FLAG_SHADOW_START + 0x2E)    // Colress upgraded the DNA Splicers (Kyuzeram)
 #define FLAG_PW_SHADOW_COLRESS_MET              (FLAG_SHADOW_START + 0x2F)    // Colress's first talk at Celio's table
+#define FLAG_PW_SHADOW_GALAR_MABLE              (FLAG_SHADOW_START + 0x30)    // Mable's first lines on the Galar tab
+#define FLAG_PW_SHADOW_GALAR_DONE               (FLAG_SHADOW_START + 0x31)    // Galar Mission 10 finished (the Wishing Stars)
+#define FLAG_PW_SHADOW_GALAR_ZERAORA            (FLAG_SHADOW_START + 0x32)    // Vesper's Shadow Zeraora snagged
 // computed (src/pw_shadow.c, PW_ShadowVisFlag): "hidden" for a person, "fires" for a trigger
 #define FLAG_SHADOW_VIS_START                   0x3C00
 #define FLAG_SHADOW_VIS_COUNT                   0x40
 // the generated missions' people and triggers (src/data/pw_shadow_gen.h, PW_ShadowGenVisFlag)
 #define FLAG_SHADOW_GEN_VIS_START               0x3C40
 #define FLAG_SHADOW_GEN_VIS_COUNT               0x1C0
+#define FLAG_SHADOW_VIS_GALAR_ZERAORA           (FLAG_SHADOW_GEN_VIS_START + 0x1B0)   // Shadow Zeraora, waiting in the power plant after Mission 10
 #define FLAG_SHADOW_VIS_PC_EMMA                 (FLAG_SHADOW_VIS_START + 0)   // One Island Center: Emma, until the intro
 #define FLAG_SHADOW_VIS_PC_MABLE                (FLAG_SHADOW_VIS_START + 1)   // One Island Center: Mable
 #define FLAG_SHADOW_VIS_K1_EMMA                 (FLAG_SHADOW_VIS_START + 2)   // Three Island: Emma waiting

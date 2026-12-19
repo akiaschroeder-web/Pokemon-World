@@ -7848,6 +7848,14 @@ static void FinalizeCapture(void)
     // Pokémon World: a trainer's Shadow Pokémon, snagged (the battle goes on)
     gBattlescriptCurrInstr = (gBattleTypeFlags & BATTLE_TYPE_TRAINER) ? BattleScript_SuccessSnag : BattleScript_SuccessBallThrow;
     struct Pokemon *caughtMon = GetBattlerMon(gBattlerTarget);
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)   // Pokémon World: back to its own HP and size; Vesper's stone stays hers
+    {
+        u32 none = ITEM_NONE;
+        if (IsGimmickActive(gBattlerTarget, GIMMICK_DYNAMAX))
+            UndoDynamax(gBattlerTarget);
+        if (GetMonData(caughtMon, MON_DATA_HELD_ITEM) == ITEM_WISHING_STAR && PW_ShadowKeepsStone())
+            SetMonData(caughtMon, MON_DATA_HELD_ITEM, &none);
+    }
     SetMonData(caughtMon, MON_DATA_POKEBALL, &ballId);
     RestoreCaughtWildMonHeldItem(caughtMon, gBattlerTarget);
 
@@ -12617,5 +12625,16 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
         }
     }
 
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Pokémon World: a stone's forced Dynamax (src/pw_shadow.c): the red a Pokémon that comes out to Dynamax has
+void BS_PwShadowDynamaxTint(void)
+{
+    NATIVE_ARGS();
+    u32 palette = OBJ_PLTT_ID(gBattleScripting.battler);
+
+    BlendPalette(palette, 16, 4, RGB(31, 0, 12));
+    CpuCopy32(gPlttBufferFaded + palette, gPlttBufferUnfaded + palette, PLTT_SIZEOF(16));
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

@@ -40,10 +40,10 @@ def mon(species, level, shadow=False, item=None, moves=None):
     return dict(species=species, level=level, shadow=shadow, item=item, moves=moves, ability=None)
 
 
-def T(const, name, who, party, items='', double=False, ivs=15):
+def T(const, name, who, party, items='', double=False, ivs=15, ace=False):
     cls, pic, gender, music = who
     TRAINERS.append((const, dict(name=name, cls=cls, pic=pic, gender=gender, music=music, party=party,
-                                 items=items, double=double, ivs=ivs, song=None)))
+                                 items=items, double=double, ivs=ivs, song=None, ace=ace)))   # ace: the last one waits until it's alone
 
 
 # ---------------------------------------------------------------- Kanto
@@ -352,6 +352,51 @@ T('PW_SHADOW_U10_GIOVANNI', 'GIOVANNI', GIO,
    X('KANGASKHAN', 91, item='KANGASKHANITE'), X('RHYPERIOR', 91, extra=['Tera Type: Steel']), S('TYRANITAR', 91),
    mon('MEWTWO', 94, shadow=True, item='SHADOWIUM_Z')], double=True, ivs=31)
 
+# ---------------------------------------------------------------- Galar (tools/pokemon_world/shadow_missions/galar.py)
+# The prototype stones: Grunt E's Obstagoon, Grunt H's Copperajah, Grunt K's Corviknight and Vesper's Zeraora Dynamax as
+# they come out (src/pw_shadow.c, PW_ShadowForcedDynamax), for 1, 2, 3 and 3 turns
+DMAX = 'Dynamax Level: 10'
+
+
+def D(species, level, item=None):
+    m = mon(species, level, shadow=True, item=item)
+    m['extra'] = [DMAX]
+    return m
+
+
+# Mission 1, the Wild Area (with Hop)
+T('PW_SHADOW_G1_GRUNT_A', 'G-01', GRUNT, [S('THIEVUL', 78), S('DREDNAW', 78), mon('GREEDENT', 77)])
+T('PW_SHADOW_G1_GRUNT_B', 'G-02', GRUNT_F, [S('BOLTUND', 78), S('ORBEETLE', 78), mon('DUBWOOL', 77)])
+# Mission 2, Galar Mine (with Bede)
+T('PW_SHADOW_G2_GRUNT_C', 'G-03', GRUNT, [S('COALOSSAL', 79), S('STONJOURNER', 79), mon('GIGALITH', 78)])
+T('PW_SHADOW_G2_GRUNT_D', 'G-04', GRUNT, [S('COPPERAJAH', 79), S('STUNFISK_GALAR', 79), mon('SANDACONDA', 78)])
+# Mission 3, Spikemuth (with Marnie)
+T('PW_SHADOW_G3_GRUNT_E', 'G-05', GRUNT, [D('OBSTAGOON', 81), S('TOXTRICITY_AMPED', 80), mon('SKUNTANK', 79)])
+T('PW_SHADOW_G3_GRUNT_F', 'G-06', GRUNT_F, [S('MALAMAR', 80), S('PERRSERKER', 80), mon('WEEZING_GALAR', 79)])
+# Mission 4, the ruins of Stow-on-Side; Mission 5, the Master Dojo
+T('PW_SHADOW_G4_SCIENTIST', 'S-10', SCI, [S('RUNERIGUS', 81), S('DRACOZOLT', 81), S('CURSOLA', 81), mon('ORBEETLE', 80)])
+T('PW_SHADOW_G5_SCIENTIST', 'S-11', SCI, [S('SLOWKING_GALAR', 82), S('GRAPPLOCT', 82), S('ELDEGOSS', 82), mon('BRELOOM', 81)])
+# Mission 6, the Max Lair (with Emma)
+T('PW_SHADOW_G6_GRUNT_G', 'G-07', GRUNT_F, [S('FROSMOTH', 82), S('ARCTOZOLT', 82), mon('EISCUE_ICE', 81)])
+T('PW_SHADOW_G6_GRUNT_H', 'G-08', GRUNT, [D('COPPERAJAH', 83), S('DARMANITAN_GALAR_STANDARD', 82), mon('ABOMASNOW', 81)])
+# Mission 7, Rose Tower (with Marnie)
+T('PW_SHADOW_G7_GRUNT_I', 'G-09', GRUNT, [S('ESCAVALIER', 84), S('KLINKLANG', 84), mon('FERROTHORN', 83)])
+T('PW_SHADOW_G7_GRUNT_J', 'G-10', GRUNT_F, [S('DURALUDON', 85), S('FALINKS', 84), mon('CORVIKNIGHT', 83)])
+# Mission 8, the Slumbering Weald (with Hop)
+T('PW_SHADOW_G8_GRUNT_K', 'G-11', GRUNT, [D('CORVIKNIGHT', 86), S('CENTISKORCH', 85), mon('HYDREIGON', 84)])
+T('PW_SHADOW_G8_GRUNT_L', 'G-12', GRUNT_F, [S('GRIMMSNARL', 85), S('BARRASKEWDA', 85), mon('MANDIBUZZ', 84)])
+# Mission 9, the Hammerlocke Vault (with Bede)
+T('PW_SHADOW_G9_SCIENTIST_D', 'S-12', SCI, [S('ORBEETLE', 86), S('COPPERAJAH', 86), mon('REUNICLUS', 85)])
+T('PW_SHADOW_G9_SCIENTIST_E', 'S-13', SCI, [S('DRACOVISH', 86), S('COALOSSAL', 86), mon('MAGNEZONE', 85)])
+# Mission 10, the power plant (with Marnie, with Bede, then Vesper alone)
+T('PW_SHADOW_G10_GRUNT_M', 'G-13', GRUNT, [S('OBSTAGOON', 87), S('DRAPION', 87), mon('SCRAFTY', 86)])
+T('PW_SHADOW_G10_GRUNT_N', 'G-14', GRUNT_F, [S('TOXTRICITY_AMPED', 87), S('SANDACONDA', 87), mon('WEEZING_GALAR', 86)])
+T('PW_SHADOW_G10_SCIENTIST_F', 'S-14', SCI, [S('SLOWKING_GALAR', 88), S('RUNERIGUS', 88), mon('ORBEETLE', 87)])
+T('PW_SHADOW_G10_SCIENTIST_G', 'S-15', SCI, [S('DURALUDON', 88), S('COPPERAJAH', 88), mon('MAGNEZONE', 87)])
+T('PW_SHADOW_G10_VESPER', 'VESPER', ADMIN,
+  [S('DRAGAPULT', 87), S('CENTISKORCH', 87), S('CURSOLA', 87), S('CORVIKNIGHT', 88), dict(NAGANADEL, level=88),
+   D('ZERAORA', 90, item='WISHING_STAR')], ivs=31, ace=True)
+
 # ---------------------------------------------------------------- battle partners
 # Their back sprites are the owner's (graphics/trainers/back_pics/pw_shadow_<name>.png, shadow_gfx.py); each gets a
 # trainer pic: (pic name, front png, back png)
@@ -381,6 +426,10 @@ PARTNER_PICS = [
     ('partner_bianca', 'front_pics/unova2/38_pkmn_trainer.png', 'back_pics/pw_shadow_bianca.png', 'Hoenn'),
     ('partner_hugh', 'front_pics/unova2/127_pkmn_trainer.png', 'back_pics/pw_shadow_hugh.png', 'Hoenn'),
     ('partner_n', 'front_pics/unova2/40_pkmn_trainer.png', 'back_pics/pw_shadow_n.png', 'Hoenn'),
+    # Galar: the hack's own fronts; Hop's back is the hack's (four frames), Marnie's and Bede's from the owner's sheets
+    ('partner_hop', 'front_pics/swsh/pic_106.png', 'back_pics/pw_shadow_hop.png', 'Hoenn'),
+    ('partner_marnie', 'front_pics/swsh/pic_57.png', 'back_pics/pw_shadow_marnie.png', 'Big'),
+    ('partner_bede', 'front_pics/swsh/pic_133.png', 'back_pics/pw_shadow_bede.png', 'Big'),
 ]
 P_IVS = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
 # PARTNER_PW_SHADOW_<id>: (name, pic, gender, [(species, level)])
@@ -454,6 +503,20 @@ PARTNERS = [
     ('ARVEN9', 'ARVEN', 'TRAINER_PIC_PW_PALDEA_ARVEN', 'Male', [('GARGANACL', 85), ('TOEDSCOOL', 84), ('MABOSSTIFF', 86)]),
     ('N', 'N', 'TRAINER_PIC_PW_SHADOW_PARTNER_N', 'Male', [('ZOROARK', 90), ('CARRACOSTA', 90), ('ARCHEOPS', 90)]),
     ('N_ZEKROM', 'N', 'TRAINER_PIC_PW_SHADOW_PARTNER_N', 'Male', [('ZOROARK', 90), ('ARCHEOPS', 90), ('ZEKROM', 92)]),
+] + [
+    # Galar: Hop, with the starter he has in Galar's story, the one weak to the player's (VAR_SWSH_4031: 0 Grookey,
+    # 1 Scorbunny, 2 Sobble; PW_ShadowGalarHop); three each, their aces
+    (f'HOP{tier}_{st}', 'HOP', 'TRAINER_PIC_PW_SHADOW_PARTNER_HOP', 'Male', team + [(final, lv)])
+    for tier, team, lv in ((1, [('CORVIKNIGHT', 78), ('SNORLAX', 78)], 80), (8, [('CORVIKNIGHT', 84), ('TOXTRICITY_AMPED', 85)], 86))
+    for st, final in enumerate(('INTELEON', 'RILLABOOM', 'CINDERACE'))
+] + [
+    ('BEDE2', 'BEDE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BEDE', 'Male', [('RAPIDASH_GALAR', 78), ('GARDEVOIR', 78), ('HATTERENE', 80)]),
+    ('BEDE9', 'BEDE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BEDE', 'Male', [('GARDEVOIR', 85), ('SYLVEON', 85), ('HATTERENE', 87)]),
+    ('BEDE10', 'BEDE', 'TRAINER_PIC_PW_SHADOW_PARTNER_BEDE', 'Male', [('RAPIDASH_GALAR', 87), ('SYLVEON', 87), ('HATTERENE', 89)]),
+    ('MARNIE3', 'MARNIE', 'TRAINER_PIC_PW_SHADOW_PARTNER_MARNIE', 'Female', [('TOXICROAK', 79), ('MORPEKO', 79), ('GRIMMSNARL', 81)]),
+    ('MARNIE7', 'MARNIE', 'TRAINER_PIC_PW_SHADOW_PARTNER_MARNIE', 'Female', [('LIEPARD', 83), ('SCRAFTY', 83), ('GRIMMSNARL', 85)]),
+    ('MARNIE10', 'MARNIE', 'TRAINER_PIC_PW_SHADOW_PARTNER_MARNIE', 'Female', [('TOXICROAK', 86), ('MORPEKO', 86), ('GRIMMSNARL', 88)]),
+    ('EMMA_G6', 'EMMA', 'TRAINER_PIC_PW_SHADOW_PARTNER_EMMA', 'Female', [('GARDEVOIR', 83), ('LUCARIO', 83), ('TOGEKISS', 84)]),
 ]
 
 
@@ -510,10 +573,14 @@ def party_text(const, t):
             s = s.replace(f'SPECIES_{m["species"]}' + (f' @ ITEM_{m["item"]}' if m['item'] else '') + f'\nLevel: {m["level"]}\n',
                           f'SPECIES_{m["species"]}' + (f' @ ITEM_{m["item"]}' if m['item'] else '') + f'\nLevel: {m["level"]}\n'
                           + ''.join(e + '\n' for e in m['extra']), 1)
-    for m in t['party']:     # "Shadow: Yes" after each Shadow Pokémon's level
-        if m['shadow']:
-            s = s.replace(f'SPECIES_{m["species"]}\nLevel: {m["level"]}\n',
-                          f'SPECIES_{m["species"]}\nLevel: {m["level"]}\nShadow: Yes\n', 1)
+    for m in t['party']:     # "Shadow: Yes" after each Shadow Pokémon's level (held item or not)
+        # (Giovanni's Armored Mewtwo in Unova can't be snagged: its Shadow form is its own species, not a closed heart)
+        if m['shadow'] and not (m['species'] == 'MEWTWO' and m['item']):
+            head = f'SPECIES_{m["species"]}' + (f' @ ITEM_{m["item"]}' if m['item'] else '') + f'\nLevel: {m["level"]}\n'
+            assert head in s, (const, head)
+            s = s.replace(head, head + 'Shadow: Yes\n', 1)
+    if t.get('ace'):
+        s = s.replace('AI: Basic Trainer\n', 'AI: Basic Trainer / Ace Pokemon\n', 1)
     return s
 
 

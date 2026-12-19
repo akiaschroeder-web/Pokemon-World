@@ -1,6 +1,7 @@
 // Pokémon World web/PC build: draws a GBA frame (backgrounds, sprites, windows, blending) into a 240x160 buffer.
 // From pokeemerald-multiplatform (MIT, see PROJECT_CREDITS.md), adapted for pokeemerald-expansion.
 #include "global.h"
+#include "sprite.h"
 #include "platform/web3d.h"
 #include <stdbool.h>
 #include "platform/dma.h"
@@ -1752,6 +1753,7 @@ static void DrawSpritesWinMask(struct scanlineData* scanline, uint16_t vcount)
         struct OamData *oam = &((struct OamData *)OAM)[i];
         if (oam->objMode != 2)
             continue;
+        objtiles = gPlatformVram + 0x10000;   // (a big picture before it may have had its own)
         
         unsigned int width;
         unsigned int height;
@@ -1783,6 +1785,8 @@ static void DrawSpritesWinMask(struct scanlineData* scanline, uint16_t vcount)
         {
             width = 96;
             height = 96;
+            if (oam->size == PW_BIG_OBJ_SIZE) // (its own tiles, a slot each; the tile number is added again below)
+                objtiles = (uint8_t *)gPwBigObjTiles + oam->tileNum * (PW_BIG_OBJ_SLOT_BYTES - 32);
         }
         else
         {
@@ -1953,6 +1957,8 @@ static void inline_hack DrawAffineSprite(int SpriteIndex, struct scanlineData* s
     {
         width = 96;
         height = 96;
+        if (oam->size == PW_BIG_OBJ_SIZE) // (its own tiles, a slot each; the tile number is added again below)
+            objtiles = (uint8_t *)gPwBigObjTiles + oam->tileNum * (PW_BIG_OBJ_SLOT_BYTES - 32);
     }
     else
     {
@@ -2174,6 +2180,8 @@ static void inline_hack DrawNonAffineSprite(int SpriteIndex, struct scanlineData
     {
         width = 96;
         height = 96;
+        if (oam->size == PW_BIG_OBJ_SIZE) // (its own tiles, a slot each; the tile number is added again below)
+            objtiles = (uint8_t *)gPwBigObjTiles + oam->tileNum * (PW_BIG_OBJ_SLOT_BYTES - 32);
     }
     else
     {

@@ -2320,4 +2320,277 @@ SPECIES_ZEKROM
 Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+
+=== PARTNER_PW_SHADOW_HOP1_0 ===
+Name: HOP
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_HOP
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CORVIKNIGHT
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SNORLAX
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_INTELEON
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_HOP1_1 ===
+Name: HOP
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_HOP
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CORVIKNIGHT
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SNORLAX
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_RILLABOOM
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_HOP1_2 ===
+Name: HOP
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_HOP
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CORVIKNIGHT
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SNORLAX
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CINDERACE
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_HOP8_0 ===
+Name: HOP
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_HOP
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CORVIKNIGHT
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOXTRICITY_AMPED
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_INTELEON
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_HOP8_1 ===
+Name: HOP
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_HOP
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CORVIKNIGHT
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOXTRICITY_AMPED
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_RILLABOOM
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_HOP8_2 ===
+Name: HOP
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_HOP
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CORVIKNIGHT
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOXTRICITY_AMPED
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_CINDERACE
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BEDE2 ===
+Name: BEDE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_BEDE
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_RAPIDASH_GALAR
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GARDEVOIR
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HATTERENE
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BEDE9 ===
+Name: BEDE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_BEDE
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_GARDEVOIR
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SYLVEON
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HATTERENE
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_BEDE10 ===
+Name: BEDE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_BEDE
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_RAPIDASH_GALAR
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SYLVEON
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_HATTERENE
+Level: 89
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_MARNIE3 ===
+Name: MARNIE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_MARNIE
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TOXICROAK
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MORPEKO
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GRIMMSNARL
+Level: 81
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_MARNIE7 ===
+Name: MARNIE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_MARNIE
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_LIEPARD
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_SCRAFTY
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GRIMMSNARL
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_MARNIE10 ===
+Name: MARNIE
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_MARNIE
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_TOXICROAK
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_MORPEKO
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_GRIMMSNARL
+Level: 88
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+
+=== PARTNER_PW_SHADOW_EMMA_G6 ===
+Name: EMMA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_PW_SHADOW_PARTNER_EMMA
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_GARDEVOIR
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_LUCARIO
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+SPECIES_TOGEKISS
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
 /* END PW_SHADOW_PARTNERS */

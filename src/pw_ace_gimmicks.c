@@ -300,6 +300,27 @@ static void GiveTypeZCrystal(struct Pokemon *mon, enum Item item)
         TeachMove(mon, sTypeMoves[type]);
 }
 
+static EWRAM_DATA u16 sAceTrainer = TRAINER_NONE;   // the trainer whose party ApplyGimmicks is at
+
+// After Galar's Shadow chapter: Sonia gave the friends who were there a Wishing Star each
+static bool32 HasWishingStar(void)
+{
+    static const u16 sTrainers[] = {
+        TRAINER_SWSH_733, TRAINER_SWSH_734, TRAINER_SWSH_735,   // Hop
+        TRAINER_SWSH_736, TRAINER_SWSH_737, TRAINER_SWSH_738,   // Leon
+        TRAINER_SWSH_165, TRAINER_SWSH_344,                     // Marnie
+        TRAINER_SWSH_147, TRAINER_SWSH_312,                     // Bede
+    };
+    u32 i;
+
+    if (!FlagGet(FLAG_PW_SHADOW_GALAR_DONE))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sTrainers); i++)
+        if (sTrainers[i] == sAceTrainer)
+            return TRUE;
+    return FALSE;
+}
+
 static void GiveDynamax(struct Pokemon *mon, bool32 gigantamax)
 {
     u32 data = gigantamax;
@@ -311,6 +332,11 @@ static void GiveDynamax(struct Pokemon *mon, bool32 gigantamax)
     if (GetItemHoldEffect(item) == HOLD_EFFECT_MEGA_STONE || GetItemHoldEffect(item) == HOLD_EFFECT_Z_CRYSTAL)
     {
         item = ITEM_NONE;
+        SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+    }
+    if (HasWishingStar())
+    {
+        item = ITEM_WISHING_STAR;
         SetMonData(mon, MON_DATA_HELD_ITEM, &item);
     }
 }
@@ -402,6 +428,7 @@ static void ApplyGimmicks(struct Pokemon *party, u32 count, enum Region region, 
     u32 given = 0;   // party slots that have a mechanic
     u32 i, j, k, ace = 0, aceLevel = 0;
 
+    sAceTrainer = trainerId;
     for (i = 0; i < count; i++)
         TidyMon(&party[i], TRUE);
     // the start region: nothing before its 4th badge (but Galar's Gym Leaders Dynamax from the first Gym)

@@ -31,6 +31,7 @@ Swsh_EventScript_897701C::
 	end
 
 Swsh_EventScript_8977060::
+	call PW_Shadow_EventScript_GalarAfterBede
 	loadword 0, Swsh_Text_897709F
 	callstd 5
 	compare_var_to_value VAR_RESULT, 0

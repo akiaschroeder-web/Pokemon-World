@@ -5,7 +5,7 @@ A mission (Mission) has Emma waiting at a meeting place, the people of its scene
 (Step). VAR_PW_SHADOW_STEP counts the steps: SHADOW_STEP_GEN (0x10) while Emma's meeting plays, then 0x11 + i for
 steps[i]. A step plays when its trigger fires while the mission is in progress and the counter is at it:
   on='enter'          the player comes onto the step's map (PW_ShadowFrameScript)
-  on=('talk', id)     the player talks to that person
+  on=('talk', id)     the player talks to that person (or any of a tuple of them)
   on=('tiles', [...]) the player steps on one of those tiles
   chain=True          the step before goes straight on into it (if that's cut short by a lost battle, it plays
                       again on coming back onto its map)
@@ -31,9 +31,11 @@ class Person:
 
 class Step:
     """anchor: the tile the player stands on when it plays (for placing its people); ('warp', i) is where warp i of
-    the step's map drops the player"""
-    def __init__(self, name, map, actions, on='enter', chain=False, anchor=None):
+    the step's map drops the player. redo: (an 'enter' step that only takes the player on) plays again on its map during
+    the next step too, so a lost battle there doesn't leave them to find their own way back"""
+    def __init__(self, name, map, actions, on='enter', chain=False, anchor=None, redo=False):
         self.name, self.map, self.actions, self.on, self.chain, self.anchor = name, map, actions, on, chain, anchor
+        self.redo = redo
 
 
 class Mission:
@@ -334,6 +336,13 @@ class Multi(A):
                   self.battle(f'{p}_0'), f'goto {k}_Done',
                   f'{k}_B1:', self.battle(f'{p}_1'), f'goto {k}_Done',
                   f'{k}_B2:', self.battle(f'{p}_2'), f'{k}_Done:']
+        elif self.partner.startswith('HOP'):            # Hop, with his starter from Galar's story
+            p = self.partner
+            go = ['specialvar VAR_RESULT, PW_ShadowGalarHop',
+                  f'goto_if_eq VAR_RESULT, 1, {k}_H1', f'goto_if_eq VAR_RESULT, 2, {k}_H2',
+                  self.battle(f'{p}_0'), f'goto {k}_Done',
+                  f'{k}_H1:', self.battle(f'{p}_1'), f'goto {k}_Done',
+                  f'{k}_H2:', self.battle(f'{p}_2'), f'{k}_Done:']
         elif self.partner.startswith('RIVAL'):          # May or Brendan, with the starter strong against the player's
             p = self.partner
             go = ['specialvar VAR_RESULT, PW_ShadowHoennRival']

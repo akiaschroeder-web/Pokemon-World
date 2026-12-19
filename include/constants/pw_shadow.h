@@ -68,6 +68,16 @@
 #define SHADOW_U8               SHADOW_MISSION(SHADOW_REGION_UNOVA, 8)
 #define SHADOW_U9               SHADOW_MISSION(SHADOW_REGION_UNOVA, 9)
 #define SHADOW_U10              SHADOW_MISSION(SHADOW_REGION_UNOVA, 10)
+#define SHADOW_G1               SHADOW_MISSION(SHADOW_REGION_GALAR, 1)
+#define SHADOW_G2               SHADOW_MISSION(SHADOW_REGION_GALAR, 2)
+#define SHADOW_G3               SHADOW_MISSION(SHADOW_REGION_GALAR, 3)
+#define SHADOW_G4               SHADOW_MISSION(SHADOW_REGION_GALAR, 4)
+#define SHADOW_G5               SHADOW_MISSION(SHADOW_REGION_GALAR, 5)
+#define SHADOW_G6               SHADOW_MISSION(SHADOW_REGION_GALAR, 6)
+#define SHADOW_G7               SHADOW_MISSION(SHADOW_REGION_GALAR, 7)
+#define SHADOW_G8               SHADOW_MISSION(SHADOW_REGION_GALAR, 8)
+#define SHADOW_G9               SHADOW_MISSION(SHADOW_REGION_GALAR, 9)
+#define SHADOW_G10              SHADOW_MISSION(SHADOW_REGION_GALAR, 10)
 
 // a mission's state (specialvar PW_ShadowMissionState, VAR_0x8004 = the mission)
 #define SHADOW_STATE_NO_LEADS   0   // its prerequisites aren't done (or it isn't written yet)
@@ -107,5 +117,6 @@
 #define SHADOW_BOARD_FIRST_HOENN 9  // the Hoenn tab, the same
 #define SHADOW_BOARD_FIRST_SINNOH 10 // the Sinnoh tab, the same
 #define SHADOW_BOARD_FIRST_UNOVA 11  // the Unova tab, the same
+#define SHADOW_BOARD_FIRST_GALAR 12  // the Galar tab, the same
 
 #endif // GUARD_CONSTANTS_PW_SHADOW_H

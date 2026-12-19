@@ -33,7 +33,7 @@ enum AuraMode
 
 #define AURA_MAX_WISPS    30   // sprites at once, per Pokémon (one new one a frame up to this); each is a
                                // cluster of three or four wisps
-#define AURA_SPARE_SPRITES 12  // sprites always left free for the battle's own (healthboxes, animations)
+#define AURA_SPARE_SPRITES 32  // sprites always left free for the battle's own (healthboxes, animations)
 #define AURA_RADIUS_X     24   // the area they start in, around the middle of the sprite
 #define AURA_RADIUS_Y     24
 
@@ -142,12 +142,12 @@ static const u32 sAuraGfx[] =
 
 static const u16 sAuraPal[16] =
 {
-    RGB(0, 0, 0), RGB(7, 0, 11), RGB(13, 2, 20), RGB(20, 9, 28),
+    RGB(0, 0, 0), RGB(7, 0, 11), RGB(13, 2, 20), RGB(20, 9, 28), DYNAMAX_CLOUD_COLORS,
 };
 
 static const u16 sAuraPal_Reverse[16] =
 {
-    RGB(0, 0, 0), RGB(14, 0, 5), RGB(24, 2, 10), RGB(31, 9, 16),
+    RGB(0, 0, 0), RGB(14, 0, 5), RGB(24, 2, 10), RGB(31, 9, 16), DYNAMAX_CLOUD_COLORS,
 };
 static const u16 sAuraPal_White[16] =   // where the heart-ready fade turns to
 {
@@ -346,6 +346,19 @@ static void UpdateReadyPalette(void)
     }
 }
 
+u32 GetBattleShadowAuraPaletteSlot(void)
+{
+    u32 mode, slot;
+
+    for (mode = 0; mode < AURA_MODE_COUNT; mode++)
+    {
+        slot = IndexOfSpritePaletteTag(sAuraPalettes[mode].tag);
+        if (slot != 0xFF)
+            return slot;
+    }
+    return 0xFF;
+}
+
 static u32 LoadAuraGfx(bool32 small, enum AuraMode mode)   // its palette slot, or 0xFF
 {
     const struct SpriteSheet *sheet = small ? &sAuraSmallSheet : &sAuraSheet;
@@ -403,6 +416,22 @@ static u32 CountWisps(u32 owner, u32 *inUse)
             n++;
     }
     return n;
+}
+
+// CreateSprite found every slot taken: one wisp gives its slot up (a multi battle's send-out, with two Shadow Pokémon out)
+bool32 FreeShadowAuraSprite(void)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_AuraWisp)
+        {
+            DestroySprite(&gSprites[i]);
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 static void DestroyWisps(u32 owner)

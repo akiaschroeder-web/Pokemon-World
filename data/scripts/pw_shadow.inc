@@ -164,6 +164,7 @@ PW_Shadow_EventScript_Board:
 	case SHADOW_BOARD_FIRST_HOENN, PW_Shadow_EventScript_BoardFirstHoenn
 	case SHADOW_BOARD_FIRST_SINNOH, PW_Shadow_EventScript_BoardFirstSinnoh
 	case SHADOW_BOARD_FIRST_UNOVA, PW_Shadow_EventScript_BoardFirstUnova
+	case SHADOW_BOARD_FIRST_GALAR, PW_Shadow_EventScript_BoardFirstGalar
 	msgbox PW_Text_ShadowMable_Close, MSGBOX_DEFAULT
 	applymovement LOCALID_PW_SHADOW_PC_MABLE, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
@@ -188,7 +189,13 @@ PW_Shadow_EventScript_BoardFirstSinnoh:
 PW_Shadow_EventScript_BoardFirstUnova:
 	msgbox PW_Text_ShadowUM_01, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardFirstGalar:
+	msgbox PW_Text_ShadowGM_01, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
 PW_Shadow_EventScript_BoardOpen:
+	goto_if_eq VAR_0x8006, SHADOW_G10, PW_Shadow_EventScript_BoardOpenG10
+	goto_if_eq VAR_0x8006, SHADOW_G5, PW_Shadow_EventScript_BoardOpenG5
+	goto_if_ge VAR_0x8006, SHADOW_G1, PW_Shadow_EventScript_BoardOpenGalar
 	goto_if_eq VAR_0x8006, SHADOW_U10, PW_Shadow_EventScript_BoardOpenU10
 	goto_if_eq VAR_0x8006, SHADOW_U5, PW_Shadow_EventScript_BoardOpenU5
 	goto_if_ge VAR_0x8006, SHADOW_U1, PW_Shadow_EventScript_BoardOpenUnova
@@ -235,6 +242,15 @@ PW_Shadow_EventScript_BoardOpenU5:
 PW_Shadow_EventScript_BoardOpenU10:
 	msgbox PW_Text_ShadowUM_04, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenGalar:
+	msgbox PW_Text_ShadowGM_02, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenG5:
+	msgbox PW_Text_ShadowGM_03, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
+PW_Shadow_EventScript_BoardOpenG10:
+	msgbox PW_Text_ShadowGM_04, MSGBOX_DEFAULT
+	goto PW_Shadow_EventScript_Board
 PW_Shadow_EventScript_BoardOpenOther:
 	msgbox PW_Text_ShadowMable_Open, MSGBOX_DEFAULT
 	goto PW_Shadow_EventScript_Board
@@ -252,6 +268,7 @@ PW_Shadow_EventScript_BoardCollect:
 	call_if_eq VAR_0x8006, SHADOW_H10, PW_Shadow_EventScript_CollectH10
 	call_if_eq VAR_0x8006, SHADOW_S10, PW_Shadow_EventScript_CollectS10
 	call_if_eq VAR_0x8006, SHADOW_U10, PW_Shadow_EventScript_CollectU10
+	call_if_eq VAR_0x8006, SHADOW_G10, PW_Shadow_EventScript_CollectG10
 	special PW_ShadowRewardInfo
 	giveitem VAR_0x8006, VAR_0x8007
 	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_Board
@@ -272,6 +289,9 @@ PW_Shadow_EventScript_CollectExtraDone:
 	call_if_eq VAR_0x8008, SHADOW_K10, PW_Shadow_EventScript_MableAfterK10
 	goto PW_Shadow_EventScript_Board
 
+PW_Shadow_EventScript_CollectG10:
+	msgbox PW_Text_ShadowGM_05, MSGBOX_DEFAULT
+	return
 PW_Shadow_EventScript_CollectU10:
 	msgbox PW_Text_ShadowUM_05, MSGBOX_DEFAULT
 	return
@@ -3618,4 +3638,61 @@ PW_Shadow_EventScript_LeaveColdStorage::
 	warpsilent MAP_UNOVA2_PWT, 37, 18
 	waitstate
 	releaseall
+	end
+
+@ =============================================================================================
+@ After Galar's chapter: what the people who were there say now (called at the start of their own scripts)
+
+PW_Shadow_EventScript_GalarAfterSonia::
+	goto_if_unset FLAG_PW_SHADOW_GALAR_DONE, PW_Shadow_EventScript_GalarAfterRet
+	lock
+	faceplayer
+	msgbox PW_Text_ShadowGA_Sonia, MSGBOX_DEFAULT
+	return
+PW_Shadow_EventScript_GalarAfterHop::
+	goto_if_unset FLAG_PW_SHADOW_GALAR_DONE, PW_Shadow_EventScript_GalarAfterRet
+	lock
+	faceplayer
+	msgbox PW_Text_ShadowGA_Hop, MSGBOX_DEFAULT
+	return
+PW_Shadow_EventScript_GalarAfterMarnie::
+	goto_if_unset FLAG_PW_SHADOW_GALAR_DONE, PW_Shadow_EventScript_GalarAfterRet
+	lock
+	faceplayer
+	msgbox PW_Text_ShadowGA_Marnie, MSGBOX_DEFAULT
+	return
+PW_Shadow_EventScript_GalarAfterBede::
+	goto_if_unset FLAG_PW_SHADOW_GALAR_DONE, PW_Shadow_EventScript_GalarAfterRet
+	lock
+	faceplayer
+	msgbox PW_Text_ShadowGA_Bede, MSGBOX_DEFAULT
+	return
+PW_Shadow_EventScript_GalarAfterLeon::
+	goto_if_unset FLAG_PW_SHADOW_GALAR_DONE, PW_Shadow_EventScript_GalarAfterRet
+	lock
+	faceplayer
+	msgbox PW_Text_ShadowGA_Leon, MSGBOX_DEFAULT
+	return
+PW_Shadow_EventScript_GalarAfterRet:
+	return
+
+@ Shadow Zeraora, back in the power plant's core if it wasn't snagged from Vesper
+PW_Shadow_EventScript_GalarZeraora::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_ZERAORA, CRY_MODE_ENCOUNTER
+	msgbox PW_Text_ShadowGA_Zeraora, MSGBOX_DEFAULT
+	waitmoncry
+	setwildbattle SPECIES_ZERAORA, 90
+	setvar VAR_0x8004, FALSE
+	special PW_ShadowMakeWildShadow
+	dowildbattle
+	specialvar VAR_RESULT, PW_ShadowWildSnagged
+	goto_if_eq VAR_RESULT, FALSE, PW_Shadow_EventScript_GalarZeraoraGone
+	setflag FLAG_PW_SHADOW_GALAR_ZERAORA
+PW_Shadow_EventScript_GalarZeraoraGone:
+	setflag FLAG_TEMP_1E
+	removeobject VAR_LAST_TALKED
+	release
 	end

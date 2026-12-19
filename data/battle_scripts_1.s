@@ -3996,6 +3996,17 @@ BattleScript_PwShadowForcedMega::
 	switchinabilities BS_SCRIPTING
 	return
 
+@ Pokémon World: a Shadow Pokémon Dynamaxed by Cipher's stone as it comes out (the Shadow story, Galar)
+BattleScript_PwShadowForcedDynamax::
+	flushtextbox
+	updatedynamax
+	callnative BS_PwShadowDynamaxTint
+	playanimation BS_SCRIPTING, B_ANIM_DYNAMAX_GROWTH
+	waitanimation
+	printstring STRINGID_PWSHADOWDYNAMAXED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_PowerConstruct::
 	flushtextbox
 	printstring STRINGID_POWERCONSTRUCTPRESENCEOFMANY

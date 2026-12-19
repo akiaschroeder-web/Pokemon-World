@@ -1329,6 +1329,9 @@ enum
 // END PW_SHADOW_OW GFX_IDS
     OBJ_EVENT_GFX_PW_COIN_PRESS, // Pokémon World: the Game Corners' coin press
     OBJ_EVENT_GFX_PW_MANAPHY_EGG, // Pokémon World: the Egg in Unova's Abyssal Ruins (Manaphy's own Egg icon)
+    OBJ_EVENT_GFX_PW_WISHING_STAR, // Pokémon World: the Shadow story's Wishing Stars
+    OBJ_EVENT_GFX_PW_CIPHER_DRUM, // Pokémon World: the Galar chapter: Cipher's generator (a drum of FireRed's Power Plant)
+    OBJ_EVENT_GFX_PW_CIPHER_PRESS, // Pokémon World: the Galar chapter: the Wishing Star press (FireRed's Power Plant machine)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -1470,6 +1473,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_PW_SKYLA_PLANE          0x1171   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_ZINNIA               0x1172   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_PW_MANAPHY_EGG          0x1173   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_WISHING_STAR         0x1174   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_CIPHER_DRUM          0x1175   // Pokémon World
+#define OBJ_EVENT_PAL_TAG_PW_CIPHER_PRESS         0x1176   // Pokémon World
 #define OBJ_EVENT_PAL_TAG_RS_BRENDAN              0x1122
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124

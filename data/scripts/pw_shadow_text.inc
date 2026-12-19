@@ -6370,3 +6370,717 @@ PW_Text_ShadowU11_06::
 	.string "Looker: {PLAYER}! Our table grows! Soon\n"
 	.string "we will need a second table!\p"
 	.string "Mable: No.$"
+
+PW_Text_ShadowGM_01::
+	.string "Mable: Galar. Pokémon are Dynamaxing\n"
+	.string "where they shouldn't. Fields. Car parks.\l"
+	.string "One of them sat on a bus stop.\p"
+	.string "Mable: The last time that happened,\n"
+	.string "they called it the Darkest Day.\l"
+	.string "Everyone thinks it's over. Emma\l"
+	.string "doesn't.$"
+
+PW_Text_ShadowGM_02::
+	.string "Mable: Emma's already in Galar. She says\n"
+	.string "the curry is excellent. Go and work.$"
+
+PW_Text_ShadowGM_03::
+	.string "Mable: An island dojo has eleven new\n"
+	.string "students. None of them can throw a\l"
+	.string "punch. Go and see why.$"
+
+PW_Text_ShadowGM_04::
+	.string "Mable: They've switched a power plant\n"
+	.string "back on. The one under Hammerlocke\l"
+	.string "Stadium.\p"
+	.string "Mable: You know that room, {PLAYER}. I'm\n"
+	.string "sorry you have to see it again.$"
+
+PW_Text_ShadowGM_05::
+	.string "Mable: So Vesper can make a Pokémon\n"
+	.string "giant anywhere she likes. That's going\l"
+	.string "to ruin a lot of people's mornings.\p"
+	.string "Mable: You have one of those stars too,\n"
+	.string "though. Don't lose it. And don't use it\l"
+	.string "in my lab.$"
+
+PW_Text_ShadowG1_01::
+	.string "Emma: {PLAYER}! Ready to start?$"
+
+PW_Text_ShadowG1_02::
+	.string "Emma: There's a Trainer joining us. He\n"
+	.string "was here an hour before I was.$"
+
+PW_Text_ShadowG1_03::
+	.string "Hop: {PLAYER}! You're with the\n"
+	.string "International Police? And you never\l"
+	.string "said? That's brilliant!\p"
+	.string "Emma: You two know each other. Of\n"
+	.string "course you do.\p"
+	.string "Hop: We're rivals! We fought Eternatus\n"
+	.string "together! And then {PLAYER} beat me in\l"
+	.string "the Final, but I'm over it. Mostly.\p"
+	.string "Hop: Something Dynamaxed out here\n"
+	.string "last night. No den. No light. It just\l"
+	.string "went up like a balloon.$"
+
+PW_Text_ShadowG1_04::
+	.string "Grunt: Forty seconds. That's worse\n"
+	.string "than yesterday.\p"
+	.string "Grunt: Then we need more stones. Write\n"
+	.string "it down. And pick up the bits.$"
+
+PW_Text_ShadowG1_05::
+	.string "Hop: Oi! What have you done to this\n"
+	.string "place?\p"
+	.string "Grunt: Kids. Why is it always kids?$"
+
+PW_Text_ShadowG1_GruntA_Intro::
+	.string "This field's closed for science!$"
+
+PW_Text_ShadowG1_GruntA_Defeat::
+	.string "That's going in the report too.$"
+
+PW_Text_ShadowG1_GruntA_After::
+	.string "You're ruining the readings!$"
+
+PW_Text_ShadowG1_06::
+	.string "Hop: This is a Wishing Star. Well, it was.\n"
+	.string "It's what's inside our Dynamax Bands.\l"
+	.string "Professor Magnolia made us ours.\p"
+	.string "Emma: Cipher's uniforms, with Rocket's\n"
+	.string "badge. Cipher Rocket. They don't come\l"
+	.string "this far for a rock.\p"
+	.string "Hop: Wishing Stars fall out of the sky,\n"
+	.string "and they hold a bit of Dynamax energy.\l"
+	.string "Just a spark. You'd need loads to do\l"
+	.string "this.\p"
+	.string "Emma: Where would someone find loads?\p"
+	.string "Hop: Galar Mine. And I know who used to\n"
+	.string "dig them up. You won't like him. Nobody\l"
+	.string "does, at first.$"
+
+PW_Text_ShadowG2_01::
+	.string "Bede: {PLAYER}. They told me the police\n"
+	.string "needed an expert. I assumed they'd\l"
+	.string "also send someone competent. I\l"
+	.string "suppose you'll do.\p"
+	.string "Emma: He's been like this for twenty\n"
+	.string "minutes.\p"
+	.string "Emma: Ready to go down, {PLAYER}?$"
+
+PW_Text_ShadowG2_02::
+	.string "Bede: I collected Wishing Stars in this\n"
+	.string "mine for Chairman Rose. Hundreds of\l"
+	.string "them. I was told I was special for it.\p"
+	.string "Bede: I was disqualified for it,\n"
+	.string "actually. So I know every tunnel, and I\l"
+	.string "would rather not discuss how.$"
+
+PW_Text_ShadowG2_03::
+	.string "Grunt: Macro Cosmos inspection. The\n"
+	.string "mine's unsafe. Everybody out.\p"
+	.string "Bede: Macro Cosmos dissolved its\n"
+	.string "mining division. I'd know. And your\l"
+	.string "hat's on backwards.\p"
+	.string "Grunt: …It's a style.$"
+
+PW_Text_ShadowG2_GruntC_Intro::
+	.string "You're trespassing on private rubble!$"
+
+PW_Text_ShadowG2_GruntC_Defeat::
+	.string "Keep it! We've shipped the rest!$"
+
+PW_Text_ShadowG2_GruntC_After::
+	.string "This hat itches.$"
+
+PW_Text_ShadowG2_04::
+	.string "Bede: Two hundred, at least. I gathered\n"
+	.string "that many once. I thought I was paying\l"
+	.string "back the man who believed in me.\p"
+	.string "Emma: You were a child. He was the\n"
+	.string "Chairman.\p"
+	.string "Bede: I was an excellent child. …But\n"
+	.string "thank you.$"
+
+PW_Text_ShadowG2_05::
+	.string "Bede: This crate has a label. A\n"
+	.string "warehouse in Spikemuth. How odd.\l"
+	.string "There's no Power Spot in Spikemuth.\l"
+	.string "Nothing can Dynamax there at all.\p"
+	.string "Emma: Then it's the last place anyone\n"
+	.string "would look.$"
+
+PW_Text_ShadowG3_01::
+	.string "Marnie: Hey, {PLAYER}. Heard you were\n"
+	.string "comin'. Team Yell wanted to make a\l"
+	.string "banner. I said no banner.\p"
+	.string "Emma: You know your neighbours. Anyone\n"
+	.string "new?\p"
+	.string "Marnie: There's a lot behind the old\n"
+	.string "arcade. Never buy anythin'. Never say\l"
+	.string "hello. In Spikemuth, that's rude.\p"
+	.string "Emma: Shall we say hello for them,\n"
+	.string "{PLAYER}?$"
+
+PW_Text_ShadowG3_02::
+	.string "Emma: The miners sent me their delivery\n"
+	.string "notes. Every crate that left Galar Mine\l"
+	.string "came here.$"
+
+PW_Text_ShadowG3_03::
+	.string "Grunt: No Power Spot. No band. If it\n"
+	.string "works here, it'll work anywhere.\p"
+	.string "Marnie: You're testin' that on a\n"
+	.string "Pokémon? In my town?$"
+
+PW_Text_ShadowG3_GruntE_Intro::
+	.string "Forget the quiet part! Switch it on!$"
+
+PW_Text_ShadowG3_GruntE_Defeat::
+	.string "Next time, we'll have a bigger rock!$"
+
+PW_Text_ShadowG3_GruntE_After::
+	.string "Somebody tell that thing to sit.$"
+
+PW_Text_ShadowG3_Crack::
+	.string "Grunt: One turn? That's all?$"
+
+PW_Text_ShadowG3_04::
+	.string "Marnie: It went up. Here. That's not\n"
+	.string "supposed to happen.\p"
+	.string "Emma: They aren't just collecting\n"
+	.string "Wishing Stars. They're pressing them\l"
+	.string "together. One big stone, so a Pokémon\l"
+	.string "can Dynamax anywhere.\p"
+	.string "Marnie: Piers gave up a lot so this town\n"
+	.string "could stand without Dynamax. And they\l"
+	.string "used it as a test room.\p"
+	.string "Marnie: I'm in. Whatever you need. Just\n"
+	.string "don't tell my fans I got angry.$"
+
+PW_Text_ShadowG4_01::
+	.string "Sonia: {PLAYER}! Look at you, saving\n"
+	.string "Galar again! I've got notes, I've got\l"
+	.string "snacks, and Yamper's guarding the car.\p"
+	.string "Emma: Sonia knows more about the\n"
+	.string "Darkest Day than anyone alive.\p"
+	.string "Sonia: Gran knows more. But Gran said,\n"
+	.string "“You're the Professor now, dear,” and\l"
+	.string "went back to her tea.\p"
+	.string "Emma: Are you ready, {PLAYER}?$"
+
+PW_Text_ShadowG4_02::
+	.string "Scientist: Three thousand years ago, a\n"
+	.string "black storm covered Galar, and Pokémon\l"
+	.string "grew into giants. No bands. No Power\l"
+	.string "Spots. Just one sleeping creature.\p"
+	.string "Scientist: Everyone else reads that as\n"
+	.string "a warning.\p"
+	.string "Sonia: Because it IS a warning! They\n"
+	.string "carved it in rock!$"
+
+PW_Text_ShadowG4_Scientist_Intro::
+	.string "Let me show you some history.$"
+
+PW_Text_ShadowG4_Scientist_Defeat::
+	.string "Your generation never did respect the\n"
+	.string "past.$"
+
+PW_Text_ShadowG4_Scientist_After::
+	.string "Three thousand years. And nobody took\n"
+	.string "notes.$"
+
+PW_Text_ShadowG4_03::
+	.string "Sonia: So that's it. Eternatus gave off\n"
+	.string "so much energy that every Pokémon\l"
+	.string "near it could Dynamax. They can't have\l"
+	.string "Eternatus, so they're building a little\l"
+	.string "piece of it.\p"
+	.string "Emma: With Wishing Stars.\p"
+	.string "Sonia: Wishing Stars and Eternatus\n"
+	.string "have the same energy. Press enough\l"
+	.string "together and they might act like its\l"
+	.string "core. But you'd need a huge current,\l"
+	.string "and it could never stop. Not even for a\l"
+	.string "second.\p"
+	.string "Emma: Like this generator?\p"
+	.string "Sonia: That's the weird bit. This isn't\n"
+	.string "plugged into anything. And it's empty.\l"
+	.string "Something charged it up from outside.$"
+
+PW_Text_ShadowG4_04::
+	.string "Sonia: Ow! …Okay. Something with a\n"
+	.string "temper.$"
+
+PW_Text_ShadowG5_01::
+	.string "Mustard: {PLAYER}! My star student!\n"
+	.string "Come in, come in! We've got lots of new\l"
+	.string "friends. They're all terrible!\p"
+	.string "Emma: You know they're Cipher Rocket?\p"
+	.string "Mustard: Are they? Goodness. I just\n"
+	.string "thought they had matching shoes.\p"
+	.string "Emma: Shall we go in, {PLAYER}?$"
+
+PW_Text_ShadowG5_02::
+	.string "Klara: {PLAYER}! Hiii! So, like, one of\n"
+	.string "these creeps asked for my autograph,\l"
+	.string "and it was a TRICK! He just wanted the\l"
+	.string "mushroom shed key!\p"
+	.string "Avery: He asked for mine first. Mine is\n"
+	.string "worth more.\p"
+	.string "Klara: As if!\p"
+	.string "Grunt: Enough! We've got the\n"
+	.string "mushrooms! Everyone out the back!$"
+
+PW_Text_ShadowG5_03::
+	.string "Avery: These simply inelegant people\n"
+	.string "are ours. {PLAYER}, kindly deal with the\l"
+	.string "one holding the basket.\p"
+	.string "Klara: Yeah! And tell everyone I helped\n"
+	.string "more!$"
+
+PW_Text_ShadowG5_Scientist_Intro::
+	.string "One bowl of Max Soup changes a\n"
+	.string "Pokémon forever. Imagine what a tonne\l"
+	.string "does!$"
+
+PW_Text_ShadowG5_Scientist_Defeat::
+	.string "My samples! Do you know how hard these\n"
+	.string "are to pick?$"
+
+PW_Text_ShadowG5_Scientist_After::
+	.string "Mushrooms first. Questions later.$"
+
+PW_Text_ShadowG5_04::
+	.string "Mustard: Leaving so soon? You haven't\n"
+	.string "finished your lesson.$"
+
+PW_Text_ShadowG5_05::
+	.string "Mustard: Well! He learned that quickly.\p"
+	.string "Emma: The mushrooms are for\n"
+	.string "Gigantamax. If they learn how it works,\l"
+	.string "their stone could do that as well.\p"
+	.string "Scientist: You're too late. The recipe\n"
+	.string "went to the mainland this morning. She\l"
+	.string "already has it.\p"
+	.string "Emma: She?$"
+
+PW_Text_ShadowG5_06::
+	.string "Mustard: {PLAYER}. Some people want\n"
+	.string "strength without the years it takes.\l"
+	.string "It's always heavier than they think.$"
+
+PW_Text_ShadowG6_01::
+	.string "Peony: CHIEF! You came! I knew you'd\n"
+	.string "come! I called the police, and the\l"
+	.string "police called YOU!\l"
+	.string "Ultra-mega-brilliant!\p"
+	.string "Emma: He called forty-one times.\p"
+	.string "Peony: My Nia's in that lair, having a\n"
+	.string "lovely time without her old man! And\l"
+	.string "the dens keep going out! What if one\l"
+	.string "goes out on HER?\p"
+	.string "Emma: Let's find her. Ready, {PLAYER}?$"
+
+PW_Text_ShadowG6_02::
+	.string "Scientist: This den's empty. Move the\n"
+	.string "case to the next one. And don't touch\l"
+	.string "the cables. The last one who did is\l"
+	.string "still twitching.\p"
+	.string "Peony: OI! I know that badge! No. I\n"
+	.string "know that LOOK. My brother had that\l"
+	.string "look. Right before he put a hole in the\l"
+	.string "sky.\p"
+	.string "Scientist: Your brother?\p"
+	.string "Peony: Rose. You're digging in his\n"
+	.string "rubbish, aren't you?$"
+
+PW_Text_ShadowG6_03::
+	.string "Emma: {PLAYER}, I'm with you this time.\n"
+	.string "Peony, the case!$"
+
+PW_Text_ShadowG6_GruntG_Intro::
+	.string "Second prototype! Let's see it last!$"
+
+PW_Text_ShadowG6_GruntG_Defeat::
+	.string "Two turns! Did you see that? Two!$"
+
+PW_Text_ShadowG6_GruntG_After::
+	.string "My fingers have gone numb.$"
+
+PW_Text_ShadowG6_04::
+	.string "Peony: GAHAHA! That TICKLES!$"
+
+PW_Text_ShadowG6_05::
+	.string "Peonia: Dad? Why are you smoking?\p"
+	.string "Peony: NIA! You're safe! I was so… I\n"
+	.string "mean, I was never worried! Not ultra,\l"
+	.string "and not mega!$"
+
+PW_Text_ShadowG6_06::
+	.string "Peony: Chief. My brother kept files on\n"
+	.string "Eternatus. Everything he ever did to\l"
+	.string "wake it. They're still in his tower.\p"
+	.string "Peony: He thought he was helping\n"
+	.string "everyone. Make sure nobody else\l"
+	.string "“helps” like that.$"
+
+PW_Text_ShadowG7_01::
+	.string "Marnie: Leon was meant to meet us here.\n"
+	.string "An hour ago. At the big tower. The only\l"
+	.string "big tower.\p"
+	.string "Emma: Could he be lost?\p"
+	.string "Marnie: He's facin' the wrong way\n"
+	.string "across the street.\p"
+	.string "Emma: Shall we wave him over, {PLAYER}?$"
+
+PW_Text_ShadowG7_02::
+	.string "Leon: {PLAYER}! Champion! Perfect\n"
+	.string "timing! I've just come from the tower!\p"
+	.string "Marnie: That was the train station.\p"
+	.string "Leon: …It was a very good train\n"
+	.string "station.$"
+
+PW_Text_ShadowG7_03::
+	.string "Leon: Those are sealed. Put them down,\n"
+	.string "please.\p"
+	.string "Grunt: The old Champion? We were told\n"
+	.string "you'd be trouble. We were told you'd be\l"
+	.string "late, too.$"
+
+PW_Text_ShadowG7_04::
+	.string "Leon: I'll hold the lift! You two, get\n"
+	.string "the files!$"
+
+PW_Text_ShadowG7_GruntI_Intro::
+	.string "Rose had the right idea! He just had a\n"
+	.string "soft heart!$"
+
+PW_Text_ShadowG7_GruntI_Defeat::
+	.string "We only needed one page anyway.$"
+
+PW_Text_ShadowG7_GruntI_After::
+	.string "So much paperwork.$"
+
+PW_Text_ShadowG7_05::
+	.string "Emma: They took one page. The index\n"
+	.string "says… “Energy Plant. Core chamber.\l"
+	.string "Restart procedure.”\p"
+	.string "Leon: The plant under Hammerlocke.$"
+
+PW_Text_ShadowG7_06::
+	.string "Leon: I went down there to stop\n"
+	.string "Eternatus on my own. I told everyone\l"
+	.string "to stand back, and I woke up in\l"
+	.string "hospital. Hop saw me like that.\p"
+	.string "Leon: He's never said a word about it.\n"
+	.string "He just asks where I am. A lot.\p"
+	.string "Marnie: Maybe talk to him, then. Big\n"
+	.string "brothers are rubbish at that. Trust me.\p"
+	.string "Leon: …You're right. I will. Once this is\n"
+	.string "over.$"
+
+PW_Text_ShadowG8_01::
+	.string "Sonia: My readings went mad at four\n"
+	.string "this morning. Right where Zacian and\l"
+	.string "Zamazenta's altar is.\p"
+	.string "Hop: This is where it all started,\n"
+	.string "{PLAYER}. You, me, a lost Wooloo, and fog\l"
+	.string "you could chew.\p"
+	.string "Emma: Ready, {PLAYER}?$"
+
+PW_Text_ShadowG8_02::
+	.string "Hop: Stay close, Emma. I know the way. I\n"
+	.string "get my sense of direction from Mum.$"
+
+PW_Text_ShadowG8_03::
+	.string "Grunt: This place stopped the Darkest\n"
+	.string "Day twice. If the stone holds here,\l"
+	.string "nothing can switch it off.\p"
+	.string "Hop: Get away from there! That altar\n"
+	.string "isn't yours!\p"
+	.string "Grunt: You're the brother. The one who\n"
+	.string "always comes second.$"
+
+PW_Text_ShadowG8_04::
+	.string "Hop: Yeah. Second to THEM. Have you\n"
+	.string "seen them battle? You're about to!$"
+
+PW_Text_ShadowG8_GruntK_Intro::
+	.string "Third prototype! Full power!$"
+
+PW_Text_ShadowG8_GruntK_Defeat::
+	.string "Three turns. It held. It HELD! We don't\n"
+	.string "care that we lost!$"
+
+PW_Text_ShadowG8_GruntK_After::
+	.string "Three turns! Three!$"
+
+PW_Text_ShadowG8_05::
+	.string "Sonia: That wasn't a spark. That was\n"
+	.string "the real thing. They've nearly done it.\p"
+	.string "Hop: These burns on the trees.\n"
+	.string "Coalossal? Some kind of generator?\p"
+	.string "Sonia: No. Look how close together\n"
+	.string "they are. They're claw marks.\p"
+	.string "Emma: So their current is a Pokémon.\n"
+	.string "One that's being made to run and never\l"
+	.string "stop.\p"
+	.string "Hop: …Then we're not just stopping\n"
+	.string "them. We're getting it out.$"
+
+PW_Text_ShadowG9_01::
+	.string "Bede: They're using the vault. Four\n"
+	.string "ancient tapestries, and they've parked\l"
+	.string "a forklift in front of them.\p"
+	.string "Emma: You're angry about the\n"
+	.string "tapestries?\p"
+	.string "Bede: I once smashed a priceless mural\n"
+	.string "for a man who forgot my name. I've\l"
+	.string "become rather protective.\p"
+	.string "Emma: Ready, {PLAYER}?$"
+
+PW_Text_ShadowG9_02::
+	.string "Scientist: Last load. Once these are\n"
+	.string "pressed, she'll have her stone.\p"
+	.string "Scientist: And then it goes in the\n"
+	.string "right hand.\p"
+	.string "Bede: Whose right hand?$"
+
+PW_Text_ShadowG9_ScientistD_Intro::
+	.string "Not the crates! Mind the crates!$"
+
+PW_Text_ShadowG9_ScientistD_Defeat::
+	.string "It doesn't matter. The press is already\n"
+	.string "running.$"
+
+PW_Text_ShadowG9_ScientistD_After::
+	.string "Please mind the crates.$"
+
+PW_Text_ShadowG9_03::
+	.string "Emma: It isn't for a person. It's a piece\n"
+	.string "for a suit of armour.$"
+
+PW_Text_ShadowG9_04::
+	.string "Emma: {PLAYER}… We've seen this armour.\n"
+	.string "Mewtwo was wearing it.$"
+
+PW_Text_ShadowG9_05::
+	.string "Emma: Whatever wears this, it's already\n"
+	.string "dangerous. And they want to make it a\l"
+	.string "giant.$"
+
+PW_Text_ShadowG9_06::
+	.string "Bede: That came from under the\n"
+	.string "stadium.\p"
+	.string "Emma: They've restarted the plant. Call\n"
+	.string "everyone, {PLAYER}. I mean everyone.$"
+
+PW_Text_ShadowG10_01::
+	.string "Emma: {PLAYER}. This is it. Ready?$"
+
+PW_Text_ShadowG10_02::
+	.string "Leon: Last time, I went down there\n"
+	.string "alone. I'm not making that mistake\l"
+	.string "twice.\p"
+	.string "Hop: Good. Because I'd have followed\n"
+	.string "you anyway, Lee.\p"
+	.string "Sonia: I'll read the energy levels. If I\n"
+	.string "shout “run”, please actually run.$"
+
+PW_Text_ShadowG10_03::
+	.string "Marnie: This one's ours, {PLAYER}. Let's\n"
+	.string "put on a show.$"
+
+PW_Text_ShadowG10_GruntM_Intro::
+	.string "She's nearly finished! Hold them here!$"
+
+PW_Text_ShadowG10_GruntM_Defeat::
+	.string "Just… one more… minute…$"
+
+PW_Text_ShadowG10_GruntM_After::
+	.string "One more minute...$"
+
+PW_Text_ShadowG10_04::
+	.string "Bede: Step away from that panel. I\n"
+	.string "won't say it politely again.$"
+
+PW_Text_ShadowG10_ScientistF_Intro::
+	.string "Nobody touches the press!$"
+
+PW_Text_ShadowG10_ScientistF_Defeat::
+	.string "Too late. Listen. It's stopped humming.$"
+
+PW_Text_ShadowG10_ScientistF_After::
+	.string "It's done. Listen.$"
+
+PW_Text_ShadowG10_05::
+	.string "Vesper: Nine hundred and twelve\n"
+	.string "Wishing Stars. Four months. And one\l"
+	.string "very fast Pokémon that was never\l"
+	.string "allowed to stop running.\p"
+	.string "Hop: What did you do to it?\p"
+	.string "Vesper: Zeraora doesn't make its own\n"
+	.string "electricity. It takes it in and stores\l"
+	.string "it. It was the perfect battery. I only\l"
+	.string "had to close its heart, so it would stop\l"
+	.string "asking to rest.$"
+
+PW_Text_ShadowG10_06::
+	.string "Vesper: Hello again, {PLAYER}. You're\n"
+	.string "almost on time. It's becoming a habit.$"
+
+PW_Text_ShadowG10_07::
+	.string "Vesper: You must be {PLAYER}. I'm\n"
+	.string "Vesper, an Admin of Cipher. I've read\l"
+	.string "your file. It's thicker than mine.$"
+
+PW_Text_ShadowG10_08::
+	.string "Vesper: The Chairman had the greatest\n"
+	.string "power in Galar under this floor, and he\l"
+	.string "used it to keep the lights on. What a\l"
+	.string "waste.\p"
+	.string "Vesper: This doesn't need a Power Spot.\n"
+	.string "It doesn't need a Dynamax Band. It's a\l"
+	.string "Wishing Star that grants wishes.$"
+
+PW_Text_ShadowG10_09::
+	.string "Hop: {PLAYER}! I'll get the door open\n"
+	.string "for the others. You stop her!$"
+
+PW_Text_ShadowG10_Vesper_Intro::
+	.string "Let's see what a wish is worth.$"
+
+PW_Text_ShadowG10_Vesper_Defeat::
+	.string "Three turns. Stable to the very end.\n"
+	.string "Thank you, {PLAYER}. I needed a real\l"
+	.string "opponent.$"
+
+PW_Text_ShadowG10_Vesper_After::
+	.string "I've got what I came for.$"
+
+PW_Text_ShadowG10_Zeraora::
+	.string "Vesper: No band. No Power Spot. Just a\n"
+	.string "star, and a heart that can't say no.\l"
+	.string "Grow.$"
+
+PW_Text_ShadowG10_10::
+	.string "Leon: It's over! Put the star down!$"
+
+PW_Text_ShadowG10_11::
+	.string "Vesper: Keep Zeraora. I don't need a\n"
+	.string "battery for something that's already\l"
+	.string "finished.$"
+
+PW_Text_ShadowG10_12::
+	.string "Vesper: Leave it. I don't need a\n"
+	.string "battery for something that's already\l"
+	.string "finished.$"
+
+PW_Text_ShadowG10_13::
+	.string "Emma: Vesper! Stop!\p"
+	.string "Vesper: You won the battle. You always\n"
+	.string "do. And I always leave with what I came\l"
+	.string "for. Haven't you noticed?$"
+
+PW_Text_ShadowG10_14::
+	.string "Hop: No. No! We had her! She was RIGHT\n"
+	.string "there!\p"
+	.string "Hop: Nine missions! The mine, Spikemuth,\n"
+	.string "the Weald! And she just flies off with\l"
+	.string "it, like we're not even here!\p"
+	.string "Leon: Hop.\p"
+	.string "Hop: And this room, Lee! This stupid\n"
+	.string "room! You nearly died above this room!\l"
+	.string "And I was stuck behind a door AGAIN!\p"
+	.string "Leon: Hop. Breathe.\p"
+	.string "Hop: I'm breathing! I'm breathing really\n"
+	.string "LOUDLY!$"
+
+PW_Text_ShadowG10_15::
+	.string "Leon: I should have told you this a\n"
+	.string "long time ago. That day, I told you to\l"
+	.string "stay back because I was scared. Not of\l"
+	.string "Eternatus. Of you getting hurt.\p"
+	.string "Leon: But you came anyway, and that's\n"
+	.string "the only reason I'm standing here. You\l"
+	.string "opened that door today, too. You\l"
+	.string "weren't stuck behind it. You were the\l"
+	.string "one who opened it.\p"
+	.string "Hop: …That's not fair. I was having a\n"
+	.string "proper rant.\p"
+	.string "Leon: It was a champion rant.$"
+
+PW_Text_ShadowG10_16::
+	.string "Sonia: Um. Everyone?\p"
+	.string "Sonia: She said nine hundred and twelve\n"
+	.string "Wishing Stars went in. But she only\l"
+	.string "needed one good one. So what happened\l"
+	.string "to the ones that came out before it?$"
+
+PW_Text_ShadowG10_17::
+	.string "Sonia: They're finished. All five of\n"
+	.string "them. She just took the last one and\l"
+	.string "left the rest.\p"
+	.string "Bede: How careless. I'd never have left\n"
+	.string "five.\p"
+	.string "Marnie: So she's not the only one with a\n"
+	.string "wish.\p"
+	.string "Emma: These are evidence. They should\n"
+	.string "be locked in a very deep hole.$"
+
+PW_Text_ShadowG10_18::
+	.string "Emma: …But she'll be back, and next time\n"
+	.string "she'll have hers. I'd rather you had\l"
+	.string "yours.$"
+
+PW_Text_ShadowG10_19::
+	.string "Sonia: Hop. One for you. Don't kick it.\p"
+	.string "Sonia: Marnie. Bede. Leon, hold yours\n"
+	.string "tight. If you get lost with it, we'll\l"
+	.string "never see it again.\p"
+	.string "Sonia: And {PLAYER}. This one's yours.$"
+
+PW_Text_ShadowG10_20::
+	.string "Sonia: It wakes up when a Pokémon\n"
+	.string "Dynamaxes, and makes the best thing\l"
+	.string "about it even better. A little more for\l"
+	.string "Gigantamax.\p"
+	.string "Hop: Right, then. Next time Vesper\n"
+	.string "shows up, there's five of these and one\l"
+	.string "of hers.\p"
+	.string "Hop: And {PLAYER}? The next time we\n"
+	.string "battle, I'm using mine on you.$"
+
+PW_Text_ShadowG10_21::
+	.string "Emma: Vesper said it herself. She\n"
+	.string "always leaves with what she came for.\p"
+	.string "Emma: But this time, so did we. Go and\n"
+	.string "tell Mable, {PLAYER}.$"
+
+PW_Text_ShadowGA_Sonia::
+	.string "Sonia: Gran read my report on the\n"
+	.string "Wishing Star. She only corrected four\l"
+	.string "things! That's basically a medal.$"
+
+PW_Text_ShadowGA_Hop::
+	.string "Hop: Lee came round for dinner. On time!\n"
+	.string "He only got lost twice, and one of\l"
+	.string "those was inside the house.$"
+
+PW_Text_ShadowGA_Marnie::
+	.string "Marnie: Put my star on Morpeko for a\n"
+	.string "minute. It ate less. I was dead worried.$"
+
+PW_Text_ShadowGA_Bede::
+	.string "Bede: I keep mine in a case. Miss Opal\n"
+	.string "says it needs more pink.$"
+
+PW_Text_ShadowGA_Leon::
+	.string "Leon: I've got my star right here! …It\n"
+	.string "was right here. Hop? Have you seen it?$"
+
+PW_Text_ShadowGA_Zeraora::
+	.string "Shadow Zeraora bares its scorched\n"
+	.string "claws!$"
