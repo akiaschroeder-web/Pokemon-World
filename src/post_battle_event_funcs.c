@@ -128,8 +128,8 @@ bool8 EnterHallOfFame(void)
         gHasHallOfFameRecords = FALSE;
         FlagSet(PW_GetGameClearFlag());
     }
-    if (GetCurrentRegion() == REGION_KANTO)
-        FlagSet(FLAG_KT_IS_CHAMPION);   // FireRed's League: its rematches and post-game check this
+    // FireRed's FLAG_KT_IS_CHAMPION is set by Celio at One Island (end of the Sevii
+    // trek), as in FireRed: until then the League is closed because Lorelei is away
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
     {
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
