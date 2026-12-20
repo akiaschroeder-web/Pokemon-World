@@ -287,7 +287,6 @@ static void DebugAction_OpenSubMenu(u8 taskId, const struct DebugMenuOption *ite
 static void DebugAction_OpenSubMenuTrainers(u8 taskId, const struct DebugMenuOption *items);
 static void DebugAction_OpenSubMenuFlagsVars(u8 taskId, const struct DebugMenuOption *items);
 static void DebugAction_OpenOutbreakMenu(u8 taskId, const struct DebugMenuOption *items);
-static void DebugAction_OpenSubMenuFakeRTC(u8 taskId, const struct DebugMenuOption *items);
 static void DebugAction_OpenSubMenuCreateFollowerNPC(u8 taskId, const struct DebugMenuOption *items);
 static void DebugAction_ExecuteScript(u8 taskId, void *script);
 static void DebugAction_ToggleFlag(u8 taskId, void *flagToggleFunc);
@@ -435,7 +434,6 @@ extern const u8 Debug_EventScript_Steven_Multi[];
 extern const u8 Debug_EventScript_WallyTutorial[];
 extern const u8 Debug_EventScript_PrintTimeOfDay[];
 extern const u8 Debug_EventScript_TellTheTime[];
-extern const u8 Debug_EventScript_FakeRTCNotEnabled[];
 
 extern const u8 Debug_BerryPestsDisabled[];
 extern const u8 Debug_BerryWeedsDisabled[];
@@ -590,8 +588,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_TimeMenu[] =
 {
     { COMPOUND_STRING("Get time…"),         DebugAction_ExecuteScript, Debug_EventScript_TellTheTime },
     { COMPOUND_STRING("Get time of day…"),  DebugAction_ExecuteScript, Debug_EventScript_PrintTimeOfDay },
-    { COMPOUND_STRING("Set time of day…"),  DebugAction_OpenSubMenuFakeRTC, sDebugMenu_Actions_TimeMenu_TimesOfDay },
-    { COMPOUND_STRING("Set weekday…"),      DebugAction_OpenSubMenuFakeRTC, sDebugMenu_Actions_TimeMenu_Weekdays },
+    { COMPOUND_STRING("Set time of day…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_TimeMenu_TimesOfDay },
+    { COMPOUND_STRING("Set weekday…"),      DebugAction_OpenSubMenu, sDebugMenu_Actions_TimeMenu_Weekdays },
     { COMPOUND_STRING("Redo daily events"), DebugAction_TimeMenu_RedoDailyEvents },
     { COMPOUND_STRING("Check wall clock…"), DebugAction_ExecuteScript, PlayersHouse_2F_EventScript_CheckWallClock },
     { COMPOUND_STRING("Set wall clock…"),   DebugAction_ExecuteScript, PlayersHouse_2F_EventScript_SetWallClock },
@@ -1130,7 +1128,6 @@ static bool32 IsSubMenuAction(const void *action)
 {
     return action == DebugAction_OpenSubMenu
         || action == DebugAction_OpenSubMenuFlagsVars
-        || action == DebugAction_OpenSubMenuFakeRTC
         || action == DebugAction_OpenSubMenuCreateFollowerNPC
         || action == DebugAction_OpenSubMenuTrainers
         || action == DebugAction_OpenOutbreakMenu;
@@ -1981,14 +1978,6 @@ static void DebugAction_OpenSubMenu(u8 taskId, const struct DebugMenuOption *ite
     DebugAction_OpenSubMenuWithType(taskId, items, DEBUG_BASIC_MENU);
 }
 
-static void DebugAction_OpenSubMenuFakeRTC(u8 taskId, const struct DebugMenuOption *items)
-{
-    if (!OW_USE_FAKE_RTC)
-        Debug_DestroyMenu_Full_Script(taskId, Debug_EventScript_FakeRTCNotEnabled);
-    else
-        DebugAction_OpenSubMenuWithType(taskId, items, DEBUG_BASIC_MENU);
-}
-
 static void DebugAction_ExecuteScript(u8 taskId, void *script)
 {
     Debug_DestroyMenu_Full_Script(taskId, (const u8 *)script);
@@ -2317,21 +2306,11 @@ void BufferExpansionVersion(struct ScriptContext *ctx)
 
 void DebugMenu_CalculateTime(struct ScriptContext *ctx)
 {
-    if (OW_USE_FAKE_RTC)
-    {
-        struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
-        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[rtc->dayOfWeek]);
-        ConvertIntToDecimalStringN(gStringVar2, rtc->hour, STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, rtc->minute, STR_CONV_MODE_LEADING_ZEROS, 2);
-    }
-    else
-    {
-        u32 day = ((gLocalTime.days - 1) + 6) % 7 ;
-        RtcCalcLocalTime();
-        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[day]);
-        ConvertIntToDecimalStringN(gStringVar2, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
-    }
+    enum Weekday day = GetDayOfWeek();   // (also works out gLocalTime)
+
+    StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[day]);
+    ConvertIntToDecimalStringN(gStringVar2, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar3, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
 }
 
 void DebugMenu_CalculateTimeOfDay(struct ScriptContext *ctx)
@@ -3932,26 +3911,28 @@ static void DebugAction_Give_DayCareEgg(u8 taskId)
 // *******************************
 // Actions TimeMenu
 
+// Pokémon World: these move the save's own clock (its offset from the real one) forward, so it goes on running from
+// there. Never back: Berries, daily events and the like count the days that have passed.
+static void MoveClockForward(u32 days, u32 hour, u32 minute, u32 second)
+{
+    RtcCalcLocalTime();
+    RtcCalcLocalTimeOffset(gLocalTime.days + days, hour, minute, second);
+}
+
 static void DebugAction_TimeMenu_ChangeTimeOfDay(u8 taskId)
 {
+    // Well into each, not its first minute: the colours are still the last one's then
+    static const u8 sTimes[TIMES_OF_DAY_COUNT][2] =
+    {
+        [TIME_MORNING] = {(MORNING_HOUR_BEGIN + MORNING_HOUR_END) / 2, 0},
+        [TIME_DAY]     = {DAY_HOUR_BEGIN + 2, 0},
+        [TIME_EVENING] = {EVENING_HOUR_BEGIN, 30},
+        [TIME_NIGHT]   = {NIGHT_HOUR_BEGIN + 1, 0},
+    };
     u32 input = ListMenu_ProcessInput(gTasks[taskId].tMenuTaskId);
 
-    DebugAction_DestroyExtraWindow(taskId);
-    switch (input)
-    {
-    case TIME_MORNING:
-        FakeRtc_ForwardTimeTo(MORNING_HOUR_BEGIN, 0, 0);
-        break;
-    case TIME_DAY:
-        FakeRtc_ForwardTimeTo(DAY_HOUR_BEGIN, 0, 0);
-        break;
-    case TIME_EVENING:
-        FakeRtc_ForwardTimeTo(EVENING_HOUR_BEGIN, 0, 0);
-        break;
-    case TIME_NIGHT:
-            FakeRtc_ForwardTimeTo(NIGHT_HOUR_BEGIN, 0, 0);
-            break;
-    }
+    if (input < TIMES_OF_DAY_COUNT && input != GetTimeOfDay())
+        MoveClockForward(sTimes[input][0] <= gLocalTime.hours, sTimes[input][0], sTimes[input][1], 0);   // (the next day's if it has passed)
     Debug_DestroyMenu_Full(taskId);
     SetMainCallback2(CB2_LoadMap);
 }
@@ -3959,12 +3940,12 @@ static void DebugAction_TimeMenu_ChangeTimeOfDay(u8 taskId)
 static void DebugAction_TimeMenu_ChangeWeekdays(u8 taskId)
 {
     u32 input = ListMenu_ProcessInput(gTasks[taskId].tMenuTaskId);
-    struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
-    u32 daysToAdd = 0;
 
-    DebugAction_DestroyExtraWindow(taskId);
-    daysToAdd = ((input - rtc->dayOfWeek) + WEEKDAY_COUNT) % WEEKDAY_COUNT;
-    FakeRtc_AdvanceTimeBy(daysToAdd, 0, 0, 0);
+    if (input < WEEKDAY_COUNT)
+    {
+        u32 days = (input + WEEKDAY_COUNT - GetDayOfWeek()) % WEEKDAY_COUNT;
+        MoveClockForward(days, gLocalTime.hours, gLocalTime.minutes, gLocalTime.seconds);
+    }
     Debug_DestroyMenu_Full(taskId);
     SetMainCallback2(CB2_LoadMap);
 }
