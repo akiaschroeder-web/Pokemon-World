@@ -306,6 +306,22 @@ void LoadMonIconPalettePersonality(enum Species species, u32 personality)
         LoadSpritePalette(&gMonIconPaletteTable[palIndex]);
 }
 
+// Pokémon World: for a picture drawn without sprites (src/pw_xtrans.c)
+const u16 *GetMonIconPalettePersonality(enum Species species, u32 personality, bool32 isEgg)
+{
+    u32 palIndex;
+
+    species = SanitizeSpeciesId(species);
+    palIndex = gSpeciesInfo[GetShadowLookSpecies(species, personality)].iconPalIndex;
+    if (isEgg)
+        palIndex = gSpeciesInfo[SPECIES_EGG].iconPalIndex;
+#if P_GENDER_DIFFERENCES
+    else if (gSpeciesInfo[species].iconSpriteFemale != NULL && IsPersonalityFemale(species, personality))
+        palIndex = gSpeciesInfo[species].iconPalIndexFemale;
+#endif
+    return gMonIconPaletteTable[palIndex].data;
+}
+
 void FreeMonIconPalettes(void)
 {
     u8 i;

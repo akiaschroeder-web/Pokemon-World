@@ -2357,7 +2357,9 @@ static void Cmd_getexp(void)
             if (IsMonShadow(&gParties[B_TRAINER_PLAYER][*expMonId]) && !IsMonShadowBurst(&gParties[B_TRAINER_PLAYER][*expMonId]))
             {
                 // Pokémon World: like XD, a Shadow Pokémon doesn't grow; its Exp. is kept for when it's purified
-                BankShadowMonExp(&gParties[B_TRAINER_PLAYER][*expMonId], gBattleStruct->battlerExpReward);
+                // (it evolves at the level it'd have reached)
+                if (BankShadowMonExp(&gParties[B_TRAINER_PLAYER][*expMonId], gBattleStruct->battlerExpReward))
+                    gLeveledUpInBattle |= 1 << *expMonId;
             }
             else if (GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_HP) && currLvl != MAX_LEVEL)
             {
@@ -8171,12 +8173,7 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     odds = odds * catchRate / (battleMon->maxHP * 3);
     odds = odds * ball.multiplier / ball.divider;
 
-    u8 badgeCount = 0;
-    for (u32 i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
-    {
-        if (FlagGet(i))
-            badgeCount++;
-    }
+    u32 badgeCount = min(PW_GetObedienceBadgeCount(), NUM_BADGES);   // Pokémon World: the best region's, not only Hoenn's
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_8 && badgeCount < NUM_BADGES && gBattleMons[playerBattler].level < battleMon->level)
         odds = odds * 410 / 4096;
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_9 && badgeCount < NUM_BADGES)
@@ -8200,7 +8197,9 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     if (battleMon->status1 & STATUS1_CAN_MOVE)
         odds = odds * 15 / 10;
 
-    return odds;
+    // Pokémon World: never 0 (a Legendary at full HP, by a player short of Badges): the shakes are worked out by
+    // dividing by it, which stops the game
+    return max(odds, 1);
 }
 
 static bool32 CriticalCapture(u32 odds)

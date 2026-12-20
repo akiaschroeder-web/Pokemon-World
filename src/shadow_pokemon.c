@@ -324,12 +324,52 @@ bool32 IsMonHeartReadyToOpen(struct Pokemon *mon)
 
 // --- Exp. and purification
 
-void BankShadowMonExp(struct Pokemon *mon, u32 exp)
+bool32 BankShadowMonExp(struct Pokemon *mon, u32 exp)
 {
     struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+    u32 level;
 
-    if (state != NULL)
-        state->bankedExp = min((u64)state->bankedExp + exp, 0x7FFFFFFF);
+    if (state == NULL)
+        return FALSE;
+    level = GetMonEvolutionLevel(mon);
+    state->bankedExp = min((u64)state->bankedExp + exp, 0x7FFFFFFF);
+    return GetMonEvolutionLevel(mon) > level;
+}
+
+u32 GetMonEvolutionLevel(struct Pokemon *mon)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+    u32 level = GetMonData(mon, MON_DATA_LEVEL);
+    u64 exp;
+
+    if (state == NULL || state->bankedExp == 0)
+        return level;
+    exp = (u64)GetMonData(mon, MON_DATA_EXP) + state->bankedExp;
+    while (level < MAX_LEVEL && exp >= gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level + 1])
+        level++;
+    return level;
+}
+
+void SplitShadowMon(struct Pokemon *mon)
+{
+    struct ShadowState *state = GetBoxMonShadowState(&mon->box), *own;
+    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY), i;
+
+    if (state == NULL)
+        return;
+    for (i = 0, own = NULL; own == NULL && i < SHADOW_STATE_COUNT; i++)
+    {
+        if (!(gShadowSaveData.mons[i].flags & SHADOW_FLAG_USED))
+            own = &gShadowSaveData.mons[i];
+    }
+    if (own == NULL)
+        return;
+    *own = *state;
+    do
+        personality += NUM_NATURES << 8;    // (the same nature)
+    while (FindShadowState(personality) != NULL);
+    own->personality = personality;
+    UpdateMonPersonality(&mon->box, personality);
 }
 
 // A generic Shadow Pokémon's Shadow moves become the newest moves it would know by now

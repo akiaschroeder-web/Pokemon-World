@@ -4615,7 +4615,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
     enum Species targetSpecies = SPECIES_NONE;
     enum Species species = GetMonData(mon, MON_DATA_SPECIES, 0);
     enum Item heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, 0);
-    u32 level = GetMonData(mon, MON_DATA_LEVEL, 0);
+    u32 level = GetMonEvolutionLevel(mon);   // Pokémon World: a Shadow Pokémon's counts the Exp. kept for it
     enum HoldEffect holdEffect;
     const struct Evolution *evolutions = GetSpeciesEvolutions(species);
 

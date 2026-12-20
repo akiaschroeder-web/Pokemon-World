@@ -32,6 +32,13 @@ bool32 PW_LoadCallIcon(u8 *tiles, u16 *palette);      // the ringing window's tu
 enum { XT_TALK_NONE, XT_TALK_JUNIPER, XT_TALK_CHEREN, XT_TALK_BIANCA, XT_TALK_MOM, XT_TALK_HUGH, XT_TALK_STRANGER };
 void PW_XtransCall(const u8 *text);             // the screen, with someone's lines
 void PW_XtransTalk(u32 who);                    // the screen, with a contact who answers questions
+void PW_XtransList(void);                       // the screen, with the contacts to choose from; VAR_RESULT: TRUE if one was called
+
+// the contact books, by a contact's number in them (src/pw_calls.c)
+u32 PW_ListContacts(u32 device, u8 *ids, u32 max);
+void PW_GetContactName(u32 id, u8 *dst);
+u32 PW_GetContactTalk(u32 id);                  // XT_TALK_*
+void PW_GetContactText(u32 id, u8 *dst);        // what they say, for a plain call
 
 // src/bw_script.c's CallXTransceiver, for Black's calls (1-6) and Black 2's (1-8)
 bool32 PW_StartUnovaCall(bool32 black2, u32 call, const u8 *const *lines, u32 count);

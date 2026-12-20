@@ -1597,6 +1597,30 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugShadowState(int unused)
            PlayerHasFollowerNPC(), FlagGet(FLAG_SHADOW_K9_BLAINE));
 }
 
+// The harness: party slot `slot` becomes a Shadow Pokémon (-1: none does); says what the party is
+EMSCRIPTEN_KEEPALIVE void Web_DebugMakeShadow(int slot)
+{
+    u32 i;
+
+    if (slot >= 100)        // (an Egg)
+    {
+        bool32 egg = TRUE;
+
+        SetMonData(&gPlayerParty[slot - 100], MON_DATA_IS_EGG, &egg);
+    }
+    else if (slot >= 0)
+        RegisterPlayerShadowMon(&gPlayerParty[slot], MakeMonShadow(&gPlayerParty[slot], SHADOW_GENERIC, 0, FALSE), SHADOW_GENERIC);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        struct ShadowState *state = GetBoxMonShadowState(&mon->box);
+
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
+            printf("[shadowmon] %u species %u level %u (%u) shadow %u heart %d/%d banked %d nature %u\n", i, GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_LEVEL),
+                   GetMonEvolutionLevel(mon), IsMonShadow(mon), state ? state->heart : -1, state ? state->heartMax : -1, state ? (int)state->bankedExp : -1, GetNature(mon));
+    }
+}
+
 // The harness: every species' and move's battle data, for tools/pokemon_world/worlds.py
 EMSCRIPTEN_KEEPALIVE void Web_DebugDumpBattleData(int moves)
 {

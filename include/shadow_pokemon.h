@@ -130,7 +130,12 @@ const u16 *GetShadowLugiaFollowerPalette(bool32 isShiny);   // for Lugia's own o
 u32 GetShadowLookSpecies(u32 species, u32 personality);
 
 // Exp.: a Shadow Pokémon doesn't gain any; it's kept, and given to it when it's purified
-void BankShadowMonExp(struct Pokemon *mon, u32 exp);
+// TRUE if that would have raised its level, when it can evolve
+bool32 BankShadowMonExp(struct Pokemon *mon, u32 exp);
+// The level it'd have with that Exp.: the one its evolution goes by
+u32 GetMonEvolutionLevel(struct Pokemon *mon);
+// Shedinja, left behind by a Shadow Nincada, gets a heart gauge of its own
+void SplitShadowMon(struct Pokemon *mon);
 // It's no longer a Shadow Pokémon: its Shadow moves become ordinary ones, it gets its banked Exp. and the
 // National Ribbon
 void PurifyShadowMon(struct Pokemon *mon);

@@ -6307,8 +6307,8 @@ void ItemUseCB_ShadowScent(u8 taskId, TaskFunc task)
     gTasks[taskId].func = Task_ShadowScent;
 }
 
-// Pokémon World: the Shadow Candy: one level for a Shadow Pokémon, like a Rare Candy (no moves learnt and no
-// evolving, as a Shadow Pokémon)
+// Pokémon World: the Shadow Candy: one level for a Shadow Pokémon, like a Rare Candy; it evolves if that was
+// its time (but learns no moves, as a Shadow Pokémon)
 static void Task_ShadowCandy(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -6345,7 +6345,14 @@ static void Task_ShadowCandy(u8 taskId)
         break;
     case 1:
         if (WaitFanfare(FALSE) && !IsPartyMenuTextPrinterActive() && JOY_NEW(A_BUTTON | B_BUTTON))
-            gTasks[taskId].func = Task_ClosePartyMenu;
+        {
+            bool32 canStopEvo = TRUE;
+
+            if (GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO) != SPECIES_NONE)
+                PartyMenuTryEvolution(taskId);
+            else
+                gTasks[taskId].func = Task_ClosePartyMenu;
+        }
         break;
     }
 }

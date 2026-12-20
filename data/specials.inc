@@ -929,6 +929,8 @@ gSpecials::
 	def_special PW_XtransceiverCall
 	def_special PW_OpenDex, waitstate=1
 	def_special PW_PushContacts
+	def_special PW_CountContacts
+	def_special PW_OpenXtransContacts
 	def_special PW_CallContact
 	def_special PW_SetCallDevice
 	def_special PW_GetCallDevice

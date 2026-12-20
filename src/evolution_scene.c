@@ -21,6 +21,7 @@
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
 #include "scanline_effect.h"
+#include "shadow_pokemon.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -588,6 +589,7 @@ static void CreateShedinja(enum Species preEvoSpecies, enum Species postEvoSpeci
             data = MAIL_NONE;
             SetMonData(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]], MON_DATA_MAIL, &data);
 
+            SplitShadowMon(shedinja);   // Pokémon World
             CalculateMonStats(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]]);
             CalculatePlayerPartyCount();
 

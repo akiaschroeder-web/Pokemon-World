@@ -1,7 +1,8 @@
 // Pokémon World: the Xtransceiver's screen. Everyone on the call has a panel with the place they call from behind them,
 // blinks, and moves their mouth as their text comes up, as in Black and Black 2; their pictures, the places and Black
 // 2's conversations are the games' (tools/pokemon_world/bw/xtrans.py). The contacts answer the questions they do in
-// Black 2; what it keeps in tables per species and type is put together here from this game's own data.
+// Black 2; what it keeps in tables per species and type is put together here from this game's own data. Whom to call and
+// which Pokémon to ask about are chosen on Black 2's own screens (its overlay 259), with its pieces and timing.
 //
 // Portraits have up to 255 colours each, so the screen is drawn in plain colours (gPwDirectPicture).
 #include "global.h"
@@ -26,6 +27,7 @@
 #include "party_menu.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_icon.h"
 #include "pokemon_world.h"
 #include "pw_calls.h"
 #include "random.h"
@@ -40,6 +42,7 @@
 #include "strings.h"
 #include "task.h"
 #include "text.h"
+#include "trig.h"
 #include "window.h"
 #include "constants/items.h"
 #include "constants/map_types.h"
@@ -66,10 +69,20 @@
 #define LIST_MAX    7
 #define SEE_THROUGH 0x8000
 
-enum { ST_FADE_IN, ST_TALK, ST_PAGE_END, ST_MENU, ST_MONS, ST_LEAVE };
+#define ON_SCREEN   4           // contacts shown at once, as many as Black 2 has
+#define LISTED_MAX  16
+#define BAR_Y       (DISPLAY_HEIGHT - 24)
+#define BUTTON_W    184
+#define BUTTON_H    32
+#define PLATE_W     120
+#define PLATE_H     48
+#define FLASH       16
+#define DIAL        80
+
+enum { ST_FADE_IN, ST_TALK, ST_PAGE_END, ST_MENU, ST_MONS, ST_MON_PICKED, ST_LIST, ST_PICKED, ST_DIAL, ST_HANG, ST_LEAVE };
 enum { KEY_NONE, KEY_PAGE, KEY_SCROLL, KEY_END };
 enum { DO_TALK, DO_STORY, DO_EVOLUTION, DO_POKEDEX, DO_TYPES, DO_ABILITY, DO_FRIENDSHIP, DO_EFFORT, DO_BYE };
-enum { AFTER_MENU, AFTER_LEAVE };
+enum { AFTER_MENU, AFTER_LEAVE, AFTER_MONS };
 
 struct Panel
 {
@@ -99,6 +112,12 @@ static EWRAM_DATA struct
     u8 doing;
     u8 cursor;
     u8 monCursor;
+    u8 then;                    // the state after fading in
+    bool8 listing;              // the contact list is up
+    bool8 called;
+    u8 contacts[LISTED_MAX];
+    u8 contactCount, contact, top;
+    u8 timer;
     u8 listCount;
     u8 listDo[LIST_MAX];
     u8 list[LIST_MAX][40];
@@ -113,6 +132,7 @@ static EWRAM_DATA struct
 
 static EWRAM_DATA u8 *sCallText = NULL;     // a call waiting for the screen
 static EWRAM_DATA u8 sCallWith = 0;         // or a contact
+static EWRAM_DATA bool8 sChoose = FALSE;    // or the contact list
 static EWRAM_DATA u8 sTalked[8] = {0};      // conversations had, by XT_TALK_*
 
 const u16 *gPwDirectPicture = NULL;
@@ -293,14 +313,14 @@ static void Box(s32 x, s32 y, s32 w, s32 h, u32 colour)
             Dot(k, i, colour);
 }
 
-static void Text(const u8 *str, s32 x, s32 y, u32 colour, u32 shadow)
+static void TextIn(u32 font, const u8 *str, s32 x, s32 y, u32 colour, u32 shadow)
 {
     static const u8 sColours[] = {0, 1, 2};
     const u8 *tiles = (const u8 *)GetWindowAttribute(0, WINDOW_TILE_DATA);
-    u32 i, k, w = min(GetStringWidth(FONT_NORMAL, str, 0) + 1, DISPLAY_WIDTH);
+    u32 i, k, w = min(GetStringWidth(font, str, 0) + 1, DISPLAY_WIDTH);
 
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
-    AddTextPrinterParameterized4(0, FONT_NORMAL, 0, 0, 0, 0, sColours, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized4(0, font, 0, 0, 0, 0, sColours, TEXT_SKIP_DRAW, str);
     for (i = 0; i < 16; i++)
     {
         for (k = 0; k < w; k++)
@@ -312,6 +332,11 @@ static void Text(const u8 *str, s32 x, s32 y, u32 colour, u32 shadow)
                 Dot(x + k, y + i, v == 1 ? colour : shadow);
         }
     }
+}
+
+static void Text(const u8 *str, s32 x, s32 y, u32 colour, u32 shadow)
+{
+    TextIn(FONT_NORMAL, str, x, y, colour, shadow);
 }
 
 static void DrawPart(const u8 *part, s32 left, s32 clipL, s32 clipR)
@@ -439,6 +464,145 @@ static void MonName(u32 slot, u8 *dst)
     StringGet_Nickname(dst);
 }
 
+// ---------------------------------------------------------------- Black 2's contact list and Pokémon picker
+
+// n 16ths, or 256ths, of b over a
+static u32 Mix(u32 a, u32 b, s32 n, s32 of)
+{
+    s32 r = GET_R(a), g = GET_G(a), l = GET_B(a);
+
+    return RGB(r + ((s32)GET_R(b) - r) * n / of, g + ((s32)GET_G(b) - g) * n / of, l + ((s32)GET_B(b) - l) * n / of);
+}
+
+// how much of the chosen one's colours shows: it comes and goes, and flashes once it's picked
+static u32 Glow(bool32 picked)
+{
+    if (picked)
+        return sXt->timer / 4 % 2 ? 256 : 0;
+    return 96 + (gSineTable[sXt->frame * 4 & 255] + 256) * 160 / 512;      // (never quite like the others)
+}
+
+static void DrawBack(const u16 *pic, s32 top, s32 h)
+{
+    const u8 *px = (const u8 *)(pic + 256);
+    s32 i;
+
+    for (i = 0; i < h * DISPLAY_WIDTH; i++)
+        sPicture[top * DISPLAY_WIDTH + i] = px[i] ? pic[px[i]] : 0;
+}
+
+static void DrawArrow(s32 y, bool32 down)
+{
+    s32 i;
+
+    y += sXt->frame / 8 % 4 == (down ? 1 : 3);
+    for (i = 0; i < 5; i++)
+        Box(DISPLAY_WIDTH - 14 - i, down ? y + 4 - i : y + i, 2 * i + 1, 1, RGB_WHITE);
+}
+
+static void DrawContacts(void)
+{
+    const u8 *px = (const u8 *)(sXtMenu_button + 256), *prompt;
+    u32 shown = min(sXt->contactCount, ON_SCREEN), i, k;
+    s32 pitch = shown < ON_SCREEN ? 40 : 33, top = shown < ON_SCREEN ? 8 : 2;
+    u8 name[100];
+
+    DrawBack(gSaveBlock2Ptr->playerGender == MALE ? sXtMenu_face_m : sXtMenu_face_f, 0, DISPLAY_HEIGHT);
+    for (i = 0; i < shown; i++)
+    {
+        u32 n = sXt->top + i, glow = 0;
+        s32 x = (DISPLAY_WIDTH - BUTTON_W) / 2, y = top + pitch * i;
+
+        if (n == sXt->contact)
+            glow = sXt->state == ST_DIAL || sXt->state == ST_HANG ? 256 : Glow(sXt->state == ST_PICKED);
+        for (k = 0; k < BUTTON_W * BUTTON_H; k++)
+            if (px[k])
+                Dot(x + k % BUTTON_W, y + k / BUTTON_W, Mix(sXtMenu_button[px[k]], sXtMenu_button[px[k] + 16], glow, 256));
+        PW_GetContactName(sXt->contacts[n], name);
+        Text(name, (DISPLAY_WIDTH - GetStringWidth(FONT_NORMAL, name, 0)) / 2, y + 8, sXtMenu_button[15], sXtMenu_button[14]);
+    }
+    if (sXt->top)
+        DrawArrow(8, FALSE);
+    if (sXt->top + shown < sXt->contactCount)
+        DrawArrow(BAR_Y - 14, TRUE);
+    DrawBack(sXtMenu_bar, BAR_Y, DISPLAY_HEIGHT - BAR_Y);
+    prompt = sXtContact[sXt->state == ST_DIAL || sXt->state == ST_HANG ? 2 : 0];
+    Text(prompt, (DISPLAY_WIDTH - GetStringWidth(FONT_NORMAL, prompt, 0)) / 2, BAR_Y + 5, RGB_WHITE, RGB(9, 9, 9));
+}
+
+static void DrawMons(void)
+{
+    const u8 *px = (const u8 *)(sXtMenu_plates + 256);
+    u32 i, k;
+
+    DrawBack(sXtMenu_grid, 0, DISPLAY_HEIGHT);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 species = GetMonData(mon, MON_DATA_SPECIES), personality, glow = 0, gender;
+        bool32 egg;
+        s32 x = i % 2 * PLATE_W, y = i / 2 * PLATE_H + i % 2 * 16;
+        const u8 *plate = px + (i ? PLATE_W * PLATE_H : 0), *tiles;
+        const u16 *colours;
+        u8 text[40];
+
+        if (species == SPECIES_NONE)
+            continue;
+        egg = GetMonData(mon, MON_DATA_IS_EGG);
+        personality = GetMonData(mon, MON_DATA_PERSONALITY);
+        if (i == sXt->monCursor)
+            glow = Glow(sXt->state == ST_MON_PICKED);
+        for (k = 0; k < PLATE_W * PLATE_H; k++)
+        {
+            s32 dx = x + k % PLATE_W, dy = y + k / PLATE_W;
+
+            // (the grid shows through a little)
+            if (plate[k] && dy < DISPLAY_HEIGHT)
+                Dot(dx, dy, Mix(Mix(sXtMenu_plates[plate[k] + (egg ? 32 : 0)], sXtMenu_plates[plate[k] + 16], glow, 256),
+                                sPicture[dy * DISPLAY_WIDTH + dx], 3, 16));
+        }
+        tiles = GetMonIconTilesIsEgg(species, personality, egg) + (sXt->frame / (i == sXt->monCursor ? 8 : 16) % 2) * 0x200;
+        colours = GetMonIconPalettePersonality(species, personality, egg);
+        for (k = 0; k < 32 * 32; k++)
+        {
+            u32 px = k % 32, py = k / 32, v = tiles[(py / 8 * 4 + px / 8) * 32 + py % 8 * 4 + px % 8 / 2];
+
+            v = px & 1 ? v >> 4 : v & 15;
+            if (v)
+                Dot(x + 8 + px, y + 1 + py, colours[v] & 0x7FFF);
+        }
+        MonName(i, text);
+        TextIn(GetFontIdToFit(text, FONT_NORMAL, 0, 62), text, x + 41, y + 10, RGB_WHITE, RGB(5, 8, 11));
+        if (egg)
+            continue;
+        text[0] = CHAR_EXTRA_SYMBOL;
+        text[1] = CHAR_LV_2;
+        ConvertIntToDecimalStringN(text + 2, GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
+        Text(text, x + 12, y + 29, RGB_WHITE, RGB(5, 8, 11));
+        gender = GetMonGender(mon);
+        if (gender != MON_GENDERLESS)
+        {
+            text[0] = gender == MON_MALE ? CHAR_MALE : CHAR_FEMALE;
+            text[1] = EOS;
+            Text(text, x + 104, y + 10, gender == MON_MALE ? RGB(15, 26, 31) : RGB(31, 18, 19), RGB(5, 8, 11));
+        }
+    }
+}
+
+static void FadePicture(void)
+{
+    u32 i;
+
+    if (sXt->fade >= FADE)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sPicture); i++)
+    {
+        u32 c = sPicture[i];
+
+        sPicture[i] = RGB(GET_R(c) * sXt->fade / FADE, GET_G(c) * sXt->fade / FADE, GET_B(c) * sXt->fade / FADE);
+    }
+}
+
 static void DrawScreen(void)
 {
     static const u8 sTag[] = _(" ");
@@ -446,6 +610,17 @@ static void DrawScreen(void)
     u32 i, w;
     bool32 talking = sXt->state == ST_TALK;
 
+    if (sXt->listing)
+    {
+        DrawContacts();
+        FadePicture();
+        return;
+    }
+    if (sXt->state == ST_MONS || sXt->state == ST_MON_PICKED)
+    {
+        DrawMons();
+        return;
+    }
     for (i = 0; i < sXt->panelCount; i++)
         DrawPanel(&sXt->panels[i], i, talking && i == sXt->speaker);
     // the box
@@ -459,7 +634,7 @@ static void DrawScreen(void)
         Box(7, PANEL_H - 5, w - 2, 15, RGB(12, 27, 31));
         Text(who->name, 12, PANEL_H - 5, RGB(3, 5, 9), RGB(9, 20, 24));
     }
-    if (sXt->state == ST_MENU || sXt->state == ST_MONS)
+    if (sXt->state == ST_MENU)
     {
         u8 a[100];
         u8 *b;
@@ -481,20 +656,10 @@ static void DrawScreen(void)
     }
     if (sXt->state == ST_MENU)
         DrawList(sXt->list, sXt->listCount, sXt->cursor, DISPLAY_WIDTH - 4, PANEL_H - 4);
-    if (sXt->state == ST_MONS)
-        DrawList(sXt->list, sXt->listCount, sXt->monCursor, DISPLAY_WIDTH - 4, PANEL_H - 4);
     if (sXt->state == ST_PAGE_END && sXt->frame / 16 % 2)
         for (i = 0; i < 4; i++)
             Box(DISPLAY_WIDTH - 15 + i, DISPLAY_HEIGHT - 11 + i, 7 - 2 * i, 1, RGB(12, 27, 31));
-    if (sXt->fade < FADE)
-    {
-        for (i = 0; i < ARRAY_COUNT(sPicture); i++)
-        {
-            u32 c = sPicture[i];
-
-            sPicture[i] = RGB(GET_R(c) * sXt->fade / FADE, GET_G(c) * sXt->fade / FADE, GET_B(c) * sXt->fade / FADE);
-        }
-    }
+    FadePicture();
 }
 
 // ---------------------------------------------------------------- the text
@@ -619,25 +784,26 @@ static void OpenMenu(void)
     sXt->listCount = i;
 }
 
+static void SayLine(const u8 *line, u32 after);
+
+static u32 MonCount(void)
+{
+    u32 n;
+
+    for (n = 0; n < PARTY_SIZE && GetMonData(&gParties[B_TRAINER_PLAYER][n], MON_DATA_SPECIES) != SPECIES_NONE; n++)
+        ;
+    return n;
+}
+
+// they ask which, then the plates come up
 static void OpenMons(u32 prompt)
 {
-    u32 i, n = 0;
+    u32 n = MonCount();
 
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
-            continue;
-        MonName(i, sXt->list[n]);
-        sXt->listDo[n++] = i;
-    }
     if (n == 0)
         return;
-    StringCopy(sXt->list[n], gText_Cancel);
-    sXt->listDo[n++] = PARTY_SIZE;
-    sXt->listCount = n;
     sXt->monCursor = min(sXt->monCursor, n - 1);
-    StringExpandPlaceholders(sXt->prompt, sXtContact[prompt]);
-    sXt->state = ST_MONS;
+    SayLine(sXtContact[prompt], AFTER_MONS);
 }
 
 static u8 *Add(u8 *dst, const u8 *src)
@@ -999,16 +1165,6 @@ static void AnswerAbout(u32 slot)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
 
-    if (slot >= PARTY_SIZE)
-    {
-        OpenMenu();
-        return;
-    }
-    if (sXt->doing != DO_EVOLUTION && GetMonData(mon, MON_DATA_IS_EGG))
-    {
-        PlaySE(SE_FAILURE);
-        return;
-    }
     switch (sXt->doing)
     {
     case DO_EVOLUTION:  SayEvolution(mon);              break;
@@ -1076,6 +1232,7 @@ static void CloseScreen(void)
     u32 i;
 
     gPwDirectPicture = NULL;
+    gSpecialVar_Result = sXt->called;
     for (i = 0; i < MAX_PANELS; i++)
         TRY_FREE_AND_SET_NULL(sXt->panels[i].front);
     FreeAllWindowBuffers();
@@ -1094,6 +1251,40 @@ static void Pick(u8 *cursor)
         *cursor = (*cursor + 1) % n, PlaySE(SE_SELECT);
 }
 
+static void PickMon(void)
+{
+    u32 n = MonCount(), old = sXt->monCursor, column = old % 2, rows = (n + 1 - column) / 2;
+
+    if (JOY_REPEAT(DPAD_UP))
+        sXt->monCursor = (old / 2 + rows - 1) % rows * 2 + column;
+    else if (JOY_REPEAT(DPAD_DOWN))
+        sXt->monCursor = (old / 2 + 1) % rows * 2 + column;
+    else if (JOY_REPEAT(DPAD_LEFT))
+        sXt->monCursor = (old + n - 1) % n;
+    else if (JOY_REPEAT(DPAD_RIGHT))
+        sXt->monCursor = (old + 1) % n;
+    if (sXt->monCursor != old)
+        PlaySE(SE_SELECT);
+}
+
+static void PickContact(void)
+{
+    u32 n = sXt->contactCount, old = sXt->contact;
+
+    if (JOY_REPEAT(DPAD_UP))
+        sXt->contact = (old + n - 1) % n;
+    else if (JOY_REPEAT(DPAD_DOWN))
+        sXt->contact = (old + 1) % n;
+    if (sXt->contact != old)
+        PlaySE(SE_SELECT);
+    if (sXt->contact < sXt->top)
+        sXt->top = sXt->contact;
+    else if (sXt->contact >= sXt->top + ON_SCREEN)
+        sXt->top = sXt->contact - ON_SCREEN + 1;
+}
+
+static void Connect(void);
+
 static void MainCB2_Xtrans(void)
 {
     u32 n;
@@ -1103,7 +1294,40 @@ static void MainCB2_Xtrans(void)
     {
     case ST_FADE_IN:
         if (++sXt->fade >= FADE)
-            sXt->state = ST_TALK;
+            sXt->state = sXt->then;
+        break;
+    case ST_LIST:
+        PickContact();
+        if (JOY_NEW(A_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            sXt->timer = 0;
+            sXt->state = ST_PICKED;
+        }
+        else if (JOY_NEW(B_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            sXt->state = ST_LEAVE;
+        }
+        break;
+    case ST_PICKED:
+        if (++sXt->timer <= FLASH)
+            break;
+        sXt->timer = 0;
+        sXt->state = ST_DIAL;
+        break;
+    case ST_DIAL:
+        if (sXt->timer == 0 || sXt->timer == 45)
+            PlaySE(SE_POKENAV_CALL);
+        if (++sXt->timer >= DIAL)
+            sXt->state = ST_HANG;
+        break;
+    case ST_HANG:               // they pick up
+        if (--sXt->fade)
+            break;
+        sXt->listing = FALSE;
+        sXt->called = TRUE;
+        Connect();
         break;
     case ST_TALK:
         if (JOY_HELD(A_BUTTON | B_BUTTON) && sXt->wait == 0)
@@ -1141,6 +1365,11 @@ static void MainCB2_Xtrans(void)
                 OpenMenu();
                 break;
             }
+            if (sXt->after == AFTER_MONS)
+            {
+                sXt->state = ST_MONS;
+                break;
+            }
             PlaySE(SE_POKENAV_HANG_UP);
             sXt->state = ST_LEAVE;
             break;
@@ -1154,11 +1383,27 @@ static void MainCB2_Xtrans(void)
             PlaySE(SE_SELECT), Answer(DO_BYE);
         break;
     case ST_MONS:
-        Pick(&sXt->monCursor);
+        PickMon();
         if (JOY_NEW(A_BUTTON))
-            PlaySE(SE_SELECT), AnswerAbout(sXt->listDo[sXt->monCursor]);
+        {
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][sXt->monCursor], MON_DATA_IS_EGG))
+            {
+                PlaySE(SE_FAILURE);
+                break;
+            }
+            PlaySE(SE_SELECT);
+            sXt->timer = 0;
+            sXt->state = ST_MON_PICKED;
+        }
         else if (JOY_NEW(B_BUTTON))
-            PlaySE(SE_SELECT), OpenMenu();
+        {
+            PlaySE(SE_SELECT);
+            OpenMenu();
+        }
+        break;
+    case ST_MON_PICKED:
+        if (++sXt->timer > FLASH)
+            AnswerAbout(sXt->monCursor);
         break;
     case ST_LEAVE:
         if (sXt->fade == 0)
@@ -1178,25 +1423,22 @@ static void VBlankCB_Xtrans(void)
     TransferPlttBuffer();
 }
 
-static void CB2_OpenXtrans(void)
+// puts everyone on the screen, for the call that waits
+static void Connect(void)
 {
     u8 name[NAME_SIZE];
 
-    SetVBlankCallback(NULL);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0);
-    DmaFill16(3, 0, VRAM, VRAM_SIZE);
-    DmaFill32(3, 0, OAM, OAM_SIZE);
-    DmaFill16(3, 0, PLTT, PLTT_SIZE);
-    ScanlineEffect_Stop();
-    ResetTasks();
-    ResetSpriteData();
-    ResetPaletteFade();
-    FreeAllSpritePalettes();
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sXtBgs, ARRAY_COUNT(sXtBgs));
-    InitWindows(sXtWindows);
-    DeactivateAllTextPrinters();
-    sXt = AllocZeroed(sizeof(*sXt));
+    if (sXt->contactCount)
+    {
+        u32 id = sXt->contacts[sXt->contact];
+
+        sCallWith = PW_GetContactTalk(id);
+        if (sCallWith == XT_TALK_NONE)
+        {
+            sCallText = Alloc(TEXT_SIZE);
+            PW_GetContactText(id, sCallText);
+        }
+    }
     if (sCallText != NULL)
     {
         const u8 *body = PW_CallBody(sCallText), *p;
@@ -1233,6 +1475,38 @@ static void CB2_OpenXtrans(void)
     AddPlayer();
     sXt->speaker = 0;
     sXt->state = ST_FADE_IN;
+    sXt->then = ST_TALK;
+}
+
+static void CB2_OpenXtrans(void)
+{
+    SetVBlankCallback(NULL);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0);
+    DmaFill16(3, 0, VRAM, VRAM_SIZE);
+    DmaFill32(3, 0, OAM, OAM_SIZE);
+    DmaFill16(3, 0, PLTT, PLTT_SIZE);
+    ScanlineEffect_Stop();
+    ResetTasks();
+    ResetSpriteData();
+    ResetPaletteFade();
+    FreeAllSpritePalettes();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sXtBgs, ARRAY_COUNT(sXtBgs));
+    InitWindows(sXtWindows);
+    DeactivateAllTextPrinters();
+    sXt = AllocZeroed(sizeof(*sXt));
+    if (sChoose)
+    {
+        sChoose = FALSE;
+        sXt->contactCount = PW_ListContacts(DEVICE_XTRANSCEIVER, sXt->contacts, LISTED_MAX);
+        sXt->listing = TRUE;
+        sXt->state = ST_FADE_IN;
+        sXt->then = ST_LIST;
+    }
+    else
+    {
+        Connect();
+    }
     DrawScreen();
     gPwDirectPicture = sPicture;
     EnableInterrupts(INTR_FLAG_VBLANK);
@@ -1271,6 +1545,14 @@ static void Task_Ring(u8 taskId)
 
 #undef tState
 #undef tTimer
+
+void PW_XtransList(void)
+{
+    sChoose = TRUE;
+    TRY_FREE_AND_SET_NULL(sCallText);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    gTasks[CreateTask(Task_Ring, 80)].data[0] = 1;      // (past the ringing)
+}
 
 void PW_XtransCall(const u8 *text)
 {

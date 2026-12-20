@@ -858,56 +858,97 @@ static void BufferCallNames(const struct PwContact *c)
         PW_XtransceiverCall();
 }
 
-// special: puts a device's (VAR_0x8004) contacts in the menu; VAR_RESULT: how many
-void PW_PushContacts(void)
+u32 PW_ListContacts(u32 device, u8 *ids, u32 max)
 {
     u32 i, n = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sContacts); i++)
-    {
-        struct ListMenuItem item;
-        u8 *name;
-
-        if (sContacts[i].device != gSpecialVar_0x8004 || !IsTrue(&sContacts[i].when))
-            continue;
-        name = Alloc(100);
-        BufferCallNames(&sContacts[i]);
-        StringExpandPlaceholders(name, sContacts[i].name);
-        item.name = name;
-        item.id = i;
-        MultichoiceDynamic_PushElement(item);
-        n++;
-    }
-    gSpecialVar_Result = n;
+    for (i = 0; i < ARRAY_COUNT(sContacts) && n < max; i++)
+        if (sContacts[i].device == device && IsTrue(&sContacts[i].when))
+            ids[n++] = i;
+    return n;
 }
 
-// special: calls contact VAR_0x8005 (the script waits for the message)
-void PW_CallContact(void)
+void PW_GetContactName(u32 id, u8 *dst)
 {
-    u32 i = gSpecialVar_0x8005, k, n;
-    const struct PwContact *c = &sContacts[i];
-    const u8 *text = NULL;
+    BufferCallNames(&sContacts[id]);
+    StringExpandPlaceholders(dst, sContacts[id].name);
+}
 
-    if (i >= ARRAY_COUNT(sContacts))
-        return;
-    if (c->talk)
-    {
-        sCall.on = TRUE;
-        sCall.trainer = 0;
-        PW_XtransTalk(c->talk);
-        return;
-    }
+u32 PW_GetContactTalk(u32 id)
+{
+    return sContacts[id].talk;
+}
+
+void PW_GetContactText(u32 id, u8 *dst)
+{
+    const struct PwContact *c = &sContacts[id];
+    const u8 *text = NULL;
+    u32 k, n;
+
     for (n = 0; c->chat[n] != NULL; n++)
         ;
     for (k = 0; c->now != NULL && c->now[k].text != NULL; k++)
         if (IsTrue(&c->now[k].when))
             text = c->now[k].text;
-    k = sCalled[i]++ % (n + (text != NULL));
+    k = sCalled[id]++ % (n + (text != NULL));
     if (text == NULL || k != 0)
         text = c->chat[k - (text != NULL)];
     BufferCallNames(c);
-    PW_CallOnDevice(c->device);
-    ShowPokenavFieldMessage(text);
+    StringExpandPlaceholders(dst, text);
+    CleanText(dst);
+}
+
+// specialvar: how many contacts a device (VAR_0x8004) has
+u16 PW_CountContacts(void)
+{
+    u8 ids[ARRAY_COUNT(sContacts)];
+
+    return PW_ListContacts(gSpecialVar_0x8004, ids, ARRAY_COUNT(ids));
+}
+
+// special: puts a device's (VAR_0x8004) contacts in the menu
+void PW_PushContacts(void)
+{
+    u8 ids[ARRAY_COUNT(sContacts)];
+    u32 i, n = PW_ListContacts(gSpecialVar_0x8004, ids, ARRAY_COUNT(ids));
+
+    for (i = 0; i < n; i++)
+    {
+        struct ListMenuItem item;
+        u8 *name = Alloc(100);
+
+        PW_GetContactName(ids[i], name);
+        item.name = name;
+        item.id = ids[i];
+        MultichoiceDynamic_PushElement(item);
+    }
+}
+
+// special: the Xtransceiver's own list (the script waits for the message)
+void PW_OpenXtransContacts(void)
+{
+    sCall.on = TRUE;
+    sCall.trainer = 0;
+    PW_XtransList();
+}
+
+// special: calls contact VAR_0x8005 (the script waits for the message)
+void PW_CallContact(void)
+{
+    u32 id = gSpecialVar_0x8005;
+
+    if (id >= ARRAY_COUNT(sContacts))
+        return;
+    if (sContacts[id].talk)
+    {
+        sCall.on = TRUE;
+        sCall.trainer = 0;
+        PW_XtransTalk(sContacts[id].talk);
+        return;
+    }
+    PW_GetContactText(id, gStringVar4);
+    PW_CallOnDevice(sContacts[id].device);
+    ShowPokenavFieldMessage(gStringVar4);
 }
 
 // ---------------------------------------------------------------- the choice of device

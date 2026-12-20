@@ -97,8 +97,9 @@ PwDevices_BufferRotomPhone:
 @ ---- a device's contacts (VAR_0x8004)
 PwDevices_Contacts:
 	copyvar VAR_0x8006, VAR_0x8004
-	special PW_PushContacts
+	specialvar VAR_RESULT, PW_CountContacts
 	goto_if_eq VAR_RESULT, 0, PwDevices_NoContacts
+	special PW_PushContacts
 	dynmultipush PwDevices_Text_Close, DEVICES_CLOSE
 	dynmultistack 14, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_ge VAR_RESULT, DEVICES_CLOSE, PwDevices_Menu
@@ -288,7 +289,13 @@ PwDevices_Friendship2:
 @ ---- the Xtransceiver and the Holo Caster: their contacts
 PwDevices_Xtransceiver:
 	setvar VAR_0x8004, DEVICE_XTRANSCEIVER
-	goto PwDevices_Contacts
+	specialvar VAR_RESULT, PW_CountContacts
+	goto_if_eq VAR_RESULT, 0, PwDevices_NoContacts
+	special PW_OpenXtransContacts
+	waitmessage
+	goto_if_eq VAR_RESULT, FALSE, PwDevices_Menu
+	releaseall
+	end
 
 PwDevices_HoloCaster:
 	setvar VAR_0x8004, DEVICE_HOLO_CASTER
