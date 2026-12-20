@@ -403,6 +403,7 @@ static const u16 sB2G3dZones[][2] =
     {488, B2_GIM(BURGH)},
     {455, B2_GIM(ROXIE)},
     {502, B2_GIM(ROXIE)},
+    {193, B2_GIM(STADIUM)},
 };
 
 // --- Black 2: Virbank Gym, Roxie's stage (overlay 100; a/2/6/4). Three speakers, shown in the gym
@@ -1203,6 +1204,129 @@ static void B2ClayInit(void);
 static void B2DraydenInit(void);
 static void B2MarlonInit(void);
 
+// --- Black 2: the World Tournament's stadium (zone 193; overlay 134, a/2/6/3): the big screen, the lights and the
+// effects, run by the script commands 1052-1060. The same objects, textures and order; a one-shot is hidden once over.
+// For now only the World Championships use it (src/pw_worlds.c); else the screen shows the tournament's emblem.
+enum { STAD_VS, STAD_VS_NAMES, STAD_WIN, STAD_WIN_NAME, STAD_IDLE, STAD_CONFETTI, STAD_CONFETTI_LOOP, STAD_LIGHT_ON, STAD_LIGHT_OFF = 9,
+       STAD_BURST_L = 11, STAD_BURST_R, STAD_BURST_MID, STAD_BURST_BIG, STAD_EFFECT, STAD_CHAMPION = 55, STAD_OBJS = 59 };
+static EWRAM_DATA struct { u8 card; bool8 once[STAD_OBJS]; u32 ticked; } sB2Stadium = {0};     // card: the card coming up (STAD_VS / STAD_WIN), or STAD_IDLE
+
+static void B2StadiumPlay(u32 obj, bool32 loop)
+{
+    u32 i;
+
+    BwG3dShow(obj, TRUE);
+    for (i = 0; i < BW_GIM_MAX_ANIMS; i++)
+    {
+        BwG3dLoop(obj, i, loop);
+        BwG3dPlay(obj, i, FALSE, 0);
+    }
+    sB2Stadium.once[obj] = !loop;
+}
+
+static void B2StadiumHide(u32 obj)
+{
+    u32 i;
+
+    BwG3dShow(obj, FALSE);
+    for (i = 0; i < BW_GIM_MAX_ANIMS; i++)
+        BwG3dValid(obj, i, FALSE);
+    sB2Stadium.once[obj] = FALSE;
+}
+
+static void B2StadiumInit(void)
+{
+    static const s32 sPos[3][3] = {{0x170000, 0, 0x0A0000}, {0x100000, 0, 0x100000}, {0x300000, 0, 0x100000}};
+    u32 i;
+
+    memset(&sB2Stadium, 0, sizeof(sB2Stadium));
+    sB2Stadium.card = STAD_IDLE;
+    for (i = 0; i < STAD_OBJS; i++)
+    {
+        s32 pos[3] = {0x100000 + (i - STAD_EFFECT) % 2 * 0x200000, 0, 0x100000};
+
+        BwG3dSetPos(i, i >= STAD_EFFECT ? pos : sPos[i <= STAD_IDLE ? 0 : i == STAD_LIGHT_ON + 1 || i == STAD_LIGHT_OFF + 1 ? 2 : 1]);
+        B2StadiumHide(i);
+    }
+    B2StadiumPlay(STAD_IDLE, TRUE);
+}
+
+static bool32 B2StadiumOver(u32 obj)
+{
+    u32 i;
+
+    for (i = 0; i < BW_GIM_MAX_ANIMS; i++)
+        if (!BwG3dEnded(obj, i))
+            return FALSE;
+    return TRUE;
+}
+
+static void B2StadiumTick(void)
+{
+    u32 i;
+
+    if (sB2Stadium.card == STAD_VS && gMain.vblankCounter1 - sB2Stadium.ticked > 60)      // back from the battle: the emblem again
+        BwScript_Stadium(B2_STADIUM_IDLE, 0, 0);
+    sB2Stadium.ticked = gMain.vblankCounter1;
+    for (i = 0; i < STAD_OBJS; i++)
+    {
+        if (!sB2Stadium.once[i] || !B2StadiumOver(i))
+            continue;
+        if (i < STAD_IDLE)                  // a card has come up: the names on it
+        {
+            sB2Stadium.once[i] = FALSE;
+            if (i == sB2Stadium.card)
+            {
+                BwG3dShow(STAD_IDLE, FALSE);
+                BwG3dShow(i + 1, TRUE);
+            }
+            continue;
+        }
+        B2StadiumHide(i);
+        if (i == STAD_CONFETTI)
+            B2StadiumPlay(STAD_CONFETTI_LOOP, TRUE);
+        else if (i >= STAD_CHAMPION && i < STAD_CHAMPION + 4 && (i - STAD_CHAMPION) % 2 == 0)
+            B2StadiumPlay(i + 1, FALSE);
+    }
+}
+
+void BwScript_Stadium(u32 what, u32 value, u32 side)    // B2_STADIUM_*
+{
+    u32 i;
+
+    if (sBwG3dKey != B2_GIM(STADIUM))
+        return;
+    switch (what)
+    {
+    case B2_STADIUM_IDLE:
+    case B2_STADIUM_VS:
+    case B2_STADIUM_WINNER:
+        for (i = STAD_VS; i < STAD_IDLE; i++)
+            B2StadiumHide(i);
+        sB2Stadium.card = what == B2_STADIUM_VS ? STAD_VS : what == B2_STADIUM_WINNER ? STAD_WIN : STAD_IDLE;
+        B2StadiumPlay(sB2Stadium.card, what == B2_STADIUM_IDLE);
+        break;
+    case B2_STADIUM_CONFETTI:
+        B2StadiumPlay(STAD_CONFETTI, FALSE);
+        break;
+    case B2_STADIUM_LIGHTS:
+        BwG3dShow(STAD_LIGHT_ON + (value & 1), value < 2);
+        BwG3dShow(STAD_LIGHT_OFF + (value & 1), value >= 2);
+        break;
+    case B2_STADIUM_BURST:
+        if (value == 0 || value == 2)
+            B2StadiumPlay(STAD_BURST_L, FALSE);
+        if (value == 1 || value == 2)
+            B2StadiumPlay(STAD_BURST_R, FALSE);
+        if (value >= 2)
+            B2StadiumPlay(value == 2 ? STAD_BURST_MID : STAD_BURST_BIG, FALSE);
+        break;
+    case B2_STADIUM_ENTRANCE:
+        B2StadiumPlay(value >= B2_ENTRANCE_CHAMPION ? STAD_CHAMPION + side * 2 : STAD_EFFECT + value * 2 + side, FALSE);
+        break;
+    }
+}
+
 static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each overlay's 0x021f36c0)
 {
     u32 i, j;
@@ -1231,6 +1355,9 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
         break;
     case B2_GIM(MARLON):             // Black 2's overlay 101 0x021eec80 -> 0x021eef6c
         B2MarlonInit();
+        break;
+    case B2_GIM(STADIUM):
+        B2StadiumInit();
         break;
     case BW_GIM_STRIATON:            // overlay 42 0x021f36c0
         for (i = 0; i < 9; i++)
@@ -4543,6 +4670,8 @@ static void BwG3dZoneTick(u32 set)   // the zone gimmicks' updates (besides 0x02
         B2DraydenTick();
     if (set == B2_GIM(MARLON))
         B2MarlonTick();
+    if (set == B2_GIM(STADIUM))
+        B2StadiumTick();
     if (set == BW_GIM_NIMBASA)
         BwNimbasaTick();
     if ((set == BW_GIM_NUVEMA_DAY || set == BW_GIM_NUVEMA_NIGHT) && sBwNuvemaBirds)   // overlay 65 0x021f37dc

@@ -56,6 +56,7 @@ u16 Web3D_CameraYaw(void);
 bool32 Web3D_BattleBackground(void);
 // Black's zone gimmick models (src/bw_cmds_b.inc keeps their state, the page draws it)
 void Web3D_SetGimmicks(const void *scene);
+void Web3D_GimmickTexture(const char *name, u32 w, u32 h, const u8 *tiles, const u16 *palette, bool32 clear);
 s32 Web3D_GroundHeight(s32 x, s32 z);   // fx32 world units
 void Web3D_CameraTraceStop(void);       // the zone gimmicks: the camera's height lag drained (0x0218f0a8)
 bool32 Web3D_CameraTraceOn(void);       // ... still running (0x0218f0e8)
@@ -64,6 +65,7 @@ bool32 Web3D_CameraFollows(void);       // the camera follows the player (0x0218
 
 #else
 static inline void Web3D_SetGimmicks(const void *scene) {}
+static inline void Web3D_GimmickTexture(const char *name, u32 w, u32 h, const u8 *tiles, const u16 *palette, bool32 clear) {}
 static inline s32 Web3D_GroundHeight(s32 x, s32 z) { return 0; }
 static inline void Web3D_PlayDemo(u32 id) {}
 static inline void Web3D_MapReplace(u32 id, bool32 on) {}

@@ -90,6 +90,11 @@ PW_Worlds_EventScript_Bye:
 PW_Worlds_EventScript_Begin:
 	callnative PW_WorldsBegin
 	msgbox PW_Worlds_Text_Drawn, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, TRUE
+	callnative PW_WorldsBracket
+	waitstate
 	goto PW_Worlds_EventScript_Next
 
 PW_Worlds_EventScript_Continue::
@@ -123,6 +128,7 @@ PW_Worlds_EventScript_Items:
 PW_Worlds_EventScript_Bracket:
 	closemessage
 	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, FALSE
 	callnative PW_WorldsBracket
 	waitstate
 	goto PW_Worlds_EventScript_Menu
@@ -175,32 +181,252 @@ PW_Worlds_EventScript_Go:
 	end
 
 @ ---------------------------------------------------------------- the stadium
+@ Black 2's script 1278 (zone 193), its three matches: the cameras, waits (two of our frames each), sounds, lights and
+@ effects are its own
 PW_Worlds_EventScript_Match::
 	lockall
-	callnative PW_WorldsNext
+	callnative PW_WorldsMatchKind
 	copyvar VAR_0x8006, VAR_RESULT
-	applymovement LOCALID_PLAYER, PW_Worlds_Movement_IntoTheRing
+	applymovement LOCALID_PLAYER, PW_Worlds_Movement_Hide
+	addobject LOCALID_PW_WORLDS_FOE
+	setobjectxy LOCALID_PW_WORLDS_FOE, 3, 15
+	applymovement LOCALID_PW_WORLDS_FOE, PW_Worlds_Movement_HideRight
 	waitmovement 0
-	playse SE_APPLAUSE
-	call_if_eq VAR_0x8006, FALSE, PW_Worlds_EventScript_Announce
-	call_if_eq VAR_0x8006, TRUE, PW_Worlds_EventScript_AnnounceFinal
+	callnative PW_WorldsNext
+	setvar VAR_0x8004, B2_STADIUM_IDLE
+	callnative PW_WorldsStadium
+	call_if_eq VAR_0x8006, 0, PW_Worlds_EventScript_EnterFirst
+	call_if_eq VAR_0x8006, 1, PW_Worlds_EventScript_EnterSecond
+	call_if_ge VAR_0x8006, 2, PW_Worlds_EventScript_EnterFinal
 	setvar VAR_0x8004, 0
 	callnative PW_WorldsLine
 	call_if_eq VAR_RESULT, TRUE, PW_Worlds_EventScript_Say
+	callnative PW_WorldsNext
+	call_if_le VAR_0x8006, 2, PW_Worlds_EventScript_Announce
+	call_if_eq VAR_0x8006, 3, PW_Worlds_EventScript_AnnounceFinal
 	closemessage
+	setvar VAR_0x8004, 2108		@ the card: one, the other, and the two of them
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, B2_STADIUM_VS
+	callnative PW_WorldsStadium
+	delay 58
+	setvar VAR_0x8004, 2113
+	callnative PW_WorldsSound
+	delay 62
+	setvar VAR_0x8004, 2114
+	callnative PW_WorldsSound
+	delay 60
+	call_if_ge VAR_0x8006, 2, PW_Worlds_EventScript_BigBurst
 	callnative PW_WorldsFight
 	waitstate
 	callnative PW_WorldsFought
-	copyvar VAR_0x8005, VAR_RESULT
-	playse SE_APPLAUSE
-	goto_if_eq VAR_0x8005, 0, PW_Worlds_EventScript_Lost
-	goto_if_eq VAR_0x8005, 2, PW_Worlds_EventScript_Crowned
-	goto_if_eq VAR_0x8005, 3, PW_Worlds_EventScript_WonAgain
-	msgbox PW_Worlds_Text_Won, MSGBOX_DEFAULT
+	copyvar VAR_0x8007, VAR_RESULT
+	setvar VAR_0x8004, B2_STADIUM_IDLE
+	callnative PW_WorldsStadium
+	setvar VAR_0x8004, 5
+	callnative PW_WorldsCamera
+	callnative PW_WorldsCameraWait
+	setvar VAR_0x8004, 2096
+	callnative PW_WorldsSound
+	goto_if_eq VAR_0x8007, 0, PW_Worlds_EventScript_Lost
+	call_if_eq VAR_0x8006, 0, PW_Worlds_EventScript_WonFirst
+	call_if_eq VAR_0x8006, 1, PW_Worlds_EventScript_WonSecond
+	call_if_ge VAR_0x8006, 2, PW_Worlds_EventScript_Title
+	goto_if_eq VAR_0x8007, 2, PW_Worlds_EventScript_Crowned
+	goto_if_eq VAR_0x8007, 3, PW_Worlds_EventScript_WonAgain
+	msgbox PW_Worlds_Text_GiantScreen, MSGBOX_DEFAULT
 	closemessage
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, TRUE
+	callnative PW_WorldsBracket
+	waitstate
 	callnative PW_WorldsToLobby
 	waitstate
 	end
+
+PW_Worlds_EventScript_EnterFirst:
+	setvar VAR_0x8004, 2101
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, 0
+	callnative PW_WorldsCamera
+	callnative PW_WorldsCameraWait
+	msgbox PW_Worlds_Text_Starts, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, 1
+	callnative PW_WorldsCamera
+	applymovement LOCALID_PLAYER, PW_Worlds_Movement_PlayerIn
+	waitmovement 0
+	callnative PW_WorldsCameraWait
+	delay 60
+	goto PW_Worlds_EventScript_FoeIn
+
+PW_Worlds_EventScript_EnterSecond:
+	setvar VAR_0x8004, 3
+	callnative PW_WorldsCamera
+	callnative PW_WorldsCameraWait
+	setvar VAR_0x8004, 2096
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, 4
+	callnative PW_WorldsCamera
+	applymovement LOCALID_PLAYER, PW_Worlds_Movement_PlayerInShort
+	waitmovement 0
+	callnative PW_WorldsCameraWait
+	delay 60
+	@ (the opponent, the camera on the left entrance; then the two on the card while it's dark)
+PW_Worlds_EventScript_FoeIn:
+	setvar VAR_0x8004, 2
+	callnative PW_WorldsCamera
+	fadescreen FADE_TO_BLACK
+	callnative PW_WorldsCameraWait
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_0x8004, 2101
+	callnative PW_WorldsSound
+	applymovement LOCALID_PW_WORLDS_FOE, PW_Worlds_Movement_FoeIn
+	delay 96
+	setvar VAR_0x8004, 6
+	callnative PW_WorldsCamera
+	delay 40
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, B2_STADIUM_CARD
+	callnative PW_WorldsStadium
+	delay 100
+	fadescreen FADE_FROM_BLACK
+	waitmovement 0
+	callnative PW_WorldsCameraWait
+	return
+
+PW_Worlds_EventScript_EnterFinal:
+	fadeoutbgm 4
+	setvar VAR_0x8005, 1
+	call PW_Worlds_EventScript_LightsOn
+	setvar VAR_0x8004, 0
+	callnative PW_WorldsCamera
+	callnative PW_WorldsCameraWait
+	delay 60
+	callnative PW_WorldsFirstTitle
+	call_if_eq VAR_RESULT, FALSE, PW_Worlds_EventScript_ComesDown
+	call_if_eq VAR_RESULT, TRUE, PW_Worlds_EventScript_ComesDownFirst
+	setvar VAR_0x8004, 2101
+	callnative PW_WorldsSound
+	applymovement LOCALID_PLAYER, PW_Worlds_Movement_Show
+	waitmovement 0
+	setvar VAR_0x8005, 1
+	call PW_Worlds_EventScript_Entrance
+	setvar VAR_0x8004, 1
+	callnative PW_WorldsCamera
+	applymovement LOCALID_PLAYER, PW_Worlds_Movement_PlayerIn
+	waitmovement 0
+	callnative PW_WorldsCameraWait
+	setvar VAR_0x8005, 1
+	call PW_Worlds_EventScript_Burst
+	callnative PW_WorldsNext
+	msgbox PW_Worlds_Text_OpponentEnters, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, 2
+	callnative PW_WorldsCamera
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, B2_STADIUM_CARD
+	callnative PW_WorldsStadium
+	callnative PW_WorldsCameraWait
+	setvar VAR_0x8005, 0
+	call PW_Worlds_EventScript_LightsOn
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_PW_WORLDS_FOE, PW_Worlds_Movement_Show
+	waitmovement 0
+	setvar VAR_0x8005, 0
+	call PW_Worlds_EventScript_Entrance
+	setvar VAR_0x8004, 1
+	callnative PW_WorldsCamera
+	applymovement LOCALID_PW_WORLDS_FOE, PW_Worlds_Movement_FoeInAtOnce
+	waitmovement 0
+	callnative PW_WorldsCameraWait
+	setvar VAR_0x8005, 0
+	goto PW_Worlds_EventScript_Burst
+
+PW_Worlds_EventScript_LightsOn:		@ VAR_0x8005: the side
+	setvar VAR_0x8004, B2_STADIUM_LIGHTS
+	callnative PW_WorldsStadium
+	return
+
+PW_Worlds_EventScript_Entrance:		@ the lights go down, and their effect plays
+	copyvar VAR_0x8009, VAR_0x8005
+	addvar VAR_0x8005, 2
+	call PW_Worlds_EventScript_LightsOn
+	copyvar VAR_0x8005, VAR_0x8009
+	callnative PW_WorldsEntranceSound
+	setvar VAR_0x8004, B2_STADIUM_ENTRANCE
+	callnative PW_WorldsStadium
+	delay 80
+	setvar VAR_0x8004, 2095
+	callnative PW_WorldsSound
+	return
+
+PW_Worlds_EventScript_Burst:
+	setvar VAR_0x8004, 2110
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, B2_STADIUM_BURST
+	callnative PW_WorldsStadium
+	delay 120
+	return
+
+PW_Worlds_EventScript_BigBurst:
+	setvar VAR_0x8004, 2111
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, B2_STADIUM_BURST
+	setvar VAR_0x8005, 3
+	callnative PW_WorldsStadium
+	delay 60
+	return
+
+PW_Worlds_EventScript_ComesDown:
+	msgbox PW_Worlds_Text_ComesDown, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_RESULT, FALSE
+	return
+
+PW_Worlds_EventScript_ComesDownFirst:
+	msgbox PW_Worlds_Text_ComesDownFirst, MSGBOX_DEFAULT
+	closemessage
+	return
+
+PW_Worlds_EventScript_WonFirst:
+	msgbox PW_Worlds_Text_WonFirst, MSGBOX_DEFAULT
+	return
+
+PW_Worlds_EventScript_WonSecond:
+	setvar VAR_0x8004, 2109
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, B2_STADIUM_BURST
+	setvar VAR_0x8005, 2
+	callnative PW_WorldsStadium
+	msgbox PW_Worlds_Text_WonSecond, MSGBOX_DEFAULT
+	return
+
+PW_Worlds_EventScript_Title:		@ 0xB14
+	setvar VAR_0x8004, B2_STADIUM_CARD
+	callnative PW_WorldsStadium
+	msgbox PW_Worlds_Text_WinnerIs, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	setvar VAR_0x8004, 2107
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, B2_STADIUM_WINNER
+	setvar VAR_0x8005, TRUE
+	callnative PW_WorldsStadium
+	setvar VAR_0x8004, B2_STADIUM_CONFETTI
+	callnative PW_WorldsStadium
+	delay 160
+	setvar VAR_0x8004, 2101
+	callnative PW_WorldsSound
+	setvar VAR_0x8004, 2097
+	callnative PW_WorldsSound
+	message PW_Worlds_Text_WinnerName
+	waitmessage
+	playfanfare MUS_B2_WBT_FANFARE
+	waitfanfare
+	waitbuttonpress
+	closemessage
+	return
 
 PW_Worlds_EventScript_Announce:
 	msgbox PW_Worlds_Text_Announce, MSGBOX_DEFAULT
@@ -264,7 +490,21 @@ PW_Worlds_EventScript_Crowned:
 	waitstate
 	end
 
-PW_Worlds_Movement_IntoTheRing:
+PW_Worlds_Movement_Hide:
+	set_invisible
+	step_end
+
+PW_Worlds_Movement_HideRight:
+	set_invisible
+	face_right
+	step_end
+
+PW_Worlds_Movement_Show:
+	set_visible
+	step_end
+
+PW_Worlds_Movement_PlayerIn:
+	set_visible
 	walk_left
 	walk_left
 	walk_left
@@ -275,6 +515,66 @@ PW_Worlds_Movement_IntoTheRing:
 	walk_left
 	walk_left
 	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+PW_Worlds_Movement_PlayerInShort:
+	set_visible
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+PW_Worlds_Movement_FoeIn:
+	set_visible
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	delay_16
+	delay_16
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+PW_Worlds_Movement_FoeInAtOnce:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
 	step_end
 
 PW_Worlds_Movement_Crown:
@@ -500,11 +800,27 @@ PW_Worlds_Text_Go:
 	.string "Please go on through to the stadium.\n"
 	.string "Good luck!$"
 
-PW_Worlds_Text_Announce:
+PW_Worlds_Text_Starts:
 	.string "Announcer: It’s time for\n"
 	.string "{STR_VAR_2}!\p"
-	.string "On one side, {PLAYER}! And on the other,\n"
+	.string "{PLAYER} enters!$"
+
+PW_Worlds_Text_ComesDown:
+	.string "Announcer: It comes down to this match!\p"
+	.string "Get another win, {PLAYER}!$"
+
+PW_Worlds_Text_ComesDownFirst:
+	.string "Announcer: It comes down to this match!\n"
+	.string "{PLAYER} enters!$"
+
+PW_Worlds_Text_OpponentEnters:
+	.string "Announcer: And now, the opponent is\n"
+	.string "entering the arena!\p"
 	.string "{STR_VAR_3} {STR_VAR_1}!$"
+
+PW_Worlds_Text_Announce:
+	.string "Announcer: {STR_VAR_3} {STR_VAR_1}\n"
+	.string "vs. {PLAYER}!$"
 
 PW_Worlds_Text_AnnounceFinal:
 	.string "Announcer: Ladies and gentlemen, this is\n"
@@ -513,9 +829,27 @@ PW_Worlds_Text_AnnounceFinal:
 	.string "{PLAYER} against {STR_VAR_3} {STR_VAR_1}!\p"
 	.string "And in this battle, anything goes!$"
 
-PW_Worlds_Text_Won:
-	.string "Announcer: It’s over! {PLAYER} wins, and\n"
-	.string "goes on to the next round!$"
+PW_Worlds_Text_WonFirst:
+	.string "Announcer: The winner of the\n"
+	.string "first round is…\p"
+	.string "{PLAYER}!$"
+
+PW_Worlds_Text_WonSecond:
+	.string "Announcer: The winner of the\n"
+	.string "second round is…\p"
+	.string "{PLAYER}!$"
+
+PW_Worlds_Text_WinnerIs:
+	.string "Announcer: The winner is…$"
+
+PW_Worlds_Text_WinnerName:
+	.string "{PLAYER}!$"
+
+PW_Worlds_Text_GiantScreen:
+	.string "Announcer: Let’s check out\n"
+	.string "the other matches!\p"
+	.string "Turn your attention to\n"
+	.string "the giant screen!$"
 
 PW_Worlds_Text_Lost:
 	.string "Announcer: It’s over! {STR_VAR_1} wins,\n"

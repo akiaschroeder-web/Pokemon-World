@@ -13,7 +13,7 @@ Output, graphics/unova/gimmicks/:
               patterns: {}, scroll: {}, anims: [{kind, frames, file | patterns | scroll}]}]}
               kind: 'jnt' joints (file: baked bone matrices, its own step), 'pat' texture patterns
               (group -> [[frame, texture]]), 'srt' texture scrolling (group -> [u values, v values]),
-              'mat' material colours and 'vis' (not drawn yet)
+              'mat' material transparency (group -> alpha 0-31 per frame), 'vis' hidden joints
   <set>_m<k>.bin / .anim / _a<j>.anim, tex/*.png
 and src/data/bw_gimmicks.h: the sets' ids, object counts and each animation's frame count (the
 lengths the commands wait for, read from the animation files).
@@ -78,10 +78,46 @@ B2_SETS = [
     ('DRAYDEN', 99, 0x021efbd4, 'Opelucid Gym (zone 121): the dragon statues and the ride (a/1/6/0)'),
     ('ROXIE', 100, 0x021ef0a4, 'Virbank Gym (zones 455, 502): the speakers (a/2/6/4)'),
     ('MARLON', 101, 0x021f0478, 'Humilau Gym (zone 473): the lotus pads and the water (a/2/7/6)'),
+    ('STADIUM', 134, 0x021f09e8, "the World Tournament's stadium (zone 193): its screens and effects (a/2/6/3)"),
 ]
 
 TAGS = {b'BCA0': b'JNT0', b'BTA0': b'SRT0', b'BTP0': b'PAT0', b'BMA0': b'MAT0', b'BVA0': b'VIS0'}
 KIND = {b'BCA0': 'jnt', b'BTA0': 'srt', b'BTP0': 'pat', b'BMA0': 'mat', b'BVA0': 'vis'}
+
+
+B2_STADIUM_EFFECTS = 20     # ov134 0x021eedfc: an entrant's effect, left and right (files 34 + 8 * effect + 4 * side)
+
+
+def stadium_effects(res, objs):
+    """The stadium's objects the overlay loads as it goes, after the setup's 15: per effect and side one
+    object (BMD, then BMA, BCA, BTA: 0x021eedfc), and the Champions' two per side (0x021ef974: files 194 +
+    2 * side with its BCA, 198 + 4 * side with its three)."""
+    def add(files):
+        n = len(res)
+        res.extend((263, f) for f in files)
+        objs.append((n, n, [n + 1 + k for k in range(len(files) - 1)]))
+    for e in range(B2_STADIUM_EFFECTS):
+        for side in range(2):
+            f = 34 + 8 * e + 4 * side
+            add([f, f + 1, f + 2, f + 3])
+    for side in range(2):
+        add([194 + 2 * side, 195 + 2 * side])
+        add([198 + 4 * side + k for k in range(4)])
+
+
+def load_bma(buf):
+    """{material: its alpha (0-31) per frame} of a material animation; its colours never change here. A
+    material's entry: five words - diffuse, ambient, specular, emission, alpha - whose low 16 bits are an
+    offset to a value per frame unless bit 29 says the word holds the value."""
+    b = nitro.blocks(buf).get(b'MAT0')
+    _, it = nitro.read_dict(buf, b + 8)[0]
+    base = b + struct.unpack_from('<I', buf, it)[0]
+    n = struct.unpack_from('<H', buf, base + 4)[0]
+    out = {}
+    for name, e in nitro.read_dict(buf, base + 8):
+        w = struct.unpack_from('<I', buf, e + 16)[0]
+        out[name] = [w & 0x1F] * n if w & 0x20000000 else list(buf[base + (w & 0xFFFF):base + (w & 0xFFFF) + n])
+    return out
 
 
 def frame_count(buf):
@@ -128,6 +164,7 @@ def export_model(name, bmd, anims):
     demos.STEP = 1
     base = demos.write_model(None, None, md, mesh, {}, (0, 0, None), {}, {}, 1, bmd, name=name, out=OUT, texset=texset)
     written = set(base['textures'])
+    groups = demos.LAST_GROUPS
     out = []
     for j, a in enumerate(anims):
         magic = bytes(a[:4])
@@ -158,6 +195,9 @@ def export_model(name, bmd, anims):
                 e['scroll'] = mi['scroll']
             remove(['%s/%s' % (OUT, mi['mesh']), '%s/%s' % (OUT, mi['anim'])]
                    + ['%s/tex/%s' % (OUT, t) for t in mi['textures'] if t not in written])
+        elif magic == b'BMA0':
+            alphas = load_bma(a)
+            e['alpha'] = {gi: alphas[m] for gi, m in enumerate(groups) if any(v != 31 for v in alphas.get(m, []))}
         out.append(e)
     # every texture (the patterns' too), under the model's own name, in the texture set's order
     textures = []
@@ -513,6 +553,8 @@ def write(rom):
     counts, frames = [], []
     for i, (cname, ovnum, addr, what) in enumerate(sets):
         res, objs = MANUAL[cname] if ovnum is None else read_setup(rom, ovnum, addr)
+        if cname == 'STADIUM':
+            stadium_effects(res, objs)
         set_name = cname.lower()
         kinds, models, obj_model = {}, [], []
         for mr, tr, an in objs:

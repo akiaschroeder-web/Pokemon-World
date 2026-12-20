@@ -120,4 +120,22 @@
 	song mus_b2_se_sw_mizugym_01, MUSIC_PLAYER_SE2, 0
 	song mus_b2_se_sw_mizugym_02, MUSIC_PLAYER_SE2, 0
 	song mus_b2_se_sw_shizui, MUSIC_PLAYER_SE2, 0
+	song mus_b2_wbt_fanfare, MUSIC_PLAYER_BGM, 0
+	song mus_b2_se_sw_wbt_01, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_02, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_03, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_04, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_05, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_06, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_09, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_10, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_11, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_12, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_13, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_16, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_17, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_18, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_19, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_21, MUSIC_PLAYER_SE2, 0
+	song mus_b2_se_sw_wbt_22, MUSIC_PLAYER_SE2, 0
 	song mus_b2_erectric_gym_01, MUSIC_PLAYER_BGM, 0

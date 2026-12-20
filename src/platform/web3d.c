@@ -11,6 +11,7 @@
 #ifdef PLATFORM_WEB
 
 #include <emscripten.h>
+#include <string.h>
 #include "global.h"
 #include "bw_script.h"
 #include "bw_rail.h"
@@ -1526,6 +1527,50 @@ void Web3D_SetGimmicks(const void *scene)
 EMSCRIPTEN_KEEPALIVE const void *Web_GetGimmicks(void)
 {
     return sScene.zone ? sGimmickScene : NULL;
+}
+
+// Pictures the game draws onto a gimmick's model in place of one of its textures (the World Tournament
+// stadium's screen shows the entrants' faces and names, src/pw_worlds.c): 4bpp tiles in, RGBA out
+#define GIMMICK_TEXTURES 8
+static struct
+{
+    u32 version, count;
+    struct { char name[32]; u32 w, h; const u32 *rgba; } t[GIMMICK_TEXTURES];
+} sGimmickTex;
+static u32 sGimmickPixels[GIMMICK_TEXTURES][128 * 32];
+
+// name: the texture file's without .png; clear: colour 0 is see-through
+void Web3D_GimmickTexture(const char *name, u32 w, u32 h, const u8 *tiles, const u16 *palette, bool32 clear)
+{
+    u32 i, x, y;
+
+    for (i = 0; i < sGimmickTex.count && strcmp(sGimmickTex.t[i].name, name); i++)
+        ;
+    if (i == GIMMICK_TEXTURES || w * h > ARRAY_COUNT(sGimmickPixels[0]))
+        return;
+    if (i == sGimmickTex.count)
+        sGimmickTex.count++;
+    strncpy(sGimmickTex.t[i].name, name, sizeof(sGimmickTex.t[i].name) - 1);
+    sGimmickTex.t[i].w = w;
+    sGimmickTex.t[i].h = h;
+    sGimmickTex.t[i].rgba = sGimmickPixels[i];
+    for (y = 0; y < h; y++)
+    {
+        for (x = 0; x < w; x++)
+        {
+            u32 b = tiles[(y / 8 * (w / 8) + x / 8) * 32 + y % 8 * 4 + x % 8 / 2], c = x & 1 ? b >> 4 : b & 15, p = palette[c];
+            u32 red = p & 31, green = p >> 5 & 31, blue = p >> 10 & 31;
+
+            sGimmickPixels[i][y * w + x] = clear && c == 0 ? 0 : 0xFF000000 | (red << 3 | red >> 2) | (green << 3 | green >> 2) << 8
+                                         | (blue << 3 | blue >> 2) << 16;
+        }
+    }
+    sGimmickTex.version++;
+}
+
+EMSCRIPTEN_KEEPALIVE const void *Web_GetGimmickTextures(void)
+{
+    return &sGimmickTex;
 }
 
 // the height of the 3D map's ground at world (x, z) (fx32; the converter's samples, unova3d.js)

@@ -183,6 +183,15 @@ var Module = typeof Module !== 'undefined' ? Module : {};
         objs.push({ hidden: s[q], pos: [s[q + 1], s[q + 2], s[q + 3]], yaw: s[q + 4] & 0xFFFF, anims: an });
       }
       PW3D.gimmicks = { set: u[gp], objs: objs };
+      // the pictures drawn onto them (src/platform/web3d.c's Web3D_GimmickTexture): version, count, then per
+      // picture its file's name (32 bytes), width, height, the address of its RGBA
+      var tp = Module._Web_GetGimmickTextures ? Module._Web_GetGimmickTextures() >> 2 : 0, tl = [];
+      for (var t = 0; tp && t < u[tp + 1]; t++) {
+        var tq = tp + 2 + 11 * t, nm = '';
+        for (var b = tq << 2; HEAPU8[b]; b++) nm += String.fromCharCode(HEAPU8[b]);
+        tl.push({ name: nm, w: u[tq + 8], h: u[tq + 9], data: HEAPU8.subarray(u[tq + 10], u[tq + 10] + 4 * u[tq + 8] * u[tq + 9]) });
+      }
+      if (tp) PW3D.setTextures(u[tp], tl);
     }
     PW3D.draw([tx, PW3D.groundHeight(tx, tz), tz], sprites, u[p + 3], u[p + 4], cam3);
   }

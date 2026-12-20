@@ -103,6 +103,9 @@ B2_FIELD_SES = [
     0x6D0, 0x6F0,                        # ov98
     0x886, 0x887, 0x888, 0x889, 0x88A, 0x88C,   # ov99 Opelucid Gym: the dragon (moves, roar, shakes)
     0x87C, 0x87D, 0x8D7,                 # ov101 Humilau Gym: the pads, Marlon's splash
+    # the World Tournament's stadium (zone 193's script 1278, ov134) and its bracket (ov320), src/pw_worlds.c
+    0x4B2, 0x82F, 0x830, 0x831, 0x832, 0x833, 0x834, 0x836, 0x837, 0x838, 0x839, 0x83A, 0x83C, 0x83D, 0x83E, 0x83F,
+    0x841, 0x842,
 ]
 DUMMY_VOICE ='\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0\n'
 NO_DRUM = '\tvoice_keysplit_all voicegroup_dummy @ no drum on this key\n'

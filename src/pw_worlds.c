@@ -48,6 +48,7 @@
 #include "text.h"
 #include "trainer_util.h"
 #include "unova_time_skip.h"
+#include "bw_script.h"
 #include "window.h"
 #include "constants/battle_ai.h"
 #include "constants/battle_partner.h"
@@ -56,10 +57,12 @@
 #include "constants/items.h"
 #include "constants/map_types.h"
 #include "constants/opponents.h"
+#include "constants/pw_worlds.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
 #include "constants/vars.h"
+#include "platform/web3d.h"
 
 #define PWC_SLOTS      128
 #define PWC_PLAYER     0xFF      // the player, in a bracket
@@ -129,6 +132,7 @@ static EWRAM_DATA struct
     bool8 won;
     bool8 crowning;         // the credits are this title's
     bool8 aceFirst; // (testing)
+    u8 left;                // how many Pokémon the player had left in the last match (0: not known)
 } sWorlds = {0};
 static EWRAM_DATA struct Trainer sFoe = {0};
 static EWRAM_DATA struct TrainerMon sFoeMons[PARTY_SIZE] = {0};
@@ -194,8 +198,8 @@ static void ShuffleField(u32 *state, u8 *list, u32 n)
 }
 
 // The whole tournament up to a round: slots[] those left in it, in their brackets' order. If columns isn't NULL, it gets the
-// player's bracket as it has gone so far: eight names, the four left of them, the two left of those
-static u32 Draw(u8 *slots, u32 round, u8 columns[3][8], u32 *bracket)
+// player's bracket from the round base on, as it has gone so far: eight names, the four left of them, the two, the one
+static u32 Draw(u8 *slots, u32 round, u32 base, u8 columns[4][8], u32 *bracket)
 {
     u8 *all = Alloc(PWC_ENTRANTS + 1);
     u32 state = SAVE->seed | 1, n = 0, i, r, left, me = 0;
@@ -221,17 +225,14 @@ static u32 Draw(u8 *slots, u32 round, u8 columns[3][8], u32 *bracket)
     {
         for (me = 0; me < left && slots[me] != PWC_PLAYER; me++)
             ;
-        if (columns != NULL)
+        if (columns != NULL && r >= base && r - base < 4)
         {
-            u32 column = r == PWC_FINAL ? 0 : r % 3, size = r == PWC_FINAL ? 2 : 8 >> column;
+            u32 size = 8 >> (r - base);
 
-            if (column == 0)
-            {
-                memset(columns, PWC_PLAYER - 1, 24);
+            if (r == base)
                 *bracket = me / 8;
-            }
             for (i = 0; i < size; i++)
-                columns[column][i] = slots[me / size * size + i];
+                columns[r - base][i] = slots[me / size * size + i];
         }
         if (r == round)
             break;
@@ -246,7 +247,7 @@ static void FindFoe(void)
 {
     u8 *slots = Alloc(PWC_SLOTS);
 
-    sWorlds.foe = Draw(slots, SAVE->round, NULL, NULL);
+    sWorlds.foe = Draw(slots, SAVE->round, 0, NULL, NULL);
     Free(slots);
 }
 
@@ -379,7 +380,7 @@ void PW_WorldsToStadium(struct ScriptContext *ctx)
     VarSet(VAR_OBJ_GFX_ID_D, sEntrants[sWorlds.foe].gfx);
     // who crowns the Champion: Leon, unless he's the one just beaten
     VarSet(VAR_OBJ_GFX_ID_C, sEntrants[sWorlds.foe].gfx == OBJ_EVENT_GFX_SWSH_PROF_OAK ? OBJ_EVENT_GFX_UNOVA2_OBJ227 : OBJ_EVENT_GFX_SWSH_PROF_OAK);
-    GoTo(MAP_UNOVA2_PWT_Z193, 35, 15);
+    GoTo(MAP_UNOVA2_PWT_Z193, SAVE->round % 3 == 1 ? 31 : 42, 15);     // (Black 2's second round starts in the ring)
     DoWarp();
     ResetInitialPlayerAvatarState();
 }
@@ -589,6 +590,151 @@ void PW_WorldsLine(struct ScriptContext *ctx)
         StringExpandPlaceholders(gStringVar4, line);
 }
 
+// ---------------------------------------------------------------- the stadium, as Black 2's script 1278 runs it
+
+// the kind of entrance an entrant gets: Black 2's are one for a Champion, one for each type and three for the rest
+// (overlay 134 0x021eedfc's numbers)
+static u32 EntranceOf(u32 who)
+{
+    static const u8 sByType[NUMBER_OF_MON_TYPES] =
+    {
+        [TYPE_FIRE] = 1, [TYPE_WATER] = 2, [TYPE_ELECTRIC] = 3, [TYPE_GRASS] = 4, [TYPE_PSYCHIC] = 5, [TYPE_FIGHTING] = 6,
+        [TYPE_POISON] = 7, [TYPE_GROUND] = 8, [TYPE_FLYING] = 9, [TYPE_DRAGON] = 10, [TYPE_BUG] = 11, [TYPE_ROCK] = 12,
+        [TYPE_GHOST] = 13, [TYPE_ICE] = 14, [TYPE_STEEL] = 15, [TYPE_DARK] = 16,
+    };
+    u32 i, type, best = TYPE_NONE, most = 0;
+
+    if (sEntrants[who].rank == 3)
+        return B2_ENTRANCE_CHAMPION;
+    for (type = TYPE_NORMAL; type < NUMBER_OF_MON_TYPES; type++)
+    {
+        u32 n = 0;
+
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            u32 species = sEntrants[who].team[i].species;
+
+            n += gSpeciesInfo[species].types[0] == type || gSpeciesInfo[species].types[1] == type;
+        }
+        if (n > most)
+            most = n, best = type;
+    }
+    if (most < 4 || (best != TYPE_NORMAL && sByType[best] == 0))     // (Black 2 has no Fairy type)
+        return B2_ENTRANCE_WORLD;
+    return sByType[best];
+}
+
+// VAR_0x8004: what the stadium does (B2_STADIUM_* in constants/pw_worlds.h), VAR_0x8005 its value
+void PW_WorldsStadium(struct ScriptContext *ctx)
+{
+    u32 what = gSpecialVar_0x8004, value = gSpecialVar_0x8005;
+    const struct PwWorldsEntrant *foe = &sEntrants[sWorlds.foe];
+    u32 player = PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender);
+
+    switch (what)
+    {
+    case B2_STADIUM_CARD:       // the two on the VS card: the opponent on the left, the player on the right, as they stand
+        PW_WorldsStadiumFace("stadium_m0_wbt_v_kao1", foe->pic);
+        PW_WorldsStadiumFace("stadium_m0_wbt_v_kao2", player);
+        PW_WorldsStadiumName("stadium_m1_wbt_name01", foe->name, 31, FALSE);
+        PW_WorldsStadiumName("stadium_m1_wbt_name02", gSaveBlock2Ptr->playerName, 31, FALSE);
+        break;
+    case B2_STADIUM_WINNER:     // value: the player won
+        PW_WorldsStadiumFace("stadium_m2_wbt_v_kao1", value ? player : foe->pic);
+        PW_WorldsStadiumName("stadium_m3_wbt_name03", value ? gSaveBlock2Ptr->playerName : foe->name, 38, TRUE);
+        break;
+    case B2_STADIUM_ENTRANCE:   // value: the side (0 the opponent's, 1 the player's)
+        BwScript_Stadium(what, value ? (SAVE->titles ? B2_ENTRANCE_CHAMPION : B2_ENTRANCE_WORLD) : EntranceOf(sWorlds.foe), value);
+        return;
+    }
+    BwScript_Stadium(what, value, 0);
+}
+
+static const s32 sCameras[][6] =    // script 1278's: pitch, distance, x, y, z, ticks
+{
+    {3544, 970752, 2801664, 131103, 1081344, 1},    // the right entrance
+    {2008, 1036288, 1515520, 131103, 946176, 146},  // the ring and the screen, as someone walks in
+    {3544, 970752, 208896, 131103, 1081344, 60},    // the left entrance
+    {2008, 1036288, 1515520, 304575, 946176, 1},    // the screen, from higher
+    {2008, 1036288, 1515520, 131103, 946176, 48},
+    {2008, 1036288, 1515520, 131103, 946176, 1},
+    {2008, 1036288, 1515520, 131103, 946176, 78},
+};
+
+static bool8 CameraGo(void)
+{
+    const s32 *c = sCameras[min(gSpecialVar_0x8004, ARRAY_COUNT(sCameras) - 1)];
+
+    if (Web3D_CameraBusy(WEB3D_CAM_INIT))
+        return FALSE;
+    Web3D_CameraBind(FALSE);
+    Web3D_CameraMoveTo(c[0], 0, c[1], c[2], c[3], c[4], c[5]);
+    return TRUE;
+}
+
+// VAR_0x8004: one of them; 0xFF: the field's camera again
+void PW_WorldsCamera(struct ScriptContext *ctx)
+{
+
+    if (gSpecialVar_0x8004 == 0xFF)
+    {
+        Web3D_CameraEnd();
+        return;
+    }
+    Web3D_CameraInit();
+    SetupNativeScript(ctx, CameraGo);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+static bool8 CameraStill(void)
+{
+    return !Web3D_CameraBusy(WEB3D_CAM_MOVE | WEB3D_CAM_INIT);
+}
+
+void PW_WorldsCameraWait(struct ScriptContext *ctx)
+{
+    SetupNativeScript(ctx, CameraStill);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+// VAR_0x8004: one of Black 2's sounds
+void PW_WorldsSound(struct ScriptContext *ctx)
+{
+    u32 song = BwScript_Song(gSpecialVar_0x8004);
+
+    if (song)
+        PlaySE(song);
+}
+
+// the sound of the entrance VAR_0x8005 gets (script 1278 0x17ee)
+void PW_WorldsEntranceSound(struct ScriptContext *ctx)
+{
+    u32 entrance = gSpecialVar_0x8005 ? (SAVE->titles ? B2_ENTRANCE_CHAMPION : B2_ENTRANCE_WORLD) : EntranceOf(sWorlds.foe);
+    u32 song = BwScript_Song(entrance == B2_ENTRANCE_CHAMPION ? 2106 : entrance == B2_ENTRANCE_WORLD ? 2105 : 2098);
+
+    if (song)
+        PlaySE(song);
+}
+
+// VAR_RESULT: the player hasn't won the Championships yet
+void PW_WorldsFirstTitle(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = SAVE->titles == 0;
+}
+
+// VAR_RESULT: which of Black 2's three matches this one is run as: 0 and 1 its first and second round, 2 its final (with
+// the lights and the entrances) - a bracket's final; 3 the Championships' own
+void PW_WorldsMatchKind(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = SAVE->round == PWC_FINAL ? 3 : SAVE->round % 3;
+}
+
+// the opponent walks in from the left entrance, further off than a map's objects are kept (event_object_movement.c)
+bool32 PW_WorldsKeepsActors(void)
+{
+    return (sWorlds.stadium || sWorlds.here) && HereMap() == MAP_UNOVA2_PWT_Z193;
+}
+
 void PW_WorldsFight(struct ScriptContext *ctx)
 {
     const u8 *beaten = sEntrants[sWorlds.foe].beaten;
@@ -614,12 +760,17 @@ void PW_WorldsFight(struct ScriptContext *ctx)
 // VAR_RESULT: 0 lost, 1 won, 2 the title, 3 won the Championships again
 void PW_WorldsFought(struct ScriptContext *ctx)
 {
+    u32 i;
+
     if (sWorlds.battling)
     {
         sWorlds.battling = FALSE;
         sWorlds.won = (gBattleOutcome & ~B_OUTCOME_LINK_BATTLE_RAN) == B_OUTCOME_WON;
         gPwSubwayBattle = FALSE;
         FlagClear(B_FLAG_NO_WHITEOUT);
+        for (i = sWorlds.left = 0; i < PARTY_SIZE; i++)
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HP))
+                sWorlds.left++;
         LoadPlayerParty();
     }
     if (!sWorlds.won)
@@ -694,164 +845,61 @@ bool32 PW_WorldsCreditsOver(void)
     return TRUE;
 }
 
-// ---------------------------------------------------------------- the bracket, full screen
+// ---------------------------------------------------------------- the bracket's screen (src/pw_worlds_screen.c)
 
-#define PAL_TEXT 15
-enum { COLOR_CLEAR, COLOR_WHITE, COLOR_DARK, COLOR_LIGHT, COLOR_RED };
-
-static const struct BgTemplate sBgTemplates[] =
-{
-    { .bg = 0, .charBaseIndex = 2, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0 },
-};
-
-static const struct WindowTemplate sWindows[] =
-{
-    { .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 30, .height = 20, .paletteNum = PAL_TEXT, .baseBlock = 8 },
-    DUMMY_WIN_TEMPLATE,
-};
-
-static const u8 sWhite[3] = {TEXT_COLOR_TRANSPARENT, COLOR_WHITE, COLOR_DARK};
-static const u8 sGray[3] = {TEXT_COLOR_TRANSPARENT, COLOR_LIGHT, COLOR_DARK};
-static const u8 sRed[3] = {TEXT_COLOR_TRANSPARENT, COLOR_RED, COLOR_DARK};
-
-static void MainCB2_Bracket(void)
-{
-    RunTasks();
-    RunTextPrinters();
-    UpdatePaletteFade();
-}
-
-static void VBlankCB_Bracket(void)
-{
-    LoadOam();
-    TransferPlttBuffer();
-}
-
-static void Print(u32 font, u32 x, u32 y, const u8 *color, const u8 *text)
-{
-    AddTextPrinterParameterized4(0, font, x, y, 0, 0, color, TEXT_SKIP_DRAW, text);
-}
-
-#define COLUMN_W 62
-#define ROW_H    16
-#define TOP      26
-
-static u32 NameY(u32 column, u32 i)
-{
-    return TOP + (i << column) * ROW_H + ((1 << column) - 1) * ROW_H / 2;
-}
-
-static void DrawBracket(void)
+// The bracket to show. later FALSE: the one the last match was in (b->more: the player's next match is in another one,
+// which later TRUE gives). The final's two come with the six they left behind: the second brackets' last four each
+void PW_WorldsGetBracket(struct PwWorldsBracket *b, bool32 later)
 {
     u8 *slots = Alloc(PWC_SLOTS);
-    u8 columns[3][8];
-    u32 round = SAVE->round, bracket, column, i, last;
+    u8 columns[4][8];
+    u32 round = SAVE->round, base, bracket, i, c, k;
 
-    Draw(slots, round, columns, &bracket);
-    Free(slots);
-    last = round == PWC_FINAL ? 0 : round % 3;
-    FillWindowPixelBuffer(0, PIXEL_FILL(0));
-    ConvertIntToDecimalStringN(gStringVar1, bracket + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
-    if (round == PWC_FINAL)
-        StringCopy(gStringVar4, COMPOUND_STRING("The World Championships’ final"));
-    else if (round < 3)
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("First stage: bracket {STR_VAR_1} of 16"));
-    else
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Second stage: bracket {STR_VAR_1} of 2"));
-    Print(FONT_NORMAL, 6, 4, sWhite, gStringVar4);
-    for (column = 0; column <= last; column++)
+    memset(b, 0, sizeof(*b));
+    if (!later && round == 3)
     {
-        u32 size = round == PWC_FINAL ? 2 : 8 >> column;
+        base = 0;
+        b->more = TRUE;
+    }
+    else
+    {
+        base = round == PWC_FINAL ? 4 : round / 3 * 3;
+    }
+    Draw(slots, round, base, columns, &bracket);
+    Free(slots);
+    b->decided = round - base;
+    b->shown = round > base ? round - base - 1 : 0xFF;
+    b->last = round == PWC_FINAL;
+    b->seed = SAVE->seed;
+    b->left = sWorlds.left;
+    for (i = 0; i < 8; i++)
+    {
+        u32 who = columns[0][i];
 
-        for (i = 0; i < size; i++)
+        if (who == PWC_PLAYER)
+            b->player = i;
+        b->names[i] = who == PWC_PLAYER ? gSaveBlock2Ptr->playerName : sEntrants[who].name;
+        b->pics[i] = who == PWC_PLAYER ? PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender) : sEntrants[who].pic;
+    }
+    for (c = 0; c < b->decided && c < 3; c++)
+    {
+        for (i = 0; i < 4 >> c; i++)
         {
-            u32 who = columns[column][i], x = 4 + column * COLUMN_W, y = NameY(column, i), up = NameY(column, i ^ 1);
-            const u8 *color = who == PWC_PLAYER ? sRed : sWhite;
-
-            // those who are out
-            if (column < last && columns[column + 1][i / 2] != who)
-                color = sGray;
-            Print(FONT_SMALL, x, y, color, who == PWC_PLAYER ? gSaveBlock2Ptr->playerName : sEntrants[who].name);
-            FillWindowPixelRect(0, PIXEL_FILL(COLOR_LIGHT), x + 50, y + 7, 5, 1);
-            if (i % 2 == 0)
-            {
-                FillWindowPixelRect(0, PIXEL_FILL(COLOR_LIGHT), x + 55, y + 7, 1, up - y + 1);
-                FillWindowPixelRect(0, PIXEL_FILL(COLOR_LIGHT), x + 55, (y + up) / 2 + 7, 5, 1);
-            }
+            for (k = 0; k < 8 && columns[0][k] != columns[c + 1][i]; k++)
+                ;
+            b->winners[c][i] = k;
         }
     }
-    if (round != PWC_FINAL)
-    {
-        u32 x = 4 + 3 * COLUMN_W - 4;
-
-        Print(FONT_SMALL, x, TOP + 50, sGray, round < 3 ? COMPOUND_STRING("To the\nsecond\nstage") : COMPOUND_STRING("To the\nfinal"));
-    }
-    PutWindowTilemap(0);
-    CopyWindowToVram(0, COPYWIN_FULL);
+    ConvertIntToDecimalStringN(gStringVar1, bracket + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringExpandPlaceholders(b->title, b->last ? COMPOUND_STRING("The last eight")
+                           : base == 0 ? COMPOUND_STRING("First stage, bracket {STR_VAR_1} of 16")
+                           : COMPOUND_STRING("Second stage, bracket {STR_VAR_1} of 2"));
 }
 
-static void Task_LeaveBracket(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        FreeAllWindowBuffers();
-        DestroyTask(taskId);
-        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-    }
-}
-
-static void Task_Bracket(u8 taskId)
-{
-    if (!gPaletteFade.active && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON))
-    {
-        PlaySE(SE_SELECT);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = Task_LeaveBracket;
-    }
-}
-
-static void CB2_OpenBracket(void)
-{
-    static const u16 sBackdrop = RGB(4, 5, 11);
-
-    SetVBlankCallback(NULL);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0);
-    SetGpuReg(REG_OFFSET_BG3CNT, 0);
-    SetGpuReg(REG_OFFSET_BG2CNT, 0);
-    SetGpuReg(REG_OFFSET_BG1CNT, 0);
-    SetGpuReg(REG_OFFSET_BG0CNT, 0);
-    DmaFill16(3, 0, VRAM, VRAM_SIZE);
-    DmaFill32(3, 0, OAM, OAM_SIZE);
-    DmaFill16(3, 0, PLTT, PLTT_SIZE);
-    ScanlineEffect_Stop();
-    ResetTasks();
-    ResetSpriteData();
-    ResetPaletteFade();
-    FreeAllSpritePalettes();
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
-    ChangeBgX(0, 0, BG_COORD_SET);
-    ChangeBgY(0, 0, BG_COORD_SET);
-    InitWindows(sWindows);
-    DeactivateAllTextPrinters();
-    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(PAL_TEXT), PLTT_SIZE_4BPP);
-    DrawBracket();
-    LoadPalette(&sBackdrop, 0, PLTT_SIZEOF(1));
-    SetGpuReg(REG_OFFSET_BLDCNT, 0);
-    ShowBg(0);
-    BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-    EnableInterrupts(INTR_FLAG_VBLANK);
-    SetVBlankCallback(VBlankCB_Bracket);
-    SetMainCallback2(MainCB2_Bracket);
-    CreateTask(Task_Bracket, 0);
-}
-
-// (the script has faded the screen out, and waits)
+// (the script has faded the screen out, and waits) VAR_0x8004: what has happened since, as it's shown; else as it stands
 void PW_WorldsBracket(struct ScriptContext *ctx)
 {
-    CleanupOverworldWindowsAndTilemaps();
-    SetMainCallback2(CB2_OpenBracket);
+    PW_WorldsOpenScreen(gSpecialVar_0x8004);
 }
 
 void PW_WorldsItems(struct ScriptContext *ctx)

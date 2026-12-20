@@ -254,7 +254,9 @@ def load_btp(buf):
 
 
 def load_bta(buf):
-    """{material: (frames, u values, v values)} - texture scrolling."""
+    """{material: (u values, v values, angles)} - texture scrolling, in 1/128ths of the texture (the page
+    moves the picture's coordinates by -u / 128, v / 128, as NNS_G3d's Maya texture matrix does: arm9 0x0206aea4),
+    and turning about its middle, in radians ([]: still)."""
     out = {}
     b = nitro.blocks(buf).get(b'SRT0')
     if b is None:
@@ -268,10 +270,14 @@ def load_bta(buf):
             n, flags, off = u16(buf, q), buf[q + 3], u32(buf, q + 4)
             if flags == 16 and k >= 3:
                 chans.append([s16(buf, base + off + 2 * j) / 32.0 for j in range(n)])
+            elif flags == 0 and k >= 3:             # the same, in fx32
+                chans.append([fx32(u32(buf, base + off + 4 * j)) * 128 for j in range(n)])
+            elif flags == 0 and k == 2:             # sine, cosine
+                chans.append([round(math.atan2(s16(buf, base + off + 4 * j), s16(buf, base + off + 4 * j + 2)), 5) for j in range(n)])
             else:
                 chans.append(None)
-        if chans[3] or chans[4]:
-            out[name] = (chans[3], chans[4])
+        if chans[2] or chans[3] or chans[4]:
+            out[name] = (chans[3], chans[4], chans[2])
     return out
 
 
@@ -667,6 +673,8 @@ def write_model(demo, k, md, mesh, curves, vis, pats, srt, frames, bmd, name=Non
             baked.append(struct.pack('<12f', *(m[r][c] for r in range(3) for c in range(4))))
     with open('%s/%s.anim' % (out, name), 'wb') as f:
         f.write(b''.join(baked))
+    global LAST_GROUPS
+    LAST_GROUPS = [g[7] for g in groups]        # each group's material, for gimmicks.py's transparency
     return {'mesh': name + '.bin', 'anim': name + '.anim', 'bones': nb, 'step': STEP, 'textures': textures,
             'draws': draws, 'patterns': patterns,
-            'scroll': {gi: [s[0] or [], s[1] or []] for gi, s in scroll.items()}}
+            'scroll': {gi: [s[0] or [], s[1] or []] + ([s[2]] if s[2] else []) for gi, s in scroll.items()}}

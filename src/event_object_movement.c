@@ -50,6 +50,7 @@
 #include "constants/event_object_movement.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
+#include "pw_worlds.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
@@ -3600,7 +3601,7 @@ void RemoveObjectEventsOutsideView(void)
                 continue;
             // Pokémon World: an actor one of Black's scripts added has no template to come back from
             // (Black's field never drops its actors): kept while off screen
-            if (BwScript_IsDynActor(objectEvent->localId))
+            if (BwScript_IsDynActor(objectEvent->localId) || PW_WorldsKeepsActors())   // (or far off in the stadium)
                 continue;
 
             RemoveObjectEventIfOutsideView(objectEvent);

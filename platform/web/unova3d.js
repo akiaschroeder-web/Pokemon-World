@@ -26,8 +26,8 @@
 
   var VS = [
     'attribute vec3 aPos; attribute vec2 aUV; attribute vec4 aCol;',
-    'uniform mat4 uMVP; uniform vec3 uOffset; varying vec2 vUV; varying vec4 vCol;',
-    'void main() { gl_Position = uMVP * vec4(aPos * 0.125 + uOffset, 1.0); vUV = aUV; vCol = aCol; }'].join('\n');
+    'uniform mat4 uMVP; uniform vec3 uOffset; uniform vec2 uUVOff; varying vec2 vUV; varying vec4 vCol;',
+    'void main() { gl_Position = uMVP * vec4(aPos * 0.125 + uOffset, 1.0); vUV = aUV + uUVOff; vCol = aCol; }'].join('\n');
   var FS = [
     'precision mediump float; varying vec2 vUV; varying vec4 vCol;',
     'uniform sampler2D uTex; uniform float uTextured; uniform float uAlpha; uniform float uAlphaTest;',
@@ -235,6 +235,19 @@
   function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
   function norm(a) { var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
 
+  // a map's own moving textures (Black 2's a/0/6/8): map_scroll.json, texture set -> texture -> [u, v], 1/128ths of a
+  // texture per 30 fps tick. Only the World Tournament's stadium has its set there (bw/b2_worldscreen.py).
+  var mapScrolls = null;
+  function mapScroll(c, g) {
+    if (PW3D.base !== 'unova2/' || g.tex === 0xFFFF) return null;
+    if (!mapScrolls) {
+      mapScrolls = {};
+      fetch(PW3D.base + 'gimmicks/map_scroll.json').then(function (r) { return r.json(); }).then(function (j) { mapScrolls = j; }).catch(function () {});
+    }
+    var set = mapScrolls[c.info.mapTextures[0]];
+    return (set && set[c.info.textures[g.tex].name]) || null;
+  }
+
   PW3D.camera = null;     // the last camera: {eye, at, mvp}
 
   // The camera comes from the game (cam3: eye, at in world units, halfFov a BW angle), which models
@@ -281,7 +294,7 @@
     gl.uniformMatrix4fv(gl.getUniformLocation(prog, 'uMVP'), false, mvp);
     var aPos = gl.getAttribLocation(prog, 'aPos'), aUV = gl.getAttribLocation(prog, 'aUV'), aCol = gl.getAttribLocation(prog, 'aCol');
     var uTextured = gl.getUniformLocation(prog, 'uTextured'), uAlpha = gl.getUniformLocation(prog, 'uAlpha'),
-      uAlphaTest = gl.getUniformLocation(prog, 'uAlphaTest'), uOffset = gl.getUniformLocation(prog, 'uOffset');
+      uAlphaTest = gl.getUniformLocation(prog, 'uAlphaTest'), uOffset = gl.getUniformLocation(prog, 'uOffset'), uMapUV = gl.getUniformLocation(prog, 'uUVOff');
     gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aUV); gl.enableVertexAttribArray(aCol);
     gl.enable(gl.DEPTH_TEST);
     gl.frontFace(gl.CCW);
@@ -303,6 +316,8 @@
           if (g.cull === 0) gl.disable(gl.CULL_FACE);
           else { gl.enable(gl.CULL_FACE); gl.cullFace(g.cull === 1 ? gl.BACK : gl.FRONT); }
           if (g.gltex) { gl.bindTexture(gl.TEXTURE_2D, g.gltex); gl.uniform1f(uTextured, 1); } else gl.uniform1f(uTextured, 0);
+          var sc = mapScroll(c, g), st = Math.floor(propFrame / 2);
+          gl.uniform2f(uMapUV, sc && sc[0].length ? -sc[0][st % sc[0].length] / 128 : 0, sc && sc[1].length ? sc[1][st % sc[1].length] / 128 : 0);
           gl.uniform1f(uAlpha, g.alpha);
           gl.uniform1f(uAlphaTest, translucent ? 0.02 : 0.5);
           if (translucent) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
@@ -411,10 +426,11 @@
   // (3x4 rows per bone, every `step` frames). Each draw call has its own list of up to 60 bones.
   var DVS = [
     'attribute vec3 aPos; attribute float aBone; attribute vec2 aUV; attribute vec4 aCol;',
-    'uniform mat4 uVP; uniform vec4 uBones[180]; uniform vec2 uUVOff; varying vec2 vUV; varying vec4 vCol;',
+    'uniform mat4 uVP; uniform vec4 uBones[180]; uniform vec2 uUVOff; uniform vec2 uUVRot; varying vec2 vUV; varying vec4 vCol;',
     'void main() { int i = int(aBone) * 3; vec4 p = vec4(aPos, 1.0);',
     '  vec3 w = vec3(dot(uBones[i], p), dot(uBones[i + 1], p), dot(uBones[i + 2], p));',
-    '  gl_Position = uVP * vec4(w, 1.0); vUV = aUV + uUVOff; vCol = aCol; }'].join('\n');
+    '  gl_Position = uVP * vec4(w, 1.0); vec2 t = aUV - 0.5;',
+    '  vUV = vec2(t.x * uUVRot.x - t.y * uUVRot.y, t.x * uUVRot.y + t.y * uUVRot.x) + 0.5 + uUVOff; vCol = aCol; }'].join('\n');
   var demoProg = null, demos = {};
 
   // a model with baked bone matrices (bw/demos.py's write_model): mesh PWD1 + .anim
@@ -438,6 +454,29 @@
     });
   }
 
+  // pictures the game draws itself onto a model (the World Tournament stadium's screen: the entrants' faces
+  // and names). PW3D.setTextures(version, [{name, w, h, data}]): name ends a texture file's name
+  var gameTex = {}, gameTexVersion = 0;
+  PW3D.setTextures = function (version, list) {
+    if (!gl || version === gameTexVersion) return;
+    gameTexVersion = version;
+    Object.keys(gameTex).forEach(function (k) { gl.deleteTexture(gameTex[k]); });
+    gameTex = {};
+    list.forEach(function (t) {
+      var x = gameTex[t.name] = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, x);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, t.w, t.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, t.data);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    });
+  };
+  function gameTexture(url) {
+    if (url.indexOf('/stadium_') < 0) return null;
+    return gameTex[url.slice(url.lastIndexOf('/') + 1, -4)] || null;
+  }
+
   // draws models: list of {model, frame, vp} (vp: the full view-projection-world matrix)
   var modelPalette = null;
   function drawModels(list) {
@@ -449,7 +488,7 @@
     var uVP = gl.getUniformLocation(demoProg, 'uVP');
     var aPos = gl.getAttribLocation(demoProg, 'aPos'), aBone = gl.getAttribLocation(demoProg, 'aBone'),
       aUV = gl.getAttribLocation(demoProg, 'aUV'), aCol = gl.getAttribLocation(demoProg, 'aCol');
-    var uBones = gl.getUniformLocation(demoProg, 'uBones'), uUVOff = gl.getUniformLocation(demoProg, 'uUVOff'),
+    var uBones = gl.getUniformLocation(demoProg, 'uBones'), uUVOff = gl.getUniformLocation(demoProg, 'uUVOff'), uUVRot = gl.getUniformLocation(demoProg, 'uUVRot'),
       uTextured = gl.getUniformLocation(demoProg, 'uTextured'), uAlpha = gl.getUniformLocation(demoProg, 'uAlpha'),
       uAlphaTest = gl.getUniformLocation(demoProg, 'uAlphaTest'), uLight = gl.getUniformLocation(demoProg, 'uLight');
     [aPos, aBone, aUV, aCol].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
@@ -473,8 +512,13 @@
         gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 28, 16);
         gl.vertexAttribPointer(aCol, 4, gl.UNSIGNED_BYTE, true, 28, 24);
         m.groups.forEach(function (grp, gi) {
-          var translucent = (grp.flags & 2) !== 0;
-          if (translucent !== pass) return;
+          var translucent = (grp.flags & 2) !== 0, alpha = grp.alpha;
+          // a material animation (BMA0): the polygons' transparency at its frame (0: not drawn)
+          (it.alphas || []).forEach(function (aa) {
+            var al = aa[0][gi];
+            if (al) { alpha = al[Math.min(al.length - 1, Math.floor(aa[1]))]; if (alpha < 31) translucent = true; }
+          });
+          if (translucent !== pass || !alpha) return;
           var bones = info.draws[gi] || [];
           for (var b = 0; b < bones.length && b < 60; b++) {
             var a0 = (k0 * nb + bones[b]) * 12, a1 = (k1 * nb + bones[b]) * 12;
@@ -492,22 +536,23 @@
             var pt = pp[0][gi];
             if (pt) for (var p2 = 0; p2 < pt.length; p2++) if (pt[p2][0] <= pp[1]) ti = pt[p2][1];
           });
-          var sc = info.scroll[gi], uo = 0, vo = 0;
+          var sc = info.scroll[gi], uo = 0, vo = 0, turn = 0;
           if (sc) { if (sc[0].length) uo = sc[0][Math.floor(f) % sc[0].length]; if (sc[1].length) vo = sc[1][Math.floor(f) % sc[1].length]; }
           (it.scrolls || []).forEach(function (ss) {
             var s2 = ss[0][gi], sf = Math.floor(ss[1]);
-            if (s2) { if (s2[0].length) uo = s2[0][sf % s2[0].length]; if (s2[1].length) vo = s2[1][sf % s2[1].length]; }
+            if (s2) { if (s2[0].length) uo = s2[0][sf % s2[0].length]; if (s2[1].length) vo = s2[1][sf % s2[1].length]; if (s2[2]) turn = s2[2][sf % s2[2].length]; }
           });
-          gl.uniform2f(uUVOff, uo, vo);
-          var tex = ti !== 0xFFFF && m.tex[ti] ? texture(m.tex[ti], grp.ws, grp.wt) : null;
+          // the files keep 1/128ths of a texture; Black moves the coordinates by -u, v (arm9 0x0206aea4 in Black 2)
+          gl.uniform2f(uUVOff, -uo / 128, vo / 128); gl.uniform2f(uUVRot, Math.cos(turn), Math.sin(turn));
+          var tex = ti !== 0xFFFF && m.tex[ti] ? gameTexture(m.tex[ti]) || texture(m.tex[ti], grp.ws, grp.wt) : null;
           if (tex && !(tex instanceof WebGLTexture)) return;     // still loading
           gl.uniform1f(uTextured, tex ? 1 : 0);
           if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); }
-          gl.uniform1f(uAlpha, grp.alpha / 31);
+          gl.uniform1f(uAlpha, alpha / 31);
           // Black's lit battle models (bw/battlebg.py): colours baked at half scale, times twice the light
           var lc = it.light || [1, 1, 1];
           gl.uniform3fv(uLight, info.lit && info.lit[gi] ? [2 * lc[0], 2 * lc[1], 2 * lc[2]] : [1, 1, 1]);
-          gl.uniform1f(uAlphaTest, (grp.flags & 1) ? 0.5 : 0.0);
+          gl.uniform1f(uAlphaTest, (grp.flags & 1) ? 0.5 * alpha / 31 : 0.0);
           if (grp.cull === 0) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(grp.cull === 1 ? gl.BACK : grp.cull === 2 ? gl.FRONT : gl.FRONT_AND_BACK); }
           if (translucent) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
           else { gl.disable(gl.BLEND); gl.depthMask(true); }
@@ -681,7 +726,7 @@
     var list = [];
     g.objs.forEach(function (o, k) {
       if (o.hidden || k >= s.objs.length) return;
-      var mk = s.models[s.objs[k]], it = { model: mk.model, frame: 0, pats: [], scrolls: [] };
+      var mk = s.models[s.objs[k]], it = { model: mk.model, frame: 0, pats: [], scrolls: [], alphas: [] };
       mk.anims.forEach(function (a, j) {
         var st = o.anims[j];
         if (!st || !st[0]) return;
@@ -690,6 +735,7 @@
         else if (a.kind === 'vis' && mk.joints[j] && !it.vis) { it.vis = mk.joints[j]; it.visStep = a.step || 1; it.visFrame = f; }
         else if (a.kind === 'pat' && a.patterns) it.pats.push([a.patterns, f]);
         else if (a.kind === 'srt' && a.scroll) it.scrolls.push([a.scroll, f]);
+        else if (a.kind === 'mat' && a.alpha) it.alphas.push([a.alpha, f]);
       });
       var c = Math.cos(o.yaw * Math.PI / 32768), sn = Math.sin(o.yaw * Math.PI / 32768);
       it.vp = mul(mvp, new Float32Array([c, 0, -sn, 0, 0, 1, 0, 0, sn, 0, c, 0, o.pos[0] / 4096, o.pos[1] / 4096, o.pos[2] / 4096, 1]));

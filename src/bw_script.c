@@ -180,6 +180,7 @@ bool32 BwScript_IsB2(void)
 #define BW_TR_COUNT (BW_B2 ? UNOVA2_TRAINERS_COUNT : UNOVA_TRAINERS_COUNT)
 #define BW_G(n) (BW_B2 ? gB2##n : gBw##n)
 #include "easy_chat.h"
+#include "constants/pw_worlds.h"
 #include "data/bw_easy_chat.h"   // gBwEasyChatWords: Black's easy chat words as ours (bw/easychat.py)
 #include "data/bw_param_sizes.h"     // sBwParamSizes[opcode]: parameter sizes (1, 2, 4), 0-terminated
 

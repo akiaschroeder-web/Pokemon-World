@@ -9302,6 +9302,257 @@ voice_group b2_se_sw_shizui
 	voice_directsound 60, 0, DirectSoundWaveData_b2_2143_1_60, 255, 0, 255, 223
 
 
+@ SEQ_BGM_WBT_FANFARE (bank 1190)
+voice_group b2_wbt_fanfare
+	voice_keysplit voicegroup_b2_wbt_fanfare_s0, keysplit_b2_wbt_fanfare_s0
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_1_43, 175, 235, 255, 205
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_13_36, 255, 28, 227, 177
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_3_40, 255, 0, 255, 177
+	voice_keysplit voicegroup_b2_wbt_fanfare_s4, keysplit_b2_wbt_fanfare_s4
+	voice_keysplit voicegroup_b2_wbt_fanfare_s5, keysplit_b2_wbt_fanfare_s5
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_19_46, 255, 244, 0, 205
+	voice_keysplit_all voicegroup_b2_wbt_fanfare_d7
+
+voice_group b2_wbt_fanfare_s0
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_21_43, 255, 235, 210, 205
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_20_52, 255, 235, 210, 205
+	.global keysplit_b2_wbt_fanfare_s0
+keysplit_b2_wbt_fanfare_s0:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+voice_group b2_wbt_fanfare_s4
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_18_60, 255, 235, 191, 205
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_17_69, 255, 235, 191, 205
+	.global keysplit_b2_wbt_fanfare_s4
+keysplit_b2_wbt_fanfare_s4:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+voice_group b2_wbt_fanfare_s5
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_23_60, 255, 241, 210, 205
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_22_69, 255, 241, 210, 205
+	.global keysplit_b2_wbt_fanfare_s5
+keysplit_b2_wbt_fanfare_s5:
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+voice_group b2_wbt_fanfare_d7
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_directsound 26, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 27, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 28, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 29, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 30, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 31, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 32, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 33, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 34, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 35, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 36, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 37, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 38, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 39, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 40, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 41, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 42, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 43, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 44, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 45, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 46, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 47, 0, DirectSoundWaveData_b2_1190_16_26, 255, 0, 227, 84
+	voice_directsound 48, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 49, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 50, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 51, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 52, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 53, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 54, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 55, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 56, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 57, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 58, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 59, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1190_6_48, 255, 246, 0, 213
+	voice_directsound 61, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 62, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 63, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 64, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 65, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 66, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 67, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 68, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 69, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 70, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 71, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 72, 0, DirectSoundWaveData_b2_1190_4_61, 255, 241, 0, 213
+	voice_directsound 73, 0, DirectSoundWaveData_b2_1190_4_73, 255, 241, 0, 213
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+	voice_keysplit_all voicegroup_dummy @ no drum on this key
+
+@ SEQ_SE_SW_WBT_01 (bank 2014)
+voice_group b2_se_sw_wbt_01
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2014_0_48, 255, 0, 255, 0
+
+
+@ SEQ_SE_SW_WBT_02 (bank 2012)
+voice_group b2_se_sw_wbt_02
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2012_1_48, 255, 0, 255, 177
+
+
+@ SEQ_SE_SW_WBT_03 (bank 2013)
+voice_group b2_se_sw_wbt_03
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2013_0_48, 255, 0, 255, 235
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2013_1_48, 255, 0, 255, 177
+
+
+@ SEQ_SE_SW_WBT_04 (bank 2015)
+voice_group b2_se_sw_wbt_04
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2015_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_05 (bank 1675)
+voice_group b2_se_sw_wbt_05
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1675_0_60, 255, 0, 191, 194
+
+
+@ SEQ_SE_SW_WBT_06 (bank 1772)
+voice_group b2_se_sw_wbt_06
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1772_0_60, 255, 0, 255, 194
+	voice_directsound 60, 0, DirectSoundWaveData_b2_1772_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_SW_WBT_09 (bank 2017)
+voice_group b2_se_sw_wbt_09
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2017_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_10 (bank 2018)
+voice_group b2_se_sw_wbt_10
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2018_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_11 (bank 2019)
+voice_group b2_se_sw_wbt_11
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2019_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_12 (bank 2020)
+voice_group b2_se_sw_wbt_12
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2020_0_60, 255, 0, 255, 223
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2020_1_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_13 (bank 2021)
+voice_group b2_se_sw_wbt_13
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2021_0_60, 255, 0, 255, 223
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2021_1_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_16 (bank 2023)
+voice_group b2_se_sw_wbt_16
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2023_0_60, 255, 0, 255, 223
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2023_1_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_17 (bank 2024)
+voice_group b2_se_sw_wbt_17
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2024_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_18 (bank 2025)
+voice_group b2_se_sw_wbt_18
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2025_0_60, 255, 0, 255, 223
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2025_1_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_19 (bank 2026)
+voice_group b2_se_sw_wbt_19
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2026_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_21 (bank 2028)
+voice_group b2_se_sw_wbt_21
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2028_0_60, 255, 0, 255, 223
+
+
+@ SEQ_SE_SW_WBT_22 (bank 2029)
+voice_group b2_se_sw_wbt_22
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2029_1_60, 255, 0, 255, 223
+	voice_directsound 60, 0, DirectSoundWaveData_b2_2029_0_60, 255, 0, 255, 223
+
+
 @ SEQ_BGM_ERECTRIC_GYM_01 (bank 1209)
 voice_group b2_erectric_gym_01
 	voice_directsound 60, 0, DirectSoundWaveData_b2_1209_4_26, 255, 0, 255, 0

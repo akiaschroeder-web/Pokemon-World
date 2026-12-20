@@ -126,8 +126,26 @@
 #define MUS_B2_SE_SW_MIZUGYM_01          (B2_SONGS_START + 117)
 #define MUS_B2_SE_SW_MIZUGYM_02          (B2_SONGS_START + 118)
 #define MUS_B2_SE_SW_SHIZUI              (B2_SONGS_START + 119)
-#define MUS_B2_ERECTRIC_GYM_01           (B2_SONGS_START + 120)
-#define B2_SONGS_END (B2_SONGS_START + 120)
+#define MUS_B2_WBT_FANFARE               (B2_SONGS_START + 120)
+#define MUS_B2_SE_SW_WBT_01              (B2_SONGS_START + 121)
+#define MUS_B2_SE_SW_WBT_02              (B2_SONGS_START + 122)
+#define MUS_B2_SE_SW_WBT_03              (B2_SONGS_START + 123)
+#define MUS_B2_SE_SW_WBT_04              (B2_SONGS_START + 124)
+#define MUS_B2_SE_SW_WBT_05              (B2_SONGS_START + 125)
+#define MUS_B2_SE_SW_WBT_06              (B2_SONGS_START + 126)
+#define MUS_B2_SE_SW_WBT_09              (B2_SONGS_START + 127)
+#define MUS_B2_SE_SW_WBT_10              (B2_SONGS_START + 128)
+#define MUS_B2_SE_SW_WBT_11              (B2_SONGS_START + 129)
+#define MUS_B2_SE_SW_WBT_12              (B2_SONGS_START + 130)
+#define MUS_B2_SE_SW_WBT_13              (B2_SONGS_START + 131)
+#define MUS_B2_SE_SW_WBT_16              (B2_SONGS_START + 132)
+#define MUS_B2_SE_SW_WBT_17              (B2_SONGS_START + 133)
+#define MUS_B2_SE_SW_WBT_18              (B2_SONGS_START + 134)
+#define MUS_B2_SE_SW_WBT_19              (B2_SONGS_START + 135)
+#define MUS_B2_SE_SW_WBT_21              (B2_SONGS_START + 136)
+#define MUS_B2_SE_SW_WBT_22              (B2_SONGS_START + 137)
+#define MUS_B2_ERECTRIC_GYM_01           (B2_SONGS_START + 138)
+#define B2_SONGS_END (B2_SONGS_START + 138)
 
 // For the debug menu's sound test
 #define B2_SOUND_LIST_BGM \
@@ -251,6 +269,24 @@
     X(MUS_B2_SE_SW_MIZUGYM_01) \
     X(MUS_B2_SE_SW_MIZUGYM_02) \
     X(MUS_B2_SE_SW_SHIZUI) \
+    X(MUS_B2_WBT_FANFARE) \
+    X(MUS_B2_SE_SW_WBT_01) \
+    X(MUS_B2_SE_SW_WBT_02) \
+    X(MUS_B2_SE_SW_WBT_03) \
+    X(MUS_B2_SE_SW_WBT_04) \
+    X(MUS_B2_SE_SW_WBT_05) \
+    X(MUS_B2_SE_SW_WBT_06) \
+    X(MUS_B2_SE_SW_WBT_09) \
+    X(MUS_B2_SE_SW_WBT_10) \
+    X(MUS_B2_SE_SW_WBT_11) \
+    X(MUS_B2_SE_SW_WBT_12) \
+    X(MUS_B2_SE_SW_WBT_13) \
+    X(MUS_B2_SE_SW_WBT_16) \
+    X(MUS_B2_SE_SW_WBT_17) \
+    X(MUS_B2_SE_SW_WBT_18) \
+    X(MUS_B2_SE_SW_WBT_19) \
+    X(MUS_B2_SE_SW_WBT_21) \
+    X(MUS_B2_SE_SW_WBT_22) \
     X(MUS_B2_ERECTRIC_GYM_01) \
 
 

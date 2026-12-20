@@ -25,7 +25,8 @@
 // level rule beyond "set to" (ours sets every member to the level, up or down, like the Battle Subway);
 // that the first visit must be won to go on (ours: a loss can be retried). Not here yet: Rental, Mix, Type
 // Expert, Rental Master, Mix Master and Download tournaments; Triple and Rotation battles (the expansion
-// engine has no such battles); the stadium (zone 193), its bracket screen and the PWT music.
+// engine has no such battles); the PWT's music. The stadium (zone 193), its screen and effects and the bracket screen are
+// the World Championships' for now (src/pw_worlds.c, src/pw_worlds_screen.c, bw_cmds_b.inc B2Stadium*).
 
 #ifdef BW_CMDS_HELPERS
 #include "data/b2_pwt.h"
