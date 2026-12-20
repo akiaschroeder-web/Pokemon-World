@@ -1,5 +1,6 @@
 #include "global.h"
 #include "bike.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -1195,7 +1196,8 @@ static enum Collision GetBikeCollisionAt(struct ObjectEvent *objectEvent, s16 x,
     if (collision > COLLISION_OBJECT_EVENT)
         return collision;
 
-    if (collision == COLLISION_NONE && IsRunningDisallowedByMetatile(metatileBehavior))
+    if (collision == COLLISION_NONE && IsRunningDisallowedByMetatile(metatileBehavior)
+     && !(OW_FLAG_NO_COLLISION != 0 && FlagGet(OW_FLAG_NO_COLLISION)))   // Pokémon World: No Clip
         collision = COLLISION_IMPASSABLE;
 
     if (collision)

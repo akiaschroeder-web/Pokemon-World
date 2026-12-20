@@ -403,7 +403,7 @@ static bool32 CurvePos(const struct BwRail *R, s32 li, s32 front16, s32 len16, s
 
 // ---- rail work: a spot on the rail and a step in progress (Black's 0x7C-byte rail work) -------
 
-struct RailLoc { u16 index; u8 kind; u8 key; s16 side; u16 front; };
+struct RailLoc { u16 index; u8 kind; u8 key; s16 side; u16 front; s16 over; };   // over: ours, No Clip: tiles past an end of the line (< 0: before its start)
 
 struct RailWork
 {
@@ -419,6 +419,11 @@ struct RailWork
     s32 pos[3];                     // +56
     s32 pos0[3];                    // +68
     struct RailLoc loc, prevLoc;    // +92, +100
+    // Pokémon World, the debug menu's No Clip: a step off the rail's width or past its end
+    bool8 freeStep;
+    s32 over;                       // units past an end (RailLoc.over * 16)
+    s32 freePos[3];
+    struct RailLoc freeTo;
 };
 
 static const u8 sSpeedUnits[5] = {1, 2, 4, 8, 16};   // 0x021de298
@@ -442,11 +447,22 @@ static u8 BwDirOf(u8 ourDir)
     }
 }
 
+static s32 Abs32(s32 v) { return v < 0 ? -v : v; }
+
 static void RailCalcPos(struct RailWork *W)            // 0x021b91f8
 {
     s32 p[3];
     if (CurvePos(sRail, W->line, W->front, W->len, W->side, p))
+    {
+        if (W->over && W->len >= 16)                   // Pokémon World, No Clip: straight on past the end
+        {
+            s32 q[3], i;
+            CurvePos(sRail, W->line, W->over > 0 ? W->front - 16 : W->front + 16, W->len, W->side, q);
+            for (i = 0; i < 3; i++)
+                p[i] += (p[i] - q[i]) / 16 * Abs32(W->over);
+        }
         memcpy(W->pos, p, sizeof(p));
+    }
 }
 
 static void RailSetLine(struct RailWork *W, s32 li, u8 key, s32 front, s32 side, s32 len, s32 width)   // 0x021b8658
@@ -470,6 +486,8 @@ static bool32 RailSetLocation(struct RailWork *W, const struct RailLoc *loc)   /
     W->moving = FALSE;                                 // 0x021b9164: the work starts afresh
     W->progress = 0;
     W->moved = FALSE;
+    W->freeStep = FALSE;
+    W->over = 0;
     if (loc->kind == 0)
     {
         const struct BwRailPoint *P;
@@ -521,6 +539,7 @@ static void RailLocFromWork(const struct RailWork *W, struct RailLoc *out)    //
     out->key = W->key;
     out->side = W->side / 16;
     out->front = W->front / 16;
+    out->over = W->over / 16;
 }
 
 static bool32 RailLocValid(const struct RailLoc *loc)     // 0x021b7de0
@@ -572,8 +591,6 @@ static s32 LineAt(const struct BwRailPoint *P, u8 key)    // 0x021b8514: the lin
             return (P->line[i] == 0xFFFF) ? -1 : P->line[i];
     return -1;
 }
-
-static s32 Abs32(s32 v) { return v < 0 ? -v : v; }
 
 static u8 RailEnter(struct RailWork *W, s32 n, u8 key, s32 f, s32 s)    // 0x021b854c
 {
@@ -785,6 +802,33 @@ static bool32 RailStartStep(struct RailWork *W, u8 speed, u8 key)    // 0x021b80
     return TRUE;
 }
 
+// Pokémon World, No Clip: a step off the rail goes straight to its spot (FreeNext)
+static void FreeStepTick(struct RailWork *W)
+{
+    const struct RailLoc to = W->freeTo;
+    s32 i, k = W->progress < 16 ? W->progress : 16;
+    for (i = 0; i < 3; i++)
+        W->pos[i] = W->pos0[i] + (W->freePos[i] - W->pos0[i]) / 16 * k;
+    W->moved = TRUE;
+    if (to.index == W->line)                               // the camera goes by these
+    {
+        W->front = (W->loc.front << 4) + (to.front - W->loc.front) * k;
+        W->side = (W->loc.side << 4) + (to.side - W->loc.side) * k;
+    }
+    if (k < 16)
+        return;
+    W->moving = FALSE;
+    W->freeStep = FALSE;
+    RailSetLine(W, to.index, to.key, to.front << 4, to.side << 4, sRail->lines[to.index].len << 4,
+                RailWidth(sRail, to.index, to.front << 4, sRail->lines[to.index].len << 4));
+    W->over = to.over << 4;
+    W->lastKey = to.key;
+    RailCalcPos(W);
+    W->prevLoc = W->loc;
+    W->loc = to;
+    memcpy(W->pos0, W->pos, sizeof(W->pos));
+}
+
 static void RailTick(struct RailWork *W)                  // 0x021b810c
 {
     s32 step, m;
@@ -794,6 +838,11 @@ static void RailTick(struct RailWork *W)                  // 0x021b810c
         return;
     step = sSpeedUnits[W->speed];
     W->progress += step;
+    if (W->freeStep)
+    {
+        FreeStepTick(W);
+        return;
+    }
     r = RailStepOnLine(W, W->stepKey, step);
     if (r)
     {
@@ -981,6 +1030,8 @@ static struct RailActor *ActorOfObj(const struct ObjectEvent *obj)
 }
 
 // Black's world (units) -> this map's pixel position
+static bool32 FindRailLocNear(const s32 *pos, u8 dir, s32 dyMax, struct RailLoc *out);
+
 static void WorldToMapPx(const s32 *pos, s32 *mx, s32 *mz)
 {
     s16 ox, oy;
@@ -1066,6 +1117,8 @@ static void ActorAnim(struct RailActor *a, struct ObjectEvent *obj)
     case ANIM_RUN:    anim = GetRunningDirectionAnimNum(d); break;
     default:          anim = GetFaceDirectionAnimNum(d); break;
     }
+    if (GetObjectEventGraphicsInfo(obj->graphicsId)->inanimate)   // an item ball: one picture, no directions
+        anim = 0;
     StartSpriteAnimIfDifferent(sprite, anim);
     sprite->animPaused = FALSE;
     obj->facingDirection = sOurDir[a->facing & 3];
@@ -1083,14 +1136,84 @@ static void RailPlaySE(u16 bwSound, u16 fallback)
     PlaySE(song ? song : fallback);
 }
 
+static bool32 NoClip(const struct RailActor *a)      // Pokémon World: the debug menu's No Clip
+{
+    return a->localId == LOCALID_PLAYER && FlagGet(FLAG_PW_DEBUG_NO_CLIP);
+}
+
+static bool32 RailLocFree(const struct RailLoc *loc)
+{
+    return loc->over != 0 || !RailLocValid(loc);
+}
+
+// No Clip's next spot where the rail itself has none: a tile on across the line's side or past its end,
+// or the rail spot there if another line passes. FALSE at the edge of the map
+static bool32 FreeNext(const struct RailActor *a, u8 dir, struct RailLoc *out, s32 *pos)
+{
+    const struct RailLoc *cur = &a->w.loc;
+    const struct BwRailLine *L;
+    struct RailLoc n = *cur, on;
+    struct RailWork w;
+    u8 key = sDirKey[dir & 3];
+    s32 mx, mz;
+    if (cur->kind != 1 || cur->index >= sRail->nLines)
+        return FALSE;
+    L = &sRail->lines[cur->index];
+    n.key = key;
+    if (key == L->key)
+    {
+        if (n.over < 0 || n.front >= L->len)
+            n.over++;
+        else
+            n.front++;
+    }
+    else if (key == KeyOpp(L->key))
+    {
+        if (n.over > 0 || n.front == 0)
+            n.over--;
+        else
+            n.front--;
+    }
+    else if (key == KeyCw(L->key))
+        n.side++;
+    else
+        n.side--;
+    memset(&w, 0, sizeof(w));
+    RailSetLine(&w, n.index, key, n.front << 4, n.side << 4, L->len << 4, 0);
+    w.over = n.over << 4;
+    memcpy(w.pos, a->w.pos, sizeof(w.pos));
+    RailCalcPos(&w);
+    if (RailLocFree(&n) && FindRailLocNear(w.pos, dir, 24, &on) && RailWorldOf(&on, pos))
+    {
+        // only a spot that takes us on that way
+        s32 ax = (w.pos[0] - a->w.pos[0]) >> 12, az = (w.pos[2] - a->w.pos[2]) >> 12;
+        s32 bx = (pos[0] - a->w.pos[0]) >> 12, bz = (pos[2] - a->w.pos[2]) >> 12;
+        if (ax * bx + az * bz >= 64)
+        {
+            *out = on;
+            return TRUE;
+        }
+    }
+    WorldToMapPx(w.pos, &mx, &mz);
+    if (mx < 0 || mz < 0 || mx >= gMapHeader.mapLayout->width * 16 || mz >= gMapHeader.mapLayout->height * 16)
+        return FALSE;
+    memcpy(pos, w.pos, sizeof(w.pos));
+    *out = n;
+    return TRUE;
+}
+
 static void StartWalk(struct RailActor *a, u8 dir, s32 ticks, u8 anim)
 {
+    struct RailLoc n;
     a->code = CODE_WALK;
     a->codeDir = dir;
     a->facing = dir;
     a->ticks = a->total = ticks;
     a->anim = anim;
     RailStartStep(&a->w, SpeedOfTicks(ticks), sDirKey[dir & 3]);
+    if (NoClip(a) && !a->listLen && (RailLocFree(&a->w.loc) || !RailSimulate(&a->w.loc, sDirKey[dir & 3], &n))
+     && FreeNext(a, dir, &a->w.freeTo, a->w.freePos))
+        a->w.freeStep = TRUE;
 }
 
 static void StartCode(struct RailActor *a, u16 code)
@@ -1331,7 +1454,7 @@ static bool32 RailActorInTheWay(const struct RailActor *self, const struct RailL
 }
 
 // 1: no step that way (rail end, width), 2: the tile is blocked, 4: someone is in the way
-static u32 RailMoveTest(struct RailActor *a, u8 dir, struct RailLoc *next)
+static u32 RailMoveTestRaw(struct RailActor *a, u8 dir, struct RailLoc *next)
 {
     struct RailLoc n;
     u32 r = 0;
@@ -1349,9 +1472,13 @@ static u32 RailMoveTest(struct RailActor *a, u8 dir, struct RailLoc *next)
         r |= 2;
     if (RailActorInTheWay(a, &n))
         r |= 4;
-    if (a->localId == LOCALID_PLAYER && FlagGet(FLAG_PW_DEBUG_NO_CLIP))   // Pokémon World: the debug menu's No Clip
-        r = 0;                                                           // (the rail's own ends stay: nothing is past them)
     return r;
+}
+
+static u32 RailMoveTest(struct RailActor *a, u8 dir, struct RailLoc *next)
+{
+    u32 r = RailMoveTestRaw(a, dir, next);
+    return NoClip(a) ? 0 : r;             // Pokémon World: nothing stops No Clip (StartWalk leaves the rail)
 }
 
 // ---- placing actors ----------------------------------------------------------------------
@@ -1994,12 +2121,12 @@ static bool32 PlayerEvents(struct RailActor *a, u16 newKeys, u16 heldKeys, u8 di
         a->stepDone = FALSE;
         here = a->w.loc;
         IncrementGameStat(GAME_STAT_STEPS);
-        if (TryTrigger(&here) || TryStepWarp(&here))
+        if (!here.over && (TryTrigger(&here) || TryStepWarp(&here)))
             return TRUE;
         if (BwRail_StepCounters())
             return TRUE;
         tile = RailTileAt(&here);
-        sForcedType = ForcedTypeOf(tile);
+        sForcedType = NoClip(a) ? 0 : ForcedTypeOf(tile);
         if (tile != 0xFFFFFFFF && (TILE_FLAGS(tile) & 4) && BwRail_CheckWildEncounter(MB_TALL_GRASS))
             return TRUE;
     }
@@ -2007,7 +2134,7 @@ static bool32 PlayerEvents(struct RailActor *a, u16 newKeys, u16 heldKeys, u8 di
         return FALSE;
     if ((newKeys & A_BUTTON) && frontOk && (TryTalk(a, &front) || TryBg(&front, a->facing)))
         return TRUE;
-    if (dir != 9 && dir == a->facing && (RailMoveTest(a, a->facing, NULL) & 3) && TryDoorWarp(a, frontOk ? &front : NULL))
+    if (dir != 9 && dir == a->facing && !a->w.loc.over && (RailMoveTestRaw(a, a->facing, NULL) & 3) && TryDoorWarp(a, frontOk ? &front : NULL))
         return TRUE;
     // the slip-down slopes (0x0218b24c): pushing down on behaviour 0xA0 / 0xA1
     if (dir == 1 && (sPlayerState == 0 || sPlayerState == 3))
@@ -2041,6 +2168,21 @@ static bool32 TrySwitchToGrid(struct RailActor *a, u8 dir)
     if (t)
         return FALSE;
     RAIL_LOG("[rail] rail -> grid at %d %d", gx - MAP_OFFSET, gy - MAP_OFFSET);
+    a->facing = dir;
+    TakePlayerOffRail();
+    ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], sOurDir[dir]);
+    return TRUE;
+}
+
+// Pokémon World, No Clip: off the rail and over walkable grid (a zone with both): onto the grid
+static bool32 TryStrayToGrid(struct RailActor *a, u8 dir)
+{
+    s32 mx, mz;
+    if (dir == 9 || !sRailZone->nSwitch || !NoClip(a) || !RailLocFree(&a->w.loc))
+        return FALSE;
+    WorldToMapPx(a->w.pos, &mx, &mz);
+    if (MapGridGetCollisionAt((mx >> 4) + MAP_OFFSET, (mz >> 4) + MAP_OFFSET))
+        return FALSE;
     a->facing = dir;
     TakePlayerOffRail();
     ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], sOurDir[dir]);
@@ -2083,7 +2225,7 @@ bool32 BwRail_PlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
             Debug_ShowMainMenu();
             return TRUE;
         }
-        if (a->code == CODE_NONE && TrySwitchToGrid(a, dir))
+        if (a->code == CODE_NONE && (TrySwitchToGrid(a, dir) || TryStrayToGrid(a, dir)))
             return FALSE;
     }
     PlayerDecide(a, dir, heldKeys);
@@ -2094,7 +2236,7 @@ bool32 BwRail_PlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
 
 // grid -> rail (0x021a6f5c): standing on a 0xA3 grid tile, pushing toward a grid tile we can't enter
 // and a rail step that way from here is possible
-static bool32 FindRailLocAt(const s32 *pos, u8 dir, struct RailLoc *out)
+static bool32 FindRailLocNear(const s32 *pos, u8 dir, s32 dyMax, struct RailLoc *out)
 {
     // Black finds the rail location at the player's position by casting a short vertical segment
     // against the rail (0x021a71e4 -> 0x021b7a84); here: the nearest whole-tile rail spot within a
@@ -2113,6 +2255,13 @@ static bool32 FindRailLocAt(const s32 *pos, u8 dir, struct RailLoc *out)
             if (sRail->points[L->p2].width[k] > wmax)
                 wmax = sRail->points[L->p2].width[k];
         }
+        {
+            // too far away to pass here
+            s32 px = Abs32(sRail->points[L->p1].pos[0] - pos[0]) >> 12, pz = Abs32(sRail->points[L->p1].pos[2] - pos[2]) >> 12;
+            s32 reach = L->len * 24 + wmax * 2 + 32;
+            if (px > reach || pz > reach)
+                continue;
+        }
         for (f = 0; f <= L->len; f++)
         {
             for (s = -wmax / 16; s <= wmax / 16; s++)
@@ -2124,7 +2273,7 @@ static bool32 FindRailLocAt(const s32 *pos, u8 dir, struct RailLoc *out)
                 dx = (p[0] - pos[0]) >> 12;
                 dz = (p[2] - pos[2]) >> 12;
                 dy = (p[1] - pos[1]) >> 12;
-                if (dy < -4 || dy > 4)
+                if (dy < -dyMax || dy > dyMax)
                     continue;
                 d = dx * dx + dz * dz;
                 if (d < best && d <= 8 * 8)
@@ -2137,6 +2286,11 @@ static bool32 FindRailLocAt(const s32 *pos, u8 dir, struct RailLoc *out)
         }
     }
     return found;
+}
+
+static bool32 FindRailLocAt(const s32 *pos, u8 dir, struct RailLoc *out)
+{
+    return FindRailLocNear(pos, dir, 4, out);
 }
 
 static bool32 OnSwitchTile(s16 x, s16 y)
@@ -2157,9 +2311,12 @@ bool32 BwRail_GridInput(struct FieldInput *input)
     s16 x, y, ox, oy;
     s32 pos[3];
     u8 dir;
-    if (!sRail || sPlayerOnRail || !sRailZone->nSwitch || !input->dpadDirection)
+    bool32 stray;
+    if (!sRail || sPlayerOnRail || !input->dpadDirection || gPlayerAvatar.tileTransitionState != T_NOT_MOVING)
         return FALSE;
-    if (gPlayerAvatar.tileTransitionState != T_NOT_MOVING || !OnSwitchTile(obj->currentCoords.x, obj->currentCoords.y))
+    // Pokémon World, No Clip: off the walkable grid, back onto a rail that passes
+    stray = FlagGet(FLAG_PW_DEBUG_NO_CLIP) && MapGridGetCollisionAt(obj->currentCoords.x, obj->currentCoords.y);
+    if (!stray && (!sRailZone->nSwitch || !OnSwitchTile(obj->currentCoords.x, obj->currentCoords.y)))
         return FALSE;
     dir = BwDirOf(input->dpadDirection);
     x = obj->currentCoords.x + (dir == 2 ? -1 : dir == 3 ? 1 : 0);
@@ -2185,7 +2342,7 @@ bool32 BwRail_GridInput(struct FieldInput *input)
             }
         }
     }
-    if (!FindRailLocAt(pos, dir, &loc) || !RailSimulate(&loc, sDirKey[dir], &next))
+    if (!FindRailLocNear(pos, dir, stray ? 64 : 4, &loc) || !RailSimulate(&loc, sDirKey[dir], &next))
         return FALSE;
     RAIL_LOG("[rail] grid -> rail: line %d front %d side %d", loc.index, loc.front, loc.side);
     PutPlayerOnRail(&loc, dir);

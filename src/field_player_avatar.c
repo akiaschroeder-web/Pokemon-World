@@ -488,6 +488,9 @@ static u8 GetForcedMovementByMetatileBehavior(void)
 {
     u8 i;
 
+    if (OW_FLAG_NO_COLLISION != 0 && FlagGet(OW_FLAG_NO_COLLISION))   // Pokémon World: No Clip: no tile pushes you
+        return 0;
+
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_CONTROLLABLE))
     {
         u8 metatileBehavior = gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior;
@@ -981,6 +984,9 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
     if (collision == COLLISION_OBJECT_EVENT && TryPushBoulder(x, y, direction))
         return COLLISION_PUSHED_BOULDER;
 
+    if (OW_FLAG_NO_COLLISION != 0 && FlagGet(OW_FLAG_NO_COLLISION) && objectEvent->isPlayer)   // Pokémon World: No Clip: no gates or bike rails
+        return collision;
+
     if (collision == COLLISION_NONE)
     {
         if (CheckForRotatingGatePuzzleCollision(direction, x, y))
@@ -994,6 +1000,9 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction, u8 metatileBehavior)
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
+
+    if (OW_FLAG_NO_COLLISION != 0 && FlagGet(OW_FLAG_NO_COLLISION) && objectEvent->isPlayer)
+        return collision;
 
     if (collision == COLLISION_NONE)
     {

@@ -2741,6 +2741,8 @@ bool32 BwScript_GimmickEvent(void)
 {
     static u8 sBuf[6];
     u32 fn = (u32)(uintptr_t)Script_B2Skyla;
+    if (FlagGet(FLAG_PW_DEBUG_NO_CLIP))     // Pokémon World: No Clip: the wind doesn't push you
+        return FALSE;
     if (sBwG3dKey != B2_GIM(SKYLA) || !sB2Skyla.event || sB2Skyla.state == 1 || sB2Skyla.state == 3
      || gPlayerAvatar.tileTransitionState == T_TILE_TRANSITION)
         return FALSE;
