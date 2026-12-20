@@ -175,6 +175,7 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugPlayer(void)
 }
 
 #include "pokemon.h"
+#include "rtc.h"
 // the player's and the opponent's parties: count, then species / level / HP each
 EMSCRIPTEN_KEEPALIVE void Web_DebugParty(void)
 {
@@ -1598,8 +1599,16 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugShadowState(int unused)
 }
 
 // The harness: party slot `slot` becomes a Shadow Pokémon (-1: none does); says what the party is
+// The harness: the in-game hour (0-23), by the save's own offset from the real clock
+EMSCRIPTEN_KEEPALIVE void Web_DebugHour(int hour)
+{
+    RtcCalcLocalTime();
+    RtcCalcLocalTimeOffset(gLocalTime.days, hour, 30, 0);
+}
+
 EMSCRIPTEN_KEEPALIVE void Web_DebugMakeShadow(int slot)
 {
+    printf("[shadowmon] in-game hour %d, time of day %d\n", (int)(GetTimeOfDay(), gLocalTime.hours), GetTimeOfDay());
     u32 i;
 
     if (slot >= 100)        // (an Egg)
