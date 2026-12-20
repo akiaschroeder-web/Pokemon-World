@@ -281,12 +281,12 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     var r = new FileReader();
     r.onload = function () {
       var bytes = new Uint8Array(r.result);
-      // 0x29000: this game's save (0x22000-0x26000: before the Shadow/Purify Chamber/extra/Black 2/Pokéstar sectors, read as they are); 0x20000 (or a
+      // any length from 0x20000 up: this game's save (kept whole; the game reads or converts older ones) (0x22000-0x26000: before the Shadow/Purify Chamber/extra/Black 2/Pokéstar sectors, read as they are); 0x20000 (or a
       // shorter GBA .sav): the old layout, converted on load
       if (bytes.length < 0x20000) {
         var full = new Uint8Array(0x20000); full.fill(0xFF); full.set(bytes); bytes = full;
       }
-      localStorage.setItem(SAVE_KEY, toBase64(bytes.subarray(0, Math.min(bytes.length, 0x29000))));
+      localStorage.setItem(SAVE_KEY, toBase64(bytes.subarray(0, Math.min(bytes.length, 0x100000))));
       location.reload();
     };
     r.readAsArrayBuffer(file);

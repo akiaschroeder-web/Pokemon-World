@@ -34,9 +34,11 @@ void AgbMain(void);
 
 #include "save.h"
 #include "save_upgrade.h"
-#define FLASH_SIZE 0x2A000   // 42 save sectors (include/save.h); saves of 0x20000 are the old layout,
+#define FLASH_SIZE 0x4D000   // 77 save sectors (include/save.h); saves of 0x20000 are the old layout,
                              // of 0x22000-0x26000 from before the Shadow/Purify Chamber/extra/Black 2/Pokéstar sectors (read as they are),
-                             // and anything under 0x2A000 has 64 object templates (converted: UpgradeSaveObjectTemplates)
+                             // and anything under 0x2A000 has 64 object templates (converted: UpgradeSaveObjectTemplates);
+                             // 0x2A000 is from before the bigger Bag and PC (src/pw_bag_save.c)
+#define TEMPLATES_FLASH_SIZE 0x2A000
 STATIC_ASSERT(FLASH_SIZE == SECTORS_COUNT * 0x1000, FlashSizeMatchesSectors);
 
 
@@ -635,7 +637,7 @@ int main(void)
     loaded = Web_LoadSave(gPlatformFlash, FLASH_SIZE);
     if (loaded > 0 && loaded <= OLD_SAVE_FLASH_SIZE && UpgradeOldSaveLayout(gPlatformFlash))
         Web_MarkSaveDirty();   // store it back in the new layout
-    if (loaded > 0 && loaded < FLASH_SIZE && UpgradeSaveObjectTemplates(gPlatformFlash))
+    if (loaded > 0 && loaded < TEMPLATES_FLASH_SIZE && UpgradeSaveObjectTemplates(gPlatformFlash))
         Web_MarkSaveDirty();
     REG_KEYINPUT = KEYS_MASK;
     REG_VCOUNT = DISPLAY_HEIGHT + 1;
@@ -1608,6 +1610,55 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugHold(int item)
     if (item >= 0)
         SetMonData(mon, MON_DATA_HELD_ITEM, &held);
     printf("[hold] species %d level %d item %d\n", (int)GetMonData(mon, MON_DATA_SPECIES), (int)GetMonData(mon, MON_DATA_LEVEL), (int)GetMonData(mon, MON_DATA_HELD_ITEM));
+}
+
+// The harness: the Bag and the PC (src/pw_bag_save.c). 0: says what they hold; 1: fills them (every item there is,
+// a Pokémon in every Box slot); 2: a save that skips the PC (the Battle Frontier's kind)
+#include "pw_bag_save.h"
+EMSCRIPTEN_KEEPALIVE void Web_DebugStore(int what)
+{
+    u32 i, p, failed = 0, sum = 0, mons = 0;
+
+    if (what == 1)
+    {
+        for (i = 1; i < ITEMS_COUNT; i++)
+        {
+            bool32 one = GetItemPocket(i) == POCKET_KEY_ITEMS || GetItemPocket(i) == POCKET_TM_HM;
+            if (GetItemPocket(i) >= POCKETS_COUNT || GetItemName(i)[0] == EOS || GetItemName(i)[0] == CHAR_QUESTION_MARK)
+                continue;
+            if (!AddBagItem(i, one ? 1 : 1 + i % 50))
+                failed++, printf("[store] no room for item %d\n", (int)i);
+            if (GetItemPocket(i) != POCKET_KEY_ITEMS && !AddPCItem(i, 1 + i % 50))
+                failed++, printf("[store] no PC room for item %d\n", (int)i);
+        }
+        for (i = 0; i < TOTAL_BOXES_COUNT * IN_BOX_COUNT; i++)
+        {
+            struct Pokemon mon;
+            CreateMon(&mon, 1 + i % 900, 5 + i / 30, i * 7919 + 1, OTID_STRUCT_PLAYER_ID);
+            SetBoxMonAt(i / IN_BOX_COUNT, i % IN_BOX_COUNT, &mon.box);
+        }
+    }
+    if (what == 2)
+        TrySavingData(SAVE_LINK);
+    for (p = 0; p < POCKETS_COUNT; p++)
+    {
+        u32 used = 0, total = 0;
+        for (i = 0; i < gBagPockets[p].capacity; i++)
+            if (GetBagItemId(p, i) != ITEM_NONE)
+                used++, total += GetBagItemQuantity(p, i) * (i + 1) + GetBagItemId(p, i);
+        printf("[store] pocket %d: %d of %d slots, sum %d\n", (int)p, (int)used, (int)gBagPockets[p].capacity, (int)total);
+    }
+    for (i = 0; i < PC_ITEMS_COUNT; i++)
+        sum += gPwBag.pcItems[i].itemId * 3 + gPwBag.pcItems[i].quantity * (i + 1);
+    printf("[store] PC items %d, sum %d; no room for %d\n", (int)CountUsedPCItemSlots(), (int)sum, (int)failed);
+    for (sum = 0, i = 0; i < sizeof(gPokemonStoragePtr->boxes); i++)
+        sum = sum * 31 + ((u8 *)gPokemonStoragePtr->boxes)[i];
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+        mons += CountMonsInBox(i);
+    for (p = 0, i = 0; i < sizeof(gPokemonStoragePtr->boxNames); i++)
+        p = p * 31 + ((u8 *)gPokemonStoragePtr->boxNames)[i];
+    printf("[store] Pokemon in the PC %d, checksum %08x, names %08x, wallpaper of the last %d, the box on show %d\n",
+           (int)mons, (unsigned)sum, (unsigned)p, gPokemonStoragePtr->boxWallpapers[TOTAL_BOXES_COUNT - 1], gPokemonStoragePtr->currentBox);
 }
 
 // The harness: the in-game hour (0-23), by the save's own offset from the real clock

@@ -44,7 +44,13 @@
 // Pokémon World: SaveBlock1 outgrew its 4 sectors (120 object templates); the rest of it, written with every
 // full save. Saves from before (41 sectors) are converted when loaded (src/save_upgrade.c).
 #define SECTOR_ID_SAVEBLOCK1_EXTRA   41
-#define SECTORS_COUNT                42
+// Pokémon World: the Bag and the PC's items, and the Boxes after the first 14 (include/pw_bag_save.h). A save
+// from before (42 sectors) has none: they are filled from its save slot.
+#define SECTOR_ID_PW_BAG             42   // 42-44
+#define NUM_PW_BAG_SECTORS           3
+#define SECTOR_ID_PW_BOXES           45   // 45-76
+#define NUM_PW_BOXES_SECTORS         32
+#define SECTORS_COUNT                77
 #define SAVEBLOCK1_MAIN_SIZE         (SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1))
 #define SAVEBLOCK1_EXTRA_SIZE        (sizeof(struct SaveBlock1) > SAVEBLOCK1_MAIN_SIZE ? sizeof(struct SaveBlock1) - SAVEBLOCK1_MAIN_SIZE : 0)
 

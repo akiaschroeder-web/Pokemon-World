@@ -1172,6 +1172,17 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+// Pokémon World: the Bag's place in SaveBlock1, from before gPwBag (include/pw_bag_save.h). It gets a copy of
+// the first slots of each pocket with every save.
+struct OldBag
+{
+    struct ItemSlot items[OLD_BAG_ITEMS_COUNT];
+    struct ItemSlot keyItems[OLD_BAG_KEYITEMS_COUNT];
+    struct ItemSlot pokeBalls[OLD_BAG_POKEBALLS_COUNT];
+    struct ItemSlot TMsHMs[OLD_BAG_TMHM_COUNT];
+    struct ItemSlot berries[OLD_BAG_BERRIES_COUNT];
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1193,9 +1204,9 @@ struct SaveBlock1
     /*0x490*/ u32 money;
     /*0x494*/ u16 coins;
     /*0x496*/ u16 registeredItem; // registered for use with SELECT button
-    /*0x498*/ struct ItemSlot pcItems[PC_ITEMS_COUNT];
+    /*0x498*/ struct ItemSlot oldPcItems[OLD_PC_ITEMS_COUNT]; // Pokémon World: now gPwBag.pcItems
     /*0x560 -> 0x848 is bag storage*/
-    /*0x560*/ struct Bag bag;
+    /*0x560*/ struct OldBag oldBag; // Pokémon World: now gPwBag.bag
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1 == FALSE
     /*0x988*/ u8 filler1[0x34]; // Previously Dex Flags, feel free to remove.

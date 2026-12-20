@@ -97,7 +97,8 @@ enum Language
 #define MAIL_COUNT (10 + PARTY_SIZE)
 #define SECRET_BASES_COUNT 20
 #define POKE_NEWS_COUNT 16
-#define PC_ITEMS_COUNT 50
+#define PC_ITEMS_COUNT 1000   // Pokémon World: (was 50; gPwBag, include/pw_bag_save.h)
+#define OLD_PC_ITEMS_COUNT 50
 // Pokémon World: up to 120 people on a map (the GBA's 64 wasn't enough for Goldenrod and others). Local ids 127 and
 // up are special (event_object_movement.c), so this stays below that. Saves from before are converted
 // (src/save_upgrade.c UpgradeSaveObjectTemplates).
@@ -115,11 +116,18 @@ enum Language
 #define ROAMER_COUNT 5 // Number of maximum concurrent active roamers
 
 // Bag constants
-#define BAG_ITEMS_COUNT 30
-#define BAG_KEYITEMS_COUNT 30
-#define BAG_POKEBALLS_COUNT 16
-#define BAG_TMHM_COUNT 64
-#define BAG_BERRIES_COUNT 46
+// Pokémon World: room for every item there is, in every pocket. The Bag is in gPwBag
+// (include/pw_bag_save.h), with save sectors of its own; SaveBlock1 keeps the old one's place (OLD_BAG_*).
+#define BAG_ITEMS_COUNT 1000
+#define BAG_KEYITEMS_COUNT 256
+#define BAG_POKEBALLS_COUNT 64
+#define BAG_TMHM_COUNT 200
+#define BAG_BERRIES_COUNT 128
+#define OLD_BAG_ITEMS_COUNT 30
+#define OLD_BAG_KEYITEMS_COUNT 30
+#define OLD_BAG_POKEBALLS_COUNT 16
+#define OLD_BAG_TMHM_COUNT 64
+#define OLD_BAG_BERRIES_COUNT 46
 
 // Number of facilities for Ranking Hall.
 // 7 facilities for single mode + tower double mode + tower multi mode.

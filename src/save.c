@@ -16,6 +16,7 @@
 #include "purify_chamber.h"
 #include "pw_extra_save.h"
 #include "unova2_save.h"
+#include "pw_bag_save.h"
 
 static u16 CalculateChecksum(void *, u16);
 static bool8 ReadFlashSector(u8, struct SaveSector *);
@@ -68,16 +69,16 @@ struct
     SAVEBLOCK_CHUNK(struct SaveBlock1, 2),
     SAVEBLOCK_CHUNK(struct SaveBlock1, 3), // SECTOR_ID_SAVEBLOCK1_END
 
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 0), // SECTOR_ID_PKMN_STORAGE_START
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 1),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 2),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 3),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 4),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 5),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 6),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 7),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 8),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 9), // SECTOR_ID_PKMN_STORAGE_END (Pokémon World)
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 0), // SECTOR_ID_PKMN_STORAGE_START
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 1),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 2),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 3),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 4),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 5),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 6),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 7),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 8),
+    SAVEBLOCK_CHUNK(struct SavedPokemonStorage, 9), // SECTOR_ID_PKMN_STORAGE_END (Pokémon World)
 };
 
 // These will produce an error if a save struct is larger than the space
@@ -85,7 +86,10 @@ struct
 STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS_PER_SLOT, SaveBlock3FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SAVEBLOCK1_MAIN_SIZE + SECTOR_DATA_SIZE, SaveBlock1FreeSpace);   // (Pokémon World: + SECTOR_ID_SAVEBLOCK1_EXTRA)
-STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
+STATIC_ASSERT(sizeof(struct SavedPokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
+
+STATIC_ASSERT(sizeof(struct PwBagSave) <= SECTOR_DATA_SIZE * NUM_PW_BAG_SECTORS, PwBagFreeSpace);
+STATIC_ASSERT(sizeof(struct PwBoxesSave) <= SECTOR_DATA_SIZE * NUM_PW_BOXES_SECTORS, PwBoxesFreeSpace);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
@@ -712,17 +716,40 @@ static void UpdateSaveAddresses(void)
 
     for (; i <= SECTOR_ID_PKMN_STORAGE_END; i++) //setting i to SECTOR_ID_PKMN_STORAGE_START does not match
     {
-        gRamSaveSectorLocations[i].data = (void *)(gPokemonStoragePtr) + sSaveSlotLayout[i].offset;
+        gRamSaveSectorLocations[i].data = (void *)(&gSavedStorage) + sSaveSlotLayout[i].offset;
         gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
     }
+}
+
+// Pokémon World: data over several sectors, SECTOR_DATA_SIZE in each
+static void WriteSpanSectors(u32 first, void *data, u32 size)
+{
+    for (u32 at = 0; at < size; at += SECTOR_DATA_SIZE)
+        HandleWriteSectorNBytes(first++, (u8 *)data + at, min(SECTOR_DATA_SIZE, size - at));
+}
+
+static bool32 LoadSpanSectors(u32 first, void *data, u32 size)
+{
+    for (u32 at = 0; at < size; at += SECTOR_DATA_SIZE)
+        if (TryLoadSaveSector(first++, (u8 *)data + at, min(SECTOR_DATA_SIZE, size - at)) != SAVE_STATUS_OK)
+            return FALSE;
+    return TRUE;
+}
+
+// Pokémon World: what every save writes, the ones that skip the PC too: the Bag and SaveBlock1's last part
+static void WriteBagSectors(void)
+{
+    if (SAVEBLOCK1_EXTRA_SIZE)
+        HandleWriteSectorNBytes(SECTOR_ID_SAVEBLOCK1_EXTRA, (u8 *)gSaveBlock1Ptr + SAVEBLOCK1_MAIN_SIZE, SAVEBLOCK1_EXTRA_SIZE);
+    WriteSpanSectors(SECTOR_ID_PW_BAG, &gSavedBag, sizeof(gSavedBag));
 }
 
 // Pokémon World: Shadow Pokémon's data (include/shadow_pokemon.h), its own sector
 static void WriteShadowSector(void)
 {
+    WriteBagSectors();
+    WriteSpanSectors(SECTOR_ID_PW_BOXES, &gSavedBoxes, sizeof(gSavedBoxes));
     HandleWriteSectorNBytes(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData));
-    if (SAVEBLOCK1_EXTRA_SIZE)
-        HandleWriteSectorNBytes(SECTOR_ID_SAVEBLOCK1_EXTRA, (u8 *)gSaveBlock1Ptr + SAVEBLOCK1_MAIN_SIZE, SAVEBLOCK1_EXTRA_SIZE);
     HandleWriteSectorNBytes(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber));
     HandleWriteSectorNBytes(SECTOR_ID_PW_EXTRA, (u8 *)&gPwExtraSave, sizeof(gPwExtraSave));
     HandleWriteSectorNBytes(SECTOR_ID_UNOVA2, (u8 *)&gUnova2Save, sizeof(gUnova2Save));
@@ -738,6 +765,8 @@ u8 HandleSavingData(u8 saveType)
 
     gTrainerHillVBlankCounter = NULL;
     UpdateSaveAddresses();
+    PwBagSave_Pack();
+    PwBoxesSave_Pack();
     switch (saveType)
     {
     case SAVE_HALL_OF_FAME_ERASE_BEFORE:
@@ -778,6 +807,7 @@ u8 HandleSavingData(u8 saveType)
             HandleReplaceSector(i, gRamSaveSectorLocations);
         for (i = SECTOR_ID_SAVEBLOCK2; i <= SECTOR_ID_SAVEBLOCK1_END; i++)
             WriteSectorSignatureByte_NoOffset(i, gRamSaveSectorLocations);
+        WriteBagSectors();
         break;
     case SAVE_OVERWRITE_DIFFERENT_FILE:
         // Erase Hall of Fame
@@ -821,7 +851,10 @@ bool8 LinkFullSave_Init(void)
     if (gFlashMemoryPresent != TRUE)
         return TRUE;
     UpdateSaveAddresses();
+    PwBagSave_Pack();
+    PwBoxesSave_Pack();
     CopyPartyAndObjectsToSave();
+    WriteShadowSector();
     RestoreSaveBackupVarsAndIncrement(gRamSaveSectorLocations);
     return FALSE;
 }
@@ -863,7 +896,9 @@ bool8 WriteSaveBlock2(void)
         return TRUE;
 
     UpdateSaveAddresses();
+    PwBagSave_Pack();
     CopyPartyAndObjectsToSave();
+    WriteBagSectors();
     RestoreSaveBackupVars(gRamSaveSectorLocations);
 
     // Because RestoreSaveBackupVars is called immediately prior, gIncrementalSectorId will always be 0 below,
@@ -915,11 +950,14 @@ u8 LoadGameSave(u8 saveType)
     {
     case SAVE_NORMAL:
     default:
+        memset(&gSavedStorage, 0, sizeof(gSavedStorage));
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
         // (Pokémon World: SaveBlock1's last part, past its 4 sectors)
         if (SAVEBLOCK1_EXTRA_SIZE && TryLoadSaveSector(SECTOR_ID_SAVEBLOCK1_EXTRA, (u8 *)gSaveBlock1Ptr + SAVEBLOCK1_MAIN_SIZE,
                                                        SAVEBLOCK1_EXTRA_SIZE) != SAVE_STATUS_OK)
             memset((u8 *)gSaveBlock1Ptr + SAVEBLOCK1_MAIN_SIZE, 0, SAVEBLOCK1_EXTRA_SIZE);
+        PwBagSave_Loaded(LoadSpanSectors(SECTOR_ID_PW_BAG, &gSavedBag, sizeof(gSavedBag)));
+        PwBoxesSave_Loaded(LoadSpanSectors(SECTOR_ID_PW_BOXES, &gSavedBoxes, sizeof(gSavedBoxes)));
         CopyPartyAndObjectsFromSave();
         ShadowSaveData_Loaded(TryLoadSaveSector(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData)) == SAVE_STATUS_OK);
         PurifyChamber_Loaded(TryLoadSaveSector(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber)) == SAVE_STATUS_OK);

@@ -42,9 +42,9 @@ void emscripten_log(int flags, const char *format, ...);   // emscripten.h clash
 #define V2_OFFSET(o)     ((o) > TEMPLATES_AT ? (o) - TEMPLATE_GROWTH : (o))
 
 #define SB1_MONS      (PARTY_SIZE + DAYCARE_MON_COUNT + IS_FRLG)   // party, Day Care (and FRLG's Route 5 one)
-#define PC_MONS       (TOTAL_BOXES_COUNT * IN_BOX_COUNT + MAX_FUSION_STORAGE)
+#define PC_MONS       (SAVED_BOXES_COUNT * IN_BOX_COUNT + MAX_FUSION_STORAGE)
 #define OLD_SB1_SIZE  (V2_SB1_SIZE - SB1_MONS * GROWTH)
-#define OLD_PC_SIZE   (sizeof(struct PokemonStorage) - PC_MONS * GROWTH)
+#define OLD_PC_SIZE   (sizeof(struct SavedPokemonStorage) - PC_MONS * GROWTH)
 
 STATIC_ASSERT(offsetof(struct Pokemon, box) == 0, PokemonBoxFirst);
 STATIC_ASSERT(offsetof(struct BoxPokemon, secure) + sizeof(((struct BoxPokemon *)0)->secure) == BOX_OLD, RibbonsAtTheEnd);
@@ -75,8 +75,8 @@ STATIC_ASSERT(offsetof(struct SaveBlock1, route5DayCareMon) > offsetof(struct Sa
 
 static const struct MonField sStorageMons[] =
 {
-    { offsetof(struct PokemonStorage, boxes),   TOTAL_BOXES_COUNT * IN_BOX_COUNT, FIELD_BOX },
-    { offsetof(struct PokemonStorage, fusions), MAX_FUSION_STORAGE,               FIELD_MON },
+    { offsetof(struct SavedPokemonStorage, boxes),   SAVED_BOXES_COUNT * IN_BOX_COUNT, FIELD_BOX },
+    { offsetof(struct SavedPokemonStorage, fusions), MAX_FUSION_STORAGE,               FIELD_MON },
 };
 
 // Copies an old struct into the new one, widening the listed Pokémon. FALSE if the sizes don't add up.
@@ -143,7 +143,7 @@ static u32 NewSectorSize(u32 id)
         return sizeof(struct SaveBlock2);
     if (id <= SECTOR_ID_SAVEBLOCK1_END)
         return ChunkSize(V2_SB1_SIZE, id - SECTOR_ID_SAVEBLOCK1_START);
-    return ChunkSize(sizeof(struct PokemonStorage), id - SECTOR_ID_PKMN_STORAGE_START);
+    return ChunkSize(sizeof(struct SavedPokemonStorage), id - SECTOR_ID_PKMN_STORAGE_START);
 }
 
 // The sectors of old save slot `slot`, by id, if all 14 are there and valid
@@ -173,7 +173,7 @@ bool32 UpgradeOldSaveLayout(u8 *flash)
     // runs once, before the game starts: plain static buffers
     static u8 old[OLD_SAVE_FLASH_SIZE] __attribute__((aligned(4)));
     static u8 sb1[sizeof(struct SaveBlock1)] __attribute__((aligned(4)));
-    static u8 pc[sizeof(struct PokemonStorage)] __attribute__((aligned(4)));
+    static u8 pc[sizeof(struct SavedPokemonStorage)] __attribute__((aligned(4)));
     static u8 sb3[SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS_PER_SLOT] __attribute__((aligned(4)));
     static u8 oldSb1[SECTOR_DATA_SIZE * 4] __attribute__((aligned(4)));
     static u8 oldPc[SECTOR_DATA_SIZE * OLD_SECTORS_PER_SLOT] __attribute__((aligned(4)));
@@ -199,7 +199,7 @@ bool32 UpgradeOldSaveLayout(u8 *flash)
         memcpy(sb3 + i * SAVE_BLOCK_3_CHUNK_SIZE, slots[slot][i]->saveBlock3Chunk, SAVE_BLOCK_3_CHUNK_SIZE);
 
     if (!Widen(oldSb1, OLD_SB1_SIZE, sb1, V2_SB1_SIZE, sSaveBlock1Mons, ARRAY_COUNT(sSaveBlock1Mons))
-     || !Widen(oldPc, OLD_PC_SIZE, pc, sizeof(struct PokemonStorage), sStorageMons, ARRAY_COUNT(sStorageMons)))
+     || !Widen(oldPc, OLD_PC_SIZE, pc, sizeof(struct SavedPokemonStorage), sStorageMons, ARRAY_COUNT(sStorageMons)))
     {
         LOG("[save] old-layout save: sizes don't add up; not converted");
         return FALSE;

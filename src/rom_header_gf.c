@@ -80,12 +80,12 @@ struct GFRomHeader
     u32 gcnLinkFlagsOffset;
     u32 gameClearFlag;
     u32 ribbonFlag;
-    u8 bagCountItems;
-    u8 bagCountKeyItems;
+    u16 bagCountItems;
+    u16 bagCountKeyItems;
     u8 bagCountPokeballs;
     u8 bagCountTMHMs;
     u8 bagCountBerries;
-    u8 pcItemsCount;
+    u16 pcItemsCount;
     u32 pcItemsOffset;
     u32 giftRibbonsOffset;
     u32 enigmaBerryOffset;
@@ -166,7 +166,7 @@ __attribute__((section(".text.header_gf"))) USED static const struct GFRomHeader
     .bagCountTMHMs = BAG_TMHM_COUNT,
     .bagCountBerries = BAG_BERRIES_COUNT,
     .pcItemsCount = PC_ITEMS_COUNT,
-    .pcItemsOffset = offsetof(struct SaveBlock1, pcItems),
+    .pcItemsOffset = offsetof(struct SaveBlock1, oldPcItems),
     .giftRibbonsOffset = offsetof(struct SaveBlock1, giftRibbons),
 #if FREE_ENIGMA_BERRY == FALSE
     .enigmaBerryOffset = offsetof(struct SaveBlock1, enigmaBerry),

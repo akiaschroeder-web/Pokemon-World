@@ -1732,25 +1732,29 @@ static s16 UNUSED StorageSystemGetNextMonIndex(struct BoxPokemon *box, s8 startI
     return -1;
 }
 
-void ResetPokemonStorageSystem(void)
+void ResetPokemonStorageBoxes(u32 first)
 {
     u16 boxId, boxPosition;
 
-    SetCurrentBox(0);
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    for (boxId = first; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
         for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++)
             ZeroBoxMonAt(boxId, boxPosition);
     }
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    for (boxId = first; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
         u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_Box);
         ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
     }
 
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    for (boxId = first; boxId < TOTAL_BOXES_COUNT; boxId++)
         SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
+}
 
+void ResetPokemonStorageSystem(void)
+{
+    SetCurrentBox(0);
+    ResetPokemonStorageBoxes(0);
     ResetWaldaWallpaper();
 }
 
@@ -1821,15 +1825,21 @@ static u8 HandleChooseBoxMenuInput(void)
         PlaySE(SE_SELECT);
         return sChooseBoxMenu->curBox;
     }
-    if (JOY_NEW(DPAD_LEFT))
+    if (JOY_REPEAT(DPAD_LEFT))
     {
         PlaySE(SE_SELECT);
         ChooseBoxMenu_MoveLeft();
     }
-    else if (JOY_NEW(DPAD_RIGHT))
+    else if (JOY_REPEAT(DPAD_RIGHT))
     {
         PlaySE(SE_SELECT);
         ChooseBoxMenu_MoveRight();
+    }
+    else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))   // Pokémon World: ten Boxes at a time (there are 64)
+    {
+        PlaySE(SE_SELECT);
+        sChooseBoxMenu->curBox = (sChooseBoxMenu->curBox + (JOY_REPEAT(DPAD_UP) ? 10 : TOTAL_BOXES_COUNT - 10)) % TOTAL_BOXES_COUNT;
+        ChooseBoxMenu_PrintInfo();
     }
     return BOXID_NONE_CHOSEN;
 }

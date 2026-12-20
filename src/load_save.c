@@ -4,6 +4,7 @@
 #include "fake_rtc.h"
 #include "follower_npc.h"
 #include "item.h"
+#include "pw_bag_save.h"
 #include "load_save.h"
 #include "main.h"
 #include "overworld.h"
@@ -45,6 +46,9 @@ COMMON_DATA struct SaveBlock1 *gSaveBlock1Ptr = NULL;
 COMMON_DATA struct SaveBlock2 *gSaveBlock2Ptr = NULL;
 IWRAM_INIT struct SaveBlock3 *gSaveBlock3Ptr = &gSaveblock3;
 COMMON_DATA struct PokemonStorage *gPokemonStoragePtr = NULL;
+
+// MoveSaveBlocks_ResetHeap keeps copies of them all in the heap
+STATIC_ASSERT(sizeof(struct SaveBlock2) + sizeof(struct SaveBlock1) + sizeof(struct PokemonStorage) <= HEAP_SIZE, SaveBlocksFitInHeap);
 
 // code
 void CheckForFlashMemory(void)
@@ -258,7 +262,7 @@ void LoadPlayerBag(void)
     int i;
 
     // load player bag.
-    memcpy(&gLoadedSaveData.bag, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    memcpy(&gLoadedSaveData.bag, &gPwBag.bag, sizeof(struct Bag));
 
     // load mail.
     for (i = 0; i < MAIL_COUNT; i++)
@@ -273,7 +277,7 @@ void SavePlayerBag(void)
     u32 encryptionKeyBackup;
 
     // save player bag.
-    memcpy(&gSaveBlock1Ptr->bag, &gLoadedSaveData.bag, sizeof(struct Bag));
+    memcpy(&gPwBag.bag, &gLoadedSaveData.bag, sizeof(struct Bag));
 
     // save mail.
     for (i = 0; i < MAIL_COUNT; i++)

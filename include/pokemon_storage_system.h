@@ -1,7 +1,8 @@
 #ifndef GUARD_POKEMON_STORAGE_SYSTEM_H
 #define GUARD_POKEMON_STORAGE_SYSTEM_H
 
-#define TOTAL_BOXES_COUNT       14
+#define TOTAL_BOXES_COUNT       64 // Pokémon World: (was 14)
+#define SAVED_BOXES_COUNT       14 // in a save slot; the rest have sectors of their own (include/pw_bag_save.h)
 #define IN_BOX_ROWS             5 // Number of rows, 6 Pokémon per row
 #define IN_BOX_COLUMNS          6 // Number of columns, 5 Pokémon per column
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
@@ -46,6 +47,17 @@ struct UnovaPlayerExtra
     u16 ruinsSteps;                                     // save block 28 +126: steps in the Abyssal Ruins (src/bw_cmds_a.inc)
 };
 
+// the PC as a save slot holds it: the same with the first 14 Boxes (don't change: older saves have this layout)
+struct SavedPokemonStorage
+{
+    u8 currentBox;
+    struct BoxPokemon boxes[SAVED_BOXES_COUNT][IN_BOX_COUNT];
+    u8 boxNames[SAVED_BOXES_COUNT][BOX_NAME_LENGTH + 1];
+    u8 boxWallpapers[SAVED_BOXES_COUNT];
+    struct Pokemon fusions[MAX_FUSION_STORAGE];
+    struct UnovaPlayerExtra unova;
+};
+
 struct PokemonStorage
 {
     /*0x0000*/ u8 currentBox;
@@ -70,6 +82,7 @@ void ShowPokemonStorageSystemPC(void);
 enum { PSS_SCRIPT_DEPOSIT, PSS_SCRIPT_WITHDRAW, PSS_SCRIPT_MOVE_MONS, PSS_SCRIPT_MOVE_ITEMS };
 void OpenPokeStorageFromScript(u32 mode, void (*exitCallback)(void));
 void ResetPokemonStorageSystem(void);
+void ResetPokemonStorageBoxes(u32 first);   // Pokémon World: empties the Boxes from `first` on
 s16 CompactPartySlots(void);
 u8 StorageGetCurrentBox(void);
 u32 GetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request);
