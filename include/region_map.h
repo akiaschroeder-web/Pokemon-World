@@ -48,6 +48,7 @@ struct RegionMapInfo
     const u32 *regionMapGfx;
     const u16 *regionMapPalette;
     u16 dexMapPaletteSize;
+    const u8 *picture;      // Pokémon World: a 240x160 picture in place of regionMapGfx and Tilemap
 };
 
 struct RegionMap {
@@ -156,5 +157,8 @@ void SetFlyDestination(struct RegionMap* regionMap);
 
 extern const struct RegionMapLocation gRegionMapEntries[];
 extern const struct RegionMapInfo gRegionMapInfos[];
+const struct RegionMapInfo *GetRegionMapInfo(u32 regionMapType);   // Unova's changes with its time
+extern const u8 *gPwAffinePicture;     // src/platform/gba_fast_draw.c
+extern u8 gPwAffinePictureBg;
 
 #endif //GUARD_REGION_MAP_H

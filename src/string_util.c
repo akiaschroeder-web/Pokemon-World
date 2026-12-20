@@ -613,6 +613,7 @@ const u8 *GetExpandedPlaceholder(u32 id)
         [PLACEHOLDER_ID_GROUDON]      = ExpandPlaceholder_Groudon,
         [PLACEHOLDER_ID_REGION]       = ExpandPlaceholder_Region,
         [PLACEHOLDER_ID_JOHTO_RIVAL]  = GetJohtoRivalName,
+        [PLACEHOLDER_ID_PC_OWNER]     = PW_PcOwnerName,
     };
 
     if (id >= ARRAY_COUNT(funcs))

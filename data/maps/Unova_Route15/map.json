@@ -83,7 +83,7 @@
       "graphics_id": "OBJ_EVENT_GFX_UNOVA_OBJ64",
       "x": 41,
       "y": 10,
-      "elevation": 3,
+      "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,

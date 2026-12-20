@@ -1,4 +1,5 @@
 #include "global.h"
+#include "platform/web3d.h"
 #include "shadow_pokemon.h"
 #include "psycho_armor.h"
 #include "pw_big_mon_pics.h"
@@ -7,6 +8,7 @@
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
+#include "bw_script.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -5472,35 +5474,138 @@ static u16 GetHgssTrainerBGM(enum TrainerClassID trainerClass, bool32 kanto)
     }
 }
 
-// Pokémon World: Pokémon Black's battle themes in Unova
+#include "data/unova_battle_music.h"
+
+// Pokémon World: Pokémon Black's and Black 2's battle themes in Unova, as the games choose them (Black 0x021cf748,
+// Black 2 ov36 0x021c618c: the trainer class's group -> its theme; src/data/unova_battle_music.h has each trainer's)
 static u16 GetUnovaTrainerBGM(enum TrainerClassID trainerClass, u16 trainerId)
 {
-    const u8 *name = GetTrainerNameFromId(trainerId);
+    static const u16 sBlack[] = {MUS_BW_VS_RIVAL, MUS_BW_VS_RIVAL, MUS_BW_VS_GYMLEADER, MUS_BW_VS_SHITENNO, MUS_BW_VS_CHAMP,
+        MUS_BW_VS_N, MUS_BW_VS_N, MUS_BW_VS_N_2, MUS_BW_VS_G_CIS, MUS_BW_VS_PLASMA, MUS_BW_VS_SHIRONA};
+    static const u16 sBlack2[] = {MUS_B2_VS_GYMLEADER, MUS_BW_VS_SHITENNO, MUS_BW_VS_SHIRONA, MUS_B2_VS_HUE, MUS_B2_VS_TRAINER,
+        MUS_B2_VS_ACHROMA, MUS_B2_VS_SWAN_N, MUS_B2_VS_NEO_PLASMA, MUS_B2_VS_IRIS, MUS_B2_VS_NEW_G_CIS, MUS_B2_VS_ELITE_PLASMA,
+        MUS_B2_VS_BANJIROU, MUS_B2_VS_ACHROMA, MUS_BW_VS_RIVAL};
+    bool32 later = Web3D_InLaterUnova();
+    const u8 *name;
+
+    if (trainerId >= UNOVA_TRAINERS_START && trainerId - UNOVA_TRAINERS_START < (int)ARRAY_COUNT(sUnovaTrainerMusic1))
+    {
+        u32 group = sUnovaTrainerMusic1[trainerId - UNOVA_TRAINERS_START];
+        return group < ARRAY_COUNT(sBlack) ? sBlack[group] : MUS_BW_VS_TRAINER;
+    }
+    if (trainerId >= UNOVA2_TRAINERS_START && trainerId - UNOVA2_TRAINERS_START < (int)ARRAY_COUNT(sUnovaTrainerMusic2))
+    {
+        u32 group = sUnovaTrainerMusic2[trainerId - UNOVA2_TRAINERS_START];
+        return group < ARRAY_COUNT(sBlack2) ? sBlack2[group] : MUS_B2_VS_TRAINER;
+    }
+
+    // our own trainers in Unova
+    name = GetTrainerNameFromId(trainerId);
     if (!StringCompare(name, COMPOUND_STRING("N")))
-        return MUS_BW_VS_N;
+        return later ? MUS_B2_VS_SWAN_N : MUS_BW_VS_N;
     if (!StringCompare(name, COMPOUND_STRING("Ghetsis")))
-        return MUS_BW_VS_G_CIS;
+        return later ? MUS_B2_VS_NEW_G_CIS : MUS_BW_VS_G_CIS;
+    if (!StringCompare(name, COMPOUND_STRING("Colress")))
+        return MUS_B2_VS_ACHROMA;
+    if (!StringCompare(name, COMPOUND_STRING("Hugh")))
+        return MUS_B2_VS_HUE;
     switch (trainerClass)
     {
     case TRAINER_CLASS_LEADER:
-        return MUS_BW_VS_GYMLEADER;
+        return later ? MUS_B2_VS_GYMLEADER : MUS_BW_VS_GYMLEADER;
     case TRAINER_CLASS_ELITE_FOUR:
         return MUS_BW_VS_SHITENNO;
     case TRAINER_CLASS_CHAMPION:
-        return MUS_BW_VS_CHAMP;
+        return !StringCompare(name, COMPOUND_STRING("Iris")) ? MUS_B2_VS_IRIS : MUS_BW_VS_CHAMP;
     case TRAINER_CLASS_PKMN_TRAINER_1:   // Cheren and Bianca
         return MUS_BW_VS_RIVAL;
     case TRAINER_CLASS_TEAM_PLASMA_BW:
-        return MUS_BW_VS_PLASMA;
+        return later ? MUS_B2_VS_NEO_PLASMA : MUS_BW_VS_PLASMA;
     default:
-        return MUS_BW_VS_TRAINER;
+        return later ? MUS_B2_VS_TRAINER : MUS_BW_VS_TRAINER;
     }
+}
+
+// Black's and Black 2's eye-contact theme of this trainer's class
+u16 GetUnovaTrainerEyeMusic(u16 trainerId)
+{
+    if (trainerId >= UNOVA_TRAINERS_START && trainerId - UNOVA_TRAINERS_START < (int)ARRAY_COUNT(sUnovaTrainerEye1))
+        return sUnovaTrainerEye1[trainerId - UNOVA_TRAINERS_START];
+    if (trainerId >= UNOVA2_TRAINERS_START && trainerId - UNOVA2_TRAINERS_START < (int)ARRAY_COUNT(sUnovaTrainerEye2))
+        return sUnovaTrainerEye2[trainerId - UNOVA2_TRAINERS_START];
+    return MUS_BW_EYE_01;
+}
+
+// Wild Pokémon in Unova (Black 0x021cf5d8; Black 2 ov36 0x021c5f00, which knows more of them)
+static u16 GetUnovaWildBGM(void)
+{
+    bool32 later = Web3D_InLaterUnova();
+    u16 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+
+    switch (species)
+    {
+    case SPECIES_RESHIRAM:
+        return MUS_BW_VS_SHIN;
+    case SPECIES_ZEKROM:
+        return MUS_BW_VS_MU;
+    case SPECIES_KYUREM_WHITE:
+        return MUS_B2_VS_KYURAMU;
+    case SPECIES_KYUREM_BLACK:
+        return MUS_B2_VS_KYUROMU;
+    case SPECIES_KYUREM:
+        return MUS_BW_VS_RAI;
+    case SPECIES_TORNADUS_INCARNATE:
+    case SPECIES_TORNADUS_THERIAN:
+    case SPECIES_THUNDURUS_INCARNATE:
+    case SPECIES_THUNDURUS_THERIAN:
+    case SPECIES_LANDORUS_INCARNATE:
+    case SPECIES_LANDORUS_THERIAN:
+        return MUS_BW_VS_MOVEPOKE;
+    case SPECIES_VICTINI:
+    case SPECIES_COBALION:
+    case SPECIES_TERRAKION:
+    case SPECIES_VIRIZION:
+    case SPECIES_KELDEO_ORDINARY:
+    case SPECIES_KELDEO_RESOLUTE:
+        return MUS_BW_VS_SETPOKE;
+    case SPECIES_ZOROARK:
+        return MUS_BW_VS_TSUYOPOKE;
+    }
+    if (later)
+    {
+        switch (species)
+        {
+        case SPECIES_REGIROCK:
+        case SPECIES_REGICE:
+        case SPECIES_REGISTEEL:
+        case SPECIES_REGIGIGAS:
+            return MUS_B2_VS_REGI;
+        case SPECIES_UXIE:
+        case SPECIES_MESPRIT:
+        case SPECIES_AZELF:
+            return MUS_B2_VS_UMA;
+        case SPECIES_HEATRAN:
+            return MUS_B2_VS_DPLEGEND;
+        case SPECIES_LATIAS:
+        case SPECIES_LATIOS:
+        case SPECIES_CRESSELIA:
+        case SPECIES_HAXORUS:
+        case SPECIES_VOLCARONA:
+            return MUS_BW_VS_TSUYOPOKE;
+        }
+    }
+    // a phenomenon's Pokémon, or a pair in the dark grass
+    if (BwWild_WasPhenomenon() || (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
+        return MUS_BW_VS_TSUYOPOKE;
+    return later ? MUS_B2_VS_NORAPOKE : MUS_BW_VS_NORAPOKE;
 }
 
 u16 GetBattleBGM(void)
 {
     enum MusicStyle style = GetCurrentMusicStyle();
 
+    if (B2Pwt_Song() != 0)
+        return B2Pwt_Song();        // Pokémon World: the World Tournament of later Unova (src/bw_cmds_g.inc)
     if (PW_WorldsSong() != 0)
         return PW_WorldsSong();     // Pokémon World: the World Championships: everyone's own (src/pw_worlds.c)
 
@@ -5555,23 +5660,7 @@ u16 GetBattleBGM(void)
     {
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
             return GetUnovaTrainerBGM(GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA), TRAINER_BATTLE_PARAM.opponentA);
-        switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
-        {
-        case SPECIES_RESHIRAM:
-        case SPECIES_ZEKROM:
-            return MUS_BW_VS_SHIN;
-        case SPECIES_COBALION:
-        case SPECIES_TERRAKION:
-        case SPECIES_VIRIZION:
-        case SPECIES_TORNADUS:
-        case SPECIES_THUNDURUS:
-        case SPECIES_LANDORUS:
-        case SPECIES_KYUREM:
-        case SPECIES_VICTINI:
-            return MUS_BW_VS_TSUYOPOKE;
-        default:
-            return MUS_BW_VS_NORAPOKE;
-        }
+        return GetUnovaWildBGM();
     }
 
     if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
@@ -5716,6 +5805,8 @@ u16 GetTrainerVictoryBGM(enum TrainerClassID trainerClass)
     switch (style)
     {
     case MUSIC_STYLE_UNOVA:
+        if (B2Pwt_Song() != 0)
+            return MUS_B2_WIN_WBT;
         switch (trainerClass)
         {
         case TRAINER_CLASS_LEADER:

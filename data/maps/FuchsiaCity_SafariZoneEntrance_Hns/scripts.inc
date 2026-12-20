@@ -60,6 +60,7 @@ FuchsiaCity_SafariZoneEntrance_Hns_EventScript_MeetSteven::
 
 	applymovement LOCALID_HNS_SAFARIZONEFUCHSIA_STEVEN, FuchsiaCity_SafariZoneEntrance_Hns_Movement_ReturnToTable
 	waitmovement 0
+	setmet CHAR_STEVEN	@ Pokémon World
 	setvar VAR_KANTO_SAFARI_ZONE_PROGRESS, 1
 	release
 	end

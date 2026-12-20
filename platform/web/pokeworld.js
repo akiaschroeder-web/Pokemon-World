@@ -96,6 +96,7 @@ var Module = typeof Module !== 'undefined' ? Module : {};
   // screen, where its camera is and which map sprites it left out of the picture; draw them in 3D.
   var stack3D, on3D = false, ok3D = null;
   var PLAYER_SCALE = 1.25;   // Unova: how much bigger the player's sprite is drawn
+  var FRONTIER_SCALE = 1.2;  // Sinnoh's Battle Frontier: the same for the Gen 3 sprites among Platinum's people
   var SPRITE_FOOT = 8;        // a map sprite's feet are this far above its bottom edge (GBA pixels)
   function draw3D() {
     if (!Module._Web_Get3DScene || !window.PW3D) return;
@@ -139,14 +140,16 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       // flag 16: on a rail, moved onto the rail's exact position (the point the camera follows)
       if (flags & 16) { wx += s[(o >> 2) + 5] / 4096; wz += s[(o >> 2) + 6] / 4096; }
       // the player's GBA sprite is drawn a bit bigger in Unova, to stand as tall as BW's people
-      var scale = (flags & 1) && PW3D.game !== 3 ? PLAYER_SCALE : 1;
+      var scale = !(flags & 1) ? 1 : PW3D.game === 3 ? FRONTIER_SCALE : PLAYER_SCALE;
       // on one of Black's rails (flag 2) a sprite stands at the rail's own height (src/bw_rail.c)
       // flag 4: a Black boulder (or someone on a filled hole) stands at the ground of the tile the boulder
       // started on, word 4 = its offset in pixels (x << 16 | y); flag 8: 26 units lower, a boulder Black
       // has dropped into a hole (the hole's walls hide the rest)
       var g = s[(o >> 2) + 4];
-      var wy = (flags & 2) ? g / 4096 : (flags & 4) ? PW3D.groundHeight(wx + (g >> 16), wz + ((g << 16) >> 16))
-                                                    : PW3D.groundHeight(wx, wz);
+      // flag 32: on a bridge or walkway, not under it
+      var up = flags & 32;
+      var wy = (flags & 2) ? g / 4096 : (flags & 4) ? PW3D.groundHeight(wx + (g >> 16), wz + ((g << 16) >> 16), up)
+                                                    : PW3D.groundHeight(wx, wz, up);
       if (flags & 8) wy -= 26;
       sprites.push({ x: wx, z: wz, y: wy, w: w, h: h, scale: scale, order: order,
                      image: HEAPU8.subarray(px + 4 * off, px + 4 * (off + w * h)) });
@@ -171,6 +174,7 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     var hp = Module._Web_GetPropVis ? Module._Web_GetPropVis() >> 2 : 0, hid = [];
     for (var hk = 0; hp && hk < s[hp] * 3; hk++) hid.push(s[hp + 1 + hk]);
     PW3D.propHidden = hid;
+    if (Module._Web_GetTimeOfDay) PW3D.timeOfDay = Module._Web_GetTimeOfDay();
     // Black's zone gimmick models (src/bw_cmds_b.inc's BwG3d state: set, count, anims per object, then per
     // object hidden, x, y, z, yaw and per animation valid, frame)
     PW3D.gimmicks = null;
@@ -221,7 +225,7 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     return new Promise(function (resolve) {
       function tick(now) {
         if (document.hidden) { requestAnimationFrame(tick); return; }
-        if (!nextFrameAt || now - nextFrameAt > 250) nextFrameAt = now; // after a pause, don't rush
+        if (!nextFrameAt || now - nextFrameAt > 70) nextFrameAt = now; // after a slow moment or a pause, don't rush to catch up
         if (now + 1 >= nextFrameAt) {
           nextFrameAt += FRAME_MS;
           resolve();
@@ -554,6 +558,10 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     }
     scheduleMusic(track);
     musicGain().gain.value = music.vol * MUSIC_VOLUME;
+  };
+  // Unova's music, played as the DS does (platform/web/nds_music.js)
+  Module.pwNdsMusic = function (song, restart, volume, layers, pitches, tempo) {
+    return window.pwNdsMusic ? window.pwNdsMusic(Module.pwTurbo ? null : audio.ctx, song, restart, volume, layers, pitches, tempo) : 0;
   };
   Module.pwMusicInfo = function () {   // testing aid
     return { want: music.want, playing: music.playing, pieces: music.pieces.length, late: music.late,

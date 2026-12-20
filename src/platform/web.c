@@ -26,6 +26,7 @@
 #include "platform/framedraw.h"
 #include "platform/sound.h"
 #include "platform/web3d.h"
+#include "platform/nds_music.h"
 
 extern IntrFunc gIntrTable[];
 extern unsigned char gPlatformFlash[];
@@ -511,6 +512,7 @@ static void SendAudio(void)
     u32 n = PlatformSound_TakeQueued(&samples);
 
     SendMusicStream();
+    NdsMusic_Update();
 
     sAudioInfo[0] = (uintptr_t)samples;
     sAudioInfo[1] = n;

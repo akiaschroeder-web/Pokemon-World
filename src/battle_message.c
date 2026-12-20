@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "pw_sinnoh_frontier.h"
 #include "regions.h"
 #include "sinnoh_specials.h"
@@ -178,9 +179,9 @@ const u8 *const gPokeblockWasTooXStringTable[FLAVOR_COUNT] =
     [FLAVOR_SOUR]   = COMPOUND_STRING("was too sour!"),
 };
 
-static const u8 sText_Someones[] = _("someone's");
-static const u8 sText_Lanettes[] = _("LANETTE's"); //no decapitalize until it is everywhere
-static const u8 sText_Bills[] = _("BILL's");
+// Pokémon World: the field's texts name the owner with {PC_OWNER}, which battles read as something else
+static const u8 sText_SentToPc[] = _("{STR_VAR_2} was transferred to\n{B_PC_CREATOR_NAME} PC.\pIt was placed in \nBOX “{STR_VAR_1}.”");
+static const u8 sText_SentToPcBoxFull[] = _("BOX “{STR_VAR_3}” on\n{B_PC_CREATOR_NAME} PC was full.\p{STR_VAR_2} was transferred to\nBOX “{STR_VAR_1}.”");
 static const u8 sText_EnigmaBerry[] = _("ENIGMA BERRY"); //no decapitalize until it is everywhere
 static const u8 sText_BerrySuffix[] = _(" BERRY"); //no decapitalize until it is everywhere
 const u8 gText_EmptyString3[] = _("");
@@ -522,10 +523,10 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TIEDOPPONENTBYREFEREE]                = COMPOUND_STRING("{B_PLAYER_MON1_NAME} tied the opponent {B_OPPONENT_MON1_NAME} in a REFEREE's decision!"),
     [STRINGID_QUESTIONFORFEITMATCH]                 = COMPOUND_STRING("Would you like to forfeit the match and quit now?"),
     [STRINGID_FORFEITEDMATCH]                       = COMPOUND_STRING("The match was forfeited."),
-    [STRINGID_PKMNTRANSFERREDSOMEONESPC]            = gText_PkmnTransferredSomeonesPC,
-    [STRINGID_PKMNTRANSFERREDLANETTESPC]            = gText_PkmnTransferredLanettesPC,
-    [STRINGID_PKMNBOXSOMEONESPCFULL]                = gText_PkmnTransferredSomeonesPCBoxFull,
-    [STRINGID_PKMNBOXLANETTESPCFULL]                = gText_PkmnTransferredLanettesPCBoxFull,
+    [STRINGID_PKMNTRANSFERREDSOMEONESPC]            = sText_SentToPc,
+    [STRINGID_PKMNTRANSFERREDLANETTESPC]            = sText_SentToPc,
+    [STRINGID_PKMNBOXSOMEONESPCFULL]                = sText_SentToPcBoxFull,
+    [STRINGID_PKMNBOXLANETTESPCFULL]                = sText_SentToPcBoxFull,
     [STRINGID_TRAINER1WINTEXT]                      = COMPOUND_STRING("{B_TRAINER1_WIN_TEXT}"),
     [STRINGID_TRAINER2WINTEXT]                      = COMPOUND_STRING("{B_TRAINER2_WIN_TEXT}"),
     [STRINGID_ENDUREDSTURDY]                        = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} endured the hit using {B_DEF_ABILITY}!"),
@@ -3440,10 +3441,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 toCpy = text;
                 break;
             case B_TXT_PC_CREATOR_NAME: // lanette pc
-                if (FlagGet(FLAG_SYS_PC_LANETTE))
-                    toCpy = IsFrlgRegion() ? sText_Bills : sText_Lanettes;
-                else
-                    toCpy = sText_Someones;
+                toCpy = PW_PcOwnerName();   // Pokémon World: the region's own storage keeper, once met
                 break;
             case B_TXT_ATK_PREFIX2:
                 if (IsOnPlayerSide(gBattlerAttacker))

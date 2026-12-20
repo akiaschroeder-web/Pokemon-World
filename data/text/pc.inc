@@ -5,7 +5,7 @@ gText_WhichPCShouldBeAccessed::
 	.string "Which PC should be accessed?$"
 
 gText_AccessedSomeonesPC::
-	.string "Accessed SOMEONE'S PC.$"
+	.string "Accessed {PC_OWNER} PC.$"
 
 gText_StorageSystemOpened::
 	.string "POKéMON Storage System opened.$"
@@ -14,7 +14,7 @@ gText_AccessedPlayersPC::
 	.string "Accessed {PLAYER}'s PC.$"
 
 gText_AccessedLanettesPC::
-	.string "Accessed BEBE's PC.$"
+	.string "Accessed {PC_OWNER} PC.$"
 
 gText_AccessedBillsPC::
-	.string "Accessed BILL's PC.$"
+	.string "Accessed {PC_OWNER} PC.$"

@@ -144,8 +144,33 @@
 #define MUS_B2_SE_SW_WBT_19              (B2_SONGS_START + 135)
 #define MUS_B2_SE_SW_WBT_21              (B2_SONGS_START + 136)
 #define MUS_B2_SE_SW_WBT_22              (B2_SONGS_START + 137)
-#define MUS_B2_ERECTRIC_GYM_01           (B2_SONGS_START + 138)
-#define B2_SONGS_END (B2_SONGS_START + 138)
+#define MUS_B2_VS_DPLEGEND               (B2_SONGS_START + 138)
+#define MUS_B2_VS_SWAN_N                 (B2_SONGS_START + 139)
+#define MUS_B2_VS_UMA                    (B2_SONGS_START + 140)
+#define MUS_B2_VS_REGI                   (B2_SONGS_START + 141)
+#define MUS_B2_EYE_NEO_PLASMA            (B2_SONGS_START + 142)
+#define MUS_B2_EYE_DANCER                (B2_SONGS_START + 143)
+#define MUS_B2_EYE_CLOWN                 (B2_SONGS_START + 144)
+#define MUS_B2_VS_RG_LEADER              (B2_SONGS_START + 145)
+#define MUS_B2_VS_RG_CHAMP               (B2_SONGS_START + 146)
+#define MUS_B2_VS_GS_LEADER              (B2_SONGS_START + 147)
+#define MUS_B2_VS_RS_LEADER              (B2_SONGS_START + 148)
+#define MUS_B2_VS_RS_CHAMP               (B2_SONGS_START + 149)
+#define MUS_B2_VS_DP_LEADER              (B2_SONGS_START + 150)
+#define MUS_B2_VS_BW_CHAMP               (B2_SONGS_START + 151)
+#define MUS_B2_VS_WBT                    (B2_SONGS_START + 152)
+#define MUS_B2_VS_KYURAMU                (B2_SONGS_START + 153)
+#define MUS_B2_VS_KYUROMU                (B2_SONGS_START + 154)
+#define MUS_B2_VS_NEO_PLASMA             (B2_SONGS_START + 155)
+#define MUS_B2_VS_ACHROMA                (B2_SONGS_START + 156)
+#define MUS_B2_VS_NEW_G_CIS              (B2_SONGS_START + 157)
+#define MUS_B2_VS_IRIS                   (B2_SONGS_START + 158)
+#define MUS_B2_VS_BANJIROU               (B2_SONGS_START + 159)
+#define MUS_B2_VS_HUE                    (B2_SONGS_START + 160)
+#define MUS_B2_WIN_WBT                   (B2_SONGS_START + 161)
+#define MUS_B2_VS_ELITE_PLASMA           (B2_SONGS_START + 162)
+#define MUS_B2_ERECTRIC_GYM_01           (B2_SONGS_START + 163)
+#define B2_SONGS_END (B2_SONGS_START + 163)
 
 // For the debug menu's sound test
 #define B2_SOUND_LIST_BGM \
@@ -287,6 +312,31 @@
     X(MUS_B2_SE_SW_WBT_19) \
     X(MUS_B2_SE_SW_WBT_21) \
     X(MUS_B2_SE_SW_WBT_22) \
+    X(MUS_B2_VS_DPLEGEND) \
+    X(MUS_B2_VS_SWAN_N) \
+    X(MUS_B2_VS_UMA) \
+    X(MUS_B2_VS_REGI) \
+    X(MUS_B2_EYE_NEO_PLASMA) \
+    X(MUS_B2_EYE_DANCER) \
+    X(MUS_B2_EYE_CLOWN) \
+    X(MUS_B2_VS_RG_LEADER) \
+    X(MUS_B2_VS_RG_CHAMP) \
+    X(MUS_B2_VS_GS_LEADER) \
+    X(MUS_B2_VS_RS_LEADER) \
+    X(MUS_B2_VS_RS_CHAMP) \
+    X(MUS_B2_VS_DP_LEADER) \
+    X(MUS_B2_VS_BW_CHAMP) \
+    X(MUS_B2_VS_WBT) \
+    X(MUS_B2_VS_KYURAMU) \
+    X(MUS_B2_VS_KYUROMU) \
+    X(MUS_B2_VS_NEO_PLASMA) \
+    X(MUS_B2_VS_ACHROMA) \
+    X(MUS_B2_VS_NEW_G_CIS) \
+    X(MUS_B2_VS_IRIS) \
+    X(MUS_B2_VS_BANJIROU) \
+    X(MUS_B2_VS_HUE) \
+    X(MUS_B2_WIN_WBT) \
+    X(MUS_B2_VS_ELITE_PLASMA) \
     X(MUS_B2_ERECTRIC_GYM_01) \
 
 

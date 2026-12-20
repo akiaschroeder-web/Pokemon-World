@@ -58,6 +58,9 @@ bool32 PW_GetBirthday(u8 *month, u8 *day);       // FALSE: none given (a game st
 
 enum Region PW_GetStartRegion(void);
 bool32 PW_IsRegionClear(enum Region region);   // that region's Hall of Fame
+bool32 PW_PcOwnerMet(void);                     // this region's storage keeper (Bill, Lanette...) has been met
+const u8 *PW_PcOwnerName(void);                 // "BILL'S", "LANETTE'S"... or "SOMEONE'S" (src/pw_met.c)
+bool32 PW_HasAnyDevice(void);                   // the START menu's DEVICES (src/pw_devices.c)
 bool32 PW_HasMet(u32 character);                // CHAR_x (constants/pw_met.h): met anywhere (src/pw_met.c)
 void PW_SetMet(u32 character);
 bool8 PW_CheckMet(void);

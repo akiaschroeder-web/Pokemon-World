@@ -11,6 +11,7 @@ struct Sprite;
 struct FieldInput;
 
 bool32 BwRail_PlayerOnRail(void);
+bool32 BwRail_PlayerMoving(void);                   // ... and is on the way along it
 bool32 BwRail_CameraFree(void);                     // the 2D camera follows the player pixel by pixel
 void BwRail_RestoreCamera(void);                    // back to the field: before its objects are placed
 void BwRail_OnFieldReady(bool32 newMap);            // the map's objects and the player are set up

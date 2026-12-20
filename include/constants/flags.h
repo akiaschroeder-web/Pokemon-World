@@ -1771,6 +1771,13 @@
 #define FLAG_PW_MELOETTA_BEATEN                     (PW_FLAGS_START + 0xED)   // won a Master Rank contest Meloetta was in (src/pw_meloetta.c)
 #define FLAG_PW_MELOETTA_JOINED                     (PW_FLAGS_START + 0xEE)   // Meloetta joined in the contest lobby
 #define FLAG_PW_MELOETTA_HINT                       (PW_FLAGS_START + 0xEF)   // the MC mentioned the singing backstage
+#define FLAG_PW_MET_LANETTE                         (PW_FLAGS_START + 0xF0)   // Hoenn's storage keeper (PW_PcOwnerName)
+#define FLAG_PW_MET_BEBE                            (PW_FLAGS_START + 0xF1)   // Sinnoh's
+#define FLAG_UNOVA_VISITED_ASPERTIA_CITY                  (PW_FLAGS_START + 0xF2)   // later Unova's own towns (Fly)
+#define FLAG_UNOVA_VISITED_FLOCCESY_TOWN                  (PW_FLAGS_START + 0xF3)
+#define FLAG_UNOVA_VISITED_VIRBANK_CITY                   (PW_FLAGS_START + 0xF4)
+#define FLAG_UNOVA_VISITED_LENTIMAS_TOWN                  (PW_FLAGS_START + 0xF5)
+#define FLAG_UNOVA_VISITED_HUMILAU_CITY                   (PW_FLAGS_START + 0xF6)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

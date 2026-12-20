@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bw'
 import ndspy.narc  # noqa: E402
 import ndspy.rom   # noqa: E402
 import encounters  # noqa: E402
+import ground as bw_ground  # noqa: E402
 import scripts     # noqa: E402
 import sprites     # noqa: E402
 import vmdata      # noqa: E402
@@ -257,6 +258,7 @@ class Converter:
         self.rom = rom
         self.written_textures = set()
         self.building_cache = {}
+        self.ground = {}              # chunk -> bw_ground.Ground
         self.building_info = {}       # (pack, exterior) -> {uid: header}, texture bank bytes
         self.props = bw_props.Props()
 
@@ -302,10 +304,7 @@ class Converter:
             writer.add(mesh, md.materials, map_tex, 'map')
         tiles = None
         if magic in (b'WB', b'GC'):
-            t = sec[1]
-            tw, th = u16(t, 0), u16(t, 2)
-            tiles = [[(u16(t, 4 + 8 * (y * tw + x) + 4), u16(t, 4 + 8 * (y * tw + x) + 6)) for x in range(tw)]
-                     for y in range(th)]
+            tiles = bw_ground.merged(magic, sec)
         headers, tex_btx = self.building_info[(zone.building_pack(), zone.exterior)]
         props = []
         if BALL_UID in headers and BALL_UID in models:
@@ -361,10 +360,15 @@ class Converter:
                 ts.index(tex, pal or tex + '_pl')
             self.write_textures('map%d' % tid, ts, set(map_names))
         self.write_textures(bld_dir, bld_tex, {t['name'] for t in writer.textures if t['kind'] == 'bld'})
-        info = {'mapTextures': sets, 'buildingTextures': bld_dir, 'textures': writer.textures,
-                'heights': flat_heights(heights(map_meshes), magic, sec, zone.exterior),
+        ground = bw_ground.Ground('b2' if bw_game.is_b2() else 'b1', magic, sec, bw_ground.surfaces(map_meshes))
+        self.ground[cid] = ground
+        hs = flat_heights(heights(map_meshes), magic, sec, zone.exterior)     # blocked tiles: the highest surface
+        hs = [v if g is None else round(g, 1) for v, g in zip(hs, ground.heights)] if ground.ok else hs
+        info = {'mapTextures': sets, 'buildingTextures': bld_dir, 'textures': writer.textures, 'heights': hs,
                 'magic': magic.decode('latin1'),
                 'props': props}
+        if ground.levels:      # two levels to walk on: the page takes the one nearest the walker's height
+            info['levels'] = {i: v for i, v in sorted(ground.levels.items())}
         with open('%s/chunks/%s.json' % (OUT, name), 'w') as f:
             json.dump(info, f, separators=(',', ':'))
         # a chunk larger than a cell: the model is drawn from its first cell; each other cell gets a
@@ -554,8 +558,9 @@ def tile_block_base(beh, flags):
         return MT['MB_ICE'] | (1 << 10 if blocked else 0) | 3 << 12
     if beh in INTERACT:
         return MT[INTERACT[beh]] | 1 << 10 | 3 << 12
-    if beh in GRASS or flags & 4:
+    if beh in GRASS:
         return MT['MB_LONG_GRASS' if beh in (0x05, 0x07, 0x09) else 'MB_TALL_GRASS'] | (1 << 10 if blocked else 0) | 3 << 12
+    # (other ground with wild Pokémon - caves, sand - gets its encounter class from bw/encounters.py)
     return MT['MB_NORMAL'] | (1 << 10 if blocked else 0) | 3 << 12
 
 
@@ -691,6 +696,26 @@ def apply_game_names():
     battlebg.OUT = bw_game.out_path(battlebg.OUT)
 
 
+def two_levels(conv, z, gm):
+    """gm.elevation: our engine's elevations where the map has bridges or walkways to walk under (bw/ground.py)."""
+    gm.elevation = {}
+    grounds = [(cx, cy, conv.ground.get(cid)) for cx, cy, cid in z.chunks]
+    if not any(g and (g.levels or g.upper) for _, _, g in grounds):
+        return
+    cells = {}
+    for cx, cy, g in grounds:
+        for i, h in enumerate(g.heights if g and g.ok else []):
+            x, y = cx * 32 + i % 32, cy * 32 + i // 32
+            if h is not None and gm.contains(x, y):
+                cells[gm.local(x, y)] = (h, g.levels.get(i), i in g.upper)
+    gm.elevation = bw_ground.elevations(cells)
+
+
+def with_elevation(gm, lx, ly, v):
+    e = gm.elevation.get((lx, ly))
+    return v if e is None or v & 0xC00 else v & 0x0FFF | e << 12
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -719,10 +744,8 @@ def main():
                 name, tiles = conv.chunk(cid, z)
             else:
                 _, sec = container(rom.narc('a/0/0/8')[cid])
-                t = sec[1] if rom.narc('a/0/0/8')[cid][:2] in (b'WB', b'GC') else None
-                tw = u16(t, 0) if t else 32
-                tiles = [[(u16(t, 4 + 8 * (yy * tw + xx) + 4), u16(t, 4 + 8 * (yy * tw + xx) + 6)) for xx in range(tw)]
-                         for yy in range(tw)] if t else None
+                magic = rom.narc('a/0/0/8')[cid][:2]
+                tiles = bw_ground.merged(magic, sec) if magic in (b'WB', b'GC') else None
                 name = 'c%da%d' % (cid, z.area)
                 if not os.path.exists('%s/chunks/%s.bin' % (OUT, name)):
                     name = None
@@ -774,6 +797,7 @@ def main():
                         if gm.contains(cx * 32 + xx, cy * 32 + yy):
                             lx, ly = gm.local(cx * 32 + xx, cy * 32 + yy)
                             gm.tiles[ly][lx] = t[yy][xx] if t else (0, 0x80)
+            two_levels(conv, z, gm)
             maps.append(gm)
     by_zone = {}
     for gm in maps:
@@ -980,9 +1004,10 @@ def write_music(rom, zones):
         black_names = bw_music.black_names(black)
         engine = [(i, black_names[i]) for i in bw_music.FIELD_SES if i < len(black_names) and black_names[i] in seq_names]
         want = list(dict.fromkeys(want + [n for _, n in engine]))
+        want = list(dict.fromkeys(want + bw_music.B2_ENGINE_SONGS))
         reuse = bw_music.same_as_black(rom.rom, want, black)
     else:
-        want = list(dict.fromkeys(want + [seq_names[i] for i in bw_music.FIELD_SES if i < len(seq_names) and seq_names[i]]))
+        want = list(dict.fromkeys(want + [seq_names[i] for i in bw_music.FIELD_SES if i < len(seq_names) and seq_names[i]] + bw_music.B1_ENGINE_SONGS))
     songs = bw_music.write(rom.rom, want, 0, reuse)
     bw_music.write_seasons(songs, seasonal)
     with bw_game.open_out('src/data/bw_songs.h', 'w') as f:    # for BW's BGMPlay commands (src/bw_script.c)
@@ -1307,7 +1332,8 @@ def add_people(rom, zones, by_zone, people):
                                    max(-1, min(127, s16(r, 0x16))), 0])
             if not u32(r, 0x18):
                 zone_npcs[uid] = (gm.const, len(gm.npcs) + 1, trainer_of_script(scrid) if 3000 <= scrid < 7000 else None)
-            gm.npcs.append({'graphics_id': gfx.get(obj, 'OBJ_EVENT_GFX_BOY_1'), 'x': lx, 'y': ly, 'elevation': 3,
+            gm.npcs.append({'graphics_id': gfx.get(obj, 'OBJ_EVENT_GFX_BOY_1'), 'x': lx, 'y': ly,
+                            'elevation': 0 if (lx, ly) in gm.elevation else 3,
                             'movement_type': mtype, 'movement_range_x': rx, 'movement_range_y': ry,
                             'trainer_type': ttype if sight else 'TRAINER_TYPE_NONE',
                             'trainer_sight_or_berry_tree_id': str(sight),
@@ -1472,9 +1498,7 @@ def chunk_tile_pairs(rom, cid):
     d = rom.narc('a/0/0/8')[cid]
     if d[:2] not in (b'WB', b'GC'):
         return None
-    t = container(d)[1][1]
-    return [[(u16(t, 4 + 8 * (yy * 32 + xx) + 4), u16(t, 4 + 8 * (yy * 32 + xx) + 6)) for xx in range(32)]
-            for yy in range(32)]
+    return bw_ground.merged(*container(d))
 
 
 def season_tiles(rom, gm, grid):
@@ -1516,7 +1540,7 @@ def season_tiles(rom, gm, grid):
                     lx, ly = gm.local(cx * 32 + xx, cy * 32 + yy)
                     if not isinstance(gm.tiles[ly][lx][0], int):
                         continue
-                    v = tile_block(*new[yy][xx]) if new else tile_block(0, 0x80)
+                    v = with_elevation(gm, lx, ly, tile_block(*new[yy][xx]) if new else tile_block(0, 0x80))
                     if v != grid[ly][lx]:
                         tiles.append((lx, ly, v))
         if tiles:
@@ -1649,15 +1673,16 @@ def write_game_maps(rom, maps, warp_event, places):
         grid = []
         for row in gm.tiles:
             out = []
-            for t in row:
+            for lx, t in enumerate(row):
                 if t[0] == 'door':
-                    out.append(MT['MB_NON_ANIMATED_DOOR'] | 3 << 12)
+                    v = MT['MB_NON_ANIMATED_DOOR'] | 3 << 12
                 elif t[0] == 'arrow':
-                    out.append(MT[ARROW.get(t[1], 'MB_SOUTH_ARROW_WARP')] | 3 << 12)
+                    v = MT[ARROW.get(t[1], 'MB_SOUTH_ARROW_WARP')] | 3 << 12
                 elif t[0] == 'stairs':
-                    out.append(MT[t[1]] | 3 << 12)
+                    v = MT[t[1]] | 3 << 12
                 else:
-                    out.append(tile_block(*t))
+                    v = tile_block(*t)
+                out.append(with_elevation(gm, lx, len(grid), v))
             grid.append(out)
         season_grid.append((gm.const, season_tiles(rom, gm, grid)))
         events = []

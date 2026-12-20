@@ -108,9 +108,9 @@ WEB_LDFLAGS := $(WEB_OPT) -sASYNCIFY -sASYNCIFY_STACK_SIZE=65536 -sALLOW_MEMORY_
 
 web: $(WEB_SITE)/index.html
 
-$(WEB_SITE)/index.html: $(WEB_OBJS) platform/web/shell.html platform/web/pokeworld.js platform/web/unova3d.js $(wildcard platform/web/music/*)
+$(WEB_SITE)/index.html: $(WEB_OBJS) platform/web/shell.html platform/web/pokeworld.js platform/web/unova3d.js platform/web/nds_music.js $(wildcard platform/web/music/* platform/web/music/nds/*)
 	$(WEB_CC) $(WEB_LDFLAGS) --pre-js platform/web/pokeworld.js $(WEB_OBJS) -o $@
-	cp platform/web/unova3d.js $(WEB_SITE)/
+	cp platform/web/unova3d.js platform/web/nds_music.js $(WEB_SITE)/
 	rm -rf $(WEB_SITE)/unova && cp -r graphics/unova $(WEB_SITE)/unova
 	rm -rf $(WEB_SITE)/unova2 && if [ -d graphics/unova2 ]; then cp -r graphics/unova2 $(WEB_SITE)/unova2; fi   # Black 2's later Unova
 	rm -rf $(WEB_SITE)/sinnoh_frontier && cp -r graphics/sinnoh_frontier $(WEB_SITE)/sinnoh_frontier   # Sinnoh's Battle Frontier

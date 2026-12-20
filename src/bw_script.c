@@ -55,6 +55,7 @@
 #include "constants/rtc.h"
 #include "strings.h"
 #include "platform/web3d.h"
+#include "platform/nds_music.h"
 #include "pokeball.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
@@ -2823,6 +2824,14 @@ static void BwMakeTradeMon(const struct BwTrade *t, struct Pokemon *mon)
 #include "bw_cmds_parts.inc"
 #undef BW_CMDS_HELPERS
 
+// The A press that turned the text to its last page is still "new" in the frame that page finishes: the wait
+// starts with the next frame, or the box would close at once
+static void WaitForInput(u32 kind)
+{
+    sVm.wait = kind;
+    sVm.waitFrames = 1;
+}
+
 static bool32 Waiting(void)
 {
     if (sVm.immediate)
@@ -2844,10 +2853,20 @@ static bool32 Waiting(void)
             return TRUE;
         break;
     case BW_WAIT_INPUT:
+        if (sVm.waitFrames)
+        {
+            sVm.waitFrames--;
+            return TRUE;
+        }
         if (!JOY_NEW(A_BUTTON | B_BUTTON))
             return TRUE;
         break;
     case BW_WAIT_INPUT_ANY:
+        if (sVm.waitFrames)
+        {
+            sVm.waitFrames--;
+            return TRUE;
+        }
         if (!JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
             return TRUE;
         break;
@@ -3376,10 +3395,10 @@ again:
             sVm.locked = FALSE;
             break;
         case 0x31: // InputWaitAB (Black 0x02159960: A or B)
-            sVm.wait = BW_WAIT_INPUT;
+            WaitForInput(BW_WAIT_INPUT);
             break;
         case 0x32: // InputWaitLast (Black 0x02159984: A, B or the D-pad)
-            sVm.wait = BW_WAIT_INPUT_ANY;
+            WaitForInput(BW_WAIT_INPUT_ANY);
             break;
         case 0x33: Read16(); break;   // MsgSetAutoscrolls (Black 0x021b15c8); unverified: what 0x021904dc does to the printer
         case 0x34: case 0x35: // MsgSystem (Black 0x021b04d8) / MsgSystemAsync (0x021b0530)
@@ -3435,7 +3454,7 @@ again:
             break;
         case 0x4B: // MsgWaitAdvance (Black 0x021b1550): wait for A/B, the box stays open
             if (sVm.messageOpen)
-                sVm.wait = BW_WAIT_INPUT;
+                WaitForInput(BW_WAIT_INPUT);
             break;
         case 0x47: // YesNoWin (Black 0x021b0084: 8 ticks, then the menu; 0 yes, 1 no)
             sVm.yesNoDest = Read16();
@@ -4214,8 +4233,9 @@ again:
         case 0x30: break;                                           // RTFinishSubEvents
         case 0x06: Read16(); break;                               // DebugPrint
         case 0x14A: case 0x14B: break;                            // FieldOpen, FieldClose
-        case 0xA3: case 0xA4: Read16(); break;                    // ISSSwitchEnable / Disable
-        case 0xA5: { u16 dest = Read16(); Read16(); BwVarSet(dest, 0); break; }   // ISSSwitchQuery(-> on, switch)
+        case 0xA3: NdsMusic_SetLayer(BwFlex(Read16()), TRUE); break;    // ISSSwitchEnable: a musician joins in (src/platform/nds_music.c)
+        case 0xA4: NdsMusic_SetLayer(BwFlex(Read16()), FALSE); break;   // ISSSwitchDisable
+        case 0xA5: { u16 dest = Read16(); BwVarSet(dest, NdsMusic_LayerOn(BwFlex(Read16()))); break; }   // ISSSwitchQuery(-> on, switch)
         case 0x23A: Read16(); Read16(); break;                    // Records.Add
         case 0x25F: break;                                        // BGMAmbienceResume
         case 0x13B: BwVarSet(Read16(), 1); break;                 // CMD_13b (Black 0x0215f214 -> ARM 0x02087dc4): not in DSi mode (0x02085d3c: SCFG_ROM & 3 != 1) -> 1, wireless usable

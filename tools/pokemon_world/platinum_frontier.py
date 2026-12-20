@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bw'))
 import export3d
+import ground
 import nitro
 from PIL import Image
 
@@ -252,8 +253,8 @@ class Maps:
         return struct.unpack('<1024H', self.sections(land)[0][:2048])
 
     def heights(self, land):
-        """The ground's height at each tile's centre: the map's BDHC plates (the highest, where bridges cross); a tile
-        without one takes its nearest neighbour's."""
+        """The ground's height at each tile's centre: the map's BDHC plates; a tile without one takes its nearest
+        neighbour's. And {tile: (low, high)} where a platform or stairs pass over the ground."""
         b = self.sections(land)[3]
         points, normals, constants, plates = struct.unpack_from('<4H', b, 4)
         o = 16
@@ -263,7 +264,7 @@ class Maps:
         o += 12 * normals
         con = struct.unpack_from('<%di' % constants, b, o)
         o += 4 * constants
-        found = {}
+        plates_at = {}
         for p1, p2, n, c in (struct.unpack_from('<4H', b, o + 8 * k) for k in range(plates)):
             (x1, z1), (x2, z2), (nx, ny, nz) = pts[p1], pts[p2], nor[n]
             if not ny:
@@ -272,7 +273,9 @@ class Maps:
                 x, z = t % 32 * 16 - 248, t // 32 * 16 - 248
                 if min(x1, x2) <= x * 4096 <= max(x1, x2) and min(z1, z2) <= z * 4096 <= max(z1, z2):
                     y = -(nx * x + nz * z + con[c]) / ny
-                    found[t] = max(found.get(t, y), y)
+                    plates_at.setdefault(t, []).append(y)
+        found = {t: max(v) for t, v in plates_at.items()}
+        levels = {t: (round(min(v), 1), round(max(v), 1)) for t, v in plates_at.items() if max(v) - min(v) > 6}
         todo = collections.deque(found)
         while todo:
             t = todo.popleft()
@@ -280,7 +283,7 @@ class Maps:
                 if 0 <= q < 1024 and q not in found:
                     found[q] = found[t]
                     todo.append(q)
-        return [round(found.get(t, 0.0), 1) for t in range(1024)]
+        return [round(found.get(t, 0.0), 1) for t in range(1024)], levels
 
     def chunk(self, name, land, area, signs):
         bset, mset = struct.unpack_from('<2H', self.areas[area])
@@ -289,7 +292,7 @@ class Maps:
         bld = export3d.TextureSet(self.model_tex[bset])
         sets = [('map%d' % mset, tex), ('bld%d' % bset, bld)]
         centre = nitro.trans(CHUNK / 2, 0.0, CHUNK / 2)
-        hs = self.heights(land)
+        hs, levels = self.heights(land)
 
         def add(bmd, world, shared, own):
             kind, ts = shared
@@ -312,15 +315,19 @@ class Maps:
             for n, data, _, _ in ts.images:
                 with open('%s/tex/frontier/%s_%s.png' % (OUT, kind, n), 'wb') as f:
                     f.write(data)
-        write_chunk(name, writer, hs)
+        write_chunk(name, writer, hs, levels)
+        return hs, levels
 
 
-def write_chunk(name, writer, heights):
+def write_chunk(name, writer, heights, levels=None):
     with open('%s/chunks/%s.bin' % (OUT, name), 'wb') as f:
         f.write(writer.data())
     with open('%s/chunks/%s.json' % (OUT, name), 'w') as f:
-        json.dump({'mapTextures': ['frontier'], 'buildingTextures': 'frontier', 'textures': writer.textures,
-                   'heights': heights, 'magic': 'PT', 'props': []}, f, separators=(',', ':'))
+        info = {'mapTextures': ['frontier'], 'buildingTextures': 'frontier', 'textures': writer.textures,
+                'heights': heights, 'magic': 'PT', 'props': []}
+        if levels:
+            info['levels'] = {t: v for t, v in sorted(levels.items())}
+        json.dump(info, f, separators=(',', ':'))
 
 
 def flat_chunk(name, im):
@@ -348,7 +355,7 @@ def const(name):
     return re.sub(r'(?<=[a-z0-9])([A-Z])', r'_\1', name).upper()
 
 
-def write_layout(layouts, name, rows):
+def write_layout(layouts, name, rows, elevation={}):
     """rows of (behaviour, blocked) -> the map's grid; what can't be reached from a way in is blocked."""
     h, w = len(rows), len(rows[0])
     seen = {(x, y) for y in range(h) for x in range(w) if rows[y][x][0] in WARPS and not rows[y][x][1]}
@@ -364,7 +371,11 @@ def write_layout(layouts, name, rows):
     with open(d + '/map.bin', 'wb') as f:
         for y in range(h):
             for x in range(w):
-                f.write(struct.pack('<H', block(rows[y][x][0], rows[y][x][1] or (x, y) not in seen)))
+                shut = rows[y][x][1] or (x, y) not in seen
+                v = block(rows[y][x][0], shut)
+                if not shut and (x, y) in elevation:
+                    v = v & 0x0FFF | elevation[x, y] << 12
+                f.write(struct.pack('<H', v))
     with open(d + '/border.bin', 'wb') as f:
         f.write(struct.pack('<4H', *[block('MB_NORMAL', True)] * 4))
     entry = {'id': 'LAYOUT_' + const(name), 'name': name + '_Layout', 'width': w, 'height': h,
@@ -442,6 +453,7 @@ def main():
         w, h, cells = maps.cells(q['matrix'])
         names = []
         rows = [[('MB_NORMAL', True)] * (w * 32) for _ in range(h * 32)]
+        heights = {}
         for i, land in enumerate(cells):
             if land == 0xFFFF:
                 names.append(None)
@@ -449,7 +461,8 @@ def main():
             names.append('c%da%d' % (land, q['area']))
             cx, cy = i % w * 32, i // w * 32
             signs = [(x - cx, y - cy) for x, y in SIGNS if zone == 559 and 0 <= x - cx < 32 and 0 <= y - cy < 32]
-            maps.chunk(names[-1], land, q['area'], signs)
+            hs, levels = maps.chunk(names[-1], land, q['area'], signs)
+            heights.update({(cx + t % 32, cy + t // 32): (v, levels.get(t), False) for t, v in enumerate(hs)})
             for t, v in enumerate(maps.tiles(land)):
                 b = BEHAVIOURS.get(v & 0xFF, 'MB_NORMAL')
                 rows[cy + t // 32][cx + t % 32] = (b, bool(v & 0x8000) and b not in WARPS)
@@ -459,7 +472,9 @@ def main():
             rows[y][x] = ('MB_NORMAL', b == 'x') if b in ('x', '.') else (b, False)
         used_w = max(x for r in rows for x, v in enumerate(r) if v[1]) + 1
         used_h = max(y for y, r in enumerate(rows) if any(v[1] for v in r)) + 1
-        write_layout(layouts, name, [r[:used_w] for r in rows[:used_h]])
+        walk = {(x, y): c for (x, y), c in heights.items() if x < used_w and y < used_h and not rows[y][x][1]}
+        two = any(c[1] for c in walk.values())      # under and over stairs and platforms (bw/ground.py)
+        write_layout(layouts, name, [r[:used_w] for r in rows[:used_h]], ground.elevations(walk) if two else {})
         with open('%s/matrices/m%d.json' % (OUT, zone), 'w') as f:
             json.dump({'width': w, 'height': h, 'cells': names}, f, separators=(',', ':'))
         dist, pitch, _, _, _, _, fov, near, far = struct.unpack_from('<I4HHHII', cams, CAMERAS[1] + 24 * q['camera'])

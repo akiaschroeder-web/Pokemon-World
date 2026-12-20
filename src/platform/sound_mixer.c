@@ -18,6 +18,7 @@
 #ifdef PORTABLE
 
 #include "global.h"
+#include "platform/nds_music.h"
 #include "gba/m4a_internal.h"
 #include "platform/sound.h"
 #include <math.h>
@@ -260,6 +261,8 @@ static void MixChannel(struct SoundInfo *soundInfo, struct SoundChannel *chan, s
     // the GBA adds sample * volume / 256 to 8-bit output samples; 1.0 here is 128 there
     gainR = chan->envelopeVolumeRight / 32768.0f;
     gainL = chan->envelopeVolumeLeft / 32768.0f;
+    if (NdsMusic_Muted(chan->track))
+        gainL = gainR = 0.0f;    // the page plays this song (nds_music.c)
 
     if (flags & SOUND_CHANNEL_SF_LOOP)
     {

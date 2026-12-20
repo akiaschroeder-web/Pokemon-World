@@ -16,6 +16,7 @@
 #include "bw_script.h"
 #include "bw_rail.h"
 #include "main.h"
+#include "rtc.h"
 #include "overworld.h"
 #include "palette.h"
 #include "sprite.h"
@@ -51,6 +52,7 @@ struct Web3DSprite
 #define WEB3D_SPRITE_GROUND 4   // stands at the ground of another tile, this many pixels away: Black's
                                 // boulders and whoever is on a filled hole (UnovaBoulderGroundOffset)
 #define WEB3D_SPRITE_SUNK   8   // and 26 units below it: a Black boulder in a hole (Black 0x021c0e98)
+#define WEB3D_SPRITE_UPPER 32   // on the upper of two levels (a bridge), not under it
 #define WEB3D_SPRITE_SHIFT 16   // on a rail: drawn at the rail's exact position (shiftX / shiftZ), the point the
                                 // camera follows, not at its whole-pixel screen position (BwRail_SpriteWorldPos)
 
@@ -210,6 +212,20 @@ bool32 Web3D_OnUnovaMap(void)
     return sOn;
 }
 
+// Where the player is in Black's own terms (for the music, src/platform/nds_music.c): the game, its zone and the
+// tile in the zone's matrix
+bool32 Web3D_PlayerPlace(u32 *game, u32 *zone, s32 *x, s32 *z)
+{
+    const UnovaZoneEntry *zp = CurrentZone();
+    if (zp == NULL)
+        return FALSE;
+    *game = sZoneGame;
+    *zone = zp->zone;
+    *x = zp->chunkX * 32 + gSaveBlock1Ptr->pos.x;
+    *z = zp->chunkY * 32 + gSaveBlock1Ptr->pos.y;
+    return TRUE;
+}
+
 // Black 2's later Unova is on screen
 bool32 Web3D_InLaterUnova(void)
 {
@@ -253,6 +269,12 @@ static bool32 Web3D_PlayerLike(const struct Sprite *sprite)
     if (id >= OBJECT_EVENTS_COUNT || !gObjectEvents[id].active
      || &gSprites[gObjectEvents[id].spriteId] != sprite)
         return FALSE;
+    if (sZoneGame == 3)      // Sinnoh's Battle Frontier: everyone but Platinum's own people, who are drawn taller
+    {
+        u32 gfx = gObjectEvents[id].graphicsId;
+        return !(gfx & OBJ_EVENT_MON) && !(gfx >= OBJ_EVENT_GFX_SINNOH_ARGENTA && gfx <= OBJ_EVENT_GFX_SINNOH_ICE_ROCK)
+            && GetObjectEventGraphicsInfo(gfx)->height == 32;
+    }
     switch (gObjectEvents[id].graphicsId)
     {
     case OBJ_EVENT_GFX_PW_HILBERT_NPC:
@@ -262,6 +284,17 @@ static bool32 Web3D_PlayerLike(const struct Sprite *sprite)
         return TRUE;
     }
     return FALSE;
+}
+
+// its object event's level; an effect's (a shadow, dust) is that of the player, when it's the player's
+static bool32 SpriteIsUpstairs(const struct Sprite *sprite)
+{
+    const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    const struct Sprite *ps = &gSprites[player->spriteId];
+    u32 id = (u16)sprite->data[0];
+    if (id < OBJECT_EVENTS_COUNT && gObjectEvents[id].active && &gSprites[gObjectEvents[id].spriteId] == sprite)
+        return gObjectEvents[id].previousElevation == 4;
+    return player->previousElevation == 4 && abs(sprite->x - ps->x) <= 24 && abs(sprite->y - ps->y) <= 32;
 }
 
 void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
@@ -292,6 +325,8 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam)
     }
     if (sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId] || Web3D_PlayerLike(sprite))
         mark |= WEB3D_SPRITE_PLAYER << 1;
+    if (SpriteIsUpstairs(sprite))
+        mark |= WEB3D_SPRITE_UPPER << 1;
     if (BwRail_SpriteWorldY(sprite, &y) || BwScript_GimmickSpriteWorldY(sprite, &y))
     {
         mark |= WEB3D_SPRITE_HEIGHT << 1;
@@ -721,6 +756,12 @@ static void BwCamGateTick(void)
         sBwCam.gateState = 0;
 }
 
+// on the upper of two levels (a bridge, a walkway): the converter gives its ends elevation 4 (bw/ground.py)
+static bool32 IsUpstairs(const struct ObjectEvent *obj)
+{
+    return obj->previousElevation == 4;
+}
+
 // the player's position in BW's map matrix (fx32): the centre of the 2D screen, as the sprites are
 // placed (platform/web/pokeworld.js), at the height of the ground there
 static void BwCamPlayerPos(void)
@@ -741,8 +782,8 @@ static void BwCamPlayerPos(void)
         return;
     }
     h = EM_ASM_DOUBLE({
-        return (typeof PW3D !== 'undefined' && PW3D.groundHeight) ? PW3D.groundHeight($0, $1) : 0;
-    }, x, z);
+        return (typeof PW3D !== 'undefined' && PW3D.groundHeight) ? PW3D.groundHeight($0, $1, $2) : 0;
+    }, x, z, IsUpstairs(&gObjectEvents[gPlayerAvatar.objectEventId]));
     sBwCam.player[0] = x << 12;
     sBwCam.player[1] = (s32)lround(h * 4096);
     sBwCam.player[2] = z << 12;
@@ -990,10 +1031,35 @@ static void BwCamUpdate(void)
         sBwCamTraceCount = sBwCam.count;
         sBwCamTraceFollow = sBwCam.follows;
     }
+    {
+        // The sprites on screen are the last frame's (the GBA shows its OAM buffer a frame late, Web3D_LatchOam).
+        // Off the rails the camera follows the latched screen position, so they agree; a rail's camera follows the
+        // rail's position of this frame, a step ahead of them: hold it back a frame as well, or everyone on the
+        // street shakes as the camera moves with them.
+        static struct { s32 eye[3], at[3]; u16 halfFov; u16 zone; u32 frame; } last;
+        s32 nowEye[3], nowAt[3];
+        u16 nowFov = sBwCam.cur.halfFov;
+        memcpy(nowEye, eye, sizeof(eye));
+        memcpy(nowAt, at, sizeof(at));
+        if (sBwCam.railOn && last.zone == sScene.zone && last.frame + 1 == gMain.vblankCounter1)
+        {
+            memcpy(eye, last.eye, sizeof(eye));
+            memcpy(at, last.at, sizeof(at));
+            sScene.camHalfFov = last.halfFov;
+        }
+        else
+        {
+            sScene.camHalfFov = nowFov;
+        }
+        memcpy(last.eye, nowEye, sizeof(nowEye));
+        memcpy(last.at, nowAt, sizeof(nowAt));
+        last.halfFov = nowFov;
+        last.zone = sScene.zone;
+        last.frame = gMain.vblankCounter1;
+    }
     sScene.camOn = 1;
     memcpy(sScene.camEye, eye, sizeof(eye));
     memcpy(sScene.camAt, at, sizeof(at));
-    sScene.camHalfFov = sBwCam.cur.halfFov;
 }
 
 static void BwCamReset(void)
@@ -1312,6 +1378,11 @@ bool32 Web3D_BattleBackground(void)
     return CurrentZone() != NULL && sZoneGame != 3;   // set up before BattleMainCB2 runs: any battle on a Unova map
 }
 
+bool32 Web3D_InBattle(void)
+{
+    return sScene.zone == 0 && sScene.battleBg != 0;
+}
+
 void Web3D_EndFrame(void)
 {
     u32 i, n = 0, used = 0;
@@ -1413,6 +1484,11 @@ void Web3D_EndFrame(void)
 // in one frame (a map's on-load script), more than the one request word 24 carries
 #define MAX_PROP_HIDDEN 16
 static s32 sPropHidden[1 + MAX_PROP_HIDDEN * 3];
+
+EMSCRIPTEN_KEEPALIVE int Web_GetTimeOfDay(void)   // which clip the street lamps and signs play (0 morning ... 3 night)
+{
+    return GetTimeOfDay();
+}
 
 EMSCRIPTEN_KEEPALIVE const void *Web_GetPropVis(void)
 {

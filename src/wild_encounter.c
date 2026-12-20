@@ -1358,6 +1358,13 @@ static struct
     u32 steps;         // stepdata +12 (0x021aabc4)
 } sBwPhen;
 
+static bool8 sBwPhenBattle;            // the last wild battle was a phenomenon's (its own theme: src/pokemon.c)
+
+bool32 BwWild_WasPhenomenon(void)
+{
+    return sBwPhenBattle;
+}
+
 static u32 BwRand(u32 n)               // 0x020056ec / 0x02005728: (high 32 bits x n) >> 32
 {
     return ((u64)Random32() * n) >> 32;
@@ -1780,6 +1787,7 @@ static bool32 BwPhen_StepOn(const struct BwWildTable *t)    // 0x021aa944
     if (t->rates[method] == 0)
         return FALSE;
     BwEncParam_Init(&p, method, 1);
+    sBwPhenBattle = TRUE;
     return BwStartBattle(&p, t, cls == 3);
 }
 
@@ -1793,6 +1801,7 @@ bool8 BwWild_StepEncounter(void)
     u32 method, rate;
     u8 tile;
 
+    sBwPhenBattle = FALSE;
     if (sWildEncountersDisabled == TRUE)
         return FALSE;
     if (t != NULL && !BwRail_PlayerOnRail())
@@ -1846,6 +1855,7 @@ bool8 BwWild_FishingBite(void)
         return FALSE;
     if (!BwGenerateMons(&p, t))
         return FALSE;
+    sBwPhenBattle = ripple;
     if (ripple)
         BwPhen_Clear();
     return TRUE;

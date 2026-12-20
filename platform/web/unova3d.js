@@ -71,6 +71,10 @@
     return p;
   }
 
+  // where a program's uniforms and attributes are: asked for once (asking WebGL each frame is slow)
+  function uloc(p, name) { var l = p.ulocs || (p.ulocs = {}); return name in l ? l[name] : (l[name] = gl.getUniformLocation(p, name)); }
+  function aloc(p, name) { var l = p.alocs || (p.alocs = {}); return name in l ? l[name] : (l[name] = gl.getAttribLocation(p, name)); }
+
   PW3D.init = function (c) {
     canvas = c;
     gl = canvas.getContext('webgl', { alpha: false, antialias: true, premultipliedAlpha: false });
@@ -90,19 +94,35 @@
   function loadImage(url) {
     if (!images[url]) images[url] = new Promise(function (resolve) {
       var img = new Image();
-      img.onload = function () { resolve(img); };
+      // decoded off the main thread first: handing WebGL an undecoded picture stops the game while it decodes
+      img.onload = function () { (img.decode ? img.decode() : Promise.resolve()).then(function () { resolve(img); }, function () { resolve(img); }); };
       img.onerror = function () { resolve(null); };
       img.src = url;
     });
     return images[url];
   }
 
+  // the pictures of newly reached places go to the graphics card a few a frame, not all in one (a hitch at each
+  // chunk's edge)
+  var waiting = [], pumping = false;
+  function turn(x) {
+    return new Promise(function (resolve) {
+      waiting.push(function () { resolve(x); });
+      if (!pumping) { pumping = true; pump(); }
+    });
+  }
+  function pump() {
+    for (var i = 0; i < (quiet ? 24 : 4) && waiting.length; i++) waiting.shift()();
+    if (waiting.length) setTimeout(pump, 8); else pumping = false;
+  }
+  var quiet = true;      // nothing to disturb: the map isn't on screen yet (a fade-in waits for it)
+
   var WRAP;
   function texture(url, wrapS, wrapT) {
     var k = url + ':' + wrapS + ':' + wrapT;
     if (textures[k]) return textures[k];
     WRAP = WRAP || [gl.CLAMP_TO_EDGE, gl.REPEAT, gl.MIRRORED_REPEAT];
-    textures[k] = loadImage(url).then(function (img) {
+    textures[k] = loadImage(url).then(turn).then(function (img) {
       if (!img) return null;
       var t = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -140,8 +160,45 @@
     });
   };
 
+  // the box around each group of a chunk (world units from the chunk's corner) and around all of them, to skip what
+  // the camera can't see
+  function groupBoxes(groups, pos, idx) {
+    var all = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+    groups.forEach(function (g) {
+      var b = g.box = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+      for (var i = g.first; i < g.first + g.count; i++) {
+        var o = idx[i] * 10;
+        for (var k = 0; k < 3; k++) { var v = pos[o + k] * 0.125; if (v < b[k]) b[k] = v; if (v > b[k + 3]) b[k + 3] = v; }
+      }
+      for (var k2 = 0; k2 < 3; k2++) { all[k2] = Math.min(all[k2], b[k2]); all[k2 + 3] = Math.max(all[k2 + 3], b[k2 + 3]); }
+    });
+    return all;
+  }
+  // is any of box b, moved by (ox, oz), in view? (false only if all its corners are beyond one side of the picture)
+  function inView(m, b, ox, oz) {
+    var out = 63;
+    for (var i = 0; i < 8 && out; i++) {
+      var x = b[i & 1 ? 3 : 0] + ox, y = b[i & 2 ? 4 : 1], z = b[i & 4 ? 5 : 2] + oz;
+      var X = m[0] * x + m[4] * y + m[8] * z + m[12], Y = m[1] * x + m[5] * y + m[9] * z + m[13];
+      var Z = m[2] * x + m[6] * y + m[10] * z + m[14], W = m[3] * x + m[7] * y + m[11] * z + m[15];
+      out &= (X < -W ? 1 : 0) | (X > W ? 2 : 0) | (Y < -W ? 4 : 0) | (Y > W ? 8 : 0) | (Z < -W ? 16 : 0) | (Z > W ? 32 : 0);
+    }
+    return !out;
+  }
+
+  // the chunks and textures of places left behind are let go, or a long trip fills the graphics memory
+  var MAX_CHUNKS = 90, useCount = 0;
+  function dropOldChunks() {
+    var names = Object.keys(chunks);
+    if (names.length <= MAX_CHUNKS) return;
+    names.filter(function (n) { return chunks[n].state === 'ready' && !chunks[n].texPending; })
+      .sort(function (a, b) { return chunks[a].used - chunks[b].used; }).slice(0, names.length - MAX_CHUNKS + 20)
+      .forEach(function (n) { gl.deleteBuffer(chunks[n].vbuf); gl.deleteBuffer(chunks[n].ibuf); delete chunks[n]; });
+  }
+
   function loadChunk(name) {
-    var c = chunks[name] = { state: 'loading' };
+    dropOldChunks();
+    var c = chunks[name] = { state: 'loading', used: ++useCount };
     var base = PW3D.base + 'chunks/' + name;
     var season = scene.season;
     Promise.all([fetch(base + '.json').then(function (r) { return r.json(); }),
@@ -165,6 +222,7 @@
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, big ? new Uint32Array(buf.slice(io, io + 4 * ni)) : new Uint16Array(buf.slice(io, io + 2 * ni)), gl.STATIC_DRAW);
       c.indexType = big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
       c.indexSize = big ? 4 : 2;
+      c.box = groupBoxes(groups, new Int16Array(buf.slice(vo, vo + 20 * nv)), big ? new Uint32Array(buf.slice(io, io + 4 * ni)) : new Uint16Array(buf.slice(io, io + 2 * ni)));
       var set = info.mapTextures[season % info.mapTextures.length];
       c.texPending = 0;     // its textures still loading (PW3D.sceneReady waits for them too)
       groups.forEach(function (g) {
@@ -206,7 +264,7 @@
       if (X < 0 || Z < 0 || X >= scene.width || Z >= scene.height) continue;
       var name = scene.cells[Z * scene.width + X];
       if (!name) continue;
-      if (!chunks[name]) loadChunk(name);
+      if (!chunks[name]) loadChunk(name); else chunks[name].used = ++useCount;
       if (Math.abs(i) <= draw && Math.abs(j) <= draw && chunks[name].state === 'ready')
         out.push({ chunk: chunks[name], name: name, ox: X * 512, oz: Z * 512 });
     }
@@ -262,11 +320,32 @@
     return { at: at, eye: [at[0] + d * Math.cos(pitch) * Math.sin(yaw), at[1] + d * Math.sin(pitch), at[2] + d * Math.cos(pitch) * Math.cos(yaw)] };
   }
 
+  // The 3D picture's size: the screen's own pixels, up to MAX_PIXELS of them (a phone's or a 4K screen's full size
+  // costs a lot for pictures this coarse), and fewer while the computer can't keep up with the game's 60 frames.
+  var MAX_PIXELS = 1280 * 854, detail = 1, lastDraw = 0, slow = 0, timed = 0;
+  function fitCanvas() {
+    var now = performance.now(), dt = now - lastDraw;
+    lastDraw = now;
+    if (!(window.Module && Module.pwTurbo) && dt < 200) {      // (a longer gap is a menu, a battle or another tab)
+      timed++;
+      if (dt > 21) slow++;
+      if (timed >= 120) {
+        if (slow > 40 && detail > 0.5) detail = Math.max(0.5, detail * 0.8);
+        timed = slow = 0;
+      }
+    }
+    var d = window.devicePixelRatio || 1, w = canvas.clientWidth * d, h = canvas.clientHeight * d;
+    var k = Math.min(1, Math.sqrt(MAX_PIXELS / Math.max(1, w * h))) * detail;
+    w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+  PW3D.detail = function () { return [canvas.width, canvas.height, detail]; };
+
   // fadeY 0..16 and fadeColor (RGB555): the game's palette fade, applied to the 3D picture too.
   PW3D.draw = function (target, sprites, fadeY, fadeColor, cam3) {
     if (!gl) return;
-    var w = canvas.clientWidth * (window.devicePixelRatio || 1), h = canvas.clientHeight * (window.devicePixelRatio || 1);
-    if (canvas.width !== Math.round(w) || canvas.height !== Math.round(h)) { canvas.width = Math.round(w); canvas.height = Math.round(h); }
+    fitCanvas();
+    quiet = fadeY >= 16;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -291,27 +370,34 @@
     PW3D.camera = { eye: eye, at: at, mvp: mvp };
 
     gl.useProgram(prog);
-    gl.uniformMatrix4fv(gl.getUniformLocation(prog, 'uMVP'), false, mvp);
-    var aPos = gl.getAttribLocation(prog, 'aPos'), aUV = gl.getAttribLocation(prog, 'aUV'), aCol = gl.getAttribLocation(prog, 'aCol');
-    var uTextured = gl.getUniformLocation(prog, 'uTextured'), uAlpha = gl.getUniformLocation(prog, 'uAlpha'),
-      uAlphaTest = gl.getUniformLocation(prog, 'uAlphaTest'), uOffset = gl.getUniformLocation(prog, 'uOffset'), uMapUV = gl.getUniformLocation(prog, 'uUVOff');
+    gl.uniformMatrix4fv(uloc(prog, 'uMVP'), false, mvp);
+    var aPos = aloc(prog, 'aPos'), aUV = aloc(prog, 'aUV'), aCol = aloc(prog, 'aCol');
+    var uTextured = uloc(prog, 'uTextured'), uAlpha = uloc(prog, 'uAlpha'),
+      uAlphaTest = uloc(prog, 'uAlphaTest'), uOffset = uloc(prog, 'uOffset'), uMapUV = uloc(prog, 'uUVOff');
     gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aUV); gl.enableVertexAttribArray(aCol);
     gl.enable(gl.DEPTH_TEST);
     gl.frontFace(gl.CCW);
     var near = nearChunks(at[0], at[2], 1, 2);    // around where the camera looks (an event camera may look away from the player)
-    // opaque and alpha-tested first, translucent after (without writing depth)
+    // opaque and alpha-tested first, translucent after (without writing depth); only what's in view
+    var seen = [];
+    near.forEach(function (n) {
+      if (!inView(mvp, n.chunk.box, n.ox, n.oz)) return;
+      var v = { n: n, passes: [[], []] };
+      n.chunk.groups.forEach(function (g) { if (g.cull !== 3 && inView(mvp, g.box, n.ox, n.oz)) v.passes[g.flags & 2 ? 1 : 0].push(g); });
+      seen.push(v);
+    });
     [false, true].forEach(function (pass) {
-      near.forEach(function (n) {
-        var c = n.chunk;
+      seen.forEach(function (v) {
+        var n = v.n, c = n.chunk, groups = v.passes[pass ? 1 : 0];
+        if (!groups.length) return;
         gl.bindBuffer(gl.ARRAY_BUFFER, c.vbuf);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ibuf);
         gl.vertexAttribPointer(aPos, 3, gl.SHORT, false, 20, 0);
         gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 20, 8);
         gl.vertexAttribPointer(aCol, 4, gl.UNSIGNED_BYTE, true, 20, 16);
         gl.uniform3fv(uOffset, [n.ox, 0, n.oz]);
-        c.groups.forEach(function (g) {
-          var translucent = !!(g.flags & 2);
-          if (translucent !== pass || g.cull === 3) return;
+        groups.forEach(function (g) {
+          var translucent = pass;
           if (g.tex !== 0xFFFF && !(g.gltex instanceof WebGLTexture)) return;   // texture still loading
           if (g.cull === 0) gl.disable(gl.CULL_FACE);
           else { gl.enable(gl.CULL_FACE); gl.cullFace(g.cull === 1 ? gl.BACK : gl.FRONT); }
@@ -337,9 +423,9 @@
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(fadeProg);
-      gl.uniform4fv(gl.getUniformLocation(fadeProg, 'uColor'),
+      gl.uniform4fv(uloc(fadeProg, 'uColor'),
         [(fadeColor & 31) / 31, ((fadeColor >> 5) & 31) / 31, ((fadeColor >> 10) & 31) / 31, Math.min(fadeY, 16) / 16]);
-      var a = gl.getAttribLocation(fadeProg, 'aCorner');
+      var a = aloc(fadeProg, 'aCorner');
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
       gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -357,13 +443,13 @@
     var up = [away[0] * Math.sin(t), Math.cos(t), away[2] * Math.sin(t)];
     if (flat) { right = [1, 0, 0]; up = [0, 0, -1]; }
     gl.useProgram(spriteProg);
-    gl.uniformMatrix4fv(gl.getUniformLocation(spriteProg, 'uMVP'), false, mvp);
-    gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uRight'), right);
-    gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uUp'), up);
-    gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uEye'), eye);
-    gl.uniform3fv(gl.getUniformLocation(spriteProg, 'uStand'), PW3D.game === 3 && !flat ? away : [0, 0, 0]);
-    var uPos = gl.getUniformLocation(spriteProg, 'uPos'), uSize = gl.getUniformLocation(spriteProg, 'uSize');
-    var aCorner = gl.getAttribLocation(spriteProg, 'aCorner');
+    gl.uniformMatrix4fv(uloc(spriteProg, 'uMVP'), false, mvp);
+    gl.uniform3fv(uloc(spriteProg, 'uRight'), right);
+    gl.uniform3fv(uloc(spriteProg, 'uUp'), up);
+    gl.uniform3fv(uloc(spriteProg, 'uEye'), eye);
+    gl.uniform3fv(uloc(spriteProg, 'uStand'), PW3D.game === 3 && !flat ? away : [0, 0, 0]);
+    var uPos = uloc(spriteProg, 'uPos'), uSize = uloc(spriteProg, 'uSize');
+    var aCorner = aloc(spriteProg, 'aCorner');
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.enableVertexAttribArray(aCorner); gl.vertexAttribPointer(aCorner, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, spriteTex);
@@ -389,26 +475,35 @@
   // Height of the ground at world (x, z): the converter samples the map model at each tile's centre.
   // Where that chunk hasn't loaded yet: the last height found (not 0, which is up in the air or under the
   // ground on maps whose ground isn't at 0 - Castelia's is at -111 - and put people on the buildings).
+  // A chunk's `levels` are the tiles with a bridge or walkway over them, {tile: [low, high]}: `up` is whether who
+  // stands there is on the upper one (src/platform/web3d.c: the engine's elevation).
   var lastGround = 0;
-  PW3D.groundHeight = function (x, z) {
+  function tileHeight(x, z, up) {
     if (!scene.cells) return lastGround;
     var cx = Math.floor(x / 512), cz = Math.floor(z / 512);
     if (cx < 0 || cz < 0 || cx >= scene.width || cz >= scene.height) return lastGround;
     var c = chunks[scene.cells[cz * scene.width + cx]];
     if (!c || c.state !== 'ready') return lastGround;
     var tx = Math.max(0, Math.min(31, Math.floor((x - cx * 512) / 16))), tz = Math.max(0, Math.min(31, Math.floor((z - cz * 512) / 16)));
-    return (lastGround = c.info.heights[tz * 32 + tx]);
-  };
+    var t = tz * 32 + tx, two = c.info.levels && c.info.levels[t];
+    return (lastGround = two ? two[up ? 1 : 0] : c.info.heights[t]);
+  }
 
-  // Sinnoh's Battle Frontier has steep steps crossed sideways: between two tiles whose heights differ by a step,
-  // people walk along the slope. A ledge (more than a step) stays an edge.
-  var STEP = 24, tileHeight = PW3D.groundHeight;
-  PW3D.groundHeight = function (x, z) {
-    var h = tileHeight(x, z);
-    if (PW3D.game !== 3) return h;
-    var dx = ((x % 16) + 16) % 16 - 8, n = tileHeight(x + (dx < 0 ? -16 : 16), z);
-    if (Math.abs(n - h) <= STEP) h += (n - h) * Math.abs(dx) / 16;
-    return (lastGround = h);
+  // Between two tiles whose heights differ by a step, people walk along the slope (stairs, ramps; Sinnoh's Battle
+  // Frontier has steep steps crossed sideways). A ledge (more than a step) stays an edge.
+  var STEP = 24;
+  PW3D.groundHeight = function (x, z, up) {
+    var h = tileHeight(x, z, up), step = PW3D.game === 3 ? STEP : 17;
+    var dx = ((x % 16) + 16) % 16 - 8, dz = ((z % 16) + 16) % 16 - 8, r = h, n;
+    if (dx) {
+      n = tileHeight(x + (dx < 0 ? -16 : 16), z, up);
+      if (Math.abs(n - h) <= step) r += (n - h) * Math.abs(dx) / 16;
+    }
+    if (dz) {
+      n = tileHeight(x, z + (dz < 0 ? -16 : 16), up);
+      if (Math.abs(n - h) <= step) r += (n - h) * Math.abs(dz) / 16;
+    }
+    return (lastGround = r);
   };
   // how far a person on such a slope is drawn towards the camera, so the ground rising beside them doesn't cut them
   function slopeLift(x, z) {
@@ -485,17 +580,18 @@
     if (!modelPalette) modelPalette = new Float32Array(180 * 4);
     var palette = modelPalette;
     gl.useProgram(demoProg);
-    var uVP = gl.getUniformLocation(demoProg, 'uVP');
-    var aPos = gl.getAttribLocation(demoProg, 'aPos'), aBone = gl.getAttribLocation(demoProg, 'aBone'),
-      aUV = gl.getAttribLocation(demoProg, 'aUV'), aCol = gl.getAttribLocation(demoProg, 'aCol');
-    var uBones = gl.getUniformLocation(demoProg, 'uBones'), uUVOff = gl.getUniformLocation(demoProg, 'uUVOff'), uUVRot = gl.getUniformLocation(demoProg, 'uUVRot'),
-      uTextured = gl.getUniformLocation(demoProg, 'uTextured'), uAlpha = gl.getUniformLocation(demoProg, 'uAlpha'),
-      uAlphaTest = gl.getUniformLocation(demoProg, 'uAlphaTest'), uLight = gl.getUniformLocation(demoProg, 'uLight');
+    var uVP = uloc(demoProg, 'uVP');
+    var aPos = aloc(demoProg, 'aPos'), aBone = aloc(demoProg, 'aBone'),
+      aUV = aloc(demoProg, 'aUV'), aCol = aloc(demoProg, 'aCol');
+    var uBones = uloc(demoProg, 'uBones'), uUVOff = uloc(demoProg, 'uUVOff'), uUVRot = uloc(demoProg, 'uUVRot'),
+      uTextured = uloc(demoProg, 'uTextured'), uAlpha = uloc(demoProg, 'uAlpha'),
+      uAlphaTest = uloc(demoProg, 'uAlphaTest'), uLight = uloc(demoProg, 'uLight');
     [aPos, aBone, aUV, aCol].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
     gl.enable(gl.DEPTH_TEST);
     [false, true].forEach(function (pass) {
       list.forEach(function (it) {
         var m = it.model, info = m.info, nb = info.bones, step = info.step || 2, f = it.frame;
+        if (pass && !it.alphas && !m.groups.some(function (g0) { return g0.flags & 2; })) return;
         gl.uniformMatrix4fv(uVP, false, it.vp);
         // a zone gimmick's model (drawGimmicks): its joints from one of its animations (it.anim, its own
         // step and frame) and its texture patterns / scrolling from others (it.pats / it.scrolls: [data, frame])
@@ -529,7 +625,7 @@
               if (lin < 1e-6) for (var q3 = 0; q3 < 12; q3++) palette[b * 12 + q3] = 0;
             }
           }
-          gl.uniform4fv(uBones, palette);
+          gl.uniform4fv(uBones, palette.subarray(0, 12 * Math.max(1, Math.min(60, bones.length))));
           var ti = grp.tex, pat = info.patterns[gi];
           if (pat) { for (var p = 0; p < pat.length; p++) if (pat[p][0] <= f) ti = pat[p][1]; }
           (it.pats || []).forEach(function (pp) {
@@ -566,8 +662,9 @@
 
   // --- BW's animated buildings ("static props": doors, fountains, the PC...), bw/buildings.py ---
   // a chunk lists its props: {key, uid, type, kind, m: 3x4 placement}; unova/props/<key>.json has
-  // the building's clips (one per animation). kind 1: always playing (clip 0, looping); 2/3:
-  // still on clip 0's first frame until the game plays a clip (PW3D.propCommand).
+  // the building's clips (one per animation). kind 1: always playing, all its clips together (0x0218c040);
+  // 3: always playing the clip of the time of day (0x0218c154; 0 morning, 1 day, 2 evening, 3 night);
+  // 2: still on clip 0's first frame until the game plays a clip (PW3D.propCommand).
   var propModels = {};    // key -> {state, kind, type, clips: [model]}
   var propState = {};     // chunk name + index -> {clip, start, inverse, playing}
   var propFrame = 0;      // frames drawn (BW's props run at 30 frames a second: half our rate)
@@ -582,9 +679,25 @@
     }).then(function (clips) { p.clips = clips; p.state = 'ready'; }).catch(function (e) { p.state = 'failed'; console.log('[prop] ' + key + ' ' + e); });
     return p;
   }
+  // a kind 1 building's clips played together: the texture pattern's model (or the first clip's), moved by
+  // the joint clip and scrolled by the others
+  function propTogether(p, now) {
+    var at = function (k) { return now % Math.max(1, p.frames[k]); }, base = 0, it;
+    p.clips.forEach(function (c, k) { if (c.info.magic === 'BTP0') base = k; });
+    it = { model: p.clips[base], frame: at(base), scrolls: [] };
+    p.clips.forEach(function (c, k) {
+      if (k === base) return;
+      if (c.info.magic === 'BCA0') { it.anim = c.anim; it.animStep = c.info.step || 2; it.animFrame = at(k); }
+      else if (c.info.magic === 'BTA0') it.scrolls.push([c.info.scroll, at(k)]);
+    });
+    return it;
+  }
+  PW3D.timeOfDay = 1;
   function propWorld(m, ox, oz) {   // column-major 4x4 of placement m (3x4 rows) moved by (ox, 0, oz)
     return new Float32Array([m[0], m[4], m[8], 0, m[1], m[5], m[9], 0, m[2], m[6], m[10], 0, m[3] + ox, m[7], m[11] + oz, 1]);
   }
+  // a building's box, wide enough for anything it moves
+  var PROP_BOX = [-320, -320, -320, 320, 640, 320];
   function drawProps(near, mvp) {
     if (PW3D.noProps) return;          // testing
     var list = [], now = propFrame / 2;
@@ -595,9 +708,18 @@
         var p = loadProp(pr.key);
         if (p.state !== 'ready') return;
         if (PW3D.propHidden.length && propHiddenAt(pr, n)) return;
+        var show = inView(mvp, [PROP_BOX[0], PROP_BOX[1] + pr.m[7], PROP_BOX[2], PROP_BOX[3], PROP_BOX[4] + pr.m[7], PROP_BOX[5]], n.ox + pr.m[3], n.oz + pr.m[11]);
         var st = propState[n.name + ':' + i], clip = 0, f = 0;
+        if (!show && !st) return;
+        if (p.kind === 1 && p.clips.length > 1) {
+          var both = propTogether(p, now);
+          both.vp = mul(mvp, propWorld(pr.m, n.ox, n.oz));
+          list.push(both);
+          return;
+        }
         if (p.kind === 1 || (p.kind === 3 && !st)) {
-          var len = Math.max(1, p.frames[0]); f = now % len;
+          if (p.kind === 3) clip = Math.min(PW3D.timeOfDay, p.clips.length - 1);
+          var len = Math.max(1, p.frames[clip]); f = now % len;
         } else if (st) {
           clip = Math.min(st.clip, p.clips.length - 1);
           var len2 = Math.max(1, p.frames[clip]), t = Math.min(len2 - 1, now - st.start);
@@ -606,7 +728,7 @@
           if (st.playing && !st.loop) propBusy++;
           f = st.inverse ? len2 - 1 - t : t;
         }
-        list.push({ model: p.clips[clip], frame: f, vp: mul(mvp, propWorld(pr.m, n.ox, n.oz)) });
+        if (show) list.push({ model: p.clips[clip], frame: f, vp: mul(mvp, propWorld(pr.m, n.ox, n.oz)) });
       });
     });
     balls.forEach(function (b) {      // the machine's balls (ops 6-8): clip 0's first frame until played
@@ -776,8 +898,7 @@
   // draws cutscene `id` at `frame` (its own 30 fps frames); until it has loaded the screen is black
   PW3D.drawDemo = function (id, frame) {
     if (!gl) return;
-    var w = canvas.clientWidth * (window.devicePixelRatio || 1), h = canvas.clientHeight * (window.devicePixelRatio || 1);
-    if (canvas.width !== Math.round(w) || canvas.height !== Math.round(h)) { canvas.width = Math.round(w); canvas.height = Math.round(h); }
+    fitCanvas();
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -875,8 +996,7 @@
   // counter (60 per second; Black's models run at 30); zone: Black's zone (its light)
   PW3D.drawBattle = function (bg, stage, flags, frame, zone, fadeY, fadeColor) {
     if (!gl) return;
-    var w = canvas.clientWidth * (window.devicePixelRatio || 1), h = canvas.clientHeight * (window.devicePixelRatio || 1);
-    if (canvas.width !== Math.round(w) || canvas.height !== Math.round(h)) { canvas.width = Math.round(w); canvas.height = Math.round(h); }
+    fitCanvas();
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -909,9 +1029,9 @@
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(fadeProg);
-      gl.uniform4fv(gl.getUniformLocation(fadeProg, 'uColor'),
+      gl.uniform4fv(uloc(fadeProg, 'uColor'),
         [(fadeColor & 31) / 31, ((fadeColor >> 5) & 31) / 31, ((fadeColor >> 10) & 31) / 31, Math.min(fadeY, 16) / 16]);
-      var a = gl.getAttribLocation(fadeProg, 'aCorner');
+      var a = aloc(fadeProg, 'aCorner');
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
       gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

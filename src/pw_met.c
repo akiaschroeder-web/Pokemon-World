@@ -9,6 +9,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "pokemon_world.h"
+#include "regions.h"
 #include "string_util.h"
 #include "constants/flags.h"
 #include "constants/pw_met.h"
@@ -20,6 +21,7 @@ enum MetEvidence
     MET_BADGE,          // region, badge index
     MET_CLEAR,          // region: its Hall of Fame
     MET_OPENING,        // region: started there (its opening's characters)
+    MET_STEVEN,         // his scenes: Granite Cave (the Letter), the later Kanto's Safari Zone
     MET_STORY_FLAG,     // a flag the story sets on meeting them
 };
 
@@ -39,6 +41,7 @@ static const struct MetRule sMetRules[CHAR_COUNT] =
 {
     [CHAR_OAK]       = OPENING(REGION_KANTO),
     [CHAR_BLUE]      = OPENING(REGION_KANTO),
+    [CHAR_STEVEN]    = {MET_STEVEN, 0, 0},
     [CHAR_BILL]      = STORY(FLAG_GOT_SS_TICKET),   // FireRed: the S.S. Ticket from his cottage
     [CHAR_BROCK]     = BADGE(REGION_KANTO, 0),
     [CHAR_MISTY]     = BADGE(REGION_KANTO, 1),
@@ -164,6 +167,8 @@ bool32 PW_HasMet(u32 character)
         return PW_IsRegionClear(rule->region);
     case MET_OPENING:
         return PW_GetStartRegion() == rule->region && FlagGet(FLAG_SYS_POKEMON_GET);
+    case MET_STEVEN:
+        return FlagGet(FLAG_DELIVERED_STEVEN_LETTER) || VarGet(VAR_KANTO_SAFARI_ZONE_PROGRESS) != 0;
     case MET_STORY_FLAG:
         return FlagGet(rule->arg);
     }
@@ -174,6 +179,36 @@ void PW_SetMet(u32 character)
 {
     if (character < CHAR_COUNT)
         FlagSet(FLAG_PW_MET_START + character);
+}
+
+// ---- Whose PC the Pokémon storage is: each region's own keeper, named once the player has met them there ----
+static const u8 *PcOwner(void)
+{
+    switch (GetCurrentRegion())
+    {
+    case REGION_KANTO:
+    case REGION_JOHTO:      // Bill in both: his cottage, or Ecruteak's Pokémon Center
+        return PW_HasMet(CHAR_BILL) || FlagGet(FLAG_SYS_PC_BILL) ? COMPOUND_STRING("BILL'S") : NULL;
+    case REGION_HOENN:      // (a save from before her own flag: her Lotad Doll)
+        return FlagGet(FLAG_PW_MET_LANETTE) || FlagGet(FLAG_RECEIVED_DOLL_LANETTE) ? COMPOUND_STRING("LANETTE'S") : NULL;
+    case REGION_SINNOH:     // (before: her Eevee)
+        return FlagGet(FLAG_PW_MET_BEBE) || FlagGet(FLAG_SN_RECEIVED_EEVEE) ? COMPOUND_STRING("BEBE'S") : NULL;
+    case REGION_UNOVA:      // the flags Black's (2413) and Black 2's (2411) own PC script asks for her name
+        return FlagGet(FLAG_UNOVA_START + 2413) || FlagGet(FLAG_UNOVA2_START + 2411) ? COMPOUND_STRING("AMANITA'S") : NULL;
+    default:
+        return NULL;
+    }
+}
+
+bool32 PW_PcOwnerMet(void)
+{
+    return PcOwner() != NULL;
+}
+
+const u8 *PW_PcOwnerName(void)
+{
+    const u8 *name = PcOwner();
+    return name ? name : COMPOUND_STRING("SOMEONE'S");
 }
 
 // specialvar (checkmet): VAR_0x8004 = CHAR_x

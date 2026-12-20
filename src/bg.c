@@ -1,6 +1,7 @@
 #include <limits.h>
 #include "global.h"
 #include "bg.h"
+#include "region_map.h"
 #include "dma3.h"
 #include "gpu_regs.h"
 #include "malloc.h"
@@ -349,6 +350,7 @@ void ResetBgsAndClearDma3BusyFlags(u32 enableWindowTileAutoAlloc)
 {
     int i;
     ResetBgs();
+    gPwAffinePicture = NULL;            // Pokémon World: Unova's Town Map is gone
 
     for (i = 0; i < NUM_BACKGROUNDS; i++)
     {

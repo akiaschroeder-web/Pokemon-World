@@ -245,6 +245,14 @@
 	song mus_bw_se_fld_27, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_67, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_76, MUSIC_PLAYER_SE2, 0
+	song mus_bw_vs_n_2, MUSIC_PLAYER_BGM, 0
+	song mus_bw_vs_mu, MUSIC_PLAYER_BGM, 0
+	song mus_bw_vs_rai, MUSIC_PLAYER_BGM, 0
+	song mus_bw_vs_movepoke, MUSIC_PLAYER_BGM, 0
+	song mus_bw_vs_setpoke, MUSIC_PLAYER_BGM, 0
+	song mus_bw_vs_shirona, MUSIC_PLAYER_BGM, 0
+	song mus_bw_vs_subway_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_bw_win5, MUSIC_PLAYER_BGM, 0
 	song mus_bw_h_01, MUSIC_PLAYER_BGM, 0
 	song mus_bw_d_06, MUSIC_PLAYER_BGM, 0
 	song mus_bw_e_last, MUSIC_PLAYER_BGM, 0

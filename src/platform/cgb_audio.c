@@ -14,6 +14,7 @@
 #ifdef PORTABLE
 
 #include "global.h"
+#include "platform/nds_music.h"
 #include "platform/sound.h"
 
 #define OVERSAMPLE 4
@@ -201,6 +202,9 @@ void PlatformCgb_Render(float *out, u32 numSamples)
         noiseStep = (r ? 524288.0f / r : 1048576.0f) / (float)(2u << s) / SUBRATE;
     }
     nr51 = REG_NR51;
+    for (ch = 0; ch < 4; ch++)
+        if (NdsMusic_Muted(SOUND_INFO_PTR->cgbChans[ch].track))
+            nr51 &= ~(0x11 << ch);    // the page plays this song (nds_music.c)
     // ×8 per NR50 step, then ÷4 at the 100% ratio (as mGBA does it); 512 is full scale
     gainL = (1 + ((REG_NR50 >> 4) & 7)) * 2.0f * sPsgRatio[REG_SOUNDCNT_H & 3] / 512.0f / OVERSAMPLE;
     gainR = (1 + (REG_NR50 & 7)) * 2.0f * sPsgRatio[REG_SOUNDCNT_H & 3] / 512.0f / OVERSAMPLE;

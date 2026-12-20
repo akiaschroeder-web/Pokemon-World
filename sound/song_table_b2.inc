@@ -138,4 +138,29 @@
 	song mus_b2_se_sw_wbt_19, MUSIC_PLAYER_SE2, 0
 	song mus_b2_se_sw_wbt_21, MUSIC_PLAYER_SE2, 0
 	song mus_b2_se_sw_wbt_22, MUSIC_PLAYER_SE2, 0
+	song mus_b2_vs_dplegend, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_swan_n, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_uma, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_regi, MUSIC_PLAYER_BGM, 0
+	song mus_b2_eye_neo_plasma, MUSIC_PLAYER_BGM, 0
+	song mus_b2_eye_dancer, MUSIC_PLAYER_BGM, 0
+	song mus_b2_eye_clown, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_rg_leader, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_rg_champ, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_gs_leader, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_rs_leader, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_rs_champ, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_dp_leader, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_bw_champ, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_wbt, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_kyuramu, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_kyuromu, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_neo_plasma, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_achroma, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_new_g_cis, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_iris, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_banjirou, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_hue, MUSIC_PLAYER_BGM, 0
+	song mus_b2_win_wbt, MUSIC_PLAYER_BGM, 0
+	song mus_b2_vs_elite_plasma, MUSIC_PLAYER_BGM, 0
 	song mus_b2_erectric_gym_01, MUSIC_PLAYER_BGM, 0

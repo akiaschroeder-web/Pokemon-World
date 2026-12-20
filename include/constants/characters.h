@@ -271,6 +271,7 @@
 #define PLACEHOLDER_ID_GROUDON       0xD
 #define PLACEHOLDER_ID_REGION        0xE
 #define PLACEHOLDER_ID_JOHTO_RIVAL   0xF // Pokémon World: Johto's rival (gSaveBlock3Ptr->johtoRivalName)
+#define PLACEHOLDER_ID_PC_OWNER      0x10 // Pokémon World: whose PC the storage is here ("SOMEONE'S", "BILL'S"...: PW_PcOwnerName)
 
 // battle placeholders are located in battle_message.h
 

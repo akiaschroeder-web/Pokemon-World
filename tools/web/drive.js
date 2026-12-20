@@ -34,6 +34,7 @@ fs.mkdirSync(out, { recursive: true });
   // WebGL in headless Chromium (Unova's 3D maps): SwiftShader
   const args = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
   if (process.env.JSFLAGS) args.push('--js-flags=' + process.env.JSFLAGS);
+  args.push('--autoplay-policy=no-user-gesture-required');   // the tests ask for sound without a key press
   const browser = await chromium.launch({ dumpio: !!process.env.DUMPIO, args });
   const page = await browser.newPage({ viewport: { width: 800, height: 700 } });
   page.on('crash', () => console.log('[drive] the page crashed (renderer process died)'));

@@ -66,6 +66,10 @@ itself is never in the repository. The file formats were worked out from these o
 - Wild encounter and trainer data, item balls, hidden items and shop lists: **Universal Pokémon Randomizer ZX** (Dabomstew and contributors) and **PokeFinder** (Admiral-Fish)
 - BW's music (SDAT sequences, instrument banks, wave archives), converted to our sound engine: **ndspy** (RoadrunnerWMC) reads the files; the meaning of the sequence and envelope commands follows **SSEQPlayer** / **FeOS Sound System** (fincs, Naram Qashat), **VGMTrans** and **kiwi.ds**' NDS sound notes
 
+Unova's Town Map screens are Pokémon Black's and (after the time skip) Pokémon Black 2's own
+(`tools/pokemon_world/unova_town_map.py`), and Unova's music is played from the two games' own songs and
+instrument samples (`platform/web/music/nds/`, `tools/pokemon_world/bw/nds_music.py`), all read from the
+owner's copies (Game Freak / Nintendo / The Pokémon Company).
 Also used: Unova badge artwork (Badge Case), from Black's Trainer Card, shrunk to 16x16.
 
 ### Web/PC version — from pokeemerald-multiplatform

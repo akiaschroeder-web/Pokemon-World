@@ -51,6 +51,7 @@ static void MCB2_FieldUpdateRegionMap(void);
 static void FieldUpdateRegionMap(void);
 static void PrintRegionMapSecName();
 static void PrintTitleWindowText();
+static bool32 IsPictureMap(void);
 
 static const struct BgTemplate sFieldRegionMapBgTemplates[] = {
     {
@@ -154,6 +155,20 @@ static void FieldUpdateRegionMap(void)
         sFieldRegionMapHandler->state++;
         break;
     case 1:
+        if (IsPictureMap())
+        {
+            SetWindowAttribute(WIN_TITLE, WINDOW_TILEMAP_TOP, 18);
+            SetWindowAttribute(WIN_MAPSEC_NAME, WINDOW_TILEMAP_LEFT, 1);
+            SetWindowAttribute(WIN_MAPSEC_NAME, WINDOW_TILEMAP_TOP, 18);
+            PutWindowTilemap(WIN_TITLE);
+            PutWindowTilemap(WIN_MAPSEC_NAME);
+            PrintTitleWindowText();
+            PrintRegionMapSecName();
+            ScheduleBgCopyTilemapToVram(0);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+            sFieldRegionMapHandler->state++;
+            break;
+        }
         DrawStdFrameWithCustomTileAndPalette(WIN_TITLE, FALSE, 0x27, 0xd);
         FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(1));
         PrintTitleWindowText();
@@ -215,8 +230,30 @@ static void FieldUpdateRegionMap(void)
     }
 }
 
+// Black's and Black 2's maps reach the screen's edges, with a black bar below (region_map.c): the names go in the
+// bar, without their windows, so they cover no towns
+static bool32 IsPictureMap(void)
+{
+    return GetRegionMapInfo(GetShownRegionMapType())->picture != NULL;
+}
+
+static const u8 sPictureMapTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+
+static void PrintOnPictureMap(u32 windowId, const u8 *text, u32 x)
+{
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
+    AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, 0, 0, 0, sPictureMapTextColors, TEXT_SKIP_DRAW, text);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
 static void PrintRegionMapSecName(void)
 {
+    if (IsPictureMap())
+    {
+        PrintOnPictureMap(WIN_MAPSEC_NAME, sFieldRegionMapHandler->regionMap.mapSecType != MAPSECTYPE_NONE
+                          ? sFieldRegionMapHandler->regionMap.mapSecName : gText_EmptyString2, 0);
+        return;
+    }
     if (sFieldRegionMapHandler->regionMap.mapSecType != MAPSECTYPE_NONE)
     {
         FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
@@ -242,6 +279,15 @@ static void PrintTitleWindowText(void)
     const u8 *region = GetRegionMapTypeName(GetActiveRegionMapTypeForTitle());
     u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NORMAL, region, 0x38);
     u32 flyOffset = GetStringCenterAlignXOffset(FONT_NORMAL, FlyPromptText, 0x38);
+
+    if (IsPictureMap())
+    {
+        bool32 fly = sFieldRegionMapHandler->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY
+            && FlagGet(OW_FLAG_POKE_RIDER) && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE
+            && IsRegionMapShowingPlayersRegion();
+        PrintOnPictureMap(WIN_TITLE, fly ? FlyPromptText : region, fly ? flyOffset : hoennOffset);
+        return;
+    }
 
     FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(1));
 

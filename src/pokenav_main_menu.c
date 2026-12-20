@@ -499,9 +499,26 @@ void PokenavCopyPalette(const u16 *src, const u16 *dest, int size, int a3, int a
     }
 }
 
+// Pokémon World: the Pokégear's phone list opens without the PokéNav's main menu, whose fade brings in the
+// header's and the help bar's palettes (the next fade in does) and slides the header up
+static EWRAM_DATA bool8 sFadeInHeaderToo = FALSE;
+
+void PokenavFadeInHeaderToo(void)
+{
+    sFadeInHeaderToo = TRUE;
+    ChangeBgY(0, 0x2000, BG_COORD_SET);         // and the header is already out of the list's way
+    PrintHelpBarText(HELPBAR_MC_TRAINER_LIST);
+}
+
 void PokenavFadeScreen(s32 fadeType)
 {
     struct Pokenav_MainMenu *menu = GetSubstructPtr(POKENAV_SUBSTRUCT_MAIN_MENU);
+
+    if (sFadeInHeaderToo && fadeType == POKENAV_FADE_FROM_BLACK)
+    {
+        sFadeInHeaderToo = FALSE;
+        fadeType = POKENAV_FADE_FROM_BLACK_ALL;
+    }
 
     switch (fadeType)
     {

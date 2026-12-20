@@ -921,6 +921,12 @@ gSpecials::
 	def_special PW_VisitorStarterSceneReady
 	def_special PW_AfterVisitorStarter
 	def_special PW_CheckMet
+	def_special PW_BufferRegionMapName
+	def_special PW_ShowHereOnMap
+	def_special PW_HasDevice
+	def_special PW_OpenNav, waitstate=1
+	def_special PW_PoketchApp
+	def_special PW_XtransceiverCall
 	def_special PW_MegaAideSpawn
 	def_special PW_MegaAideDoor
 	def_special PW_MegaStarterStones

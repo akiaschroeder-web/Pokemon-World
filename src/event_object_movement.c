@@ -10361,6 +10361,16 @@ static void ObjectEventUpdateMetatileBehaviors(struct ObjectEvent *objEvent)
 {
     objEvent->previousMetatileBehavior = MapGridGetMetatileBehaviorAt(objEvent->previousCoords.x, objEvent->previousCoords.y);
     objEvent->currentMetatileBehavior = MapGridGetMetatileBehaviorAt(objEvent->currentCoords.x, objEvent->currentCoords.y);
+    // Pokémon World: on a 3D map's bridge, the grid has the ground's behaviour under it
+    if (IsOnUpperLevel(objEvent))
+        objEvent->currentMetatileBehavior = MB_NORMAL;
+}
+
+// Pokémon World: on the upper of a 3D map's two levels (tools/pokemon_world/bw/ground.py)
+bool32 IsOnUpperLevel(const struct ObjectEvent *objEvent)
+{
+    return Web3D_IsActive() && objEvent->previousElevation == 4
+        && MapGridGetElevationAt(objEvent->currentCoords.x, objEvent->currentCoords.y) == ELEVATION_MULTI_LEVEL;
 }
 
 static void GetGroundEffectFlags_Reflection(struct ObjectEvent *objEvent, u32 *flags)

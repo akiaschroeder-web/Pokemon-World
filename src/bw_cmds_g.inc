@@ -421,6 +421,47 @@ void B2Pwt_Line(struct ScriptContext *ctx)
         gSpecialVar_Result = B2PwtLine(p, k);
 }
 
+// The theme Black 2 plays against this opponent (arm9 -> 1245-1254): the Leaders and Champions of each region
+// have theirs, the others the tournament's own
+u16 B2Pwt_Song(void)
+{
+    static const struct { const u8 *names; u16 song; } sSongs[] =
+    {
+        {COMPOUND_STRING("Brock/Misty/Lt. Surge/Erika/Janine/Sabrina/Blaine/Giovanni/"), MUS_B2_VS_RG_LEADER},
+        {COMPOUND_STRING("Blue/Red/"), MUS_B2_VS_RG_CHAMP},
+        {COMPOUND_STRING("Falkner/Bugsy/Whitney/Morty/Chuck/Jasmine/Pryce/Clair/"), MUS_B2_VS_GS_LEADER},
+        {COMPOUND_STRING("Lance/"), MUS_HG_VS_CHAMPION},
+        {COMPOUND_STRING("Roxanne/Brawly/Wattson/Flannery/Norman/Winona/Tate/Liza/Juan/"), MUS_B2_VS_RS_LEADER},
+        {COMPOUND_STRING("Steven/Wallace/"), MUS_B2_VS_RS_CHAMP},
+        {COMPOUND_STRING("Roark/Gardenia/Maylene/Crasher Wake/Wake/Fantina/Byron/Candice/Volkner/"), MUS_B2_VS_DP_LEADER},
+        {COMPOUND_STRING("Cynthia/"), MUS_BW_VS_SHIRONA},
+        {COMPOUND_STRING("Alder/"), MUS_B2_VS_BW_CHAMP},
+        {COMPOUND_STRING("Cilan/Chili/Cress/Lenora/Burgh/Elesa/Clay/Skyla/Brycen/Drayden/Iris/Cheren/Roxie/Marlon/"), MUS_B2_VS_GYMLEADER},
+    };
+    const u8 *name;
+    u32 i;
+
+    if (!sB2Pwt.battling)
+        return 0;
+    name = sB2PwtPeople[sB2Pwt.opp[sB2Pwt.round < 3 ? sB2Pwt.round : 2]].name;
+    for (i = 0; name != NULL && i < ARRAY_COUNT(sSongs); i++)
+    {
+        const u8 *p = sSongs[i].names;
+        while (*p != EOS)
+        {
+            u32 k = 0;
+            while (name[k] != EOS && p[k] == name[k])
+                k++;
+            if (name[k] == EOS && p[k] == CHAR_SLASH)
+                return sSongs[i].song;
+            while (*p != CHAR_SLASH)
+                p++;
+            p++;
+        }
+    }
+    return MUS_B2_VS_WBT;
+}
+
 // this round's battle; the script goes on after it (BattleSetup_StartTrainerBattle stops it and the
 // battle's end brings it back)
 void B2Pwt_Battle(struct ScriptContext *ctx)

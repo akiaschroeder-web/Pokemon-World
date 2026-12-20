@@ -21,6 +21,7 @@
 #include "fldeff.h"
 #include "regions.h"
 #include "region_map.h"
+#include "unova_time_skip.h"
 #include "constants/items.h"
 #include "pokemon_world.h"
 #include "decompress.h"
@@ -92,6 +93,7 @@ static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 c, s16 d, u16 e, 
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y);
 static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static void InitMapBasedOnPlayerLocation(void);
+static const mapsec_u8_t (*GetShownLayout(void))[MAP_WIDTH];
 static enum RegionMapType GetActiveRegionMapType(void);
 static void PlaceCursorOnShownMap(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
@@ -207,7 +209,7 @@ static const mapsec_u16_t sRegionMapSectionAliases[][2] =
 {
     {MAPSEC_SS_AQUA,           MAPSEC_OLIVINE_CITY},
     {MAPSEC_JOHTO_SAFARI_ZONE, MAPSEC_SAFARI_ZONE_GATE},
-    // Unova's places that aren't drawn on its map are shown where these are
+    // Unova's places that aren't on its map (Black's or Black 2's) are shown where these are
     {MAPSEC_UNOVA_NACRENE_GATE,      MAPSEC_UNOVA_NACRENE_CITY},
     {MAPSEC_UNOVA_RUMINATION_FIELD,  MAPSEC_UNOVA_NACRENE_CITY},
     {MAPSEC_UNOVA_CASTELIA_GATE,     MAPSEC_UNOVA_CASTELIA_CITY},
@@ -234,6 +236,24 @@ static const mapsec_u16_t sRegionMapSectionAliases[][2] =
     {MAPSEC_UNOVA_UNDELLA_GATE,      MAPSEC_UNOVA_UNDELLA_TOWN},
     {MAPSEC_UNOVA_POKE_TRANSFER_LAB, MAPSEC_UNOVA_ROUTE_15},
     {MAPSEC_UNOVA_ENTREE_FOREST,     MAPSEC_UNOVA_ENTRALINK},
+    {MAPSEC_UNOVA_GEAR_STATION,       MAPSEC_UNOVA_NIMBASA_CITY},
+    {MAPSEC_UNOVA_VICTORY_ROAD,       MAPSEC_UNOVA_POKEMON_LEAGUE},
+    {MAPSEC_UNOVA_ABYSSAL_RUINS,      MAPSEC_UNOVA_UNDELLA_BAY},
+    {MAPSEC_UNOVA_N_S_CASTLE,         MAPSEC_UNOVA_POKEMON_LEAGUE},
+    {MAPSEC_UNOVA_ROUTE_10,           MAPSEC_UNOVA_OPELUCID_CITY},
+    {MAPSEC_UNOVA_ROUTE_17,           MAPSEC_UNOVA_ROUTE_18},
+    {MAPSEC_UNOVA2_MEDAL_OFFICE,      MAPSEC_UNOVA_CASTELIA_CITY},
+    {MAPSEC_UNOVA2_ASPERTIA_GATE,     MAPSEC_UNOVA2_ASPERTIA_CITY},
+    {MAPSEC_UNOVA2_VIRBANK_GATE,      MAPSEC_UNOVA2_VIRBANK_CITY},
+    {MAPSEC_UNOVA2_WHITE_TREEHOLLOW,  MAPSEC_UNOVA_BLACK_CITY},
+    {MAPSEC_UNOVA2_BLACK_TOWER,       MAPSEC_UNOVA_BLACK_CITY},
+    {MAPSEC_UNOVA2_PLASMA_FRIGATE,    MAPSEC_UNOVA_P2_LABORATORY},
+    {MAPSEC_UNOVA2_UNDERGROUND_RUINS, MAPSEC_UNOVA2_CLAY_TUNNEL},
+    {MAPSEC_UNOVA2_NATURE_PRESERVE,   MAPSEC_UNOVA_MISTRALTON_CITY},
+    {MAPSEC_UNOVA2_ROCK_PEAK_CHAMBER, MAPSEC_UNOVA_DESERT_RESORT},
+    {MAPSEC_UNOVA2_ICEBERG_CHAMBER,   MAPSEC_UNOVA_TWIST_MOUNTAIN},
+    {MAPSEC_UNOVA2_IRON_CHAMBER,      MAPSEC_UNOVA2_CLAY_TUNNEL},
+    {MAPSEC_UNOVA2_PLEDGE_GROVE,      MAPSEC_UNOVA_PINWHEEL_FOREST},
 };
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -437,13 +457,18 @@ static const u16 ALIGNED(4) sRegionMapJohto_Pal[] = INCGFX_U16("graphics/pokenav
 static const u32 sRegionMapJohto_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.png", ".8bpp.smol");
 static const u32 sRegionMapJohto_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.bin", ".smolTM");
 
-// Pokémon World: the owner's GBA-style Unova map (tools/pokemon_world/unova_town_map.py)
+// Pokémon World: Black's Town Map, and Black 2's for later Unova (tools/pokemon_world/unova_town_map.py): the
+// Town Map's and Fly's are whole pictures, drawn without tiles (src/platform/gba_fast_draw.c)
 static const u16 ALIGNED(4) sPokedexAreaMapUnova_Pal[] = INCGFX_U16("graphics/pokedex/region_map_unova.pal", ".gbapal");
 static const u32 sPokedexAreaMapUnova_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_unova.png", ".8bpp.smol");
 static const u32 sPokedexAreaMapUnova_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_unova.bin", ".smolTM");
 static const u16 ALIGNED(4) sRegionMapUnova_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_unova.pal", ".gbapal");
-static const u32 sRegionMapUnova_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_unova.png", ".8bpp.smol");
-static const u32 sRegionMapUnova_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_unova.bin", ".smolTM");
+static const u8 sRegionMapUnova_Picture[] = INCBIN_U8("graphics/pokenav/region_map/map_unova.bin");
+static const u16 ALIGNED(4) sPokedexAreaMapUnova2_Pal[] = INCGFX_U16("graphics/pokedex/region_map_unova2.pal", ".gbapal");
+static const u32 sPokedexAreaMapUnova2_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_unova2.png", ".8bpp.smol");
+static const u32 sPokedexAreaMapUnova2_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_unova2.bin", ".smolTM");
+static const u16 ALIGNED(4) sRegionMapUnova2_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_unova2.pal", ".gbapal");
+static const u8 sRegionMapUnova2_Picture[] = INCBIN_U8("graphics/pokenav/region_map/map_unova2.bin");
 
 const struct RegionMapInfo gRegionMapInfos[] =
 {
@@ -525,8 +550,7 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .dexMapTilemap = sPokedexAreaMapUnova_Tilemap,
         .dexMapPaletteSize = sizeof(sPokedexAreaMapUnova_Pal),
         .regionMapPalette = sRegionMapUnova_Pal,
-        .regionMapGfx = sRegionMapUnova_Gfx,
-        .regionMapTilemap = sRegionMapUnova_Tilemap,
+        .picture = sRegionMapUnova_Picture,
     },
 };
 
@@ -795,6 +819,12 @@ static const struct FlyLocation sFlyLocations[] =
     FLY_LOCATION(UNOVA, UNOVA_UNDELLA_TOWN, FLAG_UNOVA_VISITED_UNDELLA_TOWN, 0, UNOVA_UNDELLA_TOWN),
     FLY_LOCATION(UNOVA, UNOVA_BLACK_CITY, FLAG_UNOVA_VISITED_BLACK_CITY, 0, UNOVA_BLACK_CITY),
     FLY_LOCATION(UNOVA, UNOVA_ANVILLE_TOWN, FLAG_UNOVA_VISITED_ANVILLE_TOWN, 0, UNOVA_ANVILLE_TOWN),
+    // later Unova's own towns (its others are the ones above: UnovaTimeSkip_RedirectWarp)
+    FLY_LOCATION(UNOVA, UNOVA2_ASPERTIA_CITY, FLAG_UNOVA_VISITED_ASPERTIA_CITY, 0, UNOVA2_ASPERTIA_CITY),
+    FLY_LOCATION(UNOVA, UNOVA2_FLOCCESY_TOWN, FLAG_UNOVA_VISITED_FLOCCESY_TOWN, 0, UNOVA2_FLOCCESY_TOWN),
+    FLY_LOCATION(UNOVA, UNOVA2_VIRBANK_CITY, FLAG_UNOVA_VISITED_VIRBANK_CITY, 0, UNOVA2_VIRBANK_CITY),
+    FLY_LOCATION(UNOVA, UNOVA2_LENTIMAS_TOWN, FLAG_UNOVA_VISITED_LENTIMAS_TOWN, 0, UNOVA2_LENTIMAS_TOWN),
+    FLY_LOCATION(UNOVA, UNOVA2_HUMILAU_CITY, FLAG_UNOVA_VISITED_HUMILAU_CITY, 0, UNOVA2_HUMILAU_CITY),
 };
 
 #undef FLY_LOCATION
@@ -1042,19 +1072,21 @@ bool8 LoadRegionMapGfx(void)
     {
     case 0:
         regionMapType = GetActiveRegionMapType();
-        if (sRegionMap->bgManaged)
+        gPwAffinePicture = GetRegionMapInfo(regionMapType)->picture;
+        gPwAffinePictureBg = sRegionMap->bgNum;
+        if (sRegionMap->bgManaged && gPwAffinePicture == NULL)
             DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapGfx, 0, 0, 0);
-        else
+        else if (gPwAffinePicture == NULL)
             DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapGfx, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
         regionMapType = GetActiveRegionMapType();
         if (sRegionMap->bgManaged)
         {
-            if (!FreeTempTileDataBuffersIfPossible())
+            if (!FreeTempTileDataBuffersIfPossible() && gPwAffinePicture == NULL)
                 DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapTilemap, 0, 0, 1);
         }
-        else
+        else if (gPwAffinePicture == NULL)
         {
             DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapTilemap, (u16 *)BG_SCREEN_ADDR(28));
         }
@@ -1062,7 +1094,7 @@ bool8 LoadRegionMapGfx(void)
     case 2:
         regionMapType = GetActiveRegionMapType();
         if (!FreeTempTileDataBuffersIfPossible())
-            LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+            LoadPalette(GetRegionMapInfo(regionMapType)->regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
     case 3:
         DecompressDataWithHeaderWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
@@ -1513,6 +1545,31 @@ static enum RegionMapType GetActiveRegionMapType(void)
     return GetPlayerRegionMapType();
 }
 
+// Unova's map changes with Unova (src/unova_time_skip.c): Black 2's once later Unova is open
+static const mapsec_u8_t (*GetShownLayout(void))[MAP_WIDTH]
+{
+    enum RegionMapType type = GetActiveRegionMapType();
+    if (type == REGION_MAP_UNOVA && UnovaTimeSkip_IsActive())
+        return sRegionMapSections_Unova2;
+    return sRegionMapLayouts[type];
+}
+
+const struct RegionMapInfo *GetRegionMapInfo(u32 regionMapType)
+{
+    static const struct RegionMapInfo sLaterUnova =
+    {
+        .dexMapPalette = sPokedexAreaMapUnova2_Pal,
+        .dexMapGfx = sPokedexAreaMapUnova2_Gfx,
+        .dexMapTilemap = sPokedexAreaMapUnova2_Tilemap,
+        .dexMapPaletteSize = sizeof(sPokedexAreaMapUnova2_Pal),
+        .regionMapPalette = sRegionMapUnova2_Pal,
+        .picture = sRegionMapUnova2_Picture,
+    };
+    if (regionMapType == REGION_MAP_UNOVA && UnovaTimeSkip_IsActive())
+        return &sLaterUnova;
+    return &gRegionMapInfos[regionMapType];
+}
+
 enum RegionMapType GetShownRegionMapType(void)
 {
     return GetActiveRegionMapType();
@@ -1542,6 +1599,19 @@ const u8 *GetRegionMapTypeName(u32 regionMapType)
     return sRegionMapTypeNames[regionMapType];
 }
 
+// The map of where the player is (the Pokégear's and Pokétch's), whatever Town Map was opened last
+void PW_ShowHereOnMap(void)
+{
+    SetRegionMapTypeToShow(REGION_MAP_COUNT);
+}
+
+// EventScript_RegionMap: the name of the region whose map opens, in STR_VAR_1
+void PW_BufferRegionMapName(void)
+{
+    u32 type = GetShownRegionMapType();
+    StringCopy(gStringVar1, type >= REGION_MAP_SEVII123 && type <= REGION_MAP_SEVII67 ? COMPOUND_STRING("SEVII ISLANDS") : GetRegionMapTypeName(type));
+}
+
 // Which map a region's Town Map shows. Kanto's shows the Sevii Islands when the player is there.
 enum RegionMapType GetTownMapItemRegionMapType(u32 itemId)
 {
@@ -1568,7 +1638,7 @@ enum RegionMapType GetTownMapItemRegionMapType(u32 itemId)
 // When another region's map is shown, the cursor starts on the place nearest its middle.
 static void PlaceCursorOnShownMap(void)
 {
-    const mapsec_u8_t (*layout)[MAP_WIDTH] = sRegionMapLayouts[GetActiveRegionMapType()];
+    const mapsec_u8_t (*layout)[MAP_WIDTH] = GetShownLayout();
     s32 x, y, dist, best = 0x7FFFFFFF;
     s32 midX = (MAPCURSOR_X_MAX - MAPCURSOR_X_MIN) / 2, midY = (MAPCURSOR_Y_MAX - MAPCURSOR_Y_MIN) / 2;
 
@@ -1602,7 +1672,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
 
-    return sRegionMapLayouts[GetActiveRegionMapType()][y][x];
+    return GetShownLayout()[y][x];
 }
 
 // Heart & Soul's map sections (Johto's and the later-Kanto ones) have the positions of its
@@ -1621,17 +1691,9 @@ static bool32 IsHnsMapSec(u32 mapSecId)
 
 static bool32 GetMapSecRectOnLayout(u32 mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
 {
-    const mapsec_u8_t (*layout)[MAP_WIDTH] = sRegionMapLayouts[GetActiveRegionMapType()];
+    const mapsec_u8_t (*layout)[MAP_WIDTH] = GetShownLayout();
     u32 i, xx, yy, minX = MAP_WIDTH, minY = MAP_HEIGHT, maxX = 0, maxY = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sRegionMapSectionAliases); i++)
-    {
-        if (sRegionMapSectionAliases[i][0] == mapSecId)
-        {
-            mapSecId = sRegionMapSectionAliases[i][1];
-            break;
-        }
-    }
     for (yy = 0; yy < MAP_HEIGHT; yy++)
     {
         for (xx = 0; xx < MAP_WIDTH; xx++)
@@ -1645,7 +1707,15 @@ static bool32 GetMapSecRectOnLayout(u32 mapSecId, u16 *x, u16 *y, u16 *width, u1
         }
     }
     if (minX > maxX)
+    {
+        // not on this map: where its alias is
+        for (i = 0; i < ARRAY_COUNT(sRegionMapSectionAliases); i++)
+        {
+            if (sRegionMapSectionAliases[i][0] == mapSecId && sRegionMapSectionAliases[i][1] != mapSecId)
+                return GetMapSecRectOnLayout(sRegionMapSectionAliases[i][1], x, y, width, height);
+        }
         return FALSE;
+    }
     *x = minX;
     *y = minY;
     *width = maxX - minX + 1;
@@ -2567,6 +2637,21 @@ static void DrawFlyDestTextWindow(void)
     bool32 namePrinted;
     const u8 *name;
 
+    if (GetRegionMapInfo(GetShownRegionMapType())->picture)
+    {
+        // Pokémon World: Unova's maps have their names in the black bar below (see field_region_map.c)
+        static const u8 sColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+        SetWindowAttribute(WIN_MAPSEC_NAME, WINDOW_TILEMAP_TOP, 18);
+        FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(0));
+        PutWindowTilemap(WIN_MAPSEC_NAME);
+        if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
+            AddTextPrinterParameterized4(WIN_MAPSEC_NAME, FONT_NORMAL,
+                GetStringRightAlignXOffset(FONT_NORMAL, sFlyMap->regionMap.mapSecName, 96), 0, 0, 0, sColors,
+                TEXT_SKIP_DRAW, sFlyMap->regionMap.mapSecName);
+        CopyWindowToVram(WIN_MAPSEC_NAME, COPYWIN_FULL);
+        ScheduleBgCopyTilemapToVram(0);
+        return;
+    }
     if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
     {
         namePrinted = FALSE;
@@ -2655,6 +2740,9 @@ static void CreateFlyDestIcons(void)
     {
         if (sFlyLocations[i].regionMapType != regionMapType)
             continue;
+        if (sFlyLocations[i].mapsec >= MAPSEC_UNOVA2_MEDAL_OFFICE && sFlyLocations[i].mapsec <= MAPSEC_UNOVA2_PLEDGE_GROVE
+         && !UnovaTimeSkip_IsActive())
+            continue;                   // not in the Unova of now
 
         GetMapSecDimensions(sFlyLocations[i].mapsec, &x, &y, &width, &height);
         x = (x + MAPCURSOR_X_MIN) * 8 + 4;

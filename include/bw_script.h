@@ -102,4 +102,7 @@ void B2Star_FilmDone(struct ScriptContext *ctx);
 void B2Star_Review(struct ScriptContext *ctx);
 void B2Star_DebutDue(struct ScriptContext *ctx);
 
+u16 B2Pwt_Song(void);               // the World Tournament's battle theme against this opponent (0: not in one)
+bool32 BwWild_WasPhenomenon(void);  // the wild battle came from shaking grass, a dust cloud...
+
 #endif // GUARD_BW_SCRIPT_H

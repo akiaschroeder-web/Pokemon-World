@@ -227,6 +227,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
             return TRUE;
         GetPlayerPosition(&position);
         metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
+        if (IsOnUpperLevel(&gObjectEvents[gPlayerAvatar.objectEventId]))   // Pokémon World: on a bridge over grass
+            metatileBehavior = MB_NORMAL;
     }
 
     if (input->checkStandardWildEncounter && CheckStandardWildEncounter(metatileBehavior) == TRUE)

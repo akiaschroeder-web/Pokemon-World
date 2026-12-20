@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon_world.h"
 #include "naming_screen.h"
 #include "malloc.h"
 #include "palette.h"
@@ -728,7 +729,7 @@ static UNUSED void DisplaySentToPCMessage(void)
         stringToDisplay = 2;
     }
 
-    if (FlagGet(FLAG_SYS_PC_LANETTE))
+    if (PW_PcOwnerMet())
         stringToDisplay++;
 
     StringExpandPlaceholders(gStringVar4, sTransferredToPCMessages[stringToDisplay]);

@@ -67,6 +67,7 @@ enum
     POKENAV_MODE_NORMAL,           // Chosen from Start menu.
     POKENAV_MODE_FORCE_CALL_READY, // PokéNav tutorial before calling Mr. Stone
     POKENAV_MODE_FORCE_CALL_EXIT,  // PokéNav tutorial after calling Mr. Stone
+    POKENAV_MODE_SCRIPT,           // Pokémon World: as normal, but from the DEVICES menu's script
 };
 
 enum
@@ -370,6 +371,7 @@ u32 IsActiveMenuLoopTaskActive(void);
 void LoadLeftHeaderGfxForIndex(u32 menuGfxId);
 void ShowLeftHeaderGfx(u32 menuGfxId, bool32 isMain, bool32 isOnRightSide);
 void PokenavFadeScreen(s32 fadeType);
+void PokenavFadeInHeaderToo(void);
 bool32 AreLeftHeaderSpritesMoving(void);
 void HideLeftHeaderSubtitle(void);
 void InitBgTemplates(const struct BgTemplate *templates, int count);
@@ -435,6 +437,7 @@ int GetIndexDeltaOfNextCheckPageUp(int index);
 bool32 IsRematchEntryRegistered(int rematchIndex);
 
 // pokenav_match_call_gfx.c
+void CB2_InitPokeNavFromScript(bool32 phone);   // Pokémon World: src/pw_devices.c
 bool32 OpenMatchCall(void);
 void CreateMatchCallLoopedTask(s32 index);
 bool32 IsMatchCallLoopedTaskActive(void);

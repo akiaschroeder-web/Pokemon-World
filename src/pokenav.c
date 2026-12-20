@@ -322,8 +322,24 @@ static void Task_RunLoopedTask_LinkMode(u8 taskId)
     }
 }
 
+// Pokémon World: from the DEVICES menu's script; phone: the Pokégear's, only the numbers (leaving them leaves)
+static EWRAM_DATA bool8 sPhoneOnly = FALSE;
+
+void CB2_InitPokeNavFromScript(bool32 phone)
+{
+    CB2_InitPokeNav();
+    if (gPokenavResources == NULL)
+    {
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        return;
+    }
+    gPokenavResources->mode = POKENAV_MODE_SCRIPT;
+    sPhoneOnly = phone;
+}
+
 void CB2_InitPokeNav(void)
 {
+    sPhoneOnly = FALSE;
     gPokenavResources = Alloc(sizeof(*gPokenavResources));
     if (gPokenavResources == NULL)
     {
@@ -456,7 +472,9 @@ static void Task_Pokenav(u8 taskId)
         // Wait for LoopedTask_InitPokenavMenu to finish
         if (PokenavMainMenuLoopedTaskIsActive())
             break;
-        SetActivePokenavMenu(POKENAV_MAIN_MENU);
+        SetActivePokenavMenu(sPhoneOnly ? POKENAV_MATCH_CALL : POKENAV_MAIN_MENU);
+        if (sPhoneOnly)
+            PokenavFadeInHeaderToo();
         tState = 4;
         break;
     case 2:
@@ -465,7 +483,7 @@ static void Task_Pokenav(u8 taskId)
         tState = 3;
     case 3:
         menuId = GetCurrentMenuCB();
-        if (menuId == POKENAV_MENU_FUNC_EXIT)
+        if (menuId == POKENAV_MENU_FUNC_EXIT || (sPhoneOnly && menuId == POKENAV_MAIN_MENU_CURSOR_ON_MATCH_CALL))
         {
             ShutdownPokenav();
             tState = 5;

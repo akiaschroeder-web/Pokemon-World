@@ -15,7 +15,9 @@ void Web3D_MarkOam(const struct Sprite *sprite, u32 firstOam, u32 endOam);
 void Web3D_LatchOam(void);
 void Web3D_EndFrame(void);
 bool32 Web3D_IsActive(void);
+bool32 Web3D_InBattle(void);   // a battle over one of Unova's 3D backgrounds
 bool32 Web3D_SceneReady(void);   // a Unova map's 3D surroundings have loaded (the map load waits)
+bool32 Web3D_PlayerPlace(u32 *game, u32 *zone, s32 *x, s32 *z);   // the zone and the tile of its world the player is on
 bool32 Web3D_OnUnovaMap(void);   // on a Unova map (3D): people are spawned and drawn further out
 #define WEB3D_VIEW_SIDE  4   // that far, in tiles: Black's camera sees more than the GBA screen, most of all
 #define WEB3D_VIEW_NORTH 6   // northwards (and round the corners of Castelia's rail streets)
@@ -94,4 +96,6 @@ static inline bool32 Web3D_CameraTraceOn(void) { return FALSE; }
 static inline void Web3D_CameraOffsetAddY(s32 dy) {}
 static inline bool32 Web3D_CameraFollows(void) { return FALSE; }
 #endif // PLATFORM_WEB
+bool32 Web3D_InLaterUnova(void);    // Black 2's later Unova is on screen
+
 #endif // GUARD_PLATFORM_WEB3D_H

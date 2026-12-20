@@ -1349,6 +1349,8 @@ static u32 RailMoveTest(struct RailActor *a, u8 dir, struct RailLoc *next)
         r |= 2;
     if (RailActorInTheWay(a, &n))
         r |= 4;
+    if (a->localId == LOCALID_PLAYER && FlagGet(FLAG_PW_DEBUG_NO_CLIP))   // Pokémon World: the debug menu's No Clip
+        r = 0;                                                           // (the rail's own ends stay: nothing is past them)
     return r;
 }
 
@@ -1517,6 +1519,12 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugRail(int packed)
 bool32 BwRail_PlayerOnRail(void)
 {
     return sPlayerOnRail && sRail != NULL;
+}
+
+bool32 BwRail_PlayerMoving(void)
+{
+    struct RailActor *a = Player();
+    return a != NULL && (a->w.moving || a->ticks > 0);
 }
 
 bool32 BwRail_CameraFree(void)

@@ -1084,6 +1084,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_extras.inc"
 	.include "data/scripts/pw_silph.inc"
 	.include "data/scripts/pw_palpark.inc"
+	.include "data/scripts/pw_devices.inc"
 	.include "data/scripts/pw_story_terapagos.inc"
 	.include "data/scripts/pw_paldea_text.inc"
 	.include "data/scripts/pw_side_text.inc"
@@ -1315,6 +1316,7 @@ Common_EventScript_OutOfCenterPartyHeal::
 
 EventScript_RegionMap::
 	lockall
+	special PW_BufferRegionMapName	@ Pokémon World: the map that will be shown
 	msgbox Common_Text_LookCloserAtMap, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
 	special FieldShowRegionMap

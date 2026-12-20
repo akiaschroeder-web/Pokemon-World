@@ -1259,6 +1259,23 @@ static inline uint16_t getBgPD(int bgNumber)
     }
 }
 
+// Pokémon World: a whole 240x160 picture of palette entries in place of a rotation background's 256 tiles
+// (Unova's Town Map, src/region_map.c). Past its edges the edge goes on.
+const u8 *gPwAffinePicture;
+u8 gPwAffinePictureBg;
+
+static inline uint8_t AffinePicturePixel(int x, int y)
+{
+    if (x >= 240)
+        x = x >= 376 ? 0 : 239;
+    if (y >= 160)
+        y = y >= 336 ? 0 : 159;
+    return gPwAffinePicture[y * 240 + x];
+}
+
+#define AFFINE_PIXEL (gPwAffinePicture != NULL && bgNum == gPwAffinePictureBg ? AffinePicturePixel(xxx, yyy) \
+                                                                              : bgtiles[(tile << 6) + (tileY << 3) + tileX])
+
 static void RenderRotScaleBGScanlineWinBlend(int bgNum, uint16_t control, uint16_t x, uint16_t y, int lineNum, uint16_t *line, struct scanlineData* scanline, bool windowsEnabled)
 {
     vBgCnt *bgcnt = (vBgCnt *)&control;
@@ -1353,7 +1370,7 @@ static void RenderRotScaleBGScanlineWinBlend(int bgNum, uint16_t control, uint16
             int tileX = xxx & 7;
             int tileY = yyy & 7;
 
-            uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+            uint8_t pixel = AFFINE_PIXEL;
 
             writeBgPixelWin(pixel, x)
 
@@ -1379,7 +1396,7 @@ static void RenderRotScaleBGScanlineWinBlend(int bgNum, uint16_t control, uint16
                 int tileX = xxx & 7;
                 int tileY = yyy & 7;
 
-                uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+                uint8_t pixel = AFFINE_PIXEL;
 
                 writeBgPixelWin(pixel, x)
             }
@@ -1479,7 +1496,7 @@ static void RenderRotScaleBGScanlineWin(int bgNum, uint16_t control, uint16_t x,
             int tileX = xxx & 7;
             int tileY = yyy & 7;
 
-            uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+            uint8_t pixel = AFFINE_PIXEL;
 
             writeBgPixelWin(pixel, x)
 
@@ -1505,7 +1522,7 @@ static void RenderRotScaleBGScanlineWin(int bgNum, uint16_t control, uint16_t x,
                 int tileX = xxx & 7;
                 int tileY = yyy & 7;
 
-                uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+                uint8_t pixel = AFFINE_PIXEL;
 
                 writeBgPixelWin(pixel, x)
             }
@@ -1620,7 +1637,7 @@ static void RenderRotScaleBGScanlineBlend(int bgNum, uint16_t control, uint16_t 
             int tileX = xxx & 7;
             int tileY = yyy & 7;
 
-            uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+            uint8_t pixel = AFFINE_PIXEL;
 
             //if (pixel != 0) {
             //    line[x] = pal[pixel] | 0x8000;
@@ -1649,7 +1666,7 @@ static void RenderRotScaleBGScanlineBlend(int bgNum, uint16_t control, uint16_t 
                 int tileX = xxx & 7;
                 int tileY = yyy & 7;
 
-                uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+                uint8_t pixel = AFFINE_PIXEL;
 
                 writeBgPixel(pixel, x)
             }
@@ -1742,7 +1759,7 @@ static void RenderRotScaleBGScanlineNoEffect(int bgNum, uint16_t control, uint16
             int tileX = xxx & 7;
             int tileY = yyy & 7;
 
-            uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+            uint8_t pixel = AFFINE_PIXEL;
 
             if (pixel != 0) {
                 line[x] = pal[pixel] | 0x8000;
@@ -1770,7 +1787,7 @@ static void RenderRotScaleBGScanlineNoEffect(int bgNum, uint16_t control, uint16
                 int tileX = xxx & 7;
                 int tileY = yyy & 7;
 
-                uint8_t pixel = bgtiles[(tile << 6) + (tileY << 3) + tileX];
+                uint8_t pixel = AFFINE_PIXEL;
 
                 if (pixel != 0) {
                     line[x] = pal[pixel] | 0x8000;
@@ -2787,6 +2804,14 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
         break;
     }
 #ifdef PLATFORM_WEB
+    // A Unova battle's 3D background stands in for BG3: where the windows keep BG3 off (the black bars a
+    // battle opens with) it isn't seen either
+    if (sSee3D && windowsEnabled && Web3D_InBattle())
+    {
+        for (int x = 0; x < DISPLAY_WIDTH; x++)
+            if (!(pixels[x] & 0x8000) && !((IsInsideWinIn ? scanline.winMask[x] : REG_WINOUT) & WINMASK_BG3))
+                pixels[x] = 0x8000;
+    }
     for (int x = 0; x < DISPLAY_WIDTH; x++)
         gWebSeeThrough[vcount * DISPLAY_WIDTH + x] = sSee3D ? scanline.bgMask[x] >> 8 : 0;
 #endif

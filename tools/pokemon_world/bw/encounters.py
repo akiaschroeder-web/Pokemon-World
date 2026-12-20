@@ -57,7 +57,7 @@ EXTRA_METATILES = [
     ('MB_LONG_GRASS', LAND, 0, 1),         # 5
     ('MB_TALL_GRASS', LAND, 0, 2),         # 0x21
     ('MB_TALL_GRASS', LAND, 10, 3),        # 8: rate +10
-    ('MB_TALL_GRASS', LAND, 0, 4),         # 0x0a with flag 4 (cave floor): dust clouds
+    ('MB_CAVE', LAND, 0, 4),               # 0x0a with flag 4 (cave floor): dust clouds
     ('MB_TALL_GRASS', DARK, 0, NO_KIND),   # 6, 0x22: dark grass
     ('MB_LONG_GRASS', DARK, 0, NO_KIND),   # 7
     ('MB_LONG_GRASS', DARK, 10, NO_KIND),  # 9: dark grass, rate +10
@@ -65,6 +65,7 @@ EXTRA_METATILES = [
     ('MB_DEEP_WATER', WATER, 0, 6),        # 0x3f, 0x43 with flag 4
     ('MB_DEEP_WATER', NONE, 0, NO_KIND),   # water without flag 4: no encounters
     ('MB_NORMAL', NONE, 0, 7),             # 0x20: bridge (shadows)
+    ('MB_CAVE', LAND, 0, NO_KIND),         # other ground with wild Pokémon and no grass to show (sand, swamps...)
 ]
 DEFAULT_CLASS = {'MB_TALL_GRASS': LAND, 'MB_LONG_GRASS': LAND, 'MB_DEEP_WATER': WATER}
 
@@ -91,6 +92,8 @@ def metatile_for(base_index, base_name, n_base, beh, flags):
     cls, bonus, kind = tile_class(beh, flags)
     if (cls, bonus, kind) == (DEFAULT_CLASS.get(base_name, NONE), 0, NO_KIND):
         return base_index
+    if base_name == 'MB_NORMAL' and cls == LAND:
+        base_name = 'MB_CAVE'
     key = (base_name, cls, bonus, kind)
     if key not in EXTRA_METATILES:
         if cls == NONE and kind == NO_KIND:
