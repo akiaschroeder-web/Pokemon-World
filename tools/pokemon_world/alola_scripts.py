@@ -788,9 +788,8 @@ emit(f"""
 	special PW_AlolaBufferStrings
 	specialvar VAR_RESULT, PW_AlolaHasCallDevice
 	goto_if_eq VAR_RESULT, FALSE, {P}GladionCallLillie
-	playse SE_POKENAV_CALL
-	waitse
-	msgbox PW_Text_AlolaDark_Call, MSGBOX_DEFAULT
+	pokenavcall PW_Text_AlolaDark_Call
+	waitmessage
 	goto {P}GladionCallDone
 {P}GladionCallLillie:
 	playbgm MUS_STREAM_ALOLA_LILLIE, FALSE
@@ -1395,9 +1394,8 @@ emit(f"""
 	goto_if_eq VAR_RESULT, FALSE, {P}KukuiEggCallEnd
 	lockall
 	special PW_AlolaBufferStrings
-	playse SE_POKENAV_CALL
-	waitse
-	msgbox PW_Text_AlolaEgg_Call, MSGBOX_DEFAULT
+	pokenavcall PW_Text_AlolaEgg_Call
+	waitmessage
 	closemessage
 	releaseall
 {P}KukuiEggCallEnd:

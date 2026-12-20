@@ -152,8 +152,8 @@ PwFrontier_TowerRoof_MapScripts::
 @ ---------------------------------------------------------------- CALL
 PWFr_CALL_call::
 	lockall
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0000, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0000
+	waitmessage
 	closemessage
 	setflag FLAG_PWFR_STARTED
 	pw_fr_next PWFR_CH_CALL, 2, 1
@@ -1109,8 +1109,8 @@ PWFr_FACTORY_phone::
 	waitmovement 0
 	pw_fr_cond 4
 	goto_if_ne VAR_RESULT, TRUE, PWFr_If39
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0101, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0101
+	waitmessage
 	closemessage
 PWFr_If39:
 	pw_fr_next PWFR_CH_FACTORY, 24, 1
@@ -2260,8 +2260,8 @@ PWFr_ARENA_phone::
 	waitmovement 0
 	pw_fr_cond 4
 	goto_if_ne VAR_RESULT, TRUE, PWFr_If92
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0238, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0238
+	waitmessage
 	closemessage
 PWFr_If92:
 	pw_fr_next PWFR_CH_ARENA, 21, 1
@@ -2560,8 +2560,8 @@ PWFr_ARENA_P_ARENA_GRETA_74::
 @ ---------------------------------------------------------------- TRACE
 PWFr_TRACE_call::
 	lockall
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0259, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0259
+	waitmessage
 	closemessage
 	pw_fr_next PWFR_CH_TRACE, 2, 1
 	goto_if_eq VAR_RESULT, FALSE, PWFr_Next94
@@ -3157,8 +3157,8 @@ PWFr_PEN_P_PEN_BOX_7::
 @ ---------------------------------------------------------------- NOON
 PWFr_NOON_call::
 	lockall
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0314, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0314
+	waitmessage
 	closemessage
 	pw_fr_next PWFR_CH_NOON, 2, 1
 	goto_if_eq VAR_RESULT, FALSE, PWFr_Next115
@@ -3383,8 +3383,8 @@ PWFr_SCOUTS_P_SCOUTS_G2_2::
 @ ---------------------------------------------------------------- RAID
 PWFr_RAID_call::
 	lockall
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0344, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0344
+	waitmessage
 	closemessage
 	pw_fr_next PWFR_CH_RAID, 2, 1
 	goto_if_eq VAR_RESULT, FALSE, PWFr_Next124
@@ -3552,8 +3552,8 @@ PWFr_RAID_P_RAID_LILLIE_7::
 @ ---------------------------------------------------------------- COUNTER
 PWFr_COUNTER_call::
 	lockall
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0363, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0363
+	waitmessage
 	closemessage
 	pw_fr_next PWFR_CH_COUNTER, 2, 1
 	goto_if_eq VAR_RESULT, FALSE, PWFr_Next132
@@ -3969,8 +3969,8 @@ PWFr_CAVE_P_CAVE_IRIS_15::
 @ ---------------------------------------------------------------- CUTOFF
 PWFr_CUTOFF_voice::
 	lockall
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0408, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0408
+	waitmessage
 	closemessage
 	playse SE_PC_OFF
 	waitse
@@ -4131,8 +4131,8 @@ PWFr_DOME_buzz::
 	lockall
 	applymovement LOCALID_PLAYER, PWFr_Mv_13c01a8e
 	waitmovement 0
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0428, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0428
+	waitmessage
 	closemessage
 	pw_fr_next PWFR_CH_DOME, 5, 1
 	goto_if_eq VAR_RESULT, FALSE, PWFr_Next148
@@ -5927,8 +5927,8 @@ PWFr_PIKE_doors::
 	pw_fr_cond 29
 	goto_if_ne VAR_RESULT, TRUE, PWFr_If204
 	closemessage
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0616, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0616
+	waitmessage
 	closemessage
 PWFr_If204:
 	closemessage
@@ -9890,8 +9890,8 @@ PWFr_TOWER_s8b::
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_PWFR_TOWER_DIANTHA_128
 	fadescreen FADE_FROM_BLACK
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_0989, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_0989
+	waitmessage
 	closemessage
 	special HealPlayerParty
 	fadescreen FADE_TO_BLACK
@@ -12725,8 +12725,8 @@ PWFr_TOP_home::
 	waitmovement 0
 	delay 60
 	delay 60
-	call PW_Frontier_EventScript_Phone
-	msgbox PWFr_T_1227, MSGBOX_DEFAULT
+	pokenavcall PWFr_T_1227
+	waitmessage
 	closemessage
 	pw_fr_next PWFR_CH_TOP, 9, 1
 	goto_if_eq VAR_RESULT, FALSE, PWFr_Next423

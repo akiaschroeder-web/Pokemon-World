@@ -66,14 +66,6 @@
 	.2byte \partner
 	.endm
 
-PW_Frontier_EventScript_Phone::
-	playse SE_POKENAV_CALL
-	waitse
-	delay 20
-	playse SE_POKENAV_CALL
-	waitse
-	return
-
 @ to where a chapter's step is (VAR_0x8004 = the chapter)
 @ (a game that the story had begun in too early: src/pw_frontier.c, RepairEarlyStart)
 PW_Frontier_EventScript_ToRealIsland::

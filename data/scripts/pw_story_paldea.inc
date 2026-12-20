@@ -812,11 +812,8 @@ PW_Story_Movement_HopHop:
 PW_Story_EventScript_JuniperCall::
 	lockall
 	setvar VAR_PW_PALDEA_LEAGUE, 1
-	playse SE_POKENAV_CALL
-	waitse
-	delay 20
-	msgbox PW_Text_PaldeaLeague_Call, MSGBOX_DEFAULT
-	playse SE_POKENAV_HANG_UP
+	pokenavcall PW_Text_PaldeaLeague_Call
+	waitmessage
 	releaseall
 	end
 
@@ -844,10 +841,8 @@ PW_Story_EventScript_PaldeaBadge:
 	setvar VAR_PW_PALDEA_LEAGUE, 3
 	closemessage
 	delay 30
-	playse SE_POKENAV_CALL
-	waitse
-	msgbox PW_Text_PaldeaLeague_GeetaCall, MSGBOX_DEFAULT
-	playse SE_POKENAV_HANG_UP
+	pokenavcall PW_Text_PaldeaLeague_GeetaCall
+	waitmessage
 PW_Story_EventScript_PaldeaBadgeEnd:
 	return
 

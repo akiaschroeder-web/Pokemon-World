@@ -30,7 +30,7 @@ OlivineCity_Hns_EventScript_BaobaCall::
 	end
 
 OlivineCity_Hns_Text_Baoba:
-	.string "{PLAYER}!\p"
+	.string "WARDEN BAOBA: {PLAYER}!\p"
 	.string "This is WARDEN BAOBA.\p"
 	.string "Sorry to have kept you waiting.\n"
 	.string "We've finally opened the\l"

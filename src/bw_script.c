@@ -73,6 +73,7 @@
 #include "follower_npc.h"
 #include "money.h"
 #include "pokemon_world.h"
+#include "pw_calls.h"
 #include "shop.h"
 #include "starter_choose.h"
 #include "random.h"
@@ -1579,6 +1580,15 @@ static bool32 B2HasBadge(u32 b, bool32 inItsGym)
     return !inItsGym && sB2BadgeEquiv[b] >= 0 && FlagGet(FLAG_UNOVA_BADGE01_GET + sB2BadgeEquiv[b]);
 }
 
+static void CloseForCall(void)
+{
+    if (sVm.messageOpen)
+    {
+        HideFieldMessageBox();
+        sVm.messageOpen = FALSE;
+    }
+}
+
 static bool32 B2GimmickOp(u16 op);    // the gyms' gimmicks (bw_cmds_b.inc)
 static bool32 B2SideOp(u16 op);       // the grottoes... (bw_cmds_f.inc)
 // a Black 2 command of ours has started a map change or a battle: the script stops for now (as Black's
@@ -1591,6 +1601,19 @@ static bool32 B2OwnOp(u16 op)
         return TRUE;
     switch (op)
     {
+    case 0x155: // CallXTransceiver(call, ?): Black 2's own calls (its lines: a/0/0/2 file 384 + call; src/pw_xtrans.c)
+    {
+        u32 count;
+        u16 call = BwFlex(Read16());
+        const u8 *const *lines = PW_B2CallLines(call, &count);
+        (void)Read16();
+        if (sVm.immediate)
+            return TRUE;
+        CloseForCall();
+        if (PW_StartUnovaCall(TRUE, call, lines, count))
+            sVm.wait = BW_WAIT_CALL;
+        return TRUE;
+    }
     case 0x2B5: // (record, buffer) (Black 2 0x0216aa1c): a name from Black 2's Memory Link record (save
                 // 0x020074d8 -> 0x02010be4) into a word buffer: 0 Black's hero (Bianca on Route 1, Cheren
                 // on Route 5, N in Chargestone Cave, Drayden), 1 the Musical's superstar (also Black's
@@ -2939,16 +2962,8 @@ static bool32 Waiting(void)
             return TRUE;
         break;
     case BW_WAIT_CALL:
-        if (RunTextPrintersAndIsPrinter0Active() || !JOY_NEW(A_BUTTON | B_BUTTON))
+        if (gMain.callback2 != CB2_Overworld || !IsFieldMessageBoxHidden())
             return TRUE;
-        if (++sVm.callLine < *BW_TAB(Calls)[sVm.callId].count)
-        {
-            ShowMessage(BW_TAB(Calls)[sVm.callId].strings[sVm.callLine]);
-            sVm.wait = BW_WAIT_CALL;
-            return TRUE;
-        }
-        HideFieldMessageBox();
-        sVm.messageOpen = FALSE;
         break;
     case BW_WAIT_FIELD:
         if (gMain.callback2 != CB2_Overworld)
@@ -5097,17 +5112,15 @@ again:
         }
 
         // --- CallXTransceiver(call): Black's app plays the call (its lines: a/0/0/2 file 191 + call); here
-        // they're said in the message box, one after another
+        // the screen is src/pw_xtrans.c
         case 0x155:
         {
             u16 id = BwFlex(Read16());
             if (id < BW_COUNT(Calls) && BW_TAB(Calls)[id].strings && *BW_TAB(Calls)[id].count && !sVm.immediate)
             {
-                sVm.callId = id;
-                sVm.callLine = 0;
-                PlaySE(SE_POKENAV_CALL);
-                ShowMessage(BW_TAB(Calls)[id].strings[0]);
-                sVm.wait = BW_WAIT_CALL;
+                CloseForCall();
+                if (PW_StartUnovaCall(FALSE, id, BW_TAB(Calls)[id].strings, *BW_TAB(Calls)[id].count))
+                    sVm.wait = BW_WAIT_CALL;
             }
             break;
         }
@@ -6012,4 +6025,20 @@ u16 BwScript_Song(u16 bwSound)
 u16 BwScript_VarGet(u16 id)
 {
     return BwVarGet(id);
+}
+
+// tests (src/pw_calls.c): one of Unova's calls
+bool32 PW_DebugUnovaCall(bool32 black2, u32 id)
+{
+    u32 count;
+    const u8 *const *lines;
+
+    if (black2)
+    {
+        lines = PW_B2CallLines(id, &count);
+        return PW_StartUnovaCall(TRUE, id, lines, count);
+    }
+    if (id >= BW_COUNT(Calls))
+        return FALSE;
+    return PW_StartUnovaCall(FALSE, id, BW_TAB(Calls)[id].strings, *BW_TAB(Calls)[id].count);
 }

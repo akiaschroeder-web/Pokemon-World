@@ -8,6 +8,7 @@
 #include "text_window.h"
 #include "script.h"
 #include "field_name_box.h"
+#include "pw_calls.h"
 
 static EWRAM_DATA u8 sFieldMessageBoxMode = 0;
 EWRAM_DATA u8 gWalkAwayFromSignpostTimer = 0;
@@ -94,6 +95,8 @@ bool8 ShowPokenavFieldMessage(const u8 *str)
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
         return FALSE;
     StringExpandPlaceholders(gStringVar4, str);
+    if (PW_TakeCall(gStringVar4))       // Pokémon World: the Xtransceiver's screen, or the Holo Caster's hologram
+        return TRUE;
     CreateTask(Task_HidePokenavMessageWhenDone, 0);
     StartMatchCallFromScript(str);
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
@@ -156,7 +159,7 @@ u8 GetFieldMessageBoxMode(void)
 
 bool8 IsFieldMessageBoxHidden(void)
 {
-    if (sFieldMessageBoxMode == FIELD_MESSAGE_BOX_HIDDEN)
+    if (sFieldMessageBoxMode == FIELD_MESSAGE_BOX_HIDDEN && !PW_IsCallOn())
         return TRUE;
     return FALSE;
 }

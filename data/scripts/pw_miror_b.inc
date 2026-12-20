@@ -4,11 +4,8 @@
 PW_MirorB_EventScript_FirstCall::
 	lockall
 	callnative PW_MirorBFirstCall
-	call PW_Frontier_EventScript_Phone
-	msgbox PW_MirorB_Text_UnknownNumber, MSGBOX_DEFAULT
-	msgbox PW_MirorB_Text_FirstCall, MSGBOX_DEFAULT
-	msgbox PW_MirorB_Text_CallEnded, MSGBOX_DEFAULT
-	closemessage
+	pokenavcall PW_MirorB_Text_FirstCall
+	waitmessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
 	msgbox PW_MirorB_Text_Registered, MSGBOX_DEFAULT
@@ -51,9 +48,6 @@ PW_MirorB_EventScript_NeedTwo:
 	release
 	end
 
-PW_MirorB_Text_UnknownNumber:
-	.string "It's a call from an unknown number.$"
-
 PW_MirorB_Text_FirstCall:
 	.string "Unknown Number: Fuhohoho!\n"
 	.string "Is this {PLAYER}? It is, isn't it?\p"
@@ -69,10 +63,6 @@ PW_MirorB_Text_FirstCall:
 	.string "Don't keep the music waiting!\p"
 	.string "I won't call twice, so call me when\n"
 	.string "you want to know where I am!$"
-
-PW_MirorB_Text_CallEnded:
-	.string "… … … …\n"
-	.string "The call ended.$"
 
 PW_MirorB_Text_Registered:
 	.string "Registered Miror B.\n"

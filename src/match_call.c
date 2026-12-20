@@ -10,6 +10,7 @@
 #include "field_player_avatar.h"
 #include "main.h"
 #include "match_call.h"
+#include "pw_calls.h"
 #include "menu.h"
 #include "new_game.h"
 #include "overworld.h"
@@ -1164,6 +1165,8 @@ bool32 TryStartMatchCall(void)
         && MapAllowsMatchCall()
         && SelectMatchCallTrainer())
     {
+        if (PW_StartTrainerCall(sMatchCallState.trainerId))     // Pokémon World: on a device with a screen of its own
+            return TRUE;
         StartMatchCall();
         return TRUE;
     }
@@ -1245,6 +1248,9 @@ static const struct WindowTemplate sMatchCallTextWindow =
 #define TILE_MC_WINDOW    0x270
 #define TILE_POKENAV_ICON 0x279
 
+static EWRAM_DATA u8 sCallIconTiles[8 * 16 * TILE_SIZE_4BPP] = {0};
+static EWRAM_DATA u16 sCallIconPal[16] = {0};
+
 static bool32 MatchCall_LoadGfx(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -1262,7 +1268,12 @@ static bool32 MatchCall_LoadGfx(u8 taskId)
         return FALSE;
     }
 
-    if (!DecompressAndCopyTileDataToVram(0, sPokenavIcon_Gfx, 0, TILE_POKENAV_ICON, 0))
+    memcpy(sCallIconPal, sPokenavIcon_Pal, sizeof(sCallIconPal));
+    if (PW_LoadCallIcon(sCallIconTiles, sCallIconPal))    // Pokémon World: another device's picture
+    {
+        LoadBgTiles(0, sCallIconTiles, 8 * 16 * TILE_SIZE_4BPP, TILE_POKENAV_ICON);
+    }
+    else if (!DecompressAndCopyTileDataToVram(0, sPokenavIcon_Gfx, 0, TILE_POKENAV_ICON, 0))
     {
         RemoveWindow(tWindowId);
         DestroyTask(taskId);
@@ -1271,7 +1282,7 @@ static bool32 MatchCall_LoadGfx(u8 taskId)
 
     FillWindowPixelBuffer(tWindowId, PIXEL_FILL(8));
     LoadPalette(sMatchCallWindow_Pal, BG_PLTT_ID(14), sizeof(sMatchCallWindow_Pal));
-    LoadPalette(sPokenavIcon_Pal, BG_PLTT_ID(15), sizeof(sPokenavIcon_Pal));
+    LoadPalette(sCallIconPal, BG_PLTT_ID(15), sizeof(sPokenavIcon_Pal));
     ChangeBgY(0, -0x2000, BG_COORD_SET);
     return TRUE;
 }

@@ -168,7 +168,7 @@ bool8 PW_AlolaTowerMode(void)
 // specialvar: the player carries something Gladion or Kukui can call
 bool8 PW_AlolaHasCallDevice(void)
 {
-    return FlagGet(FLAG_SYS_POKENAV_GET);
+    return PW_HasAnyDevice();
 }
 
 // ---------------------------------------------------------------------------------------------

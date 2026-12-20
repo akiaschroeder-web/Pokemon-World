@@ -4,10 +4,8 @@
 PW_Worlds_EventScript_Call::
 	lockall
 	callnative PW_WorldsCalled
-	call PW_Frontier_EventScript_Phone
-	msgbox PW_Worlds_Text_Call, MSGBOX_DEFAULT
-	msgbox PW_MirorB_Text_CallEnded, MSGBOX_DEFAULT
-	closemessage
+	pokenavcall PW_Worlds_Text_Call
+	waitmessage
 	releaseall
 	end
 

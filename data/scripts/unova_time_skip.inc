@@ -5,28 +5,18 @@ PW_Unova2_EventScript_BiancaCall::
 	lockall
 	setflag FLAG_PW_UNOVA2_BIANCA_CALL
 	delay 30
-	playse SE_POKENAV_CALL
-	msgbox PW_Unova2_Text_CallRings, MSGBOX_DEFAULT
-	waitse
 	checkmet CHAR_BIANCA
 	goto_if_eq VAR_RESULT, TRUE, PW_Unova2_EventScript_BiancaCallKnown
-	msgbox PW_Unova2_Text_BiancaCallStranger, MSGBOX_DEFAULT
+	pokenavcall PW_Unova2_Text_BiancaCallStranger
 	goto PW_Unova2_EventScript_BiancaCallEnd
 
 PW_Unova2_EventScript_BiancaCallKnown:
-	msgbox PW_Unova2_Text_BiancaCallKnown, MSGBOX_DEFAULT
+	pokenavcall PW_Unova2_Text_BiancaCallKnown
 PW_Unova2_EventScript_BiancaCallEnd:
-	msgbox PW_Unova2_Text_CallEnded, MSGBOX_DEFAULT
+	waitmessage
 	@ not setmet: a call isn't meeting her (Aspertia's scene picks her stranger or known lines)
 	releaseall
 	end
-
-PW_Unova2_Text_CallRings:
-	.string "Bzzt... Bzzt...\n"
-	.string "A call is coming in!$"
-
-PW_Unova2_Text_CallEnded:
-	.string "Click!$"
 
 PW_Unova2_Text_BiancaCallKnown:
 	.string "BIANCA: Hello? {PLAYER}?\n"
@@ -41,7 +31,7 @@ PW_Unova2_Text_BiancaCallKnown:
 	.string "you to meet. See you soon!$"
 
 PW_Unova2_Text_BiancaCallStranger:
-	.string "Hello? Is this {PLAYER}?\n"
+	.string "BIANCA: Hello? Is this {PLAYER}?\n"
 	.string "Um, my name's BIANCA!\p"
 	.string "I'm PROF. JUNIPER's assistant. The\n"
 	.string "PROFESSOR told me a strong Trainer\l"

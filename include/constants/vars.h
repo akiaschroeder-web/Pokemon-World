@@ -305,6 +305,7 @@
 #define VAR_PW_SHADOW_STEP            (PW_VARS_START + 0xB) // a step within it (SHADOW_STEP_*, constants/pw_shadow.h)
 #define VAR_PW_PARTNER_STARTERS       (PW_VARS_START + 0xD) // the partner Pikachu/Eevee starters (src/pw_partner_starters.c)
 #define VAR_PW_GLAMOR                 (PW_VARS_START + 0xE) // the Pikachu Glamor Case's outfits, a bit each (GLAMOR_*, include/pw_glamor.h)
+#define VAR_PW_CALLS                  (PW_VARS_START + 0xF) // the device calls come through on, and the calls with the found Xtransceiver's owner (include/pw_calls.h)
 #define VAR_PW_UNOVA2_FOLLOWER        (PW_VARS_START + 0xC) // Black 2's companion (its actor 0xFE, our NPC follower): its talk script
 #define ALOLA_NONE            0
 #define ALOLA_CHALLENGE       1   // the partner received: the Island Challenge is on

@@ -1849,6 +1849,7 @@
 // Part 5, the roof
 #define FLAG_KALOS_TALK_DONE                    (FLAG_KALOS_START + 0x62)   // {HERO}'s talk in the room: everyone's on the roof
 #define FLAG_KALOS_PRISON_BOTTLE                (FLAG_KALOS_START + 0x63)   // the Prison Bottle taken (Hyperspace's Tin Tower roof)
+#define FLAG_KALOS_HOLO_CASTER                  (FLAG_KALOS_START + 0x64)   // the Holo Caster, from {FRIEND} in the room
 // computed (FlagGet asks src/pw_kalos.c; FlagSet does nothing): people's visibility ("hidden") and triggers ("fires")
 // Pokémon World: the Shadow Pokémon story (data/scripts/pw_shadow.inc, src/pw_shadow.c). Saved in the extra save
 // sector (struct PwExtraSave.shadowFlags). Missions are numbered region * 16 + (mission - 1), regions in Mable's

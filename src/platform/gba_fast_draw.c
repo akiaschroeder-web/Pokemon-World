@@ -2602,8 +2602,19 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
     }
 }
 
+extern const uint16_t *gPwDirectPicture;        // src/pw_xtrans.c: 240x160 plain colours, in place of everything
+
 static void DrawScanline(uint16_t *pixels, uint16_t vcount)
 {
+    if (gPwDirectPicture)
+    {
+        for (int i = 0; i < DISPLAY_WIDTH; i++)
+            pixels[i] = gPwDirectPicture[vcount * DISPLAY_WIDTH + i] | 0x8000;
+#ifdef PLATFORM_WEB
+        memset(&gWebSeeThrough[vcount * DISPLAY_WIDTH], 0, DISPLAY_WIDTH);
+#endif
+        return;
+    }
     unsigned int mode = REG_DISPCNT & 3;
     unsigned char numOfBgs = (mode == 0 ? 4 : 3);
     int bgnum, prnum;

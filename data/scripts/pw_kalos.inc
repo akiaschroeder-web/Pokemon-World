@@ -357,6 +357,7 @@ PW_Kalos_EventScript_RoomMembershipYes::
 	closemessage
 	applymovement LOCALID_PW_KALOS_ROOM_FRIEND, PW_Kalos_Movement_ToTheWindow
 	waitmovement 0
+	call PW_Kalos_EventScript_GiveHoloCaster
 	msgbox PW_Text_KalosRoom_MembershipYes_6, MSGBOX_DEFAULT
 	closemessage
 	return
@@ -746,8 +747,9 @@ PW_Kalos_EventScript_RoomFriend::
 	lock
 	faceplayer
 	special PW_KalosBufferNames
-	goto_if_set FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomFriendPost
 	goto_if_unset FLAG_KALOS_JOINED, PW_Kalos_EventScript_RoomFriendAsk
+	goto_if_unset FLAG_KALOS_HOLO_CASTER, PW_Kalos_EventScript_RoomFriendHoloCaster
+	goto_if_set FLAG_KALOS_ROOF_DONE, PW_Kalos_EventScript_RoomFriendPost
 	goto_if_set FLAG_KALOS_RANK_A, PW_Kalos_EventScript_RoomFriendRankA
 	msgbox PW_Text_KalosRoom_FriendIdle, MSGBOX_DEFAULT
 	release
@@ -756,6 +758,36 @@ PW_Kalos_EventScript_RoomFriendRankA:
 	msgbox PW_Text_KalosRoom_FriendRankA, MSGBOX_DEFAULT
 	release
 	end
+PW_Kalos_EventScript_RoomFriendHoloCaster:
+	call PW_Kalos_EventScript_GiveHoloCaster
+	release
+	end
+
+@ the Holo Caster (START menu, DEVICES: src/pw_calls.c)
+PW_Kalos_EventScript_GiveHoloCaster:
+	msgbox PW_Kalos_Text_HoloCaster, MSGBOX_DEFAULT
+	setflag FLAG_KALOS_HOLO_CASTER
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox PW_Kalos_Text_GotHoloCaster, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox PW_Kalos_Text_HoloCasterUse, MSGBOX_DEFAULT
+	closemessage
+	return
+
+PW_Kalos_Text_HoloCaster:
+	.string "{STR_VAR_1}: Oh! And you need one of\n"
+	.string "these. Everybody in Lumiose has one.$"
+
+PW_Kalos_Text_GotHoloCaster:
+	.string "{PLAYER} got a HOLO CASTER!$"
+
+PW_Kalos_Text_HoloCasterUse:
+	.string "{STR_VAR_1}: When somebody calls, they'll\n"
+	.string "stand right there beside you. Well, a\l"
+	.string "hologram of them will.\p"
+	.string "{STR_VAR_1}: All our numbers are in it.\n"
+	.string "Call whenever you like!$"
+
 PW_Kalos_EventScript_RoomFriendAsk:
 	msgbox PW_Text_KalosRoom_Membership_2, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PW_Kalos_EventScript_RoomFriendStillNo
@@ -773,6 +805,7 @@ PW_Kalos_EventScript_RoomFriendAsk:
 	additem ITEM_ROYALE_CARD
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	call PW_Kalos_EventScript_GiveHoloCaster
 	msgbox PW_Text_KalosRoom_MembershipYes_6, MSGBOX_DEFAULT
 	release
 	end
@@ -962,23 +995,15 @@ PW_Kalos_Movement_LookAtCard:
 	walk_in_place_down
 	step_end
 
-PW_Kalos_EventScript_PhoneRings:
-	playse SE_POKENAV_CALL
-	msgbox PW_Kalos_Text_PhoneRings, MSGBOX_DEFAULT
-	waitse
-	return
-
 PW_Kalos_EventScript_CallLida:
-	call PW_Kalos_EventScript_PhoneRings
-	msgbox PW_Text_KalosCall_Lida, MSGBOX_DEFAULT
-	msgbox PW_Kalos_Text_CallEnded, MSGBOX_DEFAULT
+	pokenavcall PW_Text_KalosCall_Lida
+	waitmessage
 	release
 	end
 
 PW_Kalos_EventScript_CallNaveen:
-	call PW_Kalos_EventScript_PhoneRings
-	msgbox PW_Text_KalosCall_Naveen, MSGBOX_DEFAULT
-	msgbox PW_Kalos_Text_CallEnded, MSGBOX_DEFAULT
+	pokenavcall PW_Text_KalosCall_Naveen
+	waitmessage
 	release
 	end
 
@@ -994,9 +1019,8 @@ PW_Kalos_EventScript_RoyaleRankA:
 	closemessage
 	fadedefaultbgm
 	special PW_KalosBufferNames
-	call PW_Kalos_EventScript_PhoneRings
-	msgbox PW_Text_KalosCall_Friend, MSGBOX_DEFAULT
-	msgbox PW_Kalos_Text_CallEnded, MSGBOX_DEFAULT
+	pokenavcall PW_Text_KalosCall_Friend
+	waitmessage
 	setflag FLAG_KALOS_RANK_A
 	release
 	end
@@ -1008,13 +1032,6 @@ PW_Kalos_Text_RoyaleNotYet:
 PW_Kalos_Text_RoyaleNeedTwo:
 	.string "We battle together! Come back with\n"
 	.string "at least two Pokémon!$"
-
-PW_Kalos_Text_PhoneRings:
-	.string "Bzzt... Bzzt...\n"
-	.string "A call is coming in!$"
-
-PW_Kalos_Text_CallEnded:
-	.string "Click!$"
 
 @ ---------------------------------------------------------------------------------------------
 @ Rank A, in the room. The player comes in at (13,2) and stops at (11,4). Lida rushes to (10,4), Naveen comes round

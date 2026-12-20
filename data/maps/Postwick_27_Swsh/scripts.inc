@@ -116,10 +116,9 @@ Swsh_EventScript_89086D0::
 Swsh_EventScript_89086DB::
 	checkflag FLAG_SWSH_109A
 	goto_if 1, Swsh_EventScript_89086FD
-	fadescreen 1
-	loadword 0, Swsh_Text_89086FF
-	callstd 6
-	fadescreen 0
+	@ Pokémon World: a call like any other (src/pw_calls.c)
+	pokenavcall Swsh_Text_89086FF
+	waitmessage
 	setflag FLAG_SWSH_109A
 	clearflag FLAG_SWSH_00A3
 	setvar VAR_SWSH_5000, 1

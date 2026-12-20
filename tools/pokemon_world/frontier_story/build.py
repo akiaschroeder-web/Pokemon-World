@@ -254,6 +254,7 @@ class Compiler:
         self.inc, self.texts, self.text_ids = [], [], {}
         self.moves, self.conds, self.vis, self.vis_ix = {}, [], [], {}
         self.talks, self.externs, self.n = [], set(), 0
+        self.ringing = False
         self.warnings = []
         self.battles, self.partners_used, self.after = [], [], []
         p = os.path.join(HERE, 'stage', 'flags.lst')
@@ -322,7 +323,8 @@ class Compiler:
         for g in groups:
             label, codes = self.add_text(g)
             out += [f'pw_fr_name {i}, PWFR_NAME_{c}' for i, c in enumerate(codes)]
-            out.append(f'msgbox {label}, {kind}')
+            out += [f'pokenavcall {label}', 'waitmessage'] if self.ringing else [f'msgbox {label}, {kind}']
+        self.ringing = False
         return out
 
     def new(self, what):
@@ -506,7 +508,7 @@ class Compiler:
         elif c == 'aura':
             out += [f'setvar VAR_0x800B, {self.local(a[0])}', 'call PW_Shadow_EventScript_Aura']
         elif c == 'phone':
-            out.append('call PW_Frontier_EventScript_Phone')
+            self.ringing = True          # the next message is the call
         elif c == 'give':
             out.append(f'giveitem ITEM_{a[0]}, {a[1] if len(a) > 1 else 1}')
         elif c == 'key':             # key n "Knowledge Key"

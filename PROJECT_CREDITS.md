@@ -239,4 +239,5 @@ projects above and the people they credit. Update both together.
   (`tools/pokemon_world/badge_art/paldea_badges.jpg`), read back to its native pixels by `tools/pokemon_world/badge_art/make.py`
 - The Game Corners' coin press (`graphics/object_events/pics/misc/pw_coin_press.png`): the capsule machine of Emerald's Mauville Game Corner (Game Freak), cut from its tiles, with the blue parts turned gold
 - The white Pikachu family (`graphics/pokemon/{pichu,pikachu,raichu}/**/white/`): palettes and icons recoloured for Pokémon World by `tools/pokemon_world/white_pikachu.py` from each form's own sprites (the pokeemerald-expansion graphics, Game Freak originals); the owner's design
+- The Xtransceiver (): portraits, places, calls and contact conversations are Pokémon Black's and Black 2's (Game Freak / Nintendo), by ; the contacts' words on the other devices are Pokémon World's own
 - <YOUR TEAM HERE>
