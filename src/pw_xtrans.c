@@ -902,6 +902,9 @@ static u8 *EvolutionWay(u8 *p, const struct Evolution *e)
         case IF_SPECIES_IN_PARTY:   company = c->arg1;  break;
         case IF_WEATHER:            weather = TRUE;     break;
         case IF_REGION:
+            if (item == ITEM_NONE)
+                item = GetRegionStone(c->arg1);
+            break;
         case IF_NOT_REGION:         break;
         default:                    other = TRUE;       break;
         }

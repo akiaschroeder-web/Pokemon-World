@@ -16850,6 +16850,55 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_ShadowCandy,
     },
 
+    // Pokémon World: the region stones (their icon: the Dusk Stone's in each region's colours)
+    [ITEM_HISUI_STONE] =
+    {
+        .name = ITEM_NAME("Hisui Stone"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Its holder evolves\n"
+            "as if it were\n"
+            "in Hisui."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_DuskStone,
+        .iconPalette = gItemIconPalette_HisuiStone,
+    },
+    [ITEM_ALOLA_STONE] =
+    {
+        .name = ITEM_NAME("Alola Stone"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Its holder evolves\n"
+            "as if it were\n"
+            "in Alola."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_DuskStone,
+        .iconPalette = gItemIconPalette_AlolaStone,
+    },
+    [ITEM_GALAR_STONE] =
+    {
+        .name = ITEM_NAME("Galar Stone"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Its holder evolves\n"
+            "as if it were\n"
+            "in Galar."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_DuskStone,
+        .iconPalette = gItemIconPalette_GalarStone,
+    },
     [ITEM_METAL_CANDY] =    // Pokémon World (its icon: the Rare Candy's in steel colours)
     {
         .name = ITEM_NAME("Metal Candy"),

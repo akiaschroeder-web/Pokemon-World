@@ -61,6 +61,11 @@ PW_Items_AlolaStoreItems::
 	.2byte ITEM_DRAGON_GEM
 	.2byte ITEM_DARK_GEM
 	.2byte ITEM_STEEL_GEM
+	.2byte ITEM_HISUI_STONE
+	.2byte ITEM_ALOLA_STONE
+	.2byte ITEM_GALAR_STONE
+	.2byte ITEM_PEAT_BLOCK
+	.2byte ITEM_BLACK_AUGURITE
 	.2byte ITEM_NONE
 	release
 	end

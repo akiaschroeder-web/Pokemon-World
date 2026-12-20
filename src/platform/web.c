@@ -1599,6 +1599,17 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugShadowState(int unused)
 }
 
 // The harness: party slot `slot` becomes a Shadow Pokémon (-1: none does); says what the party is
+// The harness: the first Pokémon holds an item (-1: only print its species and item)
+EMSCRIPTEN_KEEPALIVE void Web_DebugHold(int item)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+    u16 held = item;
+
+    if (item >= 0)
+        SetMonData(mon, MON_DATA_HELD_ITEM, &held);
+    printf("[hold] species %d level %d item %d\n", (int)GetMonData(mon, MON_DATA_SPECIES), (int)GetMonData(mon, MON_DATA_LEVEL), (int)GetMonData(mon, MON_DATA_HELD_ITEM));
+}
+
 // The harness: the in-game hour (0-23), by the save's own offset from the real clock
 EMSCRIPTEN_KEEPALIVE void Web_DebugHour(int hour)
 {

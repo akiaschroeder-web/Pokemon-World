@@ -3816,6 +3816,14 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                 case IF_REGION:
                 case IF_NOT_REGION:
                 {
+                    // Pokémon World: a region stone does it anywhere (and only it for Hisui and Alola)
+                    enum Item stone = GetRegionStone(evolutions[i].params[j].arg1);
+                    if (stone != ITEM_NONE && evolutions[i].params[j].arg1 != REGION_GALAR)
+                    {
+                        StringAppend(gStringVar4, condition == IF_REGION ? COMPOUND_STRING("holds ") : COMPOUND_STRING("without "));
+                        StringAppend(gStringVar4, GetItemName(stone));
+                        break;
+                    }
                     if (condition == IF_REGION)
                         StringAppend(gStringVar4, COMPOUND_STRING("in "));
                     else if (condition == IF_NOT_REGION)

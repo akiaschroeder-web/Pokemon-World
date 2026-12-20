@@ -2118,6 +2118,12 @@ static bool32 OpenShop(u16 shop)
     n = min(BW_TAB(ShopOffsets)[shop + 1] - start, ARRAY_COUNT(sBwShopItems) - 1);
     for (i = 0; i < n; i++)
         sBwShopItems[i] = BW_TAB(Shops)[start + i];
+    if (shop >= 2 && shop < 6)   // Pokémon World: from 3 Badges the counter has the region stones and the like too
+    {
+        static const u16 sRegionGoods[] = {ITEM_HISUI_STONE, ITEM_ALOLA_STONE, ITEM_GALAR_STONE, ITEM_PEAT_BLOCK, ITEM_BLACK_AUGURITE};
+        for (i = 0; i < ARRAY_COUNT(sRegionGoods) && n < ARRAY_COUNT(sBwShopItems) - 1; i++)
+            sBwShopItems[n++] = sRegionGoods[i];
+    }
     sBwShopItems[n] = ITEM_NONE;
     return OpenShopMenu(n, FALSE, FALSE);
 }

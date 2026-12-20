@@ -1936,6 +1936,9 @@ const u16 gItemIconPalette_VividScent[] = INCGFX_U16("graphics/items/icon_palett
 const u32 gItemIcon_ShadowCandy[] = INCGFX_U32("graphics/items/icons/shadow_candy.png", ".4bpp.smol");
 const u16 gItemIconPalette_ShadowCandy[] = INCGFX_U16("graphics/items/icon_palettes/shadow_candy.pal", ".gbapal");
 const u16 gItemIconPalette_MetalCandy[] = INCGFX_U16("graphics/items/icon_palettes/metal_candy.pal", ".gbapal");
+const u16 gItemIconPalette_HisuiStone[] = INCGFX_U16("graphics/items/icon_palettes/hisui_stone.pal", ".gbapal");
+const u16 gItemIconPalette_AlolaStone[] = INCGFX_U16("graphics/items/icon_palettes/alola_stone.pal", ".gbapal");
+const u16 gItemIconPalette_GalarStone[] = INCGFX_U16("graphics/items/icon_palettes/galar_stone.pal", ".gbapal");
 const u32 gItemIcon_ShadowiumZ[] = INCGFX_U32("graphics/items/icons/shadowium_z.png", ".4bpp.smol");
 const u16 gItemIconPalette_ShadowiumZ[] = INCGFX_U16("graphics/items/icon_palettes/shadowium_z.pal", ".gbapal");
 

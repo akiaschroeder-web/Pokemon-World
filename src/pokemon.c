@@ -4280,6 +4280,36 @@ enum Species GetGMaxTargetSpecies(enum Species species)
     return species;
 }
 
+// Pokémon World: the region an item stands for. A Pokémon holding it evolves as it would there (Hisui and Alola aren't
+// places here), and the item is used up. REGION_NONE for other items
+enum Region GetRegionStoneRegion(enum Item item)
+{
+    switch (item)
+    {
+    case ITEM_HISUI_STONE: return REGION_HISUI;
+    case ITEM_ALOLA_STONE: return REGION_ALOLA;
+    case ITEM_GALAR_STONE: return REGION_GALAR;
+    default:               return REGION_NONE;
+    }
+}
+
+enum Item GetRegionStone(enum Region region)
+{
+    switch (region)
+    {
+    case REGION_HISUI: return ITEM_HISUI_STONE;
+    case REGION_ALOLA: return ITEM_ALOLA_STONE;
+    case REGION_GALAR: return ITEM_GALAR_STONE;
+    default:           return ITEM_NONE;
+    }
+}
+
+static enum Region EvolutionRegion(enum Item heldItem)
+{
+    enum Region region = GetRegionStoneRegion(heldItem);
+    return region != REGION_NONE ? region : GetCurrentRegion();
+}
+
 bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct EvolutionParam *params, struct Pokemon *tradePartner, u32 partyId, bool32 *canStopEvo, enum EvoState evoState)
 {
     u32 i, j;
@@ -4570,11 +4600,15 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             }
             break;
         case IF_REGION:
-            if (GetCurrentRegion() == params[i].arg1)
+            if (EvolutionRegion(heldItem) == params[i].arg1)
+            {
                 currentCondition = TRUE;
+                if (GetCurrentRegion() != params[i].arg1)
+                    removeHoldItem = TRUE;   // the stone did it
+            }
             break;
         case IF_NOT_REGION:
-            if (GetCurrentRegion() != params[i].arg1)
+            if (EvolutionRegion(heldItem) != params[i].arg1)
                 currentCondition = TRUE;
             break;
         case IF_PW_ITEM_FED:

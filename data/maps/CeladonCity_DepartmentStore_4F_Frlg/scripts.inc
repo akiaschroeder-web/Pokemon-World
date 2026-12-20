@@ -31,6 +31,11 @@ CeladonCity_DepartmentStore_4F_Items::
 	.2byte ITEM_THUNDER_STONE
 	.2byte ITEM_WATER_STONE
 	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_HISUI_STONE
+	.2byte ITEM_ALOLA_STONE
+	.2byte ITEM_GALAR_STONE
+	.2byte ITEM_PEAT_BLOCK
+	.2byte ITEM_BLACK_AUGURITE
 	.2byte ITEM_NONE
 	release
 	end
