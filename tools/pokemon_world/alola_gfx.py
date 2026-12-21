@@ -305,8 +305,9 @@ def kahuna(col):
     d0, s0, u0 = out[0]
     d1, s1, u1 = out[1]
     d3, s3, u3 = out[3]
-    W = lambda f: f[:, ::-1]           # sideways frames face right; GBA wants left
-    return [d0, u0, W(s0), d1, d3, u1, u3, W(s1), W(s3)]
+    # the GIF's sideways figures already face left, which is what the game wants for its side frames (it mirrors
+    # them for right); mirroring them here made Hala, Olivia, Nanu, Hapu and Acerola walk backwards
+    return [d0, u0, s0, d1, d3, u1, u3, s1, s3]
 
 
 def gladion_ow():
