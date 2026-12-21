@@ -140,6 +140,18 @@ def make_layout(layouts, name, src_id, crop):
     return lid
 
 
+def set_tile_elevations(layouts, lid, objects):
+    """each object takes its tile's elevation: on a mismatch with the ground beside it the player can't reach it
+    (Kartana's return wormhole stood at 3 on Fortree's height-4 boards)"""
+    lay = next(l for l in layouts['layouts'] if l.get('id') == lid)
+    with open(lay['blockdata_filepath'], 'rb') as f:
+        b = f.read()
+    for o in objects:
+        e = struct.unpack_from('<H', b, 2 * (o['y'] * lay['width'] + o['x']))[0] >> 12
+        if e not in (0, 15):
+            o['elevation'] = e
+
+
 def obj(local, gfx, x, y, script, face='FACE_DOWN', flag='0'):
     return {'local_id': local, 'type': 'object', 'graphics_id': gfx, 'x': x, 'y': y, 'elevation': 3,
             'movement_type': f'MOVEMENT_TYPE_{face}', 'movement_range_x': 0, 'movement_range_y': 0,
@@ -209,6 +221,7 @@ def main():
                        'PW_Alola_EventScript_UltraReturn'),
                    obj(f'LOCALID_PW_ALOLA_{up}_BEAST', f'OBJ_EVENT_GFX_SPECIES({species})', ub[0], ub[1],
                        'PW_Alola_EventScript_UltraBeast', flag=f'FLAG_ALOLA_VIS_HOLE_BEAST_{i}')]
+        set_tile_elevations(layouts, lid, objects)
         mid = make_map(name, lid, music, mapsec, objects)
         names.append(f'PwAlola_{name}')
         rows.append((mid, species, tint, arr, island))

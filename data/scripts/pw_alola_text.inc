@@ -651,6 +651,12 @@ PW_Text_AlolaNanu_NotYet::
 	.string "Sophocles and Acerola. Then come\l"
 	.string "bother me.$"
 
+PW_Text_AlolaNanu_NotYetPlumeria::
+	.string "NANU: You didn't run into Plumeria?\n"
+	.string "She's waiting on the Water Path, where\l"
+	.string "it narrows on the way down here. Beat\l"
+	.string "her, then come bother me.$"
+
 PW_Text_AlolaTapuBulu::
 	.string "The ground is rumbling...\p"
 	.string "A huge Pokémon is resting among the\n"
@@ -738,6 +744,11 @@ PW_Text_AlolaHapu_NotYet::
 	.string "HAPU: Poni's grand trial comes after\n"
 	.string "Poni's Trial. Find Mina first. She is the\l"
 	.string "one covered in paint.$"
+
+PW_Text_AlolaHapu_NotYetNanu::
+	.string "HAPU: Ula'ula's grand trial is not done.\n"
+	.string "Kahuna Nanu waits in Six Island's Ruin\l"
+	.string "Valley. Come back after.$"
 
 PW_Text_AlolaGruntTower_Intro::
 	.string "Big Boss Guzma is right up there! You\n"

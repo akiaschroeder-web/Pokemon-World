@@ -397,7 +397,7 @@ Scene("Plumeria", "Six Island Water Path, 8,86", [
       ("PLUMERIA", "And tell Guzma his test is working. ...Don't tell him I said that.")),
 ]),
 
-Scene("Kahuna Nanu", "Six Island Ruin Valley, 27,26", [
+Scene("Kahuna Nanu", "Six Island Ruin Valley, 28,27", [
     N("Nanu is slumped against a rock, feeding a Meowth by hand. He doesn't get up."),
     T("AlolaNanu_Meet",
       ("NANU", "Huh. A challenger. Kukui really dragged me all the way out here for this."),
@@ -414,6 +414,10 @@ Scene("Kahuna Nanu", "Six Island Ruin Valley, 27,26", [
     N("Nanu only battles once Sophocles and Acerola are beaten and Plumeria is past; before that:"),
     T("AlolaNanu_NotYet",
       ("NANU", "Ula'ula's Captains first. Sophocles and Acerola. Then come bother me.")),
+    N("If the Captains are beaten but Plumeria isn't:"),
+    T("AlolaNanu_NotYetPlumeria",
+      ("NANU", "You didn't run into Plumeria? She's waiting on the Water Path, where it narrows on the way down "
+               "here. Beat her, then come bother me.")),
 ]),
 
 Scene("Tapu Bulu", "Six Island Ruin Valley, 5,34", [
@@ -464,6 +468,9 @@ Scene("Kahuna Hapu", "Seven Island Sevault Canyon, 14,65", [
     N("Hapu only battles once Mina is beaten and Nanu has fallen; before that:"),
     T("AlolaHapu_NotYet",
       ("HAPU", "Poni's grand trial comes after Poni's Trial. Find Mina first. She is the one covered in paint.")),
+    N("If Mina is beaten but Nanu isn't:"),
+    T("AlolaHapu_NotYetNanu",
+      ("HAPU", "Ula'ula's grand trial is not done. Kahuna Nanu waits in Six Island's Ruin Valley. Come back after.")),
 ]),
 
 Scene("Team Skull on the Trainer Tower grounds", "Seven Island Trainer Tower, 59,37", [

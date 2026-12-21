@@ -191,7 +191,9 @@ def trial(name, trainer, item, meet, before=None, gate=None, notyet=None, extra_
                        f'\twaitfanfare\n') + extra_after
     g = ''
     if gate:
-        g = ''.join(f'\tgoto_if_not_defeated TRAINER_PW_ALOLA_{t}, {P}{name}NotYet\n' for t in gate[0])
+        # notyet: {trainer: suffix} gives that missing opponent its own refusal line (PW_Text_Alola<name>_NotYet<suffix>)
+        notyet = notyet or {}
+        g = ''.join(f'\tgoto_if_not_defeated TRAINER_PW_ALOLA_{t}, {P}{name}NotYet{notyet.get(t, "")}\n' for t in gate[0])
         g += ''.join(f'\tgoto_if_unset {f}, {P}{name}NotYet\n' for f in gate[1])
     emit(f'''
 {P}{name}::
@@ -221,7 +223,11 @@ def trial(name, trainer, item, meet, before=None, gate=None, notyet=None, extra_
 	msgbox PW_Text_Alola{name}_NotYet, MSGBOX_DEFAULT
 	release
 	end
-''' if gate else ''))
+''' if gate else '') + ''.join(f'''{P}{name}NotYet{s}:
+	msgbox PW_Text_Alola{name}_NotYet{s}, MSGBOX_DEFAULT
+	release
+	end
+''' for s in (notyet or {}).values()))
 
 
 trial('Ilima', 'ILIMA', 'NORMALIUM_Z', 'Meet', symbol=True)
@@ -233,8 +239,9 @@ trial('Mina', 'MINA', 'FAIRIUM_Z', 'Meet', symbol=True)
 trial('Acerola', 'ACEROLA', 'GHOSTIUM_Z', 'Meet', symbol=True)
 trial('Hala', 'HALA', 'FIGHTINIUM_Z', 'Ready', gate=(['ILIMA', 'KIAWE'], []))
 trial('Olivia', 'OLIVIA', 'ROCKIUM_Z', 'Meet', gate=(['KIAWE', 'LANA', 'MALLOW'], []))
-trial('Nanu', 'NANU', 'DARKINIUM_Z', 'Meet', gate=(['SOPHOCLES', 'ACEROLA', 'PLUMERIA'], []))
-trial('Hapu', 'HAPU', 'GROUNDIUM_Z', 'Meet', gate=(['MINA', 'NANU'], []))
+trial('Nanu', 'NANU', 'DARKINIUM_Z', 'Meet', gate=(['SOPHOCLES', 'ACEROLA', 'PLUMERIA'], []),
+      notyet={'PLUMERIA': 'Plumeria'})
+trial('Hapu', 'HAPU', 'GROUNDIUM_Z', 'Meet', gate=(['MINA', 'NANU'], []), notyet={'NANU': 'Nanu'})
 
 emit('''
 PW_Alola_Text_FestivalSoon:

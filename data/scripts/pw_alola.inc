@@ -415,7 +415,7 @@ PW_Alola_EventScript_Nanu::
 	goto_if_defeated TRAINER_PW_ALOLA_NANU, PW_Alola_EventScript_NanuAfter
 	goto_if_not_defeated TRAINER_PW_ALOLA_SOPHOCLES, PW_Alola_EventScript_NanuNotYet
 	goto_if_not_defeated TRAINER_PW_ALOLA_ACEROLA, PW_Alola_EventScript_NanuNotYet
-	goto_if_not_defeated TRAINER_PW_ALOLA_PLUMERIA, PW_Alola_EventScript_NanuNotYet
+	goto_if_not_defeated TRAINER_PW_ALOLA_PLUMERIA, PW_Alola_EventScript_NanuNotYetPlumeria
 	msgbox PW_Text_AlolaNanu_Meet, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaNanu_Intro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_PW_ALOLA_NANU, PW_Text_AlolaNanu_Defeat
@@ -437,6 +437,10 @@ PW_Alola_EventScript_NanuNotYet:
 	msgbox PW_Text_AlolaNanu_NotYet, MSGBOX_DEFAULT
 	release
 	end
+PW_Alola_EventScript_NanuNotYetPlumeria:
+	msgbox PW_Text_AlolaNanu_NotYetPlumeria, MSGBOX_DEFAULT
+	release
+	end
 
 PW_Alola_EventScript_Hapu::
 	lock
@@ -445,7 +449,7 @@ PW_Alola_EventScript_Hapu::
 	goto_if_lt VAR_PW_ALOLA, ALOLA_CHALLENGE, PW_Alola_EventScript_HapuEarly
 	goto_if_defeated TRAINER_PW_ALOLA_HAPU, PW_Alola_EventScript_HapuAfter
 	goto_if_not_defeated TRAINER_PW_ALOLA_MINA, PW_Alola_EventScript_HapuNotYet
-	goto_if_not_defeated TRAINER_PW_ALOLA_NANU, PW_Alola_EventScript_HapuNotYet
+	goto_if_not_defeated TRAINER_PW_ALOLA_NANU, PW_Alola_EventScript_HapuNotYetNanu
 	msgbox PW_Text_AlolaHapu_Meet, MSGBOX_DEFAULT
 	msgbox PW_Text_AlolaHapu_Intro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_PW_ALOLA_HAPU, PW_Text_AlolaHapu_Defeat
@@ -465,6 +469,10 @@ PW_Alola_EventScript_HapuEarly:
 	end
 PW_Alola_EventScript_HapuNotYet:
 	msgbox PW_Text_AlolaHapu_NotYet, MSGBOX_DEFAULT
+	release
+	end
+PW_Alola_EventScript_HapuNotYetNanu:
+	msgbox PW_Text_AlolaHapu_NotYetNanu, MSGBOX_DEFAULT
 	release
 	end
 

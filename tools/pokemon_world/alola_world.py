@@ -21,6 +21,24 @@ OBJS, TRIGS, HIDDEN = [], [], []
 GFX = 'OBJ_EVENT_GFX_PW_ALOLA_'
 
 
+_LAYOUTS = None
+
+
+def tile_elevation(layout, x, y):
+    """elevation of the map tile at x,y (None for 0/15, which suit any height, or off the map)"""
+    global _LAYOUTS
+    import json as _j, struct as _s
+    if _LAYOUTS is None:
+        _LAYOUTS = {l['id']: l for l in _j.load(open('data/layouts/layouts.json'))['layouts'] if 'id' in l}
+    lay = _LAYOUTS.get(layout)
+    if not lay or not (0 <= x < lay['width'] and 0 <= y < lay['height']):
+        return None
+    with open(lay['blockdata_filepath'], 'rb') as f:
+        b = f.read()
+    e = _s.unpack_from('<H', b, 2 * (y * lay['width'] + x))[0] >> 12
+    return None if e in (0, 15) else e
+
+
 def obj(map_, name, gfx, x, y, face, script, show, sight=0, elevation=None):
     OBJS.append(dict(map=map_, name=name, gfx=gfx, x=x, y=y, face=face, script=script, show=show, sight=sight,
                      elevation=elevation))
@@ -110,7 +128,7 @@ obj('SixIsland_WaterPath_Frlg', 'WATER_PATH_GRUNT', GFX + 'SKULL_GRUNT_F', 17, 7
 PLUMERIA = 'STATE == ALOLA_CHALLENGE && !DARK && !BEATEN(PLUMERIA)'
 obj('SixIsland_WaterPath_Frlg', 'WATER_PATH_PLUMERIA', GFX + 'PLUMERIA', 8, 86, 'FACE_UP', S + 'PlumeriaTalk', PLUMERIA)
 trig('SixIsland_WaterPath_Frlg', 'PLUMERIA', [(7, 84), (8, 84)], S + 'Plumeria', PLUMERIA)
-obj('SixIsland_RuinValley_Frlg', 'RUIN_VALLEY_NANU', GFX + 'NANU', 27, 26, 'FACE_DOWN', S + 'Nanu', ON)
+obj('SixIsland_RuinValley_Frlg', 'RUIN_VALLEY_NANU', GFX + 'NANU', 28, 27, 'FACE_DOWN', S + 'Nanu', ON)
 obj('SixIsland_RuinValley_Frlg', 'RUIN_VALLEY_TAPU_BULU', 'OBJ_EVENT_GFX_SPECIES(TAPU_BULU)', 5, 34, 'FACE_DOWN',
     S + 'TapuBulu', 'STATE >= ALOLA_CHALLENGE && !DARK && !FlagGet(FLAG_PW_ALOLA_TAPU_BULU)')
 obj('SixIsland_GreenPath_Frlg', 'GREEN_PATH_GRUNT', GFX + 'SKULL_GRUNT_M', 66, 12, 'FACE_UP', S + 'GruntGreenPath',
@@ -245,6 +263,10 @@ def main():
             flag = f'FLAG_ALOLA_VIS_{o["name"]}'
             vis.append((flag, f'!({o["show"]})'))
         elev = o['elevation']
+        if elev is None:
+            # the tile's own elevation: the game moves a person to it anyway, and a mismatch with the ground the
+            # player stands on beside them means they can't be talked to (Nanu stood on the ruin's ledge)
+            elev = tile_elevation(j['layout'], o['x'], o['y'])
         if elev is None:
             elevs = [e['elevation'] for e in j['object_events'] if e.get('type', 'object') == 'object']
             elev = max(set(elevs), key=elevs.count) if elevs else 3
