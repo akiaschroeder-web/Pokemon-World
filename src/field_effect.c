@@ -1212,10 +1212,14 @@ static void PokecenterHealEffect_WaitForSoundAndEnd(struct Task *task)
 }
 
 // Pokémon World: FireRed's Kanto room starts FLDEFF_HALL_OF_FAME_RECORD_FRLG in this
-// Emerald build (IS_FRLG is 0), so check which one is running, not the build
+// Emerald build (IS_FRLG is 0), and Johto's and Galar's rooms (FireRed's layout) start
+// Emerald's. The look follows the room, and the effect that ends is the one that started.
 static bool8 HofRecordIsFrlg(void)
 {
-    return IS_FRLG || FieldEffectActiveListContains(FLDEFF_HALL_OF_FAME_RECORD_FRLG);
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    if (IS_FRLG || FieldEffectActiveListContains(FLDEFF_HALL_OF_FAME_RECORD_FRLG))
+        return TRUE;
+    return map != MAP_EVER_GRANDE_CITY_HALL_OF_FAME && map != MAP_POKEMON_LEAGUE_HALL_OF_FAME_ROOM;
 }
 
 bool8 FldEff_HallOfFameRecord(void)
@@ -1243,6 +1247,12 @@ static void HallOfFameRecordEffect_Init(struct Task *task)
     u8 taskId;
     task->tState++;
     task->tBallSpriteId = CreateGlowingPokeballsEffect(task->tNumMons, task->tFirstBallX, task->tFirstBallY, FALSE);
+    if (HofRecordIsFrlg() && !FieldEffectActiveListContains(FLDEFF_HALL_OF_FAME_RECORD_FRLG))
+    {
+        // Emerald's effect in a FireRed room: its script loaded Emerald's monitor palette
+        FreeSpritePaletteByTag(FLDEFF_PAL_TAG_HOF_MONITOR);
+        LoadSpritePalette(&gSpritePalette_HofMonitor_Frlg);
+    }
     if (!HofRecordIsFrlg())
     {
         taskId = FindTaskIdByFunc(Task_HallOfFameRecord);
@@ -1278,7 +1288,7 @@ static void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task)
     if (gSprites[task->tBallSpriteId].sState > 6)
     {
         DestroySprite(&gSprites[task->tBallSpriteId]);
-        if (HofRecordIsFrlg())
+        if (FieldEffectActiveListContains(FLDEFF_HALL_OF_FAME_RECORD_FRLG))
             FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD_FRLG);
         else
             FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
