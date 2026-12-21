@@ -359,7 +359,7 @@ OVERWORLDS = {
     'skull_grunt_m': lambda: strip_auto(SKULL, (8, 34), pitch=18.5),
     'skull_grunt_f': lambda: strip_auto(SKULL, (34, 57), pitch=18.5),
     'plumeria': lambda: strip_auto(SKULL, (58, 85)),
-    'guzma': lambda: strip_auto(SKULL, (88, 118)),
+    'guzma': lambda: strip_auto(SKULL, (163, 188), pitch=18.5),   # the white-haired row (88-118 is a blond extra)
     'aether_m': lambda: strip_auto(AETHER, (2, 28), pitch=18.5),
     'aether_f': lambda: strip_auto(AETHER, (29, 56), pitch=18.5),
     'faba': lambda: strip_auto(AETHER, (56, 81), pitch=18.5),
