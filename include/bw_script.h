@@ -46,6 +46,7 @@ bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y);   // a
 // Black's global trainer scripts (src/bw_cmds_a.inc)
 const u8 *BwScript_TrainerTalkScript(u8 objectEventId, const u8 *script);   // talking to a Unova trainer
 s32 BwScript_TrainerEye(void);                     // Black's trainer sight; -1: not Unova
+bool32 BwScript_IsB2(void);                        // is the map we're on one of Black 2's?
 void BwScript_B2Step(void);                         // a step in Unova: later Unova's Hidden Grottoes refill
 const u8 *BwScript_ActorTalkScript(u8 localId);    // event_object_movement.c: an actor Black 2 made talkable
 bool32 BwScript_IsDynActor(u8 localId);            // event_object_movement.c: kept off screen

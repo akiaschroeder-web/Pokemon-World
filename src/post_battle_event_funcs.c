@@ -11,6 +11,7 @@
 #include "ribbons_gen4.h"
 #include "script_pokemon_util.h"
 #include "tv.h"
+#include "bw_script.h"
 #include "constants/heal_locations.h"
 
 int GameClear(void)
@@ -135,8 +136,14 @@ bool8 EnterHallOfFame(void)
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
     }
     SetContinueGameWarpStatus();
-    // Pokémon World: Galar's League continues in Galar (its script's respawn), FireRed's in Pallet Town
-    SetContinueGameWarpToHealLocation(GetCurrentRegion() == REGION_GALAR ? HEAL_LOCATION_SWSH_1 : HEAL_LOCATION_PALLET_TOWN);
+    // Pokémon World: Galar's League continues in Galar (its script's respawn), Unova's at home (Black: the
+    // house in Nuvema; Black 2: Aspertia), FireRed's in Pallet Town
+    if (GetCurrentRegion() == REGION_GALAR)
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_SWSH_1);
+    else if (GetCurrentRegion() == REGION_UNOVA)
+        SetContinueGameWarpToHealLocation(BwScript_IsB2() ? HEAL_LOCATION_UNOVA2_ASPERTIA_CITY : HEAL_LOCATION_NUVEMA_TOWN);
+    else
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_PALLET_TOWN);
     gaveAtLeastOneRibbon = FALSE;
     for (i = 0, r7 = &ribbonState; i < PARTY_SIZE; i++)
     {

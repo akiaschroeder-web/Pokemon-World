@@ -1232,6 +1232,13 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugKalosHyper(int stage)
     ScriptContext_SetupScript(stage >= 1 ? PW_Debug_EventScript_KalosHyper : PW_Debug_EventScript_KalosRing);
 }
 
+// The harness: Unova's game-clear event (Black's CallGameClear): the Hall of Fame, the credits
+EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaGameClear(void)
+{
+    extern void BwScript_DebugGameClear(void);
+    BwScript_DebugGameClear();
+}
+
 // The harness: where the global script is, as an offset into PW_Kalos_EventScript_Meet / RoomIntro
 EMSCRIPTEN_KEEPALIVE void Web_DebugScript(int unused)
 {

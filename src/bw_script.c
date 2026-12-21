@@ -1489,6 +1489,25 @@ void Script_B2Companion(struct ScriptContext *ctx)
         B2MakeCompanion(&gObjectEvents[id], script);
 }
 
+// The game-clear event (CallGameClear): once the screen is black, the Hall of Fame (then the credits)
+bool8 EnterHallOfFame(void);
+static void Task_BwGameClear(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        DestroyTask(taskId);
+        EnterHallOfFame();
+    }
+}
+
+// The harness: the game-clear event as CallGameClear starts it (src/platform/web.c)
+void BwScript_DebugGameClear(void)
+{
+    LockPlayerFieldControls();
+    FadeScreen(FADE_TO_BLACK, 0);
+    CreateTask(Task_BwGameClear, 80);
+}
+
 // Black 2's own commands we do handle (worked out from how its scripts use them): TRUE when done
 // Black's hero, as Black 2 names them ("Two years ago, {hero}, a Trainer from Nuvema..."): the player when
 // they cleared Black's League themselves; otherwise the other Unova hero - Hilbert, or Hilda when the
@@ -4266,9 +4285,13 @@ again:
             sVm.depth = 0;                                        // (our battle end performs the white-out itself)
             break;
         case 0x156: // CallGameClear(v) (Black 0x021b4ee0): the game-clear event replaces the script, which ends here
-            // unverified: the game-clear sequence itself (event 0x0215f735) and what v selects: not played here
+            // Pokémon World: the Hall of Fame and the credits, as in the other regions (EnterHallOfFame sets
+            // Unova's clear flag, FLAG_PW_UNOVA_CLEAR or FLAG_PW_UNOVA2_CLEAR, and the place to go on from).
+            // Black's own sequence (event 0x0215f735; v: 0 after Ghetsis, 1 after Alder) isn't rebuilt.
             BwFlex(Read16());
-            FlagSet(BW_B2 ? FLAG_PW_UNOVA2_CLEAR : FLAG_PW_UNOVA_CLEAR);   // Pokémon World: Unova's League is cleared
+            LockPlayerFieldControls();
+            FadeScreen(FADE_TO_BLACK, 0);
+            CreateTask(Task_BwGameClear, 80);
             sVm.depth = 0;
             break;
         case 0x167: // CMD_167(slot, byte b) (Black 0x0215d34c): b <= 1 hands over to event 0x02155a98 and ends the script

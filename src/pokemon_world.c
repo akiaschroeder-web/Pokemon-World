@@ -10,6 +10,7 @@
 #include "constants/flags.h"
 #include "string_util.h"
 #include "regions.h"
+#include "bw_script.h"
 #include "field_player_avatar.h"
 #include "list_menu.h"
 #include "malloc.h"
@@ -156,6 +157,8 @@ u16 PW_GetGameClearFlag(void)
         return FLAG_SN_GAME_CLEAR;
     case REGION_GALAR:
         return FLAG_SWSH_082C;              // FireRed's FLAG_SYS_GAME_CLEAR in SwSh Ultimate Plus's scripts
+    case REGION_UNOVA:                      // Black's League, or Black 2's (the map's game)
+        return BwScript_IsB2() ? FLAG_PW_UNOVA2_CLEAR : FLAG_PW_UNOVA_CLEAR;
     case REGION_JOHTO:
         return FLAG_HNS_SYS_GAME_CLEAR;
     case REGION_KANTO:                      // Mt. Silver (Heart & Soul's) is Johto's story; FireRed's League is Kanto's
