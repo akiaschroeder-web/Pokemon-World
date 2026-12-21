@@ -691,19 +691,25 @@ static bool8 ReadFlashSector(u8 sectorId, struct SaveSector *sector)
 }
 
 // Pokémon World: a repair for saves hit by the multi-battle bug fixed on 2026-12-20 (multi_do wrote party
-// slots 1-3 over the slots the player had chosen, so a chosen Pokémon became a copy of another). When two
-// party Pokémon are the same Pokémon (personality and OT ID) and the save before this one - the other save
-// slot - had a different Pokémon in one of those slots, one that is nowhere in the game now, it comes back
-// as it was in that save. Runs as the game loads, before the next save writes over the other slot.
-static bool32 IsMonInGame(u32 personality, u32 otId)
+// slots 1-3 over the slots the player had chosen, so a chosen Pokémon became a copy of another). When the
+// party holds the same Pokémon (personality and OT ID) more than once, and the save before this one - the
+// other save slot - had party Pokémon that are nowhere in the game now, they come back as they were in that
+// save, each over one extra copy (the party may have been reordered since, so slots aren't compared).
+// Runs as the game loads, before the next save writes over the other slot.
+static bool32 IsSameMon(struct Pokemon *a, struct Pokemon *b)
 {
-    u32 i, j;
+    return GetMonData(a, MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(b, MON_DATA_SPECIES) != SPECIES_NONE
+        && GetMonData(a, MON_DATA_PERSONALITY) == GetMonData(b, MON_DATA_PERSONALITY)
+        && GetMonData(a, MON_DATA_OT_ID) == GetMonData(b, MON_DATA_OT_ID);
+}
+
+static bool32 IsMonInGame(struct Pokemon *was)
+{
+    u32 i, j, personality = GetMonData(was, MON_DATA_PERSONALITY), otId = GetMonData(was, MON_DATA_OT_ID);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
-         && GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY) == personality
-         && GetMonData(&gPlayerParty[i], MON_DATA_OT_ID) == otId)
+        if (IsSameMon(&gPlayerParty[i], was))
             return TRUE;
     }
     for (i = 0; i < TOTAL_BOXES_COUNT; i++)
@@ -722,23 +728,19 @@ static bool32 IsMonInGame(u32 personality, u32 otId)
 
 static void RecoverDuplicatedPartyMons(void)
 {
-    u32 i, j, k, restored = 0;
-    bool8 dup[PARTY_SIZE] = {0};
+    u32 i, j, k;
+    bool8 extra[PARTY_SIZE] = {0};
     bool32 any = FALSE;
     u16 slotOffset = NUM_SECTORS_PER_SLOT * ((gSaveCounter + 1) % NUM_SAVE_SLOTS);
     struct SaveSector *buf;
     struct Pokemon *old = NULL;
 
-    for (i = 0; i < PARTY_SIZE; i++)
+    for (i = 0; i < PARTY_SIZE; i++)        // every copy after the first one
     {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
-            continue;
-        for (j = i + 1; j < PARTY_SIZE; j++)
+        for (j = 0; j < i && !extra[i]; j++)
         {
-            if (GetMonData(&gPlayerParty[j], MON_DATA_SPECIES) != SPECIES_NONE
-             && GetMonData(&gPlayerParty[j], MON_DATA_PERSONALITY) == GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY)
-             && GetMonData(&gPlayerParty[j], MON_DATA_OT_ID) == GetMonData(&gPlayerParty[i], MON_DATA_OT_ID))
-                dup[i] = dup[j] = any = TRUE;
+            if (IsSameMon(&gPlayerParty[i], &gPlayerParty[j]))
+                extra[i] = any = TRUE;
         }
     }
     if (!any)
@@ -759,20 +761,19 @@ static void RecoverDuplicatedPartyMons(void)
     for (i = 0; old != NULL && i < PARTY_SIZE; i++)
     {
         struct Pokemon *was = &old[i];
-        u32 personality, otId;
-        if (!dup[i] || GetMonData(was, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(was, MON_DATA_SANITY_IS_BAD_EGG))
+        if (GetMonData(was, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(was, MON_DATA_SANITY_IS_BAD_EGG)
+         || IsMonInGame(was))
             continue;
-        personality = GetMonData(was, MON_DATA_PERSONALITY);
-        otId = GetMonData(was, MON_DATA_OT_ID);
-        if (personality == GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY) || IsMonInGame(personality, otId))
-            continue;
-        gPlayerParty[i] = *was;
-        restored++;
-        DebugPrintf("[recover] party slot %d: species %d back from the previous save", i, GetMonData(was, MON_DATA_SPECIES));
+        for (j = 0; j < PARTY_SIZE && !extra[j]; j++)
+            ;
+        if (j == PARTY_SIZE)
+            break;
+        gPlayerParty[j] = *was;
+        extra[j] = FALSE;
+        DebugPrintf("[recover] party slot %d: species %d back from the previous save", j, GetMonData(was, MON_DATA_SPECIES));
     }
     Free(buf);
-    if (restored)
-        CalculatePlayerPartyCount();
+    CalculatePlayerPartyCount();
 }
 
 static u16 CalculateChecksum(void *data, u16 size)
