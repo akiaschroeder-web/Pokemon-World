@@ -72,7 +72,8 @@ EM_JS(void, Web_QueueAudio, (const float *samples, int count, int rate), {
     Module.pwQueueAudio && Module.pwQueueAudio(samples, count, rate);
 });
 
-// Recorded music: which track the BGM player is on (1-based, 0: none) and its volume (0-64)
+// Recorded music: which track the BGM player is on (1-based, 0: none) and its volume (0-64; -1: paused
+// under a fanfare, to go on from where it was)
 EM_JS(void, Web_MusicStream, (int track, int volume), {
     Module.pwMusicStream && Module.pwMusicStream(track, volume);
 });
@@ -494,14 +495,14 @@ static void SendMusicStream(void)
     struct MusicPlayerInfo *mp = &gMPlayInfo_BGM;
     u32 i;
 
-    if ((mp->status & MUSICPLAYER_STATUS_TRACK) && !(mp->status & MUSICPLAYER_STATUS_PAUSE)
-     && (mp->tracks[0].flags & MPT_FLG_EXIST))
+    if ((mp->status & MUSICPLAYER_STATUS_TRACK) && (mp->tracks[0].flags & MPT_FLG_EXIST))
     {
         for (i = 0; i < STREAMED_SONGS_COUNT; i++)
         {
             if (gSongTable[STREAMED_SONGS_START + i].header == mp->songHeader)
             {
-                Web_MusicStream(i + 1, mp->tracks[0].volX);
+                // a fanfare (level up, an item) pauses the song: the recording waits where it is
+                Web_MusicStream(i + 1, (mp->status & MUSICPLAYER_STATUS_PAUSE) ? -1 : mp->tracks[0].volX);
                 return;
             }
         }

@@ -991,6 +991,20 @@ PW_Shadow_EventScript_K2Shellder::
 	release
 	end
 
+@ Where Lostelle is: back from the Sevii Islands, FireRed moves her home to Three Island
+@ (CinnabarIsland_EventScript_ReturnFromSeviiIslands); during Mission 2, until the old man is
+@ found, she's at the Game Corner with her dad and her Snubbull
+PW_Shadow_EventScript_K2LostellePlace::
+	goto_if_lt VAR_MAP_SCENE_CINNABAR_ISLAND, 4, PW_Shadow_EventScript_K2PlaceDone
+	setflag FLAG_HIDE_TWO_ISLAND_GAME_CORNER_LOSTELLE
+	clearflag FLAG_HIDE_LOSTELLE_IN_HER_HOME
+	goto_if_ne VAR_PW_SHADOW_MISSION, SHADOW_K2 + 1, PW_Shadow_EventScript_K2PlaceDone
+	goto_if_set FLAG_SHADOW_K2_OLDMAN, PW_Shadow_EventScript_K2PlaceDone
+	clearflag FLAG_HIDE_TWO_ISLAND_GAME_CORNER_LOSTELLE
+	setflag FLAG_HIDE_LOSTELLE_IN_HER_HOME
+PW_Shadow_EventScript_K2PlaceDone:
+	return
+
 @ Lostelle and her dad (their own scripts send them here during Mission 2)
 PW_Shadow_EventScript_K2Lostelle::
 	special PW_ShadowBufferStrings

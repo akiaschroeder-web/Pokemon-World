@@ -452,7 +452,7 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     list: null, listLoading: false,
     first: {},                          // track -> its first piece (compressed)
     dec: {}, decOrder: [], pending: {}, // 'track:piece' -> decoded
-    want: 0, vol: 0, playing: 0,
+    want: 0, vol: 0, playing: 0, paused: false, resumePos: 0,
     pos: 0, at: 0, fresh: true,         // the next piece: from sample `pos`, at audio time `at`
     pieces: [], gain: null, late: 0
   };
@@ -495,6 +495,15 @@ var Module = typeof Module !== 'undefined' ? Module : {};
     music.playing = 0;
   }
   function pieceAt(t, pos) { return Math.floor(pos / t.chunk); }
+  // the sample being heard now (for going on from there after a fanfare)
+  function heardPos() {
+    var now = audio.ctx.currentTime;
+    for (var i = 0; i < music.pieces.length; i++) {
+      var p = music.pieces[i];
+      if (now >= p.at && now < p.at + (p.to - p.from) / p.rate) return Math.floor(p.from + (now - p.at) * p.rate);
+    }
+    return music.pieces.length ? music.pieces[0].from : music.pos;
+  }
   function scheduleMusic(track) {
     var t = music.list[track - 1], ctx = audio.ctx, R = t.rate, fade = t.overlap / R;
     while (music.fresh || music.at < ctx.currentTime + MUSIC_AHEAD) {
@@ -527,7 +536,7 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       g.gain.setValueAtTime(1, at + dur);
       g.gain.linearRampToValueAtTime(0, at + dur + fade);
       src.start(at, skip + (music.pos - start) / R, dur + fade);
-      music.pieces.push({ src: src, g: g, end: at + dur + fade });
+      music.pieces.push({ src: src, g: g, end: at + dur + fade, at: at, from: music.pos, to: end, rate: R });
       music.at = at + dur;
       music.pos = end >= t.samples ? t.loopStart : end;
       music.fresh = false;
@@ -547,13 +556,19 @@ var Module = typeof Module !== 'undefined' ? Module : {};
   Module.pwMusicStream = function (track, volume) {
     var ctx = audio.ctx;
     music.want = track;
+    if (volume < 0) {                       // paused under a fanfare: stop here, go on from here after it
+      if (track === music.playing && ctx && !music.paused) { music.resumePos = heardPos(); stopMusic(); music.paused = track; }
+      return;
+    }
     music.vol = volume / 64;
-    if (track !== music.playing) stopMusic();
+    if (track !== music.playing && track !== music.paused) stopMusic();
+    if (track !== music.paused) music.paused = false;
     if (!track || Module.pwTurbo || !ctx || ctx.state !== 'running' || !musicList()) return;
     if (!music.list[track - 1]) return;
     if (!music.playing) {
       music.playing = track;
-      music.pos = 0;
+      music.pos = music.paused ? music.resumePos : 0;
+      music.paused = false;
       music.fresh = true;
     }
     scheduleMusic(track);

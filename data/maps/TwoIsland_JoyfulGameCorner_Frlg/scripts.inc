@@ -7,6 +7,7 @@ TwoIsland_JoyfulGameCorner_Frlg_MapScripts::
 
 TwoIsland_JoyfulGameCorner_OnTransition::
 	call_if_set FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_SetLostelleReturnedPos
+	call PW_Shadow_EventScript_K2LostellePlace   @ Pokémon World: the Shadow story (pw_shadow.inc)
 	end
 
 TwoIsland_JoyfulGameCorner_EventScript_SetLostelleReturnedPos::

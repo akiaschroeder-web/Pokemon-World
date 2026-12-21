@@ -1,5 +1,10 @@
 ThreeIsland_House1_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ThreeIsland_House1_OnTransition
 	.byte 0
+
+ThreeIsland_House1_OnTransition::
+	call PW_Shadow_EventScript_K2LostellePlace   @ Pokémon World: the Shadow story (pw_shadow.inc)
+	end
 
 ThreeIsland_House1_EventScript_Lostelle::
 	lock
