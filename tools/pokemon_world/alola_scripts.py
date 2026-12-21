@@ -499,12 +499,27 @@ emit(f'''
 # Kukui on the roof, then Hau
 emit(f'''
 {P}KukuiRoof::
+	@ the trigger is by the stairs, the far side of the roof from Kukui (13,8): the player walks over to him
+	@ first, so he and Hau (out of the elevator at 13,6) are on screen for the whole scene
 	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8005, 6, {P}KukuiRoofStepDown
+	call_if_eq VAR_0x8004, 4, {P}KukuiRoofStepRight
+	applymovement OBJ_EVENT_ID_PLAYER, {P}Movement_RoofToKukui
+	waitmovement 0
 	applymovement {L}TOWER_ROOF_KUKUI, Common_Movement_FaceLeft
 	waitmovement 0
 	applymovement {L}TOWER_ROOF_KUKUI, Common_Movement_ExclamationMark
 	waitmovement 0
 	goto {P}KukuiRoofBattle
+{P}KukuiRoofStepDown:
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	return
+{P}KukuiRoofStepRight:
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
+	waitmovement 0
+	return
 {P}KukuiRoofTalk::
 	lockall
 	faceplayer
@@ -556,6 +571,19 @@ emit(f'''
 	walk_fast_down
 	walk_fast_down
 	face_left
+	step_end
+
+@ from 5,7 (by the stairs) to 12,8, beside Kukui
+{P}Movement_RoofToKukui:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	face_right
 	step_end
 ''')
 

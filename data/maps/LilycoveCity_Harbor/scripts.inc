@@ -14,6 +14,7 @@ LilycoveCity_Harbor_EventScript_FerryAttendant::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	call LilycoveCity_Harbor_EventScript_GetEonTicketState
 	call LilycoveCity_Harbor_EventScript_GetAuroraTicketState
+	call LilycoveCity_Harbor_EventScript_PwEnableOldSeaMap
 	call LilycoveCity_Harbor_EventScript_GetOldSeaMapState
 	call LilycoveCity_Harbor_EventScript_GetMysticTicketState
 	call LilycoveCity_Harbor_EventScript_GetFirstTimeShowingTicket
@@ -121,6 +122,14 @@ LilycoveCity_Harbor_EventScript_GetAuroraTicketState::
 	setvar VAR_TEMP_D, 1
 	goto_if_set FLAG_SHOWN_AURORA_TICKET, Common_EventScript_NopReturn
 	setvar VAR_TEMP_D, 2
+	return
+
+@ Pokémon World: the Old Sea Map found in Vermilion City (HnS) opens the Faraway Island route here too; Emerald's own
+@ map came by Mystery Gift, which set this flag
+LilycoveCity_Harbor_EventScript_PwEnableOldSeaMap::
+	checkitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setflag FLAG_ENABLE_SHIP_FARAWAY_ISLAND
 	return
 
 LilycoveCity_Harbor_EventScript_GetOldSeaMapState::

@@ -942,12 +942,27 @@ PW_Alola_EventScript_Movement_E4Return:
 	step_end
 
 PW_Alola_EventScript_KukuiRoof::
+	@ the trigger is by the stairs, the far side of the roof from Kukui (13,8): the player walks over to him
+	@ first, so he and Hau (out of the elevator at 13,6) are on screen for the whole scene
 	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8005, 6, PW_Alola_EventScript_KukuiRoofStepDown
+	call_if_eq VAR_0x8004, 4, PW_Alola_EventScript_KukuiRoofStepRight
+	applymovement OBJ_EVENT_ID_PLAYER, PW_Alola_EventScript_Movement_RoofToKukui
+	waitmovement 0
 	applymovement LOCALID_PW_ALOLA_TOWER_ROOF_KUKUI, Common_Movement_FaceLeft
 	waitmovement 0
 	applymovement LOCALID_PW_ALOLA_TOWER_ROOF_KUKUI, Common_Movement_ExclamationMark
 	waitmovement 0
 	goto PW_Alola_EventScript_KukuiRoofBattle
+PW_Alola_EventScript_KukuiRoofStepDown:
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	return
+PW_Alola_EventScript_KukuiRoofStepRight:
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
+	waitmovement 0
+	return
 PW_Alola_EventScript_KukuiRoofTalk::
 	lockall
 	faceplayer
@@ -1015,6 +1030,19 @@ PW_Alola_EventScript_Movement_HauOutOfElevator:
 	walk_fast_down
 	walk_fast_down
 	face_left
+	step_end
+
+@ from 5,7 (by the stairs) to 12,8, beside Kukui
+PW_Alola_EventScript_Movement_RoofToKukui:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	face_right
 	step_end
 
 @ Lusamine's reveal on Three Island (after Mallow's Trial)

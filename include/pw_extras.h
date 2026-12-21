@@ -10,6 +10,8 @@ struct ScriptContext;
 
 bool32 PW_HiddenItemAway(u32 hiddenItemId);
 void PW_CoinPress(struct ScriptContext *ctx);
+void PW_CelioTradeEvoCheck(struct ScriptContext *ctx);
+void PW_CelioTradeEvolve(struct ScriptContext *ctx);
 void PW_BpClerkShop(void);
 
 #endif // GUARD_PW_EXTRAS_H

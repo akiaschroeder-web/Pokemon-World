@@ -2219,6 +2219,7 @@
 #define FLAG_PW_ALOLA_DARK_DONE                 (FLAG_ALOLA_START + 0x13)  // the darkness is over (Necrozma roams)
 #define FLAG_PW_ALOLA_EGG_GIVEN                 (FLAG_ALOLA_START + 0x14)
 #define FLAG_PW_ALOLA_FESTIVAL_INTRO            (FLAG_ALOLA_START + 0x15)  // Hau and Kukui introduced themselves
+#define FLAG_PW_CELIO_TRADE_MACHINE             (FLAG_ALOLA_START + 0x1E)  // Celio explained his machine's pseudo trade
 
 #if TESTING
 #define TESTING_FLAGS_START                     0x5000

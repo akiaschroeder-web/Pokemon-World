@@ -2,6 +2,13 @@
 // Battle Points clerk (data/scripts/pw_extras.inc; placed by tools/pokemon_world/extras_world.py)
 #include "global.h"
 #include "coins.h"
+#include "evolution_scene.h"
+#include "main.h"
+#include "overworld.h"
+#include "party_menu.h"
+#include "pokemon.h"
+#include "string_util.h"
+#include "constants/species.h"
 #include "event_data.h"
 #include "item.h"
 #include "pw_extras.h"
@@ -41,4 +48,56 @@ void PW_BpClerkShop(void)
     static const u16 sPrices[] = {64, 32};
 
     CreatePricedMartBuyMenu(FlagGet(FLAG_PW_PALDEA_PARADOX) ? sItems : sItemsBefore, sPrices, TRUE, ScriptContext_Enable);
+}
+
+// Celio's machine, once it holds the Ruby and the Sapphire: a pseudo trade that evolves the party Pokemon in
+// VAR_0x8004 if a trade would (held items and all). Karrablast and Shelmet get each other as the stand-in partner.
+static struct Pokemon sCelioPartner;
+
+static struct Pokemon *CelioPartner(struct Pokemon *mon)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+
+    ZeroMonData(&sCelioPartner);
+    if (species == SPECIES_KARRABLAST || species == SPECIES_SHELMET)
+    {
+        enum Species other = (species == SPECIES_KARRABLAST) ? SPECIES_SHELMET : SPECIES_KARRABLAST;
+        SetMonData(&sCelioPartner, MON_DATA_SPECIES, &other);
+        return &sCelioPartner;
+    }
+    return NULL;
+}
+
+// VAR_RESULT: the species it would become, or SPECIES_NONE; STR_VAR_1: its nickname
+void PW_CelioTradeEvoCheck(struct ScriptContext *ctx)
+{
+    struct Pokemon *mon;
+
+    gSpecialVar_Result = SPECIES_NONE;
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+    GetMonNickname(mon, gStringVar1);
+    gSpecialVar_Result = GetEvolutionTargetSpecies(mon, EVO_MODE_TRADE, ITEM_NONE, CelioPartner(mon), NULL, CHECK_EVO);
+}
+
+void PW_CelioTradeEvolve(struct ScriptContext *ctx)
+{
+    struct Pokemon *mon;
+    enum Species target;
+    u32 slot = gSpecialVar_0x8004;
+
+    if (slot >= PARTY_SIZE)
+        return;
+    mon = &gPlayerParty[slot];
+    target = GetEvolutionTargetSpecies(mon, EVO_MODE_TRADE, ITEM_NONE, CelioPartner(mon), NULL, CHECK_EVO);
+    if (target == SPECIES_NONE)
+        return;
+    ctx->waitAfterCallNative = TRUE;
+    GetEvolutionTargetSpecies(mon, EVO_MODE_TRADE, ITEM_NONE, CelioPartner(mon), NULL, DO_EVO);   // uses up a held item
+    gCB2_AfterEvolution = CB2_ReturnToFieldContinueScript;
+    BeginEvolutionScene(mon, target, FALSE, slot);
+    ScriptContext_Stop();
 }
