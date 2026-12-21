@@ -21,7 +21,7 @@ WORLDS = [
     ('UltraDeepSea', 'LAYOUT_SEAFLOOR_CAVERN_ROOM2', None, (4, 9), (3, 9), (11, 3), 'NIHILEGO',
      'MUS_STREAM_ALOLA_ULTRA_SPACE_WILDS', 'MAPSEC_ALTERING_CAVE_FRLG', (4, 14, 24),
      ('SixIsland_AlteringCave_Frlg', 7, 2, 7, 3)),
-    ('UltraJungle', 'LAYOUT_ILEX_FOREST_HNS', (30, 8, 34, 22), (5, 5), (5, 4), (22, 4), 'BUZZWOLE',
+    ('UltraJungle', 'LAYOUT_ILEX_FOREST_HNS', (30, 8, 34, 22), (5, 5), (5, 4), (27, 4), 'BUZZWOLE',
      'MUS_STREAM_ALOLA_ULTRA_JUNGLE', 'MAPSEC_FIVE_ISLE_MEADOW', (22, 6, 26),
      ('FiveIsland_Meadow_Frlg', 3, 8, 3, 9)),
     ('UltraDesert', 'LAYOUT_ROUTE111', (10, 37, 26, 23), (3, 9), (3, 8), (12, 11), 'PHEROMOSA',
