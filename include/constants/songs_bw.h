@@ -259,10 +259,13 @@
 #define MUS_BW_VS_SHIRONA                (BW_SONGS_START + 250)
 #define MUS_BW_VS_SUBWAY_TRAINER         (BW_SONGS_START + 251)
 #define MUS_BW_WIN5                      (BW_SONGS_START + 252)
-#define MUS_BW_H_01                      (BW_SONGS_START + 253)
-#define MUS_BW_D_06                      (BW_SONGS_START + 254)
-#define MUS_BW_E_LAST                    (BW_SONGS_START + 255)
-#define BW_SONGS_END (BW_SONGS_START + 255)
+#define MUS_BW_E_DENDOUIRI               (BW_SONGS_START + 253)
+#define MUS_BW_ENDING                    (BW_SONGS_START + 254)
+#define MUS_BW_ENDING2                   (BW_SONGS_START + 255)
+#define MUS_BW_H_01                      (BW_SONGS_START + 256)
+#define MUS_BW_D_06                      (BW_SONGS_START + 257)
+#define MUS_BW_E_LAST                    (BW_SONGS_START + 258)
+#define BW_SONGS_END (BW_SONGS_START + 258)
 
 // For the debug menu's sound test
 #define BW_SOUND_LIST_BGM \
@@ -519,6 +522,9 @@
     X(MUS_BW_VS_SHIRONA) \
     X(MUS_BW_VS_SUBWAY_TRAINER) \
     X(MUS_BW_WIN5) \
+    X(MUS_BW_E_DENDOUIRI) \
+    X(MUS_BW_ENDING) \
+    X(MUS_BW_ENDING2) \
     X(MUS_BW_H_01) \
     X(MUS_BW_D_06) \
     X(MUS_BW_E_LAST) \

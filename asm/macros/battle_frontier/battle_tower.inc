@@ -97,25 +97,27 @@
 	special ChooseHalfPartyForBattle @ choose 3 mons for battle
 	.endm
 
+	@ Pokémon World: whether the teams are full is worked out for this battle (not from the last one's
+	@ flags), and a choice of three (ChooseHalfPartyForBattle) makes it a half-team battle; afterwards
+	@ the chosen Pokémon go back to their own slots (src/pw_frontier.c PW_MultiCheckFullTeams /
+	@ PW_MultiRestoreParty). Before, a full-team battle after a choice wrote party slots 1-3 over the
+	@ chosen slots, duplicating Pokémon.
 	.macro multi_do type:req
-	callnative AreMultiPartiesFullTeams
-	goto_if_eq VAR_RESULT, TRUE, 1f
+	setvar VAR_0x8005, \type
+	callnative PW_MultiCheckFullTeams
+	goto_if_eq VAR_RESULT, TRUE, 2f
 	special ReducePlayerPartyToSelectedMons
-	1:
 	setvar VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA
 	setvar VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER
 	special CallFrontierUtilFunc @ saves the mon order, so the non-selected mons get restored afterwards
-	goto_if_eq VAR_RESULT, TRUE, 2f
 	setvar VAR_0x8005, \type | MULTI_BATTLE_CHOOSE_MONS
 	goto 3f
 	2:
-	setvar VAR_0x8005, \type 
+	setvar VAR_0x8005, \type
 	3:
 	callnative BattleSetup_StartMultiBattle
 	waitstate
-	setvar VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY
-	special CallFrontierUtilFunc
-	special LoadPlayerParty
+	callnative PW_MultiRestoreParty
 	.endm
 
 	.macro multi_2_vs_2 trainer1Id:req, trainer1LoseText:req, trainer2Id:req, trainer2LoseText:req, partnerId:req

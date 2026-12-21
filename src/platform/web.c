@@ -1049,6 +1049,31 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugFx(int packed)
     }
 }
 
+// The harness: each party slot's species, level and personality (telling copies apart)
+EMSCRIPTEN_KEEPALIVE void Web_DebugPartyIds(void)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        printf("[partyid] %u: %u lv%u %08x\n", i, GetMonData(&gPlayerParty[i], MON_DATA_SPECIES),
+               GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
+}
+
+// The harness: party slot `from` copied over slot `to` (the multi-battle bug's damage)
+EMSCRIPTEN_KEEPALIVE void Web_DebugCopyPartyMon(int from, int to)
+{
+    gPlayerParty[to] = gPlayerParty[from];
+}
+
+// The harness: a story multi battle (Lorelei beside the player) with the player's picks a, b, c (party
+// slots from 1), as a Shadow mission's ChooseHalfPartyForBattle leaves them
+EMSCRIPTEN_KEEPALIVE void Web_DebugMultiPick(int a, int b, int c)
+{
+    extern const u8 PW_Debug_EventScript_MultiTest[];
+    gSelectedOrderFromParty[0] = a;
+    gSelectedOrderFromParty[1] = b;
+    gSelectedOrderFromParty[2] = c;
+    ScriptContext_SetupScript(PW_Debug_EventScript_MultiTest);
+}
+
 // the save's flags and vars, as sums (for checking a save conversion): mode 1 saves and loads back first
 EMSCRIPTEN_KEEPALIVE void Web_DebugSaveCheck(int mode)
 {

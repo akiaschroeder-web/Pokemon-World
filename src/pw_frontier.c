@@ -52,6 +52,8 @@
 #include "constants/battle_frontier.h"
 #include "constants/battle_partner.h"
 #include "constants/battle_special.h"
+#include "constants/frontier_util.h"
+#include "frontier_util.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
 #include "constants/maps.h"
@@ -708,6 +710,62 @@ void PW_FrontierThreeOnly(void)
         }
     }
     gSpecialVar_Result = n <= MULTI_PARTY_SIZE;
+}
+
+// multi_do (asm/macros/battle_frontier/battle_tower.inc), VAR_0x8005 the battle's MULTI_BATTLE_* type:
+// VAR_RESULT TRUE if it's fought with full teams. A choice of three Pokémon (gSelectedOrderFromParty)
+// makes it a half-team battle (gPwMultiHalfTeams, until PW_MultiRestoreParty); otherwise it's
+// AreMultiPartiesFullTeams with this battle's own type flags, not the last battle's
+extern bool8 gPwMultiHalfTeams;
+static bool8 sMultiChosen;
+void PW_MultiCheckFullTeams(void)
+{
+    u32 saved = gBattleTypeFlags;
+
+    gPwMultiHalfTeams = FALSE;
+    sMultiChosen = gSelectedOrderFromParty[0] != 0;
+    if (sMultiChosen)
+    {
+        gPwMultiHalfTeams = TRUE;
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+    if (gSpecialVar_0x8005 & MULTI_BATTLE_2_VS_WILD)
+        gBattleTypeFlags = BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER;
+    else
+        gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER;
+    AreMultiPartiesFullTeams();
+    gBattleTypeFlags = saved;
+    if (!gSpecialVar_Result)        // half teams with no choice: the first three that can fight
+    {
+        u32 i, n = 0;
+        for (i = 0; i < PARTY_SIZE && n < MULTI_PARTY_SIZE; i++)
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+            u32 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+            if (species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(mon, MON_DATA_HP) != 0)
+                gSelectedOrderFromParty[n++] = i + 1;
+        }
+        sMultiChosen = TRUE;
+    }
+}
+
+// multi_do, after the battle: the Pokémon that fought go back to their own slots and the rest of the
+// party comes back (a full-team battle fought with the whole party, which stays as it is)
+void PW_MultiRestoreParty(void)
+{
+    u32 result = gSpecialVar_Result;
+
+    if (sMultiChosen)
+    {
+        VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY);
+        CallFrontierUtilFunc();
+        LoadPlayerParty();
+    }
+    sMultiChosen = FALSE;
+    gPwMultiHalfTeams = FALSE;
+    ClearSelectedPartyOrder();
+    gSpecialVar_Result = result;
 }
 
 // special, after choosing (ChooseHalfPartyForBattle): the party is those three, until PW_FrontierRestoreParty

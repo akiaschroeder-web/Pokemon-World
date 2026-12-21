@@ -294,3 +294,11 @@ PW_Debug_EventScript_ContestAfter::
 PW_Debug_EventScript_GlamorContest::
 	call PW_Glamor_EventScript_ContestPrize
 	end
+
+@ The harness (src/platform/web.c Web_DebugMultiPick): a Shadow mission's multi battle with the picks already made
+PW_Debug_EventScript_MultiTest::
+	lockall
+	special SavePlayerParty
+	multi_2_vs_2 TRAINER_PW_SHADOW_K3_SCIENTIST, PW_Text_ShadowK3_Sci_Defeat, TRAINER_PW_SHADOW_K3_R33, PW_Text_ShadowK3_R33_Defeat, PARTNER_PW_SHADOW_LORELEI
+	releaseall
+	end

@@ -107,6 +107,8 @@ void DebugNative_Party_SetFriendship(void);
 void DebugNative_GetAbilityNames(void);
 void CreateTrainerPartyForPlayer(void);
 bool32 AreMultiPartiesFullTeams(void);
+void PW_MultiCheckFullTeams(void);
+void PW_MultiRestoreParty(void);
 
 static void (*const sVoidNatives[])(void) =
 {
@@ -119,6 +121,7 @@ static void (*const sVoidNatives[])(void) =
     GetItemBallIdAndAmountFromTemplate, FollowerNPC_WarpSetEnd, EndORASDowsing, DrawSprayMenu,
     DoBrailleDigEffect, DebugNative_Party_SetPokerus, DebugNative_Party_SetFriendship,
     DebugNative_GetAbilityNames, CreateTrainerPartyForPlayer,
+    PW_MultiCheckFullTeams, PW_MultiRestoreParty,   // Pokémon World: multi_do (asm/macros/battle_frontier/battle_tower.inc)
 };
 
 static bool32 CallVoidNative(NativeFunc func)

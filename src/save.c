@@ -17,8 +17,10 @@
 #include "pw_extra_save.h"
 #include "unova2_save.h"
 #include "pw_bag_save.h"
+#include "malloc.h"
 
 static u16 CalculateChecksum(void *, u16);
+static void RecoverDuplicatedPartyMons(void);
 static bool8 ReadFlashSector(u8, struct SaveSector *);
 static u8 GetSaveValidStatus(const struct SaveSectorLocation *);
 static u8 CopySaveSlotData(u16, struct SaveSectorLocation *);
@@ -688,6 +690,91 @@ static bool8 ReadFlashSector(u8 sectorId, struct SaveSector *sector)
     return TRUE;
 }
 
+// Pokémon World: a repair for saves hit by the multi-battle bug fixed on 2026-12-20 (multi_do wrote party
+// slots 1-3 over the slots the player had chosen, so a chosen Pokémon became a copy of another). When two
+// party Pokémon are the same Pokémon (personality and OT ID) and the save before this one - the other save
+// slot - had a different Pokémon in one of those slots, one that is nowhere in the game now, it comes back
+// as it was in that save. Runs as the game loads, before the next save writes over the other slot.
+static bool32 IsMonInGame(u32 personality, u32 otId)
+{
+    u32 i, j;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
+         && GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY) == personality
+         && GetMonData(&gPlayerParty[i], MON_DATA_OT_ID) == otId)
+            return TRUE;
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            struct BoxPokemon *mon = GetBoxedMonPtr(i, j);
+            if (GetBoxMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+             && GetBoxMonData(mon, MON_DATA_PERSONALITY) == personality
+             && GetBoxMonData(mon, MON_DATA_OT_ID) == otId)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static void RecoverDuplicatedPartyMons(void)
+{
+    u32 i, j, k, restored = 0;
+    bool8 dup[PARTY_SIZE] = {0};
+    bool32 any = FALSE;
+    u16 slotOffset = NUM_SECTORS_PER_SLOT * ((gSaveCounter + 1) % NUM_SAVE_SLOTS);
+    struct SaveSector *buf;
+    struct Pokemon *old = NULL;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        for (j = i + 1; j < PARTY_SIZE; j++)
+        {
+            if (GetMonData(&gPlayerParty[j], MON_DATA_SPECIES) != SPECIES_NONE
+             && GetMonData(&gPlayerParty[j], MON_DATA_PERSONALITY) == GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY)
+             && GetMonData(&gPlayerParty[j], MON_DATA_OT_ID) == GetMonData(&gPlayerParty[i], MON_DATA_OT_ID))
+                dup[i] = dup[j] = any = TRUE;
+        }
+    }
+    if (!any)
+        return;
+    buf = Alloc(sizeof(struct SaveSector));
+    if (buf == NULL)
+        return;
+    for (k = 0; k < NUM_SECTORS_PER_SLOT; k++)
+    {
+        ReadFlashSector(slotOffset + k, buf);
+        if (buf->signature == SECTOR_SIGNATURE && buf->id == SECTOR_ID_SAVEBLOCK1_START
+         && buf->checksum == CalculateChecksum(buf->data, sSaveSlotLayout[SECTOR_ID_SAVEBLOCK1_START].size))
+        {
+            old = (struct Pokemon *)(buf->data + offsetof(struct SaveBlock1, playerParty));
+            break;
+        }
+    }
+    for (i = 0; old != NULL && i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *was = &old[i];
+        u32 personality, otId;
+        if (!dup[i] || GetMonData(was, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(was, MON_DATA_SANITY_IS_BAD_EGG))
+            continue;
+        personality = GetMonData(was, MON_DATA_PERSONALITY);
+        otId = GetMonData(was, MON_DATA_OT_ID);
+        if (personality == GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY) || IsMonInGame(personality, otId))
+            continue;
+        gPlayerParty[i] = *was;
+        restored++;
+        DebugPrintf("[recover] party slot %d: species %d back from the previous save", i, GetMonData(was, MON_DATA_SPECIES));
+    }
+    Free(buf);
+    if (restored)
+        CalculatePlayerPartyCount();
+}
+
 static u16 CalculateChecksum(void *data, u16 size)
 {
     u16 i;
@@ -959,6 +1046,7 @@ u8 LoadGameSave(u8 saveType)
         PwBagSave_Loaded(LoadSpanSectors(SECTOR_ID_PW_BAG, &gSavedBag, sizeof(gSavedBag)));
         PwBoxesSave_Loaded(LoadSpanSectors(SECTOR_ID_PW_BOXES, &gSavedBoxes, sizeof(gSavedBoxes)));
         CopyPartyAndObjectsFromSave();
+        RecoverDuplicatedPartyMons();
         ShadowSaveData_Loaded(TryLoadSaveSector(SECTOR_ID_SHADOW, (u8 *)&gShadowSaveData, sizeof(gShadowSaveData)) == SAVE_STATUS_OK);
         PurifyChamber_Loaded(TryLoadSaveSector(SECTOR_ID_PURIFY_CHAMBER, (u8 *)&gPurifyChamber, sizeof(gPurifyChamber)) == SAVE_STATUS_OK);
         PwExtraSave_Loaded(TryLoadSaveSector(SECTOR_ID_PW_EXTRA, (u8 *)&gPwExtraSave, sizeof(gPwExtraSave)) == SAVE_STATUS_OK);

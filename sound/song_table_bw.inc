@@ -253,6 +253,9 @@
 	song mus_bw_vs_shirona, MUSIC_PLAYER_BGM, 0
 	song mus_bw_vs_subway_trainer, MUSIC_PLAYER_BGM, 0
 	song mus_bw_win5, MUSIC_PLAYER_BGM, 0
+	song mus_bw_e_dendouiri, MUSIC_PLAYER_BGM, 0
+	song mus_bw_ending, MUSIC_PLAYER_BGM, 0
+	song mus_bw_ending2, MUSIC_PLAYER_BGM, 0
 	song mus_bw_h_01, MUSIC_PLAYER_BGM, 0
 	song mus_bw_d_06, MUSIC_PLAYER_BGM, 0
 	song mus_bw_e_last, MUSIC_PLAYER_BGM, 0

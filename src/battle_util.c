@@ -10246,8 +10246,19 @@ bool32 IsSleepClauseEnabled(void)
     return FALSE;
 }
 
+// Pokémon World: set while a multi battle the player chose three Pokémon for is on (src/pw_frontier.c
+// PW_MultiCheckFullTeams): it's fought with half teams, whatever its trainers say
+bool8 gPwMultiHalfTeams;
+
 bool32 AreMultiPartiesFullTeams(void)
 {
+#if !TESTING
+    if (gPwMultiHalfTeams)
+    {
+        gSpecialVar_Result = FALSE;
+        return FALSE;
+    }
+#endif
 #if TESTING
     u8 *partySizes = gBattleTestRunnerState->data.partySizes;
     bool32 fullTeam = FALSE;

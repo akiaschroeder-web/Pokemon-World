@@ -70,8 +70,9 @@ ENGINE_SONGS = ['SEQ_BGM_VS_NORAPOKE', 'SEQ_BGM_VS_TSUYOPOKE', 'SEQ_BGM_VS_TRAIN
                 'SEQ_BGM_VS_RIVAL', 'SEQ_BGM_VS_PLASMA', 'SEQ_BGM_VS_SHITENNO', 'SEQ_BGM_VS_CHAMP', 'SEQ_BGM_VS_N',
                 'SEQ_BGM_STARTING', 'SEQ_BGM_STARTING2',   # the new game's introduction (juniper_intro.c)
                 'SEQ_BGM_VS_G_CIS', 'SEQ_BGM_VS_SHIN', 'SEQ_BGM_WIN1', 'SEQ_BGM_WIN2', 'SEQ_BGM_WIN3', 'SEQ_BGM_WIN4'] + ['SEQ_BGM_EYE_%02d' % i for i in range(1, 14)] + ['SEQ_BGM_EYE_PLASMA'] +                [s for _, s in FANFARES]
-# Black's other battle themes (the final battle with N, the legendary Pokémon, the Battle Subway, Cynthia), last
-B1_ENGINE_SONGS = ['SEQ_BGM_' + n for n in 'VS_N_2 VS_MU VS_RAI VS_MOVEPOKE VS_SETPOKE VS_SHIRONA VS_SUBWAY_TRAINER WIN5'.split()]
+# Black's other battle themes (the final battle with N, the legendary Pokémon, the Battle Subway, Cynthia),
+# and the game clear's (src/bw_game_clear.c: the Hall of Fame, the credits), last
+B1_ENGINE_SONGS = ['SEQ_BGM_' + n for n in 'VS_N_2 VS_MU VS_RAI VS_MOVEPOKE VS_SETPOKE VS_SHIRONA VS_SUBWAY_TRAINER WIN5 E_DENDOUIRI ENDING ENDING2'.split()]
 # Black 2's own battle, victory and trainer themes (src/pokemon.c GetUnova2TrainerBGM, src/battle_setup.c), last
 B2_ENGINE_SONGS = ['SEQ_BGM_' + n for n in (
     'VS_TSUYOPOKE VS_MU VS_RAI VS_MOVEPOKE VS_SETPOKE VS_RIVAL VS_DPLEGEND VS_SHITENNO VS_CHAMP VS_SWAN_N VS_UMA VS_REGI VS_SHIN VS_SHIRONA WIN1 WIN2 WIN3 WIN4 WIN5 '
