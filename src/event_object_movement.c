@@ -10258,6 +10258,10 @@ static void UpdateObjectEventSpriteAnimPause(struct ObjectEvent *objectEvent, st
 {
     if (objectEvent->disableAnim)
         sprite->animPaused = TRUE;
+    // Pokémon World: Ultra Wormholes and Hoopa's rings loop all the time; facing a direction (or the end
+    // of a walk-in-place step) would otherwise pause them after one turn
+    else if (sprite->anims == sAnimTable_PwAlolaWormhole || sprite->anims == sAnimTable_PwKalosRing)
+        sprite->animPaused = FALSE;
 }
 
 static void TryEnableObjectEventAnim(struct ObjectEvent *objectEvent, struct Sprite *sprite)
