@@ -16,6 +16,8 @@
 #include "event_data.h"
 #include "field_camera.h"
 #include "fieldmap.h"
+#include "field_player_avatar.h"
+#include "metatile_behavior.h"
 #include "field_screen_effect.h"
 #include "gpu_regs.h"
 #include "trig.h"
@@ -169,6 +171,66 @@ bool8 PW_AlolaTowerMode(void)
 bool8 PW_AlolaHasCallDevice(void)
 {
     return PW_HasAnyDevice();
+}
+
+// Lillie, when there's no device to call on: she runs up to the player from off screen. The spot she comes
+// from is the farthest tile (up to 8) in a straight, clear line from the player, so she can always reach them.
+#define LOCALID_PW_ALOLA_CALL_LILLIE 0x71
+static EWRAM_DATA s16 sCallLillieX = 0;
+static EWRAM_DATA s16 sCallLillieY = 0;
+
+static bool32 CallLillieCanStand(s16 x, s16 y, u8 elevation)
+{
+    u8 e = MapGridGetElevationAt(x, y);
+    u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (MapGridGetCollisionAt(x, y))
+        return FALSE;
+    if (e != elevation && e != 0 && e != 15)
+        return FALSE;
+    if (MetatileBehavior_IsSurfableWaterOrUnderwater(behavior) || MetatileBehavior_IsJumpSouth(behavior)
+     || MetatileBehavior_IsJumpNorth(behavior) || MetatileBehavior_IsJumpEast(behavior)
+     || MetatileBehavior_IsJumpWest(behavior))
+        return FALSE;
+    return GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT;
+}
+
+// specialvar: spawns Lillie for the call; FALSE if there's no clear line to come from (she then only talks)
+bool8 PW_AlolaSpawnCallLillie(void)
+{
+    static const s8 dirs[4][2] = {{0, 1}, {-1, 0}, {1, 0}, {0, -1}};
+    s16 px, py, bestX = 0, bestY = 0;
+    u32 d, i, best = 0;
+    u8 elevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
+
+    PlayerGetDestCoords(&px, &py);
+    for (i = 0; i < 4; i++)
+    {
+        for (d = 1; d <= 8; d++)
+            if (!CallLillieCanStand(px + dirs[i][0] * d, py + dirs[i][1] * d, elevation))
+                break;
+        d--;
+        if (d >= 2 && d > best)
+        {
+            best = d;
+            bestX = px + dirs[i][0] * d;
+            bestY = py + dirs[i][1] * d;
+        }
+    }
+    if (best == 0)
+        return FALSE;
+    sCallLillieX = bestX - MAP_OFFSET;
+    sCallLillieY = bestY - MAP_OFFSET;
+    SpawnSpecialObjectEventParameterized(OBJ_EVENT_GFX_PW_ALOLA_LILLIE, MOVEMENT_TYPE_FACE_DOWN,
+                                         LOCALID_PW_ALOLA_CALL_LILLIE, bestX, bestY, elevation);
+    return TRUE;
+}
+
+// special: VAR_0x8008/0x8009 = where Lillie came from, for her run back
+void PW_AlolaCallLillieSpot(void)
+{
+    gSpecialVar_0x8008 = sCallLillieX;
+    gSpecialVar_0x8009 = sCallLillieY;
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -1456,6 +1456,8 @@ PW_Alola_EventScript_WormholesDoneTalk::
 	releaseall
 	end
 
+@ Lillie's stand-in for the call (spawned by PW_AlolaSpawnCallLillie, src/pw_alola.c)
+.set LOCALID_PW_CALL_LILLIE, 0x71
 @ Gladion's call, 500 steps after the Island Challenge and the wormholes are done (src/pw_alola.c PW_AlolaOnStep)
 PW_Alola_EventScript_GladionCall::
 	lockall
@@ -1467,6 +1469,27 @@ PW_Alola_EventScript_GladionCall::
 	goto PW_Alola_EventScript_GladionCallDone
 PW_Alola_EventScript_GladionCallLillie:
 	playbgm MUS_STREAM_ALOLA_LILLIE, FALSE
+	specialvar VAR_RESULT, PW_AlolaSpawnCallLillie
+	goto_if_eq VAR_RESULT, FALSE, PW_Alola_EventScript_GladionCallLillieTalk
+	sn_walktoplayer LOCALID_PW_CALL_LILLIE, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_PW_CALL_LILLIE
+	waitmovement 0
+	msgbox PW_Text_AlolaDark_CallLillie, MSGBOX_DEFAULT
+	closemessage
+	special PW_AlolaCallLillieSpot
+	setvar VAR_0x8004, LOCALID_PW_CALL_LILLIE
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, SN_SPEED_FAST
+	setvar VAR_0x8007, 0
+	setvar VAR_0x800A, 0
+	special SinnohPathTo
+	applymovement LOCALID_PW_CALL_LILLIE, gSinnohMoveBuf0
+	waitmovement 0
+	removeobject LOCALID_PW_CALL_LILLIE
+	fadedefaultbgm
+	goto PW_Alola_EventScript_GladionCallDone
+PW_Alola_EventScript_GladionCallLillieTalk:
 	msgbox PW_Text_AlolaDark_CallLillie, MSGBOX_DEFAULT
 	fadedefaultbgm
 PW_Alola_EventScript_GladionCallDone:

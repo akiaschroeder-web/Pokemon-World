@@ -830,6 +830,8 @@ gSpecials::
 	@ Pokémon World: the Alola story (src/pw_alola.c)
 	def_special PW_AlolaBufferStrings
 	def_special PW_AlolaHasCallDevice
+	def_special PW_AlolaSpawnCallLillie
+	def_special PW_AlolaCallLillieSpot
 	def_special PW_AlolaPartnerOnlyParty
 	def_special PW_AlolaRestoreParty
 	def_special PW_AlolaPartnerZCrystal
