@@ -6,7 +6,7 @@
 // levels, evolves the way it would have by then (by level), and relearns its level-up moves unless the
 // battle gives it set moves. Teams are only ever raised, never lowered; a player who started in the
 // region fights the original teams. Evil team admins' and bosses' battles are raised the same way
-// (src/pw_ace_gimmicks.c lists them).
+// (src/pw_ace_gimmicks.c lists them). The Options menu's VISITOR BATTLES: ORIGINAL turns all this off.
 
 #include "global.h"
 #include "battle_setup.h"
@@ -88,6 +88,8 @@ void PW_ScaleRivalParty(u16 trainerId, struct Pokemon *party, u32 count, const s
     enum Region region = GetRivalRegion(trainerId, trainer);
     u32 i, ace = 0, target, delta;
 
+    if (gSaveBlock2Ptr->optionsVisitorOriginal)   // OPTION: VISITOR BATTLES
+        return;
     if (region == REGION_NONE || !PW_IsVisitor(region))
         return;
     for (i = 0; i < count; i++)

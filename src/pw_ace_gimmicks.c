@@ -143,6 +143,8 @@ static u32 GetTeamAceLevel(u16 trainerId)
 u16 PW_GetVisitorGymTeam(u16 trainerId)
 {
     u32 i, j, top;
+    if (gSaveBlock2Ptr->optionsVisitorOriginal)   // OPTION: VISITOR BATTLES
+        return trainerId;
     for (i = 0; i < ARRAY_COUNT(sVisitorGymTeams); i++)
     {
         const struct PwVisitorGymTeam *gym = &sVisitorGymTeams[i];
