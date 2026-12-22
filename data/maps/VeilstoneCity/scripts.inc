@@ -230,6 +230,7 @@ VeilstoneCity_OnTransitionSN:
 
 VeilstoneCity_EventScript_SNVis_GYM_CP:
 	setflag FLAG_SN_HIDE_GYM_CP
+	sn_visitor_waits 9, VeilstoneCity_EventScript_SNVis_GYM_CP_End @ Pokémon World: SINNOH_VEILSTONE
 	call VeilstoneCity_EventScript_SNCPGfx
 	goto_if_set FLAG_SINNOH_BADGE04_GET, VeilstoneCity_EventScript_SNVis_GYM_CP_End
 	goto_if_set FLAG_SN_VEIL_GYM_SCENE_DONE, VeilstoneCity_EventScript_SNVis_GYM_CP_End
@@ -251,6 +252,7 @@ VeilstoneCity_EventScript_SNVis_WH_GRUNTS_End:
 
 VeilstoneCity_EventScript_SNVis_WH_CP:
 	setflag FLAG_SN_HIDE_WH_CP
+	sn_visitor_waits 9, VeilstoneCity_EventScript_SNVis_WH_CP_End @ Pokémon World: SINNOH_VEILSTONE
 	call VeilstoneCity_EventScript_SNCPGfx
 	goto_if_unset FLAG_SINNOH_BADGE04_GET, VeilstoneCity_EventScript_SNVis_WH_CP_End
 	goto_if_set FLAG_SN_VEIL_WAREHOUSE_DONE, VeilstoneCity_EventScript_SNVis_WH_CP_End

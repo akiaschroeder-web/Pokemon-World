@@ -206,6 +206,7 @@ SunyshoreCity_EventScript_SNFlint_T4:
 
 SunyshoreCity_EventScript_SNVis_SUNY_BARRY:
 	setflag FLAG_SN_HIDE_SUNY_BARRY
+	sn_visitor_waits 16, SunyshoreCity_EventScript_SNVis_SUNY_BARRY_End @ Pokémon World: SINNOH_CHAPTERS
 	goto_if_unset FLAG_SINNOH_BADGE08_GET, SunyshoreCity_EventScript_SNVis_SUNY_BARRY_End
 	goto_if_set FLAG_SN_SUNYSHORE_BARRY, SunyshoreCity_EventScript_SNVis_SUNY_BARRY_End
 	clearflag FLAG_SN_HIDE_SUNY_BARRY

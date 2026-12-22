@@ -4,9 +4,9 @@
 // (src/data/pw_rival_trainers.h, tools/pokemon_world/rival_trainers.py) is raised so the rival's
 // strongest Pokémon matches the visitor's strongest: the whole team moves up by the same number of
 // levels, evolves the way it would have by then (by level), and relearns its level-up moves unless the
-// battle gives it set moves. Teams are only ever raised, never lowered; a player who started in the
+// battle gives it set moves (a team under Lv. 30 raised 20 levels or more relearns them all the same). Teams are only ever raised, never lowered; a player who started in the
 // region fights the original teams. Evil team admins' and bosses' battles are raised the same way
-// (src/pw_ace_gimmicks.c lists them). The Options menu's VISITOR BATTLES: ORIGINAL turns all this off.
+// (src/pw_ace_gimmicks.c lists them), and so is every region's Gym Leaders'. The Options menu's VISITOR BATTLES: ORIGINAL turns all this off.
 
 #include "global.h"
 #include "battle_setup.h"
@@ -101,6 +101,9 @@ void PW_ScaleRivalParty(u16 trainerId, struct Pokemon *party, u32 count, const s
     for (i = 0; i < count; i++)
     {
         u32 level = min((u32)GetMonData(&party[i], MON_DATA_LEVEL) + delta, (u32)MAX_LEVEL);
-        RaiseMon(&party[i], level, trainer->party[monIndices[i]].moves[0] != MOVE_NONE);
+        u32 own = GetMonData(&party[i], MON_DATA_LEVEL);
+        // set moves are kept, but not an early team's (Brock's Tackle) raised far past them
+        bool32 keep = trainer->party[monIndices[i]].moves[0] != MOVE_NONE && !(own < 30 && level >= own + 20);
+        RaiseMon(&party[i], level, keep);
     }
 }

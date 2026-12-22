@@ -107,7 +107,7 @@ JubilifeCity_PokemonSchool_EventScript_BarryScene::
 	releaseall
 	end
 
-JubilifeCity_PokemonSchool_Text_Barry:
+JubilifeCity_PokemonSchool_Text_Barry::
 	.string "{RIVAL}: Hey, {PLAYER}!\n"
 	.string "Did you come to study, too?\p"
 	.string "I went ahead and memorized everything\n"

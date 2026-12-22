@@ -6,6 +6,7 @@
 // Decisions: the "Region Entry Story Map" doc (Q1 visitors, Q3 early gates).
 
 #include "global.h"
+#include "battle_setup.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -26,10 +27,12 @@
 #include "string_util.h"
 #include "strings.h"
 #include "constants/flags.h"
+#include "constants/opponents.h"
 #include "constants/vars.h"
 #include "unova_time_skip.h"
 #include "data/pw_visitor_johto.h"
 #include "data/pw_visitor_hoenn.h"
+#include "data/pw_visitor_sinnoh.h"
 #include "data/bw_visitor_chapters.h"   // tools/pokemon_world/bw/visitor_chapters.py
 
 static const u16 sVisitorFlags[] =
@@ -62,10 +65,8 @@ static const u8 *const sRegionNames[] =
     [REGION_GALAR]  = COMPOUND_STRING("GALAR"),
 };
 
-// Sinnoh's story counter (VAR_SINNOH_STORY) for a visitor: the Eterna Galactic building is done (28).
-// Both ways in (Veilstone's roof, Canalave's harbour) come after it, and the counter doesn't move
-// again until Canalave's library (31), so the library meeting and everything after it still play.
-#define SINNOH_VISITOR_STORY 28
+// Sinnoh's story counter (VAR_SINNOH_STORY) for a visitor: Rowan's lab comes first (8), whichever way they came in
+#define SINNOH_VISITOR_STORY 8
 
 static void RaiseVar(u16 var, u16 value)
 {
@@ -372,19 +373,128 @@ bool8 PW_HasAllHoennBadges(void)
     return PW_CountBadges(REGION_HOENN) >= 8;
 }
 
+// ---- Sinnoh, likewise (src/data/pw_visitor_sinnoh.h)
+static bool32 SinnohChapterDone(u32 c)
+{
+    u16 id = sSinnohChapters[c].id;
+
+    if (sSinnohChapters[c].kind == SINNOH_VAR)
+        return VarGet(id) >= sSinnohChapters[c].done;
+    if (c < SINNOH_LIBRARY && VarGet(VAR_SINNOH_STORY) >= 31)
+        return TRUE;        // (a save that was past the library before the chapters came in)
+    return sSinnohChapters[c].kind == SINNOH_FLAG ? FlagGet(id) : HasTrainerBeenFought(id);
+}
+
+// specialvar: the chapter a visitor is playing, or SINNOH_CHAPTERS when nothing is held back
+u16 PW_VisitorSinnohChapter(void)
+{
+    u32 c;
+
+    if (!PW_IsVisitor(REGION_SINNOH))
+        return SINNOH_CHAPTERS;
+    for (c = 0; c < SINNOH_CHAPTERS; c++)
+        if (!SinnohChapterDone(c))
+            break;
+    return c;
+}
+
+// specialvar: is VAR_0x8004's chapter still to come? (the maps' SNVis blocks: sn_visitor_waits)
+bool8 PW_VisitorSinnohWaits(void)
+{
+    return gSpecialVar_0x8004 > PW_VisitorSinnohChapter();
+}
+
+static bool32 SinnohScriptWaits(const u8 *script)
+{
+    u32 i;
+
+    if (script == NULL || !PW_IsVisitor(REGION_SINNOH))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sSinnohScripts); i++)
+        if (sSinnohScripts[i].script == script)
+            return sSinnohScripts[i].chapter > PW_VisitorSinnohChapter();
+    return FALSE;
+}
+
+static bool32 SinnohHidesObject(const struct ObjectEventTemplate *template)
+{
+    u32 i;
+
+    if (!PW_IsVisitor(REGION_SINNOH))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sSinnohFlags); i++)
+        if (sSinnohFlags[i].flag == template->flagId)
+            return sSinnohFlags[i].chapter > PW_VisitorSinnohChapter();
+    return FALSE;
+}
+
+// On every map load in Sinnoh: Twinleaf's opening is a new Trainer's, not theirs, and Roark is in his Gym
+static void UpdateSinnohVisitor(void)
+{
+    static const u16 sOpening[] =
+    {
+        FLAG_HIDE_LAKE_VERITY_ROWAN, FLAG_HIDE_PLAYER_ROOM_BARRY, FLAG_HIDE_RIVAL_ROOM_BARRY, FLAG_HIDE_HOME_BARRYS_MOM,
+        FLAG_HIDE_ROUTE201_BARRY, FLAG_HIDE_ROUTE201_ROWAN, FLAG_HIDE_SANDGEM_BARRY, FLAG_HIDE_SANDGEM_DAWN,
+        FLAG_HIDE_SANDGEM_ROWAN, FLAG_HIDE_ROUTE202_DAWN, FLAG_HIDE_MINE_ROARK,
+    };
+    u32 i, story = VarGet(VAR_SINNOH_STORY);
+
+    for (i = 0; i < ARRAY_COUNT(sOpening); i++)
+        FlagSet(sOpening[i]);
+    FlagClear(FLAG_HIDE_GYM_ROARK);
+
+    // a visitor from when the story began after Eterna, who hasn't been through its Galactic building
+    if (story == 28 && !FlagGet(FLAG_HIDE_ETERNA_GALACTIC))
+        VarSet(VAR_SINNOH_STORY, SINNOH_VISITOR_STORY);
+    // Barry beaten on Route 203: Team Galactic turns up in Jubilife (Roark's Gym is open, whenever they like)
+    else if (story == 17 || story == 18)
+        VarSet(VAR_SINNOH_STORY, 19);
+    story = VarGet(VAR_SINNOH_STORY);
+
+    // people the original's own scenes would have brought on, or sent away
+    if (story == 12)
+        FlagClear(FLAG_HIDE_JUBILIFE_DAWN);
+    else
+        FlagSet(FLAG_HIDE_JUBILIFE_DAWN);
+    if (story == 19)
+        FlagClear(FLAG_HIDE_JUBILIFE_GRUNTS);
+    else
+        FlagSet(FLAG_HIDE_JUBILIFE_GRUNTS);
+    if (story < 22)
+        FlagSet(FLAG_HIDE_WINDWORKS_LOOKER);
+    if (story < 21)
+        FlagSet(FLAG_HIDE_MEADOW_GRUNTS);
+    if (story == 24)
+        FlagClear(FLAG_HIDE_ETERNA_BARRY);
+    if (story < 25)
+        FlagSet(FLAG_HIDE_ETERNA_STATUE);
+}
+
+bool8 PW_HasAllSinnohBadges(void)
+{
+    return PW_CountBadges(REGION_SINNOH) >= 8;
+}
+
+// specialvar: Rowan's gift, the Pokétch
+bool8 PW_VisitorNeedsPoketch(void)
+{
+    return GetCurrentRegion() == REGION_SINNOH && PW_IsVisitor(REGION_SINNOH) && !FlagGet(FLAG_SN_RECEIVED_POKENAV);
+}
+
 // specialvar: Birch's gift, the PokéNav
 bool8 PW_VisitorNeedsPokenav(void)
 {
     return GetCurrentRegion() == REGION_HOENN && PW_IsVisitor(REGION_HOENN) && !FlagGet(FLAG_RECEIVED_POKENAV);
 }
 
-// specialvar: whose welcome it is: Johto's by PW_VisitorJohtoKind (1-3), 4 Hoenn's, 0 the common one
+// specialvar: whose welcome it is: Johto's by PW_VisitorJohtoKind (1-3), 4 Hoenn's, 5 Sinnoh's, 0 the common one
 u16 PW_VisitorWelcomeKind(void)
 {
     switch (GetCurrentRegion())
     {
     case REGION_JOHTO: return PW_VisitorJohtoKind();
     case REGION_HOENN: return 4;
+    case REGION_SINNOH: return 5;
     default:           return 0;
     }
 }
@@ -396,7 +506,7 @@ bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
     s32 cur;
     u16 flag = template->flagId;
 
-    if (JohtoHidesObject(template) || HoennHidesObject(template))
+    if (JohtoHidesObject(template) || HoennHidesObject(template) || SinnohHidesObject(template))
         return TRUE;
     if (flag < FLAG_UNOVA_START + 0x1F0 || flag > FLAG_UNOVA_START + 0x400)
         return FALSE;
@@ -418,7 +528,7 @@ bool32 PW_VisitorScriptDormant(const u8 *script)
     u32 i, key;
     s32 cur;
 
-    if (JohtoScriptWaits(script) || HoennScriptWaits(script))
+    if (JohtoScriptWaits(script) || HoennScriptWaits(script) || SinnohScriptWaits(script))
         return TRUE;
     if (script == NULL || !Script_MatchesCallNative(script, Script_BwScript, FALSE))
         return FALSE;
@@ -465,7 +575,7 @@ static void CountEarlyGatesAsDone(enum Region region)
         RaiseVar(VAR_OLDALE_TOWN_STATE, 1);
         break;
     case REGION_SINNOH:
-        // Route 201's grass lets them through, and the story counter is where they landed
+        // Route 201's grass lets them through, and the story starts at Rowan's lab
         VarSet(VAR_SINNOH_HAS_POKEMON, 1);
         RaiseVar(VAR_SINNOH_STORY, SINNOH_VISITOR_STORY);
         break;
@@ -500,6 +610,8 @@ void PW_UpdateVisitor(void)
         UpdateJohtoVisitor();
     if (region == REGION_HOENN && FlagGet(FLAG_PW_VISITOR_HOENN))
         UpdateHoennVisitor();
+    if (region == REGION_SINNOH && FlagGet(FLAG_PW_VISITOR_SINNOH))
+        UpdateSinnohVisitor();
     if (flag == 0 || FlagGet(flag) || region == PW_GetStartRegion())
         return;
     // Not during a new game's intro, before the first Pokémon. (Or a Pokémon in the party: a save that
@@ -512,6 +624,8 @@ void PW_UpdateVisitor(void)
         UpdateJohtoVisitor();
     if (region == REGION_HOENN)
         UpdateHoennVisitor();
+    if (region == REGION_SINNOH)
+        UpdateSinnohVisitor();
 }
 
 // The starter bag (ChooseStarter, CB2_GiveStarter) offers grass, fire, water: 0, 1, 2. Each region keeps
@@ -604,6 +718,8 @@ static const struct VisitorWelcome sWelcomes[] =
      FLAG_VISITED_NEWBARK_TOWN, COMPOUND_STRING("PROF. ELM"), COMPOUND_STRING("NEW BARK TOWN")},
     {REGION_HOENN, FLAG_PW_VISITOR_WELCOME_HOENN, OBJ_EVENT_GFX_PROF_BIRCH, MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 6, 11,
      FLAG_VISITED_LITTLEROOT_TOWN, COMPOUND_STRING("PROF. BIRCH"), COMPOUND_STRING("LITTLEROOT TOWN")},
+    {REGION_SINNOH, FLAG_PW_VISITOR_WELCOME_SINNOH, OBJ_EVENT_GFX_SINNOH_ROWAN, MAP_SANDGEM_TOWN_POKEMON_LAB, 6, 11,
+     FLAG_SINNOH_VISITED_SANDGEM_TOWN, COMPOUND_STRING("PROF. ROWAN"), COMPOUND_STRING("SANDGEM TOWN")},
 };
 
 static EWRAM_DATA s16 sProfFromX = 0;
@@ -833,6 +949,39 @@ static bool32 TryHoennCall(void)
     return TRUE;
 }
 
+static bool32 TrySinnohCall(void)
+{
+    static const u8 *const sCalls[] =
+    {
+        PW_EventScript_SinnohCall4,
+        PW_EventScript_SinnohCall5,
+        PW_EventScript_SinnohCall6,
+        PW_EventScript_SinnohCall7,
+        PW_EventScript_SinnohCall8,
+        PW_EventScript_SinnohCall9,
+        PW_EventScript_SinnohCall10,
+        PW_EventScript_SinnohCall11,
+        PW_EventScript_SinnohCall12,
+        PW_EventScript_SinnohCall13,
+        PW_EventScript_SinnohCall14,
+        PW_EventScript_SinnohCall15,
+        PW_EventScript_SinnohCall16,
+    };
+    u32 chapter;
+
+    if (!PW_IsVisitor(REGION_SINNOH) || !FlagGet(FLAG_PW_VISITOR_STARTER_SINNOH) || !FlagGet(FLAG_SN_RECEIVED_POKENAV)
+     || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return FALSE;
+    chapter = PW_VisitorSinnohChapter();
+    if (chapter < SINNOH_JUBILIFE || FlagGet(FLAG_SN_GAME_CLEAR)
+     || GetHint(FLAG_PW_SINNOH_HINT_START) >= chapter - 1)          // (chapter - 1: 16 of them don't fit in 4 bits)
+        return FALSE;
+    SetHint(FLAG_PW_SINNOH_HINT_START, chapter - 1);
+    PW_CallOnDevice(DEVICE_POKETCH);
+    ScriptContext_SetupScript(sCalls[chapter - SINNOH_JUBILIFE]);
+    return TRUE;
+}
+
 bool8 PW_TryVisitorCall(void)
 {
     static const u8 *const sCalls[] =
@@ -845,6 +994,8 @@ bool8 PW_TryVisitorCall(void)
 
     if (GetCurrentRegion() == REGION_HOENN)
         return TryHoennCall();
+    if (GetCurrentRegion() == REGION_SINNOH)
+        return TrySinnohCall();
     if (GetCurrentRegion() != REGION_JOHTO || !PW_IsVisitor(REGION_JOHTO) || !FlagGet(FLAG_PW_VISITOR_STARTER_JOHTO)
      || !FlagGet(FLAG_HNS_RECEIVED_POKENAV) || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return FALSE;

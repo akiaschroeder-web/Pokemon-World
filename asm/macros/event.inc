@@ -3054,6 +3054,13 @@
 
 	@ Proyecto Sinnoh: movimientos de escena calculados al vuelo (ver src/sinnoh_scene.c).
 	@ El NPC anda hasta quedar junto al jugador y lo mira.
+	@ Pokémon World: a Sinnoh scene whose chapter (src/data/pw_visitor_sinnoh.h, by number) a visitor hasn't reached
+	.macro sn_visitor_waits chapter:req, dest:req
+	setvar VAR_0x8004, \chapter
+	specialvar VAR_RESULT, PW_VisitorSinnohWaits
+	goto_if_eq VAR_RESULT, TRUE, \dest
+	.endm
+
 	.macro sn_walktoplayer localid:req, speed=SN_SPEED_NORMAL, flags=0, buf=0
 	.if \localid >= 0x4000
 	copyvar VAR_0x8004, \localid

@@ -8,6 +8,7 @@ MtCoronet_1F_North_Room1_OnTransitionSN:
 
 MtCoronet_1F_North_Room1_EventScript_SNVis_FOG_GRUNTS:
 	setflag FLAG_SN_HIDE_FOG_GRUNTS
+	sn_visitor_waits 9, MtCoronet_1F_North_Room1_EventScript_SNVis_FOG_GRUNTS_End @ Pokémon World: SINNOH_VEILSTONE
 	goto_if_unset FLAG_SINNOH_BADGE02_GET, MtCoronet_1F_North_Room1_EventScript_SNVis_FOG_GRUNTS_End
 	goto_if_ge VAR_SINNOH_STORY, 33, MtCoronet_1F_North_Room1_EventScript_SNVis_FOG_GRUNTS_End
 	clearflag FLAG_SN_HIDE_FOG_GRUNTS

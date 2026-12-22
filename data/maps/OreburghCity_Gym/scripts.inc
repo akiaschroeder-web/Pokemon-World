@@ -18,6 +18,7 @@ OreburghCity_Gym_EventScript_RoarkDefeated::
 	setflag FLAG_SN_DEFEATED_RUSTBORO_GYM
 	setvar VAR_0x8008, 1
 	call Common_EventScript_SetGymTrainers
+	goto_if_set FLAG_PW_VISITOR_SINNOH, OreburghCity_Gym_EventScript_GiveTM @ Pokémon World: their story has its own order
 	setvar VAR_SINNOH_STORY, 19
 	clearflag FLAG_HIDE_JUBILIFE_GRUNTS
 	goto OreburghCity_Gym_EventScript_GiveTM

@@ -96,6 +96,7 @@ SandgemTown_EventScript_PlayerWalk13::
 	return
 
 SandgemTown_EventScript_Rowan::
+	goto_if_set FLAG_PW_VISITOR_SINNOH, PW_EventScript_SinnohMeetBarry @ Pokémon World
 	lockall
 	goto_if_ne VAR_SINNOH_STORY, 9, SandgemTown_EventScript_RowanEnd
 	call Sinnoh_EventScript_BufferCounterpartName

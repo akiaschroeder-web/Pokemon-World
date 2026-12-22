@@ -23,13 +23,7 @@ SandgemLab_EventScript_VisitorScene::
 	waitmovement 0
 	applymovement LOCALID_SANDGEM_LAB_ROWAN, PW_Movement_ProfWalkDown5
 	waitmovement 0
-	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
-	msgbox SandgemLab_Text_VisitorGreeting, MSGBOX_DEFAULT
-	closemessage
-	call PW_EventScript_VisitorStarter
-	msgbox SandgemLab_Text_VisitorFarewell, MSGBOX_DEFAULT
-	releaseall
-	end
+	goto PW_EventScript_SinnohVisitorLab @ (data/scripts/pw_visitor_sinnoh.inc)
 
 SandgemLab_OnTransition:
 	call SandgemLab_EventScript_CheckVisitor
@@ -100,6 +94,8 @@ SandgemLab_EventScript_Rowan::
 	faceplayer
 	goto_if_set FLAG_SN_GAME_CLEAR, SandgemLab_EventScript_SNRowanDex
 SandgemLab_EventScript_RowanNormal:
+	goto_if_set FLAG_PW_VISITOR_SINNOH, PW_EventScript_SinnohRowanTalk @ Pokémon World
+SandgemLab_EventScript_RowanPw::
 	msgbox SandgemLab_Text_RowanAdvice, MSGBOX_DEFAULT
 	release
 	end
@@ -608,21 +604,3 @@ SandgemLab_Text_SNRadar2:
 	.string "I’m sure it will be useful for your goal\n"
 	.string "of filling the National POKéDEX.$"
 
-SandgemLab_Text_VisitorGreeting:
-	.string "ROWAN: Hm. So you are the TRAINER who\n"
-	.string "came here from {STR_VAR_1}.\p"
-	.string "I am ROWAN. I study POKéMON, and\n"
-	.string "evolution in particular.\p"
-	.string "Every TRAINER who sets out on a journey\n"
-	.string "in SINNOH is entrusted with a POKéMON\l"
-	.string "from this laboratory.\p"
-	.string "That you began elsewhere changes\n"
-	.string "nothing. If you are to travel SINNOH,\l"
-	.string "you will do so with one of these.\p"
-	.string "Choose.$"
-
-SandgemLab_Text_VisitorFarewell:
-	.string "ROWAN: Good. Raise it well.\p"
-	.string "The POKéMON of SINNOH have much to\n"
-	.string "teach a TRAINER from abroad.\p"
-	.string "See that you learn it.$"

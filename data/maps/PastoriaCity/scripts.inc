@@ -136,6 +136,7 @@ PastoriaCity_EventScript_SNBarryGuard::
 
 PastoriaCity_EventScript_SNVis_PAST_BARRY:
 	setflag FLAG_SN_HIDE_PAST_BARRY
+	sn_visitor_waits 10, PastoriaCity_EventScript_SNVis_PAST_BARRY_End @ Pokémon World: SINNOH_PASTORIA
 	goto_if_unset FLAG_SINNOH_BADGE04_GET, PastoriaCity_EventScript_SNVis_PAST_BARRY_End
 	goto_if_defeated TRAINER_SN_BARRY_1, PastoriaCity_EventScript_SNVis_PAST_BARRY_End
 	goto_if_defeated TRAINER_SN_BARRY_2, PastoriaCity_EventScript_SNVis_PAST_BARRY_End
@@ -256,6 +257,7 @@ PastoriaCity_EventScript_SNPASTORIACITYBARRY_T2_P:
 
 PastoriaCity_EventScript_SNVis_PAST_GRUNT:
 	setflag FLAG_SN_HIDE_PAST_GRUNT
+	sn_visitor_waits 10, PastoriaCity_EventScript_SNVis_PAST_GRUNT_End @ Pokémon World: SINNOH_PASTORIA
 	goto_if_unset FLAG_SINNOH_BADGE05_GET, PastoriaCity_EventScript_SNVis_PAST_GRUNT_End
 	goto PastoriaCity_EventScript_SNVis_PAST_GRUNT_End
 	clearflag FLAG_SN_HIDE_PAST_GRUNT
@@ -304,6 +306,7 @@ PastoriaCity_Text_SNGrunt3:
 
 PastoriaCity_EventScript_SNVis_PAST_WAKE_A:
 	setflag FLAG_SN_HIDE_PAST_WAKE_A
+	sn_visitor_waits 10, PastoriaCity_EventScript_SNVis_PAST_WAKE_A_End @ Pokémon World: SINNOH_PASTORIA
 	goto_if_unset FLAG_SINNOH_BADGE05_GET, PastoriaCity_EventScript_SNVis_PAST_WAKE_A_End
 	goto_if_set FLAG_SN_PAST_WAKE_A, PastoriaCity_EventScript_SNVis_PAST_WAKE_A_End
 	clearflag FLAG_SN_HIDE_PAST_WAKE_A

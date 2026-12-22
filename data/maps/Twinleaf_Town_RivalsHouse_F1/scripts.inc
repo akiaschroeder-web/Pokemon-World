@@ -2,6 +2,7 @@ Twinleaf_Town_RivalsHouse_F1_MapScripts::
 	.byte 0
 
 Twinleaf_Town_RivalsHouse_F1_EventScript_PtNpc1::
+	goto_if_set FLAG_PW_VISITOR_SINNOH, PW_EventScript_SinnohBarrysMom @ Pokémon World
 	lock
 	faceplayer
 	goto_if_lt VAR_SINNOH_STORY, 2, Twinleaf_Town_RivalsHouse_F1_EventScript_PtNpc1_S0

@@ -44,7 +44,7 @@ TwinleafTown_EventScript_PtNpc3::
 	msgbox TwinleafTown_Text_PtNpc3, MSGBOX_NPC
 	end
 
-TwinleafTown_Text_PtNpc3:
+TwinleafTown_Text_PtNpc3::
 	.string "Hiya, {PLAYER}. {RIVAL} was looking for\n"
 	.string "you.\p"
 	.string "I think he's home now. Why don't you go\n"

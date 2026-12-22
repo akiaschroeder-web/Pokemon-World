@@ -118,6 +118,25 @@ extern const u8 Route103_Text_MayLetsBattle[],
     MatchCall_Text_MrStone6[];
 
 extern const u8 PW_Megas_Text_Gift21[], RustboroCity_Text_DevelopedNewPokenavFeature[];
+extern const u8 JubilifeCity_Text_PtNpc2[],
+    JubilifeCity_Text_SNJAskD[],
+    JubilifeCity_Text_SNJAskL[],
+    JubilifeCity_Text_SNJManyD[],
+    JubilifeCity_Text_SNJManyL[],
+    JubilifeCity_Text_SNJFewD[],
+    JubilifeCity_Text_SNJFewL[],
+    JubilifeCity_Text_SNJFollowD[],
+    JubilifeCity_Text_SNJFollowL[],
+    JubilifeCity_Text_SNJRivalD[],
+    JubilifeCity_Text_SNJRivalL[],
+    JubilifeCity_PokemonSchool_Text_Barry[],
+    Route203_Text_BarryIntro[],
+    Route203_Text_BarryDefeat[],
+    Route203_Text_BarryAfter[],
+    CanalaveCity_Text_SNComeToLibrary[],
+    OreburghCity_Text_PtNpc4[],
+    TwinleafTown_Text_PtNpc3[];
+
 static const struct VisitorLine sVisitorLines[] =
 {
     // Petalburg Gym: Norman
@@ -583,6 +602,105 @@ static const struct VisitorLine sVisitorLines[] =
         "{PLAYER}, but one of these days, I'll\l"
         "catch up to you!"), REGION_HOENN, CHAR_NONE, FLAG_DEFEATED_WALLY_MAUVILLE},
 
+    // Sinnoh: the lines that took the player for Twinleaf's own (whole scenes are in data/scripts/pw_visitor_sinnoh.inc)
+    {JubilifeCity_Text_PtNpc2, COMPOUND_STRING(
+        "Hiya, where'd you come from?\p"
+        "...\p"
+        "Whoa, all the way from another\n"
+        "region?! Welcome to Sinnoh!\p"
+        "JUBILIFE CITY is the biggest city\n"
+        "we've got. Don't get lost!"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJAskD, COMPOUND_STRING(
+        "Dawn: {PLAYER}! You made it! Are you\n"
+        "getting along with your new\l"
+        "POKéMON?"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJAskL, COMPOUND_STRING(
+        "Lucas: Hey, {PLAYER}! You made it!\n"
+        "How are you and your new POKéMON\l"
+        "doing?"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJManyD, COMPOUND_STRING(
+        "Wow! You've got {STR_VAR_1}\n"
+        "POKéMON with you! I bet some of\l"
+        "them have never been seen in\l"
+        "Sinnoh!"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJManyL, COMPOUND_STRING(
+        "Whoa! {STR_VAR_1} POKéMON! I've\n"
+        "only read about some of these!"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJFewD, COMPOUND_STRING(
+        "You're traveling light! I guess\n"
+        "that's what an experienced Trainer\l"
+        "looks like."), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJFewL, COMPOUND_STRING(
+        "You travel light, huh? You must be\n"
+        "really sure of your team."), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJFollowD, COMPOUND_STRING(
+        "Oh, are you looking for {RIVAL}? I\n"
+        "think I saw where he went!\p"
+        "Come on, I'll show you around on\n"
+        "the way!"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJFollowL, COMPOUND_STRING(
+        "Oh, you're looking for {RIVAL}? I\n"
+        "saw him run past!\p"
+        "Come on, I'll show you the way."), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJRivalD, COMPOUND_STRING(
+        "{RIVAL} went in earlier. The blond\n"
+        "boy with the scarf, right? He\l"
+        "nearly ran me over!\p"
+        "He could still be in there. OK, bye\n"
+        "now!"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_Text_SNJRivalL, COMPOUND_STRING(
+        "{RIVAL} went in earlier. The blond\n"
+        "guy with the scarf, right? He\l"
+        "nearly ran me over!\p"
+        "He might still be in there. OK, see\n"
+        "you around!"), REGION_SINNOH, CHAR_NONE, 0},
+    {JubilifeCity_PokemonSchool_Text_Barry, COMPOUND_STRING(
+        "{RIVAL}: Hey! It's you! {PLAYER}, my\n"
+        "rival from far away!\p"
+        "Did you come to study, too? I\n"
+        "already memorized everything on the\l"
+        "blackboard!\p"
+        "So, what brings you? Huh? You've\n"
+        "got something for me?"), REGION_SINNOH, CHAR_NONE, 0},
+    {Route203_Text_BarryIntro, COMPOUND_STRING(
+        "{RIVAL}: {PLAYER}! There you are!\n"
+        "I've been waiting forever! At least\l"
+        "a minute!\p"
+        "I said you were my rival, right?\n"
+        "But we've never even battled!\p"
+        "Show me how they battle where you\n"
+        "come from!"), REGION_SINNOH, CHAR_NONE, 0},
+    {Route203_Text_BarryDefeat, COMPOUND_STRING(
+        "Waah! So that's how strong the\n"
+        "world is?!"), REGION_SINNOH, CHAR_NONE, 0},
+    {CanalaveCity_Text_SNComeToLibrary, COMPOUND_STRING(
+        "{RIVAL}: Hey! That’s the Mine Badge!\n"
+        "Good going!\p"
+        "I bet you’ve got a whole pile of\n"
+        "Badges from back home, too.\p"
+        "Doesn’t matter! I’m still going to be\n"
+        "tougher than you! You’ll see!\p"
+        "Anyway, {PLAYER}, come with me to the\n"
+        "library."), REGION_SINNOH, CHAR_NONE, 0},
+    {Route203_Text_BarryAfter, COMPOUND_STRING(
+        "{RIVAL}: OK! I get it now! If I can\n"
+        "beat you, I can beat anybody!\p"
+        "So don't you dare lose to anyone\n"
+        "before I get to you! That's an\l"
+        "order from your rival!\p"
+        "First, I'm taking on the Oreburgh\n"
+        "City POKéMON Gym! I'm gonna toughen\l"
+        "up for that, totally!"), REGION_SINNOH, CHAR_NONE, 0},
+    {OreburghCity_Text_PtNpc4, COMPOUND_STRING(
+        "Some twitchy, impatient kid came\n"
+        "running out of the Gym earlier. He\l"
+        "almost knocked me over!"), REGION_SINNOH, CHAR_NONE, 0},
+    {TwinleafTown_Text_PtNpc3, COMPOUND_STRING(
+        "Hiya! We don't get many visitors in\n"
+        "Twinleaf Town.\p"
+        "If you met a kid in a big hurry,\n"
+        "that was {RIVAL}. He lives here.\l"
+        "When he stands still, that is."), REGION_SINNOH, CHAR_NONE, 0},
     // Canalave library (Sinnoh)
     {CanalaveCity_Library_F3_Text_SNLEveryone, COMPOUND_STRING(
         "Rowan: Hm! Everyone's here finally.\n"

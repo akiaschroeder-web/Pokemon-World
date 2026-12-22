@@ -18,6 +18,7 @@ Route209_Access_OnTransitionSN:
 
 Route209_Access_EventScript_SNVis_R209_BARRY:
 	setflag FLAG_SN_HIDE_R209_BARRY
+	sn_visitor_waits 9, Route209_Access_EventScript_SNVis_R209_BARRY_End @ Pokémon World: SINNOH_VEILSTONE
 	goto_if_unset FLAG_SINNOH_BADGE03_GET, Route209_Access_EventScript_SNVis_R209_BARRY_End
 	goto_if_defeated TRAINER_SN_BARRY_21, Route209_Access_EventScript_SNVis_R209_BARRY_End
 	goto_if_defeated TRAINER_SN_BARRY_22, Route209_Access_EventScript_SNVis_R209_BARRY_End

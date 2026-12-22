@@ -316,6 +316,9 @@ CanalaveCity_OnTransitionSN:
 
 CanalaveCity_EventScript_SNVis_CANAL_BARRY:
 	setflag FLAG_SN_HIDE_CANAL_BARRY
+	sn_visitor_waits 12, CanalaveCity_EventScript_SNVis_CANAL_BARRY_End @ Pokémon World: SINNOH_LIBRARY
+	call_if_set FLAG_PW_VISITOR_SINNOH, PW_EventScript_SinnohPastByron @ (he stops them on their way to the Gym)
+	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_SNVis_CANAL_BARRY_End
 	goto_if_defeated TRAINER_SN_BARRY_4, CanalaveCity_EventScript_SNVis_CANAL_BARRY_End
 	goto_if_defeated TRAINER_SN_BARRY_5, CanalaveCity_EventScript_SNVis_CANAL_BARRY_End
 	goto_if_defeated TRAINER_SN_BARRY_6, CanalaveCity_EventScript_SNVis_CANAL_BARRY_End
@@ -617,7 +620,7 @@ CanalaveCity_EventScript_SNLucasTalk:
 	msgbox CanalaveCity_Text_SNLucasTalk, MSGBOX_DEFAULT
 	return
 
-CanalaveCity_Text_SNComeToLibrary:
+CanalaveCity_Text_SNComeToLibrary:: @ Pokémon World (pw_visitor_lines.h)
 	.string "{RIVAL}: Hey! That’s the Mine Badge!\n"
 	.string "Good going!\p"
 	.string "You’re tough enough to consider\n"
@@ -662,6 +665,7 @@ CanalaveCity_Text_SNLucasWonder:
 
 CanalaveCity_EventScript_SNVis_CANAL_GYM_BARRY:
 	setflag FLAG_SN_HIDE_CANAL_GYM_BARRY
+	sn_visitor_waits 12, CanalaveCity_EventScript_SNVis_CANAL_GYM_BARRY_End @ Pokémon World: SINNOH_LIBRARY
 	goto_if_unset FLAG_SINNOH_BADGE06_GET, CanalaveCity_EventScript_SNVis_CANAL_GYM_BARRY_End
 	goto_if_ge VAR_SINNOH_STORY, 31, CanalaveCity_EventScript_SNVis_CANAL_GYM_BARRY_End
 	goto_if_set FLAG_SN_CANAL_BARRY_GYM_DONE, CanalaveCity_EventScript_SNVis_CANAL_GYM_BARRY_End

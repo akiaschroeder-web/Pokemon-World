@@ -158,6 +158,7 @@ SolaceonTown_OnTransitionSN:
 
 SolaceonTown_EventScript_SNVis_SOL_BARRY:
 	setflag FLAG_SN_HIDE_SOL_BARRY
+	sn_visitor_waits 9, SolaceonTown_EventScript_SNVis_SOL_BARRY_End @ Pokémon World: SINNOH_VEILSTONE
 	goto_if_set FLAG_SN_SOLACEON_BARRY, SolaceonTown_EventScript_SNVis_SOL_BARRY_End
 	clearflag FLAG_SN_HIDE_SOL_BARRY
 SolaceonTown_EventScript_SNVis_SOL_BARRY_End:

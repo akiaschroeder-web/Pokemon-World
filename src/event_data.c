@@ -196,6 +196,8 @@ u16 *GetVarPointer(u16 id)
     else if (id >= TESTING_VARS_START)
         return &sTestVars[id - TESTING_VARS_START];
 #endif // TESTING
+    else if (id > SPECIAL_VARS_END)
+        return NULL;   // Pokémon World: a warp command without coordinates asks for -1 (it read past the table: a crash, or not, by build)
     else
         return gSpecialVars[id - SPECIAL_VARS_START];
 }

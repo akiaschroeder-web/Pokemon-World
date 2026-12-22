@@ -42,6 +42,7 @@ CelesticTown_OnTransitionSN:
 CelesticTown_EventScript_SNVis_CEL_GRUNT:
 	setflag FLAG_SN_HIDE_CEL_ELDER_OUT
 	setflag FLAG_SN_HIDE_CEL_GRUNT
+	sn_visitor_waits 11, CelesticTown_EventScript_SNVis_CEL_GRUNT_End @ Pokémon World: SINNOH_CELESTIC
 	goto_if_unset FLAG_SINNOH_BADGE05_GET, CelesticTown_EventScript_SNVis_CEL_GRUNT_End
 	goto_if_defeated TRAINER_SN_GRUNT_31, CelesticTown_EventScript_SNVis_CEL_GRUNT_End
 	clearflag FLAG_SN_HIDE_CEL_GRUNT
@@ -92,7 +93,13 @@ CelesticTown_EventScript_SNCEL_GRUNT_Post:
 CelesticTown_EventScript_SNVis_CEL_CYNTHIA:
 	setflag FLAG_SN_HIDE_CEL_CYNTHIA
 	goto_if_not_defeated TRAINER_SN_CYRUS_1, CelesticTown_EventScript_SNVis_CEL_CYNTHIA_End
+	goto_if_set FLAG_PW_VISITOR_SINNOH, CelesticTown_EventScript_SNVis_CEL_CYNTHIA_Visitor @ Pokémon World: Byron may be beaten already
 	goto_if_set FLAG_SINNOH_BADGE06_GET, CelesticTown_EventScript_SNVis_CEL_CYNTHIA_End
+	clearflag FLAG_SN_HIDE_CEL_CYNTHIA
+	return
+CelesticTown_EventScript_SNVis_CEL_CYNTHIA_Visitor:
+	specialvar VAR_RESULT, PW_VisitorSinnohChapter
+	goto_if_ne VAR_RESULT, 12, CelesticTown_EventScript_SNVis_CEL_CYNTHIA_End
 	clearflag FLAG_SN_HIDE_CEL_CYNTHIA
 CelesticTown_EventScript_SNVis_CEL_CYNTHIA_End:
 	return

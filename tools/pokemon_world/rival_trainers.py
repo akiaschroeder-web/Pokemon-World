@@ -2,7 +2,8 @@
 the "Region Entry Story Map" doc's Q5). Run from the repo root; writes src/data/pw_rival_trainers.h.
 
 A rival battle is: Hoenn's May/Brendan, Sinnoh's Barry, FireRed's Blue (classes Rival Early/Late),
-Heart & Soul's Silver (TRAINER_CLASS_RIVAL), Unova's Cheren and Bianca, Galar's Hop."""
+Heart & Soul's Silver (TRAINER_CLASS_RIVAL), Unova's Cheren and Bianca (Hugh in Black 2, with
+Black 2's Gym Leaders and Team Plasma's bosses), Galar's Hop."""
 import re
 
 RULES = [
@@ -11,6 +12,9 @@ RULES = [
     ('src/data/trainers_frlg.party', 'REGION_KANTO', lambda i, n, c: c.startswith('Rival Early') or c.startswith('Rival Late')),
     ('src/data/trainers_hns.party', 'REGION_JOHTO', lambda i, n, c: c == 'TRAINER_CLASS_RIVAL'),
     ('src/data/trainers_unova.party', 'REGION_UNOVA', lambda i, n, c: n in ('Cheren', 'Bianca')),
+    # Black 2 (Unova's time skip): its Gym Leaders and Team Plasma's bosses too, which ace_gimmicks.py doesn't list
+    ('src/data/trainers_unova2.party', 'REGION_UNOVA', lambda i, n, c: c == 'TRAINER_CLASS_LEADER' or n in ('Hugh', 'Cheren', 'Bianca')
+        or (n == 'Colress' and i != 'TRAINER_B2_COLRESS_581') or (c == 'TRAINER_CLASS_TEAM_PLASMA_BW' and n in ('Ghetsis', 'Zinzolin', 'Shadow'))),
     ('src/data/trainers_swsh.party', 'REGION_GALAR', lambda i, n, c: n.upper() == 'HOP'),
 ]
 

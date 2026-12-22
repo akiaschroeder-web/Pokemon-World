@@ -842,6 +842,10 @@ gSpecials::
 	def_special PW_VisitorHoennChapter
 	def_special PW_VisitorNeedsPokenav
 	def_special PW_HasAllHoennBadges
+	def_special PW_VisitorSinnohChapter
+	def_special PW_VisitorSinnohWaits
+	def_special PW_VisitorNeedsPoketch
+	def_special PW_HasAllSinnohBadges
 	def_special PW_VisitorJuniperCallReady
 	def_special PW_VisitorWelcomeProfSpot
 	def_special PW_VisitorWelcomeDone

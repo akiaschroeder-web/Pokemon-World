@@ -338,6 +338,7 @@ HearthomeCity_EventScript_SNVis_KEIRA_End:
 
 HearthomeCity_EventScript_SNVis_GYM_BLOCK:
 	setflag FLAG_SN_HIDE_GYM_BLOCK
+	goto_if_set FLAG_PW_VISITOR_SINNOH, HearthomeCity_EventScript_SNVis_GYM_BLOCK_End @ Pokémon World: the Gym is open to a visitor
 	goto_if_set FLAG_SN_MET_FANTINA, HearthomeCity_EventScript_SNVis_GYM_BLOCK_End
 	goto_if_set FLAG_SINNOH_BADGE03_GET, HearthomeCity_EventScript_SNVis_GYM_BLOCK_End
 	clearflag FLAG_SN_HIDE_GYM_BLOCK

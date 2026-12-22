@@ -112,6 +112,7 @@ TwinleafTown_MainHouse_1F_Movement_SNLeave:
 	step_end
 
 TwinleafTown_MainHouse_1F_EventScript_Mom::
+	goto_if_set FLAG_PW_VISITOR_SINNOH, PW_EventScript_SinnohHost @ Pokémon World
 	lock
 	faceplayer
 	goto_if_unset FLAG_SN_GAME_CLEAR, TwinleafTown_MainHouse_1F_EventScript_SNMomNormal

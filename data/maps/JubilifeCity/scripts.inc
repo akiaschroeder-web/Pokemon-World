@@ -64,7 +64,7 @@ JubilifeCity_EventScript_PtNpc2::
 	msgbox JubilifeCity_Text_PtNpc2, MSGBOX_NPC
 	end
 
-JubilifeCity_Text_PtNpc2:
+JubilifeCity_Text_PtNpc2::
 	.string "Hiya, where'd you come from?\p"
 	.string "...\p"
 	.string "TWINLEAF TOWN, huh... It's a nice place.\n"
@@ -394,21 +394,21 @@ JubilifeCity_Text_SNJRivalL_Call:
 	msgbox JubilifeCity_Text_SNJRivalL, MSGBOX_DEFAULT
 	return
 
-JubilifeCity_Text_SNJAskD:
+JubilifeCity_Text_SNJAskD::
 	.string "Dawn: Hi, {PLAYER}! Are you catching\n"
 	.string "POKéMON?$"
-JubilifeCity_Text_SNJManyD:
+JubilifeCity_Text_SNJManyD::
 	.string "Wow! You’ve already got {STR_VAR_1}\n"
 	.string "POKéMON with you!\p"
 	.string "At that pace, your POKéDEX should be\n"
 	.string "full in no time at all!$"
-JubilifeCity_Text_SNJFewD:
+JubilifeCity_Text_SNJFewD::
 	.string "...Um...\p"
 	.string "I think you’d feel a lot safer if you\n"
 	.string "were to catch some more.\p"
 	.string "You know, like when you need to travel\n"
 	.string "to faraway places.$"
-JubilifeCity_Text_SNJFollowD:
+JubilifeCity_Text_SNJFollowD::
 	.string "Oh, I know! Don’t you think it’s better\n"
 	.string "to know more about POKéMON?\p"
 	.string "Sure it is! I know just the place.\p"
@@ -427,25 +427,25 @@ JubilifeCity_Text_SNJSchoolD:
 	.string "{PLAYER}, here it is. It’s the Trainers’\n"
 	.string "School.\p"
 	.string "The name says it all!$"
-JubilifeCity_Text_SNJRivalD:
+JubilifeCity_Text_SNJRivalD::
 	.string "I saw your friend {RIVAL} go in\n"
 	.string "earlier.\p"
 	.string "He could still be in there studying. OK,\n"
 	.string "bye now!$"
-JubilifeCity_Text_SNJAskL:
+JubilifeCity_Text_SNJAskL::
 	.string "Lucas: Hey, {PLAYER}! How many POKéMON\n"
 	.string "have you caught?$"
-JubilifeCity_Text_SNJManyL:
+JubilifeCity_Text_SNJManyL::
 	.string "Whoa! You already have {STR_VAR_1}\n"
 	.string "POKéMON with you!$"
-JubilifeCity_Text_SNJFewL:
+JubilifeCity_Text_SNJFewL::
 	.string "Huh? I think you should catch some\n"
 	.string "more.\p"
 	.string "It might be more of a challenge raising\n"
 	.string "a lot of POKéMON...\p"
 	.string "But it’s worth it. The more POKéMON you\n"
 	.string "have, the happier you’ll be.$"
-JubilifeCity_Text_SNJFollowL:
+JubilifeCity_Text_SNJFollowL::
 	.string "Hey, that’s right! Don’t you think it’s\n"
 	.string "better to know more about POKéMON?\p"
 	.string "Sure it is! There’s this great place for\n"
@@ -465,7 +465,7 @@ JubilifeCity_Text_SNJSchoolL:
 	.string "{PLAYER}, here we are. This is the\n"
 	.string "Trainers’ School.\p"
 	.string "The name says it all!$"
-JubilifeCity_Text_SNJRivalL:
+JubilifeCity_Text_SNJRivalL::
 	.string "Your pal {RIVAL} went in earlier. He\n"
 	.string "might still be studying in there.\p"
 	.string "OK, see you around!$"
@@ -534,6 +534,7 @@ JubilifeCity_Text_SNJInformMeOfAnyHappenings:
 	.string "You must inform me of any happenings!$"
 
 JubilifeCity_EventScript_PresidentScene::
+	goto_if_set FLAG_PW_VISITOR_SINNOH, PW_EventScript_SinnohPresident @ Pokémon World
 	lockall
 	applymovement LOCALID_JUBILIFE_PRESIDENT, Common_Movement_ExclamationMark
 	waitmovement 0

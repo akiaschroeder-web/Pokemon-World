@@ -104,15 +104,15 @@ Route203_Movement_BarryLeaves:
 	walk_fast_up
 	step_end
 
-Route203_Text_BarryIntro:
+Route203_Text_BarryIntro::
 	.string "{RIVAL}: Hey! {PLAYER}! Tell me you\n"
 	.string "got a little tougher!\p"
 	.string "Me? Do you even need to ask? Of course\n"
 	.string "I got tougher!\p"
 	.string "Come on! I’ll demonstrate it to you!$"
-Route203_Text_BarryDefeat:
+Route203_Text_BarryDefeat::
 	.string "Waah! What do you mean I lost?!$"
-Route203_Text_BarryAfter:
+Route203_Text_BarryAfter::
 	.string "{RIVAL}: Well, that’s it! That’s the\n"
 	.string "last time I’ll ever lose!\p"
 	.string "I’m going to be the world’s toughest\n"

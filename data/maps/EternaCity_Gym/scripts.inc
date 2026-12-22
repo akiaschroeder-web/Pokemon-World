@@ -14,6 +14,7 @@ EternaCity_Gym_EventScript_GardeniaDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE02_GET
+	goto_if_set FLAG_PW_VISITOR_SINNOH, EternaCity_Gym_EventScript_GiveTM @ Pokémon World: their story has its own order
 	setvar VAR_SINNOH_STORY, 27
 	goto EternaCity_Gym_EventScript_GiveTM
 	end

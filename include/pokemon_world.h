@@ -146,6 +146,7 @@ void PW_AfterVisitorStarter(void);           // special: after the visitor scene
 bool8 PW_TryVisitorCall(void);               // on a step: Elm calls a visitor as Johto's next chapter opens
 u16 PW_VisitorJohtoChapter(void);
 u16 PW_VisitorHoennChapter(void);
+u16 PW_VisitorSinnohChapter(void);
 bool8 PW_VisitorBufferTitle(void);           // {STR_VAR_2} home region, {STR_VAR_3} CHAMPION or TRAINER
 u16 PW_VisitorJohtoKind(void);               // 1 Indigo Champion, 2 has been to Kanto, 3 never
 enum PwDesign PW_GetPlayerDesign(void);

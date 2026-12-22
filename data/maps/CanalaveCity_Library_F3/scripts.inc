@@ -158,6 +158,7 @@ CanalaveCity_Library_F3_EventScript_SNGfxDawn:
 
 CanalaveCity_Library_F3_EventScript_SNVis_LIB_ROWAN:
 	setflag FLAG_SN_HIDE_LIB_ROWAN
+	sn_visitor_waits 12, CanalaveCity_Library_F3_EventScript_SNVis_LIB_ROWAN_End @ Pokémon World: SINNOH_LIBRARY
 	goto_if_unset FLAG_SINNOH_BADGE06_GET, CanalaveCity_Library_F3_EventScript_SNVis_LIB_ROWAN_End
 	goto_if_ge VAR_SINNOH_STORY, 31, CanalaveCity_Library_F3_EventScript_SNVis_LIB_ROWAN_End
 	clearflag FLAG_SN_HIDE_LIB_ROWAN

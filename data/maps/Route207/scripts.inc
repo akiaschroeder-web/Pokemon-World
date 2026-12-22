@@ -163,6 +163,7 @@ Route207_EventScript_SNGfxDawn:
 
 Route207_EventScript_SNVis_R207_COUNTERPART:
 	setflag FLAG_SN_HIDE_R207_COUNTERPART
+	sn_visitor_waits 5, Route207_EventScript_SNVis_R207_COUNTERPART_End @ Pokémon World: SINNOH_WINDWORKS
 	goto_if_unset FLAG_SINNOH_BADGE02_GET, Route207_EventScript_SNVis_R207_COUNTERPART_End
 	goto_if_set FLAG_SN_RECEIVED_VS_SEEKER, Route207_EventScript_SNVis_R207_COUNTERPART_End
 	clearflag FLAG_SN_HIDE_R207_COUNTERPART

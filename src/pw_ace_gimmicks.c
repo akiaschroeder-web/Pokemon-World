@@ -109,11 +109,12 @@ static const struct PwAceTrainer *FindAceTrainer(u16 trainerId, const struct Tra
     return NULL;
 }
 
-// An evil team admin's or boss's battle: raised for a visitor like the rivals (src/pw_rival_scaling.c)
+// An evil team admin's or boss's battle, or a Gym Leader's (every region; after PW_GetVisitorGymTeam's
+// rematch team): raised for a visitor like the rivals (src/pw_rival_scaling.c)
 enum Region PW_GetScaledVillainRegion(u16 trainerId, const struct Trainer *trainer)
 {
     const struct PwAceTrainer *ace = FindAceTrainer(trainerId, trainer);
-    return (ace != NULL && (ace->flags & PW_ACE_SCALE)) ? ace->region : REGION_NONE;
+    return (ace != NULL && (ace->flags & (PW_ACE_SCALE | PW_ACE_GYM))) ? ace->region : REGION_NONE;
 }
 
 static u32 GetPlayerTopLevel(void)

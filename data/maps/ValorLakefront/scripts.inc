@@ -109,6 +109,7 @@ ValorLakefront_EventScript_SNLakeDrained:
 
 ValorLakefront_EventScript_SNVis_VL_GRUNT:
 	setflag FLAG_SN_HIDE_VL_GRUNT
+	sn_visitor_waits 10, ValorLakefront_EventScript_SNVis_VL_GRUNT_End @ Pokémon World: SINNOH_PASTORIA
 	goto_if_unset FLAG_SINNOH_BADGE05_GET, ValorLakefront_EventScript_SNVis_VL_GRUNT_End
 	goto_if_defeated TRAINER_SN_GRUNT_40, ValorLakefront_EventScript_SNVis_VL_GRUNT_End
 	clearflag FLAG_SN_HIDE_VL_GRUNT

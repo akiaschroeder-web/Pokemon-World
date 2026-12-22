@@ -156,7 +156,7 @@ OreburghCity_EventScript_PtNpc4::
 	msgbox OreburghCity_Text_PtNpc4, MSGBOX_NPC
 	end
 
-OreburghCity_Text_PtNpc4:
+OreburghCity_Text_PtNpc4::
 	.string "Is that guy in front of the Gym your\n"
 	.string "friend?\p"
 	.string "He's sort of twitchy and impatient.$"
@@ -343,6 +343,7 @@ OreburghCity_EventScript_SNVis_ORE_BARRY_End:
 
 OreburghCity_EventScript_SNVis_ORE_BARRY_POST:
 	setflag FLAG_SN_HIDE_ORE_BARRY_POST
+	sn_visitor_waits 4, OreburghCity_EventScript_SNVis_ORE_BARRY_POST_End @ Pokémon World: SINNOH_JUBILIFE
 	goto_if_unset FLAG_SINNOH_BADGE01_GET, OreburghCity_EventScript_SNVis_ORE_BARRY_POST_End
 	goto_if_set FLAG_SN_ORE_BARRY_POST, OreburghCity_EventScript_SNVis_ORE_BARRY_POST_End
 	clearflag FLAG_SN_HIDE_ORE_BARRY_POST
