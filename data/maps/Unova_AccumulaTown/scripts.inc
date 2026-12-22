@@ -148,10 +148,12 @@ Unova_AccumulaTown_EventScript_Trigger0::
 	end
 
 Unova_AccumulaTown_EventScript_Trigger1::
+	call_if_set FLAG_PW_VISITOR_UNOVA, PW_EventScript_VisitorMeetsFriends   @ Pokémon World: edited by hand
 	bwscript 397, 14
 	end
 
 Unova_AccumulaTown_EventScript_Trigger2::
+	call_if_set FLAG_PW_VISITOR_UNOVA, PW_EventScript_VisitorMeetsFriends   @ Pokémon World: edited by hand
 	bwscript 397, 10
 	end
 

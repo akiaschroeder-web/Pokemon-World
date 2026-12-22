@@ -37,6 +37,7 @@ Unova_NuvemaTown_JunipersLab_EventScript_VisitorScene::
 	call_if_eq VAR_0x8008, TRUE, Unova_NuvemaTown_JunipersLab_EventScript_VisitorGreetingMet
 	closemessage
 	call PW_EventScript_VisitorStarter
+	call PW_EventScript_VisitorXtransceiver
 	msgbox Unova_NuvemaTown_JunipersLab_Text_VisitorFarewell, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -72,24 +73,28 @@ Unova_NuvemaTown_JunipersLab_Text_VisitorGreeting:
 
 Unova_NuvemaTown_JunipersLab_Text_VisitorGreetingMet:
 	.string "JUNIPER: Welcome to my lab, {PLAYER}!\p"
-	.string "Here in UNOVA, new TRAINERS get their\n"
-	.string "first partner from me.\p"
-	.string "You're not exactly new, but a journey\n"
-	.string "through UNOVA should start with an\l"
-	.string "UNOVA POKéMON, don't you think?\p"
+	.string "I was so excited to hear you were\n"
+	.string "coming. I've got so many questions\l"
+	.string "about the POKéMON of {STR_VAR_1}!\p"
+	.string "But first! I just gave two young\n"
+	.string "TRAINERS their very first POKéMON,\l"
+	.string "and there's a set left over.\p"
+	.string "You're no beginner, of course. But a\n"
+	.string "journey through UNOVA should start\l"
+	.string "with an UNOVA POKéMON, don't you\l"
+	.string "think?\p"
 	.string "Go ahead, choose one!$"
 
 Unova_NuvemaTown_JunipersLab_Text_VisitorFarewell:
-	.string "JUNIPER: Wonderful! You two are going\n"
-	.string "to get along great.\p"
-	.string "Oh, and if you want to see what UNOVA\n"
-	.string "is really like, head north on ROUTE 1\l"
-	.string "to ACCUMULA TOWN.\p"
+	.string "JUNIPER: If you want to see what\n"
+	.string "UNOVA is really like, head north on\l"
+	.string "ROUTE 1 to ACCUMULA TOWN.\p"
 	.string "I hear a group calling themselves\n"
-	.string "TEAM PLASMA is giving some kind of\l"
-	.string "speech there. Something about\l"
-	.string "POKéMON and people...\p"
-	.string "I'd love to hear what you make of it!$"
+	.string "TEAM PLASMA is gathering there to\l"
+	.string "give some kind of speech. Something\l"
+	.string "about POKéMON and people...\p"
+	.string "I'd love to hear what someone who's\n"
+	.string "traveled as far as you makes of it!$"
 
 Unova_NuvemaTown_JunipersLab_OnFrameTable:
 	map_script_2 VAR_TEMP_E, 1, Unova_NuvemaTown_JunipersLab_EventScript_VisitorScene
@@ -97,6 +102,8 @@ Unova_NuvemaTown_JunipersLab_OnFrameTable:
 	.2byte 0
 
 Unova_NuvemaTown_JunipersLab_EventScript_Npc0::
+	call PW_EventScript_VisitorXtransceiver   @ Pokémon World: a visitor who had their starter before she gave them out
+	closemessage
 	bwscript 396, 2
 	end
 

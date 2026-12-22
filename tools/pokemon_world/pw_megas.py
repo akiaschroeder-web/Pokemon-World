@@ -184,7 +184,7 @@ SALESMEN = [
 ]
 COLLECTOR = ('LilycoveCity_House2', 0x35)          # shows an Altaria: Altarianite
 ELDER = ('MeteorFalls_1F_1R', 0x36, 16, 20)        # after the Delta Episode: Salamencite
-CLAY_WORKER = 'Unova_DriftveilCity_Z97'
+CLAY_WORKER = 'Unova_DriftveilCity_Z98'     # the entrance: Z97's floor is lifts
 
 
 def item_name(i):
@@ -515,6 +515,7 @@ PW_Megas_Text_ElderAfter:
     m = CLAY_WORKER
     mj = load(m)
     x, y = pick(m, 'any', 11)
+    x, y = 12, 6
     mj['object_events'].append({
         'type': 'object', 'graphics_id': 'OBJ_EVENT_GFX_WORKER_M', 'x': x, 'y': y, 'elevation': pick.elev,
         'movement_type': 'MOVEMENT_TYPE_FACE_DOWN', 'movement_range_x': 0, 'movement_range_y': 0,

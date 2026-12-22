@@ -176,6 +176,15 @@ sprite chosen at setup.
   table's. Where the player stands on a rail is saved in SaveBlock3 (`unovaRail`).
 - **Sounds:** BW's sound effects and fanfares that its scripts play are converted with the music
   (`SEQ_SE_*` on the SE2 player); SEPlay/SEWait/SEStop/MEPlay use them.
+- **Jingles** (`SEQ_ME_*`) share the SE2 player with the sound effects: `bw/music.py` gives them `-P5`
+  so the A-button beep (priority 5) can't block or cut them. Re-run `music.py` rather than editing its output.
+- **Mistralton Gym's cannons** (overlay 41; `gimmicks.py` `mistralton_paths`, `sBwCannon` in
+  `bw_cmds_b.inc`): the models, and each flight's path as Black has it. The camera object is frozen during a
+  flight (`BwCannonFly` moves the 2D camera). Not done: each flight's own camera angle, the landing's bounces.
+- **Driftveil Gym's lifts** (overlay 43): three walkway levels and Clay's room share the same tiles, so walls,
+  trainers' sight and the levers all depend on the player's height (`sBwDv.h`, `BwDriftveilCollision`,
+  `BwScript_GimmickBgEvent`). Nothing of ours may be placed on zone 97's floor. The lifts' states and the
+  height are not saved: reloading there starts from the highest floor under the player (Clay's room: the bottom).
 - **3D cutscenes** (Call3DDemo, `bw/demos.py`): BW's demo models and animations from a/1/6/0 - joints
   (BCA), visibility (BVA), texture patterns (BTP) and scrolling (BTA), per-frame camera (pitch, yaw, roll,
   position) - baked to `graphics/unova/demos` and played by `PW3D.drawDemo` (unova3d.js) at 30 fps;
@@ -253,6 +262,7 @@ Decisions in the "Region Entry Story Map" doc (Q1-Q9).
 - Unova in order (the owner's design, 2026-12): a visitor's Black story plays chapter by chapter, gyms in any order. tools/pokemon_world/bw/visitor_chapters.py (run with the Black ROM) writes src/data/bw_visitor_chapters.h: 15 chapters (Accumula's speech ... Opelucid), each with the flags of its scene people and what marks it done (a flag only its last scene sets, or a Black work value). `PW_VisitorHidesObject` (event_object_movement.c) hides a later chapter's people, `PW_VisitorScriptDormant` (script.c on-frame tables, field_control_avatar.c coord triggers) keeps a later chapter's scenes from starting. Gym Leaders in their own Gyms are never in a chapter (Brycen's 0x244 is left out); the people blocking Gym doors are. `BwScript_SkipUnovaOpening` also counts Juniper's Accumula Pokémon Center tour as done, so Plasma's speech plays. Not during Black 2's time skip.
 - The welcome (`PW_TryVisitorWelcome`, on a step; table `sWelcomes`, Unova only so far): a visitor's first outdoor step in a region they haven't had a starter in, away from the lab's town, the professor walks up ("heard a Champion was coming"); YES warps to the lab, NO marks the town for Fly. `FLAG_PW_VISITOR_WELCOME_<REGION>`. The lab's greeting knows they met (`PW_VisitorWasWelcomed`) and the farewell points to the story's start.
 - The League excuse: Opelucid Gate's north exit (coord events in its map.json, `PW_EventScript_VisitorLeagueGate`) turns a visitor back until every chapter is done (`PW_VisitorLeagueClosed`).
+- Unova's opening for a visitor (hand-edited after import_bw.py: Juniper's lab, Unova_Route1_1 Trigger0, Unova_AccumulaTown Trigger1/2). Juniper gives the Xtransceiver (`PW_EventScript_VisitorXtransceiver`: lab, or the welcome's NO). `BwScript_VisitorOpeningDone` (every Unova map load, repairs old saves) skips her Route 1 lesson (Black flag 508) and the hero's mom on Route 2 (0x407D). The end of Route 1 is Juniper's own call (`PW_EventScript_VisitorJuniperCall`, 0x4A7C = 1). Cheren and Bianca meet the visitor in `PW_EventScript_VisitorMeetsFriends` before Black's scene. The hero's house is a guest house and its Mom the Host (text files 428-430 in pw_met.c `sBwTextOverrides`).
 - Galar: `VAR_SWSH_4055` (the hack's opening, FireRed's Oak's-lab var) raised to 9; Magnolia's house (Route2_1_Swsh, hand-edited after import_swsh.py) has the visitor scene; the choice goes in `VAR_SWSH_4031`. Gyms in the hack check only the previous badge flags at the leader (Nessa battles anyone), so no endorsement gate stops a visitor; Leon's Route 2 endorsement scene and the Motostoke registration still play as written.
 - Done since: Met flags, scaled rival battles (Q5), the time-skip choice (Q6: a YES/NO at Johto's Hall of Fame, asked again at rematches; the S.S. Aqua's Kanto run waits for it; data/scripts/kanto_time_skip.inc), Celio without a league (Q7: One Island's Celio asks for the Ruby with no National Dex check), Pokédex pages (Q8, below).
 

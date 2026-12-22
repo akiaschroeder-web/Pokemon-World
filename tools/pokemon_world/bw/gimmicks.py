@@ -50,6 +50,7 @@ SETS = [
     ('SUBWAY', None, None, "Battle Subway platform (zone 76): the trains and their doors (a/0/7/5)"),
     ('LEAGUE', 49, 0x021f3894, "Pokemon League (zone 137): the lift, its glow, the Elite Four's lights (a/1/5/7)"),
     ('LEAGUE_TOP', 50, 0x021f38a4, "Pokemon League (zone 138): the lift at the top, its glow (a/1/5/7)"),
+    ('MISTRALTON', 41, 0x021f40a4, "Mistralton Gym (zone 108): the ten cannons (a/1/2/1)"),
 ]
 
 # sets whose overlay makes its models without a GFL_G3D_UTIL_SETUP: (resources, objects) as read_setup
@@ -532,6 +533,22 @@ def marlon(rom):
     return out
 
 
+MISTRALTON_FLIGHTS = range(9, 23)     # a/1/2/1: the cannons' flights (0x021f4320 names them)
+
+
+def mistralton_paths(arc):
+    """Mistralton Gym's flights: u32 frames, 4 flag bytes, then a translation per frame (floats, from the
+    cannon's place), made fx32 as 0x0201183c makes them."""
+    out = []
+    for k in MISTRALTON_FLIGHTS:
+        buf = arc(121)[k]
+        n = struct.unpack_from('<I', buf, 0)[0]
+        assert len(buf) == 8 + 12 * n, k
+        out.append([[int(f32(f32(x * 4096.0) + (0.5 if x > 0 else -0.5))) for x in struct.unpack_from('<3f', buf, 8 + 12 * i)]
+                    for i in range(n)])
+    return out
+
+
 def write(rom):
     """rom: an ndspy NintendoDSRom of Black or Black 2 (its sets, graphics/unova2/gimmicks, b2_gimmicks.h)."""
     import ndspy.narc
@@ -597,6 +614,16 @@ def write(rom):
                'static const u16 sBwNimbasaPathStart[8] = {%s};' % ', '.join(str(sum(len(q) for q in paths[:k])) for k in range(8)),
                'static const s32 sBwNimbasaPath[][3] =', '{']
     for p in paths:
+        for v in p:
+            header.append('    {%d, %d, %d},' % tuple(v))
+    header.append('};')
+    flights = mistralton_paths(arc)
+    header += ['', '// Mistralton Gym\'s flights (a/1/2/1 files %d-%d): the way from the cannon, a frame a field tick (fx32)'
+               % (MISTRALTON_FLIGHTS[0], MISTRALTON_FLIGHTS[-1]),
+               'static const u16 sBwMistraltonPathStart[%d] = {%s};' % (len(flights) + 1, ', '.join(
+                   str(sum(len(q) for q in flights[:k])) for k in range(len(flights) + 1))),
+               'static const s32 sBwMistraltonPath[][3] =', '{']
+    for p in flights:
         for v in p:
             header.append('    {%d, %d, %d},' % tuple(v))
     header.append('};')

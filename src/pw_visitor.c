@@ -20,6 +20,7 @@
 #include "script.h"
 #include "pokemon.h"
 #include "pokemon_world.h"
+#include "pw_calls.h"
 #include "regions.h"
 #include "starter_choose.h"
 #include "string_util.h"
@@ -189,6 +190,7 @@ static void CountEarlyGatesAsDone(enum Region region)
         // Black's opening in Nuvema (house, Bianca's house, Juniper's lab, her Route 1 lesson) is
         // past; the rest of Unova's towns keep their own scenes, each waiting on its own value
         BwScript_SkipUnovaOpening();
+        BwScript_VisitorOpeningDone();
         break;
     case REGION_GALAR:
         // the SwSh hack's opening (FireRed's Oak's-lab var): Leon's starters in Postwick and the
@@ -207,6 +209,8 @@ void PW_UpdateVisitor(void)
     enum Region region = GetCurrentRegion();
     u16 flag = PW_GetVisitorFlag(region);
 
+    if (region == REGION_UNOVA && FlagGet(FLAG_PW_VISITOR_UNOVA) && !UnovaTimeSkip_IsActive())
+        BwScript_VisitorOpeningDone();   // (saves from before these were skipped, too)
     if (flag == 0 || FlagGet(flag) || region == PW_GetStartRegion())
         return;
     // Not during a new game's intro, before the first Pokémon. (Or a Pokémon in the party: a save that
@@ -367,18 +371,15 @@ static bool32 ProfCanStand(s16 x, s16 y, u8 elevation)
     return GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT;
 }
 
-// specialvar: the professor appears at the farthest clear tile (up to 8) in a straight line from the player,
+// Someone appears at the farthest clear tile (up to 8) in a straight line from the player,
 // to walk up to them; FALSE if there's none (they only talk)
-bool8 PW_VisitorWelcomeSpawn(void)
+static bool32 SpawnVisitorWalker(u16 gfx)
 {
     static const s8 dirs[4][2] = {{0, 1}, {-1, 0}, {1, 0}, {0, -1}};
-    const struct VisitorWelcome *w = WelcomeHere();
     s16 px, py, bestX = 0, bestY = 0;
     u32 d, i, best = 0;
     u8 elevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
 
-    if (w == NULL)
-        return FALSE;
     PlayerGetDestCoords(&px, &py);
     for (i = 0; i < 4; i++)
     {
@@ -397,8 +398,51 @@ bool8 PW_VisitorWelcomeSpawn(void)
         return FALSE;
     sProfFromX = bestX - MAP_OFFSET;
     sProfFromY = bestY - MAP_OFFSET;
-    SpawnSpecialObjectEventParameterized(w->gfx, MOVEMENT_TYPE_FACE_DOWN, LOCALID_PW_VISITOR_PROF, bestX, bestY, elevation);
+    SpawnSpecialObjectEventParameterized(gfx, MOVEMENT_TYPE_FACE_DOWN, LOCALID_PW_VISITOR_PROF, bestX, bestY, elevation);
     return TRUE;
+}
+
+// specialvar: the professor, for the welcome
+bool8 PW_VisitorWelcomeSpawn(void)
+{
+    const struct VisitorWelcome *w = WelcomeHere();
+    return w != NULL && SpawnVisitorWalker(w->gfx);
+}
+
+// specialvar: Bianca, as she and Cheren meet the visitor in Accumula
+bool8 PW_VisitorBiancaSpawn(void)
+{
+    return SpawnVisitorWalker(OBJ_EVENT_GFX_UNOVA_OBJ134);
+}
+
+// specialvar: {STR_VAR_2} the visitor's home region, {STR_VAR_3} what they are there; TRUE if its Champion
+bool8 PW_VisitorBufferTitle(void)
+{
+    enum Region home = PW_GetStartRegion();
+    bool32 champion = PW_IsRegionClear(home);
+
+    StringCopy(gStringVar2, home < ARRAY_COUNT(sRegionNames) && sRegionNames[home] != NULL ? sRegionNames[home] : COMPOUND_STRING("far away"));
+    StringCopy(gStringVar3, champion ? COMPOUND_STRING("CHAMPION") : COMPOUND_STRING("TRAINER"));
+    return champion;
+}
+
+// specialvar: Juniper's gift, the Xtransceiver: does the visitor still need one?
+bool8 PW_VisitorNeedsXtransceiver(void)
+{
+    return GetCurrentRegion() == REGION_UNOVA && !UnovaTimeSkip_IsActive() && PW_IsVisitor(REGION_UNOVA)
+        && !PW_OwnsDevice(DEVICE_XTRANSCEIVER);
+}
+
+// specialvar (the end of Route 1): 0 no Xtransceiver yet, 1 Juniper calls on it, 2 her call has nothing to say
+// any more (Team Plasma's speech in Accumula is over)
+u16 PW_VisitorJuniperCallReady(void)
+{
+    if (BwScript_VarGet(0x407A) >= 3)
+        return 2;
+    if (!PW_OwnsDevice(DEVICE_XTRANSCEIVER))
+        return 0;
+    PW_CallOnDevice(DEVICE_XTRANSCEIVER);
+    return 1;
 }
 
 // special: VAR_0x8008/0x8009 = where the professor came from, to walk back

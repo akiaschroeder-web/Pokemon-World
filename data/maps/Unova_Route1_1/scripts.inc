@@ -35,6 +35,7 @@ Unova_Route1_1_EventScript_Sign2::
 	end
 
 Unova_Route1_1_EventScript_Trigger0::
+	goto_if_set FLAG_PW_VISITOR_UNOVA, PW_EventScript_VisitorJuniperCall   @ Pokémon World: edited by hand
 	bwscript 317, 5
 	end
 

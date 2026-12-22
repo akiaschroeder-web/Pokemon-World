@@ -5893,6 +5893,28 @@ void BwScript_InitUnovaStory(void)
     FlagSet(FLAG_UNOVA_INITIALIZED);
 }
 
+// On every map load for a visitor (src/pw_visitor.c PW_UpdateVisitor): Juniper's catching lesson on Route 1
+// (Black flag 508) and the hero's mom running after them on Route 2 with Running Shoes (0x407D) are for a
+// new Trainer from Nuvema. 0x407C = 1 leaves the end of Route 1 to Juniper's call (PW_EventScript_VisitorJuniperCall).
+void BwScript_VisitorOpeningDone(void)
+{
+    if (!FlagGet(FLAG_UNOVA_START + 508))
+    {
+        FlagSet(FLAG_UNOVA_START + 508);
+        FlagSet(FLAG_UNOVA_START + 515);   // Cheren and Bianca, waiting at the end of Route 1
+        BwVarSet(0x407C, BwVarGet(0x407A) < 3 ? 1 : 2);
+    }
+    // 333 is the hero's mom's line right after Looker's visit; an earlier version set it on arrival
+    if (BwVarGet(0x400F) == 333 && !FlagGet(FLAG_PW_UNOVA_CLEAR))
+        BwVarSet(0x400F, 0);
+    if (BwVarGet(0x407D) == 0)
+    {
+        BwVarSet(0x407D, 1);
+        FlagSet(FLAG_UNOVA_START + 0x963);
+        FlagSet(FLAG_SYS_B_DASH);
+    }
+}
+
 // A visitor's Unova: Black's opening in Nuvema (the player's house, Bianca's house, Juniper's lab and
 // her Route 1 lesson) counted as done, with the flags and work values those scenes leave (traced from
 // Black's scripts: zones 389-392, 396, 317). Juniper stays in her lab for the visitor scene.
@@ -5901,7 +5923,7 @@ void BwScript_SkipUnovaOpening(void)
     static const u16 sSet[] = {505, 506, 507, 513, 514, 515, 535, 679, 736, 2402, 2434};
     static const u16 sClear[] = {501, 512, 2430};
     static const u16 sVars[][2] = {{0x4081, 2}, {0x4085, 3}, {0x407F, 2}, {0x4080, 5}, {0x4078, 1},
-                                   {0x4079, 1}, {0x407C, 2}, {0x400F, 333}};
+                                   {0x4079, 1}, {0x407C, 1}};
     u32 i;
     BwScript_InitUnovaStory();
     for (i = 0; i < ARRAY_COUNT(sSet); i++)

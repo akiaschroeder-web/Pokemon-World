@@ -1012,7 +1012,7 @@ bool32 PW_StartUnovaCall(bool32 black2, u32 call, const u8 *const *lines, u32 co
         p--;
     *p = EOS;
     // (her last words tell which Mom she is: Unova's)
-    if (black2 && call == 4 && PW_GetStartRegion() != REGION_UNOVA)
+    if (call == (black2 ? 4 : 6) && PW_GetStartRegion() != REGION_UNOVA)
     {
         while (p > text && *p != CHAR_PROMPT_CLEAR)
             p--;

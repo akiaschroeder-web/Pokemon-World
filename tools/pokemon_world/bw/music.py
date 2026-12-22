@@ -102,6 +102,10 @@ FIELD_SES = [
     0x7CC, 0x7D0, 0x7F2,                 # ov64 0x021f38d6 / .. / 0x021f38f4
     0x7CB,                               # ov64 0x021f38b8 (needs our SSEQ reader: read_events)
     0x68A, 0x68B, 0x68C, 0x6D2, 0x6DB,   # Nimbasa Gym's coaster (ov39: carts, switches, ride)
+    0x698, 0x699, 0x6A0, 0x696, 0x697, 0x6A1,   # Mistralton Gym's cannons (ov41 0x021f3884: turning, loaded, fired, out, landing)
+    0x568, 0x63C,                        # the healing machine's balls; the wait of ov10's scenes (src/bw_cmds_a.inc)
+    0x6C2, 0x6C3, 0x6C4, 0x6C5,          # the gimmicks' last ones without a sound (src/bw_cmds_b.inc)
+    0x7F9,                               # ov65 0x021f37dc: Nuvema's birds
 ]
 # Black 2's own: the sounds its Gyms' code plays (overlays 91-101, SEPlay 0x02006254; src/bw_cmds_b.inc)
 B2_FIELD_SES = [
@@ -710,7 +714,9 @@ def write(rom, seq_names, first_id, reuse=None):
             f.write(midi)
         is_me = name.startswith('SEQ_ME_')
         mvl = max(24, min(127, round(127 * 0.38 / max(level, 0.02))))
-        cfg.append('%s.mid: -E -R0 -G_%s -V%03d\n' % (label, group, mvl))
+        # a fanfare shares the player with the sound effects: it needs our own fanfares' priority, or an effect
+        # still playing keeps it from starting, and the next one cuts it off
+        cfg.append('%s.mid: -E -R0 -G_%s -V%03d%s\n' % (label, group, mvl, ' -P5' if is_me else ''))
         # fanfares (ME) play on the fanfare player like ours, so the BGM player keeps the map's song
         # paused under them and it carries on afterwards (src/sound.c Task_Fanfare)
         if is_me:

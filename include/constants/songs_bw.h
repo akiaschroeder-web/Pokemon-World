@@ -251,21 +251,34 @@
 #define MUS_BW_SE_FLD_27                 (BW_SONGS_START + 242)
 #define MUS_BW_SE_FLD_67                 (BW_SONGS_START + 243)
 #define MUS_BW_SE_FLD_76                 (BW_SONGS_START + 244)
-#define MUS_BW_VS_N_2                    (BW_SONGS_START + 245)
-#define MUS_BW_VS_MU                     (BW_SONGS_START + 246)
-#define MUS_BW_VS_RAI                    (BW_SONGS_START + 247)
-#define MUS_BW_VS_MOVEPOKE               (BW_SONGS_START + 248)
-#define MUS_BW_VS_SETPOKE                (BW_SONGS_START + 249)
-#define MUS_BW_VS_SHIRONA                (BW_SONGS_START + 250)
-#define MUS_BW_VS_SUBWAY_TRAINER         (BW_SONGS_START + 251)
-#define MUS_BW_WIN5                      (BW_SONGS_START + 252)
-#define MUS_BW_E_DENDOUIRI               (BW_SONGS_START + 253)
-#define MUS_BW_ENDING                    (BW_SONGS_START + 254)
-#define MUS_BW_ENDING2                   (BW_SONGS_START + 255)
-#define MUS_BW_H_01                      (BW_SONGS_START + 256)
-#define MUS_BW_D_06                      (BW_SONGS_START + 257)
-#define MUS_BW_E_LAST                    (BW_SONGS_START + 258)
-#define BW_SONGS_END (BW_SONGS_START + 258)
+#define MUS_BW_SE_FLD_39                 (BW_SONGS_START + 245)
+#define MUS_BW_SE_FLD_40                 (BW_SONGS_START + 246)
+#define MUS_BW_SE_FLD_47                 (BW_SONGS_START + 247)
+#define MUS_BW_SE_FLD_37                 (BW_SONGS_START + 248)
+#define MUS_BW_SE_FLD_38                 (BW_SONGS_START + 249)
+#define MUS_BW_SE_FLD_48                 (BW_SONGS_START + 250)
+#define MUS_BW_SE_BOWA1                  (BW_SONGS_START + 251)
+#define MUS_BW_SE_FLD_123                (BW_SONGS_START + 252)
+#define MUS_BW_SE_FLD_51                 (BW_SONGS_START + 253)
+#define MUS_BW_SE_FLD_52                 (BW_SONGS_START + 254)
+#define MUS_BW_SE_FLD_53                 (BW_SONGS_START + 255)
+#define MUS_BW_SE_FLD_54                 (BW_SONGS_START + 256)
+#define MUS_BW_SE_OPEN_03                (BW_SONGS_START + 257)
+#define MUS_BW_VS_N_2                    (BW_SONGS_START + 258)
+#define MUS_BW_VS_MU                     (BW_SONGS_START + 259)
+#define MUS_BW_VS_RAI                    (BW_SONGS_START + 260)
+#define MUS_BW_VS_MOVEPOKE               (BW_SONGS_START + 261)
+#define MUS_BW_VS_SETPOKE                (BW_SONGS_START + 262)
+#define MUS_BW_VS_SHIRONA                (BW_SONGS_START + 263)
+#define MUS_BW_VS_SUBWAY_TRAINER         (BW_SONGS_START + 264)
+#define MUS_BW_WIN5                      (BW_SONGS_START + 265)
+#define MUS_BW_E_DENDOUIRI               (BW_SONGS_START + 266)
+#define MUS_BW_ENDING                    (BW_SONGS_START + 267)
+#define MUS_BW_ENDING2                   (BW_SONGS_START + 268)
+#define MUS_BW_H_01                      (BW_SONGS_START + 269)
+#define MUS_BW_D_06                      (BW_SONGS_START + 270)
+#define MUS_BW_E_LAST                    (BW_SONGS_START + 271)
+#define BW_SONGS_END (BW_SONGS_START + 271)
 
 // For the debug menu's sound test
 #define BW_SOUND_LIST_BGM \
@@ -514,6 +527,19 @@
     X(MUS_BW_SE_FLD_27) \
     X(MUS_BW_SE_FLD_67) \
     X(MUS_BW_SE_FLD_76) \
+    X(MUS_BW_SE_FLD_39) \
+    X(MUS_BW_SE_FLD_40) \
+    X(MUS_BW_SE_FLD_47) \
+    X(MUS_BW_SE_FLD_37) \
+    X(MUS_BW_SE_FLD_38) \
+    X(MUS_BW_SE_FLD_48) \
+    X(MUS_BW_SE_BOWA1) \
+    X(MUS_BW_SE_FLD_123) \
+    X(MUS_BW_SE_FLD_51) \
+    X(MUS_BW_SE_FLD_52) \
+    X(MUS_BW_SE_FLD_53) \
+    X(MUS_BW_SE_FLD_54) \
+    X(MUS_BW_SE_OPEN_03) \
     X(MUS_BW_VS_N_2) \
     X(MUS_BW_VS_MU) \
     X(MUS_BW_VS_RAI) \

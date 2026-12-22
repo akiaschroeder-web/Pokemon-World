@@ -245,6 +245,19 @@
 	song mus_bw_se_fld_27, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_67, MUSIC_PLAYER_SE2, 0
 	song mus_bw_se_fld_76, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_39, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_40, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_47, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_37, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_38, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_48, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_bowa1, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_123, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_51, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_52, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_53, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_fld_54, MUSIC_PLAYER_SE2, 0
+	song mus_bw_se_open_03, MUSIC_PLAYER_SE2, 0
 	song mus_bw_vs_n_2, MUSIC_PLAYER_BGM, 0
 	song mus_bw_vs_mu, MUSIC_PLAYER_BGM, 0
 	song mus_bw_vs_rai, MUSIC_PLAYER_BGM, 0

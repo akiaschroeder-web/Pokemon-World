@@ -831,6 +831,10 @@ gSpecials::
 	def_special PW_AlolaBufferStrings
 	def_special PW_AlolaHasCallDevice
 	def_special PW_VisitorWelcomeSpawn
+	def_special PW_VisitorBiancaSpawn
+	def_special PW_VisitorBufferTitle
+	def_special PW_VisitorNeedsXtransceiver
+	def_special PW_VisitorJuniperCallReady
 	def_special PW_VisitorWelcomeProfSpot
 	def_special PW_VisitorWelcomeDone
 	def_special PW_VisitorWasWelcomed

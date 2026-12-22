@@ -183,6 +183,7 @@ PW_EventScript_VisitorWelcomeTalk:
 	special PW_VisitorWelcomeDone
 	goto_if_eq VAR_RESULT, YES, PW_EventScript_VisitorWelcomeYes
 	msgbox PW_Text_VisitorWelcomeNo, MSGBOX_DEFAULT
+	call PW_EventScript_VisitorXtransceiver
 	closemessage
 	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorWelcomeEnd
 	special PW_VisitorWelcomeProfSpot
@@ -252,3 +253,202 @@ PW_Text_VisitorLeagueClosed:
 	.string "the LEAGUE has its hands full.\p"
 	.string "Once things settle down, the road\n"
 	.string "will be open to you. Sorry!$"
+
+@ ---- Unova, for a visitor: Juniper's Xtransceiver, her call at the end of Route 1, and Cheren and Bianca in Accumula
+
+@ Juniper gives the visitor an Xtransceiver (in her lab, or on arrival if they'd rather look around first)
+PW_EventScript_VisitorXtransceiver::
+	specialvar VAR_RESULT, PW_VisitorNeedsXtransceiver
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox PW_Text_VisitorXtransceiverGift, MSGBOX_DEFAULT
+	additem ITEM_XTRANSCEIVER
+	playfanfare MUS_OBTAIN_ITEM
+	message PW_Text_VisitorObtainedXtransceiver
+	waitmessage
+	waitfanfare
+	msgbox PW_Text_VisitorXtransceiverHowTo, MSGBOX_DEFAULT
+	return
+
+@ Route 1's end (Unova_Route1_1 Trigger0, 0x4A7C = 1), instead of Bianca's contest and the group call
+PW_EventScript_VisitorJuniperCall::
+	specialvar VAR_RESULT, PW_VisitorJuniperCallReady
+	goto_if_eq VAR_RESULT, 0, PW_EventScript_VisitorJuniperCallEnd
+	setvar 0x4A7C, 2
+	goto_if_eq VAR_RESULT, 2, PW_EventScript_VisitorJuniperCallEnd
+	lockall
+	pokenavcall PW_Text_VisitorJuniperCall
+	waitmessage
+	closemessage
+	releaseall
+PW_EventScript_VisitorJuniperCallEnd:
+	end
+
+@ Accumula, before Team Plasma's speech (Unova_AccumulaTown Trigger1 and Trigger2; Cheren is object 11)
+.set LOCALID_ACCUMULA_CHEREN, 11
+PW_EventScript_VisitorMeetsFriends::
+	lockall
+	specialvar VAR_RESULT, PW_VisitorBufferTitle
+	copyvar VAR_0x800A, VAR_RESULT
+	applymovement LOCALID_ACCUMULA_CHEREN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ACCUMULA_CHEREN, Common_Movement_FacePlayer
+	waitmovement 0
+	checkmet CHAR_CHEREN
+	call_if_eq VAR_RESULT, FALSE, PW_EventScript_VisitorCherenNew
+	call_if_eq VAR_RESULT, TRUE, PW_EventScript_VisitorCherenKnown
+	closemessage
+	specialvar VAR_RESULT, PW_VisitorBiancaSpawn
+	copyvar VAR_0x800B, VAR_RESULT
+	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorBiancaTalk
+	sn_walktoplayer LOCALID_PW_VISITOR_PROF, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_PW_VISITOR_PROF
+	waitmovement 0
+PW_EventScript_VisitorBiancaTalk:
+	specialvar VAR_RESULT, PW_VisitorBufferTitle
+	checkmet CHAR_BIANCA
+	call_if_eq VAR_RESULT, FALSE, PW_EventScript_VisitorBiancaNew
+	call_if_eq VAR_RESULT, TRUE, PW_EventScript_VisitorBiancaKnown
+	call_if_eq VAR_0x800A, TRUE, PW_EventScript_VisitorCherenOnChampion
+	call_if_eq VAR_0x800A, FALSE, PW_EventScript_VisitorCherenOnTrainer
+	msgbox PW_Text_VisitorBiancaBye, MSGBOX_DEFAULT
+	closemessage
+	setmet CHAR_CHEREN
+	setmet CHAR_BIANCA
+	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorBiancaGone
+	special PW_VisitorWelcomeProfSpot
+	setvar VAR_0x8004, LOCALID_PW_VISITOR_PROF
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, SN_SPEED_FAST
+	setvar VAR_0x8007, 0
+	setvar VAR_0x800A, 0
+	special SinnohPathTo
+	applymovement LOCALID_PW_VISITOR_PROF, gSinnohMoveBuf0
+	waitmovement 0
+	removeobject LOCALID_PW_VISITOR_PROF
+PW_EventScript_VisitorBiancaGone:
+	msgbox PW_Text_VisitorCherenPlaza, MSGBOX_DEFAULT
+	closemessage
+	return
+
+PW_EventScript_VisitorCherenNew:
+	msgbox PW_Text_VisitorCherenNew, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+PW_EventScript_VisitorCherenKnown:
+	msgbox PW_Text_VisitorCherenKnown, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+PW_EventScript_VisitorBiancaNew:
+	msgbox PW_Text_VisitorBiancaNew, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+PW_EventScript_VisitorBiancaKnown:
+	msgbox PW_Text_VisitorBiancaKnown, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+PW_EventScript_VisitorCherenOnChampion:
+	msgbox PW_Text_VisitorCherenOnChampion, MSGBOX_DEFAULT
+	return
+PW_EventScript_VisitorCherenOnTrainer:
+	msgbox PW_Text_VisitorCherenOnTrainer, MSGBOX_DEFAULT
+	return
+
+PW_Text_VisitorXtransceiverGift:
+	.string "JUNIPER: Oh, and before you go! You\n"
+	.string "can't travel around UNOVA without\l"
+	.string "one of these!$"
+
+PW_Text_VisitorObtainedXtransceiver:
+	.string "{PLAYER} obtained the XTRANSCEIVER!$"
+
+PW_Text_VisitorXtransceiverHowTo:
+	.string "JUNIPER: It's an XTRANSCEIVER.\n"
+	.string "Everyone in UNOVA uses them to make\l"
+	.string "video calls.\p"
+	.string "My number is already in it. I'll\n"
+	.string "call you if anything comes up!$"
+
+PW_Text_VisitorJuniperCall:
+	.string "JUNIPER: Hi there, {PLAYER}! Can you\n"
+	.string "see me?\p"
+	.string "You must be almost at ACCUMULA TOWN\n"
+	.string "by now. How do you like UNOVA so\l"
+	.string "far?\p"
+	.string "Two young TRAINERS from NUVEMA TOWN,\n"
+	.string "CHEREN and BIANCA, should be there,\l"
+	.string "too.\p"
+	.string "They've only just started their\n"
+	.string "journey, and I told them all about\l"
+	.string "you. Say hello if you see them!\p"
+	.string "And if you go on to STRIATON CITY,\n"
+	.string "do visit my friend FENNEL. She's an\l"
+	.string "inventor, and she'd love to meet\l"
+	.string "you.\p"
+	.string "That's all! Enjoy your journey!$"
+
+PW_Text_VisitorCherenNew:
+	.string "Cheren: Hm? I know every TRAINER\n"
+	.string "around here, and you're not one of\l"
+	.string "them.\p"
+	.string "...Wait. Are you {PLAYER}? The\n"
+	.string "{STR_VAR_3} from {STR_VAR_2}?\p"
+	.string "I'm CHEREN, from NUVEMA TOWN.\n"
+	.string "PROFESSOR JUNIPER told us you were\l"
+	.string "coming.$"
+
+PW_Text_VisitorCherenKnown:
+	.string "Cheren: {PLAYER}? I didn't expect to\n"
+	.string "run into you here!\p"
+	.string "So you're traveling through UNOVA\n"
+	.string "now. PROFESSOR JUNIPER said a\l"
+	.string "{STR_VAR_3} from {STR_VAR_2} was coming, but\l"
+	.string "I didn't know it was you.$"
+
+PW_Text_VisitorBiancaNew:
+	.string "Bianca: Heeey, CHEREN! Wait for\n"
+	.string "meee!\p"
+	.string "Huh? Who's this? ...No way! Are you\n"
+	.string "{PLAYER}?! The {STR_VAR_3} all the way\l"
+	.string "from {STR_VAR_2}?!\p"
+	.string "I'm BIANCA! CHEREN and I just got\n"
+	.string "our very first POKéMON from\l"
+	.string "PROFESSOR JUNIPER!\p"
+	.string "Wow, wow! I've never met anyone from\n"
+	.string "{STR_VAR_2} before!$"
+
+PW_Text_VisitorBiancaKnown:
+	.string "Bianca: Heeey, CHEREN! Wait for\n"
+	.string "meee!\p"
+	.string "Oh! {PLAYER}! It's you! So you're the\n"
+	.string "{STR_VAR_3} from {STR_VAR_2} the professor\l"
+	.string "was talking about!$"
+
+PW_Text_VisitorCherenOnChampion:
+	.string "Cheren: BIANCA, you're shouting.\p"
+	.string "...But a real CHAMPION. That's\n"
+	.string "exactly what I'm going to be.\p"
+	.string "I've only just started, so I won't\n"
+	.string "ask you for a battle yet. But I\l"
+	.string "will. Count on it.$"
+
+PW_Text_VisitorCherenOnTrainer:
+	.string "Cheren: BIANCA, you're shouting.\p"
+	.string "...Still, to come all this way just\n"
+	.string "to see another region's POKéMON...\l"
+	.string "That's impressive.\p"
+	.string "I'm going to be the CHAMPION one\n"
+	.string "day. Let's see which of us gets\l"
+	.string "stronger first.$"
+
+PW_Text_VisitorBiancaBye:
+	.string "Bianca: I'm gonna go look for\n"
+	.string "POKéMON on ROUTE 2! Come find me,\l"
+	.string "{PLAYER}, OK? Bye-bye!$"
+
+PW_Text_VisitorCherenPlaza:
+	.string "Cheren: She's always like that.\n"
+	.string "You'll get used to it.\p"
+	.string "Anyway, something's going on in the\n"
+	.string "plaza. Everyone's gathering over\l"
+	.string "there.$"

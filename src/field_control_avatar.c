@@ -462,6 +462,7 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
 {
     const struct BgEvent *bgEvent = GetBackgroundEventAtPosition(&gMapHeader, position->x - MAP_OFFSET, position->y - MAP_OFFSET, position->elevation);
 
+    bgEvent = BwScript_GimmickBgEvent(bgEvent);   // Pokémon World: Driftveil Gym's levers by height
     if (bgEvent == NULL)
         return NULL;
     if (bgEvent->bgUnion.script == NULL)

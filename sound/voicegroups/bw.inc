@@ -21758,6 +21758,71 @@ voice_group bw_se_fld_76
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1714_0_48, 255, 0, 255, 223
 
 
+@ SEQ_SE_FLD_39 (bank 1650)
+voice_group bw_se_fld_39
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1650_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_FLD_40 (bank 1651)
+voice_group bw_se_fld_40
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1651_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_FLD_47 (bank 1656)
+voice_group bw_se_fld_47
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1656_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_FLD_37 (bank 1657)
+voice_group bw_se_fld_37
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1657_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_FLD_38 (bank 1648)
+voice_group bw_se_fld_38
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1648_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_FLD_48 (bank 1649)
+voice_group bw_se_fld_48
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1649_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_BOWA1 (bank 1384)
+voice_group bw_se_bowa1
+	voice_directsound 60, 0, DirectSoundWaveData_bw_square_3, 255, 249, 0, 28
+
+
+@ SEQ_SE_FLD_123 (bank 1587)
+voice_group bw_se_fld_123
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1587_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_FLD_51 (bank 1686)
+voice_group bw_se_fld_51
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1686_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_FLD_52 (bank 1687)
+voice_group bw_se_fld_52
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1687_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_FLD_53 (bank 1688)
+voice_group bw_se_fld_53
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1688_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_FLD_54 (bank 1689)
+voice_group bw_se_fld_54
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1689_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_OPEN_03 (bank 1533)
+voice_group bw_se_open_03
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1533_0_60, 255, 0, 255, 209
+
+
 @ SEQ_BGM_VS_N_2 (bank 1138)
 voice_group bw_vs_n_2
 	voice_keysplit voicegroup_bw_vs_n_2_s0, keysplit_bw_vs_n_2_s0

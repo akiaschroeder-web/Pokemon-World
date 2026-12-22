@@ -3,6 +3,7 @@
 
 // Pokémon World: Pokémon Black's own event scripts, run in Unova (src/bw_script.c).
 struct ScriptContext;
+struct BgEvent;
 
 void Script_BwScript(struct ScriptContext *ctx);   // bwscript <zone>, <script id>
 void Script_BwScriptInit(struct ScriptContext *ctx);
@@ -22,6 +23,7 @@ bool32 BwFlagGet(u16 flag);
 u8 BwScript_DayPart(void);                         // Black's day part: 0 morning .. 4 late night
 void BwScript_SetRoamerStatus(u8 idx, u8 status);   // Black's roamer status byte (0x0200d470)
 u16 BwScript_CurrentZone(void);                    // 0xFFFF: not a Unova map
+void BwScript_VisitorOpeningDone(void);            // a visitor has no catching lesson, no mom on Route 2
 void BwScript_ZoneOrigin(s16 *x, s16 *y);          // the map's tile (0, 0) in Black's matrix tiles
 u8 BwScript_LocalIdOfActor(u16 actor);             // our local id of Black's actor (0: none)
 s32 BwScript_WarpEventOf(u16 bwWarp);              // our first warp event for Black's warp (-1: none)
@@ -41,6 +43,7 @@ void BwScript_Stadium(u32 what, u32 value, u32 side);  // Black 2's World Tourna
 bool32 BwScript_GimmickEvent(void);               // the field's input: a zone gimmick's event waiting (Black 2's Mistralton wind); TRUE: started
 bool32 BwScript_GimmickPush(u8 dir);               // holding the way faced: a zone gimmick's event (Black 2's Castelia pods); TRUE: started
 bool32 BwScript_GimmickTalk(void);                 // A on the field: a zone gimmick's event (Nimbasa's carts); TRUE: started
+const struct BgEvent *BwScript_GimmickBgEvent(const struct BgEvent *bg);   // the event at the player's height (Driftveil Gym)
 bool32 BwScript_GimmickPlayerPos(s32 *pos);        // a gimmick carries the player (Nimbasa's ride): where (fx32 world)
 bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y);   // a gimmick lifts a sprite (Driftveil): its height
 // Black's global trainer scripts (src/bw_cmds_a.inc)

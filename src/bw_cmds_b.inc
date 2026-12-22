@@ -168,7 +168,7 @@ struct BwG3dObj
 {
     s32 hidden;
     s32 pos[3];
-    s32 yaw;                              // (unused: Black's gimmicks keep their objects unrotated)
+    s32 yaw;                              // 0x10000 a turn (only Mistralton's cannons are turned)
     s32 anim[BW_GIM_MAX_ANIMS][2];        // valid, frame (fx32)
 };
 static EWRAM_DATA struct
@@ -385,7 +385,7 @@ static const u16 sBwG3dZones[][2] =
     {97, BW_GIM_DRIFTVEIL}, {98, BW_GIM_DRIFTVEIL_ENTRANCE}, {114, BW_GIM_ICIRRUS}, {121, BW_GIM_OPELUCID},
     {278, BW_GIM_NCASTLE}, {47, BW_GIM_BALL_ZORUA}, {53, BW_GIM_BALL}, {346, BW_GIM_BALL}, {389, BW_GIM_NUVEMA_DAY},
     {241, BW_GIM_ABYSSAL}, {242, BW_GIM_ABYSSAL}, {243, BW_GIM_ABYSSAL}, {244, BW_GIM_ABYSSAL},
-    {76, BW_GIM_SUBWAY}, {137, BW_GIM_LEAGUE}, {138, BW_GIM_LEAGUE_TOP},
+    {76, BW_GIM_SUBWAY}, {137, BW_GIM_LEAGUE}, {138, BW_GIM_LEAGUE_TOP}, {108, BW_GIM_MISTRALTON},
 };
 
 // Black 2's (its zone -> gimmick id table, a/1/0/2: Nimbasa Gym's zone 63 has id 2, whose overlay is 92 -
@@ -1203,6 +1203,7 @@ static void B2ClayEntranceInit(void);
 static void B2ClayInit(void);
 static void B2DraydenInit(void);
 static void B2MarlonInit(void);
+static void BwMistraltonInit(void);
 
 // --- Black 2: the World Tournament's stadium (zone 193; overlay 134, a/2/6/3): the big screen, the lights and the
 // effects, run by the script commands 1052-1060. The same objects, textures and order; a one-shot is hidden once over.
@@ -1355,6 +1356,9 @@ static void BwG3dZoneInit(u32 set)   // the zone gimmicks' setup functions (each
         break;
     case B2_GIM(MARLON):             // Black 2's overlay 101 0x021eec80 -> 0x021eef6c
         B2MarlonInit();
+        break;
+    case BW_GIM_MISTRALTON:          // overlay 41 0x021f36c0
+        BwMistraltonInit();
         break;
     case B2_GIM(STADIUM):
         B2StadiumInit();
@@ -1886,8 +1890,8 @@ static void BwNimbasaStep(void)
 // SE 0x698 (0x021f4084), frame 30 (0x021f408c) it stops and zone script 2 runs (you hop in), you're
 // hidden, it runs on (SE 0x699), at frame 30 / 45 (0x021f409c) you're fired (SE 0x6A0): the flight is
 // the file's path a field tick a frame (80-120 frames), you're shown at frame 69 / 84 (0x021f4094, SE
-// 0x696), and at its end you stand where you land. Ours: the cannons aren't drawn (no model set) and the
-// flight is a straight line (the sprite carried there a tick at a time, hidden until frame 69 / 84).
+// 0x696), and at its end you stand where you land. The camera is on you all the way. Not done: each
+// flight's own camera angle (0x021f4198) and the two small bounces as you're shown (0x021f4000).
 static const u8 sBwMistraltonCannon[10][2] = {{15, 28}, {10, 19}, {20, 29}, {10, 25}, {15, 13}, {5, 8}, {7, 36}, {26, 34}, {24, 6}, {15, 3}};
 static const u8 sBwMistraltonTurn[10] = {0, 0, 1, 3, 1, 2, 3, 0, 1, 2};
 // per cannon per direction: the flight's file (0: none), x, z where you land, the file's frame count
@@ -1904,67 +1908,131 @@ static const u8 sBwMistraltonFlight[10][4][4] =
     {{0}, {0}, {0}, {21, 15, 6, 80}},
     {{0}, {22, 15, 32, 102}, {0}, {0}},
 };
+static const u8 sBwMistraltonHeight[10] = {0, 2, 4, 4, 4, 6, 6, 6, 6, 10};         // the cannons' (0x021f4208), tiles
+static const u8 sBwMistraltonLandSE[14] = {12, 11, 14, 24, 10, 13, 13, 12, 11, 10, 15, 0, 12, 16};   // 0x021f40b4: SE 0x697 so long before the end
 static EWRAM_DATA struct
 {
-    u8 state, cannon, dir, local, frame, script, half;
+    u8 state, cannon, dir, local, script;
+    bool8 on;               // the event runs: the player is at `pos`'s height
     u16 tick;
-    s16 x0, y0, dx, dy;     // the sprite's start; the way to where you land (pixels)
-    s16 lx, lz;             // where you land (map grid)
+    s16 x0, y0;             // the sprite's place for Black's tile (0, 0)
+    bool8 flying;           // `pos` is all of the player's place
+    s32 camX, camY;         // the 2D camera's tile
+    s32 pos[3];             // where the player is (fx32 world)
 } sBwCannon = {0};
+
+static void BwMistraltonInit(void)              // 0x021f36c0: each in its place, turned, its clips unbound
+{
+    u32 i, j;
+    memset(&sBwCannon, 0, sizeof(sBwCannon));
+    for (i = 0; i < ARRAY_COUNT(sBwMistraltonCannon); i++)
+    {
+        s32 pos[3];
+        pos[0] = (sBwMistraltonCannon[i][0] << 16) + 0x8000;
+        pos[1] = sBwMistraltonHeight[i] << 16;
+        pos[2] = (sBwMistraltonCannon[i][1] << 16) + 0x8000;
+        BwG3dSetPos(i, pos);
+        sBwG3d.o[i].yaw = sBwMistraltonTurn[i] << 14;
+        for (j = 0; j < BW_GIM_MAX_ANIMS; j++)
+            BwG3dLoop(i, j, FALSE);
+    }
+}
+
+static void BwCannonFly(void)                   // the player at the flight's frame `tick` (the 2D camera a tile at a time)
+{
+    const u8 *at = sBwMistraltonCannon[sBwCannon.cannon];
+    u32 n = sBwMistraltonFlight[sBwCannon.cannon][sBwCannon.dir][0] - 9;
+    const s32 *p = sBwMistraltonPath[sBwMistraltonPathStart[n] + sBwCannon.tick];
+    struct Sprite *sp = &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId];
+    sBwCannon.pos[0] = (at[0] << 16) + 0x8000 + p[0];
+    sBwCannon.pos[1] = (sBwMistraltonHeight[sBwCannon.cannon] << 16) + p[1];
+    sBwCannon.pos[2] = (at[1] << 16) + 0x8000 + p[2];
+    BwFieldCameraTo(sBwCannon.pos, &sBwCannon.camX, &sBwCannon.camY);
+    sp->x = sBwCannon.x0 + ((sBwCannon.pos[0] - 0x8000) >> 12);
+    sp->y = sBwCannon.y0 + ((sBwCannon.pos[2] - 0x8000) >> 12);
+}
 
 static bool8 BwCannonEventNative(void)
 {
     struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
     struct Sprite *sp = &gSprites[pl->spriteId];
     const u8 *f = sBwMistraltonFlight[sBwCannon.cannon][sBwCannon.dir];
-    u8 launch = sBwCannon.local < 2 ? 30 : 45;
+    u32 c = sBwCannon.cannon, clip = 2 * sBwCannon.local, frame, j;
+    s16 ox, oy;
     if (sBwCannon.script)
     {
         if (Run())
             return FALSE;
         sBwCannon.script = FALSE;
     }
-    if ((sBwCannon.half ^= 1))                    // a field tick every second frame (no model set here)
+    if (!BwG3dTickNow())                          // the event: a step a field tick
         return FALSE;
+    frame = BwG3dFrame(c, clip) >> 12;
+    BwScript_ZoneOrigin(&ox, &oy);
     switch (sBwCannon.state)
     {
-    case 0:                                       // the cannon's clip to frame 30 (SE 0x698 at 15)
-        if (++sBwCannon.frame == 15)
+    case 0:                                       // its two clips from the start
+        for (j = 0; j < 2; j++)
+            BwG3dPlay(c, clip + j, FALSE, 0);
+        sBwCannon.state++;
+        break;
+    case 1:                                       // to frame 30 (SE 0x698 at 15): it stops, zone script 2: you hop in
+        if (frame == 15)
             PlayBwSE(0x698, 0);
-        if (sBwCannon.frame < 30)
+        if (frame < 30)
             break;
-        memset(&sVm, 0, offsetof(typeof(sVm), temps));   // zone script 2: you hop in
+        for (j = 0; j < 2; j++)
+            BwG3dStop(c, clip + j, TRUE);
+        memset(&sVm, 0, offsetof(typeof(sVm), temps));
         sVm.zone = BwScript_CurrentZone();
         sBwCannon.script = sVm.zone < BW_COUNT(Zones) && PushScript(2, BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, FALSE);
         sBwCannon.state++;
         break;
-    case 1:                                       // hidden; the clip on (SE 0x699)
+    case 2:                                       // hidden; the clips on (SE 0x699)
         pl->invisible = TRUE;
+        for (j = 0; j < 2; j++)
+            BwG3dStop(c, clip + j, FALSE);
         PlayBwSE(0x699, 0);
         sBwCannon.state++;
         break;
-    case 2:                                       // fired at frame 30 / 45 (SE 0x6A0)
-        if (sBwCannon.frame < launch && ++sBwCannon.frame < launch)
+    case 3:                                       // fired at frame 30 / 45 (SE 0x6A0)
+        if (frame < (sBwCannon.local < 2 ? 30 : 45))
             break;
         PlayBwSE(0x6A0, 0);
-        sBwCannon.x0 = sp->x;
-        sBwCannon.y0 = sp->y;
+        sBwCannon.x0 = sp->x - (pl->currentCoords.x - MAP_OFFSET + ox) * 16;
+        sBwCannon.y0 = sp->y - (pl->currentCoords.y - MAP_OFFSET + oy) * 16;
+        sBwCannon.camX = gSaveBlock1Ptr->pos.x;
+        sBwCannon.camY = gSaveBlock1Ptr->pos.y;
         sBwCannon.tick = 0;
+        sBwCannon.flying = TRUE;
+        CameraObjectFreeze();                     // it counts whole steps only: BwCannonFly moves the camera
+        BwCannonFly();
         sBwCannon.state++;
         break;
-    case 3:                                       // the flight, a frame a tick
-        sBwCannon.tick++;
-        if (++sBwCannon.frame == (sBwCannon.local < 2 ? 69 : 84))
+    case 4:                                       // the flight, a frame a tick
+        if (frame == (sBwCannon.local < 2 ? 69 : 84) && pl->invisible)
         {
             PlayBwSE(0x696, 0);
             pl->invisible = FALSE;
         }
-        sp->x = sBwCannon.x0 + sBwCannon.dx * sBwCannon.tick / f[3];
-        sp->y = sBwCannon.y0 + sBwCannon.dy * sBwCannon.tick / f[3];
-        if (sBwCannon.tick < f[3])
+        if (f[0] != 20 && sBwCannon.tick == f[3] - 1 - sBwMistraltonLandSE[f[0] - 9])   // 0x021f3e48
+            PlayBwSE(0x697, 0);
+        else if (f[0] == 20 && sBwCannon.tick == 70)
+            PlayBwSE(0x6A1, 0);
+        if (++sBwCannon.tick < f[3])
+        {
+            BwCannonFly();
             break;
-        MoveObjectEventToMapCoords(pl, sBwCannon.lx, sBwCannon.lz);
+        }
+        sBwCannon.pos[0] = (f[1] << 16) + 0x8000;
+        sBwCannon.pos[2] = (f[2] << 16) + 0x8000;
+        BwFieldCameraTo(sBwCannon.pos, &sBwCannon.camX, &sBwCannon.camY);
+        MoveObjectEventToMapCoords(pl, f[1] - ox + MAP_OFFSET, f[2] - oy + MAP_OFFSET);
+        CameraObjectReset();
+        sBwCannon.on = sBwCannon.flying = FALSE;
         pl->invisible = FALSE;
+        for (j = 0; j < 2; j++)
+            BwG3dValid(c, clip + j, FALSE);
         BW_GIM_LOG("[gim] mistralton: landed at %d,%d", f[1], f[2]);
         return TRUE;
     }
@@ -2004,6 +2072,7 @@ static bool32 BwMistraltonTalk(void)
         return FALSE;
     memset(&sBwCannon, 0, sizeof(sBwCannon));
     sBwCannon.cannon = c;
+    sBwCannon.pos[1] = sBwMistraltonHeight[c] << 16;
     sBwCannon.dir = sDirIndex[pl->facingDirection - 1];
     f = sBwMistraltonFlight[c][sBwCannon.dir];
     BW_GIM_LOG("[gim] mistralton: cannon %d dir %d file %d", c, sBwCannon.dir, f[0]);
@@ -2012,10 +2081,7 @@ static bool32 BwMistraltonTalk(void)
     for (i = 0; i < 4 && sOrder[i] != sBwCannon.dir; i++)
         ;
     sBwCannon.local = sOrder[(i + sBwMistraltonTurn[c]) % 4];
-    sBwCannon.lx = f[1] - ox + MAP_OFFSET;
-    sBwCannon.lz = f[2] - oy + MAP_OFFSET;
-    sBwCannon.dx = (sBwCannon.lx - pl->currentCoords.x) * 16;
-    sBwCannon.dy = (sBwCannon.lz - pl->currentCoords.y) * 16;
+    sBwCannon.on = TRUE;
     fn = (u32)(uintptr_t)Script_BwCannonEvent;
     sBuf[0] = SCR_OP_CALLNATIVE;
     sBuf[1] = fn;
@@ -2035,7 +2101,7 @@ bool32 BwScript_GimmickTalk(void)
     struct ObjectEvent *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
     u32 s, c, fn;
     s16 ox, oy;
-    if (BwScript_CurrentZone() == 108)
+    if (sBwG3dKey == BW_GIM_MISTRALTON)
         return BwMistraltonTalk();
     if (sBwG3dKey != BW_GIM_NIMBASA || sBwNimbasa.riding)
         return FALSE;
@@ -2763,6 +2829,11 @@ bool32 BwScript_GimmickPlayerPos(s32 *pos)
 {
     if (sBwG3dKey == B2_GIM(DRAYDEN))
         return B2DraydenPlayerPos(pos);
+    if (sBwG3dKey == BW_GIM_MISTRALTON && sBwCannon.flying)
+    {
+        memcpy(pos, sBwCannon.pos, sizeof(sBwCannon.pos));
+        return TRUE;
+    }
     if (sBwG3dKey != BW_GIM_NIMBASA || !sBwNimbasa.riding)
         return FALSE;
     memcpy(pos, sBwNimbasa.pos, sizeof(sBwNimbasa.pos));
@@ -2840,6 +2911,29 @@ static bool32 BwDvGround(s32 x, s32 z, s16 h)
     return FALSE;
 }
 
+// the bottom's own floor (Clay's room, height -59): Black's map has it open, no region
+#define BW_DV_BOTTOM (-59)
+static bool32 BwDvOwn(s32 x, s32 z)
+{
+    const struct MapLayout *l = gMapHeader.mapLayout;
+    s16 ox, oy;
+    BwScript_ZoneOrigin(&ox, &oy);
+    x -= ox;
+    z -= oy;
+    return l != NULL && x >= 0 && z >= 0 && x < l->width && z < l->height && !(l->map[z * l->width + x] & MAPGRID_COLLISION_MASK);
+}
+
+// a stopper's height: the lifts' lever posts (at their lift's height A) ride with it (Black: 0x021f3ac0's
+// riders); the others stay
+static s16 BwDvStopperH(const s16 *a)
+{
+    u32 k;
+    for (k = 0; k < 6; k++)
+        if (BwDvIn(sBwDriftveilLiftRect[k], a[3], a[4]) && a[5] == sBwDriftveilLiftY[k][0] >> 16)
+            return BwDvLiftH(k);
+    return a[5];
+}
+
 static s16 BwDvPlayerH(void)
 {
     u16 zone = BwScript_CurrentZone();
@@ -2851,6 +2945,13 @@ static s16 BwDvPlayerH(void)
         BwScript_ZoneOrigin(&ox, &oy);
         sBwDv.zone = zone + 1;
         sBwDv.h = 50;
+        if (pl->currentCoords.y - MAP_OFFSET + oy < 19)      // in Clay's room: lift 5 is down there too
+        {
+            sBwDv.h = BW_DV_BOTTOM;
+            BwGimmickWork()[5] = BwGimmickWork()[6] = 1;
+            BwG3dDriftveilLiftEnd(5);
+            return sBwDv.h;
+        }
         for (h = 60; h >= -60; h--)
             if (BwDvGround(pl->currentCoords.x - MAP_OFFSET + ox, pl->currentCoords.y - MAP_OFFSET + oy, h))
             {
@@ -2899,11 +3000,11 @@ static void BwDriftveilCollision(void)
     for (z = 19; z <= 26; z++)
         for (x = 7; x <= 23; x++)
         {
-            bool32 wall = !BwDvGround(x, z, h);
+            bool32 wall = !BwDvGround(x, z, h) && !(h == BW_DV_BOTTOM && BwDvOwn(x, z));
             for (i = 0; i < ARRAY_COUNT(sBwDriftveilActors) && !wall; i++)
             {
                 const s16 *a = sBwDriftveilActors[i];      // a stopper (the scripts never remove them)
-                if ((a[1] == 185 || (a[1] == 0 && a[2] == 2000)) && a[5] == h && a[3] == x && a[4] == z)
+                if ((a[1] == 185 || (a[1] == 0 && a[2] == 2000)) && a[3] == x && a[4] == z && BwDvStopperH(a) == h)
                     wall = TRUE;
             }
             MapGridSetMetatileImpassabilityAt(x - ox + MAP_OFFSET, z - oy + MAP_OFFSET, wall);
@@ -2922,9 +3023,32 @@ static void BwDriftveilCollision(void)
     }
 }
 
+// two of the Gym's controls share a tile: lift 3's levers (13 / 17, 24, heights 30 / 40) and the entrance
+// elevator's (height 50, listed after them)
+const struct BgEvent *BwScript_GimmickBgEvent(const struct BgEvent *bg)
+{
+    const struct MapEvents *ev = gMapHeader.events;
+    s32 i;
+    if (bg == NULL || BW_B2 || sBwG3dKey != BW_GIM_DRIFTVEIL || BwDvPlayerH() != 50)
+        return bg;
+    for (i = ev->bgEventCount - 1; i >= 0; i--)
+        if (ev->bgEvents[i].x == bg->x && ev->bgEvents[i].y == bg->y)
+            return &ev->bgEvents[i];
+    return bg;
+}
+
 static void BwLiftHold(u32 obj, s32 y)   // 0x18A / 0x18B
 {
     s32 pos[3];
+    if (!BW_B2 && obj == 7)              // coming into the Gym: Black clears the lifts' states; the player's height
+    {
+        u32 i;
+        memset(BwGimmickWork(), 0, 7 * sizeof(u32));
+        for (i = 0; i < 6; i++)
+            BwG3dDriftveilLiftEnd(i);
+        sBwDv.zone = BwScript_CurrentZone() + 1;
+        sBwDv.h = 50;
+    }
     memset(&sBwLift, 0, sizeof(sBwLift));
     sBwLift.camBound = Web3D_CameraFollows();
     Web3D_CameraBind(FALSE);
@@ -4624,6 +4748,11 @@ static void BwSubwayTrain(u32 sub, u32 a, u32 b)   // 0x15A's subs 0x12 (line a,
 // height it stands at (web3d.c)
 bool32 BwScript_GimmickSpriteWorldY(const struct Sprite *sprite, s32 *y)
 {
+    if (sBwG3dKey == BW_GIM_MISTRALTON && sBwCannon.on && sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
+    {
+        *y = sBwCannon.pos[1];          // at a cannon, then shot out of it: the flight's height
+        return TRUE;
+    }
     if (sBwLiftRide.on && sprite == &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId])
     {
         *y = sBwLiftRide.y << 12;       // Black's: the path's height itself (0x0216c196), as the lift's

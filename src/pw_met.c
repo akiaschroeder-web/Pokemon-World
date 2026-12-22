@@ -332,12 +332,9 @@ static const struct BwTextOverride sBwTextOverrides[] =
     // Nimbasa (Anville and Castelia visitors) and Chargestone Cave (Mistralton visitors): N
     {69, 0, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: You're looking for Team Plasma,\nright?\pMy name is N.\pThey ran into the amusement park.\nCome with me.\p")},
     {203, 2, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: Ah, yes. We haven't met.\nMy name is N.\pThat was the Shadow Triad, just now.\nGhetsis enlisted them in Team Plasma.\pApparently, they were the ones who\nprepared the Galvantula nest\lat the cave entrance.\p")},
-    {56, 0, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Heeey, {STR_VAR_1}!\pIt's me, Bianca! Remember me?\pSo, let's have a Pokémon battle!\p")},
     // A visitor plays Black's story in order from Accumula (src/pw_visitor.c), so they meet Cheren
     // after Plasma's speech and Bianca on Route 2, and nobody grew up with them in Nuvema.
     // Accumula: Cheren calls the visitor over to meet N (text file 436)
-    {436, 8, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: Hey! You're {STR_VAR_1}, right?\nThe Trainer from another region?\pProfessor Juniper told me about you.\nI'm Cheren.\pCome here a sec.\p")},
-    {436, 26, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: My name is Cheren.\pAnd you must be {STR_VAR_1}, the Trainer\nvisiting from another region.\lProfessor Juniper told me about you.\pI was asked to complete the Pokédex,\nand I just left on my journey.\pMy main goal is to become the\nChampion, though.\p")},
     // Route 2: Bianca's first battle (351)
     {351, 7, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Ohhhhh! Hi!\pYou're {STR_VAR_1}, right? The Trainer\nfrom far away! I'm Bianca!\pCheren told me all about you!\p")},
     {351, 8, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Hey! You're {STR_VAR_1}, right?\nThe Trainer from far away!\pI'm Bianca! Cheren told me all\nabout you!\p")},
@@ -362,7 +359,43 @@ static const struct BwTextOverride sBwTextOverrides[] =
     {213, 3, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Cedric: Oh, {STR_VAR_1}!\pAnd you must be Bianca.\pI'm the other Professor Juniper.\pThe Professor Juniper who gave you\nboth your first Unova Pokémon is my\ldaughter.\p")},
     // Nuvema: Cheren's mom (433)
     {433, 3, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Cheren's Mom: Why, {STR_VAR_1}.\pCheren's told me about you. A Trainer\nfrom another region!\pDon't worry! You'll always have\nPokémon by your side.")},
-    {56, 1, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Hello, {STR_VAR_1}!\pIt's me, Bianca! Remember me?\pSo, let's have a Pokémon battle!\p")},
+    // Whole scenes for a visitor: Accumula, Route 2, Striaton, Driftveil, Opelucid, and the hero's house in
+    // Nuvema, which is a guest house for them (its Mom isn't theirs)
+    {436, 26, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: My name is Cheren.\pAnd this is {STR_VAR_1}, who's traveled\nhere from another region.\pI was asked to complete the Pokédex,\nand I just left on my journey.\pMy main goal is to become the\nChampion, though.\p")},
+    {436, 30, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: Huh... Strange guy.\pBut I'm not going to worry about it.\nTrainers and Pokémon help each other\lout! You must know that even better\lthan I do.\pListen, I'm going on ahead. I want\nto battle the Gym Leader in the next\ltown--Striaton City.\pIt'll be my first Gym. I've got a\nlot of catching up to do if I want\lto battle someone like you!\p")},
+    {351, 9, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Hey, listen! Let's have a\nPokémon battle! Pleeeease?\pI've never, ever battled a Trainer\nfrom another region before!\pI bet I'll learn tons! Ready or not,\nhere I come!\p")},
+    {351, 10, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Woo-hoo! You really are\nstrong, {STR_VAR_1}! So that's what it's\llike!\pI'm gonna work hard on training my\nPokémon, so one day I can give you a\lreal battle! OK, bye-bye!\p")},
+    {437, 12, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Ooh! What should I buy?\nPotions and Poké Balls are\ldefinitely important.\pOh! Sorry! Are you a Trainer, too?\nI'm Bianca! I only just got my first\lPokémon!\p")},
+    {14, 0, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Fennel: So you're the Trainer from\nanother region Juniper told me\labout!\pOh, the stairs are right here!\p")},
+    {15, 7, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Fennel: You've traveled a long way\nto see Unova's Pokémon. Even\lTrainers from far away can help my\lresearch!\pOops! I got distracted! Please bring\nme some of the Dream Mist that Munna\lgives off in the Dreamyard!\p")},
+    {101, 23, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Wow! You're still so strong,\n{STR_VAR_1}!\pI'm not that strong, so I don't know\nhow to say it, but I think you're\lway tuned in to how your Pokémon\lfeel!\pOh, you know what! I want to share\nthis HM with you, {STR_VAR_1}!\p")},
+    {125, 68, CHAR_JUNIPER, OV_VISITOR, COMPOUND_STRING("Oh, that just made me think of when\nyou first came to Unova.\p{STR_VAR_1}? Are you glad you set out on\na journey here?\p")},
+    {125, 69, CHAR_JUNIPER, OV_VISITOR, COMPOUND_STRING("Professor Juniper: Oh! That's OK,\ndon't worry! You don't have to tell\lme everything.\pBut I'm very happy that you came to\nUnova, and that you met Cheren and\lBianca!\pBecause Pokémon create chances to\nmeet more wonderful people and\lPokémon!\p")},
+    {125, 70, CHAR_JUNIPER, OV_VISITOR, COMPOUND_STRING("Professor Juniper: Thanks! That's\nthe greatest answer you could give!\pI was really happy to be able to\nwelcome you to Unova!\pBecause Pokémon create chances to\nmeet more wonderful people and\lPokémon!\p")},
+    {428, 32, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Nuvema Town Guest House Trainers\nWelcome!")},
+    {429, 12, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: Oh, hello! You must be the\nTrainer from far away! Professor\lJuniper said you might stop by.\pThis is Nuvema's guest house. You\nand your Pokémon should take a\lbreak. Good Trainers don't push\ltheir Pokémon too hard.\p")},
+    {429, 13, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: You and your Pokémon should\nall be filled with energy again!\lNow, you can go anywhere!\p")},
+    {429, 14, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: I wonder where in Unova you'll\ngo next and what kind of Pokémon\lyou'll meet.\p")},
+    {429, 15, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: Hello, {STR_VAR_1}! Welcome to\nNuvema Town's guest house!\pProfessor Juniper sends all her\nvisitors here.\pYou and your Pokémon should rest a\nlittle! Good Trainers don't push their\lPokémon too hard.\p")},
+    {429, 16, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: Great! You and your Pokémon\nlook raring to go, {STR_VAR_1}.\pBest get back to your journey!\p")},
+    {429, 17, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: {STR_VAR_1}, are you being kind to\nyour Pokémon?\pPokémon work so hard to help you\nout! I can tell yours are very fond\lof you.\p")},
+    {429, 18, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: You know, my husband went on a\njourney with Pokémon, just as you\lare!\pWe met during his trip... He was a\nvisitor here, too!\p")},
+    {429, 19, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: How are things going? Have you\ncaught many of Unova's Pokémon?\pThe professor always loves to hear\nabout them!\p")},
+    {429, 20, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: I wonder what Cheren and\nBianca will find during their\ltravels. What they really want from\llife...\pIf they figure that out for\nthemselves, I think their journeys\lwill prove to be all they could hope\lfor!\p")},
+    {429, 21, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: {STR_VAR_1}! Welcome back!\pSounds like you've been through a\nlot! You should rest a little bit!\p")},
+    {429, 22, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: Oh, my! You and your Pokémon\nlook full of bounce!\pYour own mother must be so proud of\nyou. Do call home once in a while,\lwon't you?\pPlease be careful! There's always a\nroom for you here!\p")},
+    {429, 23, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("“Host”: Welcome back, {STR_VAR_1}.\pSeems like you've been through many\namazing things, is it not so?\p")},
+    {429, 24, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("“Host”: Incredible, really.\nAmazing, absolutely, meeting these\ltwo Pokémon of legend!\p")},
+    {429, 25, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("“Host”: Ah, ah, this is...\p")},
+    {429, 26, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("“Host”: Oh! I still wear my\ndisguise! Pardon! Or, rather, let me\lintroduce myself.\p")},
+    {429, 34, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: ...That's a Super Rod, right?\p")},
+    {429, 36, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: Weren't we talking about Team\nPlasma's Seven Sages? What does this\lhave to do with looking for those\lpeople?\p")},
+    {429, 37, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Looker: I see. It is truly the good\ninnkeeper to ask so! What a\lmagnificent question! I admire it.\pIt is my pleasure to answer.\nAbsolutely nothing!\p")},
+    {429, 40, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: I see...\p")},
+    {429, 42, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Host: People from the International\nPolice are kind of...unique, aren't\lthey?\pWell, no worries. You've come this\nfar on your own. I think you should\ljust do what you want to do!\p")},
+    {430, 60, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("It's a flat-screen television for\nthe guests!")},
+    {430, 61, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("It's a guest bed. The sheets are\nfreshly washed and smell great!")},
+    {430, 62, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("It's a guest bed. It hasn't been\nmade yet!")},
 };
 
 const u8 *PW_BwTextOverride(u16 file, u16 msg)

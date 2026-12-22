@@ -726,6 +726,8 @@ static bool32 BwFindEye(u8 skip, struct BwEye *e, u16 zone)
             continue;
         if (obj->trainerType != TRAINER_TYPE_NORMAL && obj->trainerType != TRAINER_TYPE_SEE_ALL_DIRECTIONS)
             continue;
+        if (!BW_B2 && zone == 97 && obj->currentElevation == 14)   // Driftveil Gym: on a walkway of another height
+            continue;
         tid = BwTrainerOfObject(i);
         if (!tid || FlagGet(GetTrainerFlagId(BW_TR_START + tid)))
             continue;
