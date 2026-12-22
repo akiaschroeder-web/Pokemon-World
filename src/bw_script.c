@@ -547,7 +547,8 @@ static const u8 *Message(u16 textFile, u16 msgId)
         if (visitorLine)
             return visitorLine;
     }
-    return BW_TAB(TextFiles)[file].strings[msgId];
+    return BW_B2 ? BW_TAB(TextFiles)[file].strings[msgId]
+                 : PW_BwTextVisitorTown(file, BW_TAB(TextFiles)[file].strings[msgId]);
 }
 
 // BW's lines are laid out for the DS's wider text box: a page with a line too wide for ours is

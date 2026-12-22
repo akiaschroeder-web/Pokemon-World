@@ -7,6 +7,7 @@
 //   - a professor whose visitor scene has played (src/pw_visitor.c).
 
 #include "global.h"
+#include "constants/characters.h"
 #include "event_data.h"
 #include "pokemon_world.h"
 #include "regions.h"
@@ -309,6 +310,7 @@ static const u8 *CrossRegionFieldLine(const u8 *text)
 // character's introduction (showing one counts as meeting them); VISITOR lines are for any visitor
 // (they leave out a past only Black's own hero had).
 enum { OV_NOT_MET, OV_VISITOR };
+#define OV_ANYONE 0xFF   // a VISITOR line that is no character's introduction
 
 struct BwTextOverride
 {
@@ -331,6 +333,35 @@ static const struct BwTextOverride sBwTextOverrides[] =
     {69, 0, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: You're looking for Team Plasma,\nright?\pMy name is N.\pThey ran into the amusement park.\nCome with me.\p")},
     {203, 2, CHAR_N, OV_NOT_MET, COMPOUND_STRING("N: Ah, yes. We haven't met.\nMy name is N.\pThat was the Shadow Triad, just now.\nGhetsis enlisted them in Team Plasma.\pApparently, they were the ones who\nprepared the Galvantula nest\lat the cave entrance.\p")},
     {56, 0, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Heeey, {STR_VAR_1}!\pIt's me, Bianca! Remember me?\pSo, let's have a Pokémon battle!\p")},
+    // A visitor plays Black's story in order from Accumula (src/pw_visitor.c), so they meet Cheren
+    // after Plasma's speech and Bianca on Route 2, and nobody grew up with them in Nuvema.
+    // Accumula: Cheren calls the visitor over to meet N (text file 436)
+    {436, 8, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: Hey! You're {STR_VAR_1}, right?\nThe Trainer from another region?\pProfessor Juniper told me about you.\nI'm Cheren.\pCome here a sec.\p")},
+    {436, 26, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: My name is Cheren.\pAnd you must be {STR_VAR_1}, the Trainer\nvisiting from another region.\lProfessor Juniper told me about you.\pI was asked to complete the Pokédex,\nand I just left on my journey.\pMy main goal is to become the\nChampion, though.\p")},
+    // Route 2: Bianca's first battle (351)
+    {351, 7, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Ohhhhh! Hi!\pYou're {STR_VAR_1}, right? The Trainer\nfrom far away! I'm Bianca!\pCheren told me all about you!\p")},
+    {351, 8, CHAR_BIANCA, OV_NOT_MET, COMPOUND_STRING("Bianca: Hey! You're {STR_VAR_1}, right?\nThe Trainer from far away!\pI'm Bianca! Cheren told me all\nabout you!\p")},
+    // Wellspring Cave: Cheren's double battle (356)
+    {356, 8, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("{STR_VAR_1}!\pWe haven't known each other long,\nbut I've got your back when it counts.\pLet's show them how it's done!\p")},
+    // Route 5 / Nimbasa: Juniper's freebies and Cheren on the Pokédex (95)
+    {95, 6, CHAR_JUNIPER, OV_VISITOR, COMPOUND_STRING("I know you came to Unova to see the\nworld, not just to fill in Pokédex\lpages.\pSo please, remember to enjoy your\njourney!\p")},
+    {95, 8, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: It seems the Professor\ngave us the Pokédex as a reason\lto send us on a journey.\pAt least, that's what my mom told me.\pThey wanted us to go out and see the\nworld, so my mom and Bianca's mom\lmade a request to Professor Juniper.\pI suppose that's why you came to\nUnova, too. To see the world.\p")},
+    // Castelia Gate: Bianca after her battle (56)
+    {56, 4, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: I'll never be a strong Trainer\nlike you or Cheren or Iris, but...\pYou know, since Cheren and I left\nNuvema Town, I've met a lot of people\land I've been thinking about what I\lwant to do in life!\pWhen you look at it that way, Pokémon\nhave given me a lot of new experiences.\p")},
+    // Nimbasa: where are you from? (65)
+    {65, 8, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Where are you from?\pReally? Another region?\nYou've come a long way!")},
+    // Mistralton: Cedric Juniper, Skyla (112)
+    {112, 4, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Excuse me! I was a little excited\nand forgot my manners.\pMy name is Juniper, too! Cedric Juniper.\pHeh! The professor who welcomed you\nto Unova is my daughter!\pThat girl has told me a lot about you.\pIt really makes my day to meet you!\p")},
+    {112, 9, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Cedric: Oh! I forgot my introductions!\nSkyla, this is a friend of my\ldaughter's.\p{STR_VAR_1} came all the way from\nanother region to see Unova.\p")},
+    {112, 23, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("OK, OK, got it.\pSo {STR_VAR_2} came from another\nregion on a journey to see the world,\land Unova's the latest stop.\p")},
+    // Icirrus: Cheren (118)
+    {118, 10, CHAR_CHEREN, OV_VISITOR, COMPOUND_STRING("Cheren: {STR_VAR_1}, I've been talking\nwith Bianca, and I'm wondering...\pSince I left Nuvema Town, has\nsomething about me...changed?\pThinking about what I want to do...\nThinking about what I should do...\pIt felt like there was nothing...\pHave I really become stronger?\nOr is it just my Pokémon that have?\pI don't know anymore!\p")},
+    // Opelucid: Juniper after the eighth Badge (125)
+    {125, 66, CHAR_JUNIPER, OV_VISITOR, COMPOUND_STRING("More importantly, aren't you amazing!\pYou have all eight of Unova's Gym\nBadges now, right?\pYou've become so strong!\pYou probably don't even know it, but\nyou've changed a lot since you came\lto Unova.\pWell then, I'll show you where such a\nstrong Trainer should head next!\p")},
+    // Dragonspiral Tower: Cedric meets Bianca (213)
+    {213, 3, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Cedric: Oh, {STR_VAR_1}!\pAnd you must be Bianca.\pI'm the other Professor Juniper.\pThe Professor Juniper who gave you\nboth your first Unova Pokémon is my\ldaughter.\p")},
+    // Nuvema: Cheren's mom (433)
+    {433, 3, OV_ANYONE, OV_VISITOR, COMPOUND_STRING("Cheren's Mom: Why, {STR_VAR_1}.\pCheren's told me about you. A Trainer\nfrom another region!\pDon't worry! You'll always have\nPokémon by your side.")},
     {56, 1, CHAR_BIANCA, OV_VISITOR, COMPOUND_STRING("Bianca: Hello, {STR_VAR_1}!\pIt's me, Bianca! Remember me?\pSo, let's have a Pokémon battle!\p")},
 };
 
@@ -379,6 +410,41 @@ const u8 *PW_BwTextOverride(u16 file, u16 msg)
     }
     sLastFile = 0xFFFF;
     return NULL;
+}
+
+// Black's TV (text file 462) ranks "Nuvema Town's {player}": a visitor isn't from Nuvema, so the
+// town is left out (bw_script.c Message() asks here after the overrides above)
+const u8 *PW_BwTextVisitorTown(u16 file, const u8 *text)
+{
+    static const u8 sNuvemas[] = _("Nuvema Town's ");
+    static EWRAM_DATA u8 sBuf[600] = {0};
+    const u8 *p;
+    u32 n = 0, k;
+
+    if (file != 462 || text == NULL || !PW_IsVisitor(REGION_UNOVA))
+        return text;
+    for (p = text; *p != EOS; p++)
+    {
+        for (k = 0; sNuvemas[k] != EOS && p[k] == sNuvemas[k]; k++)
+            ;
+        if (sNuvemas[k] == EOS)
+            break;
+    }
+    if (*p == EOS)
+        return text;
+    for (p = text; *p != EOS && n < sizeof(sBuf) - 1; )
+    {
+        for (k = 0; sNuvemas[k] != EOS && p[k] == sNuvemas[k]; k++)
+            ;
+        if (sNuvemas[k] == EOS)
+        {
+            p += k;
+            continue;
+        }
+        sBuf[n++] = *p++;
+    }
+    sBuf[n] = EOS;
+    return sBuf;
 }
 
 // ---- Black 2 (later Unova): its lines for a visitor (bw_script.c's Message() asks here first) -----

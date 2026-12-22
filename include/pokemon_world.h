@@ -65,6 +65,7 @@ bool32 PW_HasMet(u32 character);                // CHAR_x (constants/pw_met.h): 
 void PW_SetMet(u32 character);
 bool8 PW_CheckMet(void);
 const u8 *PW_BwTextOverride(u16 file, u16 msg);
+const u8 *PW_BwTextVisitorTown(u16 file, const u8 *text);   // the TV: no "Nuvema Town's" for a visitor
 const u8 *PW_B2TextOverride(u16 file, u16 msg);   // later Unova's (Black 2's) rewrites
 const u8 *PW_FieldTextOverride(const u8 *text);  // Galar: a visitor's version of a script line (or the line)  // Unova: a visitor's line for Black's text, or NULL                        // specialvar (checkmet): VAR_0x8004 = CHAR_x
 u16 PW_GetGameClearFlag(void);   // the game-clear flag of the region the player is in (each region has its own)
